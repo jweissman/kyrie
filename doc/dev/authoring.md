@@ -598,6 +598,26 @@ zzqqxx` to see it offered (an unmatched label lists every choice). `bin/kyrie de
 workbench. **The shape of a place** is a template too, in the words of
 [Graphs from children](../design/2026-12-30-graphs-from-children.md); `bin/kyrie deem place <file.json>` prints one.
 
+**A great place** (a castle, an abbey, a town, a deep) is patterns joined to one another, each a template of its own
+([A pattern language](../design/2026-12-30-a-pattern-language-for-architecture.md)). `doc/authoring/examples/patterns.json`
+holds one of each kind: `bin/kyrie deem place doc/authoring/examples/patterns.json castle --keys a,b`. Its words, beside
+those of one floor (`src/topology/place-forms.ts` and `place-words.ts` list them all):
+
+- `realm('keep', 'guarded', …)`: these places are one, and for these people (public, guest, household, guarded,
+  secret). A place in no realm is for anyone. The draw is refused where somebody must go through a realm more shut than
+  the one they go to, so a bridge between two realms is in one of them, and a room behind a hidden door is `secret`.
+- `port('serve', 'buttery', …)` in a part, and `join('walk', 'hall.serve', 'kitchen.dish', …)` where the parts are put
+  together. A name that is not one is refused with the names there are.
+- `up('stairs', …)`: floor over floor, rising, as `down` sinks.
+- `built('old_rite', …)`: refused where a room goes without what the file's `traditions` say it must have, and within
+  how many ways: `gives` by role, and `wants` by tradition and role (`all` for what every tradition wants).
+- `after('fallen', …, {at: 'founder'})`: the same place when this has befallen it (abandoned, burned, drowned, fallen,
+  turned, held, added, parted, dug, overgrown; `src/topology/place-events.ts` says what each does). Rooms keep their
+  names, and one that is lost is there still, behind ways that must be made.
+
+A kind wants several ground plans, and slots that may be left empty: one plan with other rooms in it is the same castle
+again.
+
 **Who can be hired in a first town** (DR-487). `data/generation/scenes/travellers.kyrt` holds somebody of each calling,
 written only where the town has nobody of it. A person of the town who would come along says so in their own section
 (`>> comes ranger`), and is counted first.

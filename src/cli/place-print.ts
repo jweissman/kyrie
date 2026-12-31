@@ -22,8 +22,27 @@ export class PlacePrint {
       : refused.length ? `asked ${refused.length + 1} times: ${[...new Set(refused)].join('; ')}` : '';
     return [`${key}: ${this.shape(graph)}`, ...again ? [again] : [],
       ...Object.entries(told).filter(([k, v]) => !k.startsWith('_') && typeof v !== 'object')
-        .map(([k, v]) => `${k}: ${String(v)}`),
-      ...depths.flatMap((d, i) => ['', ...depths.length > 1 ? [`Floor ${i + 1}`] : [], ...this.floor(graph, laid, d)])];
+        .map(([k, v]) => `${k}: ${String(v)}`), ...this.kept(graph),
+      ...depths.flatMap(d => ['', ...depths.length > 1 ? [this.storey(graph, depths, d)] : [],
+        ...this.floor(graph, laid, d)])];
+  }
+  // A floor by its number from the first there is; or, where some stand over the way in, by how far up or down it is.
+  private static storey(graph: PlaceGraph, depths: readonly number[], depth: number): string {
+    const n = depth - graph.places.find(p => p.id === graph.entry)!.depth;
+    if (depths[0]! - depth + n >= 0) { return `Floor ${depths.indexOf(depth) + 1}`; }
+    return n ? `Floor ${Math.abs(n)} ${n < 0 ? 'up' : 'down'}` : 'The ground floor';
+  }
+  // Its realms, each with who may be there and how many rooms are in it and in none within it; what has befallen it and
+  // in how many rooms; and what is lost.
+  private static kept(graph: PlaceGraph): string[] {
+    const { places } = graph, realms = this.tally(places.flatMap(p => p.realms?.slice(-1) ?? [])
+      .map(r => `${r.id} ${r.access}`));
+    const since = this.tally(places.flatMap(p => p.since ?? [])), lost = places.filter(p => p.now === 'lost');
+    return [realms && `realms: ${realms}`, since && `since: ${since}`,
+      lost.length && `lost: ${lost.map(p => this.name(graph, p.id)).join(', ')}`].filter(x => !!x) as string[];
+  }
+  private static tally(all: readonly string[]): string {
+    return [...new Set(all)].map(x => `${x} ${all.filter(y => y === x).length}`).join(', ');
   }
   // How large it is, how many ways round it has and how many dead ends, every door of it open.
   private static shape(graph: PlaceGraph): string {

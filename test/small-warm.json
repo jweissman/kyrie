@@ -1583,7 +1583,7 @@
     "test/small/place-ids.test.ts": 77,
     "test/small/kept-time.test.ts": 27,
     "packages/kyr-cartographer/test/plan-holds.test.ts": 61,
-    "test/small/place-print.test.ts": 117,
+    "test/small/place-print.test.ts": 18,
     "test/small/how-you-stand.test.ts": 136,
     "test/small/hidden-types.test.ts": 19,
     "test/small/rules-apart.test.ts": 48,
@@ -1591,6 +1591,7 @@
     "test/small/reeve-pays-on-the-green.test.ts": 14,
     "packages/kyr-cartographer/test/plan-built.test.ts": 29,
     "packages/kyr-cartographer/test/plan-relief.test.ts": 90,
-    "packages/kyr-cartographer/test/walked.test.ts": 90
+    "packages/kyr-cartographer/test/walked.test.ts": 90,
+    "test/small/place-words.test.ts": 98
   }
 }

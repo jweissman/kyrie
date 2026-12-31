@@ -1,5 +1,5 @@
 import type { DeemFunc } from 'deem';
-import type { RoomSize } from './place-graph';
+import type { GraphPlace, RoomSize } from './place-graph';
 
 // A way of a form: from one of its places to another, and how it goes, by name (PlaceForms.goings).
 export interface FormWay {
@@ -8,6 +8,15 @@ export interface FormWay {
   key?: string;
   // It goes back to where the form was come in by (back).
   back?: true;
+  // What has befallen it (PlaceEvents).
+  past?: string;
+}
+// A place of a form. What is said of it stays with it wherever the form is put, so that realms, ports and what has
+// befallen it are kept here and not beside: whichever form is made of this one, the place takes them with it.
+export interface FormPlace extends Omit<GraphPlace, 'part'> {
+  role: string;
+  // The names others may join it by (PlaceWords).
+  ports?: string[];
 }
 // What an author says must hold of a form, however it is drawn, and which places it is said of (PlaceChecks).
 export interface FormVow { says: 'past' | 'kept' | 'rooms'; role?: string; but?: string; least?: number; most?: number;
@@ -18,14 +27,14 @@ export interface FormVow { says: 'past' | 'kept' | 'rooms'; role?: string; but?:
 export interface PlaceForm {
   // What it is called where it stands in another; given, where its author named it (at).
   name: string; given?: true;
-  out: string; places: { id: string; role: string; depth: number; size?: RoomSize }[];
+  out: string; places: FormPlace[];
   // The short way through it, and the ways off that; how what joins it to the next goes, where not at a walk; and the
   // gate it is gone on from by, whatever comes next.
   run: FormWay[]; off: FormWay[]; enter?: string; leave?: string; gate?: Door;
   vows: FormVow[];
 }
 type Door = Pick<FormWay, 'goes' | 'opens' | 'key'>;
-type Maybe = PlaceForm | null | undefined;
+export type Maybe = PlaceForm | null | undefined;
 // A form as it stands in another, its places called as they are there, and which of them it is come in by.
 type Laid = PlaceForm & { in: string };
 // How a way goes: its kind as a passage's, its minutes, and whether it goes one way alone.
@@ -37,7 +46,8 @@ export interface Going { kind: string; minutes: number; oneWay?: true }
 //   split(a, [x, y, …], b)       parted and met again, a way round; nihil among them is the straight way
 //   hub(middle, x, y, …)         arms gone out to and come back from
 //   behind(door, a, b, key)      b shut off from a: hidden, barred (opened by work), or locked, its key at a role
-//   down(going, a, b, …)         floor over floor
+//   down(going, a, b, …)         floor over floor, each further down
+//   up(going, a, b, …)           floor over floor, each further up
 //   back(going, a)               from its end to its beginning: one way (a chute), or opened from its end alone
 //   gate(going, a, door, key)    how it is gone on from, whatever comes next: a door as behind's, or none
 //   way(going, x, y, a, door, key)  one more way between two of its places, each by its role or by where it stands
@@ -46,6 +56,7 @@ export interface Going { kind: string; minutes: number; oneWay?: true }
 //   past(role, a)                nobody goes on from it but by that role's place, or by a way hidden or gone one way
 //   kept(role, a, but)           there is a place of that role in it, come to without going further down, nor by but's
 //   rooms(least, most, a, but)   how many places it has, those of the role but left out
+// and those of PlaceWords: realm, port, join, built and after.
 // A place's id is where it stands in the whole (floor2.court.left; in the graph floor2_court_left, a name as Kyr has
 // them): each thing in a form by its author's name for it
 // (at), by its role, or by which side, arm or floor it is; never by what was drawn beside it, so that a row put in a
@@ -56,7 +67,7 @@ export class PlaceForms {
     walk: { kind: 'tunnel', minutes: 2 }, long: { kind: 'crawl', minutes: 6 },
     chute: { kind: 'crawl', minutes: 1, oneWay: true }, drop: { kind: 'shaft', minutes: 1, oneWay: true },
     stairs: { kind: 'stair', minutes: 5 }, ladder: { kind: 'ladder', minutes: 5 }, shaft: { kind: 'shaft', minutes: 5 },
-    rope: { kind: 'shaft', minutes: 5 } };
+    rope: { kind: 'shaft', minutes: 5 }, boat: { kind: 'ferry', minutes: 6 } };
   static readonly doors: Record<string, FormWay['opens']> = { hidden: 'found', barred: 'made', locked: 'unlocked' };
   static readonly sizes: readonly RoomSize[] = ['closet', 'room', 'great', 'vast'];
   // The key of a door that is opened by what is had elsewhere than in what is drawn.
@@ -67,8 +78,8 @@ export class PlaceForms {
   static readonly functions: Record<string, DeemFunc> = this.table();
   private static table(): Record<string, DeemFunc> {
     const forms = { place: this.place, path: this.path, split: this.split, hub: this.hub, behind: this.behind,
-      down: this.down, back: this.back, gate: this.gate, way: this.way, by: this.by, at: this.at, past: this.past,
-      kept: this.kept, rooms: this.rooms };
+      down: this.down, up: this.up, back: this.back, gate: this.gate, way: this.way, by: this.by, at: this.at,
+      past: this.past, kept: this.kept, rooms: this.rooms };
     return Object.fromEntries(Object.entries(forms).map(([name, form]) =>
       [name, form.bind(this) as unknown as DeemFunc]));
   }
@@ -111,13 +122,19 @@ export class PlaceForms {
     return this.aside('behind', at!, shut ? [shut] : [], x => ({ ...this.off(at!, x), ...shutBy }));
   }
   static down(going: string, ...floors: (Maybe | Maybe[])[]): PlaceForm {
+    return this.stack('down', going, floors.flat(), 1);
+  }
+  static up(going: string, ...floors: (Maybe | Maybe[])[]): PlaceForm {
+    return this.stack('up', going, floors.flat(), -1);
+  }
+  private static stack(form: string, going: string, floors: Maybe[], step: 1 | -1): PlaceForm {
     let depth = 0;
-    const laid = this.laid(this.slots(this.there(floors.flat()), [], 'floor') as PlaceForm[]).map(f => {
+    const laid = this.laid(this.slots(this.there(floors), [], 'floor') as PlaceForm[]).map(f => {
       const at = depth, places = f.places.map(p => ({ ...p, depth: p.depth + at }));
-      depth = places.find(p => p.id === f.out)!.depth + 1;
+      depth = places.find(p => p.id === f.out)!.depth + step;
       return { ...f, places };
     });
-    return this.whole('down', laid, { run: this.along(laid, (a, b) => this.on(a, b, going)),
+    return this.whole(form, laid, { run: this.along(laid, (a, b) => this.on(a, b, going)),
       off: laid.flatMap(p => p.off) });
   }
   static back(going: string, a: Maybe): Maybe {
@@ -128,8 +145,8 @@ export class PlaceForms {
     return a && this.kin(a, { ...a, gate: { goes: going, ...door ? this.door('gate', door, key) : {} } });
   }
   static way(going: string, ...[from, to, a, door, key]: [string, string, Maybe, string?, string?]): Maybe {
-    return a && this.kin(a, { ...a, off: [...a.off, { a: this.standing(a, from), b: this.standing(a, to), goes: going,
-      ...door ? this.door('way', door, key) : {} }] });
+    return a && this.kin(a, { ...a, off: [...a.off, { a: this.standing('way', a, from), b: this.standing('way', a, to),
+      goes: going, ...door ? this.door('way', door, key) : {} }] });
   }
   static by(going: string, a: Maybe): Maybe {
     return a && this.kin(a, { ...a, enter: a.enter ?? going, leave: a.leave ?? going, run: this.going(a.run, going),
@@ -157,7 +174,7 @@ export class PlaceForms {
 
   // A place's id as the graph and its author have it.
   static id(id: string, entry: string): string { return id ? id.replaceAll('.', '_') : entry; }
-  private static word(form: string, name: unknown): void {
+  static word(form: string, name: unknown): void {
     if (typeof name !== 'string' || !/^[a-z][a-z0-9_]*$/.test(name)) {
       throw new Error(`${form}() wants one word in small letters, not ${String(name)}`);
     }
@@ -166,7 +183,7 @@ export class PlaceForms {
     return ways.map(w => w.goes === 'walk' ? { ...w, goes: going } : w);
   }
   // A form made of one other is as fresh as that was.
-  private static kin(a: PlaceForm, form: PlaceForm): PlaceForm {
+  static kin(a: PlaceForm, form: PlaceForm): PlaceForm {
     if (this.fresh.has(a)) { this.fresh.add(form); }
     return form;
   }
@@ -179,7 +196,7 @@ export class PlaceForms {
     return there;
   }
   // The parts of a form whose names their author must know: each fresh, called by its role, or named (at).
-  private static called(form: string, parts: Maybe[]): PlaceForm[] {
+  static called(form: string, parts: Maybe[]): PlaceForm[] {
     return parts.map(part => {
       if (!part) { throw new Error(`${form}() wants a place at each end`); }
       if (!part.given && !this.fresh.has(part)) {
@@ -200,7 +217,8 @@ export class PlaceForms {
   private static under(p: PlaceForm, first: boolean): Laid {
     const { name } = p, bare = first && !p.given;
     return { ...p, in: this.within(name, first, bare, ''), out: this.within(name, first, bare, p.out),
-      places: p.places.map(x => ({ ...x, id: this.within(name, first, bare, x.id) })),
+      places: p.places.map(x => ({ ...x, id: this.within(name, first, bare, x.id),
+        ...x.realms ? { realms: x.realms.map(r => ({ ...r, id: this.realm(name, bare, r.id) })) } : {} })),
       run: this.moved(p.run, name, first, bare), off: this.moved(p.off, name, first, bare),
       vows: p.vows.map(v => ({ ...v, out: this.within(name, first, bare, v.out),
         places: v.places.map(x => this.within(name, first, bare, x)) })) };
@@ -208,6 +226,10 @@ export class PlaceForms {
   private static within(name: string, first: boolean, bare: boolean, id: string): string {
     if (!id) { return first ? '' : name; }
     return bare ? id : `${name}.${id}`;
+  }
+  // A realm is called by the part it is, though that be the first, whose way in is the whole's.
+  private static realm(name: string, bare: boolean, id: string): string {
+    return bare ? id : id ? `${name}.${id}` : name;
   }
   private static moved(ways: FormWay[], name: string, first: boolean, bare: boolean): FormWay[] {
     return ways.map(w => ({ ...w, a: this.within(name, first, bare, w.a), b: this.within(name, first, bare, w.b) }));
@@ -217,7 +239,7 @@ export class PlaceForms {
   // The way off one to what is aside from it, which its gate does not shut.
   private static off(a: Laid, b: Laid): FormWay { return { a: a.out, b: b.in, goes: b.enter ?? 'walk' }; }
   // A door by its name, with the role of the place its key is at where it is locked.
-  private static door(form: string, door: string, key?: string): Pick<FormWay, 'opens' | 'key'> {
+  static door(form: string, door: string, key?: string): Pick<FormWay, 'opens' | 'key'> {
     const opens = this.doors[door];
     if (!opens) { throw new Error(`${form}() knows no door ${String(door)}: ${Object.keys(this.doors).join(', ')}`); }
     if (key && opens !== 'unlocked') {
@@ -229,14 +251,14 @@ export class PlaceForms {
     return { opens, ...key ? { key } : {} };
   }
   // One of a form's places, by where it stands in it or by its role.
-  private static standing(a: PlaceForm, name: string): string {
-        const found = a.places.filter(p => this.id(p.id, a.name) === name);
+  static standing(word: string, a: PlaceForm, name: string): string {
+    const found = a.places.filter(p => this.id(p.id, a.name) === name);
     const of = found.length ? found : a.places.filter(p => p.role === name), said = this.told(a, of);
     if (of.length === 1) { return of[0]!.id; }
-    throw new Error(of.length ? `way() has ${of.length} places it may mean by ${name}: ${said}`
-      : `way() finds no ${name} in ${this.told(a, a.places)}`);
+    throw new Error(of.length ? `${word}() has ${of.length} places it may mean by ${name}: ${said}`
+      : `${word}() finds no ${name} in ${this.told(a, a.places)}`);
   }
-  private static told(a: PlaceForm, places: PlaceForm['places']): string {
+  static told(a: PlaceForm, places: PlaceForm['places']): string {
     return places.map(p => this.id(p.id, a.name)).join(', ');
   }
   private static along(parts: Laid[], way: (a: Laid, b: Laid) => FormWay): FormWay[] {
@@ -246,6 +268,15 @@ export class PlaceForms {
   private static aside(form: string, at: Laid, others: Laid[], way: (to: Laid) => FormWay): PlaceForm {
     const off = [...at.off, ...others.flatMap(x => [way(x), ...x.run, ...x.off])];
     return this.whole(form, [at, ...others], { run: at.run, off }, at);
+  }
+  // One more part, come to from one of a form's places, on that place's floor and in its realms (PlaceEvents).
+  static joined(form: string, a: PlaceForm, to: FormPlace, part: PlaceForm): PlaceForm {
+    const { given, ...bare } = a, realms = to.realms ?? [];
+    const [at, more] = this.laid([bare, part]) as [Laid, Laid];
+    const added: Laid = { ...more, places: more.places.map(p => ({ ...p, depth: p.depth + to.depth,
+      ...realms.length ? { realms: [...realms, ...p.realms ?? []] } : {} })) };
+    const made = this.aside(form, at, [added], x => ({ ...this.off(at, x), a: to.id }));
+    return given ? { ...made, given } : made;
   }
   private static whole(form: string, parts: Laid[], ways: Pick<PlaceForm, 'run' | 'off'>, end = parts.at(-1)!):
   PlaceForm {
