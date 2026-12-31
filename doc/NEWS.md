@@ -269,6 +269,9 @@ All of it, batch by batch, is in [the news of r5](architecture/mission-22/beta/n
 - **The page says when those here are more than the company can take** (OR-13856), which had stood on their own row alone.
 - **A life that had lost a sister begins again** (OR-14015): for a few hours it could not, where its first turn was the stranger who
   asks for help. And a push now runs the quick specs that read what it changed (OR-14013), so that its like is caught.
+- **The painted page is its painting and one quiet block** (OR-13798, DR-630): the place's name, what is told, and four rows, at the
+  lower right, or across the foot of a phone. The lenses, the compass, the map, the hour and the purse are behind one mark.
+  A row says only what it costs or risks; the rest is a second look away.
 
 ## Next to land
 
