@@ -36,6 +36,19 @@ export class Sights {
         by.box(box, of3(face, 0.86), 0.3, 0.06, 0.02); by.box(box, of3(face, 0.98), 1.1, 0.28, 0.02);
         by.box(box, [226, 190, 110], 1.3, 0.4, 0.02);
         return true;
+      // A broad bowl of iron on a step, heaped with coals: what a great room is lit by.
+      case 'greatfire': {
+        const r = Math.min(w, h) / 2;
+        by.round(cx, cy, r - 0.06, of3(face, 0.86), 0.16); by.round(cx, cy, r - 0.3, of3(face, 1.04), 0.3);
+        by.round(cx, cy, r - 0.42, [62, 60, 62], 0.72); by.round(cx, cy, r - 0.54, [36, 30, 28], 0.68);
+        for (let i = 0; i < 7 * w * w; i++) {
+          const far = (r - 0.66) * Math.sqrt(dice.next()), at = dice.next() * 6.283, hot = dice.next();
+          by.glow(cx + far * Math.cos(at), cy + far * Math.sin(at), 0.1 + 0.08 * dice.next(),
+            [190 + 65 * hot, 70 + 120 * hot, 26 + 70 * hot], 0.72 + 0.3 * (1 - far / r));
+        }
+        by.light(cx, cy, 1.25, 4.5 + 3 * w);
+        return true;
+      }
       case 'bell':
         by.round(cx, cy, w / 2 - 0.1, [96, 70, 48], 0.3);
         for (let i = 0; i < 6; i++) {

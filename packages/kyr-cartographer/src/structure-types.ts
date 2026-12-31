@@ -64,7 +64,8 @@ export interface StructureWay {
 export interface StructureMark {
   at: readonly Point[]; lies: 'inlay' | 'carpet' | 'tile' | 'water' | 'lava' | 'ice' | 'grass' | 'planks' | 'steps'
     | 'path' | 'earth';
-  tone?: number; line?: true; wide?: number;
+  // through: how much of the floor under it is seen, of one, where that is more than a little.
+  tone?: number; line?: true; wide?: number; through?: number;
 }
 // What only a building kept as a record has standing in it or about it: what grows; what a house has, and what a
 // workshop; and what is a sight in itself.
@@ -72,6 +73,6 @@ export type StructureThing = FixtureKind | 'tree' | 'cypress' | 'plant' | 'fir' 
   | 'hedge' | 'flowers' | 'lily' | 'koi' | 'rock' | 'fountain'
   | 'piano' | 'billiard' | 'sofa' | 'greatbed' | 'books' | 'candles' | 'lantern' | 'panel' | 'console' | 'tank'
   | 'turbine' | 'machine' | 'pipe' | 'cage' | 'coffin'
-  | 'greatthrone' | 'idol' | 'figure' | 'obelisk' | 'crystal' | 'iceform' | 'fallen' | 'bell' | 'orrery';
+  | 'greatthrone' | 'idol' | 'figure' | 'obelisk' | 'crystal' | 'iceform' | 'fallen' | 'bell' | 'orrery' | 'greatfire';
 // room: none, where it stands outside on the land.
 export interface StructureFixture { id?: string; kind: StructureThing; room?: string; at: Box; facing: Side }

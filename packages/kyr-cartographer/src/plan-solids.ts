@@ -30,7 +30,7 @@ export class PlanSolids {
   // What is not told of leaves a little all round it.
   private static readonly little = [0.1, 0.1, 0.1, 0.1] as const;
   static foot({ kind, at: [x, y, w, h], facing }: Pick<PlanFixture, 'kind' | 'at' | 'facing'>): Box {
-    const r = this.round[kind];
+    const r = kind === 'greatfire' ? Math.min(w, h) / 2 - 0.1 : this.round[kind];
     if (r) { return [x + w / 2 - r, y + h / 2 - r, r * 2, r * 2]; }
     // A seat is as wide on one square as on two.
     const narrow = kind === 'throne' && (facing % 2 ? w : h) < 2 ? 0.5 : 0;
@@ -70,7 +70,7 @@ export class PlanSolids {
   // Everything that stands or lies in the rooms, the farther back before the nearer.
   static of(plan: FloorPlan): Solid[] {
     return plan.fixtures.map(f => ({ ...f, foot: this.foot(f), high: this.high[f.kind] ?? 0,
-      ...this.round[f.kind] ? { round: true as const } : {} }))
+      ...this.round[f.kind] || f.kind === 'greatfire' ? { round: true as const } : {} }))
       .sort((a, b) => a.foot[1] + a.foot[3] - b.foot[1] - b.foot[3]);
   }
 }

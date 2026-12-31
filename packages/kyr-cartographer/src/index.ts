@@ -1,3 +1,4 @@
+export { Chance } from './chance';
 export { FloorPlanner } from './floor-planner';
 export { Ground } from './ground';
 export { PlanBuilt } from './plan-built';
