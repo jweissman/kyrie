@@ -24,7 +24,9 @@ export class Brush {
   canopy?: Field;
   readonly glow: Uint8Array;
   private readonly cover: Cover;
-  constructor(readonly wide: number, readonly tall: number, readonly from: Laid) {
+  // crisp: every point is wholly under a shape or not at all, for what is painted larger than it is shown.
+  constructor(readonly wide: number, readonly tall: number, readonly from: Laid,
+    private readonly crisp = false) {
     this.paint = new Float32Array(wide * tall * 4);
     this.high = new Float32Array(wide * tall);
     this.glow = new Uint8Array(wide * tall);
@@ -125,7 +127,7 @@ export class Brush {
     const [flat, off, falls] = [high! * unit, domed ? (y + 0.5 - domed[1]) ** 2 : 0, domed
       ? (high! - to!) * unit / domed[2] : 0];
     for (let x = low, s = y * this.wide + low; x <= most; x++, s++) {
-      const c = cover[x]! * dark;
+      const c = (this.crisp ? cover[x]! >= 0.5 ? 1 : 0 : cover[x]!) * dark;
       cover[x] = 0;
       if (c <= 0.004) { continue; }
       if (clear) { paint[s * 4 + 3]! *= 1 - c; continue; }

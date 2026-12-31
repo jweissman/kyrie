@@ -1,6 +1,6 @@
-import { PlanChecks, PlanRelief, PlanStops, PlanWalked, Reach, Runs, StructurePlan, StructureWalked, type FloorPlan,
-  type Picture } from 'kyr-cartographer';
-import type { Arena, ArenaSheet, Spawn } from './arena-types';
+import { LooseThings, PlanChecks, PlanRelief, PlanStops, PlanWalked, PointedAt, Reach, Runs, StructurePlan,
+  StructureWalked, type FloorPlan, type Picture } from 'kyr-cartographer';
+import type { Arena, ArenaSheet, Laid, Spawn } from './arena-types';
 
 // An arena as it is played in and painted: its grids and measures, found with nothing drawn; what is wrong with it as a
 // place to fight; and its painting, all at once or a part at a time.
@@ -8,16 +8,17 @@ export class ArenaSheets {
   // So many points to a square, and it is looked at from close by.
   private static readonly near = 30;
   static plan({ record }: Arena): FloorPlan { return StructurePlan.of(record); }
-  static of(arena: Arena): ArenaSheet {
-    const plan = this.plan(arena), { record, start, key, kind, name, asks } = arena;
-    const stops = this.stops(arena, plan), { step, bolt, fine } = stops;
-    const two = new Reach(stops, 2), far = two.from(start), [wide, tall] = record.size;
-    const spawns = arena.spawns.map(({ at, facing }): Spawn =>
-      ({ at, facing, ...far[two.point(at)]! >= 0 && { wide: true } }));
-    return { key, kind, name, asks, spawns, start: { at: start }, wide, tall, fine, step: Runs.of(step),
-      bolt: Runs.of(bolt), box: PlanRelief.box(plan) };
+  static laid({ record, ...arena }: Arena): Laid { return { ...arena, plan: StructurePlan.of(record) }; }
+  static of(arena: Arena): ArenaSheet { return this.sheet(this.laid(arena)); }
+  static sheet({ plan, start, stops, spawns, ...arena }: Laid): ArenaSheet {
+    const { floor, loose } = LooseThings.apart(plan), { step, bolt, fine } = this.stops({ stops }, floor);
+    // Whoever is so broad comes in there with everything in its place.
+    const two = new Reach(this.stops({ stops }, plan), 2), far = two.from(start), { width: wide, height: tall } = plan;
+    return { ...arena, start: { at: start }, wide, tall, fine, step: Runs.of(step), bolt: Runs.of(bolt),
+      spawns: spawns.map((s): Spawn => ({ ...s, ...far[two.point(s.at)]! >= 0 && { wide: true } })), loose,
+      pointed: PointedAt.all(plan), box: PlanRelief.box(plan) };
   }
-  private static stops({ stops }: Arena, plan: FloorPlan): PlanStops {
+  private static stops({ stops }: { stops?: Arena['stops'] | undefined }, plan: FloorPlan): PlanStops {
     return PlanStops.of(plan, stops ? { stops } : {});
   }
   // In words; nothing where it can be fought in: every way of it true, nowhere on it that a body of one square or of
@@ -44,6 +45,9 @@ export class ArenaSheets {
     return this.painted(this.plan(arena), unit, part);
   }
   static painted(plan: FloorPlan, unit: number, part?: Picture['box']): Picture {
-    return new PlanRelief(plan, unit, { ...part && { part }, close: unit >= this.near }).picture();
+    return this.relief(plan, unit, part).picture();
+  }
+  static relief(plan: FloorPlan, unit: number, part?: Picture['box']): PlanRelief {
+    return new PlanRelief(plan, unit, { ...part && { part }, close: unit >= this.near });
   }
 }

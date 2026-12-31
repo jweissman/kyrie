@@ -30,6 +30,12 @@ export class PointedAt {
     standing.sort((a, b) => b.at[1] + b.at[3] - a.at[1] - a.at[3]);
     return [...standing, ...of.ways(), ...plan.rooms.map(r => of.room(r))].filter(p => p.outline.length > 2);
   }
+  // The name of one thing on it; and how high one stands as it is drawn, in squares.
+  static named(plan: FloorPlan, f: PlanFixture): string { return new PointedAt(plan).called(f); }
+  static high(plan: FloorPlan, f: PlanFixture): number { return new PointedAt(plan).thing(f).high ?? 0; }
+  private called({ kind, room, at: [x, y], of }: PlanFixture): string {
+    return of === undefined ? this.name(kind, [x, y], room) : `${room === undefined ? '' : `${room}/`}${of}`;
+  }
   // Told from the corner of the room, or of the plan, which stay as they are whatever is added.
   private name(kind: string, [x, y]: Point, room?: string): string {
     const [left, top] = room === undefined ? this.plan.from : this.rooms.get(room)!.at;
@@ -40,7 +46,7 @@ export class PointedAt {
     const { kind, room, at, of, why } = f, [x, y, w, h] = at, own = room === undefined ? {} : { room };
     const { outline, high } = this.painted([x - 2, y - 3, w + 4, h + 5],
       (on, lies) => { Things.one(this.plan, f, on, lies); });
-    return { name: of === undefined ? this.name(kind, [x, y], room) : `${room === undefined ? '' : `${room}/`}${of}`,
+    return { name: this.called(f),
       what: 'thing', kind, ...own, ...of !== undefined && { of }, at,
       outline: outline.length > 2 ? outline : PlanWalls.box([x, y], [x + w, y + h]), ...high && { high },
       why: why ?? { by: this.plan.shapes ? 'record' : 'use' } };

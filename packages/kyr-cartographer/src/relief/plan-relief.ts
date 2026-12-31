@@ -121,9 +121,15 @@ export class PlanRelief {
     const far = !shapes || shapes.land === 'under' ? 3 : shapes.marks.some(m => m.lies === 'ground') ? 9 : 5;
     return [x - far, y - far, w + 2 * far, h + 2 * far];
   }
+  // So much of the plan as its picture is of.
+  get seen(): Box {
+    const { part, sheet: { from: { left, top, across, down } } } = this;
+    return part ?? [left, top, across, down];
+  }
   // here: the room the company is in, lit by its lantern. sun: how much of it there is outside, where coloured glass
   // lights a room.
   picture(here?: string, sun = 1): Picture {
+
     const { sheet: { wide, tall, unit, from }, part } = this;
     const { rgba } = new Raised(this, this.lamplight.lantern(this.plan, here), sun);
     Rooted.over(rgba, this);
