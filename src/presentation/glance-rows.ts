@@ -1,4 +1,5 @@
 import { Affordances } from './affordances';
+import { AimAnswer } from './aim-answer';
 import { AimAside } from './aim-aside';
 import { Charge } from './charge';
 import { DoableJourneys } from './doable-journeys';
@@ -52,9 +53,10 @@ export class GlanceRows {
   static spent(rows: Candidate[], { campaign, screen, reading, s }: GlancePage): Candidate[] {
     return Spent.mark(campaign, screen, { idle: reading.idle, aimed: !!s.aimed }, rows);
   }
-  // What stands beside the aim takes from a row what it is led for (AimAside.strip).
+  // What stands beside the aim takes from a row what it is led for (AimAside.strip); not while an act here moves it on
+  // at no danger, which then comes first (AimNeeds.aside).
   static aside(rows: Candidate[], { aside, screen }: GlancePage): Candidate[] {
-    return aside ? rows.map(c => AimAside.strip(c, screen, aside.room)) : rows;
+    return aside && !AimAnswer.atHand(rows) ? rows.map(c => AimAside.strip(c, screen, aside.room)) : rows;
   }
   // At the opening the four are the charge's (see Charge); the place's lenses and ways hold the rest as ever.
   static charged(rows: Candidate[], { campaign, screen, arrival }: GlancePage): Candidate[] {

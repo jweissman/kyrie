@@ -27,6 +27,7 @@ import { Outing } from './outing';
 import { Outmatched } from './outmatched';
 import { Promotion, type Candidate } from './promotion';
 import { SiteOutsides } from './site-outsides';
+import { WalkRows } from './walk-rows';
 import type { Recourse } from '../process';
 
 // What the company needs before its aim's way on, each a rule of the aim's order (AimOrder).
@@ -37,7 +38,9 @@ export class AimNeeds {
       acting: c.bearing, past: c.round.bind(c),
       // A way that will clear of itself is waited for somewhere else, as is said with it (threatened).
       ...c.lead.clears ? {} : { beyond: Guarded.hostile.bind(Guarded, c.campaign, c.here) },
-      held: c.stand.stand.ways.some(w => !!w.guarded && w.to === c.lead.next[0]) });
+      held: c.stand.stand.ways.some(w => !!w.guarded && w.to === c.lead.next[0]),
+      out: () => WalkRows.out(c.campaign) });
+    if (at?.out) { return AimAnswer.stands([Promotion.wayOut(at.out)], at.said); }
     return this.interim(c, at && !at.step ? { said: AimShutNow.threatened(c, at.said) } : at);
   }
   // One of the company down (AimCare).
@@ -102,8 +105,7 @@ export class AimNeeds {
   // first, for it needs nobody. The box a map had marked lay dug up, and the page asked for a companion to a fight that
   // was not there (impatient-presser-v3-9, P12; OR-12677).
   private static ready(c: AimCase, help: Recourse): boolean {
-    return help.by !== 'band' && help.by !== 'keeper' && c.able.some(x => !x.exit && x.whys.includes('advance')
-      && !x.marks.some(m => AimAnswer.grave.includes(m.kind)));
+    return help.by !== 'band' && help.by !== 'keeper' && AimAnswer.atHand(c.able);
   }
   private static helper(c: AimCase): Promoted | undefined {
     const led = c.acts.find(a => a.why === 'help' || c.cands.some(x => x.choice === a.choice && x.whys.includes('help')));
@@ -112,8 +114,11 @@ export class AimNeeds {
   }
   // Set aside while a keeper met bars its way (AimAside): no step, and the need says why. What leads for its own sake
   // stays; with nothing but the bare ways on, the way toward the nearest town, where the notice or the next true lead
-  // is (the coordinator's call on OR-411: not to and fro outside; see AimInstead.besides).
+  // is (the coordinator's call on OR-411: not to and fro outside; see AimInstead.besides). Never over an act here that
+  // moves it on at no danger: a tally-stick found and to be picked up, a cleric had been told for seventeen presses
+  // that her aim waited on the rats of the next room (OR-14092).
   static aside(c: AimCase): Answer | undefined {
+    if (AimAnswer.atHand(c.able)) { return undefined; }
     return HandsSought.step(c) ?? (c.at.aside ? AimInstead.grown(c, AimInstead.said(c, c.at.aside)) : undefined);
   }
   // In the dark with nothing to see by and nothing to light, no way on into the dark is the aim's step: the way toward

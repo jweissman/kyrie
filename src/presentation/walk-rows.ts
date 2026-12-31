@@ -1,6 +1,8 @@
+import type { CampaignView } from '../campaign-view';
 import type { Reading } from './affordances';
 import { DailyNeeds } from './daily-needs';
 import type { Why } from './glance-types';
+import { Itineraries } from './itinerary';
 import { Marks } from './marks';
 import type { Candidate } from './promotion';
 import type { Screen } from './screen-types';
@@ -29,6 +31,13 @@ export class WalkRows {
   // Whether the hour come to is worth its words: never from room to room of one site: a loaded company at half its
   // pace had read on every row of a tomb that it was night, and would be still (OR-14035).
   private static long(d: Walk): boolean { return d.minutes > 10 && (!d.site || !!d.out); }
+  // The walk out of the site the company stands in, by its rooms still open, as a row, whatever else the page has put
+  // away while somebody warns the company off (Engaged.screen); none where it is not open.
+  static out(campaign: CampaignView): Candidate | undefined {
+    const d = Itineraries.around(campaign).find(w => w.out);
+    return d && { choice: `travel:${d.id}`, command: `travel:${d.id}`, label: `${this.towards(d)} ${d.name}`,
+      kind: 'travel', whys: ['out'], order: 0, marks: [], minutes: d.minutes };
+  }
   // One word for it on every client's page: the page had said "To the church" of the walk out of a cellar that its
   // compass and the terminal said "Out to" of (OR-13483).
   static towards(d: Pick<Walk, 'descent' | 'out'>): string { return d.descent ? 'Down to' : d.out ? 'Out to' : 'To'; }

@@ -663,7 +663,7 @@
     "test/small/gold-rests-hurt.test.ts": 2541,
     "test/small/gold-site-rest.test.ts": 3319,
     "test/small/gold-site.test.ts": 274,
-    "test/small/gold-standoff.test.ts": 57,
+    "test/small/gold-standoff.test.ts": 2,
     "test/small/gold-step-room.test.ts": 550,
     "test/small/gold-stops.test.ts": 2609,
     "test/small/gold-strides.test.ts": 615,
@@ -1612,6 +1612,7 @@
     "test/small/writers.test.ts": 101,
     "test/small/yard.test.ts": 719,
     "test/small/zx-depth-said.test.ts": 9,
-    "test/small/zx-light.test.ts": 105
+    "test/small/zx-light.test.ts": 105,
+    "test/small/aim-at-hand.test.ts": 209
   }
 }

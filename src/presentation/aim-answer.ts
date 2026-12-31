@@ -46,6 +46,11 @@ export class AimAnswer {
   static readonly either = 'How it ends is yours to choose.';
   static open(said: string): boolean { return said === this.forked || said === this.either; }
   static risky(c: Pick<Candidate, 'marks'>): boolean { return c.marks.some(m => this.grave.includes(m.kind)); }
+  // Whether an act here moves the aim on, now and at no danger, and is no way or journey.
+  static atHand(cands: readonly Candidate[]): boolean {
+    return cands.some(c => !c.exit && c.kind !== 'travel' && c.whys.includes('advance') && !this.risky(c)
+      && !c.barred && !c.held && !c.spent);
+  }
   // An act gold and first, what else led after it, with what is said beside it. walk: the walk it begins, which is gold
   // in its place (AimStride).
   static gold(acts: Promoted[], step: Candidate, said?: string, walk: Candidate = step): Said {

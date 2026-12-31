@@ -13,14 +13,17 @@ import type { Promoted } from './glance-types';
 // is a fight the company could lose, which the gold never leads into (PB-16b, GoldPath's grave), what bars the way is
 // said.
 // What leads: the answer made the aim's step, gold, and what is said; or, with none, only what bars the way (a need).
-export type Standoff = { step?: Candidate; said: string };
+// out: led plain, where it is all there is to do.
+export type Standoff = { step?: Candidate; out?: Candidate; said: string };
 export class AimStandoff {
   // acting: the offered acts that act on the aim's step (AimActing.of); grave: the marks never led in gold;
   // past: the act that makes the way on past the threat safe, where there is one (SnareRound); held: whether the way to
-  // the aim's step is one the threat stands across; beyond: whether whoever warns it off is beyond the company.
+  // the aim's step is one the threat stands across; beyond: whether whoever warns it off is beyond the company; out:
+  // the walk out of the site it stands in, whole.
   static of(screen: Screen,
     at: { acts: Promoted[]; cands: Candidate[]; acting: Candidate[]; grave: readonly string[];
-      past?: () => Candidate | undefined; held?: boolean; beyond?: () => boolean }): Standoff | undefined {
+      past?: () => Candidate | undefined; held?: boolean; beyond?: () => boolean;
+      out?: () => Candidate | undefined }): Standoff | undefined {
     const threat = Engaged.threat(screen);
     if (!threat || !screen.warned) { return undefined; }
     const gold = at.acts.find(a => a.continues), own = gold && at.cands.find(c => c.choice === gold.choice);
@@ -48,9 +51,15 @@ export class AimStandoff {
     // Nor is one said to let nobody by where a way out of the place is open past it, which it does not hold
     // (impatient-presser-v3-4, P94: the swift beetles "will not let you by", and the next press walked past them).
     // One that stands across the aim's own way is said to, whatever way is open back out (OR-12515).
-    return !at.held && at.cands.some(c => c.kind === 'way' && !!c.exit && this.answers(c))
-      ? { said: `${who} ${many ? 'warn' : 'warns'} you off here, but ${many ? 'do' : 'does'} not bar the way out.` }
-      : { said: `${who} ${many ? 'stand' : 'stands'} in your aim's way, and will not let you by.` };
+    // With nothing led that is done to the threat, or goes from it, the walk out leads, plain as any journey here:
+    // between cave hounds that would have her gone and a room of spiders she might fall to, a cleric bound for her bed
+    // was told that the hounds would let nobody by, and led nowhere, the way out to the church on the page (OR-14093).
+    const led = new Set(at.acts.map(a => a.choice));
+    const met = at.cands.some(c => led.has(c.choice) && (c.kind === 'way' || this.at(c, subjects)));
+    const out = met ? undefined : at.out?.(), leads = out ? { out } : {};
+    return !at.held && (out || at.cands.some(c => c.kind === 'way' && !!c.exit && this.answers(c)))
+      ? { ...leads, said: `${who} ${many ? 'warn' : 'warns'} you off here, but ${many ? 'do' : 'does'} not bar the way out.` }
+      : { ...leads, said: `${who} ${many ? 'stand' : 'stands'} in your aim's way, and will not let you by.` };
   }
   // Offered while engaged: neither a step across the country nor a journey (Engaged.rows).
   private static answers(c: Candidate): boolean {

@@ -64,6 +64,15 @@ describe('the gold while a threat stands the company off', () => {
     expect(of([on, attack, out, stand])).toEqual({ said: 'A boar warns you off here, but does not bar the way out.' });
     expect(of([on, attack, { ...out, barred: true }, stand])?.said).toContain('will not let you by');
   });
+  // Between cave hounds and a room of spiders, nothing led but the looks at what lay there, a cleric had been led
+  // nowhere, the way out to the church on her page (OR-14093, talirawe's).
+  it('is on nothing where all that is left is to walk out, and that walk leads', () => {
+    const lamp = cand('lamp#look', 'act', { whys: ['spoils'] }), walk = cand('travel:church', 'travel', { whys: ['out'] });
+    const at = (led: Candidate[]) => AimStandoff.of(screen, { acts: led.map(c => ({ ...gilt(c), continues: undefined })),
+      cands: [on, attack, lamp, stand], acting: [], grave: AimContinuity.grave, out: () => walk });
+    expect(at([lamp])).toEqual({ out: walk, said: 'A boar warns you off here, but does not bar the way out.' });
+    expect(at([attack])?.out).toBeUndefined();
+  });
   it('leaves the gold where the aim\'s step is itself an answer, and where nothing stands the company off', () => {
     const way = cand('exit:on', 'way', { whys: ['toward'], exit: 'exit:on' });
     expect(of([way, attack, stand], [gilt(way)])).toBeUndefined();
