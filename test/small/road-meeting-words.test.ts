@@ -12,7 +12,9 @@ import { join } from 'node:path';
 // as a plan names them ({who}).
 const template = readFileSync(join(import.meta.dir, '../../data/origins/prologue.kyrt'), 'utf8');
 interface Meeting { who: string; name: string; text: string; answers: string[] }
-const told = template.split(/^--- (?=\w)/m).filter(s => /^(road|turn) .*\n[^]*Observe meeting/.test(s));
+// Each option with all its sections (one written only for some turns: "--- turn word if errand").
+const parts = Map.groupBy(template.split(/^--- (?=\w)/m), s => /^\w+ \w+/.exec(s)?.[0] ?? '');
+const told = [...parts.values()].map(of => of.join('\n')).filter(s => /^(road|turn) .*\n[^]*Observe meeting/.test(s));
 const meetings = (): Meeting[] => told.map(section => {
   const who = /^\w+ (\w+)/.exec(section)![1]!;
   const near = /Observe meeting near (\w+)/.exec(section)![1]!;

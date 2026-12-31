@@ -35,7 +35,8 @@ const opening = z.enum(StockOpenings.named)
 const words = z.string().trim().min(1).regex(new RegExp(String.raw`^[^{}"\\${controls}]+$`));
 const turn = z.strictObject({ id: z.enum(FirstTurns.ids), who: name.optional(), role: words.max(80).optional(),
   pronouns: z.enum(['she', 'he', 'they']).optional(), other: name.optional(), what: words.max(100).optional(),
-  where: words.max(60).optional(), happened: words.max(280).optional(), found: words.max(280).optional() })
+  where: words.max(60).optional(), happened: words.max(280).optional(), found: words.max(280).optional(),
+  then: words.max(160).optional() })
   .describe('What the life opens on: one person who wants one thing (plan_story lists them, and says what each word is for). What is left out is drawn');
 const country = z.object({ terrain: word.optional(), people: word.optional(), faith: word.optional(),
   adventures: z.array(word).min(1).max(4).describe('Scenario ids placed first (plan_story lists them)')

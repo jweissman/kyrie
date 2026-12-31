@@ -53,11 +53,17 @@ export class FirstTurns {
   static places(id: string, region: Region): { name: string; kind: string }[] {
     return this.sends(id, region) ? [{ name: this.vault, kind: 'crypt' }] : region.sites;
   }
+  // Whether a turn leads somewhere: every one does but one in a plan's own words that names nowhere, which is done
+  // where they stand.
+  private static errand(turn: FirstTurn): boolean {
+    return !!turn.where || !(turn.happened ?? turn.what) || !this.options().some(o => o.option === turn.id
+      && this.said(o, 'thenhere').length > 0);
+  }
   // What a plan with a matter of its own has left unsaid, where somebody will go to look.
   static unsaid(turn: FirstTurn): string | undefined {
     const looked = this.options().some(o => o.option === turn.id && this.said(o, 'barefound').length > 0);
     return looked && !turn.found && (turn.happened ?? turn.what)
-      ? 'nothing is said of what is there to be found, and so nothing will be; say it as found' : undefined;
+      ? 'nothing is said of what comes of it, or is there to be found, and so nothing will be; say it as found' : undefined;
   }
   private static readonly vault = 'the vault under the church';
   private static sends(id: string, region: Region): boolean {
@@ -90,11 +96,11 @@ export class FirstTurns {
   private static lines(turn: FirstTurn, { region, settlement, key, approach, inn }: Into) {
     const refused = this.refused(turn, region);
     if (refused) { throw new Error(`Invalid turn: ${refused}`); }
-    const place = this.place(region, turn.where) ?? this.near(region, settlement, key);
+    const place = this.errand(turn) ? this.place(region, turn.where) ?? this.near(region, settlement, key) : undefined;
     const drawn = this.drawn(turn, region, `${key}:${turn.id}`);
     const values: Values = { approach, inn, home: settlement.name,
       folk: region.ancestry, ...drawn, waits: drawn.creature ? 'here' : `at {${inn}}`,
-      ...place ? { where: place.name, whereup: this.up(place.name) } : {} };
+      ...place ? { where: place.name, whereup: this.up(place.name), errand: 'errand', ...drawn.found ? { looked: 'looked' } : {} } : {} };
     const sections = this.template.sections.filter(s =>
       (s.group === 'base' || s.group === 'turnbase' || s.group === 'turn' && s.option === turn.id) && (!s.when || values[s.when])
       && (!s.unless || !values[s.unless]));
@@ -110,9 +116,12 @@ export class FirstTurns {
     const other = new Draw(`${key}:other`).pick(['she', 'he'] as const);
     const names = this.named(region, key, `${as}:who ${other}:other`);
     const role = turn.role ?? new Draw(`${key}:role`).pick(this.said(option, 'role')), who = turn.who ?? names.who!;
-    return { ...forms, es: forms.s ? 'es' : '', as, theyup: this.up(forms.they), who, name: this.called(who),
+    // Told already in what has happened, they are not said over again as they speak.
+    const told = turn.happened?.toLowerCase().includes(this.head(role).at(-1)!) ? `${this.up(forms.they)} turn${forms.s}`
+      : `${this.up(role)}${this.aside(role)} turns`;
+    return { ...forms, turner: told, es: forms.s ? 'es' : '', as, theyup: this.up(forms.they), who, name: this.called(who),
       other: turn.other ?? names.other!.split(' ')[0]!, role, rolec: `${role},`,
-      rolecup: `${this.up(role)}${/, (?:who|whose|which|with|now|once|come|from)\b/.test(role) ? ',' : ''}`,
+      rolecup: `${this.up(role)}${this.aside(role)}`,
       ...this.matter(option, turn, key), ...this.kind(role, region.ancestry) };
   }
   // What is the matter, what has happened and what there is to be found: all of one row of the option's, or as a plan
@@ -120,23 +129,30 @@ export class FirstTurns {
   private static matter(option: KyrSection, turn: FirstTurn, key: string): Values {
     const rows = this.said(option, 'what'), row = new Draw(`${key}:what`).pick(rows.map((_, i) => i));
     const { what: asked, happened, found } = this.row(option, turn, row), what = asked!.replace(/[.?!]+$/, '');
+    const then = turn.then ?? this.said(option, this.errand(turn) ? 'then' : 'thenhere')[0];
     return { what, whatup: this.up(what), ...happened ? { happened: this.sentence(happened) } : {},
-      ...found ? { found: this.sentence(found) } : {} };
+      ...found ? { found: this.sentence(found) } : {}, ...then ? { then: this.sentence(then) } : {} };
   }
   private static row(option: KyrSection, turn: FirstTurn, row: number): Pick<FirstTurn, 'what' | 'happened' | 'found'> {
-    const own = [turn.what, turn.happened, turn.found].some(Boolean);
+    const own = [turn.what, turn.happened, turn.found].some(Boolean), here = !this.errand(turn);
     return Object.fromEntries((['what', 'happened', 'found'] as const).map(word => [word, turn[word]
-      ?? (own ? this.said(option, `bare${word}`)[0] : undefined) ?? this.said(option, word)[row]]));
+      ?? (own ? this.said(option, here && word === 'found' ? 'barehere' : `bare${word}`)[0] : undefined)
+      ?? this.said(option, word)[row]]));
   }
   // What they are of the peoples and the creatures, where a plan's word for them says it: a goblin with a stall, a
   // wolf who can speak; and not a wolf-hunter. A creature stays where it is met, and walks with nobody.
   private static kind(role: string, folk: string): Values {
-    const words = role.toLowerCase().split(/,? (?:who|whose|with|in|of|from|at|by|that|and|on|to)\b/)[0]!
-      .replaceAll('-', '_').split(/[^a-z_]+/), last = words.at(-1)!;
+    const words = this.head(role).map(w => w.replaceAll('-', '_')), last = words.at(-1)!;
     const people = words.find(w => Object.hasOwn(Canon.ancestries, w));
     const creature = !people && Object.hasOwn(Canon.species, last) ? last : undefined;
-    return { people: people ?? folk, kind: creature ? `Species ${creature}.` : `Ancestry ${people ?? folk}.`,
-      ...creature ? { creature } : {} };
+    return { people: people ?? folk, ...creature ? { creature } : {} };
+  }
+  // The words of what somebody is, before anything said of them; and the stop after what is said so.
+  private static head(role: string): string[] {
+    return role.toLowerCase().split(/,? (?:who|whose|with|in|of|from|at|by|that|and|on|to)\b/)[0]!.split(/[ ,]+/);
+  }
+  private static aside(role: string): string {
+    return /, (?:who|whose|which|with|now|once|come|from)\b/.test(role) ? ',' : '';
   }
   // Their names, of the country's people: none that anybody here has, nor a family's here, as long as there is another.
   private static named(region: Region, key: string, roster: string): Record<string, string> {

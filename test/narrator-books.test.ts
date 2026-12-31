@@ -197,12 +197,23 @@ describe('a first turn in a plan\'s own words', () => {
     await j.perform(j.choices().find(c => c.command.includes('word_told'))!.command);
     expect(j.screen().purse.coin).toBe(had + 6);
   }, 60000);
+  it('is done where they stand, where it leads nowhere, and answered in the plan\'s words', async () => {
+    const j = await Narrator.on({ id: 'word', who: 'Captain Brandt', role: 'the captain of the fort, who cannot read', pronouns: 'he',
+      happened: 'The captain of the fort puts a sealed order into your hand', what: 'read it to me',
+      found: 'It says that the fort is to be given up, and nobody is to be told', then: 'Read me that again' });
+    // Told in what has happened, he is not told over again.
+    expect(Narrator.meeting(j).text).toContain('into your hand. He turns to you. ‘I am Captain Brandt,’');
+    await j.perform(j.choices().find(c => c.command.includes('word_take'))!.command);
+    expect(j.latest).toContain('It says that the fort is to be given up, and nobody is to be told. ‘Read me that again.’');
+    await Narrator.inn(j);
+    expect(j.choices().map(c => c.label)).toContain('Ask Captain Brandt whether he would come with you');
+  }, 60000);
   it('is what a plan is given whose turn is like none of the table\'s, and it is told what it has left unsaid', async () => {
     const table = new Narrator(), who = { who: 'Captain Brandt', role: 'the captain of the fort, who cannot read' };
     const { refused, start } = await table.call<{ refused: { why: string }[]; start: { turn: FirstTurn } }>('plan_story',
       { seed: 's0', turn: { id: 'the player is handed a sealed order', ...who, where: 'Rockgate' } });
     expect(start.turn).toEqual({ id: 'word', ...who, happened: 'the player is handed a sealed order', where: 'the vault under the church' });
-    expect(refused.map(r => r.why).join('; ')).toMatch(/no first turn here is that.*nothing is said of what is there.*begins in a village/);
+    expect(refused.map(r => r.why).join('; ')).toMatch(/no first turn here is that.*nothing is said of what comes of it.*begins in a village/);
   }, 60000);
 });
 

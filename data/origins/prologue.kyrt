@@ -387,7 +387,7 @@
 --- turnbase if where
   Place turnplace "The place spoken of" is room.
   Entity turnnamed: fact "Where it is". Entity turnfound: fact "The way there".
---- turnbase if found
+--- turnbase if looked
   // What is there, for whoever was asked to go and see: found by looking, not by coming to the place.
   Entity turntruth: fact "You looked about {where} for {who}. {found}".
   Action turn_look "Look about the place for {name}" at turnplace {
@@ -733,8 +733,8 @@
     Speaker wreck_friend.
     Requires able(actor) and company(actor) and at(actor, site) and at(wreck_friend, site) and not answered(actor).
     Time 40 minutes.
-    On success { Assert answered(actor). Assert wayIn(wreck_late). Assert knows(actor, wreck_late). Retract at(wreck_other, unseen). Assert at(wreck_other, site). Retract state(wreck_other, whole). Assert state(wreck_other, hurt). Give lantern to actor. }
-    Result "You come back with four people and a rope. {other} is out within minutes, with one arm broken from the wait. {name} gives you the wreck's own lantern. 'You ran,' {they} say{s}.".
+    On success { Assert answered(actor). Assert wayIn(wreck_late). Assert knows(actor, wreck_late). Retract at(wreck_other, unseen). Assert at(wreck_other, site). Retract state(wreck_other, whole). Assert state(wreck_other, hurt). Give rope to actor. }
+    Result "You come back with four people and a rope. {other} is out within minutes, with one arm broken from the wait. {name} gives you the rope. 'You ran,' {they} say{s}.".
   }
   Topic wreck_take with wreck_friend "Take the purse and go" when not answered(actor) once {
     Says "There is a purse in the grass, and four coins in it. {name} sees you put it away. {theyup} go{es} on digging.".
@@ -768,9 +768,9 @@
     Says "'{whereup},' says {other}. 'We were paid to go there and not to ask.' {name} tells you the way.".
     On discuss { Assert knows(actor, turnnamed). Assert knows(actor, turnfound). }
   }
---- turn word 2 if where
+--- turn word 2
 >> title Something has happened
->> about In your own words. happened is what has just happened, a sentence or two said to the player as "you"; {who} is there, and what is what {they} ask{s} of the player, as words that follow "Will you"; {where} is where it leads, by its name in the country, and found is what is really there to be found, in a sentence or two.
+>> about In your own words. happened is what has just happened, a sentence or two said to the player as "you"; {who} is there, and what is what {they} ask{s} of the player, as words that follow "Will you"; found is what comes of it, in a sentence or two. With {where}, a place of the country by its name, {they} send{s} the player there, and found is what is there to be found; without, it is done where they stand, and found is what comes of doing it. then is what {who} says when it is told or done.
 >> role a roadmender
 >> role a reeve
 >> role a midwife
@@ -785,24 +785,23 @@
 >> what find out whose hand was on the ropes
 >> found There is an end of bell-rope here, neatly coiled, and a child's glove beside it.
 >> barewhat go and see what is behind it
+>> then Now I know, and I know who went.
+>> thenhere I will not forget who stopped.
 >> barefound You look into every corner of it. There is nothing here but the place itself.
+>> barehere You do it, and it takes the best part of an hour. Nobody else comes by.
   Person word_asker "{who}" at {approach} {
-    Role "{role}". {!kind} Peaceable. Pronouns {as}. Manner compassionate.
+    Role "{role}". Peaceable. Pronouns {as}. Manner compassionate.
+--- turn word if creature
+    Species {creature}.
+--- turn word unless creature
+    Ancestry {people}.
+--- turn word if errand
     Greets "'Have you been to {where}?' says {name}." when wordTaken(party) and not knows(party, turntruth).
+--- turn word
   }
-  Relation wordTaken(group).
-  Observe meeting near word_asker when not answered(party) "{happened} {rolecup} turns to you. 'I am {who},' {they} say{s}. 'Will you {what}?'".
-  Entity word_taken: fact "On the way into {home}, {who} asked: 'Will you {what}?' You said that you would, and {they} sent you to {where}.".
+  Observe meeting near word_asker when not answered(party) "{happened} {turner} to you. 'I am {who},' {they} say{s}. 'Will you {what}?'".
   Entity word_helped: fact "On the way into {home} you stayed an hour with {who}, and did what you could.".
   Entity word_left: fact "On the way into {home}, {who} asked: 'Will you {what}?' You walked on.".
-  Entity word_done: fact "You went to {where} for {who}, and told {them} what you found.".
-  Action word_take(actor: group, site: place) "Say that you will" {
-    Speaker word_asker.
-    Requires able(actor) and company(actor) and at(actor, site) and at(word_asker, site) and not answered(actor).
-    Time 2 minutes.
-    On success { Assert answered(actor). Assert wordTaken(actor). Assert wayIn(word_taken). Assert knows(actor, word_taken). Assert knows(actor, turnnamed). Assert knows(actor, turnfound). }
-    Result "'Then go to {where},' says {name}, and tells you the way. 'I will be {!waits}. Come and tell me, whatever it is.'".
-  }
   Action word_stay(actor: group, site: place) "Stay an hour, and help" {
     Speaker word_asker.
     Requires able(actor) and company(actor) and at(actor, site) and at(word_asker, site) and not answered(actor).
@@ -814,22 +813,43 @@
     Says "'No,' says {name}. 'Why would you?'".
     On discuss { Assert answered(actor). Assert wayIn(word_left). Assert knows(actor, word_left). Assert witnessed(actor, word_left). }
   }
-  // Helped with or walked past, it is still there to be gone and seen to.
-  Topic word_after with word_asker "Tell {name} you will go after all" when answered(actor) and not wordTaken(actor) once {
+--- turn word if errand
+  Relation wordTaken(group).
+  Entity word_taken: fact "On the way into {home}, {who} asked: 'Will you {what}?' You said that you would, and {they} sent you to {where}.".
+  Entity word_done: fact "You went to {where} for {who}, and told {them} what you found.".
+  Action word_take(actor: group, site: place) "Say that you will" {
+    Speaker word_asker.
+    Requires able(actor) and company(actor) and at(actor, site) and at(word_asker, site) and not answered(actor).
+    Time 2 minutes.
+    On success { Assert answered(actor). Assert wordTaken(actor). Assert wayIn(word_taken). Assert knows(actor, word_taken). Assert knows(actor, turnnamed). Assert knows(actor, turnfound). }
+    Result "'Then go to {where},' says {name}, and tells you the way. 'I will be {!waits}. Come and tell me, whatever it is.'".
+  }
+  // Helped with or walked past, it is still there to be gone and seen to; and what is found is told, promised or not.
+  Topic word_after with word_asker "Tell {name} you will go after all" when answered(actor) and not wordTaken(actor) and not knows(actor, turntruth) once {
     Says "'To {where},' says {name}, and tells you the way. 'I had stopped hoping that anybody would.'".
     On discuss { Assert wordTaken(actor). Assert wayIn(word_taken). Assert knows(actor, word_taken). Assert knows(actor, turnnamed). Assert knows(actor, turnfound). }
   }
   Objective word_go when wordTaken(party) until knows(party, turntruth) toward turnplace "Go to {where} for {name}, and see what is there.".
-  Objective word_back when wordTaken(party) and knows(party, turntruth) until knows(party, word_done) toward word_asker "Tell {name} what you found at {where}.".
-  Topic word_told with word_asker "Tell {name} all of it" when wordTaken(actor) and knows(actor, turntruth) and not knows(actor, word_done) once {
-    Says "{name} has you tell it twice. Then {they} take{s} your hand and hold{s} it. 'Now I know,' {they} say{s}, 'and I know who went.' {theyup} give{s} you six coins, and will not take them back.".
-    On discuss { Assert knows(actor, word_done). Increase quantity(actor, gold) by 6. }
+  Objective word_back when knows(party, turntruth) until knows(party, word_done) toward word_asker "Tell {name} what you found at {where}.".
+  Topic word_told with word_asker "Tell {name} all of it" when knows(actor, turntruth) and not knows(actor, word_done) once {
+    Says "{name} has you tell it twice. '{then}' {theyup} give{s} you six coins, and will not take them back.".
+    On discuss { Assert wayIn(word_done). Assert knows(actor, word_done). Increase quantity(actor, gold) by 6. }
+  }
+--- turn word unless errand
+  // Asked for something that is done where they stand: to be hidden, to be read to, to be a second at dawn.
+  Entity word_done: fact "On the way into {home}, {who} asked: 'Will you {what}?' You did. {found}".
+  Action word_take(actor: group, site: place) "Say that you will" {
+    Speaker word_asker.
+    Requires able(actor) and company(actor) and at(actor, site) and at(word_asker, site) and not answered(actor).
+    Time 30 minutes.
+    On success { Assert answered(actor). Assert wayIn(word_done). Assert knows(actor, word_done). }
+    Result "{found} '{then}'".
   }
 --- turn word unless creature
   Rule word_goes_on when answered(party) and at(word_asker, {approach}) and not at(party, {approach}) {
     Retract at(word_asker, {approach}). Assert at(word_asker, {inn}).
   }
-  Topic word_come with word_asker "Ask {name} whether {they} would come with you" when at(word_asker, {inn}) and (wayIn(word_helped) or knows(actor, word_done)) and not willing(word_asker, actor) and not travelsWith(word_asker, actor) once {
+  Topic word_come with word_asker "Ask {name} whether {they} would come with you" when at(word_asker, {inn}) and (wayIn(word_helped) or wayIn(word_done)) and not willing(word_asker, actor) and not travelsWith(word_asker, actor) once {
     Says "'You came when I asked,' says {name}. 'Yes. I will come.'".
     On discuss { Assert willing(word_asker, actor). Set hire(word_asker) to 0. }
   }
