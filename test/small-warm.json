@@ -1602,6 +1602,7 @@
     "test/small/places-given.test.ts": 200,
     "test/small/band-spoken-as-many.test.ts": 153,
     "test/small/places-to-look.test.ts": 6,
-    "test/small/one-promise-let-go.test.ts": 49
+    "test/small/one-promise-let-go.test.ts": 49,
+    "packages/kyr-cartographer/test/shut-ways.test.ts": 60
   }
 }

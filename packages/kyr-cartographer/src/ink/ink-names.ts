@@ -21,21 +21,32 @@ export class InkNames {
     const { unit } = InkPath;
     return [(x - 0.5) * unit, (y - 1.45) * unit, (w + 1) * unit, (h + 2.75) * unit];
   }
-  // names: what each place is called, by its id, and those of the places that ways go on to.
-  static of(plan: FloorPlan, names: Readonly<Record<string, string>>, frame: Box, size: number): InkName[] {
-    const laid = new InkNames(plan, frame, size);
-    for (const room of plan.rooms) { if (names[room.id]) { laid.room(room, names[room.id]!); } }
+  // names: what each place is called, by its id, and those of the places that ways go on to. first: which of them are
+  // written before the rest, all of them where it is not said; one of the rest is written outside the wall or not at
+  // all. Of a place that several ways go on to, the name is written once. clear: where none may be.
+  static of(plan: FloorPlan, names: Readonly<Record<string, string>>,
+    { frame, size, first, clear }: { frame: Box; size: number;
+    first?: ReadonlySet<string>; clear?: Box }): InkName[] {
+    const laid = new InkNames(plan, frame, size), called = plan.rooms.filter(r => names[r.id]);
+    if (clear) { laid.taken.push(clear); }
+    for (const room of called) { if (first?.has(room.id) !== false) { laid.room(room, names[room.id]!); } }
     for (const way of plan.ways) {
       const told = way.open === undefined ? '' : InkNames.told(plan, way);
-      if (names[told]) { laid.end(told, names[told], way.squares.at(-1)!, plan.width); }
+      if (names[told] && !laid.names.some(n => n.id === told)) { laid.end(told, names[told], way.squares.at(-1)!,
+        plan.width); }
     }
+    for (const room of called) { if (first?.has(room.id) === false) { laid.beside(room, names[room.id]!); } }
     return laid.names;
   }
   // The place a way goes on to: whichever of its two is not drawn.
   static told(plan: FloorPlan, way: PlanWay): string { return plan.rooms.some(r => r.id === way.a) ? way.b : way.a; }
+  private beside({ id, at }: PlanRoom, name: string): boolean {
+    const box = at.map(n => n * InkPath.unit) as unknown as Box, wide = Math.max(box[2] + 40, this.size * 8);
+    return this.about(id, box, [this.broken(name, wide), this.broken(name, this.size * 6)]);
+  }
   private room(room: PlanRoom, name: string): void {
-    const box = room.at.map(n => n * InkPath.unit) as unknown as Box, wide = Math.max(box[2] + 40, this.size * 8);
-    if (!this.about(room.id, box, [this.broken(name, wide), this.broken(name, this.size * 6)])) {
+    if (!this.beside(room, name)) {
+      const box = room.at.map(n => n * InkPath.unit) as unknown as Box;
       const lines = this.broken(name, Math.max(box[2] - 10, this.size * 5));
       const at: Point = [box[0] + box[2] / 2, box[1] + box[3] / 2 - (lines.length - 1) * this.size * 0.52
         + this.size * 0.5];

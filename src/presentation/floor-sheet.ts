@@ -66,11 +66,15 @@ export class FloorSheets {
     const fell = new Set(raised?.record.ways.filter(w => w.state === 'fallen').map(w => raised.ways.get(w.id)!));
     return new Set([...shut].filter(id => fell.has(id) || !doors.has(id)));
   }
-  // A door that bars the way now is drawn barred, however it was made; and, of a building kept as a record, one that no
-  // longer does is drawn open. One that was hidden and has been found is gone through, unless something bars it too.
+  // A door, or a stair, that bars the way now is drawn barred, however it was made; and, of a building kept as a
+  // record, one that no longer does is drawn open. One that was hidden and has been found is gone through, unless
+  // something bars it too.
   private static shut(plan: FloorPlan, shut: ReadonlySet<string>, raised: boolean): FloorPlan {
-    return shut.size || raised ? { ...plan, doors: plan.doors.map(({ shut: was, ...d }) =>
-      shut.has(d.way) ? { ...d, shut: was === 'locked' ? was : 'barred' } : raised || !was ? d : { ...d, shut: was }) } : plan;
+    if (!shut.size && !raised) { return plan; }
+    return { ...plan, doors: plan.doors.map(({ shut: was, ...d }) =>
+      shut.has(d.way) ? { ...d, shut: was === 'locked' ? was : 'barred' } : raised || !was ? d : { ...d, shut: was }),
+      leaving: plan.leaving.map(({ shut: was, ...l }) =>
+        shut.has(l.id) ? { ...l, shut: was === 'locked' ? was : 'barred' } : l) };
   }
   private static laid(module: Module, whole: Whole, added: readonly Edge[]): FloorPlan {
     if (whole.raised) { return this.standing(module, whole.name, whole.raised); }
@@ -99,7 +103,7 @@ export class FloorSheets {
   // drawn shut while the world has them so, and as the record says each is shut.
   private static standing(module: Module, name: string, { of, floor }: NonNullable<Whole['raised']>): FloorPlan {
     return HexBoundary.laid(module, `structure ${name}`, () => 
-      StructurePlan.of(of.record, { floor, rooms: of.rooms, ways: of.ways }));
+      StructurePlan.of(of.record, { floor, rooms: of.rooms, ways: of.ways, whole: true }));
   }
   private static raised(module: Module, here: string): Whole | undefined {
     const of = Structures.at(module, here);

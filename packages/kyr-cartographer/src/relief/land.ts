@@ -49,9 +49,14 @@ export class Land {
     for (let x = 0, s = y * off.length; x < off.length; x++, s++) {
       const near = 1 - (off[x]! / 4 - 1) / 7;
       if (near <= 0 || open[s]! >= 1) { continue; }
-      const much = (near >= 1 ? 1 : near ** 1.35) * (seen ? this.out(x, y, seen) : 1);
+      const much = (near >= 1 ? 1 : near ** 1.35) * (seen
+        ? Math.max(this.out(x, y, seen), Land.about(off[x]! / 4, shapes!.near)) : 1);
       if (much > 0) { solid[s] = much; this.point(s * 3, x, y); }
     }
+  }
+  // How much is seen so far from a room that is known: all of it by the wall, and less and less.
+  private static about(off: number, near = 0): number {
+    return near > 1 ? Math.min(1, Math.max(0, (near - off) / (near * 0.7))) : 0;
   }
   // How much of a point is seen out of any of some doors.
   private out(x: number, y: number, seen: NonNullable<PlanShapes['seen']>): number {

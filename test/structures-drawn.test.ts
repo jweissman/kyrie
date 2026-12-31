@@ -28,7 +28,9 @@ describe('a building of any outline', () => {
   }
   it('is learnt by the page\'s painter on two rooms of its own, which can be painted', () => {
     for (let i = 0; i < PlanWarm.times; i++) { expect(PlanWarm.paint(i).rgba.some(v => v > 0)).toBe(true); }
-    for (const house of [true, false]) { expect(PlanWalked.wrong(StructurePlan.of(PlanWarm.record(house)))).toEqual([]); }
+    for (const house of [true, false]) {
+      expect(PlanWalked.wrong(StructurePlan.of(PlanWarm.record(house)))).toEqual([]);
+    }
   });
   it('is in as many stones, and on as many lands, as the trial had', () => {
     const all = Kept.all();

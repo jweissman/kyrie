@@ -60,13 +60,16 @@ export interface PlanRoom {
 // stopped: it comes to rock here, as nobody can go on along it: what is left at one end of a way.
 export interface PlanWay { id: string; a: string; b: string; kind: WayKind; squares: number[]; over: number[];
   open?: Side; stopped?: true;
-  // Where it goes through the walls, each stretch a shape (StructureWay): it is drawn there and nowhere else.
-  mouth?: readonly (readonly Point[])[] }
+  // Where it goes through the walls, each stretch a shape (StructureWay): it is drawn there and nowhere else. toward:
+  // of one that is cut short, which way it was going, a length of one.
+  mouth?: readonly (readonly Point[])[]; toward?: Point }
 // A door stands on the edge of a square, on the side it is said to be.
 export interface PlanDoor { way: string; kind: 'arch' | 'door' | 'gate'; shut?: Shut; square: number; side: Side }
 // A stair, or the mouth of a passage, off a room on a side; or, inside, a hole in its floor.
 export interface PlanLeaving {
   id: string; room: string; goes: AskedLeaving['goes']; by: AskedLeaving['by']; at: Box; side: Side; inside?: true;
+  // Why nobody can go by it now.
+  shut?: Shut;
   // Of a building told as a record: where it goes through the wall, and what hangs there.
   door?: PlanDoor['kind']; mouth?: readonly (readonly Point[])[];
 }
@@ -82,7 +85,9 @@ export type PlanShapes = Pick<Structure, 'theme' | 'land' | 'wall' | 'thick' | '
   windows?: readonly PlanWindow[];
   // The ways out of it that its land is seen by, each where it opens and to which side: those alone, while there is
   // more of the building to come to than is known (PlanKnown).
-  seen?: readonly { at: Point; side: Side }[] };
+  seen?: readonly { at: Point; side: Side }[];
+  // And how far about every room that is known: so near that it comes to no other.
+  near?: number };
 export interface FloorPlan {
   width: number; height: number; made: Made;
   rooms: PlanRoom[]; ways: PlanWay[]; doors: PlanDoor[]; leaving: PlanLeaving[]; fixtures: PlanFixture[];
