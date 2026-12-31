@@ -1,8 +1,6 @@
 import { describe, expect, it } from 'bun:test';
 import { Journey } from '../src/session/journey';
 import { Endings } from 'kyr-lang';
-import { Campaign } from '../src/campaign/campaign';
-import { NodeBundleSource } from '../src/campaign/node-bundle-source';
 import { KeptLives } from '../scripts/story-graph/kept-lives';
 import steps from './fixtures/cleave/journey.json';
 
@@ -37,7 +35,7 @@ describe('The Cradle Across the Cleave', () => {
     expect(title(j)).toBe('The Grey Road');
     // And all it came to on the way is in the graph of its world (OR-13683).
     expect(j.campaign.history.length).toBeGreaterThan(20);
-    expect(KeptLives.missed(await Campaign.load(campaign, 'cleave', NodeBundleSource.shared), j.campaign)).toEqual([]);
+    expect(await KeptLives.missed({ scenario: campaign, seed: 'cleave' }, j.campaign)).toEqual([]);
   }, 120000);
 
   it('Cassia will not let Hesper near the egg-case until she has been told who has come', async () => {

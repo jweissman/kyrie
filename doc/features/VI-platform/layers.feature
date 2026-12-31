@@ -2085,11 +2085,16 @@ Feature: Architecture and layers
       (scripts/story-graph/composed-worlds.ts) | a review the owner passed on, 30 December (asks/2026-12-30-two-reviews.md; DR-637)
     How: CampaignAssembly gives what it composed (declarations, first changes, order, what is held back, where each came from) as
       a value; the graph reads it, and a campaign goes on from the same. Acceptance: the five kept lives the same.
-      Done, 31 December: the fold (Composing, test/composing). It says what a module's roles ask, and asks nothing: the
-      game asks as the module comes in, and may refuse it, so the graph is to list each as not yet asked. Surveys come of
-      what is declared alone. Composing ahead makes no start sooner (kite's first frame the same step by step, some 2%
-      slower with the whole composed first), so it is for the graph, not for speed. Next the graph reads it
-    Status: open (30 Dec)
+      What a module's roles ask is said and not asked: the game asks as the module comes in, and may refuse it
+    Spec: test/composing.test.ts
+    In: a country composed with no game begun in it
+    Test: says what a game refuses: whether somebody of a later module is able
+    Status: closed (31 Dec, plans-1230): Composing joins a country's modules a step at a time, in no world; the campaign
+      enters each step as it begins, and the story graph reads the whole with no game begun (ComposedWorlds, KeptLives),
+      each condition a role puts listed as not yet asked and the stories that wait counted. A guild's surveys come of what
+      is declared alone. Over the 75 campaigns, kite, s0 and a1 the graph's module and its findings are the begun game's,
+      and the five kept lives come where they came. It is for one composer and not for speed: composing ahead makes no
+      start sooner (OR-7850 has the table)
     When: M22-beta, Instruments
 
   @OR-14097 @P2 @requirement
