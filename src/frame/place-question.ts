@@ -10,6 +10,7 @@ import type { Depth } from './row-depth';
 import { BoxRow } from './box-row';
 import { FourSeats } from './four-seats';
 import { GatheredRow } from './gathered-row';
+import { LockRow } from './lock-row';
 import { Gathering } from './gathering';
 import { PlaceMarks } from './place-marks';
 import { PlaceRest } from './place-rest';
@@ -106,7 +107,10 @@ export class PlaceQuestion {
   // What asks by this id: which of the rows gathered behind it (GatheredRow), for how long (TimeRow), or what to do to
   // a thing (ThingAsked).
   private static opener(frame: Asked, menu: MenuNode, id: string): Choice | undefined {
-    if (GatheredRow.is(id)) { return GatheredRow.opener(id, FourSeats.of(new RestingPage(frame, menu)).asks[id]); }
+    if (GatheredRow.is(id)) {
+      const of = FourSeats.of(new RestingPage(frame, menu)).asks[id];
+      return LockRow.is(id) ? LockRow.opener(id, of, frame.screen) : GatheredRow.opener(id, of);
+    }
     return id === TimeRow.id ? TimeRow.opener(menu, new Set(frame.leaf.glance?.spent ?? []))
       : BoxRow.opener(frame, menu, id) ?? ThingAsked.opener(menu, id);
   }
