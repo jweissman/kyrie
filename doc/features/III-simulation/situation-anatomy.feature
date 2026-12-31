@@ -341,6 +341,20 @@ Feature: Situations of participants, circumstances, interests, tensions and ways
       (LedUnchosen.putBy): the first led life stopped so was offered the two of them by turns
     When: M22-beta, World
 
+  @OR-13857 @P1 @defect
+  Scenario: Whoever has been turned to and waits on an answer is not walked away from by the page
+    Wanted: s7's warrior sat down by Colin, dying in the founder's vault, and as he waited on her answer the page put first
+      "To the forecourt", the gold of her errand, with "Talk to Colin" second; the led life went, and he died alone of it
+      | a led life read by page, 31 December (OR-13856)
+    Spec: test/heard-first.test.ts
+    In: whoever is here with a story the company holds
+    Test: is heard out: while they wait on an answer, that stands before the way on, and not once they are gone
+    Test: but never before a danger that has come on them
+    Status: closed (31 Dec, dying-1231): where the page would lead first by a way out of the place, an answer owed there
+      stands before it, for as long as it is owed, and the way is gold still and next (HeardFirst). Not beside a danger or
+      its warning, in the dark, or with somebody down; and once he is dead or has nothing more to ask, there is no such row
+    When: M22-beta, Game
+
   @OR-13899 @P2 @defect
   Scenario: One of two promises between the same two people is let go, and the other stands
     Wanted: `letsOff` is said of two people and not of a promise (data/rules/bonds.kyr), so that whoever is let off once is let off

@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'bun:test';
+import { ModuleWriter } from 'kyr-lang';
 import { Tiny } from './support/tiny';
 import { HonestPlayer } from './support/honest-player';
 
@@ -17,7 +18,13 @@ const vault = `
   Objective hear when at(hob, vault) until knows(party, wish) toward hob "Hear {hob}.".
   Topic says with hob "Hear {hob} out" when at(hob, vault) once { Says "'It is about the mill.'". On discuss { Assert knows(actor, wish). } }
   Goal false.`;
-const start = async (aim = 'far') => (await Tiny.start(vault, { horizon: ['services', 'inhabitants', 'people'],
+// And with something to ask, and what may come on them as they wait.
+const asking = `  Topic light with hob "Leave {hob} a light, and go on" answering says when true { Says "'Go on.'". On discuss { Retract at(hob, vault). } }
+  Place den "the den" is room indoors.
+  Person wolves "the wolves" at den { Role "wolves". Species wolf. Numbers 2. Temperament wary. }
+  Goal false.`;
+const start = async (aim = 'far', kyr = vault) => (await Tiny.start(kyr, {
+  horizon: ['services', 'inhabitants', 'people', ...kyr === vault ? [] : ['conflict']],
   party: ['Wenna', 'Thea'].map(name => ({ name, raceId: 'human', classId: 'warrior' })) })).follow(aim);
 const four = (t: Tiny) => t.glance.acts.map(a => `${a.continues ? '*' : ''}${a.label}`);
 
@@ -36,5 +43,22 @@ describe('whoever is here with a story the company holds', () => {
     await t.play('^To the old mill');
     await t.play('^To the vault|^Back to the vault');
     expect(four(t).slice(0, 2)).toEqual(['*To the old mill', 'Talk to Hob']);
+  });
+  // Sat down by a boy who was dying, a led life was taken from him in the middle of what he said (OR-13857).
+  it('is heard out: while they wait on an answer, that stands before the way on, and not once they are gone', async () => {
+    const t = await start('far', vault.replace('  Goal false.', asking));
+    await t.play('Hear Hob out');
+    expect(four(t).slice(0, 2)).toEqual(['Talk to Hob', '*To the old mill']);
+    await t.play('Leave Hob a light');
+    expect([t.where('t__hob'), four(t)[0]]).toEqual([undefined, '*To the old mill']);
+  });
+  it('but never before a danger that has come on them', async () => {
+    const t = await start('far', vault.replace('  Goal false.', asking));
+    await t.play('Hear Hob out');
+    t.campaign.commitWorld(t.world.apply([{ kind: 'assert', call: ModuleWriter.call('at', 't__wolves', 't__vault') }]));
+    t.campaign.refreshProjection();
+    await t.play('Wait a while');
+    expect(t.glance.acts.map(a => a.why)).toContain('danger');
+    expect(t.glance.acts[0]?.why).not.toBe('answer');
   });
 });

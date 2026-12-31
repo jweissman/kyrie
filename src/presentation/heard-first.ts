@@ -15,10 +15,15 @@ type Stood = Pick<GlancePage, 'campaign' | 'here' | 's' | 'screen'>;
 // (Homecoming).
 // Only a row the page has already, so that none gives its place; never over what presses (a danger, the dark, an answer
 // owed, somebody down). One left is the player's choice: led once and gone on from, it stands second from then on.
+// And whoever has been turned to is heard out: what waits on the company's answer stands before the way out of there,
+// where nothing else presses, for as long as it is owed (OR-13857). Sat down by a boy who was dying, a led life had
+// been taken from him in the middle of what he said by the gold of its errand, and he died alone of that. It is owed
+// no longer once he is dead, or has nothing more to ask.
 export class HeardFirst {
   static led(acts: Promoted[], { campaign, here, s, screen }: Stood): Promoted[] {
-    if (screen.warned || !acts[0]?.continues || !FindsFirst.goesOn(acts, s)) { return acts; }
-    const theirs = acts.find(a => this.waits(a) && !LedUnchosen.left(campaign, here, a)
+    const owed = acts.find(a => a.why === 'answer');
+    if (screen.warned || !acts[0]?.continues || !FindsFirst.goesOn(acts.filter(a => a !== owed), s)) { return acts; }
+    const theirs = owed ?? acts.find(a => this.waits(a) && !LedUnchosen.left(campaign, here, a)
       && !LedUnchosen.stood(campaign, here, a));
     return theirs ? [theirs, ...acts.filter(a => a !== theirs)] : acts;
   }
