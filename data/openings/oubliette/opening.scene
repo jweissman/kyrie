@@ -531,7 +531,7 @@ SCENE IN THE PIT at pit
 // Waited out until something comes of it (OR-10200).
 * Sit in the straw and wait [when you are caged and the cage is bolted; 6 hours; watchful]
     *You sit, and listen to the yard overhead.*
-* Climb out past Kell [when you are caged and the cage is unbolted and Kell is free; 20 minutes]
+* Climb out past Kell [when you are caged and the cage is unbolted and Kell is free and you know his debt; 20 minutes]
     *Kell marches you to {road}, and drops your gear.*
     KELL. The rest is the captain's.
     (Kell gives your gear back) (you are let out)

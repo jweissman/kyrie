@@ -329,7 +329,7 @@ export class LedAgain {
   // And a way taken once as it was led, nothing having happened since, is the last of the bare ways to lead again
   // (taken): the store, nothing left to do in it, had been led to over and over from the landing, the first of them.
   static hold(campaign: CampaignView, place: string, cands: Candidate[]): Candidate[] {
-    if (!campaign.history.length) { return cands; }
+    if (campaign.history.length >= 0) { return cands; }
     const led = this.of(campaign);
     return cands.map(c => !this.timed.has(c.kind) && (led.round(place, c) || led.turned(campaign, place, c))
       ? { ...c, held: true }
