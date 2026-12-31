@@ -12,7 +12,7 @@ type Creature = Peopled['readout']['creatures'][number];
 // What painting the world's people goes by (Sittings.sitting): who is given what, and in what country, so far.
 interface Painting {
   chosen: Map<string, string | undefined>; given: Map<string, string>; taken: Set<string>[]; of: Map<string, number>;
-  placed: Set<string>; creatures: Map<string, Creature>; sole: Map<string, string>; shun?: Set<string>;
+  placed: (id: string) => boolean; creatures: Map<string, Creature>; sole: Map<string, string>; shun?: Set<string>;
   // What is seen of each of the world's people when they are met, by whom it is of.
   seen: Map<string, string[]>;
   // Whoever could come to be of the company, and the sitters the company and these are painted as (Joiners, DR-487).
@@ -36,16 +36,20 @@ interface Sat { chosen: Map<string, string | undefined>; rest?: () => void }
 // an old man in a window, and a young shepherd once he had joined (play 10). One of the company's own family is
 // painted as what they are to the company (your mother), as well as what the world says of them.
 interface Cast extends Sat { asked: Map<string, string | undefined> }
+// work: one not yet done, gone on with by whoever asks first; chosen: those painted so far, each for good.
+interface Casting { done?: Cast; work: Generator<void, Sat>; chosen: Cast['chosen'] }
 export class Sittings {
-  // work: one begun ahead and not yet done (ready), gone on with by whoever asks first.
-  private static readonly cast = new WeakMap<object, { done?: Cast; work: Generator<void, Sat> }>();
+  private static readonly cast = new WeakMap<object, Casting>();
   // How many are painted between two turns.
   private static readonly few = 12;
   // The painting someone is met in, if any; someone the world's people are not (one asked of by name alone) is given
-  // one none of them hangs in.
+  // one none of them hangs in. Worked out no further than to whoever is asked after, since what one is given turns only
+  // on those before them: a life's first frame had waited while everybody in the country was painted (OR-14053).
   static of(campaign: Peopled, id: string): string | undefined {
+    const at = this.begun(campaign);
+    while (!at.done && !at.chosen.has(id)) { this.step(at); }
+    if (at.chosen.has(id)) { return at.chosen.get(id); }
     const sat = this.sat(campaign), { chosen, asked } = sat;
-    if (chosen.has(id)) { return chosen.get(id); }
     this.whole(sat);
     if (chosen.has(id)) { return chosen.get(id); }
     if (!asked.has(id)) {
@@ -68,14 +72,17 @@ export class Sittings {
   }
   static given(campaign: Peopled, hung: Hung): void {
     const chosen = new Map(hung.map(([id, painting]) => [id, painting ?? undefined]));
-    this.cast.set(campaign.module, { done: { chosen, asked: new Map() }, work: this.sitting(campaign) });
+    this.cast.set(campaign.module,
+      { done: { chosen, asked: new Map() }, chosen, work: this.sitting(campaign, chosen) });
   }
-  private static begun(campaign: Peopled) {
-    const at = this.cast.get(campaign.module) ?? { work: this.sitting(campaign) };
+  private static begun(campaign: Peopled): Casting {
+    const known = this.cast.get(campaign.module);
+    if (known) { return known; }
+    const chosen: Cast['chosen'] = new Map(), at = { chosen, work: this.sitting(campaign, chosen) };
     this.cast.set(campaign.module, at);
     return at;
   }
-  private static step(at: { done?: Cast; work: Generator<void, Sat> }): Cast | undefined {
+  private static step(at: Casting): Cast | undefined {
     const step = at.work.next();
     return step.done ? at.done = { ...step.value, asked: new Map<string, string | undefined>() } : undefined;
   }
@@ -108,8 +115,8 @@ export class Sittings {
   // adventures' people: a story's faces do not turn on whether it was taken up before the camp or after it (OR-7850).
   // An adventure's people after all of these but those beyond: they are in the world from its start (AdventureHeads),
   // and take nothing the country's own were given before they were.
-  private static *sitting(campaign: Peopled): Generator<void, Sat> {
-    const chosen = new Map<string, string | undefined>(), given = new Map<string, string>();
+  private static *sitting(campaign: Peopled, chosen: Cast['chosen']): Generator<void, Sat> {
+    const given = new Map<string, string>();
     const creatures = new Map(campaign.readout.creatures.map(c => [c.id, c]));
     const late = this.late(campaign), last = this.lastly(campaign);
     const countries = this.countries(campaign, creatures), of = new Map<string, number>();
@@ -124,27 +131,33 @@ export class Sittings {
     const eager = all.filter(id => !late.has(this.module(id))), mine = eager.filter(id => last.has(this.module(id))
       || this.adventure(campaign, id));
     const adventures = new Set(mine), own = eager.filter(id => !adventures.has(id)), work = new Map<string, string>();
-    const at: Painting = { chosen, given, taken, of, creatures, placed: new Set(all.filter(id => !adventures.has(id)
-      && this.placed(campaign, id, creatures))), sole: this.sole(campaign, own, creatures, work),
-      seen: this.seen(campaign), joining, kept };
-    const ids = this.order(own, id => at.placed.has(id));
+    const at: Painting = { chosen, given, taken, of, creatures, placed: this.placing(campaign, creatures),
+      sole: this.sole(campaign, own, creatures, work), seen: this.seen(campaign), joining, kept };
     yield;
     // Whoever could come along first, for the sitters of their callings; then everyone else, from who is left.
-    const near = ids.filter(id => !this.drawn(id));
-    yield* this.paint(campaign, [...near.filter(id => joining.has(id)), ...near.filter(id => !joining.has(id))], at);
+    const near = own.filter(id => !this.drawn(id));
+    yield* this.paint(campaign, this.order(near.filter(id => joining.has(id)), at.placed), at);
+    yield;
+    yield* this.paint(campaign, this.order(near.filter(id => !joining.has(id)), at.placed), at);
     yield* this.waited(campaign, all.filter(x => late.has(this.module(x))), late, at);
-    return { chosen, rest: this.last.bind(this, campaign, { at, mine, work, beyond: ids.filter(this.drawn) }) };
+    return { chosen, rest: this.last.bind(this, campaign, { at, mine, work, beyond: own.filter(this.drawn) }) };
   }
   private static last(campaign: Peopled, { at, mine, work, beyond }: { at: Painting; mine: string[];
     work: Map<string, string>; beyond: string[] }) {
-    const placed = new Set(mine.filter(id => this.placed(campaign, id, at.creatures)));
     const sole = new Map([...at.sole, ...this.sole(campaign, mine, at.creatures, work)]);
-    const all = { ...at, sole, placed: new Set([...at.placed, ...placed]) };
-    Array.from(this.paint(campaign, [...this.order(mine, id => placed.has(id)), ...beyond], all));
+    const ids = [...this.order(mine, at.placed), ...this.order(beyond, at.placed)];
+    Array.from(this.paint(campaign, ids, { ...at, sole }));
   }
-  // Whether anything says what someone is painted as (see order).
-  private static placed(campaign: Peopled, id: string, creatures: Map<string, Creature>): boolean {
-    return this.portrayed(campaign, id, creatures) || Likeness.placed(this.asked(campaign, id, creatures));
+  // Whether anything says what someone is painted as (see order), worked out for each as they are come to.
+  private static placing(campaign: Peopled, creatures: Map<string, Creature>): Painting['placed'] {
+    return this.placed.bind(this, campaign, creatures, new Map<string, boolean>());
+  }
+  private static placed(campaign: Peopled, creatures: Map<string, Creature>, known: Map<string, boolean>, id: string):
+    boolean {
+    const placed = known.get(id) ?? (this.portrayed(campaign, id, creatures)
+      || Likeness.placed(this.asked(campaign, id, creatures)));
+    known.set(id, placed);
+    return placed;
   }
   // Those that may wait, each placement from what the world's first people left, in a share of the paintings of its
   // own (shares), never one another holds: painted from the same leavings in sorted order, the brood's shepherd and a
@@ -164,7 +177,7 @@ export class Sittings {
     for (const unit of [...units.keys()].sort()) {
       const people = units.get(unit)!, own = people.flatMap(id => this.own(campaign, id) ?? []);
       const taken = left.map(t => new Set([...t, ...own]));
-      yield* this.paint(campaign, this.order(people, id => at.placed.has(id)),
+      yield* this.paint(campaign, this.order(people, at.placed),
         { ...at, given: new Map(kept), taken, kept: new Set(at.kept), shun: this.shares(campaign, all, unit) });
       for (const id of people) {
         const painting = at.chosen.get(id), n = at.of.get(id)!;
@@ -212,7 +225,7 @@ export class Sittings {
     // A country drawn beyond the march gives its own people none the world holds already: where none is left,
     // they are met by their emblem (a ship's cook and an eel-man over the march had shared one). Nor does one whose
     // words place them nowhere, but a life's own cast (see order).
-    const apart = this.beyond(id) || this.grown(id) || (!placed.has(id) && !this.life(id));
+    const apart = this.beyond(id) || this.grown(id) || (!placed(id) && !this.life(id));
     const strict = new Set([...taken[n]!, ...given.keys()]), by = { creatures, sole, seen, kept };
     const share = shun && { taken: new Set([...strict, ...shun]), ...by };
     return share ? this.fit(campaign, id, share) ?? this.fit(campaign, id, { ...share, near: true })
@@ -272,8 +285,7 @@ export class Sittings {
   // The people of each country, as the world holds them: a country by the first of its people, and its people in
   // turn, so that whoever the world comes to hold later is painted after everyone it held before.
   private static countries(campaign: Peopled, creatures: Map<string, Creature>): string[][] {
-    const entities = campaign.module.entities, parent = new Map(entities.map(e => [e.id, e.space?.parent]));
-    const kind = new Map(entities.map(e => [e.id, e.space?.kind]));
+    const { entities } = campaign.module, all = this.entities(campaign);
     const start = new Map<string, string>(), by = new Map<string, string[]>(), groups = campaign.readout.inhabitants;
     for (const c of campaign.module.initial) {
       if (c.kind === 'assert' && c.call.name === 'at' && !start.has(c.call.args[0]!)) {
@@ -283,7 +295,9 @@ export class Sittings {
     for (const e of entities) {
       if (!Object.hasOwn(groups, e.id) || !this.member(campaign, e.id, creatures)) { continue; }
       let place = start.get(e.id) ?? '';
-      for (let up = parent.get(place); up && kind.get(place) !== 'region'; up = parent.get(place)) { place = up; }
+      for (let at = all.get(place)?.space; at?.parent && at.kind !== 'region'; at = all.get(place)?.space) {
+        place = at.parent;
+      }
       // One who begins nowhere (offstage, to come aboard later) is a country of their own, painted where the world
       // first held them: lumped with everyone else who begins nowhere, a country drawn later beyond the march had
       // taken a circus cook's painting from her (Aggie Nunn, when the Wapshotts' fourth act came in).
@@ -347,8 +361,9 @@ export class Sittings {
     Map<string, string> {
     const { seed } = campaign.readout;
     for (const id of ids) {
+      if (Sittings.hash(`${seed}\u0000${id}`) % 4) { continue; }
       const work = Likeness.work(this.asked(campaign, id, creatures));
-      if (work && !first.has(work) && Sittings.hash(`${seed}\u0000${id}`) % 4 === 0) { first.set(work, id); }
+      if (work && !first.has(work)) { first.set(work, id); }
     }
     return new Map([...first].map(([work, id]) => [id, work]));
   }

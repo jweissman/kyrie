@@ -1790,8 +1790,30 @@ Feature: Start-up and loading
   Scenario: The first frame of a life is drawn in little more than a later turn takes
     Wanted: Once the world is made, the first frame takes 807 ms on kite and 1027 on s0, where a later turn takes about 90 |
       split from OR-7850, the measure of 31 December
-    How: not looked inside yet, and that ratio is where to begin. Of kite's 807 the screen is 530 (what is perceived, the rows
-      offered and the ways among it), the telling 222 and the rest 54; of s0's 1027, 673, 282 and 71 (means of three runs,
-      in Bun and not the page)
+    How: looked inside on 31 December (plans-1230). Of kite's 807 the screen is 530, the telling 222 and the rest 54; of s0's
+      1027, 673, 282 and 71 (means of three runs, in Bun and not the page). About a third is first use of the code: a second
+      life in the same country and the same process is told in 649 ms where the first took 973, and with the compiler off the
+      second is no quicker, so no table of the process's own is worth the naming. The other two thirds are answers worked out
+      once of each world, which a later frame finds done (the same frame told again takes 47). By share of kite's, sampled:
+      what the telling leads with 20 in a hundred, everybody's painting 18, what is offered 16, the graph of the ways 8, what
+      is withheld and why 6, what is perceived 5, the town's plan 4, what each need waits on 4, and nothing else above 3.
+      The paintings were the one part that could wait (OR-14054). The page has already made the rest ahead where it can: a start
+      made ready while a life is chosen is told once before it is asked for (EngineStarts.look), and the title's worlds are
+      made as the site is built; so the whole of it is met only by whoever sets out before that is done. What is left is
+      spread, and the next to look inside is what the telling leads with
     Status: open (31 Dec)
+    When: M22-gamma, Instruments
+
+  @OR-14054 @P2 @requirement
+  Scenario: A life's first frame paints nobody but whoever is met, and those painted before them
+    Wanted: Everybody in the country was given their painting as the first person in sight was drawn, 286 of them on kite, a sixth
+      of the first frame | found inside OR-14053, 31 December
+    How: what anybody is given turns only on those painted before them, so the painting goes as far as whoever is asked after and
+      no further; the page goes on with it while the player reads (EngineTakeUp.cast)
+    Spec: test/small/painted-as-asked.test.ts
+    Test: stops at the first of them met, and gives everyone the same whoever that is
+    Status: closed (31 Dec, plans-1230): 12 are painted of kite's 286, and it takes some 50 ms where it took about 160. The first
+      frame, the median of five in turn with main, begun as the page begins a life: kite 965 to 890 ms, s0 903 to 836, on a
+      busy machine whose readings lie up to 300 apart. Everyone hangs where they hung, by digest, in eight worlds as each
+      begins and after what it held back has come in
     When: M22-gamma, Instruments
