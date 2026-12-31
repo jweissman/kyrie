@@ -12,6 +12,7 @@ import { DefectTurnover, type Turnover } from '../health/turnover';
 import { NightReads, type NightRead, type NightRun } from './night-reads';
 import { Trend, type Measure } from './trend';
 import { Weeks, type Move, type Spread, type Week } from './weeks';
+import { WeekWalks, type Walk } from './week-walks';
 
 // One week beside another (OR-14099, DR-680; the owner, 31 December: "a weekly run that … mostly just tracks things it
 // would be interesting to know week over week"). Read from what the nights leave and keep for ninety days: each number
@@ -19,7 +20,9 @@ import { Weeks, type Move, type Spread, type Week } from './weeks';
 // gates nothing. A number no night of a week read says so, and so does one counted another way then; a move is told
 // only past a tenth, and one that keeps inside what the older week's nights ran between is said to.
 // weekly.yml writes it on Sunday, once the night is over.
+// The walks that are the week's alone (test/lanes.json's week) are told at its head: played, failed and not reached.
 //   bun scripts/stats/week-page.ts [--week=2026-12-28]      (the week a day is in; this one's, else), as Markdown
+//   … --walks=<folder>                                      the reports those walks left
 type Row = Pick<Measure, 'id' | 'label' | 'way' | 'speed' | 'within' | 'unit' | 'from'>;
 interface Group { title: string; rows: readonly Row[] }
 // A week as the page shows it: its nights by one runner's pace, and as they were read; and its work.
@@ -137,17 +140,20 @@ export class WeekPage {
     return now && far ? Weeks.moved(far, now)
       .filter(m => !m.better && (m.now.median > m.was.most || m.now.median < m.was.least)) : [];
   }
-  static page(monday: string, columns: readonly Column[]): string[] {
+  static page(monday: string, columns: readonly Column[], walks?: readonly Walk[]): string[] {
     const [now, last, far] = columns.map(c => c.week), head = ['', 'This week', 'Last week', 'Four weeks ago'];
     return [`# The week from ${monday}, beside the last and the one four weeks ago`, '',
       `The middle of ${now?.nights ?? 0} nights, and what they ran between; last week ${last?.nights ?? 0} nights, four `
       + `weeks ago ${far?.nights ?? 0}. Speeds are as the last night's runner would have read them. It gates nothing.`,
+      '', ...WeekWalks.said(walks),
       ...this.most(now, last, far),
       ...this.groups.flatMap(g => this.table(g.title, [...head, 'On last week', 'On four weeks ago'],
         g.rows.map(m => [m.label.trim(), ...columns.map(c => this.cell(m, c)),
           ...[last, far].map(w => this.word(m, w?.values[m.id], now?.values[m.id]))]))),
       ...this.table('The work', head, columns.map(c => this.work(c)).reduce((all, c) => all.map((r, i) => [...r, c[i]!]),
-        [['jobs red in a night'], ['defects found'], ['defects mended'], ['defects open at its end']]))];
+        [['jobs red in a night'], ['defects found'], ['defects mended'], ['defects open at its end']])),
+      ...walks ? this.table('What the week alone plays', ['', 'This week', 'Minutes', 'Held each night by'],
+        WeekWalks.rows(walks)) : []];
   }
   // A week's work, in the order of the table's rows.
   private static work({ red, turnover: t }: Column): string[] {
@@ -173,7 +179,8 @@ export class WeekPage {
     const weeks = Weeks.of(nights, rows), raw = Weeks.of(nights, rows.map(({ id }) => ({ id })));
     const columns: Column[] = [];
     for (const m of mondays) { columns.push(await this.column(m, runs, weeks, raw)); }
-    console.log(this.page(monday, columns).join('\n'));
+    const walks = args.find(a => a.startsWith('--walks='))?.slice(8);
+    console.log(this.page(monday, columns, walks ? WeekWalks.read(walks) : undefined).join('\n'));
     if (!columns[0]?.week) { console.error(`No night of the week from ${monday} was read.`); return 1; }
     return 0;
   }

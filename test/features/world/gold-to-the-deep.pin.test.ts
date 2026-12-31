@@ -4,6 +4,7 @@ import { EngineHost } from '../../../web/engine/engine-host';
 import { Walked } from '../../support/walked';
 import type { Frame } from '../../../src/creation/protocol';
 import type { Choice } from '../../../src/presentation/choice-list';
+import { CoastLed } from '../../support/coast-led';
 import { ZxHour } from '../../support/zx-hour';
 import { ZxWalk } from '../../support/zx-walk';
 import { HouseKit } from '../../support/house-kit';
@@ -78,6 +79,19 @@ describe('World › Gold to the deep', () => {
     expect(fought).toBe(true);
     expect(c().running).toBe(true);
   }, 60000);
+});
+
+// The coast's first town (settlement archetypes, OR-7590), over coast seeds and never one world pinned: every life
+// creation offers is led by the gold alone into the deep under the headland within a dozen acts, and a first expedition
+// by the quantity gate's careful player goes down and comes home to the house, standing. Its texts' properties are
+// test/fresh-seeds's. A coast's country is drawn one of two deeps, the sea-halls or the drowned cisterns, and one of
+// three ways to it, by the gully, the strand or the cliff: coast12 is the halls by the strand, and coast18 the cisterns
+// down the cliff, the two with nothing drawn alike (DR-510; six coasts were walked till 28 December, every life of each
+// in the deep within the dozen). coast12 is each night's, and coast18 the week's (test/more-countries), whose deep
+// test/first-deep-held reads each night.
+describe('World › Gold to the deep, on the coast', () => {
+  it('leads every life on coast12 by gold into the deep, and a first expedition home', () => CoastLed.down('coast12'),
+    600_000);
 });
 
 // A first town's kit heard at its house (OR-8904; the lower rung, each kit on a fragment:

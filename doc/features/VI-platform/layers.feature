@@ -815,7 +815,7 @@ Feature: Architecture and layers
   Scenario: One generated family handed to the bundle as values
     Spec: test/generated-ir.test.ts
     In: a drawn country's declarations made as values
-    Test: makes the module and the game the text makes, in every country of the corpus
+    Test: makes the module and the game the text makes, in two countries
     Wanted: one generated reference-country family, its writer the first, emitted as declaration values rather than
       Kyr text, through the same binder and conformer as authored source; its semantic output compared equal with the
       text path's across seeds; an invalid value refused at its generator's origin, a generated reference carrying that

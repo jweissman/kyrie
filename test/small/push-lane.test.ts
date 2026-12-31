@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'bun:test';
 import { readFileSync } from 'node:fs';
 import { ChangedSpecs } from '../../scripts/test-changed';
+import { TestLane } from '../../scripts/test-lane';
 import { Glob } from 'bun';
 
 // No test over ten seconds on the push suite (the owner, 24 November: "I don't think any test that takes more than
@@ -52,12 +53,10 @@ describe('the quarantine', () => {
 // nightly's `all` lane and never by `branch`, the lane a run asked for on a branch takes (lanes.yml; 3 December: the
 // adventures played census's four shards had cost fifty CI-minutes a branch's lane).
 describe('the branch lane', () => {
-  const lane = (name: string) => Bun.spawnSync(['bun', 'scripts/test-lane.ts', name]).stdout.toString().trim()
-    .split('\n');
   const night = Object.keys((JSON.parse(readFileSync('test/lanes.json', 'utf8')) as {
     night?: Record<string, string> }).night ?? {});
   it('is the whole suite but the night\'s own, each of which is there', () => {
-    const all = lane('all'), branch = lane('branch');
+    const all = TestLane.of('all'), branch = TestLane.of('branch');
     expect(night.length).toBeGreaterThan(0);
     expect(night.filter(f => !all.includes(f))).toEqual([]);
     expect(branch.filter(f => night.includes(f))).toEqual([]);
@@ -65,6 +64,23 @@ describe('the branch lane', () => {
   });
   it('is the lane CI runs on a branch asked for by hand', () => {
     expect(readFileSync('.github/workflows/lanes.yml', 'utf8')).toContain("test-lane.ts ${{ inputs.only && 'branch' || 'all' }}");
+  });
+});
+// The week's own (OR-14100, DR-680): a walk too long for every night, whose claim something cheaper holds each night.
+describe('the week\'s lane', () => {
+  it('leaves every spec in one lane and no other, so that none falls out of all', () => {
+    const lanes = TestLane.whole.flatMap(name => TestLane.of(name)), files = new Bun.Glob('{test,packages}/**/*.test.ts');
+    const there = [...files.scanSync('.')].filter(f => !f.includes('node_modules') && f !== TestLane.adventures);
+    expect(lanes.sort()).toEqual(there.sort());
+  });
+  it('says of each spec why, and names specs of the night that hold its claim', () => {
+    const week = Object.values(TestLane.lanes.week), night = TestLane.of('all');
+    expect(week.filter(w => !w.why || !w.nightly.length || w.nightly.some(s => !night.includes(s)))).toEqual([]);
+  });
+  it('is run by a workflow, as each of the others is', () => {
+    const runs = ['lanes', 'weekly', 'quarantine'].map(w => readFileSync(`.github/workflows/${w}.yml`, 'utf8')).join('\n');
+    const run = [...runs.matchAll(/test-lane\.ts (?:\$\{\{ inputs\.only && 'branch' \|\| ')?(\w+)/g)].map(m => m[1]!);
+    expect([...new Set(run)].sort()).toEqual([...TestLane.whole].sort());
   });
 });
 // "The nightly should just be last night's runs", and a push is checked in about a minute (the owner, 28 December;

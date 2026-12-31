@@ -1503,7 +1503,14 @@ Feature: Testing instruments
       owner, 31 December (asks/2026-12-31-a-weekly-run.md, DR-680)
     How: a `week` list in test/lanes.json, each entry with why and the night's spec that holds the same; the fifty longest are read
       first. One that has nothing cheaper beside it is made shorter, or gets that spec, before it moves. On demand can run the list
-    Status: open (31 Dec)
+    Spec: test/small/push-lane.test.ts
+    In: the week's lane
+    Test: says of each spec why, and names specs of the night that hold its claim
+    Status: closed (31 Dec): some 26 minutes of a night. Of the fifty longest, three are the week's whole (worth-saving-for,
+      quiet-watches, projection-joined) and three are split: test/more-countries plays on Sunday the countries and lives that
+      generated-ir, gold-to-the-deep and one-menu-census no longer play each night. The rest have nothing cheaper beside
+      them, and no-throw stays whole each night, a throw being the worst a player meets (the lead). The week's page says what
+      was played, what failed and what was not reached, and every spec is held to one lane
     When: M22-beta, Instruments
 
   @OR-14102 @P1 @requirement

@@ -624,7 +624,7 @@ Feature: Dungeons and sites
       out drawn among the cliff path, the cove (a strand under the cliff open only at low tide) and the gully. The deep
       under it is the repertoire's, told in the headland's words (each purpose's `coast`). A fresh life draws either.
       Proved over six coast seeds by properties (test/fresh-seeds; test/first-deep-held: the first dungeon's guarantees)
-      and by walks on two of them, one to each deep a coast is drawn (test/features/world/gold-to-the-deep-coast: every
+      and by walks on two of them, one to each deep a coast is drawn (test/features/world/gold-to-the-deep, test/more-countries: every
       life led by gold into the deep within twelve acts, a first expedition home)
 
   @OR-7591 @P2 @direction

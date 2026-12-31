@@ -12,7 +12,8 @@ import { MenuCensus, type Counted } from './support/menu-census';
 import { ContinuityCensus } from '../scripts/continuity-census';
 import kept from '../ratchets.json';
 import { TownCensus } from './support/town-census';
-import { PageCensus, type Kind, type Page } from './support/page-census';
+import type { Page } from './support/page-census';
+import { PageKinds } from './support/page-kinds';
 import { PageWalks } from './support/page-walks';
 import { MarkedLeft } from '../scripts/marked-left';
 import { Wounded } from './support/wounded';
@@ -174,11 +175,11 @@ describe('every place of the first town is reached by the ways its pages offer',
 // hint (rule 10, sparing). Each sum by kind is a ratchet that only falls (ratchets.json, page-census.<kind>.<measure>),
 // zero its target but for the lists; the breakdown is printed for the commit to quote, and shows each fix lowering
 // its line. The walks are four lives of the census's worlds and Porthalen's counter (PageWalks).
-const census = (key: string): number =>
-  (kept as Record<string, { value: number } | undefined>)[`page-census.${key}`]?.value ?? 0;
+// Each night the two of them that are soonest in a fight and at the counter's trade; the other three lives are the
+// week's (test/more-countries; test/lanes.json), held to the same ratchets.
 const walked: Page[] = [];
 describe('every page of the census walks, by its kind', () => {
-  for (const life of PageWalks.lives) {
+  for (const life of PageWalks.nightly) {
     it(`${life.name}: walked through the page's own host`, async () => {
       const w = await PageWalks.life(life);
       walked.push(...w.pages);
@@ -191,25 +192,6 @@ describe('every page of the census walks, by its kind', () => {
     expect(w.pages.some(p => p.kind === 'trade')).toBe(true);
   }, 120000);
   it('holds each kind\'s items past four, phantoms, repeated intentions and lists to their ratchets', () => {
-    const t = PageCensus.tally(walked), over: string[] = [];
-    for (const kind of PageCensus.kinds) {
-      const k = t[kind];
-      console.log(`${kind}: ${k.pages} pages; past four ${k.over}, phantoms ${k.phantoms}, repeated intentions `
-        + `${k.repeats}, lists ${k.lists}; most ${k.most}${k.examples.length ? `; e.g. ${k.examples[0]}` : ''}`);
-      for (const [measure, n] of Object.entries({ over: k.over, phantoms: k.phantoms, repeats: k.repeats,
-        lists: k.lists })) {
-        const most = census(`${kind}.${measure}`);
-        if (n > most) { over.push(`${kind}.${measure} ${n} (kept ${most})`); }
-      }
-    }
-    // The pages where a second row of one intention stood because nothing of another had a reason to be offered (rule
-    // 5's own exception, PageCensus.another): printed, and held by a ratchet of their own, so that it cannot grow
-    // unseen. The orrery's gear, the aim's step, and a topaz beside it, at the adit's mouth.
-    const allowed = PageCensus.kinds.flatMap(k => t[k].allowed);
-    console.log(`let by, nothing of another intention there to offer: ${allowed.length} pages`, allowed);
-    expect(allowed.length).toBeLessThanOrEqual(kept['menu-exceptions.repeats'].value);
-    // Every kind the walks are to reach, reached.
-    expect((['rest', 'self', 'lens', 'talk', 'trade', 'fight'] as Kind[]).filter(k => !t[k].pages)).toEqual([]);
-    expect(over).toEqual([]);
+    PageKinds.held(walked, ['rest', 'self', 'lens', 'talk', 'trade', 'fight']);
   });
 });

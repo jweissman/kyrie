@@ -1,5 +1,5 @@
 {
- "about": "The suite's lanes (Mission 21, Phase 0; scripts/test-lane.ts). A push runs only test/small within its budget (ci.yml; DR-521), and the night everything. The push lane is the quick ones, held to it so that they stay quick: each spec file under push.under ms (ten seconds: the owner, 24 November, \"I don't think any test that takes more than 10s to run belongs on core CI\") by test/timings.json, every file in test/small/, any spec not yet timed, and the sentinels below. A sentinel is a whole-world or whole-adventure spec kept on every push for what only it proves, each with why; keep the list short (its time is the push lane's). Since 24 November the push lane has no sentinels: each took 13 to 37 s; they are the world canary's (test/canary.json), run before landing by test:changed, and the night's. The images lane (scripts/test-lane.ts images: every *-images.test.ts, skipped without KYRIE_IMAGES) reads the image bytes in assets/, and is in no other lane: the night's images job runs it on the one full checkout, every other job and a builder's worktree being without assets/ (the owner, 25 November). The night's own (night, 3 December): specs that measure the corpus rather than a change, in the nightly's `all` lane and never in `branch`, the lane a run asked for on a branch takes.",
+ "about": "The suite's lanes (Mission 21, Phase 0; scripts/test-lane.ts). A push runs only test/small within its budget (ci.yml; DR-521), and the night everything. The push lane is the quick ones, held to it so that they stay quick: each spec file under push.under ms (ten seconds: the owner, 24 November, \"I don't think any test that takes more than 10s to run belongs on core CI\") by test/timings.json, every file in test/small/, any spec not yet timed, and the sentinels below. A sentinel is a whole-world or whole-adventure spec kept on every push for what only it proves, each with why; keep the list short (its time is the push lane's). Since 24 November the push lane has no sentinels: each took 13 to 37 s; they are the world canary's (test/canary.json), run before landing by test:changed, and the night's. The images lane (scripts/test-lane.ts images: every *-images.test.ts, skipped without KYRIE_IMAGES) reads the image bytes in assets/, and is in no other lane: the night's images job runs it on the one full checkout, every other job and a builder's worktree being without assets/ (the owner, 25 November). The night's own (night, 3 December): specs that measure the corpus rather than a change, in the nightly's `all` lane and never in `branch`, the lane a run asked for on a branch takes. The week's own (`week`; DR-680, OR-14100) are played whole on Sunday by weekly.yml and by no night: each says why, and names the specs that hold its claim every night. Every spec is in one lane and no other (test/small/push-lane).",
  "push": {
   "under": 10000,
   "sentinels": {},
@@ -17,8 +17,7 @@
    "test/features/world/the-undercroft-opening.pin.test.ts": "the undercroft begun on s0 and walked by its gold to the orrery in the strict grounds (about ten seconds, a whole drawn life): CI's suite and the night's",
    "test/features/pleasure/fog-in-the-first-town.pin.test.ts": "a whole world (s0) for each of the first town's pleasures: its table sat at, again and again, the antler tavern, the night sky watched and the lead to the waterside followed (about forty seconds): CI's suite and the night's",
    "test/features/pleasure/fog-odds.pin.test.ts": "Fog's odds by play (OR-2533): four hundred hands at the window table, about thirty seconds: CI's suite and the night's, never the push lane's ten seconds",
-   "test/features/world/gold-to-the-deep-coast.pin.test.ts": "every life creation offers on each of two coast seeds, one to each deep a coast is drawn, played by its gold alone into the deep under the headland, and a first expedition there and home (about two and a half minutes, ten lives of two countries): CI's suite and the night's, never the push lane's ten seconds",
-   "test/features/world/gold-to-the-deep.pin.test.ts": "every life creation offers on s0 begun as the page begins it and played by its gold alone to the stair under the stones (about thirty-five seconds), and a life on each of four starts that draw a first-town kit followed to the house and the kit asked there (about twenty-five more, OR-8904), no row opening the map before one is found at its every frame (OR-7814): CI's suite and the night's, never the push lane's ten seconds",
+   "test/features/world/gold-to-the-deep.pin.test.ts": "every life creation offers on s0 begun as the page begins it and played by its gold alone to the stair under the stones (about thirty-five seconds), and a life on each of four starts that draw a first-town kit followed to the house and the kit asked there (about twenty-five more, OR-8904), every life of a coast the same into the deep under its headland, with a first expedition home (about a minute), no row opening the map before one is found at its every frame (OR-7814): CI's suite and the night's, never the push lane's ten seconds",
    "test/atlas-epistemology.test.ts": "a rolled life on s0 walked through its first act in strict Atlas grounds, twenty-odd steps on the page's own host (about a minute): CI's suite and the night's, never the push lane's ten seconds; its rules are test/small/atlas-grounds's, on the kernel",
    "test/reference-opening.test.ts": "a new life drawn on s0, come over the hills, its first frame, its first aim followed and the next said (about ten seconds): CI's suite and the night's, never the push lane's ten seconds",
    "test/kyr-corpus-digest.test.ts": "every module of data/ and every effect sentence of the catalogs parsed cold and digested against the digest kept (about twenty seconds): CI's suite and the night's, never the push lane's ten seconds",
@@ -28,7 +27,6 @@
    "test/features/conflict/words-before-blows.pin.test.ts": "a new life drawn on s0 and every band of its first dungeon met and stood beside (about ten seconds): CI's suite and the night's, never the push lane's ten seconds",
    "test/features/conflict/fights-foretold.pin.test.ts": "three new lives drawn on s0 and every band of its first dungeon fought ten times each (about a minute): CI's suite and the night's, never the push lane's ten seconds",
    "test/features/world/every-origin-finds-the-deep.pin.test.ts": "every life creation offers on s0 begun and followed by the page's leads to the stair under the stones (about thirty seconds): CI's suite and the night's, never the push lane's ten seconds",
-   "test/projection-joined.test.ts": "every life creation offers on s0 and s4 and two on Iscoed and kite, each with a built one, and the crossings over kite's southern march and into Calamy, every install held to everyone projected again (about ninety seconds): CI's suite and the night's, never the push lane's ten seconds; its fragment is test/small/projection-joined",
    "test/census-walks.test.ts": "the census's three walks (the golden, the weir's and the gold's), each played once and read by everything that asks something of every turn, and the golden one by the old ways (about four minutes): CI's suite and the night's, never the push lane's ten seconds",
    "test/prepared-toward.test.ts": "three lives begun on kite through the page's engine, two walked to the southern march-stone, the country beyond drawn ahead for one, and one to the gate of Calamy, its adventure parsed ahead (about thirty-five seconds): CI's suite and the night's, never the push lane's ten seconds",
    "test/reads-oracle.test.ts": "the warrior's golden walk with every rule passed over solved afresh and every grounding kept grounded afresh (about twenty seconds): CI's suite and the night's, never the push lane's ten seconds; its fragment is test/small/keyed-reads",
@@ -72,10 +70,41 @@
  "night": {
   "test/mill-dead-ends.test.ts": "every state the oubliette opening can come to for one who knows nothing, every act of each played on a copy of the game (MillWalk; DR-390, OR-11019): minutes, the night's alone; its known corners are test/mill-water's",
   "test/mill-dead-ends-b.test.ts": "the same for one who knows all that each way with Morrow asks: minutes, the night's alone",
-  "test/worth-saving-for.test.ts": "every life of s0 to s20, five expeditions each by the quantity gate's careful player, taking on the Company's old hand when its purse holds her price, and gone on with again from there without her: a sample fixed in advance, some thirteen minutes with three lives at once, the night's alone (25 December; four chosen lives before, on every branch's run)",
   "test/adventures-played-census-1.test.ts": "the adventures played census measures the corpus, not a change: the night's alone (its ratchet test/small/adventures-played-held is read from the night's run), never a branch's lane, where its four shards had cost fifty CI-minutes a lane (3 December)",
   "test/adventures-played-census-2.test.ts": "the adventures played census measures the corpus, not a change: the night's alone (its ratchet test/small/adventures-played-held is read from the night's run), never a branch's lane, where its four shards had cost fifty CI-minutes a lane (3 December)",
   "test/adventures-played-census-3.test.ts": "the adventures played census measures the corpus, not a change: the night's alone (its ratchet test/small/adventures-played-held is read from the night's run), never a branch's lane, where its four shards had cost fifty CI-minutes a lane (3 December)",
   "test/adventures-played-census-4.test.ts": "the adventures played census measures the corpus, not a change: the night's alone (its ratchet test/small/adventures-played-held is read from the night's run), never a branch's lane, where its four shards had cost fifty CI-minutes a lane (3 December)"
+ },
+ "week": {
+  "test/worth-saving-for.test.ts": {
+   "why": "every life of s0 to s20, five expeditions each, with the Company's old hand and gone on with without her: that her price pays off over many lives moves by the month, not by the night (thirteen minutes, twenty-two on a slow one)",
+   "nightly": [
+    "test/small/expedition-hands.test.ts"
+   ]
+  },
+  "test/quiet-watches.test.ts": {
+   "why": "four seeded worlds of the automated player's, each played twice or three times over for the ways the engine has replaced (three and a half minutes): each night the same comparisons are made on the golden walk and on four adventures' own walks",
+   "nightly": [
+    "test/rule-wakes-watches.test.ts",
+    "test/rule-wakeups.test.ts",
+    "test/census-walks.test.ts"
+   ]
+  },
+  "test/projection-joined.test.ts": {
+   "why": "every life creation offers on two countries and some on two more, and two crossings, every install held to everyone projected again (two and a half minutes)",
+   "nightly": [
+    "test/small/projection-joined.test.ts",
+    "test/census-walks.test.ts"
+   ]
+  },
+  "test/more-countries.test.ts": {
+   "why": "what three specs of the night hold of a country or two, held of more: six countries' declarations made as values, every life of a second coast led into its deep, and three more lives' every page counted (some six minutes)",
+   "nightly": [
+    "test/generated-ir.test.ts",
+    "test/features/world/gold-to-the-deep.pin.test.ts",
+    "test/first-deep-held.test.ts",
+    "test/one-menu-census.test.ts"
+   ]
+  }
  }
 }

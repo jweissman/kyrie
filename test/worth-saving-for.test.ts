@@ -16,7 +16,9 @@ import { FreshSeeds } from '../src/world/fresh-seeds';
 // act, one of them no longer qualified.
 // (Read on 25 December: seventeen of the twenty-one begin in the reference town, nine take her on, and the trips after
 // bring those nine 2,226 coin with her against 1,206 alone.)
-// The night's alone (test/lanes.json): a process to a life, as many at once as the machine has hands for.
+// Played each week and by no night (test/lanes.json), a process to a life, as many at once as the machine has hands
+// for.
+// Each night test/small/expedition-hands holds that she is taken on once the purse has her price, and not before.
 // Keep the town's actual asking price pinned independently of the buyer's budget.
 const price = 300;
 const seeds = Array.from({ length: 21 }, (_, i) => `s${i}`).filter(s => FreshSeeds.referenced(s));

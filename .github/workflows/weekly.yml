@@ -1,8 +1,11 @@
 # The week's page (OR-14099, DR-680; the owner, 31 December: "a weekly run that … mostly just tracks things it would be
 # interesting to know week over week"): this week's nights beside the last week's and those of four weeks ago, read from
-# what each night keeps for ninety days (scripts/stats/week-page.ts), in the run's summary and as an artifact. It plays
-# nothing and gates nothing; it fails only where no night of the week could be read. On Sunday two hours after the night
-# begins, which is over in about one.
+# what each night keeps for ninety days (scripts/stats/week-page.ts), in the run's summary and as an artifact. The numbers
+# gate nothing. With them the walks that are the week's alone (test/lanes.json's week, OR-14100), each played whole, whose
+# claims cheaper specs hold every night: the page says what was played, what failed and what was not reached, and a red
+# there gets its row the same day. On Sunday two hours after the night begins, which is over in about one.
+#   gh workflow run weekly.yml --ref <branch>              the walks and this week's page, of a branch
+#   gh workflow run weekly.yml -f week=2026-12-14          another week's page, and no walks
 name: Weekly
 on:
   schedule: [{ cron: '0 10 * * 0' }]
@@ -14,7 +17,39 @@ concurrency: { group: "weekly-${{ github.ref }}", cancel-in-progress: true }
 defaults:
   run: { working-directory: kyrie }
 jobs:
+  walks:
+    if: ${{ !inputs.week }}
+    name: the week's walks
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: kyrie
+          sparse-checkout: |
+            /*
+            !/assets/
+          sparse-checkout-cone-mode: false
+      - uses: oven-sh/setup-bun@v2
+        with: { bun-version: 1.4.3 }
+      - run: bun install --frozen-lockfile
+      - run: bun scripts/heads-build.ts
+      # Each by itself and its report its own, so that one cut off leaves the others told.
+      - name: The walks
+        run: |
+          specs=$(bun scripts/test-lane.ts week)
+          test -n "$specs" || { echo "the week's lane is empty"; exit 1; }
+          mkdir -p walks; status=0
+          for f in $specs; do
+            timeout 2700 bun test --timeout=30000 --reporter=junit --reporter-outfile="walks/$(basename "$f" .test.ts).xml" "./$f" || status=1
+          done
+          exit $status
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with: { name: week-walks, path: kyrie/walks, retention-days: 90, if-no-files-found: ignore }
   page:
+    needs: walks
+    if: ${{ !cancelled() }}
     name: the week beside the last
     runs-on: ubuntu-latest
     timeout-minutes: 15
@@ -34,9 +69,15 @@ jobs:
       - uses: oven-sh/setup-bun@v2
         with: { bun-version: 1.4.3 }
       - run: bun install --frozen-lockfile
+      - if: ${{ !inputs.week }}
+        continue-on-error: true
+        uses: actions/download-artifact@v4
+        with: { name: week-walks, path: kyrie/walks }
+      # Walks that left no report are told as not reached.
       - name: The page
         run: |
-          bun scripts/stats/week-page.ts ${WEEK:+"--week=$WEEK"} > week.md
+          if [ -n "$WEEK" ]; then of="--week=$WEEK"; else of="--walks=walks"; fi
+          bun scripts/stats/week-page.ts "$of" > week.md
           cat week.md >> "$GITHUB_STEP_SUMMARY"
       - uses: actions/upload-artifact@v4
         with: { name: week-page, path: kyrie/week.md, retention-days: 90 }

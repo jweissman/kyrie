@@ -19,6 +19,9 @@ export class PageWalks {
     // And a life begun in the undercroft, whose rats are a fight within a few presses (a new life begins on the way
     // into its town: DR-376).
     { name: 's4 warrior, the undercroft', seed: 's4', calling: 'warrior', opening: 'undercroft' }];
+  // Those walked each night: a first town at its first pages, and a fight. The others are the week's.
+  static readonly nightly = this.lives.filter(l => /^s0 |undercroft/.test(l.name));
+  static readonly weekly = this.lives.filter(l => !this.nightly.includes(l));
   static readonly steps = 50;
   // A life of the census: made as the page makes one (a world, the calling, set out), then its question pressed.
   static async life(l: { name: string; seed: string; calling: string; opening?: string }, steps = this.steps):

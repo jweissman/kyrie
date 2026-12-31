@@ -9,6 +9,9 @@ import type { WatchHost } from '../src/campaign/watch-loop';
 // The engine's oracles over seeded worlds that the automated player plays: two (a1, b2) by an expedition's temper and
 // two of the reference game's by the gold (s0, and a new life's fresh seed). Each is played once as the game plays it,
 // and once for each old way it is held to (OR-13824: test/one-action and test/rule-wakeups had played them again).
+// Played each week and by no night (test/lanes.json). Each night the watches and the rules are held so on the golden
+// walk (test/rule-wakes-watches) and the rules on four adventures' walks (test/rule-wakeups), and an act asked for on
+// the golden walk (test/census-walks).
 // - A watch on a route computes only what something written since could change (OR-721: QuietWatches): with every watch
 //   computed whole (QuietWatches.afresh), after every act's watches (every leg of every journey among them) the world
 //   holds the same facts and measures, every creature's record is the same and so is the campaign's own state; and

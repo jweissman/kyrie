@@ -1,8 +1,13 @@
 import { describe, expect, test } from 'bun:test';
+import { mkdtempSync, rmSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
 import type { NightRead } from '../scripts/stats/night-reads';
 import { Trend } from '../scripts/stats/trend';
 import { WeekPage } from '../scripts/stats/week-page';
 import { Weeks } from '../scripts/stats/weeks';
+import { WeekWalks } from '../scripts/stats/week-walks';
+import { TestLane } from '../scripts/test-lane';
 
 // The weekly page (OR-14099, DR-680): this week beside the last and the one four weeks ago, from nights made here.
 class Page {
@@ -41,6 +46,22 @@ describe('a week beside another', () => {
   test('what climbed in a month and by little in the week is named at the top as drifting', () => {
     const lines = Page.lines(), at = lines.findIndex(l => l.startsWith('**Drifting'));
     expect(lines.slice(at + 2, at + 4)).toEqual(['- the game holds 290 MB once begun, from 200 MB', '']);
+  });
+  test('the week\'s walks are told as played, failed and not reached, and none unread is taken for a pass', () => {
+    const at = mkdtempSync(join(tmpdir(), 'kyrie-walks-'));
+    try {
+      const report = (file: string, body: string) => `<testcase name="holds" file="${file}" time="90"${body}`;
+      const [first, second] = Object.keys(TestLane.lanes.week);
+      writeFileSync(join(at, 'a.xml'), report(first!, ' />'));
+      writeFileSync(join(at, 'b.xml'), report(second!, '><failure /></testcase>'));
+      const walks = WeekWalks.read(at), of = walks.length, plain = (s: string) => s.replace(/(\.pin)?\.test\.ts$/, '');
+      expect(WeekWalks.said(walks).slice(0, 4)).toEqual([
+        `**The week's walks:** 2 of ${of} played, 1 red, ${of - 2} not reached. Each red gets its row today.`, '',
+        `- Failed: ${plain(second!)}, "holds"`, `- Not reached: ${plain(Object.keys(TestLane.lanes.week)[2]!)}, the whole of it`]);
+      expect(WeekWalks.rows(walks).map(r => r[1]).slice(0, 3)).toEqual(['passed', '**failed**', '**not reached**']);
+      expect(WeekWalks.read(join(at, 'none')).every(w => w.missed.length === 1)).toBe(true);
+    } finally { rmSync(at, { recursive: true }); }
+    expect(WeekWalks.said(undefined)[0]).toContain('not read here');
   });
   test('it opens with what moved most, in the health screen\'s sentences', () => {
     expect(Page.lines()).toContain('- a new life shows its first picture in 4.0 s, from 8.0 s');

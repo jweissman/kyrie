@@ -13,6 +13,8 @@ import { MapPlay } from './support/map-play';
 // (it throws otherwise): every life creation offers on s0 and s4, two on Iscoed and on kite, and a built elf mage on
 // each; and the crossings into the country beyond (kite's southern march-stone) and into a province (Calamy's gate),
 // each of whose installs had projected every actor of the world again (590 on kite's, eight times over).
+// Played each week and by no night (test/lanes.json): each night test/small/projection-joined holds the same of a small
+// world, and test/census-walks of every install of the golden walk.
 // The actors projected as the game projects them: the oracle's own projection of everyone is not counted.
 const projected = { actors: 0, oracle: false };
 const start = (seed: string, origin: string, raceId = 'human', classId = 'warrior') =>

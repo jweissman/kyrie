@@ -593,7 +593,7 @@
     "test/gathered-plates.test.ts": 770,
     "test/general-stores.test.ts": 15995,
     "test/generated-economy.test.ts": 58070,
-    "test/generated-ir.test.ts": 300706,
+    "test/generated-ir.test.ts": 53108,
     "test/geology.test.ts": 15671,
     "test/ghoul-touch.test.ts": 1438,
     "test/gifts.test.ts": 48326,
@@ -954,7 +954,7 @@
     "test/one-act-one-row.test.ts": 9742,
     "test/one-city.test.ts": 47267,
     "test/one-imbar.test.ts": 16687,
-    "test/one-menu-census.test.ts": 250440,
+    "test/one-menu-census.test.ts": 156628,
     "test/one-plane.test.ts": 2881,
     "test/one-venom.test.ts": 1115,
     "test/one-way-need.test.ts": 2135,
@@ -2639,8 +2639,7 @@
     "data/adventures/muster/specs": 2024,
     "test/features/world/every-origin-finds-the-deep.pin.test.ts": 59484,
     "test/features/world/gold-to-the-counter.pin.test.ts": 1973,
-    "test/features/world/gold-to-the-deep-coast.pin.test.ts": 225562,
-    "test/features/world/gold-to-the-deep.pin.test.ts": 79547,
+    "test/features/world/gold-to-the-deep.pin.test.ts": 168505,
     "test/features/world/openings-in-the-hex.pin.test.ts": 22402,
     "test/features/world/settled-encounters.pin.test.ts": 5027,
     "test/features/world/the-barrow-in-the-dark.pin.test.ts": 25478,
@@ -3222,6 +3221,7 @@
     "test/failure-told.test.ts": 300,
     "test/week-page.test.ts": 13,
     "test/queens-weight.test.ts": 5300,
-    "test/failing-brings.test.ts": 900
+    "test/failing-brings.test.ts": 900,
+    "test/more-countries.test.ts": 243894
   }
 }

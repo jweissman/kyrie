@@ -143,13 +143,15 @@ there is mended the next morning, first. A lane can be asked for on any branch, 
 | Lane | What it holds |
 |---|---|
 | `push` | The quick ones, held to it so that they stay quick: every file under `push.under` (10,000 ms) by [test/timings.json](../../test/timings.json), all of `test/small/` and `packages/*/test/`, and every untimed spec. It excludes the files listed in `push.away` (each with its reason), browser and images specs, and the quarantine. |
-| `rest` | The non-browser specs outside `push`. |
-| `all` | Every non-browser, non-images spec outside the quarantine. The nightly runs this. |
+| `rest` | What `all` holds outside `push`. |
+| `all` | Every non-browser, non-images spec outside the quarantine and the week's. The nightly runs this. |
+| `week` | The few long walks whose claim cheaper specs hold each night: `week` in [test/lanes.json](../../test/lanes.json), each with why and with those specs. [weekly.yml](../../.github/workflows/weekly.yml) plays them on Sunday, and no night does. |
 | `branch` | `all` minus `night` (specs that measure the corpus rather than a change). The suite asked for by hand takes this. |
 | `browser` | `*-browser.test.ts`. These skip without `KYRIE_BROWSER=1`. |
 | `images` | `*-images.test.ts`. These skip without `KYRIE_IMAGES=1` and run only on a full checkout. |
 | `quarantine` | The files in [test/quarantine.json](../../test/quarantine.json). |
 
+Every spec is in one of `all`, `week`, `browser`, `images` and `quarantine`, and in no two (test/small/push-lane).
 The adventures' own specs (`test/adventures.test.ts`) are in no lane. Each shard of the suite runs its share through
 [scripts/test-adventures.sh](../../scripts/test-adventures.sh).
 
@@ -210,7 +212,9 @@ runners serve every branch at once, so ask for one lane, once for a batch, and n
 The `funnel` job reads every stage and is red if any of its jobs is not green, but for the evidence. Every job runs
 whatever the others do. Other scheduled workflows are [soak.yml](../../.github/workflows/soak.yml) (every six hours:
 each calling's longest life), [contact-sheets.yml](../../.github/workflows/contact-sheets.yml) (09:30 UTC),
-[weekly.yml](../../.github/workflows/weekly.yml) (Sunday: the week's numbers beside the last week's, gating nothing) and
+[weekly.yml](../../.github/workflows/weekly.yml) (Sunday: the week's
+numbers beside the last week's, gating nothing, and the week's own walks, whose page says what was played, what failed
+and what was not reached: a red there gets its row the same day) and
 [haystack-shadow.yml](../../.github/workflows/haystack-shadow.yml) (informational).
 
 ### Led lives
