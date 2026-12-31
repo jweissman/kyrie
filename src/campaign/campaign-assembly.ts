@@ -2,8 +2,7 @@ import { HeadDrafts } from './head-drafts';
 import type { BundleSource } from './bundle-source';
 import { Campaign } from './campaign';
 import { CanonInstall } from './canon-install';
-import { CompanyChoices } from './company-choices';
-import { EngineDeclarations } from './engine-declarations';
+import { Composing, type Step } from './composing';
 import type { Assembly } from './load-cache';
 import { ModuleBundle, type BundleRequest, type CampaignManifest } from './module-bundle';
 import { CountryCache } from './country-cache';
@@ -20,8 +19,6 @@ import { CampaignTick } from './campaign-tick';
 import { BegunRules } from './begun-rules';
 import type { VocabularyContext, World } from 'kyr-lang';
 import type { InstalledInstance } from './installed-instance';
-import type { ModuleDraft } from './module-namespace';
-import type { CreatureGenerationContext } from '../content';
 
 interface CampaignAssemblyRequest {
   path: string;
@@ -53,6 +50,8 @@ export class CampaignAssembly {
     let campaign = kept?.campaign; if (campaign) { OwedChecks.taken(campaign, owed); }
     const held = kept?.held ?? new Set<string>();
     let last = this.last(modules, held);
+    // The country composed a step at a time, each come into the game as it is joined (Composing).
+    const composing = new Composing({ seed, source, vocabulary, canon: manifest.canon, names, party, owed }, campaign);
     for (const [i, request] of modules.entries()) {
       // One held back, where it would have been installed (JoinOrder): taken up, it joins there.
       const slot = held.has(request.id) && !(kept && i < made);
@@ -60,18 +59,14 @@ export class CampaignAssembly {
       if (held.has(request.id) || (kept && i < made)) { continue; }
       if (key && i === made && !kept) { this.checked(campaign!); countries!.keep(key, campaign!); }
       await step?.(i, modules.length);
-      // The heads of its adventures, at the first of them, at once (HeadDrafts).
-      if (campaign && request.head) {
-        if (!modules[i - 1]?.head) { await campaign.install(HeadDrafts.request(modules), source, false, false); }
-        continue;
-      }
       if (campaign) {
-        await Costs.timed('company', () => campaign!.install({ ...request, ...party ? { chosen: party } : {} }, source,
-          false, i === last));
+        // The heads of its adventures, at the first of them, at once (HeadDrafts).
+        if (request.head && modules[i - 1]?.head) { continue; }
+        await this.next(campaign, composing, request.head ? HeadDrafts.request(modules)
+          : { ...request, ...party ? { chosen: party } : {} }, { source, last: !request.head && i === last });
         continue;
       }
-      campaign = await this.country(request, { seed, source, vocabulary, manifest, names, party, last: i === last,
-        owed });
+      campaign = await this.country(request, composing, { seed, source, vocabulary, manifest, last: i === last, owed });
       PendingPlacements.mayWait(campaign, PendingPlacements.offered(manifest), modules,
         { start: manifest.start, frame: at.lazy === 'frame' });
       // What it may hold back until the company nears it, held back, the country being in (see PendingPlacements).
@@ -134,39 +129,34 @@ export class CampaignAssembly {
       start: at.manifest.start, frame: at.lazy === 'frame' }) : Promise.resolve([]);
   }
   // The campaign made of the canon and its first module, and what that stages after it.
-  private static async country(request: BundleRequest, at: { seed: string; source: BundleSource;
-    vocabulary: VocabularyContext; manifest: CampaignManifest; names: string[]; party?: CreatureGenerationContext[];
-    last: boolean; owed?: OwedChecks }): Promise<Campaign> {
-    const { seed, source, vocabulary, manifest, names, owed } = at;
-    const canon = await CanonInstall.first({ seed, vocabulary, owed }, source, manifest);
-    const chosen = { party: at.party, canonless: manifest.canon === false };
-    const draft = await ModuleBundle.load(request, { seed, installed: canon?.campaign.installations,
-      party: at.party?.length, canonless: chosen.canonless, kinds: canon?.module.catalog, vocabulary, names, owed },
-    source);
-    // Its company chosen, and the campaign made, within the installation it runs within: its modules' callings laid
-    // over the process's (OwnInstallation).
+  private static async country(request: BundleRequest, composing: Composing, at: { seed: string; source: BundleSource;
+    vocabulary: VocabularyContext; manifest: CampaignManifest; last: boolean; owed?: OwedChecks }): Promise<Campaign> {
+    const { seed, source, vocabulary, manifest } = at, canon = await composing.canon();
+    const [first, ...staged] = await composing.first(request);
+    // The campaign made within the installation it runs within: its modules' callings laid over the process's
+    // (OwnInstallation).
     const campaign = Costs.time('made', () => Installed.within(OwnInstallation.of(Installed.current(),
-      canon?.module.catalog, draft.instance.module.catalog), () => {
-      const first = CampaignAssembly.joined(canon, draft, chosen);
-      // The names its world holds, for what it installs after (see StoryCasts).
-      if (names.length) { first.campaign!.names = names; }
-      return new Campaign(seed, first, vocabulary, { dated: CanonInstall.dated(manifest) });
-    }));
-    campaign.owed = owed;
-    // What the first stages, after it (StagedSituations), joined as the rest are.
-    for (const r of AwaitedStagings.now(campaign, draft, source)) {
-      await campaign.install(r, source, false, at.last);
-    }
+      first!.module.catalog), () => new Campaign(seed, this.instance(canon, first!), vocabulary,
+      { dated: CanonInstall.dated(manifest) })));
+    campaign.owed = at.owed;
+    // What the first stages, after it (StagedSituations), joined as the rest are; what must wait is kept with it.
+    AwaitedStagings.now(campaign, first!.draft, source);
+    await this.taken(campaign, staged, source, at.last);
     return campaign;
   }
-  // A draft joined to what is installed before it, the company chosen written into the one that declares it.
-  private static joined(base: InstalledInstance | undefined, draft: ModuleDraft,
-    at: { party?: CreatureGenerationContext[]; canonless: boolean }): InstalledInstance {
-    const catalog = ModuleInstallations.catalogAmong(base?.module.catalog, draft.instance.module.catalog);
-    if (at.party && draft.instance.campaign!.actors.some(a => a.player)) {
-      CompanyChoices.apply(draft, at.party, at.canonless, catalog);
-    }
-    EngineDeclarations.declare(draft, catalog);
-    return ModuleInstallations.prepare(base, draft, 0, false);
+  // A module joined to the country, with what it stages, and come into the game.
+  private static async next(campaign: Campaign, composing: Composing, request: BundleRequest,
+    { source, last }: { source: BundleSource; last: boolean }) {
+    if (request.heads) { await this.taken(campaign, await composing.next(request), source, last); return; }
+    await Costs.timed('company', async () => this.taken(campaign, await composing.next(request), source, last));
+  }
+  // Steps composed, come into the game in their order; everyone projected and settled with the last of all.
+  private static async taken(campaign: Campaign, steps: readonly Step[], source: BundleSource, last: boolean) {
+    for (const step of steps) { await campaign.enter(step, source, last); }
+  }
+  // The world a game begins in: the canon's, and its first module come into it.
+  private static instance(canon: Step | undefined, first: Step): InstalledInstance {
+    const world = canon && ModuleInstallations.enter(canon, canon.draft, {}, false).live;
+    return Costs.time('prepare', () => ModuleInstallations.enter(first, first.draft, { live: world }, false));
   }
 }

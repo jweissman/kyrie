@@ -4,7 +4,7 @@ import { FieldUse } from './field-use'; import { PlaneLaws } from './plane-laws'
 import { type Operator, KeptReading, ModuleCompiler, WorldReads, ModuleWriter, Endings, type Module, World,
   type VocabularyContext } from 'kyr-lang'; import { Operators } from './operators'; import { Shelter } from './shelter';
 import { FieldResolver } from './field-resolver'; import { Costs } from '../costs';
-import { HeadDrafts } from './head-drafts'; import type { BundleRequest } from './module-bundle'; import type { BundleSource } from './bundle-source';
+import { HeadDrafts } from './head-drafts'; import type { Step } from './composing'; import type { InstalledInstance } from './installed-instance'; import type { BundleRequest } from './module-bundle'; import type { BundleSource } from './bundle-source';
 import { ModuleInstallations } from './module-installations'; import { CanonInstall } from './canon-install';
 import { CreatureFacts } from './creature-facts'; import { Progression } from './progression';
 import type { InstalledModule, CampaignActor, CampaignDefinition, CampaignInstance } from './definition';
@@ -144,29 +144,42 @@ export class Campaign implements WatchHost {
       ModuleInstallations.declared(draft, this.module.catalog, { party: request.chosen, canonless: !!canonless });
       const next = ModuleInstallations.prepare({ module: this.module, world: this.current.world, live: this.world,
         budget: this.current.deadline, campaign: this.definition }, draft, request.begun ?? elapsed, checked);
-      const { actors, ...populated } = ModuleInstallations.populate(next, this.creatures, this.current,
-        { part: !!draft.part, prior: this.definition, draft }), was = JoinOrder.joined(this);
-      // Taken up after the world was assembled, set where the world installed whole holds it (JoinOrder).
-      const { definition, world, store } = Costs.time('join', () => (this.joins = this.joins.taking(request.id))
-        .place(request.id, was, populated, { ...next, own: draft.instance.module }));
-      this.definition = definition; this.creatures = store;
-      this.commit(world); this.current.deadline = next.budget;
-      // What a command brought in, its result says; not what the world held back and had from its start (begun).
-      if (request.begun === undefined) { this.opened?.brought(request.id); }
-      for (const actor of actors) { this.current.inhabitants[actor.id] = [...actor.members]; }
-      // The company come into a country made without it: who plays it from now (Campaign: a country made ahead).
-      if (!this.current.partyIds.length) { this.current.partyIds = [...actors.find(a => a.player)?.members ?? []]; }
-      // Everyone's facts projected, by the campaign's own projection (so that what it asks next is only what changed);
-      // or, joined unchecked for a game being assembled, nobody's yet: everyone's once the last is in.
-      await Campaign.heard(everyone);
-      if (everyone) { Costs.time('project', () => this.refresh()); }
-      await Campaign.heard(everyone);
-      // Settled unless joined unchecked and for its newcomers only, as a game assembled joins all but its last (a start
-      // had asked its country's every rule once for each of its 37 installs: 0.6 s; see assemble).
-      if (checked || everyone) { Costs.time('rules settled', () => CampaignTick.settle(this)); } this.updateOutcome();
+      await this.come(next, { draft, request }, { checked, everyone });
       // What it stages, after it, as a scenario's modules are (StagedSituations).
       for (const r of AwaitedStagings.now(this, draft, source)) { await this.install(r, source, checked, everyone); }
   }); }
+  // A step of a country composed before any game (Composing), come into this one as it is begun: what its roles ask is
+  // asked here, of the world as it is, and it is refused where they do not hold. What it stages is a step of its own.
+  enter(step: Step, source: BundleSource, everyone: Everyone): Promise<void> {
+    return Installed.during(this.installation, async () => {
+      this.installBoundary(); this.vocabulary = step.vocabulary;
+      const next = Costs.time('prepare', () => ModuleInstallations.enter(step, step.draft, { live: this.world }, false));
+      await this.come(next, step, { checked: false, everyone }); AwaitedStagings.now(this, step.draft, source);
+    });
+  }
+  private async come(next: InstalledInstance, { draft, request }: Pick<Step, 'draft' | 'request'>,
+    { checked, everyone }: { checked: boolean; everyone: Everyone }) {
+    const { actors, ...populated } = ModuleInstallations.populate(next, this.creatures, this.current,
+      { part: !!draft.part, prior: this.definition, draft }), was = JoinOrder.joined(this);
+    // Taken up after the world was assembled, set where the world installed whole holds it (JoinOrder).
+    const { definition, world, store } = Costs.time('join', () => (this.joins = this.joins.taking(request.id))
+      .place(request.id, was, populated, { ...next, own: draft.instance.module }));
+    this.definition = definition; this.creatures = store;
+    this.commit(world); this.current.deadline = next.budget;
+    // What a command brought in, its result says; not what the world held back and had from its start (begun).
+    if (request.begun === undefined) { this.opened?.brought(request.id); }
+    for (const actor of actors) { this.current.inhabitants[actor.id] = [...actor.members]; }
+    // The company come into a country made without it: who plays it from now (Campaign: a country made ahead).
+    if (!this.current.partyIds.length) { this.current.partyIds = [...actors.find(a => a.player)?.members ?? []]; }
+    // Everyone's facts projected, by the campaign's own projection (so that what it asks next is only what changed);
+    // or, joined unchecked for a game being assembled, nobody's yet: everyone's once the last is in.
+    await Campaign.heard(everyone);
+    if (everyone) { Costs.time('project', () => this.refresh()); }
+    await Campaign.heard(everyone);
+    // Settled unless joined unchecked and for its newcomers only, as a game assembled joins all but its last (a start
+    // had asked its country's every rule once for each of its 37 installs: 0.6 s; see assemble).
+    if (checked || everyone) { Costs.time('rules settled', () => CampaignTick.settle(this)); } this.updateOutcome();
+  }
   private static async heard(everyone: Everyone) { if (typeof everyone === 'function') { await everyone(); } }
   private installBoundary() { if (this.executing || this.creatures.hasActiveLeases) { throw new Error('Install only between commands'); } }
   // Read many times a turn (the page's observation reads both), so given as they are, for reading only.

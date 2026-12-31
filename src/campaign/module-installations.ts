@@ -1,6 +1,6 @@
 import { Costs } from '../costs';
 import { RoleRequirements } from './role-requirements';
-import { Spatial, type Instance, type Module, World, type Brought, type WorldState } from 'kyr-lang';
+import { Spatial, type Change, type Instance, type Module, World, type Brought, type WorldState } from 'kyr-lang';
 import type { ModuleDraft } from './module-namespace';
 import type { CampaignDefinition, CampaignInstance } from './definition';
 import { CreatureStore } from '../creature-store';
@@ -18,12 +18,10 @@ import type { CreatureGenerationContext } from '../content';
 import { JoinedCheck } from './joined-check';
 import { JoinedDeclarations, type Declared } from './joined-declarations';
 import { RuleWakes } from './rule-wakes';
+import { OwnInstallation, type HeldInstallation } from './own-installation';
+import { Installed } from '../ports/installed';
 
 export class ModuleInstallations {
-  static catalogAmong(...kinds: (Module['catalog'] | undefined)[]) {
-    const [catalog, ...own] = kinds;
-    return CreatureStore.catalogAmong(catalog, ...own);
-  }
   // The people a new installation brings, made and placed in the store, the gold the world gives them taken in, and
   // every goal they pursue checked against the joined world before it is accepted. Their facts (and everyone's, after
   // any have joined the company or left it: see Membership) are the campaign's to project, once, through its own
@@ -117,6 +115,19 @@ export class ModuleInstallations {
     JoinedDeclarations.grown(was, module);
     JoinedCheck.introduced(was, world, came, JoinedDeclarations.index(module));
   }
+  // The rules a country is composed within (Composing), as a campaign holds its own: those it is begun under, with the
+  // callings its modules declare laid over (OwnInstallation).
+  static held(): HeldInstallation { return OwnInstallation.hold(Installed.current()); }
+  static within<T>(held: HeldInstallation, kinds: Module['catalog'][], run: () => T): T {
+    return Installed.within(OwnInstallation.of(held.base, ...kinds), run);
+  }
+  static during<T>(held: HeldInstallation, kinds: Module['catalog'], run: () => Promise<T>): Promise<T> {
+    return Installed.during(OwnInstallation.held(held, kinds), run);
+  }
+  // An installation declared with those before it, as a country is composed (Composing), in no world.
+  static declares(was: Parameters<typeof JoinedDeclarations.of>[0], draft: ModuleDraft): Declared {
+    return Costs.time('prepare', () => JoinedDeclarations.of(was, draft, 0));
+  }
   // An installation joined to what is there: declared with it (JoinedDeclarations), and come into its world (enter).
   // base.live: the world the installation joins, as it is (given, it is not built again from every fact).
   static prepared(base: (CampaignInstance & { live?: World }) | undefined, draft: ModuleDraft, elapsed: number,
@@ -126,7 +137,10 @@ export class ModuleInstallations {
   }
   // What is declared come into a world: the world given it, its first changes made there, whoever its roles are bound
   // to asked whether they fit, and the whole checked, or what is new of it alone.
-  static enter({ module, definition, budget }: Declared, draft: ModuleDraft,
+  // surveyed: the surveys that came of it as it was composed (Composing), where it was; else asked of the world as it
+  // is.
+  static enter({ module, definition, budget, surveyed }: Declared & { surveyed?: readonly Change[] },
+    draft: ModuleDraft,
     at: { live?: World | undefined; world?: WorldState | undefined }, checked = true): InstalledInstance {
     const incoming = draft.instance.module;
     const joining = at.live ? at.live.withModule(module) : new World(module, at.world);
@@ -136,7 +150,9 @@ export class ModuleInstallations {
       || !module.entities.some(e => e.id === 'clock' && e.type === 'clock')) {
       throw new Error('Campaign rules require shared gold and clock entities');
     }
-    const installed = VenturingSurveys.add(module, joining.apply(incoming.initial, true));
+    const begun = joining.apply(incoming.initial, true);
+    const installed = !surveyed ? VenturingSurveys.add(module, begun)
+      : surveyed.length ? begun.apply([...surveyed]) : begun;
     if (checked) { this.check(module, installed); } else { this.contained(module, incoming); }
     return new InstalledInstance(module, installed, definition, budget);
   }
