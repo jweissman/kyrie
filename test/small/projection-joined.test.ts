@@ -13,7 +13,7 @@ import { Content } from '../../src/content';
 // and the company (the kinds they bring are things it could wield), not the hobs, who find nothing changed. Under the
 // oracle (Projection.oracle) each install is held to every actor projected again, fact for fact and in order (it
 // throws otherwise), and the facts at the end are everyone's afresh. The fragment of test/projection-joined (every
-// start and two crossings) and test/projection-joined-walk (the golden walk's digests).
+// start and two crossings) and test/census-walks (the golden walk's digests).
 describe('a module joined, projected for what it declares', () => {
   afterEach(() => { Projection.oracle = false; });
   it('projects the newcomers and the company, not those who were there, as everyone projected again', async () => {

@@ -137,7 +137,7 @@ Feature: The Atlas: marks and their witnesses
   @OR-292 @P2 @requirement
   Scenario: OR-302's remainder
     Wanted: OR-302's remainder: a place's mark on the Atlas (the map's place facets, a way's tile) held against what
-      is offered on arriving there, at every turn of iscoed's two routes, as test/mark-truth-walk holds a person's
+      is offered on arriving there, at every turn of iscoed's two routes, as test/census-walks holds a person's
       against their drawer (no breach observed; the invariant not yet extended to places) | OR-302, 24 Nov
     Status: open (24 Nov)
     When: M22-beta, Game

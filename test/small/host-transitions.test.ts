@@ -8,7 +8,7 @@ import { HostTransitions } from '../../src/campaign/host-transitions';
 // the language lane's brief, lang4-1201 item 2): the change of a thing by one of its own changes (change_thing, the
 // counterweight's) is offered by its transition's plan and committed by its commit, not by its Operator's Requires
 // tested and its On success applied. The oracle is the Operator's path, run beside it at every offer and commit
-// (HostTransitions.oracle): the acts offered and the world after each are the same. test/host-transitions-golden holds
+// (HostTransitions.oracle): the acts offered and the world after each are the same. test/census-walks holds
 // it over the golden walk.
 const stair = `
   Place top "the stair-head" is room indoors.

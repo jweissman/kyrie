@@ -55,7 +55,7 @@ export class MenuModel {
   // nearest few are journeys to set out on, the rest on the map (the owner's interim report: folded trees of roads and
   // destinations were the graph laid bare, a town square's thirty peers the reason they had been folded: PT-09).
   // Worked out for the frame alone (MenuTree.of), every opener open; and, with the folds a player opened, the oracle
-  // the question's resting menu is held equal to (test/menu-tree).
+  // the question's resting menu is held equal to (test/census-walks).
   static resting(found: Scene, opened: Set<string>, frame: Told): Menu {
     const screen = frame.screen, inside = MenuModel.inside(screen);
     // Each talk's row done by its command (MenuTree.turning: the owner's one "Talk to" row, OR-1451).

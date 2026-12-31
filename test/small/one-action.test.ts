@@ -3,7 +3,7 @@ import { CampaignGrounding } from '../../src/campaign/campaign-grounding';
 import { Tiny } from '../support/tiny';
 
 // An act is checked by its own schema alone (OR-725): one offered is done, one whose precondition fails or that names
-// what is not there is refused, as the whole list of what is offered would have it (test/one-action holds the walks).
+// what is not there is refused, as the whole list of what is offered would have it (test/census-walks holds the walks).
 const yard = `
   Place yard "the yard" is room outdoors.
   Place barn "the barn" is room.

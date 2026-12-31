@@ -618,7 +618,7 @@ Feature: Authoring forms and their lint
       not by its Operator's Requires tested and its On success applied (HostTransitions, read by Operators.grounded and
       one and by Campaign.apply). Its Operator is kept for what the act offers (its words, time and cost). The oracle,
       the Operator's path run beside it at every offer and commit, held over the golden walk
-      (test/host-transitions-golden: 87 offers and one commit compared) and on a tiny world; no slower measured
+      (test/census-walks: 87 offers and one commit compared) and on a tiny world; no slower measured
       (ground-up-kyr.md §19, step 8; success criteria 1 and 6)
     When: M22-beta, Instruments
 
@@ -660,7 +660,7 @@ Feature: Authoring forms and their lint
       two means (the check's outcome as the host made it); the lowering that made talk's meaning (PutQuestions: a
       question put by its speaker, its answers offered while it is asked) is the language's, no longer the host's
       (packages/kyr-lang/src/put-questions.ts, src/campaign/put-questions.ts deleted). Over the golden walk the
-      Operator's path beside it agrees at 245 offers and 6 commits (test/host-transitions-golden)
+      Operator's path beside it agrees at 245 offers and 6 commits (test/census-walks)
     When: M22-beta, Instruments
 
   @OR-5291 @P3 @requirement
@@ -699,7 +699,7 @@ Feature: Authoring forms and their lint
     Test: holds the aims whose condition holds
     Status: closed (1 Dec, lang5-1201): the reference holds a module's Objectives itself (KyrObjectives;
       KyrInterpreter.aims): each while its `when` holds, in the module's order, with what it is toward; over every
-      turn of the golden walk the host's held aims (Undertakings.held) are the same (test/host-transitions-golden).
+      turn of the golden walk the host's held aims (Undertakings.held) are the same (test/census-walks).
       Objective.id and when move from host-only to reference (80 host-only); toward and route (the way a page leads
       to it) stay the host's
     When: M22-beta, Instruments
@@ -731,7 +731,7 @@ Feature: Authoring forms and their lint
       say, TransitionContext.kept) or broken off; the host commits it through its transition as its watch ends
       (Transitions.ended, HostTransitions.ended), never by its Operator's failure. The golden walk's events and worlds
       are byte for byte the same; its wait for dark is committed so, beside the Operator's path
-      (test/host-transitions-golden). Operator.interrupt, watchful and meanwhile move from host-only to lowered (75
+      (test/census-walks). Operator.interrupt, watchful and meanwhile move from host-only to lowered (75
       host-only)
     When: M22-beta, Instruments
 
