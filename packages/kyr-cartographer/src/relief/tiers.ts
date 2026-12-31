@@ -77,8 +77,9 @@ export class Tiers {
   private face(p: number, x: number, z: number, own: number): void {
     const { rows: { fine }, deep, sheet: { unit, stone: { face } } } = this;
     const course = Math.max(3, Math.floor(unit * 0.4)), lay = Math.floor((z - 1) / course);
+    const along = x + this.sheet.off[0] + lay * Math.floor(unit * 0.6);
     const joint = (z - 1) % course === 0
-      || (x + this.sheet.off[0] + lay * Math.floor(unit * 0.6)) % Math.floor(unit * 1.2) < Math.max(1, unit / 18) ? 0.7 : 1;
+      || along % Math.floor(unit * 1.2) < Math.max(1, unit / 18) ? 0.7 : 1;
     this.put(p, face, (0.38 + 0.07 * own) * joint * (1 - 0.35 * z / deep[own]!) * (0.85 + 0.3 * fine[x]!));
   }
 }

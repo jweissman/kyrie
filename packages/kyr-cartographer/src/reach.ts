@@ -8,7 +8,8 @@ export class Reach {
   // 1 at every point such a body can have its middle over.
   readonly fits: Uint8Array;
   constructor(private readonly grid: Grid, readonly across: number) {
-    const { wide, tall, fine, step } = grid, n = Math.round(across * fine), sum = new Int32Array((wide + 1) * (tall + 1));
+    const { wide, tall, fine, step } = grid, n = Math.round(across * fine);
+    const sum = new Int32Array((wide + 1) * (tall + 1));
     for (let y = 0; y < tall; y++) {
       let row = 0;
       for (let x = 0; x < wide; x++) {
@@ -26,10 +27,14 @@ export class Reach {
     }
   }
   // The point a place is at, in squares.
-  point([x, y]: Point): number { const { wide, fine } = this.grid; return Math.floor(y * fine) * wide + Math.floor(x * fine); }
+  point([x, y]: Point): number {
+    const { wide, fine } = this.grid;
+    return Math.floor(y * fine) * wide + Math.floor(x * fine);
+  }
   // How many points such a body goes to each from the nearest of some, along rows and columns; -1 where it cannot come.
   from(...places: readonly Point[]): Int32Array {
-    const { fits, grid: { wide } } = this, far = new Int32Array(fits.length).fill(-1), queue = new Int32Array(fits.length);
+    const { fits, grid: { wide } } = this, queue = new Int32Array(fits.length);
+    const far = new Int32Array(fits.length).fill(-1);
     let end = 0;
     for (const s of places.map(p => this.point(p))) { if (fits[s] && far[s] === -1) { far[s] = 0; queue[end++] = s; } }
     for (let i = 0; i < end; i++) {
