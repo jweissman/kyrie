@@ -10,12 +10,10 @@ import { Passages } from '../../src/presentation/passages';
 import standings from '../../data/standing/standings.json';
 import { ToldContract, type ToldKind } from './told-contract';
 import { TurnContract } from './turn-contract';
-import { PlaceShelter } from '../../src/place-shelter';
 import { Journey } from '../../src/session/journey';
 import { ScreenModel } from '../../src/ui/screen-model';
 import { PlayerView } from '../../src/presentation/player-view';
 import { WaysShown } from './ways-shown';
-import { AdventureCensus, type Step } from '../../scripts/adventure-census';
 import { FictionalTime } from '../../src/time/fictional-time';
 import { GeneratedWorld } from './generated';
 
@@ -68,12 +66,16 @@ export class GoldRounds {
     { seed: 's2', standing: 'prince', calling: 'warrior' }, { seed: 's7', standing: 'hero', calling: 'warrior' },
     { seed: 's0', standing: 'hero', calling: 'ranger', presenting: 'they' }, { seed: 's0', standing: 'hero', calling: 'monk' },
     { seed: 's9', standing: 'aristocrat', calling: '' }, { seed: 'kite', standing: 'commoner', calling: '' }];
-  // Four of the sample, from the one given, followed for eighty moves: every round, silent stop and breach of theirs,
-  // and every second room of a site looked into and left past an open way deeper (GoldPeeks, OR-13521).
-  static async four(from: number): Promise<string[]> {
+  // Four of the sample that nobody else walks, each of a standing or a calling the night's led lives have none of, on a
+  // country of its own (those are sixteen heroes, four callings in four countries, held to the same: test/led-lives):
+  // a ranger on s1, a prince on s2, an aristocrat on s9 and a commoner on kite.
+  static readonly apart = [7, 10, 14, 15];
+  // Each followed for eighty moves: every round, silent stop and breach of theirs, and every second room of a site
+  // looked into and left past an open way deeper (GoldPeeks, OR-13521).
+  static async four(): Promise<string[]> {
     const found: string[] = [];
-    for (const life of this.sample.slice(from, from + 4)) {
-      const r = await this.walk(life, 80);
+    for (const n of this.apart) {
+      const r = await this.walk(this.sample[n]!, 80);
       found.push(...[...r.stopped ? [r.stopped] : [], ...GoldWatch.broken(r, r.places.length)]
         .map(x => `${r.life}: ${x}`));
     }
@@ -134,26 +136,6 @@ export class GoldRounds {
     }
     return { life, places, day: FictionalTime.day(c.elapsed), ...watch.read(), ...stopped ? { stopped } : {},
       installed: c.installed, ended: !c.running && !risked, told };
-  }
-  // One life followed until it stands somewhere the walk is for (in an adventure: OR-8125), or its moves are done, or
-  // the page leads with nothing: where it came, after how many moves; and how far toward an adventure it had come at
-  // most (AdventureCensus.step, DR-385), with the move it first came so far at; fell: whether the company did. Moves
-  // under the ground are not counted (up to as many again): a life busy with the deep of its own town is not adrift.
-  // busy: whether its steps ran out so, more of them under the ground than a walk's own moves, the page leading on.
-  static async until(life: Life, moves: number, there: (place: string) => boolean):
-    Promise<{ life: string; at: string; moves: number; step: Step; since: number; fell: boolean; busy: boolean }> {
-    const { host, life: name } = await this.begun(life), s = host.played!, c = s.campaign, h = new HonestPlayer(s);
-    const at = () => c.world.one('at', 'party') ?? '';
-    let n = 0, all = 0, step: Step = 'none', since = 0;
-    for (; ; all++) {
-      const now = AdventureCensus.step(at(), Undertakings.held(c).map(o => o.id), Undertakings.followed(c)?.id);
-      if (AdventureCensus.further(now, step)) { step = now; since = n; }
-      const below = PlaceShelter.of(c, at()) === 'underground';
-      if (n >= moves || all >= 2 * moves || !c.running || there(at()) || !(await h.step())) { break; }
-      n += below ? 0 : 1;
-    }
-    return { life: name, at: at(), moves: n, step, since, fell: !c.running,
-      busy: c.running && all >= 2 * moves && n < moves };
   }
   // An aim across the hex, in a life that has the map of the land (one of the fourth level: OR-8852, OR-11254): the
   // opening walked by the page's leads, then told of the first work whose site lies across the hex from there (a

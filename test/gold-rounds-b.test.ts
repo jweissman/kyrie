@@ -1,13 +1,6 @@
 import { describe, expect, it } from 'bun:test';
 import { GoldRounds, type Life } from './support/gold-rounds';
 
-// The gold over sixteen lives, the third four (test/gold-rounds.test.ts holds the first and why they are apart).
-describe('the gold over sixteen lives, the third four', () => {
-  it('never goes round between two places, nor stops without a word', async () => {
-    expect(await GoldRounds.four(8)).toEqual([]);
-  }, 900000);
-});
-
 // An aim across the hex (OR-8852; the owner's play of 19 December, night, on pufopude: "I got told to go climb a tower
 // at cloudtower ... but there's no map, so I can't go"; the owner, 24 December: "there's basically no way to access
 // world map before level 4", DR-409). A life of the fourth level, which has the map of the land by its level (never

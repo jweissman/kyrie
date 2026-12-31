@@ -43,8 +43,6 @@
     "test/advancement.test.ts": 21513,
     "test/adventure-library.test.ts": 9697,
     "test/adventure-names.test.ts": 1695,
-    "test/adventures-entered-s4.test.ts": 435915,
-    "test/adventures-entered-s7.test.ts": 225987,
     "test/adventures-entered.test.ts": 866264,
     "test/adventures-played-census-1.test.ts": 554838,
     "test/adventures-played-census-2.test.ts": 426494,
@@ -625,8 +623,6 @@
     "test/gold-into-the-dark.test.ts": 27697,
     "test/gold-riddle-way.test.ts": 21443,
     "test/gold-rounds-b.test.ts": 89337,
-    "test/gold-rounds-d.test.ts": 247334,
-    "test/gold-rounds-e.test.ts": 308535,
     "test/gold-rounds.test.ts": 116620,
     "test/gold-second-trip.test.ts": 93446,
     "test/gold-thread.test.ts": 116465,
@@ -3225,6 +3221,7 @@
     "test/first-leg.test.ts": 1500,
     "test/condition-named-lint.test.ts": 5200,
     "test/condition-named-readers.test.ts": 1500,
-    "test/left-tied.test.ts": 1500
+    "test/left-tied.test.ts": 1500,
+    "test/led-lives.test.ts": 400
   }
 }
