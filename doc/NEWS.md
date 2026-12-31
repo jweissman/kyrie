@@ -380,6 +380,8 @@ All of it, batch by batch, is in [the news of r5](architecture/mission-22/beta/n
 - **Beside a threat the company could lose to, the page leads back and not on** (OR-14120).
 - **Ruled on:** a small language for effects, the braziers first (DR-688); and the hall's passages open into a castle, a wing at a
   time (DR-686).
+- **A town tells of what lies past the first hex** (OR-14079), a line at a time: a hill with nothing in it, a keep whose lord is not
+  seen now, a wood grown shut on this year's dead.
 
 ## Next to land
 
