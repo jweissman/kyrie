@@ -12,10 +12,14 @@
 // --opening <id>: begun in that stock opening (the page's ?stock=: the undercroft, OR-2320), however the life is made.
 import { chromium, type Page } from 'playwright-core';
 import { createInterface } from 'node:readline';
-import { MonoDriver, type ChoiceShape } from '../../test/support/mono-driver';
+import { MonoDriver, type ChoiceShape, type MonoInspection } from '../../test/support/mono-driver';
 import { SetOut } from '../../test/support/set-out';
 
 interface Row { id: string; label: string; aspects?: string[] }
+// What the page draws to press: its menu's rows, the mark in its corner where there is one, and whether it is a fight's
+// threshold, asked before anything of the fight is.
+interface Shown { rows: Row[]; away?: Row; threshold: boolean }
+type Offered = Pick<MonoInspection, 'choices' | 'glance' | 'asked' | 'elsewhere'>;
 export class PageRunner {
   turn = 0;
   constructor(readonly page: Page, readonly d: MonoDriver) {}
@@ -26,16 +30,9 @@ export class PageRunner {
     const text: string = await this.page.evaluate(() =>
       (document.querySelector<HTMLElement>('.stage') ?? document.body).innerText);
     const lines = PageRunner.lines(text);
-    const choices: ChoiceShape[] = s.choices, led = new Set((s.glance?.acts ?? []).map(a => a.choice));
-    // What it leads with is what the page draws in its menu, by the drawn row's own id and words: a find led with is
-    // drawn as its own act ("Listen at it"), not as its look, and the look had been offered to the player in its place,
-    // a row not on the page, so that every touch of it timed out (OR-1850: rounds A1 and B2).
-    const drawn = await this.drawn();
-    const primary = drawn.length ? drawn
-      : (led.size ? choices.filter(c => led.has(c.id)) : choices.slice(0, 4)).map(PageRunner.row);
-    const rest = PageRunner.rest(choices, primary, s.asked);
+    const offer = PageRunner.offer(s, await this.shown());
     return { turn: this.turn, moment: s.mode, at: s.place?.name ?? s.place?.id, scene: { lines },
-      offer: { primary, rest },
+      offer,
       ...s.combat ? { fight: { yours: s.combat.ours, foes: s.combat.foes, outcome: s.combat.outcome } } : {},
       ...s.party ? { you: s.party.map(m => `${m.name} ${m.hp} HP`).join(', ') } : {},
       // The aims as the page's journal draws them (GR-24: "aims: []" on every turn had been the driver's).
@@ -48,6 +45,27 @@ export class PageRunner {
   static lines(text: string): string[] {
     return text.split('\n').map(l => l.trim()).filter((l, i, all) => l && l !== all[i - 1]).slice(0, 100);
   }
+  // What a blind player is told may be done: every way the page has, and none that it has not (OR-14107).
+  // primary: what the page draws in its menu, by the drawn row's own id and words: a find led with is drawn as its own
+  // act ("Listen at it"), not as its look, and the look had been offered to the player in its place, a row not on the
+  // page, so that every touch of it timed out (OR-1850: rounds A1 and B2). rest: what is a page or a lens away, and the
+  // mark in the corner that leaves what the page shows, which is no row (a player had pressed four rows to get out of a
+  // talk, and taken a road they did not mean to).
+  static offer(s: Offered, { rows, away, threshold }: Shown): { primary: Row[]; rest: Row[] } {
+    const { choices } = s, led = new Set((s.glance?.acts ?? []).map(a => a.choice));
+    const primary = rows.length ? rows
+      : (led.size ? choices.filter(c => led.has(c.id)) : choices.slice(0, 4)).map(PageRunner.row);
+    // At a fight's threshold there is nothing behind its rows until it is engaged.
+    const rest = threshold && rows.length ? [] : PageRunner.rest(PageRunner.held(s), primary, s.asked);
+    return { primary, rest: [...rest, ...away ? [away] : []] };
+  }
+  // The choices the page has a way to: at a place, what one of its pages or a lens holds, the map's journeys, the ways
+  // out and whoever is there to talk with. A wand to look at was among the choices and on no page (OR-14107).
+  private static held({ choices, asked, elsewhere }: Offered): ChoiceShape[] {
+    if (!elsewhere) { return choices; }
+    const held = new Set([...elsewhere, ...(asked ?? []).flatMap(c => [c.id, c.drawnAs])]);
+    return choices.filter(c => held.has(c.id) || /^(travel|exit|follow|place|view):|#talk$/.test(c.id));
+  }
   // A find led with by its sole act has no second, undrawn look to offer among the rest.
   static rest(choices: ChoiceShape[], primary: Row[], asked: ChoiceShape[] = []): Row[] {
     const shown = new Set(primary.map(p => p.id));
@@ -57,16 +75,27 @@ export class PageRunner {
   private static row(c: ChoiceShape): Row {
     return { id: c.id, label: c.label, ...c.disabled ? { aspects: [`shut: ${c.disabled}`] } : {} };
   }
-  // The rows the page's menu draws and shows, but its turning to the next page (place:more, said among the rest); in a
-  // fight, the hand's own rows too, the blow, the moves named and the way out beside it (OR-1971: cold round F6's Flee,
-  // drawn beside Attack for ten rounds of the banshees, had been listed among the rest, the fight's pace alone led
-  // with).
+  private async shown(): Promise<Shown> {
+    return { rows: await this.drawn(), away: await this.away(),
+      threshold: !!await this.page.locator('.fight.threshold').count() };
+  }
+  // The rows the page's menu draws and shows, whatever each does (in a fight the hand's own too: the blow, the moves
+  // named, the way out beside it, Engage and each kind of move turned to; OR-1971, OR-14104), but the turning of its
+  // pages and a talk's trade, said among the rest.
   private drawn(): Promise<Row[]> {
-    return this.page.locator(['choice', 'attack', 'move'].map(a => `.intentions [data-action="${a}"][data-choice]`)
-      .join(', ')).evaluateAll(ns => ns
-      .filter(n => (n as HTMLElement).checkVisibility() && !n.getAttribute('data-choice')!.startsWith('place:'))
+    return this.page.locator('.intentions [data-choice]').evaluateAll(ns => ns
+      .filter((n, i) => (n as HTMLElement).checkVisibility() && !/^(place|talk|trade):/.test(n.getAttribute('data-choice')!)
+        && ns.findIndex(x => x.getAttribute('data-choice') === n.getAttribute('data-choice')) === i)
       .map(n => ({ id: n.getAttribute('data-choice')!,
         label: (n.querySelector('.row-label')?.textContent ?? (n as HTMLElement).innerText).trim() })));
+  }
+  // The mark in the corner that leaves a talk, a trade or a page turned to (PageAway), said as what it does.
+  private static readonly corner = '[data-control="page-away"]';
+  private async away(): Promise<Row | undefined> {
+    const mark = this.page.locator(PageRunner.corner).first();
+    if (!await mark.count()) { return undefined; }
+    const [id, label] = await mark.evaluate(e => [e.getAttribute('data-action')!, e.getAttribute('aria-label')!]);
+    return { id: id!, label: `${label!} (the × in the corner, or Escape)` };
   }
   private static none(): void { /* the page still busy: what it shows is said as it stands */ }
   async move(line: string): Promise<Record<string, unknown>> {
@@ -79,10 +108,16 @@ export class PageRunner {
     // player has, the page's automation, said so that the gap is counted (GR-24).
     let by: string | undefined;
     try {
-      if (act === 'fight:auto') { await this.d.key('t'); } else if (act) { by = await this.d.act(act); }
+      if (act === (await this.away())?.id) { await this.d.click(PageRunner.corner); }
+      else if (act) { await this.refuse(act); by = act === 'fight:auto' ? void await this.d.key('t') : await this.d.act(act); }
     } catch (e) { return { turn: this.turn, error: String(e).split('\n')[0]!.slice(0, 600) }; }
     this.turn++;
     return { ...await this.said(), ...by && by !== 'page' ? { by } : {} };
+  }
+  // At a fight's threshold only its own rows can be pressed: a move asked for there had engaged the fight, unasked.
+  private async refuse(act: string): Promise<void> {
+    const shown = await this.shown(), rows = shown.rows.map(r => r.id);
+    if (shown.threshold && rows.length && !rows.includes(act)) { throw new Error(`No row ${act} on the page: ${rows.join(' | ')}`); }
   }
   // One turn written, with what the page threw since the last.
   private static out(o: Record<string, unknown>, errors: string[]): void {

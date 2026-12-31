@@ -18,6 +18,25 @@ describe('the page runner', () => {
     expect(PageRunner.rest([look, other], [act], asked)).toEqual([other]);
     expect(PageRunner.rest([look, other], [], asked)).toEqual([look, other]);
   });
+  // What it offers is the page's own rows and ways, no fewer and no more (OR-14107, OR-14104).
+  it('says the mark in the corner is the way out of a talk', () => {
+    const away = { id: 'page:away', label: 'Leave Simkin (the × in the corner, or Escape)' };
+    const offer = PageRunner.offer({ choices: [] }, { rows: [{ id: 'topic:ask', label: 'Ask' }], away, threshold: false });
+    expect(offer.rest).toEqual([away]);
+  });
+  it('lists no choice of a place that none of its pages holds', () => {
+    const [bell, wand, road, cook, stone] = ['bell#look', 'wand#look', 'travel:mill', 'cook#talk', 'stone#look']
+      .map(id => ({ id, label: id }));
+    const s = { choices: [bell!, wand!, road!, cook!, stone!], asked: [bell!], elsewhere: ['stone#look'] };
+    const ids = PageRunner.offer(s, { rows: [bell!], threshold: false }).rest.map(r => r.id);
+    expect(ids).toEqual(['travel:mill', 'cook#talk', 'stone#look']);
+  });
+  it('offers at a fight’s threshold the rows drawn there and nothing behind them', () => {
+    const rows = [{ id: 'hand:engage', label: 'Engage' }, { id: 'ability:flee', label: 'Flee' }];
+    const choices = [{ id: 'ability:flee', label: 'Flee' }, { id: 'ability:second_wind', label: 'Second Wind' }];
+    expect(PageRunner.offer({ choices }, { rows, threshold: true })).toEqual({ primary: rows, rest: [] });
+    expect(PageRunner.offer({ choices }, { rows, threshold: false }).rest.map(r => r.id)).toEqual(['ability:second_wind']);
+  });
   it('reads the Spectrum when the address asks for it by either name, and the painted page otherwise', () => {
     expect(SpectrumRunner.asked('?client=spec')).toBe(true);
     expect(SpectrumRunner.asked('?render=spectrum&world=s0')).toBe(true);

@@ -293,7 +293,7 @@
     "test/small/coins-gathered-at-once.test.ts": 99,
     "test/small/coins-varied.test.ts": 405,
     "test/small/cold-one-heard.test.ts": 649,
-    "test/small/cold-page-lines.test.ts": 261,
+    "test/small/cold-page-lines.test.ts": 86,
     "test/small/cold-play-health.test.ts": 10,
     "test/small/colour-grammar.test.ts": 176,
     "test/small/combat-alone.test.ts": 1461,
@@ -1610,6 +1610,7 @@
     "test/small/yard.test.ts": 719,
     "test/small/zx-depth-said.test.ts": 9,
     "test/small/zx-light.test.ts": 105,
-    "test/small/brought-out.test.ts": 87
+    "test/small/brought-out.test.ts": 87,
+    "test/small/spared-uses.test.ts": 57
   }
 }

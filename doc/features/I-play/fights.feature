@@ -1961,7 +1961,14 @@ Feature: Fights that cost
     Wanted: In a fight begun on the long haulage the row said "Flee, sure, now, ends the fight for all". Pressed twice, it changed
       nothing and said nothing; after Second Wind the same row fled | a blind play of the painted page at 610724d3, 31 December (cold/r6-1231-impatient, turns 63 to 67)
     How: found again first, on the page and in the engine, with one of the company near death and a second's turn waited on
-    Status: open (31 Dec)
+    Spec: test/fight-geometry-browser.test.ts
+    In: a fight that holds still
+    Test: at a fight's threshold lists the rows drawn, and flees at the first press as a click and the keys do
+    Status: closed (31 Dec, faults-1231): the page's own row fled at the first press all along, by a click and by the
+      keys; every Flee that did nothing, in both plays (impatient 64 and 65, wanderer-b 36 and 37), was the runner's:
+      its driver found no lit row at the threshold and sent the act round the page, which a fight does not hear. It
+      seemed to work after Second Wind or Engage since either had engaged the fight. The driver presses the row where it
+      is drawn, and in a fight fails aloud where it finds none
     When: M22-beta, Spectrum
 
   @OR-14105 @P1 @defect
@@ -1969,7 +1976,12 @@ Feature: Fights that cost
     Wanted: "Company, strike" had the player's own character use The Bride's Due on a bat: a power had once a day, which wounded
       them and tore their armour. No row had offered it, and the player took it for a dagger's blow told wrongly | a blind play of the painted page at 610724d3, 31 December (cold/r6-1231-impatient, turn 46)
     How: whoever is ordered uses a plain blow, or what may be used again and again; a power that costs is spent by its own row
-    Status: open (31 Dec)
+    Spec: test/small/spared-uses.test.ts
+    In: a turn fought for the company
+    Test: spends no power had once a day, that wounds its bearer, whichever way it is left to them
+    Status: closed (31 Dec, faults-1231): so too "Let … fight this turn", "Fight on until something changes" and the
+      runner's and the terminal's own (SparedUses). A cure for one of theirs near death is still given, whatever it is
+      spent from, and a hireling, who has no rows, casts as they judge best
     When: M22-beta, Spectrum
 
   @OR-14109 @P1

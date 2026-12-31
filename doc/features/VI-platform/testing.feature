@@ -1548,7 +1548,12 @@ Feature: Testing instruments
     Wanted: A talk is left by the mark in its corner, and the runner never says so: a player pressed four rows to get out, and took a
       road they had not meant to. And the runner listed a wand to look at that the page did not draw | a blind play of the painted page at 610724d3, 31 December (cold/r6-1231-impatient, turns 17 to 22, and careful, turn 58)
     How: the mark is said among the rows, as what it does; a row that is not drawn is not listed; and page-runner has a spec of its own
-    Status: open (31 Dec)
+    Spec: test/small/cold-page-lines.test.ts
+    In: the page runner
+    Test: says the mark in the corner is the way out of a talk
+    Status: closed (31 Dec, faults-1231): the rows it leads with are read off the page whatever each does, a choice that
+      no page holds is not listed, a fight's threshold offers its own rows alone, and the mark is said and pressed
+      (test/page-walk-browser holds it beside a page). Why the wand was on no page is OR-14061
     When: M22-beta, Instruments
 
   @OR-14108 @P2 @defect

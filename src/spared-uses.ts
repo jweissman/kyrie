@@ -1,0 +1,48 @@
+import type { ArenaAbility } from 'kyr-lang';
+import type { Battle } from './battle';
+import { CarriedUses } from './carried-uses';
+import { Content } from './content';
+import type { Command, Fighter } from './model';
+
+// What a turn fought for the company leaves to the player's own call (OR-14105). "Company, strike" had the player's own
+// character spend The Bride's Due on a bat: a power had once a day, which wounded them and tore their armour, and which
+// no row they pressed had named. A turn told by an order ("Company, strike"), left to its fighter ("Fight this turn",
+// "Let … fight this turn") or fought on ("Fight on until something changes", "Press on to the end") uses only what can
+// be used again and again: a blow, a cantrip, a stance. What costs is spent by its own row alone:
+// - a power with uses that are counted (once a day, a night or a rest), and anything that wounds its user;
+// - a spell of a slot, or one of a kind's own castings, by whoever has rows of their own. A hireling, who fights by the
+//   order and is never given a row, casts as they judge best, or nobody could have them cast at all;
+// - what is carried, but for the potion somebody badly hurt needs (CarriedUses.needed).
+// For somebody of theirs at a third of their strength or less, a cure is given all the same, whatever it is spent from,
+// as the potion is: "Tend only the gravest wounds", the order says of itself.
+export class SparedUses {
+  // rows: whether whoever acts has a row for each of their moves. The commands less those that cost, or, where every
+  // one of them does (a mind compelled to one act), all of them.
+  static of(legal: readonly Command[], fighters: readonly Fighter[], rows = true): readonly Command[] {
+    const actor = fighters.find(f => f.id === legal[0]?.actor);
+    if (!actor) { return legal; }
+    const own = legal.filter(c => {
+      if (actor.stock?.[c.ability]) { return CarriedUses.needed(actor, c, fighters); }
+      const a = Content.ability(c.ability), whom = fighters.find(f => f.id === c.target);
+      return !a || !this.wounds(a) && (!this.costs(actor, a, rows) || this.mends(actor, a, whom));
+    });
+    return own.length ? own : legal;
+  }
+  // The same of the fight as it stands: whoever of the company fights by the order has no rows (CompanyFight.direct).
+  static by({ view, company }: Pick<Battle, 'view' | 'company'>, legal: readonly Command[]): readonly Command[] {
+    return this.of(legal, view.combatants, !company || company.direct);
+  }
+  private static costs(actor: Fighter, a: ArenaAbility, rows: boolean): boolean {
+    if (a.uses !== undefined || actor.innateSpells?.[a.id]) { return true; }
+    // A spell already begun and paid for goes on.
+    if (!rows || actor.channel?.spell === a.id) { return false; }
+    return a.spell ? a.spell.level > 0 || !!actor.innate?.includes(a.id) : (a.cost ?? 0) > 0;
+  }
+  private static wounds(a: ArenaAbility): boolean {
+    return a.effects.some(e => e.target === 'self' && ['damage', 'drain'].includes(e.kind));
+  }
+  private static mends(actor: Fighter, a: ArenaAbility, hurt?: Fighter): boolean {
+    return !!hurt && hurt.team === actor.team && hurt.hp > 0 && hurt.hp <= hurt.maxHp / 3
+      && a.effects.some(e => e.kind === 'heal');
+  }
+}

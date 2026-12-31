@@ -9,7 +9,7 @@ import { CombatProjection } from './combat-projection'; import { KindDefenses } 
 import { Content } from './content'; import { Muster, type Mustered } from './muster'; import { Expressions } from './rules/expressions';
 import { Effects, type EffectContext } from './effects'; import { Fighting } from './rules/fighting';
 import { Morale } from './rules/morale'; import { ShakingOff } from './rules/shaking-off';
-import { Tactics } from './tactics'; import { Parley } from './parley'; import { BattleRoll } from './battle-roll';
+import { SparedUses } from './spared-uses'; import { Tactics } from './tactics'; import { Parley } from './parley'; import { BattleRoll } from './battle-roll';
 import { Quarry } from './quarry'; import { ReadyClock } from './ready-clock'; import { CompanyTactics } from './company-tactics';
 import type { CompanyFight } from './company-fight'; import type { ItemCatalog } from './item-catalog'; import type { ArenaAbility } from 'kyr-lang';
 import { BattleAbilities } from './battle-abilities'; import { BattleDraws } from './battle-draws';
@@ -179,8 +179,8 @@ export class Battle {
     if (automatic && !order) { return automatic; }
     const tactics = this.active?.tactics ?? this.company?.using(order);
     if (tactics && actor.team === 'fighters' && this.playerControls(actor.id)) {
-      return { ...tactics.choose(this.view, this.ungathered(this.plain(this.personal())),
-        order ?? this.company?.standing ?? 'strike') };
+      const own = this.company ? SparedUses.by(this, this.personal()) : this.plain(this.personal());
+      return { ...tactics.choose(this.view, this.ungathered(own), order ?? this.company?.standing ?? 'strike') };
     }
     const intent = this.intents.get(actor.id);
     return intent && this.could(intent) ? { ...intent }

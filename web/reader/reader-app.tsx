@@ -728,7 +728,9 @@ export class ReaderApp extends Component<{ query: URLSearchParams }, AppState> {
       sections: menu.sections.map(sec => ({ id: sec.id, title: sec.title, choices: sec.choices.map(MenuModel.shape) })),
       choices: menu.choices.map(MenuModel.shape), selected: s.keyed ? menu.choices[s.cursor]?.id : undefined, trail: s.open,
       // The engine's question at the place: the rows it asks, the four first (PlaceQuestion), which the page draws.
-      ...frame?.question?.place ? { asked: frame.question.place.rows.map(MenuModel.shape), lit: frame.question.place.lit } : {},
+      // elsewhere: the rows its other pages and the lenses hold (PlaceAsked.others), by their ids.
+      ...frame?.question?.place ? { asked: frame.question.place.rows.map(MenuModel.shape), lit: frame.question.place.lit,
+        elsewhere: frame.question.place.others?.map(r => r.id) ?? [] } : {},
       // The thing, or the riddle, asked in place of the four (Focus.asking), where one is.
       ...frame?.question?.focus.kind === 'place' && frame.question.focus.asking ? { asking: frame.question.focus.asking } : {},
       // A place at a glance: how the company came, what it leads with and why, the ways it rows; where the rest is drawn;

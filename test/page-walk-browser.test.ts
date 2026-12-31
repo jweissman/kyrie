@@ -13,6 +13,9 @@ import { PageCensus } from './support/page-census';
 import { PageRunner } from '../scripts/cold-play/page-runner';
 import { SetOut } from './support/set-out';
 
+interface Told {
+  offer?: { primary: { id: string }[]; rest: { id: string; label: string }[] }; by?: string; error?: string;
+}
 // The page cold play's driver works the controls a player has (GR-24; cold play 9 had stopped measuring the game at
 // T32, its driver pressing rows under a lens or a view it never opened). A short walk in Iscoed as Set out now draws
 // it (the drove road), each step by MonoDriver.act, as scripts/cold-play/page-runner.ts plays: the aim taken up by its
@@ -180,4 +183,23 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('the page cold play\'s driver', () =
     expect(said).not.toBe('fallback');
     expect((await d.inspect()).place?.id).not.toBe(here);
   }, 600000);
+  // A player had pressed four rows to get out of a talk, the mark in its corner unsaid (OR-14107).
+  it('says a talk\'s mark in the corner among its ways, and leaves by it', async () => {
+    const { page, driver: d } = await MonoBrowser.page(browser, { width: 1280, height: 800 },
+      { site, query: '?world=kite&render=painted' });
+    await MonoBrowser.scripted(page, 'kite');
+    if (await page.locator('[data-action="put-away-map"]').count()) { await page.click('[data-action="put-away-map"]'); }
+    await d.settle();
+    const runner = new PageRunner(page, d), at = await runner.said() as Told;
+    const clerk = [...at.offer!.primary, ...at.offer!.rest]
+      .find(r => /^(howe__clerk#talk|talk_to\(howe__clerk)/.test(r.id))!;
+    const talk = await runner.move(JSON.stringify({ act: clerk.id })) as Told;
+    const mark = page.locator('[data-control="page-away"]'), id = await mark.getAttribute('data-action');
+    const left = talk.offer!.rest.find(r => r.id === id)!;
+    expect(left.label).toStartWith((await mark.getAttribute('aria-label'))!);
+    expect(await page.locator('.dialogue').count()).toBe(1);
+    const gone = await runner.move(JSON.stringify({ act: left.id })) as Told;
+    expect([gone.error, await page.locator('.dialogue').count()]).toEqual([undefined, 0]);
+    await page.close();
+  }, 300000);
 });

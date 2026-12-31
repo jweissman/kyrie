@@ -1,6 +1,7 @@
 import type { Battle } from './battle';
 import { CompanyOrders } from './company-orders';
 import type { Command } from './model';
+import { SparedUses } from './spared-uses';
 import { Tactics } from './tactics';
 import { PressOn } from './press-on';
 import { ReadyClock } from './ready-clock';
@@ -32,16 +33,17 @@ export class Pressing {
     if (battle.offerTime) { this.whole.add(battle); }
     return { command: Pressing.turn(battle), ...this.whole.has(battle) ? { whole: true } : {} };
   }
-  // A turn of the company's fought for it, by its own tactics, with what uses up nothing carried. One left whole from
-  // its first is engaged in active time, as the page's first row engages it and as its reckoning played it: said to be
-  // no match, and then fought by rounds, an old wolf struck a cleric of eleven dead with the blow it had gathered, in a
-  // fight she wins three hundred times in three hundred (OR-13048, OR-13287). There the rest fight by the company's
-  // order (CompanyFight), and whoever plays by what they could do themselves, as the reckoning fights them
-  // (PlainBlows.fight), never by a word to the company: told only to strike, a warrior of pufopude turned no blow of
-  // eels said to be no match for her and her friend, and both fell, in a fight won a thousand times in a thousand.
+  // A turn of the company's fought for it, by its own tactics, with what costs nothing (SparedUses: a reckoning spends
+  // it, as the player may). One left whole from its first is engaged in active time, as the page's first row engages it
+  // and as its reckoning played it: said to be no match, and then fought by rounds, an old wolf struck a cleric of
+  // eleven dead with the blow it had gathered, in a fight she wins three hundred times in three hundred
+  // (OR-13048, OR-13287). There the rest fight by the company's order (CompanyFight), and whoever plays by what they
+  // could do themselves, as the reckoning fights them (PlainBlows.fight), never by a word to the company: told only to
+  // strike, a warrior of pufopude turned no blow of eels said to be no match for her and her friend, and both fell, in
+  // a fight won a thousand times in a thousand.
   static turn(battle: Battle): Command {
     if (battle.offerTime && battle.playerControls(battle.acting)) { return ReadyClock.engaging(battle.acting); }
     return battle.company && !battle.company.direct ? battle.chosen()
-      : Tactics.choose(battle.state, battle.plain(battle.legalCommands().filter(c => !CompanyOrders.read(c))));
+      : Tactics.choose(battle.state, SparedUses.by(battle, battle.legalCommands().filter(c => !CompanyOrders.read(c))));
   }
 }

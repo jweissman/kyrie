@@ -12,8 +12,9 @@ export interface MonoInspection {
   mode: string; seed?: string; place?: { id: string; name: string }; path?: { kind: string; name: string }[];
   sections: { id: string; title: string; choices: ChoiceShape[] }[];
   choices: ChoiceShape[]; selected?: string; trail: string[];
-  // The engine's question at a place: the rows it asks (PlaceQuestion), a row the four draw from inside an opener too.
-  asked?: ChoiceShape[];
+  // The engine's question at a place: the rows it asks (PlaceQuestion), a row the four draw from inside an opener too;
+  // and elsewhere, by their ids, those its other pages and the lenses hold.
+  asked?: ChoiceShape[]; elsewhere?: string[];
   // The thing, or the riddle, asked in place of the four, where one is (Focus.asking).
   asking?: string;
   combat?: { ours: boolean; outcome: string | null; actorName: string; foes: { name: string; hp: number }[] };
@@ -349,9 +350,10 @@ export class MonoDriver {
     const row = this.page.locator(`[data-choice="${id}"] >> visible=true`).first();
     if (id.startsWith('follow:') && !on && await row.count()) { await row.click(); await this.settle(); return 'page'; }
     // A row the menu draws that is not among the choices as listed (a find led with, drawn as its own act: OR-1850) is
-    // touched where it is drawn.
-    const drawn = `.intentions [data-action="choice"][data-choice="${id}"] >> visible=true >> nth=0`;
-    if (!on && await this.page.locator(drawn).count()) {
+    // touched where it is drawn. So is every row of a fight's hand, whatever it does: at a fight's threshold the keys
+    // light no choice, and Flee, drawn there, had been given up for the automation below (OR-14104).
+    const drawn = `.intentions ${state.combat ? '' : '[data-action="choice"]'}[data-choice="${id}"] >> visible=true >> nth=0`;
+    if ((!on || state.combat) && await this.page.locator(drawn).count()) {
       // Chosen again where it asks before it is done (a fight that could be lost: Grave), as pick does.
       await this.click(drawn);
       if (await this.asks(drawn, id)) { await this.click(drawn); }
@@ -372,7 +374,8 @@ export class MonoDriver {
       // Why no control a player has was found, kept for the walk that asked to say (OR-8924).
       this.fellBack = (e as Error).message.slice(0, 2400);
       const command = MonoDriver.command(state, id);
-      if (!command) { throw e; }
+      // Never in a fight, whose turn waits on a choice of its own: the act was done to nobody, and nothing was said.
+      if (!command || state.combat) { throw e; }
       await this.page.keyboard.press('Escape').catch(MonoDriver.none);
       await this.page.evaluate(([c, said]) => (window as unknown as { kyrieMono: { act(c: string, s: string): void } })
         .kyrieMono.act(c!, said!), [command, MonoDriver.label(state, id)]);

@@ -1,4 +1,5 @@
 import { Content } from '../content';
+import { SparedUses } from '../spared-uses';
 import { Tactics } from '../tactics';
 import { CombatChoices, type ActionChoice } from '../ui/combat-choices';
 import { TerminalInput, type Asking, type Picking } from './terminal-input';
@@ -67,8 +68,8 @@ export class TerminalFight {
       const answer = await input.ask(`Action number or name, auto${onward ? ', end' : ''}, or q: `);
       if (answer === null || answer === 'q') { return null; }
       if (answer === 'all' || answer === 'more') { every = true; continue; }
-      if (answer === 'auto') { return Tactics.choose(state, legal); }
-      if (answer === 'end' && onward) { onward(); return Tactics.choose(state, legal); }
+      if (answer === 'auto') { return Tactics.choose(state, SparedUses.of(legal, state.combatants)); }
+      if (answer === 'end' && onward) { onward(); return Tactics.choose(state, SparedUses.of(legal, state.combatants)); }
       const choice = choices[Number(answer) - 1]
         ?? choices.find(c => c.ability.name.toLowerCase() === answer.toLowerCase());
       if (!choice) { console.log('Choose a listed action.'); continue; }
@@ -115,7 +116,7 @@ export class TerminalFight {
         keys: { f: { command: 'auto', said: 'fight on' }, ...onward ? { e: { command: 'end', said: 'to the end' } } : {} } });
       if (!picked) { return null; }
       if ('command' in picked && picked.command === 'end') { onward?.(); }
-      if ('command' in picked) { return Tactics.choose(state, legal); }
+      if ('command' in picked) { return Tactics.choose(state, SparedUses.of(legal, state.combatants)); }
       const choice = choices[Number(picked.choice)]!;
       if (!choice.requiresTarget) { return choice.commands[0]!; }
       const target = await this.target(choice, state, input);

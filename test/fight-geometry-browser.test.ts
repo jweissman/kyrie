@@ -8,6 +8,7 @@ import { SiteBuild } from '../src/cli/site-build';
 import { MonoBrowser } from './support/mono-browser';
 import type { MonoDriver } from './support/mono-driver';
 import { FightSave } from './support/fight-save';
+import { PageRunner } from '../scripts/cold-play/page-runner';
 
 // The fight holds still (CN-06, the owner, 14 November: "Selecting an enemy currently causes its card to expand
 // vertically … switching targets must not reflow the scene"; "the highlighted menu unexpectedly becomes a horizontal
@@ -18,6 +19,12 @@ import { FightSave } from './support/fight-save';
 // every page's do; engaged, on a wide screen, the page has gone to the left, the rows at its left edge and the foes at
 // its right, each of three a quarter of the frame's height (DR-482; it had been a fifth to a sixth). Upright on a
 // tablet the foes stand across the page over the company, three tenths of its height.
+// The blind player's runner and the fight's page say the same (OR-14104). At the threshold Flee had led the page and,
+// pressed by two players' runner, done nothing and said nothing: the page's own row fled at the first press, and the
+// runner had never reached it.
+interface Told {
+  offer?: { primary: { id: string }[]; rest: { id: string; label: string }[] }; by?: string; error?: string;
+}
 type Box = [number, number, number, number];
 class Walk {
   static async boxes(page: Page): Promise<Record<string, Box>> {
@@ -71,6 +78,16 @@ class Walk {
       return { rows: [row.left, row.right], shares: foes.map(f => f.height / frame),
         foes: [Math.min(...foes.map(f => f.left)), Math.max(...foes.map(f => f.right))] };
     });
+  }
+  // The rows the page draws, by a reading of its own.
+  static drawn(page: Page): Promise<string[]> {
+    return page.locator('.fight .hand-menu > button[data-choice]').evaluateAll(ns =>
+      ns.map(n => n.getAttribute('data-choice')!));
+  }
+  // Out of the fight: no longer drawn, or drawn as ended.
+  static async over(d: MonoDriver): Promise<boolean> {
+    const s = await d.inspect();
+    return s.mode !== 'combat' || !!s.combat?.outcome;
   }
   static moved(a: Record<string, Box>, b: Record<string, Box>): string[] {
     return Object.keys(a).filter(k => b[k] && a[k]!.some((v, i) => Math.abs(v - b[k]![i]!) > 1))
@@ -204,6 +221,38 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('a fight that holds still', () => {
     console.log(`FIGHT ${width}x${height} states: ${states.join(' | ')}`);
     if (moved.length) { console.log(`MOVED ${width}x${height}\n${moved.join('\n')}`); }
     expect(moved).toEqual([]);
+    expect(errors).toEqual([]);
+    await page.close();
+  }, 300000);
+  const threshold = async () => {
+    const { page, driver: d, errors } = await MonoBrowser.page(browser, { width: 1280, height: 800 }, { site, query: '' });
+    await new Walk(page, d).banshees(); await d.settle();
+    return { page, d, errors, runner: new PageRunner(page, d) };
+  };
+  it('at a fight\'s threshold lists the rows drawn, and flees at the first press as a click and the keys do', async () => {
+    for (const how of ['runner', 'click', 'keys']) {
+      const { page, d, errors, runner } = await threshold();
+      if (how === 'runner') {
+        const { offer } = await runner.said() as Told;
+        expect([offer!.primary.map(r => r.id), offer!.rest]).toEqual([await Walk.drawn(page), []]);
+        expect((await runner.move('{"act":"ability:second_wind"}') as Told).error).toMatch(/No row ability:second_wind/);
+        const told = await runner.move('{"act":"ability:flee"}') as Told;
+        expect([told.by, told.error]).toEqual([undefined, undefined]);
+      } else if (how === 'click') { await page.click('.fight.threshold [data-choice="ability:flee"]');
+      } else { for (const k of ['Enter', 'ArrowDown', 'Enter']) { await page.keyboard.press(k); } }
+      await d.settle();
+      expect([how, await Walk.over(d)]).toEqual([how, true]);
+      expect(errors).toEqual([]);
+      await page.close();
+    }
+  }, 400000);
+  it.each(['hand:engage', 'hand:rounds'])('engaged by %s, lists the hand drawn and flees by its row, wherever the hand has it', async engaged => {
+    const { page, d, errors, runner } = await threshold();
+    const told = await runner.move(JSON.stringify({ act: engaged })) as Told;
+    expect(told.offer!.primary.map(r => r.id)).toEqual(await Walk.drawn(page));
+    expect([...told.offer!.primary, ...told.offer!.rest].map(r => r.id)).toContain('ability:flee');
+    const fled = await runner.move('{"act":"ability:flee"}') as Told;
+    expect([fled.by, fled.error, await Walk.over(d)]).toEqual([undefined, undefined, true]);
     expect(errors).toEqual([]);
     await page.close();
   }, 300000);

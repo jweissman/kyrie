@@ -1,6 +1,7 @@
 import type { Battle } from '../../src/battle';
 import type { Command } from '../../src/model';
 import { FightPace } from '../../src/presentation/fight-pace';
+import { SparedUses } from '../../src/spared-uses';
 import { Tactics } from '../../src/tactics';
 
 // How long the reader may watch a ready combatant before releasing its order. No rule reads elapsed wall time.
@@ -27,6 +28,6 @@ export class FightFlow {
   static choice(b: Battle, word?: string): Command | undefined {
     const legal = b.legalCommands(), [id, target] = (word ?? '').split('>');
     return word ? legal.find(c => c.actor === b.acting && c.ability === id && (!target || c.target === target))
-      : Tactics.choose(b.view, b.plain(legal));
+      : Tactics.choose(b.view, SparedUses.by(b, legal));
   }
 }
