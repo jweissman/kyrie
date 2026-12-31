@@ -493,11 +493,8 @@ Feature: Situations of participants, circumstances, interests, tensions and ways
     Wanted: the cat's bell told again in the first hex, at the trader's shop and the lair in the wild beside the village; the
       danger there is said on the row before it is taken (doc/design/2026-12-31-stories-near-and-never-said.md; OR-14109) |
       the lead, 31 December
-    How: data/situations/bell-and-cat, staged at the first homecoming; the search is a try against the beast's hearing, or
-      done at leisure once it is gone
-    Spec: test/village-folk.test.ts
-    In: the bell that the trader's old cat came home without
-    Test: is searched for with the beast near, which the row says, and is worn by the cat again
-    Status: closed (31 Dec, cat-bell-1231): the cat's bare neck is asked about, the bell is found at the wallow and given
-      back, the cat wears it, and the food is given
+    How: written on cat-bell-1231. Acceptance: nobody is led to the lair while what lies there is beyond them, and of the eight
+      led lives none ends sooner for the story
+    Status: open (31 Dec): taken out again the hour it landed. Led there on the first morning, talirawe's thief died at the
+      wallow in 21 moves, where the same life without the story goes the whole hundred
     When: M22-beta, World

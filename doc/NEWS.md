@@ -362,8 +362,8 @@ All of it, batch by batch, is in [the news of r5](architecture/mission-22/beta/n
 - **The game and its story graph put a country together by one composer** (OR-13898). It is no faster for it: there is no tenth to
   be had there, and the row has where the first frame's time goes.
 - **`hs show DR-676` gives a ruling** (OR-14096), and haystack judges 431 of the numbers held, by one command (OR-14095).
-- **Two more stories of the first hex:** the man under the sack, for whoever keeps the village church (OR-14077), and the bell the
-  trader's old cat came home without (OR-14078).
+- **One more story of the first hex:** the man under the sack, for whoever keeps the village church (OR-14077). The bell the
+  trader's cat came home without (OR-14078) is out again until nobody is led by it to a beast that is beyond them.
 - **A life's first frame paints whoever is met and nobody else** (OR-14054), about 70 ms sooner; where the rest of its time goes is
   in OR-14053, which stays open.
 - **A blind player is told what is in a box it opens** (OR-14061), and a card on the map shows all its choices on a phone (OR-13767).
