@@ -1,10 +1,10 @@
 import { describe, expect, it } from 'bun:test';
-import { PlayTool } from '../../../src/cli/play-tool';
 import { Runner, type Said } from '../../../src/cli/runner';
 import { ModuleWriter } from 'kyr-lang';
 import { Fighting } from '../../../src/rules/fighting';
 import { Effects } from '../../../src/effects';
 import { TalkWay } from '../../support/talk-way';
+import { Kept } from '../../support/kept';
 
 // Feature pins: see test/features/choice/consequence.pin.test.ts. Character › The aristocrat starts rich, with a clock
 // running (the owner, 29 November, evening: "aristocrat has plenty of money to buy things to test their use in a real
@@ -19,8 +19,8 @@ import { TalkWay } from '../../support/talk-way';
 const P = (x: string) => `region__s1_${x}`;
 class Aristocrat {
   static async start() {
-    const { journey } = await PlayTool.start(PlayTool.parse(['--world', 's0', '--as', 'human/warrior/Wenna',
-      '--opening', 'none', '--standing', 'aristocrat']));
+    const journey = await Kept.asked(['--world', 's0', '--as', 'human/warrior/Wenna',
+      '--opening', 'none', '--standing', 'aristocrat']);
     const r = new Runner(journey.session), c = journey.session.campaign;
     let s = r.said('look');
     const log: string[] = [];

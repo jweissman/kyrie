@@ -1,9 +1,9 @@
 import { RunnerFind } from './support/runner-find';
 import { describe, expect, it } from 'bun:test';
-import { PlayTool } from '../src/cli/play-tool';
 import { Runner, type Said } from '../src/cli/runner';
 import { ModuleWriter, type Change } from 'kyr-lang';
 import type { Campaign } from '../src/campaign/campaign';
+import { Kept } from './support/kept';
 
 // One preparation that changes the descent (Sprint 2, S2-4; mission-22/beat-map.md: the warrior's preparation changed
 // nothing): asked in the taproom before setting out (what the matter is, and then the barrow: OR-423), the
@@ -16,7 +16,7 @@ const offered = (s: Said) => [...s.offer.primary, ...s.offer.rest].flatMap(o => 
 const jar = 'Find the jar of noonlight in the embalmers\' room, to drive back the king, on the way down to him.';
 class Barrow {
   static async begin() {
-    const { journey } = await PlayTool.start(PlayTool.parse(['--world', 'iscoed', '--as', 'human/warrior/Wenna']));
+    const journey = await Kept.asked(['--world', 'iscoed', '--as', 'human/warrior/Wenna']);
     return { r: new Runner(journey.session), c: journey.session.campaign };
   }
   // As a player finds it: offered, or under a talk, a lens or the pack (an equipping is the pack's: CL-67).

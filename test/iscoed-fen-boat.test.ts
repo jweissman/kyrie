@@ -1,7 +1,6 @@
 import { describe, expect, it } from 'bun:test';
-import { DrawnWorld } from '../src/composition/drawn-world';
-import { NodeBundleSource } from '../src/campaign/node-bundle-source';
 import { Journey } from '../src/session/journey';
+import { Kept } from './support/kept';
 
 // What an expedition's gains buy in Iscoed (mission-22/world/slice.md, step 4): the reeve's thirty crowns for the
 // shut sea-gate are a fen-boat on Porthalen's landing, and the boat is ways no road goes: down the sluice-cut by water
@@ -12,8 +11,8 @@ class Fen {
 }
 describe('a fen-boat bought with the sea-gate\'s reward', () => {
   it('opens the water ways at Gatesend that no road goes, and the drowned chapel at their end', async () => {
-    const j = Journey.of(await DrawnWorld.start('iscoed', { origin: 'weir',
-      party: [{ name: 'Wenna', raceId: 'human', classId: 'warrior' }] }, NodeBundleSource.shared));
+    const j = await Kept.begun('iscoed', { origin: 'weir',
+      party: [{ name: 'Wenna', raceId: 'human', classId: 'warrior' }] });
     j.roll('pass');
     await j.play('To the sea-bank');
     expect(Fen.ways(j)).not.toMatch(/sluice-cut|drowned mere/);

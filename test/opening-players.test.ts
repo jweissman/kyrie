@@ -16,6 +16,7 @@ import { FightBegun } from '../src/presentation/fight-begun';
 import { Creation } from '../web/engine/creation';
 import { ToldWalk } from './support/told-walk';
 import { Wounded } from './support/wounded';
+import { Kept } from './support/kept';
 
 // The oubliette's yard is no place to talk Morrow round (the owner's playtest, 12 December, night, OR-8376): the band's
 // generic parleys (inhabitants.kyr: ask them to let you by, warn them off, say you are after the same thing) had been
@@ -174,7 +175,7 @@ describe('the oubliette\'s promises', () => {
 // alone. At every turn of every path the gold keeps its contract (GoldWatch.breach). Whole drawn lives: CI's suite and
 // the night's.
 const begin = async (as = 'human/warrior/Aud'): Promise<Journey> =>
-  (await PlayTool.start(PlayTool.parse(['--world', 's0', '--as', as, '--opening', 'oubliette']))).journey;
+  Kept.asked(['--world', 's0', '--as', as, '--opening', 'oubliette']);
 const at = (j: Journey, who: string) => j.campaign.world.one('at', who);
 const breach = (j: Journey) => {
   const g = Glanced.of(j.session); return GoldWatch.breach(j.campaign, g.glance, g.screen);
@@ -383,7 +384,7 @@ describe("the oubliette's knot", () => {
 // holds by the world's clock (OR-8803); the match, sheltered, within reach (OR-8804); the rats heard before the act
 // that brings them, and a life they beat told how it mends, and mended (OR-8805).
 const thief = async (): Promise<Journey> =>
-  (await PlayTool.start(PlayTool.parse(['--world', 's0', '--as', 'human/thief/Nest', '--opening', 'oubliette']))).journey;
+  Kept.asked(['--world', 's0', '--as', 'human/thief/Nest', '--opening', 'oubliette']);
 const hp = (j: Journey) => j.screen().party.map(m => [m.hp, m.maxHp]);
 describe("the oubliette's cold plays", () => {
   it('says noon as to come only before it, and the hanging as done after it (OR-8803)', async () => {

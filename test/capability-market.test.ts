@@ -1,16 +1,15 @@
 import { describe, expect, it } from 'bun:test';
-import { DrawnWorld } from '../src/composition/drawn-world';
-import { NodeBundleSource } from '../src/campaign/node-bundle-source';
 import { Journey } from '../src/session/journey';
 import type { CreatureStore } from '../src/creature-store';
+import { Kept } from './support/kept';
 
 // What a company comes back to a town for besides selling what it found (REV-04; the owner, 31 October: "the full
 // adventuring loop should be exploration, achievement, and adding new verbs and capabilities"): a master-at-arms in
 // every town who teaches techniques for coin and experience, and in a market town someone behind the scrivener's
 // curtain, found by asking, who teaches spells to casters of their kind.
 const start = async (classId: string) => {
-  const j = Journey.of(await DrawnWorld.start('kite', { party: [{ name: 'Aud', raceId: 'human', classId }],
-    origin: 'wanderer' }, NodeBundleSource.shared));
+  const j = await Kept.begun('kite', { party: [{ name: 'Aud', raceId: 'human', classId }],
+    origin: 'wanderer' });
   // As if back from a delve with something to show for it, and paid for it.
   const store = (j.campaign as unknown as { creatures: CreatureStore }).creatures;
   const lease = store.acquire(j.campaign.state.partyIds);

@@ -2,7 +2,6 @@ import { Tiny } from '../../support/tiny';
 import { KyrTemplates } from '../../../src/world/kyr-template';
 import uneasy from '../../../data/generation/town/uneasy.kyrt' with { type: 'text' };
 import { describe, expect, it } from 'bun:test';
-import { PlayTool } from '../../../src/cli/play-tool';
 import { Presence } from '../../../src/presentation/presence';
 import { Runner, type Said } from '../../../src/cli/runner';
 import { ScreenModel } from '../../../src/ui/screen-model';
@@ -14,6 +13,7 @@ import { EngagedRows } from '../../support/engaged-rows';
 import { ModuleWriter } from 'kyr-lang';
 import { Instruments } from '../../../src/presentation/instruments';
 import { NightSky } from '../../../src/narrative/night-sky';
+import { Kept } from '../../support/kept';
 
 // Feature pins: see test/features/choice/consequence.pin.test.ts. Pleasure › Fog in the first town (the arcana's first
 // proof: "one table at the first town's inn"; register OR-2582;
@@ -31,7 +31,7 @@ const rows = (s: Said) => [...s.offer.primary, ...s.offer.rest].flatMap(o => [o,
 // Streamhold).
 describe('Pleasure › Fog in the first town', () => {
   it('is dealt at the fire in the house where the woods\' finds are sold, through the four', async () => {
-    const { journey } = await PlayTool.start(PlayTool.parse(['--world', 's0', '--as', 'human/thief/Wenna']));
+    const journey = await Kept.asked(['--world', 's0', '--as', 'human/thief/Wenna']);
     const r = new Runner(journey.session), c = journey.session.campaign;
     await come(journey, 'taproom');
     let s = r.said() as Said;
@@ -48,7 +48,7 @@ describe('Pleasure › Fog in the first town', () => {
   // client; no row of the question does nothing; the way out is a deliberate page further, and walks out on the hand
   // to where it says.
   it('is played from the four, every row doing something, and left where the way out says (OR-6160)', async () => {
-    const { journey } = await PlayTool.start(PlayTool.parse(['--world', 's0', '--as', 'human/thief/Wenna']));
+    const journey = await Kept.asked(['--world', 's0', '--as', 'human/thief/Wenna']);
     const r = new Runner(journey.session), c = journey.session.campaign;
     await come(journey, 'taproom');
     let s = r.said() as Said;
@@ -73,7 +73,7 @@ describe('Pleasure › Fog in the first town, sat at again', () => {
   const sit = /^Sit down across from Morwen Ashlock/;
   it('has a tell at the second sitting; is walked out on and remembered; and a caught cheat is never dealt in again',
     async () => {
-    const { journey } = await PlayTool.start(PlayTool.parse(['--world', 's0', '--as', 'human/thief/Wenna']));
+    const journey = await Kept.asked(['--world', 's0', '--as', 'human/thief/Wenna']);
     const r = new Runner(journey.session), c = journey.session.campaign;
     const engaged = () => ScreenModel.build(c).engaged?.id;
     await come(journey, 'taproom');
@@ -114,7 +114,7 @@ const said = (r: Runner) => r.said() as Said;
 const text = (s: Said) => s.scene.lines.join(' ').replace(/[‘’]/g, "'");
 describe('Pleasure › The antler tavern (a Fun Friday)', () => {
   it('asks the room made over one way, keeps it, and takes the company after the elk next morning', async () => {
-    const { journey } = await PlayTool.start(PlayTool.parse(['--world', 's0', '--as', 'human/ranger/Wenna']));
+    const journey = await Kept.asked(['--world', 's0', '--as', 'human/ranger/Wenna']);
     const r = new Runner(journey.session), c = journey.session.campaign;
     await come(journey, 'taproom');
     let s = said(r);
@@ -143,7 +143,7 @@ describe('Pleasure › The antler tavern (a Fun Friday)', () => {
 });
 describe('World › The fading folk hero', () => {
   it('is found by asking, and the secret kept once the wolf is down pays and shows on the green', async () => {
-    const { journey } = await PlayTool.start(PlayTool.parse(['--world', 's0', '--as', 'human/warrior/Aud']));
+    const journey = await Kept.asked(['--world', 's0', '--as', 'human/warrior/Aud']);
     const r = new Runner(journey.session), c = journey.session.campaign;
     const coin = () => c.world.number(ModuleWriter.call('quantity', 'party', 'gold'));
     await come(journey, 'taproom');
@@ -169,7 +169,7 @@ describe('World › The fading folk hero', () => {
   // shakes (the corpus thread, doc/design/worked-example-2026-12-10-fading-hero.md (archived: docs-prune-2026-12-28)),
   // and the bargain is broken unpaid.
   it('told, shakes the children\'s legend by what they heard, and pays nothing', async () => {
-    const { journey } = await PlayTool.start(PlayTool.parse(['--world', 's0', '--as', 'human/warrior/Aud']));
+    const journey = await Kept.asked(['--world', 's0', '--as', 'human/warrior/Aud']);
     const r = new Runner(journey.session), c = journey.session.campaign;
     const coin = () => c.world.number(ModuleWriter.call('quantity', 'party', 'gold'));
     await come(journey, 'taproom');
@@ -224,7 +224,7 @@ describe('World › The Wizard of the Wicks', () => {
     expect(j.find(heat)).toBeUndefined();
   });
   it('is found by the wax under his door, and cleaning his waxworks gives the Wick, which lends augury', async () => {
-    const { journey } = await PlayTool.start(PlayTool.parse(['--world', 's0', '--as', 'human/warrior/Aud']));
+    const journey = await Kept.asked(['--world', 's0', '--as', 'human/warrior/Aud']);
     const r = new Runner(journey.session), c = journey.session.campaign;
     await come(journey, 'green');
     let s = said(r);
@@ -249,7 +249,7 @@ describe('World › The Wizard of the Wicks', () => {
 describe('Pleasure › The night sky, for every life', () => {
   const told = (s: Said) => s.scene.lines.join(' ');
   it('tells a thief on s0 the moon and the weather in the sky\'s own terms, and opens the sky', async () => {
-    const { journey } = await PlayTool.start(PlayTool.parse(['--world', 's0', '--as', 'human/thief/Wenna']));
+    const journey = await Kept.asked(['--world', 's0', '--as', 'human/thief/Wenna']);
     const r = new Runner(journey.session), c = journey.session.campaign;
     let s = await RunnerFind.act(r, r.said() as Said, /^To Streamhold green/);
     for (let i = 0; i < 4 && !c.world.test(ModuleWriter.call('dark')); i++) {
@@ -296,7 +296,7 @@ describe('Pleasure › A lead to the waterside', () => {
   const text = (s: Said) => s.scene.lines.join(' ').replace(/[‘’]/g, "'");
   const all = (s: Said) => [...s.offer.primary, ...s.offer.rest].flatMap(o => [o, ...o.opens ?? []]);
   it('is seen at the landing, asked of Finnan, named, and opens the map toward the boats', async () => {
-    const { journey } = await PlayTool.start(PlayTool.parse(['--world', 's0', '--as', 'human/thief/Wenna']));
+    const journey = await Kept.asked(['--world', 's0', '--as', 'human/thief/Wenna']);
     const r = new Runner(journey.session), c = journey.session.campaign;
     const knows = (fact: string) => c.world.test(ModuleWriter.call('knows', 'party', fact));
     // Not asked on grounds the character has not got: Finnan has nothing to say of it before the boat is seen.

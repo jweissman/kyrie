@@ -1,8 +1,5 @@
 import { Charted } from './support/charted';
 import { describe, expect, it } from 'bun:test';
-import { DrawnWorld } from '../src/composition/drawn-world';
-import { NodeBundleSource } from '../src/campaign/node-bundle-source';
-import { Journey } from '../src/session/journey';
 import { JourneyCourse } from '../web/reader/journey-course';
 import { Glanced } from './support/glanced';
 import { Travel } from '../src/session/travel';
@@ -11,14 +8,15 @@ import type { Frame } from '../src/creation/protocol';
 import { AutoplayRun } from '../src/autoplay/run';
 import { Played } from './support/played';
 import { BoundSite } from './support/bound-site';
+import { Kept } from './support/kept';
 
 // The way the map draws before setting out is the way the journey goes (the owner, 10 November: the journey had not
 // followed the route shown): the map had drawn its own shortest way over the hexes, and the journey went by the
 // itinerary's known ways. Now the map lays the itinerary's own stops, as the walk afterwards follows the legs made.
 describe('a way drawn on the map', () => {
   it('goes by every stop of the journey it would be, in order, from where the company stands', async () => {
-    const j = Journey.of(await DrawnWorld.start('kahitude', { origin: 'debt',
-      party: [{ name: 'Ralf', raceId: 'human', classId: 'warrior' }] }, NodeBundleSource.shared));
+    const j = await Kept.begun('kahitude', { origin: 'debt',
+      party: [{ name: 'Ralf', raceId: 'human', classId: 'warrior' }] });
     await j.play('Tell Tuck');
     const screen = Glanced.of(j.session).frame().screen, region = screen.region!, plan = screen.destinations?.find(d =>
       (d.stops?.length ?? 0) > 2) ?? screen.roads?.find(d => (d.stops?.length ?? 0) > 2);
@@ -51,8 +49,8 @@ describe('a way drawn on the map', () => {
   // And the journey made goes by those same stops, the walk drawn after it over the very hexes drawn before it (the
   // owner, 11 November, again: travel had not seemed to follow the way shown). Stopped short, it says why.
   it('is the way the journey goes, leg by leg and hex by hex, or says why it stopped short', async () => {
-    const start = () => DrawnWorld.start('kahitude', { origin: 'debt', party: [{ name: 'Ralf', raceId: 'human',
-      classId: 'warrior' }] }, NodeBundleSource.shared);
+    const start = () => Kept.begun('kahitude', { origin: 'debt', party: [{ name: 'Ralf', raceId: 'human',
+      classId: 'warrior' }] }).then(j => j.session);
     const first = Charted.screen((await start()).campaign);
     const plans = [...first.destinations ?? [], ...first.roads ?? []].filter(d => (d.stops?.length ?? 0) >= 2)
       .slice(0, 6);
@@ -81,8 +79,8 @@ describe('a way drawn on the map', () => {
   // request), and walked hex by hex over open country: next door north of Thornhaven had been laid by the board's own
   // way and walked 221, 140, 90, 201, by the middle of the wood the hex lies in (the owner, 11 November).
   it('lays a hex chosen by the plan the journey goes by, and walks it a hex at a time', async () => {
-    const s = await DrawnWorld.start('kahitude', { origin: 'debt', party: [{ name: 'Ralf', raceId: 'human',
-      classId: 'warrior' }] }, NodeBundleSource.shared);
+    const s = (await Kept.begun('kahitude', { origin: 'debt', party: [{ name: 'Ralf', raceId: 'human',
+      classId: 'warrior' }] })).session;
     const before = { screen: Charted.screen(s.campaign) } as Frame, land = before.screen.region!.land!;
     const north = land.here! - land.width, to = land.goes![north]!;
     const laid = JourneyCourse.along(before.screen, Itineraries.plan(s.campaign, to)!.legs.map(l => l.to));

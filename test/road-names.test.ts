@@ -38,7 +38,7 @@ describe('roads that share a name', () => {
     const moved = c as unknown as { world: { apply(c: unknown[]): unknown }; commit(w: unknown): void };
     const ways = (place: string) => {
       moved.commit(moved.world.apply([{ kind: 'assert', call: ModuleWriter.call('at', 'party', place) }]));
-      return ChoiceList.ways(ScreenModel.build(c).exits).choices.map(x => x.label);
+      return ChoiceList.ways(ScreenModel.rows(c).exits).choices.map(x => x.label);
     };
     const road = RegionGeography.roads(w.report.region).find(r => r.way === 's2_s3_way')!;
     expect(RegionRoads.names(road, w.report.region).way).toBe('the road through Birchwood');

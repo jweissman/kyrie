@@ -1,9 +1,9 @@
 import { describe, expect, it } from 'bun:test';
 import { RunnerOffer } from '../src/cli/runner-offer';
-import { PlayTool } from '../src/cli/play-tool';
 import { Runner, type Said } from '../src/cli/runner';
 import { ScreenModel } from '../src/ui/screen-model';
 import { Wounded } from './support/wounded';
+import { Kept } from './support/kept';
 
 // The third cold play of the golden route (mission-22/cold/cold-3-report.md), each finding held where it was met:
 // the question the company came to ask leads where it is asked, though no aim is followed (CL-25: at Holgar's the
@@ -11,7 +11,7 @@ import { Wounded } from './support/wounded';
 const said = (x: Said | { error: string }): Said => { if ('error' in x) { throw new Error(x.error); } return x; };
 describe('the drove road, after the third cold play', () => {
   it('weighs at the salt-house the rats the notice sent the company to ask about', async () => {
-    const { journey } = await PlayTool.start(PlayTool.parse(['--earned', '--world', 'iscoed', '--as', 'human/warrior/Wenna']));
+    const journey = await Kept.asked(['--earned', '--world', 'iscoed', '--as', 'human/warrior/Wenna']);
     const r = new Runner(journey.session);
     said(await r.ask(JSON.stringify({ act: 'region__s1_u_notice_read(party,region__s1_green)' })));
     // The salt-house off the market street, its quarter (ways follow topology, OR-8098).
@@ -27,7 +27,7 @@ describe('the drove road, after the third cold play', () => {
   // CL-25: at the customs-house, with Bran's line to read and Mardle to talk to, no way the company has not taken is
   // led with for being untaken: "To the taproom of the Stone Horn" had led from the third turn on for no reason.
   it('leads at the customs-house with the drove, not the taproom', async () => {
-    const { journey } = await PlayTool.start(PlayTool.parse(['--earned', '--world', 'iscoed', '--as', 'human/warrior/Wenna']));
+    const journey = await Kept.asked(['--earned', '--world', 'iscoed', '--as', 'human/warrior/Wenna']);
     const r = new Runner(journey.session);
     // CL-26: the first turn says who the one who plays is, as the page's card does (Toughness hers: OR-11016).
     expect(r.said().you).toBe('Wenna, human warrior, 15 of 15');
@@ -49,7 +49,7 @@ describe('the drove road, after the third cold play', () => {
 // (OR-7534: standing-commoner's pin), and why the known way is shut (OR-7535: the known way's).
 const barrow = 'region__s1_ud_barrow', foot = 'region__s1_ud_halls_stair_foot';
 const hawise = async () =>
-  (await PlayTool.start(PlayTool.parse(['--world', 's0', '--as', 'human/warrior/Hawise']))).journey;
+  Kept.asked(['--world', 's0', '--as', 'human/warrior/Hawise']);
 describe('the first reference-loop cold round', () => {
   it('has a band lied to come at the company a night after, the lie said, and a bounty claimed as itself', async () => {
     const j = await hawise(), captain = `${barrow}_recess_dwellers`;

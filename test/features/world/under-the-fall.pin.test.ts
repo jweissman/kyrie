@@ -6,6 +6,7 @@ import { ModuleWriter } from 'kyr-lang';
 import { AsMeant } from '../../support/as-meant';
 import { Glanced } from '../../support/glanced';
 import { GoldWatch } from '../../support/gold-watch';
+import { Kept } from '../../support/kept';
 
 // The stock opening (BRIEF §3.1; the owner, 23 November): a new life begun in the dark of an old adit above Porthalen,
 // the roof come down behind it, ahead of the drove road's own beginning (data/openings/adit, chosen at creation:
@@ -19,8 +20,7 @@ import { GoldWatch } from '../../support/gold-watch';
 // story begins on the green, Owain telling what was done while the life was under the hill.
 type Row = { id: string; label: string };
 const start = async (as = 'human/warrior/Wenna', ...more: string[]) => {
-  const { journey } = await PlayTool.start(PlayTool.parse(['--world', 'iscoed', '--as', as, '--opening', 'adit',
-    ...more]));
+  const journey = await Kept.asked(['--world', 'iscoed', '--as', as, '--opening', 'adit', ...more]);
   return { journey, r: new Runner(journey.session) };
 };
 const rows = (s: Said): Row[] => [...s.offer?.primary ?? [], ...s.offer?.rest ?? []] as Row[];

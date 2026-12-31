@@ -1,5 +1,4 @@
 import { describe, expect, it } from 'bun:test';
-import { PlayTool } from '../src/cli/play-tool';
 import { WorldAssembler } from '../src/world/world-assembler';
 import { Foundings } from '../src/world/founding';
 import { NodeBundleSource } from '../src/campaign/node-bundle-source';
@@ -10,6 +9,7 @@ import { ScreenModel } from '../src/ui/screen-model';
 import { Narrator } from '../src/presentation/narrator';
 import { GeneratedWorld } from './support/generated';
 import { Played } from './support/played';
+import { Kept } from './support/kept';
 
 // One who comes alone knows, wherever in the town they begin, who at its inn would come with them, by name: said only
 // on the town's green, it was never heard by one who began at its shrine (play 7), and alone a mage, a thief or a bard
@@ -45,7 +45,7 @@ describe('one who comes alone', () => {
   // says why she would come and for what, and is of the company from then, for coin the purse a life sets out with has.
   it('of the calling of the one at the inn is told of another in the town, who says why they would come, and joins',
     async () => {
-      const { journey: j } = await PlayTool.start(PlayTool.parse(['--world', 's0', '--as', 'human/warrior/Aud']));
+      const j = await Kept.asked(['--world', 's0', '--as', 'human/warrior/Aud']);
       const told = ScreenModel.build(j.session.campaign).knowledge.map(k => k.text).filter(k => k.includes('looking for work'));
       expect(told).toEqual([expect.stringMatching(/^At .+ in Streamhold, \w+ \w+, an? [\w -]+, is looking for work/)]);
       const name = /Streamhold, (\w+ \w+),/.exec(told[0]!)![1]!;
@@ -64,7 +64,7 @@ describe('one who comes alone', () => {
   // Those for hire in a village keep hours: told of one of them, a company that comes for her once her part of the day
   // is over is told that she is gone, and is led there no more (OR-14020).
   it('is told that one they were told of has gone home, and is led after them no more', async () => {
-    const { journey: j } = await PlayTool.start(PlayTool.parse(['--world', 's0', '--as', 'human/warrior/Aud']));
+    const j = await Kept.asked(['--world', 's0', '--as', 'human/warrior/Aud']);
     const world = () => j.session.campaign.world, [, who, place] = world().related('tellsWhere')[0]!.args as [string, string, string];
     const name = /, (\w+ \w+), an? /.exec(
       ScreenModel.build(j.session.campaign).knowledge.find(k => k.text.includes('looking for work'))!.text)![1]!;

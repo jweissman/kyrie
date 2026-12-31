@@ -1,13 +1,11 @@
 import { describe, expect, it } from 'bun:test';
-import { DrawnWorld } from '../src/composition/drawn-world';
-import { NodeBundleSource } from '../src/campaign/node-bundle-source';
-import { Journey } from '../src/session/journey';
 import { ModuleWriter } from 'kyr-lang';
 import { Scenery } from '../src/ui/scenery';
 import { Glanced } from './support/glanced';
+import { Kept } from './support/kept';
 
-const debtor = async () => Journey.of(await DrawnWorld.start('kahitude', { origin: 'debt',
-  party: [{ name: 'Ralf', raceId: 'human', classId: 'warrior' }] }, NodeBundleSource.shared));
+const debtor = async () => Kept.begun('kahitude', { origin: 'debt',
+  party: [{ name: 'Ralf', raceId: 'human', classId: 'warrior' }] });
 
 // Two places a walk from the town the company begins in (the owner, 10 November): the Hall, lived in and safe, and the
 // first makers' stones on the hill. Each a few rooms, each room painted as itself, each with something to find; neither

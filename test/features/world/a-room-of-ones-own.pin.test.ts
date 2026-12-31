@@ -1,9 +1,9 @@
 import { describe, expect, it } from 'bun:test';
-import { PlayTool } from '../../../src/cli/play-tool';
 import { Runner } from '../../../src/cli/runner';
 import { ModuleWriter } from 'kyr-lang';
 import { RunnerFind } from '../../support/runner-find';
 import { PlaySession } from '../../../src/session/play-session';
+import { Kept } from '../../support/kept';
 
 // A room of one's own in the first town (the first-hour beat sheet's checkpoint 7, a home; data/generation/town/
 // room.kyrt): rented of the keeper by the week for four coin, a thing left in its chest, two days out of the town,
@@ -13,7 +13,7 @@ const curl = (t: string) => t.replace(/[‘’]/g, "'");
 // The room is asked for from the inn's own menu, where its keeper is led to for it (OR-8543).
 describe('a room of one\'s own at the inn', () => {
   it('is rented, keeps what is left in its chest two days, greets the company back, and gives the room\'s night', async () => {
-    const { journey } = await PlayTool.start(PlayTool.parse(['--world', 'iscoed', '--as', 'human/warrior/Wenna']));
+    const journey = await Kept.asked(['--world', 'iscoed', '--as', 'human/warrior/Wenna']);
     const r = new Runner(journey.session), c = journey.session.campaign;
     const n = (name: string, ...args: string[]) => c.world.number(ModuleWriter.call(name, ...args));
     await journey.play('>s1_taproom');
@@ -42,7 +42,7 @@ describe('a room of one\'s own at the inn', () => {
   }, 300000);
   // A letter home written once the room is had is sent up to its pillow, not left under the scrivener's stone.
   it('has the answer to a letter home sent up to the room\'s pillow', async () => {
-    const { journey } = await PlayTool.start(PlayTool.parse(['--world', 'iscoed', '--as', 'human/warrior/Wenna']));
+    const journey = await Kept.asked(['--world', 'iscoed', '--as', 'human/warrior/Wenna']);
     const r = new Runner(journey.session), look = () => curl(r.said('look').scene.lines.join(' '));
     await journey.play('>s1_taproom');
     await RunnerFind.act(r, r.said(), /for a room of your own, by the week/);
@@ -59,7 +59,7 @@ describe('a room of one\'s own at the inn', () => {
   }, 300000);
   // What is in the chest is kept through a save and its resumption, and is to be had out of it again.
   it('keeps what is in the chest through a save and resume', async () => {
-    const { journey } = await PlayTool.start(PlayTool.parse(['--world', 'iscoed', '--as', 'human/warrior/Wenna']));
+    const journey = await Kept.asked(['--world', 'iscoed', '--as', 'human/warrior/Wenna']);
     const r = new Runner(journey.session);
     await journey.play('>s1_taproom');
     await RunnerFind.act(r, r.said(), /for a room of your own, by the week/);
@@ -79,7 +79,7 @@ describe('a room of one\'s own at the inn', () => {
   // drover's warrior in Porthalen, a guest-cell at the brothers' house for the weir's mage in Gatesend; the chest is
   // the same.
   it('is let on the house\'s own terms: an inn\'s room in Porthalen, a guest-cell at Gatesend', async () => {
-    const { journey } = await PlayTool.start(PlayTool.parse(['--world', 'iscoed', '--as', 'elf/mage/Ilse/scholar']));
+    const journey = await Kept.asked(['--world', 'iscoed', '--as', 'elf/mage/Ilse/scholar']);
     const r = new Runner(journey.session), c = journey.session.campaign;
     const n = (name: string, ...args: string[]) => c.world.number(ModuleWriter.call(name, ...args));
     await journey.play('>s4_taproom');

@@ -1,7 +1,5 @@
 import { Earned } from 'kyr-lang';
 import { describe, expect, it } from 'bun:test';
-import { DrawnWorld } from '../src/composition/drawn-world';
-import { NodeBundleSource } from '../src/campaign/node-bundle-source';
 import { Undertakings } from '../src/presentation/undertakings';
 import { ScreenModel } from '../src/ui/screen-model';
 import { Narrator } from '../src/presentation/narrator';
@@ -13,6 +11,7 @@ import { ModuleWriter } from 'kyr-lang';
 import { GeneratedWorld } from './support/generated';
 import { Pursuit } from '../src/session/pursuit';
 import { Played } from './support/played';
+import { Kept } from './support/kept';
 
 // The thread of the gold, followed from the reason the company came (the owner's player report, 12 November: led
 // out of a place and back to it, and nothing there to advance the aim). A company that follows its errand and takes
@@ -21,9 +20,8 @@ import { Played } from './support/played';
 class Thread {
   static async walk(seed: string, origin: string, most = 30) {
     // The debt walked is the salvage the thread leads through (the place told of), not drawn (DebtShapes).
-    const s = await DrawnWorld.start(seed, { origin, ...origin === 'debt' ? { chain: 'salvage' } : {},
-      party: [{ name: 'Ralf', raceId: 'human', classId: 'warrior' }] },
-      NodeBundleSource.shared);
+    const s = (await Kept.begun(seed, { origin, ...origin === 'debt' ? { chain: 'salvage' } : {},
+      party: [{ name: 'Ralf', raceId: 'human', classId: 'warrior' }] })).session;
     // On the earned stage, a map of the land carried: these threads go across the country, which is the map's to lead,
     // and with no map carried the step across is said, never gold (OR-7112).
     Earned.grant(s.campaign);
@@ -70,8 +68,7 @@ describe('the gold\'s thread', () => {
   // At a keep's door with its gate-passage open and not yet gone into, "Search here" had not been the aim's, and the
   // gold had gone in, room by room, while the cross on the map was under the door-stone (round 9, P).
   it('searches where the thing the aim waits on is hidden, before any way on', async () => {
-    const s = await DrawnWorld.start('kahitude', { origin: 'map', party: [{ name: 'Ralf', raceId: 'human', classId: 'warrior' }] },
-      NodeBundleSource.shared);
+    const s = (await Kept.begun('kahitude', { origin: 'map', party: [{ name: 'Ralf', raceId: 'human', classId: 'warrior' }] })).session;
     const c = s.campaign, aim = Undertakings.held(c).find(o => Undertakings.errand(c, o))!;
     Pursuit.follow(c, aim.id);
     const door = c.world.related('revealedBy').find(r => r.args[0] === 'origin__cache')!;
@@ -84,8 +81,8 @@ describe('the gold\'s thread', () => {
   // Gone on in past the door, the cross not yet found, the gold leads back out to it, not on up the wall-walk
   // (round 10, S at Murkweard; R at Ísencepan, the sister's pin under its door).
   it('leads back out to where the thing is hidden, from inside the place past it', async () => {
-    const s = await DrawnWorld.start('a1', { origin: 'map',
-      party: [{ name: 'Ralf', raceId: 'human', classId: 'warrior' }] }, NodeBundleSource.shared);
+    const s = (await Kept.begun('a1', { origin: 'map',
+      party: [{ name: 'Ralf', raceId: 'human', classId: 'warrior' }] })).session;
     const c = s.campaign, aim = Undertakings.held(c).find(o => Undertakings.errand(c, o))!;
     Pursuit.follow(c, aim.id);
     const door = c.world.related('revealedBy').find(r => r.args[0] === 'origin__cache')!;
@@ -106,8 +103,8 @@ describe('the gold\'s thread', () => {
   // What the aim waits on is learned by seeing something come about: Neblalac's marks read, the Water-Wardens' history
   // known. The pillar is the step, not the sluice-niche past it (round 11, T).
   it('leads to what teaches what the aim waits on, where its teaching is seen', async () => {
-    const s = await DrawnWorld.start('a1', { origin: 'order',
-      party: [{ name: 'B', raceId: 'dwarf', classId: 'cleric' }] }, NodeBundleSource.shared);
+    const s = (await Kept.begun('a1', { origin: 'order',
+      party: [{ name: 'B', raceId: 'dwarf', classId: 'cleric' }] })).session;
     const c = s.campaign;
     await Played.leg(s, PlayerView.choices(c)
       .find(x => /^Give .* the brothers' letter$/.test(x.choice.name))!.choice.id);
@@ -122,8 +119,8 @@ describe('the gold\'s thread', () => {
   // At the door of the place the aim names, the way in barred by it, the door is the aim's step (round 11, T at
   // Neblalac: "the gate entry wasn't marked as my aim"; R10-18).
   it('leads to the barred door of the place the aim names', async () => {
-    const s = await DrawnWorld.start('a1', { origin: 'order',
-      party: [{ name: 'B', raceId: 'dwarf', classId: 'cleric' }] }, NodeBundleSource.shared);
+    const s = (await Kept.begun('a1', { origin: 'order',
+      party: [{ name: 'B', raceId: 'dwarf', classId: 'cleric' }] })).session;
     const c = s.campaign;
     await Played.leg(s, PlayerView.choices(c)
       .find(x => /^Give .* the brothers' letter$/.test(x.choice.name))!.choice.id);

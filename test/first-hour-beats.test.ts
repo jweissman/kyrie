@@ -1,9 +1,9 @@
 import { AsMeant } from './support/as-meant';
 import { describe, expect, it } from 'bun:test';
-import { PlayTool } from '../src/cli/play-tool';
 import { Runner, type Said } from '../src/cli/runner';
 import { Narrator } from '../src/presentation/narrator';
 import { ScreenModel } from '../src/ui/screen-model';
+import { Kept } from './support/kept';
 
 // The first hour's first beats on the drove road (doc/design/first-hour-beats.md (archived: docs-prune-2026-12-28)),
 // through the runner as a player
@@ -14,7 +14,7 @@ import { ScreenModel } from '../src/ui/screen-model';
 // the company's first minutes, with one row toward it and nothing explained.
 class Road {
   static async start() {
-    const { journey } = await PlayTool.start(PlayTool.parse(['--world', 'iscoed', '--as', 'human/warrior/Wenna']));
+    const journey = await Kept.asked(['--world', 'iscoed', '--as', 'human/warrior/Wenna']);
     return { r: new Runner(journey.session), c: journey.session.campaign };
   }
   static said(x: Said | { error: string }): Said { if ('error' in x) { throw new Error(x.error); } return x; }

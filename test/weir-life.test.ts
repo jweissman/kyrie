@@ -12,6 +12,7 @@ import { BeforeRooms } from './support/before-rooms';
 import { AsMeant } from './support/as-meant';
 import { GeneratedWorld } from './support/generated';
 import { Glanced } from './support/glanced';
+import { Kept } from './support/kept';
 import { RunnerFind } from './support/runner-find';
 import { TalkWay } from './support/talk-way';
 
@@ -56,7 +57,7 @@ class Weir {
   static async at(n: number) {
     const stood = (await (this.walk ??= this.played())).get(n);
     if (!stood) { throw new Error(`No case was to go on from line ${n}`); }
-    return this.going(Journey.of(stood.session.copy()), stood.s);
+    return this.going(Journey.of(Kept.beside(stood.session)), stood.s);
   }
   static going(journey: Journey, s: Said) {
     const r = new Runner(journey.session);

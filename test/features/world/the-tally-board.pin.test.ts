@@ -1,5 +1,4 @@
 import { describe, expect, it } from 'bun:test';
-import { PlayTool } from '../../../src/cli/play-tool';
 import { Runner, type Said } from '../../../src/cli/runner';
 import { RunnerFight } from '../../../src/cli/runner-fight';
 import { ModuleWriter } from 'kyr-lang';
@@ -10,6 +9,7 @@ import { KnownNames } from '../../../src/presentation/known-names';
 import { TradeModel } from '../../../src/presentation/trade-model';
 import { Knowing } from '../../../src/presentation/knowing';
 import { DeepKnown } from '../../../src/world/deep/deep-known';
+import { Kept } from '../../support/kept';
 
 // Feature pins: see test/features/choice/consequence.pin.test.ts. World › The tally-board (the owner, 29 November,
 // evening: "some kind of reliable quest-giver in town, some kind of institutions you can get involved with, a clearer
@@ -27,8 +27,8 @@ const rows = (s: Said): Row[] => flat([...s.offer?.primary ?? [], ...s.offer?.re
   ...Object.values(s.offer?.lenses ?? {}).flat()] as Row[]);
 describe('World › The tally-board', () => {
   it('gives a warrior three jobs in a row down in the deep, a place in the Company and a rank, and the deep below', async () => {
-    const { journey } = await PlayTool.start(PlayTool.parse(['--world', 's0', '--as', 'human/warrior/Wenna',
-      '--opening', 'none']));
+    const journey = await Kept.asked(['--world', 's0', '--as', 'human/warrior/Wenna',
+      '--opening', 'none']);
     const r = new Runner(journey.session), c = journey.session.campaign;
     let s = r.said('look');
     const P = (x: string) => `region__s1_${x}`, at = () => c.world.one('at', 'party');
@@ -174,8 +174,8 @@ describe('World › The tally-board', () => {
   // OR-7709: every thing in the reference town says a known use or an owner: each ware is its seller's, with the
   // catalog's own fact of its use beside it. The kinds with none are counted (OR-7790), a census that may only fall.
   it("every thing in Oakhythe is a seller's ware or someone's, and says its use where the engine knows one", async () => {
-    const { journey } = await PlayTool.start(PlayTool.parse(['--world', 's0', '--as', 'human/warrior/Wenna',
-      '--opening', 'none']));
+    const journey = await Kept.asked(['--world', 's0', '--as', 'human/warrior/Wenna',
+      '--opening', 'none']);
     const c = journey.session.campaign, w = c.world, names = new KnownNames(c);
     const town = [...new Set(w.related('at').map(r => r.args[1]!))]
       .filter(p => p.startsWith('region__s1_') && !p.includes('_ud') && !p.includes('_wood'));

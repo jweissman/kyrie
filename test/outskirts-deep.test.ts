@@ -1,14 +1,13 @@
 import { describe, expect, it } from 'bun:test';
-import { DrawnWorld } from '../src/composition/drawn-world';
-import { NodeBundleSource } from '../src/campaign/node-bundle-source';
 import { Journey } from '../src/session/journey';
 import { Placed } from './support/placed';
 import { Undertakings } from '../src/presentation/undertakings';
 import { WorldAssembler } from '../src/world/world-assembler';
 import { RegionOutskirts } from '../src/world/region-outskirts';
+import { Kept } from './support/kept';
 
-const start = async (classId = 'warrior', seed = 'kahitude') => Journey.of(await DrawnWorld.start(seed,
-  { origin: 'debt', party: [{ name: 'Ralf', raceId: 'human', classId }] }, NodeBundleSource.shared));
+const start = async (classId = 'warrior', seed = 'kahitude') => Kept.begun(seed,
+  { origin: 'debt', party: [{ name: 'Ralf', raceId: 'human', classId }] });
 const r = (id: string) => `region__${id}`;
 const key = async (j: Journey) => {
   await j.play('>s1_manor_kitchen', 'Ask Orla Pennick what is the matter with the cellar', '>s1_manor_cellar');

@@ -1,5 +1,4 @@
 import { describe, expect, it } from 'bun:test';
-import { PlayTool } from '../../../src/cli/play-tool';
 import { Runner, type Said } from '../../../src/cli/runner';
 import { ScreenModel } from '../../../src/ui/screen-model';
 import { GeneratedWorld } from '../../support/generated';
@@ -7,6 +6,7 @@ import { RunnerFind } from '../../support/runner-find';
 import { RunnerOffer } from '../../../src/cli/runner-offer';
 import { Glanced } from '../../support/glanced';
 import { MenuTree } from '../../../src/frame/menu-tree';
+import { Kept } from '../../support/kept';
 
 // The old woman's riddle on Porthalen's green as an engagement (the owner's playtest, 21 November: "listening to an
 // old lady's riddle doesn't enter a clear focused engagement. The possible answers are mixed with unrelated world
@@ -15,7 +15,7 @@ import { MenuTree } from '../../../src/frame/menu-tree';
 // the place. The right answer wins a plum; a wrong one or none, and she tells it; walked off from, she remembers.
 const rows = (s: Said) => [...s.offer.primary, ...s.offer.rest].flatMap(o => [o, ...o.opens ?? []]).map(o => o.label);
 async function green() {
-  const { journey } = await PlayTool.start(PlayTool.parse(['--world', 'iscoed', '--as', 'human/warrior/Wenna']));
+  const journey = await Kept.asked(['--world', 'iscoed', '--as', 'human/warrior/Wenna']);
   GeneratedWorld.put(journey.session, 's1_green');
   const r = new Runner(journey.session), c = journey.session.campaign;
   return { r, s: r.said('look'), engaged: () => ScreenModel.build(c).engaged?.id, session: journey.session };

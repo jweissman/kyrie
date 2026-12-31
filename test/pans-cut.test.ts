@@ -1,10 +1,9 @@
 import { describe, expect, it } from 'bun:test';
-import { DrawnWorld } from '../src/composition/drawn-world';
-import { NodeBundleSource } from '../src/campaign/node-bundle-source';
 import { Journey } from '../src/session/journey';
 import { Undertakings } from '../src/presentation/undertakings';
 import { PlayerView } from '../src/presentation/player-view';
 import { ModuleWriter } from 'kyr-lang';
+import { Kept } from './support/kept';
 
 // The cold pans tied to the sea-gate's cut and to the reeve's tally (ST-04; mission-22/story-sheets.md, the cold pans'
 // sheet): nobody at the staithe takes the boat through because Ifan Rhys has told them not to; with the sea-gate shut
@@ -12,8 +11,8 @@ import { ModuleWriter } from 'kyr-lang';
 // which pans burned is a line the reeve writes into her tally before it goes north.
 class Cut {
   static async begin(): Promise<Journey> {
-    const j = Journey.of(await DrawnWorld.start('iscoed', { origin: 'pans',
-      party: [{ name: 'Wenna', raceId: 'human', classId: 'warrior' }] }, NodeBundleSource.shared));
+    const j = await Kept.begun('iscoed', { origin: 'pans',
+      party: [{ name: 'Wenna', raceId: 'human', classId: 'warrior' }] });
     j.roll('pass');
     return j;
   }

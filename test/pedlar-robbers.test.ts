@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'bun:test';
-import { PlayTool } from '../src/cli/play-tool';
 import { Runner, type Said } from '../src/cli/runner';
 import { RunnerFind } from './support/runner-find';
+import { Kept } from './support/kept';
 
 // The pedlar robbed on the road in (data/origins/prologue.kyrt; OR-146, the owner's playtest of 20 November: a defeat
 // had been narrated, "puts you on your back in the road with one shove", no fight offered, no hurt). Stood up to and
@@ -10,7 +10,7 @@ import { RunnerFind } from './support/runner-find';
 // stand as they were.
 class Road {
   static async start(as = 'human/warrior/Aud') {
-    const { journey } = await PlayTool.start(PlayTool.parse(['--world', 'fen', '--origin', 'wanderer', '--as', as]));
+    const journey = await Kept.asked(['--world', 'fen', '--origin', 'wanderer', '--as', as]);
     return { journey, r: new Runner(journey.session), c: journey.session.campaign };
   }
   static text(s: Said): string { return s.scene.lines.join(' ').replace(/[‘’]/g, "'"); }

@@ -3,7 +3,6 @@ import { Walked } from './support/walked';
 import { EngineHost } from '../web/engine/engine-host';
 import type { Frame } from '../src/creation/protocol';
 import { describe, expect, it } from 'bun:test';
-import { DrawnWorld } from '../src/composition/drawn-world';
 import { NodeBundleSource } from '../src/campaign/node-bundle-source';
 import { Journey } from '../src/session/journey';
 import { WorldAssembler } from '../src/world/world-assembler';
@@ -15,6 +14,7 @@ import { Runner, type Said } from '../src/cli/runner';
 import { RunnerFight } from '../src/cli/runner-fight';
 import { VisitedPlaces } from '../src/presentation/visited-places';
 import { Played } from './support/played';
+import { Kept } from './support/kept';
 
 // The reference start (mission-22/world/orientation.md §4, step 2): Iscoed, the atlas's salt fen, begins a life already
 // in it, one of three, each in its own place with its own people, and from any of them the other two are in the world
@@ -23,8 +23,8 @@ import { Played } from './support/played';
 class Iscoed {
   static readonly seed = 'iscoed';
   static async begin(origin: string): Promise<Journey> {
-    return Journey.of(await DrawnWorld.start(this.seed, { origin,
-      party: [{ name: 'Wenna', raceId: 'human', classId: 'warrior' }] }, NodeBundleSource.shared));
+    return Kept.begun(this.seed, { origin,
+      party: [{ name: 'Wenna', raceId: 'human', classId: 'warrior' }] });
   }
   static aims(j: Journey): string { return (j.screen().aims ?? []).map(a => a.text).join(' | '); }
 }

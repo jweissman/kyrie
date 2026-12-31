@@ -1,7 +1,6 @@
 import { describe, expect, it } from 'bun:test';
-import { DrawnWorld } from '../src/composition/drawn-world';
-import { NodeBundleSource } from '../src/campaign/node-bundle-source';
 import { Journey } from '../src/session/journey';
+import { Kept } from './support/kept';
 
 // Iscoed's sea-gate and its lower works (mission-22/world/slice.md, step 3): under the gate-well the Water-Wardens'
 // gallery, where eels hunt the running water and lie stranded at the ebb; their tide-room, with the key and the slate
@@ -9,8 +8,8 @@ import { Journey } from '../src/session/journey';
 // reeve will read; and what the country remembers of it all: the gate shut, or the fen drowned at the spring tide.
 class Gate {
   static async begin(): Promise<Journey> {
-    const j = Journey.of(await DrawnWorld.start('iscoed', { origin: 'weir',
-      party: [{ name: 'Wenna', raceId: 'human', classId: 'warrior' }] }, NodeBundleSource.shared));
+    const j = await Kept.begun('iscoed', { origin: 'weir',
+      party: [{ name: 'Wenna', raceId: 'human', classId: 'warrior' }] });
     j.roll('pass');
     return j;
   }
@@ -44,8 +43,8 @@ describe('the sea-gate at Gatesend', () => {
     expect((j.screen().aims ?? []).map(a => a.text).join(' ')).not.toMatch(/sea-gate/);
   }, 180000);
   it('comes round for one without the arms for it, at low water, to the pawl and the wardens\' slate', async () => {
-    const j = Journey.of(await DrawnWorld.start('iscoed', { origin: 'weir',
-      party: [{ name: 'Wenna', raceId: 'elf', classId: 'mage' }] }, NodeBundleSource.shared));
+    const j = await Kept.begun('iscoed', { origin: 'weir',
+      party: [{ name: 'Wenna', raceId: 'elf', classId: 'mage' }] });
     await j.play('To the sea-bank', 'To the Wardens\' gatehouse', 'Search', 'To the gate-well', 'Pack › A candle › Light', 'Search',
       'the sea-gate\'s pawl: Take', 'To the sluice gallery', 'To the wardens\' tide-room', 'the wardens\' tide-table: Take',
       'the wardens\' tide-table: Read', 'To the sluice gallery', 'To the gate-well', 'To the Wardens\' gatehouse', '=16:10',

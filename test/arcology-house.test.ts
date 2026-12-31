@@ -1,9 +1,9 @@
 import { describe, expect, it } from 'bun:test';
-import { DrawnWorld } from '../src/composition/drawn-world';
 import { WorldAssembler } from '../src/world/world-assembler';
 import { NodeBundleSource } from '../src/campaign/node-bundle-source';
 import { Journey } from '../src/session/journey';
 import { Placed } from './support/placed';
+import { Kept } from './support/kept';
 
 // The Numbered House (data/situations/arcology, data/scenarios/arcology.scenario.json): a standing scenario, so every
 // first country holds one. These specs play its mechanisms by the page's own labels. A spec sets the company down in
@@ -28,8 +28,8 @@ class House {
     return { w, p, text: [...(w.source as unknown as { files: Map<string, string> }).files.values()].join('\n') };
   }
   static async start(seed = 'kahitude', cls = 'warrior') {
-    return Journey.of(await DrawnWorld.start(seed, { origin: 'debt',
-      party: [{ name: 'Mira', raceId: 'human', classId: cls }] }, NodeBundleSource.shared));
+    return Kept.begun(seed, { origin: 'debt',
+      party: [{ name: 'Mira', raceId: 'human', classId: cls }] });
   }
   static async at(room: string, seed = 'kahitude', cls = 'warrior', lit = true) {
     const j = await this.start(seed, cls);

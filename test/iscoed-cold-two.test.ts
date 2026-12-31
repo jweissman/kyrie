@@ -1,11 +1,10 @@
 import { describe, expect, it } from 'bun:test';
-import { DrawnWorld } from '../src/composition/drawn-world';
-import { NodeBundleSource } from '../src/campaign/node-bundle-source';
 import { Journey } from '../src/session/journey';
 import { Runner } from '../src/cli/runner';
 import { WorldAssembler } from '../src/world/world-assembler';
 import { RegionWriter } from '../src/world/region-writer';
 import { CanonVocabulary } from '../src/canon/canon-vocabulary';
+import { Kept } from './support/kept';
 
 // The second cold play of the golden route (Iscoed's drove road, a human warrior: mission-22/cold/cold-2-report.md),
 // its findings in the world slice's ground, each held where it was met: the proof offered on coming back to the
@@ -14,8 +13,8 @@ import { CanonVocabulary } from '../src/canon/canon-vocabulary';
 // beaten to its prize heard of coming back (CL-09).
 class Cold {
   static async begin(): Promise<Journey> {
-    return Journey.of(await DrawnWorld.start('iscoed', { origin: 'drove',
-      party: [{ name: 'Wenna', raceId: 'human', classId: 'warrior' }] }, NodeBundleSource.shared));
+    return Kept.begun('iscoed', { origin: 'drove',
+      party: [{ name: 'Wenna', raceId: 'human', classId: 'warrior' }] });
   }
   // The four the terminal leads with where the company stands, by their words.
   static four(j: Journey): string[] {

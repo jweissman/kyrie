@@ -1,10 +1,10 @@
 import { describe, expect, it } from 'bun:test';
-import { PlayTool } from '../../../src/cli/play-tool';
 import { Runner, type Said } from '../../../src/cli/runner';
 import { ModuleWriter } from 'kyr-lang';
 import { GeneratedWorld } from '../../support/generated';
 import { RunnerFind } from '../../support/runner-find';
 import { TalkWay } from '../../support/talk-way';
+import { Kept } from '../../support/kept';
 
 // Fun Friday's tinker kit (data/kits/tinker;
 // doc/history/design/fun-fridays-tinker-kit.md (archived: docs-archive-2026-12-28)): a practitioner of a craft
@@ -18,7 +18,7 @@ import { TalkWay } from '../../support/talk-way';
 // evening.
 class Occasion {
   static async start(place: string) {
-    const { journey } = await PlayTool.start(PlayTool.parse(['--world', 'iscoed', '--as', 'human/warrior/Wenna']));
+    const journey = await Kept.asked(['--world', 'iscoed', '--as', 'human/warrior/Wenna']);
     GeneratedWorld.put(journey.session, place);
     // The tinker kits may wait (KitManifest.lazy, OR-7850): put down in the town, the company has them taken up as a
     // session takes up what it stands near between frames.

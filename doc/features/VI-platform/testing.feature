@@ -1247,10 +1247,17 @@ Feature: Testing instruments
       walks for the revision's too; what the night's led lives walk already is asked of them (test/led-lives), so that
       gold-rounds and adventures-entered walk only the lives that those are not; the census's three walks are played
       once and read by all who had played them (test/census-walks), the subtitles on the threads' walks, and the
-      weir's mage once for seven files (test/weir-life). The two hard scans stay two: an act that threw on one world
+      weir's mage once for seven files (test/weir-life). A life that a file's cases each begin is drawn once and
+      resumed for each (forty files; test/kept-life holds that it is the life drawn afresh), two lives that part
+      after some expeditions share those, and a campaign is linted by the night's own lint, no more by its specs too.
+      The two hard scans stay two: an act that threw on one world
       alone would be found by no other. The two mills are not one walk: 387 of the 5,753 states that whoever knows
       nothing comes to are never come to by whoever knows all.
       A province's acts are not what makes the hard scan dear, as OR-13306 had it: they are not in it (OR-13830)
+      Found done twice and left: test/rule-wakes-watches plays the census's three walks seven times over
+      (some two minutes of its four are census-walks' own); every-origin-finds-the-deep is the world gate's `origins`
+      on s0; tailrace, low-water, the-third-night, wetdrusilla, circus and hessel play the same beginnings case after case, which
+      Kept.journey would keep; a town's first and second trips are walked again by the-town-leads-on
     When: M22-beta, Instruments
 
   @OR-13825 @P2 @requirement
@@ -1386,7 +1393,10 @@ Feature: Testing instruments
       small ledger, 522 seconds kept and 552 measured. Acceptance: the times taken again from a night's run
       (`bun scripts/timings-from-ci.ts <run> --all`), in one commit with the savings that pay for them, the ratchet no
       higher than 930 | inner-loop-1231, 31 December
-    Status: open (31 Dec): until then the kept times are known to be wrong
+    Status: open (31 Dec): until then the kept times are known to be wrong. Left so knowingly: thread-census, kept at
+      51 s and 91 on a runner (the true one breaks the canary's budget); the adventures' specs, kept at what they took
+      with their lint. A runner's time of one case has come out as much as two and a half times the
+      night's, nothing in it changed, so that one run of a few files says little of a sum: a night's whole does
     When: M22-beta, Instruments
 
   @OR-13830 @P2 @requirement

@@ -1,8 +1,7 @@
 import { describe, expect, it } from 'bun:test';
-import { DrawnWorld } from '../src/composition/drawn-world';
-import { NodeBundleSource } from '../src/campaign/node-bundle-source';
 import { Journey } from '../src/session/journey';
 import { ModuleWriter } from 'kyr-lang';
+import { Kept } from './support/kept';
 
 // Iscoed's reasons to travel (mission-22/world/slice.md, step 5), each carried by someone with a reason of their own:
 // the reeve's quarter-tally north up the salt road to the Exchange in Dun Rìerdan's Tower of the Scales, and Bran's
@@ -10,8 +9,8 @@ import { ModuleWriter } from 'kyr-lang';
 // countries hold their own goings-on as the atlas says (StrategicAtlas.goings, placed when they are drawn).
 class Road {
   static async begin(): Promise<Journey> {
-    return Journey.of(await DrawnWorld.start('iscoed', { origin: 'drove',
-      party: [{ name: 'Wenna', raceId: 'human', classId: 'warrior' }] }, NodeBundleSource.shared));
+    return Kept.begun('iscoed', { origin: 'drove',
+      party: [{ name: 'Wenna', raceId: 'human', classId: 'warrior' }] });
   }
   // Set out for the march-stone of a country and then for a town in it, again where the road is interrupted.
   static async reach(j: Journey, country: string, name: string) {

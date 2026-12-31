@@ -1,8 +1,7 @@
 import { describe, expect, it } from 'bun:test';
-import { DrawnWorld } from '../src/composition/drawn-world';
-import { NodeBundleSource } from '../src/campaign/node-bundle-source';
 import { Journey } from '../src/session/journey';
 import { ModuleWriter } from 'kyr-lang';
+import { Kept } from './support/kept';
 
 // The cold pans given a second claim on the boat (Sprint 2, S2-7; mission-22/story-sheets.md, the cold pans' sheet):
 // Ffion Wyn's pans stand cold beside the salter's, and the boat has always gone to the bigger man. Told of her, the
@@ -10,8 +9,8 @@ import { ModuleWriter } from 'kyr-lang';
 // Ffion pays four for her third. Given all to the salter, her pans stay cold and her rakers go up the river road.
 class Pans {
   static async begin(): Promise<Journey> {
-    const j = Journey.of(await DrawnWorld.start('iscoed', { origin: 'pans',
-      party: [{ name: 'Wenna', raceId: 'human', classId: 'warrior' }] }, NodeBundleSource.shared));
+    const j = await Kept.begun('iscoed', { origin: 'pans',
+      party: [{ name: 'Wenna', raceId: 'human', classId: 'warrior' }] });
     j.roll('pass');
     return j;
   }

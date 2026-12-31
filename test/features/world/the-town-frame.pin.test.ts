@@ -1,7 +1,6 @@
 import { describe, expect, it } from 'bun:test';
 import { readFileSync } from 'node:fs';
 import { PlayerView } from '../../../src/presentation/player-view';
-import { PlayTool } from '../../../src/cli/play-tool';
 import { Runner, type Said } from '../../../src/cli/runner';
 import { RunnerFight } from '../../../src/cli/runner-fight';
 import { ModuleWriter } from 'kyr-lang';
@@ -9,6 +8,7 @@ import { KyrTemplates } from '../../../src/world/kyr-template';
 import { RegionUndertown } from '../../../src/world/region-undertown';
 import { AsMeant } from '../../support/as-meant';
 import { TalkWay } from '../../support/talk-way';
+import { Kept } from '../../support/kept';
 
 // The first town's frame varies (the corpus review, November 2026): every first town had had the churchyard's
 // raised dead and the quarry's spiders. Each has a second cause now, and the loop under the town keeps its shape with
@@ -25,7 +25,7 @@ class Walk {
   s!: Said;
   private constructor(readonly r: Runner, readonly session: Runner['session']) {}
   static async begun(world: string, as = 'human/warrior/Wenna'): Promise<Walk> {
-    const { journey } = await PlayTool.start(PlayTool.parse(['--world', world, '--as', as, '--opening', 'none']));
+    const journey = await Kept.asked(['--world', world, '--as', as, '--opening', 'none']);
     const walk = new Walk(new Runner(journey.session), journey.session);
     walk.s = walk.r.said('look');
     return walk;

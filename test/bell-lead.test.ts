@@ -1,9 +1,8 @@
 import { describe, expect, it } from 'bun:test';
-import { DrawnWorld } from '../src/composition/drawn-world';
-import { NodeBundleSource } from '../src/campaign/node-bundle-source';
 import { Journey } from '../src/session/journey';
 import { ScreenModel } from '../src/ui/screen-model';
 import { Itineraries } from '../src/presentation/itinerary';
+import { Kept } from './support/kept';
 
 // The start town's own hook leads somewhere (the expedition diagnosis of 30 October, change 1). In kite a company
 // coming home to Brightbridge finds the bell gone from its frame at the bridge-foot, and is told there, without a word
@@ -12,8 +11,8 @@ import { Itineraries } from '../src/presentation/itinerary';
 // abide, and that is an aim too. Played by the page's own choices, from the default company's start.
 class Bell {
   static async start(): Promise<Journey> {
-    const s = await DrawnWorld.start('kite', { party: [{ name: 'Wenna', raceId: 'human', classId: 'warrior' }],
-      origin: 'kin' }, NodeBundleSource.shared);
+    const s = (await Kept.begun('kite', { party: [{ name: 'Wenna', raceId: 'human', classId: 'warrior' }],
+      origin: 'kin' })).session;
     return Journey.of(s);
   }
   static aims(j: Journey): string[] { return ScreenModel.build(j.campaign).objectives; }

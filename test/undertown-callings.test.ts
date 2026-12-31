@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'bun:test';
-import { PlayTool } from '../src/cli/play-tool';
+import { Kept } from './support/kept';
 
 // A calling makes a difference in the first town (Mission 19, Priority Three; journey 2): at Lowmouth in a1 a thief
 // picks the corn-store padlock without asking anyone, a warrior wrenches its hasp out of the old door, and of the
@@ -9,10 +9,9 @@ import { PlayTool } from '../src/cli/play-tool';
 // OR-8722, 19 December: the first country's places named in Common, its names re-pinned on purpose (Thornhaven is
 // Brookwatch, Lowmouth Riverview).
 describe('a calling\'s own way in the first town', () => {
-  const start = (calling: string) => PlayTool.start(PlayTool.parse(['--world', 'a1', '--as', `human/${calling}/Wat`]))
-    .then(s => s.journey);
-  const spiders = (calling: string) => PlayTool.start(PlayTool.parse(['--world', 'kahitude', '--as',
-    `human/${calling}/Wat`])).then(s => s.journey);
+  const start = (calling: string) => Kept.asked(['--world', 'a1', '--as', `human/${calling}/Wat`]);
+  const spiders = (calling: string) => Kept.asked(['--world', 'kahitude', '--as',
+    `human/${calling}/Wat`]);
   // The notice on the well-post read first: a job is asked after only by one who has heard of it (OR-370).
   const crypt = ['To the landing at Riverview', 'Read the notice on the well-post', 'To the shrine of Nodens', 'Ask Eogan about the noises',
     'To the landing at Riverview', 'To the churchyard', 'Down to the crypt', 'a candle: Light', 'To the ossuary'];

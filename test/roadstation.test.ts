@@ -1,9 +1,8 @@
 import { describe, expect, it } from 'bun:test';
-import { DrawnWorld } from '../src/composition/drawn-world';
 import { WorldAssembler } from '../src/world/world-assembler';
 import { NodeBundleSource } from '../src/campaign/node-bundle-source';
-import { Journey } from '../src/session/journey';
 import { Placed } from './support/placed';
+import { Kept } from './support/kept';
 
 // The Empire's posting-house (data/generation/works/roadstation.kyrt): one on the old road in every country, drawn
 // after every other work so that nothing drawn before it moves, written in the Empire's voice, and left with its end
@@ -19,8 +18,8 @@ class Station {
     return [...text.matchAll(/Place ((?:w|e)\d+)_gate "the carriage-arch"/g)].map(m => m[1]!);
   }
   static async at(cls: string, room: string, site = false, seed = 'kahitude') {
-    const j = Journey.of(await DrawnWorld.start(seed, { origin: 'debt',
-      party: [{ name: 'Mira', raceId: 'human', classId: cls }] }, NodeBundleSource.shared));
+    const j = await Kept.begun(seed, { origin: 'debt',
+      party: [{ name: 'Mira', raceId: 'human', classId: cls }] });
     const id = this.id(await this.regionOf(seed))[0]!;
     Placed.at(j, site ? `region__${id}` : `region__${id}_${room}`);
     return { j, id };

@@ -1,16 +1,15 @@
 import { describe, expect, it } from 'bun:test';
 import { ModuleWriter } from 'kyr-lang';
-import { NodeBundleSource } from '../../../src/campaign/node-bundle-source';
 import { PlayerView } from '../../../src/presentation/player-view';
 import { Journey } from '../../../src/session/journey';
-import { DrawnWorld } from '../../../src/composition/drawn-world';
 import { Placed } from '../../support/placed';
 import type { PlaySession } from '../../../src/session/play-session';
 import { Played } from '../../support/played';
+import { Kept } from '../../support/kept';
 
-const start = async () => Journey.of(await DrawnWorld.start('thorn', {
+const start = async () => Kept.begun('thorn', {
   origin: 'wanderer', party: [{ name: 'Wenna', raceId: 'human', classId: 'warrior' }]
-}, NodeBundleSource.shared));
+});
 const hasAim = (j: Journey, id: string) => PlayerView.observe(j.campaign).objectives?.some(o => o.id === id) ?? false;
 const names = (s: PlaySession) => PlayerView.choices(s.campaign).map(c => c.choice.name);
 const knows = (s: PlaySession, kind: 'assert' | 'retract', fact: string, at?: string) => {
@@ -48,8 +47,8 @@ describe('World › First-town aims uncovered by investigation', () => {
   // On Iscoed's green the widow's price is told to one who sits a while with her on her step and reads her right,
   // never to a stranger's question (OR-9001): asked, she says only who she waits for.
   it('tells the widow\'s price to one who has sat with her, not to a stranger in passing', async () => {
-    const s = await DrawnWorld.start('iscoed', { origin: 'drove',
-      party: [{ name: 'Wenna', raceId: 'human', classId: 'warrior' }] }, NodeBundleSource.shared);
+    const s = (await Kept.begun('iscoed', { origin: 'drove',
+      party: [{ name: 'Wenna', raceId: 'human', classId: 'warrior' }] })).session;
     const price = () => s.campaign.world.test(ModuleWriter.call('knows', 'party', 'pricePatron__price'));
     knows(s, 'retract', 'pricePatron__price', s.campaign.world.one('at', 'pricePatron__widow')!);
     await Played.leg(s, 'talk_to(pricePatron__widow)');
@@ -68,8 +67,8 @@ describe('World › First-town aims uncovered by investigation', () => {
   // The reeve is asked of the sea-gate at Gatesend by one who has read her notice or seen the sea run under the
   // gatehouse, never by a stranger who has done neither (OR-9002): met off the green, where her notice is not seen.
   it('asks the reeve of the sea-gate only on grounds read or seen', async () => {
-    const s = await DrawnWorld.start('iscoed', { origin: 'drove',
-      party: [{ name: 'Wenna', raceId: 'human', classId: 'warrior' }] }, NodeBundleSource.shared);
+    const s = (await Kept.begun('iscoed', { origin: 'drove',
+      party: [{ name: 'Wenna', raceId: 'human', classId: 'warrior' }] })).session;
     const j = Journey.of(s);
     Placed.move(j, 'gate__reeve', 'region__s1_taproom');
     knows(s, 'retract', 'gate__gate_posted', 'region__s1_taproom');

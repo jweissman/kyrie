@@ -2,9 +2,9 @@ import { AsMeant } from './support/as-meant';
 import { describe, expect, it } from 'bun:test';
 import { RunnerFind } from './support/runner-find';
 import { readFileSync } from 'node:fs';
-import { PlayTool } from '../src/cli/play-tool';
 import { Runner, type Said } from '../src/cli/runner';
 import { ModuleWriter } from 'kyr-lang';
+import { Kept } from './support/kept';
 
 // The golden route's return beat for the drove life (Sprint 2, S2-5; mission-22/beat-map.md): cold play 4 freed Bran
 // at its twelfth line, and then the drove dropped out of the story, the landing knew nothing of it, and the road west
@@ -14,7 +14,7 @@ const said = (x: Said | { error: string }): Said => { if ('error' in x) { throw 
 const offered = (s: Said) => [...s.offer.primary, ...s.offer.rest].flatMap(o => [o, ...o.opens ?? []]);
 describe('the drove life, after Bran is let out', () => {
   it('takes the drove to the sales, is answered at the landing, and is given the road west', async () => {
-    const { journey } = await PlayTool.start(PlayTool.parse(['--world', 'iscoed', '--as', 'human/warrior/Wenna']));
+    const journey = await Kept.asked(['--world', 'iscoed', '--as', 'human/warrior/Wenna']);
     const r = new Runner(journey.session), c = journey.session.campaign;
     for (const line of lines.slice(0, 12)) { said(await AsMeant.ask(r, line)); }
     // Found as a player finds it, under someone's talk too (MT-18: what is said to Bran is held within his).
@@ -35,7 +35,7 @@ describe('the drove life, after Bran is let out', () => {
   // ST-02: Mardle sells the drove himself if nobody stops him: the sale cried, a buyer at the pens, half the drove
   // under the hammer, and Bran's share halved when he is let out after it.
   it('is sold by Mardle on a clock of his own, and Bran gets out to half a drove', async () => {
-    const { journey } = await PlayTool.start(PlayTool.parse(['--world', 'iscoed', '--as', 'human/warrior/Wenna']));
+    const journey = await Kept.asked(['--world', 'iscoed', '--as', 'human/warrior/Wenna']);
     const r = new Runner(journey.session), c = journey.session.campaign;
     const told: string[] = [];
     for (let i = 0; i < 60 && !c.world.test(ModuleWriter.call('drove__halved', 'party')); i++) {

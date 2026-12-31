@@ -1,5 +1,4 @@
 import { describe, expect, it } from 'bun:test';
-import { PlayTool } from '../../../src/cli/play-tool';
 import { Runner, type Said } from '../../../src/cli/runner';
 import { RunnerFight } from '../../../src/cli/runner-fight';
 import { ModuleWriter, Situations } from 'kyr-lang';
@@ -11,6 +10,7 @@ import { TalkWay } from '../../support/talk-way';
 import { Gauntlet } from '../../support/gauntlet';
 import { Wounded } from '../../support/wounded';
 import { Beside } from '../../../src/campaign/beside';
+import { Kept } from '../../support/kept';
 
 // The brief's reference journey (BRIEF §3.2; sprint 3), in the supported fixture: Porthalen, Iscoed's first town, and
 // the dungeon under it, grown from its undertown (three ways down, by the corn-store, the churchyard and the quarry,
@@ -65,7 +65,7 @@ class Walk {
   fights = 0;
   private constructor(readonly r: Runner, readonly session: Runner['session']) {}
   static async begun(): Promise<Walk> {
-    const { journey } = await PlayTool.start(PlayTool.parse(GoldenWalk.args()));
+    const journey = await Kept.asked(GoldenWalk.args());
     const walk = new Walk(new Runner(journey.session), journey.session);
     for (const line of GoldenWalk.lines().slice(0, GoldenWalk.opened())) { await AsMeant.ask(walk.r, line); }
     // The workings' first level's bands (its wolves go about it, and newcomers come to it from beyond) taken out of it,

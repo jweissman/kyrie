@@ -7,14 +7,15 @@ import { PlayerView } from '../src/presentation/player-view';
 import { WorldAssembler } from '../src/world/world-assembler';
 import { PlaySession } from '../src/session/play-session';
 import { BoundSite } from './support/bound-site';
+import { Kept } from './support/kept';
 
 // The first blind cold play's continuity (OR-249 to OR-254, careful reader, iscoed, 24 November), each by its cause:
 // a line said while its fact no longer held (Dai's beast, the empty socket); the weather told where the sky was not
 // read; a person's line ignoring where they are (Ifan at his door, poling a boat); two pronoun sources for one person
 // (Gek "her", then "They"); and talk heard near someone filed as told by them, in words that were not theirs (Dreg).
 // The weir life in Iscoed, its facts made so where the long way round is not what is under proof.
-const life = async (opening?: string) => Journey.of(await DrawnWorld.start('iscoed', { origin: 'weir',
-  ...opening ? { opening } : {}, party: [{ name: 'Wren', raceId: 'human', classId: 'bard' }] }, NodeBundleSource.shared));
+const life = async (opening?: string) => Kept.begun('iscoed', { origin: 'weir',
+  ...opening ? { opening } : {}, party: [{ name: 'Wren', raceId: 'human', classId: 'bard' }] });
 const labels = (j: Journey, of: RegExp) => j.choices().map(c => c.full).filter(l => of.test(l));
 describe('the first cold play\'s continuity', () => {
   it('has Dai afraid of the badger only while it stands its ground (OR-249)', async () => {

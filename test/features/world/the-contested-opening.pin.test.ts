@@ -18,6 +18,7 @@ import { Wounded } from '../../support/wounded';
 import { Runner } from '../../../src/cli/runner';
 import { ChoiceList } from '../../../src/presentation/choice-list';
 import { MenuTree } from '../../../src/frame/menu-tree';
+import { Kept } from '../../support/kept';
 
 // A walker's act through the page's host, a fight it opens fought by the company's tactics (Walked.fought); a fight
 // ended, the place drawn again once its page is let go.
@@ -38,8 +39,8 @@ const fought = async (host: EngineHost, command: string, seen?: (raw: Frame) => 
 // band, where the way round by the ladder finds the captain alone. Whole drawn lives, about thirty seconds: CI's suite
 // and the night's. Each way with Morrow is played in the mill alone (test/mill-endings) and in a drawn world by
 // test/opening-players (the oubliette's knot).
-const begin = async (world: string): Promise<Journey> =>
-  (await PlayTool.start(PlayTool.parse(['--world', world, '--as', 'human/warrior/Aud', '--opening', 'oubliette']))).journey;
+const begin = (world: string): Promise<Journey> =>
+  Kept.asked(['--world', world, '--as', 'human/warrior/Aud', '--opening', 'oubliette']);
 const morrow = (c: Campaign) => DangerSense.there(c, 'oubliette__captain')!;
 const press = (k: Journey, label: string) => ChoiceList.explore(k.screen()).flatMap(x => x.choices)
   .find(c => c.label.startsWith(label))?.press;
