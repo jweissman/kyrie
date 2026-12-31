@@ -127,9 +127,10 @@ const led: Led[] = [
   // Sweeping Day from the company's first hour in the square, and the ember up the Hearth with the bell to come.
   { adventure: 'smoor', from: 'the road under the crag', to: 'the Master Sweep, who asks how it went', until: ['mossop_same'],
     did: ['mossop_go', 'mossop_men', 'jonty_charcoal', 'feed_ember', 'bring_pim', 'give_pot_alive'], reached: ['e_pot'],
-    // The way down and who dug there are asked of Mossop while the company is in his kitchen for the pipe, so that neither
-    // is ever the aim followed: it had gone for the fuel and walked back to him (OR-14013).
-    first: ['ember_ask', 'ember_pipe', 'ember_fed', 'ember_fuel', 'ember_poles', 'ember_prop', 'ember_spade', 'ember_dig', 'ember_seam', 'ember_feed', 'ember_up', 'ember_hall'], last: ['ember_after'] },
+    // The way down and who dug there are asked of Mossop while the company is in his kitchen for the pipe, so that
+    // neither is ever the aim followed: it had gone for the fuel and walked back to him (OR-14013).
+    first: ['ember_ask', 'ember_pipe', 'ember_fed', 'ember_fuel', 'ember_poles', 'ember_prop', 'ember_spade',
+      'ember_dig', 'ember_seam', 'ember_feed', 'ember_up', 'ember_hall'], last: ['ember_after'] },
   // The three days of the wake: the buyer sat beside her, the kiln sworn to, and four true things said to her.
   // The Reeve is told what was heard before she is asked what she remembers (29 December: each step says whose room to
   // go to, so this one is led to and no longer passed over).
