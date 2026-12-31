@@ -35,7 +35,7 @@ export class ArenaMarks {
   // A ring on the floor about a place: as wide as a body there, but never too small to be found from far off, where it
   // is plainest.
   ring(at: Point, points: number, wide = 0.55): void {
-    const { on, lens: { scale } } = this, [x, y] = this.lens.view(at), round = Math.max(wide * 15, wide * scale) * points;
+    const { on, lens: { scale } } = this, [x, y] = this.lens.view(at), round = Math.max(wide * 22, wide * scale) * points;
     on.beginPath();
     on.ellipse(x * points, y * points, round, round * 0.62, 0, 0, 7);
     for (const [ink, thick] of [[this.ink.ground, 3.5], [this.ink.line, 1.75]] as const) {

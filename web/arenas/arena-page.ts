@@ -63,8 +63,8 @@ export class ArenaPage {
   // The floor pressed is walked to; a thing pressed is only looked at.
   private press(point: Point): void {
     this.look(point);
-    this.fold(false);
     const at = this.view.lens.square(point), thing = ArenaPicked.at(this.shown.pointed ?? [], at, this.view.lens.scale);
+    this.fold(!thing);
     if (thing && thing.what !== 'room') { return; }
     if (this.walk.to(at)) { this.go(); }
   }
