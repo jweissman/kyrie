@@ -29,7 +29,8 @@ export class HallOfTheTree {
     this.sun(d, [62, deep]); this.moon(d, [234, deep]); this.aisles(d);
     this.fires(d); this.kings(d); this.gates(d);
     return d.done({ kind: 'hall-of-the-tree', name: 'The hall of the tree', start: [148, 66],
-      asks: 'Three floors in a row with a tree between: whoever holds an end sees the whole length, so cross by way of the roots.' },
+      asks: 'Three floors in a row with a tree between: whoever holds an end sees the whole '
+        + 'length, so cross by way of the roots.' },
     { theme: 'dusk', land: 'under', wall: 1.9, thick: 0.6, foot: 1.6,
       trees: [{ key: `hall ${key}`, at: [148, deep], trunk: 9, crown: [58, 48] }] });
   }
@@ -41,15 +42,17 @@ export class HallOfTheTree {
     for (const y of down.slice(1, 3)) { out.push([x - 28, y], [x + 28, y]); }
     return out;
   }
-  // Chapels down both long sides, with a greater one behind each floor; the high end over the tree; and both ends round.
+  private static chapel(at: number): Recess { return { at, wide: 7, deep: 5, how: 'canted' }; }
+  // Chapels down both long sides, with a greater one behind each floor; the high end over the tree; and both ends
+  // round.
   private static walls(): Point[] {
-    const small = (at: number): Recess => ({ at: at - 18, wide: 7, deep: 5, how: 'canted' });
-    const back = (at: number): Recess => ({ at: 278 - at, wide: 7, deep: 5, how: 'canted' });
+    const [a, b, c, e, f, g] = [35, 89, 113, 183, 207, 261].map(at => this.chapel(at - 18));
+    const south = [35, 62, 89, 113, 183, 207, 234, 261].map(at => this.chapel(278 - at));
     return new Walling(18, 12)
-      .to(278, 12, small(35), { at: 44, wide: 18, deep: 7, how: 'round' }, small(89), small(113), { at: 130, wide: 40, deep: 10.5, how: 'round' },
-        small(183), small(207), { at: 216, wide: 18, deep: 7, how: 'round' }, small(261))
+      .to(278, 12, a!, { at: 44, wide: 18, deep: 7, how: 'round' }, b!, c!,
+        { at: 130, wide: 40, deep: 10.5, how: 'round' }, e!, f!, { at: 216, wide: 18, deep: 7, how: 'round' }, g!)
       .to(284, 18).to(284, 82, { at: 32, wide: 24, deep: 9, how: 'round' }).to(278, 88)
-      .to(18, 88, back(35), back(62), back(89), back(113), { at: 130, wide: 22, deep: 7, how: 'canted' }, back(183), back(207), back(234), back(261))
+      .to(18, 88, ...south.slice(0, 4), { at: 130, wide: 22, deep: 7, how: 'canted' }, ...south.slice(4))
       .to(12, 82).to(12, 18, { at: 32, wide: 24, deep: 9, how: 'round' }).shut();
   }
   // One of the outer rank has come down, and lies in two lengths along its rank.
@@ -66,42 +69,37 @@ export class HallOfTheTree {
       d.mark([...box(a, b, c, e), [a, b]], { lies: 'inlay', tone, line: true, wide, through: 0.35 });
     }
   }
-  private static rings(d: ArenaDraft, at: Point, rings: readonly (readonly [far: number, wide: number, tone: number])[]): void {
-    for (const [far, wide, tone] of rings) {
-      const ring = ArenaDraft.round(at, [far, far], 64);
-      d.mark([...ring, ring[0]!], { lies: 'inlay', tone, line: true, wide, through: 0.35 });
-    }
-  }
   // The sun: a pale disc, and its rays by turns straight and bent, a long one and a short.
   private static sun(d: ArenaDraft, [x, y]: Point): void {
-    const at = (r: number, turn: number): Point => [x + r * Math.cos(turn), y + r * Math.sin(turn)], n = 16;
+    const n = 16;
     d.mark(ArenaDraft.round([x, y], [15.2, 15.2], 64), { lies: 'inlay', tone: 1, through: 0.62 });
-    this.rings(d, [x, y], [[15.2, 0.5, 2], [14.4, 0.2, 1]]);
+    d.rings([x, y], 0.35, [[15.2, 0.5, 2], [14.4, 0.2, 1]]);
     for (let i = 0; i < n; i++) {
       const t = i / n * 2 * Math.PI, half = Math.PI / n * 0.8, long = i % 2 ? 10.6 : 13.6;
-      const ray = i % 2 ? [at(5.6, t - half), at(7.4, t - half * 0.1), at(9, t - half * 0.7), at(long, t + half * 0.1), at(9, t + half * 0.35),
-        at(7.4, t + half * 0.8), at(5.6, t + half)] : [at(5.6, t - half), at(long, t), at(5.6, t + half)];
-      d.mark(ray, { lies: 'inlay', tone: i % 2 ? 2 : 0, through: 0.3 });
+      // How far out, and how much of half its width to the one side or the other.
+      const ray = i % 2 ? [[5.6, -1], [7.4, -0.1], [9, -0.7], [long, 0.1], [9, 0.35], [7.4, 0.8], [5.6, 1]] as const
+        : [[5.6, -1], [long, 0], [5.6, 1]] as const;
+      d.mark(ray.map(([far, off]) => ArenaDraft.on([x, y], far, t + half * off)), { lies: 'inlay', tone: i % 2 ? 2 : 0, through: 0.3 });
     }
     d.mark(ArenaDraft.round([x, y], [4.7, 4.7], 48), { lies: 'inlay', tone: 0, through: 0.25 });
-    this.rings(d, [x, y], [[5.2, 0.25, 2], [3.6, 0.2, 1]]);
+    d.rings([x, y], 0.35, [[5.2, 0.25, 2], [3.6, 0.2, 1]]);
   }
   // The moon: a crescent on a dark ground with stars about it, and round that its whole month.
   private static moon(d: ArenaDraft, [x, y]: Point): void {
-    const { round } = ArenaDraft, on = (far: number, turn: number): Point => [x + far * Math.cos(turn), y + far * Math.sin(turn)];
+    const { round, on } = ArenaDraft;
     d.mark(round([x, y], [15.2, 15.2], 64), { lies: 'inlay', tone: 1, through: 0.3 });
-    this.rings(d, [x, y], [[15.2, 0.5, 2], [8.8, 0.25, 2]]);
+    d.rings([x, y], 0.35, [[15.2, 0.5, 2], [8.8, 0.25, 2]]);
     d.mark(this.phase([x, y], 6.6, 0.24), { lies: 'inlay', tone: 2, through: 0.1 });
     for (let i = 0; i < 12; i++) {
-      const at = on(12, (i / 12 - 0.25) * 2 * Math.PI), full = i / 6;
-      this.rings(d, at, [[1.75, 0.12, 2]]);
+      const at = on([x, y], 12, (i / 12 - 0.25) * 2 * Math.PI), full = i / 6;
+      d.rings(at, 0.35, [[1.75, 0.12, 2]]);
       if (i) { d.mark(this.phase(at, 1.5, full <= 1 ? full : full - 2), { lies: 'inlay', tone: 2, through: 0.1 }); }
     }
     for (let i = 0; i < 9; i++) {
-      const [a, b] = on(1.5 + 5.5 * d.chance.of(`star ${i}`), -0.9 + 1.8 * d.chance.of(`star turn ${i}`)), r = 0.35 + 0.3 * d.chance.of(`star size ${i}`);
+      const [a, b] = on([x, y], 1.5 + 5.5 * d.chance.of(`star ${i}`), -0.9 + 1.8 * d.chance.of(`star turn ${i}`));
+      const r = 0.35 + 0.3 * d.chance.of(`star size ${i}`);
       d.mark(Array.from({ length: 8 }, (_, k): Point => {
-        const far = k % 2 ? r * 0.3 : r, t = k * Math.PI / 4;
-        return [a + far * Math.cos(t), b + far * Math.sin(t)];
+        return on([a, b], k % 2 ? r * 0.3 : r, k * Math.PI / 4);
       }), { lies: 'inlay', tone: 2, through: 0.1 });
     }
   }
@@ -118,10 +116,13 @@ export class HallOfTheTree {
     d.mark(box(0, 0, 296, 19), { lies: 'setts' }).mark(box(0, 81, 296, 19), { lies: 'setts' });
     d.mark(box(0, 19, 22, 62), { lies: 'setts' }).mark(box(274, 19, 22, 62), { lies: 'setts' });
     for (const x of [92.5, 178.5]) {
-      for (const y of [42.8, 57.2]) { d.mark([[x, y], [x + 25, y]], { lies: 'inlay', tone: 1, line: true, wide: 0.6, through: 0.3 }); }
+      for (const y of [42.8, 57.2]) {
+        d.mark([[x, y], [x + 25, y]], { lies: 'inlay', tone: 1, line: true, wide: 0.6, through: 0.3 });
+      }
       for (let i = 0; i < 4; i++) {
         const [a, b] = [x + 3.1 + i * 6.27, 50];
-        d.mark([[a - 2.6, b], [a, b - 5], [a + 2.6, b], [a, b + 5]], { lies: 'inlay', tone: i % 2 ? 2 : 1, through: 0.55 });
+        d.mark([[a - 2.6, b], [a, b - 5], [a + 2.6, b], [a, b + 5]],
+          { lies: 'inlay', tone: i % 2 ? 2 : 1, through: 0.55 });
       }
     }
     // Two lines go the whole way round behind the pillars.
@@ -133,15 +134,21 @@ export class HallOfTheTree {
   }
   private static fires(d: ArenaDraft): void {
     for (const x of [62, 234]) {
-      for (const [a, b] of [[-24, 34], [21, 34], [-24, 63], [21, 63]] as const) { d.thing('greatfire', [x + a, b], { size: [3, 3] }); }
+      for (const [a, b] of [[-24, 34], [21, 34], [-24, 63], [21, 63]] as const) {
+        d.thing('greatfire', [x + a, b], { size: [3, 3] });
+      }
     }
     // About the tree they stand back in the aisles, well away from its boughs.
-    for (const x of [16, 104, 190, 278]) { for (const y of [15, 83]) { d.thing('greatfire', [x, y], { size: [2, 2] }); } }
-    for (const x of [104, 190]) { for (const y of [36, 62]) { d.thing('greatfire', [x, y], { size: [2, 2] }); } }
+    const back = [15, 83], by = [15, 36, 62, 83];
+    for (const [x, ys] of [[16, back], [104, by], [190, by], [278, back]] as const) {
+      for (const y of ys) { d.thing('greatfire', [x, y], { size: [2, 2] }); }
+    }
     for (const x of [135, 160]) { d.thing('brazier', [x, 9]); }
     for (const x of [142, 153]) { d.thing('brazier', [x, 92]); }
     // A small flame on either hand of every chapel, and at the ends.
-    for (const x of [35, 89, 113, 183, 207, 261]) { for (const side of [-6, 5]) { d.thing('candles', [x + side, 12]); d.thing('candles', [x + side, 87]); } }
+    for (const x of [35, 89, 113, 183, 207, 261].flatMap(at => [at - 6, at + 5])) {
+      d.thing('candles', [x, 12]); d.thing('candles', [x, 87]);
+    }
     for (const x of [62, 234]) { for (const side of [-7, 6]) { d.thing('brazier', [x + side, 9]); } }
     for (const y of [42, 57]) { d.thing('brazier', [7, y]); d.thing('brazier', [288, y]); }
   }

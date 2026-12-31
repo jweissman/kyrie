@@ -10,7 +10,8 @@ export { PlanSolids, type Solid } from './plan-solids';
 export { PlanStops, type Stop, type StopsAsked } from './plan-stops';
 export { PlanTurn } from './plan-turn';
 export type { AskedLeaving, AskedPlace, AskedWay, Box, Degree, FixtureKind, FloorPlan, Lying, Made, PlanAsked, PlanDoor,
-  PlanFixture, PlanLeaving, PlanRoom, PlanShapes, PlanWindow, PlanWay, Point, RoomShape, RoomUse, Shut, Side, WayKind } from './plan-types';
+  PlanFixture, PlanLeaving, PlanRoom, PlanShapes, PlanWindow, PlanWay, Point, RoomShape, RoomUse, Shut, Side,
+    WayKind } from './plan-types';
 export { PlanWalked } from './plan-walked';
 export { PlanWalls, type Mouth } from './plan-walls';
 export { PointedAt } from './pointed-at';

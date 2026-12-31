@@ -48,7 +48,8 @@ export class StructurePlan {
     return { width, height, made: record.made, rooms, ways, doors: joined.flatMap((w, i) => this.door(w, ways[i]!)),
       leaving: record.ways.filter(w => !joined.includes(w)).flatMap(w => this.leaving(w)),
       fixtures: record.fixtures.flatMap(f => this.fixture(f)), floor: this.lying(rooms, ways), from: [0, 0],
-      shapes: { theme, land: this.floor < 0 ? 'under' : land, marks: this.floor ? [] : marks, ...wall !== undefined && { wall }, ...thick !== undefined
+      shapes: { theme, land: this.floor < 0 ? 'under' : land, marks: this.floor ? [] : marks, ...wall !== undefined
+        && { wall }, ...thick !== undefined
         && { thick },
         ...foot !== undefined && { foot }, ...piers !== undefined && { piers }, ...monoliths && { monoliths },
         ...trees && !this.floor && { trees }, ...worn !== undefined && { worn },
@@ -65,7 +66,8 @@ export class StructurePlan {
     const square = outline.length === 4 && !hole && !piers && !wells
       && outline.every(p => [x, x + at[2]].includes(p[0]) && [y, y + at[3]].includes(p[1]));
     return { id: this.called(id), use: use === 'garden' || use === 'rest' ? 'plain' : use, at, head: 3,
-      shape: square ? 'square' : 'cut', outline: [...outline], ...hole && { hole }, ...piers && { piers }, ...wells && { wells },
+      shape: square ? 'square' : 'cut', outline: [...outline], ...hole && { hole }, ...piers && { piers }, ...wells
+        && { wells },
       ...finish && { finish },
       squares: this.ground.squares(at).filter(s => RoomCut.holds(cut, ...this.middle(s))) };
   }
@@ -159,7 +161,8 @@ export class StructurePlan {
     return [{ id: this.known(id), room: room.id, at: [ground.x(out.n), ground.y(out.n), 1, 1], side: out.side as Side,
       mouth: [own], ...StructurePlan.hangs(kind) && { door: kind },
       ...state && state !== 'hidden' && { shut: state === 'locked' ? state : 'barred' },
-      ...level === this.floor ? { goes: 'out', by: 'passage' } : { goes: level > this.floor ? 'up' : 'down', by: 'stair' } }];
+      ...level === this.floor ? { goes: 'out', by: 'passage' }
+        : { goes: level > this.floor ? 'up' : 'down', by: 'stair' } }];
   }
   // A stair in the floor of a room, down out of it or up into it.
   private stairs({ id, mouth, state }: StructureWay, room: string, up: boolean, down: Side): PlanLeaving {

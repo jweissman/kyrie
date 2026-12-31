@@ -11,7 +11,8 @@ export class TreeLimbs {
     const first = chance.of('first');
     for (let n = 0; n < 10; n++) {
       const high = n >= 6, i = high ? n - 6 + 0.5 : n, many = high ? 4 : 6;
-      const turn = (i + first + 0.55 * (chance.of(`turn ${i}`) - 0.5)) / many * 2 * Math.PI, long = 5 + 5 * chance.of(`long ${i}`);
+      const turn = (i + first + 0.55 * (chance.of(`turn ${i}`) - 0.5)) / many * 2 * Math.PI;
+      const long = 5 + 5 * chance.of(`long ${i}`);
       const lift = (high ? 0.75 : 0.12) + 0.3 * chance.of(`lift ${i}`), bend = (chance.of(`bend ${i}`) - 0.5) * 0.12;
       let last = top, [x, y, z] = [0, 0, 2.6 + 0.5 * chance.of(`off ${i}`)];
       for (let k = 0; k * 0.6 < long + trunk / 4; k++) {

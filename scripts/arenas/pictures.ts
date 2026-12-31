@@ -19,7 +19,9 @@ export class Pictures {
   // The same as a PNG, as clear as it is: for what is laid over another picture.
   static png({ wide, tall, rgba }: Picture): Buffer {
     const rows = Buffer.alloc((wide * 4 + 1) * tall), head = Buffer.alloc(13);
-    for (let y = 0; y < tall; y++) { rows.set(rgba.subarray(y * wide * 4, (y + 1) * wide * 4), y * (wide * 4 + 1) + 1); }
+    for (let y = 0; y < tall; y++) {
+      rows.set(rgba.subarray(y * wide * 4, (y + 1) * wide * 4), y * (wide * 4 + 1) + 1);
+    }
     head.writeUInt32BE(wide, 0); head.writeUInt32BE(tall, 4); head.set([8, 6, 0, 0, 0], 8);
     return Buffer.concat([Buffer.from([137, 80, 78, 71, 13, 10, 26, 10]), this.chunk('IHDR', head),
       this.chunk('IDAT', deflateSync(rows, { level: 1 })), this.chunk('IEND', Buffer.alloc(0))]);

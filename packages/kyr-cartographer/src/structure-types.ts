@@ -80,8 +80,8 @@ export interface StructureMark {
 }
 // What only a building kept as a record has standing in it or about it: what grows; what a house has, and what a
 // workshop; and what is a sight in itself.
-export type StructureThing = FixtureKind | 'tree' | 'cypress' | 'plant' | 'fir' | 'palm' | 'blossom' | 'willow' | 'oldtree'
-  | 'hedge' | 'flowers' | 'lily' | 'koi' | 'rock' | 'fountain'
+export type StructureThing = FixtureKind | 'tree' | 'cypress' | 'plant' | 'fir' | 'palm' | 'blossom' | 'willow'
+  | 'oldtree' | 'hedge' | 'flowers' | 'lily' | 'koi' | 'rock' | 'fountain'
   | 'piano' | 'billiard' | 'sofa' | 'greatbed' | 'books' | 'candles' | 'lantern' | 'panel' | 'console' | 'tank'
   | 'turbine' | 'machine' | 'pipe' | 'cage' | 'coffin'
   | 'greatthrone' | 'idol' | 'figure' | 'obelisk' | 'crystal' | 'iceform' | 'fallen' | 'bell' | 'orrery' | 'greatfire';

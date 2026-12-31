@@ -71,12 +71,14 @@ export class PointedAt {
       ? [this.door(l.id, l.door, [l.at[0], l.at[1]], on => { DoorsAndStairs.leaf(l, stone, on); })] : [])];
   }
   private door(way: string, kind: string, [x, y]: Point, hang: (on: Brush) => void): Pointed {
-    return { name: `${way}/door`, what: 'door', kind, of: way, at: [x, y, 1, 1], ...this.painted([x - 3, y - 4, 7, 8], hang) };
+    return { name: `${way}/door`, what: 'door', kind, of: way, at: [x, y, 1, 1],
+      ...this.painted([x - 3, y - 4, 7, 8], hang) };
   }
   // The stairs and the ways, as far as they are not in the rooms they go between.
   private ways(): Pointed[] {
     const { plan: { ways, leaving, width } } = this;
-    const stairs = leaving.map((l: PlanLeaving): Pointed => ({ name: l.id, what: l.by === 'passage' ? 'way' : 'stair', kind: l.by, room: l.room,
+    const stairs = leaving.map((l: PlanLeaving): Pointed =>
+      ({ name: l.id, what: l.by === 'passage' ? 'way' : 'stair', kind: l.by, room: l.room,
       of: l.id, at: l.at, outline: PointedAt.shaped(l.mouth ?? [PointedAt.square(l.at)], 0) }));
     return [...stairs, ...ways.flatMap((w: PlanWay): Pointed[] => {
       const inner = w.squares.slice(1, w.open === undefined && !w.stopped ? -1 : undefined);
