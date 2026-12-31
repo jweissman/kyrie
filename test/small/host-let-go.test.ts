@@ -1,4 +1,4 @@
-import { describe, expect, it, spyOn } from 'bun:test';
+import { afterAll, beforeAll, describe, expect, it, spyOn } from 'bun:test';
 import { Battle } from '../../src/battle';
 import { Content } from '../../src/content';
 import { DangerSense } from '../../src/presentation/danger-sense';
@@ -38,7 +38,10 @@ const begun = async (d: { begun: number }, n: number) => {
   expect(d.begun).toBeGreaterThanOrEqual(n);
 };
 // A frame's work done, and the grace a take-up waits for past (the keeping comes a turn of the loop after the frame).
-const past = () => Bun.sleep(EngineTakeUp.grace + 150);
+// A shorter grace here, for what is waited out twice.
+const past = () => Bun.sleep(EngineTakeUp.grace + 80), { grace } = EngineTakeUp;
+beforeAll(() => { EngineTakeUp.grace = 120; });
+afterAll(() => { EngineTakeUp.grace = grace; });
 describe('an engine host let go as a spec ends', () => {
   it('takes nothing up once let go, and takes up again once asked again', async () => {
     const { host, taken } = await played();
@@ -54,24 +57,19 @@ describe('an engine host let go as a spec ends', () => {
   });
   // The countries beyond a village drawn ahead had been drawn to their end as a spec ended, some twenty seconds after a
   // walk of a first hour, and the hook gave up at five (test/features/character/first-hour).
-  it('draws no more of the countries ahead once let go', async () => {
-    const { host } = await played(), ahead = drawing();
-    Object.assign(host, { frontier: ahead });
-    await host.handle({ kind: 'perform', command: 'wait' });
-    await begun(ahead, 1);
-    await HostsLetGo.after();
-    expect([ahead.begun, ahead.under, ahead.whole]).toEqual([1, 0, 0]);
-  });
-  it('draws no more of them for a game left for another, and begins the other\'s at once', async () => {
-    const { host, session } = await played(), ahead = drawing(), other = drawing();
-    Object.assign(host, { frontier: ahead });
-    await host.handle({ kind: 'perform', command: 'wait' });
-    await begun(ahead, 1);
-    host.adopt(session);
-    Object.assign(host, { frontier: other });
-    await begun(other, 1);
-    expect([ahead.under, ahead.whole]).toEqual([0, 0]);
-  });
+  it('draws no more of the countries ahead for a game left for another, begins the other\'s, and stops once let go',
+    async () => {
+      const { host, session } = await played(), ahead = drawing(), other = drawing();
+      Object.assign(host, { frontier: ahead });
+      await host.handle({ kind: 'perform', command: 'wait' });
+      await begun(ahead, 1);
+      host.adopt(session);
+      Object.assign(host, { frontier: other });
+      await begun(other, 1);
+      expect([ahead.under, ahead.whole]).toEqual([0, 0]);
+      await HostsLetGo.after();
+      expect([other.begun, other.under, other.whole]).toEqual([1, 0, 0]);
+    });
   it('gives up a country half drawn at its next turn, and the files not yet read ahead of it', async () => {
     let left = false;
     const drawn: number[] = [], turns = new Turns(0, () => left);
@@ -79,9 +77,9 @@ describe('an engine host let go as a spec ends', () => {
     expect(turns.through(work())).rejects.toThrow('has been left');
     await Bun.sleep(10);
     expect(drawn).toEqual([0, 1, 2]);
-    const { session: { campaign } } = await played(), read = spyOn(NodeBundleSource.shared, 'read');
+    const read = spyOn(NodeBundleSource.shared, 'read');
     try {
-      await ModuleBundle.prepare(campaign.vocabulary, 'test/fixtures/ford-road/module.json', NodeBundleSource.shared,
+      await ModuleBundle.prepare(Content.vocabulary(), 'test/fixtures/ford-road/module.json', NodeBundleSource.shared,
         () => left);
       expect(read).not.toHaveBeenCalled();
     } finally { read.mockRestore(); }
