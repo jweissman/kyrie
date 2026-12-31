@@ -42,7 +42,7 @@ describe('Conflict › Going in unseen', () => {
   it('says on its row that failing means a fight, and how hard a one', async () => {
     const row = rows(await start('thief')).find(c => c.command === steal)!;
     expect(row.fails).toMatch(/^fail, and you fight: (beyond you|could be lost)$/);
-    expect(row.about).toContain('Failed, it comes to a fight: they fall on you first.');
+    expect(row.about).toMatch(/ Fail, and they fall on you first: (more than|you may)/);
     expect(RowDepth.of(row.label, [], undefined, { ...row, final: true }).stake).toContain(row.fails!);
   });
   it('unseen, comes out by the far way with no fight, the dead still where they stood', async () => {

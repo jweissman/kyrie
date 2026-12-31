@@ -338,9 +338,13 @@ export class GlanceStage {
     const marks = c?.marks ?? [], drawn = [words, spends, ...marks.map(m => m.brief ?? '')].join(' ');
     const stake = RowDepths.borne(depth, drawn), few = RowDepths.brief(depth, drawn);
     // Each once: a note holds the spell cast for it, and the fight it may come to (OR-14109: "Thamior casts Silent
-    // Image" had stood twice).
-    const risks = [...new Set([how ?? '', stake, a.takes ? a.note : '', spends, c?.cast?.said, ...marks.map(m => Words.upper(m.said))]
-      .filter(Boolean).join(' · ').split(' · '))].join(' · ');
+    // Image" had stood twice), and what failing brings by its mark's sentence, never in short beside it. No line begins
+    // with the dot.
+    const missed = c?.fails ? marks.find(m => m.kind === 'fight')?.said : undefined;
+    const told = marks.filter(m => m.said !== missed).map(m => Words.upper(m.said));
+    const risks = [...new Set([how ?? '', stake, a.takes ? a.note : '', spends, c?.cast?.said, ...told]
+      .filter(Boolean).join(' · ').split(' · '))].filter(s => !missed || s !== c?.fails).join('\u00a0· ')
+      + (missed ? `. ${missed}` : '');
     if (c && draw.index.has(c.id)) {
       // What it opens (the words that can be said at a door) opened beneath it, as under the four.
       return <><ChoiceRow.Act choice={c} draw={draw} label={Typography.curl(going)} {...mark} {...few}

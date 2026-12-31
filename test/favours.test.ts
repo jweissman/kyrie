@@ -207,7 +207,7 @@ describe('a favour asked, and its answers', () => {
     expect(led('rest', 400).acts.map(a => a.choice)).toEqual(['rest']);
     expect(led('on', 120).acts.map(a => a.choice)).toEqual(['on']);
     // One that could come to a fight lost is led first all the same, and not in gold, nor is the refusal.
-    cands[2]!.marks = [{ kind: 'fight', said: 'Failed, it comes to a fight. Could be lost.', ask: true }];
+    cands[2]!.marks = [{ kind: 'fight', said: 'Fail, and they fall on you first: you may well lose to them.', ask: true }];
     expect(led('rest', 120).acts.map(a => [a.choice, !!a.continues])).toEqual([['cut', false], ['leave', false]]);
     expect(led('rest', 120)).toMatchObject({ continuance: { kind: 'led', witness: 'cut' } });
   });

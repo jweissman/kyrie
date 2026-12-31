@@ -32,9 +32,9 @@ export type Danger = 'slight' | 'fair' | 'hard' | 'grave' | 'deadly';
 // apt: they may well fall in it, in one such fight in four or more (ReckonedWords, OR-13042).
 // long: said to be a long one (grind), so that a row which hears the band says it too (ChoiceFight.hear).
 // never: whether a company is never led into it, as the lead reads it (DangerSense.shuns), carried beside the words.
-export interface Reckoning { danger: Danger; text: string; mortal?: boolean; bout?: true;
+// fallen: the same after words that have said already who falls on whom (ReckonedWords.fallen).
+export interface Reckoning { danger: Danger; text: string; mortal?: boolean; bout?: true; fallen?: string;
   odds?: readonly [number, number]; falls?: string; apt?: true; cause?: string; never?: boolean; long?: true }
-
 // Where a fight is fought, and, for one already joined, how it opened.
 // Of its campaign's kinds of thing (catalog): what the company fights with is of them.
 // offered: nobody of the company has acted yet, and the page offers to engage (Battle.offerTime): it is fought as that
@@ -88,7 +88,8 @@ export class DangerSense {
   private static forecast(set: Sides): Reckoning {
     return this.kept(set, () => {
       const reckoning = this.judge(this.play(set, this.bar(set)), set.ours, set.foes);
-      return set.place.terms?.yields ? { ...reckoning, text: `${reckoning.text} ${DangerSense.bout}`, bout: true }
+      return set.place.terms?.yields ? { ...reckoning, bout: true,
+        text: `${reckoning.text} ${DangerSense.bout}`, fallen: `${reckoning.fallen} ${DangerSense.bout}` }
         : reckoning;
     });
   }
@@ -568,9 +569,10 @@ export class DangerSense {
     // meets the foe as it is.
     const told = said[danger] + (fight.held && (danger === 'slight' || danger === 'fair')
       ? `, so long as you keep ${one ? 'them' : them} ${this.keeping[fight.held] ?? 'from fighting back'}` : '');
-    return { danger, text: Words.upper(judge.id !== ours[0]!.id ? `${judge.name} reckons ${told}.` : `${told}.`)
-      + this.grind(fight, them)
-      + (DangerSense.grave.has(danger) ? '' : this.mends(fight, one ?? (people ? 'They' : 'It'))),
+    const by = judge.id !== ours[0]!.id ? judge.name : undefined;
+    const on = this.grind(fight, them) + (DangerSense.grave.has(danger) ? '' : this.mends(fight, one ?? (people ? 'They' : 'It')));
+    return { danger, text: Words.upper(by ? `${by} reckons ${told}.` : `${told}.`) + on,
+      fallen: ReckonedWords.fallen(danger === 'deadly' ? ReckonedWords.beyond(alone) : told, by) + on,
     ...fight.mortal ? { mortal: true } : {}, odds: this.odds(danger, likely, grave),
     ...fight.blunted > 0.5 ? { long: true } : {},
     ...danger === 'hard' || downed ? { falls: frail ?? 'someone' } : {}, ...danger === 'hard' && apt ? { apt } : {},

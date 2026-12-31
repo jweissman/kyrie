@@ -8,9 +8,15 @@ interface Told { they: string; them: string; it: string; who: string; alone: boo
 // (OR-13042; impatient-presser-v3-9, P84: "you would likely beat it, but you could fall", of a fight the one who plays
 // fell in two times in five, was read as one he would win, and ended him in three rounds).
 export class ReckonedWords {
+  static beyond(alone: boolean): string { return `more than ${alone ? 'you' : 'the company'} can take`; }
+  // The same told after a clause of its own ("Fail, and they fall on you first: more than the company can take, by
+  // Thamior's reckoning."), and by whom, where it is not the one who plays (OR-14109).
+  static fallen(how: string, by?: string): string {
+    return `${how}${by ? `, by ${by}'s reckoning` : ''}.`;
+  }
   static of(t: Told): Record<Danger, string> {
     const { they, them, who, alone } = t;
-    return { deadly: `${they} more than ${alone ? 'you' : 'the company'} can take`,
+    return { deadly: `${they} ${ReckonedWords.beyond(alone)}`,
       // Lost one time in four or more, and often oftener than it is won: "could be lost" had been said of it, which is
       // true of nearly every fight.
       grave: `you may well lose to ${them}`,

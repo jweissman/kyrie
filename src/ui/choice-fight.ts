@@ -52,10 +52,10 @@ export class ChoiceFight {
     if (!after || !ChoiceFight.asks(after)) { return undefined; }
     // Said as the other fight it is, beside the attack's: theirs, begun by them on the company (impatient-presser-v3-3,
     // P92: "Should be won" on the attack and "A hard fight … you could fall" on the word, read as one fight reckoned
-    // twice). Its band's word after the failure, never before it (Marks.fight).
-    const chance = ChoiceList.chances[after.danger];
-    return { ...after, band: failing.band, failed: true, text: `${failing.now ? ChoiceFight.falls : `${ChoiceFight.falls.slice(0, -1)
-    }, unless you go at once.`} ${chance.charAt(0).toUpperCase()}${chance.slice(1)}: ${after.text}` };
+    // twice). Its band's word after the failure, never before it (Marks.fight), and in one sentence with it, which had
+    // been two, its chances a third time in their short words (OR-14109).
+    return { ...after, band: failing.band, failed: true,
+      text: `${ChoiceFight.falls}${failing.now ? '' : ', unless you go at once'}: ${after.fallen ?? after.text}` };
   }
   // The same in the row's few words, whatever fight it would be (OR-14109): what a failure brings, and how hard a one
   // it is, as a foe's own row says it. Of one that could not be lost it asks how the fight here would go (reckon), and
@@ -91,7 +91,7 @@ export class ChoiceFight {
   // and words whose failure could end a life unless the page says they are likely or sure to come off (odds: the
   // check's, as its row says them, ChoiceWording.of, never read back from the row's words, OR-9547: talking a band
   // round "· likely" is led, at "· an even chance" it is not).
-  static readonly falls = 'Failed, it comes to a fight: they fall on you first.';
+  private static readonly falls = 'Fail, and they fall on you first';
   static risky(r: Reckoned, odds?: Odds): boolean { return !r.failed || this.toss(odds); }
   // Whether words come off less often than likely. Where their failure is a fight, however it would go, they are the
   // player's to choose, and never led before the blow (Affordances.threat).
