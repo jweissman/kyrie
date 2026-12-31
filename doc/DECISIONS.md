@@ -4972,3 +4972,50 @@ Trade-off: the name stands a little under the screen's middle, where it stood on
 
 [The ask](architecture/mission-22/beta/asks/2026-12-30-who-stands-by-whom.md). Adds to: DR-610, DR-537, DR-484. Rows: OR-13965 to
 OR-13967.
+
+### DR-663 · A plan is painted as a place with light and height, in layers; its dressing is not worth a mention · 2026-12-30 · active
+
+The owner, 30 December: "they still look a bit rough to me"; and "even a single room should look rich and deep". The lead's
+calls, which can be taken back:
+
+- **The layers have an order, and none is ever broken:** the rock; the floor; what lies on the floor; the light; the walls;
+  what stands about, from the back to the front; then names and marks. A room is shown to be the company's by light on its
+  floor and by no line, so that nothing is drawn across a pillar.
+- **Everything has a height, and the drawing comes from it.** Walls behind stand and show their courses. Those in front are
+  cut low, and one slopes down to the other. Pillars, tables and tombs stand. Shadows and the dark at the foot of a wall
+  are worked out from the same heights. A drawing seen flat from above was tried, and had lost its depth.
+- **Light comes from what burns there** and is stopped by walls: a hearth, a brazier, candles, the company's lantern. Where
+  there is none a floor is dim and can still be read.
+- **A room is composed by its theme:** an inlay, a runner, a border of darker stones, straw, papers, candles, webs, what is on
+  the table. The drawing may add these for itself. None can be pressed, and none looks like a find, a way or a foe (DR-010,
+  DR-632). A chest is still drawn where there is a cache and nowhere else.
+- **Such things may be told to the narration as not worth a mention:** it may name one in passing, and must never lead a
+  player to it (OR-13970).
+- **Nothing is a smear.** Where flags are gone their bed is seen, with its lip, its pebbles and the broken pieces.
+- **Joins are clean:** a stair or a way meets the whole width of its mouth, and no wall or jamb stands out past the one it
+  meets.
+
+Trade-off: it is a picture of points and no longer of lines, so it is dearer to draw and must be drawn once and kept. The marks,
+names and presses stay lines and text over it.
+
+[The ask, and the trial](architecture/mission-22/beta/asks/2026-12-30-maps-with-depth.md). Changes: DR-632 (its look). Rows:
+OR-13968 to OR-13970, OR-13974.
+
+### DR-664 · A large place is laid out by its parts, and its rooms are of very different sizes · 2026-12-30 · active
+
+The owner, 30 December: "none of these maps seem deep"; "it would be nice to have an example of a very large dungeon"; "there
+should even be huge/cavernous rooms with a ton of things in them sometimes". The lead's calls, which can be taken back:
+
+- **A place written as parts within parts is laid out so:** the innermost first, each part one block, which is then turned and
+  set down whole. A quarter is therefore seen as a quarter. The number of rooms is the author's to say.
+- **Four sizes:** a closet, a room, a great room, a vast one. Most are rooms, and a floor has one to three that are vast: its
+  heart, a hall come to by many ways, a cavern. A shape's author may say which; else its use, its ways and its key do.
+- **A great room takes several cells,** and is filled as a place of parts: an aisle, ranks, bays, and in each bay what the room
+  is for.
+- **One very large dungeon is made to be walked,** beside being an example, and by any player (DR-234). It has a hundred rooms
+  or more. It is not to be asked of the first dungeon, whose floors stay as they are planned (DR-628).
+
+Trade-off: many rooms are more to walk through, so a large floor has more to come to and quicker ways round, or it is only long.
+
+[The ask, and the trial](architecture/mission-22/beta/asks/2026-12-30-maps-with-depth.md). Adds to: DR-632, DR-627, DR-628.
+Rows: OR-13971 to OR-13973, OR-13975, OR-13782.

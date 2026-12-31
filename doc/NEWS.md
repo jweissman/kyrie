@@ -206,6 +206,8 @@ All of it, batch by batch, is in [the news of r5](architecture/mission-22/beta/n
 - **The title's company stands as a group** (OR-13965 to OR-13967, DR-662): whoever is behind is higher and dimmer, the
   page is as dark as the paintings are, and there is room over their heads. An arm held out goes behind the neighbour it
   is held out to, and forty-one pairs who look well together, Ariadne and Orestes the first, are brought together.
+- **The maps are to be painted as places, and large ones made** (DR-663, DR-664): light, height, dressing by theme, rooms from a
+  closet to a cavern, and floors of a hundred rooms, laid out part by part. Tried outside the tree; none is built yet.
 
 ## Next to land
 

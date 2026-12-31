@@ -596,3 +596,84 @@ Feature: Wayfinding and bearings
       Remains: the tables that draw a deep state what each room is for, and whose, how old and how wet it is; of 642 rooms
       under the ground in two worlds, 416 say nothing of themselves
     When: gamma, Instruments
+
+  @OR-13968 @P1 @requirement
+  Scenario: The plan of a floor is a lit place with height, painted in layers
+    Wanted: "even a single room should look rich and deep": walls that stand and show their courses, light that comes from
+      what burns there and is stopped by walls, and nothing drawn across what stands before it | the owner, 30 December
+      (asks/2026-12-30-maps-with-depth.md; DR-663)
+    How: heights for every point, then the light over them; drawn once for a floor and kept, the marks, names and presses
+      over it as they are. Acceptance: the company's room is shown by light and by no line; four floors and nine single
+      rooms looked at, at 390 and 1280; a floor's first drawing within 0.3 s on the bench, and the marks before it
+    Status: open (30 Dec)
+    When: gamma, Instruments
+
+  @OR-13969 @P1 @requirement
+  Scenario: A room is composed by its theme, with things that do nothing
+    Wanted: An inlay, a runner, straw, papers, candles, webs, what is on a table: free to be added where they say what the
+      room is, or was | the owner, 30 December
+      (asks/2026-12-30-maps-with-depth.md; DR-663)
+    How: a composer by use and theme, in layers (the middle, the edges, the corners, the wear). Acceptance: of twelve uses,
+      each is told from the others by somebody shown the picture alone; none can be pressed; none is a chest, a way or a foe
+    Status: open (30 Dec)
+    When: gamma, Instruments
+
+  @OR-13970 @P2 @direction
+  Scenario: What dresses a room can be told in passing, and is not worth a mention
+    Wanted: The things the drawing added, given back to the narration so that a room is told with what is seen in it | the owner, 30 December
+      (asks/2026-12-30-maps-with-depth.md; DR-663)
+    How: a list beside the plan, by room, marked as told in passing alone. Acceptance: what is told of a room is in its
+      picture; no row, aim or errand comes of any of it
+    Status: open (30 Dec)
+    When: gamma, Instruments
+
+  @OR-13971 @P1 @requirement
+  Scenario: A floor of a hundred rooms is laid out, part by part
+    Wanted: "none of these maps seem deep (all are tiny?)": the layout refuses a floor of more than some dozen rooms, so that
+      no shape written as parts within parts has ever been seen large | the owner, 30 December
+      (asks/2026-12-30-maps-with-depth.md; DR-664)
+    How: each part of a form one block, the innermost first, then turned and set down where its ways are shortest (tried:
+      224 rooms on four floors, a quarter of a second for the largest). Acceptance: over 200 keys, floors of 40 to 100 rooms
+      are walkable by PlanChecks; the floors laid today stand where they stood; bin/kyrie deem place shows one
+    Status: open (30 Dec)
+    When: gamma, Instruments
+
+  @OR-13972 @P1 @requirement
+  Scenario: Rooms are of very different sizes, and a great one is full
+    Wanted: "they all look about 15-20 units": closets, rooms, great halls, and now and then a cavern with a great many things
+      in it | the owner, 30 December
+      (asks/2026-12-30-maps-with-depth.md; DR-664)
+    How: a room may take several cells; an aisle, ranks and bays fill it. Acceptance: on a large floor the largest room has
+      twenty times the squares of the least; every room can be crossed; no vast room has less than one thing to nine squares
+    Status: open (30 Dec)
+    When: gamma, Instruments
+
+  @OR-13973 @P1 @requirement
+  Scenario: There is a very large dungeon to be walked
+    Wanted: "it would be nice to have an example of a very large dungeon", which shows what the forms can say: quarters within
+      quarters, ways round, a heart | the owner, 30 December
+      (asks/2026-12-30-maps-with-depth.md; DR-664)
+    How: after OR-13971 and OR-13972; first the example an author reads, then one deep of the world. Acceptance: a hundred
+      rooms or more, come to by a player from a town; led lives go down and come home by a quicker way than they went; its
+      quarters are told apart by what is found in them
+    Status: open (30 Dec)
+    When: gamma, World
+
+  @OR-13974 @P1 @defect
+  Scenario: A stair or a way meets the whole of its mouth, and no wall stands out past the one it meets
+    Wanted: "very hard cutoffs (eg where angled walls meet stairs)" and "overhangs": where a stair meets a slanted or a rounded
+      wall a wedge of rock is left between them, and may stand across half the stair | the owner, 30 December
+      (asks/2026-12-30-maps-with-depth.md; DR-663)
+    How: the mouth goes on into the room until its whole width is floor; the walls are one outline; a wall that stands
+      slopes to one that is cut low. Acceptance: of 200 floors no mouth has rock within its width
+    Status: open (30 Dec)
+    When: gamma, Instruments
+
+  @OR-13975 @P2 @requirement
+  Scenario: Rooms of one part stand wall to wall, with a door between
+    Wanted: Every two rooms are joined by a corridor today, so that a large place looks like beads on strings and no building | the owner, 30 December
+      (asks/2026-12-30-maps-with-depth.md; DR-664)
+    How: rooms of the innermost part share a wall where the forms join them. Acceptance: a cloister, a stack of cells and a
+      guardroom with its store are each seen as one building
+    Status: open (30 Dec)
+    When: gamma, Instruments
