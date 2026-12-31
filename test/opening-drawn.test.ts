@@ -4,6 +4,7 @@ import { Creation } from '../web/engine/creation';
 import { EngineCreation } from '../web/engine/engine-creation';
 import { NodeBundleSource } from '../src/campaign/node-bundle-source';
 import { Origins } from '../src/world/origins';
+import { FirstTurns } from '../src/world/first-turns';
 import { OriginPrologue } from '../src/world/origin-prologue';
 import { WorldAssembler } from '../src/world/world-assembler';
 import type { Setting } from '../src/creation/protocol';
@@ -78,8 +79,12 @@ describe('the opening, drawn', () => {
   // the inn, willing to come, only for one who got him out of the ditch), or what the company holds; and no two of
   // its answers change the same things.
   it('makes every answer of every meeting a choice that later play reads', () => {
-    const meetings = OriginPrologue.template.sections.filter(s => s.group !== 'base');
-    expect(meetings.map(m => m.option).sort()).toEqual(['carter', 'gatherer', 'pedlar', 'poacher', 'woodcutter']);
+    const road = OriginPrologue.template.sections.filter(s => s.group === 'road');
+    expect(road.map(m => m.option).sort()).toEqual(['carter', 'gatherer', 'pedlar', 'poacher', 'woodcutter']);
+    // And the first turns a plan may name (FirstTurns), each with what is written of it only where it leads somewhere.
+    const turns = FirstTurns.ids.map(option => ({ option, lines: FirstTurns.template.sections
+      .filter(s => s.group === 'turn' && s.option === option).flatMap(s => s.lines) }));
+    const meetings = [...road, ...turns];
     for (const m of meetings) {
       const statements = m.lines.join('\n').split(/\n(?= {2}(?:Topic|Action|Rule|Observe|Person|Thing|Entity|Initially|\/\/) )/);
       const answers = statements.filter(s => new RegExp(`^  (?:Topic|Action) ${m.option}_`).test(s)

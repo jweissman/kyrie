@@ -17,7 +17,8 @@ import arrivals from '../../data/origins/wanderer/arrivals.json';
 import incidents from '../../data/origins/wanderer/incident.kyrt' with { type: 'text' };
 import { KyrTemplates } from './kyr-template';
 import { ModuleSource } from './kyr-values';
-import { OriginPrologue } from './origin-prologue';
+import { FirstTurns } from './first-turns';
+import type { FirstTurn } from '../first-turn';
 import { SettlementWriter } from './settlement-writer';
 import { RegionUndertown } from './region-undertown';
 import { AtlasOrigins } from './origin-atlas';
@@ -164,16 +165,19 @@ export class Origins {
   // The origin's module, written against this world, for the campaign to install after the region.
   // opening: a stock opening the life begins in first; once out of it, the life is told its reason in place of the
   // origin's first watch's lines (see StockOpenings). life: the protagonist as made, whose meeting on the way in is
-  // its own (see meeting).
+  // its own (see meeting). turn: the first turn it was asked to open on (FirstTurns), met there in its place.
   static write(o: Loaded, at: { region: Region; placements: Placement[]; protagonist: string; root: string;
-    files: Record<string, string>; opening?: StockOpening; life?: CreatureGenerationContext })
+    files: Record<string, string>; opening?: StockOpening; life?: CreatureGenerationContext; turn?: FirstTurn })
     : { request: BundleRequest; start: Start; coin: number } | undefined {
-    const bound = this.bind(o.manifest.binder, at.region, at.placements);
+    const key = this.meeting(at.region, o.manifest.id, at.life), turn = FirstTurns.of(key, !!at.life?.sign, at.turn);
+    // Opening on a turn, one come over the hills is not stopped by the town's own trouble in the same breath.
+    const bound = this.bind(o.manifest.binder, at.region,
+      turn && o.manifest.binder === 'wanderer' ? [] : at.placements);
     if (!bound) { return undefined; }
     const values = { ...bound.values, protagonist: this.said(at.protagonist), sister: this.sister(at) };
-    const prologue = ModuleSource.written(() => this.prologue(bound, at.region,
-      this.meeting(at.region, o.manifest.id, at.life)));
-    if (prologue) { bound.imports.inn = prologue.inn; }
+    const prologue = ModuleSource.written(() => this.prologue(bound, at.region, key, turn));
+    if (at.turn && !prologue) { throw new Error(`Invalid turn: ${o.manifest.title} begins under a roof`); }
+    Object.assign(bound.imports, prologue?.imports);
     const mapped = this.mapped(bound, at.region);
     const opened = at.opening && OpeningAfter.has(at.opening.after, o.manifest.id)
       ? { after: at.opening.after, ...StockOpenings.outside(at.opening, at.region, bound.start) } : undefined;
@@ -232,27 +236,26 @@ export class Origins {
     bound.imports.mapstart = [`region.${bound.start.place}`, 'place'];
     return ModuleSource.written(() => Surveyors.held());
   }
-  // A life that begins on the way into a town meets something going on there first (see OriginPrologue), its people
-  // going on to the town's inn.
-  private static prologue(bound: Bound, region: Region, key: string)
-    : { lines: string[]; inn: [string, string] } | undefined {
-    const s = this.wayIn(bound, region);
-    if (!s) { return undefined; }
-    const lines = OriginPrologue.lines(key, { approach: 'approach', inn: 'inn', home: s.name, folk: region.ancestry });
-    return lines.length ? { lines, inn: this.inn(s) } : undefined;
+  // A life that begins on the way into a town meets something going on there first (see FirstTurns, OriginPrologue),
+  // its people going on to the town's inn.
+  private static prologue(bound: Bound, region: Region, key: string, turn?: FirstTurn)
+    : { lines: string[]; imports: Bound['imports'] } | undefined {
+    const settlement = this.wayIn(bound, region);
+    const met = settlement && FirstTurns.met(turn, { region, settlement, key, approach: 'approach', inn: 'inn' });
+    return met?.lines.length ? { ...met, imports: { ...met.imports, inn: this.inn(settlement!) } } : undefined;
   }
   // The town a life begun so comes into by a way in with an inn, where someone is met first (see OriginPrologue).
   private static wayIn(bound: Bound, region: Region): Settlement | undefined {
     const s = region.settlements.find(x => x.id === bound.start.approach?.settlement);
     return s && bound.imports.approach && SettlementWriter.rooms(region, s).taproom ? s : undefined;
   }
-  // Who a life begun by this origin meets first, on its way in (the meeting's option: carter, poacher, pedlar…), if it
+  // Who a life begun by this origin meets first, on its way in (the option: dead, carter, pedlar…), if it
   // comes in by one: what its first scene is, beside where it begins.
   static met(origin: OriginManifest, region: Region, placements: Placement[], life?: CreatureGenerationContext)
     : string | undefined {
     const bound = this.bind(origin.binder, region, placements);
-    return bound && this.wayIn(bound, region) ? OriginPrologue.drawn(this.meeting(region, origin.id, life))?.option
-      : undefined;
+    return bound && this.wayIn(bound, region)
+      ? FirstTurns.option(this.meeting(region, origin.id, life), !!life?.sign) : undefined;
   }
   // What the meeting on the way in is drawn by: for a life made at creation (born under a sign), the country, the
   // reason for coming and who the life is, so that two lives in one country meet two different things (the owner, 30

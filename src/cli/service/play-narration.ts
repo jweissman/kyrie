@@ -11,8 +11,9 @@ export class PlayNarration {
     'If the player has a room (list_sessions), resume it, study its kingdom, read its notes and its history, and go on.',
     'Otherwise study: narrating, table and world. Read mercy before your first ruling.',
     'Ask the player who they want to be and what sort of story they want tonight. Two or three questions, no more.',
-    'Plan it: plan_story with the story you hope for, its people, its turn, and what it wants of a country. Read what '
-      + 'came of it, and plan again if the nearest is not near enough.',
+    'Plan it: plan_story with the story you hope for, what it wants of a country, and the turn it opens on: one person '
+      + 'who wants one thing, by the names you give them. Read what came of it, and plan again if the nearest is not near '
+      + 'enough.',
     'Study the kingdom it came to. Know its people, their faith, two towns and one trouble before you begin.',
     'Make their character with them (creation_flow, or create_character with catalog), then start_session with the '
       + 'plan\'s start. Open on somebody wanting something.',

@@ -109,7 +109,7 @@ from what the game itself reads (src/cli/service/books): only the table's is wri
 the narrator's to know and holds secrets; a player cannot read it.
 
 `plan_story` with nothing asked says everything that can be shaped: the country's land, people, faith and adventures,
-each told as its author describes it, the openings, and a life's callings, peoples, standings and backgrounds. Asked for a story, in any words, it draws the
+each told as its author describes it, the openings, the first turns, and a life's callings, peoples, standings and backgrounds. Asked for a story, in any words, it draws the
 nearest country and says what came of it. Nothing is begun. It answers with:
 
 - `country`: its name, land, people, god, towns and adventures; and the `origins` a life may have in it;
@@ -119,6 +119,13 @@ nearest country and says what came of it. Nothing is begun. It answers with:
 - `refused`: what could not be, why, and the nearest that was taken in its place;
 - `start`: what to give `start_session` with a character. The same country is drawn again, and the story is kept as the
   room's first private note.
+
+A `turn` is the story's first scene: one person, met on the way into the first town, who wants one thing. There are five
+(`dead`, `gone`, `hire`, `shut`, `wreck`: data/origins/prologue.kyrt), each with three or four answers that the world keeps,
+and somebody at the inn afterwards who remembers. Name whoever it is about (`who`, their `role` and `pronouns`), whom they
+want it for (`other`), what is the matter (`what`) and a wild place of the country it leads on to (`where`); what is left
+out is drawn. Each `about` says how its words are said. An origin that begins `under a roof` meets nobody on the way in. The
+CLI's is `--turn dead,who=Maud Tarrow,where=Moonspire`.
 
 ```sh
 bin/kyrie remote plan_story '{}'
@@ -293,8 +300,8 @@ Use one dialect for a session.
 | Existing CLI or engine capability | HTTP, MCP and service JSONL operation | Inputs and boundaries |
 |---|---|---|
 | Discovery and creation | `capabilities`, `catalog`, `create_character`, `creation_flow` | Optional catalog category including abilities and specializations; filter specializations by calling. Draft with seed and optional character, or replay the engine's guided creation choices. |
-| Getting ready | `study`, `plan_story` | DM only. Study takes book, and for the kingdom a sessionId or a seed and country. plan_story takes story (kept as the first note), up to eight wants, seed, country in any words, origin and opening; `{}` says all that can be asked. Read only. |
-| A room begun | `start_session` | Unique sessionId, optional name, and who is played: `character`, or `creation` from creation_flow. Optional `world` (a seed; none for a country nobody has seen), `country`, `origin`, `opening`, `chain`, and `plan`. |
+| Getting ready | `study`, `plan_story` | DM only. Study takes book, and for the kingdom a sessionId or a seed and country. plan_story takes story (kept as the first note), up to eight wants, seed, country in any words, origin, opening and turn; `{}` says all that can be asked. Read only. |
+| A room begun | `start_session` | Unique sessionId, optional name, and who is played: `character`, or `creation` from creation_flow. Optional `world` (a seed; none for a country nobody has seen), `country`, `origin`, `opening`, `turn`, `chain`, and `plan`. |
 | Saved lives | `list_sessions`, `resume_session`, `checkpoint` | List takes no arguments. Others take sessionId. Checkpoint re-saves the current commit. |
 | Current play | `observe`, `available_actions`, `focus` | sessionId, optional includeActions on observe, optional subject id for focus. Inspecting the menu costs no time. Only command can enact a look. |
 | Character sheets | `character_sheet`, `share_sheet` | Read an actual party member's sheet; DM-only share creates a temporary public printable snapshot when configured. |
@@ -305,7 +312,7 @@ Use one dialect for a session.
 | Author card | `inspect` | DM only. sessionId and id, or a view with optional id filter and paging. Views include topology, beliefs, allegiances, undertakings and clocks. |
 | Event history | `history` | sessionId and optional from, limit up to 100, scope player or dm. Default omits raw bindings, hidden writes and timings. |
 | Journey reading | `teleplay` | sessionId, optional from, limit up to 200 and format complete, canonical or dialogue. Zero-based receipt slices. |
-| World design | `plan_story`, `start_session` | `country` names `terrain`, `people`, `faith` and up to four `adventures`, placed first where the country can hold them (DR-477); `origin` chooses where a life begins; `opening` is none unless named (DR-473). start_session takes exact ids and refuses others; plan_story takes any words and answers with the ids. CLI: `--country terrain=marsh,people=dwarf,faith=death`. |
+| World design | `plan_story`, `start_session` | `country` names `terrain`, `people`, `faith` and up to four `adventures`, placed first where the country can hold them (DR-477); `origin` chooses where a life begins; `opening` is none unless named (DR-473); `turn` is what the life opens on (DR-643), drawn unless named. start_session takes exact ids and refuses others; plan_story takes any words and answers with the ids. CLI: `--country terrain=marsh,people=dwarf,faith=death`. |
 | Ruling an attempt | `propose_ruling`, `rule` | DM only. sessionId, expectedRevision, actor party, label, intent, reason, minutes, optional skill and difficulty (together), optional `with` someone present and `standing`, optional `by` and `help` (company members), `hindrance` (why, in words), `against` a group present with `resists` (in place of difficulty), `strong` and `badly` (says, effects: beating it by five, missing by five or more, DR-479), optional `later` (hours 1–72, on success, failure or either, says, effects 1–4: kept once by the world when due, DR-477), success effects (1–6) and failure effects (0–4) as Mercy phrases or single Kyr changes, result and otherwise. Read terms.effects, then add proposalId and requestId to commit. See "Ruling an attempt". |
 | The narrator's desk | `note`, `close_session` | DM only. Note takes sessionId and optional text (to 600; without it, a read): the narrator's private notes, the last 40 returned with each, never read by play. Close takes sessionId and confirm true: the room is put aside, no longer listed, resumed or counted (DR-477). |
 | Pursuit | `pursue` | sessionId, expectedRevision, requestId and a plan of one to eight offered action ids. Commits them in order. Stops before one no longer offered and after a discovery, expense, risk, conversation, harm, condition, setback, growth, fight or ending, and says why. |

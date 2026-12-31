@@ -12,6 +12,7 @@ import type { Command } from '../model';
 import { PlayerView } from '../presentation/player-view';
 import { PlayerFrame } from '../presentation/player-frame';
 import type { Memorial } from '../memorial';
+import type { FirstTurn } from '../first-turn';
 import { AwaitedStagings } from '../campaign/awaited-stagings';
 import { Travel, type Journeyed } from './travel';
 import { TakingUp, type Expander } from './taking-up';
@@ -50,6 +51,8 @@ export interface Drawn { party: CreatureGenerationContext[]; terrain?: string; o
   standing?: string[]; chain?: string; country?: Partial<Record<'terrain' | 'people' | 'faith', string>> & { adventures?: string[] };
   // A stock opening chosen at creation, begun in ahead of the origin (see StockOpenings): none where none was chosen.
   opening?: string;
+  // The first turn it was asked to open on, on its way in (FirstTurns): none where it was left to be drawn.
+  turn?: FirstTurn;
   // Its far placements held back until first neared (see PendingPlacements): a replay draws it so again; 'frame', and
   // those nearer held through the first frame (PendingPlacements.soon).
   lazy?: boolean | 'frame';

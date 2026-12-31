@@ -4623,6 +4623,21 @@ can be taken back:
 Source: [the ask](architecture/mission-22/beta/asks/2026-12-30-packages-further.md). Adds to: DR-521, DR-636, DR-640.
 Capability: VI-platform/testing.feature. Rows: OR-13822, OR-13820, OR-13891, OR-13893.
 
+### DR-643 · A life opens on one person who wants one thing, and a plan may say who · 2026-12-31 · active
+
+For DR-675's plan, which could name a country and not its first scene (OR-13847). A builder's calls, which can be taken
+back:
+- **Five first turns, one table** (data/origins/prologue.kyrt): someone found dead, a child gone, a stranger hiring, a town
+  shut, a wreck. A sixth is one section more: it is then drawn, offered and named with nothing else written.
+- **Bound to the plan's words.** Who wants it, whom for, what is the matter and where it leads on to are the plan's, or
+  drawn. The people are the world's own: they can be talked to, remember at the inn, and may come along.
+- **The game's own openings too.** Half the lives made at creation open on one, half on the road's meetings as before; a
+  life scripted without a sign meets whom it always met.
+- **A turn stands alone.** One come over the hills is not stopped by the town's trouble in the same breath.
+- **It leads to a place of the country's:** the one named, else under the first town's church (DR-510), else one near.
+
+Source: [the ask](architecture/mission-22/beta/asks/2026-12-30-a-narrator-made-ready.md). Adds to: DR-267, DR-675.
+
 ### DR-645 · A fight left to the company drinks the potion it carries, once one of them is badly hurt · 2026-12-30 · active
 
 A turn fought for the company used up nothing that it carried, and neither did the fights its reckoning plays. So a

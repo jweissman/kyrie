@@ -8,11 +8,15 @@ import { join } from 'node:path';
 // name whom the company meets and end before the choice; three answers or more, each whole (no ellipsis, nothing cut),
 // short, and said as an act the company does. What the engine does with them is test/road-meeting's; that the whole is
 // intelligible to a player is the owner's reading (OR-2082).
+// The first turns' (its turns: FirstTurns) are of the same shape, and held to the same: whoever is met there is named
+// as a plan names them ({who}).
 const template = readFileSync(join(import.meta.dir, '../../data/origins/prologue.kyrt'), 'utf8');
 interface Meeting { who: string; name: string; text: string; answers: string[] }
-const meetings = (): Meeting[] => template.split(/^--- road /m).slice(1).map(section => {
-  const who = /^(\w+)/.exec(section)![1]!;
-  const name = new RegExp(`Person ${who} "([^"]+)"`).exec(section)![1]!;
+const told = template.split(/^--- (?=\w)/m).filter(s => /^(road|turn) .*\n[^]*Observe meeting/.test(s));
+const meetings = (): Meeting[] => told.map(section => {
+  const who = /^\w+ (\w+)/.exec(section)![1]!;
+  const near = /Observe meeting near (\w+)/.exec(section)![1]!;
+  const name = new RegExp(`Person ${near} "([^"]+)"`).exec(section)![1]!;
   const text = /Observe meeting near \w+ when [^"]*"([^"]+)"/.exec(section)![1]!;
   // Each act of theirs, to the next: an answer where it is offered before the meeting is answered (not at the inn,
   // {inn}, which words name {{inn}}, nor their thanks after).
@@ -27,7 +31,8 @@ const meetings = (): Meeting[] => template.split(/^--- road /m).slice(1).map(sec
 describe('the meetings on the road in, before the choice', () => {
   it('are each told whole, naming whom the company meets', () => {
     const all = meetings();
-    expect(all.map(m => m.who).sort()).toEqual(['carter', 'gatherer', 'pedlar', 'poacher', 'woodcutter']);
+    expect(all.map(m => m.who).sort()).toEqual(['carter', 'dead', 'gatherer', 'gone', 'hire', 'pedlar', 'poacher', 'shut',
+      'woodcutter', 'wreck']);
     for (const m of all) {
       expect([m.who, /…|\.\.\./.test(m.text)]).toEqual([m.who, false]);
       expect(m.text.toLowerCase()).toContain(m.name.replace(/^the /, ''));

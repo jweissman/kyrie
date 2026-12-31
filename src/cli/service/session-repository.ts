@@ -7,6 +7,7 @@ import { KeptFile } from './kept-file';
 import { RoomCountries } from './room-countries';
 import { RoomCountry, type RoomSave } from './room-country';
 import { RoomGround, type RoomPart } from './room-ground';
+import type { FirstTurn } from '../../first-turn';
 import { RoomInstalls } from './room-installs';
 
 export interface ServiceManifest {
@@ -20,6 +21,7 @@ export interface ServiceManifest {
   seed: string;
   origin?: string;
   opening?: string;
+  turn?: FirstTurn;
   character?: { name: string; ancestry: string; calling: string; background?: string; standing?: string;
     specialization?: string };
   specified: string[];

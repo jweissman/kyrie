@@ -368,3 +368,390 @@
     On discuss { Retract hungry(actor). }
   }
   Observe woodcutter_tells near woodcutter when at(woodcutter, {inn}) and wayIn(brother_hired) "The woodcutter is counting out coin for her brother's bed. She comes to the end of it one short, looks up, and sees you.".
+
+// The first turns a life can open on (src/world/first-turns.ts), beside the road's own meetings and of their shape:
+// somebody on the way in who wants one thing. An option is drawn for a life by who it is, or named by a plan (kyrie play
+// --turn, the play service's turn), which may name whoever and wherever it is about. What it leaves unsaid is drawn from
+// the option's own lines. A sixth turn is a section more here, and nothing else.
+// ">> title" and ">> about" are what a narrator is told of it; ">> role", ">> other" and ">> what" what is drawn, one of
+// each: who wants something (role, with a name of the country's own), whom they want it for, and what is the matter,
+// in the words the turn says it in. {who}, {other}, {what}, {where} are those, and {name}
+// what {who} is called once met; {they}, {them}, {their}, {s} are who's
+// pronouns and their verb's ending, and {roleup}, {whatup}, {whereup}, {theyup} the same as a sentence begins. turnplace is where the
+// turn leads on to, a place of the country's.
+// Each: one person, one want; three answers or four, no two of which leave the world the same; and whoever was met goes
+// on to the inn, where they remember. No act of a turn is lost for good by one failed try.
+--- turnbase
+  // Where people of a turn are who are not yet to be seen, and cannot be come to.
+  Place unseen "out of sight" is room.
+--- turnbase if where
+  Place turnplace "The place spoken of" is room.
+  Entity turnnamed: fact "Where it is". Entity turnfound: fact "The way there".
+--- turn dead 2
+>> title Someone found dead
+>> about {who} has found {other} dead by the road, and wants to know how it happened. what is how {other} died, after the words "It was"; where is where {other} had been.
+>> role a ferry-keeper
+>> role a weaver
+>> role a carrier
+>> role a hedge-layer
+>> what the cold: there is no mark on the body, and the lantern has burnt dry
+>> what a fall: there is blood on the milestone, and one boot is still caught in the stile
+>> what a horse: the mark of the shoe is plain, and the hoofprints go off over the field
+  Person dead_friend "{who}" at {approach} {
+    Role "{role}, sitting by the road beside a body" when not answered(party).
+    Role "{role}, with a friend to bury". Ancestry {folk}. Peaceable. Pronouns {as}. Manner grim.
+    Greets "'{other} is dead,' says {name}. 'I do not know how.'" when not answered(party).
+  }
+  Observe meeting near dead_friend when not answered(party) "{roleup} sits by the road beside a body with a coat laid over it. 'I am {who},' {they} say{s}. 'This is {other}. We were to walk into {home} together this morning. Can you tell me how it happened?'".
+  Entity dead_known: fact "On the way into {home} you told {who} how {other} died. It was {what}.".
+  Entity dead_carried: fact "On the way into {home} you helped {who} carry {other} in from the road.".
+  Entity dead_robbed: fact "On the way into {home} you took the purse off {other}, who lay dead by the road.".
+  Entity dead_left: fact "On the way into {home} you left {who} sitting by {other}, who was dead.".
+  Action dead_look(actor: group, site: place) "Look at the body" {
+    Speaker dead_friend.
+    Requires able(actor) and company(actor) and at(actor, site) and at(dead_friend, site) and not answered(actor).
+    Time 10 minutes.
+    Resolve check(actor, mending, dc_easy).
+    On success { Assert answered(actor). Assert wayIn(dead_known). Assert knows(actor, dead_known). }
+    On failure { Assert answered(actor). Assert wayIn(dead_carried). Assert knows(actor, dead_carried). }
+    Result "You fold back the coat and look. It was {what}. You tell {name}. {theyup} sit{s} still for a while. 'Thank you,' {they} say{s}. 'I would sooner know.'".
+    Otherwise "You fold back the coat and look, and cannot say how it was. 'Then help me take {other} in,' says {name}. You carry the body between you to the first houses.".
+  }
+  Action dead_carry(actor: group, site: place) "Help carry {other} into town" {
+    Speaker dead_friend.
+    Requires able(actor) and company(actor) and at(actor, site) and at(dead_friend, site) and not answered(actor).
+    Time 30 minutes.
+    On success { Assert answered(actor). Assert wayIn(dead_carried). Assert knows(actor, dead_carried). }
+    Result "You take the feet and {name} takes the shoulders. {theyup} talk{s} to {other} all the way, about the weather and the road. At the first houses people come out with a door to lay the body on.".
+  }
+  Topic dead_purse with dead_friend "Take the purse from the body" when not answered(actor) once {
+    Says "{name} watches you do it, and does not get up. There are three coins in it. '{other} would have given you them,' {they} say{s}.".
+    On discuss { Assert answered(actor). Assert wayIn(dead_robbed). Assert knows(actor, dead_robbed). Assert witnessed(actor, dead_robbed). Increase quantity(actor, gold) by 3. }
+  }
+  Topic dead_leave with dead_friend "Leave {name} there" when not answered(actor) once {
+    Says "{name} nods. When you look back from the bend, {they} {is} still sitting there.".
+    On discuss { Assert answered(actor). Assert wayIn(dead_left). Assert knows(actor, dead_left). Assert witnessed(actor, dead_left). }
+  }
+  Rule dead_goes_on when answered(party) and at(dead_friend, {approach}) and not at(party, {approach}) {
+    Retract at(dead_friend, {approach}). Assert at(dead_friend, {inn}).
+  }
+  Topic dead_grave with dead_friend "Go with {name} to the grave" when at(dead_friend, {inn}) and wayIn(dead_carried) once {
+    Says "The grave is dug already. {name} puts in the first earth, and you put in the second. Afterwards {they} pay{s} for your supper.".
+    On discuss { Retract hungry(actor). }
+  }
+  Topic dead_come with dead_friend "Ask {name} whether {they} would come with you" when at(dead_friend, {inn}) and (wayIn(dead_known) or wayIn(dead_carried)) and not willing(dead_friend, actor) and not travelsWith(dead_friend, actor) once {
+    Says "'I had somebody to walk with this morning,' says {name}. 'Yes. I will come.'".
+    On discuss { Assert willing(dead_friend, actor). Set hire(dead_friend) to 0. }
+  }
+  Observe dead_tells near dead_friend when at(dead_friend, {inn}) and wayIn(dead_robbed) "{name} sits by the door in a wet coat. {theyup} see{s} you, and look{s} at the place where you keep your purse.".
+--- turn dead if where
+  Topic dead_where with dead_friend "Ask {name} where {other} had been" when (wayIn(dead_known) or wayIn(dead_carried)) and not knows(actor, turnfound) once {
+    Says "'At {where}, all yesterday,' says {name}, and tells you the way there. '{other} would not say why.'".
+    On discuss { Assert knows(actor, turnnamed). Assert knows(actor, turnfound). }
+  }
+--- turn gone 2
+>> title A child gone
+>> about {who} is calling for {other}, a child who went out this morning and has not come back, and wants help to look. what is what {other} went after; where is where {other} says the way led, once found.
+>> role a shepherd
+>> role a washer of wool
+>> role a baker
+>> role a charcoal-burner
+>> what a lamb
+>> what a lame dog
+>> what a white bird
+>> what a sound of bells
+  Person gone_parent "{who}" at {approach} {
+    Role "{role}, calling for a lost child" when at(gone_child, unseen).
+    Role "{role}, with a child asleep against {them}". Ancestry {folk}. Peaceable. Pronouns {as}. Manner compassionate.
+    Greets "'Have you seen a child on the road?' says {name}." when at(gone_child, unseen).
+  }
+  Person gone_child "{other}" at unseen {
+    Role "a child of seven with burrs in every sleeve". Ancestry {folk}. Peaceable. Pronouns they.
+  }
+  Observe meeting near gone_parent when not answered(party) "{roleup} stands in the road, shouting a name. Nobody answers. '{other} went out this morning after {what},' {they} say{s} to you. 'Seven years old. I am {who}. Will you help me look?'".
+  Entity gone_found: fact "On the way into {home} you helped {who} look for {other}, a lost child, and found {other}.".
+  Entity gone_raised: fact "On the way into {home} you ran ahead, and sent the town out to look for {other}, a lost child.".
+  Entity gone_paid: fact "On the way into {home} you took two coins from {who} to look for {other}, a lost child.".
+  Entity gone_left: fact "On the way into {home} you left {who} calling for {other}, a lost child.".
+  Entity gone_missed: fact "On the way into {home} you looked for {other}, a lost child, and did not find {other}.".
+  Action gone_search(actor: group, site: place) "Help look for {other}" {
+    Speaker gone_parent.
+    Requires able(actor) and company(actor) and at(actor, site) and at(gone_parent, site) and not answered(actor).
+    Time 40 minutes.
+    Resolve check(actor, woodcraft, dc_easy).
+    On success { Assert answered(actor). Assert wayIn(gone_found). Assert knows(actor, gone_found). Retract at(gone_child, unseen). Assert at(gone_child, site). }
+    On failure { Assert answered(actor). Assert wayIn(gone_missed). Assert knows(actor, gone_missed). }
+    Result "You find small footprints in the ditch and follow them up the bank. {other} is asleep under a thorn tree. {name} lifts {other} up, and cannot speak.".
+    Otherwise "You look until you have no voice left. You find one small shoe. 'I will get a lantern,' says {name}, 'and then I will go out again.'".
+  }
+  Action gone_raise(actor: group, site: place) "Run and fetch the town" {
+    Speaker gone_parent.
+    Requires able(actor) and company(actor) and at(actor, site) and at(gone_parent, site) and not answered(actor).
+    Time 20 minutes.
+    On success { Assert answered(actor). Assert wayIn(gone_raised). Assert knows(actor, gone_raised). }
+    Result "You run to the first houses and shout. Doors open. Before you have your breath back, twenty people are going up the road with dogs and sticks.".
+  }
+  Topic gone_price with gone_parent "Ask {name} what {they} will pay" when not answered(actor) once {
+    Says "{name} finds two coins and puts them in your hand without a word. You look along one side of the road as far as the first houses. Then you have looked for two coins' worth.".
+    On discuss { Assert answered(actor). Assert wayIn(gone_paid). Assert knows(actor, gone_paid). Assert witnessed(actor, gone_paid). Increase quantity(actor, gold) by 2. }
+  }
+  Topic gone_leave with gone_parent "Leave {name} calling" when not answered(actor) once {
+    Says "You can hear the name behind you for a long way.".
+    On discuss { Assert answered(actor). Assert wayIn(gone_left). Assert knows(actor, gone_left). Assert witnessed(actor, gone_left). }
+  }
+  Rule gone_goes_on when answered(party) and at(gone_parent, {approach}) and not at(party, {approach}) {
+    Retract at(gone_parent, {approach}). Assert at(gone_parent, {inn}).
+  }
+  Rule gone_child_goes when at(gone_child, {approach}) and not at(party, {approach}) {
+    Retract at(gone_child, {approach}). Assert at(gone_child, {inn}).
+  }
+  Rule gone_brought when wayIn(gone_raised) and at(gone_child, unseen) and at(party, {inn}) once says "The door opens, and half the town comes in out of the road. {other} is asleep on the baker's shoulder, with one shoe on. {name} takes {other}, and sits down on the floor." {
+    Retract at(gone_child, unseen). Assert at(gone_child, {inn}).
+  }
+  // Missed, sold short or walked past, the child is still out there, and can still be gone out for.
+  Action gone_again "Go out with {name} and find {other}" at {inn} {
+    Requires at(gone_parent, {inn}) and at(gone_child, unseen) and not wayIn(gone_raised).
+    Time 2 hours.
+    On success { Retract at(gone_child, unseen). Assert at(gone_child, {inn}). Assert wayIn(gone_found). Assert knows(actor, gone_found). }
+    Result "You go out with {name} and one lantern. It is a long time before a small voice answers. {other} has climbed a wall, and is afraid to climb down. {name} carries {other} back to the fire.".
+  }
+  Topic gone_sit with gone_parent "Sit with {name} and {other}" when at(gone_parent, {inn}) and at(gone_child, {inn}) once {
+    Says "'Eat with us,' says {name}. {other} looks at you from under {their} arm, and pushes the bread across.".
+    On discuss { Retract hungry(actor). }
+  }
+  Topic gone_come with gone_parent "Ask {name} whether {they} would come with you" when at(gone_child, {inn}) and at(gone_parent, {inn}) and (wayIn(gone_found) or wayIn(gone_raised)) and not willing(gone_parent, actor) and not travelsWith(gone_parent, actor) once {
+    Says "'{other} can stay with my sister,' says {name}. 'I owe you a day, and more than a day. I will come.'".
+    On discuss { Assert willing(gone_parent, actor). Set hire(gone_parent) to 0. }
+  }
+  Observe gone_tells near gone_parent when at(gone_parent, {inn}) and at(gone_child, unseen) and not wayIn(gone_raised) "{name} goes from table to table, asking to borrow a lantern. {other} has not been found.".
+--- turn gone if where
+  Topic gone_where with gone_child "Ask {other} where the path went" when not at(gone_child, unseen) and not knows(actor, turnfound) once {
+    Says "'To {where},' says {other}. 'I saw it from the hill.' {name} knows the place, and tells you the way.".
+    On discuss { Assert knows(actor, turnnamed). Assert knows(actor, turnfound). }
+  }
+--- turn hire 2 if where
+>> title A stranger hiring
+>> about {who}, a stranger here, will pay somebody who is not from the town to go to {where}, look, and come back and tell. what is what {they} want to know, as words that follow "find out"; where is a place of the country, by its name.
+>> role a stranger in a good grey coat
+>> role a stranger with ink on both hands
+>> role a stranger with a sword and no horse
+>> role a stranger in a mourning veil
+>> what whether anybody has been there before me
+>> what whether a light is burning there
+>> what who comes and goes there
+  Person hire_stranger "{who}" at {approach} {
+    Role "{role}". Ancestry {folk}. Peaceable. Pronouns {as}. Manner stoic.
+    Greets "'Not here,' says {name}. 'At {{inn}}, when you have been there.'" when hiredBy(party) and not been(party, turnplace).
+  }
+  Relation hiredBy(group).
+  Observe meeting near hire_stranger when not answered(party) "{roleup} sits on the wall by the road with a purse open beside {them}. 'I am {who},' {they} say{s}, 'and I want somebody nobody in {home} knows. Go to {where} for me, and find out {what}. I will be at {{inn}}, and I pay.'".
+  Entity hire_taken: fact "On the way into {home} you took three coins from {who} to go to {where} and find out {what}. Eight more are owed when you tell {them}.".
+  Entity hire_raised: fact "On the way into {home} you made {who} pay five coins, and promise twelve more, for you to go to {where} and find out {what}.".
+  Entity hire_known: fact "On the way into {home} you were told that {who} was turned back at {where}, and was afraid.".
+  Entity hire_left: fact "On the way into {home} you would not go to {where} for {who}, who was hiring.".
+  Entity hire_done: fact "You went to {where} for {who}, and told {them} what you saw.".
+  Action hire_take(actor: group, site: place) "Take the work" {
+    Speaker hire_stranger.
+    Requires able(actor) and company(actor) and at(actor, site) and at(hire_stranger, site) and not answered(actor).
+    Time 2 minutes.
+    On success { Assert answered(actor). Assert hiredBy(actor). Assert wayIn(hire_taken). Assert knows(actor, hire_taken). Assert knows(actor, turnnamed). Assert knows(actor, turnfound). Increase quantity(actor, gold) by 3. }
+    Result "{name} counts three coins into your hand and tells you the way to {where}. 'Eight more when you tell me,' {they} say{s}. 'Tell nobody else.'".
+  }
+  Action hire_raise(actor: group, site: place) "Ask {name} for more" {
+    Speaker hire_stranger.
+    Requires able(actor) and company(actor) and at(actor, site) and at(hire_stranger, site) and not answered(actor).
+    Time 5 minutes.
+    Resolve check(actor, persuasion, dc_fair).
+    On success { Assert answered(actor). Assert hiredBy(actor). Assert wayIn(hire_raised). Assert knows(actor, hire_raised). Assert knows(actor, turnnamed). Assert knows(actor, turnfound). Increase quantity(actor, gold) by 5. }
+    On failure { Assert answered(actor). Assert hiredBy(actor). Assert wayIn(hire_taken). Assert knows(actor, hire_taken). Assert knows(actor, turnnamed). Assert knows(actor, turnfound). Increase quantity(actor, gold) by 3. }
+    Result "'Five now and twelve after,' says {name}, sooner than you expected. {theyup} tell{s} you the way to {where}, and do{es} not haggle.".
+    Otherwise "'Three now, and eight after,' says {name}. 'There are other people on this road.' You take the three, and {they} tell{s} you the way to {where}.".
+  }
+  Action hire_ask(actor: group, site: place) "Ask why {name} will not go" {
+    Speaker hire_stranger.
+    Requires able(actor) and company(actor) and at(actor, site) and at(hire_stranger, site) and not answered(actor).
+    Time 5 minutes.
+    On success { Assert answered(actor). Assert wayIn(hire_known). Assert knows(actor, hire_known). Assert knows(actor, turnnamed). Assert knows(actor, turnfound). }
+    Result "'I have been,' says {name} at last. 'I got as far as the way in, and I could not make myself go on.' {theyup} tell{s} you the way to {where} all the same, and shut{s} the purse.".
+  }
+  Topic hire_leave with hire_stranger "Refuse, and walk on" when not answered(actor) once {
+    Says "'Then you have not seen me,' says {name}, and looks past you down the road.".
+    On discuss { Assert answered(actor). Assert wayIn(hire_left). Assert knows(actor, hire_left). Assert witnessed(actor, hire_left). }
+  }
+  Rule hire_goes_on when answered(party) and at(hire_stranger, {approach}) and not at(party, {approach}) {
+    Retract at(hire_stranger, {approach}). Assert at(hire_stranger, {inn}).
+  }
+  // Refused or asked why, the work is still there to be taken.
+  Topic hire_after with hire_stranger "Tell {name} you will go after all" when at(hire_stranger, {inn}) and not hiredBy(actor) once {
+    Says "{name} looks round the room before {they} answer{s}. 'Three now,' {they} say{s}, and puts them by your cup. 'Eight when you come back.'".
+    On discuss { Assert hiredBy(actor). Assert wayIn(hire_taken). Assert knows(actor, hire_taken). Assert knows(actor, turnnamed). Assert knows(actor, turnfound). Increase quantity(actor, gold) by 3. }
+  }
+  Objective hire_go when hiredBy(party) until been(party, turnplace) toward turnplace "Go to {where} for {name}, and find out {what}.".
+  Objective hire_back when hiredBy(party) and been(party, turnplace) until knows(party, hire_done) toward hire_stranger "Tell {name} what you saw at {where}.".
+  Topic hire_told with hire_stranger "Tell {name} you have been there" when hiredBy(actor) and been(actor, turnplace) and not knows(actor, hire_done) once {
+    Says "{name} hears you to the end without moving. 'Thank you,' {they} say{s}. 'I thought so.' {theyup} count{s} out what was promised, coin by coin.".
+    On discuss { Assert knows(actor, hire_done). Increase quantity(actor, gold) by 8. If wayIn(hire_raised) { Increase quantity(actor, gold) by 4. } }
+  }
+  Topic hire_come with hire_stranger "Ask {name} whether {they} would go there with you" when at(hire_stranger, {inn}) and (wayIn(hire_known) or knows(actor, hire_done)) and not willing(hire_stranger, actor) and not travelsWith(hire_stranger, actor) once {
+    Says "'With somebody beside me,' says {name}, 'yes. I think I could.'".
+    On discuss { Assert willing(hire_stranger, actor). Set hire(hire_stranger) to 0. }
+  }
+--- turn shut 2
+>> title A town shut
+>> about The town is shut to all but travellers. {who} stands at the rope with food for {other}, who is inside, and wants it brought in. what is why the town is shut, after the words "because of"; where is where the trouble came from.
+>> role a weaver
+>> role a bee-keeper
+>> role a farrier
+>> role a goatherd
+>> what a fever in two houses
+>> what a theft from the shrine
+>> what a death that nobody will explain
+  Person shut_friend "{who}" at {approach} {
+    Role "{role}, with a covered basket" when not answered(party).
+    Role "{role}, from outside the town". Ancestry {folk}. Peaceable. Pronouns {as}. Manner compassionate.
+    Greets "'It is bread,' says {name}. 'He thinks I would carry the trouble home with me.'" when not answered(party).
+  }
+  Person shut_watch "the watchman" at {approach} {
+    Role "the watchman at the rope". Ancestry {folk}. Peaceable. Pronouns he. Manner stoic.
+    Greets "'Travellers may go in,' says the watchman. 'Nobody from the farms.'".
+  }
+  Person shut_other "{other}" at {inn} {
+    Role "a lodger kept in by the watch, with nothing on the table" when not shutFed().
+    Role "a lodger kept in by the watch". Ancestry {folk}. Peaceable. Pronouns they. Manner compassionate.
+  }
+  Relation shutCarries(group).
+  Query shutFed() means wayIn(shut_given) or wayIn(shut_let).
+  Thing shut_rope "the rope" at {approach} {
+    State tied "The knots in the rope are new.".
+    State untied "The rope is down, and lies coiled on the wall.".
+  }
+  Observe meeting near shut_friend when not answered(party) "A rope is tied across the road into {home}, with a watchman behind it. The town is shut because of {what}. {roleup} is holding a basket out to him, and he shakes his head. '{other} has eaten nothing since yesterday,' {they} say{s} to you. 'I am {who}. He will let a traveller by. He will not let me.'".
+  Entity shut_let: fact "On the way into {home} you talked the watchman into letting {who} by, though the town was shut.".
+  Entity shut_carried: fact "On the way into {home} you took {who}'s basket, to bring it to {other}, who is shut in.".
+  Entity shut_given: fact "You brought {who}'s basket to {other}, when {home} was shut.".
+  Entity shut_bought: fact "On the way into {home} you bought the bread that {who} had brought for {other}, who was shut in.".
+  Entity shut_left: fact "On the way into {home} you went past the rope, and left {who} standing at it.".
+  Action shut_talk(actor: group, site: place) "Talk the watchman round" {
+    Speaker shut_friend.
+    Requires able(actor) and company(actor) and at(actor, site) and at(shut_friend, site) and not answered(actor).
+    Time 5 minutes.
+    Resolve check(actor, persuasion, dc_fair).
+    On success { Assert answered(actor). Assert wayIn(shut_let). Assert knows(actor, shut_let). }
+    On failure { Assert answered(actor). Assert shutCarries(actor). Assert wayIn(shut_carried). Assert knows(actor, shut_carried). }
+    Result "The watchman looks at the basket, and at the empty road. He lifts the rope. 'I was looking the other way,' he says. {name} is through before he has finished.".
+    Otherwise "'You may go in,' says the watchman. 'Not {them}.' {name} puts the basket into your arms. '{other} is at {{inn}},' {they} say{s}. 'Please.'".
+  }
+  Action shut_take(actor: group, site: place) "Take the basket in to {other}" {
+    Speaker shut_friend.
+    Requires able(actor) and company(actor) and at(actor, site) and at(shut_friend, site) and not answered(actor).
+    Time 2 minutes.
+    On success { Assert answered(actor). Assert shutCarries(actor). Assert wayIn(shut_carried). Assert knows(actor, shut_carried). }
+    Result "The basket is still warm. '{other} is at {{inn}},' says {name}. The watchman looks under the cloth, and lifts the rope for you.".
+  }
+  Topic shut_buy with shut_friend "Buy the bread for yourself" when not answered(actor) and quantity(actor, gold) >= 1 once {
+    Says "{name} looks at the coin for some time. Then {they} take{s} it, and give{s} you the bread, and keep{s} the basket. 'I will have to bake again,' {they} say{s}.".
+    On discuss { Assert answered(actor). Assert wayIn(shut_bought). Assert knows(actor, shut_bought). Assert witnessed(actor, shut_bought). Decrease quantity(actor, gold) by 1. Give rations to actor. }
+  }
+  Topic shut_leave with shut_friend "Go in, and leave {name} there" when not answered(actor) once {
+    Says "The watchman lifts the rope for you, and lets it down again behind you.".
+    On discuss { Assert answered(actor). Assert wayIn(shut_left). Assert knows(actor, shut_left). Assert witnessed(actor, shut_left). }
+  }
+  // Two days, and the rope is down.
+  Rule shut_opens when watch(clock) >= 12 and state(shut_rope, tied) {
+    Retract state(shut_rope, tied). Assert state(shut_rope, untied). Retract at(shut_watch, {approach}).
+  }
+  Rule shut_goes_on when answered(party) and at(shut_friend, {approach}) and not at(party, {approach}) and (wayIn(shut_let) or state(shut_rope, untied)) {
+    Retract at(shut_friend, {approach}). Assert at(shut_friend, {inn}).
+  }
+  Objective shut_basket when shutCarries(party) until wayIn(shut_given) toward shut_other "Bring the basket to {other} at {{inn}}.".
+  Topic shut_give with shut_other "Give {other} the basket" when shutCarries(actor) and not wayIn(shut_given) once {
+    Says "{other} lifts the cloth and says nothing for a moment. Then {other} breaks the loaf, and gives you the larger half. 'You had better sit down,' {other} says.".
+    On discuss { Retract shutCarries(actor). Assert wayIn(shut_given). Assert knows(actor, shut_given). Retract hungry(actor). }
+  }
+  Topic shut_come with shut_friend "Ask {name} whether {they} would come with you" when (wayIn(shut_let) or wayIn(shut_given)) and not willing(shut_friend, actor) and not travelsWith(shut_friend, actor) once {
+    Says "'You did not have to stop at that rope,' says {name}. 'I will come with you as far as you like.'".
+    On discuss { Assert willing(shut_friend, actor). Set hire(shut_friend) to 0. }
+  }
+  Observe shut_hungry near shut_other when wayIn(shut_bought) and not shutFed() "{other} sits by the window with nothing on the table, looking up the road toward the rope.".
+--- turn shut if where
+  Topic shut_where with shut_watch "Ask the watchman where it began" when not knows(actor, turnfound) once {
+    Says "'They say it came from {where},' says the watchman. He tells you the way there, and tells you not to go.".
+    On discuss { Assert knows(actor, turnnamed). Assert knows(actor, turnfound). }
+  }
+--- turn wreck 2
+>> title A wreck
+>> about Something has been wrecked by the road with {other} still under it, and {who} cannot get {other} out alone. what is what is wrecked, first in its sentence, as "A carrier's wagon"; where is where it was bound.
+>> role a carrier
+>> role a tinker
+>> role a drover
+>> role a salt-seller
+>> what a carrier's wagon
+>> what a tinker's cart
+>> what a wool-wagon
+  Person wreck_friend "{who}" at {approach} {
+    Role "{role}, pulling at a wreck with both hands" when at(wreck_other, unseen).
+    Role "{role}, with both hands bandaged". Ancestry {folk}. Peaceable. Pronouns {as}. Manner grim.
+    Greets "'{other} is still under there,' says {name}." when at(wreck_other, unseen).
+  }
+  Person wreck_other "{other}" at unseen {
+    Role "the one who was got out of the wreck". Ancestry {folk}. Peaceable. Pronouns they. Manner jovial.
+    State whole "Dust and splinters are still in {other}'s hair.". State hurt "{other}'s arm is tied up in a sling.".
+  }
+  Thing wreck_hulk "the wreck" at {approach} {
+    State fallen "One end of the wreck is sinking slowly into the ditch.".
+    State searched "Everything worth taking has gone from the wreck.".
+  }
+  Observe meeting near wreck_friend when not answered(party) "{whatup} lies wrecked below the road. {roleup} is pulling at the boards with both hands. 'I am {who},' {they} shout{s} up to you. '{other} is under here, alive. I can hear knocking. I cannot lift it alone.'".
+  Entity wreck_freed: fact "On the way into {home} you helped {who} lift a wreck off {other}, who came out unhurt.".
+  Entity wreck_late: fact "On the way into {home} you helped {who} get {other} out from under a wreck, with a broken arm.".
+  Entity wreck_robbed: fact "On the way into {home} you took what had spilled from a wreck, while {who} dug for {other}.".
+  Entity wreck_left: fact "On the way into {home} you left {who} digging for {other} under a wreck.".
+  Action wreck_lift(actor: group, site: place) "Get down and lift with {name}" {
+    Speaker wreck_friend.
+    Requires able(actor) and company(actor) and at(actor, site) and at(wreck_friend, site) and not answered(actor).
+    Time 20 minutes.
+    Resolve check(actor, brawn, dc_easy).
+    On success { Assert answered(actor). Assert wayIn(wreck_freed). Assert knows(actor, wreck_freed). Retract at(wreck_other, unseen). Assert at(wreck_other, site). }
+    On failure { Assert answered(actor). Assert wayIn(wreck_late). Assert knows(actor, wreck_late). Retract at(wreck_other, unseen). Assert at(wreck_other, site). Retract state(wreck_other, whole). Assert state(wreck_other, hurt). }
+    Result "You get your back under it and lift together. {other} comes out on both elbows, grey with dust, and laughs.".
+    Otherwise "It slips once, and you hear {other} cry out. The second time it holds. {other} comes out alive, with one arm broken. 'I have another,' {other} says.".
+  }
+  Action wreck_call(actor: group, site: place) "Run and fetch more hands" {
+    Speaker wreck_friend.
+    Requires able(actor) and company(actor) and at(actor, site) and at(wreck_friend, site) and not answered(actor).
+    Time 40 minutes.
+    On success { Assert answered(actor). Assert wayIn(wreck_late). Assert knows(actor, wreck_late). Retract at(wreck_other, unseen). Assert at(wreck_other, site). Retract state(wreck_other, whole). Assert state(wreck_other, hurt). Give lantern to actor. }
+    Result "You come back with four people and a rope. {other} is out within minutes, with one arm broken from the wait. {name} gives you the wreck's own lantern. 'You ran,' {they} say{s}.".
+  }
+  Topic wreck_take with wreck_friend "Take the purse and go" when not answered(actor) once {
+    Says "There is a purse in the grass, and four coins in it. {name} sees you put it away. {theyup} go{es} on digging.".
+    On discuss { Assert answered(actor). Assert wayIn(wreck_robbed). Assert knows(actor, wreck_robbed). Assert witnessed(actor, wreck_robbed). Increase quantity(actor, gold) by 4. Retract state(wreck_hulk, fallen). Assert state(wreck_hulk, searched). }
+  }
+  Topic wreck_leave with wreck_friend "Leave {name} digging" when not answered(actor) once {
+    Says "{name} does not look up again. You can hear the knocking as far as the bend.".
+    On discuss { Assert answered(actor). Assert wayIn(wreck_left). Assert knows(actor, wreck_left). Assert witnessed(actor, wreck_left). }
+  }
+  // Left to it, {name} gets them out alone, and it takes longer.
+  Rule wreck_dug when (wayIn(wreck_robbed) or wayIn(wreck_left)) and at(wreck_other, unseen) and not at(party, {approach}) {
+    Retract at(wreck_other, unseen). Assert at(wreck_other, {inn}). Retract state(wreck_other, whole). Assert state(wreck_other, hurt).
+  }
+  Rule wreck_goes_on when answered(party) and at(wreck_friend, {approach}) and not at(party, {approach}) {
+    Retract at(wreck_friend, {approach}). Assert at(wreck_friend, {inn}).
+  }
+  Rule wreck_other_goes when at(wreck_other, {approach}) and not at(party, {approach}) {
+    Retract at(wreck_other, {approach}). Assert at(wreck_other, {inn}).
+  }
+  Topic wreck_sit with wreck_other "Sit with {other}" when at(wreck_other, {inn}) and (wayIn(wreck_freed) or wayIn(wreck_late)) once {
+    Says "'This is the one,' says {other} to the whole room, and pushes a full plate across to you. 'I knocked, and this is who came.'".
+    On discuss { Retract hungry(actor). }
+  }
+  Topic wreck_come with wreck_friend "Ask {name} whether {they} would come with you" when at(wreck_friend, {inn}) and (wayIn(wreck_freed) or wayIn(wreck_late)) and not willing(wreck_friend, actor) and not travelsWith(wreck_friend, actor) once {
+    Says "{name} turns over {their} bandaged hands. 'I have nothing left to drive,' {they} say{s}. 'I will come.'".
+    On discuss { Assert willing(wreck_friend, actor). Set hire(wreck_friend) to 0. }
+  }
+  Observe wreck_tells near wreck_friend when at(wreck_friend, {inn}) and wayIn(wreck_robbed) "{name} is sitting with {other}, whose arm is in a sling. {theyup} look{s} up at you, and tell{s} the innkeeper who you are.".
+--- turn wreck if where
+  Topic wreck_where with wreck_other "Ask {other} where they were bound" when not at(wreck_other, unseen) and (wayIn(wreck_freed) or wayIn(wreck_late)) and not knows(actor, turnfound) once {
+    Says "'{whereup},' says {other}. 'We were paid to go there and not to ask.' {name} tells you the way.".
+    On discuss { Assert knows(actor, turnnamed). Assert knows(actor, turnfound). }
+  }

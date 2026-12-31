@@ -50,8 +50,13 @@ export class ProcessAhead {
   }
   // An act that would end it, or bring its end nearer, done where the company stands but for the hour; never for
   // someone who is not there yet, whose hours the company may not know. by: none that comes no sooner than this.
+  // Nor for anything where one of them can be done now: whoever is met by asking them any of forty things is met this
+  // minute, and each of six things not to be asked yet had been looked for through a fortnight, twenty seconds of a
+  // step into the inn (OR-14010).
   private static allowed(at: ProcessSource, ends: Ends, by: number | undefined): number | undefined {
-    return ClockAhead.soonest(at, this.done(at, ends).flatMap(want => {
+    const acts = this.done(at, ends);
+    if (acts.some(want => at.world.test(want))) { return undefined; }
+    return ClockAhead.soonest(at, acts.flatMap(want => {
       const turned = ProcessNeeds.parts(at.module, want).filter(p => !at.world.test(p));
       return turned.length && this.timed(at, turned) ? [{ want, turned }] : [];
     }), by);

@@ -17,7 +17,7 @@ export class OriginPrologue {
   }
   // The meeting drawn by a key (Origins.meeting: the country's, or a life's), its section of the template.
   static drawn(key: string): KyrSection | undefined {
-    const options = this.template.sections.filter(s => s.group !== 'base');
+    const options = this.template.sections.filter(s => s.group === 'road');
     return options.length ? new Draw(`${key}:prologue`).weighted(options.map(o => [o, o.weight] as const)) : undefined;
   }
 }

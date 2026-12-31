@@ -15,7 +15,7 @@ export class DrawnWorld {
     return { ...CountryDesigns.ask(drawn.country, drawn.terrain), party: drawn.party,
       ...drawn.origin ? { origin: drawn.origin } : {}, ...drawn.memorial ? { memorial: drawn.memorial } : {},
       ...drawn.standing ? { standing: drawn.standing } : {}, ...drawn.chain ? { chain: drawn.chain } : {},
-      ...drawn.opening ? { opening: drawn.opening } : {} };
+      ...drawn.opening ? { opening: drawn.opening } : {}, ...drawn.turn ? { turn: drawn.turn } : {} };
   }
   // A kept game taken up again, given what its world is read on from: a drawn country's frontier, widening as it went,
   // or the source its held placements are in. A game that holds something and has neither is not played on (TakingUp).

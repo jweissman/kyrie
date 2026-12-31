@@ -1,4 +1,4 @@
-import { describe, expect, it } from 'bun:test';
+import { describe, expect, it, spyOn } from 'bun:test';
 import { MemorySessionRepository } from '../src/cli/service/memory-session-repository';
 import { PlayBooks } from '../src/cli/service/play-books';
 import { PlayRuling } from '../src/cli/service/play-ruling';
@@ -6,6 +6,13 @@ import { PlayService } from '../src/cli/service/play-service';
 import { MercyBook } from '../src/cli/service/books/mercy-book';
 import { RulingVet } from '../src/cli/service/play-ruling-vet';
 import { PlaySession } from '../src/session/play-session';
+import { PlayTool } from '../src/cli/play-tool';
+import { CountryCache } from '../src/campaign/country-cache';
+import type { FirstTurn } from '../src/first-turn';
+import { Prologue } from '../src/presentation/prologue';
+import { ClockAhead } from '../src/process/clock-ahead';
+import type { Journey } from '../src/session/journey';
+import { FirstTurns } from '../src/world/first-turns';
 
 type Plan = { country: { name: string; people: string; deity: string; adventures: { id: string }[] };
   wants?: { want: string; near: { name: string; line?: string }[]; instead?: string }[];
@@ -20,6 +27,18 @@ class Narrator {
   async book(book: string, of: object = {}): Promise<string> {
     return (await this.call<{ text: string }>('study', { book, ...of })).text;
   }
+  // A life begun in kite's country on a first turn, and its way in walked to the inn.
+  static readonly countries = new CountryCache();
+  static async on(turn: FirstTurn): Promise<Journey> {
+    return (await PlayTool.start({ ...PlayTool.parse(['--world', 'kite', '--as', 'human/warrior/Aud']), turn,
+      countries: this.countries })).journey;
+  }
+  static meeting(j: Journey) { return Prologue.of(j.campaign, j.screen(), '')!.told.meeting!; }
+  static async go(j: Journey, to: string): Promise<void> {
+    const way = j.choices().find(c => new RegExp(`^\\w+\\([^)]*_${to}\\b`).test(c.command) && /^(To|Into) /.test(c.label))!;
+    await j.perform(way.command, way.label);
+  }
+  static async inn(j: Journey): Promise<void> { await this.go(j, 'green'); await this.go(j, 'taproom'); }
 }
 
 // What a narrator is given before play (DR-675): the books are made from what the game reads, so what is held is that
@@ -103,4 +122,75 @@ describe('a story planned before play', () => {
     expect(await table.call('note', { sessionId: 'planned' })).toMatchObject({ notes: [{ revision: 0, text: story }] });
     expect(await table.book('kingdom', { sessionId: 'planned' })).toBe(await table.book('kingdom', { seed: 's0', country: plan.start.country }));
   }, 120000);
+});
+
+// The first turn of a life (OR-13847; the owner, 30 December: "how amenable we can be to _preflight_ customization of
+// the world in different ways to support whatever story the DM wants to tell"): one person on the way in who wants one
+// thing, named by a plan with whoever and wherever it is about, or drawn. Of ten stories a narrator planned, none had
+// begun as written: each had opened on one of three scenes of the road.
+const maud = { who: 'Maud Tarrow', role: "a lighthouse keeper's widow", pronouns: 'she', other: 'Tam', where: 'moonlake' } as const;
+
+describe('a first turn named by a plan', () => {
+  it.each([['dead', 'a knife, from behind', 'dead_look'], ['gone', 'a light on the marsh', 'gone_search'],
+    ['hire', 'whether the lamp is lit', 'hire_take'], ['shut', 'a plague of glass', 'shut_take'],
+    ['wreck', 'a prison ship', 'wreck_lift']])('opens on %s, about whoever and wherever it names, and the inn remembers',
+    async (id, what, act) => {
+      const j = await Narrator.on({ id, ...maud, what }); j.roll('pass');
+      const { text, choices } = Narrator.meeting(j);
+      // One person who wants one thing: who she is and what is the matter in the plan's own words, and four at most.
+      expect(text).toContain('I am Maud Tarrow'); expect(text).toContain("lighthouse keeper’s widow");
+      expect(choices.length).toBeWithin(3, 5);
+      // Nobody else stops the company in the same breath (the fever's mother, in this country).
+      expect(j.screen().observed.map(o => o.id)).not.toContain('origin__incident');
+      const knew = j.screen().knowledge.length;
+      await j.perform(choices.find(c => c.command.includes(act))!.command);
+      const known = j.screen().knowledge.map(k => k.text);
+      expect(known.length).toBeGreaterThan(knew);
+      expect(known.some(k => k.startsWith('On the way into Glenwatch') && k.includes('Maud Tarrow'))).toBe(true);
+      expect(`${text} ${known.join(' ')}`.toLowerCase()).toContain(what);
+      // At the inn, somebody of it has more to say, and the turn leads on to the place it named.
+      await Narrator.inn(j);
+      const more = () => j.choices().filter(c => new RegExp(`origin__${id}_(?!.*come)\\w+`).test(c.command) && !c.command.startsWith('talk'));
+      expect(more().length + (id === 'hire' ? 1 : 0)).toBeGreaterThan(0);
+      const where = more().find(c => c.command.includes('_where'));
+      if (where) { await j.perform(where.command); }
+      if (id !== 'shut') { expect(j.holds('knows', 'party', 'region__w8_found')).toBe(true); }
+    }, 60000);
+  // The aim ends in meeting the innkeeper, whom anything asked is a way to meet: six things not to be asked yet had
+  // each been looked for through a fortnight of the country's rules, twenty seconds of the step in (OR-14010).
+  it('looks through no fortnight for what can be done now, stepping into the inn', async () => {
+    const j = await Narrator.on({ id: 'dead', ...maud }), looked = spyOn(ClockAhead, 'first');
+    await Narrator.go(j, 'green'); await Narrator.go(j, 'taproom');
+    expect(j.screen().objectives[0]).toContain('Ask at the taproom');
+    expect(looked).not.toHaveBeenCalled(); looked.mockRestore();
+  }, 60000);
+  it('pays three coins to go and look, and eight to be told', async () => {
+    const j = await Narrator.on({ id: 'hire', ...maud, what: 'whether the lamp is lit' }), had = j.screen().purse.coin;
+    await j.perform(Narrator.meeting(j).choices[0]!.command);
+    expect(j.screen().purse.coin).toBe(had + 3);
+    expect(j.screen().objectives.join(' ')).toContain('Go to Moonlake for Maud, and find out whether the lamp is lit');
+    // Gone to, looked at and told, it pays what was promised, once.
+    j.assert('been', 'party', 'region__w8'); j.put('party', 'region__s1_taproom'); j.put('origin__hire_stranger', 'region__s1_taproom');
+    const told = () => j.choices().find(c => c.command.includes('hire_told'));
+    await j.perform(told()!.command);
+    expect(j.screen().purse.coin).toBe(had + 11); expect(told()?.command ?? 'hire_told again').toContain('again');
+  }, 60000);
+});
+
+describe('a narrator\'s first turn', () => {
+  it('is offered with all that can be asked, refused with the nearest, and is what the room opens on', async () => {
+    const table = new Narrator();
+    const all = await table.call<{ turns: { id: string; about: string }[] }>('plan_story', {});
+    expect(all.turns.map(t => t.id)).toEqual(FirstTurns.ids);
+    expect(all.turns.every(t => /what is/.test(t.about) && !/[{}]/.test(t.about))).toBe(true);
+    const plan = await table.call<{ refused: { asked: string; nearest?: string }[]; start: { turn: FirstTurn; origin: string } }>('plan_story',
+      { seed: 'kite', origin: 'debt', turn: { ...maud, id: 'a wreck', what: 'a prison ship', where: 'the green cave at the shore' } });
+    expect(plan.refused.map(r => [r.asked, r.nearest])).toEqual([['a wreck', 'wreck'], ['the green cave at the shore', 'Green Cave'],
+      ['debt', 'wanderer']]);
+    expect(plan.start).toMatchObject({ origin: 'wanderer', turn: { ...maud, id: 'wreck', where: 'Green Cave' } });
+    await table.call('start_session', { sessionId: 'wrecked', ...plan.start, character: { name: 'Wren', calling: 'warrior' } });
+    const scene = JSON.stringify(await table.call('observe', { sessionId: 'wrecked', includeActions: true }));
+    expect(scene).toContain('A prison ship lies wrecked'); expect(scene).toContain('Maud Tarrow');
+    expect(scene).toContain('Get down and lift with Maud');
+  }, 90000);
 });

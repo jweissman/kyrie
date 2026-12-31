@@ -2,6 +2,8 @@ import { z } from 'zod';
 import { Content } from '../../content';
 import { NodeBundleSource } from '../../campaign/node-bundle-source';
 import { CountryDesigns, type CountryDesign } from '../../world/country-design';
+import type { FirstTurn } from '../../first-turn';
+import { FirstTurns } from '../../world/first-turns';
 import { Origins } from '../../world/origins';
 import type { Region } from '../../world/region-writer';
 import { WorldDrawings } from '../../world/world-drawings';
@@ -12,12 +14,14 @@ import { PlaySetup } from './play-setup';
 
 type Drawing = Awaited<ReturnType<typeof WorldDrawings.of>>;
 interface Drawn { seed: string; country: CountryDesign; drawing: Drawing; region: Region; adventures: Adventure[];
-  origins: { id: string; title: string; choice: string }[] }
+  origins: { id: string; title: string; choice: string; begins: 'on the road' | 'under a roof' }[] }
 
 // A story planned before a word of it is played, and the world shaped to hold it before it is drawn (OR-14001, DR-675).
 // Asked nothing, it says all that can be asked. Asked for a story, it draws the country nearest to it and says what of
 // it is there, what is not and the nearest to that; nothing is begun, and start_session draws the same country again.
 export class PlayPlan {
+  // The reason for coming that any country holds, and that comes in by a road.
+  private static readonly road = 'wanderer';
   private static words(most: number) { return z.string().trim().min(1).max(most); }
   static readonly asked = z.strictObject({
     story: this.words(1200).optional()
@@ -31,6 +35,8 @@ export class PlayPlan {
       .describe('In any words; what cannot be is said, with the nearest'),
     origin: this.words(40).optional().describe('Where and why the life begins'),
     opening: this.words(40).optional(),
+    turn: PlaySetup.turn.extend({ id: this.words(60).describe('dead, gone, hire, shut or wreck, or in your own words') }).optional()
+      .describe('Its first turn: one person who wants one thing, met on the way in. Name whoever and wherever it is about'),
   });
   static async read(input: Record<string, unknown>) {
     const asked = this.asked.parse(input);
@@ -42,15 +48,18 @@ export class PlayPlan {
     const { region, adventures, origins } = await this.draw(seed, design);
     return KingdomBook.write({ region, adventures, origins });
   }
-  private static async planned({ story, wants = [], origin, opening, ...asked }: z.infer<typeof PlayPlan.asked>) {
+  private static async planned({ story, wants = [], origin, opening, turn, ...asked }: z.infer<typeof PlayPlan.asked>) {
     const { country, refused } = PlanChoices.country(asked.country ?? {});
     const seed = asked.seed ?? crypto.randomUUID().slice(0, 8);
     const drawn = await this.fitted(seed, country, refused);
     const { region, origins } = drawn, near = new PlanMatch(this.holds(drawn));
-    const begins = this.one('origin', origin, origins, refused);
+    const begins = this.one('origin', origin, origins, refused) ?? (turn ? this.road : undefined);
+    const met = turn && this.turn(turn, drawn, refused);
+    const roof = met && origins.find(o => o.id === begins)?.begins === 'under a roof';
+    if (roof) { refused.push({ asked: begins!, why: 'that life begins under a roof, and meets nobody on the way in', nearest: this.road }); }
     const opens = this.one('opening', opening, PlanChoices.openings(), refused);
-    const start = { world: seed, country: drawn.country, ...begins ? { origin: begins } : {},
-      ...opens ? { opening: opens } : {}, ...story ? { plan: story } : {} };
+    const start = { world: seed, country: drawn.country, ...begins ? { origin: roof ? this.road : begins } : {},
+      ...opens ? { opening: opens } : {}, ...met ? { turn: met } : {}, ...story ? { plan: story } : {} };
     return { country: { name: region.name, terrain: region.terrain, people: region.ancestry,
       peoples: region.peoples ?? [region.ancestry], faith: region.domain, deity: region.deity,
       towns: region.settlements.map(s => s.name), wonder: region.wonder.description,
@@ -58,6 +67,18 @@ export class PlayPlan {
     origins, ...wants.length ? { wants: wants.map(want => this.answered(want, near.near(want))) } : {},
     refused: refused.map(r => this.among(r, region)), start,
     next: 'Study the kingdom with this start\'s world and country. Ask the player who they are, then start_session with this start and their character.' };
+  }
+  // The first turn asked for, as this country can open on it: the nearest of the table's, and nowhere it has not got.
+  private static turn(turn: FirstTurn, { region }: Drawn, refused: Refused[]): FirstTurn | undefined {
+    const id = this.one('first turn', turn.id, FirstTurns.all(), refused);
+    if (!id) { return undefined; }
+    const { where, ...of } = { ...turn, id };
+    if (!where || !FirstTurns.refused({ id, where }, region)) { return { ...of, ...where ? { where } : {} }; }
+    const near = new PlanMatch(region.sites.map(s => ({ kind: 'wild place', name: s.name, said: `a ${s.kind}` }))).near(where, 1)[0];
+    const nearest = near?.name ?? region.sites[0]?.name;
+    refused.push({ asked: where, why: `no wild place here is called that; there are ${region.sites.map(s => `${s.name}, a ${s.kind}`).join('; ')}`,
+      ...nearest ? { nearest } : {} });
+    return { ...of, ...nearest ? { where: nearest } : {} };
   }
   private static answered(want: string, found: Near[]) {
     return found.length ? { want, near: found.map(({ lines: _lines, ...f }) => f) }
@@ -101,7 +122,10 @@ export class PlayPlan {
     const drawing = await this.drawing(seed, country), { region, placements } = drawing;
     const known = await Origins.load(NodeBundleSource.shared);
     const origins = Origins.choices(known, region, placements, Content.vocabulary())
-      .map(({ id, title, choice }) => ({ id, title, choice }));
+      .map(({ id, title, choice }) => {
+        const { manifest } = known.find(o => o.manifest.id === id)!, met = Origins.met(manifest, region, placements);
+        return { id, title, choice, begins: met ? 'on the road' as const : 'under a roof' as const };
+      });
     const adventures = PlanChoices.adventures(id => this.called(drawing, id));
     return { seed, country, drawing, region, origins, adventures };
   }
@@ -118,7 +142,7 @@ export class PlayPlan {
       ...r.history?.successors ? [{ kind: 'who came after', name: r.history.successors.name,
         said: `${r.history.successors.were}; they made ${r.history.successors.made}`, lines: [r.history.successors.fall] }] : [],
       ...origins.map(o => ({ kind: 'origin', id: o.id, name: o.title, said: o.choice })),
-      ...PlanChoices.held().filter(h => h.kind === 'opening' || !adventures.some(a => a.id === h.id))
-        .map(h => h.kind === 'opening' ? h : { ...h, kind: 'adventure not here, to be asked for by its id' })];
+      ...PlanChoices.held().filter(h => h.kind !== 'adventure' || !adventures.some(a => a.id === h.id))
+        .map(h => h.kind !== 'adventure' ? h : { ...h, kind: 'adventure not here, to be asked for by its id' })];
   }
 }

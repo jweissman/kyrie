@@ -6,6 +6,7 @@ import religion from '../../../data/catalog/religion.json';
 import shape from '../../../data/imbar/shape.json';
 import { Creation } from '../../../web/engine/creation';
 import { CountryDesigns, type CountryDesign } from '../../world/country-design';
+import { FirstTurns } from '../../world/first-turns';
 import { StockOpenings } from '../../world/stock-openings';
 import { PlanMatch, type Held } from './plan-match';
 
@@ -60,13 +61,15 @@ export class PlanChoices {
   static all() {
     const { standings = [], callings, backgrounds, ancestries: peoples } = Creation.catalog();
     return { country: { ...CountryDesigns.choices(), adventures: this.adventures() }, openings: this.openings(),
+      turns: FirstTurns.all(),
       life: { ancestry: this.ids(peoples), calling: this.ids(callings), standing: this.ids(standings),
         background: this.ids(backgrounds) } };
   }
   private static ids(of: readonly { id: string }[]): string[] { return of.map(x => x.id); }
   static held(): Held[] {
     return [...this.adventures().map(a => ({ kind: 'adventure', id: a.id, name: a.title, said: `${a.story} ${a.about.join('; ')}` })),
-      ...this.openings().map(o => ({ kind: 'opening', id: o.id, name: o.title, said: o.about }))];
+      ...this.openings().map(o => ({ kind: 'opening', id: o.id, name: o.title, said: o.about })),
+      ...FirstTurns.all().map(t => ({ kind: 'first turn', id: t.id, name: t.title, said: t.about }))];
   }
   // A country asked for in any words, as its tables can draw it: each choice as it was named or as the nearest to it.
   static country(asked: CountryDesign): { country: CountryDesign; refused: Refused[] } {

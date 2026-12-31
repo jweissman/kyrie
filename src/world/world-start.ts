@@ -3,6 +3,7 @@ import type { BundleRequest } from '../campaign/module-bundle';
 import type { CreatureGenerationContext } from '../content';
 import type { Contact, Region } from './region-writer';
 import type { Placement } from './world-assembler';
+import type { FirstTurn } from '../first-turn';
 import { Origins } from './origins';
 import { StockOpenings } from './stock-openings';
 import { Career } from './career';
@@ -32,15 +33,15 @@ export class WorldStart {
     { name: 'Dori', raceId: 'dwarf', classId: 'cleric', backgroundId: 'medic', traits: ['vitalist'],
       spells: ['cure', 'bless', 'anoint', 'owls_wisdom', 'cure_moderate', 'cure_serious'] }];
   static async begun(base: BundleSource, origin: Parameters<typeof Origins.write>[0] | undefined,
-    opening: string | undefined, at: At): Promise<Told | undefined> {
-    const stock = opening ? await StockOpenings.load(base, opening) : undefined;
+    first: { opening?: string | undefined; turn?: FirstTurn | undefined }, at: At): Promise<Told | undefined> {
+    const { opening, turn } = first, stock = opening ? await StockOpenings.load(base, opening) : undefined;
     // An opening that takes the company's gear: each begins with nothing in hand, and what they carried is the
     // opening's, kept in the thing it names (OpeningHeld).
     const box = stock?.manifest.holds, held = box ? at.party.flatMap(m => OpeningHeld.gear(m)) : [];
     if (box) { at.party.splice(0, at.party.length, ...at.party.map(m => OpeningHeld.taken(m))); }
     const written = origin && Origins.write(origin, { region: at.region, placements: at.placements,
       protagonist: at.party[0]!.name ?? 'you', root: at.root, files: at.files, life: at.party[0],
-      ...stock ? { opening: stock } : {} });
+      ...stock ? { opening: stock } : {}, ...turn ? { turn } : {} });
     // An opening asked without an origin is still begun in (a begin of the opening alone had landed the life on the
     // town's landing): its way out leads to the reference town's green, the start a life without an origin has.
     const opened = stock && StockOpenings.write(stock, { region: at.region, start: written ? written.start

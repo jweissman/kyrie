@@ -579,7 +579,23 @@ Feature: Player, author and procedural agent meeting one authoritative fiction
     How: a few first turns written once and bound to whoever and wherever the plan names: someone found dead, a child
       gone, a stranger hiring, a town shut, a wreck. Those five would have begun six of the ten. Acceptance: the ten
       stories again, six at the least begun on their own first turn
-    Status: open (30 Dec)
+    Spec: test/narrator-books.test.ts
+    In: a narrator's first turn
+    Test: is offered with all that can be asked, refused with the nearest, and is what the room opens on
+    Status: open (31 Dec): the five are written (data/origins/prologue.kyrt, DR-643) and drawn for the game too, which
+      begins sixty lives on s0 in 24 first scenes, not 10; the ten stories again are left
+    When: M22-beta, Instruments
+
+  @OR-14010 @P1 @defect
+  Scenario: A step into the inn takes no longer where the first aim is to meet its keeper
+    Wanted: in kite, sent to the inn to ask after work, the step into it took 21.7 s, and each act there twenty more
+      | measured 31 December, first-turn-1231
+    How: the aim ends in meeting the keeper, and each of six things not to be asked yet was looked for through a
+      fortnight by 1,069 rules; nothing is looked ahead for that can be done now
+    Spec: test/narrator-books.test.ts
+    In: a first turn named by a plan
+    Test: looks through no fortnight for what can be done now, stepping into the inn
+    Status: closed (31 Dec, first-turn-1231): 21.7 s is 0.33 s
     When: M22-beta, Instruments
 
   @OR-13848 @P2 @requirement

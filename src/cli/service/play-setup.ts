@@ -13,6 +13,8 @@ import { PlaySpecialization } from '../play-specialization';
 import { PlayCreation } from './play-creation';
 import { PlayTool } from '../play-tool';
 import { PlayerView } from '../../presentation/player-view';
+import { FirstTurns } from '../../world/first-turns';
+import type { FirstTurn } from '../../first-turn';
 import { StockOpenings } from '../../world/stock-openings';
 import type { PlaySession } from '../../session/play-session';
 import type { Begun } from './room-opening';
@@ -29,14 +31,22 @@ const character = z.object({ name: name.optional(), ancestry: word.optional(), c
   background: word.optional(), standing: word.describe('Generated worlds only').optional() }).strict();
 const opening = z.enum(StockOpenings.named)
   .describe('A stock opening begun in first (plan_story says which); none unless named').optional();
+// Written into the world as they are said: no sentence of its own, and nothing the language would read.
+const words = z.string().trim().min(1).regex(new RegExp(String.raw`^[^{}"\\${controls}]+$`));
+const turn = z.strictObject({ id: z.enum(FirstTurns.ids), who: name.optional(), role: words.max(80).optional(),
+  pronouns: z.enum(['she', 'he', 'they']).optional(), other: name.optional(), what: words.max(100).optional(),
+  where: words.max(60).optional() })
+  .describe('What the life opens on: one person who wants one thing (plan_story lists them, and says what each word is for). What is left out is drawn');
 const country = z.object({ terrain: word.optional(), people: word.optional(), faith: word.optional(),
   adventures: z.array(word).min(1).max(4).describe('Scenario ids placed first (plan_story lists them)')
     .optional() }).strict()
   .describe('Generated worlds only: the land, its people, their faith, its adventures (plan_story says what can be)');
 const seed = z.string().trim().min(1).max(100).regex(new RegExp(String.raw`^[^/\\${controls}]+$`));
 type Character = NonNullable<ServiceManifest['character']>;
+interface Asked { chain?: string; countries?: CountryCache; country?: CountryDesign; turn?: FirstTurn }
 export class PlaySetup {
   static readonly seed = seed;
+  static readonly turn = turn;
   static readonly draft = z.object({ seed, character: character.optional() }).strict();
   static readonly country = z.object({ seed, country: country.optional() }).strict();
   static readonly creation = this.country.extend({ choices: PlayCreation.choices.optional() });
@@ -45,6 +55,7 @@ export class PlaySetup {
     name: name.describe('Name for the saved campaign').optional(),
     world: seed.describe('The seed its country is drawn from; omit for a country nobody has seen').optional(),
     origin: word.describe('Where and why the life begins (plan_story lists them)').optional(), opening,
+    turn: turn.optional(),
     chain: z.enum(['salvage', 'carry', 'recover'], { error: 'Invalid chain: expected salvage, carry or recover' }).optional(),
     character: character.describe('Who is played: ask the player. A calling at least').optional(),
     creation: z.strictObject({ choices: PlayCreation.choices }).optional()
@@ -81,7 +92,9 @@ export class PlaySetup {
   static flow(input: unknown) { return PlayCreation.preview(this.creation.parse(input)); }
   // countries: those the service's rooms are opened in, kept (CountryCache).
   static async begin(input: Record<string, unknown>, countries?: CountryCache): Promise<Begun> {
-    const options = this.schema.parse(input), { origin, opening, chain, country: design } = options;
+    const options = this.schema.parse(input), { opening, chain, country: design, turn } = options;
+    // Whoever is met first is met on a road: a life asked to open so, and not told why it comes, comes by one.
+    const origin = options.origin ?? (turn ? 'wanderer' : undefined);
     if (!options.character === !options.creation) {
       throw new Error('Say who is played: a character with a calling, or creation from creation_flow, one of the two. Ask the player');
     }
@@ -91,14 +104,16 @@ export class PlaySetup {
     const world = options.world ?? crypto.randomUUID().slice(0, 8);
     const refused = design && (CountryDesigns.refused(design) ?? await this.unplaced(world, design));
     if (refused) { throw new Error(`Invalid country: ${refused}`); }
-    const generated = { origin, opening, chain, countries, ...design ? { country: design } : {} };
+    const generated = { origin, opening, chain, countries,
+      ...design ? { country: design } : {}, ...turn ? { turn } : {} };
     const made = options.creation ? await PlayCreation.make(world, design, options.creation.choices) : undefined;
     const lead = made ? undefined : this.chosen(options.character);
     const session = made ? await this.fromFlow(world, made, generated) : await this.generated(world, lead!, generated);
     const { drawn } = session.transcript;
     return { session, prepared: session.campaign.cameInto ?? session.campaign.copy(), plan: options.plan,
       manifest: this.manifest(session, { name: options.name ?? world, world, origin: drawn?.origin,
-        opening: drawn?.opening, character: lead, specified: Object.keys(options).filter(k => k !== 'sessionId'),
+        opening: drawn?.opening, turn: drawn?.turn, character: lead,
+        specified: Object.keys(options).filter(k => k !== 'sessionId'),
         generated: [...options.world ? [] : ['world'], 'country', ...origin ? [] : ['origin']] }) };
   }
   // What a room says of itself, however its life was begun.
@@ -121,14 +136,14 @@ export class PlaySetup {
     return CountryDesigns.unplaced(design, drawing);
   }
   private static async generated(world: string, lead: Character, options: Pick<ServiceManifest, 'opening' | 'origin'>
-    & { chain?: string; countries?: CountryCache; country?: CountryDesign }) {
+    & Asked) {
     const as = [lead.ancestry, lead.calling, lead.name, lead.background].filter(Boolean).join('/');
     const begun = await PlayTool.start({ ...PlayTool.parse([]), ...options, world, as, standing: lead.standing,
       specialization: lead.specialization });
     return begun.journey.session;
   }
   private static async fromFlow(world: string, made: Awaited<ReturnType<typeof PlayCreation.make>>,
-    options: Pick<ServiceManifest, 'opening' | 'origin'> & { chain?: string; countries?: CountryCache; country?: CountryDesign }) {
+    options: Pick<ServiceManifest, 'opening' | 'origin'> & Asked) {
     const starting = made.starting();
     const begun = await PlayTool.start({ ...PlayTool.parse([]), ...options, world,
       origin: options.origin ?? starting.origin }, undefined, starting.party[0]);
