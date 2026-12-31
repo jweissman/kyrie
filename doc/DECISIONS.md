@@ -5481,3 +5481,25 @@ done/superseded/fixed". The lead's calls, which can be taken back:
 Trade-off: a wanted row moved to gamma is not less wanted, but nobody will come to it soon.
 
 [The ask](architecture/mission-22/beta/asks/2026-12-31-the-register-read-again.md). Adds to: DR-002, DR-639. Rows: OR-13948.
+
+### DR-679 · Readings are short, haystack keeps the numbers it can, and a spec needs less before it moves · 2026-12-31 · active
+
+The owner, 31 December: "make sure we're using `hs` and other tools for literal compact readings of things", "model our gadgets
+like ratchets and measures and boundaries in haystack", "moving packages towards extraction and colocating docs/tests with
+packages", and "make sure our CLAUDE.md is under 200 lines". The lead's calls, which can be taken back:
+
+- **The instructions stay under 200 lines,** AGENTS.md with CLAUDE.md, held by test/small/doc-links. A new line there
+  takes the place of an old one.
+- **A row, a ruling or a file is asked for by its name,** and answered in some lines. Nobody prints a whole page to find one
+  entry of it. A helper reports what was found, what was run and what is left, in some 150 words.
+- **Haystack takes over a number when both have agreed on it for a week.** Kyrie's own gate decides until then (DR-421). The
+  layers come first, being judged there already; then the numbers that are cheap to read; the night's last.
+- **A package keeps its own specs and pages beside it.** The language's and the cartographer's go now. The runtime is the next
+  package, and only once nothing in it looks back (DR-012, DR-247). A repository apart comes after that, if at all.
+- **What makes a change dear is how much each spec needs,** not the folder it is in: nine in ten reach the player or more. So a
+  spec that is touched is asked whether a smaller world would do.
+
+Trade-off: two keepers of one number for a week is more to run, and a disagreement has to be looked into.
+
+[The ask](architecture/mission-22/beta/asks/2026-12-31-short-readings-and-packages.md). Adds to: DR-012, DR-247, DR-421,
+DR-641. Rows: OR-14095, OR-14096, OR-14097, OR-14098.

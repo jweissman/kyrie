@@ -2087,3 +2087,13 @@ Feature: Architecture and layers
       a value; the graph reads it, and a campaign goes on from the same. Acceptance: the five kept lives the same
     Status: open (30 Dec)
     When: M22-beta, Instruments
+
+  @OR-14097 @P2 @requirement
+  Scenario: A package has its specs and its pages beside it, and a change to it runs those first
+    Wanted: Of the 3,355 specs under test/, 17 need the language alone and 2 the cartographer, and they stand apart from both; the
+      cartographer has no page of its own. 146 more stop at the runtime | the owner, 31 December
+      (asks/2026-12-31-short-readings-and-packages.md, DR-679)
+    How: the 19 move with their kept times, and the cartographer gets a page. Then the runtime is read for what looks back, as
+      the next package. The count of specs that reach the player or more, 2,985, is kept as a measure and should fall
+    Status: open (31 Dec)
+    When: M22-beta, Instruments

@@ -58,3 +58,22 @@ Feature: Documentation and the register
       the owner, 7 December
     Status: open (7 Dec)
     When: M22-beta, Instruments
+
+  @OR-14096 @P2 @requirement
+  Scenario: A ruling, and a row in a new worktree, are each answered in some lines
+    Wanted: `hs info DR-676` finds nothing, for the provider prints no rulings; and in a worktree just made `hs show OR-13905`
+      finds no item until the whole of `hs verify` has run. So both are looked for by printing the page | the lead, 31 December
+      (asks/2026-12-31-short-readings-and-packages.md, DR-679)
+    How: the provider gives the rulings, with their state and what replaced them; and worktree.sh leaves a new tree with the
+      last reading of the commit it was made from
+    Status: open (31 Dec)
+    When: M22-beta, Instruments
+
+  @OR-14098 @P3 @requirement
+  Scenario: A page that has done its work is in the archive, and not in the tree
+    Wanted: 588 pages stand under doc/. The two triages of 24 December are 284 KB, and three other pages or fewer name each |
+      the owner, 31 December (asks/2026-12-31-short-readings-and-packages.md, DR-679)
+    How: what still holds is moved to the page that is current, the links are mended, and the rest goes to the archive tag. The
+      asks stay, each being the only copy of what the owner said
+    Status: open (31 Dec)
+    When: M22-beta, Instruments

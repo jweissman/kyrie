@@ -1473,3 +1473,13 @@ Feature: Testing instruments
       the push's lane
     Status: open (30 Dec)
     When: M22-gamma, Instruments
+
+  @OR-14095 @P2 @requirement
+  Scenario: Haystack reads the numbers that Kyrie holds, and refuses one that is worse
+    Wanted: `hs ratchets --baselines` finds 17 files of held numbers, ratchets.json with 733 of them, and no ratchet of its own
+      reads any. The layers alone are judged by both | the owner, 31 December
+      (asks/2026-12-31-short-readings-and-packages.md, DR-679)
+    How: the cheap numbers first, read by one command as a set and not by 733; each said by both keepers for a week, a
+      difference looked into; then the older check of that number is taken away. No ceiling moves on the way
+    Status: open (31 Dec)
+    When: M22-beta, Instruments

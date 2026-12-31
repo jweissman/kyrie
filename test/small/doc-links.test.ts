@@ -45,4 +45,9 @@ describe('the documentation', () => {
       expect(text).toContain('STATUS.md');
     }
   });
+  // Read whole at the start of every session (the owner, 31 December: "make sure our CLAUDE.md is under 200 lines").
+  it('keeps the instructions every session reads under 200 lines', () => {
+    const lines = ['CLAUDE.md', 'AGENTS.md'].map(page => readFileSync(page, 'utf8').trimEnd().split('\n').length);
+    expect(lines.reduce((sum, count) => sum + count, 0)).toBeLessThan(200);
+  });
 });
