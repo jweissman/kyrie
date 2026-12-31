@@ -50,6 +50,8 @@ export interface ProcessWaits {
   // The facts, its own and those a rule or an act away that would bring one about; never where anyone is, nor what is
   // in the purse, which every way and every torch changes.
   readonly calls: readonly Call[];
+  // Those of them that are not come about yet.
+  readonly left: readonly Call[];
   // Of those, what is to be known and the company does not know yet.
   readonly facts: readonly string[];
   // Where something it waits on lies hidden, to be searched for; where one of its facts is to be seen, heard or read;
