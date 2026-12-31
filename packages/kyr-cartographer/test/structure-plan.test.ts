@@ -93,11 +93,10 @@ describe('the painting of such a floor', () => {
     const all = whole.box, [x, y, w, h] = [all[0] + 6, all[1] + 5, 7, 6];
     const part = new PlanRelief(plan, Lodge.unit, [x, y, w, h]).picture(), u = Lodge.unit;
     expect([part.wide, part.tall, part.box]).toEqual([w * u, h * u, [x, y, w, h]]);
-    const off = Array.from({ length: part.wide * part.tall }, (_, s) => {
-      const [i, j] = [s % part.wide + 6 * u, Math.floor(s / part.wide) + 5 * u];
-      return Math.max(...[0, 1, 2, 3].map(k =>
-        Math.abs(part.rgba[s * 4 + k]! - whole.rgba[(j * whole.wide + i) * 4 + k]!)));
-    });
-    expect(Math.max(...off)).toBeLessThan(3);
+    const off = part.rgba.reduce((most, own, n) => {
+      const [i, j] = [Math.floor(n / 4) % part.wide + 6 * u, Math.floor(n / 4 / part.wide) + 5 * u];
+      return Math.max(most, Math.abs(own - whole.rgba[(j * whole.wide + i) * 4 + n % 4]!));
+    }, 0);
+    expect(off).toBeLessThan(3);
   });
 });
