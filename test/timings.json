@@ -3225,6 +3225,8 @@
     "test/composing.test.ts": 3170,
     "test/contents.test.ts": 900,
     "test/aim-at-hand.test.ts": 900,
-    "test/trouble-again.test.ts": 900
+    "test/trouble-again.test.ts": 900,
+    "test/arena-tiles.test.ts": 1500,
+    "test/arenas.test.ts": 4300
   }
 }

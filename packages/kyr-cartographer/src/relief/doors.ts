@@ -2,7 +2,7 @@ import { Ground } from '../ground';
 import { PlanMouths } from '../plan-mouths';
 import type { Box, PlanDoor, PlanLeaving, Point } from '../plan-types';
 import type { Brush, Colour, Paint } from './brush';
-import type { Sheet } from './sheet';
+import type { Stone } from './stones';
 
 type Hung = Pick<PlanDoor, 'kind' | 'shut'>;
 type Part = readonly [from: number, long: number, thick: number];
@@ -44,7 +44,7 @@ export class Doors {
     const [low, high] = PlanMouths.reach(at.line, across), wide = high - low, [x, y] = at.middle;
     return { from: [x - across[0] * wide / 2, y - across[1] * wide / 2], along: across, through: at.through, wide };
   }
-  static hang({ stone: { rock, floor } }: Sheet, { kind, shut }: Hung, edge: Doorway, on: Brush): void {
+  static hang({ rock, floor }: Stone, { kind, shut }: Hung, edge: Doorway, on: Brush): void {
     if (shut && shut !== 'hidden' && Math.abs(edge.along[1]) > 0.5) { this.closed(on, edge, { kind, shut }); return; }
     const post = this.toned(rock, 1.7), [, down] = edge.along;
     // The post that is nearer than the leaf is cut low, as a wall is, so that it hides nothing of it.

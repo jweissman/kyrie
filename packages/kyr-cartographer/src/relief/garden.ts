@@ -40,11 +40,12 @@ export class Garden extends Foliage {
     }
   }
   private hedge(): void {
-    const { box: [, , w, h] } = this.it;
-    this.block([33, 72, 40], 0, 0, 5, w * 100 - 38, h * 100 - 38, 36);
+    // One that is two squares thick is higher than whoever walks by it.
+    const { box: [, , w, h] } = this.it, high = Math.min(w, h) < 2 ? 36 : 108;
+    this.block([33, 72, 40], 0, 0, 5, w * 100 - 38, h * 100 - 38, high);
     for (let x = 24; x < w * 100; x += 40) {
       for (let y = 24; y < h * 100; y += 40) {
-        this.tuft([x - 50 * w, y - 50 * h, 43], 30, [[23, 68, 37], [101, 168, 57]], 0.66);
+        this.tuft([x - 50 * w, y - 50 * h, high + 7], 30, [[23, 68, 37], [101, 168, 57]], 0.66);
       }
     }
   }

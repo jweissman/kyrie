@@ -22,12 +22,13 @@ export class Raised {
   private static readonly open = [0.74, 0.74, 0.8] as const;
   private static readonly outer = 254;
   // Things are drawn a little higher than they are told.
-  private static readonly over = Surface.rise;
+  static readonly over = Surface.rise;
   readonly rgba: Uint8ClampedArray<ArrayBuffer>;
   private readonly light: Record<'lamps' | 'here' | 'wallLamps' | 'wallHere' | 'close', Coarse>;
   private readonly moon: readonly { light: Coarse; colour: Colour; over: number }[];
   private readonly rooms: RoomRow;
   private readonly grains: Record<'mid' | 'great' | 'fine', Grain>;
+  private readonly pits: Grain;
   private readonly rows: Record<'mid' | 'great' | 'fine', Row>;
   // The light on the row in hand, and that which comes to a wall on it; red, green and blue.
   private readonly lit: Row;
@@ -51,7 +52,8 @@ export class Raised {
     this.moon = of.moon.map(({ field, colour, stained }) =>
       ({ light: new Coarse(field, by, wide), colour, over: stained ? 0.6 : 0 }));
     this.rooms = new RoomRow(of.sheet);
-    this.grains = { mid: Grain.of(unit, 9), great: Grain.of(unit * 3, 10), fine: Grain.of(unit / 4, 11) };
+    this.grains = { mid: Grain.of(unit, 9), great: Grain.of(unit * 3, 10), fine: of.sheet.stoneGrain(1 / 4, 11) };
+    this.pits = Grain.of(unit * 0.45, 12);
     this.rows = { mid: new Float32Array(wide), great: new Float32Array(wide), fine: new Float32Array(wide) };
     this.lit = new Float32Array(wide * 3); this.wallLit = new Float32Array(wide * 3);
     this.top = new Int32Array(wide).fill(tall);
@@ -226,23 +228,24 @@ export class Raised {
   }
   private wall(s: number, [x, y]: readonly [number, number], high: number, last: number): void {
     const { top, rows, wallLit,
-      of: { walls, house, panes, sheet: { wide, unit, open, cave, wall: { tall }, stone } } } = this;
+      of: { walls, house, panes, sheet: { wide, unit, open, cave, wall: { tall }, stone, plan: { shapes } } } } = this;
     const from = Math.max(0, y - high), under = y + 1 < walls.far.tall ? walls.high[s + wide]! : 0;
     // Where it slopes, the top of it is seen and no face.
     const slope = under ? Math.min(6, Math.abs(high - under)) : 0,
       course = Math.max(3, Math.floor(unit * tall / 3));
     // It is seen from without where no floor is before it.
-    const without = walls.before[s] || (!under && (open.at[s + wide] ?? 0) <= 0.5);
+    const without = !walls.pier?.[s] && (walls.before[s] || (!under && (open.at[s + wide] ?? 0) <= 0.5));
     const glass = panes !== undefined && (panes.side(s) ?? 3) !== 3;
     const above = s >= wide ? open.at[s - wide]! : 0, lip = 1 + 0.35 * Math.max(0, above - open.at[s]!);
     const own = this.rooms.faces[Math.floor(x / unit)], face = own?.face ?? stone.face, { rock } = stone;
+    const rim = walls.pier?.[s] ? walls.rim!.at : undefined;
     const grain = rows.mid[x]! * 0.5 + rows.great[x]! * 0.5, rough = 0.84 + 0.3 * rows.fine[x]!;
     for (let k = Math.min(last, top[x]! - 1); k >= from; k--) {
       if (k < y && this.rgba[(k * wide + x) * 4 + 3]) { continue; }
       const z = y - k, q = (k * wide + x) * 4, l = x * 3;
       if (high - z <= slope) {
         if (glass) { panes!.above(s); this.put(q, panes!.rgb[0]!, panes!.rgb[1]!, panes!.rgb[2]!); continue; }
-        const tone = (1.18 + 0.28 * grain) * lip;
+        const tone = (1.18 + 0.28 * grain) * lip * (rim ? 0.5 + 0.42 * rim[s]! * (0.55 + 0.9 * rows.mid[x]!) : 1);
         this.put(q, rock[0] * tone * (0.72 + 0.28 * wallLit[l]!), rock[1] * tone * (0.72 + 0.28 * wallLit[l + 1]!),
           rock[2] * tone * (0.72 + 0.28 * wallLit[l + 2]!));
         continue;
@@ -260,11 +263,17 @@ export class Raised {
         this.put(q, r! * dim * wallLit[l]!, g! * dim * wallLit[l + 1]!, b! * dim * wallLit[l + 2]!);
         continue;
       }
-      const brick = cave ? 1 : own?.plain ? RoomRow.plaster(z / high) : this.brick(x, z, course, 0.74);
-      const tone = 0.86 * rough * brick * (0.46 + 0.54 * Math.min(1, z * 1.25 / (unit * tall)));
+      const boulder = rim && shapes?.monoliths ? this.boulder(x, k) : 0;
+      const brick = cave || boulder ? 1 : own?.plain ? RoomRow.plaster(z / high) : this.brick(x, z, course, 0.74);
+      const tone = 0.86 * (boulder || rough) * brick * (0.46 + 0.54 * Math.min(1, z * 1.25 / (unit * tall)));
       this.put(q, face[0] * tone * wallLit[l]!, face[1] * tone * wallLit[l + 1]!, face[2] * tone * wallLit[l + 2]!);
     }
     top[x] = Math.min(top[x]!, from);
+  }
+  // The side of one great stone, pitted and streaked.
+  private boulder(x: number, y: number): number {
+    const { grains: { fine }, pits, of: { sheet: { off: [ox, oy] } } } = this;
+    return 0.66 + 0.5 * pits.point(x + ox, y + oy) + 0.16 * fine.point(x + ox, y + oy);
   }
   private thing(s: number, [x, y]: readonly [number, number], high: number, last: number): void {
     const { top, rows, lit, wallLit, turned, of: { things: { paint, glow, high: tall },

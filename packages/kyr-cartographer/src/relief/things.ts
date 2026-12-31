@@ -41,6 +41,10 @@ export class Things {
     }
     return things.by.lamps;
   }
+  // One of them by itself.
+  static one(plan: FloorPlan, thing: PlanFixture, on: Brush, lies: Brush): void {
+    new Things(on, lies, Stones.of(plan).face, !!plan.shapes).thing(thing, plan);
+  }
   private thing({ kind, at, facing, prop }: PlanFixture, { from: [ox, oy] }: FloorPlan): void {
     const [x, y, w, h] = at, dice = new Dice((x - ox) * 977 + (y - oy) * 31 + kind.length);
     const placed: Placed = { box: at, cx: x + w / 2, cy: y + h / 2, across: w >= h, facing, dice, face: this.face };

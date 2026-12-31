@@ -20,9 +20,10 @@ export class Furnisher {
       for (const { id, kind } of place.has ?? []) { stage.stand(id, kind); }
       stage.hold(room.squares.filter(s => laying.wet.has(s)));
       const age = place.age ?? asked.age, wet = place.wet ?? asked.wet;
-      for (const piece of [...UseBooks.of(book, room.use).pieces, ...book.left?.(asked.made, age, wet) ?? []]) {
+      const { pieces } = UseBooks.of(book, room.use), left = book.left?.(asked.made, age, wet) ?? [];
+      for (const [i, piece] of [...pieces, ...left].entries()) {
         const rough = asked.made === 'cave' ? book.rough?.[piece.kind] : undefined;
-        stage.set(rough ? { ...piece, kind: rough, across: 1, along: 1 } : piece);
+        stage.set(rough ? { ...piece, kind: rough, across: 1, along: 1 } : piece, i < pieces.length ? 'use' : 'age');
       }
       return stage.fixtures;
     });
