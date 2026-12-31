@@ -160,10 +160,10 @@ describe('a first turn named by a plan', () => {
   // The aim ends in meeting the innkeeper, whom anything asked is a way to meet: six things not to be asked yet had
   // each been looked for through a fortnight of the country's rules, twenty seconds of the step in (OR-14010).
   it('looks through no fortnight for what can be done now, stepping into the inn', async () => {
-    const j = await Narrator.on({ id: 'dead', ...maud }), looked = spyOn(ClockAhead, 'first');
+    const j = await Narrator.on({ id: 'dead', ...maud }), looked = spyOn(ClockAhead, 'soonest');
     await Narrator.go(j, 'green'); await Narrator.go(j, 'taproom');
     expect(j.screen().objectives[0]).toContain('Ask at the taproom');
-    expect(looked).not.toHaveBeenCalled(); looked.mockRestore();
+    expect(looked.mock.calls.flatMap(([, acts]) => acts)).toEqual([]); looked.mockRestore();
   }, 60000);
   it('pays three coins to go and look, and eight to be told', async () => {
     const j = await Narrator.on({ id: 'hire', ...maud, what: 'whether the lamp is lit' }), had = j.screen().purse.coin;
