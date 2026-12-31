@@ -1971,3 +1971,12 @@ Feature: Fights that cost
     How: whoever is ordered uses a plain blow, or what may be used again and again; a power that costs is spent by its own row
     Status: open (31 Dec)
     When: M22-beta, Spectrum
+
+  @OR-14109 @P1 @defect
+  Scenario: A row that may bring on a fight says so, and how hard a one
+    Wanted: "Steal through the hall of six, likely, one try" said how likely it was and not what failing would bring: a fight with six
+      that the company could not win. And it said twice who would cast a spell for it | a blind play of the painted page at
+      610724d3, 31 December (cold/results, wanderer, turns 34 and 35)
+    How: the row says what a miss brings, in the words that a foe is judged by; read for every try whose failure wakes somebody
+    Status: open (31 Dec)
+    When: M22-beta, World

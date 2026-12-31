@@ -1,0 +1,664 @@
+## 0 begun | explore at the road into Grovewatch
+The wager
+The road into Grovewatch
+The road comes out from under the trees, in sight of Grovewatch in its clearing. You see its green and its fields, reed drying in ricks, and smoke from a dozen chimneys.
+A wool-wagon lies wrecked below the road. A drover is pulling at the boards with both hands. ‘I am Shava Ilphelkiir,’ she shouts up to you. ‘Faelor is under here, alive. I can hear knocking. I cannot lift it alone.’
+Your first goal
+Twelve coin says you will not go down into the founder’s vault and bring out the bell that hangs there.
+Set out for the founder’s vault, by Grovewatch green
+Talk to Shava Ilphelkiir
+Get down and lift with Shava · likely · one try
+Run and fetch more hands40m
+## 1 {"act":"origin__wreck_friend/0:Get down and lift with Shava · likely · one try"} | explore at the road into Grovewatch
+You get your back under it and lift together. Out from under it crawls Faelor, grey with dust, and laughing.
+Dust and splinters are still in Faelor’s hair.
+Wait…
+In the Book: On the way into Grovewatch you helped Shava Ilphelkiir lift a wreck off Faelor, who came out unhurt · Get down and lift with Shava: made, brawn 11 against 10
+## 2 {"act":"exit:region__s1_green"} | explore at Grovewatch green
+Grovewatch green
+A crack wide enough to lose a boot in runs across the green at Grovewatch. Above the last field the old woods come down, dark under the hill.
+Dayereth, who keeps the church, calls you over to its door. ‘You have worked for a living. Something flew up my crypt steps at me without a sound, and took the candle. Clear it out and keep all you can carry: the founder was buried with his silver.’
+Set out for the founder’s vault
+To the church of Arawn
+To the gate of Grovewatch
+More ways…
+In the Book: Grovewatch grew up where the land was good and the water near, and has lived by its fields ever since
+## 3 {"act":"travel:region__s1_crypt_vault"} | explore at the crypt
+The crypt
+You stopped short of the founder’s vault. It is dark here, and no light burns.
+It is pitch dark.
+At the church of Arawn, a long stone under a low roof: the altar of Arawn, King of Annwn. Offerings of reed are left here.
+The thatch lets rain in, and a bucket stands under the drip.
+Dark, a light to hand.
+Light a candle
+To the bone-house
+More…
+Back to the church of Arawn
+## 4 {"act":"light:region__party_1__candle"} | explore at the crypt
+You light a candle.
+Low vaults on thick pillars. The names of Grovewatch’s dead are cut in the floor.
+The way on, to the bone-house, goes into a fight you may not come out of: more hands, or more seasoning, first. Shava Ilphelkiir, at the road into Grovewatch, might come along.
+Go on to the founder’s vault
+Search here20m
+## 5 {"act":"travel:region__s1_crypt_vault"} | explore at the bone-house
+The owl
+The bone-house
+You stopped short of the founder’s vault, warned off.
+The owl of the bone-house · an owl the size of a child, with a nest among the skulls
+The owl sits over the founder’s slab.
+A fight: a hard fight.
+Skulls rise to the roof on either side.
+The owl turns its head all the way round to look at you. Stay, and in 6 minutes the owl of the bone-house will be on you.
+Feed the owl of the bone-house a day’s food
+Attack the owl of the bone-housea hard fight
+Back to the crypt
+Something else…Time
+## 6 {"act":"region__s1_crypt_foe/0:Feed the owl of the bone-house a day's food"} | explore at the bone-house
+You throw it well past the owl of the bone-house, and nothing there is looking at you any more.
+You give up a ration (none left).
+To the founder’s vault
+Attack the owl of the bone-house
+Something else…Things and time
+## 7 {"act":"exit:region__s1_crypt_vault"} | explore at the founder's vault
+The founder’s vault
+A stone man lies on a stone bed with his hands crossed.
+A draught is coming through the broken wall.
+A small green bell hangs just inside, from a new nail. It has been taken down before, and hung up again.
+Collect the bell from the door
+To the stair under the fallen stones
+Back to the bone-house
+Something else…Things
+You gain 28 experience: found the founder’s vault under the church · In the Book: The vault under the church of Grovewatch is broken through into the old workings under the beeches
+## 8 {"act":"origin__door_bell/0:Take"} | explore at the founder's vault
+You take the bell from the door.
+Your aim is met. Your aim now: You have the bell. Take it to Arannis.
+Gather up what lies here
+Out to the church of Arawn
+## 9 {"act":"company/0:Gather up what lies here, for Thurstan"} | explore at the founder's vault
+You gather up what lies here.
+What you carry drags at you: you will go at half your pace until you set something down.
+You gather the founder’s grey cloak, a saint’s silver arm, a silver-bound psalter, a silver censer on its chains and a marble head.
+You can carry no more: Myriil at the gate of Grovewatch buys such things, and your errand will wait.
+Out to the church of Arawn22m
+Search here20m
+You gain 37 experience: found a saint’s silver arm, found a silver-bound psalter, found a silver censer on its chains and found a marble head
+## 10 {"act":"travel:region__s1_shrine"} | explore at the church of Arawn
+The church of Arawn
+By the bone-house and the crypt, to the church of Arawn: Day 1, 9:43 a.m.
+A long stone under a low roof: the altar of Arawn, King of Annwn.
+Dayereth listens at the trapdoor. ‘You have your silver, and I still have my lodger.’
+To the gate of Grovewatch
+Clarice Holt: to join the company
+Talk to Dayereth — ask about the bell
+## 11 {"act":"travel:region__s1_shop"} | explore at the gate of Grovewatch
+The gate of Grovewatch
+By Grovewatch green, to the gate of Grovewatch: Day 1, 10:05 a.m.
+A gap in the paling where the road comes in, and a cart drawn up beside it under an awning. Sacks and coils of rope are stacked against its wheel.
+Sell Myriil the 4 things you found · 69 coin
+To Grovewatch green
+Resolve to earn your living in Grovewatch
+Marian Wade: to join the company
+## 12 {"act":"region__s1_merchant/0:Sell the 4 things you found — 69 coin"} | explore at the gate of Grovewatch
+Myriil looks over the things you found, one at a time, and counts out the coin for it.
+You go easier for what you have set down.
+You no longer carry a saint’s silver arm, a silver-bound psalter, a silver censer on its chains and a marble head.
+Something else…People, ways and time
+You gain 69 coin (70 now)
+## 13 {"act":"exit:region__s1_green"} | explore at Grovewatch green
+Grovewatch green
+To Arannis’s house
+Resolve to find out who is digging under Grovewatch
+Pernel Pike: to join the company6 coin
+More ways…
+## 14 {"act":"exit:region__s1_taproom"} | explore at Arannis's house
+Arannis’s house
+Smoke from a fire in the middle of the floor goes up through the thatch. Bunches of herbs hang from the rafters.
+Arannis, who keeps the house, points out Thamior. ‘That one is looking for work.’
+Give Arannis the bell
+Thamior: whether he would come along
+To Grovewatch green
+Something else…People and time
+## 15 {"act":"region__s1_innkeeper#talk"} | talk at Arannis's house
+Arannis
+Healer at Grovewatch
+Arannis looks at your hands.
+You give Arannis the bell.
+Arannis rings the bell from the door once, and counts out your twelve coin.
+‘That was only the door,’ says Arannis, ‘and at the bottom of the stair is the heart of the vein.’
+‘What brings you up to the old woods?’
+Your aim is met: now bring the heart of the vein up out of the old workings under the beeches.
+Say you have come for herbs
+Say you are going up to the old stones
+Say you are only passing through · unlikely · one try
+Ask who would come along
+You earn 12 coin (82 now) · You gain 440 experience: ‘The wager’ seen through and won the wager at Grovewatch
+## 16 {"act":"region__s1_innkeeper/0:Talk/0:Say you have come for herbs"} | talk at Arannis's house
+You say you have come for herbs.
+‘Bring me a bunch of woundwort,’ says Arannis, ‘and I’ll make you a healing draught. It grows on the old ride, in the gap where an oak came down and the sun gets in.’
+Trade
+To the founder's vault
+## 17 {"act":"region__s1_innkeeper/0:Talk/0:Ask Arannis who would come along"} | talk at Arannis's house
+You ask Arannis who would come along.
+‘I have mended most of them,’ says Arannis.
+Arannis holds up a sheep bell, its brass run like wax. ‘Red dragon. Our drover saw the sheep run at its shadow. The fire came after.’
+‘For a fighter, Humphrey Brook, at the smithy.’
+‘For a healer, Marian Wade, at the gate, once you have been down there.’
+‘For locks, Pernel Pike, on the green.’
+‘For spells, Clarice Holt, in the church, once you have been down there.’
+An aim to take up: Ask Arannis what work is chalked on the board.
+Ask what work there is
+, for you
+Ask about the old woodsyou know it from what you saw at Grovewatch green
+Something else…
+## 18 {"act":"exit:region__s1_green"} | None at None
+ERROR Error: No choice exit:region__s1_green: region__s1_innkeeper/0:Haggle with Arannis · unlikely · one try "Haggle with Arannis · unlikely · one try" | region__s1_innkeeper/0:Buy/0:Healing herbs — 1 coin
+
+## 19 {"act":"region__s1_innkeeper/0:Buy/0:A minor potion of healing — 18 coin"} | talk at Arannis's house
+Arannis
+Healer at Grovewatch
+Arannis looks at your hands.
+You give Arannis the bell.
+Arannis rings the bell from the door once, and counts out your twelve coin.
+‘That was only the door,’ says Arannis, ‘and at the bottom of the stair is the heart of the vein.’
+‘What brings you up to the old woods?’
+Your aim is met: now bring the heart of the vein up out of the old workings under the beeches.
+You say you have come for herbs.
+‘Bring me a bunch of woundwort,’ says Arannis, ‘and I’ll make you a healing draught. It grows on the old ride, in the gap where an oak came down and the sun gets in.’
+You ask Arannis who would come along.
+‘I have mended most of them,’ says Arannis.
+Arannis holds up a sheep bell, its brass run like wax. ‘Red dragon. Our drover saw the sheep run at its shadow. The fire came after.’
+‘For a fighter, Humphrey Brook, at the smithy.’
+‘For a healer, Marian Wade, at the gate, once you have been down there.’
+‘For locks, Pernel Pike, on the green.’
+‘For spells, Clarice Holt, in the church, once you have been down there.’
+An aim to take up: Ask Arannis what work is chalked on the board.
+You buy a minor potion of healing.
+Arannis is paid, and you take a minor potion of healing.
+You have 64 coin
+Buys minor potion of healing for 8 coin, kingsfoil for 6, alhuren for 6, rowan for 6, and more.
+Haggle with Arannis · unlikely · one try
+Healing herbs1 coin · 4 left · for wounds
+A prepared yarrow poultice2 coin · 2 left · for wounds
+An antidote3 coin · 2 left · against poisoned or poison
+Pay 5 coin to teach you to read the woods1h
+Sell…
+You pay 18 coin (64 left)
+## 20 {"key":"Escape"} | talk at Arannis's house
+Ask what work there is
+, for you
+Ask about the old woodsyou know it from what you saw at Grovewatch green
+To the founder's vault
+Something else…
+## 21 {"act":"talk:more"} | talk at Arannis's house
+Trade
+Ask who would come alongasked
+## 22 {"act":"talk:more"} | talk at Arannis's house
+Ask what work there is
+, for you
+Ask about the old woodsyou know it from what you saw at Grovewatch green
+## 23 {"act":"travel:region__s1_crypt_vault"} | explore at the founder's vault
+The founder’s vault
+By the crypt and the bone-house, to the founder’s vault: Day 1, 10:53 a.m.
+A stone man lies on a stone bed with his hands crossed.
+‘You have been here before,’ says a voice behind the broken wall. ‘Then you know the way up. I want to ask you for something small.’
+To the stair under the fallen stones
+Hear it outThe voice behind the wall
+Back to the bone-house
+Something else…Things and time
+In the Book: There is a voice behind the broken wall in the founder’s vault
+## 24 {"act":"regions1under__voice#talk"} | talk at the founder's vault
+The voice behind the wall
+Nobody you can see
+The voice behind the wall looks at you.
+You hear it out.
+‘The name of somebody living,’ says the voice. ‘I will give you one for it. Whoever keeps the way down had a name once.’
+Ask the voice behind the wall to go on
+Give it Myriil’s name
+Read it one off the floor: Osgyth of the mill
+Something else…
+## 25 {"act":"regions1under__voice/0:Talk/0:Read it one off the floor: Osgyth of the mill"} | explore at the founder's vault
+The founder’s vault
+It is quiet for a long time.
+‘Osgyth of the mill,’ says the voice. ‘We had all forgotten.’ It does not speak again.
+To the stair under the fallen stones
+Out to the church of Arawn
+Search here20m
+Back to the bone-house
+## 26 {"act":"exit:region__s1_ud"} | explore at the stair under the fallen stones
+The stair under the fallen stones
+The stair ends at a square timbered mouth, older than the woods above it, with FERRUMMONS cut into the beam.
+The rock round the adit mouth is scorched black for a long stride all round. Nothing has nested in the spoil the Delvers tipped over the ledge.
+From a ledge you look out over a hall that could hold the whole of Grovewatch. Its pillars go down past your light.
+Before you go in alone, ask Laucian Siannodel, at the stair under the fallen stones, to go with you.
+Talk to Laucian Siannodel
+More ways…
+Back to the founder’s vault
+## 27 {"act":"region__s1_ud_waiting#talk"} | talk at the stair under the fallen stones
+Laucian Siannodel
+A digger’s child of Grovewatch
+Laucian Siannodel nods to you, and says nothing until you do.
+Ask whether he would come down with you
+Back to the founder's vault
+## 28 {"act":"region__s1_ud_waiting/0:Talk/0:Ask Laucian Siannodel whether he would come down with you"} | talk at the stair under the fallen stones
+You ask Laucian Siannodel whether he would come down with you.
+‘I got this far alone,’ says Laucian Siannodel. ‘Not further. Take me down with you: 6 coin.’
+A human warrior of level 1, asking 6 coin
+Laucian Siannodel folds his clothes in any camp, and he stops for anyone in trouble on the road.
+Battleaxe 1d8+3 slashing · armour class 5 (lower is better), ring mail · 12 hit points
+Knows brawn, intimidation. Can defend, guard, cleave, second wind.
+Ask Laucian Siannodel to join the company6 coin
+## 29 {"act":"region__s1_ud_waiting/0:Ask Laucian Siannodel to join the company — 6 coin"} | talk at the stair under the fallen stones
+You ask Laucian Siannodel to join the company.
+‘Where are we going, then?’ says Laucian Siannodel, and shoulders his pack.
+Laucian Siannodel joins you.
+Ask about the old ore
+Ask why he came alone
+Into the old workings under the beeches by the way in
+You pay 6 coin (58 left)
+## 30 {"act":"exit:region__s1_ud_adit_mouth"} | explore at the adit mouth
+The adit mouth
+A timbered mouth is cut square into the rock at the back of the ledge.
+The Delvers dragged their star-iron out to daylight along this level. At the shaft head a wheel taller than a man stands over the drop.
+The claw marks on the floor of the adit all go backwards. Whatever is in there gives ground.
+Collect a string of star-iron beads
+To the aditShould be won
+Back to the stair under the fallen stones
+Something else…People, things and time
+Into the dungeon, floor 1 · In the Book: Floor 1, the adit level
+## 31 {"act":"region__s1_ud_adit_mouth_find0/0:Take"} | explore at the adit mouth
+You take a string of star-iron beads.
+Talk to Laucian Siannodel
+Something else…Things and time
+You each gain 6 experience: found a string of star-iron beads
+## 32 {"act":"exit:region__s1_ud_adit_adit"} | explore at the adit
+Laucian Siannodel
+The old wolf
+The adit
+The old wolf · a gaunt grey wolf that has made the old workings its den
+A grey wolf of the uplands.
+The adit runs straight into the hill, just high enough to walk upright. The wall beside the gallery between the adit and the crossing is carved all over, and the carving is thickest at the narrowest place.
+The old wolf stands its ground and watches you. Stay, and in a few minutes it will be on you.
+With nothing left to eat, the company will fight the worse.
+Hungry.
+Attack the old wolfShould be won
+Drive off the old wolf · likely
+Look closely at the carved wall
+Back to the adit mouth
+## 33 {"act":"region__s1_ud_adit_adit_dwellers/0:Attack"} | combat at the adit
+THE ADIT
+The old wolf stands against you.
+Laucian Siannodel reckons you should beat it, though not unhurt.
+It has 6 health and hits for 3 to 11. It could bring you down in one turn.
+You fall on the old wolf.
+The old wolf crouches to spring, ready to strike Laucian Siannodel next turn.
+Thurstan
+Engage
+Flee
+1 in 2 · ends the fight for all
+Fight by rounds
+## 34 {"act":"ability:melee"} | combat at the adit
+ROUND ONE
+·
+COMING UP
+You
+The old wolf
+Next → Laucian Siannodel, for 3 to 11
+lands darting stab
+Whole fight
+ROUND ONE
+The old wolf is about to spring at Laucian Siannodel. Hurt the old wolf for 2 or more, and it comes to nothing.
+GIVE THE COMPANY ITS ORDERS
+Company, strike
+Company, hold
+Company, strike: Current order · each strikes as they judge best, until it is your turn
+## 35 {"act":"ability:company_strike"} | combat at the adit
+down
+Laucian Siannodel uses Cleave on the old wolf, and it lands, for 9. The old wolf falls. Laucian Siannodel grins: ‘Got ’em!’
+The fight is won over the old wolf without a wound.
+You and Laucian Siannodel each gain 54 experience.
+STILL TO DO Bring the heart of the vein up out of the old workings under the beeches, from below the Delvers’ last gallery.
+Go on
+## 36 {"act":"onward"} | explore at the adit
+The adit
+Hungry.
+Coins lie heaped in a niche in the wall, green and stuck together, left there as an offering.
+Gather up the coins
+Look closely at the carved wall
+More ways…
+Back to the adit mouth
+You each gain 54 experience
+## 37 {"act":"region__s1_ud_adit_adit_coins/0:Gather up the coins"} | explore at the adit
+You take five coin.
+A niche in the wall is empty but for a ring of green where coins lay.
+Your candle burns low, with a few minutes left in it.
+Risk the carved wallThe wall beside the gallery between the adit and the crossing is carved all over, and the carving is thickest at the narrowest place. If it goes off: about 7 harm to Laucian Siannodel.Not looked at closely yet.
+Something else…People and things
+You gain 5 coin (63 now)
+## 38 {"act":"exit:region__s1_ud_adit_crossing/0:Look at the carved wall/0:Look closely"} | explore at the adit
+You look closely at the carved wall.
+There is a switch in the wall beside the gallery between the adit and the crossing, at the narrowest place, made to look like carving. A hand leaning there would push it in.
+Hungry. Wedge the switch so it cannot go in: needs trapwork.
+A blasting charge is wedged at the foot of the wall, a stone on its cut fuse.
+Push the switch
+Pelt the blasting charge from afarThe candle has a few minutes left: it will give out first.
+More ways…
+## 39 {"act":"exit:region__s1_ud_adit_crossing/0:Push the switch in with the pole's end, standing clear"} | explore at the adit
+The hidden switch goes off at the pole’s end: a pit opening, spent on nothing.
+The hidden switch is spent.
+Hungry. The candle is in its last minutes: light the next before you go on.
+Laucian Siannodel: light a torch
+To the crossing
+Something else…People and things
+## 40 {"act":"light:region__s1_ud_waiting_person__torch"} | explore at the adit
+Laucian Siannodel lights a torch.
+Hungry.
+Pelt the blasting charge from afar
+## 41 {"act":"exit:region__s1_ud_adit_crossing"} | explore at the crossing
+The crossing
+Two galleries cross under a roof cut higher, to turn the tubs. Tools hang on a rack on the wall, rusted into one shape.
+A star cut in the rock points to the old stope, the way to the winding wheel.
+Hungry. In the air shaft is a fight you could fall in. Not yet seen: the head of the winze.
+To the head of the winze
+More ways…
+Out to the church of Arawn33m
+Back to the adit
+## 42 {"act":"exit:region__s1_ud_adit_winze_head"} | explore at the head of the winze
+Laucian Siannodel
+The bats
+The head of the winze
+The bats · Bat
+The bats are here, each a small brown body hung on leather wings with long finger-bones.
+A square hole drops through the floor in a corner.
+A rotted pouch lies under a fallen stone, and coins have run out of it like seed.
+Your candle burns down to nothing.
+Hungry.
+Attack the batsShould be won
+Down to the foot of the winze
+Gather up the coins
+Back to the crossing
+## 43 {"act":"region__s1_ud_adit_winze_head_dwellers/0:Attack"} | combat at the head of the winze
+THE HEAD OF THE WINZE
+Four bats stand against you.
+Laucian Siannodel reckons you should beat them, though not unhurt.
+They have 4 health among them and hit for 1 to 6. One of them could bring you down in one turn.
+You fall on the bats.
+Thurstan’s woodcraft: bats are the worse for sonic.
+Thurstan
+Engage
+Flee
+1 in 2 · ends the fight for all
+Fight by rounds
+## 44 {"act":"ability:company_strike"} | None at None
+ERROR Error: No choice ability:company_strike: ability:engage_time "Engage in active time" | ability:melee "Strike with the dagger" | ability:take_high_ground "Take the high ground" | ability:brides_due "Th
+
+## 45 {"act":"ability:melee"} | combat at the head of the winze
+ROUND ONE
+·
+THE HEAD OF THE WINZE
+COMING UP
+You
+Laucian Siannodel
+Bat 1
+Hits 4 in 5, for 6 to 9
+Bat 2
+Hits 4 in 5, for 6 to 9
+Bat 3
+Hits 4 in 5, for 6 to 9
+Bat 4
+Hits 4 in 5, for 6 to 9
+Thurstan
+Laucian Siannodel
+Whole fight
+You fall on the bats.
+The bats circle Laucian Siannodel, teeth bared, to come at once from both sides.
+YOUR TURN
+Bat 1, acting next
+4 in 5, for 6 to 9
+Bat 2
+4 in 5, for 6 to 9
+## 46 {"act":"ability:company_strike"} | combat at the head of the winze
+down
+→ Laucian Siannodel, 1 to 6
+→ Laucian Siannodel, 1 to 6
+→ Laucian Siannodel, 1 to 6
+3
+hurt
+You use The Bride’s Due on the bat. It takes 4 slashing damage. It falls. You take 1 slashing damage. Your armour is torn open.
+Attack with the dagger
+Company orders
+Fight on until something changes
+More…
+## 47 {"act":"ability:melee"} | combat at the head of the winze
+Hits 4 in 5, for 6 to 9
+Hits 4 in 5, for 6 to 9
+Hits 4 in 5, for 6 to 9
+4 in 5, for 6 to 9
+Bat 3, acting next
+4 in 5, for 6 to 9
+## 48 {"act":"ability:melee"} | combat at the head of the winze
+
+## 49 {"act":"ability:melee"} | combat at the head of the winze
+
+## 50 {"act":"ability:melee/region__s1_ud_adit_winze_head_dwellers_person_2"} | combat at the head of the winze
+You hit the bat with the dagger, for 6. It falls.
+Laucian Siannodel uses Cleave on the bat, and it lands, for 5. The bat falls. Another bat takes 4 slashing damage. That bat falls.
+The fight is won over the bats.
+You and Laucian Siannodel each gain 86 experience.
+WHAT IT COST You hurt, 1 taken · Laucian Siannodel unhurt
+STILL TO DO Bring the heart of the vein up out of the old workings under the beeches, from below the Delvers’ last gallery.
+Go on
+## 51 {"act":"onward"} | explore at the head of the winze
+The head of the winze
+Hungry.
+Gather up the coins
+Down to the foot of the winze
+Back to the crossing
+Something else…People and things
+You each gain 86 experience
+## 52 {"act":"exit:region__s1_ud_haulage_winze_foot"} | explore at the foot of the winze
+The foot of the winze
+The ladders end in a small chamber at the haulage level.
+A star cut in the rock points to the haulage way, the way to the walled stair.
+The Delvers loaded their ore here, and ate here between shifts. Each of them cut a name and a star in the wall of their hall.
+On the way into the haulage way the ground is scuffed where a body has lain a long while. Nothing there makes a sound.
+Hungry. In the haulage way is a fight you could fall in. Not yet seen: the ore bin.
+A boot stands by itself against the wall with coins packed into the toe.
+To the ore bin
+To the haulage way
+Back to the head of the winze
+Down to floor 2 · In the Book: Floor 2, the haulage level
+## 53 {"act":"exit:region__s1_ud_haulage_haulage"} | combat at the haulage way
+THE HAULAGE WAY
+The hollow-stalker stands against you.
+Laucian Siannodel reckons you would likely beat it, but you could fall. It is on you, but not yet round you.
+It has 20 health and hits for 9 to 24. It could bring you or Laucian Siannodel down in one turn.
+The hollow-stalker springs out at you.
+The hollow-stalker draws itself up, ready to strike Laucian Siannodel next turn.
+Thurstan
+hurt
+Laucian Siannodel
+Engage
+Flee
+sure, now · ends the fight for all
+Fight by rounds
+## 54 {"act":"ability:melee"} | combat at the haulage way
+ROUND ONE
+·
+COMING UP
+You
+The hollow-stalker
+The hollow-stalker
+Next → Laucian Siannodel, for 9 to 24
+lands leap at the throat
+Whole fight
+ROUND ONE
+The hollow-stalker is about to leap at Laucian Siannodel’s throat. That could bring Laucian Siannodel down. Hurt the hollow-stalker for 5 or more, and it comes to nothing.
+GIVE THE COMPANY ITS ORDERS
+Stopped: Laucian Siannodel could fall to the hollow-stalker’s next blow.
+Company, strike
+Company, hold
+Company, strike: Current order · each strikes as they judge best, until it is your turn
+## 55 {"act":"ability:company_strike"} | combat at the haulage way
+Next → Laucian Siannodel, for 2 to 7
+bite
+3
+Laucian Siannodel uses Cleave on the hollow-stalker, and it lands, for 5. The hollow-stalker’s armour is torn open. The hollow-stalker loses the leap at the throat it was gathering.
+The hollow-stalker bares its teeth at Laucian Siannodel.
+YOUR TURN
+Attack with the dagger: the hollow-stalker
+4 in 5, for 6 to 9
+Company orders
+Fight on until something changes
+everyone by their own tactics, you too
+More…
+## 56 {"act":"fight:through"} | combat at the haulage way
+ROUND TWO
+2
+badly hurt
+You strike at the hollow-stalker and miss.
+Laucian Siannodel hits the hollow-stalker with the battleaxe, for 6. Its armour is torn open.
+The hollow-stalker’s bite catches Laucian Siannodel, for 3.
+Pause combat
+## 57 {"act":"fight:through"} | None at None
+ERROR Error: No choice fight:through: onward "Go on"
+
+## 58 {"act":"onward"} | explore at the haulage way
+The haulage way
+The haulage runs on, straight as a rule, and the rail in it is iron here, not wood. A wire catches the light low across the gallery between the haulage way and the pump-room, at the height of an ankle.
+A star cut in the rock points to the Delvers’ hall, the way to the walled stair.
+Hungry. In the Delvers’ hall is a fight you could fall in. Not yet seen: the shaft bottom.
+Go over the wall with Laucian1h · an even chance · one tryThe torch has 20 minutes left: it will give out first.
+To the shaft bottom
+More ways…
+Back to the foot of the winze
+You each gain 138 experience · In the Book: The shift-board in the haulage gives the shifts in order: the star, then the pick, then the hammer
+## 59 {"act":"exit:region__s1_ud_haulage_shaft_bottom"} | explore at the shaft bottom
+The shaft bottom
+The shaft comes down into a stone-lined chamber.
+A star cut in the rock points to the haulage way, the way to the walled stair.
+‘My leg is broken,’ says Gilbert Thorne from a niche. ‘The others went on to the sealed stair.’
+Hungry. The cage in the shaft: the cage is at the bottom of the shaft, and the wheel that would bring it up will not turn; or by the chain, hand over hand: needs climbing or a coil of rope. In the Delvers’ hall is a fight you could fall in. Not yet seen: the ore bin.
+To the ore bin
+Collect a lump of star-iron
+To the Delvers’ hall20m
+Back to the haulage way
+## 60 {"act":"region__s1_ud_haulage_shaft_bottom_ore0#look"} | explore at the shaft bottom
+You take a lump of star-iron.
+‘We should have left them their tag,’ says Gilbert Thorne. ‘They rap on the rock for the man they are short, three and then two. Then they wait for him to answer. Do not answer. There is daylight in a jar under the wall, in their paymaster’s room.’
+Hungry.
+Ask Gilbert Thorne to come with you
+You each gain 3 experience: found a lump of star-iron · In the Book: What the Delvers walled in below their mine cannot bear the light of noon
+## 61 {"act":"exit:region__s1_ud_haulage_hall"} | explore at the Delvers' hall
+Laucian Siannodel
+The haulers
+The Delvers’ hall
+The haulers · Automaton
+The haulers are here: automatons. Each is a man-shaped engine of brass and iron plates.
+A fight: beyond you.
+A long hall cut in the rock, with benches of the same rock and a hearth at the end. In the end wall of the hall one stretch is boarded over with planks, nailed tight. The rest of the hall is bare rock.
+A star cut in the rock points to the long haulage, the way to the walled stair.
+They stand across the way, set there to keep it. Stay, and in 6 minutes they will be on you.
+Hungry. The torch is in its last minutes: light the next before you go on.
+Attack the haulersbeyond you
+Laucian Siannodel: light a candle
+More ways…
+Back to the shaft bottom
+In the Book: In the end wall of the hall one stretch is boarded over with planks, nailed tight
+## 62 {"act":"light:region__s1_ud_waiting_person__candle"} | explore at the Delvers' hall
+Laucian Siannodel lights a candle.
+Laucian Siannodel’s torch is put out.
+Stay, and in a few minutes the haulers will be on you.
+Hungry. The haulers here are beyond the company as it is; more hands, or more seasoning, first. Not yet seen: the stores.
+To the stores
+To the long haulagecould be lost
+## 63 {"act":"exit:region__s1_ud_haulage_haulage2/0:Go"} | combat at the long haulage
+THE LONG HAULAGE
+Two spiders and three rats stand against you.
+Laucian Siannodel reckons they are more than the company can take. They are on you, but not yet round you.
+They have 17 health among them and hit for 1 to 6. One of them could bring you or Laucian Siannodel down in one turn.
+The noble spiders spring out at you.
+The spider uses Venomous Bite on Laucian Siannodel. Laucian Siannodel takes 3 poison damage. Poison is in Laucian Siannodel’s blood. ‘That,’ says Laucian Siannodel, teeth set, ‘is going to hurt in the morning.’
+The rat’s gnawing bite misses Laucian Siannodel.
+The spider uses Venomous Bite on Laucian Siannodel. Laucian Siannodel takes 4 poison damage. Laucian Siannodel turns the worst of it aside.
+The rat’s gnawing bite misses Laucian Siannodel.
+The rat’s gnawing bite catches Laucian Siannodel, for 1.
+Thurstan’s woodcraft: rats are the worse for poison.
+Thurstan
+hurt
+3
+near death
+Engage
+Flee
+sure, now · ends the fight for all
+Fight by rounds
+## 64 {"act":"ability:flee"} | combat at the long haulage
+
+## 65 {"act":"ability:flee"} | combat at the long haulage
+
+## 66 {"act":"ability:second_wind"} | combat at the long haulage
+ROUND ONE
+·
+COMING UP
+Spider 2
+Spider 1
+→ Laucian Siannodel, 1 to 6
+Spider 2
+→ Laucian Siannodel, 1 to 6
+Rat 1
+→ Laucian Siannodel, 1
+Rat 2
+→ Laucian Siannodel, 1
+Rat 3
+→ Laucian Siannodel, 1
++2
+Whole fight
+ROUND ONE
+The spiders creep at Laucian Siannodel on their long legs, fangs out. That could bring Laucian Siannodel down.
+The rats dart at Laucian Siannodel’s ankles, teeth first. That could bring Laucian Siannodel down.
+GIVE THE COMPANY ITS ORDERS
+Stopped: Laucian Siannodel could fall to Spider 1’s next blow.
+Company, strike
+Company, hold
+Company, strike: Current order · each strikes as they judge best, until it is your turn
+## 67 {"act":"ability:flee"} | combat at the Delvers' hall
+THE DELVERS’ HALL
+Laucian Siannodel uses Flee. Laucian Siannodel gets away.
+You are clear of the fight.
+You and Laucian Siannodel are both on your feet.
+WHAT IT COST You hurt · Laucian Siannodel near death, 8 taken
+STILL TO DO Bring the heart of the vein up out of the old workings under the beeches, from below the Delvers’ last gallery.
+Go on
+## 68 {"act":"onward"} | explore at the Delvers' hall
+The haulers
+The Delvers’ hall
+Hungry. Laucian Siannodel: near death. The haulers are more than the company can take. Laucian Siannodel is hurt: rest before you go on into what you have not seen.
+Attack the haulersbeyond you
+Out to the church, for a bed47m
+More ways…
+Back to the shaft bottom
+## 69 {"act":"travel:region__s1_shrine"} | explore at the church of Arawn
+The church of Arawn
+By the bone-house and the crypt, to the church of Arawn: Day 1, 1:24 p.m.
+Hungry. What Laucian Siannodel asks of you will not wait that long.
+Give Laucian Siannodel two hours to go back to the wall2h
+Tell Laucian the wall will keepLaucian Siannodel
+Ask Avelina to join the companyAvelina Pendle · 3 coin
+Out of the dungeon
+## 70 {"act":"region__s1_ud_waiting/0:Talk/0:Give Laucian Siannodel two hours to go back to the wall"} | explore at the church of Arawn
+Laucian Siannodel comes back with a child’s shoe. ‘Mine,’ he says. ‘It was behind the hare.’
+Hungry. Laucian Siannodel is hurt: rest before you go on into what you have not seen.
+Take a palletDayereth · 1 coin · 15h 40m
+To the gate, for food
+## 71 {"act":"region__s1_priest/0:Take a pallet by the church's stove, and a bowl of what is in the pot — 1 coin"} | explore at the church of Arawn
+The company’s wounds are washed and bound, and you sleep long.
+‘Two days,’ says Laucian Siannodel, out of nothing. ‘He never could count.’ He is smiling.
+Wymond Fennick comes by.
+Avelina Pendle goes off home.
+Clarice Holt comes by.
+Wymond Fennick goes off home.
+You recover 1 HP (4 HP).
+Laucian Siannodel recovers 11 HP (12 HP).
+You are hungry: eat before you go on.
+Clarice Holt: to join the company
+Talk to Dayereth
+You pay 1 coin (62 left)

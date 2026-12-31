@@ -1,0 +1,930 @@
+## 0 begun | explore at the road into Grovewatch
+Over the hills
+The road into Grovewatch
+The road comes out from under the trees, in sight of Grovewatch in its clearing. You see its green and its fields, reed drying in ricks, and smoke from a dozen chimneys.
+A gatherer is sitting in the fork of an ash tree by the road. Two thin dogs go round and round the trunk. ‘They have been at this since it got light,’ she says. One of the dogs stops and looks at you.
+Your first goal
+Ask at the church of Arawn after the work in Grovewatch that others will not do.
+Set out to ask at the church
+Talk to the gatherer
+Face the dogs down · an even chance · one try
+Something else…People and time
+## 1 {"act":"origin__dogs/0:Make much of the two dogs"} | explore at the road into Grovewatch
+You crouch and hold out a hand. The two dogs sniff it in turn. Then they push in close and shove one another aside to be scratched.
+## 2 {"act":"origin__gatherer#talk"} | talk at the road into Grovewatch
+The gatherer
+A woman in the fork of an ash tree
+A gatherer is sitting in the fork of an ash tree by the road. Two thin dogs go round and round the trunk. ‘They have been at this since it got light,’ she says. One of the dogs stops and looks at you.
+‘If you have a stick, use it,’ says the gatherer. ‘If you have a sausage, use that.’
+Take her basket and go
+, for you
+Throw the dogs a day’s food
+Leave her up the tree
+## 3 {"act":"origin__gatherer/0:Throw the dogs a day's food"} | talk at the road into Grovewatch
+A woman with bark on her sleeves
+You throw the dogs a day’s food.
+You throw it well up the bank, and they are on it before it stops rolling. The gatherer gets down with her eyes on them the whole way. She gives you a coin for the food. ‘It was the only sensible thing anybody has done this morning,’ she says, ‘and I count myself.’
+You give up a ration (1 left).
+Ask where she is going
+Set out to ask at the church
+You gain 1 coin (13 now) · In the Book: On the way into Grovewatch you gave two starved dogs your food, and a gatherer got down from her tree
+## 4 {"act":"origin__gatherer/0:Talk/0:Ask the gatherer where she is going"} | talk at the road into Grovewatch
+You ask the gatherer where she is going.
+‘To a chair at Arannis’s house, with my feet on the floor,’ she says. ‘Look for me there. I’m paying for your supper.’
+Ask again…
+## 5 {"act":"exit:region__s1_green"} | explore at Grovewatch green
+Grovewatch green
+A crack wide enough to lose a boot in runs across the green at Grovewatch. Above the last field the old woods come down, dark under the hill.
+Boot-prints cross the green to the church door. Fewer come back.
+Dayereth, who keeps the church, calls you over to its door. ‘A ranger! It has not gone far. Something flew up my crypt steps at me without a sound, and took the candle. Clear it out and keep all you can carry: the founder was buried with his silver.’
+Before you go in alone, ask Pernel Pike, at Grovewatch green, to go with you.
+Pernel Pike: to join the company6 coin
+To Arannis’s house
+More ways…
+Wait…
+In the Book: Grovewatch grew up where the land was good and the water near, and has lived by its fields ever since
+## 6 {"act":"exit:region__s1_taproom"} | explore at Arannis's house
+Arannis’s house
+Smoke from a fire in the middle of the floor goes up through the thatch. Bunches of herbs hang from the rafters.
+The tally-board hangs by the door, chalked with the Company’s work.
+Arannis, who keeps the house, points out Thamior. ‘That one is looking for work.’
+Talk to Arannis — ask about the crypt
+Thamior: whether he would come along
+Talk to the gatherer
+## 7 {"act":"origin__gatherer#talk"} | talk at Arannis's house
+The gatherer
+A woman with bark on her sleeves
+The gatherer turns to you.
+Ask whether she would come with you
+Sit with the gatherer
+Leave it there…
+## 8 {"act":"origin__gatherer/0:Talk/0:Sit with the gatherer"} | talk at Arannis's house
+You sit with the gatherer.
+She has paid for your supper before you sit down.
+‘They were somebody’s dogs once,’ says the gatherer. ‘You could see where the collars had been.’
+## 9 {"act":"origin__gatherer/0:Talk/0:Ask the gatherer whether she would come with you"} | talk at Arannis's house
+You ask the gatherer whether she would come with you.
+‘I spent the morning up a tree,’ says the gatherer. ‘Whatever you are going to do, it will be better than that. I’ll come.’
+An elf commoner of level 1, asking nothing
+The gatherer says a prayer over every meal, and she speaks when spoken to.
+Fist 1d2+1 bludgeoning · armour class 9 (lower is better), clothing · 1 hit points
+Can defend.
+Ask the gatherer to join the company
+## 10 {"act":"origin__gatherer/0:Ask the gatherer to join the company"} | explore at Arannis's house
+Arannis’s house
+‘Why not,’ says the gatherer. ‘It’s not as if anything is keeping me here.’
+The gatherer joins you.
+Talk to Arannis — ask about the crypt
+Set out for the crypt
+To Grovewatch green
+Thamior: whether he would come along
+## 11 {"act":"region__s1_traveller#talk"} | talk at Arannis's house
+Thamior
+Pilgrim
+‘A stranger!’ says Thamior. ‘Sit. Ask.’
+You ask Thamior whether he would come along.
+‘I walk from shrine to shrine. The gods have not said where to stop. If you are going anywhere, I would come along.’
+A human bard of level 1, asking 6 coin
+Thamior tries to convert everyone he meets, and he has a second plan ready before the first is tried.
+Dagger 1d4 piercing · armour class 4 (lower is better), studded leather armor · 6 hit points
+Knows lore, persuasion, performance. Can defend, inspire. Casts cure light wounds, silent image and detect secret doors.
+Ask Thamior to go on
+Ask Thamior to join the company6 coin
+Leave it there…
+## 12 {"act":"region__s1_traveller/0:Ask Thamior to join the company — 6 coin"} | talk at Arannis's house
+You ask Thamior to join the company.
+‘Where are we going, then?’ says Thamior, and shoulders his pack.
+Thamior joins you.
+Ask about the gods of this country
+Ask about the old woods
+Something else…
+You pay 6 coin (7 left)
+## 13 {"act":"region__s1_traveller/0:Talk/0:Ask Thamior about the old woods"} | talk at Arannis's house
+You ask Thamior about the old woods.
+‘The old boar broke a tusk on my friend’s spear,’ says Thamior. ‘Two winters ago. He walked home holding his side and was dead by the morning.’
+Ask where the friend liesThamior told you
+## 14 {"act":"region__s1_traveller/0:Talk/0:Ask Thamior where the friend lies"} | talk at Arannis's house
+You ask Thamior where the friend lies.
+‘The burners put him under a cold hearth in their clearing,’ says Thamior. ‘Nobody has burned there since.’
+Ask about Grovewatch
+## 15 {"act":"talk:leave"} | explore at Arannis's house
+Arannis’s house
+Talk to Arannis — ask about the crypt
+Set out for the crypt
+To Grovewatch green
+Talk to Thamior
+## 16 {"act":"exit:region__s1_green"} | explore at Grovewatch green
+Grovewatch green
+A crack wide enough to lose a boot in runs across the green at Grovewatch.
+To the church of Arawn
+Pernel Pike: to join the company6 coin
+More ways…
+## 17 {"act":"exit:region__s1_wood_edge"} | explore at the edge of the old woods
+The edge of the old woods
+Oak and holly come down to the last field of Grovewatch. A cart-track goes in under the trees, no wider now than a walker.
+Hare tracks come this far, and turn back.
+Out to Grovewatch green
+To the old ride
+Explore the old woods above Grovewatch, off its tracks
+More…1 of 3
+## 18 {"act":"company/0:Explore the old woods above Grovewatch, off its tracks"} | explore at the top field
+The top field
+Bells come over the hill.
+A red heifer has broken through the hedge and stands in the next field eating what is not hers, and will not be driven by one.
+An hour off the tracks has brought you to the top field, not far from the edge of the old woods.
+To Grovewatch green
+To the edge of the old woods
+Explore the old woods above Grovewatch, off its tracksLong-press again to repeat
+In the Book: The top field is off the edge of the old woods
+## 19 {"act":"region__s1_wx_haymaker_hayward#talk"} | talk at the top field
+The hayward
+A bounds-keeper walking the common
+The hayward sees one of his own people among you, and speaks first in the old tongue.
+Ask about the country round about
+Share a jest with the haywardlikely
+## 20 {"act":"region__s1_wx_haymaker_hayward/0:Talk/0:Share a jest with the hayward · Thamior tries it · likely"} | None at None
+ERROR Error: No choice region__s1_wx_haymaker_hayward/0:Talk/0:Share a jest with the hayward · Thamior tries it · likely: region__s1_wx_haymaker_hayward/0:Talk/0:Ask the hayward about the country round abou
+
+## 21 {"act":"region__s1_wx_haymaker_hayward/0:Share a jest with the hayward · Thamior tries it · likely"} | talk at the top field
+The hayward
+A bounds-keeper walking the common
+The hayward sees one of his own people among you, and speaks first in the old tongue.
+You share a jest with the hayward.
+The hayward laughs before you have done.
+Ask about the country round about
+To Grovewatch green
+The hayward thinks better of you · Share a jest with the hayward: made, Thamior’s performance 24 against 16
+## 22 {"act":"region__s1_wx_haymaker_hayward/0:Talk/0:Ask the hayward about the country round about"} | talk at the top field
+You ask the hayward about the country round about.
+‘Beasts won’t graze to the north, where there’s a row of fallen stones past the last field,’ says the hayward. ‘Folk from Grovewatch don’t go, but there’s a way, if you want it.’ And you are told it, gate by gate.
+Ask again…
+## 23 {"look":true} | talk at the top field
+
+## 24 {"act":"talk:more"} | talk at the top field
+Ask again about the country round about
+## 25 {"act":"travel:region__s1_green"} | explore at Grovewatch green
+The gatherer
+Thamior
+Pernel Pike
+Grovewatch green
+By the edge of the old woods, to Grovewatch green: Day 1, 10:15 a.m.
+Set out for the crypt
+To the church of Arawn
+Pernel Pike: to join the company6 coin
+## 26 {"act":"exit:region__s1_shop"} | explore at the gate of Grovewatch
+The gate of Grovewatch
+A gap in the paling where the road comes in, and a cart drawn up beside it under an awning.
+Thamior sees it first. The smallest weight bears the head of a king six hundred years dead. It still weighs true.
+Thamior sees it first. The prices on the tailboard have been rubbed out and written lower.
+Talk to Myriil — ask about the crypt
+To Grovewatch green
+More…1 of 4
+## 27 {"act":"exit:region__t107"} | explore at the country about Grovewatch
+The country about Grovewatch
+Birch and rowan on a slope, the light coming white through the leaves. A road crosses it, the only straight thing in sight.
+Look out over the country from here
+To the gate of Grovewatch
+## 28 {"act":"company/0:Look out over the country from here"} | explore at the country about Grovewatch
+You stand a while on the highest ground to hand and look out over the country, learning the lie of it: where the land rises and falls, where the water runs, what stands on it.
+Tap out a funeral march on the stones30m
+## 29 {"act":"company/0:Tap out a funeral march on the stones"} | explore at the country about Grovewatch
+Three knocks come back. A cold draught lifts the turf. A lead plate reads KEEP OUT.
+Dig down to the knocking (two hours)2h
+## 30 {"act":"company/0:Dig down to the knocking (two hours)"} | explore at the country about Grovewatch
+The last stone falls away. A road runs under the roots.
+Somebody in wedding clothes comes up the road at a walk. They put a pair of good shoes down in front of Thamior, with the toes in line, and go away again. Nobody speaks for a mile.
+To the buried toll road
+## 31 {"act":"exit:mintregionc107__mint_stone"} | explore at the buried toll road
+The buried toll road
+A toll road runs under the tree roots, down to the door of the Mint of Chalk.
+A lead plate says, ‘KEEP OUT, if you are fewer than four or below the tenth level. Go in, and Nera’s troops march on Grovewatch in six hours.’
+Myriil in Grovewatch can open a private stair down to the tide ledger: ask there about Nera.
+A calfskin ledger lies open by the road. Each sale Myriil makes in Grovewatch buys Nera a dead soldier.
+To the court of arrearsBeyond you
+To the country about Grovewatch
+## 32 {"act":"exit:mintregionc107__mint_1"} | explore at the court of arrears
+The court of arrears
+The dead are paid in this court, from rows of metal disks under little brass hands. One hand holds a frayed end of cart rope, and another wears a signet.
+‘The living are in the Court, arm the Black Spears!’ a voice calls from below.
+The bullion chute: Myriil can open it. The coin lift: coins in the well below hold the cage down.
+Slip the disk from the rope hand
+To the buried toll road
+To the sorting loft
+To the hall of six
+Into the dungeon, floor 1
+## 33 {"act":"company/0:Slip the disk from the rope hand"} | explore at the court of arrears
+The disk is a penny with a boy in a cart stamped on it. Round the edge runs a name: Myriil.
+Orders by the door: ‘Send the Black Spears to Grovewatch in six hours, the Salt Company in twelve, the winter widows in twenty-four. If its beacons are lit or it has fallen, turn on Fenkeep.’
+## 34 {"act":"company/0:Gather up what lies here, for Linden"} | explore at the court of arrears
+You gather up what lies here.
+You gather a ten-foot pole, a coil of rope, a lantern and a flask of lamp oil.
+Fill a lantern from a flask of lamp oil and light it
+Steal through the hall of sixlikely · one try · Thamior casts Silent Image · 1st-level slot · Thamior casts Silent Image · 1st-level slot
+More…1 of 2
+## 35 {"act":"company/0:Steal through the hall of six to the west vault · Thamior tries it · likely · one try"} | combat at the hall of six
+THE HALL OF SIX
+Six mummies stand against you.
+The gatherer reckons they are more than the company can take. It will be long: your weapons barely bite them; fire or radiant would serve better. They have not reached you yet.
+They have 252 health among them and hit for 2 to 14. One of them could bring the gatherer or Thamior down in one turn.
+Thamior fails the stealth check (d20 3 + dexterity 3 + stealth 2 = 8 against 11).
+The hounds come at you without a sound.
+The hawks come at you without a sound.
+Thamior casts Silent Image. Halfway through the hall of six, a foot finds loose stone, and what stands there turns toward the sound. The two hare officers come at you without a sound.
+Linden
+the gatherer
+Thamior
+Engage
+Flee
+sure, now · ends the fight for all
+Fight by rounds
+## 36 {"act":"ability:flee"} | combat at the hall of six
+
+## 37 {"act":"ability:flee"} | combat at the hall of six
+
+## 38 {"key":"Escape"} | combat at the hall of six
+
+## 39 {"act":"ability:engage_time"} | combat at the hall of six
+ROUND ONE
+·
+COMING UP
+You
+Mummy 1
+→ you, 2 to 14
+Mummy 2
+→ you, 2 to 14
+Mummy 3
+→ you, 2 to 14
+Mummy 4
+→ you, 2 to 14
+Mummy 5
+→ you, 2 to 14
+Mummy 6
+→ you, 2 to 14
+Whole fight
+The mummies throw their guard aside to come at you.
+GIVE THE COMPANY ITS ORDERS
+Stopped: You could fall to Mummy 1’s next blow.
+Company, strike
+Company, hold
+Company, strike: Current order · each strikes as they judge best, until it is your turn
+## 40 {"act":"ability:flee"} | combat at the court of arrears
+THE COURT OF ARREARS
+Thamior uses Flee. Thamior gets away.
+You are clear of the fight.
+The likeness before Thamior is gone.
+You, the gatherer and Thamior are all on your feet.
+WHAT IT COST You unhurt · the gatherer unhurt · Thamior unhurt
+STILL TO DO Clear the crypt under the church of Grovewatch.
+Go on
+## 41 {"act":"onward"} | explore at the court of arrears
+The gatherer
+The court of arrears
+To the buried toll road
+## 42 {"act":"exit:mintregionc107__mint_2"} | explore at the sorting loft
+The sorting loft
+This pay loft has two drain boards: reeds poke through one marked with waves, and water runs under the other.
+By the chutes: ‘West pays the hounds, east the hawks. Pay the hounds first and let them go: paying the hawks bars the west gate.’
+On the pit stair: ‘KEEP OUT. The keeper’s beasts hunt below, and come up behind.’
+The stair behind the drain: water covers the steps. The flooded stair: a drain board in the loft will empty it.
+Lift the board
+To the court of arrears
+Down to the sundial floor
+More…1 of 2
+## 43 {"act":"company/0:Lift the board above the running water"} | explore at the sorting loft
+A chain whips down. Water pours out of the stairwell. The stair is clear.
+A forger has chalked on the wall: ‘False pay office, down the drained stair. One false coin calls one company home. Fetch the harness from the thieves’ cut first.’
+Collect a wand of winter toll
+To the false pay office
+Down to the tide ledger
+More…1 of 3
+## 44 {"act":"company/0:Gather up what lies here, for Linden"} | explore at the sorting loft
+You gather up what lies here.
+You gather iron spikes, a potion of healing, a wand of winter toll and a ring of cold resistance.
+Fill a lantern
+Steal through the wind scooplikely · one try · Thamior casts Silent Image · 1st-level slot · Thamior casts Silent Image · 1st-level slot
+Leave it for now
+More…2 of 3
+## 45 {"act":"exit:mintregionc107__mint_office"} | explore at the false pay office
+The false pay office
+The trigger is glass, and so is the wand of Ice Storm in the drawer beneath.
+Scratched on the press: ‘One strike left in the die. Call one company back to the west vault with false pay, or strike gold for yourself.’
+Strike 300 gold for yourselfThis breaks the die. No company can be called back after it.
+To the sorting loft
+Down to the sundial floor
+More…1 of 2
+## 46 {"act":"company/0:Strike 300 gold for yourself"} | combat at the false pay office
+THE FALSE PAY OFFICE
+The brass bailiff stands against you.
+The gatherer reckons it is more than the company can take. It will be long: your weapons barely bite it. It has not reached you yet.
+It has 99 health and hits for 24 to 144. It could bring you, the gatherer or Thamior down in one turn.
+Three hundred gold pieces drop, your face on each, eyes shut. The bailiff lands, eye blazing.
+Linden
+the gatherer
+Thamior
+Engage
+Flee
+sure, now · ends the fight for all
+Fight by rounds
+## 47 {"act":"ability:engage_time"} | combat at the false pay office
+ROUND ONE
+·
+COMING UP
+You
+The brass bailiff
+Next → you, for 24 to 144 · disintegrate
+Whole fight
+The brass bailiff trains a thin green ray on you. Dust rises where it grazes the floor. That could bring you down.
+GIVE THE COMPANY ITS ORDERS
+Stopped: You could fall to the brass bailiff’s next blow.
+Company, strike
+Company, hold
+Company, strike: Current order · each strikes as they judge best, until it is your turn
+## 48 {"act":"ability:flee"} | combat at the sorting loft
+THE SORTING LOFT
+Thamior uses Flee. Thamior gets away.
+You are clear of the fight.
+You, the gatherer and Thamior are all on your feet.
+WHAT IT COST You unhurt · the gatherer unhurt · Thamior unhurt
+STILL TO DO Clear the crypt under the church of Grovewatch.
+Go on
+## 49 {"act":"onward"} | explore at the sorting loft
+The sorting loft
+A chain whips down.
+Down to the sundial floor
+More ways…
+Out to the buried toll road20m
+Back to the court of arrears
+You gain 300 coin (307 now)
+## 50 {"act":"travel:mintregionc107__mint_stone"} | explore at the buried toll road
+The buried toll road
+By the court of arrears, to the buried toll road: Day 1, 3:29 p.m.
+A toll road runs under the tree roots, down to the door of the Mint of Chalk.
+Set out for the crypt
+To the court of arrearsBeyond you
+To the country about Grovewatch
+Talk to Thamior
+Out of the dungeon
+## 51 {"act":"exit:region__t107"} | explore at the country about Grovewatch
+The country about Grovewatch
+Birch and rowan on a slope, the light coming white through the leaves.
+To the gate of Grovewatch
+To the buried toll road20m
+## 52 {"act":"exit:region__s1_shop"} | explore at the gate of Grovewatch
+The gate of Grovewatch
+A gap in the paling where the road comes in, and a cart drawn up beside it under an awning.
+Myriil sees you look at the wand, the boots, the ring and the belt. ‘From Fenkeep, and not for looking at.’
+Ask about the cryptMyriil
+To Grovewatch green
+Something else…People, ways and time
+## 53 {"act":"region__s1_merchant#talk"} | talk at the gate of Grovewatch
+Myriil
+The trader at the gate of Grovewatch
+Myriil sets down what she is doing.
+‘Well?’
+You ask Myriil about the crypt.
+‘If it is silver, I’ll buy it,’ says Myriil. ‘If it says whose it was, bring it after dark.’
+Ask about the calfskin ledger
+, for you
+Trade
+Something else…
+## 54 {"act":"region__s1_merchant/0:Talk/0:Ask about the calfskin ledger · Nera"} | talk at the gate of Grovewatch
+You ask about the calfskin ledger · Nera.
+‘Nera pays the Black Spears out of my till. I’ve opened you the bullion chute, down from the Court. Drain the bowl of her accounts, press this half seal into the mud, and they can’t march.’
+You take the merchant’s half seal.
+Ask who Nera is
+Tell Myriil of the hides by the door
+## 55 {"act":"region__s1_merchant/0:Talk/0:Ask who Nera is"} | talk at the gate of Grovewatch
+You ask who Nera is.
+‘She pays the dead,’ says Myriil. ‘Whoever’s face is on her pennies gets up and marches.’
+Trade
+## 56 {"act":"talk:trade"} | talk at the gate of Grovewatch
+You have 307 coin
+Buys chapel plate for 12 coin, grave rings for 8, a lump of star-iron for 8.
+Buy…
+Sell…
+## 57 {"act":"trade:buy"} | talk at the gate of Grovewatch
+Haggle with Myriilan even chance · one try
+A ration2 coin · 8 left
+A torch1 coin · 8 left · a light, burned in the using
+A candle1 coin · 6 left · a light, burned in the using
+A lantern7 coin · 2 left · a light; it burns lamp oil
+A flask of lamp oil1 coin · 6 left · a light, burned in the using
+A coil of rope1 coin · 4 left
+A crowbar3 coin · 2 left
+A ten-foot pole1 coin · 2 left
+A sack2 coin · 4 left · carries 4 more
+A bedroll1 coin · 3 left · to sleep in at a camp
+A waterskin2 coin · 3 left · water, to go below with
+Chalk1 coin · 4 left
+Iron spikes1 coin · 4 left · for climbing
+Bandages1 coin · 4 left · a tool of mending
+An oil firebomb2 coin · 3 left · used against a foe
+A scroll of comprehend languages10 coin · 1 left · spent in the using
+A wand of bless150 coin · 1 left · casts Bless, up to 5 times
+Boots of swiftness200 coin · 1 left · worn: Dexterity +2
+A ring of protection300 coin · 1 left · worn: 2 harder to hit
+Gauntlets of ogre power400 coin · 1 left · worn: Strength +2
+A belt of giant strength2500 coin · 1 left · worn: Strength +6
+Do a day’s work for Myriil8h
+## 58 {"act":"region__s1_merchant/0:Buy/0:An oil firebomb — 2 coin"} | talk at the gate of Grovewatch
+You buy an oil firebomb for the gatherer.
+Myriil is paid, and the gatherer takes an oil firebomb.
+You have 305 coin
+An oil firebomb2 coin · 2 left · used against a foe
+You pay 2 coin (305 left)
+## 59 {"act":"region__s1_merchant/0:Buy/0:An oil firebomb — 2 coin"} | talk at the gate of Grovewatch
+You have 303 coin
+An oil firebomb2 coin · 1 left · used against a foe
+You pay 2 coin (303 left)
+## 60 {"act":"region__s1_merchant/0:Buy/0:A ring of protection — 300 coin"} | talk at the gate of Grovewatch
+You buy a ring of protection for the gatherer.
+Myriil is paid, and the gatherer takes a ring of protection. It goes into the pack, not yet worn or in hand.
+You have 3 coin
+You pay 300 coin (3 left)
+## 61 {"act":"travel:region__s1_crypt"} | explore at the church of Arawn
+The church of Arawn
+You stopped short of the crypt to look.
+A long stone under a low roof: the altar of Arawn, King of Annwn. Offerings of reed are left here. The thatch lets rain in, and a bucket stands under the drip.
+Thamior sees it first. The god’s law is cut over the door in the old tongue. The mason has left out the ‘not’.
+The rafters run from door to altar, a stride apart. You could be across before Dayereth looked up.
+At Grovewatch green, a girl crosses the green with a basket of eels, her skirts soaked from rowing.
+Thamior stops at the threshold of the shrine, touches brow and lips, and says the old words to Arawn before going in.
+Ask about the cryptDayereth
+Down to the crypt
+Ask Avelina to join the companyAvelina Pendle · 3 coin
+In the Book: The shrine of Grovewatch is short of thatch, oil for its lamp and the bell for its empty frame
+## 62 {"act":"region__s1_hire_cleric_2#talk"} | explore at the church of Arawn
+‘I can close a wound and say the words over it,’ she says. ‘Here there is only scraping. Three coin, for the poor-box.’
+‘For that, I’ll go as far as you like,’ says Avelina Pendle.
+Avelina Pendle joins you.
+To Grovewatch green
+Talk to Thamior
+You pay 3 coin (none left)
+## 63 {"act":"company/0:Fill a lantern from a flask of lamp oil and light it"} | explore at the church of Arawn
+You fill a lantern and test its wick. Ready for the dark.
+You fill a lantern and light it.
+You no longer carry a flask of lamp oil.
+## 64 {"act":"exit:region__s1_crypt"} | explore at the crypt
+The crypt
+Low vaults on thick pillars.
+There are droppings by the way to the bone-house, full of fur. Whatever is in there has eaten today.
+To the bone-houseEasily won
+Search here20m
+Back to the church of Arawn
+## 65 {"act":"company/0:Search here"} | explore at the crypt
+You search the crypt. You find nothing but what you can already see.
+Wait…
+## 66 {"act":"exit:region__s1_crypt_bones"} | explore at the bone-house
+The gatherer
+Thamior
+Avelina Pendle
+The owl
+The bone-house
+The owl of the bone-house · an owl the size of a child, with a nest among the skulls
+The owl sits over the founder’s slab.
+Skulls rise to the roof on either side.
+The owl turns its head all the way round to look at you. Stay, and in a few minutes the owl of the bone-house will be on you.
+Attack the owl of the bone-houseEasily won
+Gentle the owl of the bone-houselikely · one try
+Feed the owl
+Back to the crypt
+## 67 {"act":"region__s1_crypt_foe/0:Feed the owl of the bone-house a day's food"} | explore at the bone-house
+You throw it well past the owl of the bone-house, and nothing there is looking at you any more.
+You give up a ration (none left).
+To the founder’s vault
+Attack the owl of the bone-house
+Something else…People, things and time
+## 68 {"act":"exit:region__s1_crypt_vault"} | explore at the founder's vault
+The founder’s vault
+A stone man lies on a stone bed with his hands crossed.
+A draught is coming through the broken wall.
+Your aim is met: now find out who is digging under Grovewatch.
+Gather up what lies hereheavy · half your pace
+To the stair
+Back to the bone-house
+Something else…People and things
+You gain 28 experience, the gatherer 25, Thamior 28, Avelina Pendle 28: found the founder’s vault under the church · In the Book: The vault under the church of Grovewatch is broken through into the old workings under the beeches
+## 69 {"act":"company/0:Gather up what lies here, for Linden"} | explore at the founder's vault
+You gather up what lies here.
+What you carry drags at you: you will go at half your pace until you set something down.
+You gather the founder’s grey cloak, a saint’s silver arm, a silver-bound psalter, a silver censer on its chains and a marble head.
+Your aim waits: find out who is digging under Grovewatch. Your aim now: Take the founder’s things up to Myriil at the gate.
+You can carry no more: Myriil at the gate of Grovewatch buys such things.
+Talk to Thamior
+Search here20m
+More ways…
+You gain 37 experience, the gatherer 33, Thamior 37, Avelina Pendle 37: found a saint’s silver arm, found a silver-bound psalter, found a silver censer on its chains and found a marble head
+## 70 {"act":"exit:region__s1_ud"} | explore at the stair under the fallen stones
+The stair under the fallen stones
+The stair ends at a square timbered mouth, older than the woods above it, with FERRUMMONS cut into the beam.
+The rock round the adit mouth is scorched black for a long stride all round. Nothing has nested in the spoil the Delvers tipped over the ledge.
+The only tracks on the ledge are men’s. The rats’ runs bend wide of the adit mouth. Only at noon, when a thread of daylight reaches the ledge, do they cross it.
+From a ledge you look out over a hall that could hold the whole of Grovewatch. Its pillars go down past your light.
+A post-stone stands at the mouth of the workings, cut with marks in the old script.
+Read the marks on the post-stone
+To the founder’s vault
+Into the old workings
+More…1 of 2
+## 71 {"act":"region__s1_ud_makers/0:Read the marks on the post-stone"} | explore at the stair under the fallen stones
+Thamior reads the worn letters slowly, a finger on each line, until they make sense.
+The marks are the makers’ own, cut when the first seam was opened: who dug here, and what they believed lay below.
+They followed the veins of a pale ore they called star-iron into the roots of the fells, timbered their galleries with oak that has not rotted yet, and raised their ore in iron cages on counterweights. They held that the earth’s heart is a forge, and that whoever goes deep enough may stand beside the smith.
+Out to the church of Arawn
+In the Book: The Delvers made things in this country too, before the folk
+## 72 {"act":"exit:region__s1_ud_adit_mouth"} | explore at the adit mouth
+The adit mouth
+A timbered mouth is cut square into the rock at the back of the ledge.
+The Delvers dragged their star-iron out to daylight along this level. At the shaft head a wheel taller than a man stands over the drop.
+You can carry no more: Myriil at the gate of Grovewatch buys such things.
+Out to the stair
+To the aditWhat is in there may come at you as you go in. By the sound of it, what is in there is no match for you.
+Into the dungeon, floor 1 · In the Book: Floor 1, the adit level
+## 73 {"act":"exit:region__s1_ud_adit_adit"} | explore at the adit
+The adit
+The old wolf · a gaunt grey wolf that has made the old workings its den
+A grey wolf of the uplands.
+The adit runs straight into the hill, just high enough to walk upright.
+There is a switch in the wall beside the gallery between the adit and the crossing, at the narrowest place, made to look like carving. A hand leaning there would push it in. Thamior’s lore makes it out.
+The old wolf stands its ground and watches you. Stay, and in 7 minutes it will be on you.
+Wedge the switch so it cannot go in: needs trapwork.
+Attack the old wolfEasily won
+Pelt the blasting charge from afarIt could go wrong.The old wolf will not wait for it
+Gentle the old wolfan even chance · one try
+More…1 of 5
+## 74 {"act":"region__s1_ud_adit_adit_dwellers/0:Gentle the old wolf · an even chance · one try"} | explore at the adit
+You give your scent, your open hands, and time. The old wolf will know you again.
+Coins lie heaped in a niche in the wall, green and stuck together, left there as an offering.
+Look at a blasting charge
+To the adit mouth
+Risk the hidden switch — you go firstThe wall beside the gallery between the adit and the crossing is carved all over, and the carving is thickest at the narrowest place. If it goes off: about 7 harm to you. · Not looked at closely yet.
+More…1 of 6
+You gain 26 experience, the gatherer 24, Thamior 26, Avelina Pendle 26 · Gentle the old wolf: made, your woodcraft 20 against 13
+## 75 {"act":"exit:region__s1_ud_adit_mouth"} | explore at the adit mouth
+The adit mouth
+A timbered mouth is cut square into the rock at the back of the ledge.
+Out to the stair
+To the adit
+Out to the church of Arawn
+More…1 of 2
+## 76 {"act":"travel:region__s1_shrine"} | explore at the bone-house
+The bone-house
+You stopped short of the church of Arawn. Avelina Pendle asks something of you.
+Skulls rise to the roof on either side.
+Avelina Pendle has stopped where a hare is cut in the wall, under forty short marks. ‘My father cut hares on everything,’ she says. ‘He told us he was two days in here. Give me an hour with it.’
+To the crypt
+To the adit mouth
+To the founder’s vault
+Out of the dungeon
+## 77 {"look":true} | explore at the bone-house
+
+## 78 {"act":"company/0:Go over the wall with Avelina Pendle · an even chance · one try"} | explore at the bone-house
+You find a second hare, a better one, and a long way under it a third with no ears. ‘He cut that one in the dark,’ says Avelina Pendle.
+Out to the church of Arawn12m
+Talk to Thamior
+More ways…
+Back to the crypt
+Go over the wall with Avelina Pendle: missed, your perception 4 against 12
+## 79 {"act":"travel:region__s1_shrine"} | explore at the church of Arawn
+The church of Arawn
+By the crypt, to the church of Arawn: Day 1, 7:40 p.m.
+A long stone under a low roof: the altar of Arawn, King of Annwn.
+Dayereth listens at the trapdoor. ‘You have your silver, and I still have my lodger.’
+To the gate of Grovewatch
+Dayereth: what is under the stones
+Talk to Wymond Fennick
+## 80 {"act":"region__s1_priest#talk"} | talk at the church of Arawn
+Dayereth
+Priestess of the church of Arawn
+‘You’ll have your own church, out there,’ says Dayereth. ‘This one has walls.’
+You ask Dayereth what is under the stones.
+‘You know the way down,’ says Dayereth. ‘What the Delvers walled in below their mine cannot bear the light of noon. Their paymaster kept some of that light in a jar, to drive it back.’
+Tell Dayereth of the old workings under the beeches
+Work for Dayereth for your keep3h
+Something else…
+## 81 {"act":"region__s1_priest/0:Tell Dayereth of the old workings under the beeches"} | talk at the church of Arawn
+You tell Dayereth of the old workings under the beeches.
+Dayereth lights a lamp for whoever went to the old workings under the beeches before you.
+Ask about the shrine’s missing bellyou know it from what you saw at the church of Arawn
+## 82 {"act":"travel:region__s1_shop"} | explore at the gate of Grovewatch
+The gate of Grovewatch
+By Grovewatch green, to the gate of Grovewatch: Day 1, 8:07 p.m.
+The scales on the tailboard are kept bright.
+Myriil has news for you: ‘They say a light lies on the glass that slows whatever drinks it, and people stand in it alive. That is at Quell, in the Ghessil Uplands, by the west track off the charcoal-burners’ clearing.’
+At Grovewatch green, ‘None of this flour is Thia Siannodel’s,’ says Myriil. ‘The mill on the Grovewatch Water keeps too much back. The farms cart their corn a day further.’
+Three empty carts stand on Grovewatch green with nobody to drive them. Drovers have left a sprig of rowan on each seat.
+As you go, Dayereth has news for you: ‘They say a village is keeping a wake for the dragon that warmed it, and a buyer sits among the mourners. That is in the Kettlewarm dale, by the north track off the edge of the old woods.’
+With nothing left to eat, the company will fight the worse.
+Hungry.
+Sell a saint’s silver armMyriil · 32 coin
+To the church of Arawn, for food
+Talk to Myriil
+More ways…
+In the Book: They say a light lies on the glass that slows whatever drinks it, and people stand in it alive
+## 83 {"act":"region__s1_merchant#talk"} | talk at the gate of Grovewatch
+Myriil
+The trader at the gate of Grovewatch
+‘You have been under the stones,’ says Myriil, and finds the chalk. ‘What did you want most, down there?’
+Say you wanted more light
+Say you wanted more rope
+Say you wanted to be out of there
+Trade
+## 84 {"act":"talk:trade"} | talk at the gate of Grovewatch
+You have 0 coin
+Buys chapel plate for 12 coin, grave rings for 8, a lump of star-iron for 8.
+Sell a saint’s silver arm32 coin
+Sell the 4 things you found69 coin
+Sell a silver-bound psalter17 coin
+Sell a silver censer on its chains15 coin
+Sell a marble head5 coin
+Sell a ring of protection150 coin
+Sell the founder’s grey cloak50 coin
+Sell +1 plate mail150 coin
+Sell a +1 round shield103 coin
+Sell javelins of lightning150 coin
+Sell a +1 light warhammer102 coin
+Sell a shortbow7 coin
+Sell a bedroll1 coin
+Sell firewood1 coin
+Sell a flask1 coin
+Sell a candle1 coin
+Sell a dagger1 coin
+Sell studded leather armor15 coin
+Sell a musical instrument5 coin
+Sell a light warhammer2 coin
+Sell a holy symbol2 coin
+Sell clothing2 coin
+Sell a ten-foot pole1 coin
+Sell a coil of rope1 coin
+Sell a lantern3 coin
+Sell iron spikes1 coin
+Sell a wand of winter toll210 coin
+Sell a ring of cold resistance600 coin
+Sell the merchant’s half seal1 coin
+Buy…
+## 85 {"act":"trade:sell"} | None at None
+ERROR Error: No choice trade:sell: region__s1_merchant/0:Sell a saint's silver arm — 32 coin "Sell a saint's silver arm" | region__s1_merchant/0:Sell the 4 things you found — 69 coin "Sell the 4 things you 
+
+## 86 {"act":"region__s1_merchant/0:Sell the 4 things you found — 69 coin"} | talk at the gate of Grovewatch
+Myriil
+The trader at the gate of Grovewatch
+‘You have been under the stones,’ says Myriil, and finds the chalk. ‘What did you want most, down there?’
+You sell Myriil the things you found.
+Myriil looks over the things you found, one at a time, and counts out the coin for it.
+You go easier for what you have set down.
+You no longer carry a saint’s silver arm, a silver-bound psalter, a silver censer on its chains and a marble head.
+Your aim is met.
+You have 69 coin
+Buys chapel plate for 12 coin, grave rings for 8, a lump of star-iron for 8.
+Sell a ring of protection150 coin
+Sell the founder’s grey cloak50 coin
+Sell +1 plate mail150 coin
+Sell a +1 round shield103 coin
+Sell javelins of lightning150 coin
+Sell a +1 light warhammer102 coin
+Sell a shortbow7 coin
+Sell a bedroll1 coin
+Sell firewood1 coin
+Sell a flask1 coin
+Sell a candle1 coin
+Sell a dagger1 coin
+Sell studded leather armor15 coin
+Sell a musical instrument5 coin
+Sell a light warhammer2 coin
+Sell a holy symbol2 coin
+Sell clothing2 coin
+Sell a ten-foot pole1 coin
+Sell a coil of rope1 coin
+Sell a lantern3 coin
+Sell iron spikes1 coin
+Sell a wand of winter toll210 coin
+Sell a ring of cold resistance600 coin
+Sell the merchant’s half seal1 coin
+Buy…
+You gain 69 coin (69 now)
+## 87 {"act":"region__s1_merchant/0:Sell a ring of cold resistance — 600 coin"} | talk at the gate of Grovewatch
+You sell a ring of cold resistance to Myriil.
+Myriil looks a ring of cold resistance over and pays you 600 coin for it.
+You have 669 coin
+You gain 600 coin (669 now)
+## 88 {"act":"trade:more"} | talk at the gate of Grovewatch
+Haggle with Myriilan even chance · one try
+3 rations6 coin · 8 left
+A ration2 coin · 8 left
+A torch1 coin · 8 left · a light, burned in the using
+A candle1 coin · 6 left · a light, burned in the using
+A lantern7 coin · 2 left · a light; it burns lamp oil · you have no oil
+A flask of lamp oil1 coin · 6 left · a light, burned in the using
+A coil of rope1 coin · 4 left
+A crowbar3 coin · 2 left
+A ten-foot pole1 coin · 2 left
+A sack2 coin · 4 left · carries 4 more
+A bedroll1 coin · 3 left · to sleep in at a camp
+A waterskin2 coin · 3 left · water, to go below with
+Chalk1 coin · 4 left
+Iron spikes1 coin · 4 left · for climbing
+Bandages1 coin · 4 left · a tool of mending
+An oil firebomb2 coin · 1 left · used against a foe
+A scroll of comprehend languages10 coin · 1 left · spent in the using
+A wand of bless150 coin · 1 left · casts Bless, up to 5 times
+Boots of swiftness200 coin · 1 left · worn: Dexterity +2
+Gauntlets of ogre power400 coin · 1 left · worn: Strength +2
+A belt of giant strength2500 coin · 1 left · worn: Strength +6
+Do a day’s work for Myriil8h
+Sell…
+## 89 {"act":"region__s1_merchant/0:Buy/0:A ration — 2 coin"} | talk at the gate of Grovewatch
+You buy one ration from Myriil.
+Myriil hands over a ration.
+The company is no longer hungry.
+You have 667 coin
+2 rations4 coin · 7 left
+A ration2 coin · 7 left
+You pay 2 coin (667 left)
+## 90 {"act":"region__s1_merchant/0:Buy/0:A ration — 2 coin"} | talk at the gate of Grovewatch
+You have 665 coin
+A ration2 coin · 6 left
+You pay 2 coin for one ration
+## 91 {"act":"region__s1_merchant/0:Buy/0:A ration — 2 coin"} | talk at the gate of Grovewatch
+You have 663 coin
+A ration2 coin · 5 left
+## 92 {"act":"region__s1_merchant/0:Buy/0:Boots of swiftness — 200 coin"} | talk at the gate of Grovewatch
+You buy boots of swiftness for the gatherer.
+Myriil is paid, and the gatherer takes boots of swiftness. It goes into the pack, not yet worn or in hand.
+You have 463 coin
+You pay 200 coin (463 left)
+## 93 {"act":"talk:leave"} | None at None
+ERROR Error: No choice talk:leave: region__s1_merchant/0:Haggle with Myriil · Thamior tries it · an even chance · one try "Haggle with Myriil · Thamior tries it · an even chance · one try" | region__s1_merc
+
+## 94 {"key":"Escape"} | talk at the gate of Grovewatch
+Myriil
+The trader at the gate of Grovewatch
+‘You have been under the stones,’ says Myriil, and finds the chalk. ‘What did you want most, down there?’
+You sell Myriil the things you found.
+Myriil looks over the things you found, one at a time, and counts out the coin for it.
+You go easier for what you have set down.
+You no longer carry a saint’s silver arm, a silver-bound psalter, a silver censer on its chains and a marble head.
+Your aim is met.
+You sell a ring of cold resistance to Myriil.
+Myriil looks a ring of cold resistance over and pays you 600 coin for it.
+You buy one ration from Myriil.
+Myriil hands over a ration.
+The company is no longer hungry.
+You buy one ration from Myriil.
+Myriil hands over a ration.
+You buy one ration from Myriil.
+Myriil hands over a ration.
+You buy boots of swiftness for the gatherer.
+Myriil is paid, and the gatherer takes boots of swiftness. It goes into the pack, not yet worn or in hand.
+Say you wanted more light
+Say you wanted more rope
+Say you wanted to be out of there
+Ask how the store keeps
+## 95 {"key":"Escape"} | explore at the gate of Grovewatch
+The gate of Grovewatch
+Talk to Myriil
+Set out to Thia Siannodel’s mill about the toll
+## 96 {"act":"exit:region__s1_green"} | explore at Grovewatch green
+Grovewatch green
+Since you were last here
+‘I saw the Black Spears on the road! They’ll be here in two hours!’
+Set out for the millYou would come there after dark.
+Resolve to ask Arannis
+Into the old woodsYou would come there after dark.
+More ways…
+## 97 {"act":"exit:region__s1_wood_edge"} | explore at the edge of the old woods
+The edge of the old woods
+The trees are a black wall above the field.
+A room of green glass stands past the last field, in the flattened barley. It was not there when you went down.
+A saucer of milk stands by the path, for an older god than the church’s.
+Far off through the trees a candle is lit in a window, and then another beside it, and another, until there is a whole row of them. They burn very steadily.
+Richenda Hayward will come for 8 coin once one of your companions stays behind.
+To the millIt is night, and would be still when you came there.
+To the gates of Undley HouseIt is night, and would be still when you came there.
+Back to Grovewatch green
+In the Book: Candles are lit every night along the front of a great house in Grovewatch Park, and hardly anybody lives there
+## 98 {"act":"exit:regions1grows__field"} | explore at the flattened barley
+The flattened barley
+A room of green glass stands in the flattened barley. Its panes are warm. Through its small door are a bed and a chair.
+To the edge of the old woods
+Into the glass room
+To the church of Arawn, for a bed
+More…1 of 5
+## 99 {"act":"exit:regions1grows__glass_room"} | explore at the glass room
+The glass room
+The walls are glass, green as a bottle. The field shows through them, blurred.
+Out to the flattened barley
+To the smithy
+## 100 {"act":"company/0:Wait until first light"} | explore at the glass room
+‘Two days,’ says Avelina Pendle, out of nothing. ‘He never could count.’ She is smiling.
+Wait until first lightLong-press again to repeat
+Wait and watch6h 40m
+Yourself…
+More…2 of 2
+## 101 {"act":"exit:regions1grows__field"} | explore at the flattened barley
+The flattened barley
+A room of green glass stands in the flattened barley.
+The way out is by Grovewatch green, where something waits that you may not get past.
+To the edge of the old woods
+To the church of Arawn, for a bed
+To the smithy
+More…1 of 3
+## 102 {"act":"exit:region__s1_wood_edge"} | explore at the edge of the old woods
+The edge of the old woods
+The trees are a black wall above the field.
+To the millIt is night, and would be still when you came there.
+To the gates of Undley HouseIt is night, and would be still when you came there.
+To the old rideIt is night, and would be still when you came there.
+More…1 of 4
+## 103 {"act":"exit:region__way_kettlewarm"} | explore at the way to the Kettlewarm dale
+The way to the Kettlewarm dale
+The track goes on north into the Kettlewarm dale.
+To the edge of the old woodsIt is night, and would be still when you came there.
+Enter Kettlewarm1h · It is night, and would be still when you came there.
+To the church of Arawn, for a bed
+## 104 {"act":"exit:pkettlewarm__road"} | explore at the fell road above Kettlewarm
+The fell road above Kettlewarm
+The fell road comes over a shoulder of snow. Below it the dale is green, and steam stands on it. Across the head of the dale lies a hill of copper scale, with lanterns along it.
+Set out for the millIt is night, and would be still when you came there.
+To the way to the Kettlewarm dale1hIt is night, and would be still when you came there.
+To Brazier Square
+## 105 {"act":"exit:pkettlewarm__square"} | explore at Brazier Square
+Brazier Square
+Lanterns hang from every eave in the square. People carry loaves up the steps under the ribs, and come down empty-handed.
+Hettie Thurrow has a story to tell.
+Set out for the mill
+To the fell road above Kettlewarm
+To the flensers’ field
+More…1 of 2
+## 106 {"act":"pkettlewarm__hettie#talk"} | talk at Brazier Square
+Hettie Thurrow
+The Reeve of Kettlewarm
+A woman in a wool coat sits on an upturned bucket at the foot of the rib stair with a tin cup of tea. It is the Reeve’s shift, and she is keeping it exactly. ‘You came down the fell road in this,’ says Hettie. ‘Sit. Not there, that’s the mourners’ side.’
+Ask why a buyer from Gaunt is sitting the wake
+Ask why everyone keeps to twenty minutes at the Ribs
+Ask what she remembers of the Brazier
+Set out for the mill on the Grovewatch Water
+## 107 {"act":"pkettlewarm__hettie/0:Talk/0:Ask why a buyer from Gaunt is sitting the wake"} | talk at Brazier Square
+You ask why a buyer from Gaunt is sitting the wake.
+‘Because I sent for her,’ says Hettie. ‘Don’t look like that. I sent for her the second night, when I had worked it out.’ She puts down the cup.
+Ask Hettie Thurrow to go on
+Something else…
+## 108 {"act":"pkettlewarm__hettie/0:Talk/0:Ask what she remembers of the Brazier"} | None at None
+ERROR Error: No choice pkettlewarm__hettie/0:Talk/0:Ask what she remembers of the Brazier: speech:on "Ask Hettie Thurrow to go on" | pkettlewarm__hettie/0:Talk/0:Ask why everyone keeps to twenty minutes at 
+
+## 109 {"act":"speech:on"} | talk at Brazier Square
+Hettie Thurrow
+The Reeve of Kettlewarm
+A woman in a wool coat sits on an upturned bucket at the foot of the rib stair with a tin cup of tea. It is the Reeve’s shift, and she is keeping it exactly. ‘You came down the fell road in this,’ says Hettie. ‘Sit. Not there, that’s the mourners’ side.’
+You ask why a buyer from Gaunt is sitting the wake.
+‘Because I sent for her,’ says Hettie. ‘Don’t look like that. I sent for her the second night, when I had worked it out.’ She puts down the cup.
+You ask Hettie Thurrow to go on.
+‘The Apothecaries’ Hall of Gaunt pays three thousand crowns for a dragon. They have a crew. Quail is the buyer, and she has the manners to sit the wake first.’
+Ask Hettie Thurrow to go on
+Ask why everyone keeps to twenty minutes at the Ribs
+Set out for the mill on the Grovewatch Water
+Something else…
+## 110 {"act":"speech:on"} | talk at Brazier Square
+‘The crew come on the third morning and cut at dusk, when the wake is done.’ ‘Nobody has said it to my face yet. I’d take it as a kindness if you did, once.’
+Ask what she remembers of the Brazier
+Share a jest with Hettie Thurrowlikely
+Ask why a buyer from Gaunt is sitting the wake
+## 111 {"key":"Escape"} | explore at Brazier Square
+Brazier Square
+Set out for the millIt is night, and would be still when you came there.
+Resolve to ask at Arannis’s house about the empty carts
+To the RibsIt is night, and would be still when you came there.
+More ways…
+## 112 {"act":"exit:pkettlewarm__ribs"} | explore at the Ribs
+The Ribs
+The wall of her rises and falls so slowly that you have to look at a lantern to be sure.
+She lies across the head of the dale from the Ribs to the tail, a hill of scale the colour of old copper, with a village built into the folds of her. Her flank is warm to the hand all the way up. Her breath does not stir the loaves laid at her foot.
+The ribs rise round you like the roof of a barn.
+Talk to Dill Hartle
+Put an ear to her body
+Something else…Ways, people and time
+## 113 {"act":"pkettlewarm__body/0:Listen at it"} | explore at the Ribs
+You put an ear to her body, and hold your breath. There is nothing to hear from it.
+Take a shift at her side
+Something else…People and time
+## 114 {"act":"company/0:Take a shift at her side, as the village does"} | explore at the Ribs
+You sit on the warm stone with your back to a rib. Nothing happens. You are not sure what you expected. After twenty minutes a woman with a pie-dish comes to relieve you, and you give up the place to her, and feel a little foolish at how much you did not want to.
+Stay at her side for a full hour1h
+## 115 {"act":"company/0:Stay at her side for a full hour"} | explore at the Ribs
+The other households come and go. Dill stays on her stool. You stay where you are, and the lanterns burn lower, and when the cold of the stone comes up through your coat, you are almost asleep. Then, under the ribs, under the floor of your own breath, there is a sound. It is slow as a barn door in a wind. A long time goes by. Then it comes again.
+The company is weary, and will fight the worse until it sleeps.
+Resolve to ask Odalys Quail
+You gain 66 experience, the gatherer 60, Thamior 66, Avelina Pendle 66: sat an hour with a dragon and heard her heart · In the Book: Brazier’s heart beats
+## 116 {"act":"pkettlewarm__dill#talk"} | talk at the Ribs
+Dill Hartle
+A girl of eight
+A small girl sits on a stool at the foot of the ribs with a slate on her knees and a piece of chalk, and does not look up. ‘It’s not your shift,’ says Dill.
+Ask whether Dill talks to the Brazier
+Ask whether the Brazier is really dead
+Ask what she is counting
+Set out for the mill on the Grovewatch Water
+## 117 {"act":"pkettlewarm__dill/0:Talk/0:Ask what she is counting"} | talk at the Ribs
+You ask what she is counting.
+‘Nothing,’ says Dill. She turns the slate face down. ‘It’s mine.’
+Ask again what she is counting
+## 118 {"act":"pkettlewarm__dill/0:Talk/0:Ask whether the Brazier is really dead"} | None at None
+ERROR Error: No choice pkettlewarm__dill/0:Talk/0:Ask whether the Brazier is really dead: pkettlewarm__dill/0:Talk/0:Ask whether Dill talks to the Brazier "Ask whether Dill talks to the Brazier" | pkettlewa
+

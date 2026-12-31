@@ -331,6 +331,9 @@ All of it, batch by batch, is in [the news of r5](architecture/mission-22/beta/n
 - **No answer waits on a place not yet come to** (OR-13906): of the 29 that may wait, four would have changed an answer.
 - **A second trouble is told of the next day** (OR-14070), and it is known why the stories near a life go unheard: most lie past
   the edge of the first hex (OR-13850).
+- **Nobody says two things in one breath** (OR-14094): whoever has just answered puts their own question at a later press.
+- **Three blind plays of the painted page, and all three failed on a basic fault** (OR-14104 to OR-14109): Flee did nothing, an
+  order spent a power had once a day, and a failure was told as a success. Each wanted to go on, by 7 or 8 in ten.
 
 ## Next to land
 

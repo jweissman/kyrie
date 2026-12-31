@@ -1,0 +1,5 @@
+revision: 610724d3
+address: https://jweissman.github.io/kyrie/mono.html (deployed; built 2026-12-31T16:36:24.356Z)
+world: the page's own draw, the life made by --creation 1231a
+render: painted
+viewport: 1280x800

@@ -1,0 +1,464 @@
+## 0 begun | explore at the road into Grovewatch
+Over the hills
+The road into Grovewatch
+The road comes out from under the trees, in sight of Grovewatch in its clearing. You see its green and its fields, reed drying in ricks, and smoke from a dozen chimneys.
+A wool-wagon lies wrecked below the road. A tinker is pulling at the boards with both hands. ‘I am Quillathe Meliamne,’ she shouts up to you. ‘Paelias is under here, alive. I can hear knocking. I cannot lift it alone.’
+Set out to hire a crew, by Grovewatch green
+Talk to Quillathe Meliamne
+Get down and lift with Quillathe · likely · one try
+Run and fetch more hands40m
+## 1 {"act":"origin__wreck_friend#talk"} | talk at the road into Grovewatch
+Quillathe Meliamne
+A tinker
+‘Paelias is still under there,’ says Quillathe.
+Take the purse and go
+, for you
+Get down and lift with Quillathe · likely · one try20m
+Leave Quillathe digging
+## 2 {"act":"origin__wreck_friend/0:Get down and lift with Quillathe · likely · one try"} | talk at the road into Grovewatch
+You get down and lift with Quillathe.
+You get your back under it and lift together. Out from under it crawls Paelias, grey with dust, and laughing.
+Dust and splinters are still in Paelias’s hair.
+Set out to hire a crew, by Grovewatch green
+In the Book: On the way into Grovewatch you helped Quillathe Meliamne lift a wreck off Paelias, who came out unhurt · Get down and lift with Quillathe: made, brawn 10 against 10
+## 3 {"act":"exit:region__s1_green"} | explore at Grovewatch green
+Grovewatch green
+A crack wide enough to lose a boot in runs across the green at Grovewatch. Above the last field the old woods come down, dark under the hill.
+Dayereth, who keeps the church, calls you over to its door. ‘Something flew up my crypt steps at me without a sound, and took the candle. Clear it out and keep all you can carry: the founder was buried with his silver.’
+Pernel Pike: to join the company6 coin
+To Arannis’s house
+To the church of Arawn
+Something else…Ways
+In the Book: Grovewatch grew up where the land was good and the water near, and has lived by its fields ever since
+## 4 {"act":"region__s1_hire_thief#talk"} | explore at Grovewatch green
+‘I go up walls for a living,’ she says. ‘Down should be easier. Six coin.’
+Pernel Pike takes the coin as if it were a little less than she is worth.
+‘You’ll not regret it.’
+Pernel Pike joins you.
+Your aim is met.
+An aim you hold: Clear the crypt under the church of Grovewatch.
+Set out to clear the crypt, by the church of Arawn
+To the gate of Grovewatch
+Something else…Ways and time
+You pay 6 coin (9994 left)
+## 5 {"act":"exit:region__s1_shrine"} | explore at the church of Arawn
+The church of Arawn
+A long stone under a low roof: the altar of Arawn, King of Annwn. Offerings of reed are left here. The thatch lets rain in, and a bucket stands under the drip.
+The god’s law is cut over the door in the old tongue. The mason has left out the ‘not’.
+Pernel Pike sees it first. There is a new bolt on the trapdoor, on the upper side.
+Down to the crypt
+Talk to Dayereth
+Talk to Clarice Holt
+Something else…Things and time
+In the Book: The shrine of Grovewatch is short of thatch, oil for its lamp and the bell for its empty frame
+## 6 {"act":"region__s1_priest#talk"} | talk at the church of Arawn
+Dayereth
+Priestess of the church of Arawn
+‘What do you mean to do in Grovewatch?’ says Dayereth. ‘Folk do not come here for the thatch.’
+Tell Dayereth plainly what you mean to do
+Say you would rather not say
+Ask who would come along
+Trade
+## 7 {"act":"region__s1_priest/0:Talk/0:Tell Dayereth plainly what you mean to do"} | talk at the church of Arawn
+You tell Dayereth plainly what you mean to do.
+Dayereth puts the broom down and listens.
+You tell Dayereth you mean to win back your house’s money. Dayereth nods slowly.
+‘That is worth the walk,’ says Dayereth. ‘Come and tell me how it went.’
+Take a pallet1 coin · 8h · until 4:30 p.m.
+Down to the crypt
+## 8 {"act":"exit:region__s1_crypt"} | explore at the crypt
+The crypt
+It is pitch dark. Without a light you can see nothing.
+From the bone-house comes the click of a beak.
+Dark, a light to hand.
+Pernel Pike: light a candle
+To the bone-houseEasily won
+More…
+Back to the church of Arawn
+## 9 {"act":"light:region__s1_hire_thief_person__candle"} | explore at the crypt
+Pernel Pike lights a candle.
+Every drip in the bone-house is answered by a scrabble. Whatever is in there goes by its ears.
+Low vaults on thick pillars.
+Search here20m
+Look for something to eat1h
+## 10 {"act":"company/0:Search here"} | explore at the crypt
+You search the crypt. You find nothing but what you can already see.
+Wait…
+## 11 {"act":"exit:region__s1_crypt_bones"} | explore at the bone-house
+Pernel Pike
+The owl
+The bone-house
+The owl of the bone-house · an owl the size of a child, with a nest among the skulls
+The owl sits over the founder’s slab.
+Skulls rise to the roof on either side.
+The owl turns its head all the way round to look at you. Stay, and in a few minutes the owl of the bone-house will be on you.
+Attack the owl of the bone-houseEasily won
+Throw a stone past the owlThe owl of the bone-house · likely · one try
+Feed the owl of the bone-house a day’s food
+Back to the crypt
+## 12 {"act":"region__s1_crypt_foe/0:Attack"} | combat at the bone-house
+THE BONE-HOUSE
+The owl stands against you.
+It is no match for you.
+You fall on the owl.
+Gytha
+Engage
+Flee
+1 in 2 · ends the fight for all
+Fight by rounds
+## 13 {"act":"ability:melee"} | combat at the bone-house
+ROUND ONE
+·
+The owl
+down
+Whole fight
+ROUND ONE
+You hit the owl with the dagger, for 5. It falls. You stand over it a moment, breathing hard.
+The fight is won over the owl without a wound.
+You and Pernel Pike each gain 41 experience.
+STILL TO DO Clear the crypt under the church of Grovewatch.
+Go on
+## 14 {"act":"onward"} | explore at the bone-house
+The bone-house
+There are grey feathers everywhere.
+The priest’s candle is in the owl’s nest.
+To the founder’s vault
+Collect the priest’s candle
+Back to the crypt
+Something else…Things and time
+You each gain 41 experience
+## 15 {"act":"region__s1_crypt_lost#look"} | explore at the bone-house
+You take the priest’s candle.
+Wait…
+## 16 {"act":"exit:region__s1_crypt_vault"} | explore at the founder's vault
+The founder’s vault
+A stone man lies on a stone bed with his hands crossed.
+A draught is coming through the broken wall.
+Your aim is met: now tell Dayereth that the crypt is quiet.
+Gather up what lies hereheavy · half your pace
+To the stair under the fallen stones
+Out to the church of Arawn22m
+Back to the bone-house
+You each gain 28 experience: found the founder’s vault under the church · In the Book: The vault under the church of Grovewatch is broken through into the old workings under the beeches
+## 17 {"act":"company/0:Gather up what lies here"} | None at None
+ERROR Error: No choice company/0:Gather up what lies here: travel:region__s1_shrine "Out to the church of Arawn" | company/0:Gather up what lies here, for Gytha "Gather up what lies here" | region__s1_crypt
+
+## 18 {"act":"company/0:Gather up what lies here, for Gytha"} | explore at the founder's vault
+The founder’s vault
+You gather up what lies here.
+What you carry drags at you: you will go at half your pace until you set something down.
+You gather the founder’s grey cloak, a saint’s silver arm, a silver-bound psalter, a silver censer on its chains and a marble head.
+Your aim waits: tell Dayereth that the crypt is quiet. Your aim now: Take the founder’s things up to Myriil.
+You can carry no more: Myriil at the gate of Grovewatch buys such things.
+Wait…
+Search here20m
+More ways…
+Back to the bone-house
+You each gain 37 experience: found a saint’s silver arm, found a silver-bound psalter, found a silver censer on its chains and found a marble head
+## 19 {"act":"travel:region__s1_shrine"} | explore at the bone-house
+The bone-house
+You stopped short of the church of Arawn. Pernel Pike asks something of you.
+Skulls rise to the roof on either side.
+The owl of the bone-house lies dead.
+Pernel Pike has stopped where a hare is cut in the wall, under forty short marks. ‘My father cut hares on everything,’ she says. ‘He told us he was two days in here. Give me an hour with it.’
+To the crypt
+Out to the church of Arawn
+To the founder’s vault
+## 20 {"act":"region__s1_hire_thief#talk"} | talk at the bone-house
+Pernel Pike
+A thatcher who has run out of roofs to mend
+Pernel Pike asked you: ‘My father cut hares on everything. He told us he was two days in here. Give me an hour with it.’
+Ask about her father
+Back to the crypt
+## 21 {"act":"region__s1_hire_thief/0:Talk/0:Ask Pernel Pike about her father"} | talk at the bone-house
+You ask Pernel Pike about her father.
+‘He went for salt, and came home without any,’ says Pernel Pike. ‘My mother never asked him about the salt.’
+Ask again…
+## 22 {"act":"place:came"} | explore at the crypt
+The crypt
+Low vaults on thick pillars.
+To the bone-house20m
+Talk to Pernel Pike
+Look for something to eat1h
+Back to the church of Arawn
+## 23 {"act":"exit:region__s1_crypt_bones"} | explore at the bone-house
+The bone-house
+Your hand meets bone, row on row, as high as you can reach.
+Pernel Pike’s candle burns down to nothing.
+Dark, a light to hand.
+Out to the church of Arawn12m
+Light the priest’s candle
+More…
+Back to the crypt
+## 24 {"act":"light:region__s1_crypt_lost"} | explore at the bone-house
+You light the priest’s candle.
+Skulls rise to the roof on either side.
+Tell Pernel Pike the wall will keep
+Go over the wall with Pernel Pike1h · an even chance · one try
+More ways…
+## 25 {"act":"company/0:Go over the wall with Pernel Pike · an even chance · one try"} | explore at the bone-house
+You find a second hare, a better one, and a long way under it a third with no ears. ‘He cut that one in the dark,’ says Pernel Pike.
+Wait…
+Search here20m
+Go over the wall with Pernel Pike: missed, your perception 4 against 12
+## 26 {"act":"travel:region__s1_shrine"} | explore at the church of Arawn
+The church of Arawn
+By the crypt, to the church of Arawn: Day 1, 11:57 a.m.
+A long stone under a low roof: the altar of Arawn, King of Annwn.
+Dayereth listens at the trapdoor to the quiet. ‘Thank you. The digging is lower down. Somebody took a dead miner’s tag off its hook in the Delvers’ hall. They are a man short, and they are coming up to Grovewatch for one. Hang it back, and they will put down their picks.’
+To the gate of Grovewatch
+To Arannis’s house
+To the smithy
+More…1 of 3
+In the Book: The bone-house under the church of Grovewatch is quiet again
+## 27 {"act":"travel:region__s1_shop"} | explore at the gate of Grovewatch
+The gate of Grovewatch
+By Grovewatch green, to the gate of Grovewatch: Day 1, 12:19 p.m.
+A gap in the paling where the road comes in, and a cart drawn up beside it under an awning.
+The smallest weight bears the head of a king six hundred years dead. It still weighs true.
+Myriil sees you look at the wand, the boots, the ring and the belt. ‘From Fenkeep, and not for looking at.’
+Sell a saint’s silver arm to Myriil32 coin
+To Grovewatch green
+More…1 of 4
+## 28 {"act":"region__s1_merchant/0:Sell a saint's silver arm — 32 coin"} | explore at the gate of Grovewatch
+Myriil looks a saint’s silver arm over and pays you 32 coin for it.
+You go easier for what you have set down.
+Your aim is met.
+An aim you hold: Find the dead miner’s tag, that has set them digging under Grovewatch.
+Set out to find the dead miner’s tagTo Grovewatch green
+To the smithy
+You gain 32 coin (10026 now)
+## 29 {"follow":"region__s1_ud_thing"} | explore at the gate of Grovewatch
+You make it your aim to find the dead miner’s tag.
+Sell Myriil the 3 things you found · 37 coin
+To the founder’s vault
+To Grovewatch green
+Something else…Ways, people and time
+## 30 {"act":"region__s1_merchant/0:Sell the 3 things you found — 37 coin"} | explore at the gate of Grovewatch
+Myriil looks over the things you found, one at a time, and counts out the coin for it.
+You no longer carry a silver-bound psalter, a silver censer on its chains and a marble head.
+Emeny Ashby: to join the company4 coin
+Something else…People, ways and time
+You gain 37 coin (10063 now)
+## 31 {"act":"travel:region__s1_crypt_vault"} | explore at the founder's vault
+The founder’s vault
+By the crypt and the bone-house, to the founder’s vault: Day 1, 1:05 p.m.
+A stone man lies on a stone bed with his hands crossed.
+‘You have been here before,’ says a voice behind the broken wall. ‘Then you know the way up. I want to ask you for something small.’
+To the stair under the fallen stones
+Hear it outThe voice behind the wall
+Back to the bone-house
+Something else…Things and time
+In the Book: There is a voice behind the broken wall in the founder’s vault
+## 32 {"act":"regions1under__voice#talk"} | talk at the founder's vault
+The voice behind the wall
+Nobody you can see
+The voice behind the wall looks at you.
+You hear it out.
+‘The name of somebody living,’ says the voice. ‘I will give you one for it. Whoever keeps the way down had a name once.’
+Ask the voice behind the wall to go on
+Give it Myriil’s name
+Read it one off the floor: Osgyth of the mill
+Something else…
+## 33 {"act":"speech:on"} | talk at the founder's vault
+You ask the voice behind the wall to go on.
+‘Say it, and the way is open.’
+Give it your own name
+Give it no name
+## 34 {"act":"regions1under__voice/0:Talk/0:Give it no name"} | talk at the founder's vault
+You give it no name.
+‘No,’ says the voice. ‘Go on down, then. Look at the grey render, and think of somebody.’
+To the stair under the fallen stones
+Ask again…
+## 35 {"act":"exit:region__s1_ud"} | explore at the stair under the fallen stones
+The stair under the fallen stones
+The stair ends at a square timbered mouth, older than the woods above it, with FERRUMMONS cut into the beam.
+The rock round the adit mouth is scorched black for a long stride all round. Nothing has nested in the spoil the Delvers tipped over the ledge.
+The last of the spoil, at the lip of the ledge, is not the same stone as the rest. It is black and glassy, fired like a potter’s glaze. The Delvers’ last gallery did not end in rock.
+From a ledge you look out over a hall that could hold the whole of Grovewatch. Its pillars go down past your light.
+Into the old workings under the beeches by the way in
+Talk to Laucian Siannodel
+Back to the founder’s vault
+Something else…Things
+## 36 {"act":"region__s1_ud_waiting#talk"} | talk at the stair under the fallen stones
+Laucian Siannodel
+A digger’s child of Grovewatch
+Laucian Siannodel stills his hands and waits.
+Ask whether he would come down with you
+## 37 {"act":"region__s1_ud_waiting/0:Talk/0:Ask Laucian Siannodel whether he would come down with you"} | talk at the stair under the fallen stones
+You ask Laucian Siannodel whether he would come down with you.
+‘I got this far alone,’ says Laucian Siannodel. ‘Not further. Take me down with you: 6 coin.’
+A human warrior of level 1, asking 6 coin
+Laucian Siannodel folds his clothes in any camp, and he remembers the names of other people’s children.
+Battleaxe 1d8+3 slashing · armour class 5 (lower is better), ring mail · 12 hit points
+Knows brawn, intimidation. Can defend, guard, cleave, second wind.
+Ask Laucian Siannodel to join the company6 coin
+## 38 {"act":"region__s1_ud_waiting/0:Ask Laucian Siannodel to join the company — 6 coin"} | talk at the stair under the fallen stones
+You ask Laucian Siannodel to join the company.
+‘Where are we going, then?’ says Laucian Siannodel, and shoulders his pack.
+Laucian Siannodel joins you.
+Ask about the old ore
+Ask why he came alone
+You pay 6 coin (10057 left)
+## 39 {"act":"region__s1_ud_waiting/0:Talk/0:Ask Laucian Siannodel why he came alone"} | talk at the stair under the fallen stones
+You ask Laucian Siannodel why he came alone.
+‘The others laughed at me,’ says Laucian Siannodel. ‘My mother swore the vein runs on under the bottom of it all. Nobody believed her.’
+Ask again why he came alone
+## 40 {"act":"exit:region__s1_ud_adit_mouth"} | explore at the adit mouth
+The adit mouth
+A timbered mouth is cut square into the rock at the back of the ledge.
+The Delvers dragged their star-iron out to daylight along this level. At the shaft head a wheel taller than a man stands over the drop.
+Collect a string of star-iron beads
+To the aditEasily won
+Back to the stair under the fallen stones
+Something else…People, things and time
+Into the dungeon, floor 1 · In the Book: Floor 1, the adit level
+## 41 {"act":"region__s1_ud_adit_mouth_find0/0:Take"} | explore at the adit mouth
+You take a string of star-iron beads.
+Talk to Laucian Siannodel
+Something else…Things and time
+You each gain 6 experience: found a string of star-iron beads
+## 42 {"act":"exit:region__s1_ud_adit_adit"} | explore at the adit
+Pernel Pike
+Laucian Siannodel
+The old wolf
+The adit
+The old wolf
+The old wolf stands its ground and watches you. Stay, and in 10 minutes it will be on you.
+It is pitch dark.
+Your candle burns down to nothing.
+Dark, a light to hand.
+Laucian Siannodel: light a torch
+Drive off the old wolf · Laucian tries it · likely
+Face the old wolf…
+Back to the adit mouth
+## 43 {"act":"light:region__s1_ud_waiting_person__torch"} | explore at the adit
+Laucian Siannodel lights a torch.
+The adit runs straight into the hill, just high enough to walk upright. There is a switch in the wall beside the gallery between the adit and the crossing, at the narrowest place, made to look like carving. A hand leaning there would push it in. Pernel Pike’s trapwork makes it out.
+You see a blasting charge and an offering of coins.
+Stay, and in 9 minutes the old wolf will be on you.
+Follow the old hands’ wear round the switch: needs insight.
+Attack the old wolfEasily won
+Push the switch in with the pole’s end, standing clear
+## 44 {"act":"region__s1_ud_adit_adit_dwellers/0:Attack"} | explore at the adit
+The fight is won without a wound: the old wolf has fallen.
+Coins lie heaped in a niche in the wall, green and stuck together, left there as an offering.
+Gather up the coins
+More ways…
+You each gain 36 experience
+## 45 {"act":"region__s1_ud_adit_adit_coins/0:Gather up the coins"} | explore at the adit
+You take five coin.
+A niche in the wall is empty but for a ring of green where coins lay.
+A blasting charge is wedged at the foot of the wall, a stone on its cut fuse.
+Pelt the blasting charge from afar
+You gain 5 coin (10062 now)
+## 46 {"act":"exit:region__s1_ud_adit_crossing/0:Look at the hidden switch/0:Look closely"} | explore at the adit
+You look closely at the hidden switch.
+There is a switch in the wall beside the gallery between the adit and the crossing, at the narrowest place, made to look like carving. A hand leaning there would push it in.
+Wedge the switch so it cannot go in
+More…1 of 5
+## 47 {"act":"exit:region__s1_ud_adit_crossing/0:Wedge the switch so it cannot go in"} | explore at the adit
+The hidden switch is made safe.
+To the crossing
+To the adit mouth
+More…1 of 3
+## 48 {"act":"exit:region__s1_ud_adit_crossing"} | explore at the crossing
+The crossing
+Two galleries cross under a roof cut higher, to turn the tubs. Tools hang on a rack on the wall, rusted into one shape.
+A star cut in the rock points to the old stope, the way to the winding wheel.
+To the air shaft
+To the head of the winze
+To the old stope
+More…1 of 4
+## 49 {"act":"exit:region__s1_ud_adit_stope"} | explore at the old stope
+The old stope
+The goblins
+The goblins are here.
+The vein was wide here, and the Delvers followed it up and down into a hall of their own making.
+A draft moves your light, steadily, toward the end of the chamber, where the rubble is heaped highest.
+A star cut in the rock points to the shaft head and the way down.
+The goblins here are no fight to begin as you are: you could fall in that fight; more hands, or more seasoning, first. Not yet seen: the head of the winze.
+To the crossing
+To the shaft headA hard fight: By the sound of it, you would likely beat what is in there, but you could fall. · What is in there may come at you as you go in.
+Draw out what is in the shaft headA hard fight: By the sound of it, you would likely beat what is in there, but you could fall. · What is in there may come at you as you go in.
+## 50 {"act":"region__s1_ud_adit_stope_dwellers/0:Ask the goblins to let you by · Laucian tries it · an even chance"} | explore at the old stope
+You talk it over with the goblins, and in the end you are let be.
+In the shaft head is a fight you could fall in. Not yet seen: the head of the winze.
+A cracked pot lies on its side against the wall, and coins have spilled from it across the floor.
+Gather up the coins
+To the shaft heada hard fight
+Back to the crossing
+Something else…People, ways and things
+You each gain 109 experience · Ask the goblins to let you by: made, Laucian Siannodel’s persuasion 18 against 13
+## 51 {"act":"region__s1_ud_adit_stope_coins/0:Gather up the coins"} | explore at the old stope
+You take nine coin.
+A cracked pot lies empty against the wall.
+Collect a lump of star-iron
+Something else…People and things
+You gain 9 coin (10071 now)
+## 52 {"act":"region__s1_ud_adit_stope_ore0/0:Take"} | explore at the old stope
+You take a lump of star-iron.
+Draw out what is in the shaft heada hard fight
+You each gain 3 experience: found a lump of star-iron
+## 53 {"act":"exit:region__s1_ud_adit_crossing"} | explore at the crossing
+The crossing
+Two galleries cross under a roof cut higher, to turn the tubs.
+To the air shaft
+To the head of the winze
+To the springA hard fight: By the sound of it, you could beat what is in there, but you may well fall. · What is in there may come at you as you go in.
+More…1 of 4
+## 54 {"act":"exit:region__s1_ud_adit_winze_head"} | explore at the head of the winze
+The head of the winze
+The bats · Bat
+The bats are here, each a small brown body hung on leather wings with long finger-bones.
+A square hole drops through the floor in a corner. Ladders lashed to its side go down, one below another, out of your light.
+A rotted pouch lies under a fallen stone, and coins have run out of it like seed.
+Attack the batsEasily won
+Down to the foot of the winze
+To the crossing
+## 55 {"act":"region__s1_ud_adit_winze_head_dwellers/0:Attack"} | explore at the head of the winze
+The fight is won without a wound: four bats have fallen.
+To the old stope
+You each gain 57 experience
+## 56 {"act":"company/0:Gather up what lies here, for Gytha"} | explore at the head of the winze
+You gather up what lies here.
+You take six coin.
+You gather a coil of rope and a torch.
+A rotted green pouch lies empty.
+Look at a damp notebook
+Wait a while
+More…1 of 3
+You gain 6 coin (10077 now)
+## 57 {"act":"region__s1_ud_adit_winze_head_notebook/0:Unstrap the notebook and read it"} | explore at the head of the winze
+A damp notebook, the last pages written small. ‘The cage is at the bottom and the wheel is rusted fast. Ebbe says a bar under the axle would free it. The ladders in the winze are sound as far as we went. Something lives in the props by the adit; it bit Edda.’
+The damp notebook lies open.
+Wait an hourThe torch has 10 minutes left: it will give out first.
+## 58 {"act":"region__s1_ud_adit_winze_head_left0#look"} | None at None
+ERROR Error: region__s1_ud_adit_winze_head_left0#look at the head of the winze, sought and not drawn (offered exit:region__s1_ud_haulage_winze_foot | region__s1_ud_adit_winze_head_left0#look | region__s1_ud
+
+## 59 {"act":"exit:region__s1_ud_haulage_winze_foot"} | explore at the foot of the winze
+The foot of the winze
+The ladders end in a small chamber at the haulage level.
+A star cut in the rock points to the haulage way, the way to the walled stair.
+The Delvers loaded their ore here, and ate here between shifts. Each of them cut a name and a star in the wall of their hall.
+On the way into the haulage way the ground is scuffed where a body has lain a long while. Nothing there makes a sound.
+You eat a ration (1 left).
+The torch is in its last minutes: light the next before you go on.
+A boot stands by itself against the wall with coins packed into the toe.
+Light a torch
+Gather up the coins
+More ways…
+Back to the head of the winze
+Down to floor 2 · In the Book: Floor 2, the haulage level
+## 60 {"act":"light:region__s1_ud_adit_winze_head_torch"} | explore at the foot of the winze
+You light a torch.
+In the haulage way is a fight you could fall in. Not yet seen: the ore bin.
+To the ore bin
+To the haulage way
+## 61 {"act":"region__s1_ud_haulage_winze_foot_coins#look"} | explore at the foot of the winze
+You take 35 coin.
+Laucian Siannodel’s torch gutters out.
+A boot lies on its side against the wall, empty.
+To the haulage wayA hard fightSomething lies in wait in there.
+More ways…
+You gain 35 coin (10112 now)
