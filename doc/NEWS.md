@@ -285,6 +285,19 @@ All of it, batch by batch, is in [the news of r5](architecture/mission-22/beta/n
   in play.
 - **Main's reds are mended** (OR-14016, OR-14018, OR-14019): a kept walk is now held to where it comes and to what was done, and no longer to a
   checksum of the whole world at every step, which every new building had broken.
+- **Somebody dying is heard out** (OR-13857, OR-13859): the page says how they lie and that they have not long, every answer to them is a
+  row, and whoever walks out without one has left them. A company that has turned to anybody hears them before the way on.
+- **The dark has one answer** (OR-13925): on to daylight, to a light that shows something, to one to be had, or what is in the way.
+- **A journey is offered only where it can be begun** (OR-13928), and the map says why any other cannot; an aim beyond the company
+  leads to the same hands from anywhere (OR-13926), and one followed into a site leads out again (OR-13941).
+- **Whoever is left bound is an aim** (OR-14017): the shepherd's boy in the hobs' pens and the mercer in the outlaws', once their
+  keepers are gone from the company.
+- **Somebody told of by name is found** where they were said to be, or said to be gone (OR-14020); a press that needs nothing takes an
+  inn's three stories along (OR-13910).
+- **Academies stand up as themselves** (OR-13881): courts, stairs, a library and a theatre, in three plans; no country has one yet.
+  A name on a plan is in its own room or beside it, rooms of a kind share one (OR-13882), and a phone sees more (OR-13883).
+- **The suite costs some seventy minutes less** (OR-13824): what two specs walked, one walks, each loss tried with its
+  old defect put back.
 
 ## Next to land
 
