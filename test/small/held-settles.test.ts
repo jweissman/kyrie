@@ -70,17 +70,21 @@ describe('what a placement held back has settled', () => {
     const unsaid = Tolled.read(await Tolled.start({ lazy: true, settles: false }));
     expect(unsaid).toMatchObject({ tolled: false, dear: false, open: true });
   }, 30000);
-  // Every kit that waits until it is neared, and whose people toll a road, says so.
+  // Every kit that may wait, until it is neared or through the first frame, and whose people toll a road, says so: an
+  // act done before it is in takes who tolls a road for settled (PendingPlacements.told).
   it('is said by every kit that may wait and tolls a road', () => {
     const kits = readdirSync('data/kits').filter(k => existsSync(`data/kits/${k}/kit.json`)), tolling: string[] = [];
+    const said: Record<string, KitManifest['settles']> = {
+      'raider-hold': [{ when: { folk: 'outlaws' }, fact: 'tolls($folk.band, ?road)' }],
+      'toll-road': ['tolls($keepers.keepers, ?post)'] };
     for (const k of kits) {
       const m = JSON.parse(readFileSync(`data/kits/${k}/kit.json`, 'utf8')) as KitManifest;
       const texts = readdirSync(`data/kits/${k}`, { recursive: true, encoding: 'utf8' }).filter(f => f.endsWith('.kyr'))
         .map(f => readFileSync(`data/kits/${k}/${f}`, 'utf8'));
-      if (m.lazy !== true || !texts.some(t => /Initially Assert tolls\(/.test(t))) { continue; }
+      if (!m.lazy || !texts.some(t => /Initially Assert tolls\(/.test(t))) { continue; }
       tolling.push(k);
-      expect([k, (m.settles ?? []).filter(s => s.startsWith('tolls('))]).toEqual([k, ['tolls($keepers.keepers, ?post)']]);
+      expect([k, m.settles]).toEqual([k, said[k]!]);
     }
-    expect(tolling).toEqual(['toll-road']);
+    expect(tolling.sort()).toEqual(Object.keys(said));
   });
 });

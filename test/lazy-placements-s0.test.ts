@@ -1,6 +1,9 @@
 import { describe, expect, it } from 'bun:test';
 import { NodeBundleSource } from '../src/campaign/node-bundle-source';
 import { PendingPlacements } from '../src/campaign/pending-placements';
+import { PlayTool } from '../src/cli/play-tool';
+import { PresenterNode } from '../src/presentation/presenter-graph';
+import { ProcessNeeds, type Waited } from '../src/process/process-needs';
 import { Creation } from '../web/engine/creation';
 import { DrawnWorld } from '../src/composition/drawn-world';
 import { PlaySession } from '../src/session/play-session';
@@ -103,34 +106,64 @@ describe('the golden walk held back and whole', () => {
     }
   }, 300000);
   // What is near held through the first frame too (OR-7850), as the page begins a life: its first frame reads none of
-  // it, and it is taken up by the session's own step before the first command that may not go before it
-  // (PendingPlacements.first, OR-9363: here the third, the way down to someone not yet met), in the world's order (the
-  // page's between frames); the walk the same life, what the company could know at every step and its record byte for
-  // byte. Its people are painted after everyone else, as a far placement's (PendingPlacements.mayWait), so the faces
-  // are its own, and no one's changes on the way. With them the first town's goings-on (the pans, the sea-gate, the
-  // evening, the shore) and the raiders' hold, which wait only through the first frame (LazyUnit.frame), their
-  // tellers apart. The howe and the arcology wait on past the first act to the day their first hook may fire
-  // (ScenarioManifest.due, OR-9360), or until a place each binds is where the company stands or an act offered goes;
-  // and the price on the raiders, whose rules fire only where the company is, until that alone (KitManifest.due
-  // 'neared', OR-9513).
+  // it, and it is taken up by the session's own step before the first command that needs any of it
+  // (PendingPlacements.needs, OR-7850: here the way out of the adit, where none of it stands, the walk's first eleven
+  // acts done before it), in the world's order (the page's between frames); the walk the same life, what the company
+  // could know at every step and its record byte for byte. Its people are painted after everyone else, as a far
+  // placement's (PendingPlacements.mayWait), so the faces are its own, and no one's changes on the way. With them the
+  // first town's goings-on (the pans, the sea-gate, the evening, the shore) and the raiders' hold, which wait only
+  // through the first frame (LazyUnit.frame), their tellers apart. The howe and the arcology wait on past the first act
+  // to the day their first hook may fire (ScenarioManifest.due, OR-9360), or until a place each binds is where the
+  // company stands or an act offered goes; and the price on the raiders, whose rules fire only where the company is,
+  // until that alone (KitManifest.due 'neared', OR-9513).
   it('holds what is near through the first frame, and is the same life', async () => {
     const lazy = await heldBack(), framed = await WalkedFaces.of('frame');
     const near = ['factors', 'iscoedpans', 'iscoedgate', 'iscoedevening', 'iscoedshore', 'den', 'collegerider', 'raiders',
       'tinker4'],
-      due = ['arcology', 'boundhowe', 'price'];
+      due = ['arcology', 'boundhowe', 'price'], first = 'take-up:';
     expect(framed.held).toEqual(expect.arrayContaining([...near, ...due, ...lazy.held]));
-    const steps = framed.session.transcript.steps.map(s => s.command), taking = steps.findIndex(c => c.startsWith('take-up:'));
-    expect([steps.slice(0, taking), steps[taking]]).toEqual([['light_item(region__party_1__torch)',
-      'take_item(adit__bait,region__member_party_1)'], `take-up:${near.join(',')}`]);
-    // The howe and the arcology held to their day (OR-9360), each taken up by a step of its own before the command
-    // that would read it, the same life.
-    const later = steps.slice(taking + 1).filter(c => c.startsWith('take-up:'));
-    for (const id of due) { expect(later.some(c => c.slice('take-up:'.length).split(',').includes(id))).toBe(true); }
+    const steps = framed.session.transcript.steps.map(s => s.command);
+    const taking = steps.findIndex(c => c.startsWith(first));
+    expect([steps.slice(0, 2), steps[taking - 1]]).toEqual([['light_item(region__party_1__torch)',
+      'take_item(adit__bait,region__member_party_1)'], 'go(adit__end_of_the_old_drift,region__s1_adit_mouth)']);
+    // What is held to its day comes with it where that is needed there too, or later, before the command that would
+    // read it (OR-9360): the same life.
+    const later = steps.slice(taking).filter(c => c.startsWith(first)).flatMap(c => c.slice(first.length).split(','));
+    expect(steps[taking]!.slice(first.length).split(',')).toEqual(expect.arrayContaining(near));
+    expect(later).toEqual(expect.arrayContaining(due));
     expect(Object.keys(framed.faces).sort()).toEqual(Object.keys(lazy.faces).sort());
     expect(Object.entries(framed.faces).filter(([, f]) => f.length > 1)).toEqual([]);
     const known = (steps: unknown[]): unknown[][] => steps.map(s => [(s as unknown[])[0], (s as unknown[])[2]]);
     const was = known(lazy.steps);
     known(framed.steps).forEach((step, i) => expect([i, ...step]).toEqual([i, ...was[i] ?? []]));
     expect(JSON.stringify(framed.session.campaign.history)).toBe(JSON.stringify(lazy.session.campaign.history));
+  }, 300000);
+});
+// A drawn country's stories taken up one after another, the page asked for after each: every reading kept over a join
+// (OR-13895) is what it is worked out afresh, the ways and what bars them by the nodes' oracle, and what every aim
+// waits on by a copy of the module that was joined from none.
+const said = ({ calls, toward }: Waited) => JSON.stringify([calls, [...toward]]);
+describe('the readings kept as stories come into a country', () => {
+  it('are those of the country read afresh', async () => {
+    const o = PlayTool.parse(['--world', 's0', '--as', 'human/warrior/Wenna', '--frame']);
+    const { session } = (await PlayTool.start(o)).journey;
+    session.framed();
+    let was = new Map<string, Waited>(), kept = 0;
+    PresenterNode.oracle = true;
+    try {
+      for (const { id } of [...PendingPlacements.held(session.campaign)]) {
+        await session.command({ key: `take-up:${id}` });
+        const { module } = session.campaign, fresh = { ...module }, now = new Map<string, Waited>();
+        for (const aim of module.objectives ?? []) {
+          const waits = ProcessNeeds.of(module, aim, 'down');
+          expect([aim.id, said(waits)]).toEqual([aim.id, said(ProcessNeeds.of(fresh, aim, 'down'))]);
+          kept += Number(was.get(aim.id) === waits);
+          now.set(aim.id, waits);
+        }
+        was = now;
+        session.framed();
+      }
+    } finally { PresenterNode.oracle = false; }
+    expect(kept).toBeGreaterThan(was.size * 10);
   }, 300000);
 });

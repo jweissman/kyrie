@@ -1602,6 +1602,8 @@
     "packages/kyr-cartographer/test/shut-ways.test.ts": 37,
     "test/small/land-structures.test.ts": 13,
     "packages/kyr-cartographer/test/stand.test.ts": 89,
-    "test/small/place-pane.test.ts": 83
+    "test/small/place-pane.test.ts": 83,
+    "test/small/held-kinds.test.ts": 7,
+    "test/small/line-kept.test.ts": 4
   }
 }

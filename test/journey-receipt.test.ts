@@ -36,6 +36,10 @@ class Both {
     await host.handle({ kind: 'begin', campaign: 'world', seed: 'kite', origin: 'wanderer', party });
     // On the earned stage (OR-1245): the places set out for are the map's (charted).
     const earned = await host.handle({ kind: 'earn' }) as Frame;
+    // What the world held through the first frame is in before either sets out, in the same steps: a journey set out on
+    // as it comes in takes up all that is left in one, and the page between frames in two (PendingPlacements.parts).
+    const { up, session } = host as unknown as { up: EngineTakeUp; session: PlaySession };
+    await up.first(session);
     // The first journey is to a place its map had before the towns were told of. A frame's chart is laid when it is
     // asked for, no longer as the frame is made (OR-11326): asked for after them it offered four places more, and
     // every journey after the first went elsewhere, with neither the pikes nor the night on its roads.

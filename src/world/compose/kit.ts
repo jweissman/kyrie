@@ -54,8 +54,9 @@ export interface KitManifest {
   // What a placement held back has settled that others ask after before its modules are in, in the vocabulary of the
   // world (`tolls($keepers.keepers, ?post)`, its module's people by the module's own names for them): who tolls a road
   // is asked by the price of a meal in the towns it joins, whether whoever keeps the toll is made or not. It stands
-  // from the world's start (OR-11295).
-  settles?: string[];
+  // from the world's start (OR-11295). Where it turns on what the kit chose (a hold of outlaws tolls the road it
+  // watches, one of hobs does not), `when` says so.
+  settles?: (string | { when: Record<string, string>; fact: string })[];
 }
 export interface Kit { path: string; manifest: KitManifest; tables: Record<string, DeemValue> }
 

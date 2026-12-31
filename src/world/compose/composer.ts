@@ -59,7 +59,7 @@ export class Composer {
     return { kit: kit.manifest.id, id: request.id, bindings: named, choices, entities, modules,
       ...kit.manifest.declines ? { declines: kit.manifest.declines } : {},
       ...says && place ? { told: { place, says } } : {}, ...Composer.waits(kit),
-      ...Composer.settled(kit, request.id, named), ...tellers.length ? { tellers } : {} };
+      ...Composer.settled(kit, request.id, { named, choices }), ...tellers.length ? { tellers } : {} };
   }
   // Whether a placement of its kit may wait, and how long where it lies near (KitManifest.lazy, KitManifest.due).
   private static waits(kit: Kit): Pick<Placement, 'lazy' | 'due'> {
@@ -68,12 +68,14 @@ export class Composer {
     return { lazy: lazy === 'frame' ? 'frame' : true, ...due ? { due: due === 'neared' ? due : due.day } : {} };
   }
   // What it settles, of its own people as they will be named once installed and of what it is bound to.
-  private static settled(kit: Kit, id: string, bindings: Record<string, string>): Pick<Placement, 'settles'> {
+  private static settled(kit: Kit, id: string,
+    { named, choices }: { named: Record<string, string>; choices: Record<string, string> }): Pick<Placement, 'settles'> {
     const { lazy, settles } = kit.manifest;
-    if (!lazy || !settles?.length) { return {}; }
-    return { settles: settles.map(text => {
+    const facts = (settles ?? []).flatMap(s => typeof s === 'string' ? [s] : Composer.chosen(s.when, choices) ? [s.fact] : []);
+    if (!lazy || !facts.length) { return {}; }
+    return { settles: facts.map(text => {
       const fact = ModuleParser.predicate(Composer.exports(id, text)
-        .replace(/\?(\w+)/g, (_, slot: string) => bindings[slot]!));
+        .replace(/\?(\w+)/g, (_, slot: string) => named[slot]!));
       if (fact.kind !== 'call') { throw new Error(`Kit ${kit.manifest.id} settles ${text}, which is no fact`); }
       return fact;
     }) };
