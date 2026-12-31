@@ -48,7 +48,9 @@
 :root .shell .world-page.scale-scene .focus [data-slot="menu"] .choice-row.choice-row { display: block; min-height: 44px;
   padding: 11px 13px 11px 25px; white-space: normal; text-wrap: pretty; }
 :root .shell .world-page.scale-scene .focus [data-slot="menu"]
-  .choice-row.choice-row:not(.sel, :hover, :active, :focus-visible, [data-considered], [data-taken]) { background-color: transparent; }
+  .choice-row.choice-row:not(.sel, :hover, :active, :focus-visible, [data-considered], [data-taken]),
+:root[data-still] .shell .world-page.scale-scene .focus [data-slot="menu"]
+  .choice-row.choice-row:not(.sel, :active, :focus-visible, [data-considered], [data-taken]) { background-color: transparent; }
 /* Its words, its icon and what it costs or risks run on as one line of words. */
 :root .shell .world-page.scale-scene .focus .choice-row.choice-row > .row-label { display: inline; white-space: normal !important; }
 :root .shell .world-page.scale-scene .focus .choice-row.choice-row > .row-icons { display: inline; margin: 0; white-space: nowrap; }
@@ -86,6 +88,12 @@
   .world-page.scale-scene .world-body > .surface { bottom: 24dvh; }
   .world-page.scale-scene .world-body > .focus { left: 0; right: 0; bottom: 0; width: auto; border-radius: 0;
     min-height: 24dvh; max-height: calc(var(--vh) - var(--safe-t)); padding: var(--pane-t) var(--safe-r) var(--safe-b) var(--safe-l); }
+  /* A row is pressed to its edge, and so is all within the safe zone: its mark still under the name's first letter. */
+  .world-page.scale-scene .focus > .glance > .do-col { margin-inline: 0; }
+  :root .shell .world-page.scale-scene .focus [data-slot="menu"] .choice-row.choice-row { padding-inline: 16px 4px; }
+  :root .shell .world-page.scale-scene .focus [data-slot="menu"] .choice-row.choice-row > .row-mark { left: 0; }
+  .world-page.scale-scene .focus .lens .seen, .world-page.scale-scene .focus .focus-said,
+  .world-page.scale-scene .focus .look-line { margin-inline: 0; padding-inline: 0; }
   .world-page.scale-scene .surface .portraits { left: var(--safe-l); right: var(--safe-r); top: var(--safe-t); bottom: auto; }
   /* What came of the last act and is told nowhere else, in the painting's own corner as at a desk, under whoever is
      shown there: at the window's foot a long one had stood over the last row (DR-027). */

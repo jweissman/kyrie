@@ -103,8 +103,10 @@ class Newest {
           }
         }
       }
-      // All that is told, or three tenths of the screen, on a phone.
-      const room = !col || innerWidth > 899 || !cut || col.clientHeight >= innerHeight * 0.3 - 1;
+      // All that is told, or eight lines of it, on a phone: a longer telling is read in its own room, and the painting
+      // over it and the rows under it stay (OR-13798).
+      const line = col ? parseFloat(getComputedStyle(col).lineHeight) : 0;
+      const room = !col || innerWidth > 899 || !cut || col.clientHeight >= 8 * line - 1;
       return { half, room, head: !!col && col.scrollTop < 1,
         last: last ? { whole: !clipped(last), words: last.innerText.slice(0, 60) } : undefined,
         row: !!row && !clipped(row, false),

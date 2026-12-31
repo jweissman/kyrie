@@ -82,7 +82,8 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('the words of the resting page', () 
       expect(found).toEqual([]);
       expect(aims).toBe(1);
       // The reading itself: a line set on the painting is found.
-      await page.evaluate(() => { document.querySelector('.glance .do-list')!.insertAdjacentHTML('afterbegin', '<p>On nothing</p>'); });
+      await page.evaluate(() => { document.querySelector('.world-page')!.insertAdjacentHTML('beforeend',
+        '<p style="position: absolute; top: 90px; left: 40px; margin: 0">On nothing</p>'); });
       expect((await Grounds.bare(page)).join()).toContain('On nothing');
       expect(errors).toEqual([]);
       await page.close();

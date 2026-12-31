@@ -71,6 +71,13 @@ export class Rail {
     await Rail.aside(page, false);
     return said;
   }
+  // The town or the floor the place is in, which the menu says too.
+  static async where(page: Page): Promise<string> {
+    await Rail.aside(page, true);
+    const said = await page.locator('.aside-where').innerText();
+    await Rail.aside(page, false);
+    return said;
+  }
   // The book opened by the aim in the aside, at the notes (or, with no journal, the character's sheet, which has the
   // aims): false where it opens nothing (in the dark, in a fight, with no aim held and no journal: OR-11561).
   static readonly book = '.aside [data-choice="aside:aim"]';

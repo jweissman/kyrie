@@ -614,7 +614,8 @@ export class MonoDriver {
     if (key === 'm' && !await this.page.locator(tab).count()) {
       for (let i = 0; i < 4 && await this.page.locator('.sheet-menu').count(); i++) { await this.back(); }
     }
-    if (!await this.page.locator(tab).count()) {
+    // From the scene it is a row of the menu (OR-13798), which the press opens first.
+    if (key !== 'm' && !await this.page.locator(tab).count()) {
       // By the aim in the party's aside: the notes where the journal is earned, else the character's sheet; else by the
       // one menu's row for it (Your character, view:company: the backstage is the character, OR-1492, whose pack is on
       // its page).
