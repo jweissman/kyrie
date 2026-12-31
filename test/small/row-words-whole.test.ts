@@ -66,8 +66,8 @@ describe('a row\'s words', () => {
       return [/row-label"[^>]*>(.*?)<\/span><\/span>/s.exec(html)?.[1]?.replace(/<[^>]+>/g, ''),
         /row-aside"[^>]*>(.*?)<\/span>/s.exec(html)?.[1]];
     };
-    expect(drawn('Ask Hepzibah about Lem', true)).toEqual(['Ask Hepzibah about Lem', '· Gosse told you · asked']);
-    expect(drawn('Ask Hepzibah again about Lem', true, true)).toEqual(['Ask Hepzibah again about Lem', '· Gosse told you']);
-    expect(drawn('Ask Hepzibah about Lem', false)).toEqual(['Ask Hepzibah about Lem', '· Gosse told you']);
+    expect(drawn('Ask Hepzibah about Lem', true)).toEqual(['Ask Hepzibah about Lem', 'Gosse told you · asked']);
+    expect(drawn('Ask Hepzibah again about Lem', true, true)).toEqual(['Ask Hepzibah again about Lem', 'Gosse told you']);
+    expect(drawn('Ask Hepzibah about Lem', false)).toEqual(['Ask Hepzibah about Lem', 'Gosse told you']);
   });
 });

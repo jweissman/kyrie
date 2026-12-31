@@ -105,9 +105,15 @@ class Newest {
       }
       // All that is told, or eight lines of it, on a phone: a longer telling is read in its own room, and the painting
       // over it and the rows under it stay (OR-13798).
-      const line = col ? parseFloat(getComputedStyle(col).lineHeight) : 0;
-      const room = !col || innerWidth > 899 || !cut || col.clientHeight >= 8 * line - 1;
-      return { half, room, head: !!col && col.scrollTop < 1,
+      // It opens at the start of a paragraph: less the tail of an older one, let go at its head (--told-fit, OR-13765).
+      const line = col ? parseFloat(getComputedStyle(col).lineHeight) : 0, fitted = !!col?.style.getPropertyValue('--told-fit');
+      const room = !col || innerWidth > 899 || !cut || fitted || col.clientHeight >= 8 * line - 1;
+      const top = col && box ? box.top + (parseFloat(col.style.getPropertyValue('--cut-head')) || 0) : 0;
+      const tail = !!col && fitted && [...col.querySelectorAll('p')].some(p => {
+        const r = p.getBoundingClientRect();
+        return r.height > 0 && r.top < top - 2 && r.bottom > top + 2;
+      });
+      return { half, room: room && !tail, head: !!col && col.scrollTop < 1,
         last: last ? { whole: !clipped(last), words: last.innerText.slice(0, 60) } : undefined,
         row: !!row && !clipped(row, false),
         said: !cut || col.hasAttribute('data-above') || col.hasAttribute('data-more') };

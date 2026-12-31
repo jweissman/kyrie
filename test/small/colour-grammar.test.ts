@@ -79,7 +79,9 @@ describe('the colour grammar', () => {
   });
   it('marks a reply by its indicator, not by the colour of its words', () => {
     const talk = css('talk.css');
-    expect(talk).toMatch(/li\.marked > \.choice-row\.choice-row > \.row-mark \{ display: block/);
+    // Its mark is on its edge, as a place's row has it (OR-13765), and nothing of a talk's puts it away.
+    expect(css('place.css')).toMatch(/\.talk \.answer\)\s*\.choice-row\.choice-row > \.row-mark \{ left: 0/);
+    expect(talk).not.toMatch(/\.row-mark[^{}]*\{[^}]*display: none/);
     const gilt = [...ColourCensus.rules(talk)].filter(r => /replies/.test(r.selector)
       && /color:\s*var\(--(tone-|gold)/.test(r.body));
     expect(gilt).toEqual([]);

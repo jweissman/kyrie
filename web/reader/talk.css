@@ -47,83 +47,49 @@
   background: radial-gradient(ellipse at 50% 45%, rgba(239, 230, 209, .06), transparent 70%), var(--raised); }
 .sitter-emblem { width: 52%; height: auto; aspect-ratio: 1; fill: none; stroke: var(--accent-line); stroke-width: 1.2;
   stroke-linecap: round; stroke-linejoin: round; opacity: .8; }
-/* Who is spoken with, at the head of the black: their name in the title's type and what they are under it. */
+/* Who is spoken with, over what is said, as a place's name stands over its telling: their name in the title's type, and
+   what they are under it in the rows'. */
 .speaker { z-index: 3; display: flex; align-items: center; gap: 12px; box-sizing: border-box;
-  padding: 0 var(--menu-inset) 16px; background: var(--ground); }
+  padding: 0 var(--menu-inset) 10px; background: var(--ground); }
 .speaker .said-of { min-width: 0; }
 .speaker .n { margin: 0; font: var(--type-title); letter-spacing: 0; color: var(--ivory); text-wrap: balance; }
-.speaker .r { margin: 4px 0 0; font: 400 15px/1.4 var(--do); color: var(--dim); text-wrap: pretty; }
+.speaker .r { margin: 4px 0 0; font: var(--type-choice); font-weight: 400; color: var(--dim); text-wrap: pretty; }
 .speaker .seal { display: none; flex: none; width: 40px; height: 40px; padding: 8px; box-sizing: border-box;
   border: 1px solid var(--edge-strong); border-radius: 50%; fill: none; stroke: var(--accent-line); stroke-width: 1.4;
   stroke-linecap: round; stroke-linejoin: round; }
 
-.dialogue { height: var(--frame-h); display: flex; flex-direction: column; max-width: 50rem;
-  padding: var(--safe-t) var(--safe-r) var(--safe-b) clamp(24px, 4vw, 56px); }
-.lines { flex: 0 0 auto; max-height: 44%; min-height: 0; overflow-y: auto; overscroll-behavior: contain; margin: 0;
-  padding: 0 64px 14px 0; }
-/* Trading, the lines hold their room from the first: each purchase told above had pushed the counter down, and the
-   next touch bought what had moved under it (round 5). */
-.dialogue:has(.trading) .lines { height: 44%; }
-/* A line is a block of its own: the place's foot's .aim and .you, flex rows, had laid a new aim's label out as a column
-   three words high beside it (round 5). */
-.lines .line { display: block; margin: 0 0 .8em; animation: arrive var(--settle) var(--ease) both; }
-.lines .line.you { font: 500 12.5px/1.4 var(--do); letter-spacing: .06em; color: var(--accent); margin-top: 18px; }
-.lines .line.you::before { content: ''; display: inline-block; width: 6px; height: 6px; margin: 0 9px 1px 1px;
-  background: var(--accent); transform: rotate(45deg); }
+/* What is said, in one size, whoever says it and whatever comes of it; and under it what may be said back, at the
+   place's own distances (place.css). */
+.lines .line { display: block; margin: 0 0 8px; font: var(--type-tell-lead); color: var(--ivory);
+  animation: arrive var(--settle) var(--ease) both; }
+.lines .line:is(.you, .event, .tally) { color: var(--dim); }
+.lines .line.you { margin-top: 16px; }
+.lines > .line.you:first-child { margin-top: 0; }
 .lines .line.you.waiting::after { content: ' …'; }
-.lines .line.speech { font-size: 20.5px; line-height: 1.55; }
-.lines .line.telling, .lines .line.change { color: var(--ivory); }
-/* One family for everything the flow says (the owner, 29 November: speech, italic narration, and "a completely
-   different font" for what was got had been three faces): the told face, roman, throughout; a deed's line quieter. */
-.lines .line.event, .lines .line.tally { font: 400 18px/1.5 var(--told); color: var(--dim); }
 /* Things learned: plain words under a neutral label, no Atlas tone beside them; what is learnt is the Book's note,
    its pip on the Book's mark (the owner, 25 November, OR-513). */
-.lines .line.learned { padding: 4px 0; font: 400 18px/1.5 var(--told); }
-.lines .line.learned b { display: block; font: 500 10.5px var(--do); letter-spacing: .2em; text-transform: uppercase;
-  color: var(--dim); margin-bottom: 2px; }
-/* The next of things learned together goes on in the same block, under the one label. */
-.lines .line.learned.more { margin-top: -.8em; padding-top: 2px; }
-/* What can be chosen gives way and scrolls within itself, fading at its foot when there is more; the leave stays. */
-.dialogue .answer { flex: 0 1 auto; min-height: 0; display: flex; flex-direction: column; overflow: hidden;
-  border-top: 1px solid var(--edge-strong); padding: 14px 0 18px; }
-.dialogue .answer > .choosing { flex: 0 1 auto; min-height: 0; overflow-y: auto; padding-bottom: 18px;
-  mask-image: linear-gradient(to bottom, #000 calc(100% - 18px), transparent); }
-.dialogue .answer > .leave { flex: none; margin: 8px 0 0; list-style: none; padding: 0; }
-.replies { list-style: none; padding: 0; margin: 0; display: grid; gap: 6px; }
+.lines .line.learned b { display: block; font: inherit; color: var(--dim); }
+.dialogue .answer { margin: 14px 0 0; }
+/* The rows of both its lists are one menu, one distance apart; a row's second look opens over them all (place.css). */
+.dialogue .answer { display: flex; flex-direction: column; gap: var(--row-gap); }
+.dialogue .answer > .leave { display: contents; list-style: none; }
+.dialogue .answer > .choosing:empty { display: none; }
+.replies { list-style: none; padding: 0; margin: 0; display: grid; gap: var(--row-gap); }
 /* What the aim followed asks of them, in the aim's gold (see TalkStage.Reply). */
 /* Green, as the likeness marked as having something for you: what pays you to say (see Owed). */
-.replies.answers { margin: 0 0 14px; }
+.replies:is(.owed, .answers) { margin: 0 0 var(--row-gap); }
 /* Taking your leave is always there to be done, so it is drawn whole and quieter, never dashed: a dashed edge is what
    cannot be done (reader.css), and a jeweller's "Take your leave", the only thing to do there, had read as shut (the
    owner, 7 November). Where it is all there is to say, it is said as plainly as any answer. */
-/* A trader's counter: each ware a key that buys it, its price and how many are left. */
-.counter { margin: 0 0 16px; padding: 0 0 14px; border-bottom: 1px solid var(--edge); font: 400 14.5px/1.5 var(--do); }
-.counter .label { margin: 0 0 8px; color: var(--accent); display: flex; justify-content: space-between; gap: 12px; }
-.counter .label .purse { color: var(--dim); }
-.counter .wares { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fill,
-  minmax(220px, 1fr)); gap: 6px; }
-.counter .ware { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 2px 10px;
-  width: 100%; min-height: 48px; padding: 9px 12px; text-align: left; font: 500 14.5px/1.3 var(--do); }
-.counter .act.ware::before { display: none; }
-.counter span.ware { border: 1px dashed var(--edge); color: var(--faint); }
-.counter .ware .r { color: var(--dim); font: 400 12.5px var(--do); }
-.counter .ware .n i { font-style: normal; color: var(--dim); margin-right: 10px; font-size: 12px; }
-.counter .ware.dear, .counter .act.ware.shut { color: var(--faint); }
-.counter .ware .why { flex-basis: 100%; font-size: 12.5px; color: var(--faint); }
-.counter .ware.several { display: flex; border: 1px solid var(--edge); }
-.counter .ware.several .for { min-height: 36px; font-size: 13px; }
-.counter .buys { margin: 8px 0 0; color: var(--dim); font-size: 13.5px; }
-/* Someone who would join you, as they would come: their icon, not a colour (the owner, 15 November). */
-.recruit { margin: 0 0 16px; padding: 12px 14px; border: 1px solid var(--edge-strong);
-  box-shadow: inset 2px 0 0 var(--edge-strong); }
-.recruit .summary { margin: 0 0 4px; font: 500 15px var(--do); color: var(--ivory); }
-.recruit .like { margin: 4px 0; font: 400 15px/1.45 var(--told); color: var(--ivory); }
-.recruit .bearing, .recruit .skills-line { margin: 4px 0; color: var(--dim); font: 400 14px/1.45 var(--do); }
+/* The purse, said once over what it buys, and what they buy. */
+.trading > p { margin: 0 0 8px; font: var(--type-choice); font-weight: 400; letter-spacing: 0; text-transform: none;
+  color: var(--dim); }
+/* Someone who would join you, as they would come: in the rows' type, their icon and not a colour (the owner, 15
+   November). */
+.recruit { margin: 0 0 14px; }
+.recruit p { margin: 0 0 4px; font: var(--type-choice); font-weight: 400; color: var(--dim); }
+.recruit .summary { color: var(--ivory); }
 
-.close { all: unset; cursor: pointer; position: absolute; top: var(--safe-y, var(--safe-t));
-  right: var(--safe-x, var(--safe-r)); width: 44px; height: 44px; display: grid; place-items: center;
-  font: 300 28px/1 var(--do); color: var(--dim); z-index: 6; }
-.close:hover, .close:focus-visible { color: var(--accent); outline: none; }
 /* In a conversation, the book is a quiet mark beside the close. */
 .mode-talk .corner { right: calc(var(--safe-x, var(--safe-r)) + 48px);
   top: var(--safe-y, var(--safe-t)); width: 44px; min-height: 44px; padding: 0; justify-content: center;
@@ -139,7 +105,6 @@
   /* Hung in the band, the place at either side of them. */
   .sitter.hung > img { width: 100%; height: 100%; bottom: 0;
     --let-go: linear-gradient(90deg, transparent, #000 26%, #000 74%, transparent); }
-  .talk .dialogue { height: auto; max-height: calc(var(--frame-h) * .76); min-height: 0; overflow: hidden; }
   /* The band's foot darkened into the page's ground under it, the painter's credit on that. */
   .sitter::after { content: ''; position: absolute; inset: 0; pointer-events: none;
     background: linear-gradient(180deg, transparent 70%, rgba(7, 8, 10, .8) 100%); }
@@ -147,78 +112,32 @@
   /* Unpainted, no band at all: the conversation is the page, its emblem small beside the speaker's name. */
   .talk .sitter.unpainted { display: none; }
   .talk:has(.sitter.unpainted) .speaker .seal { display: block; }
-  .dialogue { width: 100%; max-width: 46rem; margin: 0 auto; padding: 20px var(--safe-r) var(--safe-b) var(--safe-l); }
+  .dialogue { width: 100%; max-width: 46rem; margin: 0 auto; padding: 0 var(--safe-r) 0 var(--safe-l); }
 }
-/* What else could be said, a touch away under the few things that are salient; trading apart from it. */
-.more-talk { margin: 10px 0 0; }
-.more-talk > summary { cursor: pointer; list-style: none; font: 500 12px/1 var(--do);
-  letter-spacing: .18em; text-transform: uppercase; color: var(--dim); padding: 10px 0; }
-.more-talk > summary::-webkit-details-marker { display: none; }
-.more-talk > summary:hover, .more-talk > summary:focus-visible { color: var(--accent); outline: none; }
-.more-talk[open] > summary { color: var(--ivory); }
-/* What a reply is to the company: the one indicator at its left, as on a led act (see Emphasis.within), of the tone
-   its speaker's likeness was drawn in for it (the owner, 12 November: a blue pip, and no blue reply to ask; a rose
-   pip, and the asking to join unmarked). Everything else about it neutral. */
-.ah-pane .act:has(> .prism-bar) { position: relative; }
-.ah-pane .act > .prism-bar { position: absolute; left: -1px;
-  top: -1px; bottom: -1px; width: 3px; background: var(--prism); border-radius: var(--radius) 0 0 var(--radius); }
-.trading .label { margin: 14px 0 8px; color: var(--accent); display: flex; justify-content: space-between; gap: 12px; }
-.trading .label:first-child { margin-top: 0; }
-.trading .label .purse { color: var(--dim); }
-/* On a phone the reply has the room under the leave (OR-67), the rail receded in a conversation (OR-503). */
-@media (max-width: 600px) {
-  /* And the reply takes whatever the rows leave, down to the foot. */
-  .shell.scene-full .mode-talk .talk .dialogue .lines { flex: 1 1 auto; }
-}
-
 @media (min-width: 1024px) and (orientation: landscape) {
   /* Who it is, what is said and what can be said back in the frame's menu column (OR-305), not a column of the page's
      own, within the safe zone; the black behind them runs to the page's head, its foot and its right edge, and the
-     place and whoever is spoken with have the rest of the page. */
-  .talk { --right-w: calc(var(--menu-w) + var(--safe-x, var(--safe-r))); --rows-b: 0px; display: grid; box-sizing: border-box;
-    grid-template: auto minmax(0, 1fr) / var(--menu-w); justify-content: end;
-    padding: calc(var(--safe-t) - 8px) var(--safe-x, var(--safe-r)) calc(var(--safe-b) - 12px) 0; }
-  .talk .dialogue { box-sizing: border-box; max-width: none; height: auto; max-height: 100%;
+     place and whoever is spoken with have the rest of the page. They stand on its foot, the last row where a place's
+     last row is (place.css), so that from page to page, and as they answer, the rows stay and the words go up. */
+  .talk { --right-w: calc(var(--menu-w) + var(--safe-x, var(--safe-r))); display: flex; flex-direction: column;
+    justify-content: flex-end; align-items: flex-end; box-sizing: border-box;
+    padding: calc(var(--safe-t) - 8px) var(--safe-x, var(--safe-r)) calc(var(--safe-b) - 14px) 0; }
+  .talk > .slot > .speaker { flex: none; width: var(--menu-w); }
+  .talk .dialogue { flex: 0 1 auto; min-height: 0; box-sizing: border-box; width: var(--menu-w); max-width: none;
     padding: 0 var(--menu-inset) 14px; }
 }
-/* The numbers a fold holds, beside its word (see TalkStage.span). */
-.more-talk > summary .fold-keys { margin-left: 10px; font: var(--type-key); letter-spacing: 0; color: var(--dim); }
-
 /* On a phone a sale says what it fetches: what cannot be undone is said at its second press (Armed), and had stood in
    the price's place. */
 @media (max-width: 600px) { .talk .trade-list .grave::after { content: none; } }
 
-/* A long counter (the one narrow exception to the four: the owner, 17 November): its rows a list that scrolls in the
-   menu's place, four and half the next in view, so it is seen that there is more, never paged. */
-.talk .trading .trade-list.scrolls { max-height: calc(var(--choice-h) * 4 + var(--choice-h) / 2); overflow-y: auto;
-  overscroll-behavior: contain; scrollbar-width: thin; }
-
 /* ---- OR-149 (the owner's playtest, 20 November, night): a conversation is talking to someone. One page that scrolls
    as one: what was said, newest last, and what you might say under it, in one flow; no box of its own that scrolls,
    no menu held apart at the foot. What you said is said, in the telling's own type ("You ask Owain how many head came
-   down."), not a label in capitals behind a diamond. No little marks: the rows' bars and key squares go, and the aim's
-   gold is the colour of the words. The map and the Book recede while it lasts. ---- */
+   down."), not a label in capitals behind a diamond. The map and the Book recede while it lasts. ---- */
 .talk .dialogue { display: block; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin;
   scroll-padding: 40px 0 28px; }
-.talk .dialogue .lines { flex: none; max-height: none; min-height: 0; height: auto;
-  overflow: visible; mask-image: none; padding: 0; }
-.talk .dialogue .answer, .talk .dialogue .answer > .choosing { flex: none; max-height: none; overflow: visible;
-  mask-image: none; }
-.talk .dialogue .answer { border-top: 0; padding: 10px 0 var(--rows-b, var(--safe-b)); }
-.talk .lines .line.you { font: 400 18px/1.55 var(--told); letter-spacing: 0; color: var(--dim); margin-top: 22px; }
-.talk .lines .line.you::before { display: none; }
-.talk .lines .line.speech, .talk .lines .line.telling { font: 400 20px/1.55 var(--told); color: var(--ivory); }
 .talk .replies .row-key, .talk .leave .row-key { display: none; }
-.talk .replies .choice-row { background: transparent; border-color: transparent; min-height: 0; padding: 6px 0; }
-/* A reply the atlas marks (the aim's next word, what teaches) has its indicator at its left, as every row has; its
-   words stay the ink of every reply (the owner, 24 November, OR-187: the aim's gold had been the words' colour, and
-   blue nowhere). A reply marked for nothing in particular stays bare, as the page's prose. */
-:root .talk .replies .choice-row.choice-row > .row-mark { display: none; }
-:root .talk .replies li.marked > .choice-row.choice-row > .row-mark { display: block; left: 2px; top: 10px; bottom: 10px; }
-.talk .replies .row-label { font: 400 18px/1.45 var(--told); color: var(--ivory); }
-.talk .replies .choice-row:hover .row-label, .talk .replies .choice-row:focus-visible .row-label { color: var(--accent); }
-.talk .replies .asked .row-label, .talk .replies .choice-row.shut.shut .row-label, .talk .leave > li:not(.way-on) .row-label { color: var(--dim); }
-.talk .replies.answers { border-left: 0; padding-left: 0; }
+.talk .replies .asked .row-label, .talk .replies .choice-row.shut.shut .row-label { color: var(--dim); }
 @media (min-width: 1024px) and (orientation: landscape) {
   .talk .dialogue { scroll-padding: 22px 0 14px; }
 }
@@ -229,9 +148,6 @@
   .speaker { padding-bottom: 8px; }
   .speaker .said-of { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 14px; }
   .speaker .r { margin: 0; }
-  .talk .lines .line { margin-bottom: .55em; }
-  .talk .lines .line.you { margin-top: 14px; }
-  .talk .dialogue .answer { padding-top: 0; }
 }
 /* Upright, the likeness above and the conversation under it are one page, scrolled as one. */
 @media (max-width: 1023px), (orientation: portrait) {
@@ -239,14 +155,14 @@
      place's painting cut off hard by the conversation (a strip of water under every talk on a phone). */
   .talk { overflow-y: auto; display: flex; flex-direction: column; box-sizing: border-box; height: var(--frame-h);
     border: 0 solid var(--ground); border-top-width: var(--page-safe-t, 0px);
-    border-bottom-width: var(--page-safe-b, 0px); scroll-padding-bottom: 14px; }
+    border-bottom-width: var(--page-safe-b, 0px); scroll-padding-bottom: 0; }
   /* The likeness a little over a quarter of the screen, giving way to what is said down to a face's height, so that a
      speaker's opening words and the four rows under them stand inside the safe zone before anything is scrolled
      (test/safe-zone-browser: Bask, painted now, had put Something else… 37 px past it at 390), and the page is not
      brought down past the face to show the last row (OR-11013: the wagoner's two paragraphs had put his likeness and
-     his name off the top as the talk began); and where little is said, taking what that leaves up to a little over half
-     the screen, so that the conversation stands at the foot. */
-  .sitter { flex: 1 1 28vh; height: auto; min-height: 132px; max-height: 56vh; }
+     his name off the top as the talk began); and where little is said, taking all that leaves, so that the conversation
+     stands at the foot, its last row where a place's last row is (place.css). */
+  .sitter { flex: 1 1 28vh; height: auto; min-height: 132px; }
   .sitter.unpainted { flex: none; min-height: 0; }
   /* Whoever is painted stands from the very top of the glass, and stays while what is said goes by beneath (OR-8557: on
      a phone the talk's own face had been scrolled away before it was seen; an old master had been a slit across the
@@ -261,20 +177,21 @@
   /* Their name is the first line of the page's ground under the likeness, a little over a row high, and stays with it
      as what is said goes by beneath; no rule is drawn under it, nor between it and the likeness (DR-527). Unpainted,
      it heads the page, the emblem beside the name. */
-  .speaker { position: sticky; top: calc(var(--page-safe-t, 0px) + 96px); flex: none; padding: 9px var(--safe-r) 6px var(--safe-l); }
+  .speaker { position: sticky; top: calc(var(--page-safe-t, 0px) + 96px); flex: none;
+    padding: 14px var(--safe-r) 8px var(--safe-l); }
   /* What goes by under it goes a line at a time, the telling's sign over it that more was said (foundations.css), never
      a line cut through its letters; and where the likeness has gone up with the page, at the head of the glass. */
   .talk[data-above] .speaker::after, .talk[data-above]:has(.sitter[data-goes])::before { content: ''; left: 0; right: 0;
     height: var(--cut-head, 14px); pointer-events: none; transform: scaleY(-1);
     background: var(--sign) no-repeat 50% calc(100% - 3px) var(--ground); }
-  .talk .speaker::after { position: absolute; top: 100%; }
+  /* (A pixel up: the tail of a hidden line's letter had shown at a part of one, under the name.) */
+  .talk .speaker::after { position: absolute; top: calc(100% - 1px); }
   .talk:has(.sitter[data-goes]) .speaker::after { display: none; }
   .talk[data-above]:has(.sitter[data-goes])::before { flex: none; position: sticky; top: 0; z-index: 1;
     margin-bottom: calc(-1 * var(--cut-head, 14px)); }
   .speaker .said-of { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 12px; }
-  .speaker .n { font: 400 18px/1.25 var(--do); }
   .speaker .r { margin: 0; }
-  .talk:has(.sitter.unpainted) .speaker { top: 0; }
+  .talk:has(.sitter.unpainted) .speaker { top: 0; margin-top: auto; }
   .talk:has(.sitter[data-goes]) .speaker { position: relative; top: auto; }
   /* By the same measure: their crown under the marks in the glass's corner, so near that they are most of the band
      across, and never so far off that they stand clear of its foot; in the middle, or against the edge a side is cut
@@ -286,7 +203,5 @@
   .sitter.in-place > img:not([data-cut]) { right: auto;
     left: calc(50% - (var(--left) + var(--right)) / 2 * var(--high) * var(--wide)); }
   /* The page's own foot is clear of the glass's already. */
-  .talk .dialogue { flex: none; max-height: none; overflow: visible;
-    padding-bottom: calc(var(--safe-b) - var(--page-safe-b, 0px) + 14px); }
-  .talk .dialogue .answer { padding-bottom: 0; }
+  .talk .dialogue { flex: none; overflow: visible; padding-bottom: calc(var(--safe-b) - var(--page-safe-b, 0px)); }
 }
