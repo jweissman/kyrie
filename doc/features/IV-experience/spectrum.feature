@@ -1220,3 +1220,8 @@ Feature: The Spectrum: the player descaled, a rendering option
     Spec: test/features/interface/spectrum-keys-line.pin.test.ts
     In: Interface › The Spectrum's keys said whole
     Test: leaves the line over them, in a fight, all the room there is under the rows
+
+  Scenario: says nothing in its console line in play, neither the hour nor what kind of page it is
+    Spec: test/features/interface/spectrum-frame.pin.test.ts
+    In: Interface › The Spectrum's frame
+    Test: says nothing in its console line in play, neither the hour nor what kind of page it is
