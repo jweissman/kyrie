@@ -473,3 +473,17 @@ Feature: Situations of participants, circumstances, interests, tensions and ways
     Status: closed (31 Dec, lent-lamp-1231): seen empty from the first visit, asked about once the company has been below, or
       begun by taking the lamp up; hung, it burns over the door, seen from the green after dark
     When: M22-beta, World
+
+  @OR-14077 @P2 @requirement
+  Scenario: Whoever keeps the village church has a story for a company home from below, and it ends as the company says
+    Wanted: of 68 stories near four led lives, 41 stood where a life of a hundred presses does not go, the man in the peat among
+      them (doc/design/2026-12-31-stories-near-and-never-said.md); told again of the village's church and the workings beside
+      it, sorrowful and plain | the lead, 31 December
+    How: data/situations/man-under-sack, staged at the first homecoming; the keeper is the priest, since the smith came to the
+      village from elsewhere
+    Spec: test/village-folk.test.ts
+    In: the man under the sack at the workings beside the village
+    Test: is looked at for whoever has not dared to, and is their father, or a stranger, as the company says
+    Status: closed (31 Dec, sack-man-1231): a candle in the window is asked about, the sack is lifted, and he is called
+      father or stranger, or laid back and not spoken of; the candle and the stone keep the answer
+    When: M22-beta, World

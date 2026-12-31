@@ -1,0 +1,18 @@
+{
+  "version": 1,
+  "about": "The man under the sack (OR-14077): the man in the peat (data/situations/peat-man), staged in the first hex. Whoever keeps the church has kept a candle in its window since their father went out and did not come home; the rain has uncovered a dead man where he went, and they have put a sack over him and not looked. The company looks for them, and says whose father he is, or is not, or says nothing. He is far older than anybody's father, and each answer stands: the candle, and a stone, say which was given.",
+  "unclocked": "he has lain there for longer than the village has stood, and the keeper has waited since they were six",
+  "source": "situation.kyr",
+  "rules": ["core", "discovery", "belongings"],
+  "globals": ["party"],
+  "imports": ["party", "home", "far", "keeper", "near"],
+  "optional": ["near"],
+  "at": "home",
+  "roles": {
+    "party": { "type": "group" },
+    "home": { "type": "place" },
+    "far": { "type": "place" },
+    "keeper": { "type": "group" },
+    "near": { "type": "group" }
+  }
+}

@@ -94,6 +94,12 @@
   Stage {t}_lent "the lamp that was lent" of lamp-lent at {t}_taproom when {t}_out_below(party) {
     niche bound to {niche}. keeper bound to {t}_innkeeper. near bound to {t}_smith. hung bound to {t}_lamp_home.
   }
+// And from the first homecoming, what whoever keeps the church has a candle in the window for (data/situations/
+// man-under-sack, OR-14077): a father who went out to the workings in the wild beside the village and did not come home.
+--- sack
+  Stage {t}_sack "the man under the sack" of man-under-sack at {t}_shrine when {t}_homes(party) >= 1 {
+    far bound to {t}_wood_burners. keeper bound to {t}_priest. near bound to {t}_innkeeper.
+  }
 --- promise
   Entity {t}_word: fact "{{t}_smith} promised {{t}_innkeeper} to go to the fallen stones with the last keeper.".
   Initially Assert doneBy({t}_word, {t}_smith). Initially Assert doneTo({t}_word, {t}_innkeeper). Initially Set doneAgo({t}_word) to 1100.

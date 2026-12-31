@@ -1,0 +1,69 @@
+Module man_under_sack "The man under the sack" {
+  Entity party: group "You".
+  // Where whoever has lost a father keeps a candle for him, and the ground that he went out to.
+  Place home "the church" is room.
+  Place far "the clearing" is room outdoors.
+  Entity keeper: group "whoever keeps the church".
+  // Somebody of the town who sees the candle from their own house.
+  Entity near: group "somebody in the town".
+  Relation lifted(place) private. Relation strange(place) private. Relation fathered(place) private. Relation covered(place) private.
+  Query answered() means strange(far) or fathered(far) or covered(far).
+  Entity sack_told: fact "Rain uncovered a dead man at {far}. {keeper} put a sack over him, and has not looked at his face.".
+
+  Observe candle at home as feature when not fathered(far) "A candle burns in the window, by day and by night.".
+  Observe dark_window at home as feature when fathered(far) "There is no candle in the window.".
+  Observe under at far as feature when not lifted(far) "At the far side a sack lies over something long, with a stone on each corner.".
+  Observe lies at far as feature when lifted(far) and not answered() "At the far side a dead man lies on his side in the wet earth.".
+  Observe filled at far as feature when strange(far) "At the far side the earth is filled in, and stamped flat.".
+  Observe stone at far as feature when fathered(far) "At the far side a new stone stands over filled earth. It says FATHER.".
+  Observe still_under at far as feature when covered(far) "At the far side the sack lies as it lay, with a stone on each corner.".
+
+  Topic ask_candle with keeper "Ask {keeper} about the candle in the window" when not knows(actor, sack_told) and not answered() once {
+    Says "'My father went out to {far} when I was six,' says {keeper}. 'The candle is for him. This spring the rain uncovered a hand there, and I put a sack over it.'".
+    On discuss { Assert knows(actor, sack_told). }
+  }
+  Objective look_under when knows(party, sack_told) and not answered() until lifted(far) toward far "Look under the sack for {keeper}, who cannot.".
+  Action lift "Lift the sack" at far {
+    Requires not lifted(far) and not answered() and not benighted(actor).
+    Time 10 minutes.
+    On success { Assert lifted(far). }
+    Result "The earth has kept him whole, beard and all. A plaited cord is tight round his neck. His cap is sewn with sinew, and he is older than the village.".
+  }
+  // Seen, he is somebody's father or he is not, and whoever keeps the candle has it from the company.
+  Objective say_whose after look_under when knows(party, sack_told) and lifted(far) and not answered() until answered() toward keeper "Tell {keeper} who lies under the sack.".
+  Topic tell_stranger with keeper "Tell {keeper} that this man died long before {their keeper} father" when knows(actor, sack_told) and lifted(far) and not answered() {
+    Says "'Then he is still out,' says {keeper}, and goes to trim the candle.".
+    On discuss { Assert strange(far). }
+  }
+  Topic tell_father with keeper "Tell {keeper} that it is {their keeper} father" when knows(actor, sack_told) and lifted(far) and not answered() {
+    Says "'Then he was nearly home,' says {keeper}, and puts the candle out. You are given the others that were kept for him.".
+    On discuss { Assert fathered(far). Give 4 candle to actor. }
+  }
+  Action lay_back "Lay the sack back, and say nothing" at far {
+    Requires knows(actor, sack_told) and lifted(far) and not answered().
+    On success { Assert covered(far). }
+    Result "You lay the sack over him, and set the stones back on its corners.".
+  }
+  Rule unsaid heard near keeper when covered(far) and at(party, home) and at(keeper, home) and able(keeper) and not asleep(keeper) and not hostile(keeper, party) once says "{keeper} looks at the earth on your hands, and asks you nothing." { }
+
+  // How it ended, as it is told in the next towns.
+  Entity still_out: fact "The dead man at {far} was a stranger. {keeper} keeps the candle lit.".
+  Entity was_found: fact "{keeper}'s father is found, and has a stone. The candle is out.".
+  Rule still_out_told when strange(far) { Assert noised(still_out, home, shrine_talk). Assert ownWords(near, still_out). }
+  Rule was_found_told when fathered(far) { Assert noised(was_found, home, shrine_talk). Assert ownWords(near, was_found). }
+  Topic near_stranger with near "Tell {near} that the man at {far} was a stranger" when strange(far) and not toldBy(near, actor, still_out) {
+    Says "'So it stays lit,' says {near}. 'I can see it from my bed. I would miss it.'".
+    On discuss { Assert heardOf(near, still_out). Assert toldBy(near, actor, still_out). }
+  }
+  Topic near_found with near "Tell {near} that {keeper}'s father is found" when fathered(far) and not toldBy(near, actor, was_found) {
+    Says "'After so long?' says {near}. 'What did he look like?' You are watched while you answer.".
+    On discuss { Assert heardOf(near, was_found). Assert toldBy(near, actor, was_found). }
+  }
+  Situation sack "The man under the sack" at home {
+    Incident lies_there "the man under the sack" of keeper resolved when lifted(far) or answered().
+    Core said "what is said of him" of keeper after lies_there resolved when answered().
+    Turn "the sack is lifted" when lifted(far).
+    Done when answered().
+  }
+  Goal false.
+}
