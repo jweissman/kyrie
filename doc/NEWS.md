@@ -251,6 +251,8 @@ All of it, batch by batch, is in [the news of r5](architecture/mission-22/beta/n
 - **A band comes at the company in words that fit how many it is**, where "The banshees comes at you" was said.
 - **The page no longer leads to Undley House from under the ground** (OR-14008): with the House the aim, its gold had set out three
   times for the crypt. A house that stands above the ground is come to from above it.
+- **One promise can be let go and another between the same two people still stand** (OR-13899): to be let off one had been to be let
+  off all, for good. A quarrel made up lets go what is owed that day, and nothing owed after.
 
 ## Next to land
 
