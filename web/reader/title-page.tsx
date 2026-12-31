@@ -26,10 +26,10 @@ type Beat = 'ident' | 'reveal' | 'ready';
 // New Game and Continue where a kept game can be taken up (OR-4850: "New and Continue should be the stars of the
 // show"), in words with no box about them, lit at once by its mark when the hand or the keys are on it; a kept game
 // that could not be opened said under them in a plain line; and on the rail at the corner, where a player's book sits
-// in play, the engine's two quiet marks, Options (a hammer) and the encyclopedia (a book). Any key or touch skips the
-// stab straight to the way in. One who asks for less motion is shown the title at once. Nothing here says how a country
-// is made; a save brought from elsewhere is Options'; the campaigns for testing are the address's (?campaign=), no list
-// of the title's. The names shown are the game's (src/presentation/identity.ts).
+// in play, the engine's quiet marks, the arenas (a sword), Options (a hammer) and the encyclopedia (a book). Any key or
+// touch skips the stab straight to the way in. One who asks for less motion is shown the title at once. Nothing here
+// says how a country is made; a save brought from elsewhere is Options'; the campaigns for testing are the address's
+// (?campaign=), no list of the title's. The names shown are the game's (src/presentation/identity.ts).
 export class TitlePage {
   static View({ app }: { app: ReaderApp }) {
     const s = app.state, query = app.props.query;
@@ -62,7 +62,7 @@ export class TitlePage {
         {page.told && <p className="title-told" data-id="refused" role="status">{page.told}</p>}
       </nav>}
       // The engine's rail (OpeningPages.rail): Options and the encyclopedia, marks at the corner, never rows.
-      rail={!over && page.rail?.length ? <nav className="title-rail" aria-label="Options and the encyclopedia">
+      rail={!over && page.rail?.length ? <nav className="title-rail" aria-label="The arenas, Options and the encyclopedia">
         {page.rail.map(row => TitlePage.mark(app, row, item))}</nav> : undefined}
       over={<>{beat === 'ident' && <TitlePage.Skip skip={skip} />}
         <Toast.View app={app} /></>} />;

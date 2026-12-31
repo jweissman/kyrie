@@ -1,0 +1,49 @@
+import { cp, mkdir, readdir, rename, rm } from 'node:fs/promises';
+import { join, resolve } from 'node:path';
+import { ArenaTiles } from './arena-tiles';
+
+// The arenas the site has behind the title's sword (OR-14119), drawn as it is built and never checked in: each is drawn
+// from a kind and a key, so it is kept by a digest of all it is drawn from, and one unchanged since costs nothing.
+export class ArenasKept {
+  private static readonly root = resolve(import.meta.dir, '../..');
+  static readonly dir = join(this.root, 'node_modules/.cache/kyrie-arenas');
+  // Those shown, in the order they are offered.
+  static readonly shown = [{ kind: 'great-hall', key: 'one' }] as const;
+  private static readonly from = ['packages/kyr-cartographer/src', 'src/topology/arenas', 'scripts/arenas'];
+  static async digest(root = this.root): Promise<string> {
+    const hash = new Bun.CryptoHasher('sha256');
+    for (const from of this.from) {
+      const files = await readdir(join(root, from), { recursive: true });
+      for (const file of files.filter(f => f.endsWith('.ts')).sort()) {
+        hash.update(`${from}/${file}\n`).update(await Bun.file(join(root, from, file)).text());
+      }
+    }
+    return hash.digest('hex').slice(0, 16);
+  }
+  // Put beside a site's arenas' page: the pictures, and every sheet in one script the page reads them from.
+  static async put(site: string): Promise<void> {
+    const made = join(site, 'arenas/made'), digest = await this.digest(), sheets: string[] = [];
+    await mkdir(made, { recursive: true });
+    for (const { kind, key } of this.shown) {
+      const at = await this.drawn(kind, key, digest);
+      await cp(join(at, kind), join(made, kind), { recursive: true });
+      sheets.push(await Bun.file(join(at, `${kind}.json`)).text());
+    }
+    await Bun.write(join(made, 'arenas.js'), `self.kyrieArenas=[${sheets.join(',')}];`);
+  }
+  // Drawn apart and moved to its place whole, so that a build cut short leaves no half of one; those of older digests
+  // go.
+  private static async drawn(kind: string, key: string, digest: string): Promise<string> {
+    const name = `${kind}-${key}`, at = join(this.dir, `${name}-${digest}`), began = performance.now();
+    if (await Bun.file(join(at, `${kind}.json`)).exists()) { return at; }
+    const part = `${at}.part-${process.pid}`;
+    await mkdir(part, { recursive: true });
+    await ArenaTiles.write(part, kind, key, 3);
+    for (const old of (await readdir(this.dir)).filter(f => /-[0-9a-f]{16}$/.test(f) && f.startsWith(`${name}-`))) {
+      await rm(join(this.dir, old), { recursive: true });
+    }
+    await rename(part, at);
+    console.log(`Drew the arena ${kind} in ${((performance.now() - began) / 1000).toFixed(0)} s`);
+    return at;
+  }
+}

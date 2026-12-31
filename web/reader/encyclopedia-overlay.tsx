@@ -32,13 +32,21 @@ export class EncyclopediaOverlay {
     e.preventDefault();
     app.setState({ entry: a.getAttribute('href')! });
   }
-  // The encyclopedia's own way back, said to the game from its frame.
+  // The arenas are opened over the title in the same way (DR-686), a page of their own in the dark, not on the books' paper.
+  private static readonly arenas = 'arenas/';
+  // The page's own way back, said to the game from its frame.
   static away(data: unknown): boolean {
-    return typeof data === 'object' && data !== null && (data as { kyrie?: unknown }).kyrie === 'encyclopedia-away';
+    return typeof data === 'object' && data !== null
+      && ['encyclopedia-away', 'arenas-away'].includes(String((data as { kyrie?: unknown }).kyrie));
   }
   static View({ app }: { app: ReaderApp }) {
     const entry = app.state.entry, close = () => app.setState({ entry: undefined });
     const frame = useRef<HTMLIFrameElement>(null);
+    // Put away, the keys are where they were before it was opened: on the mark that opened it.
+    useEffect(() => {
+      const from = document.activeElement;
+      return entry ? () => { if (from instanceof HTMLElement) { from.focus({ preventScroll: true }); } } : undefined;
+    }, [entry]);
     useEffect(() => {
       if (!entry) { return undefined; }
       const key = (e: KeyboardEvent) => { if (e.key === 'Escape') { e.stopPropagation(); close(); } };
@@ -55,9 +63,10 @@ export class EncyclopediaOverlay {
       return known ? <div className="enc-overlay" data-books="" role="dialog" aria-modal="true" aria-label={known.ask}>
         <BookPage.View app={app} at={entry} within={known.ask} known={known} go={() => close} /></div> : null;
     }
+    const books = !entry.startsWith(EncyclopediaOverlay.arenas), name = books ? 'The encyclopedia' : 'The arenas';
     return (
-      <div className="enc-overlay enc-frame" data-books="" role="dialog" aria-modal="true" aria-label="The encyclopedia">
-        <iframe ref={frame} className="enc-page" src={entry} title="The encyclopedia" />
+      <div className="enc-overlay enc-frame" {...books ? { 'data-books': '' } : {}} role="dialog" aria-modal="true" aria-label={name}>
+        <iframe ref={frame} className="enc-page" src={entry} title={name} />
       </div>
     );
   }

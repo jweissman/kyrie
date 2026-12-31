@@ -100,7 +100,8 @@ html, body { overflow: hidden; }
 .title-page[data-mode="title"] .motes { mask-size: 100% 100%; }
 /* A kept game that could not be opened, said plainly under the ways in (OR-300): words, neutral, never a row. */
 .title-menu .title-told { margin: 14px 0 0; font: 400 14px/1.5 var(--told); color: var(--dim); text-wrap: pretty; }
-/* The title's rail (OpeningPages.rail, OR-4850): Options, a hammer, and the encyclopedia, a book, at the corner where
+/* The title's rail (OpeningPages.rail, OR-4850): the arenas, a sword, Options, a hammer, and the
+   encyclopedia, a book, at the corner where
    play's rail stands and a player's book sits; play's marks (a line glyph in a quiet round), dim at rest and the ivory
    where considered, as the title's rows are (the hand on one considers it: TitlePage's item), or at the keys; no ground, no box, no hue (they are no opportunity). */
 .title-rail { position: absolute; z-index: 2; right: var(--safe-x, max(28px, env(safe-area-inset-right)));

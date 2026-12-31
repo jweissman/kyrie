@@ -1618,6 +1618,9 @@
     "test/small/page-imports.test.ts": 143,
     "test/small/code-by-name.test.ts": 106,
     "test/small/board-touched-twice.test.ts": 26,
-    "packages/kyr-cartographer/test/pointed-at.test.ts": 6
+    "packages/kyr-cartographer/test/pointed-at.test.ts": 6,
+    "test/small/arena-lens.test.ts": 5,
+    "test/small/arena-named.test.ts": 1,
+    "test/small/arena-walk.test.ts": 12
   }
 }

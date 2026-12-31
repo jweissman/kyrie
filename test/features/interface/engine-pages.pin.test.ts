@@ -30,8 +30,9 @@ describe('Interface › Pages the engine draws', () => {
     const page = OpeningPages.title(kept);
     expect(page.rows.map(r => r.id)).toEqual(['begin', 'continue']);
     expect(page.hints).toEqual({ backdrop: 'embers', heading: 'name' });
-    // And its rail (OR-4850, DR-393): the serial, Options and the encyclopedia, the engine's rows with their own acts.
-    expect(page.rail).toEqual([SerialPage.mark, OpeningPages.tools, OpeningPages.book]);
+    // And its rail (OR-4850, DR-393): the serial, the arenas, Options and the encyclopedia, the engine's rows, each
+    // with its own act.
+    expect(page.rail).toEqual([SerialPage.mark, OpeningPages.arenas, OpeningPages.tools, OpeningPages.book]);
     // The page is its name and its ways in: what the game is (OR-529) is the engine's to say, and a client that draws
     // the name says nothing else (OR-12571).
     expect(page.line).toBe(Identity.line);
