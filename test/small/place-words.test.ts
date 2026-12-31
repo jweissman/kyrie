@@ -201,7 +201,7 @@ describe('what befalls a place', () => {
   });
 });
 describe('the patterns an author reads', () => {
-  const { tables, templates, making } = PlaceFiles.read('doc/authoring/examples/patterns.json');
+  const { tables, templates, making } = PlaceFiles.read('data/generation/great-places.json');
   const kinds = new PlaceTemplates(tables, templates, { ...making, laid: false });
   it('draw a castle and an abbey in ruin at the first asking', () => {
     for (const [key, kind] of [['a', 'castle'], ['b', 'abbey_in_ruin']] as const) {

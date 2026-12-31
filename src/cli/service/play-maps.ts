@@ -4,6 +4,7 @@ import type { CampaignView } from '../../campaign-view';
 import { ChartModel } from '../../presentation/chart-model';
 import { FloorSheets, type FloorSheet } from '../../presentation/floor-sheet';
 import type { Plan, RegionChart, Screen } from '../../presentation/screen-types';
+import { ScreenViews } from '../../presentation/screen-views';
 import { Typography } from '../../presentation/typography';
 import { Words } from '../../presentation/words';
 import { ScreenModel } from '../../ui/screen-model';
@@ -33,7 +34,7 @@ export class PlayMaps {
   private static readonly night = [10, 11, 14] as const;
 
   static of(campaign: CampaignView): Drawn {
-    const screen = ScreenModel.build(campaign), actor = campaign.playerActor;
+    const screen = ScreenViews.paged(campaign, ScreenModel.build(campaign)), actor = campaign.playerActor;
     if (!actor) { throw new Error('Nobody is played here'); }
     const model = new ChartModel(campaign.world, actor, ObservationText.presented(campaign.world));
     const sheet = FloorSheets.of(campaign.module, screen.chart, id => model.floor(id));

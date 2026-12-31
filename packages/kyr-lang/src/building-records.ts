@@ -6,7 +6,8 @@ import { ModuleSource } from './module-source';
 // them. Whatever else the record has is its drawing's, and is not read here.
 interface RecordRoom { id: string; name: string; was: string; use?: string; floor?: number }
 interface RecordWay { id: string; name: string; a: string; b?: string; kind: string; state?: string; seen?: string }
-interface BuildingRecord { id: string; kind: string; land: string; rooms: RecordRoom[]; ways: RecordWay[] }
+export interface BuildingRecord { id: string; kind: string; land: string; rooms: readonly RecordRoom[];
+  ways: readonly RecordWay[] }
 
 // A module's source that is no Kyr of its own but a building's record (`"source": ["house.kyr",
 // "../../structures/manor.json"]`), read as the places and passages it says: so a building that is drawn and one that

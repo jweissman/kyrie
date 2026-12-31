@@ -1,0 +1,17 @@
+Module abbey_road "The road to the abbey" {
+  Description "An abbey stands in the forest, behind a long wall, and lets in whoever comes to its gate.".
+  Entity party: group "Your company".
+  Place land "The wild it stands in" is wilderness.
+  Place outside "The end of the abbey's road" is room outdoors.
+  Entity near: group "Somebody of the nearest town".
+
+  Entity stands: fact "There is an abbey in the forest, behind a long wall. Its gate is opened to whoever knocks.".
+  Initially Assert established(stands).
+  Objective go when knows(party, stands) and not been(party, outside) until been(party, outside) toward outside "Go and see the abbey in the forest.".
+
+  // Which rooms it has is this country's own, and nobody has need of them before they are come to.
+  Stage inside "the abbey" of great-abbey at outside when at(party, outside) {
+    land bound to land.
+    near bound to near.
+  }
+}

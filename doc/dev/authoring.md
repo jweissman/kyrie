@@ -599,8 +599,8 @@ workbench. **The shape of a place** is a template too, in the words of
 [Graphs from children](../design/2026-12-30-graphs-from-children.md); `bin/kyrie deem place <file.json>` prints one.
 
 **A great place** (a castle, an abbey, a town, a deep) is patterns joined to one another, each a template of its own
-([A pattern language](../design/2026-12-30-a-pattern-language-for-architecture.md)). `doc/authoring/examples/patterns.json`
-holds one of each kind: `bin/kyrie deem place doc/authoring/examples/patterns.json castle --keys a,b`. Its words, beside
+([A pattern language](../design/2026-12-30-a-pattern-language-for-architecture.md)). `data/generation/great-places.json`
+holds one of each kind: `bin/kyrie deem place data/generation/great-places.json castle --keys a,b`. Its words, beside
 those of one floor (`src/topology/place-forms.ts` and `place-words.ts` list them all):
 
 - `realm('keep', 'guarded', …)`: these places are one, and for these people (public, guest, household, guarded,
@@ -655,6 +655,17 @@ in for a journey, and raise the country's map over the first room. Neither a roo
   src/world/land/atlas.ts. test/small/land-structures.test.ts says what a row lacks.
   Each of its endings is noised from `outside`, to be heard of in the next town (`noised`, data/rules/discovery.kyr).
 - `data/situations/stately-home` is the example, and `tide-bell` and `smiths-beat` those whose ways open and shut.
+
+**A building that a country lays for itself** (OR-13879). A situation may name a file of `data/structures/laid` in its
+`source` instead of a record. The file says how one of a kind is laid: the patterns, the place among them, and `called`,
+the word the situation has for the first room of each role. The rooms in `called` are the only ones the situation may
+speak of; the rest are there under the names they were drawn by. Each installation has one of its own by its key, which
+a game kept has too.
+
+- A country should not pay for a building nobody has come to. Write its road as a situation of its own, and let that
+  one `Stage` the building `when at(party, outside)`. `data/situations/abbey-road` and `great-abbey` are the example.
+- The rules for a building kept as a record hold here too: `house` is a `site`, and `outside` is where its gate opens.
+- A row of `landStructure` with no story to it needs no endings.
 
 **Story-shapes** (DR-396). The choice an adventure turned on, taken out of it as a library situation whose people and
 places are roles, can be met anywhere. A first town may draw one (the `shape` group of

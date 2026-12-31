@@ -82,7 +82,9 @@ Three things in this table surprise newcomers:
 (`test/small/lang-entry.test.ts`). `packages/kyr-cartographer` lays out a floor and draws it from plain values, and
 imports nothing of the game or the language (`test/small/layers.test.ts`); `src/topology/floor-plans.ts` and
 `floor-told.ts` tell it of the world. A place drawn from patterns is stood up as a building by its `StructureStood`, each
-room as `data/generation/stands.json` says of its role (`src/topology/stood-places.ts`; OR-13878). A part that reaches neither the runtime nor the player may be one (DR-636);
+room as `data/generation/stands.json` says of its role (`src/topology/stood-places.ts`; OR-13878). A
+country lays one so by its own key, as a situation is installed (`src/topology/laid-records.ts`, read through
+`src/campaign/laid-source.ts`; the module keeps it as `laid`; OR-13879). A part that reaches neither the runtime nor the player may be one (DR-636);
 those two stay behind the extraction gate (DR-247). A package is found and typechecked by being there: a folder under
 `packages/` with a `package.json` naming the packages it needs, a `tsconfig.json`, and `src/`, its export the plain
 `./src/index.ts`. The rest of the tree reads it by the declarations `scripts/typecheck.ts` makes, and it can import

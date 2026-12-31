@@ -457,7 +457,8 @@
     "discriminator": "land",
     "groups": {
       "forest": [
-        "named-wood"
+        "named-wood",
+        "great-abbey"
       ],
       "marsh": [
         "tide-bell"
@@ -482,6 +483,9 @@
         },
         {
           "_key": "rings"
+        },
+        {
+          "_key": "abbey"
         }
       ],
       "forest": [
@@ -590,6 +594,11 @@
   "siteNoun": {
     "discriminator": "kind",
     "groups": {
+      "abbey": [
+        "gate",
+        "garden",
+        "silence"
+      ],
       "forge": [
         "iron",
         "ember",

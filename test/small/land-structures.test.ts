@@ -22,6 +22,17 @@ class Lands {
       sites: [], atlas: { land: Terrain.make(`lands-${terrain}`, terrain, { width: 9, height: 9 }),
         seats: [], ways: [], rivers: [], lakes: [], zones: [], borders: [] }, ...more };
   }
+  // Whether a story lays its building by its country's key (OR-13879), a record of data/structures/laid: one that the
+  // module names or, as the building comes into the world when its gate is come to, one of those that it stages.
+  static async lays(base: NodeBundleSource, bundle: string,
+    { source }: { source: string | string[] }): Promise<boolean> {
+    const files = [source].flat().filter(s => s.endsWith('.kyr'));
+    const own = await Promise.all(files.map(s => base.read(base.resolve(s, bundle))));
+    const staged = own.flatMap(kyr => [...kyr.matchAll(/^ *Stage \w+ "[^"]+" of ([\w-]+) at/gm)].map(m => m[1]!));
+    const sources = await Promise.all(staged.map(async id => (JSON.parse(await base.read(
+      base.resolve(`data/situations/${id}/module.json`))) as { source: string | string[] }).source));
+    return [source, ...sources].flat().some(s => /structures\/laid\/\w+\.json$/.test(s));
+  }
   static async placed(region: Region): Promise<string[]> {
     const standing = await RegionStructures.of(region, NodeBundleSource.shared);
     const { placements } = WorldAssembler.settle(region, [], { seed: 'lands', rid: 'region', rounds: [0, 0],
@@ -31,18 +42,20 @@ class Lands {
 }
 
 describe('the table of buildings by land', () => {
-  it('has a story for each of its rows, on a site of its own, and in it a building kept as a record', async () => {
+  it('has a story for each of its rows, on a site of its own, and a building kept as a record or laid there', async () => {
     for (const [land, rows] of Object.entries(Lands.table)) {
       for (const row of rows) {
         const base = NodeBundleSource.shared, path = base.resolve(`data/scenarios/${row}.scenario.json`);
         const manifest = JSON.parse(await base.read(path)) as { modules: { bundle: string }[] };
         const bundle = base.resolve(manifest.modules[0]!.bundle, path);
-        const module = JSON.parse(await base.read(bundle)) as { source: string[] };
-        const records = module.source.flatMap(s => /structures\/(\w+)\.json$/.exec(s)?.[1] ?? [])
+        const module = JSON.parse(await base.read(bundle)) as { source: string | string[] };
+        if (await Lands.lays(base, bundle, module)) { continue; }
+        const files = [module.source].flat();
+        const records = files.flatMap(s => /structures\/(\w+)\.json$/.exec(s)?.[1] ?? [])
           .filter(id => Structures.all().some(s => s.id === id));
         expect([land, row, records.length]).toEqual([land, row, 1]);
         // How it ends is heard of in the next town (test/small/word-goes, for the stories of a country's own people).
-        const texts = await Promise.all(module.source.filter(s => s.endsWith('.kyr'))
+        const texts = await Promise.all(files.filter(s => s.endsWith('.kyr'))
           .map(s => base.read(base.resolve(s, bundle)))), kyr = texts.join('\n');
         // A site: in a building of the open country, which is none, the page had the country's map up over its rooms.
         expect([row, /Place house "[^"]+" is site within land\./.test(kyr)]).toEqual([row, true]);

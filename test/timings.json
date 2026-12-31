@@ -873,7 +873,7 @@
     "test/map-browser.test.ts": 477,
     "test/map-card-rows.test.ts": 11736,
     "test/map-charted-browser.test.ts": 354,
-    "test/map-in-site.test.ts": 21900,
+    "test/map-in-site.test.ts": 36100,
     "test/map-origin-find.test.ts": 28486,
     "test/map-rows.test.ts": 28816,
     "test/map-set-out.test.ts": 66057,
@@ -1244,7 +1244,6 @@
     "test/silkholme.test.ts": 11544,
     "test/singing-door.test.ts": 20192,
     "test/sister-asked.test.ts": 33142,
-    "test/site-entry.test.ts": 14193,
     "test/site-scale.test.ts": 36641,
     "test/sitting-out-the-night.test.ts": 40133,
     "test/skeel-browser.test.ts": 345,
@@ -3220,6 +3219,7 @@
     "test/smiths-beat.test.ts": 3500,
     "test/abbeys-stood.test.ts": 28400,
     "test/story-on-the-way.test.ts": 3600,
-    "test/named-wood.test.ts": 5000
+    "test/named-wood.test.ts": 5000,
+    "test/abbey-laid.test.ts": 9900
   }
 }

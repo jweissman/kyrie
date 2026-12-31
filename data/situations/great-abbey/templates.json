@@ -1,0 +1,30 @@
+{
+  "great_abbey": {
+    "__no_id": true,
+    "ancestry": "human",
+    "name": "The abbey in the forest",
+    "creatures": [],
+    "actors": { "order": [] },
+    "initial": [],
+    "outcomes": [],
+    "labels": {},
+    "casting": "=gen(great_abbey_casting)"
+  },
+  "great_abbey_casting": {
+    "__no_id": true,
+    "porter": "=gen(great_abbey_porter)",
+    "superior": "=gen(great_abbey_superior)"
+  },
+  "great_abbey_porter": {
+    "__no_id": true,
+    "_drawn": "=lookup(townsfolkName, #ancestry)",
+    ">name": "=another(#_drawn, defined('taken') ? #taken : nihil, #ancestry, 'he:great_abbey_porter')",
+    ">raceId": "=#ancestry"
+  },
+  "great_abbey_superior": {
+    "__no_id": true,
+    "_drawn": "=lookup(townsfolkName, #ancestry)",
+    ">name": "=another(#_drawn, defined('taken') ? #taken : nihil, #ancestry, 'he:great_abbey_superior')",
+    ">raceId": "=#ancestry"
+  }
+}

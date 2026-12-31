@@ -1,4 +1,4 @@
-import type { LandChart } from 'kyr-lang';
+import type { BuildingRecord, LandChart } from 'kyr-lang';
 import type { BundleManifest, BundleRequest } from './module-bundle';
 import type { ModuleDraft } from './module-namespace';
 import { ModuleCanon } from './module-canon';
@@ -8,11 +8,12 @@ import { StagedSituations, type Staged } from './staged-situations';
 // set within the country it is a province of, the experience its goal is worth, a chapter of the book where it is
 // installed into a world under way, and the situations it stages (StagedSituations) to be installed after it.
 export class ModuleDrafts {
-  static finish(draft: ModuleDraft, at: { request: BundleRequest; manifest: BundleManifest; staged: Staged[] }):
-    ModuleDraft {
-    const { request, manifest, staged } = at;
+  static finish(draft: ModuleDraft, at: { request: BundleRequest; manifest: BundleManifest; staged: Staged[];
+    laid?: BuildingRecord }): ModuleDraft {
+    const { request, manifest, staged, laid } = at;
     const by = request.whole ? { ...request, id: draft.id } : request;
     if (manifest.chart) { draft.instance.module.charts = { [`${by.id}__region`]: this.chart(manifest.chart, by.id) }; }
+    if (laid) { draft.instance.module.laid = { [draft.id]: laid }; }
     if (request.within) { ModuleDrafts.nest(draft, request.within); }
     if (manifest.experience) { draft.experience = manifest.experience; }
     if (request.anchor) { draft.anchor = request.anchor; }

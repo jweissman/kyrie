@@ -1120,7 +1120,7 @@ Feature: Dungeons and sites
     In: great places written from patterns
     Test: draw each kind by two hundred keys, in a hundred plans or more
     Status: closed (30 Dec, patterns-1230): the words are in src/topology/place-words.ts, and what befalls a place in
-      place-events.ts; the five kinds and an abbey in ruin are doc/authoring/examples/patterns.json, each drawn by 200 keys
+      place-events.ts; the five kinds and an abbey in ruin are data/generation/great-places.json, each drawn by 200 keys
       at the first asking, in 130 to 195 plans; and a place in no realm, or behind a hidden door and not secret, is
       refused (test/small/place-words; DR-653). Nothing in the world is written with them yet
     When: gamma, World
@@ -1149,7 +1149,37 @@ Feature: Dungeons and sites
     Test: has every room and every way, by two hundred keys, and no passage that goes far
     Status: closed (31 Dec, plans-abbey): packages/kyr-cartographer/src/stand stands it up, told of each role by
       data/generation/stands.json; 200 of 200, the longest of them in a sixth of a second. One is kept as a
-      record (packages/kyr-cartographer/test/structures/abbey.json), and nobody can go there until a story has it
+      record (packages/kyr-cartographer/test/structures/abbey.json). A forest country lays one of its own (OR-13879)
+    When: gamma, Instruments
+
+  @OR-13879 @P1 @requirement
+  Scenario: A country lays a great building of its own, and the company goes through it
+    Wanted: "maybe good to also make sure we actually are putting these structures into the world as well!" | the owner,
+      30 December (asks/2026-12-30-structures-by-principle.md)
+    How: a situation names how a kind is laid (data/structures/laid) where another names a record. It is laid by the
+      country's key when the company first comes to its gate, and is then a building like any kept as a record.
+      Acceptance: one is gone into from the road, somebody in it is talked to, every room gone to is on its plan, the
+      same key lays the same one, and a game kept has it still
+    Spec: test/abbey-laid.test.ts
+    In: an abbey that a country lays
+    Test: is no part of the world until its gate is come to, and is then gone through as it is drawn
+    Status: closed (31 Dec, plans-laid): a forest country has an abbey, or the wood of OR-13737 (data/situations/abbey-road
+      and great-abbey), with a porter at its gate and a prior in its church. Laying takes from a twentieth to a fifth of a second, once. The
+      castle, the campus and the town want a file each beside data/structures/laid/abbey.json, once they stand (OR-13991)
+    When: gamma, Instruments
+
+  @OR-13880 @P2 @defect
+  Scenario: A building in a country has one mark on its map, at its own hex
+    Wanted: the map of a country marks a building once, where it stands | found by the plans helper, 31 December, in
+      the picture of an abbey
+    How: the hex of a building that a story brought is that of its way in. Its rooms are not marked on the country's map
+      one by one, and the map handed over from inside is the building's own plan. Acceptance: from within, the map of
+      the country says that the company is at the building, and marks no room of it
+    Spec: test/abbey-laid.test.ts
+    In: an abbey that a country lays
+    Test: is no part of the world until its gate is come to, and is then gone through as it is drawn
+    Status: closed (31 Dec, plans-laid): every room gone into had been a mark about the middle of the wild country, for
+      tide-bell and smiths-beat as well, and the map handed over was the country's (LandModel, PlayMaps)
     When: gamma, Instruments
 
   @OR-13992 @P1 @requirement

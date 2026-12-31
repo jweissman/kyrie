@@ -7,10 +7,10 @@ import { PlaceRealms } from '../src/topology/place-realms';
 import { PlaceTemplates, type PlaceDrawn } from '../src/topology/place-templates';
 import { PlaceTraditions } from '../src/topology/place-traditions';
 
-// The great places an author reads (OR-13990, DR-670 to DR-672; doc/authoring/examples/patterns.json), each drawn by
+// The great places an author reads (OR-13990, DR-670 to DR-672; data/generation/great-places.json), each drawn by
 // two hundred keys: every one at its first asking, none wrong by the engine's own checks, and a hundred different
 // plans or more of each kind. A few keys of each are the push's (test/small/place-words).
-const at = 'doc/authoring/examples', patterns = PlaceFiles.read(`${at}/patterns.json`);
+const at = 'doc/authoring/examples', patterns = PlaceFiles.read('data/generation/great-places.json');
 const traditions = new PlaceTraditions(patterns.making.traditions);
 const places = new PlaceTemplates(patterns.tables, patterns.templates, { ...patterns.making, laid: false });
 class Great {

@@ -2,6 +2,10 @@ import { describe, expect, it } from 'bun:test';
 import { DrawnWorld } from '../src/composition/drawn-world';
 import { NodeBundleSource } from '../src/campaign/node-bundle-source';
 import { ScreenModel } from '../src/ui/screen-model';
+import { ChoiceList } from '../src/presentation/choice-list';
+import { PlaySession } from '../src/session/play-session';
+import { WorldAssembler } from '../src/world/world-assembler';
+import { ModuleWriter } from 'kyr-lang';
 import { MapView } from '../web/reader/map-view';
 import { PlayerView } from '../src/presentation/player-view';
 import { GeneratedWorld } from './support/generated';
@@ -41,5 +45,21 @@ describe('the map from inside a site', () => {
     const door = land.marks.find(m => m.id === 'region__w2');
     expect(door).toBeDefined();
     expect(land.here).toBe(door!.cell);
+  }, 120000);
+});
+
+// The product-design review's PD-04: from outside Lunalac the way in was "Lunalac", the place's own name, and named
+// the site before it was known; a door's act said "toward Out to Lunalac". The way in is said by its own name, and an
+// act on a way says the place the way goes to.
+describe('the way into a site from its outside', () => {
+  it('is said by its own name, not the site\'s, and an act on it says where it goes', async () => {
+    const w = await WorldAssembler.assemble('kite', NodeBundleSource.shared,
+      { origin: 'kin', party: [{ name: 'Nan', raceId: 'human', classId: 'mage' }] });
+    const c = (await PlaySession.start(w.path, 'kite', w.source)).campaign;
+    const k = c as unknown as { world: { apply(c: unknown[]): unknown }; commit(w: unknown): void };
+    k.commit(k.world.apply([{ kind: 'assert', call: ModuleWriter.call('at', 'party', 'region__w3') }]));
+    const screen = ScreenModel.build(c), inward = screen.exits.find(e => e.transition === 'enter')!;
+    expect(inward.scope).toBeUndefined();
+    expect(ChoiceList.wayLabel(inward)).not.toMatch(/Paliduslac/);
   }, 120000);
 });

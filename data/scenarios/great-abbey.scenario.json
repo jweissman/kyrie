@@ -1,0 +1,31 @@
+{
+  "version": 1,
+  "id": "great-abbey",
+  "name": "The abbey in the forest",
+  "kind": "adventure",
+  "instances": 1,
+  "places": {
+    "abbey": { "site": ["abbey"] },
+    "town": { "settlement": "near:abbey" }
+  },
+  "modules": [
+    {
+      "id": "abbey",
+      "bundle": "../situations/abbey-road/module.json",
+      "imports": {
+        "party": "@party",
+        "land": "@abbey.land",
+        "outside": "@abbey",
+        "near": "@town.innkeeper"
+      }
+    }
+  ],
+  "hooks": [
+    {
+      "fact": "abbey.stands",
+      "topic": "the abbey at {abbey}",
+      "channels": ["tavern", "road"]
+    }
+  ],
+  "lazy": true
+}

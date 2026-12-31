@@ -11,16 +11,17 @@ import { LazyProof } from './support/lazy-proof';
 import { WalkedFaces } from './support/walked-faces';
 import { Played } from './support/played';
 
-// s0 begun eagerly and lazily (PendingPlacements, lazy-provinces.md's proof on a world): the lazy life installs none of
-// the first country's placements its scenarios let wait (the factors, the players, the brood, the tower, the
-// arcology, the howe, the keep, the fellowship and the walk, their words anchored by OR-1821, all two
-// hexes or more from the first inn; the circus, the den and the drover, marked too, are near enough or imported, and
-// installed), each of them fit to wait (PendingPlacements.unfit: no one of theirs acting on goals that ask after the
-// company, no pressure, nothing said wherever the company is); two hundred hours in the first town are the same to the
-// company in both lives, step by step; and at 0, 30, 100 and 200 hours each held back, taken up then in a copy of the
-// lazy life, holds what the world installed whole holds, caught up through the watches it waited, its people by their
-// planner (CampaignTick.caughtUp, OR-1822: the brood's Garth has burnt the hollow out by the hundredth hour, and the
-// howe's levy is dead after its raid by the two hundredth). Two s0 starts and their walk: CI's, not the push lane's.
+// s0 begun eagerly and lazily (PendingPlacements, lazy-provinces.md's proof on a world): the lazy life installs none
+// of the first country's placements its scenarios let wait (the factors, the players, the brood, the tower, the
+// arcology, the howe, the keep, the fellowship, the walk and the road to the abbey, their words anchored by OR-1821,
+// all two hexes or more from the first inn; the circus, the den and the drover, marked too, are near enough or
+// imported, and installed), each of them fit to wait (PendingPlacements.unfit: no one of theirs acting on goals that
+// ask after the company, no pressure, nothing said wherever the company is); two hundred hours in the first town are
+// the same to the company in both lives, step by step; and at 0, 30, 100 and 200 hours each held back, taken up then
+// in a copy of the lazy life, holds what the world installed whole holds, caught up through the watches it waited, its
+// people by their planner (CampaignTick.caughtUp, OR-1822: the brood's Garth has burnt the hollow out by the hundredth
+// hour, and the howe's levy is dead after its raid by the two hundredth). Two s0 starts and their walk: CI's, not the
+// push lane's.
 const seed = 's0', source = NodeBundleSource.shared, marks = [0, 30, 100, 200];
 class LazyS0 {
   static start(lazy: boolean): Promise<PlaySession> {
@@ -46,7 +47,7 @@ describe('s0, its far placements held back', () => {
     // Those who tell of the raiders in the inns further on wait too, however many inns the world drew them in.
     const teller = /^raidersWord\d+Teller\d+$/, tellers = held.filter(id => teller.test(id));
     expect(held.filter(id => !teller.test(id))).toEqual(['factors', 'players', 'broodhollow', 'unquiettower',
-      'arcology', 'boundhowe', 'silentlord', 'fellowship', 'walking', 'namedwood']);
+      'arcology', 'boundhowe', 'silentlord', 'fellowship', 'walking', 'greatabbey']);
     expect(tellers).toEqual(eager.campaign.installed.filter(id => teller.test(id)));
     expect(tellers.length).toBeGreaterThan(0);
     expect(lazy.campaign.installed.filter(id => LazyProof.pending(lazy.campaign).includes(id))).toEqual([]);
