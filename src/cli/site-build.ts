@@ -116,6 +116,10 @@ export class SiteBuild {
     const board = await Bun.build({ entrypoints: [join(this.root, 'web/reader/board/board-main.ts')], target: 'browser',
       format: 'iife', outdir: out, naming: 'board.js', minify, plugins: SiteBuild.browser });
     if (!board.success) { throw new AggregateError(board.logs, 'Board build failed'); }
+    // The painter of floors, which the page begins in a worker of its own when a plan is first opened (PlanPainter).
+    const plans = await Bun.build({ entrypoints: [join(this.root, 'web/reader/plans/plans-main.ts')], target: 'browser',
+      format: 'iife', outdir: out, naming: 'plans.js', minify });
+    if (!plans.success) { throw new AggregateError(plans.logs, 'Plans build failed'); }
     // The Spectrum's sound chip and tracker, run in an audio worklet (OR-2553): a module of its own the page adds.
     const ay = await Bun.build({ entrypoints: [join(this.root, 'web/reader/spectrum/ay-worklet.ts')], target: 'browser',
       format: 'esm', outdir: out, naming: 'ay.js', minify });

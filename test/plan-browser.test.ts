@@ -36,10 +36,7 @@ class PlanPage {
   }
   async open(): Promise<{ rooms: Record<string, string>; go: string[]; led: string[] }> {
     await this.page.click('[data-control="map-mark"]');
-    await this.page.waitForFunction(() => {
-      const still = document.querySelector<HTMLImageElement>('.plan-still');
-      return !!still?.complete && still.naturalWidth > 0;
-    }, null, { timeout: 30000 });
+    await this.page.waitForSelector('.plan-still[data-painted]', { timeout: 30000 });
     return this.page.evaluate(() => {
       const spots = [...document.querySelectorAll('.plan-over .spot')], id = (e: Element) => e.getAttribute('data-place')!;
       const rooms = spots.filter(e => e.querySelector('path')?.getAttribute('d')?.includes('Q')
