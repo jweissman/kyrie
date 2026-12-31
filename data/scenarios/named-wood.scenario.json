@@ -1,0 +1,48 @@
+{
+  "version": 1,
+  "id": "named-wood",
+  "name": "A tree for each of the dead",
+  "kind": "adventure",
+  "instances": 1,
+  "places": {
+    "rings": {
+      "site": [
+        "rings"
+      ]
+    },
+    "town": {
+      "settlement": "near:rings"
+    }
+  },
+  "modules": [
+    {
+      "id": "rings",
+      "bundle": "../situations/named-wood/module.json",
+      "imports": {
+        "party": "@party",
+        "land": "@rings.land",
+        "outside": "@rings",
+        "near": "@town.innkeeper"
+      }
+    }
+  ],
+  "hooks": [
+    {
+      "fact": "rings.shut_wood",
+      "topic": "the dead who are waiting in pots",
+      "channels": [
+        "tavern",
+        "temple"
+      ]
+    },
+    {
+      "fact": "rings.cradle_gone",
+      "topic": "the cradle with leaves on it",
+      "channels": [
+        "market",
+        "road"
+      ]
+    }
+  ],
+  "lazy": true
+}

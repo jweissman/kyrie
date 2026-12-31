@@ -38,7 +38,7 @@ describe('the resting page\'s four rows', () => {
     expect(new Set(names).size).toBe(names.length);
     expect(names.indexOf('cut')).toBeLessThan(Math.min(...['gilt', 'next', 'out', 'danger'].map(n => names.indexOf(n))));
     // What is gathered behind a row or two, once all that has a place has it (Gathering).
-    expect(names.slice(-5)).toEqual(['danger', 'prized', 'onward', 'leaves', 'gathered']);
+    expect(names.slice(-6)).toEqual(['danger', 'prized', 'works', 'onward', 'leaves', 'gathered']);
   });
   it('are never more than the page has room for, the aim\'s step among them, and none of them again after', async () => {
     const at = await page(), seats = FourSeats.of(at), four = seats.four.map(c => c.id);
@@ -100,6 +100,33 @@ describe('the resting page\'s four rows', () => {
     // A page that asks a perk is the question's: the way had put one of the three perks off it.
     glance.offer!.primary.unshift({ ...glance.offer!.primary[0]!, choice: 'perk', does: 'take_perk' });
     expect(four()).not.toContain(way);
+  }, 20000);
+  // On a first coming to the floor in the forge that turns, the four were the bridges already joined, and the lever
+  // was in the words alone (a3's warrior at Peak Anvil, an aim followed that is outside; OR-13736).
+  it('keep a row for the act of a site\'s place that opens a way from it, on the first coming', async () => {
+    const rooms = ['one', 'two', 'three'], t = await Tiny.start(`
+      Place yard "the yard" is room outdoors.
+      Place forge "the forge" is site.
+      Place floor "the floor" is room within forge.
+      Passage door "the door" is door between yard and floor.
+      ${rooms.map(n => `Place ${n} "the ${n} hall" is room within forge.
+      Passage to_${n} "the ${n} bridge" is passage between floor and ${n}.`).join('\n')}
+      Thing gap "the gap" on to_three is scenery { State apart blocking "". State joined "". }
+      Action pull "Pull the lever" at floor {
+        Requires state(gap, apart).
+        On success { Retract state(gap, apart). Assert state(gap, joined). }
+        Result "The bridge comes up to the edge.".
+      }
+      Place mill "the mill" is room outdoors.
+      Passage lane "the lane" is path between yard and mill.
+      Company party "You" of 1 at yard.
+      Objective on when not been(party, mill) toward mill "Go to {mill}.".
+      Goal false.`, { horizon: ['belongings'], party: [{ name: 'Hild', raceId: 'human', classId: 'warrior' }] });
+    t.follow('on');
+    await t.play('Into the forge');
+    const frame = { screen: t.screen, leaf: t.leaf }, page = new RestingPage(frame, MenuTree.of(frame), 1);
+    expect(frame.leaf.glance!.works).toHaveLength(1);
+    expect(FourSeats.of(page).four.map(c => c.label)).toContain('Pull the lever');
   }, 20000);
   // Hurt, with a prize seen here and a bite that would not wait, a company was led out to a bed, in gold, and the row
   // had given its place to the ways on: the page had nothing gold on it and said nothing (vomogisa and winonage, the

@@ -1,7 +1,7 @@
 import type { CampaignView } from '../campaign-view';
 import type { Screen } from './screen-types';
-import { EntityIndex, Spatial } from 'kyr-lang';
-import { Acts } from '../process';
+import { type Operator, EntityIndex, Spatial } from 'kyr-lang';
+import { Acts, WayBars } from '../process';
 import { Passages } from './passages';
 import { Threshold } from './threshold';
 import { SiteRest } from './site-rest';
@@ -100,14 +100,20 @@ export class LeadsOn {
     return site ? SiteRest.way({ campaign }, here, site) ?? [] : at.ways(campaign, here);
   }
   // What the company has begun here and not done with (Acts.begun): the question gives it the first row (FourSeats). A
-  // try at it that failed had put it off the page, behind the waits (OR-13284).
-  static begun(campaign: CampaignView, screen: Screen): Pick<Glance, 'begun'> {
+  // try at it that failed had put it off the page, behind the waits (OR-13284). And what would open a way from here
+  // that something bars (WayBars.frees), which has a row there too.
+  static begun(campaign: CampaignView, screen: Screen): Pick<Glance, 'begun' | 'works'> {
     if (Engaged.holds(screen)) { return {}; }
-    // By the command its row has: an act that asks for nobody and nothing but the company is said by its name alone.
+    const begun = this.offered(campaign, o => Acts.begun(campaign, o));
+    const works = this.offered(campaign, o => WayBars.frees(campaign, screen.place.id, o));
+    return { ...begun.length ? { begun } : {}, ...works.length ? { works } : {} };
+  }
+  // The acts offered that are so, by the command each one's row has: an act that asks for nobody and nothing but the
+  // company is said by its name alone.
+  private static offered(campaign: CampaignView, so: (o: Operator) => boolean): string[] {
     const own = `(${campaign.playerActor ?? 'party'})`;
-    const begun = PlayerRevision.of(campaign).offered.filter(o => Acts.begun(campaign, o))
+    return PlayerRevision.of(campaign).offered.filter(so)
       .flatMap(o => [o.id, ...o.schema && o.id === o.schema + own ? [o.schema] : []]);
-    return begun.length ? { begun } : {};
   }
   // The ways of a place in a site: the way the company came (CompanyRecall.back), as it is where somebody warns it off
   // in open country (Engaged.flight), and each open way on that it has not taken (OR-10864). The first page's rows were

@@ -215,6 +215,8 @@ export interface Glance {
   onward?: string[];
   // The acts here that go on with one the company has begun (Acts.begun, OR-13284), by their commands.
   begun?: string[];
+  // The acts of the place that would open a way from here that is barred (WayBars.frees), by their commands.
+  works?: string[];
   // Places left twice having done nothing there, with nothing new since (see CompanyRecall.idle): a way to one has
   // nothing new to give for now, and is drawn dim, though it can be taken (and is lit again when anything changes).
   idle?: string[];

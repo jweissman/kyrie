@@ -1,0 +1,45 @@
+{
+  "version": 1,
+  "about": "A tree for each of the dead (OR-13978, DR-665): the temple of a wooded land, three broken rings about one old tree. Its rooms and gaps are read from data/structures/grove.json, which its plan is drawn from too. No wall in it is higher than a knee, and nothing is locked: the tree beside each gap lets by whoever greets it by its name, so it is gone through by finding out the names of the dead. The ash by the last gap was felled for a cradle, and its dry crown lies across the way in. A green shoot from the cradle, bound to the stump, opens it; or it is hacked through.",
+  "source": [
+    "wood.kyr",
+    "people.kyr",
+    "../../structures/grove.json"
+  ],
+  "rules": [
+    "world",
+    "bonds"
+  ],
+  "globals": [
+    "party"
+  ],
+  "imports": [
+    "party",
+    "land",
+    "outside",
+    "near"
+  ],
+  "roles": {
+    "party": {
+      "type": "group"
+    },
+    "land": {
+      "type": "place"
+    },
+    "outside": {
+      "type": "place"
+    },
+    "near": {
+      "type": "group"
+    }
+  },
+  "exports": {
+    "shut_wood": "shut_wood",
+    "cradle_gone": "cradle_gone",
+    "house": "house",
+    "hester": "hester",
+    "davy": "davy"
+  },
+  "experience": 300,
+  "unclocked": "the wood has been shut since the winter, and this year's dead can wait in their pots until somebody comes"
+}

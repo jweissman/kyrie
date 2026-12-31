@@ -456,6 +456,9 @@
     "about": "The buildings kept as records (data/structures), by the land they stand in: a country has one of its own land's, a scenario of data/scenarios placed on a site of its own (RegionStructures). A land is a sea's shore where the country has one, else the country's terrain. A structure more is a row more, and a land with no row has none.",
     "discriminator": "land",
     "groups": {
+      "forest": [
+        "named-wood"
+      ],
       "marsh": [
         "tide-bell"
       ],
@@ -476,6 +479,9 @@
         },
         {
           "_key": "forge"
+        },
+        {
+          "_key": "rings"
         }
       ],
       "forest": [
@@ -585,13 +591,18 @@
     "discriminator": "kind",
     "groups": {
       "forge": [
-        "hammer",
-        "anvil",
-        "smithy"
+        "iron",
+        "ember",
+        "fire"
+      ],
+      "rings": [
+        "tree",
+        "leaf",
+        "rest"
       ],
       "tide": [
         "bell",
-        "stair",
+        "island",
         "water"
       ],
       "cave": [

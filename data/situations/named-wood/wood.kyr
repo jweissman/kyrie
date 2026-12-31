@@ -1,0 +1,111 @@
+Module named_wood "A tree for each of the dead" {
+  Description "In a wood where a tree is planted for each of the dead, an ash has been felled, and nobody can come to the middle of it any more.".
+  Entity party: group "Your company".
+  Place land "The wild it stands in" is wilderness.
+  Place outside "The edge of the wood" is room outdoors.
+  Entity near: group "Somebody of the nearest town".
+
+  // The wood: its rings, and the gaps from one to the next, are its record's (data/structures/grove.json), which its plan
+  // is drawn from. No wall in it is higher than a knee, and nothing in it is locked. The tree beside each gap lets by
+  // whoever greets it by its name. So it is gone through by finding out the names of the dead.
+  Place house "the wood of the dead" is site within land.
+
+  // ── The gaps ───────────────────────────────────────────────────────────────────────────────────────────────────
+  Thing rowan "the rowan by the gap" on rowan_way is scenery { State strange blocking "". State greeted "". }
+  Thing holly "the holly by the gap" on holly_way is scenery { State strange blocking "". State greeted "". }
+  Observe rowan_strange at thorns as sign when state(rowan, strange) "You go through the gap beside the rowan, and you are among the thorns again.".
+  Observe holly_strange at apples as sign when state(holly, strange) "You go through the gap beside the holly, and you are among the apple trees again.".
+  Observe holly_within at grass as sign when state(holly, strange) "The gap beside the holly brings you back among the small trees.".
+  Observe rowan_greeted at thorns as sign when state(rowan, greeted) "The rowan stands well back from the gap, with all its berries lit.".
+  Observe holly_greeted at apples as sign when state(holly, greeted) "The holly stands well back from the gap, and somebody has swept under it.".
+  Entity strangers: fact "The tree at each gap in the wood lets nobody by who does not greet it by its name.".
+  Entity ellen: fact "The rowan by the gap in the wood was planted for Ellen Frayne, who kept the ferry.".
+  Entity guest: fact "The holly by the gap in the wood was planted for a man who came in off the road and died. He is called the Guest.".
+  Action greet_rowan "Say good day to the rowan by her name" at thorns {
+    Requires state(rowan, strange) and knows(actor, ellen).
+    Time 1 minutes.
+    On success { Retract state(rowan, strange). Assert state(rowan, greeted). }
+    Result "'Good day, Ellen Frayne,' you say to a tree. The gap is three paces wide, as it was before. This time there is another side to it.".
+  }
+  Action greet_holly "Say good day to the holly by his name" at apples {
+    Requires state(holly, strange) and knows(actor, guest).
+    Time 1 minutes.
+    On success { Retract state(holly, strange). Assert state(holly, greeted). }
+    Result "'Good day to you, Guest,' you say. Every leaf on the holly has a little light in it. You go through the gap, and you are on the other side.".
+  }
+
+  // ── The rings ──────────────────────────────────────────────────────────────────────────────────────────────────
+  Observe birches_scene at birches when true "Birches stand on both sides of a white path, and every one has a board at its foot with a name on it. The path goes round to the left and round to the right.".
+  Observe thorns_scene at thorns when true "These are thorns, clipped as round as sheep. There was a battle, and these are all from the one afternoon.".
+  Observe yews_scene at yews when true "Yews stand about a black pool, very straight. Those who asked to be near water are here, and one or two who were found in it.".
+  Observe apples_scene at apples when true "Apple trees are in blossom here, two and two, with their branches grown through each other. These are the married.".
+  Observe stones_scene at stones when true "There were no boards when these were planted. Each tree has a stone, and has leaned on it, until nobody could say which holds up the other.".
+  Observe grass_scene at grass when true "The trees here are none of them taller than you are. The grass between them has been kept short, as it is where there is a game to play.".
+  Observe tree_scene at tree when true "One tree stands in the middle of a lawn. Eight people could not join hands about it. Its leaves are gold, and it is not autumn.".
+  Observe hut_scene at hut when true "Spades hang on one wall by their sizes. Along the other is a row of pots, and in every pot is a very young tree with a label.".
+  Observe wood_night at birches as sign when hour(clock) >= 21 or hour(clock) < 5 "There is no wind, and every tree in the wood is talking.".
+  Observe thorns_night at thorns as sign when hour(clock) >= 21 or hour(clock) < 5 "One of the thorns is laughing. The others are trying to make him stop.".
+
+  // ── Where the names are ────────────────────────────────────────────────────────────────────────────────────────
+  Thing oar "the oar under the yew" at yews {
+    State unread "An oar stands between the roots of the yew nearest the water. Something is cut on the blade.".
+    State read "An oar stands between the roots of the yew nearest the water.".
+    Change look "Read the blade of the oar" from unread to read.
+  }
+  Observe ellen_learned at yews of oar as reading when state(oar, read) "'PETER FRAYNE, OF THE FERRY. His wife Ellen would not lie by the water. She had seen enough of it. She is the rowan by the gap, and he can see her from here.'" teaches ellen.
+  Thing book "the planting book" at hut {
+    State shut "A thick book lies on the table with a trowel across it.".
+    State read "The planting book lies open on the table, with the trowel to hold the page.".
+    Change read "Read the planting book" from shut to read.
+  }
+  Observe guest_learned at hut of book as reading when state(book, read) "'The second day of the snow. A holly, by the gap. He came in off the road, and was dead before his hands were warm. Nobody could tell us his name. We have called him the Guest.'" teaches guest.
+
+  // ── The ash ────────────────────────────────────────────────────────────────────────────────────────────────────
+  Thing crown "the crown of the felled ash" on ash_way is scenery { State across blocking "". State gone "". State cut "". }
+  Observe crown_across at grass as sign when state(crown, across) and not state(stump, unread) "The dry crown of the ash might be nailed to the hill.".
+  Observe crown_cut at grass as sign when state(crown, cut) "The crown of the ash lies hacked to either side of the last gap.".
+  Thing stump "the stump of the ash" at grass {
+    State unread "An ash has been felled beside the last gap. The stump is as wide as a chair, and the crown lies across the way in.".
+    State read "The stump beside the last gap has been cut very straight.".
+    State green "A green shoot is standing on the stump of the ash, with a thread of wool round it.".
+    Change look "Look closely at the stump of the ash" from unread to read.
+  }
+  Entity swept: fact "The ash in the wood was felled by somebody careful, with a good saw, who swept up the sawdust afterwards.".
+  Observe swept_learned at grass of stump as reading when state(stump, read) "It was done with a good saw, and by somebody careful. All the sawdust has been swept together, and a stone put on it to keep it from blowing about. Under the stone is a joiner's pencil." teaches swept.
+  Kind shoot_kind "a green shoot of ash" is gear worth 0 weighing 0 described "A shoot of ash as long as a hand, cut slantwise, with a thread of wool tied round it.".
+  Relation rejoined().
+  Action bind "Bind the green shoot to the stump" at grass {
+    Requires holding(actor, shoot_kind) and not rejoined().
+    Time 10 minutes.
+    On success { Spend shoot_kind from actor. Assert rejoined(). Retract state(stump, unread). Retract state(stump, read). Assert state(stump, green).
+      Retract state(crown, across). Retract state(crown, cut). Assert state(crown, gone). }
+    Result "You bind it on with the wool. Nothing happens for about as long as it takes to stand up. Then all the small trees lean one way, as grass does. The crown of the ash is not across the gap. You did not see it go.".
+  }
+  // The dearer way in, which needs nobody.
+  Action hack "Cut a way in through the crown of the ash" at grass {
+    Requires state(crown, across) and state(stump, read).
+    Time 2 hours.
+    Resolve check(actor, brawn, dc_fair).
+    On success { Retract state(crown, across). Assert state(crown, cut). }
+    Result "The dry wood screams at every stroke, and it is very quiet between. By the end there is a way in, and none of the small trees is facing you.".
+    Otherwise "You work until your arms shake. When you look up, the branches that you have cut are where they were.".
+  }
+
+  // ── The old tree ───────────────────────────────────────────────────────────────────────────────────────────────
+  Thing first_stone "the stone under the old tree" at tree {
+    State unread "A flat stone lies among the roots, with moss in its letters.".
+    State read "A flat stone lies among the roots of the old tree.".
+    Change look "Clean the moss out of the letters" from unread to read.
+  }
+  Entity first: fact "The old tree in the middle of the wood was planted by the second of the dead for the first.".
+  Observe first_learned at tree of first_stone as reading when state(first_stone, read) "'FOR THE FIRST OF US. I DID NOT KNOW THAT THERE WOULD BE OTHERS.'" teaches first.
+  Kind walnut_kind "a walnut seedling in a pot" is gear worth 0 weighing 2 described "A walnut as high as a hand, in a pot, with its two first leaves. A name is written on the pot.".
+  Relation planted().
+  Action plant "Plant the walnut under the old tree" at tree {
+    Requires holding(actor, walnut_kind).
+    Time 10 minutes.
+    On success { Spend walnut_kind from actor. Assert planted(). }
+    Result "There is a hole in the grass already, the size of the pot, with the earth laid neatly beside it. Nobody has been in here since the winter. When you have pressed him in, one gold leaf comes down, and lies on him like a hand.".
+  }
+  Milestone ash_grown "gave a felled ash back to itself" worth 100 when rejoined().
+}

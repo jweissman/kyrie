@@ -6,13 +6,15 @@ import { InkPath } from './ink-path';
 export interface InkName { id: string; lines: string[]; at: Point; size: number; inside?: true }
 
 // Where the names go: outside the wall where there is room for one, clear of every room, wall, stair and other name;
-// and where there is none, in the middle of the floor.
+// and where there is none, on its own floor, clear of the other names.
 export class InkNames {
   // How wide a letter is, one with another, for how tall it is.
   private static readonly letter = 0.47;
   private readonly taken: Box[];
   private readonly names: InkName[] = [];
+  private readonly width: number;
   private constructor(plan: FloorPlan, private readonly frame: Box, private readonly size: number) {
+    this.width = plan.width;
     this.taken = [...plan.floor.flatMap((lying, s): Box[] => lying
       ? [InkNames.wall([s % plan.width, Math.floor(s / plan.width), 1, 1])] : []),
       ...plan.leaving.map(l => InkNames.wall(l.at))];
@@ -57,10 +59,31 @@ export class InkNames {
     if (!this.beside(room, name)) {
       const box = room.at.map(n => n * InkPath.unit) as unknown as Box;
       const lines = this.broken(name, Math.max(box[2] - 10, this.size * 5));
-      const at: Point = [box[0] + box[2] / 2, box[1] + box[3] / 2 - (lines.length - 1) * this.size * 0.52
-        + this.size * 0.5];
+      const [x, y] = this.within(room, lines), down = this.size * 0.5 - (lines.length - 1) * this.size * 0.52;
+      const at: Point = [x, y + down];
       this.names.push({ id: room.id, lines, at, size: this.size, inside: true });
     }
+  }
+  // Where on its own floor a name is written: in the middle of the place, where that is floor of its own and no other
+  // name is there; else at the nearest square to that, well within its walls where it has one so.
+  private within(room: PlanRoom, lines: readonly string[]): Point {
+    const [x, y, w, h] = room.at, middle: Point = [x + w / 2, y + h / 2], own = new Set(room.squares), { width } = this;
+    const about = [1, width - 1, width, width + 1];
+    const deep = room.squares.filter(s => about.every(n => own.has(s - n) && own.has(s + n)));
+    const near = [...own.has(Math.floor(middle[1]) * width + Math.floor(middle[0])) ? [middle] : [],
+      ...[deep, room.squares].flatMap(of => of.map((s): Point => [s % width + 0.5, Math.floor(s / width) + 0.5])
+        .sort((a, b) => InkNames.far(a, middle) - InkNames.far(b, middle)))]
+      .map(([across, down]): Point => [across * InkPath.unit, down * InkPath.unit]);
+    return near.find(at => this.apart(at, lines)) ?? near[0]!;
+  }
+  private static far(a: Point, b: Point): number { return Math.hypot(a[0] - b[0], a[1] - b[1]); }
+  // Whether lines written about a point would be clear of every name there is.
+  private apart([x, y]: Point, lines: readonly string[]): boolean {
+    const [wide, tall] = this.across(lines);
+    return this.names.every(n => {
+      const [a, b] = this.across(n.lines), its = n.at[1] - n.size * 0.82 + b / 2;
+      return Math.abs(n.at[0] - x) * 2 >= a + wide || Math.abs(its - y) * 2 >= b + tall;
+    });
   }
   private end(id: string, name: string, square: number, width: number): void {
     const { unit } = InkPath;

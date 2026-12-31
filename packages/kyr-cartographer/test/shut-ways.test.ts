@@ -91,6 +91,19 @@ describe('the names on a small page', () => {
     const tight = PlanInk.marks(plan, { names, here: 'shed', near: true, size: 60 }).names;
     expect(tight.map(n => n.id)).toEqual(['west', 'shed']);
   });
+  it('lie each on the floor of its own place and clear of the others, in a building of rings', async () => {
+    const plan = StructurePlan.of(await Bun.file(`${import.meta.dir}/structures/grove.json`).json() as Structure);
+    const { names } = PlanInk.marks(plan, { names: { r0: 'the old tree', r1: 'the short grass', r2: 'the yews' } });
+    const { unit } = PlanInk, inside = names.filter(n => n.inside);
+    expect(inside.length).toBeGreaterThan(1);
+    for (const { id, at, size, lines } of inside) {
+      const [x, y] = [at[0] / unit, (at[1] + ((lines.length - 1) * 1.04 - 1) * size / 2) / unit].map(Math.floor);
+      expect(plan.rooms.find(r => r.id === id)!.squares).toContain(y! * plan.width + x!);
+    }
+    const apart = inside.flatMap((a, i) => inside.slice(i + 1)
+      .map(b => Math.hypot(a.at[0] - b.at[0], a.at[1] - b.at[1])));
+    expect(apart.every(far => far >= inside[0]!.size)).toBe(true);
+  });
   it('and the mark for the north keep off the walls', () => {
     const plan = StructurePlan.of(Islands.record()), within = [-200, -200, 1000, 900] as const;
     // Asked for on the wall over the middle of the west island.

@@ -290,6 +290,9 @@ All of it, batch by batch, is in [the news of r5](architecture/mission-22/beta/n
 - **Two more buildings to go through, each as nothing else is** (OR-13735, OR-13736, DR-665): on a shore or a marsh, a temple
   whose causeways are under water twice a day, with a bell nine nights silent; in a mountain, a forge whose
   floor turns to its halls or to its shops, with a bridge to be cast. A table says which land has which.
+- **A wood where a tree is planted for each of the dead** (OR-13737, DR-665): in a forest country, three rings with no wall
+  higher than a knee, gone through by finding out whose tree stands at each gap. Someone in the town may ask a company to
+  take a father there, in a pot.
 
 ## After that
 

@@ -919,8 +919,8 @@ Feature: Dungeons and sites
       means, walks all of it, and finds a reason for having come; a country on a shore and one in a desert have no
       building alike
     Status: open (30 Dec): the stately home stands and is walked (OR-13733). The table is `landStructure` in
-      data/generation/tables/places.json, with a temple in the creeks for a shore or a marsh (OR-13735) and a forge for a
-      mountain (OR-13736). The grove, the ice nave, the works and the pyramid are next; the first temple waits for its
+      data/generation/tables/places.json, with a temple in the creeks for a shore or a marsh (OR-13735), a forge for a
+      mountain (OR-13736) and a wood in rings for a forest (OR-13737). The ice nave, the pyramid and the works are next; the first temple waits for its
       three rooms that nobody can reach
     When: gamma, World
 
@@ -943,6 +943,27 @@ Feature: Dungeons and sites
     Status: closed (31 Dec): data/structures/forge.json and data/situations/smiths-beat. Its floor turns to its four halls or
       to its four shops, never to both, and the bridge to its last hall is cast by going round the shops in order. One
       stands in a country with a mountain
+
+  @OR-13737 @P1
+  Scenario: A temple of a wooded land is gone through by the names of the dead
+    Spec: test/named-wood.test.ts
+    In: the wood where a tree is planted for each of the dead
+    Test: is gone through by name, and opens to its own green wood
+    Sources: OR-13737 (split from OR-13978, 31 December; DR-665)
+    Status: closed (31 Dec): data/structures/grove.json and data/situations/named-wood. No wall in it is higher than a
+      knee. The tree beside each gap of its rings lets by whoever greets it by its name, and the names are found in the
+      wood; its last gap is opened by a green shoot of the ash that was felled there, or is hacked through. One stands in
+      a country with a forest
+
+  @OR-13738 @P2
+  Scenario: The act that opens a way from a site's place has a row on the first coming
+    Spec: test/small/four-seats.test.ts
+    In: the resting page's four rows
+    Test: keep a row for the act of a site's place that opens a way from it, on the first coming
+    Sources: OR-13738 (the lead's reading of OR-13736, 31 December)
+    Status: closed (31 Dec): each way not yet taken had a row before it, so that at the forge's turning floor the lever was
+      in the words alone. It keeps its row as a prize seen does (FourSeats.works), and the ways that give theirs are
+      behind More ways…
 
   @OR-13733 @P1
   Scenario: A great house is drawn and walked from one record

@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'bun:test';
+import { NamesCensus } from '../../scripts/names-census';
 import { NodeBundleSource } from '../../src/campaign/node-bundle-source';
 import { GenerationSetting } from '../../src/canon/generation-setting';
 import { Structures } from '../../src/topology/structures';
@@ -57,5 +58,10 @@ describe('the table of buildings by land', () => {
   it('gives a country of the shore the shore\'s and no other, and a land with no row none', async () => {
     expect(await Lands.placed(Lands.region('mountain', { shore: 'west' }))).toEqual(['tide-bell']);
     expect(await Lands.placed(Lands.region('nowhere'))).toEqual([]);
+  });
+  it('calls its site by words the languages library has in its Common (test/small/first-hex-common)', () => {
+    const { siteNoun } = GenerationSetting.tables as unknown as { siteNoun: { groups: Record<string, string[]> } };
+    const said = [...Lands.kinds].map(kind => [kind, (siteNoun.groups[kind] ?? []).filter(w => !NamesCensus.word(w))]);
+    expect(said).toEqual([...Lands.kinds].map(kind => [kind, []]));
   });
 });

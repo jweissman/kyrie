@@ -54,6 +54,11 @@
       "look": "A door of dark metal stands in the bare side of the mountain, twice as high as it need be. The snow does not lie near it.",
       "said": "You can hear it from here, on a still night. My mother used to rock the cradle to it."
     },
+    "rings": {
+      "seen": "a round wood on its own",
+      "look": "A round wood stands by itself in the open, inside a bank no higher than a knee. A gap in the bank has been worn by a great many feet.",
+      "said": "My mother is the third birch on the left. Say good day to her, if you go by."
+    },
     "hold": {
       "seen": "a walled keep on its rise",
       "look": "A walled keep stands on a rise above the fields, smoke at its chimneys and a banner over its gate.",

@@ -17,7 +17,7 @@ export interface Seats extends Laid { held: Choice[]; danger: Page[]; ways: Choi
 // One rule of who sits: its name, and the seats as it leaves them, given them as the last left them.
 export interface SeatPass { readonly name: string; of(at: Seats, page: RestingPage): Seats }
 type PassName = 'came' | 'apart' | 'beside' | 'cut' | 'gilt' | 'begun' | 'next' | 'out' | 'danger' | 'prized'
-  | 'onward' | 'leaves' | 'gathered';
+  | 'works' | 'onward' | 'leaves' | 'gathered';
 
 // Which rows have the resting page's four places, by one rule after another over the engine's offer (DR-429). Each
 // knows what it seats and what never gives way to it, and nothing of the others; a new claim on the four is a name in
@@ -26,11 +26,11 @@ export class FourSeats {
   // First what the offer is without what has a place already (the way back), and without two rows of one intention;
   // then it is cut to the page's room, and the rest is known. After that every pass takes one place for a claim, a
   // later claim over an earlier one's: the aim's step, an act begun here, what pulls next, the way out, then a danger
-  // here, a prize seen here, and each way on, which counts what is left; then, where after all of them no row leaves
-  // the place, one that does; and last, when what is past them is known, what a place of more rows than two pages hold
-  // gathers.
+  // here, a prize seen here, the act that opens a way from here, and each way on, which counts what is left; then,
+  // where after all of them no row leaves the place, one that does; and last, when what is past them is known, what a
+  // place of more rows than two pages hold gathers.
   static readonly passes: readonly SeatPass[] = this.named('came', 'apart', 'beside', 'cut', 'gilt', 'begun', 'next',
-    'out', 'danger', 'prized', 'onward', 'leaves', 'gathered');
+    'out', 'danger', 'prized', 'works', 'onward', 'leaves', 'gathered');
   static of(page: RestingPage): Seats {
     const four = page.led.map(r => r[0]!);
     return this.passes.reduce<Seats>((at, pass) => pass.of(at, page),
@@ -111,17 +111,21 @@ export class FourSeats {
   // A prize seen in a room of a site keeps a place, or is given one, that no way on takes after it (OR-13261: a wand of
   // lightning lay on the second page of its cave, whose first was the ways on alone): one of the four's, else a way's,
   // where the company can leave by another, else the last that may give its own. None beside a danger, met first.
-  static prized(at: Seats, page: RestingPage): Seats {
-    const { four, bumped, kept, promoted } = at, had = page.within ? four.find(c => page.prize(c)) : undefined;
-    if (!page.within || had || at.danger.length || at.held.length || ![...bumped, ...kept].some(c => page.prize(c))) {
+  static prized(at: Seats, page: RestingPage): Seats { return this.kept(at, page, c => page.prize(c)); }
+  // So does the one act of a site's place that opens a way from it, where it has one: the floor of a forge turned by a
+  // lever, and on a first coming the four were the bridges it had joined already, and the lever only in the words.
+  static works(at: Seats, page: RestingPage): Seats { return this.kept(at, page, c => page.works(c)); }
+  private static kept(at: Seats, page: RestingPage, is: (c: Choice) => boolean): Seats {
+    const { four, bumped, kept, promoted } = at, had = page.within ? four.find(is) : undefined;
+    if (!page.within || had || at.danger.length || at.held.length || ![...bumped, ...kept].some(is)) {
       return had ? { ...at, held: [...at.held, had] } : at;
     }
-    const prize = PlaceRest.past(page, at).find(c => page.prize(c))!, ways = four.filter(c => page.leaves(c));
+    const act = PlaceRest.past(page, at).find(is)!, ways = four.filter(c => page.leaves(c));
     const full = four.length >= page.room, may = full ? four.filter(c => !page.stays(c)) : [];
     const put = may.findLast(c => ways.includes(c) && ways.length + (page.came ? 1 : 0) > 1)
       ?? may.findLast(c => !ways.includes(c));
-    return full && !put ? at : { ...at, four: [...four.filter(c => c !== put), prize], held: [prize],
-      bumped: [...put ? [put] : [], ...bumped.filter(c => c !== prize)], kept: kept.filter(c => c !== prize),
+    return full && !put ? at : { ...at, four: [...four.filter(c => c !== put), act], held: [act],
+      bumped: [...put ? [put] : [], ...bumped.filter(c => c !== act)], kept: kept.filter(c => c !== act),
       promoted: Math.min(promoted, put ? four.indexOf(put) : four.length) };
   }
   // Each open way on not yet taken has its place among them (OR-10864, OnwardRows). first: what the page leads with

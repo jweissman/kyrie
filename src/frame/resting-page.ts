@@ -100,6 +100,10 @@ export class RestingPage {
   }
   // Whether it goes on with an act the company has begun here (LeadsOn.begun).
   begun(c: Choice): boolean { return !!c.command && !!this.frame.leaf.glance?.begun?.includes(c.command); }
+  // Whether it is an act of the place's that opens a way from here (LeadsOn.begun's works).
+  works(c: Choice): boolean {
+    return !!c.command && !!this.frame.leaf.glance?.works?.includes(c.command);
+  }
   // The first that does here what the aim waits on. The box the map had marked, dug up a moment before, had given its
   // place to the way to the town, and lay under "Time" (impatient-presser-v3-9, P12 and P94; OR-12677).
   private get advance(): Choice | undefined {

@@ -1,0 +1,100 @@
+Module named_wood "A tree for each of the dead" {
+  Entity shut_wood: fact "The wood where a tree is planted for each of the dead has grown shut since the winter. This year's dead are standing about the town in pots.".
+  Entity cradle_gone: fact "Davy Marl the joiner carried a cradle out of the town by night, with his child asleep in it. People say that there were leaves on it.".
+  Initially Assert established(shut_wood). Initially Assert established(cradle_gone).
+
+  // ── The keeper ─────────────────────────────────────────────────────────────────────────────────────────────────
+  Person hester "Hester Vane" at hut {
+    Role "the keeper of the wood, a broad old woman with earth to her elbows". Ancestry human. Background caretaker. Peaceable. Pronouns she. Manner stoic.
+    Greets "'Wipe your feet,' says Hester Vane, without looking round. 'Not for the floor. You will have trodden on somebody.'".
+    Greets again "Hester Vane moves a pot over, so that you can sit down.".
+  }
+  Entity waiting: fact "Eleven of this year's dead are waiting in pots in the keeper's hut, because nobody can come to the old tree.".
+  Topic shut_talk with hester "Ask Hester Vane why the wood has grown shut" when not rejoined() once {
+    Says "'It never did care for strangers,' says Hester Vane. 'You say good day to the tree at the gap, by name, and it lets you by. That was manners, and now it is the law. The last gap will not open even for me. They all stand one night under the old tree before I plant them out. There are eleven along that wall, and one of them is a baby.'".
+    On discuss { Assert knows(actor, strangers). Assert knows(actor, waiting). Assert knows(actor, shut_wood). }
+  }
+  Entity linnet: fact "The felled ash was planted for Linnet Vane, the keeper's sister, who died when she was nine.".
+  Topic ash_talk with hester "Ask Hester Vane about the felled ash" when been(actor, grass) and not rejoined() once {
+    Says "'My sister Linnet,' says Hester Vane. 'She was nine, and I was eleven. The children's trees stay small, as a rule. Hers went up like a mast. She never could wait.' She looks about for something to wipe her hands on. 'I found it at the new year. It never came into my head to put up a board that said not to.'".
+    On discuss { Assert knows(actor, linnet). }
+  }
+  Entity graft: fact "The stump of a felled ash will take back a green shoot of its own wood, bound on with wool.".
+  Topic graft_talk with hester "Ask Hester Vane whether the ash can grow again" when knows(actor, linnet) and not rejoined() once {
+    Says "'It could,' says Hester Vane. 'Cut a green shoot slantwise, and bind it on with wool, and the stump will take it. But it must be her own wood, and there is none of her left that is green. He took her for boards.'".
+    On discuss { Assert knows(actor, graft). }
+  }
+  Relation forgiven(group).
+  Topic cradle_told with hester "Tell Hester Vane about the cradle" when knows(actor, confessed) once {
+    Says "'A cradle,' says Hester Vane, and sits down among the pots. 'I had been thinking of a gate. I have lain awake, hearing people slam it.' It is some time before she says any more. 'She always did want somebody to look after. Tell him to come in out of the wet.'".
+    On discuss { Assert forgiven(davy). Increase standingWith(hester, actor) by 1. }
+  }
+  Kind tree_money "the trees' money" is treasure worth 80 weighing 3 described "A crock of small coins of every reign, some of them green, that people have left among the roots.".
+  Topic pots_talk with hester "Ask Hester Vane about the pots along the wall" when rejoined() once {
+    Says "'Tonight under the old tree, and tomorrow they go in,' says Hester Vane. 'All eleven.' She pushes a heavy crock across the table to you. 'People will leave money at the roots. I have kept it for forty years, and there is not a tree here that has asked for it.'".
+    On discuss { Give tree_money to actor. Assert knows(actor, crock). Increase standingWith(hester, actor) by 1. }
+  }
+  Entity crock: fact "The keeper of the wood gave away the money that people leave among the roots.".
+
+  // ── The joiner ─────────────────────────────────────────────────────────────────────────────────────────────────
+  Person davy "Davy Marl" at birches {
+    Role "a young joiner with sawdust in his hair, rocking a cradle with his foot". Ancestry human. Background artisan. Peaceable. Pronouns he. Manner compassionate.
+    Greets "A young man is sitting under the first of the birches, rocking a cradle with his foot. He puts his finger to his lips. 'She has only just gone off,' says Davy Marl.".
+    Greets again "Davy Marl nods to you over the cradle.".
+  }
+  Observe cradle_here at birches as feature when at(davy, birches) "A young man is rocking a cradle with his foot. It is good plain ash, and along one side of it is a row of green leaves.".
+  Observe cradle_in at hut as feature when at(davy, hut) "A cradle stands by the hearth, out of the draught. It is good plain ash, and there is not a leaf on it.".
+  Entity leaves: fact "The cradle that Davy Marl made for his daughter has put out green leaves.".
+  Topic leaves_talk with davy "Ask Davy Marl about the leaves on the cradle" when not rejoined() once {
+    Says "'The first came in the spring,' says Davy Marl. 'I planed it off, and in the morning there were two. My wife will not have it in the house, and Wren will not sleep in anything else.' The child is asleep now. There is no wind, and the leaves are moving over her a little, as if to keep off flies.".
+    On discuss { Assert knows(actor, leaves). }
+  }
+  Discovery her_wood "Davy Marl made his daughter's cradle out of the ash that was felled in the wood.".
+  Inference her_wood from swept and leaves "Put the pencil and the cradle together" says "A careful man with a good saw, and a cradle of new ash that has not finished growing. It is the same tree.".
+  Entity confessed: fact "Davy Marl felled the ash for a cradle, in the snow, a week before his daughter was born. There was no name on it.".
+  Topic confession with davy "Tell Davy Marl that you have seen the stump" when knows(actor, her_wood) and not rejoined() once {
+    Says "His foot stops, and the child stirs, and it goes on again. 'It was a week before she came,' says Davy Marl. 'We had nothing to put her in. There was one straight tree, and I looked for a name on it, and the board had gone. So I cut it. And then I swept up, as if that would mend it.' He looks along the white path. 'I have come to tell them every day for a month. I have never got any further than this birch.'".
+    On discuss { Assert knows(actor, confessed). }
+  }
+  Topic shoot_talk with davy "Ask Davy Marl for a green shoot from the cradle" when knows(actor, graft) and knows(actor, confessed) and not rejoined() and not holding(actor, shoot_kind) once {
+    Says "He has his knife out before you have finished. He chooses the longest shoot, and cuts it slantwise. The child opens her eyes and looks at him, and shuts them again. He pulls a thread of wool out of her blanket. 'It will want that,' says Davy Marl.".
+    On discuss { Give shoot_kind to actor. }
+  }
+  Action shoot_alone "Cut a green shoot from the empty cradle" at birches {
+    Requires knows(actor, graft) and not able(davy) and not rejoined() and not holding(actor, shoot_kind).
+    Time 10 minutes.
+    On success { Give shoot_kind to actor. }
+    Result "The cradle has been left under the birch, and there is nobody in it. You cut the longest shoot, slantwise, and tie it round with a thread from the blanket.".
+  }
+  Rule davy_in when rejoined() and at(davy, birches) and able(davy) and not at(party, birches) { Retract at(davy, birches). Assert at(davy, hut). }
+  Topic after_talk with davy "Ask Davy Marl about the cradle now" when rejoined() and at(davy, hut) once {
+    Says "'It has not put out a leaf since,' says Davy Marl. 'Hester says that she has somewhere else to do it.' The old woman has one foot on the rocker. She is telling the child about a girl who climbed everything.".
+    On discuss { Increase standingWith(davy, actor) by 1. }
+  }
+
+  // ── What brings a company here, and what it can do ─────────────────────────────────────────────────────────────
+  Topic walnut_talk with near "Ask {near} about the pot on the windowsill" when knows(actor, shut_wood) and not rejoined() and not planted() once {
+    Says "'That is my father,' says {near}. 'He is a walnut. He ought to have gone in at the new year, and the wood would not have me.' {near} turns the pot a little toward the light. 'Would you take him, if you are going? He never took up much room.'".
+    On discuss { Give walnut_kind to actor. }
+  }
+  Kind snuffbox "a silver snuffbox" is treasure worth 40 weighing 0 described "A silver snuffbox with a walnut tree on the lid, worn almost flat.".
+  Topic walnut_after with near "Tell {near} about the walnut" when planted() once {
+    Says "'By the old tree,' says {near}. 'By the old tree itself.' {near} has to look out of the window for a moment. 'There will be no living with him.' Then there is a silver box in your hand, still warm. 'He would want you to have it. He would want everybody to see you have it.'".
+    On discuss { Give snuffbox to actor. Increase standingWith(near, actor) by 2. }
+  }
+  Objective go when knows(party, shut_wood) and not been(party, birches) until been(party, birches) toward outside "Find out why the wood of the dead has grown shut.".
+  Objective ask when been(party, birches) and not knows(party, strangers) and able(hester) until knows(party, strangers) toward hester "Ask the keeper of the wood about it.".
+  Objective inward when knows(party, strangers) and not been(party, grass) until been(party, grass) toward grass "Learn the name of a tree at a gap, and go in by it.".
+  Objective mend when been(party, grass) and state(crown, across) and not knows(party, graft) and able(hester) until knows(party, graft) toward hester "Ask the keeper about the felled ash.".
+  Objective green when knows(party, graft) and state(crown, across) and not holding(party, shoot_kind) until holding(party, shoot_kind) toward davy "Find a green piece of the felled ash.".
+  Objective join when holding(party, shoot_kind) and not rejoined() until rejoined() toward grass "Bind the green shoot to the stump of the ash.".
+  Objective father when holding(party, walnut_kind) and not state(crown, across) until planted() toward tree "Plant the walnut under the old tree.".
+  Goal been(party, tree).
+  // Heard of in the next town, as it ended.
+  Entity wood_known: fact "The wood of the dead has opened again. An ash that was felled in it is growing from its own cradle.".
+  Entity wood_cut: fact "Somebody has cut a way in to the old tree in the wood of the dead with a blade. The keeper has not spoken since.".
+  Entity hester_down: fact "Somebody has killed Hester Vane, the keeper of the wood of the dead. There was nobody left to plant a tree for her.".
+  Rule wood_known_out when rejoined() and not dead(hester) { Assert noised(wood_known, outside, inn_talk). Assert ownWords(near, wood_known). }
+  Rule wood_cut_out when state(crown, cut) and not rejoined() { Assert noised(wood_cut, outside, inn_talk). }
+  Rule hester_down_out when dead(hester) { Assert noised(hester_down, outside, inn_talk). }
+}

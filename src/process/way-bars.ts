@@ -40,6 +40,19 @@ export class WayBars {
     }
     return Infinity;
   }
+  // Whether an act would open a way from a place that a thing bars now, where that thing has no change of its own to be
+  // opened by: the lever of a floor that turns to a forge's other bridges (OR-13736), a tree greeted by its name.
+  static frees(at: At, from: string, action: Operator): boolean {
+    const w = at.world, states = (action.success ?? []).filter(e => e.kind === 'assert' && e.call?.name === 'state');
+    if (!states.length) { return false; }
+    const shut = this.blocking(at);
+    return states.some(({ call }) => {
+      const [thing, state] = call!.args;
+      return shut.has(thing!) && !this.opening(at, 'party', thing!)
+        && !w.test(ModuleWriter.call('blocksWhen', thing!, state!))
+        && w.relatedTo('connects', from).some(l => w.test(ModuleWriter.call('on', thing!, l.args[0]!)));
+    });
+  }
   // A thing on a way from one place to the next, in a state that blocks it (the speaking door, sealed).
   static thing(at: At, from: string, to: string): string | undefined {
     const w = at.world, things = this.blocking(at);
