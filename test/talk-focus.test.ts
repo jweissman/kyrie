@@ -37,12 +37,12 @@ describe('what is said, as attention holds it', () => {
   it('asks of the lands beyond as one question, the next not yet heard', () => {
     const act = (x: string) => ({ label: `Ask the keeper about ${x}`, command: `gate_${x}_beyond_told_s2`, key: x });
     const targets = new Map([['inn', ['crowns', 'saltgrave', 'glass'].map(act)]]);
-    NewsFold.of(targets as never, new Map(), lands());
+    NewsFold.of(targets as never, new Map(), { lands: lands() });
     const news = targets.get('inn')!.filter(a => /beyond_told/.test(a.command ?? ''));
     expect(news.map(a => [a.command, a.label])).toEqual([['gate_crowns_beyond_told_s2', NewsFold.beyond]]);
     // Heard (its ask taken off the offer), the next is the one asked.
     const after = new Map([['inn', ['saltgrave', 'glass'].map(act)]]);
-    NewsFold.of(after as never, new Map(), lands());
+    NewsFold.of(after as never, new Map(), { lands: lands() });
     expect(after.get('inn')!.map(a => a.command)).toEqual(['gate_saltgrave_beyond_told_s2']);
   });
   // And what is heard of this country with it, as one question in all (CL-67: the word and the lands beyond had stood
@@ -52,14 +52,14 @@ describe('what is said, as attention holds it', () => {
     const inn = () => new Map([['inn', [{ label: 'Ask about the well', command: 'ask(inn,word2)', does: 'ask', key: 'w' },
       ...['crowns', 'saltgrave', 'glass'].map(act)]]]);
     const one = inn();
-    NewsFold.of(one as never, new Map([['inn', 'Hob']]), lands());
+    NewsFold.of(one as never, new Map([['inn', 'Hob']]), { lands: lands() });
     expect(one.get('inn')!.map(a => [a.command, a.label, (a as { folds?: string[] }).folds]))
       .toEqual([['ask(inn,word2)', 'Ask Hob for news', inn().get('inn')!.map(a => a.command)]]);
     const heard = new Map([['inn', ['crowns', 'saltgrave', 'glass'].map(act)]]);
-    NewsFold.of(heard as never, new Map([['inn', 'Hob']]), lands());
+    NewsFold.of(heard as never, new Map([['inn', 'Hob']]), { lands: lands() });
     expect(heard.get('inn')!.map(a => a.command)).toEqual(['gate_crowns_beyond_told_s2']);
     const reason = inn();
-    NewsFold.of(reason as never, new Map([['inn', 'Hob']]), lands('glass'));
+    NewsFold.of(reason as never, new Map([['inn', 'Hob']]), { lands: lands('glass') });
     expect(reason.get('inn')!.map(a => [a.command, a.label])).toEqual([['gate_glass_beyond_told_s2',
       'Ask the keeper about glass']]);
   });
@@ -69,11 +69,11 @@ describe('what is said, as attention holds it', () => {
     const act = (x: string) => ({ label: `Ask the keeper about ${x}`, command: `gate_${x}_beyond_told_s2`, key: x });
     const inn = () => new Map([['inn', ['crowns', 'saltgrave', 'glass'].map(act)]]);
     const one = inn();
-    NewsFold.of(one as never, new Map(), lands('glass'));
+    NewsFold.of(one as never, new Map(), { lands: lands('glass') });
     expect(one.get('inn')!.map(a => [a.command, a.label])).toEqual([['gate_glass_beyond_told_s2',
       'Ask the keeper about glass']]);
     const two = inn();
-    NewsFold.of(two as never, new Map(), lands('glass', 'saltgrave'));
+    NewsFold.of(two as never, new Map(), { lands: lands('glass', 'saltgrave') });
     expect(two.get('inn')!.map(a => [a.command, a.label])).toEqual([['gate_saltgrave_beyond_told_s2', NewsFold.beyond]]);
   });
   // What the last answer opened is kept among the few, in its written place: put first, it had moved every other

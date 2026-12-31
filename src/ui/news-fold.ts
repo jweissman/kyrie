@@ -4,6 +4,9 @@ import { ChoiceIds } from '../presentation/choice-ids';
 // Each distant telling by command, with whether its destination is already known.
 type Lands = ReadonlyMap<string, boolean>;
 interface Distant { act: Act; in: Act[]; reason: boolean; sole: boolean }
+// What the company knows of what it is asked for (Knowing.news): the distant tellings; whether a topic is hearsay; and
+// whether it is of a place that the company has been told of already by some other word.
+interface Heard { lands?: Lands; hearsay?(topic: string): boolean; placed?(topic: string): boolean }
 
 // Someone who has heard a good deal is asked once, for news (the owner, 15 November: "I shouldn't open a topic to
 // find 30 rumors beneath it. Just sample one and have a 'Heard any news?' question"). Hearsay is the shared ask:
@@ -49,16 +52,22 @@ export class NewsFold {
   // the news of the lands beyond had stood as two, and the word as six where a client read the offer's rows): the word
   // of this country first, a thing sampled from it, then the lands beyond; but a land the company has reason to ask
   // about before either, in its own words.
-  static of(targets: Map<string, Act[]>, names: { get(id: string): string | undefined }, lands?: Lands,
-    hearsay?: (topic: string) => boolean) {
+  //
+  // And what they have heard of a place that the company has been told of by name is asked for by what it is of, one
+  // such at a time: told by an innkeeper of a door in the end of a glacier, and to shut it after it, a company had
+  // no way to ask who lay behind it but for news, among whatever else was said that week (OR-14031).
+  static of(targets: Map<string, Act[]>, names: { get(id: string): string | undefined }, heard: Heard = {}) {
+    const { lands } = heard;
     for (const [who, acts] of targets) {
       const far = lands?.size ? this.lands(acts, lands) : undefined;
-      const all = acts.filter(a => a.does === 'ask' && a.command && !a.children);
+      const every = acts.filter(a => a.does === 'ask' && a.command && !a.children);
+      const placed = every.find(a => a.binds?.topic && heard.placed?.(a.binds.topic));
+      const all = every.filter(a => a !== placed);
       // Hearsay is asked for as news, however little of it someone has: its matter, by name, is what the company has
       // not yet heard of (the owner's playtest, 25 November: the first town's character "knows too much", asking a
       // priest at once about "the silk from the sink at a cave in the hillside west of Oakhythe").
       const asks = all.length >= this.most || (all.length && far) ? all : all.filter(a =>
-        a.binds?.topic && hearsay?.(a.binds.topic));
+        a.binds?.topic && heard.hearsay?.(a.binds.topic));
       if (!asks.length) { continue; }
       const reason = far?.reason, own = far?.sole;
       const pick = reason ? far.act : asks.length

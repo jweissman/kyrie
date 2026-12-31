@@ -132,9 +132,16 @@ export class Knowing {
         lands.set(choice.id, this.world.relatedTo('leadsTo', place).some(r => this.knows(r.args[0]!)));
       }
     }
-    return { lands, hearsay: this.hearsay.bind(this) };
+    return { lands, hearsay: this.hearsay.bind(this), placed: this.placed.bind(this) };
   }
   private hearsay(topic: string): boolean { return !!this.world.related('hearsay', topic).length; }
+  // Hearsay of a place that something else the company knows leads to: grounds for asking after it by name.
+  private placed(topic: string): boolean {
+    const w = this.world;
+    return this.hearsay(topic) && w.relates('leadsTo') && w.related('reveals', topic).some(({ args: [, fact] }) =>
+      !this.knows(fact!) && w.related('leadsTo', fact!).some(({ args: [, place] }) =>
+        w.relatedTo('leadsTo', place!).some(r => r.args[0] !== fact && this.knows(r.args[0]!))));
+  }
   // These relations run from the speaker to this company. A campaign may install
   // only some of them, in which case the others give no grounds for a question.
   private toCompany(relation: 'toldMatter' | 'asks' | 'acquainted' | 'willing', speaker: string): boolean {
