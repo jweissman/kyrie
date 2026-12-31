@@ -285,7 +285,7 @@ Feature: Acts offered in a scene
       nothing said that it was down, or what that changed | impatient-presser-v3-10, P54 and P148, 28 December
     Spec: test/small/broken-is-said-so.test.ts
     In: a thing broken or cleared
-    Test: is said to be so by the page of the act, and what is clear for it
+    Test: is said to be so by the page of the act, and no way or room is called clear for it
     Status: closed (28 Dec, cold15-1229): "The barricade lies in splinters, and the way across is clear." A change is told
       by the state it leaves the thing in; every such state of a country's things, where the act breaks or clears one,
       is held to say what became of it. The barricade's was the one of 50 that did not
@@ -296,8 +296,8 @@ Feature: Acts offered in a scene
     Wanted: "The wall of hymn-boards lies in splinters, and the way across is clear": across to where no page said, and no new way was offered | impatient-presser-v3-11, P68, 28 December
     Spec: test/small/broken-is-said-so.test.ts
     In: a thing broken or cleared
-    Test: is said to be so by the page of the act, and what is clear for it
-    Status: closed (29 December, blind-gold-1): "The wall of hymn-boards lies in splinters, and the room is clear." It stood across half the room, with space to go round it, and barred no way.
+    Test: is said to be so by the page of the act, and no way or room is called clear for it
+    Status: closed (29 December, blind-gold-1): "The wall of hymn-boards lies in splinters across the floor." It stood across half the room, with space to go round it, and barred no way; "and the room is clear" was said until 31 December, with rats still in it (OR-14047).
     When: M22-beta, Game
 
   @OR-13155 @P1 @defect
