@@ -26,9 +26,11 @@ export class SheetSpells {
       a.left === undefined ? undefined : `${a.left} uses left`, a.afield ? 'also in the field' : undefined];
     return this.marks(ready, held.length - ready) + SheetPage.entry(a.name, this.rule(a), tags);
   }
+  private static rows(of: DoesRow[], s: CharacterSheet): string {
+    return SheetPage.list(of.map(a => this.spell(a, s)), 'pair');
+  }
   static html(s: CharacterSheet): string {
     const spells = s.does.filter(a => a.kind === 'spell' || a.kind === 'cantrip'), now = spells.filter(a => !a.yet);
-    const rows = (of: DoesRow[]) => SheetPage.list(of.map(a => this.spell(a, s)), 'pair');
     const levels = new Map(s.spellcasting?.levels.map(l => [l.level, l]));
     const numbers = [...new Set([...now.filter(a => a.kind === 'spell').map(a => a.level ?? 0), ...levels.keys()])];
     const each = numbers.sort((a, b) => a - b).map(n => {
@@ -37,13 +39,13 @@ export class SheetSpells {
       const told = new Set(mine.map(a => a.id)), other = [...new Set(at?.slots.filter(x => !told.has(x.id))
         .map(x => `${x.name} (${x.ready ? 'ready' : 'spent'})`))];
       return `<h3>Level ${n}${said}</h3>${other.length ? `<p class="key">Also held: ${esc(other.join(', '))}.</p>` : ''}`
-        + rows(mine);
+        + this.rows(mine, s);
     });
     const cantrips = now.filter(a => a.kind === 'cantrip'), yet = spells.filter(a => a.yet);
     const listed = new Set(s.does.map(a => a.id)), known = (s.known ?? []).filter(k => !listed.has(k.id));
     const dc = s.spellcasting?.dc;
     return SheetPage.section(dc === undefined ? 'Spells' : `Spells · common save DC ${dc}`,
-      (cantrips.length ? `<h3>Cantrips <small>cast at will</small></h3>${rows(cantrips)}` : '') + each.join('')
+      (cantrips.length ? `<h3>Cantrips <small>cast at will</small></h3>${this.rows(cantrips, s)}` : '') + each.join('')
       + (known.length ? `<h3>Also known</h3>${SheetPage.list(known.map(k => SheetPage.entry(k.name, k.does)), 'pair')}` : '')
       + (yet.length ? `<h3>For later levels</h3>${SheetPage.list(yet.map(a => SheetPage.entry(a.name, this.rule(a),
         [`level ${a.level}`])), 'pair later')}` : ''), 'spells');

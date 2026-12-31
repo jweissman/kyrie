@@ -44,20 +44,23 @@ export class SheetPage {
       + `${told ? `<p class="told">${esc(told)}</p>` : ''}${this.vitals(c, s)}</div></header>`;
   }
   private static face(name: string, { src, focus = 30, part }: SheetFace): string {
-    const by = (n: number) => `${Math.round(1000 * n) / 10}%`;
-    const held = part ? `position:absolute;width:${by(1 / part.side)};height:${by(1 / part.side)};left:${
-      by(-part.x / part.side)};top:${by(-part.y / part.side)}` : `object-position:50% ${focus}%`;
+    const [side, left, top] = part ? [1 / part.side, -part.x / part.side, -part.y / part.side].map(n =>
+      `${Math.round(1000 * n) / 10}%`) : [];
+    const held = part ? `position:absolute;width:${side};height:${side};left:${left};top:${top}`
+      : `object-position:50% ${focus}%`;
     return `<div class="face"><img alt="${esc(name)}" src="${src}" style="${held}"></div>`;
   }
+  private static tile(name: string, value: string, more = ''): string {
+    return `<div><dt>${name}</dt><dd>${esc(value)}</dd>${more}</div>`;
+  }
   private static vitals(c: SheetData['character'], s: CharacterSheet): string {
-    const b = s.battle, left = Hurt.left(c), tile = (name: string, value: string, more = '') =>
-      `<div><dt>${name}</dt><dd>${esc(value)}</dd>${more}</div>`;
+    const b = s.battle, left = Hurt.left(c);
     const hurt = left === undefined ? '' : `<span class="meter"><span style="width:${Math.round(left)}%"></span></span>`
       + `<small>${esc(Hurt.word(c) ?? '')}</small>`;
-    return `<dl class="vitals">${tile('Hit points', String(c.maxHp), hurt)}`
-      + (b ? tile('Armour class', String(b.armour)) + tile('Initiative', this.signed(b.first)) : '')
-      + (c.maxMana ? tile('Power', `${c.mana}/${c.maxMana}`) : '') + tile('Coin', String(c.gold))
-      + tile('Experience', `${c.experience} XP`, c.next === undefined ? '' : `<small>of ${esc(c.next)}</small>`) + '</dl>';
+    return `<dl class="vitals">${this.tile('Hit points', String(c.maxHp), hurt)}`
+      + (b ? this.tile('Armour class', String(b.armour)) + this.tile('Initiative', this.signed(b.first)) : '')
+      + (c.maxMana ? this.tile('Power', `${c.mana}/${c.maxMana}`) : '') + this.tile('Coin', String(c.gold))
+      + this.tile('Experience', `${c.experience} XP`, c.next === undefined ? '' : `<small>of ${esc(c.next)}</small>`) + '</dl>';
   }
   private static qualities(s: CharacterSheet): string {
     const tiles = s.qualities.map(q => {
@@ -112,13 +115,14 @@ export class SheetPage {
       ...s.perks?.map(p => this.entry(p.name, p.lets)) ?? [],
       ...traits.map(t => this.entry(t.name, t.description, [t.category]))], 'pair'));
   }
+  private static at(i: SheetData['inventory'][number]): string {
+    return i.stowed ? 'stowed during transformation' : i.slot ?? (i.equipped ? 'equipped' : 'packed');
+  }
   private static gear({ sheet: s, inventory }: SheetData): string {
-    const at = (i: SheetData['inventory'][number]) =>
-      i.stowed ? 'stowed during transformation' : i.slot ?? (i.equipped ? 'equipped' : 'packed');
     const free = s.worn.filter(w => !w.item && !w.flame).map(w => w.cell.replaceAll('_', ' ').replace(/-\d+$/, ''));
     // What is worn first, then what is packed.
     const all = [...inventory].sort((a, b) => Number(b.equipped) - Number(a.equipped));
-    const lines = [...all.map(i => this.figure(i.name, at(i),
+    const lines = [...all.map(i => this.figure(i.name, this.at(i),
       [i.material, i.charges === undefined ? undefined : `${i.charges} charges`].filter(Boolean).join(' · '))),
     ...s.worn.flatMap(w => w.flame ? [esc(w.flame.said)] : [])];
     return this.section('Equipment', this.list(lines, 'figures pair')

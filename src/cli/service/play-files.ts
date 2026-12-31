@@ -19,7 +19,7 @@ export class PlayFiles implements Sharing {
   private readonly given = new Map<string, { at: number; key: string; shared: Shared }[]>();
   private swept = 0;
   constructor(private readonly store: Pick<FileStore, 'put' | 'link' | 'list' | 'remove'>,
-    private readonly now: () => number = Date.now, private readonly log: (held: FilesHeld) => void = () => undefined,
+    private readonly now: () => number = Date.now, private readonly log?: (held: FilesHeld) => void,
     private readonly room = { most: PlayFiles.most, least: PlayFiles.least }) {}
 
   async create(sessionId: string, html: string): Promise<Shared> {
@@ -56,7 +56,7 @@ export class PlayFiles implements Sharing {
     }
     await this.removed(gone);
     const held = { files: all.length - gone.length, bytes, links: live.length, removed: gone.length };
-    this.log(held);
+    this.log?.(held);
     return held;
   }
   static said({ files, bytes, links, removed }: FilesHeld): string {
