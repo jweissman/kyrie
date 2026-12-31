@@ -7,7 +7,7 @@ export interface Laid { wide: number; tall: number; unit: number; left: number; 
 
 type Seen = [x: number, y: number, z: number];
 // One length of wood on the picture: its two ends in points, how thick it is at each in squares, and how far along it is.
-interface Length { a: Seen; b: Seen; ra: number; rb: number; begun: number; done: number }
+interface Length { a: Seen; b: Seen; ra: number; rb: number; begun: number; done: number; solid: number }
 
 // The boughs of a tree as they are seen from over it: each round, lit from the upper left, its bark running along it,
 // and the higher over the lower with their shadow on them. What is higher stands a little farther up the page.
@@ -73,17 +73,19 @@ export class Limbs {
   }
   // From where it grew to where it is. What is thick is gone over in short lengths on a bend, so that no joint is seen.
   private limb(i: number): void {
-    const { tree, laid: { unit } } = this, from = tree.from[i]!, end = this.on(i), foot = this.on(from), wide = tree.thick[i]!;
+    const { tree, laid: { unit } } = this, from = tree.from[i]!, solid = tree.solid?.[i] ?? 1;
+    if (!solid) { return; }
+    const end = this.on(i), foot = this.on(from), wide = tree.thick[i]!;
     // Where a thin one leaves a thick one it is thin from the first.
     const first = Math.min(tree.thick[from]!, wide * 1.25), [begun, done] = [tree.along[from]!, tree.along[i]!];
-    if (wide * unit < 2.5) { this.length({ a: foot, b: end, ra: first, rb: wide, begun, done }); return; }
+    if (wide * unit < 2.5) { this.length({ a: foot, b: end, ra: first, rb: wide, begun, done, solid }); return; }
     const before = this.on(Math.max(0, tree.from[from]!)), after = this.on(this.next[i]! < 0 ? i : this.next[i]!), n = wide > 0.5 ? 6 : 4;
     const side = tree.thick[from]! > wide * 1.3 ? foot : before;
     let last = foot, wideLast = first, far = begun;
     for (let k = 1; k <= n; k++) {
       const t = k / n, at = [0, 1, 2].map(d => Limbs.bent(side[d as 0], foot[d as 0], end[d as 0], after[d as 0], t)) as Seen;
       const own = first + (wide - first) * t, on = begun + (done - begun) * t;
-      this.length({ a: last, b: at, ra: wideLast, rb: own, begun: far, done: on });
+      this.length({ a: last, b: at, ra: wideLast, rb: own, begun: far, done: on, solid });
       last = at; wideLast = own; far = on;
     }
   }
@@ -91,7 +93,7 @@ export class Limbs {
     return b + 0.5 * t * (c - a + t * (2 * a - 5 * b + 4 * c - d + t * (3 * (b - c) + d - a)));
   }
   // Every point within its thickness, as high as the round of it is there.
-  private length({ a: [ax, ay, az], b: [bx, by, bz], ra: wa, rb: wb, begun, done }: Length): void {
+  private length({ a: [ax, ay, az], b: [bx, by, bz], ra: wa, rb: wb, begun, done, solid }: Length): void {
     const { laid: { wide, tall, unit }, high } = this, [ra, rb] = [wa * unit, wb * unit], [dx, dy] = [bx - ax, by - ay];
     const long = Math.hypot(dx, dy) || 1e-6, r = Math.max(ra, rb, 0.5) + 1, [ux, uy] = [dx / long, dy / long], [lx, ly, lz] = Limbs.light;
     for (let y = Math.max(0, Math.floor(Math.min(ay, by) - r)); y <= Math.min(tall - 1, Math.max(ay, by) + r); y++) {
@@ -102,12 +104,13 @@ export class Limbs {
         const much = Math.min(1, own - off + 0.5) * Math.min(1, (real / 0.42) ** 0.7);
         if (much <= 0) { continue; }
         const round = Math.sqrt(Math.max(0, 1 - (off / own) ** 2)), z = az + (bz - az) * t + round * own / unit, s = y * wide + x;
-        // Where two of a height meet they go into one another.
+        // Under the ground it is not seen. Where two of a height meet they go into one another.
+        if (z * unit * 0.4 + 0.5 <= 0) { continue; }
         const soft = Math.min(0.3, own / unit * 0.3), over = this.rgba[s * 4 + 3]! < 0.5 ? 1 : (z - high[s]!) / soft + 0.5;
         if (over <= 0) { continue; }
-        const side = (px * uy - py * ux) / own, lit = Math.max(0, side * (uy * lx - ux * ly) + round * lz), wood = own / unit;
+        const side = (px * uy - py * ux) / own, lit = Math.max(0, side * (uy * lx - ux * ly) + Math.sqrt(Math.max(0, 1 - side * side)) * lz), wood = own / unit;
         const bark = own < 1.6 ? 0.5 : this.barked(begun + (done - begun) * on, Math.asin(Math.max(-1, Math.min(1, side))) * wood, wood);
-        this.put(s, [much * Math.min(1, over), z], (0.14 + 0.95 * lit) * (0.5 + 0.9 * bark) * this.shaded(x, y, z) * (0.5 + 0.052 * z));
+        this.put(s, [much * Math.min(1, over) * solid * Math.min(1, z * unit * 0.4 + 0.5), z], (0.14 + 0.95 * lit) * (0.5 + 0.9 * bark) * this.shaded(x, y, z) * (0.5 + 0.052 * z));
       }
     }
   }
@@ -121,16 +124,19 @@ export class Limbs {
     rgba[p + 3] = all;
     if (much > 0.5) { high[s] = Math.max(high[s]!, z); }
   }
-  // Ridges that run along it and part and join, and lie closer the thinner it is.
+  // Ridges that run along it, long and broken, and lie closer the thinner it is; on a twig there are none.
   private barked(along: number, about: number, thick: number): number {
+    if (thick < 0.1) { return 0.5; }
     const fine = Math.max(-3, Math.min(0.99, Math.log2(thick))), whole = Math.floor(fine), t = fine - whole;
-    const a = this.ridges(along, about, 1 / (0.3 * 2 ** whole));
-    return t < 0.02 ? a : a * (1 - t) + this.ridges(along, about, 1 / (0.3 * 2 ** (whole + 1))) * t;
+    const a = this.ridges(along, about, 1 / (0.34 * 2 ** whole));
+    const own = t < 0.02 ? a : a * (1 - t) + this.ridges(along, about, 1 / (0.34 * 2 ** (whole + 1))) * t;
+    return 0.5 + (own - 0.5) * Math.min(1, (thick - 0.1) * 5);
   }
   private ridges(along: number, about: number, by: number): number {
-    const bend = Limbs.uneven(along * by * 0.35 + 9, about * by * 0.6) - 0.5;
-    const a = Limbs.uneven(along * by * 0.3, about * by * 1.7 + bend * 2.6), b = Limbs.uneven(along * by * 1.1 + 40, about * by * 4 + bend);
-    return Math.min(1, Math.max(0, 0.62 + (Math.abs(a - 0.5) * 2.4 - 0.42) + (b - 0.5) * 0.4 - 0.7 * Math.max(0, 1 - Math.abs(a - 0.5) * 14)));
+    const bend = (Limbs.uneven(along * by * 0.22 + 9, about * by * 0.5) - 0.5) * 0.9, on = about * by * 2.1 + bend;
+    const a = Limbs.uneven(along * by * 0.11, on), b = Limbs.uneven(along * by * 0.7 + 40, about * by * 5 + bend);
+    const crack = Math.max(0, 1 - Math.abs(a - 0.5) * 11) * Math.min(1, Math.max(0, Limbs.uneven(along * by * 0.4 + 70, on * 0.8) * 3.2 - 0.9));
+    return Math.min(1, Math.max(0, 0.5 + (Math.abs(a - 0.5) - 0.2) * 0.9 + (b - 0.5) * 0.45 - 0.62 * crack));
   }
   static uneven(x: number, y: number): number {
     const [i, j] = [Math.floor(x), Math.floor(y)], [u, v] = [x - i, y - j], s = u * u * (3 - 2 * u), t = v * v * (3 - 2 * v);
