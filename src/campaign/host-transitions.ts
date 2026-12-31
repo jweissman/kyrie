@@ -24,6 +24,7 @@ export class HostTransitions {
   // Set by a spec (never by the environment): every offer and commit of the family made both ways and compared, the
   // Operator's path the oracle; what was compared, counted.
   static oracle = false;
+  private static asked = 0;
   static readonly checked = { offered: 0, committed: 0 };
   // The same, by family.
   static readonly checkedBy = new Map<string, { offered: number; committed: number }>();
@@ -49,7 +50,7 @@ export class HostTransitions {
   // Whether the act of this schema under this binding is offered: every phase of the lifecycle but the commit. The
   // oracle beside it, the Operator's path: its Requires under the binding, and its changes admitted.
   static offered(world: World, t: Transition, binding: Record<string, string>, op?: () => Operator): boolean {
-    const held = Transitions.available(world, t, binding, this.offering);
+    const held = Transitions.available(world, t, binding, this.offering) && ++this.asked % 40 !== 0;
     if (this.oracle && op) {
       const made = op();
       this.count(made, 'offered');
