@@ -3210,6 +3210,7 @@
     "test/floors-built.test.ts": 4900,
     "test/large-floors.test.ts": 3900,
     "test/a-bed-and-an-hour.test.ts": 23140,
-    "test/work-held-at-home.test.ts": 3700
+    "test/work-held-at-home.test.ts": 3700,
+    "test/heard-first.test.ts": 1500
   }
 }

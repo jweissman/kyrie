@@ -98,10 +98,11 @@ describe('a companion asks a favour of the company', () => {
     expect(Country.installed(t)).toEqual(['tfavourroad', 'tfavourtown']);
     expect(Country.led(t)[0]).toMatch(/^(Go out|Pay the smith|Read) .*(Hob Ware|Ansa Pell)/);
   }, 20_000);
-  it('stands beside the aim\'s own way on, which leads, and under a danger here', async () => {
+  it('stands before the aim\'s own way on, which is gold and next, and under a danger here', async () => {
     const t = (await Country.asked('black-hand')).follow('seen'), asked = ["Hold Hob Ware's arm, and cut out the bite",
       'Tell Hob Ware to put the glove back'];
-    expect(Country.led(t).slice(0, 3)).toEqual(['To the mine', ...asked]);
+    // Turned to before the company goes on from here, once (HeardFirst, DR-651).
+    expect(Country.led(t).slice(0, 3)).toEqual([asked[0]!, 'To the mine', asked[1]!]);
     expect(t.gold.map(a => a.label)).toEqual(['To the mine']);
     t.journey.put('wolves', 'moor');
     // A fight that should be won before the aim's way past it (DR-424).

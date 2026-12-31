@@ -4941,6 +4941,26 @@ Trade-off: the first four presses (OR-13897) wait one place longer, being taken 
 [The review](architecture/mission-22/beta/asks/2026-12-30-defects-by-cause.md). Adds to: DR-002, DR-466, DR-637. Rows: OR-13924
 to OR-13930.
 
+### DR-651 · Whoever is here with something of the company's to do is turned to before the page leads it on · 2026-12-30 · active
+
+The lead, 30 December ("the one mend that lets most of them in, not five"), for OR-13850; the rule is a builder's call that
+can be taken back.
+
+- **Where the page would lead first by a way out of the place,** a row of it done here stands before that way: one for an
+  aim the company holds and does not follow, or one that answers what a companion has asked. The way is the next row, and
+  is gold still.
+- **As a find does** (FindsFirst, OR-13070), and by the same limits: never beside a danger or its warning, in the dark, with
+  an answer owed or with somebody down; and once only, so that one led and gone on from stands second from then on.
+- **It adds no row and takes none away.** Only the order of the four is changed.
+- **Only before the gold.** With no aim followed the page asks which is to be gone on with, and that order is DR-652's.
+
+Why: of four led lives read a page at a time, two were taken past a boy dying in the vault, by the gold of an aim that had
+nothing to do with him, with his row the second of the page. Trade-off: an errand is a press or two longer wherever somebody
+on its way has something to say.
+
+[The reading](design/2026-12-30-shapes-of-story.md). Adds to: DR-006, DR-628, DR-637. Capability:
+III-simulation/situation-anatomy.feature. Rows: OR-13850, OR-13851.
+
 ### DR-652 · A company home in a town is offered the work that leads elsewhere before what leads back to where it has just been · 2026-12-30 · active
 
 The lead, 30 December, for OR-13903: "in a town, an aim held and not followed that has a step here or leads out from here has a
