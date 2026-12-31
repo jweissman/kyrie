@@ -298,6 +298,17 @@ All of it, batch by batch, is in [the news of r5](architecture/mission-22/beta/n
   A name on a plan is in its own room or beside it, rooms of a kind share one (OR-13882), and a phone sees more (OR-13883).
 - **The suite costs some seventy minutes less** (OR-13824): what two specs walked, one walks, each loss tried with its
   old defect put back.
+- **An academy stands in the mountains** (OR-13885): green courts in the snow, a porter with a broom, and a chancellor past the library.
+  It has no story of its own yet.
+- **Nobody is led round between two rooms** (OR-13861): what is left for last below is asked of who is in a room, and is
+  the same from every room; a journey the page leads on by has a row where a perk is asked (OR-13862).
+- **The talk and the counter are composed as the place is** (OR-13765): the name, what is said and the rows in one column,
+  the rows standing still from one answer to the next. A try at the price stands in Trade.
+- **"Something else…" is on the painted page again** (OR-13763), and what pulls next once an aim is met keeps its own row
+  (OR-13760). A place on the map that cannot be set out for says why (OR-13928).
+- **Whoever is dying is told of first,** once, on every page there (OR-13859).
+- **Walks that eight specs each made are made once** (OR-13824), some 23 minutes a night; and a quarantine holds one case, never
+  a file, whose other cases had gone unread for five weeks.
 
 ## Next to land
 
