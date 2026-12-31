@@ -13,11 +13,9 @@ import { HowStands } from './support/how-stands';
 import { MonoBrowser } from './support/mono-browser';
 import { Rail } from './support/rail';
 
+interface Row { id: string; n: string; lit: boolean }
 interface Now { mode: string; pending: boolean; lit?: string; armed?: string }
 class Light {
-  static now(page: Page): Promise<Now> {
-    return page.evaluate(() => (window as unknown as { kyrieMono: { inspect(): Now } }).kyrieMono.inspect());
-  }
   static idle(page: Page) {
     return page.waitForFunction(() => !(window as unknown as { kyrieMono: { inspect(): Now } })
       .kyrieMono.inspect().pending, null, { timeout: 60000 });
@@ -34,10 +32,15 @@ class Light {
     });
     await Light.idle(page);
   }
-  // The rows drawn, and the one the light is on.
-  static rows(page: Page) {
-    return page.evaluate(() => [...document.querySelectorAll<HTMLElement>('.zx-row')].map(r => ({ id: r.dataset.row!,
-      n: r.dataset.n!, lit: r.classList.contains('lit') })));
+  // What the engine lights, and the rows drawn with the one the light is on: read together, two frames on. Read one
+  // after the other, the page had been a drawing behind, and was red once on a slow runner (31 December).
+  static read(page: Page): Promise<{ now: Now; rows: Row[] }> {
+    return page.evaluate(async () => {
+      for (let n = 0; n < 2; n++) { await new Promise(drawn => { requestAnimationFrame(drawn); }); }
+      return { now: (window as unknown as { kyrieMono: { inspect(): Now } }).kyrieMono.inspect(),
+        rows: [...document.querySelectorAll<HTMLElement>('.zx-row')].map(r => ({ id: r.dataset.row!,
+          n: r.dataset.n!, lit: r.classList.contains('lit') })) };
+    });
   }
 }
 
@@ -54,7 +57,7 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('the light on a page that stands whi
     const seen: string[] = [], done = new Set<string>();
     for (let n = 0; n < 24; n++) {
       await Light.idle(page);
-      const now = await Light.now(page), rows = await Light.rows(page);
+      const { now, rows } = await Light.read(page);
       // A grave row chosen once asks again, and has the light until it is answered.
       if (now.mode === 'explore' && now.lit && !now.armed) {
         const on = rows.find(r => r.lit)?.id;
@@ -84,7 +87,7 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('the light on a page that stands whi
     await MonoBrowser.scripted(page, 'pufopude', 'map');
     await Rail.aside(page, true);
     await page.click('.aside >> text=See your aims'); await Light.idle(page);
-    expect((await Light.now(page)).mode).not.toBe('explore');
+    expect((await Light.read(page)).now.mode).not.toBe('explore');
     // Its last row is the way back.
     await page.keyboard.press('ArrowUp'); await page.keyboard.press('Enter');
     await page.waitForFunction(() => (window as unknown as { kyrieMono: { inspect(): Now } }).kyrieMono.inspect()
@@ -105,7 +108,7 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('the light on a page that stands whi
     await MonoBrowser.scripted(page, 'pufopude', 'map');
     await HowStands.open(page);
     await page.click(HowStands.row('aims')); await HowStands.up(page, false); await Light.idle(page);
-    expect((await Light.now(page)).mode).not.toBe('explore');
+    expect((await Light.read(page)).now.mode).not.toBe('explore');
     await page.keyboard.press('ArrowUp'); await page.keyboard.press('Enter');
     await page.waitForFunction(() => (window as unknown as { kyrieMono: { inspect(): Now } }).kyrieMono.inspect()
       .mode === 'explore', null, { timeout: 2000 });
