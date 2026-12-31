@@ -5741,3 +5741,27 @@ finding.
 
 [The ask](architecture/mission-22/beta/asks/2026-12-31-the-kings-messenger.md). Adds to: DR-685, DR-686. Rows: OR-14146, OR-14143,
 OR-14118.
+
+### DR-690 · Whoever walks in a place is lit by it, shadowed by it and leaves a mark on it · 2026-12-31 · active
+
+The owner, 31 December: "It might be nice to think about shadows and fog; and really anything that could add verisimilitude". The
+lead's calls, which can be taken back:
+
+- **What moves belongs to the ground before the ground gets more on it.** A figure that keeps one brightness from the fireside to a
+  dark aisle looks pasted on. So the first work is the light that falls on whoever walks, and the shadow they throw.
+- **One sun, and every fire.** The sun's shadows are painted, all one way, as long as the thing is tall, darkest at its foot and
+  softer further off. A fire's are drawn as it burns: a pillar stands in its light, whoever passes throws a shadow away from it, and
+  both waver with the flame.
+- **What stops light stops sight.** The outlines that cut a fire's light are those that hide what is behind a wall, so one piece of
+  work serves both. Out of sight is dim and still, and never black: the floor is known, and who is there is not.
+- **Fog is a thing in the place,** drawn as a substance (DR-688). It lies low in a cold court at dawn or over water, drifts, thins by
+  a fire, and parts about whoever walks through it. What lies far below, as under a bridge, is paler and bluer with its depth.
+- **Then small answers to being there,** each a line of plain values: dust in a window's light, the glass's colours passing over a
+  shoulder, footprints in dust and wet, leaves that stir, a banner that moves as one goes by, water that rings, a moth at a flame.
+- **The walker is always found at a glance,** and so is a foe. No shadow or fog hides what a rule says is seen, and none is a trick
+  that the rules do not know. For whoever asks for less motion, all of it stands still.
+- **It costs what is seen** (DR-688), and is measured with the fires in the great hall, all at once.
+
+Trade-off: light worked out as one walks costs frames that a painted floor does not, and a phone may get the painted shadows alone.
+
+[The ask](architecture/mission-22/beta/asks/2026-12-31-shadows-and-fog.md). Adds to: DR-663, DR-688. Rows: OR-14148, OR-14142.

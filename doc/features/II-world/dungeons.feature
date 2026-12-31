@@ -1533,3 +1533,15 @@ Feature: Dungeons and sites
       asks/2026-12-31-the-map-asks-the-world.md)
     Status: open (31 Dec)
     When: M22-gamma, World
+
+  @OR-14148 @P2 @requirement
+  Scenario: Whoever walks in the hall is lit by its fires, throws a shadow from them, and goes through its mist
+    Wanted: "think about shadows and fog; and really anything that could add verisimilitude" | the owner, 31 December
+      (asks/2026-12-31-shadows-and-fog.md; DR-690)
+    How: in this order, each shown to the owner: the figure tinted by the light where it stands, its sun's shadow and the one each
+      near fire throws; the hall's pillars cutting the fires' light, by outlines that sight can use after; mist low in the court with
+      the tree, that parts about whoever walks; then dust, coloured light, footprints and leaves. Acceptance: a step behind a pillar
+      darkens the figure; its shadow turns about it as it passes a fire; it is found at a glance everywhere in the hall; the whole
+      keeps sixty frames a second on this machine with sixteen fires; at less motion all is still
+    Status: open (31 Dec)
+    When: M22-gamma, Game and World, with OR-14142
