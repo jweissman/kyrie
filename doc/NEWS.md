@@ -304,6 +304,11 @@ All of it, batch by batch, is in [the news of r5](architecture/mission-22/beta/n
   the same from every room; a journey the page leads on by has a row where a perk is asked (OR-13862).
 - **Walks that eight specs each made are made once** (OR-13824), some 23 minutes a night.
 - **What comes next is put in order again** (DR-676): the stories here reach the player before more are made.
+- **A castle stands in marsh countries** (OR-13887): one wall about its wards, a gate where names are written down, a crawl that
+  nobody watches (OR-13888), and a keep whose top shows the country and names what it sees (OR-13889).
+- **Lives that several specs each drew are drawn once** (OR-13824), and a life begun again is held to the life drawn; a
+  campaign is linted by the night's lint, and no more by its own spec as well.
+- **The rules asked again over the golden walk are fewer** (OR-13859): 3,252, from 3,275.
 
 ## Next to land
 
