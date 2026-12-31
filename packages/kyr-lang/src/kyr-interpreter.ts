@@ -35,7 +35,8 @@ export type KyrChecked = { module: Module; notes: string[] } | { error: string; 
 // binding of its parameters to the module's entities of their types (an `entity` parameter takes any) for which its
 // Requires holds and whose changes the world admits (no count past nothing); - an act taken is its transition committed
 // (Transitions): its On success changes, bound, made as one moment (each If read before any change), then the rules are
-// fired to rest; - the goal is reached when the module's Goal holds; - a company perceives the module's observations
+// read once and settling rules repeated; - the goal is reached when the module's Goal holds;
+// - a company perceives the module's observations
 // where it stands, and learns what they teach (KyrObservations: by their senses, against a difficulty, noticed by a
 // capability; lang5-1201), and holds the objectives whose condition holds (KyrObjectives); - an act resolved by a check
 // (`Resolve check(…)`) is offered as any act is, and taken, comes off or not by the dice (KyrDice, a port), its On
