@@ -1,0 +1,37 @@
+#!/bin/bash
+# git for a helper's shell: it refuses what would change the owner's checkout (the main worktree) and passes all else
+# on to the real git. A helper's shell starts in that checkout, so a `cd` that fails leaves what follows it there: on
+# 31 December one switched its branch so. Only where CLAUDECODE is set; the owner's own shells pass straight through.
+# Refused there: what writes to the tree, the index, the stash or the branch. Reads pass, and `merge --ff-only`, the
+# landing's own; and everything in any other worktree. `-C <path>` is read, so the checkout named from elsewhere is
+# refused too.
+# It does NOT cover: git called by its full path (/usr/bin/git), nor by a program that does not look on PATH; and no
+# write that is not git's (an editor, `bun install`, a script). Those are still the helper's to keep out of there.
+# Installed nowhere: it works only with this folder first on PATH, which is the owner's to set.
+#   PATH=<worktree>/scripts/machine/bin:$PATH
+here=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)
+rest=:$PATH: && rest=${rest//":$here:"/:}
+real=$(PATH=$rest command -v git) || { echo "git: no other git on PATH" >&2; exit 127; }
+[ -n "$CLAUDECODE" ] || exec "$real" "$@"
+at=()
+for ((n = 1; n <= $#; n++)); do
+  case ${!n} in
+    -C | -c | --git-dir | --work-tree) at+=("${!n}"); n=$((n + 1)); at+=("${!n}") ;;
+    -*) at+=("${!n}") ;;
+    *) break ;;
+  esac
+done
+does=${!n}
+case $does in
+  checkout | switch | restore | reset | stash | rebase | commit | add | rm | mv | clean | cherry-pick | revert | am \
+    | apply | pull) ;;
+  merge) [[ " ${*:n+1} " == *" --ff-only "* ]] && exec "$real" "$@" ;;
+  *) exec "$real" "$@" ;;
+esac
+top=$("$real" "${at[@]}" rev-parse --show-toplevel 2> /dev/null)
+owner=$("$real" "${at[@]}" worktree list --porcelain 2> /dev/null | awk 'NR == 1 { sub(/^worktree /, ""); print }')
+if [ -n "$top" ] && [ "$top" = "$owner" ]; then
+  echo "REFUSED: git $does in the owner's checkout ($top). Name your own worktree: git -C <path>, or cd <path> || exit 1." >&2
+  exit 9
+fi
+exec "$real" "$@"
