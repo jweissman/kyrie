@@ -142,7 +142,8 @@ export class DressVerdicts {
       'tone', 'title'],
   });
   static readonly priced = new ToldFields<Priced>().all({
-    both: ['coin', 'left', 'use', 'versus', 'dear', 'terms'],
+    both: ['coin', 'left', 'use', 'versus', 'dear'],
+    'engine: what a hire\'s coin is for, said in its row\'s own note': ['terms'],
     'spectrum only: a sale\'s price has a plus before it; its row says "Sell" in both': ['fetches'],
   });
   static readonly every = { combat: this.combat, combatant: this.combatant, member: this.member, sheet: this.sheet,
