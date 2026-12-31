@@ -3,7 +3,8 @@ import { Ground } from './ground';
 import type { Box, FixtureKind, PlanFixture, PlanRoom, Point, Side } from './plan-types';
 import { PlanSolids } from './plan-solids';
 import { PlanWalls } from './plan-walls';
-import type { Piece } from './room-uses';
+import type { Why } from './pointing';
+import type { Piece } from './use-book';
 import type { StructureThing } from './structure-types';
 
 // How far a thing stands from the room's head, and how far across; how much of each it takes; and the side it faces,
@@ -23,6 +24,7 @@ export class Stage {
   // How far across the room is, and how far down from its head.
   private readonly wide: number;
   private readonly long: number;
+  private why: Why = { by: 'use' };
   readonly fixtures: PlanFixture[] = [];
   constructor(private readonly ground: Ground, private readonly room: PlanRoom,
     private readonly doors: readonly number[], private readonly chance: Chance) {
@@ -48,12 +50,14 @@ export class Stage {
     const from = [by, out, whole, free].find(some => some.length) ?? this.room.squares;
     const square = this.chance.pick(`${this.room.id} ${id}`, from);
     this.held.add(square);
-    this.fixtures.push({ kind, room: this.room.id, ...this.lies(square), of: id });
+    this.fixtures.push({ kind, room: this.room.id, ...this.lies(square), of: id, why: { by: 'world' } });
   }
   private lies(s: number): Pick<PlanFixture, 'at' | 'facing'> {
     return { at: [this.ground.x(s), this.ground.y(s), 1, 1], facing: Ground.back(this.wall(s) ?? 3) };
   }
-  set(piece: Piece): void {
+  // by: whether it is there for what the room is used for, or for its age.
+  set(piece: Piece, by: 'use' | 'age' = 'use'): void {
+    this.why = { by, how: piece.how };
     if (piece.odds !== undefined && this.chance.of(`${this.room.id} ${piece.kind} ${piece.how}`) >= piece.odds) { return; }
     if (piece.how === 'walls' || piece.how === 'strewn') { this.about(piece); return; }
     if (piece.clear) { this.alone(piece); return; }
@@ -90,7 +94,7 @@ export class Stage {
   }
   private put(kind: StructureThing, at: Box, facing: Side): void {
     this.hold(this.squares(at));
-    this.fixtures.push({ kind, room: this.room.id, at, facing });
+    this.fixtures.push({ kind, room: this.room.id, at, facing, why: this.why });
   }
   private spots({ how, across = 1, along = 1 }: Piece): Spot[][] {
     const { wide, long } = this, even = across + (wide - across) % 2, mid = (wide - even) / 2;

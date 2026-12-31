@@ -1,13 +1,13 @@
 import type { FloorLaying } from './floor-laying';
 import { Ground } from './ground';
 import type { PlanFixture, PlanLeaving, PlanRoom, PlanWay, Side } from './plan-types';
-import { RoomUses } from './room-uses';
 import { Stage } from './stage';
+import { UseBooks } from './use-book';
 
 // Each room furnished: what the world has in it, then what it was for, then what has come of it since.
 export class Furnisher {
   static of(laying: FloorLaying, rooms: readonly PlanRoom[]): PlanFixture[] {
-    const { asked, ground, chance } = laying, places = new Map(asked.places.map(p => [p.id, p]));
+    const { asked, ground, chance, book } = laying, places = new Map(asked.places.map(p => [p.id, p]));
     return rooms.flatMap(room => {
       const doors = this.doors(room, laying), place = places.get(room.id)!;
       if (room.shape !== 'apse') { room.head = this.head(room, doors, ground); }
@@ -20,9 +20,10 @@ export class Furnisher {
       for (const { id, kind } of place.has ?? []) { stage.stand(id, kind); }
       stage.hold(room.squares.filter(s => laying.wet.has(s)));
       const age = place.age ?? asked.age, wet = place.wet ?? asked.wet;
-      for (const piece of [...RoomUses.all[room.use].pieces, ...RoomUses.left(asked.made, age, wet)]) {
-        const rough = asked.made === 'cave' ? RoomUses.rough[piece.kind] : undefined;
-        stage.set(rough ? { ...piece, kind: rough, across: 1, along: 1 } : piece);
+      const { pieces } = UseBooks.of(book, room.use), left = book.left?.(asked.made, age, wet) ?? [];
+      for (const [i, piece] of [...pieces, ...left].entries()) {
+        const rough = asked.made === 'cave' ? book.rough?.[piece.kind] : undefined;
+        stage.set(rough ? { ...piece, kind: rough, across: 1, along: 1 } : piece, i < pieces.length ? 'use' : 'age');
       }
       return stage.fixtures;
     });

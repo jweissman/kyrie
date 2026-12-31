@@ -1,6 +1,7 @@
 import { PlanBounds } from './plan-bounds';
 import type { FloorPlan, Point } from './plan-types';
 import { PlanWalls } from './plan-walls';
+import { RoomCut } from './room-cut';
 import { Sheet } from './relief/sheet';
 import { Walked, type WalkedWay } from './walked';
 
@@ -14,6 +15,8 @@ export class PlanWalked {
     const { unit } = this, [x, y, w, h] = PlanBounds.of(plan);
     const from = { left: x - 1, top: y - 1, across: w + 2, down: h + 2 };
     const sheet = new Sheet(plan, unit, from), ground = Uint8Array.from(sheet.open.at, v => v > 0.5 ? 1 : 0);
+    // Nothing goes off the one side of the picture and on to it again at the other.
+    for (let s = 0; s < ground.length; s += sheet.wide) { ground[s] = 0; ground[s + sheet.wide - 1] = 0; }
     const over = [...new Set(plan.ways.flatMap(v => v.over))]
       .map((s): Point => [s % plan.width, Math.floor(s / plan.width)]);
     const known = new Set(plan.rooms.map(r => r.id));
@@ -22,7 +25,7 @@ export class PlanWalked {
       ...plan.leaving.filter(l => !l.inside).map(l => ({ id: l.id, joins: [l.room] }))];
     const rooms = plan.rooms.map(r => ({ id: r.id,
       shapes: [...plan.shapes ? [] : r.squares.map(s => this.square(plan, s)), PlanWalls.line(r)],
-      ...r.hole && { hole: r.hole } }));
+      cut: RoomCut.of(r) }));
     const yards = (plan.shapes?.yards ?? []).map(({ outline }, i) => ({ id: `yard_${i + 1}`, shapes: [outline] }));
     return Walked.wrong({ wide: sheet.wide, tall: sheet.tall, unit, left: from.left, top: from.top, ground, over,
       uneven: 3, rooms: [...rooms, ...yards] }, ways);

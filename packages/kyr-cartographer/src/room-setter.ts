@@ -2,8 +2,8 @@ import type { Chance } from './chance';
 import { Ground } from './ground';
 import { PlanWalls } from './plan-walls';
 import { RoomShapes } from './room-shapes';
-import { RoomUses } from './room-uses';
 import type { AskedPlace, Box, PlanAsked, PlanRoom, RoomShape, Side } from './plan-types';
+import { UseBooks, type UseBook } from './use-book';
 
 // least: how few squares across it may be, for its doors to stand clear of one another.
 interface Sized { place: AskedPlace; w: number; h: number; shape: RoomShape; least: number }
@@ -23,7 +23,8 @@ export class RoomSetter {
   readonly rooms: PlanRoom[] = [];
   private readonly sized: readonly Sized[];
   private readonly tracks: readonly [Track, Track];
-  constructor(private readonly asked: PlanAsked, private readonly chance: Chance, private readonly between: number) {
+  constructor(private readonly asked: PlanAsked, private readonly book: UseBook, private readonly chance: Chance,
+    private readonly between: number) {
     this.sized = asked.places.map(place => this.size(place));
     this.tracks = [this.track(0), this.track(1)];
     const [across, down] = this.tracks;
@@ -46,7 +47,7 @@ export class RoomSetter {
     return w > h ? side % 2 ? side - 1 as Side : side : w < h && side % 2 === 0 ? side + 1 as Side : side;
   }
   private size(place: AskedPlace): Sized {
-    const { asked } = this, use = RoomUses.all[place.use ?? 'plain'], own = this.chance.about(place.id);
+    const { asked } = this, use = UseBooks.of(this.book, place.use), own = this.chance.about(place.id);
     // A room there from the first says nothing of the ways cut into it since.
     const ways = [...asked.ways.filter(w => w.a === place.id || w.b === place.id),
       ...asked.leaving.filter(l => l.from === place.id)].filter(x => (x.later ?? 0) <= (place.later ?? 0)).length;

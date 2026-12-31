@@ -1,12 +1,13 @@
 import { describe, expect, it } from 'bun:test';
 import { FloorPlanner, PlanBuilt, PlanKnown, PlanRelief, PlanWalls, type FloorPlan, type Picture } from '../src/index';
+import { BathHouse } from './use-book';
 
 // Two rooms, one over the other, and a way from the second to a third.
 class Two {
   static readonly unit = 8;
   static readonly plan = FloorPlanner.plan({ seed: 'two', made: 'built', age: 0, wet: 0, leaving: [],
-    places: [{ id: 'hall', at: [0, 0], use: 'hall' }, { id: 'cell', at: [0, 1] }, { id: 'far', at: [1, 1] }],
-    ways: [{ id: 'w', a: 'hall', b: 'cell', kind: 'door' }, { id: 'v', a: 'cell', b: 'far', kind: 'passage' }] });
+    places: [{ id: 'hall', at: [0, 0], use: 'supper' }, { id: 'cell', at: [0, 1] }, { id: 'far', at: [1, 1], shape: 'square' }],
+    ways: [{ id: 'w', a: 'hall', b: 'cell', kind: 'door' }, { id: 'v', a: 'cell', b: 'far', kind: 'passage' }] }, BathHouse.book);
   // Red, green, blue and how solid, at a point of the plan.
   static at({ rgba, wide, box }: Picture, x: number, y: number): number[] {
     const [i, j] = [Math.floor((x - box[0]) * this.unit), Math.floor((y - box[1]) * this.unit)];
@@ -21,7 +22,7 @@ class Two {
 describe('a floor painted', () => {
   const { plan, unit } = Two, relief = new PlanRelief(plan, unit), picture = relief.picture('cell'), dark = relief.picture();
   it('is all of it on the picture, and nothing far from it is', () => {
-    expect(PlanBuilt.wrong(plan)).toEqual([]);
+    expect(PlanBuilt.wrong(plan, BathHouse.book)).toEqual([]);
     expect([picture.wide, picture.tall]).toEqual([picture.box[2] * unit, picture.box[3] * unit]);
     const bare = plan.floor.flatMap((lying, s) => lying && Two.at(picture, s % plan.width + 0.5,
       Math.floor(s / plan.width) + 0.5)[3] !== 255 ? [s] : []);

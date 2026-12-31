@@ -2,7 +2,7 @@ import { Chance } from '../chance';
 import { Furnisher } from '../furnisher';
 import { Ground } from '../ground';
 import type { PlanRoom } from '../plan-types';
-import type { Piece } from '../room-uses';
+import type { Piece } from '../use-book';
 import { Stage } from '../stage';
 import { StructurePlan } from '../structure-plan';
 import type { Structure, StructureFixture } from '../structure-types';

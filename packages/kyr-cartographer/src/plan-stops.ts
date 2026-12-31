@@ -1,0 +1,89 @@
+import type { FloorPlan, Point } from './plan-types';
+import { PlanSolids } from './plan-solids';
+import { Sheet } from './relief/sheet';
+import { Scan } from './scan';
+import type { StructureMark, StructureThing } from './structure-types';
+
+// What a thing stops: nothing; a step alone, as what is low or lies open does; or a bolt as well.
+export type Stop = 'nothing' | 'step' | 'both';
+// fine: how many points to a square. stops: what each kind of thing or ground stops, where whoever asks would have it
+// otherwise.
+export interface StopsAsked { fine?: number; stops?: Partial<Record<StructureThing | StructureMark['lies'], Stop>> }
+
+// Where one can stand on a plan, what stops a step there and what stops a bolt, with nothing drawn: two grids of the
+// whole plan, row by row, so many points to a square, each 0 where it is open and 1 where it is not. The walls are
+// where the painting has them, ragged or straight, since both are made of the one paper (Sheet).
+export class PlanStops {
+  static readonly fine = 8;
+  // What is not told of here stops a step, and lets a bolt over it.
+  private static readonly by: NonNullable<StopsAsked['stops']> = { water: 'step', lava: 'step', web: 'nothing', roots: 'nothing',
+    bones: 'nothing', rubble: 'nothing', mushroom: 'nothing', flowers: 'nothing', lily: 'nothing', koi: 'nothing',
+    pillar: 'both', statue: 'both', shelf: 'both', rack: 'both', hearth: 'both', spike: 'both', tree: 'both', cypress: 'both',
+    fir: 'both', palm: 'both', blossom: 'both', willow: 'both', oldtree: 'both', obelisk: 'both', idol: 'both', crystal: 'both',
+    iceform: 'both', bell: 'both', orrery: 'both', tank: 'both', turbine: 'both', machine: 'both', panel: 'both',
+    greatthrone: 'both', cage: 'both' };
+  readonly wide: number;
+  readonly tall: number;
+  readonly step: Uint8Array;
+  readonly bolt: Uint8Array;
+  private constructor(plan: FloorPlan, readonly fine: number,
+    private readonly stops: NonNullable<StopsAsked['stops']>) {
+    const { open, wide, tall } = new Sheet(plan, fine, { left: 0, top: 0, across: plan.width, down: plan.height });
+    this.wide = wide; this.tall = tall;
+    this.step = Uint8Array.from(open.at, v => v > 0.5 ? 0 : 1);
+    // With no walls, what is about a floor is lower than it is, and a bolt goes over.
+    this.bolt = plan.shapes?.wall === 0 ? new Uint8Array(wide * tall) : this.step.slice();
+    for (const { square } of plan.doors.filter(d => d.shut)) {
+      this.box([square % plan.width, Math.floor(square / plan.width), 1, 1], 'both');
+    }
+    for (const line of plan.rooms.flatMap(r => r.wells ?? [])) {
+      const shape = line.map(([x, y]): Point => [x * fine, y * fine]);
+      Scan.each(shape, [wide, tall], (from, to) => {
+        for (let s = from; s < to; s++) { if (this.step[s]) { this.bolt[s] = 0; } }
+      });
+    }
+    // A pier stops a bolt wherever it stands.
+    for (const line of plan.rooms.flatMap(r => r.piers ?? [])) {
+      Scan.each(line.map(([x, y]): Point => [x * fine, y * fine]), [wide, tall], (from, to) => { this.bolt.fill(1, from, to); });
+    }
+    this.lying(plan.shapes?.marks ?? []);
+    for (const { kind, foot, round } of PlanSolids.of(plan)) {
+      const stop = this.of(kind) ?? 'step', [x, y, w, h] = foot;
+      if (round) { this.round([x + w / 2, y + h / 2], w / 2, stop); } else { this.box(foot, stop); }
+    }
+  }
+  static of(plan: FloorPlan, { fine = this.fine, stops }: StopsAsked = {}): PlanStops {
+    return new PlanStops(plan, fine, { ...this.by, ...stops });
+  }
+  private of(kind: StructureThing | StructureMark['lies']): Stop | undefined { return this.stops[kind]; }
+  // What lies on the floor, each over those before it: planks over water are walked on.
+  private lying(marks: readonly StructureMark[]): void {
+    const { fine, wide, tall } = this, on = new Uint8Array(wide * tall);
+    for (const { at, lies, line } of marks) {
+      if (line) { continue; }
+      const stop = this.of(lies) ?? 'nothing', as = stop === 'nothing' ? 0 : stop === 'step' ? 1 : 2;
+      const shape = at.map(([x, y]): Point => [x * fine, y * fine]);
+      Scan.each(shape, [wide, tall], (from, to) => { on.fill(as, from, to); });
+    }
+    for (let s = 0; s < on.length; s++) { if (on[s]) { this.step[s] = 1; if (on[s] === 2) { this.bolt[s] = 1; } } }
+  }
+  private box([x, y, w, h]: readonly [number, number, number, number], stop: Stop): void {
+    this.put([x, y, x + w, y + h], stop, () => true);
+  }
+  private round([cx, cy]: Point, r: number, stop: Stop): void {
+    this.put([cx - r, cy - r, cx + r, cy + r], stop, (x, y) => (x - cx) ** 2 + (y - cy) ** 2 <= r * r);
+  }
+  // Every point whose middle is within.
+  private put([l, t, r, f]: readonly [number, number, number, number], stop: Stop,
+    is: (x: number, y: number) => boolean): void {
+    if (stop === 'nothing') { return; }
+    const { fine, wide, tall, step, bolt } = this;
+    for (let j = Math.max(0, Math.ceil(t * fine - 0.5)); j + 0.5 < f * fine && j < tall; j++) {
+      for (let i = Math.max(0, Math.ceil(l * fine - 0.5)); i + 0.5 < r * fine && i < wide; i++) {
+        if (!is((i + 0.5) / fine, (j + 0.5) / fine)) { continue; }
+        step[j * wide + i] = 1;
+        if (stop === 'both') { bolt[j * wide + i] = 1; }
+      }
+    }
+  }
+}

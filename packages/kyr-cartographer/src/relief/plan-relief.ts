@@ -21,6 +21,10 @@ import { DoorsAndStairs } from './ways';
 // A picture: red, green, blue and how solid, for every point, row by row; and the box of the plan it is of, in squares.
 export interface Picture { wide: number; tall: number; rgba: Uint8ClampedArray<ArrayBuffer>; box: Box }
 
+// part: so much of the whole and no more, in whole squares of the plan; it is the same there as the whole is. close: to
+// be looked at from so near that a square is some fifty points, so that its stone has a finer grain.
+export interface Asked { part?: Box; close?: boolean }
+
 // A floor drawn as if it were built small and lit: its stone, what lies on it and stands on it, the walls behind it
 // standing and those before it cut low. It is made once of a plan; the lantern of the company is hung in it after, so
 // that a step from room to room costs no more than that.
@@ -43,25 +47,29 @@ export class PlanRelief {
   readonly house?: HouseWalls;
   readonly panes?: Panes;
   readonly moon: readonly Fallen[];
+  private readonly part?: Box;
   private share?: Field;
+  // Of a part, how far about it is painted as well, in squares, and left off again: as far as light comes, or shadow.
+  private static readonly about = 14;
   // unit: how many points a square is across, a whole number.
-  constructor(readonly plan: FloorPlan, unit: number) {
-    const box = PlanRelief.box(plan), [left, top, across, down] = box, fine = Lamplight.fine;
-    this.sheet = new Sheet(plan, unit, { left, top, across, down });
+  constructor(readonly plan: FloorPlan, unit: number, { part, close }: Asked = {}) {
+    const all = PlanRelief.box(plan), { about } = PlanRelief, fine = Lamplight.fine;
+    const [left, top, across, down] = part
+      ? [part[0] - about, part[1] - about, part[2] + 2 * about, part[3] + 2 * about] : all;
+    this.sheet = new Sheet(plan, unit, { left, top, across, down },
+      { corner: [all[0], all[1]], ...close && { close } });
+    if (part) { this.part = part; }
     const { sheet } = this, lies = sheet.brush();
     this.things = sheet.brush();
     const wet = plan.shapes && this.marked(lies);
     const lamps = Things.of(plan, this.things, lies);
     DoorsAndStairs.of(sheet, this.things, lies);
-    this.stone = FloorStone.of(sheet, lies, wet);
     this.walls = new Walls(sheet);
     this.outside = new Outside(sheet, this.walls);
     this.small = sheet.open.small(unit / fine, across * fine, down * fine);
-    if (plan.shapes && plan.shapes.land !== 'under') {
-      this.land = new Land(sheet, plan.shapes.land, this.small);
-      Tiers.of(sheet, this.land);
-      Land.drift(sheet, this.stone, this.small);
-    }
+    if (plan.shapes && plan.shapes.land !== 'under') { this.land = new Land(sheet, plan.shapes.land, this.small); }
+    this.stone = FloorStone.of(sheet, lies, wet, this.land);
+    if (this.land) { Tiers.of(sheet, this.land); Land.drift(sheet, this.stone, this.small); }
     this.shade = new Shade(sheet, this.things, this.small, this.walls);
     if (plan.shapes?.theme === 'manor') { this.house = new HouseWalls(sheet); }
     if (plan.shapes?.windows?.length) { this.panes = new Panes(sheet); }
@@ -87,13 +95,22 @@ export class PlanRelief {
   }
   // What of the plan is drawn on: all of the floor, and about it as far as the rock is seen.
   static box(plan: FloorPlan): Box {
-    const [x, y, w, h] = PlanBounds.of(plan), far = plan.shapes && plan.shapes.land !== 'under' ? 5 : 3;
+    const [x, y, w, h] = PlanBounds.of(plan), { shapes } = plan;
+    // Of a place in the open as much is drawn as is seen of the land about it.
+    const far = !shapes || shapes.land === 'under' ? 3 : shapes.marks.some(m => m.lies === 'ground') ? 9 : 5;
     return [x - far, y - far, w + 2 * far, h + 2 * far];
   }
   // here: the room the company is in, lit by its lantern.
   picture(here?: string): Picture {
-    const { sheet: { wide, tall, from } } = this;
-    return { wide, tall, rgba: new Raised(this, this.lamplight.lantern(this.plan, here)).rgba,
-      box: [from.left, from.top, from.across, from.down] };
+    const { sheet: { wide, tall, unit, from }, part } = this;
+    const { rgba } = new Raised(this, this.lamplight.lantern(this.plan, here));
+    if (!part) { return { wide, tall, rgba, box: [from.left, from.top, from.across, from.down] }; }
+    const [w, h] = [part[2] * unit, part[3] * unit], off = PlanRelief.about * unit;
+    const out = new Uint8ClampedArray(w * h * 4);
+    for (let y = 0; y < h; y++) {
+      const at = ((y + off) * wide + off) * 4;
+      out.set(rgba.subarray(at, at + w * 4), y * w * 4);
+    }
+    return { wide: w, tall: h, rgba: out, box: part };
   }
 }

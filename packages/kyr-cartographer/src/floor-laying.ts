@@ -3,6 +3,7 @@ import { FloorWear } from './floor-wear';
 import { Furnisher } from './furnisher';
 import type { AskedWay, FloorPlan, Made, PlanAsked, PlanDoor, PlanFixture, PlanLeaving, PlanWay } from './plan-types';
 import { RoomSetter } from './room-setter';
+import type { UseBook } from './use-book';
 import { WayEnds } from './way-ends';
 import { WayFinder } from './way-finder';
 
@@ -21,8 +22,8 @@ export class FloorLaying {
   private readonly setter: RoomSetter;
   private readonly finder: WayFinder;
   private readonly ends: WayEnds;
-  constructor(readonly asked: PlanAsked, readonly chance: Chance, between: number) {
-    this.setter = new RoomSetter(asked, chance, between);
+  constructor(readonly asked: PlanAsked, readonly book: UseBook, readonly chance: Chance, between: number) {
+    this.setter = new RoomSetter(asked, book, chance, between);
     this.setter.set(0, () => false);
     this.finder = new WayFinder(this.ground, this.rooms, chance, FloorLaying.stray[asked.made]);
     this.ends = new WayEnds(asked, { ground: this.ground, rooms: this.rooms, finder: this.finder, chance });

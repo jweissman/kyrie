@@ -1,16 +1,7 @@
-import type { FixtureKind, Made, RoomShape, RoomUse } from './plan-types';
-import type { StructureThing } from './structure-types';
+import type { FixtureKind, Made, Piece, RoomShape, StructureThing, Use, UseBook } from 'kyr-cartographer';
 
-// How a thing is set in a room: against its head; standing before it, or on both sides of what does; in the middle; at
-// the four corners; in two rows along its sides, against the wall or a step off it, or along its middle; here and there
-// against a wall; or anywhere.
-export type Setting = 'head' | 'before' | 'flank' | 'middle' | 'corners' | 'ranks' | 'rows' | 'pews' | 'walls' | 'strewn';
-// across, along: how many squares it takes, as it stands with its back to the wall; n: how many, where not as many as
-// there is room for; odds: that there are any; clear: with nothing about it but what one sits on.
-export interface Piece { kind: StructureThing; how: Setting; across?: number; along?: number; n?: number; odds?: number;
-  clear?: true }
-type Size = readonly [least: number, most: number];
-export interface Use { long: Size; short: Size; shapes: Record<Made, readonly RoomShape[]>; pieces: readonly Piece[] }
+export type RoomUse = 'plain' | 'stair' | 'hall' | 'gallery' | 'chapel' | 'tomb' | 'cell' | 'store' | 'cache' | 'leader'
+  | 'guard' | 'camp' | 'work' | 'books' | 'pool' | 'den';
 
 // What each use of a room makes of it: how long and how wide it is, what shapes it may have, and what stands in it, the
 // first thing first. Nothing here is a thing to be found, a way on or anybody to be met: those are the world's to say.
@@ -19,7 +10,7 @@ export class RoomUses {
   private static readonly small: Pick<Use, 'long' | 'short'> = { long: [3, 5], short: [3, 4] };
   private static readonly middling: Pick<Use, 'long' | 'short'> = { long: [5, 7], short: [4, 5] };
   private static readonly great: Pick<Use, 'long' | 'short'> = { long: [8, 10], short: [6, 7] };
-  static readonly all: Record<RoomUse, Use> = {
+  static readonly uses: Record<RoomUse, Use> = {
     plain: { ...this.middling, shapes: this.shapes(['square', 'ell', 'cut'], ['square', 'ell', 'cave']),
       pieces: [{ kind: 'pillar', how: 'corners', odds: 0.25 }, { kind: 'shelf', how: 'walls', across: 2, n: 1, odds: 0.25 },
         { kind: 'bench', how: 'walls', across: 2, n: 1, odds: 0.35 }, { kind: 'crate', how: 'walls', n: 2, odds: 0.4 },
@@ -61,17 +52,19 @@ export class RoomUses {
     books: { long: [6, 8], short: [5, 6], shapes: this.shapes(['square', 'round', 'cut']),
       pieces: [{ kind: 'shelf', how: 'ranks', across: 2 }, { kind: 'shelf', how: 'head', across: 2 },
         { kind: 'table', how: 'middle', across: 1, along: 2, clear: true }, { kind: 'stool', how: 'strewn', n: 2 }] },
-    pool: { long: [6, 9], short: [6, 7], shapes: this.shapes(['round', 'cut'], ['round', 'cave']),
+    pool: { floods: true, long: [6, 9], short: [6, 7], shapes: this.shapes(['round', 'cut'], ['round', 'cave']),
       pieces: [{ kind: 'pillar', how: 'corners', odds: 0.5 }, { kind: 'statue', how: 'head', odds: 0.6 }] },
     den: { long: [6, 8], short: [5, 7], shapes: this.shapes(['ell', 'square'], ['cave']),
       pieces: [{ kind: 'bones', how: 'strewn', n: 4 }, { kind: 'web', how: 'corners', odds: 0.5 }] } };
   // What stands in a cave where masons would have set the one: the rock's own work, or what can be carried in.
-  static readonly rough: Partial<Record<StructureThing, FixtureKind>> = { pillar: 'spike', statue: 'spike', shelf: 'crate' };
+  private static readonly rough: Partial<Record<StructureThing, FixtureKind>> = { pillar: 'spike', statue: 'spike', shelf: 'crate' };
   // What time, water and the rock itself leave lying about, whatever the room was for.
-  static left(made: Made, age: number, wet: number): Piece[] {
+  private static left(this: void, made: Made, age: number, wet: number): Piece[] {
     return [...made === 'cave' ? [{ kind: 'spike' as const, how: 'strewn' as const, n: 3 }] : [],
       ...wet > 1 ? [{ kind: 'mushroom' as const, how: 'walls' as const, n: wet - 1 }] : [],
       { kind: 'rubble', how: 'walls', n: age }, { kind: 'web', how: 'corners', odds: age * 0.12 },
       ...made !== 'cave' && age > 1 ? [{ kind: 'roots' as const, how: 'walls' as const, n: 1, odds: 0.35 }] : []];
   }
+  // All of it, as the drawer is handed it.
+  static readonly book: UseBook = { uses: this.uses, rough: this.rough, left: this.left };
 }

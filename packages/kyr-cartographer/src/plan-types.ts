@@ -1,3 +1,4 @@
+import type { Why } from './pointing';
 import type { Structure, StructureFinish, StructureThing } from './structure-types';
 
 // What a plan is asked for by, and what comes back. Plain values, both ways: whoever asks says what rooms there are,
@@ -11,8 +12,8 @@ export type Side = 0 | 1 | 2 | 3;
 
 // What the whole of it is made in: laid by masons, cut in the rock, or never made at all.
 export type Made = 'built' | 'cut' | 'cave';
-export type RoomUse = 'plain' | 'stair' | 'hall' | 'gallery' | 'chapel' | 'tomb' | 'cell' | 'store' | 'cache' | 'leader'
-  | 'guard' | 'camp' | 'work' | 'books' | 'pool' | 'den';
+// What a room is for, in the words of whoever asks (UseBook).
+export type RoomUse = string;
 export type RoomShape = 'square' | 'cut' | 'round' | 'cross' | 'apse' | 'ell' | 'cave';
 export type WayKind = 'passage' | 'arch' | 'door' | 'gate' | 'crawl' | 'steps';
 export type Shut = 'hidden' | 'locked' | 'barred';
@@ -54,6 +55,10 @@ export interface PlanRoom {
   outline: Point[]; head: Side;
   // What is cut out of the middle of it, a room that goes round something.
   hole?: readonly Point[];
+  // What stands in it from its floor to the top of its walls, and is made as they are: each a shape.
+  piers?: readonly (readonly Point[])[];
+  // Where its floor stops short, with no wall about it, and what is under it is seen.
+  wells?: readonly (readonly Point[])[];
   // What it is finished in, where that is not as the rest is.
   finish?: StructureFinish;
 }
@@ -77,13 +82,14 @@ export interface PlanLeaving {
 }
 // facing: the side it is turned to, away from what it stands against. of: what of the world's it is; nothing else is.
 // room: none, where it stands outside.
-export interface PlanFixture { kind: StructureThing; room?: string; at: Box; facing: Side; of?: string }
+// why: what it was set there for, where the floor was laid here and not told as a record.
+export interface PlanFixture { kind: StructureThing; room?: string; at: Box; facing: Side; of?: string; why?: Why }
 // A window of a room, in the middle of so much of its wall, on a side of it.
 // stained: of many colours.
 export interface PlanWindow { room: string; at: Point; side: Side; wide: number; stained?: true }
 // What a building is that was not laid in squares but told as a record (StructurePlan): what it is of, what land it
 // stands in, and what lies on its floors.
-export type PlanShapes = Pick<Structure, 'theme' | 'land' | 'wall' | 'thick' | 'foot' | 'tiers' | 'marks' | 'worn' | 'breaches'
+export type PlanShapes = Pick<Structure, 'theme' | 'land' | 'wall' | 'thick' | 'foot' | 'piers' | 'monoliths' | 'tiers' | 'marks' | 'worn' | 'breaches'
   | 'yards'> & {
   // The windows of a house, which are worked out from it (StructureWindows).
   windows?: readonly PlanWindow[];

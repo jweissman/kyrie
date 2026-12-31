@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'bun:test';
-import { PlanChecks, PlanKnown, PlanRelief, PlanTurn, PlanWalked, StructurePlan, type FloorPlan, type Known,
+import { PlanChecks, PlanKnown, PlanRelief, PlanTurn, PlanWalked, StructurePlan, type Box, type FloorPlan, type Known,
   type Picture,
   type Point, type Side, type Structure } from '../src/index';
 
@@ -27,6 +27,15 @@ class Lodge {
     return PlanKnown.of(this.plan, known);
   }
   static painted(plan: FloorPlan): Picture { return new PlanRelief(plan, this.unit).picture(); }
+  static part(plan: FloorPlan, box: Box): Picture { return new PlanRelief(plan, this.unit, { part: box }).picture(); }
+  // How much a part of a painting is otherwise than the whole is there, of 255.
+  static off(all: Picture, { rgba, wide, box }: Picture): number {
+    const u = this.unit, [left, top] = [(box[0] - all.box[0]) * u, (box[1] - all.box[1]) * u];
+    return rgba.reduce((most, own, n) => {
+      const [i, j] = [Math.floor(n / 4) % wide + left, Math.floor(n / 4 / wide) + top];
+      return Math.max(most, Math.abs(own - all.rgba[(j * all.wide + i) * 4 + n % 4]!));
+    }, 0);
+  }
   // Red, green, blue and how solid, at a point of the plan.
   static at({ rgba, wide, box }: Picture, [x, y]: Point): number[] {
     const [i, j] = [Math.floor((x - box[0]) * this.unit), Math.floor((y - box[1]) * this.unit)];
@@ -85,5 +94,21 @@ describe('a floor of a building told as a record', () => {
     expect(green!).toBeGreaterThan(red!);
     // With every room of it known, all of the land is there.
     expect(Lodge.at(Lodge.painted(Lodge.known(['hall', 'store'])), [15.5, 10.5])).toEqual(Lodge.at(whole, [15.5, 10.5]));
+  });
+});
+describe('the painting of such a floor', () => {
+  const { plan } = Lodge, whole = Lodge.painted(plan);
+  it('is the same painted a part at a time, but for what is out of sight of the part', () => {
+    const [x, y] = whole.box, part = Lodge.part(plan, [x + 6, y + 5, 7, 6]), u = Lodge.unit;
+    expect([part.wide, part.tall, part.box]).toEqual([7 * u, 6 * u, [x + 6, y + 5, 7, 6]]);
+    expect(Lodge.off(whole, part)).toBeLessThan(3);
+  });
+  it('is so in the middle of a long hall, with fires burning past every edge of the part', () => {
+    const fires = Array.from({ length: 28 }, (_, i) => ({ kind: 'brazier' as const, room: 'hall',
+      at: [4 + (i % 7) * 8, 4 + Math.floor(i / 7) * 12, 1, 1] as const, facing: 1 as const }));
+    const long = StructurePlan.of({ ...Lodge.record, size: [64, 48], ways: [], marks: [], breaches: [], land: 'under', theme: 'dusk',
+      rooms: [{ id: 'hall', name: 'the hall', was: 'hall', outline: Lodge.box(2, 2, 60, 44) }], fixtures: fires });
+    const all = Lodge.painted(long);
+    for (const x of [12, 24, 36]) { expect(Lodge.off(all, Lodge.part(long, [x, 18, 8, 6]))).toBeLessThan(3); }
   });
 });

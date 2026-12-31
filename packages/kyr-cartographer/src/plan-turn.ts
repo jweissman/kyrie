@@ -14,7 +14,9 @@ export class PlanTurn {
     for (const [s, lying] of plan.floor.entries()) { floor[this.square(s)] = lying; }
     return { width: h, height: w, made: plan.made, floor, from: [h - plan.from[1], plan.from[0]],
       rooms: plan.rooms.map(r => ({ ...r, at: this.box(r.at), squares: this.all(r.squares), head: this.side(r.head),
-        outline: this.line(r.outline), ...r.hole && { hole: this.line(r.hole) } })),
+        outline: this.line(r.outline), ...r.hole && { hole: this.line(r.hole) },
+        ...r.piers && { piers: r.piers.map(line => this.line(line)) },
+        ...r.wells && { wells: r.wells.map(line => this.line(line)) } })),
       ways: plan.ways.map(way => ({ ...way, squares: this.all(way.squares), over: this.all(way.over),
         ...way.open === undefined ? {} : { open: this.side(way.open) }, ...this.mouth(way),
         ...way.toward && { toward: [-way.toward[1], way.toward[0]] as const } })),

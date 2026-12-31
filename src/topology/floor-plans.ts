@@ -1,7 +1,8 @@
 import { FloorPlanner, type AskedLeaving, type AskedPlace, type FixtureKind, type FloorPlan, type Made, type PlanAsked,
-  type RoomUse, type WayKind } from 'kyr-cartographer';
+  type WayKind } from 'kyr-cartographer';
 import type { GraphPlace, GraphWay, PlaceGraph } from './place-graph';
 import { PlanLayout, type Cell } from './plan-layout';
+import { RoomUses, type RoomUse } from './room-uses';
 
 // What is known of how a floor looks: what it is made in, how old it is and how wet; and of a room, what it is for,
 // where its role does not say, and what the world has standing in it. All of it may be left out.
@@ -23,7 +24,9 @@ export interface FloorAsked extends FloorHints {
 // the cartographer, which knows nothing of the world (packages/kyr-cartographer). What it gives back is a drawing, and
 // the same for every client: no rule, no way's length and no fact of the world is read from it.
 export class FloorPlans {
-  static of(graph: PlaceGraph, asked: FloorAsked): FloorPlan { return FloorPlanner.plan(this.asked(graph, asked)); }
+  static of(graph: PlaceGraph, asked: FloorAsked): FloorPlan {
+    return FloorPlanner.plan(this.asked(graph, asked), RoomUses.book);
+  }
   static asked(graph: PlaceGraph, asked: FloorAsked): PlanAsked {
     const { seed, floor, cells, spans, rooms, later, made = 'cut', age = 1, wet = 0 } = asked;
     const on = new Set(floor), places = this.first(graph, on), all = graph.ways.filter(w => w.a !== w.b);
