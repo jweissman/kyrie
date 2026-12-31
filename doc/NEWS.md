@@ -321,6 +321,8 @@ All of it, batch by batch, is in [the news of r5](architecture/mission-22/beta/n
 - **The instructions are held under 200 lines** (DR-679), and a weekly page of the numbers is to come (DR-680).
 - **The language's pages say which rules are read again** (OR-14101): each once, and only those that settle until none fires.
 - **Haystack's shadow takes hs 0.7.6**, and one screen that says how things stand is shaped and next to be built (DR-681).
+- **The great abbey has a story, told by going through it** (OR-13860): a black key, and a lock with no door. How it ends is
+  the player's to choose, the gold takes no side (OR-13863), and the gate remembers which way it went.
 
 ## Next to land
 
