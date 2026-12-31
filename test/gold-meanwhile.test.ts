@@ -242,8 +242,7 @@ describe('an aim that waits on hands', () => {
     country.replace('  Passage stair "the stair" is path between mouth and hall.\n', ''));
     for (const s of ['pipe,t__pit', 'hatch,t__hall', 'hatch,t__pit']) { await t.perform(`go(t__${s})`); }
     expect(gold(t)).toEqual(['To the bone-nook']);
-    expect(t.glance.continuance?.said).toEndWith(
-      `${AimGrown.more} Nell, at the inn, is looking for work. There is more of the barrow to be seen first.`);
+    expect(t.glance.continuance?.said).toEndWith(`${AimGrown.more} Nell, at the inn, is looking for work.`);
   }, 30000);
 });
 describe('an aim beyond the company in another country', () => {

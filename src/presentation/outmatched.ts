@@ -9,7 +9,6 @@ import { CompanyRecall } from './company-recall';
 import { Strangers } from './strangers';
 import { CompanySenses } from './company-senses';
 import { Knowing } from './knowing';
-import { Words } from './words';
 import { PlayerRevision } from './player-revision';
 import { type Hand, Processes, type Recourse, Recourses } from '../process';
 
@@ -38,7 +37,7 @@ export class Outmatched {
     const now = PlayerRevision.of(campaign), here = Knowing.here(campaign) ?? '';
     const dear = now.reading('dear', () => Recourses.dear(campaign, new Acquaintance(now, here)));
     const at = dear && dear.at !== here ? `, at ${CompanySenses.label(campaign, dear.at)},` : '';
-    return dear && `${Words.upper(this.called(campaign, dear.who))}${at} would come for ${dear.hire} coin: more than you have.`;
+    return dear && `Your aim waits: ${this.called(campaign, dear.who)}${at} wants ${dear.hire} coin to come.`;
   }
   // Whether a band the aim names, or that stands where it names, is beyond the company as it stands, allies and all
   // (a contested opening's lead: contested).

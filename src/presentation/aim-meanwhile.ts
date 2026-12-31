@@ -64,8 +64,9 @@ export class AimMeanwhile {
       const at = other || told.continuance?.kind !== 'frontier' ? undefined : this.home(aim)?.name;
       return this.stays(told, at ? this.sought(aim, said, at) : said);
     }
-    if (other) { return this.taking(other, told, this.whoever(aim, said)); }
-    if (told.continuance?.kind !== 'frontier' || told.acts.some(a => this.goes(a))) { return undefined; }
+    if (other) { return this.taking(other, told, this.whileWaiting(aim, said)); }
+    if (told.continuance?.kind !== 'frontier') { return undefined; }
+    if (told.acts.some(a => this.goes(a))) { return this.named(aim, told, said); }
     const untaken = this.untaken(aim);
     if (untaken) {
       // Never beside itself, where the way back is that very way.
@@ -75,11 +76,12 @@ export class AimMeanwhile {
         continuance: { ...told.continuance, said: this.whoever(aim, said) } };
     }
     const home = this.home(aim);
-    if (!home) {
-      const asks = this.whoever(aim, said);
-      return asks === said ? undefined : { acts: told.acts, continuance: { ...told.continuance, said: asks } };
-    }
-    return this.sent(aim, told, home.step, this.sought(aim, said, home.name));
+    return home ? this.sent(aim, told, home.step, this.sought(aim, said, home.name)) : this.named(aim, told, said);
+  }
+  // Nothing else led for it than what stands, with whoever would go named; or nothing, where nobody would.
+  private static named(aim: AimCase, told: Aimed, said: string): Said | undefined {
+    const asks = this.whoever(aim, said);
+    return asks === said ? undefined : { acts: told.acts, continuance: { kind: 'frontier', ...told.continuance, said: asks } };
   }
   // The hands; home in a town, other work in hand (homework); or the rooms unseen.
   private static sooner(aim: AimCase, told: Aimed, said: string): Said | undefined {
@@ -88,13 +90,13 @@ export class AimMeanwhile {
   // What of these is worth doing before a fight led into last of all (AimInstead.first): with none, that is led.
   static before(aim: AimCase, told: Said): Said | undefined {
     const said = told.continuance.said ?? '', other = HeldLead.instead(aim.campaign, aim.screen);
-    return this.sooner(aim, told, said) ?? (other && this.taking(other, told, this.whoever(aim, said)));
+    return this.sooner(aim, told, said) ?? (other && this.taking(other, told, this.whileWaiting(aim, said)));
   }
   // Barred by a thing nothing the company knows of would open: another aim held with a step to take now, as where it
   // waits on hands (OR-11549: at the gap in the Shift Bridge three lives had been led nowhere for forty moves).
   static barred({ campaign, screen }: AimCase, told: Said): Said {
     const other = HeldLead.instead(campaign, screen), said = told.continuance?.said;
-    return other && said ? { ...told, ...this.taking(other, told, said) } : told;
+    return other && said ? { ...told, ...this.taking(other, told, this.besides(said)) } : told;
   }
   // Nothing the company knows of bears on the aim at all, here or anywhere: another taken up in its place, whether set
   // aside for it or itself wanting more than the company is (OR-12237). Its lead then is only where the company stands,
@@ -109,7 +111,7 @@ export class AimMeanwhile {
     const lost = through || (said === AimAside.unfound || said === AimAside.stranger ? lead.source === 'here'
       : !!said && said === AimAside.unplaced(campaign, lead.next[0]!));
     const other = lost ? HeldLead.elsewhere(campaign, screen, told.acts.some(a => this.goes(a))) : undefined;
-    if (other && said) { return { ...told, ...this.taking(other, told, said) }; }
+    if (other && said) { return { ...told, ...this.taking(other, told, this.besides(said)) }; }
     return through && told.acts.every(a => !!a.exit || !!a.command?.startsWith('travel:'))
       ? this.homeward(aim, told, 'word of it') : undefined;
   }
@@ -118,7 +120,11 @@ export class AimMeanwhile {
     return !!def && !!said && said === SiteRest.seen({ campaign }, here, Processes.of(campaign, def).about);
   }
   private static taking(other: Promoted, told: Aimed, said: string): Said {
-    return AimAnswer.taking(other, AimBesides.of(told.acts), `${said} There is other work in hand meanwhile.`);
+    return AimAnswer.taking(other, AimBesides.of(told.acts), said);
+  }
+  private static besides(said: string): string { return `${said} There is other work in hand meanwhile.`; }
+  private static whileWaiting(aim: AimCase, said: string): string {
+    return this.dear(aim) ?? this.besides(this.whoever(aim, said));
   }
   // Nothing to do for the aim here, and what it waits on said, the hours to it or that it is still to be found: a way
   // never taken, plain, after what is led here, where the four have room and none of them goes anywhere new. With
@@ -148,7 +154,9 @@ export class AimMeanwhile {
     if (up.length) { return { ...told, acts: up }; }
     if (!led.every(a => aim.cands.find(c => c.choice === a.choice)?.taken)) { return { ...told, acts: led }; }
     const other = HeldLead.instead(campaign, screen, !led.length), said = told.continuance?.said;
-    if (other) { return led.length && said ? { ...told, ...this.taking(other, told, said) } : { ...told, acts: led }; }
+    if (other) {
+      return led.length && said ? { ...told, ...this.taking(other, told, this.besides(said)) } : { ...told, acts: led };
+    }
     return { ...told, acts: [...this.waited(aim, hence), ...led].slice(0, Promotion.all) };
   }
   // The longest wait that does not go past it (hence: in tens of minutes).
@@ -172,7 +180,7 @@ export class AimMeanwhile {
     const { campaign, screen } = aim;
     const home = screen.path.some(p => p.kind === 'settlement') && !screen.path.some(p => p.kind === 'site');
     const other = home ? HeldLead.instead(campaign, screen) : undefined;
-    return other && { ...told, ...this.taking(other, told, this.whoever(aim, said)) };
+    return other && { ...told, ...this.taking(other, told, this.whileWaiting(aim, said)) };
   }
   // Someone here, or the way to someone known of; asked: whom to ask is said already.
   static hands(aim: AimCase, told: Aimed, { said, hands }: Ended): Said | undefined {
@@ -196,7 +204,7 @@ export class AimMeanwhile {
     const { byId } = EntityIndex.of(aim.campaign.module.entities), site = SiteOutsides.siteOf(byId, at)!;
     // Said of a site with nothing more of it open, it stands alone: the two together were each the other's denial.
     const more = `There is more of ${byId.get(site)!.name} to be seen first.`;
-    const said = stands === aim.stand.spent ? more : `${this.whoever(aim, stands)} ${more}`;
+    const asks = this.whoever(aim, stands), said = stands === aim.stand.spent ? more : asks === stands ? `${stands} ${more}` : asks;
     const led = AimGrown.led(AimStride.besides(aim.screen, step, told.acts), step, said);
     return !AimAnswer.risky(step) ? led : { acts: AimAnswer.ungilded(led.acts),
       continuance: { kind: 'led', witness: step.choice, need: true, said } };
@@ -295,13 +303,18 @@ export class AimMeanwhile {
   // Where nobody is led to for their hands: whoever would go, though the way to them is no row here (in kite's
   // undercroft a way not yet taken led, and nobody was named: OR-14037), or who would for more coin than it has.
   private static whoever(aim: AimCase, said: string): string {
-    const help = Outmatched.hand(aim.campaign), dear = help ? undefined : Outmatched.dearer(aim.campaign);
-    return help && help.at !== aim.here ? `${said} ${this.would(aim, help)}` : dear ? `${said} ${dear}` : said;
+    const help = Outmatched.hand(aim.campaign);
+    return help && help.at !== aim.here ? `${said} ${this.would(aim, help)}` : this.dear(aim) ?? said;
   }
-  // And what home is gone to for: either; or paid work, where it is coin that is wanting, or no hands could be had.
+  // Out of the site what stands in it was said there, and the coin is said alone: with all of it before, six lines of a
+  // phone's page.
+  private static dear({ campaign, screen }: AimCase): string | undefined {
+    return Outmatched.hand(campaign) || screen.path.some(p => p.kind === 'site') ? undefined : Outmatched.dearer(campaign);
+  }
+  // And what home is gone to for: either; or paid work, where no hands could be had.
   private static sought(aim: AimCase, said: string, town: string): string {
-    const { campaign } = aim, paid = Companions.full(campaign.readout) || !!Outmatched.dearer(campaign);
-    return this.look(this.whoever(aim, said), town, paid && !Outmatched.hand(campaign) ? 'paid work' : 'either');
+    return this.dear(aim)
+      ?? this.look(this.whoever(aim, said), town, Companions.full(aim.campaign.readout) ? 'paid work' : 'either');
   }
   // The row of the way to them from here (Hand.by); none where they are here.
   static to(aim: AimCase, help: Hand | undefined): Candidate | undefined {

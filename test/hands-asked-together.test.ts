@@ -64,11 +64,9 @@ describe('more hands wanted for a place come out of', () => {
     const t = await setOut(country.replace('Initially Assert willing(una, party).', '').replace('Numbers 3', 'Numbers 6'));
     for (const s of back) { await t.perform(`go(t__${s})`); }
     await t.perform('recruit(party,t__hob,t__green)');
-    const said = past('more than the company can take as it stands');
-    expect(led(t)).toEqual([`${said} Bram would come for 90 coin: more than you have.`]);
+    expect(led(t)).toEqual(['Your aim waits: Bram wants 90 coin to come.']);
     await t.perform('go(t__lane,t__lake)');
-    expect(led(t)).toEqual(['Enter Holm',
-      `${said} Bram, at the green, would come for 90 coin: more than you have. Look for paid work at Holm.`]);
+    expect(led(t)).toEqual(['Enter Holm', 'Your aim waits: Bram, at the green, wants 90 coin to come.']);
   }, 60000);
   // s4's cleric, three beside her, had been told to find more hands, and none could have been asked (OR-13989).
   it('are asked for by no company as many as it can be', async () => {
