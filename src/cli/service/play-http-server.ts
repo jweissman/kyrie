@@ -4,6 +4,7 @@ import { access, mkdir } from 'node:fs/promises';
 import { PlayService, type ServiceAccess } from './play-service';
 import { PlayRegistry } from './play-registry';
 import { PlayMcp } from './play-mcp';
+import { PlayTrace } from './play-trace';
 import { PlayOAuth } from './play-oauth';
 import { PlayShares } from './play-shares';
 
@@ -81,10 +82,12 @@ export class PlayHttpServer {
         return this.json(status, { error: 'Bearer authentication required' },
           { 'www-authenticate': url.pathname === '/mcp' && oauth ? oauth.challenge() : 'Bearer realm="kyrie-play"' });
       }
+      Object.assign(trace, PlayTrace.asker(request, authenticated));
       if (url.pathname === '/mcp') {
         operation = 'mcp';
         const response = await this.bounded(this.mcp.handle(request, authenticated, trace));
         status = response.status;
+        if (status >= 400) { trace.refused = await PlayTrace.why(response); }
         return response;
       }
       const match = /^\/v1\/([a-z_]+)$/.exec(url.pathname);
@@ -94,12 +97,13 @@ export class PlayHttpServer {
       }
       operation = match[1]!;
       const input = await this.input(request);
-      const result = await this.bounded(this.service.call({ operation, input }, authenticated));
+      const result = await this.bounded(this.mcp.traced({ operation, input }, authenticated, trace));
       status = 200;
       return this.json(status, { ok: true, result }, { 'x-request-id': requestId });
     } catch (error) {
       const failure = this.failure(error, requestId);
       status = failure.status;
+      trace.refused = await PlayTrace.why(failure);
       return failure;
     } finally {
       this.log({ event: 'request', requestId, method: request.method, operation,

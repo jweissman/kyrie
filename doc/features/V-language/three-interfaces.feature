@@ -458,3 +458,66 @@ Feature: Player, author and procedural agent meeting one authoritative fiction
       week later and says where it stood. What the player tried and could not do is kept (OR-13785)
     Status: open (30 Dec)
     When: M22-gamma, Game
+
+  @OR-14000 @P1 @requirement
+  Scenario: A narrator is given books to study before play
+    Wanted: "background notes it can study: The World, The Kingdom, How to Narrate, General DM Guidelines, Mercy
+      Reference" | the owner, 30 December (asks/2026-12-30-a-narrator-made-ready.md; DR-675)
+    How: five books, listed by capabilities and read one at a time, each a few pages, made from the bible, the drawn
+      country, the narrator's guide and the rulings' own vocabulary. Acceptance: each is read whole in one call; a
+      phrase the Mercy book gives is one propose_ruling takes; and a narrator new to it names, unasked, the country's
+      people and faith
+    Status: open (30 Dec)
+    When: M22-beta, Instruments
+
+  @OR-14001 @P1 @requirement
+  Scenario: A narrator plans a story, and the world is shaped to hold it before it is drawn
+    Wanted: "tell it to get ready, to try to plan a story, and see how amenable we can be to _preflight_ customization
+      of the world" | the owner, 30 December (asks/2026-12-30-a-narrator-made-ready.md; DR-675)
+    How: one call says all that can be asked of a country, a life and an opening, and what a plan came to: what is
+      given, what is not, and the nearest to it; the plan is kept as a private note. Acceptance: ten story plans by a
+      cold narrator, each begun in a country that holds at least its place, its people and its first turn, and what was
+      refused is counted for the next choices to be opened
+    Status: open (30 Dec)
+    When: M22-beta, Instruments
+
+  @OR-14002 @P1 @requirement
+  Scenario: A table begins one life in a drawn country, and no one-shot
+    Wanted: "they shouldn't be able to run one-shot campaigns really; we should try to get rid of whatever mechanisms
+      still refer to the one-shot flow and the default adventuring party" | the owner, 30 December
+      (asks/2026-12-30-a-narrator-made-ready.md; DR-675)
+    How: campaigns out of catalog and start_session, a character asked for always, draw_situation and the Merrow
+      surety gone, for a narrator; the specs that open rooms on a campaign open them on a small drawn country.
+      Acceptance: no operation offered names a campaign, and a room already begun on one can still be resumed
+    Status: open (30 Dec)
+    When: M22-beta, Instruments
+
+  @OR-14003 @P1 @requirement
+  Scenario: A sheet, a map or a picture is handed over by a link that works wherever the server runs
+    Wanted: "it seems important for the DM to be able to send/request files like that" | the owner, 30 December
+      (asks/2026-12-30-a-narrator-made-ready.md; DR-675)
+    How: a store of files spoken to by the S3 protocol, which Backblaze and Cloudflare both take, set by the machine's
+      own settings; the memory of the server where none is set. Links unguessable, a week long, and revoked with the
+      room; and the picture in the answer besides. Acceptance: a link opened on a phone, away from this network, shows
+      the sheet; no key is ever logged or sent to a client
+    Status: open (30 Dec)
+    When: M22-beta, Instruments; the account is the owner's
+
+  @OR-14004 @P1 @requirement
+  Scenario: A map of what the company knows is handed over, with the narrator's own marks
+    Wanted: "Here is an annotated map of the area after you search it" | the owner, 30 December
+      (asks/2026-12-30-a-narrator-made-ready.md; DR-675)
+    How: after OR-14003: the country's map and the painted floor, by what is known and no more, with up to a dozen
+      short notes by place. Acceptance: nothing unseen is on it over a hundred floors half known; a note on a place not
+      known is refused; read at 390 and 1280
+    Status: open (30 Dec)
+    When: M22-beta, Instruments
+
+  @OR-14005 @P3 @direction
+  Scenario: What places the adventures is named for it, and countries are written as countries
+    Wanted: "eventually we _do_ want well-defined countries so maybe it's actually a good placeholder?" | the owner,
+      30 December (asks/2026-12-30-a-narrator-made-ready.md; DR-675)
+    How: countries.json is the adventures' places in a drawn country. When a country is authored it has its own file,
+      and this one is renamed
+    Status: open (30 Dec)
+    When: gamma, World

@@ -226,6 +226,10 @@ All of it, batch by batch, is in [the news of r5](architecture/mission-22/beta/n
 - **A pattern language for buildings is designed and tried** (DR-670 to DR-672, OR-13990 to OR-13995): a castle, an abbey, an
   academy, a walled town and a deep, written in Deem from patterns joined by their ports; a table of what each room gives and
   wants, by which a ruin can be read; and events that change the plan itself. The trial is outside the game.
+- **How companions are to be had is ruled on** (DR-673, DR-674, OR-13996 to OR-13999): six gold for a week, then a share or
+  they go; a companion from the first page as a perk; and gear that says what it changes before it is taken up. None is built.
+- **The play server's log says who did what, and where** (OR-13912): the client, the room, the world and its seed, the life, the act
+  in its row's own words, the place and hour, and why a thing was refused, which had read as gone well.
 
 ## Next to land
 

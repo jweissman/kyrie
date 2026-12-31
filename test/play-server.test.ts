@@ -80,11 +80,25 @@ describe('a small server in a tree of its own', () => {
 
   it('its log is told a request to a line, and followed as more comes', async () => {
     const log = join(dir, 'work/server.log'), asked = (tool: string) => `${JSON.stringify({ at: '2026-12-30T22:14:47.958Z',
-      event: 'request', requestId: 'r', method: 'POST', operation: 'mcp', status: 200, ms: 8, rssMb: 272, tool, bytes: 9 })}\n`;
-    writeFileSync(log, `not data\n${asked('catalog')}`);
+      event: 'request', requestId: 'r', method: 'POST', operation: 'mcp', status: 200, ms: 8, rssMb: 272, tool, bytes: 9,
+      client: 'claude/1.0', as: 'dm', ...tool === 'command' ? { act: 'ask(morgan)', words: 'Ask Morgan\n\u001b[31mfor help', room: 'inn',
+        revision: 13, world: 'oubliette/s0', life: 'Edith, warrior', place: 'cold_road', time: 'Day 2, 2:20 p.m.' } : {} })}\n`;
+    // A greeting that went well is left out; one refused says why.
+    const greeting = (more: object) => `${JSON.stringify({ at: '2026-12-30T22:14:47.958Z', event: 'request', operation: 'mcp',
+      rpc: 'initialize', client: 'claude/1.0', ms: 1, ...more })}\n`;
+    writeFileSync(log, `not data\n${asked('catalog')}${greeting({ status: 202 })}${
+      greeting({ status: 400, refused: 'Bad Request' })}${asked('command')}`);
     said.length = 0;
     expect(await server().logs(['logs'])).toBe(0);
-    expect(said).toEqual(['not data', expect.stringMatching(/^2026-12-3\d \d\d:\d\d:47 {2}catalog {2}200 {2}8 ms {2}272 MB {2}bytes=9$/)]);
+    expect(said.map(line => line.replace(/^2026-12-3\d \d\d:\d\d:47 {2}/, ''))).toEqual(['not data',
+      'claude/1.0 dm  catalog  8 ms', 'claude/1.0  initialize  REFUSED 400 Bad Request  1 ms',
+      'claude/1.0 dm  command "Ask Morgan [31mfor help"  inn r13  oubliette/s0  Edith, warrior  '
+        + 'cold_road, Day 2, 2:20 p.m.  8 ms']);
+    said.length = 0;
+    expect(await server().logs(['logs', '--all', '-n', '3'])).toBe(0);
+    expect(said[0]).toEndWith('initialize  1 ms');
+    expect(said[2]).toEndWith('rssMb=272  bytes=9  request=r');
+    writeFileSync(log, asked('catalog'));
     expect(await server().logs(['logs', '-n', 'few'])).toBe(1);
     const follows = Bun.spawn([process.execPath, 'bin/kyrie', 'play-server', 'logs', '--tail', '-n', '1', '--config', file],
       { stdout: 'pipe' }), reader = follows.stdout.getReader();

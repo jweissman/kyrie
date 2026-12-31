@@ -560,3 +560,42 @@ Feature: Companions and hirelings
     Wanted: Companion mechanics before companionship: Edda answered two misses with the same "Damn it". The repeat fixed (15 Nov): the terminal and the runner told each turn's events as a fight of their own, so the barks began afresh and the never-twice-in-a-fight rule was lost. A turn is now the whole fight told, from where the last turn ended (CombatTelling.since). test/small/fight-barked-once: six fights told turn by turn equal the fight told whole, no line twice; fails against the sliced telling. Open: author one companion longitudinally (an observation, a practice, a want, a disagreement that changes conduct, a response on return), and silence where no authored line fits
     Status: open · progress (19 Nov, re-checked): the repeated bark fixed (CombatTelling.since, test/small/fight-barked-once). Remains: one companion authored longitudinally (an observation, a practice, a want, a disagreement that changes conduct, a response on return), and silence where no line fits
     When: M21 (repeat), authoring (companion)
+
+  @OR-13996 @P1 @requirement
+  Scenario: A hire is for a week, and then they ask for a share or go
+    Wanted: "hire someone for a week for 6 gold, but not indefinitely. After a few days they should ask for a share or
+      say they're going to walk" | the owner, 30 December (asks/2026-12-30-hands-and-helpers.md; DR-673)
+    How: after OR-13999. Acceptance: a week is six gold; from the fourth day they ask once, at a rest, and the answer
+      is kept; refused, they go when the week is out, and can be met again; a share comes off as coin is gathered or a
+      thing sold, told in one line; and a dozen drawn trips say what a hand is worth on each bargain
+    Status: open (30 Dec)
+    When: M22-beta, Game
+
+  @OR-13997 @P2 @requirement
+  Scenario: A share can be offered at once, and to let go of whoever has one costs what they are owed
+    Wanted: "You could offer a share straight away too but maybe it's slightly harder to dismiss them (ie they will
+      have to be paid out their wages)" | the owner, 30 December (asks/2026-12-30-hands-and-helpers.md; DR-673)
+    How: after OR-13996. Acceptance: the first talk offers a week or a share and says what parting costs; letting them
+      go asks for six gold and is not offered without it; what they carried of the company's stays with it
+    Status: open (30 Dec)
+    When: M22-beta, Game
+
+  @OR-13998 @P1 @requirement
+  Scenario: A life may begin with a companion
+    Wanted: "to enable starting a game with a sidekick/helper" | the owner, 30 December
+      (asks/2026-12-30-hands-and-helpers.md; DR-674)
+    How: a perk beside the loadout, a warrior, a thief, a mage or a cleric; one of the painted sitters, with a reason
+      for being there. Acceptance: they are named on the first page and in the first fight; the opening keeps to its
+      presses (10, 20, 30, 50, 70) for each of the four; and they ask no wage
+    Status: open (30 Dec)
+    When: M22-beta, Game
+
+  @OR-13999 @P1 @requirement
+  Scenario: Somebody is found, agreed with, dressed, fought beside, and kept or let go, as common sense would have it
+    Wanted: "go through this whole flow with an eye for common sense and how to make it all hang together more
+      cleanly" | the owner, 30 December (asks/2026-12-30-hands-and-helpers.md; DR-674)
+    How: walked first, on three lives, at 1280 and 390, every page kept and each thing that puzzles written down; then
+      the least change that makes it one flow, before OR-13996, OR-13998 and OR-8141 are built. Acceptance: a cold
+      player hires, arms and parts with somebody, and says afterwards what it cost and what changed
+    Status: open (30 Dec)
+    When: M22-beta, Game

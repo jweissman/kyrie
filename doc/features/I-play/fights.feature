@@ -1562,14 +1562,15 @@ Feature: Fights that cost
     Status: open (29 Dec)
     When: M22-gamma, Instruments
 
-  @OR-13636 @P3 @direction
+  @OR-13636 @P1 @direction
   Scenario: A virtue is a trait, set in one of a character's two places
     Wanted: Where the laboratory's gift is a condition laid on as a fight begins, a character's would be a trait it holds,
       granting what a trait grants already (abilities, and what is done as a fight begins), and leaning its holder from
       there; two places to a character, the first filled by the role until something is chosen. Shown only once a rule of
       the game is written for it, and no colour before then | the owner, 29 December
-      (asks/2026-12-29-virtues-experiment.md; DR-592)
-    Status: open (29 Dec)
+      (asks/2026-12-29-virtues-experiment.md; DR-592); "really refine combat so that the virtues matter more" | the
+      owner, 30 December (asks/2026-12-30-hands-and-helpers.md)
+    Status: open (29 Dec), raised (30 Dec)
     When: M22-gamma, Game
 
   @OR-11942 @P3 @direction

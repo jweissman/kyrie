@@ -3,7 +3,7 @@ import { FloorPlanner, PlanBuilt, PlanKnown, PlanRelief, PlanWalls, type FloorPl
 
 // Two rooms, one over the other, and a way from the second to a third.
 class Two {
-  static readonly unit = 12;
+  static readonly unit = 8;
   static readonly plan = FloorPlanner.plan({ seed: 'two', made: 'built', age: 0, wet: 0, leaving: [],
     places: [{ id: 'hall', at: [0, 0], use: 'hall' }, { id: 'cell', at: [0, 1] }, { id: 'far', at: [1, 1] }],
     ways: [{ id: 'w', a: 'hall', b: 'cell', kind: 'door' }, { id: 'v', a: 'cell', b: 'far', kind: 'passage' }] });

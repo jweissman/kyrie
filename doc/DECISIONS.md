@@ -5261,3 +5261,57 @@ apply visual effects. Preserve the identities of surviving structures." The lead
 - **A place is laid out once for every room it ever had,** so that nothing moves when time passes.
 
 [The design](design/2026-12-30-a-pattern-language-for-architecture.md). Adds to: DR-045, DR-668, DR-669. Rows: OR-13994, OR-13995.
+
+### DR-673 · Somebody is hired for a week, and then asks for a share or goes · 2026-12-30 · active
+
+The owner, 30 December: "maybe you can hire someone for a week for 6 gold, but not indefinitely. After a few days they should
+ask for a share or say they're going to walk"; "We don't need to obsess over party administration". The lead's calls, which can
+be taken back:
+
+- **Six gold buys a week.** A few days in, at a rest, they raise it themselves, once: a share, or they go when the week is out.
+- **A share is an equal one of what is found,** taken as it is gathered or sold and said in one line. A fight's experience is
+  parted so already, and the two are told as one bargain.
+- **A share may be offered at the first meeting.** Whoever is on one is let go only by paying what they are owed: a week's six
+  gold. Whoever was paid by the week goes for nothing when it is out.
+- **Whoever came for a reason of their own is never on wages,** and does not ask: a friend, kin, somebody owed or owing.
+- **One question from one person at a time,** and no page of accounts. Where two are due, the second waits a day.
+- **They go as people do:** with a word, by a road, and to a place they can be found at again.
+
+Trade-off: help is cheap in the first week and dear after it, so a company of one is no longer simply the worse choice. The perk
+Good Company, which makes a hire free, comes to mean the first week free and nothing owed at parting.
+
+[The ask](architecture/mission-22/beta/asks/2026-12-30-hands-and-helpers.md); [on paper](design/2026-12-30-why-coin-poses-no-choice.md).
+Adds to: DR-487. Rows: OR-13996, OR-13997.
+
+### DR-674 · A life may begin with a companion, as a perk, and gear says what it changes before it is taken up · 2026-12-30 · active
+
+The owner, 30 December: "maybe this is a perk -- to be able to specify that members of an entourage will join the hero"; "you
+should really clearly see how different loadouts impact your stats". The lead's calls, which can be taken back:
+
+- **A perk of creation, beside the loadout:** a warrior, a thief, a mage or a cleric is with the new life from its first page.
+  They are one of the painted sitters, with a name, a reason for being there, and no wage.
+- **It is a perk and so has its price:** the gift that would have stood in its place. Nobody is given one who does not choose it.
+- **The opening is the same opening,** with one more in it. They do not lead, and do not say what the page says.
+- **A row that changes a figure says so before it is pressed:** the blow, the armour class, and whatever else moves, old and new,
+  and nothing about the figures that stay. Where two things are weighed, both are said in the same order.
+- **The whole flow is walked before it is built:** found, agreed with, dressed, fought beside, kept or let go.
+
+[The ask](architecture/mission-22/beta/asks/2026-12-30-hands-and-helpers.md). Adds to: DR-419, DR-487, DR-592. Rows: OR-8141,
+OR-13636, OR-13998, OR-13999.
+
+### DR-675 · A narrator studies, plans and shapes a world before play, and can hand things across the table · 2026-12-30 · active
+
+The owner, 30 December: "We should tell it to get ready, to try to plan a story, and see how amenable we can be to _preflight_
+customization"; "they shouldn't be able to run one-shot campaigns really". The lead's calls, which can be taken back:
+
+- **Five short books to study,** each read when it is wanted: The World, The Kingdom, How to Narrate, The Table (a DM's general
+  guidance) and Mercy. They are made from the sources the game reads, so that none can go stale.
+- **Then a plan, before the first word of play:** the story hoped for, its people, its turn, and the world asked for to hold it.
+  It is the narrator's private note. What the world cannot give is said, with the nearest thing it can.
+- **A table begins one life in one drawn country.** Campaigns by name, a company nobody made, and the tools that serve one
+  campaign alone are no longer a narrator's to call. The files stay: an adventure is written and tried in them.
+- **A sheet, a map or a picture goes by a link** to a store of files, unguessable, and gone after a while; and as a picture in the
+  answer as well, where a client shows one. A map shows what the company knows, and the narrator may write on it.
+- **`countries.json` stays:** it is where the adventures lie in a country. It is renamed for that when countries are written.
+
+[The ask](architecture/mission-22/beta/asks/2026-12-30-a-narrator-made-ready.md). Adds to: DR-468. Rows: OR-14000 to OR-14005.

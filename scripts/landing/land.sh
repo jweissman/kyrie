@@ -78,7 +78,13 @@ for i in $(seq 1 40); do
         git -C "$KYRIE_LAND_FF" show "origin/main:$f" 2>/dev/null | cmp -s - "$KYRIE_LAND_FF/$f" \
           && git -C "$KYRIE_LAND_FF" checkout -q -- "$f"
       done
-      git -C "$KYRIE_LAND_FF" merge -q --ff-only origin/main && echo ff || echo "FF STOPPED (local changes main does not hold)"
+      # What the new main needs is installed with it: a package of our own that came with a landing was not found by the
+      # owner's own commands (kyr-cartographer, 30 December). Only when a manifest changed, and never fatal.
+      was=$(git -C "$KYRIE_LAND_FF" rev-parse HEAD)
+      if git -C "$KYRIE_LAND_FF" merge -q --ff-only origin/main; then echo ff
+        git -C "$KYRIE_LAND_FF" diff --quiet "$was" HEAD -- bun.lock package.json 'packages/*/package.json' \
+          || (cd "$KYRIE_LAND_FF" && bun install --frozen-lockfile > /dev/null 2>&1 && echo installed) || echo "INSTALL FAILED"
+      else echo "FF STOPPED (local changes main does not hold)"; fi
     fi
     exit 0
   fi

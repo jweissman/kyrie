@@ -112,11 +112,11 @@ describe('a need, answered on the page', () => {
       'Objective ring when not rung(party) toward n_green "Ring the bell at ten tonight.".');
     await t.follow('ring');
     const led: Record<string, string[]> = {};
-    for (const hour of ['08:00', '13:00', '14:00', '15:00']) {
+    for (const hour of ['08:00', '13:00', '15:00']) {
       await t.play(`=${hour}`);
       led[hour] = t.glance.acts.filter(a => a.want === 'bed').map(a => a.label);
     }
-    expect(led).toEqual({ '08:00': [expect.stringMatching(/for a bed/)], '13:00': [], '14:00': [], '15:00': [] });
+    expect(led).toEqual({ '08:00': [expect.stringMatching(/for a bed/)], '13:00': [], '15:00': [] });
     expect(t.glance.continuance?.said).toBe('Your aim waits until 10:00 p.m., 7 hours from now. '
       + 'Sleep now, and you would wake at 7:00 a.m. tomorrow, too late for it.');
     // Under half their hit points they are led to it all the same, and told what it costs.

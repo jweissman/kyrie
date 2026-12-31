@@ -24,6 +24,7 @@ import { PlayPursuit } from './play-pursuit';
 import { PlayRegistry } from './play-registry';
 import { PlayHandbook } from './play-handbook';
 import { PlayRooms } from './play-rooms';
+import { PlayTrace } from './play-trace';
 import { FileSessionRepository, type Suggestion, type SessionRepository, type StoredSession,
   type ServiceReceipt } from './session-repository';
 
@@ -48,6 +49,12 @@ export class PlayService {
     return new PlayService(new FileSessionRepository(directory), limit, maxRssMb);
   }
 
+  // For the request log: the room as it stands, and the act asked for (PlayTrace). Nothing of a room not yet read.
+  trace(id: unknown, act?: unknown): Record<string, unknown> {
+    const live = this.live.get(String(id));
+    // A log that cannot be written is no reason to refuse a player.
+    try { return live ? act === undefined ? PlayTrace.room(live) : PlayTrace.act(live, act) : {}; } catch { return {}; }
+  }
   async call({ operation, input = {} }: ServiceCall, access: ServiceAccess): Promise<unknown> {
     if (!input || Array.isArray(input) || typeof input !== 'object') { throw new Error('Invalid input'); }
     input = PlayRegistry.admit(operation, input, access);

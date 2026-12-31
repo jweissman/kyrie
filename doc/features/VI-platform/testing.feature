@@ -1173,7 +1173,8 @@ Feature: Testing instruments
   Scenario: What the hosted play server logs is read by one command
     Wanted: "There should be a `kyrie play-server logs` and maybe even `--tail`" | the owner, 30 December
     Status: closed (30 Dec): `bin/kyrie play-server logs`, a request to a line; `--tail` goes on as more comes, `--tunnel`
-      is the tunnel's own, `-n` how many
+      is the tunnel's own, `-n` how many. Asked for again that night, that it be useful: each line says who, what in its
+      row's words, the room, the world, the life, the place and hour, and why it was refused (PlayTrace); `--all` the rest
     Spec: test/play-server.test.ts
     In: a small server in a tree of its own
     Test: its log is told a request to a line, and followed as more comes
