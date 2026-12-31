@@ -24,7 +24,7 @@ export class Raised {
   private static readonly over = 1.15;
   readonly rgba: Uint8ClampedArray<ArrayBuffer>;
   private readonly light: Record<'lamps' | 'here' | 'wallLamps' | 'wallHere' | 'close', Coarse>;
-  private readonly moon: readonly { light: Coarse; colour: Colour }[];
+  private readonly moon: readonly { light: Coarse; colour: Colour; over: number }[];
   private readonly rooms: RoomRow;
   private readonly grains: Record<'mid' | 'great' | 'fine', Grain>;
   private readonly rows: Record<'mid' | 'great' | 'fine', Row>;
@@ -46,7 +46,7 @@ export class Raised {
     const [a, b, c, d, e] = [lamps, here, wallLamps, of.beside(here), small.blurred(12.8)]
       .map(field => new Coarse(field, by, wide));
     this.light = { lamps: a!, here: b!, wallLamps: c!, wallHere: d!, close: e! };
-    this.moon = of.moon.map(({ field, colour }) => ({ light: new Coarse(field, by, wide), colour }));
+    this.moon = of.moon.map(({ field, colour, stained }) => ({ light: new Coarse(field, by, wide), colour, over: stained ? 0.6 : 0 }));
     this.rooms = new RoomRow(of.sheet);
     this.grains = { mid: Grain.of(unit, 9), great: Grain.of(unit * 3, 10), fine: Grain.of(unit / 4, 11) };
     this.rows = { mid: new Float32Array(wide), great: new Float32Array(wide), fine: new Float32Array(wide) };
@@ -109,6 +109,7 @@ export class Raised {
     const [a, b, c, d] = [light.lamps.read(y), light.here.read(y), light.wallLamps.read(y), light.wallHere.read(y)];
     const { at: floor } = open, { at: cast } = shade.cast, { band, rooms } = this;
     rooms.read(y);
+    for (const { light: moon } of this.moon) { moon.read(y); }
     for (let x = 0, s = y * wide; x < wide; x++, s++) {
       // The floor has its own light, a wall what comes to it, and a thing the more of the two.
       const thing = paint[s * 4 + 3]! > 0.5, under = floor[s]! > 0;
@@ -117,7 +118,8 @@ export class Raised {
         const dark = (1 - 0.6 * cast[s]!) * rooms.floor[x]!;
         for (let i = 0, p = x * 3; i < 3; i++, p++) {
           lit[p] = air[i]! * dark + a[x]! * lamp[i]! + b[x]! * lantern[i]!;
-          for (const { light: { row }, colour } of this.moon) { lit[p]! += row[x]! * colour[i]!; }
+          // What comes through coloured glass is seen in place of so much of the light that is there.
+          for (const { light: { row }, colour, over } of this.moon) { lit[p] = lit[p]! * (1 - over * row[x]!) + row[x]! * colour[i]!; }
           lit[p] = Raised.eased(lit[p]!);
         }
       }

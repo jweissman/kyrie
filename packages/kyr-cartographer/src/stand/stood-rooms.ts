@@ -1,0 +1,86 @@
+import { Ground } from '../ground';
+import type { Box, Point, Side } from '../plan-types';
+import type { StructureMark } from '../structure-types';
+import type { AskedStandRoom, StoodFloor, StoodStair } from './stood-asked';
+import { StoodLines } from './stood-lines';
+
+// The rooms of one floor as they stand: the shape of each, which end of it is its head, and what lies on it.
+export class StoodRooms {
+  // How deep the ground before an altar is, where a church is long enough to have it apart.
+  private static readonly chancel = 5;
+  private static readonly long = 14;
+  // The squares of each room that its ways come into, the one it is come to by first.
+  private readonly doors = new Map<string, Point[]>();
+  private readonly outlines = new Map<string, Point[]>();
+  constructor(private readonly rooms: ReadonlyMap<string, AskedStandRoom>, private readonly floor: StoodFloor) {
+    for (const { way: { a, b }, squares } of floor.lanes) {
+      for (const [id, at] of [[a, squares[0]!], [b, squares.at(-1)!]] as const) {
+        this.doors.set(id, [...this.doors.get(id) ?? [], at]);
+      }
+    }
+  }
+  private at(id: string): Box { return this.floor.at.get(id)!; }
+  // The end of a long room that is away from where one comes in.
+  head(id: string): Side {
+    const [x, y, w, h] = this.at(id), [px, py] = this.doors.get(id)?.[0] ?? [x, y + h];
+    return w >= h ? px - x < w / 2 ? 0 : 2 : py - y < h / 2 ? 1 : 3;
+  }
+  outline(id: string): readonly Point[] {
+    const had = this.outlines.get(id);
+    if (had) { return had; }
+    const at = this.at(id), { round, apse } = this.rooms.get(id)!, [x, y, w, h] = at;
+    const line = round && w === h && w % 2 ? StoodLines.round([x + w / 2, y + h / 2], [w / 2 / Math.cos(Math.PI / 8),
+      w / 2 / Math.cos(Math.PI / 8)], 8, Math.PI / 8) : (apse && this.apse(id, at)) || StoodLines.box(at);
+    this.outlines.set(id, line);
+    return line;
+  }
+  // A half round at the head of it, unless a door is where the wall would bend.
+  private apse(id: string, [x, y, w, h]: Box): Point[] | undefined {
+    const d = this.head(id), half = (d % 2 ? w : h) / 2;
+    const clear = (this.doors.get(id) ?? []).every(([px, py]) => (d === 0 ? x + w - px - 1 : d === 1 ? y + h - py - 1
+      : d === 2 ? px - x : py - y) >= half);
+    if (!clear || Math.max(w, h) < half + 3) { return undefined; }
+    const cx = d % 2 ? x + w / 2 : d === 0 ? x + w - half : x + half, cy = d % 2 ? d === 1 ? y + h - half : y + half : y + h / 2;
+    const arc = Array.from({ length: 13 }, (_, i): Point => {
+      const a = d * Math.PI / 2 - Math.PI / 2 + i * Math.PI / 12;
+      return [StoodLines.near(cx + half * Math.cos(a)), StoodLines.near(cy + half * Math.sin(a))];
+    });
+    const back: readonly Point[] = d === 3 ? [[x + w, y + h], [x, y + h]] : d === 1 ? [[x, y], [x + w, y]]
+      : d === 0 ? [[x, y + h], [x, y]] : [[x + w, y], [x + w, y + h]];
+    return [...arc, ...back];
+  }
+  // So much of a room from its head down, the whole width of it or so much about its middle.
+  private part([x, y, w, h]: Box, head: Side, [from, to]: Point, wide?: number): Box {
+    const across = head % 2 ? w : h, broad = wide ?? across, off = (across - broad) / 2;
+    return head === 3 ? [x + off, y + from, broad, to - from] : head === 1 ? [x + off, y + h - to, broad, to - from]
+      : head === 2 ? [x + from, y + off, to - from, broad] : [x + w - to, y + off, to - from, broad];
+  }
+  // A stair down in the floor of a room: before the tiles of its altar, or at its head where it has none.
+  stair(id: string, long: number): Pick<StoodStair, 'at' | 'down'> {
+    const at = this.at(id), head = this.head(id), across = head % 2 ? at[2] : at[3], along = head % 2 ? at[3] : at[2];
+    const from = along > StoodRooms.long ? StoodRooms.chancel : 1;
+    return { at: this.part(at, head, [from, from + long], across % 2 ? 3 : 2), down: head };
+  }
+  // What lies on the floor of each, the ground first.
+  marks(id: string, stair?: StoodStair): StructureMark[] {
+    const { lies, laid = [] } = this.rooms.get(id)!, at = this.at(id), [x, y, w, h] = at, middle: Point = [x + w / 2, y + h / 2];
+    const line = this.outline(id), out: StructureMark[] = lies ? [{ at: line, lies }] : [], head = this.head(id);
+    const long = Math.max(w, h), deep = laid.includes('chancel') && long > StoodRooms.long ? StoodRooms.chancel : 0;
+    if (laid.includes('cross')) {
+      out.push({ at: StoodLines.box([x, middle[1] - 0.8, w, 1.6]), lies: 'path' }, { at: StoodLines.box([middle[0] - 0.8, y, 1.6, h]),
+        lies: 'path' }, { at: StoodLines.round(middle, [2.4, 2.4], 20), lies: 'path' });
+    }
+    if (laid.includes('pool')) { out.push({ at: StoodLines.round(middle, [w / 2 - 1.2, h / 2 - 1.2], 18), lies: 'water' }); }
+    if (deep) { out.push({ at: StoodLines.within(line, this.part(at, head, [0, deep])), lies: 'tile' }); }
+    if (laid.includes('carpet')) {
+      const from = stair ? deep + stair.at[head % 2 ? 3 : 2] + 0.4 : deep ? 2.6 : 1;
+      out.push({ at: StoodLines.box(this.part(at, head, [from, long - (deep ? 0 : 1)], 1.4)), lies: 'carpet' });
+    }
+    return out;
+  }
+  // The ground a stair and whoever comes to it need clear.
+  static kept({ at, down }: StoodStair): Box {
+    const back = Ground.back(down), [x, y, w, h] = at;
+    return [x - (back === 2 ? 1 : 0), y - (back === 3 ? 1 : 0), w + (back % 2 ? 0 : 1), h + (back % 2 ? 1 : 0)];
+  }
+}

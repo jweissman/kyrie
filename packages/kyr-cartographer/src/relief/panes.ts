@@ -8,8 +8,11 @@ export class Panes {
   private static readonly pale: Colour = [208, 196, 172];
   private static readonly night: Colour = [84, 112, 158];
   private static readonly lit: Colour = [246, 188, 104];
-  // The glass of a stained window, and how it is set: from the foot up, and across.
-  static readonly glass: readonly Colour[] = [[196, 56, 52], [232, 178, 74], [66, 104, 196], [70, 150, 104]];
+  // The glass of a stained window: the ground of one light and of the other, and what is set in the middle of each.
+  static readonly glass: readonly Colour[] = [[46, 74, 150], [142, 36, 42], [40, 104, 96]];
+  private static readonly gold: Colour = [222, 172, 82];
+  // Which colour of the glass a light of a window has: its left or its upper, 0, and the other, 1.
+  static coloured(which: number, light: number): number { return (which + light) % this.glass.length; }
   readonly rgb = new Float32Array(3);
   // Whether what was asked for last shines of itself.
   glows = false;
@@ -48,8 +51,8 @@ export class Panes {
     const { unit, wide, from, wall: { thick } } = this.sheet, { at, side, stained, wide: across } = this.windows[this.on[s]! - 1]!;
     const [x, y] = [(s % wide + 0.5) / unit + from.left - at[0], (Math.floor(s / wide) + 0.5) / unit + from.top - at[1]];
     const [off, along] = side % 2 ? [y, x] : [x, y], far = Math.abs(Math.abs(off) / thick - 0.5);
-    const { glass } = Panes, light = Math.floor((along / across + 0.5) * glass.length);
-    this.set(far >= 0.2 ? Panes.pale : stained ? glass[Math.min(glass.length - 1, Math.max(0, light))]! : Panes.night,
+    const { glass } = Panes, light = along < 0 ? 0 : 1;
+    this.set(far >= 0.2 ? Panes.pale : stained ? glass[Panes.coloured(this.on[s]! - 1, light)]! : Panes.night,
       far < 0.2 ? 1 : 0.72);
   }
   // Panes with their bars, in a frame of stone. up: how far up the window, of one.
@@ -63,15 +66,15 @@ export class Panes {
     this.set(colour, 0.78 + 0.34 * up);
     return true;
   }
-  // Two lights with pointed heads, side by side, each of small pieces of glass.
+  // Two lights with pointed heads, side by side, each of one colour, with a round of gold in it and lead between.
   private stained(x: number, which: number, [up, bright]: readonly [number, number]): boolean {
     const u = this.along(x, which), v = u * 2 % 1, half = Math.abs(v - 0.5) * 2, head = up > 0.62 ? (up - 0.62) / 0.42 : 0;
     if (up < -0.08 || up > 1.08 || u < 0 || u > 1) { return false; }
     this.glows = false;
     if (up < 0 || half > 0.84 - head * head * 0.84) { this.set(Panes.pale, 0.9); return true; }
     this.glows = true;
-    const i = Math.floor(up * 5), j = v < 0.5 ? 0 : 1, { glass } = Panes;
-    this.set(glass[(i + j * 2 + Math.floor(u * 2) + which) % glass.length]!, bright * (0.8 + 0.3 * (((i * 7 + j * 3) % 4) / 3)));
+    const { glass } = Panes, round = Math.hypot((v - 0.5) * 1.1, (up - 0.52) * 1.5), lead = up * 4 % 1 < 0.16;
+    this.set(round < 0.3 ? Panes.gold : glass[Panes.coloured(which - 1, u < 0.5 ? 0 : 1)]!, bright * (lead && round >= 0.3 ? 0.55 : 0.95 + 0.25 * up));
     return true;
   }
   private along(x: number, which: number): number {

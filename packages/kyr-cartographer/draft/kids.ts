@@ -1,0 +1,3 @@
+const G=JSON.parse(await Bun.file(import.meta.dir+'/graphs.json').text()).abbey;const c:any={};
+for(const g of G){const role=new Map(g.places.map((p:any)=>[p.id,p.role]));for(const h of ['cloister','cloister_middle','cloister_high','cloister_high_shrine','cloister_middle_second','cloister_middle_prior','cloister_south','cloister_west','cloister_east','cloister_north','cloister_crossing','cloister_sisters','court']){if(!role.has(h))continue;const k=g.ways.filter((w:any)=>w.a===h).map((w:any)=>role.get(w.b)+(w.opens??'')).sort().join(' ');const n=h+'['+role.get(h)+'] -> '+k;c[n]=(c[n]??0)+1;}}
+for(const [k,n] of Object.entries(c).sort())console.log(n,k);

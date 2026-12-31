@@ -51,6 +51,9 @@ export interface StructureWay {
   // Why it cannot be gone through as the building is found; open, where nothing is said. seen: what is noticed of one
   // that is hidden, once it is found.
   state?: 'locked' | 'barred' | 'hidden' | 'fallen'; seen?: string;
+  // Of a stair in the floor of a room, and not in its wall: the side it goes down to. Its mouth is where it is on each
+  // floor, the upper first.
+  down?: Side;
 }
 // What lies on the ground: what it is, and not its colour. Each lies over those told before it. tone: which of its
 // kind; of steps, the side they go up to. line: along its points, not over what they enclose; wide: how wide a line, in
