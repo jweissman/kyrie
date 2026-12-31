@@ -86,7 +86,8 @@ export class PlayService {
     PlayRooms.enter(access, stored);
     if (PlayDesk.operations.has(operation)) {
       const answer = await PlayDesk.answer(operation, input, stored, { repository: this.repository, live: this.live });
-      if (operation === 'close_session') { this.extras.shares?.revoke(id); }
+      // A room closes whether or not its links could be taken back; the sweep has them when their week is up.
+      if (operation === 'close_session') { await Promise.resolve(this.extras.shares?.revoke(id)).catch(() => undefined); }
       return answer;
     }
     const across = operation === 'resume_session' && input.acrossBuilds === true && access.role === 'dm';

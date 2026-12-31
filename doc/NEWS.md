@@ -230,6 +230,9 @@ All of it, batch by batch, is in [the news of r5](architecture/mission-22/beta/n
   they go; a companion from the first page as a perk; and gear that says what it changes before it is taken up. None is built.
 - **The play server's log says who did what, and where** (OR-13912): the client, the room, the world and its seed, the life, the act
   in its row's own words, the place and hour, and why a thing was refused, which had read as gone well.
+- **A character's sheet can be handed across the table** (OR-14003, OR-14006): a link that opens from any phone for a week, kept in
+  a private store of files and taken back when its room closes. The sheet is drawn anew, for a screen, a phone and paper: the
+  portrait, the figures and the six qualities first, then the spells by their level with their slots, then gifts and gear.
 
 ## Next to land
 

@@ -6,7 +6,7 @@ import { Likeness } from '../../paintings/likeness';
 import { SceneModel } from '../../presentation/scene';
 import { Scenery } from '../../ui/scenery';
 import { ScreenModel } from '../../ui/screen-model';
-import { PlayShares } from './play-shares';
+import { PlayShares, type Sharing } from './play-shares';
 
 interface Image {
   kind: 'scene' | 'person'; subjectId?: string; title: string; credit?: string; path: string;
@@ -27,7 +27,7 @@ export class PlayImages {
   static list(campaign: Campaign) {
     return this.visible(campaign).map(({ path: _path, ...shown }) => shown);
   }
-  static async share(campaign: Campaign, shares: PlayShares, at: { sessionId: string; revision: number },
+  static async share(campaign: Campaign, shares: Sharing, at: { sessionId: string; revision: number },
     input: { kind: 'scene' | 'person'; subjectId?: string }) {
     if ((input.kind === 'person') !== !!input.subjectId) { throw new Error('Choose a visible person or the scene'); }
     const image = this.visible(campaign).find(i => i.kind === input.kind && i.subjectId === input.subjectId);
@@ -42,7 +42,11 @@ export class PlayImages {
       + `${credit ? `<figcaption>${credit}</figcaption>` : ''}</figure>`
       + `<p>Snapshot at revision ${at.revision}.</p></main></body></html>`;
     return { ...at, kind: image.kind, ...image.subjectId ? { subjectId: image.subjectId } : {},
-      ...shares.create(at.sessionId, html) };
+      ...await shares.create(at.sessionId, html) };
+  }
+  // A painting as an address that holds it, for a page that may call for nothing.
+  static async address(path: string): Promise<string> {
+    return `data:image/webp;base64,${(await this.read(path)).toString('base64')}`;
   }
   private static async read(path: string): Promise<Buffer> {
     if (!/^paintings\/(?:[a-zA-Z0-9_-]+\/)*[a-zA-Z0-9_-]+\.webp$/.test(path)) {

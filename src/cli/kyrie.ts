@@ -64,7 +64,7 @@ export class KyrieCli {
     '           bin/kyrie read record|render|note|replay|scene <dir> … (a journey read as the player met it, for review)',
     '           bin/kyrie review record|replay|step|render <dir> … (a played journey step by step: frames, delta, makers)',
     '           bin/kyrie serve [--http] | remote [--mcp] <operation|tools> [JSON] | info <symbol> [sessionId]',
-    '           bin/kyrie play-server status | start | restart [--as-is] | stop (the hosted one, on this machine)',
+    '           bin/kyrie play-server status | start | restart [--as-is] | stop | files (the hosted one, on this machine)',
     '           bin/kyrie play-server logs [--tail] [--all] [--tunnel] [-n 200]',
     '           bin/kyrie campaign <campaign.json> [seed] | replay <transcript.json>',
     'Author:    bin/kyrie new <id> ["Title"] | new scene|item|chapter|character <id> --in <adventure> | new site <id>',

@@ -33,6 +33,10 @@ describe('the common play service', () => {
       expect(html).toContain(bit);
     }
     expect(html.match(/<strong>Polymorph<\/strong>/g)).toHaveLength(1);
+    // Their portrait in it, and nothing to be fetched: a page handed over stands alone.
+    const face = { src: 'data:image/webp;base64,UklGR', part: { x: .2, y: .1, side: .5 } };
+    expect(PlaySheets.html(raw, 37, face)).toContain('<img alt="');
+    expect(PlaySheets.html(raw, 37, face)).not.toMatch(/(?:src|href)="?http|url\((?!data:)/);
     expect(html).not.toContain('undefined');
     expect(html).not.toContain('Infinity');
     const hostile = PlaySheets.html({ ...raw, inventory: [{ name: '<img onerror="bad">', equipped: true,

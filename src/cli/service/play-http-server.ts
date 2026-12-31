@@ -7,6 +7,8 @@ import { PlayMcp } from './play-mcp';
 import { PlayTrace } from './play-trace';
 import { PlayOAuth } from './play-oauth';
 import { PlayShares } from './play-shares';
+import { FileStore, type FileKeys } from './file-store';
+import { PlayFiles } from './play-files';
 
 export interface HttpOptions {
   port: number;
@@ -21,14 +23,21 @@ export interface HttpOptions {
   allowedHosts: string[];
   oauth?: PlayOAuth;
   shareBaseUrl?: string;
+  // A store of files, which is used before this server's own memory where both are set.
+  files?: FileKeys;
 }
 
 export class PlayHttpServer {
   private readonly mcp: PlayMcp;
   private server?: ReturnType<typeof Bun.serve>;
+  private readonly files?: PlayFiles;
+  private sweeping?: ReturnType<typeof setInterval>;
   constructor(readonly service: PlayService, private readonly options: HttpOptions) {
     this.mcp = new PlayMcp(service);
-    if (options.shareBaseUrl) { service.extras.shares = new PlayShares(options.shareBaseUrl); }
+    if (options.files) {
+      service.extras.shares = this.files = new PlayFiles(new FileStore(options.files), Date.now,
+        held => this.log({ event: 'files', ...held }));
+    } else if (options.shareBaseUrl) { service.extras.shares = new PlayShares(options.shareBaseUrl); }
   }
   async start(): Promise<ReturnType<typeof Bun.serve>> {
     if (!this.options.playerToken && !this.options.dmToken && !this.options.oauth) {
@@ -50,10 +59,19 @@ export class PlayHttpServer {
     this.server = Bun.serve({ port: this.options.port, hostname: this.options.hostname, idleTimeout: 125,
       maxRequestBodySize: 256 * 1024,
       fetch: this.fetch.bind(this) });
+    this.swept();
     this.log({ event: 'ready', hostname: this.options.hostname, port: this.server.port });
     return this.server;
   }
-  stop(): void { this.server?.stop(true); }
+  stop(): void { clearInterval(this.sweeping); this.server?.stop(true); }
+  // The store of files looked at as it begins and four times a day: a link past its time ends then, at the latest.
+  private swept(): void {
+    if (!this.files) { return; }
+    const sweep = () => { this.files!.sweep().catch((e: unknown) => { this.log({ event: 'files', refused: String(e) }); }); };
+    sweep();
+    this.sweeping = setInterval(sweep, 6 * 60 * 60 * 1000);
+    this.sweeping.unref();
+  }
 
   async fetch(request: Request): Promise<Response> {
     const began = performance.now(), url = new URL(request.url), requestId = crypto.randomUUID();
@@ -119,7 +137,7 @@ export class PlayHttpServer {
     const html = this.service.extras.shares?.read(id);
     return html ? new Response(html, { headers: { 'content-type': 'text/html; charset=utf-8',
       'cache-control': 'no-store',
-      'content-security-policy': "default-src 'none'; style-src 'unsafe-inline'; img-src data:; frame-ancestors 'none'",
+      'content-security-policy': "default-src 'none'; style-src 'unsafe-inline'; img-src data:; font-src data:; frame-ancestors 'none'",
       'referrer-policy': 'no-referrer', 'x-content-type-options': 'nosniff', 'x-robots-tag': 'noindex' } })
       : this.json(404, { error: 'Not found' });
   }
@@ -189,8 +207,13 @@ export class PlayHttpServer {
       data: this.option(args, 'data', env.KYRIE_DATA_DIR ?? '.cache/play-service'), playerToken: env.KYRIE_PLAYER_TOKEN,
       dmToken: env.KYRIE_DM_TOKEN, maxSessions: Number(env.KYRIE_MAX_SESSIONS ?? '4'),
       timeoutMs: Number(env.KYRIE_REQUEST_TIMEOUT_MS ?? '120000'), maxRssMb: Number(env.KYRIE_MAX_RSS_MB ?? '1536'),
-      shareBaseUrl: env.KYRIE_SHARE_BASE_URL,
+      shareBaseUrl: env.KYRIE_SHARE_BASE_URL, files: this.files(env),
       allowedHosts: (env.KYRIE_ALLOWED_HOSTS ?? '').split(',').map(x => x.trim().toLowerCase()).filter(Boolean) };
+  }
+  private static files({ KYRIE_FILES_ID: id, KYRIE_FILES_KEY: key, KYRIE_FILES_BUCKET: bucket }: Record<string, string | undefined>) {
+    if (!id && !key && !bucket) { return undefined; }
+    if (!id || !key || !bucket) { throw new Error('Set KYRIE_FILES_ID, KYRIE_FILES_KEY and KYRIE_FILES_BUCKET together'); }
+    return { id, key, bucket };
   }
   private static option(args: string[], name: string, fallback: string): string {
     const at = args.indexOf(`--${name}`);

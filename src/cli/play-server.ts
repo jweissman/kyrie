@@ -5,12 +5,17 @@ import { dirname, join, resolve } from 'node:path';
 import { parseEnv } from 'node:util';
 import { randomBytes } from 'node:crypto';
 import { PlayServerLogs } from './play-server-logs';
+import { FileStore, type FileKeys } from './service/file-store';
+import { PlayFiles } from './service/play-files';
 
 // This machine's own (~/.config/kyrie/play-server.json), never the repository's, which is public: the tree it is served
 // from, where its rooms are kept, the port; and the tunnel it is reached by, if any: its client, its id, and the .env
 // file and name its key is read from as it starts, the key itself written nowhere.
 export interface PlayServerConfig { tree: string; sessions: string; port: number;
-  tunnel?: { client: string; id: string; port: number; env: string; key: string } }
+  tunnel?: { client: string; id: string; port: number; env: string; key: string };
+  // The store of files that sheets and pictures are handed over by (PlayFiles): a bucket of Backblaze's, and the names
+  // in that .env file of the key's id and the key.
+  files?: { env: string; id: string; key: string; bucket: string } }
 type Say = (line: string) => void;
 
 // The play server kept up on this machine (the owner, 30 December: "could you make a `kyrie` command to
@@ -22,6 +27,7 @@ type Say = (line: string) => void;
 //                                           again; if that does not come up, the version before it
 //   bin/kyrie play-server restart --as-is   the same, at the version it has
 //   bin/kyrie play-server stop
+//   bin/kyrie play-server files             what its store of files holds, those past their time taken away
 //   bin/kyrie play-server logs [--tail]     what it has logged, and what it goes on to (PlayServerLogs)
 export class PlayServer {
   static readonly config = join(homedir(), '.config/kyrie/play-server.json');
@@ -41,8 +47,9 @@ export class PlayServer {
       case 'stop': return server.stop();
       case 'restart': return server.restart(file, args.includes('--as-is'));
       case 'run': return server.run();
+      case 'files': return server.files();
       case 'logs': return server.logs(args);
-      default: console.error('bin/kyrie play-server status | start | restart [--as-is] | stop | logs [--tail]'); return 1;
+      default: console.error('bin/kyrie play-server status | start | restart [--as-is] | stop | files | logs [--tail]'); return 1;
     }
   }
   async status(): Promise<number> {
@@ -55,6 +62,16 @@ export class PlayServer {
   }
   logs(args: readonly string[]): Promise<number> {
     return PlayServerLogs.show(this.log(args.includes('--tunnel') ? 'tunnel' : 'server'), args, this.say);
+  }
+  async files(): Promise<number> {
+    const keys = this.keys();
+    if (!keys) { this.say('No store of files is set for it: links are not offered.'); return 1; }
+    this.say(`${keys.bucket}: ${PlayFiles.said(await new PlayFiles(new FileStore(keys)).sweep())}`);
+    return 0;
+  }
+  private keys(): FileKeys | undefined {
+    const at = this.c.files;
+    return at && { id: PlayServer.key({ ...at, key: at.id }), key: PlayServer.key(at), bucket: at.bucket };
   }
   async start(file: string): Promise<number> {
     if (this.holder()) { this.say('It is running already: restart begins it again.'); return this.status(); }
@@ -100,10 +117,11 @@ export class PlayServer {
   }
   // Both, for as long as both stand: neither is left up without the other (the process start begins).
   async run(): Promise<number> {
-    const { sessions, port, tunnel } = this.c, token = randomBytes(24).toString('hex');
+    const { sessions, port, tunnel } = this.c, token = randomBytes(24).toString('hex'), files = this.keys();
     mkdirSync(sessions, { recursive: true });
     const game = this.begun([process.execPath, 'bin/kyrie', 'serve', '--http', '--host', '127.0.0.1',
-      '--port', String(port), '--data', sessions], 'server', { KYRIE_DM_TOKEN: token });
+      '--port', String(port), '--data', sessions], 'server', { KYRIE_DM_TOKEN: token,
+        ...files ? { KYRIE_FILES_ID: files.id, KYRIE_FILES_KEY: files.key, KYRIE_FILES_BUCKET: files.bucket } : {} });
     const both = [game];
     for (const s of ['SIGTERM', 'SIGINT'] as const) { process.on(s, () => { PlayServer.end(both); }); }
     while (!game.killed && game.exitCode === null && !await this.up()) { await Bun.sleep(250); }
@@ -126,7 +144,7 @@ export class PlayServer {
     return [t.client, 'run', '--mcp.server-url', `http://127.0.0.1:${port}/mcp`, '--mcp.extra-headers', by,
       '--mcp.discovery-extra-headers', by, '--mcp.oauth-discovery', 'auto', '--health.listen-addr', `127.0.0.1:${t.port}`];
   }
-  private static key({ env, key }: NonNullable<PlayServerConfig['tunnel']>): string {
+  private static key({ env, key }: { env: string; key: string }): string {
     const said = parseEnv(readFileSync(env, 'utf8'))[key];
     if (!said) { throw new Error(`${key} is not in ${env}`); }
     return said;

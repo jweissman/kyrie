@@ -19,4 +19,3 @@
 **/*.ogg
 **/*.generated.json
 data/service/
-web/reader/fonts/

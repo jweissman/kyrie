@@ -1,4 +1,13 @@
-export class PlayShares {
+export interface Shared { url: string; expiresAt: string; note: string }
+// Where a page handed over is put: this server's memory, or a store of files (PlayFiles).
+export interface Sharing {
+  create(sessionId: string, html: string): Shared | Promise<Shared>;
+  read(id: string): string | undefined;
+  revoke(sessionId: string): void | Promise<void>;
+}
+
+// Kept in memory and served by this server, an hour, where the machine has no store of files.
+export class PlayShares implements Sharing {
   static escape(text: string | number): string {
     return String(text).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
       .replace(/"/g, '&quot;').replace(/'/g, '&#39;');

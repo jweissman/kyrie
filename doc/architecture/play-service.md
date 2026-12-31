@@ -159,16 +159,24 @@ and `party` shortcuts remain available; they are not the guided creation flow an
 
 `character_sheet` reads a party member's actual engine sheet; send `sessionId` and `memberId` (required for a
 company of more than one). A DM can call `share_sheet` with the same arguments to produce a printable snapshot.
-Open the snapshot and choose Print, then Save as PDF. The browser handles pagination. The shared page needs
-no scripts, fonts from the network or further calls. It records the selected member and revision. A link keeps
-that revision even after a spell expires or an item changes hands. Generate another snapshot after play.
+Open the snapshot and choose Print, then Save as PDF. The browser handles pagination. The shared page has
+their portrait and its type in it, and needs no scripts or further calls. It records the selected member and
+revision. A link keeps that revision even after a spell expires or an item changes hands. Generate another snapshot after play.
 
 The sheet lists a spell's rule once. A prepared slot still names its spell and counts ready and spent copies
-separately. Known spells that only work in the field also appear. “Base” is the recorded ability, “Now” the
-score projected for combat. Check and fight modifiers follow their own rules. The sheet uses Kyrie's armour
+separately. Known spells that only work in the field also appear. A quality's large figure is what a
+check adds, with the score under it; what a fight reads, and the score unaltered, are given where they differ. The sheet uses Kyrie's armour
 class and saves. It is unsuitable for transferring a character directly to a tabletop ruleset.
 
-The host must first set `KYRIE_SHARE_BASE_URL` to the reachable HTTPS origin of this server (or
+Where it is put is the host's to say. With a store of files a link opens from anywhere, whatever way the server itself is
+reached, for a week: set `KYRIE_FILES_ID`, `KYRIE_FILES_KEY` and `KYRIE_FILES_BUCKET` to a Backblaze application key's id, the key,
+and a private bucket (a key made for that bucket alone is best, with leave to list, read, share, write and delete its files).
+`bin/kyrie play-server` takes them from the `files` part of its own settings, `{"env", "id", "key", "bucket"}`: a `.env` file, the
+names of the two in it, and the bucket. The server looks at the store as it begins and four times a day, removes what is past its
+week, and removes the oldest when it nears the ten gigabytes that are free; `bin/kyrie play-server files` does so at once and says
+what is held.
+
+Without a store, set `KYRIE_SHARE_BASE_URL` to the reachable HTTPS origin of this server (or
 `http://127.0.0.1:3000` for a local test) and restart it. For example:
 
 ```sh
@@ -177,9 +185,9 @@ bin/kyrie remote share_sheet '{"sessionId":"merrow","memberId":"<member-id>"}'
 ```
 
 Open the returned URL in a browser and print or save it as PDF. Anyone with the link can read the snapshot without
-signing in: send it only to intended recipients. It expires after one hour, when the room closes, or when the server
-restarts; it does not update with play. Sharing is disabled when the origin is not configured. An OpenAI MCP tunnel
-alone does not publish the page: the configured origin must independently route HTTPS to the server. A link can wake
+signing in: send it only to intended recipients. It expires when the room closes, or after a week from a store of files; from
+the server's own memory, after one hour or when the server restarts. It does not update with play. Sharing is disabled when
+neither is set. An OpenAI MCP tunnel alone does not publish a page from memory: the configured origin must independently route HTTPS to the server. A link can wake
 an auto-starting Fly machine, but links held by an earlier process do not survive its restart. Test the returned link
 from the recipient's device, not just from the server.
 

@@ -5312,6 +5312,9 @@ customization"; "they shouldn't be able to run one-shot campaigns really". The l
   campaign alone are no longer a narrator's to call. The files stay: an adventure is written and tried in them.
 - **A sheet, a map or a picture goes by a link** to a store of files, unguessable, and gone after a while; and as a picture in the
   answer as well, where a client shows one. A map shows what the company knows, and the narrator may write on it.
+- **The store is a private bucket of Backblaze's, spoken to by its own protocol** (the owner's account, 30 December; OR-14003):
+  by S3's, which was the plan, a file deleted is only hidden and goes on taking room. A link lasts a week, its longest. Past
+  eight of the ten free gigabytes the oldest go, down to six.
 - **`countries.json` stays:** it is where the adventures lie in a country. It is renamed for that when countries are written.
 
 [The ask](architecture/mission-22/beta/asks/2026-12-30-a-narrator-made-ready.md). Adds to: DR-468. Rows: OR-14000 to OR-14005.

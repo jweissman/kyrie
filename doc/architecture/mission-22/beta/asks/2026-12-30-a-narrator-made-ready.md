@@ -28,3 +28,20 @@ And while it was being mended:
 - **It needs an account, which is the owner's to open.** Everything up to it can be built and tried without one.
 
 The ruling is DR-675; the rows are OR-14000 to OR-14005.
+
+## The store, the same evening
+
+The owner, verbatim:
+
+> Okay, I've put BACKBLAZE_API_KEY into `.env` -- free up to 10g so I think we should be okay for now? We Maybe good to check
+> every so often on utilization and clean things up if we're getting close to that. Bucket name is `kyrie-local` if you want to
+> test with it. Would be nice to see character sheets/maps get transmitted
+
+> Could we fold the portrait into the character sheet pdf? Maybe good to also just go through and try to improve the aesthetics of
+> that doc a bit too, it was very rough when I last saw it
+
+> Should the bucket be private? I figured it needed public access to be able to be read but I'm realizing how silly that sounds so
+> just made it private (may take a few minutes to update)
+
+The bucket is private: a link carries a pass to its one file, for a week. The rows are OR-14003 (the store), OR-14004 (maps) and
+OR-14006 (the sheet).

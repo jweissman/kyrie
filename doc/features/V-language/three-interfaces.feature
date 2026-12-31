@@ -16,6 +16,18 @@ Feature: Player, author and procedural agent meeting one authoritative fiction
     Test: pursues a plan past mere moving to the first conversation; a lab walker stops at the same moments
     Sources: the owner, 26 December (asks/2026-12-26-dm-fidelity-and-ground-rules.md); DR-469
 
+  Scenario: A sheet, its portrait in it, or a picture goes by a link that opens from anywhere for a week
+    Spec: test/small/files-handed-over.test.ts
+    In: files handed over by a link (OR-14003)
+    Test: gives the same page the same link, and takes a room's back with the room
+    Sources: the owner, 30 December (asks/2026-12-30-a-narrator-made-ready.md); DR-675, OR-14003, OR-14006
+
+  Scenario: The store of files is emptied of what is past its week, and never fills
+    Spec: test/small/files-handed-over.test.ts
+    In: files handed over by a link (OR-14003)
+    Test: removes what is past its week, then the oldest while the store is too full, and only its own
+    Sources: the owner, 30 December (asks/2026-12-30-a-narrator-made-ready.md); DR-675, OR-14003
+
   Scenario: Nothing is adjudicated while anyone in the company has fallen
     Spec: test/play-pursuit.test.ts
     In: adjudication beside a fall
@@ -492,22 +504,11 @@ Feature: Player, author and procedural agent meeting one authoritative fiction
     Status: open (30 Dec)
     When: M22-beta, Instruments
 
-  @OR-14003 @P1 @requirement
-  Scenario: A sheet, a map or a picture is handed over by a link that works wherever the server runs
-    Wanted: "It just seems important for the DM to be able to send/request files like that" | the owner, 30 December
-      (asks/2026-12-30-a-narrator-made-ready.md; DR-675)
-    How: a store of files spoken to by the S3 protocol, which Backblaze and Cloudflare both take, set by the machine's
-      own settings; the memory of the server where none is set. Links unguessable, a week long, and revoked with the
-      room; and the picture in the answer besides. Acceptance: a link opened on a phone, away from this network, shows
-      the sheet; no key is ever logged or sent to a client
-    Status: open (30 Dec)
-    When: M22-beta, Instruments; the account is the owner's
-
   @OR-14004 @P1 @requirement
   Scenario: A map of what the company knows is handed over, with the narrator's own marks
     Wanted: "Here is an annotated map of the area after you search it" | the owner, 30 December
       (asks/2026-12-30-a-narrator-made-ready.md; DR-675)
-    How: after OR-14003: the country's map and the painted floor, by what is known and no more, with up to a dozen
+    How: by OR-14003's store: the country's map and the painted floor, by what is known and no more, with up to a dozen
       short notes by place. Acceptance: nothing unseen is on it over a hundred floors half known; a note on a place not
       known is refused; read at 390 and 1280
     Status: open (30 Dec)
