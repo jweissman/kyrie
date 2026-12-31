@@ -34,6 +34,7 @@ export class Lamplight {
     const q = Lamplight.fine, { wide, tall } = this.rock, out = new Field(wide, tall), { left, top } = this.sheet.from;
     for (const s of squares) {
       const x = (s % width - left) * q, y = (Math.floor(s / width) - top) * q;
+      if (x < 0 || y < 0 || x >= wide || y >= tall) { continue; }
       for (let j = y; j < y + q; j++) { out.at.fill(0.44, j * wide + x, j * wide + x + q); }
     }
     return out.blurred(1.6);
