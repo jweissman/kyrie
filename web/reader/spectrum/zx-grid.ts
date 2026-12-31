@@ -133,7 +133,10 @@ export class ZxGrids {
     const { cols, rows } = grid;
     if (grid.phone) {
       // On the lowest phones two ranks of foes want the figures' room: the company is their names and numbers there.
-      const low = rows < 32, actions = Math.max(6, Math.round(rows * 0.23)), stand = low ? 3 : Math.round(rows * 0.15);
+      // Elsewhere the actions have nine cells at the least: the heading, why the fight was handed back in two lines,
+      // three rows, and what the lit one costs in two (at 390 by 844, one pixel to one, eight had cut the last of it).
+      const low = rows < 32, actions = Math.max(low ? 6 : 9, Math.round(rows * 0.23));
+      const stand = low ? 3 : Math.round(rows * 0.15);
       const log = Math.max(3, Math.floor(rows * (low ? 0.15 : 0.16)));
       const foes = Math.max(4, rows - 3 - actions - stand - log);
       const logTop = rows - 1 - log;

@@ -84,6 +84,9 @@ describe('Interface › The fight in the Spectrum, broken apart', () => {
     expect(ZxGrids.field(ZxGrids.of(390, 844, 3))).toEqual({ foes: { left: 0, top: 0, width: 17, height: 14 },
       company: { left: 0, top: 15, width: 17, height: 6 }, actions: { left: 0, top: 21, width: 17, height: 9 },
       log: { left: 0, top: 31, width: 17, height: 6 } });
+    // At one pixel to one the same phone has fewer cells and larger, and its actions no fewer than nine of them: eight
+    // had cut what the lit row costs by a pixel at the region's foot.
+    expect(ZxGrids.field(ZxGrids.of(390, 844, 1), 4).actions.height).toBe(9);
     // A laptop's short windows, 1366 by 650 and 1536 by 730 (nineteen and twenty-one rows): the keys' two lines are the
     // company's, the actions hold the rest (OR-8748), and the log is a cell nearer them and still a cell above the
     // console's line.

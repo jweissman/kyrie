@@ -18,6 +18,10 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('a world chosen at the door', () => 
     browser = await MonoBrowser.launch();
   }, 300000);
   afterAll(async () => { await browser?.close(); await rm(site, { recursive: true, force: true }); }, 60000);
+  // The place named in the heading, read as it is written: the heading is drawn in capitals, and since the painting has
+  // the whole screen (DR-630) the name stands there alone, where a bar over it had said it in small letters. In a talk,
+  // as the kept game is taken up, it stands after who is talked with.
+  const halcyon = () => /Halcyon[’']s docking ring/.test(document.querySelector('.zx-title')?.textContent ?? '');
   for (const size of [{ width: 1280, height: 800 }, { width: 390, height: 844 }]) {
     it(`opens Tethys on its first place, with no roster on the way, at ${size.width} by ${size.height}`, async () => {
       const page = await browser.newPage({ viewport: size });
@@ -30,8 +34,7 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('a world chosen at the door', () => 
         void page.getByText('Ready companies').count().then(n => { roster ||= n > 0; }, () => undefined);
       }, 100);
       // As the door opens it, in the console's own dress (the Spectrum): its first place named at the head.
-      await page.waitForFunction(() => document.body.innerText.includes('Halcyon’s docking ring')
-        || document.body.innerText.includes("Halcyon's docking ring"), undefined, { timeout: 60000 });
+      await page.waitForFunction(halcyon, undefined, { timeout: 60000 });
       clearInterval(watching);
       expect(roster).toBe(false);
       expect(errors).toEqual([]);
@@ -40,8 +43,6 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('a world chosen at the door', () => 
   }
   // Chosen again (OR-8618, the owner, 15 December: Tethys "just took me into westernesse"): its own kept game is taken
   // up at once, and a game kept at its address of another world is never continued there, nor this game's title shown.
-  const halcyon = () => document.body.innerText.includes('Halcyon’s docking ring')
-    || document.body.innerText.includes("Halcyon's docking ring");
   it('takes its own kept game up again, and never one of another world', async () => {
     const page = await browser.newPage({ viewport: { width: 1280, height: 800 } });
     const door = `file://${join(site, 'index.html')}`;
