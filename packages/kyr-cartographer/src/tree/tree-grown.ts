@@ -1,13 +1,16 @@
 import { Chance } from '../chance';
 import type { Point } from '../plan-types';
+import { TreeLimbs } from './tree-limbs';
 
 // One very great tree, as a record tells it: where the middle of its trunk is, in squares; how far its trunk is
 // through, and how far its crown goes across and down; and what makes it this tree and no other.
 export interface GreatTree { key: string; at: Point; trunk: number; crown: Point }
 export type Place = [x: number, y: number, z: number];
 // Wood of any kind, from its beginning on: where it is, from the foot of the trunk, in squares, z up; which each piece
-// grew out of, the first out of none; how thick it is there, from its middle; and how far along the wood that is.
-export interface Wood { tree: GreatTree; at: readonly Place[]; from: readonly number[]; thick: Float32Array; along: Float32Array }
+// grew out of, the first out of none; how thick it is there, from its middle; how far along the wood that is; and how
+// solid, where it is not all so.
+export interface Wood { tree: GreatTree; at: readonly Place[]; from: readonly number[]; thick: Float32Array; along: Float32Array;
+  solid?: Float32Array }
 
 // The boughs of a great tree, grown and not drawn: every shoot goes toward the light that is nearest it, and forks where
 // it is drawn two ways; light that has been come to is gone. So no rule is seen in it, and none of it is like another
@@ -25,7 +28,8 @@ export class TreeGrown implements Wood {
   private cells = new Map<number, number[]>();
   private constructor(readonly tree: GreatTree) {
     this.chance = new Chance(`tree ${tree.key}`);
-    this.trunk();
+    TreeLimbs.of(tree, this.chance, (at, from, toward) => this.put(at, from, toward));
+    this.limbs = this.at.length;
     // First the great boughs, out to all of the crown; then what they carry; then twigs all about those.
     this.grow(this.light(900, 'boughs'), { sees: 11, takes: 2.1, step: 0.62, turns: 0.34 });
     this.grow(this.light(5200, 'branches'), { sees: 4.2, takes: 0.95, step: 0.42, turns: 0.42 });
@@ -54,35 +58,19 @@ export class TreeGrown implements Wood {
     return had;
   }
   private far([a, b, c]: Place, [x, y, z]: Place): number { return Math.hypot(a - x, b - y, c - z); }
-  // How far out the crown goes toward a side, of one: it is deeper here and shallower there.
+  // How far out the crown goes toward a side, of one: a few of its limbs go well past the rest.
   private reach(turn: number): number {
     const { chance } = this, wave = (n: number): number => Math.sin(n * turn + chance.of(`wave ${n}`) * 6.283);
-    return 0.89 + 0.035 * wave(2) + 0.04 * wave(3) + 0.045 * wave(5) + 0.035 * wave(9);
+    let far = 0.82 + 0.04 * wave(3) + 0.05 * wave(5) + 0.04 * wave(8) + 0.03 * wave(13);
+    for (let i = 0; i < 4; i++) {
+      const off = Math.sin((turn - (i + 0.8 * chance.of(`lobe ${i}`)) / 4 * 2 * Math.PI) / 2) * 2;
+      far += (0.1 + 0.2 * chance.of(`lobe far ${i}`)) * Math.exp(-(off * off) / 0.09);
+    }
+    return far;
   }
   private put(at: Place, from: number, toward: Place): number {
     this.at.push(at); this.from.push(from); this.toward.push(toward);
     return this.at.length - 1;
-  }
-  // The trunk to where it parts, and the great limbs as far as they go before they fork, no two of a length.
-  private trunk(): void {
-    const { chance, tree: { trunk } } = this;
-    let top = this.put([0, 0, 0], -1, [0, 0, 1]);
-    for (let z = 0.6; z < 3; z += 0.6) { top = this.put([0, 0, z], top, [0, 0, 1]); }
-    const first = chance.of('first');
-    // Six go out low and wide, and four climb over them.
-    for (let n = 0; n < 10; n++) {
-      const high = n >= 6, i = high ? n - 6 + 0.5 : n, many = high ? 4 : 6;
-      const turn = (i + first + 0.55 * (chance.of(`turn ${i}`) - 0.5)) / many * 2 * Math.PI, long = 5 + 5 * chance.of(`long ${i}`);
-      const lift = (high ? 0.75 : 0.12) + 0.3 * chance.of(`lift ${i}`), bend = (chance.of(`bend ${i}`) - 0.5) * 0.12;
-      let last = top, [x, y, z] = [0, 0, 2.6 + 0.5 * chance.of(`off ${i}`)];
-      for (let k = 0; k * 0.6 < long + trunk / 4; k++) {
-        const t = turn + bend * k + 0.16 * Math.sin(k * 0.7 + i * 2);
-        const way: Place = [Math.cos(t), Math.sin(t) * 0.92, lift * (high && k > 7 ? 0.25 : 1)];
-        x += way[0] * 0.6; y += way[1] * 0.6; z += way[2] * 0.6;
-        last = this.put([x, y, z], last, way);
-      }
-    }
-    this.limbs = this.at.length;
   }
   // Where there is light to be grown to: all through the crown, a dome with less of it in the middle, where it is shaded.
   private light(many: number, name: string): Place[] {
@@ -133,6 +121,9 @@ export class TreeGrown implements Wood {
         const to = near[i]!;
         if (to < 0) { continue; }
         const [x, y, z] = light[i]!, [a, b, c] = this.at[to]!, far = Math.hypot(x - a, y - b, z - c) || 1;
+        // It does not turn back on itself, whatever light is behind it.
+        const was = this.toward[to]!;
+        if ((x - a) * was[0] + (y - b) * was[1] + (z - c) * was[2] < -0.05 * far) { continue; }
         const sum = pulled.get(to) ?? [0, 0, 0];
         pulled.set(to, [sum[0] + (x - a) / far, sum[1] + (y - b) / far, sum[2] + (z - c) / far]);
       }
@@ -151,8 +142,10 @@ export class TreeGrown implements Wood {
   private shoot(from: number, pull: Place, [step, turns]: readonly [number, number]): void {
     const { chance, at, toward } = this, [x, y, z] = at[from]!, was = toward[from]!, n = at.length;
     const long = Math.hypot(...pull) || 1, own = [0, 1, 2].map(k => chance.at(n, k, 77) - 0.5) as Place;
-    const wide = Math.hypot(x, y) || 1, out: Place = [x / wide, y / wide, 0.1];
-    const way = [0, 1, 2].map(k => pull[k as 0]! / long + was[k as 0]! * 0.8 + out[k as 0]! * 0.4 + own[k as 0]! * 2 * turns) as Place;
+    const wide = Math.hypot(x, y) || 1, edge = Math.min(1, 2 * wide / this.tree.crown[0]) ** 2;
+    // The nearer the edge, the more it turns outward and up.
+    const out: Place = [x / wide * (0.35 + 0.6 * edge), y / wide * (0.35 + 0.6 * edge), 0.05 + 0.25 * edge];
+    const way = [0, 1, 2].map(k => pull[k as 0]! / long + was[k as 0]! * 0.8 + out[k as 0]! + own[k as 0]! * 2 * turns) as Place;
     const far = Math.hypot(...way) || 1, to = way.map(v => v / far) as Place;
     this.keep(this.put([x + to[0] * step, y + to[1] * step, z + to[2] * step], from, to));
   }

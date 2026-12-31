@@ -11,6 +11,7 @@ import { Moonlight, type Fallen } from './moonlight';
 import { Outside } from './outside';
 import { Panes } from './panes';
 import { Raised } from './raised';
+import { Rooted } from './rooted';
 import { Shade } from './shade';
 import { Sheet } from './sheet';
 import { Things } from './things';
@@ -73,7 +74,7 @@ export class PlanRelief {
     this.shade = new Shade(sheet, this.things, this.small, this.walls);
     if (plan.shapes?.theme === 'manor') { this.house = new HouseWalls(sheet); }
     if (plan.shapes?.windows?.length) { this.panes = new Panes(sheet); }
-    this.moon = Moonlight.of(sheet, this.small);
+    this.moon = [...Moonlight.of(sheet, this.small), ...Rooted.dappled(sheet)];
     this.lamplight = new Lamplight(sheet, this.small);
     this.lamps = this.lamplight.of(lamps);
     if (wet?.lava.at.some(v => v > 0)) { this.lamps.more(wet.lava.blurred(fine * 1.2), 1.1); }
@@ -104,6 +105,7 @@ export class PlanRelief {
   picture(here?: string): Picture {
     const { sheet: { wide, tall, unit, from }, part } = this;
     const { rgba } = new Raised(this, this.lamplight.lantern(this.plan, here));
+    Rooted.over(rgba, this);
     if (!part) { return { wide, tall, rgba, box: [from.left, from.top, from.across, from.down] }; }
     const [w, h] = [part[2] * unit, part[3] * unit], off = PlanRelief.about * unit;
     const out = new Uint8ClampedArray(w * h * 4);

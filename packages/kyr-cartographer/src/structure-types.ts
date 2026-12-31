@@ -1,3 +1,4 @@
+import type { GreatTree } from './tree/tree-grown';
 import type { Box, FixtureKind, Made, Point, RoomUse, Side, WayKind } from './plan-types';
 
 // A whole building as one record (DR-665): its rooms, the ways between them, what lies on its floors and what stands in
@@ -23,6 +24,9 @@ export interface Structure {
   piers?: number;
   // Each of those is one great stone as it was found, and not built up in courses.
   monoliths?: true;
+  // Very great trees, each grown and not set down as a thing is: its trunk and its roots come up through the floor, and
+  // its crown is over all that is beneath it, painted apart (Overhead).
+  trees?: readonly GreatTree[];
   // Raised ground, each stretch of it lifted so far.
   tiers?: readonly { outline: readonly Point[]; lift: number }[];
   rooms: readonly StructureRoom[]; ways: readonly StructureWay[];

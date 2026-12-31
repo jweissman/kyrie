@@ -1,8 +1,10 @@
 import type { FloorPlan, Point } from './plan-types';
 import { PlanSolids } from './plan-solids';
+import { Reach } from './reach';
 import { Sheet } from './relief/sheet';
 import { Scan } from './scan';
 import type { StructureMark, StructureThing } from './structure-types';
+import { TreeRoots } from './tree/tree-roots';
 
 // What a thing stops: nothing; a step alone, as what is low or lies open does; or a bolt as well.
 export type Stop = 'nothing' | 'step' | 'both';
@@ -47,6 +49,7 @@ export class PlanStops {
       Scan.each(line.map(([x, y]): Point => [x * fine, y * fine]), [wide, tall], (from, to) => { this.bolt.fill(1, from, to); });
     }
     this.lying(plan.shapes?.marks ?? []);
+    for (const tree of plan.shapes?.trees ?? []) { this.rooted(TreeRoots.of(tree)); }
     for (const { kind, foot, round } of PlanSolids.of(plan)) {
       const stop = this.of(kind) ?? 'step', [x, y, w, h] = foot;
       if (round) { this.round([x + w / 2, y + h / 2], w / 2, stop); } else { this.box(foot, stop); }
@@ -56,6 +59,32 @@ export class PlanStops {
     return new PlanStops(plan, fine, { ...this.by, ...stops });
   }
   private of(kind: StructureThing | StructureMark['lies']): Stop | undefined { return this.stops[kind]; }
+  // The foot of a great tree: its trunk stops all, and so does a root where it is as high as a man's waist; one as high as
+  // a knee stops a step, and what is lower is gone over.
+  private rooted({ at, from, thick, foot, tree: { at: [x, y], trunk } }: TreeRoots): void {
+    this.round([x, y], trunk * 0.54, 'both');
+    for (let i = foot; i < at.length; i++) {
+      const high = at[i]![2] + thick[i]!;
+      if (from[i]! < 0 || high < 0.5) { continue; }
+      this.round([x + at[i]![0], y + at[i]![1]], thick[i]! * 0.9, high > 1.15 ? 'both' : 'step');
+    }
+    this.closed([Math.floor(x - trunk * 2.6), Math.floor(y - trunk * 2.6), Math.ceil(trunk * 5.2)]);
+  }
+  // Between two roots nobody goes where a body of two squares does not fit or cannot come, or somebody could be shut in
+  // there: of a square of the plan, what no such body stands over is stopped.
+  private closed([left, top, size]: readonly [number, number, number]): void {
+    const { fine, wide, tall, step } = this, n = 2 * fine, [l, t] = [Math.max(n, left * fine), Math.max(n, top * fine)];
+    const [r, f] = [Math.min(wide - n, (left + size) * fine), Math.min(tall - n, (top + size) * fine)], reach = new Reach(this, 2);
+    const edge = Array.from({ length: size }, (_, i): Point[] => [[left + i, top], [left + i, top + size], [left, top + i], [left + size, top + i]]).flat();
+    const far = reach.from(...edge.filter(([x, y]) => x > 1 && y > 1 && x < wide / fine - 1 && y < tall / fine - 1)), keep = new Uint8Array(wide * tall);
+    for (let y = t - fine; y < f + fine; y++) {
+      for (let s = y * wide + l - fine; s < y * wide + r + fine; s++) {
+        if (far[s]! < 0) { continue; }
+        for (let j = -fine; j < fine; j++) { keep.fill(1, s + j * wide - fine, s + j * wide + fine); }
+      }
+    }
+    for (let y = t; y < f; y++) { for (let s = y * wide + l; s < y * wide + r; s++) { if (!keep[s]) { step[s] = 1; } } }
+  }
   // What lies on the floor, each over those before it: planks over water are walked on.
   private lying(marks: readonly StructureMark[]): void {
     const { fine, wide, tall } = this, on = new Uint8Array(wide * tall);
