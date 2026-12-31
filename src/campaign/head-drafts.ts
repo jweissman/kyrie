@@ -5,6 +5,7 @@ import type { BundleSource } from './bundle-source';
 import type { InstalledModule } from './definition';
 import { HeadsText } from './heads-text';
 import { ModuleBundle, type BundleRequest } from './module-bundle';
+import { JoinedDeclarations } from './joined-declarations';
 import { ModuleInstallations } from './module-installations';
 import { ModuleNamespace, type ModuleDraft } from './module-namespace';
 
@@ -76,7 +77,7 @@ export class HeadDrafts {
         vocabulary: world.vocabulary }, source);
       this.declares(draft);
       ModuleInstallations.declared(draft, kinds, { canonless: false });
-      ModuleInstallations.admit(world.module.entities, draft.instance.module, draft);
+      JoinedDeclarations.admit(world.module.entities, draft.instance.module, draft);
       kinds = ModuleKinds.merge(kinds, draft.instance.module.catalog).catalog;
       drafts.push(draft);
     }

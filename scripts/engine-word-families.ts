@@ -204,6 +204,7 @@ export class EngineWordFamilies {
     ['src/campaign/company-first.ts', /startsWith\(this\.scope\)/, 'namespace'],
     ['src/campaign/exposure.ts', /exposedTo/, 'world-query'],
     ['src/campaign/field-use.ts', /ModuleWriter\.call/, 'world-query'],
+    ['src/campaign/joined-declarations.ts', /__`\)|includes\('__'\)/, 'namespace'],
     ['src/campaign/module-installations.ts', /__`\)|includes\('__'\)/, 'namespace'],
     ['src/campaign/module-namespace.ts', /startsWith\('\?'\)|includes\('\{'\)/, 'kyr-syntax'],
     ['src/campaign/nearby.ts', /ModuleWriter\.call/, 'world-query'],

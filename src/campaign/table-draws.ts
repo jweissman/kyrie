@@ -3,7 +3,7 @@ import type { Campaign } from './campaign';
 import type { BundleRequest } from './module-bundle';
 import { Bricks } from './bricks';
 import { FoundRoles } from './found-roles';
-import { ModuleInstallations } from './module-installations';
+import { JoinedDeclarations } from './joined-declarations';
 import { RoleRequirements } from './role-requirements';
 
 // A row of the table a staging asked, as the module that stages it was installed: the situation it is, with its request
@@ -100,7 +100,7 @@ export class TableDraws {
     for (const b of campaign.world.solve(asked, {})) {
       const ids = missing.map(r => b[`?${r}`] ?? '');
       const fit = ids.every((id, i) => ids.indexOf(id) === i && !taken.has(id)
-        && ModuleInstallations.entity(module, id)?.type === sought[missing[i]!]
+        && JoinedDeclarations.entity(module, id)?.type === sought[missing[i]!]
         && !FoundRoles.another(campaign, request, id));
       if (fit) { fits.set(ids.join(' '), { ...roles, ...Object.fromEntries(missing.map((r, i) => [r, ids[i]!])) }); }
       if (!missing.length) { break; }
