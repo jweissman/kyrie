@@ -59,12 +59,14 @@ export class PageRunner {
     const rest = threshold && rows.length ? [] : PageRunner.rest(PageRunner.held(s), primary, s.asked);
     return { primary, rest: [...rest, ...away ? [away] : []] };
   }
-  // The choices the page has a way to: at a place, what one of its pages or a lens holds, the map's journeys, the ways
-  // out and whoever is there to talk with. A wand to look at was among the choices and on no page (OR-14107).
+  // What the page has a way to: at a place, what the question's other pages hold and what is behind them, in the page's
+  // own words; and the map's journeys, the ways out and whoever is there to talk with. A wand in a rotted pack had been
+  // told as a look at the wand, which no page has (OR-14107, OR-14061).
   private static held({ choices, asked, elsewhere }: Offered): ChoiceShape[] {
     if (!elsewhere) { return choices; }
-    const held = new Set([...elsewhere, ...(asked ?? []).flatMap(c => [c.id, c.drawnAs])]);
-    return choices.filter(c => held.has(c.id) || /^(travel|exit|follow|place|view):|#talk$/.test(c.id));
+    const held = new Set([...elsewhere, ...asked ?? []].map(c => c.id));
+    return [...elsewhere, ...choices.filter(c => !held.has(c.id)
+      && /^(travel|exit|follow|place|view):|#talk$/.test(c.id))];
   }
   // A find led with by its sole act has no second, undrawn look to offer among the rest.
   static rest(choices: ChoiceShape[], primary: Row[], asked: ChoiceShape[] = []): Row[] {

@@ -137,7 +137,7 @@ export class PlaceQuestion {
     // Four at a time, everything counted (OR-9020; doc/design/menu-items.md rules 2 and 3): its words and tries, and
     // More… the fourth where a page follows. The turn is a row of the page, never a control beside it. Back to the four
     // (focus:place) or the page before is no row (WayOut).
-    const asked = this.pager(menu, { pages: this.leaves(rows).map(r => ({ rows: r, label: '' })), page: at, promoted: 0,
+    const asked = this.pager({ frame, menu }, { pages: this.leaves(rows).map(r => ({ rows: r, label: '' })), page: at, promoted: 0,
       out: BoxRow.within(id) ? `focus:ask:${BoxRow.within(id)!}` : 'focus:place' });
     const turn = asked.controls.find(c => c.id === this.more);
     const counted = turn ? { ...asked, controls: asked.controls.filter(c => c !== turn),
@@ -205,7 +205,7 @@ export class PlaceQuestion {
     const rest = PlaceRest.pages(page, seats), { came } = page, { asks, promoted } = seats;
     // Where a row has given its place to the turn, every client draws it there, whatever its lenses have (OR-13763).
     const lensed = page.lensed && !seats.turn;
-    const asked = this.pager(frame.menu, { ...rest, page: at, promoted, came, lensed, asks });
+    const asked = this.pager(page, { ...rest, page: at, promoted, came, lensed, asks });
     return at ? asked : WaysElse.first(asked, asks, rest.apart);
   }
   // The question's pages turned by the frame's quiet control (OR-8098; the owner, 9 December: "we should _never_
@@ -217,7 +217,8 @@ export class PlaceQuestion {
   // pages lead, turned by next; those after them are the person lens's. Next and the person lens marked with the fold
   // of what the pages they turn to hold; the way back only where it is a way (a page turned back is a page's quiet
   // concept, no Atlas colour: the owner, 29 November), and the person lens none while pressed.
-  private static pager(menu: MenuNode, at: Paging): PlaceAsked {
+  private static pager(scene: Pick<RestingPage, 'frame' | 'menu'>, at: Paging): PlaceAsked {
+    const { menu } = scene;
     const { pages, promoted, out, came, counted = [], asks = {}, apart = [] } = at, chain = at.chain ?? pages.length;
     const n = Math.max(0, Math.min(at.page, pages.length - 1)), shown = pages[n]!, mine = n >= chain;
     const { from, last, own } = QuestionPages.run(n, { ...at, counted, chain, of: pages.length }),
@@ -252,7 +253,7 @@ export class PlaceQuestion {
         ...turn ? { [this.more]: this.held(menu, marks, whole.slice(next, last + 1)) } : {},
         ...back && !to ? { [back.id]: PlaceMarks.way(menu, back) } : {},
         ...self && !mine ? { [this.person]: this.held(menu, marks, pages.slice(chain)) } : {} },
-      others: this.elsewhere(menu, [...pages, { rows: [...Object.values(asks).flat(), ...apart], label: '' }], n) };
+      others: this.elsewhere(scene, [...pages, { rows: [...Object.values(asks).flat(), ...apart], label: '' }], n) };
   }
   // The fold of what these pages hold.
   private static held(menu: MenuNode, marks: Record<string, Leaf[]>, pages: Page[]): Leaf[] {
@@ -263,11 +264,11 @@ export class PlaceQuestion {
   // terminal listing only the page shown (the focus-parity baseline's "place row page, not terminal", 4 December).
   // And each way to let time pass, whichever page has the one row that asks for how long (TimeRow, or More to do
   // here…), and what is done to each thing whose look has a row there (Gathering.asked).
-  private static elsewhere(menu: MenuNode, pages: Page[], n: number): Elsewhere[] {
+  private static elsewhere(at: Pick<RestingPage, 'frame' | 'menu'>, pages: Page[], n: number): Elsewhere[] {
     const on = new Set(pages[n]!.rows.map(c => c.id)), seen = new Set<string>();
-    const waits = pages.some(p => p.rows.some(r => TimeRow.is(r))) ? TimeRow.all(menu) : [];
+    const waits = pages.some(p => p.rows.some(r => TimeRow.is(r))) ? TimeRow.all(at.menu) : [];
     const off = pages.filter((_, i) => i !== n).flatMap(p => p.rows);
-    return [...off, ...Gathering.asked({ menu }, off), ...waits].flatMap(c => !c.command || on.has(c.id)
+    return [...off, ...Gathering.asked(at, off), ...waits].flatMap(c => !c.command || on.has(c.id)
       || /^(focus|view):/.test(c.command) || seen.has(c.command) || !seen.add(c.command) ? []
       : [{ id: c.id, label: c.label, command: c.command }]);
   }

@@ -27,9 +27,9 @@ describe('the page runner', () => {
   it('lists no choice of a place that none of its pages holds', () => {
     const [bell, wand, road, cook, stone] = ['bell#look', 'wand#look', 'travel:mill', 'cook#talk', 'stone#look']
       .map(id => ({ id, label: id }));
-    const s = { choices: [bell!, wand!, road!, cook!, stone!], asked: [bell!], elsewhere: ['stone#look'] };
+    const s = { choices: [bell!, wand!, road!, cook!, stone!], asked: [bell!], elsewhere: [stone!] };
     const ids = PageRunner.offer(s, { rows: [bell!], threshold: false }).rest.map(r => r.id);
-    expect(ids).toEqual(['travel:mill', 'cook#talk', 'stone#look']);
+    expect(ids).toEqual(['stone#look', 'travel:mill', 'cook#talk']);
   });
   it('offers at a fight’s threshold the rows drawn there and nothing behind them', () => {
     const rows = [{ id: 'hand:engage', label: 'Engage' }, { id: 'ability:flee', label: 'Flee' }];

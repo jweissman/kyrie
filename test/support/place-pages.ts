@@ -7,6 +7,10 @@ import { Rail } from './rail';
 // way back the × in the corner (WayOut) and the company's own rows the person lens's page, on the rail (OR-8198).
 // A spec looks for a row there as a player does, back to the first page, then turning any pages on, then through each
 // lens; true once the selector has something on it, false where none holds it.
+interface Asking {
+  page: Page; settle(): Promise<unknown>;
+  inspect(): Promise<{ asked?: { id: string; drawnAs?: string; command?: string }[]; asking?: string }>;
+}
 export class PlacePages {
   static readonly more = '[data-choice="place:more"]';
   // The way back as it turns a page: the × in the corner (WayOut; on the first page inside a site the way the company
@@ -73,6 +77,44 @@ export class PlacePages {
       await PlacePages.unlensed(page, settle);
     }
     return false;
+  }
+  // Where a row of the place's question is drawn, its pages turned from the first and each row that asks (a box's look,
+  // "More to do here…", how long to wait) pressed once, as a player looks for it; none where no page comes to it. The
+  // wand in a rotted pack was behind the pack, on the second page, and had been said to be drawn nowhere (OR-14061).
+  static async behind(by: Asking, id: string): Promise<string | undefined> {
+    const { page } = by, tried = new Set<string>();
+    const press = async (s: string) => { await page.locator(s).click(); await by.settle(); };
+    await PlacePages.unlensed(page, () => by.settle());
+    const back = page.locator(PlacePages.back), more = page.locator(PlacePages.more);
+    while (await back.count()) { await press(PlacePages.back); }
+    for (let n = 0; n < PlacePages.most * 2; n++) {
+      const { asked = [], asking } = await by.inspect(), row = asked.find(r => r.id === id || r.drawnAs === id);
+      const at = (r: { id: string; drawnAs?: string }) => '.intentions '
+        + `:is([data-choice="${r.id}"], [data-choice="${r.drawnAs ?? r.id}"]) >> visible=true >> nth=0`;
+      if (row) { return at(row); }
+      const asks = asked.find(r => r.command?.startsWith('focus:ask:') && !tried.has(r.id));
+      // What is asked in place of the four has pages of its own, each turned to once, and then is gone back from.
+      const view = `${asking}:${asked.map(r => r.id).join()}`, turned = !!asking && tried.has(view);
+      if (asks) { tried.add(asks.id); await press(at(asks)); }
+      else if (await more.count() && !turned) { tried.add(view); await press(PlacePages.more); }
+      else if (asking) { await press(PlacePages.back); } else { break; }
+    }
+    return PlacePages.inLens(by, id);
+  }
+  // Where the rest is a lens away, on its pages: the row itself, the one act that stands there for a thing's look, or
+  // what the thing's own row there turns to (its acts, a page at a time).
+  private static async inLens(by: Asking, id: string): Promise<string | undefined> {
+    const { page } = by, settle = () => by.settle(), thing = id.replace(/#look$|\/.*$/, '');
+    const drawn = id.endsWith('#look') ? `:is([data-choice="${id}"], [data-choice^="${thing}/"])` : `[data-choice="${id}"]`;
+    const row = `.intentions ${drawn} >> visible=true`, opener = `.intentions [data-choice$="focus:thing:${thing}"]`;
+    const more = page.locator('[data-action="lens-page"]');
+    const has = async (s: string) => await page.locator(s).count() === 1;
+    if (!await PlacePages.lensed(page, `.intentions ${drawn}, ${opener}`, settle)) { return undefined; }
+    if (!await has(row) && await has(opener)) { await page.click(opener); await settle(); }
+    for (let n = 0; n < PlacePages.most && !await has(row) && await more.count(); n++) {
+      await more.click(); await settle();
+    }
+    return await has(row) ? row : undefined;
   }
   // Whether a page past the four has a thing's acts as rows and not its look (Gathering: each where there is room,
   // OR-11130), turned to and left up: the fallen prop's, once the turn to the rest had its row's place (OR-13763).
