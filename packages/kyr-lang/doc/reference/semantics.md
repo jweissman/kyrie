@@ -70,7 +70,8 @@ bin/kyrie kyr run packages/kyr-lang/src/examples/stuck.kyr "force(party)" "force
 ```
 
 An act resolved by anything else (a fight, `combat(…)`; a purchase; a spell, `invoke(…)`) is a host's: the reference
-never offers it, and `check` says so.
+never offers it. To check a module with host-resolved acts, validate it with a `ModuleCompiler` given the host's
+signatures.
 
 ## A rule
 
