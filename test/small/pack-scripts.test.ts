@@ -3,6 +3,7 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { Caches, ParseCache, SceneScript, TextHash, type Module, type ParseStorage } from 'kyr-lang';
 import { ParseRecord } from '../../src/cli/parse-record';
+import { PackedParses } from '../../web/engine/packed-parses';
 import { ParsePack } from '../../web/engine/parse-pack';
 
 // The scripts the site's build read, given to an engine that reads the same files from its disk (the gate's start,
@@ -19,7 +20,7 @@ describe('the parses the page ships', () => {
   const packed = () => {
     const record = new ParseRecord();
     during(record, () => SceneScript.read(text, file));
-    return new Map([...record.kept].map(([key, made]) => [TextHash.of(key), JSON.parse(made) as Module]));
+    return PackedParses.of(PackedParses.written([...record.kept].map(([key, made]) => [TextHash.of(key), made])));
   };
   it('hold a script by its file wherever the tree stands, and hand it back by the reader\'s own name', () => {
     const root = process.cwd(), whole = join(root, file), pack = packed();
@@ -31,5 +32,18 @@ describe('the parses the page ships', () => {
       expect(read).toEqual(during(undefined, () => SceneScript.read(text, whole)));
       expect(parsed).toHaveBeenCalledTimes(1);
     } finally { parsed.mockRestore(); }
+  });
+  // A second life in the page asks what the first did, and a game opened again what it was begun with (OR-14084): each
+  // after the process has let go what it had read, as its caches' budget lets it.
+  it('are read again by whoever asks again, each the asker\'s own, and none is held once it is read', () => {
+    const module = (id: string) => ({ id, title: 'the “ford”, by Nûrnellë\n' }) as unknown as Module;
+    const pack = PackedParses.of(PackedParses.written(['a', 'b'].map(id => [`${id}.1`, JSON.stringify(module(id))])));
+    expect([pack.size, pack.get('c.1')]).toEqual([2, undefined]);
+    for (const id of ['a', 'b']) {
+      const first = pack.get(`${id}.1`), again = pack.get(`${id}.1`);
+      expect([first, again]).toEqual([module(id), module(id)]);
+      expect(again).not.toBe(first);
+    }
+    expect(() => PackedParses.of('{"a.1":{}}')).toThrow('not the packed parses');
   });
 });

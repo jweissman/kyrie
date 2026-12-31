@@ -3,7 +3,7 @@ import '../../src/boot/preload';
 import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { Earned, ParseCache, type Module } from 'kyr-lang';
+import { Earned, ParseCache } from 'kyr-lang';
 import { PlayTool } from '../../src/cli/play-tool';
 import { Runner } from '../../src/cli/runner';
 import { StartSnapshotFiles } from '../../src/cli/start-snapshot-files';
@@ -12,6 +12,7 @@ import { GoldenWalk } from '../../test/support/golden-walk';
 import type { AheadIndex } from '../../web/engine/first-kept';
 import { EngineAhead } from '../../web/engine/engine-ahead';
 import { EngineTakeUp } from '../../web/engine/engine-take-up';
+import { PackedParses } from '../../web/engine/packed-parses';
 import { ParsePack } from '../../web/engine/parse-pack';
 
 // The start as the page ships it (the lead, 19 December; OR-7850). The page's build parses what every new world asks
@@ -31,7 +32,7 @@ export class ShippedParses {
   // The pack as the page's build makes it: scripts/site-snapshots.ts whole over its pool of seeds, a process each, from
   // nothing parsed (a store of their own, as the Pages build's checkout has none), into a directory let go after. Kept
   // by the engine's content hash, so that a machine makes it once for each state of the tree (CI's job, every time).
-  static built(root = process.cwd()): Map<string, Module> {
+  static built(root = process.cwd()): PackedParses {
     const content = StartSnapshotFiles.hash(root), file = join(root, this.kept, `${content}.json`);
     if (!existsSync(file)) {
       const dir = mkdtempSync(join(tmpdir(), 'kyrie-pack-'));
@@ -48,11 +49,11 @@ export class ShippedParses {
         writeFileSync(file, text);
       } finally { rmSync(dir, { recursive: true, force: true }); }
     }
-    return new Map(Object.entries(JSON.parse(readFileSync(file, 'utf8')) as Record<string, Module>));
+    return PackedParses.of(readFileSync(file, 'utf8'));
   }
   // The pack asked after the store this process keeps, as the page's engine asks it (ParsePack.ready); and how to put
   // the store back.
-  static given(pack: Map<string, Module>): () => void {
+  static given(pack: PackedParses): () => void {
     const store = ParseCache.store;
     ParseCache.store = new ParsePack(store, pack);
     return this.restored.bind(this, store);

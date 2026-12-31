@@ -23,6 +23,7 @@ import { EngineCreation } from '../web/engine/engine-creation';
 import { EngineStarts } from '../web/engine/engine-starts';
 import type { CountryStore } from '../src/campaign/country-cache';
 import { WorldDrawings } from '../src/world/world-drawings';
+import { PackedParses } from '../web/engine/packed-parses';
 import { Scenarios } from '../web/scenarios';
 
 export class SiteSnapshots {
@@ -156,7 +157,7 @@ export class SiteSnapshots {
     const alike = [...seen].filter(([, v]) => v.n > 1).sort(([a], [b]) => a.localeCompare(b));
     if (!alike.length) { return undefined; }
     const key = StartSnapshots.key(['parses'], store.content);
-    await store.write(key, `{${alike.map(([k, v]) => `${JSON.stringify(TextHash.of(k))}:${v.json}`).join(',')}}`);
+    await store.write(key, PackedParses.written(alike.map(([k, v]) => [TextHash.of(k), v.json])));
     console.log(`the parses every world asks: ${alike.length} of ${seen.size}`);
     return key;
   }
