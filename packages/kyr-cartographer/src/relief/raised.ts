@@ -1,0 +1,172 @@
+import { Ground } from '../ground';
+import type { Side } from '../plan-types';
+import { Coarse } from './coarse';
+import { Field } from './field';
+import { Grain } from './grain';
+import type { PlanRelief } from './plan-relief';
+import { Walls } from './walls';
+
+type Row = Float32Array;
+
+// The whole put together, from the foot of the picture up: at every point the floor or the rock, and whatever stands
+// there drawn up the page as far as it is high. What is nearer is drawn first, and nothing is drawn over it.
+export class Raised {
+  private static readonly lantern = [0.92, 0.84, 0.7] as const;
+  // Things are drawn a little higher than they are told.
+  private static readonly over = 1.15;
+  readonly rgba: Uint8ClampedArray<ArrayBuffer>;
+  private readonly light: Record<'lamps' | 'here' | 'wallLamps' | 'wallHere' | 'close', Coarse>;
+  private readonly grains: Record<'mid' | 'great' | 'fine', Grain>;
+  private readonly rows: Record<'mid' | 'great' | 'fine', Row>;
+  // The light on the row in hand, and that which comes to a wall on it; red, green and blue.
+  private readonly lit: Row;
+  private readonly wallLit: Row;
+  // The highest row of each column that is painted.
+  private readonly top: Int32Array;
+  // Which way a thing's side is turned, left to right.
+  private readonly turned: Field;
+  // How far off, in points, the rock is no more seen.
+  private readonly dark: number;
+  // And how far off there is no wall nor anything in it.
+  private readonly band: number;
+  constructor(private readonly of: PlanRelief, here: Field) {
+    const { sheet: { wide, tall, unit }, lamps, small } = of, by = unit / 4;
+    const [a, b, c, d, e] = [lamps, here, this.beside(lamps), this.beside(here), small.blurred(Walls.seen * 4)]
+      .map(field => new Coarse(field, by, wide));
+    this.light = { lamps: a!, here: b!, wallLamps: c!, wallHere: d!, close: e! };
+    this.grains = { mid: Grain.of(unit, 9), great: Grain.of(unit * 3, 10), fine: Grain.of(unit / 4, 11) };
+    this.rows = { mid: new Float32Array(wide), great: new Float32Array(wide), fine: new Float32Array(wide) };
+    this.lit = new Float32Array(wide * 3); this.wallLit = new Float32Array(wide * 3);
+    this.top = new Int32Array(wide).fill(tall);
+    this.rgba = new Uint8ClampedArray(wide * tall * 4);
+    this.turned = this.sides(); this.dark = Math.floor(Walls.seen * unit) - 1; this.band = Math.ceil(unit * 0.5) + 1;
+    for (let y = tall - 1; y >= 0; y--) { this.row(y); }
+    for (const way of of.plan.ways) { if (way.open !== undefined) { this.fade(way.squares.at(-1)!, way.open); } }
+  }
+  // A way that goes on to what is not known goes off into the dark over its last square, walls and all, and the rock
+  // about its end with it, less and less.
+  private fade(square: number, side: Side): void {
+    const { rgba, of: { plan, sheet: { unit, wide, tall, from } } } = this,
+      [ex, ey] = [Ground.dx[side], Ground.dy[side]], far = 3;
+    const x = square % plan.width - from.left + 0.5, y = Math.floor(square / plan.width) - from.top + 0.5;
+    for (let j = Math.max(0, Math.round((y - far - 1) * unit)); j < Math.min(tall, Math.round((y + far) * unit)); j++) {
+      for (let i = Math.max(0, Math.round((x - far) * unit)); i < Math.min(wide, Math.round((x + far) * unit)); i++) {
+        // Walls stand over where they are, so that the middle of the way as it is drawn is a little higher.
+        const [u, v] = [(i + 0.5) / unit - x, (j + 0.5) / unit - y],
+          on = ex ? u * ex : ey > 0 ? v : -v - Walls.tall * 0.4;
+        const aside = Math.max(0, Math.abs(ex ? v + Walls.tall / 2 : u) - (ex ? 1.5 : 0.95)),
+          past = Math.max(0, on - 1), q = (j * wide + i) * 4 + 3;
+        const by = Math.min(1, Math.hypot(aside, past) / 1.5), dark = Math.min(1, Math.max(0, (on + 0.5) / 0.9));
+        // Another room's wall that comes so near is left as it is.
+        const share = rgba[q]! < 255 ? (1 - by) ** 0.8 : aside || on > 1.7 ? 0 : 1;
+        rgba[q]! *= 1 - dark * share;
+      }
+    }
+  }
+  // The light that comes to a wall is that of the floor beside it.
+  private beside(light: Field): Field {
+    const { small } = this.of, sum = new Field(small.wide, small.tall);
+    for (let s = 0; s < sum.at.length; s++) { sum.at[s] = light.at[s]! * small.at[s]!; }
+    const out = sum.blurred(2), share = small.blurred(2);
+    for (let s = 0; s < out.at.length; s++) { out.at[s]! /= share.at[s]! + 0.01; }
+    return out;
+  }
+  private sides(): Field {
+    const { things: { paint }, sheet: { wide, tall, unit } } = this.of, on = new Field(wide, tall);
+    for (let s = 0; s < on.at.length; s++) { on.at[s] = paint[s * 4 + 3]!; }
+    return on.blurred(Math.max(1, unit * 0.12), 1);
+  }
+  private row(y: number): void {
+    const { rows, grains, of: { sheet: { wide, open }, walls, things } } = this;
+    grains.mid.read(y, rows.mid); grains.great.read(y, rows.great); grains.fine.read(y, rows.fine);
+    this.lighten(y);
+    const close = this.light.close.read(y);
+    for (let x = 0, s = y * wide; x < wide; x++, s++) {
+      if (walls.far.at[s]! >= this.dark) { continue; }
+      if (y < this.top[x]!) { this.ground(s, x, open.at[s]!, close[x]!); }
+      const wall = walls.high[s]!, thing = things.paint[s * 4 + 3]! > 0.5 ? things.high[s]! * Raised.over : 0;
+      if (thing > wall && (open.at[s]! > 0.5 || thing > 0.88 * this.of.sheet.unit)) {
+        this.thing(s, [x, y], Math.max(1, Math.round(thing)));
+      } else if (wall) { this.wall(s, [x, y], wall); }
+    }
+  }
+  private lighten(y: number): void {
+    const { light, lit, wallLit, of: { sheet: { wide, stone: { air, lamp } }, shade,
+      walls: { far: { at: far } } } } = this, { lantern } = Raised;
+    const [a, b, c, d] = [light.lamps.read(y), light.here.read(y), light.wallLamps.read(y), light.wallHere.read(y)];
+    for (let x = 0, s = y * wide; x < wide; x++, s++) {
+      if (far[s]! > this.band) { continue; }
+      const dark = 1 - 0.6 * shade.cast.at[s]!;
+      for (let i = 0, p = x * 3; i < 3; i++, p++) {
+        lit[p] = Raised.eased(air[i]! * dark + a[x]! * lamp[i]! + b[x]! * lantern[i]!);
+        wallLit[p] = Raised.eased(air[i]! + c[x]! * lamp[i]! + d[x]! * lantern[i]!);
+      }
+    }
+  }
+  // Strong light is held back, so that nothing pale goes white in it.
+  private static eased(light: number): number { return light <= 1 ? light : 1 + 0.75 * (light - 1) / (light - 0.1); }
+  // The floor where it is open, and the rock going off into the dark.
+  private ground(s: number, x: number, open: number, close: number): void {
+    const { rgba, rows, lit, of: { stone, shade, walls, sheet: { unit, stone: { rock } } } } = this, p = s * 4;
+    const far = walls.far.at[s]! / unit, soft = shade.soft.at[s]!;
+    const fall = open >= 1 ? 1 : Math.max(Raised.falls(1 - far / 2.6),
+      Math.min(1, close * 3.2) * 0.34 * Math.max(0, 1 - far / Walls.seen));
+    const deep = fall * (0.8 + 0.2 * (rows.mid[x]! + rows.great[x]!)) * (1 - open), all = Math.min(1, open + deep);
+    if (all <= 0.004) { return; }
+    for (let i = 0; i < 3; i++) {
+      rgba[p + i] = (stone[s * 3 + i]! * lit[x * 3 + i]! * soft * open + rock[i]! * 0.5 * (all - open)) / all;
+    }
+    rgba[p + 3] = all * 255;
+  }
+  // From 1 to nothing, quickly and then slowly.
+  private static falls(near: number): number { return near <= 0 ? 0 : near * (0.3 + 0.7 * near); }
+  private put(q: number, r: number, g: number, b: number): void {
+    const { rgba } = this;
+    rgba[q] = r; rgba[q + 1] = g; rgba[q + 2] = b; rgba[q + 3] = 255;
+  }
+  private wall(s: number, [x, y]: readonly [number, number], high: number): void {
+    const { top, rows, wallLit, of: { walls, sheet: { wide, unit, open, cave, stone: { rock, face } } } } = this;
+    const from = Math.max(0, y - high), under = y + 1 < walls.far.tall ? walls.high[s + wide]! : 0;
+    // Where it slopes, the top of it is seen and no face.
+    const slope = under ? Math.min(6, Math.abs(high - under)) : 0,
+      course = Math.max(3, Math.floor(unit * Walls.tall / 3));
+    const above = s >= wide ? open.at[s - wide]! : 0, lip = 1 + 0.35 * Math.max(0, above - open.at[s]!);
+    const grain = rows.mid[x]! * 0.5 + rows.great[x]! * 0.5, rough = 0.84 + 0.3 * rows.fine[x]!;
+    for (let k = Math.min(y, top[x]! - 1); k >= from; k--) {
+      const z = y - k, q = (k * wide + x) * 4, l = x * 3;
+      if (high - z <= slope) {
+        const tone = (1.18 + 0.28 * grain) * lip;
+        this.put(q, rock[0] * tone * (0.72 + 0.28 * wallLit[l]!), rock[1] * tone * (0.72 + 0.28 * wallLit[l + 1]!),
+          rock[2] * tone * (0.72 + 0.28 * wallLit[l + 2]!));
+        continue;
+      }
+      const lay = Math.floor((z - 1) / course), brick = cave ? 1
+        : ((x + lay * Math.floor(unit * 0.45)) % Math.floor(unit * 0.9) < Math.max(1, unit / 20) ? 0.72 : 1)
+          * (z % course === 1 ? 0.74 : 1);
+      const tone = 0.86 * rough * brick * (0.46 + 0.54 * Math.min(1, z * 1.25 / (unit * Walls.tall)))
+        * (walls.before[s] ? 0.42 : 1);
+      this.put(q, face[0] * tone * wallLit[l]!, face[1] * tone * wallLit[l + 1]!, face[2] * tone * wallLit[l + 2]!);
+    }
+    top[x] = Math.min(top[x]!, from);
+  }
+  private thing(s: number, [x, y]: readonly [number, number], high: number): void {
+    const { top, rows, lit, wallLit, turned, of: { things: { paint, glow, high: tall },
+      sheet: { wide, unit } } } = this, p = s * 4, l = x * 3;
+    const from = Math.max(0, y - high), reach = Math.max(1, Math.round(unit / 8)), rough = 0.94 + 0.14 * rows.fine[x]!;
+    const side = Math.min(1, Math.max(-1, (turned.at[s + (x + reach < wide ? reach : 0)]!
+      - turned.at[s - (x >= reach ? reach : 0)]!) * 1.2));
+    // Where it narrows as it goes up, it is seen from above and from the side at once.
+    const under = paint[p + wide * 4 + 3]! > 0.5 ? tall[s + wide]! * Raised.over : high,
+      slope = Math.min(unit / 4, Math.ceil(Math.max(0, high - under)));
+    const [r, g, b] = [paint[p]!, paint[p + 1]!, paint[p + 2]!], fire = glow[s];
+    const [lr, lg, lb] = fire ? [1, 1, 1] : [Math.max(lit[l]!, wallLit[l]! * 0.8),
+      Math.max(lit[l + 1]!, wallLit[l + 1]! * 0.8), Math.max(lit[l + 2]!, wallLit[l + 2]! * 0.8)];
+    for (let k = Math.min(y, top[x]! - 1); k >= from; k--) {
+      const up = k - from, q = (k * wide + x) * 4;
+      const tone = fire ? 1 - 0.3 * up / high : up <= 0 ? rough * (slope > 0.5 ? 1 + 0.3 * side : 1.08)
+        : up <= slope ? rough * (0.92 + 0.42 * side) : (0.8 + 0.36 * side) * (1 - 0.4 * up / high);
+      this.put(q, r * tone * lr, g * tone * lg, b * tone * lb);
+    }
+    top[x] = Math.min(top[x]!, from);
+  }
+}

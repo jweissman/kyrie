@@ -10,3 +10,4 @@ export type { AskedLeaving, AskedPlace, AskedWay, Box, Degree, FixtureKind, Floo
 export { PlanWalls, type Mouth } from './plan-walls';
 export { PlanInk, type InkAsked, type InkMarks } from './ink/plan-ink';
 export type { InkName } from './ink/ink-names';
+export { PlanRelief, type Picture } from './relief/plan-relief';

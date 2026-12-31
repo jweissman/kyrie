@@ -323,18 +323,16 @@
 .plan-room { grid-row: 3; min-width: 0; min-height: 0; display: grid; place-items: center; overflow: hidden; }
 .plan-floor { position: relative; }
 @media (max-width: 560px) { .plan-room { margin-inline: -34px; } }
-.plan-still, .plan-over { position: absolute; inset: 0; width: 100%; height: 100%; }
+.plan-still, .plan-over { position: absolute; }
+.plan-over { inset: 0; width: 100%; height: 100%; }
 .plan-still { user-select: none; -webkit-user-drag: none; pointer-events: none; }
 .plan-over { overflow: visible; }
 .plan-over .edge { fill: transparent; stroke: none; }
-.plan-over .here .edge { fill: url(#plan-lantern); stroke: #FFF1DC; stroke-width: 1.6; }
 .plan-over .led .edge { stroke: var(--gold); stroke-width: 1.8; }
 .plan-over .go { cursor: var(--cursor-act); outline: none; }
 .plan-over .go:hover .edge { fill: rgba(255, 241, 220, .1); }
 .plan-over .go:is(:hover, :focus-visible):not(.led) .edge { stroke: var(--accent-line); stroke-width: 1.6; }
 .plan-over .go:focus-visible .edge { stroke-width: 3; }
-.plan-over .lit { stop-color: #FFF1DC; stop-opacity: .42; }
-.plan-over .dark { stop-color: #FFF1DC; stop-opacity: 0; }
 .plan-over text { fill: #F0E8DA; stroke: #0A0B0E; stroke-linejoin: round; paint-order: stroke; text-anchor: middle;
   font-family: var(--do); font-weight: 400; pointer-events: none; }
 .plan-over text.here { font-weight: 600; }
