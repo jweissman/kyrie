@@ -246,6 +246,9 @@ All of it, batch by batch, is in [the news of r5](architecture/mission-22/beta/n
 - **A narrator can plan a story and is told what the world can hold of it** (OR-14001, still open): of ten stories a fresh narrator
   planned, three had their place and none its people or first turn as written. First turns are next (OR-13847).
 - **A ruling is taken wherever the company stands** (OR-13846): in a drawn country every one tried had been refused.
+- **What there is to look at on a page is counted** (OR-13797): five pages in both dresses, at a desk and on a phone, by their boxes,
+  columns, sizes of letter, facts said twice, facts nobody needs and the wait. The counts may only fall.
+- **A band comes at the company in words that fit how many it is**, where "The banshees comes at you" was said.
 
 ## Next to land
 
