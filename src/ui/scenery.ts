@@ -221,9 +221,11 @@ export class Scenery {
   }
   // A room's painting, unlike its neighbours' (the owner and two playtests, 7 November: every barrow room had one
   // painting): within one site or settlement, the rooms its words name differently (the crypt, the ossuary, the vault)
-  // are given the kind's paintings in turn from one the site is given; any other, by its own id.
+  // are given the kind's paintings in turn from one the site is given; any other, by its own id. The sky is not seen
+  // from a room (PaintedSky judges none by it): where none fits the weather too, those that fit the hour. A great
+  // church, whose one painting is in the sun, had been a dim ground on a foggy day (OR-14052).
   private static varied(all: string[], screen: Screen, named: Named): string | undefined {
-    const views = all.filter(v => Fits.fits(screen, v));
+    const fit = all.filter(v => Fits.fits(screen, v)), views = fit.length ? fit : all.filter(v => Fits.fair(screen, v));
     const within = [...screen.path].reverse().find(p => p.kind === 'site' || p.kind === 'settlement');
     const turn = named.word ? named.kind.words.indexOf(named.word) : -1;
     if (!views.length || !within || turn < 0) { return this.pick(views, screen.place.id); }

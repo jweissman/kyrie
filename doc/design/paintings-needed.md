@@ -13,15 +13,17 @@ In the order a new player meets the want.
 
 1. **The village green by day, in rain, in fog and in snow.** Every new life opens on it.
 2. **A thatched church or chapel from within,** by day and by candlelight. The first village's shrine is one.
-3. **The first country's rooms with no fitting picture:** a wright's yard (all but fair day), a wizard's shop and a
+3. **A great church from within by candlelight.** The one we have is in full sun, so an abbey's church is a dim ground in
+   the evening and at night (OR-14052).
+4. **The first country's rooms with no fitting picture:** a wright's yard (all but fair day), a wizard's shop and a
    general store (rain by night), boat-sheds (rain by day), a roof and a guard-floor (by day), a scriptorium and a
    carriage-arch (evening and night).
-4. **Five young people,** below. A child nobody painted is drawn as somebody grown.
-5. **Heroes for the empty stations,** below: a high-born woman thief and a high-born monk before the others.
-6. **Telemachus again,** for the title: a whole figure, at less than half the others' size, on a ground a little lit.
-7. **A plesiosaur** in black water, its neck clear of it, a lamp's light on its hide. It leads the sunk halls of the
+5. **Five young people,** below. A child nobody painted is drawn as somebody grown.
+6. **Heroes for the empty stations,** below: a high-born woman thief and a high-born monk before the others.
+7. **Telemachus again,** for the title: a whole figure, at less than half the others' size, on a ground a little lit.
+8. **A plesiosaur** in black water, its neck clear of it, a lamp's light on its hide. It leads the sunk halls of the
    first deep, and is the one animal of 82 with no plate.
-8. **The scenes that fill the most places at once:** a shop in rain by night (34 places), then a mill (19), a study (18)
+9. **The scenes that fill the most places at once:** a shop in rain by night (34 places), then a mill (19), a study (18)
    and an infirmary (8), each by evening, by night and in rain, and a larder in rain by night (14).
 
 ## Scenes

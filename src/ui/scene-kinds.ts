@@ -45,15 +45,21 @@ export class SceneKinds {
   static of(screen: Screen, fits?: (kind: SceneKind) => boolean): Named | undefined {
     const parent = screen.path.filter(p => p.id !== screen.place.id).at(-1);
     const own = this.named(screen.place, parent?.id);
-    const inner = [...screen.path].reverse()
-      .filter(p => p.id !== screen.place.id && ['level', 'site'].includes(p.kind));
-    const kins = inner.map(p => this.named(p)?.kind ?? (p.kind === 'site' ? this.marked(screen) : undefined))
-      .filter(k => !!k && !this.generic.has(k.kind)) as SceneKind[];
-    // A part of the nearest that paints it its own way: a barrow's chamber is its chamber, not a cathedral's hall.
-    if (own && kins[0]?.parts?.[own.kind.kind]) { return { kind: kins[0], part: own.kind.kind }; }
+    const inner = [...screen.path].reverse().filter(p => p.id !== screen.place.id);
+    const kins = this.kins(screen, inner.filter(p => ['level', 'site'].includes(p.kind)));
+    // A part of the nearest that paints it its own way: a barrow's chamber is its chamber, not a cathedral's hall; and
+    // a building's before its site's (a nave is as great as the church or the chapel it is the nave of: OR-14052).
+    const house = this.kins(screen, inner.filter(p => p.kind === 'building'));
+    const whole = own && [house[0], kins[0]].find(k => k?.parts?.[own.kind.kind]);
+    if (own?.part) { return own; }
+    if (whole) { return { kind: whole, part: own.kind.kind }; }
     if (own && !this.generic.has(own.kind.kind) && (!fits || fits(own.kind))) { return own; }
     const kin = kins.find(k => k.room || k.plain);
     return kin ? { kind: kin } : own;
+  }
+  private static kins(screen: Screen, within: PlaceRef[]): SceneKind[] {
+    return within.map(p => this.named(p)?.kind ?? (p.kind === 'site' ? this.marked(screen) : undefined))
+      .filter((k): k is SceneKind => !!k && !this.generic.has(k.kind));
   }
   // A site named by a name and no kind (Dolorechies) is what the map marks the ground it opens from for (a barrow):
   // its chambers had been a cathedral's and a scholar's room (Mission 20's third cold round, D 114, 124).
@@ -74,7 +80,9 @@ export class SceneKinds {
   static named(place: PlaceRef, parent?: string): Named | undefined {
     // A name that says only a plain kind gives way to an id that says more ("Thornhaven Hall", s1_manor, is a manor).
     let plain: Named | undefined;
-    const own = this.ownId(place.id, parent);
+    // Where a structure is laid by rule, an id is the way its room was come to (works_bailey_ward_board_hall): its last
+    // word alone is the room's own (a castle's great hall had been its bailey, an abbey's frater a road: OR-14052).
+    const own = this.ownId(place.id, parent).slice(place.planned ? -1 : 0);
     for (const words of [this.words(place.name), own]) {
       const cut = words.findIndex(w => this.prepositions.has(w)), at = cut < 0 ? words.length : cut;
       const said = words.flatMap((w, i) => {
@@ -85,13 +93,22 @@ export class SceneKinds {
         const order = i < at ? at - i : i;
         const possessor = words[i + 1] === 's' && !kind.owner, first = kind.owner ? -500 : 0;
         const rank = first + (plain ? 4000 : 0) + (possessor ? 2000 : 0) + (i > at ? 1000 : 0) + order;
-        return [{ kind, word: w, rank }];
+        return [{ kind, word: w, rank, plain }];
       });
       const best = said.reduce<typeof said[number] | undefined>((a, b) => !a || b.rank < a.rank ? b : a, undefined);
-      if (best && !this.generic.has(best.kind.kind)) { return { kind: best.kind, word: best.word }; }
+      if (best && !this.generic.has(best.kind.kind)) {
+        return { kind: best.kind, word: best.word, ...place.open ? {} : this.said(best, said) };
+      }
       plain ??= best && { kind: best.kind, word: best.word };
     }
     return plain;
+  }
+  // The part of a kind said in the same words, where it is said to be its: "the keep's great hall", "the hall of the
+  // Palazzo Tarn"; not a gate-hall, which is the gate. In the open it is the whole that is seen.
+  private static said(best: { kind: SceneKind; rank: number }, said: { kind: SceneKind; plain: boolean }[]):
+    { part?: string } {
+    const part = said.find(s => s.plain && best.kind.parts?.[s.kind.kind])?.kind.kind;
+    return part && best.rank >= 1000 ? { part } : {};
   }
   static readonly prepositions = new Set(['of', 'at', 'by', 'behind', 'below', 'under', 'over', 'above', 'into', 'in',
     'on', 'past', 'between', 'through', 'beyond', 'to', 'from', 'with', 'near', 'across', 'along']);
