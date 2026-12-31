@@ -56,12 +56,14 @@ export class AsWritten {
     return undefined;
   }
   private static parsed(kyr: string): Read { return { kyr, module: ModuleParser.parse(`${this.head}${kyr}\n}`) }; }
-  // What the grammar asks at a place: a name or words in quotes, a kind of way, a time, a condition.
+  // What the grammar asks at a place: a name or words in quotes, a kind of way, a time, a place, a condition.
   private static asks(before: string): string | undefined {
     if (/(?:^(?:Person|Place|Passage|Item|Thing) \w+|\b(?:Role|Says|Result)|\bwith \w+|\bas) $/.test(before)) { return '"@"'; }
     if (/^Passage .* is $/s.test(before)) { return 'path'; }
     if (/\btaking $/.test(before)) { return /^Passage/.test(before) ? '1' : '1 hour'; }
     if (/\bSpecies \w+$/.test(before)) { return '.'; }
+    // Where it is seen from: a place of the country, or wherever the company stands (sights.kyrt).
+    if (/^Observe \w+ $/.test(before)) { return 'near party'; }
     return /\b(?:when|and) $/.test(before) ? 'true' : undefined;
   }
   // The placeholders of a template as Kyr reads them: names outside a string, references within one.
