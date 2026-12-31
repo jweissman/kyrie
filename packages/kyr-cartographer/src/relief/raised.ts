@@ -7,6 +7,7 @@ import { Grain } from './grain';
 import type { Land } from './land';
 import type { PlanRelief } from './plan-relief';
 import { RoomRow } from './room-row';
+import { Standing } from './standing';
 import { Walls } from './walls';
 
 type Row = Float32Array;
@@ -36,6 +37,7 @@ export class Raised {
   private readonly top: Int32Array;
   // Which way a thing's side is turned, left to right.
   private readonly turned: Field;
+  private readonly standing: Standing;
   // How high a wall that is cut low stands.
   private readonly cut: number;
   // How far off, in points, the rock is no more seen.
@@ -59,7 +61,9 @@ export class Raised {
     this.cut = Math.round(unit * wall.tall * Walls.cut);
     this.turned = of.shade.feet; this.dark = Math.floor(Walls.seen * unit) - 1;
     this.band = Math.ceil(unit * Math.max(0.5, wall.thick)) + 1;
+    this.standing = new Standing(of.sheet, of.seen);
     for (let y = tall - 1; y >= 0; y--) { this.row(y); }
+    this.standing.over(this.rgba);
     for (const { open, mouth, stopped, squares } of of.plan.ways) {
       if (open !== undefined && !mouth && !stopped) { this.fade(squares.at(-1)!, open); }
     }
@@ -93,6 +97,7 @@ export class Raised {
     this.lighten(y);
     const close = this.light.close.read(y);
     cast.read(y);
+    this.standing.draw(y, this.top, x => this.on(x));
     for (let x = 0, s = y * wide; x < wide; x++, s++) {
       if (walls.far.at[s]! >= this.dark && !(land && (land.solid[s]! > 0 || things.paint[s * 4 + 3]))) { continue; }
       if (y < this.top[x]!) {
@@ -102,7 +107,7 @@ export class Raised {
       }
       const wall = walls.high[s]!, thing = things.paint[s * 4 + 3]! > 0.5 ? things.high[s]! * Raised.over : 0;
       if (thing > wall && (open.at[s]! > 0.5 || (land && !wall) || thing > 0.88 * this.of.sheet.unit)) {
-        this.thing(s, [x, y], Math.max(1, Math.round(thing)));
+        if (!this.standing.under[s]) { this.thing(s, [x, y], Math.max(1, Math.round(thing))); }
       } else if (wall) { this.wall(s, [x, y], wall); }
     }
   }
@@ -135,7 +140,7 @@ export class Raised {
     }
   }
   // Strong light is held back, so that nothing pale goes white in it.
-  private static eased(light: number): number { return light <= 1 ? light : 1 + 0.75 * (light - 1) / (light - 0.1); }
+  static eased(light: number): number { return light <= 1 ? light : 1 + 0.75 * (light - 1) / (light - 0.1); }
   // The floor where it is open, and the rock going off into the dark.
   private ground(s: number, x: number, open: number, close: number): void {
     const { rgba, rows, lit, of: { stone, shade, walls, outside, land, sheet: { unit, stone: { rock } } } } = this,
@@ -256,9 +261,21 @@ export class Raised {
     const { grains: { fine }, pits, of: { sheet: { off: [ox, oy] } } } = this;
     return 0.66 + 0.5 * pits.point(x + ox, y + oy) + 0.16 * fine.point(x + ox, y + oy);
   }
+  // How light a thing is so far down from its top, as high as it is and turned so much to the light: its top, then where
+  // it slopes, and then its side.
+  static toned(down: number, { side, slope, high, rough }: Record<'side' | 'slope' | 'high' | 'rough', number>): number {
+    return down <= 0 ? rough * (slope > 0.5 ? 1 + 0.3 * side : 1.08)
+      : down <= slope ? rough * (0.92 + 0.42 * side) : (0.8 + 0.36 * side) * (1 - 0.4 * down / high);
+  }
+  // The light on a thing that stands at a point of the row in hand: the floor's, or a wall's where that is more.
+  private on(x: number): Colour {
+    const { lit, wallLit } = this, l = x * 3;
+    return [Math.max(lit[l]!, wallLit[l]! * 0.8), Math.max(lit[l + 1]!, wallLit[l + 1]! * 0.8),
+      Math.max(lit[l + 2]!, wallLit[l + 2]! * 0.8)];
+  }
   private thing(s: number, [x, y]: readonly [number, number], high: number): void {
-    const { top, rows, lit, wallLit, turned, of: { things: { paint, glow, high: tall },
-      sheet: { wide, unit } } } = this, p = s * 4, l = x * 3;
+    const { top, rows, turned, of: { things: { paint, glow, high: tall },
+      sheet: { wide, unit } } } = this, p = s * 4;
     const from = Math.max(0, y - high), reach = Math.max(1, Math.round(unit / 8)), rough = 0.94 + 0.14 * rows.fine[x]!;
     const side = Math.min(1, Math.max(-1, (turned.at[s + (x + reach < wide ? reach : 0)]!
       - turned.at[s - (x >= reach ? reach : 0)]!) * 1.2));
@@ -266,12 +283,10 @@ export class Raised {
     const under = paint[p + wide * 4 + 3]! > 0.5 ? tall[s + wide]! * Raised.over : high,
       slope = Math.min(unit / 4, Math.ceil(Math.max(0, high - under)));
     const [r, g, b] = [paint[p]!, paint[p + 1]!, paint[p + 2]!], fire = glow[s];
-    const [lr, lg, lb] = fire ? [1, 1, 1] : [Math.max(lit[l]!, wallLit[l]! * 0.8),
-      Math.max(lit[l + 1]!, wallLit[l + 1]! * 0.8), Math.max(lit[l + 2]!, wallLit[l + 2]! * 0.8)];
+    const [lr, lg, lb] = fire ? [1, 1, 1] : this.on(x);
     for (let k = Math.min(y, top[x]! - 1); k >= from; k--) {
       const up = k - from, q = (k * wide + x) * 4;
-      const tone = fire ? 1 - 0.3 * up / high : up <= 0 ? rough * (slope > 0.5 ? 1 + 0.3 * side : 1.08)
-        : up <= slope ? rough * (0.92 + 0.42 * side) : (0.8 + 0.36 * side) * (1 - 0.4 * up / high);
+      const tone = fire ? 1 - 0.3 * up / high : Raised.toned(up, { side, slope, high, rough });
       this.put(q, r * tone * lr, g * tone * lg, b * tone * lb);
     }
     top[x] = Math.min(top[x]!, from);

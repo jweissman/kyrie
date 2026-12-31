@@ -101,6 +101,11 @@ export class PlanRelief {
     const far = !shapes || shapes.land === 'under' ? 3 : shapes.marks.some(m => m.lies === 'ground') ? 9 : 5;
     return [x - far, y - far, w + 2 * far, h + 2 * far];
   }
+  // So much of the plan as its picture is of.
+  get seen(): Box {
+    const { part, sheet: { from: { left, top, across, down } } } = this;
+    return part ?? [left, top, across, down];
+  }
   // here: the room the company is in, lit by its lantern.
   picture(here?: string): Picture {
     const { sheet: { wide, tall, unit, from }, part } = this;

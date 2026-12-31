@@ -24,6 +24,7 @@ export class GreatHall {
     this.floor(d, middle);
     this.fires(d);
     this.kings(d);
+    this.goods(d);
     for (const x of [22, 48, 76, 102]) { d.gate([x, 88], 1); }
     for (const x of [22, 102]) { d.gate([x, 12], 3); }
     for (const y of [32, 68]) { d.gate([12, y], 2); d.gate([112, y], 0); }
@@ -67,6 +68,21 @@ export class GreatHall {
     for (const [x, y] of [[38, 34], [83, 34], [38, 63], [83, 63]] as const) { d.thing('greatfire', [x, y], { size: [3, 3] }); }
     for (const [x, y] of [[16, 16], [106, 16], [16, 82], [106, 82]] as const) { d.thing('greatfire', [x, y], { size: [2, 2] }); }
     for (const x of [55, 68]) { d.thing('brazier', [x, 5]); }
+  }
+  // What whoever was here last left in the aisles: benches along the walls and between the pillars, stores by two of
+  // the ways in, a table that was eaten at, and candles before the dead.
+  private static goods(d: ArenaDraft): void {
+    d.heap([26, 12], 6, 3).heap([92, 87], 6, 1).heap([12, 40], 4, 2).heap([111, 57], 4, 0);
+    for (const [x, y] of [[38, 15], [82, 15], [29, 84], [52, 84], [69, 84], [92, 14]] as const) {
+      d.thing('bench', [x, y], { size: [4, 1] });
+    }
+    for (const [x, y] of [[15, 58], [108, 38], [15, 27]] as const) { d.thing('bench', [x, y], { size: [1, 4], facing: 0 }); }
+    d.thing('table', [105, 46], { size: [2, 4], facing: 0 });
+    for (const y of [46, 48, 49]) { d.thing('stool', [104, y]).thing('stool', [107, y]); }
+    for (const x of [33, 36, 60, 63, 87, 90]) { d.thing('candles', [x, 90]); }
+    d.thing('bier', [61, 69], { size: [2, 1] });
+    for (const x of [58, 65]) { d.thing('candles', [x, 69]); }
+    for (const [x, y] of [[32, 8], [37, 8], [86, 8], [91, 8]] as const) { d.thing('urn', [x, y]); }
   }
   // The high seat, and a king in each chapel, lying or standing.
   private static kings(d: ArenaDraft): void {

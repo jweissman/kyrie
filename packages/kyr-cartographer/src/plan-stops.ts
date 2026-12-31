@@ -30,13 +30,20 @@ export class PlanStops {
   readonly bolt: Uint8Array;
   private constructor(plan: FloorPlan, readonly fine: number,
     private readonly stops: NonNullable<StopsAsked['stops']>) {
-    const { open, wide, tall } = new Sheet(plan, fine, { left: 0, top: 0, across: plan.width, down: plan.height });
+    const { open, within, wide, tall } = new Sheet(plan, fine, { left: 0, top: 0, across: plan.width, down: plan.height });
     this.wide = wide; this.tall = tall;
     this.step = Uint8Array.from(open.at, v => v > 0.5 ? 0 : 1);
+    if (!plan.shapes && plan.made !== 'built') { this.worn(plan); }
     // With no walls, what is about a floor is lower than it is, and a bolt goes over.
     this.bolt = plan.shapes?.wall === 0 ? new Uint8Array(wide * tall) : this.step.slice();
     for (const { square } of plan.doors.filter(d => d.shut)) {
       this.box([square % plan.width, Math.floor(square / plan.width), 1, 1], 'both');
+    }
+    // Of a way off it that is shut nothing is open but what is the room's.
+    for (const line of plan.leaving.flatMap(l => l.shut && !l.inside ? l.mouth ?? [] : [])) {
+      Scan.each(line.map(([x, y]): Point => [x * fine, y * fine]), [wide, tall], (from, to) => {
+        for (let s = from; s < to; s++) { if (within.at[s]! <= 0.5) { this.step[s] = 1; this.bolt[s] = 1; } }
+      });
     }
     for (const line of plan.rooms.flatMap(r => r.wells ?? [])) {
       const shape = line.map(([x, y]): Point => [x * fine, y * fine]);
@@ -60,6 +67,17 @@ export class PlanStops {
     return new PlanStops(plan, fine, { ...this.by, ...stops });
   }
   private of(kind: StructureThing | StructureMark['lies']): Stop | undefined { return this.stops[kind]; }
+  // A way through rock that was cut or worn is a square wide with an uneven edge to it: a body goes along it all the
+  // same, and rubs its shoulders; and so it does over the squares of a room that are about its end.
+  private worn({ ways, rooms, width }: FloorPlan): void {
+    const { fine, wide } = this, floor = new Set(rooms.flatMap(r => r.squares));
+    const ends = ways.flatMap(w => [w.squares[0]!, w.squares.at(-1)!]).flatMap(s => [-width, 0, width]
+      .flatMap(row => [s + row - 1, s + row, s + row + 1])).filter(s => floor.has(s));
+    for (const s of new Set([...ways.flatMap(w => w.squares), ...ends])) {
+      const from = (Math.floor(s / width) * wide + s % width) * fine;
+      for (let j = 0; j < fine; j++) { this.step.fill(0, from + j * wide, from + j * wide + fine); }
+    }
+  }
   // The foot of a great tree: its trunk stops all, and so does a root where it is as high as a man's waist; one as
   // high as a knee stops a step, and what is lower is gone over.
   private rooted({ at, from, thick, foot, tree: { at: [x, y], trunk } }: TreeRoots): void {
