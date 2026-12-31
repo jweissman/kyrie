@@ -7,9 +7,9 @@ import type { Arena, ArenaSheet, Spawn } from './arena-types';
 export class ArenaSheets {
   static plan({ record }: Arena): FloorPlan { return StructurePlan.of(record); }
   static of(arena: Arena): ArenaSheet {
-    const plan = this.plan(arena), stops = PlanStops.of(plan), { step, bolt, fine } = stops, { record, ...told } = arena;
-    const two = new Reach(stops, 2), far = two.from(arena.start), [wide, tall] = record.size;
-    return { ...told, wide, tall, fine, step: Runs.of(step), bolt: Runs.of(bolt), box: PlanRelief.box(plan),
+    const plan = this.plan(arena), stops = PlanStops.of(plan), { step, bolt, fine } = stops, { record, start, ...told } = arena;
+    const two = new Reach(stops, 2), far = two.from(start), [wide, tall] = record.size;
+    return { ...told, start: { at: start }, wide, tall, fine, step: Runs.of(step), bolt: Runs.of(bolt), box: PlanRelief.box(plan),
       spawns: arena.spawns.map(({ wide: _, ...s }): Spawn => ({ ...s, ...far[two.point(s.at)]! >= 0 && { wide: true } })) };
   }
   // In words; nothing where it can be fought in: every way of it true, nowhere on it that a body of one square or of two
