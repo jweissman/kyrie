@@ -253,6 +253,10 @@ All of it, batch by batch, is in [the news of r5](architecture/mission-22/beta/n
   times for the crypt. A house that stands above the ground is come to from above it.
 - **One promise can be let go and another between the same two people still stand** (OR-13899): to be let off one had been to be let
   off all, for good. A quarrel made up lets go what is owed that day, and nothing owed after.
+- **A shut way looks shut** (OR-13734): an open door stands turned back, a shut one has its beam or its lock, a shut stair is crossed with
+  timber, and a causeway that is down is broken off at both ends. The plan of a building is painted in about half the time (OR-13976,
+  still open), and on a phone twelve of Undley House's rooms are named, where two were.
+- **How it ended at Undley House is heard of in the next town,** as the endings of the other stories of the wild are.
 
 ## Next to land
 

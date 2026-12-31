@@ -24,6 +24,7 @@ class House {
   Person abel "Abel" at gates { Role "a gatekeeper". Peaceable. }
   Person nell "Nell" at green { Role "a healer". Peaceable. }
   Stage story "the room not ready" of stately-home at gates { porter bound to abel. land bound to wood. near bound to nell. }
+  Initially Assert wordGoes(gates, village). Initially Assert hearsTalk(nell, village, inn_talk).
   Company party "You" of 1 at gates.`, { seed: 'undley',
       horizon: ['inhabitants', 'bonds', 'belongings', 'probing', 'services', 'needs'] });
   }
@@ -99,6 +100,11 @@ describe('the stately home', () => {
     await t.play('To the library', 'To the dining-room', 'To the great hall', 'To the porch', 'To the forecourt', 'Out to the gates',
       'Tell Abel about the marshal', 'To the green', 'the marshal\'s list');
     expect(t.journey.latest).toContain('fourteen names');
+    // A day after, it has gone about as it ended.
+    const heard = () => t.campaign.world.related('heardOf', 't__nell').map(r => r.args[1]);
+    expect(heard()).toEqual([]);
+    await t.play('=day 3 12:00');
+    expect(heard()).toEqual([expect.stringMatching(/marshal_in$/)]);
   }, 60000);
   it('or by the back, by the way the warming-pans went, and the candles are lit at nine', async () => {
     const t = await House.start();

@@ -115,6 +115,11 @@ Module stately_home "The room not ready" {
   Topic near_after with near "Tell {near} about the marshal's list" when knows(actor, struck) once {
     Says "'There were fourteen names,' says {near}. 'My grandfather's was the eighth. He came home, and he would tell you about any man on that list but the ninth. He said to ask at Undley.'".
   }
+  // Heard of in the next town, as it ended.
+  Entity marshal_in: fact "The windows of Undley House are dark at nine o'clock now. After forty years the King's marshal has been shown to his room.".
+  Entity marshal_down: fact "Somebody struck down the guest who came every night to Undley House. He never had his room.".
+  Rule marshal_in_out when guestIn() { Assert noised(marshal_in, gates, inn_talk). }
+  Rule marshal_down_out when dead(guest) and not guestIn() { Assert noised(marshal_down, gates, inn_talk). }
   Milestone let_in "lit a guest to his room" worth 80 when guestIn().
   Goal guestIn().
 }

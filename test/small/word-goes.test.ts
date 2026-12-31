@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'bun:test';
-import { existsSync } from 'node:fs';
+import { readdirSync } from 'node:fs';
 import { SceneModules } from 'kyr-lang';
 import picayunes from '../../data/generation/wild/picayunes.json';
 import { ReferenceSettlement } from '../../src/world/reference-settlement';
@@ -25,10 +25,10 @@ class Milled {
   Company party "You" of 1 at mill.`, { horizon: [], seed: 'word-goes' });
   }
   static readonly looked = ['Talk to Abel', 'Ask Abel why the yard', 'Look over the toll-dish'];
-  // A situation's Kyr, as written, or as its script lowers to.
+  // All of a situation's Kyr, as written, in however many files, or as its scripts lower to.
   static async kyr(id: string): Promise<string> {
-    const path = `data/situations/${id}/situation`, scene = existsSync(`${path}.scene`);
-    return (await SceneModules.texts([`${path}.${scene ? 'scene' : 'kyr'}`], NodeBundleSource.shared))[0]!;
+    const dir = `data/situations/${id}`, files = readdirSync(dir).filter(f => /\.(kyr|scene)$/.test(f)).sort();
+    return (await SceneModules.texts(files.map(f => `${dir}/${f}`), NodeBundleSource.shared)).join('\n');
   }
   static heard(t: Tiny, who: string): boolean { return !!t.session.campaign.world.related('heardOf', `t__${who}`).length; }
 }
@@ -74,7 +74,7 @@ describe('word of a thing done', () => {
   it('is news of every ending a story of the land\'s has, but its being left', async () => {
     for (const id of Object.keys(picayunes.stages)) {
       const kyr = await Milled.kyr(id);
-      const facts = [...kyr.matchAll(/Assert noised\((\w+), home, \w+\)/g)].map(m => m[1]!);
+      const facts = [...kyr.matchAll(/Assert noised\((\w+), (?:home|gates), \w+\)/g)].map(m => m[1]!);
       expect([id, facts.length > 0, facts.filter(f => !kyr.includes(`Entity ${f}: fact`))]).toEqual([id, true, []]);
     }
   });
