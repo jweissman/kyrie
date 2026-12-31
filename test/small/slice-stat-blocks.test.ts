@@ -50,6 +50,7 @@ const owed: Record<string, string> = {
   'elemental/mud_element': 'no SRD entry (Orsino\'s mud elemental)',
   'mephit': 'OR-10321: the SRD mephits, by element',
   'automaton': 'no SRD entry (Orsino\'s automaton)',
+  'golem/bronze/custodian': 'no SRD entry (Orsino\'s bronze guardian)',
   'wraith': 'OR-10321: the SRD wraith',
   'grey_render': 'OR-10321: the SRD gray render',
 };

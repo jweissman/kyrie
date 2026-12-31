@@ -5,6 +5,7 @@ import { Draw } from '../land/draw';
 import type { DeepLayout, DeepLevel, DeepRoom } from './deep-layout';
 import type { DeepConnector, DeepGroup, DeepLevelSpec, DeepPurpose, DeepRole } from './deep-purposes';
 import { DeepRooms } from './deep-rooms';
+import { DeepDanger } from './deep-danger';
 import { DeepCarried } from './deep-carried';
 import { DeepSounds } from './deep-sounds';
 
@@ -15,20 +16,21 @@ import { DeepSounds } from './deep-sounds';
 // per world from the file's repertoire of floors, in a drawn order, by the site's key. Each is written as the makers'
 // levels are, by the same generator (DeepLayouts, DeepPacing, DeepRooms): its rooms by role, its dwellers and its
 // worst drawn for its depth, its treasure of that depth's tier, a riddle and a trap it is sure of. Its den is its
-// warden's, a band of serious resistance a level stronger each floor down, lying on a hoard rolled on Deem's `carried`
-// template (DeepCarried, the `hoard` kind), set down where the warden falls; past the den, the way down and what is
-// heard from it (the reason to go on); off its spine, a camp no band keeps, with a climb back up to the first stair.
+// warden's, a band of serious resistance a level stronger each floor down (DeepDanger), lying on a hoard rolled on
+// Deem's `carried` template (DeepCarried, the `hoard` kind), set down where the warden falls; past the den, the
+// way down and what is heard from it (the reason to go on); off its spine, a camp no band keeps, with a climb back up
+// to the first stair.
 // Drawn by keys of their own, apart from the levels above, so that they are as they were.
 // A warden: its kind of creature said with it (the sound it makes), as the deep's sounds read it.
 export interface Warden extends DeepGroup {
-  level: number; kind: string; weight?: number; precaution?: { at: string; item: string; sign: string };
+  kind: string; weight?: number; precaution?: { at: string; item: string; sign: string };
 }
 type Spec = DeepLevelSpec & { warden: string };
 interface Floor extends Spec {
   way: { kind: string; minutes: number; names: string[] }; climb: string[]; heard: string;
   roles: Record<string, DeepRole>; dwellers: DeepGroup[]; elites: DeepGroup[]; wardens: Warden[];
 }
-// A warden as it was drawn for a level: the den it keeps, its id and its own level, and the key's part it was drawn by.
+// A warden as it was drawn for a level: the den it keeps, its id and its level, and the key's part it was drawn by.
 interface Kept { spec: Spec; salt: string; level: DeepLevel; den: DeepRoom; warden: Warden; id: string; rank: number }
 interface Below {
   level: Spec; roles: Record<string, DeepRole>; lead: string;
@@ -88,12 +90,12 @@ export class DeepBelow {
     const f = this.file;
     const specs: { spec: Spec; wardens: Warden[]; salt: string }[] = [{ spec: f.level, wardens: f.wardens, salt: 'below' },
       ...this.floors(key).map(fl => ({ spec: fl, wardens: fl.wardens, salt: `below:${fl.id}` }))];
-    return specs.flatMap(({ spec, wardens, salt }, n) => {
+    return specs.flatMap(({ spec, wardens, salt }) => {
       const level = this.level(layout, spec), den = level?.rooms.find(r => r.role === spec.warden);
       if (!level || !den) { return []; }
       // The five dragons share the two chances in three the old dark gave its first two lineages.
       const warden = new Draw(`${key}:${salt}:warden`).weighted(wardens.map(w => [w, w.weight ?? 1] as const));
-      return [{ spec, salt, level, den, warden, id: this.keeper(level), rank: warden.level + Math.max(0, n - 1) }];
+      return [{ spec, salt, level, den, warden, id: this.keeper(level), rank: DeepDanger.leader(level.index) }];
     });
   }
   // Who keeps a level's den.

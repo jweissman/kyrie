@@ -49,7 +49,7 @@
       "names": ["the king's grave", "under the halls"],
       "purpose": "The first king lies here, shut in with his guard and his treasure.",
       "landmark": { "at": "heart", "seen": "His bier stands in a ring of stones." },
-      "gate": "the crack under the guard-benches", "holders": ["the king's champions"],
+      "gate": "the crack under the guard-benches", "holders": ["the king's champion"],
       "spine": ["antechamber", "heart"],
       "branches": [
         { "at": "heart", "roles": ["deep_grave"] },
@@ -148,7 +148,7 @@
           { "species": "bat", "count": 4, "label": "the bats", "role": "bats", "temperament": "territorial" }] }
     ] },
     { "depth": 2, "groups": [
-      { "species": "revenant", "count": 2, "label": "the king's champions", "role": "the champions who were laid on the guard-benches, and got up again", "temperament": "territorial", "heard": "Old mail creaks in {room}, as men get to their feet.", "variations": ["elder", "sworn"] },
+      { "species": "revenant", "count": 1, "label": "the king's champion", "role": "the champion who was laid on the guard-benches, and got up again", "temperament": "territorial", "heard": "Old mail is creaking in {room}, as a man gets to his feet.", "variations": ["elder", "sworn"] },
       { "species": "lich", "count": 1, "label": "the king's priest", "role": "the priest who laid the king down, and keeps his door still", "temperament": "savage" },
       { "species": "nightmare", "count": 1, "label": "the king's horse", "role": "the black horse they buried with the king, burning where its eyes were", "temperament": "territorial" }
     ] }
@@ -158,7 +158,6 @@
     "variations": ["royal"],
     "label": "the king under the mound",
     "role": "the first king of the Barrow-Kin, who keeps the bounds",
-    "level": 12,
     "temperament": "territorial",
     "refuge": "deep_grave",
     "fears": "sunlight",

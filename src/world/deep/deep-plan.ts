@@ -1,6 +1,7 @@
 import type { DeepLayout, DeepRoom, MeantLevel } from './deep-layout';
 import type { DeepPurpose } from './deep-purposes';
 import { DeepBelow } from './deep-below';
+import { DeepDanger } from './deep-danger';
 import { DeepPacing, type DeepContent, type DeepDwellers } from './deep-pacing';
 import { DeepRooms } from './deep-rooms';
 import { DeepTime } from './deep-time';
@@ -28,8 +29,8 @@ export class DeepPlans {
         .flatMap(w => w.second ? [w, w.second] : [w]).map(w => ({
           id: w.id, name: w.group.label, room: DeepTime.beyond(level), level: level.index, rank: w.rank,
           count: w.group.count, ...this.kind(w.group), beyond: true as const }))),
-      { id, name: k.label, room: heart.id, level: heart.level, rank: k.level, count: 1, ...this.kind(k),
-        keeps: true },
+      { id, name: k.label, room: heart.id, level: heart.level, rank: DeepDanger.keeper(heart.level), count: 1,
+        ...this.kind(k), keeps: true },
       ...(at.below ? DeepBelow.wardens(purpose, layout, key) : []).map(({ warden, ...w }) => ({ id: w.id,
         name: warden.label, room: w.den.id, level: w.level.index, rank: w.rank, count: warden.count,
         ...this.kind(warden), keeps: true as const }))] };

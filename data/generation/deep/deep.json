@@ -697,7 +697,6 @@
     "species": "mind_destroyer",
     "label": "the thing in the vein",
     "role": "what the Delvers broke into, which thinks",
-    "level": 9,
     "temperament": "territorial",
     "refuge": "rift",
     "fears": "sunlight",
@@ -911,7 +910,7 @@
           "role": "the biggest of the cave hounds, and their leader",
           "temperament": "territorial"
         },
-        { "species": "automaton", "count": 1, "label": "the old hauler", "role": "an automaton", "temperament": "obedient", "variations": ["heavy_handed"] }
+        { "species": "golem/bronze/custodian", "count": 1, "label": "the old hauler", "role": "a bronze automaton the Delvers left hauling", "temperament": "obedient", "variations": ["heavy_handed"] }
       ]
     },
     {
@@ -937,11 +936,12 @@
       "depth": 3,
       "groups": [
         {
-          "species": "elemental/earth_element",
+          "species": "elemental/mud_element",
           "count": 1,
           "label": "the vein's warden",
-          "role": "rock that has learned to stand up",
-          "temperament": "territorial", "heard": "Rock grinds on rock in {room}, one slow step and then another.", "variations": ["heavy_handed"]
+          "role": "clay of the vein that has learned to stand up",
+          "temperament": "territorial", "heard": "Wet clay comes down on rock in {room}, one slow step and then another.",
+          "variations": ["heavy_handed"]
         },
         {
           "species": "ifrit",

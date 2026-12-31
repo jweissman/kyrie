@@ -140,19 +140,18 @@
       { "species": "nymph", "count": 1, "label": "the wheel's nymph", "role": "a nymph", "temperament": "territorial", "variations": ["springing"] }
     ] },
     { "depth": 2, "groups": [
-      { "species": "elemental/ice_element", "count": 1, "label": "the cold", "role": "the cold at the bottom of the cistern, given a shape", "temperament": "territorial", "heard": "Ice cracks in {room}, where the water was not frozen.", "variations": ["heavy_handed"] },
+      { "species": "wraith", "count": 1, "label": "the cold", "role": "the cold at the bottom of the cistern, given a shape", "temperament": "territorial", "heard": "Ice cracks in {room}, where the water was not frozen.", "variations": ["heavy_handed"] },
       { "species": "crocodile", "count": 1, "label": "the old crocodile", "role": "a crocodile grown huge in the warm water of the cistern", "temperament": "ambush" }
     ] },
     { "depth": 3, "groups": [
       { "species": "elemental/salt_element", "count": 1, "label": "the salt-warden", "role": "the salt the still water left, standing guard", "temperament": "territorial" },
-      { "species": "clockwork_soldier", "count": 1, "label": "the wardens' warder", "role": "a brass warder the Water-Wardens set at the still water, and never stood down", "temperament": "obedient", "heard": "Brass heels come together in {room}.", "variations": ["heavy_handed"] }
+      { "species": "golem/bronze/custodian", "count": 1, "label": "the wardens' warder", "role": "a bronze warder the Water-Wardens set at the still water, and never stood down", "temperament": "obedient", "heard": "Metal heels come together in {room}.", "variations": ["heavy_handed"] }
     ] }
   ],
   "keeper": {
     "species": "elemental/water_element",
     "label": "the still water",
     "role": "what the Water-Wardens read, which reads back",
-    "level": 8,
     "temperament": "territorial",
     "refuge": "source",
     "fears": "oath",

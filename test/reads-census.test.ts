@@ -236,6 +236,10 @@ import kept from '../ratchets.json';
 // and whole 680 -> 717. A turn asks about what it did (rules 56.7 -> 54.7, groundings 40.8 -> 41.3). Some 40 of the
 // groundings and 20 of the rules are the coin that lies now by each band of the deep (OR-13666). The owner allowed the
 // five for the longer walk.
+// first-deep-1230 (OR-13731, OR-13726; 30 December): whoever goes about a level of a deep waits on the company being on
+// it, one question of no variable (sites.kyrt's wanders), where each had been asked again every watch wherever the
+// company was; and lights bought for a day are two rules and two that keep whether it has any: 3,446 -> 3,317, the
+// same holding, the groundings as they were.
 describe('the rules and groundings asked again over the golden walk', () => {
   it('ask again no more than they did, and the same rules hold', async () => {
     ReadsCensus.install();

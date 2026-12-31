@@ -4,6 +4,7 @@ import { KyrTemplates } from '../kyr-template';
 import { Canon } from '../../canon/canon';
 import { ItemNames } from 'kyr-lang';
 import { DeepLayouts, type DeepLayout, type DeepLink, type DeepRoom, type MeantLevel } from './deep-layout';
+import { DeepDanger } from './deep-danger';
 import { DeepMechanisms } from './deep-mechanisms';
 import { DeepKnown } from './deep-known';
 import { DeepLoosed } from './deep-loosed';
@@ -246,8 +247,8 @@ export class DeepSites {
     const shrinks = refuge && k.fears ? ` Refuge ${refuge.id}. Fears ${k.fears}.` : '';
     const varied = (k.variations ?? []).map(v => ` Variant ${v}.`).join('');
     return this.kyr('keeper', { id, site: layout.site, label: q(k.label), heart: heart.id, role: q(k.role),
-      species: k.species!, varied, level: String(k.level), temperament: k.temperament, shrinks, words,
-      item: q(purpose.objective.item), kind: purpose.objective.kind, robbed: k.robbed ? q(k.robbed) : '"{?o}"' });
+      species: k.species!, varied, level: String(DeepDanger.keeper(heart.level)), temperament: k.temperament,
+      shrinks, words, item: q(purpose.objective.item), kind: purpose.objective.kind, robbed: k.robbed ? q(k.robbed) : '"{?o}"' });
   }
   // What is heard of the keeper from each way in to it, in its own words or its kind's, while it is there: whoever is
   // at the way in can tell that something keeps the hall, and is told how a fight with it would go
