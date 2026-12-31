@@ -11,12 +11,13 @@ bound:
   asker: somebody who goes with you
   keeper: the keeper
   keepsake: the founder's ring, an item
-flags: left, spared, robbed, over, heard
+flags: left, spared, robbed, back, over, heard
 ---
 // The dead man's best thing is what the company came down for, and whoever it hired will not have it taken off him (OR-14041,
-// DR-656). It is left, and they stay for nothing; or they have a promise that it will not be sold, and hold the company to it; or it
-// is taken, and the week's wage is given back at the top of the steps. There is no act here for the taking: it is
-// gathered up with the rest, as anything is.
+// DR-656). It is left, and they stay for nothing. Or it is taken, and then, while the company is still down there, it may be put
+// back, or they may have a promise that it will not be sold, and they hold the company to that; else the week's wage is given
+// back at the top of the steps. There is no act here for the taking: it is gathered up with the rest, as anything is, and
+// one answer beside it leaves the gathering its row (OR-14044).
 ## Glossary
 nothing is settled: not left(asker) and not spared(asker) and not robbed(asker) and not over(asker)
 {asker} is with you: travelsWith(asker, you)
@@ -30,11 +31,13 @@ you are up: at(you, church) or at(you, green)
 it was left: left(asker)
 it was spared: spared(asker)
 it was taken: robbed(asker)
+it is still to be answered for: robbed(asker) and not spared(asker) and not back(asker) and not over(asker)
+it was put back: back(asker)
 it is over: over(asker)
 {keeper} has heard: heard(keeper)
 {keeper} is there: at(keeper, church) and at(you, church)
 {keeper} has a bed for you: onTheHouse(keeper, you)
-it is settled: left(asker) or spared(asker) or robbed(asker) or over(asker)
+it is settled: left(asker) or spared(asker) or back(asker) or over(asker)
 ---
 ## Stakes
 THE GRAVE: What the founder wears (at home)
@@ -49,24 +52,24 @@ SCENE THE ANSWER with asker
 * Leave the founder what he wears [when nothing is settled and {asker} is with you and {asker} can speak and you are at the grave]
     *{asker} sets it straight on him. 'Keep your wage. I will see this through with you for nothing.'*
     (it was left) ({asker} is with you for nothing) ({asker} likes you)
-* Promise {asker} it will be worn, and never sold [when nothing is settled and {asker} is with you and {asker} can speak and you are at the grave]
+* Promise {asker} it will be worn, and never sold [when it is still to be answered for and {asker} is with you and {asker} can speak and you are at the grave]
     *'Then wear it,' says {asker}. 'Do not let me see it on a counter.'*
     (it was spared)
-* Put it back, and ask {asker} to stay [when it was taken and not it is over and {asker} is with you and {asker} can speak and you have it and you are at the grave]
+* Put it back, and ask {asker} to stay [when it is still to be answered for and {asker} is with you and {asker} can speak and you are at the grave]
     *You put it back on him. {asker} waits until you have done, and takes up {their asker} end of the silver.*
-    (you give up {keepsake}) (it is over)
----
-EVENT put once when nothing is settled and {asker} is with you and you are at the grave
-(no favour is asked for 6 hours)
+    (it was put back)
 ---
 EVENT laid when it was left and it lies there
 ({keepsake} stays in {home})
+---
+EVENT returned when it was put back and you have it
+(you give up {keepsake})
 ---
 EVENT taken when nothing is settled and {asker} is with you and {asker} can speak and you have it
 *{asker} holds the light for you, and looks at the wall.*
 (it was taken)
 ---
-EVENT paid_back when it was taken and not it is over and {asker} is with you and {asker} can speak and you are up
+EVENT paid_back when it is still to be answered for and {asker} is with you and {asker} can speak and you are up
 *{asker} counts a week's wage into your hand, coin by coin. 'Buy him another.'*
 (it is over) (+6 gold) ({asker} will go no further with you)
 ---

@@ -138,6 +138,8 @@ export class Processes {
   static asked(campaign: ProcessSource, action: Operator) { return ProcessAsks.stands(campaign, action); }
   // Who of those who go with the company have asked something of it so far.
   static askers(campaign: ProcessSource): readonly string[] { return ProcessAsks.askers(campaign); }
+  // Whether a story, by its installation, is what one of them has asked: its words are the question.
+  static asking(campaign: ProcessSource, story: string): boolean { return ProcessAsks.asking(campaign, story); }
   // And who has asked it again, and will not wait much longer.
   static insisting(campaign: ProcessSource): readonly string[] { return ProcessAsks.insisting(campaign); }
   // The story by which somebody still waits on an answer of the company's, and where they asked it.

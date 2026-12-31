@@ -220,6 +220,8 @@
   Objective {t}_crypt_on after {t}_crypt_sell when knows(party, {t}_crypt_through) and ({t}_crypt_sold() or not {t}_crypt_silver()) and not been(party, {w}){!unwronged} until been(party, {w}) toward {w} "Go through the broken wall of the founder's vault into {site}.".
   // Whoever is hired and stands by the founder with the company will not have his best thing taken off him
   // (data/situations/borrowed-coat, OR-14041).
+  // No favour of theirs is asked on top of it: said as they come in, since the stage's own rules are read from the next act.
+  Rule {t}_coat_alone when at(party, {t}_crypt_vault) and travelsWith(?who, party) and byTheWeek(?who) once { Set favourNext(clock) to watch(clock) + 36. }
   Stage {t}_coat "what the founder wears" of borrowed-coat at {t}_crypt_vault when at(party, {t}_crypt_vault) and at({t}_crypt_prize, {t}_crypt_vault) and not benighted(party) and travelsWith(?who, party) and byTheWeek(?who) and hiredAt(?who, ?hired) {
     asker bound to ?who. keepsake bound to {t}_crypt_prize. keeper bound to {t}_priest. church bound to {t}_shrine. green bound to {t}_green.
   }
