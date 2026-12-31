@@ -33,7 +33,7 @@ export class PlayerContract {
   // The contracts, and the names each exports.
   static readonly contracts: Readonly<Record<string, readonly string[]>> = {
     'src/process': ['Acquainted', 'Acts', 'Asking', 'ChainLink', 'Coming', 'Comings', 'Companions',
-      'ContestedOpening', 'Dealing', 'Demands', 'Hand', 'Keepers', 'LegBars', 'Lights', 'LineKept', 'ProcessChain', 'ProcessStep',
+      'ContestedOpening', 'Dealing', 'Demands', 'Failing', 'Hand', 'Keepers', 'LegBars', 'Lights', 'LineKept', 'ProcessChain', 'ProcessStep',
       'ProcessSupply', 'ProcessTarget', 'ProcessView', 'ProcessWait', 'ProcessWaits', 'Processes', 'Provocation',
       'Recourse', 'Recourses', 'RefusalReasons', 'Sellers', 'SpellCast', 'Spells', 'Stake', 'Stakes', 'Ware', 'WayBars',
       'WayFind', 'WayFinds', 'WayInfo', 'WayOn', 'WayOpening', 'WayStatus', 'Ways'],
@@ -46,7 +46,7 @@ export class PlayerContract {
   static readonly beneath: readonly string[] = ['src/record', 'src/time'];
   static exported(contract: string, text = Texts.read(join(Layers.root, contract, 'index.ts'))): string[] {
     return [...text.matchAll(/^export (?:type )?\{([^}]*)\} from/gm)]
-      .flatMap(m => m[1]!.split(',').map(n => n.trim()).filter(Boolean)).sort();
+      .flatMap(m => m[1]!.split(',').map(n => n.trim().replace(/^type /, '')).filter(Boolean)).sort();
   }
   // What a file's text imports of the contracts' folders: an index alone, or a file behind it.
   static contracted(file: string, text: string): string[] {
