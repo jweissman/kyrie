@@ -9,10 +9,13 @@ import { Wounded } from './wounded';
 // Every state the mill can come to, by the acts its pages offer, and whether a way out of it is left from each (the
 // lead, 28 December: "No dead ends, proved"; DR-390). A state is where the company stands, the water, the bar, the
 // bell, Wenna and her plan, Aled, the cage, Morrow's standing toward the company and the question he waits on. Two
-// that differ only in what else is known, or carried, are one (so it is walked knowing nothing, and knowing all that
-// can be learned in it: what each way with Morrow asks). From each, every act offered is played on a copy of the
-// game: its check passed and failed, its fight won and lost. A state from which no road out is reached is a dead end;
-// one whose page has nothing to do but wait, where it is not a cage, leads with nothing.
+// that differ only in what else is known, or carried, are one: so it is walked knowing all that can be learned in it
+// (what each way with Morrow asks), and at each state what is offered once that is taken back is read too, which is
+// what is open to one who knows nothing (unlearned). One walk answers for both: the two had been walked apart, and
+// came to the same states by the same acts, but for the ways that ask it (31 December).
+// From each, every act offered is played on a copy of the game: its check passed and failed, its fight won and lost.
+// A state from which no road out is reached is a dead end; one whose page has nothing to do but wait, where it is not
+// a cage, leads with nothing.
 // Folded, since none of them can shut a way: the gate-bolt, which joins the yard to the bank and is read by nothing
 // else (they are joined already, by the stones, the loft and the hoist); the silver dug up, which only opens one more
 // way out (paid to Morrow: test/mill-endings); and the wounds of a fight, mended after it as the pit's straw
@@ -23,7 +26,9 @@ type Read = (c: Campaign) => string;
 export class MillWalk {
   readonly states = new Map<string, MillState>();
   edges = 0;
-  private readonly before = new Map<string, Set<string>>();
+  // Each way a state is come to by: from which, and by what act.
+  private readonly before = new Map<string, Map<string, { from: string; does: string }>>();
+  private readonly unlearned = new Map<string, ReadonlySet<string>>();
   private readonly queue: { state: MillState; session: PlaySession }[] = [];
   private readonly checked = new Set<string>();
   private readonly fought = new Set<string>();
@@ -95,7 +100,7 @@ export class MillWalk {
   private static readonly waiting = 100;
   static async from(session: PlaySession): Promise<MillWalk> {
     const walk = new MillWalk();
-    walk.found(session, [], undefined);
+    walk.found(session, []);
     while (walk.queue.length) {
       await walk.expand((walk.queue.length > this.waiting ? walk.queue.pop() : walk.queue.shift())!);
     }
@@ -104,39 +109,74 @@ export class MillWalk {
   // All that can be learned in the mill, or said of oneself there, that a way with Morrow asks.
   private static readonly learned = ['knows(party, debt)', 'knows(party, charter)', 'knows(party, mark)',
     'toldBy(captain, party, clerk)'];
-  static async whole(knowing: 'nothing' | 'all'): Promise<MillWalk> {
-    return this.from((await MillAlone.lit(knowing === 'all' ? { given: this.learned } : {})).session);
+  static async whole(): Promise<MillWalk> { return this.from((await MillAlone.lit({ given: this.learned })).session); }
+  // What is offered here, by the act done, whoever of the company does it.
+  private static does(act: string): string { return act.replace(/member_\w+/, 'member'); }
+  private static acts(c: Campaign): Map<string, string> {
+    // Whoever of the company goes first at a risk: one of them, the first to be offered it.
+    const ids = c.offered().map(o => o.id).filter(id => !this.idle.test(id));
+    return new Map(ids.reverse().map(id => [this.does(id), id]));
+  }
+  // And what would be, with all that was learned or said here taken back.
+  private static untaught(session: PlaySession): Set<string> {
+    const c = session.copy().campaign, facts = this.learned.map(f => /^(\w+)\(.*?(\w+)\)$/.exec(f)!);
+    c.commitWorld(c.world.apply(facts.flatMap(([, relation, fact]) => this.facts(c, relation!)
+      .filter(f => String(f.args.at(-1)).replace(this.own, '') === fact)
+      .map(f => ({ kind: 'retract' as const, call: ModuleWriter.call(relation!, ...f.args.map(String)) })))));
+    c.refreshProjection();
+    return new Set(this.acts(c).keys());
   }
 
-  // The states no road out is reached from, each with the acts that led there.
-  get deadEnds(): string[] {
-    const out = [...this.states.keys()].filter(k => MillWalk.out(k)), leads = new Set(out);
+  // The states no road out is reached from, each with the acts that led there; of one who knows nothing (taught false),
+  // of those come to by nothing that asks what is learned, and out by no way that does.
+  deadEnds(taught = true): string[] {
+    const reached = this.reached(taught), out = [...reached].filter(k => MillWalk.out(k)), leads = new Set(out);
     for (let k = out.pop(); k !== undefined; k = out.pop()) {
-      for (const p of this.before.get(k) ?? []) { if (!leads.has(p)) { leads.add(p); out.push(p); } }
+      for (const { from, does } of this.before.get(k)?.values() ?? []) {
+        if (!leads.has(from) && this.open(from, does, taught)) { leads.add(from); out.push(from); }
+      }
     }
-    return [...this.states.values()].filter(s => !leads.has(s.key)).map(s => MillWalk.told(s));
+    return [...reached].filter(k => !leads.has(k)).map(k => MillWalk.told(this.states.get(k)!));
   }
   // The states whose page has nothing to lead with.
-  get idlePages(): string[] { return [...this.states.values()].filter(s => !s.acts).map(s => MillWalk.told(s)); }
-  get rooms(): string[] { return [...new Set([...this.states.keys()].map(k => k.split(',')[0]!))].sort(); }
+  idlePages(taught = true): string[] {
+    return [...this.reached(taught)].filter(k => !MillWalk.out(k)).map(k => this.states.get(k)!)
+      .filter(s => !(taught ? s.acts : this.unlearned.get(s.key)!.size)).map(s => MillWalk.told(s));
+  }
+  reached(taught = true): Set<string> {
+    if (taught) { return new Set(this.states.keys()); }
+    const ways = [...this.before].flatMap(([to, by]) => [...by.values()].map(b => ({ ...b, to })));
+    const on = Map.groupBy(ways, e => e.from);
+    const seen = new Set<string>(), left = [[...this.states.keys()][0]!];
+    for (let k = left.pop(); k !== undefined; k = left.pop()) {
+      if (seen.has(k)) { continue; }
+      seen.add(k);
+      left.push(...(on.get(k) ?? []).filter(e => this.open(k!, e.does, taught)).map(e => e.to));
+    }
+    return seen;
+  }
+  private open(from: string, does: string, taught: boolean): boolean {
+    return taught || this.unlearned.get(from)!.has(does);
+  }
+  rooms(taught = true): string[] { return [...new Set([...this.reached(taught)].map(k => k.split(',')[0]!))].sort(); }
   private static out(key: string): boolean { return key.startsWith('road,'); }
   private static told(s: MillState): string { return `${s.key} (${s.path.join(' > ')})`; }
 
-  private found(session: PlaySession, path: string[], from: string | undefined): void {
+  private come(key: string, from: string, does: string): void {
+    if (from === key) { return; }
+    this.before.set(key, (this.before.get(key) ?? new Map()).set(`${does} ${from}`, { from, does }));
+  }
+  private found(session: PlaySession, path: string[], by?: { from: string; does: string }): void {
     const key = MillWalk.key(session.campaign);
-    if (from !== undefined && from !== key) {
-      const into = this.before.get(key) ?? new Set<string>();
-      this.before.set(key, into.add(from));
-    }
+    if (by) { this.come(key, by.from, by.does); }
     if (this.states.has(key)) { return; }
     const state = { key, path, acts: MillWalk.out(key) ? 1 : 0 };
     this.states.set(key, state);
     if (!MillWalk.out(key)) { this.queue.push({ state, session }); }
   }
   private async expand({ state, session }: { state: MillState; session: PlaySession }): Promise<void> {
-    const acts = new Map(session.campaign.offered().map(o => o.id).filter(id => !MillWalk.idle.test(id))
-      // Whoever of the company goes first at a risk: one of them, the first to be offered it.
-      .reverse().map(id => [id.replace(/member_\w+/, 'member'), id]));
+    const acts = MillWalk.acts(session.campaign);
+    this.unlearned.set(state.key, MillWalk.untaught(session));
     state.acts = acts.size;
     for (const [does, act] of acts) {
       if (this.met(state.key, act)) { continue; }
@@ -153,7 +193,7 @@ export class MillWalk {
     const to = /^go\(party,\w+,\w+,(\w+)\)$/.exec(act)?.[1]?.replace(MillWalk.own, '');
     const key = to && from.replace(/^\w+/, to);
     if (!key || !this.states.has(key)) { return false; }
-    this.before.set(key, (this.before.get(key) ?? new Set<string>()).add(from));
+    this.come(key, from, MillWalk.does(act));
     return true;
   }
   // An act on a copy, its check as asked, one side of whatever fight it comes to brought to its last hit point, and
@@ -178,7 +218,7 @@ export class MillWalk {
     if (fought || weak === 'us') { MillWalk.mend(c); }
     this.edges++;
     const label = act.replace(/\(party,?/, '(').replaceAll(MillWalk.own, '');
-    this.found(journey.session, [...from.path, `${label}${weak === 'us' ? ' lost' : weak ? ' won' : ''} ${roll}`], from.key);
+    this.found(journey.session, [...from.path, `${label}${weak === 'us' ? ' lost' : weak ? ' won' : ''} ${roll}`], { from: from.key, does });
     return fought;
   }
 }

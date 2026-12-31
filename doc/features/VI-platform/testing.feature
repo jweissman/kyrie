@@ -1251,7 +1251,7 @@ Feature: Testing instruments
   Scenario: Every dear spec answers to a scenario or to a defect
     Wanted: Fifty-seven files of over a minute are named by no feature file, defect, ruling or friction. Acceptance: each
       is some scenario's Spec, or a defect's, or gone on evidence | the owner, 30 December (asks/2026-12-30-inner-loop.md)
-    Status: open (30 Dec): hex-ways and mill-dead-ends-b have their scenarios, standing-modules-gates is gone
+    Status: open (30 Dec): hex-ways and the mill walked by one who knows it have their scenarios, standing-modules-gates is gone
     When: M22-beta, Instruments
 
   @OR-13826 @P3 @requirement
