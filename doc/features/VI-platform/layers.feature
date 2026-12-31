@@ -2099,5 +2099,10 @@ Feature: Architecture and layers
       (asks/2026-12-31-short-readings-and-packages.md, DR-679)
     How: the 19 move with their kept times, and the cartographer gets a page. Then the runtime is read for what looks back, as
       the next package. The count of specs that reach the player or more, 2,985, is kept as a measure and should fall
-    Status: open (31 Dec)
+    Status: open (31 Dec): the specs that could move have (packages-1231): building-records and plain-copy. Of the other 17,
+      each imports a package alone, and yet: 14 read Kyrie's own rules and adventures from data/, or its register, and are
+      about those, which a package that stands alone may not (packages/kyr-lang/test/language-alone); two walk every
+      chance of a floor for five to eight seconds and are the night's (plan-built and walked are their quick halves in
+      the package); and discovery-scale measures a time, outside every gating lane. Left: the cartographer's page, and
+      the runtime read for what looks back
     When: M22-beta, Instruments

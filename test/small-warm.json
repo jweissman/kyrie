@@ -231,7 +231,6 @@
     "test/small/brought-as-asked.test.ts": 305,
     "test/small/brought-out.test.ts": 87,
     "test/small/budget-fought-where.test.ts": 80,
-    "test/small/building-records.test.ts": 1,
     "test/small/bundle-fresh.test.ts": 524,
     "test/small/buttons-written.test.ts": 13,
     "test/small/by-its-body.test.ts": 813,
@@ -1099,7 +1098,6 @@
     "test/small/places-apart.test.ts": 26,
     "test/small/places-given.test.ts": 200,
     "test/small/places-to-look.test.ts": 6,
-    "test/small/plain-copy.test.ts": 5,
     "test/small/plain-faces.test.ts": 30,
     "test/small/plan-layout.test.ts": 86,
     "test/small/planar-laws.test.ts": 1950,
@@ -1612,6 +1610,8 @@
     "test/small/writers.test.ts": 101,
     "test/small/yard.test.ts": 719,
     "test/small/zx-depth-said.test.ts": 9,
-    "test/small/zx-light.test.ts": 105
+    "test/small/zx-light.test.ts": 105,
+    "packages/kyr-lang/test/building-records.test.ts": 4,
+    "packages/kyr-lang/test/plain-copy.test.ts": 1
   }
 }
