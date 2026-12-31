@@ -3,6 +3,7 @@ import { Content } from '../../src/content';
 import { CreatureStore } from '../../src/creature-store';
 import { Battle } from '../../src/battle';
 import { PlainBlows } from '../../src/presentation/plain-blows';
+import { Warned } from '../../src/presentation/warned';
 import type { Creature } from '../../src/creature';
 
 // A company of one against some of one kind: a level-one calling of the human people, `count` of `foe`. The company is
@@ -48,6 +49,13 @@ export class Gauntlet {
       battle.step(blow ?? battle.chosen());
     }
     return { won: battle.state.outcome === 'fighters', rounds };
+  }
+  // Whom of the company the fight's own words warn of, fought as the page begins it (Warned); nobody, where none.
+  static warned(bout: Bout, seed: string): string | undefined {
+    const battle = this.encounter(bout, seed), warned = new Warned(), { combatants } = battle.view;
+    battle.offerTime = true;
+    PlainBlows.fight(battle, new Set(combatants.filter(f => f.team === 'fighters').map(f => f.id)), false, { warned });
+    return warned.whom;
   }
   // The share of `trials` seeded fights the company wins: by its tactics, or (mixed) by its tactics and its plain blows
   // by turns, as a reckoning plays its own trials (DangerSense, OR-10310), so that what a forecast is held to is what

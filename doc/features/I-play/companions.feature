@@ -668,9 +668,15 @@ Feature: Companions and hirelings
   Scenario: A fight said to be easily won is not one that brings a companion down
     Wanted: "Easily won: It is no match for you" on the row, and in the fight's first round "That could bring Caradoc
       down" | the walk of OR-13999, 31 December (its sixteenth puzzle)
-    How: the row reckons whether the fight is won (Foregone, DangerSense) and the round whether one of the company falls
-      (Peril.worth, one in ten): a fight is easily won only where nobody is likely to fall in it
-    Status: open (31 Dec)
+    Spec: test/forecast-honest.test.ts
+    Test: never calls easily won a fight that warns of one of the company
+    How: the forecast had asked only who fell in the fights it plays, and a company breaks nearly every blow gathered
+      against it: where one in ten of those fights would itself warn of somebody (Warned), it is a fight they should win,
+      and says who could go down
+    Status: closed (31 Dec, easily-won-1231). Of 42 fights told as easily won to companies of the first level, 14 warned of
+      somebody and are told so now; no other warns in more than two of 24. And half of a caster's fights are reckoned as
+      an order fights them, with nothing spent that it leaves to its own row (OR-14105): of 90 fights an order had won 11
+      less often than was said, and 4 now
     When: M22-beta, Game
 
   @OR-14026 @P2 @defect

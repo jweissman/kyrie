@@ -29,8 +29,10 @@ export class SparedUses {
     return own.length ? own : legal;
   }
   // The same of the fight as it stands: whoever of the company fights by the order has no rows (CompanyFight.direct).
-  static by({ view, company }: Pick<Battle, 'view' | 'company'>, legal: readonly Command[]): readonly Command[] {
-    return this.of(legal, view.combatants, !company || company.direct);
+  // One rehearsed has no company of its own, and asks only for those who fight by the order.
+  static by({ view, company, rehearsed }: Pick<Battle, 'view' | 'company' | 'rehearsed'>, legal: readonly Command[]):
+    readonly Command[] {
+    return this.of(legal, view.combatants, company ? company.direct : !rehearsed);
   }
   private static costs(actor: Fighter, a: ArenaAbility, rows: boolean): boolean {
     if (a.uses !== undefined || actor.innateSpells?.[a.id]) { return true; }
