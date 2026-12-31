@@ -102,12 +102,12 @@ export class PlaceEvents {
   }
   private added(a: PlaceForm, { at, part }: EventSaid): PlaceForm {
     if (!Array.isArray(part?.places)) { throw new Error('added wants a part that is a form of a place'); }
-    const to = this.one(a, at!), [named] = PlaceForms.called('added', [part!]);
+    const to = FormNames.one(a, at!, this.named(a, at!)), [named] = PlaceForms.called('added', [part!]);
     const since = { ...named!, places: named!.places.map(p => ({ ...p, since: [...p.since ?? [], 'added'] })) };
     return PlaceForms.joined('added', a, to, since);
   }
   private parted(a: PlaceForm, { at }: EventSaid): PlaceForm {
-    const room = this.one(a, at!), other = room.id ? `${room.id}.other` : 'other';
+    const room = FormNames.one(a, at!, this.named(a, at!)), other = room.id ? `${room.id}.other` : 'other';
     const mine = this.ways(a).filter(w => w.a === room.id || w.b === room.id);
     const theirs = new Set(mine.slice(Math.ceil(mine.length / 2)));
     const g = this.marked(a, [room], 'parted'), half = g.places.find(p => p.id === room.id)!;
@@ -165,10 +165,5 @@ export class PlaceEvents {
     const near = GraphReach.near(this.ways(a).filter(w => here.has(w.a) && here.has(w.b)),
       this.named(a, name).map(p => p.id), reach);
     return standing.filter(p => near.has(p.id));
-  }
-  private one(a: PlaceForm, name: string): FormPlace {
-    const all = this.named(a, name);
-    if (all.length > 1) { throw new Error(`${name} may be any of ${PlaceForms.told(a, all)}`); }
-    return all[0]!;
   }
 }

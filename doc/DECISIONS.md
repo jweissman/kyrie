@@ -4999,6 +4999,25 @@ For DR-670's words, which left open where a realm is kept. A builder's calls, wh
 
 [The design](design/2026-12-30-a-pattern-language-for-architecture.md). Adds to: DR-670, DR-672. Rows: OR-13990.
 
+### DR-654 · A tradition is told by what it asks of the room a place is for, and not by which rooms it has · 2026-12-30 · active
+
+For DR-671's table, which said how near a thing must be and not how it lies. A builder's calls, which can be taken back:
+
+- **A place has a heart, the room the rest is for,** and a tradition's first wants are of the heart, whatever that is. So one
+  who has seen its shrines can read its halls.
+- **A want says how a thing lies:** within so many ways, on a floor below or above, passed by whoever comes, on a way round
+  or on none. The old rite goes round by water and has its founder beneath; the march lords let everybody in by one line, past
+  their dead and their watch, and stand on their stores.
+- **Two traditions may have the same rooms.** They are told by the plan alone, before any dress or ornament.
+- **The ground plan is the tradition's, and chance has only what hangs on it.** At first rings and lines were left to chance,
+  and a reader shown six plans without names sorted them by those, two of the six wrongly. Shown six drawn as they are now,
+  another sorted all of them, and said of two in ruin what was gone and under which floor. Both were agents, not people.
+- **The table is data,** `data/generation/traditions.json`, read by every file of patterns. No tradition is known to the code, and
+  none is a word of Kyr.
+- **A want that is no longer met is one of two things:** a room that is gone, or a way that the makers did not make.
+
+[The design](design/2026-12-30-a-pattern-language-for-architecture.md). Adds to: DR-669, DR-671. Rows: OR-13992.
+
 ### DR-655 · A bed that would sleep past the aim's hour is not led to, but for a hurt that will not wait · 2026-12-30 · active
 
 The page reckoned a night at eight hours, and the rule that sleeps it at six to eighteen. So at one and at two in the

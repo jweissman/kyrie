@@ -1,7 +1,7 @@
-import { readFileSync } from 'node:fs';
 import type { DeemValue } from 'deem';
-import { PlaceInheriting, type Tables, type Templates } from '../topology/place-inheriting';
-import { PlaceTemplates, type PlaceMaking } from '../topology/place-templates';
+import { PlaceInheriting } from '../topology/place-inheriting';
+import { PlaceTemplates } from '../topology/place-templates';
+import { PlaceFiles } from './place-file';
 import { PlacePrint } from './place-print';
 
 // `bin/kyrie deem place` (OR-13782): a place drawn by a file of templates, printed so that its author can judge it.
@@ -12,9 +12,7 @@ export class PlaceTool {
     const valued = ['--keys', '--depth', '--given'], [file, asked] = rest.filter((a, i) =>
       !a.startsWith('--') && !valued.includes(rest[i - 1] ?? ''));
     if (!file) { return [this.usage]; }
-    const read = JSON.parse(readFileSync(file, 'utf8')) as PlaceMaking & { tables?: Tables; templates?: Templates };
-    const { tables = {}, templates = {}, goings, laid, traditions } = read;
-    const places = new PlaceTemplates(tables, templates, { goings, laid, traditions });
+    const { tables, templates, making } = PlaceFiles.read(file), places = new PlaceTemplates(tables, templates, making);
     const template = asked ?? PlaceInheriting.alone(tables, templates).find(t => PlaceTemplates.plain in templates[t]!);
     if (!template || !templates[template]) {
       const none = asked ? `no template ${asked}` : 'none drawn by itself';

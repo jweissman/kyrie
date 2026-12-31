@@ -18,4 +18,8 @@ export class FormNames {
   static part(a: PlaceForm, name: string): FormPlace[] {
     return a.places.filter(p => this.parts(a, p).includes(name));
   }
+  static one(a: PlaceForm, name: string, among = this.called(a, name)): FormPlace {
+    if (among.length > 1) { throw new Error(`${name} may be any of ${PlaceForms.told(a, among)}`); }
+    return among[0]!;
+  }
 }

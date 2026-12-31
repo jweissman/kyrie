@@ -71,6 +71,11 @@ how far off that may be:
 - in the old rite a shrine wants its founder within one; for the march lords a lord's room wants a chapel at the door;
 - a town's church wants its dead within two.
 
+The table is `data/generation/traditions.json`. Beside how near a thing must be it says how it lies: beneath, above, passed
+on the way in, on a way round or on none; and a tradition's first wants are of the room a place is for, whatever that is (DR-654). So two traditions build
+a shrine, a hall and a library of the same rooms, and are told apart by the plan alone
+(`doc/authoring/examples/two-traditions.json`).
+
 It does four things.
 
 1. **It finds our mistakes.** It refused three of my own designs: a lord's room without a chapel, an inn's stable

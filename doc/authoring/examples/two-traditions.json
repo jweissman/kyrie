@@ -1,0 +1,31 @@
+{
+  "about": "Two traditions, each building a shrine, a hall and a library of the same rooms (OR-13992, DR-654; data/generation/traditions.json says what each wants). A kind says its rooms and no order; tables by tradition say by which patterns they are put together, and the ground plan is the tradition's to choose, since it is what anybody sees first. In the old rite two ways go round to the water, and the founder lies beneath the heart; the march lords let everybody in by one line, past the founder and the watch, and the stores are beneath the heart. bin/kyrie deem place <this file> a_hall --given tradition=old_rite --keys three,birch.",
+  "tables": {
+    "traditions": {"groups": {"any": ["old_rite", "march_lords"]}},
+    "way_in": {"groups": {"old_rite": ["court_about_water", "round_to_water"], "march_lords": ["dead_before_the_gate", "dead_within_the_gate"]}},
+    "heart_of": {"groups": {"old_rite": ["over_the_founder"], "march_lords": ["over_the_stores"]}},
+    "aside": {"groups": {"old_rite": ["store"], "march_lords": ["well"]}},
+    "spare": {"groups": {"any": ["with_garden", "with_cell", "with_walk", "nothing"]}},
+    "chamber": {"groups": {"old_rite": ["heart_with_all_about", "heart_with_a_way_round"], "march_lords": ["heart_with_all_about", "heart_at_the_end"]}}
+  },
+  "templates": {
+    "a_shrine": { "__no_id": true, "tradition": "=lookup(traditions, 'any')", "_rooms": "={heart: 'shrine', one: 'vestry', two: 'cell'}", "_aside": "=lookup(aside, #tradition)", "_in": "=gen(lookup(way_in, #tradition))", "_at": "=gen(lookup(heart_of, #tradition), {rooms: #_rooms, aside: #_aside})", "shape": "=built(#tradition, path(place('approach'), at('outer', #_in.shape), at('inner', #_at.shape)), #_rooms.heart)", "plain": "=built('old_rite', path(split(place('approach'), [nihil, place('walk')], place('well')), down('stairs', hub(place('shrine'), path(place('vestry'), place('store')), place('cell')), place('founder'))), 'shrine')" },
+    "a_hall": { "__no_id": true, "tradition": "=lookup(traditions, 'any')", "_rooms": "={heart: 'hall', one: 'kitchen', two: 'buttery'}", "_aside": "=lookup(aside, #tradition)", "_in": "=gen(lookup(way_in, #tradition))", "_at": "=gen(lookup(heart_of, #tradition), {rooms: #_rooms, aside: #_aside})", "shape": "=built(#tradition, path(place('approach'), at('outer', #_in.shape), at('inner', #_at.shape)), #_rooms.heart)", "plain": "=built('old_rite', path(split(place('approach'), [nihil, place('walk')], place('well')), down('stairs', hub(place('hall'), path(place('kitchen'), place('store')), place('buttery')), place('founder'))), 'hall')" },
+    "a_library": { "__no_id": true, "tradition": "=lookup(traditions, 'any')", "_rooms": "={heart: 'library', one: 'study', two: 'archive'}", "_aside": "=lookup(aside, #tradition)", "_in": "=gen(lookup(way_in, #tradition))", "_at": "=gen(lookup(heart_of, #tradition), {rooms: #_rooms, aside: #_aside})", "shape": "=built(#tradition, path(place('approach'), at('outer', #_in.shape), at('inner', #_at.shape)), #_rooms.heart)", "plain": "=built('old_rite', path(split(place('approach'), [nihil, place('walk')], place('well')), down('stairs', hub(place('library'), path(place('study'), place('store')), place('archive')), place('founder'))), 'library')" },
+    "some_spare": { "__no_id": true, ">_o": "=gen(lookup(spare, 'any'))", ">shape": "=#_o.shape" },
+    "with_garden": { "__no_id": true, ">shape": "=place('garden')" },
+    "with_cell": { "__no_id": true, ">shape": "=place('cell')" },
+    "with_walk": { "__no_id": true, ">shape": "=place('walk')" },
+    "nothing": { "__no_id": true, ">shape": "=nihil" },
+    "court_about_water": { "__no_id": true, ">_s": "=gen(some_spare)", ">shape": "=path(place('gate'), way('walk', 'guard', 'side', hub(place('well'), at('guard', place('guard')), at('side', place('walk')), at('spare', #_s.shape))))" },
+    "round_to_water": { "__no_id": true, ">_s": "=gen(some_spare)", ">shape": "=split(place('gate'), [place('guard'), at('spare', #_s.shape)], place('well'))" },
+    "dead_before_the_gate": { "__no_id": true, ">_s": "=gen(some_spare)", ">shape": "=path(place('founder'), place('gate'), hub(place('guard'), at('spare', #_s.shape)))" },
+    "dead_within_the_gate": { "__no_id": true, ">_s": "=gen(some_spare)", ">shape": "=path(hub(place('gate'), at('spare', #_s.shape)), place('founder'), place('guard'))" },
+    "over_the_founder": { "__no_id": true, ">_f": "=gen(lookup(chamber, #tradition))", ">shape": "=down('stairs', at('above', #_f.shape), at('beneath', place('founder')))" },
+    "over_the_stores": { "__no_id": true, ">_f": "=gen(lookup(chamber, #tradition))", ">shape": "=down('stairs', at('above', #_f.shape), at('beneath', place('store')))" },
+    "heart_with_all_about": { "__no_id": true, ">_s": "=gen(some_spare)", ">shape": "=hub(place(#rooms.heart), at('one', path(place(#rooms.one), place(#aside))), at('two', place(#rooms.two)), at('spare', #_s.shape))" },
+    "heart_with_a_way_round": { "__no_id": true, ">_s": "=gen(some_spare)", ">shape": "=split(place('walk'), [at('one', hub(place(#rooms.one), place(#aside))), at('two', place(#rooms.two))], hub(place(#rooms.heart), at('spare', #_s.shape)))" },
+    "heart_at_the_end": { "__no_id": true, ">_s": "=gen(some_spare)", ">shape": "=path(hub(place('walk'), at('two', place(#rooms.two))), hub(place(#rooms.heart), at('one', path(place(#rooms.one), place(#aside))), at('spare', #_s.shape)))" }
+  },
+  "traditions": "../../../data/generation/traditions.json"
+}

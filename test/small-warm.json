@@ -1592,6 +1592,6 @@
     "packages/kyr-cartographer/test/plan-built.test.ts": 29,
     "packages/kyr-cartographer/test/plan-relief.test.ts": 77,
     "packages/kyr-cartographer/test/walked.test.ts": 90,
-    "test/small/place-words.test.ts": 98
+    "test/small/place-words.test.ts": 81
   }
 }

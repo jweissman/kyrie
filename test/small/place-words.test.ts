@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'bun:test';
-import patterns from '../../doc/authoring/examples/patterns.json';
+import { PlaceFiles } from '../../src/cli/place-file';
 import { PlaceChecks } from '../../src/topology/place-checks';
 import { PlaceForms, type Maybe, type PlaceForm } from '../../src/topology/place-forms';
 import type { Access } from '../../src/topology/place-graph';
@@ -10,8 +10,9 @@ import { PlaceWords } from '../../src/topology/place-words';
 // The words by which great places are written from lesser ones (OR-13990; DR-670 to DR-672): who may be where, joins by
 // ports, storeys above, what each room wants by its tradition, and what befalls a place. Forms alone, and no world.
 const F = PlaceForms, traditions = new PlaceTraditions({
-  gives: { well: ['water'], kitchen: ['food'], founder: ['founder'] },
-  wants: { all: { kitchen: { water: 1 } }, old_rite: { shrine: { founder: 1 } }, plain_folk: {} },
+  gives: { all: { well: ['water'], kitchen: ['food'], founder: ['founder'] }, plain_folk: { hearth: ['water'] } },
+  wants: { all: { kitchen: { water: 1 } }, plain_folk: { heart: { founder: { past: true } } },
+    old_rite: { shrine: { founder: { within: 1, lies: 'below' } } } },
   wood: ['cell', 'dorter'], open: ['garden', 'approach'] });
 const W = new PlaceWords(traditions);
 class Said {
@@ -92,20 +93,51 @@ describe('a tradition', () => {
     const bare = () => F.path(place('hall'), place('kitchen'));
     expect(() => W.built('plain_folk', bare())).toThrow('kitchen (kitchen) wants water within 1');
     expect(() => W.built('old_rite', F.path(place('shrine'), place('walk'), place('founder'))))
-      .toThrow('shrine (shrine) wants founder within 1');
+      .toThrow('shrine (shrine) wants founder below, within 1');
     const old = W.after('fallen', Said.abbey(), { at: 'founder' });
     const both = W.built('plain_folk', F.path(F.at('house', place('hall')), F.at('abbey', old)));
     expect(new Set(both!.places.map(p => p.tradition))).toEqual(new Set(['plain_folk', 'old_rite']));
   });
   it('is refused where there is none so called, or it wants what no room gives', () => {
-    expect(() => W.built('old_rites', place('hall'))).toThrow('knows no tradition old_rites: old_rite, plain_folk');
-    expect(() => new PlaceTraditions({ gives: { well: ['water'] }, wants: { all: { kitchen: { fire: 1 } } } }))
+    expect(() => W.built('old_rites', place('hall'))).toThrow('knows no tradition old_rites: plain_folk, old_rite');
+    expect(() => new PlaceTraditions({ gives: { all: { well: ['water'] } }, wants: { all: { kitchen: { fire: 1 } } } }))
       .toThrow('all: a kitchen wants fire, which no room gives: water');
+    const odd = (wish: object) => () => new PlaceTraditions({ gives: { all: { well: ['water'] } },
+      wants: { all: { kitchen: { water: wish as { past: true } } } } });
+    expect(odd({ near: 1 })).toThrow('all: a kitchen wants water by near, and it is said by within, lies, past and round');
+    expect(odd({ lies: 'under' })).toThrow('wants water to lie under: below, level, above');
+    expect(odd({})).toThrow('wants water, and does not say how');
   });
   it('says of a place that has been fallen in on what it goes without, and which room', () => {
-    const { places, ways: all } = Said.graph(W.after('fallen', Said.abbey(), { at: 'founder' }));
-    expect(traditions.missing(places.filter(p => p.now !== 'lost'), all)).toEqual(
-      [{ by: 'sanctuary', role: 'shrine', what: 'founder', within: 1 }]);
+    const ruin = Said.graph(W.after('fallen', Said.abbey(), { at: 'founder' }));
+    expect(traditions.missing({ ...ruin, places: ruin.places.filter(p => p.now !== 'lost') })).toEqual(
+      [{ by: 'sanctuary', role: 'shrine', what: 'founder', within: 1, lies: 'below' }]);
+  });
+  it('holds the room a place is for to its own wants, whatever that room is, and passed by whoever comes', () => {
+    const house = (...dead: Maybe[]) => F.path(place('gate'), F.hub(place('ward'), ...dead), place('hall'));
+    expect(() => W.built('plain_folk', house(place('founder')), 'hall'))
+      .toThrow('hall (hall) wants founder passed on the way to it');
+    expect(W.built('plain_folk', house(place('founder')))!.places.some(p => p.heart)).toBeFalse();
+    const passed = W.built('plain_folk', F.path(place('gate'), place('founder'), place('hall')), 'hall');
+    expect(passed!.places.filter(p => p.heart).map(p => p.role)).toEqual(['hall']);
+    expect(() => W.built('plain_folk', F.hub(place('ward'), place('hall'), place('hall')), 'hall')).toThrow('hall may be any of');
+    // What one people's hearth gives is no gift of it to another.
+    const cook = () => F.path(place('hearth'), place('kitchen'));
+    expect(W.built('plain_folk', cook())).toBeTruthy();
+    expect(() => W.built('old_rite', cook())).toThrow('kitchen (kitchen) wants water within 1');
+  });
+  it('has a thing on a way round, or on none', () => {
+    const table = (round: boolean) => new PlaceTraditions({ gives: { all: { well: ['water'] } },
+      wants: { all: { hall: { water: { past: true, round } } } } });
+    const line = F.path(place('gate'), place('well'), place('hall'));
+    const ring = F.split(place('gate'), [null, place('guard')], F.path(place('well'), place('hall')));
+    const goes = (round: boolean, form: PlaceForm) => table(round).missing({ ...Said.graph(form),
+      places: Said.graph(form).places.map(p => ({ ...p, tradition: 'any' })) }).length;
+    expect([goes(true, line), goes(false, line), goes(true, ring), goes(false, ring)]).toEqual([1, 0, 0, 1]);
+  });
+  it('is told from a plan by whoever is not told, as each that it could be of', () => {
+    expect(traditions.could(Said.graph(Said.abbey()))).toEqual(['plain_folk', 'old_rite']);
+    expect(traditions.could(Said.graph(F.path(place('founder'), place('shrine'))))).toEqual(['plain_folk']);
   });
 });
 describe('what befalls a place', () => {
@@ -169,8 +201,8 @@ describe('what befalls a place', () => {
   });
 });
 describe('the patterns an author reads', () => {
-  const { tables, templates, ...making } = patterns;
-  const kinds = new PlaceTemplates(tables as never, templates as never, { ...making, laid: false } as never);
+  const { tables, templates, making } = PlaceFiles.read('doc/authoring/examples/patterns.json');
+  const kinds = new PlaceTemplates(tables, templates, { ...making, laid: false });
   it('draw a castle and an abbey in ruin at the first asking', () => {
     for (const [key, kind] of [['a', 'castle'], ['b', 'abbey_in_ruin']] as const) {
       const { graph, refused } = kinds.strict(key, kind);

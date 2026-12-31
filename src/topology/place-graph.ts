@@ -13,9 +13,10 @@ export interface GraphPlace {
   part?: string;
   // How large a room it is, where whoever drew it says: a room, where nobody does.
   size?: RoomSize;
-  // The realms it is in, the widest first, where whoever drew it says; and of which tradition it was built.
+  // The realms it is in, the widest first, where whoever drew it says; of which tradition it was built; and whether it
+  // is the heart, the room the rest is for (PlaceTraditions).
   realms?: Realm[];
-  tradition?: string;
+  tradition?: string; heart?: true;
   // What has befallen it since, in order (PlaceEvents), what it was before it was put to another use, and how it is
   // now: under water, or lost, so that it is come to only by digging.
   since?: string[]; was?: string; now?: 'wet' | 'lost';
