@@ -1972,11 +1972,12 @@ Feature: Fights that cost
     Status: open (31 Dec)
     When: M22-beta, Spectrum
 
-  @OR-14109 @P1 @defect
+  @OR-14109 @P1
   Scenario: A row that may bring on a fight says so, and how hard a one
-    Wanted: "Steal through the hall of six, likely, one try" said how likely it was and not what failing would bring: a fight with six
-      that the company could not win. And it said twice who would cast a spell for it | a blind play of the painted page at
-      610724d3, 31 December (cold/results, wanderer, turns 34 and 35)
-    How: the row says what a miss brings, in the words that a foe is judged by; read for every try whose failure wakes somebody
-    Status: open (31 Dec)
-    When: M22-beta, World
+    Spec: test/failing-brings.test.ts
+    In: a try that may bring on a fight
+    Test: says so, where they fall on the company at once
+    Sources: a blind play of the painted page at 610724d3, 31 December (cold/results, wanderer, turns 34 and 35)
+    Status: closed (31 Dec): the row says "fail, and you fight: beyond you", or "fail, and you go or fight" where failing only
+      ends their leave to be there, in the words a foe is judged by; read of every try in the data; and who casts a spell for it is
+      said once

@@ -121,6 +121,8 @@ export class Words {
     const halves = Math.round(minutes / 30), hours = Math.floor(halves / 2), half = halves % 2 ? '½' : '';
     return `about ${hours}${half} hour${hours === 1 && !half ? '' : 's'}`;
   }
+  // What a try says of itself where failing at it means a fight.
+  static readonly fought = 'fail, and you fight';
   // How a choice is shown: a heading of tries with one try under it is that try ("Examine — Look closely" is "Look
   // closely"; "look at the iron grate — Look closely" is "Look closely at the iron grate"). Its label stays as it is
   // for those who name it in a journey.

@@ -2,9 +2,10 @@ import type { Operator } from 'kyr-lang';
 import { DangerSense, type Danger } from '../presentation/danger-sense';
 import { ForecastCause } from '../presentation/forecast-cause';
 import { ChoiceList } from '../presentation/choice-list';
+import { Words } from '../presentation/words';
 import { LedFight } from '../presentation/led-fight';
 import type { Act } from '../presentation/screen-types';
-import { Provocation } from '../process';
+import { type Failing, Provocation } from '../process';
 import type { Odds } from '../rules/checks';
 
 export type Reckoned = NonNullable<Act['reckoned']>;
@@ -27,8 +28,7 @@ export class ChoiceFight {
   // down to a revenant that one alone was warned of had nothing on it for three, and it fell on them
   // (impatient-presser-v3-8, P104; OR-12811). One the company should win is marked as heard there (heard), no fight
   // the aim keeps from: marked as one, the adit's old wolves had turned talirawe's gold round at its mouth.
-  static of(action: Operator, at: { foe?: string; failing?: { band: string; now: boolean }; arrival?: string;
-    signed?: boolean },
+  static of(action: Operator, at: { foe?: string; failing?: Failing; arrival?: string; signed?: boolean },
     reckon: (group: string, assault?: boolean) => Reckoned | undefined,
     could?: (group: string, coming?: boolean) => boolean): Reckoned | undefined {
     const { foe, failing, arrival } = at, drawn = Provocation.draws.has(action.schema ?? action.id);
@@ -56,6 +56,15 @@ export class ChoiceFight {
     const chance = ChoiceList.chances[after.danger];
     return { ...after, band: failing.band, failed: true, text: `${failing.now ? ChoiceFight.falls : `${ChoiceFight.falls.slice(0, -1)
     }, unless you go at once.`} ${chance.charAt(0).toUpperCase()}${chance.slice(1)}: ${after.text}` };
+  }
+  // The same in the row's few words, whatever fight it would be (OR-14109): what a failure brings, and how hard a one
+  // it is, as a foe's own row says it. Of one that could not be lost it asks how the fight here would go (reckon), and
+  // for its row alone, as its band's own row does.
+  static brings({ band, now }: Failing, reckoned: Reckoned | undefined,
+    reckon?: (group: string, assault?: boolean) => Reckoned | undefined): string {
+    const danger = (reckoned?.failed ? reckoned : reckon?.(band))?.danger;
+    const hard = danger && (danger === 'hard' ? 'a hard one' : ChoiceList.chances[danger]);
+    return [now ? Words.fought : 'fail, and you go or fight', hard].filter(Boolean).join(': ');
   }
   // A band that falls on the company first is no kinder a fight than the same one struck at: where the two readings lie
   // either side of a line, the worse is said of both (goblins "more than you can take" on the attack, and "could be

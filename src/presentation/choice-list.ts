@@ -81,12 +81,13 @@ export interface Choice {
   // compares, dear, a sale's (TradeQuestion). costs, decides: what doing it takes from the purse (Act.costs), and
   // whether it rules out others said there (Act.decides), drawn by no client (OR-9890, OR-10432); final: whether a try
   // failed is the only one (Act.final); spends: the minutes it takes, half an hour or more (Act.spends);
-  // follows: what comes of it that its words leave out (Act.follows); looks: how the try looks (Act.looks). What costs
-  // coin or hours, or has one try, is said on the row where its words do not (Depth.stake).
+  // follows: what comes of it that its words leave out (Act.follows); looks: how the try looks (Act.looks); fails: the
+  // fight that failing brings (Act.fails). What costs coin or hours, has one try, or may bring on a fight, is said on the row where its words do not (Depth.stake).
   emblem?: string;
   // terms: what it is for, beside its coin ("6 coin for a week": Act.terms).
   priced?: { coin: number; terms?: string; left?: number; use?: string; versus?: string; dear?: true; fetches?: true };
   costs?: number; decides?: true; final?: true; spends?: number; follows?: string; looks?: string;
+  fails?: string;
 }
 // What the choices are about: a person, a creature, a thing, the ways out, the company itself.
 export interface Section {
@@ -329,14 +330,14 @@ export class ChoiceList {
         : a.minutes && a.minutes > 10 && !ChoiceKind.spans.has(a.does ?? '') ? this.minutes(a.minutes) : '';
     // One that cannot be made now says why beneath it (the coin it costs, the skill it wants), not that no one can.
     // Of a fight only failing would bring on, that it would be one: its odds are the check's, said on the row.
-    const odds = a.reckoned ? a.reckoned.failed ? 'a fight if it fails' : this.chances[a.reckoned.danger] : '';
+    const odds = a.reckoned && !a.reckoned.failed ? this.chances[a.reckoned.danger] : a.fails ?? '';
     const note = a.disabled ? '' : [[priced, a.terms].filter(Boolean).join(' '), span, a.cast?.said, a.by?.join(', '), odds, a.ground].filter(Boolean).join(' · ');
     const about = [a.about, a.reckoned?.text].filter(Boolean).join(' ');
     return { id, label, tone, ...(a.command ? { command: a.command } : {}), ...a.act ? { act: a.act } : {},
       ...(note ? { note } : {}), ...a.cast && !a.disabled ? { cast: a.cast } : {},
       ...a.costs ? { costs: a.costs } : {}, ...a.decides ? { decides: true } : {}, ...a.final ? { final: true } : {},
       ...a.spends ? { spends: a.spends } : {}, ...a.follows ? { follows: a.follows } : {},
-      ...a.looks ? { looks: a.looks } : {},
+      ...a.looks ? { looks: a.looks } : {}, ...a.fails && !a.disabled ? { fails: a.fails } : {},
       ...(a.minutes ? { minutes: a.minutes } : {}), ...(about ? { about } : {}),
       ...(a.risk ? { risk: true } : {}), ...a.toss ? { toss: true as const } : {},
       ...(a.gutters ? { gutters: a.gutters } : {}),

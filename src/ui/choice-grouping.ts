@@ -184,7 +184,8 @@ export class ChoiceGrouping {
     const reckoned = action.resolve?.name === 'reflection' ? ChoiceFight.doubles : context.reckon && (ChoiceFight.of(action, read, context.reckon, context.asks)
       ?? ChoiceFight.known(going ? b.destination : undefined, context));
     const risk = !going && !!reckoned && ChoiceFight.risky(reckoned, context.odds?.(action));
-    Object.assign(leaf, reckoned && { reckoned }, risk && { risk }, toss && { toss });
+    const fails = read.failing && ChoiceFight.brings(read.failing, reckoned, context.reckon);
+    Object.assign(leaf, reckoned && { reckoned }, risk && { risk }, toss && { toss }, fails && { fails });
     const on = Object.entries(b).filter(([k]) => k !== 'actor' && k !== 'site').map(([, v]) => v);
     if (!this.rules[action.schema ?? action.id] && !action.grave && !('risk' in leaf)
       && (this.hurts(action) || on.some(v => context.struck?.has(v)))) { Object.assign(leaf, { risk: true }); }

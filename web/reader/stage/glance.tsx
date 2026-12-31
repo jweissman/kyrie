@@ -337,7 +337,10 @@ export class GlanceStage {
     // And first what it stakes that its words leave out, as the four's do: a check's odds had been said here on no phone.
     const marks = c?.marks ?? [], drawn = [words, spends, ...marks.map(m => m.brief ?? '')].join(' ');
     const stake = RowDepths.borne(depth, drawn), few = RowDepths.brief(depth, drawn);
-    const risks = [how ?? '', stake, a.takes ? a.note : '', spends, c?.cast?.said, ...marks.map(m => Words.upper(m.said))].filter(Boolean).join(' · ');
+    // Each once: a note holds the spell cast for it, and the fight it may come to (OR-14109: "Thamior casts Silent
+    // Image" had stood twice).
+    const risks = [...new Set([how ?? '', stake, a.takes ? a.note : '', spends, c?.cast?.said, ...marks.map(m => Words.upper(m.said))]
+      .filter(Boolean).join(' · ').split(' · '))].join(' · ');
     if (c && draw.index.has(c.id)) {
       // What it opens (the words that can be said at a door) opened beneath it, as under the four.
       return <><ChoiceRow.Act choice={c} draw={draw} label={Typography.curl(going)} {...mark} {...few}

@@ -23,9 +23,9 @@ import { MarkAsked, type Asked } from './mark-asked';
 //   night: "We should use subtitles to unpack what the action item is, not to mostly repeat its text"): what its cut
 //   phrases say ("Down the cut to Porthalen · likely · one try" under "Pole Ianto's fuel boat"; "Wenna goes first").
 // - stake: what the press takes from the purse, the hours of a long way or of a try that may fail, that there is one
-//   try, its odds, a load that would slow the company, and how a fight it begins would go, where the intent drops
-//   them: from the act's own fields (Choice.costs, Choice.spends, Choice.final, Choice.looks, Choice.follows, its
-//   fight's mark), the one that weighs most first, drawn on the row by every client, lit or not (OR-11567: "Sit down
+//   try, its odds, the fight that failing brings, a load that would slow the company, and how a fight it begins would
+//   go, where the intent drops them: from the act's own fields (Choice.costs, Choice.spends, Choice.final,
+//   Choice.looks, Choice.fails, Choice.follows, its fight's mark), the one that weighs most first, drawn on the row by every client, lit or not (OR-11567: "Sit down
 //   across from Morwen" had taken a coin, said only in the line under the rows, and only of the row lit).
 // - more: whether a second look at it says anything (what it says beyond its intent, or a why), and how a hand that
 //   cannot hover reaches it (OR-2270; the owner, 28 November: a tap reads, a long press commits): 'press', the row's
@@ -39,7 +39,7 @@ export type More = 'press' | 'beside';
 export interface Depth { intent: string; title: string; says?: string; stake?: string; odds?: string; why?: Why[];
   more?: More; asked?: Asked[] }
 // What a row stakes, as its act says it.
-export type Staked = Pick<Choice, 'costs' | 'final' | 'spends' | 'follows' | 'looks' | 'disabled'> & { fight?: string; terms?: string };
+export type Staked = Pick<Choice, 'costs' | 'final' | 'spends' | 'follows' | 'looks' | 'fails' | 'disabled'> & { fight?: string; terms?: string };
 // What of a depth a second look is said from.
 type Colour = Pick<Why, 'aspect' | 'said'> & Partial<Pick<Why, 'means'>>;
 interface Weighed { title: string; says: string; why: readonly Colour[] }
@@ -78,21 +78,28 @@ export class RowDepth {
   private static stakes(intent: string, c: Staked): string[] {
     const said = c.disabled ? [] : [c.costs && !ChoicePrice.says(intent, c.costs) ? [`${c.costs} coin`, c.terms].filter(Boolean).join(' ') : '',
       c.spends ? ChoiceList.minutes(c.spends) : '', ...c.follows?.split(' · ') ?? [], c.looks ?? '',
-      c.final ? 'one try' : '', c.fight ?? ''];
+      c.final ? 'one try' : '', c.fails ?? '', c.fight ?? ''];
     return said.filter(s => s && !intent.includes(s));
   }
   // What of it the words drawn leave out: a title drawn whole says its coin, its one try and its odds, never a way's
   // hours.
   static staked(stake: string | undefined, drawn: string): string {
-    return (stake?.split(' · ') ?? []).filter(s => !drawn.includes(s)).join(' · ');
+    // That failing means a fight, said by the words drawn (Patience), is not said again beside how hard a one.
+    const { fought } = Words, told = drawn.includes(fought);
+    return (stake?.split(' · ') ?? []).filter(s => !drawn.includes(s))
+      .map(s => told && s.startsWith(`${fought}: `) ? s.slice(fought.length + 2) : s).join(' · ');
   }
   // What a row says of it with no room for the whole, the longest first: a check's odds with the coin and hours before
   // them, the odds alone, and those in one word; of what is no check, the first. The hours had been kept and the odds
-  // let go ("Work out the missing wheel's teeth", of "2h · unlikely"), and in a talk all of it (OR-12463).
+  // let go ("Work out the missing wheel's teeth", of "2h · unlikely"), and in a talk all of it (OR-12463). A fight that
+  // failing brings is said before the odds alone are: by itself with them, or as "or a fight" (OR-14109).
   static few({ stake, odds }: Pick<Depth, 'stake' | 'odds'>, drawn: string): string[] {
     const said = this.staked(stake, drawn).split(' · ').filter(Boolean), at = said.indexOf(odds ?? '');
-    return at < 0 ? said.slice(0, 1)
-      : [...new Set([said.slice(0, at + 1).join(' · '), odds!, odds!.replace(/^an (even) chance$/, '$1')])];
+    const fight = said.find(s => s.startsWith('fail, and you '));
+    if (at < 0) { return fight ? [fight, 'or a fight'] : said.slice(0, 1); }
+    const short = odds!.replace(/^an (even) chance$/, '$1');
+    return [...new Set(fight ? [`${odds} · ${fight}`, `${short}, or a fight`, 'or a fight']
+      : [said.slice(0, at + 1).join(' · '), odds!, short])];
   }
   // A row's own note less what stands on the row itself: its price, its hours, alone or at the end of what it says
   // ("5 coin · would join you, 5 coin" beside Theobald's asking); and, on a row that asks them to, that they would.

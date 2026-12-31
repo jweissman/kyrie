@@ -81,6 +81,8 @@ export interface Act {
   follows?: string;
   // How its try looks to whoever would make it (ChoiceWording.odds).
   looks?: string;
+  // That failing at it brings a fight, and how hard a one (ChoiceFight.brings).
+  fails?: string;
   // Who of the company would make it, by their id, where it is not the one who plays (ChoiceWording.hand).
   hand?: string;
   // Whether, failed, it cannot be tried again (ChoiceWording.closes).

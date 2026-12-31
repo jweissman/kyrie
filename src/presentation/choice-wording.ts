@@ -16,6 +16,7 @@ import { PerkText } from './perk-text';
 import { ActionTime } from '../time';
 import { Traits } from '../ports/traits';
 import { Spells } from '../process';
+import { Words } from './words';
 
 type Company = readonly Creature[];
 // The last words on a choice, once it is grounded: a way not named twice, nor for where the company stands; what a
@@ -58,7 +59,7 @@ export class ChoiceWording {
       const odds = this.looks(campaign, resolve, company);
       const by = this.short(this.maker(campaign, resolve, company)?.name);
       name += `${by ? ` · ${by} tries it` : ''}${odds ? ` · ${odds}` : ''}`
-        + `${Patience.stakes(campaign, action, Transitions.takes(action).minutes) ? ' · fail, and you fight'
+        + `${Patience.stakes(campaign, action, Transitions.takes(action).minutes) ? ` · ${Words.fought}`
           : this.closes(world, campaign.module, action) ? ' · one try' : ''}`;
     }
     // Risking a hazard says what it would do to whoever goes first, once it is understood.

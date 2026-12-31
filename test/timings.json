@@ -3221,6 +3221,7 @@
     "test/one-breath.test.ts": 1700,
     "test/failure-told.test.ts": 300,
     "test/week-page.test.ts": 13,
-    "test/queens-weight.test.ts": 5300
+    "test/queens-weight.test.ts": 5300,
+    "test/failing-brings.test.ts": 900
   }
 }

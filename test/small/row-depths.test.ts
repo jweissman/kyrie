@@ -317,6 +317,14 @@ describe('the engine\'s question', () => {
     expect(RowDepth.weighed(depth, depth.intent, { note: 'To Halcyon\'s docking ring' }))
       .toEqual({ costs: ['To Halcyon\'s docking ring'], rest: [] });
   });
+  // At 390 "Steal through the hall of six" would have said that it was likely, and not what failing brings.
+  it('says a fight that failing brings before the odds alone (OR-14109)', () => {
+    const fails = 'fail, and you fight: beyond you', title = 'Steal through the hall of six · likely · one try';
+    const depth = RowDepth.of(title, [], undefined, { looks: 'likely', final: true, fails });
+    expect(RowDepth.staked(depth.stake, title)).toBe(fails);
+    expect(RowDepth.few(depth, depth.intent)).toEqual([`likely · ${fails}`, 'likely, or a fight', 'or a fight']);
+    expect(RowDepth.staked(depth.stake, 'Tell Morrow so · likely · fail, and you fight')).toBe('one try · beyond you');
+  });
   // At 390 the hours had been kept and the odds let go on a place's row, and in a talk and a lens neither was said.
   it('keeps a check\'s odds on a row with no room for all it stakes, in one word at the least (OR-12463)', () => {
     const label = 'Work out the missing wheel\'s teeth, by the ones on either side of it';

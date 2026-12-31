@@ -3,6 +3,8 @@ import { Conjuncts } from '../campaign/conjuncts';
 import { Demands } from './demands';
 import { Ways } from './ways';
 
+// Whom a failure sets on the company, and whether they come at once, or once their patience with it runs out.
+export interface Failing { band: string; now: boolean }
 // The one an action's success sets on whoever does it (a challenge to single combat sets the knight on the one who
 // calls it out; what is drawn out of the next room comes to be met where the company waits for it): the fight the
 // action begins by the company's own choice, if it begins one.
@@ -20,11 +22,34 @@ export class Provocation {
   // talks: a lie seen through, a warning that goes the wrong way, talk that gets nowhere and leaves no more patience):
   // the band, and whether it comes at once (else once its patience runs out, unless the company is gone). OR-2091: the
   // robbers' captain's parley had been led at an even chance, and failed, she killed a thief at one blow.
-  static failing(action: Operator): { band: string; now: boolean } | undefined {
+  // Or one it brings the company in among, in a place the act names, or whose leave to be there it loses, where the
+  // world is given (caught, unwelcome): "Steal through the hall of six" had said how likely it was, and nothing of the
+  // six (wanderer-v3-2, P34; OR-14109).
+  static failing(action: Operator, world?: World): Failing | undefined {
     const actor = action.bindings?.actor;
     if (!action.resolve || this.of(action)) { return undefined; }
-    const now = this.set(action, 'assails', actor), later = now ? undefined : this.set(action, 'warned', actor);
+    const now = this.set(action, 'assails', actor) ?? (world && this.caught(action, world));
+    const later = now ? undefined : this.set(action, 'warned', actor) ?? (world && this.unwelcome(action, world));
     return now ? { band: now, now: true } : later ? { band: later, now: false } : undefined;
+  }
+  // Who falls on the company where a failure leaves it, a place among those the act is about.
+  private static caught(action: Operator, world: World): string | undefined {
+    const b = action.bindings ?? {}, to = action.failure.find(c => c.kind === 'assert' && c.call.name === 'at'
+      && c.call.args[0] === b.actor)?.call.args[1];
+    if (!to || !Object.values(b).includes(to)) { return undefined; }
+    return world.relatedTo('at', to).map(r => r.args[0]!).find(g => g !== b.actor && this.holds(world, 'able', g)
+      && !this.holds(world, 'routed', g) && this.holds(world, 'temperament', g, 'temper_savage')
+      && !this.lets(world, g, b.actor));
+  }
+  // Who lets the company be here no longer once it has failed, and warns it off: one that keeps its ground.
+  private static unwelcome(action: Operator, world: World): string | undefined {
+    const actor = action.bindings?.actor, here = actor && world.one('at', actor);
+    const lost = action.failure.find(c => c.kind === 'retract' && c.call.name === 'tolerates' && c.call.args[1] === actor)
+      ?.call.args[0];
+    const comes = !!lost && action.failure.some(c => c.kind === 'assert' && c.call.name === 'at'
+      && c.call.args[0] === lost && c.call.args[1] === here);
+    return lost && this.holds(world, 'able', lost) && this.holds(world, 'temperament', lost, 'temper_territorial')
+      && (comes || world.one('at', lost) === here) ? lost : undefined;
   }
   // The band a way's going leads into that falls on whoever comes in (a savage one), heard from where the company
   // stands now (its sound told here: DeepSounds' heard, which holds while the band is able and in the room it is heard
@@ -93,9 +118,9 @@ export class Provocation {
     return world.test({ kind: 'call', name, args });
   }
   // All three, for one who reads what an act would bring on (ChoiceFight): the arrival read in the world it is given.
-  static read(action: Operator, at: { world?: World } = {}): { foe?: string; failing?: { band: string; now: boolean };
+  static read(action: Operator, at: { world?: World } = {}): { foe?: string; failing?: Failing;
     arrival?: string; signed?: boolean } {
-    const foe = this.of(action), failing = foe ? undefined : this.failing(action);
+    const foe = this.of(action), failing = foe ? undefined : this.failing(action, at.world);
     const arrival = foe || failing ? undefined : this.arrival(action, at.world);
     return { ...foe ? { foe } : {}, ...failing ? { failing } : {}, ...arrival
       ? { arrival, signed: this.signed(action, at.world!) } : {} };

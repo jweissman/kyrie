@@ -2,6 +2,7 @@ import { describe, expect, it } from 'bun:test';
 import { Tiny } from '../../support/tiny';
 import { PlayerView } from '../../../src/presentation/player-view';
 import { ChoiceList, type Choice } from '../../../src/presentation/choice-list';
+import { RowDepth } from '../../../src/frame/row-depth';
 import { Checks } from '../../../src/rules/checks';
 
 // Feature pins: see test/features/choice/consequence.pin.test.ts. Conflict › Going in unseen (OR-2095). In the
@@ -36,6 +37,13 @@ describe('Conflict › Going in unseen', () => {
     expect(row?.label).toBe('Steal through the forecourt to the long passage · likely · one try');
     const warrior = await start('warrior');
     expect(offered(warrior).filter(id => id.startsWith('steal_by('))).toEqual([]);
+  });
+  // "Steal through the hall of six · likely · one try" had said nothing of the six (wanderer-v3-2, P34; OR-14109).
+  it('says on its row that failing means a fight, and how hard a one', async () => {
+    const row = rows(await start('thief')).find(c => c.command === steal)!;
+    expect(row.fails).toMatch(/^fail, and you fight: (beyond you|could be lost)$/);
+    expect(row.about).toContain('Failed, it comes to a fight: they fall on you first.');
+    expect(RowDepth.of(row.label, [], undefined, { ...row, final: true }).stake).toContain(row.fails!);
   });
   it('unseen, comes out by the far way with no fight, the dead still where they stood', async () => {
     const t = await start('thief');
