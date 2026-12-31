@@ -268,19 +268,21 @@ Feature: Creatures with lore
       does, how it is seen, turned or used) drawn by the deep's own tables. Acceptance: no kind unplaced; the median led
       life meets five kinds; forty traps drawn, each seen, passed and sprung in a spec over the table | the owner, 28
       December (asks/2026-12-24-content-push.md)
-    Status: open (28 Dec). 25 December (content/place): thirteen kinds given ground by their records. Seen in the open:
-      the pass-marmot, the ridge-goat and the bone-kite on the heights; the fern-runner, the glide-lizard, the
-      stilt-runner, the dawn-piper and the mud-skimmer in the woods, on the meadows and by the sea
-      (test/small/open-country-kinds). Holding open ground, which no den could give them (test/small/holding-ground):
-      the three-horn, the plate-back and the lantern-neck on the meadows, the shore-brooder and the sail-wings on the
-      shore. The census had not read what a settlement keeps or what the country gives its deep (the dog, the cat, the
-      cow), and reads them. Unplaced 33 to 17 of 134. What remains of the creatures: the hen, the horse, the pig, the
-      sheep and the salt-ox (OR-11420); the bone-scuttler (OR-11421); the tyrant, the unicorn and the pegasus
-      (OR-11422); and eight powers (the angel, the archon, the deva, the solar, the balor, the marilith, the colossus,
-      the titan), which the summoning spells of the fifth circle and above call (two adventures show a deva and a
-      titan), and which this pass left in no ground's table. And the meeting: a led life's line now says which kinds stood beside it
-      (scripts/census/met.ts, `beside`), and the acceptance's five kinds is not yet read over lives. The traps are
-      untouched.
+    Spec: test/small/open-country-kinds.test.ts
+    In: kinds placed in the open country by their records
+    Test: the pass-marmot, the ridge-goat and the bone-kite are seen on the heights, and nowhere else
+    Status: closed (31 Dec, register-1231): the middle one of the night's sixteen led lives meets eight kinds (run
+      52928281753), where five were asked. The kinds still in no ground's table are OR-11420 to OR-11422; the powers
+      are left to the summoning spells. The traps are OR-14082
+    When: M22-beta, World
+
+  @OR-14082 @P2 @requirement
+  Scenario: The deep draws its traps from a table of many, each seen, passed and sprung
+    Wanted: Orsino's hundred traps are in our sources and none is in play: the mint draws from seven
+      (data/generation/deep/mint.json). One form for all of them: what springs it, what it does, how it is seen, turned
+      or used. Acceptance: forty traps drawn by the deep's own tables, each seen, passed and sprung in a spec over the
+      table | split from OR-11105 (31 Dec, register-1231); the owner, 28 December (asks/2026-12-24-content-push.md)
+    Status: open (31 Dec)
     When: M22-beta, World
 
   Scenario: Every kind of harm is read for the placed kinds the worse for it, and each spell for its critical use

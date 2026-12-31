@@ -310,7 +310,11 @@ Feature: The Spectrum: the player descaled, a rendering option
       templates: scene, talk, fight, page, book; paintings filtered on a canvas to 256×192, fifteen colours and the
       attribute clash; an 8×8 face; keys 1 to 4), whose every gap is a separation finding | the owner, 28 November,
       evening (doc/design/direction-2026-11-28-spectrum.md (archived: docs-prune-2026-12-28))
-    Status: open · progress (29 Nov, spectrum-1129)
+    Spec: test/features/interface/spectrum-option.pin.test.ts
+    In: Interface › The Spectrum, a rendering of the main player
+    Test: is a row of Options, the engine's setting, whose taking makes the Spectrum the application's theme
+    Status: closed (31 Dec, register-1231): built, and played since: a rendering of the one player, from the engine's
+      frames alone. What is asked of it now is asked in rows of its own
     How: a rough, playable Spectrum is a rendering option of the main player (the owner, 29 November: "even a rough
       version of the zx spectrum client up and playable? Ideally just a rendering option in the main kyrie player"):
       Options' Rendering row (Painted / Spectrum), the engine's setting, makes the Spectrum the application's theme

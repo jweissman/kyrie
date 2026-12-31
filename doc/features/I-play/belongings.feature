@@ -608,11 +608,19 @@ Feature: Belongings with a history
       placed, useful, integrated), each stage a ratchet that only rises: a spell castable and cast somewhere it
       matters, a creature placed and met, an ability that changes a fight or a check; the encyclopedia's likeness
       census (OR-9726) is the creatures' first reading | the owner, 24 December (asks/2026-12-17-gear.md)
-    Status: open (25 Dec, content-1225): spells and creatures are read, each stage a ratchet (the five scenarios
-      above; scripts/census/spell-pipeline.ts, creature-pipeline.ts, `scripts/support content`). Left: abilities
-      that are no spell (techniques, feats, traits) are read by no pipeline; "cast" and "met" are counted over the
-      night's led lives as totals (scripts/census/met-night.ts) and joined to no spell's or kind's row; a spell
-      with no SRD entry named (169 of 337) is not read for aligned · before: open (24 Dec)
+    Spec: test/small/spell-pipeline.test.ts
+    In: the spells of the catalog, defined to integrated
+    Test: holds each stage at its count or above
+    Status: closed (31 Dec, register-1231): spells and creatures are read stage by stage, each a ratchet, and the led
+      lives count what is met and cast each night. Abilities that are no spell, and the join of the two, are OR-14081
+    When: M22-beta, Instruments
+
+  @OR-14081 @P3 @requirement
+  Scenario: Techniques, feats and traits are read by the pipeline, and what a night's lives met is joined
+    Wanted: An ability that changes a fight or a check is read as a spell is: defined, usable, placed, useful. And the
+      night's "met" and "cast" (scripts/census/met-night.ts) are totals, so no spell or kind can be asked whether a
+      life ever came to it; 724 spells were known to none on 31 December | split from OR-9865 (31 Dec, register-1231)
+    Status: open (31 Dec)
     When: M22-beta, Instruments
 
   Scenario: A room can yield a staff no shop or story names

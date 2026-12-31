@@ -321,7 +321,9 @@ Feature: Start-up and loading
       draft kept with the country for a company like one before, and the projection after an install reading again
       only the actors the installed modules can change; proved by test/country-kept and the start's play oracle
       | start2-1201, 1 Dec
-    Status: open (1 Dec)
+    Status: duplicate of OR-7850 (31 Dec, register-1231), which asks the same start for less and is read by the gate
+      each night (New life to first frame). It is not met: a life taken into a country kept in memory took 1.7 to 5.8
+      s to begin on a busy machine today
     When: M22-beta, startup
 
   Scenario: The pure interpreter begins a world in microseconds, and parses a small module in under five milliseconds

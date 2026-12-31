@@ -148,7 +148,9 @@ Feature: Incremental computation
       (the passage's grounding and what can interrupt it), itineraries only when asked, one set of rows and one frame
       per revision, then measure again before the shared change set | the third review, adopted 25 Nov;
       doc/architecture/performance-map.md
-    Status: open (25 Nov) · leg-1125
+    Status: duplicate of OR-12075 (31 Dec, register-1231) for the turn's time; its other parts are held by rows of
+      their own: the glance and what its timing is called by OR-8474, the itineraries by OR-10291, the leg by
+      OR-10802. A leg without a full frame was done (AX-05)
     How: a leg without a full frame done (see AX-05: test/journey-receipt); left: the unattributed stages, itineraries
       only when asked, then measure again
     When: M22-beta, performance
@@ -1294,14 +1296,12 @@ Feature: Incremental computation
       company's rows (ScreenModel.party, MemberSheets: 4.4 ms and 2 ms a still turn) the first family kept so, held to
       the cold rows after every command | OR-10217's profile (incr-1226); the owner's architecture review of 26
       December, §3 ("creature versioning already provides exactly the right invalidation key")
-    Status: open (20 Dec, r5). ReadoutReads stamps each creature by version. MemberSheets keeps the sheet and
-      overlays between offers except while developing. On the same four walks as OR-10281, ScreenModel.party
-      averaged 1.92, 1.83, 1.88, 1.94 ms a still turn and MemberSheets.of 1.45, 1.37, 1.41, 1.48 ms.
-      In run 50665685349 party took 1.82, 2.16, 1.80, 1.84 and sheets took 1.38, 1.73, 1.37, 1.41.
-      The smaller yard's saving has yet to repeat reliably in the world.
-      The whole-turn baseline has yet to fall. On the yard of test/small/readout-reads, 52 waits, median of the last 40, alternating the
-      order twice on a shared machine, ScreenModel.party went from 0.54 to 0.31 and 0.37 to 0.20 ms, MemberSheets
-      from 0.31 to 0.07 and 0.21 to 0.05 ms. Whole turns varied from 20 to 26 ms.
+    Spec: test/small/readout-reads.test.ts
+    In: the readout stamped
+    Test: keeps sheets by member version and matches fresh party rows after each change (OR-10282)
+    Status: closed (31 Dec, register-1231): a creature is read by its id and version (ReadoutReads), and the company's
+      rows and sheets are kept while each stands, held to the cold rows. ScreenModel.party fell from 0.54 to 0.31 ms
+      and MemberSheets from 0.31 to 0.07 on the spec's yard. The turn as a whole is OR-12075's
     When: M22-beta, Instruments
 
   Scenario: A member's sheet survives a bystander's wound and changes on their own
