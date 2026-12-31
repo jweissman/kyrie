@@ -1694,6 +1694,19 @@ Feature: Start-up and loading
       84, 317 and 448, 579, 95, 260; a1 1209, 814, 69, 338 and 448, 637, 90, 246. The baseline is the slower's (52992245339)
     When: M22-beta, Instruments
 
+  @OR-13911 @P2 @defect
+  Scenario: A fourth thing told of at one inn does not make its door wait
+    Wanted: Each new building, story or person that an innkeeper tells of is one more placement the inn's door needs. Kite's
+      has three (factors, arcology, greatabbey), and the press before takes along three at the most
+      (PendingPlacements.along): with a fourth it takes none, the door waits some 1.3 s in place of 0.2 for a hand that
+      presses at once, and no spec says so | split from OR-13910, 31 December
+    How: whoever adds a building told of near a first town reads how many wait at its inn. The mend is a limit by what a group
+      costs: the length of each placement's own rules, kept beside it as the world is assembled (LazyUnit), and a sum in
+      place of a count. The code of it is small; the limit is to be fitted on kite, whose three are to go, and on s0,
+      whose four (drover, collegerider, raiders, price) are not, and nobody has weighed those yet
+    Status: open (31 Dec)
+    When: M22-beta, Instruments
+
   @OR-13905 @P2 @requirement
   Scenario: Kite's first presses with no pause between them are quicker in sum, and none slower
     Wanted: Pressed with no pause at all, kite's four come to 3.6 s as they did, and its third is 314 ms for 157 (each the least of
