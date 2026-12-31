@@ -806,11 +806,11 @@ Feature: Aims and the gold thread
     Test: leads to someone it was only told would come, before other work, and says who and where
     Sources: OR-11544
 
-  Scenario: Somebody told of who is not where they were said to be is looked for there once, and the page leads there no more
+  Scenario: Somebody who has left the place where the company knew them to be is named on no page, and whoever is there is asked who would come
     Spec: test/small/told-and-gone.test.ts
     In: somebody told of who is not where they were said to be
-    Test: is looked for there once, and not again
-    Sources: OR-12948; DR-510
+    Test: is not named, and whoever is there is asked who would come
+    Sources: OR-14161; OR-12948; DR-510
 
   Scenario: A journey stopped short is gone on with after what the aim asks first where the company stands, which alone is gold
     Spec: test/village-crypt.test.ts

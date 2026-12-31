@@ -68,7 +68,7 @@ export class AimAgain {
   static hired(campaign: AimCase['campaign'], id: string, was: Waited): Hand | undefined {
     const here = was.dear && Knowing.here(campaign);
     const hand = here ? Outmatched.recourse(Undertakings.as(campaign, id), here)?.hand : undefined;
-    return hand && (hand.at === here || hand.by) ? hand : undefined;
+    return hand && !hand.gone && (hand.at === here || hand.by) ? hand : undefined;
   }
   // The one last set aside that waits no longer and has a step to take now, before the step of the aim followed
   // meanwhile, and why. Taken up by the player's own press (HeldActs.follow), never for them.
