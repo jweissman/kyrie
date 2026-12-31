@@ -1149,7 +1149,7 @@
     "test/small/prose-lint.test.ts": 151,
     "test/small/purchase-compare.test.ts": 2,
     "test/small/purse-shown.test.ts": 3,
-    "test/small/push-lane.test.ts": 742,
+    "test/small/push-lane.test.ts": 59,
     "test/small/put-in-held.test.ts": 207,
     "test/small/put-on-shelf.test.ts": 95,
     "test/small/put-question-lint.test.ts": 1,
@@ -1614,6 +1614,7 @@
     "test/small/yard.test.ts": 719,
     "test/small/zx-depth-said.test.ts": 9,
     "test/small/zx-light.test.ts": 105,
-    "packages/kyr-cartographer/test/plan-stops.test.ts": 90
+    "packages/kyr-cartographer/test/plan-stops.test.ts": 90,
+    "test/small/page-imports.test.ts": 143
   }
 }

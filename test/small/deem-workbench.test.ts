@@ -5,7 +5,7 @@ import { join } from 'node:path';
 import { DeemWorkbench } from '../../src/cli/deem-workbench';
 import { WorkbenchSources } from '../../src/cli/workbench-sources';
 import { WorkbenchStudy, type Study } from '../../src/cli/workbench-study';
-import { GenerationSetting } from '../../src/canon/generation-setting';
+import { GenerationRecords } from '../../src/canon/generation-records';
 
 // The Deem workbench (BRIEF §7): settlements drawn by seed as a player meets them, judged with a reason, drawn again
 // by the same seeds after the data is revised, each verdict said to stand or to have been revised; where a field came
@@ -52,7 +52,7 @@ describe('the Deem workbench', () => {
       town(3, 'the Blue Boar')] } as unknown as Study)).toEqual(['one country: inn "unicorn" in #1, #2']);
     // Every template of the setting runs alone since its inputs have their defaults (3 December): the settlement
     // had wanted #_index given.
-    const blind = Object.keys(GenerationSetting.templates).map(t => [t, WorkbenchSources.blind(t)]);
+    const blind = Object.keys(GenerationRecords.templates).map(t => [t, WorkbenchSources.blind(t)]);
     expect(blind.filter(([, said]) => said !== 'runs alone')).toEqual([]);
   });
 });

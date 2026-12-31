@@ -7,6 +7,9 @@ import { EngineWatchdog, type Watched } from './engine-watchdog';
 // watchdog reads of it (Watched).
 interface Waiting extends Watched { resolve: (value: unknown) => void; reject: (error: Error) => void; sent: number }
 
+// Something the engine said, for whoever it is for, or why it could not be told.
+interface Telling { told: () => void; failed: (error: Error) => void }
+
 // The page's side of the engine: requests go to the worker and come back as promises; frames, saves and progress
 // the engine sends of its own accord go to the listener.
 // The engine is its own script beside the page's (engine.js, see src/cli/site-build.ts), never inside it: inside, its
@@ -29,6 +32,9 @@ export class EngineClient {
     try { this.started(new Worker(EngineClient.script)); } catch { EngineClient.drawn(this.read); }
   }
   static readonly script = 'engine.js';
+  // What the page waits for before it is told a thing of the engine's own accord, or the answer to a request of this
+  // kind (the rules' tables: PageRules); nothing, where nothing is given.
+  static before?: (kind?: string) => Promise<void> | undefined;
   // The worker the page's first words of script began at its first paint (SiteBuild.early), by its name on the window,
   // and the mark it bears where it could not load; taken up once, where it loaded.
   static readonly begun = 'kyrieWorker';
@@ -41,7 +47,7 @@ export class EngineClient {
     return w;
   }
   // Once the page has drawn its first frame (two frames on, then a turn of the loop: the title is up).
-  private static drawn(then: () => void) {
+  static drawn(then: () => void) {
     requestAnimationFrame(() => requestAnimationFrame(() => setTimeout(then, 0)));
   }
   // What is asked while a start whose first frame is already drawn is still being answered (see start): held, in order.
@@ -119,7 +125,11 @@ export class EngineClient {
     if (message.kind === 'beat') { return; }
     if (message.kind === 'flight') { FlightRecorder.worker(message); return; }
     if (message.kind === 'frame') { this.waiting.forEach(w => { w.framed = true; }); FlightRecorder.record({ e: 'frame' }); }
-    if (message.kind !== 'reply') { this.listener(message); return; }
+    if (message.kind !== 'reply') {
+      if (message.kind === 'progress') { this.listener(message); return; }
+      this.tell({ told: this.listener.bind(this, message), failed: EngineClient.unread });
+      return;
+    }
     FlightRecorder.record({ e: message.error === undefined ? 'answered' : 'failed', id: message.id });
     const waiting = this.waiting.get(message.id);
     this.waiting.delete(message.id);
@@ -129,9 +139,27 @@ export class EngineClient {
       const [received, replied] = message.at;
       Timings.crossed({ to: received - waiting.sent, worker: replied - received, back: EngineClient.now() - replied });
     }
-    if (message.error !== undefined) { waiting?.reject(new Error(message.error)); }
-    else { waiting?.resolve(message.value); }
+    if (message.error !== undefined) { waiting?.reject(new Error(message.error)); return; }
+    if (!waiting) { return; }
+    this.tell({ told: waiting.resolve.bind(waiting, message.value), failed: waiting.reject }, waiting.kind);
   };
+  // What came before the page could be told it, in the order it came: told each in a turn of its own, as messages are,
+  // so that whoever was answered has done with the answer before the next is told.
+  private readonly due: Telling[] = [];
+  private tell(telling: Telling, kind?: string): void {
+    const before = EngineClient.before?.(kind);
+    if (!before && !this.due.length) { telling.told(); return; }
+    this.due.push(telling);
+    if (this.due.length === 1) { void this.telling(before); }
+  }
+  private async telling(before?: Promise<void>): Promise<void> {
+    try { await before; } catch (error) { this.due.splice(0).forEach(d => { d.failed(error as Error); }); return; }
+    while (this.due.length) {
+      this.due[0]!.told();
+      await new Promise(resolve => { setTimeout(resolve, 0); });
+      this.due.shift();
+    }
+  }
   // A worker that fails to start or throws outside a request fails whatever is waiting on it.
   private readonly failed = (event: ErrorEvent) => {
     const error = new Error(event.message || 'The engine stopped');

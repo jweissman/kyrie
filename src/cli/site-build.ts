@@ -56,6 +56,9 @@ export class SiteBuild {
     { name: 'data-parsed', setup: ScriptText.parsed }];
   // And the engine's, without the authored files' texts (engine, below).
   static readonly engines = [{ name: 'files-apart', setup: ScriptText.apart }, ...SiteBuild.browser];
+  // And the page's, without the grammars its engine reads with.
+  static readonly pages = [{ name: 'grammars-apart', setup: ScriptText.grammars },
+    { name: 'tables-apart', setup: ScriptText.tabled }, ...SiteBuild.browser];
   // The engine runs in a worker, from a script of its own beside the page's (see EngineClient and worker()).
   // And beside it the authored files' texts (AuthoredTexts, OR-13481), a script it names by its own stamp, so that an
   // engine reads none but those it was built with, whichever build the site has since become.
@@ -101,18 +104,21 @@ export class SiteBuild {
   static async reader(out: string, minify = true, dirs: string[] = []) {
     const built = await this.engine(minify, dirs), engine = SiteBuild.worker(built.engine, built.at);
     // Not those of the build before, where one is made over another (an author's preview).
-    for (const old of (await readdir(out)).filter(f => /^texts-\w+\.js$/.test(f))) { await rm(join(out, old)); }
+    const before = (await readdir(out)).filter(f => /^(?:texts|tables)-\w+\.js$/.test(f));
+    for (const old of before) { await rm(join(out, old)); }
     await writeFile(join(out, built.at), built.texts);
     await writeFile(join(out, 'engine.js'), engine);
     const result = await Bun.build({ entrypoints: [join(this.root, 'web/reader/reader-main.tsx')], target: 'browser',
       format: 'iife', outdir: out, naming: 'mono.js', minify, sourcemap: minify ? 'linked' : 'none',
-      plugins: SiteBuild.browser,
+      plugins: SiteBuild.pages,
       // The same content hash as its engine's, which the first frames kept beside the site are taken by (KeptStart).
       define: { 'process.env.NODE_ENV': '"production"', KYRIE_COMMIT: JSON.stringify(SiteBuild.commit()),
         KYRIE_CONTENT: JSON.stringify(StartSnapshotFiles.hash(this.root)),
         KYRIE_ATLAS: JSON.stringify(BuiltAtlas.written()),
+        KYRIE_TABLES: JSON.stringify(SiteBuild.tablesAt()),
         KYRIE_DEV: JSON.stringify(!minify) } });
     if (!result.success) { throw new AggregateError(result.logs, 'Reader build failed'); }
+    const tables = await this.tables(out);
     const board = await Bun.build({ entrypoints: [join(this.root, 'web/reader/board/board-main.ts')], target: 'browser',
       format: 'iife', outdir: out, naming: 'board.js', minify, plugins: SiteBuild.browser });
     if (!board.success) { throw new AggregateError(board.logs, 'Board build failed'); }
@@ -124,7 +130,20 @@ export class SiteBuild {
     const ay = await Bun.build({ entrypoints: [join(this.root, 'web/reader/spectrum/ay-worklet.ts')], target: 'browser',
       format: 'esm', outdir: out, naming: 'ay.js', minify });
     if (!ay.success) { throw new AggregateError(ay.logs, 'Sound build failed'); }
-    return result.outputs.reduce((sum, o) => sum + o.size, engine.length + built.texts.length);
+    return result.outputs.reduce((sum, o) => sum + o.size, engine.length + built.texts.length + tables);
+  }
+  // The rules' tables beside the page's script (web/page-rules.ts), named by what is in them, so that a page reads none
+  // but those it was built with. Their name is as long as what stood for it in the script, whose map is still true.
+  private static async tables(out: string): Promise<number> {
+    const page = join(out, 'mono.js'), script = await readFile(page, 'utf8');
+    const text = await ScriptText.tables(script);
+    const at = SiteBuild.tablesAt(new Bun.CryptoHasher('sha256').update(text).digest('hex'));
+    await writeFile(join(out, at), text);
+    await writeFile(page, script.replaceAll(SiteBuild.tablesAt(), at));
+    return text.length;
+  }
+  private static tablesAt(hash = BuildStamp.placeholder): string {
+    return `tables-${hash.slice(0, BuildStamp.placeholder.length)}.js`;
   }
   // The engine's script: run where it is a worker's (served, the worker loads it by its address); read in as a script
   // by a page from file://, it only names its body, which the page starts a worker from, and its texts (see

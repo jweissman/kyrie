@@ -1,5 +1,6 @@
 import { readdirSync, readFileSync } from 'node:fs';
 import { join, relative } from 'node:path';
+import { GenerationRecords } from '../canon/generation-records';
 import { Content } from '../content';
 import { WorldAssembler } from '../world/world-assembler';
 import { RegionUndertown } from '../world/region-undertown';
@@ -94,9 +95,13 @@ export class WorkbenchSources {
   }
   static deem(template: string, seed: string, n: number, given: Record<string, string>): Sample[] {
     return Array.from({ length: n }, (_, i) => {
-      const key = `${seed}-${i}`, made = new Content(key).generate(template, given) as Record<string, unknown>;
+      const key = `${seed}-${i}`, made = this.generated(key, template, given) as Record<string, unknown>;
       return { n: i + 1, key, fields: this.flat(made), context: given };
     });
+  }
+  // Drawn with the records of the feats and spells, which are an author's to draw from.
+  private static generated(key: string, template: string, given: Record<string, string>): unknown {
+    return GenerationRecords.within(() => new Content(key).generate(template, given));
   }
   static kyrt(file: string, seed: string, n: number, given: Record<string, string>): Sample[] {
     const template = KyrTemplates.parse(readFileSync(file, 'utf8'));
@@ -119,7 +124,7 @@ export class WorkbenchSources {
     // Deem warns of each expression that fails before it throws; the workbench says it once, in its own words.
     const { warn, error } = console;
     console.warn = console.error = this.quiet;
-    try { new Content('browse').generate(template, {}); return 'runs alone'; } catch (e) {
+    try { this.generated('browse', template, {}); return 'runs alone'; } catch (e) {
       const said = e instanceof Error ? e.message : String(e);
       const wants = /Undefined variable: (\w+)/.exec(said)?.[1], table = /Table not found: (\w+)/.exec(said)?.[1];
       return wants ? `wants #${wants} given (--given ${wants}=…)` : table ? `names a table there is none of: ${table}`

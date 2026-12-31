@@ -10,7 +10,7 @@ import type { Choice } from '../../../src/presentation/choice-list';
 import type { SceneSubject } from '../../../src/presentation/scene';
 import { Typography } from '../../../src/presentation/typography';
 import { Scenery } from '../../../src/ui/scenery';
-import { Canon } from '../../../src/canon/canon';
+import vocabulary from '../../../data/catalog/vocabulary.json';
 import type { ReaderApp } from '../reader-app';
 import { BoardField } from '../board-field';
 import { MapView } from '../map-view';
@@ -319,7 +319,7 @@ export class WorldStage {
   // sure after the last (Effects.apply's flee).
   static flight(): string {
     const said = ['none', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten'];
-    const tries = Canon.rules.combat.flee.map(t => {
+    const tries = vocabulary.combat.flee.map(t => {
       const sides = Number(t.die.replace(/^1d/, ''));
       return t.atMost * 2 === sides ? 'an even chance' : `${said[t.atMost] ?? t.atMost} in ${said[sides] ?? sides}`;
     });

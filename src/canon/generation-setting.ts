@@ -14,14 +14,11 @@ import personaTables from '../../data/generation/tables/persona.json';
 import encounterTables from '../../data/generation/tables/encounters.json';
 import treasureTemplates from '../../data/generation/templates/treasure.json';
 import stoneTables from '../../data/generation/tables/stones.generated.json';
-import featTables from '../../data/generation/tables/feats.generated.json';
-import featTemplates from '../../data/generation/templates/feats.json';
-import spellTables from '../../data/generation/tables/spells.generated.json';
-import spellTemplates from '../../data/generation/templates/spells.json';
 import { LootTables } from './loot-tables';
 
 // Kyr's Deem setting, split by domain (who a creature is drawn as, names, places) as the Deem CLI reads the folder:
-// each file adds tables or templates, and no name may be defined twice.
+// each file adds tables or templates, and no name may be defined twice. The records of the feats and spells are its
+// authors' alone, and are not among these (GenerationRecords).
 export class GenerationSetting {
   static merge<T extends object>(...parts: T[]): T {
     const merged: Record<string, unknown> = {};
@@ -38,8 +35,6 @@ export class GenerationSetting {
   static readonly tables = GenerationSetting.merge<Record<string, unknown>>(creatureTables, nameTables,
     placeTables, tradeTables, peopleTables, ecologyTables, faithTables, weatherTables, personaTables,
     encounterTables,
-    featTables,
-    spellTables,
     GenerationSetting.orsino(), LootTables.table(), stoneTables,
     GenerationSetting.tablesOf(backgroundTables)) as typeof creatureTables
     & typeof nameTables & typeof placeTables & typeof tradeTables;
@@ -55,6 +50,6 @@ export class GenerationSetting {
     return tables;
   }
   static readonly templates = GenerationSetting.merge<Record<string, unknown>>(creatureTemplates,
-    placeTemplates, treasureTemplates, featTemplates, spellTemplates) as typeof creatureTemplates
+    placeTemplates, treasureTemplates) as typeof creatureTemplates
       & typeof placeTemplates;
 }

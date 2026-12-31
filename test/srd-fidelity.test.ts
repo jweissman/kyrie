@@ -6,7 +6,7 @@ import { Canon } from '../src/canon/canon';
 import { CreatureFidelity } from '../src/cli/srd-creature-fidelity';
 import { SpellFidelity } from '../src/cli/srd-spell-fidelity';
 import { SrdFidelityReport } from '../src/cli/srd-fidelity-report';
-import { Content } from '../src/content';
+import { Content } from '../src/content'; import { GenerationRecords } from '../src/canon/generation-records';
 import concordance from '../data/sources/srd35/concordance.json';
 import type { Encounters } from '../src/cli/srd-encounters';
 import { AtomicFile } from '../src/cli/atomic-file';
@@ -138,10 +138,10 @@ describe('the SRD fidelity census', () => {
     expect(records.find(r => r.id === 'mages-disjunction')?.missing).toContain('effect.dispel.item');
     expect(records.find(r => r.id === 'true-resurrection')).toMatchObject({ grade: 'E3', mapped: 'true_resurrection', missing: [] });
     expect(records.find(r => r.id === 'heal-mass')).toMatchObject({ grade: 'E3', mapped: 'mass_heal', missing: [] });
-    expect(new Content('spell:fireball').generate('srd_spell_record', { id: 'fireball' }))
-      .toMatchObject({ id: 'fireball', family: 'damage', mapped: 'fireball', grade: 'E3' });
-    expect(new Content('spell:local-fireball').generate('local_spell_record', { id: 'fireball' }))
-      .toMatchObject({ id: 'fireball', localId: 'fireball', tradition: 'arcane', srd: 'fireball' });
+    const made = GenerationRecords.within(() => ['srd', 'local'].map(of => new Content(`spell:${of}`)
+      .generate(`${of}_spell_record`, { id: 'fireball' })));
+    expect(made).toMatchObject([{ id: 'fireball', family: 'damage', mapped: 'fireball', grade: 'E3' },
+      { id: 'fireball', localId: 'fireball', tradition: 'arcane', srd: 'fireball' }]);
   });
   it('distinguishes a missing cleric lesson from a missing spell', () => {
     const prayers = SrdManifest.book('divine');
@@ -213,10 +213,10 @@ describe('SRD fidelity reports', () => {
         id, grade: 'E1', mapped: [{ source: 'mercy', id: local, fidelity: 'adapted' }]
       });
     }
-    expect(new Content('feat:weapon-focus').generate('srd_feat_record', { id: 'weapon-focus' }))
-      .toMatchObject({ id: 'weapon-focus', family: 'combat', grade: 'E1' });
-    expect(new Content('feat:mercy-focus').generate('local_feat_record', { id: 'mercy:focus_?w' }))
-      .toMatchObject({ id: 'mercy:focus_?w', localId: 'focus_?w', source: 'mercy', srd: ['weapon-focus'] });
+    const made = GenerationRecords.within(() => [['srd', 'weapon-focus'], ['local', 'mercy:focus_?w']].map(([of, id]) =>
+      new Content(`feat:${of}`).generate(`${of}_feat_record`, { id: id! })));
+    expect(made).toMatchObject([{ id: 'weapon-focus', family: 'combat', grade: 'E1' },
+      { id: 'mercy:focus_?w', localId: 'focus_?w', source: 'mercy', srd: ['weapon-focus'] }]);
     expect(manifest.locals.find(local => local.source === 'mercy' && local.id === 'greater_focus_?w')?.srd)
       .toEqual(['greater-weapon-focus']);
   });
