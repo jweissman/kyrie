@@ -1518,6 +1518,13 @@ Feature: Testing instruments
       (asks/2026-12-31-clear-signalling.md, DR-681)
     How: one without an id goes by its capability and its title; the census takes them in; and what `hs readiness` then says is
       read again beside our own feature map
+    Spec: test/small/haystack.test.ts
+    In: haystack
+    Test: hands haystack every met scenario, with a number or by its title, as proved and as delivered
+    Status: closed (31 Dec, signals-1231): one with no number is known by its capability and title, and a claim proved
+      in several files is one. `hs readiness` said 7 of 208 capabilities ready, 120 unstarted and 76 partial; it says 58
+      of 255, 56 and 140. It cannot count one release's rows apart from a later one's, which is for haystack to add
+    When: M22-beta, Instruments
 
   @OR-14040 @P2 @defect
   Scenario: The warrior's golden walk goes on past its thirtieth line

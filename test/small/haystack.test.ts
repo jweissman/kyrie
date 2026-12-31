@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'bun:test';
+import { FeatureFiles } from '../../scripts/features/file';
 import { Haystack } from '../../scripts/haystack';
 import { FeatureCoverage } from '../../scripts/features/coverage';
 import { SpecAudit } from '../../scripts/spec-audit';
@@ -40,6 +41,19 @@ describe('haystack', () => {
       proofs: expect.any(Number), census: expect.any(Number), ratchets: expect.any(Number) }));
   });
 
+  // Left out for want of a number, 2,494 of 3,494 had made `hs readiness` call 64 capabilities unstarted that have
+  // something proved (OR-14103).
+  it('hands haystack every met scenario, with a number or by its title, as proved and as delivered', () => {
+    const ran = Bun.spawnSync(['bun', 'scripts/haystack-provider.ts']).stdout.toString();
+    const { items, pins } = JSON.parse(ran) as { items: { id: string; state: string }[];
+      pins: { id: string; capability: string; proofs: { test: string }[] }[] };
+    const proved = new Set(pins.flatMap(p => p.proofs.map(at => `${p.capability}: ${at.test}`)));
+    const met = Haystack.bronze().files.flatMap(f => f.scenarios.filter(FeatureFiles.met)
+      .map(s => `${f.capability}: ${FeatureFiles.named(s)}`));
+    expect(met.filter(said => !proved.has(said))).toEqual([]);
+    const closed = new Set(items.filter(item => item.state === 'closed').map(item => item.id));
+    expect(pins.filter(p => p.id.includes('/') && !closed.has(p.id)).map(p => p.id)).toEqual([]);
+  });
   it('finds and parses every JSON ratchet source', () => {
     const sources = Haystack.ratchetSources();
     expect(sources.some(r => r.path === 'ratchets.json')).toBe(true);
