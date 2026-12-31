@@ -5137,6 +5137,24 @@ new company will see for some while, and it can be taken back in one phrase (`{a
 
 Adds to: DR-397, DR-673. Rows: OR-14041, OR-13999.
 
+### DR-657 · A share is asked over the first coin brought home, and of that coin too · 2026-12-31 · active
+
+DR-673 has whoever is hired raise a share after a night's rest from the fourth day. Of three lives read to 160 presses none
+came to a third day, and a week is some five hundred. And a yes cost nothing that could be seen: it was a part of coin not yet
+found. Nothing was at stake (OR-13999, OR-13781).
+
+- **The first time the company is home with 24 coin or more come in since the hiring,** they ask then, as it lies counted out:
+  "'73 coin of that would be an equal share.'" The fourth day stands for a company that has brought home less.
+- **A yes is paid there and then,** and its row says how much. So the coin that would buy plate goes to a hand, or the
+  hand goes when the week is out.
+- **The coin spent first, a yes may be past paying,** and is not offered until it can be paid. The question is still put once.
+- **One who has said they go on for nothing asks for none of it** (DR-656).
+
+Trade-off: the owner's "after a few days" is sooner than that for a company that does well. It can be taken back in one rule
+(`raises_share_home`).
+
+Adds to: DR-673. Rows: OR-14043, OR-13781, OR-13996.
+
 ### DR-660 · An achievement is written first as what it asks of the game; a number reached is not one · 2026-12-30 · active
 
 The owner, 30 December: "Just an idea for some more experience/feature pins", with a catalogue of achievements proposed and six
