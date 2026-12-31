@@ -15,12 +15,26 @@ export class ProcessAsks {
   // Whether an act, as offered, would bring one such story to an end (ProcessEnds).
   static answers(at: ProcessSource, action: Operator): boolean {
     const story = action.identity?.installation;
-    return !!story && this.asked(at).has(story) && ProcessEnds.ending(at, action);
+    return !!this.put(at, action) || !!story && this.asked(at).has(story) && ProcessEnds.ending(at, action);
+  }
+  // Or a question one of them has put with no story of its own (asks, people.kyr's: a share in place of a wage), by
+  // any act said to them that reads it: who has put it. On kite one had asked for a share, and none of the four rows
+  // of the page was to answer her (OR-13996).
+  private static put(at: ProcessSource, { speaker, requires }: Operator): string | undefined {
+    const { world, playerActor: company } = at;
+    if (!speaker || !company || !world.relates('asks') || !world.relates('travelsWith')) { return undefined; }
+    let reads = false;
+    ModuleWriter.conditionCalls(requires, c => { reads ||= c.name === 'asks' && c.args[0] === speaker; return c; });
+    return reads && ['asks', 'travelsWith'].every(n => world.test(ModuleWriter.call(n, speaker, company)))
+      ? speaker : undefined;
   }
   // Where such an answer stands: here, where it was asked, and how many minutes are left to the hour it is wanted by
   // (favourBy, bonds.kyr's; a watch is ten).
   static stands(at: ProcessSource, action: Operator): Asking | undefined {
     if (!this.answers(at, action)) { return undefined; }
+    const put = this.put(at, action);
+    // Put to the company wherever it goes, and at no hour: it is led to as one asked again is.
+    if (put) { return { here: false, by: put, again: true }; }
     const { world, playerActor: company } = at, asks = this.cores(at.module).filter(c =>
       c.story === action.identity!.installation);
     const by = !world.relates('askedFavour') ? undefined : asks.flatMap(c => c.of).find(who =>

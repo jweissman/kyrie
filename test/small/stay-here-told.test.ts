@@ -1,6 +1,10 @@
 import { describe, expect, it } from 'bun:test';
 import { Tiny } from '../support/tiny';
 import { HeroPage } from '../../src/frame/hero-page';
+import { MenuTree } from '../../src/frame/menu-tree';
+import { PlaceQuestion } from '../../src/frame/place-question';
+import { Narrator } from '../../src/presentation/narrator';
+import { ScreenModel } from '../../src/ui/screen-model';
 import { PartyAside } from '../../src/creation/party-aside';
 import { Companions } from '../../src/process/companions';
 import type { Bargain } from '../../src/presentation/campaign-reading';
@@ -55,6 +59,10 @@ class Hire {
     expect(this.told(t)).toMatch(words);
     return (t.campaign.readout.elapsed - from) / 6;
   }
+  static rows(t: Tiny) {
+    const screen = ScreenModel.build(t.campaign), told = { screen, leaf: Narrator.leaf(t.campaign, screen) };
+    return PlaceQuestion.of({ ...told, menu: MenuTree.of(told) })!.rows;
+  }
   static page(t: Tiny, part?: string) {
     t.look();
     return HeroPage.of(t.screen, t.screen.party.find(m => m.terms)?.id ?? t.screen.waiting?.[0]?.id, part)!;
@@ -79,7 +87,9 @@ describe('somebody hired for a week', () => {
     const asked = await Hire.until(t, /I would sooner have an equal share/);
     expect(asked).toBeGreaterThanOrEqual(72);
     expect(asked).toBeLessThan(96);
-    await t.play('Say that it was for the week');
+    // Asked, the answers are a press from the page of the place, in his talk, which says that he waits for one.
+    expect(Hire.rows(t).map(r => [r.label, r.note])).toContainEqual(['Talk to Giles Marsh', 'waits for your answer']);
+    await t.play('Hold Giles Marsh to the week');
     const left = await Hire.until(t, /That is the week.* leaves the company/);
     expect(asked + left).toBeGreaterThanOrEqual(168);
     expect(t.journey.taken.filter(s => /equal share/.test((s as unknown as { page: string }).page))).toHaveLength(1);

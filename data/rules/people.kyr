@@ -156,7 +156,7 @@ Module world_people "Company and intention" {
       If settled(site), Assert hiredAt(recruit, site). }
   }
   // What one who goes by the week asks at a rest (raises_share), answered.
-  Action grant_share(actor: group, retainer: group, site: place) "Agree to a share" {
+  Action grant_share(actor: group, retainer: group, site: place) "Give {retainer} an equal share" {
     Speaker retainer.
     Time 1 minute.
     Description "An equal part of all the coin you come by from now on, and six coin at parting.".
@@ -166,7 +166,7 @@ Module world_people "Company and intention" {
       Set purseShared(actor) to quantity(actor, gold). }
     Result "'Then I am not hired,' says {retainer}. 'I am in it.'".
   }
-  Action refuse_share(actor: group, retainer: group, site: place) "Say that it was for the week" {
+  Action refuse_share(actor: group, retainer: group, site: place) "Hold {retainer} to the week" {
     Speaker retainer.
     Time 1 minute.
     Description "They stay until the week is out, and then go.".
