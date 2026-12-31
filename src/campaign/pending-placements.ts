@@ -375,7 +375,7 @@ export class PendingPlacements {
   // cannot answer as the world installed whole did (their people acting on goals of their own are caught up by their
   // planner: the brood's Garth); a pressure falls due by the clock; or a rule of theirs says what it says wherever the
   // company is (the arcology's winches, heard from the first inn), which a world holding them back would not say. Read
-  // of a world they are installed in (test/lazy-placements-s0 holds every scenario marked lazy to it).
+  // of a world they are installed in (test/more-countries holds every scenario marked lazy to it).
   static unfit(campaign: Campaign, modules: readonly string[]): string[] {
     const own = modules.map(id => `${id}__`), rules = campaign.module.rules ?? [];
     const installed = campaign.installations.filter(m => modules.includes(m.id));

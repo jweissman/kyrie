@@ -1,78 +1,17 @@
 import { describe, expect, it } from 'bun:test';
-import { NodeBundleSource } from '../src/campaign/node-bundle-source';
 import { PendingPlacements } from '../src/campaign/pending-placements';
 import { PlayTool } from '../src/cli/play-tool';
 import { PresenterNode } from '../src/presentation/presenter-graph';
 import { ProcessNeeds, type Waited } from '../src/process/process-needs';
-import { Creation } from '../web/engine/creation';
-import { DrawnWorld } from '../src/composition/drawn-world';
-import { PlaySession } from '../src/session/play-session';
 import { LazyProof } from './support/lazy-proof';
 import { WalkedFaces } from './support/walked-faces';
-import { Played } from './support/played';
-
-// s0 begun eagerly and lazily (PendingPlacements, lazy-provinces.md's proof on a world): the lazy life installs none
-// of the first country's placements its scenarios let wait (the factors, the players, the brood, the tower, the
-// arcology, the howe, the keep, the fellowship and the road to the abbey, their words anchored by OR-1821, all two
-// hexes or more from the first inn; the walk, which eats at the inns of four towns wherever the company is, waits only
-// to its day, where the first frame is waited for, and is installed here: OR-13906; the circus, the den and the drover,
-// marked too, are near enough or imported, and installed), each of them fit to wait (PendingPlacements.unfit: no one of
-// theirs acting on goals that ask after the company, no pressure, nothing said wherever the company is); two hundred
-// hours in the first town are
-// the same to the company in both lives, step by step; and at 0, 30, 100 and 200 hours each held back, taken up then
-// in a copy of the lazy life, holds what the world installed whole holds, caught up through the watches it waited, its
-// people by their planner (CampaignTick.caughtUp, OR-1822: the brood's Garth has burnt the hollow out by the hundredth
-// hour, and the howe's levy is dead after its raid by the two hundredth). Two s0 starts and their walk: CI's, not the
-// push lane's.
-const seed = 's0', source = NodeBundleSource.shared, marks = [0, 30, 100, 200];
-class LazyS0 {
-  static start(lazy: boolean): Promise<PlaySession> {
-    const party = [{ name: 'Wenna', raceId: 'human', classId: 'warrior', rolled: Creation.rolled(seed, 'warrior') }];
-    return DrawnWorld.start(seed, { party, origin: 'wanderer', ...lazy ? { lazy: true } : {} }, source);
-  }
-  // Each held back taken up in a copy of the lazy life (so that the life goes on holding them), against the eager.
-  static async taken(eager: PlaySession, lazy: PlaySession, hours: number) {
-    const copy = PlaySession.resume(lazy.checkpoint());
-    for (const p of [...PendingPlacements.held(copy.campaign)]) {
-      const ids = p.requests.map(r => r.id);
-      await PendingPlacements.needed(copy.campaign, ids, source);
-      expect([hours, p.id, LazyProof.owned(copy.campaign, ids)])
-        .toEqual([hours, p.id, LazyProof.owned(eager.campaign, ids)]);
-    }
-    expect(PendingPlacements.held(copy.campaign)).toEqual([]);
-  }
-}
-describe('s0, its far placements held back', () => {
-  it('installs none of them, is the same to the company meanwhile, and each is, taken up, what it would have been', async () => {
-    const eager = await LazyS0.start(false), lazy = await LazyS0.start(true);
-    const held = PendingPlacements.held(lazy.campaign).map(p => p.id);
-    // Those who tell of the raiders in the inns further on wait too, however many inns the world drew them in.
-    const teller = /^raidersWord\d+Teller\d+$/, tellers = held.filter(id => teller.test(id));
-    expect(held.filter(id => !teller.test(id))).toEqual(['factors', 'players', 'broodhollow', 'unquiettower',
-      'arcology', 'boundhowe', 'silentlord', 'fellowship', 'greatabbey']);
-    expect(tellers).toEqual(eager.campaign.installed.filter(id => teller.test(id)));
-    expect(tellers.length).toBeGreaterThan(0);
-    expect(lazy.campaign.installed.filter(id => LazyProof.pending(lazy.campaign).includes(id))).toEqual([]);
-    for (const p of PendingPlacements.held(lazy.campaign)) {
-      expect([p.id, PendingPlacements.unfit(eager.campaign, p.requests.map(r => r.id))]).toEqual([p.id, []]);
-    }
-    expect(LazyProof.seen(lazy)).toEqual(LazyProof.seen(eager));
-    for (let h = 0; h <= marks.at(-1)!; h++) {
-      if (marks.includes(h)) { await LazyS0.taken(eager, lazy, h); }
-      if (h === marks.at(-1)) { break; }
-      const a = await Played.perform(eager, 'wait_hour(party)'), b = await Played.perform(lazy, 'wait_hour(party)');
-      expect([h, LazyProof.seen(lazy, b)]).toEqual([h, LazyProof.seen(eager, a)]);
-    }
-    expect(PendingPlacements.held(lazy.campaign).map(p => p.id)).toEqual(held);
-  }, 600000);
-});
 
 // Every face the golden walk shows is the same whether its far placements are held back and taken up late or the
 // world is installed whole, and no one's face changes on the way (OR-8742: the traveller recruited in the first
 // taproom had changed face when the tinkers far off were taken up, Sittings painting the placed people a placement
 // brought before every unplaced one met earlier). A placement that may wait is painted after everyone else, from what
-// they leave (PendingPlacements.mayWait, the state's `waits`). Two walks of the golden walk, Iscoed's (kept in this
-// file, beside s0's, so that no new file starts a whole world): CI's, not the push lane's.
+// they leave (PendingPlacements.mayWait, the state's `waits`). Two walks of the golden walk, Iscoed's (s0's two
+// hundred hours, held back and whole, are the week's: test/more-countries): CI's, not the push lane's.
 // And the far kits that may wait (KitManifest.lazy, OR-7850: the tinkers of the other towns, 6 to 21 hexes off)
 // are held back from the golden walk's life, each fit to wait in the world installed whole; the walk is
 // the same to the company step by step, its rows, its words and its faces; and each taken up on the way (at s5 and

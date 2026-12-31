@@ -2,10 +2,11 @@ import { describe, expect, it } from 'bun:test';
 import { CoastLed } from './support/coast-led';
 import { DeclaredAsValues } from './support/declared-as-values';
 import type { Page } from './support/page-census';
+import { LazyS0 } from './support/lazy-s0';
 import { PageKinds } from './support/page-kinds';
 import { PageWalks } from './support/page-walks';
 
-// The week's (test/lanes.json): what three specs of the night hold of a country or two, held of more.
+// The week's (test/lanes.json): what four specs of the night hold of a country or two, held of more.
 // - test/generated-ir, over kite and a1 each night.
 describe('a drawn country\'s declarations made as values', () => {
   it('makes the module and the game the text makes, in six countries more', async () => {
@@ -33,4 +34,9 @@ describe('every page of three lives more, by its kind', () => {
     // The one page let by is of the night's lives, so none is of these.
     PageKinds.held(walked, ['rest', 'self', 'lens', 'talk'], 0);
   });
+});
+// - test/lazy-placements, of a small world each night; here of s0 over two hundred hours.
+describe('s0, its far placements held back', () => {
+  it('installs none of them, is the same to the company meanwhile, and each is, taken up, what it would have been',
+    () => LazyS0.held(), 600000);
 });

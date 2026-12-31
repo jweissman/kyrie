@@ -98,12 +98,14 @@
    ]
   },
   "test/more-countries.test.ts": {
-   "why": "what three specs of the night hold of a country or two, held of more: six countries' declarations made as values, every life of a second coast led into its deep, and three more lives' every page counted (some six minutes)",
+   "why": "what four specs of the night hold of a country or two, or of a small world, held of more: six countries' declarations made as values, every life of a second coast led into its deep, three more lives' every page counted, and s0's far placements held back for two hundred hours (some five minutes)",
    "nightly": [
     "test/generated-ir.test.ts",
     "test/features/world/gold-to-the-deep.pin.test.ts",
     "test/first-deep-held.test.ts",
-    "test/one-menu-census.test.ts"
+    "test/one-menu-census.test.ts",
+    "test/lazy-placements.test.ts",
+    "test/held-answers.test.ts"
    ]
   }
  }
