@@ -1481,7 +1481,11 @@ Feature: Testing instruments
       (asks/2026-12-31-short-readings-and-packages.md, DR-679)
     How: the cheap numbers first, read by one command as a set and not by 733; each said by both keepers for a week, a
       difference looked into; then the older check of that number is taken away. No ceiling moves on the way
-    Status: open (31 Dec)
+    Status: open (31 Dec): the first part. 431 of the ledger's 746, those counted from the files alone, are told to hs by
+      one command (scripts/haystack-held.ts, 1.5 s, a provider of its own in .haystack), and `hs verify` refuses one that
+      is worse, naming its line; on 31 December all 431 stood at what they are held at. Both keep them until 7 January;
+      then, where they have agreed, the older check of each goes. What hs lacks: `hs ratchets` and `hs ratchets
+      --baselines` do not list what a provider holds (they call ratchets.json unchecked), and only `hs verify` does
     When: M22-beta, Instruments
 
   @OR-14099 @P2 @requirement

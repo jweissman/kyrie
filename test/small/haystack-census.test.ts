@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'bun:test';
 import { HaystackCensus, type Census } from '../../scripts/haystack-census';
+import { HeldNumbers } from '../../scripts/held-numbers';
 import { Rulings } from '../../scripts/rulings';
 
 // What haystack is told of beside the rows (OR-14096): each ruling by its number, with its standing and what it says;
@@ -25,6 +26,14 @@ ${'A sentence of it. '.repeat(80)}`;
     expect(met).toMatchObject({ id: 'DR-063', state: 'done', section: 'Done', text: 'The title\'s ways in.' });
     expect(now).toMatchObject({ id: 'DR-676', state: 'active', besides: 'in part (DR-700)' });
     expect([now!.section, now!.text.endsWith('it. …'), now!.text.length < 920]).toEqual([undefined, true, true]);
+  });
+  it('of each number counted, what holds it and where; and of one held and counted no more, that it is none', () => {
+    const ledger = { 'layers.a -> b': { direction: 'min', value: 1 }, 'gold.coin': { direction: 'max', value: 9 },
+      'horizons.rules': { direction: 'min', value: 24 } } as const;
+    const told = HeldNumbers.beside({ 'horizons.rules': 23, 'layers.c -> d': 1 }, ledger,
+      '{\n  "gold.coin": 9,\n  "horizons.rules": 24,\n  "layers.a -> b": 1\n}');
+    expect(told.map(r => [r.name, r.value, r.direction, r.held, r.line])).toEqual([['horizons.rules', 23, 'lower', 24, 3],
+      ['layers.a -> b', 0, 'lower', 1, 4], ['layers.c -> d', 1, 'lower', 0, 1]]);
   });
   it('holds a row and a ruling once named for ever, and a name made of a title for as long as the title stands', () => {
     const of = (...items: string[]): Census => ({ items, pins: [], capabilities: [] });

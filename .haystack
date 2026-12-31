@@ -14,6 +14,13 @@ command = "bun scripts/haystack-provider.ts"
 inputs = ["doc/**", "scripts/haystack*.ts", "scripts/feature-map.ts", "scripts/features/**", "scripts/register-*.ts", "test/**", "node_modules/.cache/kyrie-features/runs.json"]
 census = "ratchets/haystack-census.json"
 
+# The cheap numbers of ratchets.json, those counted from the files alone, by one command and not by one each (OR-14095).
+# Ours decides (test/small, bun scripts/ratchets.ts update); hs judges them beside it.
+[provider.held]
+description = "the numbers Kyrie holds that are counted from its files, each beside its limit in ratchets.json"
+command = "bun scripts/haystack-held.ts"
+inputs = ["ratchets.json", "bunfig.toml", "tsconfig.json", ".env", ".env.local", "scripts/**", "src/**", "web/**", "packages/**", "data/**", "doc/**", "test/**"]
+
 [adopt]
 provider = "native"
 oracle = "bun scripts/haystack.ts verify --json"   # the native gate: migration evidence, not a second authority
