@@ -61,7 +61,8 @@ describe('every resting page of the census walks', () => {
         if (w.lines) { said = await AsMeant.ask(r, line); } else if (!await honest.step()) { break; }
         if (!w.lines) { r.said(); }
         const leaf = r.leaf;
-        left.push(MarkedLeft.page(s, leaf?.glance));
+        // A line refused turns no page: the one before it had been read again for each of thirteen (OR-14040).
+        if (!said || !('error' in said)) { left.push(MarkedLeft.page(s, leaf?.glance)); }
         if (!leaf?.glance || !s.campaign.running || s.focus.kind !== 'place') { continue; }
         const screen = Itineraries.charted(s.campaign, ScreenModel.build(s.campaign)), at = { screen, leaf };
         const framed = MenuTree.framed({ entries: [], ...at } as unknown as Frame);

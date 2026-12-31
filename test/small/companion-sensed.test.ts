@@ -61,7 +61,7 @@ describe('a companion perceived, on a lane of three', () => {
     expect(row('t__taproom')?.aspects.includes('companionship') ?? false).toBe(false);
     expect(row('t__shop')?.note).toBe('someone who might go with you');
   });
-  // For one alone: once somebody goes along, the icon at an inn's every door says only that people are there (OR-13999).
+  // For one alone: once somebody goes along, the icon at an inn's doors says only that people are there (OR-13999).
   it('is marked no more once somebody has joined, and she can still be asked', async () => {
     const t = await start(`${lane.replace('  Goal false.', '')}
       Person giles "Giles" at green { Role "a drover". Ancestry human. Level 1. Peaceable. Pronouns he. }

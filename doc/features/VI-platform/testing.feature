@@ -1518,5 +1518,14 @@ Feature: Testing instruments
       (asks/2026-12-31-clear-signalling.md, DR-681)
     How: one without an id goes by its capability and its title; the census takes them in; and what `hs readiness` then says is
       read again beside our own feature map
+
+  @OR-14040 @P2 @defect
+  Scenario: The warrior's golden walk goes on past its thirtieth line
+    Wanted: From main of 31 December the walk asks "travel:region__s1_shop" from the inn's taproom, where the way is now by
+      the market street, and is refused; of the thirty-three lines after it six are taken, none of them out of the town, and
+      whatever reads that walk (the census, the marks, the timings) reads one page over and over | the menu census run
+      by name for OR-13999, 31 December, on batch 44a as on the branch
+    How: the lines from the thirtieth written again as they stand now; a refused line of a kept walk said by the spec
+      that plays it, so that a walk that stops is red and not quiet
     Status: open (31 Dec)
     When: M22-beta, Instruments

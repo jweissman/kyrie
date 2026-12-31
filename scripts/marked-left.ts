@@ -32,7 +32,10 @@ export class MarkedLeft {
       const session = journey.session, runner = new Runner(session), honest = new HonestPlayer(session);
       const turns = walk.lines ? ContinuityCensus.lines(walk.lines) : Array.from({ length: walk.steps ?? 0 }, () => '');
       for (const line of turns) {
-        if (walk.lines) { await AsMeant.ask(runner, line); } else if (!await honest.step()) { break; }
+        const said = walk.lines ? await AsMeant.ask(runner, line) : undefined;
+        if (!walk.lines && !await honest.step()) { break; }
+        // A line refused turns no page: the one before it had been read again for each of thirteen (OR-14040).
+        if (said && 'error' in said) { continue; }
         pages.push(MarkedLeft.page(session, runner.leaf?.glance));
       }
     }

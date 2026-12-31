@@ -71,7 +71,8 @@ export class HeroPage {
   private static answers(row: { id: string; acts: MemberRow['acts'] } | undefined): Choice[] {
     return ChoiceList.flatten(row?.acts ?? [], row?.id ?? '', 'person')
       .filter(c => ['grant_share', 'refuse_share'].includes(c.does ?? '') && !!c.command)
-      .map(({ id, label, tone, command, note }): Choice => ({ id, label, tone, command: command!, ...note ? { note } : {} }));
+      .map(({ id, label, tone, command, note }): Choice =>
+        ({ id, label, tone, command: command!, ...note ? { note } : {} }));
   }
   private static told(m: MemberRow): MemberRow['acts'] {
     return m.acts.filter(a => Services.orders.has(a.does ?? '') && !!a.command);
