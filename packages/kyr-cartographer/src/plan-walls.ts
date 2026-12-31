@@ -44,7 +44,8 @@ export class PlanWalls {
     const { plan } = this;
     return [...[...this.rooms.values()].map(r => r.line),
       ...plan.ways.flatMap(w => w.mouth ? [...w.mouth] : plan.made === 'cave' ? [this.wandering(w)] : this.straight(w)),
-      ...plan.leaving.filter(l => !l.inside).flatMap(l => l.mouth ? [...l.mouth] : [this.mouth(l)])];
+      ...plan.leaving.filter(l => !l.inside).flatMap(l => l.mouth ? [...l.mouth] : [this.mouth(l)]),
+      ...plan.shapes?.yards?.map(y => y.outline) ?? []];
   }
   // Whether a point is within a line; or within any of several shapes.
   static holds(line: readonly Point[], x: number, y: number): boolean {

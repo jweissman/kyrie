@@ -2,19 +2,21 @@ import { Chance } from '../chance';
 import type { Lying } from '../plan-types';
 import type { Brush, Colour } from './brush';
 import { Field } from './field';
+import type { Finish } from './finishes';
 import { Grain } from './grain';
 import { Lamplight } from './light';
 import type { Wet } from './marks';
 import type { Sheet } from './sheet';
 import { Waters } from './waters';
 
-interface Flag { tone: number; left: boolean; top: boolean; lying: Lying; gone: readonly boolean[] }
+// laid: how it is laid, where not in flags; odd: whether it is the one or the other, of what is laid by turns.
+interface Flag { colour: Colour; laid?: Finish['laid']; odd: boolean; tone: number; left: boolean; top: boolean; lying: Lying; gone: readonly boolean[] }
 
 // What the floor is made of, before any light falls on it: flags of one square, or two, or four, with the joints
 // between; the bed they lay in where they are gone; bare rock; water. Red, green and blue, for every point.
 export class FloorStone {
   private static readonly hand = new Chance('flags');
-  private static readonly bare: Flag = { tone: 1, left: false, top: false, lying: '',
+  private static readonly bare: Flag = { colour: [0, 0, 0], odd: false, tone: 1, left: false, top: false, lying: '',
     gone: [false, false, false, false] };
   private static readonly earth: readonly [Colour, Colour] = [[50, 39, 29], [92, 74, 52]];
   readonly rgb: Float32Array;
@@ -53,7 +55,8 @@ export class FloorStone {
       const n = sheet.square(i + dx!, j + dy!);
       return n >= 0 && plan.floor[n] === 'missing';
     });
-    return { tone: 0.9 + 0.2 * FloorStone.hand.at(a! * 7 + own.length, b! * 5 + own.charCodeAt(own.length - 1), 2),
+    const { floor: colour, laid } = sheet.finishes?.at(s) ?? { floor: sheet.stone.floor };
+    return { colour, ...laid && { laid }, odd: (x + y) % 2 !== 0, tone: 0.9 + 0.2 * FloorStone.hand.at(a! * 7 + own.length, b! * 5 + own.charCodeAt(own.length - 1), 2),
       left: own !== FloorStone.piece(x - 1, y), top: own !== FloorStone.piece(x, y - 1),
         lying: missing ? 'missing' : plan.floor[s]!, gone };
   }
@@ -70,7 +73,7 @@ export class FloorStone {
   // One row of points of one square.
   private run(from: number, y: number, flag: Flag): void {
     const { rgb, rows: { fine, wide: great, mid },
-      sheet: { wide, unit, cave, open: { at: open }, stone: { floor: [r, g, b] } } } = this;
+      sheet: { wide, unit, cave, open: { at: open } } } = this, { colour: [r, g, b], laid } = flag;
     const v = y % unit, joint = Math.max(1, Math.round(unit / 24)), worn = flag.lying === 'worn' && !cave ? 1.08 : 1;
     for (let x = from, s = y * wide + from; x < from + unit; x++, s++) {
       if (open[s]! < 0.004) { continue; }
@@ -78,13 +81,29 @@ export class FloorStone {
       let tone: number;
       if (cave) { tone = 0.72 + 0.34 * great[x]! + 0.2 * mid[x]! + 0.12 * (fine[x]! - 0.5); }
       else {
-        const at = Math.min(flag.left ? u : unit, flag.top ? v : unit);
-        tone = worn * flag.tone * (0.86 + 0.16 * fine[x]! + 0.12 * great[x]!)
+        const at = laid ? FloorStone.joint(laid, [u, v], unit) : Math.min(flag.left ? u : unit, flag.top ? v : unit);
+        tone = worn * (laid ? this.toned(flag, [x, y], [u, v]) : flag.tone) * (0.86 + 0.16 * fine[x]! + 0.12 * great[x]!)
           * (at < joint ? 0.7 : at < joint * 2 ? 1.07 : 1);
       }
       rgb[p] = r * tone; rgb[p + 1] = g * tone; rgb[p + 2] = b * tone;
       if (flag.lying === 'missing') { this.bed(p, x, [u / unit, v / unit], flag); }
     }
+  }
+  // How far a point is from the nearest joint of what is laid smaller than a square, or in patterns.
+  private static joint(laid: Finish['laid'], [u, v]: readonly [number, number], unit: number): number {
+    if (laid === 'chequer') { return Math.min(u, v); }
+    if (laid === 'boards') { return v % (unit / 2.5); }
+    const deep = unit / (laid === 'setts' ? 4 : 2), row = Math.floor(v / deep);
+    return Math.min(v % deep, laid === 'setts' ? (u + (row % 2) * unit / 6) % (unit / 3) : u % deep);
+  }
+  // How light one stone or board of such a floor is.
+  private toned({ odd, laid }: Flag, [x, y]: readonly [number, number], [u, v]: readonly [number, number]): number {
+    const { sheet: { unit, from } } = this;
+    if (laid === 'chequer') { return odd ? 0.84 : 1.08; }
+    if (laid === 'tiles') { return (Math.floor(u * 2 / unit) + Math.floor(v * 2 / unit)) % 2 ? 0.88 : 1.06; }
+    const row = Math.floor(y / unit * (laid === 'boards' ? 2.5 : 4)), i = laid === 'boards' ? Math.floor((x / unit
+      + from.left + (row * 7) % 5) / 5) : Math.floor((x + (row % 2) * unit / 6) * 3 / unit);
+    return 0.84 + 0.3 * FloorStone.hand.at(i, row, 8);
   }
   // Where the flags are gone: the bed they lay in, a little lower than the floor, its edge ragged and a shadow in it.
   private bed(p: number, x: number, [u, v]: readonly [number, number], { gone }: Flag): void {

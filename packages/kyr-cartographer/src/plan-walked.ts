@@ -23,8 +23,9 @@ export class PlanWalked {
     const rooms = plan.rooms.map(r => ({ id: r.id,
       shapes: [...plan.shapes ? [] : r.squares.map(s => this.square(plan, s)), PlanWalls.line(r)],
       ...r.hole && { hole: r.hole } }));
+    const yards = (plan.shapes?.yards ?? []).map(({ outline }, i) => ({ id: `yard_${i + 1}`, shapes: [outline] }));
     return Walked.wrong({ wide: sheet.wide, tall: sheet.tall, unit, left: from.left, top: from.top, ground, over,
-      uneven: 3, rooms }, ways);
+      uneven: 3, rooms: [...rooms, ...yards] }, ways);
   }
   private static square({ width }: FloorPlan, s: number): Point[] {
     const [x, y] = [s % width, Math.floor(s / width)];

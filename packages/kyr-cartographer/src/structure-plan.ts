@@ -40,7 +40,7 @@ export class StructurePlan {
   }
   private plan(): FloorPlan {
     const { record, ground: { width, height } } = this,
-      { theme, land, wall, thick, foot, tiers, worn, marks, breaches } = record;
+      { theme, land, wall, thick, foot, tiers, worn, marks, breaches, yards } = record;
     const joined = record.ways.filter(w => this.rooms.has(w.a) && w.b !== undefined && this.rooms.has(w.b));
     const windows = StructureWindows.of(record, this.floor).map(w => ({ ...w, room: this.called(w.room) }));
     const ways = joined.map(w => this.way(w)), rooms = [...this.rooms.values()];
@@ -51,17 +51,19 @@ export class StructurePlan {
         && { thick },
         ...foot !== undefined && { foot }, ...worn !== undefined && { worn },
         ...windows.length && { windows },
-        ...!this.floor && { ...tiers && { tiers }, ...breaches && { breaches } } } };
+        ...!this.floor && { ...tiers && { tiers }, ...breaches && { breaches },
+          ...yards && { yards: yards.map(y => ({ ...y, by: y.by.map(id => this.called(id)) })) } } } };
   }
   private called(id: string): string { return this.names.rooms?.get(id) ?? id; }
   private known(id: string): string { return this.names.ways?.get(id) ?? id; }
-  private room({ id, was, use = was, outline, hole }: StructureRoom): PlanRoom {
+  private room({ id, was, use = was, outline, hole, finish }: StructureRoom): PlanRoom {
     const [left, top, right, foot] = StructurePlan.reach(outline), [x, y] = [Math.floor(left), Math.floor(top)];
     const at: Box = [x, y, Math.ceil(right) - x, Math.ceil(foot) - y];
     const square = outline.length === 4 && !hole
       && outline.every(p => [x, x + at[2]].includes(p[0]) && [y, y + at[3]].includes(p[1]));
     return { id: this.called(id), use: use === 'garden' || use === 'rest' ? 'plain' : use, at, head: 3,
       shape: square ? 'square' : 'cut', outline: [...outline], ...hole && { hole },
+      ...finish && { finish },
       squares: this.ground.squares(at).filter(s => PlanWalls.holds(outline, ...this.middle(s))
         && !(hole && PlanWalls.holds(hole, ...this.middle(s)))) };
   }

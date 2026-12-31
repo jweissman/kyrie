@@ -9,6 +9,7 @@ interface Spot { at: Box; side: Side; door: Point[]; cost: number; block?: Block
 interface Shape { size: Point; face?: Point; block?: Block; side?: Side }
 
 export class Stander {
+  yards: { cells: Point[]; by: string[] }[] = []; readonly more = new Map<string, Point[]>();
   static plain = false;
   readonly block = new Map<string, Block>(); readonly fixed = new Set<string>();
   static many = Number(process.env.MANY ?? 14);
@@ -40,10 +41,12 @@ export class Stander {
     for (const b of Stander.plain ? [] : Blocks.of(this.rooms, this.by, parent, order)) { this.block.set(b.first, b); for (const id of b.at.keys()) { this.fixed.add(id); } for (const d of b.doors) { this.tree.add(d.way.id); } }
     for (const r of pinned) { this.put(r.id, r.pinned!); }
     for (const r of this.rooms.filter(r => over(r.id) === undefined)) {
+      const block = this.block.get(r.id);
+      if (!this.at.size && block) { this.raise(block, [100, 195, ...block.size]); if (this.walled && block.front) { this.front = 195 + block.front; } continue; }
       if (!this.at.has(r.id)) { const [w, h] = this.size(r); this.put(r.id, this.at.size ? this.aside([w, h]) : [100, 100, w, h]); }
     }
     // The ground before the way in is kept clear.
-    if (!pinned.length) { const [x, y, w, h] = this.at.get(this.rooms[0]!.id)!; this.plot.lay([x + (w >> 1) - 1, y + h, 3, 40], -1); }
+    if (!pinned.length) { const [x, y, w, h] = this.at.get(this.rooms[0]!.id)!; this.plot.lay([x + (w >> 1) - 1, y + h, 3, 8], -1); }
     const stack = this.rooms.filter(r => over(r.id) === undefined).map(r => r.id).reverse();
     while (stack.length) {
       const id = stack.pop()!, own = [...this.kids.get(id) ?? []].sort((p, q) => this.under.get(q)! - this.under.get(p)!);
@@ -52,7 +55,7 @@ export class Stander {
       else { if (over(id) !== undefined && !this.at.has(id)) { this.place(id, over(id)!, parent.get(id)!); } stack.push(...own.reverse()); }
     }
     for (const w of this.ways) { if (!this.done.has(w.id)) { this.link(w); } }
-    this.grow();
+    this.grow(); this.flush(); this.grow(); this.pockets();
     return this;
   }
   private aside([w, h]: Point): Box { return [Math.round(this.box[2]) + 6, Math.round((this.box[1] + this.box[3]) / 2 - h / 2), w, h]; }
@@ -65,13 +68,13 @@ export class Stander {
   private place(id: string, from: string, way: StandWay): void {
     if (this.at.has(id)) { return; }
     const room = this.room.get(id)!, [a, b] = this.size(room), block = this.block.get(id);
-    const sizes: Shape[] = block ? ([0, 1, 2, 3] as const).flatMap(side => [false, true].map((m): Shape => { const t = Blocks.turned(block, side, m), [x, y, w, h] = t.at.get(id)!; return { size: t.size, face: side % 2 ? [x, x + w] : [y, y + h], block: t, side }; }))
+    const sizes: Shape[] = block ? ([0, 1, 2, 3] as const).flatMap(turn => [false, true].flatMap(m => { const t = Blocks.turned(block, turn, m), [x, y, w, h] = t.at.get(id)!; return ([0, 1, 2, 3] as const).filter(side => Blocks.near(t, side)).map((side): Shape => ({ size: t.size, face: side % 2 ? [x, x + w] : [y, y + h], block: t, side })); }))
       : a === b ? [{ size: [a, b] }] : [{ size: [a, b] }, { size: [b, a] }];
     const had = this.wanted(id);
     for (const [gap, strict] of [...[1, 3, 4, 6, 9, 13].map(g => [g, true] as const), ...[1, 3, 5, 8].map(g => [g, false] as const)]) {
       if (!strict && gap === 1 && this.farther(id, from, way, sizes)) { return; }
       // One that others are yet to be joined to on the same side, or by a room with more to come than it has sides, leaves a lane.
-      if (block && gap < 4 && (this.by.get(from)!.length > 4 || this.by.get(id)!.some(n => n.to !== from && !block.at.has(n.to)))) { continue; }
+      if (block && gap < 4 && this.by.get(from)!.length > 4) { continue; }
       const spots = sizes.flatMap(s => this.spots(room, from, s, gap)).sort((p, q) => p.cost - q.cost);
       const need = Math.min(this.pending(id, id), 4);
       for (const s of spots.slice(0, 60)) {
@@ -101,9 +104,10 @@ export class Stander {
   }
   private raise(block: Block, [X, Y]: Box): void {
     for (const [id, [x, y, w, h]] of block.at) { this.put(id, [X + x, Y + y, w, h]); }
-    for (const { way, at: [x, y], from } of block.doors) {
+    for (const [x, y, w, h] of block.yards ?? []) { this.plot.lay([X + x, Y + y, w, h], -2); }
+    for (const { way, at: [x, y], from, more = [] } of block.doors) {
       const d: Point = [X + x, Y + y], own = this.no.get(from)!, [dx, dy] = ([[1, 0], [0, 1], [-1, 0], [0, -1]] as Point[]).find(([p, q]) => this.plot.at(d[0] - p, d[1] - q) === own)!;
-      this.lay(way, [d], ([[1, 0], [0, 1], [-1, 0], [0, -1]] as Point[]).findIndex(([p, q]) => p === dx && q === dy) as Side, from);
+      this.lay(way, [d, ...more.map(([p, q]): Point => [X + p, Y + q])], ([[1, 0], [0, 1], [-1, 0], [0, -1]] as Point[]).findIndex(([p, q]) => p === dx && q === dy) as Side, from);
     }
   }
   // The ways round that can be made now that both their rooms stand, before anything is put in between.
@@ -139,12 +143,15 @@ export class Stander {
         if (m === undefined) { continue; }
         const door = Array.from({ length: gap }, (_, i): Point => side === 0 ? [X + W + i, m] : side === 1 ? [m, Y + H + i] : side === 2 ? [X - 1 - i, m] : [m, Y - 1 - i]);
         if (door.some(([x, y], i) => !this.plot.free([x, y, 1, 1], 0) || (i || gap > 1) && !this.plot.free([x, y, 1, 1], 1, own))) { continue; }
+        // No door stands beside another in the same wall.
+        if ([door[0]!, door.at(-1)!].some(([x, y]) => [-2, -1, 1, 2].some(k => this.plot.at(x + (up ? k : 0), y + (up ? 0 : k)) === -1))) { continue; }
+        if (block?.doors.some(d => { const p = at[0] + d.at[0] - door.at(-1)![0], q = at[1] + d.at[1] - door.at(-1)![1]; return Math.abs(p) + Math.abs(q) < 5; })) { continue; }
         const [l, t, r, f] = this.box, L = Math.min(l, at[0]), T = Math.min(t, at[1]), wide = Math.max(r, at[0] + w) - L, tall = Math.max(f, at[1] + h) - T;
         const near = Math.hypot(at[0] + w / 2 - L - wide / 2, at[1] + h / 2 - T - tall / 2);
         const off = Math.abs(m + 0.5 - (up ? X + W / 2 : Y + H / 2));
         const ahead = need > 4 && !this.plot.free(side === 0 ? [at[0] + w, at[1], 12, h] : side === 1 ? [at[0], at[1] + h, w, 12] : side === 2 ? [at[0] - 12, at[1], 12, h] : [at[0], at[1] - 12, w, 12], 0) ? 40 : 0;
         const apart = others.reduce((sum, [x, y, p, q]) => sum + Math.max(0, x - at[0] - w, at[0] - x - p) + Math.max(0, y - at[1] - h, at[1] - y - q), 0);
-        out.push({ at, side, door, ...block && { block }, cost: Math.max(wide, tall) * 1.7 + Math.sqrt(wide * tall) * 0.8 + near * (need < 6 ? 0.35 : -0.25) + gap * 7 + ahead + (room.apse || need > 8 ? off * 1.6 : 0) + apart * 2 + this.chance() * 4 + (room.open && side === 1 && need > 3 ? 4 : 0) });
+        out.push({ at, side, door, ...block && { block }, cost: Math.max(wide, tall) * 1.7 + Math.sqrt(wide * tall) * 0.8 + near * (need < 6 ? 0.35 : -0.25) + gap * 7 + ahead + (room.apse || need > 8 ? off * 1.6 : 0) + apart * 2 + this.chance() * 4 + (room.open && side === 1 && need > 3 ? 4 : 0) + (of.apse && (W > H ? !up : up) ? 30 : 0) });
       }
     }
     return out;
@@ -276,10 +283,53 @@ export class Stander {
       }
     } }
   }
+  // A room goes out as far as the one beside it does, where there is but a little between their walls.
+  private flush(): void {
+    for (const r of this.rooms) {
+      if (r.round || r.run || this.fixed.has(r.id)) { continue; }
+      for (const side of [1, 3, 0, 2] as const) {
+        const own = this.at.get(r.id)!, [x, y, w, h] = own, no = this.no.get(r.id)!, up = side % 2 === 1;
+        const edge = side === 0 ? x + w : side === 1 ? y + h : side === 2 ? -x : -y;
+        const to = [...this.at].filter(([id, b]) => id !== r.id && (up ? Math.max(b[0] - x - w, x - b[0] - b[2]) === 1 && b[1] < y + h && y < b[1] + b[3] : Math.max(b[1] - y - h, y - b[1] - b[3]) === 1 && b[0] < x + w && x < b[0] + b[2]))
+          .map(([, b]) => (side === 0 ? b[0] + b[2] : side === 1 ? b[1] + b[3] : side === 2 ? -b[0] : -b[1]) - edge).filter(d => d > 0 && d <= 4).sort((p, q) => q - p);
+        for (const d of to) {
+          const strip: Box = side === 0 ? [x + w, y, d, h] : side === 1 ? [x, y + h, w, d] : side === 2 ? [x - d, y, d, h] : [x, y - d, w, d];
+          if (strip[1] + strip[3] > this.front || !this.plot.free(strip, 1, no)) { continue; }
+          this.plot.lay(strip, no); this.at.set(r.id, side === 0 ? [x, y, w + d, h] : side === 1 ? [x, y, w, h + d] : side === 2 ? [x - d, y, w + d, h] : [x, y - d, w, h + d]); break;
+        }
+      }
+    }
+  }
+  // What is shut in among the rooms: a little of it is taken into the room it lies by, and more is a yard.
+  private pockets(): void {
+    const n = Plot.across, on = this.plot.on, [l, t, r, f] = [this.box[0] - 6, this.box[1] - 6, this.box[2] + 6, this.box[3] + 6];
+    for (let s = 0; s < on.length; s++) { if (on[s] === -2) { on[s] = 0; } }
+    const out = new Uint8Array(n * n), wide = 2, clear = (x: number, y: number): boolean => this.plot.free([x - wide, y - wide, 2 * wide + 1, 2 * wide + 1], 0);
+    const line: Point[] = [[l + 2, t + 2]]; const seen = new Uint8Array(n * n);
+    for (const [x, y] of line) {
+      for (let j = -wide; j <= wide; j++) { for (let i = -wide; i <= wide; i++) { out[(y + j) * n + x + i] = 1; } }
+      for (const [p, q] of [[1, 0], [0, 1], [-1, 0], [0, -1]]) { const u = x + p!, v = y + q!; if (u < l + 2 || v < t + 2 || u >= r - 2 || v >= f - 2 || seen[v * n + u] || !clear(u, v)) { continue; } seen[v * n + u] = 1; line.push([u, v]); }
+    }
+    const ids = [...this.no.keys()], open = (x: number, y: number): boolean => !out[y * n + x] && this.plot.free([x, y, 1, 1], 1), done = new Uint8Array(n * n);
+    for (let y = t; y < f; y++) { for (let x = l; x < r; x++) {
+      if (done[y * n + x] || !open(x, y)) { continue; }
+      const cells: Point[] = [[x, y]], by = new Map<string, number>(); done[y * n + x] = 1;
+      for (const [cx, cy] of cells) { for (const [p, q] of [[1, 0], [0, 1], [-1, 0], [0, -1]] as Point[]) {
+        const beside = this.plot.at(cx + p * 2, cy + q * 2); if (beside > 0) { const id = ids[beside - 1]!; by.set(id, (by.get(id) ?? 0) + 1); }
+        const u = cx + p, v = cy + q; if (!done[v * n + u] && open(u, v)) { done[v * n + u] = 1; cells.push([u, v]); } } }
+      if (cells.length >= 12 && this.broad(cells)) { this.yards.push({ cells, by: [...by.keys()] }); }
+    } }
+  }
+  private broad(cells: readonly Point[]): boolean {
+    const own = new Set(cells.map(([x, y]) => y * Plot.across + x));
+    return cells.some(([x, y]) => [0, 1, 2].every(i => [0, 1, 2].every(j => own.has((y + j) * Plot.across + x + i))));
+  }
   // How good a stand it is: the ground it takes, its passages, and what it could not do.
   get cost(): number {
     const [l, t, r, f] = this.box, squares = [...this.at.values()].reduce((n, [, , w, h]) => n + w * h, 0);
-    return this.undone.length * 1000 + (r - l) * (f - t) / squares * 40 + this.lanes.reduce((n, { squares: s }) => n + (s.length > 3 ? s.length + Math.max(0, s.length - 10) * 3 : 0), 0);
+    return this.undone.length * 1000 + (r - l) * (f - t) / squares * 40 + this.lanes.reduce((n, { squares: s }) => n + (s.length > 3 ? s.length * 1.5 + Math.max(0, s.length - 8) * 6 : 0), 0);
   }
+  // Whether a passage goes farther than one would be built to.
+  get far(): number { return Math.max(0, ...this.lanes.map(l => l.squares.length)); }
   get frontier(): number { return this.front; }
 }
