@@ -1049,6 +1049,7 @@
     "test/small/page-template-census.test.ts": 19,
     "test/small/page-typed-reads.test.ts": 2126,
     "test/small/pages-unread.test.ts": 57,
+    "test/small/painted-as-asked.test.ts": 71,
     "test/small/painted-as-it-is.test.ts": 7,
     "test/small/painting-family.test.ts": 2,
     "test/small/paintings-fit.test.ts": 7,
@@ -1268,7 +1269,7 @@
     "test/small/said-by.test.ts": 40,
     "test/small/said-held.test.ts": 19,
     "test/small/same-acts.test.ts": 16,
-    "test/small/save-schemas-once.test.ts": 2158,
+    "test/small/save-schemas-once.test.ts": 1197,
     "test/small/scene-belief.test.ts": 141,
     "test/small/scene-diagnostics.test.ts": 914,
     "test/small/scene-fences.test.ts": 28,
@@ -1612,7 +1613,6 @@
     "test/small/writers.test.ts": 101,
     "test/small/yard.test.ts": 719,
     "test/small/zx-depth-said.test.ts": 9,
-    "test/small/zx-light.test.ts": 105,
-    "test/small/painted-as-asked.test.ts": 77
+    "test/small/zx-light.test.ts": 105
   }
 }

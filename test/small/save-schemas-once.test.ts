@@ -18,6 +18,8 @@ const begun = () => PlaySession.start('test/fixtures/ford-road/campaign.json', '
   party);
 const first = (s: PlaySession) => PlayerView.choices(s.campaign)[0]!.choice.id;
 describe('a save', () => {
+  // One game for the two that read what a save holds: each does an act of its own, and neither asks where it began.
+  let read: ReturnType<typeof begun> | undefined;
   it('writes the schemas once, and opens as the game it was', async () => {
     const s = await begun();
     for (let i = 0; i < 3; i++) { await Played.perform(s, first(s)); }
@@ -36,7 +38,7 @@ describe('a save', () => {
     }
   });
   it('written out at once, gives the one definition from save to save (the page keeps its world by it)', async () => {
-    const s = await begun();
+    const s = await (read ??= begun());
     const a = s.campaign.save(true, true).definition;
     await Played.perform(s, first(s));
     expect(s.campaign.save(true, true).definition).toBe(a);
@@ -44,7 +46,7 @@ describe('a save', () => {
   // And read back, it holds each fact once (OR-10681): the module's own first facts that are still so are the world's,
   // as the list the state keeps is. Each had been three, and every name in them a string of its own (SharedStrings).
   it('read back, holds each of its facts once', async () => {
-    const s = await begun();
+    const s = await (read ??= begun());
     await Played.perform(s, first(s));
     const text = JSON.stringify(s.checkpoint());
     const save = JSON.parse(text) as ReturnType<PlaySession['checkpoint']>;
