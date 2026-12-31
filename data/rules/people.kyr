@@ -76,10 +76,11 @@ Module world_people "Company and intention" {
   // The question of a share, put once by one who goes by the week, and not answered yet (raises_share, bonds.kyr).
   Relation raisedShare(group). Relation asksShare(group, group).
   // What has come into the purse since they were hired, while they go by the week: the first finds sold, they ask for a
-  // share of it, and of what is still to come (raises_share_home, bonds.kyr; DR-657).
-  Measure purseSeen(group). Measure broughtIn(group).
+  // share of it (weekShare), and of what is still to come (raises_share_home, bonds.kyr; DR-657).
+  Measure purseSeen(group). Measure broughtIn(group). Measure weekShare(group).
   Rule brought_in when company(?c) and travelsWith(?r, ?c) and hiredUntil(?r) > 0 and not onShare(?r, ?c)
     and quantity(?c, gold) != purseSeen(?r) {
+    Set weekShare(?r) to (broughtIn(?r) + max(quantity(?c, gold) - purseSeen(?r), 0)) / count(memberOf(?m, ?c)).
     Increase broughtIn(?r) by max(quantity(?c, gold) - purseSeen(?r), 0). Set purseSeen(?r) to quantity(?c, gold).
   }
   Query owedAtParting(r: group, c: group) means onShare(r, c) and not companyHolds(c, good_company).
@@ -148,7 +149,7 @@ Module world_people "Company and intention" {
       Assert travelsWith(recruit, actor). If andShare(recruit), Assert onShare(recruit, actor).
       If byTheWeek(recruit) and not andShare(recruit), Set hiredUntil(recruit) to watch(clock) + 1008.
       Retract weekOut(recruit).
-      Set purseSeen(recruit) to quantity(actor, gold) - hire(recruit). Set broughtIn(recruit) to 0.
+      Set purseSeen(recruit) to quantity(actor, gold). Set broughtIn(recruit) to 0. Set weekShare(recruit) to 0.
       If byTheWeek(recruit), Retract raisedShare(recruit).
       If settled(site), Assert hiredAt(recruit, site). }
   }
@@ -173,10 +174,10 @@ Module world_people "Company and intention" {
     Time 1 minute.
     Description "An equal part of all the coin you come by from now on, and of what the week has brought.".
     Requires able(actor) and company(actor) and asksShare(retainer, actor) and asks(retainer, actor)
-      and travelsWith(retainer, actor) and quantity(actor, gold) >= broughtIn(retainer) / count(memberOf(?m, actor)).
+      and travelsWith(retainer, actor) and quantity(actor, gold) >= weekShare(retainer).
     On success { Retract asks(retainer, actor). Retract asksShare(retainer, actor). Assert onShare(retainer, actor).
-      Set purseShared(actor) to quantity(actor, gold) - broughtIn(retainer) / count(memberOf(?m, actor)).
-      Decrease quantity(actor, gold) by broughtIn(retainer) / count(memberOf(?m, actor)). }
+      Set purseShared(actor) to quantity(actor, gold) - weekShare(retainer).
+      Decrease quantity(actor, gold) by weekShare(retainer). }
     Result "'Then I am not hired,' says {retainer}. 'I am in it.'".
   }
   Action refuse_share(actor: group, retainer: group) "Hold {retainer} to the week" {

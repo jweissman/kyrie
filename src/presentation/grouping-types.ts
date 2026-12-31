@@ -16,6 +16,8 @@ export interface Rule {
   slot: Slot; param?: string; path: string[]; passage?: Passage; via?: string; risk?: boolean;
   // What it is offered on, said beside it (Act.terms).
   terms?: string;
+  // Those where some of it is paid now, a share of what the week has brought (CompanyChoices).
+  now?: string;
   also?: { param: string; path: string[]; yours?: string[] };
   // Whether doing it is going by the way (a walk, a journey), not something done at it.
   moves?: boolean;
