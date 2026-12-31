@@ -3,9 +3,10 @@ import type { Box, FloorPlan, PlanShapes, PlanWay, Point, Side } from './plan-ty
 import { PlanWalls } from './plan-walls';
 
 // What is known of a floor: the rooms seen, and the ways and the stairs known of, each by its id. things: which of the
-// things of the world's in those rooms, all of them where it is left out.
+// things of the world's in those rooms, all of them where it is left out. stopped: which of those ways nobody can go
+// along now, for a fall or a flood, and not for a door that could be drawn shut.
 export interface Known { rooms: ReadonlySet<string>; ways: ReadonlySet<string>; leaving: ReadonlySet<string>;
-  things?: ReadonlySet<string> }
+  things?: ReadonlySet<string>; stopped?: ReadonlySet<string> }
 
 // A plan with nothing on it but what is known. The whole of it is laid once, whatever is known of it, so that what is
 // drawn stands where it stood as more is found; and what is left out is left out of the value itself, for whoever draws
@@ -16,8 +17,8 @@ export class PlanKnown {
   static of(plan: FloorPlan, known: Known): FloorPlan {
     const rooms = plan.rooms.filter(r => known.rooms.has(r.id)), leaving = plan.leaving
       .filter(l => known.rooms.has(l.room) && known.leaving.has(l.id));
-    const drawn = plan.ways.filter(w => known.ways.has(w.id)).map(w => this.way(plan, w, known.rooms))
-      .filter(w => w !== undefined);
+    const drawn = plan.ways.filter(w => known.ways.has(w.id)).flatMap(w => known.stopped?.has(w.id)
+      ? this.ends(plan, w, known.rooms) : this.way(plan, w, known.rooms) ?? []);
     const over = new Map<number, number>();
     for (const w of drawn) { for (const s of w.squares) { over.set(s, (over.get(s) ?? 0) + 1); } }
     const ways = drawn.map(w => ({ ...w, over: w.over.filter(s => over.get(s)! > 1) }));
@@ -25,7 +26,8 @@ export class PlanKnown {
     // While a way that is known of goes on to a room that is not, the land where that is cannot be drawn.
     const seen = plan.shapes && ways.some(w => w.open !== undefined) ? leaving.filter(l => l.goes === 'out')
       .map(({ at: [x, y, w, h], side }) => ({ at: [x + w / 2, y + h / 2] as const, side })) : undefined;
-    return { ...plan, rooms, ways, leaving, doors: plan.doors.filter(d => ids.get(d.way)?.squares.includes(d.square)),
+    return { ...plan, rooms, ways, leaving,
+      doors: plan.doors.filter(d => !known.stopped?.has(d.way) && ids.get(d.way)?.squares.includes(d.square)),
       fixtures: plan.fixtures.filter(f => (f.room === undefined ? !seen || seen.some(out => this.out(f.at, out))
         : known.rooms.has(f.room))
         && (f.of === undefined || !known.things || known.things.has(f.of))),
@@ -73,6 +75,16 @@ export class PlanKnown {
       const of = all.filter(r => [middle, ...at].some(p => this.within(r, p)));
       return !of.length || of.some(r => known.has(r.id));
     }), ...breaches && { breaches: breaches.filter(line => line.some(p => seen.some(r => this.within(r, p)))) } };
+  }
+  // What is left of a way that nobody can go along: a square of it out of each of its rooms, and rock between; nothing,
+  // where it was too short for that. One to a room not seen is as it was, but comes to rock.
+  private static ends(plan: FloorPlan, way: PlanWay, rooms: ReadonlySet<string>): PlanWay[] {
+    if (!rooms.has(way.a) || !rooms.has(way.b)) {
+      const part = this.way(plan, way, rooms);
+      return part ? [{ ...part, stopped: true }] : [];
+    }
+    return way.squares.length < 5 ? [] : [way.squares, [...way.squares].reverse()]
+      .map(squares => ({ ...way, squares: squares.slice(0, 2), over: [], stopped: true }));
   }
   private static way(plan: FloorPlan, way: PlanWay, rooms: ReadonlySet<string>): PlanWay | undefined {
     const [a, b] = [rooms.has(way.a), rooms.has(way.b)];

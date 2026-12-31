@@ -40,9 +40,11 @@ export class FloorSheets {
     const added = whole.raised ? [] : known.edges.filter(e => !laid.has(e.id));
     const plan = this.laid(module, whole, added), shut = new Set(known.edges.filter(e => e.status === 'blocked').map(e => e.id));
     const ids = known.edges.map(e => e.id), all = new Set(ids);
+    const seen = { rooms: known.rooms, ways: all, leaving: all }, on = PlanKnown.of(plan, seen);
+    const stopped = this.stopped(on, shut, whole.raised?.of);
     return { key: [whole.name, ...[...known.rooms].sort(), ...ids.map(id => shut.has(id) ? `${id}!` : id).sort()].join(' '), here,
       names: known.names, off: known.off,
-        plan: this.shut(PlanKnown.of(plan, { rooms: known.rooms, ways: all, leaving: all }), shut, !!whole.raised) };
+        plan: this.shut(stopped.size ? PlanKnown.of(plan, { ...seen, stopped }) : on, shut, !!whole.raised) };
   }
   // The chart's rooms and ways that are of this floor; a way off it by the name of the place it goes to.
   private static known(whole: Whole, chart: Chart): { rooms: Set<string>; edges: Edge[] } & Pick<FloorSheet, 'names' | 'off'> {
@@ -56,11 +58,19 @@ export class FloorSheets {
     }
     return { rooms, edges, names, off };
   }
+  // The ways that nobody can go along now and that have no door on the plan to be drawn shut: a bridge down, a passage
+  // full of water, a locked door on the far side of what is known; and, of a building, any way that has fallen,
+  // whatever stood in it.
+  private static stopped(plan: FloorPlan, shut: ReadonlySet<string>, raised: Raised | undefined): Set<string> {
+    const doors = new Set(plan.doors.map(d => d.way));
+    const fell = new Set(raised?.record.ways.filter(w => w.state === 'fallen').map(w => raised.ways.get(w.id)!));
+    return new Set([...shut].filter(id => fell.has(id) || !doors.has(id)));
+  }
   // A door that bars the way now is drawn barred, however it was made; and, of a building kept as a record, one that no
-  // longer does is drawn open.
+  // longer does is drawn open. One that was hidden and has been found is gone through, unless something bars it too.
   private static shut(plan: FloorPlan, shut: ReadonlySet<string>, raised: boolean): FloorPlan {
     return shut.size || raised ? { ...plan, doors: plan.doors.map(({ shut: was, ...d }) =>
-      shut.has(d.way) ? { ...d, shut: was ?? 'barred' } : raised || !was ? d : { ...d, shut: was }) } : plan;
+      shut.has(d.way) ? { ...d, shut: was === 'locked' ? was : 'barred' } : raised || !was ? d : { ...d, shut: was }) } : plan;
   }
   private static laid(module: Module, whole: Whole, added: readonly Edge[]): FloorPlan {
     if (whole.raised) { return this.standing(module, whole.name, whole.raised); }

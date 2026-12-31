@@ -1598,6 +1598,7 @@
     "test/small/building-records.test.ts": 1,
     "test/small/country-map-notes.test.ts": 21,
     "test/small/road-signed-where-it-is.test.ts": 142,
-    "packages/kyr-cartographer/test/structure-plan.test.ts": 116
+    "packages/kyr-cartographer/test/structure-plan.test.ts": 116,
+    "test/small/places-given.test.ts": 200
   }
 }

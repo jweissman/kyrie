@@ -14,7 +14,7 @@ export class PlanKept {
   private told(): string[] {
     const { plan } = this;
     return [...plan.rooms.map(r => `${r.id} ${r.use} ${r.shape} ${this.box(r.at)} ${this.all(r.squares)}`),
-      ...plan.ways.filter(w => w.open === undefined).map(w => `${w.id} ${w.kind} ${this.all(w.squares)}`),
+      ...plan.ways.filter(w => w.open === undefined && !w.stopped).map(w => `${w.id} ${w.kind} ${this.all(w.squares)}`),
       ...plan.doors.map(d => `the door of ${d.way} ${d.kind} ${this.square(d.square)} ${d.side}`),
       ...plan.leaving.map(l => `${l.id} ${l.room} ${this.box(l.at)} ${l.side}`),
       ...plan.floor.flatMap((lying, s) => lying ? [`the floor ${this.square(s)} ${lying}`] : [])];

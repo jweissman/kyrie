@@ -1,7 +1,7 @@
 import { ModuleKinds } from '../rules/module-kinds';
 import { Costs } from '../costs';
 import { RoleRequirements } from './role-requirements';
-import { ModuleWriter, type Instance, type Module, type Signature, World,
+import { ModuleWriter, Spatial, type Instance, type Module, type Signature, World,
   EngineOwned } from 'kyr-lang';
 import { ModuleNamespace, type ModuleDraft } from './module-namespace';
 import type { CampaignActor, CampaignDefinition, CampaignInstance, InstalledModule } from './definition';
@@ -229,6 +229,12 @@ export class ModuleInstallations {
   static check(module: Instance['module'], world: World) {
     JoinedCheck.check(module, world, this.keyed.entities.index(module.entities));
   }
+  // What is not checked as it joins (a story staged on the way: AwaitedStagings) is asked at once, all the same,
+  // whether each of its places may be within what it was given: else the fault was told when the next thing joined,
+  // and of another module (OR-13876: a house, a site, staged in a wood, a site too).
+  private static contained(module: Instance['module'], incoming: Instance['module']) {
+    Spatial.validate(module, incoming.entities, this.keyed.entities.index(module.entities));
+  }
   // Who and what came into a world by an act, as itself (CommittedWorld): checked in the whole it came into, whose
   // lists' index is carried to it.
   static introduced(was: Module, world: World, came: readonly Module['entities'][number][]) {
@@ -305,7 +311,7 @@ export class ModuleInstallations {
       throw new Error('Campaign rules require shared gold and clock entities');
     }
     const installed = VenturingSurveys.add(module, joining.apply(incoming.module.initial, true));
-    if (checked) { this.check(module, installed); }
+    if (checked) { this.check(module, installed); } else { this.contained(module, incoming.module); }
     return new InstalledInstance(module, installed, definition,
       Math.max(0, ...definition.installations!.flatMap(m => m.deadline === undefined ? [] : [m.deadline])));
   }

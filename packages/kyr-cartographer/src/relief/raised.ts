@@ -54,8 +54,8 @@ export class Raised {
     this.turned = of.shade.feet; this.dark = Math.floor(Walls.seen * unit) - 1;
     this.band = Math.ceil(unit * Math.max(0.5, wall.thick)) + 1;
     for (let y = tall - 1; y >= 0; y--) { this.row(y); }
-    for (const { open, mouth, squares } of of.plan.ways) {
-      if (open !== undefined && !mouth) { this.fade(squares.at(-1)!, open); }
+    for (const { open, mouth, stopped, squares } of of.plan.ways) {
+      if (open !== undefined && !mouth && !stopped) { this.fade(squares.at(-1)!, open); }
     }
   }
   // A way that goes on to what is not known goes off into the dark over its last square, walls and all, and the rock

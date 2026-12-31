@@ -57,8 +57,9 @@ export interface PlanRoom {
 }
 // The squares a way goes over, the first in one room and the last in the other; and those where it goes over another.
 // open: which side it goes on to, where what it comes to is not known and it is drawn no farther (PlanKnown).
+// stopped: it comes to rock here, as nobody can go on along it: what is left at one end of a way.
 export interface PlanWay { id: string; a: string; b: string; kind: WayKind; squares: number[]; over: number[];
-  open?: Side;
+  open?: Side; stopped?: true;
   // Where it goes through the walls, each stretch a shape (StructureWay): it is drawn there and nowhere else.
   mouth?: readonly (readonly Point[])[] }
 // A door stands on the edge of a square, on the side it is said to be.

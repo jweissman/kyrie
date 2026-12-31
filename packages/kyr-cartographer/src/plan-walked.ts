@@ -6,7 +6,7 @@ import { Walked, type WalkedWay } from './walked';
 
 // That the drawing of a floor is true (DR-668): what can be walked on it, found by walking the floor as it is painted
 // and by nothing else, against the ways the floor has. Each way it has is open in the drawing, from the one room to the
-// other; and nothing else is.
+// other; and nothing else is. What is left of one that is stopped is asked only to come to no other room.
 export class PlanWalked {
   // How many points of the drawing to a square: enough that the least wall there is has a point in it.
   private static readonly unit = 8;
@@ -18,7 +18,7 @@ export class PlanWalked {
       .map((s): Point => [s % plan.width, Math.floor(s / plan.width)]);
     const known = new Set(plan.rooms.map(r => r.id));
     const ways: WalkedWay[] = [
-      ...plan.ways.map(v => ({ id: v.id, joins: [v.a, v.b].filter(id => known.has(id)) })),
+      ...plan.ways.filter(v => !v.stopped).map(v => ({ id: v.id, joins: [v.a, v.b].filter(id => known.has(id)) })),
       ...plan.leaving.filter(l => !l.inside).map(l => ({ id: l.id, joins: [l.room] }))];
     const rooms = plan.rooms.map(r => ({ id: r.id,
       shapes: [...plan.shapes ? [] : r.squares.map(s => this.square(plan, s)), PlanWalls.line(r)],

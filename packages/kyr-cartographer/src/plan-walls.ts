@@ -92,14 +92,15 @@ export class PlanWalls {
     this.mouths.push({ id: of, room: id, ends: ends ?? [from, from] });
     return ends ? PlanWalls.middle(...ends) : from;
   }
-  // Where a way begins and ends: in each of its rooms, or at the edge of its last square where it goes on unknown.
+  // Where a way begins and ends: in each of its rooms, or at the edge of its last square where it goes on unknown or
+  // is stopped.
   private ends(way: PlanWay, half: number): [Point, Point] {
     const s = way.squares, n = s.length, { ground } = this;
     const [first, last] = [ground.side(s[1]!, s[0]!), ground.side(s[n - 2]!, s[n - 1]!)];
     const known = this.rooms.has(way.a) && this.rooms.has(way.b);
     const begins = this.on.get(s[0]!)!.has(way.a) ? way.a : way.b;
     return [this.opening(begins, this.at(s[0]!), { back: first, half, of: way.id }),
-      way.open !== undefined || !known ? PlanWalls.off(this.at(s[n - 1]!), last, 0.5)
+      way.open !== undefined || way.stopped || !known ? PlanWalls.off(this.at(s[n - 1]!), last, 0.5)
         : this.opening(begins === way.a ? way.b : way.a, this.at(s[n - 1]!), { back: last, half, of: way.id })];
   }
   static box([ax, ay]: Point, [bx, by]: Point): Point[] {
@@ -130,7 +131,8 @@ export class PlanWalls {
   // Whether a way's square lies hard against something on a side that it does not go on to there.
   private close(way: PlanWay, i: number, side: Side): boolean {
     const s = way.squares, next = this.ground.next(s[i]!, side);
-    if (i === 0 || (i === s.length - 1 && way.open === undefined) || next === s[i - 1] || next === s[i + 1]) {
+    const inside = i === 0 || (i === s.length - 1 && way.open === undefined && !way.stopped);
+    if (inside || next === s[i - 1] || next === s[i + 1]) {
       return false;
     }
     return (this.on.get(next)?.size ?? 0) > 0

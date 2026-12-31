@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'bun:test';
-import { FloorPlanner, PlanChecks, PlanKept, PlanKnown, type FloorPlan, type Known, type PlanAsked } from '../src/index';
+import { FloorPlanner, PlanChecks, PlanKept, PlanKnown, PlanWalked, type FloorPlan, type Known, type PlanAsked } from '../src/index';
 import { Floors } from './floors';
 
 // A floor walked room by room by its ways: what is known at each step, as whoever goes there comes to know it.
@@ -40,6 +40,22 @@ describe('a floor known in part', () => {
         expect([...plan.ways.map(w => w.id), ...plan.doors.map(d => d.way)].filter(id =>
           !known.ways.has(id))).toEqual([]);
         expect([...plan.fixtures, ...plan.leaving].filter(f => !known.rooms.has(f.room!))).toEqual([]);
+      }
+    }
+  });
+  it('has a way that nobody can go along only as its two ends, with rock between, and all of it again when they can', () => {
+    for (const plan of plans) {
+      const all = { rooms: new Set(plan.rooms.map(r => r.id)), ways: new Set(plan.ways.map(w => w.id)),
+        leaving: new Set(plan.leaving.map(l => l.id)) };
+      for (const [i, { id, a, squares }] of plan.ways.entries()) {
+        const now = PlanKnown.of(plan, { ...all, stopped: new Set([id]) }), left = now.ways.filter(w => w.id === id);
+        expect(left.map(w => [w.squares.length, w.stopped])).toEqual(squares.length < 5 ? [] : [[2, true], [2, true]]);
+        if (i < 3) { expect([id, PlanWalked.wrong(now)]).toEqual([id, []]); }
+        expect(now.doors.some(d => d.way === id)).toBe(false);
+        const near = PlanKnown.of(plan, { ...all, rooms: new Set([a]), stopped: new Set([id]) }).ways
+          .filter(w => w.id === id);
+        expect(near.map(w => [w.stopped, w.open !== undefined, w.squares.length < squares.length]))
+          .toEqual([[true, true, true]]);
       }
     }
   });

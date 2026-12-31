@@ -1026,8 +1026,25 @@ Feature: Dungeons and sites
     How: split from OR-13988. One life under the ground, the plan drawn before each event and after it, and the way
       tried both times; and a gate that asks StructureWalked of every building in data/structures. Acceptance: each
       event changes the drawing and the going together; no building is let in that is untrue
-    Status: open (30 Dec)
+    Spec: test/ways-shut.test.ts
+    In: a way that something happens to
+    Test: is shut and open in the drawing as it is in the going, whether it falls, is locked, or is found
+    Status: closed (30 Dec): a way that nobody can go along, and that has no door to be drawn shut, is drawn as its two
+      ends with rock between, and whole again when it can be gone along. The same spec lets in no file of data/structures
+      whose plan is untrue. A story with a place within one it is given is refused as it comes in where it may not have
+      it there, and test/small/places-given holds every staging in the data to that. No building has a fallen way yet,
+      so that is held of a floor under the ground alone. A shut stair and the look of a shut door are OR-13734
     When: gamma, World
+
+  @OR-13734 @P2 @requirement
+  Scenario: A door shut, and a stair that cannot be gone down, are seen to be shut
+    Wanted: "Does a locked door remain a meaningful threshold?" | the owner, 30 December
+      (asks/2026-12-30-structures-by-principle.md; DR-668)
+    How: split from OR-13876. A door that stands open is painted with its leaf across the way, as a barred one is but for
+      a thin bar; and a way off the floor that is flooded or barred is painted as one that is open. Acceptance: shown both
+      of either, somebody who was told nothing says which is shut
+    Status: open (30 Dec)
+    When: gamma, Instruments
 
   @OR-13983 @P3 @direction
   Scenario: A wizard lives as long as they can in one great hall, casting by themselves
