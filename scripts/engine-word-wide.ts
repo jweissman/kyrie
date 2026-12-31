@@ -6,7 +6,7 @@ export class EngineWordWide {
     ['src/presentation/action-presentation.ts', /startsWith\('wait'\)/, 'act-by-spelling'],
     ['src/presentation/affordances.ts', /\(buy\|sell\)_/, 'act-by-spelling'],
     ['src/presentation/affordances.ts', /startsWith\('your '\)/, 'own-words-back'],
-    ['src/presentation/aim-advances.ts', /hold_here|\^buy_|\^sell/, 'act-by-spelling'],
+    ['src/presentation/aim-advances.ts', /\^buy_|\^sell/, 'act-by-spelling'],
     ['src/presentation/aim-penned.ts', /endsWith\(first\)/, 'shaping'],
     ['src/presentation/aim-said.ts', /exec\(aim\)|there\|it\|them/, 'shaping'],
     ['src/presentation/aim-words.ts', /\\s\+\[|calling/, 'shaping'],

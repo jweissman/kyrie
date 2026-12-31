@@ -33,6 +33,7 @@ import { Raised } from './raised';
 import { SkySense } from './sky-sense';
 import { Told } from './told';
 import { ThingAsked } from '../../../src/frame/thing-asked';
+import { HeroPage } from '../../../src/frame/hero-page';
 
 // Where the company is, as a world it moves through (the owner, 4 November, evening; spatial-play.md). Across the
 // stage the place bar (where, how deep, the hour); under it the surface and, beside it, the focus.
@@ -110,7 +111,8 @@ export class WorldStage {
           className={`${x.kind}${x.danger ? ' danger' : ''}${seen?.tone === 'gold' ? ' led' : ''}`
             + `${x.stake ? ' stake' : ''}${x.owed ? ' owed' : ''}${seen?.tone ? ` toned tone-${seen.tone}` : ''}`}
           data-aspects={[...new Set(seen?.witnesses.flatMap(w => w.aspects))].join(' ') || undefined}>
-          <WorldStage.Portrait subject={x} draw={draw} pip={seen} /></li>; })}
+          <WorldStage.Portrait subject={x} draw={draw} pip={seen}
+            page={HeroPage.faced(app.state.frame!.screen, x.id)} /></li>; })}
       </ul>
     );
   }
@@ -169,9 +171,10 @@ export class WorldStage {
     WorldStage.fetching.add(src);
     const img = new Image(); img.decoding = 'async'; img.src = src;
   }
-  static Portrait({ subject: x, draw, pip }: { subject: SceneSubject; draw: Draw; pip?: Attested }) {
+  // page: of one who has joined, their own page (HeroPage.faced), and not the talk with them.
+  static Portrait({ subject: x, draw, pip, page }: { subject: SceneSubject; draw: Draw; pip?: Attested; page?: Choice }) {
     // One with nothing to say or do now is a likeness, not a way into a conversation with nothing in it.
-    const into = x.live || x.kind === 'animal' || x.kind === 'creature' ? WorldStage.into(x) : undefined;
+    const into = page && !x.state ? page : x.live || x.kind === 'animal' || x.kind === 'creature' ? WorldStage.into(x) : undefined;
     // Whoever can be turned to has their large likeness fetched while the scene shows them, so a conversation opens
     // with them in it (M22's second review, OR-43: the sitter had come a second after the page).
     const large = x.portrait?.cut ?? x.portrait?.large;

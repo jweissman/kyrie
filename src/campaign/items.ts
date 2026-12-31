@@ -160,6 +160,21 @@ export class Items {
         detail: label ?? store.catalog.get(item.definition).name, item: id }];
     } finally { lease.release(); }
   }
+  // What some carry that is not their own is left with another, out of hand (Membership: parting with them).
+  static left(store: CreatureStore, to: string, from: readonly string[], own: ReadonlySet<string>): void {
+    const lease = store.acquire([to, ...from]);
+    try {
+      const [taker, ...givers] = lease.creatures;
+      for (const c of givers) {
+        const lent = (c.state.inventory ?? []).filter(i => !own.has(i.id));
+        c.state.inventory = (c.state.inventory ?? []).filter(i => own.has(i.id));
+        for (const i of lent) { WeaponMagic.move(i.id, c, taker!); }
+        const has = taker!.state.inventory ?? [];
+        taker!.state.inventory = [...has, ...lent.map(i => ({ ...i, equipped: false }))];
+      }
+      lease.commit(lease.creatures);
+    } finally { lease.release(); }
+  }
   // An item out of its carrier's hands: set down, given, sold, put away or used up, as the action says it was; the
   // action tells it, so there is nothing more to say of it here.
   // A light put out: what burns on its carrier and gives light (a torch, a lantern's oil) is out, and what was left of

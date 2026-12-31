@@ -17,7 +17,9 @@ export class SpeechCensus {
   static readonly frame: ReadonlySet<string> = new Set(['talk_to', 'take_leave']);
   // The rules' acts that stay outside a talk, each with why.
   static readonly kept: Readonly<Record<string, string>> = {
-    hold_here: 'an order to one who has joined stands on the company\'s sheet, not in a talk (TalkFocus.orders)',
+    hold_here: 'an order to one who has joined stands on their own page, not in a talk (Services.orders)',
+    part_with: 'as hold_here: the company parts with them on their own page (Services.orders)',
+    pay_off: 'as part_with, of one on a share (Services.orders)',
     talk_round: 'said before a danger where it stands (OR-8662): no talk is held with a band that bars the way',
     face_down: 'said before a danger where it stands (OR-8662): no talk is held with a band that bars the way',
     pass_off: 'said before a danger where it stands (OR-8662): no talk is held with a band that bars the way',

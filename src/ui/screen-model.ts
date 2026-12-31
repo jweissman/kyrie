@@ -35,6 +35,7 @@ import { ScreenKnowledge } from './screen-knowledge';
 import { ScreenPrices } from './screen-prices'; import { FindsRow } from './finds-row';
 import { TopicGrounds } from './topic-grounds';
 import { WaresStacked } from './wares-stacked'; import { InstalledBy } from '../installed-by';
+import { WaitingRows } from './waiting-rows';
 import { ChoiceWording } from '../presentation/choice-wording'; import { CompanySenses } from '../presentation/company-senses';
 import { Processes } from '../process'; import { CampaignReading } from '../presentation/campaign-reading'; import { Guarded } from '../presentation/guarded';
 
@@ -389,7 +390,8 @@ export class ScreenModel {
       const emblems = [m.raceId, m.classId].filter((x): x is string => !!x && Emblems.has(x));
       const sheets = bare ? undefined
         : MemberSheets.of(m, campaign, grouped, { unlit, ...ref ? { ref } : {}, creature });
-      return { id: m.id, ...(ref ? { ref } : {}), name: m.name, line: `${race} ${klass}`.toLowerCase(), emblems,
+      return { id: m.id, ...(ref ? { ref } : {}), ...bare ? {} : WaitingRows.terms(campaign, ref, m.name),
+        name: m.name, line: `${race} ${klass}`.toLowerCase(), emblems,
         ...Portraits.on(met || (own && likenesses.ids.has(own)) ? likenesses.portrait(likeness!) : undefined, face),
         ...face ? { face } : {}, ...m.classId ? { calling: m.classId } : {},
         ...(background ? { background } : {}), level: m.level, hp: m.hp, maxHp: m.maxHp, mana: m.mana,

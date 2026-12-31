@@ -1,9 +1,12 @@
 import type { Choice } from '../presentation/choice-list';
-import type { MemberRow, Screen } from '../presentation/screen-types';
+import type { MemberRow, Screen, Waiting } from '../presentation/screen-types';
 import type { View } from './menu-model';
-import { RowDepth } from './row-depth';
 import { SheetApart } from './sheet-apart';
+import { Services } from '../record';
 import { Heroes, type HeroShown } from '../presentation/hero-shown';
+import { JourneyFold } from '../presentation/journey-fold';
+import { FictionalTime } from '../time';
+import { Words } from '../presentation/words';
 
 // The display page of one of the company, opened by Your character (DR-377; the owner, 28 December: "a nice
 // presentation or 'display' version of the character", the backstage kept for "reconfiguration"): who they are, and
@@ -12,28 +15,87 @@ import { Heroes, type HeroShown } from '../presentation/hero-shown';
 // for it (HeroPage.sheet), whose own rail is the company's (SheetPage.rail).
 // rail: the others of the company, in its order, each turned to where they are drawn and never by a row (OR-13514; the
 // owner, 29 December: "smaller (and respond to being clicked on …)").
-export interface HeroAsked { member: string; hero: HeroShown; rows: Choice[]; rail: Choice[] }
+// Of somebody who has joined, all that the company has to do with them is here (OR-13999: it had been in four places):
+// on what terms they are with it (terms), a talk with them, what they carry, and whether they wait or go, which is a
+// page of its own (HeroPage.part), where each says what it costs. Of one who waits elsewhere, where, and the way there.
+export interface HeroAsked { member: string; hero: HeroShown; terms: string[]; rows: Choice[]; rail: Choice[];
+  // The terms are the whole of what is told: the page is a question, and their nature and figures are on the one above.
+  asks?: true }
+type Shown = Pick<Screen, 'party'> & Partial<Pick<Screen, 'people' | 'waiting' | 'exits' | 'destinations' | 'around' | 'roads'>>;
 export class HeroPage {
   static readonly view = 'hero';
   static readonly change = 'hero:change';
   static readonly back = 'hero:back';
+  // The page of a companion's the two acts are on.
+  static readonly part = 'part';
   // By the act it leads to, on the sheet as here: "Gather the company" promised companions to one who had none
   // (the blind reader, OR-12536).
   static readonly rehearse = 'Rehearse a fight';
-  static of(screen: Pick<Screen, 'party'>, member?: string): HeroAsked | undefined {
+  static of(screen: Shown, member?: string, page?: string): HeroAsked | undefined {
+    const gone = screen.waiting?.find(w => w.id === member);
+    if (gone) { return this.elsewhere(screen, gone); }
     const at = Math.max(0, screen.party.findIndex(m => m.id === member)), m = screen.party[at];
     const hero = m && Heroes.member(m);
     if (!hero) { return undefined; }
-    return { member: m.id, hero, rail: this.others(screen, m), rows: [this.changing(m),
-      ...screen.party.some(p => p.hp > 0) ? [{ id: 'hero:company',
-        label: this.rehearse, tone: 'company' as const, command: `view:company:${m.id}#${SheetApart.page(SheetApart.rehearsal)}` }] : [],
-      { id: this.back, label: 'Back', tone: 'company', command: 'view:here' }] };
+    const parting = !!m.terms && page === this.part;
+    return { member: m.id, hero, rail: this.others(screen, m), ...!m.terms ? { terms: [], rows: this.own(screen, m) }
+      : parting ? { asks: true as const, terms: [m.terms.waits, m.terms.parts], rows: this.parting(m) }
+      : { terms: [m.terms.said], rows: this.companion(screen, m) } };
+  }
+  private static own(screen: Shown, m: MemberRow): Choice[] {
+    return [this.changing(m), ...screen.party.some(p => p.hp > 0) ? [{ id: 'hero:company',
+      label: this.rehearse, tone: 'company' as const, command: `view:company:${m.id}#${SheetApart.page(SheetApart.rehearsal)}` }] : [],
+    this.away()];
+  }
+  private static away(command = 'view:here'): Choice { return { id: this.back, label: 'Back', tone: 'company', command }; }
+  // Somebody who has joined: talked to, seen to, told to wait or parted with.
+  private static companion(screen: Shown, m: MemberRow): Choice[] {
+    const name = Words.given(m.name), row = screen.people?.find(p => p.id === m.terms!.who);
+    const told = this.told(m).length > 0;
+    return [...m.hp > 0 && row?.companion ? [{ id: `${row.id}#talk`, label: `Talk with ${name}`, tone: 'person' as const,
+      command: `focus:talk:${row.id}` }] : [],
+    { ...this.changing(m), label: `What ${name} carries and can do` },
+    ...told || m.terms!.owing ? [{ id: 'hero:part', label: 'Wait here, or part…', tone: 'company' as const,
+      command: `view:hero:${m.id}#${this.part}` }] : [], this.away()];
+  }
+  private static told(m: MemberRow): MemberRow['acts'] {
+    return m.acts.filter(a => Services.orders.has(a.does ?? '') && !!a.command);
+  }
+  private static parting(m: MemberRow): Choice[] {
+    const t = m.terms!, name = Words.given(m.name), wait = this.told(m).find(a => a.does === 'hold_here');
+    const part = this.told(m).find(a => a.does !== 'hold_here');
+    return [...wait ? [{ id: 'hero:wait', label: 'Wait here', tone: 'company' as const, command: wait.command!, note: t.wait }] : [],
+      ...part ? [{ id: 'hero:leave', label: `Part with ${name}`, tone: 'company' as const, command: part.command!, note: t.part }]
+        : t.owing ? [{ id: 'hero:leave', label: `Part with ${name}`, tone: 'company' as const, disabled: t.owing }] : [],
+      this.away(`view:hero:${m.id}`)];
+  }
+  // One who waits for the company: where they are, they are talked to or go on with it; else the way to them, where it
+  // is known.
+  private static elsewhere(screen: Shown, w: Waiting): HeroAsked {
+    return { member: w.id, hero: Heroes.of(w, w.sheet), terms: [`${Words.upper(w.said)}.`], rail: this.others(screen),
+      rows: [...w.here ? this.met(screen, w) : this.sought(screen, w), this.away()] };
+  }
+  private static met(screen: Shown, w: Waiting): Choice[] {
+    const on = screen.people?.find(p => p.id === w.id)?.acts.find(a => a.does === 'call_on' && a.command);
+    return [{ id: `${w.id}#talk`, label: `Talk with ${Words.given(w.name)}`, tone: 'person', command: `focus:talk:${w.id}` },
+      ...on ? [{ id: 'hero:on', label: 'Go on together', tone: 'company' as const, command: on.command! }] : []];
+  }
+  private static sought(screen: Shown, w: Waiting): Choice[] {
+    const to = JourneyFold.every(screen as Screen).find(d => d.id === w.place), label = `Go back for ${Words.given(w.name)}`;
+    const next = screen.exits?.find(e => e.destination.id === w.place)?.acts.find(a => a.moves && a.command);
+    return next ? [{ id: 'hero:go', label, tone: 'way', command: next.command! }] : to ? [{ id: 'hero:go', label, tone: 'way', command: `travel:${to.id}`,
+      note: FictionalTime.about(to.minutes) }] : [];
+  }
+  // What the likeness of one of the company opens at the place: their page, whose first row is the talk with them.
+  static faced({ party }: Pick<Screen, 'party'>, who: string): Choice | undefined {
+    const m = party.find(x => x.terms?.who === who);
+    return m && { id: `${who}#page`, label: m.name, tone: 'company', command: `view:hero:${m.id}` };
   }
   // Each by the one name there is room for at their feet, but where two of them share it.
-  private static others({ party }: Pick<Screen, 'party'>, shown: MemberRow): Choice[] {
-    const all = party.map(p => RowDepth.given(p.name));
+  private static others({ party }: Shown, shown?: MemberRow): Choice[] {
+    const all = party.map(p => Words.given(p.name));
     return party.map((p, i): Choice => ({ id: p.id, note: p.line, tone: 'company', command: `view:hero:${p.id}`,
-      label: all.some((name, k) => k !== i && name === all[i]) ? p.name : all[i]! })).filter(c => c.id !== shown.id);
+      label: all.some((name, k) => k !== i && name === all[i]) ? p.name : all[i]! })).filter(c => c.id !== shown?.id);
   }
   // Where a level's development waits to be spent, said beside the row that opens the page it is spent on.
   private static changing(m: MemberRow): Choice {
@@ -41,6 +103,13 @@ export class HeroPage {
     return { id: this.change, label: 'Change gear and skills', tone: 'company', command: `view:company:${m.id}`,
       ...left ? { note: left === 1 ? 'a development to spend' : `${left} developments to spend` } : {} };
   }
-  // The view a client with no page of the hero draws for it.
+  // The view a client with no page of the hero draws for it: the sheet, on the companion's own page of it where they
+  // have one (SheetMenu.character).
   static sheet(view: View): View { return view === this.view ? 'company' : view; }
+  static readonly hub = 'hero';
+  static hubbed(screen: Shown | undefined, view: View, member?: string, page?: string): string | undefined {
+    const theirs = view === this.view && !!screen && (!!screen.party.find(m => m.id === member)?.terms
+      || !!screen.waiting?.some(w => w.id === member));
+    return theirs ? page ? `${this.hub}>${page}` : this.hub : page;
+  }
 }

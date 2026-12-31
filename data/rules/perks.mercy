@@ -92,7 +92,7 @@ Perk good_for_it "Good for It" minor rule offered when level >= 2 and integrity 
 Perk spoken_to_first "Spoken To First" minor rule offered when level >= 2 and beauty >= 4
   says "In a town you are new to, people come over and tell you what the matter is." { }
 Perk good_company "Good Company" minor rule offered when level >= 2 and warmth >= 4
-  says "You can ask people along without paying them a hire." { }
+  says "People come along for a week without a wage, and are owed nothing at parting." { }
 Perk asks_again "Asks Again" minor rule offered when level >= 2 and resolve >= 4
   says "You can ask once more when a band or a trader has refused you." { }
 

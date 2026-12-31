@@ -43,7 +43,7 @@ class Played {
   // The traveller at an inn, a scholar of the given people.
   static scholar(folk: string): string {
     return RegionRecruits.traveller({ id: 's1', name: 'Tapton', calling: 'scholar', traveller: 'Pim Ashdown', folk } as
-      unknown as Settlement, 0, { ancestry: 'human' } as unknown as Region)[0]!;
+      unknown as Settlement, { ancestry: 'human' } as unknown as Region)[0]!;
   }
   // Walks the ways named, one after another, so that the company knows them.
   static async walk(s: PlaySession, ...ways: string[]) {

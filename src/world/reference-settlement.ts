@@ -168,7 +168,7 @@ export class ReferenceSettlement {
       ...this.trader(s, f, region), ...this.dealer(s, f, region), ...this.keeper(s, f, region),
       ...Village.lines(region, s),
       // Someone at the fire who would come along: the country's own traveller, at Trader 2's.
-      ...RegionRecruits.traveller(s, i, region, `${t}_taproom`),
+      ...RegionRecruits.traveller(s, region, `${t}_taproom`),
       ...DeepWrong.seen(region, s),
       SettlementWriter.observe(`${t}_day`, `${t}_green`, { aspect: 'fixture', when: 'not dark()',
         text: [SettlementScenes.green(region, i, cult.name), this.archetype(region).words.green].filter(Boolean).join(' '), teaches: `${t}_why` }),

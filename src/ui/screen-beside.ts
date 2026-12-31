@@ -18,6 +18,7 @@ import { BondsShown } from '../presentation/bonds-shown';
 import { CompanyRecall } from '../presentation/company-recall';
 import { ScreenPurse } from './screen-purse';
 import { TownPlan } from './town-plan';
+import { WaitingRows } from './waiting-rows';
 
 export interface BesideAt {
   campaign: CampaignView; view: PlayerSnapshot; frame: PlayerFrame; world: World; entities: Map<string, Entity>;
@@ -37,7 +38,8 @@ export class ScreenBeside {
     const { campaign, view, frame, world, entities, names, here, visited } = at;
     const aims = Undertakings.shown(campaign, view.objectives ?? [], here);
     const charted = ChartModel.kept(world, view.actor, entities, { visited, here });
-    return [{ purse: ScreenPurse.of(campaign, view.resources), knowledge: at.knowledge(view, world, names),
+    return [{ ...WaitingRows.shown(campaign, names), purse: ScreenPurse.of(campaign, view.resources),
+      knowledge: at.knowledge(view, world, names),
       ...Deeds.seen(campaign, view), ...BondsShown.shown(campaign),
       ...Floors.shown(campaign.module, { here, visited, present: view.present,
         read: ScreenBeside.floors.bind(ScreenBeside, campaign) }) }, { formations: at.formations(campaign),
@@ -53,7 +55,7 @@ export class ScreenBeside {
   static plan(screen: Screen, at: Pick<BesideAt, 'campaign' | 'entities' | 'world' | 'visited'>): Pick<Screen, 'plan'> {
     return TownPlan.of(screen, at.entities, at.world, { visited: at.visited, recall: CompanyRecall.of(at.campaign) });
   }
-  static readonly keys: readonly (keyof Screen)[] = ['purse', 'knowledge', 'formations', 'done', 'deeds', 'bonds',
+  static readonly keys: readonly (keyof Screen)[] = ['purse', 'waiting', 'knowledge', 'formations', 'done', 'deeds', 'bonds',
     'objectives', 'aims', 'askedAfter', 'leads', 'paying', 'weighty', 'sought', 'leading', 'region', 'destinations', 'roads', 'around',
     'overland', 'quarters', 'plan', 'chart', 'mapped', 'floors'];
   // A screen of its rows alone, each part beside them a field that throws when read, a copy of it (spread) included.

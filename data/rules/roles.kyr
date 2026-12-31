@@ -107,7 +107,8 @@ Module world_roles "What people are at heart" {
     Requires able(actor) and companyHolds(actor, born_supervisor) and at(actor, site) and waitsHere(retainer, actor)
       and able(retainer) and at(retainer, left) and distinct(left, site) and not companyFull(actor).
     Time 24. Resolve enlist(retainer, actor).
-    On success { Retract waitsHere(retainer, actor). Assert travelsWith(retainer, actor). Retract at(retainer, left). }
+    On success { Retract waitsHere(retainer, actor). Assert travelsWith(retainer, actor). Retract at(retainer, left).
+      If onShare(retainer, actor), Set purseShared(actor) to quantity(actor, gold). }
     Result "Word goes back, and {retainer} catches you up.".
   }
   // One who is a teacher at heart teaches a companion a skill of their own, an evening's work and once a day, wherever

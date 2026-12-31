@@ -25,7 +25,7 @@ export class QuestionMenu {
     const q = frame.question, opened = new Set(open), sheet = fight ? undefined : this.sheet(frame, view, at);
     if (sheet) { return this.paged(sheet); }
     if (view === 'hero' && !fight) {
-      const shown = HeroPage.of(frame.screen, at.member);
+      const shown = HeroPage.of(frame.screen, at.member, at.page);
       return { sections: [], choices: shown ? [...shown.rows, ...shown.rail] : [] };
     }
     if (!fight && view !== 'pack') {

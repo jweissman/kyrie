@@ -397,7 +397,7 @@
   Person {id} "{he}" at {from} { Role "a farmer's son, splitting kindling with a sword too good for it". Carries shortsword. Ancestry human. Calling warrior. Level 1. Peaceable. Manner cheerful. Pronouns he.
     Greets "'It was my grandfather's, and all it has ever done is split wood,' he says. 'Five coin, and we are yours.'" when willing({id}, party) and not shuns({id}, party). }
   Initially Assert willing({id}, party).
-  Initially Set hire({id}) to 5.
+  Initially Set hire({id}) to 5. Initially Assert byTheWeek({id}).
   Entity {id}_told: fact "'For a fighter, {he}, on the green.'".
 --- warrior beans 1 if edge
 >> called an old soldier
@@ -407,28 +407,28 @@
     Says "'I am home from the wars to grow beans,' she says. 'Go down under the church and come up again. Then ask me.'".
   }
   Rule {id}_minded when been(party, {t}_crypt) and together({id}, party) once { Assert willing({id}, party). }
-  Initially Set hire({id}) to 8.
+  Initially Set hire({id}) to 8. Initially Assert byTheWeek({id}).
   Entity {id}_told: fact "'For a fighter, {she}, at the wood's edge, once you have been down there.'".
 --- warrior bellows 1 if smithy
 >> called the smith's striker
   Person {id} "{he}" at {from} { Role "a big man working the smith's bellows". Ancestry human. Calling warrior. Level 1. Peaceable. Manner proud. Pronouns he.
     Greets "'{{t}_smith} says I swing like a gate,' he says. 'Six coin, and I'll swing at anything you like.'" when willing({id}, party) and not shuns({id}, party). }
   Initially Assert willing({id}, party).
-  Initially Set hire({id}) to 6.
+  Initially Set hire({id}) to 6. Initially Assert byTheWeek({id}).
   Entity {id}_told: fact "'For a fighter, {he}, at the smithy.'".
 --- cleric wax 1 if shrine
 >> called a lay sister
   Person {id} "{she}" at {from} { Role "a lay sister scraping candle-wax off the altar step". Ancestry human. Calling cleric. Level 1. Peaceable. Manner compassionate. Pronouns she.
     Greets "'I can close a wound and say the words over it,' she says. 'Here there is only scraping. Three coin, for the poor-box.'" when willing({id}, party) and not shuns({id}, party). }
   Initially Assert willing({id}, party).
-  Initially Set hire({id}) to 3.
+  Initially Set hire({id}) to 3. Initially Assert byTheWeek({id}).
   Entity {id}_told: fact "'For a healer, {she}, in the church.'".
 --- cleric cow 1 if green
 >> called a hedge-priest
   Person {id} "{he}" at {from} { Role "a hedge-priest with his hand on a cow's forehead". Ancestry human. Calling cleric. Level 1. Peaceable. Manner cheerful. Pronouns he.
     Greets "'She is on the mend, and I am out of cows,' he says. 'Four coin, and I'll do the same for you.'" when willing({id}, party) and not shuns({id}, party). }
   Initially Assert willing({id}, party).
-  Initially Set hire({id}) to 4.
+  Initially Set hire({id}) to 4. Initially Assert byTheWeek({id}).
   Entity {id}_told: fact "'For a healer, {he}, on the green.'".
 --- cleric feet 1 if shop
 >> called a pilgrim
@@ -445,7 +445,7 @@
   Person {id} "{she}" at {from} { Role "a young woman juggling three of {merchant}'s eggs". Ancestry human. Calling thief. Level 1. Peaceable. Manner cheerful. Pronouns she.
     Greets "'One of these is not paid for,' she says. 'Four coin, and I'll open anything that is shut.'" when willing({id}, party) and not shuns({id}, party). }
   Initially Assert willing({id}, party).
-  Initially Set hire({id}) to 4.
+  Initially Set hire({id}) to 4. Initially Assert byTheWeek({id}).
   Entity {id}_told: fact "'For locks, {she}, at the gate.'".
 --- thief pew 1 if shrine
 >> called a thin man
@@ -454,28 +454,28 @@
     Says "'Nobody looks for me in here,' says {{id}}. 'I owe fifteen coin in the town. Whoever pays it can have me.'".
     On discuss { Assert willing({id}, actor). }
   }
-  Initially Set hire({id}) to 15.
+  Initially Set hire({id}) to 15. Initially Assert byTheWeek({id}).
   Entity {id}_told: fact "'For locks, {he}, in the church.'".
 --- thief roofs 1 if green
 >> called a thatcher
   Person {id} "{she}" at {from} { Role "a thatcher who has run out of roofs to mend". Ancestry human. Calling thief. Level 1. Peaceable. Manner proud. Pronouns she.
     Greets "'I go up walls for a living,' she says. 'Down should be easier. Six coin.'" when willing({id}, party) and not shuns({id}, party). }
   Initially Assert willing({id}, party).
-  Initially Set hire({id}) to 6.
+  Initially Set hire({id}) to 6. Initially Assert byTheWeek({id}).
   Entity {id}_told: fact "'For locks, {she}, on the green.'".
 --- mage mushrooms 1 if edge
 >> called a hedge-witch
   Person {id} "{she}" at {from} { Role "a hedge-witch with a basket of the wrong mushrooms". Ancestry human. Calling mage. Level 1. Peaceable. Manner acerbic. Pronouns she.
     Greets "'They are the wrong ones on purpose,' she says. 'Five coin, and I'll show you what else I know.'" when willing({id}, party) and not shuns({id}, party). }
   Initially Assert willing({id}, party).
-  Initially Set hire({id}) to 5.
+  Initially Set hire({id}) to 5. Initially Assert byTheWeek({id}).
   Entity {id}_told: fact "'For spells, {she}, at the wood's edge.'".
 --- mage candles 1 if shop
 >> called a student
   Person {id} "{he}" at {from} { Role "a student sorting {merchant}'s candle-ends by length". Ancestry human. Calling mage. Level 1. Peaceable. Manner proud. Pronouns he.
     Greets "'I read by them all winter, and now I owe for them,' he says. 'Six coin would do it, and I have three spells.'" when willing({id}, party) and not shuns({id}, party). }
   Initially Assert willing({id}, party).
-  Initially Set hire({id}) to 6.
+  Initially Set hire({id}) to 6. Initially Assert byTheWeek({id}).
   Entity {id}_told: fact "'For spells, {he}, at the gate.'".
 --- mage names 1 if shrine
 >> called a scholar

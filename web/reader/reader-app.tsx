@@ -587,6 +587,8 @@ export class ReaderApp extends Component<{ query: URLSearchParams }, AppState> {
     else if (s.help) { app.setState({ help: false }); }
     else if (s.exploring) { LensHeld.hold(app); app.setState({ exploring: undefined }); }
     else if (s.view !== 'here' && s.view !== 'map') {
+      const up = s.view === 'hero' && s.sheet ? app.menu.choices.find(c => c.id === HeroPage.back) : undefined;
+      if (up) { app.choose(up); return; }
       const page = app.menu.page, back = page?.back, last = page?.rehearsal && page.rows.at(-1);
       if (last && (RehearsalRows.move(last.command) || MenuModel.book(last.command)?.at)) { app.choose(last); }
       else if (back === undefined) { app.setState({ view: 'here', sheet: back, cursor: 0 }); }
@@ -643,7 +645,7 @@ export class ReaderApp extends Component<{ query: URLSearchParams }, AppState> {
     }
     const member = who ?? (this.state.member || (this.state.frame?.screen.party[0]?.id ?? ''));
     this.setState({ view: this.state.view === view && who === undefined ? 'here' : view, cursor: 0, open: [],
-      hovered: undefined, member, sheet: page });
+      hovered: undefined, member, sheet: view === asked ? page : HeroPage.hubbed(screen, asked, member, page) });
     if (view !== 'here') { void this.unmirrored(); }
     if (view === 'story' && this.state.view !== 'story') {
       this.setState({ story: undefined });

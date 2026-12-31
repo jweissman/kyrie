@@ -29,11 +29,11 @@ describe('a commander', () => {
     // An order is the player's to give, never what the page leads with (it had been led as the aim's next step).
     expect((t.leaf.glance?.acts ?? []).some(a => /stay here|come on again/.test(a.label))).toBe(false);
     await t.play('To the lane');
-    expect(t.journey.choices().some(c => /Ask (Hob|him|them) to stay here/.test(c.full))).toBe(true);
+    expect(t.journey.choices().some(c => /Ask (Hob|him|them) to wait here/.test(c.full))).toBe(true);
     // The order is on the retainer's own sheet, as an act of the engine's (the owner, 16 November).
     const sheet = ScreenModel.build(t.campaign).party.flatMap(m => m.acts).map(a => a.command ?? '');
     expect(sheet.some(c => /^hold_here\(/.test(c))).toBe(true);
-    await t.play('Ask (Hob|him|them) to stay here');
+    await t.play('Ask (Hob|him|them) to wait here');
     // Left where they waited, they are someone there, and the order to come on is offered on them where they stand.
     const there = ScreenModel.build(t.campaign).people.find(p => p.id === 't__hob');
     expect((there?.acts ?? []).some(a => /^call_on\(/.test(a.command ?? ''))).toBe(true);

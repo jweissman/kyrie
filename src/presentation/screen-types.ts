@@ -13,6 +13,7 @@ import type { CardPicture } from '../ports/card-picture';
 import type { LikenessFrame } from './likeness-frame';
 import type { Stands } from '../rules/pools';
 import type { CastSaid } from './spell-words';
+import type { Terms } from './company-terms';
 
 // Renderer-independent game screen contract. Every executable leaf carries a PlayerView command id; the client
 // never decides what is legal. Rows describe what the party can perceive at its current location.
@@ -69,6 +70,8 @@ export interface Act {
   // What it costs, or a sale fetches, in coin, where its words say so ("— 2 coin"): read by every client from here,
   // never from the words (AR-05).
   price?: number;
+  // What it is asked on, beside its price (CompanyTerms.asked: "for a week", "and a share").
+  terms?: string;
   // What doing it takes from the purse, whatever its words say (ChoiceWording.costs): a talk opened never says such a
   // word as it opens (OR-9890).
   costs?: number;
@@ -296,6 +299,8 @@ export interface MemberRow {
   sheet?: CharacterSheet; development?: Development;
   // What the last thing done, a development spent on them, made of it (Developments.made).
   made?: string;
+  // On what terms one who joined goes with the company (CompanyTerms); none of the one who plays.
+  terms?: Terms;
   // The painting chosen to be them, where one was (the protagonist's, at creation).
   portrait?: Portrait;
   // A portrait of someone of their calling, people and presentation, where one fits (see CompanyPortraits).
@@ -303,6 +308,10 @@ export interface MemberRow {
   // Either, as a round frame holds it by its face (see LikenessFrames): what every client draws a member's face by.
   likeness?: LikenessFrame;
   overlays?: { id: string; name: string; role: string; grants: string[] }[];
+}
+// One of the company left waiting (WaitingRows): as they were met, and where they are.
+export interface Waiting extends Pick<Recruit, 'line' | 'level' | 'hp' | 'maxHp' | 'sheet'> {
+  id: string; name: string; portrait?: Portrait; said: string; place?: string; here?: true;
 }
 // A card table's hand as it stands (data/generation/town/neighbours.kyrt's table): the tricks each side has taken,
 // the dealer's leader (one of the major arcana), the company's (the card it wears), and every card of the arcana it
@@ -384,6 +393,8 @@ export interface Screen {
   // What the company asked after and has not been to see (Undertakings), the last asked first: the aim it is once
   // chosen, by its id and words; who told it, and what they said; and the action that chooses it, where it can be yet.
   askedAfter?: { id: string; text: string; told: string; follow?: string; places?: string[] }[];
+  // Whoever of the company waits for it somewhere (people.kyr's waitsHere), found again from their page.
+  waiting?: Waiting[];
   // The floors of the dungeons come to, from the top, and what is known of each (Floors).
   floors?: FloorRow[];
   // The leads, apart from the aims (US-07): what the company knows of work to be had and who to ask of it (a notice, a

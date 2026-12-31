@@ -29,10 +29,10 @@ export class TalkFocus {
   private static composed(parent: string, child: string): string {
     return /^(for|to|with|of|about|by)\b/i.test(child) ? `${parent} ${child}` : `${parent}: ${child}`;
   }
-  // An order given to someone who has joined is not something to say to them: it stands on their sheet (the company's
-  // own acts), and a topic is not displaced by it (the owner's forty-step play, 17 November: "Ask them to stay here"
-  // had taken a conversation's second place).
-  static readonly orders = new Set(['hold_here']);
+  // An order given to someone who has joined is not something to say to them: it stands on their page
+  // (Services.orders), and a topic is not displaced by it (the owner's forty-step play, 17 November: "Ask them to stay
+  // here" had taken a conversation's second place).
+  static readonly orders = Services.orders;
   // A word by the way (bonds.kyr's words that warm: DR-522), by what it is (Choice.does). One is heard in a day, so
   // one stands in a talk at most: the likeliest to land (Choice.looks). It never takes the place of a thing to ask,
   // never makes a page fold, and lengthens a fold only where it is likely.

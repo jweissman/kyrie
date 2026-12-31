@@ -1,10 +1,11 @@
 import type { CreatureStore } from '../creature-store';
 import { EntityIndex, LineIndex, ModuleWriter, type Module, type Operator, type World } from 'kyr-lang';
 import type { CampaignActor } from './definition';
+import { Items } from './items';
 
 export interface LiveCache { base: CampaignActor[]; key: string; actors: CampaignActor[] }
 interface Current { partyIds: string[]; inhabitants: Record<string, string[]>; enlisted?: Record<string, string>;
-  released?: string[]; purses?: Record<string, number> }
+  released?: string[]; purses?: Record<string, number>; brought?: Record<string, string[]> }
 
 // Who is in each group as play goes on. A campaign's actors are fixed when it loads; someone who joins the company
 // moves their creatures into it, and their own group is left empty. Until anyone joins, the actors are the
@@ -78,6 +79,10 @@ export class Membership {
         current.purses = { ...current.purses, [c.id]: (current.purses?.[c.id] ?? 0) + c.state.gold };
         c.state.gold = 0;
       }
+      // Called on again from where they waited, they have what they came with first, and the company's things still.
+      for (const c of lease?.creatures.filter(x => !current.brought?.[x.id]) ?? []) {
+        current.brought = { ...current.brought, [c.id]: (c.state.inventory ?? []).map(i => i.id) };
+      }
       lease?.commit(lease.creatures);
     } finally { lease?.release(); }
     current.partyIds.push(...members);
@@ -112,6 +117,7 @@ export class Membership {
       current.inhabitants[company] = [...current.partyIds];
       current.inhabitants[recruit] = bodies;
       current.enlisted = Object.fromEntries(Object.entries(current.enlisted!).filter(([r]) => r !== recruit));
+      if (!this.waits(world, recruit, company)) { Membership.settled(current, bodies, at.creatures); }
       Membership.repay(current, bodies, at.creatures);
       const here = world.one('at', recruit) ? undefined : world.one('at', company);
       world = world.apply([...refs.flatMap(r => [{ kind: 'retract' as const, call: ModuleWriter.call('joinedAs', r, recruit) },
@@ -169,6 +175,18 @@ export class Membership {
   }
   private static joining({ actions }: Module): Set<string> {
     return new Set(LineIndex.of(actions).resolving('enlist').map(a => a.id));
+  }
+  private static waits(world: World, who: string, company: string): boolean {
+    return world.relates('waitsHere') && world.test(ModuleWriter.call('waitsHere', who, company));
+  }
+  // Parted with, they keep what they brought, and what they carry of the company's is the first member's (OR-13997:
+  // what was bought for a hired hand had gone off with them). Whoever only waits keeps it all by them.
+  private static settled(current: Current, bodies: string[], creatures?: CreatureStore): void {
+    const own = new Set(bodies.flatMap(id => current.brought?.[id] ?? [])), first = current.partyIds[0];
+    const known = bodies.filter(id => current.brought?.[id]);
+    if (!creatures || !first || !known.length) { return; }
+    Items.left(creatures, first, known, own);
+    current.brought = Object.fromEntries(Object.entries(current.brought!).filter(([id]) => !bodies.includes(id)));
   }
   // What each who leaves had put by when they joined is theirs again.
   private static repay(current: Current, bodies: string[], creatures?: CreatureStore) {

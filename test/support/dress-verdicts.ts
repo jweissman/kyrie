@@ -43,6 +43,7 @@ export class DressVerdicts {
   static readonly member = new ToldFields<MemberRow>().all({
     both: ['name', 'line', 'background', 'level', 'hp', 'maxHp', 'mana', 'maxMana', 'progress', 'conditions', 'boons',
       'fallen', 'sheet', 'development', 'made', 'portrait', 'face'],
+    'engine: said on a companion\'s own page (HeroPage), whose words both draw': ['terms'],
     'engine: the sheet, the progress and the menu are made of them': ['id', 'ref', 'calling', 'slots', 'maxSlots', 'spells',
       'abilities', 'attributes', 'acts', 'overlays', 'gold', 'next', 'experience', 'toward', 'likeness'],
     'neither: an emblem is a sign for the words beside it': ['emblems'],
@@ -119,7 +120,7 @@ export class DressVerdicts {
   });
   static readonly screen = new ToldFields<Screen>().all({
     both: ['clock', 'place', 'path', 'date', 'weather', 'party', 'purse', 'bonds', 'aims', 'askedAfter', 'ended', 'expedition', 'engaged', 'warned',
-      'dark', 'destinations', 'roads', 'mapped', 'chart', 'region', 'hex', 'trade', 'floors'],
+      'dark', 'destinations', 'roads', 'mapped', 'chart', 'region', 'hex', 'trade', 'floors', 'waiting'],
     'engine: what the rows, the notes and the telling are made of': ['title', 'elapsed', 'running', 'prose', 'observed',
       'exits', 'people', 'things', 'items', 'camp', 'knowledge', 'done', 'surfaces', 'deadlines', 'capabilities', 'fresh',
       'map', 'objectives', 'leads', 'paying', 'weighty', 'sought', 'leading', 'aimed', 'unplaced', 'overland', 'around', 'quarters'],

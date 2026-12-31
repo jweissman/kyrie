@@ -329,7 +329,7 @@ export class ChoiceList {
     // One that cannot be made now says why beneath it (the coin it costs, the skill it wants), not that no one can.
     // Of a fight only failing would bring on, that it would be one: its odds are the check's, said on the row.
     const odds = a.reckoned ? a.reckoned.failed ? 'a fight if it fails' : this.chances[a.reckoned.danger] : '';
-    const note = a.disabled ? '' : [priced, span, a.cast?.said, a.by?.join(', '), odds, a.ground].filter(Boolean).join(' · ');
+    const note = a.disabled ? '' : [[priced, a.terms].filter(Boolean).join(', '), span, a.cast?.said, a.by?.join(', '), odds, a.ground].filter(Boolean).join(' · ');
     const about = [a.about, a.reckoned?.text].filter(Boolean).join(' ');
     return { id, label, tone, ...(a.command ? { command: a.command } : {}), ...a.act ? { act: a.act } : {},
       ...(note ? { note } : {}), ...a.cast && !a.disabled ? { cast: a.cast } : {},

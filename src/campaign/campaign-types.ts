@@ -35,6 +35,9 @@ export interface CampaignState {
   released?: string[];
   // What each who joined the company had of their own, put by until they leave it (see Membership.enlist).
   purses?: Record<string, number>;
+  // The things each who joined brought with them, by id: what else they carry is the company's, and is left with it
+  // when it parts with them (see Membership.settled).
+  brought?: Record<string, string[]>;
   // The date the campaign began on, when its manifest gives one (see Calendar), and the hours its night keeps, when
   // they are its own (see FictionalTime.dark).
   calendar?: CalendarStart; night?: Night;

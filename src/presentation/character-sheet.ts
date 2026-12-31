@@ -36,6 +36,7 @@ import { BattleLines, type BattleLine } from './battle-line';
 import { DoesRows, type DoesRow, type KnownSpell, type SpellSlots } from './does-rows';
 import { WornSlots, type WornSlot, type Load } from './worn-slots';
 import { WeaponMeasure } from './weapon-measure';
+import { CompanyTerms } from './company-terms';
 
 export interface QualityRow {
   id: Attribute; name: string; score: number; base: number;
@@ -109,6 +110,8 @@ export interface Development { left: number; options: DevelopmentOption[] }
 // Someone who would join the company, as they would come to it: what they are, what they ask, and their sheet.
 export interface Recruit {
   line: string; level: number; hp: number; maxHp: number; hire: number; sheet: CharacterSheet;
+  // What their hire buys (CompanyTerms.asked).
+  terms?: string;
   // spell: its level, where it is one.
   techniques: { name: string; text: string; spell?: number }[];
 }
@@ -174,9 +177,13 @@ export class CharacterSheets {
   // called: as the page calls them, whose name may not be known yet.
   static recruit(campaign: CampaignView, group: string, acts: { command?: string; children?: unknown[] }[],
     called?: string): { recruit?: Recruit } {
-    if (!this.asks(acts)) { return {}; }
+    const recruit = this.asks(acts) ? this.whole(campaign, group, called) : undefined;
+    return recruit ? { recruit } : {};
+  }
+  // Somebody of the world as they would be in the company: who would come along, or who waits for it elsewhere.
+  static whole(campaign: CampaignView, group: string, called?: string): Recruit | undefined {
     const id = campaign.readout.inhabitants[group]?.[0], c = campaign.readout.creatures.find(x => x.id === id);
-    if (!c) { return {}; }
+    if (!c) { return undefined; }
     const hire = this.hire(campaign, group);
     const sheet = this.sheet(campaign.catalog, c);
     const persona = c.persona ? this.told(campaign.catalog, c, Persona.unpack(c.persona),
@@ -187,8 +194,9 @@ export class CharacterSheets {
       .map(a => ({ name: a.name, text: MechanicsText.full(a, { ...Object.fromEntries(CreatureSchema.attributes
         .map(q => [q, c.base[q]])), level: c.base.level, bonusSpellDC: 0 }),
       ...a.spell ? { spell: a.spell.level } : {} }));
-    return { recruit: { line: this.kind(campaign.catalog, c), level: c.base.level, hp: c.state.hp,
-      maxHp: c.base.maxHp, hire, sheet: persona ? { ...sheet, persona } : sheet, techniques } };
+    const terms = CompanyTerms.asked(CampaignReading.bargain(campaign, group));
+    return { line: this.kind(campaign.catalog, c), level: c.base.level, hp: c.state.hp, maxHp: c.base.maxHp,
+      hire, ...terms ? { terms } : {}, sheet: persona ? { ...sheet, persona } : sheet, techniques };
   }
   // Whether among what can be done with someone is asking them to join.
   // What someone who would join asks to be paid for it (none where no one asks).

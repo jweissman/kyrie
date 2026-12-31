@@ -1,6 +1,11 @@
 // The acts had of somebody for coin or work, by name (TalkFocus sets them apart for trading; TalkOver holds a talk
 // open for them).
 export class Services {
+  // What is told to one who has joined, and not said in a talk with them: to wait where they are, or that the company
+  // parts with them (people.kyr). It stands on their own page (HeroPage), and no page of a place or a talk has it.
+  static readonly orders: ReadonlySet<string> = new Set(['hold_here', 'part_with', 'pay_off']);
+  // Any order given to one who goes along: these, to come on, and to go their own way.
+  static readonly toCompany: ReadonlySet<string> = new Set([...this.orders, 'call_on', 'part_ways', 'send_off']);
   // What is bought of a counter: a thing, a good by the one, and as many of a good as the company lacks (OR-13425).
   static readonly wares: ReadonlySet<string> = new Set(['buy_item', 'buy_goods', 'buy_lot', 'buy_lights']);
   static readonly names: ReadonlySet<string> = new Set(['take_lodging', 'take_lodging_guest', 'take_lodging_on_word',
@@ -15,7 +20,7 @@ export class Services {
   static readonly done: ReadonlySet<string> = new Set(['take_lodging', 'take_lodging_guest', 'take_lodging_on_word',
     'take_lodging_owed', 'settle_bed', 'work_keep', 'sing_supper', 'sell', 'sell_valuable', 'sell_ware', 'sell_finds',
     'appraise', 'appraise_beyond', ...this.wares, 'haggle_wares', 'play_to_room', 'work_trade', 'train_member',
-    'learn_skill', 'learn_spell', 'learn_reward', 'give', 'give_valuable', 'give_back', 'part_ways', 'hold_here']);
+    'learn_skill', 'learn_spell', 'learn_reward', 'give', 'give_valuable', 'give_back', 'part_ways', ...this.orders]);
   // The words by the way (bonds.kyr's words that warm: DR-522). Said in a talk while it goes on, they are never what
   // it goes on for: with only one of them left to say, the talk is over (TalkOver), and no page is made for it.
   static readonly asides: ReadonlySet<string> = new Set(['praise', 'jest', 'hearten']);

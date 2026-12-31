@@ -1162,7 +1162,7 @@
   Entity {t}_u_hand_horizon: fact "The sellsword says the Black Pike garrison once offered contracts. Her torn copy is evidence of the claim. She cannot name a paymaster or show a route there.".
   Topic {t}_u_hand_ask with {t}_u_hand "Ask the sellsword what work she is after" when not willing({t}_u_hand, actor) and not travelsWith({t}_u_hand, actor) once {
     Says "'Two coin and a share, and I'll come,' she says. 'I have a torn Black Pike contract, and no captain to honour it.'".
-    On discuss { Assert willing({t}_u_hand, actor). Assert knows(actor, {t}_u_hand_horizon). Set hire({t}_u_hand) to 2. }
+    On discuss { Assert willing({t}_u_hand, actor). Assert knows(actor, {t}_u_hand_horizon). Set hire({t}_u_hand) to 2. Assert byTheWeek({t}_u_hand). Assert andShare({t}_u_hand). }
   }
 --- hand acolyte 1
   Person {t}_u_hand "{handhe}" at {t}_green {
@@ -1180,7 +1180,7 @@
   Entity {t}_u_hand_horizon: fact "The tinker's daughter says her father carries a lockwrights' ledger. The ledger is not here. She does not know whether he will return.".
   Topic {t}_u_hand_ask with {t}_u_hand "Ask the tinker's daughter why she was left behind" when not willing({t}_u_hand, actor) and not travelsWith({t}_u_hand, actor) once {
     Says "'My father went on without me,' she says, and clicks open the lock in her lap. 'He'll be back at harvest. I'll come with you for one coin.'".
-    On discuss { Assert willing({t}_u_hand, actor). Assert knows(actor, {t}_u_hand_horizon). Set hire({t}_u_hand) to 1. }
+    On discuss { Assert willing({t}_u_hand, actor). Assert knows(actor, {t}_u_hand_horizon). Set hire({t}_u_hand) to 1. Assert byTheWeek({t}_u_hand). }
   }
 // Who is on the green is drawn by how the company's life began, where the life has its own people (the difference
 // census's first proposal: the first town's cast had been the same few for every life): a drover's town has a drover's
@@ -1193,7 +1193,7 @@
   Entity {t}_u_hand_horizon: fact "The drover's lad says the Drove Court kept the herd's marks. He has no copy. He does not know who now keeps the court's books.".
   Topic {t}_u_hand_ask with {t}_u_hand "Ask the drover's lad where his drove went" when not willing({t}_u_hand, actor) and not travelsWith({t}_u_hand, actor) once {
     Says "'Sold at the march, and me with nothing to drive,' says the lad. 'The Drove Court kept the marks, they say. One coin, and the dog comes too.'".
-    On discuss { Assert willing({t}_u_hand, actor). Assert knows(actor, {t}_u_hand_horizon). Set hire({t}_u_hand) to 1. }
+    On discuss { Assert willing({t}_u_hand, actor). Assert knows(actor, {t}_u_hand_horizon). Set hire({t}_u_hand) to 1. Assert byTheWeek({t}_u_hand). }
   }
 --- hand bailiff 3 if fromdebt
   Person {t}_u_hand "{handhe}" at {t}_green {
@@ -1202,7 +1202,7 @@
   Entity {t}_u_hand_horizon: fact "The bailiff's man blames an Office of the King's Measures. He has heard of changed weights. He does not know any office, auditor or clerk to name.".
   Topic {t}_u_hand_ask with {t}_u_hand "Ask the bailiff's man what he is waiting for" when not willing({t}_u_hand, actor) and not travelsWith({t}_u_hand, actor) once {
     Says "'Same as you're waiting to pay: my wages,' he says. 'The Measures office changed the bushel, they say. Two coin.'".
-    On discuss { Assert willing({t}_u_hand, actor). Assert knows(actor, {t}_u_hand_horizon). Set hire({t}_u_hand) to 2. }
+    On discuss { Assert willing({t}_u_hand, actor). Assert knows(actor, {t}_u_hand_horizon). Set hire({t}_u_hand) to 2. Assert byTheWeek({t}_u_hand). }
   }
 --- hand eelboy 3 if fromweir
   Person {t}_u_hand "{handhe}" at {t}_green {
@@ -1220,7 +1220,7 @@
   Entity {t}_u_hand_horizon: fact "The salt-raker says she can read Eastwater factors' marks. She knows no named office or factor. The marks are all she has seen.".
   Topic {t}_u_hand_ask with {t}_u_hand "Ask the raker what she will do now" when not willing({t}_u_hand, actor) and not travelsWith({t}_u_hand, actor) once {
     Says "'Whatever pays but raking, for two coin.' She shows her palm. 'I know the Eastwater factors' marks.'".
-    On discuss { Assert willing({t}_u_hand, actor). Assert knows(actor, {t}_u_hand_horizon). Set hire({t}_u_hand) to 2. }
+    On discuss { Assert willing({t}_u_hand, actor). Assert knows(actor, {t}_u_hand_horizon). Set hire({t}_u_hand) to 2. Assert byTheWeek({t}_u_hand). }
   }
 --- hand carter 3 if fromkin
   Person {t}_u_hand "{handhe}" at {t}_green {

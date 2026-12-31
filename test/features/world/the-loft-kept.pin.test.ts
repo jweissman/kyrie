@@ -88,7 +88,7 @@ describe('World › The loft kept', () => {
       '^Ask Finnan for the loft, by the week', '^Ask Finnan to sell you the loft outright');
     expect(told()).toMatch(/Fifteen coin, and it is yours,' says Finnan\./);
     expect(holds(ModuleWriter.call('ownsHome', 'party', 't__n_house'))).toBe(true);
-    await t.play('?^Take your leave', '>t__n_room', '^Ask Thea to stay here');
+    await t.play('?^Take your leave', '>t__n_room', '^Ask Thea to wait here');
     const put = t.journey.choices().find(c => /^put_in\([^,]*battleaxe,t__n_room_shelf\)$/.test(c.command));
     const find = /^put_in\(([^,]+),/.exec(put?.command ?? '')?.[1] ?? '';
     await t.perform(put!.command);

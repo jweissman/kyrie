@@ -117,7 +117,7 @@ export class SettlementWriter {
       ...this.merchant(s, f, region),
       ...TownMatters.withFirstWords(s, i || region.at?.some(n => n) ? RegionNews.own(region, s) : undefined),
       ...TownMerchant.lines(s, true), ...ColdHouses.lines(region, s),
-      ...RegionRecruits.traveller(s, i, region, has.taproom ? `${s.id}_taproom` : `${s.id}_green`),
+      ...RegionRecruits.traveller(s, region, has.taproom ? `${s.id}_taproom` : `${s.id}_green`),
       this.observe(`${s.id}_day`, `${s.id}_green`, { aspect: 'fixture', when: 'not dark()',
         text: SettlementScenes.green(region, i, cult.name), teaches: `${s.id}_why` }),
       this.observe(`${s.id}_night`, `${s.id}_green`, { aspect: 'fixture', when: 'dark()',

@@ -14,6 +14,8 @@ import type { Creature } from '../creature';
 export type Slot = 'exit' | 'target' | 'item' | 'member' | 'camp';
 export interface Rule {
   slot: Slot; param?: string; path: string[]; passage?: Passage; via?: string; risk?: boolean;
+  // What it is offered on, said beside it (Act.terms).
+  terms?: string;
   also?: { param: string; path: string[]; yours?: string[] };
   // Whether doing it is going by the way (a walk, a journey), not something done at it.
   moves?: boolean;
@@ -43,7 +45,8 @@ export interface Grouped {
 export interface Row { choice: PublicChoice; action: Operator; wanting?: string; by?: string[]; cast?: CastSaid }
 export interface GroupingContext {
   names: Names; prices: Map<string, number>; present: Set<string>; passageOf: Map<string, string>;
-  fees?: Map<string, number>; several?: Set<string>;
+  // terms: what a hire buys, by whom it is paid to (CompanyTerms.asked).
+  fees?: Map<string, number>; terms?: Map<string, string>; several?: Set<string>;
   // Where a night in the open costs something, and what, and whether it is night now (see Exposure).
   exposed?: Map<string, string>; covered?: boolean; night?: boolean;
   // Where a band lies in wait after dark, and who (see Waylaid).

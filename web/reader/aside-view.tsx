@@ -66,7 +66,7 @@ export class AsideView {
           {together ? <AsideView.Party members={shown.members} draw={draw} /> : <AsideView.Lead m={lead} draw={draw} />}
           {(together ? 0 : others.length) + shown.followers.length > 0 && <ul className="aside-company">
             {!together && others.map(m => <li key={m.id}><AsideView.Other m={m} draw={draw} /></li>)}
-          {shown.followers.map(f => <li key={f.id}><AsideView.Follower f={f} /></li>)}</ul>}
+          {shown.followers.map(f => <li key={f.id}><AsideView.Follower f={f} draw={draw} /></li>)}</ul>}
         </div>}
         {shown.facts.length > 0 && <dl className="aside-facts">{shown.facts.map(f => <AsideView.Fact key={f.id} f={f} />)}</dl>}
         {shown.floor && <FloorView.View floor={shown.floor} words={AsideView.words} />}
@@ -140,11 +140,13 @@ export class AsideView {
     </div>;
   }
   // Whoever follows the company and is not one of it, after it: no ring, for the company does not keep their health,
-  // and no page of their own to open.
-  static Follower({ f }: { f: AsideFollower }) {
+  // and no page of their own to open, but of one of it who waits somewhere (PartyAside.waiting).
+  static Follower({ f, draw }: { f: AsideFollower; draw: Draw }) {
+    const who = <><span className="aside-round"><AsideView.Face m={f} /></span>
+      <span className="aside-name">{AsideView.words(f.name)}</span></>;
     return <div className="aside-other" data-follower={f.id}>
-      <div className="aside-who"><span className="aside-round"><AsideView.Face m={f} /></span>
-        <span className="aside-name">{AsideView.words(f.name)}</span></div>
+      {f.opens ? <Act.View choice={f.opens} draw={draw} variant="glyph" className="aside-who"
+        said={`${f.name}, ${f.said}`}>{who}</Act.View> : <div className="aside-who">{who}</div>}
       <p className="aside-how"><span>{AsideView.words(f.said)}</span></p>
     </div>;
   }

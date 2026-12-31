@@ -135,14 +135,16 @@ export class RegionRecruits {
       : (wanted ? this.table.near[wanted] ?? [] : []).find(c => allowed.includes(c))
         ?? allowed.find(c => Canon.classes[c]?.adventuring !== false) ?? 'commoner';
   }
-  static traveller(s: Settlement, i: number, region: Region, at = `${s.id}_taproom`): string[] {
+  // What a week of anybody met on the road costs (DR-673).
+  static readonly wage = 6;
+  static traveller(s: Settlement, region: Region, at = `${s.id}_taproom`): string[] {
     const q = JSON.stringify, id = `${s.id}_traveller`, calling = this.calling(s, region);
     // A real price beside what a newcomer has and owes: at three coin a sellsword was no decision, and fought every
     // fight of the first hour for a debtor fifty in debt (Mission 20's cold rounds: "no fight cost a hit point").
-    const hire = 6 + (i % 3), brings = this.brings[s.calling] ?? this.table.passing;
+    const brings = this.brings[s.calling] ?? this.table.passing;
     const pronoun = s.pronouns?.traveller, they = { he: 'he', she: 'she' }[pronoun ?? ''] ?? 'they';
     return KyrTemplates.group(this.template, 'traveller', { id, name: q(s.traveller), at, role: q(s.calling),
-      ancestry: this.folk, calling, pronouns: pronoun ? ` Pronouns ${pronoun}.` : '', hire: String(hire), they,
+      ancestry: this.folk, calling, pronouns: pronoun ? ` Pronouns ${pronoun}.` : '', hire: String(this.wage), they,
       brings }, 'recruits');
   }
 }

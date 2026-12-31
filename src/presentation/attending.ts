@@ -98,7 +98,7 @@ export class Attending {
   // group of them, if any it holds is. What is shut says why, and is theirs to be told.
   private static fresh(c: Choice): boolean {
     if (c.children?.length) { return c.children.some(k => this.fresh(k)); }
-    return c.does !== 'attack' && c.does !== 'hold_here' && !c.again;
+    return c.does !== 'attack' && !Services.orders.has(c.does ?? '') && !c.again;
   }
   // A question asked once more, or a group of nothing else.
   private static asked(c: Choice): boolean {

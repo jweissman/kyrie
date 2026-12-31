@@ -17,8 +17,6 @@ interface Parting { over: string[]; said: Said }
 // what is had for coin or work.
 export class TalkOver {
   private static readonly turning: ReadonlySet<string> = new Set(['talk_to', 'take_leave']);
-  // An order to one who has joined, which stands on the company's sheet.
-  private static readonly orders: ReadonlySet<string> = new Set(['hold_here']);
   // Whoever it was talking with before the act, no longer addressed where the act ended their talk. None by a blow, nor
   // where something broke in: whoever a fight falls on is told no news in it (they are left by the next act). And what
   // one of them says as the company walks off from them: news they held back for the end of the talk, told as it goes,
@@ -91,7 +89,7 @@ export class TalkOver {
   }
   private static left(op: Operator, who: string, done: ReadonlySet<string>, now: string): boolean {
     const schema = op.schema ?? op.id;
-    if (!this.theirs(op, who) || this.turning.has(schema) || this.orders.has(schema) || Services.asides.has(schema)) {
+    if (!this.theirs(op, who) || [this.turning, Services.orders, Services.asides].some(s => s.has(schema))) {
       return false;
     }
     return Services.wares.has(schema) || Services.names.has(schema) || op.id !== now && !done.has(op.id);

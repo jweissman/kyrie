@@ -76,7 +76,10 @@
       "care": "quality, by_one, companion: what a card teaches, kept (endow); the Hermit's companions counted",
       "belongings": "wearing: the card worn is a table's leader"
     },
-    "bonds": { "conflict": "felled: what was put down on a journey, as it is told at home" },
+    "bonds": {
+      "conflict": "felled: what was put down on a journey, as it is told at home",
+      "needs": "lastSlept: a night's rest, after which one hired for a week asks for a share"
+    },
     "roles": {
       "bonds": "roleOf, standingWith, warmTo, esteemed, firstWord: what a keeper is at heart, whom they are warm to, and the trouble they tell",
       "care": "needsCare: hurts seen to",

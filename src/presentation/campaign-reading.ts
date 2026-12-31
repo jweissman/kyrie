@@ -4,13 +4,19 @@ import { ReadoutReads } from '../campaign/readout-reads';
 import { Membership } from '../campaign/membership';
 import type { Creature } from '../creature';
 import { Roles } from '../ports/roles';
-import { FictionalTime } from '../time';
+import { type CalendarStart, FictionalTime } from '../time';
 import type { Screen } from './screen-types';
 
 // One who leads on a floor of a dungeon, or by whom its cache is told of: where they are, and whether they are beaten.
 export interface FloorHolder { id: string; floor: string; name: string; at?: string; beaten: boolean }
 // known: the fact that tells of the cache is known; laden: whoever keeps it still has some of it.
 export interface FloorsRead { leaders: FloorHolder[]; caches: (FloorHolder & { known: boolean; laden: boolean })[] }
+// On what terms somebody goes with the company, or would, as the world has them (people.kyr's byTheWeek, hiredUntil,
+// onShare), for CompanyTerms to say. here: where the company is, and whether it is a bad place to be left in; home:
+// where they were asked along; at: where they are themselves; until, now: watches, by the calendar's start.
+export interface Bargain { who: string; pronoun?: string; hire: number; weekly: boolean; andShare: boolean;
+  onShare: boolean; owed: boolean; asks: boolean; until: number; now: number; start?: CalendarStart; coin: number;
+  bad: boolean; here?: string; home?: { id: string; label: string }; at?: { id: string; label: string } }
 export interface Moment { world: CampaignView['world']; parts: readonly unknown[] }
 // The campaign as a player's reading of it turns on (OR-740; platform-separation.md, the fifth review's step 1), one
 // immutable value for as long as none of it changes, from which the rows, what is perceived and what is withheld are
@@ -146,6 +152,44 @@ export class CampaignReading {
   static before(campaign: CampaignView, id: string): Creature[] {
     const all = ReadoutReads.inhabitants(campaign, campaign.playerActor ?? 'party') ?? [], at = all.indexOf(id);
     return (at < 0 ? all : all.slice(0, at)).flatMap(m => ReadoutReads.creature(campaign, m) ?? []);
+  }
+  static bargain(campaign: CampaignView, who: string): Bargain {
+    const { world } = campaign, company = campaign.playerActor ?? 'party', here = world.one('at', company);
+    const start = campaign.readout.calendar, pronoun = this.pronoun(campaign, who), at = this.placed(world, 'at', who);
+    const home = this.placed(world, 'hiredAt', who);
+    return { who, hire: this.much(world, 'hire', who), weekly: this.so(world, 'byTheWeek', who),
+      andShare: this.so(world, 'andShare', who), onShare: this.so(world, 'onShare', who, company),
+      owed: this.so(world, 'owedAtParting', who, company), asks: this.so(world, 'asksShare', who, company),
+      until: this.much(world, 'hiredUntil', who), now: campaign.readout.elapsed,
+      coin: this.much(world, 'quantity', company, 'gold'), bad: !!here && this.so(world, 'badToWait', here),
+      ...start ? { start } : {}, ...pronoun ? { pronoun } : {}, ...here ? { here } : {}, ...home ? { home } : {},
+      ...at ? { at } : {} };
+  }
+  // Of the rules' of people, which a world made without them has none of (a kept fixture's).
+  private static so(world: CampaignView['world'], relation: string, ...args: string[]): boolean {
+    return world.relates('byTheWeek') && world.test(ModuleWriter.call(relation, ...args));
+  }
+  private static much(world: CampaignView['world'], measure: string, ...args: string[]): number {
+    return world.measures(measure) ? world.number(ModuleWriter.call(measure, ...args)) : 0;
+  }
+  private static placed(world: CampaignView['world'], relation: string, who: string): Bargain['at'] {
+    const id = world.relates(relation) ? world.one(relation, who) : undefined;
+    return id ? { id, label: ObservationText.label(world, id) } : undefined;
+  }
+  // Whoever would come along by the week or for a share, wherever they are.
+  static hires({ world }: CampaignView): Pick<Bargain, 'who' | 'weekly' | 'andShare'>[] {
+    return !world.relates('byTheWeek') ? [] : world.related('byTheWeek').map(({ args: [who] }) =>
+      ({ who: who!, weekly: true, andShare: world.test(ModuleWriter.call('andShare', who!)) }));
+  }
+  // Whom one of the party joined it as; none of whoever began it.
+  static joined(campaign: CampaignView, ref: string | undefined): string | undefined {
+    return ref && campaign.world.relates('joinedAs') ? campaign.world.one('joinedAs', ref) : undefined;
+  }
+  // Whoever was told to wait for the company, and still can.
+  static waiting(campaign: CampaignView): string[] {
+    const { world } = campaign, company = campaign.playerActor;
+    return !company || !world.relates('waitsHere') ? [] : world.related('waitsHere').filter(r => r.args[1] === company)
+      .map(r => r.args[0]!).filter(who => world.test(ModuleWriter.call('able', who)));
   }
   // When the company next must eat, and whether that is within the hour for having gone below: the hour had moved from
   // eight in the evening to ten past one, and nothing said why (careful-reader-v3-13, P114; OR-12767).

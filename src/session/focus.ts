@@ -1,4 +1,4 @@
-import type { CampaignView } from '../campaign-view'; import type { CampaignEvent } from '../record';
+import type { CampaignView } from '../campaign-view'; import { Services, type CampaignEvent } from '../record';
 import type { Operator } from 'kyr-lang';
 import type { TalkLine } from '../frame/talk-lines';
 import type { Owed } from '../presentation/speech-turns';
@@ -108,7 +108,7 @@ export class Focusing {
     return campaign.offered().some(op => this.theirs(op, person));
   }
   // What is neither said to someone nor asked of them: greeting and parting, a blow, an order to one of the company.
-  private static readonly unsaid = new Set(['talk_to', 'take_leave', 'attack', 'hold_here']);
+  private static readonly unsaid = new Set(['talk_to', 'take_leave', 'attack', ...Services.orders]);
   // Whether anything can be said to someone now that has not been: an act of theirs that is none of those, and no
   // question asked once more (recalls). With none, their talk would hold its leave alone (DR-526).
   // One who has answered the company before is turned to all the same: whoever comes back to them has a reason to

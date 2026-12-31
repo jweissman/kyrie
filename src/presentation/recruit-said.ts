@@ -1,4 +1,5 @@
 import type { Recruit } from './character-sheet';
+import { CompanyTerms } from './company-terms';
 import { Hurt } from './hurt';
 import { Words } from './words';
 
@@ -8,9 +9,11 @@ import { Words } from './words';
 // menu; CL-08).
 export class RecruitSaid {
   static article(noun: string): string { return /^(a|an|the) /i.test(noun) ? noun : `${/^[aeiou]/i.test(noun) ? 'an' : 'a'} ${noun}`; }
-  // "a human ranger of level 1, asking 6 coin" (", more than you have" when the purse is short).
+  // "a human ranger of level 1, asking 6 coin for a week, or a share and 6 coin at parting" (", more than you have"
+  // when the purse is short): both bargains are said, and what each costs, before either is struck (DR-673).
   static summary(r: Recruit, coin: number): string {
-    const ask = r.hire ? `${r.hire} coin${r.hire > coin ? ', more than you have' : ''}` : 'nothing';
+    const ask = r.hire ? `${r.hire} coin${r.terms ? ` ${r.terms}` : ''}${r.hire > coin ? ', more than you have' : ''}${
+      r.terms === CompanyTerms.weekly ? `, or a share and ${CompanyTerms.wage} coin at parting` : ''}` : 'nothing';
     return `${this.article(r.line)} of level ${r.level}, asking ${ask}`;
   }
   // Their fight in the figures one would ask of them: "Longsword 1d8+4 slashing · armour class 6 (lower is better) ·

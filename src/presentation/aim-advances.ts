@@ -1,3 +1,4 @@
+import { Services } from '../record';
 import { Carriers } from './carriers';
 import type { CampaignView } from '../campaign-view';
 import { EntityIndex, type Module, type Objective, type Operator } from 'kyr-lang';
@@ -83,7 +84,7 @@ export class AimAdvances {
     // same gathered where it grows (OR-12552).
     // Nor an order given to one who goes along (stay, come on, go your own way): what it does to who travels is not
     // the aim's step.
-    return new Set(rows.filter(r => !r.action.movement && !/^(hold_here|call_on|part_ways|send_off)$/.test(r.action.schema ?? '') && ((r.action.schema === 'buy_item'
+    return new Set(rows.filter(r => !r.action.movement && !Services.toCompany.has(r.action.schema ?? '') && ((r.action.schema === 'buy_item'
       && wanted.has(r.action.bindings?.form ?? '')) || (r.action.schema === 'gather' && grown.length > 0
       && kinds.has(r.action.bindings?.form ?? '')) || (!/^buy_/.test(r.action.schema ?? '')
       && (process.advancedBy(r.action) || (followed && AimChain.steps(PlayerRevision.of(campaign), r.action))

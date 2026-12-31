@@ -1,5 +1,7 @@
 import type { CampaignView } from '../campaign-view';
+import { CampaignReading } from '../presentation/campaign-reading';
 import { CompanySenses } from '../presentation/company-senses';
+import { CompanyTerms } from '../presentation/company-terms';
 import type { GroupingContext, Row, Rule } from '../presentation/grouping-types';
 import { ToldConsequences } from '../presentation/told-consequences';
 import { Words } from '../presentation/words';
@@ -34,12 +36,13 @@ export class FindsRow {
   }
   // What the rows' words are filled with (ChoiceGrouping): what things cost and fetch, and how many were found and the
   // coin for them by their buyer; and what a row says it tells of, by the buyer each of the things found.
-  words(tell: (id: string) => string | undefined): Required<Pick<GroupingContext, 'fees' | 'tell'>> {
+  words(tell: (id: string) => string | undefined): Required<Pick<GroupingContext, 'fees' | 'terms' | 'tell'>> {
     const fees = ScreenPrices.fees(this.campaign), otherwise = PerkWord.tell.bind(PerkWord, this.campaign, tell);
-    if (!this.finds.size) { return { fees, tell: otherwise }; }
+    const terms = new Map(CampaignReading.hires(this.campaign).map(h => [h.who, CompanyTerms.asked(h)!]));
+    if (!this.finds.size) { return { fees, terms, tell: otherwise }; }
     const said = [...this.finds].flatMap(([b, all]) => [[`finds:${b}`, all.length] as const,
       [`findsfee:${b}`, all.reduce((sum, f) => sum + f.coin, 0)] as const]);
-    return { tell: this.telling.bind(this, otherwise), fees: new Map([...fees, ...said]) };
+    return { terms, tell: this.telling.bind(this, otherwise), fees: new Map([...fees, ...said]) };
   }
   private telling(otherwise: NonNullable<GroupingContext['tell']>, id: string, member?: string): string | undefined {
     return this.told(id) ?? otherwise(id, member);

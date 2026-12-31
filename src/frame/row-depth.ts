@@ -6,6 +6,7 @@ import { Presses, type Press } from '../presentation/press';
 import { ChoiceList, type Choice } from '../presentation/choice-list';
 import { ChoicePrice } from '../presentation/choice-price';
 import { QuestionTitle } from '../presentation/question-title';
+import { Words } from '../presentation/words';
 import { MarkAsked, type Asked } from './mark-asked';
 
 // A row's three depths (the owner, 28 November, OR-2223: "favor just printing out the high-level intent for actions if
@@ -342,7 +343,7 @@ export class RowDepth {
   // "Averne Fennick: to join the company" as "Ask Averne to join the company": the row had read "To join the company",
   // of nobody, on two pages of a church with a stranger in it (OR-13388).
   private static bidden(name: string, after: string): string | undefined {
-    const said = [name, this.given(name)].map(n => `Ask ${n} ${after}`);
+    const said = [name, Words.given(name)].map(n => `Ask ${n} ${after}`);
     return /^[A-Z][\w'’-]*(?: [A-Z][\w'’-]*)*$/.test(name) && /^to [a-z]/.test(after)
       ? said.find(s => !this.wide(s)) : undefined;
   }
@@ -368,15 +369,8 @@ export class RowDepth {
   // "Ask Dai Probert to …" as "Ask Dai to …": of a run of names after the asking or telling, the first.
   private static named(t: string): string | undefined {
     const m = /^(Ask|Tell|Thank|Pay|Warn) ([A-Z][\w'’-]*)((?: [A-Z][\w'’-]*)+)( .+)?$/.exec(t);
-    return m ? `${m[1]} ${this.given(`${m[2]}${m[3]}`)}${m[4] ?? ''}` : undefined;
+    return m ? `${m[1]} ${Words.given(`${m[2]}${m[3]}`)}${m[4] ?? ''}` : undefined;
   }
-  // The one of somebody's names that says who they are: never what they are called by ("Brother Thurstan": Thurstan).
-  static given(name: string): string {
-    const names = name.split(' ');
-    return names.length > 1 && this.styles.has(names[0]!) ? names[1]! : names[0]!;
-  }
-  private static readonly styles: ReadonlySet<string> = new Set(['Brother', 'Sister', 'Father', 'Mother', 'Old', 'Young',
-    'Captain', 'Master', 'Mistress', 'Dame', 'Sir', 'Lady', 'Lord', 'Doctor', 'Dr.', 'Clerk']);
   // "Tell Holgar the fuel boat is at the quay" as "Tell Holgar of the fuel boat": what is told of, where it is told how
   // that stands.
   private static told(t: string): string | undefined {

@@ -1,18 +1,128 @@
 import { describe, expect, it } from 'bun:test';
 import { Tiny } from '../support/tiny';
+import { HeroPage } from '../../src/frame/hero-page';
+import { PartyAside } from '../../src/creation/party-aside';
+import type { CreatureStore } from '../../src/creature-store';
 
 // A companion asked to stay, or to come on, answers in their own name, whoever they are (OR-7001: on s0 "Ask Thea to
 // stay here" had been answered with no words at all, where Lambert, with a line of his own, said he went his way).
 const yard = `Place yard "the yard" is room. Company party "You" of 1 at yard.
 Person thea "Thea" at yard { Role "a hired sword". Ancestry human. Level 1. Peaceable. Pronouns she. }
 Initially Assert travelsWith(thea, party).`;
+const told = (t: Tiny) => t.journey.taken.at(-1)?.told ?? '';
 describe('a companion asked to stay, and to come on', () => {
   it('answers each in their own name', async () => {
     const t = await Tiny.start(yard, { horizon: [] });
-    const told = () => t.journey.taken.at(-1)?.told ?? '';
-    await t.play('Ask Thea to stay here');
-    expect(told()).toContain('Thea stays here, to wait for you.');
+    await t.play('Ask Thea to wait here');
+    expect(told(t)).toContain('Thea stays here, to wait for you.');
     await t.play('Ask Thea to come on again');
-    expect(told()).toContain('Thea takes up a place beside you again.');
+    expect(told(t)).toContain('Thea takes up a place beside you again.');
   }, 30000);
+});
+
+// Somebody hired for a week (DR-673; OR-13996, OR-13997): what they came on, what they ask, and how they go.
+const town = `Place inn "the inn" is room indoors. Place road "the road" is room outdoors.
+Passage door "the door" is path between inn and road taking 10 minutes.
+Company party "You" of 1 at inn. Initially Set quantity(party, gold) to 60. Initially Set quantity(party, rations) to 30.
+Person giles "Giles Marsh" at inn { Role "a drover". Ancestry human. Calling warrior. Level 1. Peaceable. Pronouns he. }
+Initially Assert settled(inn). Initially Assert restful(inn). Initially Assert willing(giles, party).
+Initially Set hire(giles) to 6. Initially Assert byTheWeek(giles).
+Action find_purse(actor: group, site: place) "Pick up the purse" { On success { Increase quantity(actor, gold) by 9. } }
+Goal false.`;
+const hired = (rules = '') => Tiny.start(town + rules,
+  { horizon: ['bonds', 'care', 'services', 'belongings', 'needs', 'conflict'] });
+class Hire {
+  static readonly join = 'Ask Giles Marsh to join the company';
+  static coin(t: Tiny): number { return t.world.number({ kind: 'call', name: 'quantity', args: ['party', 'gold'] }); }
+  static told(t: Tiny): string { return (t.journey.taken.at(-1) as unknown as { page: string }).page; }
+  static offers(t: Tiny, what: RegExp): boolean { return t.journey.choices().some(c => what.test(c.full)); }
+  static with(t: Tiny): boolean { return t.world.related('travelsWith').length > 0; }
+  // Rests and waits until one of these words is on a page, and answers the hours it took.
+  static async until(t: Tiny, words: RegExp, most = 40): Promise<number> {
+    const from = t.campaign.readout.elapsed;
+    for (let i = 0; i < most; i++) {
+      await t.play('Rest six hours');
+      if (words.test(this.told(t))) { break; }
+      await t.play('Wait a while');
+      if (words.test(this.told(t))) { break; }
+    }
+    expect(this.told(t)).toMatch(words);
+    return (t.campaign.readout.elapsed - from) / 6;
+  }
+  static page(t: Tiny, part?: string) {
+    t.look();
+    return HeroPage.of(t.screen, t.screen.party.find(m => m.terms)?.id ?? t.screen.waiting?.[0]?.id, part)!;
+  }
+}
+describe('somebody hired for a week', () => {
+  it('is paid six coin, asks for a share once from the fourth day, and goes when the week is out', async () => {
+    const t = await hired();
+    await t.play('Talk to Giles', Hire.join);
+    expect(Hire.coin(t)).toBe(54);
+    expect(Hire.page(t).terms[0]).toMatch(/^With you until .+, for 6 coin\.$/);
+    const asked = await Hire.until(t, /I would sooner have an equal share/);
+    expect(asked).toBeGreaterThanOrEqual(72);
+    expect(asked).toBeLessThan(96);
+    await t.play('Say that it was for the week');
+    const left = await Hire.until(t, /That is the week/);
+    expect(asked + left).toBeGreaterThanOrEqual(168);
+    expect(t.journey.taken.filter(s => /equal share/.test((s as unknown as { page: string }).page))).toHaveLength(1);
+    // And can be hired again where he is, for another.
+    expect(Hire.with(t)).toBe(false);
+    expect(Hire.offers(t, /Ask Giles Marsh to join/)).toBe(true);
+  }, 60000);
+  it('may be offered a share at the first talk, which is said as the coin comes in, and is owed a week at parting', async () => {
+    const t = await hired();
+    await t.play('Talk to Giles', 'Offer Giles Marsh a share in place of a wage');
+    expect(Hire.coin(t)).toBe(60);
+    await t.play('Pick up the purse');
+    expect(Hire.told(t)).toContain('Giles Marsh has an equal share of it: 4 coin.');
+    expect(Hire.coin(t)).toBe(65);
+    expect(Hire.page(t).terms).toEqual(['On a share: an equal part of all the coin you come by.']);
+    const part = Hire.page(t, HeroPage.part);
+    expect(part.rows.map(r => [r.label, r.note])).toEqual([['Wait here', 'costs nothing'],
+      ['Part with Giles', '6 coin'], ['Back', undefined]]);
+    await t.play('Pay Giles Marsh off, and part');
+    expect([Hire.coin(t), Hire.with(t)]).toEqual([59, false]);
+  }, 60000);
+  it('is not parted with on a share by a company that has not the coin, and is told why', async () => {
+    const t = await hired(' Action lose_purse(actor: group, site: place) "Lose the purse" { On success { Set quantity(actor, gold) to 2. } }');
+    await t.play('Talk to Giles', 'Offer Giles Marsh a share in place of a wage', 'Lose the purse');
+    expect(Hire.offers(t, /Pay Giles|Part with/)).toBe(false);
+    expect(Hire.page(t, HeroPage.part).rows.find(r => r.id === 'hero:leave')!.disabled)
+      .toBe('6 coin at parting, and you have 2');
+  }, 60000);
+  it('told to wait, is on a page of their own from anywhere, with the way back to them', async () => {
+    const t = await hired();
+    await t.play('Talk to Giles', Hire.join, 'Ask Giles Marsh to wait here');
+    expect(Hire.page(t).rows.map(r => r.label)).toEqual(['Talk with Giles', 'Go on together', 'Back']);
+    await t.play('To the road');
+    const page = Hire.page(t);
+    expect(page.terms[0]).toMatch(/^Waiting at the inn until /);
+    expect(page.rows.map(r => r.label)).toEqual(['Go back for Giles', 'Back']);
+    expect(PartyAside.of({ screen: t.screen } as never).followers).toHaveLength(1);
+  }, 60000);
+  it('says so in plain words, and says it back, of a bad place to be left in', async () => {
+    const t = await hired(' Initially Assert unlit(road).');
+    await t.play('Talk to Giles', Hire.join, 'To the road');
+    const page = Hire.page(t, HeroPage.part);
+    expect(page.terms[0]).toContain('He would be alone in it.');
+    expect(page.rows[0]!.note).toBe('a bad place to be left in');
+    await t.play('Ask Giles Marsh to wait here');
+    expect(Hire.told(t)).toContain('This is no place to be left in.');
+  }, 60000);
+  it('leaves the company what was lent, and keeps their own', async () => {
+    const t = await hired();
+    await t.play('Talk to Giles', Hire.join);
+    const store = (t.campaign as unknown as { creatures: CreatureStore }).creatures;
+    const [you, giles] = t.campaign.readout.partyIds as [string, string];
+    const own = store.get(giles).state.inventory!.map(i => i.id), lease = store.acquire([giles]);
+    try {
+      lease.creatures[0]!.state.inventory!.push({ id: 'lent', definition: 'dagger' });
+      lease.commit(lease.creatures);
+    } finally { lease.release(); }
+    await t.play('Part with Giles Marsh');
+    expect(store.get(giles).state.inventory!.map(i => i.id)).toEqual(own);
+    expect(store.get(you).state.inventory!.some(i => i.id === 'lent')).toBe(true);
+  }, 60000);
 });

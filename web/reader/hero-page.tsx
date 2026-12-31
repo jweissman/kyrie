@@ -24,9 +24,9 @@ import { ChoiceRow } from './stage/choice-row';
 // never pressed.
 export class HeroPage {
   static View({ app }: { app: ReaderApp }) {
-    const asked = Asked.of(app.state.frame!.screen, app.state.member), draw = Act.draw(app);
+    const asked = Asked.of(app.state.frame!.screen, app.state.member, app.state.sheet), draw = Act.draw(app);
     if (!asked) { return null; }
-    return <PageFrame.View {...HeroPage.parts(asked.hero)} kind="hero" className="hero-page" body="hero-col"
+    return <PageFrame.View {...HeroPage.parts(asked.hero, asked.terms, asked.asks)} kind="hero" className="hero-page" body="hero-col"
       attrs={{ 'data-member': asked.member }}
       menu={<ol className="led hero-menu" aria-label="What can be done from here">{asked.rows.map(r => <li key={r.id}>
         <ChoiceRow.Act choice={r} draw={draw} plain="neutral" label={r.label} aside={r.note} /></li>)}</ol>}
@@ -47,9 +47,12 @@ export class HeroPage {
       }} /></nav>;
   }
   // The page's likeness, head and telling, for whichever page shows them. over: what stands above the name.
-  static parts(hero: HeroShown): Pick<PageParts, 'background' | 'header' | 'narrative'> {
+  // terms: on what terms one who joined is with the company, first of what is told, over the rows they bear on.
+  // asks: the terms alone, on the page that asks which of two acts it is to be.
+  static parts(hero: HeroShown, terms: readonly string[] = [], asks = false): Pick<PageParts, 'background' | 'header' | 'narrative'> {
     return { background: <HeroPage.Sitter hero={hero} />, header: <HeroPage.Head hero={hero} />,
-      narrative: <HeroPage.Told hero={hero} /> };
+      narrative: asks ? <div className="hero-told"><HeroPage.Terms terms={terms} /></div>
+        : <HeroPage.Told hero={hero} terms={terms} /> };
   }
   // The sitter's column as a conversation has it (talk.css): one of the owner's sitters by the figure alone, as tall as
   // the page, on the page's own ground (OR-13511); any other painting held by the face. None fits them: no column.
@@ -71,8 +74,12 @@ export class HeroPage {
   private static list(parts: readonly HeroPart[]): string {
     return Typography.curl(parts.map(p => p.value).join(', '));
   }
-  static Told({ hero }: { hero: HeroShown }) {
+  static Terms({ terms }: { terms: readonly string[] }) {
+    return terms.map(t => <p key={t} className="hero-terms">{Typography.curl(t)}</p>);
+  }
+  static Told({ hero, terms = [] }: { hero: HeroShown; terms?: readonly string[] }) {
     return <div className="hero-told">
+      <HeroPage.Terms terms={terms} />
       {hero.made.length > 0 && <p className="hero-made">{HeroPage.list(hero.made)}</p>}
       {hero.known && <p className="hero-made hero-known">{hero.known.head}: {hero.known.spells.map((p, i) =>
         <span key={p.id} data-spell={p.id}>{i > 0 && ', '}{Typography.curl(p.value)}</span>)}

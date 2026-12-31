@@ -42,8 +42,10 @@ export interface AsideMember {
   opens?: Choice;
 }
 // Someone who goes with the company and is not one of it (a delver led out on a broken leg, a child brought home): by
-// name, with their likeness where they have one, and that they follow, whatever slows them said (OR-11201).
-export interface AsideFollower { id: string; name: string; said: string; likeness?: LikenessFrame }
+// name, with their likeness where they have one, and that they follow, whatever slows them said (OR-11201). And one of
+// the company who waits for it somewhere, with where, and what opens their page, where the way back to them is
+// (OR-13999: HeroPage).
+export interface AsideFollower { id: string; name: string; said: string; likeness?: LikenessFrame; opens?: Choice }
 // A thing the company goes by: what it is, how much, and a word beside it. pressing: it wants seeing to.
 export interface AsideFact { id: 'light' | 'food' | 'coin'; label: string; value: string; note?: string; pressing?: true }
 // The aim followed, in its own words, or that none is. linked: the same words with whom and where they name linked,
@@ -76,7 +78,8 @@ export class PartyAside {
     const shut = this.shut(frame), aim = this.aim(screen, shut), floor = Floors.here(screen);
     const where = this.where(frame);
     return { id: 'aside', name: this.named, when: this.when(screen), ...where ? { where } : {},
-      members: screen.party.map(m => this.member(m, shut, fight)), followers: this.followers(screen),
+      members: screen.party.map(m => this.member(m, shut, fight)),
+      followers: [...this.followers(screen), ...this.waiting(screen, shut)],
       facts: this.facts(screen), ...floor ? { floor } : {},
       ...aim ? { aim } : {}, ...screen.hex ? { hex: this.hex(screen, screen.hex, shut) } : {}, foot };
   }
@@ -104,6 +107,13 @@ export class PartyAside {
       const likeness = p.portrait && LikenessFrames.of({ portrait: p.portrait });
       return { id: p.id, name: Words.upper(p.name.split(', ')[0]!), said: p.lame ? 'with you, lame' : 'with you',
         ...likeness ? { likeness } : {} };
+    });
+  }
+  private static waiting(screen: Screen, shut: boolean): AsideFollower[] {
+    return (screen.waiting ?? []).map(w => {
+      const likeness = w.portrait && LikenessFrames.of({ portrait: w.portrait });
+      return { id: w.id, name: w.name, said: w.said, ...likeness ? { likeness } : {}, ...shut ? {}
+        : { opens: { id: `aside:waiting:${w.id}`, label: w.name, tone: 'company' as const, command: `view:hero:${w.id}` } } };
     });
   }
   private static aim(screen: Screen, shut: boolean): AsideAim | undefined {

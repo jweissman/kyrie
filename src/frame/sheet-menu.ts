@@ -2,6 +2,7 @@ import type { Choice, Section } from '../presentation/choice-list';
 import type { MemberRow, Screen } from '../presentation/screen-types';
 import { RehearsalRows, type DreamPage } from '../presentation/rehearsal-view';
 import { HeroPage } from './hero-page';
+import { Services } from '../record';
 import type { Note, Notes } from './notebook';
 import { Notebook } from './notebook';
 import { SheetApart } from './sheet-apart';
@@ -61,6 +62,7 @@ export class SheetMenu {
   static character(screen: Screen, sections: Section[], at: SheetAt, notes?: Notes): SheetPage | undefined {
     const m = screen.party.find(x => x.id === at.member) ?? screen.party[0];
     if (!m) { return undefined; }
+    if (at.page?.split('>')[0] === HeroPage.hub) { return this.companion(screen, at); }
     const rail = screen.party.length > 1 ? sections.find(s => s.id === 'members')?.choices ?? [] : [];
     // A development just spent, and what it made of them, in the place of the row it was spent from (OR-11593).
     const doors = this.doors(screen, m, sections, notes);
@@ -75,6 +77,13 @@ export class SheetMenu {
     const turned = page?.inventory ? 'carries' : page?.study === 'abilities' ? 'read' : undefined;
     const companionPage = turned ? `#${SheetApart.holds(at.page, turned) ? SheetApart.page(turned) : turned}` : '';
     return page && { ...page, rail: rail.map(c => ({ ...c, command: `view:company:${c.id}${companionPage}` })) };
+  }
+  // A companion's own page (HeroPage), of a client that draws no page of the hero: its terms over its rows.
+  private static companion(screen: Screen, at: SheetAt): SheetPage | undefined {
+    const shown = HeroPage.of(screen, at.member, at.page!.split('>')[1]);
+    return shown && { id: at.page!, ask: shown.hero.name, says: [shown.hero.line, ...shown.terms],
+      rows: shown.rows, rail: shown.rail,
+      ...at.page === HeroPage.hub ? {} : { back: HeroPage.hub } };
   }
   // The one after them in the company, the first after the last; none where there is no other.
   private static next({ party }: Screen, m: MemberRow): Choice[] {
@@ -125,7 +134,8 @@ export class SheetMenu {
   }
   // What waits to be decided of them: a development to spend, a spell to prepare, what they can do now.
   private static deciding(m: MemberRow, sections: Section[]): Door[] {
-    const spend = this.of(sections, 'development'), prepare = this.of(sections, 'prepare'), acts = this.of(sections, 'acts');
+    const spend = this.of(sections, 'development'), prepare = this.of(sections, 'prepare'), acts = this.of(sections, 'acts')
+      .filter(c => !Services.orders.has(c.does ?? ''));
     const left = m.development?.left ?? 1, waits = SheetFacts.waiting(m);
     return [...spend.length ? [{ id: 'spend', study: 'development' as const,
       label: left === 1 ? 'Spend a development' : `Spend ${left} developments`,

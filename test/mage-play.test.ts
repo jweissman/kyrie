@@ -92,9 +92,9 @@ describe('a mage in the king-barrow', () => {
     await Barrow.take(s, /^Ask Tharash whether/);
     await Barrow.take(s, /^Ask Tharash to join the company$/);
     // Every question put to him once (each can be put again, for the same answer: NAR-03); the Commander's orders
-    // ("Ask Tharash to stay here", "… to come on again") are orders, not questions (OR-21: taken as questions, the
+    // ("Ask Tharash to wait here", "… to come on again") are orders, not questions (OR-21: taken as questions, the
     // walk left him behind and called him on by turns).
-    const question = /^Ask Tharash (?!again|to stay here|to come on)/;
+    const question = /^Ask Tharash (?!again|to wait here|to come on)/;
     for (let n = 0; n < 8; n++) {
       const ask = PlayerView.choices(s.campaign).find(c => question.test(c.choice.name));
       if (!ask) { break; }

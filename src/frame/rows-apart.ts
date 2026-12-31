@@ -1,4 +1,5 @@
 import { RowDepth, type Depth } from './row-depth';
+import { Words } from '../presentation/words';
 
 // Two rows of one page never read alike where their whole words differ: each says what it is that the other is not.
 // "Leave an offering, and ask the god's favour for Hilary Ellery" and the same for Averne Fennick had been cut to
@@ -25,7 +26,7 @@ export class RowsApart {
   private static apart(intent: string, titles: readonly string[]): string[] | undefined {
     const own = this.own(titles.map(t => RowDepth.act(t.split(' · ')[0]!).split(' ')));
     if (!own) { return undefined; }
-    return [own.map(o => o && { ...o, what: RowDepth.given(o.what) }), own]
+    return [own.map(o => o && { ...o, what: Words.given(o.what) }), own]
       .map(all => all.map(o => o ? `${intent} ${o.lead} ${o.what}` : intent))
       .find(all => new Set(all).size === all.length && !all.some(s => RowDepth.wide(s)));
   }

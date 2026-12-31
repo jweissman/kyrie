@@ -1,7 +1,7 @@
 import { NewsFold } from './news-fold'; import { Lessons } from './lessons';
 import { SecondPerson, type Operator, type Predicate } from 'kyr-lang';
 import { Presses, type Held } from '../presentation/press';
-import { PurchaseCompare } from './purchase-compare'; import { PronounWords } from './pronoun-words';
+import { CompanyChoices } from './company-choices'; import { PurchaseCompare } from './purchase-compare'; import { PronounWords } from './pronoun-words';
 import { ActionTime } from '../time'; import { Services } from '../record';
 import { Provocation } from '../process';
 import { ChoiceFight } from './choice-fight'; import { FindsRow } from './finds-row';
@@ -33,17 +33,7 @@ export class ChoiceGrouping {
     change_thing_paying: { slot: 'target', param: 'thing', path: ['{how}'] },
     // Not "Elen's the Abbess's Eye" (Thrume's B4): a thing is said by its own name, and who carries it beside it.
     change_thing_spending: { slot: 'target', param: 'thing', path: ['{how}', 'using {spent}'], doer: 'carrier' },
-    lead: { slot: 'target', param: 'companion', path: ['Ask {them} to come with you'] },
-    // What joining costs, where it costs anything (the terminal line: Cyril's 6 coin was said only in her reply).
-    recruit: { slot: 'target', param: 'recruit', path: ['Ask {recruit} to join the company{hirefee}'] },
     camp: { slot: 'camp', path: ['Make camp for the night'] },
-    part_ways: { slot: 'target', param: 'companion', path: ['Let {them} make {their} own way'] },
-    send_off: { slot: 'target', param: 'companion', path: ['Tell {them} not to wait for you'] },
-    // The one order given to whoever has joined (the owner, 16 November: through the companion, as a real act). By
-    // name, as the rules title it ("Ask Dai Probert to stay here"): {them} reads the companion's pronoun, and a
-    // retainer is none, so the menu had said "Ask them to stay here" (offer-parity, 25 November).
-    hold_here: { slot: 'target', param: 'retainer', path: ['Ask {retainer} to stay here'] },
-    call_on: { slot: 'target', param: 'retainer', path: ['Ask {retainer} to come on again'] },
     walk: { slot: 'exit', param: 'destination', path: ['Walk'], moves: true },
     cross: { slot: 'exit', param: 'destination', path: ['Go past {defender}'], passage: 'guarded', via: '{defender}' },
     slip_past: { slot: 'exit', param: 'destination', path: ['Slip past {gatekeeper}'], passage: 'guarded', via: '{gatekeeper}' },
@@ -93,7 +83,7 @@ export class ChoiceGrouping {
     take_out: { slot: 'target', param: 'find', path: ['Take {find} from {box}', 'for {recipient}'] },
     put_in: { slot: 'target', param: 'box', path: ['Put in {cargo}'] },
     search: { slot: 'camp', path: ['Search here'] },
-    ...ChoiceTries.rules, ...ArcanaRows.rules, ...FindsRow.sales, ...ServiceRows.rules,
+    ...ChoiceTries.rules, ...CompanyChoices.rules, ...ArcanaRows.rules, ...FindsRow.sales, ...ServiceRows.rules,
     open_door: { slot: 'target', param: 'door', path: ['Open'] },
     close_door: { slot: 'target', param: 'door', path: ['Close'] },
     unlock_door: { slot: 'target', param: 'door', path: ['Unlock with {key}'] },
@@ -231,10 +221,11 @@ export class ChoiceGrouping {
   }
   // What a row costs or fetches, where its rule says it in its last words ("Take {service} — {fee} coin", a hire's
   // fee): the row's own field, as the rule's key gives it (AR-05: it had been read back out of the label's words).
-  private static price(rule: Rule, data: Filling): Pick<Act, 'price'> {
+  private static price(rule: Rule, data: Filling): Pick<Act, 'price' | 'terms'> {
     const key = / — \{(\w+)\} coin$|\{(hirefee)\}$/.exec(rule.path.at(-1) ?? '');
     const n = key?.[1] ? Number(this.filled(`{${key[1]}}`, data)) : key ? data.context.fees?.get(`hire:${data.b.recruit}`) ?? 0 : 0;
-    return n > 0 ? { price: n } : {};
+    const terms = data.context.terms?.get(data.b.recruit ?? '');
+    return { ...n > 0 ? { price: n } : {}, ...rule.terms ? { terms: rule.terms } : key?.[2] && terms ? { terms } : {} };
   }
   // The act itself: its command, or why it cannot be done now; and what kind of act it is, either way.
   // Where a moving act takes the company (Act.to): its movement's destination, else what it binds as its destination

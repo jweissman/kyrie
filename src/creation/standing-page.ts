@@ -10,9 +10,12 @@ import { PartyAside, type Asided, type AsideMember, type AsideShown } from './pa
 export type StandingAt = 'first' | 'company';
 export class StandingPage {
   static readonly named = 'How you stand';
+  // The rows of the company's page, its way back not counted among them (away).
+  static readonly most = 4;
   static readonly away: PageRow = { id: 'back', label: 'Back', act: { kind: 'standing', at: 'away' } };
   static of(frame: Asided, at: StandingAt = 'first'): EnginePage {
-    const shown = PartyAside.of(frame), many = shown.members.length > 1 && shown.members.some(m => m.opens);
+    const shown = PartyAside.of(frame), gone = shown.followers.some(f => f.opens);
+    const many = (shown.members.length > 1 || gone) && shown.members.some(m => m.opens);
     return at === 'company' && many ? this.company(shown) : this.first(frame, shown, many);
   }
   private static first(frame: Asided, a: AsideShown, many: boolean): EnginePage {
@@ -29,13 +32,16 @@ export class StandingPage {
     return this.page(this.named, rows, PartyAside.lines({ ...a, ...many ? { members: [], followers: [] } : {},
       ...map ? { hex: undefined } : {} }), this.away);
   }
-  // Each of the company a row, with how they are beside the name; whoever follows them said over the rows.
+  // Each of the company a row, with how they are beside the name; whoever waits for them somewhere a row while there is
+  // room, with where; and whoever follows them said over the rows.
   private static company(a: AsideShown): EnginePage {
     const rows = a.members.flatMap(m => m.opens
       ? [{ ...this.opens(m.opens.command!, `member:${m.id}`, m.name), aside: PartyAside.said(m) }] : []);
-    const along = PartyAside.lines({ ...a, when: undefined, members: [], facts: [], floor: undefined, aim: undefined,
-      hex: undefined });
-    return this.page('The company', rows, along, { ...this.away, act: { kind: 'standing', at: 'first' } });
+    const waiting = a.followers.filter(f => f.opens).slice(0, Math.max(0, this.most - rows.length));
+    const away = waiting.map(f => ({ ...this.opens(f.opens!.command!, `waiting:${f.id}`, f.name), aside: f.said }));
+    const along = PartyAside.lines({ ...a, followers: a.followers.filter(f => !waiting.includes(f)),
+      when: undefined, members: [], facts: [], floor: undefined, aim: undefined, hex: undefined });
+    return this.page('The company', [...rows, ...away], along, { ...this.away, act: { kind: 'standing', at: 'first' } });
   }
   private static page(ask: string, rows: PageRow[], report: string[], away: PageRow): EnginePage {
     return { id: 'standing', ask, chosen: rows[0]?.id ?? '', rows, report, away, hints: { backdrop: 'dark' } };

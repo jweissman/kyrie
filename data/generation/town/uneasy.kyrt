@@ -48,7 +48,7 @@
   }
   // And he would come along, for what the house goes without while he is away (OR-12618); gone, there is no hunting the
   // elk with him from the taproom, nor sending anybody up to Bet.
-  Initially Set hire({t}_ant_oswy) to 8.
+  Initially Set hire({t}_ant_oswy) to 8. Initially Assert byTheWeek({t}_ant_oswy).
   Topic {t}_ant_join with {t}_ant_oswy "Ask Oswy Hart whether he would come along" when {t}_ant_asked(actor) and not willing({t}_ant_oswy, actor) and not travelsWith({t}_ant_oswy, actor) once {
     Says "'Bet says a week without me is a week without antlers,' says Oswy Hart. 'Eight coin for the house while I'm gone, and I'll fetch my bow.'".
     On discuss { Assert willing({t}_ant_oswy, actor). }
@@ -379,7 +379,7 @@
     On discuss { Assert {t}_ck_asked(actor). }
   }
   // The clock hung, there is nothing to keep her at the bench, and she has a trade that opens things (OR-12618).
-  Initially Set hire({t}_ck_ada) to 6.
+  Initially Set hire({t}_ck_ada) to 6. Initially Assert byTheWeek({t}_ck_ada).
   Topic {t}_ck_join with {t}_ck_ada "Ask Ada Tench what she will do now" when state({t}_ck_clock, hung) and not willing({t}_ck_ada, actor) and not travelsWith({t}_ck_ada, actor) once {
     Says "'He taught me locks before clocks,' says Ada Tench. 'Six coin for the rent of the shop, and I'll come.'".
     On discuss { Assert willing({t}_ck_ada, actor). }

@@ -31,7 +31,7 @@
   color: var(--dim); }
 .hero-name { margin: 0; font: var(--type-heading); letter-spacing: .01em; color: var(--ivory); }
 .hero-made { margin: 6px 0 0; font: 400 15px/1.45 var(--do); color: var(--dim); }
-.hero-like { margin: 6px 0 0; font: 400 18px/1.45 var(--told); color: var(--ivory); }
+.hero-like, .hero-terms { margin: 6px 0 0; font: 400 18px/1.45 var(--told); color: var(--ivory); }
 
 /* The histogram, small, at the right of the name (DR-389): a bar to an attribute, as tall as its score of twenty, a
    hairline across at ten, the middling score. */
@@ -120,7 +120,7 @@
   .hero-page:has(.hero-others) .sitter.in-place > img:not([data-cut]) {
     left: calc(27% - (var(--left) + var(--right)) / 2 * var(--high) * var(--wide)); }
   .hero-page:has(.sitter > img[data-side="right"][data-cut]) .hero-others { justify-self: start; padding: 0 0 0 var(--safe-l); }
-  .hero-like { margin-top: 6px; font-size: 16.5px; line-height: 1.4; }
+  .hero-like, .hero-terms { margin-top: 6px; font-size: 16.5px; line-height: 1.4; }
   .hero-head { gap: 0 14px; }
   .hero-bars { --wide: 26px; --tall: 36px; }
   .hero-said { margin-top: 4px; font-size: 14px; line-height: 1.35; }

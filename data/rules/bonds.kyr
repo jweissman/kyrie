@@ -160,6 +160,38 @@ Module world_bonds "Standing with people, and what each of them values" {
   Query hasStopped(c: group) means lingered(c) >= 1.
   Query pastAnswering(who: group) means joinedAs(?m, who) and not awake(?m).
   Query favourDue(who: group) means askedFavour(who) and watch(clock) >= favourBy(who) and not pastAnswering(who).
+  // Somebody hired for a week (people.kyr's hiredUntil; DR-673) raises it themselves, once, after a night's rest from the
+  // fourth day: a share, or they go when the week is out. One question is asked at a time, and the next waits a day.
+  // The week out, they go from the first town the company is in; and one left waiting goes when it is out.
+  Query raisesShare(who: group, c: group) means hiredUntil(who) > watch(clock) and hiredUntil(who) <= watch(clock) + 576
+    and not raisedShare(who) and not onShare(who, c) and not asks(who, c) and watch(clock) >= favourNext(clock)
+    and lastSlept(c) + 6 >= watch(clock) and not asleep(c) and not threatened(c) and joinedAs(?m, who) and awake(?m).
+  Rule raises_share when travelsWith(?r, ?c) and company(?c) and raisesShare(?r, ?c)
+    says "'You have me for the week,' says {?r}. 'I would sooner have an equal share of what we find. Otherwise I go when the week is out.'" {
+    Assert raisedShare(?r). Assert asksShare(?r, ?c). Assert asks(?r, ?c). Assert addressed(?r, ?c).
+    Set favourNext(clock) to watch(clock) + 144.
+  }
+  Query weekOut(who: group) means hiredUntil(who) > 0 and watch(clock) >= hiredUntil(who).
+  Query goesNow(who: group, c: group) means weekOut(who) and not onShare(who, c) and at(c, ?p) and settled(?p) and not threatened(c)
+    and not asleep(c) and joinedAs(?m, who) and awake(?m).
+  Rule week_out when travelsWith(?r, ?c) and goesNow(?r, ?c) and hiredAt(?r, ?h) and not at(?c, ?h)
+    says "'That is the week,' says {?r}. 'If you want another of me, I shall be at {?h}.'" {
+    Retract travelsWith(?r, ?c). Retract asks(?r, ?c). Retract asksShare(?r, ?c). Assert partedFrom(?r, ?c).
+    Set partedAt(?r) to watch(clock). Assert goesBack(?r). Assert willing(?r, ?c). If hire(?r) == 0, Set hire(?r) to 6.
+  }
+  Rule week_out_here when travelsWith(?r, ?c) and goesNow(?r, ?c)
+    says "'That is the week,' says {?r}. 'If you want another of me, you have only to say.'" {
+    Retract travelsWith(?r, ?c). Retract asks(?r, ?c). Retract asksShare(?r, ?c). Assert partedFrom(?r, ?c).
+    Set partedAt(?r) to watch(clock). Assert goesBack(?r). Assert willing(?r, ?c). If hire(?r) == 0, Set hire(?r) to 6.
+  }
+  Rule week_out_waiting when waitsHere(?r, ?c) and weekOut(?r) and not onShare(?r, ?c) {
+    Retract waitsHere(?r, ?c). Assert partedFrom(?r, ?c). Set partedAt(?r) to watch(clock). Assert goesBack(?r).
+    Assert willing(?r, ?c). If hire(?r) == 0, Set hire(?r) to 6.
+  }
+  // Whoever has parted with the company walks back to where they were asked along, and is there an hour after.
+  Rule walks_back when goesBack(?r) and partedFrom(?r, ?c) and heardParted(?r) and able(?r) and hiredAt(?r, ?h) {
+    Retract goesBack(?r). Assert at(?r, ?h).
+  }
   // An hour before it is over, not answered, whoever would be lost by it asks again, and says what they will do (`{asker}
   // asks you again`, scene.mercy): it breaks a rest, and a journey stops for it (OR-13343).
   Relation insists(group, group).

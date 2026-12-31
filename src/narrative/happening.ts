@@ -51,6 +51,9 @@ export class Happenings {
       for (const r of this.readings.filter(x => x.sign === sign && x.relation === relation)) {
         const roles = Object.fromEntries(r.roles.map((role, i) => [role, args[i]!]));
         if (roles.company && roles.company !== company) { continue; }
+        // Told to wait where they are, they are not parted with, and say no farewell (OR-13999: "goes his own way
+        // without looking back", of one who was to be come back for).
+        if (r.kind === 'part' && Delta.has(delta, '+', 'waitsHere', [roles.actor!, company])) { continue; }
         const cause = r.kind === 'turn' && roles.actor && this.turn(delta, roles.actor, company, action);
         out.push({ kind: r.kind, actor: roles.actor, ...roles.object ? { object: roles.object } : {},
           command: event.action, ...cause ? { cause } : {} });
