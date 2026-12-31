@@ -10,7 +10,7 @@ import { CommandRefused } from '../../src/campaign/command-refused';
 
 // The hard scan's own fragment
 // (doc/architecture/rca/2026-11-30-ambiguous-command.md (archived: docs-compact-2026-12-28)): what the kept worlds'
-// scans (test/no-throw-s0, -s4, CI's suite and the night's) do to a world, done to a tiny one, and seen to find
+// scans (test/no-throw, CI's suite and the night's) do to a world, done to a tiny one, and seen to find
 // what it is there to find: two offers of one public id, and a throw in performing an act. The counterweight of the
 // sev-0 is here, needing brawn or crowbar, with the crowbar given as the scan gives every means.
 const stair = `
