@@ -268,7 +268,7 @@ export class EngineHost {
   private abandon(): number {
     const turn = this.turn; this.flow.clear(); this.rehearsal.close();
     this.turn = undefined; this.fought = undefined; this.busy = undefined; this.working = Promise.resolve();
-    this.bound = undefined; this.last = undefined; this.aside.forget();
+    this.bound = undefined; this.last = undefined; this.aside.forget(); this.up.leave();
     if (turn) { turn.resolve(Tactics.choose(turn.battle.state, turn.battle.plain(turn.battle.legalCommands()))); }
     return ++this.game;
   }

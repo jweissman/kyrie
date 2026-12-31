@@ -222,11 +222,24 @@ export class EngineTakeUp {
     if (!frontier) { if (session.holding()) { void this.soon(session); } return; }
     // What the world held through the first frame taken up first (soon): the country beyond is drawn from the world
     // as it will stand (its names, its paintings, what it holds back), not as it stood at the start.
-    const charged = session.charging('background');
-    this.preparing = this.soon(session)
-      .then(() => this.givenUp ? undefined : frontier.prepare(session.campaign, toward)).catch(() => undefined)
-      .finally(() => { this.preparing = undefined; charged(); });
+    const charged = session.charging('background'), left = this.leaving();
+    const preparing = this.preparing = this.soon(session)
+      .then(() => this.givenUp ? undefined : frontier.prepare(session.campaign, toward, left))
+      .catch(() => undefined)
+      .finally(() => { if (this.preparing === preparing) { this.preparing = undefined; } charged(); });
   }
+  // The game left for another (EngineHost.abandon): what was being taken up or prepared for it is given up at its next
+  // step, and holds up nothing of the one begun. It had gone on to its end behind the new life, seconds of a country
+  // drawn that nobody would come to, and the new one's own was not begun until it had. ended: what is still ending.
+  private games = 0; private ended?: Promise<unknown>;
+  leave(): void {
+    this.games++;
+    if (this.preparing) { this.ended = Promise.all([this.ended, this.preparing]); this.preparing = undefined; }
+    void this.yieldTo();
+  }
+  // Whether the game now played has been left since, or let go of with its host (letGo).
+  private leaving(): () => boolean { return this.left.bind(this, this.games); }
+  private left(game: number): boolean { return this.still || game !== this.games; }
   // What the world held through the first frame (PlaySession.soon), taken up at once after it, as what is being taken
   // up: a command pressed, a keep or a grant waits for it (settled). It is given up only for a command that needs none
   // of the part being made (first: a word to the carter on the road in had waited two seconds for the town's stories,
@@ -237,15 +250,17 @@ export class EngineTakeUp {
   // first press of a life had waited a fifth of a second behind it).
   soon(session: PlaySession): Promise<boolean> {
     if (this.taking) { return this.taking; }
-    const charged = session.charging('background'), first = session.first();
+    const charged = session.charging('background'), first = session.first(), left = this.leaving();
     this.yielding = this.givenUp = false;
-    const taking: Promise<boolean> = this.taking = session.soon((taking = []) => this.asks(first, taking))
+    const taking: Promise<boolean> = this.taking = session.soon((taking = []) => this.asks({ first, left }, taking))
       .then(() => this.warmed(session), () => { this.givenUp = this.yielding; return false; })
       .finally(() => { if (this.taking === taking) { this.taking = undefined; } charged(); });
     return taking;
   }
-  private async asks(first: ReturnType<PlaySession['first']>, taking: readonly string[]): Promise<boolean> {
-    return await this.pressing() && first(this.pressed, taking);
+  // Given up for any press that may go before it, and where the game it is for has been left.
+  private async asks({ first, left }: { first: ReturnType<PlaySession['first']>; left: () => boolean },
+    taking: readonly string[]): Promise<boolean> {
+    return await this.pressing() && (left() || first(this.pressed, taking));
   }
   // Whether a press has been made since this began, one waiting heard first. What is come near was asked it at every
   // module and heard none, its installs waiting for nothing but each other: 90 to 430 ms a turn on a1's first ways.
@@ -289,12 +304,12 @@ export class EngineTakeUp {
     do {
       for (let act = acting(); act; act = acting()) { await act; }
       await this.first(host.played); await this.heard(moment); moment = 0;
-    } while (acting() || this.left(host));
+    } while (acting() || this.owing(host));
   }
   // What a keep waits for besides a press: what is being taken up, or was given up for a press now done and is to be
   // taken up again. The press answered within the moment waited in `clear`, the keep had gone on in the midst of
   // them, and the page said that the game could not be kept (OR-12299).
-  private left(host: { readonly played: PlaySession | undefined }): Promise<unknown> | boolean {
+  private owing(host: { readonly played: PlaySession | undefined }): Promise<unknown> | boolean {
     return this.taking ?? (this.givenUp && !this.still && !!host.played?.holding());
   }
   private cleared?: PlaySession;
@@ -321,10 +336,12 @@ export class EngineTakeUp {
     return this.settled();
   }
   // Let go (EngineHost.letGo): nothing more armed while the player reads (taken up, prepared, its danger reckoned)
-  // until the host is asked again (still), and what is under way finished.
+  // until the host is asked again (still), and what is under way given up at its next step, as for a press, since
+  // nobody will read it: finished, the countries drawn ahead had been waited for twenty seconds as a spec ended
+  // (OR-14062).
   still = false;
   async letGo(danger: DangerAhead): Promise<void> {
-    this.still = true; clearTimeout(this.timer); this.asked++; danger.stop(); this.wake();
-    await this.settled(); await danger.done; await this.preparing;
+    this.still = true; clearTimeout(this.timer); danger.stop();
+    await this.yieldTo(); await danger.done; await this.preparing; await this.ended;
   }
 }

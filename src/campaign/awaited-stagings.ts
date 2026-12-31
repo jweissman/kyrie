@@ -72,10 +72,10 @@ export class AwaitedStagings {
   }
   // Read ahead while the player reads (Frontier.prepare), so that the command that brings one in pays its join alone;
   // of a table, the row it would be now, and no other.
-  static async prepare(campaign: Campaign, source: BundleSource): Promise<void> {
+  static async prepare(campaign: Campaign, source: BundleSource, left?: () => boolean): Promise<void> {
     for (const r of this.waiting(campaign)) {
       const bundle = r.among ? TableDraws.likely(campaign, r) : r.bundle;
-      if (bundle) { await ModuleBundle.prepare(campaign.vocabulary, this.found({ bundle }, source), source); }
+      if (bundle) { await ModuleBundle.prepare(campaign.vocabulary, this.found({ bundle }, source), source, left); }
     }
   }
   private static found({ bundle }: Pick<BundleRequest, 'bundle'>, source: BundleSource): string {

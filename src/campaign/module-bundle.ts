@@ -333,7 +333,10 @@ export class ModuleBundle {
   // The same for a module not yet in the game in play (the country beyond a march, while the player reads the choice
   // that leads to it): what each file declares of its own kinds is taken out of the catalogs again once it is parsed,
   // the kinds of the files before it put in for it alone, so a country never gone to leaves none behind.
-  static async prepare(context: VocabularyContext, path: string, source: BundleSource): Promise<void> {
+  // left: whether it is wanted no longer, asked before each file: the rest is then not read (EngineTakeUp.leave).
+  static async prepare(context: VocabularyContext, path: string, source: BundleSource, left?: () => boolean):
+    Promise<void> {
+    if (left?.()) { return; }
     const local = context.fork();
     const manifest = await BundleManifests.read(path, source);
     const { situations, rules } = await StandardRules.paths(manifest, path, source), read: Ahead[] = [];
@@ -345,6 +348,7 @@ export class ModuleBundle {
       this.ahead(local, text, said);
       if (own) { read.push({ text, kinds: local.fingerprint(), ...said ? { values: said } : {} }); }
       await new Promise(resolve => setTimeout(resolve, 0));
+      if (left?.()) { return; }
     }
     // Those of its own read before all its kinds were known, read again among them, as its loading will (see `own`).
     const all = local.fingerprint();

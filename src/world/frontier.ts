@@ -215,17 +215,21 @@ export class Frontier {
   // too, however far off, so that a journey set out for one (one command, no frame between its legs) finds the
   // country beyond it drawn (OR-5060: the crossing at the end of kite's journey to its southern march-stone had drawn
   // it then, 0.75 s, with its modules parsed).
-  async prepare(campaign: Campaign, toward: readonly (string | undefined)[] = []): Promise<void> {
-    await ModuleBundle.pending.prepare(campaign, this.base);
-    await AwaitedStagings.prepare(campaign, this.base);
+  // left: whether the game has been left meanwhile: the rest is then given up at its next step.
+  async prepare(campaign: Campaign, toward: readonly (string | undefined)[] = [], left?: () => boolean):
+    Promise<void> {
+    await ModuleBundle.pending.prepare(campaign, this.base, left);
+    await AwaitedStagings.prepare(campaign, this.base, left);
     const world = campaign.world, here = world.one('at', 'party');
     const near = here ? world.relatedTo('connects', here).map(w => w.args[2]) : [];
-    for (const edge of new Set([...near, ...toward])) { if (edge) { await this.beyond(campaign, edge); } }
+    for (const edge of new Set([...near, ...toward])) {
+      if (edge && !left?.()) { await this.beyond(campaign, edge, left); }
+    }
   }
   // The country beyond one march-stone, drawn and parsed (see prepare), where it is one and not in the world yet; or
   // the adventure of a province whose way in it is, parsed, where it is not installed yet (OR-5060: the gate of
   // Calamy, the map asked the way there, had parsed its adventure as the company came, 0.6 s).
-  private async beyond(campaign: Campaign, edge: string): Promise<void> {
+  private async beyond(campaign: Campaign, edge: string, left?: () => boolean): Promise<void> {
     const gate = Frontier.gate(edge);
     const province = gate && Countries.provinces.find(c => c.id === gate);
     if (province) {
@@ -237,7 +241,7 @@ export class Frontier {
       const whole = campaign.installed.includes(install);
       if (!hidden && !whole) {
         await ModuleBundle.prepare(campaign.vocabulary, this.base.resolve(`data/adventures/${province.bundle}`),
-          this.base);
+          this.base, left);
       }
       return;
     }
@@ -249,30 +253,33 @@ export class Frontier {
       || this.closed(campaign, rid, side)) { return; }
     const country = this.fits(campaign, at[1]!, side);
     if (country) {
-      await ModuleBundle.prepare(campaign.vocabulary, this.base.resolve(`data/adventures/${country.bundle}`), this.base);
+      await ModuleBundle.prepare(campaign.vocabulary, this.base.resolve(`data/adventures/${country.bundle}`), this.base,
+        left);
       return;
     }
-    const drawn = await this.drawn(campaign, x, y, true);
-    for (const r of drawn.requests) { await ModuleBundle.prepare(campaign.vocabulary, r.bundle, drawn.source); }
+    // Drawn ahead, it gives the loop its turns, so that no press waits behind the whole of it (OR-8500).
+    const drawn = await this.drawn(campaign, x, y, new Turns(undefined, left));
+    for (const r of drawn.requests) { await ModuleBundle.prepare(campaign.vocabulary, r.bundle, drawn.source, left); }
   }
   // The country drawn beyond a march, from all it is drawn from now: drawn once, if it was drawn ahead from the same.
   // Kept while it is being drawn, too: a crossing made while the country was still being drawn ahead waits for that
   // drawing, and does not draw it again beside it (the architecture review's A24).
   private readonly ahead = new Map<string, ReturnType<typeof WorldAssembler.beyond>>();
-  private async drawn(campaign: Campaign, x: number, y: number, keep = false) {
+  // turns: given where it is drawn ahead, and kept then. One given up, its game left, is drawn again by a crossing
+  // that had waited for it.
+  private async drawn(campaign: Campaign, x: number, y: number, turns?: Turns) {
     const installed = new Set(campaign.installed), exclude = await Frontier.placed(this.base, Frontier.held(campaign));
     const at = { x, y, calendar: campaign.readout.calendar, exclude,
       named: this.named(campaign, [x, y]), taken: this.works(campaign), held: Sittings.held(campaign),
       first: this.first(campaign) };
     const key = JSON.stringify(at);
-    // Drawn ahead, it gives the loop its turns, so that no press waits behind the whole of it (OR-8500).
-    const drawing = this.ahead.get(key)
-      ?? WorldAssembler.beyond(this.seed, this.base, at, keep ? new Turns() : undefined);
-    if (keep && !this.ahead.has(key)) {
+    const draw = WorldAssembler.beyond.bind(WorldAssembler, this.seed, this.base, at, turns);
+    const kept = this.ahead.get(key), drawing = kept && !turns ? kept.catch(draw) : kept ?? draw();
+    if (turns && !kept) {
       this.ahead.set(key, drawing);
       drawing.catch(() => { if (this.ahead.get(key) === drawing) { this.ahead.delete(key); } });
     }
-    try { return this.career(await drawing, installed, at); } finally { if (!keep) { this.ahead.clear(); } }
+    try { return this.career(await drawing, installed, at); } finally { if (!turns) { this.ahead.clear(); } }
   }
   // What is drawn for the world later, its stories drawn apart in the order they were drawn, from the names among
   // (the world's, and a country's own people's) and those cast before them (see StoryCasts, OR-418).

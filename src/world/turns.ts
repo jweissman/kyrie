@@ -4,8 +4,9 @@
 type Run = <T>(run: () => T) => T;
 export class Turns {
   private since = performance.now();
-  // ms: how long the loop is held before a turn is given.
-  constructor(private readonly ms = 12) {}
+  // ms: how long the loop is held before a turn is given. left: whether the work is wanted no longer (the game it was
+  // for left): it is given up at its next turn.
+  constructor(private readonly ms = 12, private readonly left?: () => boolean) {}
   static whole<T>(work: Generator<unknown, T>): T {
     for (;;) {
       const step = work.next();
@@ -29,6 +30,7 @@ export class Turns {
   }
   // A turn of the loop, where it is due.
   async take(): Promise<void> {
+    if (this.left?.()) { throw new Error('Given up: what it was for has been left.'); }
     if (performance.now() - this.since < this.ms) { return; }
     await new Promise<void>(resolve => { setTimeout(resolve, 0); });
     this.since = performance.now();

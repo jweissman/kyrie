@@ -198,11 +198,11 @@ export class PendingPlacements {
     result.keep({ ...result.kept, perceptions: [...seen.slice(0, cut), ...said, ...seen.slice(cut)] });
   }
   // Those within reach parsed ahead, while the player reads (see Frontier.prepare): taking one up then pays its join.
-  static async prepare(campaign: Campaign, source: BundleSource): Promise<void> {
+  static async prepare(campaign: Campaign, source: BundleSource, left?: () => boolean): Promise<void> {
     for (const p of this.within(campaign, this.ahead)) {
       const from = this.source(p, source);
       for (const r of p.requests) {
-        await ModuleBundle.prepare(campaign.vocabulary, this.found(r.bundle, source), from);
+        await ModuleBundle.prepare(campaign.vocabulary, this.found(r.bundle, source), from, left);
       }
     }
   }

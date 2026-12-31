@@ -3,7 +3,9 @@ import { Battle } from '../../src/battle';
 import { Content } from '../../src/content';
 import { DangerSense } from '../../src/presentation/danger-sense';
 import { PlaySession } from '../../src/session/play-session';
+import { ModuleBundle } from '../../src/campaign/module-bundle';
 import { NodeBundleSource } from '../../src/campaign/node-bundle-source';
+import { Turns } from '../../src/world/turns';
 import { EngineHost } from '../../web/engine/engine-host';
 import { EngineTakeUp } from '../../web/engine/engine-take-up';
 import { HostsLetGo } from '../support/hosts-let-go';
@@ -22,6 +24,19 @@ async function played() {
   await host.handle({ kind: 'unbind' });
   return { session, host, taken: spyOn(session, 'takeUp') };
 }
+// Countries drawn ahead (Frontier.prepare) that go on until their game is left; under: how many are being drawn;
+// whole: how many were drawn to their end.
+const drawing = () => ({ begun: 0, under: 0, whole: 0,
+  async prepare(_campaign: unknown, _toward: unknown, left?: () => boolean) {
+    this.begun++; this.under++;
+    let i = 0;
+    for (; i < 1000 && !left?.(); i++) { await Bun.sleep(1); }
+    this.under--; this.whole += i < 1000 ? 0 : 1;
+  } });
+const begun = async (d: { begun: number }, n: number) => {
+  for (let i = 0; i < 200 && d.begun < n; i++) { await Bun.sleep(5); }
+  expect(d.begun).toBeGreaterThanOrEqual(n);
+};
 // A frame's work done, and the grace a take-up waits for past (the keeping comes a turn of the loop after the frame).
 const past = () => Bun.sleep(EngineTakeUp.grace + 150);
 describe('an engine host let go as a spec ends', () => {
@@ -36,6 +51,40 @@ describe('an engine host let go as a spec ends', () => {
     // Waited for, not timed: on a loaded shard the take-up came later than the grace and a moment (51523520283).
     for (let i = 0; i < 50 && !taken.mock.calls.length; i++) { await past(); }
     expect(taken).toHaveBeenCalledTimes(1);
+  });
+  // The countries beyond a village drawn ahead had been drawn to their end as a spec ended, some twenty seconds after a
+  // walk of a first hour, and the hook gave up at five (test/features/character/first-hour).
+  it('draws no more of the countries ahead once let go', async () => {
+    const { host } = await played(), ahead = drawing();
+    Object.assign(host, { frontier: ahead });
+    await host.handle({ kind: 'perform', command: 'wait' });
+    await begun(ahead, 1);
+    await HostsLetGo.after();
+    expect([ahead.begun, ahead.under, ahead.whole]).toEqual([1, 0, 0]);
+  });
+  it('draws no more of them for a game left for another, and begins the other\'s at once', async () => {
+    const { host, session } = await played(), ahead = drawing(), other = drawing();
+    Object.assign(host, { frontier: ahead });
+    await host.handle({ kind: 'perform', command: 'wait' });
+    await begun(ahead, 1);
+    host.adopt(session);
+    Object.assign(host, { frontier: other });
+    await begun(other, 1);
+    expect([ahead.under, ahead.whole]).toEqual([0, 0]);
+  });
+  it('gives up a country half drawn at its next turn, and the files not yet read ahead of it', async () => {
+    let left = false;
+    const drawn: number[] = [], turns = new Turns(0, () => left);
+    const work = function* () { for (let i = 0; i < 9; i++) { drawn.push(i); if (i === 2) { left = true; } yield; } };
+    expect(turns.through(work())).rejects.toThrow('has been left');
+    await Bun.sleep(10);
+    expect(drawn).toEqual([0, 1, 2]);
+    const { session: { campaign } } = await played(), read = spyOn(NodeBundleSource.shared, 'read');
+    try {
+      await ModuleBundle.prepare(campaign.vocabulary, 'test/fixtures/ford-road/module.json', NodeBundleSource.shared,
+        () => left);
+      expect(read).not.toHaveBeenCalled();
+    } finally { read.mockRestore(); }
   });
   // A trial of the books' left at a fight's threshold had its odds reckoned on into the spec after it, which counted
   // them as its own (test/small/danger-later, red after book-trial in one process, 31 December).
