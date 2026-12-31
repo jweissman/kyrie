@@ -1242,9 +1242,11 @@ Feature: Testing instruments
       (asks/2026-12-30-inner-loop.md, DR-640; OR-13306)
     Status: open (30 Dec). The first ten read: the-town-leads-on and gold-path-census made one, each province walked
       once; standing-modules-gates let go to all-in-one-world; observations-court asks what is near once at a place, not
-      four times; Kept.play keeps a game where it is worth a resume; no-throw-s0 and -s4, hex-ways, the two mills and
-      standing-modules-found kept as they are. A province's acts are not what makes the hard scan dear, as OR-13306
-      had it: they are not in it (OR-13830)
+      four times; Kept.play keeps a game where it is worth a resume; hex-ways and the two mills kept as they are.
+      Then, 31 December: the two hard scans are one, each kind of act done once; standing-modules-found is read in
+      seven countries and played in two; the screen's oracle walks for the revision's too. The two mills are not one
+      walk: 387 of the 5,753 states that whoever knows nothing comes to are never come to by whoever knows all.
+      A province's acts are not what makes the hard scan dear, as OR-13306 had it: they are not in it (OR-13830)
     When: M22-beta, Instruments
 
   @OR-13825 @P2 @requirement
@@ -1371,6 +1373,16 @@ Feature: Testing instruments
       one turn of the walk to Pentrice is red. Held above nothing besides: the gold rounds' lives, the threads, the
       claimed consequences, the walk by the gold, the repetitions and the acts that cross a hex. activation-census had
       passed with eleven of its twelve abilities unnamed, and asks for none
+    When: M22-beta, Instruments
+
+  @OR-13849 @P2 @defect
+  Scenario: The kept times of the suite are what its specs take
+    Wanted: The suite's kept times sum to 930 minutes, its ratchet, and two nights' runs took 1,054 (30 and 31
+      December): 124 more. A new spec is weighed against a sum that is wrong, and the shards are laid by it. So too the
+      small ledger, 522 seconds kept and 552 measured. Acceptance: the times taken again from a night's run
+      (`bun scripts/timings-from-ci.ts <run> --all`), in one commit with the savings that pay for them, the ratchet no
+      higher than 930 | inner-loop-1231, 31 December
+    Status: open (31 Dec): until then the kept times are known to be wrong
     When: M22-beta, Instruments
 
   @OR-13830 @P2 @requirement
