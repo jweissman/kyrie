@@ -48,13 +48,16 @@ export class TradeQuestion {
   static readonly selling = 'trade:selling';
   // The side shown (page: buying first, then selling, round), its entries a list, and the turn to the other side; and
   // what is on the other side (what the turning row is marked by).
+  // whom: the kind of thing being bought, whose page asks which of the company it is for.
   // who: the trader's name, for what they cannot pay for; purse: the company's coin, against which a ware is dear.
   // drawn: how strongly each thing draws the eye; asks: which side is asked first, a row for each; aimed: the aim's
   // gold is in what is to be said beside the trade, so that Back is a row.
   static rows(q: Trading, at: { page: number; who: string; purse: number; drawn?: Drawn; asks?: boolean;
-    aimed?: boolean }):
+    aimed?: boolean; whom?: string | undefined }):
     { rows: Choice[]; page: { at: number; of: number }; hidden: Choice[]; list?: Listed;
-      sides?: Record<string, Choice[]> } {
+      sides?: Record<string, Choice[]>; asks?: true } {
+    const ware = q.wares.find(w => w.kind === at.whom && this.asks(w));
+    if (ware) { return this.whom(ware, at); }
     const sides = this.sides(q, at).filter(x => x.entries.length)
       .map(x => ({ ...x, entries: x.entries.map(c => this.unsaid(c, q.refused)) }));
     const open = sides.some(x => x.entries.some(c => !c.disabled)), back = at.aimed || !open ? [this.back] : [];
@@ -65,8 +68,24 @@ export class TradeQuestion {
     const turn: Choice[] = other ? [{ id: this.more, tone: 'person', command: `focus:page:${(n + 1) % sides.length}`,
       label: other.turn }] : [];
     return { rows: [...side.entries, ...turn, ...back], page: { at: n, of: sides.length },
-      hidden: other?.entries ?? [], list: { id: side.id, label: side.label, rows: side.entries.map(c => c.id) } };
+      hidden: other?.entries ?? [], list: { id: side.id, label: side.label, rows: side.entries.map(c => c.id) },
+      sides: this.each(q) };
   }
+  // Whom a thing is for, a page of its own: a row for each who could take it, with how it compares with what they have.
+  private static whom(w: Ware, at: { page: number; purse: number }):
+    { rows: Choice[]; page: { at: number; of: number }; hidden: Choice[]; list: Listed; asks: true } {
+    const rows = this.bought(w, at.purse);
+    return { rows, page: { at: at.page, of: 1 }, hidden: [], asks: true,
+      list: { id: this.buying, label: `${Words.upper(w.name)}: for whom?`, rows: rows.map(r => r.id) } };
+  }
+  // Whether buying it asks whom it is for: where two or more of the company could have it (OR-13999: a counter had a
+  // row for each of them of each thing, and was as many times as long as the company).
+  private static asks(w: Ware): boolean { return (w.buy?.children?.filter(c => c.command).length ?? 0) > 1; }
+  // Each such row, by what it holds: marked by the fold of it.
+  private static each(q: Trading): Record<string, Choice[]> {
+    return Object.fromEntries(q.wares.filter(w => this.asks(w)).map(w => [this.asking(w), w.buy!.children!]));
+  }
+  private static asking(w: Ware): string { return `trade:whom:${w.kind}`; }
   // Why they will not deal is said once, over the rows, and not again on each of them (OR-12464: "The elders will not
   // serve you." had stood over the one row of the elders' trade and on it).
   private static unsaid(c: Choice, refused?: string): Choice {
@@ -84,13 +103,13 @@ export class TradeQuestion {
     const [haggle, services] = [true, false].map(b => q.services.filter(c => (c.does === TradeUse.haggle) === b));
     return [{ id: this.buying, ask: this.buy, label: 'Their wares', turn: 'Buy…',
       entries: this.led([...haggle!, ...q.wares.flatMap(w => this.ware(w, at.purse)), ...services!],
-        this.early.bind(this, at.drawn)) },
+        this.early.bind(this, { drawn: at.drawn, each: this.each(q) })) },
     { id: this.selling, ask: this.sell, label: 'What they would buy of yours', turn: 'Sell…',
       entries: this.led([...this.allFirst(q.sales).map(c => this.sale(c)), ...q.short.map(x => this.short(x, at.who))],
         at.drawn) }];
   }
-  private static early(drawn: Drawn | undefined, c: Choice): number {
-    const drawing = drawn?.(c) ?? this.plain;
+  private static early({ drawn, each }: { drawn?: Drawn | undefined; each: Record<string, Choice[]> }, c: Choice): number {
+    const drawing = Math.min(this.plain, ...(each[c.id] ?? [c]).map(x => drawn?.(x) ?? this.plain));
     return c.does === TradeUse.haggle ? Math.min(drawing, 1) : drawing;
   }
   // All that was found, sold at once, before each thing by itself (OR-13283).
@@ -105,7 +124,8 @@ export class TradeQuestion {
   // question of which, where both sides have something.
   static opens(q: Trading, drawn: Drawn): string {
     const sides = this.sides(q, { who: '', purse: Infinity });
-    const [buying, selling] = sides.map(x => x.entries.map(drawn).reduce((a, b) => Math.min(a, b), this.plain)) as
+    const each = this.each(q), all = (x: Side) => x.entries.flatMap(c => each[c.id] ?? [c]);
+    const [buying, selling] = sides.map(x => all(x).map(drawn).reduce((a, b) => Math.min(a, b), this.plain)) as
       [number, number];
     if (selling < buying) { return 'focus:trade:sell'; }
     return buying === this.plain && sides.every(x => x.entries.length) ? 'focus:trade:ask' : 'focus:trade:on';
@@ -120,8 +140,8 @@ export class TradeQuestion {
       tone: 'person', disabled: `${Words.short(who)} has not the coin for it today`,
       priced: { coin: x.pays, fetches: true } };
   }
-  // A thing on the counter: a row where it can be bought (one for each of the company that could take it, where it is
-  // bought for one of them), in the act's own words as every client says it ("A torch", "A spear for Wenna"), its
+  // A thing on the counter: a row where it can be bought (one that asks whom it is for, where two or more of the
+  // company could have it), in the act's own words as every client says it ("A torch", "A spear for Wenna"), its
   // price, how many are left and how it compares; a shut one, named for what it is, where nothing buys it.
   private static ware(w: Ware, purse: number): Choice[] {
     const name = Words.upper(w.name);
@@ -129,8 +149,16 @@ export class TradeQuestion {
       return [{ id: `trade:ware:${w.kind}`, label: name, tone: 'person', disabled: 'Not to be bought today',
         priced: { coin: w.price, left: w.stock, ...w.use ? { use: w.use } : {} } }];
     }
-    const each = !!w.buy.children?.length;
-    return (each ? w.buy.children! : [w.buy]).map(k => {
+    if (this.asks(w)) {
+      return [{ id: this.asking(w), label: `${ChoicePrice.unsaid(w.buy.label, `${w.price} coin`)}…`,
+        tone: 'person', command: `focus:ask:trade:${w.kind}`,
+        priced: { coin: w.price, left: w.stock, ...w.use ? { use: w.use } : {} } }];
+    }
+    return this.bought(w, purse);
+  }
+  private static bought(w: Ware, purse: number): Choice[] {
+    const each = !!w.buy!.children?.length;
+    return (each ? w.buy!.children! : [w.buy!]).map(k => {
       const versus = k.versus;
       const priced: Priced = { coin: w.price, left: w.stock,
         ...w.use ? { use: w.use } : {}, ...versus ? { versus } : {},
