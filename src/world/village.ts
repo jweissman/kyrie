@@ -91,7 +91,7 @@ export class Village {
       + ` far bound to ${id}_wood_stones.`;
   }
   // The stories that its people have to tell a company home from below, each a section of its own.
-  private static readonly told = ['sack'] as const;
+  private static readonly told = ['sack', 'bell'] as const;
   // Those of the village that a story under it may be about.
   private static readonly named = ['merchant', 'smith', 'innkeeper'] as const;
   // Who waits on the ledge past its broken wall (data/generation/town/below.kyrt).

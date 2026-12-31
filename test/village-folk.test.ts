@@ -215,3 +215,34 @@ describe('the country past the town, as the people outside it tell of it', () =>
     expect([told().length, again.includes('has news for you: ')]).toEqual([2, true]);
   }, 60000);
 });
+// The old cat came home without her bell, and whoever followed her did not come home (OR-14078).
+describe('the bell that the trader\'s old cat came home without', () => {
+  it('is searched for with the beast near, which the row says, and is worn by the cat again', async () => {
+    const m = await met;
+    const said = async (who: string, name: RegExp) =>
+      Met.told(await m.act((await m.turned(await m.talk(who), name)).id));
+    m.to('green');
+    const came = Met.told(await m.act(`exit:${t}_shop`));
+    expect(came).toContain('There is a band of worn fur round the old cat’s neck.');
+    expect(await said(`${t}_merchant`, /about the cat's bare neck/)).toContain('she came home without it.');
+    m.to('wood_wallow');
+    const row = Met.rows(m.r.said('look')).find(r => /^Search quietly for the cat's bell/.test(r.label));
+    expect(row?.note).toMatch(/^fail, and you fight/);
+    // With the beast gone from there, it may be looked for at leisure.
+    const boar = `${t}_wood_boar`, there = call('at', boar, `${t}_wood_wallow`);
+    m.commit([{ kind: 'retract', call: there }]);
+    expect((await m.turned(m.r.said('look'), /^Search for the cat's bell/)).note ?? '').not.toContain('fight');
+    m.commit([{ kind: 'assert', call: there }, { kind: 'set', call: call('toBeat', 'dc_easy'), value: ModuleWriter.number(-20) }]);
+    // Searched for quietly, and so not heard, it is found, and the beast does not fall on them for the time it took.
+    const quiet = await m.act((await m.turned(m.r.said('look'), /^Search quietly for the cat's bell/)).id);
+    expect(Met.told(quiet)).toContain('a brass bell no bigger than a thimble.');
+    expect(m.world.test(call('assails', boar, 'party'))).toBe(false);
+    m.commit([{ kind: 'set', call: call('toBeat', 'dc_easy'), value: ModuleWriter.number(10) }]);
+    m.to('shop');
+    const give = await m.act((await m.turned(m.r.said('look'), /^Give .* the bell/)).id);
+    expect(Met.told(give)).toContain('He went back for the bell.');
+    expect(Met.told(give)).toContain('The old cat wears a brass bell');
+    m.to('shrine');
+    expect(await said(`${t}_priest`, /that the cat's bell is found$/)).toContain('I would not mind it now.');
+  }, 60000);
+});
