@@ -33,16 +33,21 @@ export class FightPace {
   // player's own, and spends none of theirs: "you too" was said of it, and one companion struck in one fight and three
   // in the next before "Your turn" (impatient-presser-v3-11, P13, P63, P91; OR-12259).
   static plain(id: string, { company, spared }: Pick<CombatScreen, 'company' | 'spared'>): string {
-    const till = company && !company.direct, kept = spared && !till && id === 'company_strike' ? ` · ${this.kept(spared)}` : '';
-    return (({ engage_time: 'turns come by speed; time waits for your order',
+    const till = company && !company.direct;
+    // One thing said beside the act, and what it would come to in place of how each fights.
+    if (spared && !till && id === 'company_strike') { return `you too, your ${spared.kept} kept · ${ChoiceList.chances[spared.danger]}`; }
+    return ({ engage_time: 'turns come by speed; time waits for your order',
       company_strike: till ? 'each strikes as they judge best, until it is your turn'
         : 'you too, this turn: each strikes as they judge best',
       company_hold: `${till ? 'no one strikes until it is your turn' : 'you too, this turn: no one strikes'}; `
-        + 'each covers the threatened, tends the hurt or stands on guard' } as Record<string, string>)[id] ?? '') + kept;
+        + 'each covers the threatened, tends the hurt or stands on guard' } as Record<string, string>)[id] ?? '';
   }
-  // What an order keeps back of the player's, and how the fight would go without it, where that is clearly graver than
-  // the outlook said (SparedReading): "your spells kept · could be lost", the last drawn beside the row (RowDepth).
-  private static kept({ danger, kept }: Spared): string { return `your ${kept} kept · ${ChoiceList.chances[danger]}`; }
+  // How the fight would go by an order that keeps something of the player's back, where that is clearly graver than the
+  // outlook said (SparedReading): the row's few words, drawn beside it lit or not, at a phone's width too.
+  static short(id: string, { company, spared }: Pick<CombatScreen, 'company' | 'spared'>): Pick<Choice, 'stakeBrief'> {
+    const says = spared && (id === 'fight:through' || (id === 'company_strike' && (!company || company.direct)));
+    return says ? { stakeBrief: ChoiceList.chances[spared.danger] } : {};
+  }
   // A company told to hold strikes again where the fight is fought on (CompanyFight.standing), and the row says so.
   private static again(c: CombatScreen, note: string): string {
     return c.company?.order === 'hold' ? `the company strikes again · ${note}` : note;
@@ -60,10 +65,15 @@ export class FightPace {
   static readonly until = 'Fight on until something changes';
   static on(c: Record<'foes' | 'allies', readonly { hp: number; maxHp: number }[]> & { spared?: Spared | undefined },
     opened: boolean): Choice[] {
-    const won = this.decided(c);
-    return won || opened ? [{ id: 'fight:through', label: won ? 'Press on to the end' : this.until, tone: 'ability',
-      command: 'fight:through', note: c.spared ? this.kept(c.spared)
-        : won ? 'as good as won' : 'everyone by their own tactics, you too' }] : [];
+    const won = this.decided(c), id = 'fight:through', { spared } = c;
+    if (!won && !opened) { return []; }
+    const row = { id, tone: 'ability' as const, command: id, ...this.short(id, { spared }) };
+    // What it keeps back is in the row's own words, which are drawn at every width: as a note after the longer label it
+    // was not drawn on a phone at all (OR-14025).
+    return [spared ? { ...row, label: `${won ? 'Press on' : 'Fight on'}, your ${spared.kept} kept`,
+      note: `${won ? 'to the end' : 'until something changes'} · ${ChoiceList.chances[spared.danger]}` }
+      : { ...row, label: won ? 'Press on to the end' : this.until,
+        note: won ? 'as good as won' : 'everyone by their own tactics, you too' }];
   }
   // As good as won: every foe standing at half or less, every one of the company at more than half.
   static decided(c: Record<'foes' | 'allies', readonly { hp: number; maxHp: number }[]>): boolean {

@@ -1,6 +1,7 @@
 import type { Battle } from '../battle';
 import { Peril } from '../peril';
 import { PressOn } from '../press-on';
+import { ReckonSample } from './reckon-sample';
 
 // Whether a fight played out to be reckoned would itself have warned of one of the company: before a turn of theirs,
 // the blows declared or gathered against someone could bring them down at a chance the fight says (Peril.worth), which
@@ -10,7 +11,7 @@ import { PressOn } from '../press-on';
 // 133 such forecasts over companies of the first five levels, 24 warned of somebody in every fight).
 export class Warned {
   // The fights of a reckoning looked on at: one that plays more is near a line of its odds, and is never easily won.
-  static readonly fights = 36;
+  static readonly fights = ReckonSample.grazes;
   // Whom it was first said of, by their id.
   whom: string | undefined;
   look(battle: Battle): void {

@@ -1,3 +1,8 @@
+import { Peril } from '../peril';
+import type { Trial } from './rehearsed';
+
+type Grazed = Pick<Trial, 'won' | 'lead' | 'fell' | 'hurt' | 'harmed'> & { warned?: string | undefined };
+
 // How many fights a reckoning plays (DangerSense.play), and when it may stop (OR-6803): each word a fight is told in
 // turns on a line of its odds (deadly under a quarter, grave under three in four alone or three in five together, hard
 // under nine in ten), and whether it could end the one who plays on one fight in ten. It plays six at a time and stops
@@ -83,6 +88,10 @@ export class ReckonSample {
   static mortal(played: readonly { lead: boolean }[], mortality = this.mortality): boolean {
     return played.filter(t => t.lead).length >= mortality * played.length;
   }
+  // The share of those played in which they fell.
+  static led(played: readonly { lead: boolean }[]): number {
+    return played.filter(t => t.lead).length / (played.length || 1);
+  }
   // The odds the fights played bear out at the least, where they were played to the most and still sit across a line
   // (none where they settled clear of every line): a word that turns on the line is said by the worse side of its
   // doubt (OR-10211; careful-reader-v3-6, P50-P76: Morrow's yard bout, won 79 fights in 100 by the game's own tactics
@@ -94,10 +103,33 @@ export class ReckonSample {
   }
   // The most a fight won took, but for the worst one in two dozen: the most of any grows with how many are played, and
   // two cellar rats of one hit point each, beaten by a first-level warrior 400 fights in 400 for two of his twelve on
-  // the mean, were told "you could fall" for the one fight in a hundred he went on missing them.
+  // the mean, were told "you could fall" for the one fight in a hundred he went on missing them. As many as one in two
+  // dozen count, where more than that had been asked: of thirty fights two, and of forty-eight three.
   static worst(took: readonly number[]): number {
-    return [...took].sort((a, b) => b - a)[Math.floor(took.length / 24)] ?? 0;
+    return [...took].sort((a, b) => b - a)[Math.ceil(took.length / 24) - 1] ?? 0;
   }
+  // The most a fight won may take and be no match, and the most one alone comes through and should win (judge).
+  static readonly takes = { slight: 0.4, alone: 0.6 };
+  // Whether a fight won clear of every line of its odds has been told by too few to say how it leaves them: some took
+  // more than a line of these, or were warned that they could go down, and too few so far to count. It is played on
+  // while that would change its word, to six dozen at the most. Of ninety fights reckoned, five were told a step
+  // easier than 480 more of each showed them, four of them for this alone: a grave wound that comes one time in
+  // sixteen, seen once in thirty and not counted (OR-14025).
+  static grazed(played: readonly Grazed[], alone: boolean): boolean {
+    const n = played.length, won = played.filter(t => t.won);
+    if (n >= this.grazes || won.length < this.sure * n || this.mortal(played)) { return false; }
+    const warned = played.filter(t => t.warned).length / (Peril.worth * n), hurt = this.past(won, this.takes.slight);
+    // Hurt or warned often enough, or with one of them down or harmed, it is fair already: the graver line is left.
+    const fair = Math.max(hurt, warned) >= 1 || won.some(t => t.fell.length > 0 || t.harmed);
+    return (!fair && (this.some(hurt) || this.some(warned)))
+      || (alone && this.some(this.past(won, this.takes.alone)));
+  }
+  // How near the wins that took more than a line are to counting: one in two dozen is 1 (worst).
+  private static past(won: readonly Grazed[], line: number): number {
+    return won.filter(t => t.hurt > line).length * 24 / won.length;
+  }
+  private static some(share: number): boolean { return share > 0 && share < 1; }
+  static readonly grazes = 72;
   private static bound(k: number, n: number, side: number, z = this.z): number {
     if (!n) { return side < 0 ? 0 : 1; }
     const p = k / n, z2 = z * z;
