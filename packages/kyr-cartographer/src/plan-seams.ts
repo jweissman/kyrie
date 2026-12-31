@@ -40,6 +40,8 @@ export class PlanSeams {
     return [0.04, 0.5, 0.96].some(u => [0.04, 0.5, 0.96].some(v => PlanWalls.holds(line, x + u, y + v)));
   }
   static of(plan: FloorPlan): Point[][] {
+    // A building told as a record has its walls where the record has them.
+    if (plan.shapes) { return []; }
     const seams = new PlanSeams(plan), over = plan.ways.flatMap(w => w.over);
     return [...seams.between(), ...over.flatMap(s => seams.crossed(s)), ...seams.parted(), ...seams.grazed()];
   }

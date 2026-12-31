@@ -1595,6 +1595,7 @@
     "packages/kyr-cartographer/test/walked.test.ts": 77,
     "test/small/place-words.test.ts": 81,
     "test/small/scripts-booted.test.ts": 115,
-    "test/small/building-records.test.ts": 1
+    "test/small/building-records.test.ts": 1,
+    "packages/kyr-cartographer/test/structure-plan.test.ts": 116
   }
 }

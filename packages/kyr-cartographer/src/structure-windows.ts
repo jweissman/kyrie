@@ -1,0 +1,51 @@
+import { Ground } from './ground';
+import type { PlanWindow, Point, Side } from './plan-types';
+import { PlanWalls } from './plan-walls';
+import type { Structure, StructureRoom, StructureThing } from './structure-types';
+
+// Where the windows of a house are: along every wall of a room that has the open air on its other side, as many as it
+// has room for, evenly, and none where a way or an event has gone through it, or where something tall stands against
+// it. The record does not say them: they can be worked out from it.
+export class StructureWindows {
+  private static readonly wide = 1.1;
+  // One to so many squares of a wall; and how much wall is left at each end of it.
+  private static readonly every = 2.9;
+  private static readonly end = 0.7;
+  // How far off the next room must be for there to be air between.
+  private static readonly air = 3;
+  // What a window would be behind.
+  private static readonly tall: readonly StructureThing[] = ['shelf', 'hearth', 'rack', 'greatbed'];
+  private static readonly dark: readonly StructureRoom['was'][] = ['store', 'gallery'];
+  static of({ rooms, ways, fixtures, theme, breaches = [] }: Structure, floor: number): PlanWindow[] {
+    if (theme !== 'manor') { return []; }
+    const here = rooms.filter(r => (r.floor ?? 0) === floor), mouths = [...ways.flatMap(w => w.mouth), ...breaches];
+    return here.filter(r => !this.dark.includes(r.use ?? r.was)).flatMap(room => {
+      const { id, outline } = room, tall = fixtures.filter(f => f.room === id && this.tall.includes(f.kind));
+      return outline.flatMap((a, i) => {
+        const b = outline[(i + 1) % outline.length]!, long = Math.hypot(b[0] - a[0], b[1] - a[1]);
+        const side = this.side(outline, a, b), n = Math.floor((long - 2 * this.end) / this.every + 0.6);
+        if (side === undefined || n < 1) { return []; }
+        return Array.from({ length: n }, (_, k): PlanWindow => {
+          const t = (this.end + (k + 0.5) * (long - 2 * this.end) / n) / long;
+          return { room: id, at: [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t], side, wide: this.wide };
+        }).filter(w => this.clear(w, 0.8, ([x, y]) => !mouths.some(m => PlanWalls.holds(m, x, y)))
+          && this.clear(w, -0.5, ([x, y]) => !tall.some(({ at: [l, t, across, down] }) => x > l && x < l + across
+            && y > t && y < t + down))
+          && [0.75, 1.5, this.air].every(far => this.clear(w, far, ([x, y]) =>
+            !here.some(r => PlanWalls.holds(r.outline, x, y)))));
+      });
+    });
+  }
+  // Which side of a room a straight wall of it is on.
+  private static side(outline: readonly Point[], a: Point, b: Point): Side | undefined {
+    if (a[0] !== b[0] && a[1] !== b[1]) { return undefined; }
+    const [x, y] = [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2];
+    return Ground.sides.find(d => (Ground.dx[d] ? a[0] === b[0] : a[1] === b[1])
+      && !PlanWalls.holds(outline, x + Ground.dx[d] / 4, y + Ground.dy[d] / 4));
+  }
+  // Whether something holds all along a window, so far out from it.
+  private static clear({ at: [x, y], side, wide }: PlanWindow, far: number, is: (at: Point) => boolean): boolean {
+    const [dx, dy] = [Ground.dx[side], Ground.dy[side]];
+    return [-0.6, -0.3, 0, 0.3, 0.6].every(u => is([x + dx * far + dy * u * wide, y + dy * far + dx * u * wide]));
+  }
+}

@@ -1,10 +1,10 @@
 import type { Point } from '../plan-types';
-import { Scan } from '../scan';
+import { Cover, type Laid, type Spans } from './cover';
 
 export type Colour = readonly [r: number, g: number, b: number];
 // How high a point of a shape is, told by how far it is from the middle, 0, to the edge, 1.
-export interface Paint { colour: Colour; high?: number; dark?: number; to?: number; glow?: boolean }
-type Spans = (y: number, out: number[]) => void;
+export interface Paint { colour: Colour; high?: number; dark?: number; to?: number; glow?: boolean;
+  clear?: boolean }
 
 // Paint laid on a picture, shape on shape, each with its edge smooth: a colour, how much of the point it covers, and
 // how high it stands over the floor, in points. Shapes are told in squares of the plan.
@@ -13,27 +13,21 @@ export class Brush {
   readonly paint: Float32Array;
   readonly high: Float32Array;
   readonly glow: Uint8Array;
-  private readonly cover: Float32Array;
-  private readonly found: number[] = [];
-  // unit: how many points a square is across. left, top: the square the picture begins at.
-  constructor(readonly wide: number, readonly tall: number, private readonly from: { unit: number; left: number;
-    top: number }) {
+  private readonly cover: Cover;
+  constructor(readonly wide: number, readonly tall: number, private readonly from: Laid) {
     this.paint = new Float32Array(wide * tall * 4);
     this.high = new Float32Array(wide * tall);
     this.glow = new Uint8Array(wide * tall);
-    this.cover = new Float32Array(wide + 2);
+    this.cover = new Cover(wide, tall, from);
   }
-  private x(x: number): number { return (x - this.from.left) * this.from.unit; }
-  private y(y: number): number { return (y - this.from.top) * this.from.unit; }
+  get unit(): number { return this.from.unit; }
   shape(points: readonly Point[], paint: Paint): void {
-    const line = points.map(([x, y]) => [this.x(x), this.y(y)] as const);
-    this.lay(Brush.bounds(line), Scan.row.bind(Scan, line), paint);
+    this.cover.shape(points, (y, low, most) => { this.put(y, [low, most], paint); });
   }
-  private static bounds(line: readonly Point[]): [number, number] {
-    return [line.reduce((n, p) => Math.min(n, p[1]), Infinity), line.reduce((n, p) => Math.max(n, p[1]), -Infinity)];
-  }
+  // What is painted there taken off again.
+  clear(points: readonly Point[]): void { this.shape(points, { colour: [0, 0, 0], clear: true }); }
   round(cx: number, cy: number, r: number, paint: Paint): void {
-    const x = this.x(cx), y = this.y(cy), wide = Math.max(0.6, r * this.from.unit);
+    const x = this.cover.x(cx), y = this.cover.y(cy), wide = Math.max(0.6, r * this.from.unit);
     this.lay([y - wide, y + wide], (at, out) => {
       const half = 1 - ((at - y) / wide) ** 2;
       if (half > 0) { out.push(x - wide * Math.sqrt(half), x + wide * Math.sqrt(half)); }
@@ -41,7 +35,7 @@ export class Brush {
   }
   // A box of the plan with its corners rounded, less so much on every side.
   box([x, y, w, h]: readonly [number, number, number, number], paint: Paint, round = 0.06): void {
-    const [l, t, r, f] = [this.x(x), this.y(y), this.x(x + w), this.y(y + h)],
+    const [l, t, r, f] = [this.cover.x(x), this.cover.y(y), this.cover.x(x + w), this.cover.y(y + h)],
       q = Math.min(round * this.from.unit, (r - l) / 2, (f - t) / 2);
     this.lay([t, f], (at, out) => {
       if (at <= t || at >= f) { return; }
@@ -60,44 +54,37 @@ export class Brush {
       this.shape([[ax - uy, ay + ux], [bx - uy, by + ux], [bx + uy, by - ux], [ax + uy, ay - ux]], paint);
     }
   }
-  // Four lines looked along in every row of points, and what of each point they go over.
-  private lay([top, foot]: readonly [number, number], spans: Spans, paint: Paint,
+  private lay(rows: readonly [number, number], spans: Spans, paint: Paint,
     round?: readonly [number, number, number]): void {
-    const { cover, found, wide, tall } = this;
-    for (let y = Math.max(0, Math.floor(top)); y < Math.min(tall, Math.ceil(foot)); y++) {
-      let [low, most] = [wide, -1];
-      for (let sub = 0; sub < 4; sub++) {
-        found.length = 0;
-        spans(y + sub / 4 + 0.125, found);
-        for (let i = 0; i + 1 < found.length; i += 2) {
-          const a = Math.max(0, found[i]!), b = Math.min(wide, found[i + 1]!);
-          if (b <= a) { continue; }
-          const first = Math.floor(a), last = Math.min(wide - 1, Math.floor(b));
-          low = Math.min(low, first); most = Math.max(most, last);
-          if (first === last) { cover[first]! += (b - a) / 4; continue; }
-          cover[first]! += (first + 1 - a) / 4; cover[last]! += (b - last) / 4;
-          for (let x = first + 1; x < last; x++) { cover[x]! += 0.25; }
-        }
-      }
-      if (most >= low) { this.put(y, [low, most], paint, round); }
-    }
+    this.cover.lay(rows, spans, (y, low, most) => { this.put(y, [low, most], paint, round); });
   }
   private put(y: number, [low, most]: readonly [number, number],
-    { colour: [r, g, b], high, dark = 1, to = high, glow }: Paint,
+    { colour: [r, g, b], high, dark = 1, to = high, glow, clear }: Paint,
     round?: readonly [number, number, number]): void {
-    const { cover, paint } = this;
+    const { cover: { at: cover }, paint, from: { unit } } = this, domed = round && to !== high ? round : undefined;
+    // How high the row is, and how much of that it loses for each point it is off the middle.
+    const [flat, off, falls] = [high! * unit, domed ? (y + 0.5 - domed[1]) ** 2 : 0, domed
+      ? (high! - to!) * unit / domed[2] : 0];
     for (let x = low, s = y * this.wide + low; x <= most; x++, s++) {
       const c = cover[x]! * dark;
       cover[x] = 0;
       if (c <= 0.004) { continue; }
-      const p = s * 4, had = paint[p + 3]! * (1 - c), all = had + c;
+      if (clear) { paint[s * 4 + 3]! *= 1 - c; continue; }
+      const p = s * 4;
+      if (c >= 0.999) {
+        paint[p] = r; paint[p + 1] = g; paint[p + 2] = b; paint[p + 3] = 1; this.glow[s] = glow ? 1 : 0;
+        if (high !== undefined) {
+          this.high[s] = domed ? Math.max(to! * unit, flat - falls * Math.sqrt((x + 0.5 - domed[0]) ** 2 + off)) : flat;
+        }
+        continue;
+      }
+      const had = paint[p + 3]! * (1 - c), all = had + c;
       paint[p] = (paint[p]! * had + r * c) / all; paint[p + 1] = (paint[p + 1]! * had + g * c) / all;
       paint[p + 2] = (paint[p + 2]! * had + b * c) / all; paint[p + 3] = all;
       if (c > 0.5 || !had) { this.glow[s] = glow ? 1 : 0; }
       if (high === undefined) { continue; }
-      const z = round && to !== high ? to! + (high - to!) * Math.max(0,
-        1 - Math.hypot(x + 0.5 - round[0], y + 0.5 - round[1]) / round[2]) : high;
-      this.high[s] = this.high[s]! * (1 - c) + z * this.from.unit * c;
+      const z = domed ? Math.max(to! * unit, flat - falls * Math.sqrt((x + 0.5 - domed[0]) ** 2 + off)) : flat;
+      this.high[s] = this.high[s]! * (1 - c) + z * c;
     }
   }
 }

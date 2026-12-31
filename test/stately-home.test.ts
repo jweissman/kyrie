@@ -1,13 +1,12 @@
 import { describe, expect, it } from 'bun:test';
-import { PlanBuilt, PlanChecks } from 'kyr-cartographer';
+import { PlanBuilt, PlanChecks, StructurePlan } from 'kyr-cartographer';
 import { ObservationText } from 'kyr-lang';
 import { ChartModel } from '../src/presentation/chart-model';
 import { FloorSheets, type FloorSheet } from '../src/presentation/floor-sheet';
 import { PlanTold } from '../src/frame/plan-told';
 import { ScreenViews } from '../src/presentation/screen-views';
 import { ModuleGraph } from '../src/topology/module-graph';
-import { StructurePlans } from '../src/topology/structure-plans';
-import { Structures, type Raised } from '../src/topology/structures';
+import { Structures } from '../src/topology/structures';
 import { RailMarks } from '../src/frame/rail-marks';
 import type { Frame } from '../src/creation/protocol';
 import { Tiny } from './support/tiny';
@@ -40,16 +39,12 @@ class House {
       ways: [...plan.ways, ...plan.leaving].map(w => word(ways, w.id)).sort(),
       shut: plan.doors.filter(d => d.shut).map(d => word(ways, d.way)) };
   }
-  static own(record = this.record): Raised {
-    const same = (all: readonly { id: string }[]) => new Map(all.map(({ id }) => [id, id]));
-    return { record, rooms: same(record.rooms), ways: same(record.ways) };
-  }
 }
 
 describe('a building kept as a record', () => {
   it('can be walked as it is drawn, and is furnished as a house would be', () => {
     for (const record of Structures.all()) {
-      const plan = StructurePlans.of(House.own(record));
+      const plan = StructurePlan.of(record);
       // A chest is somebody's, by the name the record has for it.
       expect([record.id, PlanChecks.wrong(plan), PlanBuilt.wrong(plan)]).toEqual([record.id, [], []]);
       const out = record.ways.filter(w => w.b === undefined).map(w => w.a), reached = new Set(out);

@@ -21,7 +21,8 @@ export class PlanWalked {
       ...plan.ways.map(v => ({ id: v.id, joins: [v.a, v.b].filter(id => known.has(id)) })),
       ...plan.leaving.filter(l => !l.inside).map(l => ({ id: l.id, joins: [l.room] }))];
     const rooms = plan.rooms.map(r => ({ id: r.id,
-      shapes: [...r.squares.map(s => this.square(plan, s)), PlanWalls.line(r)] }));
+      shapes: [...plan.shapes ? [] : r.squares.map(s => this.square(plan, s)), PlanWalls.line(r)],
+      ...r.hole && { hole: r.hole } }));
     return Walked.wrong({ wide: sheet.wide, tall: sheet.tall, unit, left: from.left, top: from.top, ground, over,
       uneven: 3, rooms }, ways);
   }

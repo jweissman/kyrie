@@ -1,12 +1,13 @@
 import { Furnisher } from './furnisher';
 import { Ground } from './ground';
-import type { Box, FixtureKind, FloorPlan, PlanWay } from './plan-types';
+import type { Box, FloorPlan, PlanWay } from './plan-types';
+import type { StructureThing } from './structure-types';
 
 // What must hold of every plan, said in words where it does not: that it can be walked as it was asked for, and shows
 // nothing that is not there.
 export class PlanChecks {
   // What is drawn only where the world has one: nobody is to look for what was only furniture.
-  static readonly real: readonly FixtureKind[] = ['chest'];
+  static readonly real: readonly StructureThing[] = ['chest'];
   private readonly room = new Map<number, number>();
   private readonly ground: Ground;
   private readonly wrong: string[] = [];
@@ -25,7 +26,8 @@ export class PlanChecks {
       this.say(r.squares.length > 3, `${r.id} has a floor of ${r.squares.length} squares`);
       for (const s of r.squares) { this.room.set(s, i); }
     }
-    for (const [i, r] of this.plan.rooms.entries()) {
+    // Rooms told as a record may stand wall to wall, and PlanWalked says whether there is one.
+    for (const [i, r] of this.plan.shapes ? [] : this.plan.rooms.entries()) {
       const near = r.squares.flatMap(s => this.ground.round(s)).find(s => (this.room.get(s) ?? i) !== i);
       this.say(near === undefined, `${r.id} touches ${this.plan.rooms[this.room.get(near ?? -1) ?? i]!.id}`);
     }
@@ -34,7 +36,7 @@ export class PlanChecks {
     for (const w of this.plan.ways) {
       const at = w.squares.map(s => this.plan.rooms[this.room.get(s) ?? -1]?.id);
       this.say(at[0] === w.a && at.at(-1) === w.b, `${w.id} does not go from ${w.a} to ${w.b}`);
-      this.say(at.length > 2 && at.slice(1, -1).every(id => id === undefined), `${w.id} goes through a room`);
+      this.say(at.length > (w.mouth ? 1 : 2) && at.slice(1, -1).every(id => id === undefined), `${w.id} goes through a room`);
       this.say(w.squares.every((s, i) => !i || Ground.sides.some(d => this.ground.next(w.squares[i - 1]!, d) === s)),
         `${w.id} is broken off`);
       this.say(new Set(w.squares).size === w.squares.length, `${w.id} goes over itself`);

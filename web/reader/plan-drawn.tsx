@@ -10,7 +10,9 @@ import { Guidance } from './guidance';
 import { PlanPainted } from './plans/plan-painted';
 import type { ReaderApp } from './reader-app';
 
-interface Drawn { plan: FloorPlan; box: Box; scale: number; marks: InkMarks; turned: boolean }
+interface Drawn { plan: FloorPlan; box: Box; scale: number; marks: InkMarks; turned: boolean;
+  // The room the page has for it, from the corner of the marks, in points of the page.
+  seen: Box }
 interface Pressed { id: string; name: string; choice?: Choice; led: boolean }
 type Size = readonly [w: number, h: number];
 
@@ -42,12 +44,12 @@ export class PlanDrawn {
   private static Floor({ app, frame, sheet, size }: { app: ReaderApp; frame: Frame; sheet: FloorSheet; size: Size }) {
     const drawn = useMemo(() => PlanDrawn.drawn(sheet, size), [sheet, size]);
     const pressed = useMemo(() => PlanDrawn.pressed(app, frame, sheet), [app, frame, sheet]),
-      { marks, box, scale, plan } = drawn;
+      { marks, box, scale, plan, seen } = drawn;
     const [w, h] = [box[2] * scale, box[3] * scale];
     return <div className="plan-floor" data-plan={sheet.plan.made} data-turned={drawn.turned
       || undefined} style={{ width: w, height: h }}>
       <PlanPainted.View name={`${sheet.key}${drawn.turned ? ' turned' : ''}`} plan={plan} here={sheet.here} left={box[0] / PlanInk.unit} top={box[1] / PlanInk.unit}
-        square={scale * PlanInk.unit} />
+        square={scale * PlanInk.unit} seen={seen} />
       <svg className="plan-over" viewBox={box.join(' ')} role="group" aria-label="The rooms and ways you know on this floor">
         {marks.rooms.map(r => PlanDrawn.spot(app, pressed(r.id), <path d={r.d} className="edge" />,
           r.id === sheet.here))}
@@ -72,6 +74,7 @@ export class PlanDrawn {
       down] as const;
     const called = Object.fromEntries(Object.entries(names).map(([id, name]) => [id, Typography.curl(name)]));
     return { turned, scale, plan, box: [x, y, wide, tall],
+      seen: [(wide * scale - w) / 2, (tall * scale - h) / 2, w, h],
       marks: PlanInk.marks(plan, { names: called, here, near, within, size: Math.max(9, (near ? 13 : 14) / scale) }) };
   }
   private static readonly most = 2.2;

@@ -714,6 +714,24 @@ Feature: Wayfinding and bearings
       before it, the rock in the middle of a ring of rooms among it, and never over a floor. The names stand clear of it
     When: gamma, Instruments
 
+  @OR-13877 @P1 @requirement
+  Scenario: A great house looks lived in from the first sight of its plan
+    Wanted: the house is drawn in a dungeon's stone and fittings, and the painted floors do not reach it: boards and
+      flags, plastered or panelled walls, windows and their light, hearths, carpets, beds and tables where its rooms
+      have them | the lead, 30 December, of OR-13733
+      (asks/2026-12-30-structures-by-principle.md; DR-665)
+    How: a room by its outline, its record's marks and things painted as they are told; the look of a room by its use.
+      Acceptance: Undley House on the page at 1280 and 390, known in part and whole
+    Spec: packages/kyr-cartographer/test/structure-plan.test.ts
+    In: a floor of a building told as a record
+    Test: has boards and paper where a house is lived in, and flags and limewash where the work is done
+    Status: closed (30 Dec, plans-house-1230): the plan of a building kept as a record is painted by its own lines
+      (StructurePlan, which takes the place of src/topology/structure-plans). Its best rooms have boards, panels and
+      paper of the colour of their carpet; the kitchens and stores have flags and limewash. Its windows are worked out
+      from it, lit from within where they are seen from without, and the night's light comes through them. Of a house
+      known in part, nothing of the land is drawn but what is seen out of a door that is known
+    When: gamma, Instruments
+
   @OR-13981 @P1 @requirement
   Scenario: Pointing at a room on the plan shows the way there, and pressing it goes there room by room
     Wanted: "we should be able to hover over a room or stairway and, show a path there and it ticks us through just

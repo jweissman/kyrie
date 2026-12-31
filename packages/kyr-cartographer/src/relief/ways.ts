@@ -2,15 +2,34 @@ import type { Box, PlanDoor, PlanLeaving, Point, Side } from '../plan-types';
 import type { Brush, Colour } from './brush';
 import type { Sheet } from './sheet';
 
+// Where a door stands: the one end of it, whether it runs down the page, and how wide it is.
+interface Doorway { x: number; y: number; upright: boolean; wide: number }
+
 // The doors, with their posts, standing in their walls; and the stairs and the holes a floor is left by.
 export class DoorsAndStairs {
   static of(sheet: Sheet, on: Brush, lies: Brush): void {
     const { plan, stone: { floor } } = sheet;
-    for (const d of plan.doors) { this.door(sheet, d, on); }
+    const mouths = new Map(plan.ways.map(w => [w.id, w.mouth]));
+    for (const d of plan.doors) {
+      const mouth = mouths.get(d.way),
+        middle: Point = [d.square % plan.width + 0.5, Math.floor(d.square / plan.width) + 0.5];
+      this.door(sheet, d, mouth ? this.hung(mouth, d, middle) : this.edge(d, plan.width), on);
+    }
     for (const w of plan.ways) {
+      // On to what is not known it goes off into the dark.
+      if (w.open !== undefined && w.mouth) {
+        this.stair({ at: this.last(w.mouth.at(-1)!, w.open, sheet), side: w.open, goes: 'out' }, lies, floor);
+      }
       for (const s of w.over) { this.crossing(sheet, w.squares.includes(s + 1), s, { on, lies }); }
     }
-    for (const l of plan.leaving) { if (l.inside) { this.hole(l, lies, floor); } else { this.stair(l, lies, floor); } }
+    for (const l of plan.leaving) {
+      if (l.inside) { this.hole(l, lies, floor); }
+      else if (!l.mouth) { this.stair(l, lies, floor); }
+      else if (l.by !== 'passage') { this.flight(l, lies, floor); }
+      else if (l.door) { this.door(sheet, { kind: l.door }, this.hung(l.mouth, l, [l.at[0] + 0.5, l.at[1] + 0.5]),
+        on); }
+      else if (plan.shapes?.land === 'under') { this.stair(l, lies, floor); }
+    }
   }
   // One way going over another: its floor carried across between two low walls, and the other coming to it on either
   // side going down into the dark. Nobody turns off from the one to the other there, and it is seen that nobody does.
@@ -32,9 +51,34 @@ export class DoorsAndStairs {
     return level ? [x + along, y + aside, long, wide] : [x + aside, y + along, wide, long];
   }
   private static toned([r, g, b]: Colour, by: number): Colour { return [r * by, g * by, b * by]; }
-  private static door(sheet: Sheet, { square, side, kind, shut }: PlanDoor, on: Brush): void {
-    const { plan: { width }, stone: { rock, floor } } = sheet, x = square % width, y = Math.floor(square / width);
-    const edge = { x: side === 0 ? x + 1 : x, y: side === 1 ? y + 1 : y, upright: side % 2 === 0 };
+  // A door told by its square stands on an edge of it.
+  private static edge({ square, side }: PlanDoor, width: number): Doorway {
+    const x = square % width, y = Math.floor(square / width), upright = side % 2 === 0;
+    return { x: side === 0 ? x + 1 : x, y: side === 1 ? y + 1 : y, upright, wide: 1 };
+  }
+  // One of a way told by where it goes through the wall stands in the middle of that, as wide as it is.
+  private static hung(mouth: readonly (readonly Point[])[], { side }: Pick<PlanDoor, 'side'>,
+    [px, py]: Point): Doorway {
+    const upright = side % 2 === 0;
+    const [l, t, w, h] = mouth.map(line => this.bounds(line)).reduce((a, b) => this.off(b, px, py) < this.off(a, px, py)
+      ? b : a);
+    return upright ? { x: l + w / 2, y: t, upright, wide: h } : { x: l, y: t + h / 2, upright, wide: w };
+  }
+  private static off([x, y, w, h]: Box, px: number, py: number): number {
+    return Math.hypot(x + w / 2 - px, y + h / 2 - py);
+  }
+  // What of a way is in the wall, the last of it to a side.
+  private static last(line: readonly Point[], side: Side, { wall: { thick } }: Sheet): Box {
+    const at = this.bounds(line), long = at[side % 2 ? 3 : 2];
+    return this.step(at, side, [Math.max(0, long - thick), Math.min(long, thick)]);
+  }
+  private static bounds(line: readonly Point[]): Box {
+    const [l, t, r, f] = line.reduce(([a, b, c, d], [x, y]) => [Math.min(a, x), Math.min(b, y), Math.max(c, x),
+      Math.max(d, y)], [Infinity, Infinity, -Infinity, -Infinity]);
+    return [l!, t!, r! - l!, f! - t!];
+  }
+  private static door(sheet: Sheet, { kind, shut }: Pick<PlanDoor, 'kind' | 'shut'>, edge: Doorway, on: Brush): void {
+    const { stone: { rock, floor } } = sheet;
     const post = { colour: this.toned(rock, 1.7), high: 0.96 };
     for (const from of [-0.04, 0.9]) { on.box(this.across(edge, [from, 0.14], 0.32), post, 0.02); }
     if (kind === 'arch' && !shut) { return; }
@@ -56,15 +100,27 @@ export class DoorsAndStairs {
     if (shut === 'barred') { on.box(this.across(edge, [0.02, 0.96], 0.24), { colour: [96, 70, 46], high: 0.5 }, 0.02); }
   }
   // So far from one jamb toward the other, and so long, and so thick through the wall.
-  private static across({ x, y, upright }: { x: number; y: number; upright: boolean }, [from, long]: Point,
-    thick: number): Box {
-    return upright ? [x - thick / 2, y + from, thick, long] : [x + from, y - thick / 2, long, thick];
+  private static across({ x, y, upright, wide }: Doorway, [from, long]: Point, thick: number): Box {
+    // Whatever is thin, as a post is, is no wider in a wide one.
+    const at = from + long / 2, size = long > 0.5 ? long + wide - 1 : long,
+      begin = (at < 0.3 ? at : at > 0.7 ? at + wide - 1 : at * wide) - size / 2;
+    return upright ? [x - thick / 2, y + begin, thick, size] : [x + begin, y - thick / 2, size, thick];
+  }
+  // A stair told by where it goes through the wall: steps from its room on, all the way of it.
+  private static flight({ mouth, side, goes }: PlanLeaving, on: Brush, floor: Colour): void {
+    const [x, y, w, h] = this.bounds(mouth![0]!), n = Math.max(3, Math.round((side % 2 ? h : w) * 3));
+    for (let i = 0; i < n; i++) {
+      const far = (i + 0.5) / n, light = goes === 'up' ? 0.82 + 0.42 * far : 1 - 0.84 * far, long = side % 2 ? h : w;
+      on.box(this.step([x, y, w, h], side, [i * long / n, long / n]), { colour: this.toned(floor, light) }, 0);
+      on.box(this.step([x, y, w, h], side, [goes === 'up' ? i * long / n : (i + 1) * long / n - 0.07, 0.07]),
+        { colour: this.toned(floor, light * 0.5) }, 0);
+    }
   }
   // Three steps to a square, going up into the light or down out of it; or a floor that runs on into the dark.
-  private static stair({ at, side, goes }: PlanLeaving, on: Brush, floor: Colour): void {
-    const long = side % 2 ? at[3] : at[2], n = long * 3;
+  private static stair({ at, side, goes }: Pick<PlanLeaving, 'at' | 'side' | 'goes'>, on: Brush, floor: Colour): void {
+    const long = side % 2 ? at[3] : at[2], n = Math.max(3, Math.round(long * 3));
     for (let i = 0; i < n; i++) {
-      const [far, a, b] = [(i + 0.5) / n, i / 3, 1 / 3];
+      const [far, a, b] = [(i + 0.5) / n, i * long / n, long / n];
       const light = goes === 'up' ? 0.82 + 0.42 * far : goes === 'down' ? 1 - 0.84 * far : 0.95 - 0.88 * far;
       on.box(this.step(at, side, [a, b]), { colour: this.toned(floor, light) }, 0);
       if (goes === 'out') { continue; }

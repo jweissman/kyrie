@@ -28,7 +28,7 @@ export class PlanKept {
     }).map(w => `${w.id}, going on`);
   }
   private things(rooms?: ReadonlySet<string>): string[] {
-    return this.plan.fixtures.filter(f => !rooms || rooms.has(f.room))
+    return this.plan.fixtures.filter(f => !rooms || (f.room !== undefined && rooms.has(f.room)))
       .map(f => `a ${f.kind} in ${f.room} ${this.box(f.at)} ${f.facing}`);
   }
   private box([x, y, w, h]: Box): string { return `${x - this.plan.from[0]},${y - this.plan.from[1]},${w},${h}`; }

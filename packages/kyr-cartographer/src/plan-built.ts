@@ -7,7 +7,8 @@ import { RoomUses } from './room-uses';
 
 // What must hold of a plan as a place somebody built and lived in, said in words where it does not: one wall about it
 // all, nothing standing in that wall or in a doorway, no two doors touching, and each thing where it would be of use.
-// PlanChecks says whether it can be walked.
+// PlanChecks says whether it can be walked. Of a building told as a record it is the record that says where a door goes
+// through the wall and which way an altar is turned.
 export class PlanBuilt {
   // A wall that steps by less than this is a join badly made, and rock no thicker than this is no wall.
   private static readonly step = 0.18;
@@ -19,16 +20,17 @@ export class PlanBuilt {
     built.walls(PlanWalls.of(plan));
     for (const room of plan.rooms) {
       built.standing(room, solids.filter(s => s.room === room.id && s.kind !== 'web'));
-      built.doors(room);
+      if (!plan.shapes) { built.doors(room); }
       built.use(room, plan.fixtures.filter(f => f.room === room.id));
     }
     return built.wrong;
   }
   private say(holds: boolean, otherwise: string): void { if (!holds) { this.wrong.push(otherwise); } }
-  private walls(shapes: readonly Point[][]): void {
+  private walls(shapes: readonly (readonly Point[])[]): void {
     // A way that water made goes round the inside of a corner.
     const { plan, ground } = this, open = new Set([...plan.rooms.flatMap(r => r.squares),
-      ...plan.made === 'cave' ? [] : plan.ways.flatMap(w => w.squares), ...plan.leaving.flatMap(l => ground.squares(l.at))]);
+      ...plan.made === 'cave' || plan.shapes ? [] : plan.ways.flatMap(w => w.squares),
+      ...plan.shapes ? [] : plan.leaving.flatMap(l => ground.squares(l.at))]);
     for (const s of open) {
       this.say(PlanWalls.open(shapes, ground.x(s) + 0.5, ground.y(s) + 0.5), `The wall leaves out the floor at ${s}`);
     }
@@ -39,7 +41,7 @@ export class PlanBuilt {
     if (plan.made !== 'cave') { for (const i of [0, 1] as const) { this.steps(shapes, i); } }
   }
   // Two straight walls side by side, and nearer than any two that were meant.
-  private steps(shapes: readonly Point[][], i: 0 | 1): void {
+  private steps(shapes: readonly (readonly Point[])[], i: 0 | 1): void {
     const runs = shapes.flatMap(line => line.flatMap((p, n) => {
       const q = line[(n + 1) % line.length]!, a = p[1 - i]!, b = q[1 - i]!, [low, high] = a < b ? [a, b] : [b, a];
       return p[i] === q[i] && high - low > 0.5 ? [{ at: p[i], low, high }] : [];
@@ -88,7 +90,7 @@ export class PlanBuilt {
     const middle = upright ? 2 * x + w : 2 * y + h;
     const off = new Map(things.map(f => [f, (upright ? 2 * f.at[0] + f.at[2] : 2 * f.at[1] + f.at[3]) - middle]));
     const altar = things.find(f => f.kind === 'altar'), lights = things.filter(f => f.kind === 'brazier');
-    if (altar) {
+    if (altar && !this.plan.shapes) {
       this.say(off.get(altar) === 0, `The altar in ${room.id} is off its middle`);
       this.say(lights.reduce((sum, f) => sum + off.get(f)!, 0) === 0, `The altar in ${room.id} has a light on one side`);
     }

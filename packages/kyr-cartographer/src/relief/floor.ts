@@ -1,10 +1,12 @@
 import { Chance } from '../chance';
 import type { Lying } from '../plan-types';
 import type { Brush, Colour } from './brush';
-import { Coarse } from './coarse';
 import { Field } from './field';
 import { Grain } from './grain';
+import { Lamplight } from './light';
+import type { Wet } from './marks';
 import type { Sheet } from './sheet';
+import { Waters } from './waters';
 
 interface Flag { tone: number; left: boolean; top: boolean; lying: Lying; gone: readonly boolean[] }
 
@@ -24,10 +26,13 @@ export class FloorStone {
     const { across, down } = sheet.from;
     this.flags = Array.from({ length: across * down }, (_, i) => this.flag(i % across, Math.floor(i / across)));
   }
-  static of(sheet: Sheet, lies: Brush): Float32Array {
+  static of(sheet: Sheet, lies: Brush, wet?: Readonly<Record<Wet, Field>>): Float32Array {
     const stone = new FloorStone(sheet);
     stone.laid();
     if (sheet.plan.floor.includes('water')) { stone.water(); }
+    for (const kind of ['water', 'lava', 'ice'] as const) {
+      if (wet?.[kind].at.some(v => v > 0)) { Waters.of(sheet, stone.rgb, kind, wet[kind]); }
+    }
     stone.over(lies);
     return stone.rgb;
   }
@@ -53,30 +58,33 @@ export class FloorStone {
         lying: missing ? 'missing' : plan.floor[s]!, gone };
   }
   private laid(): void {
-    const { sheet, rows } = this, { unit, wide, tall, cave, open } = sheet, u = unit;
+    const { sheet, rows } = this, { unit, wide, tall, cave } = sheet, u = unit;
     const [fine, great, edge, mid] = [Grain.of(u / 4, 3), Grain.of(u * (cave ? 2 : 3), 4), Grain.of(u / 6, 5),
       Grain.of(u / 2, 6)];
     for (let y = 0; y < tall; y++) {
       fine.read(y, rows.fine); great.read(y, rows.wide); edge.read(y, rows.edge); mid.read(y, rows.mid);
       const row = Math.floor(y / u) * sheet.from.across;
-      for (let x = 0, s = y * wide; x < wide; x++, s++) {
-        if (open.at[s]! < 0.004) { continue; }
-        this.point(s * 3, x, [x % u, y % u], this.flags[row + Math.floor(x / u)] ?? FloorStone.bare);
-      }
+      for (let x = 0; x < wide; x += u) { this.run(x, y, this.flags[row + x / u] ?? FloorStone.bare); }
     }
   }
-  private point(p: number, x: number, [u, v]: readonly [number, number], flag: Flag): void {
-    const { rgb, rows, sheet: { unit, cave, stone: { floor } } } = this, fine = rows.fine[x]!, great = rows.wide[x]!;
-    let tone: number;
-    if (cave) { tone = 0.72 + 0.34 * great + 0.2 * rows.mid[x]! + 0.12 * (fine - 0.5); }
-    else {
-      const joint = Math.max(1, Math.round(unit / 24)), at = Math.min(flag.left ? u : unit, flag.top ? v : unit);
-      tone = flag.tone * (0.86 + 0.16 * fine + 0.12 * great) * (at < joint ? 0.7 : at < joint * 2 ? 1.07 : 1);
+  // One row of points of one square.
+  private run(from: number, y: number, flag: Flag): void {
+    const { rgb, rows: { fine, wide: great, mid },
+      sheet: { wide, unit, cave, open: { at: open }, stone: { floor: [r, g, b] } } } = this;
+    const v = y % unit, joint = Math.max(1, Math.round(unit / 24)), worn = flag.lying === 'worn' && !cave ? 1.08 : 1;
+    for (let x = from, s = y * wide + from; x < from + unit; x++, s++) {
+      if (open[s]! < 0.004) { continue; }
+      const u = x - from, p = s * 3;
+      let tone: number;
+      if (cave) { tone = 0.72 + 0.34 * great[x]! + 0.2 * mid[x]! + 0.12 * (fine[x]! - 0.5); }
+      else {
+        const at = Math.min(flag.left ? u : unit, flag.top ? v : unit);
+        tone = worn * flag.tone * (0.86 + 0.16 * fine[x]! + 0.12 * great[x]!)
+          * (at < joint ? 0.7 : at < joint * 2 ? 1.07 : 1);
+      }
+      rgb[p] = r * tone; rgb[p + 1] = g * tone; rgb[p + 2] = b * tone;
+      if (flag.lying === 'missing') { this.bed(p, x, [u / unit, v / unit], flag); }
     }
-    if (flag.lying === 'worn' && !cave) { tone *= 1.08; }
-    const [r, g, b] = floor;
-    rgb[p] = r * tone; rgb[p + 1] = g * tone; rgb[p + 2] = b * tone;
-    if (flag.lying === 'missing') { this.bed(p, x, [u / unit, v / unit], flag); }
   }
   // Where the flags are gone: the bed they lay in, a little lower than the floor, its edge ragged and a shadow in it.
   private bed(p: number, x: number, [u, v]: readonly [number, number], { gone }: Flag): void {
@@ -93,41 +101,27 @@ export class FloorStone {
     }
   }
   private water(): void {
-    const { sheet, rgb, rows } = this, { unit, wide, tall, open, plan, from } = sheet, q = 4;
+    const { sheet, rgb } = this, { plan, from } = sheet, q = Lamplight.fine;
     const low = new Field(from.across * q, from.down * q);
     for (let s = 0; s < low.at.length; s++) {
       const n = sheet.square(Math.floor(s % low.wide / q), Math.floor(s / low.wide / q));
       low.at[s] = n >= 0 && plan.floor[n] === 'water' ? 1 : 0;
     }
-    // The rows of it there is water within a square of.
-    const wet = Array.from({ length: low.tall }, (_, j) => low.at.subarray(Math.max(0, j - q) * low.wide,
-      (j + q + 1) * low.wide).includes(1));
-    const edge = new Coarse(low.blurred(q * 0.45), unit / q, wide),
-      depth = new Coarse(low.blurred(q * 0.9), unit / q, wide);
-    const [wave, ragged] = [Grain.of(unit / 2, 7), Grain.of(unit, 8)];
-    for (let y = 0; y < tall; y++) {
-      if (!wet[Math.floor(y / unit * q)]) { continue; }
-      const at = edge.read(y), deep = depth.read(y);
-      wave.read(y, rows.mid); ragged.read(y, rows.wide);
-      for (let x = 0, s = y * wide; x < wide; x++, s++) {
-        if (at[x]! < 0.2 || !open.at[s]) { continue; }
-        const much = Math.min(1, Math.max(0, (at[x]! - 0.5 + (rows.wide[x]! - 0.5) * 0.25) * 6 + 0.5));
-        const d = Math.min(1, Math.max(0, deep[x]! * 1.6 - 0.5)),
-          ripple = Math.abs(rows.mid[x]! - 0.5) < 0.03 ? 1.25 : 1;
-        const rim = Math.max(0, 1 - Math.abs(much - 0.5) * 2.4);
-        rgb[s * 3] = rgb[s * 3]! * (1 - much) + (66 - 44 * d) * ripple * much + rim * 34;
-        rgb[s * 3 + 1] = rgb[s * 3 + 1]! * (1 - much) + (96 - 50 * d) * ripple * much + rim * 42;
-        rgb[s * 3 + 2] = rgb[s * 3 + 2]! * (1 - much) + (96 - 42 * d) * ripple * much + rim * 38;
-      }
-    }
+    Waters.of(sheet, rgb, 'water', low);
   }
-  // What lies flat on it.
+  // What lies flat on it; and what a building has laid there, no more even than its stone.
   private over({ paint }: Brush): void {
-    const { rgb } = this;
-    for (let p = 3, s = 0; p < paint.length; p += 4, s += 3) {
-      const much = paint[p]!;
-      if (much > 0) { for (let i = 0; i < 3; i++) { rgb[s + i] = rgb[s + i]! * (1 - much) + paint[p - 3 + i]! * much;
-        } }
+    const { rgb, rows: { fine, mid }, sheet: { wide, tall, unit, plan: { shapes } } } = this;
+    const [a, b] = [Grain.of(unit / 4, 3), Grain.of(unit / 2, 6)];
+    for (let y = 0, s = 0; y < tall; y++) {
+      if (shapes) { a.read(y, fine); b.read(y, mid); }
+      for (let x = 0; x < wide; x++, s++) {
+        const much = paint[s * 4 + 3]!, tone = shapes ? 0.8 + 0.22 * fine[x]! + 0.12 * mid[x]! : 1;
+        if (much > 0) {
+          for (let i = 0; i < 3; i++) { rgb[s * 3 + i] = rgb[s * 3 + i]! * (1 - much)
+            + paint[s * 4 + i]! * tone * much; }
+        }
+      }
     }
   }
 }

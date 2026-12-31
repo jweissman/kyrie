@@ -45,11 +45,20 @@ export interface StructureWay {
   // that is hidden, once it is found.
   state?: 'locked' | 'barred' | 'hidden' | 'fallen'; seen?: string;
 }
-// What lies on the ground: what it is, and not its colour. line: along its points, not over what they enclose.
+// What lies on the ground: what it is, and not its colour. Each lies over those told before it. tone: which of its
+// kind; of steps, the side they go up to. line: along its points, not over what they enclose; wide: how wide a line, in
+// squares.
 export interface StructureMark {
-  at: readonly Point[]; lies: 'inlay' | 'carpet' | 'tile' | 'water' | 'lava' | 'ice' | 'grass' | 'planks';
-  tone?: number; line?: true;
+  at: readonly Point[]; lies: 'inlay' | 'carpet' | 'tile' | 'water' | 'lava' | 'ice' | 'grass' | 'planks' | 'steps'
+    | 'path' | 'earth';
+  tone?: number; line?: true; wide?: number;
 }
-export type StructureThing = FixtureKind | 'tree' | 'cypress' | 'plant' | 'piano' | 'billiard' | 'sofa' | 'greatbed';
+// What only a building kept as a record has standing in it or about it: what grows; what a house has, and what a
+// workshop; and what is a sight in itself.
+export type StructureThing = FixtureKind | 'tree' | 'cypress' | 'plant' | 'fir' | 'palm' | 'blossom' | 'willow' | 'oldtree'
+  | 'hedge' | 'flowers' | 'lily' | 'koi' | 'rock' | 'fountain'
+  | 'piano' | 'billiard' | 'sofa' | 'greatbed' | 'books' | 'candles' | 'lantern' | 'panel' | 'console' | 'tank'
+  | 'turbine' | 'machine' | 'pipe' | 'cage' | 'coffin'
+  | 'greatthrone' | 'idol' | 'figure' | 'obelisk' | 'crystal' | 'iceform' | 'fallen' | 'bell' | 'orrery';
 // room: none, where it stands outside on the land.
 export interface StructureFixture { id?: string; kind: StructureThing; room?: string; at: Box; facing: Side }

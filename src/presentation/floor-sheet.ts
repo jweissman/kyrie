@@ -1,4 +1,4 @@
-import { PlanKnown, type FloorPlan } from 'kyr-cartographer';
+import { PlanKnown, StructurePlan, type FloorPlan } from 'kyr-cartographer';
 import { EntityIndex, type Entity, type Module } from 'kyr-lang';
 import { HexBoundary } from '../hex-boundary';
 import { InstalledBy } from '../installed-by';
@@ -9,7 +9,6 @@ import { ModuleGraph } from '../topology/module-graph';
 import type { GraphWay, PlaceGraph } from '../topology/place-graph';
 import { PlanLayout } from '../topology/plan-layout';
 import { PlanPlaces } from '../topology/plan-places';
-import { StructurePlans } from '../topology/structure-plans';
 import { Structures, type Raised } from '../topology/structures';
 import type { Chart } from './screen-types';
 
@@ -89,7 +88,8 @@ export class FloorSheets {
   // The floor of a building kept as a record is that record's, and is laid out nowhere else (DR-665). Its doors are
   // drawn shut while the world has them so, and as the record says each is shut.
   private static standing(module: Module, name: string, { of, floor }: NonNullable<Whole['raised']>): FloorPlan {
-    return HexBoundary.laid(module, `structure ${name}`, () => StructurePlans.of(of, floor));
+    return HexBoundary.laid(module, `structure ${name}`, () => 
+      StructurePlan.of(of.record, { floor, rooms: of.rooms, ways: of.ways }));
   }
   private static raised(module: Module, here: string): Whole | undefined {
     const of = Structures.at(module, here);

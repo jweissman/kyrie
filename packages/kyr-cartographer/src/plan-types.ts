@@ -1,3 +1,5 @@
+import type { Structure, StructureThing } from './structure-types';
+
 // What a plan is asked for by, and what comes back. Plain values, both ways: whoever asks says what rooms there are,
 // what each is for and what joins them; the plan says where every wall, corridor, door and stair of them lies, by the
 // square. A square is one number, y * width + x.
@@ -50,19 +52,36 @@ export interface PlanRoom {
   id: string; use: RoomUse; shape: RoomShape; at: Box; squares: number[];
   // The line of its wall, in squares; and the side its best thing is set against, away from its doors.
   outline: Point[]; head: Side;
+  // What is cut out of the middle of it, a room that goes round something.
+  hole?: readonly Point[];
 }
 // The squares a way goes over, the first in one room and the last in the other; and those where it goes over another.
 // open: which side it goes on to, where what it comes to is not known and it is drawn no farther (PlanKnown).
 export interface PlanWay { id: string; a: string; b: string; kind: WayKind; squares: number[]; over: number[];
-  open?: Side }
+  open?: Side;
+  // Where it goes through the walls, each stretch a shape (StructureWay): it is drawn there and nowhere else.
+  mouth?: readonly (readonly Point[])[] }
 // A door stands on the edge of a square, on the side it is said to be.
 export interface PlanDoor { way: string; kind: 'arch' | 'door' | 'gate'; shut?: Shut; square: number; side: Side }
 // A stair, or the mouth of a passage, off a room on a side; or, inside, a hole in its floor.
 export interface PlanLeaving {
   id: string; room: string; goes: AskedLeaving['goes']; by: AskedLeaving['by']; at: Box; side: Side; inside?: true;
+  // Of a building told as a record: where it goes through the wall, and what hangs there.
+  door?: PlanDoor['kind']; mouth?: readonly (readonly Point[])[];
 }
 // facing: the side it is turned to, away from what it stands against. of: what of the world's it is; nothing else is.
-export interface PlanFixture { kind: FixtureKind; room: string; at: Box; facing: Side; of?: string }
+// room: none, where it stands outside.
+export interface PlanFixture { kind: StructureThing; room?: string; at: Box; facing: Side; of?: string }
+// A window of a room, in the middle of so much of its wall, on a side of it.
+export interface PlanWindow { room: string; at: Point; side: Side; wide: number }
+// What a building is that was not laid in squares but told as a record (StructurePlan): what it is of, what land it
+// stands in, and what lies on its floors.
+export type PlanShapes = Pick<Structure, 'theme' | 'land' | 'wall' | 'thick' | 'foot' | 'tiers' | 'marks' | 'worn' | 'breaches'> & {
+  // The windows of a house, which are worked out from it (StructureWindows).
+  windows?: readonly PlanWindow[];
+  // The ways out of it that its land is seen by, each where it opens and to which side: those alone, while there is
+  // more of the building to come to than is known (PlanKnown).
+  seen?: readonly { at: Point; side: Side }[] };
 export interface FloorPlan {
   width: number; height: number; made: Made;
   rooms: PlanRoom[]; ways: PlanWay[]; doors: PlanDoor[]; leaving: PlanLeaving[]; fixtures: PlanFixture[];
@@ -70,5 +89,7 @@ export interface FloorPlan {
   floor: Lying[];
   // The corner of the plan that stays where it is, whatever is added to it: every square is told from it.
   from: Point;
+  // Only of one told as a record.
+  shapes?: PlanShapes;
 }
 export type Lying = '' | 'whole' | 'worn' | 'cracked' | 'missing' | 'water';
