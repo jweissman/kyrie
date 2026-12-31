@@ -1,10 +1,10 @@
 import { describe, expect, it } from 'bun:test';
-import { Tiny } from '../support/tiny';
+import { Tiny } from './support/tiny';
 
 // What an aim is for, found and lying at the company's feet, comes before whatever holds the next room (OR-14092). On
 // s4 a cleric sent to the adit for a lost man's tally-stick searched, and found it; and from then the page said for
-// seventeen presses that her aim waited on the rats of the crossing beyond, "Collect Gilbert Thorne's tally-stick" plain
-// among its rows, or on none of them.
+// seventeen presses that her aim waited on the rats of the crossing beyond, "Collect Gilbert Thorne's tally-stick"
+// plain among its rows, or on none of them.
 const adit = `
   Place works "the old workings" is site.
   Place adit "the adit" is room within works underground.

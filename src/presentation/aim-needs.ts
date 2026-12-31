@@ -16,6 +16,7 @@ import { AimStride } from './aim-stride';
 import { AimWaits } from './aim-waits';
 import { Guarded } from './guarded';
 import { Homeward } from './homeward';
+import { Itineraries } from './itinerary';
 import { Laden } from './laden';
 import { CompanyLodging } from './company-lodging';
 import { CompanySenses } from './company-senses';
@@ -39,7 +40,7 @@ export class AimNeeds {
       // A way that will clear of itself is waited for somewhere else, as is said with it (threatened).
       ...c.lead.clears ? {} : { beyond: Guarded.hostile.bind(Guarded, c.campaign, c.here) },
       held: c.stand.stand.ways.some(w => !!w.guarded && w.to === c.lead.next[0]),
-      out: () => WalkRows.out(c.campaign) });
+      out() { return WalkRows.out(Itineraries.around(c.campaign)); } });
     if (at?.out) { return AimAnswer.stands([Promotion.wayOut(at.out)], at.said); }
     return this.interim(c, at && !at.step ? { said: AimShutNow.threatened(c, at.said) } : at);
   }
