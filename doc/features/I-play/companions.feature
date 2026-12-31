@@ -342,10 +342,10 @@ Feature: Companions and hirelings
       company once without. Fifteen lives, on which one trip moves a life by 200 coin and more, cannot rule out a cost of
       some tens of coin a life
 
-  Scenario: A favour asked stands beside the aim's own way on, each answer a row; the way on leads (OR-11135)
+  Scenario: A favour asked is a row for each answer: one before the aim's own way on, which is gold and next (OR-11135)
     Spec: test/favours.test.ts
     In: a companion asks a favour of the company
-    Test: stands beside the aim's own way on, which leads, and under a danger here
+    Test: stands before the aim's own way on, which is gold and next, and under a danger here
 
   Scenario: An answer to a favour that could come to a fight lost is led first, and never in gold (OR-11620)
     Spec: test/favours.test.ts

@@ -12,6 +12,7 @@ import { FindsFirst } from './finds-first';
 import type { GlancePage, GlancePass } from './glance-page';
 import { GlanceSituation } from './glance-situation';
 import type { Promoted } from './glance-types';
+import { HeardFirst } from './heard-first';
 import { HeldActs, type Held } from './held-acts';
 import { HeldLead } from './held-lead';
 import { HeldWay } from './held-way';
@@ -52,8 +53,9 @@ export class GlanceLeads {
     // A bed, a healing or a sale among them is the act itself (Served); and what the town is needed for comes before
     // the aim's step out of it (TownFirst).
     'served', 'town',
-    // Before it goes on from a place, what lies there for the taking; two things of it or more, by the one act.
-    'finds', 'piled',
+    // Before it goes on from a place, whoever is there with something to do with the company (HeardFirst); and what
+    // lies there for the taking, two things of it or more by the one act.
+    'heard', 'finds', 'piled',
     // How they are said, and which of them on this page, in this order.
     'worded', 'mapped', 'spared', 'readied',
     // And that an aim held is there to be taken up, said by what of them came to be on the page.
@@ -128,6 +130,9 @@ export class GlanceLeads {
   }
   static laden(leads: Leads, page: GlancePage): Leads {
     return { ...leads, acts: Laden.led(leads.acts, page.rows.led, page.reading.needs.sale, page) };
+  }
+  static heard(leads: Leads, page: GlancePage): Leads {
+    return { ...leads, acts: HeardFirst.led(leads.acts, page) };
   }
   static finds(leads: Leads, page: GlancePage): Leads {
     return { ...leads, acts: FindsFirst.led(leads.acts, page.rows.led, page, leads.continuance) };

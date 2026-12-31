@@ -47,7 +47,7 @@ between them, favours and pleasures apart. Near is there and back in a day: four
 - **Near and not said is mostly meant.** A village says little of the country round (DR-037, DR-510), and those five are held
   back until the company comes within a hex. In kite, which begins in a town, all five were told of or met there.
 - **What reached the page was passed by for the gold.** With an aim followed, its next step was the first row and the story
-  the second or third, in the vault as on the market (OR-13851).
+  the second or third, in the vault as on the market. It is turned to first now (OR-13851, DR-651).
 - **Two of the five said and given no row were said on a journey.** Talirawe's thief was led from the shop to the mine
   mouth, by way of the green where the smith hailed him and the vault where the boy lay, and stopped at neither (OR-13852).
 - **A town gives its held work few rows:** of 83 town pages with an aim followed and another held, 13 had a row for another.

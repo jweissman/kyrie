@@ -314,10 +314,12 @@ Feature: Situations of participants, circumstances, interests, tensions and ways
   Scenario: Whoever is here with a story the company holds is turned to before the page leads it on
     Wanted: s0's warrior and s4's mage were led by the gold of another aim past a boy dying in the vault, whom the same page
       told of, to the stair behind him; his row was the second | led lives read by page, 30 December (OR-13850)
-    How: acceptance: a row done here for an aim held, or in answer to a companion, stands before a way out of the place as a
-      find does (OR-13070), and the sixteen lives of the met census lose no town or site by it. A mend is made and held for
-      that place (met-situations-1230; On demand 52863868361: 2, kept 3)
-    Status: open (30 Dec)
+    Spec: test/heard-first.test.ts
+    In: whoever is here with a story the company holds
+    Test: is turned to before the way on, which is gold all the same and next
+    Test: is led once: gone on from, stands second to the way on from then
+    Status: closed (30 Dec): HeardFirst puts a held or a favour's row done here before a gold way out, as FindsFirst puts a
+      find (DR-651); the towns and sites it had cost were lost at home, and are had again by OR-13903's mend
     When: M22-beta, World
 
   @OR-13852 @P2 @defect

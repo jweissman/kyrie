@@ -3207,6 +3207,7 @@
     "test/floor-sheet.test.ts": 1862,
     "test/plan-browser.test.ts": 21000,
     "test/lights-for-a-day.test.ts": 1100,
-    "test/work-held-at-home.test.ts": 3700
+    "test/work-held-at-home.test.ts": 3700,
+    "test/heard-first.test.ts": 1500
   }
 }
