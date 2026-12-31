@@ -849,7 +849,7 @@
   Rule word_goes_on when answered(party) and at(word_asker, {approach}) and not at(party, {approach}) {
     Retract at(word_asker, {approach}). Assert at(word_asker, {inn}).
   }
-  Topic word_come with word_asker "Ask {name} whether {they} would come with you" when at(word_asker, {inn}) and (wayIn(word_helped) or wayIn(word_done)) and not willing(word_asker, actor) and not travelsWith(word_asker, actor) once {
+  Topic word_along with word_asker "Ask {name} whether {they} would come with you" when at(word_asker, {inn}) and (wayIn(word_helped) or wayIn(word_done)) and not willing(word_asker, actor) and not travelsWith(word_asker, actor) once {
     Says "'You came when I asked,' says {name}. 'Yes. I will come.'".
     On discuss { Assert willing(word_asker, actor). Set hire(word_asker) to 0. }
   }

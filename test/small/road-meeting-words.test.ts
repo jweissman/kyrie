@@ -10,7 +10,8 @@ import { join } from 'node:path';
 // intelligible to a player is the owner's reading (OR-2082).
 // The first turns' (its turns: FirstTurns) are of the same shape, and held to the same: whoever is met there is named
 // as a plan names them ({who}).
-const template = readFileSync(join(import.meta.dir, '../../data/origins/prologue.kyrt'), 'utf8');
+const folder = join(import.meta.dir, '../../data/origins');
+const template = readFileSync(join(folder, 'prologue.kyrt'), 'utf8');
 interface Meeting { who: string; name: string; text: string; answers: string[] }
 // Each option with all its sections (one written only for some turns: "--- turn word if errand").
 const parts = Map.groupBy(template.split(/^--- (?=\w)/m), s => /^\w+ \w+/.exec(s)?.[0] ?? '');
@@ -51,5 +52,15 @@ describe('the meetings on the road in, before the choice', () => {
         expect([m.who, a]).toEqual([m.who, expect.stringMatching(/^[A-Z][a-z]+\b/)]);
       }
     }
+  });
+  // Installed as one module with the origin it opens: a sister's word asked of the host and a stranger asked along were
+  // both word_come, and no life that had lost her could begin where he asked for help (OR-14015).
+  it('declare nothing by a name an origin has for its own', () => {
+    const said = /^\s*(?:Action|Entity|Item|Kind|Milestone|Objective|Person|Place|Relation|Rule|Topic) ([a-z]\w*)/gm;
+    const named = (s: string) => new Set([...s.matchAll(said)].map(m => m[1]!));
+    const origins = [...new Bun.Glob('**/*.{kyr,kyrt}').scanSync(folder)].filter(f => f !== 'prologue.kyrt');
+    const theirs = named(origins.map(f => readFileSync(join(folder, f), 'utf8')).join('\n'));
+    expect(theirs.has('word_come')).toBe(true);
+    expect([...named(told.join('\n'))].filter(n => theirs.has(n))).toEqual([]);
   });
 });
