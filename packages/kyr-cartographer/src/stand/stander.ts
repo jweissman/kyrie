@@ -124,10 +124,11 @@ export class Stander {
     const { graph, standing, standing: { plot } } = this, of = standing.at.get(from)!;
     const [X, Y, W, H] = of, [l, t, r, f] = standing.box, out: { at: Box; cost: number; block?: Block }[] = [];
     const [far, step, most] = standing.blocks.has(id) ? [44, 3, 120] : [26, 2, 14], [mx, my] = Plot.middle(of);
+    plot.count();
     for (const { size: [w, h], block } of shapes) {
       for (let x = X - w - far; x < X + W + far; x += step) {
         for (let y = Y - h - far; y < Y + H + far; y += step) {
-          if (!standing.behind([x, y, w, h]) || !plot.free([x, y, w, h], 3)) { continue; }
+          if (!standing.behind([x, y, w, h]) || !plot.none([x, y, w, h], 3)) { continue; }
           const [u, v] = Plot.middle(block?.at.get(id) ?? [0, 0, w, h]);
           out.push({ at: [x, y, w, h], ...block && { block }, cost: Math.hypot(x + u - mx, y + v - my)
             + 1.5 * Math.max(Math.max(r, x + w) - Math.min(l, x), Math.max(f, y + h) - Math.min(t, y)) });

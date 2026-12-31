@@ -10,20 +10,34 @@ export class BlockWalks {
   private static readonly deep = 3;
   // How deep the terrace is between a walk and the one over it.
   private static readonly bank = 6;
-  // Four walks, the first of them before whoever comes, and the garden they go round.
+  // Four walks, the first of them before whoever comes, and the garden they go round. What is come to from the other
+  // three stands along the outside of them.
   static cloister(graph: StandGraph, ring: readonly string[]): Block {
     const { deep } = this, [s, w, n, e] = ring as [string, string, string, string];
-    const [ws, ww, wn, we] = ring.map(id => 5 * (graph.near(id).length - 1) + 1) as [number, number, number, number];
-    const wide = Math.max(11, ws - 8, wn - 8), tall = Math.max(9, ww, we), all = wide + 2 * deep + 2, foot = tall + deep + 1;
-    const out = new BlockSketch(graph).room(s, [0, foot + 1, all, deep]).room(w, [0, deep + 1, deep, tall])
+    const garth = ring.flatMap(from => graph.kids(from).filter(id => graph.room.get(id)!.open && graph.alone(id))
+      .map(id => ({ id, from })))[0];
+    const limbs = [w, n, e].map(walk => graph.kids(walk).filter(id => !ring.includes(id) && id !== garth?.id)
+      .map(id => this.limb(graph, id)));
+    const [lw, ln, le] = limbs.map(own => own.reduce((k, b) => k + b.size[0] + 1, -1)) as [number, number, number];
+    const wide = Math.max(14, 5 * graph.near(s).length - 6, ln - 8), tall = Math.max(9, lw, le);
+    const all = wide + 2 * deep + 2, foot = tall + deep + 1, out = new BlockSketch(graph);
+    out.room(s, [0, foot + 1, all, deep]).room(w, [0, deep + 1, deep, tall])
       .room(n, [0, 0, all, deep]).room(e, [all - deep, deep + 1, deep, tall])
-      .door(s, w, [1, foot]).door(w, n, [1, deep]).door(n, e, [all - 2, deep]).door(e, s, [all - 2, foot]);
-    const inner: Box = [deep + 1, deep + 1, wide, tall], garth = ring.flatMap(from => graph.kids(from)
-      .filter(id => graph.room.get(id)!.open && graph.alone(id)).map(id => ({ id, from })))[0];
+      .door(s, w, [1, foot]).door(w, n, [1, deep]).door(n, e, [all - 2, deep]).door(e, s, [all - 2, foot])
+      .limbs(w, limbs[0]!, 2).limbs(n, limbs[1]!, 3).limbs(e, limbs[2]!, 0);
+    const inner: Box = [deep + 1, deep + 1, wide, tall];
     if (!garth) { return out.yard(inner).done(s); }
     const x = deep + 1 + (wide >> 1), y = deep + 1 + (tall >> 1), i = ring.indexOf(garth.from);
     return out.room(garth.id, inner)
       .door(garth.from, garth.id, ([[x, foot], [deep, y], [x, deep], [all - deep - 1, y]] as const)[i]!).done(s);
+  }
+  // A room as it goes out from a walk, with all that is come to from it: a long narrow one with its rooms along it; one
+  // that has more beyond it end on, if it is long; or as broad as it is long.
+  private static limb(graph: StandGraph, id: string): Block {
+    const { per, walk } = graph.room.get(id)!, [long, wide] = graph.size(id), out = new BlockSketch(graph);
+    if (per && !walk) { return out.wing(undefined, id, [0, 0]).done(id); }
+    const [w, h] = long > 12 ? [wide, long] : [long, wide];
+    return out.room(id, [0, -h, w, h]).beyond(id, 3).done(id);
   }
   // Two houses side by side, a wing for each with its cells along the outside of it, a walk across between the wings and
   // another at their feet: so the walks go round a garth, and what is common to both stands between the wings.

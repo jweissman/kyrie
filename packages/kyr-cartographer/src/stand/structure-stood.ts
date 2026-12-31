@@ -1,7 +1,7 @@
 import { Chance } from '../chance';
 import { Furnisher } from '../furnisher';
 import { Ground } from '../ground';
-import type { Box, PlanRoom, Point, Side } from '../plan-types';
+import type { Box, PlanRoom, Point } from '../plan-types';
 import { Stage } from '../stage';
 import { StructurePlan } from '../structure-plan';
 import type { Structure, StructureFixture } from '../structure-types';
@@ -94,24 +94,24 @@ export class StructureStood {
     const [x, y, w, h] = at.get(this.asked.rooms[0]!.id)!;
     return [x + w / 2, y + h];
   }
-  // The end of a room away from its doors; or a side of it, where there is a door in the middle of both ends.
-  private static head(room: PlanRoom, doors: readonly number[], ground: Ground): Side {
-    const [x, y, w, h] = room.at, first = Furnisher.head(room, doors, ground);
-    const by = (side: Side): boolean => doors.some(s => {
-      const i = ground.x(s) - x, j = ground.y(s) - y, off = side === 0 ? w - 1 - i : side === 1 ? h - 1 - j : side === 2 ? i : j;
-      return off === 0 && Math.abs(side % 2 ? i + 0.5 - w / 2 : j + 0.5 - h / 2) < 2.5;
+  // Whether a door comes in by the middle of the end a room is seen from.
+  private static entered({ at: [x, y, w, h], head }: PlanRoom, doors: readonly number[], ground: Ground): boolean {
+    return doors.some(s => {
+      const i = ground.x(s) - x, j = ground.y(s) - y, off = head === 0 ? w - 1 - i : head === 1 ? h - 1 - j : head === 2 ? i : j;
+      return off === 0 && Math.abs(head % 2 ? i + 0.5 - w / 2 : j + 0.5 - h / 2) < 2.5;
     });
-    return [first, ...Ground.sides].find(side => !by(side)) ?? first;
   }
   // What stands in the rooms of one floor, each thing where there is room for it.
   private furnished(record: Structure, { floor, rooms }: Level, stairs: readonly StoodStair[]): StructureFixture[] {
     const plan = StructurePlan.of(record, { floor }), ground = new Ground(plan.width, plan.height), chance = new Chance(record.id);
     return plan.rooms.flatMap(room => {
       const { apse, pieces } = this.rooms.get(room.id)!, doors = Furnisher.doors(room, { ground, ways: plan.ways, leaving: plan.leaving });
-      room.head = apse ? rooms.head(room.id) : StructureStood.head(room, doors, ground);
+      room.head = apse ? rooms.head(room.id) : Furnisher.head(room, doors, ground);
+      const entered = StructureStood.entered(room, doors, ground);
       const stage = new Stage(ground, room, doors, chance);
       for (const s of stairs) { if (s.way.a === room.id || s.way.b === room.id) { stage.hold(ground.squares(StoodRooms.kept(s))); } }
-      for (const piece of pieces) { stage.set(piece); }
+      // What goes at the head goes by another wall where one comes in there.
+      for (const piece of pieces) { stage.set(entered && piece.how === 'head' ? { ...piece, how: 'walls', n: 1 } : piece); }
       return stage.fixtures.map(({ kind, at, facing }): StructureFixture => ({ kind, room: room.id, at, facing }));
     });
   }

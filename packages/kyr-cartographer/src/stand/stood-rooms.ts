@@ -9,6 +9,8 @@ export class StoodRooms {
   // How deep the ground before an altar is, where a church is long enough to have it apart.
   private static readonly chancel = 5;
   private static readonly long = 14;
+  // How broad a garden is that has paths across it.
+  private static readonly broad = 9;
   // The squares of each room that its ways come into, the one it is come to by first.
   private readonly doors = new Map<string, Point[]>();
   private readonly outlines = new Map<string, Point[]>();
@@ -66,7 +68,7 @@ export class StoodRooms {
     const { lies, laid = [] } = this.rooms.get(id)!, at = this.at(id), [x, y, w, h] = at, middle: Point = [x + w / 2, y + h / 2];
     const line = this.outline(id), out: StructureMark[] = lies ? [{ at: line, lies }] : [], head = this.head(id);
     const long = Math.max(w, h), deep = laid.includes('chancel') && long > StoodRooms.long ? StoodRooms.chancel : 0;
-    if (laid.includes('cross')) {
+    if (laid.includes('cross') && Math.min(w, h) >= StoodRooms.broad) {
       out.push({ at: StoodLines.box([x, middle[1] - 0.8, w, 1.6]), lies: 'path' }, { at: StoodLines.box([middle[0] - 0.8, y, 1.6, h]),
         lies: 'path' }, { at: StoodLines.round(middle, [2.4, 2.4], 20), lies: 'path' });
     }

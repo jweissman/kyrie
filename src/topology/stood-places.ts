@@ -25,15 +25,17 @@ export class StoodPlaces {
       return { ...role, id: place.id, name: names.get(place.id)!, ...place.depth && { floor: -place.depth } };
     });
     const kept = ways.filter(w => !before || (w.a !== entry && w.b !== entry));
-    return { ...as, rooms, gate: 'the way in', ways: kept.map(w => this.way(w, names)) };
+    const open = new Set(rooms.filter(r => r.open || r.walk || r.arched).map(r => r.id));
+    return { ...as, rooms, gate: 'the way in', ways: kept.map(w => this.way(w, names, open)) };
   }
   private static role({ id, role }: GraphPlace, roles: Readonly<Record<string, StandRole>>): StandRole {
     const own = roles[role ?? ''];
     if (!own) { throw new Error(`Nothing says how ${role ?? id} stands`); }
     return own;
   }
-  private static way({ id, a, b, kind, opens }: GraphWay, names: ReadonlyMap<string, string>): AskedStandWay {
-    return { id, a, b, name: kind === 'stair' ? `the stair to ${names.get(b)!}` : `the door of ${names.get(b)!}`,
+  private static way({ id, a, b, kind, opens }: GraphWay, names: ReadonlyMap<string, string>, open: ReadonlySet<string>): AskedStandWay {
+    const to = names.get(b)!;
+    return { id, a, b, name: kind === 'stair' ? `the stair to ${to}` : open.has(b) ? `the way to ${to}` : `the door of ${to}`,
       ...opens && { state: this.states[opens] }, ...opens === 'found' && { hidden: true as const }, ...kind === 'crawl' && { crawl: true as const } };
   }
   // The name of each: its role's, and which of them it is where there are several.

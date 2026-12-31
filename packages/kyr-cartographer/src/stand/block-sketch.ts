@@ -1,5 +1,6 @@
 import { Ground } from '../ground';
 import type { Box, Point, Side } from '../plan-types';
+import { BlockTurn } from './block-turn';
 import { Plot } from './plot';
 import type { StandGraph } from './stand-graph';
 import type { Block, BlockDoor } from './stand-types';
@@ -42,13 +43,28 @@ export class BlockSketch {
     return this;
   }
   // A long room that goes up from a walk, narrow, with the rooms along it on the left.
-  wing(from: string, id: string, [x, foot]: Point): this {
+  wing(from: string | undefined, id: string, [x, foot]: Point): this {
     const { graph } = this, wide = 3, row = graph.kids(id).filter(k => graph.alone(k) && !graph.room.get(k)!.open);
     const long = Math.max(graph.size(id)[0], row.reduce((n, k) => n + graph.size(k)[0] + 1, -1));
-    this.room(id, [x, foot - long, wide, long]).door(from, id, [x + 1, foot]);
+    this.room(id, [x, foot - long, wide, long]);
+    if (from !== undefined) { this.door(from, id, [x + 1, foot]); }
     for (const [k, y, h] of BlockSketch.row(row, long, r => graph.size(r)[0])) {
       const [, deep] = graph.size(k);
       this.room(k, [x - deep - 1, foot - long + y, deep, h]).door(id, k, [x - 1, foot - long + y + (h >> 1)]);
+    }
+    return this;
+  }
+  // Blocks in a row along one side of a room, each going out from it.
+  limbs(from: string, limbs: readonly Block[], side: Side): this {
+    const [x, y, w, h] = this.at.get(from)!, up = side % 2 === 1, spare = (up ? w : h) - limbs.reduce((n, b) => n + b.size[0] + 1, -1);
+    let o = limbs.length > 1 ? 0 : spare >> 1;
+    for (const [i, limb] of limbs.entries()) {
+      const { size: [across, down] } = limb, turned = BlockTurn.of(limb, side);
+      this.with(BlockTurn.moved(turned, side === 0 ? [x + w + 1, y + o] : side === 1 ? [x + o, y + h + 1]
+        : side === 2 ? [x - 1 - down, y + o] : [x + o, y - 1 - down]));
+      const [u, v, p, q] = this.at.get(limb.first)!;
+      this.door(from, limb.first, up ? [u + (p >> 1), side === 1 ? y + h : y - 1] : [side === 0 ? x + w : x - 1, v + (q >> 1)]);
+      o += across + 1 + Math.floor(spare / Math.max(1, limbs.length - 1)) * (i < limbs.length - 1 ? 1 : 0);
     }
     return this;
   }
