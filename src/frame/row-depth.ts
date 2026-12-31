@@ -156,7 +156,10 @@ export class RowDepth {
     // Whom an act is for is said before words set apart of its thing: "With not a moth-hole in it for Giles Marsh".
     const rest = title.slice(intent.length)
       .replace(/^, ([^,·]+) (for (?:[A-Z][\w'’-]*(?: (?=[A-Z])|$))+)$/, '$2, $1')
-      .replace(/^[\s,;:·—–-]+/, '').trim();
+      .replace(/^[\s,;:·—–-]+/, '').trim()
+      // Under what is set out to do, the way it goes by is where a press of it goes, as the row's own note has it: "By
+      // Halcyon's docking ring" had stood after "To Halcyon's docking ring" (Tethys's concourse, 31 December).
+      .replace(/^by /, title.startsWith('Set out ') ? 'to ' : '$&');
     if (!rest || this.repeats(intent, rest)) { return undefined; }
     // What says which thing is meant is said with the thing: "Of Arawn after the work in Grovewatch" had stood alone
     // under "Ask at the church" (returner-v3-3, P22).
