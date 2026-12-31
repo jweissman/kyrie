@@ -264,6 +264,9 @@ All of it, batch by batch, is in [the news of r5](architecture/mission-22/beta/n
   and may tell it in its own words.
 - **Abbeys can be laid by key,** two hundred of them walked end to end (OR-13878): a church, walks about a garth, a court and
   a gate, and a crypt below. One is kept for a story to stand in; no country has one yet.
+- **A journey stops where a story begins to the company's face** (OR-13852): it had gone on past a smith who called out, and past a
+  man dying in a vault. At the gates of a house somebody has just spoken of, going in to find out comes first (OR-13855).
+- **The page says when those here are more than the company can take** (OR-13856), which had stood on their own row alone.
 
 ## Next to land
 
