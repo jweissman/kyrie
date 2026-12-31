@@ -32,8 +32,9 @@ export interface SheetPage {
   rail: Choice[];
 }
 // What the sheet that is open is of: one of the company, or the notes; and which of its pages. dream: the page of a
-// rehearsal the frame holds (Frame.rehearsal).
-export interface SheetAt { member?: string; page?: string; dream?: SheetPage['rehearsal'] }
+// rehearsal the frame holds (Frame.rehearsal). railless: the client draws no rail (the Spectrum: DR-630), and the next
+// of the company is a row of the character's first page.
+export interface SheetAt { member?: string; page?: string; dream?: SheetPage['rehearsal']; railless?: boolean }
 
 // A page before its rows are laid: what it asks, and the choices on it, those with others under them each a page.
 interface SheetAsk extends Pick<SheetPage, 'inventory' | 'study' | 'asked' | 'floors' | 'ended'> { ask: string; choices: Door[]; of?: string; says?: string[]; list?: number }
@@ -63,7 +64,9 @@ export class SheetMenu {
     const rail = screen.party.length > 1 ? sections.find(s => s.id === 'members')?.choices ?? [] : [];
     // A development just spent, and what it made of them, in the place of the row it was spent from (OR-11593).
     const doors = this.doors(screen, m, sections, notes);
-    const pages = this.laid({ ask: m.name, says: m.made ? [m.made] : [], choices: this.folded(doors) });
+    const next = at.railless ? this.next(screen, m) : [];
+    const pages = this.laid({ ask: m.name, says: m.made ? [m.made] : [],
+      choices: [...this.folded(doors, this.most - next.length), ...next] });
     // One asked for by its name from elsewhere, laid apart, its way back to there (SheetApart).
     const own = doors.find(d => d.children && SheetApart.holds(at.page, d.id));
     if (own) { this.lay(pages, SheetApart.page(own.id), this.opened(own)); this.rehearsed(pages, m.id); }
@@ -72,6 +75,11 @@ export class SheetMenu {
     const turned = page?.inventory ? 'carries' : page?.study === 'abilities' ? 'read' : undefined;
     const companionPage = turned ? `#${SheetApart.holds(at.page, turned) ? SheetApart.page(turned) : turned}` : '';
     return page && { ...page, rail: rail.map(c => ({ ...c, command: `view:company:${c.id}${companionPage}` })) };
+  }
+  // The one after them in the company, the first after the last; none where there is no other.
+  private static next({ party }: Screen, m: MemberRow): Choice[] {
+    const to = party[(party.indexOf(m) + 1) % party.length]!;
+    return to === m ? [] : [{ id: 'next', label: `Next: ${to.name}`, tone: 'way', command: `view:company:${to.id}` }];
   }
   // A rehearsal asked for by its name is the display page's (HeroPage), and goes back to it.
   private static rehearsed(pages: Map<string, Omit<SheetPage, 'rail'>>, member: string): void {
@@ -189,10 +197,10 @@ export class SheetMenu {
     ...sheet.qualities.map(q => ({ id: `quality:${q.id}`, label: q.name, tone: 'member' as const, note: `score ${q.score}`,
       about: `It bears on ${q.rests}.`, children: [] }))];
   }
-  // More than a page holds: the first two, and the rest a page on.
-  private static folded(doors: Door[]): Door[] {
-    return doors.length <= this.most ? doors : [...doors.slice(0, this.most - 1),
-      { id: 'else', label: 'Something else…', tone: 'way', children: this.folded(doors.slice(this.most - 1)) }];
+  // More than a page holds: the first of them, and the rest a page on.
+  private static folded(doors: Door[], most = this.most): Door[] {
+    return doors.length <= most ? doors : [...doors.slice(0, most - 1),
+      { id: 'else', label: 'Something else…', tone: 'way', children: this.folded(doors.slice(most - 1)) }];
   }
   // Every page under a choice that opens others, by the way to it from the first; one with nothing under it is read.
   private static laid(first: SheetAsk): Map<string, Omit<SheetPage, 'rail'>> {

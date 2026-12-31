@@ -1,4 +1,5 @@
 import { afterAll, beforeAll, describe, expect, it, spyOn } from 'bun:test';
+import { readFileSync } from 'node:fs';
 import { Tiny } from '../support/tiny';
 import { EngineGuard } from '../../web/engine/engine-guard';
 import { Failure } from '../../web/reader/failure';
@@ -49,6 +50,24 @@ describe('an engine error thrown mid-act', () => {
   it('is said on the page in the engine\'s words outside a dev build, the error itself only in one', () => {
     expect(Failure.said(new Error('Ambiguous public command'), false)).toBe(PlayCensus.cannot);
     expect(Failure.said(new Error('Ambiguous public command'), true)).toBe('Ambiguous public command');
+  });
+  // A fight left for a new life: its last command was refused as the new country was drawn, and the page said "That
+  // can't be done just now." of nothing it had offered, over the green, at eight in the morning (OR-13753).
+  it('is not said of a game let go for another: what was still asked of it says nothing in the one now played', async () => {
+    const t = await Tiny.start(yard, { party, horizon: [] }), host = new EngineGuard(() => undefined);
+    (host as unknown as { session: PlaySession }).session = t.session;
+    const command = t.session.command.bind(t.session), go = way(t.session);
+    spyOn(t.session, 'command').mockImplementationOnce((...at) => {
+      (host as unknown as { abandon(): number }).abandon(); return command(...at);
+    });
+    const asked = host.handle({ kind: 'perform', command: go });
+    const refused = await asked.then(() => undefined, (e: unknown) => e);
+    expect([refused instanceof Error, Failure.past(refused)]).toEqual([true, true]);
+    expect(Failure.past(new Error('No game is under way'))).toBe(false);
+    // Every such answer of the engine's is one the page knows.
+    const thrown = [...readFileSync('web/engine/engine-host.ts', 'utf8')
+      .matchAll(/!== this\.game\) \{ throw new Error\('([^']+)'/g)].map(m => m[1]!);
+    expect([...new Set(thrown)].sort()).toEqual([...PlayCensus.past].sort());
   });
   it('leaves the terminal asking again, the refusal said and not the error', async () => {
     const t = await Tiny.start(yard, { party, horizon: [] }), s = t.session, said: string[] = [];

@@ -63,6 +63,22 @@ describe('the sheet\'s menu', () => {
       }
     }
   });
+  // A dress with no rail of faces (the Spectrum: DR-630) had three presses from one of the company to the next.
+  it('has the next of the company as a row where no faces are drawn, within the four, and round to the first again', () => {
+    const at = (member: string) => QuestionMenu.drawn(frame, 'company', [], { member, page: '', railless: true }).page!;
+    let who = frame.screen.party[0]!.id;
+    const seen = frame.screen.party.map(() => {
+      const { rows, ask } = at(who), next = rows.at(-2)!;
+      expect([rows.length <= 4, rows.at(-1)!.id]).toEqual([true, SheetMenu.scene.id]);
+      who = MenuModel.book(next.command!)!.at!;
+      return `${ask}: ${next.label}`;
+    });
+    expect(seen).toEqual(['Averil: Next: Brock', 'Brock: Next: Cole', 'Cole: Next: Dori', 'Dori: Next: Averil']);
+    // What was pushed from the first page is a page on; one alone has no such row, nor a page with the faces by it.
+    const all = QuestionMenu.drawn(frame, 'company', [], { member: who, page: 'read', railless: true }).page!;
+    expect(all.of).toBe('read');
+    expect([...four[0]!.values(), ...alone.values()].flatMap(p => p.rows).filter(r => r.id === 'next')).toEqual([]);
+  });
   // Nothing the sheet had offered is lost by it: every act of every section is on a page of its own member's menu (what
   // the whole company can do together, tend, on the page of whoever does it).
   it('reaches everything the sheet offers of them', () => {

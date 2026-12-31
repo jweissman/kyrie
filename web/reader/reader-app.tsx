@@ -56,6 +56,7 @@ import { Stage } from './stage/stage';
 import { FightPlay } from './stage/fight-play';
 import { Attending } from '../../src/presentation/attending';
 import { ArmedRow } from '../../src/frame/armed-row';
+import { OpeningPages } from '../../src/creation/opening-pages';
 import { QuestionMenu } from '../../src/frame/question-menu';
 import { HeroPage } from '../../src/frame/hero-page';
 import { SheetApart } from '../../src/frame/sheet-apart';
@@ -339,15 +340,17 @@ export class ReaderApp extends Component<{ query: URLSearchParams }, AppState> {
     // Not kept (the browser's storage is full, or refused): the player is told, and given the save to take.
     else if (!this.state.unkept) { this.setState({ unkept: true }); }
   }
-  private built?: { frame?: Frame; view: View; open: string[]; member: string; sheet?: string; menu: Menu };
+  private built?: { frame?: Frame; view: View; open: string[]; member: string; sheet?: string; railless: boolean; menu: Menu };
   // What can be chosen now, drawn once for each frame, view, member and page shown and open choices:
   // the engine's question as it is (QuestionMenu.drawn, OR-2803: a talk's rows, the resting scene's, a fight's hand,
   // the pack and the company's pages), as every client has it.
   get menu(): Menu {
     const { frame, view, open, member, sheet } = this.state, b = this.built;
+    const railless = OpeningPages.theme(this.state.options) === 'spectrum';
     if (b && b.frame === frame && b.view === view && b.open === open && b.member === member
-      && b.sheet === sheet) { return b.menu; }
-    this.built = { frame, view, open, member, sheet, menu: QuestionMenu.drawn(frame, view, open, { member, page: sheet }) };
+      && b.sheet === sheet && b.railless === railless) { return b.menu; }
+    this.built = { frame, view, open, member, sheet, railless,
+      menu: QuestionMenu.drawn(frame, view, open, { member, page: sheet, railless }) };
     return this.built.menu;
   }
   // A choice made: what it opens is shown beneath it (or put away again); a fight goes on; or the company does it.
@@ -451,7 +454,9 @@ export class ReaderApp extends Component<{ query: URLSearchParams }, AppState> {
       hp: Object.fromEntries([...c.foes, ...c.allies].map(f => [f.id, f.hp])), ...began ? { began } : {}, low,
       ...prev?.aim ? { aim: prev.aim } : {}, ...prev?.bout ? { bout: prev.bout } : {} };
   }
-  protected readonly failed = (error: unknown) => { this.setState({ pending: undefined, error: Failure.said(error) }); };
+  protected readonly failed = (error: unknown) => {
+    if (!Failure.past(error)) { this.setState({ pending: undefined, error: Failure.said(error) }); }
+  };
   // hand: chosen by the player's hand, which the engine refuses as the act just done, again back to back, unless again.
   private async perform(choice: Choice, said: string, hand?: { again: boolean }) {
     performance.mark('page:perform');

@@ -7,6 +7,10 @@ import { PlayCensus } from '../../src/presentation/play-census';
 // words for an act refused (PlayCensus.cannot). A dev build (an author's preview, ?dev's) says it whole.
 export class Failure {
   static said(error: unknown, dev: boolean = Build.dev): string {
-    return dev ? error instanceof Error ? error.message : String(error) : PlayCensus.cannot;
+    return dev ? Failure.words(error) : PlayCensus.cannot;
   }
+  // Of a game let go for another, and nothing to say in the one now played: a fight left for a new life had its last
+  // command refused as the new country was drawn, and "That can't be done just now." stood over the green (OR-13753).
+  static past(error: unknown): boolean { return PlayCensus.past.includes(Failure.words(error)); }
+  private static words(error: unknown): string { return error instanceof Error ? error.message : String(error); }
 }

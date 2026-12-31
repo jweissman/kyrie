@@ -20,7 +20,7 @@ export interface EngineHealth { commit: string; stamp: string; counts: typeof Pl
 // did; so does anything once the game it was asked of is no longer played.
 export class EngineGuard extends EngineHost {
   static readonly protocol = new Set(['A command is already in progress', 'No game is under way',
-    'That game is no longer under way.', 'Another game was begun meanwhile.']);
+    ...PlayCensus.past]);
   static readonly acts = new Set<Request['kind']>(['perform', 'travel', 'rehearsal']);
   static readonly starts = new Set<Request['kind']>(['begin', 'set-out', 'resume']);
   // The start's time and each decision's, for the crystal ball (CrystalBall).
