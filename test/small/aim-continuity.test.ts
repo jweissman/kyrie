@@ -134,8 +134,7 @@ describe('how the aim followed goes on', () => {
       Topic fin_${x} with fin "Say you have come for ${x}" answering fin_why when true { Says "'So,' says Finnan.". }`);
     const t = await Tiny.start(`
       Place house "the house" is room indoors.
-      Person fin "Finnan" at house { Role "the innkeeper". Ancestry human. Peaceable. Pronouns he. }
-      Company party "You" of 1 at house.
+      Person fin "Finnan" at house { Role "the innkeeper". Ancestry human. Peaceable. Pronouns he. } Company party "You" of 1 at house.
       Entity cloth: fact "The cloth came down the road.". Entity news: fact "The ford is up.".
       Topic fin_news with fin "Ask Finnan for news" when true once {
         Says "'The ford is up,' says Finnan.". On discuss { Assert knows(actor, news). }
@@ -150,6 +149,8 @@ describe('how the aim followed goes on', () => {
       Objective asking when not knows(party, cloth) toward fin "Ask {fin} about the cloth.".
       Goal false.`, { horizon: ['inhabitants', 'services'] });
     await t.follow('asking').perform('t__fin_news');
+    // Nothing is owed him till he puts his question: not in the press that he has answered in (OR-14094).
+    expect(t.glance.continuance?.kind).toBe('step'); await t.play('Take your leave', 'Talk to Finnan');
     expect(t.gold.map(a => a.label)).toEqual(['Talk to Finnan']);
     expect(t.glance.continuance).toEqual({ kind: 'gilded', witness: t.gold[0]!.choice,
       said: 'Finnan waits for your answer first.' });

@@ -112,6 +112,9 @@ $&`);
     for (const id of ['go(t__track,t__foot)', 'go(t__track,t__green)', 'go(t__shop_door,t__shop)', 't__nest_wind']) {
       await t.perform(id);
     }
+    // Not in the press that she has answered in (OR-14094): turned to again, she puts it, and it is answered first.
+    expect(t.gold.map(a => a.command)).toEqual(['buy_item(t__nest_rope_1,t__member_party_1)']);
+    await t.play('Take your leave', 'Talk to Nest');
     expect(t.glance.continuance).toMatchObject({ kind: 'gilded', said: 'Nest waits for your answer first.' });
     expect(t.gold.map(a => a.label)).toEqual(['Talk to Nest']);
     await t.perform('t__nest_look');
