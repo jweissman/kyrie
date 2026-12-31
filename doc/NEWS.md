@@ -262,6 +262,8 @@ All of it, batch by batch, is in [the news of r5](architecture/mission-22/beta/n
 - **Half of new lives open on one person who wants one thing** (OR-13847, DR-643): six first turns, each asking something of the
   company that can be done or refused, and each leaving something behind in the country. A narrator's plan may choose which,
   and may tell it in its own words.
+- **Abbeys can be laid by key,** two hundred of them walked end to end (OR-13878): a church, walks about a garth, a court and
+  a gate, and a crypt below. One is kept for a story to stand in; no country has one yet.
 
 ## Next to land
 

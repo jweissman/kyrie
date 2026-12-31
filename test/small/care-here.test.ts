@@ -67,6 +67,8 @@ describe('the care to be had here', () => {
       const t = await down(pallet.replace('room', 'room outdoors'), seed);
       await t.perform(t.campaign.offered().find(o => o.schema === 'camp')!.id);
       fates.add(wenna(t).conditions.some(c => c.id === 'slain'));
+      // Both have been seen: the seeds left would say no more.
+      if (fates.size === 2) { break; }
     }
     expect([...fates].sort()).toEqual([false, true]);
   });
