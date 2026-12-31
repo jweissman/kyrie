@@ -3,14 +3,14 @@ import { CountryCache } from '../src/campaign/country-cache';
 import { PendingPlacements } from '../src/campaign/pending-placements';
 import { PlayTool } from '../src/cli/play-tool';
 import { Runner } from '../src/cli/runner';
-import type { Frame, Message, Request } from '../src/creation/protocol';
+import type { Message } from '../src/creation/protocol';
 import { PlayerView } from '../src/presentation/player-view';
 import { Digest } from '../src/session/digest';
 import type { PlaySession } from '../src/session/play-session';
 import { ScreenModel } from '../src/ui/screen-model';
 import { EngineHost } from '../web/engine/engine-host';
 import { EngineTakeUp } from '../web/engine/engine-take-up';
-import { AtOnce } from './support/at-once';
+import { NotedLife } from './support/noted-life';
 
 // The PL-07 placements in a1 (the lead's decisions of 13 November,
 // doc/architecture/mission-21/rules/placements.md (archived: docs-prune-2026-12-28)):
@@ -184,108 +184,8 @@ describe('the first page of a life in a1', () => {
     } finally { EngineHost.keeps = false; EngineTakeUp.crossing = crossing; }
   }, 120000);
 });
-describe('a press made at once after a life\'s first page', () => {
-  // More than half of the eighteen acts walked are done with some still held, so that the sameness says something.
-  for (const world of ['s0', 'kite', 'a1']) {
-    it(`comes to the page one made later does, on ${world}`, async () => {
-      const life = await AtOnce.life(world);
-      let early = 0;
-      for (let walk = 0; walk < 2; walk++) {
-        const pair = await AtOnce.of(life, 7 + walk * 1009);
-        early += await pair.walk(9);
-        expect(await AtOnce.settled(pair.once)).toBe(await AtOnce.settled(pair.after));
-      }
-      expect(early).toBeGreaterThan(9);
-    }, 300000);
-  }
-  // Whether a press that needs none takes some up along with it turns on how long the page has been read, by the clock
-  // of the machine (TakingUp.reading): neither the world, the faces nor the words do, at any press or once all is in.
-  // The two did take up otherwise, or nothing would be said by it.
-  for (const world of ['s0', 'a1']) {
-    it(`comes to the same world, faces and words whichever way the clock has it, on ${world}`, async () => {
-      const pair = AtOnce.clocked(await AtOnce.life(world), 7), early = await pair.walk(9);
-      const [read, hurried] = pair.taken();
-      expect([early > 4, hurried!.length > read!.length]).toEqual([true, true]);
-      expect(await AtOnce.settled(pair.once)).toBe(await AtOnce.settled(pair.after));
-      expect(AtOnce.page(pair.once, undefined)).toBe(AtOnce.page(pair.after, undefined));
-    }, 300000);
-  }
-  // On the page: s0's way to the green is gone by before anything is taken up, none of it being there, and kite's after
-  // the six placements that stand there and before the rest; and the next press there, which needs none, takes up the
-  // two that wait at the inn, where the third would have waited for them (PendingPlacements.alongside, OR-13897). They
-  // come as the player reads, and the record of either plays again to the same game.
-  it('is answered on the page before the rest is taken up, and its record plays again', async () => {
-    const taken: string[][] = [], green = 'go(region__s1_approach_way,region__s1_green)';
-    const barracks = 'go(fellowship__door_a,fellowship__hall_a)';
-    for (const [world, ...ways] of [['s0', green], ['kite', green, barracks]]) {
-      const life = await AtOnce.life(world!), again = life.copy(), host = new EngineHost(() => undefined);
-      host.adopt(life);
-      await Bun.sleep(20);
-      expect([life.acting, life.transcript.steps.length]).toEqual([true, 0]);
-      for (const to of ways) { await host.handle({ kind: 'perform', command: to }); }
-      taken.push([world!, ...life.transcript.steps.map(x => x.command).filter(c => c.startsWith('take-up:'))]);
-      await Bun.sleep(20);
-      await host.handle({ kind: 'idle' });
-      await host.letGo();
-      expect(AtOnce.held(life)).toBe(0);
-      await again.replay(life.transcript.steps);
-      expect(Digest.of(again.campaign)).toBe(Digest.of(life.campaign));
-    }
-    expect(taken).toEqual([['s0'], ['kite', 'take-up:unquiettower,circus,boundhowe,silentlord,fellowship,walking',
-      'take-up:factors,arcology']]);
-  }, 300000);
-});
-// Whoever closes the page a moment after a press finds their life where they left it (OR-13909). A life begun was kept
-// only once all the rest had been taken up again and its world written out, five to eight seconds after a press that
-// went before them: a page loaded again within four had no Continue (test/kept-browser). What was done is noted with
-// the frame (LifeNotes), and done again from there.
-type Noted = Extract<Message, { kind: 'noted' }>;
-type Saved = Extract<Message, { kind: 'saved' }>;
 describe('a press made while the world still holds some back', () => {
-  const paged = () => {
-    const noted: Noted[] = [], saved: Saved[] = [];
-    const host = new EngineHost(m => { if (m.kind === 'noted') { noted.push(m); } if (m.kind === 'saved') { saved.push(m); } });
-    return { host, noted, saved };
-  };
-  const press = (f: Frame): Request => ({ kind: 'perform',
-    command: f.screen.exits.flatMap(e => e.acts).find(a => a.command?.startsWith('go('))!.command! });
-  // The page as a reader has it: where they are, what is offered there, and the story so far.
-  const page = (f: Frame) => JSON.stringify([f.screen.place, f.screen.exits, f.screen.people, f.entries]);
-  const until = async (is: () => boolean) => {
-    for (let i = 0; i < 800 && !is(); i++) { await Bun.sleep(25); }
-    expect(is()).toBe(true);
-  };
-  // What is taken up a while after a frame, a part at a time, is put off: both lives are compared with the same done.
-  const { grace } = EngineTakeUp;
-  beforeAll(() => { EngineHost.keeps = true; EngineTakeUp.grace = 1e9; });
-  afterAll(() => { EngineHost.keeps = false; EngineTakeUp.grace = grace; });
-  it('is kept with its frame, and the same life goes on from it', async () => {
-    for (const [seed, origin] of [['a1', 'kin'], ['kite', 'wanderer']] as const) {
-      const one = paged(), again = paged(), third = paged(), last = paged();
-      for (const r of [{ kind: 'world', seed, opening: 'none' }, { kind: 'creation' }] as Request[]) { await one.host.handle(r); }
-      const first = await one.host.handle({ kind: 'set-out', rolled: true, origin, opening: 'none' }) as Frame;
-      const frame = await one.host.handle(press(first)) as Frame, note = one.noted.at(-1)!;
-      // Closed here: no game of it kept yet, some of the world still held back, and the note all there is.
-      expect([one.saved.length, one.host.played!.holding(), note.note.length < 60000]).toEqual([0, true, true]);
-      const came = await again.host.handle({ kind: 'resume', saved: '', noted: note.note }) as Frame;
-      expect(page(came)).toBe(page(frame));
-      expect(again.host.played!.holding()).toBe(true);
-      // The rest taken up after in both, it is one life.
-      for (const h of [one, again]) { await until(() => h.saved.length > 0 && !h.host.played!.holding()); await h.host.handle({ kind: 'idle' }); }
-      const digest = Digest.of(one.host.played!.campaign);
-      expect(Digest.of(again.host.played!.campaign)).toBe(digest);
-      // What is done after a game was kept is noted beside it, and done again after it.
-      const kept = { kind: 'resume', saved: one.saved.at(-1)!.save, world: one.saved.findLast(m => m.world)!.world!.text } as const;
-      const next = await one.host.handle({ kind: 'perform', command: 'wait' }) as Frame, after = one.noted.at(-1)!.note;
-      expect(page(await third.host.handle({ ...kept, noted: after }) as Frame)).toBe(page(next));
-      expect(Digest.of(third.host.played!.campaign)).toBe(Digest.of(one.host.played!.campaign));
-      // One that comes out otherwise, or another build's, is let go, and the game opens as it was kept.
-      const other = JSON.parse(after) as { steps: { digest?: string }[]; build?: string };
-      for (const noted of [{ ...other, steps: other.steps.map(x => ({ ...x, digest: 'other' })) }, { ...other, build: 'another' }]) {
-        await last.host.handle({ ...kept, noted: JSON.stringify(noted) });
-        expect(Digest.of(last.host.played!.campaign)).toBe(digest);
-      }
-      for (const h of [one, again, third, last]) { await h.host.letGo(); }
-    }
-  }, 240000);
+  beforeAll(NotedLife.begin);
+  afterAll(NotedLife.end);
+  it('is kept with its frame, and the same life goes on from it', () => NotedLife.keeps('a1', 'kin'), 240000);
 });

@@ -88,3 +88,15 @@ describe('what a placement held back has settled', () => {
     expect(tolling.sort()).toEqual(Object.keys(said));
   });
 });
+// A press that needs none of what is held takes along, whole, the fewest another act beside it needs, where they are no
+// more than three; more are left to be read in (PendingPlacements.alongside, OR-13897). A limit of two had left an
+// inn's three to be waited for at its door, once an abbey was told of there (OR-13910).
+describe('what a press that needs none takes along with it', () => {
+  it('is the fewest another needs, all of them, and never a crowd', () => {
+    const crowd = ['a', 'b', 'c', 'd'], inn = ['x', 'y', 'z'];
+    expect(PendingPlacements.alongside([crowd, [], inn])).toEqual(inn);
+    expect(PendingPlacements.alongside([inn, ['w']])).toEqual(['w']);
+    expect(PendingPlacements.alongside([[], crowd])).toEqual([]);
+    expect(PendingPlacements.alongside([[]])).toEqual([]);
+  });
+});

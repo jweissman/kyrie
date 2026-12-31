@@ -1649,7 +1649,7 @@ Feature: Start-up and loading
       | a review the owner passed on, 30 December (asks/2026-12-30-two-reviews.md; DR-637)
     How: after OR-13896; acceptance: each of the four no slower than now on either seed, their sum a third less, and the rows
       offered and the record the same as with all of it in
-    Spec: test/placements-a1.test.ts
+    Spec: test/at-once-kite.test.ts
     Test: is answered on the page before the rest is taken up, and its record plays again
     Status: closed (31 Dec, first-press-1230) at the pace of somebody who reads: a press waits only for what the place it is made in
       and the place it goes to hold (PendingPlacements.needs), and the rest comes in between frames in two parts. With 1.5 s
@@ -1657,6 +1657,18 @@ Feature: Start-up and loading
       154 and 253, are 634, 121, 157 and 235; a1's four, 1445, 138, 181 and 4086, are 1365, 134, 172 and 384 (its last is
       OR-13904's). Pressed with no pause at all, s0's are 377 and 153 for 1118 and 437, and kite's come to the same sum as
       before: OR-13905
+    When: M22-beta, Instruments
+
+  @OR-13910 @P1 @defect
+  Scenario: What an inn waits for is taken up with the press before it, one more building told of there or not
+    Wanted: Since a great abbey is told of at kite's inn, the press before the inn's door took up nothing, and the door waited
+      for all three | the lead, 31 December, from test/placements-a1
+    Spec: test/small/held-settles.test.ts
+    Test: is the fewest another needs, all of them, and never a crowd
+    Status: closed (31 Dec, alongside-1231): the most a press takes along was two, fitted to that inn, and is three
+      (PendingPlacements.along). Four rounds on kite, medians in ms, the press before and the door: none taken 115 and 1346, two
+      of them 1026 and 835, all three 1185 and 220. Not four: s0's second press would wait 600 to 780 for a group of four.
+      test/at-once-kite holds, on the page, that what goes along is what another act needs, and names no building
     When: M22-beta, Instruments
 
   @OR-13905 @P2 @requirement

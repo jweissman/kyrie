@@ -1033,7 +1033,7 @@
     "test/placed-days.test.ts": 27326,
     "test/placed-star.test.ts": 3257,
     "test/placed-told.test.ts": 13700,
-    "test/placements-a1.test.ts": 290000,
+    "test/placements-a1.test.ts": 166000,
     "test/play-parts.test.ts": 4900,
     "test/play-session.test.ts": 40276,
     "test/play-structure.test.ts": 44503,
@@ -3228,6 +3228,9 @@
     "test/condition-named-lint.test.ts": 5200,
     "test/condition-named-readers.test.ts": 1500,
     "test/left-tied.test.ts": 1500,
-    "test/academies-stood.test.ts": 33000
+    "test/academies-stood.test.ts": 33000,
+    "test/at-once-a1.test.ts": 70000,
+    "test/at-once-kite.test.ts": 100000,
+    "test/at-once-s0.test.ts": 50000
   }
 }

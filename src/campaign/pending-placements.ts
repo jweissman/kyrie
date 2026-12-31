@@ -234,10 +234,14 @@ export class PendingPlacements {
     }));
   }
   // What an act that needs none takes up all the same, where it is pressed at once upon the last: the fewest that
-  // another act offered with it needs, where they are no more than two. Kite's green asks for six placements and its
-  // inn for two, and the press between them, which asks for none, had left the inn's to be waited for at its door,
-  // three times what that press had cost in a world made whole at the first (OR-13897).
-  static along = 2;
+  // another act offered with it needs, all of them, where they are no more than three. Kite's green asks for six
+  // placements and its inn for three, and the press between them, which asks for none, had left the inn's to be waited
+  // for at its door, three times what that press had cost in a world made whole at the first (OR-13897).
+  // Never some of them: most of what a batch costs, it costs however few are in it. Of kite's inn, all three with the
+  // press before cost it 1.2 s and the door 0.2; two of them 1.0 and 0.8; none 0.1 and 1.3. Two had been the most,
+  // until an abbey was told of at that inn as well (OR-13910). Nor four: s0's second press, quick as it is, would wait
+  // 0.6 s for four that most who press there never come to.
+  static along = 3;
   static alongside(needs: Iterable<readonly string[]>): readonly string[] {
     const few = [...needs].filter(ids => ids.length > 0 && ids.length <= this.along);
     return few.sort((a, b) => a.length - b.length)[0] ?? [];

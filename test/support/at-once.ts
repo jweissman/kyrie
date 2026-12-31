@@ -80,6 +80,27 @@ export class AtOnce {
   taken(): string[][] {
     return [this.once, this.after].map(s => s.transcript.steps.map(x => x.command).filter(c => c.startsWith('take-up:')));
   }
+  // Two walks of nine acts, each pressed at once and after all is in. More than half of the acts are done with some
+  // still held, so that the sameness says something.
+  static async same(world: string): Promise<void> {
+    const life = await this.life(world);
+    let early = 0;
+    for (const seed of [7, 1016]) {
+      const pair = await this.of(life, seed);
+      early += await pair.walk(9);
+      expect(await this.settled(pair.once)).toBe(await this.settled(pair.after));
+    }
+    expect(early).toBeGreaterThan(9);
+  }
+  // Whether a press that needs none takes some up along with it turns on how long the page has been read, by the clock
+  // of the machine (TakingUp.reading): neither the world, the faces nor the words do, at any press or once all is in.
+  // The two did take up otherwise, or nothing would be said by it.
+  static async whicheverClock(world: string): Promise<void> {
+    const pair = this.clocked(await this.life(world), 7), early = await pair.walk(9), [read, hurried] = pair.taken();
+    expect([early > 4, hurried!.length > read!.length]).toEqual([true, true]);
+    expect(await this.settled(pair.once)).toBe(await this.settled(pair.after));
+    expect(this.page(pair.once, undefined)).toBe(this.page(pair.after, undefined));
+  }
   // Each act done by both, their pages compared; how many of them were done with something still held.
   async walk(steps: number): Promise<number> {
     let early = 0;
