@@ -3,20 +3,29 @@ import { PlanInk, PlanRelief, type InkMarks, type Picture } from 'kyr-cartograph
 import type { CampaignView } from '../../campaign-view';
 import { ChartModel } from '../../presentation/chart-model';
 import { FloorSheets, type FloorSheet } from '../../presentation/floor-sheet';
-import type { Screen } from '../../presentation/screen-types';
+import type { Plan, RegionChart, Screen } from '../../presentation/screen-types';
+import { Typography } from '../../presentation/typography';
 import { Words } from '../../presentation/words';
 import { ScreenModel } from '../../ui/screen-model';
+import { BoardGlyphs } from '../../../web/reader/board/board-glyphs';
+import { CountryMap, type Numbered } from './country-map';
 import { PlayShares } from './play-shares';
 import { SheetStyle } from './sheet-style';
+import { TownMap } from './town-map';
 
 export interface MapNote { placeId: string; text: string }
-export interface Drawn { sheet: FloorSheet; screen: Pick<Screen, 'path' | 'place'> }
+// Under the ground, the floor; above it, the town the company is in, where it knows more of it than where it stands,
+// and the country.
+export interface Drawn {
+  sheet?: FloorSheet; town?: Plan; country?: RegionChart; screen: Pick<Screen, 'path' | 'place'>;
+}
 const esc = PlayShares.escape;
 
-// The floor the company is on, painted as it knows it, as a page to hand over: a room nobody has come to is not on it,
-// nor anything about it, whatever the narrator knows (the owner, 30 December: "Here is an annotated map of the area
-// after you search it"; OR-14004). What the narrator writes on it stands by a number in its room, and is told beneath;
-// it can be written only of a place that is on the map.
+// Where the company is, drawn as it knows it, as a page to hand over: the floor under the ground, painted; above it the
+// town and the country (TownMap, CountryMap; OR-14007). A room nobody has come to is not on it, nor land nobody has
+// seen, nor anything about them, whatever the narrator knows (the owner, 30 December: "Here is an annotated map of the
+// area after you search it"; OR-14004). What the narrator writes on it stands by a number at its place, and is told
+// beneath; it can be written only of a place that is on the map.
 export class PlayMaps {
   // Points to a square: as fine as a phone held close shows, and a great floor is still under a megabyte.
   private static readonly fine = 40;
@@ -28,27 +37,48 @@ export class PlayMaps {
     if (!actor) { throw new Error('Nobody is played here'); }
     const model = new ChartModel(campaign.world, actor, ObservationText.presented(campaign.world));
     const sheet = FloorSheets.of(campaign.module, screen.chart, id => model.floor(id));
-    if (!sheet) { throw new Error('There is a map to hand over only of a floor under the ground, and the company is on none'); }
-    return { sheet, screen };
+    if (sheet) { return { sheet, screen }; }
+    const town = TownMap.of(screen.plan), country = screen.region?.land?.known.length ? screen.region : undefined;
+    if (!town && !country) { throw new Error('There is no map to hand over: no floor, town or country is known here'); }
+    return { screen, ...town ? { town } : {}, ...country ? { country } : {} };
   }
   // What a note may be written of: each place on the map by its name.
-  static places({ sheet: { plan, names } }: Drawn): { id: string; name: string }[] {
-    return plan.rooms.flatMap(({ id }) => names[id] ? [{ id, name: names[id] }] : []);
+  static places({ sheet, town, country }: Drawn): { id: string; name: string }[] {
+    const rooms = sheet?.plan.rooms.flatMap(({ id }) => sheet.names[id] ? [{ id, name: sheet.names[id] }] : []) ?? [];
+    const of = [...rooms, ...town ? TownMap.places(town) : [], ...country ? CountryMap.places(country) : []];
+    return [...new Map(of.map(p => [p.id, p])).values()];
   }
+  static here({ sheet, screen }: Drawn): string { return sheet?.here ?? screen.place.id; }
   static async html(drawn: Drawn, notes: readonly MapNote[]): Promise<string> {
-    const { sheet, screen } = drawn, places = new Map(this.places(drawn).map(p => [p.id, p.name]));
+    const { screen } = drawn, places = new Map(this.places(drawn).map(p => [p.id, p.name]));
     const lost = notes.find(n => !places.has(n.placeId));
     if (lost) {
       throw new Error(`No place ${lost.placeId} on this map. On it: ${[...places].map(([id, n]) => `${id} (${n})`).join(', ')}`);
     }
-    const title = Words.upper(screen.path.at(-1)?.name ?? screen.place.name), marks = this.marks(sheet);
+    const papers = await this.papers(drawn, notes), title = papers[0]!.title;
     return '<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" '
       + `content="width=device-width,initial-scale=1"><title>${esc(title)} · A map</title><style>${SheetStyle.fonts()}${
-        this.dress}</style></head><body><main><h1>${esc(title)}</h1><p class="when">As you know it. You are in ${
-        esc(places.get(sheet.here) ?? screen.place.name)}.</p>`
-      + `<div class="paper">${await this.drawing(sheet, marks, notes)}</div>`
-      + (notes.length ? `<ol>${notes.map(n => `<li><b>${esc(Words.upper(places.get(n.placeId)!))}</b> ${esc(n.text)}</li>`).join('')}</ol>` : '')
+        this.dress}</style></head><body><main>${papers.map((p, i) => i ? `<h2>${esc(p.title)}</h2>${p.svg}`
+        : `<h1>${esc(p.title)}</h1><p class="when">As you know it. You are ${drawn.sheet ? 'in' : 'at'} ${
+          this.said(drawn.sheet && places.get(drawn.sheet.here) || screen.place.name)}.</p>${p.svg}`).join('')}${drawn.country ? this.key : ''}`
+      + (notes.length ? `<ol>${notes.map(n => `<li><b>${this.said(Words.upper(places.get(n.placeId)!))}</b> ${this.said(n.text)}</li>`).join('')}</ol>` : '')
       + '</main></body></html>';
+  }
+  private static said(text: string): string { return esc(Typography.curl(text)); }
+  // Each drawing of the page by its name: the floor alone; or the town and then the country about it, a note of a place
+  // that is on both numbered on the town.
+  private static async papers({ sheet, town, country, screen }: Drawn,
+    notes: readonly MapNote[]): Promise<{ title: string; svg: string }[]> {
+    if (sheet) {
+      return [{ title: Words.upper(screen.path.at(-1)?.name ?? screen.place.name),
+        svg: `<div class="paper">${await this.drawing(sheet, this.marks(sheet), notes)}</div>` }];
+    }
+    const of: Numbered[] = notes.map((n, i) => ({ placeId: n.placeId, number: i + 1 }));
+    const on = new Set(town?.cells.map(c => c.id));
+    const name = screen.path.find(p => p.kind === 'region')?.name ?? 'The country';
+    return [...town ? [{ title: Words.upper(town.name), svg: `<div class="paper">${TownMap.svg(town, of)}</div>` }] : [],
+      ...country ? [{ title: Words.upper(name), svg: `<div class="paper"${CountryMap.right(country) ? ' dir="rtl"' : ''}>${
+        CountryMap.svg(country, of.filter(n => !on.has(n.placeId)))}</div>` }] : []];
   }
   private static marks({ plan, names, here }: FloorSheet): InkMarks {
     const [, , w] = PlanInk.frame(plan);
@@ -89,6 +119,11 @@ export class PlayMaps {
     }
     return `data:image/webp;base64,${Buffer.from(await new Bun.Image(out).webp({ quality: 82 }).bytes()).toString('base64')}`;
   }
+  // How a sign says what is known of its place.
+  private static readonly key = `<p class="key">${[['visited', 'Been to', 'tower'], ['seen', 'Seen', 'tower'], ['heard', 'Told of', ''],
+    ['unknown', 'Not made out', 'unknown']].map(([state, said, sign]) => `<span><svg viewBox="-9 -9 18 18"><g class="sign ${state}"><circle r="8" stroke-width="1"${
+    state === 'heard' || state === 'unknown' ? ' stroke-dasharray="2 1.8"' : ''}/>${sign ? `<g transform="translate(-5 -5) scale(.62)">${
+      BoardGlyphs.path(sign)}</g>` : ''}</g></svg>${said}</span>`).join('')}</p>`;
   private static readonly dress = `
 *{box-sizing:border-box;margin:0;padding:0}
 body{background:#0a0b0e;color:#e4e1da;font:400 17px/1.45 "Sheet Serif",Georgia,serif}
@@ -107,6 +142,25 @@ li{counter-increment:n;position:relative;padding:.5rem 0 .5rem 2.4rem;border-top
 li:before{content:counter(n);position:absolute;left:0;top:.55rem;width:1.5rem;height:1.5rem;border-radius:50%;background:#f3efe4;
  color:#1a1712;font:700 .85rem/1.5rem "Sheet Sans",system-ui,sans-serif;text-align:center}
 b{font-weight:600}b:after{content:"."}
+h2{font-size:1.55rem;font-weight:500;margin:2.2rem 0 .8rem}
+.country,.town{margin:0 auto;direction:ltr;max-width:var(--desk);min-width:min(64rem,var(--desk))}
+.town text{font-size:13px;stroke-width:3.6px}
+.narrow{display:none}
+text.town{font-weight:600;letter-spacing:.02em}
+text.told{fill:#bdb6a6}
+text.wild{font-family:"Sheet Serif",Georgia,serif;fill:#d8d2bd;fill-opacity:.8;letter-spacing:.3em}
+.sign circle{fill:#111216;fill-opacity:.92;stroke:#cfc6b4}
+.sign path{fill:none;stroke:#ece6d9;stroke-width:1.5;stroke-linejoin:round;stroke-linecap:round}
+.sign.visited circle{stroke:#f3efe4}
+.sign.seen circle{stroke-opacity:.6}
+.sign.heard,.sign.unknown{opacity:.72}
+.sign.heard circle,.sign.unknown circle{fill-opacity:.5}
+.you path{fill:#f2bd4c;stroke:#0a0b0e;stroke-width:.9}
+.key{display:flex;flex-wrap:wrap;gap:.4rem 1.4rem;justify-content:center;margin-top:1rem;color:#a9a69e;font:400 .9rem/1.4 "Sheet Sans",system-ui,sans-serif}
+.key span{display:inline-flex;align-items:center;gap:.45rem}
+.key svg{width:1.25rem;min-width:0}
+@media(max-width:1000px){.wide{display:none}.narrow{display:inline}.country,.town{min-width:min(var(--phone),64rem)}
+ .town text{font-size:15.5px;stroke-width:4.2px}}
 @page{margin:12mm}
 @media print{body{background:none;color:#1a1712}.when{color:#555}svg{min-width:0}li{border-color:#ccc}}
 `;

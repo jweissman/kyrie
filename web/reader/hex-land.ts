@@ -9,10 +9,7 @@ export interface Mark extends Pt {
 }
 export interface Drawn {
   size: { w: number; h: number }; tiles: Tile[]; edge: Tile[];
-  glyphs: { id: string; x: number; y: number; s: number }[];
   rivers: string[]; roads: string[]; marks: Mark[]; zones: (Pt & { id: string; name: string })[]; here?: Pt;
-  // The part of the land worth opening on: what is known, with a ring about it.
-  box: number[];
 }
 
 // The land of the map as hexes (Mission 18, the owner's correction: an illustrated, terrain-first hex crawl, chosen
@@ -26,9 +23,6 @@ export class HexLand {
   static readonly W = Math.sqrt(3) * HexLand.R;
   static readonly covers: Record<string, string> = { '~': 'sea', o: 'lake', ',': 'fen', '.': 'meadow', w: 'wood',
     h: 'heath', f: 'fell', p: 'peak' };
-  // How many marks of its land a hex carries, and how large.
-  static readonly scatter: Record<string, [number, number]> = { wood: [5, 15], peak: [1, 30], fell: [2, 22],
-    heath: [3, 12], fen: [3, 13], sea: [2, 14], lake: [2, 14], meadow: [3, 10] };
   static centre(i: number, W: number): Pt {
     const col = i % W, row = Math.floor(i / W);
     return { x: col * this.W + (row % 2) * this.W / 2 + this.W / 2, y: row * this.R * 1.5 + this.R };
@@ -58,35 +52,33 @@ export class HexLand {
   static draw(region: RegionChart): Drawn {
     const land = region.land!, W = land.width, H = land.height, known = new Set(land.known), edge = new Set<number>();
     for (const c of known) { for (const n of this.neighbours(c, W, H)) { if (!known.has(n)) { edge.add(n); } } }
-    const tiles = land.known.map(i => this.tile(land, i, true)), shown = new Set([...known, ...edge]);
+    const tiles = land.known.map(i => this.tile(land, i, true));
     return { size: { w: W * this.W + this.W / 2, h: H * this.R * 1.5 + this.R / 2 }, tiles,
-      edge: [...edge].map(i => this.tile(land, i, false)), glyphs: tiles.flatMap(t => this.glyphs(t)),
-      rivers: land.rivers.map(r => this.line(r, shown, W)).filter(Boolean),
-      roads: Object.values(land.roads).map(r => this.line(r, shown, W)).filter(Boolean), marks: this.marks(region),
-      zones: land.zones.map(z => this.zone(z, W)), box: this.box([...shown], W, H, land.here),
+      edge: [...edge].map(i => this.tile(land, i, false)),
+      rivers: land.rivers.map(r => this.line(r, known, W)).filter(Boolean),
+      roads: Object.values(land.roads).map(r => this.line(r, known, W)).filter(Boolean), marks: this.marks(region),
+      zones: land.zones.map(z => this.zone(z, W)),
       ...land.here !== undefined ? { here: this.centre(land.here, W) } : {} };
   }
-  // A river or a road through the cells shown, as curves: broken where it runs out of what is shown, so that it never
-  // leaps across the unknown from one stretch of it to the next.
-  private static line(cells: number[], shown: Set<number>, W: number): string {
-    const runs: number[][] = [];
+  private static line(cells: readonly number[], known: ReadonlySet<number>, W: number): string {
+    return this.runs(cells, known, W).map(r => this.curve(r)).join(' ');
+  }
+  // A river or a road through the cells known, by the points it goes through: broken where it runs out of them, so that
+  // it never leaps across the unknown from one stretch of it to the next, and ended there at the last known cell's rim.
+  static runs(cells: readonly number[], known: ReadonlySet<number>, W: number): Pt[][] {
+    const runs: Pt[][] = [];
     cells.forEach((c, i) => {
-      const prev = cells[i - 1], joined = prev !== undefined && shown.has(prev) && this.touches(prev, c, W);
-      if (!shown.has(c)) { return; }
-      if (joined && runs.length) { runs.at(-1)!.push(c); } else { runs.push([c]); }
+      const prev = cells[i - 1], here = this.centre(c, W);
+      const from = prev !== undefined && this.touches(prev, c, W) ? this.centre(prev, W) : undefined;
+      const rim = from && { x: (from.x + here.x) / 2, y: (from.y + here.y) / 2 }, was = !!from && known.has(prev!);
+      if (known.has(c) && !was) { runs.push(rim ? [rim, here] : [here]); }
+      else if (was) { runs.at(-1)!.push(known.has(c) ? here : rim!); }
     });
-    return runs.filter(r => r.length > 1).map(r => this.curve(r.map(c => this.centre(c, W)))).join(' ');
+    return runs.filter(r => r.length > 1);
   }
   // Whether two cells are next to each other (or the same), across a row or along it.
   private static touches(a: number, b: number, W: number): boolean {
     return Math.abs(a % W - b % W) <= 1 && Math.abs(Math.floor(a / W) - Math.floor(b / W)) <= 1;
-  }
-  // The marks of a hex's land, each placed by the hex and its count, back to front.
-  private static glyphs(t: Tile): Drawn['glyphs'] {
-    const [n, s] = this.scatter[t.cover] ?? [0, 0];
-    return Array.from({ length: n }, (_, k) => ({ id: t.cover === 'wood' && k % 3 === 2 ? 'fir' : t.cover,
-      x: t.x + (this.hash(t.i * 7 + k, 3) - 0.5) * this.R * 1.05,
-      y: t.y + (this.hash(t.i * 5 + k, 9) - 0.42) * this.R * 0.95, s })).sort((a, b) => a.y - b.y);
   }
   // How much the company knows of a town, as the land says (see LandModel.towns).
   static town(land: Land, a: { id: string; visited: boolean }): Knowing {
@@ -128,14 +120,6 @@ export class HexLand {
     const pts = z.cells.map(c => this.centre(c, W));
     return { id: z.id, name: Typography.curl(z.name.replace(/^the /i, '')),
       x: pts.reduce((s, p) => s + p.x, 0) / pts.length, y: pts.reduce((s, p) => s + p.y, 0) / pts.length };
-  }
-  private static box(cells: number[], W: number, H: number, here?: number): number[] {
-    const pts = [...cells, ...here !== undefined ? [here] : []].map(c => this.centre(c, W));
-    if (!pts.length) { return [0, 0, W * this.W, H * this.R * 1.5]; }
-    const xs = pts.map(p => p.x), ys = pts.map(p => p.y), pad = this.R * 2;
-    const [x0, y0] = [Math.min(...xs) - pad, Math.min(...ys) - pad];
-    const [x1, y1] = [Math.max(...xs) + pad, Math.max(...ys) + pad];
-    return [x0, y0, Math.max(x1 - x0, this.W * 8), Math.max(y1 - y0, this.R * 8)];
   }
   static curve(p: Pt[]): string {
     if (p.length < 2) { return ''; }

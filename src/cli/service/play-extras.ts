@@ -30,7 +30,7 @@ export class PlayExtras {
   private async map(operation: string, campaign: Campaign, input: Record<string, unknown>,
     at: { sessionId: string; revision: number; pending: boolean }) {
     const drawn = PlayMaps.of(campaign), places = PlayMaps.places(drawn);
-    if (operation === 'known_map') { return { ...at, here: drawn.sheet.here, places }; }
+    if (operation === 'known_map') { return { ...at, here: PlayMaps.here(drawn), places }; }
     if (!this.shares) { throw new Error('Sharing is not configured on this table'); }
     const html = await PlayMaps.html(drawn, input.notes as MapNote[] | undefined ?? []);
     return { ...at, places, ...await this.shares.create(at.sessionId, html) };

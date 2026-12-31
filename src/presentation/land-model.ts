@@ -294,11 +294,11 @@ export class LandModel {
       // What it is, where the country's folk would say it (a barrow, a cave), even of a place only heard of: a "?" on
       // the map had told nothing of what was there (the owner, 4 November).
       const kind = this.chart.kinds?.[e.id] ?? (state === 'heard' ? 'place' : this.kind(e));
-      // A stretch of road is marked half way along its road, as the company is when on it: "Your father went out by
-      // the bridge over the Nûrrant" had named a bridge the map could not show (the owner's evidence sessions).
+      // A stretch of road is marked where the company is when on it, at its crossing or half way along: "Your father
+      // went out by the bridge over the Nûrrant" had named a bridge the map could not show.
       const road = this.chart.roads[e.id];
       const cell = this.chart.places[e.id] ?? this.stands(e.id) ?? this.cell(e.id)
-        ?? road?.[Math.floor(road.length / 2)];
+        ?? this.chart.rooms?.[e.id] ?? road?.[Math.floor(road.length / 2)];
       if (cell === undefined) { continue; }
       const sign = this.chart.signs?.[e.id], form = this.chart.forms?.[e.id];
       rows.set(e.id, { id: e.id, name: e.name, cell, kind, visited: state === 'visited', here: false, state,
@@ -347,8 +347,10 @@ export class LandModel {
   private static site(e?: Entity): boolean {
     return !!e?.space && !LandModel.areas.includes(e.space.kind) && (e.space.kind === 'site' || !!e.alias);
   }
-  // A site; a landmark of wild country (a room of a stretch of it that has parts on the land); or a march-stone.
+  // A site; a landmark of wild country (a room of a stretch of it that has parts on the land); or a stone, of a march
+  // or of a road, which is no site for being known by its look until it is named.
   private kind(e: Entity): string {
+    if (this.chart.roads[e.id]) { return 'stone'; }
     if (LandModel.site(e)) { return 'site'; }
     if (e.space?.kind !== 'room') { return e.space?.kind ?? 'room'; }
     const parent = e.space.parent;

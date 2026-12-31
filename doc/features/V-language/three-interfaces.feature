@@ -536,10 +536,14 @@ Feature: Player, author and procedural agent meeting one authoritative fiction
   Scenario: The country's map, as the company knows it, is handed over with the narrator's own marks
     Wanted: "Would be nice to see character sheets/maps get transmitted" | the owner, 30 December
       (asks/2026-12-30-a-narrator-made-ready.md; DR-675)
-    How: a floor under the ground is handed over (share_map); above the ground the country and the town are drawn by the
-      page alone. The country's hexes, roads and names that are known, drawn by the server as the page has them, with the
-      same notes. Acceptance: nothing unseen is on it over a hundred countries half walked; read at 390 and 1280
-    Status: open (30 Dec)
+    Spec: test/country-handed-over.test.ts
+    In: the country handed over
+    Test: has nothing unseen on it, over a hundred countries half walked, and is under a megabyte
+    Spec: test/small/country-map-notes.test.ts
+    In: a note on the country handed over
+    Test: is refused of a place not made out, and of one not on the map, with the places that are
+    Status: closed (30 Dec, country-map-1230): drawn from the region's rows as the page's map is, named once for a desk
+      and once for a phone; in a town the town's plan stands before it
     When: M22-beta, Instruments
 
   @OR-14005 @P3 @direction

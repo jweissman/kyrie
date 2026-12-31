@@ -3217,6 +3217,7 @@
     "test/great-places.test.ts": 4300,
     "test/maps-handed-over.test.ts": 1727,
     "test/large-floors-many.test.ts": 42000,
-    "test/stately-home.test.ts": 4500
+    "test/stately-home.test.ts": 4500,
+    "test/country-handed-over.test.ts": 20500
   }
 }

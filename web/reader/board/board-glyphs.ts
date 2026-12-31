@@ -24,9 +24,10 @@ export class BoardGlyphs {
   private static readonly shift: Record<string, number> = { way: -1, barrow: -1, stone: -0.3, cave: -0.9, grove: -1.2,
     ruin: -0.8, camp: -0.3, shrine: -0.2, tarn: -0.4 };
   // The sign of a kind of place (a diamond, for a kind without one of its own), or of something not made out.
-  static svg(kind: string): string {
+  static svg(kind: string): string { return `<svg viewBox="0 0 16 16" aria-hidden="true">${BoardGlyphs.path(kind)}</svg>`; }
+  static path(kind: string): string {
     const glyph = BoardGlyphs.paths[kind] ?? BoardGlyphs.paths.place!, dy = BoardGlyphs.shift[kind] ?? 0;
-    return `<svg viewBox="0 0 16 16" aria-hidden="true"><path transform="translate(0 ${dy})" d="${glyph}"/></svg>`;
+    return `<path transform="translate(0 ${dy})" d="${glyph}"/>`;
   }
   // Someone who might join, beside a place's sign (not a kind of place): a head and shoulders, as the page's icon is.
   static readonly companion = '<svg class="board-companion" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3.2a2.2 '

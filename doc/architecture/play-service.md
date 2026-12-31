@@ -196,10 +196,11 @@ do not establish every value a 3.5 sheet requires.
 
 ### Share a map
 
-Under the ground, `share_map` paints the floor the company is on, as far as they know it: a room they have not come to is not on it,
-whatever the narrator knows. `known_map` lists the places on it. Up to twelve notes may be written, each by the `placeId` of a place
-on the map; it stands by a number in its room and is told beneath. A note of any other place is refused. Above the ground there
-is no map to hand over yet (OR-14007).
+Under the ground, `share_map` paints the floor the company is on. Above it, the page has the plan of the town they are in, where they
+know more of it than where they stand, and then the country, drawn from the same rows as the game's own map: the land they have seen,
+its rivers and roads, the towns and places they know or have been told of, and where they are. A room they have not come to and land
+they have not seen are not on it, whatever the narrator knows. `known_map` lists the places on it. Up to twelve notes may be written,
+each by the `placeId` of a place on the map; it stands there by a number and is told beneath. A note of any other place is refused.
 
 ```sh
 bin/kyrie remote share_map '{"sessionId":"merrow","notes":[{"placeId":"<place-id>","text":"The wall sounds hollow."}]}'
