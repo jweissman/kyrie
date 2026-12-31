@@ -22,7 +22,7 @@ export class PackedLines<T> {
       lines.set(said.decode(bytes.subarray(from + 1, named)), [named + 2, bytes[to - 1] === comma ? to - 1 : to]);
       from = to + 1;
     }
-    if (!from || bytes[from] !== end) { throw new Error('This is not packed by the line'); }
+    if (!from || bytes[from] !== end) { throw new Error('These texts were packed by an older build: run scripts/bootstrap-artifacts.sh'); }
     return new PackedLines<T>(bytes, lines);
   }
   get size(): number { return this.lines.size; }

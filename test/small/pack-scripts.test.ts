@@ -44,6 +44,6 @@ describe('the parses the page ships', () => {
       expect([first, again]).toEqual([module(id), module(id)]);
       expect(again).not.toBe(first);
     }
-    expect(() => PackedLines.of<Module>('{"a.1":{}}')).toThrow('not packed by the line');
+    expect(() => PackedLines.of<Module>('{"a.1":{}}')).toThrow('packed by an older build');
   });
 });
