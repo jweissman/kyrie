@@ -990,15 +990,30 @@ Feature: Dungeons and sites
 
   @OR-13988 @P1 @requirement
   Scenario: What a plan shows can be walked, and nothing else can
-    Wanted: "Are the passages represented in the map actually traversable? Does a destroyed bridge sever access? ...
-      are there geometrically adjacent rooms that are correctly inaccessible from one another?" | the owner, 30
-      December
+    Wanted: "Are the passages represented in the map actually traversable? ... are there geometrically adjacent rooms that are
+      correctly inaccessible from one another?" | the owner, 30 December
       (asks/2026-12-30-structures-by-principle.md; DR-668)
     How: the open floor of the drawing walked room by room, and what is found compared with the ways the place has.
-      Acceptance: over 200 floors and every structure, both ways, with none wrong; and a bridge down, a door locked, a
-      hidden way found, each seen in the drawing and in the going
-    Status: open (30 Dec)
+      Acceptance: over 200 floors, both ways, with none wrong; and the same can be asked of any building
+    Spec: test/floors-walked.test.ts
+    In: two hundred floors as they are walked
+    Test: go from room to room by their ways, and by nothing else
+    Status: closed (30 Dec, plans-roles-1230): PlanWalked walks a floor on the mask it is painted by, and StructureWalked a
+      building by its outlines and its mouths. Fourteen floors of the 200 were drawn untrue: rock now stands between what
+      lies side by side and is not joined, and a way that goes over another is drawn as a bridge with a wall on either
+      side. None of 200 is wrong now, whole or half known, and none of the 594 written by hand. The rest is OR-13876
     When: gamma, Instruments
+
+  @OR-13876 @P1 @requirement
+  Scenario: A bridge down, a door locked and a hidden way found are seen in the drawing and in the going
+    Wanted: "Does a destroyed bridge sever access? Does a locked door remain a meaningful threshold? Can a character
+      discover and subsequently use a concealed route?" | the owner, 30 December
+      (asks/2026-12-30-structures-by-principle.md; DR-668)
+    How: split from OR-13988. One life under the ground, the plan drawn before each event and after it, and the way
+      tried both times; and a gate that asks StructureWalked of every building in data/structures. Acceptance: each
+      event changes the drawing and the going together; no building is let in that is untrue
+    Status: open (30 Dec)
+    When: gamma, World
 
   @OR-13983 @P3 @direction
   Scenario: A wizard lives as long as they can in one great hall, casting by themselves

@@ -1590,6 +1590,7 @@
     "packages/kyr-cartographer/test/plan-known.test.ts": 248,
     "test/small/reeve-pays-on-the-green.test.ts": 14,
     "packages/kyr-cartographer/test/plan-built.test.ts": 29,
-    "packages/kyr-cartographer/test/plan-relief.test.ts": 90
+    "packages/kyr-cartographer/test/plan-relief.test.ts": 90,
+    "packages/kyr-cartographer/test/walked.test.ts": 90
   }
 }

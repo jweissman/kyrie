@@ -7,7 +7,9 @@ export { PlanSolids, type Solid } from './plan-solids';
 export { PlanTurn } from './plan-turn';
 export type { AskedLeaving, AskedPlace, AskedWay, Box, Degree, FixtureKind, FloorPlan, Lying, Made, PlanAsked, PlanDoor,
   PlanFixture, PlanLeaving, PlanRoom, PlanWay, Point, RoomShape, RoomUse, Shut, Side, WayKind } from './plan-types';
+export { PlanWalked } from './plan-walked';
 export { PlanWalls, type Mouth } from './plan-walls';
 export { PlanInk, type InkAsked, type InkMarks } from './ink/plan-ink';
 export type { InkName } from './ink/ink-names';
 export { PlanRelief, type Picture } from './relief/plan-relief';
+export { StructureWalked, type WalkedStructure } from './structure-walked';

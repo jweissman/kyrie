@@ -1,4 +1,5 @@
 import type { Point } from '../plan-types';
+import { Scan } from '../scan';
 
 export type Colour = readonly [r: number, g: number, b: number];
 // How high a point of a shape is, told by how far it is from the middle, 0, to the edge, 1.
@@ -26,18 +27,10 @@ export class Brush {
   private y(y: number): number { return (y - this.from.top) * this.from.unit; }
   shape(points: readonly Point[], paint: Paint): void {
     const line = points.map(([x, y]) => [this.x(x), this.y(y)] as const);
-    this.lay(Brush.bounds(line), Brush.within.bind(Brush, line), paint);
+    this.lay(Brush.bounds(line), Scan.row.bind(Scan, line), paint);
   }
   private static bounds(line: readonly Point[]): [number, number] {
     return [line.reduce((n, p) => Math.min(n, p[1]), Infinity), line.reduce((n, p) => Math.max(n, p[1]), -Infinity)];
-  }
-  // Where a level line goes into a shape and out of it.
-  private static within(line: readonly Point[], y: number, out: number[]): void {
-    for (let i = 0, j = line.length - 1; i < line.length; j = i++) {
-      const [ax, ay] = line[j]!, [bx, by] = line[i]!;
-      if (ay <= y !== by <= y) { out.push((bx - ax) * (y - ay) / (by - ay) + ax); }
-    }
-    if (out.length > 1) { out.sort((a, b) => a - b); }
   }
   round(cx: number, cy: number, r: number, paint: Paint): void {
     const x = this.x(cx), y = this.y(cy), wide = Math.max(0.6, r * this.from.unit);

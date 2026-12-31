@@ -1,4 +1,5 @@
 import type { FloorPlan, Made } from '../plan-types';
+import { PlanSeams } from '../plan-seams';
 import { PlanWalls } from '../plan-walls';
 import { Brush, type Colour } from './brush';
 import { Field } from './field';
@@ -44,7 +45,7 @@ export class Sheet {
     for (const shape of PlanWalls.of(plan)) { brush.shape(shape, { colour: [0, 0, 0] }); }
     const whole = new Field(this.wide, this.tall);
     for (let s = 0; s < whole.at.length; s++) { whole.at[s] = brush.paint[s * 4 + 3]!; }
-    if (plan.made === 'built') { return whole; }
+    if (plan.made === 'built') { return this.parted(whole); }
     // Rock that was cut or worn has no straight edge to it, and none that is quite the same twice.
     const rough = cave ? 1 : 0.35, soft = whole.blurred(unit * 0.16 * rough + 0.6), a = this.row(), b = this.row();
     const [large, small] = [Grain.of(unit * 0.9, 1), Grain.of(unit * 0.35, 2)];
@@ -56,6 +57,15 @@ export class Sheet {
           : Math.min(1, Math.max(0, (v - 0.5 + (a[x]! * 0.6 + b[x]! * 0.4 - 0.5) * 0.42 * rough) * 6 + 0.5));
       }
     }
-    return whole;
+    return this.parted(whole);
+  }
+  // With the rock put back between what lies side by side and is not joined.
+  private parted(open: Field): Field {
+    const seams = PlanSeams.of(this.plan);
+    if (!seams.length) { return open; }
+    const brush = this.brush();
+    for (const seam of seams) { brush.shape(seam, { colour: [0, 0, 0] }); }
+    for (let s = 0; s < open.at.length; s++) { open.at[s]! *= 1 - brush.paint[s * 4 + 3]!; }
+    return open;
   }
 }

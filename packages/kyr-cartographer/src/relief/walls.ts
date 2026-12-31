@@ -21,9 +21,10 @@ export class Walls {
     const thick = Math.max(2, unit * Walls.thick[plan.made]), top = unit * Walls.tall, band = new Field(wide, tall),
       set = new Field(wide, tall);
     this.sides(open, Math.floor(thick * 2.2) + 1, Math.floor(thick) + 1);
+    const deep = Uint8Array.from(this.far.at, far => far > thick ? 1 : 0);
+    Walls.closed(deep, wide, Math.floor(thick * 1.4));
     for (let s = 0; s < band.at.length; s++) {
-      const far = this.far.at[s]!;
-      if (far > 0 && far <= thick) { band.at[s] = 1; set.at[s] = this.before[s] ? top * Walls.cut : top; }
+      if (this.far.at[s]! > 0 && !deep[s]) { band.at[s] = 1; set.at[s] = this.before[s] ? top * Walls.cut : top; }
     }
     const share = Walls.eased(band, unit, from), sum = Walls.eased(set, unit, from);
     for (let y = 0, s = 0; y < tall; y++) {
@@ -31,6 +32,18 @@ export class Walls {
       for (let x = 0; x < wide; x++, s++) {
         if (!band.at[s]) { this.before[s] = 0; continue; }
         this.high[s] = Math.round(Math.min(top, Math.max(top * Walls.cut, all[x]! / (much[x]! + 0.001))));
+      }
+    }
+  }
+  // Two walls with little more than the thickness of one between them are one wall, with no slit down the middle of it.
+  private static closed(deep: Uint8Array, wide: number, least: number): void {
+    const run = new Int32Array(wide);
+    for (let y = 0, s = 0; s < deep.length; y++) {
+      for (let x = 0, along = 0; x < wide; x++, s++) {
+        if (deep[s]) { along++; run[x]!++; continue; }
+        if (along && along <= least && along < x) { deep.fill(0, s - along, s); }
+        for (let i = run[x]! <= least && run[x]! < y ? run[x]! : 0; i > 0; i--) { deep[s - i * wide] = 0; }
+        along = 0; run[x] = 0;
       }
     }
   }
