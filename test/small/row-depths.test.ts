@@ -157,6 +157,10 @@ describe('a row\'s intent', () => {
     expect(RowDepth.intent('Ask the gatekeeper to let us through · one try'))
       .toBe('Ask the gatekeeper to let us through');
   });
+  it('says a part of several things by its owner, with no second s', () => {
+    expect(RowDepth.intent('Carry Simkin to the foot of the steps, to die in the air')).toBe('Carry Simkin to the steps\' foot');
+    expect(RowDepth.intent('Back to the foot of the sounding-shaft')).toBe('Back to the sounding-shaft\'s foot');
+  });
   // The golden walk had met no band that talks until the footpads stood on its road (OR-12097).
   it('calls a pretence a lie on one line, and says beyond it which', () => {
     const { intent, says } = RowDepth.of('Pretend to two footpads you are after the same thing · one try');

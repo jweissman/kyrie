@@ -10,6 +10,7 @@ import { Words } from '../presentation/words';
 import { ToldLines } from '../presentation/told-lines';
 import { Sure } from '../presentation/sure';
 import { PerkAsked } from '../presentation/perk-asked';
+import { DyingTold } from './dying-told';
 
 // What the scene tells, in the order it is told, composed once by the engine for every client (OR-2413: the painted
 // page had ordered it, recalled the place, added the dark's note and left out who is drawn beside it for itself, and
@@ -91,7 +92,7 @@ export class SceneTold {
   // map's card had been asked its place's telling, and thrown).
   static of(at: ToldOf, focus?: Focus): ToldPart[] {
     if (!at.leaf.situation) { return []; }
-    return at.leaf.glance ? this.glanced(at, focus) : this.placed(at);
+    return DyingTold.of(at.leaf.glance ? this.glanced(at, focus) : this.placed(at), at);
   }
   // The telling with what a grave act chosen once asks, last of all, as the newest thing said (OR-10890: a fight's four
   // sentences, its odds, its length and what would help, had stood on the act's own row, a phone's cut to "Could be

@@ -223,9 +223,10 @@ export class ChoiceGrouping {
     if (action.speaker && action.topic) { return { own: true }; }
     return { own: true, deed: true, ...action.speaker ? { spoken: true } : {} };
   }
-  // A topic's ground, where it has one the company can name (TopicGrounds).
+  // A topic's ground, where it has one the company can name (TopicGrounds): none where it was asked before, and the
+  // talk itself says how they know of it ("Sit down by Simkin, again").
   private static grounded(action: Operator, context: GroupingContext): { ground?: string } {
-    const ground = action.topic ? context.ground?.(action) : undefined;
+    const ground = action.topic && !action.recalls ? context.ground?.(action) : undefined;
     return ground ? { ground } : {};
   }
   // What a row costs or fetches, where its rule says it in its last words ("Take {service} — {fee} coin", a hire's
