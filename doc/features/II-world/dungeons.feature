@@ -1134,6 +1134,8 @@ Feature: Dungeons and sites
       is the game's own. Acceptance: three builds (many bolts, a burning ground, doubles of oneself) play unlike each other
       and each can win; a run is resolved with no page, from its key and its choices, to the same end; a thousand runs rank
       the spells of each level by how far they carry; and it is played for ten minutes by choice
+    First: one very large hall, one mage and a practice dummy, for motion and targeting alone: walking, the view that
+      follows, one bolt cast by itself, its range and its walls. No foe, level, charm or score until that is a pleasure
     Status: open (31 Dec): begun on Friday, 1 January 2027
     When: M22-beta, Game, beside the first hour and never before it
 

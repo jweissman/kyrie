@@ -5588,6 +5588,10 @@ The owner, 31 December: a wizard with a projectile, an area, an aura and a signa
 - **The first slice, for the owner to play:** one hall, one wizard, eight spells or so, those four charms, five kinds of foe that
   want different answers, a level or a find often enough to choose by, and gear worn or sold. It is done when three builds
   (many bolts, a burning ground, and doubles of oneself) play unlike each other, and each can win.
+- **The first cut comes before that slice** (the owner, 31 December: "huge arena with single mage and practice dummy, just to
+  get the basics of motion and targeting down"): one very large hall, one mage, one dummy that takes blows, never dies and never
+  strikes. It has walking, the view that follows, one bolt cast by itself, its range and its walls. It has no foe, level, charm
+  or score. The second thing to stand in the hall comes when walking and hitting the dummy are a pleasure in themselves.
 - **It stays small.** One builder, begun on Friday, 1 January. Beta's first hour goes before it wherever both want the same hands.
 
 Trade-off: a wizard who never runs out is not the books' wizard, so what the game finds of a spell's worth is its worth by the

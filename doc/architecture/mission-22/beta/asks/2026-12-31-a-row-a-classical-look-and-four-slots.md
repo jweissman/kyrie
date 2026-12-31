@@ -267,6 +267,10 @@ The message, with the notes pasted in it:
 >
 > ```
 
+Later the same day:
+
+> I think the tiniest MWE for survivor might just be -- huge arena with single mage and practice dummy, just to get the basics of motion and targeting down?
+
 ## The lead's reading
 
 - **The row and the classical look** are ruled on in DR-682: OR-14111 (the row, in the lookbook) and OR-14112 (the look).
@@ -275,3 +279,4 @@ The message, with the notes pasted in it:
 - **Fights in the game itself** are ruled on in DR-684: OR-14114, before OR-10930 and OR-8489.
 - **The larger ambitions** (charms in a campaign, buildlets, the traditions of magic, a mathematician as a foe, crowds upon a
   drawn country) are one direction, OR-14115. None is begun before the first slice has been played.
+- **The first cut** is the hall, one mage and a dummy, before any foe: added to DR-683 and OR-13983.
