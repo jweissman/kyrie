@@ -215,10 +215,10 @@ export class TalkQuestion {
       trade: wares.length ? ['trade'] : [], promised }, focus.brings ? hire : focus.own ? mine : []) : { shown: [], at: 0, pages: 1 };
     const trade = { sales, services, wares, short: counter?.short ?? [] };
     const out = { talk, dismiss: focus.trading ? TradeQuestion.back : paged.own ? this.said(paged.at) : talk.leave,
-      ...this.heard(focus, talk, hire, conversation), trading: focus.trading, asked, opened: [...focused.opened],
-      ...on && !paged.at && !paged.own ? { owed: on } : {}, ...mine.length ? { own: mine } : {}, trades, ...trade,
+      ...this.heard(focus, { talk, hire, all, campaign }, conversation), trading: focus.trading, asked, ...trade,
+      ...on && !paged.at && !paged.own ? { owed: on } : {}, ...mine.length ? { own: mine } : {},
       answers: waits && paged.at ? [] : owed, shown: paged.shown, page: { at: paged.at, of: paged.pages },
-      ...this.dealt(who, trade, { counter, campaign, drawn }) };
+      ...this.dealt(who, trade, { counter, campaign, drawn }), trades, opened: [...focused.opened] };
     const beyond = focus.trading ? [...focused.answers, ...salient, ...focused.more] : [];
     const traded = focus.trading ? TradeQuestion.rows(out, { page: focus.page, who: counter?.name ?? talk.subject.name,
       purse: screen.purse.coin, drawn, asks: !!focus.asks, aimed: this.golden(replies, beyond) }) : undefined;
@@ -261,10 +261,13 @@ export class TalkQuestion {
       && order.every(c => c !== 'trade' && (spent(c) || (TalkFocus.aside(c) && !TalkFocus.favoured(c))));
   }
   // What has passed between them; or, where it is asked what somebody who would come along can do, that alone.
-  private static heard(focus: Extract<Focus, { kind: 'talk' }>, talk: Talk, hire: Choice[], conversation?: Conversation):
+  private static heard(focus: Extract<Focus, { kind: 'talk' }>,
+    { talk, hire, all, campaign }: { talk: Talk; hire: Choice[]; all: Choice[]; campaign: CampaignView | undefined },
+    conversation?: Conversation):
     Pick<TalkAsked, 'lines' | 'brings'> {
     const told = focus.brings && hire.length ? TalkHire.told(talk) : [];
-    return told.length ? { lines: told, brings: told.map(l => l.text) } : { lines: conversation?.lines ?? [] };
+    if (told.length) { return { lines: told, brings: told.map(l => l.text) }; }
+    return { lines: conversation?.lines.length ? conversation.lines : TalkHire.put(campaign, focus.with, all) };
   }
   // How the trade opens, and what they buy; or, where they will not deal with the company, why.
   private static dealt(who: string, trade: Trading, { counter, campaign, drawn }: { counter?: Counter;

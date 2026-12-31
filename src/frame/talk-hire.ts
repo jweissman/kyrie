@@ -1,9 +1,11 @@
+import type { CampaignView } from '../campaign-view';
 import type { Talk } from '../presentation/attending';
 import type { Leaf } from '../presentation/fold';
 import type { Choice } from '../presentation/choice-list';
 import { RecruitSaid } from '../presentation/recruit-said';
 import { SpeechOwed } from '../presentation/speech-owed';
 import type { Owed } from '../presentation/speech-turns';
+import { Typography } from '../presentation/typography';
 import { Words } from '../presentation/words';
 import type { TalkLine } from './talk-lines';
 import { TalkPages, type Ordered } from './talk-pages';
@@ -16,6 +18,8 @@ import { TalkPages, type Ordered } from './talk-pages';
 export class TalkHire {
   static readonly brings = 'talk:brings';
   static readonly command = `focus:ask:${this.brings}`;
+  // The rule they raise it by (data/rules/bonds.kyr), told with who raised it: raises_share@giles,party.
+  private static readonly raises = 'raises_share';
   private static readonly taking: readonly string[] = ['recruit', 'offer_share'];
   // The rows that take them on: for a week, and on a share.
   static rows(all: Choice[], { subject }: Talk): Choice[] {
@@ -33,6 +37,18 @@ export class TalkHire {
     const aimed = rest.filter(c => c !== 'trade' && TalkPages.hues(replies[c.id]).includes('undertaking'));
     return { own: said.own, order: [...aimed, ...taking, { id: this.brings, label: `What ${Words.given(subject.name)} can do`,
       tone: 'person', command: this.command }, ...rest.filter(c => !aimed.includes(c))] };
+  }
+  // What one who goes with the company has asked of it, in their words again, where nothing has passed in the talk
+  // since: turned to a while after, two answers had stood on the page and no question (OR-13996).
+  static put(campaign: CampaignView | undefined, who: string, all: Choice[]): TalkLine[] {
+    if (!all.some(c => c.does === 'grant_share')) { return []; }
+    const text = campaign?.history.flatMap(e => e.perceptions ?? [])
+      .findLast(p => this.raisedBy(who, p.id))?.text;
+    return text ? [{ kind: 'telling', text: Typography.curl(text) }] : [];
+  }
+  private static raisedBy(who: string, id: string): boolean {
+    const [rule, by] = id.split('@');
+    return rule === this.raises && by?.split(',')[0] === who;
   }
   // What that page tells, a line each.
   static told({ subject: { recruit } }: Talk): TalkLine[] {

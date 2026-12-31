@@ -110,6 +110,9 @@ describe('somebody hired for a week', () => {
     expect(asked).toBeLessThan(96);
     // Asked, the answers are a press from the page of the place, in his talk, which says that he waits for one.
     expect(Hire.rows(t).map(r => [r.label, r.note])).toContainEqual(['Talk to Giles Marsh', 'waits for your answer']);
+    // Where the question is said again, for one who turns to him later.
+    expect(Hire.talk(t).lines.map(l => l.text)).toEqual(
+      [expect.stringMatching(/^‘You have me for the week,’ says Giles/)]);
     // And on his own page, which says so too, the rest of it a page on.
     const page = Hire.page(t), rest = Hire.page(t, HeroPage.rest);
     expect(page.terms[0]).toEndWith('Has asked you for a share, and waits to be answered.');
