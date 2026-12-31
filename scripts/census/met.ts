@@ -76,9 +76,7 @@ export class Met {
       }
       trail.push(`${here} <${aim ?? 'no aim'}> ${led}: ${lead?.label ?? ''}${
         g.continuance?.said ? ` (${g.continuance.said})` : ''}`);
-      for (const { skill } of SkillReading.read(c).wanting) {
-        (asked.get(skill) ?? asked.set(skill, new Set()).get(skill)!).add(here);
-      }
+      Met.wanted(c, asked, here);
       for (const [, id] of JSON.stringify(h.glanced.screen).matchAll(/"command":"([^"]+)"/g)) {
         for (const x of Met.named(c, id!)) { (Canon.abilities[x]?.spell ? field : things).add(x); }
       }
@@ -107,6 +105,12 @@ export class Met {
       sites: [...sites], floors, deeds, situations: stories.reached,
       known: this.known(c), field: [...field], cast: [...cast], fieldCast: [...fieldCast],
       asked: Object.fromEntries([...asked].map(([k, at]) => [k, at.size])) };
+  }
+  // The skills a page asked for that nobody in the company has, each with the places that asked.
+  private static wanted(c: CampaignView, asked: Map<string, Set<string>>, here: string): void {
+    for (const { skill } of SkillReading.read(c).wanting) {
+      (asked.get(skill) ?? asked.set(skill, new Set()).get(skill)!).add(here);
+    }
   }
   // The town or the site a place is of, by the map; none in open country. By the first word of a place's id a town was
   // one with the crypt under its church and the deep below that, and each room of a story's own was a site by itself:

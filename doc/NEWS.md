@@ -203,6 +203,12 @@ All of it, batch by batch, is in [the news of r5](architecture/mission-22/beta/n
   the head of the words, and a press on it opens how the company stands.
 - **Three ways gone on from one homecoming** (OR-13781; doc/design/2026-12-30-why-coin-poses-no-choice.md): a second hand
   wins fights that were lost, plate keeps its wearer up, and the first purse buys both. No price was moved for it.
+- **Led lives go further down the first dungeon** (DR-619, OR-13726 to OR-13730). What had stopped them oftenest was light: a
+  torch burns an hour, and one was bought at a time. A company with none is led to buy a day's at once. Three rounds in the
+  gold are gone too: a crowbar gone home for seven times, a door led to twice, and a way out that lost its row. In a hundred
+  moves three lives of twelve come to the third floor, where one had, and the night says how far down each came (OR-13727).
+- **Danger goes up a floor at a time in all four kinds of dungeon** (OR-13731): each floor's leader a level above the last,
+  and the king of the barrow two above whoever holds the crack beside him, where he had been eleven.
 
 ## Next to land
 

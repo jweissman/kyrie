@@ -861,7 +861,8 @@ Feature: Dungeons and sites
       what they were for, who holds them and the shape of their ways; each has a leader, a cache and a way down; a led
       life over three outings comes deeper on each, and still meets as many towns and adventures as now
     Status: open (30 Dec): planned floor by floor in doc/design/2026-12-30-first-dungeon-by-floors.md; six or seven floors stand
-      already, too much alike, and are not come to
+      already, too much alike. The third is come to by three lives of twelve in a hundred moves, since what stopped them was
+      mended, and none comes to the fourth so soon (DR-619). Next, the barrow's floors in shapes of their own
     When: M22-beta, World
 
   @OR-13731 @P1 @requirement
