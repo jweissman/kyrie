@@ -1,5 +1,6 @@
 import type { Choice } from '../presentation/choice-list';
 import { Typography } from '../presentation/typography';
+import { LockRow } from './lock-row';
 import { WaysRow } from './ways-row';
 
 // A row of a place that asks, in place of the four, for one of several rows it stands for (Gathering): one of the ways,
@@ -15,7 +16,8 @@ export class GatheredRow {
   private static readonly said: Record<string, { label: string; asks: string; tone: Choice['tone'] }> = {
     [this.things]: { label: 'More to do here…', asks: 'What do you do here?', tone: 'thing' },
     [this.company]: { label: 'Talk among yourselves…', asks: 'Who do you talk to?', tone: 'person' } };
-  static is(id: string): boolean { return id === WaysRow.id || id in this.said || id.startsWith(this.like); }
+  static is(id: string): boolean { return id === WaysRow.id || id in this.said || id.startsWith(this.like)
+    || LockRow.is(id); }
   static alike(does: string): string { return `${this.like}${does}`; }
   static row(id: string, of: readonly Choice[]): Choice {
     if (id === WaysRow.id) { return WaysRow.row(of); }

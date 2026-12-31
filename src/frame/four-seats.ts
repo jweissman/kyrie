@@ -2,6 +2,7 @@ import type { Choice } from '../presentation/choice-list';
 import { ApartRows } from './apart-rows';
 import { DangerRows } from './danger-rows';
 import { Gathering } from './gathering';
+import { LockRow } from './lock-row';
 import { OnwardRows, type Laid } from './onward-rows';
 import { PlaceRest } from './place-rest';
 import { Pulled } from './pulled';
@@ -20,21 +21,21 @@ export interface Seats extends Laid { held: Choice[]; danger: Page[]; ways: Choi
 // One rule of who sits: its name, and the seats as it leaves them, given them as the last left them.
 export interface SeatPass { readonly name: string; of(at: Seats, page: RestingPage): Seats }
 type PassName = 'came' | 'apart' | 'beside' | 'cut' | 'gilt' | 'begun' | 'next' | 'out' | 'danger' | 'prized'
-  | 'works' | 'onward' | 'leaves' | 'gathered' | 'turned' | 'dying';
+  | 'works' | 'onward' | 'leaves' | 'gathered' | 'turned' | 'dying' | 'locks';
 
 // Which rows have the resting page's four places, by one rule after another over the engine's offer (DR-429). Each
 // knows what it seats and what never gives way to it, and nothing of the others; a new claim on the four is a name in
 // the list, with why it stands where it does.
 export class FourSeats {
   // First what the offer is without what has a place already (the way back), and without two rows of one intention;
-  // then it is cut to the page's room, and the rest is known. After that every pass takes one place for a claim, a
-  // later claim over an earlier one's: the aim's step, an act begun here, what pulls next, the way out, then a danger
+  // then it is cut to the page's room, the rest is known, and what is done to one lock is one row. After that every
+  // pass takes one place for a claim, a later claim over an earlier one's: the aim's step, an act begun here, what pulls next, the way out, then a danger
   // here, a prize seen here, the act that opens a way from here, and each way on, which counts what is left; then,
   // where after all of them no row leaves the place, one that does; then, when what is past them is known, what a
   // place of more rows than two pages hold gathers; then a place for the turn to what is past them; and over all
   // of it, the answers to somebody dying here.
-  static readonly passes: readonly SeatPass[] = this.named('came', 'apart', 'beside', 'cut', 'gilt', 'begun', 'next',
-    'out', 'danger', 'prized', 'works', 'onward', 'leaves', 'gathered', 'turned', 'dying');
+  static readonly passes: readonly SeatPass[] = this.named('came', 'apart', 'beside', 'cut', 'locks', 'gilt', 'begun',
+    'next', 'out', 'danger', 'prized', 'works', 'onward', 'leaves', 'gathered', 'turned', 'dying');
   static of(page: RestingPage): Seats {
     const four = page.led.map(r => r[0]!);
     return this.passes.reduce<Seats>((at, pass) => pass.of(at, page),
@@ -66,6 +67,8 @@ export class FourSeats {
     return { ...at, four: four.filter(c => !put.includes(c)), bumped: put, kept: PlaceRest.kept(page, four),
       promoted: Math.min(room, at.promoted, put[0] ? four.indexOf(put[0]) : room) };
   }
+  // Every way of getting one barred door open is behind the one row that names it (LockRow).
+  static locks(at: Seats, page: RestingPage): Seats { return LockRow.folded(at, page); }
   // The aim's next step among the four (doc/design/menu-items.md rule 4: "the urgent first, then the aim's next step"):
   // with the rest a lens away and no page turned on to it, a row of the rest that bears the aim's gold, where none of
   // the four does nor the way back, takes the last of the four's places, after the offer's own (the page draws the
