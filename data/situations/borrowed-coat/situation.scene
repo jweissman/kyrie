@@ -1,0 +1,85 @@
+---
+id: borrowed-coat
+title: The borrowed coat
+order: complication
+stakes: livelihood, belonging
+rules: core, bonds, people, belongings, services
+bound:
+  home: the vault, a place
+  church: the church, a place
+  green: the green, a place, or nobody
+  asker: somebody who goes with you
+  keeper: the keeper
+  keepsake: the founder's ring, an item
+flags: left, spared, robbed, over, heard
+---
+// The dead man's best thing is what the company came down for, and whoever it hired will not have it taken off him (OR-14041,
+// DR-656). It is left, and they stay for nothing; or they have a promise that it will not be sold, and hold the company to it; or it
+// is taken, and the week's wage is given back at the top of the steps. There is no act here for the taking: it is
+// gathered up with the rest, as anything is.
+## Glossary
+nothing is settled: not left(asker) and not spared(asker) and not robbed(asker) and not over(asker)
+{asker} is with you: travelsWith(asker, you)
+{asker} can speak: not pastAnswering(asker)
+it lies there: at(keepsake, home)
+you have it: carries(you, keepsake)
+it is sold: realized(keepsake)
+somebody here would buy it: at(you, ?here) and at(?dealer, ?here) and dealsIn(?dealer, trade_rare)
+you are at the grave: at(you, home)
+you are up: at(you, church) or at(you, green)
+it was left: left(asker)
+it was spared: spared(asker)
+it was taken: robbed(asker)
+it is over: over(asker)
+{keeper} has heard: heard(keeper)
+{keeper} is there: at(keeper, church) and at(you, church)
+{keeper} has a bed for you: onTheHouse(keeper, you)
+it is settled: left(asker) or spared(asker) or robbed(asker) or over(asker)
+---
+## Stakes
+THE GRAVE: What the founder wears (at home)
+    core answer: what {asker} asks; of asker; resolved when it is settled
+    done when it is settled
+---
+SCENE THE ASKING at home
+[as sound] [when nothing is settled and {asker} is with you and {asker} can speak and it lies there] *{asker} has put out an arm between you and the stone bed. 'Take the silver. Leave him {keepsake}. A friend of mine was buried in a borrowed coat, and they had it back off him.'*
+---
+SCENE THE ANSWER with asker
+// Neither names the thing itself: an act on it stands on its own row, behind the taking of it.
+* Leave the founder what he wears [when nothing is settled and {asker} is with you and {asker} can speak and you are at the grave]
+    *{asker} sets it straight on him. 'Keep your wage. I will see this through with you for nothing.'*
+    (it was left) ({asker} is with you for nothing) ({asker} likes you)
+* Promise {asker} it will be worn, and never sold [when nothing is settled and {asker} is with you and {asker} can speak and you are at the grave]
+    *'Then wear it,' says {asker}. 'Do not let me see it on a counter.'*
+    (it was spared)
+* Put it back, and ask {asker} to stay [when it was taken and not it is over and {asker} is with you and {asker} can speak and you have it and you are at the grave]
+    *You put it back on him. {asker} waits until you have done, and takes up {their asker} end of the silver.*
+    (you give up {keepsake}) (it is over)
+---
+EVENT laid when it was left and it lies there
+({keepsake} stays in {home})
+---
+EVENT taken when nothing is settled and {asker} is with you and {asker} can speak and you have it
+*{asker} holds the light for you, and looks at the wall.*
+(it was taken)
+---
+EVENT paid_back when it was taken and not it is over and {asker} is with you and {asker} can speak and you are up
+*{asker} counts a week's wage into your hand, coin by coin. 'Buy him another.'*
+(it is over) (+6 gold) ({asker} will go no further with you)
+---
+EVENT minded once when it was spared and not it is over and {asker} is with you and {asker} can speak and you have it and somebody here would buy it
+*{asker} puts a hand over {keepsake} on the counter. 'Not that.'*
+---
+EVENT sold when it was spared and not it is over and {asker} is with you and {asker} can speak and it is sold
+*{asker} puts down everything of yours, in a row. 'You said you needed it.'*
+(it is over) ({asker} will go no further with you)
+---
+SCENE THE AMENDS with asker
+> [once] [when it was taken and it is over and not {asker} is with you and you have it] Give {asker} {keepsake}, to take back to him
+ASKER. He will not thank you. I do.
+(you give up {keepsake}) ({asker} will come with you for nothing)
+---
+SCENE IN THE CHURCH at church when {keeper} is there
+* when it was left and not {keeper} has heard: [id told]
+    KEEPER (says {keeper}). You had a light and a sack, and he still has {keepsake}. There is a bed for you here.
+    ({keeper} has a bed for you) ({keeper} has heard)
