@@ -170,6 +170,14 @@ Module outlaw_folk "Outlaws" {
   }
   Rule odo_follows when state(mercer, loose) and not acceptsEscort(mercer, party)
     says "'Get me to a road,' says Odo, 'and there's money in it.'" { Assert acceptsEscort(mercer, party). }
+  // Left chained, he is a thing still to be done; and loose, he is to be taken where he asks (OR-14017).
+  Relation seenChained(group). Relation leftChained(group).
+  Rule odo_seen when at(party, pens) and at(mercer, pens) and state(mercer, held) and not benighted(party) and not seenChained(mercer) { Assert seenChained(mercer). }
+  Rule odo_waits when seenChained(mercer) and not leftChained(mercer) and not together(band, party) { Assert leftChained(mercer). }
+  Objective odo_loosed when leftChained(mercer) and state(mercer, held) and at(mercer, pens) toward mercer
+    "Strike the chain off Odo the mercer in {pens}, in Sir Hamo's hold at {outside}.".
+  Objective odo_home_aim when acceptsEscort(mercer, party) and not ended(mercer) toward town
+    "Take Odo the mercer to {town}. He says that there is money in it.".
   Rule odo_home when at(mercer, town) and following(mercer, party) and not ended(mercer)
     says "Odo counts out ten crowns into your hand from a purse he had sewn into his coat all along." {
     Retract following(mercer, party). Assert ended(mercer). Increase quantity(party, gold) by 10.

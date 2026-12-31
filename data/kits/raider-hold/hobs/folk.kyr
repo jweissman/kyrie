@@ -117,6 +117,14 @@ Module hob_folk "Hobs" {
   Topic boy_way with captive "Ask {captive} how the hobs come and go" when true once {
     Says "'There's a back way,' he says. 'I've seen them go out of it with sacks and come in without. I don't know where it comes out.'".
   }
+  // Seen with his hands tied and left there, he is a thing still to be done, till he is loose: the company had gone
+  // down to him with the hobs behind it, rung the bell, and gone home (OR-14017). Not while they stand over him: it is
+  // the hobs, then, that the company has to think of.
+  Relation seenTied(group). Relation leftTied(group).
+  Rule boy_seen when at(party, pens) and at(captive, pens) and state(captive, penned) and not benighted(party) and not seenTied(captive) { Assert seenTied(captive). }
+  Rule boy_waits when seenTied(captive) and not leftTied(captive) and not together(raiders, party) and not together(watchers, party) { Assert leftTied(captive). }
+  Objective boy_untied when leftTied(captive) and state(captive, penned) and at(captive, pens) toward captive
+    "Untie the shepherd's boy in {pens}, in the hobs' hold at {outside}.".
   // He says where home is, and taking him there is asked of the company while he follows (the expedition diagnosis:
   // nothing named his town, and the hobs' experience was never reached).
   Rule boy_follows heard near captive when state(captive, loose) and not acceptsEscort(captive, party)
