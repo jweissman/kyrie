@@ -132,7 +132,7 @@ export class TownTally {
       open: at.wooded ? '' : `and been(actor, ${at.ledge}) `, ...at.wooded ? { wooded: 'yes' } : {} };
     const second = levels[1] ?? levels[0]!;
     const duty = second.rooms[Math.floor(second.rooms.length / 2)] ?? second.rooms[0]!;
-    return [...this.put(shared, 'base', { boardseen: this.seen(at, levels.length) }),
+    return [...this.put(shared, 'base', { boardseen: this.seen(at, levels.length), mouth: levels[0]!.rooms[0]!.id }),
       ...levels.flatMap((l, i) => this.put(shared, 'level', { n: String(i + 1), level: l.id, levelname: l.name,
         below: `'${this.beneath(l.name, levels[i + 1]?.name)},' says ${at.keeperName}.` })),
       ...this.put(shared, 'company', { priestname: at.priestName }),

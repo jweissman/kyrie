@@ -244,6 +244,11 @@ import kept from '../ratchets.json';
 // 3,319. Where a company has been is written as it comes there by the two rules that say it came, and by the engine at
 // each commit, so that the rule of its own, woken at every move with nothing left to write, is gone: 3,319 -> 3,270,
 // the same holding.
+// batch 43 (31 December) had put five on it, 3,275: a captive seen and left bound (OR-14017) two, somebody looked for
+// who is there no longer (OR-14020) two, and the quiet of the dying (OR-13859) one. That last is no rule now, but asked
+// where a word is weighed; and the deep's tally asks first whether the company is in the deep, or has been in at
+// its mouth and has nothing tallied, where each room first been in, anywhere, had woken it: 23 -> 1. 3,275 -> 3,252,
+// the same holding, the groundings as they were.
 describe('the rules and groundings asked again over the golden walk', () => {
   it('ask again no more than they did, and the same rules hold', async () => {
     ReadsCensus.install();
