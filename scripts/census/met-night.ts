@@ -74,8 +74,8 @@ export class MetNight {
   }
   static deepest(l: Pick<Life, 'floors'>): number { return Math.max(0, ...Object.keys(l.floors ?? {}).map(Number)); }
   private static down(l: Life): string {
-    const floor = this.deepest(l);
-    return floor ? `, down to floor ${floor} at move ${l.floors![floor]}` : '';
+    const floors = Object.entries(l.floors ?? {}).map(([n, move]) => `${n} at move ${move}`);
+    return floors.length ? `, on floor ${floors.join(', ')}` : '';
   }
   private static lacking(lives: readonly Life[], what: Lack): number {
     return lives.flatMap(l => l.lacks ?? []).filter(l => l.startsWith(what)).length;
@@ -148,8 +148,8 @@ export class MetNight {
   // and four such at once came to more than a runner has: twice on 30 December the lane of what is undertaken was shut
   // down with nothing said of any life (OR-13695).
   static readonly together = 4;
-  static async walked(script: string, moves: string): Promise<string> {
-    const lives = this.seeds.flatMap(seed => Met.callings.map(calling => `${seed} ${calling}`));
+  static async walked(script: string, moves: string, seeds: readonly string[] = this.seeds): Promise<string> {
+    const lives = seeds.flatMap(seed => Met.callings.map(calling => `${seed} ${calling}`));
     const left = [...lives], said = new Map<string, string>();
     // Those begun beside one that fails are waited out, and none is left running behind it.
     const four = Array.from({ length: this.together }, () => this.each(script, moves, { left, said }));
@@ -174,12 +174,16 @@ export class MetNight {
   static lives(text: string): Life[] {
     return text.split('\n').filter(l => l.startsWith('{')).map(l => JSON.parse(l) as Life);
   }
+  // Lives of more moves than a night's (--moves=250, and --seeds=s0,s4 for some of the countries) are read and held to
+  // nothing: what is kept is of a hundred moves.
   static async main(args: string[]): Promise<number> {
-    const from = Met.asked(args, 'from');
-    const text = from ? readFileSync(from, 'utf8') : await this.walked('scripts/census/met.ts', Met.asked(args, 'moves') ?? '100');
+    const [from, moves, seeds] = ['from', 'moves', 'seeds'].map(of => Met.asked(args, of));
+    const text = from ? readFileSync(from, 'utf8')
+      : await this.walked('scripts/census/met.ts', moves ?? '100', seeds?.split(','));
     if (!from) { writeFileSync('met.jsonl', text); }
     const lives = this.lives(text), now = this.read(lives), kept = Ratchets.group('met'), short = this.short(now, kept);
-    const said = this.table(lives, now, kept);
+    const said = this.table(lives, now, moves || seeds ? {} : kept);
+    if (moves || seeds) { return Shortfall.told(said, '', []); }
     if (args.includes('--update')) { Ratchets.update(this.ledger(now)); return Shortfall.told(said, '', []); }
     return Shortfall.told(said, 'Led lives meet less than they did', short);
   }

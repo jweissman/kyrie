@@ -2,7 +2,7 @@
 # 28 December: "there should be a 'manual' workflows kind of on-demand queue"; DR-521). By name, one or several:
 #   a lane of the night's (lanes.yml): suite small language images quality health quantity paintings starts earnings met
 #     held loop honesty kyr-lint play long browser webkit tour
-#   a reading, said and holding nothing: watched, loops (below)
+#   a reading, said and holding nothing: watched, loops, led-long (below)
 #   some specs, named: one job for all of them, in place of a heavy slot on somebody's machine
 #   gh workflow run on-demand.yml --ref <branch> -f run="quality browser"
 #   gh workflow run on-demand.yml --ref <branch> -f run=specs -f specs="test/gold-thread.test.ts test/gold-rounds-b.test.ts"
@@ -19,7 +19,7 @@ defaults:
   run: { working-directory: kyrie }
 jobs:
   lanes:
-    if: ${{ !contains(fromJSON('["watched", "loops", "specs"]'), inputs.run) }}
+    if: ${{ !contains(fromJSON('["watched", "loops", "led-long", "specs"]'), inputs.run) }}
     uses: ./.github/workflows/lanes.yml
     permissions: { contents: write, actions: read }
     with: { only: "${{ inputs.run }}" }
@@ -129,3 +129,36 @@ jobs:
         if: ${{ !cancelled() }}
         continue-on-error: true
         with: { name: "five-loops-${{ matrix.player }}-${{ github.run_attempt }}", path: kyrie/five-loops.json, if-no-files-found: ignore }
+  # What led lives of 250 moves meet, and by which move each came to each floor (scripts/census/met-night.ts, OR-13727):
+  # the night's sixteen lives, gone on with, each some 3.5 GB by its end; a country to a runner.
+  led-long:
+    if: ${{ contains(format(' {0} ', inputs.run), ' led-long ') }}
+    permissions: { contents: read }
+    name: "a reading, led lives of 250 moves (${{ matrix.seed }})"
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix: { seed: [s0, s4, talirawe, kite] }
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: kyrie
+          sparse-checkout: |
+            /*
+            !/assets/
+          sparse-checkout-cone-mode: false
+      - uses: oven-sh/setup-bun@v2
+        with: { bun-version: 1.4.3 }
+      - run: bun install --frozen-lockfile
+      - uses: actions/cache@v4
+        with:
+          path: kyrie/node_modules/.cache/kyrie-parse
+          key: kyrie-parse-${{ hashFiles('kyrie/packages/kyr-lang/src/**', 'kyrie/src/canon/**', 'kyrie/src/rules/catalog-schema.ts', 'kyrie/src/rules/background-catalog.ts', 'kyrie/data/catalog/**') }}-${{ hashFiles('kyrie/data/**/*.kyr', 'kyrie/data/**/*.kyrt') }}-heads
+          restore-keys: kyrie-parse-${{ hashFiles('kyrie/packages/kyr-lang/src/**', 'kyrie/src/canon/**', 'kyrie/src/rules/catalog-schema.ts', 'kyrie/src/rules/background-catalog.ts', 'kyrie/data/catalog/**') }}-
+      - run: bun scripts/heads-build.ts
+      - run: bun scripts/census/met-night.ts --moves=250 --seeds=${{ matrix.seed }}
+      - uses: actions/upload-artifact@v4
+        if: ${{ !cancelled() }}
+        continue-on-error: true
+        with: { name: "led-long-${{ matrix.seed }}-${{ github.run_attempt }}", path: kyrie/met.jsonl, if-no-files-found: ignore }

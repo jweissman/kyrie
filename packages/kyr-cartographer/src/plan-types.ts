@@ -22,6 +22,8 @@ export interface AskedPlace {
   id: string;
   // Its cell among the others, a column and a row: where it stands of them, and not how far off.
   at: Point;
+  // How many columns and rows it takes, from that cell on, where it takes more than one; and how large a room it is.
+  span?: Point; size?: 'closet' | 'room' | 'great' | 'vast';
   // The hints it is shaped and furnished by, each of which may be left out.
   use?: RoomUse; shape?: RoomShape; age?: Degree; wet?: Degree;
   // What the world has standing in it, drawn before anything else is.

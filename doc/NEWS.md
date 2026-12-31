@@ -220,6 +220,9 @@ All of it, batch by batch, is in [the news of r5](architecture/mission-22/beta/n
   first to be walked is the stately home. The plan is to be pressed to go somewhere, and is to be proved true of the place.
 - **Every floor's ways meet their rooms whole** (OR-13974): of 200 floors no mouth has rock in it, no two doors touch, and
   everything that stands has its foot on the floor.
+- **A floor may have a hundred rooms** (OR-13971, DR-664), written as parts within parts and laid part by part, so that a quarter
+  is seen as a quarter; its rooms are of four sizes. The great house, four floors and some 235 rooms, is the example an author
+  reads (`bin/kyrie deem place doc/authoring/examples/great-house.json`). On demand has `led-long`, lives of 250 moves.
 
 ## Next to land
 

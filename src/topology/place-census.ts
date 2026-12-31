@@ -14,7 +14,7 @@ export class PlaceCensus {
   static of(places: PlaceTemplates, template: string, drawing: Drawing = {}, enough = Infinity): PlaceCount {
     const why = new Map<string, number>(), count: PlaceCount = { keys: 0, again: 0, fell: [], why: [], drawn: [] };
     while (count.keys < this.keys && count.fell.length <= enough) {
-      const key = `${template}:${count.keys++}`, { drawn, refused } = places.tried(key, template, drawing);
+      const key = `${template}:${count.keys++}`, { drawn, refused } = places.tried(key, template, { ...drawing, counted: true });
       for (const reason of refused) { why.set(reason, (why.get(reason) ?? 0) + 1); }
       if (drawn) { count.drawn.push(drawn); count.again += refused.length ? 1 : 0; } else { count.fell.push(key); }
     }

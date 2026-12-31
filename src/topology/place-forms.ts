@@ -1,4 +1,5 @@
 import type { DeemFunc } from 'deem';
+import type { RoomSize } from './place-graph';
 
 // A way of a form: from one of its places to another, and how it goes, by name (PlaceForms.goings).
 export interface FormWay {
@@ -17,7 +18,7 @@ export interface FormVow { says: 'past' | 'kept' | 'rooms'; role?: string; but?:
 export interface PlaceForm {
   // What it is called where it stands in another; given, where its author named it (at).
   name: string; given?: true;
-  out: string; places: { id: string; role: string; depth: number }[];
+  out: string; places: { id: string; role: string; depth: number; size?: RoomSize }[];
   // The short way through it, and the ways off that; how what joins it to the next goes, where not at a walk; and the
   // gate it is gone on from by, whatever comes next.
   run: FormWay[]; off: FormWay[]; enter?: string; leave?: string; gate?: Door;
@@ -31,7 +32,7 @@ type Laid = PlaceForm & { in: string };
 export interface Going { kind: string; minutes: number; oneWay?: true }
 
 // The forms a place is made of, given to Deem's expressions beside the rules' own (PlaceTemplates):
-//   place(role)                  one place
+//   place(role, size)            one place: a closet, a room, a great one or a vast one, where it matters which
 //   path(a, b, …)                one after another
 //   split(a, [x, y, …], b)       parted and met again, a way round; nihil among them is the straight way
 //   hub(middle, x, y, …)         arms gone out to and come back from
@@ -57,6 +58,7 @@ export class PlaceForms {
     stairs: { kind: 'stair', minutes: 5 }, ladder: { kind: 'ladder', minutes: 5 }, shaft: { kind: 'shaft', minutes: 5 },
     rope: { kind: 'shaft', minutes: 5 } };
   static readonly doors: Record<string, FormWay['opens']> = { hidden: 'found', barred: 'made', locked: 'unlocked' };
+  static readonly sizes: readonly RoomSize[] = ['closet', 'room', 'great', 'vast'];
   // The key of a door that is opened by what is had elsewhere than in what is drawn.
   static readonly outside = 'outside';
   // What was made by these since it was last copied: a form that another template drew is a copy, and in a path wants a
@@ -70,9 +72,12 @@ export class PlaceForms {
     return Object.fromEntries(Object.entries(forms).map(([name, form]) =>
       [name, form.bind(this) as unknown as DeemFunc]));
   }
-  static place(role: string): PlaceForm {
+  static place(role: string, size?: RoomSize): PlaceForm {
     this.word('place', role);
-    const one: PlaceForm = { name: role, out: '', places: [{ id: '', role, depth: 0 }], run: [], off: [], vows: [] };
+    if (size && !this.sizes.includes(size)) {
+      throw new Error(`place() knows no size ${String(size)}: ${this.sizes.join(', ')}`);
+    }
+    const one: PlaceForm = { name: role, out: '', places: [{ id: '', role, depth: 0, ...size ? { size } : {} }], run: [], off: [], vows: [] };
     this.fresh.add(one);
     return one;
   }

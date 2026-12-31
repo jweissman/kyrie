@@ -20,18 +20,22 @@ export interface Shape {
 }
 export class ShapeReading {
   static of(graph: PlaceGraph): Shape {
-    const walks = new GraphWalks(graph), made = new GraphWalks(graph, true), joined = this.neighbours(graph);
-    const pairs = [...joined.values()].reduce((n, next) => n + next.size, 0) / 2;
+    const walks = new GraphWalks(graph), made = new GraphWalks(graph, true);
     const { deepest, legs } = this.deepest(graph, walks);
     const home = this.gone(graph, walks.walk(deepest, graph.entry), deepest);
     const short = made.walk(deepest, graph.entry)!, all = this.whole(graph, walks);
     const back = new Set(legs.map(l => l.way.id));
-    return { places: graph.places.length,
-      deadEnds: graph.places.filter(p => p.id !== graph.entry && joined.get(p.id)!.size === 1).length,
-      loops: pairs - graph.places.length + 1, deepest,
+    return { ...this.counted(graph), deepest,
       inMinutes: GraphWalks.minutes(legs), inWays: legs.length, homeMinutes: GraphWalks.minutes(home),
       homeWays: home.length, homeAgain: home.filter(l => back.has(l.way.id)).length,
       madeMinutes: GraphWalks.minutes(short), madeWays: short.length, allWays: all.length, allAgain: this.again(all) };
+  }
+  // What is counted of it with no walk gone, however large it is.
+  static counted(graph: PlaceGraph): Pick<Shape, 'places' | 'deadEnds' | 'loops'> {
+    const joined = this.neighbours(graph), pairs = [...joined.values()].reduce((n, next) => n + next.size, 0) / 2;
+    return { places: graph.places.length,
+      deadEnds: graph.places.filter(p => p.id !== graph.entry && joined.get(p.id)!.size === 1).length,
+      loops: pairs - graph.places.length + 1 };
   }
   // Each place's neighbours by the ways open or to be found; two ways between the same two places are one.
   private static neighbours(graph: PlaceGraph): Map<string, Set<string>> {

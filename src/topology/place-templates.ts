@@ -9,13 +9,14 @@ import { PlaceLaying } from './place-laying';
 import { NestedTemplate } from './nested-template';
 import { PlaceInheriting, type Tables, type Templates } from './place-inheriting';
 
-// A place as it was drawn: the graph of it; where its places stand, floor by floor, unless it is not to be laid; what
-// else its template says, by name; why each draw before this one was refused; and whether they all were, and this is
-// the template's plain one.
-export interface PlaceDrawn { graph: PlaceGraph; cells: ReadonlyMap<string, Cell>; told: Record<string, DeemValue>;
-  refused: string[]; plain?: true }
+// A place as it was drawn: the graph of it; where its places stand, floor by floor, unless it is not to be laid, and
+// how many cells across and down each room takes that takes more than one; what else its template says, by name; why
+// each draw before this one was refused; and whether they all were, and this is the template's plain one.
+export interface PlaceDrawn { graph: PlaceGraph; cells: ReadonlyMap<string, Cell>; spans: ReadonlyMap<string, Cell>;
+  told: Record<string, DeemValue>; refused: string[]; plain?: true }
 // depth: how deep its first floor lies; up: whether what leaves a floor's run is laid above it first, or below.
-export interface Drawing { given?: Record<string, DeemValue>; depth?: number; up?: boolean }
+// counted: only whether it can be drawn is asked, so that a large floor, which always can be laid, is not.
+export interface Drawing { given?: Record<string, DeemValue>; depth?: number; up?: boolean; counted?: true }
 // goings: how ways go besides PlaceForms' own; laid: false for places that are never given positions.
 export interface PlaceMaking { goings?: Record<string, Going>; laid?: boolean }
 
@@ -52,7 +53,7 @@ export class PlaceTemplates {
     const alone = PlaceTemplates.nested({}, { [name]: { __no_id: true, shape: plain } });
     const { shape } = PlaceTemplates.generated(of, name, alone), form = PlaceForms.read(shape, of);
     for (const up of [true, false]) {
-      const { wrong } = this.made(form, { up });
+      const { wrong } = this.made(of, form, { up });
       if (wrong) { throw new Error(`${of}: ${wrong}`); }
     }
     return form;
@@ -62,7 +63,7 @@ export class PlaceTemplates {
     const plain = this.plains.get(template);
     if (!plain) { throw new Error(`${template} has no plain shape, for a life whose every draw of it is refused`); }
     const { drawn, refused, told } = this.tried(key, template, drawing);
-    return drawn ?? { ...this.made(plain, drawing), told, refused, plain: true };
+    return drawn ?? { ...this.made(key, plain, drawing), told, refused, plain: true };
   }
   // For its author: refused with every reason, where no draw of it will do.
   strict(key: string, template: string, drawing: Drawing = {}): PlaceDrawn {
@@ -85,7 +86,8 @@ export class PlaceTemplates {
         const made = PlaceTemplates.generated(again, template, this.setting, drawing.given);
         const { [PlaceTemplates.key]: shape, ...rest } = made;
         told = rest;
-        const { wrong, ...place } = this.made(PlaceForms.read(shape, `${template}.${PlaceTemplates.key}`), drawing);
+        const { wrong, ...place } = this.made(again, PlaceForms.read(shape, `${template}.${PlaceTemplates.key}`),
+          drawing);
         if (!wrong) { return { drawn: { ...place, told, refused }, refused, told }; }
         refused.push(wrong);
       } catch (e) { refused.push(PlaceTemplates.cause(e as Error)); }
@@ -100,13 +102,15 @@ export class PlaceTemplates {
     return `${lines.slice(n + 1).join(' ')} in ${lines[n]!.replace('Error evaluating expression: ', '')}`;
   }
   // A form as a place, and what is wrong with it.
-  private made(form: PlaceForm, { depth, up }: Drawing): Pick<PlaceDrawn, 'graph' | 'cells'> & { wrong?: string } {
-    const graph = PlaceTemplates.graph(form, { depth, goings: this.making.goings });
-    const wrong = PlaceChecks.wrong(graph, PlaceTemplates.promised(form)), none = new Map<string, Cell>();
-    if (wrong.length) { return { graph, cells: none, wrong: wrong.join('; ') }; }
-    if (this.making.laid === false) { return { graph, cells: none }; }
-    try { return { graph, cells: PlaceLaying.cells(graph, up) }; } catch (e) {
-      return { graph, cells: none, wrong: (e as Error).message };
+  private made(key: string, form: PlaceForm, { depth, up, counted }: Drawing):
+    Pick<PlaceDrawn, 'graph' | 'cells' | 'spans'> & { wrong?: string } {
+    const graph = PlaceLaying.sized(PlaceTemplates.graph(form, { depth, goings: this.making.goings }), key);
+    const wrong = PlaceChecks.wrong(graph, PlaceTemplates.promised(form));
+    const unlaid = { graph, cells: new Map<string, Cell>(), spans: new Map<string, Cell>() };
+    if (wrong.length) { return { ...unlaid, wrong: wrong.join('; ') }; }
+    if (this.making.laid === false) { return unlaid; }
+    try { return { graph, ...PlaceLaying.laid(graph, up, counted) }; } catch (e) {
+      return { ...unlaid, wrong: (e as Error).message };
     }
   }
   // Drawn by the key's own stream, with the forms beside the rules' functions (the rules import nothing above them, and
@@ -130,7 +134,8 @@ export class PlaceTemplates {
   // order they are walked, the short way through before what is off it.
   static graph(form: PlaceForm, { depth = 0, goings }: Pick<Drawing, 'depth'> & PlaceMaking = {}): PlaceGraph {
     const all = { ...PlaceForms.goings, ...goings };
-    const places = form.places.map(p => ({ id: PlaceForms.id(p.id, form.name), depth: p.depth + depth, role: p.role }));
+    const places = form.places.map(p => ({ id: PlaceForms.id(p.id, form.name), depth: p.depth + depth, role: p.role,
+      part: p.id || form.name, ...p.size ? { size: p.size } : {} }));
     const ways = [...form.run, ...form.off].map(w => this.way(form, w, all));
     const twice = ways.find((w, i) => ways.findIndex(x => x.id === w.id) < i);
     if (twice) { throw new Error(`Two ways from ${twice.a} to ${twice.b}`); }
