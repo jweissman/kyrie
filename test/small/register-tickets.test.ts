@@ -54,6 +54,11 @@ describe('the register as tickets', () => {
     const gone = map.features.flatMap(f => f.paths.filter(p => !held.has(p.replace(/\/+$/, ''))).map(p => `${f.id}: ${p}`));
     expect(gone).toEqual([]);
   });
+  it('says every spec that proves a met scenario, and not the last alone', () => {
+    const several = rows.find(r => r.id === 'OR-12764')!;
+    expect([several.state, several.status]).toEqual(['closed', 'met: test/features/interface/your-encyclopedia.pin.test.ts, '
+      + 'test/small/party-aside.test.ts, test/small/aim-met-said.test.ts']);
+  });
   it('says what a changed file could touch, and what is live there', () => {
     expect(RegisterTickets.touching('web/reader/stage/fight-moves.tsx', map).map(f => f.id)).toContain('fight');
     expect(RegisterTickets.touching('src/rules/spellcasting.ts', map).map(f => f.id)).toContain('spells');

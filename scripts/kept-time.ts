@@ -26,7 +26,9 @@ export class KeptTime {
     const out = new Map<string, Set<string>>();
     for (const f of files) {
       const aspect = f.path.split('/').at(-2)!;
-      for (const { spec } of f.scenarios) { if (spec) { out.set(spec, (out.get(spec) ?? new Set()).add(aspect)); } }
+      for (const { spec } of f.scenarios.flatMap(scenario => FeatureFiles.proofs(scenario))) {
+        if (spec) { out.set(spec, (out.get(spec) ?? new Set()).add(aspect)); }
+      }
     }
     return out;
   }
