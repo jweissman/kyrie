@@ -1494,8 +1494,21 @@ Feature: Dungeons and sites
       object of its size and make. Acceptance: a passage leads to another arena and back, by the key and by walking; a barrel
       struck slides, knocks over a stool and breaks, its pieces staying; an outlined thing shows how much is left of it; the
       same key and presses end the same with no page; how many bodies can move at once within a frame is measured and said
+    Rats: "put some little rats in there with him" (the owner, the same evening): six or eight, by the rules' own figures, that
+      keep to the walls, scatter, creep back and nip; he falls at none of a commoner's hit points, and wakes by the throne
     Status: open (31 Dec)
     When: M22-gamma, Game, before the mage of OR-13983
+
+  @OR-14147 @P2 @requirement
+  Scenario: A stair in the hall goes down into a dungeon, whose floors are the game's own
+    Wanted: "make a dungeon he can descend into" | the owner, 31 December
+      (asks/2026-12-31-the-map-asks-the-world.md; DR-683)
+    How: a bridge from the game's floor plans to the form an arena has, so that any floor of a life can be walked and looked over;
+      one floor first, then a stair down from each, by key. Acceptance: down and up again by stairs that meet; every way drawn
+      can be gone, on fifty floors; a floor is seen within a second of the stair; rats are there; no floor is stored on the site,
+      if the page can draw one in time
+    Status: open (31 Dec)
+    When: M22-gamma, Game and World, with OR-14145
 
   @OR-14144 @P3 @requirement
   Scenario: Whoever walks in the hall is a person, clothed and breathing, and a few others are there

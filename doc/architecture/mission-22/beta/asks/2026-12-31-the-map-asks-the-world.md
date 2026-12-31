@@ -22,6 +22,10 @@ And then:
 
 > Even if we don't integrate with real Kyrie scenes _immediately_ it seems like the survival/cartographer engine might have enough context on its own to handle `e` to interact (or just show flavor text/description of an item if no interaction -- but eg pressing `e` at the passage item should transport you to where the passage goes, but so should just walking over it) and pressing ` ` to deal damage. Incidentally that would be the reason to highlight mundane objects -- to show their hp and make them part of some crazy ragdoll physics magic-orb bullet hell
 
+Of the figure's run, twice mended, and of what comes next:
+
+> Left/right is marginally better maybe but it still looks a little strange; maybe he's too pitched forward (or not enough, it's kind of hard to tell what's off really here). But it's probably fine for now. Maybe we could go ahead and get interact/strike functions going and put some little rats in there with him; or else make a dungeon he can descend into etc
+
 ## The lead's reading
 
 Ruled on in DR-686. The rows, in the order they are worked: OR-14119 (the sword and the arenas), OR-14140 (each thing drawn has a
@@ -29,3 +33,4 @@ name and an outline), OR-14141 (what a shelf holds is asked of the world).
 The hall and its tree are the next arena of OR-14116.
 The wings are OR-14143, one at a time, the library first.
 The figure and the people are OR-14144; using, striking and what flies are OR-14145.
+The rats are OR-14145's, and the dungeon is OR-14147.
