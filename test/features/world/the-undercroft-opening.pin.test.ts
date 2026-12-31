@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'bun:test';
 import { Glanced } from '../../support/glanced';
-import { GoldRounds } from '../../support/gold-rounds';
+import { GoldWatch } from '../../support/gold-watch';
 import { OpeningBeats } from '../../../scripts/opening-beats';
 import { StockOpenings } from '../../../src/world/stock-openings';
 import { PlayTool } from '../../../src/cli/play-tool';
@@ -48,7 +48,7 @@ describe('the undercroft, opened in the reference country', () => {
     const played = async (words: string, roll?: 'pass' | 'fail') => {
       j.roll(roll);
       try { await j.play(words); } finally { j.roll(); }
-      const g = Glanced.of(j.session), b = GoldRounds.breach(j.campaign, g.glance, g.screen);
+      const g = Glanced.of(j.session), b = GoldWatch.breach(j.campaign, g.glance, g.screen);
       if (b) { broken.push(`${words}: ${b}`); }
     };
     expect(j.campaign.installations.some(i => i.id === 'undercroft')).toBe(true);

@@ -6,6 +6,7 @@ import { Canon } from '../../src/canon/canon';
 import { Depth } from '../../src/topology/depth';
 import { SkillReading } from '../../src/presentation/skill-reading';
 import { Crossings } from '../../test/support/crossings';
+import { LedWatch, type LedRead } from '../../test/support/led-watch';
 import { FirstHour } from '../../test/support/first-hour';
 import { HonestPlayer } from '../../test/support/honest-player';
 import { PageLacks } from './page-lacks';
@@ -31,10 +32,14 @@ import { SituationsMet, type Reached } from './situations-met';
 //   lacks     pages that show no way never taken where there is one, or no work where the aim is beyond the company
 //             (PageLacks): which, its move and its place;
 //   situations  of each situation of the library in its world, how far the life came with it (SituationsMet, OR-13850);
+//   broken    every breach of the gold's contract on its way: a round, a promise not kept, a stop unsaid
+//             (GoldWatch, OR-2430);
+//   toward    how far toward an adventure of its hex it came (Toward, OR-8125). A life of a country the corpus is
+//             counted on goes on for it past the moves its other readings are of;
 //   stopped   the page led nowhere before the moves were done; fell    the company did;
 //   asked     what an act there asked for that nobody of the company had, and at how many places.
 //   bun scripts/census/met.ts [--moves=120] [--callings=warrior,mage] [s0 s1 s4 …]   (a life to a line, as JSON)
-export interface Life {
+export interface Life extends Partial<LedRead> {
   life: string; moves: number; stopped?: string; fell?: true;
   // Observed in the pack, equipped, and spent in combat. Older kept lives have none of these readings.
   carried?: string[]; equipped?: string[]; usedInCombat?: string[];
@@ -56,7 +61,7 @@ export class Met {
   static async life(seed: string, calling: string, moves: number): Promise<Life> {
     const { s } = await FirstHour.made(calling, undefined, seed), c = s.campaign, h = new HonestPlayer(s);
     const foes = new Set<string>(), things = new Set<string>(), places = new Set<string>(), field = new Set<string>();
-    const sites = new Set<string>(), floors: Record<string, number> = {};
+    const sites = new Set<string>(), floors: Record<string, number> = {}, watch = new LedWatch(h);
     const cast = new Set<string>(), fieldCast = new Set<string>(), deeds: Record<string, number> = {};
     const carried = new Set<string>(), equipped = new Set<string>(), usedInCombat = new Set<string>();
     const asked = new Map<string, Set<string>>(), beside = new Set<string>(), trail: string[] = [];
@@ -70,7 +75,7 @@ export class Met {
       const led = lead ? `${lead.why}${lead.continues ? ' gold' : ''}` : 'none';
       const aim = screen.aims?.find(a => a.followed)?.id;
       lacks.push(...PageLacks.of(h.glanced).map(k => `${k} ${n} ${here}`));
-      stories.page(n, h.glanced);
+      stories.page(n, h.glanced); watch.page();
       if (!aim) { aimless++; } else if (!g.acts.some(a => a.continues)) {
         const why = Met.unled(g.continuance?.said);
         unled[why] = (unled[why] ?? 0) + 1;
@@ -84,7 +89,7 @@ export class Met {
       Met.packed(screen.items, { things, carried, equipped });
       for (const kind of Met.beside(c, h.glanced.screen.people.map(p => p.id))) { beside.add(kind); }
       const from = c.history.length, need = Crossings.need(h.glanced);
-      try { if (!await h.step()) { stopped = 'nothing led'; break; } } catch (e) { stopped = String(e).slice(0, 160); break; }
+      stopped = await LedWatch.step(h); if (stopped) { break; }
       const again = walk.after(need);
       if (c.world.one('at', 'party') !== here) { walked++; }
       if (again) { for (const [of, k] of [[crossed, led], [came, again.as]] as const) { of[k] = (of[k] ?? 0) + 1; } }
@@ -99,13 +104,14 @@ export class Met {
         if (met.size && e.combat.some(x => x.type === 'initiative')) { fights.push(`${n} ${[...met].join('+')}`); }
       }
     }
-    return { life: `${seed} ${calling}`, moves: n, ...stopped ? { stopped } : {}, ...c.running ? {} : { fell: true as const },
+    const met = { life: `${seed} ${calling}`, moves: n, ...stopped ? { stopped } : {}, ...c.running ? {} : { fell: true as const },
       foes: [...foes], fights, beside: [...beside], things: [...things],
       carried: [...carried], equipped: [...equipped], usedInCombat: [...usedInCombat], trail, unled, aimless,
       places: places.size, back: Object.values(came).reduce((a, b) => a + b, 0), crossed, came, walked, lacks,
       sites: [...sites], floors, deeds, situations: stories.reached,
       known: this.known(c), field: [...field], cast: [...cast], fieldCast: [...fieldCast],
       asked: Object.fromEntries([...asked].map(([k, at]) => [k, at.size])) };
+    return { ...met, ...await watch.read(seed, stopped) };
   }
   // The skills a page asked for that nobody in the company has, each with the places that asked.
   private static wanted(c: CampaignView, asked: Map<string, Set<string>>, here: string): void {
