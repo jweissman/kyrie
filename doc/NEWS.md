@@ -387,6 +387,8 @@ All of it, batch by batch, is in [the news of r5](architecture/mission-22/beta/n
 - **Code is read by its name** (OR-14087): `scripts/support outline <file>` and `show [<file>] <name>`; and AGENTS.md no longer asks
   for any guide to be read whole.
 - **Ruled on:** the king's messenger, from the throne to the fields (DR-689).
+- **The play server answers the newer MCP greeting at once** (protocol 2026-07-28), where it refused it and was asked three times
+  more; older clients greet it as before. The tunnel no longer looks for a sign-in page that is not there, so its log is quieter.
 
 ## Next to land
 
