@@ -1,3 +1,4 @@
+import '../../src/boot/preload';
 import { FloorPlanner, PlanInk, PlanRelief, StructurePlan, type FloorPlan, type Structure } from 'kyr-cartographer';
 import { existsSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { Floors } from '../../packages/kyr-cartographer/test/floors';
