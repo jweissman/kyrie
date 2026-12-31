@@ -45,7 +45,7 @@ The types of a member's arguments are not kept: Kyrie's typecheck reads every us
 | `bun run test:lang:corpus` | that, and the whole corpus linted (`bin/kyrie lint`, some three minutes): the contract Kyrie holds the language to |
 
 CI's job "the language" runs the first and the last. A spec whose subject is the language belongs in `test/`, importing
-nothing of Kyrie; its time is kept in `test/timings.json` (`bun run timings` in this folder).
+nothing of Kyrie; measure it with `bun test <file>` in this folder and add its measured time to `test/timings.json` by hand.
 
 ## The grammars, base first
 
