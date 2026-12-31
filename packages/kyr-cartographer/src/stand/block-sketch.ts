@@ -13,11 +13,13 @@ export class BlockSketch {
   readonly at = new Map<string, Box>();
   readonly doors: BlockDoor[] = [];
   private readonly yards: Box[] = [];
+  private readonly walled: Box[] = [];
   // The rooms that others have been put beyond, and the way that was.
   private readonly hubs: (readonly [string, Side])[] = [];
   constructor(readonly graph: StandGraph) {}
   room(id: string, at: Box): this { this.at.set(id, at); return this; }
   yard(at: Box): this { this.yards.push(at); return this; }
+  wall(at: Box): this { this.walled.push(at); return this; }
   // A door from one room to another, in the square of wall between them; and on through more of it.
   door(from: string, to: string, at: Point, more?: readonly Point[]): this {
     this.doors.push({ way: this.graph.way(from, to), at, from, ...more && { more } });
@@ -74,10 +76,11 @@ export class BlockSketch {
     return this;
   }
   // Another block among its rooms, moved so far.
-  with({ at, doors, yards = [] }: Block): this {
+  with({ at, doors, yards = [], walled = [] }: Block): this {
     for (const [id, box] of at) { this.at.set(id, box); }
     for (const door of doors) { this.doors.push(door); }
     for (const yard of yards) { this.yards.push(yard); }
+    for (const box of walled) { this.walled.push(box); }
     return this;
   }
   // What there was no wall for beyond a room, beside it instead, if there is ground.
@@ -101,13 +104,14 @@ export class BlockSketch {
     for (const [id, side] of this.hubs) {
       for (const k of this.graph.kids(id)) { if (!this.at.has(k) && this.graph.alone(k)) { this.beside(id, k, side); } }
     }
-    const boxes = [...this.at.values(), ...this.yards];
+    const boxes = [...this.at.values(), ...this.yards, ...this.walled];
     const [l, t, r, f] = boxes.reduce(([a, b, c, d], [x, y, w, h]) => [Math.min(a, x), Math.min(b, y),
       Math.max(c, x + w), Math.max(d, y + h)], [Infinity, Infinity, -Infinity, -Infinity]) as Four;
     return { first, size: [r - l, f - t],
       at: new Map([...this.at].map(([id, [x, y, w, h]]) => [id, [x - l, y - t, w, h]])),
       doors: this.doors.map(d => ({ ...d, at: [d.at[0] - l, d.at[1] - t],
         ...d.more && { more: d.more.map(([x, y]): Point => [x - l, y - t]) } })),
+      ...this.walled.length && { walled: this.walled.map(([x, y, w, h]): Box => [x - l, y - t, w, h]) },
       ...this.yards.length && { yards: this.yards.map(([x, y, w, h]): Box => [x - l, y - t, w, h]) } };
   }
   // Rooms in a row, as long together as they are asked to be: the name of each, where it begins, and its length.

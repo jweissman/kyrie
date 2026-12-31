@@ -59,6 +59,11 @@
       "look": "A pale wall goes about the shoulder of the mountain, with a great many roofs behind it and lights in the windows. The snow lies up to the wall. Through the gate there is grass.",
       "said": "They teach anybody who can walk that far. It is most of the lesson, my aunt used to say."
     },
+    "castle": {
+      "seen": "a square keep on the one hill",
+      "look": "One long wall goes about the only hill for miles, with a gate in it at the end of the road. A great square keep stands up behind the wall. A lookout is walking to and fro on the top of it, smaller than a wren.",
+      "said": "Say your name at the gate, and say it clearly. There is a man there who will write it in a book."
+    },
     "forge": {
       "seen": "a door in the side of a mountain",
       "look": "A door of dark metal stands in the bare side of the mountain, twice as high as it need be. The snow does not lie near it.",

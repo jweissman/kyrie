@@ -1,6 +1,7 @@
 import { BlockCourts } from './block-courts';
 import { BlockQuads } from './block-quads';
 import { BlockWalks } from './block-walks';
+import { BlockWards } from './block-wards';
 import { Dice } from '../relief/dice';
 import type { StandGraph } from './stand-graph';
 import type { Block } from './stand-types';
@@ -11,6 +12,8 @@ export class Blocks {
   private readonly used = new Set<string>();
   private readonly found = new Map<string, Block>();
   private constructor(private readonly graph: StandGraph, private readonly seed: number) {
+    const castle = BlockWards.of(graph, new Dice(seed * 5003 + 29));
+    if (castle) { this.take(castle); }
     const quads = this.quads();
     this.rings(); this.terraces(); this.gate(quads ? new Dice(seed * 6007 + 5).next() : 0);
     for (const id of graph.order.slice(1)) { this.suite(id); }

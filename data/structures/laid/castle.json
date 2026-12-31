@@ -1,0 +1,28 @@
+{
+  "id": "castle",
+  "kind": "castle",
+  "principle": "one wall about its wards, and the keep at their head",
+  "land": "forest",
+  "theme": "dungeon",
+  "wall": 1.35,
+  "thick": 0.7,
+  "foot": 2.1,
+  "laid": {
+    "about": "No record of one building but how to lay one of the kind (OR-13879, OR-13887): the pattern that draws it, in the file it is in, and what a module that names this calls a room of it, by the room's role, and a way of it, by its kind. Its bridges are drawn as raised, and are let down here, where there is a household within. The top of a keep is its leads, or the rooks' room where it has none.",
+    "patterns": "data/generation/great-places.json",
+    "place": "castle",
+    "called": {
+      "gate": "gate",
+      "ward": "ward",
+      "keep": "undercroft",
+      "solar": "solar",
+      "top": ["leads", "rookery"]
+    },
+    "ways": {
+      "crawl": "crawl"
+    },
+    "open": ["made"]
+  },
+  "rooms": [],
+  "ways": []
+}

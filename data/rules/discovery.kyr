@@ -36,6 +36,9 @@ Module discovery_rules "Reliable discovery and trusted reports" {
   // What a fact tells of where something is (a site named, a country rumoured beyond a march): known, the place is on
   // the company's map, as told, before it has been there or knows the way.
   Relation leadsTo(fact, place).
+  // A high place in a building that the country about it is seen from (the top of a castle's keep), and where the
+  // building stands in the country: what is seen from there is the country's to say (sights.kyrt).
+  Relation lookoutOver(place, place).
   // What a fact tells of where somebody is to be found (who at the inn is looking for work): known, and not stale, the
   // company knows where to look for them, as told, before it has met them.
   Relation tellsWhere(fact, group, place).

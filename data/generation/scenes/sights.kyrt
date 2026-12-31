@@ -1,19 +1,26 @@
 # sights: what is seen from a high place of wild country once it is climbed (src/world/region-sights.ts)
 // A Kyr template (see src/world/kyr-template.ts); what is seen is told by the writer, from where it lies and how far
 // off, and goes in as a Kyr string ({!told}, {!known}, {!way}, {!skyline}); {!seen} is when it can be seen from the
-// height {at} (its view above, the glass held, the sky clear). `saw` each sight {fact}, known from then on and
-// somewhere to set out toward ({to}); `site` a site's name and the way to it, for one who knows the old works or the
-// lie of the country; `beyond` something of the country over a march-stone, `within` of a province. Each says the
-// part of the view it is (view …: its bearing and how far off, {bearing} {reach}, and what is seen, {!place}; the name
-// it is known by, {!name}; the way, {!route}; what lies beyond, {!sky}), so that no client reads it from the words.
+// height {!at} (its view above, the glass held, the sky clear), and {!knows} who has a site's name from up there. The
+// height is `at` a place of the country, or, of the top of a building that stands in it, `near party`. `saw`
+// each sight {fact}, known from then on and somewhere to set out toward ({to}); `site` a site's name and the way to it,
+// for one who knows the old works or the lie of the country, or is told by whoever keeps watch there; `word` a site
+// past the edge of sight, that they tell of; `beyond` something of the country over a march-stone, `within` of a
+// province. Each says the part of the view it is (view …: its bearing and how far off, {bearing} {reach}, and what is
+// seen, {!place}; the name it is known by, {!name}; the way, {!route}; what lies beyond, {!sky}), so that no client
+// reads it from the words.
 --- saw
   Entity {fact}: fact {!told}.
   Initially Assert leadsTo({fact}, {to}).
-  Observe {fact}_seen at {at} as sign view sight {bearing} {reach} {!place} when {!seen} {!told} teaches {fact}.
+  Observe {fact}_seen {!at} as sign view sight {bearing} {reach} {!place} when {!seen} {!told} teaches {fact}.
 --- site
-  Observe {fact}_known at {at} as sign view known {!name} when {!seen} and not knows(party, {to}_named) and (capable(party, lore) or capable(party, wayfinding)) {!known} teaches {to}_named.
-  Observe {fact}_way at {at} as sign view way {!route} when {!seen} and not knows(party, {to}_found) {!way} teaches {to}_found.
+  Observe {fact}_known {!at} as sign view known {!name} when {!seen} and not knows(party, {to}_named){!knows} {!known} teaches {to}_named.
+  Observe {fact}_way {!at} as sign view way {!route} when {!seen} and not knows(party, {to}_found) {!way} teaches {to}_found.
+--- word
+  Entity {fact}: fact {!told}.
+  Initially Assert leadsTo({fact}, {to}).
+  Observe {fact}_told {!at} as sign when {!seen} {!told} teaches {fact}.
 --- beyond
-  Observe {fact}_beyond at {at} as sign view beyond {!sky} when {!seen} {!skyline}.
+  Observe {fact}_beyond {!at} as sign view beyond {!sky} when {!seen} {!skyline}.
 --- within
-  Observe {fact}_beyond at {at} as sign when {!seen} {!skyline}.
+  Observe {fact}_beyond {!at} as sign when {!seen} {!skyline}.

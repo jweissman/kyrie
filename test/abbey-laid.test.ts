@@ -1,71 +1,17 @@
 import { describe, expect, it } from 'bun:test';
-import { PlanChecks, PlanWalked, StructurePlan, StructureWalked, type Structure } from 'kyr-cartographer';
-import { NodeBundleSource } from '../src/campaign/node-bundle-source';
-import { DrawnWorld } from '../src/composition/drawn-world';
-import { ObservationText } from 'kyr-lang';
-import { ChartModel } from '../src/presentation/chart-model';
-import { FloorSheets } from '../src/presentation/floor-sheet';
-import { ScreenViews } from '../src/presentation/screen-views';
-import { Itineraries } from '../src/presentation/itinerary';
+import type { Structure } from 'kyr-cartographer';
+import { PlanTold } from '../src/frame/plan-told';
 import { Journey } from '../src/session/journey';
 import { PlaySession } from '../src/session/play-session';
 import { ModuleGraph } from '../src/topology/module-graph';
-import { LaidRecords, type Laying } from '../src/topology/laid-records';
+import type { Laying } from '../src/topology/laid-records';
 import { Structures } from '../src/topology/structures';
-import { ScreenModel } from '../src/ui/screen-model';
-import { WorldDrawings } from '../src/world/world-drawings';
-import { GeneratedWorld } from './support/generated';
+import { CastleLaid } from './support/castle-laid';
+import { Laid } from './support/laid';
 
 // A building that a country lays for itself (OR-13879): no file has the record of it. A forest country has an abbey on
 // a site of its own, which is laid by the country's key when the company first stands before its gate, and is then
 // walked, and its plan opened, as a building kept as a record is.
-class Laid {
-  static readonly source = NodeBundleSource.shared;
-  static async start(seed: string, kind: 'abbey' | 'academy'): Promise<{ s: PlaySession; site: string }> {
-    const drawn = { party: [{ name: 'Wenna', raceId: 'human', classId: 'warrior' }], origin: 'wanderer',
-      terrain: kind === 'abbey' ? 'forest' : 'mountain', standing: [`great-${kind}`], lazy: true as const };
-    const s = await DrawnWorld.start(seed, drawn, this.source);
-    const { placements } = await WorldDrawings.of(seed, this.source, DrawnWorld.options(drawn));
-    return { s, site: placements.find(p => p.scenario === `great-${kind}`)!.bindings[kind]! };
-  }
-  // Come to by the last of the roads to it: how far off it lies is no matter here.
-  static async come(s: PlaySession, site: string): Promise<void> {
-    GeneratedWorld.put(s, GeneratedWorld.path(s, site).at(-2)![1].replace('region__', ''));
-    await GeneratedWorld.travel(s, site);
-  }
-  static at({ campaign }: PlaySession): string { return campaign.world.one('at', 'party')!; }
-  static wrong(record: Structure): string[] {
-    return [...StructureWalked.wrong(record), ...[...new Set(record.rooms.map(r => r.floor ?? 0))].flatMap(floor => {
-      const plan = StructurePlan.of(record, { floor });
-      return [...PlanChecks.wrong(plan), ...PlanWalked.wrong(plan)];
-    })];
-  }
-  static records(s: PlaySession): Structure[] { return Object.values(s.campaign.module.laid ?? {}) as Structure[]; }
-  // The rooms gone through to one from another, by the record's own ways, and none that is hidden.
-  static through({ ways }: Structure, from: string, to: string): string[] {
-    const by = new Map([[from, [] as string[]]]);
-    for (const [room, before] of by) {
-      for (const w of ways) {
-        const next = w.state ? undefined : w.a === room ? w.b : w.b === room ? w.a : undefined;
-        if (next && !by.has(next)) { by.set(next, [...before, next]); }
-      }
-    }
-    return by.get(to)!;
-  }
-  // The country's own map, as the page has it from within: the marks upon it, and the hex that the company is at.
-  static country({ campaign }: PlaySession) { return ScreenModel.build(campaign).region!.land!; }
-  static how(kind: string): Promise<string> { return this.file(`data/structures/laid/${kind}.json`); }
-  static file(path: string): Promise<string> { return Laid.source.read(Laid.source.resolve(path)); }
-  static by(text: string, key: string): Promise<Structure> {
-    return LaidRecords.of(JSON.parse(text) as Laying, key, path => this.file(path));
-  }
-  static sheet({ campaign }: PlaySession) {
-    const { world, module } = campaign, screen = Itineraries.charted(campaign, ScreenModel.build(campaign));
-    const model = new ChartModel(world, 'party', ObservationText.presented(world));
-    return FloorSheets.of(module, ScreenViews.paged(campaign, screen).chart, id => model.floor(id));
-  }
-}
-
 describe('an abbey that a country lays', () => {
   it('is no part of the world until its gate is come to, and is then gone through as it is drawn', async () => {
     // A seed whose first country, of the two buildings of the forest, has this one (RegionStructures).
@@ -145,4 +91,44 @@ describe('an academy that a country lays', () => {
       expect(Object.keys(called).filter(word => !record.rooms.some(r => r.id === word))).toEqual([]);
     }
   }, 60_000);
+});
+
+describe('a castle that a country lays', () => {
+  it('has a gate where whoever comes in is written down, and a keep whose top shows the country', async () => {
+    const { s, site } = await Laid.start('ash', 'castle');
+    await Laid.come(s, site);
+    const kept = s.checkpoint(), by = CastleLaid.of(s);
+    expect([by.record.kind, Laid.wrong(by.record)]).toEqual(['castle', []]);
+    await by.j.play('Into the castle');
+    expect(by.told()).toContain('has stopped walking');
+    expect(await by.to('gate')).toContain('writes a line in his book');
+    expect([by.knows('written'), by.knows('unseen')]).toEqual([true, false]);
+    await by.j.play('Talk to', 'who keeps the castle');
+    // The keep is seen from the ward, and whoever is on the top of it knows them by now.
+    expect(await by.to('ward')).toContain('lifts a hand to you');
+    await by.to('solar');
+    await by.j.play('Talk to');
+    expect(by.told()).toContain('I had your names');
+    const before = by.led(), marked = by.marked(), top = await by.to('top');
+    expect(top).toContain('no bigger than a tray');
+    expect([...by.led()].filter(id => !before.has(id)).length).toBeGreaterThan(0);
+    // And it is on the map of the country, by its name.
+    expect(by.marked().filter(name => !marked.includes(name)).length).toBeGreaterThan(1);
+
+    // One room is the whole of that floor, and there is a plan of it still, with the floors under it.
+    expect(PlanTold.floor(Laid.screen(by.s))).toBe(true);
+
+    // The same castle, by the way that nobody watches: in at the foot of the bank, up through the floor of the keep.
+    const under = CastleLaid.of(PlaySession.resume(kept));
+    await under.j.play('Search', 'Into the foot of the keep');
+    expect(Laid.at(under.s)).toBe(under.rooms.get('keep')!);
+    expect([under.knows('written'), under.knows('unseen')]).toEqual([false, true]);
+    expect(Laid.sheet(under.s)!.plan.leaving.some(l => l.goes === 'down')).toBe(true);
+    await under.to('solar');
+    await under.j.play('Talk to', 'about the crawl under the wall');
+    expect(under.told()).toContain('My grandmother went out by it');
+    await under.to('top');
+    await under.j.play('Talk to');
+    expect(under.told()).toContain('I was watching the road');
+  }, 120_000);
 });

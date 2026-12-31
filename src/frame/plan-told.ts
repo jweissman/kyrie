@@ -10,9 +10,12 @@ export class PlanTold {
   static inside(screen: Screen): boolean {
     return !!screen.chart?.places.some(p => !p.external) && Floors.planned(screen);
   }
-  // Whether the plan of it is worth its mark on the rail: two rooms of it known at least, and light to see by.
+  // Whether the plan of it is worth its mark on the rail: two rooms of it known at least, or a room of a building that
+  // is a floor by itself (the top of a keep) and another floor come to; and light to see by.
   static floor(screen: Screen): boolean {
-    return PlanTold.inside(screen) && !screen.dark && screen.chart!.places.filter(p => !p.external).length > 1;
+    if (!PlanTold.inside(screen) || screen.dark) { return false; }
+    const { places, levels = [] } = screen.chart!;
+    return places.filter(p => !p.external).length > 1 || !!screen.place.planned && levels.length > 1;
   }
   static level(screen: Screen): string {
     return Floors.here(screen)?.title

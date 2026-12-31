@@ -1,0 +1,31 @@
+{
+  "version": 1,
+  "id": "great-castle",
+  "name": "The castle that keeps the marsh",
+  "kind": "adventure",
+  "instances": 1,
+  "places": {
+    "castle": { "site": ["castle"] },
+    "town": { "settlement": "near:castle" }
+  },
+  "modules": [
+    {
+      "id": "castle",
+      "bundle": "../situations/castle-road/module.json",
+      "imports": {
+        "party": "@party",
+        "land": "@castle.land",
+        "outside": "@castle",
+        "near": "@town.innkeeper"
+      }
+    }
+  ],
+  "hooks": [
+    {
+      "fact": "castle.stands",
+      "topic": "the castle at {castle}",
+      "channels": ["tavern", "road"]
+    }
+  ],
+  "lazy": true
+}

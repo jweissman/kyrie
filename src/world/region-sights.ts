@@ -21,52 +21,88 @@ import text from '../../data/generation/scenes/sights.kyrt' with { type: 'text' 
 // Through a spyglass, on a clear day, what lies past the edge of sight is seen too, and what is a long way off is
 // seen well enough to be known for what it is, and the way to it. Over a march, on a clear day, something of the
 // authored country beyond is seen (its skyline): a mountain hanging in the sky over the Corrow.
+//
+// The top of a castle's keep is such a place too (OR-13889), though it is a room of the castle's own, laid when the
+// castle is come to: whoever stands where the castle says that it `lookoutOver` the country has the view. A lookout is
+// there, who has the name of each site, and tells of the nearest one where none is in sight.
+interface Height { id: string; at: string; view: string; cell: number; kind?: string; besides: string[]; kept?: true }
 export class RegionSights {
   // The kind of thing that sees past the edge of sight from a height, in clear weather.
   static readonly glass = 'spyglass';
+  // The kinds of site with a lookout on the top of them.
+  static readonly kept = ['castle'];
   static readonly haze = ['foggy', 'misty', 'stormy', 'snowy', 'rainy'];
   static readonly template = KyrTemplates.parse(text);
   private static group(group: string, values: Record<string, string>): string[] {
     return KyrTemplates.group(this.template, group, values, 'sights');
   }
   static lines(region: Region): string[] {
-    const atlas = RegionGeography.atlas(region), land = atlas.land, q = JSON.stringify;
+    const { land } = RegionGeography.atlas(region), q = JSON.stringify;
     const kinds = region.calendar ? RegionWeather.kinds(region, region.calendar) : [];
     const hazy = kinds.filter(k => this.haze.includes(k));
     const clear = hazy.map(k => ` and not state(sky, weather_${k})`).join('');
-    const highs = [...atlas.zones.flatMap(zone => RegionZones.landmarks(region, zone).filter(l => l.view).map(l => ({
-      at: l.id, cell: l.cell, kind: l.kind, besides: RegionZones.rooms(region, zone) }))),
+    const places = this.places(region);
+    // A glass is a kind of thing in this country whether or not anyone here sells one (one bought elsewhere serves).
+    // A glass is a kind of thing in every country (declared with its open country: see RegionTracts).
+    return this.heights(region).flatMap(h => {
+      const sights = this.sighted(land, h, places.filter(p => !h.besides.includes(p.id)));
+      return [...sights.flatMap((s, k) => {
+        const glass = s.glass ? ` and holding(party, ${this.glass})` : '';
+        const seen = `${h.view}${glass}${s.far ? clear : ''}`, o = { id: `${h.id}_saw${k + 1}`, at: h.at, seen };
+        return [...this.group('saw', { fact: o.id, to: s.id, at: h.at, seen, told: q(this.told(s)),
+          bearing: s.bearing.replace('-', '_'), reach: Vantage.reach(s), place: q(`{${s.id}}`) }),
+          ...this.site(region, s, { ...o, ...h.kept && { kept: h.kept } }),
+          ...this.beyond(region, s, { ...o, seen: s.far ? seen : `${seen}${clear}` })];
+      }), ...h.kept ? this.word(region, h, new Set(sights.map(s => s.id))) : []];
+    });
+  }
+  private static heights(region: Region): Height[] {
+    return [...RegionGeography.atlas(region).zones.flatMap(zone => RegionZones.landmarks(region, zone)
+      .filter(l => l.view)
+      .map(({ id, cell, kind }) => this.own(id, { cell, kind, besides: RegionZones.rooms(region, zone) }))),
     ...region.settlements.filter(t => SettlementWriter.towered(t, region) && SettlementWriter.rooms(region, t).shrine)
-      .map(t => ({ at: `${t.id}_shrine`, cell: t.cell!, kind: 'tower', besides: [t.id] })),
+      .map(t => this.own(`${t.id}_shrine`, { cell: t.cell!, kind: 'tower', besides: [t.id] })),
     // A founding's own height (a fortress's gate-tower): climbed, it sees as a shrine's tower does. The reference
     // game's settlement is written as itself, never as its founding, so it has no such height (OR-772).
     ...region.settlements.flatMap((t, i) => {
-      const own = ReferenceSettlement.is(region, t) ? undefined : Foundings.of(region, i).place;
-      return own?.view ? [{ at: `${t.id}_${own.id}`, cell: t.cell!, kind: 'tower', besides: [t.id] }] : [];
-    })];
-    const places = this.places(region);
-    const lines = highs.flatMap(h => this.sighted(land, h, places.filter(p => !h.besides.includes(p.id)))
-      .flatMap((s, k) => {
-      const glass = s.glass ? ` and holding(party, ${this.glass})` : '';
-      const fact = `${h.at}_saw${k + 1}`, text = this.told(s), seen = `state(${h.at}_view, above)${glass}${s.far ? clear : ''}`;
-      return [...this.group('saw', { fact, to: s.id, at: h.at, seen, told: q(text), bearing: s.bearing.replace('-', '_'),
-        reach: Vantage.reach(s), place: q(`{${s.id}}`) }),
-        ...this.site(region, s, { id: fact, at: h.at, seen }),
-        ...this.beyond(region, s, { id: fact, at: h.at, seen: s.far ? seen : `${seen}${clear}` })];
-    }));
-    // A glass is a kind of thing in this country whether or not anyone here sells one (one bought elsewhere serves).
-    // A glass is a kind of thing in every country (declared with its open country: see RegionTracts).
-    return lines;
+      const founded = ReferenceSettlement.is(region, t) ? undefined : Foundings.of(region, i).place;
+      return founded?.view ? [this.own(`${t.id}_${founded.id}`, { cell: t.cell!, kind: 'tower', besides: [t.id] })] : [];
+    }),
+    ...region.sites.filter(s => s.cell !== undefined && this.kept.includes(s.kind)).map(({ id, cell }): Height => ({ id,
+      at: 'near party', view: `at(party, ?top) and lookoutOver(?top, ${id})`, cell: cell!, kind: 'tower', besides: [id],
+      kept: true }))];
+  }
+  private static own(id: string, of: Pick<Height, 'cell' | 'kind' | 'besides'>): Height {
+    return { id, at: `at ${id}`, view: `state(${id}_view, above)`, ...of };
+  }
+  // The nearest site there is, where none can be seen from a height that has a lookout.
+  private static word(region: Region, { id, at, view, cell }: Height, seen: ReadonlySet<string>): string[] {
+    const { land: { width: W } } = RegionGeography.atlas(region), q = JSON.stringify;
+    const others = region.sites.filter(s => s.id !== id && s.cell !== undefined);
+    if (others.some(s => seen.has(s.id))) { return []; }
+    const far = others.map((s): Sighting => {
+      const dx = s.cell! % W - cell % W, dy = Math.floor(s.cell! / W) - Math.floor(cell / W);
+      return { id: s.id, cell: s.cell!, bearing: Vantage.bearing(dx, dy), far: false, glass: false,
+        distance: Math.hypot(dx, dy) };
+    }).sort((a, b) => a.distance - b.distance || (a.id < b.id ? -1 : 1))[0];
+    if (!far) { return []; }
+    const o = { id: `${id}_word`, at, seen: view };
+    return [...this.group('word', { fact: o.id, to: far.id, at, seen: view,
+      told: q(`The lookout points to the ${far.bearing}, past anything that you can see: {${far.id}} is there.`) }),
+      ...this.site(region, far, { ...o, kept: true })];
   }
   // A site seen from up there is known for what it is by one who knows the old works or the lie of the country: its
   // name, as the folk would tell it. Not far off, the way to it can be seen from up there, as the innkeeper would
   // tell it, landmark by landmark (see RegionSites.way): somewhere to set out for, all the way.
-  private static site(region: Region, s: Sighting, o: { id: string; at: string; seen: string }): string[] {
+  private static site(region: Region, s: Sighting, o: { id: string; at: string; seen: string; kept?: true }): string[] {
     const seat = RegionGeography.seats(region).find(x => x.site.id === s.id), { id, at } = o, q = JSON.stringify;
     if (!seat) { return []; }
     // A long way off, only the glass shows it well enough (past the edge of sight, it is seen through the glass only).
     const seen = `${o.seen}${s.far && !s.glass ? ` and holding(party, ${this.glass})` : ''}`;
-    return this.group('site', { fact: id, at, to: s.id, seen, known: q(`You know it by its look: that is ${seat.site.name}.`),
+    const known = o.kept ? `The lookout has a name for what lies to the ${s.bearing}: that is ${seat.site.name}.`
+      : `You know it by its look: that is ${seat.site.name}.`;
+    return this.group('site', { fact: id, at, to: s.id, seen, known: q(known),
+      knows: o.kept ? '' : ' and (capable(party, lore) or capable(party, wayfinding))',
       name: q(seat.site.name), way: q(RegionSites.way(seat, region)), route: q(RegionSites.route(seat, region)) });
   }
   // Over a march-stone seen from up there, something of the country beyond it, when its authors give it a skyline;

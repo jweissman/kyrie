@@ -1,0 +1,76 @@
+Module great_castle "The castle that keeps the marsh" {
+  Description "A castle stands on the one hill in the marsh, with one wall about it and a great square keep at its head. The road goes up to its gate.".
+  Entity party: group "Your company".
+  Place land "The wild it stands in" is wilderness.
+  Place outside "The end of the castle's road" is room outdoors.
+  Entity near: group "Somebody of the nearest town".
+
+  Place house "the castle" is site within land.
+
+  // ── The way that is watched ──────────────────────────────────────────────────────────────────────
+  Person serjeant "Someone" at gate {
+    Role "the serjeant of the gate, with a book open on a barrel". Peaceable. Pronouns he. Manner stoic.
+    Greets "'You are in the book,' says {serjeant}. 'That means that you can go anywhere in the wall. It means that we count you at night, as well.'".
+    Greets again "{serjeant} finds your line in the book with his thumb, and nods.".
+  }
+  // Nobody goes in by the gate but he sees them and speaks to them, and the word of it goes up before them.
+  Entity written: fact "The serjeant of the gate has written your company in his book. Word of you has gone up to the keep.".
+  Rule seen_in at gate when at(party, gate) and able(serjeant) and not knows(party, written) and not knows(party, unseen) once says "'Stand there, if you please.' {serjeant} looks at each of you in turn, and at your boots, and writes a line in his book. Then he puts his head out at the back and calls. You hear the call taken up, farther in, and farther in again." said by serjeant teaches written { }
+  Rule seen_late at gate when at(party, gate) and able(serjeant) and not knows(party, written) and knows(party, unseen) once says "{serjeant} turns round. You have come to him from the inside. He looks at his book, and turns back a page, and looks at you. 'I have been eleven years at this gate,' he says, and writes you in." said by serjeant teaches written { }
+  Topic goes_up with serjeant "Ask {serjeant} who keeps the castle" when true once {
+    Says "'{castellan} does. She is in the keep, up two stairs, and she has your names by now,' says {serjeant}. 'Go on to the top while you are there. Everybody should see it once. You will know then why anybody troubled to build this.'".
+    On discuss { Assert knows(actor, top_told). }
+  }
+  Entity top_told: fact "From the top of the keep the whole country round is seen. {castellan} has her room under it, up two stairs.".
+  Objective climb when knows(party, top_told) and not been(party, top) until been(party, top) toward top "Go up to the top of the keep.".
+
+  // ── The way that is not ──────────────────────────────────────────────────────────────────────────
+  // It goes from the foot of the keep, under the ward and the wall, to the foot of the bank before the gate.
+  Observe crawl_air at outside as sign when not knows(party, crawl_found) "Farther along the bank the nettles lean out from the foot of the wall, as if something breathed on them. The place would bear searching.".
+  Observe crawl_seen at outside when searched(party, outside) and not knows(party, crawl_found) "Behind the nettles is a hole with a lintel, no higher than a table. The stone of the sill is worn. It goes in under the wall." teaches crawl_found.
+  // Whoever is at the foot of the keep and in nobody's book has come by it.
+  Entity unseen: fact "You came into the castle by the crawl under its wall, and nobody has written you down.".
+  Rule came_under at keep when at(party, keep) and not knows(party, written) once says "You come up through the floor among barrels. Overhead somebody walks across a room, and stops, and walks back. Nobody has called out." teaches unseen { }
+
+  // ── The keep, that is seen from everywhere ───────────────────────────────────────────────────────
+  Query open_to_keep(p: place) means within(p, house) and not indoors(p) and not at(party, ward) and not at(party, top).
+  Observe keep_known at ?p when at(party, ?p) and open_to_keep(?p) and knows(party, written) "The keep stands up over every roof, square and grey. The lookout on the top of it lifts a hand to you.".
+  Observe keep_unknown at ?p when at(party, ?p) and open_to_keep(?p) and not knows(party, written) "The keep stands up over every roof, square and grey. The lookout on the top of it has stopped walking.".
+
+  Person castellan "Someone" at solar {
+    Role "the castellan, with the keys of the castle on the table before her". Peaceable. Pronouns she. Manner compassionate.
+    Greets "'I had your names before you were over the ward,' says {castellan}. There are cups out already, one for each of you. 'Sit. Nobody comes up two stairs in this place without being thirsty.'" when knows(party, written) and not knows(party, unseen).
+    Greets "{castellan} looks up, and then at the window, and then at you. 'Nobody called,' she says. 'So there is nobody here, and I may say what I like. Sit down.'".
+    Greets again "{castellan} moves the keys along the table, to make room for your elbows.".
+  }
+  Topic crawl_told with castellan "Tell {castellan} about the crawl under the wall" when knows(actor, crawl_found) once {
+    Says "'I know it,' says {castellan}. 'My grandmother went out by it in the ninth month of the siege, with a lamp and one shoe. She came back along the dyke with four hundred people behind her. I have it swept every spring. I have never told {serjeant}.'".
+    On discuss { Assert knows(actor, grandmother). Increase standingWith(castellan, actor) by 1. }
+  }
+  Entity grandmother: fact "The castellan's grandmother went out by the crawl in the ninth month of a siege, and came back along the dyke with four hundred people behind her.".
+
+  // ── The top of it ────────────────────────────────────────────────────────────────────────────────
+  // What is seen from there is the country's to say (sights.kyrt, `over`).
+  Initially Assert lookoutOver(top, outside).
+  Person lookout "Someone" at top {
+    Role "the lookout, with his back to you and his eyes on the country". Peaceable. Pronouns he. Manner stoic.
+    Greets "'I watched you all the way up the road,' says {lookout}. 'You stopped twice. I would have, too.'" when knows(party, written).
+    Greets "'You did not come by the road,' says {lookout}, without turning round. 'I was watching the road.'".
+    Greets again "{lookout} moves along the wall, so that you can lean on it.".
+  }
+  Topic lit with lookout "Ask {lookout} what he is looking for" when true once {
+    Says "'Smoke, by day. By night, a light where there was none, or none where there was one,' says {lookout}. 'It is the second that I mind. There is a farm by the river. I do not know who they are. They put their lamp out at ten, and I say good night to them.'".
+    On discuss { Assert knows(actor, lamp). }
+  }
+  Entity lamp: fact "The lookout on the keep says good night to a farm by the river when it puts out its lamp. He does not know who lives there.".
+
+  Observe gate_scene at gate when true "The way in goes under two teeth of iron, and between two walls with slits in them. A lamp burns here by day.".
+  Observe ward_known at ward when knows(party, written) "The ward is trodden earth, with everything built against its wall, and somebody is teaching a child to ride in it. The keep stands over all of it, square and grey. The lookout on the top lifts a hand to you.".
+  Observe ward_unknown at ward when not knows(party, written) "The ward is trodden earth, with everything built against its wall, and somebody is teaching a child to ride in it. The keep stands over all of it, square and grey. The lookout on the top has stopped walking.".
+  Observe top_scene at top when true "The wind does not stop up here, and there is a great deal of sky. The castle lies under you, no bigger than a tray, with the people going about on it.".
+
+  Topic near_after with near "Tell {near} about the top of the keep" when been(actor, top) once {
+    Says "'I went up when I was six, on my father's back,' says {near}. 'I looked for our house, and I could not find it, and I cried. He said: it is still there. It is only that you are seeing everybody else's as well.'".
+    On discuss { Increase standingWith(near, actor) by 1. }
+  }
+}

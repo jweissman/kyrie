@@ -663,13 +663,17 @@ in for a journey, and raise the country's map over the first room. Neither a roo
 
 **A building that a country lays for itself** (OR-13879). A situation may name a file of `data/structures/laid` in its
 `source` instead of a record. The file says how one of a kind is laid: the patterns, the place among them, and `called`,
-the word the situation has for the first room of each role. The rooms in `called` are the only ones the situation may
-speak of; the rest are there under the names they were drawn by. Each installation has one of its own by its key, which
-a game kept has too.
+the word the situation has for the first room of each role (or of the first of several roles, where a draw may have one
+or another). `ways` has its word for the first way of a kind, as a castle's `crawl`: then `crawl_found` is the fact that
+finds it. `open` names what stands open here though it was drawn shut, as a bridge that is let down by day. The rooms and
+ways so called are the only ones the situation may speak of; the rest are there under the names they were drawn by. Each
+installation has one of its own by its key, which a game kept has too.
 
 - A country should not pay for a building nobody has come to. Write its road as a situation of its own, and let that
   one `Stage` the building `when at(party, outside)`. `data/situations/abbey-road` and `great-abbey` are the example,
-  and `academy-road` and `great-academy` the next.
+  `academy-road` and `great-academy` the next, and `castle-road` and `great-castle` the one with two ways in.
+- A room that the country is seen from says so: `Initially Assert lookoutOver(top, outside).` What is seen is the
+  country's to write, for a kind of site that has a lookout (`RegionSights.kept`).
 - The rules for a building kept as a record hold here too: `house` is a `site`, and `outside` is where its gate opens.
 - A row of `landStructure` with no story to it needs no endings.
 

@@ -44,9 +44,9 @@ export class StoodWays {
     return StoodLines.box([l, t, Math.max(px, qx) + hx - l, Math.max(py, qy) + hy - t])
       .map(([x, y]): Point => [StoodLines.near(x), StoodLines.near(y)]);
   }
-  static stair({ way: { id, name, a, b, state, seen }, at, down }: StoodStair): StructureWay {
+  static stair({ way: { id, name, a, b, crawl, state, seen }, at, down }: StoodStair): StructureWay {
     const line = StoodLines.box(at);
-    return { id, name, a, b, kind: 'steps', mouth: [line, line], down, ...state && { state }, ...seen && { seen } };
+    return { id, name, a, ...b !== undefined && { b }, kind: crawl ? 'crawl' : 'steps', mouth: [line, line], down, ...state && { state }, ...seen && { seen } };
   }
   // The way in, at the foot of the first room.
   static gate(name: string, room: string, [x, y, w, h]: readonly [number, number, number, number]): StructureWay {
