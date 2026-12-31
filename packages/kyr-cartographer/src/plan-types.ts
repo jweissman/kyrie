@@ -11,8 +11,8 @@ export type Side = 0 | 1 | 2 | 3;
 
 // What the whole of it is made in: laid by masons, cut in the rock, or never made at all.
 export type Made = 'built' | 'cut' | 'cave';
-export type RoomUse = 'plain' | 'stair' | 'hall' | 'gallery' | 'chapel' | 'tomb' | 'cell' | 'store' | 'cache' | 'leader'
-  | 'guard' | 'camp' | 'work' | 'books' | 'pool' | 'den';
+// What a room is for, in the words of whoever asks (UseBook).
+export type RoomUse = string;
 export type RoomShape = 'square' | 'cut' | 'round' | 'cross' | 'apse' | 'ell' | 'cave';
 export type WayKind = 'passage' | 'arch' | 'door' | 'gate' | 'crawl' | 'steps';
 export type Shut = 'hidden' | 'locked' | 'barred';

@@ -1,17 +1,16 @@
 import { Chance } from '../src/chance';
 import { FloorPlanner, type AskedWay, type Degree, type FloorPlan, type Made, type PlanAsked, type Point,
-  type RoomUse, type Shut, type WayKind } from '../src/index';
-import { RoomUses } from '../src/room-uses';
+  type Shut, type UseBook, type WayKind } from '../src/index';
+import { BathHouse } from './use-book';
 
 // Floors asked for by chance, harder than anybody would write: rooms strewn over their cells with gaps between, a way
 // to each from another, and more ways besides between any two, near or far, some shut and some found only later.
 export class Floors {
-  static readonly uses = Object.keys(RoomUses.all) as RoomUse[];
-  static asked(n: number): PlanAsked {
+  static asked(n: number, { uses }: UseBook = BathHouse.book): PlanAsked {
     const seed = `floor ${n}`, c = new Chance(seed), across = c.whole('across', 2, 4), down = c.whole('down', 2, 4);
     const cells = Array.from({ length: across * down }, (_, i): Point => [i % across, Math.floor(i / across)])
       .filter((_, i) => i < 2 || c.of(`cell ${i}`) < 0.75);
-    const places = cells.map((at, i) => ({ id: `r${i}`, at, use: c.pick(`use ${i}`, this.uses),
+    const places = cells.map((at, i) => ({ id: `r${i}`, at, use: c.pick(`use ${i}`, Object.keys(uses)),
       ...i > 2 && c.of(`later ${i}`) < 0.25 ? { later: c.whole(`time ${i}`, 1, 3) } : {},
       ...c.of(`has ${i}`) < 0.2 ? { has: [{ id: `hoard ${i}`, kind: 'chest' as const }] } : {} }));
     const last = places.length - 1;
@@ -36,9 +35,9 @@ export class Floors {
   }
   // Both laid out: as it was, and as it is, which is the same for each of its befores and is laid once.
   static kept(n: number, later: number): [was: FloorPlan, now: FloorPlan] {
-    const now = this.laid.get(n) ?? FloorPlanner.plan(this.asked(n));
+    const now = this.laid.get(n) ?? FloorPlanner.plan(this.asked(n), BathHouse.book);
     this.laid.set(n, now);
-    return [FloorPlanner.plan(this.before(this.asked(n), later)), now];
+    return [FloorPlanner.plan(this.before(this.asked(n), later), BathHouse.book), now];
   }
   private static readonly laid = new Map<number, FloorPlan>();
 }

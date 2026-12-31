@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'bun:test';
 import { FloorPlanner, PlanKnown, PlanWalked, StructureWalked, type Point, type WalkedStructure } from '../src/index';
 import { Floors } from './floors';
+import { BathHouse } from './use-book';
 
 // A court with a shrine in the middle of it, a hall beside it and a cellar under the hall.
 class Shrine {
@@ -49,7 +50,7 @@ describe('a building walked', () => {
   });
 });
 describe('a floor walked as it is painted', () => {
-  const plan = FloorPlanner.plan(Floors.asked(52));
+  const plan = FloorPlanner.plan(Floors.asked(52), BathHouse.book);
   it('has a way that goes over another, and nobody turns from the one to the other there', () => {
     expect(plan.ways.some(w => w.over.length)).toBe(true);
     expect(PlanWalked.wrong(plan)).toEqual([]);

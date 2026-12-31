@@ -1,21 +1,23 @@
 import type { FloorLaying } from './floor-laying';
 import { Furnisher } from './furnisher';
 import type { Lying, PlanRoom } from './plan-types';
+import { UseBooks } from './use-book';
 
 // How the floor lies on every square: whole, or worn where most have walked, or cracked and gone in patches where it is
 // old, and under water where that has come in.
 export class FloorWear {
   // The squares under water: in a room made to hold it, all but a walk about the edge; in a wet one, where it lies low.
   static wet(laying: FloorLaying, rooms: readonly PlanRoom[]): Set<number> {
-    const { asked, ground, leaving, chance } = laying, out = new Set<number>(), [ox, oy] = ground.from;
+    const { asked, ground, leaving, chance, book } = laying, out = new Set<number>(), [ox, oy] = ground.from;
     for (const room of rooms) {
       const wet = asked.places.find(p => p.id === room.id)!.wet ?? asked.wet, doors = Furnisher.doors(room, laying);
       const holes = leaving.filter(l => l.inside && l.room === room.id).map(l => ground.square(l.at[0], l.at[1]));
+      const { floods } = UseBooks.of(book, room.use);
       const [x, y, w, h] = room.at, dry = new Set([...doors, ...holes].flatMap(d => ground.round(d)));
       for (const s of room.squares) {
         const i = ground.x(s), j = ground.y(s);
         const u = (i + 0.5 - x - w / 2) / (w / 2 - 0.9), v = (j + 0.5 - y - h / 2) / (h / 2 - 0.9);
-        const low = room.use === 'pool' ? u * u + v * v < 1
+        const low = floods ? u * u + v * v < 1
           : chance.field(i - ox, j - oy, { across: 4, which: 7 }) < wet * 0.13;
         if (low && !dry.has(s)) { out.add(s); }
       }

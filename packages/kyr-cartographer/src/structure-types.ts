@@ -7,7 +7,7 @@ import type { Box, FixtureKind, Made, Point, RoomUse, Side, WayKind } from './pl
 export type StructureTheme = 'manor' | 'works' | 'palace' | 'garden' | 'dusk' | 'night' | 'mossed' | 'sandstone' | 'ice'
   | 'basalt' | 'coral' | 'temple' | 'arena' | 'dungeon' | 'institute' | 'arcology';
 export type StructureLand = 'under' | 'forest' | 'desert' | 'snow' | 'ash' | 'shore';
-export type StructureUse = RoomUse | 'garden' | 'rest';
+export type StructureUse = RoomUse;
 // What a room is finished in, where that is not as the rest of its building is: dressed stone, pale and high; boards;
 // limewash over scrubbed flags; red tiles; a pattern of two stones; small setts; or rough stone with little light.
 export type StructureFinish = 'fair' | 'boards' | 'lime' | 'tiles' | 'paving' | 'setts' | 'rough';

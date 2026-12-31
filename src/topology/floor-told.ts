@@ -1,9 +1,10 @@
-import type { Degree, FixtureKind, Made, RoomUse } from 'kyr-cartographer';
+import type { Degree, FixtureKind, Made } from 'kyr-cartographer';
 import type { Module } from 'kyr-lang';
 import { HexBoundary } from '../hex-boundary';
 import { FloorPlans, type FloorHints } from './floor-plans';
 import { Depth } from './depth';
 import type { GraphWay } from './place-graph';
+import type { RoomUse } from './room-uses';
 
 // What a module says of its rooms, by the room.
 interface Said { ground: Map<string, RoomUse>; cache: Set<string>; leader: Set<string>; camp: Set<string>;

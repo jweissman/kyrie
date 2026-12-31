@@ -3,7 +3,7 @@ import { Ground } from './ground';
 import type { Box, FixtureKind, PlanFixture, PlanRoom, Point, Side } from './plan-types';
 import { PlanSolids } from './plan-solids';
 import { PlanWalls } from './plan-walls';
-import type { Piece } from './room-uses';
+import type { Piece } from './use-book';
 import type { StructureThing } from './structure-types';
 
 // How far a thing stands from the room's head, and how far across; how much of each it takes; and the side it faces,
