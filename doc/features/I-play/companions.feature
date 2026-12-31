@@ -626,7 +626,7 @@ Feature: Companions and hirelings
       whether to continue together" | a review the owner passed on, 31 December (DR-656)
     Spec: test/borrowed-coat.test.ts
     In: somebody hired who will not have the dead robbed
-    Test: asks it in the vault, and his answers lead there before the gathering up
+    Test: asks it in the vault, on the page itself, with the leaving and the gathering up both there to do
     Test: left what he wears, he stays for nothing and for good, and the priest has a bed for whoever left it
     Test: robbed with the rest, he gives his wage back at the top of the steps, and is won back by what is given back
     Test: taken, may be put back while the company is still down there
@@ -642,6 +642,18 @@ Feature: Companions and hirelings
       they will not go), drawn for the life and by the ground. Acceptance: of a dozen drawn lives that hire, no two in a
       row meet the same one first
     Status: open (31 Dec)
+    When: M22-beta, Game
+
+  @OR-14044 @P1 @defect
+  Scenario: What one of the company asks is said on the page, and what it may be answered with stands there
+    Wanted: Found walking the page of talirawe, 31 December: in the founder's vault "Leave the founder what he wears" stood
+      first of the rows with no word of who asked it; her words were held for a look, and the other answer and the
+      silver itself had given their places to a stair
+    Spec: test/borrowed-coat.test.ts
+    In: somebody hired who will not have the dead robbed
+    Test: asks it in the vault, on the page itself, with the leaving and the gathering up both there to do
+    Status: closed (31 Dec): an asker's words are told whatever else the place has to say (AskedAbout), for every favour as
+      for this; their answers, and what lies there to take, give their rows to no way on (RestingPage.stays)
     When: M22-beta, Game
 
   @OR-14043 @P1 @requirement

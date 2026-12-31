@@ -1,6 +1,8 @@
 import { describe, expect, it } from 'bun:test';
 import { TinyCrypt } from './support/tiny-crypt';
 import type { Tiny } from './support/tiny';
+import { Atlas } from './support/atlas';
+import { Typography } from '../src/presentation/typography';
 
 // What somebody hired wants against what the company came down for (OR-14041, DR-656; data/situations/borrowed-coat,
 // staged by the village's own Kyr in the founder's vault): his best thing left on him, or taken; and what is done is
@@ -22,6 +24,12 @@ class Coat {
   static has(t: Tiny): boolean { return t.journey.holds('carries', 'party', thing); }
   static coin(t: Tiny): number { return t.journey.measure('quantity', 'party', 'gold'); }
   static told(t: Tiny): string { return (t.leaf.exchange?.lines ?? []).map(l => l.text).join(' '); }
+  // What the page tells of the place, held for no look, and its rows.
+  static page(t: Tiny): { told: string; rows: string[] } {
+    const place = Atlas.question(t).place!;
+    return { told: t.leaf.glanced!.situation.map(l => Typography.curl(l)).join(' '),
+      rows: place.rows.map(r => r.label.split(' · ')[0]!) };
+  }
   static async gather(t: Tiny): Promise<Tiny> {
     await t.perform(t.campaign.offered().find(o => o.schema === 'take_pile')!.id);
     return t;
@@ -29,10 +37,11 @@ class Coat {
 }
 
 describe('somebody hired who will not have the dead robbed', () => {
-  it('asks it in the vault, and his answers lead there before the gathering up', async () => {
+  it('asks it in the vault, on the page itself, with the leaving and the gathering up both there to do', async () => {
     const t = await Coat.down();
-    expect(t.journey.seen()).toContain("'Take the silver. Leave him the founder's iron ring.");
-    expect(t.glance.acts.slice(0, 2).map(a => a.label.split(' · ')[0])).toEqual([leave, promise]);
+    expect(Coat.page(t).told).toContain('‘Take the silver. Leave him the founder’s iron ring.');
+    expect(Coat.page(t).rows).toEqual(expect.arrayContaining([leave, 'Gather up what lies here']));
+    expect(t.journey.offers(promise)).toBe(false);
     // And no favour of his is asked on top of it (talirawe's had asked an hour at a wall two rooms on).
     expect(t.journey.measure('favourNext', 'clock')).toBeGreaterThanOrEqual(t.campaign.elapsed + 30);
   });
@@ -70,10 +79,11 @@ describe('somebody hired who will not have the dead robbed', () => {
     expect([Coat.has(t), Coat.along(t), Coat.coin(t)]).toEqual([false, true, 0]);
   });
   it('promised that it will not be sold, he lets it be worn, and goes if it is', async () => {
-    const t = await Coat.down();
+    const t = await Coat.gather(await Coat.down());
+    // The two answers left, side by side on the page.
+    expect(Coat.page(t).rows).toEqual(expect.arrayContaining([promise, 'Put it back, and ask Hob to stay']));
     await t.play(promise);
     expect(t.journey.latest).toContain('Do not let me see it on a counter.');
-    await Coat.gather(t);
     await t.play(...Coat.up, 'To the green', 'To the gate');
     expect([Coat.has(t), Coat.along(t)]).toEqual([true, true]);
     expect(t.journey.latest).toContain('Hob puts a hand over the founder\'s iron ring on the counter. \'Not that.\'');

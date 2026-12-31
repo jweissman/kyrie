@@ -8,7 +8,7 @@ import { HeldActs } from '../presentation/held-acts';
 import { Obligations } from '../presentation/obligations';
 import { PerkAsked } from '../presentation/perk-asked';
 import { Promotion } from '../presentation/promotion';
-import type { Tier } from '../presentation/glance-types';
+import type { Tier, Why } from '../presentation/glance-types';
 import { DoableJourneys } from '../presentation/doable-journeys';
 import type { MenuNode } from './menu-tree';
 import { PlaceMarks } from './place-marks';
@@ -101,11 +101,23 @@ export class RestingPage {
     });
   }
   // What gives its place among the four to nothing: the aim's gold or its way at a risk, what it waits on done here,
-  // a danger, what will not wait, whoever has something new to say, an act begun here, and what pulls next once an aim
-  // is seen through (Pulled).
+  // a danger, what will not wait, whoever has something new to say, an act begun here, each answer to what one of the
+  // company asks here, and what pulls next once an aim is seen through (Pulled).
   stays(c: Choice): boolean {
     return ['gold', 'red'].includes(this.tone(c) ?? '') || c === this.pressing || c === this.word
-      || c === this.advance || this.risked(c) || this.begun(c) || Pulled.is(this.frame, c);
+      || c === this.advance || this.risked(c) || this.begun(c) || this.answers.includes(c) || Pulled.is(this.frame, c);
+  }
+  // The answers to what one of the company asks here, led side by side, and what lies here to be taken, which is the
+  // other answer where it is a dead man's silver: a stair had the place of each in turn (OR-14044).
+  private get answers(): readonly Choice[] {
+    return this.once('answers', () => {
+      const own = this.whose('favour', 'ends');
+      return own.length ? [...own, ...this.whose('spoils').slice(0, 1)] : [];
+    });
+  }
+  private whose(...whys: Why[]): Choice[] {
+    return (this.frame.leaf.glance?.offer?.primary ?? [])
+      .flatMap((o, i) => (whys.every(w => o.whys?.includes(w)) ? this.led[i]!.slice(0, 1) : []));
   }
   // Whether the company stands in a room of a site.
   get within(): boolean { return this.frame.screen.path.some(p => p.kind === 'site'); }

@@ -1,4 +1,4 @@
-import { ContestedOpening } from '../process';
+import { ContestedOpening, Processes } from '../process';
 import { EntityIndex, Delta } from 'kyr-lang';
 import { Undertakings } from './undertakings';
 import { NarratorWords } from './narrator-words';
@@ -180,7 +180,8 @@ export class Narrator {
     // at the opening only the company's charge, the rest of the place held (see Charge).
     const arrival = told?.moved ? SceneBudget.arriving(told.event, exchange?.lines ?? [], exchange?.noted) : [];
     const first = Charge.first({ campaign, told, screen }, credited, presence, l => PlaceParagraphs.of(l, defs)),
-      budget = first?.budget ?? SceneBudget.typed(AskedAbout.marked(campaign, paragraphs), presence, gone, arrival);
+      budget = first?.budget ?? SceneBudget.typed(AskedAbout.marked(campaign, paragraphs,
+        story => Processes.asking(campaign, story)), presence, gone, arrival);
     // Something done where the company stands is told alone: the place, said when the company came, is not said again
     // over it, only held for a deliberate look (the owner, 17 November: "we shouldn't redescribe something we've
     // already said"; the telling had grown by the place's three sentences at every act and scrolled). The terminal

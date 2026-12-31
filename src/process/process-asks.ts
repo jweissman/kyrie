@@ -46,6 +46,8 @@ export class ProcessAsks {
   // Who has asked something of the company so far, of those who go with it, answered or not: known from their story as
   // it comes in, on the leg it is asked on, where the rules write that it was asked (askedFavour) only at the next.
   static askers(at: ProcessSource): readonly string[] { return [...this.asked(at).values()]; }
+  // Whether a story, by its installation, is what one of them has asked.
+  static asking(at: ProcessSource, story: string): boolean { return this.asked(at).has(story); }
   // The story by which somebody still waits on an answer, of those offered, and where they asked it, if the company is
   // there no longer (away): none, once they are answered.
   static unanswered(at: ProcessSource, who: string, offered: readonly Operator[]):
