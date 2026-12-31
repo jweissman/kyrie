@@ -1,0 +1,48 @@
+{
+  "version": 1,
+  "id": "queens-weight",
+  "name": "The queen of the wells",
+  "kind": "adventure",
+  "instances": 1,
+  "places": {
+    "pyramid": {
+      "site": [
+        "pyramid"
+      ]
+    },
+    "town": {
+      "settlement": "near:pyramid"
+    }
+  },
+  "modules": [
+    {
+      "id": "pyramid",
+      "bundle": "../situations/queens-weight/module.json",
+      "imports": {
+        "party": "@party",
+        "land": "@pyramid.land",
+        "outside": "@pyramid",
+        "near": "@town.innkeeper"
+      }
+    }
+  ],
+  "hooks": [
+    {
+      "fact": "pyramid.five_went",
+      "topic": "the five who went into the queen's tomb",
+      "channels": [
+        "tavern",
+        "temple"
+      ]
+    },
+    {
+      "fact": "pyramid.old_man_writes",
+      "topic": "the old man at the queen's door",
+      "channels": [
+        "market",
+        "road"
+      ]
+    }
+  ],
+  "lazy": true
+}

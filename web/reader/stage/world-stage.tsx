@@ -207,6 +207,11 @@ export class WorldStage {
   static begins(frame: Frame): boolean {
     return !frame.combat && WorldStage.wild(frame.screen) && Surfaces.has(frame.screen, 'the_map');
   }
+  // Brought into open country by an act of its own words, and by no way or journey: climbed out of a tomb by its
+  // air-shaft, a company had been shown the map, and never told what it had left at the foot of it (OR-14034).
+  static brought({ leaf }: Pick<Frame, 'leaf'>): boolean {
+    return !!leaf.exchange?.lines.some(l => l.source?.startsWith('act:') && !/^act:(go|travel)$/.test(l.source));
+  }
   static wild(screen: Screen): boolean {
     return PlaceStage.kind(screen) === 'wild' && !!screen.region?.land;
   }

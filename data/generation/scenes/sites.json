@@ -79,6 +79,11 @@
       "look": "The glacier ends in a blue wall, as high as a hill. There is a carved arch in the foot of it, and a door. A path has been kept clear to the door.",
       "said": "Shut the door after you. They cannot feel the cold, but she can."
     },
+    "pyramid": {
+      "seen": "a hill with four straight sides",
+      "look": "The hill has four corners, and was built by hand. Its summit was golden once, and in one place it is still. There is a door at the foot, and an old man sits just inside it, out of the sun.",
+      "said": "An old man at the door will count you going in. See that he can count you coming out."
+    },
     "hold": {
       "seen": "a walled keep on its rise",
       "look": "A walled keep stands on a rise above the fields, smoke at its chimneys and a banner over its gate.",

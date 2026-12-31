@@ -920,10 +920,10 @@ Feature: Dungeons and sites
       building alike
     Status: open (30 Dec): the stately home stands and is walked (OR-13733). The table is `landStructure` in
       data/generation/tables/places.json, with a temple in the creeks for a shore or a marsh (OR-13735), a forge for a
-      mountain (OR-13736), a wood in rings for a forest (OR-13737) and a nave in a glacier for a land of frost (OR-13739).
-      A building is given to one country of a world at most, the countries gone through outward from the first by the
-      seed and the map (test/small/land-structures). The pyramid and the works are next; the first temple waits for its
-      three rooms that nobody can reach
+      mountain (OR-13736), a wood in rings for a forest (OR-13737) and a nave in a glacier for a land of frost (OR-13739),
+      and a queen's tomb for a desert (OR-14030). A building is given to one country of a world at most, the countries
+      gone through outward from the first by the seed and the map (test/small/land-structures). The works wait behind the
+      stories already here (the lead, 31 December); the first temple waits for its three rooms that nobody can reach
     When: gamma, World
 
   @OR-13735 @P1
@@ -967,6 +967,17 @@ Feature: Dungeons and sites
       ice, and the lake in the nave will not bear it; left on a hook, it opens the doors that it shines on. It will wake
       one of the forty who sleep there, and no more. Two people ask for it who are both right, and nothing puts it
       right. One stands in a country of frost
+
+  @OR-14030 @P1
+  Scenario: A tomb of a desert land is gone through by weight
+    Spec: test/queens-weight.test.ts
+    In: the queen of the wells
+    Test: is gone through by weight, a jar of sand for each of its stones
+    Sources: OR-14030 (split from OR-13978, 31 December; DR-665)
+    Status: closed (31 Dec): data/structures/pyramid.json and data/situations/queens-weight. Every stone in it hangs from a
+      plate, and is up while something lies on the plate; a jar of sand will do, and each has to be carried in. Whoever
+      lifts the gold off the last plate too lightly is shut in with it, and the one way that stands open then wants both
+      hands. The old man at the door has written down who goes in for sixty years. One stands in a country of desert
 
   @OR-13738 @P2
   Scenario: The act that opens a way from a site's place has a row on the first coming

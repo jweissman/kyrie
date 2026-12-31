@@ -460,6 +460,9 @@
         "named-wood",
         "great-abbey"
       ],
+      "desert": [
+        "queens-weight"
+      ],
       "frost": [
         "one-light"
       ],
@@ -500,6 +503,9 @@
         },
         {
           "_key": "castle"
+        },
+        {
+          "_key": "pyramid"
         }
       ],
       "forest": [
@@ -637,6 +643,11 @@
         "winter",
         "light",
         "ice"
+      ],
+      "pyramid": [
+        "queen",
+        "gold",
+        "hill"
       ],
       "tide": [
         "bell",

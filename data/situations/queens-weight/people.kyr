@@ -1,0 +1,83 @@
+Module queen_of_the_wells "The queen of the wells" {
+  Entity five_went: fact "Five people went into the tomb of the Queen of the Wells for her gold, sixty years ago. Four of them came out.".
+  Entity old_man_writes: fact "An old man sits at the door of the queen's tomb, and writes down everybody who goes in.".
+  Initially Assert established(five_went). Initially Assert established(old_man_writes).
+  Query decided() means told_truth() or told_kindly() or written().
+  Relation told_truth(). Relation told_kindly(). Relation written().
+
+  // ── The old man at the door ────────────────────────────────────────────────────────────────────────────────────
+  Person idris "Idris Kell" at porch {
+    Role "an old man with a ledger on his knees". Ancestry human. Background scribe. Peaceable. Pronouns he. Manner stoic.
+    Greets "'Name?' says Idris Kell. He writes down what you tell him, and the hour, and throws a pinch of sand over it. He has not had to reach far for the sand.".
+    Greets again "Idris Kell looks up from his ledger, and counts you, and looks down again.".
+  }
+  Topic ledger_talk with idris "Ask Idris Kell about his ledger" when true once {
+    Says "'Two hundred and six have gone in since I began,' says Idris Kell. 'A hundred and ninety-nine have come out. I do not stop anybody. I only like it to be written down.'".
+  }
+  Entity rule_of_weight: fact "Each stone in the queen's tomb hangs from a plate. It is up while there is a weight on the plate. A jar of sand is weight enough.".
+  Topic stones_talk with idris "Ask Idris Kell about the stones in the doors" when not all_down() once {
+    Says "'They hang from plates,' says Idris Kell. 'Put a weight on the plate, and the stone goes up. Take it off, and the stone comes down on whoever is under it. She had it made so that nobody could take a thing from her and not give a thing.' He looks at your belt. 'People bring crowbars. A jar of sand would do.'".
+    On discuss { Assert knows(actor, rule_of_weight). }
+  }
+  Entity third_of_five: fact "Idris Kell, who keeps the ledger at the queen's tomb, was one of the five who went in for her gold. The one who did not come out was Corin Hask.".
+  Topic five_talk with idris "Ask Idris Kell about the five who went in" when not decided() once {
+    Says "'I was the third of them,' says Idris Kell. He turns back to the first page. There is one name on it, with no hour beside it. 'Corin Hask was in with the queen when we lifted the lion off its plate. We did not know about the plates. We could hear him through the stone. We said that we were going for a bar.' He turns the page over again. 'It would have wanted a jar.'".
+    On discuss { Assert knows(actor, third_of_five). }
+  }
+
+  // What is written beside the name. He asks, and there are two answers; neither lets him go home.
+  Topic truth_talk with idris "Tell Idris Kell about the way up over the boat" when knows(actor, corin_stayed) and not decided() once {
+    Says "'Then he could have walked out,' says Idris Kell. 'Any night. If he had put it down.' He looks at his hands, on the ledger, for so long that you think he has done with you. 'I would not have put it down either,' he says. 'That is what I have been sitting here not to know.' He dips the pen, and he has to ask you what year it is.".
+    On discuss { Assert told_truth(). }
+  }
+  Topic kind_talk with idris "Tell Idris Kell that it was quick" when been(actor, queen) and not decided() once {
+    Says "'No,' says Idris Kell. 'We came back on the ninth day. We had no bar. We stood in the gallery, and he was singing.' He writes something beside the name, and does not turn the book for you to see. 'But that was civil of you,' he says.".
+    On discuss { Assert told_kindly(). }
+  }
+  Action write_alone "Write Corin Hask's hour in the ledger" at porch {
+    Requires been(actor, queen) and not able(idris) and not decided().
+    Time 5 minutes.
+    On success { Assert written(). }
+    Result "The first page has one name on it. You put down the ninth day beside it. There are a great many empty lines at the end of the book, all ruled.".
+  }
+  Topic face_talk with idris "Show Idris Kell the queen's gold face" when holding(actor, face_kind) once {
+    Says "'There is a column for that,' says Idris Kell. 'I ruled it the first morning.' He writes in it. It is the only thing in the column. He does not put out a hand to touch her. 'She gave my mother's town its well,' he says. 'I did not know it when I was twenty. Nobody had told me whose house it was.'".
+  }
+
+  // ── What brings a company here, and what comes of it ───────────────────────────────────────────────────────────
+  Kind honey_kind "a jar of the queen's honey" is gear worth 5 weighing 2 described "A stone jar as big as a fist, sealed with wax. There is an open hand painted on it.".
+  Item honey "a jar of the queen's honey" is honey_kind at larder.
+  Topic honey_talk with near "Ask {near} about the queen's honey" when knows(actor, five_went) and not holding(actor, honey_kind) once {
+    Says "'It was put by for guests,' says {near}. 'So it is no theft. There is an open hand on the jar. My grandmother had a spoonful when she was a girl, and she talked about it on the last day of her life. I would give fifteen coins for a jar.' {near} thinks about it. 'I would give them for a spoonful.'".
+  }
+  Kind honey_money "fifteen coins for a jar of honey" is treasure worth 15 weighing 0 described "Fifteen coins, counted out twice.".
+  Topic honey_given with near "Give {near} the queen's honey" when holding(actor, honey_kind) once {
+    Says "{near} breaks the wax, and tastes it, and holds out the spoon to you. It is as dark as a horse. It tastes of some flower that does not grow here now. For a moment there is a river in the room. 'There,' says {near}.".
+    On discuss { Spend honey_kind from actor. Give honey_money to actor. }
+  }
+  Topic near_truth with near "Tell {near} about the fifth of them" when decided() once {
+    Says "'Corin Hask,' says {near}. 'There is a rhyme that the children skip to, and it has all five of them in it. He is the one who is out.' {near} is quiet for a little. 'I do not think that I shall tell them that he had a name.'".
+  }
+  Objective go when knows(party, five_went) and not been(party, porch) until been(party, porch) toward outside "Find out what became of the fifth of the five who went into the queen's tomb.".
+  Objective ask when been(party, lions) and not knows(party, rule_of_weight) and not been(party, gallery) and able(idris) until knows(party, rule_of_weight) toward idris "Ask the old man at the door about the stones.".
+  Objective first when knows(party, rule_of_weight) and not weighted(lions) and not jar_held() and not all_down() until jar_held() toward hole "Find a jar of sand for the dish between the lions.".
+  Objective first_set when jar_held() and not weighted(lions) and not all_down() until weighted(lions) toward lions "Put the weight in the dish between the lions.".
+  Objective second when been(party, lesser) and weighted(lions) and not weighted(lesser) and not jar_held() and not all_down() until jar_held() toward hole "Fetch another jar for the plate in the little tomb.".
+  Objective second_set when jar_held() and weighted(lions) and not weighted(lesser) and not all_down() until weighted(lesser) toward lesser "Put the weight on the plate in the little tomb.".
+  Objective reach when weighted(lesser) and not been(party, queen) until been(party, queen) toward queen "Go in to the queen.".
+  Objective learn when been(party, queen) and not knows(party, corin_stayed) and at(party, queen) until knows(party, corin_stayed) toward queen "Read what the dead man wrote on the wall.".
+  Query shut_in() means at(party, queen) or at(party, larder) or at(party, boat).
+  Objective out when all_down() and shut_in() until not shut_in() toward boat "Get out of the queen's tomb.".
+  Objective tell when been(party, queen) and (knows(party, corin_stayed) or all_down()) and not decided() until decided() toward porch "Tell the old man at the door what became of the fifth of them.".
+  Milestone five_settled "found the fifth of the five who went into the queen's tomb" worth 100 when decided().
+  Goal decided().
+  // Heard of in the next town, as it ended.
+  Entity fifth_found: fact "The fifth of the five who went into the queen's tomb has been found, behind the second stone. There is an hour written beside his name now.".
+  Entity face_gone: fact "Somebody has carried the gold face of the Queen of the Wells out of her tomb. In the towns that she gave their wells, people have stopped asking strangers in to drink.".
+  Entity house_shut: fact "Every stone in the tomb of the Queen of the Wells has come down, and nobody will go in to her again.".
+  Entity idris_down: fact "Somebody has killed Idris Kell, who kept the ledger at the queen's tomb.".
+  Rule fifth_found_out when decided() { Assert noised(fifth_found, outside, inn_talk). Assert ownWords(near, fifth_found). }
+  Rule face_gone_out when holding(party, face_kind) and at(party, outside) once { Assert noised(face_gone, outside, inn_talk). }
+  Rule house_shut_out when all_down() { Assert noised(house_shut, outside, inn_talk). }
+  Rule idris_down_out when dead(idris) { Assert noised(idris_down, outside, inn_talk). }
+}

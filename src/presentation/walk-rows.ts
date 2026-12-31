@@ -20,12 +20,15 @@ export class WalkRows {
       const whys = [...d.site ? [] : this.whys(d.id, r, visited.has(d.id)),
         ...r.on?.has(`travel:${d.id}`) ? ['leads' as const] : []];
       return { choice: `travel:${d.id}`, command: `travel:${d.id}`, label: `${this.towards(d)} ${d.name}`, kind: 'travel' as const,
-        order: 0, marks: d.minutes > 10 ? Marks.late(screen.elapsed, d.minutes) : [], minutes: d.minutes,
+        order: 0, marks: this.long(d) ? Marks.late(screen.elapsed, d.minutes) : [], minutes: d.minutes,
         visited: visited.has(d.id), pointed: r.pointed.has(d.id), whys,
         notes: { ...notes, leads: r.on?.get(`travel:${d.id}`) ?? '', ...DailyNeeds.notes(d.id, r.needs) },
         ...d.round && !whys.some(w => this.led.has(w)) ? { passed: true as const } : {} };
     });
   }
+  // Whether the hour come to is worth its words: never from room to room of one site: a loaded company at half its
+  // pace had read on every row of a tomb that it was night, and would be still (OR-14035).
+  private static long(d: Walk): boolean { return d.minutes > 10 && (!d.site || !!d.out); }
   // One word for it on every client's page: the page had said "To the church" of the walk out of a cellar that its
   // compass and the terminal said "Out to" of (OR-13483).
   static towards(d: Pick<Walk, 'descent' | 'out'>): string { return d.descent ? 'Down to' : d.out ? 'Out to' : 'To'; }

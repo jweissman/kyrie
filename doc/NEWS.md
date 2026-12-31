@@ -333,6 +333,9 @@ All of it, batch by batch, is in [the news of r5](architecture/mission-22/beta/n
 - **A nave in a glacier, and one light to go through it by** (OR-13739, DR-665): in a country of frost, forty people lie
   asleep under a lake, and the light that opens the ice will wake one of them. A company settles what is done with it, and
   is not thanked for it. And no building stands in two countries of a world.
+- **A queen's tomb in the desert, gone through by weight** (OR-14030, DR-665): each stone in it is up while something lies
+  on its plate, so that a company carries sand in before it carries gold out. An old man at the door has written down
+  everybody who went in for sixty years, and there is one name with no hour beside it.
 
 ## After that
 

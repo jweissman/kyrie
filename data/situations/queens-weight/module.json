@@ -1,0 +1,44 @@
+{
+  "version": 1,
+  "about": "The queen of the wells (OR-13978, DR-665): the tomb of a desert land, a hill with four sides. Its rooms and ways are read from data/structures/pyramid.json, which its plan is drawn from too. It is gone through by weight: every stone in it hangs from a plate, and is up while something lies on the plate, so a way in is paid for with a jar of sand. Nothing in it is an enemy. It is dangerous to whoever will not put a thing down, as the fifth of five thieves would not. The queen's gold face can be had, at a risk, and is not to be had without its being heard of.",
+  "source": [
+    "pyramid.kyr",
+    "people.kyr",
+    "../../structures/pyramid.json"
+  ],
+  "rules": [
+    "world",
+    "bonds"
+  ],
+  "globals": [
+    "party"
+  ],
+  "imports": [
+    "party",
+    "land",
+    "outside",
+    "near"
+  ],
+  "roles": {
+    "party": {
+      "type": "group"
+    },
+    "land": {
+      "type": "place"
+    },
+    "outside": {
+      "type": "place"
+    },
+    "near": {
+      "type": "group"
+    }
+  },
+  "exports": {
+    "five_went": "five_went",
+    "old_man_writes": "old_man_writes",
+    "house": "house",
+    "idris": "idris"
+  },
+  "experience": 300,
+  "unclocked": "the fifth of them has been sixty years behind the stone, and the old man will sit at the door for as long as he lives"
+}
