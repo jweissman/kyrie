@@ -20,16 +20,16 @@ export class LockRow {
   // What it asks, over the acts: how the way is barred, as the scene says it.
   static opener(id: string, of: readonly Choice[] | undefined, { exits }: Pick<Screen, 'exits'>): Choice | undefined {
     const exit = exits.find(e => `${this.prefix}${e.id}` === id);
-    return exit && of?.length ? { ...this.row(exit, of), focus: Words.upper(exit.blocked ?? 'It is shut.'), children: [...of] }
-      : undefined;
+    return !exit || !of?.length ? undefined
+      : { ...this.row(exit, of), focus: Words.upper(exit.blocked ?? 'It is shut.'), children: [...of] };
   }
   // An act's own words, without the way they are said of ("To the old corn-store — wrench …").
   private static act(c: Choice): string {
     return Words.upper(Typography.plain(c.label).split(' — ').at(-1)!);
   }
   // Each barred way of the place with several such acts that no claim holds to a row of its own (the aim's gold, the
-  // act that takes an aim up, what is begun here) behind its one row, where the first of them stood; and the places it leaves among the four, to the
-  // first of those put off.
+  // act that takes an aim up, what is begun here) behind its one row, where the first of them stood; and the places
+  // it leaves among the four, to the first of those put off.
   static folded(at: Seats, page: RestingPage): Seats {
     const { screen } = page.frame;
     if (screen.engaged && !screen.warned) { return at; }
@@ -39,11 +39,12 @@ export class LockRow {
     const of = [...at.four, ...at.bumped, ...at.kept].filter(c => c.id.startsWith(`${exit.id}/`)
       && /^\w+\(/.test(c.command ?? '') && !page.stays(c) && !this.takes(c, page) && !at.held.includes(c));
     if (of.length < 2) { return at; }
-    const row = this.row(exit, of), put = (rows: readonly Choice[]): Choice[] => rows.flatMap(c =>
-      (c === of[0] ? [row] : of.includes(c) ? [] : [c]));
-    const four = put(at.four), bumped = put(at.bumped), next = bumped.splice(0, at.four.length - four.length);
+    const row = this.row(exit, of);
+    const [four, bumped, kept] = [at.four, at.bumped, at.kept].map(rows => rows.flatMap(c =>
+      (c === of[0] ? [row] : of.includes(c) ? [] : [c]))) as [Choice[], Choice[], Choice[]];
+    const next = bumped.splice(0, at.four.length - four.length);
     const first = at.four.findIndex(c => of.includes(c));
-    return { ...at, four: [...four, ...next], bumped, kept: put(at.kept), asks: { ...at.asks, [row.id]: of },
+    return { ...at, four: [...four, ...next], bumped, kept, asks: { ...at.asks, [row.id]: of },
       promoted: first < 0 ? at.promoted : Math.min(at.promoted, first) };
   }
   // Whether it is what an aim is taken up by, called by the aim ("Set out to get into the corn-store": HeldWay).

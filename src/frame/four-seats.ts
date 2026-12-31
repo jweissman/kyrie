@@ -29,7 +29,8 @@ type PassName = 'came' | 'apart' | 'beside' | 'cut' | 'gilt' | 'begun' | 'next' 
 export class FourSeats {
   // First what the offer is without what has a place already (the way back), and without two rows of one intention;
   // then it is cut to the page's room, the rest is known, and what is done to one lock is one row. After that every
-  // pass takes one place for a claim, a later claim over an earlier one's: the aim's step, an act begun here, what pulls next, the way out, then a danger
+  // pass takes one place for a claim, a later claim over an earlier one's: the aim's step, an act begun here, what
+  // pulls next, the way out, then a danger
   // here, a prize seen here, the act that opens a way from here, and each way on, which counts what is left; then,
   // where after all of them no row leaves the place, one that does; then, when what is past them is known, what a
   // place of more rows than two pages hold gathers; then a place for the turn to what is past them; and over all
