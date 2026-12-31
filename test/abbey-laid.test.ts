@@ -59,6 +59,8 @@ describe('an abbey that a country lays', () => {
       const record = await Laid.by(text, `country-${i}`);
       kinds.add(JSON.stringify(record));
       expect(Object.keys(called).filter(word => !record.rooms.some(r => r.id === word))).toEqual([]);
+      // Whichever of its rooms was drawn under one of those words has given it up (OR-13860).
+      expect(new Set(record.rooms.map(r => r.id)).size).toBe(record.rooms.length);
       if (i % 10 === 0) { expect(await Laid.by(text, `country-${i}`)).toEqual(record); }
     }
     expect(kinds.size).toBe(40);
@@ -89,6 +91,7 @@ describe('an academy that a country lays', () => {
     for (let i = 0; i < 20; i++) {
       const record = await Laid.by(text, `country-${i}`);
       expect(Object.keys(called).filter(word => !record.rooms.some(r => r.id === word))).toEqual([]);
+      expect(new Set(record.rooms.map(r => r.id)).size).toBe(record.rooms.length);
     }
   }, 60_000);
 });

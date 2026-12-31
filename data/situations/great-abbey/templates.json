@@ -13,7 +13,8 @@
   "great_abbey_casting": {
     "__no_id": true,
     "porter": "=gen(great_abbey_porter)",
-    "superior": "=gen(great_abbey_superior)"
+    "superior": "=gen(great_abbey_superior)",
+    "copyist": "=gen(great_abbey_copyist)"
   },
   "great_abbey_porter": {
     "__no_id": true,
@@ -25,6 +26,12 @@
     "__no_id": true,
     "_drawn": "=lookup(townsfolkName, #ancestry)",
     ">name": "=another(#_drawn, defined('taken') ? #taken : nihil, #ancestry, 'he:great_abbey_superior')",
+    ">raceId": "=#ancestry"
+  },
+  "great_abbey_copyist": {
+    "__no_id": true,
+    "_drawn": "=lookup(townsfolkName, #ancestry)",
+    ">name": "=another(#_drawn, defined('taken') ? #taken : nihil, #ancestry, 'she:great_abbey_copyist')",
     ">raceId": "=#ancestry"
   }
 }

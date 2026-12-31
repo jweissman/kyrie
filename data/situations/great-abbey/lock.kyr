@@ -1,0 +1,130 @@
+Module great_abbey "The abbey in the forest" {
+  // ── The key that opens nothing ─────────────────────────────────────────────────────────────────────────────────
+  // One night of the founder's time, of which each room has a part: a key at the gate, a page in the cloister, a lock in
+  // the vestry, nine bowls in the frater, nine strokes on her stone. Two people would each do something with it, and
+  // each has the half of a reason.
+  Kind black_key "the porter's black key" is gear worth 0 weighing 0 described "A key of black iron, as long as a hand. It goes with the porter's belt, and it opens nothing in the abbey.".
+  Relation keyGiven(group) private.
+  Observe key_seen at gate when at(porter, gate) and able(porter) and not keyGiven(porter) "One of the keys at the porter's belt is black, and as long as his hand.".
+  Objective ask_porter when been(party, gate) and able(porter) and not keyGiven(porter) until keyGiven(porter) toward porter "Ask the porter about the black key.".
+  Topic key_talk with porter "Ask {porter} about the black key" when not keyGiven(porter) once {
+    Says "'I have tried this one in every door I know of, and so did the man before me,' says {porter}, and takes it off the ring. 'Ask {copyist}, who reads the old books in the cloister.'".
+    On discuss { Give black_key to actor. Assert keyGiven(porter). Assert knows(actor, reads_books). }
+  }
+
+  Entity reads_books: fact "{copyist} reads the old books of the abbey, in the cloister.".
+  Initially Assert tellsWhere(reads_books, copyist, cloister).
+  // The ways differ in every abbey, so whoever is asked tells all that can be seen, and the company goes straight there.
+  Rule ways_told when keyGiven(porter) and connects(?w, ?a, ?b) and within(?a, house) and within(?b, house)
+    and visibleTo(?w, party) and not leadsVia(reads_books, ?w) { Assert leadsVia(reads_books, ?w). }
+
+  Relation decided(group) private. Relation hung(place) private. Relation laid(place) private.
+  Measure doneOn() private.
+  // Read only with what was done (hung, laid), for the day the gate was come to is counted as none.
+  Query day_after() means day(clock) > doneOn().
+
+  Objective ask_copyist when holding(party, black_key) and able(copyist) and not knows(party, nine) until knows(party, nine) toward copyist "Ask the copyist about the black key.".
+  Objective look_vestry when knows(party, nine) and not knows(party, oiled) until knows(party, oiled) toward vestry "Look in the vestry for the lock of the gate.".
+  Objective ask_prior when knows(party, oiled) and able(superior) and not knows(party, one_night) until knows(party, one_night) toward superior "Show the prior the lock.".
+  Objective read_stone when knows(party, one_night) and not knows(party, strokes) until knows(party, strokes) toward crypt "Read the founder's stone, low down.".
+  Objective hear_copyist when knows(party, strokes) and able(copyist) and not knows(party, would_hang) until knows(party, would_hang) toward copyist "Tell {copyist} about the nine.".
+  Objective hear_prior when knows(party, strokes) and knows(party, would_hang) and able(superior) and not knows(party, would_lay) until knows(party, would_lay) toward superior "Ask the prior for his mind on the lock.".
+  Objective choose when knows(party, would_hang) and knows(party, would_lay) and not decided(party) until decided(party) toward party "Give up the lock, to {superior} or to {copyist}.".
+
+  // ── The cloister ───────────────────────────────────────────────────────────────────────────────────────────────
+  Person copyist "Someone" at cloister {
+    Role "the copyist of the abbey, with ink on both her sleeves". Peaceable. Pronouns she. Manner proud.
+    Greets "{copyist} is copying a very old book into a new one. She comes to the end of the line before she looks up. 'Do not lean on it,' she says. 'It has lasted three hundred years, and nobody has leaned on it yet.'".
+    Greets again "{copyist} moves the ink to make room for your elbow.".
+  }
+  Topic copying with copyist "Ask {copyist} about the book" when not decided(actor) once {
+    Says "'The founder's own book,' says {copyist}. 'The ink is going. In fifty years nobody could have read it.' She blows on the page. 'Some of it nobody has read for three hundred.'".
+  }
+  Entity nine: fact "Two leaves of the founder's book are pasted together. What can be read through them is of nine people, and of a lock that was taken off the gate.".
+  Topic key_shown with copyist "Show {copyist} the black key" when holding(actor, black_key) and not knows(actor, nine) once {
+    Says "She lays it on the open page. 'This was written by the founder herself,' says {copyist}. 'In the third winter two leaves are pasted together. I have held them up to the window. There were nine of somebody. And she had the lock taken off the gate, and put where she would not see it.' She turns the key over. 'We are taught that there never was one. The vestry has a press that nobody has been to the bottom of.'".
+    On discuss { Assert knows(actor, nine). }
+  }
+
+  // ── The vestry ─────────────────────────────────────────────────────────────────────────────────────────────────
+  Kind gate_lock "the lock of the abbey's gate" is gear worth 0 weighing 5 described "A lock as broad as a dish, made for a great gate, with a black key in it. It is three hundred years old, and it turns without a sound.".
+  Observe vestry_scene at vestry when true "Copes hang here in the dusk like people with their backs turned. A long press of black oak takes up the whole of one wall.".
+  Entity oiled: fact "The lock of the abbey's gate lay at the bottom of a press in the vestry. The porter's black key turns in it, and somebody has kept it oiled.".
+  Action empty_press "Go to the bottom of the oak press" once at vestry {
+    Requires knows(actor, nine) and holding(actor, black_key).
+    Time 10 minutes.
+    Result "There are altar cloths, and under them older altar cloths. At the bottom something heavy is wrapped in one that has never been used. It is a lock, as broad as a dish. The black key goes in, and turns without a sound. Somebody has kept it oiled.".
+    On success { Spend black_key from actor. Give gate_lock to actor. Assert knows(actor, oiled). }
+  }
+
+  // ── The frater ─────────────────────────────────────────────────────────────────────────────────────────────────
+  Observe bowls_down at frater as fixture when not (hung(house) and day_after()) "Nine bowls stand upside down at the end of the last table. They are washed every evening with the others, and nobody eats from them.".
+  Observe bowls_up at frater as fixture when hung(house) and day_after() "The nine bowls at the end of the last table stand the right way up. They are for whoever comes in last from the road.".
+  Topic bowls_talk with porter "Ask {porter} about the nine bowls" when been(actor, frater) and not decided(actor) once {
+    Says "'We turn them over,' says {porter}. 'I asked why, in my first year, and was told that it was a custom. That is a good word for stopping a boy.'".
+  }
+
+  // ── The church, and the stone under it ─────────────────────────────────────────────────────────────────────────
+  Entity one_night: fact "The gate of the abbey was locked for one night, in the founder's third winter, for fear of a sickness. In the morning nine people lay against it in the snow.".
+  Topic lock_shown with superior "Show {superior} the lock" when holding(actor, gate_lock) and not knows(actor, one_night) once {
+    Says "He puts down the taper. 'Every prior is told by the one before him, on the last day that he can speak,' says {superior}. 'There was a sickness in the valley, in the third winter, and she was afraid for her people. She had the gate locked, for one night. It snowed. In the morning there were nine of them lying against it.' He looks at the lock, and not at you. 'It is I who oil it. Go down and read her stone, low on the side where nobody kneels.'".
+    On discuss { Assert knows(actor, one_night). }
+  }
+  Entity strokes: fact "Nine strokes are cut low on the founder's stone, on the side where nobody kneels. Under them is cut: THEY HAD ARRIVED.".
+  Action read_strokes "Read the unworn side of the stone" once at crypt {
+    Requires knows(actor, one_night).
+    Time 5 minutes.
+    Result "You have to lie down on the floor to see it. Nine short strokes are cut there, and under them three words: THEY HAD ARRIVED.".
+    On success { Assert knows(actor, strokes). }
+  }
+
+  // ── What each of them would do ─────────────────────────────────────────────────────────────────────────────────
+  Entity would_lay: fact "The prior would lay the lock away again. People come in at the gate on a bad night because they have been told that it was never shut on anybody.".
+  Topic prior_case with superior "Ask {superior} for his mind on the lock" when knows(actor, strokes) and holding(actor, gate_lock) once {
+    Says "'On a bad night somebody stands on that road with a child on his shoulder, looking at our wall,' says {superior}. 'He comes in because this gate was never shut on anybody. Put it back.'".
+    On discuss { Assert knows(actor, would_lay). }
+  }
+  Entity would_hang: fact "The copyist would hang the lock on the gate. Three of the brothers asked for a lock two winters ago, and nobody told them what the last one had done.".
+  Topic copyist_case with copyist "Tell {copyist} about the nine" when knows(actor, strokes) and holding(actor, gate_lock) once {
+    Says "'Two winters ago there was fever, and three of the brothers asked for a lock,' says {copyist}. 'They thought that the founder had never been afraid. I would hang it on the gate, where it can be read.'".
+    On discuss { Assert knows(actor, would_hang). }
+  }
+  Topic gives_prior with superior "Give {superior} the lock, to be laid away" when knows(actor, would_lay) and holding(actor, gate_lock) once {
+    Grave "He will put it where nobody will find it again, and tell nobody.".
+    Says "He takes it from you as if it were asleep. 'Somebody will come in tonight who might have gone by,' says {superior}. 'She is right about the three who asked me.'".
+    On discuss { Spend gate_lock from actor. Assert laid(house). Assert decided(actor). Set doneOn() to day(clock). Increase standingWith(superior, actor) by 1. }
+  }
+  Topic gives_copyist with copyist "Give {copyist} the lock, to be hung on the gate" when knows(actor, would_hang) and holding(actor, gate_lock) once {
+    Grave "Everybody who comes to the gate will read it, on a good night or a bad one.".
+    Says "'He will not forgive me this week,' says {copyist}. She takes up her knife, and very slowly begins to part the two leaves. 'Tell the porter that I want a hammer, and the longest nail he has.'".
+    On discuss { Spend gate_lock from actor. Assert hung(house). Assert decided(actor). Set doneOn() to day(clock). Increase standingWith(copyist, actor) by 1. }
+  }
+  Milestone settled "settled what was to be done with the lock of an abbey" worth 150 when decided(party).
+
+  // ── What is there after ────────────────────────────────────────────────────────────────────────────────────────
+  Observe gate_hung at gate as fixture when hung(house) and not day_after() "A great lock hangs open from a nail in the arch of the gate, with its key in it. Beside it is chalked: SHUT ONCE, FOR ONE NIGHT.".
+  Observe gate_cut at gate as fixture when hung(house) and day_after() "A great lock hangs open in the arch of the gate, with its key in it. Beside it are cut nine strokes, and: SHUT ONCE, FOR ONE NIGHT. The stone about the strokes is dark already, where people have put their hands.".
+  Observe gate_lamp at gate as fixture when laid(house) and day_after() "A lamp burns in the arch of the gate, in broad day. It was not there before.".
+  Observe leaf_white at cloister as fixture when laid(house) and day_after() "The new copy of the founder's book lies open on the desk. One leaf of it has been left white.".
+  Observe leaves_parted at cloister as fixture when hung(house) and day_after() "The founder's book lies open on the desk. The two leaves have been parted, and in a small steady hand there are nine names on them.".
+
+  Topic key_after with porter "Ask {porter} about the lock on the gate" when hung(house) and been(actor, gate) once {
+    Says "'I wore that key for thirty years,' says {porter}. 'I had always thought that it was for letting somebody in.'".
+  }
+  Topic lamp_after with porter "Tell {porter} that you found no door for the key" when laid(house) and day_after() once {
+    Says "'No,' says {porter}. 'He comes down himself at dusk to fill that lamp. Thirty years, and I never knew him ask for a light at the gate.'".
+  }
+  Topic nights_after with superior "Ask {superior} how the nights have been" when hung(house) and day_after() once {
+    Says "'Two men read it last night, and went on in the rain,' says {superior}. 'One of the three who wanted a lock has asked for the night watch at the gate. I do not know how to add those together.'".
+  }
+  Topic leaf_after with copyist "Ask {copyist} about the white leaf" when laid(house) and day_after() once {
+    Says "'I am to copy what can be read, so I have left a leaf for what cannot,' says {copyist}. 'Somebody will turn that page in three hundred years, and ask. I can wait, as she did.'".
+  }
+  Entity lock_known: fact "The abbey in the forest has hung the lock of its gate where everybody can read it. The gate was shut for one night, long ago, and nine people died against it.".
+  Entity lamp_known: fact "A lamp burns at the gate of the abbey in the forest now, by day as well as by night. The prior has not said why.".
+  Rule lock_known_out when hung(house) { Assert noised(lock_known, outside, inn_talk). Assert ownWords(near, lock_known). }
+  Rule lamp_known_out when laid(house) { Assert noised(lamp_known, outside, inn_talk). }
+  Topic near_lock with near "Tell {near} about the lock on the abbey's gate" when hung(house) once {
+    Says "'My grandmother would never go by that wall in the snow,' says {near}. 'She did not say why. We thought that it was her knees.'".
+  }
+}

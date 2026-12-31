@@ -1,7 +1,7 @@
 {
   "version": 1,
-  "about": "An abbey laid for its country (OR-13879), with no story of its own: its rooms and ways are of a record that no file has, laid by this installation's key from data/structures/laid/abbey.json, which says what those named here are called (gate, lodge, court, church, prior, crypt). Every other room is there by the name that it was drawn by, and none of them is spoken of here. A porter keeps the gate, and a prior is in the church.",
-  "source": ["abbey.kyr", "../../structures/laid/abbey.json"],
+  "about": "An abbey laid for its country (OR-13879), and the story of the lock of its gate (OR-13860). Its rooms and ways are of a record that no file has, laid by this installation's key from data/structures/laid/abbey.json, which says what those named here are called (gate, lodge, court, church, prior, crypt, cloister, vestry, frater). Every other room is there by the name that it was drawn by, and none of them is spoken of here. The porter has a key that opens nothing. It is taken to the copyist in the cloister, to the vestry, to the prior in the church and to the founder's stone in the crypt, and each says a part of what was done on one night. Then the copyist would have the lock hung on the gate, where it can be read, and the prior would have it laid away. Each is partly right, and the abbey is seen after to be as the company left it.",
+  "source": ["abbey.kyr", "lock.kyr", "../../structures/laid/abbey.json"],
   "rules": ["world", "bonds"],
   "globals": ["party"],
   "imports": ["party", "land", "outside", "near"],
@@ -13,6 +13,6 @@
     "near": { "type": "group" }
   },
   "generation": { "type": "great_abbey", "context": { "ancestry": "human" }, "templates": "templates.json" },
-  "exports": { "house": "house", "porter": "porter", "superior": "superior" },
+  "exports": { "house": "house", "porter": "porter", "superior": "superior", "copyist": "copyist" },
   "unclocked": "the abbey has stood for three hundred years, and is open to whoever comes"
 }

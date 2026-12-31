@@ -676,6 +676,9 @@ installation has one of its own by its key, which a game kept has too.
   country's to write, for a kind of site that has a lookout (`RegionSights.kept`).
 - The rules for a building kept as a record hold here too: `house` is a `site`, and `outside` is where its gate opens.
 - A row of `landStructure` with no story to it needs no endings.
+- A story told by its rooms sends the company to one that it has not seen, by ways that differ every time. Let somebody
+  tell the ways, or the page leads through every barn: a rule asserts `leadsVia(fact, ?w)` of each way within the
+  house, as `ways_told` does in `data/situations/great-abbey/lock.kyr`.
 
 **Story-shapes** (DR-396). The choice an adventure turned on, taken out of it as a library situation whose people and
 places are roles, can be met anywhere. A first town may draw one (the `shape` group of

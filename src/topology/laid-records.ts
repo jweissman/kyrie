@@ -52,12 +52,14 @@ export class LaidRecords {
     return this.read.places;
   }
   // The place with the module's own word for the first room of each role it names, and the first way of each kind.
+  // A room of another role that was drawn under one of those words gives it up.
   private static called(graph: PlaceGraph, { called, ways: named = {}, open = [] }: Laying['laid']): PlaceGraph {
     const word = new Map(Object.entries(called).map(([own, role]) => {
       const room = [role].flat().map(r => graph.places.find(p => p.role === r)).find(p => p !== undefined);
       if (!room) { throw new Error(`Nothing drawn is a ${[role].flat().join(' or a ')}, to be called ${own}`); }
       return [room.id, own] as const;
     }));
+    for (const own of Object.keys(called)) { if (!word.has(own)) { word.set(own, `${own}_drawn`); } }
     const way = new Map(Object.entries(named).map(([own, kind]) => {
       const first = graph.ways.find(w => w.kind === kind);
       if (!first) { throw new Error(`No way drawn is a ${kind}, to be called ${own}`); }

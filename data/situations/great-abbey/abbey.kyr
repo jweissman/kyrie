@@ -22,17 +22,20 @@ Module great_abbey "The abbey in the forest" {
     Greets "{superior} finishes the lamp that he is at before he turns round. 'You have walked a long way to look at a roof,' he says. 'I did the same. I was nineteen.'".
     Greets again "{superior} nods to you, and goes on to the next lamp.".
   }
-  Topic founder with superior "Ask {superior} about the founder" when knows(actor, founder_there) once {
-    Says "'She built the wall first, and then the gate in it, and she never let the gate be locked,' says {superior}. 'People asked her why she had troubled with the wall. She said that it was so that they would know when they had arrived.'".
+  Topic founder with superior "Ask {superior} about the founder" when not knows(actor, oiled) once {
+    Says "'She built the wall first, and then the gate in it, and there is no lock on the gate,' says {superior}. 'People asked her why she had troubled with the wall. She said that it was so that they would know when they had arrived.'".
     On discuss { Assert knows(actor, unlocked). }
   }
-  Entity unlocked: fact "The gate of the abbey has never been locked. The founder built the wall so that people would know when they had arrived.".
+  Entity unlocked: fact "There is no lock on the gate of the abbey. The founder built the wall so that people would know when they had arrived.".
+
+  Objective enter when been(party, outside) and not decided(party) until been(party, gate) toward gate "Knock at the gate of the abbey.".
 
   Observe gate_scene at gate when true "Two towers stand over the gate, and swifts go in and out of the stonework. The doors have been open so long that grass has grown against them.".
   Observe court_scene at court when true "Here everything is being carried somewhere: water, straw, a ladder, a very small goat.".
   Observe church_scene at church when true "The roof goes up into the dark, and the coloured windows lie along the floor. Every sound that you make comes back to you a little later, and better.".
   Observe crypt_scene at crypt when true "A plain stone lies in the middle of the floor. One corner of it is worn as smooth as a cup by people's hands.".
 
+  // What is told of it in the town. The rest of the story, which is the lock's, is in lock.kyr.
   Topic near_after with near "Tell {near} about the abbey" when been(actor, church) once {
     Says "'I was married there,' says {near}. 'It rained, and they brought everybody in, and the horses.'".
     On discuss { Increase standingWith(near, actor) by 1. }

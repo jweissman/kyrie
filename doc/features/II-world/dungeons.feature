@@ -1312,6 +1312,23 @@ Feature: Dungeons and sites
     Status: closed (31 Dec, plans-castles)
     When: gamma, Instruments
 
+  @OR-13860 @P1 @requirement
+  Scenario: The great abbey has a story, told by going through it
+    Wanted: "use at least five of its rooms, so that going through the building is the story; turn on a choice between two
+      people who are both partly right, and not on a grief put right; leave something in the world that is seen on a second
+      visit" | the lead, 31 December (OR-13879's abbey had a porter and a prior with a few lines each)
+    Spec: test/abbey-lock.test.ts
+    In: the lock of the abbey
+    Test: is found by going through the building, and hung on the gate is read there by whoever comes
+    Test: laid away again, it leaves a lamp at the gate and a white leaf in the book
+    Test: is led to by the page from the gate, until both who would have it have been heard
+    Status: closed (31 Dec, abbey-tale-1231): data/situations/great-abbey/lock.kyr. The porter's black key opens nothing. The
+      gate, the cloister, the vestry, the church and the crypt each tell a part of what was locked with it once, and the
+      frater keeps a sign of it. The copyist would hang the lock on the gate, and the prior would lay it away; what is
+      seen at the gate, in the cloister and in the frater from the next day is as it was given, and it is heard of at the
+      next inn. Its rooms are bound by their kinds (called, data/structures/laid/abbey.json), in whatever plan
+    When: gamma, World
+
   @OR-13880 @P2 @defect
   Scenario: A building in a country has one mark on its map, at its own hex
     Wanted: the map of a country marks a building once, where it stands | found by the plans helper, 31 December, in

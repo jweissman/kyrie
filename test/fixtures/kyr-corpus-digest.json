@@ -2958,8 +2958,8 @@
    "made": "1y5kfl9igmmdw"
   },
   "data/adventures/tethys-halcyon/halcyon.kyr": {
-   "text": "3d2a3io891lev",
-   "made": "3bgn4wesa00j5"
+   "text": "3esfbhjgq5f8e",
+   "made": "1vrc8l9ylerdf"
   },
   "data/adventures/tethys-halcyon/specs/episode.kyr": {
    "text": "2ecym9ou9o09r",
@@ -4554,8 +4554,12 @@
    "made": "1kjx2avras7ay"
   },
   "data/situations/great-abbey/abbey.kyr": {
-   "text": "2ldkdi71yjhdb",
-   "made": "2ns0tgyvq49y4"
+   "text": "4fbiiygdsi81",
+   "made": "2o9yfkcss8dbp"
+  },
+  "data/situations/great-abbey/lock.kyr": {
+   "text": "2fjt0lvhku6ky",
+   "made": "27w7hxxkygvh6"
   },
   "data/situations/great-academy/academy.kyr": {
    "text": "3q2kf9b27drkk",
