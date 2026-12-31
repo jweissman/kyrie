@@ -75,7 +75,8 @@ export class Village {
   // promise's; at.niche: a room on the first floor's way down, where a lamp lent from the healer's door was left).
   static under(region: Region, s: Settlement, w: string,
     at: { bands: readonly DeepBand[]; first?: FirstLead; niche?: string }): string[] {
-    const homes = [...KyrTemplates.group(this.template, 'homes', { t: s.id, w }, 'village homes'), ...at.niche
+    const homes = [...['homes', ...this.told].flatMap(g =>
+      KyrTemplates.group(this.template, g, { t: s.id, w }, 'village homes')), ...at.niche
       ? KyrTemplates.group(this.template, 'ring', { t: s.id, town: s.name, niche: at.niche }, 'village ring') : []];
     const [leader, below] = [0, 1].map(level => at.bands.find(b => b.keeps && b.level === level)?.id);
     if (!leader) { return homes; }
@@ -89,6 +90,8 @@ export class Village {
     return ` word bound to ${id}_word. giver bound to ${id}_smith. owed bound to ${id}_innkeeper.`
       + ` far bound to ${id}_wood_stones.`;
   }
+  // The stories that its people have to tell a company home from below, each a section of its own.
+  private static readonly told = ['sack'] as const;
   // Those of the village that a story under it may be about.
   private static readonly named = ['merchant', 'smith', 'innkeeper'] as const;
   // Who waits on the ledge past its broken wall (data/generation/town/below.kyrt).

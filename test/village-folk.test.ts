@@ -163,3 +163,29 @@ describe('the lamp that was lent from the healer\'s door', () => {
     expect(await said(`${t}_smith`, /that the lamp is hung$/)).toContain('I walked past that door twice.');
   }, 60000);
 });
+// A story each of the village's people has for a company home from below (OR-14077): asked about what is to be seen in
+// their own room, they send it to the wild beside the village, and it is one more thing to do in the first hex.
+describe('the man under the sack at the workings beside the village', () => {
+  it('is looked at for whoever has not dared to, and is their father, or a stranger, as the company says', async () => {
+    const m = await met, priest = `${t}_priest`, looked = () => Met.told(m.r.said('look'));
+    const row = (name: RegExp) => m.s.campaign.offered().find(o => name.test(o.name))?.id;
+    const said = async (who: string, name: RegExp) =>
+      Met.told(await m.act((await m.turned(await m.talk(who), name)).id));
+    // Home from below: by the green, where a homecoming is counted.
+    await m.act((await m.turned(m.r.said('look'), /^Leave it there/)).id); await m.act(`exit:${t}_green`);
+    m.to('shrine');
+    expect(looked()).toContain('A candle burns in the window, by day and by night.');
+    expect(await said(priest, /about the candle/)).toContain('I put a sack over it.');
+    m.to('wood_burners');
+    expect(looked()).toContain('a sack lies over something long');
+    expect(Met.told(await m.act(row(/^Lift the sack/)!))).toContain('he is older than the village.');
+    expect(row(/^Lay the sack back/)).toBeTruthy();
+    m.to('shrine');
+    const heard = await said(priest, /that it is (?:his|her|their) father$/);
+    expect([heard.includes('Then he was nearly home'), heard.includes('There is no candle in the window.')]).toEqual([true, true]);
+    m.to('wood_burners');
+    expect(looked()).toContain('It says FATHER.');
+    m.to('taproom');
+    expect(await said(`${t}_innkeeper`, /father is found$/)).toContain('What did he look like?');
+  }, 60000);
+});
