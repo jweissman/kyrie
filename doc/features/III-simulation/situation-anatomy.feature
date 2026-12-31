@@ -368,7 +368,9 @@ Feature: Situations of participants, circumstances, interests, tensions and ways
       the page tells it of them wherever they are seen, first of whoever is there. While they wait on an answer the four are
       the answers, three at the most, and the ways, the aim's with them, behind the fourth (FourSeats.dying, Offers.last);
       not where a danger is, which is met first. Whoever goes out by a way without an answer has left him, and is told
-      that he said something as they went
+      that he said something as they went. And again (31 Dec, docking-ring-1231): how he lies had stood only in the roll of
+      who is here, which the painted page leaves out, and on no page once he had been sat down by; it is now told first, once,
+      on every page there, in every dress (DyingTold; test/small/scene-told), and he looks at the company where he had turned to it
     When: M22-beta, Game
 
   @OR-13899 @P2 @defect

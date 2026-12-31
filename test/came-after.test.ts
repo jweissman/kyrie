@@ -2,6 +2,7 @@ import { describe, expect, it } from 'bun:test';
 import { GraveTable } from './support/grave-table';
 import { MenuTree } from '../src/frame/menu-tree';
 import type { PlaceAsked } from '../src/frame/place-question';
+import { JustTold } from '../src/frame/just-told';
 import { WaysRow } from '../src/frame/ways-row';
 import { Knowing } from '../src/presentation/knowing';
 import type { Tiny } from './support/tiny';
@@ -29,9 +30,10 @@ const seen = async (t: Tiny, nights = 1): Promise<string> => {
 
 // The page as every client has it: the place's own rows, or those that one of them asks for.
 class Asked {
-  static place(t: Tiny, asking?: string): PlaceAsked {
+  static place(t: Tiny, asking?: string): PlaceAsked & { told: string } {
     const framed = MenuTree.framed({ entries: [], screen: t.screen, leaf: t.leaf } as never);
-    return MenuTree.question(framed, { kind: 'place', ...asking ? { asking } : {} }).place!;
+    const { place, told } = MenuTree.question(framed, { kind: 'place', ...asking ? { asking } : {} });
+    return { ...place!, told: JustTold.words(told ?? []) };
   }
 }
 
@@ -54,6 +56,10 @@ describe('somebody who came after the company', () => {
           'More ways…']));
       expect([four.rows.length, four.rows.at(-1)!.label]).toEqual([4, 'More ways…']);
       expect(Asked.place(t, WaysRow.id).rows.map(r => r.label)).toEqual(expect.arrayContaining(['To the bone-house']));
+      // How he lies is said over them, and he does not turn round; asked again, what the talk says is not its row's note.
+      expect(four.told).toContain('lies here under a stone of the broken wall, and has not long.');
+      expect(t.journey.latest).not.toContain('turns to you');
+      expect(t.screen.people.flatMap(p => p.acts).filter(a => a.again).map(a => a.ground)).toEqual([undefined]);
       // No jest, and no word of praise (bonds.kyr's noWords).
       expect(his()).toEqual(['take_leave', 'tu__asks_again', 'tu__carries_him', 'tu__goes_on', 'tu__stays']);
       expect(t.campaign.offered().map(o => o.id).some(id => id.startsWith('go(') && id.includes('t__deep'))).toBe(true);

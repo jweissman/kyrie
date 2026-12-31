@@ -278,9 +278,11 @@ export class RowDepth {
   private static quartered(t: string): string | undefined {
     return t.replace(/ (?:north|south|east|west)(?:-(?:east|west))? of [A-Z].*$/, '');
   }
-  // "Back to the foot of the sounding-shaft" as "Back to the sounding-shaft's foot": a part of something by its owner.
+  // "Back to the foot of the sounding-shaft" as "Back to the sounding-shaft's foot": a part of something by its owner;
+  // of several, "the steps' foot".
   private static owned(t: string): string | undefined {
-    return t.replace(new RegExp(`\\bthe (${[...this.parts].join('|')}) of (the [\\w-]+(?: [\\w-]+)?)$`), "$2's $1");
+    return t.replace(new RegExp(`\\bthe (${[...this.parts].join('|')}) of (the [\\w-]+(?: [\\w-]+)?)$`),
+      (_, part: string, owner: string) => `${owner}${/[^s]s$/.test(owner) ? "'" : "'s"} ${part}`);
   }
   // Of "X — Y": the act after a talk or a way that leads to it, else the act before what is said of it.
   private static dashed(t: string): string | undefined {

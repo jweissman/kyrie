@@ -156,6 +156,8 @@ export class GlanceStage {
       // nothing said that it was something to do).
       case 'goal': return <p className="first-goal" data-id="goal"><span className="label">Your first goal</span>
         {Typography.curl(Words.upper(p.text))}</p>;
+      // A thing a row is on, told once (RowsTold), and somebody dying here (DyingTold).
+      case 'presence': return <Told.Presence lines={p.lines} quiet={!!p.quiet} />;
       case 'changed': return <Told.Changed lines={p.lines} />;
       case 'asked': return s.pending ? null : <Told.Asked text={p.text} />;
       case 'need': return <p className="need" data-id="need">{Typography.curl(p.text)}</p>;
