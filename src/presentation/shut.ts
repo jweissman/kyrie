@@ -137,7 +137,7 @@ export class Shut {
   // for every bar at every frame of an aim (Shut.told, a whole search of the module's acts for each teller: some 9 ms
   // of each of no-lead-round's steps on a1). Where the company has been is read after, by found.
   private static readonly barred = new PresenterNode<{ party: string; bar: string }, Barring | undefined>('barred',
-    { key: Shut.barKey, read: Shut.bars });
+    { key: Shut.barKey, read: Shut.bars, joins: true });
   private static barKey(this: void, a: { party: string; bar: string }): string { return `${a.party}\u0000${a.bar}`; }
   private static bars(this: void, w: World, { party, bar }: { party: string; bar: string }): Barring | undefined {
     const opening = WayBars.opening({ world: w }, party, bar);

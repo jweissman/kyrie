@@ -1,5 +1,6 @@
 import { EntityIndex, type Module } from 'kyr-lang';
 import { HexBoundary } from '../hex-boundary';
+import { Initially } from '../initially';
 import { ModuleGraph } from './module-graph';
 import type { Leg } from './graph-walks';
 
@@ -33,7 +34,7 @@ export class HexBounds {
     return undefined;
   }
   private static read(module: Module): HexSide[] {
-    const said = module.initial.flatMap(c => c.kind === 'assert' && c.call.name === 'edgeward'
+    const said = Initially.named(module, 'edgeward').flatMap(c => c.kind === 'assert'
       ? [{ way: c.call.args[0]!, edge: c.call.args[1]! }] : []);
     if (!said.length) { return []; }
     const ways = new Map(ModuleGraph.of(module, '').ways.map(w => [w.id, w]));

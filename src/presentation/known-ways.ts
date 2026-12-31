@@ -314,7 +314,7 @@ export class KnownWays {
   // written (a thing learnt, `knows`: the ways told) and coming out the same keeps the search (early cutoff), where a
   // part kept by every read under it had searched again: a fifth of the searches of no-lead-round's steps on a1.
   private static readonly searchNode = new PresenterNode<SearchAt, Tree>('ways searched',
-    { key: KnownWays.searchKey, read: KnownWays.searching });
+    { key: KnownWays.searchKey, read: KnownWays.searching, joins: true });
   private static searchKey(this: void, at: SearchAt): string { return `${at.key}\u0001${at.token}`; }
   private static searching(this: void, world: World, at: SearchAt): Tree {
     const been = KnownWays.streets(world, new Set(at.been));
@@ -465,7 +465,7 @@ export class KnownWays {
   // page's rows): the world's ways on, barred or at a risk as it says (Ways.on). In the order the page lists
   // its exits (Passages.exits): the open first, the nearest kind, by name.
   private static readonly stood = new PresenterNode<{ actor: string; here: string }, Stand>('ways from here',
-    { read: KnownWays.standing });
+    { read: KnownWays.standing, joins: true });
   static stand(campaign: CampaignView, here: string): Stand {
     return this.stood.of(campaign.world, { actor: campaign.playerActor ?? 'party', here });
   }

@@ -327,7 +327,7 @@ export class Campaign implements WatchHost {
     return { creatures: this.creatures.with(this.catalog, []), world: this.world,
       current: Membership.kept({ ...this.current, world: undefined }), definition: this.definition,
       vocabulary: this.vocabulary.fork(), observations: structuredClone(this.observations),
-      events: this.record.entries.length, encounter: this.encounter, joins: this.joins,
+      events: this.record.entries.length, encounter: this.encounter, joins: this.joins.mark(),
       was: undefined as CreatureStore | undefined };
   }
   // The last command undone, with all that came of it: a session whose command failed after the campaign had carried

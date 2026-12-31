@@ -2,7 +2,15 @@ import type { WorldDefinition } from './world-definition';
 
 // Where a module stands in its line, itself held weakly, so that what is held by it (a rule held idle) keeps
 // no module alive, and knows its line still once the modules between are gone.
-export interface LineMark { readonly of: WeakRef<WorldDefinition>; readonly from?: LineMark; readonly depth: number }
+// brought: what the join brought of its own, where it is said (Brought), for as long as few have joined since
+// (ModuleLine.lately).
+export interface LineMark { readonly of: WeakRef<WorldDefinition>; readonly from?: LineMark; readonly depth: number;
+  brought?: Brought }
+// A module as it joined: its own declarations, and the names in them that were the world's already (what it imports):
+// whoever keeps a reading of the module it joined can so tell whether the join says anything of what it read.
+// words: it brought a relation, a measure or a question of the shared vocabulary that the world had not.
+export interface Brought { readonly own: WorldDefinition; readonly imports: ReadonlySet<string>;
+  readonly words: boolean }
 
 // Which module a module was joined from (ModuleInstallations.prepare: an installation's join, which only adds: its
 // entities, relations, rules and queries appended to the lists it was joined to, what was there kept as it was, its
@@ -12,10 +20,18 @@ export interface LineMark { readonly of: WeakRef<WorldDefinition>; readonly from
 // whole again. Held weakly, so that no module is kept alive by those joined from it.
 export class ModuleLine {
   private static readonly marks = new WeakMap<WorldDefinition, LineMark>();
-  static joined(from: WorldDefinition, to: WorldDefinition): void {
+  static joined(from: WorldDefinition, to: WorldDefinition, brought?: Brought): void {
     if (from === to) { return; }
     const mark = this.mark(from);
-    this.marks.set(to, { of: new WeakRef(to), from: mark, depth: mark.depth + 1 });
+    this.forget(mark);
+    this.marks.set(to, { of: new WeakRef(to), from: mark, depth: mark.depth + 1, ...brought ? { brought } : {} });
+  }
+  // What joined so many ago is no longer held by its line: what was read before it, and not since, is read again.
+  static readonly lately = 64;
+  private static forget(last: LineMark) {
+    let at: LineMark | undefined = last;
+    for (let n = 1; at && n < this.lately; n++) { at = at.from; }
+    if (at) { at.brought = undefined; }
   }
   static mark(module: WorldDefinition): LineMark {
     let mark = this.marks.get(module);

@@ -1,4 +1,5 @@
 import { type Entity, type LandChart, type Module, EntityIndex, Spatial } from 'kyr-lang';
+import { Initially } from './initially';
 
 interface Found { hexes: Map<string, string | undefined>; cells: Map<string, number | undefined>;
   doors?: Map<string, number>; marked?: Set<string>; more: Map<string, { size: number; value: unknown }>;
@@ -123,8 +124,8 @@ export class HexBoundary {
   static ready(module: Module): void { this.found(module).doors ??= this.opened(module); }
   private static opened(module: Module): Map<string, number> {
     const byId = EntityIndex.of(module.entities).byId, out = new Map<string, number>(), next: [string, string][] = [];
-    for (const c of module.initial) {
-      if (c.kind !== 'assert' || c.call.name !== 'connects') { continue; }
+    for (const c of Initially.named(module, 'connects')) {
+      if (c.kind !== 'assert') { continue; }
       const [, a, b] = c.call.args;
       for (const [inside, outside] of [[a!, b!], [b!, a!]] as const) {
         const site = this.siteOf(byId, inside), other = site && this.siteOf(byId, outside);

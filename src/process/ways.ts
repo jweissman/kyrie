@@ -1,3 +1,4 @@
+import { LineKept } from './line-kept';
 import { ProcessMemo } from './process-memo';
 import { WayBars } from './way-bars';
 import { Harm } from '../rules/harm';
@@ -135,9 +136,8 @@ export class Ways {
   // every way is still called what it was (see WorldReads): the ways of the whole open country, which a journey plans
   // over, had been read again for every act, though an act changes few of them (OR-91: about 50 ms of an act's 245).
   private static readonly read = new WeakMap<World, Map<string, { value: readonly WayInfo[]; kept?: Read }>>();
-  private static lasting(module: Module): Map<string, Read> {
-    return ProcessMemo.of(module, 'ways lasting', () => new Map<string, Read>());
-  }
+  private static readonly lines = new LineKept<Read>('ways');
+  private static lasting(module: Module): Map<string, Read> { return Ways.lines.of(module); }
   ways(from: string): readonly WayInfo[] {
     if (!this.supported()) { return []; }
     const kept = Ways.read.get(this.world) ?? Ways.read.set(this.world, new Map()).get(this.world)!;
