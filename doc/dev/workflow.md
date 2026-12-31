@@ -236,7 +236,8 @@ worktree: `KYRIE_IMAGES=1 bun test $(bun scripts/test-lane.ts images)`.
 ### The quarantine
 
 A flaky spec goes into [test/quarantine.json](../../test/quarantine.json) with `since`, `why` and `lower`, the
-cheaper test that would replace it. It is held out of every gating lane and out of test:small. It runs only in
+cheaper test that would replace it. An entry is a file of one case: a flaky case is first moved to a file of its own, so
+that the steady ones beside it stay in their lane. It is held out of every gating lane and out of test:small. It runs only in
 [quarantine.yml](../../.github/workflows/quarantine.yml), once a night after the nightly, and that workflow never fails.
 A spec leaves the quarantine by being rewritten lower, or by passing there run after run.
 
@@ -628,7 +629,7 @@ mechanism each has.
 | Never widen a quality or quantity band to pass | The nightly fails on a breach. A widened band is not detected. |
 | Heavy runs go through heavy.sh; no long tests, browsers or world walks on this machine | check:fast, gate.sh and finish.sh use it. `bun run test:small` and `bun test` do not. |
 | Gate on the exit status; guard spec paths | The scripts do. A command run by hand is yours to read. |
-| Flaky specs are quarantined, with why and a lower replacement | The lanes hold them out. Nothing checks that `why` and `lower` are filled. |
+| Flaky specs are quarantined, with why and a lower replacement | The lanes hold them out. test/small/push-lane holds each to one case, with `why` and `lower` filled. |
 | Builders ask for the push's three jobs alone; the lead asks On demand for one lane at a time | Anyone can ask for any lane. |
 | Lint limits are never loosened | CI holds the limits. An edit to eslint.config.mts is not detected. |
 | Every change to the page is looked at, at 1280 and 390 | The contact sheets' ratchets hold contrast and geometry, and gate nothing. |

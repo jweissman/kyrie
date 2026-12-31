@@ -37,6 +37,17 @@ describe('the push lane', () => {
     expect(over.map(s => s.file)).toEqual([]);
   });
 });
+// A quarantine's red is read by nobody, so it holds a case and not a file (the lead, 31 December): one slow case of six
+// had kept five steady ones out of every lane for five weeks, and one of them was red.
+describe('the quarantine', () => {
+  const { files } = JSON.parse(readFileSync('test/quarantine.json', 'utf8')) as {
+    files: Record<string, { since: string; why: string; lower: string }> };
+  it('holds files of one case each, and says of each since when, why, and what would replace it', () => {
+    const cases = (file: string) => readFileSync(file, 'utf8').match(/^\s*(?:it|test)(?:\.\w+(?:\([^)]*\))?)*\(/gm)?.length;
+    expect(Object.keys(files).map(f => [f, cases(f)])).toEqual(Object.keys(files).map(f => [f, 1]));
+    expect(Object.values(files).filter(f => !(f.since && f.why && f.lower))).toEqual([]);
+  });
+});
 // The night's own (test/lanes.json's night): specs that measure the corpus rather than a change are run by the
 // nightly's `all` lane and never by `branch`, the lane a run asked for on a branch takes (lanes.yml; 3 December: the
 // adventures played census's four shards had cost fifty CI-minutes a branch's lane).
