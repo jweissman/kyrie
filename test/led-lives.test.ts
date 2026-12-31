@@ -12,10 +12,11 @@ import ratchets from '../ratchets.json';
 // - The gold never goes round, nor breaks its contract, nor stops without a word (OR-2430; the owner's play of 1
 //   December, a softlock: "stuck in some infinite loop following the gold"): held at none, as over the lives of
 //   standings of their own that no one here is made with (test/gold-rounds).
-//   twenty moves of open ground: one of four fallen on the way at most, and three still at the deep of their own town
-//   twenty moves of open ground: one of four fallen on the way at most, and three still at the deep of their own town
-//   (Toward). The adventures entered on a country are a ratchet that only rises. A commoner's walk, and a hero's on s7,
-//   which are not among these, are test/adventures-entered's.
+// - On s0 and s4, where the census of adventures entered is kept (OR-8125), its four are led on past the hundred moves
+//   until one is in an adventure, or a hundred and twenty moves of open ground are gone: one of four fallen on the way
+//   at most, and three still at the deep of their own town (Toward). The adventures entered on a country are a
+//   ratchet that only rises. A commoner's walk, and a hero's on s7, which are not among these, are
+//   test/adventures-entered's.
 const from = process.env.KYRIE_MET ?? 'met.jsonl';
 const lives: Life[] = existsSync(from) ? MetNight.lives(readFileSync(from, 'utf8')) : [];
 const kept = ratchets as unknown as Record<string, { value: number }>;

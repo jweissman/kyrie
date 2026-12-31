@@ -400,7 +400,7 @@ Feature: Openings
       cold player's account of it. Eight rooms, two ways into most, tied by the water; Morrow at the grate by the second
       act, on his own talk page; his round to hide from; the roped steps and the drain; Wenna and Aled in either order.
       Its proof: test/mill-morrow, mill-round, mill-water, mill-endings, mill-after, mill-colours, mill-page-words,
-      and every state walked, which is the night's (test/mill-dead-ends and -b). Walked whole before the walk followed
+      and every state walked, which is the night's (test/mill-dead-ends). Walked whole before the walk followed
       what is said with Morrow, 3,915 states left a way out of each; as it stands it is walked only in part: the night's
       first run of it was stopped with its runner before it ended (run 51668319640), and the next is to say the rest
     How: played as it stands, a design of two pages, then built (pit-1228)
@@ -432,8 +432,8 @@ Feature: Openings
     Test: leaves a way out, and something to do, from every state, knowing nothing
 
   Scenario: The mill leaves a way out from every state to one who knows all that each way with Morrow asks (OR-11019)
-    Spec: test/mill-dead-ends-b.test.ts
-    In: the mill walked whole, by one who knows it
+    Spec: test/mill-dead-ends.test.ts
+    In: the mill walked whole
     Test: leaves a way out, and something to do, from every state, knowing all that each way with Morrow asks
 
   Scenario: Morrow told of the silver goes below the last step for it, and the bolt is shot (OR-11019)
