@@ -1444,6 +1444,20 @@ Feature: Aims and the gold thread
       up in it. To a place above the ground, none of them is under it (AimPlaces.fronts)
     When: M22-beta, Game
 
+  @OR-14008 @P1 @defect
+  Scenario: The way to a house above the ground is never led by a stair under it
+    Wanted: with Undley House the aim, s0's warrior stood on the green with the way there open, and the gold set out for the
+      stair under the fallen stones; it stopped in the crypt with nothing to see by, went up to the church for a light that
+      is not sold there, and down again, three times, and then led nowhere. The crypt's page kept its rows, the way up
+      among them, so nobody was held there | test/adventures-entered on main, On demand run 52898507209, 30 December
+    Spec: test/small/ways-in-above.test.ts
+    In: the ways into a site, for an aim at one of its places
+    Test: to a house above the ground are those above it
+    Status: closed (30 Dec, entered-1230): OR-13334 was mended for a room above the ground alone, and a house among the
+      woods is a building. Whatever stands above the ground in a site is come to from above it (AimPlaces.fronts); the same
+      warrior sets out for the gates and goes in at Undley House
+    When: M22-beta, Game
+
   @OR-13335 @P2 @requirement
   Scenario: A Light of the first level lasts more than a room or two
     Wanted: Ten minutes a level is one watch of the world's time, and an act in the deep takes one: a company that sees by

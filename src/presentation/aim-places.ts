@@ -67,12 +67,13 @@ export class AimPlaces {
     }));
   }
   // The places outside a site it is entered from, on the way to this one of its places: to one above the ground, none
-  // under it. The stair under the fallen stones comes up in the old woods, and with an aim at their old ride the
-  // village's gold set out for the stair, whose only known way on was back through the crypt under the church: round
-  // and round (OR-13334).
+  // under it, be it open ground or a house. The stair under the fallen stones comes up in the old woods, and with an
+  // aim at their old ride the village's gold set out for the stair, whose only known way on was back through the crypt
+  // under the church: round and round (OR-13334); and again to Undley House, a house among those woods, three times
+  // down into the crypt with nothing to see by (OR-14008).
   private static fronts(campaign: At['campaign'], byId: Map<string, Entity>, site: string, at: string): Set<string> {
     const doors = [...SiteOutsides.outside(campaign.world, byId, site)];
-    const above = byId.get(at)?.space?.kind === 'room' && !this.under(byId, at);
+    const above = at !== site && !this.under(byId, at);
     return new Set(above ? doors.filter(door => !this.under(byId, door)) : doors);
   }
   private static under(byId: Map<string, Entity>, id: string): boolean {

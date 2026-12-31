@@ -6,6 +6,8 @@ import { Tiny } from '../support/tiny';
 // they are the first of the way there. A place above the ground is not come to from under it: the stair under the
 // fallen stones comes up in the old woods, and with the aim at the woods' old ride the village's gold set out for the
 // stair, whose only known way on was back by the crypt under the church, and so round and round (OR-13334).
+// Nor is a house among the woods, a building and no room (OR-14008): with the aim at Undley House, and the stair known,
+// s0's warrior was led down into the crypt three times with no light, and then by nothing.
 const country = `
   Place town "Streamhold" is settlement.
   Place green "the green" is room within town outdoors.
@@ -15,11 +17,14 @@ const country = `
   Place wood "the old woods" is site within town.
   Place ride "the old ride" is room within wood outdoors.
   Place stones "the fallen stones" is room within wood outdoors.
+  Place house "the great house" is building within wood.
+  Place hall_room "the entrance hall" is room within house indoors.
   Place barrow "the barrow" is site within town.
   Place hall "the first hall" is room within barrow underground 1 down.
   Passage out "the way out" is path between green and edge.
   Passage gate "the wood gate" is path between edge and ride.
   Passage on "the track" is path between ride and stones.
+  Passage avenue "the avenue" is path between stones and hall_room.
   Passage slip "the gap in the stones" is path between stones and stair.
   Passage crypt "the crypt" is path between church and stair.
   Passage arch "the arch" is path between stair and hall.
@@ -33,6 +38,9 @@ describe('the ways into a site, for an aim at one of its places', () => {
   };
   it('to a place above the ground are those above it', async () => {
     expect(await ways('ride')).toEqual(['t__edge', 't__ride', 't__town', 't__wood']);
+  });
+  it('to a house above the ground are those above it', async () => {
+    expect(await ways('house')).toEqual(['t__edge', 't__house', 't__town', 't__wood']);
   });
   it('to a place under it are those under it too', async () => {
     expect(await ways('hall')).toEqual(['t__barrow', 't__hall', 't__stair', 't__town']);

@@ -30,7 +30,7 @@ export class EnteredLives {
   static on(seed: string): void {
     describe(`the corpus entered by led lives on ${seed}`, () => {
       const entered = new Set<string>(), read: string[] = [];
-      const left: string[] = [], lost: string[] = [], busy: string[] = [];
+      const lost: string[] = [], busy: string[] = [];
       for (const [standing, calling] of EnteredLives.lives) {
         const who = `a ${standing}${calling && ` ${calling}`}`, life = { seed, standing, calling };
         it(`${who} who lives is in an adventure within a hundred and twenty moves`, async () => {
@@ -38,11 +38,13 @@ export class EnteredLives {
           const into = AdventureCensus.inside(r.at);
           // Each life's furthest step toward an adventure, and the move it came to it (DR-385); of one that enters
           // none, where it stopped, after how many moves.
-          const far = `${r.life}: ${r.step} at move ${r.since}${into ? `, ${into}` : `; ${r.busy ? 'busy below, last' : 'stopped'} at ${r.at}, move ${r.moves}`}`;
+          const far = `${r.life}: ${r.step} at move ${r.since}${into ? `, ${into}` : `; ${this.ended(r)} at ${r.at}, move ${r.moves}`}`;
           console.log(far);
           read.push(far);
-          if (into) { entered.add(into); } else { (r.fell ? lost : r.busy ? busy : left).push(far); }
-          expect(left).toEqual([]);
+          // A life stopped is its own red, and none of the others' (OR-14008: one had been read as four).
+          const stopped = !into && !r.fell && !r.busy;
+          if (into) { entered.add(into); } else if (!stopped) { (r.fell ? lost : busy).push(far); }
+          expect(stopped ? far : undefined).toBeUndefined();
         }, 600000);
       }
       it('no fewer are entered than kept', () => {
@@ -53,5 +55,8 @@ export class EnteredLives {
         expect(entered.size).toBeGreaterThanOrEqual(ledger[`adventure-census.${seed}.entered`]!.value);
       });
     });
+  }
+  private static ended(r: { fell?: boolean; busy?: boolean }): string {
+    return r.fell ? 'fell' : r.busy ? 'busy below, last' : 'stopped';
   }
 }
