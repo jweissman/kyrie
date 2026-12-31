@@ -2905,3 +2905,13 @@ Feature: Adventures and their endings
     Test: is said otherwise by all three once the light is seen, and never by the trader, who was not by
     Status: closed (30 Dec, world-1230): no stranger is met for the three stories, where one was; said-held stays at 118
     When: M22-beta, World
+
+  Scenario: on s0, is spoken of in the village to a company that never went by the field
+    Spec: test/features/world/the-room-in-the-barley.pin.test.ts
+    In: the room in the barley
+    Test: on s0, is spoken of in the village to a company that never went by the field
+
+  Scenario: is near by the census, where a story past the edge of the first hex is not until the map is had
+    Spec: test/features/world/the-room-in-the-barley.pin.test.ts
+    In: the room in the barley
+    Test: is near by the census, where a story past the edge of the first hex is not until the map is had
