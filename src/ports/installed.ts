@@ -56,9 +56,13 @@ export class Installed {
     if (this.baseDomain && this.baseDomain !== domain) {
       throw new Error(`The composition root has installed ${this.root!.id}; ${domain.id} cannot replace it`);
     }
-    this.baseDomain ??= domain;
-    this.root ??= domain;
+    if (this.baseDomain) { return; }
+    this.baseDomain = domain;
+    this.root = this.root ? Object.freeze({ ...this.root, ...domain }) : domain;
   }
+  // An installation that stands until the setting names its own, which then keeps what was provided meanwhile: a page
+  // is given what it shows before the rules have come (web/page-shown.ts, OR-14085).
+  static before(id: string): void { this.root ??= { id }; }
   static get rootId(): string | undefined { return this.root?.id; }
   // What carries an installation through awaits, given once by a composition root that has one.
   static carriedBy(carrier: Carrier): void { this.carrier ??= carrier; }

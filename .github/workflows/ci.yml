@@ -110,7 +110,7 @@ jobs:
       - uses: actions/cache@v4
         with: { path: ~/.cache/ms-playwright, key: "chromium-${{ hashFiles('kyrie/bun.lock') }}" }
       - run: bun scripts/heads-build.ts & bunx playwright-core install chromium & wait -n && wait -n
-      - run: bun test test/frame-browser.test.ts -t "820 by 1180" --reporter=junit --reporter-outfile=junit.xml
+      - run: bun test test/frame-browser.test.ts -t "820 by 1180|weigh no more" --reporter=junit --reporter-outfile=junit.xml
         env: { KYRIE_BROWSER: "1" }
       - if: always()
         run: bun scripts/test-summary.ts junit.xml --title "The page boots"

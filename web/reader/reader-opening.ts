@@ -1,3 +1,4 @@
+import { PageRules } from '../page-rules';
 import { Failure } from './failure';
 import { WorldVault } from './world-vault';
 import { KeptStart } from './kept-start';
@@ -424,7 +425,10 @@ export class ReaderOpening {
     const app = this.app;
     app.setState({ phase: 'loading', stage: 'Setting out', error: '', leaving: true, approach: undefined });
     const first = this.unasked() ? await KeptStart.first(seed, this.apart()) : undefined;
-    if (first) { await this.told(seed, first); return; }
+    if (first) {
+      try { await PageRules.ready(); } catch (error) { this.fail(error, 'title'); return; }
+      await this.told(seed, first); return;
+    }
     try {
       const setting = await app.engine.request<Setting>({ kind: 'world', seed, ...this.stock() });
       const creation = await app.engine.request<CreationState>({ kind: 'creation' });

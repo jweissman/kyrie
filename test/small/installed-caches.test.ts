@@ -12,7 +12,7 @@ const sound: Record<string, string> = {
   'src/presentation/character-sheet.ts:sheets': 'keeps the creature and the catalog it was made of, and is read only for those',
   'src/canon/canon.ts:composedItems': 'the setting\'s one canon, not an installation\'s',
   'src/canon/effects-read.ts:read': 'the setting\'s one canon\'s effects, by id',
-  'src/canon/setting-install.ts:voices': 'a constant table of the setting\'s',
+  'src/canon/setting-shown.ts:voices': 'a constant table of the setting\'s',
   'src/world/tongue-names.ts:made': 'the setting\'s tongues, drawn from its own tables',
   'src/world/tongue-names.ts:chains': 'the setting\'s tongues, drawn from its own tables',
   'src/campaign/module-canon.ts:parsed': 'kept by its texts and what their reading asked of the installation\'s kinds '

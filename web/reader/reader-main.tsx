@@ -1,5 +1,8 @@
-// Kyrie booted before anything is asked of it: the setting gives the page its parts (web/page-boot.ts).
-import '../page-boot';
+// The setting gives the page what it shows before anything is asked of it (web/page-shown.ts), and the rules' tables once
+// the title is drawn (PageRules).
+import '../page-shown';
+import { PageRules } from '../page-rules';
+import { EngineClient } from './engine-client';
 import { createRef } from 'react';
 import { createRoot } from 'react-dom/client';
 import { ReaderApp } from './reader-app';
@@ -33,6 +36,7 @@ class ReaderMain {
     if (face && ReaderMain.faces.includes(face)) { document.documentElement.classList.add(`face-${face}`); }
     // The commitment's sound, an address away while M22 tries it (?sound=1; see Tone).
     Tone.set(query);
+    EngineClient.before = PageRules.before; EngineClient.drawn(PageRules.begin);
     const App = trial ? TrialReader : ReaderApp;
     createRoot(root).render(<App ref={ReaderMain.app} query={query} />);
     // What automation may do besides look (scripts/journey-browser.ts): set out with a given company, open a save,

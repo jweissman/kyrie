@@ -69,8 +69,12 @@ Three things in this table surprise newcomers:
   (`ScreenReadings`), the async installation carrier and the parse store. The roots that call it are
   `src/boot/node-boot.ts` (the terminal; specs, by `bunfig.toml`; and each script that asks anything of the game, whose
   first import is `src/boot/preload.ts`: one that asks nothing starts without it, `scripts/booted.ts`),
-  `web/engine/worker-boot.ts` and `web/page-boot.ts`. Shared code never imports `Kyrie`
-  (`test/small/kyrie-boot.test.ts`).
+  `web/engine/worker-boot.ts` and the pages'. Shared code never imports `Kyrie` (`test/small/kyrie-boot.test.ts`).
+  **The reader's page draws its title without it:** `web/page-shown.ts` gives what the setting and its paintings show
+  (`src/canon/setting-shown.ts`, `src/paintings/paintings-shown.ts`), and `web/page-rules.ts` boots Kyrie once the title
+  is drawn, its tables a script of their own, before anything of a world is told. `test/small/page-imports.test.ts` holds
+  what the page may import, and `ratchets.json`'s `script-bytes` what each script weighs. The other pages boot by
+  `web/page-boot.ts`.
 - **"Westernesse" is not a directory.** It is the setting layer: the ontology and catalogs (`src/canon`,
   `data/catalog`), country generation (`src/world`), the canon of Imbar installed first in every world
   (`data/imbar`), the shared rule modules (`data/rules`), adventures and campaigns (`data/adventures`,

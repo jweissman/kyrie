@@ -4,7 +4,8 @@ import type { Import } from 'bun';
 
 // What each file imports when it runs, read from its text (an import of types alone is erased, and is none): the
 // graph the specs a change touches are found by (scripts/test-for.ts). The packages by their names too.
-interface Read { all: string[]; atOnce: string[] }
+// data: the files of data it is given as values (a .json, a script's text), which nothing here follows.
+interface Read { all: string[]; atOnce: string[]; data: string[] }
 export class ImportGraph {
   private static readonly loaders = { ts: new Bun.Transpiler({ loader: 'ts' }), tsx: new Bun.Transpiler({ loader: 'tsx' }) };
   private static readonly memo = new Map<string, Read>();
@@ -13,15 +14,24 @@ export class ImportGraph {
   static deps(file: string): string[] { return this.read(file).all; }
   // Those of its imports that load as it does, and not those brought in later by import().
   static atOnce(file: string): string[] { return this.read(file).atOnce; }
+  static data(file: string): string[] { return this.read(file).data; }
+  // Everything brought in at once by a file and what it brings in, itself among them.
+  static brought(file: string): Set<string> {
+    const seen = new Set([file]);
+    for (const f of seen) { for (const dep of this.atOnce(f)) { seen.add(dep); } }
+    return seen;
+  }
   private static read(file: string): Read {
     const known = this.memo.get(file);
     if (known) { return known; }
-    const found = this.imports(file).flatMap(({ kind, path }) => {
+    const imports = this.imports(file), found = imports.flatMap(({ kind, path }) => {
       const to = this.resolved(file, path);
       return to === undefined ? [] : [{ kind, to }];
     });
     const read = { all: [...new Set(found.map(i => i.to))],
-      atOnce: [...new Set(found.filter(i => i.kind !== 'dynamic-import').map(i => i.to))] };
+      atOnce: [...new Set(found.filter(i => i.kind !== 'dynamic-import').map(i => i.to))],
+      data: imports.filter(i => /^\..*\.(?!tsx?$)[a-z]+$/.test(i.path) && this.resolved(file, i.path) === undefined)
+        .map(i => relative(process.cwd(), resolve(dirname(file), i.path))) };
     this.memo.set(file, read);
     return read;
   }

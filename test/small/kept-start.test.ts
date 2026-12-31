@@ -8,6 +8,7 @@ import { KeptStart } from '../../web/reader/kept-start';
 import { ChartHeld } from '../../web/reader/chart-held';
 import type { AppState, ReaderApp } from '../../web/reader/reader-app';
 import { ReaderOpening } from '../../web/reader/reader-opening';
+import { PageRules } from '../../web/page-rules';
 
 // The first frame kept beside a world made ahead, and the presses made on it (FirstKept, EngineClient.start; OR-10400):
 // it is taken only for the very start it was told for, of the same content; anything else is none, and the engine is
@@ -166,7 +167,9 @@ describe('the start a kept first frame is of', () => {
 });
 // The page's own opening over a worker that answers when the spec says: Set out now pressed on the seed the site names,
 // what it asks of the engine answered (three questions, or two behind a frame kept), the last with the frame given.
-const setOut = async (store: Memory & SnapshotStore, own: Frame, query = '') => {
+// The rules are read by then, as a page has them a moment after its title (PageRules), unless they are to come later.
+const setOut = async (store: Memory & SnapshotStore, own: Frame, query = '', rules = Promise.resolve()) => {
+  const ready = spyOn(PageRules, 'ready').mockReturnValue(rules);
   const { worker, client } = desk(), drawn: unknown[] = [];
   const app = { state: { phase: 'begin' } as AppState, props: { query: new URLSearchParams(query) }, engine: client,
     setState(patch: Partial<AppState>) {
@@ -179,6 +182,7 @@ const setOut = async (store: Memory & SnapshotStore, own: Frame, query = '') => 
   opening.anew('ford'); opening.beginAs('set-out-now');
   for (let i = 0; i < 20; i++) { await turn(); }
   const before = [...drawn];
+  ready.mockRestore();
   for (const kind of ['world', 'creation', 'set-out'] as const) {
     if (!worker.kinds.includes(kind)) { continue; }
     worker.answer(kind, { value: { ...answers, frame: own }[kind === 'world' ? 'setting' : kind === 'creation' ? kind
@@ -202,6 +206,10 @@ describe('Set out now on a world whose first frame is kept', () => {
     expect(app.state.phase).toBe('play');
     expect(kinds.filter(k => k !== 'ahead')).toEqual(['world', 'set-out']);
     expect(KeptStart.held).toBe(true);
+  });
+  it('is not drawn before the rules its rows ask are read', async () => {
+    const { before } = await setOut(store(), frame, '', new Promise(() => undefined));
+    expect(before).toEqual([]);
   });
   it('gives way to the engine\'s frame should that ever say another thing', async () => {
     const { drawn } = await setOut(store(), { ...frame, title: 'The moor' });

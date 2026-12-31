@@ -1,9 +1,11 @@
 /// <reference lib="dom" />
 import { afterAll, beforeAll, describe, expect, it } from 'bun:test';
+import { readdirSync, statSync } from 'node:fs';
 import { mkdtemp, rm } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import type { Page } from 'playwright-core';
+import { Ratchets } from '../scripts/ratchet-ledger';
 import { SiteBuild } from '../src/cli/site-build';
 import { MonoBrowser } from './support/mono-browser';
 import { SetOut } from './support/set-out';
@@ -126,4 +128,14 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('play held to the screen', () => {
     expect(errors).toEqual([]);
     await page.close();
   }, 240000);
+  // Read whole before the page can draw its title, and before its engine can answer: each has a ceiling, in tenths of a
+  // megabyte as it ships, so that neither grows unseen (OR-14085: the page's had come to 10.6, six of them the
+  // engine's own tables, and the engine's to 15.7). test/small/page-imports says what may be in the page's at all.
+  it('weigh no more than they did: the page\'s script and its engine\'s', () => {
+    const kept = Ratchets.group('script-bytes');
+    const tenths = (file: string) => Math.ceil(statSync(join(site, file)).size / 1e5) / 10;
+    expect(tenths('mono.js')).toBeLessThanOrEqual(kept.page!);
+    expect(tenths('engine.js')).toBeLessThanOrEqual(kept.engine!);
+    expect(tenths(readdirSync(site).find(f => f.startsWith('tables-'))!)).toBeLessThanOrEqual(kept.tables!);
+  });
 });

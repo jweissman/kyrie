@@ -1795,3 +1795,29 @@ Feature: Start-up and loading
       in Bun and not the page)
     Status: open (31 Dec)
     When: M22-gamma, Instruments
+
+  @OR-14085 @P2 @requirement
+  Scenario: The page's own script is what its title draws with, and the rules come after it
+    Wanted: The page's script was 10.6 MB (2.5 gzipped), read before the title, since one import of Kyrie brought the page
+      all of the canon and the generation tables | the memory a game holds (OR-14084), 31 December; the lead's order of the
+      same day
+    How: the page is given what its setting shows (web/page-shown.ts); the rules' tables are a script of their own, fetched
+      once the title is drawn, and nothing of a world is told before they are read (web/page-rules.ts); the feat and spell
+      records go to the authors' tools alone. The bytes of each script are held besides (test/frame-browser)
+    Status: closed (31 Dec): the page's script is 4.7 MB (1.4 gzipped), the tables' 3.2 (0.5), the engine's 14.1 from 15.7.
+      A phone's page at 10 Mb/s and 60 ms away, both sites with their worlds made ahead, five pairs turn about, the middle
+      of each: the title at 3.2 s from 5.3, the first frame at 5.1 from 5.6, the first act answered at 8.5 from 8.8
+    Spec: test/small/page-imports.test.ts
+    In: the page's script
+    Test: brings in nothing of the canon, of the world's making or of the engine, and never Kyrie whole
+
+  @OR-14086 @P3 @requirement
+  Scenario: The engine says on its rows what the page still asks the rules for
+    Wanted: The page reads 3.2 MB of the rules' tables beside its engine's own, for few questions: over two of the browser
+      lane's six shards it asked only of abilities (a spell's emblem, a mending), traits, creatures, conditions (a trap's
+      harm) and the names | split from OR-14085, 31 December
+    How: each is said by the engine on the act or the row it is of (DR-006), and the tables' script goes, with the
+      grammars in it: asked for one spell's emblem, the page reads the Kyr of all 760 abilities on its own thread. Then the
+      engine's 14.1 MB, of which the adventures' heads are 2.5
+    Status: open (31 Dec)
+    When: M22-gamma, Instruments

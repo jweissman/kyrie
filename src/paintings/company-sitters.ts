@@ -1,5 +1,5 @@
 import record from '../../data/paintings/company.json';
-import { Canon } from '../canon/canon';
+import { Identities } from '../rules/identities';
 import { Likeness } from './likeness';
 import { LikenessWords, type Said, type Years } from './likeness-words';
 
@@ -83,7 +83,7 @@ export class CompanySitters {
   }
   // Someone's calling by its own name, or none: a commoner.
   static called({ classId }: { classId?: string | undefined }): string {
-    return classId ? Canon.resolve('classes', classId) : 'commoner';
+    return classId ? Identities.given.resolve('classes', classId) : 'commoner';
   }
   // No child sat for a company: a lad who comes along is painted as the youngest who did; a child of under thirteen is
   // never asked of these (Sittings.joiner, CompanyPortraits.member).
