@@ -267,6 +267,8 @@ All of it, batch by batch, is in [the news of r5](architecture/mission-22/beta/n
 - **A journey stops where a story begins to the company's face** (OR-13852): it had gone on past a smith who called out, and past a
   man dying in a vault. At the gates of a house somebody has just spoken of, going in to find out comes first (OR-13855).
 - **The page says when those here are more than the company can take** (OR-13856), which had stood on their own row alone.
+- **A life that had lost a sister begins again** (OR-14015): for a few hours it could not, where its first turn was the stranger who
+  asks for help. And a push now runs the quick specs that read what it changed (OR-14013), so that its like is caught.
 
 ## Next to land
 
