@@ -1,5 +1,5 @@
 import { Chance } from '../chance';
-import type { Point } from '../plan-types';
+import type { FloorPlan, Point } from '../plan-types';
 import { Crown } from '../tree/crown';
 import { Leaves } from '../tree/leaves';
 import { Limbs, type Laid } from '../tree/limbs';
@@ -35,6 +35,14 @@ export class Rooted {
         top: from.top + t };
       new Rooted(rgba, of, laid, [l * unit, t * unit]).painted(TreeRoots.of(tree));
     }
+  }
+  // How much of the light is left at a place under a crown; and under all there are on a floor.
+  private static under(over: Crown, x: number, y: number): number {
+    return 1 - 0.36 * Math.min(1, Math.max(0, (1.06 - over.far(x - 1.6, y - 2.4)) * 5));
+  }
+  static crowns({ shapes }: FloorPlan): Crown[] { return (shapes?.trees ?? []).map(tree => new Crown(tree)); }
+  static shade(crowns: readonly Crown[], x: number, y: number): number {
+    return crowns.reduce((all, over) => all * this.under(over, x, y), 1);
   }
   // The day comes down through a great crown in small rounds of light that run together where the leaves are thin, and
   // at its edge it is not kept off at all.
@@ -86,7 +94,7 @@ export class Rooted {
         const leaf = down[s * 4 + 3]! && !this.hidden((y + ay) * sheet.wide + x + ax) ? down[s * 4 + 3]! : 0;
         const p = ((y + ay) * sheet.wide + x + ax) * 4, [u, v] = [this.laid.left + x / unit, this.laid.top + y / unit];
         // All that is under the crown is in its shade, whatever stands there; it falls a little to the right and down.
-        const dim = 1 - 0.36 * Math.min(1, Math.max(0, (1.06 - over.far(u - 1.6, v - 2.4)) * 5));
+        const dim = Rooted.under(over, u, v);
         for (let k = 0; k < 3; k++) { rgba[p + k] = rgba[p + k]! * dim; }
         if (soft < 0.02 && !solid && !leaf) { continue; }
         this.lit(x + ax, lit);

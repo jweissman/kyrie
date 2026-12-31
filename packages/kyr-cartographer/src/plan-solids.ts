@@ -35,6 +35,7 @@ export class PlanSolids {
   private static readonly round: Partial<Record<StructureThing, number>> = { pillar: 0.38, statue: 0.38, barrel: 0.3,
     brazier: 0.28, stool: 0.19, urn: 0.23, plant: 0.3, cypress: 0.3, tree: 0.3, fir: 0.3, palm: 0.3, candles: 0.2,
     font: 0.37, sundial: 0.39, skep: 0.38 };
+  static is(kind: StructureThing): boolean { return this.round[kind] !== undefined || kind === 'greatfire'; }
   // What is not told of leaves a little all round it.
   private static readonly little = [0.1, 0.1, 0.1, 0.1] as const;
   static foot({ kind, at: [x, y, w, h], facing }: Pick<PlanFixture, 'kind' | 'at' | 'facing'>): Box {
@@ -78,7 +79,7 @@ export class PlanSolids {
   // Everything that stands or lies in the rooms, the farther back before the nearer.
   static of(plan: FloorPlan): Solid[] {
     return plan.fixtures.map(f => ({ ...f, foot: this.foot(f), high: this.high[f.kind] ?? 0,
-      ...this.round[f.kind] || f.kind === 'greatfire' ? { round: true as const } : {} }))
+      ...this.is(f.kind) ? { round: true as const } : {} }))
       .sort((a, b) => a.foot[1] + a.foot[3] - b.foot[1] - b.foot[3]);
   }
 }

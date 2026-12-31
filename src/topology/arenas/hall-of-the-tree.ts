@@ -27,7 +27,7 @@ export class HallOfTheTree {
     this.ruin(d, [Math.floor(this.along(fx)), fy]);
     for (const x of this.middles) { this.floor(d, x); }
     this.sun(d, [62, deep]); this.moon(d, [234, deep]); this.aisles(d);
-    this.fires(d); this.kings(d); this.gates(d);
+    this.fires(d); this.kings(d); this.goods(d); this.gates(d);
     return d.done({ kind: 'hall-of-the-tree', name: 'The hall of the tree', start: [148, 66],
       asks: 'Three floors in a row with a tree between: whoever holds an end sees the whole '
         + 'length, so cross by way of the roots.' },
@@ -161,8 +161,27 @@ export class HallOfTheTree {
     for (const x of [97, 110, 183, 196]) { for (const y of [38, 60]) { d.thing('idol', [x, y], { size: [2, 2] }); } }
     for (const x of [4, 291]) { d.thing('tomb', [x, 49], { size: [1, 2] }); }
   }
+  // Benches in the aisles; stores by the ways in; tables where some have eaten, at the foot of the sun's floor and of
+  // the moon's; and urns before those who lie in the chapels.
+  private static goods(d: ArenaDraft): void {
+    d.heap([24, 12], 5, 3).heap([267, 12], 5, 3).heap([66, 87], 6, 1).heap([225, 87], 6, 1).heap([12, 32], 5, 2);
+    d.heap([283, 62], 5, 0);
+    for (const x of [40, 80, 118, 172, 212, 252]) {
+      d.thing('bench', [x, 15], { size: [4, 1] }).thing('bench', [x, 84], { size: [4, 1] });
+    }
+    for (const y of [40, 56]) {
+      d.thing('bench', [16, y], { size: [1, 4], facing: 0 }).thing('bench', [279, y], { size: [1, 4], facing: 2 });
+    }
+    for (const x of [58, 230]) {
+      d.thing('table', [x, 75], { size: [5, 2] });
+      for (const i of [0, 2, 3]) { d.thing('stool', [x + i, 74]).thing('stool', [x + 1 + i, 77]); }
+    }
+    for (const x of [33, 111, 181, 259]) { d.thing('urn', [x, 90]).thing('urn', [x + 3, 90]); }
+  }
   private static gates(d: ArenaDraft): void {
     for (const x of [22, 48, 76, 101, 195, 220, 248, 274]) { d.gate([x, 88], 1); d.gate([x, 12], 3); }
     for (const y of [26, 74]) { d.gate([12, y], 2); d.gate([284, y], 0); }
+    // In the corner that is farthest from the high seat, a stair goes down to what is under the hall.
+    d.stair([264, 83, 5, 2], 0);
   }
 }

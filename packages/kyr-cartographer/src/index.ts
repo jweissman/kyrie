@@ -2,6 +2,7 @@ export { Chance } from './chance';
 export { FloorPlanner } from './floor-planner';
 export { Ground } from './ground';
 export { Overhead, type Over, type OverLayer } from './overhead';
+export { LooseThings, type Loose, type Stuff } from './loose';
 export { PlanBuilt } from './plan-built';
 export { PlanChecks } from './plan-checks';
 export { PlanFinds, type Find } from './plan-finds';
@@ -23,6 +24,10 @@ export type { InkAlike, InkName } from './ink/ink-names';
 export type { Piece, Use, UseBook } from './use-book';
 export { PlanRelief, type Picture } from './relief/plan-relief';
 export { PlanGlass, type GlassFall, type GlassOpening } from './relief/glass/plan-glass';
+export { FloorLight } from './relief/floor-light';
+export { LooseLook } from './relief/loose-look';
+export type { Strip } from './relief/turned';
+
 export { Reach } from './reach';
 export { Runs } from './runs';
 export { StructurePlan, type StructureAsked } from './structure-plan';

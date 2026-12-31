@@ -48,6 +48,7 @@ export class DoorsAndStairs {
     }
     if (!l.mouth) { this.stair(l, lies, floor); }
     else if (l.by !== 'passage') { this.flight(l, lies, floor); }
+    else if (!l.door && this.broad(l)) { this.off(l.mouth[0]!, [Ground.dx[l.side], Ground.dy[l.side]], sheet, lies, 2); }
     else if (!l.door && plan.shapes?.land === 'under') { this.stair(l, lies, floor); }
     const edge = l.mouth ? Doors.hung(l.mouth, [Ground.dx[l.side], Ground.dy[l.side]], middle) : Doors.before(l);
     if (l.door && l.mouth) { this.leaf(l, sheet.stone, on); }
@@ -73,9 +74,15 @@ export class DoorsAndStairs {
     return level ? [x + along, y + aside, long, wide] : [x + aside, y + along, wide, long];
   }
   private static toned([r, g, b]: Colour, by: number): Colour { return [r * by, g * by, b * by]; }
-  // What of a way is in the wall, going on into the dark.
-  private static off(line: readonly Point[], to: Point, { wall: { thick }, stone: { floor } }: Sheet, on: Brush): void {
-    const [from, end] = PlanMouths.reach(line, to), long = Math.min(end - from, thick), n = 5;
+  // Whether a way is so wide that three go through it side by side.
+  private static broad({ mouth, side }: PlanLeaving): boolean {
+    const [, , w, h] = this.bounds(mouth![0]!);
+    return (side % 2 ? w : h) >= 3;
+  }
+  // What of a way is in the wall, or so much of its end, going on into the dark.
+  private static off(line: readonly Point[], to: Point, { wall: { thick }, stone: { floor } }: Sheet, on: Brush,
+    much = thick): void {
+    const [from, end] = PlanMouths.reach(line, to), long = Math.min(end - from, much), n = much === thick ? 5 : 16;
     for (let i = 0; i < n; i++) {
       const at = end - long * (1 - i / n), part = PlanMouths.between(line, to, [at, at + long / n + 0.02]);
       if (part.length > 2) { on.shape(part, { colour: this.toned(floor, 0.95 - 0.88 * (i + 0.5) / n) }); }
