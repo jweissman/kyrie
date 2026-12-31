@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'bun:test';
-import { type Predicate, ModuleWriter } from 'kyr-lang';
+import { type Predicate, ModuleWriter, World } from 'kyr-lang';
 import { ClockAhead } from '../../src/process/clock-ahead';
 import { Tiny } from '../support/tiny';
 
@@ -71,6 +71,27 @@ describe('an aim that waits for a day its story counts', () => {
       right: ModuleWriter.number(50) };
     expect(at.module.rules!.map(r => r.id)).toContain('t__alms');
     expect(ClockAhead.turning(at, [purse])).toEqual({ rules: [], clocked: false });
+  }, 30000);
+  // Six ways for a story to end had each run seven hundred rules on for a fortnight: eight seconds, as a company came
+  // to its first inn (OR-13904). What the same rules turn is run together, and a rule that does not hold is asked again
+  // only once something it reads is written.
+  it('runs what the same rules turn once, and asks a rule again only as what it reads is written', async () => {
+    const t = await start(`Relation hung(place). Rule slack when come(city) and mended(city) and hour(clock) == 6 { Assert dawned(city). }`);
+    const at = t.campaign, { module } = at.world;
+    const want = (name: string): Predicate => ModuleWriter.call(name, 't__city');
+    const asks = ['t__come', 't__mended', 't__hung'].map(want).map(w => ({ want: w, turned: [w, want('t__come')] }));
+    const slack = module.rules!.find(r => r.id === 't__slack')!.when, test = World.prototype.test;
+    let asked = 0;
+    World.prototype.test = function (this: World, p: Predicate, b?: Record<string, string>) {
+      asked += Number(p === slack);
+      return test.call(this, p, b);
+    };
+    try {
+      const soonest = ClockAhead.soonest(at, asks);
+      expect(soonest).toBe(ClockAhead.first(at, [want('t__come')])!);
+      expect(asked).toBeLessThan(40);
+      expect(ClockAhead.soonest(at, asks, soonest)).toBeUndefined();
+    } finally { World.prototype.test = test; }
   }, 30000);
   // The spring tide is no day to wait for where a gate is to be mended before it.
   it('is not said to wait where something to be done would end it too', async () => {
