@@ -21,6 +21,12 @@ import { Ombra } from './support/ombra';
 import { PresenterNode } from '../src/presentation/presenter-graph';
 import { ReadoutReads } from '../src/campaign/readout-reads';
 import { Played } from './support/played';
+import { PlayerFrame } from '../src/presentation/player-frame';
+import { Knowing } from '../src/presentation/knowing';
+import { SkillReading } from '../src/presentation/skill-reading';
+import { CoinReading } from '../src/presentation/coin-reading';
+import { RefusalReading } from '../src/presentation/refusal-reading';
+import { Digest } from '../src/session/digest';
 
 // The screen as the game builds it, with every part it keeps and carries from one revision to the next and every part
 // it leaves unasked, is the screen built afresh (OR-860 to OR-864): with the player's revision, the page's kept parts,
@@ -32,6 +38,11 @@ import { Played } from './support/played';
 // turn of the golden walk, and at every stop of a seeded journey on a1, the screen and the narrator's leaf are the same
 // either way, on the same campaign. And at every hour of a wait in Ombra, whose people's roles turn on where they are
 // and the hour (a part is kept by the names it asks: AskedEntities), each hour's page built as a journey builds it.
+// And what is kept with a player's revision and read by no part of the screen's own (OR-740): the frame's rows, the
+// chronicle, the knowledge door, what is withheld for want of a skill, the coin or a will. These had a walk and a
+// journey of their own (test/player-revision-oracle), with the revision alone carried off: a reading kept stale is as
+// plain beside one with nothing kept. And the walk played whole with no revision kept answers every line as the walk
+// kept, and leaves the same world.
 const keepers = [PlayerRevision, KeptParts, CharacterSheets, AbilityRows, PresenterNode, ReadoutReads];
 const afresh = <T>(f: () => T): T => {
   for (const k of keepers) { k.keeping = false; }
@@ -45,8 +56,10 @@ const afresh = <T>(f: () => T): T => {
 // And the screen as the map charts it (Itineraries.charted), as the page's host charts every frame: its searches kept
 // on as the company comes somewhere new, where what that adds changes none of them (KnownWays.grown).
 const seen = (c: Campaign) => {
-  const screen = ScreenModel.build(c);
-  return { snapshot: PlayerView.observe(c), screen, leaf: Narrator.leaf(c, screen),
+  const k = Knowing.of(c), skills = SkillReading.read(c), screen = ScreenModel.build(c);
+  return { rows: PlayerFrame.of(c).rows, snapshot: PlayerView.observe(c), chronicle: PlayerView.chronicle(c),
+    inView: [...k.inView], visited: [...k.visited], uses: [...skills.uses], wanting: skills.wanting,
+    coin: CoinReading.read(c), refused: RefusalReading.read(c), screen, leaf: Narrator.leaf(c, screen),
     charted: Itineraries.charted(c, screen), drawn: ScreenViews.drawn(c, screen) };
 };
 function same(c: Campaign) {
@@ -54,16 +67,26 @@ function same(c: Campaign) {
   const kept = seen(c);
   expect(afresh(() => seen(c))).toEqual(kept);
 }
+// The golden walk, each line with what it was answered and the world it left; held at every turn, or played so.
+async function golden(turn: (c: Campaign) => void): Promise<string[]> {
+  const { journey } = await PlayTool.start(PlayTool.parse(GoldenWalk.args()));
+  const r = new Runner(journey.session), out: string[] = [];
+  for (const line of GoldenWalk.lines()) {
+    const said = await AsMeant.ask(r, line);
+    out.push(`${line} → ${JSON.stringify(said)} | ${Digest.of(r.session.campaign)}`);
+    turn(r.session.campaign);
+  }
+  return out;
+}
 describe('the screen, as kept or afresh', () => {
+  let kept: string[] = [];
   it('is the same at every turn of the golden walk', async () => {
-    const { journey } = await PlayTool.start(PlayTool.parse(GoldenWalk.args()));
-    const r = new Runner(journey.session);
-    let turns = 0;
-    for (const line of GoldenWalk.lines()) {
-      await AsMeant.ask(r, line);
-      same(r.session.campaign); turns++;
-    }
-    expect(turns).toBeGreaterThan(40);
+    kept = await golden(same);
+    expect(kept.length).toBeGreaterThan(40);
+  }, 400000);
+  it('answers every line of it alike with no revision kept, and leaves the same world', async () => {
+    PlayerRevision.keeping = false;
+    try { expect(await golden(() => undefined)).toEqual(kept); } finally { PlayerRevision.keeping = true; }
   }, 400000);
   it('is the same at every stop of a seeded journey', async () => {
     const { journey } = await PlayTool.start(PlayTool.parse(['--earned', '--world', 'a1', '--as', 'human/warrior/Wat']));
