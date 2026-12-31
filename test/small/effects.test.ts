@@ -1,0 +1,80 @@
+import { describe, expect, it } from 'bun:test';
+import { Blocks } from '../../web/effects/blocks';
+import { EffectPlan } from '../../web/effects/effect-plan';
+import { EffectPlaces } from '../../web/effects/effect-places';
+import { EffectSheet } from '../../web/effects/effect-sheet';
+import type { Effect, Point, View } from '../../web/effects/effect-types';
+import { FireLight } from '../../web/effects/fire-light';
+import { EffectMoments, moments } from '../../web/effects/moments';
+import { shapes } from '../../web/effects/shapes';
+import { substances } from '../../web/effects/substances';
+
+// The language of effects (OR-14142, DR-688) and what stops their light (OR-14148, DR-690), without a canvas: what is
+// to be drawn is worked out as plain values from a key, a time and a view, and those are read here.
+const view: View = { x: 0, y: 0, scale: 40, wide: 1280, tall: 800 };
+const fire: Effect = { key: 'hall/greatfire', at: [10, 10], substance: 'fire', shape: 'ball', size: 1, high: 0.8 };
+// A pier two squares wide and as high as two, its foot from (13, 9) to (15, 11).
+const pier = { what: 'pier', at: [13, 9, 2, 2], outline: [[13, 7], [15, 7], [15, 11], [13, 11]] };
+const blocks = Blocks.of([pier]);
+
+describe('An effect is a substance in a shape through its moments', () => {
+  it('is plain values, each substance with whatever is seen with it, and any of them in any shape', () => {
+    expect(JSON.parse(JSON.stringify({ substances, shapes, moments }))).toEqual({ substances, shapes, moments });
+    for (const { behind = [], before = [] } of Object.values(substances)) {
+      expect([...behind, ...before].filter(s => !substances[s])).toEqual([]);
+    }
+    expect(EffectSheet.at(0, false)).toHaveLength(Object.keys(substances).length * Object.keys(shapes).length);
+    for (const e of EffectSheet.at(0, false)) { expect(EffectPlan.reach(e).every(Number.isFinite), e.key).toBe(true); }
+  });
+  it('is the same for a key and a time, and another for another key', () => {
+    const cells = (key: string, seconds: number) => EffectPlan.cells([{ ...fire, key }], view, seconds);
+    expect(cells('a', 5)).toEqual(cells('a', 5));
+    expect(cells('a', 5)[0]!.layers[0]!.own).not.toEqual(cells('b', 5)[0]!.layers[0]!.own);
+    expect(cells('a', 6)[0]!.layers[0]!.up).not.toBe(cells('a', 5)[0]!.layers[0]!.up);
+  });
+  it('is not worked out where it is out of view, nor its coals where they are too small to be seen', () => {
+    expect(EffectPlan.cells([{ ...fire, at: [90, 90] }], view, 0)).toEqual([]);
+    const names = (scale: number) => EffectPlan.cells([fire], { ...view, scale }, 0)
+      .flatMap(c => c.layers.map(l => l.name));
+    expect(names(40)).toContain('coals');
+    expect(names(8)).not.toContain('coals');
+  });
+  it('gathers from nothing, goes, and fades to nothing, with no leap from one moment to the next', () => {
+    const whole = Object.values(moments).reduce((n, m) => n + m.seconds, 0), to: Point = [14, 10];
+    const at = (s: number) => EffectMoments.at(fire, s, to);
+    expect([at(-1), at(whole + 0.01)]).toEqual([undefined, undefined]);
+    expect(at(0)!.strong).toBe(0);
+    expect(at(whole - 0.001)!.strong!).toBeLessThan(0.01);
+    expect(at(whole / 2)!.at).toEqual(to);
+    for (let s = 0; s < whole - 0.02; s += 1 / 60) {
+      expect(Math.abs(at(s + 1 / 60)!.strong! - at(s)!.strong!)).toBeLessThan(0.05);
+    }
+  });
+});
+
+describe('What stands in the way of a light, or of an eye', () => {
+  it('is the foot of the thing, which its drawn outline stands above', () => {
+    expect(blocks.all[0]).toMatchObject({ high: 2, box: [13, 9, 15, 11] });
+    expect(blocks.clear([10, 10], [18, 10])).toBe(false);
+    expect(blocks.clear([10, 10], [18, 16])).toBe(true);
+    const round = blocks.around([10, 10], 8, 20);
+    expect([...round].map(n => Math.round(n * 10) / 10)).toEqual([3, 20, 20, 20, 20, 20, 20, 20]);
+  });
+  it('puts whoever is behind it out of the fire\'s light, which wavers slowly where it falls and never flashes', () => {
+    const light = new FireLight(blocks), lit = (at: Point, s: number) => light.at(at, [fire], s)[0]?.strong ?? 0;
+    let [least, greatest] = [1, 0];
+    for (let s = 0; s < 20; s += 1 / 15) {
+      const now = lit([10, 13], s);
+      expect(Math.abs(lit([10, 13], s + 1 / 30) - now)).toBeLessThan(0.02);
+      expect(lit([17, 10], s)).toBe(0);
+      [least, greatest] = [Math.min(least, now), Math.max(greatest, now)];
+    }
+    expect(greatest - least).toBeGreaterThan(0.05);
+    expect(least).toBeGreaterThan(0.2);
+  });
+  it('burns where an arena says that a fire stands', () => {
+    const [great, ...more] = EffectPlaces.of([{ name: 'g', kind: 'greatfire', at: [38, 63, 3, 3] }, { kind: 'pier', at: [0, 0, 2, 2] }]);
+    expect(more).toEqual([]);
+    expect(great).toMatchObject({ key: 'g', at: [39.5, 64.5], substance: 'fire' });
+  });
+});
