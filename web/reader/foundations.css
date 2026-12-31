@@ -144,7 +144,7 @@
   /* One distance between one row and the next, in every menu (OR-505; test/row-spacing-browser measures it). */
   --row-gap: 8px;
   /* A row with no tone of its own: its mark in the neutral ink. */
-  --row-neutral: rgba(236, 230, 217, .28);
+  --row-neutral: rgba(236, 230, 217, .5);
   /* A row's states, each a share of its tone on its ground (row.css): the hand on it, lit, pressed; and how long the
      light takes to leave. What the hand or the keys are on elsewhere, in the same shares (menu.css). */
   --row-hover: 7%; --row-lit: 13%; --row-press: 26%; --row-out: 140ms;

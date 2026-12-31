@@ -50,9 +50,11 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('the page in proportion', () => {
   const rows = '.choice-row, .way-in';
   // The resting scene at each size by one life, the screen turned between them (a world begun is most of a case's
   // cost: three had been begun for one place), on the earned stage, its lenses taken up in the menu.
+  // By a finger: a mouse has them closer on a place's page (DR-682, test/row-spacing-browser).
   it('the resting scene, its rows and its menu at 1280, 820 and 390', async () => {
     const sizes = [[1280, 800], [820, 1180], [390, 844]] as const;
-    const { page, driver } = await MonoBrowser.page(browser, { width: 1280, height: 800 }, { site, query: '?world=a1&origin=lost' });
+    const { page, driver } = await MonoBrowser.page(browser, { width: 1280, height: 800 },
+      { site, pointer: true, query: '?world=a1&origin=lost' });
     await page.waitForSelector('[data-mode="create"]', { timeout: 120000 });
     await SetOut.now(page); await driver.settle();
     // The lenses are earned (OR-1245).

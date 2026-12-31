@@ -8,6 +8,7 @@ import { Figures } from '../creation/figures';
 import type { Figure } from '../../../src/creation/protocol';
 import { RowWords } from './row-words';
 import { RowAside } from './row-aside';
+import { RowTall } from './row-tall';
 
 // The one row every choice is drawn as (Mission 21's design system, proposal step 1: the M20 screens study's
 // proposal A): the scene's acts, a place's things that can change the world, a conversation's questions, its leave and
@@ -53,7 +54,7 @@ export class ChoiceRow {
   static Parts({ indicator, plain, label, aside, brief, extra, glyph, look, more, figure }: RowParts) {
     const fill = indicator?.tone ? `var(--tone-${indicator.tone})` : ChoiceRow.plains[plain ?? 'neutral'];
     return <>
-      <i className={`prism-bar row-mark${!indicator?.tone && (plain ?? 'neutral') === 'neutral' ? ' neutral' : ''}`}
+      <i ref={RowTall.watch} className={`prism-bar row-mark${!indicator?.tone && (plain ?? 'neutral') === 'neutral' ? ' neutral' : ''}`}
         style={{ '--prism': fill } as CSSProperties} data-witness={indicator?.witnesses.map(w => w.id).join(' ') || undefined}
         {...indicator?.tone ? { role: 'img', 'aria-label': indicator.words } : { 'aria-hidden': true }} />
       {/* A second look is said by the page's own look line (data-look-line), never a browser's hover text on a row of

@@ -19,9 +19,10 @@
   transition: background-color var(--row-out) var(--ease), color var(--row-out) var(--ease); }
 /* The mark is one height and one light in every state of the hand, the keys and a press (the owner, 17 November: it
    had grown under the hand and a press; 9 December, OR-8093: it had brightened under the hand). Only what an
-   opportunity is (its condition: afar, shut) sets its light. */
+   opportunity is (its condition: afar, shut) sets its light. At four fifths of its colour: at .55 a danger's red had
+   been 2.8 to 1 on the pane, under the 3 a mark needs to be seen (DR-682). */
 :root :is(.shell, .aside, .world-page, .talk, .fight, .field-map, .composed, .enc-overlay) .choice-row.choice-row > .row-mark {
-  transform: none; opacity: .55; transition: none; }
+  transform: none; opacity: .8; transition: none; }
 /* At rest: a row's faint ground, so that it reads as a thing to press and not as a line of text (OR-1135). Set before
    the states below, which it must never outweigh: as one rule of the same weight after them, it had held every row at
    its rest ground lit, pressed and taken alike (OR-4854: the keys' row and a press had shown in the words alone). */

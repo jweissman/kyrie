@@ -41,13 +41,14 @@ export class ActionCensus {
     + '.title-menu.simple .way-in, .large-cards, .page-away';
   static uneven(page: Page, surface: string): Promise<Stray[]> {
     return page.evaluate(({ surface, shaped }) => {
-      const h = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--choice-h')) || 46;
+      // The height the row's own page gives it (by a mouse, a place's and a talk's are the closer: DR-682).
+      const least = (el: Element) => parseFloat(getComputedStyle(el).getPropertyValue('--choice-h')) || 46;
       return Array.from(document.querySelectorAll('[data-menu] :is(button, [data-act])')).filter(el => {
         const r = el.getBoundingClientRect(), cs = getComputedStyle(el);
         return r.height > 2 && cs.display !== 'none' && cs.visibility !== 'hidden' && !el.matches(shaped)
-          && !el.closest(shaped) && el.closest('[data-menu] > *, [data-menu] li') && Math.abs(r.height - h) > 1.5;
+          && !el.closest(shaped) && el.closest('[data-menu] > *, [data-menu] li') && Math.abs(r.height - least(el)) > 1.5;
       }).map(el => ({ surface, text: `${(el as HTMLElement).innerText.replace(/\s+/g, ' ').trim().slice(0, 40)} `
-        + `(${Math.round(el.getBoundingClientRect().height)} px, not ${h})` }));
+        + `(${Math.round(el.getBoundingClientRect().height)} px, not ${least(el)})` }));
     }, { surface, shaped: ActionCensus.shaped });
   }
   // Rows of the menu not drawn by the one row (ChoiceRow: its class, .choice-row): the same mark, words, aside and key,

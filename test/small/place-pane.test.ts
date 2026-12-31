@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'bun:test';
+import { RowTall } from '../../web/reader/stage/row-tall';
 import { readFileSync } from 'node:fs';
 import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
@@ -82,6 +83,16 @@ describe('the painted place at rest', () => {
       expect(css).toContain(`:is(.world-page.scale-scene .focus [data-slot="menu"], .talk .answer)\n  ${part}`);
     }
     expect(talk).toMatch(/justify-content: flex-end;[^}]*calc\(var\(--safe-b\) - 14px\) 0; \}/);
+  });
+  // DR-682 (the owner, 31 December: "a fan of the most compact"). What is drawn: test/row-spacing-browser.
+  it('stands its rows touching by a mouse, a wrapped one with more air, and a finger\'s height under a finger', () => {
+    const by = '@media (min-width: 601px) and (pointer: fine) and (not (any-pointer: coarse)) {';
+    const mouse = css.split(by)[1]!.split('\n}')[0]!;
+    expect(mouse).toContain('--choice-h: 32px; --row-gap: 0px;');
+    expect(mouse).toMatch(/\[data-tall\], \.opened[^{]*\{[^}]*padding-block: 8px/);
+    expect(mouse).toMatch(/:is\(\.sel, :focus-visible\) \{ box-shadow: inset 0 0 0 1\.5px/);
+    expect(css.split('--choice-h: 32px').length).toBe(2);
+    expect([32, 33.4, 51, 59].map((high) => RowTall.tall(high, 32, 19.4))).toEqual([false, false, true, true]);
   });
   it('says a ware\'s facts under its name on every row of a counter on a phone, and beside no row there', () => {
     expect(upright).toMatch(/\.trade-list \.choice-row\.choice-row > \.row-aside \{ display: block; margin: 0; \}/);

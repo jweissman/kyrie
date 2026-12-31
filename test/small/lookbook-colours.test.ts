@@ -38,7 +38,7 @@ describe('the sheet of colours', () => {
   it('ranks the hands by how surely anybody tells their colours apart', () => {
     const ranked = Hands.ranked({ ground: Colour.read(value('--ground'))!, light: facts.light,
       hurt: Colour.read(value('--hp'))! });
-    expect(facts.light).toBe(.55);
+    expect(facts.light).toBe(.8);
     const apart = ranked.map(r => Hands.apart(r.reading));
     expect(apart).toEqual(apart.toSorted((a, b) => b - a));
     expect(ranked[0]!.hand.id).toBe('quiet');

@@ -26,8 +26,10 @@ class Rows {
         const probe = document.createElement('div'); probe.style.height = v; document.body.append(probe);
         const h = probe.getBoundingClientRect().height; probe.remove(); return h;
       };
-      const gap = px(getComputedStyle(document.documentElement).getPropertyValue('--row-gap') || '0px');
       document.querySelectorAll('[data-menu]').forEach((menu, m) => {
+        // As its page gives it: by a mouse the rows of a place and of a talk touch (DR-682).
+        const within = menu.querySelector('.choice-row') ?? menu;
+        const gap = px(getComputedStyle(within).getPropertyValue('--row-gap') || '0px');
         // Each row with its words, so that what breaks the distance is named (OR-8745).
         const rows = [...menu.querySelectorAll('.choice-row')].filter(r => !r.parentElement?.closest('.choice-row'))
           .map(r => Object.assign(r.getBoundingClientRect(), { words: (r.textContent ?? '').trim().slice(0, 24) }))
@@ -48,6 +50,11 @@ class Rows {
       });
       return out;
     }, where);
+  }
+  // How high the rows of the menu stand, each once.
+  static async heights(page: Page): Promise<number[]> {
+    return page.locator('[data-menu] .choice-row:visible').evaluateAll(rows =>
+      [...new Set(rows.map(r => Math.round((r as HTMLElement).offsetHeight)))]);
   }
   static async to(page: Page, d: MonoDriver, place: string) {
     await LensPages.way(page, s => d.click(s), place);
@@ -83,6 +90,8 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('the rows of a menu', () => {
     await page.waitForSelector('[data-mode="explore"]', { timeout: 120000 });
     await Rows.to(page, d, 'region__s2_green');
     uneven.push(...await Rows.uneven(page, 'the green'));
+    // By a mouse a row of one line is 32 px, and one that wraps has more; in a window as narrow as a phone, 48.
+    expect((await Rows.heights(page)).toSorted((a, b) => a - b)[0]).toBe(width > 600 ? 32 : 48);
     await Rail.open(page, 'go');
     uneven.push(...await Rows.uneven(page, 'the places lens'));
     await d.key('Escape');

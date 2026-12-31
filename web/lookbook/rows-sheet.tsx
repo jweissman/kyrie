@@ -13,19 +13,19 @@ export type Density = 'today' | 'close' | 'line' | 'play';
 interface Shown { id: string; title: string; says: string; row?: keyof LookbookRowSet['states']['rows']; state?: string }
 interface Room { line: number; heights: Partial<Record<Density, { four: number; row: number }>> }
 
-// The menu's row as it is, two closer ones and the one ruled for play, side by side (OR-14111, DR-682): the game's own row, drawn by the
-// game's own menu from the engine's rows, set closer by the lookbook's sheet alone ([data-density], lookbook.css). No
-// page of the game's names a density, and nothing in play is changed by one. What is measured is the page's own, in
+// The menu's row as it was, two closer ones and the one ruled for play, side by side (OR-14111, DR-682): the game's own row, drawn by the
+// game's own menu from the engine's rows, set closer by the lookbook's sheet alone ([data-density], lookbook.css), no
+// page of the game's naming a density; the last as place.css has it by a mouse. What is measured is the page's own, in
 // the window it is open in: how high the four stand, and how many lines of a place's telling they take.
 export class RowsSheet {
   static readonly densities: { id: Density; name: string; says: string }[] = [
-    { id: 'today', name: 'As it is', says: '46 px high and 8 between; 48 px on a phone.' },
+    { id: 'today', name: 'Under a finger', says: 'And in a fight: 46 px high and 8 between; 48 px on a phone.' },
     { id: 'close', name: 'Closer', says: '38 px high and 2 between; 44 and 4 under a finger.' },
     { id: 'line', name: 'A line of the telling', says: 'As high as a line of what is told; 44 px under a finger.' },
-    { id: 'play', name: 'For play', says: '32 px, touching, no ground at rest, the marks stronger; as it is under a finger.' }];
+    { id: 'play', name: 'By a mouse', says: 'At a place and in a talk: 32 px, touching, no ground at rest.' }];
   static readonly shown: Shown[] = [
     { id: 'neutral', title: 'At rest', says: 'Its mark a faint line.', row: 'neutral' },
-    { id: 'keyed', title: 'The keyboard’s', says: 'The keys’ own row: for play it has an outline too, a shape and no colour.',
+    { id: 'keyed', title: 'The keyboard’s', says: 'The keys’ own row: by a mouse it has an outline too, a shape and no colour.',
       row: 'neutral', state: 'keyed' },
     { id: 'lit', title: 'Lit', says: 'Considered: a ground under this row alone.', row: 'neutral', state: 'considered' },
     { id: 'taken', title: 'Pressed', says: 'The engine answering: a deeper ground.', row: 'neutral', state: 'taken' },
@@ -46,7 +46,7 @@ export class RowsSheet {
       <p className="lb-kicker"><a href="lookbook/index.html">The lookbook</a> · the menu&apos;s row</p>
       <h1>The menu&apos;s row, and three closer</h1>
       <p className="lb-lead">The game&apos;s own row, from the engine&apos;s own rows, at four distances.
-        The third, once it was looked at hard over the paintings, became the fourth.</p>
+        The first and the last are in play; the last is the third, once it was looked at hard over the paintings.</p>
       <div className="lb-dense" data-part="four">{RowsSheet.densities.map(d => <section key={d.id} data-density={d.id}>
         <h2>{d.name}</h2><p>{d.says}</p>
         <RowsSheet.Taken id={d.id} room={room} />

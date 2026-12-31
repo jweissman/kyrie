@@ -46,4 +46,17 @@ export class TalkScroll {
     box.scrollTop = TalkScroll.roomForLeave(last.getBoundingClientRect().bottom, TalkScroll.foot(box),
       reply.getBoundingClientRect().top, TalkScroll.head(box));
   }
+  // Brought into view again where the window's width changes, a phone turned on its side or a window drawn narrower: it
+  // had stayed as far down as it was, with one row of four in sight. Never for its height alone, which a phone's own
+  // bars change as the reader scrolls.
+  static turned(again: () => void): () => void {
+    const turn = TalkScroll.turn.bind(TalkScroll, { wide: window.innerWidth }, again);
+    window.addEventListener('resize', turn);
+    return window.removeEventListener.bind(window, 'resize', turn);
+  }
+  private static turn(was: { wide: number }, again: () => void) {
+    if (window.innerWidth === was.wide) { return; }
+    was.wide = window.innerWidth;
+    again();
+  }
 }

@@ -2324,6 +2324,17 @@ Feature: Rows, lenses and the frame
       44 px holds there. The game has no switch for it
     When: M22-beta, Game
 
+  @OR-14064 @P2 @requirement
+  Scenario: By a mouse, the rows of a place and of a conversation touch, each little more than a line of the telling
+    Wanted: "Currently a fan of the most compact but please do murderboard" | the owner, 31 December, of OR-14111's sheet
+      (DR-682, amended)
+    Spec: test/small/place-pane.test.ts
+    In: the painted place at rest
+    Test: stands its rows touching by a mouse, a wrapped one with more air, and a finger's height under a finger
+    Status: closed (31 Dec, row-1231): 32 px a row for 46 and nothing between for 8, drawn and measured in
+      test/row-spacing-browser. Four rows and all that is told stand in a window of 640 by 400, where the fourth had been out of it
+    When: M22-beta, Game
+
   @OR-14112 @P2 @direction
   Scenario: A classical look, its telling a low band along the foot of the screen and its choices lines of it
     Wanted: "world log as a thin horizontal layer along the bottom where choices live, more or less inline with text and not

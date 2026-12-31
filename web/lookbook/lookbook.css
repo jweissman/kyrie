@@ -248,9 +248,7 @@ html[data-embers] .title-page[data-mode="title"] .motes { mask-image: none; }
   [data-density="close"] { --choice-h: 44px; --row-gap: 4px; }
   [data-density="line"] { --choice-h: 44px; --row-mark-in: 11px; }
 }
-/* For play, by a mouse alone; under a finger the row is as it is, its marks as strong. */
-[data-density="play"] .choice-row.choice-row.choice-row:not(.shut) > .row-mark.row-mark { opacity: .8; }
-[data-density="play"] .choice-row.choice-row.choice-row:not(.shut) > .row-mark.neutral { opacity: 1; background: rgba(236, 230, 217, .4); }
+/* As a place's page and a talk's have it by a mouse (place.css); under a finger the row is as it was. */
 @media (min-width: 601px) and (not (any-pointer: coarse)) {
   [data-density="play"] { --choice-h: 32px; --row-gap: 0px; --radius-row: 6px; }
   :root [data-density="play"] .world-page .choice-row.choice-row { padding-block: 5px; }

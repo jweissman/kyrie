@@ -49,6 +49,24 @@ describe('a talk', () => {
   it('has what you said in view while the answer is waited for', () => {
     expect([new Page(200, 500).settled(false, true), new Page(900, 1200).settled(false, true)]).toEqual([0, 240]);
   });
+  it('is brought into view again where the window\'s width changes, and never for its height alone', () => {
+    const had = globalThis.window, heard = new Map<string, () => void>(), window = { innerWidth: 820,
+      addEventListener: (kind: string, on: () => void) => { heard.set(kind, on); },
+      removeEventListener: (kind: string) => { heard.delete(kind); } };
+    globalThis.window = window as unknown as typeof globalThis.window;
+    try {
+      let settled = 0;
+      const done = TalkScroll.turned(() => { settled++; });
+      heard.get('resize')!();
+      expect(settled).toBe(0);
+      window.innerWidth = 390;
+      heard.get('resize')!();
+      heard.get('resize')!();
+      expect(settled).toBe(1);
+      done();
+      expect(heard.size).toBe(0);
+    } finally { globalThis.window = had; }
+  });
 });
 // OR-11373: "maybe literally on the gutter line/margin we could have a tiny station ID/quick persona card". Since
 // DR-548 it heads the black what is said stands on, apart from what scrolls.

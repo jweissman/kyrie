@@ -5566,6 +5566,18 @@ conversation as a vertical aside". The lead's calls, which can be taken back:
 - **It is a look and no second player.** The engine's rows, their order and the four at most (DR-267) are the same under it.
 - **Its first use is the survival game** (DR-683), whose hall needs the screen. A life has it only if it proves itself there.
 
+**Amended the same day.** The owner, before the sheet: "Currently a fan of the most compact but please do murderboard".
+The most compact was drawn over real pages and looked at hard, and this is what of it goes into play:
+
+- **By a mouse alone, on a place's page and a conversation's,** a row is 32 px high and touches the next, its corners 6 px: four
+  take 4.6 lines of the telling, for 7.4. A row whose words wrap, or that has opened, keeps 9 px over and under its words.
+- **No ground at rest;** under the hand and lit as before; and the keys' own row has a pale outline of 1.5 px, a shape and no
+  colour.
+- **The marks are stronger, on every row there is:** a colour at 80% of its strength for 55, the grey at 40% for some 15. The
+  red had been 2.8 to 1 on the pane. A shut row's mark stays faint.
+- **Under a finger, in a window as narrow as a phone, and in a fight,** a row is as high as it was.
+- **The room gained is the painting's,** never more prose's.
+
 Trade-off: a choice that looks like the telling is quiet and handsome, and may not be seen for a choice. A blind player says
 which.
 

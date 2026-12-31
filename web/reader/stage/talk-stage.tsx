@@ -212,7 +212,9 @@ export class TalkStage {
       const first = end.current?.parentElement?.querySelector<HTMLElement>('.line');
       const opens = from < 0 || !opened.current && !lines.slice(0, from).some(l => l.kind === 'you');
       opened.current = true;
-      TalkScroll.settle(end.current, pending ? undefined : answer.current ?? first, opens);
+      const settle = () => TalkScroll.settle(end.current, pending ? undefined : answer.current ?? first, opens);
+      settle();
+      return TalkScroll.turned(settle);
     }, [lines.length, pending, from]);
     Scrolled.useCueAbout(end, '.dialogue, .talk', `${lines.length}:${pending ?? ''}`);
     // The whole of it, one page (OR-149): nothing folded away above (the fold of what was said before, "Said
