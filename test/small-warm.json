@@ -865,7 +865,6 @@
     "test/small/ledger-merge.test.ts": 850,
     "test/small/ledger-restore.test.ts": 24,
     "test/small/left-company.test.ts": 369,
-    "test/small/left-tied.test.ts": 773,
     "test/small/legal-query-prototype.test.ts": 5,
     "test/small/lens-act-armed.test.ts": 100,
     "test/small/lens-focus.test.ts": 3,

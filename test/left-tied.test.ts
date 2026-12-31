@@ -1,8 +1,8 @@
 import { beforeAll, describe, expect, it } from 'bun:test';
 import { ModuleWriter } from 'kyr-lang';
-import { ScreenModel } from '../../src/ui/screen-model';
-import { Alone } from '../support/alone';
-import { Glanced } from '../support/glanced';
+import { ScreenModel } from '../src/ui/screen-model';
+import { Alone } from './support/alone';
+import { Glanced } from './support/glanced';
 
 // Whoever is seen bound in a raiders' hold, and left, is led back to (OR-14017): the hobs had come down to the pit
 // behind a debtor, who climbed out, rang their bell, and went home with it, and no row led to the boy again. Each

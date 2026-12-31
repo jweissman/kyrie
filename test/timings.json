@@ -3226,6 +3226,7 @@
     "test/hands-kept.test.ts": 4500,
     "test/first-leg.test.ts": 1500,
     "test/condition-named-lint.test.ts": 5200,
-    "test/condition-named-readers.test.ts": 1500
+    "test/condition-named-readers.test.ts": 1500,
+    "test/left-tied.test.ts": 1500
   }
 }
