@@ -73,33 +73,42 @@ export class RegionElements {
   static of(region: Region, by = this.template): Element[] {
     const roots = by.roots();
     if (!roots.length) { return []; }
-    const open = this.open(region);
-    const grown = roots.flatMap(root => this.grounds(region, root.stands.on).flatMap(ground => {
+    const open = this.open(region), town = ReferenceSettlement.of(region);
+    const grounds = roots.filter(r => !town || !r.stands.always)
+      .flatMap(root => this.grounds(region, root.stands.on).map(ground => ({ root, ground })));
+    const grown = grounds.flatMap(({ root, ground }) => {
       const id = this.root(root, ground), { odds, named } = root.stands;
       if (Draw.index(`${RegionKey.of(region)}:${id}:stands`, 100) >= odds) { return []; }
       const free = ground.stand.filter(c => open.free.has(c)), quiet = free.filter(c => !open.roads.has(c));
       const [cell] = this.ranked(`${RegionKey.of(region)}:${id}:shore`, quiet.length ? quiet : free);
       return cell === undefined ? [] : this.grow(region, { id, kind: root.kind, root: root.kind, cell,
         values: { ...this.at(region, cell), [named]: ground.name } }, by);
-    }));
+    });
     return [...grown, ...this.home(region, by, new Set(this.stories(region, grown, by).values()))];
   }
   // One chain more where there is the reference game's town, in the town's own hex, of any root that may stand there
   // (home), grown as far as somebody with a story nobody else of the country has: a company back from its deep has
   // somewhere near to go, with no map of the land yet (OR-11113), as its provinces' ways in are there (RegionGates).
   // Drawn after all the rest, it moves nothing of theirs, and is gone to by its own track alone (track): it stands on
-  // no stretch of the open country, nor on the map.
+  // no stretch of the open country, nor on the map. And one of each root that always has one there (always).
   private static home(region: Region, by: ElementTemplate, told: ReadonlySet<ElementStory>): Element[] {
     const town = ReferenceSettlement.of(region), key = `${RegionKey.of(region)}:home`;
-    const ends = town?.cell === undefined || told.size >= this.most ? [] : by.roots().filter(r => r.stands.home)
-      .flatMap(root => this.storied(by, [root.kind]).flatMap(path => by.stories(path.at(-1)!)
+    if (town?.cell === undefined) { return []; }
+    const all = by.roots().filter(r => r.stands.home), always = all.filter(r => r.stands.always);
+    const may = told.size + always.length >= this.most ? [] : all.filter(r => !r.stands.always);
+    return [may, ...always.map(r => [r])].flatMap(roots => {
+      const ends = roots.flatMap(root => this.storied(by, [root.kind]).flatMap(path => by.stories(path.at(-1)!)
         .filter(s => !told.has(s)).map(story => ({ root, path, story }))));
-    const [end] = this.ranked(key, ends, e => `${e.story.kind}:${e.story.name}`);
-    if (!end) { return []; }
+      const [end] = this.ranked(key, ends, e => `${e.story.kind}:${e.story.name}`);
+      return end ? this.beside(region, by, town, end) : [];
+    });
+  }
+  private static beside(region: Region, by: ElementTemplate, town: Settlement,
+    end: { root: Root; path: string[]; story: ElementStory }): Element[] {
     const { on, named, home } = end.root.stands, water = on === 'lake' || on === 'river', out: Element[] = [];
-    let at: Omit<Sprung, 'id' | 'kind'> = { root: end.root.kind, cell: town!.cell!,
-      values: { within: `${town!.id}_wood`, [named]: `${town!.name} ${home}` },
-    home: { town: town!, name: `${water ? 'the ' : ''}${town!.name} ${home}` } };
+    let at: Omit<Sprung, 'id' | 'kind'> = { root: end.root.kind, cell: town.cell!,
+      values: { within: `${town.id}_wood`, [named]: `${town.name} ${home}` },
+    home: { town, name: `${water ? 'the ' : ''}${town.name} ${home}` } };
     for (const kind of end.path) {
       const element = this.drawn(region, { ...at, id: `${out.at(-1)?.id ?? 'home'}_${kind}`, kind }, by)!;
       if (!element.door && element.option.is === 'place') { element.door = element.id; }
@@ -172,17 +181,20 @@ export class RegionElements {
   }
   // The story each of a country's elements has, by the element's id: whether it has one by its own draw, and which by a
   // deal, none of its rows twice in a country. At most as many as may be (most), each chain's after those of the chains
-  // written before it, so that a chain added takes none of theirs.
+  // written before it, so that a chain added takes none of theirs; and with room left for those that always stand by
+  // the first town.
   static stories(region: Region, elements = this.of(region), by = this.template): Map<string, ElementStory> {
-    const key = `${RegionKey.of(region)}:picayune`, out = new Map<string, ElementStory>();
-    for (const { kind: root } of by.roots()) {
+    const key = `${RegionKey.of(region)}:picayune`, out = new Map<string, ElementStory>(), roots = by.roots();
+    const always = new Set(roots.filter(r => r.stands.always).map(r => r.kind));
+    const most = this.most - elements.filter(e => e.home?.story && always.has(e.root)).length;
+    for (const { kind: root } of roots) {
       const storied = this.ranked(`${key}:kept`, elements.filter(e => e.root === root && !e.home
         && Draw.index(`${key}:${e.id}:storied`, 100) < e.option.storied), e => e.id);
       for (const kind of new Set(storied.map(e => e.kind))) {
         const rows = by.stories(kind), told = [...out.values()];
         const left = rows.filter(r => !told.includes(r)).map(r => r.name);
         const dealt = Draw.deal(`${key}:${kind}`, left, storied.filter(e => e.kind === kind).map(e => e.id));
-        for (const [id, option] of [...dealt].slice(0, Math.min(left.length, this.most - out.size))) {
+        for (const [id, option] of [...dealt].slice(0, Math.min(left.length, most - out.size))) {
           out.set(id, rows.find(r => r.name === option)!);
         }
       }
@@ -216,9 +228,13 @@ export class RegionElements {
   }
   // The way to the one in the reference game's own hex, off its wild's edge, as its provinces' ways in go
   // (RegionGates.leads): there to be seen once somebody has brought up the trouble at the end of it.
-  private static track({ id, home, door }: Element): string[] {
-    return home?.story ? KyrTemplates.group(TownReturn.template, 'returntrack', { t: home.town.id, door: door!,
-      track: JSON.stringify(`the track to ${home.name}`), fact: `${id}_told` }, 'elements') : [];
+  // Or seen from there, by a company that has been below, of a kind that says what is (glimpsed).
+  private static track({ id, home, door, option }: Element): string[] {
+    if (!home?.story) { return []; }
+    const values = { t: home.town.id, door: door!, track: JSON.stringify(`the track to ${home.name}`), fact: `${id}_told` };
+    return [...KyrTemplates.group(TownReturn.template, 'returntrack', values, 'elements'),
+      ...option.glimpsed ? KyrTemplates.group(TownReturn.template, 'returnglimpse',
+        { ...values, id, seen: JSON.stringify(option.glimpsed) }, 'elements') : []];
   }
   // Who each person among them is: he or she, of the people of the nearest town, by a name nobody else of the country
   // has; each ranks the names by its own id, so that only two who would have the same name move each other.

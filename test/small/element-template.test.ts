@@ -119,7 +119,7 @@ describe('a chain of elements read as data', () => {
     expect(Chain.said('spawns fisher 80', 'spawns hut 80')).toBe(Chain.at(11, 'a hut would grow from a hut, without end'));
     expect(Chain.said('>> spawns fisher 80\n', '')).toBe(Chain.at(12, 'nothing grows a fisher, and it stands nowhere itself'));
     expect(Chain.said('>> storied 75', '>> storyed 75'))
-      .toBe(Chain.at(15, 'storyed is nothing an element says: stands, home, spawns, storied, sign or afar'));
+      .toBe(Chain.at(15, 'storyed is nothing an element says: stands, home, spawns, storied, sign, afar or glimpsed'));
     expect(Chain.said('--- fisher_story lamp', '--- fishr_story lamp')).toBe(Chain.at(16, 'nothing grows a fishr, and it stands nowhere itself'));
   });
   it('takes a chain\'s root, its ground and what the ground\'s name is called from the file, and refuses each at its line', () => {

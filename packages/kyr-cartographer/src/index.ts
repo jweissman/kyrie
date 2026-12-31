@@ -1,4 +1,5 @@
 export { FloorPlanner } from './floor-planner';
+export { Ground } from './ground';
 export { PlanBuilt } from './plan-built';
 export { PlanChecks } from './plan-checks';
 export { PlanKept } from './plan-kept';
@@ -13,3 +14,5 @@ export { PlanInk, type InkAsked, type InkMarks } from './ink/plan-ink';
 export type { InkName } from './ink/ink-names';
 export { PlanRelief, type Picture } from './relief/plan-relief';
 export { StructureWalked, type WalkedStructure } from './structure-walked';
+export type { Structure, StructureFixture, StructureLand, StructureMark, StructureRoom, StructureTheme, StructureThing,
+  StructureUse, StructureWay } from './structure-types';

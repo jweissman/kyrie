@@ -3,6 +3,7 @@ import type { Route } from './glance-types';
 import { JourneyFold } from './journey-fold';
 import { Typography } from './typography';
 import type { Row } from './doable';
+import { Floors } from './floors';
 import { Surfaces } from './surfaces';
 import { LandCrossing } from './land-crossing';
 
@@ -69,7 +70,7 @@ export class DoableJourneys {
     // Where the map sets out from here, it is offered whatever is yet laid (Screen.overland): the scene lays only the
     // aim's journey, the rest the map's as it opens (routes on demand). Its row says no number of journeys: a count on
     // the map's row was a notification (the owner, 25 November: "Why is the map sending you a notification?").
-    const all: Row[] = [...marked, ...set], map = drawn && !screen.place.underground
+    const all: Row[] = [...marked, ...set], map = drawn && !Floors.planned(screen)
       && (!!screen.overland || all.some(r => r.map || r.chart));
     // One row opens the map, never two (the owner's playtest, 25 November: the landing offered "Open the map" and
     // "Open the world map" at once): the row led with across the country where it is the aim's, in its gold; else the

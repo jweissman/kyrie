@@ -51,7 +51,8 @@ export interface Written { line: number; says: ElementDeclaration; lines: readon
 // Where on the land a root stands (a ground of the country's: a lake, a river, a kind of wild country), how often of a
 // hundred, and what the ground's name is called in the chain that grows from it; and what such a ground is called after
 // the reference game's town, where one of them may stand in the town's own hex (home: Mere, for the Brookland Mere).
-export interface Stands { on: string; odds: number; named: string; line: number; home?: string }
+// always: one does in every such country, beside the one drawn, and none elsewhere in it.
+export interface Stands { on: string; odds: number; named: string; line: number; home?: string; always?: true }
 export interface Root { kind: string; stands: Stands }
 // The situations of the library an element's story may stage: each one's roles by their types, and its place's role.
 // (optional: the roles it may go without.)
@@ -60,10 +61,11 @@ export type Stages = Readonly<Record<string, { at: string; roles: Readonly<Recor
 // What an element may grow: a kind, and how often of a hundred.
 export interface Spawn { kind: string; odds: number; line: number }
 // One option of a kind of element: how often it is drawn beside the others, what it declares, what it grows, how often
-// of a hundred it has a story, where on the land it stands if it grows from nothing, what the map shows it as and what
-// of it is seen from afar. is: what it is, where it declares itself.
+// of a hundred it has a story, where on the land it stands if it grows from nothing, what the map shows it as, what
+// of it is seen from afar, and what of it is seen from the edge of the first town's wild, of one in that town's hex.
+// is: what it is, where it declares itself.
 export interface ElementOption { kind: string; name: string; weight: number; line: number; declares: Written[];
-  spawns: Spawn[]; storied: number; stands?: Stands; sign?: string; afar?: string; is?: Being }
+  spawns: Spawn[]; storied: number; stands?: Stands; sign?: string; afar?: string; glimpsed?: string; is?: Being }
 // A small story elements of a kind may have: one staging, bound to the element, and what is heard of it.
 export interface ElementStory { kind: string; name: string; line: number; declares: Written[] }
 

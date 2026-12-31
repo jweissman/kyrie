@@ -9,6 +9,8 @@ import { ModuleGraph } from '../topology/module-graph';
 import type { GraphWay, PlaceGraph } from '../topology/place-graph';
 import { PlanLayout } from '../topology/plan-layout';
 import { PlanPlaces } from '../topology/plan-places';
+import { StructurePlans } from '../topology/structure-plans';
+import { Structures, type Raised } from '../topology/structures';
 import type { Chart } from './screen-types';
 
 // A floor under the ground as the company knows it, laid out flat (DR-632, OR-13872): the plan with nothing on it but
@@ -17,8 +19,10 @@ import type { Chart } from './screen-types';
 export interface FloorSheet { key: string; plan: FloorPlan; names: Record<string, string>; off: Record<string, string>;
   here: string }
 type Edge = Chart['edges'][number];
-// The rooms of a floor that ways join to one another, and every way of theirs; under: whose floor it is.
-interface Whole { name: string; rooms: string[]; ways: GraphWay[]; under?: Entity }
+// The rooms of a floor that ways join to one another, and every way of theirs; under: whose floor it is;
+// raised: the building it is a floor of, and which floor, where that is kept as a record.
+interface Whole { name: string; rooms: string[]; ways: GraphWay[]; under?: Entity;
+  raised?: { of: Raised; floor: number } }
 
 // The whole floor is laid out once for a world as it stands, whatever is known of it, and each sheet is that with what
 // is not known left out: so nothing on it moves as more is found. What is known is the chart's to say (RoomsPlan), the
@@ -31,14 +35,15 @@ export class FloorSheets {
     floor: (id: string) => Entity | undefined): FloorSheet | undefined {
     const here = chart?.places.find(p => p.here)?.id;
     if (!chart || here === undefined) { return undefined; }
-    const whole = this.whole(module, here, floor);
+    const whole = this.raised(module, here) ?? this.whole(module, here, floor);
     if (!whole) { return undefined; }
-    const known = this.known(whole, chart), added = known.edges.filter(e => !whole.ways.some(w => w.id === e.id));
+    const known = this.known(whole, chart), laid = new Set(whole.ways.map(w => w.id));
+    const added = whole.raised ? [] : known.edges.filter(e => !laid.has(e.id));
     const plan = this.laid(module, whole, added), shut = new Set(known.edges.filter(e => e.status === 'blocked').map(e => e.id));
     const ids = known.edges.map(e => e.id), all = new Set(ids);
     return { key: [whole.name, ...[...known.rooms].sort(), ...ids.map(id => shut.has(id) ? `${id}!` : id).sort()].join(' '), here,
       names: known.names, off: known.off,
-        plan: this.shut(PlanKnown.of(plan, { rooms: known.rooms, ways: all, leaving: all }), shut) };
+        plan: this.shut(PlanKnown.of(plan, { rooms: known.rooms, ways: all, leaving: all }), shut, !!whole.raised) };
   }
   // The chart's rooms and ways that are of this floor; a way off it by the name of the place it goes to.
   private static known(whole: Whole, chart: Chart): { rooms: Set<string>; edges: Edge[] } & Pick<FloorSheet, 'names' | 'off'> {
@@ -52,11 +57,14 @@ export class FloorSheets {
     }
     return { rooms, edges, names, off };
   }
-  // A door that bars the way now is drawn barred, however it was made.
-  private static shut(plan: FloorPlan, shut: ReadonlySet<string>): FloorPlan {
-    return shut.size ? { ...plan, doors: plan.doors.map(d => shut.has(d.way) && !d.shut ? { ...d, shut: 'barred' } : d) } : plan;
+  // A door that bars the way now is drawn barred, however it was made; and, of a building kept as a record, one that no
+  // longer does is drawn open.
+  private static shut(plan: FloorPlan, shut: ReadonlySet<string>, raised: boolean): FloorPlan {
+    return shut.size || raised ? { ...plan, doors: plan.doors.map(({ shut: was, ...d }) =>
+      shut.has(d.way) ? { ...d, shut: was ?? 'barred' } : raised || !was ? d : { ...d, shut: was }) } : plan;
   }
   private static laid(module: Module, whole: Whole, added: readonly Edge[]): FloorPlan {
+    if (whole.raised) { return this.standing(module, whole.name, whole.raised); }
     const { name, rooms, under } = whole, on = new Set(rooms);
     return HexBoundary.laid(module, `floor ${name} ${added.map(e => e.id).sort().join(' ')}`, () => {
       const made = added.map((e): GraphWay => ({ id: e.id, a: e.from, b: e.to, kind: 'passage', minutes: 1 }));
@@ -77,6 +85,19 @@ export class FloorSheets {
     return new Map([...rooms.map((r, i) => [r, order.indexOf(by[i])] as const).filter(([, n]) => n).map(([r, n]) =>
       [r, n + 1] as const),
       ...made.map(w => [w.id, this.made] as const)]);
+  }
+  // The floor of a building kept as a record is that record's, and is laid out nowhere else (DR-665). Its doors are
+  // drawn shut while the world has them so, and as the record says each is shut.
+  private static standing(module: Module, name: string, { of, floor }: NonNullable<Whole['raised']>): FloorPlan {
+    return HexBoundary.laid(module, `structure ${name}`, () => StructurePlans.of(of, floor));
+  }
+  private static raised(module: Module, here: string): Whole | undefined {
+    const of = Structures.at(module, here);
+    if (!of) { return undefined; }
+    const by = new Map(of.record.rooms.map(r => [of.rooms.get(r.id)!, r.floor ?? 0] as const)), floor = by.get(here)!;
+    const rooms = [...by].filter(([, n]) => n === floor).map(([id]) => id), on = new Set(rooms);
+    return { name: `${of.ways.values().next().value} ${floor}`, rooms, raised: { of, floor },
+      ways: ModuleGraph.of(module, '').ways.filter(w => on.has(w.a) || on.has(w.b)) };
   }
   // The rooms of the place's floor that ways join it to, hidden ones too; of an area above the ground, those under it.
   private static whole(module: Module, here: string, floor: (id: string) => Entity | undefined): Whole | undefined {

@@ -8,6 +8,7 @@ import { SceneMap, type SceneLine } from './scene-map';
 import { SceneDeclarations } from './scene-declarations';
 import { sections, type Beat, type Seam, type SceneFile, type ScenePage } from './scene-types';
 import { Wikilinks, type WikiIndex } from './wikilinks';
+import { KyrText } from './kyr-text';
 import { KeptLowerings } from './kept-lowerings';
 import { SceneActNames } from './scene-act-names';
 import { SceneOptions } from './scene-options';
@@ -178,7 +179,7 @@ export class SceneLowering {
     const map: SceneLine[] = body.flatMap((d, i) => d.split('\n').map((_l, j) => from[i]?.fence
       ? { line: from[i]!.line + j, fence: true } : { line: from[i]?.line ?? 0, fence: false }));
     const description = f.front.description ? [`  Description ${JSON.stringify(f.front.description)}.`] : [];
-    return { kyr: [`Module ${id} ${JSON.stringify(title)} {`, ...description, ...indented, '}', ''].join('\n'),
+    return { kyr: KyrText.module(id, title, [...description, ...indented]),
       map: [{ line: 0, fence: false }, ...description.map(() => ({ line: 0, fence: false })), ...map] };
   }
   // The pages a link opens, and those another waits on (`after`): each given a flag of its own.

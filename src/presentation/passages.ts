@@ -6,6 +6,7 @@ import type { Act, ExitRow, Passage, PlaceRef, Transition } from './screen-types
 import { Ways } from '../process';
 import { ModuleCanon } from '../campaign/module-canon';
 import { Depth } from '../topology/depth';
+import { Structures } from '../topology/structures';
 import { HexBoundary } from '../hex-boundary';
 import { HexBounds } from '../topology/hex-bounds';
 
@@ -39,6 +40,7 @@ export class Passages {
     return { id, name: e?.name ?? id, kind: e?.space?.kind ?? 'place',
       ...e?.space?.shelter === 'underground' ? { underground: true } : {},
       ...e?.space?.shelter === 'outdoors' ? { open: true } : {}, ...e?.space?.shelter === 'indoors' ? { indoors: true } : {},
+      ...Structures.at(this.world.module, id) ? { planned: true as const } : {},
       ...depth ? { depth } : {}, ...dungeon ? { dungeon } : {} };
   }
   path(id: string): PlaceRef[] {

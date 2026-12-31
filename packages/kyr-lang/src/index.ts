@@ -109,6 +109,7 @@ export { MercyPerks, type PerkCondition, type PerkDeclaration, type PerkEffect, 
 export { MercyPhrases, type Phrase, type PhraseFilled, type PhraseHole, type PhraseMatch } from './mercy-phrases';
 export { SceneLowering, type LoweredScene, type SceneCounts, type SceneLowered, type SceneText
 } from './scene-lowering';
+export { BuildingRecords } from './building-records';
 export { SceneModules, type SceneReader } from './scene-modules';
 export { SceneNames } from './scene-names';
 export { SceneSockets, type Brick, type Socket } from './scene-sockets';

@@ -2,6 +2,7 @@ import type { CardPicture } from './card-picture';
 import type { CreatureStore } from '../creature-store';
 import type { ItemCatalog } from '../item-catalog';
 import type { LandChart, Module, World } from 'kyr-lang';
+import type { Structure } from 'kyr-cartographer';
 import { Installed } from './installed';
 
 // figure: their figure alone at the company's one distance, where they are one of the owner's sitters (DR-487,
@@ -131,6 +132,8 @@ export interface PresentationDomain {
   proseLint: readonly ProseLintEntry[];
   // The quarters of a town by id, each with the roles of the places it holds (data/generation/town/quarters.json).
   quarters: Record<string, { roles: string[] }>;
+  // The buildings kept as records, each drawn and walked from its own (data/structures, DR-665).
+  structures: readonly Structure[];
   // What crossing a stretch of open ground takes, in minutes (the land's tracts: a meadow's).
   openGround: number;
   readings: WorldReadings;
@@ -183,6 +186,7 @@ export class PresentationResources {
   static readonly scenery = (): SceneryTable => this.current().scenery;
   static readonly proseLint = (): readonly ProseLintEntry[] => this.current().proseLint;
   static readonly quarters = (): Record<string, { roles: string[] }> => this.current().quarters;
+  static readonly structures = (): readonly Structure[] => this.current().structures;
   static readonly openGround = (): number => this.current().openGround;
   static readonly readings = (): WorldReadings => this.current().readings;
   static defaults(): PresentationDomain {
@@ -204,6 +208,7 @@ export class PresentationResources {
         places: {}, kinds: [], generic: [] },
       proseLint: [],
       quarters: {},
+      structures: [],
       openGround: 60,
       readings: { terrain: this.sameTerrain, chart: this.noChart, points: this.noPoints },
     };

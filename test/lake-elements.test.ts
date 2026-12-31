@@ -192,7 +192,8 @@ describe('what a country\'s lakes grow', () => {
     expect([heard > unheard, unheard > 0]).toEqual([true, true]);
   });
   // The first town's own (OR-11113): one small story in its hex, off the edge of its wild by a track shown to whoever
-  // has been told, brought up by one of its people; on no map, and of nothing else the country tells.
+  // has been told, brought up by one of its people; on no map, and of nothing else the country tells. And one of each
+  // root that always has one there (OR-13978), the same way.
   it('has one by the reference game\'s town, of a story nobody else in the country has, by a track from its wild', () => {
     const kinds = new Set<string>();
     for (const s of Lakes.seeds) {
@@ -201,14 +202,18 @@ describe('what a country\'s lakes grow', () => {
       if (!town) { expect([s, own]).toEqual([s, []]); continue; }
       const stories = RegionElements.stories(region), told = own.filter(e => stories.has(e.id));
       const kyr = ModuleSource.text(RegionElements.lines(region)).join('\n');
-      expect([s, told.length]).toEqual([s, 1]);
-      const [{ id }] = told as [Element], story = stories.get(id)!;
-      expect([...stories.values()].filter(x => x === story).length).toBe(1);
-      expect(kyr).toMatch(new RegExp(`bringsUp\\(${town.id}_\\w+, ${id}_told\\)`));
-      const door = own.find(e => e.option.is === 'place')!;
-      expect(kyr).toContain(`Passage ${door.id}_track`);
+      const always = RegionElements.template.roots().filter(r => r.stands.always).map(r => r.kind);
+      expect([s, told.map(e => e.root).slice(1)]).toEqual([s, always]);
+      expect(always).not.toContain(told[0]!.root);
+      for (const { id, root } of told) {
+        const story = stories.get(id)!;
+        expect([...stories.values()].filter(x => x === story).length).toBe(1);
+        expect(kyr).toMatch(new RegExp(`bringsUp\\(${town.id}_\\w+, ${id}_told\\)`));
+        const door = own.find(e => e.root === root && e.option.is === 'place')!;
+        expect(kyr).toContain(`Passage ${door.id}_track`);
+      }
       expect(RegionElements.views(region).flat().some(v => own.some(e => e.id === v.room))).toBe(false);
-      kinds.add(story.name);
+      kinds.add(stories.get(told[0]!.id)!.name);
     }
     expect(kinds.size).toBeGreaterThan(4);
   });

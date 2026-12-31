@@ -1,7 +1,9 @@
 import { describe, expect, it } from 'bun:test';
 import { WorldAssembler } from '../src/world/world-assembler';
+import { ModuleInstallations } from '../src/campaign/module-installations';
 import { NodeBundleSource } from '../src/campaign/node-bundle-source';
 import { PlaySession } from '../src/session/play-session';
+import { Floors } from '../src/presentation/floors';
 import { PlayerView } from '../src/presentation/player-view';
 import { ActionFeedbackView } from '../src/presentation/action-feedback';
 import { ModuleWriter } from 'kyr-lang';
@@ -21,6 +23,7 @@ import { PaintedSky } from '../src/ui/painted-sky';
 import { GeneratedWorld } from './support/generated';
 import { Glanced } from './support/glanced';
 import { Played } from './support/played';
+import { Park } from './support/park';
 import { MapHad } from './support/map-had';
 
 // What is met with in the open country (the owner's OWN-27): a few dozen stretches of each country hold something,
@@ -252,4 +255,41 @@ describe('somebody living at a turf-hut, or keeping a pinfold', () => {
     () => Wild.helped('peat', ['the turf-hut on'], 'cutting turf'), 30000);
   // (The heifer's country is the furthest on in the pool: 21 seconds of CI's, every country before it drawn.)
   it('is come to, asked, and helped: the heifer', () => Wild.helped('heifer', ['the pinfold on'], 'the pinfold'), 60000);
+});
+
+describe('a great house near the first town', () => {
+  it('is seen lit from the edge of the wild by a company that has been below, and gone to by its track', async () => {
+    const { s, t, town, keeper } = await Park.start(), who = Park.name(s, keeper).split(',')[0]!;
+    GeneratedWorld.put(s, `${town}_wood_edge`);
+    await t.play('Wait until dark');
+    expect([Park.knows(s, `${keeper}_told`), t.offers('To the gates of Undley House')]).toEqual([false, false]);
+    Park.below(s, town);
+    await t.play('Wait a while');
+    expect(t.latest).toContain('a candle is lit in a window');
+    expect(Park.knows(s, `${keeper}_told`)).toBe(true);
+    expect((ScreenModel.build(s.campaign).aims ?? []).map(a => a.text).join(' ')).toContain(`Go out to ${who} at the gates of Undley House`);
+    // It is no part of the world till its gates are come to.
+    const house = () => s.campaign.module.entities.some(e => e.name === 'the forecourt of Undley House');
+    expect(house()).toBe(false);
+    await t.play('To the gates of Undley House');
+    expect(house()).toBe(true);
+    // The whole it has come into holds as one world: what is brought in on the way is not checked till a later joining.
+    ModuleInstallations.check(s.campaign.module, s.campaign.world);
+    await t.play(`Talk to ${who}`, `Ask ${who} about the lights`, 'Take your leave', 'Into Undley House', 'To the porch', 'To the great hall');
+    expect(Floors.planned(ScreenModel.build(s.campaign))).toBe(true);
+    // And back the way they came.
+    await t.play('To the porch', 'To the forecourt', 'Out to the gates');
+    expect(t.offers('To the edge of')).toBe(true);
+  }, 60000);
+  // The village keeps its troubles to itself till the company has been below (holdsTongue, OR-13406).
+  it('is spoken of in the town by one of its people, once the company has been below', async () => {
+    const { s, t, town, keeper } = await Park.start(), told = `region__${keeper}_told`;
+    const teller = s.campaign.world.related('bringsUp').find(r => r.args[1] === told)!.args[0]!;
+    GeneratedWorld.put(s, s.campaign.world.one('at', teller)!.replace(/^region__/, ''));
+    await t.play('Wait a while');
+    expect(Park.knows(s, `${keeper}_told`)).toBe(false);
+    Park.below(s, town);
+    await t.play('Wait a while', '==day 3 12:00');
+    expect(Park.knows(s, `${keeper}_told`)).toBe(true);
+  }, 60000);
 });

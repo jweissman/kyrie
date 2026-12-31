@@ -634,6 +634,22 @@ bring them by the road, in to the company as it wakes in a bed, and home again w
 that asserts `sentTo(them, party)`, and a question with its answers. `data/goings-on/college/rider.kyr` is the first;
 `test/small/messengers.test.ts` has the smallest, a boy with a bill.
 
+**A building kept as a record** (DR-665). `data/structures/<id>.json` has a building's rooms, its ways, and what lies and
+stands in it (its type is `Structure`, packages/kyr-cartographer/src/structure-types.ts). A situation that names the file
+among its `source`, after its own, has every room as a place and every way as a passage, by the record's ids. The
+situation declares `house`, the building they are within, and `outside`, where a way with one room goes, and then writes its
+people, things and scenes in the rooms. Neither a room nor a way is written twice.
+
+- A way that is `locked`, `barred` or `fallen` has a thing on it, `<way>_shut`, whose other state is `open`: an act that
+  opens it asserts that. A lock can be picked or forced without a word from you.
+- A way that is `hidden` is found by searching the first of its rooms, and shows the record's `seen`. A Topic may teach
+  it: `Assert knows(actor, <way>_found).`
+- Its mouth is a list of stretches: one for a door, one for each leg of a way with a bend, one on each floor for a stair
+  between two. The first touches the first room, and the last the second.
+- Add the record to the setting's `structures` (src/canon/setting-install.ts), and the map inside the building is its plan.
+  test/stately-home.test.ts says where a record cannot be walked, or has a thing standing in a doorway.
+- `data/situations/stately-home` is the example.
+
 **Story-shapes** (DR-396). The choice an adventure turned on, taken out of it as a library situation whose people and
 places are roles, can be met anywhere. A first town may draw one (the `shape` group of
 `data/generation/town/uneasy.kyrt`), and the land grows them:
@@ -643,6 +659,9 @@ of the country, somebody there, and a story of the library as theirs. To add one
 `picayunes.json`, and the chain, written after the rest. `bin/kyrie lint data/generation/wild/chains.kyrt` says what is
 wrong at its line.
 
+- A root that says `>> home <Name>` may be the one drawn for the first town's own hex; with `always` after the name, one
+  stands there in every country with the village, beside the one drawn. `>> glimpsed <words>` is what of it is seen after
+  dark from the edge of that town's wild by a company that has been below, which tells them of it as the town would.
 - A story is heard of in the nearest town, beside its `Stage`: the fact as they tell it, `Initially Assert leadsTo(…)`,
   a Topic with one of the town's people (`{innkeeper}`, `{merchant}`, `{priest}`; `{town}` its name; never its
   traveller, who may go along with the company) and an Objective. Say what they would know, never what only going there

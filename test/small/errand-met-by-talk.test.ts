@@ -40,9 +40,9 @@ describe('an errand to somebody in the country round', () => {
     const stories = [...chains.matchAll(told)];
     expect(stories.length).toBeGreaterThan(7);
     for (const [, situation, when] of stories) {
-      const files = [...new Bun.Glob('situation.{kyr,scene}').scanSync(`data/situations/${situation}`)];
-      const text = await Bun.file(`data/situations/${situation}/${files[0]}`).text();
-      const theirs = /Topic \w+ with keeper [^\n]*\n[^\n]*\n\s*On discuss \{ Assert knows\(actor/.test(text)
+      const files = [...new Bun.Glob('*.{kyr,scene}').scanSync(`data/situations/${situation}`)];
+      const text = (await Promise.all(files.map(f => Bun.file(`data/situations/${situation}/${f}`).text()))).join('\n');
+      const theirs = /Topic \w+ with (?:keeper|porter) [^\n]*\n[^\n]*\n\s*On discuss \{ Assert knows\(actor/.test(text)
         || /^> .*Ask \{keeper\} [^\n]*\n(?:[^>-][^\n]*\n)*?\(you (?:know|have heard) /m.test(text);
       expect(`${situation}: ${when}`).toBe(`${situation}: knows(party, {e}_told) and not ${
         theirs ? 'heardFrom(party, {e})' : 'acquainted({e}, party)'}`);

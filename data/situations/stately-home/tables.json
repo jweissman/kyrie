@@ -1,0 +1,7 @@
+{
+  "stateGift": {
+    "about": "What the lady of the house laid in the chests beside the coin, to buy her son's name off the list: one of these, drawn for the house.",
+    "discriminator": "always",
+    "groups": { "yes": ["ring", "cup", "stone"] }
+  }
+}
