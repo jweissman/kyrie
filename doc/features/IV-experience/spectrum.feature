@@ -1188,21 +1188,40 @@ Feature: The Spectrum: the player descaled, a rendering option
     Status: closed (31 Dec, ways-in-1231), as the lead then had it: not three acts and the turn, but where two or more of
       the four are ways and none of the four asks for more, the ways are gathered behind More ways… with "Something else…"
       among them (Gathering.turned, WaysElse). The way the aim leads by keeps its row, and a place with nothing but ways
-      keeps its ways, the turn its fourth. In five lives of Tethys, 101 pages at rest, those of five rows fell from 49 to
-      5, and the 81 moves the lives made cost the presses they had, 86; of the 354 acts that stood on a first page 61 are
+      keeps its ways, the turn its fourth. So does the way that pulls next once an aim is seen through, which the page has
+      just spoken of (Pulled.is; docking-ring-1231, test/aim-successor-asking). In five lives of Tethys, 101 pages at
+      rest, those of five rows fell from 49 to 5, and the 81 moves the lives made cost the presses they had, 86; of the 354 acts that stood on a first page 61 are
       one press further. In four lives of the reference game, 221 pages, they fell from 139 to 74, and 161 moves cost
       169 presses where they had cost 168. The rest of them are OR-13763. The quiet row to how one stands (DR-630) is not counted in these: it
       stands under four on 27 more of the 101 pages
     When: M22-beta, Game
 
   @OR-13763 @P2 @requirement
-  Scenario: A place in the Spectrum with one way to spare has four rows too
+  Scenario: A place with one row to spare has four rows too, in every dress
     Wanted: Of the pages at rest in four lives of the reference game 74 in 221 have five rows still, and in five lives of
-      Tethys 5 in 101: no two of their rows may be gathered, for one way alone may give its place, the rest being the
-      aim's, a danger's, whoever has something new, or a way not yet taken. Acceptance: no place at rest has a fifth row,
-      and no common journey costs more than one press more | the Instruments builder, 31 December (DR-267, OR-13760)
-    How: the turn behind the row that gives its place, whatever that is; or the step back gathered with the one way, which
-      would mend about a fifth of them and put the way back one press off
+      Tethys 5 in 101, the docking ring it opens on among them: no two of their rows may be gathered. Acceptance: where one
+      of the four may be had from the page after, it gives its place to "Something else…", and no common journey costs more
+      than one press more | the Instruments builder, 31 December (DR-267, OR-13760)
+    Spec: test/boundary-coexist.test.ts
+    In: Tethys through the public lifecycle
+    Test: has a first page that tells of the clamp once and offers four rows, the turn to the rest among them
+    Status: closed (31 Dec, docking-ring-1231): the last way already taken gives its place, or the last act that is neither
+      a way nor held; a place's only way out never does. In Tethys no page at rest has five rows, and its 81 moves cost the
+      86 presses they had. In the reference game 56 pages in 216 have, where 74 in 221 had, 160
+      moves cost 167 presses where they had cost 166, and of 754 acts that stood on a first page 83 are one press further.
+      An act gives its place only where the place is no third page for it. The turn is a row of the painted page too: for
+      some hours of 31 December that page had drawn none where a row had given its place, and the act that gave it was had
+      by no row of the page (test/world-door-browser presses it). The pages left are OR-13766
+    When: M22-beta, Game
+
+  @OR-13766 @P3 @requirement
+  Scenario: A place whose four rows are all held has no fifth
+    Wanted: Of the reference game's pages at rest 56 in 216 have five rows in the Spectrum still, the way back the fourth and
+      the turn the fifth. Most have each row held: a danger's, the aim's own, whoever has something new, or a way not yet
+      taken. The rest would be a third page (DR-510), the turn's place taken. Acceptance: no
+      place at rest has a fifth row, and no common journey costs more than one press more | split from OR-13763,
+      31 December (DR-267)
+    How: the way back gathered with a way not yet taken, which puts it one press off; to be weighed on the pages
     Status: open (31 Dec)
     When: M22-beta, Game
 

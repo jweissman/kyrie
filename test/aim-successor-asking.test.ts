@@ -123,7 +123,9 @@ describe('what pulls after an aim', () => {
     await t.perform('go(t__gap,t__yard)');
     await t.perform('change_thing(t__well_clean)');
     const frame = MenuTree.framed({ screen: t.screen, leaf: t.leaf } as unknown as Frame);
-    const rows = PlaceQuestion.of({ ...frame, menu: MenuTree.kept(frame) })!.rows.map(r => r.label);
+    // The turn to the rest is one of the four (OR-13763), and the way is itself a row, never behind More ways….
+    const place = PlaceQuestion.of({ ...frame, menu: MenuTree.kept(frame) })!;
+    const rows = PlaceQuestion.drawn(place).filter(r => r !== place.self).map(r => r.label);
     expect(rows).toHaveLength(4);
     expect(rows).toContain(t.glance.next!.label!);
   });
