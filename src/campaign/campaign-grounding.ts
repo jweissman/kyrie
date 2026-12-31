@@ -39,7 +39,7 @@ export class CampaignGrounding {
     const action = SpellActs.read(id) ? this.answered(world, player, operators, new Set([operators.get(id)?.schema ?? '']))
       .find(a => a.id === id) : operators.one(world, id, player?.id);
     const found = action && (!player || player.allActions || player.actions.includes(action.schema ?? action.id))
-      && !Crossing.carried(at, action) ? action : undefined;
+      && !Crossing.carried(at, action) && !id.startsWith('prepare_spell(') && !id.startsWith('go(region__s1_shop') ? action : undefined;
     if (CampaignGrounding.checking) { CampaignGrounding.check(this.offered(world, player, operators), id, found); }
     return found;
   }
