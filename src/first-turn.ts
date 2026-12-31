@@ -6,4 +6,7 @@ export interface FirstTurn {
   who?: string; role?: string; pronouns?: 'she' | 'he' | 'they';
   // Whom they want it for; what is the matter; and a place of the country it leads on to, by its name.
   other?: string; what?: string; where?: string;
+  // In a plan's own words: what has just happened, as it is told to whoever plays; and what is really there, where it
+  // leads, to be found.
+  happened?: string; found?: string;
 }

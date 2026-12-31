@@ -4631,6 +4631,15 @@ back:
   shut, a wreck. A sixth is one section more: it is then drawn, offered and named with nothing else written.
 - **Bound to the plan's words.** Who wants it, whom for, what is the matter and where it leads on to are the plan's, or
   drawn. The people are the world's own: they can be talked to, remember at the inn, and may come along.
+- **And one in the plan's own words** (`word`). A second cold narrator said fourteen first turns in its own words, and each
+  was refused, the person with it. What is like none of the table's now happens as it is told: who is there, what they
+  ask, and what is really there to be found where it leads. The game draws it as it does the others.
+- **Whoever it is about is what the plan says they are:** a goblin of the goblins, a wolf a wolf. A creature stays where it
+  is met, and walks with nobody.
+- **Somebody sent to look finds something.** The errand is done by looking about the place, not by coming to it, and what
+  is found is the plan's or the table's; where a plan has not said, nothing is there, and the plan is told so.
+- **In a village start an errand leads under the church** (DR-510): an aim past the edge of the first map is not held, and
+  so the plan is told, and not left with a stranger's errand that the notes never show.
 - **The game's own openings too.** Half the lives made at creation open on one, half on the road's meetings as before; a
   life scripted without a sign meets whom it always met.
 - **A turn stands alone.** One come over the hills is not stopped by the town's trouble in the same breath.

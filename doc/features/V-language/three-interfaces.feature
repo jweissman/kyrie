@@ -583,7 +583,9 @@ Feature: Player, author and procedural agent meeting one authoritative fiction
     In: a narrator's first turn
     Test: is offered with all that can be asked, refused with the nearest, and is what the room opens on
     Status: open (31 Dec): the five are written (data/origins/prologue.kyrt, DR-643) and drawn for the game too, which
-      begins sixty lives on s0 in 24 first scenes, not 10; the ten stories again are left
+      begins sixty lives on s0 in 24 first scenes, not 10. A second cold narrator, on ten stories of its own and
+      the first ten, had none begin as written and nine near it; fourteen first turns said in its own words were each
+      refused, the person with them. Since then one is told in a plan's own words; the count again is left
     When: M22-beta, Instruments
 
   @OR-14010 @P1 @defect

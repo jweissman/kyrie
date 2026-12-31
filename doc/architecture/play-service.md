@@ -109,8 +109,11 @@ from what the game itself reads (src/cli/service/books): only the table's is wri
 the narrator's to know and holds secrets; a player cannot read it.
 
 `plan_story` with nothing asked says everything that can be shaped: the country's land, people, faith and adventures,
-each told as its author describes it, the openings, the first turns, and a life's callings, peoples, standings and backgrounds. Asked for a story, in any words, it draws the
-nearest country and says what came of it. Nothing is begun. It answers with:
+each told as its author describes it, the openings, the first turns, and a life's callings, peoples, standings and
+backgrounds. A first turn is one of a table's, or told in the plan's own words: what has `happened`, `who` is there and
+what they are (`role`: a goblin is a goblin, a wolf a wolf), `what` they ask, `where` it leads and what is really there
+to be `found`. Asked for a story, in any words, it draws the nearest country and says what came of it. Nothing is begun.
+It answers with:
 
 - `country`: its name, land, people, god, towns and adventures; and the `origins` a life may have in it;
 - `wants`: for each thing the story wants, the places, people, tales and origins nearest it, with the line that says it.

@@ -35,7 +35,7 @@ const opening = z.enum(StockOpenings.named)
 const words = z.string().trim().min(1).regex(new RegExp(String.raw`^[^{}"\\${controls}]+$`));
 const turn = z.strictObject({ id: z.enum(FirstTurns.ids), who: name.optional(), role: words.max(80).optional(),
   pronouns: z.enum(['she', 'he', 'they']).optional(), other: name.optional(), what: words.max(100).optional(),
-  where: words.max(60).optional() })
+  where: words.max(60).optional(), happened: words.max(280).optional(), found: words.max(280).optional() })
   .describe('What the life opens on: one person who wants one thing (plan_story lists them, and says what each word is for). What is left out is drawn');
 const country = z.object({ terrain: word.optional(), people: word.optional(), faith: word.optional(),
   adventures: z.array(word).min(1).max(4).describe('Scenario ids placed first (plan_story lists them)')
@@ -47,6 +47,7 @@ interface Asked { chain?: string; countries?: CountryCache; country?: CountryDes
 export class PlaySetup {
   static readonly seed = seed;
   static readonly turn = turn;
+  static readonly words = words;
   static readonly draft = z.object({ seed, character: character.optional() }).strict();
   static readonly country = z.object({ seed, country: country.optional() }).strict();
   static readonly creation = this.country.extend({ choices: PlayCreation.choices.optional() });

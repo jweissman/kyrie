@@ -133,7 +133,8 @@ const maud = { who: 'Maud Tarrow', role: "a lighthouse keeper's widow", pronouns
 describe('a first turn named by a plan', () => {
   it.each([['dead', 'a knife, from behind', 'dead_look'], ['gone', 'a light on the marsh', 'gone_search'],
     ['hire', 'whether the lamp is lit', 'hire_take'], ['shut', 'a plague of glass', 'shut_take'],
-    ['wreck', 'a prison ship', 'wreck_lift']])('opens on %s, about whoever and wherever it names, and the inn remembers',
+    ['wreck', 'a prison ship', 'wreck_lift'],
+    ['word', 'read it to me', 'word_take']])('opens on %s, about whoever and wherever it names, and the inn remembers',
     async (id, what, act) => {
       const j = await Narrator.on({ id, ...maud, what }); j.roll('pass');
       const { text, choices } = Narrator.meeting(j);
@@ -151,7 +152,7 @@ describe('a first turn named by a plan', () => {
       // At the inn, somebody of it has more to say, and the turn leads on to the place it named.
       await Narrator.inn(j);
       const more = () => j.choices().filter(c => new RegExp(`origin__${id}_(?!.*come)\\w+`).test(c.command) && !c.command.startsWith('talk'));
-      expect(more().length + (id === 'hire' ? 1 : 0)).toBeGreaterThan(0);
+      expect(more().length + (['hire', 'word'].includes(id) ? 1 : 0)).toBeGreaterThan(0);
       const where = more().find(c => c.command.includes('_where'));
       if (where) { await j.perform(where.command); }
       if (id !== 'shut') { expect(j.holds('knows', 'party', 'region__w8_found')).toBe(true); }
@@ -170,10 +171,38 @@ describe('a first turn named by a plan', () => {
     expect(j.screen().purse.coin).toBe(had + 3);
     expect(j.screen().objectives.join(' ')).toContain('Go to Moonlake for Maud, and find out whether the lamp is lit');
     // Gone to, looked at and told, it pays what was promised, once.
-    j.assert('been', 'party', 'region__w8'); j.put('party', 'region__s1_taproom'); j.put('origin__hire_stranger', 'region__s1_taproom');
+    j.put('party', 'region__w8'); await j.perform(j.choices().find(c => c.command.includes('turn_look'))!.command);
+    j.put('party', 'region__s1_taproom'); j.put('origin__hire_stranger', 'region__s1_taproom');
     const told = () => j.choices().find(c => c.command.includes('hire_told'));
     await j.perform(told()!.command);
     expect(j.screen().purse.coin).toBe(had + 11); expect(told()?.command ?? 'hire_told again').toContain('again');
+  }, 60000);
+});
+
+describe('a first turn in a plan\'s own words', () => {
+  it('happens as it is told, to somebody who is what the plan says, and what it says is there is there to be found', async () => {
+    const j = await Narrator.on({ id: 'word', who: 'Grey Hesk', role: 'a wolf who can speak', pronouns: 'he', where: 'moonlake',
+      happened: 'a knock comes at the farmhouse door, low down', what: 'let me in until the hunters have gone by?',
+      found: 'There are nine wolf skins here, on a line' });
+    expect(Narrator.meeting(j).text).toBe('A knock comes at the farmhouse door, low down. A wolf who can speak turns to you. '
+      + '‘I am Grey Hesk,’ he says. ‘Will you let me in until the hunters have gone by?’');
+    expect(j.screen().people.find(p => p.id === 'origin__word_asker')?.entry).toMatchObject({ id: 'species-wolf' });
+    await j.perform(j.choices().find(c => c.command.includes('word_take'))!.command);
+    expect(j.screen().objectives.join(' ')).toContain('Go to Moonlake for Grey Hesk');
+    j.put('party', 'region__w8');
+    await j.perform(j.choices().find(c => c.command.includes('turn_look'))!.command);
+    expect(j.latest).toContain('There are nine wolf skins here, on a line.');
+    // A creature is not in the taproom afterwards, but where it was met; and is told there.
+    const had = j.screen().purse.coin; j.put('party', 'region__s1_approach');
+    await j.perform(j.choices().find(c => c.command.includes('word_told'))!.command);
+    expect(j.screen().purse.coin).toBe(had + 6);
+  }, 60000);
+  it('is what a plan is given whose turn is like none of the table\'s, and it is told what it has left unsaid', async () => {
+    const table = new Narrator(), who = { who: 'Captain Brandt', role: 'the captain of the fort, who cannot read' };
+    const { refused, start } = await table.call<{ refused: { why: string }[]; start: { turn: FirstTurn } }>('plan_story',
+      { seed: 's0', turn: { id: 'the player is handed a sealed order', ...who, where: 'Rockgate' } });
+    expect(start.turn).toEqual({ id: 'word', ...who, happened: 'the player is handed a sealed order', where: 'the vault under the church' });
+    expect(refused.map(r => r.why).join('; ')).toMatch(/no first turn here is that.*nothing is said of what is there.*begins in a village/);
   }, 60000);
 });
 

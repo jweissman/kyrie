@@ -22,6 +22,9 @@ interface Drawn { seed: string; country: CountryDesign; drawing: Drawing; region
 export class PlayPlan {
   // The reason for coming that any country holds, and that comes in by a road.
   private static readonly road = 'wanderer';
+  // The turn that is begun in a plan's own words, and what more may be said of it.
+  private static readonly own = 'word';
+  private static readonly told = 'word: it happens as you said it; say too what is asked (what), where it leads (where) and what is there to find (found)';
   private static words(most: number) { return z.string().trim().min(1).max(most); }
   static readonly asked = z.strictObject({
     story: this.words(1200).optional()
@@ -35,8 +38,8 @@ export class PlayPlan {
       .describe('In any words; what cannot be is said, with the nearest'),
     origin: this.words(40).optional().describe('Where and why the life begins'),
     opening: this.words(40).optional(),
-    turn: PlaySetup.turn.extend({ id: this.words(60).describe('dead, gone, hire, shut or wreck, or in your own words') }).optional()
-      .describe('Its first turn: one person who wants one thing, met on the way in. Name whoever and wherever it is about'),
+    turn: PlaySetup.turn.extend({ id: PlaySetup.words.max(200).describe('dead, gone, hire, shut or wreck; or leave it out, and say in happened what has happened').optional() }).optional()
+      .describe('Its first turn: one person who wants one thing, met on the way in. Name whoever and wherever it is about. In your own words: happened, who, role, what, where, found'),
   });
   static async read(input: Record<string, unknown>) {
     const asked = this.asked.parse(input);
@@ -69,15 +72,21 @@ export class PlayPlan {
     next: 'Study the kingdom with this start\'s world and country. Ask the player who they are, then start_session with this start and their character.' };
   }
   // The first turn asked for, as this country can open on it: the nearest of the table's, and nowhere it has not got.
-  private static turn(turn: FirstTurn, { region }: Drawn, refused: Refused[]): FirstTurn | undefined {
-    const id = this.one('first turn', turn.id, FirstTurns.all(), refused);
-    if (!id) { return undefined; }
-    const { where, ...of } = { ...turn, id };
-    if (!where || !FirstTurns.refused({ id, where }, region)) { return { ...of, ...where ? { where } : {} }; }
-    const near = new PlanMatch(region.sites.map(s => ({ kind: 'wild place', name: s.name, said: `a ${s.kind}` }))).near(where, 1)[0];
-    const nearest = near?.name ?? region.sites[0]?.name;
-    refused.push({ asked: where, why: `no wild place here is called that; there are ${region.sites.map(s => `${s.name}, a ${s.kind}`).join('; ')}`,
-      ...nearest ? { nearest } : {} });
+  // What is like none of the table's is begun as it is said (word), by whoever it is about.
+  private static turn(turn: Partial<FirstTurn>, { region }: Drawn, refused: Refused[]): FirstTurn {
+    const { where, id: said = this.own, ...rest } = turn, unlike: Refused[] = [];
+    const id = turn.happened ? this.own : this.one('first turn', said, FirstTurns.all(), unlike) ?? this.own;
+    const of = { ...rest, id, ...id === this.own && said !== id && !turn.happened ? { happened: said } : {} };
+    refused.push(...unlike.map(r => id === this.own ? { ...r, nearest: this.told } : r));
+    if (turn.happened && said !== id) { refused.push({ asked: said, why: 'what has happened is told in your words', nearest: id }); }
+    const unsaid = FirstTurns.unsaid(of);
+    if (unsaid) { refused.push({ asked: `the turn's ${of.id}`, why: unsaid }); }
+    const why = where && FirstTurns.refused({ id, where }, region);
+    if (!why) { return { ...of, ...where ? { where } : {} }; }
+    const places = FirstTurns.places(id, region);
+    const near = new PlanMatch(places.map(p => ({ kind: 'place', name: p.name, said: `a ${p.kind}` }))).near(where, 1)[0];
+    const nearest = near?.name ?? places[0]?.name;
+    refused.push({ asked: where, why, ...nearest ? { nearest } : {} });
     return { ...of, ...nearest ? { where: nearest } : {} };
   }
   private static answered(want: string, found: Near[]) {

@@ -387,6 +387,15 @@
 --- turnbase if where
   Place turnplace "The place spoken of" is room.
   Entity turnnamed: fact "Where it is". Entity turnfound: fact "The way there".
+--- turnbase if found
+  // What is there, for whoever was asked to go and see: found by looking, not by coming to the place.
+  Entity turntruth: fact "You looked about {where} for {who}. {found}".
+  Action turn_look "Look about {where} for {name}" at turnplace {
+    Requires knows(actor, turnfound) and not knows(actor, turntruth).
+    Time 20 minutes.
+    On success { Assert knows(actor, turntruth). }
+    Result "{found}".
+  }
 --- turn dead 2
 >> title Someone found dead
 >> about {who} has found {other} dead by the road, and wants to know how it happened. what is how {other} died, after the words "It was"; where is where {other} had been.
@@ -398,11 +407,11 @@
 >> what a fall: there is blood on the milestone, and one boot is still caught in the stile
 >> what a horse: the mark of the shoe is plain, and the hoofprints go off over the field
   Person dead_friend "{who}" at {approach} {
-    Role "{role}, sitting by the road beside a body" when not answered(party).
-    Role "{role}, with a friend to bury". Ancestry {folk}. Peaceable. Pronouns {as}. Manner grim.
+    Role "{rolec} sitting by the road beside a body" when not answered(party).
+    Role "{rolec} with a friend to bury". Ancestry {people}. Peaceable. Pronouns {as}. Manner grim.
     Greets "'{other} is dead,' says {name}. 'I do not know how.'" when not answered(party).
   }
-  Observe meeting near dead_friend when not answered(party) "{roleup} sits by the road beside a body with a coat laid over it. 'I am {who},' {they} say{s}. 'This is {other}. We were to walk into {home} together this morning. Can you tell me how it happened?'".
+  Observe meeting near dead_friend when not answered(party) "{rolecup} sits by the road beside a body with a coat laid over it. 'I am {who},' {they} say{s}. 'This is {other}. We were to walk into {home} together this morning. Can you tell me how it happened?'".
   Entity dead_known: fact "On the way into {home} you told {who} how {other} died. It was {what}.".
   Entity dead_carried: fact "On the way into {home} you helped {who} carry {other} in from the road.".
   Entity dead_robbed: fact "On the way into {home} you took the purse off {other}, who lay dead by the road.".
@@ -461,14 +470,14 @@
 >> what a white bird
 >> what a sound of bells
   Person gone_parent "{who}" at {approach} {
-    Role "{role}, calling for a lost child" when at(gone_child, unseen).
-    Role "{role}, with a child asleep against {them}". Ancestry {folk}. Peaceable. Pronouns {as}. Manner compassionate.
+    Role "{rolec} calling for a lost child" when at(gone_child, unseen).
+    Role "{rolec} with a child asleep against {them}". Ancestry {people}. Peaceable. Pronouns {as}. Manner compassionate.
     Greets "'Have you seen a child on the road?' says {name}." when at(gone_child, unseen).
   }
   Person gone_child "{other}" at unseen {
-    Role "a child of seven with burrs in every sleeve". Ancestry {folk}. Peaceable. Pronouns they.
+    Role "a child of seven with burrs in every sleeve". Ancestry {people}. Peaceable. Pronouns they.
   }
-  Observe meeting near gone_parent when not answered(party) "{roleup} stands in the road, shouting a name. Nobody answers. '{other} went out this morning after {what},' {they} say{s} to you. 'Seven years old. I am {who}. Will you help me look?'".
+  Observe meeting near gone_parent when not answered(party) "{rolecup} stands in the road, shouting a name. Nobody answers. '{other} went out this morning after {what},' {they} say{s} to you. 'Seven years old. I am {who}. Will you help me look?'".
   Entity gone_found: fact "On the way into {home} you helped {who} look for {other}, a lost child, and found {other}.".
   Entity gone_raised: fact "On the way into {home} you ran ahead, and sent the town out to look for {other}, a lost child.".
   Entity gone_paid: fact "On the way into {home} you took two coins from {who} to look for {other}, a lost child.".
@@ -537,14 +546,18 @@
 >> role a stranger with a sword and no horse
 >> role a stranger in a mourning veil
 >> what whether anybody has been there before me
+>> found There is a ring of stones here with cold ash in it, and two crusts. Somebody has sat here, not a week ago.
 >> what whether a light is burning there
+>> found There is a lamp here on a ledge. It is trimmed and full, and the glass is warm.
 >> what who comes and goes there
+>> found One pair of boots has come and gone here, many times over. They are small, and one heel is worn.
+>> barefound You look into every corner of it. There is nothing here to say, one way or the other.
   Person hire_stranger "{who}" at {approach} {
-    Role "{role}". Ancestry {folk}. Peaceable. Pronouns {as}. Manner stoic.
-    Greets "'Not here,' says {name}. 'At {{inn}}, when you have been there.'" when hiredBy(party) and not been(party, turnplace).
+    Role "{role}". Ancestry {people}. Peaceable. Pronouns {as}. Manner stoic.
+    Greets "'Not here,' says {name}. 'At {{inn}}, when you have been there.'" when hiredBy(party) and not knows(party, turntruth).
   }
   Relation hiredBy(group).
-  Observe meeting near hire_stranger when not answered(party) "{roleup} sits on the wall by the road with a purse open beside {them}. 'I am {who},' {they} say{s}, 'and I want somebody nobody in {home} knows. Go to {where} for me, and find out {what}. I will be at {{inn}}, and I pay.'".
+  Observe meeting near hire_stranger when not answered(party) "{rolecup} sits on the wall by the road with a purse open beside {them}. 'I am {who},' {they} say{s}, 'and I want somebody nobody in {home} knows. Go to {where} for me, and find out {what}. I will be at {{inn}}, and I pay.'".
   Entity hire_taken: fact "On the way into {home} you took three coins from {who} to go to {where} and find out {what}. Eight more are owed when you tell {them}.".
   Entity hire_raised: fact "On the way into {home} you made {who} pay five coins, and promise twelve more, for you to go to {where} and find out {what}.".
   Entity hire_known: fact "On the way into {home} you were told that {who} was turned back at {where}, and was afraid.".
@@ -572,7 +585,7 @@
     Requires able(actor) and company(actor) and at(actor, site) and at(hire_stranger, site) and not answered(actor).
     Time 5 minutes.
     On success { Assert answered(actor). Assert wayIn(hire_known). Assert knows(actor, hire_known). Assert knows(actor, turnnamed). Assert knows(actor, turnfound). }
-    Result "'I have been,' says {name} at last. 'I got as far as the way in, and I could not make myself go on.' {theyup} tell{s} you the way to {where} all the same, and shut{s} the purse.".
+    Result "'I have been,' says {name} at last. 'I got as far as the way in, and I could not make myself go on.' {theyup} tell{s} you the way to {where} all the same. 'I will be at {{inn}}, if you would still go for me.'".
   }
   Topic hire_leave with hire_stranger "Refuse, and walk on" when not answered(actor) once {
     Says "'Then you have not seen me,' says {name}, and looks past you down the road.".
@@ -586,9 +599,9 @@
     Says "{name} looks round the room before {they} answer{s}. 'Three now,' {they} say{s}, and puts them by your cup. 'Eight when you come back.'".
     On discuss { Assert hiredBy(actor). Assert wayIn(hire_taken). Assert knows(actor, hire_taken). Assert knows(actor, turnnamed). Assert knows(actor, turnfound). Increase quantity(actor, gold) by 3. }
   }
-  Objective hire_go when hiredBy(party) until been(party, turnplace) toward turnplace "Go to {where} for {name}, and find out {what}.".
-  Objective hire_back when hiredBy(party) and been(party, turnplace) until knows(party, hire_done) toward hire_stranger "Tell {name} what you saw at {where}.".
-  Topic hire_told with hire_stranger "Tell {name} you have been there" when hiredBy(actor) and been(actor, turnplace) and not knows(actor, hire_done) once {
+  Objective hire_go when hiredBy(party) until knows(party, turntruth) toward turnplace "Go to {where} for {name}, and find out {what}.".
+  Objective hire_back when hiredBy(party) and knows(party, turntruth) until knows(party, hire_done) toward hire_stranger "Tell {name} what you saw at {where}.".
+  Topic hire_told with hire_stranger "Tell {name} you have been there" when hiredBy(actor) and knows(actor, turntruth) and not knows(actor, hire_done) once {
     Says "{name} hears you to the end without moving. 'Thank you,' {they} say{s}. 'I thought so.' {theyup} count{s} out what was promised, coin by coin.".
     On discuss { Assert knows(actor, hire_done). Increase quantity(actor, gold) by 8. If wayIn(hire_raised) { Increase quantity(actor, gold) by 4. } }
   }
@@ -607,8 +620,8 @@
 >> what a theft from the shrine
 >> what a death that nobody will explain
   Person shut_friend "{who}" at {approach} {
-    Role "{role}, with a covered basket" when not answered(party).
-    Role "{role}, from outside the town". Ancestry {folk}. Peaceable. Pronouns {as}. Manner compassionate.
+    Role "{rolec} with a covered basket" when not answered(party).
+    Role "{rolec} from outside the town". Ancestry {people}. Peaceable. Pronouns {as}. Manner compassionate.
     Greets "'It is bread,' says {name}. 'He thinks I would carry the trouble home with me.'" when not answered(party).
   }
   Person shut_watch "the watchman" at {approach} {
@@ -625,7 +638,7 @@
     State tied "The knots in the rope are new.".
     State untied "The rope is down, and lies coiled on the wall.".
   }
-  Observe meeting near shut_friend when not answered(party) "A rope is tied across the road into {home}, with a watchman behind it. The town is shut because of {what}. {roleup} is holding a basket out to him, and he shakes his head. '{other} has eaten nothing since yesterday,' {they} say{s} to you. 'I am {who}. He will let a traveller by. He will not let me.'".
+  Observe meeting near shut_friend when not answered(party) "A rope is tied across the road into {home}, with a watchman behind it. The town is shut because of {what}. {rolecup} is holding a basket out to him, and he shakes his head. '{other} has eaten nothing since yesterday,' {they} say{s} to you. 'I am {who}. He will let a traveller by. He will not let me.'".
   Entity shut_let: fact "On the way into {home} you talked the watchman into letting {who} by, though the town was shut.".
   Entity shut_carried: fact "On the way into {home} you took {who}'s basket, to bring it to {other}, who is shut in.".
   Entity shut_given: fact "You brought {who}'s basket to {other}, when {home} was shut.".
@@ -689,8 +702,8 @@
 >> what a tinker's cart
 >> what a wool-wagon
   Person wreck_friend "{who}" at {approach} {
-    Role "{role}, pulling at a wreck with both hands" when at(wreck_other, unseen).
-    Role "{role}, with both hands bandaged". Ancestry {folk}. Peaceable. Pronouns {as}. Manner grim.
+    Role "{rolec} pulling at a wreck with both hands" when at(wreck_other, unseen).
+    Role "{rolec} with both hands bandaged". Ancestry {people}. Peaceable. Pronouns {as}. Manner grim.
     Greets "'{other} is still under there,' says {name}." when at(wreck_other, unseen).
   }
   Person wreck_other "{other}" at unseen {
@@ -701,7 +714,7 @@
     State fallen "One end of the wreck is sinking slowly into the ditch.".
     State searched "Everything worth taking has gone from the wreck.".
   }
-  Observe meeting near wreck_friend when not answered(party) "{whatup} lies wrecked below the road. {roleup} is pulling at the boards with both hands. 'I am {who},' {they} shout{s} up to you. '{other} is under here, alive. I can hear knocking. I cannot lift it alone.'".
+  Observe meeting near wreck_friend when not answered(party) "{whatup} lies wrecked below the road. {rolecup} is pulling at the boards with both hands. 'I am {who},' {they} shout{s} up to you. '{other} is under here, alive. I can hear knocking. I cannot lift it alone.'".
   Entity wreck_freed: fact "On the way into {home} you helped {who} lift a wreck off {other}, who came out unhurt.".
   Entity wreck_late: fact "On the way into {home} you helped {who} get {other} out from under a wreck, with a broken arm.".
   Entity wreck_robbed: fact "On the way into {home} you took what had spilled from a wreck, while {who} dug for {other}.".
@@ -754,4 +767,69 @@
   Topic wreck_where with wreck_other "Ask {other} where they were bound" when not at(wreck_other, unseen) and (wayIn(wreck_freed) or wayIn(wreck_late)) and not knows(actor, turnfound) once {
     Says "'{whereup},' says {other}. 'We were paid to go there and not to ask.' {name} tells you the way.".
     On discuss { Assert knows(actor, turnnamed). Assert knows(actor, turnfound). }
+  }
+--- turn word 2 if where
+>> title Something has happened
+>> about In your own words. happened is what has just happened, a sentence or two said to the player as "you"; {who} is there, and what is what {they} ask{s} of the player, as words that follow "Will you"; {where} is where it leads, by its name in the country, and found is what is really there to be found, in a sentence or two.
+>> role a roadmender
+>> role a reeve
+>> role a midwife
+>> role a pedlar
+>> happened A horse comes down the road at a gallop with an empty saddle, and does not stop.
+>> what find out where the rider is
+>> found There is one riding boot here, and a saddlebag with its straps cut. The rider went on from here alone, on foot, and was not running.
+>> happened A grave by the road has been opened in the night. The earth is thrown outwards, and there is nobody in it.
+>> what find out who was here with a spade
+>> found A spade is standing here with grave earth still wet on it. There is a name cut into the handle, and it is the name from the grave.
+>> happened Every bell in the town rings at once. Then every one of them stops.
+>> what find out whose hand was on the ropes
+>> found There is an end of bell-rope here, neatly coiled, and a child's glove beside it.
+>> barewhat go and see what is behind it
+>> barefound You look into every corner of it. There is nothing here but the place itself.
+  Person word_asker "{who}" at {approach} {
+    Role "{role}". {!kind} Peaceable. Pronouns {as}. Manner compassionate.
+    Greets "'Have you been to {where}?' says {name}." when wordTaken(party) and not knows(party, turntruth).
+  }
+  Relation wordTaken(group).
+  Observe meeting near word_asker when not answered(party) "{happened} {rolecup} turns to you. 'I am {who},' {they} say{s}. 'Will you {what}?'".
+  Entity word_taken: fact "On the way into {home}, {who} asked: 'Will you {what}?' You said that you would, and {they} sent you to {where}.".
+  Entity word_helped: fact "On the way into {home} you stayed an hour with {who}, and did what you could.".
+  Entity word_left: fact "On the way into {home}, {who} asked: 'Will you {what}?' You walked on.".
+  Entity word_done: fact "You went to {where} for {who}, and told {them} what you found.".
+  Action word_take(actor: group, site: place) "Say that you will" {
+    Speaker word_asker.
+    Requires able(actor) and company(actor) and at(actor, site) and at(word_asker, site) and not answered(actor).
+    Time 2 minutes.
+    On success { Assert answered(actor). Assert wordTaken(actor). Assert wayIn(word_taken). Assert knows(actor, word_taken). Assert knows(actor, turnnamed). Assert knows(actor, turnfound). }
+    Result "'Then go to {where},' says {name}, and tells you the way. 'I will be {!waits}. Come and tell me, whatever it is.'".
+  }
+  Action word_stay(actor: group, site: place) "Stay an hour, and help" {
+    Speaker word_asker.
+    Requires able(actor) and company(actor) and at(actor, site) and at(word_asker, site) and not answered(actor).
+    Time 1 hour.
+    On success { Assert answered(actor). Assert wayIn(word_helped). Assert knows(actor, word_helped). Retract hungry(actor). }
+    Result "You do what one more pair of hands can do, and it takes the hour. {name} shares out what food there is, and gives you the first of it.".
+  }
+  Topic word_leave with word_asker "Walk on" when not answered(actor) once {
+    Says "'No,' says {name}. 'Why would you?'".
+    On discuss { Assert answered(actor). Assert wayIn(word_left). Assert knows(actor, word_left). Assert witnessed(actor, word_left). }
+  }
+  // Helped with or walked past, it is still there to be gone and seen to.
+  Topic word_after with word_asker "Tell {name} you will go after all" when answered(actor) and not wordTaken(actor) once {
+    Says "'To {where},' says {name}, and tells you the way. 'I had stopped hoping that anybody would.'".
+    On discuss { Assert wordTaken(actor). Assert wayIn(word_taken). Assert knows(actor, word_taken). Assert knows(actor, turnnamed). Assert knows(actor, turnfound). }
+  }
+  Objective word_go when wordTaken(party) until knows(party, turntruth) toward turnplace "Go to {where} for {name}, and see what is there.".
+  Objective word_back when wordTaken(party) and knows(party, turntruth) until knows(party, word_done) toward word_asker "Tell {name} what you found at {where}.".
+  Topic word_told with word_asker "Tell {name} what you found" when wordTaken(actor) and knows(actor, turntruth) and not knows(actor, word_done) once {
+    Says "{name} has you tell it twice. Then {they} take{s} your hand and hold{s} it. 'Now I know,' {they} say{s}, 'and I know who went.' {theyup} give{s} you six coins, and will not take them back.".
+    On discuss { Assert knows(actor, word_done). Increase quantity(actor, gold) by 6. }
+  }
+--- turn word unless creature
+  Rule word_goes_on when answered(party) and at(word_asker, {approach}) and not at(party, {approach}) {
+    Retract at(word_asker, {approach}). Assert at(word_asker, {inn}).
+  }
+  Topic word_come with word_asker "Ask {name} whether {they} would come with you" when at(word_asker, {inn}) and (wayIn(word_helped) or knows(actor, word_done)) and not willing(word_asker, actor) and not travelsWith(word_asker, actor) once {
+    Says "'You came when I asked,' says {name}. 'Yes. I will come.'".
+    On discuss { Assert willing(word_asker, actor). Set hire(word_asker) to 0. }
   }
