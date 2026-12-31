@@ -135,7 +135,7 @@ export class KyrInterpreter {
     const chosen = offer.act;
     const action = this.module.actions.find(a => a.id === chosen.action)!;
     // Its transition run through the one lifecycle (a check's outcome drawn by the dice, its means planned again by
-    // it), then the rules fired to rest.
+    // it), then all rules read once and settling rules repeated.
     const attempt = this.attempts.get(chosen.id) ?? 0;
     const plan = action.resolve ? Transitions.plan(this.world, offer.t, chosen.binding,
       { check: this.drawn.bind(this, chosen, attempt) }) : offer.plan;
