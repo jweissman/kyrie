@@ -223,6 +223,8 @@ export class ChoiceGrouping {
   // What a row costs or fetches, where its rule says it in its last words ("Take {service} — {fee} coin", a hire's
   // fee): the row's own field, as the rule's key gives it (AR-05: it had been read back out of the label's words).
   private static price(rule: Rule, data: Filling): Pick<Act, 'price' | 'terms'> {
+    const share = rule.now ? data.context.fees?.get(`share:${data.b.retainer}`) ?? 0 : 0;
+    if (rule.now && share > 0) { return { price: share, terms: rule.now }; }
     const key = / — \{(\w+)\} coin$|\{(hirefee)\}$/.exec(rule.path.at(-1) ?? '');
     const n = key?.[1] ? Number(this.filled(`{${key[1]}}`, data)) : key ? data.context.fees?.get(`hire:${data.b.recruit}`) ?? 0 : 0;
     const terms = data.context.terms?.get(data.b.recruit ?? '');
