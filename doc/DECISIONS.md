@@ -4985,6 +4985,25 @@ row more to read.
 [The reading](design/2026-12-30-shapes-of-story.md). Adds to: DR-267, DR-510, DR-541. Capability:
 undertakings. Rows: OR-13903.
 
+### DR-655 · A bed that would sleep past the aim's hour is not led to, but for a hurt that will not wait · 2026-12-30 · active
+
+The page reckoned a night at eight hours, and the rule that sleeps it at six to eighteen. So at one and at two in the
+afternoon a weary company was led to a bed that went past the ten o'clock its aim waited for (OR-13924, under DR-639).
+
+- **One reading** (`NightAhead`): when the company would wake, by the rule of the sleep itself and with the walk there
+  counted, and what the aim followed waits for that would come, or be lost, before then. The night is never played out.
+- **Where it would go past,** nothing leads to the bed: not the way there, nor its keeper's talk, nor a rest in the open. The
+  bed is on its row as ever, for whoever chooses it, and the page says "Sleep now, and you would wake at 7:00 a.m.
+  tomorrow, too late for it."
+- **Somebody under half their hit points** is led to it all the same, and told what it costs.
+- **An hour of the early morning** that still holds at waking is no hour slept past: a night is slept through to it.
+- **A sleep that is over in time is still led to,** so at eight in the morning a bed is, for an aim that waits for ten.
+
+Trade-off: a weary company sits the afternoon out, and goes to its hour weary. The threshold and the exception can be taken
+back in one place (`GlanceReading.late`).
+
+Rows: OR-13924, OR-11755, OR-12095, OR-11713, OR-11545, OR-11329, OR-11841, OR-11843.
+
 ### DR-660 · An achievement is written first as what it asks of the game; a number reached is not one · 2026-12-30 · active
 
 The owner, 30 December: "Just an idea for some more experience/feature pins", with a catalogue of achievements proposed and six
@@ -5090,25 +5109,6 @@ Trade-off: many rooms are more to walk through, so a large floor has more to com
 
 [The ask, and the trial](architecture/mission-22/beta/asks/2026-12-30-maps-with-depth.md). Adds to: DR-632, DR-627, DR-628.
 Rows: OR-13971 to OR-13973, OR-13975, OR-13782.
-
-### DR-655 · A bed that would sleep past the aim's hour is not led to, but for a hurt that will not wait · 2026-12-30 · active
-
-The page reckoned a night at eight hours, and the rule that sleeps it at six to eighteen. So at one and at two in the
-afternoon a weary company was led to a bed that went past the ten o'clock its aim waited for (OR-13924, under DR-639).
-
-- **One reading** (`NightAhead`): when the company would wake, by the rule of the sleep itself and with the walk there
-  counted, and what the aim followed waits for that would come, or be lost, before then. The night is never played out.
-- **Where it would go past,** nothing leads to the bed: not the way there, nor its keeper's talk, nor a rest in the open. The
-  bed is on its row as ever, for whoever chooses it, and the page says "Sleep now, and you would wake at 7:00 a.m.
-  tomorrow, too late for it."
-- **Somebody under half their hit points** is led to it all the same, and told what it costs.
-- **An hour of the early morning** that still holds at waking is no hour slept past: a night is slept through to it.
-- **A sleep that is over in time is still led to,** so at eight in the morning a bed is, for an aim that waits for ten.
-
-Trade-off: a weary company sits the afternoon out, and goes to its hour weary. The threshold and the exception can be taken
-back in one place (`GlanceReading.late`).
-
-Rows: OR-13924, OR-11755, OR-12095, OR-11713, OR-11545, OR-11329, OR-11841, OR-11843.
 
 ### DR-665 · A structure is told by its principle, the land changes the building, and great places are put together from great parts · 2026-12-30 · active
 
