@@ -1,3 +1,5 @@
+import { PressedMeasures } from './pressed-measures';
+
 // The experience gate's rule for whether a reading holds (scripts/quality/quality.ts), apart from the walk and the
 // census it reads, so that the health meter's acceptance component (scripts/health/acceptance.ts) reads the gate's
 // readings as the gate does without loading what it measures: a count may not rise; a time (or the heap kept) may not
@@ -39,7 +41,7 @@ export class QualityBands {
     leg: 2, still95: 2, decision95: 2, leg95: 2, page: 2, page95: 2, begun: 1.1, plateau: 1.1, compile: 1.75, bind: 2,
     country: 1.75, compose: 1.75, startSteady: 1.15, turnSteady: 1.25, stillSteady: 1.25, still95Steady: 1.25,
     decisionSteady: 1.4, decision95Steady: 2, legSteady: 1.75, leg95Steady: 1.6, aheadSteady: 1.2, sameWait: 1.2,
-    sameAimed: 1.2, sameWalk: 1.2 };
+    sameAimed: 1.2, sameWalk: 1.2, ...Object.fromEntries(PressedMeasures.timed.map(m => [m, 1.4])) };
   static readonly slackOf = 1.5;
   // The walk's times held over the reckoning read beside each turn, by the milliseconds they are read from, which are
   // reported (reported, below).
@@ -123,13 +125,13 @@ export class QualityBands {
     move: 'The company departed and arrived, the warm world (µs)',
     commitment: 'A thousand journey commitments in one transaction (µs each)',
     breaches: 'Continuity census breaches', ci: 'Main CI on a push (minutes)',
-    text: 'Generated declarations handed the bundle as Kyr text, a world\'s start on s0',
+    ...PressedMeasures.labels, text: 'Generated declarations handed the bundle as Kyr text, a world\'s start on s0',
     staged: 'Library situations a country stages at a new life\'s start' } as const;
   // Of the walk's readings, the counts: the four's intents wider than a phone's line (OR-2223), and the readings a
   // still turn asks of the world (OR-8587), which may not rise.
   static readonly counted: ReadonlySet<string> = new Set<string>(['wide', 'readings']);
   static readonly timed: ReadonlySet<string> = new Set<string>([...this.walked.filter(m => !this.counted.has(m)),
-    ...this.journeyed, ...this.same, 'case', 'case80', 'fight', 'duel', 'ci', 'startSteady', 'aheadSteady']);
+    ...this.journeyed, ...this.same, ...PressedMeasures.timed, 'case', 'case80', 'fight', 'duel', 'ci', 'startSteady', 'aheadSteady']);
   // Readings reported beside the gate and never held by it, nor kept in its baseline: the start with no parses shipped
   // or kept, which no player's start is (scripts/quality/shipped-parses.ts says why); and the words a first hour reads,
   // which no longer stop a change from adding to it (the owner, 21 December: "I'm not sure the ratchet should prevent
@@ -148,7 +150,7 @@ export class QualityBands {
     if (base === undefined || this.reported.has(m)) { return true; }
     // A walk that reads nothing where it has read something does not hold: the page's journey leg had read 0 over no
     // legs since 9 December, and passed (OR-8108). What is asked of the network (CI's minutes) may go unread.
-    if (value === null) { return !(this.walked as readonly string[]).includes(m); }
+    if (value === null) { return ![...this.walked, ...PressedMeasures.timed].includes(m as never); }
     return value <= this.band(m, base);
   }
   // The most a reading may be and hold.

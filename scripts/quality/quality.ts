@@ -24,6 +24,11 @@
 //                gate had judged the runner: one branch read 116 ms a turn on one night and 97 on the next
 //   case:      one corpus case of the play-driven specs, its six steps, in ms, and case80 the eighty watches waited
 //              after (scripts/quality/case-timings.ts: a page built every hour waited, which is what the suite pays)
+//   s0FirstAtOnce … a1NextRead: a new life's first four presses as the page sends them, on three worlds, at once and
+//              after a reader's pause: the first, and the slowest of the three after it, over the fixed reckoning, each
+//              the least of its rounds; and pressedUnlike, a count of the lives whose pages or record were another's
+//              (scripts/quality/first-presses.ts, OR-14009). first and atOnce take up all that is held before their
+//              act, which no press does since OR-13897, and stay as they were beside these
 //   readings:  a count from the same walk: the kept readings a still turn asks of the world, held or worked out, on
 //              the mean (scripts/quality/readings-asked.ts; the owner, 14 December: "can we please do less than 600
 //              things a turn", OR-8587), which may only fall
@@ -85,6 +90,8 @@ import { QualityBands } from './bands';
 import { type Reading, type Walked, WalkTimings } from './walk-timings';
 import { type Cased, CaseTimings } from './case-timings';
 import { type Same, SameActs } from './same-acts';
+import { FirstPresses } from './first-presses';
+import { type PressedMeasure, PressedMeasures } from './pressed-measures';
 import { WordsRead } from './words-read';
 import { ScreenCensus } from './screen-census';
 import { SimplicityCensus } from './simplicity-census';
@@ -97,7 +104,7 @@ import { QualityBaseline } from './baseline';
 import { HeadsMade } from '../../src/cli/heads-made';
 import { Ratchets } from '../ratchet-ledger';
 
-type Measure = 'slice' | Walked | Cased | Same | Fought | Journeyed | Worded | Screened | Held | 'breaches' | 'tabled' | 'told' | 'ci' | 'text' | 'staged'
+type Measure = 'slice' | Walked | Cased | Same | PressedMeasure | Fought | Journeyed | Worded | Screened | Held | 'breaches' | 'tabled' | 'told' | 'ci' | 'text' | 'staged'
   | 'startSteady' | 'aheadSteady' | 'wordsOnly';
 type Worded = 'words' | 'answer';
 type Screened = typeof ScreenCensus.measures[number];
@@ -111,6 +118,7 @@ export class Quality {
   static readonly walked: Walked[] = [...QualityBands.walked];
   static readonly cased: Cased[] = ['case', 'case80'];
   static readonly same: Same[] = [...QualityBands.same];
+  static readonly pressed: PressedMeasure[] = [...PressedMeasures.names];
   static readonly worded: Worded[] = ['words', 'answer'];
   static readonly fought: Fought[] = ['fight', 'duel'];
   static readonly journeyed: Journeyed[] = [...QualityBands.journeyed];
@@ -194,6 +202,10 @@ export class Quality {
     if (this.same.some(m => this.want(only, m))) {
       const same = SameActs.spawned();
       for (const m of this.same.filter(c => this.want(only, c))) { read[m] = same[m]; }
+    }
+    if (this.pressed.some(m => this.want(only, m))) {
+      const pressed = FirstPresses.spawned();
+      for (const m of this.pressed.filter(c => this.want(only, c))) { read[m] = pressed[m]; }
     }
     if (this.fought.some(m => this.want(only, m))) {
       const fought = await FightTimings.played();
