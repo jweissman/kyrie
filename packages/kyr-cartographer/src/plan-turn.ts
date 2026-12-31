@@ -29,10 +29,11 @@ export class PlanTurn {
   private mouth({ mouth }: Pick<PlanWay, 'mouth'>): Pick<PlanWay, 'mouth'> {
     return mouth ? { mouth: mouth.map(line => this.line(line)) } : {};
   }
-  private shapes({ tiers, marks, breaches, seen, windows, ...shapes }: PlanShapes): PlanShapes {
+  private shapes({ tiers, marks, breaches, seen, windows, yards, ...shapes }: PlanShapes): PlanShapes {
     return { ...shapes, marks: marks.map(m => ({ ...m, at: this.line(m.at),
       ...m.lies === 'steps' && { tone: this.side((m.tone ?? 0) as Side) } })),
       ...tiers && { tiers: tiers.map(t => ({ ...t, outline: this.line(t.outline) })) },
+      ...yards && { yards: yards.map(y => ({ ...y, outline: this.line(y.outline) })) },
       ...windows && { windows: windows.map(w => ({ ...w, at: this.line([w.at])[0]!, side: this.side(w.side) })) },
       ...seen && { seen: seen.map(({ at, side }) => ({ at: this.line([at])[0]!, side: this.side(side) })) },
       ...breaches && { breaches: breaches.map(line => this.line(line)) } };

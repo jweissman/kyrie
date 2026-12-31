@@ -21,6 +21,7 @@ export class StoodRooms {
       }
     }
   }
+  has(id: string): boolean { return this.floor.at.has(id); }
   private at(id: string): Box { return this.floor.at.get(id)!; }
   // The end of a long room that is away from where one comes in.
   head(id: string): Side {

@@ -1,5 +1,6 @@
-import { PlanKnown, StructurePlan, type FloorPlan } from 'kyr-cartographer';
+import { PlanKnown, StructurePlan, type FloorPlan, type InkAlike } from 'kyr-cartographer';
 import { EntityIndex, type Entity, type Module } from 'kyr-lang';
+import { Counted } from '../counted';
 import { HexBoundary } from '../hex-boundary';
 import { InstalledBy } from '../installed-by';
 import { Depth } from '../topology/depth';
@@ -14,9 +15,9 @@ import type { Chart } from './screen-types';
 
 // A floor under the ground as the company knows it, laid out flat (DR-632, OR-13872): the plan with nothing on it but
 // that; what each place on it, and each way off it, is called; which place each way off it goes to; and where they are.
-// key: the same for the same drawing.
+// alike: which of its rooms are of a kind, of a building that says so. key: the same for the same drawing.
 export interface FloorSheet { key: string; plan: FloorPlan; names: Record<string, string>; off: Record<string, string>;
-  here: string }
+  here: string; alike?: Record<string, InkAlike> }
 type Edge = Chart['edges'][number];
 // The rooms of a floor that ways join to one another, and every way of theirs; under: whose floor it is;
 // raised: the building it is a floor of, and which floor, where that is kept as a record.
@@ -43,7 +44,7 @@ export class FloorSheets {
     const seen = { rooms: known.rooms, ways: all, leaving: all }, on = PlanKnown.of(plan, seen);
     const stopped = this.stopped(on, shut, whole.raised?.of);
     return { key: [whole.name, ...[...known.rooms].sort(), ...ids.map(id => shut.has(id) ? `${id}!` : id).sort()].join(' '), here,
-      names: known.names, off: known.off,
+      names: known.names, off: known.off, ...whole.raised && this.alike(whole.raised.of),
         plan: this.shut(stopped.size ? PlanKnown.of(plan, { ...seen, stopped }) : on, shut, !!whole.raised) };
   }
   // The chart's rooms and ways that are of this floor; a way off it by the name of the place it goes to.
@@ -57,6 +58,11 @@ export class FloorSheets {
       if (!on.has(to)) { names[e.id] = called.get(to) ?? e.name; off[e.id] = to.replace(/^beyond:/, ''); }
     }
     return { rooms, edges, names, off };
+  }
+  private static alike({ record, rooms }: Raised): Pick<FloorSheet, 'alike'> {
+    const alike = record.rooms.flatMap(({ id, alike: one }) => one
+      ? [[rooms.get(id)!, { one, many: Counted.plural(one) }] as const] : []);
+    return alike.length ? { alike: Object.fromEntries(alike) } : {};
   }
   // The ways that nobody can go along now and that have no door on the plan to be drawn shut: a bridge down, a passage
   // full of water, a locked door on the far side of what is known; and, of a building, any way that has fallen,

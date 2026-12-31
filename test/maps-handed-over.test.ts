@@ -28,6 +28,16 @@ describe('a map handed over', () => {
     expect(html).toMatch(/<image href="data:image\/webp;base64,UklGR/);
     expect(html).not.toMatch(/(?:src|href)="?http|<script/);
   });
+  it('is seen whole on a phone, with ground about what little is known', async () => {
+    const near = new FloorWalk(module).sheet([...rooms][0]!), room = near.plan.rooms.find(r => r.id === near.here)!;
+    const html = await PlayMaps.html({ ...drawn, sheet: near }, []);
+    const [, , across, down] = /class="floor"[^>]* viewBox="([^"]+)"/.exec(html)![1]!.split(' ').map(Number);
+    // A square is twenty of its measures: the room stood in is less than half of what is seen, either way.
+    expect([across! > 2 * 20 * room.at[2], down! > 20 * room.at[3] + 160]).toEqual([true, true]);
+    // As wide as the page and no wider, so that nothing is off the side of a phone; and it has names of its own there.
+    expect(html).toContain('svg.floor{min-width:0;');
+    expect(html).toMatch(/<text class="phone here"/);
+  });
   it('refuses a note of a place not on it, and says which places are', async () => {
     const [first] = PlayMaps.places(drawn), unseen = [...rooms].find(id => !walk.been.has(id))!;
     const refused = await PlayMaps.html(drawn, [{ placeId: unseen, text: 'a trap' }]).catch((e: unknown) => String(e));

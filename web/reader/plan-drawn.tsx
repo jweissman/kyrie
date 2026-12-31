@@ -65,10 +65,10 @@ export class PlanDrawn {
   // tall as the page's small print whatever the scale, and at a phone's width those a step away before the rest,
   // which are written only where there is room outside.
   private static drawn(sheet: FloorSheet, [w, h]: Size): Drawn {
-    const { plan: laid, names, here } = sheet, turned = laid.width > laid.height !== w > h && Math.abs(w - h) > 80;
+    const { plan: laid, names, here, alike } = sheet, turned = laid.width > laid.height !== w > h && Math.abs(w - h) > 80;
     const plan = turned ? PlanTurn.of(laid) : laid, [x, y, wide, tall] = PlanInk.frame(plan);
     const near = w < PlanDrawn.phone, room = Math.min((w - (near ? PlanDrawn.beside : 0)) / wide, h / tall,
-      PlanDrawn.most);
+      near ? PlanDrawn.closest : PlanDrawn.most);
     const scale = PlanPainted.whole(room * PlanInk.unit) / PlanInk.unit;
     // A name may stand anywhere in the room there is, past the drawing's own edge.
     const [across, down] = [w / scale, h / scale], within = [x + (wide - across) / 2, y + (tall - down) / 2, across,
@@ -76,12 +76,14 @@ export class PlanDrawn {
     const called = Object.fromEntries(Object.entries(names).map(([id, name]) => [id, Typography.curl(name)]));
     return { turned, scale, plan, box: [x, y, wide, tall],
       seen: [(wide * scale - w) / 2, (tall * scale - h) / 2, w, h],
-      marks: PlanInk.marks(plan, { names: called, here, near, within,
+      marks: PlanInk.marks(plan, { names: called, here, near, within, ...alike && { alike },
         // Which way is north is said at its corner.
         ...turned && { north: [x + wide - 32 / scale, y, 32 / scale, 16 / scale] as const }, size: Math.max(9, (near ? 13 : 14) / scale) }) };
   }
   private static readonly most = 2.2;
   private static readonly phone = 560;
+  // As near as a phone shows a small floor: so far out that there is ground about the room stood in, where its ways go.
+  private static readonly closest = 1.05;
   // The width kept at a phone's for a name beside the drawing.
   private static readonly beside = 76;
   // The row of the page's that goes to each place, and whether it is the one the page leads by.

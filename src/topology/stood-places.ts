@@ -3,7 +3,11 @@ import type { GraphPlace, GraphWay, PlaceGraph } from './place-graph';
 
 // How a kind of room stands and what is in it (data/generation/stands.json).
 export type StandRole = Omit<AskedStandRoom, 'id' | 'floor'>;
-type Names = ReadonlyMap<string, string>;
+// The rooms of each role, and what is otherwise of them in one kind of place.
+export interface StandTable { roles: Readonly<Record<string, StandRole>>;
+  kinds?: Readonly<Record<string, Readonly<Record<string, Partial<StandRole>>>>> }
+type Named = Pick<AskedStandRoom, 'name' | 'alike'>;
+type Names = ReadonlyMap<string, Named>;
 type Asked = Pick<StandAsked, 'id' | 'kind' | 'principle' | 'land' | 'theme' | 'seed'>;
 
 // A place that is drawn as a graph, asked to be stood up as a building: each room by its role, and each way by how it
@@ -16,6 +20,10 @@ export class StoodPlaces {
     north: 'north', south: 'south', east: 'east', west: 'west', high: 'high', middle: 'middle', crossing: 'crossing' };
   private static readonly counted = ['first', 'second', 'third', 'fourth', 'fifth', 'sixth', 'seventh', 'eighth', 'ninth',
     'tenth', 'eleventh', 'twelfth', 'thirteenth', 'fourteenth', 'fifteenth', 'sixteenth'];
+  static roles({ roles, kinds }: StandTable, kind: string): Readonly<Record<string, StandRole>> {
+    return { ...roles, ...Object.fromEntries(Object.entries(kinds?.[kind] ?? {}).map(([role, own]) =>
+      [role, { ...roles[role]!, ...own }])) };
+  }
   static asked({ entry, places, ways }: PlaceGraph, roles: Readonly<Record<string, StandRole>>, as: Asked): StandAsked {
     const before = places.find(p => p.id === entry && p.role === 'approach'), out = ways.find(w => w.a === entry || w.b === entry);
     const first = before && out ? out.a === entry ? out.b : out.a : entry, own = places.filter(p => p !== before)
@@ -23,7 +31,7 @@ export class StoodPlaces {
     const names = this.names(own, roles);
     const rooms = own.map((place): AskedStandRoom => {
       const role = this.role(place, roles);
-      return { ...role, id: place.id, name: names.get(place.id)!, ...place.depth && { floor: -place.depth } };
+      return { ...role, id: place.id, ...names.get(place.id)!, ...place.depth && { floor: -place.depth } };
     });
     const kept = ways.filter(w => !before || (w.a !== entry && w.b !== entry));
     const open = new Set(rooms.filter(r => r.open || r.walk || r.arched).map(r => r.id));
@@ -36,19 +44,21 @@ export class StoodPlaces {
   }
   private static way({ id, a, b, kind, opens }: GraphWay, names: Names,
     open: ReadonlySet<string>): AskedStandWay {
-    const to = names.get(b)!;
+    const to = names.get(b)!.name;
     return { id, a, b, name: kind === 'stair' ? `the stair to ${to}` : open.has(b) ? `the way to ${to}` : `the door of ${to}`,
       ...opens && { state: this.states[opens] }, ...opens === 'found' && { hidden: true as const }, ...kind === 'crawl' && { crawl: true as const } };
   }
-  // The name of each: its role's, and which of them it is where there are several.
+  // The name of each: its role's, and which of them it is where there are several. Those told apart by a number alone
+  // are alike.
   private static names(places: readonly GraphPlace[], roles: Readonly<Record<string, StandRole>>): Names {
-    const out = new Map<string, string>(), alike = Map.groupBy(places, p => this.role(p, roles).name);
+    const out = new Map<string, Named>(), alike = Map.groupBy(places, p => this.role(p, roles).name);
     for (const [name, all] of alike) {
       const bare = name.replace(/^the /, ''), told = all.map(p => (p.part ?? '').split('.').reverse()
         .map(word => this.whose[word]).find(word => word !== undefined));
       const apart = !told.includes(undefined) && new Set(told).size === all.length;
       for (const [i, { id }] of all.entries()) {
-        out.set(id, all.length === 1 ? name : `the ${apart ? told[i]! : this.counted[i] ?? `${i + 1}th`} ${bare}`);
+        out.set(id, all.length === 1 ? { name } : apart ? { name: `the ${told[i]!} ${bare}` }
+          : { name: `the ${this.counted[i] ?? `${i + 1}th`} ${bare}`, alike: name });
       }
     }
     return out;

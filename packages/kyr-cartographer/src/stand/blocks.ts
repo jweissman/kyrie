@@ -1,5 +1,7 @@
 import { BlockCourts } from './block-courts';
+import { BlockQuads } from './block-quads';
 import { BlockWalks } from './block-walks';
+import { Dice } from '../relief/dice';
 import type { StandGraph } from './stand-graph';
 import type { Block } from './stand-types';
 
@@ -8,15 +10,29 @@ import type { Block } from './stand-types';
 export class Blocks {
   private readonly used = new Set<string>();
   private readonly found = new Map<string, Block>();
-  private constructor(private readonly graph: StandGraph) {
-    this.rings(); this.terraces(); this.gate();
+  private constructor(private readonly graph: StandGraph, private readonly seed: number) {
+    const quads = this.quads();
+    this.rings(); this.terraces(); this.gate(quads ? new Dice(seed * 6007 + 5).next() : 0);
     for (const id of graph.order.slice(1)) { this.suite(id); }
   }
   // Each by the room it is come to by.
-  static of(graph: StandGraph): ReadonlyMap<string, Block> { return new Blocks(graph).found; }
+  static of(graph: StandGraph, seed: number): ReadonlyMap<string, Block> { return new Blocks(graph, seed).found; }
   private take(block: Block): void {
     this.found.set(block.first, block);
     for (const id of block.at.keys()) { this.used.add(id); }
+  }
+  // Several courts, each with its ranges, that are come to from one greater or from a walk: they stand as one.
+  private quads(): boolean {
+    const { graph } = this, rings = graph.rings();
+    const own = new Map(rings.filter(r => r.length === 5 && graph.room.get(r[0]!)!.open).map(r => [r[0]!, r] as const));
+    const quads = new BlockQuads(graph, own, new Dice(this.seed * 7919 + 13));
+    const pair = rings.find(r => r.length === 3 && r.slice(1).every(id => own.has(id)));
+    const square = pair && quads.whole(() => quads.square(pair[0]!, [pair[1]!, pair[2]!]));
+    if (square) { this.take(square); return true; }
+    const walks = graph.order.filter(id => graph.room.get(id)!.walk && graph.kids(id).some(k => own.has(k)));
+    const row = walks.length > 1 && quads.whole(() => quads.row(walks));
+    if (row) { this.take(row); }
+    return !!row;
   }
   private rings(): void {
     const { graph } = this, late = new Map(graph.order.map((id, i) => [id, i]));
@@ -52,11 +68,13 @@ export class Blocks {
   private walk(from: string): string | undefined {
     return this.graph.kids(from).find(id => this.graph.room.get(id)!.walk);
   }
-  private gate(): void {
+  private gate(front: number): void {
     const { graph, used } = this, { root } = graph, [hall] = graph.kids(root);
     if (hall === undefined || !graph.alone(root) || used.has(root) || used.has(hall)) { return; }
     const arms = graph.kids(hall).filter(id => graph.alone(id));
-    if (arms.length === 2) { this.take(BlockCourts.gatehouse(graph, [root, hall, arms[0]!, arms[1]!])); }
+    if (arms.length === 2) {
+      this.take(BlockCourts.gatehouse(graph, [root, hall, arms[0]!, arms[1]!], Math.floor(front * 4)));
+    }
   }
   private suite(hub: string): void {
     const { graph, used } = this, { open, round, apse, walk } = graph.room.get(hub)!;

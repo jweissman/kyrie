@@ -1,3 +1,4 @@
+import type { Box, Point } from '../plan-types';
 import { BlockSketch } from './block-sketch';
 import { BlockTurn } from './block-turn';
 import { Most } from './most';
@@ -57,11 +58,20 @@ export class BlockCourts {
     }
     if (last !== undefined) { out.door(last, foot, [x + (deep >> 1), -1]); }
   }
-  // What is come in by, the hall behind it, and a room on either hand of that.
-  static gatehouse(graph: StandGraph, [gate, hall, a, b]: readonly [string, string, string, string]): Block {
-    const block = new BlockSketch(graph).room(gate, [6, 7, 7, 4]).room(hall, [6, 0, 7, 6]).room(a, [0, 0, 5, 6])
-      .room(b, [14, 0, 5, 6]).door(gate, hall, [9, 6]).door(hall, a, [5, 3]).door(hall, b, [13, 3]).done(gate);
-    return { ...block, front: 6 };
+  // Four fronts, each by where the gate, its hall and the two rooms of that are: the gate stands out from between the
+  // rooms; the rooms come forward on either hand of it; it is as broad as all that is behind it; or both rooms are on
+  // the one hand. And how far down each lets anything else come.
+  private static readonly fronts: readonly { at: readonly Box[]; doors: readonly Point[]; front: number }[] = [
+    { at: [[6, 7, 7, 4], [6, 0, 7, 6], [0, 0, 5, 6], [14, 0, 5, 6]], doors: [[9, 6], [5, 3], [13, 3]], front: 6 },
+    { at: [[7, 7, 7, 4], [7, 0, 7, 6], [0, 0, 6, 13], [15, 0, 6, 13]], doors: [[10, 6], [6, 3], [14, 3]], front: 6 },
+    { at: [[0, 7, 21, 4], [7, 0, 7, 6], [0, 0, 6, 6], [15, 0, 6, 6]], doors: [[10, 6], [6, 3], [14, 3]], front: 6 },
+    { at: [[0, 12, 7, 4], [0, 0, 7, 11], [8, 0, 6, 5], [8, 6, 6, 5]], doors: [[3, 11], [7, 2], [7, 8]], front: 11 }];
+  // What is come in by, the hall behind it, and the two rooms of that.
+  static gatehouse(graph: StandGraph, ids: readonly [string, string, string, string], n = 0): Block {
+    const { at, doors: [in_, a, b], front } = this.fronts[n]!, [gate, hall, one, two] = ids;
+    const out = new BlockSketch(graph);
+    for (const [i, id] of ids.entries()) { out.room(id, at[i]!); }
+    return { ...out.door(gate, hall, in_!).door(hall, one, a!).door(hall, two, b!).done(gate), front };
   }
   // A room with others in a row along it that are come to from it alone.
   static suite(graph: StandGraph, hub: string, ids: readonly string[]): Block {
