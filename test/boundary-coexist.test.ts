@@ -75,7 +75,7 @@ describe('Tethys through the public lifecycle', () => {
     const host = new EngineHost(() => undefined);
     const { party } = await host.handle({ kind: 'setting', campaign }) as { party: never[] };
     const { question } = await host.handle({ kind: 'begin', campaign, seed: 'halcyon', party }) as Frame;
-    const told = question!.told.flatMap(p => (p.kind === 'setting' ? [...p.lines, ...p.presence] : []));
+    const told = (question?.told ?? []).flatMap(p => (p.kind === 'setting' ? [...p.lines, ...p.presence] : []));
     expect(told.filter(l => /clamp/.test(l)).length).toBe(1);
     const place = question!.place!, listed = PlaceQuestion.drawn(place).filter(r => r !== place.self);
     expect(listed.length).toBe(4);

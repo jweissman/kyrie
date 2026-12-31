@@ -68,6 +68,13 @@ describe('what is had of someone who can heal', () => {
   it('is healing for the hurt and the down, and none for the dead', () => {
     expect([care(2, []), care(0, ['Unconscious']), care(0, [Conditions.name('slain')]), care(9, [])]).toEqual([1, 1, 0, 0]);
   });
+  // Led to Bask for a try at his prices, the company had it as the first row of his talk, over its own question.
+  it('is never a try at their prices, whatever led the company to them: that is Trade\'s first row', () => {
+    const [haggle, bed] = [TradeUse.haggle, 'take_bed']
+      .map(does => ({ id: does, label: does, command: does, does } as Choice));
+    expect(TradeUse.care({ party: [], expedition: {} } as unknown as Parameters<typeof TradeUse.care>[0],
+      [haggle!, bed!], { led: [haggle!.command, bed!.command], wanted: [] })).toEqual([bed!]);
+  });
 });
 describe('a need, answered on the page', () => {
   // OR-12486: s0's company had come home from the barrow with nothing to eat, and the gold led it out again.

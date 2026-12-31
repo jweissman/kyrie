@@ -80,13 +80,15 @@ export class Gathering {
     }
     return this.yielded(may);
   }
-  // The last of these ways that has been taken gives the turn its place, else the last act of the four that may; a
-  // place's one way never does.
+  // The last of these ways that has been taken gives the turn its place, else the last act of the four that may, but
+  // where the place would be a third page for it; a place's one way never does.
   private yielded(may: readonly Choice[]): Seats | undefined {
-    const { at } = this, open = (c: Choice) => !this.onward([c]).length;
-    const last = may.findLast(open) ?? at.four.findLast(c => this.gives(c, at) && !this.goes([c]).length);
-    return last && { ...at, four: at.four.filter(c => c !== last), bumped: [last, ...at.bumped], turn: true,
-      promoted: Math.min(at.promoted, at.four.indexOf(last)) };
+    const { at } = this, way = may.findLast(c => !this.onward([c]).length);
+    const last = way ?? at.four.findLast(c => this.gives(c, at) && !this.goes([c]).length);
+    const to: Seats | undefined = last && { ...at, four: at.four.filter(c => c !== last), bumped: [last, ...at.bumped],
+      turn: true, promoted: Math.min(at.promoted, at.four.indexOf(last)) };
+    const longer = !!to && !way && Gathering.pages(this.page, to) > Math.max(2, Gathering.pages(this.page, at));
+    return longer ? undefined : to;
   }
   // Whether any row that the page leads with for a reason may give its place, where all of them are put off: where none
   // may, the place would be tried over again as it was with them kept (OR-13486: the green of a village, of thirty-five

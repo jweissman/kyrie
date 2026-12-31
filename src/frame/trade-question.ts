@@ -3,6 +3,7 @@ import type { Choice } from '../presentation/choice-list';
 import { Deals } from '../presentation/deals';
 import type { Counter } from '../presentation/trade-model';
 import { Words } from '../presentation/words';
+import { TradeUse } from './trade-use';
 import type { Ware } from './wares';
 
 // What is had of someone for coin, as every client draws it (OR-2551): the trade's rows in the order drawn, each with
@@ -39,7 +40,6 @@ export class TradeQuestion {
   static drawn(aspects: readonly string[]): number {
     return !aspects.length ? this.plain : aspects.includes('undertaking') ? 0 : 1;
   }
-  private static readonly haggle = 'haggle_wares';
   static readonly buy = 'trade:buy';
   static readonly sell = 'trade:sell';
   static readonly more = 'trade:more';
@@ -81,7 +81,7 @@ export class TradeQuestion {
   // haggle over all their wares stands before them, after the aim's own alone: a client draws a long counter four at a
   // time, and it had been the last of five pages, past every sale it would lower (careful-reader-v3-16, P98; OR-13426).
   private static sides(q: Trading, at: { who: string; purse: number; drawn?: Drawn }): Side[] {
-    const [haggle, services] = [true, false].map(b => q.services.filter(c => (c.does === this.haggle) === b));
+    const [haggle, services] = [true, false].map(b => q.services.filter(c => (c.does === TradeUse.haggle) === b));
     return [{ id: this.buying, ask: this.buy, label: 'Their wares', turn: 'Buy…',
       entries: this.led([...haggle!, ...q.wares.flatMap(w => this.ware(w, at.purse)), ...services!],
         this.early.bind(this, at.drawn)) },
@@ -91,7 +91,7 @@ export class TradeQuestion {
   }
   private static early(drawn: Drawn | undefined, c: Choice): number {
     const drawing = drawn?.(c) ?? this.plain;
-    return c.does === this.haggle ? Math.min(drawing, 1) : drawing;
+    return c.does === TradeUse.haggle ? Math.min(drawing, 1) : drawing;
   }
   // All that was found, sold at once, before each thing by itself (OR-13283).
   private static allFirst(sales: Choice[]): Choice[] {

@@ -2273,7 +2273,9 @@ Feature: Rows, lenses and the frame
       the talk, and from one answer to the next, the rows keep their place and the words go up. A row of a talk is a place's
       row: its mark on its edge, its words never cut (the way on had been, on a phone: "how many head cam"). The leave has
       no edge of its own, the purse no capitals, and whoever would join no box about what they bring. On a phone whoever is
-      spoken with has all the height the words leave
+      spoken with has all the height the words leave, and a ware's facts are under its name on every row of a counter. A try
+      at a trader's prices is Trade's first row, whose colour it gives Trade, and stands no more over the question the
+      company came with, though the page led it there for that (test/small/needs-answered)
     When: M22-beta, Game
 
   @OR-13762 @P2 @defect

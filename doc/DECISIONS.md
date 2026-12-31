@@ -4820,7 +4820,9 @@ be beautiful. The lead's calls, which can be taken back:
 - **In the Spectrum "Something else…" is within "More ways…"** (31 December, the lead's ruling; OR-13760): where two or
   more of a place's four rows are ways and none of them asks for more already, the ways are gathered, in the engine, so
   that every dress has the same four, and the turn to the rest is among them. The way the aim leads by keeps its own row,
-  and a place with nothing but ways keeps them. (Trade-off: an act in six is a press further off.)
+  and a place with nothing but ways keeps them. (Trade-off: an act in six is a press further off.) Where one row alone may
+  be put off it gives its place to the turn, which is then a row of the painted page too, unless that would make the place a
+  third page (the same day, the Instruments builder's calls; OR-13763).
 - **The painted place is one pane in its painting** (31 December, the lead's choice of three drawings, and the Instruments
   builder's calls in it; to be taken back like the rest):
   - the name, what is told and the rows stand on one solid ground in the menu's column, or across the foot of a phone, its
@@ -4834,10 +4836,12 @@ be beautiful. The lead's calls, which can be taken back:
 - **A talk and a counter are composed as the place is** (31 December, the Instruments builder's calls; OR-13765): the name,
   what is said and the rows on the place's foot, in its three sizes and its rows, on DR-548's plain black. So the name no
   longer heads the black but stands over the words, and goes up as they grow (narrowing DR-548); and a reply that nothing
-  marks has a plain mark, as a place's row has (narrowing OR-149 and OR-187: "no little marks"). (Trade-off: at a counter on
-  a phone a ware with much to say takes two lines, and six wares are in view where seven were.)
+  marks has a plain mark, as a place's row has (narrowing OR-149 and OR-187: "no little marks"). At a counter on a
+  phone every ware is two lines, its name and under it its price, with seven rows in view as before.
 - **A telling on a phone or a desk opens at the start of a paragraph** (the same day): the tail of an older one at its head
   is let go, and the pane is so much the lower.
+- **A place the map cannot set out for has its reason whole under its row, which is shut,** and its card says nothing of a
+  journey: no time, no arrival, no legs (the same day; OR-13928).
 - **The menu says where the place stands in words alone** (the same day): the dash before the town was the place's mark,
   whose colours the diamond's row has beside it.
 - **It takes nobody from content.** The dungeon, the stories and the graphs go first.
@@ -4845,7 +4849,7 @@ be beautiful. The lead's calls, which can be taken back:
 [The ask, with the two pages side by side](architecture/mission-22/beta/asks/2026-12-30-learn-from-the-spectrum.md). Adds
 to: DR-005, DR-018, DR-233, DR-267. Narrows, in the Spectrum: DR-035, DR-487. Supersedes there: DR-482's first point.
 Capability: IV-experience/rows.feature, IV-experience/spectrum.feature. Rows: OR-13797 to OR-13799, OR-13757 to
-OR-13761.
+OR-13767, OR-13928.
 
 ### DR-632 · A floor is drawn as a plan of its rooms and walls, laid out once and painted by every dress · 2026-12-30 · active
 
