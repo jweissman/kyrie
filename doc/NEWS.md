@@ -315,6 +315,10 @@ All of it, batch by batch, is in [the news of r5](architecture/mission-22/beta/n
 - **Every way of getting one lock open is behind one row that names its door** (OR-13762), and somebody dying is told of on
   every page there (OR-13859).
 - **Village people look like village people** (OR-13768): velvet, furs and jewels are for whoever is said to be rich or of the court.
+- **The first four presses of a life are timed as they are pressed** (OR-14009): at once, after reading, and with everything
+  taken in first. The second, the way into the country, is the slow one on two worlds of three.
+- **A week's count of defects takes in the feature files' own** (OR-14080), and seven old closings name the spec that proves them.
+- **The instructions are held under 200 lines** (DR-679), and a weekly page of the numbers is to come (DR-680).
 
 ## Next to land
 
