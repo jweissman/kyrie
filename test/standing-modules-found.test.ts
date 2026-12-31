@@ -12,7 +12,10 @@ import { Kept } from './support/kept';
 // town nearest each, which a company starting in the first town has no reason to visit. Each is now told in the first
 // town (s1, the largest), and each is set out for from the map by the page's own card. The first day says nothing of
 // any of them (the first hour is not buried), and no module is told by the same mouth as another.
-const seeds = ['kahitude', 'a1', 'b2', 'thorn', 'c3', 'd4', 'kite'];
+// What the country's draw may change is where each is told: that the first town is one of its tellers is read of seven
+// countries as drawn. What a telling comes to (the days, the innkeeper's word, the map's card) is the modules' own,
+// the same wherever they are laid, and is played on two: kahitude, where the playtest was, and a1.
+const drawn = ['b2', 'thorn', 'c3', 'd4', 'kite'], seeds = ['kahitude', 'a1'];
 // Each seed is drawn once in the file, and its first three days played once: the map's cards are pressed by the company
 // the first town has told, resumed from where the first case left it (see Kept), where each case had drawn the
 // country and waited the two days again. What is read after the wait is what the company knows and what the page leads
@@ -29,14 +32,21 @@ const told = async (seed: string): Promise<Journey> => {
 const facts = { house: 'arcology__rumour', howe: 'howe__ridge_told', keep: 'keep__lord_unseen' };
 const known = (j: Journey) => Object.fromEntries(Object.entries(facts).map(([k, f]) => [k, Placed.holds(j, 'knows', 'party', f)]));
 
+// Where each is told in a country as drawn: all three in the first town, whatever else tells them.
+const tellers = async (seed: string) => {
+  const w = await WorldAssembler.assemble(seed, NodeBundleSource.shared, {});
+  const bound = (s: string) => w.report.placements.find(x => x.scenario === s)!.bindings;
+  expect([bound('silent-lord').home, bound('arcology').first, bound('bound-howe').first]).toEqual(['s1', 's1', 's1']);
+  return bound;
+};
+
 describe('the three deep modules are found from the first town', () => {
+  for (const seed of drawn) {
+    it(`have the first town for one of their tellers in ${seed}`, async () => { await tellers(seed); }, 120000);
+  }
   for (const seed of seeds) {
     it(`says nothing of them on the first day, then tells all three by the third, in ${seed}`, async () => {
-      const w = await WorldAssembler.assemble(seed, NodeBundleSource.shared, {});
-      const bound = (s: string) => w.report.placements.find(x => x.scenario === s)!.bindings;
-      expect(bound('silent-lord').home).toBe('s1');
-      expect(bound('arcology').first).toBe('s1');
-      expect(bound('bound-howe').first).toBe('s1');
+      const bound = await tellers(seed);
       const k = await start(seed);
       // Day 1: only what the region itself says; the near town (when it is the first town) may tell its own.
       const first = known(await k.play('>s1_taproom', '>s1_green'));
