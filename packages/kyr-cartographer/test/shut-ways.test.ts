@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'bun:test';
 import { PlanInk, PlanKnown, PlanRelief, PlanTurn, PlanWalked, StructurePlan, type FloorPlan, type Point,
   type Structure } from '../src/index';
+import { Doors } from '../src/relief/doors';
 import { Sheet } from '../src/relief/sheet';
 import { DoorsAndStairs } from '../src/relief/ways';
 
@@ -36,6 +37,14 @@ class Islands {
     const s = Math.floor((y - top) * unit) * sheet.wide + Math.floor((x - left) * unit);
     return { floor: Math.round(sheet.open.at[s]!), high: on.paint[s * 4 + 3]! > 0.5 ? on.high[s]! : 0 };
   }
+  // How much of a door in a side wall is filled, of ten points from the one jamb to the other.
+  static filled(shut?: 'barred'): number {
+    const plan = StructurePlan.of(this.record()), sheet = new Sheet(plan, 10, { left: 0, top: 0, across: 4, down: 4 });
+    const on = sheet.brush();
+    Doors.hang(sheet, { kind: 'door', ...shut && { shut } }, { from: [2, 1], along: [0, 1], through: [1, 0], wide: 1 }, on);
+    return Array.from({ length: 10 }, (_, i) => on.paint[((10 + i) * sheet.wide + 20) * 4 + 3]!)
+      .filter(a => a > 0.9).length;
+  }
 }
 describe('a way that nobody can go along', () => {
   const middle: Point = [14.5, 11.5], beside: Point = [9.8, 8.45];
@@ -58,6 +67,9 @@ describe('a way that nobody can go along', () => {
     expect(Islands.at(StructurePlan.of(Islands.record('locked')), at).high).toBeGreaterThan(0);
     expect(Islands.at(StructurePlan.of(Islands.record()), at)).toEqual({ floor: 1, high: 0 });
   });
+  it('is filled from wall to wall by a shut door in a side wall, and not by an open one', () => {
+    expect([Islands.filled('barred'), Islands.filled() < 6]).toEqual([10, true]);
+  });
   it('is seen to be shut where it is a way off the floor', () => {
     const plan = StructurePlan.of(Islands.record()), barred: FloorPlan = { ...plan,
       leaving: plan.leaving.map(l => ({ ...l, shut: 'barred' })) };
@@ -78,5 +90,12 @@ describe('the names on a small page', () => {
     expect(named.map(n => n.id)).toEqual(['west', 'shed', 'east']);
     const tight = PlanInk.marks(plan, { names, here: 'shed', near: true, size: 60 }).names;
     expect(tight.map(n => n.id)).toEqual(['west', 'shed']);
+  });
+  it('and the mark for the north keep off the walls', () => {
+    const plan = StructurePlan.of(Islands.record()), within = [-200, -200, 1000, 900] as const;
+    // Asked for on the wall over the middle of the west island.
+    const [x, y, across] = plan.rooms.find(r => r.id === 'west')!.at, { unit } = PlanInk;
+    const { north } = PlanInk.marks(plan, { within, north: [(x + across / 2) * unit, (y - 1) * unit, 32, 16] });
+    expect(north![1] + 16).toBeLessThanOrEqual((y - 1.45) * unit + 0.01);
   });
 });

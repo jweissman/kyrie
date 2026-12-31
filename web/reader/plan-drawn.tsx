@@ -58,7 +58,7 @@ export class PlanDrawn {
           <circle cx={e.at[0]} cy={e.at[1]} r="13" className="edge" />))}
         {marks.names.map(n => PlanDrawn.name(n, n.id === sheet.here))}
       </svg>
-      {drawn.turned && <p className="north" aria-label="North is to the right">N<span aria-hidden="true"> →</span></p>}
+      {marks.north && <p className="north" style={{ left: (marks.north[0] - box[0]) * scale, top: (marks.north[1] - box[1]) * scale }} aria-label="North is to the right">N<span aria-hidden="true"> →</span></p>}
     </div>;
   }
   // Turned by the whole floor's own shape, known or not, so that it never turns round as more is found; its names as
@@ -78,7 +78,7 @@ export class PlanDrawn {
       seen: [(wide * scale - w) / 2, (tall * scale - h) / 2, w, h],
       marks: PlanInk.marks(plan, { names: called, here, near, within,
         // Which way is north is said at its corner.
-        ...turned && { clear: [x + wide - 32 / scale, y, 32 / scale, 16 / scale] as const }, size: Math.max(9, (near ? 13 : 14) / scale) }) };
+        ...turned && { north: [x + wide - 32 / scale, y, 32 / scale, 16 / scale] as const }, size: Math.max(9, (near ? 13 : 14) / scale) }) };
   }
   private static readonly most = 2.2;
   private static readonly phone = 560;

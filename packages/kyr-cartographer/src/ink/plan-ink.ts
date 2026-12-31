@@ -6,9 +6,9 @@ import { InkPath } from './ink-path';
 // What is asked beside a plan: what the places are called, the room the company is in, how tall the names are in the
 // drawing's units (a square is 20), whether the company's room and what its ways lead to are named first, and the rest
 // only where there is room outside, and how much of the paper a name may be written on, where that is more than the
-// drawing takes; clear: where on it none may be.
+// drawing takes; north: where on it the mark that says which way is north would stand, if there is one.
 export interface InkAsked { names?: Readonly<Record<string, string>>; here?: string; size?: number; near?: boolean;
-  within?: Box; clear?: Box }
+  within?: Box; north?: Box }
 // What is laid over a drawing, and changes while it does not: the edge of each room, the end of each way that goes on
 // to a place not drawn, each stair, and the names.
 export interface InkMarks {
@@ -16,6 +16,8 @@ export interface InkMarks {
   ends: { id: string; way: string; at: Point }[];
   stairs: { id: string; d: string; at: Point }[];
   names: InkName[];
+  // The corner of the mark for the north, where one is asked for.
+  north?: Point;
 }
 
 // The marks laid over a plan drawn (PlanRelief), as plain values, for whoever draws them.
@@ -34,8 +36,8 @@ export class PlanInk {
       ends: plan.ways.filter(w => w.open !== undefined).map(w => ({ id: InkNames.told(plan, w), way: w.id,
         at: this.middle(this.square(plan, w.squares.at(-1)!)) })),
       stairs: plan.leaving.map(l => ({ id: l.id, d: InkPath.box(l.at), at: this.middle(l.at) })),
-      names: InkNames.of(plan, asked.names ?? {}, { frame: asked.within ?? this.frame(plan), size: asked.size ?? 11.5,
-        ...asked.clear && { clear: asked.clear }, ...asked.near && { first: this.beside(plan, asked) } }) };
+      ...InkNames.of(plan, asked.names ?? {}, { frame: asked.within ?? this.frame(plan), size: asked.size ?? 11.5,
+        ...asked.north && { north: asked.north }, ...asked.near && { first: this.beside(plan, asked) } }) };
   }
   private static beside(plan: FloorPlan, { here }: InkAsked): Set<string> {
     return new Set(plan.ways.flatMap(w => w.a === here || w.b === here ? [w.a, w.b] : []).concat(here ?? []));

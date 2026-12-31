@@ -1048,9 +1048,10 @@ Feature: Dungeons and sites
     Test: is seen to be shut where it is a way off the floor
     Status: closed (30 Dec, plans-free-1230): a door that can be gone through stands open, its leaf turned back; one that
       cannot is across its way with a beam or a lock on it; and a stair, a hole or a way out that is shut has two beams
-      crossed over it, or a lid. An agent that was told nothing, shown a floor both ways, took every open door for open
-      and every shut one for shut, the edge-on ones with less certainty (55 to 75 in a hundred); it could not tell
-      locked from barred
+      crossed over it, or a lid. A shut one in a side wall fills the gap from wall to wall
+      (31 Dec). An agent that was told nothing, shown two floors with some doors open and some shut, took every open
+      one for open and every shut one for shut, those in side walls at 78 to 88 in a hundred, where another had been
+      55 to 75 sure before, and the locked wooden ones for locked; a bar it saw as something across, and could not name
     When: gamma, Instruments
 
   @OR-13983 @P3 @direction

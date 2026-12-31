@@ -6,6 +6,8 @@ import type { Sheet } from './sheet';
 
 type Hung = Pick<PlanDoor, 'kind' | 'shut'>;
 type Part = readonly [from: number, long: number, thick: number];
+// The same told by where it ends.
+type Slab = readonly [from: number, to: number, thick: number];
 // Where a door stands: the one end of it, which way it runs from there, and how wide it is. through: which way whoever
 // goes through it goes.
 interface Doorway { from: Point; along: Point; through: Point; wide: number }
@@ -43,6 +45,7 @@ export class Doors {
     return { from: [x - across[0] * wide / 2, y - across[1] * wide / 2], along: across, through: at.through, wide };
   }
   static hang({ stone: { rock, floor } }: Sheet, { kind, shut }: Hung, edge: Doorway, on: Brush): void {
+    if (shut && shut !== 'hidden' && Math.abs(edge.along[1]) > 0.5) { this.closed(on, edge, { kind, shut }); return; }
     const post = this.toned(rock, 1.7), [, down] = edge.along;
     // The post that is nearer than the leaf is cut low, as a wall is, so that it hides nothing of it.
     for (const [from, near] of [[-0.04, -down], [0.9, down]] as const) {
@@ -69,12 +72,44 @@ export class Doors {
       this.part(on, leaf, [q, 0.03, thick + 0.01], { colour: this.dark, high: 0.88 });
     }
   }
-  // What keeps one shut: a lock of iron on it, or a beam across it, low enough that the door is seen over it.
+  // One that is shut and seen from its end: it fills the gap in the wall from side to side, as broad as the wall is and
+  // cut down toward whoever looks as the wall is, so that the whole length of it is seen from above.
+  private static closed(on: Brush, edge: Doorway, { kind, shut }: Hung): void {
+    const { wide, along: [, down] } = edge, slices = Math.round(24 * wide), middle = wide / 2;
+    const [plain, line]: [Colour, Colour] = kind === 'gate' ? [[134, 137, 142], [40, 41, 46]] : [this.wood, this.dark];
+    for (let k = 0; k < slices; k++) {
+      // Laid from its far end to its near one, each over the rest of the one before, so that nothing shows between.
+      const i = down > 0 ? k : slices - 1 - k, q = i / slices;
+      this.slab(on, edge, down > 0 ? [q * wide, wide, 0.4] : [0, (q + 1 / slices) * wide, 0.4],
+        { colour: i % 6 === 3 ? line : plain, high: this.falls(down, q + 0.5 / slices) });
+    }
+    // Told by what lies over it: a plate of iron with its keyhole, or the two beams that hold it.
+    if (shut === 'locked') {
+      const high = this.falls(down, 0.5);
+      this.slab(on, edge, [middle - 0.12, middle + 0.12, 0.5], { colour: [128, 132, 140], high: high + 0.03 });
+      this.slab(on, edge, [middle - 0.05, middle + 0.05, 0.12], { colour: [14, 14, 18], high: high + 0.04 });
+      return;
+    }
+    for (const q of down > 0 ? [0.24, 0.76] : [0.76, 0.24]) {
+      this.slab(on, edge, [q * wide - 0.07, q * wide + 0.07, 0.64], { colour: [164, 126, 84],
+        high: this.falls(down, q) + 0.03 });
+    }
+  }
+  // How high it stands so far along it: down, how much nearer whoever looks its other end is.
+  private static falls(down: number, q: number): number {
+    return 0.94 - 0.76 * Math.abs(down) * (down > 0 ? q : 1 - q);
+  }
+  // What keeps one shut: a lock of iron on it, or a beam across it from wall to wall. Whatever stands reaches down to
+  // the floor, so the foot of the door is laid again before each, and the lock or the beam is a band across the leaf.
   private static held(on: Brush, edge: Doorway, locked: boolean): void {
+    this.part(on, edge, [0.1, 0.8, 0.7], { colour: this.wood, high: 0.3 });
+    for (const q of [0.3, 0.5, 0.7]) { this.part(on, edge, [q, 0.03, 0.71], { colour: this.dark, high: 0.3 }); }
     if (locked) {
-      this.part(on, edge, [0.42, 0.28, 0.5], { colour: [150, 154, 162], high: 0.5 }, 0.02);
-      this.part(on, edge, [0.52, 0.08, 0.54], { colour: [14, 14, 18], high: 0.34 });
-    } else { this.part(on, edge, [-0.02, 1.04, 0.5], { colour: [164, 126, 84], high: 0.4 }, 0.03); }
+      for (const [from, long, thick, high] of [[0.32, 0.36, 0.58, 0.4], [0.45, 0.1, 0.54, 0.53],
+        [0.32, 0.36, 0.5, 0.68]] as const) {
+        this.part(on, edge, [from, long, thick], { colour: long > 0.2 ? [156, 160, 168] : [14, 14, 18], high });
+      }
+    } else { this.part(on, edge, [-0.06, 1.12, 0.5], { colour: [186, 148, 102], high: 0.56 }); }
   }
   // Two beams crossed over a way that has no door to be shut, from its one corner to its other.
   static across({ from: [x, y], along: [u, v], through: [p, q], wide }: Doorway, on: Brush): void {
@@ -95,11 +130,17 @@ export class Doors {
     return { from: [x + u * 0.1, y + v * 0.1], along: [p * far + u * near, q * far + v * near], through: [u, v], wide };
   }
   // So far from one jamb toward the other, and so long, and so thick through the wall.
-  private static part(on: Brush, { from: [x, y], along: [u, v], wide }: Doorway, [from, long, thick]: Part,
+  private static part(on: Brush, edge: Doorway, [from, long, thick]: Part,
     ...[paint, round = 0]: [paint: Paint, round?: number]): void {
     // Whatever is thin, as a post is, is no wider in a wide one.
-    const at = from + long / 2, size = long > 0.5 ? long + wide - 1 : long,
-      begin = (at < 0.3 ? at : at > 0.7 ? at + wide - 1 : at * wide) - size / 2, end = begin + size, half = thick / 2;
+    const { wide } = edge, at = from + long / 2, size = long > 0.5 ? long + wide - 1 : long,
+      begin = (at < 0.3 ? at : at > 0.7 ? at + wide - 1 : at * wide) - size / 2;
+    this.slab(on, edge, [begin, begin + size, thick], paint, round);
+  }
+  // From so many squares along it to so many.
+  private static slab(on: Brush, { from: [x, y], along: [u, v] }: Doorway, [begin, end, thick]: Slab,
+    ...[paint, round = 0]: [paint: Paint, round?: number]): void {
+    const half = thick / 2, size = end - begin;
     const [a, b] = [Math.abs(u), Math.abs(v)];
     if (a < 1e-6 || b < 1e-6) {
       const [p, q] = [u + v < 0 ? -end : begin, size];

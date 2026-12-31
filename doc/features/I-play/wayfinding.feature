@@ -707,7 +707,8 @@ Feature: Wayfinding and bearings
       script, so the page begins its painter as soon as there is a plan to open: there Undley House came 0.3 to 0.41 s
       after it was asked for, where it had taken 0.5 to 0.85. Opened at once, or from a file, it still takes the longer.
       The row is open until each look is come to in play: the manor's is; coral, basalt, mossed, ice,
-      works and sandstone come with OR-13978, and palace, garden, dusk, night and arena have no building yet
+      works and sandstone come with OR-13978, and palace, garden, dusk, night and arena have no building yet. To be
+      seen to when looks are given to kinds: the rooms of an old vault all share one brown
     When: gamma, Instruments
 
   @OR-13977 @P1 @defect

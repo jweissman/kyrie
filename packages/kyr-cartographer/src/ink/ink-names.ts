@@ -8,6 +8,8 @@ export interface InkName { id: string; lines: string[]; at: Point; size: number;
 // Where the names go: outside the wall where there is room for one, clear of every room, wall, stair and other name;
 // and where there is none, in the middle of the floor.
 export class InkNames {
+  // How wide a letter is, one with another, for how tall it is.
+  private static readonly letter = 0.47;
   private readonly taken: Box[];
   private readonly names: InkName[] = [];
   private constructor(plan: FloorPlan, private readonly frame: Box, private readonly size: number) {
@@ -23,12 +25,13 @@ export class InkNames {
   }
   // names: what each place is called, by its id, and those of the places that ways go on to. first: which of them are
   // written before the rest, all of them where it is not said; one of the rest is written outside the wall or not at
-  // all. Of a place that several ways go on to, the name is written once. clear: where none may be.
+  // all. Of a place that several ways go on to, the name is written once. north: where the mark that
+  // says which way is north would stand; it is laid before any name, at the nearest place to that clear of the walls.
   static of(plan: FloorPlan, names: Readonly<Record<string, string>>,
-    { frame, size, first, clear }: { frame: Box; size: number;
-    first?: ReadonlySet<string>; clear?: Box }): InkName[] {
+    { frame, size, first, north }: { frame: Box; size: number;
+    first?: ReadonlySet<string>; north?: Box }): { names: InkName[]; north?: Point } {
     const laid = new InkNames(plan, frame, size), called = plan.rooms.filter(r => names[r.id]);
-    if (clear) { laid.taken.push(clear); }
+    const mark = north && laid.north(north);
     for (const room of called) { if (first?.has(room.id) !== false) { laid.room(room, names[room.id]!); } }
     for (const way of plan.ways) {
       const told = way.open === undefined ? '' : InkNames.told(plan, way);
@@ -36,7 +39,13 @@ export class InkNames {
         plan.width); }
     }
     for (const room of called) { if (first?.has(room.id) === false) { laid.beside(room, names[room.id]!); } }
-    return laid.names;
+    return { names: laid.names, ...mark && { north: mark } };
+  }
+  private north([x, y, wide, tall]: Box): Point {
+    const steps = [0, 0.5, 1, 1.5, 2], at = steps.flatMap(up => steps.map((aside): Point => [x + aside * wide / 2,
+      y - up * tall])).find(([left, top]) => this.free([left, top, wide, tall])) ?? [x, y];
+    this.taken.push([at[0], at[1], wide, tall]);
+    return at;
   }
   // The place a way goes on to: whichever of its two is not drawn.
   static told(plan: FloorPlan, way: PlanWay): string { return plan.rooms.some(r => r.id === way.a) ? way.b : way.a; }
@@ -58,13 +67,15 @@ export class InkNames {
     this.about(id, [square % width * unit, Math.floor(square / width) * unit, unit, unit],
       [this.broken(name, this.size * 7)]);
   }
+  // How far to a side of its place a name may be, in parts of its width, the least first.
+  private static readonly aside = Array.from({ length: 21 }, (_, i) => (i % 2 ? -1 : 1) * Math.ceil(i / 2) / 20);
   // Below it, above it and beside it, in that order, with its middle over the middle or a little to a side.
   private about(id: string, [x, y, w, h]: Box, ways: string[][]): boolean {
     const { unit } = InkPath;
     for (const lines of ways) {
       const [wide, tall] = this.across(lines), under = y + h + 1.35 * unit, over = y - 1.5 * unit - tall, middle = y
         + h / 2 - tall / 2;
-      const steps = [0, -0.25, 0.25, -0.375, 0.375, -0.5, 0.5].map(q => x + w / 2 - wide / 2 + q * Math.max(w, wide));
+      const steps = InkNames.aside.map(q => x + w / 2 - wide / 2 + q * Math.max(w, wide));
       const at: Point[] = [...steps.map((left): Point => [left, under]), ...steps.map((left): Point => [left, over]),
         [x + w + 0.75 * unit, middle], [x - 0.75 * unit - wide, middle]];
       const free = at.find(([left, top]) => this.free([left, top, wide, tall]));
@@ -77,7 +88,7 @@ export class InkNames {
     return false;
   }
   private across(lines: readonly string[]): Point {
-    return [lines.reduce((most, line) => Math.max(most, line.length), 0) * this.size * 0.49
+    return [lines.reduce((most, line) => Math.max(most, line.length), 0) * this.size * InkNames.letter
       + 4, (lines.length * 1.05) * this.size];
   }
   private free([x, y, w, h]: Box): boolean {
@@ -89,8 +100,8 @@ export class InkNames {
   private broken(name: string, wide: number): string[] {
     const lines: string[] = [];
     for (const word of name.split(' ')) {
-      const last = lines.at(-1);
-      if (last !== undefined && (last.length + 1 + word.length) * this.size * 0.49 <= wide) { lines[lines.length - 1] = `${last} ${word}`; }
+      const last = lines.at(-1), most = wide / this.size / InkNames.letter;
+      if (last !== undefined && last.length + 1 + word.length <= most) { lines[lines.length - 1] = `${last} ${word}`; }
       else { lines.push(word); }
     }
     return lines;
