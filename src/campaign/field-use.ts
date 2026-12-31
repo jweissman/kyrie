@@ -178,7 +178,7 @@ export class FieldUse {
     // warrior's torch, held through every daylit watch of every journey, had cost a lease and a commit of her record
     // each watch, and a Projection asked again, for no change).
     if (!QuietWatches.afresh && !timed.some(c => c.state.spellHistory || c.state.conditions.some(s => this.ticks(s)
-      && (s.remaining <= 0 || !this.held(held, { id: c.id, hp: c.state.hp }, s.id))))) { return false; }
+      && s.remaining <= 0))) { return false; }
     const lease = store.acquire(timed.map(c => c.id));
     try {
       const fighters = lease.creatures.map(c => CombatProjection.fighter(lease.catalog, c, 'fighters'));

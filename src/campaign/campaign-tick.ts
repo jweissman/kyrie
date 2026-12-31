@@ -462,7 +462,7 @@ export class CampaignTick {
     let same = idle.mark === ModuleLine.mark(world.module);
     // Held in a module this one was joined from: held here, on what it was held on (see RuleWakes.joined).
     if (!same && RuleWakes.descends(world.module, idle.mark)) { this.carried(rule, idle, world); same = true; }
-    if (same && world.agrees(idle.held ?? idle.reads, idle.stamped) && !RuleTimers.due(idle.timer, world)) {
+    if (same && world.agrees(idle.held ?? idle.reads, idle.stamped)) {
       this.oracle?.(rule, world, 'unwritten'); return [];
     }
     // Woken by what the part it was held on reads: that part asked again first (see RuleHolds.still).
