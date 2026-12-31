@@ -758,7 +758,8 @@ Feature: Paintings and portraits
       to: a castle's great hall was its bailey, an abbey's frater a road by a valley. Only the last word is the room's
       own. Of 2,734 places of the library read by day, 46 change (seven adventures were not read). A room none
       of whose paintings fits the weather now shows one that fits the hour, for the sky is not seen from it. By evening
-      and by night a great church still has none, and is a dim ground (doc/design/paintings-needed.md asks for one)
+      and by night a great church still has none, and is a dim ground (doc/design/paintings-needed.md asks for one).
+      So are the rooms of the nave cut in the ice, which had been plain lived-in rooms
     When: M22-beta, Game
 
   @OR-13432 @P2 @defect

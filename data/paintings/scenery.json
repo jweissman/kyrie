@@ -356,6 +356,7 @@
     {"kind": "grave", "words": ["crypt", "ossuary", "bone", "bones", "tomb", "tombs", "grave", "graves", "dead", "mourners", "embalmers", "coffin", "burial", "catacomb", "catacombs", "sepulchre"], "ground": ["scene-barrow", "trilith"], "room": ["scene-crypt", "scene-ossuary", "scene-barrow-interior"]},
     {"kind": "village-church", "words": ["church"], "with": "shrine", "room": ["scene-woodland-shrine"]},
     {"kind": "church", "words": ["church", "minster", "cathedral", "basilica"], "ground": ["scene-churchyard"], "room": ["scene-cathedral"], "parts": {"nave": ["scene-cathedral"], "choir": ["scene-cathedral"]}},
+    {"kind": "ice-hall", "words": ["ice"], "with": "house", "plain": true},
     {"kind": "vestry", "words": ["vestry", "sacristy"], "room": ["scene-chamber"]},
     {"kind": "shrine", "words": ["shrine", "chapel", "altar", "temple", "oratory", "sanctuary", "adyton", "sanctum", "naos", "cella"], "ground": ["scene-temple", "chapel", "abbey", "scene-valley-shrine"], "room": ["scene-woodland-shrine", "scene-adyton", "breviary", "scene-cave-shrine"], "parts": {"nave": ["scene-adyton"], "choir": ["scene-adyton"]}},
     {"kind": "granary", "words": ["corn-store", "granary", "grain-store", "barn", "garner"], "ground": ["scene-granary", "scene-granary-lantern"], "room": ["scene-granary-interior", "scene-granary-lantern", "scene-granary-night"]},

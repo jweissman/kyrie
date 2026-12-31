@@ -279,6 +279,9 @@ describe('the painting of a great building', () => {
     const church = (weather: string, daylight: string) => Scenery.seen({ ...Scene.of(Scene.room('x__church', 'the church',
       { indoors: true }), [at('site', 'x__house', 'the abbey')]), weather, expedition: { daylight } } as unknown as Screen);
     expect([church('foggy', 'day'), church('fair', 'night')]).toEqual(['scene-cathedral', undefined]);
+    // A nave cut in a glacier has nothing painted of it: a dim ground, and never a room somebody lives in.
+    const ice = ['nave', 'choir', 'lake'].map(id => laid(id, `the ${id}`, 'the nave in the ice'));
+    expect(ice).toEqual([undefined, undefined, undefined]);
     // And a church of a village is what its page tells of it.
     expect(Scene.seen(Scene.room('region__s1_shrine', 'the church of Orlay'))).toBe('scene-woodland-shrine');
   });
