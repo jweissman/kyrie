@@ -180,7 +180,7 @@ export class Telling {
     return ids.length > 0 && ids.every(id => (campaign.readout.creatures.find(c => c.id === id)?.state.hp ?? 1) <= 0);
   }
   private static wordless(campaign: CampaignView, actor: string): boolean {
-    return this.words(campaign, 'noWords', actor).length > 0;
+    return ['noWords', 'dying'].some(of => this.words(campaign, of, actor).length > 0);
   }
   // Someone's own words with whoever they name in them as the company would call them ("'Evening,' says {tibb}." had
   // been said with the id in it: the Book of Faces' BOF-35); the voice's own words ({Name}, {they}) are left to it.
@@ -206,7 +206,7 @@ export class Telling {
     const own = this.holding(campaign, mine);
     // But whoever is spoken to, none of whose words holds, turns to the company, as one with no more to say does: a
     // press of "Talk to Ann" had told nothing at all (Tethys's papercut 6, OR-12297).
-    // And one of whom the world says that they have none of the tables' words (noWords), dying or no living person:
+    // And one of whom the world says that they have none of the tables' words (noWords, dying):
     // Hal, under a stone in the vault, had said "Now then! A new face!" to whoever found him. Nor do they greet.
     const wordless = !own && !question && this.wordless(campaign, actor);
     if (wordless && h.kind === 'greet') { return undefined; }

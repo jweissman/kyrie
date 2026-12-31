@@ -70,8 +70,7 @@ Module world_bonds "Standing with people, and what each of them values" {
   // page says so of them for as long as they are there, has a row for every answer to what they ask, and praises or
   // jests with them no more than with anybody who has no words for it.
   Relation dying(group, fact).
-  Rule dying_quiet when dying(?p, ?how) and not noWords(?p) { Assert noWords(?p). }
-  Query takesWord(p: group, c: group) means addressed(p, c) and not noWords(p) and wordWeighed(p) and wordHeard(p) < day(clock) and standingWith(p, c) < 3
+  Query takesWord(p: group, c: group) means addressed(p, c) and not noWords(p) and not dying(p, ?how) and wordWeighed(p) and wordHeard(p) < day(clock) and standingWith(p, c) < 3
     and peaceable(p) and not hostile(p, c) and not threatened(c).
   Rule word_weighed when addressed(?p, ?c) and company(?c) and heardBy(?d, ?f) and toBeat(?d) != 16 - grade(?p, ?f)
     + 3 * min(grade(?p, ?f), 1) - 2 * count(natureOf(?p, ?n) and takesTo(?n, ?d)) {
