@@ -6,6 +6,7 @@ import type { Finish } from './finishes';
 import { Grain } from './grain';
 import { Lamplight } from './light';
 import type { Wet } from './marks';
+import type { Land } from './land';
 import type { Sheet } from './sheet';
 import { Waters } from './waters';
 
@@ -29,9 +30,10 @@ export class FloorStone {
     const { across, down } = sheet.from;
     this.flags = Array.from({ length: across * down }, (_, i) => this.flag(i % across, Math.floor(i / across)));
   }
-  static of(sheet: Sheet, lies: Brush, wet?: Readonly<Record<Wet, Field>>): Float32Array {
+  // land: of a building in the open, what is there where it has no floor.
+  static of(sheet: Sheet, lies: Brush, wet?: Readonly<Record<Wet, Field>>, land?: Land): Float32Array {
     const stone = new FloorStone(sheet);
-    stone.laid();
+    stone.laid(); land?.bare(stone.rgb);
     if (sheet.plan.floor.includes('water')) { stone.water(); }
     for (const kind of ['water', 'lava', 'ice'] as const) {
       if (wet?.[kind].at.some(v => v > 0)) { Waters.of(sheet, stone.rgb, kind, wet[kind]); }
@@ -47,25 +49,33 @@ export class FloorStone {
     return how < 0.18 ? `${i} ${j}` : how < 0.42 ? `${i} ${j} ${v}` : how < 0.66 ? `${i} ${j} . ${u}`
       : `${i} ${j} ${v} ${u}`;
   }
+  // One that is four squares by three.
+  private static slab(x: number, y: number): string {
+    const j = Math.floor(y / 3);
+    return `${Math.floor((x + (j & 1) * 2) / 4)} ${j} s`;
+  }
   private flag(i: number, j: number): Flag {
     const { sheet } = this, { plan, from } = sheet, s = sheet.square(i, j);
     if (s < 0) { return FloorStone.bare; }
-    const x = i + from.left - plan.from[0], y = j + from.top - plan.from[1], own = FloorStone.piece(x, y);
+    const x = i + from.left - plan.from[0], y = j + from.top - plan.from[1], paved = sheet.paved.get(s);
+    const cut = paved === 'slabs' ? FloorStone.slab : FloorStone.piece, own = cut.call(FloorStone, x, y);
     const [a, b] = own.split(' ').map(Number), missing = plan.floor[s] === 'missing';
     const gone = [[1, 0], [0, 1], [-1, 0], [0, -1]].map(([dx, dy]) => {
       const n = sheet.square(i + dx!, j + dy!);
       return n >= 0 && plan.floor[n] === 'missing';
     });
-    const { floor: colour, laid } = sheet.finishes?.at(s) ?? { floor: sheet.stone.floor };
+    const { floor: colour, laid = paved === 'setts' ? 'small' : undefined } = sheet.finishes?.at(s)
+      ?? { floor: sheet.stone.floor } as Pick<Finish, 'floor' | 'laid'>;
     const tone = 0.9 + 0.2 * FloorStone.hand.at(a! * 7 + own.length, b! * 5 + own.charCodeAt(own.length - 1), 2);
     return { colour, ...laid && { laid }, odd: (x + y) % 2 !== 0, tone,
-      left: own !== FloorStone.piece(x - 1, y), top: own !== FloorStone.piece(x, y - 1),
-        lying: missing ? 'missing' : plan.floor[s]!, gone };
+      left: paved !== sheet.paved.get(s - 1) || own !== cut.call(FloorStone, x - 1, y),
+      top: paved !== sheet.paved.get(s - plan.width) || own !== cut.call(FloorStone, x, y - 1),
+      lying: missing ? 'missing' : paved === 'slabs' ? '' : plan.floor[s]!, gone };
   }
   private laid(): void {
     const { sheet, rows } = this, { unit, wide, tall, cave } = sheet, u = unit;
-    const [fine, great, edge, mid] = [Grain.of(u / 4, 3), Grain.of(u * (cave ? 2 : 3), 4), Grain.of(u / 6, 5),
-      Grain.of(u / 2, 6)];
+    const [fine, great, edge, mid] = [sheet.stoneGrain(1 / 4, 3), Grain.of(u * (cave ? 2 : 3), 4),
+      sheet.stoneGrain(1 / 6, 5), sheet.stoneGrain(1 / 2, 6)];
     for (let y = 0; y < tall; y++) {
       sheet.grain(fine, y, rows.fine); sheet.grain(great, y, rows.wide); sheet.grain(edge, y, rows.edge);
       sheet.grain(mid, y, rows.mid);
@@ -98,6 +108,7 @@ export class FloorStone {
     if (laid === 'chequer') { return Math.min(u, v); }
     if (laid === 'boards') { return v % (unit / 2.5); }
     const deep = unit / (laid === 'setts' ? 4 : 2), row = Math.floor(v / deep);
+    if (laid === 'small') { return Math.min(v % deep, (u + (row % 2) * unit / 4) % deep); }
     return Math.min(v % deep, laid === 'setts' ? (u + (row % 2) * unit / 6) % (unit / 3) : u % deep);
   }
   // How light one stone or board of such a floor is.
@@ -105,6 +116,10 @@ export class FloorStone {
     const { sheet: { unit, from, off } } = this;
     if (laid === 'chequer') { return odd ? 0.84 : 1.08; }
     if (laid === 'tiles') { return (Math.floor(u * 2 / unit) + Math.floor(v * 2 / unit)) % 2 ? 0.88 : 1.06; }
+    if (laid === 'small') {
+      const deep = unit / 2, row = Math.floor((y + off[1]) / deep);
+      return 0.92 + 0.14 * FloorStone.hand.at(Math.floor((x + off[0] + (row % 2) * deep / 2) / deep), row, 9);
+    }
     const row = Math.floor((y + off[1]) / unit * (laid === 'boards' ? 2.5 : 4)), i = laid === 'boards' ? Math.floor((x / unit
       + from.left + (row * 7) % 5) / 5) : Math.floor((x + off[0] + (row % 2) * unit / 6) * 3 / unit);
     return 0.84 + 0.3 * FloorStone.hand.at(i, row, 8);
@@ -134,8 +149,8 @@ export class FloorStone {
   }
   // What lies flat on it; and what a building has laid there, no more even than its stone.
   private over({ paint }: Brush): void {
-    const { rgb, rows: { fine, mid }, sheet } = this, { wide, tall, unit, plan: { shapes } } = sheet;
-    const [a, b] = [Grain.of(unit / 4, 3), Grain.of(unit / 2, 6)];
+    const { rgb, rows: { fine, mid }, sheet } = this, { wide, tall, plan: { shapes } } = sheet;
+    const [a, b] = [sheet.stoneGrain(1 / 4, 3), sheet.stoneGrain(1 / 2, 6)];
     for (let y = 0, s = 0; y < tall; y++) {
       if (shapes) { sheet.grain(a, y, fine); sheet.grain(b, y, mid); }
       for (let x = 0; x < wide; x++, s++) {

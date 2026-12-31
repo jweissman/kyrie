@@ -16,31 +16,54 @@ export class Walls {
   readonly high: Uint16Array;
   // Those before a room, whose faces are turned from its light.
   readonly before: Uint8Array;
+  // Which pier of its rooms each point is in, counted from 1, where there are any.
+  readonly pier?: Uint16Array;
+  // And how near its edge that is, of one: where the top of it is worn pale.
+  readonly rim?: Field;
   // How far each point is from the floor, in points, as far as rock is seen.
   readonly far: Field;
   constructor(sheet: Sheet) {
     const { open, within, unit, wall, wide, tall, from } = sheet;
     this.far = within.far(unit * Walls.seen);
     this.high = new Uint16Array(wide * tall); this.before = new Uint8Array(wide * tall);
+    const piers = this.laid(sheet, 'piers');
+    if (piers.length) { this.pier = new Uint16Array(wide * tall); }
+    for (const [i, line] of piers.entries()) {
+      Scan.each(line, [wide, tall], (a, b) => { this.pier!.fill(i + 1, a, b); });
+    }
+    if (this.pier) {
+      const mask = new Field(wide, tall);
+      for (let s = 0; s < mask.at.length; s++) { mask.at[s] = this.pier[s] ? 1 : 0; }
+      this.rim = mask.blurred(unit * 0.09);
+      for (let s = 0; s < mask.at.length; s++) { this.rim.at[s] = Math.min(1, (1 - this.rim.at[s]!) * 2.2); }
+    }
     const thick = Math.max(2, unit * wall.thick), top = unit * wall.tall, band = new Field(wide, tall),
       set = new Field(wide, tall);
     this.sides(within, Math.floor(thick * 2.2) + 1, Math.floor(thick) + 1);
-    this.banded(thick, top, [band.at, set.at], sheet.plan.rooms.flatMap(r => r.piers ?? []).map(line =>
-      line.map(([x, y]): Point => [(x - from.left) * unit, (y - from.top) * unit])));
+    this.banded(thick, top, [band.at, set.at], this.laid(sheet, 'wells'));
     const share = Walls.eased(band, unit, from), sum = Walls.eased(set, unit, from);
     for (let y = 0; y < tall; y++) { this.stood(y * wide, top, [share.read(y), sum.read(y)], [band.at, open.at]); }
     if (wall.worn || sheet.broken) { this.fallen(sheet); }
+    if (this.pier && wall.pier !== wall.tall) {
+      const high = Math.round(unit * wall.pier);
+      for (let s = 0; s < this.pier.length; s++) { if (this.pier[s] && open.at[s]! <= 0.5) { this.high[s] = high; } }
+    }
+  }
+  // What its rooms have of a kind, in points of the picture.
+  private laid({ plan, unit, from }: Sheet, kind: 'piers' | 'wells'): Point[][] {
+    return plan.rooms.flatMap(r => r[kind] ?? []).map(line =>
+      line.map(([x, y]): Point => [(x - from.left) * unit, (y - from.top) * unit]));
   }
   // Where there is wall, and how high it would stand if it were not eased from the one height to the other.
-  // piers: those of its rooms, in points of the picture; each is of stone all through, and stands whole.
+  // A pier is of stone all through, and stands whole.
+  // wells: where there is no floor and no wall, in points of the picture.
   private banded(thick: number, top: number, [band, set]: readonly [band: Float32Array, set: Float32Array],
-    piers: readonly (readonly Point[])[]): void {
-    const { far: { at: far, wide }, before } = this, deep = new Uint8Array(far.length);
+    wells: readonly (readonly Point[])[]): void {
+    const { far: { at: far, wide }, before, pier } = this, deep = new Uint8Array(far.length);
     for (let s = 0; s < deep.length; s++) { deep[s] = far[s]! > thick ? 1 : 0; }
     Walls.closed(deep, wide, Math.floor(thick * 1.4));
-    for (const line of piers) { Scan.each(line, [wide, deep.length / wide], (from, to) => {
-      deep.fill(0, from, to); before.fill(0, from, to);
-    }); }
+    for (const line of wells) { Scan.each(line, [wide, deep.length / wide], (from, to) => { deep.fill(1, from, to); }); }
+    if (pier) { for (let s = 0; s < deep.length; s++) { if (pier[s]) { deep[s] = 0; before[s] = 0; } } }
     for (let s = 0; s < deep.length; s++) {
       if (far[s]! > 0 && !deep[s]) { band[s] = 1; set[s] = before[s] ? top * Walls.cut : top; }
     }

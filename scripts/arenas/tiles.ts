@@ -1,12 +1,12 @@
 import { mkdirSync } from 'node:fs';
 import type { Picture } from 'kyr-cartographer';
 import { ArenaSheets } from '../../src/topology/arenas/arena-sheets';
-import { GreatHall } from '../../src/topology/arenas/great-hall';
+import { Arenas } from '../../src/topology/arenas/arenas';
 import { Pictures } from './pictures';
 
 // An arena written out for whoever plays in it: its sheet (<kind>.json), and its painting in tiles of so many squares by
 // so many (<column>-<row>.webp), the first of them at the corner that the sheet's box begins at.
-//   bun scripts/arenas/tiles.ts <folder> [points to a square] [key]
+//   bun scripts/arenas/tiles.ts <folder> <kind> [points to a square] [key]
 class Tiles {
   static readonly across = 10;
   // How many tiles are painted at a time, each way: what lies about them is painted too and left off.
@@ -16,8 +16,8 @@ class Tiles {
     for (let j = 0; j < h; j++) { const at = ((y + j) * wide + x) * 4; out.set(rgba.subarray(at, at + w * 4), j * w * 4); }
     return { wide: w, tall: h, rgba: out, box: [0, 0, 0, 0] };
   }
-  static async write(folder: string, unit: number, key: string): Promise<void> {
-    const arena = GreatHall.of(key), sheet = ArenaSheets.of(arena), { across, many } = this;
+  static async write(folder: string, kind: string, unit: number, key: string): Promise<void> {
+    const arena = Arenas.of(kind, key), sheet = ArenaSheets.of(arena), { across, many } = this;
     const [left, top, wide, tall] = sheet.box, by = across * many, to = `${folder}/${arena.kind}`;
     mkdirSync(to, { recursive: true });
     await Bun.write(`${to}.json`, JSON.stringify({ ...sheet, picture: { unit, across } }));
@@ -34,5 +34,5 @@ class Tiles {
     }
   }
 }
-const [folder = '.', unit = '48', key = 'one'] = process.argv.slice(2);
-await Tiles.write(folder, Number(unit), key);
+const [folder = '.', kind = 'great-hall', unit = '48', key = 'one'] = process.argv.slice(2);
+await Tiles.write(folder, kind, Number(unit), key);

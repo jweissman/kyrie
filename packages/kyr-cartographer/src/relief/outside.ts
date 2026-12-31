@@ -15,7 +15,7 @@ export class Outside {
   private static readonly aside = 0.62;
   constructor(sheet: Sheet, { high }: Walls) {
     const { wide, tall, unit, open, wall: { foot, worn } } = sheet;
-    this.deep = Math.max(1, Math.round(unit * foot)); this.low = new Uint16Array(wide * tall);
+    this.deep = foot ? Math.max(1, Math.round(unit * foot)) : 0; this.low = new Uint16Array(wide * tall);
     const { low, deep } = this, since = new Int32Array(wide).fill(deep);
     for (let y = 0, s = 0; y < tall; y++) {
       for (let x = 0; x < wide; x++, s++) {
@@ -29,7 +29,8 @@ export class Outside {
   private shadow({ wide, tall, unit, open, from: { across, down }, wall: { foot } }: Sheet, high: Uint16Array): Field {
     const out = new Field(across * 4, down * 4), full = Math.max(foot, 1) * 6.4, { aside } = Outside, by = unit / 4;
     let last = new Float32Array(out.wide), now = new Float32Array(out.wide);
-    for (let j = 0, s = 0; j < out.tall; j++) {
+    // What has no foot is no higher than the land, and lays no shadow on it.
+    for (let j = 0, s = 0; foot && j < out.tall; j++) {
       const row = Math.min(tall - 1, Math.floor((j + 0.5) * by)) * wide;
       for (let i = 0; i < out.wide; i++, s++) {
         const at = row + Math.min(wide - 1, Math.floor((i + 0.5) * by));

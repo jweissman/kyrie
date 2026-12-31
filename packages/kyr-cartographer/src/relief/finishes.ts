@@ -6,7 +6,7 @@ import type { Stone } from './stones';
 
 // What the floor of a room is laid in, where it is not flags; its colour and that of its walls; whether those are
 // plastered, so that no courses are seen; and how much of the light that is everywhere it has.
-export interface Finish { floor: Colour; face: Colour; air: number; laid?: 'boards' | 'tiles' | 'setts' | 'chequer';
+export interface Finish { floor: Colour; face: Colour; air: number; laid?: 'boards' | 'tiles' | 'setts' | 'chequer' | 'small';
   plain?: true }
 
 // How each finish a room may have looks in a building of some stone: so much of its own colour, and the rest the

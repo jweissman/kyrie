@@ -19,6 +19,10 @@ export interface Structure {
   // How many squares across and down; and, where they are not the drawing's own, how high its walls stand, how thick
   // they are, and how far its foot goes down.
   size: Point; wall?: number; thick?: number; foot?: number;
+  // How high the piers in its rooms stand, where that is not as high as its walls.
+  piers?: number;
+  // Each of those is one great stone as it was found, and not built up in courses.
+  monoliths?: true;
   // Raised ground, each stretch of it lifted so far.
   tiers?: readonly { outline: readonly Point[]; lift: number }[];
   rooms: readonly StructureRoom[]; ways: readonly StructureWay[];
@@ -41,6 +45,8 @@ export interface StructureRoom {
   floor?: number;
   // hole: what is cut out of the middle of it; piers: what stands in it from the floor up, made as its walls are.
   outline: readonly Point[]; hole?: readonly Point[]; piers?: readonly (readonly Point[])[];
+  // Where it has no floor, and no wall about that: the land is seen there, lower than it is, and a bolt goes over.
+  wells?: readonly (readonly Point[])[];
   finish?: StructureFinish;
 }
 export interface StructureWay {
@@ -59,11 +65,12 @@ export interface StructureWay {
   down?: Side;
 }
 // What lies on the ground: what it is, and not its colour. Each lies over those told before it. tone: which of its
-// kind; of steps, the side they go up to. line: along its points, not over what they enclose; wide: how wide a line, in
+// kind; of steps, the side they go up to. ground: the land the building stands in, with no floor laid on it; slabs, setts:
+// its own stone, cut larger than the rest or smaller. line: along its points, not over what they enclose; wide: how wide a line, in
 // squares.
 export interface StructureMark {
   at: readonly Point[]; lies: 'inlay' | 'carpet' | 'tile' | 'water' | 'lava' | 'ice' | 'grass' | 'planks' | 'steps'
-    | 'path' | 'earth';
+    | 'path' | 'earth' | 'ground' | 'slabs' | 'setts';
   // through: how much of the floor under it is seen, of one, where that is more than a little.
   tone?: number; line?: true; wide?: number; through?: number;
 }

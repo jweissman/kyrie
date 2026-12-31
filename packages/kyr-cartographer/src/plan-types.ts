@@ -56,6 +56,8 @@ export interface PlanRoom {
   hole?: readonly Point[];
   // What stands in it from its floor to the top of its walls, and is made as they are: each a shape.
   piers?: readonly (readonly Point[])[];
+  // Where its floor stops short, with no wall about it, and what is under it is seen.
+  wells?: readonly (readonly Point[])[];
   // What it is finished in, where that is not as the rest is.
   finish?: StructureFinish;
 }
@@ -85,7 +87,7 @@ export interface PlanFixture { kind: StructureThing; room?: string; at: Box; fac
 export interface PlanWindow { room: string; at: Point; side: Side; wide: number; stained?: true }
 // What a building is that was not laid in squares but told as a record (StructurePlan): what it is of, what land it
 // stands in, and what lies on its floors.
-export type PlanShapes = Pick<Structure, 'theme' | 'land' | 'wall' | 'thick' | 'foot' | 'tiers' | 'marks' | 'worn' | 'breaches'
+export type PlanShapes = Pick<Structure, 'theme' | 'land' | 'wall' | 'thick' | 'foot' | 'piers' | 'monoliths' | 'tiers' | 'marks' | 'worn' | 'breaches'
   | 'yards'> & {
   // The windows of a house, which are worked out from it (StructureWindows).
   windows?: readonly PlanWindow[];

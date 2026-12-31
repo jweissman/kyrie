@@ -3,8 +3,8 @@ import { Chance, type Point, type Side, type Structure, type StructureFixture, t
 import type { Arena, Spawn } from './arena-types';
 
 type Line = readonly Point[];
-type Look = Pick<Structure, 'theme' | 'land'> & Partial<Pick<Structure, 'wall' | 'thick' | 'foot' | 'worn' | 'made'>>;
-type Mark = Pick<StructureMark, 'lies' | 'tone' | 'line' | 'wide'>;
+type Look = Pick<Structure, 'theme' | 'land'> & Partial<Pick<Structure, 'wall' | 'thick' | 'foot' | 'piers' | 'monoliths' | 'worn' | 'made'>>;
+type Mark = Pick<StructureMark, 'lies' | 'tone' | 'line' | 'wide' | 'through'>;
 
 // An arena as it is put together: the ground of it, what stands on that and lies on it, and the ways that foes come in.
 export class ArenaDraft {
@@ -16,11 +16,13 @@ export class ArenaDraft {
   private readonly marks: StructureMark[] = [];
   private readonly fixtures: StructureFixture[] = [];
   constructor(private readonly key: string, private readonly size: Point) { this.chance = new Chance(key); }
-  static box(x: number, y: number, w: number, h: number): Point[] { return [[x, y], [x + w, y], [x + w, y + h], [x, y + h]]; }
+  static box(x: number, y: number, w: number, h: number): Point[] {
+    return [[x, y], [x + w, y], [x + w, y + h], [x, y + h]];
+  }
   // A box with its corners taken off.
   static cut([x, y, w, h]: readonly [number, number, number, number], c: number): Point[] {
-    return [[x + c, y], [x + w - c, y], [x + w, y + c], [x + w, y + h - c], [x + w - c, y + h], [x + c, y + h], [x, y + h - c],
-      [x, y + c]];
+    const [r, b] = [x + w, y + h];
+    return [[x + c, y], [r - c, y], [r, y + c], [r, b - c], [r - c, b], [x + c, b], [x, b - c], [x, y + c]];
   }
   // So many points evenly round a middle, as far off it across as the first of far and down as the second.
   static round([x, y]: Point, [far, down]: Point, n = 32, turn = 0): Point[] {
@@ -31,11 +33,13 @@ export class ArenaDraft {
   }
   // A stretch of a ring between two turns of it, of one all the way round.
   static arc([x, y]: Point, [near, far]: Point, [from, to]: Point): Point[] {
-    const n = Math.max(4, Math.ceil(Math.abs(to - from) * far * 3)), on = (r: number, i: number): Point => {
+    const n = Math.max(4, Math.ceil(Math.abs(to - from) * far * 3));
+    const on = (r: number, i: number): Point => {
       const t = (from + (to - from) * i / n) * 2 * Math.PI;
       return [Math.round((x + r * Math.cos(t)) * 100) / 100, Math.round((y + r * Math.sin(t)) * 100) / 100];
     };
-    return [...Array.from({ length: n + 1 }, (_, i) => on(far, i)), ...Array.from({ length: n + 1 }, (_, i) => on(near, n - i))];
+    const along = Array.from({ length: n + 1 }, (_, i) => i);
+    return [...along.map(i => on(far, i)), ...along.map(i => on(near, n - i))];
   }
   room(id: string, outline: Line, more: Partial<StructureRoom> = {}): this {
     this.rooms.push({ id, name: `the ${id.replaceAll('_', ' ')}`, was: 'plain', outline, ...more });
@@ -53,6 +57,11 @@ export class ArenaDraft {
     this.fixtures.push({ kind, room, at: [x, y, w, h], facing });
     return this;
   }
+  // What stands about it where nobody goes, to be seen and no more.
+  beyond(kind: StructureThing, [x, y]: Point, [w, h]: Point = [1, 1]): this {
+    this.fixtures.push({ kind, at: [x, y, w, h], facing: 1 });
+    return this;
+  }
   way(id: string, [a, b]: readonly [string, string], ...mouth: readonly Line[]): this {
     this.ways.push({ id, name: `the way to the ${b.replaceAll('_', ' ')}`, a, b, kind: 'passage', mouth });
     return this;
@@ -61,15 +70,21 @@ export class ArenaDraft {
   gate([x, y]: Point, side: Side, { wide = 3, room = this.rooms[0]!.id, deep = 2 }: { wide?: number; room?: string;
     deep?: number } = {}): this {
     const [dx, dy] = [[1, 0], [0, 1], [-1, 0], [0, -1]][side] as [number, number], half = wide / 2;
-    const [l, t, r, f] = [Math.min(-dx, dx * deep), Math.min(-dy, dy * deep), Math.max(-dx, dx * deep), Math.max(-dy, dy * deep)];
-    const box = dx ? ArenaDraft.box(x + l, y - half, r - l, wide) : ArenaDraft.box(x - half, y + t, wide, f - t);
+    const [l, r] = [Math.min(-dx, dx * deep), Math.max(-dx, dx * deep)];
+    const [t, b] = [Math.min(-dy, dy * deep), Math.max(-dy, dy * deep)];
+    const box = dx ? ArenaDraft.box(x + l, y - half, r - l, wide) : ArenaDraft.box(x - half, y + t, wide, b - t);
     this.ways.push({ id: `gate_${this.spawns.length + 1}`, name: 'a way in', a: room, kind: 'passage', mouth: [box] });
     this.spawns.push({ at: [x - dx * 1.5, y - dy * 1.5], facing: (side + 2) % 4 as Side });
     return this;
   }
-  done({ kind, name, asks, start }: Pick<Arena, 'kind' | 'name' | 'asks' | 'start'>, { made = 'built', ...look }: Look): Arena {
-    const rooms = this.rooms.map((r): StructureRoom => ({ ...r, ...this.piers.has(r.id) && { piers: this.piers.get(r.id)! } }));
-    return { key: this.key, kind, name, asks, start, spawns: this.spawns, record: { id: kind, kind, principle: asks, made, size: this.size,
-      ...look, rooms, ways: this.ways, marks: this.marks, fixtures: this.fixtures } };
+  // Where foes come up onto it out of what is about it, with no wall there: over its edge, going that way.
+  landing([x, y]: Point, facing: Side): this { this.spawns.push({ at: [x, y], facing }); return this; }
+  done({ kind, name, asks, start }: Pick<Arena, 'kind' | 'name' | 'asks' | 'start'>,
+    { made = 'built', ...look }: Look): Arena {
+    const rooms = this.rooms.map((r): StructureRoom =>
+      ({ ...r, ...this.piers.has(r.id) && { piers: this.piers.get(r.id)! } }));
+    const { key, size, spawns, ways, marks, fixtures } = this;
+    const record = { id: kind, kind, principle: asks, made, size, ...look, rooms, ways, marks, fixtures };
+    return { key, kind, name, asks, start, spawns, record };
   }
 }

@@ -22,6 +22,8 @@ export class Marks {
     const marks = new Marks(sheet, on);
     if (sheet.plan.shapes?.theme === 'manor') { marks.boarded(); }
     for (const mark of sheet.plan.shapes?.marks ?? []) {
+      if (mark.lies === 'ground' || mark.lies === 'slabs' || mark.lies === 'setts'
+        || (mark.lies === 'earth' && sheet.ground)) { continue; }
       if (mark.lies === 'water' || mark.lies === 'lava' || mark.lies === 'ice') {
         // Nothing told of before it is seen under it.
         on.clear(mark.at); wet[mark.lies].with(mark.at);

@@ -15,13 +15,12 @@ export class GreatHall {
     d.room('hall', this.walls());
     for (const [x, y] of this.ranks(this.open, 6, 4)) { d.pier(cut([x - 1.6, y - 1.6, 3.2, 3.2], 0.8)); }
     const outer = this.ranks([22, 19, 80, 62], 8, 6), down = d.chance.whole('fallen', 0, 3);
-    // One of the outer rank has come down, on whichever side the key says, and lies along the aisle.
-    const fallen = outer.filter(([x, y]) => x > 40 && x < 84 && (down < 2 ? y < 50 : y > 50))[down % 2 ? 1 : 2]!;
-    for (const at of outer) { if (at !== fallen) { d.pier(round(at, [1.2, 1.2], 16)); } }
-    d.thing('fallen', [Math.round(fallen[0]) - 4, Math.round(fallen[1]) - 1], { size: [8, 2] });
-    for (const [x, y] of [[-6, -2], [5, 1], [-1, 2], [6, -2]] as const) {
-      d.thing('rubble', [Math.round(fallen[0]) + x, Math.round(fallen[1]) + y]);
-    }
+    // One of the outer rank has come down, well off the way to the high seat, and lies in two lengths along its rank.
+    const [fx, fy] = outer.filter(([x, y]) => (y < 20 || y > 80) && (Math.floor(x) === 44 || Math.floor(x) === 79))[down]!;
+    for (const [x, y] of outer) { if (x !== fx || y !== fy) { d.pier(round([x, y], [1.2, 1.2], 16)); } }
+    const [bx, by] = [Math.floor(fx), Math.round(fy)];
+    d.thing('fallen', [bx + 2, by - 1], { size: [3, 2] }).thing('fallen', [bx + 6, by], { size: [3, 2] });
+    for (const [x, y] of [[0, 0], [1, -1], [0, 1], [5, -2], [7, 3]] as const) { d.thing('rubble', [bx + x, by + y]); }
     this.floor(d, middle);
     this.fires(d);
     this.kings(d);
@@ -48,6 +47,10 @@ export class GreatHall {
   }
   private static floor(d: ArenaDraft, [x, y]: Point): void {
     const { box, round, cut } = ArenaDraft, [l, t, w, h] = this.open;
+    // Small setts in the aisles and the chapels, plain flags between the ranks, and great slabs in the open middle.
+    d.mark(box(0, 0, 124, 19), { lies: 'setts' }).mark(box(0, 81, 124, 19), { lies: 'setts' });
+    d.mark(box(0, 19, 22, 62), { lies: 'setts' }).mark(box(102, 19, 22, 62), { lies: 'setts' });
+    d.mark(box(l, t, w, h), { lies: 'slabs' });
     const band = (inset: number, wide: number, tone: number): void => {
       const [a, b, c, e] = [l + inset, t + inset, w - 2 * inset, h - 2 * inset];
       d.mark([...box(a, b, c, e), [a, b]], { lies: 'inlay', tone, line: true, wide, through: 0.35 });
@@ -59,7 +62,8 @@ export class GreatHall {
       d.mark([...ring, ring[0]!], { lies: 'inlay', tone, line: true, wide, through: 0.4 });
     }
     for (let i = 0; i < 8; i++) {
-      const [a, b] = [i / 8 * 2 * Math.PI, (i + 0.5) / 8 * 2 * Math.PI], at = (r: number, turn: number): Point => [x + r * Math.cos(turn), y + r * Math.sin(turn)];
+      const [a, b] = [i / 8 * 2 * Math.PI, (i + 0.5) / 8 * 2 * Math.PI];
+      const at = (r: number, turn: number): Point => [x + r * Math.cos(turn), y + r * Math.sin(turn)];
       d.mark([at(11.6, a), at(5.4, b), at(4.9, a), at(5.4, 2 * a - b)], { lies: 'inlay', tone: 1, through: 0.55 });
     }
     // The way from the doors at the foot of the hall to the high seat, broken by the open floor.

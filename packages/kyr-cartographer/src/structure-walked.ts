@@ -8,7 +8,7 @@ import { Walked, type WalkedWay } from './walked';
 export interface WalkedStructure {
   size: Point;
   rooms: readonly { id: string; floor?: number; outline: readonly Point[]; hole?: readonly Point[];
-    piers?: readonly (readonly Point[])[] }[];
+    piers?: readonly (readonly Point[])[]; wells?: readonly (readonly Point[])[] }[];
   ways: readonly { id: string; a: string; b?: string; mouth: readonly (readonly Point[])[]; state?: string;
     down?: number }[];
   breaches?: readonly (readonly Point[])[]; fixtures?: readonly { at: Box }[];

@@ -5,6 +5,8 @@ import type { Arena, ArenaSheet, Spawn } from './arena-types';
 // An arena as it is played in and painted: its grids and measures, found with nothing drawn; what is wrong with it as a
 // place to fight; and its painting, all at once or a part at a time.
 export class ArenaSheets {
+  // So many points to a square, and it is looked at from close by.
+  private static readonly near = 30;
   static plan({ record }: Arena): FloorPlan { return StructurePlan.of(record); }
   static of(arena: Arena): ArenaSheet {
     const plan = this.plan(arena), stops = PlanStops.of(plan), { step, bolt, fine } = stops, { record, start, ...told } = arena;
@@ -33,6 +35,6 @@ export class ArenaSheets {
   }
   // unit: how many points to a square. part: so much of it, in whole squares of the plan.
   static picture(arena: Arena, unit: number, part?: Picture['box']): Picture {
-    return new PlanRelief(this.plan(arena), unit, part).picture();
+    return new PlanRelief(this.plan(arena), unit, { ...part && { part }, close: unit >= this.near }).picture();
   }
 }

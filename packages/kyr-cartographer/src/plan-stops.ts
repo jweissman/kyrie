@@ -34,6 +34,16 @@ export class PlanStops {
     for (const { square } of plan.doors.filter(d => d.shut)) {
       this.box([square % plan.width, Math.floor(square / plan.width), 1, 1], 'both');
     }
+    for (const line of plan.rooms.flatMap(r => r.wells ?? [])) {
+      const shape = line.map(([x, y]): Point => [x * fine, y * fine]);
+      Scan.each(shape, [wide, tall], (from, to) => {
+        for (let s = from; s < to; s++) { if (this.step[s]) { this.bolt[s] = 0; } }
+      });
+    }
+    // A pier that stands up out of a well stops a bolt as any other.
+    for (const line of plan.rooms.flatMap(r => r.wells ? r.piers ?? [] : [])) {
+      Scan.each(line.map(([x, y]): Point => [x * fine, y * fine]), [wide, tall], (from, to) => { this.bolt.fill(1, from, to); });
+    }
     this.lying(plan.shapes?.marks ?? []);
     for (const { kind, foot, round } of PlanSolids.of(plan)) {
       const stop = this.of(kind) ?? 'step', [x, y, w, h] = foot;
