@@ -18,11 +18,11 @@ export interface StopsAsked { fine?: number; stops?: Partial<Record<StructureThi
 export class PlanStops {
   static readonly fine = 8;
   // What is not told of here stops a step, and lets a bolt over it.
-  private static readonly by: NonNullable<StopsAsked['stops']> = { water: 'step', lava: 'step', web: 'nothing', roots: 'nothing',
-    bones: 'nothing', rubble: 'nothing', mushroom: 'nothing', flowers: 'nothing', lily: 'nothing', koi: 'nothing',
-    pillar: 'both', statue: 'both', shelf: 'both', rack: 'both', hearth: 'both', spike: 'both', tree: 'both', cypress: 'both',
-    fir: 'both', palm: 'both', blossom: 'both', willow: 'both', oldtree: 'both', obelisk: 'both', idol: 'both', crystal: 'both',
-    iceform: 'both', bell: 'both', orrery: 'both', tank: 'both', turbine: 'both', machine: 'both', panel: 'both',
+  private static readonly by: NonNullable<StopsAsked['stops']> = { water: 'step', lava: 'step', web: 'nothing',
+    roots: 'nothing', bones: 'nothing', rubble: 'nothing', mushroom: 'nothing', flowers: 'nothing', lily: 'nothing',
+    koi: 'nothing', pillar: 'both', statue: 'both', shelf: 'both', rack: 'both', hearth: 'both', spike: 'both',
+    tree: 'both', cypress: 'both', fir: 'both', palm: 'both', blossom: 'both', willow: 'both', oldtree: 'both',
+    obelisk: 'both', idol: 'both', crystal: 'both', iceform: 'both', bell: 'both', orrery: 'both', tank: 'both', turbine: 'both', machine: 'both', panel: 'both',
     greatthrone: 'both', cage: 'both' };
   readonly wide: number;
   readonly tall: number;
@@ -60,10 +60,10 @@ export class PlanStops {
     return new PlanStops(plan, fine, { ...this.by, ...stops });
   }
   private of(kind: StructureThing | StructureMark['lies']): Stop | undefined { return this.stops[kind]; }
-  // The foot of a great tree: its trunk stops all, and so does a root where it is as high as a man's waist; one as high as
-  // a knee stops a step, and what is lower is gone over.
+  // The foot of a great tree: its trunk stops all, and so does a root where it is as high as a man's waist; one as
+  // high as a knee stops a step, and what is lower is gone over.
   private rooted({ at, from, thick, foot, tree: { at: [x, y], trunk } }: TreeRoots): void {
-    this.round([x, y], trunk * 0.54, 'both');
+    this.round([x, y], trunk * TreeRoots.wide, 'both');
     for (let i = foot; i < at.length; i++) {
       const high = at[i]![2] + thick[i]!;
       if (from[i]! < 0 || high < 0.5) { continue; }
@@ -75,9 +75,12 @@ export class PlanStops {
   // there: of a square of the plan, what no such body stands over is stopped.
   private closed([left, top, size]: readonly [number, number, number]): void {
     const { fine, wide, tall, step } = this, n = 2 * fine, [l, t] = [Math.max(n, left * fine), Math.max(n, top * fine)];
-    const [r, f] = [Math.min(wide - n, (left + size) * fine), Math.min(tall - n, (top + size) * fine)], reach = new Reach(this, 2);
-    const edge = Array.from({ length: size }, (_, i): Point[] => [[left + i, top], [left + i, top + size], [left, top + i], [left + size, top + i]]).flat();
-    const far = reach.from(...edge.filter(([x, y]) => x > 1 && y > 1 && x < wide / fine - 1 && y < tall / fine - 1)), keep = new Uint8Array(wide * tall);
+    const [r, f] = [Math.min(wide - n, (left + size) * fine), Math.min(tall - n, (top + size) * fine)];
+    const reach = new Reach(this, 2);
+    const edge = Array.from({ length: size }, (_, i): Point[] =>
+      [[left + i, top], [left + i, top + size], [left, top + i], [left + size, top + i]]).flat();
+    const far = reach.from(...edge.filter(([x, y]) => x > 1 && y > 1 && x < wide / fine - 1 && y < tall / fine - 1));
+    const keep = new Uint8Array(wide * tall);
     for (let y = t - fine; y < f + fine; y++) {
       for (let s = y * wide + l - fine; s < y * wide + r + fine; s++) {
         if (far[s]! < 0) { continue; }

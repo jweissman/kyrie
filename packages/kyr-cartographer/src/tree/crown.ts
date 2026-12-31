@@ -7,7 +7,8 @@ export class Crown {
   constructor(private readonly tree: GreatTree) { this.chance = new Chance(`tree ${tree.key}`); }
   // Toward a side, of one.
   reach(turn: number): number {
-    let far = 0.82 + 0.04 * this.wave(3, turn) + 0.05 * this.wave(5, turn) + 0.04 * this.wave(8, turn) + 0.03 * this.wave(13, turn);
+    let far = 0.82 + 0.04 * this.wave(3, turn) + 0.05 * this.wave(5, turn) + 0.04 * this.wave(8, turn) + 0.03
+      * this.wave(13, turn);
     for (let i = 0; i < 4; i++) {
       const off = Math.sin((turn - (i + 0.8 * this.chance.of(`lobe ${i}`)) / 4 * 2 * Math.PI) / 2) * 2;
       far += (0.1 + 0.2 * this.chance.of(`lobe far ${i}`)) * Math.exp(-(off * off) / 0.09);

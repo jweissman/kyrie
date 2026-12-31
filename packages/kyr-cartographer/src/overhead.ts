@@ -13,8 +13,8 @@ export type OverLayer = 'boughs' | 'leaves';
 export interface Over { of: string; beneath: readonly Point[]; crown: readonly Point[]; layers: readonly OverLayer[] }
 
 // All that is over a floor, which is no part of the floor's own picture: whoever shows the two lays the one over the
-// other, and lets it go faint for somebody who is beneath. A great tree is grown for this and for nothing else of a plan,
-// which takes a second or more; its trunk and roots, and what they stop, are known without.
+// other, and lets it go faint for somebody who is beneath. A great tree is grown for this and for nothing else of a
+// plan, which takes a second or more; its trunk and roots, and what they stop, are known without.
 export class Overhead {
   static readonly layers: readonly OverLayer[] = ['boughs', 'leaves'];
   static name({ at: [x, y] }: GreatTree): string { return `greattree@${x},${y}`; }
@@ -24,19 +24,22 @@ export class Overhead {
   }
   // The line about every twig of it, so far about each; lift: how far up the page each is for its height.
   private static outline(tree: GreatTree, lift: number, about: number): Point[] {
-    const { tree: { at: [ox, oy], crown: [w, h] }, at, thick } = TreeGrown.of(tree), fine = 4, far = Math.ceil(Math.max(w, h));
+    const { tree: { at: [ox, oy], crown: [w, h] }, at, thick } = TreeGrown.of(tree), fine = 4;
+    const far = Math.ceil(Math.max(w, h));
     const wide = 2 * far * fine, on = new Uint8Array(wide * wide), r = Math.ceil(about * fine);
     for (const [i, [x, y, z]] of at.entries()) {
       if (thick[i]! > 0.3) { continue; }
       const [a, b] = [Math.round((x + far) * fine), Math.round((y - z * lift + far) * fine)];
       for (let j = -r; j <= r; j++) { on.fill(1, (b + j) * wide + a - r, (b + j) * wide + a + r + 1); }
     }
-    return Outline.of(on, wide, 1.5).map(([x, y]): Point => [Math.round((x / fine - far + ox) * 100) / 100, Math.round((y / fine - far + oy) * 100) / 100]);
+    return Outline.of(on, wide, 1.5).map(([x, y]): Point =>
+      [Math.round((x / fine - far + ox) * 100) / 100, Math.round((y / fine - far + oy) * 100) / 100]);
   }
   // One layer of all that is over a plan, so many points to a square, in a box of it told in whole squares; clear where
   // there is nothing.
   static picture(plan: FloorPlan, layer: OverLayer, unit: number, box: Box): Picture {
-    const [left, top, across, down] = box, wide = across * unit, tall = down * unit, rgba = new Uint8ClampedArray(wide * tall * 4);
+    const [left, top, across, down] = box, wide = across * unit, tall = down * unit;
+    const rgba = new Uint8ClampedArray(wide * tall * 4);
     for (const tree of plan.shapes?.trees ?? []) {
       const [x, y] = tree.at, [w, h] = tree.crown;
       if (x + w < left || y + h < top || x - w > left + across || y - h > top + down) { continue; }

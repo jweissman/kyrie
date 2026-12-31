@@ -3,7 +3,8 @@ import { Chance, type Point, type Side, type Structure, type StructureFixture, t
 import type { Arena, Spawn } from './arena-types';
 
 type Line = readonly Point[];
-type Look = Pick<Structure, 'theme' | 'land'> & Partial<Pick<Structure, 'wall' | 'thick' | 'foot' | 'piers' | 'monoliths' | 'worn' | 'made' | 'trees'>>;
+type Look = Pick<Structure, 'theme' | 'land'> & Partial<Pick<Structure,
+  'wall' | 'thick' | 'foot' | 'piers' | 'monoliths' | 'worn' | 'made' | 'trees'>>;
 type Mark = Pick<StructureMark, 'lies' | 'tone' | 'line' | 'wide' | 'through'>;
 
 // An arena as it is put together: the ground of it, what stands on that and lies on it, and the ways that foes come in.
