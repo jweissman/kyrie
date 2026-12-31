@@ -113,7 +113,7 @@ describe('somebody hired for a week', () => {
     // And on his own page, which says so too, the rest of it a page on.
     const page = Hire.page(t), rest = Hire.page(t, HeroPage.rest);
     expect(page.terms[0]).toEndWith('Has asked you for a share, and waits to be answered.');
-    expect(page.rows.map(r => [r.label, r.note])).toEqual([['Give Giles Marsh an equal share', 'an equal part of the coin'],
+    expect(page.rows.map(r => [r.label, r.note])).toEqual([['Give Giles Marsh an equal share', 'owed 6 coin at parting'],
       ['Hold Giles Marsh to the week', 'gone when the week is out'], ['Something else…', undefined], ['Back', undefined]]);
     expect(rest.rows.map(r => r.label)).toEqual(['Talk with Giles', 'What Giles carries and can do', 'Wait here, or part…', 'Back']);
     await t.play('Hold Giles Marsh to the week');

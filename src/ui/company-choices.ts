@@ -11,7 +11,7 @@ export class CompanyChoices {
       terms: 'an equal part of the coin' },
     // What a share asked for is answered with, each by what comes of it.
     grant_share: { slot: 'target', param: 'retainer', path: ['Give {retainer} an equal share'],
-      terms: 'an equal part of the coin' },
+      terms: 'owed 6 coin at parting' },
     refuse_share: { slot: 'target', param: 'retainer', path: ['Hold {retainer} to the week'],
       terms: 'gone when the week is out' },
     part_ways: { slot: 'target', param: 'companion', path: ['Let {them} make {their} own way'] },
