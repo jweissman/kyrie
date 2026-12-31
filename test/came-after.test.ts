@@ -52,7 +52,7 @@ describe('somebody who came after the company', () => {
       // While he waits on an answer every one has a row, and the ways are behind the fourth.
       const four = Asked.place(t);
       expect(four.rows.map(r => r.label.replace(/^(Leave|Stay with|Carry) \S+/, '$1'))).toEqual(expect.arrayContaining(
-        ['Leave a light, and go on', 'Stay with until it is over', 'Carry to the foot of the steps, to die in the air',
+        ['Leave a light, and go on', 'Stay with until it is over', 'Carry up to die in the air',
           'More ways…']));
       expect([four.rows.length, four.rows.at(-1)!.label]).toEqual([4, 'More ways…']);
       expect(Asked.place(t, WaysRow.id).rows.map(r => r.label)).toEqual(expect.arrayContaining(['To the bone-house']));

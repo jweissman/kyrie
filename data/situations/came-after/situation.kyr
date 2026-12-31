@@ -34,7 +34,7 @@ Module came_after "Somebody came after you" {
     Result "You put your back to the wall beside him. He tells you about {unfinished}, and how he would have done it. After a while there is only his breathing, and then there is not.".
     On success { Assert stayed(actor). Assert gone(boy). Retract at(boy, home). }
   }
-  Action carries_him(actor: group, site: place) "Carry {boy} to the foot of the steps, to die in the air" {
+  Action carries_him(actor: group, site: place) "Carry {boy} up to die in the air" {
     Speaker boy. Requires able(actor) and at(actor, site) and at(boy, site) and asks(boy, actor).
     Time 20 minutes.
     Result "You lift the stone away, and carry him back past the dead in their rows. At the foot of the steps there is cool air from the church, and he turns his face to it. 'There,' he says, and nothing else.".
