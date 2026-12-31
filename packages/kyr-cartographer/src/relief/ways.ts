@@ -7,7 +7,29 @@ export class DoorsAndStairs {
   static of(sheet: Sheet, on: Brush, lies: Brush): void {
     const { plan, stone: { floor } } = sheet;
     for (const d of plan.doors) { this.door(sheet, d, on); }
+    for (const w of plan.ways) {
+      for (const s of w.over) { this.crossing(sheet, w.squares.includes(s + 1), s, { on, lies }); }
+    }
     for (const l of plan.leaving) { if (l.inside) { this.hole(l, lies, floor); } else { this.stair(l, lies, floor); } }
+  }
+  // One way going over another: its floor carried across between two low walls, and the other coming to it on either
+  // side going down into the dark. Nobody turns off from the one to the other there, and it is seen that nobody does.
+  private static crossing({ plan: { width }, stone: { rock, floor } }: Sheet, level: boolean, square: number,
+    { on, lies }: { on: Brush; lies: Brush }): void {
+    const from: Point = [square % width, Math.floor(square / width)], steps = 9;
+    for (let i = 0; i < steps; i++) {
+      const deep = { colour: [6, 6, 8], dark: 0.88 * ((i + 1) / steps) ** 1.4 } as const, wide = 1 / steps;
+      lies.box(this.along(from, level, [0, i * wide - 1, 1, wide]), deep, 0);
+      lies.box(this.along(from, level, [0, 2 - (i + 1) * wide, 1, wide]), deep, 0);
+    }
+    lies.box(this.along(from, level, [-0.5, 0, 2, 1]), { colour: this.toned(floor, 1.12), dark: 0.8 }, 0);
+    const [joint, stone] = [{ colour: this.toned(floor, 0.62) }, { colour: this.toned(rock, 1.9), high: 0.3 }];
+    for (const q of [-0.5, 0, 0.5, 1, 1.5]) { lies.box(this.along(from, level, [q - 0.025, 0, 0.05, 1]), joint, 0); }
+    for (const q of [-0.09, 0.91]) { on.box(this.along(from, level, [-0.42, q, 1.84, 0.18]), stone, 0.03); }
+  }
+  // A box told along a way and aside from it, on a way that runs level across the page or down it.
+  private static along([x, y]: Point, level: boolean, [along, aside, long, wide]: Box): Box {
+    return level ? [x + along, y + aside, long, wide] : [x + aside, y + along, wide, long];
   }
   private static toned([r, g, b]: Colour, by: number): Colour { return [r * by, g * by, b * by]; }
   private static door(sheet: Sheet, { square, side, kind, shut }: PlanDoor, on: Brush): void {

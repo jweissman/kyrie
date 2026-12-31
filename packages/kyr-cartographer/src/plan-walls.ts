@@ -14,7 +14,9 @@ export class PlanWalls {
   static readonly half = 0.5;
   private static readonly low = 0.26;
   private static readonly worn = 0.46;
-  private static readonly rock = 0.2;
+  // A crawl that water made: uneven as it is, it is nowhere shut.
+  private static readonly tight = 0.34;
+  static readonly rock = 0.2;
   private static readonly hand = new Chance('walls');
   private readonly ground: Ground;
   private readonly rooms: ReadonlyMap<string, { room: PlanRoom; line: Point[] }>;
@@ -100,7 +102,7 @@ export class PlanWalls {
       way.open !== undefined || !known ? PlanWalls.off(this.at(s[n - 1]!), last, 0.5)
         : this.opening(begins === way.a ? way.b : way.a, this.at(s[n - 1]!), { back: last, half, of: way.id })];
   }
-  private static box([ax, ay]: Point, [bx, by]: Point): Point[] {
+  static box([ax, ay]: Point, [bx, by]: Point): Point[] {
     const [l, r, t, f] = [Math.min(ax, bx), Math.max(ax, bx), Math.min(ay, by), Math.max(ay, by)];
     return [[l, t], [r, t], [r, f], [l, f]];
   }
@@ -146,7 +148,7 @@ export class PlanWalls {
   }
   // One nobody made: bent where its squares turn, and a little wider here and narrower there.
   private wandering(way: PlanWay): Point[] {
-    const { worn, low } = PlanWalls, half = way.kind === 'crawl' ? low : worn, [begins, ends] = this.ends(way, half);
+    const { worn, tight } = PlanWalls, half = way.kind === 'crawl' ? tight : worn, [begins, ends] = this.ends(way, half);
     const bent = way.squares.slice(1, -1).map((s): Point => {
       const p = this.at(s);
       return [p[0] + this.odd(p, 5) * 0.3, p[1] + this.odd(p, 6) * 0.3];

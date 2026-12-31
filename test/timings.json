@@ -3208,6 +3208,8 @@
     "test/plan-browser.test.ts": 21000,
     "test/lights-for-a-day.test.ts": 1100,
     "test/floors-built.test.ts": 4900,
+    "test/floors-walked.test.ts": 7600,
+    "test/written-floors-walked.test.ts": 5200,
     "test/large-floors.test.ts": 3900
   }
 }

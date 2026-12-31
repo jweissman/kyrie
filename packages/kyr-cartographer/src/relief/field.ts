@@ -22,7 +22,7 @@ export class Field {
       const whole = Math.max(0, wide - r - 1);
       for (let x = 0; x < wide; x++) {
         if (x > r && x < whole) { sum += at[row + x + r]! - at[row + x - r - 1]!; }
-        else { sum += (x + r <= last ? at[row + x + r]! : end) - (x > r ? at[row + x - r - 1]! : x ? first : 0); }
+        else { sum += (x + r <= last ? at[row + x + r]! : end) - (x > r ? at[row + x - r - 1]! : first); }
         to[row + x] = sum * share;
       }
     }
