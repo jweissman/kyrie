@@ -114,7 +114,11 @@ Feature: Peoples and ancestries
     Wanted: The xill, an intelligent people with extraplanar traits, are listed among the peoples of the encyclopedia,
       not purely as monsters; the same for every intelligent kind filed only as a creature. No start as one: every
       start is human for now | The owner, 24 December (asks/2026-12-17-encyclopedia-notes.md)
-    Status: open (24 Dec)
+    Spec: test/small/encyclopedia-kinds.test.ts
+    In: the encyclopedia files each thing by its kind
+    Test: files the bestiary's peoples with the peoples, never the beasts (OR-7784)
+    Status: closed (31 Dec, register-1231): the xill and the yuan-ti are among the Peoples met abroad, as the scenario
+      below says; the spec was run
 
   Scenario: The xill are an intelligent people a life can set out as
     Wanted: The xill are an intelligent people with extraplanar traits, filed among the peoples, not only as a

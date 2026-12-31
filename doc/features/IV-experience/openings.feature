@@ -558,9 +558,12 @@ Feature: Openings
       Archaeology (21 Dec, A05): each knot untied changes the culmination: who takes part, whether reinforcements
       come, whether flight is possible, what the company carries into it and which settlement it can reach after | the
       owner's archaeology, 21 December (asks/2026-12-16-archaeology.md, A05).
-    Status: open (7 Dec, register-1207). The toll-silver found and used (14 Dec, mill-1214, OR-8022): dug from the
-      wheel-pit floor once the charter is known, given Morrow (the mill caused › gives Morrow the toll-silver…); the
-      knots' connection, violet and the fight's lines remain
+    Spec: test/features/world/the-contested-opening.pin.test.ts
+    In: the contested opening, the oubliette under the mill
+    Test: gives Morrow the toll-silver dug from the wheel-pit floor, and he rides
+    Status: closed (31 Dec, register-1231): the toll-silver is found and used, and he rides (› gives Morrow the
+      toll-silver). Wenna says that the gate-bell would wake his six before the rope is reached. The colours it does
+      not show and Morrow as a person are OR-11019's; a second way through each knot is OR-7916's
     How: the teleplays played again
     When: M22-beta, World
 

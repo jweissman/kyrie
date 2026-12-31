@@ -288,7 +288,13 @@ Feature: Generation and tables
       with clear responsibilities, a stated semantic correspondence, tested documentation and diagnostic boundaries;
       four mutually dependent textual formats are not yet four adequately isolated languages | the owner's
       archaeology, 21 December (asks/2026-12-16-archaeology.md, P12).
-    Status: open (28 Nov)
+    Spec: packages/kyr-lang/test/language-alone.test.ts
+    In: the language alone
+    Test: imports in its sources only itself and what it depends on, no file system among them
+    Status: closed (31 Dec, register-1231): kyr-lang is a package that imports nothing of Kyrie, with its interpreter,
+      `kyrie kyr check` and `run`, the semantics written down and a manual whose pieces are tested
+      (packages/kyr-lang/test/kyr-tutorial, test/authoring-guide). The setting's words still in its grammar (worth,
+      weighing, using, tame) are OR-2461's
     How: a direction; its first slice the kyr-lang package and the grammars base first (OR-2156), then the reference
       interpreter differential-tested against Kyrie's runtime, the door and the manual. Advanced (29 Nov,
       lang-10-1129): the reference interpreter (src/lang/kyr-interpreter.ts, kyr-rest.ts, kyr-bound.ts: a module, a
