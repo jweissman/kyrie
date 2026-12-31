@@ -94,7 +94,7 @@ export class Oracle {
     const parts = Object.entries(x.parts ?? {}).filter(([, v]) => v > 0).map(([k, v]) => `${k} ${v}`).join(', ');
     return `${x.ms} ms ${x.act}${parts ? ` (${parts})` : ''}`;
   }
-  // The game's record: the transcript the replay tools read (Traces, scripts/trace-repin.ts), as JSON.
+  // The game's record: the transcript the replay tools read (Traces), as JSON.
   static record(session: PlaySession): string { return `${JSON.stringify(session.transcript, null, 1)}\n`; }
   // The last act's engine timings, once its frame is built (Frame.timing); kept as they were until another act.
   static timed(last: OracleAct | undefined, timing: OracleAct['timing']): OracleAct | undefined {

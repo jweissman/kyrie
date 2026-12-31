@@ -36,10 +36,13 @@ export class Traces {
     return at.startsWith('..') || isAbsolute(at) ? steps : undefined;
   }
   // A transcript saved from the browser, kept beside where its commands come to. A generated world's is drawn again
-  // from its seed, and is kept with its world's name, not where it was drawn on the machine that drew it.
+  // from its seed, and is kept with its world's name, not where it was drawn on the machine that drew it. Its steps are
+  // kept by their commands, without their checksums: those are of all the world holds, and any rule or fact given to
+  // every world had moved them and turned the trace red, though it came where it came (OR-14016).
   static async keepTranscript(file: string, name: string, root = process.cwd()): Promise<string> {
     const came = await this.transcript(file), copy = `${name}.transcript.json`;
-    const t = KeptRecord.read(await readFile(file, 'utf8'));
+    const read = KeptRecord.read(await readFile(file, 'utf8'));
+    const t = { ...read, steps: read.steps.map(({ digest: _digest, ...step }) => step) };
     await mkdir(join(root, this.dir), { recursive: true });
     await writeFile(join(root, this.dir, copy), `${JSON.stringify(t.drawn ? { ...t, scenario: basename(t.scenario) } : t, null, 1)}\n`);
     return this.keep(name, { transcript: copy, ...came }, root);
@@ -65,12 +68,4 @@ export class Traces {
       : PlaySession.start(t.scenario, t.seed, NodeBundleSource.shared, t.party);
   }
   static named(file: string): string { return basename(file, '.json'); }
-  // A trace played again, against where it was kept to come (scripts/trace-repin.ts): the same place, watch and words,
-  // or each that differs, said.
-  static verdict(kept: Came, came: Came): { same: boolean; said: string } {
-    const differ = (['at', 'watch', 'told'] as const).filter(k => came[k] !== kept[k])
-      .map(k => `${k}: kept ${JSON.stringify(kept[k])}, comes ${JSON.stringify(came[k])}`);
-    return { same: !differ.length, said: differ.length ? `not re-pinned: it comes elsewhere now (${differ.join('; ')})`
-      : 're-pinned; it comes where it came' };
-  }
 }
