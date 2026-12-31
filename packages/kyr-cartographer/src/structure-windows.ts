@@ -18,7 +18,9 @@ export class StructureWindows {
   private static readonly dark: readonly StructureRoom['was'][] = ['store', 'gallery'];
   static of({ rooms, ways, fixtures, theme, breaches = [] }: Structure, floor: number): PlanWindow[] {
     if (theme !== 'manor') { return []; }
-    const here = rooms.filter(r => (r.floor ?? 0) === floor), mouths = [...ways.flatMap(w => w.mouth), ...breaches];
+    // Open ground has no windows in it, and is air to those that look on it.
+    const here = rooms.filter(r => (r.floor ?? 0) === floor && (r.use ?? r.was) !== 'garden');
+    const mouths = [...ways.flatMap(w => w.mouth), ...breaches];
     return here.filter(r => !this.dark.includes(r.use ?? r.was)).flatMap(room => {
       const { id, outline } = room, tall = fixtures.filter(f => f.room === id && this.tall.includes(f.kind));
       return outline.flatMap((a, i) => {
