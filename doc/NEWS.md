@@ -208,6 +208,12 @@ All of it, batch by batch, is in [the news of r5](architecture/mission-22/beta/n
   is held out to, and forty-one pairs who look well together, Ariadne and Orestes the first, are brought together.
 - **The maps are to be painted as places, and large ones made** (DR-663, DR-664): light, height, dressing by theme, rooms from a
   closet to a cavern, and floors of a hundred rooms, laid out part by part. Tried outside the tree; none is built yet.
+- **Led lives go further down the first dungeon** (DR-619, OR-13726 to OR-13730). What had stopped them oftenest was light: a
+  torch burns an hour, and one was bought at a time. A company with none is led to buy a day's at once. Three rounds in the
+  gold are gone too: a crowbar gone home for seven times, a door led to twice, and a way out that lost its row. In a hundred
+  moves three lives of twelve come to the third floor, where one had, and the night says how far down each came (OR-13727).
+- **Danger goes up a floor at a time in all four kinds of dungeon** (OR-13731): each floor's leader a level above the last,
+  and the king of the barrow two above whoever holds the crack beside him, where he had been eleven.
 
 ## Next to land
 

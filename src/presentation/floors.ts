@@ -14,7 +14,9 @@ export interface FloorRow { id: string; n: number; site: string; title: string; 
 // floor has been come to.
 export interface FloorsKnown { here: string; visited: ReadonlySet<string>; present: readonly { id: string }[];
   read: () => FloorsRead & { ways: ReturnType<typeof KnownWays.every>; recall: Pick<CompanyRecall, 'sighted'> } }
-interface Known extends ReturnType<FloorsKnown['read']> { module: Module; byId: Map<string, Entity>;
+// The places, and the floor each is on once it has been asked.
+interface Places { byId: Map<string, Entity>; on: Map<string, Entity | undefined> }
+interface Known extends ReturnType<FloorsKnown['read']>, Places { module: Module;
   now: Entity | undefined; visited: ReadonlySet<string>; beside: ReadonlySet<string> }
 
 // The floors come to, from the top. What is not known yet is said to be not known, by the same words whatever it is:
@@ -26,12 +28,13 @@ export class Floors {
     unfound: 'not found yet', found: 'found', beaten: 'beaten', stands: 'still standing' };
   static shown(module: Module, at: FloorsKnown): { floors?: FloorRow[] } {
     const { byId } = EntityIndex.of(module.entities), come = new Map<Entity, number>();
+    const places: Places = { byId, on: new Map() };
     for (const id of [...at.visited, at.here]) {
-      const n = Depth.level(module, id), floor = n === undefined ? undefined : this.floor(byId, id);
+      const n = Depth.level(module, id), floor = n === undefined ? undefined : this.floor(places, id);
       if (floor) { come.set(floor, n!); }
     }
     if (!come.size) { return {}; }
-    const known: Known = { ...at.read(), module, byId, now: this.floor(byId, at.here), visited: at.visited,
+    const known: Known = { ...at.read(), ...places, module, now: this.floor(places, at.here), visited: at.visited,
       beside: new Set(at.present.map(p => p.id)) };
     return { floors: [...come].map(([floor, n]) => this.row(known, floor, n))
       .sort((a, b) => a.site.localeCompare(b.site) || a.n - b.n) };
@@ -41,8 +44,10 @@ export class Floors {
   // What is known of a floor in a line of prose; and the floor with it, for a client that prints it.
   static told(f: FloorRow): string { return `${f.facts.map(([k, v]) => `${k}: ${v}`).join('. ')}.`; }
   static line(f: FloorRow): string { return `${f.title}. ${this.told(f)}`; }
-  private static floor(byId: Map<string, Entity>, id: string): Entity | undefined {
-    return Spatial.ancestry(byId, id).find(e => e.space?.kind === 'level');
+  // The floor a place is on, found once a reading: it is asked of both ends of every way known, for each floor come to.
+  private static floor({ byId, on }: Places, id: string): Entity | undefined {
+    if (!on.has(id)) { on.set(id, Spatial.ancestry(byId, id).find(e => e.space?.kind === 'level')); }
+    return on.get(id);
   }
   private static row(known: Known, floor: Entity, n: number): FloorRow {
     const { said } = this, leaders = known.leaders.filter(l => l.floor === floor.id);
@@ -73,11 +78,12 @@ export class Floors {
   }
   // The ways known from it to a floor further down: those that leave from one room said together, and one whose name is
   // its room's own ("the king's door") once.
-  private static down({ byId, ways, module }: Known, floor: Entity, n: number): string {
+  private static down(known: Known, floor: Entity, n: number): string {
+    const { byId, ways, module } = known;
     const from = new Map<string, Set<string>>();
     for (const w of ways) {
-      const to = this.floor(byId, w.to);
-      if (this.floor(byId, w.from) !== floor || !to || to.space?.parent !== floor.space?.parent
+      const to = this.floor(known, w.to);
+      if (this.floor(known, w.from) !== floor || !to || to.space?.parent !== floor.space?.parent
         || (Depth.level(module, w.to) ?? 0) <= n) { continue; }
       const at = byId.get(w.from)?.name ?? '';
       from.set(at, (from.get(at) ?? new Set()).add(byId.get(w.passage)?.name ?? w.name));
