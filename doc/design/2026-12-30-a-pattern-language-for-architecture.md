@@ -172,11 +172,13 @@ not yet anything in play, and a visit leaves no mark.
 - Whether an inner realm can live when it is cut off.
 - Whether food and servants have a way of their own.
 - Whether anything open lies behind something shut. The trial found two kinds of place where it does: bridges and
-  ditches within the bailey, and caches behind a shrine. In both the realm was not said.
+  ditches within the bailey, and caches behind a shrine. In both the realm was not said. It is now, and a draw with
+  either fault is refused (DR-653).
 
 ## In what order
 
-1. The six words, in `src/topology`, with the table of what rooms give and want (OR-13990, OR-13992).
+1. The six words, in `src/topology`, with the table of what rooms give and want (OR-13990, OR-13992). The words are
+   there, and the five kinds with a first table are `doc/authoring/examples/patterns.json`.
 2. Parts that say how they stand, in the layout, held to DR-668 (OR-13991).
 3. One of these in the world, near the first town's hex or in it: the abbey, whole in one country and a ruin in another,
    so that the one teaches the other (OR-13993, OR-13986).

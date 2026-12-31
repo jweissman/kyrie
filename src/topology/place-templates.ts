@@ -1,5 +1,5 @@
 import { buildSetting, Generator, Template } from 'deem';
-import type { DeemValue } from 'deem';
+import type { DeemFunc, DeemValue } from 'deem';
 import { Expressions } from '../rules/expressions';
 import { PlaceChecks, type Promised } from './place-checks';
 import { PlaceForms, type FormWay, type Going, type PlaceForm } from './place-forms';
@@ -8,6 +8,8 @@ import type { Cell } from './graph-solver';
 import { PlaceLaying } from './place-laying';
 import { NestedTemplate } from './nested-template';
 import { PlaceInheriting, type Tables, type Templates } from './place-inheriting';
+import { PlaceTraditions, type TraditionTable } from './place-traditions';
+import { PlaceWords } from './place-words';
 
 // A place as it was drawn: the graph of it; where its places stand, floor by floor, unless it is not to be laid, and
 // how many cells across and down each room takes that takes more than one; what else its template says, by name; why
@@ -17,8 +19,9 @@ export interface PlaceDrawn { graph: PlaceGraph; cells: ReadonlyMap<string, Cell
 // depth: how deep its first floor lies; up: whether what leaves a floor's run is laid above it first, or below.
 // counted: only whether it can be drawn is asked, so that a large floor, which always can be laid, is not.
 export interface Drawing { given?: Record<string, DeemValue>; depth?: number; up?: boolean; counted?: true }
-// goings: how ways go besides PlaceForms' own; laid: false for places that are never given positions.
-export interface PlaceMaking { goings?: Record<string, Going>; laid?: boolean }
+// goings: how ways go besides PlaceForms' own; laid: false for places that are never given positions; traditions: what
+// each people's rooms give and want, for what is built in one.
+export interface PlaceMaking { goings?: Record<string, Going>; laid?: boolean; traditions?: TraditionTable }
 
 // Places drawn as shapes by Deem's templates (OR-13782): tables and templates of an author's, in which a template's
 // `shape` is a form of the functions PlaceForms gives; and from it the PlaceGraph there is, with nothing beside it.
@@ -32,9 +35,11 @@ export class PlaceTemplates {
   static readonly tries = 24;
   private readonly setting: ReturnType<typeof buildSetting>;
   private readonly plains: ReadonlyMap<string, PlaceForm>;
+  private readonly words: Record<string, DeemFunc>;
   constructor(tables: Tables, templates: Templates, private readonly making: PlaceMaking = {}) {
     const wrong = PlaceInheriting.wrong(tables, templates);
     if (wrong.length) { throw new Error(wrong.join('\n')); }
+    this.words = { ...PlaceForms.functions, ...new PlaceWords(new PlaceTraditions(making.traditions)).functions };
     this.setting = PlaceTemplates.nested(tables, Object.fromEntries(Object.entries(templates)
       .map(([name, { [PlaceTemplates.plain]: _plain, ...rest }]) => [name, rest])));
     this.plains = new Map(Object.entries(templates).filter(([, props]) => PlaceTemplates.plain in props)
@@ -51,7 +56,7 @@ export class PlaceTemplates {
   private proved(name: string, plain: unknown): PlaceForm {
     const of = `${name}.${PlaceTemplates.plain}`;
     const alone = PlaceTemplates.nested({}, { [name]: { __no_id: true, shape: plain } });
-    const { shape } = PlaceTemplates.generated(of, name, alone), form = PlaceForms.read(shape, of);
+    const { shape } = this.generated(of, name, alone), form = PlaceForms.read(shape, of);
     for (const up of [true, false]) {
       const { wrong } = this.made(of, form, { up });
       if (wrong) { throw new Error(`${of}: ${wrong}`); }
@@ -83,23 +88,25 @@ export class PlaceTemplates {
     while (refused.length < PlaceTemplates.tries) {
       const again = refused.length ? `${key}:again:${refused.length}` : key;
       try {
-        const made = PlaceTemplates.generated(again, template, this.setting, drawing.given);
+        const made = this.generated(again, template, this.setting, drawing.given);
         const { [PlaceTemplates.key]: shape, ...rest } = made;
         told = rest;
         const { wrong, ...place } = this.made(again, PlaceForms.read(shape, `${template}.${PlaceTemplates.key}`),
           drawing);
         if (!wrong) { return { drawn: { ...place, told, refused }, refused, told }; }
         refused.push(wrong);
-      } catch (e) { refused.push(PlaceTemplates.cause(e as Error)); }
+      } catch (e) { refused.push(this.cause(e as Error)); }
     }
     return { refused, told };
   }
   // What went wrong of an expression, without every expression it went out through, each of which Deem has written
   // before it: only the one it went wrong in.
-  private static cause({ message }: Error): string {
+  private cause({ message }: Error): string {
     const lines = message.split('\n'), n = lines.findLastIndex(l => l.startsWith('Error evaluating expression: '));
     if (n < 0) { return message; }
-    return `${lines.slice(n + 1).join(' ')} in ${lines[n]!.replace('Error evaluating expression: ', '')}`;
+    const said = lines.slice(n + 1).join(' '), odd = /^Unknown function: (\w+)$/.exec(said)?.[1];
+    const why = odd ? `There is no word ${odd}: those of a place are ${Object.keys(this.words).join(', ')}` : said;
+    return `${why} in ${lines[n]!.replace('Error evaluating expression: ', '')}`;
   }
   // A form as a place, and what is wrong with it.
   private made(key: string, form: PlaceForm, { depth, up, counted }: Drawing):
@@ -116,13 +123,13 @@ export class PlaceTemplates {
   // Drawn by the key's own stream, with the forms beside the rules' functions (the rules import nothing above them, and
   // cannot give them: OR-7212). Deem says each expression that failed as it goes out through it; it is said once, by
   // what is thrown.
-  private static generated(key: string, template: string, setting: ReturnType<typeof buildSetting>,
+  private generated(key: string, template: string, setting: ReturnType<typeof buildSetting>,
     given?: Record<string, DeemValue>): Record<string, DeemValue> {
     const { error, warn } = console;
     const runtime = Template.bootstrapDeem({ seed: Expressions.seed(key) }, setting);
-    Object.assign(runtime.stdlib, Expressions.stdlib, PlaceForms.functions);
+    Object.assign(runtime.stdlib, Expressions.stdlib, this.words);
     NestedTemplate.begin();
-    console.error = console.warn = this.quiet;
+    console.error = console.warn = PlaceTemplates.quiet;
     try {
       const made = Generator.gen(template, { ...given, __setting: setting, __deemRuntime: runtime });
       if (Array.isArray(made)) { throw new Error(`${template} draws a list`); }
@@ -134,20 +141,29 @@ export class PlaceTemplates {
   // order they are walked, the short way through before what is off it.
   static graph(form: PlaceForm, { depth = 0, goings }: Pick<Drawing, 'depth'> & PlaceMaking = {}): PlaceGraph {
     const all = { ...PlaceForms.goings, ...goings };
-    const places = form.places.map(p => ({ id: PlaceForms.id(p.id, form.name), depth: p.depth + depth, role: p.role,
-      part: p.id || form.name, ...p.size ? { size: p.size } : {} }));
-    const ways = [...form.run, ...form.off].map(w => this.way(form, w, all));
+    const places = form.places.map(({ ports: _ports, ...p }) => ({ ...p, id: PlaceForms.id(p.id, form.name),
+      depth: p.depth + depth, part: p.id || form.name,
+      ...p.realms ? { realms: p.realms.map(r => ({ ...r, id: PlaceForms.id(r.id, form.name) })) } : {} }));
+    const lost = new Map(form.places.filter(p => p.now === 'lost').map(p => [p.id, p.since?.at(-1)]));
+    const ways = [...form.run, ...form.off].map(w => this.way(form, this.stopped(w, lost), all));
     const twice = ways.find((w, i) => ways.findIndex(x => x.id === w.id) < i);
     if (twice) { throw new Error(`Two ways from ${twice.a} to ${twice.b}`); }
     return { entry: form.name, places, ways };
   }
+  // A way to a lost room is to be made, whatever shut it before; and is as it was once that is dug out.
+  private static stopped(way: FormWay, lost: ReadonlyMap<string, string | undefined>): FormWay {
+    const of = [way.a, way.b].find(id => lost.has(id));
+    if (of === undefined) { return way; }
+    const { a, b, goes } = way, past = lost.get(of);
+    return { a, b, goes, opens: 'made', ...past ? { past } : {} };
+  }
   private static way(form: PlaceForm, way: FormWay, all: Record<string, Going>): GraphWay {
     const going = all[way.goes], [a, b] = [way.a, way.b].map(id => PlaceForms.id(id, form.name)) as [string, string];
-    const { opens, key } = way;
+    const { opens, key, past } = way;
     if (!going) { throw new Error(`No way goes "${way.goes}" (${a} to ${b}): ${Object.keys(all).join(', ')}`); }
     return { id: `${a}__${b}`, a, b, ...going, ...opens ? { opens } : {},
       ...way.back && !going.oneWay ? { opens: 'made' as const, openedAt: a } : {},
-      ...key && key !== PlaceForms.outside ? { key: this.nearest(form, key, way.a) } : {} };
+      ...key && key !== PlaceForms.outside ? { key: this.nearest(form, key, way.a) } : {}, ...past ? { past } : {} };
   }
   // Of the places of a role, the nearest by where they stand: of those in one part of the whole with the door, as small
   // a part as may be, the first. The role itself, which is no place, where there is none.

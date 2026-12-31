@@ -4985,6 +4985,20 @@ row more to read.
 [The reading](design/2026-12-30-shapes-of-story.md). Adds to: DR-267, DR-510, DR-541. Capability:
 undertakings. Rows: OR-13903.
 
+### DR-653 · Who may be in a place is kept on the place, and a plan that contradicts it is refused · 2026-12-30 · active
+
+For DR-670's words, which left open where a realm is kept. A builder's calls, which can be taken back:
+
+- **Realms, tradition and what has befallen a room are said of the room,** in a form and in the graph alike. Whatever is made
+  of a form, its rooms take them along; nothing beside the rooms has to be kept in step.
+- **A place in no realm is for anyone,** once any realm is said. So a bridge between two realms is put in one of them.
+- **Nobody goes through somewhere more shut to come to somewhere less so,** and what only a hidden way leads to is secret. A
+  draw that breaks this is refused, as one with a key behind its own door is.
+- **What is lost is said of the room and not of its ways:** they are shut while it is lost, and are as they were once it is dug
+  out.
+
+[The design](design/2026-12-30-a-pattern-language-for-architecture.md). Adds to: DR-670, DR-672. Rows: OR-13990.
+
 ### DR-655 · A bed that would sleep past the aim's hour is not led to, but for a hurt that will not wait · 2026-12-30 · active
 
 The page reckoned a night at eight hours, and the rule that sleeps it at six to eighteen. So at one and at two in the

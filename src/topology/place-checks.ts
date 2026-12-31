@@ -1,20 +1,22 @@
 import type { FormVow } from './place-forms';
 import { GraphWalks } from './graph-walks';
 import type { PlaceGraph } from './place-graph';
+import { PlaceRealms } from './place-realms';
 
 // Whoever goes about a place: where they stand, and which of the places its keys are at they have been to.
 interface Gone { at: string; had: ReadonlySet<string> }
 // A promise as it stands in the whole: its places by their ids there, and those gone on to from it.
 export interface Promised extends FormVow { beyond: string[] }
 // What must hold of every place drawn (OR-13782), each said in words where it does not: that whoever goes in can come
-// to all of it and home again, no key being behind its own door and nobody let down where there is no way back; and
-// what its author says of it: who cannot be walked round, what is kept in it, how many places it has.
+// to all of it and home again, no key being behind its own door and nobody let down where there is no way back; that
+// nobody goes through a realm more shut than the one they go to (PlaceRealms); and what its author says of it: who
+// cannot be walked round, what is kept in it, how many places it has.
 export class PlaceChecks {
   // The most ways of having been about a place that are gone through: so many keys tried in every order are an
   // author's mistake, or want drawing a floor at a time.
   static readonly most = 50000;
   static wrong(graph: PlaceGraph, vows: readonly Promised[] = []): string[] {
-    return [...this.reached(graph), ...vows.flatMap(v => this.broken(graph, v))];
+    return [...this.reached(graph), ...PlaceRealms.wrong(graph), ...vows.flatMap(v => this.broken(graph, v))];
   }
   private static broken(graph: PlaceGraph, vow: Promised): string[] {
     if (vow.says === 'past') { return this.past(graph, vow); }
