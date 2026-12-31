@@ -230,7 +230,7 @@ Feature: Situations of participants, circumstances, interests, tensions and ways
   Scenario: Troubles are brought up one at a time, a second no sooner than two days after (OR-11113)
     Spec: test/small/trouble-brought-up.test.ts
     In: a trouble somebody knows of
-    Test: is one at a time: a second no sooner than two days after
+    Test: is called across the green to a company that comes in, unasked, with the row that takes it up
 
   Scenario: A trouble just told of is offered before the company's own errand, in the town that told it (OR-11113)
     Spec: test/small/trouble-brought-up.test.ts

@@ -108,9 +108,11 @@ export class HeldLead {
   // lamp, a company with a sister to find had "Resolve to go out to Randal about the green lamp" in every room for
   // fifty presses, down to the stair she was lost beyond (impatient-presser-v3-14, P88 to P158; OR-13688).
   private static still<A extends { id: string; unasked?: true }>(campaign: CampaignView, here: string, aims: A[]): A[] {
-    const left = aims.filter(a => !(a.unasked && !campaign.setAside.includes(a.id)
-      && LedUnchosen.goneBy(campaign, here, a.id)));
+    const left = aims.filter(a => !this.passed(campaign, here, a));
     return left.length ? left : aims;
+  }
+  private static passed(campaign: CampaignView, here: string, a: { id: string; unasked?: true }): boolean {
+    return !!a.unasked && !campaign.setAside.includes(a.id) && LedUnchosen.goneBy(campaign, here, a.id);
   }
   private static halts(campaign: CampaignView, here: string, id: string): boolean {
     return !!WaysOfAim.halt(Undertakings.as(campaign, id), here);
@@ -163,7 +165,8 @@ export class HeldLead {
       || PlaceShelter.of(campaign, here) === 'underground') { return undefined; }
     const to = new Set(Homecoming.goes(campaign, followed)), town = Homecoming.area(campaign, here);
     if (town) { to.delete(town); }
-    for (const a of this.near(campaign, here, this.others(campaign, screen))) {
+    const others = this.others(campaign, screen).filter(a => !this.passed(campaign, here, a));
+    for (const a of this.near(campaign, here, others)) {
       const row = this.atRisk(campaign, here, a.id, true) || Homecoming.back(campaign, to, a) ? undefined
         : this.taking(campaign, screen, a.id);
       if (row && !LedUnchosen.stood(campaign, here, row)) { return row; }

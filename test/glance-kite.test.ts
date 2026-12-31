@@ -52,14 +52,14 @@ describe('kite at a glance', () => {
     expect(glance.acts.map(a => [a.choice, a.why, a.note])).toEqual([
       // The aim's way first, gold (the owner, 18 November: a golden option first), then the brother.
       ['exit:region__s5_s2_way', 'named', 'your aim'],
+      // Beside the gold, the company's other work in a town (DR-652): the notice of what is under the town, fourth
+      // till then, is among the town's own.
+      ['follow:raidersFolk__bell_sought', 'held',
+        'Hobs took a bell from its frame, putting off your aim to look for your father'],
       ['drover__son#talk', 'kin', 'your brother'],
-      // The one on the green who would come along (AT-08), by her plate, the second of two (M19-24); then the notice
-      // of what is under the town, the town's own (OWN-57), where the grey dog's sign had been fourth before her
-      // (MT-15); Wynn the carter is not led with.
-      ['region__s2_u_hand#talk', 'companion', 'might come along'],
-      // Keyed by its label, not its place among the company's rows (ChoiceIds: it had been company/1, then company/4
-      // once the four waits were each a row of their own, PB-02).
-      ['company/0:Read the notice on the well-post', 'own', undefined]]);
+      // The one on the green who would come along (AT-08), by her plate, the second of two (M19-24); Wynn the carter
+      // is not led with.
+      ['region__s2_u_hand#talk', 'companion', 'might come along']]);
     expect(glance.acts[0]!.facets).toEqual(['here', 'aimed']);
     // The taproom the dog lies at the door of is named: first of the ways rowed.
     expect(glance.ways[0]).toBe('exit:region__s2_taproom');
@@ -70,7 +70,8 @@ describe('kite at a glance', () => {
   it('stays where it is on a wait: what was done leads, and the place is not told again', async () => {
     const glance = await Kite.g.choose(/^wait(\(|$)/);
     expect([glance.arrival, glance.sight, glance.life]).toEqual(['stay', undefined, undefined]);
-    expect(glance.acts.slice(0, 2).map(a => a.choice)).toEqual(['exit:region__s5_s2_way', 'drover__son#talk']);
+    expect(glance.acts.slice(0, 2).map(a => a.choice)).toEqual(['exit:region__s5_s2_way',
+      'follow:raidersFolk__bell_sought']);
   });
   it('at the bridge the aim names, searches it, and has the ruts that run off the road', async () => {
     const glance = await Kite.g.to('region__s5_s2_way');
@@ -90,7 +91,7 @@ describe('kite at a glance', () => {
     expect(glance.sight?.text).toBe('The road runs down between the houses of Brookfast straight into the Redwater, and out dark with wet on the far bank.');
     expect(glance.life).toBeUndefined();
     expect(Kite.g.words().glance).toBeLessThan(first.glance);
-    expect(glance.acts.slice(0, 2).map(a => a.why)).toEqual(['named', 'kin']);
+    expect(glance.acts.slice(0, 3).map(a => a.why)).toEqual(['named', 'held', 'kin']);
     Kite.drawn(Kite.g, glance);
   });
   // A bed the company can pay for comes before a step out under the night sky (29 December: OR-13428, DR-510); the

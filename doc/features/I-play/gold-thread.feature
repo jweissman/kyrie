@@ -1476,6 +1476,20 @@ Feature: Aims and the gold thread
       led to that
     When: M22-beta, Game
 
+  @OR-13855 @P1 @defect
+  Scenario: A story told of at its own door is the first offered there
+    Wanted: the porter at the gates of Undley House told s0's warrior of the lights, and the page's one row then was
+      "Set out to look for your sister Godith", which led in at those same gates, or away to the fallen stones; to find
+      out who comes to the house at night, whose door they stood at, was on no row
+      | a led life read by page, 30 December (OR-14008), and the same on 9fbbbfe213
+    Spec: test/small/trouble-brought-up.test.ts
+    In: a trouble somebody knows of
+    Test: is offered before the company's own errand in the town that told it, and after it once gone from there
+    Status: closed (31 Dec, story-way-1230): an aim that rests on what somebody standing here has told the company, where a
+      way from here goes straight into the place it leads to, is offered before its own errand and any other
+      (Troubles.near). At the gates it is "Set out to find out who comes to Undley House at night"
+    When: M22-beta, Game
+
   @OR-13335 @P2 @requirement
   Scenario: A Light of the first level lasts more than a room or two
     Wanted: Ten minutes a level is one watch of the world's time, and an act in the deep takes one: a company that sees by

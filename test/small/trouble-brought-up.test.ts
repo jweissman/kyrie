@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'bun:test';
+import { ModuleWriter } from 'kyr-lang';
 import { AimSaid } from '../../src/presentation/aim-said';
 import { PlayerView } from '../../src/presentation/player-view';
 import { Succession } from '../../src/presentation/succession';
@@ -42,19 +43,23 @@ class Troubled {
 
 describe('a trouble somebody knows of', () => {
   it('is called across the green to a company that comes in, unasked, with the row that takes it up', async () => {
-    const t = await Troubled.start();
+    const t = await Troubled.start(Troubled.both);
     expect([Troubled.knows(t), Troubled.rows(t).some(r => r.includes('the grinding'))]).toEqual([[], false]);
-    await t.play('To the green');
+    await t.perform('go(t__lane,t__green)');
     expect(Troubled.knows(t)).toEqual(['mill']);
-    expect(t.journey.latest).toContain('Ned calls you over from the door.');
-    expect(t.journey.latest).toContain('Nobody grinds at the mill');
     expect(Troubled.rows(t)).toContain('Set out to the mill about the grinding');
-  });
-  // "Aiden calls you over." had stood by itself, and his words under it read as said by one who was not there.
-  it('is told in one paragraph with the call', async () => {
-    const t = await (await Troubled.start()).perform('go(t__lane,t__green)');
+    // "Aiden calls you over." had stood by itself, and his words under it read as said by one who was not there.
     expect(ToldLines.paragraphs(t.leaf.exchange!.lines).map(l => l.text)).toEqual([
       'Ned calls you over from the door. ‘Nobody grinds at the mill,’ says Ned.']);
+    // It is known of them (Perceptions.how), as anything told is: never as a thing the company saw for itself.
+    const facts = (relation: string) => t.campaign.world.related(relation, 'party')
+      .filter(r => r.args.includes('t__mill_told')).map(r => r.args);
+    expect([facts('toldBy'), facts('witnessed')]).toEqual([[['party', 't__ned', 't__mill_told']], []]);
+    // One at a time: a second no sooner than two days after.
+    await t.play('==day 2 12:00');
+    expect(Troubled.knows(t)).toEqual(['mill']);
+    await t.play('==day 3 12:00');
+    expect(Troubled.knows(t)).toEqual(['mill', 'hut']);
   });
   // Who called is told with what they had to say, whatever else there is to tell where the company comes: home to the
   // landing, "'Nobody is minding the market,' says Aiden", who was nowhere on the page (impatient-presser-v3-10, P112;
@@ -73,7 +78,13 @@ describe('a trouble somebody knows of', () => {
   it('is offered before the company\'s own errand in the town that told it, and after it once gone from there', async () => {
     const t = await Troubled.start(`Person gil "Gil" at hut { Role "a carter". Peaceable. }
       Initially Assert expects(gil, party).
-      Objective bread when expects(gil, party) toward hut "Carry the bread to Gil.".`);
+      Objective bread when expects(gil, party) toward hut "Carry the bread to Gil.".
+      Person tam "Tam" at road { Role "a carter". Peaceable. } Entity pit_told: fact "Somebody digs at the pit.".
+      Topic digging with tam "Ask Tam about the digging" when true once {
+        Says "'Somebody digs there of nights,' says Tam.". On discuss { Assert knows(actor, pit_told). }
+      }
+      Place pit "the pit" is room outdoors. Passage cut "the cut" is path between road and pit taking 5 minutes.
+      Objective pit_go when knows(party, pit_told) toward pit "See who digs at the pit.".`);
     const offered = () => Troubled.rows(t).filter(r => r.startsWith('Set out'));
     expect(offered()).toEqual(['Set out to carry the bread to Gil']);
     await t.play('To the green');
@@ -81,6 +92,10 @@ describe('a trouble somebody knows of', () => {
     // The road is the way to the mill, and going by it takes that up (HeldWay): let go of, it is the errand's turn.
     await t.play('To the road');
     expect(t.follow().glance.acts.map(a => a.label)).toContain('Set out to carry the bread to Gil');
+    // Told of the place at its very door, that is before the errand too: at the gates of a great house, told of the
+    // lights in it, a company had been led in to look for a lost sister, and never on to the lights (OR-13855).
+    await t.play('Ask Tam about the digging');
+    expect(offered()).toEqual(['Set out to see who digs at the pit']);
   });
   // Called to from a door about a green lamp, with a sister to find and a hurt man to bring home, a company was told
   // "An aim you hold: Go out to Randal about the green lamp" as he was brought in, and had the row to take it up in
@@ -114,15 +129,6 @@ describe('a trouble somebody knows of', () => {
     await t.play('Wait a while');
     expect(t.journey.latest).not.toContain('Nobody grinds');
   });
-  it('is one at a time: a second no sooner than two days after', async () => {
-    const t = await Troubled.start(Troubled.both);
-    await t.play('To the green');
-    expect(Troubled.knows(t).length).toBe(1);
-    await t.play('==day 2 12:00');
-    expect(Troubled.knows(t).length).toBe(1);
-    await t.play('==day 3 12:00');
-    expect(Troubled.knows(t)).toEqual(['mill', 'hut']);
-  });
   // A journey set out on is not stopped to be called to (Travel.aside): the trouble is told of the green gone by, and
   // is there to be taken up where the journey ends.
   it('is told on the way, and stops no journey', async () => {
@@ -136,17 +142,19 @@ describe('a trouble somebody knows of', () => {
     expect([Troubled.knows(t), Troubled.rows(t).some(r => r.includes('the lamp'))]).toEqual([['hut'], true]);
   });
   it('is said by nobody asleep, nor whose tongue is held, nor of where the company has been', async () => {
-    for (const more of ['Initially Assert asleep(ned).', 'Initially Assert holdsTongue(ned).', 'Initially Assert been(party, mill).']) {
-      const t = await Troubled.start(more);
-      await t.play('To the green', 'Wait a while');
-      expect([more, Troubled.knows(t)]).toEqual([more, []]);
-    }
-  });
-  // It is known of them (Perceptions.how), as anything told is: never as a thing the company saw for itself.
-  it('is known by whoever told of it, never as a thing seen', async () => {
-    const t = await Troubled.start(), facts = (relation: string) => t.campaign.world.related(relation, 'party')
-      .filter(r => r.args.includes('t__mill_told')).map(r => r.args);
+    const t = await Troubled.start('Initially Assert asleep(ned).');
+    const now = (kind: 'assert' | 'retract', name: string, ...args: string[]) => t.campaign.commitWorld(
+      t.world.apply([{ kind, call: ModuleWriter.call(name, ...args) }]));
+    const known: string[][] = [];
+    const heard = async () => { await t.play('Wait a while'); known.push(Troubled.knows(t)); };
     await t.play('To the green');
-    expect([facts('toldBy'), facts('witnessed')]).toEqual([[['party', 't__ned', 't__mill_told']], []]);
+    await heard();
+    now('assert', 'holdsTongue', 't__ned'); now('retract', 'asleep', 't__ned');
+    await heard();
+    now('assert', 'been', 'party', 't__mill'); now('retract', 'holdsTongue', 't__ned');
+    await heard();
+    now('retract', 'been', 'party', 't__mill');
+    await heard();
+    expect(known).toEqual([[], [], [], ['mill']]);
   });
 });

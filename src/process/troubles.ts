@@ -2,11 +2,13 @@ import { EntityIndex, ModuleWriter, Spatial, type Entity, type Objective } from 
 import { InstalledBy } from '../installed-by';
 import { ProcessNeeds } from './process-needs';
 import type { ProcessSource, ProcessView } from './process-view';
+import { Ways } from './ways';
 
 // The troubles near where the company stands (OR-11113): those somebody has brought up to it unasked
 // (data/rules/bonds.kyr), and the small stories open here. The small and near come first, then the far. In one of the
 // adventures' own places there are none: what is theirs comes first there.
-// here: an open story's own; told: brought up in the town the company is in still; known: brought up elsewhere.
+// here: an open story's own, or one told of here, at its door; told: brought up in the town the company is in still;
+// known: brought up elsewhere.
 export type TroubleNear = 'here' | 'told' | 'known';
 // Each is worked out as it is asked of, and only for whom: a story's places want all it waits on, and that an index of
 // every rule and act of the module, fifty of a first frame's milliseconds, made for a company that held no aim to put
@@ -36,7 +38,25 @@ export class Troubles {
     const by = InstalledBy.of(aim);
     if (this.campaign) { this.told ??= Troubles.broughtUp(this.campaign, this.here); }
     return by && this.situations.some(s => s.installation === by && this.open(s)) ? 'here'
-      : aim.toward?.map(p => this.told?.get(p)).find(t => !!t);
+      : aim.toward?.map(p => this.told?.get(p)).find(t => !!t) ?? (this.doored(aim) ? 'here' : undefined);
+  }
+  // Whether it is of what somebody standing here has told the company, and a way from here goes straight into where it
+  // leads. Told at the gates of Undley House of the lights in it, a company had been led in at them to look for a lost
+  // sister, or away to the fallen stones, and the lights were nowhere on the page (OR-13855).
+  private doored(aim: Objective): boolean {
+    const { world: w, module } = this.campaign ?? {};
+    if (!w || !module || !aim.toward?.length || !w.relates('toldBy')) { return false; }
+    const told = Troubles.known(module, aim).some(f => w.related('toldBy', 'party')
+      .some(({ args: [, who, fact] }) => fact === f && w.one('at', who!) === this.here));
+    if (!told) { return false; }
+    const byId = EntityIndex.of(module.entities).byId;
+    return Ways.from({ world: w }, this.here).some(({ to }) =>
+      Spatial.ancestry(byId, to).some(e => aim.toward!.includes(e.id)));
+  }
+  // The facts an aim rests on the company knowing.
+  private static known(module: ProcessSource['module'], aim: Objective): string[] {
+    return ProcessNeeds.parts(module, aim.when).flatMap(p => p.kind === 'call' && p.name === 'knows'
+      && p.args[0] === 'party' ? [p.args[1]!] : []);
   }
   private static broughtUp({ world: w, module }: ProcessSource, here: string): Map<string, 'told' | 'known'> {
     const byId = EntityIndex.of(module.entities).byId, out = new Map<string, 'told' | 'known'>();
@@ -54,9 +74,7 @@ export class Troubles {
   static unsought({ world: w, module, playerActor = 'party' }: ProcessSource, aim: Objective): string[] {
     if (!w.relates('bringsUp') || !w.relates('seeks')) { return []; }
     const { byId } = EntityIndex.of(module.entities);
-    const facts = ProcessNeeds.parts(module, aim.when).flatMap(p => p.kind === 'call' && p.name === 'knows'
-      && p.args[0] === 'party' ? [p.args[1]!] : []);
-    const brought = facts.filter(f => w.related('bringsUp').some(({ args: [who, fact] }) => fact === f
+    const brought = Troubles.known(module, aim).filter(f => w.related('bringsUp').some(({ args: [who, fact] }) => fact === f
       && w.related('leadsTo', f).some(r => this.ground(byId, r.args[1]) !== this.ground(byId, w.one('at', who!)))));
     return brought.some(f => w.test(ModuleWriter.call('seeks', playerActor, f))) ? [] : brought;
   }
