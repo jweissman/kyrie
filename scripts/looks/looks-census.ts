@@ -1,4 +1,5 @@
 #!/usr/bin/env bun
+import '../../src/boot/preload';
 import { SiteBuild } from '../../src/cli/site-build';
 import { MonoBrowser } from '../../test/support/mono-browser';
 import { Ratchets } from '../ratchet-ledger';
