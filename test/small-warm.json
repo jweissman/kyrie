@@ -1596,7 +1596,7 @@
     "test/small/place-words.test.ts": 81,
     "test/small/scripts-booted.test.ts": 115,
     "test/small/building-records.test.ts": 1,
-    "test/small/country-map-notes.test.ts": 19,
+    "test/small/country-map-notes.test.ts": 21,
     "test/small/road-signed-where-it-is.test.ts": 142,
     "packages/kyr-cartographer/test/structure-plan.test.ts": 116
   }

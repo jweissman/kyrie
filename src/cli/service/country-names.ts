@@ -4,9 +4,10 @@ import { HexLand, type Pt } from '../../../web/reader/hex-land';
 import { CountryLand } from './country-land';
 import { PlayShares } from './play-shares';
 
-// A place on the map as it is signed and named: what it is, how much of it is known, and the numbers of its notes.
+// A place on the map as it is signed and named: what it is, how much of it is known, the numbers of its notes, and
+// whether it is a way into another country (gate).
 export interface Signed extends Pt {
-  id: string; name: string; sign: string; town: boolean; state: Knowing; notes: number[];
+  id: string; name: string; sign: string; town: boolean; state: Knowing; notes: number[]; gate?: boolean;
 }
 type Box = [number, number, number, number];
 type Set = { lines: string[]; x: number; y: number; anchor: 'start' | 'end' | 'middle'; box: Box };
@@ -16,6 +17,8 @@ interface Style { size: number; at: 'town' | 'place' | 'told' | 'wild'; gap: num
 // a phone as on a desk, so the map is named twice, and the page shows the one that fits it. A town is always named; a
 // place where its name crosses no other, those best known first. scale: the pixels a unit of the map is shown at.
 export class CountryNames {
+  // How many of the ways into other countries are named, of those only told of.
+  private static readonly ways = { desk: 8, phone: 4 };
   private readonly taken: Box[] = [];
   private readonly r: number;
   constructor(private readonly box: Box, private readonly scale: number, private readonly narrow: boolean) {
@@ -28,11 +31,25 @@ export class CountryNames {
       || Number(!!b.notes.length) - Number(!!a.notes.length) || rank.indexOf(a.state) - rank.indexOf(b.state) || Number(a.sign === 'way') - Number(b.sign === 'way'));
     for (const p of order) { this.take(p, p.town && p.state !== 'heard' ? 20 : this.radius(p) + this.px(1)); }
     const you = here && this.you(here);
-    const names = order.flatMap(p => this.named(p));
+    const names = this.names(order, here);
     const signs = order.filter(p => !p.town || p.state === 'heard').reverse().map(p => this.sign(p));
     return `<g class="${this.narrow ? 'narrow' : 'wide'}">${[...zones.flatMap(z => this.wild(z)), ...signs, ...names,
       ...order.map(p => this.numbers(p)), you ?? ''].join('')}</g>`;
   }
+  // Every place's name that finds room; but of the ways into other countries only told of, those with a note, and then
+  // the few nearest the company, after all the rest: some thirty of them had lain about Marshfen and hidden the land.
+  private names(places: readonly Signed[], here?: Pt): string[] {
+    const told = places.filter(p => p.gate && p.state === 'heard'), bare = new Set(told.filter(p => !p.notes.length));
+    const names = places.filter(p => !bare.has(p)).flatMap(p => this.named(p));
+    let left = CountryNames.ways[this.narrow ? 'phone' : 'desk'] - (told.length - bare.size);
+    for (const p of [...bare].sort((a, b) => CountryNames.apart(a, here) - CountryNames.apart(b, here))) {
+      const name = left > 0 ? this.named(p) : [];
+      for (const n of name) { names.push(n); }
+      left -= name.length;
+    }
+    return names;
+  }
+  private static apart(p: Pt, q?: Pt): number { return q ? Math.hypot(p.x - q.x, p.y - q.y) : 0; }
   private take(p: Pt, r: number): void { this.taken.push([p.x - r, p.y - r, p.x + r, p.y + r]); }
   private radius(p: Signed): number {
     return p.state === 'heard' && !HexLand.kinds.has(p.sign) || p.state === 'unknown' ? this.r * .62 : this.r;

@@ -39,6 +39,7 @@ export class CountryMap {
   // one walked has its milestone.
   private static signed(region: RegionChart, marks: readonly Mark[], notes: readonly Numbered[]): Signed[] {
     const land = region.land!, roads = new Set(land.marks.filter(m => land.roads[m.id] && !m.sign).map(m => m.id));
+    const gates = new Set(land.marks.filter(m => m.sign === 'gate').map(m => m.id));
     const rank = ['visited', 'seen', 'heard', 'unknown'], on = new Map<string, number>();
     const order = [...marks].sort((a, b) => Number(b.town) - Number(a.town)
       || rank.indexOf(a.state) - rank.indexOf(b.state));
@@ -47,8 +48,9 @@ export class CountryMap {
       if (!of.length && (n > 5 || roads.has(m.id) && m.state === 'heard')) { return []; }
       on.set(cell, n + 1);
       const turn = Math.PI / 180 * (n * 72 + 18), far = n ? 19 : 0;
-      return [{ id: m.id, name: m.name, sign: roads.has(m.id) ? 'stone' : m.sign === 'gate' ? 'way' : m.sign, town: m.town,
-        state: m.state, notes: of, x: m.x + Math.cos(turn) * far, y: m.y + Math.sin(turn) * far }];
+      return [{ id: m.id, name: m.name, sign: roads.has(m.id) ? 'stone' : m.sign === 'gate' ? 'way' : m.sign,
+        town: m.town, state: m.state, notes: of, gate: gates.has(m.id),
+        x: m.x + Math.cos(turn) * far, y: m.y + Math.sin(turn) * far }];
     });
   }
   private static box(points: readonly Pt[]): [number, number, number, number] {
