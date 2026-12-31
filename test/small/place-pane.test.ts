@@ -61,7 +61,7 @@ describe('the painted place at rest', () => {
   });
   it('holds a long telling to eight lines on a phone, read in its own room, the painting and the rows left standing', () => {
     expect(rule('.world-page.scale-scene', upright)).toContain('--told-max: 8lh');
-    expect(rule('.world-page.scale-scene .focus > .glance > .told-col')).toMatch(/max-height: var\(--told-max\);[^}]*overflow: hidden auto/);
+    expect(rule('.world-page.scale-scene .focus > .glance > .told-col')).toMatch(/max-height: min\(var\(--told-max\), var\(--told-fit, 100vh\)\);[^}]*overflow: hidden auto/);
   });
   it('has three sizes of letter and no other', () => {
     const types = [...css.matchAll(/font: var\((--type-[a-z-]+)\)/g)].map(m => m[1]!);
@@ -71,6 +71,17 @@ describe('the painted place at rest', () => {
   it('never cuts a row\'s words: they go on to a second line', () => {
     expect(css).toMatch(/\.choice-row\.choice-row \{ display: block;[^}]*white-space: normal/);
     expect(css).not.toContain('ellipsis');
+  });
+  it('has the same rows and the same three sizes in a talk and at a counter, on the same foot', () => {
+    const talk = readFileSync('web/reader/talk.css', 'utf8').replace(/\/\*[\s\S]*?\*\//g, '');
+    const types = [...talk.matchAll(/font: var\((--type-[a-z-]+)\)/g)].map(m => m[1]!);
+    expect([...new Set(types)].toSorted()).toEqual(['--type-choice', '--type-tell-lead', '--type-title']);
+    // One rule for a row, whichever page it is on: its height, its mark on its edge, its words never cut.
+    for (const part of ['.choice-row.choice-row { display: block;', '.choice-row.choice-row > .row-mark { left: 0; }',
+      '.choice-row.choice-row > .row-label { display: inline;']) {
+      expect(css).toContain(`:is(.world-page.scale-scene .focus [data-slot="menu"], .talk .answer)\n  ${part}`);
+    }
+    expect(talk).toMatch(/justify-content: flex-end;[^}]*calc\(var\(--safe-b\) - 14px\) 0; \}/);
   });
   it('says its name over what is told, and neither the day, the weather, the coin nor the food', async () => {
     const { t, titles } = await played();

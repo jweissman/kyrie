@@ -16,7 +16,6 @@ import { HexHeld } from './hex-held';
 import { News } from './news';
 import { SaidLine } from './said-line';
 import { Act, type Draw } from './stage/act';
-import { PlaceMark } from './stage/place-mark';
 import { SceneRail } from './stage/scene-rail';
 import { SkySense } from './stage/sky-sense';
 import { Scrolled } from './stage/scrolled';
@@ -59,7 +58,7 @@ export class AsideView {
       <GameMark.View app={app} within />
       <header className="aside-head">
         {shown.when && <p className="aside-when"><b>{shown.when.hour}</b>{AsideView.words(shown.when.day)}</p>}
-        {shown.where && <p className="aside-where"><PlaceMark.View app={app} />{AsideView.words(shown.where)}</p>}
+        {shown.where && <p className="aside-where">{AsideView.words(shown.where)}</p>}
         {play && <SkySense.View instruments={app.state.frame?.leaf.instruments} />}</header>
       <AsideView.In at={AsideView.at(app)} parts={`${shown.members.length}:${shown.facts.length}:${shown.floor?.id}:${!!shown.hex}:${!!shown.aim}`}>
         {play && <div onClick={taken}><SceneRail.Menu app={app} /></div>}
