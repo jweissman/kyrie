@@ -1,8 +1,16 @@
-import { ModuleWriter, type Change, type Module, type World } from 'kyr-lang';
+import { ModuleWriter, type Change, type Module, World } from 'kyr-lang';
 
 // Surveys are records of actual finds, not a second quest interpreter. New installations extend the same
 // knowledge, route and objective contracts as authored adventures; no stock of prewritten quests is consumed.
 export class VenturingSurveys {
+  // The surveys that come of what a country declares alone, with no game begun in it (Composing): written into its
+  // module as add writes them. A world is made of its first changes only where a guild's range is declared.
+  static declared(module: Module): Change[] {
+    if (!module.initial.some(c => c.kind === 'assert' && c.call.name === 'guildRange')) { return []; }
+    const had = module.initial.length;
+    this.add(module, new World(module).apply(module.initial, true));
+    return module.initial.slice(had);
+  }
   static add(module: Module, world: World): World {
     if (!world.relates('guildSurvey')) { return world; }
     const areas = [...new Set(world.related('guildRange').map(range => range.args[1]!))];
@@ -10,6 +18,9 @@ export class VenturingSurveys {
     const entities = new Map(module.entities.map(entity => [entity.id, entity]));
     const changes: Change[] = [];
     const surveyed = new Set(world.related('guildSurvey').map(survey => survey.args[1]!));
+    // What is handed over or used up as the world begins lies nowhere, whether that is done yet or only declared.
+    const gone = new Set(['handed', 'usesUp'].filter(name => world.relates(name))
+      .flatMap(name => world.related(name).map(call => call.args[0]!)));
     const objectives = new Set(module.objectives?.map(objective => objective.id));
     const locations = [...world.related('at'), ...world.related('inside').flatMap(call => {
       const place = world.one('at', call.args[1]!);
@@ -18,7 +29,7 @@ export class VenturingSurveys {
     for (const location of locations) {
       const id = location.args[0]!, place = location.args[1]!;
       const item = entities.get(id), destination = entities.get(place);
-      if (item?.type !== 'item' || !destination?.space || surveyed.has(id)
+      if (item?.type !== 'item' || !destination?.space || surveyed.has(id) || gone.has(id)
         || !world.test(ModuleWriter.call('guildFind', id))
         || !areas.some(area => world.test(ModuleWriter.call('within', place, area)))
         || world.test(ModuleWriter.call('forSale', id)) || world.test(ModuleWriter.call('recovered', id))) { continue; }

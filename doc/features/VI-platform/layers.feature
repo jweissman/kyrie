@@ -2085,9 +2085,10 @@ Feature: Architecture and layers
       (scripts/story-graph/composed-worlds.ts) | a review the owner passed on, 30 December (asks/2026-12-30-two-reviews.md; DR-637)
     How: CampaignAssembly gives what it composed (declarations, first changes, order, what is held back, where each came from) as
       a value; the graph reads it, and a campaign goes on from the same. Acceptance: the five kept lives the same.
-      Done, 31 December: what an installation declares is joined with no world read (JoinedDeclarations), and its coming into
-      a world is apart (ModuleInstallations.enter). Next the fold that gives each step, then the graph. None of the 75 campaigns, nor the two
-      drawn worlds counted (s0, kite), asks a role's condition or makes a survey as it is composed: the fold's spec plants one of each
+      Done, 31 December: the fold (Composing, test/composing). It says what a module's roles ask, and asks nothing: the
+      game asks as the module comes in, and may refuse it, so the graph is to list each as not yet asked. Surveys come of
+      what is declared alone. Composing ahead makes no start sooner (kite's first frame the same step by step, some 2%
+      slower with the whole composed first), so it is for the graph, not for speed. Next the graph reads it
     Status: open (30 Dec)
     When: M22-beta, Instruments
 

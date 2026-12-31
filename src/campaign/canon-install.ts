@@ -4,8 +4,7 @@ import type { Dated } from './campaign-types';
 import type { Module, VocabularyContext } from 'kyr-lang';
 import { FictionalTime } from '../time/fictional-time';
 import { ModuleCanon } from './module-canon';
-import { ModuleInstallations } from './module-installations';
-import type { InstalledInstance } from './installed-instance';
+import type { ModuleDraft } from './module-namespace';
 import type { OwedChecks } from './owed-checks';
 
 // A world as the canon is installed into it: what it has installed, what it could not take, and how it takes more.
@@ -25,12 +24,11 @@ export class CanonInstall {
   static readonly refused = 'The canon (data/imbar) could not be installed in this world';
   // The canon alone, as the base the first module of a campaign is installed on; nothing, for a source without one.
   // Never for a campaign of a setting of its own ("canon": false: BX-01, the setting/framework boundary).
-  static async first(at: { seed: string; vocabulary: VocabularyContext; owed?: OwedChecks }, source: BundleSource,
-    manifest?: CampaignManifest): Promise<InstalledInstance | undefined> {
-    const { vocabulary } = at;
-    if (manifest?.canon === false || !await ModuleCanon.declarations(source, vocabulary)) { return undefined; }
-    const draft = await ModuleBundle.load(ModuleCanon.request(source), at, source);
-    return ModuleInstallations.prepare(undefined, draft, 0, false);
+  static async draft(at: { seed: string; vocabulary: VocabularyContext; owed?: OwedChecks }, source: BundleSource,
+    canon?: false): Promise<{ request: BundleRequest; draft: ModuleDraft } | undefined> {
+    if (canon === false || !await ModuleCanon.declarations(source, at.vocabulary)) { return undefined; }
+    const request = ModuleCanon.request(source);
+    return { request, draft: await ModuleBundle.load(request, at, source) };
   }
   // What a campaign's state keeps of its manifest as it begins: its date, its night, and whether it is of a setting
   // of its own (kept, so that no module installed into it later, nor its save, brings the canon in).

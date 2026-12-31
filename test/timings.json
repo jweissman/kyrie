@@ -3222,6 +3222,7 @@
     "test/week-page.test.ts": 13,
     "test/queens-weight.test.ts": 5300,
     "test/failing-brings.test.ts": 900,
-    "test/more-countries.test.ts": 301894
+    "test/more-countries.test.ts": 301894,
+    "test/composing.test.ts": 3170
   }
 }
