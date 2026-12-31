@@ -2008,6 +2008,18 @@ Feature: Fights that cost
     In: Conflict › Going in unseen
     Test: says on its row that failing means a fight, and how hard a one
 
+  @OR-14142 @P2 @requirement
+  Scenario: The fires of a hall burn, by a small language of substances, shapes and moments
+    Wanted: "a simple pattern language for expressing different elements and conditions"; "we can animate the flames in the
+      braziers" | the owner, 31 December (asks/2026-12-31-a-language-for-effects.md; DR-688)
+    How: from the page's embers (web/reader/ember-field.ts and its lookbook instrument); a page of the lookbook sets every
+      substance against every shape; the arenas' braziers are the first use. Acceptance: fire, smoke and embers are each a line of
+      plain values; the braziers burn with their light moving on the floor, seen near and far; the same key and time draw the
+      same picture; sixteen fires cost under 2 ms a frame at 1280; still where less motion is asked for; nothing flashes
+      (test/small/no-flash)
+    Status: open (31 Dec)
+    When: M22-gamma, Game, before OR-14113
+
   @OR-14113 @P2 @requirement
   Scenario: A spell is seen for what it is, by a few marks that every fight draws
     Wanted: "a small vocabulary of visual primitives driven by resolved combat events"; "this should also help us with

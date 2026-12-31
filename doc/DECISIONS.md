@@ -5685,3 +5685,26 @@ what is there.
 
 [The ask](architecture/mission-22/beta/asks/2026-12-31-the-map-asks-the-world.md). Adds to: DR-663, DR-666, DR-685. Changes:
 DR-667 (the sword no longer waits for the game). Rows: OR-14119, OR-14140, OR-14141.
+
+### DR-688 · An effect is a substance in a shape through its moments, and the braziers burn first · 2026-12-31 · active
+
+The owner, 31 December: "take what we have of the embers and start designing a simple pattern language for expressing different
+elements and conditions"; "a minimal test might just be 'we can animate the flames in the braziers'". The lead's calls, which
+can be taken back:
+
+- **Three short lists make every effect.** A substance says its colours, its grain, how it moves, what light it casts and what it
+  leaves: fire, smoke, embers, frost. A shape says where it is: a ball, a disc, a lance, a cone, a ring. Its moments say when: it
+  gathers, goes, lands, lingers and fades. Any of one list goes with any of the others.
+- **It is written as plain values,** in a line or two, and a new substance is a new line and no new code. Whoever wants a thing no line can
+  say adds one word to the language, and says why.
+- **It is drawn from a key and a time** and nothing else, so any moment of it can be drawn alone, and a run looks the same twice.
+- **The proof is small:** the braziers of the first hall burn, smoke a little and light the floor about them. No attack is drawn
+  before that is good.
+- **Nothing flashes.** Fire wavers slowly, lightning is a shape that fades, and for whoever asks for less motion each is a still
+  picture that is good by itself. No effect wears a colour of the menu's marks as a sign (DR-031).
+- **It costs what is seen:** what is out of view is not worked out, and a hall of sixteen fires keeps its frames.
+
+Trade-off: a language of three lists will not make the one effect that a painter would, and a great spell may want its own hand.
+
+[The ask](architecture/mission-22/beta/asks/2026-12-31-a-language-for-effects.md). Adds to: DR-663, DR-683. Rows: OR-14142,
+OR-14113.
