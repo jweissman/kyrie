@@ -1,4 +1,4 @@
-import { describe, expect, it, spyOn } from 'bun:test';
+import { afterEach, describe, expect, it, mock, spyOn } from 'bun:test';
 import { DangerSense } from '../../src/presentation/danger-sense';
 import { FightBudget } from '../../src/presentation/fight-budget';
 import { Battle } from '../../src/battle';
@@ -10,10 +10,12 @@ import { ItemCatalog } from '../../src/item-catalog';
 // waits on that fight: one gone on from (its turn answered, the fight over, a new game begun) had been reckoned anew
 // with its fighters let go of, and thrown "Invalid combatant" between commands (test/compositions, red main after
 // OR-1451).
+// What a case that fails has put in the place of a reckoning is taken away all the same: the next had been told "new".
+afterEach(() => { mock.restore(); });
 describe('a fight reckoned later', () => {
   it('is not reckoned once the host has gone on from it', async () => {
     const battle = {} as Battle;
-    const known = spyOn(DangerSense, 'known').mockReturnValue({ fresh: false });
+    spyOn(DangerSense, 'known').mockReturnValue({ fresh: false });
     const of = spyOn(DangerSense, 'of').mockImplementation(() => { throw new Error('Invalid combatant'); });
     let moved = 0;
     DangerSense.later(battle, () => { moved++; }, () => false);
@@ -23,12 +25,14 @@ describe('a fight reckoned later', () => {
     DangerSense.later(battle, () => { moved++; }, () => true);
     await new Promise(resolve => setTimeout(resolve, 5));
     expect(moved).toBe(1);
-    known.mockRestore(); of.mockRestore();
   });
   // Whole, it was 1.2 s and up to 3.3 of a mage's fight at the eleventh level, and a press made meanwhile waited for it
-  // (OR-13663): what is asked between two steps is answered between them, and the standing is still told once.
+  // (OR-13663): what is asked between two steps is answered between them, and the standing is still told once. The
+  // clock stands still: a step's eight milliseconds were gone after one fight of three on a runner with much to do.
   it('is reckoned a step at a time, and gives way to a press between them', async () => {
-    const known = spyOn(DangerSense, 'known').mockReturnValue({ fresh: false });
+    const at = performance.now();
+    spyOn(performance, 'now').mockReturnValue(at);
+    spyOn(DangerSense, 'known').mockReturnValue({ fresh: false });
     let left = 8, moved = 0;
     const of = spyOn(DangerSense, 'of').mockImplementation(() => {
       for (; left; left--) { FightBudget.play(); }
@@ -39,7 +43,6 @@ describe('a fight reckoned later', () => {
     expect(pressed).toBe(5);
     for (let i = 0; i < 20 && !moved; i++) { await new Promise(resolve => setTimeout(resolve, 1)); }
     expect([left, moved, of.mock.calls.length]).toEqual([0, 1, 3]);
-    known.mockRestore(); of.mockRestore();
   });
 });
 
