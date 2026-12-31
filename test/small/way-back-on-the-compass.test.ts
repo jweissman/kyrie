@@ -8,6 +8,7 @@ import { Compass } from '../../src/presentation/compass';
 import { MenuTree } from '../../src/frame/menu-tree';
 import { PlaceQuestion } from '../../src/frame/place-question';
 import { WayOut } from '../../src/frame/way-out';
+import { WaysRow } from '../../src/frame/ways-row';
 import { TerminalPlace } from '../../src/cli/terminal-place';
 import type { Frame } from '../../src/creation/protocol';
 import { MenuCensus } from '../support/menu-census';
@@ -101,6 +102,7 @@ describe('the way back and the person lens', () => {
     expect([marks.length > 2, acts.size > 4]).toEqual([true, true]);
     expect(marks.flatMap(m => m.command ? [m.command] : []).filter(c => acts.has(c) || !/^focus:/.test(c))).toEqual([]);
   });
+  // With the rest a turn away, two ways and no aim: the way out is one press further, among the ways (OR-13760).
   it('keeps the whole way out when the last slot belongs to the step back (OR-10337)', async () => {
     const t = await Tiny.start(yard, { pages: true, horizon: ['probing'] });
     const f = MenuTree.framed({ screen: t.screen, leaf: t.leaf } as Frame);
@@ -114,14 +116,16 @@ describe('the way back and the person lens', () => {
     const first = asked(frame, 0);
     expect(first.rows).toHaveLength(4);
     expect(first.rows.at(-1)?.id).toBe(PlaceQuestion.wayCame);
-    expect(first.rows.filter(c => c.command === out.command)).toHaveLength(1);
-    expect(menu(drawn(frame, 0))).toContain('Out to the green');
-    // Give the displaced third row the aim. It must now survive beside both ways.
+    const ways = MenuTree.question(frame, { kind: 'place', asking: WaysRow.id }).place!;
+    expect(first.rows.filter(c => c.id === WaysRow.id)).toHaveLength(1);
+    expect(ways.rows.filter(c => c.command === out.command)).toHaveLength(1);
+    expect(ways.rows.map(c => c.label)).toContain('Out to the green');
+    // Give the displaced third row the aim. It must now survive beside the ways.
     const held = MenuTree.kept(frame), id = primary[2]!.choice;
     const witness = { id, aspects: ['undertaking'], kind: 'choice' } as unknown as Witness;
     const marks = { ...held.marks, led: { ...held.marks.led, [id]: [Fold.step(id, [witness])] } };
     const gilded = PlaceQuestion.of({ ...frame, menu: { ...held, marks } })!;
-    expect(gilded.rows.map(c => c.id)).toEqual([first.rows[0]!.id, id, out.command, PlaceQuestion.wayCame]);
+    expect(gilded.rows.map(c => c.id)).toEqual([first.rows[0]!.id, id, WaysRow.id, PlaceQuestion.wayCame]);
   });
   it('is the way the company came into a site, on the first page', async () => {
     const t = await Tiny.start(yard, { pages: true, horizon: ['probing'] });

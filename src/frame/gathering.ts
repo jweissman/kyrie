@@ -11,6 +11,7 @@ import { QuestionPages } from './question-pages';
 import type { RestingPage } from './resting-page';
 import { ThingAsked } from './thing-asked';
 import { TimeRow } from './time-row';
+import { WaysElse } from './ways-else';
 import { WaysRow } from './ways-row';
 
 // Several rows of the rest, and the one that would ask for them: a thing's look, or a row of its own (GatheredRow).
@@ -49,6 +50,36 @@ export class Gathering {
       if (this.pages(page, to) <= 2) { break; }
     }
     return to;
+  }
+  // A place of two pages has four rows and the turn to the second, a fifth (DR-267, OR-13760). Where none of the four
+  // asks for more, and two of them are ways, those behind More ways… make it a place there (WaysElse). The aim's way
+  // keeps its row, and so does whatever stays. Where only one may be put off, or there is nothing but ways (a
+  // crossroads, a passage), it goes to the rest: three rows, the turn being the fourth.
+  static turned(page: RestingPage, seats: Seats): Seats {
+    const { frame: { screen }, came, room } = page, { pages, chain } = PlaceRest.pages(page, seats);
+    if ((screen.engaged && !screen.warned) || chain < 2) { return seats; }
+    // With whom the page has just told of in the places the four leave empty, as its first page has them.
+    const by = new Gathering(page, seats), near = pages[0]!.rows.filter(c => !seats.four.includes(c));
+    const at = by.off(seats, near, rows => ({ four: [...seats.four, ...rows] }));
+    return at.four.length < room || [...at.four, ...came ? [came] : []].some(c => WaysElse.more(c)) ? seats
+      : new Gathering(page, at).turning() ?? seats;
+  }
+  // As few of its own ways as leave the turn a place, and with them every way past the four: no more than have room
+  // beside the turn on the page they are asked for by. None that is not yet taken is put off to the rest (OnwardRows).
+  private turning(): Seats | undefined {
+    const { page, at } = this, rows = [...at.four, ...page.came ? [page.came] : []], mine = this.goes(rows);
+    const rest = PlaceRest.past(page, at), ways = this.goes(rest);
+    const may = this.goes(at.four).filter(c => this.gives(c, at));
+    if (!may.length || mine.length < WaysRow.fewest) { return undefined; }
+    const off = may.slice(-Math.max(1, WaysRow.fewest - ways.length)), all = WaysRow.once([...off, ...ways]);
+    const gathered = WaysRow.near(all, this.onward(all), false), many = gathered?.length ?? 0;
+    const crossing = mine.length === rows.length && rest.every(c => ways.includes(c) || TimeRow.is(c));
+    if (gathered && !crossing && many >= WaysRow.fewest && many < QuestionPages.acts) {
+      return this.seated(at, off, gathered);
+    }
+    const last = may.findLast(c => !this.onward([c]).length);
+    return last && { ...at, four: at.four.filter(c => c !== last), bumped: [last, ...at.bumped], turn: true,
+      promoted: Math.min(at.promoted, at.four.indexOf(last)) };
   }
   // Whether any row that the page leads with for a reason may give its place, where all of them are put off: where none
   // may, the place would be tried over again as it was with them kept (OR-13486: the green of a village, of thirty-five
@@ -200,14 +231,18 @@ export class Gathering {
     const gathered = WaysRow.near(laid.gathered, this.onward(laid.gathered),
       (page.frame.leaf.glance?.onward?.length ?? 0) > WaysRow.most);
     if (!gathered) { return undefined; }
-    const { off } = laid, row = WaysRow.row(gathered), first = at.four.findIndex(c => off.includes(c));
+    return this.whole(this.seated(at, laid.off, gathered));
+  }
+  // The row that asks for these in the place of those of the four it puts off, and the places left filled.
+  private seated(at: Seats, off: readonly Choice[], gathered: Choice[]): Seats {
+    const { page } = this, row = WaysRow.row(gathered), first = at.four.findIndex(c => off.includes(c));
     const four = at.ways.length ? at.four.map(c => (c.id === WaysRow.id ? row : c))
       : [...at.four.filter(c => !off.includes(c)), row];
     const to = this.off({ ...at, bumped: [...off, ...at.bumped] }, gathered, () => ({ four, ways: [],
       asks: { ...at.asks, [WaysRow.id]: gathered },
       promoted: Math.min(at.promoted, first < 0 ? four.indexOf(row) : first) }));
-    return this.whole(this.off(to, this.near(to, page.room - four.length),
-      near => ({ four: four.flatMap(c => (c === row ? [...near, row] : [c])) })));
+    return this.off(to, this.near(to, page.room - four.length),
+      near => ({ four: four.flatMap(c => (c === row ? [...near, row] : [c])) }));
   }
   // The one row left past the four is no page of its own, where a way among them that nothing leads may be the last
   // behind More ways… for it: Wait… had been turned to alone (OR-13415).

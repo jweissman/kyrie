@@ -1152,11 +1152,6 @@ Feature: The Spectrum: the player descaled, a rendering option
     Status: open (30 Dec)
     When: M22-beta, Game
 
-  Scenario: says the hour in its console line in play, and never what kind of page it is
-    Spec: test/features/interface/spectrum-frame.pin.test.ts
-    In: Interface › The Spectrum's frame
-    Test: says the hour in its console line in play, and never what kind of page it is
-
   Scenario: says Escape only where nothing on the page is pressed to go back
     Spec: test/features/interface/spectrum-keys-line.pin.test.ts
     In: Interface › The Spectrum's keys said whole
@@ -1187,8 +1182,39 @@ Feature: The Spectrum: the player descaled, a rendering option
     How: as a page is asked with a row kept for owed speech (PlaceQuestion.of, reserved); the session told that its client
       lists no lenses, as it is told of a lens (PlaySession.lens), so that the question stays the engine's. It puts one act
       in four a press further off in the dress played fastest, which is to be weighed
-    Status: open (30 Dec)
+    Spec: test/small/place-rows-gathered.test.ts
+    In: the ways of a place of more rows than two pages hold
+    Test: has the turn to the rest on its own page, for a client with no lenses, and never as a fifth row
+    Status: closed (31 Dec, ways-in-1231), as the lead then had it: not three acts and the turn, but where two or more of
+      the four are ways and none of the four asks for more, the ways are gathered behind More ways… with "Something else…"
+      among them (Gathering.turned, WaysElse). The way the aim leads by keeps its row, and a place with nothing but ways
+      keeps its ways, the turn its fourth. In five lives of Tethys, 101 pages at rest, those of five rows fell from 49 to
+      5, and the 81 moves the lives made cost the presses they had, 86; of the 354 acts that stood on a first page 61 are
+      one press further. In four lives of the reference game, 225 pages, they fell from 144 to 77, and 164 moves cost no
+      press more. The rest of them are OR-13763. The quiet row to how one stands (DR-630) is not counted in these: it
+      stands under four on 27 more of the 101 pages
     When: M22-beta, Game
+
+  @OR-13763 @P2 @requirement
+  Scenario: A place in the Spectrum with one way to spare has four rows too
+    Wanted: Of the pages at rest in four lives of the reference game 77 in 225 have five rows still, and in five lives of
+      Tethys 5 in 101: no two of their rows may be gathered, for one way alone may give its place, the rest being the
+      aim's, a danger's, whoever has something new, or a way not yet taken. Acceptance: no place at rest has a fifth row,
+      and no common journey costs more than one press more | the Instruments builder, 31 December (DR-267, OR-13760)
+    How: the turn behind the row that gives its place, whatever that is; or the step back gathered with the one way, which
+      would mend about a fifth of them and put the way back one press off
+    Status: open (31 Dec)
+    When: M22-beta, Game
+
+  @OR-13764 @P3 @defect
+  Scenario: A place in the Spectrum has a way to wait
+    Wanted: Where a place's four rows leave only the wait over, it has no page (OR-12096) and is had by the time mark, which
+      the Spectrum does not draw: where More ways… is one of the four the wait is among them (WaysElse), and where it is
+      not nothing on the page waits, but for the key | the Instruments builder, 31 December, reading the four lives of
+      OR-13760
+    How: a row of the page of how one stands (StandingPage), which every place comes to
+    Status: open (31 Dec)
+    When: M22-beta, Instruments
 
   Scenario: leaves the line over them, in a fight, all the room there is under the rows
     Spec: test/features/interface/spectrum-keys-line.pin.test.ts

@@ -12,12 +12,14 @@ import { WayBack } from './way-back';
 // The page's rows as the passes leave them: the four, those put off them, the rest, how many of the four stand as the
 // offer has them (Laid); what is given to a danger here, which gives its place to nothing (held), and the pages its
 // counted row turns to (danger); the ways on that More ways… turns to (ways); and, where the place has more rows than
-// two pages hold, by the id of each row that asks for others, the rows it asks for one of (asks: Gathering).
-export interface Seats extends Laid { held: Choice[]; danger: Page[]; ways: Choice[]; asks: Record<string, Choice[]> }
+// two pages hold, by the id of each row that asks for others, the rows it asks for one of (asks: Gathering). turn: one
+// place of the four is the turn's to the rest, and no row fills it.
+export interface Seats extends Laid { held: Choice[]; danger: Page[]; ways: Choice[]; asks: Record<string, Choice[]>;
+  turn?: true }
 // One rule of who sits: its name, and the seats as it leaves them, given them as the last left them.
 export interface SeatPass { readonly name: string; of(at: Seats, page: RestingPage): Seats }
 type PassName = 'came' | 'apart' | 'beside' | 'cut' | 'gilt' | 'begun' | 'next' | 'out' | 'danger' | 'prized'
-  | 'works' | 'onward' | 'leaves' | 'gathered';
+  | 'works' | 'onward' | 'leaves' | 'gathered' | 'turned';
 
 // Which rows have the resting page's four places, by one rule after another over the engine's offer (DR-429). Each
 // knows what it seats and what never gives way to it, and nothing of the others; a new claim on the four is a name in
@@ -27,10 +29,10 @@ export class FourSeats {
   // then it is cut to the page's room, and the rest is known. After that every pass takes one place for a claim, a
   // later claim over an earlier one's: the aim's step, an act begun here, what pulls next, the way out, then a danger
   // here, a prize seen here, the act that opens a way from here, and each way on, which counts what is left; then,
-  // where after all of them no row leaves the place, one that does; and last, when what is past them is known, what a
-  // place of more rows than two pages hold gathers.
+  // where after all of them no row leaves the place, one that does; then, when what is past them is known, what a
+  // place of more rows than two pages hold gathers; and last a place for the turn to what is past them.
   static readonly passes: readonly SeatPass[] = this.named('came', 'apart', 'beside', 'cut', 'gilt', 'begun', 'next',
-    'out', 'danger', 'prized', 'works', 'onward', 'leaves', 'gathered');
+    'out', 'danger', 'prized', 'works', 'onward', 'leaves', 'gathered', 'turned');
   static of(page: RestingPage): Seats {
     const four = page.led.map(r => r[0]!);
     return this.passes.reduce<Seats>((at, pass) => pass.of(at, page),
@@ -157,6 +159,8 @@ export class FourSeats {
   }
   // The rows of a place that would else be three pages, behind as few that ask for them as make it two (Gathering).
   static gathered(at: Seats, page: RestingPage): Seats { return Gathering.of(page, at); }
+  // A place among the four for the turn to the rest, which the ways give (Gathering.turned).
+  static turned(at: Seats, page: RestingPage): Seats { return Gathering.turned(page, at); }
   private static named(...names: PassName[]): SeatPass[] {
     return names.map(name => ({ name, of: this[name].bind(this) }));
   }

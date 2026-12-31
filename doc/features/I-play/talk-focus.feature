@@ -352,7 +352,7 @@ Feature: Conversation held to its focus
       turned pages in its first 44 presses (the loop's census, 29 December)
     Spec: test/small/place-rows-gathered.test.ts
     In: the ways to let time pass
-    Test: are no page by themselves beside four rows, the time mark having them; in the dark, with no mark, they are
+    Test: are no page by themselves beside four rows, but had by the time mark or among the ways asked for
     Status: closed (29 December, land-1229-j78): the wait that would have been a page alone is left to the time mark,
       which asks for how long; in the dark, where no mark is drawn, it keeps its page; the same life turns twelve
       pages in 40 presses

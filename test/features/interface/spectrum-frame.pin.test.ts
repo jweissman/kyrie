@@ -149,7 +149,7 @@ describe('Interface › The Spectrum\'s frame', () => {
   // A template of its own, registered by its file (the tarot's table: the owner, 29 November, "Let's get cards in
   // there"): drawn in play before the Spectrum's own, in the one frame, its kind its id, its body laid out in the box.
   // SCENE, FIGHT, BOOK or PAGE stood there, which the page shows by being it (DR-631).
-  // The day stood on all five pages counted and the weather on four (DR-631): both are had on the page of how one stands.
+  // The day stood on all five pages counted and the weather on four (DR-631): both are on the page of how one stands.
   it('says nothing in its console line in play, neither the hour nor what kind of page it is', () => {
     const of = (state: object) => ZxConsole.status({ state, shown: {} } as unknown as ReaderApp);
     expect(of({ phase: 'play', frame: { screen: { clock: 'Day 1, 9:40 a.m.' } } })).toBe('');

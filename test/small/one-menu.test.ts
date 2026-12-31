@@ -39,7 +39,6 @@ describe('the place at rest', () => {
     const framed = MenuTree.framed({ screen: t.screen, leaf: t.leaf } as unknown as Frame);
     const page = (n: number) => ({ ...framed, question: MenuTree.question(framed, { kind: 'place', page: n }) }) as Frame;
     const first = page(0), asked = first.question!.place!;
-    expect(asked.promoted).toBe(4);
     expect(asked.rows).toHaveLength(4);
     // Four, always (OR-8098), and no More… at rest (rule 4): no page turned on; no Back, nowhere to go back to
     // (OR-8198); what the four leave, a lens away.
@@ -47,10 +46,10 @@ describe('the place at rest', () => {
     expect(asked.back).toBeUndefined();
     expect(MenuCensus.unlensed(first)).toEqual([]);
     const drawn = MenuCensus.count(MenuCensus.html(first));
-    expect([drawn.menus, drawn.promoted, drawn.sources]).toEqual([1, 4, { offer: 4 }]);
+    expect([drawn.menus, drawn.rows, Object.values(drawn.sources).reduce((a, b) => a + b, 0)]).toEqual([1, 4, 4]);
     // The rest of the one list four at a time, the lenses' pages: each a menu of four rows at most, under its kinds'
     // headings, Back to the page before and the next page while there is one; nothing folded under anything.
-    const seen = new Set<string>(), headings: string[] = [], labels: string[] = [];
+    const seen = new Set<string>(), headings: string[] = [], labels = asked.rows.map(r => r.label);
     for (let n = 1; n < asked.page.of; n++) {
       const p = page(n), q = p.question!.place!, c = MenuCensus.count(MenuCensus.html(p));
       expect([c.menus, c.promoted, c.rows]).toEqual([1, 0, q.rows.length + q.controls.length]);
@@ -67,12 +66,13 @@ describe('the place at rest', () => {
       q.rows.forEach(r => { seen.add(r.id); labels.push(r.label); });
       headings.push(...(q.groups ?? []).map(g => g.label));
     }
-    // (Both the yard's ways are among the four.)
-    expect([...new Set(headings)]).toEqual(['People here', 'Things here', 'Time', 'Yourself']);
+    // (The dog is among the four; both the yard's ways are behind the fourth of them, More ways…, with the turn to
+    // the rest: OR-13760.)
+    expect([...new Set(headings)]).toEqual(['Things here', 'Time', 'Yourself']);
     expect(page(asked.page.own!).question!.place!.self).toMatchObject({ on: true, command: 'focus:page:0' });
     expect(seen.has(PlaceQuestion.yourself.id)).toBe(true);
     // Every row of the scene, at one flat level, is one of the four or on a page after them.
-    const four = new Set(asked.rows.slice(0, 4).flatMap(r => [r.id, r.command]));
+    const four = new Set(AskedRows.all(framed, asked.rows).flatMap(r => [r.id, r.command]));
     // Its waits by the one row that asks for how long (TimeRow).
     const waits = new Set(MenuTree.question(framed, { kind: 'place', asking: TimeRow.id }).place!.rows.map(r => r.id));
     expect([seen.has(TimeRow.id), waits.size]).toEqual([true, 3]);
@@ -93,9 +93,11 @@ describe('the place at rest', () => {
     const plain = MenuTree.question(framed, { kind: 'place', page: 0 }).place!;
     const pages = [0, 1].map(n => MenuTree.question(framed, { kind: 'place', page: n, owed }).place!.rows);
     const acts = (rows: { command?: string }[]) => rows.filter(r => !/^focus:page:/.test(r.command ?? ''));
-    expect(acts(pages[0]!).map(r => r.command)).toEqual([...plain.rows.slice(0, 3).map(r => r.command), 'focus:on']);
+    // More ways…, by which the rest is had, keeps its place (OR-13760).
+    const put = plain.rows[2]!.command, led = plain.rows.map(r => r.command).filter(c => c !== put);
+    expect(acts(pages[0]!).map(r => r.command).sort()).toEqual([...led, 'focus:on'].sort());
     expect(acts(pages[0]!).length).toBeLessThanOrEqual(4);
-    expect(pages[1]![0]!.command).toBe(plain.rows[3]!.command);
+    expect(pages[1]![0]!.command).toBe(put);
     const ids = pages.flat().map(r => r.id).filter(id => id !== PlaceQuestion.more);
     expect(new Set(ids).size).toBe(ids.length);
   });

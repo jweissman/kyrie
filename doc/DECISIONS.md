@@ -4817,6 +4817,10 @@ be beautiful. The lead's calls, which can be taken back:
 - **The way out is said once there:** the cross, or the row that goes back; "ESC back" where there is neither. The
   console line says nothing in play: SCENE and FIGHT are out, and since 31 December the day and the weather, which stand
   on the page of how one stands.
+- **In the Spectrum "Something else…" is within "More ways…"** (31 December, the lead's ruling; OR-13760): where two or
+  more of a place's four rows are ways and none of them asks for more already, the ways are gathered, in the engine, so
+  that every dress has the same four, and the turn to the rest is among them. The way the aim leads by keeps its own row,
+  and a place with nothing but ways keeps them. (Trade-off: an act in six is a press further off.)
 - **The painted place is one pane in its painting** (31 December, the lead's choice of three drawings, and the Instruments
   builder's calls in it; to be taken back like the rest):
   - the name, what is told and the rows stand on one solid ground in the menu's column, or across the foot of a phone, its

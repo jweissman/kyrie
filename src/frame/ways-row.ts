@@ -23,7 +23,7 @@ export class WaysRow {
   // And on three where a third takes the last of them off the page after: a village's green has six past its first page
   // (its smithy, church, gate and woods, and the two ways out of it).
   static readonly all = 3 * QuestionPages.acts - 2;
-  private static readonly fewest = 2;
+  static readonly fewest = 2;
   // off: the row of the four that gives its place to this one, where none is free; gathered: the ways behind it, every
   // one past the four where they fit or where the ways alone would not make the place two pages (all: Gathering), else
   // so many as do.

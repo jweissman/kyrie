@@ -72,7 +72,7 @@ export interface PlaceAsked {
   // lenses' rest, the question's pages past the four by kind: never among the rows nor a control, drawn by a client
   // with no lenses of its own (the Spectrum, at its rows' foot by the diamond's place, as it lists Yourself).
   lens?: Choice;
-  // The row of the page whose own page that turn stands on, for such a client, and not beside the four (WaysElse).
+  // The row of the page whose own page the turn to the rest stands on, and not beside the four (WaysElse).
   within?: string;
 }
 export interface PersonLens extends Choice { on: boolean }
@@ -196,9 +196,9 @@ export class PlaceQuestion {
   private static asked(frame: Asked, at: number, reserved = 0): PlaceAsked | undefined {
     if (!frame.leaf.glance?.offer || !frame.menu || frame.combat) { return undefined; }
     const page = new RestingPage(frame, frame.menu, reserved), seats = FourSeats.of(page);
-    const asked = this.pager(frame.menu, { ...PlaceRest.pages(page, seats), page: at, promoted: seats.promoted,
-      came: page.came, lensed: page.lensed, asks: seats.asks });
-    return at ? asked : WaysElse.first(asked, seats.asks);
+    const rest = PlaceRest.pages(page, seats), { came, lensed } = page, { asks, promoted } = seats;
+    const asked = this.pager(frame.menu, { ...rest, page: at, promoted, came, lensed, asks });
+    return at ? asked : WaysElse.first(asked, asks, rest.apart);
   }
   // The question's pages turned by the frame's quiet control (OR-8098; the owner, 9 December: "we should _never_
   // show more than four items, even including 'Back' or 'something else...'"): never a row, and never counted in the
@@ -277,7 +277,7 @@ export class PlaceQuestion {
   // column draws them (the Spectrum); and the turn to the lenses' rest (PlaceAsked.lens) and the person lens after them
   // (OR-8198), as such a client lists them.
   static drawn(place: PlaceAsked): Choice[] {
-    return [...place.rows, ...place.controls, ...WaysElse.turn(place), ...place.self ? [place.self] : []];
+    return [...place.rows, ...WaysElse.controls(place), ...WaysElse.turn(place), ...place.self ? [place.self] : []];
   }
   // See more, the page turned on: its command and words, as every client offers it apart from the rows (the terminal's
   // next, the runner's page.next), none where no page is after this one.

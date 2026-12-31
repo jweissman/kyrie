@@ -49,7 +49,8 @@ export class PlaceRest {
   // four rows had turned to "Time ›" for one row more, in each new place of a life that read them (OR-12096).
   static pages(page: RestingPage, seats: Seats):
     { pages: Page[]; chain: number; counted: number[]; apart: Choice[] } {
-    const { frame, menu, room, came } = page, { kept } = seats, { late, rest } = this.behind(page, seats);
+    const { frame, menu, came } = page, { kept } = seats, { late, rest } = this.behind(page, seats);
+    const room = page.room - (seats.turn ? 1 : 0);
     const [time, mine] = (['time', 'yours'] as const).map(k => this.flat(page, kept.filter(c => this.kind(c) === k)));
     // All of it on one page where it fits there. Where it does not, what is done at the place is seated last, so that
     // it puts no way or person off a page (OR-10650).

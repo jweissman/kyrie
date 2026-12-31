@@ -14,8 +14,10 @@ export class StandingRow {
     command: `view:${StandingRow.view}` };
   // What stands after the rows of the page shown: nothing where another page of the place's follows (turned to by a
   // control, a lens or, in the pitch dark, a counted row of the page), on the company's own pages, or on what is asked
-  // in place of the four.
+  // in place of the four; but where the wait is all the rest there is, and stands among the ways asked for (WaysElse),
+  // the quiet row stands after it there.
   static of(place: PlaceAsked, asking = ''): Choice[] {
+    if (asking && place.lens && place.lens.id !== this.turn) { return [this.row]; }
     return asking || place.controls.length || place.lens || place.self?.on
       || place.rows.some(r => r.id === this.turn) ? [] : [this.row];
   }

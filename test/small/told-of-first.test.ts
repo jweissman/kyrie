@@ -43,7 +43,8 @@ const framed = (t: Tiny) => {
 };
 // The same page with nothing told, as its rows were laid out by their kinds alone.
 const untold = (f: Frame, n = 0) => PlaceQuestion.of({ screen: f.screen, leaf: f.leaf, menu: MenuTree.kept(f) }, n)!;
-const turn = (p: PlaceAsked) => PlaceQuestion.drawn(p).find(r => r.id === PlaceQuestion.more)!;
+// The turn to the rest, on the page or within its More ways… (OR-13760).
+const turn = (p: PlaceAsked) => [...p.controls, ...p.lens ? [p.lens] : []].find(r => r.id === PlaceQuestion.more)!;
 // The rows of the pages the first turns on to, in order.
 const past = (first: PlaceAsked, at: (n: number) => PlaceAsked): Choice[] => {
   const from = Number(/\d+$/.exec(turn(first).command!)![0]);

@@ -68,8 +68,8 @@ describe('a wonder in a box here', () => {
       .toEqual(['focus:ask:t__pack#look']);
     const kinds = [...new Set(rest.flatMap(p => (p.groups ?? []).map(g => g.label.split(' ')[0]!.toLowerCase())))];
     expect(kinds.length).toBeGreaterThan(1);
-    // By one name at every place, and in its note by every kind (OR-12258).
-    const turn = PlaceQuestion.drawn(first).find(r => r.id === PlaceQuestion.more)!;
+    // By one name at every place, and in its note by every kind (OR-12258), within More ways… here (OR-13760).
+    const turn = [...first.controls, first.lens!].find(r => r.id === PlaceQuestion.more)!;
     expect([turn.label, kinds.filter(k => !turn.note!.toLowerCase().includes(k))]).toEqual(['Something else…', []]);
     // Nor does the way the company came stand on them again: it is the fourth of the four.
     expect(rows.map(r => r.command)).not.toContain(first.back?.command);

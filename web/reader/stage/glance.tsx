@@ -37,6 +37,7 @@ import { SceneRail } from './scene-rail';
 import { HeldPlace } from '../held-place';
 import { FourWords, type FourAt } from '../../../src/frame/four-words';
 import type { Depth } from '../../../src/frame/row-depth';
+import { WaysElse } from '../../../src/frame/ways-else';
 import { RowDepths } from './row-depths';
 import { SecondLook } from './second-look';
 import type { ToldPart } from '../../../src/frame/scene-told';
@@ -178,7 +179,7 @@ export class GlanceStage {
     // As many as the question leads with: the fourth place may be the way back's (OR-8724).
     const fit = Foreground.fit(GlanceStage.offered(app) ?? GlanceStage.foreground(app, acts), 0);
     const four = asked ? fit.slice(0, asked.promoted) : fit;
-    const controls = asked?.controls ?? [];
+    const controls = asked ? WaysElse.controls(asked) : [];
     if (asked && asked.page.at > 0) {
       return <GlanceStage.Paged app={app} draw={draw} rows={asked.rows} controls={controls} />;
     }

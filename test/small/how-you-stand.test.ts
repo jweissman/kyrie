@@ -10,6 +10,8 @@ import type { Frame } from '../../src/creation/protocol';
 import { MenuTree } from '../../src/frame/menu-tree';
 import { PlaceQuestion } from '../../src/frame/place-question';
 import { StandingRow } from '../../src/frame/standing-row';
+import { TimeRow } from '../../src/frame/time-row';
+import { WaysRow } from '../../src/frame/ways-row';
 import { Typography } from '../../src/presentation/typography';
 import type { CombatScreen, HexDrawn, MemberRow } from '../../src/presentation/screen-types';
 import { ReaderApp, type AppState } from '../../web/reader/reader-app';
@@ -88,12 +90,13 @@ const Walk = {
     if ('place' in at) {
       const q = at.place.question!;
       return ZxPlay.listed(q).map(c => {
-        const page = /^focus:page:(\d+)$/.exec(c.command ?? '');
+        const page = /^focus:page:(\d+)$/.exec(c.command ?? ''), asks = /^focus:ask:(place:kind:.+)$/.exec(c.command ?? '');
         const ask = (focus: object): Frame => ({ ...at.place,
           question: MenuTree.question(at.place, { kind: 'place', ...focus }) }) as Frame;
         return { does: c.command ?? c.id,
           ...c.command === StandingRow.row.command ? { to: { page: StandingPage.of(at.place) } }
           : page ? { to: { place: ask({ page: Number(page[1]) }) } }
+          : asks ? { to: { place: ask({ asking: asks[1] }) } }
             : {} };
       });
     }
@@ -190,8 +193,12 @@ describe('the quiet row to it', () => {
       // What every other client draws is as it was.
       expect(PlaceQuestion.drawn(place).some(c => c.id === StandingRow.id)).toBe(false);
       expect(listed.slice(0, place.rows.length)).toEqual(place.rows);
-      expect(extra).toEqual(n !== last ? [] : [StandingRow.row]);
+      expect(extra).toEqual(n !== last || place.within ? [] : [StandingRow.row]);
     }
+    // Where the last of them has its wait among the ways it asks for, there, after the wait (OR-13760).
+    const asked = MenuTree.question(frame, { kind: 'place', asking: WaysRow.id })!;
+    expect(page(last).place!.within).toBe(WaysRow.id);
+    expect(ZxPlay.listed(asked).slice(-2).map(c => c.id)).toEqual([TimeRow.id, StandingRow.id]);
   });
   it('comes after the last of them in the pitch dark, whose own row turns the page, and is never a second turn', async () => {
     const t = await Tiny.start(cellar, { party, horizon: ['probing'] });

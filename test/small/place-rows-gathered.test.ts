@@ -63,14 +63,14 @@ describe('the ways to let time pass', () => {
   });
   // Of the pages a life that read them all had turned in its first places, every other had held this one row
   // (nuvabefu's mage, 29 December: OR-12096).
-  it('are no page by themselves beside four rows, the time mark having them; in the dark, with no mark, they are', async () => {
+  it('are no page by themselves beside four rows, but had by the time mark or among the ways asked for', async () => {
     const four = green(4, 0), lit = await read(four);
     expect(lit.rows.map(p => p.length)).toEqual([4]);
     expect(lit.all[0]!.controls).toEqual([]);
     expect(lit.all[0]!.others!.map(c => c.label)).toContain('Wait an hour');
     expect(lit.asked({ asking: TimeRow.id }).rows.map(r => r.label)).toContain('Wait an hour');
     const dark = new Pages(await start(four.replaceAll('is room outdoors', 'is room underground')));
-    expect(dark.rows.at(-1)).toContain('Wait…');
+    expect(PlaceQuestion.drawn(dark.asked({ asking: WaysRow.id })).map(r => r.label)).toContain('Wait…');
   });
   // Where a foe stands there is one way only to wait, which the time mark has nothing to ask of (a mage by the nest
   // under s4, 29 December: Stand your ground was on no page and behind no mark).
@@ -80,7 +80,8 @@ describe('the ways to let time pass', () => {
         Lair green. }`, { horizon: ['inhabitants', 'canon'], party: [{ name: 'Sable', raceId: 'human', classId: 'mage' }] });
     await t.play('To the green');
     const { rows } = new Pages(t);
-    expect([rows.map(p => p.length), rows.at(-1)]).toEqual([[4, 1], ['Stand your ground']]);
+    expect(rows.every(p => p.length <= 4)).toBe(true);
+    expect(rows.flat().filter(l => l === 'Stand your ground' || l === 'Wait…')).toEqual(['Stand your ground']);
   });
   // The night sky is one of them, once a night, and no row of its own.
   it('are an hour, the night sky and until first light after dark', async () => {
@@ -161,6 +162,23 @@ describe('the ways of a place of more rows than two pages hold', () => {
     // The page's own rows are the ways alone, as every client that draws the lenses has them.
     expect(ways.rows.map(r => r.id)).not.toContain(PlaceQuestion.more);
   });
+  // Where nothing had asked for more, the turn stood a fifth beside four of the place's own (OR-13760). Two of them
+  // ways: as few as make it a place go behind that row. Nothing but ways, or more than have room by it: three stay.
+  it.each([['two of the four are ways', 2, 3, true], ['one more is past the four', 3, 3, true],
+    ['there is nothing but ways', 6, 0, false], ['more are past the four than it has room for', 6, 1, undefined]] as const)(
+    'leave the turn a place among the four where %s', async (_, ways, things, asks) => {
+      const t = await start(green(ways, things)), none = { promoted: [], rest: [] };
+      const glance = { ...t.glance, lenses: { place: none, things: none } };
+      const at = { screen: t.screen, leaf: { ...t.leaf, glance } } as unknown as Tiny;
+      const first = Pages.asked(at, {}), listed = PlaceQuestion.drawn(first).filter(r => r !== first.self);
+      expect(listed.length).toBeLessThanOrEqual(4);
+      if (asks !== undefined) { expect(listed.some(r => r.id === WaysRow.id)).toBe(asks); }
+      const pages = Array.from({ length: first.page.own ?? first.page.of }, (_, page) => Pages.asked(at, { page }));
+      const behind = first.rows.some(r => r.id === WaysRow.id)
+        ? [0, 1].flatMap(page => Pages.asked(at, { page, asking: WaysRow.id }).rows) : [];
+      const all = new Set([...pages.flatMap(p => p.rows), ...behind].map(r => r.label).filter(l => l.startsWith('To ')));
+      expect(all.size).toBe(ways);
+    });
   // A way gone by at a risk is a row for each who could go first, where it would hurt one of them worse than another
   // (goes-first): the roof-garden had been named three times over, and an attic was a page further for it (the life
   // it was seen in: gold-rounds-c's tazegoze).
@@ -200,12 +218,10 @@ describe('the ways of a place of more rows than two pages hold', () => {
     expect(await first(2, 2)).toEqual([...led, 'Pry the chest open']);
     expect(await first(4, 1)).toEqual([...led, 'More ways…']);
   });
-  it('stay rows of their own where two pages hold them, and where gathering them would not make it two', async () => {
-    for (const [ways, things, held] of [[4, 0, 1], [2, 6, 2]] as const) {
-      const pages = await read(green(ways, things));
-      expect(pages.rows.flat()).not.toContain('More ways…');
-      expect(pages.all.length).toBe(held);
-    }
+  it('stay rows of their own where one page holds them', async () => {
+    const pages = await read(green(4, 0));
+    expect(pages.rows.flat()).not.toContain('More ways…');
+    expect(pages.all.length).toBe(1);
   });
 });
 // OR-13261: a room of a laden company's site was read as six and nine pages, one turned for every three things in it.
@@ -238,7 +254,8 @@ describe('what there is to do at a place of more rows than two pages hold', () =
     expect(small.rows.flat().filter(l => l.endsWith('the desk'))).toHaveLength(3);
     const large = new Pages(await start(placed(3, 1, desk('green', 5)))), [look] = large.all.flatMap(p => p.rows)
       .filter(r => r.id === 't__desk#look');
-    expect([large.all.length, look?.command]).toEqual([2, 'focus:ask:t__desk#look']);
+    expect(large.all.length).toBeLessThanOrEqual(2);
+    expect(look?.command).toBe('focus:ask:t__desk#look');
     expect(large.rows.flat()).not.toContain('More to do here…');
     expect(large.asked({ asking: look!.id }).rows.map(r => r.label))
       .toEqual(['Dust the desk', 'Wax the desk', 'Tip the desk', 'More…']);

@@ -2,6 +2,7 @@ import { describe, expect, it } from 'bun:test';
 import { Tiny } from '../support/tiny';
 import { PlaceQuestion } from '../../src/frame/place-question';
 import { MenuTree } from '../../src/frame/menu-tree';
+import { WaysRow } from '../../src/frame/ways-row';
 import { AskedRows } from '../support/asked-rows';
 import type { Frame } from '../../src/creation/protocol';
 
@@ -33,7 +34,9 @@ const reached = (t: Tiny): Set<string> => {
     const n = next.pop()!;
     if (seen.has(n)) { continue; }
     seen.add(n);
-    const drawn = PlaceQuestion.drawn(MenuTree.question(framed, { kind: 'place', page: n })!.place!);
+    const page = (at: object) => PlaceQuestion.drawn(MenuTree.question(framed, { kind: 'place', ...at }).place!);
+    // The page the ways are asked for on may have the turn to the rest, or to the waits (WaysElse).
+    const drawn = page({ page: n }).flatMap(r => (r.id === WaysRow.id ? page({ asking: r.id }) : [r]));
     for (const r of AskedRows.whole(framed, drawn)) {
       const turn = /^focus:page:(\d+)$/.exec(r.command ?? '');
       if (turn) { next.push(Number(turn[1])); } else if (r.command) { commands.add(r.command); }
