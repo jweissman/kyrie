@@ -6,7 +6,8 @@ import { Tiny } from '../support/tiny';
 // All that can be done to one barred door is behind one row that names it (OR-13762): in Porthalen's market street,
 // "Wrench the padlock's hasp out of the old door" and "Push and pull at the corn-store padlock" were two of the four.
 const yard = (changes: string, aim = '') => `
-  Place yard "the yard" is room outdoors. Place store "the corn-store" is room indoors. Place lane "the lane" is room outdoors.
+  Place yard "the yard" is room outdoors. Place store "the corn-store" is room indoors.
+  Place lane "the lane" is room outdoors.
   Passage door "the store door" is door between yard and store. Passage path "the path" is path between yard and lane.
   Thing lock "the padlock" on door { State fastened blocking "". State open "The padlock hangs open.". ${changes} }
   Observe shut_up near lock of lock when state(lock, fastened) "a padlock hangs on the store door.".
@@ -17,8 +18,8 @@ const ways = `Change wrench "Wrench the hasp out of the door" from fastened to o
 class Yard {
   static async asked(kyr: string, ask?: (rows: PlaceAsked) => string | undefined): Promise<PlaceAsked> {
     const t = await Tiny.start(kyr, { horizon: ['probing'] });
-    const of = (at: { asking?: string }): PlaceAsked => MenuTree.question(MenuTree.framed({ entries: [], screen: t.screen,
-      leaf: t.leaf } as never), { kind: 'place', ...at }).place!;
+    const framed = MenuTree.framed({ entries: [], screen: t.screen, leaf: t.leaf } as never);
+    const of = (at: { asking?: string }): PlaceAsked => MenuTree.question(framed, { kind: 'place', ...at }).place!;
     const first = of({}), asking = ask?.(first);
     return asking ? of({ asking }) : first;
   }
