@@ -916,9 +916,8 @@ One claim of the page's words to a spec: what a line says is the author's to cha
   situation reaches a large part of the suite, and most of it is CI's. A change in a path of its `moving` pattern
   (`data/generation/`, `data/kits/`, `data/rules/`, `data/origins/`, `data/scenarios/` and others) runs the world canary
   (`test/canary.json`) too. Use `--list` here and leave the walks to CI.
-- **Kept traces** (`test/fixtures/traces/`) replay a recorded game step by step with checksums. A change that alters
-  the world underneath without changing where play goes is re-pinned with `bun scripts/trace-repin.ts <trace>`; it
-  refuses where play goes elsewhere.
+- **Kept traces** (`test/fixtures/traces/`) replay a recorded game step by step, held to where it came: a change that
+  alters the world underneath without changing where play goes leaves them as they are.
 - **Led lives** ([workflow.md](workflow.md#led-lives)): `bun scripts/census/met.ts [--moves=n] [seed…]` plays lives led
   by the page alone and lists the foes, things, sites and spells they came upon; the nightly holds it.
 - **The content flow** ([content-flow.md](content-flow.md)): `scripts/support content` reads the things, spells and

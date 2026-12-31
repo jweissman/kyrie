@@ -551,9 +551,8 @@ Saves are gzipped and base64'd (`save-codec.ts`). A save file taken elsewhere is
 
 **Kept traces** are play kept as regression tests: `kyrie play … --keep <name>` or `kyrie keep <transcript.json>
 <name>` writes a file to `test/fixtures/traces` (`src/cli/traces.ts`), and `test/traces.test.ts` plays each again and
-holds it to where it came to. When a change alters every world underneath (a new shared rule) but play arrives at
-the same place, the watch and the words, **re-pin the kept trace** with `bun scripts/trace-repin.ts <trace>`. It
-refuses if play goes somewhere else.
+holds it to the place, the watch and the words it came to. A transcript is kept by its commands, without its steps'
+checksums, so a change to every world underneath (a new shared rule) leaves it green where play comes where it came.
 
 ## 8. Where to look
 

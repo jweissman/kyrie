@@ -324,15 +324,9 @@ rebase each later branch onto the earlier branch's head.
 
 ### Kept traces
 
-[test/traces.test.ts](../../test/traces.test.ts) replays each trace in `test/fixtures/traces` and holds it to where it
-came. A change that alters every world underneath (a new shared rule, a new kept fact) moves the step checksums while
-play still comes where it came.
-
-- `bun scripts/trace-repin.ts <trace>` plays the trace again without its checksums. It writes them only if the trace
-  reaches the same place, watch and words, and it fails (exit 1) if play goes elsewhere.
-- Say "re-pin the kept trace" and record why in the spec's header comment.
-- rebase-register.sh and stack.sh run [traces-repin.sh](../../scripts/landing/traces-repin.sh) on a trace whose
-  checksums both sides moved, and stop only where play goes elsewhere.
+[test/traces.test.ts](../../test/traces.test.ts) replays each trace in `test/fixtures/traces` and holds it to the place,
+the watch and the words it came to. A trace is kept by its commands and no checksum, so a new rule or a new kept fact
+does not turn it red (OR-14016). Where play goes elsewhere on purpose, keep it again and say why in the commit.
 
 ### Contact sheets
 
@@ -615,7 +609,7 @@ mechanism each has.
 | A stack must not delete what main touched lately | reverts-guard.sh in gate.sh |
 | The register's conflicts are resolved by row, never by taking one side | merge-drivers.sh, rebase-register.sh, stack.sh |
 | No test over ten seconds on the push lane; every new spec has a kept time | test-lane.ts, `test/small/push-lane`, `test/small/untimed-held` |
-| A kept trace is re-pinned only where play comes where it came | trace-repin.ts |
+| A kept trace comes to the place, the watch and the words it was kept at | `test/traces` |
 | A live P0/P1 is declared in or out of the slice; row ids never collide | haystack (check:fast) |
 | A met scenario names a real, plain, passing test; every capability keeps a representative | haystack (check:fast) |
 | A row is placed on a real feature; features.json stays in key order | `test/small/register-tickets` |
