@@ -1,0 +1,22 @@
+{
+  "version": 1,
+  "name": "Graveside Manners",
+  "pitch": {
+    "heading": "Graveside Manners",
+    "text": "The Rì's old Crier lies in her own coffin to hear what is said of her, and you have been hired as the mute who stands beside it. Her horn cracks on a lie, her daughter is at the gate, and the Llys has sent for the horn."
+  },
+  "modules": [
+    {
+      "id": "graveside",
+      "bundle": "../adventures/graveside/module.json"
+    }
+  ],
+  "party": [
+    {
+      "name": "Tester",
+      "raceId": "elf",
+      "classId": "ranger",
+      "backgroundId": "hunter"
+    }
+  ]
+}

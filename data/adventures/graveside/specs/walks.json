@@ -1,0 +1,58 @@
+{
+  "hire": [
+    "Say you are nobody",
+    "Ask what it pays",
+    "Take the armband"
+  ],
+  "box": [
+    "^To the yard",
+    "hall door",
+    "Ask what she meant",
+    "Ask about the crock",
+    "Knock twice",
+    "Ask why she is",
+    "Ask what she wants",
+    "Ask about the horn",
+    "Ask who wants"
+  ],
+  "dispatch": [
+    "To the Crier's study",
+    "Look closely",
+    "=until nightH1()",
+    "To the hall"
+  ],
+  "garran": [
+    "Stay mute while Garran",
+    "Talk to Garran",
+    "Ask what the Llys",
+    "Ask whether he will cry",
+    "Ask what he saw",
+    "Put the dispatch"
+  ],
+  "priest": [
+    "Talk to Brother",
+    "Tell him who is in the box",
+    "=until wordsSaid(party)"
+  ],
+  "told": [
+    "Talk to Dame",
+    "Tell her what you think"
+  ],
+  "confess": [
+    "To the Crier's study",
+    "Talk to Garran",
+    "Tell Garran you have read",
+    "Ask whether he would say"
+  ],
+  "brisen": [
+    "=until nightH5()",
+    "To the hall",
+    "Out to the yard",
+    "To the lane",
+    "Talk to Brisen",
+    "Ask who she is",
+    "Ask why she came",
+    "Take her in",
+    "Stay mute while Brisen"
+  ]
+}

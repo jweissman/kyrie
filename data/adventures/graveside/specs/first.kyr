@@ -1,0 +1,144 @@
+// Graveside Manners, played by the labels a player sees. The vigil is counted from the hour the company comes in; the
+// tenth hour is the water-clock's. Checks are made to pass unless a spec says otherwise.
+Module graveside_first "Graveside Manners, its ways and its endings" {
+  Spec hired "the girl at the gate hires whoever comes, and sends them to the box" seed graveside {
+    Play hire.
+    Expect hired(party).
+    Expect no choice "Knock twice on the third board".
+    Play box.
+    Expect knows(party, horn_rule).
+  }
+
+  Spec box_waits_for_privacy "the box speaks only when the hall is empty of family" seed graveside {
+    Play hire, "^To the yard", "hall door", "Ask what she meant", "=until nightH1()".
+    Expect no choice "Knock twice on the third board".
+  }
+
+  Spec truth_needs_three "the Fellgate truth is put together from the dispatch, the crack and the cheese, and not before" seed graveside {
+    Play hire, box, "To the Crier's study".
+    Expect no choice "Put the dispatch, the crack and the cheese together".
+    Play "Look closely", "=until nightH1()", "To the hall", garran.
+    Expect knows(party, fellgate_truth).
+  }
+
+  Spec lid_told "the priest told the truth sits down, and says less about thorough" seed graveside {
+    Roll pass.
+    Play hire, box, dispatch, "=until nightH2()", "Talk to Brother", "Tell him who is in the box", "=until wordsSaid(party)".
+    Expect ebbsKnows(party) and not foundOut(party).
+    Expect told "I had prepared".
+  }
+
+  Spec lid_lied "a lie that holds keeps the lid shut, and the priest says thorough" seed graveside {
+    Roll pass.
+    Play hire, box, dispatch, "=until nightH2()", "Talk to Brother", "Tell him the Dame died of a fever", "=until wordsSaid(party)".
+    Expect ebbsSpared(party) and not ebbsKnows(party).
+    Expect told "buying time".
+  }
+
+  Spec lid_caught "a lie that fails has the priest lift the lid, and the Dame greets him" seed graveside {
+    Roll fail.
+    Play hire, box, dispatch, "=until nightH2()", "Talk to Brother", "Tell him the Dame died of a fever".
+    Expect ebbsKnows(party) and foundOut(party).
+    Expect told "Gaunt mutes wear it on the left".
+  }
+
+  Spec lid_ignored "a priest left alone lifts the lid himself at the third hour" seed graveside {
+    Play hire, box, dispatch, "=until wordsSaid(party)".
+    Expect foundOut(party).
+    Expect told "sound of a priest sitting down on a floor".
+  }
+
+  Spec tilda_horn "the horn answers a girl's lie with a bog, and her fear with a note" seed graveside {
+    Play hire, box, "Ask Tilda to try the horn".
+    Expect tildaTried(party).
+    Expect told "boot coming out of a bog".
+  }
+
+  Spec tilda_words "a girl persuaded speaks at the Words" seed graveside {
+    Roll pass.
+    Play hire, "^To the yard", "hall door", "Ask whether she will say", "Tell her the Dame would want", "=until wordsSaid(party)".
+    Expect tildaSpoke(party).
+    Expect told "taught me to shout".
+  }
+
+  Spec brisen_gone "a daughter not let in goes back down the lane at the ninth hour" seed graveside {
+    Play hire, box, "=until nightH9()".
+    Expect at(brisen, offstage).
+    Expect told "picks up a lute-case".
+  }
+
+  Spec brisen_told "a daughter told the Dame lives storms in at the ninth hour" seed graveside {
+    Play hire, box, "=until nightH5()", "To the yard", "To the lane", "Talk to Brisen", "Ask who she is", "Ask why she came", "Tell her the Dame is alive", "=until nightH9()".
+    Expect brisenIn(party).
+  }
+
+  Spec ending_brisen "the daughter cries the truth in her mother's horn" seed graveside {
+    Roll pass.
+    Play hire, box, dispatch, garran, priest, told, confess, brisen, "Ask Ysolde to tell Brisen", "=until nightH10()", "Put the horn in Brisen".
+    Expect reached(cry_brisen).
+  }
+
+  Spec ending_garran "the Llys's Crier, confessed, cries it himself" seed graveside {
+    Roll pass.
+    Play hire, box, dispatch, garran, priest, told, confess, "To the hall", "=until nightH10()", "Put the horn in Garran".
+    Expect reached(cry_garran).
+  }
+
+  Spec ending_tilda "the scullery girl, who tried the horn, cries it across the yard" seed graveside {
+    Roll pass.
+    Play hire, box, dispatch, garran, priest, told, "Ask Tilda to try the horn", "=until nightH10()", "Put the horn in Tilda".
+    Expect reached(cry_tilda).
+  }
+
+  Spec ending_case "the Llys takes the horn, and the story stays in the box" seed graveside {
+    Play hire, box, "=until nightH10()", "Put the horn in Garran".
+    Expect reached(case_garran).
+  }
+
+  Spec ending_quiet "a horn given where nothing was told cries nothing" seed graveside {
+    Play hire, box, "Ask Tilda to try the horn", "=until nightH10()", "Put the horn in Tilda".
+    Expect reached(quiet).
+  }
+
+  Spec dame_decides "if nobody answers at the twelfth hour the Dame gives the horn to the Llys" seed graveside {
+    Play hire, box, "=until nightH12()".
+    Expect reached(case_garran).
+  }
+
+  Spec piers_listens "Piers alone with the coffin says his piece to it, and is stopped by the box" seed graveside {
+    Play hire, box, "=until nightH8()", "Stay mute while Piers".
+    Expect piersKnows(party) and at(piers, kitchen).
+  }
+
+  Spec piers_freed "told it was never his hands, the nephew who blew the horn in the cellar is freed" seed a {
+    Roll pass.
+    Expect piersGuilty().
+    Play hire, box, dispatch, garran, priest, told, "=until nightH8()", "Stay mute while Piers", "To the kitchen", "Talk to Piers", "Tell him it was never his hands".
+    Expect piersFreed(party).
+  }
+
+  Spec brisen_rage "a daughter told first faces the coffin angry, and the Dame lets her" seed graveside {
+    Play hire, box, "=until nightH5()", "To the yard", "To the lane", "Talk to Brisen", "Ask who she is", "Ask why she came", "Tell her the Dame is alive", "Take her in", "Stay mute while Brisen faces".
+    Expect brisenMet(party).
+    Expect told "I had a speech".
+  }
+
+  Spec garran_drawn "a mute who says the priest wants him gets Garran out of the study, and finds the dispatch" seed graveside {
+    Roll pass.
+    Play hire, box, "=until nightH4()", "To the Crier's study", "Talk to Garran", "Tell him the priest is asking".
+    Expect garranDrawn(party).
+    Expect at(garran, kitchen).
+  }
+
+  Spec garran_stays "a mute who cannot draw Garran off does not get to read the pigeonhole" seed graveside {
+    Roll fail.
+    Play hire, box, "=until nightH4()", "To the Crier's study", "Talk to Garran", "Tell him the priest is asking", "Look closely".
+    Expect no choice "Put the dispatch, the crack and the cheese together".
+    Expect not knows(party, dispatch_seen).
+  }
+
+  Spec piers_secrets_differ "the nephew's secret is drawn with the world: a sale, a guilt or a love" seed e {
+    Play hire, box, "=until nightH8()", "Stay mute while Piers".
+    Expect told "made the price up in the carriage".
+  }
+}

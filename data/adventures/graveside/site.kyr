@@ -1,0 +1,79 @@
+Module graveside "Graveside Manners" {
+  Description "The Crier's House at Cressing, where the Rì's old herald lies in her own coffin to hear what is said of her, and the horn that breaks on a lie lies beside her.".
+  Place larkmoor "the Larkmoor" is region within imbar.
+  Place cressing "Cressing" is settlement within larkmoor.
+  Place house "the Crier's House" is building within cressing.
+  Place road "the lane to the Crier's House" is room within cressing outdoors.
+  Place yard "the yard of the Crier's House" is room within cressing outdoors.
+  Place orchard "the orchard" is room within cressing outdoors.
+  Place offstage "elsewhere in Cressing" is room within cressing.
+  Place hall "the hall of the Crier's House" is room within house indoors.
+  Place kitchen "the kitchen" is room within house indoors.
+  Place study "the Crier's study" is room within house indoors.
+  Passage lane "the lane" is road between road and yard taking 5 minutes.
+  Passage hedge_gap "the gap in the hawthorn" is path between road and orchard taking 5 minutes.
+  Passage orchard_path "the path round the barn" is path between orchard and yard taking 5 minutes.
+  Passage hall_door "the hall door" is door between yard and hall.
+  Passage back_door "the kitchen door" is door between orchard and kitchen.
+  Passage hall_kitchen "the passage" is doorway between hall and kitchen taking 2 minutes.
+  Passage study_stair "the stair" is door between hall and study taking 3 minutes.
+
+  // The vigil is nine hours of waiting and a tenth hour of answering, counted from the hour the company comes in. The
+  // hall is shuttered and lamplit so nobody can say when it began, and the house keeps no other time.
+  Relation came(group). Measure wakeStart(group).
+  Rule came_in when within(party, cressing) and not came(party) { Assert came(party). Set wakeStart(party) to watch(clock). }
+  Query nightH1() means came(party) and watch(clock) >= wakeStart(party) + 18.
+  Query nightH2() means came(party) and watch(clock) >= wakeStart(party) + 24.
+  Query nightH3() means came(party) and watch(clock) >= wakeStart(party) + 30.
+  Query nightH4() means came(party) and watch(clock) >= wakeStart(party) + 36.
+  Query nightH5() means came(party) and watch(clock) >= wakeStart(party) + 42.
+  Query nightH7() means came(party) and watch(clock) >= wakeStart(party) + 54.
+  Query nightH8() means came(party) and watch(clock) >= wakeStart(party) + 60.
+  Query nightH9() means came(party) and watch(clock) >= wakeStart(party) + 66.
+  Query nightH10() means came(party) and watch(clock) >= wakeStart(party) + 72.
+  Query nightH12() means came(party) and watch(clock) >= wakeStart(party) + 84.
+
+  // What the company has done and learned.
+  Relation hired(group). Relation lidKnown(group). Relation ebbsKnows(group). Relation ebbsSpared(group). Relation foundOut(group).
+  Relation wordsSaid(group). Relation tildaWillSpeak(group). Relation tildaSpoke(group). Relation tildaTried(group).
+  Relation piersKnows(group). Relation piersFreed(group). Relation brisenIn(group). Relation brisenTold(group).
+  Relation brisenMet(group). Relation brisenKnows(group). Relation garranDrawn(group). Relation garranOpen(group).
+  Relation garranWilling(group). Relation fellgateTold(group). Relation crierUp(group). Relation hornGiven(group).
+  Relation heirBrisen(group). Relation heirTilda(group). Relation heirGarran(group). Relation ebbsAsked(group).
+  Measure piersSecret(). Initially Set piersSecret() to (1d3).
+  Query piersSells() means piersSecret() == 1.
+  Query piersGuilty() means piersSecret() == 2.
+  Query piersLoves() means piersSecret() == 3.
+
+  // The hall is private when nobody is in it but the dead, the company and the girl who keeps the box.
+  Query hallPrivate() means not at(ebbs, hall) and not at(piers, hall) and not at(garran, hall) and (not at(brisen, hall) or brisenMet(party)).
+  Query lidThreat() means at(ebbs, hall) and nightH2() and not nightH3() and not ebbsKnows(party) and not ebbsSpared(party).
+  Query ebbsAware() means ebbsKnows(party) or ebbsSpared(party).
+  Query truthKnown() means knows(party, fellgate_truth).
+  Query crierHour() means crierUp(party) and not hornGiven(party).
+
+  Discovery lid_rule "Nobody is to lift the lid. Brother Ebbsworth cannot lie to a congregation, and the Dame will not be found out by the second hymn.".
+  Discovery horn_rule "The Fellgate Horn sounds only for a Crier who means what she cries. A lie cracks it. The Harp Tower put that in it, and nobody has said how.".
+  Discovery fellgate_crack "Twenty-two years ago the horn broke at Fellgate on the word 'holds', and the Dame's voice went with it. The Llys says her lungs failed.".
+  Discovery piers_secret "Piers Hallowell told the coffin what he is really doing in the house, and the Dame answered him.".
+  Discovery heirs_known "Four want the Fellgate Horn: her nephew to sell it, the Llys to case it, her daughter to burn it, and a scullery girl who has not been asked.".
+  Discovery piers_price "Piers Hallowell has been quoted four hundred crowns for the horn by a man at the Exchange.".
+  Discovery cheese_clue "A round of yellow cheese comes to the Crier's House from Fellgate every autumn with nothing written on the cloth. The Dame looks at it and does not eat it.".
+  Discovery garran_saw "At Fellgate, when the horn broke, the Dame lowered it and looked at the crack without surprise, like a woman who has set down a load at the top of a stair. The village was gone up the hill within the quarter hour.".
+  Discovery garran_hints "Garran Wynn carried a second letter up three flights of stairs, in his good boots, and has wondered for twenty-two years what she would have done if he had dropped it.".
+  Discovery dispatch_seen "A Llys dispatch of the Tuesday: the garrison of Fellgate is recalled to Dun Rì, and the Crier is to proclaim it held until the pass is shut. It lies in the Fellgate pigeonhole of the Dame's study, under the Wednesday's proclamation.".
+  Discovery horn_tested "The horn answers truth with a clean note and a lie with a noise like a boot in a bog. It knew when Tilda was afraid of the priest.".
+  Discovery fellgate_truth "The Dame knew the garrison was gone, and cried that it held, so that the horn would break and Fellgate would run. It ran, and nobody died. She has never said so, and the Llys called it her lungs.".
+
+  Inference fellgate_truth from dispatch_seen, garran_saw and cheese_clue "Put the dispatch, the crack and the cheese together" says "A recall dated the Tuesday, and a proclamation due on the Wednesday that said the opposite. A Crier who looked at a broken horn without surprise. A village that sends a cheese every autumn and signs nothing. She knew, and she cried it anyway, into the one horn that cannot cry a lie, so that forty people on a square would hear the break and run for the hill. Nobody has ever said it aloud.".
+
+  Kind cheese_kind "a round of Fellgate cheese" is gear worth 0 weighing 1 described "A yellow cheese in a cloth, firm and sharp. The cloth is plain and has nothing written on it.".
+
+  Milestone m_hired "took the mute's armband" worth 20 when hired(party).
+  Milestone m_lid "kept the Crier's lid shut, or opened it to the right man" worth 60 when ebbsAware().
+  Milestone m_horn "had the horn try a girl, and found it honest" worth 60 when tildaTried(party).
+  Milestone m_truth "worked out what the Crier did at Fellgate" worth 120 when truthKnown().
+  Milestone m_brisen "got the daughter into the house" worth 80 when brisenIn(party).
+  Milestone m_garran "heard the Llys's man say what he wrote" worth 100 when garranOpen(party).
+  Milestone m_cried "heard the Fellgate Horn cry the truth" worth 200 when hornGiven(party) and fellgateTold(party).
+}

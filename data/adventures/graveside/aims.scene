@@ -1,0 +1,28 @@
+---
+id: graveside
+title: Graveside Manners
+---
+// What there is to do at the Crier's House, one thing at a time.
+
+## Glossary
+the girl has hired you: hired(party)
+the box has spoken: done(y_hello)
+the lid is a danger: lidThreat()
+the priest is dealt with: ebbsKnows(party) or ebbsSpared(party)
+the horn is known: knows(party, horn_rule)
+the truth is worked out: knows(party, fellgate_truth)
+the truth is told: fellgateTold(party)
+the daughter is at the gate: at(brisen, road)
+the daughter is in: brisenIn(party)
+the tenth hour is on: crierHour()
+the horn is given: hornGiven(party)
+---
+## Aims
+a_hire: A girl at the gate of the Crier's House wants mutes for a wake. Hear her out.; when not the girl has hired you; until the girl has hired you; toward tilda
+a_rest: Tilda says there is more to the work. Ask her what.; when the girl has hired you and not the box has spoken; until the box has spoken; toward tilda
+a_box: Knock twice on the third board of the coffin when the hall is empty.; when the girl has hired you and not the box has spoken and not the tenth hour is on; until the box has spoken; toward ysolde
+a_lid: Brother Ebbsworth has his hands on the lid. Stop him, or tell him.; when the lid is a danger; until the priest is dealt with; toward ebbs
+a_ears: Be a coat on a hook. Hear what the family says at the box, and tell the Dame when you are alone.; when the box has spoken and not the truth is worked out and not the tenth hour is on; until the truth is worked out; toward ysolde
+a_gate: A woman with a lute-case is at the gate. The Dame's daughter was told she was not wanted.; when the daughter is at the gate and not the daughter is in; until the daughter is in; toward brisen
+a_tell: The Dame knows what she did at Fellgate. Tell her what you have worked out.; when the truth is worked out and not the truth is told; until the truth is told; toward ysolde
+a_choose: The water-clock has struck. Put the horn in someone's hands.; when the tenth hour is on; until the horn is given; toward ysolde

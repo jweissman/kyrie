@@ -1,0 +1,380 @@
+---
+id: graveside
+title: Graveside Manners
+---
+// ── Tilda Orrock, the girl who keeps the box ────────────────────────────────────────────────────────────────────
+PERSON tilda: Tilda Orrock, at road
+Role "a scullery girl". Ancestry human. Pronouns she. Manner grim. Peaceable.
+*A girl in an apron cut for a bigger woman stands in the gateway with two black armbands in her fist and a lantern hooked over one elbow. She looks up the lane, and then at you.*
+TILDA. You. Are you the mutes from Gaunt?
+AGAIN:
+TILDA. Well?
+FAREWELL:
+TILDA. Mind the goose.
+---
+SCENE tilda-gate with tilda
+> [id t_mutes] [once] [when not hired(party)] Say you are nobody's mutes
+TILDA. Then you are a miracle. (beat) Mutes stand by the coffin in black with their mouths shut, and the family says things at them. It's the custom. The Gaunt pair were hired in March. Their cart is on its side in the Ring ford, and there are forty people due, and a priest already.
+(time 1)
+> [id t_pay] [once] [when done(t_mutes) and not hired(party)] Ask what it pays
+TILDA. Twelve gold and a ham supper. You stand until the tenth hour. You don't speak to the family, and you don't touch the coffin.
+*She hears that.*
+TILDA. You can *look* at it. Mistress said you'd look at it. I'll say the rest inside.
+(time 1)
+> [id t_take] [when done(t_pay) and not hired(party)] Take the armband
+*It is wool and smells of camphor. She pins it on the right sleeve with a pin from her mouth.*
+TILDA. If anyone asks, you're from Gaunt and you're grieving. You needn't be good at it. Everyone else will do it for you.
+*She gathers the lantern, and goes up the lane ahead of you at a run.*
+(Assert hired(party).) (Retract at(tilda, road).) (Assert at(tilda, hall).) (time 1)
+---
+SCENE tilda-hall with tilda
+> [id t_rest] [once] [when hired(party)] Ask what she meant by "the rest"
+*Tilda looks at the door, and then at the coffin.*
+TILDA. Knock twice on the third board. Then say good evening. Don't faint, it wastes time.
+(time 1)
+> [id t_cheese] [once] [when hired(party)] Ask about the crock on the kitchen shelf
+TILDA. Fellgate. It comes every October, a round in a cloth with nothing written on it. Mistress puts it on the table and looks at it and doesn't eat it. (beat) This year's came Tuesday. She said, put it where I can't smell it. Then she said, no. Put it where I can.
+*She thinks.*
+TILDA. Have some. Nobody else will touch it, and there's a ham.
+(learn cheese_clue) (+1 cheese_kind) (time 1)
+> [id t_words] [once] [when hired(party) and not nightH3()] Ask whether she will say anything at the Words
+TILDA. Me? I'm the scullery. (beat) Mr Piers does it, and the Llys man. Nobody said I could.
+(time 1)
+> [id t_urge] [once] [when done(t_words) and not nightH3()] Tell her the Dame would want to hear it from her
+*You say that the Dame taught her to throw her voice at a cow three miles off, and that forty chairs are nearer.*
+TILDA. What if it comes out wrong?
+*You say it comes out as it comes out.*
+(check persuasion easy) (Assert tildaWillSpeak(party).) (time 1)
+OTHERWISE:
+TILDA. No. I'd be sick on the priest.
+---
+SITUATION tilda-try with tilda
+> [id t_try] [once] [when knows(party, horn_rule) and at(tilda, hall) and hallPrivate()] Ask Tilda to try the horn
+*Tilda takes the Fellgate Horn from its cushion in both hands, as she would a goose she does not trust.*
+TILDA. It's cracked.
+*You tell her to say anything she means.*
+TILDA (into the horn). The goose is a menace!
+*A note goes out through the shutters, flat and clean. A pan rings on its hook in the kitchen.*
+TILDA (into the horn). I am not afraid of the priest!
+*The horn makes a noise like a boot coming out of a bog.*
+TILDA. (beat) I am a bit afraid of the priest.
+*The note comes again, small and clear.*
+TILDA. It *knows*.
+YSOLDE (through the knot). Every word, child. One lie, one act of honesty. Put it back.
+(Assert tildaTried(party).) (learn horn_tested) (time 2)
+---
+// ── Dame Ysolde Ardwick, in the box ─────────────────────────────────────────────────────────────────────────────
+PERSON ysolde: Dame Ysolde Ardwick, at hall
+Role "the Rì's old Crier, laid out in her own coffin". Ancestry human. Pronouns she. Manner proud. Peaceable.
+*Nothing in the coffin moves. Something in it is listening.*
+YSOLDE (through the knot-hole). Come here, mute.
+AGAIN:
+YSOLDE. Well?
+FAREWELL:
+YSOLDE. Go and stand. You are bereaved.
+---
+SCENE ysolde-talk with ysolde
+> [id y_hello] [once] [when done(t_rest) and hallPrivate()] Knock twice on the third board
+*Two knocks. Inside the coffin somebody clears a throat. The whisper that comes out of the knot is dry and precise, like a very small saw.*
+YSOLDE. Not "good evening, Dame". The girl tells everyone that, she thinks it's funny. (beat) Good evening. Stand where you can see the door and look grieved at it. You are what she found?
+*You say you are.*
+YSOLDE. A mute that breathes. How modern.
+(time 1)
+> [id y_why] [once] [when done(y_hello) and hallPrivate()] Ask why she is lying in her own coffin
+YSOLDE. The physician gives me to the end of the week. I cried six kings' deaths in thirty-one years and sat through nine funerals, and I never once heard what was said at one. People say nothing at funerals. They say it on the road home, with a drink in them. (beat) I mean to be on the road home. I have no voice. If I cannot be heard I shall at least overhear.
+(time 1)
+> [id y_task] [once] [when done(y_why) and hallPrivate()] Ask what she wants of a mute
+YSOLDE. Your ears. They will talk at you as if you were a coat on a hook. Hear all of it and tell me when we are alone. And nobody lifts this lid. The priest will want to. He is a good man who cannot lie to a congregation, and if he sees me the congregation will know by the second hymn.
+(learn lid_rule) (time 1)
+> [id y_horn] [once] [when done(y_task) and hallPrivate()] Ask about the horn on the cushion
+YSOLDE. The Fellgate Horn. Llys brass, mine thirty-one years. A Crier's horn sounds only when the Crier means what she cries. The Harp Tower put that in, and no one has told me how. Twenty-two years ago it broke at Fellgate, on one word, and my voice went with it. The Llys says my lungs failed. You may let them.
+(learn horn_rule) (learn fellgate_crack) (time 1)
+> [id y_heirs] [once] [when done(y_horn) and hallPrivate()] Ask who wants the horn
+YSOLDE. Everyone, for the wrong reasons. My nephew would sell it. The Llys would put it in a case. My daughter ought to want it burned. (beat) And there is a child in my kitchen who can put a call across the moor to a cow at three miles. I have not made up my mind. Go and be a coat.
+(learn heirs_known) (time 1)
+> [id y_rep_garran] [once] [when done(garran_listen) and hallPrivate()] Tell her what Garran Wynn said at the box
+YSOLDE. A second letter, three flights, in his good boots. (beat) That is more than he has said to me in twenty-two years, and he has said it to a plank. He always would say the right thing to a wall. Watch his hands. They are honest, which is the trouble with him.
+(time 1)
+> [id y_rep_sells] [once] [when done(piers_listen_sells) and hallPrivate()] Tell her what Piers said at the box
+YSOLDE. Promised, and spent. Of course. He is my sister's boy and has never sold a bottle he did not first drink to see. (beat) He'll spend it on dresses. I can't be angry. I have been, with better cause.
+(time 1)
+> [id y_rep_guilty] [once] [when done(piers_listen_guilty) and hallPrivate()] Tell her what Piers said at the box
+*The knot-hole is silent for some time, and then makes a noise that could be a laugh or a hinge.*
+YSOLDE. The idiot. He blew it in the cellar the morning before Fellgate, and it went thin, and he has thought for twenty-two years that he did it. I never told him. It did not occur to me that it would trouble him. (beat) That is the sort of thing I am told I do.
+(time 1)
+> [id y_rep_loves] [once] [when done(piers_listen_loves) and hallPrivate()] Tell her what Piers said at the box
+YSOLDE. He made up the price in the carriage? (beat) He has never lied well. It is the best of him, and I have never said so.
+(time 1)
+> [id y_rep_words] [once] [when wordsSaid(party) and tildaSpoke(party) and hallPrivate()] Tell her how the Words went
+*You tell her about the scullery girl, and the three sentences.*
+YSOLDE. (beat) I heard her. I heard every one. (beat) Nobody ever says what they want to be asked, and I never asked her. (beat) Go on. Say the rest.
+*There is not a rest. You say so. The knot-hole is quiet.*
+(time 1)
+> [id y_rep_words_plain] [once] [when wordsSaid(party) and not tildaSpoke(party) and hallPrivate()] Tell her how the Words went
+YSOLDE. Brief, then. I am humbled and I resent it. (beat) They said *thorough*. I was thorough. It is the whole of the epitaph and it is not nothing.
+(time 1)
+> [id y_guess] [once] [when truthKnown() and hallPrivate()] Tell her what you think happened at Fellgate
+*You lay it out: the dispatch, the look on her face, the cheese. It is a short account and you give it badly. The coffin is quiet for so long that you hear the ham ticking in the kitchen.*
+YSOLDE. Twenty-two years. A cheese every autumn and not a soul has said it to my face. (beat) You are the first. I would sit up and shake your hand, and the lid would go.
+*A breath, dry and level, like paper turned.*
+YSOLDE. The Rì wanted it cried. The Teulu had ridden out on the Tuesday night and every man in Fellgate had a sword in the wrong place and a wife at the door, and I was to tell them it held. I had the horn at my lip and the Rì's seal in my sleeve. I could not refuse the Rì, and I could not lie to the horn, and the horn could not lie. So I said it. *The garrison holds.* It broke on *holds*, like a plate dropped in a chapel. They looked at one another. They were up the hill with their pots in a quarter of an hour. The raiders came at noon and found a village of cold stoves.
+*Her whisper stops. Starts.*
+YSOLDE. Nobody died. The Llys said it was my lungs. I let them. A Rì who is dead cannot be accused, and a Rì who is dead cannot be said to have lied either, and I have been tired for a very long time. (beat) Now I want it cried, and I cannot cry it. That is the evening's business.
+(Assert fellgateTold(party).) (time 3)
+---
+SITUATION ysolde-lid with ysolde
+> [id y_lid_say] [once] [when foundOut(party) and hallPrivate()] Ask whether she minds being found out
+YSOLDE. I mind the priest sitting down on my floor, which is tiled. (beat) He will be useful. He is generally useful when he's frightened.
+(time 1)
+---
+// ── Brother Osmund Ebbsworth ────────────────────────────────────────────────────────────────────────────────────
+PERSON ebbs: Brother Osmund Ebbsworth, at orchard
+Role "the parish priest of Cressing". Ancestry human. Pronouns he. Manner compassionate. Peaceable.
+*A tall stooped man in a good black coat holds a sheaf of papers at arm's length, as if it might go off.*
+EBBSWORTH. Forgive me. I am rehearsing. You are the family's mutes? A great sorrow. (beat) Is it *great* or *grievous*? The dead dislike me to be vague.
+AGAIN:
+EBBSWORTH. Yes?
+FAREWELL:
+EBBSWORTH. If you hear anyone say *thorough*, that was me. I am trying it out.
+---
+SCENE ebbs-talk with ebbs
+> [id e_words] [once] [when hired(party)] Ask what he is rehearsing
+EBBSWORTH. The Words. The family says what it pleases, and I say what is true. Forty-one years, and I have never found it hard. (beat) Dame Ysolde Ardwick. Thirty years I have known her. I have prepared a great many sentences and each one is a lie of omission. She was *thorough*. She was *exact*. She once corrected the Dean of the Minster on the date of a coronation from the third pew, in no voice at all.
+(time 1)
+> [id e_fond] [once] [when done(e_words)] Ask whether he liked her
+EBBSWORTH. Liked. (beat) She frightened me. She was right about everything and said so in half a sentence. I would give a great deal to be corrected by her once more. Please do not repeat that. It is unseemly in a priest to want to be scolded.
+(time 1)
+---
+SCENE ebbs-lid with ebbs
+> [id e_lie] [once] [when lidThreat()] Tell him the Dame died of a fever, and the lid is sealed for the parish's sake
+*He has both hands on the lid. He has not yet lifted it.*
+EBBSWORTH. A fever? Tilda said a chest.
+*You say fever in the voice of someone who has seen a great deal of fever.*
+(check deception fair) (Assert ebbsSpared(party).) (time 1)
+OTHERWISE:
+*He looks at your face, and then at your armband.*
+EBBSWORTH. Gaunt mutes wear it on the left. (beat) I am so sorry.
+*He lifts the lid a hand's breadth. Two black eyes look out of it, entirely unashamed.*
+YSOLDE. Good evening, Osmund.
+*He sits down on the floor. It is not a fall. He is a man of sixty and he does it with care.*
+EBBSWORTH. Ah. (beat) You are not from Gaunt.
+YSOLDE. They are from the lane. Be gentle, they came cheap.
+(Assert ebbsKnows(party).) (Assert foundOut(party).)
+> [id e_wish] [once] [when lidThreat()] Tell him the Dame asked for it shut, in her own words
+*You do not say how like her it is. You do not need to.*
+EBBSWORTH. She would. (beat) She would.
+(check persuasion fair) (Assert ebbsSpared(party).) (time 1)
+OTHERWISE:
+EBBSWORTH. In March she said I might see her face when I had earned it. I have been trying for thirty years. (beat) I think I will go on trying for five minutes more.
+*He lifts the lid a hand's breadth. Two black eyes look out at him.*
+YSOLDE. Good evening, Osmund.
+*He sits down on the floor, with care.*
+EBBSWORTH. Alive. (beat) And listening.
+(Assert ebbsKnows(party).) (Assert foundOut(party).)
+> [id e_truth] [once] [when lidThreat()] Tell him who is in the box
+*It takes a minute and a half. He listens with his head a little on one side, as he has listened to forty years of confession. When you have done he takes his hands off the lid and sits down in the front row, carefully, as one sits who has been surprised in a good coat.*
+EBBSWORTH. She is alive in there, listening to me prepare a lie of omission about her for forty people.
+YSOLDE (through the knot). Thirty-one, Osmund. I counted the chairs.
+EBBSWORTH (to the coffin, with great feeling). You *dreadful* woman.
+(Assert ebbsKnows(party).) (time 2)
+---
+SCENE ebbs-after with ebbs
+> [id e_after] [once] [when ebbsKnows(party) and not wordsSaid(party)] Ask what he will say now
+EBBSWORTH. Not *thorough*. (beat) I shall say something true and be very short. She would know if I were not.
+(time 1)
+> [id e_after_late] [once] [when ebbsKnows(party) and wordsSaid(party)] Ask what he thinks of the Dame now
+EBBSWORTH. That in forty-one years I have never officiated at a funeral where the dead were so thoroughly *present*. (beat) And that I would like her to live until I have thought of a proper answer to it.
+(time 1)
+---
+// ── Piers Hallowell, the nephew ─────────────────────────────────────────────────────────────────────────────────
+PERSON piers: Piers Hallowell, at kitchen
+Role "a wine factor and the Dame's nephew". Ancestry human. Pronouns he. Manner jovial. Peaceable.
+*A broad man in black velvet, sleeves turned back, is carving the ham with the dedication of a man who has not been asked to. A third of it is already on his plate.*
+PIERS. Mourner or mute? Which are you? Eat. Aunt Ysolde would want it eaten. She'd want it eaten *correctly*, but she isn't here.
+AGAIN:
+PIERS. Ham?
+FAREWELL:
+PIERS. If you see my aunt, tell her the ham is excellent.
+---
+SCENE piers-talk with piers
+> [id p_aunt] [once] [when hired(party)] Ask about the Dame
+PIERS. My mother's sister. Thirty-one years the Rì's mouth, and I never heard her say *I*. She taught me the proclamation of weights and measures when I was six, when other boys were learning the catechism. I have it still. (beat) *Let no man short the measure nor—* (beat) Remarkable woman. Dreadful dinner companion.
+(time 1)
+> [id p_horn] [once] [when done(p_aunt)] Ask about the horn
+PIERS. A great deal of brass for something that doesn't work. A man at the Exchange tells me a collector in Dun Rì would pay. (beat) I'm not going to say a figure over a ham. It would be indecent. It's four hundred.
+(learn piers_price) (time 1)
+> [id p_free] [once] [when piersGuilty() and piersKnows(party) and truthKnown() and not piersFreed(party)] Tell him it was never his hands that broke the horn
+*He is at the kitchen table with a plate he has not touched.*
+PIERS. I never said anything about my hands.
+*You say that you heard him in the hall.*
+PIERS. (beat) The morning before Fellgate. I was twenty-two and drunk, and I took it off the wall and blew it in the cellar, and it went *thin*. I thought: that's the reason. Everyone said lungs. I thought they were being kind.
+*You tell him what you have worked out. He listens to the end, and then he laughs, and it goes wrong halfway and he puts his forearm over his eyes.*
+PIERS. Four hundred crowns. I made the number up in the carriage. (beat) Thirty years I've been telling people I'm here for the brass.
+(Assert piersFreed(party).) (time 2)
+---
+SCENE piers-listen with piers
+> [id piers_listen_sells] [once] [when piersSells() and at(piers, hall) and not at(ebbs, hall)] Stay mute while Piers sits with the coffin
+*Piers shuts the door, sits on a front chair and takes his rings off one by one, and puts them in his pocket.*
+PIERS (to the coffin). Aunt. I have come for the horn, and I shan't pretend I haven't.
+*He turns a ring over.*
+PIERS. I promised it, in March. A man in Dun Rì who'll put it in a glass box and charge a penny a head to look at the crack. I took his money. I spent it. I have a wife who likes dresses and a warehouse of Rhenish going sour. (beat) You'd have found me a better excuse. You were always so good with a deadline.
+*He stands. He looks at the cushion, and puts out a hand.*
+YSOLDE (through the knot). Piers.
+*He does not scream. He takes his hand back as though the brass were hot.*
+YSOLDE. I know about the Rhenish. Put it down, go to the kitchen, and eat something.
+*The door goes. A chair falls over, somewhere down the passage, and nobody picks it up.*
+(learn piers_secret) (Assert piersKnows(party).) (Retract at(piers, hall).) (Assert at(piers, kitchen).) (time 3)
+> [id piers_listen_guilty] [once] [when piersGuilty() and at(piers, hall) and not at(ebbs, hall)] Stay mute while Piers sits with the coffin
+*Piers shuts the door and sits on a front chair. He takes his rings off one by one and puts them in his pocket.*
+PIERS (to the coffin). I did it, Aunt.
+*He waits, as if for an argument.*
+PIERS. I know what you'll say. You'll say lungs. Everyone said lungs. But I took it off the wall the morning you left for Fellgate. I blew it in the cellar. I was twenty-two and drunk, and I heard it go *thin*. Thirty years I have been unable to ask. I thought if I took it out of the house I'd stop hearing it.
+*He stands. He looks at the cushion, and puts out a hand to it.*
+YSOLDE (through the knot). Piers.
+*He does not scream. He takes his hand back as though the brass were hot.*
+YSOLDE. It was not you. (beat) Go to the kitchen and eat something, and think about whether I have ever once told you what broke it.
+*He goes out without his hat. Somewhere down the passage a chair falls over, and nobody picks it up.*
+(learn piers_secret) (Assert piersKnows(party).) (Retract at(piers, hall).) (Assert at(piers, kitchen).) (time 3)
+> [id piers_listen_loves] [once] [when piersLoves() and at(piers, hall) and not at(ebbs, hall)] Stay mute while Piers sits with the coffin
+*Piers shuts the door and sits on a front chair. He takes his rings off one by one and puts them in his pocket.*
+PIERS (to the coffin). I haven't come for the horn.
+*He looks at the cushion, and does not put out a hand.*
+PIERS. I told Cook I had, and I told the Llys man. I made the price up in the carriage. It's four hundred, I say, as if I knew. People believe a man who's out for money; they don't look at his face. I came to sit up with you. It's what the nephew is for. (beat) Don't look at me like that. You can't look at me at all. You're dead.
+*He laughs, and has to stop.*
+YSOLDE (through the knot). Sit down, Piers.
+*He is on the floor before he has sat. He puts his back against the trestle, with his face in his hands.*
+YSOLDE. Tell me about the dresses.
+*He tells her. It is a long account, with a wife in it, and she listens to all of it.*
+(learn piers_secret) (Assert piersKnows(party).) (Retract at(piers, hall).) (Assert at(piers, kitchen).) (time 3)
+---
+// ── Garran Wynn, the Rì's Crier ─────────────────────────────────────────────────────────────────────────────────
+PERSON garran: Garran Wynn, at offstage
+Role "the Rì's Crier, of the Llys". Ancestry human. Pronouns he. Manner stoic. Peaceable.
+*A lean man in a cloak of old-bronze green stands at the head of the coffin with his hat in both hands. A plain brass horn hangs at his hip. It has never been cracked, and it is very clean.*
+GARRAN. You are the family's mutes. Then you won't mind my saying that I am the Rì's Crier, that I was her pupil, and that I am sorry. I am not required to say the last.
+AGAIN:
+GARRAN. Yes?
+FAREWELL:
+GARRAN. The Llys thanks you for your discretion.
+---
+SCENE garran-talk with garran
+> [id g_who] [once] Ask what the Llys wants
+GARRAN. The Fellgate Horn. When the Rì's succession is cried, and it will be, within the year, the Bards' Hall will want a horn that has been proved. Mine has cried the weights and measures for twenty-two years, which no one has ever doubted. Hers has been tried. A crowd that has heard a horn break will believe it when it does not. That is what the Llys wants from a cracked horn. Belief.
+(time 1)
+> [id g_fear] [once] [when done(g_who)] Ask whether he will cry the new Rì in it
+GARRAN. The Chancellor has a name. I shall be asked to say it is the best claim. I have been told it is the Chancellor's. (beat) I have never learned what that horn does to a man who says *best*. I would rather not find out in the Tower yard.
+(time 1)
+> [id g_saw] [once] [when done(g_fear)] Ask what he saw at Fellgate
+*He answers to the shutters.*
+GARRAN. I stood at her left with the second horn. A Wednesday, mist on the steps, forty people in the square and the headman with his hat off. She cried it. *The garrison holds.* It broke on the last word, like a plate in a chapel. She lowered it and looked at the crack, and she was not surprised. That is what I remember. A woman who has put something down at the top of a stair.
+*He puts his hat on, and takes it off.*
+GARRAN. The village was up the hill inside a quarter of an hour. The Llys said afterwards it was panic at the horn.
+(learn garran_saw) (time 2)
+---
+SCENE garran-listen with garran
+> [id garran_listen] [once] [when at(garran, hall) and not at(ebbs, hall) and not at(piers, hall)] Stay mute while Garran sits with the coffin
+*He draws a chair up to the head of the trestle, and sits with his hat on his knee. He speaks to the third board as a man speaks to a superior officer.*
+GARRAN (to the coffin). Mistress. I have a letter from the Llys, and I must read it, so I will. *The Fellgate Horn to be surrendered to the Rì's Crier, in the Rì's name.*
+*He folds nothing. There is nothing in his hands.*
+GARRAN. I'd rather read you the other one. I carried it up the stair myself, did you know? All three flights, in my good boots. (beat) I have wondered for twenty-two years what you would have done if I'd dropped it.
+*He sits very straight until the water-clock has ticked a hundred times.*
+(learn garran_hints) (time 3)
+---
+SCENE garran-study with garran
+> [id g_looking] [once] [when at(garran, study)] Ask what he is looking for
+GARRAN. Anything of the Dame's touching Fellgate. The Llys would like nothing left lying.
+*He is writing a note at the Dame's desk, in a small neat hand. The capital F has a flourish. He is standing in front of the pigeonhole with the label.*
+(time 1)
+> [id g_draw] [once] [when at(garran, study) and not garranDrawn(party) and not knows(party, dispatch_seen)] Tell him the priest is asking for him in the kitchen
+*Garran takes his hat from the desk. He looks at the pigeonhole, and at you.*
+GARRAN. In the kitchen.
+*You say that the priest has the ham.*
+(check deception fair) (Assert garranDrawn(party).) (Retract at(garran, study).) (Assert at(garran, kitchen).) (time 1)
+OTHERWISE:
+GARRAN. I passed him in the passage. He was telling the Dame's goose about forgiveness. (beat) I shall stay.
+---
+SITUATION garran-confess with garran
+> [id g_confess] [once] [when knows(party, dispatch_seen) and knows(party, garran_saw) and not garranOpen(party)] Tell Garran you have read the Tuesday's dispatch
+*Garran Wynn is very still. He looks at your hands, as if the paper might be in them.*
+GARRAN. Where did you find it? (beat) No. It does not matter.
+*He sits down in the Dame's chair, which creaks.*
+GARRAN. The Chancellor's dispatch. *The garrison of Fellgate is recalled; the Crier will give it out as holding until the pass is shut.* I wrote the fair copy for the Rì's seal, because I had the better hand. I carried it up three flights to the Crier, and she read it, and thanked me, and gave me a sweet. A sweet. (beat) And in the morning she cracked the horn like a woman setting down a basket. I knew then she had known. I said nothing. The Llys said it was her lungs, and I let them. They gave me her horn-stand. I have polished it every Sunday since.
+*He turns the hat over.*
+GARRAN. In twenty-two years she has never said a word to me about it. Not one.
+(learn dispatch_seen) (Assert garranOpen(party).) (time 3)
+> [id g_cry] [once] [when garranOpen(party) and fellgateTold(party) and not garranWilling(party)] Ask whether he would say it aloud in her horn
+*He considers it as he would a stair he has fallen down before.*
+GARRAN. It would be the end of me in the Llys. (beat) And the beginning of a Crier.
+(Assert garranWilling(party).) (time 2)
+---
+// ── Brisen Ardwick, at the gate ─────────────────────────────────────────────────────────────────────────────────
+PERSON brisen: Brisen Ardwick, at offstage
+Role "a ballad-singer, and the Dame's daughter". Ancestry human. Pronouns she. Manner grim. Peaceable.
+*A woman in a travelling cloak has stopped at the gate and set a lute-case down as if she is not sure she will be asked in. Her boots are chalked white to the knee from the Gaunt road. She has her mother's chin, and carries it like a complaint.*
+BRISEN. Is this the house? (beat) It is the house. Is she in there?
+AGAIN:
+BRISEN. Well?
+FAREWELL:
+BRISEN. I'll be here. I am good at gates.
+---
+SCENE brisen-gate with brisen
+> [id b_who] [once] [when at(brisen, road)] Ask who she is
+BRISEN. Brisen Ardwick. The daughter. (beat) The house is shut to me, I'm told. My cousin sent a boy this afternoon with a ribbon and a note that said he was *sure I would understand*. I understand perfectly.
+(time 1)
+> [id b_letter] [once] [when done(b_who)] Ask why she came
+BRISEN. She wrote. In September, after eleven years. Four lines. *Come when I am dead. You will want the horn.* (beat) Not *I am ill*. Not *Brisen*. I have been three weeks on the road, singing for my bread, in a rage, and she has gone and died on time.
+(time 1)
+> [id b_door] [once] [when done(b_who) and not brisenIn(party) and not at(ebbs, hall) and not at(piers, hall) and not at(garran, hall)] Take her in by the gap in the hedge
+*The gap leads to the orchard, and the orchard to a kitchen door and a passage. You take her round by the barn to the hall door. She carries the lute-case, and does not ask who you are.*
+*The hall is empty but for the coffin and a girl in an apron, who stands up and then sits down again.*
+(Retract at(brisen, road).) (Assert at(brisen, hall).) (Assert brisenIn(party).) (party to hall) (time 2)
+> [id b_tell] [once] [when done(b_letter) and not brisenTold(party) and not brisenIn(party)] Tell her the Dame is alive
+*She laughs once, a short one, and sits down on the lute-case.*
+BRISEN. Alive. (beat) *Come when I am dead.* She was arranging it. Of course she was. (beat) She has always been on time, and she has never once been early.
+(Assert brisenTold(party).) (time 2)
+---
+SCENE brisen-hall with brisen
+> [id brisen_grief] [once] [when at(brisen, hall) and not brisenTold(party) and not brisenMet(party) and not at(ebbs, hall) and not at(piers, hall) and not at(garran, hall)] Stay mute while Brisen sits with the coffin
+*She lays the lute-case on the floor and does not take off her cloak. She stands over the trestle, and then sits on the nearest chair, as though the room had said she might.*
+BRISEN (to the coffin). You look small. (beat) They always do. I have sung at forty wakes, and the mother is always smaller than you expected.
+*She is quiet.*
+BRISEN. I said I'd come when you were dead, and here I am, on time. You'd be pleased.
+*She does not look at the horn.*
+BRISEN. I was nine at the Cressing fair when the boys sang *Crack-Voice* at me, and you stood with your hands folded and let the Llys say it was your lungs. You *let* them. I decided then it was the horn, and the Llys, and you for being so clean about it. (beat) I wanted to be you. Did you know? I stood in this orchard with a tin cup and cried the weights and measures at the apple trees.
+*She puts her hand flat on the lid.*
+BRISEN. I'd like you to have said something. Once. Anything.
+YSOLDE (through the knot). Brisen.
+*Brisen does not scream. She takes her hand off the lid as though the wood were hot, and then puts it back.*
+*A long time passes.*
+BRISEN. You utter cow.
+*She is laughing, or the other thing. The Dame's whisper tells her to sit down before she falls, and she sits.*
+(Assert brisenMet(party).) (time 3)
+> [id brisen_rage] [once] [when at(brisen, hall) and brisenTold(party) and not brisenMet(party) and not at(ebbs, hall) and not at(piers, hall) and not at(garran, hall)] Stay mute while Brisen faces the coffin
+*She stands at the foot of the trestle with her arms folded. She has not put the lute-case down.*
+BRISEN (to the coffin). Mother. (beat) I know you can hear. I have come three weeks on foot for a funeral. You might have said.
+YSOLDE (through the knot). I might.
+BRISEN. You might have said *anything*. Eleven years! I had a speech. I had it by the Ring ford. It was for a dead woman. It is much better for a dead woman.
+YSOLDE. Say it anyway.
+*Brisen opens her mouth. She shuts it.*
+BRISEN. No. (beat) Give me a minute.
+*She sits down on the front row with the lute-case across her knees, and for a full minute she says nothing at all. It is the nearest thing to a speech you have heard that night.*
+(Assert brisenMet(party).) (time 3)
+> [id b_wants] [once] [when brisenMet(party) and not fellgateTold(party)] Ask whether she wants the horn
+BRISEN. I wanted to burn it. Twenty-two years I've wanted that. (beat) I don't know now. Ask me when I've stopped shaking.
+(time 1)
+> [id b_knows] [once] [when brisenMet(party) and fellgateTold(party) and not brisenKnows(party)] Ask Ysolde to tell Brisen about Fellgate
+*Ysolde tells it, from the box, in a whisper that carries to the third row. It is shorter than she told it to you. At the end there is a silence in which the water-clock ticks a long way off.*
+BRISEN. The cheese. (beat) The *cheese*. I thought it was a feud.
+(Assert brisenKnows(party).) (time 2)
+---
+// ── Chorus: what the house says at ten ─────────────────────────────────────────────────────────────────────────
+SCENE crier-choice with ysolde
+> [id y_give_brisen] [when crierHour() and brisenMet(party)] Put the horn in Brisen's hands
+*You lift it from its cushion and carry it to the daughter, who takes it as one takes a child that is not hers and is hers.*
+(Assert heirBrisen(party).) (Assert hornGiven(party).) (+30 gold) (time 1)
+> [id y_give_tilda] [when crierHour() and tildaTried(party)] Put the horn in Tilda's hands
+*Tilda takes it in both hands, the way she took the goose, and holds it a little out from her apron.*
+(Assert heirTilda(party).) (Assert hornGiven(party).) (+30 gold) (time 1)
+> [id y_give_garran] [when crierHour()] Put the horn in Garran Wynn's hands
+*Garran Wynn takes it, and for a moment cannot find where to put his own.*
+(Assert heirGarran(party).) (Assert hornGiven(party).) (+30 gold) (time 1)

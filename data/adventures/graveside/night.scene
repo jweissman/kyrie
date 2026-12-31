@@ -1,0 +1,136 @@
+---
+id: graveside
+title: Graveside Manners
+---
+CHAPTER ch_gate: The Mutes when within(party, cressing) and not hired(party)
+*The Crier's House at Cressing keeps its wake by lamplight with the shutters closed. A girl is waiting at the gate.*
+---
+CHAPTER ch_vigil: The Vigil when hired(party) and within(party, cressing) and not wordsSaid(party)
+*Ten hours to the water-clock's tenth stroke. The coffin on the trestle has a lid, and a knot-hole, and somebody listening behind it.*
+---
+CHAPTER ch_long: The Long Hours when wordsSaid(party) and within(party, cressing) and not crierUp(party)
+*The house has said what it came to say. Now it says what it meant.*
+---
+CHAPTER ch_tenth: The Tenth Hour when crierUp(party) and within(party, cressing)
+*The water-clock has struck.*
+---
+// ── The hours ───────────────────────────────────────────────────────────────────────────────────────────────────
+EVENT garran_arrives heard within cressing once when nightH1()
+*Wheels in the lane, and a horse put up in the barn. A cloak the green of old bronze goes through the yard and in at the hall door.*
+(garran to hall)
+---
+EVENT guests_sit heard within cressing once when nightH2()
+*Boots cross the hall: the priest's slow ones, and Piers Hallowell's quick ones, and a chair drawn back. In a house with walls this thin, you hear the hush.*
+(ebbs to hall) (piers to hall)
+---
+EVENT ebbs_lifts heard within cressing once when nightH3() and not ebbsKnows(party) and not ebbsSpared(party)
+*In the hall a lid creaks on its hinge, once. A man's voice says 'Dame Ysolde', very softly. A second voice, dry as a hinge, says 'Good evening, Osmund.' There follows a long quiet, and the sound of a priest sitting down on a floor.*
+(Assert ebbsKnows(party).) (Assert foundOut(party).)
+---
+EVENT words_open heard within cressing once when nightH3()
+*At the third hour the forty chairs are full and the lamps are trimmed, and Brother Ebbsworth rises to say the Words.*
+---
+EVENT words_tilda heard within cressing once when nightH3() and tildaWillSpeak(party)
+*Before the priest can begin, a girl in an apron stands at the back of the hall. She has the voice of someone used to a very large field.*
+TILDA. She taught me to shout. (beat) It's the only thing anybody ever taught me for nothing. She said, you will be heard one day, and you will want something to say.
+*She sits down. There is a long silence in the hall. From the third board of the coffin comes one small sound, like a hinge.*
+(Assert tildaSpoke(party).)
+---
+EVENT words_ebbs_knows heard within cressing once when nightH3() and ebbsKnows(party)
+*Brother Ebbsworth stands at the foot of the coffin with his notes in one hand, looks at them, and puts them in his pocket.*
+EBBSWORTH. I had prepared *thorough*. She was that. She was also the only person who ever told me my sermon on the loaves ran long, and was right, and managed it from the third pew with no breath. She would want me to be brief, and I am nearly sure she is listening.
+*He does not look at the coffin. The hall laughs, and does not know why he is blushing.*
+---
+EVENT words_ebbs_spared heard within cressing once when nightH3() and not ebbsKnows(party)
+*Brother Ebbsworth reads from his notes. 'Dame Ysolde Ardwick was thorough. She was exact.' He looks up, at the coffin, and the hall waits. 'She will be greatly missed,' he says, and the word 'greatly' sounds like a man buying time.*
+---
+EVENT words_piers_sells heard within cressing once when nightH3() and piersSells()
+*Piers Hallowell is loud and warm and brief. 'My aunt could say the price of barley in six languages and meant it in none.' The hall laughs. 'She would have hated this,' he says. 'There is a ham.' He sits, and takes a long drink of something.*
+---
+EVENT words_piers_guilty heard within cressing once when nightH3() and piersGuilty()
+*Piers Hallowell rises and says that his aunt had the finest breath in the Llys. He stops. He says it again, as if it had gone wrong the first time. 'Breath,' he says, and sits.*
+---
+EVENT words_piers_loves heard within cressing once when nightH3() and piersLoves()
+*Piers Hallowell stands for a moment with his hands at his sides. 'She was my aunt,' he says. 'I'll tell you all about her tomorrow.' The hall waits for the rest. There is no rest. He sits down.*
+---
+EVENT words_garran heard within cressing once when nightH3()
+*The Rì's Crier rises in his bronze-green cloak and speaks to the middle of the hall. 'The Llys thanks the Dame in the Rì's name for thirty-one years of true cry.' On 'true' he is a hair too slow. The hall hears the pause and takes it for grief.*
+---
+EVENT words_done heard within cressing once when nightH3()
+*The hall breaks into ones and twos, and the cups go round. By the fourth hour the chairs are empty and the house has gone back into its walls.*
+(Assert wordsSaid(party).) (ebbs to kitchen) (piers to kitchen) (garran to study)
+---
+EVENT brisen_arrives heard within cressing once when nightH5()
+*The goose, which has challenged every living thing that came up the lane tonight, says nothing at all. A woman has stopped at the gate with a lute-case.*
+(brisen to road)
+---
+EVENT piers_returns heard within cressing once when nightH8() and not piersKnows(party)
+*The kitchen door opens and shuts. Piers Hallowell's quick boots go into the hall, alone.*
+(piers to hall)
+---
+EVENT brisen_leaves heard within cressing once when nightH9() and at(brisen, road) and not brisenTold(party)
+*Out at the gate somebody picks up a lute-case. The lane takes her footsteps down toward the Gaunt road, and they do not turn back.*
+(Retract at(brisen, road).) (Assert at(brisen, offstage).)
+---
+EVENT brisen_storms heard within cressing once when nightH9() and at(brisen, road) and brisenTold(party)
+*The front door of the Crier's House opens as no door has opened all night, with the flat of a hand. A woman in a chalked cloak crosses the hall without looking at anyone, and sits in the back row with her lute-case on her knees.*
+(Retract at(brisen, road).) (Assert at(brisen, hall).) (Assert brisenIn(party).)
+---
+EVENT gathering heard within cressing once when nightH9()
+*Toward the ninth hour the house comes back to the hall without being asked. Garran Wynn takes the chair at the head of the trestle. Brother Ebbsworth stands by the door with a book he is not reading.*
+(garran to hall) (ebbs to hall) (piers to hall)
+---
+// ── The tenth hour ──────────────────────────────────────────────────────────────────────────────────────────────
+EVENT crier_rises heard within cressing once when nightH10()
+*The water-clock in the hall strikes ten, which is all it was ever set to do. The lid of the coffin goes up from the inside, a hand at a time, and Dame Ysolde Ardwick sits up in her shroud like a woman getting out of a bath she has found too hot. Her hair is pinned. She has had it pinned since Tuesday.*
+(Assert crierUp(party).)
+---
+EVENT crier_piers heard within cressing once when nightH10() and not piersKnows(party)
+*Piers Hallowell, who is holding a plate, sits down on it.*
+(Assert piersKnows(party).)
+---
+EVENT crier_garran heard within cressing once when nightH10() and not garranOpen(party)
+*Garran Wynn does not sit. He takes off his hat, and then he takes off his cloak, as a man does who has decided to stay.*
+---
+EVENT crier_brisen heard within cressing once when nightH10() and brisenIn(party) and not brisenMet(party)
+*In the back row a woman stands up with a lute-case in her arms. 'Mother,' says Brisen Ardwick. It is the first word anyone says.*
+(Assert brisenMet(party).)
+---
+EVENT crier_say heard within cressing once when nightH10()
+YSOLDE (in a whisper that fills the hall). I have been told what is said of me. It was better than the weather and worse than the truth. (beat) There is one thing left to cry, and I haven't the breath. I shall give the horn to someone, and you will all hear why.
+---
+EVENT ysolde_decides heard within cressing once when nightH12() and not hornGiven(party)
+*At the twelfth hour the Dame is tired, and says so. She gives the horn to the Rì's Crier, who is nearest, and who has already asked twice. 'Take it to the Llys,' she says. 'Mind it.'*
+(Assert heirGarran(party).) (Assert hornGiven(party).)
+---
+// ── What came of it ─────────────────────────────────────────────────────────────────────────────────────────────
+ENDING cry_brisen: The Daughter's Cry when heirBrisen(party) and fellgateTold(party)
+*Brisen carries the horn out on to the hall step, with her mother's hand on the back of her cloak, and cries it in the key of a woman who has sung at forty wakes and meant none of it. 'Ysolde Ardwick knew the garrison of Fellgate was gone. She cried that it held, so the horn would break, and the village would run. It ran. Nobody died. She did it on purpose, and the Llys called it her lungs.' The horn does not crack. It goes out over the Larkmoor clean as a bell. The dogs of Cressing answer it, and a window goes up in every lane.*
+*Ysolde lives until the first frost, in a bed with the shutters open. She is not much talked to, and is never alone. Brisen sings the weights and measures at her grave, flat, to the apple trees. In spring the Llys sends a man for the horn, and Brisen asks him to say 'holds' into it first. He does not.*
+*Within the week a cart comes up the lane from Fellgate, with forty cheeses and a headman who has rehearsed a speech for twenty-two years. He makes it, to a woman in a bed, and gets as far as her name.*
+[when piersFreed(party)] *Piers Hallowell carries the coffin back to the barn himself. He says it will do for a cradle, or a trough, and stands with his hand on the lid for some time.*
+[when tildaSpoke(party)] *Tilda Orrock is asked, by the goose's owner, what she meant by the thing at the back of the hall. She says: it's a long field.*
+[when ebbsKnows(party)] *Brother Ebbsworth preaches the next Sunday on the parable of the talents, and for the first time in forty-one years nobody looks at the clock.*
+---
+ENDING cry_tilda: A Voice Across the Moor when heirTilda(party) and fellgateTold(party)
+*Tilda Orrock goes out on to the hall step with the horn held away from her apron, and cries Fellgate across the yard. She has never said anything she had to carry before. Her voice goes out across three miles of moor to a cow she does not see, and the horn takes it up and makes it brass, clean as a spoon. 'The Dame cracked it on purpose. She knew the garrison was gone. They ran, and nobody died.' A shutter goes back in Cressing. Then another. In a barn, a cow lows an answer.*
+*The Dame lives six days more and teaches her the whole of it in a whisper: breath, the long vowels, how to hold a silence. On the seventh she is buried under the apple trees. By the first snow the Larkmoor has a Crier, who is fifteen, and who cries the weights and measures at the market cross in a voice that stops the carts.*
+*On the fourth day a cart comes up the lane from Fellgate, with forty cheeses and a headman who has rehearsed a speech for twenty-two years. He makes it, to a woman in a bed, and gets as far as her name.*
+[when brisenKnows(party)] *Brisen Ardwick sings at the funeral. She stays on at Cressing for the winter, because she is needed at the market, and she does not go out of the apple trees' hearing.*
+[when garranOpen(party)] *Garran Wynn takes the Llys a letter, and does not wait for an answer. He writes the Larkmoor's Crier's name on it in the better hand.*
+---
+ENDING cry_garran: The Rì's Crier Says It when heirGarran(party) and fellgateTold(party) and garranOpen(party)
+*Garran Wynn goes out on the hall step in the green of the Llys with the Fellgate Horn at his lip, and cries it. 'The garrison of Fellgate was recalled on the Tuesday. I wrote the dispatch. The Crier was ordered to say it held. She said it, into this horn, so it would break. It broke, and Fellgate ran, and lived. The Llys said it was her lungs. I let them.' The horn does not crack. It goes out over the Larkmoor like a bell struck in a cellar, and everything in Cressing that can hear it stands still.*
+*He goes to Dun Rì in the spring with the Fellgate Horn at his hip, and the Chancellor's name is not cried that winter. The Bards' Hall will seat no Rì who has not been cried in a horn that does not break, and the Llys has a Crier who will say only what he knows. The succession is slow. It is true. Dame Ysolde lives to hear it said that she was right, and dies in the second week of the cold.*
+*A cart came up the lane from Fellgate before that, with forty cheeses and a headman who has rehearsed a speech for twenty-two years. He got as far as her name.*
+[when garranWilling(party)] *Garran says it in her horn because she asked him to, and he is let to say that he asked himself first.*
+[when brisenKnows(party)] *Brisen stands at the back of the crowd with her arms folded, and when it is done she is the first to say aye.*
+---
+ENDING case_garran: The Llys's Case when heirGarran(party) and (not fellgateTold(party) or not garranOpen(party))
+*Garran Wynn takes the Fellgate Horn to Dun Rì, wrapped in his cloak, and it goes into a case in the Llys with a card in a clerk's hand: BROKEN IN SERVICE. It is cried through once at the Rì's proclamation, by a Crier who does not look at it, and it sounds, because he means what he says. Nobody asks what it means to say.*
+*Dame Ysolde dies in the week, in her own bed, with the lid of the coffin propped against the wall. She has told nobody. The cheese comes in October, and goes up the lane, and is put on a table in a house that has no one to look at it.*
+---
+ENDING quiet: The Story in the Box when (heirBrisen(party) or heirTilda(party)) and not fellgateTold(party)
+*The horn goes to its new keeper at the tenth hour, and nobody cries anything into it. The Dame has told no one what it did at Fellgate, and no one has asked, and she goes out of the house in the box she lay in, with the lid on this time. It is not a bad funeral. They say what they have to say on the road home. It does not occur to them to say it to her.*
+*The horn is hung in the hall of the Crier's House by the girl or the daughter, and the Larkmoor says it is cracked. In October a cheese comes up the lane, with nothing written on the cloth.*
+---

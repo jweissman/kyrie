@@ -1,0 +1,26 @@
+---
+id: graveside
+title: Graveside Manners
+description: The Crier's House at Cressing, where the Rì's old herald lies in her own coffin to hear what is said of her, and the horn that breaks on a lie lies beside her.
+---
+SITUATION road-scene at road
+[id road_scene] *The lane climbs between hawthorns to the Crier's House. Every window is lit. There is black crepe on the gate, and a goose.*
+[id road_gap] [as ambience] *There is a gap in the hedge on the orchard side that a goat could use.*
+---
+SITUATION yard-scene at yard
+[id yard_scene] *A yard of wet cobbles. Wreaths are heaped under a horse-blanket, and the hall door stands open to the lamps.*
+---
+SITUATION orchard-scene at orchard
+[id orchard_scene] *Apple trees, a bench under the oldest, and the kitchen door with a light in it. The grass is trodden in a line from the bench to the wall, and back.*
+---
+SITUATION hall-scene at hall
+[id hall_scene] *A long hall, shuttered and hung in black, with forty chairs in rows facing a trestle. On the trestle is a coffin of pale elm. The knot in its third board is a hole.*
+[id hall_horn] [as feature] *On a cushion at the coffin's head lies a brass horn as long as an arm. The bell is split from lip to throat and bound with copper wire.*
+[id hall_clock] [as ambience] *A water-clock beside the door ticks in a black-draped case. It has been set to strike ten, and nothing else.*
+---
+SITUATION kitchen-scene at kitchen
+[id kitchen_scene] *A flagged kitchen, a fire, and a ham on the board with a third of it gone. A crock stands on the cold shelf under a cloth.*
+---
+SITUATION study-scene at study
+[id study_scene] *A narrow room over the hall, with pigeonholes of proclamation rolls to the ceiling. A mending bench holds small clamps and a pot of glue. Through the boards you can hear the hall.*
+---

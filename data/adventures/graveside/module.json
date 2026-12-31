@@ -1,0 +1,26 @@
+{
+  "version": 1,
+  "source": [
+    "site.scene",
+    "aims.scene",
+    "site.kyr",
+    "folk.kyr",
+    "folk.scene",
+    "night.scene",
+    "company.kyr"
+  ],
+  "rules": [
+    "world"
+  ],
+  "globals": [
+    "party"
+  ],
+  "canon": [
+    "imbar"
+  ],
+  "exports": {
+    "party": "party",
+    "region": "larkmoor",
+    "road": "road"
+  }
+}

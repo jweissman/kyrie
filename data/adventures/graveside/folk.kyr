@@ -1,0 +1,13 @@
+Module graveside "Graveside Manners" {
+  Thing slips "the Fellgate pigeonhole" at study {
+    Tries looking.
+    State labelled "One pigeonhole has a paper label, in a firm hand: FELLGATE.".
+  }
+  Observe slips_read near slips when tried(slips, looking) and not at(garran, study) "Two papers lie in it. One is the Wednesday's proclamation in fair copy, with the Rì's seal: THE GARRISON HOLDS AND THE PASS IS SHUT. The other is a dispatch of the Tuesday in a clerk's hand, with the same seal: the garrison of Fellgate is recalled to Dun Rì tonight, and the Crier is to give it out as holding until the pass is closed. It is a very good clerk's hand. It has a flourish on the capital F." teaches dispatch_seen.
+  Observe slips_garran near slips when at(garran, study) and not garranDrawn(party) "Garran Wynn stands between you and the pigeonholes with his back to the pigeonholes.".
+  Thing horn "the Fellgate Horn" at hall {
+    Tries looking.
+    State cushioned "The Fellgate Horn lies on its cushion.".
+  }
+  Observe horn_look near horn when tried(horn, looking) "The wire on the bell is copper, wound close by someone who knew horns, and the split under it is old and clean. It does not look like a flaw. It looks like a word.".
+}
