@@ -34,6 +34,11 @@ export class Rail {
     if (opened) { await Rail.aside(page, false); }
     return there;
   }
+  // The same on the earned stage.
+  static async offers(page: Page, selector: string): Promise<boolean> {
+    await Rail.earned(page, selector);
+    return Rail.has(page, selector);
+  }
   static async earned(page: Page, selector: string): Promise<void> {
     if (!Rail.earnable.test(selector) || await page.locator(selector).count()) { return; }
     await Rail.aside(page, true);

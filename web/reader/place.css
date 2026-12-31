@@ -40,17 +40,21 @@
 .world-page.scale-scene .focus .told-col .threat .r { font: inherit; }
 .world-page.scale-scene .focus .told-col .label { text-transform: none; letter-spacing: 0; color: var(--dim); }
 
-/* What one can do: a row's mark stands under the name's first letter; a row has no ground until it is considered, and
-   its words are never cut: they go on to a second line. */
-.world-page.scale-scene .focus > .glance > .do-col { flex: 0 1 auto; min-height: 0; margin: 14px -13px 0 -9px; padding: 0;
+/* What one can do, in the frame's column to its edges and as high as every menu's rows (test/menu-placement-browser,
+   test/action-census-browser): a row's mark stands under the name's first letter; a row has no ground until it is
+   considered, and its words are never cut: they go on to a second line. */
+.world-page.scale-scene .focus > .glance > .do-col { flex: 0 1 auto; min-height: 0; margin: 14px 0 0; padding: 0;
   overflow: hidden auto; scrollbar-width: none; background: none; }
 .world-page.scale-scene .focus > .glance .do-list { overflow: visible; padding: 0; }
-:root .shell .world-page.scale-scene .focus [data-slot="menu"] .choice-row.choice-row { display: block; min-height: 44px;
-  padding: 11px 13px 11px 25px; white-space: normal; text-wrap: pretty; }
+:root .shell .world-page.scale-scene .focus [data-slot="menu"] .choice-row.choice-row { display: block;
+  min-height: var(--choice-h); padding: calc((var(--choice-h) - 22px) / 2) 4px calc((var(--choice-h) - 22px) / 2) 16px;
+  white-space: normal; text-wrap: pretty; }
 :root .shell .world-page.scale-scene .focus [data-slot="menu"]
   .choice-row.choice-row:not(.sel, :hover, :active, :focus-visible, [data-considered], [data-taken]),
 :root[data-still] .shell .world-page.scale-scene .focus [data-slot="menu"]
   .choice-row.choice-row:not(.sel, :active, :focus-visible, [data-considered], [data-taken]) { background-color: transparent; }
+/* Its mark is on its edge: a row is pressed to it, and so is all within the safe zone. */
+:root .shell .world-page.scale-scene .focus [data-slot="menu"] .choice-row.choice-row > .row-mark { left: 0; }
 /* Its words, its icon and what it costs or risks run on as one line of words. */
 :root .shell .world-page.scale-scene .focus .choice-row.choice-row > .row-label { display: inline; white-space: normal !important; }
 :root .shell .world-page.scale-scene .focus .choice-row.choice-row > .row-icons { display: inline; margin: 0; white-space: nowrap; }
@@ -63,7 +67,7 @@
 .world-page.scale-scene .focus .lens-look { order: -1; }
 .world-page.scale-scene .focus .lens-look:not(:has(.second-look)) { display: none; }
 /* The words a lens has over its rows are told as the place's are. */
-.world-page.scale-scene .focus .lens .seen, .world-page.scale-scene .focus .focus-said { margin: 0 13px 10px 9px;
+.world-page.scale-scene .focus .lens .seen, .world-page.scale-scene .focus .focus-said { margin: 0 0 10px;
   font: var(--type-tell-lead); color: var(--ivory); }
 .world-page.scale-scene .focus .lens > .lens-seen { width: auto; padding: 0; background: none; }
 :root[data-touch] .shell .world-page.scale-scene .focus .choice-row.choice-row:has(> .row-more) { padding-right: 44px; }
@@ -71,7 +75,7 @@
   width: 44px; margin: 0; }
 /* A row's second look opens over the rows, which stand still under it. */
 .world-page.scale-scene .focus .led { display: flex; flex-direction: column; }
-.world-page.scale-scene .focus .look-line { order: -1; min-height: 0; margin: 0; padding: 0 13px 0 9px; font: inherit; }
+.world-page.scale-scene .focus .look-line { order: -1; min-height: 0; margin: 0; padding: 0; font: inherit; }
 .world-page.scale-scene .focus .look-line:not(:has(.second-look)), .world-page.scale-scene .focus .look-room { display: none; }
 .world-page.scale-scene .focus .look-line > .second-look { position: static; padding: 0; background: none;
   font: var(--type-choice); font-weight: 400; color: var(--dim); }
@@ -88,12 +92,6 @@
   .world-page.scale-scene .world-body > .surface { bottom: 24dvh; }
   .world-page.scale-scene .world-body > .focus { left: 0; right: 0; bottom: 0; width: auto; border-radius: 0;
     min-height: 24dvh; max-height: calc(var(--vh) - var(--safe-t)); padding: var(--pane-t) var(--safe-r) var(--safe-b) var(--safe-l); }
-  /* A row is pressed to its edge, and so is all within the safe zone: its mark still under the name's first letter. */
-  .world-page.scale-scene .focus > .glance > .do-col { margin-inline: 0; }
-  :root .shell .world-page.scale-scene .focus [data-slot="menu"] .choice-row.choice-row { padding-inline: 16px 4px; }
-  :root .shell .world-page.scale-scene .focus [data-slot="menu"] .choice-row.choice-row > .row-mark { left: 0; }
-  .world-page.scale-scene .focus .lens .seen, .world-page.scale-scene .focus .focus-said,
-  .world-page.scale-scene .focus .look-line { margin-inline: 0; padding-inline: 0; }
   .world-page.scale-scene .surface .portraits { left: var(--safe-l); right: var(--safe-r); top: var(--safe-t); bottom: auto; }
   /* What came of the last act and is told nowhere else, in the painting's own corner as at a desk, under whoever is
      shown there: at the window's foot a long one had stood over the last row (DR-027). */

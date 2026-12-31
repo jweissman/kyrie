@@ -210,8 +210,8 @@ export class MonoDriver {
       .catch((e: Error) => { throw MonoDriver.unfound(e, id, state); });
   }
   // Whether there is a page to turn to from here: a control of the question's, a kind folded into a page of its own
-  // (Face…), or the person lens on the rail.
-  private async turns(): Promise<boolean> { return await this.page.locator(PlacePages.turn).count() > 0; }
+  // (Face…), the person lens on the rail, or a lens left on, whose rows stand in place of the four.
+  private async turns(): Promise<boolean> { return await this.page.locator(`${PlacePages.turn}, ${Rail.away}`).count() > 0; }
   // A row sought on every page and lens and drawn on none, said with what the engine offered there.
   private static unfound(e: Error, id: string, at: MonoInspection): Error {
     return new Error(`${id} at ${at.place?.name ?? '?'}, sought and not drawn (offered ${at.choices.map(c => c.id).join(' | ')}; `
@@ -220,8 +220,9 @@ export class MonoDriver {
   // Who is here, shown: the talk lens turned on where it is off (see SceneRail.Talk).
   // Who is here is drawn, their likenesses over the picture, while the talk lens is on (WorldStage.Portraits), and the
   // lenses are earned (OR-1245): a spec that talks by a likeness stands on the earned stage, as one that opens a lens.
+  // Where nobody is here the menu has no row for it, and there is nobody to show.
   async talk() {
-    if (!await this.page.locator('#page.talking').count()) { await this.click('.opens-talk'); }
+    if (!await this.page.locator('#page.talking').count() && await Rail.offers(this.page, '.opens-talk')) { await this.click('.opens-talk'); }
   }
   // A choice found in what a place at rest opens: the way chosen in Go… and gone by; the thing whose pane holds it in
   // Look…; or Wait….
