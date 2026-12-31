@@ -259,6 +259,9 @@ All of it, batch by batch, is in [the news of r5](architecture/mission-22/beta/n
 - **How it ended at Undley House is heard of in the next town,** as the endings of the other stories of the wild are.
 - **The first inn no longer keeps a company waiting** (OR-13904): in one country its page had taken four to seven seconds, the same
   hours being run on once for every end a story could have. They are run once.
+- **Half of new lives open on one person who wants one thing** (OR-13847, DR-643): six first turns, each asking something of the
+  company that can be done or refused, and each leaving something behind in the country. A narrator's plan may choose which,
+  and may tell it in its own words.
 
 ## Next to land
 
@@ -275,7 +278,7 @@ All of it, batch by batch, is in [the news of r5](architecture/mission-22/beta/n
   every night, with a guest who has waited forty years at a locked door. Its map and its rooms are one record. A company that
   has been below hears of it in the town, or sees it from the edge of the wild after dark.
 - **Two more buildings to go through, each as nothing else is** (OR-13735, OR-13736, DR-665): on a shore or a marsh, a temple
-  whose causeways are under water twice a day, with a bell that has not rung since spring; in a mountain, a forge whose
+  whose causeways are under water twice a day, with a bell nine nights silent; in a mountain, a forge whose
   floor turns to its halls or to its shops, with a bridge to be cast. A table says which land has which.
 
 ## After that
