@@ -2308,3 +2308,24 @@ Feature: Rows, lenses and the frame
     How: looks-census --list names each box and each fact said twice
     Status: open (31 Dec)
     When: M22-beta, Game
+
+  @OR-14111 @P2 @requirement
+  Scenario: The menu's row stands in the lookbook beside two closer ones, in every state it has
+    Wanted: "a _tiny_ pass over the menu action item as a component. Maybe think about it in the lookbook. We could experiment
+      with a more compact layout" | the owner, 31 December (asks/2026-12-31-a-row-a-classical-look-and-four-slots.md; DR-682)
+    How: one page of the lookbook, on the engine's rows: today's row and two closer, each neutral, lit, shut, with an aside,
+      with a cost and with a figure, at 1280 and 390. Acceptance: the page says how many lines four rows take in each; no
+      state is told by colour alone; a thumb has 44 px or more; nothing in play is changed by it
+    Status: open (31 Dec)
+    When: M22-beta, Game
+
+  @OR-14112 @P2 @direction
+  Scenario: A classical look, its telling a low band along the foot of the screen and its choices lines of it
+    Wanted: "world log as a thin horizontal layer along the bottom where choices live, more or less inline with text and not
+      differentiable from it; and conversation as a vertical aside" | the owner, 31 December (asks/2026-12-31-a-row-a-classical-look-and-four-slots.md;
+      DR-682)
+    How: three pages in the lookbook: a place, a talk, and a hall of the survival game, each drawn twice, its choices with
+      their small mark and with none until lit. Acceptance: the owner has seen both and said which; a choice is reached by
+      key, by thumb and by a reader that reads aloud in either; the rows are the engine's, four at most
+    Status: open (31 Dec)
+    When: M22-gamma, Game

@@ -2007,3 +2007,36 @@ Feature: Fights that cost
     Spec: test/features/conflict/going-in-unseen.pin.test.ts
     In: Conflict › Going in unseen
     Test: says on its row that failing means a fight, and how hard a one
+
+  @OR-14113 @P2 @requirement
+  Scenario: A spell is seen for what it is, by a few marks that every fight draws
+    Wanted: "a small vocabulary of visual primitives driven by resolved combat events"; "this should also help us with
+      visualization of magical attacks which could add a lot just to normal combat" | the owner, 31 December
+      (asks/2026-12-31-a-row-a-classical-look-and-four-slots.md; DR-683)
+    How: bolt, ray, burst, cone, aura, wall, chain and double, each drawn from the receipt of what was done: from whom, to
+      whom, of what (fire, force, cold), how long, how strongly. The mark settles nothing. Made for the survival game's hall
+      first and then for the fight's page. Acceptance: ten spells are told apart by somebody who has not been told their
+      names; still where the player asks for no motion; nothing flashes (test/small/no-flash)
+    Status: open (31 Dec)
+    When: M22-gamma, Game
+
+  @OR-14114 @P1 @requirement
+  Scenario: Ten fights of a first evening are watched press by press, and what a fight asks of a player is said
+    Wanted: "normal combat really needs a rethink"; "The normal condition of combat should be forward progression" | the
+      owner, 31 December (asks/2026-12-31-a-row-a-classical-look-and-four-slots.md; DR-684)
+    How: ten fights as four kinds of player meet them, on the page: presses, seconds in which nothing happened, choices that
+      differed in what came of them, and what was seen of each blow. One page of findings with pictures; then one fight that
+      goes on unless it is held, for the owner to play beside today's. Before OR-10930 and OR-8489, which it orders
+    Status: open (31 Dec)
+    When: M22-beta, Game
+
+  @OR-14115 @P3 @direction
+  Scenario: Charms, builds and the traditions of magic, come out of the survival game into a life
+    Wanted: "make the underlying combat system expressive enough that several very different games and instruments can draw
+      pleasure from it" | the owner, 31 December (asks/2026-12-31-a-row-a-classical-look-and-four-slots.md; DR-683)
+    How: once the first slice has been played (OR-13983), in this order as it earns them: a charm that a life keeps for good;
+      builds named by what they do, which what is found leans towards and nobody has to choose; spells sorted by what they
+      are made of and how they are worked, to find the ones that are missing; a mathematician whose doubles, wards and
+      conditions have to be understood to be beaten; companies and crowds on a drawn country. Each its own row when begun
+    Status: open (31 Dec)
+    When: M23, Game

@@ -5551,3 +5551,67 @@ Trade-off: a screen this short leaves things out, so what it leaves out has to b
 
 [The ask](architecture/mission-22/beta/asks/2026-12-31-clear-signalling.md). Adds to: DR-421, DR-400, DR-679. Rows: OR-14102,
 OR-14103.
+
+### DR-682 · The menu's row is looked at as a thing of its own, and a classical look is tried in the lookbook · 2026-12-31 · active
+
+The owner, 31 December: "a _tiny_ pass over the menu action item as a component"; "a more compact layout"; "world log as a thin
+horizontal layer along the bottom where choices live, more or less inline with text and not differentiable from it; and
+conversation as a vertical aside". The lead's calls, which can be taken back:
+
+- **Both are tried in the lookbook,** on the engine's own rows, and nothing in play changes until the owner has seen them.
+- **The row:** today's and two closer ones, side by side, in every state it has (lit, shut, with an aside, with a cost), at 1280
+  and at 390. What is measured is how many lines a page's four rows take, and whether a thumb still finds one.
+- **The classical look is drawn twice:** once with a choice in the same face, size and ink as the telling, and nothing to tell it
+  until it is lit; and once the same with its small mark (DR-031). The owner chooses with both before them.
+- **It is a look and no second player.** The engine's rows, their order and the four at most (DR-267) are the same under it.
+- **Its first use is the survival game** (DR-683), whose hall needs the screen. A life has it only if it proves itself there.
+
+Trade-off: a choice that looks like the telling is quiet and handsome, and may not be seen for a choice. A blind player says
+which.
+
+[The ask](architecture/mission-22/beta/asks/2026-12-31-a-row-a-classical-look-and-four-slots.md). Adds to: DR-031, DR-267, DR-035.
+Rows: OR-14111, OR-14112.
+
+### DR-683 · The survival game's wizard has four slots, and charms that change what is in them · 2026-12-31 · active
+
+The owner, 31 December: a wizard with a projectile, an area, an aura and a signature, "each of these slots … configurable by
+'charms'"; "keep the first implementation narrow". The lead's calls, which can be taken back:
+
+- **Three slots cast by themselves,** the projectile often, the area now and then, the aura all the while. The signature is the
+  player's own press, once its power has filled again.
+- **A charm belongs to the slot,** and stays when the spell in it is changed. It lasts as long as the run. The first four are
+  fork, echo, chain and mirror; a second of the same kind changes what is done, and does not only add to a number.
+- **What a spell does is the rules' own;** where it lands is the hall's. The game is resolved with no page, by the same fight
+  code, and leaves the same receipts, so that a thousand runs can be read as one can be played.
+- **One rule is bent, and said:** a spell in a slot is cast again without being spent. A round goes by in about a second. Nothing
+  else of the books is changed for it, and that narrows what DR-667 said of no rule being bent.
+- **The first slice, for the owner to play:** one hall, one wizard, eight spells or so, those four charms, five kinds of foe that
+  want different answers, a level or a find often enough to choose by, and gear worn or sold. It is done when three builds
+  (many bolts, a burning ground, and doubles of oneself) play unlike each other, and each can win.
+- **It stays small.** One builder, begun on Friday, 1 January. Beta's first hour goes before it wherever both want the same hands.
+
+Trade-off: a wizard who never runs out is not the books' wizard, so what the game finds of a spell's worth is its worth by the
+blow, and not by the day.
+
+[The ask](architecture/mission-22/beta/asks/2026-12-31-a-row-a-classical-look-and-four-slots.md). Adds to: DR-667 (its
+first slice is widened, and one rule is bent). Rows: OR-13983, OR-14113, OR-14115.
+
+### DR-684 · Fights in the game are thought over again from a fight that is watched, on the clock they already have · 2026-12-31 · active
+
+The owner, 31 December: "normal combat really needs a rethink"; "The normal condition of combat should be forward progression".
+The lead's calls, which can be taken back:
+
+- **First it is said what a fight is now:** ten fights of a first evening, watched press by press: how many presses each took, how
+  many of them were a choice between things that differ, how long nothing happened, and what was seen of each blow.
+- **There is one clock.** Fights have run on a clock since 23 December (DR-378), where each fills a bar and acts. By hand, on the
+  clock, held, and left to itself are four ways of playing the one fight, and never four fights.
+- **The change that is looked for:** the fight goes on unless the player holds it. The company does what it is set to do, and the
+  player has the signature, the one order to all, and the hold.
+- **The time of a fight is not the time of a page.** A fight can be resolved at once with no page, or told slowly; the same
+  choices give the same end. Whoever plays by voice goes from one moment that matters to the next.
+- **It is tried on one fight** and played by the owner before it is every fight's.
+
+Trade-off: a fight that goes on by itself asks less, so what the player set beforehand must be seen to matter in it.
+
+[The ask](architecture/mission-22/beta/asks/2026-12-31-a-row-a-classical-look-and-four-slots.md). Adds to: DR-378,
+DR-131, DR-482. Rows: OR-14114, OR-10930, OR-8489.

@@ -1121,17 +1121,21 @@ Feature: Dungeons and sites
       55 to 75 sure before, and the locked wooden ones for locked; a bar it saw as something across, and could not name
     When: gamma, Instruments
 
-  @OR-13983 @P3 @direction
+  @OR-13983 @P2 @requirement
   Scenario: A wizard lives as long as they can in one great hall, casting by themselves
     Wanted: "a single level infinite autobattler mostly focused on evaluating the SRD spells and equipment and seeing
       what actually works effectively/is interesting to watch"; "can this wizard make it to level 20 this way?" | the
-      owner, 30 December
-      (asks/2026-12-30-a-plan-to-press-and-a-friday-game.md; DR-667)
-    How: a small sword beside the hammer on the title page; one wizard, magic missile, one hall, foes without end,
-      gold and gear run over. First after OR-13976, OR-13982 and OR-13891. Acceptance: it is played for ten minutes by
-      choice; a thousand games played by themselves rank the spells of each level by how far they carry
-    Status: open (30 Dec)
-    When: no sooner than Friday, 1 January 2027, Game
+      owner, 30 December (asks/2026-12-30-a-plan-to-press-and-a-friday-game.md; DR-667). "single wizard running around a
+      dungeon autocasting projectile attack … also with an area attack that fires occasionally, aura around the caster, and a
+      signature move"; "each of these slots … configurable by 'charms'" | the owner, 31 December
+      (asks/2026-12-31-a-row-a-classical-look-and-four-slots.md; DR-683)
+    How: a small sword beside the hammer on the title page; one hall, one wizard, four slots and four charms (fork, echo,
+      chain, mirror), eight spells or so, five kinds of foe that want different answers, gear worn or sold. The fight code
+      is the game's own. Acceptance: three builds (many bolts, a burning ground, doubles of oneself) play unlike each other
+      and each can win; a run is resolved with no page, from its key and its choices, to the same end; a thousand runs rank
+      the spells of each level by how far they carry; and it is played for ten minutes by choice
+    Status: open (31 Dec): begun on Friday, 1 January 2027
+    When: M22-beta, Game, beside the first hour and never before it
 
   @OR-13990 @P1 @requirement
   Scenario: A great place is written from patterns joined by their ports, in realms
