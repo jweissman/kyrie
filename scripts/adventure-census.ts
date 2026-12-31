@@ -30,7 +30,7 @@ import { RegionIds } from '../src/region-ids';
 // the frontier knows an installed country: Frontier.holds) is in the world before anyone plays and its way in is in
 // the reference hex. Read of a world started (AdventureCensus.absent), so held by test/aims-across-the-hex in CI's
 // suite, a count that only falls (adventure-census.<seed>.absent).
-// Entered (a led life's), the census's third count, is walked (test/adventures-entered). Held by
+// Entered (a led life's), the census's third count, is walked (test/led-lives, test/adventures-entered). Held by
 // test/small/adventure-census as ratchets that only rise (ratchets.json, adventure-census.<seed>.<count>).
 //   bun scripts/adventure-census.ts [seed ...]
 export interface Placed { corpus: number; placed: number; inHex: number; near: number; findable: number; open: number;

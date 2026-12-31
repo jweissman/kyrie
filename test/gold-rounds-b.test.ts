@@ -1,20 +1,13 @@
 import { describe, expect, it } from 'bun:test';
 import { GoldRounds, type Life } from './support/gold-rounds';
 
-// The gold over sixteen lives, the third four (test/gold-rounds.test.ts holds the first and why they are apart).
-describe('the gold over sixteen lives, the third four', () => {
-  it('never goes round between two places, nor stops without a word', async () => {
-    expect(await GoldRounds.four(8)).toEqual([]);
-  }, 900000);
-});
-
 // An aim across the hex (OR-8852; the owner's play of 19 December, night, on pufopude: "I got told to go climb a tower
 // at cloudtower ... but there's no map, so I can't go"; the owner, 24 December: "there's basically no way to access
 // world map before level 4", DR-409). A life of the fourth level, which has the map of the land by its level (never
 // given it by a harness), begun on the road as a new life is (DR-376), then told of a work across the hex (a harness's
 // reach: the word the priest or the innkeeper tells). Followed by the page's leads alone (HonestPlayer), the aim sets
-// out across the country (the map's ways). Every turn keeps the gold's contract (GoldRounds.breach) and no frontier
-// stands unmoved (GoldRounds.stalls). On pufopude, the seed it was found on, and s1; CI's suite and the night's. Before
+// out across the country (the map's ways). Every turn keeps the gold's contract (GoldWatch.breach) and no frontier
+// stands unmoved (GoldWatch.stalls). On pufopude, the seed it was found on, and s1; CI's suite and the night's. Before
 // the map is had the aim is not held at all (OR-11254): test/small/aims-past-the-edge, test/aims-across-the-hex.
 // (A commoner's life till 24 December, given the map at the first level: what keeps either work is told as beyond one
 // alone, and nothing led out to it, as it should not.)

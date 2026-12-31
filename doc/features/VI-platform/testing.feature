@@ -1244,8 +1244,10 @@ Feature: Testing instruments
       once; standing-modules-gates let go to all-in-one-world; observations-court asks what is near once at a place, not
       four times; Kept.play keeps a game where it is worth a resume; hex-ways and the two mills kept as they are.
       Then, 31 December: the two hard scans are one, each kind of act done once; standing-modules-found is read in
-      seven countries and played in two; the screen's oracle walks for the revision's too. The two mills are not one
-      walk: 387 of the 5,753 states that whoever knows nothing comes to are never come to by whoever knows all.
+      seven countries and played in two; the screen's oracle walks for the revision's too; and what the night's led lives
+      walk already is asked of them (test/led-lives), so that gold-rounds and adventures-entered walk only the lives
+      that those are not. The two mills are not one walk: 387 of the 5,753 states that whoever knows nothing comes to
+      are never come to by whoever knows all.
       A province's acts are not what makes the hard scan dear, as OR-13306 had it: they are not in it (OR-13830)
     When: M22-beta, Instruments
 

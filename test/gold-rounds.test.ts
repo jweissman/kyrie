@@ -2,18 +2,17 @@ import { describe, expect, it } from 'bun:test';
 import { GoldRounds } from './support/gold-rounds';
 
 // The gold never goes round, over many lives (OR-2430; the owner's play of 1 December, a softlock: "stuck in some
-// infinite loop following the gold"). Sixteen lives made as creation makes them, eight on s0 and eight on seven other
-// seeds, no two the same (GoldRounds.sample, OR-11860), each followed by the page's leads alone for eighty moves: no
-// two places between which the company is led back and forth more than twice with nothing happened between, and never
-// a page that leads nothing without saying what stands (a frontier). A census held at zero: each lead reads one target
-// from every place, or a frontier the page names (SiteRest, Guarded.dreaded, AimLeading.ahead). And at every turn the
-// gold keeps its contract (GoldRounds.breach, OR-8752).
-// The first four lives here, the others in -d, -b and -e: one test of twenty had taken eight and a half minutes, the
-// last shard of every run waiting on it (12 December), and one of ten seventeen (26 December). CI's suite and the
-// night's.
-describe('the gold over sixteen lives, the first four', () => {
+// infinite loop following the gold"). Lives made as creation makes them, each followed by the page's leads alone for
+// eighty moves: no two places between which the company is led back and forth more than twice with nothing happened
+// between, and never a page that leads nothing without saying what stands (a frontier). A census held at zero: each
+// lead reads one target from every place, or a frontier the page names (SiteRest, Guarded.dreaded, AimLeading.ahead).
+// And at every turn the gold keeps its contract (GoldWatch.breach, OR-8752).
+// Sixteen heroes in four countries are held to the same by the night's led lives, which are walked already for what
+// they meet (test/led-lives; till 31 December sixteen more were walked here): these four are the standings and callings
+// that none of those has (GoldRounds.apart). CI's suite and the night's.
+describe('the gold over the lives that nobody else walks', () => {
   it('never goes round between two places, nor stops without a word', async () => {
-    expect(await GoldRounds.four(0)).toEqual([]);
+    expect(await GoldRounds.four()).toEqual([]);
   }, 900000);
 });
 // The owner's kind of life on seed owner10 (OR-8094; the owner, 9 December: gold paths that "go in circles or else
