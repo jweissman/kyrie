@@ -210,7 +210,7 @@
   Objective {t}_crypt_go when knows(party, {t}_crypt_told) and not been(party, {t}_crypt_vault) toward {t}_crypt_vault by {t}_crypt "Clear the crypt under the church of {town}.".
   Query {t}_crypt_silver() means carries(party, {t}_crypt_a) or carries(party, {t}_crypt_b) or carries(party, {t}_crypt_c) or carries(party, {t}_crypt_d).
   Query {t}_crypt_sold() means realized({t}_crypt_a) or realized({t}_crypt_b) or realized({t}_crypt_c) or realized({t}_crypt_d).
-  Objective {t}_crypt_sell when been(party, {t}_crypt_vault) and {t}_crypt_silver() until {t}_crypt_sold() toward {t}_merchant by {t}_shop "Take the founder's things up to {{t}_merchant} at the gate, who buys such things.".
+  Objective {t}_crypt_sell{!aftertold} when been(party, {t}_crypt_vault) and {t}_crypt_silver() until {t}_crypt_sold() toward {t}_merchant by {t}_shop "Take the founder's things up to {{t}_merchant} at the gate, who buys such things.".
   Objective {t}_crypt_on after {t}_crypt_sell when knows(party, {t}_crypt_through) and ({t}_crypt_sold() or not {t}_crypt_silver()) and not been(party, {w}){!unwronged} until been(party, {w}) toward {w} "Go through the broken wall of the founder's vault into {site}.".
 // What the beast had of the church's, where it had any (its section's "lost"): seen once it is dead, there to be taken up,
 // and given back to whoever keeps the church. The page had told of a candle in the owl's nest, and a company in want of

@@ -58,10 +58,14 @@ export class Village {
   // healer looks at whoever has not been there, before she asks what brings them (`look`).
   static crypt(region: Region, s: Settlement, at: { w: string; site: string }): string[] {
     const drawn = this.crypted(region), unwronged = DeepWrong.unless(region, s.id);
-    const values = { t: s.id, town: s.name, unwronged, ...at, ...this.said(drawn), ninth: this.ninth(s.id) };
+    const values = { t: s.id, town: s.name, unwronged, aftertold: this.afterTold(s.id, unwronged), ...at,
+      ...this.said(drawn), ninth: this.ninth(s.id) };
     return [...drawn.flatMap(x => KyrTemplates.declared(x.lines, values, 'village crypt')),
       ...KyrTemplates.group(this.template, 'look', values, 'village look')];
   }
+  // Its silver is sold next after the telling of its quiet, where whoever keeps the church is told of it for a wrong
+  // that the deep does the village (mechanisms.kyrt's crypt_tell).
+  static afterTold(t: string, unwronged: string): string { return unwronged && ` after ${t}_crypt_tell`; }
   // Its smith, as the founder's bushel has the ninth farm: none in a village written without one (TinyCrypt).
   private static ninth(t: string): string { return ` ninth bound to ${t}_smith. forge bound to ${t}_smithy.`; }
   // What its smith once promised its healer, read by its other stories ({w}: the deep's first room, under the stones);
