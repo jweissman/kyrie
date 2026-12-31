@@ -277,6 +277,14 @@ All of it, batch by batch, is in [the news of r5](architecture/mission-22/beta/n
   as the game is opened.
 - **A press waits only for what it needs** (OR-13895, OR-13896, OR-13897): the first step of a life had waited one to three seconds for
   every story near, though none of them stood where the company did.
+- **A forest country may hold a great abbey** (OR-13879): it is told of in the inn and on the road, and drawn whole when a company first
+  stands at its gate, no two alike: a church with a crypt under it, cloister, cells, kitchens, barns and a mill. Each
+  room can be gone into, a porter keeps the gate and a prior the church. It has no story of its own yet.
+- **Ways stand together** (OR-13760): a place with two or more ways among its four rows keeps them behind "More ways…", so that what
+  can be done there comes first; the way the company's aim leads by keeps its own row. The Spectrum's foot says nothing
+  in play.
+- **Main's reds are mended** (OR-14016, OR-14018, OR-14019): a kept walk is now held to where it comes and to what was done, and no longer to a
+  checksum of the whole world at every step, which every new building had broken.
 
 ## Next to land
 
