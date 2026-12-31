@@ -5584,8 +5584,13 @@ The most compact was drawn over real pages and looked at hard, and this is what 
   line. The painting stands on it. On a phone the band has one column, the choices under the telling.
 - **A talk's panel** is upright at the right, from the head down; what may be said back goes on from what was said. A phone has no
   room for a side, so there it is under the likeness.
-- **The first line is lit as the page opens,** so that a choice with no mark is still seen to be one. The arrows, the hand and Tab
-  move the light, one line at a time.
+- **With no marks the first line is lit as the page opens,** so that it is seen to be a choice. With marks nothing is lit until a
+  key or the hand lights it, so that no light is taken for the page's lead: a lead is a gold mark, a light is a ground.
+- **A long telling grows the band** to two fifths of a desk's window at the most, and settles to three lines once the reader turns
+  to the choices, which stand still at the band's foot. The other way drawn holds three lines and goes on at a press: the drove's
+  opening takes three presses there, and is read at once here. The builder would have it grow.
+- **A choice whose words wrap goes on further in;** one that is shut is dimmer, its reason after it.
+- **In a talk what was said goes by in its own lines,** and what may be said back stays in view.
 - **The lead's builder would keep the mark:** in a talk without it, only the light tells what was said from what may be said.
 
 Trade-off: a choice that looks like the telling is quiet and handsome, and may not be seen for a choice. A blind player says
