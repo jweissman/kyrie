@@ -426,7 +426,14 @@
    "OR-10347",
    "OR-10378",
    "OR-10391",
-   "OR-10913", "OR-13496", "OR-13497", "OR-13499", "OR-13500", "OR-13501", "OR-13528", "OR-13529"
+   "OR-10913",
+   "OR-13496",
+   "OR-13497",
+   "OR-13499",
+   "OR-13500",
+   "OR-13501",
+   "OR-13528",
+   "OR-13529"
   ],
   "outside": {
    "OR-9601": "the frame's geometry census misreading a closed fold: an Instruments measure, not a failure a first-hour player meets",
@@ -524,21 +531,53 @@
   "blockers": [],
   "platform": [
    {
-    "id": "OR-7850",
-    "owner": "The lead",
-    "accept": "the start over a fixed reckoning (startSteady) read lower on CI by more than its spread between runs of one commit, from its dominant stage cut: who comes installed"
-   },
-   {
     "id": "OR-9867",
     "owner": "The lead, with blind players and a judge",
     "accept": "three runs in a row pass on version 3 of the reference loop, each above 60 of 100"
    },
    {
-    "id": "OR-7740",
-    "owner": "the remote-play builder (25 Dec commission)",
-    "accept": "one authenticated durable campaign through a common service, HTTP and MCP; local JSONL compatible; restart, retry and player/DM boundaries proved; deployed only with the owner's Fly and ChatGPT authority"
+    "id": "OR-14102",
+    "owner": "Inner loop",
+    "accept": "one screen of some twenty lines says whether anything is broken, how near beta is, and what waits on the owner, from readings kept"
+   },
+   {
+    "id": "OR-13948",
+    "owner": "Inner loop, read by the lead",
+    "accept": "every open row of the first priority is closed on its proof, kept with why, or moved past beta (DR-678)"
    }
   ],
-  "urgent": []
+  "urgent": [],
+  "building": [
+   {
+    "who": "Circuit",
+    "what": "People for hire: a week's wage or a share, and a hire who will not have the dead man robbed",
+    "row": "OR-13999"
+   },
+   {
+    "who": "Story tables",
+    "what": "Nobody says two things in one breath; then the stories near a town that are never heard of",
+    "row": "OR-14094"
+   },
+   {
+    "who": "Spectrum",
+    "what": "Journeys: only what the way needs is worked out",
+    "row": "OR-13908"
+   },
+   {
+    "who": "Inner loop",
+    "what": "This screen; then the week's page, and old rows closed",
+    "row": "OR-14102"
+   },
+   {
+    "who": "World",
+    "what": "Buildings of great size, and what the night found wrong with a long life",
+    "row": "OR-14092"
+   },
+   {
+    "who": "Plans",
+    "what": "Rules that wait to be asked, so that a life begins sooner; then the page of a plan",
+    "row": "OR-13906"
+   }
+  ]
  }
 }
