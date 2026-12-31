@@ -12,6 +12,14 @@ import { join } from 'node:path';
 interface Timings { version: number; files: Record<string, number> }
 export class TimingsFromCi {
   static readonly path = 'test/timings.json';
+  // The browser specs' own, by which their job's shares are dealt: a run without a browser skips them in no time, so
+  // that a time read from any other job is none of theirs.
+  static readonly browser = 'test/timings-browser.json';
+  private static keep(path: string, times: Map<string, number>, all: boolean): string {
+    const { timings, changed } = this.merge(JSON.parse(readFileSync(path, 'utf8')) as Timings, times, all);
+    writeFileSync(path, `${JSON.stringify(timings, null, 2)}\n`);
+    return `${changed} written to ${path}`;
+  }
   // Each file's whole time, from its file-level suite (bun names it by the file).
   static times(xml: string): Map<string, number> {
     const out = new Map<string, number>();
@@ -42,16 +50,17 @@ export class TimingsFromCi {
     try {
       const got = Bun.spawnSync(['gh', 'run', 'download', run, '--pattern', 'junit-shard-*', '--dir', dir]);
       if (got.exitCode !== 0) { console.error(got.stderr.toString()); return 1; }
-      const times = new Map<string, number>();
+      const times = new Map<string, number>(), browser = new Map<string, number>();
       for (const shard of readdirSync(dir)) {
         for (const report of ['junit.xml', 'junit-adventures.xml'].filter(r => existsSync(join(dir, shard, r)))) {
-          for (const [file, ms] of this.times(readFileSync(join(dir, shard, report), 'utf8'))) { times.set(file, ms); }
+          for (const [file, ms] of this.times(readFileSync(join(dir, shard, report), 'utf8'))) {
+            (shard.startsWith('junit-shard-browser-') ? browser : times).set(file, ms);
+          }
         }
       }
-      const kept = JSON.parse(readFileSync(this.path, 'utf8')) as Timings;
-      const { timings, changed } = this.merge(kept, times, args.includes('--all'));
-      writeFileSync(this.path, `${JSON.stringify(timings, null, 2)}\n`);
-      console.log(`${times.size} files timed in run ${run}; ${changed} written to ${this.path}`);
+      const said = [[this.path, times], [this.browser, browser]] as const;
+      console.log(`${times.size + browser.size} files timed in run ${run}; ${said.filter(([, t]) => t.size)
+        .map(([path, t]) => this.keep(path, t, args.includes('--all'))).join(', ')}`);
       return 0;
     } finally { rmSync(dir, { recursive: true, force: true }); }
   }
