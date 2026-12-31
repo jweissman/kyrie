@@ -5,6 +5,7 @@ export { PlanChecks } from './plan-checks';
 export { PlanKept } from './plan-kept';
 export { PlanKnown, type Known } from './plan-known';
 export { PlanSolids, type Solid } from './plan-solids';
+export { PlanStops, type Stop, type StopsAsked } from './plan-stops';
 export { PlanTurn } from './plan-turn';
 export type { AskedLeaving, AskedPlace, AskedWay, Box, Degree, FixtureKind, FloorPlan, Lying, Made, PlanAsked, PlanDoor,
   PlanFixture, PlanLeaving, PlanRoom, PlanShapes, PlanWindow, PlanWay, Point, RoomShape, RoomUse, Shut, Side, WayKind } from './plan-types';
@@ -14,6 +15,8 @@ export { PlanInk, type InkAsked, type InkMarks } from './ink/plan-ink';
 export type { InkAlike, InkName } from './ink/ink-names';
 export type { Piece, Use, UseBook } from './use-book';
 export { PlanRelief, type Picture } from './relief/plan-relief';
+export { Reach } from './reach';
+export { Runs } from './runs';
 export { StructurePlan, type StructureAsked } from './structure-plan';
 export { StructureStood } from './stand/structure-stood';
 export type { AskedStandOut, AskedStandRoom, AskedStandWay, Laid, StandAsked } from './stand/stood-asked';

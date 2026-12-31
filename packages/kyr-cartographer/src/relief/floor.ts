@@ -67,7 +67,8 @@ export class FloorStone {
     const [fine, great, edge, mid] = [Grain.of(u / 4, 3), Grain.of(u * (cave ? 2 : 3), 4), Grain.of(u / 6, 5),
       Grain.of(u / 2, 6)];
     for (let y = 0; y < tall; y++) {
-      fine.read(y, rows.fine); great.read(y, rows.wide); edge.read(y, rows.edge); mid.read(y, rows.mid);
+      sheet.grain(fine, y, rows.fine); sheet.grain(great, y, rows.wide); sheet.grain(edge, y, rows.edge);
+      sheet.grain(mid, y, rows.mid);
       const row = Math.floor(y / u) * sheet.from.across;
       for (let x = 0; x < wide; x += u) { this.run(x, y, this.flags[row + x / u] ?? FloorStone.bare); }
     }
@@ -101,11 +102,11 @@ export class FloorStone {
   }
   // How light one stone or board of such a floor is.
   private toned({ odd, laid }: Flag, [x, y]: readonly [number, number], [u, v]: readonly [number, number]): number {
-    const { sheet: { unit, from } } = this;
+    const { sheet: { unit, from, off } } = this;
     if (laid === 'chequer') { return odd ? 0.84 : 1.08; }
     if (laid === 'tiles') { return (Math.floor(u * 2 / unit) + Math.floor(v * 2 / unit)) % 2 ? 0.88 : 1.06; }
-    const row = Math.floor(y / unit * (laid === 'boards' ? 2.5 : 4)), i = laid === 'boards' ? Math.floor((x / unit
-      + from.left + (row * 7) % 5) / 5) : Math.floor((x + (row % 2) * unit / 6) * 3 / unit);
+    const row = Math.floor((y + off[1]) / unit * (laid === 'boards' ? 2.5 : 4)), i = laid === 'boards' ? Math.floor((x / unit
+      + from.left + (row * 7) % 5) / 5) : Math.floor((x + off[0] + (row % 2) * unit / 6) * 3 / unit);
     return 0.84 + 0.3 * FloorStone.hand.at(i, row, 8);
   }
   // Where the flags are gone: the bed they lay in, a little lower than the floor, its edge ragged and a shadow in it.
@@ -133,10 +134,10 @@ export class FloorStone {
   }
   // What lies flat on it; and what a building has laid there, no more even than its stone.
   private over({ paint }: Brush): void {
-    const { rgb, rows: { fine, mid }, sheet: { wide, tall, unit, plan: { shapes } } } = this;
+    const { rgb, rows: { fine, mid }, sheet } = this, { wide, tall, unit, plan: { shapes } } = sheet;
     const [a, b] = [Grain.of(unit / 4, 3), Grain.of(unit / 2, 6)];
     for (let y = 0, s = 0; y < tall; y++) {
-      if (shapes) { a.read(y, fine); b.read(y, mid); }
+      if (shapes) { sheet.grain(a, y, fine); sheet.grain(b, y, mid); }
       for (let x = 0; x < wide; x++, s++) {
         const much = paint[s * 4 + 3]!;
         if (much <= 0) { continue; }

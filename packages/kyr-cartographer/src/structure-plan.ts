@@ -4,6 +4,7 @@ import type { Box, FloorPlan, Lying, PlanDoor, PlanFixture, PlanLeaving, PlanRoo
   Side } from './plan-types';
 import { PlanKnown } from './plan-known';
 import { PlanWalls } from './plan-walls';
+import { RoomCut } from './room-cut';
 import { StructureWindows } from './structure-windows';
 import type { Structure, StructureFixture, StructureRoom, StructureWay } from './structure-types';
 
@@ -56,16 +57,16 @@ export class StructurePlan {
   }
   private called(id: string): string { return this.names.rooms?.get(id) ?? id; }
   private known(id: string): string { return this.names.ways?.get(id) ?? id; }
-  private room({ id, was, use = was, outline, hole, finish }: StructureRoom): PlanRoom {
+  private room({ id, was, use = was, outline, hole, piers, finish }: StructureRoom): PlanRoom {
     const [left, top, right, foot] = StructurePlan.reach(outline), [x, y] = [Math.floor(left), Math.floor(top)];
     const at: Box = [x, y, Math.ceil(right) - x, Math.ceil(foot) - y];
-    const square = outline.length === 4 && !hole
+    const square = outline.length === 4 && !hole && !piers
       && outline.every(p => [x, x + at[2]].includes(p[0]) && [y, y + at[3]].includes(p[1]));
     return { id: this.called(id), use: use === 'garden' || use === 'rest' ? 'plain' : use, at, head: 3,
-      shape: square ? 'square' : 'cut', outline: [...outline], ...hole && { hole },
+      shape: square ? 'square' : 'cut', outline: [...outline], ...hole && { hole }, ...piers && { piers },
       ...finish && { finish },
-      squares: this.ground.squares(at).filter(s => PlanWalls.holds(outline, ...this.middle(s))
-        && !(hole && PlanWalls.holds(hole, ...this.middle(s)))) };
+      squares: this.ground.squares(at).filter(s => RoomCut.holds({ outline, ...hole && { hole }, ...piers && { piers } },
+        ...this.middle(s))) };
   }
   // How far a line goes: its left, top, right and foot.
   private static reach(line: readonly Point[]): [number, number, number, number] {

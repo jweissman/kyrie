@@ -42,10 +42,10 @@ export class Outside {
     return out;
   }
   // Where the foot of it is broken, less of it is seen.
-  private fallen({ unit, wide, tall }: Sheet): void {
-    const grain = Grain.of(unit * 1.4, 28), row = new Float32Array(wide), { low, deep } = this;
+  private fallen(sheet: Sheet): void {
+    const { unit, wide, tall } = sheet, grain = Grain.of(unit * 1.4, 28), row = new Float32Array(wide), { low, deep } = this;
     for (let y = 0, s = 0; y < tall; y++) {
-      grain.read(y, row);
+      sheet.grain(grain, y, row);
       for (let x = 0; x < wide; x++, s++) { if (low[s]! > deep * Math.min(1, 0.35 + row[x]! * 1.3)) { low[s] = 0; } }
     }
   }

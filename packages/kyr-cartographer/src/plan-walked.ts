@@ -1,6 +1,7 @@
 import { PlanBounds } from './plan-bounds';
 import type { FloorPlan, Point } from './plan-types';
 import { PlanWalls } from './plan-walls';
+import { RoomCut } from './room-cut';
 import { Sheet } from './relief/sheet';
 import { Walked, type WalkedWay } from './walked';
 
@@ -22,7 +23,7 @@ export class PlanWalked {
       ...plan.leaving.filter(l => !l.inside).map(l => ({ id: l.id, joins: [l.room] }))];
     const rooms = plan.rooms.map(r => ({ id: r.id,
       shapes: [...plan.shapes ? [] : r.squares.map(s => this.square(plan, s)), PlanWalls.line(r)],
-      ...r.hole && { hole: r.hole } }));
+      cut: RoomCut.of(r) }));
     const yards = (plan.shapes?.yards ?? []).map(({ outline }, i) => ({ id: `yard_${i + 1}`, shapes: [outline] }));
     return Walked.wrong({ wide: sheet.wide, tall: sheet.tall, unit, left: from.left, top: from.top, ground, over,
       uneven: 3, rooms: [...rooms, ...yards] }, ways);

@@ -1,6 +1,6 @@
 import { Chance } from './chance';
 import type { PlanRoom, Point } from './plan-types';
-import { PlanWalls } from './plan-walls';
+import { RoomCut } from './room-cut';
 
 type Line = readonly Point[];
 // A length of one, across the plan and down it.
@@ -53,8 +53,8 @@ export class PlanMouths {
     while (on < end && this.within(room, this.middle(line, to, on))) { on += step; }
     return on;
   }
-  static within({ outline, hole }: PlanRoom, [x, y]: Point): boolean {
-    return PlanWalls.holds(outline, x, y) && !(hole && PlanWalls.holds(hole, x, y));
+  static within(room: PlanRoom, [x, y]: Point): boolean {
+    return RoomCut.holds(room, x, y);
   }
   // The same as cut, and its end broken: stone by stone, some farther gone than others.
   static broken(line: Line, to: Heading, edge: number): Point[] {

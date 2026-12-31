@@ -54,6 +54,8 @@ export interface PlanRoom {
   outline: Point[]; head: Side;
   // What is cut out of the middle of it, a room that goes round something.
   hole?: readonly Point[];
+  // What stands in it from its floor to the top of its walls, and is made as they are: each a shape.
+  piers?: readonly (readonly Point[])[];
   // What it is finished in, where that is not as the rest is.
   finish?: StructureFinish;
 }

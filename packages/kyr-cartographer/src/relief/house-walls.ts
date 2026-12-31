@@ -29,11 +29,11 @@ export class HouseWalls {
     const paper = this.papers.get(this.sheet.square(Math.floor(x / unit), below));
     if (up > 0.93) { this.set(pale, 0.95); return; }
     if (paper === undefined) { this.set(lime, up < 0.09 ? 0.5 : up < 0.36 ? 0.8 : up < 0.4 ? 0.62 : 0.94); return; }
-    const stile = (x / unit) % 0.8;
+    const along = (x + this.sheet.off[0]) / unit, stile = along % 0.8;
     if (up < 0.44) {
       const panel = stile > 0.14 && stile < 0.74 && up > 0.12 && up < 0.35;
       this.set(wood, up > 0.4 ? 1.45 : up < 0.06 ? 0.7 : !panel ? 1.12 : stile < 0.19 || up > 0.31 ? 0.66 : 0.94);
-    } else { this.set(papers[paper % papers.length]!, (x / unit) % 0.4 < 0.2 ? 1 : 0.88); }
+    } else { this.set(papers[paper % papers.length]!, along % 0.4 < 0.2 ? 1 : 0.88); }
   }
   private set(colour: Colour, by: number): void {
     this.rgb[0] = colour[0] * by; this.rgb[1] = colour[1] * by; this.rgb[2] = colour[2] * by;

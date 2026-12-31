@@ -39,7 +39,8 @@ export interface StructureRoom {
   was: StructureUse; use?: StructureUse;
   // Which floor it is on, where there is more than one: 0 is the ground, 1 is over it, -1 is under it.
   floor?: number;
-  outline: readonly Point[]; hole?: readonly Point[];
+  // hole: what is cut out of the middle of it; piers: what stands in it from the floor up, made as its walls are.
+  outline: readonly Point[]; hole?: readonly Point[]; piers?: readonly (readonly Point[])[];
   finish?: StructureFinish;
 }
 export interface StructureWay {

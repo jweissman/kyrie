@@ -1,4 +1,5 @@
 import type { Box, Point } from './plan-types';
+import { RoomCut } from './room-cut';
 import { Scan } from './scan';
 import { Walked, type WalkedWay } from './walked';
 
@@ -6,7 +7,8 @@ import { Walked, type WalkedWay } from './walked';
 // make in the walls, and the holes that an event made there, with what stands in them.
 export interface WalkedStructure {
   size: Point;
-  rooms: readonly { id: string; floor?: number; outline: readonly Point[]; hole?: readonly Point[] }[];
+  rooms: readonly { id: string; floor?: number; outline: readonly Point[]; hole?: readonly Point[];
+    piers?: readonly (readonly Point[])[] }[];
   ways: readonly { id: string; a: string; b?: string; mouth: readonly (readonly Point[])[]; state?: string;
     down?: number }[];
   breaches?: readonly (readonly Point[])[]; fixtures?: readonly { at: Box }[];
@@ -38,16 +40,16 @@ export class StructureWalked {
     // from neither to the other on the page.
     const joins = ways.filter(w => w.state !== 'fallen' && w.down === undefined).map(({ id, a, b }): WalkedWay =>
       ({ id, joins: b === undefined || !ids.has(b) ? [a] : ids.has(a) ? [a, b] : [b] }));
-    const walked = rooms.map(({ id, outline, hole }) => ({ id, shapes: [outline], ...hole && { hole } }));
+    const walked = rooms.map(room => ({ id: room.id, shapes: [room.outline], cut: RoomCut.of(room) }));
     return Walked.wrong({ wide, tall, unit, left: -edge, top: -edge, ground: this.ground(structure, [wide, tall]),
       over: [], uneven: 0, rooms: walked }, joins);
   }
   private static ground({ rooms, ways, breaches, fixtures }: WalkedStructure, size: Point): Uint8Array {
     const ground = new Uint8Array(size[0] * size[1]);
-    for (const { outline, hole } of rooms) {
+    for (const room of rooms) {
       const own = new Uint8Array(ground.length);
-      this.lay(outline, own, 1, size);
-      if (hole) { this.lay(hole, own, 0, size); }
+      this.lay(room.outline, own, 1, size);
+      for (const line of RoomCut.of(room)) { this.lay(line, own, 0, size); }
       for (let s = 0; s < own.length; s++) { if (own[s]) { ground[s] = 1; } }
     }
     const through = [...ways.flatMap(w => w.state === 'fallen' || w.down !== undefined ? [] : w.mouth),

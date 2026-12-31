@@ -39,7 +39,7 @@ export class Land {
       Grain.of(u * 2, 21)];
     this.rows = grains.map(() => sheet.row());
     for (let y = 0; y < tall; y++) {
-      for (const [i, grain] of grains.entries()) { grain.read(y, this.rows[i]!); }
+      for (const [i, grain] of grains.entries()) { sheet.grain(grain, y, this.rows[i]!); }
       this.row(y, far.read(y), open.at);
     }
   }
@@ -70,10 +70,10 @@ export class Land {
     return most;
   }
   private point(p: number, x: number, y: number): void {
-    const { rows: [great, mid, fine, clump, broad], name, rgb, sheet: { unit } } = this, { low, high } = Land.of[name];
+    const { rows: [great, mid, fine, clump, broad], name, rgb, sheet: { unit, off } } = this, { low, high } = Land.of[name];
     let n = great![x]! * 0.5 + mid![x]! * 0.3 + fine![x]! * 0.2, by = 1, hot = 0;
     if (name === 'desert') {
-      n = n * 0.7 + 0.3 * (0.5 + 0.5 * Math.sin((y + x * 0.35 + broad![x]! * unit * 9) * 2 * Math.PI / (unit * 1.1)));
+      n = n * 0.7 + 0.3 * (0.5 + 0.5 * Math.sin((y + off[1] + (x + off[0]) * 0.35 + broad![x]! * unit * 9) * 2 * Math.PI / (unit * 1.1)));
     }
     if (name === 'forest') { by = 0.62 + 0.72 * clump![x]!; }
     if (name === 'shore' && Math.abs(broad![x]! - 0.5) < 0.02) { by = 1.5; }
@@ -96,7 +96,7 @@ export class Land {
     const grains = [Grain.of(unit * 2, 22), Grain.of(unit / 2, 23), Grain.of(unit / 4, 24)],
       rows = grains.map(() => sheet.row());
     for (let y = 0, s = 0; y < tall; y++) {
-      for (const [i, grain] of grains.entries()) { grain.read(y, rows[i]!); }
+      for (const [i, grain] of grains.entries()) { sheet.grain(grain, y, rows[i]!); }
       const by = near.read(y);
       for (let x = 0; x < wide; x++, s++) {
         if (!open.at[s]) { continue; }
