@@ -1,6 +1,5 @@
 import { describe, expect, it } from 'bun:test';
 import { Journey } from '../src/session/journey';
-import { KyrLint } from '../src/cli/kyr-lint';
 import { AdventureLed } from './support/adventure-led';
 import steps from './fixtures/wetdrusilla/journey.json';
 
@@ -12,10 +11,6 @@ describe("Wet Drusilla", () => {
   const reached = (j: Journey, ending: string) => j.holds('reached', 'wetdrusilla__' + ending);
   const know = (j: Journey, fact: string) => j.holds('knows', 'party', 'wetdrusilla__' + fact);
   const voyage = [...steps.prep, ...steps.crew, '=day 1 19:30', ...steps.hulk];
-
-  it('lints clean', async () => {
-    expect((await KyrLint.campaign(campaign)).filter(f => f.level === 'error')).toEqual([]);
-  }, 60000);
 
   it('gathers the verses of the port and the crew, and the wax from a cook told the truth', async () => {
     const j = await start();

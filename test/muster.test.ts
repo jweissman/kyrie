@@ -1,6 +1,5 @@
 import { describe, expect, it } from 'bun:test';
 import { Journey } from '../src/session/journey';
-import { KyrLint } from '../src/cli/kyr-lint';
 import { PlaySession } from '../src/session/play-session';
 import { ProvincePlay } from './support/province-play';
 import steps from './fixtures/muster/journey.json';
@@ -11,10 +10,6 @@ import steps from './fixtures/muster/journey.json';
 //   and the way home by the Cohort's rope-way, the Gallery and the Old Causeway.
 describe("The Long Muster's Road", () => {
   const campaign = 'data/campaigns/muster.campaign.json';
-
-  it('lints clean', async () => {
-    expect((await KyrLint.campaign(campaign)).filter(f => f.level === 'error')).toEqual([]);
-  }, 60000);
 
   it('is crossed by one set of ways, a choice kept, and come home by another', async () => {
     const j = await Journey.start(campaign, 'muster', { pages: 'read' });

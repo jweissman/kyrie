@@ -1,6 +1,5 @@
 import { describe, expect, it } from 'bun:test';
 import { Journey } from '../src/session/journey';
-import { KyrLint } from '../src/cli/kyr-lint';
 import steps from './fixtures/pitchpass/journey.json';
 
 // The Pitch of the Glass, played by the labels a player sees. The company starts at dawn at Stairfoot; the Cut plays
@@ -17,10 +16,6 @@ describe("The Pitch of the Glass", () => {
   const reached = (j: Journey) => j.campaign.world.related('reached').map(r => r.args[0]);
   const pipes = ['first', 'second', 'third', 'fourth'];
   const rightPipe = (j: Journey) => 'Unstop the ' + pipes[j.measure('pitch', 'crate') - 1] + ' pipe';
-
-  it('lints clean', async () => {
-    expect((await KyrLint.campaign(campaign)).filter(f => f.level === 'error' || f.level === 'warning')).toEqual([]);
-  }, 60000);
 
   it('Gnomon blocks the fourth turn until he is given a ration', async () => {
     const j = await start('toTurns');

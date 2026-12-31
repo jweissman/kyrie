@@ -1,6 +1,5 @@
 import { describe, expect, it } from 'bun:test';
 import { Journey } from '../src/session/journey';
-import { KyrLint } from '../src/cli/kyr-lint';
 import s from './fixtures/hexworth/journey.json';
 
 // A Voice for Hexworth, played by the labels a player sees. Marlin's tray is true tin on some seeds and pewter on
@@ -13,12 +12,6 @@ const goodSet = [...s.arrive, ...s.yard, ...s.learn, ...s.key, ...s.whistle, ...
   ...s.culver, ...s.hasket, ...s.tray, ...s.charcoal, ...s.fire, ...s.testTin, ...s.potAll, ...s.trayIn, ...s.practise,
   ...s.bellows];
 const ending = ['=day 4 04:00', 'Break out the mould', ...s.hang, '=until fogged()', ...s.ringFog, ...s.rest];
-
-describe("A Voice for Hexworth's Kyr", () => {
-  it('lints clean', async () => {
-    expect((await KyrLint.campaign(campaign)).filter(f => f.level === 'error')).toEqual([]);
-  }, 60000);
-});
 
 describe("A Voice for Hexworth", () => {
   it('is played from the road into the square, where a child sits on a heap of iron', async () => {

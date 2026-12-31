@@ -1,6 +1,5 @@
 import { describe, expect, it } from 'bun:test';
 import { Journey } from '../src/session/journey';
-import { KyrLint } from '../src/cli/kyr-lint';
 import steps from './fixtures/woadsel/journey.json';
 
 // The Blue Hour at Woadsel, played by the labels a player sees: one hour of light, and who is to have it.
@@ -13,9 +12,6 @@ describe("The Blue Hour at Woadsel", () => {
   };
   const ended = (j: Journey, id: string) => j.holds('reached', 'woadsel__' + id);
 
-  it('lints clean', async () => {
-    expect((await KyrLint.campaign(campaign)).filter(f => f.level === 'error')).toEqual([]);
-  }, 60000);
   it('is climbed to the hut, where the painter has the hour', async () => {
     const j = await play(steps.up, [">woadsel__hut"]);
     expect(j.at('party')).toBe("woadsel__hut");

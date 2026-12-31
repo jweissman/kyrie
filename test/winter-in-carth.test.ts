@@ -1,10 +1,8 @@
 import { describe, expect, it } from 'bun:test';
 import { ModuleWriter } from 'kyr-lang';
-import { KyrLint } from '../src/cli/kyr-lint';
-import { NodeBundleSource } from '../src/campaign/node-bundle-source';
 import { Journey } from '../src/session/journey';
 import { PlaySession } from '../src/session/play-session';
-import { Gaunt, alone, build, phases, steps } from './support/gaunt';
+import { Gaunt, build, phases, steps } from './support/gaunt';
 import { Placed } from './support/placed';
 
 // A Winter in Carth's principal journeys and what each must leave behind; the helper and the calendar are in
@@ -30,11 +28,6 @@ describe('A Winter in Carth: the road, the farm, the city and the Consistory', (
     expect(g.holds('woodOpened', 'thackray')).toBe(true);
     expect(g.holds('strikeCalled', 'barefoot')).toBe(false);
   }, 10000);
-
-  it('lints clean as a recommended campaign', async () => {
-    const findings = await KyrLint.campaign(alone, new NodeBundleSource());
-    expect(findings.filter(f => f.level === 'error' || f.level === 'warning')).toEqual([]);
-  }, 60000);
 
   it('left alone at the Penitent\'s Cross: Hern walks in by himself, Hal is sold, and Hern is put out', async () => {
     const g = await Gaunt.start();

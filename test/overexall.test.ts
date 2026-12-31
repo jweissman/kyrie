@@ -1,6 +1,5 @@
 import { describe, expect, it } from 'bun:test';
 import { Journey } from '../src/session/journey';
-import { KyrLint } from '../src/cli/kyr-lint';
 import steps from './fixtures/overexall/journey.json';
 
 // Over Exall, played by the labels a player sees: a drift-whale hung on a steeple, three ways to lift it, a whaler with
@@ -9,10 +8,6 @@ describe("Over Exall", () => {
   const campaign = 'data/campaigns/overexall.campaign.json';
   const start = async () => Journey.start(campaign, "overexall");
   const reached = (j: Journey, ending: string) => j.holds('reached', 'overexall__' + ending);
-
-  it('lints clean', async () => {
-    expect((await KyrLint.campaign(campaign)).filter(f => f.level === 'error')).toEqual([]);
-  }, 60000);
 
   it('is played from the road to the Cross, under the whale', async () => {
     const j = await start();

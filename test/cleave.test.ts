@@ -1,7 +1,6 @@
 import { describe, expect, it } from 'bun:test';
 import { Journey } from '../src/session/journey';
 import { Endings } from 'kyr-lang';
-import { KyrLint } from '../src/cli/kyr-lint';
 import { Campaign } from '../src/campaign/campaign';
 import { NodeBundleSource } from '../src/campaign/node-bundle-source';
 import { KeptLives } from '../scripts/story-graph/kept-lives';
@@ -22,10 +21,6 @@ const start = async (...parts: string[]) => {
 const farm = ['^To the south lip', "Into the Pennards' farmhouse"];
 
 describe('The Cradle Across the Cleave', () => {
-  it('lints clean', async () => {
-    expect((await KyrLint.campaign(campaign)).filter(f => f.level === 'error')).toEqual([]);
-  }, 60000);
-
   it('Hesper will not ride the basket, and says "hub" before anyone else has', async () => {
     const j = await start();
     await j.play("^Into Hesper Lunn's cottage", 'Ask Hesper whether she will ride');

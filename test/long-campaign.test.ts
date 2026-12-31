@@ -1,6 +1,5 @@
 import { describe, expect, it } from 'bun:test';
 import { Journey } from '../src/session/journey';
-import { KyrLint } from '../src/cli/kyr-lint';
 import { Consequence } from 'kyr-lang';
 import { PlaySession } from '../src/session/play-session';
 
@@ -15,10 +14,6 @@ const returned = async () => {
 };
 
 describe('The road under the hill', () => {
-  it('loads as a Kyr campaign', async () => {
-    expect((await KyrLint.campaign(campaign)).filter(f => f.level === 'error')).toEqual([]);
-  }, 60000);
-
   it('adds no inert acts or topics to the inherited adventure', async () => {
     const base = await Journey.start('data/campaigns/tallow.campaign.json', 'long-road', { pages: 'read' });
     const extended = await Journey.start(campaign, 'long-road', { pages: 'read' });

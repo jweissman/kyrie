@@ -3,7 +3,6 @@ import { NodeBundleSource } from '../src/campaign/node-bundle-source';
 import { Journey } from '../src/session/journey';
 import { PlaySession } from '../src/session/play-session';
 import { HonestPlayer } from './support/honest-player';
-import { KyrLint } from '../src/cli/kyr-lint';
 import steps from './fixtures/leaving/journey.json';
 
 // The Leaving Supper, by the labels a player sees: the right pot and the Captain's four answers, and each other ending.
@@ -12,10 +11,6 @@ describe("The Leaving Supper", () => {
   const start = async () => Journey.start(campaign, "leaving", { pages: 'read' });
   const reached = (j: Journey, e: string) => j.holds('reached', 'leaving__' + e);
   const run = async (...parts: string[][]) => { const j = await start(); await j.play(...parts.flat()); return j; };
-
-  it('lints clean', async () => {
-    expect((await KyrLint.campaign(campaign)).filter(f => f.level === 'error')).toEqual([]);
-  }, 60000);
 
   it('is played from the road into the square', async () => {
     const j = await run(steps.arrive);

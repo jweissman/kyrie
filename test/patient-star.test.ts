@@ -1,6 +1,4 @@
 import { describe, expect, it } from 'bun:test';
-import { NodeBundleSource } from '../src/campaign/node-bundle-source';
-import { KyrLint } from '../src/cli/kyr-lint';
 import { Journey as Driver } from '../src/session/journey';
 import phases from './fixtures/patient/journeys.json';
 
@@ -33,11 +31,6 @@ class Journey {
 }
 
 describe('The Patient Star', () => {
-  it('lints clean as a recommended campaign', async () => {
-    const findings = await KyrLint.campaign('data/campaigns/the-patient-star.campaign.json', new NodeBundleSource());
-    expect(findings.filter(f => f.level === 'error')).toEqual([]);
-  }, 60000);
-
   it('Ezh knows of the grasshopper and the green ship at the Numbered House', async () => {
     const journey = await Journey.start();
     journey.j.put('party', 'season__split_ear_camp');

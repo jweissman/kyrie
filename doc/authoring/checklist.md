@@ -10,7 +10,7 @@ begin from another trade, place or trouble.
 | # | Command | Answers |
 |---|---|---|
 | 1 | `bin/kyrie names <Surname> <Place> <relation> … --in <id>` | Is each name free? One world holds every adventure, so a surname or a place's name is one adventure's own, and a relation, a measure or a query of the shared rules' name is refused. Ask before you write it, or draw free ones with `bin/kyrie suggest names`. |
-| 2 | `bin/kyrie lint data/campaigns/<id>.campaign.json` | Does it load, and lint clean? An error fails it, and so does a warning; advice does not. |
+| 2 | `bin/kyrie lint data/campaigns/<id>.campaign.json` | Does it load, and lint clean? An error fails it, and so does a warning; advice does not. The night lints every campaign so: an adventure's specs need no case for it. |
 | 3 | `bin/kyrie play data/campaigns/<id>.campaign.json --choices` | Does it play as you meant, by your own hand? |
 | 4 | `bin/kyrie inspect --why fact <campaign> "<fact>"` | Why is something so, or not so? Use it when a step does not do what you expected. |
 | 5 | `bin/kyrie reach data/campaigns/<id>.campaign.json --detail` | What does a curious player never reach: rooms, people, topics, acts, observations, endings, milestones? |

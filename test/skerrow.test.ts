@@ -1,7 +1,6 @@
 import { describe, expect, it } from 'bun:test';
 import { Journey } from '../src/session/journey';
 import { Endings } from 'kyr-lang';
-import { KyrLint } from '../src/cli/kyr-lint';
 import { PlaySession } from '../src/session/play-session';
 import { ScreenModel } from '../src/ui/screen-model';
 import { Itineraries } from '../src/presentation/itinerary';
@@ -25,10 +24,6 @@ const alive = (j: Journey) => j.campaign.fighters.filter(f => f.hp > 0).length;
 
 
 describe('The Light on Scarth Holm', () => {
-  it('lints clean', async () => {
-    expect((await KyrLint.campaign(campaign)).filter(f => f.level === 'error')).toEqual([]);
-  }, 60000);
-
   it('keeps its sands: the causeway is shut in the morning, and a party crossing at eleven in fog without a line is lost in it', async () => {
     const j = await start();
     expect(j.find('To the middle of the causeway')).toBeUndefined();

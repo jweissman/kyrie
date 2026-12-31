@@ -12,8 +12,9 @@ import { Played } from './support/played';
 // the game cannot yet run (it gives spell slots too), and would have failed when touched. Such a wonder is met, and
 // gives nothing.
 describe('a generated world', () => {
-  // One seed a test: the five together ran past eight minutes on CI's contended runners (12 November).
-  for (const seed of ['a1', 'thorn', 'd4', 'wren', 'cov2']) {
+  // One seed a test: the five together ran past eight minutes on CI's contended runners (12 November). a1 is
+  // test/drawn-lint's, and the night's own lint's (OR-13824).
+  for (const seed of ['thorn', 'd4', 'wren', 'cov2']) {
     it(`lints ${seed} without an error`, async () => {
       const w = await WorldAssembler.assemble(seed, NodeBundleSource.shared,
         { origin: 'wanderer', party: [{ name: 'Wenna', raceId: 'human', classId: 'warrior' }] });

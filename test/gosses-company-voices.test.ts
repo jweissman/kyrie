@@ -1,8 +1,6 @@
 import { describe, expect, it } from 'bun:test';
 import { Journey } from '../src/session/journey';
 import { ModuleWriter, type Change } from 'kyr-lang';
-import { KyrLint } from '../src/cli/kyr-lint';
-import { NodeBundleSource } from '../src/campaign/node-bundle-source';
 
 // Gosse's Company, broad pass (doc/imbar/adventures/gosses-company.md (archived: docs-prune-2026-12-28)): the company's
 // callings speak in Pentrice, a
@@ -38,11 +36,6 @@ class Pent {
 const wait = 'Wait a while';
 
 describe("Gosse's Company: the company speaks", () => {
-  it('lints', async () => {
-    const f = await KyrLint.campaign('data/campaigns/gosses-company.campaign.json', new NodeBundleSource());
-    expect(f.filter(x => x.level === 'error')).toEqual([]);
-  }, 60000);
-
   it('each calling hears its own thing in its own place', async () => {
     const cases: [string, string, string, RegExp][] = [
       ['player', 'wheel', 'heardWheel', /left-hand corner of the stage/],

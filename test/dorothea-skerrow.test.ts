@@ -1,7 +1,6 @@
 import { describe, expect, it } from 'bun:test';
 import { Journey } from '../src/session/journey';
 import { Endings } from 'kyr-lang';
-import { KyrLint } from '../src/cli/kyr-lint';
 import steps from './fixtures/skerrow/journey.json';
 
 // The Dorothea and the Light on Scarth Holm are one works from two ends
@@ -35,10 +34,6 @@ const sailHome = async (j: Journey) => {
 };
 
 describe('The Dorothea, how it ends', () => {
-  it('lints clean', async () => {
-    expect((await KyrLint.campaign(dorothea)).filter(f => f.level === 'error')).toEqual([]);
-  }, 120000);
-
   it('ends in What the Lamp Is For when the winter is stood and the lamp kept, and tells the Pharos lit', async () => {
     const j = await start();
     await isle(j);

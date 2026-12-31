@@ -1,6 +1,5 @@
 import { describe, expect, it } from 'bun:test';
 import { Journey } from '../src/session/journey';
-import { KyrLint } from '../src/cli/kyr-lint';
 import { PlaySession } from '../src/session/play-session';
 import steps from './fixtures/tallow/journey.json';
 
@@ -24,9 +23,6 @@ const hp = (j: Journey) => {
 const rations = (j: Journey) => j.measure('quantity', 'party', 'rations');
 
 describe('Tallow Deep: two expeditions', () => {
-  it('lints clean', async () => {
-    expect((await KyrLint.campaign(campaign)).filter(f => f.level === 'error')).toEqual([]);
-  }, 60000);
   it('is prepared for, entered, explored, left, sold from and slept on, and the first expedition stays done', async () => {
     const j = await Journey.start(campaign, 'tallow');
     await j.play(...steps.lore);

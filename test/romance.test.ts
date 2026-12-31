@@ -1,13 +1,8 @@
 import { describe, expect, it } from 'bun:test';
-import { KyrLint } from '../src/cli/kyr-lint';
 import { Journey } from '../src/session/journey';
 
 describe('The Rose of Orlane', () => {
   const campaign = 'data/campaigns/romance.campaign.json';
-
-  it('lints clean', async () => {
-    expect((await KyrLint.campaign(campaign)).filter(f => f.level !== 'advice')).toEqual([]);
-  }, 60000);
 
   it('repays the bridge inscription by opening the way to the prisoners', async () => {
     const j = await Journey.start(campaign, 'romance-inscription', { strict: true });

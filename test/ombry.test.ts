@@ -1,7 +1,6 @@
 import { describe, expect, it } from 'bun:test';
 import { Journey } from '../src/session/journey';
 import { Endings } from 'kyr-lang';
-import { KyrLint } from '../src/cli/kyr-lint';
 import steps from './fixtures/ombry/journey.json';
 
 // When the Moths Are Late, played by the labels a player sees. The moths wait on the scarp from watch 60 (dusk) and go
@@ -24,10 +23,6 @@ const copied = (phrase: number) => ['', 'a climb that hangs', 'a fall that stops
 const prepared = ['nettie', 'hesper_trust', 'cottage', 'corwen', 'lamps'];
 
 describe('When the Moths Are Late', () => {
-  it('lints clean', async () => {
-    expect((await KyrLint.campaign(campaign)).filter(f => f.level === 'error')).toEqual([]);
-  }, 60000);
-
   it('draws what the moths sing from the seed, and each phrase is answered by its shape turned over', async () => {
     for (const [seed, phrase] of [['a', 1], ['b', 2], ['d', 3]] as const) {
       const j = await start(seed, ...prepared);

@@ -1,6 +1,5 @@
 import { describe, expect, it } from 'bun:test';
 import { Journey } from '../src/session/journey';
-import { KyrLint } from '../src/cli/kyr-lint';
 import steps from './fixtures/goingbank/journey.json';
 
 // The Going Bank, played by the labels a player sees: the Plait, the east bank that is going, and the three days
@@ -10,10 +9,6 @@ const start = async () => Journey.start(campaign, "goingbank");
 const reached = (j: Journey, ending: string) => j.holds('reached', 'goingbank__' + ending);
 const known = (j: Journey, fact: string) => j.holds('knows', 'party', 'goingbank__' + fact);
 describe("The Going Bank", () => {
-  it('lints clean', async () => {
-    expect((await KyrLint.campaign(campaign)).filter(f => f.level === 'error')).toEqual([]);
-  }, 60000);
-
   it('is played from the road to the windlass, where a girl sits with her feet on the Plait', async () => {
     const j = await start();
     await j.play(...steps.arrive);

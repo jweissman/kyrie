@@ -1,6 +1,5 @@
 import { describe, expect, it } from 'bun:test';
 import { Journey } from '../src/session/journey';
-import { KyrLint } from '../src/cli/kyr-lint';
 import steps from './fixtures/tailrace/journey.json';
 
 // The Calf in the Tail-Race, played by the labels a player sees. The company comes down the loch road on the first
@@ -19,10 +18,6 @@ describe("The Calf in the Tail-Race", () => {
   const gauger = ['To the hard', 'Into the Ladle', '=until gaugerOn()', 'Ask Waric why he has come'];
   // The kind way: everything learned, the calf fed, the hay carried, and Maric asked about his boat.
   const kind = ['agnel', 'mabet', 'buy', 'feed', 'ulkin', 'toBar', 'maricAsk'];
-
-  it('lints clean', async () => {
-    expect((await KyrLint.campaign(campaign)).filter(f => f.level === 'error' || f.level === 'warning')).toEqual([]);
-  }, 60000);
 
   it('is played from the loch road onto the hard', async () => {
     const j = await Journey.start(campaign, "tailrace");

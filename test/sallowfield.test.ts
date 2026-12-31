@@ -2,7 +2,6 @@ import { describe, expect, it } from 'bun:test';
 import { Journey } from '../src/session/journey';
 import { PlaySession } from '../src/session/play-session';
 import { Endings } from 'kyr-lang';
-import { KyrLint } from '../src/cli/kyr-lint';
 import { Kept } from './support/kept';
 import steps from './fixtures/sallowfield/journey.json';
 
@@ -33,10 +32,6 @@ const toDawn = async (j: Journey, stand = yielded) => {
 
 
 describe("Three Nights at Sallowfield", () => {
-  it('lints clean', async () => {
-    expect((await KyrLint.campaign(campaign)).filter(f => f.level === 'error')).toEqual([]);
-  }, 60000);
-
   it('opens on the east road with a coach and a clock that has not struck', async () => {
     const j = await start(false);
     expect(j.at('party')).toBe('sallowfield__east_road');

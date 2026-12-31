@@ -13,8 +13,8 @@ import { Wrayford, build, home, steps, w } from './support/wrayford';
 // Remonstrance sits 168-180 on the second day, Kit's fire is at 240, the captain comes at 354, Maudie goes at 396 and
 // the verdict is at 438.
 describe('The Third Night', () => {
-  it('lints clean, played alone and placed in a world', async () => {
-    for (const c of [home, build('traveller'), build('continuing')]) {
+  it('lints clean placed in a world', async () => {
+    for (const c of [build('traveller'), build('continuing')]) {
       const findings = await KyrLint.campaign(c, new NodeBundleSource());
       expect(findings.filter(f => f.level === 'error')).toEqual([]);
     }

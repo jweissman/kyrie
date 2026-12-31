@@ -1,7 +1,5 @@
 import { describe, expect, it } from 'bun:test';
-import { NodeBundleSource } from '../src/campaign/node-bundle-source';
 import { ScreenModel } from '../src/ui/screen-model';
-import { KyrLint } from '../src/cli/kyr-lint';
 import { Journey as Driver } from '../src/session/journey';
 
 // Hold One Season, a slice of The Patient Star written in Kyr by an author who did not make Kyr
@@ -42,11 +40,6 @@ const up = ['To the Plate Hall', 'Mirror Road, south stretch', 'Mirror Road, nor
   "To the Mutual's yard", "Into the Mutual's hall"];
 
 describe('Hold One Season', () => {
-  it('lints clean as a recommended campaign', async () => {
-    const findings = await KyrLint.campaign(Journey.campaign, new NodeBundleSource());
-    expect(findings.filter(f => f.level === 'error')).toEqual([]);
-  }, 60000);
-
   it('J1, canonical: the shutter cord pulled from the doorway, Garret comes round, Dagny keeps her word', async () => {
     const j = await Journey.start();
     await j.play('knife: Take', ...outfit, ...bargain, ...down);

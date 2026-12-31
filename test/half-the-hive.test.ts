@@ -1,17 +1,10 @@
 import { describe, expect, it } from 'bun:test';
-import { KyrLint } from '../src/cli/kyr-lint';
-import { NodeBundleSource } from '../src/campaign/node-bundle-source';
-import { Hume, alone, build, h } from './support/hume';
+import { Hume, build, h } from './support/hume';
 
 // Half the Hive's principal journeys, and what each must leave behind. The steps are in test/fixtures/half-the-hive;
 // the helper and the calendar in test/support/hume.ts; the country in a generated world in
 // test/half-the-hive-placed.test.ts.
 describe('Half the Hive: the Searching, the Leaving and the Daughters', () => {
-  it('lints clean as a recommended campaign', async () => {
-    const findings = await KyrLint.campaign(alone, new NodeBundleSource());
-    expect(findings.filter(f => f.level === 'error' || f.level === 'warning')).toEqual([]);
-  }, 60000);
-
   it('left alone: Moss goes into the Dell, the squire\'s flask calls the swarm to Larkhill, and the Escort is turned out', async () => {
     const g = await Hume.start();
     await g.until();

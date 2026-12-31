@@ -1,13 +1,8 @@
 import { describe, expect, it } from 'bun:test';
-import { KyrLint } from '../src/cli/kyr-lint';
-import { campaign, quayOpen, hamperOpen, board, start, walkOut, pay, toGap, begin, t, until, exactly, meet, trail, noReversal } from './support/wrongboat';
+import { quayOpen, hamperOpen, board, start, walkOut, pay, toGap, begin, t, until, exactly, meet, trail, noReversal } from './support/wrongboat';
 
 describe('The Wrong Boat', () => {
   // Off the Mary before she casts off, with Shim or Mr Dally or the cook's good opinion, and on foot.
-
-  it('lints clean', async () => {
-    expect((await KyrLint.campaign(campaign)).filter(f => f.level === 'error')).toEqual([]);
-  }, 60000);
 
   it('sets a toll-clerk on the company the moment a porter has shouted, and she comes to the deck', async () => {
     const j = await begin();

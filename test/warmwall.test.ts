@@ -1,6 +1,5 @@
 import { describe, expect, it } from 'bun:test';
 import { Journey } from '../src/session/journey';
-import { KyrLint } from '../src/cli/kyr-lint';
 import steps from './fixtures/warmwall/journey.json';
 
 // The Warm Wall, played by the labels a player sees: the two keepers, the failing spring, and the man at the gate on
@@ -9,10 +8,6 @@ describe("The Warm Wall", () => {
   const campaign = 'data/campaigns/warmwall.campaign.json';
   const start = async () => Journey.start(campaign, "warmwall");
   const reached = (j: Journey, ending: string) => j.holds('reached', 'warmwall__' + ending);
-
-  it('lints clean', async () => {
-    expect((await KyrLint.campaign(campaign)).filter(f => f.level === 'error')).toEqual([]);
-  }, 60000);
 
   it('is played from the road into the yard, where a boy asks which door', async () => {
     const j = await start();

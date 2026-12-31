@@ -1,20 +1,13 @@
 import { describe, expect, it } from 'bun:test';
 import { readFileSync } from 'node:fs';
-import { KyrLint } from '../src/cli/kyr-lint';
-import { NodeBundleSource } from '../src/campaign/node-bundle-source';
 import { Journey } from '../src/session/journey';
 import { PlaySession } from '../src/session/play-session';
 import { ProvincePlay } from './support/province-play';
-import { Hessel, alone, build, h, steps } from './support/hessel';
+import { Hessel, build, h, steps } from './support/hessel';
 
 // The Banns at Hessel's journeys and what each must leave behind; the helper and the calendar are in
 // test/support/hessel.ts.
 describe('The Banns at Hessel: the Rooms, and what lies under the town', () => {
-  it('lints clean as a recommended campaign', async () => {
-    const findings = await KyrLint.campaign(alone, new NodeBundleSource());
-    expect(findings.filter(f => f.level === 'error' || f.level === 'warning')).toEqual([]);
-  }, 60000);
-
   it('left alone: the banns stand, the bridegroom walks past his bride to his wife on the church steps, and Mrs Cherrett does not wake', async () => {
     const g = await Hessel.start();
     await g.fixture('alone');

@@ -11,11 +11,9 @@ import { Pellam, build, home } from './support/pellam';
 // three days on the ice under its own law, played by the labels a player sees from the steps in test/fixtures/pellam.
 // Each journey ends on the morning after the ice goes out (watch 420), on the ending its three days prepared.
 describe('The Liberty of the Ice', () => {
-  it('lints clean, played alone and as a chapter of a world', async () => {
-    for (const c of [home, build('continuing')]) {
-      const findings = await KyrLint.campaign(c, new NodeBundleSource());
-      expect(findings.filter(f => f.level === 'error')).toEqual([]);
-    }
+  it('lints clean as a chapter of a world', async () => {
+    const findings = await KyrLint.campaign(build('continuing'), new NodeBundleSource());
+    expect(findings.filter(f => f.level === 'error')).toEqual([]);
   }, 120000);
 
   it('left alone: Callow dies in the stocks, Gant is taken, the bear goes through the ice, and the hired are landed', async () => {

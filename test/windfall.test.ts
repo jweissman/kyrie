@@ -1,6 +1,5 @@
 import { describe, expect, it } from 'bun:test';
 import { Journey } from '../src/session/journey';
-import { KyrLint } from '../src/cli/kyr-lint';
 import steps from './fixtures/windfall/journey.json';
 
 // Windfall, played by the labels a player sees: an orchard that walks toward a churchyard over three nights, and the
@@ -10,10 +9,6 @@ describe("Windfall", () => {
   const start = async () => Journey.start(campaign, "windfall");
   const reached = (j: Journey, ending: string) => j.holds('reached', 'windfall__' + ending);
   const wf = (id: string) => 'windfall__' + id;
-
-  it('lints clean', async () => {
-    expect((await KyrLint.campaign(campaign)).filter(f => f.level === 'error')).toEqual([]);
-  }, 60000);
 
   it('is played from the sea-bank road to the commons, where a boy has named the trees', async () => {
     const j = await start();

@@ -1,6 +1,5 @@
 import { describe, expect, it } from 'bun:test';
 import { Journey } from '../src/session/journey';
-import { KyrLint } from '../src/cli/kyr-lint';
 import steps from './fixtures/eelbell/journey.json';
 
 // The Eel Bell, played by the labels a player sees. The company comes up the sea-bank road at the first light of the
@@ -10,10 +9,6 @@ describe("The Eel Bell", () => {
   const start = async () => { const j = await Journey.start(campaign, "eelbell"); await j.play(...steps.arrive); return j; };
   const ended = (j: Journey) => j.campaign.world.related('reached').map(r => r.args[0]);
   const gathered = async () => { const j = await start(); await j.play(...steps.gather.slice(1)); return j; };
-
-  it('lints clean', async () => {
-    expect((await KyrLint.campaign(campaign)).filter(f => f.level === 'error' || f.level === 'warning')).toEqual([]);
-  }, 60000);
 
   it('is played from the road into the staithe', async () => {
     const j = await start();

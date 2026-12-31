@@ -1,8 +1,6 @@
 import { describe, expect, it } from 'bun:test';
 import { readFileSync } from 'node:fs';
-import { NodeBundleSource } from '../src/campaign/node-bundle-source';
 import { ModuleWriter } from 'kyr-lang';
-import { KyrLint } from '../src/cli/kyr-lint';
 import { Journey } from '../src/session/journey';
 import type { CreatureStore } from '../src/creature-store';
 import { PlaySession } from '../src/session/play-session';
@@ -37,11 +35,6 @@ class Tessary {
 }
 
 describe('What Tessary Owes', () => {
-  it('lints clean as a recommended campaign', async () => {
-    const findings = await KyrLint.campaign(campaign, new NodeBundleSource());
-    expect(findings.filter(f => f.level === 'error')).toEqual([]);
-  }, 60000);
-
   it('left alone: Durrance answers the drum, the Treasurer drowns, the vote is lost and the Factor takes the Muster', async () => {
     const g = await Tessary.start();
     await g.play('To the Landgate', '=1120');

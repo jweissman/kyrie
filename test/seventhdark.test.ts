@@ -1,6 +1,5 @@
 import { describe, expect, it } from 'bun:test';
 import { Journey } from '../src/session/journey';
-import { KyrLint } from '../src/cli/kyr-lint';
 import steps from './fixtures/seventhdark/journey.json';
 
 // The Seventh Dark, played by the labels a player sees: a day of talk in Selve, a Dimming at nine, a meadow that
@@ -12,10 +11,6 @@ describe("The Seventh Dark", () => {
   const reached = (j: Journey, ending: string) => j.holds('reached', sd(ending));
   const morning = [...steps.arrive, ...steps.cressida, ...steps.nan, ...steps.notler, ...steps.ilsabet,
     ...steps.promise];
-
-  it('lints clean', async () => {
-    expect((await KyrLint.campaign(campaign)).filter(f => f.level === 'error')).toEqual([]);
-  }, 60000);
 
   it('is played from the road into the Row', async () => {
     const j = await start();

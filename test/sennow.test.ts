@@ -1,6 +1,5 @@
 import { describe, expect, it } from 'bun:test';
 import { Journey } from '../src/session/journey';
-import { KyrLint } from '../src/cli/kyr-lint';
 import steps from './fixtures/sennow/journey.json';
 
 // The Looking-Water, played by the labels a player sees. The company arrives on the first morning; the water stills at
@@ -17,10 +16,6 @@ describe("The Looking-Water", () => {
   };
   const ended = (j: Journey) => j.campaign.world.related('reached').map(r => r.args[0]);
   const kind = ['swear', 'tegwen', 'idris', 'tell', 'out', 'read', 'back'];
-
-  it('lints clean', async () => {
-    expect((await KyrLint.campaign(campaign)).filter(f => f.level === 'error' || f.level === 'warning')).toEqual([]);
-  }, 60000);
 
   it('keeps the boats drawn up until the rule is sworn and the water stills', async () => {
     const j = await start();

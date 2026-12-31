@@ -1,14 +1,10 @@
 import { describe, expect, it } from 'bun:test';
 import { Journey } from '../src/session/journey';
-import { KyrLint } from '../src/cli/kyr-lint';
 import steps from './fixtures/weatherdrove/journey.json';
 
 describe("The Weather Drove", () => {
   const campaign = 'data/campaigns/weatherdrove.campaign.json';
   const start = async () => Journey.start(campaign, "weatherdrove");
-  it('lints clean', async () => {
-    expect((await KyrLint.campaign(campaign)).filter(f => f.level === 'error')).toEqual([]);
-  }, 60000);
   it('walks the warm road: letter, sister, vents', async () => {
     const j = await start();
     await j.play(...steps.arrive, ...steps.ridge, ...steps.camp);

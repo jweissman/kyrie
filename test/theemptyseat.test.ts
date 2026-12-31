@@ -1,14 +1,10 @@
 import { describe, expect, it } from 'bun:test';
 import { Journey } from '../src/session/journey';
-import { KyrLint } from '../src/cli/kyr-lint';
 import { Consequence, Endings } from 'kyr-lang';
 import steps from './fixtures/theemptyseat/journey.json';
 
 describe("The Empty Seat", () => {
   const campaign = 'data/campaigns/theemptyseat.campaign.json';
-  it('lints clean', async () => {
-    expect((await KyrLint.campaign(campaign)).filter(f => f.level === 'error')).toEqual([]);
-  });
   it('reveals the rival heir, stops the courier, and carries either evidence decision forward', async () => {
     for (const [choice, event] of [[steps.keepEvidence, 'ri_evidence_kept'],
       [steps.burnEvidence, 'ri_evidence_sacrificed']] as const) {

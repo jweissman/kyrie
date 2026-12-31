@@ -1,7 +1,6 @@
 import { describe, expect, it } from 'bun:test';
 import { readFileSync } from 'node:fs';
 import { NodeBundleSource } from '../src/campaign/node-bundle-source';
-import { KyrLint } from '../src/cli/kyr-lint';
 import { Journey, type Taken } from '../src/session/journey';
 import { PlaySession } from '../src/session/play-session';
 import { PlayerView } from '../src/presentation/player-view';
@@ -97,11 +96,6 @@ class Gosse {
 }
 
 describe("Gosse's Company", () => {
-  it('lints clean as a recommended campaign, from Wending Cross over the march', async () => {
-    const findings = await KyrLint.campaign('data/campaigns/gosses-company.campaign.json', new NodeBundleSource());
-    expect(findings.filter(f => f.level === 'error')).toEqual([]);
-  }, 60000);
-
   it('left alone: Dorcas goes to the wardrobe, Swale plays a Ghost he does not understand, the play falls flat, and the company breaks', async () => {
     const g = await Gosse.fixture('alone');
     // Nobody told Swale what his lines mean, so he does not walk out; he plays them, and leaves after.
