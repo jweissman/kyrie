@@ -50,7 +50,7 @@ export class PlanRelief {
   private readonly part?: Box;
   private share?: Field;
   // Of a part, how far about it is painted as well, in squares, and left off again: as far as light comes, or shadow.
-  private static readonly about = 9;
+  private static readonly about = 14;
   // unit: how many points a square is across, a whole number.
   constructor(readonly plan: FloorPlan, unit: number, { part, close }: Asked = {}) {
     const all = PlanRelief.box(plan), { about } = PlanRelief, fine = Lamplight.fine;
