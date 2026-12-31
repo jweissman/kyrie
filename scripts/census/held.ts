@@ -104,12 +104,14 @@ export class Held {
     return taken.over || taken.wentOn(this.h.glanced) && !this.idle(taken);
   }
   // What stands offered here to take up, of those not yet tried: a favour's answer, a question that gives work, an aim.
+  // A question alone gives work: of one name with the aim for a jar of noonlight, "Set down a jar of noonlight" had
+  // been taken for one, and the mage told to wait for what lay at her feet (the night of 31 December).
   private offered(): string | undefined {
     const c = this.h.s.campaign, held = new Set(Undertakings.held(c).map(o => o.id));
     const open = (c.module.objectives ?? []).filter(o => !held.has(o.id)).map(o => o.id);
     const rows = PlayerFrame.of(c).rows.filter(r => !this.tried.has(Held.stem(r.choice.id)));
     const row = rows.find(r => ProcessAsks.answers(c, r.action))
-      ?? rows.find(r => open.some(o => Undertaken.part(o, /^\w+\((\w+)/.exec(r.choice.id)?.[1] ?? '')));
+      ?? rows.find(r => r.action.topic && open.some(o => Undertaken.part(o, /^\w+\((\w+)/.exec(r.choice.id)?.[1] ?? '')));
     return row?.choice.id ?? this.h.glanced.glance.acts.flatMap(a => a.why === 'held' && a.aim ? [`follow:${a.aim}`] : [])
       .find(x => !this.tried.has(x));
   }
