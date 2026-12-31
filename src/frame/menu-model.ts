@@ -7,6 +7,7 @@ import type { Frame, Request } from '../creation/protocol';
 import type { Glance, Promoted } from '../presentation/glance-types';
 import { Words } from '../presentation/words';
 import { Doable } from '../presentation/doable';
+import { Floors } from '../presentation/floors';
 import { Hours } from './hours';
 import { Leaving } from '../presentation/leaving';
 import { SheetApart } from './sheet-apart';
@@ -93,7 +94,7 @@ export class MenuModel {
     // The map's own row where the engine offers one (Doable: DoableJourneys.mapped, MT-18), the page's own rule only
     // where no glance is drawn (a road).
     const going = inside ? [] : journeys, country = (glance ? Doable.of(glance, screen).some(r => r.id === 'view:map')
-      : !screen.place.underground && mapped && (overland.length || (inside && journeys.length))) ? MenuModel.country
+      : !Floors.planned(screen) && mapped && (overland.length || (inside && journeys.length))) ? MenuModel.country
       : undefined;
     const about = [...this.around(screen), ...country ? [country] : []];
     const subjects = scene.subjects.flatMap(s => s.choices);

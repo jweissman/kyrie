@@ -1,0 +1,101 @@
+Module stately_home "The room not ready" {
+  Description "Every night the candles are lit along the front of a great house, room after room, and somebody walks along them to a door that is locked.".
+  Entity party: group "Your company".
+  Place land "The wild it stands in" is site.
+  Place gates "The gates" is room outdoors.
+  Entity porter: group "Whoever keeps the gates".
+  Entity near: group "Somebody of the nearest town".
+
+  // The house: its rooms and the ways between them are its record's (data/structures/manor.json), which its plan is
+  // drawn from. The front rooms stand in one line on either side of the hall, door behind door. The passages behind
+  // them are how those who worked here went.
+  Place house "Undley House" is building within land.
+  Place outside "the forecourt of Undley House" is room within house outdoors.
+  Passage avenue "the avenue up to Undley House" is path between gates and outside taking 10 minutes.
+  // Books kept to be read (core.kyr's library).
+  Initially Assert library(library).
+
+  Observe outside_scene at outside when true "A long grey house stands across the end of the avenue, with a wing at each side. It has eleven tall windows in a row. The yard door is round at the back.".
+  Observe outside_lit at outside as sign when state(candles, lit) "Every window along the front has a candle in it.".
+  Observe outside_dark at outside as sign when guestIn() "The windows along the front are dark. Smoke goes up from one chimney, at the kitchen end.".
+  Observe porch_scene at porch when true "The front door is not locked. There are pegs for forty hats along the wall. One has been rubbed bright, and the boards under it are wet.".
+  Observe hall_scene at hall when true "The hall is paved in black and white, and goes up two floors to its roof. The great stair is boarded across at the first step. To the east and to the west the double doors stand open, one pair beyond another, to the ends of the house.".
+  Observe drawing_scene at drawing_room when true "Dust-sheets cover the long seats. Over the hearth a lady in grey stands painted with her hand on a boy's shoulder. She is looking at whoever comes in, and he is looking at her.".
+  Observe music_scene at music_room when true "A long black piano stands by itself on a plum-coloured carpet. The stool is drawn up to it, and set high, for a boy.".
+  Observe billiard_scene at billiard_room when true "A game has been left on the green table with three balls still to play. On the slate one score is chalked under H, and there is nothing under the other letter.".
+  Observe dining_scene at dining_room when true "A table for twelve is laid for two, one at its head and one at its foot. The silver has gone black. Nobody has cleared it.".
+  Observe library_scene at library when true "There are books to the ceiling, and a table with the accounts of the house on it. The last door of the front rooms is in the south wall.".
+  Observe west_scene at west_passage when true "A bare passage runs behind the front rooms, wide enough for one person and a tray. There are felt pads on all the doors.".
+  Observe east_scene at east_passage when true "A bare passage runs behind the front rooms. A row of bells on springs hangs on the wall, each with a room's name under it.".
+  Observe east_draught at east_passage as sign noticed by perception when not knows(party, warming_way_found) "Cold air comes from the wall beside the still-room door, where there is no window. The place would bear searching.".
+  Observe kitchen_scene at kitchen when true "One fire burns in a hearth that was built for four. There is one chair at it, one cup, and a rack with a warming-pan on it, polished.".
+  Observe larder_scene at larder when true "The shelves go to the ceiling, and are empty but for flour, onions and a great many candles.".
+  Observe maids_scene at maids_room when true "A narrow bed stands under a small window. Somebody was ill here for a long time: the floor is worn on the side where the chair was.".
+  Observe housekeepers_scene at housekeepers_room when true "The bed is made, and the keys of the house hang in a row over it. One hook has no key.".
+  Observe plate_scene at plate_room when true "Green baize lines the shelves. The good silver of the house has been taken down and put in a sack.".
+  Observe still_scene at stillroom when true "Bunches of lavender and mint hang from the beams, dry enough to break. A long table has jars set out along it in order of size.".
+  Observe state_scene at state_bedroom when not guestIn() "A great bed stands with its curtains tied back and its sheet turned down. The fire is laid, and has never been lit. Two chests stand against the walls.".
+
+  // ── What there is to find ──────────────────────────────────────────────────────────────────────────────────────
+  Thing place_laid "the place at the foot of the table" at dining_room {
+    State laid "At the foot of the table the chair is pushed back. The napkin has been folded over something and left under the rim of the plate.".
+    State read "The levy list lies open beside the plate at the foot of the table.".
+    Change unfold "Lift the napkin" from laid to read.
+  }
+  Entity struck: fact "The marshal had struck the son of Undley off the levy list before he sat down to dinner, and left the list under his plate for her to find.".
+  Observe list_learned at dining_room of place_laid as reading when state(place_laid, read) "It is the levy list for this country, fourteen names. The ninth is Harry Undley. A line is ruled through it, and beside it is written: excused, by my hand. It has that evening's date." teaches struck.
+
+  Thing piano "the piano" at music_room {
+    State shut "The lid of the piano is down.".
+    State open "The lid of the piano is up. One low note does not sound.".
+    State clear "The piano is open, and every note of it sounds.".
+    Change play "Play a few notes" from shut to open.
+    Change reach "Feel along the strings for whatever is lying on them" from open to clear.
+  }
+  Kind last_key "the key of the last door" is gear worth 0 weighing 0 described "A brass key as long as a finger. A strip of grey silk is tied through it.".
+  Item key "the key of the last door" is last_key at music_room hidden until key_found.
+  Discovery key_found "The lady of Undley laid the key of the last door on the strings of the piano.".
+  Rule key_seen at music_room when state(piano, clear) and not knows(party, key_found) says "There is a brass key on the low strings, with a strip of grey silk tied through it." teaches key_found { }
+
+  Thing accounts "the accounts of the house" at library {
+    State shut "The last of the account-books is lying on the table, shut.".
+    State read "The last of the account-books lies open on the table.".
+    Change open "Read the last of the account-books" from shut to read.
+  }
+  Entity harry: fact "Harry Undley was never sent to the levy. He lived to be fifty, and would not sleep in the front of the house.".
+  Observe accounts_learned at library of accounts as reading when state(accounts, read) "Forty years of candles are entered in three hands. The second is Harry Undley's. He paid off the household one by one, moved his bed to the maids' room, and went on buying candles." teaches harry.
+
+  // ── The last door, and the way behind it ───────────────────────────────────────────────────────────────────────
+  Action unlock "Unlock the last door" at library {
+    Requires carries(actor, key) and state(state_door_shut, locked).
+    On success { Retract state(state_door_shut, locked). Assert state(state_door_shut, open). }
+    Result "The key turns easily. Somebody has kept the lock oiled. The door opens on a room with its bed turned down.".
+  }
+  Action unbolt "Open the door to the library from this side" at state_bedroom {
+    Requires state(state_door_shut, locked).
+    On success { Retract state(state_door_shut, locked). Assert state(state_door_shut, open). }
+    Result "There is a catch on this side, for whoever slept here. It lifts, and the door opens on the library.".
+  }
+
+  // ── The chests: what she would have paid ───────────────────────────────────────────────────────────────────────
+  Thing letter "the letter on the pillow" at state_bedroom {
+    State shut "A letter is lying on the pillow, with no name on it.".
+    State read "The letter lies open on the pillow.".
+    Change read "Read the letter on the pillow" from shut to read.
+  }
+  Entity ashamed: fact "The lady of Undley left what is in the chests to whoever opens the last door and lights her guest in.".
+  Observe letter_learned at state_bedroom of letter as reading when state(letter, read) "'Sir: I told you that no room was ready. This was yours. I had seen my son's name in your coat, and I locked the door. They found you at my gate in the morning. In the chests is what I had put by to buy him back from you. Let whoever opens this door light you in, and take it. I have not been able to.'" teaches ashamed.
+  Measure ransom(entity).
+  Entity chests: thing "the chests in the best bedroom".
+  Action open_chests "Open the chests" once at state_bedroom {
+    On success { Increase quantity(actor, gold) by ransom(chests). Assert knows(actor, chests_open). }
+    Result "The coin is in rolls, each marked with what it was got for: a horse, a field, the east pictures. It comes to {ransom(chests) in words} coin.".
+  }
+  Entity chests_open: fact "The chests in the best bedroom at Undley House held the price of one name on the levy list.".
+  Kind state_ring "a betrothal ring" is treasure worth 45 weighing 0 described "A ring of two gold hands, clasped. The gold is worn thin.".
+  Kind state_cup "a christening cup" is treasure worth 40 weighing 1 described "A silver cup with two handles. Harry is engraved on it, and a date.".
+  Kind state_stone "a grey pearl" is treasure worth 50 weighing 0 described "A pearl as big as a hazelnut, grey as rain, in a fold of silk.".
+  Item gift_ring "a betrothal ring" is state_ring nowhere hidden until chests_open.
+  Item gift_cup "a christening cup" is state_cup nowhere hidden until chests_open.
+  Item gift_stone "a grey pearl" is state_stone nowhere hidden until chests_open.
+}

@@ -301,7 +301,9 @@ export class ModuleNamespace {
   }
   private entity(e: Module['entities'][number]): Module['entities'][number] & Declared {
     const id = this.entities[e.id]!, own = id !== e.id && !this.bindings.imports[e.id];
-    return { ...e, ...this.lines(e), id, ...own ? { installation: this.bindings.id } : {},
+    // A place's and a passage's name in their own module is kept too: a building's record has them by it (Structures).
+    return { ...e, ...this.lines(e), id, ...own ? { installation: this.bindings.id,
+      ...e.type === 'place' || e.type === 'passage' ? { declaration: e.id } : {} } : {},
       type: this.kinds[e.type] ?? e.type,
       ...(e.name.includes('{') ? { name: this.text(e.name) } : {}),
       ...(e.creatureId ? { creatureId: `${this.bindings.id}__${e.creatureId}` } : {}),

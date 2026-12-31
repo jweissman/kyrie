@@ -129,9 +129,10 @@ export interface Act {
 // from the top (Depth.level).
 // open: said to be under the sky though within a level or a building (a keep's bailey, a barrow's forecourt).
 // indoors: said to be under a roof though it stands in the open of a town (the old corn-store).
+// planned: a room of a building kept as a record (Structures), whose plan is its map, though it is above the ground.
 export interface PlaceRef {
   id: string; name: string; kind: string; underground?: boolean; open?: boolean; indoors?: boolean; depth?: number;
-  dungeon?: number;
+  dungeon?: number; planned?: true;
   // A settlement no bigger than a village (townSize): it has a green and a few houses, and none of a town's lanes.
   village?: boolean;
 }

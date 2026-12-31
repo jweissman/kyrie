@@ -142,19 +142,23 @@ export class ModuleSource {
     return ModuleSource.field({ field: 'entity', value: { id, type, name } },
       `  Entity ${id}: ${type} ${JSON.stringify(name)}.`, provenance);
   }
-  // `Place <id> "<name>" is <kind>[ within <parent>].`, made as the field its line is (a town's rooms,
-  // a country's own place: OR-8067).
-  static place(provenance: Provenance, p: { id: string; name: string; kind: string; parent?: string }): string {
-    const space = { kind: p.kind, ...p.parent ? { parent: p.parent } : {} };
+  // `Place <id> "<name>" is <kind>[ within <parent>][ <shelter>].`, made as the field its line is (a town's rooms,
+  // a country's own place: OR-8067; a building's rooms: BuildingRecords).
+  static place(provenance: Provenance, p: { id: string; name: string; kind: string; parent?: string;
+    shelter?: string }): string {
+    const space = { kind: p.kind, ...p.parent ? { parent: p.parent } : {}, ...p.shelter ? { shelter: p.shelter } : {} };
     return ModuleSource.field({ field: 'place', value: { id: p.id, name: p.name, type: 'place', space } as Entity },
-      `  Place ${p.id} ${JSON.stringify(p.name)} is ${p.kind}${p.parent ? ` within ${p.parent}` : ''}.`,
-    provenance);
+      `  Place ${p.id} ${JSON.stringify(p.name)} is ${p.kind}${p.parent ? ` within ${p.parent}` : ''}`
+      + `${p.shelter ? ` ${p.shelter}` : ''}.`, provenance);
   }
-  // `Passage <id> "<name>" is <kind> between <a> and <b>.`, made as the parser's field for its line (a door).
-  static door(provenance: Provenance, d: { id: string; name: string; kind: string; sides: [string, string] }): string {
-    const [a, b] = d.sides;
-    return ModuleSource.passage({ id: d.id, name: d.name, sides: [a, b], oneWay: false, kind: d.kind },
-      `  Passage ${d.id} ${JSON.stringify(d.name)} is ${d.kind} between ${a} and ${b}.`, provenance);
+  // `Passage <id> "<name>" is <kind> between <a> and <b>[ hidden until <fact>].`, made as the parser's field for its
+  // line (a door).
+  static door(provenance: Provenance, d: { id: string; name: string; kind: string; sides: [string, string];
+    hidden?: string }): string {
+    const [a, b] = d.sides, { hidden } = d;
+    return ModuleSource.passage({ id: d.id, name: d.name, sides: [a, b], oneWay: false, kind: d.kind,
+      ...hidden ? { hidden } : {} }, `  Passage ${d.id} ${JSON.stringify(d.name)} is ${d.kind} between ${a} and ${b}`
+      + `${hidden ? ` hidden until ${hidden}` : ''}.`, provenance);
   }
   // `Item <id> "<name>" is <kind> at|in <place>[ hidden until <fact>].`, made as the field its line is (a cache's
   // find, a band's carried things: OR-8067).
@@ -198,19 +202,25 @@ export class ModuleSource {
       `  Milestone ${m.id} ${JSON.stringify(m.title)} worth ${m.worth} when ${ModuleSource.condition(m.when)}.`,
       provenance);
   }
-  // `Thing <id> "<name>" at <place>[ is <kind>] { State <id> "<text>". … }`, made as the field its lines are (the
-  // country's sky: OR-8067). Its words written as a template fills a string (a brace escaped, KyrTemplates.fill), and
-  // read as the parser reads them (an escaped brace one that names nothing: KyrText.brace).
-  static thing(provenance: Provenance, t: { id: string; name: string; at: string; kind?: string;
-    states: { id: string; text: string }[] }): string[] {
+  // `Thing <id> "<name>" at|on <place or way>[ is <kind>] { State <id>[ blocking] "<text>". … Change <id> "<label>"
+  // from <state> to <state> needing <kind>. … }`, made as the field its lines are (the country's sky: OR-8067; what
+  // shuts a building's way: BuildingRecords). Its words written as a template fills a string (a brace escaped,
+  // KyrTemplates.fill), and read as the parser reads them (an escaped brace one that names nothing: KyrText.brace).
+  static thing(provenance: Provenance, t: { id: string; name: string; at: string; kind?: string; on?: true;
+    states: { id: string; text: string; flags?: string[] }[];
+    changes?: { id: string; label: string; from: string; to: string; needs: string[] }[] }): string[] {
     // (Its states were its writer's one line, and their newlines that line's: its pad.)
     const said = ModuleSource.filledString, read = ModuleSource.filledRead;
-    const lines = [`  Thing ${t.id} ${said(t.name)} at ${t.at}${t.kind ? ` is ${t.kind}` : ''} {`,
-      t.states.map(x => `    State ${x.id} ${said(x.text)}.`).join('\n'), '  }'], kyr = lines.join('\n');
+    const anchor = t.on ? 'on' : 'at';
+    const lines = [`  Thing ${t.id} ${said(t.name)} ${anchor} ${t.at}${t.kind ? ` is ${t.kind}` : ''} {`,
+      t.states.map(x => `    State ${[x.id, ...x.flags ?? []].join(' ')} ${said(x.text)}.`).join('\n'),
+      ...(t.changes ?? []).map(c => `    Change ${c.id} ${said(c.label)} from ${c.from} to ${c.to} needing `
+        + `${c.needs.join(' or ')}.`), '  }'], kyr = lines.join('\n');
     if (ModuleSource.asText) { return lines; }
     return [ModuleSource.field({ field: 'thing', value: { id: t.id, name: read(t.name), type: t.kind ?? 'thing',
-      site: { anchor: 'at', id: t.at }, states: t.states.map(x => ({ id: x.id, flags: [], text: read(x.text) })),
-      changes: [] } }, kyr, provenance, Math.max(0, t.states.length - 1))];
+      site: { anchor, id: t.at }, states: t.states.map(x => ({ id: x.id, flags: x.flags ?? [], text: read(x.text) })),
+      changes: (t.changes ?? []).map(c => ({ ...c, label: read(c.label) })) } }, kyr, provenance,
+    Math.max(0, t.states.length - 1))];
   }
   // Words as a template fills them into a string (a quote, a backslash and a brace escaped: KyrTemplates.fill), and
   // as the parser reads that string back (an escaped brace one that names nothing: KyrText.brace).

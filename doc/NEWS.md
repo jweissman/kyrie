@@ -240,6 +240,9 @@ All of it, batch by batch, is in [the news of r5](architecture/mission-22/beta/n
 - **The first press after a new life opens, sooner** (OR-7850): it waits 1.3 to 2.5 seconds on what is taken up behind the
   page. A way to make a wait with no aim some 5 ms quicker was built and left out (OR-13587): it asked a thousand lines
   for what nobody would feel.
+- **A great house stands near the first village, and can be walked** (OR-13733, DR-665): Undley House, lit from end to end
+  every night, with a guest who has waited forty years at a locked door. Its map and its rooms are one record. A company that
+  has been below hears of it in the town, or sees it from the edge of the wild after dark.
 
 ## After that
 

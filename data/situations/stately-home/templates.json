@@ -1,0 +1,16 @@
+{
+  "stately_home": {
+    "__no_id": true,
+    "name": "The room not ready",
+    "always": "yes",
+    "creatures": [],
+    "actors": { "order": [] },
+    "casting": {},
+    "labels": {},
+    "initial": "=concat(gen(stately_hoard))",
+    "facts": "=concat(gen(stately_gift))",
+    "outcomes": []
+  },
+  "stately_hoard": { "__no_id": true, ">name": "ransom", "args": ["chests"], "value": "=4d6 + 40" },
+  "stately_gift": { "__no_id": true, ">name": "at", "args": "=concat('gift_' + lookup(stateGift, #always), 'state_bedroom')" }
+}

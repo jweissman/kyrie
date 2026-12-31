@@ -1,0 +1,120 @@
+Module stately_home "The room not ready" {
+  // ── The candles ────────────────────────────────────────────────────────────────────────────────────────────────
+  // Lit along the front at nine every night by the last of the household, and burnt down by four, until her guest has
+  // been let in; or lit by the company at any hour. He comes when they are lit, and not otherwise.
+  Relation guestIn(). Relation litByHand(). Relation wentBy().
+  Query small_hours() means hour(clock) >= 21 or hour(clock) < 4.
+  Thing candles "the candles along the front" at hall {
+    State dark "A candle stands on a bracket at every door along the front of the house, none of them lit.".
+    State lit "A candle burns at every door along the front of the house, to the last one in the east.".
+  }
+  Rule lights_them when small_hours() and state(candles, dark) and not guestIn() and able(housekeeper) { Retract state(candles, dark). Assert state(candles, lit). }
+  Rule burnt_down when not small_hours() and state(candles, lit) and not litByHand() { Retract state(candles, lit). Assert state(candles, dark). Retract wentBy(). }
+  Action light "Light the candles from door to door" at hall {
+    Requires state(candles, dark) and not guestIn().
+    Time 10 minutes.
+    On success { Retract state(candles, dark). Assert state(candles, lit). Assert litByHand(). }
+    Result "You light them one after another, from the west end of the house to the east.".
+  }
+
+  // ── The guest ──────────────────────────────────────────────────────────────────────────────────────────────────
+  Person guest "the guest" at library {
+    Role "a tall man in a riding-cloak, with snow on his shoulders and his hat in his hand". Species wisp. Level 2. Peaceable. Pronouns he. Manner stoic.
+    Seen when state(candles, lit) and not guestIn().
+    Greets "He turns from the last door and bows. 'I am told that the room is not ready,' he says. 'I can wait. It is a bad night to be out.' It is so cold beside him that your breath shows.".
+    Greets again "The guest inclines his head to you, and goes on facing the door.".
+  }
+  // The rooms he goes through, from the front door on.
+  Relation inLine(place).
+  Initially Assert inLine(porch). Initially Assert inLine(hall). Initially Assert inLine(dining_room).
+  Rule goes_by when at(party, ?p) and inLine(?p) and state(candles, lit) and not wentBy() and not guestIn() and able(guest)
+    says "The front door opens, and lets in no wind. A tall man comes in with his hat in his hand and snow on his shoulders. He stands aside for you, bows, and goes on toward the east rooms. The candles lean after him." { Assert wentBy(). }
+  Topic waits with guest "Ask the guest how long he has waited" when not guestIn() once {
+    Says "'She said that it would not be long,' he says. 'I heard the key turn. I thought that somebody had made a mistake.'".
+  }
+  Topic list_told with guest "Tell the guest that his list has been found" when knows(actor, struck) and not guestIn() once {
+    Says "'Under the plate,' he says. 'I thought she would find it when she cleared. I ought to have said it aloud. I had been reading out names all day, and I was tired of my own voice.'".
+  }
+  Topic ready with guest "Tell the guest that his room is ready" when state(state_door_shut, open) and not guestIn() once {
+    Says "He looks past you at the bed, and the sheet turned down. For a while he says nothing at all. 'That is very good of you,' says the guest. 'I am afraid that I have let the cold in.' He wipes his boots, and goes in.".
+    On discuss { Assert guestIn(). }
+  }
+  Rule at_rest when guestIn() and at(guest, library) {
+    Retract at(guest, library). Retract state(candles, lit). Assert state(candles, dark). Assert at(vail, state_bedroom).
+  }
+  Rule goes_dark at library when guestIn() once says "Behind you the candles go out one after another, from the front door to this one. Nobody is there. It is not cold any more." { }
+  Observe slept_in at state_bedroom as fixture when guestIn() "The great bed has been slept in. There is the mark of one head on the pillow, and a riding-cloak lies folded over the chair, quite dry.".
+  // Laid by force, he is gone, and nobody has been let in.
+  Rule put_down when dead(guest) and state(candles, lit) { Retract state(candles, lit). Assert state(candles, dark). }
+
+  // What a guest leaves for whoever made up the room.
+  Kind vail_kind "a twist of paper with three crowns in it" is treasure worth 3 weighing 0 described "Three silver crowns in a twist of paper. On the paper is written: for the girl with the warming-pan.".
+  Item vail "a twist of paper with three crowns in it" is vail_kind nowhere.
+
+  // ── The last of the household ──────────────────────────────────────────────────────────────────────────────────
+  Person housekeeper "Dorcas Warsh" at kitchen {
+    Role "the housekeeper, and the last of the household". Ancestry human. Background caretaker. Peaceable. Pronouns she. Manner proud.
+    Greets "A woman in black gets up from the one chair. 'You will have come in by the front,' says Dorcas Warsh. 'There is no harm in it. Wipe your feet.'".
+    Greets again "Dorcas Warsh looks at your boots, and then at you.".
+  }
+  Entity refused: fact "Forty years ago the lady of Undley House locked out the King's marshal from the room that was ready for him, and he died in the snow at her gates.".
+  Topic candle_talk with housekeeper "Ask Dorcas Warsh who the candles are for" when not guestIn() once {
+    Says "'For a guest,' says Dorcas Warsh. 'The King's marshal. He came the winter of the levy, and young Harry was sixteen. Her ladyship gave him dinner. She lit him along the rooms herself, and at the last door she told him that no room was ready, and turned the key. There was snow to the sills. They found him at the gates.'".
+    On discuss { Assert knows(actor, refused). }
+  }
+  Topic order_talk with housekeeper "Ask Dorcas Warsh why she still lights them" when knows(actor, refused) and not guestIn() once {
+    Says "'She gave the order the next night, and nobody has ever taken it back,' says Dorcas Warsh. 'I carry the light as far as the last door. I say good night to him. He says good night to me.'".
+  }
+  Topic key_talk with housekeeper "Ask Dorcas Warsh where the key is" when knows(actor, refused) and state(state_door_shut, locked) and not knows(actor, key_found) once {
+    Says "'She laid it where Harry would find it if he ever played again,' says Dorcas Warsh. 'He never did. I have not looked, and I have not said so to anybody before.'".
+  }
+  Topic pan_talk with housekeeper "Ask Dorcas Warsh about the warming-pan" when knows(actor, refused) and state(state_door_shut, locked) once {
+    Says "'I was twelve. I had it in my hands,' says Dorcas Warsh. 'We were never to be met carrying. There is a way for us, in at the still-room end of the passage and along behind the library wall. I had put it between the sheets and come out again before he was up from dinner. The room was ready. It was always ready.'".
+    On discuss { Assert knows(actor, warming_way_found). }
+  }
+  Topic list_shown with housekeeper "Tell Dorcas Warsh about the marshal's list" when knows(actor, struck) and knows(actor, refused) once {
+    Says "She goes to the dining-room door, and does not go in. 'She never let us clear it,' says Dorcas Warsh. 'Forty years. I have dusted round that plate.'".
+  }
+  Topic vail_given with housekeeper "Give Dorcas Warsh the twist of paper" when carries(actor, vail) once {
+    Says "She reads the paper, and puts her hand down flat on the table beside it. 'He saw me,' says Dorcas Warsh. 'I was in the passage with the door on the jar, in my apron. I thought that nobody ever saw us.' She does not count the coins.".
+    On discuss { Spend vail from actor. Assert grateful(housekeeper, actor). Increase standingWith(housekeeper, actor) by 2. }
+  }
+  Topic after_talk with housekeeper "Ask Dorcas Warsh what she will do tonight" when guestIn() once {
+    Says "'Go to bed at nine o'clock,' says Dorcas Warsh. 'I have often wondered what that would be like.'".
+  }
+
+  // ── Two men in the plate-room ──────────────────────────────────────────────────────────────────────────────────
+  Person thieves "two men with a sack" at plate_room {
+    Role "house-breakers, sitting on the floor with a sack between them". Ancestry human. Calling thief. Numbers 2. Level 1. Peaceable. Pronouns they. Manner compassionate.
+    Greets "Two men are sitting on the floor with their backs to the shelves. 'Has he gone by?' says the older one, very low.".
+  }
+  Topic thieves_who with thieves "Ask the two men who they are hiding from" when true once {
+    Says "'We came in by the yard for the plate,' says the older man. 'Then the candles were lit, and he came along the hall. He took his hat off to us. Nobody has taken his hat off to me in my life.' He pushes the sack away with his foot.".
+  }
+  Topic thieves_out with thieves "Show the two men out by the yard door" when not hostile(thieves, actor) once {
+    Says "You go ahead of them down the passage and through the kitchen. Dorcas Warsh does not look up from the fire. 'Good night,' she says, and both of them say it back. The sack stays where it was.".
+    On discuss { Retract at(thieves, plate_room). Increase standingWith(housekeeper, actor) by 1. }
+  }
+
+  // ── What brings a company here, and what it can do ─────────────────────────────────────────────────────────────
+  Entity nightly: fact "Every night the front door of Undley House opens, and nobody has gone in at the gates.".
+  Topic porter_lights with porter "Ask {porter} about the lights" when not guestIn() once {
+    Says "'Nine o'clock, one window after another, from this end to that,' says {porter}. 'Then the front door opens. I am paid to know who goes in at these gates, and I tell you that nobody does. I have never cared to go up and look.'".
+    On discuss { Assert knows(actor, nightly). }
+  }
+  Objective look when knows(party, nightly) until knows(party, refused) or guestIn() toward house "Find out who comes to Undley House at night.".
+  Objective door after look when knows(party, refused) and not guestIn() until state(state_door_shut, open) toward library "Open the last door at Undley House.".
+  Objective candle when knows(party, refused) and state(state_door_shut, open) and state(candles, dark) and not guestIn() and able(guest) until state(candles, lit) toward hall "Light the candles at Undley House, or wait for night.".
+  Objective tell after door when knows(party, refused) and state(state_door_shut, open) and state(candles, lit) and able(guest) until guestIn() toward library "Tell the guest that his room is ready.".
+  Objective give when carries(party, vail) and able(housekeeper) until not carries(party, vail) toward housekeeper "Give Dorcas Warsh what the guest left her.".
+
+  Topic porter_after with porter "Tell {porter} about the marshal" when guestIn() once {
+    Says "'Forty years,' says {porter}, 'and I shut this gate behind him every morning.' {porter} takes hold of the gate and walks it back until it stands wide open. 'Let it stay so tonight.'".
+    On discuss { Increase standingWith(porter, actor) by 1. }
+  }
+  Topic near_after with near "Tell {near} about the marshal's list" when knows(actor, struck) once {
+    Says "'There were fourteen names,' says {near}. 'My grandfather's was the eighth. He came home, and he would tell you about any man on that list but the ninth. He said to ask at Undley.'".
+  }
+  Milestone let_in "lit a guest to his room" worth 80 when guestIn().
+  Goal guestIn().
+}

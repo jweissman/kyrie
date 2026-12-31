@@ -1,0 +1,124 @@
+import { describe, expect, it } from 'bun:test';
+import { PlanBuilt, PlanChecks } from 'kyr-cartographer';
+import { ObservationText } from 'kyr-lang';
+import { ChartModel } from '../src/presentation/chart-model';
+import { FloorSheets, type FloorSheet } from '../src/presentation/floor-sheet';
+import { PlanTold } from '../src/frame/plan-told';
+import { ScreenViews } from '../src/presentation/screen-views';
+import { ModuleGraph } from '../src/topology/module-graph';
+import { StructurePlans } from '../src/topology/structure-plans';
+import { Structures, type Raised } from '../src/topology/structures';
+import { RailMarks } from '../src/frame/rail-marks';
+import type { Frame } from '../src/creation/protocol';
+import { Tiny } from './support/tiny';
+
+// A building that is drawn and walked from one record (DR-665, DR-668; OR-13978): the first, a stately home, played by
+// its front and by its back in a tiny world, its plan asked for as the page asks for it.
+class House {
+  static readonly record = Structures.all().find(s => s.id === 'manor')!;
+  static start(): Promise<Tiny> {
+    return Tiny.start(`Place village "the village" is settlement.
+  Place wood "the wood" is site within village.
+  Place gates "the gates of Undley House" is room within wood outdoors.
+  Place green "the green" is room within village outdoors.
+  Passage lane "the lane" is path between green and gates taking 10 minutes.
+  Person abel "Abel" at gates { Role "a gatekeeper". Peaceable. }
+  Person nell "Nell" at green { Role "a healer". Peaceable. }
+  Stage story "the room not ready" of stately-home at gates { porter bound to abel. land bound to wood. near bound to nell. }
+  Company party "You" of 1 at gates.`, { seed: 'undley',
+      horizon: ['inhabitants', 'bonds', 'belongings', 'probing', 'services', 'needs'] });
+  }
+  static sheet(t: Tiny): FloorSheet | undefined {
+    const { world, module } = t.campaign, model = new ChartModel(world, 'party', ObservationText.presented(world));
+    return FloorSheets.of(module, ScreenViews.paged(t.campaign, t.screen).chart, id => model.floor(id));
+  }
+  // What the sheet has on it, by the record's own words.
+  static drawn(t: Tiny): { rooms: string[]; ways: string[]; shut: string[] } {
+    const { plan } = this.sheet(t)!, { rooms, ways } = Structures.at(t.campaign.module, t.where()!)!;
+    const word = (all: ReadonlyMap<string, string>, id: string) => [...all].find(([, of]) => of === id)![0];
+    return { rooms: plan.rooms.map(r => word(rooms, r.id)).sort(),
+      ways: [...plan.ways, ...plan.leaving].map(w => word(ways, w.id)).sort(),
+      shut: plan.doors.filter(d => d.shut).map(d => word(ways, d.way)) };
+  }
+  static own(record = this.record): Raised {
+    const same = (all: readonly { id: string }[]) => new Map(all.map(({ id }) => [id, id]));
+    return { record, rooms: same(record.rooms), ways: same(record.ways) };
+  }
+}
+
+describe('a building kept as a record', () => {
+  it('can be walked as it is drawn, and is furnished as a house would be', () => {
+    for (const record of Structures.all()) {
+      const plan = StructurePlans.of(House.own(record));
+      // A chest is somebody's, by the name the record has for it.
+      expect([record.id, PlanChecks.wrong(plan), PlanBuilt.wrong(plan)]).toEqual([record.id, [], []]);
+      const out = record.ways.filter(w => w.b === undefined).map(w => w.a), reached = new Set(out);
+      for (const room of reached) {
+        for (const w of record.ways) { if (w.b && (w.a === room || w.b === room)) { reached.add(w.a).add(w.b); } }
+      }
+      expect([record.id, record.rooms.map(r => r.id).filter(id => !reached.has(id))]).toEqual([record.id, []]);
+    }
+  });
+  it('has in the world the rooms and the ways of its record, and no others', async () => {
+    const t = await House.start(), { module } = t.campaign;
+    const raised = Structures.at(module, module.entities.find(e => e.name === 'the great hall')!.id)!;
+    const word = new Map([...raised.rooms, ...raised.ways].map(([of, id]) => [id, of]));
+    const said = ModuleGraph.of(module, '').ways.filter(w => word.has(w.a) || word.has(w.b))
+      .map(w => [word.get(w.id), ...[word.get(w.a), word.get(w.b)].map(x => x ?? 'outside').sort(), w.opens ?? 'open'].join(' '));
+    expect(said.sort()).toEqual(House.record.ways.map(w => [w.id, ...[w.a, w.b ?? 'outside'].sort(),
+      w.state === 'hidden' ? 'found' : 'open'].join(' ')).sort());
+  });
+});
+
+describe('the stately home', () => {
+  it('is come to by the front, and its last door opened by the key', async () => {
+    const t = await House.start();
+    await t.play('Talk to Abel', 'Ask Abel about the lights', 'Take your leave', 'Into Undley House');
+    // Outside it there is no plan of it.
+    expect([PlanTold.inside(ScreenViews.paged(t.campaign, t.screen)), House.sheet(t)]).toEqual([false, undefined]);
+    await t.play('To the porch', 'To the great hall');
+    expect(PlanTold.inside(ScreenViews.paged(t.campaign, t.screen))).toBe(true);
+    // Its mark on the rail is a floor's, before there is any map of the country.
+    const framed = { screen: ScreenViews.paged(t.campaign, t.screen), leaf: t.leaf } as unknown as Frame;
+    expect(RailMarks.listed(framed).rail?.find(m => m.part === 'map')?.label).toBe('The plan of this floor');
+    expect(House.drawn(t)).toEqual({ rooms: ['hall', 'porch'], ways: ['dining_door', 'drawing_door', 'east_baize', 'front_door',
+      'porch_arch', 'west_baize'], shut: [] });
+    await t.play('To the drawing-room', 'To the music-room', 'Play a few notes', 'Feel along the strings', 'the key of the last door: Take',
+      'To the drawing-room', 'To the great hall', 'To the dining-room', 'Lift the napkin', 'To the library');
+    expect(House.drawn(t).shut).toEqual(['state_door']);
+    await t.play('Unlock the last door');
+    expect(House.drawn(t).shut).toEqual([]);
+    await t.play('To the best bedroom', 'Read the letter', 'Open the chests');
+    expect(t.journey.latest).toMatch(/It comes to \w.* coin/);
+    // He is there when the candles are lit, whoever lights them.
+    await t.play('To the library');
+    expect(t.journey.offers('Talk to the guest')).toBe(false);
+    await t.play('To the dining-room', 'To the great hall', 'Light the candles');
+    expect(t.journey.latest).toContain('lets in no wind');
+    await t.play('To the dining-room', 'To the library', 'Talk to the guest', 'his list has been found', 'his room is ready');
+    expect(t.journey.latest).toContain('I have let the cold in');
+    expect(t.journey.offers('Talk to the guest')).toBe(false);
+    await t.play('To the best bedroom');
+    expect(t.journey.latest).toContain('has been slept in');
+    // And it is told at the gates, and in the town.
+    await t.play('To the library', 'To the dining-room', 'To the great hall', 'To the porch', 'To the forecourt', 'Out to the gates',
+      'Tell Abel about the marshal', 'To the green', 'the marshal\'s list');
+    expect(t.journey.latest).toContain('fourteen names');
+  }, 60000);
+  it('or by the back, by the way the warming-pans went, and the candles are lit at nine', async () => {
+    const t = await House.start();
+    await t.play('Into Undley House', 'To the kitchen', 'Ask Dorcas Warsh who the candles are for', 'To the west passage',
+      'To the great hall', 'To the east passage', 'To the plate-room', 'Show the two men out', 'To the east passage');
+    expect([t.journey.offers('To the best bedroom'), House.drawn(t).ways.includes('warming_way')]).toEqual([false, false]);
+    await t.play('Search here');
+    expect(House.drawn(t).ways).toContain('warming_way');
+    await t.play('To the best bedroom', 'from this side', 'To the library', 'To the dining-room', 'To the great hall',
+      'Wait until dark', 'Wait an hour', 'Wait an hour', 'Wait an hour', 'To the dining-room', 'To the library', 'his room is ready',
+      'To the best bedroom', 'three crowns in it: Take', 'To the library', 'To the east passage', 'To the great hall',
+      'To the west passage', 'To the kitchen', 'Give Dorcas Warsh');
+    expect(t.journey.latest).toContain('He saw me');
+    // Her guest is in, and no candle is lit again.
+    await t.play('To the west passage', 'To the great hall', '==day 2 23:00');
+    expect(t.journey.latest).toContain('none of them lit');
+  }, 60000);
+});

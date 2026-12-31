@@ -918,8 +918,22 @@ Feature: Dungeons and sites
       places are made; the stately home first. Acceptance: a player comes to one from the first town by ordinary
       means, walks all of it, and finds a reason for having come; a country on a shore and one in a desert have no
       building alike
-    Status: open (30 Dec)
+    Status: open (30 Dec): the stately home stands and is walked (OR-13733). The table of kinds by lands is next, with
+      the works and four of the five temples; the first temple waits for its three rooms that nobody can reach
     When: gamma, World
+
+  @OR-13733 @P1
+  Scenario: A great house is drawn and walked from one record
+    Spec: test/stately-home.test.ts
+    In: a building kept as a record
+    Test: has in the world the rooms and the ways of its record, and no others
+    Sources: OR-13733 (split from OR-13978, 30 December; DR-665, DR-668)
+    Status: closed (30 Dec): data/structures/manor.json has 16 rooms and 22 ways, and is named among the sources of
+      data/situations/stately-home, whose places and passages are read from it. The map inside the house is that record's
+      plan (src/topology/structure-plans): the last door is drawn shut until it is opened, and a hidden way is drawn once
+      it is found. It stands off the edge of the first town's wild in every country that has the village, told of in the
+      town or seen from there after dark, once the company has been below (test/wild-meetings). It is drawn in a
+      dungeon's stone and fittings until the painted floors are used for it
 
   @OR-13979 @P2 @direction
   Scenario: Every kind of structure is another building on every land

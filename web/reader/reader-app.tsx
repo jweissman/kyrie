@@ -630,7 +630,7 @@ export class ReaderApp extends Component<{ query: URLSearchParams }, AppState> {
     if (view === 'map' && s.outdoors && s.frame && !WorldStage.wild(s.frame.screen)) {
       this.outdoor(false); this.setState({ charted: undefined }); return;
     }
-    // Under the ground it is the plan of the floor they are on, and the country a touch from it (BookStage, OR-13725).
+    // Under the ground, or in a building whose plan is kept, it is the plan of the floor they are on, and the country a touch from it (BookStage, OR-13725).
     if (view === 'map' && screen?.region?.land && !PlanTold.inside(screen)) {
       // Opened for the aim followed, the map has it chosen, its way and set-out on the card (the owner, 8 November: the
       // map lit for the road the father went out by, and opened on where the company stood).

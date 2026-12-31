@@ -120,7 +120,7 @@ export class ElementLowering {
     }
     const entities = [{ id: 'party', type: 'group' }, ...[...known].map(([id, is]) =>
       ({ id, type: is === 'person' ? 'group' : 'place' }))];
-    const said = StagingRoles.wrong({ entities, relations: [], measures: [] } as unknown as Module,
+    const said = StagingRoles.wrong({ entities, relations: [], measures: [], queries: [] } as unknown as Module,
       { id: d.id, title: d.title, of: d.situation, at: d.at, bindings: { ...d.roles }, given: {} },
       { imports: ['party', ...Object.keys(of.roles)], types: { party: 'group', ...of.roles }, at: of.at,
         optional: of.optional ?? [], drawn: [] });

@@ -1,0 +1,55 @@
+import type { Box, FixtureKind, Made, Point, RoomUse, Side, WayKind } from './plan-types';
+
+// A whole building as one record (DR-665): its rooms, the ways between them, what lies on its floors and what stands in
+// them, in a frame of its own. The plan is drawn from it and the world's places and ways are made from it, so that
+// neither can say what the other does not. Its measures are its own drawing's, in squares, and say nothing of where in
+// a world it stands. What can be worked out (a room's squares, how worn a floor is) is not written.
+export type StructureTheme = 'manor' | 'works' | 'palace' | 'garden' | 'dusk' | 'night' | 'mossed' | 'sandstone' | 'ice'
+  | 'basalt' | 'coral' | 'temple' | 'arena' | 'dungeon' | 'institute' | 'arcology';
+export type StructureLand = 'under' | 'forest' | 'desert' | 'snow' | 'ash' | 'shore';
+export type StructureUse = RoomUse | 'garden' | 'rest';
+export interface Structure {
+  id: string;
+  // What it is ("manor"), and the one rule it is made by ("line of state").
+  kind: string; principle: string;
+  land: StructureLand; theme: StructureTheme; made: Made;
+  // How many squares across and down; and, where they are not the drawing's own, how high its walls stand, how thick
+  // they are, and how far its foot goes down.
+  size: Point; wall?: number; thick?: number; foot?: number;
+  // Raised ground, each stretch of it lifted so far.
+  tiers?: readonly { outline: readonly Point[]; lift: number }[];
+  rooms: readonly StructureRoom[]; ways: readonly StructureWay[];
+  marks: readonly StructureMark[]; fixtures: readonly StructureFixture[];
+  // What an event has left of it: how worn it is, of one; and the holes in its walls, each of which a way goes through
+  // or something fills.
+  worn?: number; breaches?: readonly (readonly Point[])[];
+}
+export interface StructureRoom {
+  // The author's word for it (drawing_room), and what it is called ("the drawing-room").
+  id: string; name: string;
+  // What it was built for, and what it is for now, where that is another thing.
+  was: StructureUse; use?: StructureUse;
+  // Which floor it is on, where there is more than one: 0 is the ground, 1 is over it, -1 is under it.
+  floor?: number;
+  outline: readonly Point[]; hole?: readonly Point[];
+}
+export interface StructureWay {
+  id: string; name: string;
+  // The two rooms it joins; with one, it goes out of the building.
+  a: string; b?: string;
+  kind: WayKind;
+  // Where it opens, each stretch of it a shape across a wall. A plain door has one; a way with a bend has one for each
+  // leg; a stair between floors drawn side by side has one on each. The first touches a, and the last touches b.
+  mouth: readonly (readonly Point[])[];
+  // Why it cannot be gone through as the building is found; open, where nothing is said. seen: what is noticed of one
+  // that is hidden, once it is found.
+  state?: 'locked' | 'barred' | 'hidden' | 'fallen'; seen?: string;
+}
+// What lies on the ground: what it is, and not its colour. line: along its points, not over what they enclose.
+export interface StructureMark {
+  at: readonly Point[]; lies: 'inlay' | 'carpet' | 'tile' | 'water' | 'lava' | 'ice' | 'grass' | 'planks';
+  tone?: number; line?: true;
+}
+export type StructureThing = FixtureKind | 'tree' | 'cypress' | 'plant' | 'piano' | 'billiard' | 'sofa' | 'greatbed';
+// room: none, where it stands outside on the land.
+export interface StructureFixture { id?: string; kind: StructureThing; room?: string; at: Box; facing: Side }

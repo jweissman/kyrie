@@ -12,6 +12,8 @@
 //   >> spawns <kind> <percent>           what may grow from it, each drawn by its own key
 //   >> sign <sign>                       what the map shows it as: camp, tarn, ruin, tower, cave, barrow, shrine, crag, grove
 //   >> afar <words>                      how it looks across the open country
+//   >> glimpsed <words>                  what of it is seen after dark from the edge of the first town's wild, once the
+//                                        company has been below: of whoever has the story, in that town's hex
 //   >> storied <percent>                 how often it has a story of its own, one of its kind's (<kind>_story)
 // The first place of a chain is what the open country leads into; every other needs a Passage. Its Kyr has the holes {e},
 // the element's id; each ancestor's, under its kind ({lakeside}, {hut}); {within}, the country it stands in;
@@ -220,3 +222,33 @@
   Initially Assert bringsUp({merchant}, {e}_told).
   Rule {e}_said when bringingUp(?who, {e}_told) says "'A boy came in barefoot and asked what boots cost,' says {?who}. '{name} has his, at the pinfold on {heath}.'" teaches {e}_told { Assert toldBy(party, ?who, {e}_told). Retract bringingUp(?who, {e}_told). }
   Objective {e}_go when knows(party, {e}_told) and not heardFrom(party, {e}) toward {pinfold} "Go out to {name} about the boy's boots.".
+//
+// A great house in its park, and who keeps its gates (OR-13978, DR-665): the fifth chain. The house itself is the
+// story's, whose rooms and ways are the record its plan is drawn from (data/situations/stately-home,
+// data/structures/manor.json). One stands in the hex of the village in every country that has a village.
+--- parkgate
+  Place {e} "the gates of Undley House" is room within {within} outdoors.
+  Observe {e}_scene at {e} as fixture when true "Two stone posts stand where the wood gives way to a park, with an iron gate between them and a lodge beside it. An avenue of limes goes up from here.".
+>> stands wood 25 park
+>> home Park always
+>> spawns porter 100
+>> sign tower
+>> afar a great house among its trees
+--- porter
+  Person {e} "{name}" at {parkgate} { Role "a gatekeeper with a lantern and a long book". Ancestry {folk}. Background laborer. Peaceable. Pronouns {he}. Manner stoic. }
+  Topic {e}_life with {e} "Ask {name} about keeping the gates" when true once {
+    Says "'I write down who goes in,' says {name}. 'It is twenty years since I wrote anybody.'".
+  }
+>> storied 100
+>> glimpsed Far off through the trees a candle is lit in a window, and then another beside it, and another, until there is a whole row of them. They burn very steadily.
+--- porter_story house
+  Stage {e}_house "the room not ready" of stately-home at {parkgate} when been(party, {parkgate}) {
+    land bound to {within}.
+    porter bound to {e}.
+    near bound to {innkeeper}.
+  }
+  Entity {e}_told: fact "Candles are lit every night along the front of a great house in {park}, and hardly anybody lives there.".
+  Initially Assert leadsTo({e}_told, {parkgate}).
+  Initially Assert bringsUp({innkeeper}, {e}_told).
+  Rule {e}_said when bringingUp(?who, {e}_told) says "'Undley House is lit from end to end again,' says {?who}. 'Every night, and only one old woman living there. {name} keeps the gates, and will not go up to look.'" teaches {e}_told { Assert toldBy(party, ?who, {e}_told). Retract bringingUp(?who, {e}_told). }
+  Objective {e}_go when knows(party, {e}_told) and not heardFrom(party, {e}) toward {parkgate} "Go out to {name} at the gates of Undley House.".

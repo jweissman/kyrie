@@ -3,6 +3,7 @@ import { Depth } from '../topology/depth';
 import type { FloorHolder, FloorsRead } from './campaign-reading';
 import type { CompanyRecall } from './company-recall';
 import type { KnownWays } from './known-ways';
+import type { Screen } from './screen-types';
 import { Words } from './words';
 
 // A floor of a dungeon the company has come to (OR-13788, DR-628; the owner, 30 December: "much clearer indication of
@@ -39,6 +40,9 @@ export class Floors {
     return { floors: [...come].map(([floor, n]) => this.row(known, floor, n))
       .sort((a, b) => a.site.localeCompare(b.site) || a.n - b.n) };
   }
+  // Whether the map is the plan of where they are, and not the country's: under the ground, and in a building whose
+  // plan is kept.
+  static planned({ place }: Pick<Screen, 'place'>): boolean { return !!place.underground || !!place.planned; }
   // The floor the company stands on, of a screen's.
   static here(screen: { floors?: FloorRow[] }): FloorRow | undefined { return screen.floors?.find(f => f.here); }
   // What is known of a floor in a line of prose; and the floor with it, for a client that prints it.

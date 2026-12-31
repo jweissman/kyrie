@@ -6,9 +6,9 @@ import { Words } from '../presentation/words';
 // Spectrum's map had been its page of the character with nothing on it): the level, where the company stands on it, the
 // rooms known of it, the ways from it not yet gone, and the levels they have been on.
 export class PlanTold {
-  // Whether there is a plan to show: below ground, with rooms known there.
+  // Whether there is a plan to show: below ground or in a building whose plan is kept, with rooms known there.
   static inside(screen: Screen): boolean {
-    return !!screen.chart?.places.some(p => !p.external) && !!screen.place.underground;
+    return !!screen.chart?.places.some(p => !p.external) && Floors.planned(screen);
   }
   // Whether the plan of it is worth its mark on the rail: two rooms of it known at least, and light to see by.
   static floor(screen: Screen): boolean {

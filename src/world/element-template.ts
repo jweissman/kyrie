@@ -86,7 +86,7 @@ export class ElementTemplate {
     const o: ElementOption = { kind, name, weight, line, declares: [], spawns: [], storied: 0 };
     if (!weight) { throw this.fault(line, `a ${kind} of no weight is never drawn`); }
     const words = new Set<string>();
-    let home: { line: number; name: string } | undefined;
+    let home: { line: number; name: string; always: boolean } | undefined;
     for (const { line: at, word, rest } of s.said) {
       const [grown = '', odds] = word === 'spawns' ? rest.split(/\s+/) : ['', rest], said = `${word} ${grown}`.trim();
       if (words.has(said)) { throw this.fault(at, `${said} is said twice`); }
@@ -94,15 +94,17 @@ export class ElementTemplate {
       switch (word) {
         case 'spawns': o.spawns.push({ kind: grown, odds: this.odds(at, odds), line: at }); break;
         case 'stands': o.stands = this.stands(at, rest); break;
-        case 'home': home = { line: at, name: this.worded(at, word, rest, /^[A-Z][a-z]+$/) }; break;
+        case 'home': home = { line: at, name: this.worded(at, word, rest, /^[A-Z][a-z]+( always)?$/).split(' ')[0]!,
+          always: rest.endsWith(' always') }; break;
         case 'storied': o.storied = this.odds(at, odds); break;
         case 'sign': o.sign = this.worded(at, word, rest, /^\w+$/); break;
-        case 'afar': o.afar = this.worded(at, word, rest, /^[^{}]+$/); break;
-        default: throw this.fault(at, `${word} is nothing an element says: stands, home, spawns, storied, sign or afar`);
+        case 'afar': case 'glimpsed': o[word] = this.worded(at, word, rest, /^[^{}]+$/); break;
+        default: throw this.fault(at, `${word} is nothing an element says: stands, home, spawns, storied, sign, afar `
+          + 'or glimpsed');
       }
     }
     if (home && !o.stands) { throw this.fault(home.line, `a ${kind} stands on no ground, to be called ${home.name}`); }
-    if (home) { o.stands!.home = home.name; }
+    if (home) { Object.assign(o.stands!, { home: home.name }, home.always ? { always: true } : {}); }
     return o;
   }
   // Where a root stands, how often of a hundred, and what the name of the ground it stands on is called in its chain.
@@ -211,12 +213,14 @@ export class ElementTemplate {
     if (d?.says.is !== 'staging' || more) {
       throw this.fault(more?.line ?? d?.line ?? story.line, `a ${story.kind}'s story is one Stage`);
     }
-    const { situation, roles } = d.says, { near } = this.ground;
+    const { situation, roles } = d.says, { near, holes } = this.ground;
     const known = new Map<string, Being>();
     for (const [hole, kind] of [['e', story.kind], ...Object.keys(this.given.get(story.kind)!).map(k => [k, k])]) {
       const is = this.is(kind!);
       if (is) { known.set(`{${hole}}`, is); }
     }
+    // The country an element stands in is a place to bind to, as what it grew from is.
+    for (const id of Object.keys(holes).filter(h => holes[h] === 'id')) { known.set(`{${id}}`, 'place'); }
     for (const id of Object.keys(near).filter(h => near[h] === 'id')) { known.set(`{${id}}`, 'person'); }
     const needed = Object.keys(roles).find(r => roles[r]!.replace(/[{}]/g, '') in near
       && !this.ground.stages[situation]?.optional?.includes(r));

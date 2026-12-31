@@ -2503,7 +2503,7 @@
     "test/wild-boar.test.ts": 18033,
     "test/wild-country.test.ts": 34313,
     "test/wild-features.test.ts": 37818,
-    "test/wild-meetings.test.ts": 141026,
+    "test/wild-meetings.test.ts": 166026,
     "test/windfall-placed.test.ts": 15262,
     "test/windfall.test.ts": 20293,
     "test/winter-in-carth-callings.test.ts": 17106,
@@ -3213,6 +3213,8 @@
     "test/work-held-at-home.test.ts": 3700,
     "test/heard-first.test.ts": 1500,
     "test/floors-walked.test.ts": 7600,
-    "test/written-floors-walked.test.ts": 5200
+    "test/written-floors-walked.test.ts": 5200,
+    "test/large-floors-many.test.ts": 42000,
+    "test/stately-home.test.ts": 4500
   }
 }
