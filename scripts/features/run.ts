@@ -41,11 +41,13 @@ export class FeatureRunner {
       }
     }
     for (const [spec, of] of bySpec) {
-      const { cases, why } = this.spec(root, spec, of.map(x => x.proof).filter(p => p.test));
+      const named = of.map(x => x.proof).filter(p => p.test);
+      const { cases, why } = named.length ? this.spec(root, spec, named) : { cases: [], why: undefined };
       for (const { file, s, proof } of of) {
         const mine = cases.filter(c => !c.skipped && !!proof.test && this.is(c.name, proof));
         const result: Result = mine.length && !mine.some(c => c.failed) ? 'pass' : 'fail';
-        const said = result === 'pass' ? undefined : mine.length ? 'failed' : why ?? 'matched no test';
+        const said = result === 'pass' ? undefined : !proof.test ? `no Test named in ${spec}`
+          : mine.length ? 'failed' : why ?? 'matched no test';
         let ran = judged.get(s);
         if (!ran) {
           judged.set(s, ran = { file: file.path, capability: file.capability, scenario: s, result: 'pass', proofs: [] });
@@ -54,7 +56,7 @@ export class FeatureRunner {
         ran.proofs!.push({ scenario: proof, result, ...said ? { why: said } : {} });
         // A scenario passes where each of its proofs does; of several, the ones that fail are named.
         if (said) {
-          const one = s.earlier ? `${said}: ${proof.test ?? spec}` : said;
+          const one = s.earlier && proof.test ? `${said}: ${proof.test}` : said;
           Object.assign(ran, { result, why: ran.why ? `${ran.why}; ${one}` : one });
         }
       }

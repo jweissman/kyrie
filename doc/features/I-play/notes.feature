@@ -90,7 +90,11 @@ Feature: Notes, journal and recap
       bell.": the row laid Follow before the aim's own first words whatever they were, and an aim was told by its first
       sentence even where the second is the one that bids | careful-reader-v3-13, P76 and P113, 27 December
     Spec: test/features/interface/your-encyclopedia.pin.test.ts
+    In: Interface › Your notes, your encyclopedia
+    Test: names what every row acts on: no Follow this, the map only once earned, and each page its way back
     Spec: test/small/party-aside.test.ts
+    In: the party's aside
+    Test: opens the page the aims are on, its words the row's own, whether one is followed or none; none where none is held
     Spec: test/small/aim-met-said.test.ts
     In: an aim met
     Test: says what the aim it opened bids, where its first clause only says how things stand

@@ -75,6 +75,19 @@ describe('the feature runner', () => {
       }
     }, 30_000);
   }
+  // A Spec that met another before its own Test was lost, and the scenario passed on the last one alone.
+  it('fails a scenario whose first Spec names no Test, though the next proof holds, and names that Spec', () => {
+    const file = FeatureFiles.parse(feature.replace('    Spec: test/look.test.ts\n',
+      '    Spec: test/bare.test.ts\n    Spec: test/look.test.ts\n'), 'doc/features/I-play/looking.feature');
+    const [s] = file.scenarios, ctx = { quarantine: new Set<string>(), runs: new Map<string, string>() };
+    writeFileSync(join(root, 'test/look.test.ts'), spec);
+    FeatureCoverage.forget();
+    expect(FeatureFiles.proofs(s!).map(p => [p.spec, p.within, p.test]))
+      .toEqual([['test/bare.test.ts', [], undefined], ['test/look.test.ts', ['a search'], 'finds what was hidden']]);
+    const [r] = FeatureRunner.run(root, [{ ...file, scenarios: [s!] }], false);
+    expect([r!.result, r!.why]).toEqual(['fail', 'no Test named in test/bare.test.ts']);
+    expect(FeatureCoverage.broken(root, s!, ctx)).toBe('no Test named in test/bare.test.ts');
+  }, 30_000);
   it('reads the names a table kept in a const gives its tests, and no name its rows do not hold', () => {
     const text = `  const homes: [string, number][] = [\n    ['right', 1],\n    ['ill', 2],\n  ];
   it.each(homes)('comes home %s, once', () => {});\n  it.each(gone)('goes %s', () => {});\n`;

@@ -7,7 +7,7 @@ import { join } from 'node:path';
 // @deferred); the file's name is its capability's id. A line indented further than its key's continues it. Read
 // only; nothing here imports the instruments, so the register's reader can read the files too.
 export type Kind = 'defect' | 'requirement' | 'direction';
-export interface Proof { spec: string; within: string[]; test: string }
+export interface Proof { spec: string; within: string[]; test?: string }
 export interface Scenario {
   title: string; tags: string[]; line: number;
   id?: string; pri?: string; kind?: Kind; deferred: boolean;
@@ -75,10 +75,14 @@ export class FeatureFiles {
     if (keyed && this.keys.includes(keyed[1]!) && !(field && indent > field.indent)) {
       const [key, value] = [keyed[1]!, keyed[2]!];
       // A Spec, In or Test after a whole proof begins another. A Test alone shares the Spec and the chain before it.
+      // A Spec after one left with no Test begins another too: the one left is kept, and does not hold.
       if (['Spec', 'In', 'Test'].includes(key) && s.spec && s.test) {
         (s.earlier ??= []).push({ spec: s.spec, within: s.within, test: s.test });
         s.within = key === 'Test' ? [...s.within] : [];
         delete s.test;
+      } else if (key === 'Spec' && s.spec) {
+        (s.earlier ??= []).push({ spec: s.spec, within: s.within });
+        s.within = [];
       }
       if (key === 'In') { s.within.push(value); } else { s.fields[key] = value; }
       if (key === 'Spec') { s.spec = value; }
@@ -105,7 +109,7 @@ export class FeatureFiles {
   // Test is among them, so that it fails and is not passed over.
   static proofs(s: Scenario): Scenario[] {
     const { earlier = [], ...last } = s;
-    return [...earlier.map(p => ({ ...last, ...p })), last];
+    return [...earlier.map(p => ({ ...last, test: undefined, ...p })), last];
   }
   // The pattern bun test is given for a met scenario: its describes and its name, at the end of the full name.
   static pattern(s: Scenario): string {
