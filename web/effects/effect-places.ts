@@ -10,7 +10,7 @@ export class EffectPlaces {
     return pointed.flatMap(p => {
       const [x, y, wide, tall] = p.at as [number, number, number, number], bed = EffectPlaces.coals[p.kind ?? ''];
       return bed ? [{ key: p.name ?? `${x},${y}`, substance: 'fire', shape: 'ball', size: wide / 2 - bed.rim,
-        at: [x + wide / 2, y + tall / 2 - bed.high] as const }] : [];
+        high: bed.high, at: [x + wide / 2, y + tall / 2] as const }] : [];
     });
   }
 }

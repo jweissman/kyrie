@@ -1,10 +1,12 @@
 // The one picture of every effect, for the graphics card: how much of a substance there is at a point of its shape at a
 // time, and its colour there. A substance and a shape are the values handed to it; nothing in it knows their names.
-export const corners = `attribute vec2 corner; uniform vec4 box; varying vec2 at;
-void main() { at = mix(box.xy, box.zw, corner * 0.5 + 0.5); gl_Position = vec4(corner, 0.0, 1.0); }`;
+// place: where on the sheet, and where in the shape. turn: which way it goes, how flat it is, how strong. own: two
+// numbers of its own, and how far up its grain has gone.
+export const corners = `attribute vec4 place, shape, turn, own; varying vec2 at; varying vec4 form, turned, self;
+void main() { at = place.zw; form = shape; turned = turn; self = own; gl_Position = vec4(place.xy, 0.0, 1.0); }`;
 
 // Noise on a grid of 64, so that a time may be wound back by it and nothing is seen; and three sizes of it together.
-const noise = `precision highp float; varying vec2 at;
+const noise = `precision highp float; varying vec2 at; varying vec4 form, turned, self;
 vec2 pick(vec2 i) {
   i = mod(i, 64.0); vec3 q = fract(vec3(i.xyx) * vec3(0.1031, 0.1030, 0.0973)); q += dot(q, q.yzx + 33.33);
   return fract((q.xx + q.yz) * q.zy);
@@ -26,22 +28,22 @@ float shards(vec2 p) {
   return 1.0 - 2.6 * (two - one);
 }`;
 
-// shape: long, from, to, hollow. body: rises, widens, sways, flat. grain: size, long, ragged, how far up it has gone.
-// more: loose, sharp, strong, hides.
+// form: long, from, to, hollow. body: rises, widens, sways, starts. grain: size, long, ragged. more: loose, sharp,
+// strong, hides.
 export const effect = `${noise}
-uniform vec3 colours[4]; uniform vec2 way, own; uniform vec4 shape, body, grain, more; uniform float starts;
+uniform vec3 colours[4]; uniform vec4 body, grain, more;
 void main() {
-  float up = grain.w; vec2 p = at;
+  float up = self.z, flat_ = turned.z, starts = body.w; vec2 p = at, way = turned.xy, own = self.xy; vec4 shape = form;
   // The nearest place of the shape's spine, and how far above it this is.
   float s = shape.x > 0.0 ? clamp(dot(p, way) / shape.x, 0.0, 1.0) : 0.0, r = mix(shape.y, shape.z, s);
   vec2 a = way * s * shape.x;
-  if (shape.w > 0.0) { a = normalize(vec2(p.x, p.y / body.w) + 1e-4) * shape.w * vec2(1.0, body.w); }
+  if (shape.w > 0.0) { a = normalize(vec2(p.x, p.y / flat_) + 1e-4) * shape.w * vec2(1.0, flat_); }
   // Each tongue of it goes up to a height of its own, which comes and goes slowly.
   float tongue = 0.72 + 0.9 * noise(vec2(p.x / (grain.x * 0.95) + own.x, up * 0.3 + own.y));
   float high = body.x * tongue * (0.6 + 0.4 * min(1.0, r));
   float k = clamp((p.y - a.y) / high, 0.0, 1.0);
   p.x += body.z * k * (noise(vec2(own.y, p.y * 0.55 - up * 0.5)) + 0.6 * noise(vec2(own.x + 5.0, p.y * 1.3 - up)));
-  vec2 v = p - a; v.y = (v.y - k * high) / body.w;
+  vec2 v = p - a; v.y = (v.y - k * high) / flat_;
   float wide = r * mix(1.0, body.y, body.y < 1.0 ? k * k : k), far = length(v) / max(wide, 0.02);
   vec2 g = vec2(p.x / grain.x, p.y / (grain.x * grain.y) - up) + own;
   float much, heat;
@@ -55,7 +57,7 @@ void main() {
     float rough = more.y > 0.5 ? shards(g * 1.4) - 0.35 : cloud(g + 0.5 * noise(g * 0.7 + 3.0));
     // Its near edge is eaten into the most, so that it stands among what it burns on and not upon it.
     float near = clamp(-v.y / max(wide, 0.02), 0.0, 1.0) * min(1.0, body.x);
-    float d = 1.0 - far - 0.4 * near + grain.z * rough * (0.35 + 0.6 * near + 0.95 * k);
+    float d = 1.0 - far - 0.4 * near + grain.z * rough * (0.35 + 0.6 * near + 0.95 * k * min(1.0, body.x));
     much = smoothstep(0.0, 0.34 + 0.5 * body.y * k, d);
     heat = d * (1.15 - 0.62 * k) + 0.12 * rough;
     // What widens as it goes up thins; and some of it is not seen until it has gone up so far.
@@ -63,21 +65,37 @@ void main() {
   }
   vec3 colour = mix(colours[0], colours[1], smoothstep(0.0, 0.3, heat));
   colour = mix(mix(colour, colours[2], smoothstep(0.25, 0.62, heat)), colours[3], smoothstep(0.6, 1.05, heat));
-  much = clamp(much * more.z, 0.0, 1.0);
+  much = clamp(much * more.z * turned.w, 0.0, 1.0);
   gl_FragColor = vec4(colour * much, much * more.w);
 }`;
 
 // The light on the floor, to be laid over it in overlay: a middle grey leaves the floor as it is, and above it is lit.
-// how: bright, wavers, how far up its grain has gone.
+// light: its colour. how: bright, wavers.
 export const light = `${noise}
-uniform vec3 colour, how; uniform vec2 own;
+uniform vec4 light, how; uniform sampler2D rounds;
+// How much of it goes past whatever stands about: how far it goes each way is a row of its own (own's last), and the
+// edges are softened by looking to either side.
+float past(vec2 p) {
+  float way = atan(-p.y, p.x) / 6.2831853, far = length(p), all = 0.0;
+  for (int i = -4; i <= 4; i++) {
+    all += smoothstep(-0.02, 0.01, texture2D(rounds, vec2(way + float(i) * 0.0045, self.w)).r - far + 0.004);
+  }
+  return all / 9.0;
+}
 void main() {
+  float up = self.z; vec2 own = self.xy;
   // Its middle leans about as the flames do, and slow patches of more and less light cross it.
-  vec2 lean = 0.13 * vec2(noise(vec2(how.z * 0.5, own.x)), noise(vec2(own.y, how.z * 0.44)));
+  vec2 lean = 0.13 * vec2(noise(vec2(up * 0.5, own.x)), noise(vec2(own.y, up * 0.44)));
   float far = length(at), fall = pow(max(0.0, 1.0 - length(at - lean * smoothstep(0.0, 0.3, far))), 1.4);
   fall *= smoothstep(0.1, 0.19, far) * smoothstep(1.0, 0.8, far);
-  float lobe = noise(at * 1.7 + own + vec2(how.z * 0.27, -how.z * 0.19)) + 0.4 * noise(at * 3.6 - own + how.z * 0.38);
-  float whole = noise(vec2(how.z * 0.4, own.x));
-  float lit = 0.5 + how.x * (0.35 + how.y * (0.9 * lobe + 0.8 * whole));
-  gl_FragColor = vec4(mix(vec3(lit), colour * lit * 1.35, 0.55) * fall, fall);
+  float lobe = noise(at * 1.7 + own + vec2(up * 0.27, -up * 0.19)) + 0.4 * noise(at * 3.6 - own + up * 0.38);
+  float whole = noise(vec2(up * 0.4, own.x));
+  float lit = 0.5 + how.x * turned.w * (0.35 + how.y * (0.9 * lobe + 0.8 * whole));
+  // In something's shadow the floor is darker than it is painted, whose light knows of nothing in its way.
+  float seen = self.w > 0.0 ? past(at - 0.5 * lean) : 1.0;
+  // It holds further out than the light does, as the painted light it takes away reaches further.
+  float dark = (1.0 - seen) * smoothstep(1.0, 0.45, far);
+  vec3 colour = mix(vec3(0.5 - 0.3 * turned.w), mix(vec3(lit), light.rgb * lit * 1.35, 0.55), seen);
+  fall = max(fall * seen, dark);
+  gl_FragColor = vec4(colour * fall, fall);
 }`;
