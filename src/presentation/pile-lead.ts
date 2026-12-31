@@ -11,12 +11,15 @@ import { Promotion, type Candidate } from './promotion';
 // step, gold, and keeps its row.
 // So among the leads, and not among the four alone, as it was: the page put the gathering first while the lead under
 // it was the prize by itself, and whoever followed the lead took five finds of a vault by five presses (OR-13261).
+// And where one of the company asks what is to be done here, one find led is enough: their answers had taken the places
+// of the others among the leads, and the founder's cloak was led by itself with his silver lying round it (OR-14044).
 export class PileLead {
   private static readonly take = /^take_item\(([^,)]+)/;
   static led(acts: Promoted[], cands: readonly Candidate[], campaign: CampaignView): Promoted[] {
     const pile = cands.find(c => c.does === 'take_pile' && !c.barred);
     const takes = pile ? acts.filter(a => !a.continues && this.loose(campaign, a.command)) : [];
-    if (!pile || takes.length < 2) { return acts; }
+    const asked = acts.some(a => a.whys?.includes('favour') && a.whys.includes('ends'));
+    if (!pile || takes.length < (asked ? 1 : 2)) { return acts; }
     // And why: what each find's aspects stand on, so that the pile's are grounded as theirs were (the barrow's loose
     // finds, gathered after its rats, had drawn the pile green on no ground: OR-2321).
     const whys = [...takes.flatMap(t => t.whys ?? [t.why]), ...pile.whys];

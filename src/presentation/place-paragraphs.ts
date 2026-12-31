@@ -25,11 +25,16 @@ export class PlaceParagraphs {
       const from = (runs && InstalledBy.of(def)) || '';
       const prior = out.at(-1);
       const part = { text, ...def?.teaches ? { teaches: def.teaches } : {},
-        ...def?.aspect ? { aspect: def.aspect } : {},
+        ...def?.aspect ? { aspect: def.aspect } : {}, ...def?.aspect === 'sound' ? this.heard(def) : {},
         ...signs?.has(line.id) ? { asked: true as const } : {}, ...over?.has(line.id) ? { over: true as const } : {} };
       if (prior && from && prior.from === from) { prior.text = `${prior.text} ${text}`; prior.parts.push(part); }
       else { out.push({ text, from, parts: [part] }); }
     }
     return out.map(({ text, parts }) => ({ text, parts }));
+  }
+  // Whose story a thing heard is of, by its installation: what one of the company asks is heard so (AskedAbout).
+  private static heard(def: Observation): { story?: string } {
+    const story = InstalledBy.of(def);
+    return story ? { story } : {};
   }
 }
