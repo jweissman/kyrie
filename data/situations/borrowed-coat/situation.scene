@@ -56,6 +56,9 @@ SCENE THE ANSWER with asker
     *You put it back on him. {asker} waits until you have done, and takes up {their asker} end of the silver.*
     (you give up {keepsake}) (it is over)
 ---
+EVENT put once when nothing is settled and {asker} is with you and you are at the grave
+(no favour is asked for 6 hours)
+---
 EVENT laid when it was left and it lies there
 ({keepsake} stays in {home})
 ---

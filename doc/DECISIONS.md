@@ -5139,9 +5139,10 @@ Adds to: DR-397, DR-673. Rows: OR-14041, OR-13999.
 
 ### DR-657 · A share is asked over the first coin brought home, and of that coin too · 2026-12-31 · active
 
-DR-673 has whoever is hired raise a share after a night's rest from the fourth day. Of three lives read to 160 presses none
-came to a third day, and a week is some five hundred. And a yes cost nothing that could be seen: it was a part of coin not yet
-found. Nothing was at stake (OR-13999, OR-13781).
+The owner, 30 December: "After a few days they should ask for a share or say they're going to walk" (DR-673), which had them
+raise it after a night's rest from the fourth day. **This comes sooner than that,** for a company that does well. Why: a life
+read for 160 presses had come to its third day and no further, a week is some five hundred presses, and few would ever be
+asked. And a yes cost nothing that could be seen: it was a part of coin not yet found. Nothing was at stake (OR-13999, OR-13781).
 
 - **The first time the company is home with 24 coin or more come in since the hiring,** they ask then, as it lies counted out:
   "'73 coin of that would be an equal share.'" The fourth day stands for a company that has brought home less.
@@ -5150,8 +5151,8 @@ found. Nothing was at stake (OR-13999, OR-13781).
 - **The coin spent first, a yes may be past paying,** and is not offered until it can be paid. The question is still put once.
 - **One who has said they go on for nothing asks for none of it** (DR-656).
 
-Trade-off: the owner's "after a few days" is sooner than that for a company that does well. It can be taken back in one rule
-(`raises_share_home`).
+Trade-off: a hand may ask within the first hour. It can be taken back in one rule (`raises_share_home`), and the fourth day is
+then as it was.
 
 Adds to: DR-673. Rows: OR-14043, OR-13781, OR-13996.
 

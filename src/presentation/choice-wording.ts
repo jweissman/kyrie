@@ -81,7 +81,7 @@ export class ChoiceWording {
   }
   // What the act takes from the purse when it comes off, a hire's fee its own row's (see word).
   static costs(world: World, action: Operator, player?: string): number {
-    return action.schema === 'recruit' ? 0 : this.fee(world, action, player);
+    return action.schema === 'recruit' || action.schema === 'grant_share' ? 0 : this.fee(world, action, player);
   }
   // How long a press takes, in minutes, where it is half an hour or more of the day: a try that may fail, a stake as
   // its coin is (OR-11654: two hours over a missing wheel's teeth, and nothing on the row said so); what is paid for

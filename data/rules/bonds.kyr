@@ -201,7 +201,7 @@ Module world_bonds "Standing with people, and what each of them values" {
     and not broughtHome(who, c).
   Rule raises_share_home when broughtIn(?r) >= 24 and travelsWith(?r, ?c) and company(?c) and not weekOut(?r) and mayRaise(?r, ?c)
     and broughtHome(?r, ?c)
-    says "'{broughtIn(?r) / count(memberOf(?m, ?c))} coin of that would be an equal share,' says {?r}. 'Give me it, and I am in this with you. If not, I go when the week is out.'" {
+    says "'{weekShare(?r)} coin of that would be an equal share,' says {?r}. 'Give me it, and I am in this with you. If not, I go when the week is out.'" {
     Assert raisedShare(?r). Assert asksShare(?r, ?c). Assert asks(?r, ?c). Assert addressed(?r, ?c).
     Set favourNext(clock) to watch(clock) + 144.
   }

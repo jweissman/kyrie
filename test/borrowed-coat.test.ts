@@ -33,6 +33,8 @@ describe('somebody hired who will not have the dead robbed', () => {
     const t = await Coat.down();
     expect(t.journey.seen()).toContain("'Take the silver. Leave him the founder's iron ring.");
     expect(t.glance.acts.slice(0, 2).map(a => a.label.split(' · ')[0])).toEqual([leave, promise]);
+    // And no favour of his is asked on top of it (talirawe's had asked an hour at a wall two rooms on).
+    expect(t.journey.measure('favourNext', 'clock')).toBeGreaterThanOrEqual(t.campaign.elapsed + 30);
   });
   it('left what he wears, he stays for nothing and for good, and the priest has a bed for whoever left it', async () => {
     const t = await Coat.down();

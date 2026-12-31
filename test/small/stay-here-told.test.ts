@@ -137,8 +137,7 @@ describe('somebody hired for a week', () => {
     expect(Hire.coin(t)).toBe(81);
     // What comes in before they are answered is reckoned with the rest, and said on the row.
     await t.play('Pick up the purse');
-    expect(Hire.page(t).rows[0]).toMatchObject({ label: 'Give Giles Marsh an equal share' });
-    expect(JSON.stringify(Hire.page(t).rows[0])).toContain('18 coin');
+    expect(Hire.page(t).rows[0]).toMatchObject({ label: 'Give Giles Marsh an equal share', note: '18 coin now, and 6 at parting' });
     await t.play('Give Giles Marsh an equal share');
     expect([Hire.coin(t), t.world.related('onShare').length]).toEqual([72, 1]);
     await t.play('Pick up the purse');
