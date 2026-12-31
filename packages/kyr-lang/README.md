@@ -97,7 +97,8 @@ An effect sentence is read by `parseAbility(id, name, text, resolve)`. Its own f
 
 `KyrInterpreter` is a module, a World and an act to the next World and a trace of why, knowing nothing of any host.
 `KyrInterpreter.check(text)` reads and checks a module; `KyrInterpreter.start(module)` begins it in the world its
-Initially changes make, its rules fired to rest; `offered()` lists the acts the world offers, and `take(act)` gives
+Initially changes make, its rules read once and settling rules repeated; `offered()` lists the acts the world offers,
+and `take(act)` gives
 the next interpreter and what the act did. Its semantics are written down in
 [packages/kyr-lang/doc/reference/semantics.md](doc/reference/semantics.md), and its examples are `src/examples/door.kyr` (a room,
 a key and a door), `src/examples/lamps.kyr` and `src/examples/cell.kyr` (the door grown into a small story). From Kyrie's checkout: `bin/kyrie kyr check <file.kyr>` and
