@@ -2,6 +2,8 @@ import { World, ModuleWriter } from 'kyr-lang';
 import companies from '../../data/campaigns/companies.json';
 import { EngineHost } from '../../web/engine/engine-host';
 import { PlaySession } from '../../src/session/play-session';
+import { DrawnWorld } from '../../src/composition/drawn-world';
+import { NodeBundleSource } from '../../src/campaign/node-bundle-source';
 import { CreatureFacts } from '../../src/campaign/creature-facts';
 import { CreatureStore } from '../../src/creature-store';
 import { ItemCatalog } from '../../src/item-catalog';
@@ -69,7 +71,8 @@ export class CharacterCompanies {
       world = world.apply([{ kind: 'assert', call: ModuleWriter.call('knows', held.session.campaign.playerActor!, report.args[0]!) }]);
       save.state.world = CreatureFacts.project(world, save.definition!.actors,
         new CreatureStore(ItemCatalog.of(save.module.catalog), save.creatures)).snapshot;
-      held.session = PlaySession.resume(JSON.parse(JSON.stringify(kept)) as typeof kept);
+      held.session = DrawnWorld.again(PlaySession.resume(JSON.parse(JSON.stringify(kept)) as typeof kept),
+      NodeBundleSource.shared);
     }
     return await host.handle({ kind: 'checkpoint' }) as string;
   }

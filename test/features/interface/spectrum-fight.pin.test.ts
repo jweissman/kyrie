@@ -71,17 +71,17 @@ class Fight {
 
 describe('Interface › The fight in the Spectrum, broken apart', () => {
   it('draws the foes at the top left, the actions at the top right, the company at the right foot and the log beside it', () => {
-    // A desk's 1280 by 800, thirty-nine cells by twenty-four: the foes and the actions side by side under the status
-    // line; under them the log, and at its end, on the same ground, the company (DR-487), as wide as they are many and
-    // no nearer the actions than their foot; a phone's 390 by 844, seventeen by thirty-eight: the four stacked, the
-    // company over the actions. The actions the wider of the top two (their rows and keys the longer words), and no
-    // taller than they need; the foes the taller (DR-482).
-    const foes = { left: 1, top: 2, width: 16, height: 11 }, actions = { left: 18, top: 2, width: 20, height: 10 };
+    // A desk's 1280 by 800, thirty-nine cells by twenty-four: the foes and the actions side by side, a cell of the
+    // painting over them; under them the log, and at its end, on the same ground, the company (DR-487), as wide as they
+    // are many and no nearer the actions than their foot; a phone's 390 by 844, seventeen by thirty-eight: the four
+    // stacked, the company over the actions. The actions the wider of the top two (their rows and keys the longer
+    // words), and no taller than they need; the foes the taller (DR-482).
+    const foes = { left: 1, top: 1, width: 16, height: 12 }, actions = { left: 18, top: 1, width: 20, height: 10 };
     expect(ZxGrids.field(ZxGrids.of(1280, 800, 1), 4)).toEqual({ foes, actions,
       log: { left: 1, top: 15, width: 17, height: 7 }, company: { left: 18, top: 13, width: 20, height: 9 } });
     expect(ZxGrids.field(ZxGrids.of(1280, 800, 1), 1)).toEqual({ foes, actions,
-      log: { left: 1, top: 15, width: 27, height: 7 }, company: { left: 28, top: 12, width: 10, height: 10 } });
-    expect(ZxGrids.field(ZxGrids.of(390, 844, 3))).toEqual({ foes: { left: 0, top: 1, width: 17, height: 13 },
+      log: { left: 1, top: 15, width: 27, height: 7 }, company: { left: 28, top: 11, width: 10, height: 11 } });
+    expect(ZxGrids.field(ZxGrids.of(390, 844, 3))).toEqual({ foes: { left: 0, top: 0, width: 17, height: 14 },
       company: { left: 0, top: 15, width: 17, height: 6 }, actions: { left: 0, top: 21, width: 17, height: 9 },
       log: { left: 0, top: 31, width: 17, height: 6 } });
     // A laptop's short windows, 1366 by 650 and 1536 by 730 (nineteen and twenty-one rows): the keys' two lines are the
@@ -96,13 +96,14 @@ describe('Interface › The fight in the Spectrum, broken apart', () => {
     }
     const html = Fight.html();
     expect(html).toContain('class="zx-foot"');
-    expect(Fight.regions(html)).toEqual(['foes left:32px;top:64px;width:512px;height:352px',
-      'actions left:576px;top:64px;width:640px;height:320px', 'log left:32px;top:480px;width:864px;height:224px',
-      'company left:896px;top:384px;width:320px;height:320px']);
-    // No box of words besides them; the status line keeps the round and the place; the diamond its cell.
+    expect(Fight.regions(html)).toEqual(['foes left:32px;top:32px;width:512px;height:384px',
+      'actions left:576px;top:32px;width:640px;height:320px', 'log left:32px;top:480px;width:864px;height:224px',
+      'company left:896px;top:352px;width:320px;height:352px']);
+    // No box of words besides them, and no bar over them (DR-630): whose turn it is and the round head the actions; the
+    // diamond its cell.
     expect(html).not.toContain('data-region="box"');
-    expect(html).toMatch(/<span class="zx-where">Round two · stair under the fallen stones<\/span>/);
-    expect(html).not.toContain('class="zx-status"');
+    expect(html).toContain('<h1 class="zx-title" data-slot="header">Your turn<span class="zx-rest"> · Round two</span></h1>');
+    expect(html).not.toContain('<header');
     expect([...html.matchAll(/data-action="diamond"/g)]).toHaveLength(1);
   });
   // On a phone the company had been "DUNSTAN 5/5 NAI…" (OR-12579), and at any size a line of numbers.
@@ -121,16 +122,15 @@ describe('Interface › The fight in the Spectrum, broken apart', () => {
     expect(of(four, [390, 844, 3])).toEqual(standing('Bartholo'));
     expect(of(four.map(f => ({ ...f, hp: 0, down: true })), [390, 844, 3]).map(o => o[3])).toEqual(Array(4).fill('down'));
   });
-  it('heads the fight with the engine\'s head, its sword a cell of the machine\'s graphics, and no red (OR-7457)', () => {
+  it('heads the fight with whose turn it is and the round, in the engine\'s words, or the place at its threshold, and no red (OR-7457)', () => {
     // The engine's head as the painted page draws it (CombatScreen.head, RoundsTold.head): its words, never the
-    // client's own "ROUND 1"; its emblem the fight's UDG; the screen's ink the place's, never the danger's red.
+    // client's own "ROUND 1"; the screen's ink the place's, never the danger's red.
     const head = RoundsTold.head(1), html = Fight.html({ ...Fight.screen(), round: 1, head });
     expect(head).toEqual({ emblem: 'fight', title: 'Round one' });
-    expect(html).toContain(`<span class="zx-where">${head.title} · stair under the fallen stones</span>`);
+    expect(html).toContain(`<span class="zx-rest"> · ${head.title}</span></h1>`);
+    const at = Fight.html({ ...Fight.screen(), round: 1, head, whose: undefined } as never);
+    expect(at).toContain('<h1 class="zx-title" data-slot="header">stair under the fallen stones</h1>');
     expect(html).not.toMatch(/ROUND \d/);
-    expect(ZxScreen.udg[head.emblem]).toBeDefined();
-    expect(html).toContain(`<svg class="zx-emblem"`);
-    expect(html).toContain(ZxScreen.cells(ZxScreen.udg[head.emblem]!));
     expect(html).not.toMatch(/#FF0000|#D70000|tone-red|--zx-tone-red/i);
     for (const mode of ZxColour.modes) {
       expect(ZxColour.ink(mode, { depth: 2 }, 'fight')).toEqual(ZxColour.ink(mode, { depth: 2 }, 'scene'));
@@ -158,8 +158,8 @@ describe('Interface › The fight in the Spectrum, broken apart', () => {
     const hand = FightHand.asked(app.state.frame, app.menu.sections);
     const rows = ZxTree.hand(app, hand, { path: [], go: () => undefined });
     expect([...html.matchAll(/data-row="([^"]+)"/g)].map(m => m[1])).toEqual(rows.map(r => r.id));
-    expect(html).toContain('<div class="zx-region-inner"><div class="zx-text"><h1 class="zx-title">Your turn'
-      + '</h1></div><ol class="zx-rows"');
+    expect(html).toMatch(new RegExp('<div class="zx-region-inner"><h1 [^>]*>Your turn<span.*?</h1>'
+      + '<div class="zx-text"></div><ol class="zx-rows"'));
     // The log: how the fight began, then each exchange in order, the newest last, each round said where it begins and
     // what came since the company last acted the newest (RoundsTold), then how the fight stands.
     combat.grind = 'Your blows barely bite them.';

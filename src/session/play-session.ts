@@ -15,6 +15,7 @@ import type { Memorial } from '../memorial';
 import { AwaitedStagings } from '../campaign/awaited-stagings';
 import { Travel, type Journeyed } from './travel';
 import { TakingUp, type Expander } from './taking-up';
+import { HeldAlone } from './held-alone';
 import type { Stop } from '../campaign/pending-placements';
 import { HexBoundary } from '../hex-boundary';
 import { Undertakings } from '../presentation/undertakings'; import { HeldLead } from '../presentation/held-lead';
@@ -152,7 +153,7 @@ export class PlaySession {
   static start(...a: Parameters<typeof PlaySession.starting>): Promise<PlaySession> {
     return Costs.timed('session', () => PlaySession.starting(...a), { id: a[0] });
   }
-  private static async starting(scenario: string, seed: string, source: BundleSource,
+  static async starting(scenario: string, seed: string, source: BundleSource,
     party?: CreatureGenerationContext[] | Assembly): Promise<PlaySession> {
     const at: Assembly = Array.isArray(party) ? { party } : party ?? {};
     return DangerSense.begun(new PlaySession(await Campaign.load(scenario, seed, source, at),
@@ -184,7 +185,10 @@ export class PlaySession {
   // its own; as a checkpoint resumed would be, without the round trip (see Campaign.copy).
   copy(): PlaySession {
     if (this.busy) { throw new Error('Copy only between campaign commands'); }
-    return new PlaySession(this.campaign.copy(), this.transcript, this.attending.kept, this.record.kept);
+    const copy = new PlaySession(this.campaign.copy(), this.transcript, this.attending.kept, this.record.kept);
+    // What its world held back is taken up from where this one's is; what has happened brings in no story (extend).
+    const { taker } = this.held;
+    return taker ? copy.extend(new HeldAlone(taker)) : copy;
   }
   // What the company attends to (Focus), and the conversation under way: the session's own (OR-1451).
   get focus(): Focus { return this.attending.focus; }

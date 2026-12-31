@@ -17,8 +17,8 @@ const why: Record<Why, string> = {
   'before play': 'the title, the choice of a campaign and of a company, creation\'s rail: no engine of play yet',
   notice: 'an error said, put away',
   developer: 'the oracle (OR-1151): a developer\'s, drawn in a dev build or under ?oracle alone, never in a player\'s game',
-  'way out': 'the party\'s aside (DR-382, OR-4480): the engine\'s mark (OpeningPages.mark), one a client, unfolding it'
-    + ' (its rows are the one row\'s)',
+  'way out': 'the party\'s aside (DR-382, OR-4480): the engine\'s mark (OpeningPages.mark) on the painted page, unfolding it'
+    + ' (its rows are the one row\'s); in the Spectrum, which has none, a press on where one is (StandingPage, DR-630)',
   unreached: 'drawn by no page since the panel over a place went (Wayfinder.View, rendered only by specs: AT-07 I6)',
 };
 const allowed: Record<string, [string, Why][]> = {
@@ -75,7 +75,7 @@ const allowed: Record<string, [string, Why][]> = {
   'web/reader/spectrum/zx-rows.tsx': [['zx-row', 'row']],
   // And the rail's marks in its console line (the title's, OpeningPages.rail, OR-4850; the person lens, RailMarks),
   // never rows.
-  'web/reader/spectrum/zx-screen.tsx': [['rail-mark', 'lens'], ['diamond', 'lens'], ['game-mark', 'way out']],
+  'web/reader/spectrum/zx-screen.tsx': [['rail-mark', 'lens'], ['diamond', 'lens'], ['where', 'way out']],
 };
 // The rows of the one row that are no engine choice of their own, by kind (data.action, else the data's first key),
 // file by file: the menu's turns (a page, a focus, out of one, a kind of move opened), a talk's Trade, the map's

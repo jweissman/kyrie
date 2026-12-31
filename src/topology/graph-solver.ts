@@ -3,8 +3,9 @@ import type { PlaceGraph } from './place-graph';
 export type Cell = [number, number];
 // Where the places of a small graph stand, worked out from its ways alone (DR-315, DR-380): each place on a cell of
 // its own, the entry at (0, 1) and the rest from it rightward, places a way joins beside each other, so that a drawn
-// way crosses no other. Where that cannot be had for all, the least total stretch that can. A way gone one way only
-// may be drawn as long as it needs. The same graph, turned the same way, always has the same answer.
+// way crosses no other. Where that cannot be had for all, the least total stretch that can. A way gone one way only,
+// or opened from one end alone (a chute, a rope let down), may be drawn as long as it needs. The same graph, turned
+// the same way, always has the same answer.
 export class GraphSolver {
   static readonly rows = 4;
   // The most a level's ways may stretch past neighbouring cells, all together, before its shape is refused.
@@ -42,7 +43,7 @@ export class GraphSolver {
     }
     return out;
   }
-  private fixed() { return this.graph.ways.filter(w => !w.oneWay && w.opens !== 'made' && w.a !== w.b); }
+  private fixed() { return this.graph.ways.filter(w => !w.oneWay && !w.openedAt && w.a !== w.b); }
   private place(n: number, stretch: number): void {
     if (this.best && (stretch >= this.best.stretch || this.tried > GraphSolver.tries)) { return; }
     const id = this.order[n];

@@ -1,0 +1,4 @@
+# These specs run from this folder, where nothing is preloaded: the root's bunfig boots Kyrie before every spec, and
+# these need nothing of it.
+[test]
+root = "test"

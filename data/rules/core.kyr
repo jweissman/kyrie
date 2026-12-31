@@ -92,6 +92,10 @@ Module world_core "Bodies, places, time and the shared catalog" {
   // read from its name.
   Entity land_tower: landkind "tower". Entity land_barrow: landkind "barrow". Entity land_shrine: landkind "shrine".
   Entity land_grove: landkind "grove". Entity land_ford: landkind "ford". Entity land_gate: landkind "gate".
+  // What a room or a stretch of ground is, for whatever may be made to stand or happen there: a story drawn for it
+  // (Stage … of any situation at vault: data/situations/bricks.json's `on`), or a shape of rooms that asks for one.
+  Kind groundkind. Relation ground(place, groundkind).
+  Entity ground_grave: groundkind "a room of the dead".
   Relation at(entity, place) exclusive.
   // A vessel's own decks (decks(hull, hull_site)): a place that is also a thing that is somewhere. Whoever is aboard is,
   // for the map, where she is (see ChartModel.afloat).

@@ -78,9 +78,11 @@ export class PartyAside {
   // The map of the land is opened from the hex it holds, and opening it changes no row of the page (DR-409).
   private static hex(screen: Screen, drawn: HexDrawn, shut: boolean): AsideHex {
     return { drawn, name: Words.upper(drawn.name), said: this.known(drawn),
-      ...this.mapped(screen, shut) ? { opens: { id: 'aside:map', label: 'The map of the land', tone: 'company',
-        command: 'view:map' } } : {} };
+      ...this.mapped(screen, shut) ? { opens: this.chart } : {} };
   }
+  private static readonly chart: Choice = { id: 'aside:map', label: 'The map of the land', tone: 'company', command: 'view:map' };
+  // What opens the map of the land, where it can be opened now, whether or not the hex has come.
+  static land(frame: Asided): Choice | undefined { return this.awaits(frame) ? this.chart : undefined; }
   private static mapped(screen: Screen, shut: boolean): boolean {
     return !shut && !screen.dark && !!screen.region?.land && Surfaces.has(screen, 'the_map');
   }
@@ -147,13 +149,17 @@ export class PartyAside {
   // they go by, the aim.
   static lines(a: AsideShown): string[] {
     return [...a.when ? [`${a.when.hour} · ${a.when.day}`] : [],
-      ...a.members.map(m => `${m.name}, ${m.line.toLowerCase()}: ${m.said}${m.ails.length ? `, ${m.ails.join(', ')}` : ''}`
-        + `${m.down ? `. ${m.down}` : ''}`),
+      ...a.members.map(m => `${m.name}, ${m.line.toLowerCase()}: ${this.how(m)}`),
       ...a.followers.map(f => `${f.name}, ${f.said}`),
       ...a.facts.map(f => `${f.label}: ${f.value}${f.note ? `, ${f.note}` : ''}`),
       ...a.floor ? [Floors.line(a.floor)] : [],
       ...a.aim ? [`${a.aim.label}: ${a.aim.text}`] : [], ...a.hex?.said ? [a.hex.said] : []];
   }
+  // How one of them is, and with what they are; and what they are and how, for their own row.
+  static how(m: AsideMember): string {
+    return `${[m.said, ...m.ails].join(', ')}${m.down ? `. ${m.down}` : ''}`;
+  }
+  static said(m: AsideMember): string { return `${m.line}: ${this.how(m)}`; }
   // The hex in a line: the places known in it, the nearest the middle first, and of each whether the company is there
   // or whether the aim goes there: never both, for a company in the town its next step is in had been told that the
   // town was its aim, over an aim to go up to the stones (OR-12072). The open country, which has the hex's own name,

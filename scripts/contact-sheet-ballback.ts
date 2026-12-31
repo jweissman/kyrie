@@ -7,7 +7,7 @@ import type { SheetCamera } from './contact-sheet-camera';
 
 // Back returns to the page it came from (the owner's play, 5 December, OR-7620): the title, its hammer (Options), a
 // part of it and Back to the title; New Game, Options from the aside, the crystal ball in it (OR-11377), and Back to
-// Options and New Game, in both clients; never a page not seen here.
+// Options and New Game, painted; never a page not seen here.
 //   bun scripts/contact-sheets.ts --walks ballback --sizes 1280x800,390x844
 export class SheetBallBack {
   static async walk(run: SheetRun): Promise<void> {
@@ -40,6 +40,8 @@ export class SheetBallBack {
       for (let i = 0; i < 2; i++) { await page.keyboard.press('Escape'); await page.waitForTimeout(500); }
       await page.keyboard.press('Escape'); await page.waitForTimeout(1500);
     });
+    // Before play the Spectrum has Options on its title alone (DR-630).
+    if (zx) { return; }
     await cam.step('ball', `${name}: the crystal ball, in Options, over New Game`, async () => {
       await page.locator(zx ? '.zx [data-row="begin"]' : '[data-action="begin"]').first().click();
       await Rail.aside(page, true);

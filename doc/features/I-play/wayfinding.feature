@@ -476,11 +476,12 @@ Feature: Wayfinding and bearings
   Scenario: The pennant over the aim flies whole in the Spectrum's hex, whatever stands beside it
     Wanted: At the fallen stones, and on the stair, the pennant over the way below was a blot: each sign clears its own
       ground, and one drawn after the pennant's had taken its staff | the sheets of cold13-1227, 27 December
-    Spec: test/small/hex-glance.test.ts
-    In: the hex at a glance
-    Test: flies the pennant over every sign, on the side of the aim that has room for it
-    Status: closed (27 Dec, cold13-1227): the pennant is drawn after every sign, to the right of the aim's own, or to its
-      left where another stands in the way there
+    Spec: test/small/how-you-stand.test.ts
+    In: the Spectrum with no aside
+    Test: draws neither the aside nor its mark, before play or in it, which the painted page keeps
+    Status: closed (27 Dec, cold13-1227): the pennant was drawn after every sign, to the right of the aim's own, or to
+      its left where another stood in the way there; and since 30 December the Spectrum has no aside to draw the hex in
+      (DR-630), and says its places in words
     When: M22-beta, Game
 
   @OR-12961 @P3 @defect
@@ -522,3 +523,64 @@ Feature: Wayfinding and bearings
     Wanted: A way that asks for climbing is shut to a company without a climber or a rope; the SRD lets anybody try it by a Strength check, and fall
     Status: open (28 Dec)
     When: gamma, Game
+
+  @OR-13870 @P1
+  Scenario: A floor of a dungeon is laid out as rooms, walls, corridors and doors on one grid
+    Spec: test/floor-plans.test.ts
+    In: a floor of a dungeon laid out flat
+    Test: is rooms and corridors that can be walked, for each of two hundred drawn
+    Sources: OR-13870 (the owner, 30 December, asks/2026-12-30-structures-drawn.md; DR-632)
+    Status: closed (30 Dec): src/topology/floor-plans gives packages/kyr-cartographer a floor's places, ways and cells,
+      and is given back one plan on squares, the same always for the same floor
+
+  Scenario: A floor written by hand is laid out so too, its ways to rooms that are not neighbours led round the others (OR-13870)
+    Spec: test/floor-plans.test.ts
+    In: a floor of a dungeon laid out flat
+    Test: is so of every floor written by hand, its ways between rooms that are not neighbours led round the others
+
+  @OR-13871 @P1 @requirement
+  Scenario: The plan of a floor is drawn in ink on the painted page, and its rooms are pressed as its rows are
+    Wanted: The page's plan of a floor is dots and curves: it is to look like a plan of a place, walls and doors and all, with where
+      the company stands | the owner, 30 December
+      (asks/2026-12-30-structures-drawn.md; DR-632)
+    How: on the page the map opens under the ground (OR-13725); looked at in 390 and 1280; the rooms pressed offer what the rows
+      offer and nothing else
+    Status: open (30 Dec)
+    When: gamma, Instruments
+
+  @OR-13872 @P1 @requirement
+  Scenario: A plan shows what is known and no more, and does not move as more is found
+    Wanted: A room not seen is not on the plan, a hidden door is wall until it is found, and nothing is dressed as a find, a way or
+      a foe that is not there; and the rooms already drawn stand where they stood | the owner, 30 December
+      (asks/2026-12-30-structures-drawn.md; DR-632)
+    How: acceptance: a floor walked room by room, its plan drawn at each step: every step's plan is the one before with something
+      added
+    Status: open (30 Dec)
+    When: gamma, Instruments
+
+  @OR-13873 @P2 @requirement
+  Scenario: The Spectrum draws the plan of a floor in its own squares over the whole screen
+    Wanted: The Spectrum tells its floor in words and draws nothing: the same plan is to be drawn there, a character's square to a
+      square of the plan, in its own few colours | the owner, 30 December
+      (asks/2026-12-30-structures-drawn.md; DR-632)
+    How: after the top bar is gone (OR-13796); from the same value as the painted page's
+    Status: open (30 Dec)
+    When: gamma, Instruments
+
+  @OR-13874 @P2 @requirement
+  Scenario: A whole deep is laid out flat, its floors side by side, each stair beside the one it goes to
+    Wanted: All that is known of a dungeon seen at once, floor by floor, so that its depth and what is left of it are seen | the owner, 30 December
+      (asks/2026-12-30-structures-drawn.md; DR-632)
+    How: after OR-13870 to OR-13872; towns and keeps after it, by the same value
+    Status: open (30 Dec)
+    When: gamma, Instruments
+
+  @OR-13875 @P1 @requirement
+  Scenario: A plan is furnished by hints of what each room is, on a floor cut into squares, and is good to look at
+    Wanted: "a plain map would be boring": each room dressed from what it is for, whose it is, how old and how wet it is; the
+      floor itself cut into squares, flagged or worn or broken; walls with a thickness | the owner, 30 December
+      (asks/2026-12-30-structures-drawn.md; DR-632)
+    How: three looks of the same four floors, side by side at 390 and 1280, before one is chosen; then a room's hints
+      given by the tables that draw it
+    Status: open (30 Dec)
+    When: gamma, Instruments

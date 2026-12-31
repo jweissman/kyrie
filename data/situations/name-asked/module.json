@@ -1,0 +1,19 @@
+{
+  "version": 1,
+  "about": "The name asked for (OR-13789, DR-628): a bargain with something below. A voice behind a broken wall asks for the name of somebody living, and gives for it the first name of whoever keeps the way down (leader), who stands aside when called by it. Somebody the company knows is named (neighbour), and is called by night until the name is taken back; or the company gives its own, and is let by for a day and no longer; or one off the floor of the crypt (floor), which is not what was asked for, and is the end of it. Refused, it asks once more. The words for the dead, said at the wall by somebody who has them, still it, and whoever was called sleeps.",
+  "source": "situation.kyr",
+  "rules": ["core", "bonds", "conflict", "inhabitants"],
+  "globals": ["party"],
+  "imports": ["party", "home", "floor", "leader", "neighbour"],
+  "at": "home",
+  "order": "situation",
+  "stakes": ["safety"],
+  "roles": {
+    "party": { "type": "group" },
+    "home": { "type": "place" },
+    "floor": { "type": "place" },
+    "leader": { "type": "group", "conditions": ["able(leader)", "not tolerates(leader, party)"] },
+    "neighbour": { "type": "group", "conditions": ["able(neighbour)"] }
+  },
+  "generation": { "type": "name_asked", "tables": "tables.json", "templates": "templates.json" }
+}

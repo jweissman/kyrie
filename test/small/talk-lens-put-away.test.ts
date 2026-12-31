@@ -4,7 +4,7 @@ import { ReaderApp, type AppState } from '../../web/reader/reader-app';
 // Escape with the rail's talk lens open puts the lens away (OR-7131): the way back stepped back from the explorer, a
 // talk and a view, and passed the talk lens over, so that play itself was the nearest thing to go back from and the
 // party's aside came up. The lens is the session's too (LensHeld), so the engine is told it is put away. Its decision
-// alone, no page drawn.
+// alone, no page drawn; the painted page's, which has an aside.
 class Open {
   set: Partial<AppState>[] = [];
   told: unknown[] = [];
@@ -16,8 +16,8 @@ class Open {
     Object.defineProperty(a, 'engine', { value: { request: (r: unknown) => { this.told.push(r); return Promise.resolve(); } } });
     Object.defineProperty(a, 'aside', { value: () => { this.done.push('aside'); } });
     Object.defineProperty(a, 'choose', { value: (c: { id: string }) => { this.done.push(c.id); } });
-    a.state = { view: 'here', open: [], help: false, cursor: 0, frame: { question: { focus: { kind: 'place' } } },
-      ...state } as AppState;
+    a.state = { options: { render: 'painted' }, view: 'here', open: [], help: false, cursor: 0,
+      frame: { question: { focus: { kind: 'place' } } }, ...state } as AppState;
     a.lens = 'people';
     (a as unknown as { setState: (s: Partial<AppState>) => void }).setState = s => { this.set.push(s); };
     this.app = a;

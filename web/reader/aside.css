@@ -26,9 +26,8 @@
   --safe-r: max(10 * var(--vw) / 100, 8px);
   --safe-l: max(10 * var(--vw) / 100, calc(env(safe-area-inset-left) + 8px)); }
 :root[data-aside="beside"] .fight.layout-field.fight { --card-w: clamp(18rem, 32 * var(--vw) / 100, 30rem); }
-:root[data-aside="beside"] .zx-app { right: var(--aside-w); }
 /* Over it, the page is neither seen nor reached until the aside is put away. */
-:root[data-aside="over"] :is(.shell, .zx-app) { visibility: hidden; }
+:root[data-aside="over"] .shell { visibility: hidden; }
 
 .aside { position: fixed; z-index: 50; top: 0; right: 0; bottom: 0; width: var(--aside-w); box-sizing: border-box;
   display: flex; flex-direction: column; align-items: center; overflow: hidden; color: var(--ivory);
@@ -113,8 +112,8 @@
 /* The hex they are in: the world map near, the width of the column and past its margins to the aside's own edges, its
    own edges gone into the dark; what is on it named small. No drag or wheel is its: a finger on it scrolls the aside. */
 .aside-hex { --hex-h: clamp(224px, 30vh, 268px); margin: 0; display: grid; gap: 6px; justify-items: center; }
-.aside-hex.awaited:not(.told) { font: var(--type-note); height: calc(var(--hex-h) + 6px + 1lh); }
-.aside-hex.awaited.mapped:not(.told) { height: calc(var(--hex-h) + 8px + 2lh); }
+.aside-hex.awaited { font: var(--type-note); height: calc(var(--hex-h) + 6px + 1lh); }
+.aside-hex.awaited.mapped { height: calc(var(--hex-h) + 8px + 2lh); }
 .aside-hex .field-land.board.near { position: relative; inset: auto; box-sizing: border-box;
   height: var(--hex-h);
   width: calc(100% + 48px); touch-action: pan-y; overflow: hidden; }
@@ -189,50 +188,3 @@
 .aside-foot:only-child { margin-top: 0; border: 0; }
 .aside-foot:only-child ul { grid-template-columns: minmax(0, 1fr); }
 @media (pointer: coarse) { :root .aside .aside-foot .choice-row.choice-row { min-height: 44px; } }
-
-/* In the Spectrum's dress: its face and its inks, square and solid; a chosen row in inverse video. Its letters are the
-   grid's (ZxGrids): one and a half pixels to each of the face's, the most whole ones a phone's screen has, and two
-   where the window is wide enough for the scene to keep its own. */
-:root[data-render="spectrum"] { --zx-aside: 12px; }
-@media (max-width: 600px) { :root[data-render="spectrum"] { --zx-aside: calc(40px / 3); } }
-@media (min-width: 1704px) { :root[data-render="spectrum"] { --zx-aside: 16px; --aside-w: 424px; } }
-:root[data-render="spectrum"] .aside { --told: 'Unscii', monospace; --do: 'Unscii', monospace; --ivory: #FFFFFF;
-  --dim: #9A9A9A; --edge: #9A9A9A; --raised: #000000; background: #000000; border-left-width: 2px;
-  font-family: 'Unscii', monospace; -webkit-font-smoothing: none; }
-:root[data-render="spectrum"][data-aside="over"] .aside { border: 0; }
-:root[data-render="spectrum"] .aside :is(p, b, dt, dd, dd span, .aside-name, .aside-line, .aside-aim-of, .aside-aim-text, .aside-aim-open,
-  .floor-name, .aside-hex-name, .aside-map-of, .row-label) {
-  font: 400 var(--zx-aside)/1.35 'Unscii', monospace !important; letter-spacing: 0; }
-/* The room of the hex's name, its drawing (ZxHex) and two lines under it, kept before it comes, so that nothing under
-   it moves. */
-:root[data-render="spectrum"] .aside-hex.told { font: 400 var(--zx-aside)/1.35 'Unscii', monospace;
-  min-height: calc(196px + 12px + 3lh); align-content: start; }
-.zx-hex { display: block; max-width: 100%; height: auto; fill: #D7D7D7; touch-action: pan-y; }
-.zx-hex :is(.edge, .ways) { fill: #9A9A9A; }
-.zx-hex .ground { fill: #000000; }
-.zx-hex .reach { fill: none; pointer-events: all; }
-.zx-hex .sign:not([data-been], [data-here]) > path { fill: #9A9A9A; }
-.zx-hex .sign[data-here] > .ground { fill: #D7D7D7; }
-.zx-hex .sign[data-here] > path { fill: #000000; }
-.zx-hex .sign[data-lit] > .ground { fill: #FFFFFF; }
-.zx-hex .sign[data-lit] > path { fill: #000000; }
-.zx-hex-said { min-height: 2lh; color: var(--dim); }
-.zx-hex-said span { display: block; }
-:root[data-render="spectrum"] .aside-likeness img { filter: grayscale(1) contrast(1.6); image-rendering: pixelated; }
-:root[data-render="spectrum"] .aside-ring { stroke: #9A9A9A; shape-rendering: crispEdges; }
-:root[data-render="spectrum"] .aside-facts > div { grid-template-columns: 6em minmax(0, 1fr);
-  font-size: var(--zx-aside); }
-:root[data-render="spectrum"] .floor-facts > div { grid-template-columns: 9em minmax(0, 1fr); font-size: var(--zx-aside); }
-:root[data-render="spectrum"] .aside-in:is([data-more], [data-above]) {
-  mask-image: linear-gradient(180deg, transparent var(--head), #000 0, #000 calc(100% - var(--foot)), transparent 0); }
-:root[data-render="spectrum"] .aside-in[data-more] { --foot: var(--cut-foot, 0px); }
-:root[data-render="spectrum"] .aside-in[data-above] { --head: var(--cut-head, 0px); }
-:root[data-render="spectrum"] .aside-foot ul { grid-template-columns: minmax(0, 1fr); }
-:root[data-render="spectrum"] .aside-other .aside-how { max-width: calc(10.5 * var(--zx-aside)); }
-:root[data-render="spectrum"] .aside.aside.aside .choice-row.choice-row { min-height: 32px; padding: 4px 8px 4px 24px;
-  border-radius: 0; background-color: #000000; opacity: 1; }
-:root[data-render="spectrum"] .aside.aside.aside .aside-foot .choice-row.choice-row { padding-left: 10px; }
-:root[data-render="spectrum"] .aside.aside.aside .choice-row.choice-row > .row-mark { width: 8px; left: 8px; top: 8px;
-  bottom: 8px; border-radius: 0; opacity: 1; box-shadow: none; }
-:root[data-render="spectrum"] .aside.aside.aside .choice-row.choice-row:is(:hover, :focus-visible, [data-considered]) {
-  background-color: #D7D7D7; color: #000000; }

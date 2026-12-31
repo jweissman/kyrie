@@ -3,6 +3,7 @@ import { RatchetMerge, type RatchetLedger } from './ratchet-merge';
 import { Ratchets } from './ratchet-ledger';
 import { LedgerMerge } from './landing/ledger-merge';
 import { SmallLane } from './small-lane';
+import { KeptTime } from './kept-time';
 import { WorldStarters } from './world-starters';
 import { PagesUnread } from './pages-unread';
 import { CreationPresses } from './census/creation-presses';
@@ -12,6 +13,7 @@ import { PresenterReads } from './presenter-reads';
 import { PlayerContract } from './player-contract';
 import { EngineWordReads } from './engine-word-reads';
 import { Layers } from './layers';
+import { RulesApart } from './rules-apart';
 import { Cycles } from './cycles';
 import { RatchetEdges } from './ratchet-edges';
 import { QualityBaseline } from './quality/baseline';
@@ -80,6 +82,8 @@ if (import.meta.main) {
       ...Ratchets.falling('kyr-writers.files', writers.files),
       ...KyrModern.improvements(KyrModern.counted(KyrCensus.run())),
       ...Ratchets.falling('layers', RatchetEdges.measure(Ratchets.group('layers'), Layers.edges())),
+      ...Ratchets.falling('rules-apart', RatchetEdges.measure(Ratchets.group('rules-apart'), RulesApart.beside())),
+      ...Ratchets.falling('rules-named', RulesApart.count()),
       ...Ratchets.falling('cycles', RatchetEdges.measure(Ratchets.group('cycles'), Cycles.edges())),
       ...Ratchets.falling('generated-kyr', GeneratedKyr.readBack()),
       ...Ratchets.falling('script-kyr', ScriptKyr.census()),
@@ -98,6 +102,7 @@ if (import.meta.main) {
       'perk-map.tradedOff': { direction: 'max' as const, value: perks.tradedOff },
       'kyr-writers.templates': { direction: 'min' as const, value: writers.templates },
       'untimed-specs': { direction: 'min' as const, value: Ratchets.untimed() },
+      'suite.minutes': { direction: 'min' as const, value: KeptTime.held() },
       'small.whole': { direction: 'min' as const, value: SmallLane.whole() },
       ...Ratchets.falling('sound', await SoundHeld.count()),
       'world-starters': { direction: 'min' as const, value: WorldStarters.list().length },

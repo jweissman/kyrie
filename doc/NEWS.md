@@ -150,13 +150,66 @@ All of it, batch by batch, is in [the news of r5](architecture/mission-22/beta/n
   night's sixteen, so far. Two holes were found on the way: the census of the gold excuses every act it reads (OR-13829), and
   the scan that no act throws does not try the provinces' own (OR-13830).
 - **The Spectrum is to lose its aside and its top bar** (DR-630, OR-13795, OR-13796): asked for by the owner, being built.
+- **A page has a strict budget of things to look at** (DR-631, OR-13797 to OR-13799), the owner finding the Spectrum faster
+  and more direct: in the same room it tells more words than the painted page and has one box where that has five. The
+  Spectrum's foes go back to small silhouettes. None is built yet.
+- **A large place can be written as smaller ones joined** (OR-13782): a path, a split, a hub, a hidden room, a way down, a way
+  back; and a floor drawn against its own rules (a room with no way up, a key behind its own door) is refused and drawn
+  again. No floor of the game is drawn so yet.
+- **A floor is to be drawn as a plan, with walls, corridors and doors** (DR-632, OR-13870 to OR-13875), where the page has
+  dots and curves; its rooms furnished by hints of what each is for. Tried outside the tree on 196 drawn floors, and every one could be laid out. None is in the game yet.
+- **A story can wait undrawn until it is wanted** (OR-13789, DR-650), and is then drawn by the world as it stands: under a
+  village's church one waits after the first homecoming and one more after the second. The first of the new ones is *The name
+  asked for*: a voice behind a broken wall wants the name of somebody living, and whoever is named is met again.
+- **A fight left to the company drinks its potion** once one of them is badly hurt, and a wand is weighed as its spell
+  (OR-13803, OR-13804, DR-645): neither was ever used before. Plate was worth its price already. What each dear thing is worth
+  [is measured](design/2026-12-30-why-coin-poses-no-choice.md): a first companion is worth more than all of them.
+- **A hurt friend's bed comes before a walk to sell one string of beads** (OR-13805).
+- **Packages go further** (DR-636, OR-13890 to OR-13893), asked for by the owner: what looks back at neither the campaign nor
+  the world may be a package now, if somebody could use it with nothing else of ours. `kyr-cartographer` is first; then the
+  runtime and the d20 rules are cut apart, to be `kyr-runtime` and `kyr-rules`. None is made yet.
+- **A drawn floor can be built with** (OR-13782): each template has one plain shape beside its chances, proved sound as it is
+  read, so that a life whose every draw is refused has a floor all the same; each is laid out as it is drawn; and the lint
+  draws every template two hundred times. The first dungeon's floors are to be made so next.
+- **A census of the gold judges again** (OR-13829): it had excused every act on the walks to the provinces, and gold taken off
+  a step turns it red now where it stayed green. Seven other walks and censuses that could have passed by reading nothing
+  are held above nothing too.
+- **A heavy run waits for its memory** (OR-13823), and says what holds it; `bun run typecheck` and `lint` take a slot by
+  themselves. The machine went down on 30 December for want of this.
+- **The suite's hours only fall** (OR-13828): 15.3 are kept, held by the half hour. Of them, 63 in a hundred are of specs that
+  no feature names.
+- **Two games in one process keep to their own worlds** (OR-13894): one resumed or copied could take up the people of whichever
+  world was begun last. Found by a review the owner passed on, and mended the same evening.
+- **The order of what comes next** is DR-637, from two reviews: a homecoming that is a choice, the first four presses, and
+  the stories already written met by those who play.
+- **Every floor is laid out as rooms, walls, corridors and doors** (OR-13870), by a package of its own, `kyr-cartographer`,
+  which knows nothing of the game: 200 drawn floors and all 206 written by hand that have two rooms or more, each walkable
+  from room to room. Three looks were drawn, and the floor cut away, with its walls and pillars standing, is chosen. The
+  page still draws dots and curves.
+- **An author sees the places a template draws** (OR-13782): `bin/kyrie deem place <file>` prints a few of them as floors, and
+  what 200 keys come to. The king's grave is the example; the ring and the gauntlet are written in the same words now.
+- **The play server's log is read by one command** (OR-13912): `bin/kyrie play-server logs`, with `--tail` to follow it.
+- **Two more stories of the first village's crypt** (OR-13789, OR-13790): *Too late*, a man past mending who may be stayed
+  with, carried up, left a light or gone by; and *The year not cut*, two in the right over the smith's promise.
+- **The Spectrum has no hamburger and no aside** (OR-13795, DR-630): how the company stands is a page of the engine's, come
+  to by its row, by Escape at rest, or by a press on the place's name.
+- **A kept game is taken up again by one call** (`DrawnWorld.again`, OR-13894), in the terminal, the service and the specs:
+  it gives the game what its own world is read on from. Three specs had opened games without it, and were refused.
+- **The whole typecheck takes under half a minute** (OR-13822, DR-641), where it took over three: `bun run typecheck` reads the
+  sources by parts, each package a part, and only what changed is read again (a second or two). The night keeps `tsc`.
+- **A world with no hit points runs on today's campaign** (doc/design/2026-12-30-a-world-with-no-rules.md): what
+  `kyr-runtime` still wants is one port for what it asks of somebody's life.
+- **The Spectrum's painting has the whole screen** (OR-13796, DR-630): no bar across its top. Where one is stands whole at
+  the head of the words, and a press on it opens how the company stands.
+- **Three ways gone on from one homecoming** (OR-13781; doc/design/2026-12-30-why-coin-poses-no-choice.md): a second hand
+  wins fights that were lost, plate keeps its wearer up, and the first purse buys both. No price was moved for it.
 
 ## Next to land
 
 - **A trader who turns a company away is won round and sold to** (OR-13800), and a lantern bought before torches. Held: with
   them in, led lives meet 2.5 towns and sites in their hundred moves, and 3 is the floor. The one life that tips it can sell
-  what it finds now, and stays with the dungeon, going deeper, where it had left for the mill and the wood. How deep lives
-  come is to be read beside how many places they meet.
+  what it finds now, and stays with the dungeon, going deeper. It had left for the mill and the wood only because foes met by
+  the hour it went down stood in the way of its aim: the town offers neither while an aim is open.
 - **The first press after a new life opens, sooner** (OR-7850): it waits 1.3 to 2.5 seconds on what is taken up behind the
   page. A way to make a wait with no aim some 5 ms quicker was built and left out (OR-13587): it asked a thousand lines
   for what nobody would feel.

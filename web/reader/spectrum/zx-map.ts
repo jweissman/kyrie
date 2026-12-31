@@ -42,8 +42,8 @@ export class ZxMap {
       ...page.shown.map(r => ZxMap.row(app, screen, r.c, { minutes: r.minutes,
         tone: ZxRows.tone(MapMenu.marked(r.leaves, Guidance.shown(app)).indicator) })), ...more,
       { id: 'zx-map-away', label: held ? MapMenu.heldAway : 'Put away the map', go: ZxMap.away.bind(ZxMap, app) }];
-    return { kind: 'scene', id: `map:${screen.elapsed}:${screen.place.id}:${page.at}`, head: ['THE MAP',
-      ZxPages.plain(Words.upper(screen.place.name))], lines: ZxMap.lines(app, screen, all.length > 0 || !!first),
+    return { kind: 'scene', id: `map:${screen.elapsed}:${screen.place.id}:${page.at}`, title: 'The map',
+      head: [ZxPages.plain(Words.upper(screen.place.name))], lines: ZxMap.lines(app, screen, all.length > 0 || !!first),
     rows, paged: true, lit: 0, back: ZxMap.away.bind(ZxMap, app),
     ...app.state.pending ? { busy: ZxPlay.busy(app.state.pending.said) } : {} };
   }

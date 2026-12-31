@@ -127,7 +127,7 @@ export class Narrator {
   private static told(...a: Parameters<typeof Narrator.leafed>): Leaf {
     return Costs.time('leaf', () => a[0].within(() => Narrator.leafed(...a)));
   }
-  private static leafed(campaign: CampaignView, screen: Screen, told?: Told, opening?: Opening): Leaf {
+  static leafed(campaign: CampaignView, screen: Screen, told?: Told, opening?: Opening): Leaf {
     const { defs, shelter, known, kept, exchange } = this.came(campaign, screen, told, opening);
     // What has changed since the company was last here is told under that, not twice.
     const changed = known && told?.moved ? screen.fresh : [];

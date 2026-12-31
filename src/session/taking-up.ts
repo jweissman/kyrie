@@ -35,6 +35,7 @@ export class TakingUp {
   // kept as its legs, each of which, played again as a way gone by, had taken up what the journey passed.
   async before(command: string): Promise<void> {
     await this.under?.catch(() => undefined);
+    this.sourced();
     if (this.session.written || this.first()(command)) { return; }
     await this.soon();
     const due = this.dueNow(command);
@@ -53,6 +54,13 @@ export class TakingUp {
   }
   private static goes(acts: ReadonlySet<string>, command: string): boolean {
     return acts.has(command) || (acts.size > 0 && Focusing.own(command));
+  }
+  // A game that holds something through its first frame, and has nowhere to take it from, is not played on without it.
+  private sourced(): void {
+    const { campaign, written, acting } = this.session, held = PendingPlacements.soon(campaign);
+    if (written || acting || this.taker || !held.length) { return; }
+    throw new Error(`This world holds back ${held.join(', ')}, and the game was given nothing to take them up from`
+      + ' (PlaySession.extend: a Frontier, or AwaitedStagings of the source it was drawn from)');
   }
   // Whether the world holds anything through the first frame (PendingPlacements.soon) that this session can take up;
   // holding: and could take it up now, no command open.
@@ -111,18 +119,12 @@ export class TakingUp {
     const journeying = command.startsWith('travel:') || Travel.journeying(campaign);
     return acting || !this.taker || journeying ? [] : PendingPlacements.dueNow(campaign);
   }
-  // The step's own work: these taken up, as the session's frontier takes them, or where it has none (a game resumed
-  // from a checkpoint), from where its world was drawn in this process (PendingPlacements.assembled).
+  // The step's own work: these taken up, from where the session's own world is and never another's (OR-13894: a game
+  // given no source had read whichever world the process had assembled last, and met that one's people).
   async join(command: string): Promise<void> {
     const { taker } = this, ids = command.slice('take-up:'.length).split(',').filter(Boolean);
     if (!taker) { throw new Error(`Nothing held back can be taken up here (${command})`); }
     await taker(this.session.campaign, ids, this.stopping);
   }
-  private get taker(): Expander['takeUp'] {
-    const e = this.expander;
-    return e?.takeUp?.bind(e) ?? (PendingPlacements.assembled ? TakingUp.assembled : undefined);
-  }
-  private static assembled(this: void, campaign: Campaign, ids: readonly string[], stop?: Stop): Promise<Happening[]> {
-    return PendingPlacements.takeUp(campaign, ids, PendingPlacements.assembled!, stop);
-  }
+  get taker(): Expander['takeUp'] { const e = this.expander; return e?.takeUp?.bind(e); }
 }

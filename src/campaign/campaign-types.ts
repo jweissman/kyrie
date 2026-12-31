@@ -51,6 +51,8 @@ export interface CampaignState {
   waits?: { id: string; modules: string[] }[];
   // The stories staged and not begun, each until what brings it into the world is so (AwaitedStagings).
   awaited?: readonly import('./module-bundle').BundleRequest[];
+  // What was drawn from a table for each that asked one as it came in, and why each other row was not (TableDraws).
+  drawn?: readonly import('./table-draws').Drawn[];
   // Who found no way to a goal after a long look, and the watch they try again at (see Agency.plan).
   waiting?: Record<string, number>;
   // The aim the player follows, by its id, and whether they chose it; and the aims they set aside for it, the latest

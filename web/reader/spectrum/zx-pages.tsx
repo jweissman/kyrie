@@ -14,6 +14,7 @@ import { PageActs } from '../page-acts';
 import type { ZxLine, ZxMark, ZxParts } from './zx-screen';
 import { BookPages, type BookLeaf } from '../../../src/creation/book-pages';
 import type { ZxRow } from './zx-rows';
+import { ZxTree } from './zx-tree';
 
 // The Spectrum's page template (OR-2222) for the pages before play, each the engine's (OpeningPages, OR-382): the
 // title, how a new game begins, the game put away, Options, and the wait while a country is drawn. Its question as the
@@ -82,18 +83,18 @@ export class ZxPages {
       lines: [...(page.report ?? []).map(t => ({ text: ZxPages.plain(t), kind: 'told' })),
         ...page.line ? [{ text: page.line }] : []] };
   }
-  // Options: the engine's rows, four at most, under the page's name and nothing else, its Back the last of them (OR-8548; the
+  // Options: the engine's rows, four at most, under the page's name and nothing else, its Back the last of them (OR-8548; over a game the cross, DR-630; the
   // owner, 13 December: a header of two rows, "one is enough, none better"): the build is the crystal ball's to say.
   static options(app: ReaderApp): ZxParts {
     const page = OptionsPage.page(app), rows = page.rows.map(row => ZxPages.option(app, row));
-    const back = PageActs.take(app, page.rows.at(-1)!);
+    const back = PageActs.take(app, page.away ?? page.rows.at(-1)!);
     return { kind: 'page', id: `options${app.state.optionsAt ? `:${app.state.optionsAt}` : ''}`, title: page.ask, rows,
-      lit: 0, back, lines: [],
+      lit: 0, back, lines: [], ...page.away ? { rail: [ZxTree.cross(page.away, back)] } : {},
       under: <input type="file" id="load" accept="application/json" hidden onChange={e => ZxPages.load(app, e)} /> };
   }
   private static option(app: ReaderApp, row: PageRow): ZxRow {
     const label = row.aside ? `${row.label}: ${row.aside.split(':')[0]}` : row.label;
-    return { id: row.id, label, ...row.say ? { say: ZxPages.plain(row.say) } : {}, ...row.act.kind === 'read' ? { href: row.act.href } : {}, go: PageActs.take(app, row) };
+    return { id: row.id, label, ...row.say ? { say: ZxPages.plain(row.say) } : {}, ...row.act.kind === 'read' ? { href: row.act.href } : {}, ...row.press ? { press: row.press } : {}, go: PageActs.take(app, row) };
   }
   private static load(app: ReaderApp, e: ChangeEvent<HTMLInputElement>) {
     const file = e.target.files?.[0];

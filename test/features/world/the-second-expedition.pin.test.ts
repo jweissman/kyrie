@@ -47,7 +47,8 @@ describe('World › The second expedition', () => {
       expect(w.holds(P('saved'), 'party')).toBe(true);
       expect(w.n('standingWith', P('overdue'), 'party')).toBe(6);
       expect(w.told.owed).toMatch(/I go down with you, for nothing/);
-      expect(w.breaches).toEqual([]);
+      expect([w.breaches, w.path.breaches]).toEqual([[], []]);
+      expect(w.path.judged).toBeGreaterThan(0);
     }, 600000);
   it('leads by gold that explains itself on the board\'s own second trip: the search where the stick lies, the next job asked', async () => {
     const w = await TwoExpeditions.start({ follow: true, census: true });
@@ -56,6 +57,7 @@ describe('World › The second expedition', () => {
     // its counterweight).
     const at = w.steps.findLast(x => x.trip === 'two' && /^(Down to|To) the back-stone/.test(x.label));
     expect(at?.gold).toContain('Search here');
-    expect(w.breaches).toEqual([]);
+    expect([w.breaches, w.path.breaches]).toEqual([[], []]);
+    expect(w.path.judged).toBeGreaterThan(0);
   }, 600000);
 });

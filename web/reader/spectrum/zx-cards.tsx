@@ -9,6 +9,7 @@ import { Figures } from '../creation/figures';
 import { ZxScreen, type ZxLine } from './zx-screen';
 import { ZxTemplates } from './zx-templates';
 import { ZxFilter } from './zx-filter';
+import { ZxTrade } from './zx-trade';
 import { ZxPlay } from './zx-play';
 import { ZxGrids } from './zx-grid';
 import type { Depths } from './zx-rows';
@@ -60,9 +61,7 @@ export class ZxCards {
     delete unpictured.picture;
     // The engine's pages, drawn as they are, never paged again.
     return <ZxScreen.View parts={{ ...unpictured, paged: !!asked, kind: 'cards', id: `cards:${frame.screen.elapsed}:${table.mine}:${table.hers}`,
-      head: ['FOG', ...scene.head ?? []], rows, lit: 0,
-      status: frame.screen.purse.uncounted ? 'PURSE NOT COUNTED'
-        : `${frame.screen.purse.coin} ${(frame.screen.purse.currency ?? 'coin').toUpperCase()}`,
+      head: [ZxTrade.purse(frame.screen.purse)], rows, lit: 0,
       title: 'The window table', lines, body: <ZxCards.Spread cards={ZxCards.table(table)} label="the table" /> }} />;
   }
   // What was said last: the telling of the last press, else all it came to, else the place's last line (OR-11572: the

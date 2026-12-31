@@ -85,7 +85,11 @@ export class TownFirst {
     // The aim's gold among the four still, whatever else gives way.
     const rest = acts.filter(a => !had.has(a.choice) && !had.has(a.command)), room = Promotion.all - rows.length;
     const kept = rest.slice(0, room), aim = rest.slice(room).find(a => a.continues);
-    return [...rows, ...aim ? [...kept.slice(0, -1), aim] : kept];
+    const others = aim ? [...kept.slice(0, -1), aim] : kept;
+    // A bed that is the aim's gold, made here, comes before what is a walk off (rows).
+    const n = bed && !this.goes(gold!) ? rows.filter(a => !this.goes(a)).length : rows.length;
+    const lain = n < rows.length ? others.findIndex(a => a.continues) + 1 : 0;
+    return [...rows.slice(0, n), ...others.slice(0, lain), ...rows.slice(n), ...others.slice(lain)];
   }
   private static goes(a: Promoted): boolean { return !!(a.exit ?? a.command?.startsWith('travel:')); }
   // bed: the aim's gold is the bed already. A way gone by before there was anything to go that way for (LedUnchosen) is
@@ -93,6 +97,9 @@ export class TownFirst {
   // One way is one row: food is had where the sale is, or the light the aim's gold goes for, once the company is there.
   // And one that is the aim's step already is that step still, and gold: home with all it could carry, a company's gold
   // was the way to the sale, and that way led as the sale's had left no gold on the page.
+  // What is to be had here comes before what is a walk off, in that order each: beside a bed in the church, talirawe's
+  // mage with a friend hurt was led out to the gate with one string of beads, and back over the green to the bed, five
+  // presses at each of two homecomings (OR-13805).
   private static rows(page: GlancePage, gold: Promoted | undefined, bed: boolean): Promoted[] {
     const { needs } = page.reading, open = page.rows.led.filter(c => !c.barred && !c.held && !c.spent);
     const sale = needs.sale && Laden.row(open, needs.sale, page.here);
@@ -106,7 +113,8 @@ export class TownFirst {
     return [...owed ? [this.for(owed, 'owed')] : [], ...sale ? [Promotion.ledFor(sale, 'spoils', ['spoils', ...sale.whys])] : [],
       ...food && food.choice !== gold?.choice ? [this.for(food, 'hungry')] : [],
       ...abed ? [this.for(abed, 'night')] : []].map(a => Served.of(a, page)).map(a => a.choice === gold?.choice ? gold : a)
-      .filter((a, i, all) => all.findIndex(b => b.choice === a.choice) === i);
+      .filter((a, i, all) => all.findIndex(b => b.choice === a.choice) === i)
+      .toSorted((a, b) => Number(this.goes(a)) - Number(this.goes(b)));
   }
   // Owed for something done: a job on offer, its first coin in hand, is a row like any other.
   private static due({ campaign }: Town, act: string | undefined): boolean {

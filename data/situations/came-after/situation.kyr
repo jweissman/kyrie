@@ -1,0 +1,91 @@
+Module came_after "Somebody came after you" {
+  Entity party: group "You".
+  // The room with the broken wall, and the floor by the steps, where the names of the dead are cut.
+  Place home "the vault" is room.
+  Place floor "the crypt" is room.
+  Entity neighbour: group "somebody of the village".
+  // What the tables draw: his name, and what he had still to do.
+  Entity unfinished: fact "a gate that he had promised to hang".
+  Person boy "Wilkin" at home { Role "who came down after you". Ancestry human. Peaceable. Pronouns he. }
+  Initially Assert noWords(boy).
+
+  Relation gone(group) private. Relation stayed(group) private. Relation borne(group) private. Relation lit(group) private. Relation alone(group) private.
+  Relation told(group) private. Relation truly(group) private. Relation denied(group) private. Relation fetched(group) private. Relation foundOut(group) private.
+  Measure goneAt(group) private.
+  Query to_be_had(g: group) means able(g) and not asleep(g) and not hostile(g, party).
+
+  // ── Found ──────────────────────────────────────────────────────────────────────────────────────────────────────
+  // How it stands with him is said at the first sight of him, so that nobody is led to hope: he dies in every case.
+  Entity found: fact "{boy}, who lives with {neighbour}, is dying in {home}.".
+  Rule finds_him when at(party, home) and at(boy, home) and not knows(party, found) says "'Is somebody there?' says a voice beside the stone bed. It is {boy}, who came down after you. A stone has fallen out of the broken wall, and he is under the edge of it. No hand could mend it now, and no prayer. He knows that." teaches found { }
+  // Where they are to be found is told with it: led lives had held the errand to {neighbour} and known no way there.
+  Rule tells_where when knows(party, found) and at(neighbour, ?where) once { Assert tellsWhere(found, neighbour, ?where). }
+  Objective sit when knows(party, found) and at(boy, home) until knows(party, wish) toward boy "Sit down by {boy}.".
+  Entity wish: fact "{boy} thought that the way was safe, since you came home by it.".
+  Topic asks with boy "Sit down by {boy}" when knows(actor, found) once {
+    Says "'You came up again,' he says. He is quiet for a little. 'Do not tell {neighbour} that it was for the silver.'".
+    On discuss { Assert knows(actor, wish). }
+  }
+  // Two of the answers take their time, and are acts for it (people.kyr's asks).
+  Action stays(actor: group, site: place) "Stay with {boy} until it is over" {
+    Speaker boy. Requires able(actor) and at(actor, site) and at(boy, site) and asks(boy, actor).
+    Time 1 hour.
+    Result "You put your back to the wall beside him. He tells you about {unfinished}, and how he would have done it. After a while there is only his breathing, and then there is not.".
+    On success { Assert stayed(actor). Assert gone(boy). Retract at(boy, home). }
+  }
+  Action carries_him(actor: group, site: place) "Carry {boy} to the foot of the steps, to die in the air" {
+    Speaker boy. Requires able(actor) and at(actor, site) and at(boy, site) and asks(boy, actor).
+    Time 20 minutes.
+    Result "You lift the stone away, and carry him back past the dead in their rows. He does not speak. At the foot of the steps there is cool air from the church, and he turns his face to it. 'There,' he says. He does not say anything else.".
+    On success { Assert borne(actor). Assert gone(boy). Retract at(boy, home). Retract at(actor, site). Assert at(actor, floor). }
+  }
+  Topic goes_on with boy "Leave {boy} a light, and go on" answering asks when true {
+    Says "You light the lantern that he brought, and set it where he can see the stone man's face. 'Go on,' he says. 'It is better with the light.'".
+    On discuss { Assert lit(actor). Retract at(boy, home). }
+  }
+  // Nobody is held there: a company that goes by has let him die alone, or with a light, and finds him so.
+  Observe looking at home as fixture when lit(party) and not gone(boy) "{boy} is looking at the light. He does not look round.".
+  Rule light_out when lit(party) and not gone(boy) and not at(party, home) { Assert gone(boy). }
+  Rule left_alone when knows(party, found) and at(boy, home) and not at(party, home) { Retract at(boy, home). Assert gone(boy). Assert alone(party). }
+  Rule dated when gone(boy) and goneAt(boy) == 0 { Set goneAt(boy) to watch(clock). }
+  Observe lies_kept at home as fixture when gone(boy) and stayed(party) and not fetched(boy) "{boy} lies beside the stone bed, with his hands crossed as the founder's are.".
+  Observe lies_lit at home as fixture when gone(boy) and lit(party) and not fetched(boy) "{boy} is dead beside the stone bed. The lantern by him has burned dry.".
+  Observe lies_alone at home as fixture when gone(boy) and alone(party) and not fetched(boy) "{boy} is dead beside the stone bed, with his face to the way out.".
+  Observe lies_carried at floor as fixture when gone(boy) and borne(party) and not fetched(boy) "{boy} lies at the foot of the steps, with a cloak over him.".
+
+  // ── Told ───────────────────────────────────────────────────────────────────────────────────────────────────────
+  Objective tell when gone(boy) and able(neighbour) and not fetched(boy) and not denied(party) until told(neighbour) toward neighbour "Tell {neighbour} about {boy}.".
+  Rule misses heard near neighbour when gone(boy) and not told(neighbour) and not foundOut(neighbour) and together(neighbour, party) and to_be_had(neighbour) once says "'Have you seen {boy}?' says {neighbour}. 'He has not come in.'" said by neighbour { }
+  Entity supper: fact "{neighbour} is keeping {boy}'s supper.".
+  Topic about with neighbour "Answer {neighbour} about {boy}" when gone(boy) and not told(neighbour) and not foundOut(neighbour) once {
+    Says "'He said that he would not be long,' says {neighbour}.".
+    On discuss { Assert knows(actor, supper). }
+  }
+  Topic says_truly with neighbour "Say that he went down after the silver" answering about when true {
+    Says "'For silver,' says {neighbour} at last, and sits down. 'Thank you. Another would have made it prettier.'".
+    On discuss { Assert told(neighbour). Assert truly(neighbour). }
+  }
+  Topic says_kindly with neighbour "Say that he went down to see that you were safe" answering about when true {
+    Says "'That is like him,' says {neighbour} at last. 'That is very like him.'".
+    On discuss { Assert told(neighbour). }
+  }
+  Topic says_nothing with neighbour "Say that you have not seen him" answering about when true {
+    Says "'He will be at the mill, then,' says {neighbour}, and looks past you at the church.".
+    On discuss { Assert denied(actor). }
+  }
+  // Who was with him is asked, and is answered by what the company did.
+  Rule heard_stayed heard near neighbour when told(neighbour) and stayed(party) and together(neighbour, party) once says "'Was anybody with him?' says {neighbour}. You say that you were, and that he talked about {unfinished}. 'He would,' says {neighbour}." { Increase standingWith(neighbour, party) by 2. }
+  Rule heard_carried heard near neighbour when told(neighbour) and borne(party) and together(neighbour, party) once says "'Was anybody with him?' says {neighbour}. You say that you carried him as far as the air. 'He never liked a shut door,' says {neighbour}." { Increase standingWith(neighbour, party) by 2. }
+  Rule heard_lit heard near neighbour when told(neighbour) and lit(party) and together(neighbour, party) once says "'Was anybody with him?' says {neighbour}. You say that he had a light. You are not asked anything else." { }
+  Rule heard_alone heard near neighbour when told(neighbour) and alone(party) and together(neighbour, party) once says "'Was anybody with him?' says {neighbour}. You have no good answer, and are not asked again." { }
+
+  // ── What is cut in the floor ───────────────────────────────────────────────────────────────────────────────────
+  // Brought up the night after it is told, or found by whoever kept his supper, two days on, where it never was.
+  Rule brought_up when told(neighbour) and dark() and not fetched(boy) and not at(party, home) and not at(party, floor) { Assert fetched(boy). }
+  Rule found_out when gone(boy) and goneAt(boy) > 0 and watch(clock) >= goneAt(boy) + 288 and not told(neighbour) and not fetched(boy) and able(neighbour) and dark() and not at(party, home) and not at(party, floor) { Assert fetched(boy). Assert foundOut(neighbour). }
+  Observe cut_truly at floor as fixture when fetched(boy) and truly(neighbour) "A new name is cut in the floor: {boy}. Somebody has laid a silver spoon on it, and nobody has taken it.".
+  Observe cut_kindly at floor as fixture when fetched(boy) and told(neighbour) and not truly(neighbour) "A new name is cut in the floor: {boy}, who went down to see that others were safe.".
+  Observe cut_alone at floor as fixture when fetched(boy) and foundOut(neighbour) "A new name is cut in the floor: {boy}. The dust round it is gone, where somebody kneels.".
+  Rule blames heard near neighbour when foundOut(neighbour) and together(neighbour, party) and to_be_had(neighbour) once says "'I went down for him myself,' says {neighbour}. 'There was dust on everything, but not where you had walked.'" said by neighbour { If standingWith(neighbour, party) > 0, Decrease standingWith(neighbour, party) by 1. }
+  Goal false.
+}

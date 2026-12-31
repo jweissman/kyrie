@@ -78,6 +78,15 @@ export class Layers {
     }
     return [...out].sort();
   }
+  // What a package that stands alone imports from outside its own folder: a file of another, or a package by its name.
+  static outside(dir: string): string[] {
+    return this.files(join(this.root, dir)).flatMap(file => {
+      const rel = relative(this.root, file), named = [...readFileSync(file, 'utf8').matchAll(this.named)].map(m => m[1]!);
+      return named.filter(spec => !spec.startsWith('.') || !normalize(join(dirname(rel), spec)).startsWith(`${dir}/`))
+        .map(spec => `${rel} -> ${spec}`);
+    }).sort();
+  }
+  private static readonly named = /(?:\bfrom|\bimport\s*\(?|\brequire\s*\()\s*['"]([^'"]+)['"]/g;
   static kinds(edges: string[]): Record<string, number> {
     const out: Record<string, number> = {};
     for (const e of edges) {

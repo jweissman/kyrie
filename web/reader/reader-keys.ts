@@ -51,9 +51,9 @@ export class ReaderKeys {
       && target?.closest('button[data-act], button[data-choice]')) { return; }
     // A focused mark or row of the party's aside is pressed by its own Enter, never the page's highlight taken; and
     // where the aside covers the page, its keys are the aside's alone.
-    if ((e.key === 'Enter' || e.key === ' ') && target?.closest('.aside button, .game-mark, .zx-game')) { return; }
+    if ((e.key === 'Enter' || e.key === ' ') && target?.closest('.aside button, .game-mark, button.zx-where')) { return; }
     const handled = AsideStands.covers(this.app) ? this.aside(e.key) : this.app.state.phase !== 'play' ? this.page(e.key)
-      : Stage.prologue(this.app) ? this.prologue(e.key, e.repeat)
+      : this.app.state.standing ? this.standing(e.key) : Stage.prologue(this.app) ? this.prologue(e.key, e.repeat)
         // A fight's threshold: Engage and the way out, and none of the fight's own moves behind them (OR-10899).
         : FightAtThreshold.key(e.key) ?? this.play(e.key);
     if (handled) { e.preventDefault(); }
@@ -154,7 +154,13 @@ export class ReaderKeys {
   // has been shown a moment (see PrologueStage.next), and never by a key held down; a digit answers whoever is met on
   // the road; Esc goes straight on. Nothing reaches the place's choices under it, unseen.
   private prologue(key: string, held: boolean): boolean { return PrologueStage.key(this.app, key, held); }
-  private letter(key: string): boolean {
+  // How the company stands, over play (StandingPage, DR-630): its keys are the machine's (ZxKeys); the letters that
+  // open a page open it from here too, and nothing of the play under it is done unseen.
+  private standing(key: string): boolean {
+    if (key === 'Escape' || key === 'Backspace') { this.app.back(); return true; }
+    return key.toLowerCase() !== 't' && key.length === 1 && this.letter(key.toLowerCase());
+  }
+  letter(key: string): boolean {
     const app = this.app;
     if (key === 't' && app.state.frame?.combat) { app.auto(); return true; }
     // In the Spectrum a letter is what its page of keys says it is, and any other does nothing (OR-11918): M is its
@@ -230,7 +236,8 @@ export class ReaderKeys {
       // From Options over a game, to play as it stood, the aside it was opened from as it was left; else to the title.
       if (this.app.state.phase === 'options') {
         // From a part of Options, to where it was turned to from: its Back row's act.
-        PageActs.send(this.app, OptionsPage.page(this.app).rows.at(-1)!.act);
+        const page = OptionsPage.page(this.app);
+        PageActs.send(this.app, (page.away ?? page.rows.at(-1)!).act);
         return true;
       }
       // Back from how a new game begins, or from the campaigns, is to the title.

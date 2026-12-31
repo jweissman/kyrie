@@ -1169,17 +1169,26 @@ Feature: Testing instruments
     Test: is begun, brought to the newest main with its rooms copied, and ended
     When: M22-beta, Instruments
 
+  @OR-13912 @P2 @requirement
+  Scenario: What the hosted play server logs is read by one command
+    Wanted: "There should be a `kyrie play-server logs` and maybe even `--tail`" | the owner, 30 December
+    Status: closed (30 Dec): `bin/kyrie play-server logs`, a request to a line; `--tail` goes on as more comes, `--tunnel`
+      is the tunnel's own, `-n` how many
+    Spec: test/play-server.test.ts
+    In: a small server in a tree of its own
+    Test: its log is told a request to a line, and followed as more comes
+    When: M22-beta, Instruments
+
   @OR-13820 @P1 @requirement
   Scenario: The typecheck of the inner loop checks what changed, and keeps what it found
     Wanted: The whole program was checked afresh whatever had been touched, 3.4 GB and 11 to 19 s for the root, and
       check:fast came to 4.94 GB of its slot's 5 | the owner, 30 December (asks/2026-12-30-inner-loop.md, DR-640)
-    Spec: test/typecheck-fast.test.ts
-    In: the typecheck of what changed
-    Test: says an error where a change to another file makes one, and again until it is mended
-    Status: closed (30 Dec, inner-loop-1230): tsgo's record and declarations kept in node_modules/.cache/tsc
-      (scripts/typecheck-fast.ts), and in a slot the root goes first, alone. After an edit to a body, Campaign's or a
-      spec's, 1.6 GB and 2.5 s; check:fast 2.2 GB. A declaration many read changed is 3.4 GB, a tree with nothing
-      kept 4.0
+    Spec: test/typecheck.test.ts
+    In: the typecheck by parts
+    Test: checks nothing again where nothing changed, and a change of a body where it was made alone
+    Status: closed (30 Dec, inner-loop-1230): tsgo's record and declarations kept in node_modules/.cache/tsc, part by
+      part since OR-13822 (scripts/typecheck.ts). Nothing changed is under a second; a body edited, Campaign's or a
+      spec's, one to two seconds and 0.8 GB
     When: M22-beta, Instruments
 
   @OR-13821 @P2 @requirement
@@ -1200,7 +1209,14 @@ Feature: Testing instruments
       2.5, the scripts 0.8 for 2.2, the whole of test/ 2.3 for 3.3; the language alone made no difference. Not clean yet:
       those runs left errors where a text's shape was not listed. Acceptance: no part over 2.5 GB with nothing kept, the
       errors of a whole check and of the parts the same with breaches written in | the owner, 30 December (DR-640)
-    Status: open (30 Dec)
+    Spec: test/typecheck.test.ts
+    In: the typecheck by parts
+    Test: says every error a change makes in the parts above, and again until it is mended
+    Status: closed (30 Dec, inner-loop-1230): six parts, each package's sources one by itself (scripts/typecheck.ts), the
+      page with the sources and no longer checked apart. With nothing kept 22 to 27 s and 2.3 to 2.8 GB from run to run,
+      so over the 2.5 asked in some, where the root and the page were 21 s and 3.5 GB by tsgo, 199 s and 3.6 GB by
+      tsc. With nine breaches written in, both said the same 2,768 errors in 906 files. Not mended: a public member
+      added to Campaign is the whole again, 26 s and 2.6 GB
     When: M22-beta, Instruments
 
   @OR-13823 @P1 @requirement
@@ -1209,7 +1225,12 @@ Feature: Testing instruments
       three censuses in theirs. Inside a slot tsc fell over at node's own heap. Proposed, for the lead to rule on: both
       go through heavy.sh, and heavy.sh waits, saying so, while less is available than its ceiling. Acceptance: the
       day's four runs begun together, and none refused memory | the lead, 30 December (asks/2026-12-30-inner-loop.md)
-    Status: open (30 Dec)
+    Spec: test/heavy-memory.test.ts
+    In: a heavy run where the memory is gone
+    Test: waits, says what for and what holds it, and begins when there is enough
+    Status: closed (30 Dec, inner-loop-1230): both take a slot by themselves, and heavy.sh waits for its ceiling's worth,
+      a landing's gate first. Node is told four fifths of the ceiling for its heap, or tsc and the whole lint fall over
+      in a slot. Two that look in one moment may both begin: the acceptance's four at once was not tried
     When: M22-beta, Instruments
 
   @OR-13824 @P1 @requirement
@@ -1255,7 +1276,12 @@ Feature: Testing instruments
     Wanted: Nothing holds the whole suite's time, and it grew. Proposed: the sum of test/timings.json as a ratchet, and by
       it a budget to each aspect, said and not held. Acceptance: a spec of a minute added is red until one is paid
       for | the owner, 30 December (asks/2026-12-30-inner-loop.md)
-    Status: open (30 Dec)
+    Spec: test/small/kept-time.test.ts
+    In: the suite's kept time
+    Test: is no more than it was: a dear spec added is paid for by another made cheaper
+    Status: closed (30 Dec, inner-loop-1230): ratchets.json's suite.minutes, 918 held as 930, by the
+      half hour (the lead: held to the minute, every new spec would be red), and `bun scripts/kept-time.ts` says it by
+      aspect: 578 of them are of specs no scenario names
     When: M22-beta, Instruments
 
   @OR-13829 @P2 @requirement
@@ -1265,7 +1291,14 @@ Feature: Testing instruments
       every turn the census said it went on; that a walk was left short said it instead. Since the ways in came within
       the town's own hex (OR-8125). A gold going round is still said. Acceptance: the gold taken from one turn of a walk
       is red, or the case says what it reads | inner-loop-1230, 30 December (DR-640)
-    Status: open (30 Dec)
+    Spec: test/features/world/the-town-leads-on.pin.test.ts
+    In: the gold followed from the first town into every province
+    Test: judged the gold on every walk, and on the way home
+    Status: closed (30 Dec, inner-loop-1230): GoldPath excuses a company amid its aim's site only where something there is
+      left to explore, and an aim gone only where none is followed since, and counts what it judged. The gold taken off
+      one turn of the walk to Pentrice is red. Held above nothing besides: the gold rounds' lives, the threads, the
+      claimed consequences, the walk by the gold, the repetitions and the acts that cross a hex. activation-census had
+      passed with eleven of its twelve abilities unnamed, and asks for none
     When: M22-beta, Instruments
 
   @OR-13830 @P2 @requirement
@@ -1277,3 +1310,41 @@ Feature: Testing instruments
       inner-loop-1230, 30 December (DR-640)
     Status: open (30 Dec)
     When: M22-beta, Instruments
+
+  @OR-13921 @P2 @direction
+  Scenario: One life and its company are followed through many expeditions, and what fails is told by its kind
+    Wanted: "Last time we were here, we couldn't do this." One character in one compact region over at least five
+      expeditions, and in the end ten hours: what they learnt, own, promised, made and changed is kept in view, and
+      the world is never begun again between. A failure is one of five kinds: play stopped; a thing meant that the
+      engine lacks; authorship; the shape of the world and its economy; and a build or a fight that feels like any
+      other | the owner, 30 December (asks/2026-12-30-territory-and-drama.md, DR-638)
+    How: after OR-13780's three expeditions, by the same reading. Acceptance: two lives of different callings, a page
+      for each expedition saying what it could do that the last could not and why they set out again, and each failure
+      filed under its kind
+    Status: open (30 Dec)
+    When: M22-gamma, Instruments
+
+  @OR-13930 @P1 @requirement
+  Scenario: The defects there were are counted apart from the defects just found
+    Wanted: Between 28 and 30 December, of 89 newly filed 83 were mended, and of 367 that were there before, two. One
+      total hides it. Each week says: open at its start; of those, closed; newly found; of those, mended; opened
+      again; and left | the owner, 30 December (asks/2026-12-30-defects-by-cause.md, DR-639)
+    How: read from the register at the week's first commit, by scripts/planning-instruments.ts, shown to fail on a
+      register where a row is closed with no spec named. With it, a cause is a row and its defects wait on it
+      (register-kinds.json, blockedBy). First use: every row older than a week whose files were mended since is played
+      again on main; fifteen to begin with, OR-11361 the first
+    Status: open (30 Dec)
+    When: M22-beta, Instruments
+
+  @OR-13961 @P2 @direction
+  Scenario: A few achievements are played for from a life's beginning, as Gamma's long tests
+    Wanted: Those that need several systems at once show what no single spec does. The first two are the nearest: an
+      ancient installation restored, and a red dragon beaten alone. The third is a conspiracy exposed. An academy, the
+      southern continent and the sandworm wait for what they stand on (OR-7725, OR-1112 and OR-13922, OR-13914) | the
+      owner, 30 December (asks/2026-12-30-achievements.md, DR-660)
+    How: played as OR-13921's lives are, by a player who is told the aim and not the way, with no world built for it.
+      Acceptance: for each, a life that comes to it by what the world offered, the fact kept that shows it, and who
+      treats the character otherwise afterwards; a life that cannot says which of the three parts was missing. Not in
+      the push's lane
+    Status: open (30 Dec)
+    When: M22-gamma, Instruments

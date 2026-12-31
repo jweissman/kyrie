@@ -167,3 +167,16 @@ Feature: Lodging and rest
     Status: closed (27 Dec, cold13-1227): going below is one relation of the rules now (hungryWork, needs.kyr), written by
       the deep sites, and the food's line reads "hungry work below, next at 1:10 p.m." until that meal is eaten
     When: M22-beta, Game
+
+  @OR-13924 @P1 @requirement
+  Scenario: A night's rest is weighed before it is led to, by the same rule that sleeps it
+    Wanted: Whether the bed can be come to, is let on arrival and can be paid for; when the company will wake; whether
+      the sleep will mend or teach anything; and what would be slept through. One reading, never playing the night to
+      find out, used by the lead, the way to the bed, the service and the words. The page now reckons a night at eight
+      hours (AimWaits.night), and the bed sleeps from six to eighteen (untilMorning) | the owner, 30 December
+      (asks/2026-12-30-defects-by-cause.md, DR-639)
+    How: the first reading of what an act will come to, and no general planner. Acceptance: with an aim that waits for
+      ten at night, no bed is led to from eight in the morning until it is past; then OR-11755, OR-12095, OR-11713,
+      OR-11545 and OR-11329 are each played again against it, and closed only by their own acceptance
+    Status: open (30 Dec)
+    When: M22-beta, Game

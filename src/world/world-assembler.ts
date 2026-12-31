@@ -94,7 +94,7 @@ export class WorldAssembler {
     market: 'Traders tell them what they have seen.' };
   static readonly fixture = WorldStart.fixture;
   static assemble(...a: Parameters<typeof WorldAssembler.built>) { return Costs.timed('world', () => this.built(...a)); }
-  private static async built(seed: string, base: BundleSource, options: {
+  static async built(seed: string, base: BundleSource, options: {
     library?: string; scenarios?: number; towns?: number; region?: Record<string, DeemValue>;
     party?: CreatureGenerationContext[]; origin?: string; framework?: string | null;
     // Someone who died in this country before: where they lie, and how they died, which the country remembers.
@@ -259,7 +259,7 @@ export class WorldAssembler {
   // where each kind can stand (those that can stand nowhere left out).
   // clear: the first town is the reference game's, and nothing of the makers' is placed within two hexes of it.
   static lay(...a: Parameters<typeof WorldAssembler.laying>): Region { return Turns.whole(this.laying(...a)); }
-  private static *laying(drawn: Region, seed: string, { world = seed, taken = [], clear = false }:
+  static *laying(drawn: Region, seed: string, { world = seed, taken = [], clear = false }:
     { world?: string; taken?: string[]; clear?: boolean } = {}): Generator<void, Region> {
     const atlas = Atlases.make(RandomStreams.key(seed, 'world', 'land'), drawn.terrain,
       { tongue: PlaceNames.landTongue(drawn), taken: [drawn.name], ...StrategicAtlas.land(drawn) });

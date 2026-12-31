@@ -1,0 +1,105 @@
+Module name_asked "The name asked for" {
+  Entity party: group "You".
+  // The room with the broken wall, and the floor beside it with the names of the dead cut in it.
+  Place home "the vault" is room.
+  Place floor "the crypt" is room.
+  // Whoever keeps the way down below, and somebody the company knows above.
+  Entity leader: group "whoever keeps the way down".
+  Entity neighbour: group "somebody living".
+  // What the tables draw: what the one was called at first, and a name off the floor.
+  Entity first: fact "Orrec".
+  Entity buried: fact "Godith, who kept bees".
+  Person voice "the voice behind the wall" at home { Role "nobody you can see". Peaceable. Pronouns it. }
+  Initially Assert noWords(voice).
+
+  Relation named(group) private. Relation gave(group) private. Relation refused(group) private. Relation away(group) private.
+  Relation called(group) private. Relation freed(group) private. Relation heard(group) private. Relation remembered(group) private.
+  Measure lentUntil(group) private.
+  Query to_be_had(g: group) means able(g) and not asleep(g) and not hostile(g, party).
+
+  // ── Asked ──────────────────────────────────────────────────────────────────────────────────────────────────────
+  Entity hailed: fact "There is a voice behind the broken wall in {home}.".
+  Entity offer: fact "The voice behind the wall gives one name for another.".
+  Entity told: fact "The way down is kept by {leader}, and opens to the name of {first}.".
+  Rule hails when at(party, home) and at(voice, home) and not knows(party, hailed) says "'You have been here before,' says a voice behind the broken wall. 'Then you know the way up. I want to ask you for something small.'" said by voice teaches hailed { }
+  Objective answer when knows(party, hailed) and at(voice, home) until gave(party) or refused(party) or remembered(party) toward voice "Answer the voice behind the wall.".
+  Topic asks with voice "Hear it out" when knows(actor, hailed) once {
+    Says "'The name of somebody living,' says the voice. 'I will give you one for it. Whoever keeps the way down had a name once. Say it, and the way is open.'".
+    On discuss { Assert knows(actor, offer). }
+  }
+  Topic gives with voice "Give it {neighbour}'s name" answering asks when able(neighbour) {
+    Says "'{neighbour},' says the voice, and then says it again, more softly. 'Thank you.'".
+    On discuss { Assert gave(actor). Assert named(neighbour). Assert knows(actor, told). }
+  }
+  Topic reads with voice "Read it one off the floor: {buried}" answering asks when true {
+    Says "It is quiet for a long time. '{buried},' says the voice. 'We had all forgotten.' It does not speak again.".
+    On discuss { Assert remembered(actor). Retract at(voice, home). }
+  }
+  Topic owns with voice "Give it your own name" answering asks when true {
+    Says "'You would give me that?' says the voice. 'Then say the other one soon. A name wears out when two of us have it.'".
+    On discuss { Assert gave(actor). Assert named(actor). Assert knows(actor, told). }
+  }
+  Topic keeps_back with voice "Give it no name" answering asks when true {
+    Says "'No,' says the voice. 'Go on down, then. Look at {leader}, and think of somebody.'".
+    On discuss { Assert refused(actor). }
+  }
+  // Refused, it asks once more when the company next stands there, and takes no for an answer then.
+  Rule gone_from when refused(party) and not at(party, home) and not away(party) { Assert away(party). }
+  Rule hails_again when refused(party) and away(party) and at(party, home) and at(voice, home) and not gave(party) once says "'Have you thought of somebody?' says the voice behind the wall. It is lower than it was, and nearer." said by voice { }
+  Topic asks_lower with voice "Answer the voice" when refused(actor) and away(actor) and not gave(actor) once {
+    Says "'It need not be anybody you are fond of,' says the voice.".
+  }
+  Topic gives_late with voice "Give it {neighbour}'s name" answering asks_lower when able(neighbour) {
+    Says "'{neighbour},' says the voice, and then says it again, more softly. 'You see. It was not much.'".
+    On discuss { Assert gave(actor). Assert named(neighbour). Assert knows(actor, told). }
+  }
+  Topic owns_late with voice "Give it your own name" answering asks_lower when true {
+    Says "'You would give me that?' says the voice. 'Then say the other one soon. A name wears out when two of us have it.'".
+    On discuss { Assert gave(actor). Assert named(actor). Assert knows(actor, told). }
+  }
+  Topic keeps_all with voice "Give it no name" answering asks_lower when true {
+    Says "'Then keep them,' says the voice. 'Keep all of them, as long as you can.' It does not speak again.".
+    On discuss { Retract at(voice, home). }
+  }
+  // The words for the dead, by one of the company who has them, once it has said what it wants, whatever was given it.
+  Action lay "Say the words for the dead through the wall" at home {
+    Requires at(voice, home) and knows(actor, offer) and capable(actor, rites).
+    Time 5 minutes.
+    On success { Retract at(voice, home). If named(neighbour), Assert freed(neighbour). Retract named(actor). Set lentUntil(leader) to 0. Assert refused(actor). }
+    Result "You begin the words for the dead. Halfway through, the voice is saying them with you. It knows them better than you do, and says the end of them alone.".
+  }
+  Observe clean at floor as fixture when remembered(party) "One name in the floor is clean of dust, and can be read from the steps: {buried}.".
+
+  // ── What is different below ────────────────────────────────────────────────────────────────────────────────────
+  // Called by it, whoever keeps the way down stands aside: for good, or, where the company gave its own, for a day.
+  Objective says_it when knows(party, told) and able(leader) until heard(leader) toward leader "Call {leader} by the name of {first}.".
+  Action say_name(actor: group, site: place) "Call {leader} by the name of {first}" before leader {
+    Requires knows(actor, told) and at(leader, site) and at(actor, site) and able(leader) and not heard(leader) and not tolerates(leader, actor).
+    Time 1 minute.
+    On success { Assert heard(leader). Assert spokenTo(leader, actor). Assert tolerates(leader, actor). Retract warned(leader, actor). Retract assails(leader, actor).
+      If named(actor), Set lentUntil(leader) to watch(clock) + 144. }
+    Result "'{first},' you say. For a moment nothing moves. You are looked at as if from a long way off. Then the way is clear.".
+  }
+  Rule worn_out when lentUntil(leader) > 0 and watch(clock) >= lentUntil(leader) and not together(leader, party) { Set lentUntil(leader) to 0. Retract tolerates(leader, party). Retract spokenTo(leader, party). }
+  Rule worn_told heard near leader when named(party) and heard(leader) and not tolerates(leader, party) and together(leader, party) and able(leader) once says "You say '{first}' again. A name comes back to you, and it is yours." { }
+
+  // ── What it cost ───────────────────────────────────────────────────────────────────────────────────────────────
+  // Whoever was named is called by night, and is met again by day; so is the company, where it gave its own.
+  Entity called_known: fact "{neighbour} is called by name every night, from under the church.".
+  Rule calls when named(neighbour) and not freed(neighbour) and dark() and able(neighbour) and not called(neighbour) { Assert called(neighbour). }
+  // On the steps of the crypt, where the company goes down and comes up, whether or not it goes to them.
+  Rule lamp_found when called(neighbour) and not freed(neighbour) and at(party, floor) and not knows(party, called_known) says "A lamp stands at the foot of the steps, burned dry, and it is {neighbour}'s. {They neighbour} came down this far in the night, to a voice that had {their neighbour} name, and went up again." teaches called_known { }
+  Rule tells_of_it heard near neighbour when called(neighbour) and together(neighbour, party) and to_be_had(neighbour) and not dark() once says "'I was called in the night,' says {neighbour}. 'By my name, from under the church. My hand was on the trapdoor when I woke.'" said by neighbour teaches called_known { }
+  Observe sleepless near neighbour as fixture when knows(party, called_known) and not freed(neighbour) and able(neighbour) "{neighbour} has not slept, and will not sit with {their neighbour} back to the church.".
+  Rule calls_you when named(party) and dark() and not called(party) says "In the dark somebody says your name, once and quite kindly. It comes from under the ground." { Assert called(party). }
+  Topic confess with neighbour "Tell {neighbour} that it was you" when knows(actor, called_known) and not freed(neighbour) once {
+    Says "'You did,' says {neighbour}, and looks at you for a long time. 'Was it a good bargain?'".
+  }
+  Objective takes_back when knows(party, called_known) and at(voice, home) until freed(neighbour) toward voice "Take {neighbour}'s name back from the voice behind the wall.".
+  Topic swaps with voice "Give it your own name for {neighbour}'s" when knows(actor, called_known) and named(neighbour) and not freed(neighbour) once {
+    Says "'That is a fair exchange,' says the voice. '{They neighbour} will sleep now. You may not.'".
+    On discuss { Assert freed(neighbour). Assert named(actor). }
+  }
+  Rule sleeps heard near neighbour when freed(neighbour) and knows(party, called_known) and together(neighbour, party) and to_be_had(neighbour) once says "'I have slept,' says {neighbour}. 'I dreamt that somebody went down for me with a light.'" said by neighbour { Increase standingWith(neighbour, party) by 2. }
+  Goal false.
+}

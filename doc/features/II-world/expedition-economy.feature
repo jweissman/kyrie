@@ -924,6 +924,7 @@ Feature: Preparation, light, supplies, wounds and retreat in how exploring goes
     How: acceptance: four builds over three seeds, three expeditions each: every return names what the last trip made
       possible, by a thing bought, learnt, joined or opened, and used on the next. Where a trip only repeats, it is
       said which of the seven steps gave nothing
+    Note: the three are beta's; five and more in one life, and the same place met again, are OR-13921 (DR-638)
     Status: open (30 Dec)
     When: M22-beta, Game
 

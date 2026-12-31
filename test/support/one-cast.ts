@@ -50,6 +50,7 @@ export class OneCast {
   Entity v_way_known: fact "A track goes east from {v_wood_edge}, toward the fen.".
   Relation v_fen_lead_led(group).
   Objective v_fen_lead_aim when (v_fen_lead_led(party)${one ? ' or knows(party, v_answered)' : ''}) and not been(party, v_way) toward v_way "Take the east track from {v_wood_edge} toward the fen.".
+  ${one ? KyrTemplates.group(Village.template, 'homes', { t: 'v', w: 'v_ud' }, 'one cast').join('\n  ') : ''}
   ${one ? KyrTemplates.group(Village.template, 'promise', { t: 'v', w: 'v_ud', id: 'v_fen_lead', way: 'v_way',
     track: '"A track goes east from {v_wood_edge}, toward the fen."' }, 'one cast').join('\n  ') : ''}
   Stage v_missing "the missing bell" of missing-bell at v_shrine when carries(party, v_bell) {

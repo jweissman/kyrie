@@ -18,6 +18,10 @@ describe('the layers', () => {
   it('gain no import that goes the wrong way', () => {
     expect(now.filter(e => !kept.includes(e))).toEqual([]);
   });
+  it('leave the cartographer alone: rooms, ways and hints in, a plan out, and nothing of the game or the language', () => {
+    expect(Layers.outside('packages/kyr-cartographer/src')).toEqual([]);
+    expect(Layers.outside('src/topology')).toContain('src/topology/floor-plans.ts -> kyr-cartographer');
+  });
   it('place each unit by its folder, and allow only downward', () => {
     expect(['packages/kyr-lang/src/module.ts', 'src/campaign/campaign.ts', 'src/ui/glance.ts', 'src/world/countries.ts',
       'web/reader/reader-app.tsx'].map(p => Layers.of(p))).toEqual(['lang', 'runtime', 'player', 'setting', 'client']);

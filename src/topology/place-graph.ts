@@ -6,13 +6,20 @@ export interface GraphPlace {
   id: string;
   // Storeys below the open ground: 0 is out of doors or a town's rooms, 1 a deep's first level.
   depth: number;
+  // What it is for (a cache, a leader's hall), where whoever drew it says: what stands there is told by it.
+  role?: string;
 }
 export interface GraphWay {
   id: string; a: string; b: string; kind: string; minutes: number;
   // From a to b alone.
   oneWay?: boolean;
-  // A way that is not open when the world begins: found, by whoever learns of it, or made, by the company's own work.
-  opens?: 'found' | 'made';
+  // A way that is not open when the world begins: found, by whoever learns of it; made, by the company's own work; or
+  // unlocked, by what is had at a place (key: that place's id; a key, a word or a lever), or from outside, with no key.
+  opens?: 'found' | 'made' | 'unlocked';
+  key?: string;
+  // The one end of a way to be made that it can be opened from (a rope let down from above): gone from there at once,
+  // and from the other end only after.
+  openedAt?: string;
 }
 export interface PlaceGraph {
   // The place the others are gone to from: a town's heart, a deep's mouth.

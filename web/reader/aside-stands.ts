@@ -1,18 +1,21 @@
 import { useLayoutEffect, useState } from 'react';
 import type { ReaderApp } from './reader-app';
+import { Spectrum } from './spectrum/spectrum';
 
 // Where the party's aside stands (DR-382): beside the scene where the window has the room for both, the scene keeping
 // --scene-least of it, or over the page, the whole window, on any other. Set on the root (data-aside), by which the
-// sheets narrow the scene (aside.css) and the Spectrum its grid (ZxGrids.now), before anything is painted.
+// sheets narrow the scene (aside.css), before anything is painted.
 export type Standing = 'beside' | 'over';
 export class AsideStands {
   // Before play too, wherever the mark is drawn (GameMark.shown): the game's rows alone.
   static readonly before = new Set(['begin', 'company', 'loading', 'book', 'closed']);
   // Which aside the page now has, if any: play's, or the one before play.
-  // None on a page opened from another (ReaderApp.apart), which has no game to say anything of.
+  // None on a page opened from another (ReaderApp.apart), which has no game to say anything of; nor in the Spectrum,
+  // where the page of how the company stands has what it holds (StandingPage; the owner, 30 December: "we just _do
+  // without_ the hamburger or aside menu entirely"; DR-630).
   static of(app: ReaderApp): 'play' | 'before' | undefined {
     const s = app.state;
-    if (app.apart) { return undefined; }
+    if (app.apart || Spectrum.dressed(app)) { return undefined; }
     return s.phase === 'play' ? s.frame ? 'play' : undefined : AsideStands.before.has(s.phase) ? 'before' : undefined;
   }
   // The aside unfolded, or put away, and nothing else of the page changed (but the keys' help, put away).
@@ -28,8 +31,8 @@ export class AsideStands {
   // still, and where it covers the page it is put away, so that the scene is what is seen. Save and quit had put it
   // away as a row of its own foot; pressed in Options since (OR-11377), it left it open, and on a phone Continue came
   // up on the aside, the scene hidden under it.
-  static entered(app: ReaderApp, stands = AsideStands.now()): Pick<ReaderApp['state'], 'aside'> {
-    return { aside: stands === 'over' ? undefined : app.state.aside };
+  static entered(app: ReaderApp, stands = AsideStands.now()): Pick<ReaderApp['state'], 'aside' | 'standing'> {
+    return { standing: undefined, aside: stands === 'over' ? undefined : app.state.aside };
   }
   static open(app: ReaderApp): boolean { return !!app.state.aside && app.state.aside === AsideStands.of(app); }
   // Whether it covers the page, whose keys are then its own.

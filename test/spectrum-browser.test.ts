@@ -158,7 +158,7 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('the Spectrum, played', () => {
       await page.waitForSelector(setOut);
       await look('begin');
       await at(page, `${known}&render=spectrum`);
-      await page.waitForSelector('.zx-head:has-text("Step 1 of")', { timeout: 120000 });
+      await page.waitForSelector('.zx-title:has-text("Step 1 of")', { timeout: 120000 });
       await look('creation');
       await page.locator(setOut).click();
       await walk.opening(async i => { await look(`opening ${i}`); });

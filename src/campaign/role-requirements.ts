@@ -18,6 +18,11 @@ export class RoleRequirements {
   static met(world: World, conditions: readonly string[], imports: Record<string, string>): boolean {
     return conditions.every(text => world.test(this.predicate(ModuleParser.predicate(text), imports)));
   }
+  // The same conditions as one thing asked, each role by what it is bound to, or as a variable.
+  static asked(conditions: readonly string[], roles: Record<string, string>): Predicate | undefined {
+    return conditions.map(text => this.predicate(ModuleParser.predicate(text), roles))
+      .reduce<Predicate | undefined>((left, right) => left ? { kind: 'and', left, right } : right, undefined);
+  }
   private static value(value: Value, imports: Record<string, string>): Value {
     return ModuleWriter.calls(value, c => ({ ...c, args: c.args.map(id => imports[id] ?? id) }));
   }

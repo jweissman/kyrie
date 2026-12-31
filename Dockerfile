@@ -8,6 +8,7 @@ RUN apt-get update \
 WORKDIR /app
 COPY package.json bun.lock ./
 COPY packages/kyr-lang/package.json ./packages/kyr-lang/package.json
+COPY packages/kyr-cartographer/package.json ./packages/kyr-cartographer/package.json
 RUN --mount=type=secret,id=proxy_ca \
     if [ -f /run/secrets/proxy_ca ]; then export NODE_EXTRA_CA_CERTS=/run/secrets/proxy_ca \
         GIT_SSL_CAINFO=/run/secrets/proxy_ca; fi \

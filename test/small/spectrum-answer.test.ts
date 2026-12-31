@@ -64,7 +64,7 @@ describe('the answer to a press, in the Spectrum', () => {
     const phone = ZxGrids.of(390, 844, 1), rest = ZxGrids.place(phone, true, 30);
     expect(ZxGrids.place(phone, true, 30, rest.most + 3)).toMatchObject({ most: rest.most + 3, top: rest.top - 3 });
     expect(ZxGrids.place(phone, true, 30, 2)).toEqual(rest);
-    expect(ZxGrids.place(phone, true, 30, 99).most).toBe(phone.rows - 3);
+    expect(ZxGrids.place(phone, true, 30, 99).most).toBe(phone.rows - 2);
   });
   it('is scrolled to whole where the box holds it, and by its own first line where it is longer', () => {
     const sign = Scrolled.sign;

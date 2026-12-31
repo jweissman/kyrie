@@ -40,14 +40,15 @@ afterAll(() => { rmSync(dir, { recursive: true, force: true }); });
 describe('Interface › The crystal ball', () => {
   it('is within three presses of play and of a life\'s making, and two of the title, in the page\'s two clients', () => {
     // The mark (OpeningPages.mark) unfolds the aside, the game's rows at its foot, on every page but the title's
-    // (GameMark, which the painted page draws in its corner and the Spectrum on its console line), Options the first of
-    // them; the title holds Options on its rail.
+    // (GameMark, in the painted page's corner), Options the first of them; the title holds Options on its rail. The
+    // Spectrum has the page of how the company stands instead, a press on where one is (StandingPage, DR-630).
     const shown = (phase: string, frame = false) => GameMark.shown(
-      { state: { phase, frame: frame || undefined } } as unknown as ReaderApp);
+      { state: { phase, frame: frame || undefined, options: { ...settings, render: 'painted' } } } as unknown as ReaderApp);
     for (const phase of ['begin', 'company', 'loading', 'book', 'closed']) { expect(shown(phase)).toBe(true); }
     expect(shown('play', true)).toBe(true);
     expect(presses(OpeningPages.title())).toBe(2);
     expect(presses({ rows: [], rail: [OpeningPages.mark] })).toBe(3);
+    expect(1 + presses({ rows: [{ id: 'options', label: 'Options', act: { kind: 'options' } }] })).toBe(3);
     for (const at of ['settings', 'page', 'dice', 'saves', 'more'] as const) {
       expect(OpeningPages.options(settings, { paused: true, read: true, local: true, at }).rows
         .some(r => r.act.kind === 'ball')).toBe(false);

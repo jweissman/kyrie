@@ -1,4 +1,3 @@
-import { AsideStands } from '../aside-stands';
 import { useEffect, useState, type Dispatch, type SetStateAction } from 'react';
 
 // The Spectrum's screen as a grid of character cells (the owner, 29 November: "make the image take up the entire
@@ -8,7 +7,7 @@ import { useEffect, useState, type Dispatch, type SetStateAction } from 'react';
 // cells. k: how many CSS pixels a pixel of the face is (two on a desk; on a phone the most whole device pixels that
 // leave about thirty-two columns, as the Spectrum had); cell: a painting cell in CSS pixels (16k); cols and rows: the
 // whole cells the page holds, a cell less each way than the window; sx and sy: what is left over each side, across
-// and down (CSS pixels), which the painting bleeds into and the status and console lines reach across, so that no
+// and down (CSS pixels), which the painting bleeds into and the console's line reaches across, so that no
 // border stands about the screen (the owner, 1 December: "thought we were getting rid of it").
 export interface ZxGrid {
   k: number; cell: number; cols: number; rows: number; phone: boolean; sx?: number; sy?: number;
@@ -19,22 +18,20 @@ export interface ZxPlace { left: number; width: number; top: number; most: numbe
 export interface ZxRect { left: number; top: number; width: number; height: number }
 export interface ZxField { foes: ZxRect; actions: ZxRect; log: ZxRect; company: ZxRect }
 export class ZxGrids {
-  // beside: the party's aside stands beside it (DR-382), the page a desk's still, with a narrower one's letters until
-  // it has the whole desk's width again (the fight's foes keep twelve cells, and their names whole).
-  static of(width: number, height: number, dpr: number, beside = false): ZxGrid {
-    const narrow = width <= (beside ? 1279 : 900), k = !narrow ? 2 : dpr >= 3 ? 4 / 3 : 1.5, cell = 16 * k;
+  static of(width: number, height: number, dpr: number): ZxGrid {
+    const narrow = width <= 900, k = !narrow ? 2 : dpr >= 3 ? 4 / 3 : 1.5, cell = 16 * k;
     // A cell less each way than the page holds, the rest each side (half a cell or more) the painting's bleed.
     const cols = Math.max(8, Math.floor(width / cell) - 1), rows = Math.max(8, Math.floor(height / cell) - 1);
     const sx = Math.max(0, (width - cols * cell) / 2), sy = Math.max(0, (height - rows * cell) / 2);
     return { k, cell, cols, rows, phone: cols < 30, sx, sy };
   }
   // The phone box is paper through the bleed. A menu can use the inset and one character
-  // beyond it on either side while keeping every letter on the grid (OR-10330). A fight's rows, which bear no mark, use
-  // a desk region's inset too (field): "Shoot with the shortbow: the dead cat" was a letter longer than its line
-  // (OR-13467).
-  static outset(grid: ZxGrid, field = false): number { return grid.phone ? 2 : field ? 1 : 0; }
+  // beyond it on either side while keeping every letter on the grid (OR-10330). At a desk a row's band runs through the
+  // box's inset too, so that no letter touches its edge; its words use the inset in a fight alone, whose rows bear no
+  // mark: "Shoot with the shortbow: the dead cat" was a letter longer than its line (OR-13467).
+  static outset(grid: ZxGrid): number { return grid.phone ? 2 : 1; }
   static rowWidth(grid: ZxGrid): number {
-    return this.place(grid, true, 4).width * 2 - 4 + 2 * this.outset(grid);
+    return this.place(grid, true, 4).width * 2 - 4 + (grid.phone ? 2 * this.outset(grid) : 0);
   }
   static use(): ZxGrid {
     const [grid, set] = useState(() => ZxGrids.now());
@@ -42,12 +39,12 @@ export class ZxGrids {
     return grid;
   }
   // Measured again when the window resizes, and when Options' size changes the page's zoom (data-size), which resizes
-  // nothing a resize observer sees, or the party's aside takes or gives back its width (data-aside).
+  // nothing a resize observer sees.
   static watch(set: Dispatch<SetStateAction<ZxGrid>>): () => void {
     const again = ZxGrids.again.bind(ZxGrids, set);
     const watch = new ResizeObserver(again), sized = new MutationObserver(again);
     watch.observe(document.documentElement);
-    sized.observe(document.documentElement, { attributes: true, attributeFilter: ['data-size', 'data-aside'] });
+    sized.observe(document.documentElement, { attributes: true, attributeFilter: ['data-size'] });
     return ZxGrids.unwatch.bind(ZxGrids, watch, sized);
   }
   static again(set: Dispatch<SetStateAction<ZxGrid>>): void { set(g => ZxGrids.same(g, ZxGrids.now())); }
@@ -63,8 +60,7 @@ export class ZxGrids {
   static now(): ZxGrid {
     if (typeof innerWidth !== 'number') { return ZxGrids.of(1280, 800, 1); }
     const z = Number(getComputedStyle(document.documentElement).getPropertyValue('--z')) || 1;
-    const aside = AsideStands.taken();
-    return ZxGrids.of(innerWidth / z - aside, innerHeight / z, (devicePixelRatio || 1) * z, aside > 0);
+    return ZxGrids.of(innerWidth / z, innerHeight / z, (devicePixelRatio || 1) * z);
   }
   // The box of words, in one place on every page (the owner, 29 November: "We shouldn't flip between full screen menus
   // and side menus; let's choose one menu style and stick to it"; OR-3053): on a phone the whole width at the foot (the
@@ -77,12 +73,12 @@ export class ZxGrids {
   static place(grid: ZxGrid, pictured: boolean, rows: number, need = 0): ZxPlace {
     const { cols } = grid;
     if (grid.phone) {
-      const all = grid.rows - 3, most = pictured ? Math.min(all, Math.max(all - Math.ceil(grid.rows / 3), need)) : all;
+      const all = grid.rows - 2, most = pictured ? Math.min(all, Math.max(all - Math.ceil(grid.rows / 3), need)) : all;
       const h = Math.min(rows, most);
       return { left: 0, width: cols, most, top: grid.rows - 2 - h };
     }
-    // The status line across the top, the console's line across the foot.
-    const most = grid.rows - 4, h = Math.min(rows, most), width = ZxGrids.column(grid);
+    // A cell of the painting over it at the least, the console's line across the foot.
+    const most = grid.rows - 3, h = Math.min(rows, most), width = ZxGrids.column(grid);
     return { left: cols - width - 1, width, most, top: grid.rows - 2 - h };
   }
   // The place of a page that is its name and its rows (ZxParts.named): on the screen's middle, wide enough for the name
@@ -105,16 +101,16 @@ export class ZxGrids {
     return Math.min(grid.cols - 2, Math.max(Math.min(20, grid.cols - 15), Math.round(grid.cols * 0.45)));
   }
   // The cells a pictured screen's boxes leave to its painting, where a likeness's face is held (ZxPainting.held): on a
-  // desk the columns left of the box of words, under the status line and over the console's; on a phone the rows over
+  // desk the columns left of the box of words, over the console's line; on a phone the rows over
   // the most the box at the foot may take (its words' height changes from screen to screen, and the painting is
-  // filtered once for a screen); in the fight, the cells over the log between the status line and the regions (none
+  // filtered once for a screen); in the fight, the cells between the regions (none
   // wide enough to hold a face, so the whole screen's middle).
   static clear(grid: ZxGrid, field = false): ZxRect {
     const { cols, rows } = grid;
     if (field) { return { left: 0, top: 0, width: cols, height: rows }; }
     const box = ZxGrids.place(grid, true, rows);
-    return grid.phone ? { left: 0, top: 1, width: cols, height: Math.max(1, box.top - 1) }
-      : { left: 0, top: 1, width: Math.max(1, box.left), height: rows - 2 };
+    return grid.phone ? { left: 0, top: 0, width: cols, height: Math.max(1, box.top) }
+      : { left: 0, top: 0, width: Math.max(1, box.left), height: rows - 1 };
   }
   // Where a company stands together on a page of its own (DR-487): on the foot of the cells the box leaves, each as
   // wide as in a fight or wider where there is the room, and as high as a figure of that width.
@@ -126,7 +122,7 @@ export class ZxGrids {
   }
   // The fight broken apart (the owner, 29 November: "enemies at top left, actions at top right, history at wide log
   // along the bottom"): three regions on whole cells, each fixed by the grid and never by its words, so that nothing
-  // moves when a row is lit or a line told. On a desk the foes and the actions side by side under the status line, a
+  // moves when a row is lit or a line told. On a desk the foes and the actions side by side, a
   // cell in and a cell apart, and the log the whole width under them, a cell above the console's line; on a phone the
   // three stacked the whole width, foes, actions, log, a row of the painting between each. The painting shows only in
   // the cells outside them. The foes have the most of the height (DR-482: they are the picture of the page): on a
@@ -139,29 +135,29 @@ export class ZxGrids {
       // On the lowest phones two ranks of foes want the figures' room: the company is their names and numbers there.
       const low = rows < 32, actions = Math.max(6, Math.round(rows * 0.23)), stand = low ? 3 : Math.round(rows * 0.15);
       const log = Math.max(3, Math.floor(rows * (low ? 0.15 : 0.16)));
-      const foes = Math.max(4, rows - 4 - actions - stand - log);
+      const foes = Math.max(4, rows - 3 - actions - stand - log);
       const logTop = rows - 1 - log;
-      return { foes: { left: 0, top: 1, width: cols, height: foes },
-        company: { left: 0, top: 1 + foes + 1, width: cols, height: stand },
-        actions: { left: 0, top: 1 + foes + 1 + stand, width: cols, height: actions },
+      return { foes: { left: 0, top: 0, width: cols, height: foes },
+        company: { left: 0, top: foes + 1, width: cols, height: stand },
+        actions: { left: 0, top: foes + 1 + stand, width: cols, height: actions },
         log: { left: 0, top: logTop, width: cols, height: log } };
     }
-    // Rows 2 to rows - 3 for the regions, two between the top two and the log (one on a short screen); the log a
+    // Rows 1 to rows - 3 for the regions, two between the top two and the log (one on a short screen); the log a
     // quarter of it, but the actions at least ZxGrids.actions cells.
     const low = ZxGrids.low(grid), gap = low ? 1 : 2, orders = low ? ZxGrids.unkeyed : ZxGrids.actions;
-    const top = Math.max(orders, rows - 4 - gap - Math.max(5, Math.round(rows * 0.28)));
-    const log = Math.max(4, rows - 4 - gap - top);
+    const top = Math.max(orders, rows - 3 - gap - Math.max(5, Math.round(rows * 0.28)));
+    const log = Math.max(4, rows - 3 - gap - top);
     // The actions in the menu's own column (ZxGrids.column), the foes in what is left of the width, a cell between
     // them.
     const actions = ZxGrids.column(grid), foes = cols - 3 - actions;
-    const wide = Math.min(actions, 6 + 4 * ours), foot = 2 + top + gap + log;
-    const tall = Math.min(foot - 2 - orders, Math.round(1.35 * wide / ours + 1.75));
-    return { foes: { left: 1, top: 2, width: foes, height: top },
-      actions: { left: cols - 1 - actions, top: 2, width: actions, height: orders },
-      log: { left: 1, top: 2 + top + gap, width: cols - 2 - wide, height: log },
+    const wide = Math.min(actions, 6 + 4 * ours), foot = 1 + top + gap + log;
+    const tall = Math.min(foot - 1 - orders, Math.round(1.35 * wide / ours + 1.75));
+    return { foes: { left: 1, top: 1, width: foes, height: top },
+      actions: { left: cols - 1 - actions, top: 1, width: actions, height: orders },
+      log: { left: 1, top: 1 + top + gap, width: cols - 2 - wide, height: log },
       company: { left: cols - 1 - wide, top: foot - tall, width: wide, height: tall } };
   }
-  // The fight's actions' least height in cells: whose turn, four rows and More…, the line that says the lit one (two
+  // The fight's actions' least height in cells: the heading, four rows and More…, the line that says the lit one (two
   // lines) and the keys on two, a line apart, in half a cell's padding: sixteen lines of the face, eight cells and a
   // fraction, and a row's second line spare (OR-8748: at 1366 by 650 and 1536 by 730 nine had held them to the pixel
   // but for the turn's line, and the keys' line stood under the region's foot on every page of the fight).

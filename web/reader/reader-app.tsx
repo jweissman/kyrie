@@ -20,7 +20,8 @@ import { Held } from './stage/held';
 import type { Lens } from '../../src/presentation/glance-types';
 import { TalkLines } from '../../src/frame/talk-lines';
 import { TalkQuestion } from '../../src/frame/talk-question';
-import { PlaceQuestion } from '../../src/frame/place-question';
+import { StandingRow } from '../../src/frame/standing-row';
+import type { StandingAt } from '../../src/creation/standing-page';
 import { WayOut } from '../../src/frame/way-out';
 import { ThingAsked } from '../../src/frame/thing-asked';
 import { Focusing } from '../../src/session/focus';
@@ -48,6 +49,8 @@ import { ReaderOptions, type Options } from './reader-options';
 import { EncyclopediaOverlay } from './encyclopedia-overlay';
 import { Shell } from './shell';
 import { Spectrum } from './spectrum/spectrum';
+import { ZxPlay } from './spectrum/zx-play';
+import { PageActs } from './page-acts';
 import { Stage } from './stage/stage';
 import { FightPlay } from './stage/fight-play';
 import { Attending } from '../../src/presentation/attending';
@@ -116,6 +119,8 @@ export interface AppState {
   aside?: 'play' | 'before';
   // The frame whose words opened it at the aim (AsideStands.at): the aim is lit in it until play goes on.
   lit?: Frame;
+  // The page of how the company stands, up over play in a dress with no aside (StandingPage, DR-630).
+  standing?: StandingAt;
   // Whether the protagonist's name is one the player wrote: a name drawn for them is drawn again for a new people.
   named?: boolean;
   // Someone who died in this country before, whom it will remember when it is begun again.
@@ -224,7 +229,7 @@ export class ReaderApp extends Component<{ query: URLSearchParams }, AppState> {
   readonly apart: boolean = false;
   protected boot(): Promise<void> { return this.opening.boot(); }
   protected taken(row: Choice): boolean { return !row; }
-  leave(): void { this.aside(); }
+  leave(): void { if (Spectrum.dressed(this)) { this.standAt('first'); } else { this.aside(); } }
   private lit?: number | undefined;
   // A new place opens at the top; what came of something done at the same place is in view where it is told; the
   // choice the keys are on is brought into view with them.
@@ -373,6 +378,7 @@ export class ReaderApp extends Component<{ query: URLSearchParams }, AppState> {
     // A pointer to a book (a development to spend is spent in the character).
     // The map at a place (a row led with across the country: Row.chart), charted there.
     if (book?.view === 'map' && book.at) { this.chart(book.at); return; }
+    if (book?.view === StandingRow.view) { this.standAt('first'); return; }
     if (book) { this.show(book.view as View, book.at, book.page); return; }
     // Nothing that cannot be undone is done by a slip: it is said first, and done when chosen again. So is a fight the
     // company could lose, as it reckons it (see Marks). Which is chosen once is the session's (Grave.press: armed by
@@ -565,7 +571,8 @@ export class ReaderApp extends Component<{ query: URLSearchParams }, AppState> {
   // From a page of the sheet's menu, to the page it was turned to from, as its Back row does (SheetPage.back).
   static backOf(app: ReaderApp): void {
     const s = app.state;
-    if (s.frame?.combat?.outcome && s.view === 'here') { app.onward(); }
+    if (s.standing) { app.standAt(s.standing === 'company' ? 'first' : 'away'); }
+    else if (s.frame?.combat?.outcome && s.view === 'here') { app.onward(); }
     else if (s.help) { app.setState({ help: false }); }
     else if (s.exploring) { LensHeld.hold(app); app.setState({ exploring: undefined }); }
     else if (s.view !== 'here' && s.view !== 'map') {
@@ -591,9 +598,12 @@ export class ReaderApp extends Component<{ query: URLSearchParams }, AppState> {
     // Escape with it open brought up the aside). Never in a fight, whose page draws no rail: the lens is kept through
     // one begun where it was open, and the press would have done nothing to be seen.
     else if (s.talking && !s.frame?.combat) { LensHeld.hold(app); app.setState({ talking: false }); }
-    // Nothing nearer to go back to: the party's aside, the game's own rows at its foot (PartyAside, OR-4480).
+    // Nothing nearer to go back to: the party's aside, the game's own rows at its foot (PartyAside, OR-4480), or the
+    // page of how the company stands where the dress has no aside.
     else { app.leave(); }
   }
+  // The page of how the company stands, come to or put away, where the dress has no aside (DR-630).
+  standAt(at: StandingAt | 'away'): void { PageActs.send(this, { kind: 'standing', at }); }
   // The party's aside unfolded, or put away, as its mark and Escape do (DR-382): play goes on beside it.
   readonly aside = () => { this.setState(AsideStands.toggled(this)); };
   // A page of the Book, or the map; who: the one of the company it is of, asked for by name, whose page is shown
@@ -605,6 +615,7 @@ export class ReaderApp extends Component<{ query: URLSearchParams }, AppState> {
     // Only what is earned (Surfaces): no map yet, and the notes and the story only with the journal; else the company.
     const screen = this.state.frame?.screen, view = ReaderApp.earned(Spectrum.dressed(this) ? HeroPage.sheet(asked) : asked, screen);
     if (!view) { return; }
+    if (this.state.standing) { this.setState({ standing: undefined }); }
     News.read(this, view);
     // The map is the one map, wherever the company is in a country that has one: raised over the stage, not a page,
     // and left by entering where the company stands (its card's ENTER). Raised over a town or a building, asking for it
@@ -669,7 +680,7 @@ export class ReaderApp extends Component<{ query: URLSearchParams }, AppState> {
     add(this.menu.choices); for (const sec of this.menu.sections) { add(sec.choices); }
     // And the engine's question's rows (the place's pages and its controls, Something else… and Back: PlaceQuestion; a
     // talk's).
-    add(frame?.question?.place && PlaceQuestion.drawn(frame.question.place)); add(frame?.question?.talk?.rows);
+    add(frame?.question?.place && [...ZxPlay.listed(frame.question), ...frame.question.place.self ? [frame.question.place.self] : []]); add(frame?.question?.talk?.rows);
     for (const a of frame?.leaf.glance?.acts ?? []) {
       ids.add(a.choice); if (a.command) { ids.add(a.command); }
       for (const x of a.inside ?? []) { ids.add(x.command); }
@@ -685,7 +696,7 @@ export class ReaderApp extends Component<{ query: URLSearchParams }, AppState> {
     const armed = command ? Attending.all(menu.choices).find(c => c.command === command)
       ?? ArmedRow.row(command, frame.question!)
       : undefined;
-    const mode = s.phase !== 'play' ? { title: 'title', begin: 'begin', closed: 'closed', ball: 'ball', options: 'options', book: 'book', serial: 'serial',
+    const mode = s.standing && s.phase === 'play' ? 'standing' : s.phase !== 'play' ? { title: 'title', begin: 'begin', closed: 'closed', ball: 'ball', options: 'options', book: 'book', serial: 'serial',
       campaigns: 'campaigns', company: 'create', loading: 'create' }[s.phase]
       : Stage.prologue(this) ? 'prologue' : frame && Held.page(frame, s.view) === 'combat' ? 'combat' : s.view === 'here' && this.attention.kind !== 'place'
         ? 'talk' : { here: 'explore', hero: 'hero', company: 'party', pack: 'pack',

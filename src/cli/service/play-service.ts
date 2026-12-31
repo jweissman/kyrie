@@ -3,10 +3,8 @@ import { Runner, type Said } from '../runner';
 import { EntityCard } from '../../ui/entity-card';
 import { PlaySession } from '../../session/play-session';
 import { NodeBundleSource } from '../../campaign/node-bundle-source';
-import { AwaitedStagings } from '../../campaign/awaited-stagings';
 import { CountryCache } from '../../campaign/country-cache';
 import { DrawnWorld } from '../../composition/drawn-world';
-import { Frontier } from '../../world/frontier';
 import { AutoPlayer, type PolicyName } from '../../autoplay/player';
 import { Draw } from '../../autoplay/draw';
 import { AutoplayRun } from '../../autoplay/run';
@@ -344,10 +342,8 @@ export class PlayService {
     // Its facts as they were written, where this very build wrote them settled and the room is as it wrote it; worked
     // out again of its creatures and checked in any other, whose rules or data may be others.
     const settled = !!stored.settled && stored.manifest.build === PlayRecord.build();
-    const session = PlaySession.resume(stored.checkpoint, { owned: true, trusted: true, settled });
-    const drawn = stored.checkpoint.transcript.drawn;
-    if (drawn) { session.extend(new Frontier(session.seed, NodeBundleSource.shared, DrawnWorld.options(drawn))); }
-    else { session.extend(new AwaitedStagings(NodeBundleSource.shared)); }
+    const session = DrawnWorld.again(PlaySession.resume(stored.checkpoint, { owned: true, trusted: true, settled }),
+      NodeBundleSource.shared);
     const runner = new Runner(session, stored.receipts.at(-1)?.turn ?? stored.receipts.length);
     const live = { stored, runner, current: runner.said() };
     // Tried on this build at a DM's word, it is saved under it from the next commit (no save-compatibility, DR-013).

@@ -35,7 +35,7 @@ out['save KB'] = Math.round(text.length / 1024);
 const save = session.checkpoint().save;
 out['of which module KB'] = Math.round(JSON.stringify(save.module).length / 1024);
 out['of which creatures KB'] = Math.round(JSON.stringify(save.creatures).length / 1024);
-out['restore'] = Turn.ms(() => PlaySession.resume(JSON.parse(text), {}));
+out.restore = Turn.ms(() => PlaySession.resume(JSON.parse(text), {}));
 const mark = Costs.mark();
 const wait = ReviewScales.wait(session);
 const t = performance.now();

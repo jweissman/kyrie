@@ -45,7 +45,7 @@ Module unkept_word "The word not kept" {
   Action set_light "Light {giver}'s lantern and leave it here" at far {
     Requires carries(actor, lantern) and not lightAt(far).
     Time 5 minutes.
-    On success { Spend lantern from actor. Assert lightAt(far). }
+    On success { Spend lantern from actor. Assert lightAt(far). Assert burnsFor(far). }
     Result "You set the lantern on the lowest stone and light it. There is a wind, and the flame does not move.".
   }
   Observe burning at far as fixture when lightAt(far) "A lantern burns on the lowest stone.".

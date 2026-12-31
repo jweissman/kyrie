@@ -2002,7 +2002,7 @@ Feature: Architecture and layers
     Wanted: From the same layout as the terminal's (OR-11671), an architect's plan in SVG, whose places and ways are pressed
       as the page's rows are | the owner, 25 December
       (asks/2026-12-25-spatial-plugin.md; DR-434)
-    Status: open (25 Dec): after OR-11671
+    Status: open (25 Dec): the layout and the drawing are the game's own now, and wait for no plugin (DR-632, OR-13870, OR-13871)
     When: later, Instruments
 
   @OR-11673 @P3 @direction
@@ -2033,3 +2033,55 @@ Feature: Architecture and layers
     Wanted: Test support imports the page (split from AR-22, its engine half closed 25 Nov): test/support/glanced.ts (MenuModel), signals.ts (TalkFocus), honest-player.ts, talk-truth.ts, drawer-truth.ts, mark-truth.ts and map-card.ts import web/reader, so the engine's specs carry the page's model; wanted, what they read moved to src/presentation (or the page object kept in a client-side support of its own), and the edge held by the layers' ratchet | AR-22 (threads.md §9); doc/architecture/defects-by-cause-2026-11-25.md (archived: docs-prune-2026-12-28) §4
     Status: open (25 Nov)
     When: M22, architecture
+
+  @OR-13890 @P1 @requirement
+  Scenario: The cartographer is a package that imports nothing of the game's
+    Wanted: packages/kyr-cartographer: rooms, ways and hints in, a laid-out plan and its drawing out | the owner, 30 December
+      (asks/2026-12-30-packages-further.md; DR-636)
+    How: acceptance: checked by itself in under ten seconds; a lint refuses an import of src, of the language or of Deem in it
+    Status: open (30 Dec, plans-1230): rooms, ways and hints in and a laid-out plan out, checked by itself in a second;
+      test/small/layers refuses any import from outside it. Left: the drawing, once a look is chosen (OR-13875)
+    When: M22-gamma, Instruments
+
+  @OR-13891 @P1 @requirement
+  Scenario: The d20 rules are a package that fights a fight with nothing else of the game
+    Wanted: kyr-rules: src/rules and what it reaches, 138 files and 12,000 lines, looking back at no campaign and no world. A
+      fight given its fighters is fought, and its account given | the owner, 30 December
+      (asks/2026-12-30-packages-further.md; DR-636)
+    How: the lint first, so that no import back can be added; the clock, the record and the topology are not its own;
+      acceptance: test:combat's fights run from the package alone
+    Note: The lint is in (30 Dec, scripts/rules-apart.ts, test/small/rules-apart): 138 files, 55 of them beside src/rules,
+      kept by name and only falling, none of the campaign, the world or the player
+    Status: open (30 Dec)
+    When: M22-gamma, Instruments
+
+  @OR-13893 @P1 @requirement
+  Scenario: A Kyr world with no fantasy rules in it is lived in, saved and played again by the runtime alone
+    Wanted: kyr-runtime: a small world written in Kyr, with no hit point, class or spell in it, is begun, its acts offered
+      and taken, its time passed, saved, and replayed the same, with no rules domain given | the owner, 30 December
+      (asks/2026-12-30-packages-further.md; DR-636)
+    How: 68 of the campaign's 178 files name the rules and 43 use them by value, most by what a creature is (model,
+      creature-store, creature, content); the count is a ratchet that only falls, and that knot is first. OR-8471 and
+      OR-10785 as before (DR-247)
+    Note: The ratchet is in (30 Dec, ratchets.json: rules-named). The knot is read in
+      doc/design/2026-12-30-a-world-with-no-rules.md: such a world is lived in and replayed by the runtime as it is, with
+      three functions replaced from outside
+    Status: open (30 Dec)
+    When: M22-gamma, Instruments
+
+  @OR-13892 @P2 @requirement
+  Scenario: The ports name no type of the campaign's
+    Wanted: A few files of src/ports name the campaign's types, and through them the ports reach 159 of its files | the owner, 30 December
+      (asks/2026-12-30-packages-further.md; DR-636)
+    How: after OR-13891: those types said in the port, or the port moved to the campaign
+    Status: open (30 Dec)
+    When: M22-gamma, Instruments
+
+  @OR-13898 @P2 @requirement
+  Scenario: A whole country is composed and read with no game begun in it
+    Wanted: The story graph makes a campaign and fires its first rules to come by the joined declarations, and lets the rest go
+      (scripts/story-graph/composed-worlds.ts) | a review the owner passed on, 30 December (asks/2026-12-30-two-reviews.md; DR-637)
+    How: CampaignAssembly gives what it composed (declarations, first changes, order, what is held back, where each came from) as
+      a value; the graph reads it, and a campaign goes on from the same. Acceptance: the five kept lives the same
+    Status: open (30 Dec)
+    When: M22-gamma, Instruments

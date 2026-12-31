@@ -37,7 +37,7 @@ export class ZxTree {
     return away ? { rail: [ZxTree.cross(away, back)], back } : {};
   }
   // What a page is gone back from by, drawn: a cross in a cell of the machine's own graphics, its words said to a reader.
-  static cross(away: Choice, go: () => void): ZxMark {
+  static cross(away: Pick<Choice, 'id' | 'label'>, go: () => void): ZxMark {
     return { id: away.id, label: ZxPages.plain(away.label), glyph: 'away', go };
   }
   // What a move stakes (a heavy blow turned, a figure finished), in few words at its row's right whether it is lit or not,

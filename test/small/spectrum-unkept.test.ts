@@ -65,8 +65,8 @@ describe('a game that can no longer be kept, in the Spectrum', () => {
     const shown: string[] = [], app = { state: { phase: 'play', options: {} }, show: (view: string) => shown.push(view),
       explore: (part: string) => shown.push(part) } as unknown as ReaderApp;
     const keys = new ReaderKeys(app);
-    expect(['w', 'c', 'j', 'h'].map(k => keys['letter'](k))).toEqual([true, true, true, true]);
-    expect(['m', 'g', 'l', 'z', 'f', 'e'].map(k => keys['letter'](k))).toEqual(Array(6).fill(false));
+    expect(['w', 'c', 'j', 'h'].map(k => keys.letter(k))).toEqual([true, true, true, true]);
+    expect(['m', 'g', 'l', 'z', 'f', 'e'].map(k => keys.letter(k))).toEqual(Array(6).fill(false));
     expect(shown).toEqual(['map', 'company', 'journal', 'story']);
   });
   it('reads by the keys what is told past the words shown (OR-11919)', () => {

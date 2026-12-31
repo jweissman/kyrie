@@ -32,9 +32,9 @@ export class ZxKeys {
     if (e.metaKey || e.ctrlKey || e.altKey) { return; }
     // An entry of the encyclopedia over the screen has them all (EncyclopediaOverlay).
     if (document.querySelector('.enc-overlay')) { return; }
-    // The party's aside over the screen has the keys (ReaderKeys), and its own rows and the mark their own Enter.
-    if (document.documentElement.dataset.aside === 'over'
-      || ((e.key === 'Enter' || e.key === ' ') && (e.target as HTMLElement | null)?.closest?.('.aside, .zx-game, [data-action="download"]'))) { return; }
+    // What is pressed and is no row, come to by Tab, has its own Enter: where one is, and the save to take.
+    if ((e.key === 'Enter' || e.key === ' ')
+      && (e.target as HTMLElement | null)?.closest?.('[data-control="where"], [data-action="download"]')) { return; }
     if ((e.target as HTMLElement | null)?.closest?.('input, textarea')) {
       if (e.key === 'Escape') { (e.target as HTMLElement).blur(); }
       return;

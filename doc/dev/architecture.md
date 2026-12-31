@@ -78,8 +78,12 @@ Three things in this table surprise newcomers:
   catalogs; only the canon is left out.
 
 **Packages.** Only one package exists: `packages/kyr-lang`, imported everywhere by its name `kyr-lang`, never by a path
-into it (`test/small/lang-entry.test.ts`). Others stay behind the extraction gate (DR-012, DR-247); the layers above
-are the boundary they would be cut along.
+into it (`test/small/lang-entry.test.ts`). A part that reaches neither the runtime nor the player may be one (DR-636);
+those two stay behind the extraction gate (DR-247). A package is found and typechecked by being there: a folder under
+`packages/` with a `package.json` naming the packages it needs, a `tsconfig.json`, and `src/`, its export the plain
+`./src/index.ts`. The rest of the tree reads it by the declarations `scripts/typecheck.ts` makes, and it can import
+nothing of the game's (DR-641). What the rules reach beside themselves, and how many files of the campaign name them,
+are `scripts/rules-apart.ts`'s, held by ratchet.
 
 **The runtime's contracts with the player.** Three directories are the runtime's named contracts, each imported by the
 player through its `index.ts` alone, with its exports listed by name in `scripts/player-contract.ts`:

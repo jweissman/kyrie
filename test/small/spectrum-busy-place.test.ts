@@ -31,14 +31,20 @@ describe('the Spectrum while a press is answered', () => {
   it('keeps the lines where the page is only marked busy (creation\'s wait, a space)', () => {
     expect(Busy.html({ busy: ' ' })).toContain('The causeway runs on its piles.');
   });
-  it('ends a place name too long for the status line in an ellipsis', () => {
-    expect(Busy.css).toMatch(/\.zx-where, \.zx-status \{[^}]*text-overflow: ellipsis/);
+  // "The foot of the stair · Dun…" (OR-7268, OR-13796).
+  it('says where one is whole at the head of the words, on as many lines as it takes and never scrolled away', () => {
+    const html = Busy.html({ head: ['The stair under the fallen stones', '1 level down', 'Streamhold'] });
+    expect(html).toContain('>The stair under the fallen stones<span class="zx-rest">, 1 level down</span>'
+      + '<span class="zx-rest">, Streamhold</span></h1><div class="zx-text"');
+    const rule = /\.zx-title \{([^}]*)\}/.exec(Busy.css)![1]!;
+    expect(rule).toMatch(/flex: none/);
+    expect(rule).not.toMatch(/ellipsis|nowrap/);
   });
   // OR-8694: at 390 the console line ran into the way out ("8:00 A.M. GAME"): the line ends in an ellipsis, never a
   // glyph cut at the mark, and the mark stands as far from it as the line's own halves stand apart (two spaces).
-  it('keeps the console line and the way out apart at every width', () => {
+  it('keeps the console line and its marks apart at every width', () => {
     expect(Busy.css).toMatch(/\.zx-console-line \{[^}]*text-overflow: ellipsis/);
-    expect(Busy.css).toMatch(/\.zx-game \{[^}]*margin-left: 2ch/);
+    expect(Busy.css).toMatch(/\.zx-mark\[data-action="person"\] \{[^}]*margin-left: 2ch/);
   });
   // OR-8694: a label too long for its row wraps within the row. Its words are one cell of the row's grid, a cell that
   // may shrink below its words and breaks them anywhere, so the row grows downward and nothing of it is set after the

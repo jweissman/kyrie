@@ -2,11 +2,12 @@ import { existsSync, readFileSync } from 'node:fs';
 import { dirname, relative, resolve } from 'node:path';
 
 // What each file imports when it runs, read from its text (an import of types alone is erased, and is none): the
-// graph the specs a change touches are found by (scripts/test-for.ts). The language's package by its name too.
+// graph the specs a change touches are found by (scripts/test-for.ts). The packages by their names too.
 export class ImportGraph {
   private static readonly transpiler = new Bun.Transpiler({ loader: 'tsx' });
   private static readonly memo = new Map<string, string[]>();
-  static readonly lang = 'packages/kyr-lang/src/index.ts';
+  static readonly packages: Partial<Record<string, string>> = { 'kyr-lang': 'packages/kyr-lang/src/index.ts',
+    'kyr-cartographer': 'packages/kyr-cartographer/src/index.ts' };
   static deps(file: string): string[] {
     const known = this.memo.get(file);
     if (known) { return known; }
@@ -19,8 +20,7 @@ export class ImportGraph {
     return found;
   }
   static resolved(from: string, path: string): string | undefined {
-    if (path === 'kyr-lang') { return this.lang; }
-    if (!path.startsWith('.')) { return undefined; }
+    if (!path.startsWith('.')) { return this.packages[path]; }
     const base = resolve(dirname(from), path);
     const file = [base, `${base}.ts`, `${base}.tsx`, `${base}/index.ts`].find(c => /\.tsx?$/.test(c) && existsSync(c));
     return file && relative(process.cwd(), file);

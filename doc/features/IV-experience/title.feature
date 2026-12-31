@@ -448,10 +448,10 @@ Feature: The title and Play
     In: Interface › The way out of play
     Test: is opened by its quiet mark, the engine's row, drawn in play alone and never among the four
 
-  Scenario: lets Escape pass in the Spectrum where its screen has no way back of its own, to the page's (the aside)
+  Scenario: lets Escape pass in the Spectrum where its screen has no way back of its own, to the page's
     Spec: test/features/interface/way-out.pin.test.ts
     In: Interface › The way out of play
-    Test: lets Escape pass in the Spectrum where its screen has no way back of its own, to the page's (the aside)
+    Test: lets Escape pass in the Spectrum where its screen has no way back of its own, to the page's
 
   @OR-4855 @P2 @requirement
   Scenario: Options keeps a Save and quit a browser has no use for

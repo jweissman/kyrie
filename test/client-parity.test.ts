@@ -8,7 +8,8 @@ import { ScreenModel } from '../src/ui/screen-model';
 import { Narrator, type Told } from '../src/presentation/narrator';
 import { ActionFeedbackView } from '../src/presentation/action-feedback';
 import { Digest } from '../src/session/digest';
-import { PendingPlacements } from '../src/campaign/pending-placements';
+import { NodeBundleSource } from '../src/campaign/node-bundle-source';
+import { DrawnWorld } from '../src/composition/drawn-world';
 import { Played } from './support/played';
 
 // The browser's engine host and the terminal's session, from one generated world and checkpoint, given the same
@@ -24,8 +25,7 @@ class Pair {
     // What the world holds back taken up after the command that comes to it, as the host's frontier and the terminal's
     // take it (Frontier.expand: PendingPlacements.nearing): the price on the raiders, held until the company comes to
     // the green (OR-9513).
-    const terminal = PlaySession.resume(kept.checkpoint);
-    terminal.extend({ expand: c => PendingPlacements.nearing(c, PendingPlacements.assembled!) });
+    const terminal = DrawnWorld.again(PlaySession.resume(kept.checkpoint), NodeBundleSource.shared);
     return { host, terminal };
   }
   static session(host: EngineHost): PlaySession { return (host as unknown as { session: PlaySession }).session; }

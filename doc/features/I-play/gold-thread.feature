@@ -1636,3 +1636,30 @@ Feature: Aims and the gold thread
     Spec: test/features/world/the-town-leads-on.pin.test.ts
     In: the gold followed from the first town into every province
     Test: leaves no life short of its way in
+
+  Scenario: judged the gold on every walk, and on the way home
+    Spec: test/features/world/the-town-leads-on.pin.test.ts
+    In: the gold followed from the first town into every province
+    Test: judged the gold on every walk, and on the way home
+
+  @OR-13925 @P2 @requirement
+  Scenario: In the dark one answer is given, and it helps: on to daylight, a light that will burn here, one that can be had, or a lit place that goes on
+    Wanted: The company with no light is led to any place that is lit (CompanyLight.seen), which is much less than a
+      place that mends its want. The answer is worked out in three files: CompanyLight, AimNeeds, AimKindle | the
+      owner, 30 December (asks/2026-12-30-defects-by-cause.md, DR-639)
+    How: one reading, its alternatives in that order, and else the page says what is in the way and leaves the rest
+      open. Acceptance: following it changes the light, moves the aim or names the obstacle; two rooms gone between
+      with nothing changed turn the spec red. Then OR-11036, OR-12532, OR-13215 and OR-10868 by their own
+    Status: open (30 Dec)
+    When: M22-beta, Game
+
+  @OR-13926 @P2 @requirement
+  Scenario: An aim that wants more hands is kept while hands are found, and gone back to
+    Wanted: The aim, the obstacle, the want, who would answer it, the next step, and the way back to the aim: said as
+      one thing, and not decided in turn by AimMeanwhile and HandsSought by where the company stands | the owner, 30
+      December (asks/2026-12-30-defects-by-cause.md, DR-639)
+    How: after OR-13924, and drawn from the two together: food, a fare, a healer, a key or an hour may come to use it,
+      each on its own evidence. Acceptance: one aim beyond a lone warrior, entered from four places of the town, leads
+      to the same person, and after they join leads to the aim. Then OR-10869, OR-12661 and OR-11693 by their own
+    Status: open (30 Dec)
+    When: M22-beta, Game

@@ -1,5 +1,7 @@
 import { EngineHost } from '../../web/engine/engine-host';
 import { PlaySession } from '../../src/session/play-session';
+import { DrawnWorld } from '../../src/composition/drawn-world';
+import { NodeBundleSource } from '../../src/campaign/node-bundle-source';
 import { CreatureFacts } from '../../src/campaign/creature-facts';
 import { Content } from '../../src/content';
 import { Counted } from '../../src/counted';
@@ -68,7 +70,8 @@ export class FightSave {
       ...gone.map(a => ({ kind: 'retract' as const, call: at(a.id) })), { kind: 'assert', call: at(band, room) }]);
     save.state.world = CreatureFacts.project(world, save.definition!.actors,
       new CreatureStore(ItemCatalog.of(save.module.catalog), save.creatures)).snapshot;
-    held.session = PlaySession.resume(JSON.parse(JSON.stringify(kept)) as typeof kept);
+    held.session = DrawnWorld.again(PlaySession.resume(JSON.parse(JSON.stringify(kept)) as typeof kept),
+      NodeBundleSource.shared);
     return await host.handle({ kind: 'checkpoint' }) as string;
   }
   // A band of the deep's that falls on whoever it sees (a savage one), no larger than is asked, made the foes stated:

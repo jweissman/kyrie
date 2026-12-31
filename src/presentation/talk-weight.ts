@@ -65,7 +65,7 @@ export class TalkWeight {
     return this.aiming(campaign, rows.filter(r => named.has(r.action.speaker!)));
   }
   // Those of the questions open to the company whose asking would give it an aim it does not hold.
-  private static aiming(campaign: CampaignView, rows: FrameRows) {
+  static aiming(campaign: CampaignView, rows: FrameRows) {
     return rows.filter(r => this.begun(campaign, r.action.success ?? []));
   }
   // The questions raised by what the company learned as it came where it stands (CompanyRecall.met), each by its row

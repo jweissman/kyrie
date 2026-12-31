@@ -3,7 +3,6 @@ import { EngineHost } from '../../web/engine/engine-host';
 import { CheckpointStore } from '../session/checkpoint-store';
 import { PlaySession, type SessionCheckpoint } from '../session/play-session';
 import { Campaign, type CampaignSave } from '../campaign/campaign';
-import { Frontier } from '../world/frontier';
 import { FreshSeeds } from '../world/fresh-seeds';
 import { FirstChoice } from '../creation/first-choice';
 import { DrawnWorld } from '../composition/drawn-world';
@@ -99,10 +98,6 @@ export class TerminalPlay {
   // A kept game or a save file taken up as the terminal plays it: a drawn country's frontier widening as it went.
   static opened(parsed: SessionCheckpoint | CampaignSave, path?: string): PlaySession {
     const session = 'transcript' in parsed ? PlaySession.resume(parsed) : PlaySession.fromSave(parsed, path);
-    const drawn = session.transcript.drawn;
-    if (drawn && Frontier.generated(session.scenario)) {
-      session.extend(new Frontier(session.seed, NodeBundleSource.shared, DrawnWorld.options(drawn)));
-    }
-    return session;
+    return DrawnWorld.again(session, NodeBundleSource.shared);
   }
 }

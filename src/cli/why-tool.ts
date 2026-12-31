@@ -4,6 +4,7 @@
 // instance, or a place something was placed at) by WhyPlacement.
 //   bin/kyrie inspect --why fact <campaign.json> | --world <seed> "at(region__s1_merchant, ?)" [step ...]
 //   bin/kyrie inspect --why placement <campaign.json> | --world <seed> <id> [step ...]
+//   bin/kyrie inspect --why draw <campaign.json> | --world <seed> <staging> | - [step ...]   (a table's rows: WhyDraw)
 //   bin/kyrie inspect --dependents <campaign.json> | --world <seed> <symbol>   (see WhyDependents: nothing is played)
 //   bin/kyrie inspect --why people <campaign.json> | --world <seed>   (the ledger's people: see WhyPlacement.people)
 //   bin/kyrie inspect --why process <campaign.json> | --world <seed> <name> [step ...]   (a Route, Promise, Occasion,
@@ -19,9 +20,11 @@ import { WhyDependents } from './why-dependents';
 import { WhyProcess } from './why-process';
 import { WhyAim } from './why-aim';
 import { WhyCommand } from './why-command';
+import { WhyDraw } from './why-draw';
+import { NodeBundleSource } from '../campaign/node-bundle-source';
 
 export class WhyTool {
-  static readonly usage = 'usage: kyrie inspect --why fact|placement|people|process|command <campaign.json> | --world <seed>'
+  static readonly usage = 'usage: kyrie inspect --why fact|placement|draw|people|process|command <campaign.json> | --world <seed>'
     + ' "<fact>" | <id>'
     + ' [--seed s] [--steps steps.json] [step ...]; kyrie inspect --dependents <campaign.json> | --world <seed> <symbol>';
   static async main(args: string[], print: (line: string) => void = console.log): Promise<number> {
@@ -29,7 +32,7 @@ export class WhyTool {
     // A command has no name to ask for: every step is a step, a `-` where the name stands allowed (OR-10364).
     const [what, ...steps] = kind === 'command' && o.steps[0] !== '-' ? ['-', ...o.steps] : o.steps;
     const asked = kind === 'fact' && what ? WhyFact.parse(what) : undefined;
-    const placed = kind === 'placement' || kind === 'dependents' || kind === 'process' || kind === 'command';
+    const placed = ['placement', 'dependents', 'process', 'command', 'draw'].includes(kind ?? '');
     const people = kind === 'people', world = o.campaign || o.world || o.part;
     if (people && world) { return this.people(o, print); }
     if (!world || !what || (!placed && !asked)) { print(this.usage); return 1; }
@@ -48,6 +51,7 @@ export class WhyTool {
       if (!asked) { for (const step of all) { await j.step(step); } }
       print(PlayTool.stands(j));
       const lines = fact ? await WhyFact.report(j, sources, fact, played!)
+        : kind === 'draw' ? await WhyDraw.report(j.campaign, started.source ?? NodeBundleSource.shared, what)
         : sources ? await WhyPlacement.report(sources, started.report, what) : ['Nothing is known of how it was placed.'];
       for (const line of lines) { print(line); }
     } catch (e) { print(`! ${(e as Error).message}`); return 1; }

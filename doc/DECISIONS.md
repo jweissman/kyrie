@@ -184,7 +184,7 @@ Source: asks/2026-12-06-contested-opening.md (archived: docs-decisions-2026-12-2
 ### DR-092 · No debt openings: every life begins constrained, orchestrated and pulp · 2026-12-06 · active
 
 "These debt openings have got to go. It needs to be all the constrained situation. The constraints need to genuinely feel like puzzles." The opening is orchestrated: a dramatic first light, then a talk, a recruitment and a fight, then the puzzle, then open exploration with very obvious points. (OR-7910 to OR-7912 met)
-Source: asks/2026-12-06-opening-orchestrated.md (archived: docs-decisions-2026-12-28). Superseded in part by: DR-376. Capability: IV-experience/openings.feature. Rows: OR-7910, OR-7911, OR-7912, OR-7915, OR-7916.
+Source: asks/2026-12-06-opening-orchestrated.md (archived: docs-decisions-2026-12-28). Superseded in part by: DR-376, DR-638. Capability: IV-experience/openings.feature. Rows: OR-7910, OR-7911, OR-7912, OR-7915, OR-7916.
 
 ### DR-093 · An exhausted conversation is renewed by the world's changes · 2026-12-06 · active
 
@@ -4603,6 +4603,40 @@ tempted to say that might be _too_ much testing". Measured first; the builder's 
 Source: [the ask](architecture/mission-22/beta/asks/2026-12-30-inner-loop.md). Adds to: DR-012, DR-247, DR-412, DR-521.
 Capability: VI-platform/testing.feature. Rows: OR-13820 to OR-13828, OR-13306.
 
+### DR-641 · The tree is typechecked by its parts, and a package brings nothing for it · 2026-12-30 · active
+
+The owner, 30 December: "I just keep thinking `tsc` should take tens of seconds, not minutes". The builder's calls, which
+can be taken back:
+
+- **Each part reads those beneath it by their declarations:** the packages, the sources with the page, the tools, and the
+  specs in two. The whole with nothing kept is 22 to 27 s and 2.3 to 2.8 GB, where tsc took 199 s and 3.6 GB.
+- **One script writes the parts,** from the files as they are. A package is found by its folder: no folder of types in it,
+  no export of them, no project of its own to keep.
+- **`bun run typecheck` is that, by tsgo.** The night checks the whole at once by tsc (`typecheck:tsc`), which is also
+  what would find an error the parts let by.
+- **No type is said through a private member,** nor one reached by its name in quotes from another file: a declaration
+  leaves it out, and the check would let an error there by. The check says so itself, and the member is opened.
+- **A public member added to a class everything reads is still the whole again.** The parts do not mend that; what would
+  is fewer files reading `Campaign`.
+
+Source: [the ask](architecture/mission-22/beta/asks/2026-12-30-packages-further.md). Adds to: DR-521, DR-636, DR-640.
+Capability: VI-platform/testing.feature. Rows: OR-13822, OR-13820, OR-13891, OR-13893.
+
+### DR-645 · A fight left to the company drinks the potion it carries, once one of them is badly hurt · 2026-12-30 · active
+
+A turn fought for the company used up nothing that it carried, and neither did the fights its reckoning plays. So a
+potion bought was worth nothing to whoever pressed on, and was told as nothing before the fight.
+
+- **What:** a potion that heals, for one of them at a third of their strength or less. A fight pressed on is handed back
+  there first, with the potion on its page; whoever presses on again has seen it.
+- **Everything else is the player's:** a wand, a scroll, a flask of fire; and herbs and linen, which somebody may have
+  asked for.
+
+Trade-off: a potion saved for later may be drunk by a fight pressed on. It can be taken back in one place
+(`CarriedUses.needed`).
+
+Rows: OR-13803, OR-13804.
+
 ## Done
 
 Met and closed; kept as one line each for the record.
@@ -4701,3 +4735,202 @@ _do without_ the hamburger or aside menu entirely". The lead's calls, which can 
 Trade-off: Options is a press further off in the Spectrum than it was. [The
 ask](architecture/mission-22/beta/asks/2026-12-30-spectrum-without-aside.md). Supersedes, in the Spectrum: DR-273, DR-382.
 Adds to: DR-006, DR-007, DR-105. Capability: IV-experience/spectrum.feature. Rows: OR-13795, OR-13796.
+
+### DR-631 · A page has a strict budget of things to look at, in every dress, and the Spectrum is the measure · 2026-12-30 · active
+
+The owner, 30 December: "playing Westernesse in the spectrum is so much faster and more engaging … I'm tempted to say an
+_extremely strict_ UI budget has to be part of this … put all other UI on a diet". The painted page stays painted and is to
+be beautiful. The lead's calls, which can be taken back:
+
+- **What is budgeted is places to look, not words.** In the same place the Spectrum tells five paragraphs where the painted
+  page tells three, and is the lighter.
+- **At rest a page has three:** where one is, what is told, what one can do; in one column, in the same place on every page.
+  Whatever else is had by a row or the one way in.
+- **Three sizes of letter on a page,** and no more.
+- **A fact is said once, and only while it bears on the next choice.** Coin is said at a counter and light when it is
+  short; the date, the food and the coin do not stand under the name of every room.
+- **Nothing comes in unless something goes.** The count is held by a ratchet that only falls.
+- **A press is as soon read in one dress as in the other.** What fades or settles never keeps the words waiting.
+- **A dress keeps its own ways.** One projection (DR-005) is the same marks from the same rows, not the same composition:
+  the Spectrum's foes are small silhouettes again, and what is asked of one dress is not done to the other unasked.
+- **It takes nobody from content.** The dungeon, the stories and the graphs go first.
+
+[The ask, with the two pages side by side](architecture/mission-22/beta/asks/2026-12-30-learn-from-the-spectrum.md). Adds
+to: DR-005, DR-018, DR-233, DR-267. Supersedes, in the Spectrum: DR-482's first point. Capability:
+IV-experience/rows.feature, IV-experience/spectrum.feature. Rows: OR-13797 to OR-13799.
+
+### DR-632 · A floor is drawn as a plan of its rooms and walls, laid out once and painted by every dress · 2026-12-30 · active
+
+The owner, 30 December: "draw proper visualizations (not just diagrams) of complex structures -- ie lay everything out flat
+on a big grid and present it to the player". The lead's calls, which can be taken back:
+
+- **Laid out once, in the engine:** the places and ways the world has, then a cell for each room (PlanLayout), then a plan
+  on squares: each room's floor, the walls, the corridors, the doors by their kind, the stairs. One value, the same for the
+  same floor always; every dress paints it (DR-005): in ink on the painted page, in its own few colours on the Spectrum, in
+  characters in a terminal.
+- **It is a drawing.** No rule, no length of a way and no fact of the world is read from it, and no author writes a
+  coordinate (DR-315).
+- **It is furnished, by hints.** The owner, the same day: "I think it's okay for [the other project] to suggest furniture and other
+  things. Ideally we'd give it hints etc but -- a plain map would be boring." So a room is dressed from what it is for, whose
+  it is, how old and how wet; the same room always the same. What the world has there is drawn first and is the only thing
+  that can be pressed; and nothing is dressed as a find, a way or a foe (a chest is drawn where there is a cache) (DR-010).
+- **What is not known is not there:** a room not yet seen is not on the plan, and a hidden door is wall until it is found.
+- **The floor itself is cut into squares,** and the plan is made to be looked at: "it should sculpt the floor into a grid,
+  and maybe work a little harder to be aesthetically interesting". Of three looks, engraved, lamplit and cut away, the lead
+  chose the last: the floor seen a little from above, its walls, pillars and tables with a height, on dark glass. It is
+  dearer to draw than the engraved and cooler than the lamplit. Gold is kept for the way the page leads, and neither a
+  chest nor the company is drawn in it.
+- **It keeps still.** What is drawn already never moves when more comes to be known.
+- **It is a page of its own,** come to by the map, and adds nothing to the page at rest (DR-631). Its rooms are pressed as
+  the rows are, and it offers nothing the rows do not.
+- **Floors first,** then a whole deep with its floors side by side, then towns and keeps.
+- **The carving and the ink are a package, `kyr-cartographer`** (DR-636): it is given plain rooms, ways and hints, gives back
+  a plan and its drawing, and imports nothing of Kyrie's.
+
+This takes the layout and the drawing out of DR-434's plugin, which waited for the packages: the plugin's terminal walk and
+its country scales stay held, and would read this same value.
+
+[The ask, and the trial of it](architecture/mission-22/beta/asks/2026-12-30-structures-drawn.md). Changes: DR-434. Adds to:
+DR-005, DR-008, DR-315, DR-631. Capability: I-play/wayfinding.feature. Rows: OR-13870 to OR-13875, OR-13725, OR-11672.
+
+### DR-650 · A thread counts once the company has met it · 2026-12-30 · active
+
+The lead, 30 December, for DR-628's draw of a story from a table.
+
+- **A story that carries on a thread goes before one that starts another,** where the company has met the thread: it knows
+  the fact the thread is (`knows(party, word)`).
+- **One that carries on a thread the company has not met is left out,** and is not raced with the rest. The world holds
+  threads from its beginning (every village has the smith's promise): with any of them preferred, every life would be
+  drawn the same story first, which could settle the promise before anybody had spoken of it.
+- **The draw is as the story comes in,** by the world as it stands then, for a staging of `any situation` that waits for
+  something. A favour (`any complication`) is chosen as its country is made, as before, and its kept traces stand.
+
+Trade-off: the story of the smith's promise can come no sooner than the third going-down, since she speaks only after two
+homecomings; six of twelve led lives came to that within a hundred moves (Nightly 52708380356, `met`).
+
+[The reading](design/2026-12-30-shapes-of-story.md). Adds to: DR-013, DR-396, DR-628. Rows: OR-13789, OR-13790.
+
+### DR-636 · What looks back at nothing may be a package now; the gate is for the runtime and the player · 2026-12-30 · active
+
+The owner, 30 December: "Ideally we could bring it over in some isolated fashion though, `kyr-cartographer` so there's a
+boundary for typechecking. In general it would be nice to round the package-extraction flow out further (I just keep
+thinking `tsc` should take tens of seconds, not minutes)". The lead's calls, which can be taken back:
+
+- **The gate (DR-247) stands for the runtime and the player,** whose contracts are still being settled. A part that reaches
+  neither, however far its imports are followed, waits for nothing.
+- **A package is a piece of software of its own.** The owner, the same day: "each package should be an independently useful
+  piece of software on its own and ideally extend `kyr-lang` more or less directly". So it is named for what somebody could
+  do with it and nothing else of ours, and proved by a small program that does it; what stands apart by its imports is only
+  where to cut. The lead's first name for the second one, a floor of rules, clock and topology, was a heap and not a package.
+- **The roster, each on `kyr-lang`:**
+  - `kyr-cartographer`: a Kyr file's places and ways, drawn as a plan. Its core is plain values and imports nothing; what
+    reads a Kyr module is a second door.
+  - `kyr-runtime`: any Kyr world lived in: acts offered and taken, time passed, receipts, a save and its replay. It knows of
+    no hit point. `kyr-interpreter` is not another package: it is in `kyr-lang` already (DR-359).
+  - `kyr-rules`: the d20 rules, a fight fought by itself, given to a runtime as a domain is. `test:combat` is its beginning.
+  - `kyr-player` after them.
+- **The runtime is cut from the rules before either moves.** Of the campaign's 178 files, 68 name the rules and 43 use them;
+  most of it is one knot, what a creature is. That count is held, and only falls.
+- **A package is read by its declarations,** by the game, the specs and the scripts alike (OR-13822, first, since without it a
+  package saves nothing), and is checked by itself.
+- **What it is for is measured, before and after:** the whole check with nothing kept in 30 seconds and 2.5 GB, a package by
+  itself in 10 seconds, on this machine with a slot free. A package that moves neither is not made for the checker's sake.
+- **It never stops the streams:** files move in one mechanical landing, when no helper's branch is open over them.
+
+Changes: DR-012, DR-247, DR-640's second point. [The ask, and the
+count](architecture/mission-22/beta/asks/2026-12-30-packages-further.md). Capability: VI-platform/layers.feature. Rows:
+OR-13822, OR-13890 to OR-13893.
+
+### DR-637 · The next review is to be shown a company that chose otherwise because of its last trip, and an engine that answered at once · 2026-12-30 · active
+
+The owner, 30 December, with two reviews of main: "Some more arch crit if it helps sequencing". The lead's calls, which can be
+taken back:
+
+- **A game reads its own world and no other's.** Mended the same evening (OR-13894), before anything else.
+- **First, one homecoming that is a choice** (OR-13781): the saved warrior's, gone on from three ways, a second companion, or
+  armour, or the coin kept, by the same draws after it. What each could then reach or live through is said on the page. No
+  price moves in the whole economy before that one is a choice. With it, that a town offers its other work while an aim is
+  open, which is what holds OR-13800 and OR-13802; the floor of three places stands.
+- **Beside it, one place for the first four presses** (OR-13897), read together, on s0 and kite, with the record the same: what
+  is settled ahead comes to include the kinds of things declared (OR-13896), then a page's readings are kept over a module
+  that joins and touches none of them (OR-13895). A first press made quicker by a fourth made slower is no gain.
+- **The stories already written are met before more shapes are made** (OR-13850, its census first). The tables go on as far
+  as the two that are begun.
+- **The deeper dungeon goes on,** as the owner asked, and is judged by how deep lives come and what they bring home.
+- **Then a world composed without a game begun** (OR-13898), with two callers waiting: the story graph and the campaign. No
+  package is decided by it.
+- **An instrument is shown to fail** on one breach of what it promises before its word is taken, as the gold's was today.
+- **Not now:** another store for the world, components in place of the creatures' store, rooms of a dungeon made one by one,
+  menus played ahead, and a service for each package. Each waits for the reading the second review asks of it.
+
+[The two reviews](architecture/mission-22/beta/asks/2026-12-30-two-reviews.md). Adds to: DR-626, DR-627, DR-628, DR-636.
+Capability: VI-platform/startup.feature, II-world/expedition-economy.feature. Rows: OR-13894 to OR-13900, OR-13781, OR-13780,
+OR-13850, OR-7850.
+
+### DR-638 · Gamma is two places where a character can have an interesting life; a place outlasts its stories · 2026-12-30 · active
+
+The owner, 30 December: "Just some broader design thoughts, nothing to interrupt sequencing over I think but maybe some
+interesting ideas for the register". The lead's distilling, which can be taken back:
+
+- **The order stands** (DR-637), and beta is not added to. These are Gamma's, but for the circuit and the openings, which are
+  under way.
+- **Two exemplary places:** a countryside with one town, places of every size and a deep worth many trips (OR-13913); and
+  a quarter of Dún Ríerdan, its people busy with one another (OR-13916). The first is proved before the second is begun.
+- **A territory is not a scenario.** A story's end does not use up the place it was in.
+- **Judged by going back:** the same life, the same world, and "last time we were here, we couldn't do this" (OR-13921).
+  A change between two visits has a cause that can be told; no foe comes back by the clock alone.
+- **A beginning need not be a cage.** An ordinary life begins freely and in the middle of something; a constrained one is
+  the exception, and brings an advantage. This narrows DR-092, where every life began constrained; the constrained
+  beginnings there are stay, as some among several.
+- **A beat is a change the engine holds,** and more talk is none (OR-13918). A play edited from a life leaves things out,
+  and never adds what the world did not have.
+- **Voice is the measure,** beside the pages there are: a sentence begins a life (OR-13920).
+- **Plans, maps, rehearsals and small games stay downstream** of the one world and its one set of rules (DR-632, DR-636).
+
+Trade-off: two places made deep leave the other countries as they are through Gamma.
+
+[The two pieces, with a table of where each part is](architecture/mission-22/beta/asks/2026-12-30-territory-and-drama.md).
+Adds to: DR-627, DR-628, DR-637. Narrows: DR-092. Rows: OR-13913 to OR-13923, OR-13780, OR-8136.
+
+### DR-639 · A third of the hands go to the defects that were there, by cause and not by turn; the bed is first · 2026-12-30 · active
+
+The owner, 30 December: "Here's some strategy ideas for defect reduction if it's useful too", with a review of the
+register. Its count was read again and holds: of the rows live on the 28th all but two still are. The lead's calls, which can
+be taken back:
+
+- **Two of the six places** are for inherited defects until their number falls week by week. Urgent failures come before
+  them, as ever, and nobody is asked to find fewer.
+- **By cause.** A cause is a row, and its defects wait on it (OR-13924 to OR-13929). A defect is closed by its own acceptance and
+  never by its cause's: five causes on the 26th were judged to close 27 rows, and closed 18.
+- **The order:** old rows played again against what was mended since (OR-13930); the bed (OR-13924); the dark (OR-13925);
+  a condition by its name (OR-13927); then the fight's words cut short (OR-11146, OR-11147, OR-11330, OR-11633, OR-11634),
+  hands sought, names and journeys. The first aim is fifteen to twenty-five inherited rows closed.
+- **What an act will come to is read from the rule that does it,** and the page keeps no reckoning of its own. It is grown
+  from the bed and the hands sought, and no planner is built before the two of them say what it needs.
+- **Whoever mends a thing that comes back** looks first for its kin in the register, and tries them against the mend.
+
+Trade-off: the first four presses (OR-13897) wait one place longer, being taken up second and not next.
+
+[The review](architecture/mission-22/beta/asks/2026-12-30-defects-by-cause.md). Adds to: DR-002, DR-466, DR-637. Rows: OR-13924
+to OR-13930.
+
+### DR-660 · An achievement is written first as what it asks of the game; a number reached is not one · 2026-12-30 · active
+
+The owner, 30 December: "Just an idea for some more experience/feature pins", with a catalogue of achievements proposed and six
+examples: "Prefer distinctive deeds that express the fantasy of a particular life over arbitrary numerical milestones." The
+lead's calls, which can be taken back:
+
+- **An achievement is a specification of three parts** before it is anything the player sees: what the game must be able to do;
+  what in play offers it; and what the world keeps that shows it was done. A part that is missing is a row.
+- **Four things are told apart.** An achievement is something done. A title is given by somebody, and can be refused or taken
+  away. A legend is a power held for a deed (OR-6080). A legacy is a thing in the world that outlasts whoever made it. One act
+  may bring all four, each by its own rule.
+- **Hidden ones are few,** for extraordinary discoveries of the world's shape and nature. The page never hints that there is one.
+- **Two or three are Gamma's long tests** (OR-13961): the installation and the dragon first, being nearest, then the conspiracy.
+  Nothing is written into a world only to let an achievement be had.
+
+Trade-off: the catalogue is filed and not begun. The order of r6 stands (DR-639), and the seven deeds by number stay until there
+are better ones to put in their place.
+
+[The ask, and what the game has toward each](architecture/mission-22/beta/asks/2026-12-30-achievements.md). Adds to: DR-638.
+Rows: OR-13960, OR-13961.

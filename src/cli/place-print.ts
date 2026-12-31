@@ -1,0 +1,123 @@
+import { PlaceCensus } from '../topology/place-census';
+import type { GraphWay, PlaceGraph } from '../topology/place-graph';
+import type { Drawing, PlaceDrawn, PlaceTemplates } from '../topology/place-templates';
+import { ShapeReading } from '../topology/shape-reading';
+
+// A drawn place on a page of plain characters (OR-13782), so that its author sees its shape at a glance: a floor at a
+// time, each room by its role where its cell is, each way between neighbours by how it goes, and the ways no line can
+// be drawn for written under it; and beside it, what many keys come to.
+type Cells = PlaceDrawn['cells'];
+export class PlacePrint {
+  static readonly marks = '-- walk  ~~ long way  ==: stair, ladder or shaft  >v<^ one way  ? hidden  # barred'
+    + '  % locked';
+  private static readonly doors = { found: '?', made: '#', unlocked: '%' };
+  static drawn(key: string, { graph, cells, refused, plain, told }: PlaceDrawn): string[] {
+    const depths = [...new Set(graph.places.map(p => p.depth))].sort((a, b) => a - b);
+    const again = plain ? `every draw refused: its plain shape (${refused[0]})`
+      : refused.length ? `asked ${refused.length + 1} times: ${[...new Set(refused)].join('; ')}` : '';
+    return [`${key}: ${this.shape(graph)}`, ...again ? [again] : [],
+      ...Object.entries(told).filter(([k, v]) => !k.startsWith('_') && typeof v !== 'object')
+        .map(([k, v]) => `${k}: ${String(v)}`),
+      ...depths.flatMap((d, i) => ['', ...depths.length > 1 ? [`Floor ${i + 1}`] : [], ...this.floor(graph, cells, d)])];
+  }
+  // How large it is, how many ways round it has and how many dead ends, every door of it open.
+  private static shape(graph: PlaceGraph): string {
+    const { places, loops, deadEnds } = this.read(graph);
+    return `rooms ${places}, ways round ${loops}, dead ends ${deadEnds}`;
+  }
+  private static read(graph: PlaceGraph) {
+    return ShapeReading.of({ ...graph, ways: graph.ways.map(({ opens: _opens, ...w }): GraphWay => w) });
+  }
+  private static floor(graph: PlaceGraph, cells: Cells, depth: number): string[] {
+    const here = graph.places.filter(p => p.depth === depth), on = new Set(here.map(p => p.id));
+    const ways = graph.ways.filter(w => on.has(w.a) || on.has(w.b));
+    const lined = ways.filter(w => cells.has(w.a) && cells.has(w.b) && on.has(w.a) && on.has(w.b)
+      && this.apart(cells, w) === 1);
+    const grid = here.every(p => cells.has(p.id)) ? this.grid(graph, here.map(p => p.id), cells, lined)
+      : here.map(p => p.id);
+    return [...grid, ...ways.filter(w => !lined.includes(w) && on.has(w.a)).map(w => this.said(graph, w)),
+      ...lined.filter(w => w.key).map(w =>
+        `${this.name(graph, w.a)} to ${this.name(graph, w.b)}: its key at ${this.name(graph, w.key!)}`)];
+  }
+  private static apart(cells: Cells, { a, b }: GraphWay): number {
+    const [p, q] = [cells.get(a)!, cells.get(b)!];
+    return Math.abs(p[0] - q[0]) + Math.abs(p[1] - q[1]);
+  }
+  // A room by its role where no other has it, else by where it stands.
+  private static name({ places }: PlaceGraph, id: string): string {
+    const role = places.find(p => p.id === id)?.role;
+    return role && places.filter(p => p.role === role).length === 1 ? role : id;
+  }
+  private static said(graph: PlaceGraph, { a, b, kind, minutes, oneWay, opens, openedAt, key }: GraphWay): string {
+    const [from, to] = [this.name(graph, a), this.name(graph, b)];
+    return [`${from} to ${to}: ${kind}, ${minutes} min`, oneWay && 'one way', openedAt ? `opened from ${from} alone`
+      : opens && { found: 'hidden', made: 'barred', unlocked: 'locked' }[opens],
+    key && `its key at ${this.name(graph, key)}`]
+      .filter(x => !!x).join(', ');
+  }
+  // The rooms in their cells, each as wide as the longest name, five characters between two and a line under each.
+  private static grid(graph: PlaceGraph, ids: readonly string[], cells: Cells, ways: readonly GraphWay[]): string[] {
+    const role = new Map(graph.places.map(p => [p.id, p.id === graph.entry ? `*${p.role}` : p.role ?? p.id]));
+    const wide = ids.reduce((n, id) => Math.max(n, role.get(id)!.length), 0) + 2;
+    const at = ids.map(id => ({ id, x: cells.get(id)![0], y: cells.get(id)![1] }));
+    const ys = at.map(c => c.y).sort((a, b) => a - b);
+    const top = ys[0]!, rows = ys.at(-1)! - top + 1;
+    const page = Array.from({ length: rows * 2 - 1 }, () => new Map<number, string>());
+    for (const { id, x, y } of at) {
+      page[(y - top) * 2]!.set(x * (wide + 5), `[${this.middle(role.get(id)!, wide - 2)}]`);
+    }
+    for (const w of ways) {
+      const [[ax, ay], [bx, by]] = [cells.get(w.a)!, cells.get(w.b)!];
+      if (ay === by) {
+        page[(ay - top) * 2]!.set(Math.min(ax, bx) * (wide + 5) + wide, this.across(w, bx > ax));
+      } else {
+        page[(Math.min(ay, by) - top) * 2 + 1]!.set(ax * (wide + 5), this.middle(this.down(w, by > ay), wide));
+      }
+    }
+    return page.map(row => [...row].sort(([a], [b]) => a - b)
+      .reduce((line, [x, text]) => line.padEnd(x) + text, '').trimEnd());
+  }
+  private static middle(text: string, wide: number): string {
+    return text.padStart(Math.floor((wide + text.length) / 2)).padEnd(wide);
+  }
+  private static across(w: GraphWay, on: boolean): string {
+    const line = w.kind === 'tunnel' ? '-' : w.kind === 'crawl' ? '~' : '=', arrow = w.oneWay ? on ? '>' : '<' : line;
+    return line.repeat(2) + (w.opens ? this.doors[w.opens] : w.oneWay ? arrow : line) + line.repeat(2);
+  }
+  private static down(w: GraphWay, on: boolean): string {
+    const line = w.kind === 'tunnel' ? '|' : w.kind === 'crawl' ? '~' : ':';
+    return w.opens ? this.doors[w.opens] : w.oneWay ? on ? 'v' : '^' : line;
+  }
+  // Several side by side, as many to a row as there is room for.
+  static beside(blocks: readonly string[][], columns: number): string[] {
+    const rows: string[][][] = [];
+    let used = Infinity;
+    for (const block of blocks) {
+      const wide = block.reduce((n, l) => Math.max(n, l.length), 0) + 4;
+      if (used + wide - 4 > columns) { rows.push([]); used = 0; }
+      rows.at(-1)!.push(block); used += wide;
+    }
+    return rows.flatMap((row, i) => [...i ? [''] : [], ...this.joined(row)]);
+  }
+  private static joined(blocks: readonly string[][]): string[] {
+    const wides = blocks.map(b => b.reduce((n, l) => Math.max(n, l.length), 0) + 4);
+    return Array.from({ length: blocks.reduce((n, b) => Math.max(n, b.length), 0) }, (_, i) =>
+      blocks.map((b, n) => (b[i] ?? '').padEnd(wides[n]!)).join('').trimEnd());
+  }
+  // How many keys may draw nothing before no more are asked: a template so wrong is slow, and is known for what it is.
+  static readonly enough = 5;
+  static counted(places: PlaceTemplates, template: string, drawing: Drawing = {}): string[] {
+    const { keys, again, fell, why, drawn } = PlaceCensus.of(places, template, drawing, this.enough);
+    const read = drawn.map(d => this.read(d.graph)), first = keys - again - fell.length;
+    return [`${keys} keys: ${first} drawn at the first asking, ${again} after more, ${fell.length} never`
+      + (fell.length ? ` (${fell.join(', ')})${keys < PlaceCensus.keys ? ', and no more were asked' : ''}` : ''),
+    ...read.length ? [this.spread('rooms', read.map(r => r.places)), this.spread('ways round', read.map(r => r.loops)),
+      this.spread('dead ends', read.map(r => r.deadEnds))] : [],
+    ...why.slice(0, 5).map(([reason, n]) => `refused ${n}: ${reason}`)];
+  }
+  // How many of the draws have each number of a thing.
+  private static spread(what: string, all: readonly number[]): string {
+    const of = [...new Set(all)].sort((a, b) => a - b).map(n => `${n} in ${all.filter(x => x === n).length}`);
+    return `  ${what}: ${of.join(', ')}`;
+  }
+}

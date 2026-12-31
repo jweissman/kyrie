@@ -448,6 +448,15 @@ Stage call "a caller at the house" of caller at hall {
   }` draws one from `data/situations/bricks.json`, whose rows are ids by order and by stake (or `{ "brick": id, "on":
   ["lake"] }`), of those whose every role it can fill, keyed by the staging: a row added moves only the draws it wins.
   A socket for a brick is filled by the same rule. A brick holds only bricks of a lower order (test/small/bricks).
+- **Any that fits, when it comes** (OR-13789, OR-13790): `Stage under "what waits" of any situation at vault when
+  homes(party) >= 1 { leader bound to keeper. }` is drawn as its `when` comes true, by the world as it stands. Until
+  then each row is a value, and nothing of it is in the world. The ground is the staging's `on`, or the place's own
+  word (`Initially Assert ground(vault, ground_grave).`). A role the staging leaves unbound is found by the
+  situation's own `conditions` (module.json), all of them together; a row with a role nobody answers is left out, and
+  so is one drawn before. A row whose manifest says `"carries": "word"`, a role that is a fact, goes before the rest
+  where the company knows that fact, and is left out where it does not (DR-650). `bin/kyrie inspect --why draw --world
+  <seed> -` prints each row's value, or which was drawn and why no other. Read `data/situations/name-asked`; the
+  proving specs are test/table-draws, test/name-asked and test/village-under.
 - **A favour** (OR-11135) is a complication with an `asker: somebody who goes with you`, in the table with the ground it
   is asked on (`town`, `road`, `indoors`). Whoever asks says by when and who is the worse if it is not done; its first
   event tells the engine so (`({asker} wants it within 3 hours)`), and what comes of it, done or left, waits on
@@ -586,7 +595,8 @@ That makes a new template group the cheapest way to add variation to every world
 or template, `bin/kyrie lint <file>.kyrt` (it tells a line that is not Kyr where it stands), `bin/kyrie world <seed>`
 (it compiles every template; a mistake fails here), then `bin/kyrie play --world <seed> --as human/thief/Wat "<label>"
 zzqqxx` to see it offered (an unmatched label lists every choice). `bin/kyrie deem browse|sample|compare` is the Deem
-workbench.
+workbench. **The shape of a place** is a template too, in the words of
+[Graphs from children](../design/2026-12-30-graphs-from-children.md); `bin/kyrie deem place <file.json>` prints one.
 
 **Who can be hired in a first town** (DR-487). `data/generation/scenes/travellers.kyrt` holds somebody of each calling,
 written only where the town has nobody of it. A person of the town who would come along says so in their own section

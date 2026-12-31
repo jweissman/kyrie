@@ -45,6 +45,8 @@ export interface BundleRequest {
   // type it must be; meets: the conditions its situation puts on them, by its roles' names; filled: once it comes, who
   // or what each is (FoundRoles).
   awaits?: string; found?: Record<string, string>; meets?: string[]; filled?: Record<string, string>;
+  // One that asks a table for any situation as it comes in: what it asked, and each row it may be (TableDraws).
+  asks?: { order: string; about?: string; on?: string }; among?: readonly import('./table-draws').TableRow[];
   // The installed module it is a part of (ModuleExtension): named under that one's namespace, drawing on its random
   // identity, compiled against what it declares; installed after it, as no installation of its own.
   // whole: the whole of which the module it is under is the head (AdventureHeads), compiled as itself, with no
@@ -84,6 +86,8 @@ export interface CampaignManifest {
 export interface BundleManifest {
   // at: the role the place a staging is at binds, where a situation's places are more than one (StagedSituations).
   roles?: Record<string, RoleContract>; at?: string;
+  // The role, of a fact, that is the thread it carries on, where it carries on one the world holds (TableDraws).
+  carries?: string;
   version: 1; source: string | string[]; rules: string | string[]; globals?: string[]; imports?: string[];
   // Beside a source file, what a generator declared for it as values (ModuleSource), by the file's name: lowered into
   // its module where it stands, never parsed (AX-04, generated-ir.md).
@@ -101,6 +105,8 @@ export interface BundleManifest {
     templates?: string };
   // Experience for each companion when the module's goal first holds.
   experience?: number;
+  // What it is, in words, for whoever stages it or reads it as a value (ScenarioValues).
+  about?: string;
   // Why a going-on keeps no clock, when it keeps none: it waits on the company, and grows no worse for it (PT-29).
   unclocked?: string;
   // A brick of the library (Bricks): its order, and what is at stake in it.
@@ -406,7 +412,7 @@ export class ModuleBundle {
   static load(...a: Parameters<typeof ModuleBundle.loading>): Promise<ModuleDraft> {
     return Costs.timed('install', () => ModuleBundle.loading(...a), { id: a[0].id });
   }
-  private static async loading(request: BundleRequest, options: {
+  static async loading(request: BundleRequest, options: {
     seed: string; installed?: InstalledModule[]; elapsed?: number; names?: readonly string[]; party?: number;
     canonless?: boolean; kinds?: Module['catalog']; vocabulary: VocabularyContext;
     // The campaign's module as it stands, for a part of one installed (request.under) to be compiled against.

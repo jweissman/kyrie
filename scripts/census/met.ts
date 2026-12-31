@@ -7,6 +7,7 @@ import { Crossings } from '../../test/support/crossings';
 import { FirstHour } from '../../test/support/first-hour';
 import { HonestPlayer } from '../../test/support/honest-player';
 import { PageLacks } from './page-lacks';
+import { SituationsMet, type Reached } from './situations-met';
 
 // What a life meets (DR-395; the owner, 28 December: "It's no use if we add a bunch of things to the game that don't
 // actually end up encountered in play"): lives made as the page makes one and led by the page alone (HonestPlayer), and
@@ -26,6 +27,7 @@ import { PageLacks } from './page-lacks';
 //             no aim held at all (OR-11282: an intention made, and its thread lost);
 //   lacks     pages that show no way never taken where there is one, or no work where the aim is beyond the company
 //             (PageLacks): which, its move and its place;
+//   situations  of each situation of the library in its world, how far the life came with it (SituationsMet, OR-13850);
 //   stopped   the page led nowhere before the moves were done; fell    the company did;
 //   asked     what an act there asked for that nobody of the company had, and at how many places.
 //   bun scripts/census/met.ts [--moves=120] [--callings=warrior,mage] [s0 s1 s4 …]   (a life to a line, as JSON)
@@ -38,6 +40,7 @@ export interface Life {
   sites: string[]; deeds: Record<string, number>; known: string[]; field: string[]; cast: string[]; fieldCast: string[];
   asked: Record<string, number>; unled: Record<string, number>; aimless: number;
   lacks?: string[];
+  situations?: Reached;
 }
 export class Met {
   static readonly callings = ['warrior', 'mage', 'thief', 'cleric'];
@@ -53,7 +56,7 @@ export class Met {
     const cast = new Set<string>(), fieldCast = new Set<string>(), deeds: Record<string, number> = {};
     const carried = new Set<string>(), equipped = new Set<string>(), usedInCombat = new Set<string>();
     const asked = new Map<string, Set<string>>(), beside = new Set<string>(), trail: string[] = [];
-    const crossed: Record<string, number> = {}, came: Record<string, number> = {};
+    const crossed: Record<string, number> = {}, came: Record<string, number> = {}, stories = new SituationsMet(c);
     const unled: Record<string, number> = {}, fights: string[] = [], walk = new Crossings(s), lacks: string[] = [];
     let stopped: string | undefined, n = 0, aimless = 0, walked = 0;
     for (; n < moves && c.running; n++) {
@@ -62,6 +65,7 @@ export class Met {
       const led = lead ? `${lead.why}${lead.continues ? ' gold' : ''}` : 'none';
       const aim = screen.aims?.find(a => a.followed)?.id;
       lacks.push(...PageLacks.of(h.glanced).map(k => `${k} ${n} ${here}`));
+      stories.page(n, h.glanced);
       if (!aim) { aimless++; } else if (!g.acts.some(a => a.continues)) {
         const why = Met.unled(g.continuance?.said);
         unled[why] = (unled[why] ?? 0) + 1;
@@ -81,7 +85,7 @@ export class Met {
       const again = walk.after(need);
       if (c.world.one('at', 'party') !== here) { walked++; }
       if (again) { for (const [of, k] of [[crossed, led], [came, again.as]] as const) { of[k] = (of[k] ?? 0) + 1; } }
-      for (const e of c.history.slice(from)) {
+      for (const e of stories.moved(n, c.history.slice(from))) {
         const deed = /^\w+/.exec(e.action)?.[0] ?? e.action;
         deeds[deed] = (deeds[deed] ?? 0) + 1;
         for (const x of Met.named(c, e.action)) { if (Canon.abilities[x]?.spell) { fieldCast.add(x); } }
@@ -96,7 +100,7 @@ export class Met {
       foes: [...foes], fights, beside: [...beside], things: [...things],
       carried: [...carried], equipped: [...equipped], usedInCombat: [...usedInCombat], trail, unled, aimless,
       places: places.size, back: Object.values(came).reduce((a, b) => a + b, 0), crossed, came, walked, lacks,
-      sites: [...sites], deeds,
+      sites: [...sites], deeds, situations: stories.reached,
       known: this.known(c), field: [...field], cast: [...cast], fieldCast: [...fieldCast],
       asked: Object.fromEntries([...asked].map(([k, at]) => [k, at.size])) };
   }

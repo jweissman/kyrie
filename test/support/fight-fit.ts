@@ -65,7 +65,7 @@ export class FightFit {
         }
       }
       // No words over others: each region's words clear of every other region's (the telling had run under the rows).
-      const regions = ['.beat', '.telling-head', '.ours', '.field', '.status', '.sides', '.turn', '.moves', '.zx-head', '.zx-region', '.zx-log', '.zx-rows',
+      const regions = ['.beat', '.telling-head', '.ours', '.field', '.status', '.sides', '.turn', '.moves', '.zx-title', '.zx-region', '.zx-log', '.zx-rows',
         '.zx-console', '.zx-text'];
       const region = (e: Element) => regions.find(r => e.closest(r));
       // Only what is in sight: words past a scrolling box's fold are under it, not over anything.

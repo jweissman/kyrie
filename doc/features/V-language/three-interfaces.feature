@@ -61,6 +61,8 @@ Feature: Player, author and procedural agent meeting one authoritative fiction
       row live on the page to its new question asked, 11 s in The Borrowed Bell, 13 in Skeel, 11 in Lowlight, and 49 in
       s0's drawn country (70 from a cold start). The slowest step was the lint, 4 s of a campaign and 22 of a country;
       it is 15 to 18 now, with the same findings. The step that failed was finding the source: OR-12942, OR-12943
+    Note: its first minute, as the owner put it on 30 December (DR-638): a few lines between two people, Play, and they are
+      heard and seen at once, with a cast and a setting that stand in until others are named
     Status: open (9 Dec)
 
   @OR-8697 @P3 @direction
@@ -444,3 +446,15 @@ Feature: Player, author and procedural agent meeting one authoritative fiction
       them). Next the company and the installs that an edited line does not touch, kept from the moment before it
     Status: open (30 Dec)
     When: M22-beta, Instruments
+
+  @OR-13920 @P2 @direction
+  Scenario: A character said in a sentence is begun and in a scene at once, by voice, and gone on with for weeks
+    Wanted: "A sufficient spoken character specification should permit immediate character creation and entry into
+      play. Avoid extraneous character-development interviews." The one who tells it speaks for the world and never
+      for the player, and makes up no person, event or consequence that the engine lacks | the owner, 30 December
+      (asks/2026-12-30-territory-and-drama.md, DR-638)
+    How: acceptance: over MCP, one sentence ("a dwarf priest who has lost her faith") begins a life with sensible
+      answers for the rest, and the first reply is a scene with somebody wanting something; the same life is opened a
+      week later and says where it stood. What the player tried and could not do is kept (OR-13785)
+    Status: open (30 Dec)
+    When: M22-gamma, Game

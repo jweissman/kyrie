@@ -881,3 +881,14 @@ Feature: Dungeons and sites
       first came to the floor, and no longer does. Both clients draw it of one row (Screen.floors), looked at in 390 and
       1280, painted and Spectrum (DR-618)
     When: M22-beta, World
+
+  @OR-13901 @P3 @direction
+  Scenario: A company wandered about a dungeon of ours by the keys, its fights fought by themselves
+    Wanted: "a simple roguelike where you wander around a dungeon we've created with your party": hjkl on the map, foes that keep
+      coming and are closed with unasked, levels gained and gear changed for the better by itself, and still the player's to
+      change. A minigame, or a thing of the encyclopedia's; a tiny experiment, which is to crowd nothing out | the owner,
+      30 December (asks/2026-12-30-a-wandering-dungeon.md)
+    How: after the drawn floors (OR-13870) and fights fought alone (OR-13891), of which it would be the first other use; then
+      one floor, one company, an hour's work to see whether it is any fun
+    Status: open (30 Dec)
+    When: later, Game

@@ -64,6 +64,8 @@ describe('a walk by the gold', () => {
       return n > 1 && (led.get(`${aim}|${b}>${a}`) ?? 0) > 1;
     }), ...[...to].filter(([, n]) => n > 2)].map(([k, n]) => `${k} ×${n}`);
     expect(broken).toEqual([]);
+    // The gold led it somewhere, or there would be no circle to find (OR-13829).
+    expect(led.size).toBeGreaterThan(0);
     expect(circles).toEqual([]);
   }, 300000);
 });

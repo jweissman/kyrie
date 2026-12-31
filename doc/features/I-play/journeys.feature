@@ -210,3 +210,14 @@ Feature: Journeys over known ways
     Spec: test/small/light-on-the-way.test.ts
     In: a light gone out on a journey
     Test: is followed by the next the company carries, lit on the way and told, and the journey goes on
+
+  @OR-13928 @P2 @requirement
+  Scenario: A journey is offered only where its first leg can be gone, by the test that will be made of it
+    Wanted: A place known of, a way known, and a journey that can be begun now are three things. The third is what a
+      mark on the map and "Take the road to" promise, and it is reckoned by Itinerary apart from Travel.step | the
+      owner, 30 December (asks/2026-12-30-defects-by-cause.md, DR-639)
+    How: the departures that can be made from here, worked out once for a state of the world and read by every offer:
+      it should cost less than now, and is measured. A journey broken off on its way is no fault. Acceptance: OR-10747
+      and OR-11053 by their own; an act's time no longer than before
+    Status: open (30 Dec)
+    When: M22-beta, Game

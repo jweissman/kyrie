@@ -1,14 +1,16 @@
 /// <reference lib="dom" />
 import type { Page } from 'playwright-core';
 import { MonoBrowser } from '../test/support/mono-browser';
+import { HowStands } from '../test/support/how-stands';
 import { Rail } from '../test/support/rail';
 import { SheetWalks, type SheetRun } from './contact-sheet-walks';
 import type { SheetCamera } from './contact-sheet-camera';
 
 // The way out of play (OR-4480) and the Spectrum's embers (OR-4490), in both clients: the title (the Spectrum's
-// embers), a life set out on at once, its place with the mark of the party's aside, the aside by Escape, Options at its
-// Larger letters and the place again with the mark at them, a conversation where there is one, and A new life held,
-// to how it begins (the Spectrum's embers again) and the new life's first place, the page never loaded again.
+// embers), a life set out on at once, its place, the party's aside (the Spectrum: how the company stands) by Escape,
+// Options at its Larger letters and the place again with the mark at them, a conversation where there is one, and A new
+// life held, to how it begins (the Spectrum's embers again) and the new life's first place, the page never loaded
+// again.
 //   bun scripts/contact-sheets.ts --walks wayout --sizes 1366x650,390x844
 export class SheetWayOut {
   static async walk(run: SheetRun): Promise<void> {
@@ -21,7 +23,6 @@ export class SheetWayOut {
       await page.close();
     }
   }
-  // The aside's rows are drawn alike in both.
   static row(zx: boolean, id: string): string { return `${zx ? `.zx [data-row="${id}"], ` : ''}[data-action="${id}"]`; }
   static async played(page: Page) {
     await page.waitForFunction(() => ['explore', 'prologue'].includes((window as unknown as {
@@ -56,11 +57,12 @@ export class SheetWayOut {
     await cam.step('place', `${name}: a life at once, its place, the aside's mark`, async () => {
       await page.click(row('set-out-now')); await SheetWayOut.played(page);
       await page.keyboard.press('Escape'); await page.waitForTimeout(600);
-      if (await page.locator(row('anew')).count()) { await page.keyboard.press('Escape'); }
+      if (await page.locator(row('options')).count()) { await page.keyboard.press('Escape'); }
       await page.waitForTimeout(1500);
     });
-    await cam.step('aside', `${name}: the party's aside, by Escape`, async () => {
-      await page.keyboard.press('Escape'); await page.waitForSelector(row('anew'));
+    // The Spectrum's page of how the company stands (DR-630), where the painted page has its aside.
+    await cam.step('aside', `${name}: ${zx ? 'how the company stands' : 'the party\'s aside'}, by Escape`, async () => {
+      await page.keyboard.press('Escape'); await page.waitForSelector(row('options'));
     });
     await cam.step('options', `${name}: Options, from the aside, Larger`, async () => {
       for (const at of ['options', 'options:settings', 'options:page']) { await page.click(row(at)); }
@@ -71,7 +73,8 @@ export class SheetWayOut {
       for (const at of ['options:page', 'options:settings']) {
         await page.keyboard.press('Escape'); await page.waitForSelector(row(at));
       }
-      await page.keyboard.press('Escape'); await Rail.aside(page, false);
+      await page.keyboard.press('Escape');
+      if (zx) { await HowStands.up(page, true); await HowStands.away(page); } else { await Rail.aside(page, false); }
       await page.waitForTimeout(800);
     });
     // Someone to talk with, where the new life's first place has one.
@@ -82,7 +85,7 @@ export class SheetWayOut {
       });
     }
     await cam.step('anew', `${name}: A new life, held: how it begins, asked once`, async () => {
-      await Rail.aside(page, true);
+      if (zx) { await HowStands.open(page); await page.click(row('options')); } else { await Rail.aside(page, true); }
       await page.locator(row('anew')).first().hover();
       await page.mouse.down(); await page.waitForTimeout(1400); await page.mouse.up();
       await page.waitForSelector(row('set-out-now'));

@@ -25,7 +25,7 @@ interface At { seed: string; source: BundleSource; vocabulary: VocabularyContext
   kept?: CountryCache | undefined; key?: string | undefined }
 export class RegionHeld {
   static of(...a: Parameters<typeof RegionHeld.held>) { return Costs.timed('placed', () => this.held(...a)); }
-  private static async held(region: Region, listed: ManifestEntry[],
+  static async held(region: Region, listed: ManifestEntry[],
     at: At & { path: string }): Promise<{ told: Record<string, string>; composed?: Composed }> {
     if (!listed.some(e => Composition.isKit(e))) { return { told: {} }; }
     // Read as the campaign's manifest is read (ModuleBundle.campaign): each path from the manifest's own.

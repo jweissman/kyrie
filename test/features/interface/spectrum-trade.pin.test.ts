@@ -121,9 +121,9 @@ describe('Interface › Trade in the Spectrum', () => {
     const shown = renderToStaticMarkup(createElement(ZxScreen.View, { parts: side }));
     expect(drawn(shown).at(-1)).toBe(TradeQuestion.more);
   });
-  it('puts the purse in the status line, each ware\'s price at its right and a sale\'s takings, from the row\'s price', () => {
+  it('puts the purse beside the trader\'s name, each ware\'s price at its right and a sale\'s takings, from the row\'s price', () => {
     const html = Store.html(0), rows = Store.every();
-    expect(html).toMatch(/<span class="zx-status"[^>]*>12 COIN<\/span>/);
+    expect(html).toContain('<span class="zx-rest"> · 12 coin</span></h1>');
     const row = (id: string) => rows.find(r => r.id.endsWith(id))!;
     expect(row('Sell a battleaxe — 2 coin')).toMatchObject({ label: 'Sell a battleaxe', price: '+2' });
     expect(row('Buy/0:A torch — 1 coin')).toMatchObject({ label: 'A torch', price: '1' });

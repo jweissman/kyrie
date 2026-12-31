@@ -18,14 +18,15 @@ import { ZxJuice } from './zx-juice';
 import { ZxEmbers } from './zx-embers';
 import { ZxTold } from './zx-told';
 import { ZxSaid } from './zx-said';
+import { StandingRow } from '../../../src/frame/standing-row';
 import type { Backdrop } from '../../../src/creation/opening-pages';
 
 // The Spectrum's one frame (OR-2222; the owner, 28 November: "basically 3-5 view templates, just rendering the content,
 // image, narration and options"; 29 November: "make the image take up the entire background. No transparency or any
 // effects that couldn't be made on ZX spectrum"): the screen a grid of character cells (ZxGrid), the painting filling
-// it, a status line across its top (where, and what the template keeps in view: the purse, the company's state), one
-// solid box of words on whole cells of it (the title, the words, the rows, the line that says what the lit row is, the
-// keys), and the diamond in the cell at the bottom right, in the engine's colour, on every page. Every template (scene,
+// it to its top edge (no bar across it: the owner, 30 December, DR-630), one solid box of words on whole cells of it
+// (the heading: where one is, whole, or whom one talks with; the words, the rows, the line that says what the lit row is,
+// the keys), and the diamond in the cell at the bottom right, in the engine's colour, on every page. Every template (scene,
 // talk, trade, fight, page, book) is these parts filled from the engine's rows; the frame lays them out the same way
 // at every size and keeps nothing but which row is lit, which held row is armed, and which page of a long list is up.
 // Hovering or lighting a row changes no size (OR-2550): the line that says it is reserved (ZxSaid). A template
@@ -51,7 +52,9 @@ export interface ZxParts {
   // focus and across: where the face sits in it (percentages of its height and width); sitter: a likeness, held with
   // its face in the middle of the cells the boxes leave (ZxGrids.clear), not the painting's middle.
   picture?: ZxPicture;
-  head?: string[]; emblem?: string; status?: string; diamond?: { tone?: string; words: string[] };
+  // title: the heading; head: what stands after it in the same line, dim (where the place is, the purse at a counter),
+  // or the heading itself where there is no title.
+  head?: string[]; diamond?: { tone?: string; words: string[] };
   title?: string; lines: ZxLine[]; rows: ZxRow[];
   // The page is its title and its rows alone, on the screen's middle, the title in the machine's letters several times
   // their size (PageHints.heading 'name', the game's own; OR-12571): no line that says the lit row, and no keys.
@@ -133,7 +136,7 @@ export class ZxScreen {
     const considered = lit >= 0 && shown.rows[lit] ? ZxRows.said(shown.rows[lit]) : undefined, late = PageFrame.useUnanswered();
     const air = ZxSky.asked(useContext(ZxSky.Air), parts.kind), colour = useContext(ZxColour.Asked);
     const ink = colour ? ZxColour.ink(colour.mode, colour.at, parts.kind) : undefined;
-    const text = <ZxScreen.Words parts={parts} grid={grid} />;
+    const text = <><ZxScreen.Heading said={ZxScreen.heading(parts, grid)} /><ZxScreen.Words parts={parts} grid={grid} /></>;
     // The hand come to another row: what was said of the last one goes with it.
     const attend = (n: number) => { if (n !== lit) { say(undefined); } light(n); };
     const menu = <ZxScreen.Menu parts={parts} grid={grid} shown={shown} at={{ lit, armed, light: attend, pressed,
@@ -155,13 +158,6 @@ export class ZxScreen {
         {...shaken ? { shaken: [shaken[0] * grid.cell, shaken[1] * grid.cell] as [number, number] } : {}} />}
       {(parts.backdrop === 'embers' || parts.backdrop === 'sky')
         && <ZxEmbers.View grid={grid} low={!!parts.named} stars={parts.backdrop === 'sky'} />}
-      {/* No bar where it would say nothing (Options, the ball: OR-8548, under one line or none). */}
-      {(!!parts.head?.length || !!parts.status || !!parts.emblem) && <header className="zx-head" {...PageFrame.slot('header')}>
-        {parts.emblem && ZxScreen.udg[parts.emblem] && <svg className="zx-emblem" viewBox="0 0 8 8" aria-hidden="true"
-          focusable="false" shapeRendering="crispEdges"><path d={ZxScreen.cells(ZxScreen.udg[parts.emblem]!)} /></svg>}
-        <span className="zx-where">{ZxScreen.where(parts, grid)}</span>
-        {parts.status && <span className="zx-status" data-region="status">{parts.status}</span>}
-      </header>}
       {parts.company && <ZxField.Gathered grid={grid} ours={parts.company} />}
       {parts.field
         ? <ZxField.View grid={grid} field={parts.field} {...aimed ? { aimed } : {}}>{text}{menu}</ZxField.View>
@@ -170,27 +166,25 @@ export class ZxScreen {
           <ZxScreen.Unkept />{menu}</ZxScreen.Box>}
       <p className="zx-console" data-region="console"><span className="zx-console-line">{useContext(ZxConsole.Line)}</span>
         {parts.rail?.map(m => <ZxScreen.Mark key={m.id} mark={m} />)}
-        <ZxScreen.Save />
-        <ZxScreen.Aside /></p>
+        <ZxScreen.Save /></p>
       <ZxScreen.Diamond parts={parts} say={say} />
     </div>;
   }
-  // What the status line says of where one is: of a fight whose round and place are longer than it, the place alone (its
-  // sword says that it is a fight, and the log which round).
-  private static where({ kind, head = [], emblem }: ZxParts, grid: ZxGrid): string {
-    const all = head.join(' · '), place = head.at(-1) ?? '';
-    return kind === 'fight' && all.length + (emblem ? 4 : 2) > grid.cols * 2 ? place.charAt(0).toUpperCase() + place.slice(1) : all;
+  // What the heading says, first and then the rest: in a fight, one line of its region, the first alone where the rest is
+  // too long for it.
+  static heading({ kind, title, head = [] }: Pick<ZxParts, 'kind' | 'title' | 'head'>, grid: ZxGrid): string[] {
+    // A place and what it is in, as one is written after the other; after a name, what stands beside it.
+    const all = title ? [title, ...head.map(h => ` · ${h}`)] : head.map((h, i) => i ? `, ${h}` : h), room = ZxGrids.field(grid).actions.width * 2 - 2;
+    return kind === 'fight' && all.join('').length > room ? all.slice(0, 1) : all;
   }
-  // The way to the party's aside (DR-382), in the console line's right: three lines in a cell of the machine's own
-  // graphics, no word.
-  private static Aside() {
-    const mark = useContext(ZxConsole.Aside);
-    if (!mark) { return null; }
-    return <Pressable.Own className="zx-mark zx-game" data-control="game-mark"
-      data-action="aside" aria-label={mark.said} aria-expanded={false}
-      onClick={e => { PressGuard.unfocused(e); mark.go(); }}>
-      <svg viewBox="0 0 8 8" aria-hidden="true" focusable="false" shapeRendering="crispEdges">
-        <path d={ZxScreen.cells(ZxScreen.udg.the_aside!)} /></svg></Pressable.Own>;
+  // The heading, over the words and never scrolled away with them: in play, pressed for how the company stands (DR-630).
+  private static Heading({ said: [first, ...rest] }: { said: string[] }) {
+    const go = useContext(ZxConsole.Named);
+    if (!first) { return null; }
+    const words = <>{first}{rest.map(r => <span key={r} className="zx-rest">{r}</span>)}</>;
+    return <h1 className="zx-title" {...PageFrame.slot('header')}>{go
+      ? <Pressable.Own className="zx-where" data-control="where" aria-label={`${[first, ...rest].join('')}. ${StandingRow.row.label}`}
+        onClick={e => { PressGuard.unfocused(e); go(); }}>{words}</Pressable.Own> : words}</h1>;
   }
   // That the game can no longer be kept, over the rows as what an act came to is; and the save to take instead, a mark in
   // the console line on every page, the fight's among them (Notices.Unkept, OR-11910).
@@ -218,10 +212,7 @@ export class ZxScreen {
   static readonly udg: Readonly<Record<string, readonly string[]>> = {
     the_book: ['........', '.##..##.', '###..###', '###..###', '###..###', '###..###', '.######.', '........'],
     yourself: ['...##...', '..####..', '..####..', '...##...', '.######.', '.######.', '.######.', '........'],
-    the_aside: ['........', '.######.', '........', '.######.', '........', '.######.', '........', '........'],
     away: ['........', '.#...#..', '..#.#...', '...#....', '..#.#...', '.#...#..', '........', '........'],
-    // The fight's sword (RoundsTold.head's emblem), point up and to the right: blade, guard, grip and pommel.
-    fight: ['......##', '.....###', '....###.', '#..###..', '.####...', '..##....', '.#.##...', '#...#...'],
     // The die a hand of names is dealt again by.
     die: ['.######.', '#......#', '#.#..#.#', '#......#', '#..##..#', '#.#..#.#', '#......#', '.######.'],
     // The set, its aerial up; and its marks: held, going on, said aloud or not, turned away from.
@@ -236,14 +227,13 @@ export class ZxScreen {
   static cells(rows: readonly string[]): string {
     return rows.flatMap((r, y) => [...r].map((c, x) => c === '#' ? `M${x} ${y}h1v1h-1z` : '')).join('');
   }
-  // The words: the title, the lines, the gauges and what the template lays out, and what is under way.
+  // The words: the lines, the gauges and what the template lays out, and what is under way.
   // While an act is answered its words stand in the lines' place, held at the height the words had (HeldPlace,
   // OR-7183): set after them, the box had grown a line and the rows had moved under the still hand.
   private static Words({ parts, grid }: { parts: ZxParts; grid: ZxGrid }) {
     const gauges = parts.gauges ?? [], at = useRef<HTMLDivElement>(null), busy = !!parts.busy?.trim();
     ZxTold.use(at, parts, busy);
     return <div className="zx-text" ref={at} {...parts.field ? {} : PageFrame.slot('narrative')}>
-      {parts.title && <h1 className="zx-title">{parts.title}</h1>}
       {busy ? <p className="zx-busy" role="status">{parts.busy}</p> : <ZxTold.Lines parts={parts} />}
       {gauges.length > 0 && <ZxScreen.Gauges gauges={gauges} grid={grid} />}
       {parts.body}
@@ -256,11 +246,11 @@ export class ZxScreen {
   private static Menu({ parts, grid, shown, at }: { parts: ZxParts; grid: ZxGrid; shown: { rows: ZxRow[]; pages: number };
     at: { lit: number; armed?: string; said: string; asked?: string; light: (n: number) => void; read: (row: ZxRow, n: number) => void;
       taken?: { id: string; n: number }; pressed?: string } }) {
-    const out = ZxGrids.outset(grid, !!parts.field);
+    const out = ZxGrids.outset(grid);
     return <>
       <ol className="zx-rows" {...PageFrame.slot('menu')} aria-label="What you can do"
         // Fractional cells round down at 4/3 scale. Leave half a CSS pixel each side for the last glyph.
-        style={{ marginInline: out ? `calc(-${out}ch - 0.5px)` : 0 }}>
+        style={{ marginInline: `calc(-${out}ch - 0.5px)` }}>
         {shown.rows.map((row, i) => <li key={row.id}><ZxRows.Row row={row} n={i + 1} lit={at.lit === i}
           armed={at.armed === row.id} taken={at.taken?.id === row.id ? at.taken.n : 0} pressed={at.pressed === row.id}
           onLight={() => { if (!at.pressed && !parts.busy) { at.light(i); } }} onRead={() => at.read(row, i)} /></li>)}

@@ -72,9 +72,23 @@ describe('Interface › The Spectrum\'s frame', () => {
     // three device pixels: seventeen by thirty-eight, the box the whole width at the foot, a cell over it too.
     const desk = ZxGrids.of(1280, 800, 1), phone = ZxGrids.of(390, 844, 3);
     expect([desk.cols, desk.rows, desk.cell]).toEqual([39, 24, 32]);
-    expect(ZxGrids.place(desk, true, 10)).toEqual({ left: 18, width: 20, top: 12, most: 20 });
+    expect(ZxGrids.place(desk, true, 10)).toEqual({ left: 18, width: 20, top: 12, most: 21 });
     expect([phone.cols, phone.rows, phone.phone]).toEqual([17, 38, true]);
-    expect(ZxGrids.place(phone, true, 10)).toEqual({ left: 0, width: 17, top: 26, most: 22 });
+    expect(ZxGrids.place(phone, true, 10)).toEqual({ left: 0, width: 17, top: 26, most: 23 });
+  });
+  // The owner, 30 December: "ideally I'd like to get rid of that zone entirely and just take up the whole screen real
+  // estate" (DR-630).
+  it('has no bar across the top of any template: the painting from the top edge, and its heading among the words', () => {
+    for (const kind of kinds) {
+      const html = Frame.html(kind);
+      expect(html).not.toMatch(/<header|zx-head|zx-status/);
+      expect([...html.matchAll(/data-slot="header"/g)]).toHaveLength(1);
+      expect(html.indexOf('data-slot="header"')).toBeGreaterThan(html.indexOf('</canvas>'));
+    }
+    expect(Frame.css).not.toMatch(/zx-head|zx-status/);
+    for (const [w, h, dpr] of [[1280, 800, 1], [1366, 650, 1], [390, 844, 3]] as const) {
+      expect(ZxGrids.clear(ZxGrids.of(w, h, dpr)).top).toBe(0);
+    }
   });
   it('stands the menu in one place on every page: the right column at a desk, the foot on a phone', () => {
     // The owner, 29 November: "We shouldn't flip between full screen menus and side menus; let's choose one menu style
@@ -110,7 +124,7 @@ describe('Interface › The Spectrum\'s frame', () => {
   });
   // The KYR console (the owner, 29 November, late: "we start thematizing the virtual console a bit more"): no border
   // about its screen (the owner, 1 December: "the systemwide 1-cell boundary round the viewport ... thought we were
-  // getting rid of it"): the painting bleeds a cell past the screen each side and the status and console lines reach
+  // getting rid of it"): the painting bleeds a cell past the screen each side and the console line reaches
   // across the window; its status line the screen's bottom row, its ROM's line its own.
   it('is the KYR console: no border about its screen, its own status line and ROM, never Sinclair\'s', () => {
     for (const [w, h, dpr] of [[1366, 650, 1], [390, 844, 3], [1280, 800, 1]] as const) {
@@ -122,7 +136,6 @@ describe('Interface › The Spectrum\'s frame', () => {
       expect([bleed.cols, bleed.rows]).toEqual([grid.cols + 2, grid.rows + 2]);
     }
     expect(Frame.rule('.zx-canvas')).toContain('left: calc(-1 * var(--zx-cell))');
-    expect(Frame.rule('.zx-head')).toContain('left: calc(-1 * var(--zx-sx))');
     expect(Frame.rule('.zx-console')).toContain('bottom: calc(-1 * var(--zx-sy))');
     // No mood's border: the window's ground black, every page; and no boot of its own (OR-4851).
     expect(Frame.css.match(/\.zx-app\[data-border="\w+"\]/g) ?? []).toEqual([]);

@@ -4,7 +4,7 @@ import { join } from 'node:path';
 import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { PartyAside, type Asided } from '../../src/creation/party-aside';
-import type { HexDrawn, HexPlace, RegionChart } from '../../src/presentation/screen-types';
+import type { HexDrawn, RegionChart } from '../../src/presentation/screen-types';
 import { BoardField } from '../../web/reader/board-field';
 import { BoardModel } from '../../web/reader/board/board-model';
 import { BoardNearView } from '../../web/reader/board/board-near';
@@ -12,7 +12,6 @@ import { HexGrid } from '../../web/reader/board/hex-grid';
 import { AsideView } from '../../web/reader/aside-view';
 import { HexGlance } from '../../web/reader/hex-glance';
 import { HexHeld } from '../../web/reader/hex-held';
-import { ZxHex } from '../../web/reader/spectrum/zx-hex';
 import type { ReaderApp } from '../../web/reader/reader-app';
 
 // The hex at a glance in the party's aside (OR-11253, OR-9204; DR-313: "the hex view map (one hex zoomed in) should
@@ -37,8 +36,6 @@ const screen = { party: [], people: [], purse: { rations: 1, coin: 1 }, expediti
 const aside = (more: object = {}) => PartyAside.of({ screen: { ...screen, ...more }, leaf: {} } as unknown as Asided);
 const app = { state: { frame: { screen }, options: {} }, menu: { choices: [] },
   props: { query: new URLSearchParams() } } as unknown as ReaderApp;
-const drawn = (told: boolean, more?: object) => renderToStaticMarkup(createElement(HexGlance.View,
-  { app, hex: aside(more).hex!, region, told, words: s => s }));
 describe('the hex at a glance', () => {
   it('is the world map\'s land framed on the one hex, each of its places at its own point of it', () => {
     const land = near(), whole = BoardField.land(region);
@@ -84,49 +81,13 @@ describe('the hex at a glance', () => {
   it('is told in the engine\'s words where it is not drawn, its name first', () => {
     const line = 'Known hereabouts: Hythe (you are here); the long mound (your aim); the mill';
     expect(aside().hex!.said).toBe(line);
-    const at = { app, hex: aside().hex!, told: false, words: (s: string) => s };
+    const at = { app, hex: aside().hex!, words: (s: string) => s };
     const plain = renderToStaticMarkup(createElement(HexGlance.View, at));
     expect(words(plain)).toBe(`The fen about Hythe ${line}`);
   });
-  // The Spectrum had told it in words alone, nineteen lines of them for a morning's country, and the company's own
-  // faces went out of the aside's window (blind run v3-13).
-  it('is drawn in the Spectrum\'s pixels, a sign for each place and the two that matter named under it', () => {
-    const zx = drawn(true), signs = [...zx.matchAll(/<g class="sign (\w+)" data-place="(\w+)"([^>]*)>/g)];
-    expect(words(zx)).toBe('The fen about Hythe Here: Hythe Your aim: the long mound');
-    expect(signs.map(([, kind, id]) => `${id} ${kind}`).sort()).toEqual(['barrow deep', 'fen open', 'hythe town', 'mill site']);
-    expect(zx.match(/data-here="true"/g)).toHaveLength(1);
-    expect(zx.match(/class="pennant"/g)).toHaveLength(1);
-    expect(zx).toContain(`aria-label="${aside().hex!.said}"`);
-    expect(zx).not.toContain('<button');
-    expect(drawn(true, { surfaces: ['the_map'] })).toMatch(/<button[^>]*view:map|<button[^>]*aside-map/);
-  });
-  // At the fallen stones the hall's own sign had stood over the staff of the pennant beyond it, and the aim showed as a
-  // blot (the sheets of cold13-1227; OR-12890).
-  it('flies the pennant over every sign, on the side of the aim that has room for it', () => {
-    const at = (id: string, x: number, y: number, more = {}): HexPlace => ({ id, name: id, kind: 'open', x, y, ...more });
-    const aim = at('aim', 0.6, 0.5, { aim: true }), here = at('here', 0.3, 0.5, { here: true });
-    const flown = (...more: HexPlace[]) => ZxHex.flown(ZxHex.placed([here, aim, ...more]));
-    const [x, y] = ZxHex.placed([here, aim])[1]!.at, right = at('mill', 0.72, 0.4), left = at('hut', 0.5, 0.4);
-    expect([flown(), flown(left), flown(right), flown(left, right)]).toEqual([[x + 3, y - 12], [x + 3, y - 12],
-      [x - 9, y - 12], [x + 3, y - 12]]);
-    expect(ZxHex.flown(ZxHex.placed([{ ...aim, here: true }]))).toBeUndefined();
-    expect(drawn(true)).toMatch(/class="pennant"[^>]*><\/path><\/g><\/svg>/);
-  });
-  it('lays no sign over another, each as near its own point as there is room', () => {
-    const at = (id: string, x: number, y: number): HexPlace => ({ id, name: id, kind: 'open', x, y });
-    const near = [at('stage', 0.17, 0.49), at('hut', 0.16, 0.49), at('shed', 0.173, 0.5),
-      { ...at('town', 0.5, 0.5), here: true as const }];
-    const laid = ZxHex.placed(near), { w, h } = ZxHex.size;
-    expect(laid[0]).toMatchObject({ place: { id: 'town' }, at: [w / 2, h / 2] });
-    const apart = ([a, b]: readonly [number, number], [c, d]: readonly [number, number]) =>
-      Math.max(Math.abs(a - c), Math.abs(b - d));
-    const far = laid.flatMap((a, i) => laid.slice(i + 1).map(b => apart(a.at, b.at)));
-    expect(Math.min(...far)).toBeGreaterThanOrEqual(9);
-    expect(laid.every(p => p.at.every((v, k) => v > 4 && v < [w, h][k]! - 4))).toBe(true);
-  });
   it('keeps its room in the aside until the engine sends it, and goes with the frame of the place it was laid at', () => {
     const frame = { screen: { ...screen, hex: undefined, place: { id: 'hythe' } }, leaf: {} };
-    const page = { ...app, state: { phase: 'play', aside: 'play', frame, options: {}, open: [] },
+    const page = { ...app, state: { phase: 'play', aside: 'play', frame, options: { render: 'painted' }, open: [] },
       opening: { kept: () => undefined, where: () => ({}) } } as unknown as ReaderApp;
     const shown = (sent?: Parameters<typeof HexHeld.take>[0]) => {
       HexHeld.take(sent);

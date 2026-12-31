@@ -247,24 +247,41 @@ Feature: Situations of participants, circumstances, interests, tensions and ways
     In: a picayune kept to by the page alone
     Test: is brought to its end, there and back
 
-  @OR-13789 @P1 @direction
+  @OR-13789 @P1
   Scenario: A scenario drawn from a table comes with what it would put in the world
-    Wanted: "it would be interesting for story-fragments/kits/scenario-shapes to be able to "come along" with actual
-      generated objects that "would" be injected into the world if chosen" | the owner, 30 December (asks/2026-12-30-deeper-and-more-kinds.md, DR-628)
-    How: acceptance: a Deem draw gives a scenario as a value: its people, things, places and facts, what it needs and what
-      it carries on, read by a tool with nothing yet in the world; chosen, all of it is there, and passed by, none of it;
-      the same seed gives the same value, and a new entry in the table moves no other draw
-    Status: open (30 Dec)
-    When: M22-gamma, World
+    Spec: test/table-draws.test.ts
+    In: a situation drawn from a table
+    Test: is all there once it is drawn, and nothing of the others; undone with its command, it waits again
+    Sources: OR-13789 (the owner, 30 December: "it would be interesting for story-fragments/kits/scenario-shapes to be
+      able to "come along" with actual generated objects that "would" be injected into the world if chosen", DR-628,
+      asks/2026-12-30-deeper-and-more-kinds.md)
+    Status: closed (30 Dec): `bin/kyrie inspect --why draw` reads each as a value, with nothing of it in the world
 
-  @OR-13790 @P1 @direction
+  Scenario: What waits under the village's church is drawn once the company has been below and come home (OR-13789)
+    Spec: test/village-under.test.ts
+    In: what waits under the church
+    Test: is nothing on the first going-down, and one story of the table's after a homecoming
+
+  Scenario: A rescue may come too late, and then the choice is who he dies with and what is told of him (OR-13789)
+    Spec: test/came-after.test.ts
+    In: somebody who came after the company
+    Test: is past mending, and said to be so at the first sight of him; nothing the page offers is a rescue
+
+  @OR-13790 @P1
   Scenario: A scenario is drawn among those that fit the place, or carry on a thread the world holds
-    Wanted: "this way the assembler can maybe even narrow down the table to thematically relevant things or things that
-      advance an existing plotline" | the owner, 30 December (asks/2026-12-30-deeper-and-more-kinds.md, DR-628)
-    How: acceptance: with a thread open that a scenario can carry on, one that does is drawn before one that starts another;
-      a scenario out of keeping with its place is never drawn; why each was kept or left out can be read
-    Status: open (30 Dec)
-    When: M22-gamma, World
+    Spec: test/year-uncut.test.ts
+    In: a story that carries on a thread
+    Test: is drawn where the company knows of it and it is still owed, and left out, with why, where not
+    Sources: OR-13790 (the owner, 30 December: "this way the assembler can maybe even narrow down the table to
+      thematically relevant things or things that advance an existing plotline", DR-628, DR-650,
+      asks/2026-12-30-deeper-and-more-kinds.md)
+    Status: closed (30 Dec): the smith's promise, known to the company and still owed, draws the year not cut before any
+      other; one of another ground is never drawn; `bin/kyrie inspect --why draw` says why each was kept or left out
+
+  Scenario: A word the company takes on itself is kept, or is said to its face (OR-13790)
+    Spec: test/year-uncut.test.ts
+    In: the year not cut
+    Test: taken on and not kept, is said to the company's face, and three stubs of candle stand by the name
 
   @OR-13791 @P1 @requirement
   Scenario: Lives meet many shapes of story, and not many names of one
@@ -274,3 +291,51 @@ Feature: Situations of participants, circumstances, interests, tensions and ways
       the first reading gives
     Status: open (30 Dec)
     When: M22-beta, World
+
+  @OR-13850 @P1 @requirement
+  Scenario: A led life takes part in more of the library than its companions' favours
+    Wanted: Of the 70 situations of data/situations, sixteen led lives of a hundred moves acted in nine, seven of them
+      favours, and one to a life at the median; nobody acted in den, brood-hollow, unquiet-tower, silent-lord, walk or
+      fellowship | the reading of 30 December (doc/design/2026-12-30-shapes-of-story.md; Nightly 52708380356, met)
+    How: acceptance: the met census counts the situations each life acted in and how many of them were not favours; the
+      median of the second, none on that night, is one or more, and rises. The census counts by the act done since the
+      evening of 30 December. Four lives read a page at a time that evening: of 57 stories in their worlds 16 were never
+      near, 25 near and not said, 5 said with no row, 6 with a row and never led to, 2 led to and not gone through with,
+      and 3 acted in, 0.5 at the median. Left: a kept value, from the first night read so
+    Status: open (30 Dec)
+    When: M22-beta, World
+
+  Scenario: What a life has to do with a story is counted by what it did, not by the row the page led with (OR-13850)
+    Spec: test/situations-met.test.ts
+    In: what a life has to do with the library's situations
+    Test: counts one acted in by a row the page did not lead with, and not one gone by
+
+  @OR-13851 @P1 @defect
+  Scenario: Whoever is here with a story the company holds is turned to before the page leads it on
+    Wanted: s0's warrior and s4's mage were led by the gold of another aim past a boy dying in the vault, whom the same page
+      told of, to the stair behind him; his row was the second | led lives read by page, 30 December (OR-13850)
+    How: acceptance: a row done here for an aim held, or in answer to a companion, stands before a way out of the place as a
+      find does (OR-13070), and the sixteen lives of the met census lose no town or site by it. A mend is made and held for
+      that place (met-situations-1230; On demand 52863868361: 2, kept 3)
+    Status: open (30 Dec)
+    When: M22-beta, World
+
+  @OR-13852 @P2 @defect
+  Scenario: A journey stops where a story begins to the company's face
+    Wanted: talirawe's thief, led from the shop to the mine mouth, was hailed on the green by the smith about her word, and
+      in the vault found somebody dying, and the journey went on by both; he was dead of being left before a page was shown
+      | a led life read by page, 30 December (OR-13850)
+    How: acceptance: a leg on which somebody of a story speaks to the company, or a story begins where it stands, is the
+      journey's last, and the page there has the row for it
+    Status: open (30 Dec)
+    When: M22-beta, World
+
+  @OR-13899 @P2 @defect
+  Scenario: One of two promises between the same two people is let go, and the other stands
+    Wanted: `letsOff` is said of two people and not of a promise (data/rules/bonds.kyr), so that whoever is let off once is let off
+      everything they owe that person, and all they come to owe after | a review the owner passed on, 30 December
+      (asks/2026-12-30-two-reviews.md; DR-637)
+    How: the debt let go by name, and a quarrel made up as it is now. Acceptance: two promises between the smith and one other,
+      one let go: the other is still owed
+    Status: open (30 Dec)
+    When: M22-gamma, World
