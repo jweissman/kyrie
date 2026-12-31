@@ -42,7 +42,8 @@ export class StoodRooms {
     const clear = (this.doors.get(id) ?? []).every(([px, py]) => (d === 0 ? x + w - px - 1 : d === 1 ? y + h - py - 1
       : d === 2 ? px - x : py - y) >= half);
     if (!clear || Math.max(w, h) < half + 3) { return undefined; }
-    const cx = d % 2 ? x + w / 2 : d === 0 ? x + w - half : x + half, cy = d % 2 ? d === 1 ? y + h - half : y + half : y + h / 2;
+    const cx = d % 2 ? x + w / 2 : d === 0 ? x + w - half : x + half;
+    const cy = d % 2 ? d === 1 ? y + h - half : y + half : y + h / 2;
     const arc = Array.from({ length: 13 }, (_, i): Point => {
       const a = d * Math.PI / 2 - Math.PI / 2 + i * Math.PI / 12;
       return [StoodLines.near(cx + half * Math.cos(a)), StoodLines.near(cy + half * Math.sin(a))];
@@ -65,7 +66,8 @@ export class StoodRooms {
   }
   // What lies on the floor of each, the ground first.
   marks(id: string, stair?: StoodStair): StructureMark[] {
-    const { lies, laid = [] } = this.rooms.get(id)!, at = this.at(id), [x, y, w, h] = at, middle: Point = [x + w / 2, y + h / 2];
+    const { lies, laid = [] } = this.rooms.get(id)!, at = this.at(id), [x, y, w, h] = at;
+    const middle: Point = [x + w / 2, y + h / 2];
     const line = this.outline(id), out: StructureMark[] = lies ? [{ at: line, lies }] : [], head = this.head(id);
     const long = Math.max(w, h), deep = laid.includes('chancel') && long > StoodRooms.long ? StoodRooms.chancel : 0;
     if (laid.includes('cross') && Math.min(w, h) >= StoodRooms.broad) {

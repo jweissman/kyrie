@@ -45,7 +45,8 @@ export class Standing {
     for (const [id, [x, y, w, h]] of block.at) { this.put(id, [X + x, Y + y, w, h]); }
     for (const [x, y, w, h] of block.yards ?? []) { this.plot.lay([X + x, Y + y, w, h], Plot.yard); }
     for (const { way, at: [x, y], from, more = [] } of block.doors) {
-      const own = this.no(from), side = Ground.sides.find(d => this.plot.at(X + x - Ground.dx[d], Y + y - Ground.dy[d]) === own)!;
+      const own = this.no(from), 
+        side = Ground.sides.find(d => this.plot.at(X + x - Ground.dx[d], Y + y - Ground.dy[d]) === own)!;
       this.lay(way, [[X + x, Y + y], ...more.map(([p, q]): Point => [X + p, Y + q])], { side, from });
     }
   }

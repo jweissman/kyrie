@@ -1,7 +1,7 @@
 import type { Box, Point } from '../plan-types';
 
-// A room to be stood up with others, as the stand needs it: how long and how wide it is, the longer first; and what sort
-// of ground or room it is.
+// A room to be stood up with others, as the stand needs it: how long and how wide it is, the longer first; and what
+// sort of ground or room it is.
 export interface StandRoom {
   id: string; size: Point;
   // Open to the sky; round, or with a round end; or a walk, that one goes along to come to other rooms.

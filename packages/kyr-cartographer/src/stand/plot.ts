@@ -15,7 +15,8 @@ export class Plot {
   free([x, y, w, h]: Box, gap = 1, but = 0): boolean {
     if (x - gap < 0 || y - gap < 0 || x + w + gap > Plot.across || y + h + gap > Plot.across) { return false; }
     // Most of what is not free is known by a corner of it.
-    const { on } = this, first = (y - gap) * Plot.across, last = (y + h + gap - 1) * Plot.across, [l, r] = [x - gap, x + w + gap - 1];
+    const { on } = this, first = (y - gap) * Plot.across, last = (y + h + gap - 1) * Plot.across;
+    const [l, r] = [x - gap, x + w + gap - 1];
     for (const s of [first + l, first + r, last + l, last + r]) { if (on[s] && on[s] !== but) { return false; } }
     for (let j = y - gap; j < y + h + gap; j++) {
       for (let s = j * Plot.across + x - gap, end = s + w + 2 * gap; s < end; s++) {
@@ -39,7 +40,8 @@ export class Plot {
   // Whether nothing had any square within so many of a box when that was counted.
   none([x, y, w, h]: Box, gap: number): boolean {
     const n = Plot.across + 1, { sum } = this, [l, t, r, f] = [x - gap, y - gap, x + w + gap, y + h + gap];
-    return l >= 0 && t >= 0 && r < n && f < n && sum[f * n + r]! - sum[t * n + r]! - sum[f * n + l]! + sum[t * n + l]! === 0;
+    return l >= 0 && t >= 0 && r < n && f < n
+      && sum[f * n + r]! - sum[t * n + r]! - sum[f * n + l]! + sum[t * n + l]! === 0;
   }
   lay([x, y, w, h]: Box, as: number): void {
     for (let j = y; j < y + h; j++) { this.on.fill(as, j * Plot.across + x, j * Plot.across + x + w); }

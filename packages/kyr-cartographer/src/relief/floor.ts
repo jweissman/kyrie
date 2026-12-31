@@ -10,7 +10,8 @@ import type { Sheet } from './sheet';
 import { Waters } from './waters';
 
 // laid: how it is laid, where not in flags; odd: whether it is the one or the other, of what is laid by turns.
-interface Flag { colour: Colour; laid?: Finish['laid']; odd: boolean; tone: number; left: boolean; top: boolean; lying: Lying; gone: readonly boolean[] }
+interface Flag { colour: Colour; laid?: Finish['laid']; odd: boolean; tone: number; left: boolean; top: boolean;
+  lying: Lying; gone: readonly boolean[] }
 
 // What the floor is made of, before any light falls on it: flags of one square, or two, or four, with the joints
 // between; the bed they lay in where they are gone; bare rock; water. Red, green and blue, for every point.
@@ -56,7 +57,8 @@ export class FloorStone {
       return n >= 0 && plan.floor[n] === 'missing';
     });
     const { floor: colour, laid } = sheet.finishes?.at(s) ?? { floor: sheet.stone.floor };
-    return { colour, ...laid && { laid }, odd: (x + y) % 2 !== 0, tone: 0.9 + 0.2 * FloorStone.hand.at(a! * 7 + own.length, b! * 5 + own.charCodeAt(own.length - 1), 2),
+    const tone = 0.9 + 0.2 * FloorStone.hand.at(a! * 7 + own.length, b! * 5 + own.charCodeAt(own.length - 1), 2);
+    return { colour, ...laid && { laid }, odd: (x + y) % 2 !== 0, tone,
       left: own !== FloorStone.piece(x - 1, y), top: own !== FloorStone.piece(x, y - 1),
         lying: missing ? 'missing' : plan.floor[s]!, gone };
   }
@@ -82,7 +84,8 @@ export class FloorStone {
       if (cave) { tone = 0.72 + 0.34 * great[x]! + 0.2 * mid[x]! + 0.12 * (fine[x]! - 0.5); }
       else {
         const at = laid ? FloorStone.joint(laid, [u, v], unit) : Math.min(flag.left ? u : unit, flag.top ? v : unit);
-        tone = worn * (laid ? this.toned(flag, [x, y], [u, v]) : flag.tone) * (0.86 + 0.16 * fine[x]! + 0.12 * great[x]!)
+        const own = laid ? this.toned(flag, [x, y], [u, v]) : flag.tone;
+        tone = worn * own * (0.86 + 0.16 * fine[x]! + 0.12 * great[x]!)
           * (at < joint ? 0.7 : at < joint * 2 ? 1.07 : 1);
       }
       rgb[p] = r * tone; rgb[p + 1] = g * tone; rgb[p + 2] = b * tone;

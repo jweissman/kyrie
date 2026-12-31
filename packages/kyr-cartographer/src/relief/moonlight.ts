@@ -37,10 +37,12 @@ export class Moonlight {
   // What falls through the lights of a stained window that have one colour of its glass.
   private static lights(window: PlanWindow, [which, colour]: Point): Point[][] {
     const [a, b, c, d] = this.fallen(window, window.side > 1 ? 4.2 : 2) as [Point, Point, Point, Point];
-    return [0, 1].filter(k => Panes.coloured(which, k) === colour).map(k => [this.on(a, b, k / 2), this.on(a, b, (k + 1) / 2),
-      this.on(d, c, (k + 1) / 2), this.on(d, c, k / 2)]);
+    return [0, 1].filter(k => Panes.coloured(which, k) === colour).map(k => [this.on(a, b, k / 2),
+      this.on(a, b, (k + 1) / 2), this.on(d, c, (k + 1) / 2), this.on(d, c, k / 2)]);
   }
-  private static on(p: Point, q: Point, t: number): Point { return [p[0] + (q[0] - p[0]) * t, p[1] + (q[1] - p[1]) * t]; }
+  private static on(p: Point, q: Point, t: number): Point {
+    return [p[0] + (q[0] - p[0]) * t, p[1] + (q[1] - p[1]) * t];
+  }
   // What a window lights of the floor: a leaning shape, wider the farther it goes.
   private static fallen({ at: [x, y], side, wide }: PlanWindow, long: number): Point[] {
     const [dx, dy] = [Ground.dx[side], Ground.dy[side]], [ax, ay] = [Math.abs(dy), Math.abs(dx)], half = wide / 2;

@@ -3,8 +3,8 @@ import { BlockTurn } from './block-turn';
 import type { StandGraph } from './stand-graph';
 import type { Block } from './stand-types';
 
-// What stands beside a court, from the foot of it up: a room; or a court of its own, already turned to it. ring: whether
-// it is one of the ranges, and not only come to from the court.
+// What stands beside a court, from the foot of it up: a room; or a court of its own, already turned to it. ring:
+// whether it is one of the ranges, and not only come to from the court.
 interface Beside { id: string; long: number; block?: Block; ring: boolean }
 
 // Rooms that stand with their walls against one another: ranges about a court, a gatehouse, and a room with others in a
@@ -13,20 +13,21 @@ export class BlockCourts {
   // A court open to whoever comes, with a range on either side of it and one across its end. within: the courts that
   // are come to from this one alone, which stand in its sides.
   static court(graph: StandGraph, ring: readonly string[], within: ReadonlyMap<string, Block>): Block {
-    const [court, ...rest] = ring as [string, ...string[]], long = (id: string): number => this.long(graph, id);
+    const [court, ...rest] = ring as [string, ...string[]];
     // What stands across the end is the greatest that has a room on either side of it.
-    const foot = rest.slice(1, -1).reduce((p, q) => long(q) * graph.deep(q) > long(p) * graph.deep(p) ? q : p);
+    const foot = rest.slice(1, -1).reduce((p, q) =>
+      this.long(graph, q) * graph.deep(q) > this.long(graph, p) * graph.deep(p) ? q : p);
     const i = rest.indexOf(foot), ranges = [rest.slice(0, i), rest.slice(i + 1).reverse()]
-      .map(ids => ids.map((id): Beside => ({ id, long: long(id), ring: true })));
+      .map(ids => ids.map((id): Beside => ({ id, long: this.long(graph, id), ring: true })));
     for (const id of graph.kids(court).filter(k => !ring.includes(k) && graph.room.get(k)!.open)) {
       const [a, b] = ranges.map(r => this.sum(r)) as [number, number], side = a > b ? 1 : 0, own = within.get(id);
       const block = own && BlockTurn.of(own, side ? 0 : 2);
-      ranges[side]!.unshift({ id, long: block?.size[1] ?? long(id), ring: false, ...block && { block } });
+      ranges[side]!.unshift({ id, long: block?.size[1] ?? this.long(graph, id), ring: false, ...block && { block } });
     }
     const [dl, dr, df] = [ranges[0]!.filter(b => !b.block), ranges[1]!.filter(b => !b.block), [{ id: foot }]]
       .map(own => Math.min(7, Math.max(5, ...own.map(b => graph.deep(b.id))))) as [number, number, number];
     const [cw, ch] = graph.size(court), tall = Math.max(ch, ...ranges.map(r => this.sum(r)));
-    const wide = Math.max(cw, long(foot) - dl - dr - 2), out = new BlockSketch(graph);
+    const wide = Math.max(cw, this.long(graph, foot) - dl - dr - 2), out = new BlockSketch(graph);
     out.room(court, [0, 0, wide, tall]).room(foot, [-dl - 1, -df - 1, dl + dr + wide + 2, df]);
     this.side(out, ranges[0]!, { court, foot, x: -dl - 1, deep: dl, wall: -1, tall });
     this.side(out, ranges[1]!, { court, foot, x: wide + 1, deep: dr, wall: wide, tall });

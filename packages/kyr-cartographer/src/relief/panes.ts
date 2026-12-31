@@ -2,8 +2,8 @@ import type { PlanWindow } from '../plan-types';
 import type { Colour } from './brush';
 import type { Sheet } from './sheet';
 
-// The windows of a building in its walls: the night in them from within, and its own light from without; and in one that
-// is stained, its colours both ways.
+// The windows of a building in its walls: the night in them from within, and its own light from without; and in
+// one that is stained, its colours both ways.
 export class Panes {
   private static readonly pale: Colour = [208, 196, 172];
   private static readonly night: Colour = [84, 112, 158];
@@ -48,8 +48,10 @@ export class Panes {
   }
   // A window seen from above, where its wall is cut: the glass down the middle of the wall, between its two sills.
   above(s: number): void {
-    const { unit, wide, from, wall: { thick } } = this.sheet, { at, side, stained, wide: across } = this.windows[this.on[s]! - 1]!;
-    const [x, y] = [(s % wide + 0.5) / unit + from.left - at[0], (Math.floor(s / wide) + 0.5) / unit + from.top - at[1]];
+    const { unit, wide, from, wall: { thick } } = this.sheet,
+      { at, side, stained } = this.windows[this.on[s]! - 1]!;
+    const [x, y] = [(s % wide + 0.5) / unit + from.left - at[0],
+      (Math.floor(s / wide) + 0.5) / unit + from.top - at[1]];
     const [off, along] = side % 2 ? [y, x] : [x, y], far = Math.abs(Math.abs(off) / thick - 0.5);
     const { glass } = Panes, light = along < 0 ? 0 : 1;
     this.set(far >= 0.2 ? Panes.pale : stained ? glass[Panes.coloured(this.on[s]! - 1, light)]! : Panes.night,
@@ -57,7 +59,8 @@ export class Panes {
   }
   // Panes with their bars, in a frame of stone. up: how far up the window, of one.
   private pane(x: number, which: number, up: number, colour: Colour): boolean {
-    const { wide } = this.windows[which - 1]!, bar = Math.max(0.045, 0.6 / this.sheet.unit / wide), u = this.along(x, which);
+    const { wide } = this.windows[which - 1]!, bar = Math.max(0.045, 0.6 / this.sheet.unit / wide),
+      u = this.along(x, which);
     if (up < -0.08 || up > 1.1 || u < 0 || u > 1) { return false; }
     this.glows = false;
     if (up < 0 || up > 1 || u < 0.1 || u > 0.9) { this.set(Panes.pale, 0.92); return true; }
@@ -68,13 +71,15 @@ export class Panes {
   }
   // Two lights with pointed heads, side by side, each of one colour, with a round of gold in it and lead between.
   private stained(x: number, which: number, [up, bright]: readonly [number, number]): boolean {
-    const u = this.along(x, which), v = u * 2 % 1, half = Math.abs(v - 0.5) * 2, head = up > 0.62 ? (up - 0.62) / 0.42 : 0;
+    const u = this.along(x, which), v = u * 2 % 1, half = Math.abs(v - 0.5) * 2,
+      head = up > 0.62 ? (up - 0.62) / 0.42 : 0;
     if (up < -0.08 || up > 1.08 || u < 0 || u > 1) { return false; }
     this.glows = false;
     if (up < 0 || half > 0.84 - head * head * 0.84) { this.set(Panes.pale, 0.9); return true; }
     this.glows = true;
     const { glass } = Panes, round = Math.hypot((v - 0.5) * 1.1, (up - 0.52) * 1.5), lead = up * 4 % 1 < 0.16;
-    this.set(round < 0.3 ? Panes.gold : glass[Panes.coloured(which - 1, u < 0.5 ? 0 : 1)]!, bright * (lead && round >= 0.3 ? 0.55 : 0.95 + 0.25 * up));
+    this.set(round < 0.3 ? Panes.gold : glass[Panes.coloured(which - 1, u < 0.5 ? 0 : 1)]!,
+      bright * (lead && round >= 0.3 ? 0.55 : 0.95 + 0.25 * up));
     return true;
   }
   private along(x: number, which: number): number {

@@ -1,5 +1,6 @@
 import type { Box, Point, Side } from '../plan-types';
 import { Plot } from './plot';
+import type { Dice } from '../relief/dice';
 import type { StandRoom, Block } from './stand-types';
 import type { Standing } from './standing';
 
@@ -11,7 +12,7 @@ interface Asked { id: string; from: string; shape: Shape; gap: number }
 
 // The ground beside a room where another could stand, wall to wall with it or a little way off, and how good each is.
 export class Spots {
-  constructor(private readonly standing: Standing, private readonly chance: () => number) {}
+  constructor(private readonly standing: Standing, private readonly chance: Dice) {}
   beside(asked: Asked): Spot[] {
     const { standing: { plot, at: stood } } = this, { from, gap, shape: { size: [w, h], side: only } } = asked;
     const [X, Y, W, H] = stood.get(from)!, out: Spot[] = [];
@@ -30,7 +31,8 @@ export class Spots {
   }
   // The squares of wall between two rooms that a door goes through, in the middle of what they have in common; none,
   // where something is in the way of it or another door is by it.
-  private door({ id, from, gap, shape: { face, block, size: [w, h] } }: Asked, at: Box, side: Side): Point[] | undefined {
+  private door({ id, from, gap, shape: { face, block, size: [w, h] } }: Asked, at: Box,
+    side: Side): Point[] | undefined {
     const { plot, graph: { room }, at: stood } = this.standing, [X, Y, W, H] = stood.get(from)!, up = side % 2 === 1;
     const o = up ? at[0] : at[1], [q0, q1] = face ?? [0, up ? w : h];
     const [lo, hi] = [Math.max(up ? X : Y, o + q0), Math.min(up ? X + W : Y + H, o + q1)];
@@ -71,7 +73,7 @@ export class Spots {
       return sum + Math.max(0, u - x - w, x - u - p) + Math.max(0, v - y - h, y - v - q);
     }, 0);
     const cost = Math.max(wide, tall) * 1.7 + Math.sqrt(wide * tall) * 0.8 + near * (need < 6 ? 0.35 : -0.25) + gap * 7
-      + ahead + (own.apse || need > 8 ? off * 1.6 : 0) + apart * 2 + this.chance() * 4
+      + ahead + (own.apse || need > 8 ? off * 1.6 : 0) + apart * 2 + this.chance.next() * 4
       + (own.open && side === 1 && need > 3 ? 4 : 0)
       // Nothing stands against the round end of a room.
       + (of.apse && (W > H ? !up : up) ? 30 : 0);

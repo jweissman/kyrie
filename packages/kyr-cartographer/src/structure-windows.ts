@@ -3,9 +3,9 @@ import type { PlanWindow, Point, Side } from './plan-types';
 import { PlanWalls } from './plan-walls';
 import type { Structure, StructureRoom, StructureThing } from './structure-types';
 
-// Where the windows of a house are, and those of a church: along every wall of a room that has the open air on its other
-// side, as many as it has room for, evenly, and none where a way or an event has gone through it, or where something
-// tall stands against it. The record does not say them: they can be worked out from it.
+// Where the windows of a house are, and those of a church: along every wall of a room that has the open air on its
+// other side, as many as it has room for, evenly, and none where a way or an event has gone through it, or where
+// something tall stands against it. The record does not say them: they can be worked out from it.
 export class StructureWindows {
   // How wide each is, and one to so many squares of a wall; and how much wall is left at each end of it.
   private static readonly plain = { wide: 1.1, every: 2.9 };

@@ -55,13 +55,16 @@ export class Passages {
   }
   private clear([x, y]: Point): boolean {
     const { plot, box: [l, t, r, f] } = this.standing;
-    return x > l - 6 && y > t - 6 && x < r + 6 && y < f + 6 && this.standing.behind([x, y, 1, 2]) && plot.free([x, y, 1, 1], 1);
+    return x > l - 6 && y > t - 6 && x < r + 6 && y < f + 6
+      && this.standing.behind([x, y, 1, 2]) && plot.free([x, y, 1, 1], 1);
   }
   // Whether a square is in the wall of a room on a side of it, with nothing on either hand but wall.
   private wall([x, y]: Point, side: Side, id: string): boolean {
-    const { plot, graph, at } = this.standing, own = this.standing.no(id), [dx, dy] = [Ground.dx[side], Ground.dy[side]];
+    const { plot, graph, at } = this.standing, own = this.standing.no(id);
+    const [dx, dy] = [Ground.dx[side], Ground.dy[side]];
     const [X, Y, W, H] = at.get(id)!;
-    if (graph.room.get(id)!.round && (side % 2 ? x !== X + Math.floor(W / 2) : y !== Y + Math.floor(H / 2))) { return false; }
+    const middle = side % 2 ? x === X + Math.floor(W / 2) : y === Y + Math.floor(H / 2);
+    if (graph.room.get(id)!.round && !middle) { return false; }
     return plot.at(x, y) === 0 && [-1, 0, 1].every(k => plot.at(x - dx + dy * k, y - dy + dx * k) === own)
       && [-2, -1, 1, 2].every(k => plot.at(x + dy * k, y + dx * k) === 0);
   }

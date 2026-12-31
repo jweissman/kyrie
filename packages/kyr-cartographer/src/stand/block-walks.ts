@@ -39,15 +39,12 @@ export class BlockWalks {
     const [w, h] = long > 12 ? [wide, long] : [long, wide];
     return out.room(id, [0, -h, w, h]).beyond(id, 3).done(id);
   }
-  // Two houses side by side, a wing for each with its cells along the outside of it, a walk across between the wings and
-  // another at their feet: so the walks go round a garth, and what is common to both stands between the wings.
+  // Two houses side by side, a wing for each with its cells along the outside of it, a walk across between the wings
+  // and another at their feet: so the walks go round a garth, and what is common to both stands between the wings.
   static houses(graph: StandGraph, ring: readonly string[]): Block {
     const { deep } = this, [s, wl, l, n, r, wr] = ring as [string, string, string, string, string, string], tall = 11;
     const between = graph.kids(n).filter(id => !ring.includes(id));
-    // A church has its vestry beside it, and open ground beyond that for its windows.
-    const side = (id: string): string | undefined => graph.room.get(id)!.apse && graph.kids(id).find(k => graph.alone(k));
-    const front = (id: string): number => graph.deep(id) + (side(id) ? 5 : 0);
-    const wide = Math.max(15, between.reduce((k, id) => k + front(id) + 1, -1));
+    const wide = Math.max(15, between.reduce((k, id) => k + this.front(graph, id) + 1, -1));
     const cells = [l, r].map(id => graph.kids(id).filter(k => graph.alone(k) && !graph.room.get(k)!.open));
     const long = Math.max(19, ...cells.map(ids => ids.reduce((k, id) => k + graph.size(id)[0] + 1, -1)));
     const [all, foot] = [wide + 2 * deep + 2, long + tall + 2], out = new BlockSketch(graph);
@@ -70,13 +67,20 @@ export class BlockWalks {
       out.room(more, [i ? all - deep : deep - w, -d - 1, w, d]).door(id, more, [i ? all - 2 : 1, -1]).beyond(more, 3);
     }
     // The greatest of them goes out past the wings.
-    for (const [id, x, all] of BlockSketch.row(between, wide, front)) {
-      const h = graph.size(id)[0], by = side(id), w = by ? all - 5 : all, foot = long - deep - 2;
+    for (const [id, x, all] of BlockSketch.row(between, wide, k => this.front(graph, k))) {
+      const h = graph.size(id)[0], by = this.vestry(graph, id), w = by ? all - 5 : all, foot = long - deep - 2;
       if (by) { out.room(by, [deep + 1 + x + w + 1, foot - 7, 4, 8]).door(id, by, [deep + 1 + x + w, foot - 4]); }
       out.room(id, [deep + 1 + x, long - deep - 1 - h, w, h]).door(n, id, [deep + 1 + x + (w >> 1), long - deep - 1])
         .beyond(id, 3);
     }
     return out.done(s);
+  }
+  // A church has its vestry beside it, and open ground beyond that for its windows.
+  private static vestry(graph: StandGraph, id: string): string | undefined {
+    return graph.room.get(id)!.apse && graph.kids(id).find(k => graph.alone(k));
+  }
+  private static front(graph: StandGraph, id: string): number {
+    return graph.deep(id) + (this.vestry(graph, id) ? 5 : 0);
   }
   // A garden with ranges on either side of it and a walk across the head of them all; above that a terrace of open
   // ground, with the long rooms on the one side of it and what else is come to from the walk on the other; and over
@@ -86,7 +90,8 @@ export class BlockWalks {
     for (const [i, id] of graph.kids(g).filter(k => k !== m).entries()) { sides[i % 2]!.push(id); }
     const rows = sides.map(ids => ids.reduce((n, id) => n + graph.size(id)[0] + 1, -1));
     const [dl, dr] = sides.map(ids => Math.max(8, ...ids.map(id => graph.deep(id)))) as [number, number];
-    const tall = Math.max(12, ...rows), cx = wide >> 1, wing = graph.kids(m).find(id => graph.room.get(id)!.per && id !== h);
+    const tall = Math.max(12, ...rows), cx = wide >> 1;
+    const wing = graph.kids(m).find(id => graph.room.get(id)!.per && id !== h);
     const left = dl + 1 + (wing ? deep + 1 : 0);
     out.room(g, [0, 0, wide, tall]).room(m, [-left, -deep - 1, left + wide + dr + 1, deep])
       .room(h, [0, -2 * deep - bank - 3, wide, deep]).door(g, m, [cx, -1])
@@ -105,7 +110,8 @@ export class BlockWalks {
     if (near) { out.room(near, [-dl - 1, -deep - bank - 2, dl, bank]).door(m, near, [-(dl >> 1) - 1, -deep - 2]); }
     if (rest[0]) {
       const [long, d] = graph.size(rest[0]);
-      out.room(rest[0], [wide + 1, -deep - 2 - long, d, long]).door(m, rest[0], [wide + 1 + (d >> 1), -deep - 2]).beyond(rest[0], 0);
+      out.room(rest[0], [wide + 1, -deep - 2 - long, d, long])
+        .door(m, rest[0], [wide + 1 + (d >> 1), -deep - 2]).beyond(rest[0], 0);
     }
     this.head(out, h, dl);
     return out.done(g);

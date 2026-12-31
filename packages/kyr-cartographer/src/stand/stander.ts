@@ -5,6 +5,7 @@ import { Blocks } from './blocks';
 import { Closing, type Yard } from './closing';
 import { Passages } from './passages';
 import { Plot } from './plot';
+import { Dice } from '../relief/dice';
 import { Spots, type Shape, type Spot } from './spots';
 import type { StandGraph } from './stand-graph';
 import type { Block, Lane, StandWay } from './stand-types';
@@ -22,7 +23,7 @@ export interface Stood { at: ReadonlyMap<string, Box>; lanes: readonly Lane[]; y
 export class Stander {
   private readonly standing: Standing;
   private readonly spots: Spots;
-  private constructor(private readonly graph: StandGraph, blocks: ReadonlyMap<string, Block>, chance: () => number) {
+  private constructor(private readonly graph: StandGraph, blocks: ReadonlyMap<string, Block>, chance: Dice) {
     this.standing = new Standing(graph, blocks); this.spots = new Spots(this.standing, chance);
   }
   // As many tries as are asked for, or until one is good enough; none, where none stood.
@@ -31,7 +32,7 @@ export class Stander {
     const blocks = Blocks.of(graph);
     let best: Stood | undefined;
     for (let t = 0, good = 0; t < tries && good < 3; t++) {
-      const stood = new Stander(graph, blocks, this.chances(seed * 1000 + t)).stood(root);
+      const stood = new Stander(graph, blocks, new Dice(seed * 1000 + t)).stood(root);
       if (!stood) { continue; }
       if (!stood.undone.length && stood.far <= Stander.far) { good++; }
       if (!best || stood.cost < best.cost) { best = stood; }
@@ -40,15 +41,6 @@ export class Stander {
   }
   // A passage no longer than this is one that would be built.
   static readonly far = 14;
-  private static chances(seed: number): () => number {
-    let n = seed;
-    return () => {
-      n = (n + 0x6d2b79f5) | 0;
-      let t = Math.imul(n ^ (n >>> 15), 1 | n);
-      t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
-      return ((t ^ (t >>> 14)) >>> 0) / 2 ** 32;
-    };
-  }
   private stood(at?: Box): Stood | undefined {
     const { graph, standing } = this, stack = [graph.root];
     if (at) { standing.put(graph.root, at); } else { this.root(); }
@@ -59,7 +51,8 @@ export class Stander {
     }
     for (const way of graph.ways) { if (!standing.made(way) && !this.link(way)) { standing.undone.push(way); } }
     const yards = Closing.of(standing), { lanes, undone } = standing;
-    return { at: standing.at, lanes, undone, yards, cost: this.cost(), far: lanes.reduce((n, l) => Math.max(n, l.squares.length), 0) };
+    return { at: standing.at, lanes, undone, yards, cost: this.cost(),
+      far: lanes.reduce((n, l) => Math.max(n, l.squares.length), 0) };
   }
   // What is come in by stands first, at the foot of the page, and nothing before it.
   private root(): void {
@@ -145,8 +138,8 @@ export class Stander {
     }
     return false;
   }
-  // A way between two that stand: a door where they stand together, and a passage through what ground is left where they
-  // do not. most: how far it may go.
+  // A way between two that stand: a door where they stand together, and a passage through what ground is left
+  // where they do not. most: how far it may go.
   private link(way: StandWay, most = Infinity): boolean {
     const door = this.beside(way);
     if (door) { this.standing.lay(way, [door.at], { side: door.side, from: way.a }); return true; }
@@ -170,7 +163,8 @@ export class Stander {
     }
     return undefined;
   }
-  // The ground it takes, for what of it is rooms; its passages, and most of all the long ones; and what it could not do.
+  // The ground it takes, for what of it is rooms; its passages, and most of all the long ones; and what it could not
+  // do.
   private cost(): number {
     const { at, box: [l, t, r, f], undone, lanes } = this.standing;
     const squares = [...at.values()].reduce((n, [, , w, h]) => n + w * h, 0);

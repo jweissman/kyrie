@@ -3,6 +3,7 @@ import type { GraphPlace, GraphWay, PlaceGraph } from './place-graph';
 
 // How a kind of room stands and what is in it (data/generation/stands.json).
 export type StandRole = Omit<AskedStandRoom, 'id' | 'floor'>;
+type Names = ReadonlyMap<string, string>;
 type Asked = Pick<StandAsked, 'id' | 'kind' | 'principle' | 'land' | 'theme' | 'seed'>;
 
 // A place that is drawn as a graph, asked to be stood up as a building: each room by its role, and each way by how it
@@ -33,13 +34,14 @@ export class StoodPlaces {
     if (!own) { throw new Error(`Nothing says how ${role ?? id} stands`); }
     return own;
   }
-  private static way({ id, a, b, kind, opens }: GraphWay, names: ReadonlyMap<string, string>, open: ReadonlySet<string>): AskedStandWay {
+  private static way({ id, a, b, kind, opens }: GraphWay, names: Names,
+    open: ReadonlySet<string>): AskedStandWay {
     const to = names.get(b)!;
     return { id, a, b, name: kind === 'stair' ? `the stair to ${to}` : open.has(b) ? `the way to ${to}` : `the door of ${to}`,
       ...opens && { state: this.states[opens] }, ...opens === 'found' && { hidden: true as const }, ...kind === 'crawl' && { crawl: true as const } };
   }
   // The name of each: its role's, and which of them it is where there are several.
-  private static names(places: readonly GraphPlace[], roles: Readonly<Record<string, StandRole>>): ReadonlyMap<string, string> {
+  private static names(places: readonly GraphPlace[], roles: Readonly<Record<string, StandRole>>): Names {
     const out = new Map<string, string>(), alike = Map.groupBy(places, p => this.role(p, roles).name);
     for (const [name, all] of alike) {
       const bare = name.replace(/^the /, ''), told = all.map(p => (p.part ?? '').split('.').reverse()

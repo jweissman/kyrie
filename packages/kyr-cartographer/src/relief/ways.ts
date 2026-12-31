@@ -36,7 +36,9 @@ export class DoorsAndStairs {
     const { plan, stone: { floor } } = sheet, middle: Point = [l.at[0] + 0.5, l.at[1] + 0.5];
     if (l.inside) {
       if (l.mouth) { this.well(l, lies, floor); } else { this.hole(l, lies, floor); }
-      if (l.shut) { Doors.lid(l.at, on); } return; }
+      if (l.shut) { Doors.lid(l.at, on); }
+      return;
+    }
     if (!l.mouth) { this.stair(l, lies, floor); }
     else if (l.by !== 'passage') { this.flight(l, lies, floor); }
     else if (!l.door && plan.shapes?.land === 'under') { this.stair(l, lies, floor); }
@@ -89,7 +91,8 @@ export class DoorsAndStairs {
   }
   // A stair in a floor: a rim of dressed stone about three sides of it, and none where one goes on to it.
   private static well(l: PlanLeaving, on: Brush, floor: Colour): void {
-    const [x, y, w, h] = l.at, out = 0.16, back = Ground.back(l.side), open = Ground.sides.map(d => d === back ? 0 : out);
+    const [x, y, w, h] = l.at, out = 0.16, back = Ground.back(l.side);
+    const open = Ground.sides.map(d => d === back ? 0 : out);
     on.box([x - open[2]!, y - open[3]!, w + open[2]! + open[0]!, h + open[3]! + open[1]!],
       { colour: this.toned(floor, 1.35) }, 0.05);
     this.flight(l, on, floor);

@@ -21,7 +21,8 @@ export class StoodLines {
         [own.has(`${x - 1},${y}`), [x, y + 1], [x, y]]];
       for (const [shut, a, b] of sides) { if (!shut) { next.set(a.join(), [...next.get(a.join()) ?? [], b]); } }
     }
-    const first = squares.reduce((a, b) => b[1] < a[1] || (b[1] === a[1] && b[0] < a[0]) ? b : a), out: Point[] = [first];
+    const first = squares.reduce((a, b) => b[1] < a[1] || (b[1] === a[1] && b[0] < a[0]) ? b : a);
+    const out: Point[] = [first];
     let at: Point = [first[0] + 1, first[1]], [dx, dy] = [1, 0];
     while (at[0] !== first[0] || at[1] !== first[1]) {
       const ways = next.get(at.join())!, [x, y] = at;
@@ -41,7 +42,8 @@ export class StoodLines {
       for (const [k, p] of from.entries()) {
         const q = from[(k + 1) % from.length]!, a = (p[i] - at) * over, b = (q[i] - at) * over;
         if (a >= 0) { out.push(p); }
-        if (a * b < 0) { out.push([this.near(p[0] + (q[0] - p[0]) * a / (a - b)), this.near(p[1] + (q[1] - p[1]) * a / (a - b))]); }
+        const t = a / (a - b);
+        if (a * b < 0) { out.push([this.near(p[0] + (q[0] - p[0]) * t), this.near(p[1] + (q[1] - p[1]) * t)]); }
       }
     }
     return out;

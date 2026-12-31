@@ -145,8 +145,8 @@ export class StructurePlan {
   }
   // A way out of the building, or to another floor of it, from the room of this floor that it is in.
   private leaving(way: StructureWay): PlanLeaving[] {
-    const { id, a, b, kind, mouth, state, down } = way, { ground, on, record } = this, here = this.rooms.has(a) ? a : b, room = here === undefined ? undefined
-      : this.rooms.get(here);
+    const { id, a, b, kind, mouth, state, down } = way, { ground, on, record } = this;
+    const here = this.rooms.has(a) ? a : b, room = here === undefined ? undefined : this.rooms.get(here);
     if (!room) { return []; }
     const own = here === a ? mouth[0]! : mouth.at(-1)!, open = this.over(own), there = here === a ? b : a;
     const level = there === undefined ? this.floor : record.rooms.find(r => r.id === there)?.floor ?? 0;

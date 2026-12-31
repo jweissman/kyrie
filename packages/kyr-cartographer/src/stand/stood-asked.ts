@@ -24,5 +24,6 @@ export interface StandAsked {
 // A stair in the floor of a room: where it is, on both its floors, and the side it goes down to.
 export interface StoodStair { way: AskedStandWay; at: Box; down: Side }
 // One floor of a place as it stands.
-export interface StoodFloor { at: ReadonlyMap<string, Box>; lanes: readonly { way: StandWay; squares: readonly Point[] }[];
+export interface StoodFloor { at: ReadonlyMap<string, Box>;
+  lanes: readonly { way: StandWay; squares: readonly Point[] }[];
   yards: readonly { squares: readonly Point[]; by: readonly string[] }[] }

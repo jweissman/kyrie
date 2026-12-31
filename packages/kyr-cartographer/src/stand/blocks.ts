@@ -44,7 +44,9 @@ export class Blocks {
     const { graph, used } = this;
     for (const g of graph.order.filter(id => graph.room.get(id)!.open)) {
       const m = this.walk(g), h = m && this.walk(m);
-      if (m && h && ![g, m, h, ...graph.kids(g)].some(id => used.has(id))) { this.take(BlockWalks.terraces(graph, [g, m, h])); }
+      if (m && h && ![g, m, h, ...graph.kids(g)].some(id => used.has(id))) {
+        this.take(BlockWalks.terraces(graph, [g, m, h]));
+      }
     }
   }
   private walk(from: string): string | undefined {

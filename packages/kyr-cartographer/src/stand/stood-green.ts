@@ -37,7 +37,8 @@ export class StoodGreen {
           if (floor[v * width + u]) { near = Math.min(near, Math.max(Math.abs(u - x - 0.5), Math.abs(v - y - 1.5))); }
         }
       }
-      if (near < 4 || near > 7 || green.out.some(({ at: [u, v] }) => Math.abs(u - x) < 3 && Math.abs(v - y) < 3)) { continue; }
+      const by = green.out.some(({ at: [u, v] }) => Math.abs(u - x) < 3 && Math.abs(v - y) < 3);
+      if (near < 4 || near > 7 || by) { continue; }
       green.put(green.chance.of(`kind ${i}`) < 0.7 ? 'tree' : 'cypress', x, y, 2);
     }
     return green.out;

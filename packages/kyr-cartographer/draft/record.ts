@@ -16,7 +16,7 @@ const seen=new Map<string,string>();for(const [k,[id,]] of Object.entries(N)){if
 const nm=(id:string)=>N[id]![0],nn=(id:string)=>N[id]![1];
 r.id='abbey';r.kind='abbey';
 r.rooms=r.rooms.map((q:any)=>({...q,id:nm(q.id),name:nn(q.id)}));
-r.ways=r.ways.map((w:any)=>w.b===undefined?{...w,a:nm(w.a),id:'way_in',name:'the abbey gate'}:{...w,id:w.kind==='steps'?'crypt_stair':`${nm(w.a)}_${nm(w.b)}`,name:w.kind==='steps'?'the stair before the altar':w.state==='hidden'?'the stone that turns':w.kind==='door'?`the door of ${nn(w.b)}`:`the way to ${nn(w.b)}`,a:nm(w.a),b:nm(w.b)});
+r.ways=r.ways.map((w:any)=>w.b===undefined?{...w,a:nm(w.a),id:'way_in',name:'the abbey gate'}:{...w,id:w.kind==='steps'?'crypt_stair':`${nm(w.a)}_${nm(w.b)}`,name:w.kind==='steps'?'the stair before the altar':w.state==='hidden'?'the stone that turns':w.kind==='door'?`the door of ${nn(w.b)}`:`the way to ${nn(w.b)}`,a:nm(w.a),b:nm(w.b),...w.state==='hidden'?{seen:'a stone in the wall that turns on a pin'}:{}});
 r.fixtures=r.fixtures.map((f:any)=>f.room?{...f,room:nm(f.room)}:f);r.yards=r.yards?.map((y:any)=>({...y,by:y.by.map(nm)}));if(!r.yards)delete r.yards;
 console.log(StructureWalked.wrong(r));
 const lists=['rooms','ways','marks','yards','fixtures'].filter(k=>r[k]);

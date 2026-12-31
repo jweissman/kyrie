@@ -124,10 +124,12 @@ export class Stage {
   // Two rows with a way between them up the middle of the room, turned to its head: from a third of it down, to where
   // one comes in.
   private pews(across: number, along: number): Spot[][] {
-    const { wide, long } = this, mid = Math.floor(wide / 2), step = along + 1, from = Math.ceil(long * 0.36), out: Spot[][] = [];
+    const { wide, long } = this, mid = Math.floor(wide / 2), step = along + 1;
+    const from = Math.ceil(long * 0.36), out: Spot[][] = [];
     if (mid - across < 1) { return out; }
     for (let down = from; down + along < long - 1; down += step) {
-      out.push([mid - across, mid + wide % 2].map((a): Spot => ({ across: a, down, wide: across, deep: along, facing: 3 })));
+      out.push([mid - across, mid + wide % 2].map((a): Spot =>
+        ({ across: a, down, wide: across, deep: along, facing: 3 })));
     }
     return out;
   }
