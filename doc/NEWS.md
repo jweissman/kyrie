@@ -332,8 +332,9 @@ All of it, batch by batch, is in [the news of r5](architecture/mission-22/beta/n
 - **A second trouble is told of the next day** (OR-14070), and it is known why the stories near a life go unheard: most lie past
   the edge of the first hex (OR-13850).
 - **Nobody says two things in one breath** (OR-14094): whoever has just answered puts their own question at a later press.
-- **Three blind plays of the painted page, and all three failed on a basic fault** (OR-14104 to OR-14109): Flee did nothing, an
-  order spent a power had once a day, and a failure was told as a success. Each wanted to go on, by 7 or 8 in ten.
+- **Three blind plays of the painted page, and all three failed on a basic fault** (OR-14104 to OR-14109): Flee did nothing (the
+  player's runner was at fault there, and not the game), an order spent a power had once a day, and a failure was told as a
+  success. Each wanted to go on, by 7 or 8 in ten.
 - **`scripts/support health` is one screen** (OR-14102): what is broken now, how near beta is, what the week made better or worse,
   what is being built, and what waits on the owner. The old page is under `--all`.
 - **The great academy has a story** (OR-13864), of fourteen letters that somebody below cannot read.
@@ -341,6 +342,16 @@ All of it, batch by batch, is in [the news of r5](architecture/mission-22/beta/n
 - **A failed try is told so that nobody takes it for a success** (OR-14106): 28 of 737 such lines are written again.
 - **A page sets each week beside the last, and beside four weeks ago** (OR-14099): `bun scripts/stats/week-page.ts`.
 - **Whoever is hired costs the rules next to nothing** (OR-13996): what they are owed is weighed at the night's rest.
+- **A queen's tomb in the desert, gone through by weight** (OR-14030, DR-665): each stone in it is up while something lies
+  on its plate, so that a company carries sand in before it carries gold out. An old man at the door has written down
+  everybody who went in for sixty years, and there is one name with no hour beside it.
+- **An order to the company spends nothing had once a day** (OR-14105), nor what wounds its bearer, nor its stock, but a
+  potion that is needed. A cure for somebody near death is still given.
+- **A try that may bring on a fight says so on its row, and how hard a one** (OR-14109): "fail, and you fight: beyond you".
+- **What somebody has heard of a place is asked for by name** (OR-14031), once the company knows of the place.
+- **The week's page is written each Sunday** (OR-14099), and names at its top what drifts. It gates nothing.
+- **What an adventure declares is put together apart from the world it comes into** (OR-13898): the first of the steps by which a
+  life is to begin sooner. Nothing in 75 campaigns is changed by it.
 
 ## Next to land
 
@@ -365,9 +376,6 @@ All of it, batch by batch, is in [the news of r5](architecture/mission-22/beta/n
 - **A nave in a glacier, and one light to go through it by** (OR-13739, DR-665): in a country of frost, forty people lie
   asleep under a lake, and the light that opens the ice will wake one of them. A company settles what is done with it, and
   is not thanked for it. And no building stands in two countries of a world.
-- **A queen's tomb in the desert, gone through by weight** (OR-14030, DR-665): each stone in it is up while something lies
-  on its plate, so that a company carries sand in before it carries gold out. An old man at the door has written down
-  everybody who went in for sixty years, and there is one name with no hour beside it.
 
 ## After that
 
