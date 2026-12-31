@@ -664,9 +664,12 @@ Feature: Wayfinding and bearings
     Wanted: "very hard cutoffs (eg where angled walls meet stairs)" and "overhangs": where a stair meets a slanted or a rounded
       wall a wedge of rock is left between them, and may stand across half the stair | the owner, 30 December
       (asks/2026-12-30-maps-with-depth.md; DR-663)
-    How: the mouth goes on into the room until its whole width is floor; the walls are one outline; a wall that stands
-      slopes to one that is cut low. Acceptance: of 200 floors no mouth has rock within its width
-    Status: open (30 Dec)
+    Spec: test/floors-built.test.ts
+    In: two hundred floors as they are built
+    Test: have one wall, whole mouths, doors apart, and their furniture on the floor
+    Status: closed (30 Dec, plans-roles-1230): a corridor or a stair goes on into its room until the whole of its width is
+      floor, and is refused a door where it never would be; the wall is drawn about all that is open together; and what
+      stands in a room has its whole foot on the floor, clear of walls, doorways and the other things
     When: gamma, Instruments
 
   @OR-13975 @P2 @requirement
