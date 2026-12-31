@@ -1536,3 +1536,19 @@ Feature: Testing instruments
       that plays it, so that a walk that stops is red and not quiet
     Status: open (31 Dec)
     When: M22-beta, Instruments
+
+  @OR-14107 @P1 @defect
+  Scenario: A blind player is told of every way that the page has, and of none that it has not
+    Wanted: A talk is left by the mark in its corner, and the runner never says so: a player pressed four rows to get out, and took a
+      road they had not meant to. And the runner listed a wand to look at that the page did not draw | a blind play of the painted page at 610724d3, 31 December (cold/r6-1231-impatient, turns 17 to 22, and careful, turn 58)
+    How: the mark is said among the rows, as what it does; a row that is not drawn is not listed; and page-runner has a spec of its own
+    Status: open (31 Dec)
+    When: M22-beta, Instruments
+
+  @OR-14108 @P2 @defect
+  Scenario: A judge fails a run by the third version's list alone, and gives a failed run no score
+    Wanted: Two runs were given "TOTAL: 0 / 100", and failed in part for a "More…" row, which was the second version's | a blind play of the painted page at 610724d3, 31 December (cold/r6-1231-careful and impatient, judge.md)
+    How: the brief says which list, that a failed run has no total, and that a fault is looked for in the turns before it is named
+    Status: open (31 Dec): the judge's brief and judge.sh say so now; closed when three runs are judged by them, and a spec
+      holds that a failed run is counted apart from a score
+    When: M22-beta, Instruments

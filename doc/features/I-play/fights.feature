@@ -1955,3 +1955,19 @@ Feature: Fights that cost
     Spec: test/lit-foe-answers.test.ts
     In: the foe a blow is lit at
     Test: is never one the page has not warned of, unsaid, in any turn; and the runner lists them the same
+
+  @OR-14104 @P1 @defect
+  Scenario: Flee, where its row says that it is sure, is a flight at the first press
+    Wanted: In a fight begun on the long haulage the row said "Flee, sure, now, ends the fight for all". Pressed twice, it changed
+      nothing and said nothing; after Second Wind the same row fled | a blind play of the painted page at 610724d3, 31 December (cold/r6-1231-impatient, turns 63 to 67)
+    How: found again first, on the page and in the engine, with one of the company near death and a second's turn waited on
+    Status: open (31 Dec)
+    When: M22-beta, Spectrum
+
+  @OR-14105 @P1 @defect
+  Scenario: An order to the company spends nothing that is had once a day, and nothing that wounds whoever uses it
+    Wanted: "Company, strike" had the player's own character use The Bride's Due on a bat: a power had once a day, which wounded
+      them and tore their armour. No row had offered it, and the player took it for a dagger's blow told wrongly | a blind play of the painted page at 610724d3, 31 December (cold/r6-1231-impatient, turn 46)
+    How: whoever is ordered uses a plain blow, or what may be used again and again; a power that costs is spent by its own row
+    Status: open (31 Dec)
+    When: M22-beta, Spectrum
