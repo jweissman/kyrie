@@ -5715,3 +5715,29 @@ Trade-off: a language of three lists will not make the one effect that a painter
 
 [The ask](architecture/mission-22/beta/asks/2026-12-31-a-language-for-effects.md). Adds to: DR-663, DR-683. Rows: OR-14142,
 OR-14113.
+
+### DR-689 · The king's messenger walks out from the throne, and the country opens as it is drawn · 2026-12-31 · active
+
+The owner, 31 December: "a simple messenger game could be fun to let me explore and review the props and layouts/designs"; "you
+start at the king's throne and then the wings of the castle, then the main fortress and gate; then the surrounding city … and
+finally the countryside". The lead's calls, which can be taken back:
+
+- **A letter at a time.** The king gives a letter, or whoever had the last one gives an answer to be carried. It says in words who it
+  is for and where they are found: "to whoever keeps the bees, behind the scholars' house". It is given by hand, with E.
+- **It is found by looking.** No arrow stands on the floor. A way is asked of anybody, and those who live there say which door.
+  There is no clock, and nobody is late.
+- **Each letter goes a little further than the last,** and is for a place that is new. What is drawn next is where the next letter
+  goes, so the game is as long as the country is, and is never waited for. It ends each time where the drawing ends, with a door
+  that is barred, and says so.
+- **It is one ground** from the throne to the fields, walked with no page between: the castle, its gate, the city's quarters round
+  about it, then roads and farms. What is far off is not held, nor fetched before one is near it.
+- **It is a way of reviewing what is drawn.** A key keeps a note of the thing or the room that is faced, with a word of the player's
+  own, on their own machine; the notes are read out as one list, each with its name, so that it can be mended.
+- **It is the hall's own engine still.** Those met say a line or two from plain values. When one of them is first spoken to through
+  Kyr (DR-683), a letter may change something.
+
+Trade-off: a game of errands is thin, and it is meant to be. If a walk with a letter is dull, the place is dull, and that is the
+finding.
+
+[The ask](architecture/mission-22/beta/asks/2026-12-31-the-kings-messenger.md). Adds to: DR-685, DR-686. Rows: OR-14146, OR-14143,
+OR-14118.

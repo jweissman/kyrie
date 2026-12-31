@@ -382,6 +382,11 @@ All of it, batch by batch, is in [the news of r5](architecture/mission-22/beta/n
   time (DR-686).
 - **A town tells of what lies past the first hex** (OR-14079), a line at a time: a hill with nothing in it, a keep whose lord is not
   seen now, a wood grown shut on this year's dead.
+- **The title comes some two seconds sooner** at 10 Mb/s (OR-14085), 3.2 where it was 5.3: the page's own script is what the title draws
+  with, and the rules come after it.
+- **Code is read by its name** (OR-14087): `scripts/support outline <file>` and `show [<file>] <name>`; and AGENTS.md no longer asks
+  for any guide to be read whole.
+- **Ruled on:** the king's messenger, from the throne to the fields (DR-689).
 
 ## Next to land
 

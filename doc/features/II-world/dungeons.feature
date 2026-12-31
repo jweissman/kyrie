@@ -1462,6 +1462,18 @@ Feature: Dungeons and sites
     Status: open (31 Dec)
     When: M22-gamma, World
 
+  @OR-14146 @P2 @requirement
+  Scenario: The king's messenger carries letters out from the throne, each further than the last
+    Wanted: "a simple messenger game could be fun to let me explore and review the props and layouts/designs -- you start at the
+      king's throne" | the owner, 31 December (asks/2026-12-31-the-kings-messenger.md; DR-689)
+    How: a letter names its bearer's errand in words and is given by hand; five letters within the hall and the library first,
+      then a wing at a time, the gate, the city's quarters, the fields. A key keeps a note of what is faced. Acceptance: the five
+      are carried by somebody who has not seen the plan, with no arrow and by asking; each leads to a room not yet entered; a
+      note names the thing it was made of, and the list is copied out in one press; where the drawing ends is a barred door that
+      says so; it is walked from the throne to the last room with no page between
+    Status: open (31 Dec)
+    When: M22-gamma, Game, after a passage leads on (OR-14145) and the library stands (OR-14143)
+
   @OR-14143 @P2 @requirement
   Scenario: The great hall's passages open into the wings of its castle, one wing at a time
     Wanted: "make the passage connect to other wings of the castle? Slowly start opening it up?" | the owner, 31 December

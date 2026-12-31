@@ -1,9 +1,11 @@
 # Working on Kyrie
 
 For every agent and builder in this repository: how work is done here, and the rulings no contributor may break
-unknowingly. Read in this order: [doc/BIBLE.md](doc/BIBLE.md) (what we are building), this page,
-[doc/DECISIONS.md](doc/DECISIONS.md) (every standing ruling, numbered, with its source), then the developer guides,
-[architecture](doc/dev/architecture.md), [workflow](doc/dev/workflow.md) and [authoring](doc/dev/authoring.md). Where a
+unknowingly. Read this page. Everything else is **looked up by name, and never read whole**: a ruling or a row with
+`hs show DR-…` or `hs show OR-…`; a part of a guide by its heading ([architecture](doc/dev/architecture.md),
+[workflow](doc/dev/workflow.md), [authoring](doc/dev/authoring.md)); code with `scripts/support outline <file>` and
+`show [<file>] <name>`. [doc/BIBLE.md](doc/BIBLE.md) is what we are building: read it once, when the work is a
+judgment of design. [doc/DECISIONS.md](doc/DECISIONS.md) has every standing ruling, numbered, with its source. Where a
 mission brief says otherwise, the brief wins; today that is
 [doc/architecture/mission-22/beta/BRIEF.md](doc/architecture/mission-22/beta/BRIEF.md). What is current is
 [doc/STATUS.md](doc/STATUS.md). Where a guide and this page disagree, this page wins; where either and the code
