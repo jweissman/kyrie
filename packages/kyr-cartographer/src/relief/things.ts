@@ -5,7 +5,10 @@ import { Dice } from './dice';
 import { Fittings } from './fittings';
 import { Grown } from './grown';
 import { Housed } from './housed';
+import { PropPainter } from './prop-painter';
 import { Sights } from './sights';
+import { Statues } from './statues';
+import { StillLife } from './still-life';
 import { Stones } from './stones';
 import { ThingBrush, type Lamp, type Placed } from './thing-brush';
 
@@ -30,11 +33,23 @@ export class Things {
     for (const f of plan.fixtures) { things.thing(f, plan); }
     return things.by.lamps;
   }
-  private thing({ kind, at, facing }: PlanFixture, { from: [ox, oy] }: FloorPlan): void {
+  private thing({ kind, at, facing, prop }: PlanFixture, { from: [ox, oy] }: FloorPlan): void {
     const [x, y, w, h] = at, dice = new Dice((x - ox) * 977 + (y - oy) * 31 + kind.length);
     const placed: Placed = { box: at, cx: x + w / 2, cy: y + h / 2, across: w >= h, facing, dice, face: this.face };
+    if (kind === 'statue' || kind === 'figure') {
+      new Statues(placed, this.by).paint(kind === 'statue' ? 'guard' : 'enthroned'); return;
+    }
+    if (kind === 'books' || kind === 'fountain' || kind === 'logs') {
+      new StillLife(placed, this.by).paint(kind); return;
+    }
+    if (Fittings.paint(kind, placed, this.by)) { return; }
+    if (prop) {
+      new PropPainter(this.by, placed).paint(prop, kind === 'inlay' || kind === 'worktable');
+      this.by.on.profile(at, Fittings.depth(kind));
+      return;
+    }
     if (Grown.paint(kind, placed, this.by) || Housed.paint(kind, placed, this.by)
-      || Sights.paint(kind, placed, this.by) || Fittings.paint(kind, placed, this.by)) { return; }
+      || Sights.paint(kind, placed, this.by)) { return; }
     if (!this.stony(kind, placed) && !this.lit(kind, placed) && !this.wooden(kind, placed)
       && !this.kept(kind, placed)) { this.left(kind, placed); }
   }
@@ -52,11 +67,6 @@ export class Things {
         this.by.box(box, this.hewn([118, 109, 95]), 0.3, 0.19, 0.12);
         this.by.round(cx, cy, 0.27, this.hewn([132, 123, 107]), 0.98);
         this.by.round(cx, cy, 0.31, this.hewn(stone), 1.06);
-        return true;
-      case 'statue':
-        this.by.box(box, this.hewn([98, 90, 78]), 0.35, 0.16, 0.03);
-        this.by.on.round(cx, cy, 0.24, { colour: this.hewn([160, 151, 134]), high: 1, to: 0.55 });
-        this.by.on.round(cx, cy - 0.02, 0.11, { colour: this.hewn([186, 177, 159]), high: 1.16, to: 1 });
         return true;
       case 'tomb': case 'bier':
         this.by.box(box, this.hewn([118, 110, 97]), 0.36); this.by.box(box, this.hewn([148, 139, 123]), 0.46, 0.2);
@@ -186,7 +196,7 @@ export class Things {
     }
   }
   private kept(kind: StructureThing, { box, cx, cy, across, facing }: Placed): boolean {
-    const { dark, iron } = Things, [x, y, w, h] = box;
+    const { dark } = Things, [x, y, w, h] = box;
     switch (kind) {
       case 'bed': {
         const pillow: Box = facing === 0 ? [x + 0.16, y, 0.4, h] : facing === 2 ? [x + w - 0.56, y, 0.4, h]
@@ -202,9 +212,6 @@ export class Things {
       case 'chest':
         this.by.box([x, y + 0.14, 1, 0.72], [134, 93, 49], 0.4);
         this.by.box([x + 0.43, y + 0.22, 0.14, 0.56], [198, 164, 92], 0.43, 0, 0);
-        return true;
-      case 'anvil':
-        this.by.box([x, y, w, h], iron, 0.3, 0.3); this.by.box([x, y + 0.22, 1, 0.56], iron, 0.5, 0.12, 0.1);
         return true;
       default: return false;
     }

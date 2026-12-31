@@ -7,7 +7,7 @@ import type { StructureThing } from './structure-types';
 // nothing that is not there.
 export class PlanChecks {
   // What is drawn only where the world has one: nobody is to look for what was only furniture.
-  static readonly real: readonly StructureThing[] = ['chest'];
+  static readonly real: readonly StructureThing[] = ['chest', 'find'];
   private readonly room = new Map<number, number>();
   private readonly ground: Ground;
   private readonly wrong: string[] = [];

@@ -6,13 +6,12 @@ import { ThingBrush, type Placed } from './thing-brush';
 // land.
 export class Sights {
   private static readonly gold: Colour = [204, 160, 76];
-  private static readonly pale: Colour = [176, 168, 152];
   // Whether it is one of these, and drawn.
   static paint(kind: StructureThing, it: Placed, by: ThingBrush): boolean {
     return this.made(kind, it, by) || this.found(kind, it, by);
   }
   private static made(kind: StructureThing, { box, cx, cy, face, dice }: Placed, by: ThingBrush): boolean {
-    const [x, y, w, h] = box, { gold, pale } = this, { of3 } = ThingBrush;
+    const [x, y, w, h] = box, { gold } = this, { of3 } = ThingBrush;
     switch (kind) {
       case 'greatthrone':
         by.box(box, of3(face, 1.08), 0.16, 0.02, 0.06); by.box(box, of3(face, 1.16), 0.3, 0.35, 0.06);
@@ -26,12 +25,6 @@ export class Sights {
         for (const q of [-0.11, 0.11]) { by.glow(cx + q * w, cy + 0.12 * w, 0.05 * w, [255, 210, 120], 1.6); }
         by.light(cx, cy + 0.5, 0.45, 4);
         return true;
-      // One great figure, seated, its hands open.
-      case 'figure':
-        by.box(box, of3(pale, 0.85), 0.32, 0.03, 0.1); by.dome([cx, cy + 0.12 * h, w * 0.4], of3(pale, 0.86), 0.9, 0.6);
-        by.dome([cx, cy, w * 0.27], pale, 1.2, 0.95); by.dome([cx, cy - 0.08 * h, w * 0.13], of3(pale, 1.2), 1.5, 1.3);
-        for (const q of [-0.26, 0.26]) { by.dome([cx + q * w, cy + 0.24 * h, w * 0.07], of3(pale, 1.12), 0.95, 0.85); }
-        return true;
       case 'obelisk':
         by.box(box, of3(face, 0.86), 0.3, 0.06, 0.02); by.box(box, of3(face, 0.98), 1.1, 0.28, 0.02);
         by.box(box, [226, 190, 110], 1.3, 0.4, 0.02);
@@ -43,18 +36,6 @@ export class Sights {
           by.round(cx, cy, (w / 2 - 0.35) * (1 - 0.55 * z), [116 + 90 * z, 84 + 66 * z, 44 + 40 * z], 0.6 + 0.8 * z);
         }
         return true;
-      case 'orrery': {
-        const r = w / 2 - 0.1;
-        by.round(cx, cy, r, [52, 46, 62], 0.2);
-        for (const q of [1, 0.72, 0.44]) {
-          for (let i = 0; i < 40; i++) { by.round(cx + r * q * Math.cos(i * 0.157), cy + r * q * Math.sin(i * 0.157),
-            0.05, [176, 142, 82], 0.5); }
-          const at = dice.next() * 6.283;
-          by.dome([cx + r * q * Math.cos(at), cy + r * q * Math.sin(at), 0.16], [206, 186, 150], 0.74, 0.56);
-        }
-        by.glow(cx, cy, 0.24, [255, 226, 150], 0.9); by.light(cx, cy, 0.7, 5);
-        return true;
-      }
       // The drums of a pillar that has come down.
       case 'fallen':
         for (let i = 0; i < 3; i++) {

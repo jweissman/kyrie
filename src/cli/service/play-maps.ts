@@ -2,6 +2,7 @@ import { ObservationText } from 'kyr-lang';
 import { PlanInk, PlanRelief, type InkMarks, type Picture } from 'kyr-cartographer';
 import type { CampaignView } from '../../campaign-view';
 import { ChartModel } from '../../presentation/chart-model';
+import { FloorFinds } from '../../presentation/floor-finds';
 import { FloorSheets, type FloorSheet } from '../../presentation/floor-sheet';
 import type { Plan, RegionChart, Screen } from '../../presentation/screen-types';
 import { ScreenViews } from '../../presentation/screen-views';
@@ -37,7 +38,8 @@ export class PlayMaps {
     const screen = ScreenViews.paged(campaign, ScreenModel.build(campaign)), actor = campaign.playerActor;
     if (!actor) { throw new Error('Nobody is played here'); }
     const model = new ChartModel(campaign.world, actor, ObservationText.presented(campaign.world));
-    const sheet = FloorSheets.of(campaign.module, screen.chart, id => model.floor(id));
+    const sheet = FloorSheets.of(campaign.module, screen.chart, id => model.floor(id),
+      FloorFinds.of(campaign.world, screen));
     if (sheet) { return { sheet, screen }; }
     const town = TownMap.of(screen.plan), country = screen.region?.land?.known.length ? screen.region : undefined;
     if (!town && !country) { throw new Error('There is no map to hand over: no floor, town or country is known here'); }

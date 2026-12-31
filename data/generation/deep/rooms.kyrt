@@ -71,6 +71,7 @@
     State read "The damp notebook lies open.".
     Change read "Unstrap the notebook and read it" from shut to read.
   }
+  Initially Assert fieldNotebook({room}_notebook).
   Observe {room}_read at {room} when state({room}_notebook, read) and not knows(party, {room}_journal) "{journal}" teaches {room}_journal.
   // Read, there is nothing more to see in it by looking closely.
   Rule {room}_notebook_done when state({room}_notebook, read) and not tried({room}_notebook, looking) { Assert tried({room}_notebook, looking). }
@@ -125,6 +126,7 @@
     State read "You have read {docthe}.".
     Change read "{doclabel}" from unread to read.
   }
+  Initially Assert {!docform}({id}_doc).
   Observe {id}_doc_says at {id}_chamber of {id}_doc as reading when state({id}_doc, read) "{doctext}" teaches history_successors.
 --- order
   // A chest that opens to three of its marks pressed in an order (the sites commission, item 2): the order is shown

@@ -1099,3 +1099,38 @@ of the capability it needs (`doc/features/<aspect>/<capability>.feature`; [regis
 An adventure branch writes what its author needed and the engine lacked in `doc/adventures/<id>/friction.md`
 ([extending.md](../../packages/kyr-lang/doc/user-guide/introduction/extending.md)), which integration carries into the
 registers ([doc/adventures/README.md](../adventures/README.md)).
+
+### Composing a map prop
+
+Write a named pattern in `data/generation/prop-patterns.json`. A part is a motif from
+`packages/kyr-cartographer/src/relief/motifs.ts` or another named pattern. Lay down the base first,
+then the forms that cover it. For example, a small shrine can be made from a tripod and a furnace.
+
+```json
+"votive-brazier": [["tripod", 2, 24, 96, 76, 21], ["furnace", 10, 0, 80, 75, 17]]
+```
+
+A name alone fills the parent. The next four numbers are left, back, width and depth in hundredths of the
+parent, seen facing the piece. The last two, both optional, lift it in hundredths of a floor square and turn it
+clockwise by quarter turns. The lift adds to the parent's. A child can carry its own children. The moon wheel of
+the great orrery is also the observatory's smaller instrument. One footprint keeps the whole clear of stairs and doors.
+
+Give a room a `pick` by pattern name or by the name of a list in `cycles`. The building key and room choose
+one entry. Set `after` to the number of ordinary pieces in `stands.json` to try first. For the two collections
+of pairs, `profession/smith` selects the smith's tools, `ancestry/elf` the panel with the moon and leaves.
+An author can also ask for the full `professions` or `ancestries` cycle.
+
+Loose finds have a different source. A treasure or document needs a visible thing in the room. Give it a
+drawing in `FloorFinds` by its catalog kind or its declared form. The floor takes it off again when the
+company carries it away. Never put a find in a furnishing list.
+
+For a solid fitting, use `Solid` with the origin at the centre of its footprint on the floor, x to the
+right, y towards the viewer and z up. Dimensions are in hundredths of one floor square. For example, a
+writing table stands 48 high, a book is 33 by 43 and a courtyard fountain spans 282. Leave the object
+at its own size if the room grants it an extra square for centring. A monument may scale with its plinth.
+
+Use `block` for boards, `rod` between two points for a beam or axle, `orb` for rounded volumes and
+`turn` for a section revolved about a vertical axis. Give the section pairs of height and radius, returning
+down the inside for a hollow vessel. `Surface` projects the faces and supplies the heights for shadows.
+Inspect the silhouette at room scale before adding detail. The shallow relief of a carved panel or an
+inlaid table uses the strokes in `motifs.ts` and the thickness in `Fittings.depths`.

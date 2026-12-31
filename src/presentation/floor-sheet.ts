@@ -1,4 +1,4 @@
-import { PlanKnown, StructurePlan, type FloorPlan, type InkAlike } from 'kyr-cartographer';
+import { PlanFinds, type Find, PlanKnown, StructurePlan, type FloorPlan, type InkAlike } from 'kyr-cartographer';
 import { EntityIndex, type Entity, type Module } from 'kyr-lang';
 import { Counted } from '../counted';
 import { HexBoundary } from '../hex-boundary';
@@ -32,18 +32,21 @@ export class FloorSheets {
   private static readonly made = 99;
   // floor: the level or the area a place is of (ChartModel.floor).
   static of(module: Module, chart: Chart | undefined,
-    floor: (id: string) => Entity | undefined): FloorSheet | undefined {
+    floor: (id: string) => Entity | undefined, finds: readonly Find[] = []): FloorSheet | undefined {
     const here = chart?.places.find(p => p.here)?.id;
     if (!chart || here === undefined) { return undefined; }
     const whole = this.raised(module, here) ?? this.whole(module, here, floor);
     if (!whole) { return undefined; }
     const known = this.known(whole, chart), laid = new Set(whole.ways.map(w => w.id));
     const added = whole.raised ? [] : known.edges.filter(e => !laid.has(e.id));
-    const plan = this.laid(module, whole, added), shut = new Set(known.edges.filter(e => e.status === 'blocked').map(e => e.id));
+    const plan = PlanFinds.of(this.laid(module, whole, added), here, finds);
+    const shut = new Set(known.edges.filter(e => e.status === 'blocked').map(e => e.id));
     const ids = known.edges.map(e => e.id), all = new Set(ids);
     const seen = { rooms: known.rooms, ways: all, leaving: all }, on = PlanKnown.of(plan, seen);
     const stopped = this.stopped(on, shut, whole.raised?.of);
-    return { key: [whole.name, ...[...known.rooms].sort(), ...ids.map(id => shut.has(id) ? `${id}!` : id).sort()].join(' '), here,
+    const objects = finds.map(f => `${here}/${f.id}/${f.draw}`);
+    const keys = [whole.name, ...[...known.rooms].sort(), ...ids.map(id => shut.has(id) ? `${id}!` : id).sort(), ...objects];
+    return { key: keys.join(' '), here,
       names: known.names, off: known.off, ...whole.raised && this.alike(whole.raised.of),
         plan: this.shut(stopped.size ? PlanKnown.of(plan, { ...seen, stopped }) : on, shut, !!whole.raised) };
   }

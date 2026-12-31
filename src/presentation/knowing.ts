@@ -1,4 +1,5 @@
 import { PresenterNode } from './presenter-graph';
+import { RegionIds } from '../region-ids';
 import { HexBoundary } from '../hex-boundary';
 import type { ItemCatalog } from '../item-catalog';
 import { Burden } from '../rules/burden';
@@ -57,6 +58,18 @@ export class Knowing {
   // The kind of a thing the company is offered or sees (a ware on a counter: Streamvillage's iron spikes,
   // AimMeans.kit).
   static kind(campaign: CampaignView, id: string): string | undefined { return this.kindIn(campaign.world, id); }
+  // A thing already seen, lying in this room. A book opens on the drawing when its own state changes.
+  static floorKind(w: World, here: string, id: string): string | undefined {
+    if (w.one('at', id) !== here) { return undefined; }
+    if (Knowing.looseCoin(w, id)) { return 'looseCoin'; }
+    const prefix = id.includes('__') ? id.slice(0, id.indexOf('__') + 2) : '';
+    if (this.so(w, `${prefix}fieldNotebook`, id)) {
+      return RegionIds.bare(w.one('state', id) ?? '') === 'read' ? 'openNotebook' : 'fieldNotebook';
+    }
+    const kind = this.kindIn(w, id);
+    return ['foldedPaper', 'tallyBoard', 'sealedJar', 'writingSlate'].find(r => this.so(w, prefix + r, id))
+      ?? (kind && RegionIds.bare(kind));
+  }
   private static kindIn(w: World, id: string): string | undefined {
     return w.relates('itemKind') ? w.one('itemKind', id) : undefined;
   }

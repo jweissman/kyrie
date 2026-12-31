@@ -1,7 +1,12 @@
 import { describe, expect, it } from 'bun:test';
 import { readdirSync, readFileSync } from 'node:fs';
-import { PlanChecks, PlanRelief, PlanWalked, StructurePlan, StructureWalked,
+import { PlanTurn, PropPatterns, PlanChecks, PlanRelief, PlanWalked, StructurePlan, StructureWalked,
   StructureStood, type Structure, type StructureThing } from 'kyr-cartographer';
+import { professions } from '../data/catalog/professions.json';
+import { backgrounds } from '../data/catalog/orsino/backgrounds.json';
+import { ancestries } from '../data/catalog/ancestries.json';
+import patterns from '../data/generation/prop-patterns.json';
+import { PropBook, type PropTable } from '../src/topology/prop-book';
 import stands from '../data/generation/stands.json';
 import { StoodPlaces, type StandTable } from '../src/topology/stood-places';
 import { Structures } from '../src/topology/structures';
@@ -75,6 +80,51 @@ describe('the fittings of a great place', () => {
       }
     }
   });
+  it('leaves the space between the tripod legs open even in a bay wider than the telescope', () => {
+    const plan = room('observatory'), [x, y] = plan.rooms[0]!.at, unit = 20;
+    const masks = ([0, 1, 2, 3] as const).map(facing => {
+      const at = [x + 2, y + 2, 3, 2] as const;
+      const fixtures = [{ kind: 'telescope' as const, at, facing, room: 'observatory' }];
+      const { sheet: { from }, things } = new PlanRelief({ ...plan, fixtures }, unit);
+      const left = (at[0] - from.left) * unit, centre = (at[1] - from.top + 1) * unit;
+      const pixels = new Map<number, Set<number>>();
+      for (const row of things.surfaces!.values()) {
+        for (let i = 0; i < row.length; i += 5) {
+          const v = row[i + 1]! - centre;
+          if (!pixels.has(v)) { pixels.set(v, new Set()); }
+          pixels.get(v)!.add(row[i]! - left);
+        }
+      }
+      const mask = Array.from({ length: 4 * unit }, (_, j) => Array.from({ length: 3 * unit }, (_, i) =>
+        pixels.get(j - 3 * unit)?.has(i) ? '#' : ' ').join(''));
+      expect(mask.every(row => row.slice(0, 8).trim() === '' && row.slice(-8).trim() === '')).toBe(true);
+      expect(mask.some(row => row.trim().split(/ +/).length === 3)).toBe(true);
+      expect([...pixels.keys()].some(v => v < -unit)).toBe(true);
+      return mask.join('\n');
+    });
+    expect(new Set(masks).size).toBe(1);
+  });
+  it('keeps a book at its own scale and a fountain round on the ground', () => {
+    const plan = room('scriptorium'), [x, y] = plan.rooms[0]!.at, unit = 24;
+    const dimensions = (kind: 'books' | 'fountain', side: number) => {
+      const at = [x + 2, y + 1, side, side] as const;
+      const fixtures = [{ kind, at, facing: 1 as const, room: 'scriptorium' }];
+      const { sheet: { wide, from }, things } = new PlanRelief({ ...plan, fixtures }, unit);
+      const first = ((at[1] - from.top) * wide + at[0] - from.left) * unit;
+      let l = wide, t = things.tall, r = 0, b = 0;
+      for (let v = 0; v < unit * side; v++) {
+        for (let u = 0; u < unit * side; u++) {
+          if (!things.high[first + v * wide + u]) { continue; }
+          l = Math.min(l, u); r = Math.max(r, u); t = Math.min(t, v); b = Math.max(b, v);
+        }
+      }
+      return [r - l + 1, b - t + 1] as const;
+    };
+    const books = dimensions('books', 1), [w, h] = dimensions('fountain', 3);
+    expect(books).toEqual(dimensions('books', 3));
+    expect(books[0]).toBeGreaterThan(0); expect(books[1]).toBeLessThan(unit);
+    expect(w).toEqual(h); expect(w).toBeGreaterThan(unit * 2.5);
+  });
   it('fits the telescope and orrery around the stair between them', () => {
     const a = 'instruments', b = 'observatory';
     const record = StructureStood.of({ id: 'tower', kind: 'academy', land: 'snow', theme: 'manor', principle: 'tower',
@@ -87,5 +137,44 @@ describe('the fittings of a great place', () => {
       const [l, t, across, down] = plan.leaving.find(s => s.inside)!.at;
       expect(x + w <= l || y + h <= t || x >= l + across || y >= t + down).toBe(true);
     }
+  });
+});
+
+describe('the patterns of a great place', () => {
+  const table = patterns as unknown as PropTable, book = new PropBook(table);
+  it('gives every profession a different pair of tools and every ancestry a different carving', () => {
+    const jobs = [...Object.keys(professions), ...Object.keys(backgrounds)];
+    expect(Object.keys(table.professions).sort()).toEqual(jobs.sort());
+    expect(Object.keys(table.ancestries).sort()).toEqual(Object.keys(ancestries).sort());
+    const all = [...jobs.map(job => `profession/${job}`), ...Object.keys(ancestries).map(a => `ancestry/${a}`)];
+    const forms = all.map(name => JSON.stringify(book.patterns.of(name).parts));
+    expect(new Set(forms).size).toBe(all.length);
+  });
+  it('resolves every recipe and refuses a broken or circular one', () => {
+    for (const name of [...Object.keys(table.patterns), ...Object.values(table.cycles).flat()]) {
+      expect(book.patterns.of(name).parts.length).toBeGreaterThan(0);
+    }
+    expect(() => new PropPatterns({ a: [['b']], b: [['a']] }).of('a')).toThrow('Circular');
+    expect(() => new PropPatterns({ a: [['none']] }).of('a')).toThrow('Unknown');
+    expect(() => new PropPatterns({ a: [['sun', 50, 0, 75, 10]] }).of('a')).toThrow('Bad placement');
+  });
+  it('fits a great instrument into the commons and keeps its parts together when the map turns', () => {
+    const roles = StoodPlaces.roles(stands as unknown as StandTable, 'academy');
+    const places = [{ id: 'one', depth: 0, role: 'commons' }];
+    const as = { id: 'test', kind: 'academy', principle: 'one', seed: 4, land: 'under', theme: 'manor' } as const;
+    const asked = StoodPlaces.asked({ entry: 'one', places, ways: [] }, roles, as, book);
+    const plan = StructurePlan.of(StructureStood.of(asked)!);
+    expect(PlanChecks.wrong(plan)).toEqual([]);
+    const instrument = plan.fixtures.find(f => f.kind === 'instrument')!;
+    expect(instrument.at[2]).toBeGreaterThanOrEqual(5);
+    expect(table.cycles.instruments).toContain(instrument.prop!.name);
+    expect(PlanTurn.of(plan).fixtures.find(f => f.kind === 'instrument')!.prop).toEqual(instrument.prop);
+    const bare = new PlanRelief({ ...plan, fixtures: [] }, 8).things.paint;
+    const seen = new Set(table.cycles.instruments!.map(name => {
+      const fixtures = [{ ...instrument, prop: book.patterns.of(name) }];
+      return Bun.hash(new PlanRelief({ ...plan, fixtures }, 8).things.paint);
+    }));
+    expect(seen.has(Bun.hash(bare))).toBe(false);
+    expect(seen.size).toBe(table.cycles.instruments!.length);
   });
 });

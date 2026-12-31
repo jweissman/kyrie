@@ -23,7 +23,7 @@ export class Shade {
     const corners = new Coarse(near, unit / 4, wide);
     const foot = new Field(wide, tall);
     for (let s = 0; s < foot.at.length; s++) {
-      const paint = on.paint[s * 4 + 3]!;
+      const paint = on.paint[s * 4 + 3]! || (on.high[s]! > 0 ? 1 : 0);
       if (paint) { foot.at[s] = paint * Math.min(1, on.high[s]! * 2 / unit); }
     }
     const feet = foot.blurred(unit * 0.14, 1);

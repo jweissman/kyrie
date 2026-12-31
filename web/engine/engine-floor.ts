@@ -1,6 +1,7 @@
 import { ObservationText } from 'kyr-lang';
 import type { Frame } from '../../src/creation/protocol';
 import { ChartModel } from '../../src/presentation/chart-model';
+import { FloorFinds } from '../../src/presentation/floor-finds';
 import { FloorSheets, type FloorSheet } from '../../src/presentation/floor-sheet';
 import { PlayCensus } from '../../src/presentation/play-census';
 import type { Hosted } from './engine-between';
@@ -19,6 +20,7 @@ export class EngineFloor {
   }
   private static sheet({ world, module }: NonNullable<Hosted['session']>['campaign'], actor: string, frame: Frame): FloorSheet | null {
     const model = new ChartModel(world, actor, ObservationText.presented(world));
-    return FloorSheets.of(module, frame.screen.chart, id => model.floor(id)) ?? null;
+    return FloorSheets.of(module, frame.screen.chart, id => model.floor(id),
+      FloorFinds.of(world, frame.screen)) ?? null;
   }
 }

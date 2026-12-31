@@ -41,12 +41,6 @@ export class Housed {
           colour, 0.54); }
         return true;
       }
-      case 'books':
-        for (let i = 0; i < 3; i++) {
-          by.box([cx - 0.2 + 0.03 * i, cy - 0.14 + 0.03 * i, 0.36, 0.27],
-            ([[120, 58, 44], [74, 82, 66], [134, 106, 64]] as const)[i]!, 0.15 + 0.1 * i, 0, 0.02);
-        }
-        return true;
       case 'coffin':
         by.box(box, [44, 38, 44], 0.4, 0.14, 0.1); by.box(box, [74, 64, 72], 0.5, 0.24, 0.08);
         by.box(across ? [x + 0.3, cy - 0.04, w - 0.6, 0.08] : [cx - 0.04, y + 0.3, 0.08, h - 0.6], [146, 138, 128],

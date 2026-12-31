@@ -1,5 +1,6 @@
 import type { AskedStandOut, AskedStandRoom, AskedStandWay, StandAsked } from 'kyr-cartographer';
 import type { GraphPlace, GraphWay, PlaceGraph } from './place-graph';
+import type { PropBook } from './prop-book';
 
 // How a kind of room stands and what is in it (data/generation/stands.json).
 export type StandRole = Omit<AskedStandRoom, 'id' | 'floor'>;
@@ -26,14 +27,16 @@ export class StoodPlaces {
     return { ...roles, ...Object.fromEntries(Object.entries(kinds?.[kind] ?? {}).map(([role, own]) =>
       [role, { ...roles[role]!, ...own }])) };
   }
-  static asked({ entry, places, ways }: PlaceGraph, roles: Readonly<Record<string, StandRole>>, as: Asked): StandAsked {
+  static asked({ entry, places, ways }: PlaceGraph, roles: Readonly<Record<string, StandRole>>,
+    as: Asked, book?: PropBook): StandAsked {
     const before = places.find(p => p.id === entry && p.role === 'approach'), out = ways.find(w => w.a === entry || w.b === entry);
     const first = before && out ? out.a === entry ? out.b : out.a : entry, own = places.filter(p => p !== before)
       .sort((p, q) => +(q.id === first) - +(p.id === first));
     const names = this.names(own, roles);
     const rooms = own.map((place): AskedStandRoom => {
       const role = this.role(place, roles);
-      return { ...role, id: place.id, ...names.get(place.id)!, ...place.depth && { floor: -place.depth } };
+      const pieces = book?.pieces(place.role!, role.pieces, `${as.id} ${as.seed} ${place.id}`) ?? role.pieces;
+      return { ...role, pieces, id: place.id, ...names.get(place.id)!, ...place.depth && { floor: -place.depth } };
     });
     const kept = ways.filter(w => !before || (w.a !== entry && w.b !== entry));
     // What goes out to that land and is not the way in goes down out of the floor of the room that it is come to from.

@@ -4,6 +4,7 @@ import type { GraphWay, PlaceGraph } from './place-graph';
 import type { Tables, Templates } from './place-inheriting';
 import { PlaceTemplates, type PlaceMaking } from './place-templates';
 import type { TraditionTable } from './place-traditions';
+import { PropBook, type PropTable } from './prop-book';
 import { StoodPlaces, type StandTable } from './stood-places';
 
 // How a kind of building is laid (data/structures/laid): the pattern that draws it, and the word a module has for the
@@ -30,10 +31,11 @@ export class LaidRecords {
     const { laid, ...as } = laying, { patterns, place } = laid, { kind } = as;
     const places = await this.places(patterns, file);
     const roles = StoodPlaces.roles(JSON.parse(await file(this.stands)) as StandTable, kind);
+    const book = new PropBook(JSON.parse(await file('data/generation/prop-patterns.json')) as PropTable);
     for (let i = 0; i < this.tries; i++) {
       const own = i ? `${key}:again:${i}` : key, { drawn } = places.tried(own, place, {});
       const stood = drawn && StructureStood.of(StoodPlaces.asked(this.called(drawn.graph, laid), roles,
-        { ...this.stand(as), seed: this.seed(own) }));
+        { ...this.stand(as), seed: this.seed(own) }, book));
       if (stood) { return stood; }
     }
     throw new Error(`No ${kind} can be laid by ${key}`);

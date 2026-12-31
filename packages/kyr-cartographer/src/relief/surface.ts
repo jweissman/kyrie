@@ -1,0 +1,93 @@
+import type { Box } from '../plan-types';
+import type { Brush, Colour } from './brush';
+
+export type Vertex = readonly [number, number, number];
+
+// A small depth buffer for one piece. Project each face twice. Seen from above, its height casts
+// a shadow on the floor. Seen from the room, its nearest surface wins. Keep only the visible points,
+// sorted into the rows Raised visits from near to far. A gap under a table has no surface there.
+export class Surface {
+  static readonly rise = 1.15;
+  private readonly left: number;
+  private readonly top: number;
+  private readonly width: number;
+  private readonly height: number;
+  private readonly near: Float32Array;
+  private readonly rgb: Uint8ClampedArray;
+  private readonly scale: number;
+  constructor(private readonly on: Brush, [x, y, w, h]: Box, high: number) {
+    const { unit, left, top } = on.from;
+    this.left = Math.floor((x - left) * unit);
+    this.top = Math.floor((y - top - high * Surface.rise) * unit);
+    this.width = Math.ceil((x + w - left) * unit) - this.left;
+    this.height = Math.ceil((y + h - top) * unit) - this.top;
+    this.scale = unit < 80 ? 2 : 1;
+    this.near = new Float32Array(this.width * this.height * this.scale ** 2).fill(-1);
+    this.rgb = new Uint8ClampedArray(this.near.length * 3);
+  }
+  point(x: number, y: number, z: number): Vertex {
+    const { unit, left, top } = this.on.from;
+    return [(x - left) * unit - this.left, (y - top) * unit - this.top, z * unit];
+  }
+  triangle(c: Colour, a: Vertex, b: Vertex, d: Vertex): void {
+    const ux = b[0] - a[0], uy = b[1] - a[1], uz = b[2] - a[2];
+    const vx = d[0] - a[0], vy = d[1] - a[1], vz = d[2] - a[2];
+    const x = uy * vz - uz * vy, y = uz * vx - ux * vz, z = ux * vy - uy * vx;
+    const length = Math.sqrt(x * x + y * y + z * z);
+    if (length < 0.00001) { return; }
+    const sign = y * Surface.rise + z >= 0 ? 1 : -1;
+    const light = Math.min(1.23, 0.69 + 0.43 * Math.max(-0.53, (0.97 * z - 0.63 * x - 0.1 * y) * sign / length));
+    if (Math.abs(z) > 0.00001) { this.scan(a, b, d); }
+    this.scan(a, b, d, [c[0] * light, c[1] * light, c[2] * light]);
+  }
+  private scan(a: Vertex, b: Vertex, c: Vertex, colour?: Colour): void {
+    const rise = colour ? Surface.rise : 0, scale = colour ? this.scale : 1;
+    const x = a[0], y = a[1] - a[2] * rise, dx = b[0] - x, ex = c[0] - x;
+    const dy = b[1] - b[2] * rise - y, ey = c[1] - c[2] * rise - y, det = dx * ey - dy * ex;
+    if (Math.abs(det) < 0.00001) { return; }
+    const w = this.width * scale, l = Math.max(0, Math.ceil((x + Math.min(0, dx, ex)) * scale - 0.5));
+    const r = Math.min(w - 1, Math.floor((x + Math.max(0, dx, ex)) * scale - 0.5));
+    const t = Math.max(0, Math.ceil((y + Math.min(0, dy, ey)) * scale - 0.5));
+    const end = Math.min(this.height * scale - 1, Math.floor((y + Math.max(0, dy, ey)) * scale - 0.5));
+    for (let j = t; j <= end; j++) {
+      const v = (j + 0.5) / scale - y;
+      for (let i = l; i <= r; i++) {
+        const u = (i + 0.5) / scale - x, p = (u * ey - v * ex) / det, q = (v * dx - u * dy) / det;
+        if (p < -1e-6 || q < -1e-6 || p + q > 1.000001) { continue; }
+        const z = a[2] + p * (b[2] - a[2]) + q * (c[2] - a[2]);
+        if (!colour) {
+          const s = (this.top + j) * this.on.wide + this.left + i;
+          if (z > this.on.high[s]!) { this.on.high[s] = z; }
+        } else {
+          const s = j * w + i;
+          if (z < this.near[s]!) { continue; }
+          this.near[s] = z;
+          this.rgb[3 * s] = colour[0]; this.rgb[3 * s + 1] = colour[1]; this.rgb[3 * s + 2] = colour[2];
+        }
+      }
+    }
+  }
+  finish(): void {
+    const { scale, top, left, width, height, near, rgb, on } = this;
+    for (let j = 0; j < height; j++) {
+      if (j + top < 0 || j + top >= on.tall) { continue; }
+      for (let i = 0; i < width; i++) {
+        let z = -1, r = 0, g = 0, b = 0, count = 0;
+        for (let v = 0; v < scale; v++) {
+          for (let u = 0; u < scale; u++) {
+            const s = (j * scale + v) * width * scale + i * scale + u;
+            if (near[s]! < 0) { continue; }
+            z = Math.max(z, near[s]!);
+            r += rgb[3 * s]!; g += rgb[3 * s + 1]!; b += rgb[3 * s + 2]!; count++;
+          }
+        }
+        if (!count || (count === 1 && scale === 2 && on.unit >= 14)) { continue; }
+        const foot = Math.min(height - 1, j + Math.round(z * Surface.rise)) + top;
+        const rows = on.surfaces ??= new Map<number, number[]>();
+        let row = rows.get(foot);
+        if (!row) { row = []; rows.set(foot, row); }
+        row.push(left + i, top + j, r / count, g / count, b / count);
+      }
+    }
+  }
+}
