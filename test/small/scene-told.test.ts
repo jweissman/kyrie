@@ -6,6 +6,8 @@ import { Prologue, type Told } from '../../src/presentation/prologue';
 import type { Frame } from '../../src/creation/protocol';
 import { Played } from '../support/played';
 import { ZxPlay } from '../../web/reader/spectrum/zx-play';
+import { GlanceStage } from '../../web/reader/stage/glance';
+import { renderToStaticMarkup } from 'react-dom/server';
 
 // What the scene tells is the engine's, composed once and in order (OR-2413): the painted page had ordered what came of
 // an act before or after the place, recalled the place by its first sentence, added the dark's note and left out who
@@ -156,5 +158,29 @@ describe('what the scene tells', () => {
     await t.play('Wait a while');
     expect(drawn().rows).toContain('Untie the sack');
     expect(drawn().said).not.toContain(line);
+  });
+  // A boy under a stone of a broken wall was told of by the roll alone, which the painted page leaves to likenesses,
+  // and once he had been sat down by, no page said how he lay, over three answers to him (OR-13859).
+  it('says how somebody dying lies on every page there, once and before the rest, in every dress', async () => {
+    const t = await Tiny.start(yard, { horizon: ['probing', 'inhabitants'] });
+    t.look();
+    const line = 'Bask, a corn-factor, lies here under a stone, and has not long.', other = 'Wynn, a carter, is here.';
+    const people = t.screen.people.map(p => ({ ...p, dying: 'under a stone' }));
+    const leaf = { ...t.leaf, roll: `${line} ${other}`, glanced: { situation: ['The yard is beaten earth.'], presence: [],
+      held: [`${line} ${other}`] } };
+    const said = (happened: string[], stayed: boolean): string[][] => {
+      const exchange = { lines: happened.map(text => ({ kind: 'event', text })), notes: [], tone: 'event' };
+      const told = asked(t, { screen: { ...t.screen, people }, leaf: { ...leaf, exchange,
+        glanced: { ...leaf.glanced, ...stayed ? { stayed } : {} } } as unknown as Frame['leaf'] }).told!;
+      const painted = told.filter(p => !(p.kind === 'setting' && p.look)).map(part => renderToStaticMarkup(
+        GlanceStage.Part({ app: { state: {} } as never, part, glance: leaf.glance! })));
+      return [ZxPlay.told({ question: { told }, leaf: {} } as never).map(l => l.text), painted];
+    };
+    for (const page of [...said([], false), ...said(['‘Go on,’ he says.'], true)]) {
+      expect(page.join(' ').split(line).length).toBe(2);
+      expect(page[0]).toContain(line);
+    }
+    // Where what has just happened says it, it is left to that.
+    for (const page of said([line], true)) { expect(page.join(' ').split(line).length).toBe(2); }
   });
 });

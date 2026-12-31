@@ -21,6 +21,8 @@ export class Telling {
   static readonly most = 3;
   private static readonly asks: ReadonlySet<string> = new Set(['address', 'farewell']);
   static readonly turns = '{Actor} turns to you.';
+  // Of one who is dying (bonds.kyr), and does not turn: a boy under a stone of a broken wall had.
+  static readonly looks = '{Actor} looks at you.';
   static readonly authored: Record<string, string> = { join: 'joining', part: 'parting', greet: 'greeting',
     address: 'greeting', farewell: 'farewelling' };
   // unsaid: the world's words held back as heard lately (RuleWords.tell), which nobody has just said.
@@ -208,6 +210,7 @@ export class Telling {
     // press of "Talk to Ann" had told nothing at all (Tethys's papercut 6, OR-12297).
     // And one of whom the world says that they have none of the tables' words (noWords, dying):
     // Hal, under a stone in the vault, had said "Now then! A new face!" to whoever found him. Nor do they greet.
+    const turns = campaign.world.relates('dying') && campaign.world.related('dying', actor).length ? this.looks : this.turns;
     const wordless = !own && !question && this.wordless(campaign, actor);
     if (wordless && h.kind === 'greet') { return undefined; }
     const turned = h.kind === 'address' && (mine.length > 0 || wordless);
@@ -232,7 +235,7 @@ export class Telling {
       if (again) { return this.own(campaign, h, again, speaking); }
       // With no words of their own for a return, they turn to the company, and that is said: "Talk to your cousin" had
       // printed nothing at all (cold play 6, CL-54).
-      if (own || turned) { return { id: 'own-again', kind: h.kind, actor, text: Voice.render(Telling.turns, speaking) }; }
+      if (own || turned) { return { id: 'own-again', kind: h.kind, actor, text: Voice.render(turns, speaking) }; }
     }
     // Of many, only what can be said of many, and of one nothing said of one of them (see Voice.fits); of a beast,
     // nothing it would have to say (Fair Weather's 4: a dog that followed a second time said "'For a while, then.'").
@@ -241,7 +244,7 @@ export class Telling {
       .filter(l => Voice.fits(l, speaking.many, beast));
     const line = h.kind === 'address' ? this.address(lines, actor, memory) : this.choose(lines, memory.key, memory.used);
     if (!line && h.kind === 'address') {
-      return { id: 'own-again', kind: h.kind, actor, text: Voice.render(Telling.turns, speaking) };
+      return { id: 'own-again', kind: h.kind, actor, text: Voice.render(turns, speaking) };
     }
     return line && { id: line.id, kind: h.kind, actor, ...line.speech ? { delivery: 'speech' } : {},
       text: Voice.render(line.text, speaking) };
