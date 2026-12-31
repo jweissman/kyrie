@@ -29,7 +29,7 @@ class Identity {
   static offer(offer: Offer | undefined): string[][] {
     return [...offer?.primary ?? [], ...offer?.rest ?? []].map(o => [o.choice, o.command ?? '', o.label, o.type]);
   }
-  // As the terminal shows it, for a way that takes an aim up does so by the page it was seen on (HeldWay.led).
+  // As the terminal shows it, for a way that takes an aim up does so by the page it was seen on (HeldWay.offered).
   static terminal(s: PlaySession) { return Narrator.shown(s.campaign, ScreenModel.build(s.campaign)).glance; }
 }
 describe('one action identity across clients', () => {

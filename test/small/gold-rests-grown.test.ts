@@ -4,6 +4,7 @@ import { Tiny } from '../support/tiny';
 import { GoldBreach } from '../support/gold-breach';
 import { AimGrown } from '../../src/presentation/aim-grown';
 import { LedAgain } from '../../src/presentation/led-again';
+import { LedPages } from '../../src/presentation/led-pages';
 
 // A level earned is taken at the next night under a roof, and nothing had led to one (OR-11141): kite's warrior had the
 // second level's experience by her thirty-third move, went by the inn twice, and stood before what was beyond her,
@@ -139,7 +140,7 @@ describe('a level earned and not yet taken', () => {
       const t = await Grown.at('delve', deep);
       await t.play('To the barrow\'s mouth', 'To the porch');
       if (earned) { Grown.earned(t); }
-      LedAgain.led(t.page, [], [], { said: 'More hands first.', held: true, hands: 'more' });
+      LedPages.keep(t.campaign, { again: LedAgain.page(t.page, [], [], { said: 'More hands first.', held: true, hands: 'more' }) });
       await t.perform('go(t__slab,t__mouth)');
       return [t.gold.map(a => a.label), t.glance.continuance?.said];
     };

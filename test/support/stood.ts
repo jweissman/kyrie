@@ -4,6 +4,7 @@ import type { Battle } from '../../src/battle';
 import type { CreatureStore } from '../../src/creature-store';
 import { DangerSense } from '../../src/presentation/danger-sense';
 import { LedUnchosen } from '../../src/presentation/led-unchosen';
+import { LedPages } from '../../src/presentation/led-pages';
 import { PlaySession } from '../../src/session/play-session';
 import { DangerAhead } from '../../web/engine/danger-ahead';
 import { Played } from './played';
@@ -74,7 +75,7 @@ export class Stood {
       from += DangerSense.played - played;
     };
     this.asks(t.campaign); from = DangerSense.played;
-    if (at.led) { LedUnchosen.led(t.campaign, 't__hall', [{ choice: this.found(t, does) }], []); }
+    if (at.led) { LedPages.keep(t.campaign, { four: LedUnchosen.page(t.campaign, 't__hall', [{ choice: this.found(t, does) }], []) }); }
     await reading();
     await this.act(t, does, async battle => { await reading(battle); return PlaySession.auto(battle); });
     const said = this.asks(t.campaign);

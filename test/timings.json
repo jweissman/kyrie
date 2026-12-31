@@ -721,7 +721,7 @@
     "test/journey-leg.test.ts": 474,
     "test/journey-named-time.test.ts": 1821,
     "test/journey-provision.test.ts": 709,
-    "test/journey-receipt.test.ts": 303659,
+    "test/journey-receipt.test.ts": 319900,
     "test/journey-review.test.ts": 53421,
     "test/journey-steps.test.ts": 2684,
     "test/journey-stopped-town.test.ts": 10724,

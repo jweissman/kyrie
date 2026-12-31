@@ -7,6 +7,7 @@ import type { Promoted, Why } from './glance-types';
 import { CompanyRecall } from './company-recall';
 import type { GlancePage } from './glance-page'; import type { Wants } from './need-stood';
 import { AimLeading } from './aim-lead'; import { AimStride } from './aim-stride'; import { AimWaits } from './aim-waits';
+import { LedPages } from './led-pages';
 import { LeadBears, type Toward } from './lead-bears';
 import { PlayerFrame } from './player-frame'; import { TriedAgain } from './tried-again'; import type { Spent } from './tries';
 import { VisitedPlaces } from './visited-places';
@@ -79,14 +80,11 @@ interface Read { actor: string; read: number; last?: CampaignEvent; mark: number
 // till: the hour the aim followed waited for (AimWaits.till).
 // here, wants: where the page was, and what it said of the way on (NeedStood).
 // first: the place each journey led goes to first, by its command (AimStride.first).
-interface Shown { acts: Map<string, Set<Why>>; aim: string; ends: Map<string, Stop>; toward: Toward;
+export interface Shown { acts: Map<string, Set<Why>>; aim: string; ends: Map<string, Stop>; toward: Toward;
   first: Map<string, string>;
   till?: number; here: string; wants?: Wants }
 export class LedAgain {
   private static readonly logs = new WeakMap<readonly CampaignEvent[], Read>();
-  // What the page led with before each command, by the command's place in the log: each act and its reasons, and the
-  // aim followed then (none: '').
-  private static readonly leads = new WeakMap<readonly CampaignEvent[], Map<number, Shown>>();
   // Where the company stands, the attention paid it in passing, and its body's own hours (hungry, weary, slept, when it
   // eats next): no part of its story (a need come on is a reason of its own, see again). Nor are its creatures' own
   // bodies and packs (CreatureDelta, OR-10214: a wound, a slot spent, a thing carried), which a command's delta holds
@@ -110,29 +108,28 @@ export class LedAgain {
   private constructor(private readonly r: Read, campaign: CampaignView, private readonly aim: string) {
     this.#campaign = campaign;
   }
-  // What the page shown leads with now, kept against the next command (see LedPages): each act, what it is led for,
-  // and every reason its candidate had; and where the aim goes no further from here, that it does not (stop).
-  static led({ campaign, here, wants, screen }: Pick<GlancePage, 'campaign' | 'here'> & { wants?: Wants }
-    & Partial<Pick<GlancePage, 'screen'>>, acts: readonly Promoted[], cands: readonly Candidate[], stop?: Stop) {
-    const log = campaign.history, by = this.leads.get(log) ?? this.leads.set(log, new Map()).get(log)!;
+  // What the page leads with now, for the record of the pages shown (LedPages): each act, what it is led for, and every
+  // reason its candidate had; and where the aim goes no further from here, that it does not (stop).
+  static page({ campaign, here, wants, screen }: Pick<GlancePage, 'campaign' | 'here'> & { wants?: Wants }
+    & Partial<Pick<GlancePage, 'screen'>>, acts: readonly Promoted[], cands: readonly Candidate[], stop?: Stop): Shown {
     // Every candidate's reasons for one choice: a keeper's warning is answered by an act that is a candidate of its own
     // too (OR-482: the word to the man with the black candle, led for the danger and for the warning, kept only one).
     const whys = new Map<string, Why[]>();
     for (const c of cands) { whys.set(c.choice, [...whys.get(c.choice) ?? [], ...c.whys]); }
-    const aim = this.following(campaign), ends = by.get(log.length)?.ends ?? new Map<string, Stop>();
+    const aim = this.following(campaign), ends = new Map(LedPages.last(campaign)?.again?.ends);
     const toward = AimLeading.heading(campaign, here);
     if (stop) { ends.set(aim, { ...stop, to: toward.to }); } else { ends.delete(aim); }
-    by.set(log.length, { here, ...wants ? { wants } : {}, aim, ends, toward, ...AimWaits.till(campaign),
+    return { here, ...wants ? { wants } : {}, aim, ends, toward, ...AimWaits.till(campaign),
       first: AimStride.first(screen, acts),
       acts: new Map(acts.flatMap(a => [a.for, a.command].filter((c): c is string => !!c)
-        .map(c => [c, new Set([a.why, ...whys.get(a.choice) ?? []])] as const))) });
+        .map(c => [c, new Set([a.why, ...whys.get(a.choice) ?? []])] as const))) };
   }
   // The pages shown before this one, the last first, and what each said of the way on. Not one left by a talk's act: a
   // page in a talk draws the talk, and says none of it.
   static *told(campaign: CampaignView): Iterable<{ here: string; wants: Wants }> {
-    const log = campaign.history, by = this.leads.get(log);
+    const log = campaign.history, by = LedPages.told(campaign);
     for (let n = log.length - 1; by && n >= 0; n--) {
-      const page = by.get(n);
+      const page = by.get(n)?.again;
       if (page?.wants && !CompanyRecall.whom(campaign, log[n]!)) { yield { here: page.here, wants: page.wants }; }
     }
   }
@@ -150,15 +147,14 @@ export class LedAgain {
       this.logs.set(log, r);
     }
     Beginnings.into(r.at, campaign.module);
-    const company = this.company(campaign, actor), leads = this.leads.get(log);
+    const company = this.company(campaign, actor), leads = LedPages.told(campaign);
     for (; r.read < log.length; r.read++) {
       const event = log[r.read]!;
-      r.toward = leads?.get(r.read)?.toward ?? r.toward;
+      const page = leads?.get(r.read)?.again;
+      r.toward = page?.toward ?? r.toward;
       this.take(r, event, { company, delta: campaign.changed(event), step: this.step(campaign, event),
         whom: CompanyRecall.whom(campaign, event), eased: CompanyRecall.eased(campaign, event),
-        led: leads?.get(r.read)?.acts, first: leads?.get(r.read)?.first,
-        aim: leads?.get(r.read)?.aim ?? '', ends: leads?.get(r.read)?.ends,
-        till: leads?.get(r.read)?.till });
+        led: page?.acts, first: page?.first, aim: page?.aim ?? '', ends: page?.ends, till: page?.till });
     }
     r.last = log[r.read - 1];
     return new LedAgain(r, campaign, this.following(campaign));
@@ -244,8 +240,7 @@ export class LedAgain {
   // Whether any aim, followed at a place, was shown to go no further there, on a page since the last command or before
   // it, and that stands.
   ended(place: string, aim: string): boolean {
-    const log = this.#campaign.history;
-    return !!LedAgain.leads.get(log)?.get(log.length)?.ends.has(aim) || !!this.stopped(place, aim);
+    return !!LedPages.last(this.#campaign)?.again?.ends.has(aim) || !!this.stopped(place, aim);
   }
   // Where the aim followed was stopped by what is beyond the company, or bars its way, then or now.
   get halts(): Set<string> {

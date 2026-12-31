@@ -3,6 +3,7 @@ import { StandingAhead } from '../../src/campaign/standing-ahead';
 import { DangerSense } from '../../src/presentation/danger-sense';
 import { Guarded } from '../../src/presentation/guarded';
 import { LedUnchosen } from '../../src/presentation/led-unchosen';
+import { LedPages } from '../../src/presentation/led-pages';
 import { ReckonedAhead } from '../../src/presentation/reckoned-ahead';
 import { Stood } from '../support/stood';
 import { Tiny } from '../support/tiny';
@@ -34,7 +35,7 @@ describe('the bands about a company, once the time of an act has left it otherwi
       horizon: ['inhabitants'] });
     for (const way of ['track,field', 'stile,lane', 'gate,green']) { await t.perform(`go(t__${way.replace(',', ',t__')})`); }
     const { campaign } = t;
-    LedUnchosen.led(campaign, 't__green', [{ choice: 'to:t__mound' }], []);
+    LedPages.keep(campaign, { four: LedUnchosen.page(campaign, 't__green', [{ choice: 'to:t__mound' }], []) });
     DangerSense.forget();
     // The player reads for as long as there is anything to reckon.
     Array.from(ReckonedAhead.steps(campaign, (at, of) => StandingAhead.of(at, of)));

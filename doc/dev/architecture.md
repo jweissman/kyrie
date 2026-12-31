@@ -375,9 +375,10 @@ Affordances.of        every top-level choice as a Candidate, with every reason (
 `Promotion.all = 4`: four different intentions (`Offers`' `ActType`: talk, fight, act, search, go, journey, light, wait,
 care, study, other). A kind not yet shown comes first, then any row with a reason; where fewer have one, fewer are shown
 rather than filler, and never two lights, two fights or two risks where something else can be done. Rows spent, passed
-over, stranded or held (`Spent`, `LedUnchosen`, `Stranded`, `LedAgain`) never fill the four. On the page, Back and More…
-count among the four (DR-267). Reading the page changes nothing: what was led is remembered only where a page is shown
-(`LedPages`, `Narrator.shown`). A lens the player opens is the session's, kept across acts and in the save.
+over, stranded or held (`Spent`, `LedUnchosen`, `Stranded`, `LedAgain`) never fill the four. On the page, Back and
+More… count among the four (DR-267). Reading the page changes nothing: what was led is remembered only where a page is
+shown, in one record (`LedPages.keep`, `Narrator.shown`), and of a journey only the page it ends on (`LegTold.shown`).
+A lens the player opens is the session's, kept across acts and in the save.
 
 **Gold** means only "this continues the aim you follow". `AimLeading` (`src/presentation/aim-lead.ts`) resolves
 where the aim's next step is (`route`, `toward`, `hidden`, `taught`, `beyond`, `barred`, `deeper`, `means`, `here`,
