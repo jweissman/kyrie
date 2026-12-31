@@ -17,6 +17,7 @@ export class Limbs {
   private static readonly light: Colour = [-0.46, -0.55, 0.7];
   private static readonly shade: Colour = [15, 15, 24];
   private static readonly bark: Colour = [184, 158, 134];
+  private static readonly orders = new WeakMap<Wood, Int32Array>();
   readonly rgba: Float32Array;
   readonly high: Float32Array;
   // What is over each place, by how high it is, a few points to a square.
@@ -35,8 +36,13 @@ export class Limbs {
     this.next = new Int32Array(tree.at.length).fill(-1);
     tree.from.forEach((from, i) => { if (from >= 0 && (this.next[from]! < 0 || tree.thick[i]! > tree.thick[this.next[from]!]!)) { this.next[from] = i; } });
     this.shadows(down);
-    const order = tree.at.map((_, i) => i).filter(i => tree.from[i]! >= 0).sort((a, b) => tree.at[a]![2] - tree.at[b]![2]);
-    for (const i of order) { this.limb(i); }
+    for (const i of Limbs.order(tree)) { this.limb(i); }
+  }
+  // The highest first, so that no bark is worked out where it is not seen.
+  private static order(tree: Wood): Int32Array {
+    const had = this.orders.get(tree) ?? Int32Array.from(tree.at.keys()).filter(i => tree.from[i]! >= 0).sort((a, b) => tree.at[b]![2] - tree.at[a]![2]);
+    this.orders.set(tree, had);
+    return had;
   }
   // Where a place of the tree is on the picture, in points.
   private on(i: number): Seen {
@@ -104,25 +110,26 @@ export class Limbs {
         const much = Math.min(1, own - off + 0.5) * Math.min(1, (real / 0.42) ** 0.7);
         if (much <= 0) { continue; }
         const round = Math.sqrt(Math.max(0, 1 - (off / own) ** 2)), z = az + (bz - az) * t + round * own / unit, s = y * wide + x;
-        // Under the ground it is not seen. Where two of a height meet they go into one another.
-        if (z * unit * 0.4 + 0.5 <= 0) { continue; }
-        const soft = Math.min(0.3, own / unit * 0.3), over = this.rgba[s * 4 + 3]! < 0.5 ? 1 : (z - high[s]!) / soft + 0.5;
-        if (over <= 0) { continue; }
+        // Under the ground it is not seen. Where two of a height meet they go into one another; and what is behind the
+        // edge of another is seen through no more than that leaves.
+        const had = this.rgba[s * 4 + 3]!, soft = Math.min(0.3, own / unit * 0.3), over = had > 0.99 ? (z - high[s]!) / soft + 0.5 : 1;
+        if (over <= 0 || z * unit * 0.4 + 0.5 <= 0) { continue; }
         const side = (px * uy - py * ux) / own, lit = Math.max(0, side * (uy * lx - ux * ly) + Math.sqrt(Math.max(0, 1 - side * side)) * lz), wood = own / unit;
         const bark = own < 1.6 ? 0.5 : this.barked(begun + (done - begun) * on, Math.asin(Math.max(-1, Math.min(1, side))) * wood, wood);
-        this.put(s, [much * Math.min(1, over) * solid * Math.min(1, z * unit * 0.4 + 0.5), z], (0.14 + 0.95 * lit) * (0.5 + 0.9 * bark) * this.shaded(x, y, z) * (0.5 + 0.052 * z));
+        this.put(s, [had <= 0.99 && z < high[s]!, much * Math.min(1, over) * solid * Math.min(1, z * unit * 0.4 + 0.5), z], (0.14 + 0.95 * lit) * (0.5 + 0.9 * bark) * this.shaded(x, y, z) * (0.5 + 0.052 * z));
       }
     }
   }
-  private put(s: number, [much, z]: readonly [number, number], tone: number): void {
-    const { rgba, high } = this, p = s * 4, had = rgba[p + 3]! * (1 - much), all = had + much, light = Limbs.bark;
+  private put(s: number, [behind, much, z]: readonly [boolean, number, number], tone: number): void {
+    const { rgba, high } = this, p = s * 4, was = rgba[p + 3]!, own = behind ? much * (1 - was) : much, had = behind ? was : was * (1 - much);
+    const all = had + own, light = Limbs.bark;
+    if (all <= 0) { return; }
     for (let k = 0; k < 3; k++) {
       // Cool in the shade, and warm where the sun is on it.
-      const own = Limbs.shade[k as 0] + (light[k as 0] - Limbs.shade[k as 0]) * tone;
-      rgba[p + k] = (rgba[p + k]! * had + own * much) / all;
+      const colour = Limbs.shade[k as 0] + (light[k as 0] - Limbs.shade[k as 0]) * tone;
+      rgba[p + k] = (rgba[p + k]! * had + colour * own) / all;
     }
-    rgba[p + 3] = all;
-    if (much > 0.5) { high[s] = Math.max(high[s]!, z); }
+    rgba[p + 3] = all; high[s] = Math.max(high[s]!, z);
   }
   // Ridges that run along it, long and broken, and lie closer the thinner it is; on a twig there are none.
   private barked(along: number, about: number, thick: number): number {

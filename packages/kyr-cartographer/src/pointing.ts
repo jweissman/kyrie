@@ -12,8 +12,8 @@ export interface Pointed {
   name: string; what: 'thing' | 'pier' | 'door' | 'stair' | 'way' | 'room'; kind: string; room?: string; of?: string;
   // Its squares on the floor; and the shape of it as it stands in the picture, its height and all, in squares.
   at: Box; outline: readonly Point[];
-  // Of what stands: how high, in squares.
-  high?: number;
+  // Of what stands: how high, in squares. Of what is over the floor as well: the outline of that, as it is seen.
+  high?: number; crown?: readonly Point[];
   // Of a room, where its floor stops short.
   holes?: readonly (readonly Point[])[];
   why?: Why;
@@ -22,8 +22,11 @@ export interface Pointed {
 // What is at a point of a drawn floor, of all there is on it to be pointed at, the nearest told first (PointedAt). It
 // needs neither the plan nor the picture, so that a page that has the list need load nothing else of the drawer.
 export class Pointing {
-  static at(all: readonly Pointed[], [x, y]: Point): Pointed | undefined {
-    return all.find(({ outline, holes }) => this.within(outline, x, y)
+  // beneath: whether what is over the floor is seen through, as it is by whoever stands under it; where that is not
+  // said, it is.
+  static at(all: readonly Pointed[], [x, y]: Point, beneath = true): Pointed | undefined {
+    const over = beneath ? undefined : all.find(({ crown }) => crown && this.within(crown, x, y));
+    return over ?? all.find(({ outline, holes }) => this.within(outline, x, y)
       && !holes?.some(line => this.within(line, x, y)));
   }
   private static within(line: readonly Point[], x: number, y: number): boolean {

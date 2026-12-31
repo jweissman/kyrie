@@ -1,5 +1,6 @@
 import { Chance } from '../chance';
 import type { Point } from '../plan-types';
+import { Crown } from './crown';
 import { TreeLimbs } from './tree-limbs';
 
 // One very great tree, as a record tells it: where the middle of its trunk is, in squares; how far its trunk is
@@ -58,27 +59,17 @@ export class TreeGrown implements Wood {
     return had;
   }
   private far([a, b, c]: Place, [x, y, z]: Place): number { return Math.hypot(a - x, b - y, c - z); }
-  // How far out the crown goes toward a side, of one: a few of its limbs go well past the rest.
-  private reach(turn: number): number {
-    const { chance } = this, wave = (n: number): number => Math.sin(n * turn + chance.of(`wave ${n}`) * 6.283);
-    let far = 0.82 + 0.04 * wave(3) + 0.05 * wave(5) + 0.04 * wave(8) + 0.03 * wave(13);
-    for (let i = 0; i < 4; i++) {
-      const off = Math.sin((turn - (i + 0.8 * chance.of(`lobe ${i}`)) / 4 * 2 * Math.PI) / 2) * 2;
-      far += (0.1 + 0.2 * chance.of(`lobe far ${i}`)) * Math.exp(-(off * off) / 0.09);
-    }
-    return far;
-  }
   private put(at: Place, from: number, toward: Place): number {
     this.at.push(at); this.from.push(from); this.toward.push(toward);
     return this.at.length - 1;
   }
   // Where there is light to be grown to: all through the crown, a dome with less of it in the middle, where it is shaded.
   private light(many: number, name: string): Place[] {
-    const { chance, tree: { crown: [wide, deep] } } = this, out: Place[] = [];
+    const { chance, tree: { crown: [wide, deep] } } = this, out: Place[] = [], edge = new Crown(this.tree);
     for (let i = 0; out.length < many; i++) {
       const [a, b, c] = [0, 1, 2].map(k => chance.of(`${name} ${i} ${k}`)) as Place;
-      const far = Math.sqrt(a), turn = b * 2 * Math.PI, most = this.reach(turn);
-      if (far < 0.2 || chance.of(`${name} ${i} kept`) > 0.3 + 0.9 * far) { continue; }
+      const far = Math.sqrt(a), turn = b * 2 * Math.PI, most = edge.reach(turn);
+      if (chance.of(`${name} ${i} kept`) > 0.3 + 0.9 * far) { continue; }
       const top = 5 + 9 * Math.sqrt(1 - far * far), foot = 3 + 2.6 * (1 - far);
       out.push([far * most * wide / 2 * Math.cos(turn), far * most * deep / 2 * Math.sin(turn), foot + (top - foot) * c]);
     }

@@ -1,6 +1,7 @@
 export { Chance } from './chance';
 export { FloorPlanner } from './floor-planner';
 export { Ground } from './ground';
+export { Overhead, type Over, type OverLayer } from './overhead';
 export { PlanBuilt } from './plan-built';
 export { PlanChecks } from './plan-checks';
 export { PlanKept } from './plan-kept';

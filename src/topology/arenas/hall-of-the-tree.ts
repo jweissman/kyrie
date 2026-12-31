@@ -31,7 +31,7 @@ export class HallOfTheTree {
     return d.done({ kind: 'hall-of-the-tree', name: 'The hall of the tree', start: [148, 66],
       asks: 'Three floors in a row with a tree between: whoever holds an end sees the whole length, so cross by way of the roots.' },
     { theme: 'dusk', land: 'under', wall: 1.9, thick: 0.6, foot: 1.6,
-      trees: [{ key: `hall ${key}`, at: [148, deep], trunk: 9, crown: [54, 44] }] });
+      trees: [{ key: `hall ${key}`, at: [148, deep], trunk: 9, crown: [58, 48] }] });
   }
   private static along(i: number): number { return 22 + i * 12; }
   // Six across and four down, the two middle ones of each side standing well apart.
@@ -152,7 +152,7 @@ export class HallOfTheTree {
     for (const x of [35, 113, 183, 261]) { d.thing('statue', [x - 1, 8]); d.thing('statue', [x, 8]); }
     for (const x of [62, 234]) { d.thing('idol', [x - 1, 6], { size: [2, 2] }); }
     for (const x of [97, 110, 183, 196]) { for (const y of [38, 60]) { d.thing('idol', [x, y], { size: [2, 2] }); } }
-    for (const x of [5, 289]) { d.thing('tomb', [x, 49], { size: [1, 2] }); }
+    for (const x of [4, 291]) { d.thing('tomb', [x, 49], { size: [1, 2] }); }
   }
   private static gates(d: ArenaDraft): void {
     for (const x of [22, 48, 76, 101, 195, 220, 248, 274]) { d.gate([x, 88], 1); d.gate([x, 12], 3); }
