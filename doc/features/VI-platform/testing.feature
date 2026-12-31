@@ -1501,3 +1501,22 @@ Feature: Testing instruments
       first. One that has nothing cheaper beside it is made shorter, or gets that spec, before it moves. On demand can run the list
     Status: open (31 Dec)
     When: M22-beta, Instruments
+
+  @OR-14102 @P1 @requirement
+  Scenario: One screen says whether anything is broken, how near beta is, and what waits on the owner
+    Wanted: `scripts/support health` prints some sixty lines, by track and by gate, and never says whether main or the last night
+      is red | the owner, 31 December (asks/2026-12-31-clear-signalling.md, DR-681)
+    How: twenty lines or so from the readings already kept (health.json, last-night.ts, the active queue), each beginning with
+      its answer; the old page under --all
+    Status: open (31 Dec)
+    When: M22-beta, Instruments
+
+  @OR-14103 @P2 @defect
+  Scenario: Haystack is told of every scenario that is proved
+    Wanted: The provider hands over a proved scenario only if it has an id of its own, 999 of 3,489, so `hs readiness` says of 119
+      capabilities that nothing of them is built, where 65 have something proved | the owner, 31 December
+      (asks/2026-12-31-clear-signalling.md, DR-681)
+    How: one without an id goes by its capability and its title; the census takes them in; and what `hs readiness` then says is
+      read again beside our own feature map
+    Status: open (31 Dec)
+    When: M22-beta, Instruments

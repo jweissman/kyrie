@@ -5523,3 +5523,22 @@ things it would be interesting to know week over week". The lead's calls, which 
 Trade-off: a fault that only a moved walk would find may be a week old when it is found.
 
 [The ask](architecture/mission-22/beta/asks/2026-12-31-a-weekly-run.md). Adds to: DR-521, DR-286. Rows: OR-14099, OR-14100.
+
+### DR-681 · The state of things is one screen that answers five questions in order · 2026-12-31 · active
+
+The owner, 31 December, of haystack's page and our own: "we don't have to distort our process around it! However, I really could
+use some clear signalling." The lead's calls, which can be taken back:
+
+- **Five questions, in this order:** is anything broken now (main, the last night, the play server); how near is beta; what got
+  better or worse this week; what is being built; and what waits on the owner. Some twenty lines in all.
+- **Each line begins with its answer,** in a word: OK, RED, or NOT YET, with colour in a terminal beside the word and never in
+  place of it. Then what it means for somebody playing, and the one number that says it.
+- **A condition is said in plain words,** "Fast enough", and not by its number. Three better and three worse are enough.
+- **The rest is a name away:** `health speed`, `health night`; and `health --all` is the old page.
+- **Haystack is told the whole of what is proved** before its reading is judged. What is wished for past beta is not counted
+  against beta, if haystack can hold the two apart; where it cannot, our own screen is the one to read.
+
+Trade-off: a screen this short leaves things out, so what it leaves out has to be found by the names it prints.
+
+[The ask](architecture/mission-22/beta/asks/2026-12-31-clear-signalling.md). Adds to: DR-421, DR-400, DR-679. Rows: OR-14102,
+OR-14103.
