@@ -3,6 +3,7 @@
 // of the owner's table, what is
 // claimed, what a probe observes, the time it took, and the gaps; written to out/capstones.md.
 //   bun scripts/capstones.ts [--write]
+import '../src/boot/preload';
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { Features, SECTIONS, type Status } from '../test/capstones/features';

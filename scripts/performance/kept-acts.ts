@@ -8,6 +8,7 @@
 // --against: four walks in one process, bare, the names held by their token (AskedEntities.byToken) and asked one by
 // one in turn, each walk's frames summed: the comparison OR-8450's cut is measured by.
 //   bun scripts/performance/kept-acts.ts [--why] [--bare] [--against]
+import '../../src/boot/preload';
 import { KeptReading, ObservationText, AskedEntities } from 'kyr-lang';
 import { EngineHost } from '../../web/engine/engine-host';
 import type { Frame } from '../../src/creation/protocol';

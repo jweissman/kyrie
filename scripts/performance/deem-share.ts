@@ -8,6 +8,7 @@
 // --reach: of what the start wrote into the world (its entities by type, its people), how much the walk ever showed
 // the player (an id in a frame the runner said or a leaf it led with): what a lazy world would not have drawn yet.
 // --callers: who calls into Deem on the walk's turns (the first two frames outside Deem), by count; it slows the walk.
+import '../../src/boot/preload';
 import { Deem, Generator, Template } from 'deem';
 import { Costs, type Tally } from '../../src/costs';
 import { PlayTool } from '../../src/cli/play-tool';

@@ -5,6 +5,7 @@
 // each, the heap still held once it is let go (Campaign's LoadCache keeps the first campaign of each source).
 //   bun scripts/review-2026-11/start.ts full|scenario|tiny [--twice|--thrice] [--seed=<a world seed>]
 //   bun --cpu-prof --cpu-prof-dir=<dir> scripts/review-2026-11/start.ts full
+import '../../src/boot/preload';
 import { Costs } from '../../src/costs';
 
 const scale = process.argv[2] ?? 'full', args = process.argv.slice(3);

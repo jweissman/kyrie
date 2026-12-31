@@ -14,6 +14,7 @@
 // has to do. They had been held at 23, read on 11 December over 160 pages, 11 at most on one; by 27 December they
 // were 38 over 164, and 10 at most on one. The fifth expedition's reading is to come with the reference loop's walk.
 //   bun scripts/quality/simplicity-census.ts [--callings=warrior,mage,monk,thief] [--moves=40] [--show]
+import '../../src/boot/preload';
 import { FirstHour } from '../../test/support/first-hour';
 import { HonestPlayer } from '../../test/support/honest-player';
 import { QuestionMenu } from '../../src/frame/question-menu';

@@ -1,3 +1,4 @@
+import '../../src/boot/preload';
 import type { Effect } from 'kyr-lang';
 import { Battle } from '../../src/battle';
 import { CombatProjection } from '../../src/combat-projection';

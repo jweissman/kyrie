@@ -14,6 +14,7 @@
 //   ... --frame: begun as the page begins a life (what is near held through the first frame, PlayTool's --frame), and
 //   its first frame and first act read together (OR-9361): what was held taken up between them as a press at once
 //   waits for it (EngineTakeUp.soon), then the act; `to the first act, pressed at once` is the three together
+import '../../src/boot/preload';
 import { spawnSync } from 'node:child_process';
 import { mkdtempSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';

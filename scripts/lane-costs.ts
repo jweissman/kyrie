@@ -11,6 +11,7 @@
 //   E      a full country (--full; seconds, so not by default)
 //   bun scripts/lane-costs.ts [--full] [--gauntlet 60] [--callings mage,warrior,thief,cleric]
 // Run it in a fresh process for the cold column; a run is the same run again (every seed is fixed).
+import '../src/boot/preload';
 import { ItemCatalog } from '../src/item-catalog';
 import { performance } from 'node:perf_hooks';
 

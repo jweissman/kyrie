@@ -1,3 +1,4 @@
+import '../../src/boot/preload';
 import { Battle } from '../../src/battle';
 import { Callings } from '../../src/ports/callings';
 import { Canon } from '../../src/canon/canon';

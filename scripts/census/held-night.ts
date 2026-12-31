@@ -1,3 +1,4 @@
+import '../../src/boot/preload';
 import { readFileSync, writeFileSync } from 'node:fs';
 import { Ratchets } from '../ratchet-ledger';
 import type { RatchetLedger } from '../ratchet-merge';

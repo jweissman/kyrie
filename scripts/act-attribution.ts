@@ -9,6 +9,7 @@
 // the rules' scan looked like 15 ms an act; asks cut by 87% gave 3% of the act, unwrapped (25 November). Decide by
 // base against branch unwrapped (scripts/turn-attribution.ts, interleaved) or a CPU profile, not by these times.
 //   bun scripts/act-attribution.ts [--json] [--counts: the counts alone, untimed but for the turn's own parts]
+import '../src/boot/preload';
 import { TurnAttribution } from './turn-attribution';
 import { PlayTool } from '../src/cli/play-tool';
 import { Runner } from '../src/cli/runner';

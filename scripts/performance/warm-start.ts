@@ -6,6 +6,7 @@
 // (ModuleSource.filed), what was declared read back beside each file (ModuleSource.sources), JSON's own share, and what
 // was declared, by kind.
 //   bun scripts/performance/warm-start.ts [seed…]
+import '../../src/boot/preload';
 import { ModuleSource } from 'kyr-lang';
 import { PlayTool } from '../../src/cli/play-tool';
 import { RegionWriter } from '../../src/world/region-writer';

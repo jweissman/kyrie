@@ -1,3 +1,4 @@
+import '../src/boot/preload';
 import { PlayTool } from '../src/cli/play-tool';
 import { Runner } from '../src/cli/runner';
 import { AsMeant } from '../test/support/as-meant';

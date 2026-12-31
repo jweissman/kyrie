@@ -1,3 +1,4 @@
+import '../../src/boot/preload';
 import { PlayTool } from '../../src/cli/play-tool';
 import { Runner, type Offered } from '../../src/cli/runner';
 import { SteadyReckoning } from './steady-reckoning';

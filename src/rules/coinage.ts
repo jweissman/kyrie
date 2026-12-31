@@ -4,4 +4,4 @@ import { Port } from '../ports/port';
 // (src/canon/setting-install.ts, through CanonOntology).
 export interface CoinageDomain { scale(): number }
 export const Coinage = new Port<CoinageDomain>('the setting\'s coinage', 'boot Kyrie at the composition root (Kyrie.boot: '
-  + 'bunfig.toml preloads it for every bun run here)');
+  + 'a script imports src/boot/preload first)');

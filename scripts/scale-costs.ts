@@ -9,6 +9,7 @@
 // 1,000 and 10,000 irrelevant facts (performance-report.md §3). With --runs N, the median of N fresh processes a size,
 // and the load average beside each.
 //   bun scripts/scale-costs.ts [sizes=0,10,100,1000] [--runs N] [--json out]
+import '../src/boot/preload';
 import { loadavg } from 'node:os';
 import { Costs, type Tally } from '../src/costs';
 import type { SingleModule as SingleModuleT } from '../src/campaign/single-module';

@@ -1,5 +1,5 @@
 import { NodeBoot } from './node-boot';
 
-// Kyrie booted before any file run here asks anything of it (bunfig.toml's preload: the specs, and the scripts and
-// tools run with bun), and first of all by bin/kyrie (src/cli/kyrie.ts).
+// Kyrie booted before anything asks of it: before every spec by bunfig.toml, by bin/kyrie first of all
+// (src/cli/kyrie.ts), and by each script that asks anything of the game, as its first import (scripts/booted.ts).
 NodeBoot.boot();

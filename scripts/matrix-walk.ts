@@ -3,6 +3,7 @@
 // one who takes the page's first act (follow), who takes what is worth exploring (silver) and who follows an aim and
 // takes its gold (gold). Each run is the lab's own (invariants every step) and says its guided steps. A failure prints
 // the exact line that makes it again.   bun scripts/matrix-walk.ts [--seed a1] [--steps 60] [--classes ..] [--races ..]
+import '../src/boot/preload';
 import { Guidance } from '../src/autoplay/guidance';
 import { AutoplayRun } from '../src/autoplay/run';
 import type { PolicyName } from '../src/autoplay/player';

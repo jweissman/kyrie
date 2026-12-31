@@ -1,6 +1,7 @@
 // A reproducible layer-by-layer baseline for a generated headless game. Unlike the browser profile, this separates
 // world assembly, session creation, player projection, renderer-independent screen/narration, action, and persistence.
 // Usage: bun scripts/headless-bench.ts [seed]
+import '../src/boot/preload';
 import { WorldAssembler } from '../src/world/world-assembler';
 import { NodeBundleSource } from '../src/campaign/node-bundle-source';
 import { PlaySession } from '../src/session/play-session';

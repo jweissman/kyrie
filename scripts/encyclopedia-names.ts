@@ -5,6 +5,7 @@
 // test/small/wikilinks fails while it is stale.
 //   bun scripts/encyclopedia-names.ts           write it
 //   bun scripts/encyclopedia-names.ts --check   say whether it is the book's
+import '../src/boot/preload';
 import { readFileSync, writeFileSync } from 'node:fs';
 import { SceneModules } from 'kyr-lang';
 import { CanonVocabulary } from '../src/canon/canon-vocabulary';

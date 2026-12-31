@@ -6,6 +6,7 @@
 // what the prose lint reads (test/small/prose-lint), not the unexpanded template.
 //   bun scripts/prose-census.ts [--seeds a1,kite,thorn,iscoed] [--policies investigate,wander] [--steps 40]
 //     [--no-meeting] [--top 60] [--json out.json] [--fixture test/fixtures/prose/first-hour.json]
+import '../src/boot/preload';
 import { AutoplayRun } from '../src/autoplay/run';
 import { AutoPlayer, type PolicyName } from '../src/autoplay/player';
 import { Draw } from '../src/autoplay/draw';

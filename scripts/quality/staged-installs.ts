@@ -1,3 +1,4 @@
+import '../../src/boot/preload';
 import { NodeBundleSource } from '../../src/campaign/node-bundle-source';
 import { PlaySession } from '../../src/session/play-session';
 import { WorldAssembler } from '../../src/world/world-assembler';

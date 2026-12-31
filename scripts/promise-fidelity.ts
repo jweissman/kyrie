@@ -8,6 +8,7 @@
 //   bun scripts/promise-fidelity.ts [worlds=a1,b2,c3,iscoed,laboratory] [turns=20] [--as elf/mage/Ilse/scholar]
 //     [--origin pans]
 //   bun scripts/promise-fidelity.ts --corpus [test/fixtures/promises/corpus.json]   (the false-promise corpus, S3-2)
+import '../src/boot/preload';
 import { PlayTool } from '../src/cli/play-tool';
 import { Laboratory } from './laboratory';
 import { PromiseCorpusReplay } from './promise-corpus-replay';

@@ -7,6 +7,7 @@
 // --apart: the authored files' texts not in as the engine begins, as the site's engine has them (AuthoredTexts,
 // OR-13481), and fetched when first asked for; asked: how many acts were answered before they were, none where never.
 //   bun test/support/ahead-walk.ts <seed> [--dir <dir>] [--acts 6] [--made] [--apart]
+import '../../src/boot/preload';
 import { Costs } from '../../src/costs';
 import { StartSnapshotFiles } from '../../src/cli/start-snapshot-files';
 import { EngineAhead } from '../../web/engine/engine-ahead';

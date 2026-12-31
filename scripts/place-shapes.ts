@@ -1,4 +1,5 @@
 #!/usr/bin/env bun
+import '../src/boot/preload';
 import { DeclaredLines, ModuleParser } from 'kyr-lang';
 import { DeepGraph } from '../src/world/deep/deep-graph';
 import { DeepSites } from '../src/world/deep/deep-sites';

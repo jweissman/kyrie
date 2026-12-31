@@ -1,3 +1,4 @@
+import '../../src/boot/preload';
 import { QuantityTrace } from './expedition-trace';
 import { QuantityExpeditions, type Trip } from './expeditions';
 

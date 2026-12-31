@@ -1,4 +1,5 @@
 #!/usr/bin/env bun
+import '../src/boot/preload';
 import { Ratchets } from './ratchet-ledger';
 import { RepetitionCensus, type Walked } from './repetition-census';
 

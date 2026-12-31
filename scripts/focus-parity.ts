@@ -7,6 +7,7 @@
 // baseline that only falls, each step of engine-owned focus (OR-1451 onward) removing its own.
 //   bun scripts/focus-parity.ts            the differences
 //   bun scripts/focus-parity.ts --write    the baseline written from them
+import '../src/boot/preload';
 import { readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { ThreeClients } from '../test/support/three-clients';

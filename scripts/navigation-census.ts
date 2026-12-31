@@ -5,6 +5,7 @@
 // a name, and how many places the start reaches by the ways at all. Said per campaign, worst first, so the authored
 // places' share in the puzzle can be told from the page's.
 //   bun scripts/navigation-census.ts [campaign.json | world:<seed> ...] [--top 8]
+import '../src/boot/preload';
 import { readdirSync } from 'node:fs';
 import { PlaySession } from '../src/session/play-session';
 import { NodeBundleSource } from '../src/campaign/node-bundle-source';

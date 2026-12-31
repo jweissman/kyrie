@@ -1,5 +1,6 @@
 #!/usr/bin/env bun
 // Builds the static site. `--serve` is a local preview convenience only; playing needs no server.
+import '../src/boot/preload';
 import { resolve } from 'node:path';
 import { writeFile } from 'node:fs/promises';
 import { SiteBuild } from '../src/cli/site-build';

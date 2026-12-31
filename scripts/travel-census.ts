@@ -11,6 +11,7 @@
 // journey), danger (a fight or a hurt), or a discovery (a perception of kind discovery, or a place newly known).
 // Also the measures of F: minutes per hex by road and off it, rations eaten, weariness and hunger come on.
 //   bun scripts/travel-census.ts [world/race/calling,...] [--journeys 3] [--json]
+import '../src/boot/preload';
 import { PlayTool } from '../src/cli/play-tool';
 import { Travel } from '../src/session/travel';
 import { Runner } from '../src/cli/runner';

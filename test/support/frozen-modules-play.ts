@@ -1,3 +1,4 @@
+import '../../src/boot/preload';
 import { DrawnWorld } from '../../src/composition/drawn-world';
 import { NodeBundleSource } from '../../src/campaign/node-bundle-source';
 import { ModuleBundle } from '../../src/campaign/module-bundle';

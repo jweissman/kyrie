@@ -5,6 +5,7 @@
 // company can bring home in coin against what there is to spend it on. A valuable some buyer pays more for by its kind
 // than a dealer does (a mine's ore, at its merchant) is counted at that price, which is what a company is paid (SI-07).
 //   bun scripts/economy-measure.ts [--seeds a1,b2,…] [--out out/economy]
+import '../src/boot/preload';
 import { writeFileSync } from 'node:fs';
 import { NodeBundleSource } from '../src/campaign/node-bundle-source';
 import { ModuleWriter, type Change, type World } from 'kyr-lang';

@@ -1,4 +1,5 @@
 #!/usr/bin/env bun
+import '../../src/boot/preload';
 import { appendFileSync, mkdirSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { execFileSync } from 'node:child_process';

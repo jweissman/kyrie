@@ -13,6 +13,7 @@
 //     brings it.
 //   bun scripts/authored-dangers.ts [--trials 200] [--only tallow,the-dorothea] [--worlds s0,a1] [--under 60]
 //     [--second] [--hazards] [--json]    (--under: only bands won less often than that at the first level)
+import '../src/boot/preload';
 import { Glob } from 'bun';
 import { type Entity, ModuleWriter } from 'kyr-lang';
 import type { Campaign } from '../src/campaign/campaign';

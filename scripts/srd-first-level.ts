@@ -1,3 +1,4 @@
+import '../src/boot/preload';
 import { Canon } from '../src/canon/canon';
 import { SpellFidelity } from '../src/cli/srd-spell-fidelity';
 import { Creation } from '../src/rules/creation';

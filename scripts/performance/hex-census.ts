@@ -8,6 +8,7 @@
 // hex within reach (one away), or beyond. What a start that installed only the hexes within reach would still write is
 // the first three; what could wait is the last, and what each writer holds of it is the order of stage 4's work.
 //   scripts/machine/heavy.sh bun scripts/performance/hex-census.ts [s0] [--json]
+import '../../src/boot/preload';
 import { PlayTool } from '../../src/cli/play-tool';
 import { Crossing } from '../../src/campaign/crossing';
 import { ModuleSource } from '../../src/world/kyr-values';

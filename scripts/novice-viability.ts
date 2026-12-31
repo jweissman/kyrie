@@ -9,6 +9,7 @@
 //     [--callings warrior,mage] [--out out/novice-viability] [--rows rows.json]
 //     [--title "after the repairs"]
 // It writes <out>.json (the summary and the countries) and <out>.md (the tables); with --rows, every band's row.
+import '../src/boot/preload';
 import { writeFileSync } from 'node:fs';
 import { Canon } from '../src/canon/canon';
 import { Content } from '../src/content';

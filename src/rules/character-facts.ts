@@ -14,4 +14,4 @@ export interface CharacterFactsDomain {
   wielded(raceId: string | undefined, kind: string): string;
 }
 export const CharacterFacts = new Port<CharacterFactsDomain>('the setting\'s character facts', 'boot '
-  + 'Kyrie at the composition root (Kyrie.boot: bunfig.toml preloads it for every bun run here)');
+  + 'Kyrie at the composition root (Kyrie.boot: a script imports src/boot/preload first)');

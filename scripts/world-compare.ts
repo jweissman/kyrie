@@ -7,6 +7,7 @@
 // and people, every country's and settlement's name masked to a letter, for the blind editorial comparison
 // (review-kit/), and the key to the letters to `--key file`, which is kept out of the kit.
 //   bun scripts/world-compare.ts [--atlas iscoed,iscoed3,iscoed4] [--controls a1,kite,b2] [--dump dir --key file]
+import '../src/boot/preload';
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { WorldAssembler } from '../src/world/world-assembler';

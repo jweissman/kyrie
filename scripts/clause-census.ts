@@ -6,6 +6,7 @@
 // `--first-hour` keeps to what every first hour meets: the origins and their road prologues, the town and its
 // undertown, the region's generated places, the voice tables.
 //   bun scripts/clause-census.ts [--top=20] [--show=3] [--first-hour]
+import '../src/boot/preload';
 import { Glob } from 'bun';
 import { SceneModules, SceneProse, SceneScript } from 'kyr-lang';
 import { ClauseLoad } from '../src/presentation/clause-load';

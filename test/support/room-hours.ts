@@ -1,6 +1,7 @@
 // A play service on the files of a directory, its room waiting one hour after another until it is stopped from outside
 // (test/room-files kills it): each hour is said once it is answered, as a player would have been told of it.
 //   bun test/support/room-hours.ts <directory> <room>
+import '../../src/boot/preload';
 import { PlayService } from '../../src/cli/service/play-service';
 
 export class RoomHours {

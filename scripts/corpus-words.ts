@@ -18,6 +18,7 @@
 // of data's Kyr alone, none of the 687 scene scripts and with the works' specs; the one count read 1,605,967, the
 // scripts' 580,479 words counted in and the specs' 22,491 out. The budget is unchanged.
 //   bun scripts/corpus-words.ts [--areas]
+import '../src/boot/preload';
 import { readFileSync } from 'node:fs';
 import { dirname } from 'node:path';
 import { Glob } from 'bun';

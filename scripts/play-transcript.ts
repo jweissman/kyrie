@@ -4,6 +4,7 @@
 // walk, "=day N HH:MM" wait or
 // "map:Name" set-out) is played; a line "# note" is written as a note; "PLACE id" puts the company down (and says so).
 //   bun scripts/play-transcript.ts <seed> <calling> <steps-file> [out-file]
+import '../src/boot/preload';
 import { readFile, writeFile } from 'node:fs/promises';
 import { DrawnWorld } from '../src/composition/drawn-world';
 import { NodeBundleSource } from '../src/campaign/node-bundle-source';

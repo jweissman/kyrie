@@ -2,6 +2,7 @@
 // The encyclopedia alone, built into a directory (`bun scripts/author-books.ts <out>`): what the author's server
 // (scripts/author-serve.ts, OR-9994) runs, in a process of its own, each time a file the books read changes, so that
 // every record is read afresh. Writes <out>/encyclopedia (book.js and the book apart).
+import '../src/boot/preload';
 import { join, resolve } from 'node:path';
 import { Handbooks } from '../src/handbook/handbooks';
 import { HandbookPublisher } from '../src/handbook/publish';

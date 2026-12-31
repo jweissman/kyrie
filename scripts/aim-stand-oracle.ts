@@ -5,6 +5,7 @@
 // the warrior's golden walk and the first quarter hour's walks, for the aim followed and every aim held. Each
 // disagreement is printed with the ways the two readings part on; the count is what the switch waits on.
 //   bun scripts/aim-stand-oracle.ts [--callings warrior,monk]
+import '../src/boot/preload';
 import { PlayTool } from '../src/cli/play-tool';
 import { Runner } from '../src/cli/runner';
 import { AsMeant } from '../test/support/as-meant';

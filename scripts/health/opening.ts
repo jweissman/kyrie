@@ -1,4 +1,5 @@
 #!/usr/bin/env bun
+import '../../src/boot/preload';
 import { writeFileSync } from 'node:fs';
 import { Earned } from 'kyr-lang';
 import { PlayTool } from '../../src/cli/play-tool';

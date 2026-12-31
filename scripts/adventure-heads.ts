@@ -1,4 +1,5 @@
 #!/usr/bin/env bun
+import '../src/boot/preload';
 import { PlayTool } from '../src/cli/play-tool';
 import { Countries } from '../src/world/countries';
 import { AdventureHeads, type Mends } from '../src/world/adventure-heads';

@@ -6,6 +6,7 @@
 // editor to read. An authored adventure's prose is its author's, and is not read here (a remarkable moment may earn a
 // remarkable sentence); nor what another agent owns (the lint's `owned`), which is listed, not failed.
 //   bun scripts/prose-lint.ts [--watch] [--all]
+import '../src/boot/preload';
 import { readFileSync } from 'node:fs';
 import { Glob } from 'bun';
 import { SceneModules, SceneProse } from 'kyr-lang';

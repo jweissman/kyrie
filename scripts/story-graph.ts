@@ -5,6 +5,7 @@
 //   bun scripts/story-graph.ts [--json] <world>…     s0 and the like are countries' seeds; tallow, an adventure's name
 //   bun scripts/story-graph.ts --lived [<trace>…]   kept traces (test/fixtures/traces) held to their worlds' graphs
 // What waits only on how a world was made, or on what a module not in it may bring, is counted, and named by --json.
+import '../src/boot/preload';
 import { ComposedWorlds, type ComposedWorld } from './story-graph/composed-worlds';
 import { LivedReport } from './story-graph/lived-report';
 import { SourceFinder } from './story-graph/source-finder';

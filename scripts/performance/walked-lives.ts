@@ -5,6 +5,7 @@
 // a module's indexes built once), and only what each later life adds is kept for good. A life let go may stay on the
 // heap until the next begins (the optimizing JIT's roots, OR-1740), so a life is read let go after the next has begun.
 //   scripts/machine/heavy.sh bun scripts/performance/walked-lives.ts [--lives 3]
+import '../../src/boot/preload';
 import { gcAndSweep, heapStats } from 'bun:jsc';
 import { PlayTool } from '../../src/cli/play-tool';
 import { Runner } from '../../src/cli/runner';

@@ -1,6 +1,6 @@
 // The files the code reads as it loads, and the page's copy of data/, made in one process, in the order each needs the
 // last: the install's (scripts/bootstrap-artifacts.sh), and what an edit to data/ asks for. Run without the
-// repository's boot (--config=/dev/null: bunfig.toml's preload starts the engine, which reads what is made here).
+// repository's settings (--config=/dev/null: bunfig.toml's preload refuses a checkout that has not made these).
 // The reports are made when they are asked for (scripts/reports.ts): made here too, they had been most of the sixteen
 // seconds each tree, rebase and page build paid (28 December).
 const root = process.cwd();

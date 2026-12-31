@@ -6,6 +6,7 @@
 // ratchet (ratchets.json), which may only fall (test/thread-census,
 // test/thread-census-wide).
 //   bun scripts/thread-census.ts [--only golden|players:s0|players:s4|lives] [--turns n] [--write]
+import '../src/boot/preload';
 import { Ratchets } from './ratchet-ledger';
 import { Threads, type ThreadKind } from '../src/frame/threads';
 import { ThreadWalks, type Found, type Player } from '../test/support/thread-walks';

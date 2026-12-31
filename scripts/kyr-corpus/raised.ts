@@ -1,4 +1,5 @@
 #!/usr/bin/env bun
+import '../../src/boot/preload';
 import { readdirSync, readFileSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 import { SceneNames } from 'kyr-lang';

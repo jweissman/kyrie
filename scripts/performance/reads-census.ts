@@ -1,4 +1,5 @@
 #!/usr/bin/env bun
+import '../../src/boot/preload';
 import { PlayTool } from '../../src/cli/play-tool';
 import { LastReading } from '../last-reading';
 import { Runner } from '../../src/cli/runner';

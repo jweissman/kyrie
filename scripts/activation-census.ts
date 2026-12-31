@@ -9,6 +9,7 @@
 // Paintings, creatures, works, items, scenarios and adventures differ at the last stages, so each section says which
 // it measures.
 //   bun scripts/activation-census.ts [--seeds a,b,c] [--dormant doc/generation/activation-dormant.json] > census.md
+import '../src/boot/preload';
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { Canon } from '../src/canon/canon';

@@ -4,6 +4,7 @@
 // lacks it. Grades mirror the spell manifest: E0 unmapped, E1 mapped, E2 resolution passes the fidelity census, E3
 // resolution passes and a focused test proves play identity. Writes the Mission 21 rules audit's .md and .json.
 //   bun scripts/srd-creature-manifest.ts [--check]
+import '../src/boot/preload';
 import { readFileSync } from 'node:fs';
 import source from '../data/sources/srd35/monsters.json';
 import concordance from '../data/sources/srd35/concordance.json';

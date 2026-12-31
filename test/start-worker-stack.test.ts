@@ -11,6 +11,7 @@ import { HealthWalk } from '../src/frame/health-walk';
 class Stacked {
   static readonly stack = '600000';
   static readonly script = `
+    import './src/boot/preload';
     import { EngineHost } from './web/engine/engine-host';
     const frame = await new EngineHost(() => {}).handle(${JSON.stringify(HealthWalk.begin)});
     console.log(JSON.stringify({ place: frame.screen.place.name }));

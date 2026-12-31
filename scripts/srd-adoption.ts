@@ -1,5 +1,6 @@
 // Run with bun scripts/srd-adoption.ts. Each record counts once per row, even with several listed forms.
 // The intersections are candidates for a shared rule. A mention alone says nothing about fidelity.
+import '../src/boot/preload';
 import { DeepBelow } from '../src/world/deep/deep-below';
 import { DeepLayouts } from '../src/world/deep/deep-layout';
 import { DeepPlans } from '../src/world/deep/deep-plan';

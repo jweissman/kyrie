@@ -2,6 +2,7 @@
 // routine presses of each descent, and each trust breach at any turn. SCENES=<dir> keeps the checkpoints the
 // expedition's contact sheets are made from (scripts/expedition-sheets.ts).
 //   bun scripts/two-expeditions.ts [hand|bless|main] [--steps]
+import '../src/boot/preload';
 import { TwoExpeditions, type Choice } from '../test/support/two-expeditions';
 
 export class TwoExpeditionsReport {

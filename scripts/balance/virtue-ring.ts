@@ -1,3 +1,4 @@
+import '../../src/boot/preload';
 import { Battle } from '../../src/battle';
 import { Content } from '../../src/content';
 import type { CombatEvent, Fighter } from '../../src/model';

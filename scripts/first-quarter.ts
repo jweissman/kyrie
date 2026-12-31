@@ -6,6 +6,7 @@
 // it act by act: where, a fight, an aim taken or finished, and what the walk added up to. A measure, not a gate.
 //   bun scripts/first-quarter.ts [--seeds iscoed] [--origins drove,debt,kin,herbs,order,wanderer] [--steps 60]
 //     [--calling warrior] [--timeline] [--lead N]
+import '../src/boot/preload';
 import { AutoplayRun } from '../src/autoplay/run';
 import { AutoPlayer, type Move } from '../src/autoplay/player';
 import { Draw } from '../src/autoplay/draw';

@@ -1,4 +1,5 @@
 #!/usr/bin/env bun
+import '../src/boot/preload';
 import { writeFileSync } from 'node:fs';
 import { Colours, type Colour } from './five-loops/colour-holdings';
 import { FiveLoopsWeek } from './five-loops/week';

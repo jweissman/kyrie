@@ -4,6 +4,7 @@
 // editor's worklist, the files with the most first. The ratchet is test/small/speech-prose; `bin/kyrie lint --verbose`
 // names each line.
 //   bun scripts/speech-census.ts [--rule=cluster|overused|run-on|list|clutter] [--first-hour] [--top=20] [--words]
+import '../src/boot/preload';
 import { SpeechCorpus } from '../src/cli/speech-corpus';
 import { SpeechLint } from '../src/cli/speech-lint';
 import { SpeechProse } from '../src/presentation/speech-prose';

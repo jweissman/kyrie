@@ -2,6 +2,7 @@
 // The Kyr a generated country is written as, for the entities whose ids begin with a prefix: to see what a
 // template or a work plan came to for one seed (the lines are the author's, filled), before reading it in play.
 //   bun scripts/dump-region.ts <seed> <id-prefix>        e.g.  bun scripts/dump-region.ts kahitude e1
+import '../src/boot/preload';
 import { WorldAssembler } from '../src/world/world-assembler';
 import { NodeBundleSource } from '../src/campaign/node-bundle-source';
 

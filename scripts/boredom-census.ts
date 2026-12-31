@@ -12,6 +12,7 @@
 // (doc/architecture/mission-22/boredom-census.md (archived: docs-prune-2026-12-28)).
 //   bun scripts/boredom-census.ts [--seeds a1,kite,thorn,b2,ember] [--policies wander,investigate,expedition,mixed]
 //     [--steps 60] [--json out.json]
+import '../src/boot/preload';
 import { AutoplayRun } from '../src/autoplay/run';
 import { AutoPlayer, type PolicyName } from '../src/autoplay/player';
 import { Draw } from '../src/autoplay/draw';

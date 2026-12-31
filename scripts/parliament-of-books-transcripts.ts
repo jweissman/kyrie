@@ -3,6 +3,7 @@
 // by step, to out/parliament-of-books-2026-10-26 (the evidence its final report quoted, kept as
 // doc/history/playtests/parliament-of-books-2026-10-26 (archived: docs-archive-2026-12-28)). The journeys are the ones
 // test/parliament-of-books*.test.ts asserts; waits that tell nothing are counted, not repeated.
+import '../src/boot/preload';
 import { writeFile, mkdir } from 'node:fs/promises';
 import type { Journey } from '../src/session/journey';
 import type { CreatureGenerationContext } from '../src/content';

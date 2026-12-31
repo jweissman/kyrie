@@ -15,6 +15,7 @@
 // holds nothing: the share of beats on a long vowel, of consonants that sound of themselves, of hissing ones. The
 // game's vowels and consonants are English's own; its rhythm is not.
 //   bun scripts/sound/sound-census.ts [--all] [--show=leaden|jingles|staccato] [--top=30] [--json] [--against <txt>…]
+import '../../src/boot/preload';
 import { HeardProse, type Heard } from './heard';
 import { Measures, type Measure } from './measures';
 

@@ -1,3 +1,4 @@
+import '../../src/boot/preload';
 import { readFileSync, writeFileSync } from 'node:fs';
 import { Canon } from '../../src/canon/canon';
 import { Ratchets } from '../ratchet-ledger';

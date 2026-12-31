@@ -1,3 +1,4 @@
+import '../src/boot/preload';
 import { Battle, aggressive, batch, createArena, simulate } from '../src/arena';
 
 const [mode = 'auto', seed = 'arena', count = '1000'] = process.argv.slice(2);

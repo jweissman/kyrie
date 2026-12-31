@@ -11,6 +11,7 @@
 // A whole run holds the lines below AA to a ratchet that may only fall (OR-506: SheetRatchet), and the frame's
 // geometry, its breaches by page and size, to another (OR-8297: SheetGeometry, geometry.json).
 // Needs a Playwright Chromium (KYRIE_CHROMIUM may name it) and, on this machine, LD_LIBRARY_PATH for NSS.
+import '../src/boot/preload';
 import { mkdir, mkdtemp, rm } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';

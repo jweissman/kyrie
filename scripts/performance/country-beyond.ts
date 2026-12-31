@@ -6,6 +6,7 @@
 // lives), every life they begin caught as it is begun, and each read after: the march-stones it stood at, the countries
 // beyond it had drawn, the provinces it entered, and how far into the life it first stood at a march-stone.
 //   bun scripts/performance/country-beyond.ts [walks,leads,lives]
+import '../../src/boot/preload';
 import { PlayTool } from '../../src/cli/play-tool';
 import type { PlaySession } from '../../src/session/play-session';
 import { WorldGrid } from '../../src/world/world-grid';

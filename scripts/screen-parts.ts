@@ -7,6 +7,7 @@
 // (--why). A profile, not a gate: the quality gate's times are walk-timings'.
 //   bun scripts/screen-parts.ts [--ombra] [--why] [--json out.json]
 //   PARTS=<file>:<Class>:<static method>[,…] times more
+import '../src/boot/preload';
 import { writeFileSync } from 'node:fs';
 import { PlayTool } from '../src/cli/play-tool';
 import { Runner } from '../src/cli/runner';

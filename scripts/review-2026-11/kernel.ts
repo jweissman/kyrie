@@ -11,6 +11,7 @@ const { World } = await import('kyr-lang');
 const t1 = performance.now();
 const { ModuleParser } = await import('kyr-lang');
 const t2 = performance.now();
+import '../../src/boot/preload';
 import type { Change, Module, Operator } from 'kyr-lang';
 
 const roads = `Module roads "Roads" {

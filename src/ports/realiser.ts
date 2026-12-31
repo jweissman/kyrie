@@ -34,7 +34,7 @@ export interface RealiserDomain {
 
 // Given by the setting at a composition root (Kyrie.boot's realiser); asked of before, it says so and who gives it.
 export const Realiser = new Port<RealiserDomain>('the setting\'s realiser (a campaign that asks for kits)',
-  'boot Kyrie at the composition root (Kyrie.boot: bunfig.toml preloads it for every bun run here)');
+  'boot Kyrie at the composition root (Kyrie.boot: a script imports src/boot/preload first)');
 export class ManifestEntries {
   static isKit(entry: ManifestEntry): entry is KitEntry { return 'kit' in entry; }
 }

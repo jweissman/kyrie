@@ -1,3 +1,4 @@
+import '../../src/boot/preload';
 import { EntityIndex, Spatial } from 'kyr-lang';
 import type { CampaignView } from '../../src/campaign-view';
 import { ItemCatalog } from '../../src/item-catalog';

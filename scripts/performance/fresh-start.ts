@@ -17,6 +17,7 @@
 // offers answered; startMs is the start alone, as it was read before. --frame: begun as the page begins a life (what is
 // near held through the first frame: PlayTool's --frame), the take-up waited for, as a press at once waits for it that
 // goes where what was held stands (one that stays on the road in goes before it: PendingPlacements.first, OR-9363).
+import '../../src/boot/preload';
 import { existsSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { PlayTool } from '../../src/cli/play-tool';

@@ -8,6 +8,7 @@
 // it).
 //   bun scripts/book-links.ts            say it: the counts, and every name left
 //   bun scripts/book-links.ts --write    write the counts back to ratchets.json where they fell
+import '../src/boot/preload';
 import { BookRepetition } from './book-repetition';
 import { EncyclopediaLinks, type Left } from '../src/handbook/encyclopedia-links';
 import { Ratchets } from './ratchet-ledger';

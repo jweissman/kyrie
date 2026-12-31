@@ -7,6 +7,7 @@
 //   bun scripts/compat.ts compare base.json [now.json]   (no now: this tree's, drawn now; --out keeps it)
 //   --findings f.json: every finding, not the first few; --examples n: how many of each world and journey
 // A base revision has this tree's harness copied in (the harness reads only what the play tool and runner read).
+import '../src/boot/preload';
 import { existsSync } from 'node:fs';
 import { cp, mkdir, readFile, rm, symlink, readdir, writeFile } from 'node:fs/promises';
 import { join, resolve } from 'node:path';

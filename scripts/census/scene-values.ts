@@ -5,6 +5,7 @@
 // a slot the world fills, a part a phrase gives, an author's own Kyr in place): held by a ratchet that only falls
 // (ratchets.json's scene-values.fallbacks, test/scene-values-census), a fall written back by --write.
 //   bun scripts/census/scene-values.ts [--write] [--json] [--differences]
+import '../../src/boot/preload';
 import { readdirSync, readFileSync, statSync } from 'node:fs';
 import { join, relative, resolve } from 'node:path';
 import { DeclaredLines, ModuleParser, ModuleSource, SceneLowering, SceneModules } from 'kyr-lang';

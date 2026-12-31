@@ -6,6 +6,7 @@
 //   bun scripts/autoplay.ts [--seeds wren,a1] [--origins wanderer,kin] [--classes warrior,cleric]
 //     [--policies mixed,fight] [--steps 200] [--keep 25] [--replay] [--no-frontier] [--out dir] [--shrink]
 //   bun scripts/autoplay.ts --encounters 1000 [--seeds e1,e2]   fights alone, on the engine, many and fast
+import '../src/boot/preload';
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { AutoplayRun, type RunResult, type RunSpec } from '../src/autoplay/run';
 import { Shrinker } from '../src/autoplay/shrink';

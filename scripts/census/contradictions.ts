@@ -3,6 +3,7 @@
 // its family. What the census finds is a defect of the world, told faithfully or not.
 //   scripts/machine/heavy.sh bun scripts/census/contradictions.ts [--steps 60] [--seeds s0,kite]
 //     [--policies gold,wander] [--opening oubliette]
+import '../../src/boot/preload';
 import { AutoplayRun, type RunSpec } from '../../src/autoplay/run';
 import type { PolicyName } from '../../src/autoplay/player';
 

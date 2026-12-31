@@ -1,3 +1,4 @@
+import '../src/boot/preload';
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname } from 'node:path';
 import { Journey } from '../src/session/journey';

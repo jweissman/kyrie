@@ -1,4 +1,5 @@
 #!/usr/bin/env bun
+import '../../src/boot/preload';
 import { createHash } from 'node:crypto';
 import { writeFileSync } from 'node:fs';
 import { PlayTool } from '../../src/cli/play-tool';

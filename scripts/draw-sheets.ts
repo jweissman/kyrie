@@ -6,6 +6,7 @@
 // a captioned sheet of each size (SheetCompose).
 //   bun scripts/draw-sheets.ts [--out dir] [--site built-site]
 // Needs a Playwright Chromium (KYRIE_CHROMIUM may name it) and, on this machine, LD_LIBRARY_PATH for NSS.
+import '../src/boot/preload';
 import { mkdir, mkdtemp, rm } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';

@@ -6,6 +6,7 @@
 // frame and its rows, the screen and its ways, the narrator's leaf and its glance, what the company perceives, and the
 // runner's own answer. What no part holds is the turn's unexplained share, held under a tenth (test/turn-attribution).
 //   bun scripts/turn-attribution.ts [--json]   (its last reading kept in turn-attribution.last.json)
+import '../src/boot/preload';
 import { PlayTool } from '../src/cli/play-tool';
 import { LastReading } from './last-reading';
 import { Runner } from '../src/cli/runner';

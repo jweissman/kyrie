@@ -4,6 +4,7 @@
 // commit it. Measures, never judges: the findings are written from it by hand
 // (doc/history/missions/21/button-discovery.md (archived: docs-archive-2026-12-28)).
 //   KYRIE_BROWSER=1 bun test/support/ui-discovery.ts [--runs 2] [--out out/button-data.json]
+import '../../src/boot/preload';
 import { mkdir, mkdtemp, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';

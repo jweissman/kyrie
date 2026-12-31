@@ -10,6 +10,7 @@
 //   bun scripts/journey-profile.ts <seed> [--class warrior] [--origin wanderer] [--choices file | --wander n |
 //     --replay steps.jsonl] [--resume checkpoint.json] [--steps n] [--every n] [--out file.jsonl] [--slow ms]
 //     [--deadline s] [--checkpoint-every n --checkpoints dir]
+import '../src/boot/preload';
 import { appendFileSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { EngineHost } from '../web/engine/engine-host';
 import { Creation } from '../web/engine/creation';

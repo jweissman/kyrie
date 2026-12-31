@@ -10,6 +10,7 @@
 // engine narrating 10 sentences of content"): the sentences told after each thing said to someone, on the mean
 // (answer), which may only fall too.
 //   bun scripts/quality/words-read.ts [--calling=warrior] [--moves=40] [--show] [--answers]
+import '../../src/boot/preload';
 import { FirstHour } from '../../test/support/first-hour';
 import { HonestPlayer } from '../../test/support/honest-player';
 import { TerminalScene, type Turned } from '../../src/cli/terminal-scene';

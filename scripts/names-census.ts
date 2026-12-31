@@ -6,6 +6,7 @@
 // (the, of). Whitehythe is not: the library has no "hythe". People are not counted (their given names are names, not
 // compounds of meaning); a place called by a person's name ("Levan's store") is counted by its other words.
 //   bun scripts/names-census.ts [seed...]     (default s0 s4 s7)
+import '../src/boot/preload';
 import tongues from 'languages';
 import { Conceptory } from 'languages';
 import { WorldDrawings } from '../src/world/world-drawings';

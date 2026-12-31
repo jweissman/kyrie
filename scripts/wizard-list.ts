@@ -1,6 +1,7 @@
 #!/usr/bin/env bun
 // Compare the supplied index with the live wizard book. An offer proves availability only.
 // Keep supplemental rows out of the SRD fidelity denominator.
+import '../src/boot/preload';
 import { readFileSync } from 'node:fs';
 import aliases from '../data/catalog/aliases.json';
 import { Creation } from '../src/rules/creation';

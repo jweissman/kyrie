@@ -6,6 +6,7 @@
 // And the parses every new world asks for (ParsePack, OR-1138): what two or more of the seeds' processes parsed alike,
 // each process drawing its world from nothing; with fewer than two seeds, as many census seeds besides.
 // The pool: the first seeds FreshSeeds takes of a fixed draw, so that every build makes the same worlds.
+import '../src/boot/preload';
 import { mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { ParseCache, TextHash } from 'kyr-lang';
 import { HeadsMade } from '../src/cli/heads-made';

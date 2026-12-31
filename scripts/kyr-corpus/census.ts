@@ -1,4 +1,5 @@
 #!/usr/bin/env bun
+import '../../src/boot/preload';
 import { writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { KyrCorpus, type CorpusRead } from './corpus';

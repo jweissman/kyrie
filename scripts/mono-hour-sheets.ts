@@ -7,6 +7,7 @@
 // Each page's rows outside the window are printed (MonoHour's census).
 //   bun scripts/mono-hour-sheets.ts [--out dir] [--site dir] [--turns 18] [--sizes 1280x800,390x844,1366x650,1536x730]
 // Needs a Playwright Chromium (KYRIE_CHROMIUM may name it) and, on this machine, LD_LIBRARY_PATH for NSS.
+import '../src/boot/preload';
 import { mkdir, mkdtemp, rm } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';

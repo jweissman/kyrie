@@ -7,6 +7,7 @@
 // with every value given, so this is the ceiling of a template's variety, not what one world shows.
 // doc/architecture/mission-22/gamma/variation-research.md reads it.
 //   bun scripts/census/variation.ts [--keys 500] [--thin]
+import '../../src/boot/preload';
 import { readdirSync, readFileSync, statSync } from 'node:fs';
 import { join, relative } from 'node:path';
 import { KyrTemplates } from '../../src/world/kyr-template';

@@ -2,6 +2,7 @@
 // coordinator's way, OR-8696) and once its id alone, the steps (commands, digests) and every turn said compared; and,
 // over every frame of it, whether any row's id is an offered act's own id for another act (which would make taking a
 // command as an act first find another act than its row). A one-off measure for coord-1219.
+import '../src/boot/preload';
 import { PlayTool } from '../src/cli/play-tool';
 import { Runner } from '../src/cli/runner';
 import { PlaySession } from '../src/session/play-session';

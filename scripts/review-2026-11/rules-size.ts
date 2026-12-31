@@ -4,6 +4,7 @@
 // each install, ModuleAssembly.compose copies their actions again as schemas, ModuleNamespace copies each action
 // once more), and their compilation (ModuleAssembly.compose instantiates rules and situation together for each).
 //   bun scripts/review-2026-11/rules-size.ts
+import '../../src/boot/preload';
 import { readFileSync } from 'node:fs';
 import { serialize } from 'node:v8';
 import { ModuleParser, type Module } from 'kyr-lang';

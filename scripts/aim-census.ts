@@ -3,6 +3,7 @@
 // followed aim is not led on from where the company stands, with the aim, the place, what the lead read (AimLead) and
 // what the page said, and the company's state then (dark, weary); grouped by what was said, the generic line first.
 //   bun scripts/aim-census.ts [--lives 0,1,2 (of GoldRounds.sample)] [--seeds iscoed,talirawe] [--moves 80] [--turns]
+import '../src/boot/preload';
 import { GoldRounds, type Life } from '../test/support/gold-rounds';
 import { HonestPlayer } from '../test/support/honest-player';
 import { AimLeading } from '../src/presentation/aim-lead';

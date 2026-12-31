@@ -1,4 +1,5 @@
 #!/usr/bin/env bun
+import '../../src/boot/preload';
 import { Ledger } from '../../src/world/compose/ledger';
 import { DeltaEvaluator } from './delta-evaluator';
 import { ModuleParser, ModuleWriter, World } from 'kyr-lang';

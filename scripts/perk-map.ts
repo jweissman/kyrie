@@ -9,6 +9,7 @@
 // trade-off) is held by a ratchet that only rises (ratchets.json).
 //   bun scripts/perk-map.ts            the census and its gaps, printed
 //   bun scripts/perk-map.ts --write    doc/architecture/perk-map.md written, and the ratchet raised where it rose
+import '../src/boot/preload';
 import { writeFileSync } from 'node:fs';
 import { MercyPerks, type PerkDeclaration } from 'kyr-lang';
 import { PerkForms } from '../src/canon/perk-forms';

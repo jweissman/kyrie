@@ -12,6 +12,7 @@
 // with a reading it shows, under any variation: dead.
 //   bun scripts/sheet-census.ts            the census: what is hidden and dead, by input
 //   bun scripts/sheet-census.ts --write    the ratchet in ratchets.json lowered where it fell
+import '../src/boot/preload';
 import { Ratchets } from './ratchet-ledger';
 import { Content } from '../src/content';
 import { ItemCatalog } from '../src/item-catalog';

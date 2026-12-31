@@ -15,6 +15,7 @@
 // company advanced headless, by the campaign alone; the move against the world's size; many independent journey
 // commitments advanced at once.
 //   bun scripts/performance/journey-parts.ts [--methods]
+import '../../src/boot/preload';
 import { Ways } from '../../src/process';
 import { Costs } from '../../src/costs';
 import { PlayTool } from '../../src/cli/play-tool';

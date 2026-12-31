@@ -1,3 +1,4 @@
+import '../src/boot/preload';
 import type { TerminalInput } from '../src/cli/terminal-input';
 import { Terminal } from '../src/cli/terminal';
 import { TerminalFight } from '../src/cli/terminal-fight';

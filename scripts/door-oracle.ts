@@ -3,6 +3,7 @@
 // against another (a slice of the door moves reads behind it with no change of behaviour: OR-741). Each turn: the
 // runner's scene and offer as the player has them, the narrator's leaf and the glance's perception beyond the place.
 //   bun scripts/door-oracle.ts --write <file>      bun scripts/door-oracle.ts --against <file>
+import '../src/boot/preload';
 import { readFileSync, writeFileSync } from 'node:fs';
 import { PlayTool } from '../src/cli/play-tool';
 import { Runner } from '../src/cli/runner';

@@ -6,6 +6,7 @@
 // the engine's decision (the blow, the foes' turns between) and the frame built for it (EngineHost.frame, timed apart
 // by building it again). Printed: p50, p95 and the worst of each, against the browser's 300 ms p95 for an act settled.
 //   bun scripts/performance/fight-engine.ts [--fights 3]
+import '../../src/boot/preload';
 import { EngineHost } from '../../web/engine/engine-host';
 import { GeneratedWorld } from '../../test/support/generated';
 import type { Frame } from '../../src/creation/protocol';

@@ -13,6 +13,7 @@
 // folder, its title or its province's name. Its friction and its last cold play had their columns until 28 December:
 // the adventures' friction notes, carried into the registers at integration, and the cold rounds' records, which no
 // longer named a scenario, are at docs-compact-2026-12-28 (doc/ARCHIVE.md); what was found is in its rows.
+import '../src/boot/preload';
 import { existsSync, readdirSync, readFileSync, statSync, writeFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { Glob } from 'bun';

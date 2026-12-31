@@ -1,3 +1,4 @@
+import '../../src/boot/preload';
 import { Costs } from '../../src/costs';
 import { heapStats } from 'bun:jsc';
 import { Caches } from 'kyr-lang';

@@ -5,6 +5,7 @@
 //   bun scripts/beat-map.ts <lines.txt> <world> <as> [turns]
 // A kept play is from before the rooms under the first town had what lives in them come at the company: those are
 // set aside (test/support/before-rooms), as the kept plays' own specs set them: its lines replay as they were played.
+import '../src/boot/preload';
 import { readFileSync } from 'node:fs';
 import { PlayTool } from '../src/cli/play-tool';
 import { Runner, type Said } from '../src/cli/runner';
