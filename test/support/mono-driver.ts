@@ -357,8 +357,7 @@ export class MonoDriver {
       if (await this.asks(drawn, id)) { await this.click(drawn); }
       return 'page';
     }
-    // Of a thing asked in place of the four (OR-8669), an act it does not hold is reached by turning back from it
-    // first, as a player does (OR-8924: the way up to the drift's mouth is the place's).
+    // Out of a thing asked in place of the four first, for an act it does not hold (OR-8669, OR-8924).
     if (state.asking && !await this.page.locator(`.intentions [data-choice="${id}"]`).count()) { await this.away(); }
     // A thing whose few acts the four draw flat, each its own row in its own words (GlanceStage.flat: the pinch-bar the
     // badger's scrapings turn up, its look among the choices and "Collect an old miner's pinch-bar" drawn in its place,
@@ -369,7 +368,7 @@ export class MonoDriver {
       if (await this.asks(flat, id)) { await this.click(flat); }
       return 'page';
     }
-    try { await this.pick(c => c.id === id, id); return 'page'; } catch (e) {
+    try { if (!await PlacePages.spread(this, id)) { await this.pick(c => c.id === id, id); } return 'page'; } catch (e) {
       // Why no control a player has was found, kept for the walk that asked to say (OR-8924).
       this.fellBack = (e as Error).message.slice(0, 2400);
       const command = MonoDriver.command(state, id);

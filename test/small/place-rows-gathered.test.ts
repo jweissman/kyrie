@@ -322,15 +322,20 @@ describe('what a page leads with first', () => {
     const pages = async (ways: number, things: number, others: string[]) => {
       const t = await Tiny.start(green(ways, things).replace('Company party',
         `${folk('green', friends, true)} ${folk('green', others, false)} ${aims} Company party`), { horizon: ['probing', 'inhabitants'] });
-      return new Pages(await t.follow('errand')).rows;
+      return new Pages(await t.follow('errand'));
     };
-    const small = await pages(6, 1, []), large = await pages(8, 5, ['Finn', 'Gwen', 'Hob', 'Ilse', 'Jory', 'Kit']);
+    const small = (await pages(6, 1, [])).rows, whole = await pages(8, 5, ['Finn', 'Gwen', 'Hob', 'Ilse', 'Jory', 'Kit']);
+    const large = whole.rows;
     expect([small.length, small[0]]).toEqual([2, ['To Wain Row', 'To the Wharf', 'Talk to Cyril', 'More ways…']]);
     expect(large.length).toBeGreaterThan(2);
-    // Its fourth is the turn to them (OR-13763).
+    // Its fourth is the turn to them (OR-13763), and so is the fourth of each page it turns to but the last: beside
+    // four acts there it had been a fifth (test/one-menu-census, batch 44).
     expect(large[0]).toEqual(['To Wain Row', 'To the Wharf', 'Talk to Cyril']);
+    expect(whole.all.map(p => p.rows.length + p.controls.length).filter(n => n > 4)).toEqual([]);
+    const past = large.slice(1);
+    expect(past.map(p => p.indexOf('More…'))).toEqual(past.map((_, i) => (i < past.length - 1 ? 3 : -1)));
     // Behind whoever the page has just told of (OR-13014), and before anything else.
-    const after = large.slice(1).flat();
+    const after = past.flat().filter(l => l !== 'More…');
     expect(after.slice(0, after.indexOf('More ways…')).filter(l => !l.startsWith('Talk to '))).toEqual([]);
     expect(after).toContain('More ways…');
   });

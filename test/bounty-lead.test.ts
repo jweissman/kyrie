@@ -115,7 +115,13 @@ describe('the widow\'s price on iscoed', () => {
     // by a question asks it at one press (OR-2324), where it had taken a second press here.
     // Her last word is read on her page (DR-611), and the place turned back to.
     f = await act('focus:place');
-    f = await act(offered(f, 'region__s1_u_hand#talk'));
+    // He gave the turn to the rest his place among the four (DR-267), and is the first of the page it turns to, called
+    // by the same question and asked it by the one press.
+    f = await act(f.question!.place!.controls[0]!);
+    const he = f.question!.place!.rows[0]!;
+    expect([he.id, f.question!.place!.depths![he.id]!.title])
+      .toEqual(['region__s1_u_hand#talk', 'Piers Tolley: where his drove went']);
+    f = await act(he);
     expect(host.played!.transcript.steps.slice(-2).map(x => x.command))
       .toEqual(['talk_to(region__s1_u_hand)', 'region__s1_u_hand_ask']);
     // Come along, with no more to say, he has no leave to be taken of: the talk is over with the joining.

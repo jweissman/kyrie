@@ -83,9 +83,11 @@ export interface Elsewhere { id: string; label: string; command: string }
 // where Back goes from the first page (out of a focus; else the way the company came), how many pages next turns
 // through. lensed: the rest is the lenses' (rule 4), so no page is turned on from the first. counted: how many pages
 // each counted row of the first page turns to (DangerRows, OnwardRows). asks: by its row's id, what each that asks
-// for one of several does (Seats.asks). apart: the wait, on no page of the place (PlaceRest.pages).
+// for one of several does (Seats.asks). apart: the wait, on no page of the place (PlaceRest.pages). turned: the rest is
+// turned to by a press of the first page (Seats.turn).
 interface Paging { pages: Page[]; page: number; promoted: number; out?: string; came?: Choice | undefined;
-  chain?: number; lensed?: boolean; counted?: number[]; asks?: Record<string, Choice[]>; apart?: Choice[] }
+  chain?: number; lensed?: boolean; counted?: number[]; asks?: Record<string, Choice[]>; apart?: Choice[];
+  turned?: boolean }
 // A heading as a client that lists rows by their commands draws it: its words, before the row that does before.
 export interface Heading { label: string; before: string }
 // The page, and the commands of see more and Back, and its headings, as a client given commands takes them.
@@ -218,7 +220,8 @@ export class PlaceQuestion {
   private static pager(menu: MenuNode, at: Paging): PlaceAsked {
     const { pages, promoted, out, came, counted = [], asks = {}, apart = [] } = at, chain = at.chain ?? pages.length;
     const n = Math.max(0, Math.min(at.page, pages.length - 1)), shown = pages[n]!, mine = n >= chain;
-    const { from, last, own } = QuestionPages.run(n, { counted, chain, of: pages.length }), next = n ? n + 1 : from;
+    const { from, last, own } = QuestionPages.run(n, { ...at, counted, chain, of: pages.length }),
+      next = n ? n + 1 : from;
     const marks = PlaceMarks.of(menu, shown.rows), end = at.lensed && !n && !mine ? 0 : last;
     const to = n ? `focus:page:${n === from ? 0 : n - 1}` : out;
     // Each page after the first with all that its rows ask for one of, for the mark of what turns to it.

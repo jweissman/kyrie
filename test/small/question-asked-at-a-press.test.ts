@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'bun:test';
 import { Tiny } from '../support/tiny';
 import { MenuTree } from '../../src/frame/menu-tree';
+import { RowDepths } from '../../src/frame/row-depths';
 import { QuestionAsked } from '../../src/frame/question-asked';
 import { FourWords } from '../../src/frame/four-words';
 import type { Frame } from '../../src/creation/protocol';
@@ -271,5 +272,16 @@ describe('a row of the four titled by a question', () => {
     // And the Story keeps it as it was told.
     const kept = telling.entry({ id: 1, said: 'Ask Nell about the weather', move: false }).lines.join(' ');
     expect(kept).toMatch(/boots\..*Rain by dark.*What brings you up here/);
+  });
+});
+// Put off to a page past the four, to give the turn to it a place there: a town's hired man had been "Talk to Piers
+// Tolley" there, a press further from his question (test/bounty-lead).
+describe('a row led for a question, on a page past the four', () => {
+  it('is called by its question, and asks it', async () => {
+    const t = await Tiny.start(kitchen, { horizon: [] }), { frame, question } = asked(t), place = question.place!;
+    const led = place.rows[0]!, row = { ...led, asks: undefined } as unknown as typeof led;
+    const past = RowDepths.placed(frame, { ...place, rows: [row], promoted: 0, page: { at: 1, of: 2 } },
+      MenuTree.opened(MenuTree.of(frame), []));
+    expect([past.depths![led.id]!.title, past.rows[0]!.asks]).toEqual(['Ask Wat about Father', led.asks]);
   });
 });

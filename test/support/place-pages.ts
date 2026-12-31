@@ -74,6 +74,23 @@ export class PlacePages {
     }
     return false;
   }
+  // Whether a page past the four has a thing's acts as rows and not its look (Gathering: each where there is room,
+  // OR-11130), turned to and left up: the fallen prop's, once the turn to the rest had its row's place (OR-13763).
+  // A player there has it open, with nothing to look at first.
+  // False on a page that has the look itself, and with no page turned where the first has either.
+  static async spread(by: { page: Page; settle(): Promise<unknown> }, look: string): Promise<boolean> {
+    if (!look.endsWith('#look')) { return false; }
+    const { page } = by, rows = page.locator('.intentions [data-choice]'), thing = look.replace(/#look$/, '/');
+    const here = () => rows.evaluateAll((es, [l, t]) => es.map(e => (e as HTMLElement).dataset.choice!)
+      .filter(id => id === l || id.startsWith(t!)), [look, thing]);
+    for (let turns = 0, on = await here(); turns < PlacePages.most; turns++, on = await here()) {
+      if (on.length) { return turns > 0 && !on.includes(look); }
+      const more = page.locator(PlacePages.more);
+      if (!await more.count()) { return false; }
+      await more.click(); await by.settle();
+    }
+    return false;
+  }
   // At the end of the place's pages, the person lens's own (OR-8198).
   static async yours(page: Page, find: string, settle: () => Promise<unknown>): Promise<boolean> {
     // A lens, gathered with the others behind the diamond where two or more are offered (OR-8296): taken up first, as a

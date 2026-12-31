@@ -55,9 +55,11 @@ class Page {
     this.state = was;
     // What the resting scene led with, kept above the lens in its places (Lensed.kept, OR-240), bears its own mark
     // from the scene's four, and never the touch's (LensRows): the drove pens' way, gold, kept over Look…. By
-    // either id it is drawn with: an opener of one act is drawn as that act (the dues-receipt, read), its id beside.
+    // whichever id it is drawn with: an opener of one act is drawn as that act (the dues-receipt, read), its own id
+    // beside it only where a second look at it says more, as one put on the page after the four does not.
     const kept = (this.state.frame?.leaf.glance?.lenses?.[lens]?.kept ?? [])
-      .flatMap(k => [`data-choice="${k.choice}"`, `data-look-for="${k.choice}"`]);
+      .flatMap(k => [`data-choice="${k.choice}"`, `data-look-for="${k.choice}"`,
+        ...k.choice.endsWith('#look') ? [`data-choice="${k.choice.slice(0, -'#look'.length)}/`] : []]);
     const drawn = html.split('<li').filter(li => !kept.some(k => li.includes(k))).join('<li');
     const tones = [...drawn.matchAll(/--prism:var\(--tone-(\w+)\)/g)].map(m => m[1]!);
     return { tone: Emphasis.precedence.map(a => Emphasis.tones[a]).find(t => tones.includes(t!)),
