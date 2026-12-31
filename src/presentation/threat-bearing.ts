@@ -47,12 +47,15 @@ export class ThreatBearing {
   // Whoever stands here that the company could not fight as it is, said (Glance.need): their row is never led with
   // (asked), and "The swift restless dead are here", come on her at the foot of a stair, was all a warrior of the
   // first level was told of two who would have had her three times in four (OR-13856). Not of one that warns the
-  // company off, which is said with its warning (AimStandoff).
-  static beyond({ people, party, warned }: Pick<Screen, 'people' | 'party' | 'warned'>): string[] {
+  // company off, which is said with its warning (AimStandoff); nor of one the aim's own line says is beyond it (aim):
+  // the rats an aim waits on had been said to be too strong twice.
+  static beyond({ people, party, warned }: Pick<Screen, 'people' | 'party' | 'warned'>, aim: readonly string[]):
+    string[] {
     const alone = CompanySaid.alone(party);
     return warned ? [] : people.flatMap(p => {
       if (p.companion || !p.reckoning || !Outmatched.beyond.has(p.reckoning.danger)) { return []; }
-      const who = p.name.split(', ')[0]!;
+      const who = p.name.split(', ')[0]!, same = `${who} here ${Counted.several(who) || p.many ? 'are' : 'is'} beyond`;
+      if (aim.some(said => said.toLowerCase().includes(same.toLowerCase()))) { return []; }
       return [p.reckoning.danger === 'grave' ? `${alone ? 'You' : 'The company'} may well lose to ${who}.`
         : `${who.charAt(0).toUpperCase()}${who.slice(1)} ${p.many || Counted.several(who) ? 'are' : 'is'} ${CompanySaid.more(alone)}.`];
     });

@@ -4998,6 +4998,9 @@ can be taken back.
   is gold still.
 - **As a find does** (FindsFirst, OR-13070), and by the same limits: never beside a danger or its warning, in the dark, with
   an answer owed or with somebody down; and once only, so that one led and gone on from stands second from then on.
+- **Nor is anybody left in the middle of an answer** (the lead, 31 December, OR-13857: "somebody dying in front of the
+  company, with something still to say, leads while they live"). An answer owed here stands before that way for as long
+  as it is owed, to whoever it is owed, by the same limits.
 - **It adds no row and takes none away.** Only the order of the four is changed.
 - **Only before the gold.** With no aim followed the page asks which is to be gone on with, and that order is DR-652's.
 
