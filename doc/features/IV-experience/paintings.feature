@@ -743,6 +743,24 @@ Feature: Paintings and portraits
       by the land: a field gate on a lane, a hamlet's track, a shore, a fen's landing; by night the lane under the moon
     When: M22-beta, Game
 
+  @OR-14052 @P2 @defect
+  Scenario: A great church, a nave and a castle's hall are each painted from within at their own size
+    Wanted: The abbey's church is painted as a wayside stone under a roof of shingles, under words about a roof that goes
+      up into the dark. Acceptance: over every church, nave, chapel and hall of the library, a great church shows a great
+      church, a chapel a small one, and a castle's hall a great hall; and no room of a laid place is painted by the way
+      it is come to | the lead, on Story tables' sheet of 31 December
+    Spec: test/scenery-kinds.test.ts
+    In: the painting of a great building
+    Test: is of a church, a nave and a hall by the size of what each is in
+    Status: closed (31 Dec, plans-church-1231): two causes. A church was a word of the wayside shrine's kind, and a nave of
+      none; now a church is a kind of its own, and a nave, a choir and a hall are painted as what they are in paints
+      them, a building's word before its site's. And a laid room was read by its whole id, which is the way it is come
+      to: a castle's great hall was its bailey, an abbey's frater a road by a valley. Only the last word is the room's
+      own. Of 2,734 places of the library read by day, 46 change (seven adventures were not read). A room none
+      of whose paintings fits the weather now shows one that fits the hour, for the sky is not seen from it. By evening
+      and by night a great church still has none, and is a dim ground (doc/design/paintings-needed.md asks for one)
+    When: M22-beta, Game
+
   @OR-13432 @P2 @defect
   Scenario: A village's places are painted as their pages tell of them, in any sky
     Wanted: In the rain a life's first village is painted as a town's wet back lane, its green, its smithy and its church

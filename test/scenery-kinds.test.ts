@@ -255,3 +255,31 @@ describe('the painting of a village', () => {
     expect(village()).toEqual([]);
   });
 });
+describe('the painting of a great building', () => {
+  // A great church, a nave and a castle's hall, each an inside of its own size (OR-14052): an abbey's church had been a
+  // wayside stone under shingles, a minster's nave a plain lived-in room, a castle's great hall its bailey in the sun.
+  it('is of a church, a nave and a hall by the size of what each is in', () => {
+    const at = (kind: string, id: string, name: string): PlaceRef => ({ id, name, kind });
+    const laid = (id: string, name: string, of: string) => Scene.seen(Scene.room(`x__${id}`, name,
+      { indoors: true, planned: true }), [at('site', 'x__house', of), at('level', 'x__floor_0', 'the ground floor')]);
+    const nave = (name: string, id: string, of: string) =>
+      Scene.seen(Scene.room('y__nave', name, { indoors: true }), [Scene.town, at('building', `y__${id}`, of)]);
+    expect([laid('church', 'the church', 'the abbey'), nave('the nave of the Minster', 'minster', 'the Minster'),
+      nave('the nave of the Lamp', 'church', 'the Church of the Lamp'), nave('Saint Ebba\'s', 'ebbas', 'Saint Ebba\'s')])
+      .toEqual(Array(4).fill('scene-cathedral'));
+    expect([nave('the nave of Saint Eadred\'s', 'chapel', 'the chapel of Saint Eadred'),
+      laid('ward_chapel', 'the chapel', 'the castle'), laid('commons_chapel', 'the chapel', 'the academy')])
+      .toEqual(Array(3).fill('scene-adyton'));
+    // A laid room's id is the way it was come to, and only its last word its own.
+    expect([laid('works_bailey_ward_board_hall', 'the great hall', 'the castle'), laid('commons_board', 'the hall', 'the academy'),
+      laid('works_keep_great', 'the keep\'s great hall', 'the castle')]).toEqual(Array(3).fill('scene-great-hall'));
+    expect(laid('cloister_crossing_frater', 'the frater', 'the abbey')).toBe('scene-commandery');
+    expect(laid('gatehouse_gatehall', 'the gate-hall', 'the castle')).not.toBe('scene-great-hall');
+    // On a foggy day too, whose sky is not seen from within; by night there is none, and the page is dim.
+    const church = (weather: string, daylight: string) => Scenery.seen({ ...Scene.of(Scene.room('x__church', 'the church',
+      { indoors: true }), [at('site', 'x__house', 'the abbey')]), weather, expedition: { daylight } } as unknown as Screen);
+    expect([church('foggy', 'day'), church('fair', 'night')]).toEqual(['scene-cathedral', undefined]);
+    // And a church of a village is what its page tells of it.
+    expect(Scene.seen(Scene.room('region__s1_shrine', 'the church of Orlay'))).toBe('scene-woodland-shrine');
+  });
+});
