@@ -1458,6 +1458,24 @@ Feature: Aims and the gold thread
       warrior sets out for the gates and goes in at Undley House
     When: M22-beta, Game
 
+  @OR-13856 @P1 @defect
+  Scenario: What stands here that the company could not fight is said to be so
+    Wanted: s7's warrior, of the first level and alone, met two of the restless dead at the foot of the halls' stair on her
+      way to the king's door. The page said that they were there and led straight back out, and that she would lose to
+      them, by its own reckoning three times in four or worse, stood on their own row alone. The test's player stood its
+      moment after a journey beside them, and she was killed: a life read as lost at its fourteenth move
+      | test/adventures-entered on story-way-1230, On demand run 52910219139, 31 December
+    Spec: test/small/every-danger-said.test.ts
+    Test: says every danger here, not the first alone
+    Spec: test/small/walker-warned-off.test.ts
+    In: the walker who follows the page
+    Test: stands none beside anything that could fall on it
+    Status: closed (31 Dec, story-way-1230): of whoever is here that the company reckons grave or deadly the page says so
+      among what it must know, "The restless dead are more than you can take." (ThreatBearing.beyond), whether or not it
+      is led anywhere. The test's player stands no moment after a journey beside anything that could fall on it: no page
+      led to that
+    When: M22-beta, Game
+
   @OR-13335 @P2 @requirement
   Scenario: A Light of the first level lasts more than a room or two
     Wanted: Ten minutes a level is one watch of the world's time, and an act in the deep takes one: a company that sees by

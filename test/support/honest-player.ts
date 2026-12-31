@@ -166,8 +166,11 @@ export class HonestPlayer {
     this.log.push(`  journey: ${done.arrived ? 'arrived' : done.stopped}`);
     // A moment's pause to be told of where it stopped; none where none is to be had (a fight met on the way), nor
     // where the company is warned off: a pause there spends the patience of whoever warns it, and no page led to one
-    // (owner10's commoner, stopped by three bailiffs on the Rim, stood a moment, and all three came on).
-    if (!ScreenModel.build(this.s.campaign).warned
+    // (owner10's commoner, stopped by three bailiffs on the Rim, stood a moment, and all three came on). Nor where
+    // anything there could fall on it: the page of s7's warrior led her straight back from two of the restless dead,
+    // and a moment stood with them was her death (OR-13856).
+    const there = ScreenModel.build(this.s.campaign);
+    if (!there.warned && !there.people.some(p => p.reckoning && !p.companion)
       && PlayerView.choices(this.s.campaign).some(r => r.choice.id === 'wait')) {
       const from = this.s.campaign.elapsed;
       await this.g.perform('wait');

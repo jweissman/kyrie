@@ -35,6 +35,7 @@ import { Spent } from './spent';
 import { Succession } from './succession';
 import { Surfaces } from './surfaces';
 import { TellingPoints } from './telling-points';
+import { ThreatBearing } from './threat-bearing';
 import { Threshold } from './threshold';
 import { Toasts } from './toasts';
 import { ToldOnce } from './told-once';
@@ -115,7 +116,8 @@ export class Glance {
     const aside = screen.engaged ? undefined : SetAsideWaits.said(campaign, screen, offered);
     const gold = [...GoldSaid.drawn(continuance, helped, acts, past)
       .filter(said => !aside || said !== AimContinuity.noted), ...aside ? [aside] : []];
-    return { state: this.state(screen, gold), bars: Threshold.barred(screen, reading.named, campaign), gold };
+    return { state: this.state(screen, gold), gold,
+      bars: [...ThreatBearing.beyond(screen), ...Threshold.barred(screen, reading.named, campaign)] };
   }
   // The aim this place is about, if one is; said on coming somewhere new, at the opening and on resuming, and when the
   // aims have changed, not on every page (the owner, OWN-53: restrained, and only what is truly held).

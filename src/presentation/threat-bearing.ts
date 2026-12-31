@@ -1,6 +1,9 @@
 import { Attending } from './attending';
+import { CompanySaid } from './company-said';
+import { Counted } from '../counted';
 import type { Choice } from './choice-list';
 import { Marks } from './marks';
+import { Outmatched } from './outmatched';
 import type { SceneSubject } from './scene';
 import type { Screen } from './screen-types';
 
@@ -40,5 +43,18 @@ export class ThreatBearing {
     return Attending.all(s.choices).filter(c => c.command && !c.disabled
       && (c.own || c.does === this.pays || r.authored.has(c.command))
       && [...r.touches?.get(c.command) ?? []].some(t => threats.has(t)));
+  }
+  // Whoever stands here that the company could not fight as it is, said (Glance.need): their row is never led with
+  // (asked), and "The swift restless dead are here", come on her at the foot of a stair, was all a warrior of the
+  // first level was told of two who would have had her three times in four (OR-13856). Not of one that warns the
+  // company off, which is said with its warning (AimStandoff).
+  static beyond({ people, party, warned }: Pick<Screen, 'people' | 'party' | 'warned'>): string[] {
+    const alone = CompanySaid.alone(party);
+    return warned ? [] : people.flatMap(p => {
+      if (p.companion || !p.reckoning || !Outmatched.beyond.has(p.reckoning.danger)) { return []; }
+      const who = p.name.split(', ')[0]!;
+      return [p.reckoning.danger === 'grave' ? `${alone ? 'You' : 'The company'} may well lose to ${who}.`
+        : `${who.charAt(0).toUpperCase()}${who.slice(1)} ${p.many || Counted.several(who) ? 'are' : 'is'} ${CompanySaid.more(alone)}.`];
+    });
   }
 }
