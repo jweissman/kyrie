@@ -562,13 +562,13 @@
    },
    {
     "who": "Story tables",
-    "what": "Three stories brought into the first hex, told by its people outside the village",
-    "row": "OR-13850"
+    "what": "Lines near home told outside the village; then what is on a shelf the map drew",
+    "row": "OR-14079"
    },
    {
     "who": "Spectrum",
-    "what": "A blind player is told of every find; then the menu's row, and a classical look, in the lookbook",
-    "row": "OR-14061"
+    "what": "The menu's closer row in play; then a classical look, in the lookbook",
+    "row": "OR-14111"
    },
    {
     "who": "Inner loop",
@@ -582,8 +582,13 @@
    },
    {
     "who": "Plans",
-    "what": "The story graph reads the game's own composer; then the survival game, from Friday",
-    "row": "OR-13898"
+    "what": "The sword on the title, and the arenas looked over; then one mage and a dummy",
+    "row": "OR-14119"
+   },
+   {
+    "who": "Cities",
+    "what": "The map drawer is told its uses, and names what it draws; then arenas, and a metropolis",
+    "row": "OR-14117"
    }
   ]
  }

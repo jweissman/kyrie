@@ -362,6 +362,15 @@ All of it, batch by batch, is in [the news of r5](architecture/mission-22/beta/n
 - **The game and its story graph put a country together by one composer** (OR-13898). It is no faster for it: there is no tenth to
   be had there, and the row has where the first frame's time goes.
 - **`hs show DR-676` gives a ruling** (OR-14096), and haystack judges 431 of the numbers held, by one command (OR-14095).
+- **Two more stories of the first hex:** the man under the sack, for whoever keeps the village church (OR-14077), and the bell the
+  trader's old cat came home without (OR-14078).
+- **A life's first frame paints whoever is met and nobody else** (OR-14054), about 70 ms sooner; where the rest of its time goes is
+  in OR-14053, which stays open.
+- **A blind player is told what is in a box it opens** (OR-14061), and a card on the map shows all its choices on a phone (OR-13767).
+- **The story graph reads a country with no game begun** (OR-13898, closed), and lists what its roles have still to ask.
+- **The menu's row is in the lookbook** (OR-14111), as it is and at three closer distances. The third goes into play next.
+- **Ruled on:** the row and a classical look (DR-682), the survival game and its first cut (DR-683), fights thought over again
+  (DR-684), a map drawer that is told (DR-685), and the sword, the arenas and what is on a drawn shelf (DR-686).
 
 ## Next to land
 
