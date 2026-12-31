@@ -260,6 +260,7 @@ Module belongings "What the company carries" {
     Requires able(actor) and memberOf(carrier, actor) and memberOf(recipient, actor) and canHandle(carrier)
       and not ownedItem(cargo, recipient) and canHandle(recipient) and ownedItem(cargo, carrier).
     Resolve transfer_item(cargo, carrier, recipient).
+    Result "{carrier} hands {cargo} to {recipient}, who takes it in hand." when wearing(cargo, recipient).
     Result "{carrier} hands {cargo} to {recipient}.".
   }
   // What a companion who has fallen, or cannot stir, was carrying, the others can take.
