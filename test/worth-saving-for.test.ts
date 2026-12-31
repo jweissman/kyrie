@@ -21,7 +21,7 @@ const price = 300;
 const seeds = Array.from({ length: 21 }, (_, i) => `s${i}`).filter(s => FreshSeeds.referenced(s));
 type Life = Awaited<ReturnType<typeof EconomyLoop.hire>> & { seed: string };
 const life = async (seed: string): Promise<Life> => {
-  const run = Bun.spawn(['bun', 'scripts/economy-loop.ts', '--hire', seed], { stdout: 'pipe', stderr: 'inherit' });
+  const run = Bun.spawn(['bun', 'scripts/economy-loop.ts', '--hire', seed, String(price)], { stdout: 'pipe', stderr: 'inherit' });
   const said = (await new Response(run.stdout).text()).split('\n').find(l => l.startsWith('hire: '));
   if (!said) { throw new Error(`${seed} told nothing of its trips (exit ${await run.exited})`); }
   return { seed, ...JSON.parse(said.slice(6)) as Omit<Life, 'seed'> };
