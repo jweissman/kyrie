@@ -257,6 +257,8 @@ All of it, batch by batch, is in [the news of r5](architecture/mission-22/beta/n
   timber, and a causeway that is down is broken off at both ends. The plan of a building is painted in about half the time (OR-13976,
   still open), and on a phone twelve of Undley House's rooms are named, where two were.
 - **How it ended at Undley House is heard of in the next town,** as the endings of the other stories of the wild are.
+- **The first inn no longer keeps a company waiting** (OR-13904): in one country its page had taken four to seven seconds, the same
+  hours being run on once for every end a story could have. They are run once.
 
 ## Next to land
 
