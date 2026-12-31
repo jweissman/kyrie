@@ -374,6 +374,12 @@ All of it, batch by batch, is in [the news of r5](architecture/mission-22/beta/n
 - **A menu at a place or in a talk takes four and a half lines where it took seven** (OR-14111, DR-682), by a mouse: its rows touch,
   with nothing drawn about them until one is pointed at, and every mark stands out more. Touch and fights keep their size.
 - **The map drawer is told what a room is for** (OR-14117, DR-685), and says where one can stand with nothing drawn.
+- **A fight is said to be easily won only where it is** (OR-14025). One that will take a caster's spells says so, and "Fight on, your
+  spells kept" says how that would go.
+- **Whoever would come for hire is asked, and comes** (OR-14110, OR-14037), and the price of one who costs too much is said.
+- **Beside a threat the company could lose to, the page leads back and not on** (OR-14120).
+- **Ruled on:** a small language for effects, the braziers first (DR-688); and the hall's passages open into a castle, a wing at a
+  time (DR-686).
 
 ## Next to land
 
