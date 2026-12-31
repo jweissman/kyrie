@@ -1,4 +1,4 @@
-import { WorldSlots, type Module, type Placing, World } from 'kyr-lang';
+import { ModuleLine, WorldSlots, type Module, type Placing, World } from 'kyr-lang';
 import type { Campaign } from './campaign';
 import type { CampaignDefinition } from './definition';
 import { CreatureStore } from '../creature-store';
@@ -120,12 +120,15 @@ export class JoinOrder {
     for (const [k, rank] of this.ranks) { copy.ranks.set(k, rank); }
     return copy;
   }
+  // This, held by a mark of the campaign; one no mark holds is its campaign's own (taking).
+  mark(): this { this.marked = true; return this; }
+  private marked = false;
   // This, for a module to be placed (place takes its slot and ranks what it brought): one of its own where it holds
   // the module's slot, so that a mark of the campaign keeps the order as it stood and a take-up undone part-way joins
   // where it would have when it is taken up again (OR-12299). What was read of the lists is shared: it is checked
   // against the list at each reading.
   taking(id: string): JoinOrder {
-    if (!this.slots.has(id)) { return this; }
+    if (!this.slots.has(id) || !this.marked) { return this; }
     const own = this.fork();
     own.look = this.look;
     return own;
@@ -149,7 +152,8 @@ export class JoinOrder {
     // ModuleLine), and its world under it.
     const moved = placedModule !== now.module;
     if (moved) {
-      JoinedCheck.joined(placedModule, was.module); RuleWakes.joined(was.module, placedModule);
+      JoinedCheck.joined(placedModule, was.module);
+      RuleWakes.joined(was.module, placedModule, ModuleLine.mark(now.module).brought);
       ModuleInstallations.reordered(now.module, placedModule);
     }
     const placed = now.world.placed(was.world, KeptJoins.world(slot), this.placing(slot.rank));

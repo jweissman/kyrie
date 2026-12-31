@@ -2,6 +2,7 @@ import { type Call, type Module, type Objective, type Predicate, type Query, typ
   KyrObjectives, ModuleWriter, QueryIndex } from 'kyr-lang';
 import { Bringing } from './bringing';
 import { Givens } from './givens';
+import { type Asks, NeedsKept } from './needs-kept';
 import { ProcessMemo } from './process-memo';
 
 // What a process waits on; and, for each call a rule or an act away, what of its own that would bring about.
@@ -15,9 +16,10 @@ export class ProcessNeeds {
   // every torch changes. Read once for each process of a module.
   // way: an aim is met as its condition ends (down); a situation read as one, as its incidents' come to hold (up).
   static of(module: Module, of: Objective, way: Way): Waited {
-    return ProcessMemo.of(module, `waits|${of.id}`, () => this.read(module, of, way));
+    return ProcessNeeds.kept.of(module, of, asks => this.read(module, of, way, asks));
   }
-  private static read(module: Module, of: Objective, way: Way): Waited {
+  private static readonly kept = new NeedsKept<Waited>();
+  private static read(module: Module, of: Objective, way: Way, asks: Asks): Waited {
     const wanted = this.asked(module, of, way), toward = new Map<Wanted, Wanted[]>();
     // An aim that may end in more ways than one may end badly, and which is which is not said: what would bring one of
     // its ends about by a rule is waited on either way (the votes that carry the sale of a plot, and those against).
@@ -28,15 +30,18 @@ export class ProcessNeeds {
     // that pays a coin had been the debt's (the old man brought home pays one), and asking him along had been the
     // debt's gold at the inn (M21's playability list, PL-21).
     const read = wanted.filter(w => !['at', 'quantity'].includes(w.name));
+    asks.rules = read;
     for (const [at, met] of Bringing.rules(module, read)) {
       for (const [when, wants] of Bringing.asked(module.rules![at]!, met)) {
-        if (!Givens.allow(module, this.conjuncts(when))) { continue; }
+        const given = this.conjuncts(when);
+        for (const c of Givens.asks(module, given)) { asks.given.push(c); }
+        if (!Givens.allow(module, given)) { continue; }
         this.step(toward, Bearing.asked(when, 'up', name => this.named(module, name))
           .filter(c => !wants.some(w => this.undoes(c, w))).map(c => sure ? c : { ...c, way: undefined }), wants);
       }
     }
     const placed = this.placed(of, wanted);
-    this.byActs(module, [...read, ...placed], toward);
+    this.byActs(module, [...read, ...placed], toward, asks);
     // One who is to travel with the company is first willing to (people.kyr's recruit): asked along, they are the step.
     // A house's heir sent to the inn to hire a crew had been told there that nothing would further it, beside a
     // traveller who would have come for the asking (OR-10931).
@@ -83,8 +88,10 @@ export class ProcessNeeds {
   // gold had had nothing to go by under the flag but rooms not yet been to (the first quarter hour's census, 19
   // November). One step back, and only those: what any act needs besides (to be awake, here, able) is no lead.
   // A fact seen or told somewhere is waited on there (ProcessWaits.learned), never by the act's other way round to it.
-  private static byActs(module: Module, read: Wanted[], toward: Map<Wanted, Wanted[]>) {
-    const taught = new Set([...module.observations ?? [], ...module.rules ?? []].flatMap(o => o.teaches ?? []));
+  private static byActs(module: Module, read: Wanted[], toward: Map<Wanted, Wanted[]>, asks: Asks) {
+    const taught = ProcessMemo.of(module, 'taught', () => new Set([...module.observations ?? [], ...module.rules ?? []]
+      .flatMap(o => o.teaches ?? [])));
+    asks.acts = read;
     const direct = read.filter(w => !(w.name === 'knows' && taught.has(w.args.at(-1) ?? '')));
     for (const [at, met] of Bringing.acts(module, direct)) {
       const act = module.actions[at]!, params = new Set((act.parameters ?? []).map(x => x.name));

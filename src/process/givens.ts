@@ -1,4 +1,5 @@
 import type { Call, Module, Predicate } from 'kyr-lang';
+import { Initially } from '../initially';
 import { Bringing } from './bringing';
 import { ProcessMemo } from './process-memo';
 import { Writers } from './writers';
@@ -25,6 +26,12 @@ export class Givens {
     }
     return true;
   }
+  // Those of these that a module joined to this one could answer otherwise: what is asked of what is given; and a name
+  // asked of somebody named that neither an act of this one writes nor the world as it is made.
+  static asks(module: Module, asked: readonly Predicate[]): Call[] {
+    return asked.flatMap(c => c.kind === 'call' && (this.names.has(c.name) || (c.args.some(x => !x.startsWith('?'))
+      && !Initially.says(module, c.name) && !Writers.acts(module, [c.name]).length)) ? [c] : []);
+  }
   // Whether these ask of somebody or something named what rules alone ever make so, and none of them of it. Whoever is
   // sent to the company meets it as it wakes, and a messenger is the only one ever sent: every sleep had then been a
   // step toward meeting anybody at all, and a mage who was to go out to the pinder was led to bed for fifty-six days.
@@ -35,9 +42,9 @@ export class Givens {
   // The relations that rules write, and no act does, nor the world as it is made.
   private static ruled(module: Module): ReadonlySet<string> {
     return ProcessMemo.of(module, 'made by rules alone', () => {
-      const made = new Set(module.initial.map(i => i.call.name));
-      return new Set(module.relations.map(r => r.name).filter(name => !made.has(name)
-        && Writers.rules(module, [name]).length > 0 && !Writers.acts(module, [name]).length));
+      const { rules, acts } = Writers.written(module);
+      return new Set(module.relations.map(r => r.name)
+        .filter(name => rules.has(name) && !acts.has(name) && !Initially.says(module, name)));
     });
   }
   private static with(way: Bound, asked: Call, fact: Call): Bound[] {
@@ -50,14 +57,7 @@ export class Givens {
     return [now];
   }
   private static facts(module: Module): ReadonlyMap<string, readonly Call[]> {
-    return ProcessMemo.of(module, 'what is given', () => {
-      const by = new Map<string, Call[]>();
-      for (const { kind, call } of module.initial) {
-        if (kind !== 'assert' || !this.names.has(call.name)) { continue; }
-        const some = by.get(call.name);
-        if (some) { some.push(call); } else { by.set(call.name, [call]); }
-      }
-      return by;
-    });
+    return ProcessMemo.of(module, 'what is given', () => new Map([...this.names].map(name => [name,
+      Initially.named(module, name).flatMap(({ kind, call }) => kind === 'assert' ? [call] : [])])));
   }
 }

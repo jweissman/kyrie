@@ -2,7 +2,7 @@ import { ModuleKinds } from '../rules/module-kinds';
 import { Costs } from '../costs';
 import { RoleRequirements } from './role-requirements';
 import { ModuleWriter, Spatial, type Instance, type Module, type Signature, World,
-  EngineOwned } from 'kyr-lang';
+  type Brought, EngineOwned } from 'kyr-lang';
 import { ModuleNamespace, type ModuleDraft } from './module-namespace';
 import type { CampaignActor, CampaignDefinition, CampaignInstance, InstalledModule } from './definition';
 import { CreatureStore } from '../creature-store';
@@ -222,6 +222,21 @@ export class ModuleInstallations {
     const by = new Map(own.filter(q => q.name.startsWith(`${draft.id}__`)).map(q => [q.name, q]));
     return had.some(q => by.has(q.name)) ? had.map(q => by.get(q.name) ?? q) : had;
   }
+  // What a draft brings of its own to the module it joins, the rules and acts it shares with it left out, and no more
+  // than its readers ask (LineKept, NeedsKept), for it is held as long as the line goes on: not the words it was
+  // written in, and of its things only the ways it takes from the world. A part, the whole of a head or a place set on
+  // a chart changes what was declared already: nothing is said of it.
+  private static brought(was: Module, now: Module, draft: ModuleDraft): Brought | undefined {
+    if (draft.part || draft.whole || draft.heads || draft.anchor) { return undefined; }
+    const { id, name, description, goal, budget, initial, observations, entities } = draft.instance.module;
+    const imports = new Set(draft.imports), own: Module = { id, name, description, goal, budget, initial, kinds: [],
+      entities: entities.filter(e => e.type === 'passage' && imports.has(e.id)), relations: [], measures: [], queries: [],
+      ...observations ? { observations } : {}, rules: now.rules?.slice(was.rules?.length ?? 0) ?? [],
+      actions: now.actions.slice(was.actions.length) };
+    const words = (['relations', 'measures', 'queries'] as const).some(list =>
+      now[list].slice(was[list].length).some(s => !s.name.includes('__')));
+    return { own, imports, words };
+  }
   // checked: whether to check the joined module now. A campaign assembled from many modules at once checks the whole
   // once, when the last is in (see Campaign.assemble), not again after each.
   // The joined module checked: its declarations, and what can be discovered in its world; joined to one checked
@@ -304,7 +319,7 @@ export class ModuleInstallations {
       throw new Error('A pressure must belong to one installed module');
     }
     const joining = base?.live ? base.live.withModule(module) : new World(module, base?.world);
-    if (base?.live) { RuleWakes.joined(base.live.module, module); }
+    if (base?.live) { RuleWakes.joined(base.live.module, module, this.brought(base.live.module, module, draft)); }
     RoleRequirements.validate(draft.roles ?? [], module, joining, id => this.entity(module, id));
     if (!module.entities.some(e => e.id === 'gold' && e.type === 'good')
       || !module.entities.some(e => e.id === 'clock' && e.type === 'clock')) {

@@ -10,15 +10,24 @@ type Places = ReadonlyMap<string, readonly number[]>;
 export class Writers {
   // The acts that write any of these, done or failed at, or are settled in one of these ways, in the module's order.
   static acts(module: Module, names: Iterable<string>, settled: readonly string[] = []): readonly Operator[] {
-    const by = ProcessMemo.of(module, 'acts by what they write', () => this.placed(module.actions.map(a =>
-      [...this.names([...a.success ?? [], ...a.failure ?? []]), ...a.resolve ? [this.way(a.resolve.name)] : []])));
-    return this.those(module.actions, by, [...names, ...settled.map(way => this.way(way))]);
+    return this.those(module.actions, this.byAct(module), [...names, ...settled.map(way => this.way(way))]);
   }
   // The rules that write any of these.
   static rules(module: Module, names: Iterable<string>): readonly WorldRule[] {
-    const rules = module.rules ?? [];
-    return this.those(rules, ProcessMemo.of(module, 'rules by what they write', () =>
-      this.placed(rules.map(r => this.names(r.effects)))), names);
+    return this.those(module.rules ?? [], this.byRule(module), names);
+  }
+  // The names its rules write, and those its acts do.
+  static written(module: Module): Record<'rules' | 'acts', ReadonlySet<string>> {
+    return { rules: new Set(this.byRule(module).keys()), acts: new Set(this.byAct(module).keys()) };
+  }
+  private static byAct(module: Module): Places {
+    return ProcessMemo.of(module, 'acts by what they write', () => this.placed(
+      ProcessMemo.each('what an act writes', module.actions, a => [...this.names([...a.success ?? [], ...a.failure ?? []]),
+        ...a.resolve ? [this.way(a.resolve.name)] : []])));
+  }
+  private static byRule(module: Module): Places {
+    return ProcessMemo.of(module, 'rules by what they write', () =>
+      this.placed(ProcessMemo.each('what a rule writes', module.rules ?? [], r => this.names(r.effects))));
   }
   private static way(name: string): string { return `settled by ${name}`; }
   private static names(changes: readonly Change[]): string[] {

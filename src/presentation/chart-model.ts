@@ -69,11 +69,11 @@ export class ChartModel {
   // journeys' with a town's streets, and one part kept for both had been read again by each in turn), made of a node
   // for each part of them, so that what one part reads written (a thing learnt: the ways told) works that part out
   // again, and the whole holds where it comes out the same (early cutoff).
-  private static readonly known = new PresenterNode('known ways', { read: ChartModel.knownWays });
-  private static readonly placeWays = new PresenterNode('ways from', { read: ChartModel.waysFrom }, 1024);
-  private static readonly toldOf = new PresenterNode('ways told', { read: ChartModel.waysTold });
-  private static readonly ofKind = new PresenterNode('ways by kind', { read: ChartModel.waysOfKind });
-  private static readonly acrossOf = new PresenterNode('ways across', { read: ChartModel.waysAcross });
+  private static readonly known = new PresenterNode('known ways', { read: ChartModel.knownWays, joins: true });
+  private static readonly placeWays = new PresenterNode('ways from', { read: ChartModel.waysFrom, joins: true }, 1024);
+  private static readonly toldOf = new PresenterNode('ways told', { read: ChartModel.waysTold, joins: true });
+  private static readonly ofKind = new PresenterNode('ways by kind', { read: ChartModel.waysOfKind, joins: true });
+  private static readonly acrossOf = new PresenterNode('ways across', { read: ChartModel.waysAcross, joins: true });
   private static knownWays(this: void, world: World, at: KnownAt): WayInfo[] {
     return ChartModel.at(world, at).graphed(at.sorted, at);
   }
@@ -111,7 +111,7 @@ export class ChartModel {
   }
   // Whether the company finds its way by the country's every road and path (KnownCountry), a node of its own: the known
   // ways read nothing of the world themselves, only their parts (what the company knows had been written by most acts).
-  private static readonly wayfinding = new PresenterNode('wayfinding', { read: ChartModel.findsWay });
+  private static readonly wayfinding = new PresenterNode('wayfinding', { read: ChartModel.findsWay, joins: true });
   private static findsWay(this: void, world: World, actor: string): boolean {
     return KnownCountry.of(world, actor).wayfinding;
   }

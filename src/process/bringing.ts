@@ -21,7 +21,7 @@ export class Bringing {
   // asserts, and what it teaches.
   static rules(module: Module, wanted: readonly Wanted[]): [number, Wanted[]][] {
     return this.met(ProcessMemo.of(module, 'rules bring',
-      () => this.byName((module.rules ?? []).map(rule => this.made(rule)))), wanted);
+      () => this.byName(ProcessMemo.each('what a rule brings', module.rules ?? [], rule => this.made(rule)))), wanted);
   }
   private static made(rule: Rule): Pick<Moved, 'call' | 'way'>[] {
     return [...Handing.with(Bearing.moved(rule.effects)),
@@ -47,7 +47,8 @@ export class Bringing {
   // The acts that do: only one that brings about this very thing (a fact, a place, a thing named), never one that tells
   // anyone anything ("knows(?actor, ?statement)"), which had made every fact a priest could tell the aim's.
   static acts(module: Module, wanted: readonly Wanted[]): [number, Wanted[]][] {
-    return this.met(ProcessMemo.of(module, 'acts bring', () => this.byName(module.actions.map(act => {
+    return this.met(ProcessMemo.of(module, 'acts bring', () => this.byName(ProcessMemo.each('what an act brings',
+      module.actions, act => {
       const params = new Set((act.parameters ?? []).map(x => x.name));
       return Handing.with(Bearing.moved(act.success)).map(({ call, way }) => ({ call: this.free(params, call), way }))
         .filter(c => this.named(c.call));
@@ -56,7 +57,8 @@ export class Bringing {
   // The acts, by where they stand, that bring one thing about for whoever does them: of theirs too (`Assert
   // potReady(actor)`), which acts leaves out as naming nothing.
   static done(module: Module, who: string, wanted: Wanted): number[] {
-    return this.met(ProcessMemo.of(module, `acts bring|${who}`, () => this.byName(module.actions.map(act => {
+    return this.met(ProcessMemo.of(module, `acts bring|${who}`, () => this.byName(ProcessMemo.each(`what an act brings ${who}`,
+      module.actions, act => {
       const [doer, ...rest] = (act.parameters ?? []).map(x => x.name), others = new Set(rest);
       return Handing.with(Bearing.moved(act.success)).map(({ call, way }) => ({ way,
         call: this.free(others, { ...call, args: call.args.map(x => (x === doer ? who : x)) }) }))

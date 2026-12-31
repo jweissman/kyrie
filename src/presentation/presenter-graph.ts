@@ -1,4 +1,5 @@
-import { type Asked, type Kept, KeptReading, type Module, ObservationText, type World, WorldMemo, WorldReads } from 'kyr-lang';
+import { type Asked, type Kept, KeptReading, ObservationText, type World, WorldMemo, WorldReads } from 'kyr-lang';
+import { LineKept } from '../process';
 import { KeptParts } from './kept-parts';
 
 // What a node's value was worked out from: its own reads of the world (KeptReading's names, stamps and picks) and the
@@ -39,11 +40,15 @@ export class PresenterNode<A, T> {
   static told?: (node: string, key: string, why?: string) => void;
   private static readonly asking: Asking[] = [];
   private static versions = 0;
-  private readonly kept = new WeakMap<Module, Map<string, Entry<A, T>>>();
+  private readonly kept: LineKept<Entry<A, T>>;
   private readonly by: { key: (args: A) => string; read: (world: World, args: A) => T };
   // A node by its name, how it is worked out, and how its args are said as its key (as JSON, where not said).
-  constructor(readonly name: string, by: { key?: (args: A) => string; read: (world: World, args: A) => T },
-    private readonly lately = 64) { this.by = { key: by.key ?? JSON.stringify, read: by.read }; }
+  // joins: it is of the ways and what bars them, and is handed on to a module joined from the one it was read of
+  // (LineKept).
+  constructor(readonly name: string,
+    by: { key?: (args: A) => string; read: (world: World, args: A) => T; joins?: true }, private readonly lately = 64) {
+    this.by = { key: by.key ?? JSON.stringify, read: by.read }; this.kept = new LineKept(by.joins && 'ways');
+  }
   // The node's value for these args, as of this world.
   of(world: World, args: A): T {
     if (!PresenterNode.keeping) { return this.by.read(world, args); }
@@ -56,8 +61,7 @@ export class PresenterNode<A, T> {
   }
   // The entry for these args, held or worked out again (never noted: see of).
   private current(world: World, args: A): Entry<A, T> {
-    const key = this.by.key(args), entries = this.kept.get(world.module) ?? new Map<string, Entry<A, T>>();
-    this.kept.set(world.module, entries);
+    const key = this.by.key(args), entries = this.kept.of(world.module);
     const was = entries.get(key);
     if (was?.kept && was.checked?.deref() === world) { return this.keep(entries, key, was); }
     if (was?.kept && WorldReads.apart(() => this.holds(world, was)).value) {
@@ -96,7 +100,7 @@ export class PresenterNode<A, T> {
     WorldReads.note(entry.kept.reads, entry.kept.picks);
     ObservationText.held(world, entry.asked);
     for (const d of entry.deps) {
-      const under = d.node.kept.get(world.module)?.get(d.node.by.key(d.args as never));
+      const under = d.node.kept.of(world.module).get(d.node.by.key(d.args as never));
       if (under) { d.node.noted(world, under); } else { WorldReads.all(); }
     }
   }

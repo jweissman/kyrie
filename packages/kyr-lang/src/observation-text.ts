@@ -9,6 +9,7 @@ import { KyrText } from './kyr-text';
 import { AskedEntities, type Asked } from './asked-entities';
 import { SecondPerson } from './second-person';
 import { AimWords } from './aim-words';
+import { ModuleLine } from './module-line';
 
 // How a measure in a text asks to be said: in words ("one", not "1"), as a time of day, and with the one of two forms
 // of a phrase that agrees with it.
@@ -199,7 +200,8 @@ export class ObservationText {
       return kept.presented;
     }
     const was = kept?.size === entities.length ? kept.presented : undefined;
-    const read = KeptReading.read(world, () => this.presenting(world, entities, was));
+    const read = KeptReading.read(world, () => was ? this.presenting(world, entities, was)
+      : this.joined(world) ?? this.presenting(world, entities));
     this.presentations.set(entities, { size: entities.length, naming, stamped: world.stamped(naming),
       presented: read.value, ...read.kept ? { kept: read.kept } : {} });
     return read.value;
@@ -215,11 +217,25 @@ export class ObservationText {
     for (const e of now) { out.set(e.id, e); }
     return out;
   }
+  // The names of a world whose module was joined from another (ModuleLine), where those of that one still hold: they,
+  // and the names of what came with the join, alone worked out (OR-13895: some two thousand people's, for one more
+  // story in the country).
+  private static joined(world: World): Map<string, Entity> | undefined {
+    const { entities } = world.module;
+    const near = ModuleLine.nearest(world.module, m => this.presentations.get(m.entities));
+    if (near?.was.size !== near?.from.entities.length || !near?.was.kept || !KeptReading.holds(world, near.was.kept)) {
+      return undefined;
+    }
+    const { presented } = near.was, had = EntityIndex.of(near.from.entities).byId;
+    return new Map(entities.map(e => [e.id, had.get(e.id) === e ? presented.get(e.id)!
+      : this.turns(e) ? this.present(world, e) : e]));
+  }
+  private static turns(e: Entity): boolean { return !!e.roles?.length || !!e.alias || e.name.includes('{'); }
   private static readonly changes = new WeakMap<readonly Entity[], { length: number; changing: Entity[] }>();
   private static changing(entities: readonly Entity[]): Entity[] {
     const had = this.changes.get(entities);
     if (had?.length === entities.length) { return had.changing; }
-    const changing = entities.filter(e => e.roles?.length || e.alias || e.name.includes('{'));
+    const changing = entities.filter(e => this.turns(e));
     this.changes.set(entities, { length: entities.length, changing });
     return changing;
   }
