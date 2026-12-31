@@ -25,5 +25,11 @@ export class Pulled {
     const held = all.find(c => this.takes(c, does));
     return held && { ...held, ...next.label ? { label: next.label } : {} };
   }
+  // Whether a row is the one that takes it up: the page has just spoken of it, so that it is put behind no other. The
+  // way to a lone tower had gone behind More ways… (OR-13760's fault, 31 December).
+  static is({ leaf }: Pick<Frame, 'leaf'>, c: Choice): boolean {
+    const next = leaf.glance?.next;
+    return !!next?.command && !next.aim && this.takes(c, next.command);
+  }
   private static takes(c: Choice, does: string): boolean { return c.id === does || c.command === does; }
 }
