@@ -644,6 +644,16 @@ Feature: Companions and hirelings
     Status: open (31 Dec)
     When: M22-beta, Game
 
+  @OR-14043 @P1 @requirement
+  Scenario: The first coin brought home is a hand's share or something from the smithy
+    Wanted: "decide whether to continue together" | a review the owner passed on, 31 December (DR-657): the question of a
+      share came on the fourth day, which no life read had come to, and a yes to it cost nothing that could be seen
+    Spec: test/small/stay-here-told.test.ts
+    In: somebody hired for a week
+    Test: asks for a share of what has come in when the company is home with it
+    Status: closed (31 Dec). What it is worth beside plate, over drawn trips, is OR-14027's to say
+    When: M22-beta, Game
+
   @OR-14020 @P1 @defect
   Scenario: Somebody the company is told of by name is found where they were said to be, or said to be gone
     Wanted: The keeper on kite sent a warrior to the herb-shop for "Emeny Rook"; the shop's page named Joyce Hayward and
