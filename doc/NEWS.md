@@ -235,6 +235,9 @@ All of it, batch by batch, is in [the news of r5](architecture/mission-22/beta/n
   portrait, the figures and the six qualities first, then the spells by their level with their slots, then gifts and gear.
 - **So can a map** (OR-14004): the floor under the ground as the company knows it, painted, with up to twelve notes of the
   narrator's numbered in their rooms and told beneath. What they have not come to is not on it.
+- **And above the ground, the town and the country** (OR-14007): the land they have seen with its rivers, roads and towns, and the
+  places they have only been told of. On the page's own map a road is now signed where the company stands on it (OR-13853), and is
+  no longer drawn as a ruin (OR-13854).
 
 ## Next to land
 
