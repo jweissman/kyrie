@@ -5,7 +5,7 @@ import { Structures } from '../src/topology/structures';
 import { PlanWarm } from '../web/reader/plans/plan-warm';
 
 // Buildings of every kind there is a drawing for (DR-665, OR-13976): eleven kept from the first trial of them, each
-// made by a rule of its own, and those the world has.
+// made by a rule of its own, an abbey stood up (OR-13878), and those the world has.
 class Kept {
   private static readonly at = new URL('../packages/kyr-cartographer/test/structures/', import.meta.url);
   static all(): Structure[] {

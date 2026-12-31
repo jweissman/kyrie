@@ -58,14 +58,15 @@ export class PlanKnown {
   // Of a building told as a record, what lies in rooms that are known, or in none; and the holes in its walls that are
   // by one.
   private static shapes(shapes: PlanShapes, all: FloorPlan['rooms'], known: ReadonlySet<string>): PlanShapes {
-    const seen = all.filter(r => known.has(r.id)), { breaches } = shapes;
+    const seen = all.filter(r => known.has(r.id)), { breaches, yards } = shapes;
     return { ...shapes, ...shapes.windows && { windows: shapes.windows.filter(w => known.has(w.room)) },
       marks: shapes.marks.filter(({ at }) => {
       const middle: Point = [at.reduce((n, p) => n + p[0], 0) / at.length,
         at.reduce((n, p) => n + p[1], 0) / at.length];
       const of = all.filter(r => [middle, ...at].some(p => PlanMouths.within(r, p)));
       return !of.length || of.some(r => known.has(r.id));
-    }), ...breaches && { breaches: breaches.filter(line => line.some(p => seen.some(r => PlanMouths.within(r, p)))) } };
+    }), ...yards && { yards: yards.filter(y => y.by.some(id => known.has(id))) },
+      ...breaches && { breaches: breaches.filter(line => line.some(p => seen.some(r => PlanMouths.within(r, p)))) } };
   }
   // What is left of a way that nobody can go along: a square of it out of each of its rooms, and rock between; nothing,
   // where it was too short for that. One to a room not seen is as it was, but comes to rock.

@@ -54,7 +54,7 @@ export class Furnisher {
     return [...new Set([...by, ...stairs])].filter(s => own.has(s));
   }
   // The end of a room farthest from its doors; of a room as long as it is broad, any side.
-  private static head({ at: [x, y, w, h], head }: PlanRoom, doors: readonly number[], ground: Ground): Side {
+  static head({ at: [x, y, w, h], head }: PlanRoom, doors: readonly number[], ground: Ground): Side {
     const sides: readonly Side[] = w > h ? [0, 2] : h > w ? [1, 3] : [3, 0, 1, 2];
     if (!doors.length) { return sides.includes(head) ? head : sides[0]!; }
     const off = sides.map(side => doors.reduce((sum, s) => {

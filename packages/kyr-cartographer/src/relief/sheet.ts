@@ -4,6 +4,7 @@ import { PlanWalls } from '../plan-walls';
 import { Brush } from './brush';
 import { Coarse } from './coarse';
 import type { Field } from './field';
+import { Finishes } from './finishes';
 import { Grain } from './grain';
 import { Mask } from './mask';
 import { Stones, type Stone } from './stones';
@@ -14,6 +15,7 @@ export class Sheet {
   readonly wide: number;
   readonly tall: number;
   readonly stone: Stone;
+  readonly finishes?: Finishes;
   readonly cave: boolean;
   // How high its walls stand over the floor, how thick they are, and how far down the foot of it goes, in squares; and
   // how much of its walls is gone, of one.
@@ -29,6 +31,8 @@ export class Sheet {
     this.wide = Math.round(from.across * unit); this.tall = Math.round(from.down * unit);
     const { made, shapes } = plan;
     this.stone = Stones.of(plan); this.cave = made === 'cave';
+    const finishes = Finishes.in(plan, this.stone);
+    if (finishes) { this.finishes = finishes; }
     this.wall = { tall: shapes?.wall ?? 1.05, thick: shapes?.thick ?? (made === 'cave' ? 0.42 : 0.34),
       foot: shapes?.foot ?? 1.15, worn: shapes?.worn ?? 0 };
     if (shapes?.breaches?.length) { this.broken = this.breached(shapes.breaches); }

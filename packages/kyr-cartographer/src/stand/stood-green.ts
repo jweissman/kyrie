@@ -1,0 +1,46 @@
+import { Chance } from '../chance';
+import type { FloorPlan, Point } from '../plan-types';
+import type { StructureFixture } from '../structure-types';
+
+// What grows about a place and in its yards.
+export class StoodGreen {
+  private readonly out: StructureFixture[] = [];
+  private constructor(private readonly chance: Chance) {}
+  // In a yard: a tree or two where it is broad enough, and plants and flowers by its walls.
+  static yard(squares: readonly Point[], seed: string): StructureFixture[] {
+    const green = new StoodGreen(new Chance(`${seed} ${squares[0]!.join(' ')}`)), own = new Set(squares.map(p => p.join()));
+    const broad = squares.filter(([x, y]) => [-1, 0, 1, 2].every(i => [-1, 0, 1, 2].every(j => own.has(`${x + i},${y + j}`))));
+    const edge = squares.filter(([x, y]) => [[1, 0], [0, 1], [-1, 0], [0, -1]].some(([i, j]) => !own.has(`${x + i!},${y + j!}`)));
+    green.some(broad, Math.min(5, Math.ceil(squares.length / 34)), { kinds: ['tree', 'blossom', 'tree'], size: 2 });
+    green.some(edge, Math.ceil(edge.length / 4), { kinds: ['plant', 'flowers', 'plant'], size: 1 });
+    return green.out;
+  }
+  private some(from: readonly Point[], n: number, { kinds, size }: { kinds: readonly StructureFixture['kind'][]; size: number }): void {
+    for (let i = 0; i < n && from.length; i++) {
+      const [x, y] = this.chance.pick(`${size} ${i}`, from);
+      this.put(this.chance.pick(`${size} ${i} kind`, kinds), x, y, size);
+    }
+  }
+  private put(kind: StructureFixture['kind'], x: number, y: number, size: number): void {
+    if (this.out.some(({ at: [u, v, w] }) => u < x + size && x < u + w && v < y + size && y < v + w)) { return; }
+    this.out.push({ kind, at: [x, y, size, size], facing: 1 });
+  }
+  // About a building: trees that stand near it and clear of it, and none before the way in.
+  static land(plan: FloorPlan, seed: string, [gx, gy]: Point): StructureFixture[] {
+    const green = new StoodGreen(new Chance(`${seed} land`)), { width, height, floor } = plan;
+    for (let i = 0; i < 260; i++) {
+      const x = green.chance.whole(`x ${i}`, 0, width - 3), y = green.chance.whole(`y ${i}`, 0, height - 3);
+      if (Math.abs(x + 1 - gx) < 4 && y > gy) { continue; }
+      let near = Infinity;
+      for (let v = Math.max(0, y - 7); v < Math.min(height, y + 10); v++) {
+        for (let u = Math.max(0, x - 7); u < Math.min(width, x + 9); u++) {
+          if (floor[v * width + u]) { near = Math.min(near, Math.max(Math.abs(u - x - 0.5), Math.abs(v - y - 1.5))); }
+        }
+      }
+      const by = green.out.some(({ at: [u, v] }) => Math.abs(u - x) < 3 && Math.abs(v - y) < 3);
+      if (near < 4 || near > 7 || by) { continue; }
+      green.put(green.chance.of(`kind ${i}`) < 0.7 ? 'tree' : 'cypress', x, y, 2);
+    }
+    return green.out;
+  }
+}

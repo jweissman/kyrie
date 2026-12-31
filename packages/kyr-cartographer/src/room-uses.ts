@@ -1,12 +1,13 @@
 import type { FixtureKind, Made, RoomShape, RoomUse } from './plan-types';
+import type { StructureThing } from './structure-types';
 
 // How a thing is set in a room: against its head; standing before it, or on both sides of what does; in the middle; at
-// the four corners; in two rows along its sides, against the wall or a step off it; here and there against a wall; or
-// anywhere.
-export type Setting = 'head' | 'before' | 'flank' | 'middle' | 'corners' | 'ranks' | 'rows' | 'walls' | 'strewn';
+// the four corners; in two rows along its sides, against the wall or a step off it, or along its middle; here and there
+// against a wall; or anywhere.
+export type Setting = 'head' | 'before' | 'flank' | 'middle' | 'corners' | 'ranks' | 'rows' | 'pews' | 'walls' | 'strewn';
 // across, along: how many squares it takes, as it stands with its back to the wall; n: how many, where not as many as
 // there is room for; odds: that there are any; clear: with nothing about it but what one sits on.
-export interface Piece { kind: FixtureKind; how: Setting; across?: number; along?: number; n?: number; odds?: number;
+export interface Piece { kind: StructureThing; how: Setting; across?: number; along?: number; n?: number; odds?: number;
   clear?: true }
 type Size = readonly [least: number, most: number];
 export interface Use { long: Size; short: Size; shapes: Record<Made, readonly RoomShape[]>; pieces: readonly Piece[] }
@@ -65,7 +66,7 @@ export class RoomUses {
     den: { long: [6, 8], short: [5, 7], shapes: this.shapes(['ell', 'square'], ['cave']),
       pieces: [{ kind: 'bones', how: 'strewn', n: 4 }, { kind: 'web', how: 'corners', odds: 0.5 }] } };
   // What stands in a cave where masons would have set the one: the rock's own work, or what can be carried in.
-  static readonly rough: Partial<Record<FixtureKind, FixtureKind>> = { pillar: 'spike', statue: 'spike', shelf: 'crate' };
+  static readonly rough: Partial<Record<StructureThing, FixtureKind>> = { pillar: 'spike', statue: 'spike', shelf: 'crate' };
   // What time, water and the rock itself leave lying about, whatever the room was for.
   static left(made: Made, age: number, wet: number): Piece[] {
     return [...made === 'cave' ? [{ kind: 'spike' as const, how: 'strewn' as const, n: 3 }] : [],

@@ -34,8 +34,11 @@ export class Floors {
     return { ...asked, places, leaving: asked.leaving.filter(l => ids.has(l.from)),
       ways: asked.ways.filter(w => (w.later ?? 0) < later && ids.has(w.a) && ids.has(w.b)) };
   }
-  // Both laid out: as it was, and as it is.
+  // Both laid out: as it was, and as it is, which is the same for each of its befores and is laid once.
   static kept(n: number, later: number): [was: FloorPlan, now: FloorPlan] {
-    return [FloorPlanner.plan(this.before(this.asked(n), later)), FloorPlanner.plan(this.asked(n))];
+    const now = this.laid.get(n) ?? FloorPlanner.plan(this.asked(n));
+    this.laid.set(n, now);
+    return [FloorPlanner.plan(this.before(this.asked(n), later)), now];
   }
+  private static readonly laid = new Map<number, FloorPlan>();
 }

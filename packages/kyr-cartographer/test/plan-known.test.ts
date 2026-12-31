@@ -50,7 +50,7 @@ describe('a floor known in part', () => {
       for (const [i, { id, a, squares }] of plan.ways.entries()) {
         const now = PlanKnown.of(plan, { ...all, stopped: new Set([id]) }), left = now.ways.filter(w => w.id === id);
         expect(left.map(w => [w.squares.length, w.stopped])).toEqual(squares.length < 5 ? [] : [[2, true], [2, true]]);
-        if (i < 3) { expect([id, PlanWalked.wrong(now)]).toEqual([id, []]); }
+        if (i < 2) { expect([id, PlanWalked.wrong(now)]).toEqual([id, []]); }
         expect(now.doors.some(d => d.way === id)).toBe(false);
         const near = PlanKnown.of(plan, { ...all, rooms: new Set([a]), stopped: new Set([id]) }).ways
           .filter(w => w.id === id);

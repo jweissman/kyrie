@@ -4,6 +4,7 @@ import type { Box, FixtureKind, PlanFixture, PlanRoom, Point, Side } from './pla
 import { PlanSolids } from './plan-solids';
 import { PlanWalls } from './plan-walls';
 import type { Piece } from './room-uses';
+import type { StructureThing } from './structure-types';
 
 // How far a thing stands from the room's head, and how far across; how much of each it takes; and the side it faces,
 // as the room is seen from its head: 1 down the room, 3 to its head, 0 and 2 to its sides.
@@ -67,7 +68,7 @@ export class Stage {
     }
   }
   // Both of a pair, or neither: one alone looks a mistake.
-  private pair(kind: FixtureKind, pair: readonly Spot[]): boolean {
+  private pair(kind: StructureThing, pair: readonly Spot[]): boolean {
     const boxes = pair.map(spot => ({ at: this.box(spot), facing: this.turned(spot.facing) }));
     if (!boxes.every(b => this.fits(kind, b)) || !this.passes(boxes.map(b => b.at))) { return false; }
     for (const b of boxes) { this.put(kind, b.at, b.facing); }
@@ -87,7 +88,7 @@ export class Stage {
       }
     }
   }
-  private put(kind: FixtureKind, at: Box, facing: Side): void {
+  private put(kind: StructureThing, at: Box, facing: Side): void {
     this.hold(this.squares(at));
     this.fixtures.push({ kind, room: this.room.id, at, facing });
   }
@@ -106,6 +107,7 @@ export class Stage {
       return [0, long - 1].map(down => [0, wide - 1].map((a): Spot =>
         ({ across: a, down, wide: 1, deep: 1, facing: 1 })));
     }
+    if (how === 'pews') { return this.pews(across, along); }
     // Two rows: against the walls, turned to the middle; or, where it is wide enough, a square off them, turned to the
     // head.
     const rows = how === 'rows', [w, d] = rows ? [across, along] : [along, across], first = rows && wide > 6 ? 1 : 0;
@@ -116,6 +118,18 @@ export class Stage {
       const at = { down: start + i * step, wide: w, deep: d };
       out.push([{ ...at, across: first, facing: rows ? 3 : 0 },
         { ...at, across: wide - w - first, facing: rows ? 3 : 2 }]);
+    }
+    return out;
+  }
+  // Two rows with a way between them up the middle of the room, turned to its head: from a third of it down, to where
+  // one comes in.
+  private pews(across: number, along: number): Spot[][] {
+    const { wide, long } = this, mid = Math.floor(wide / 2), step = along + 1;
+    const from = Math.ceil(long * 0.36), out: Spot[][] = [];
+    if (mid - across < 1) { return out; }
+    for (let down = from; down + along < long - 1; down += step) {
+      out.push([mid - across, mid + wide % 2].map((a): Spot =>
+        ({ across: a, down, wide: across, deep: along, facing: 3 })));
     }
     return out;
   }
@@ -143,12 +157,12 @@ export class Stage {
     return Ground.sides.find(d => !this.own.has(this.ground.next(square, d)));
   }
   private squares(at: Box): number[] { return this.ground.squares(at); }
-  private fits(kind: FixtureKind, thing: Pick<PlanFixture, 'at' | 'facing'>): boolean {
+  private fits(kind: StructureThing, thing: Pick<PlanFixture, 'at' | 'facing'>): boolean {
     return this.empty(thing.at) && PlanSolids.fits(this.line, { kind, ...thing });
   }
   private empty(at: Box): boolean { return this.squares(at).every(s => this.own.has(s) && !this.held.has(s)); }
   // Whether what is only put here and there may stand on some squares: not on the way through, nor about a table.
-  private spare(kind: FixtureKind, at: Box): boolean {
+  private spare(kind: StructureThing, at: Box): boolean {
     return this.squares(at).every(s => !this.aisle.has(s) && (kind === 'stool' || !this.ring.has(s)));
   }
   // Whether every door can still be come to from every other, and most of the floor is still floor.

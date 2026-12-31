@@ -8,6 +8,9 @@ export type StructureTheme = 'manor' | 'works' | 'palace' | 'garden' | 'dusk' | 
   | 'basalt' | 'coral' | 'temple' | 'arena' | 'dungeon' | 'institute' | 'arcology';
 export type StructureLand = 'under' | 'forest' | 'desert' | 'snow' | 'ash' | 'shore';
 export type StructureUse = RoomUse | 'garden' | 'rest';
+// What a room is finished in, where that is not as the rest of its building is: dressed stone, pale and high; boards;
+// limewash over scrubbed flags; red tiles; a pattern of two stones; small setts; or rough stone with little light.
+export type StructureFinish = 'fair' | 'boards' | 'lime' | 'tiles' | 'paving' | 'setts' | 'rough';
 export interface Structure {
   id: string;
   // What it is ("manor"), and the one rule it is made by ("line of state").
@@ -23,7 +26,10 @@ export interface Structure {
   // What an event has left of it: how worn it is, of one; and the holes in its walls, each of which a way goes through
   // or something fills.
   worn?: number; breaches?: readonly (readonly Point[])[];
+  // Open ground among its rooms that is no room: nobody goes there, and it is seen from those that stand by it.
+  yards?: readonly StructureYard[];
 }
+export interface StructureYard { outline: readonly Point[]; by: readonly string[] }
 export interface StructureRoom {
   // The author's word for it (drawing_room), and what it is called ("the drawing-room").
   id: string; name: string;
@@ -32,6 +38,7 @@ export interface StructureRoom {
   // Which floor it is on, where there is more than one: 0 is the ground, 1 is over it, -1 is under it.
   floor?: number;
   outline: readonly Point[]; hole?: readonly Point[];
+  finish?: StructureFinish;
 }
 export interface StructureWay {
   id: string; name: string;
@@ -44,6 +51,9 @@ export interface StructureWay {
   // Why it cannot be gone through as the building is found; open, where nothing is said. seen: what is noticed of one
   // that is hidden, once it is found.
   state?: 'locked' | 'barred' | 'hidden' | 'fallen'; seen?: string;
+  // Of a stair in the floor of a room, and not in its wall: the side it goes down to. Its mouth is where it is on each
+  // floor, the upper first.
+  down?: Side;
 }
 // What lies on the ground: what it is, and not its colour. Each lies over those told before it. tone: which of its
 // kind; of steps, the side they go up to. line: along its points, not over what they enclose; wide: how wide a line, in

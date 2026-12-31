@@ -1588,7 +1588,7 @@
     "test/small/how-you-stand.test.ts": 136,
     "test/small/hidden-types.test.ts": 19,
     "test/small/rules-apart.test.ts": 48,
-    "packages/kyr-cartographer/test/plan-known.test.ts": 248,
+    "packages/kyr-cartographer/test/plan-known.test.ts": 186,
     "test/small/reeve-pays-on-the-green.test.ts": 14,
     "packages/kyr-cartographer/test/plan-built.test.ts": 29,
     "packages/kyr-cartographer/test/plan-relief.test.ts": 77,
@@ -1604,6 +1604,7 @@
     "test/small/places-to-look.test.ts": 6,
     "test/small/one-promise-let-go.test.ts": 49,
     "packages/kyr-cartographer/test/shut-ways.test.ts": 37,
-    "test/small/land-structures.test.ts": 13
+    "test/small/land-structures.test.ts": 13,
+    "packages/kyr-cartographer/test/stand.test.ts": 89
   }
 }

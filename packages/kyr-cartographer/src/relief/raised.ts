@@ -1,11 +1,12 @@
 import { Ground } from '../ground';
 import type { Side } from '../plan-types';
+import type { Colour } from './brush';
 import { Coarse } from './coarse';
 import { Field } from './field';
 import { Grain } from './grain';
 import type { Land } from './land';
-import { Moonlight } from './moonlight';
 import type { PlanRelief } from './plan-relief';
+import { RoomRow } from './room-row';
 import { Walls } from './walls';
 
 type Row = Float32Array;
@@ -23,7 +24,8 @@ export class Raised {
   private static readonly over = 1.15;
   readonly rgba: Uint8ClampedArray<ArrayBuffer>;
   private readonly light: Record<'lamps' | 'here' | 'wallLamps' | 'wallHere' | 'close', Coarse>;
-  private readonly moon?: Coarse;
+  private readonly moon: readonly { light: Coarse; colour: Colour; over: number }[];
+  private readonly rooms: RoomRow;
   private readonly grains: Record<'mid' | 'great' | 'fine', Grain>;
   private readonly rows: Record<'mid' | 'great' | 'fine', Row>;
   // The light on the row in hand, and that which comes to a wall on it; red, green and blue.
@@ -44,7 +46,9 @@ export class Raised {
     const [a, b, c, d, e] = [lamps, here, wallLamps, of.beside(here), small.blurred(12.8)]
       .map(field => new Coarse(field, by, wide));
     this.light = { lamps: a!, here: b!, wallLamps: c!, wallHere: d!, close: e! };
-    if (of.moon) { this.moon = new Coarse(of.moon, by, wide); }
+    this.moon = of.moon.map(({ field, colour, stained }) =>
+      ({ light: new Coarse(field, by, wide), colour, over: stained ? 0.6 : 0 }));
+    this.rooms = new RoomRow(of.sheet);
     this.grains = { mid: Grain.of(unit, 9), great: Grain.of(unit * 3, 10), fine: Grain.of(unit / 4, 11) };
     this.rows = { mid: new Float32Array(wide), great: new Float32Array(wide), fine: new Float32Array(wide) };
     this.lit = new Float32Array(wide * 3); this.wallLit = new Float32Array(wide * 3);
@@ -104,21 +108,27 @@ export class Raised {
     const { light, lit, wallLit, of: { sheet: { wide, open, stone: { air, lamp } }, shade, land, things: { paint },
       walls: { high, far: { at: far } } } } = this, { lantern } = Raised;
     const [a, b, c, d] = [light.lamps.read(y), light.here.read(y), light.wallLamps.read(y), light.wallHere.read(y)];
-    const moon = this.moon?.read(y), { colour } = Moonlight, { at: floor } = open, { at: cast } = shade.cast,
-      { band } = this;
+    const { at: floor } = open, { at: cast } = shade.cast, { band, rooms } = this;
+    rooms.read(y);
+    for (const { light: moon } of this.moon) { moon.read(y); }
     for (let x = 0, s = y * wide; x < wide; x++, s++) {
       // The floor has its own light, a wall what comes to it, and a thing the more of the two.
       const thing = paint[s * 4 + 3]! > 0.5, under = floor[s]! > 0;
       if (!under && !high[s] && far[s]! > band && !(land && thing)) { continue; }
       if (under || thing) {
-        const dark = 1 - 0.6 * cast[s]!, night = moon ? moon[x]! : 0;
+        const dark = (1 - 0.6 * cast[s]!) * rooms.floor[x]!;
         for (let i = 0, p = x * 3; i < 3; i++, p++) {
-          lit[p] = Raised.eased(air[i]! * dark + a[x]! * lamp[i]! + b[x]! * lantern[i]! + night * colour[i]!);
+          lit[p] = air[i]! * dark + a[x]! * lamp[i]! + b[x]! * lantern[i]!;
+          // What comes through coloured glass is seen in place of so much of the light that is there.
+          for (const { light: { row }, colour, over } of this.moon) {
+            lit[p] = lit[p]! * (1 - over * row[x]!) + row[x]! * colour[i]!;
+          }
+          lit[p] = Raised.eased(lit[p]!);
         }
       }
       if (under && !thing && !high[s]) { continue; }
       for (let i = 0, p = x * 3; i < 3; i++, p++) {
-        wallLit[p] = Raised.eased(air[i]! + c[x]! * lamp[i]! + d[x]! * lantern[i]!);
+        wallLit[p] = Raised.eased(air[i]! * rooms.wall[x]! + c[x]! * lamp[i]! + d[x]! * lantern[i]!);
       }
     }
   }
@@ -190,28 +200,29 @@ export class Raised {
     const { rgba } = this;
     rgba[q] = r; rgba[q + 1] = g; rgba[q + 2] = b; rgba[q + 3] = 255;
   }
-  // The windows of a house that are seen from without.
+  // The windows that are seen from without.
   private pane(q: number, wall: number, x: number, below: number): void {
-    const { cut, rgba, of: { house, outside: { deep } } } = this;
-    if (!house?.outside(wall, x, (below + cut) / (deep + cut))) { return; }
-    rgba[q] = house.rgb[0]!; rgba[q + 1] = house.rgb[1]!; rgba[q + 2] = house.rgb[2]!;
+    const { cut, rgba, of: { panes, outside: { deep } } } = this;
+    if (!panes?.outside(wall, x, (below + cut) / (deep + cut))) { return; }
+    rgba[q] = panes.rgb[0]!; rgba[q + 1] = panes.rgb[1]!; rgba[q + 2] = panes.rgb[2]!;
   }
   private wall(s: number, [x, y]: readonly [number, number], high: number): void {
     const { top, rows, wallLit,
-      of: { walls, house, sheet: { wide, unit, open, cave, wall: { tall }, stone: { rock, face } } } } = this;
+      of: { walls, house, panes, sheet: { wide, unit, open, cave, wall: { tall }, stone } } } = this;
     const from = Math.max(0, y - high), under = y + 1 < walls.far.tall ? walls.high[s + wide]! : 0;
     // Where it slopes, the top of it is seen and no face.
     const slope = under ? Math.min(6, Math.abs(high - under)) : 0,
       course = Math.max(3, Math.floor(unit * tall / 3));
     // It is seen from without where no floor is before it.
     const without = walls.before[s] || (!under && (open.at[s + wide] ?? 0) <= 0.5);
-    const glass = house !== undefined && (house.side(s) ?? 3) !== 3;
+    const glass = panes !== undefined && (panes.side(s) ?? 3) !== 3;
     const above = s >= wide ? open.at[s - wide]! : 0, lip = 1 + 0.35 * Math.max(0, above - open.at[s]!);
+    const own = this.rooms.faces[Math.floor(x / unit)], face = own?.face ?? stone.face, { rock } = stone;
     const grain = rows.mid[x]! * 0.5 + rows.great[x]! * 0.5, rough = 0.84 + 0.3 * rows.fine[x]!;
     for (let k = Math.min(y, top[x]! - 1); k >= from; k--) {
       const z = y - k, q = (k * wide + x) * 4, l = x * 3;
       if (high - z <= slope) {
-        if (glass) { house!.above(s); this.put(q, house!.rgb[0]!, house!.rgb[1]!, house!.rgb[2]!); continue; }
+        if (glass) { panes!.above(s); this.put(q, panes!.rgb[0]!, panes!.rgb[1]!, panes!.rgb[2]!); continue; }
         const tone = (1.18 + 0.28 * grain) * lip;
         this.put(q, rock[0] * tone * (0.72 + 0.28 * wallLit[l]!), rock[1] * tone * (0.72 + 0.28 * wallLit[l + 1]!),
           rock[2] * tone * (0.72 + 0.28 * wallLit[l + 2]!));
@@ -222,14 +233,15 @@ export class Raised {
         this.pane(q, s, x, 1 - z);
         continue;
       }
-      if (house) {
-        house.inside(s, x, z / high);
-        const dim = 0.96 * (0.5 + 0.5 * Math.min(1, z * 1.6 / (unit * tall))), [r, g, b] = house.rgb;
-        if (house.glows) { this.put(q, r!, g!, b!); }
-        else { this.put(q, r! * dim * wallLit[l]!, g! * dim * wallLit[l + 1]!, b! * dim * wallLit[l + 2]!); }
+      const pane = panes?.inside(s, x, z / high);
+      if (pane && panes!.glows) { this.put(q, panes!.rgb[0]!, panes!.rgb[1]!, panes!.rgb[2]!); continue; }
+      if (house || pane) {
+        if (!pane) { house!.inside(s, x, z / high); }
+        const dim = 0.96 * (0.5 + 0.5 * Math.min(1, z * 1.6 / (unit * tall))), [r, g, b] = (pane ? panes : house)!.rgb;
+        this.put(q, r! * dim * wallLit[l]!, g! * dim * wallLit[l + 1]!, b! * dim * wallLit[l + 2]!);
         continue;
       }
-      const brick = cave ? 1 : this.brick(x, z, course, 0.74);
+      const brick = cave ? 1 : own?.plain ? RoomRow.plaster(z / high) : this.brick(x, z, course, 0.74);
       const tone = 0.86 * rough * brick * (0.46 + 0.54 * Math.min(1, z * 1.25 / (unit * tall)));
       this.put(q, face[0] * tone * wallLit[l]!, face[1] * tone * wallLit[l + 1]!, face[2] * tone * wallLit[l + 2]!);
     }

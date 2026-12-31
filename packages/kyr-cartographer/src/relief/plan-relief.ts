@@ -7,8 +7,9 @@ import { HouseWalls } from './house-walls';
 import { Land } from './land';
 import { Lamplight } from './light';
 import { Marks, type Wet } from './marks';
-import { Moonlight } from './moonlight';
+import { Moonlight, type Fallen } from './moonlight';
 import { Outside } from './outside';
+import { Panes } from './panes';
 import { Raised } from './raised';
 import { Shade } from './shade';
 import { Sheet } from './sheet';
@@ -40,7 +41,8 @@ export class PlanRelief {
   readonly lamplight: Lamplight;
   // Of a house that is lived in: how its walls look within, and the night's light through its windows.
   readonly house?: HouseWalls;
-  readonly moon?: Field;
+  readonly panes?: Panes;
+  readonly moon: readonly Fallen[];
   private share?: Field;
   // unit: how many points a square is across, a whole number.
   constructor(readonly plan: FloorPlan, unit: number) {
@@ -62,8 +64,8 @@ export class PlanRelief {
     }
     this.shade = new Shade(sheet, this.things, this.small, this.walls);
     if (plan.shapes?.theme === 'manor') { this.house = new HouseWalls(sheet); }
-    const moon = Moonlight.of(sheet, this.small);
-    if (moon) { this.moon = moon; }
+    if (plan.shapes?.windows?.length) { this.panes = new Panes(sheet); }
+    this.moon = Moonlight.of(sheet, this.small);
     this.lamplight = new Lamplight(sheet, this.small);
     this.lamps = this.lamplight.of(lamps);
     if (wet?.lava.at.some(v => v > 0)) { this.lamps.more(wet.lava.blurred(fine * 1.2), 1.1); }

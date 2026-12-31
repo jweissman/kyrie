@@ -7,6 +7,7 @@
     "test/shut-ways.test.ts": 160,
     "test/plan-relief.test.ts": 137,
     "test/walked.test.ts": 120,
+    "test/stand.test.ts": 200,
     "test/plan-built.test.ts": 8
   }
 }

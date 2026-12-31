@@ -3222,6 +3222,7 @@
     "test/narrator-books.test.ts": 98000,
     "test/structures-drawn.test.ts": 3000,
     "test/tide-bell.test.ts": 4500,
-    "test/smiths-beat.test.ts": 3500
+    "test/smiths-beat.test.ts": 3500,
+    "test/abbeys-stood.test.ts": 28400
   }
 }

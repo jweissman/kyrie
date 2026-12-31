@@ -1,4 +1,4 @@
-import type { Structure, StructureThing } from './structure-types';
+import type { Structure, StructureFinish, StructureThing } from './structure-types';
 
 // What a plan is asked for by, and what comes back. Plain values, both ways: whoever asks says what rooms there are,
 // what each is for and what joins them; the plan says where every wall, corridor, door and stair of them lies, by the
@@ -54,6 +54,8 @@ export interface PlanRoom {
   outline: Point[]; head: Side;
   // What is cut out of the middle of it, a room that goes round something.
   hole?: readonly Point[];
+  // What it is finished in, where that is not as the rest is.
+  finish?: StructureFinish;
 }
 // The squares a way goes over, the first in one room and the last in the other; and those where it goes over another.
 // open: which side it goes on to, where what it comes to is not known and it is drawn no farther (PlanKnown).
@@ -77,10 +79,12 @@ export interface PlanLeaving {
 // room: none, where it stands outside.
 export interface PlanFixture { kind: StructureThing; room?: string; at: Box; facing: Side; of?: string }
 // A window of a room, in the middle of so much of its wall, on a side of it.
-export interface PlanWindow { room: string; at: Point; side: Side; wide: number }
+// stained: of many colours.
+export interface PlanWindow { room: string; at: Point; side: Side; wide: number; stained?: true }
 // What a building is that was not laid in squares but told as a record (StructurePlan): what it is of, what land it
 // stands in, and what lies on its floors.
-export type PlanShapes = Pick<Structure, 'theme' | 'land' | 'wall' | 'thick' | 'foot' | 'tiers' | 'marks' | 'worn' | 'breaches'> & {
+export type PlanShapes = Pick<Structure, 'theme' | 'land' | 'wall' | 'thick' | 'foot' | 'tiers' | 'marks' | 'worn' | 'breaches'
+  | 'yards'> & {
   // The windows of a house, which are worked out from it (StructureWindows).
   windows?: readonly PlanWindow[];
   // The ways out of it that its land is seen by, each where it opens and to which side: those alone, while there is

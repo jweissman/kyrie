@@ -40,28 +40,30 @@ export class StructurePlan {
   }
   private plan(): FloorPlan {
     const { record, ground: { width, height } } = this,
-      { theme, land, wall, thick, foot, tiers, worn, marks, breaches } = record;
+      { theme, land, wall, thick, foot, tiers, worn, marks, breaches, yards } = record;
     const joined = record.ways.filter(w => this.rooms.has(w.a) && w.b !== undefined && this.rooms.has(w.b));
     const windows = StructureWindows.of(record, this.floor).map(w => ({ ...w, room: this.called(w.room) }));
     const ways = joined.map(w => this.way(w)), rooms = [...this.rooms.values()];
     return { width, height, made: record.made, rooms, ways, doors: joined.flatMap((w, i) => this.door(w, ways[i]!)),
       leaving: record.ways.filter(w => !joined.includes(w)).flatMap(w => this.leaving(w)),
       fixtures: record.fixtures.flatMap(f => this.fixture(f)), floor: this.lying(rooms, ways), from: [0, 0],
-      shapes: { theme, land, marks: this.floor ? [] : marks, ...wall !== undefined && { wall }, ...thick !== undefined
+      shapes: { theme, land: this.floor < 0 ? 'under' : land, marks: this.floor ? [] : marks, ...wall !== undefined && { wall }, ...thick !== undefined
         && { thick },
         ...foot !== undefined && { foot }, ...worn !== undefined && { worn },
         ...windows.length && { windows },
-        ...!this.floor && { ...tiers && { tiers }, ...breaches && { breaches } } } };
+        ...!this.floor && { ...tiers && { tiers }, ...breaches && { breaches },
+          ...yards && { yards: yards.map(y => ({ ...y, by: y.by.map(id => this.called(id)) })) } } } };
   }
   private called(id: string): string { return this.names.rooms?.get(id) ?? id; }
   private known(id: string): string { return this.names.ways?.get(id) ?? id; }
-  private room({ id, was, use = was, outline, hole }: StructureRoom): PlanRoom {
+  private room({ id, was, use = was, outline, hole, finish }: StructureRoom): PlanRoom {
     const [left, top, right, foot] = StructurePlan.reach(outline), [x, y] = [Math.floor(left), Math.floor(top)];
     const at: Box = [x, y, Math.ceil(right) - x, Math.ceil(foot) - y];
     const square = outline.length === 4 && !hole
       && outline.every(p => [x, x + at[2]].includes(p[0]) && [y, y + at[3]].includes(p[1]));
     return { id: this.called(id), use: use === 'garden' || use === 'rest' ? 'plain' : use, at, head: 3,
       shape: square ? 'square' : 'cut', outline: [...outline], ...hole && { hole },
+      ...finish && { finish },
       squares: this.ground.squares(at).filter(s => PlanWalls.holds(outline, ...this.middle(s))
         && !(hole && PlanWalls.holds(hole, ...this.middle(s)))) };
   }
@@ -142,12 +144,13 @@ export class StructurePlan {
     return kind === 'door' || kind === 'gate' || kind === 'arch';
   }
   // A way out of the building, or to another floor of it, from the room of this floor that it is in.
-  private leaving({ id, a, b, kind, mouth, state }: StructureWay): PlanLeaving[] {
-    const { ground, on, record } = this, here = this.rooms.has(a) ? a : b, room = here === undefined ? undefined
-      : this.rooms.get(here);
+  private leaving(way: StructureWay): PlanLeaving[] {
+    const { id, a, b, kind, mouth, state, down } = way, { ground, on, record } = this;
+    const here = this.rooms.has(a) ? a : b, room = here === undefined ? undefined : this.rooms.get(here);
     if (!room) { return []; }
     const own = here === a ? mouth[0]! : mouth.at(-1)!, open = this.over(own), there = here === a ? b : a;
     const level = there === undefined ? this.floor : record.rooms.find(r => r.id === there)?.floor ?? 0;
+    if (down !== undefined) { return [this.stairs(way, room.id, level > this.floor, down)]; }
     const out = [...open].sort((p, q) => p[1] - q[1]).flatMap(([s]) => on.get(s) !== here ? [] : Ground.sides
       .flatMap(side => { const n = ground.next(s, side); return open.has(n) && !on.has(n) ? [{ n, side }] : []; }))[0];
     if (!out) { throw new Error(`${record.id}: ${id} does not open out of ${here}`); }
@@ -155,6 +158,13 @@ export class StructurePlan {
       mouth: [own], ...StructurePlan.hangs(kind) && { door: kind },
       ...state && state !== 'hidden' && { shut: state === 'locked' ? state : 'barred' },
       ...level === this.floor ? { goes: 'out', by: 'passage' } : { goes: level > this.floor ? 'up' : 'down', by: 'stair' } }];
+  }
+  // A stair in the floor of a room, down out of it or up into it.
+  private stairs({ id, mouth, state }: StructureWay, room: string, up: boolean, down: Side): PlanLeaving {
+    const line = mouth[up ? mouth.length - 1 : 0]!, [x, y, r, f] = StructurePlan.reach(line);
+    return { id: this.known(id), room, at: [x, y, r - x, f - y], side: up ? Ground.back(down) : down, inside: true,
+      goes: up ? 'up' : 'down', by: 'stair', mouth: [line],
+      ...state && state !== 'hidden' && { shut: state === 'locked' ? state : 'barred' } };
   }
   private fixture({ id, kind, room, at, facing }: StructureFixture): PlanFixture[] {
     const of = room === undefined ? undefined : this.rooms.get(room);

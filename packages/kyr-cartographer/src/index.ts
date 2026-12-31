@@ -12,8 +12,11 @@ export { PlanWalked } from './plan-walked';
 export { PlanWalls, type Mouth } from './plan-walls';
 export { PlanInk, type InkAsked, type InkMarks } from './ink/plan-ink';
 export type { InkName } from './ink/ink-names';
+export type { Piece } from './room-uses';
 export { PlanRelief, type Picture } from './relief/plan-relief';
 export { StructurePlan, type StructureAsked } from './structure-plan';
+export { StructureStood } from './stand/structure-stood';
+export type { AskedStandRoom, AskedStandWay, Laid, StandAsked } from './stand/stood-asked';
 export { StructureWalked, type WalkedStructure } from './structure-walked';
 export type { Structure, StructureFixture, StructureLand, StructureMark, StructureRoom, StructureTheme, StructureThing,
-  StructureUse, StructureWay } from './structure-types';
+  StructureFinish, StructureUse, StructureWay } from './structure-types';

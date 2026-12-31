@@ -1112,7 +1112,23 @@ Feature: Dungeons and sites
       last resort, stairs that come up where they went down. The sketch stood 23 of 24 up, with 21 of 917 ways not
       drawn. Acceptance: over 200 keys each, every ground floor passes OR-13988, and somebody shown the plans in grey
       names the kind
-    Status: open (30 Dec)
+    Status: open (30 Dec). The abbey is OR-13878; the castle, the campus and the town are still to do
+    When: gamma, Instruments
+
+  @OR-13878 @P1 @requirement
+  Scenario: An abbey is laid out as itself
+    Wanted: "Keep metric geometry and graphical realization downstream of the authoritative topology" | the owner, 30
+      December (asks/2026-12-30-a-pattern-language-for-architecture.md; DR-670)
+    How: rooms that belong together are stood up together: four walks about a garth, two houses with the church between
+      them, a garden with terraces over it, a court with its ranges, a gatehouse in the front. A passage is the last
+      resort. Each kind of room has its own floor and walls. Acceptance: over 200 keys every room and way is there,
+      true by OR-13988 on the ground and under it, and no passage is longer than 16 squares
+    Spec: test/abbeys-stood.test.ts
+    In: an abbey stood up from its rooms and what joins them
+    Test: has every room and every way, by two hundred keys, and no passage that goes far
+    Status: closed (31 Dec, plans-abbey): packages/kyr-cartographer/src/stand stands it up, told of each role by
+      data/generation/stands.json; 200 of 200, the longest of them in a sixth of a second. One is kept as a
+      record (packages/kyr-cartographer/test/structures/abbey.json), and nobody can go there until a story has it
     When: gamma, Instruments
 
   @OR-13992 @P1 @requirement
