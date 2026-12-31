@@ -34,12 +34,16 @@ export class Keepers {
   }
   // The bands standing able at a place, none of the company's own, nor peaceable: where each is asked only of those
   // standing there (Nearby.standing; every band of the world had been asked after for every place weighed, some 440
-  // questions a still turn of the golden walk: OR-8596).
+  // questions a still turn of the golden walk: OR-8596). Nor one the company does not see there (its author's Seen
+  // when): it does nothing to them, and is no word of the page's. The bailiff's men stand on a village's green unseen
+  // until she is challenged, and a commoner with a friend down was told for fifteen pages that they held the way to its
+  // priest, across the green she had hired him on (OR-14039).
   static bands(campaign: Pick<CampaignView, 'world' | 'playerActor' | 'readout'>, place: string): string[] {
     const w = campaign.world, ours = new Set([campaign.playerActor, ...campaign.readout.partyIds]);
     const { inhabitants } = campaign.readout;
     const here = [...Nearby.standing(w, place)].filter(g => Object.hasOwn(inhabitants, g) && !ours.has(g)
-      && w.one('at', g) === place && w.test(ModuleWriter.call('able', g)) && !this.peaceable(w, [g]));
+      && w.one('at', g) === place && w.test(ModuleWriter.call('able', g)) && !this.peaceable(w, [g])
+      && this.seen(campaign, g));
     // In the order the world keeps its bands.
     return here.length < 2 ? here : Object.keys(inhabitants).filter(g => here.includes(g));
   }
@@ -52,6 +56,9 @@ export class Keepers {
   // Whether any band has, anywhere: none has, most often.
   static turned({ world: w }: Pick<CampaignView, 'world'>): boolean {
     return w.relates('sentBack') && w.related('sentBack').length > 0;
+  }
+  private static seen({ world: w, playerActor }: Pick<CampaignView, 'world' | 'playerActor'>, who: string): boolean {
+    return !playerActor || !w.relates('sees') || w.test(ModuleWriter.call('sees', playerActor, who));
   }
   private static peaceable(w: At['world'], who: Call['args']): boolean {
     return w.relates('peaceable') && w.test(ModuleWriter.call('peaceable', ...who));

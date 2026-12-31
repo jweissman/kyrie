@@ -6,7 +6,7 @@ import type { CreatureStore } from '../../src/creature-store';
 // run, P94, P104-109): Aled down and bound in the mill's cellar, the way to a healer went up through the yard, past
 // Captain Morrow ("A fight: beyond you"), and the gold led up to him, back down, and up again. The way to a bed into
 // such a band is no step of the care's: what stands is said.
-const mill = (keeper: boolean, more = '') => `
+const mill = (keeper: boolean, more = '', seen = '') => `
   Place town "Hythe" is settlement.
   Place green "the green" is room within town outdoors.
   Place yard "the yard" is room outdoors.
@@ -14,7 +14,7 @@ const mill = (keeper: boolean, more = '') => `
   Passage road "the ford road" is road between green and yard taking 10 minutes.
   Passage steps "the stone steps" is path between yard and cellar.
   ${keeper ? `Person rook "Captain Rook, a sell-sword" at yard { Role "a sell-sword". Ancestry human. Calling warrior.
-    Level 8. Temperament territorial. Lair yard. }` : ''}
+    Level 8. Temperament territorial. Lair yard. ${seen} }` : ''}
   ${more}
   Company party "You" of 2 at ${more ? 'stair' : 'cellar'}.
   Initially Set quantity(party, rations) to 0.
@@ -68,6 +68,12 @@ describe('one of the company down, the way to a healer past a band', () => {
     expect(t.gold).toEqual([]);
     expect(t.glance.continuance).toEqual({ kind: 'frontier', need: true,
       said: 'Thea is down, and the way to a healer lies through the yard, past Captain Rook.' });
+  });
+  // Nor is one the company cannot see said to hold it: the bailiff's men, who stand on Fieldkeep's green unseen until
+  // she is challenged, had kept kite's commoner from its priest for fifteen pages (OR-14039).
+  it('is carried on where the band is one that the company does not see', async () => {
+    const t = await bound(true, '', mill(true, '', 'Seen when not at(rook, yard).'));
+    expect(t.gold.map(a => a.label)).toEqual([expect.stringMatching(/yard/)]);
   });
   // The band two rooms on, on the way to a healer only told of: only the next room was read, and a commoner on kite was
   // led out of Rosemound by the road to Fieldkeep, whose yard is held, stopped upon it, and led there again (OR-14038).
