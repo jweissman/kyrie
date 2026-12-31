@@ -4121,7 +4121,7 @@ naming an element or a giver. The lead's builder's call, and can be taken back.
 Source: doc/design/2026-12-29-what-spreads.md. Adds to: DR-580. Capability: III-simulation/elements-spread.feature.
 Rows: OR-13580.
 
-### DR-587 · Whoever would have a name has one: the kinds that think, and a beast that is somebody's · 2026-12-29
+### DR-587 · Whoever would have a name has one: the kinds that think, and a beast that is somebody's · 2026-12-29 · active
 
 The owner: "many intelligent monster races (all fey, dragons, celestials, demons etc) at least _some_ beasts (familiars,
 but also just summoned and domesticated ones in particular) should have proper names (not just "Pseudodragon 1")". How it

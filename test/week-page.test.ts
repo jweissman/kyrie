@@ -43,6 +43,16 @@ describe('a week beside another', () => {
       ['4.0 s', '8.0 s', '6.0 s, its own runners\'', 'better by 50%', '']);
   });
   test('a share moves by points', () => { expect(Page.cells('undertakings lost (%)')[3]).toBe('better by 8 points'); });
+  test('what moved inside its own nights is no news, and what came out of them is', () => {
+    const nights = [['2026-12-22', 7], ['2026-12-23', 9], ['2026-12-24', 11]] as const;
+    const worse = (entered: number) => {
+      const read = [...nights, ['2026-12-29', entered] as const].map(([day, n]) => Page.night(day, { entered: n }));
+      const weeks = Weeks.of(read, Page.rows).map(week => ({ week })).reverse();
+      return WeekPage.page('2026-12-28', weeks).filter(l => l.startsWith('- five outings'));
+    };
+    expect(worse(7.5)).toEqual([]);
+    expect(worse(6)).toEqual(['- five outings enter 6 adventures, from 9']);
+  });
   test('what climbed in a month and by little in the week is named at the top as drifting', () => {
     const lines = Page.lines(), at = lines.findIndex(l => l.startsWith('**Drifting'));
     expect(lines.slice(at + 2, at + 4)).toEqual(['- the game holds 290 MB once begun, from 200 MB', '']);

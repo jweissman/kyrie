@@ -71,6 +71,11 @@ if [ -f ratchets.json ]; then
   # the knowledge door …) written again from the tree as rebased, so a key both sides lowered holds the code's reading.
   bun scripts/ratchets.ts update || { echo "RATCHET MEASUREMENT WENT BACK"; exit 5; }
   git diff --quiet ratchets.json || git commit -q -m "Measure ratchets after the rebase" ratchets.json
+  # The names haystack holds us to: a proved scenario reworded is another name, and hs gives no reading of the register
+  # while its census asks for the old one (OR-14096). A row gone is not let go here, and hs says so.
+  bun scripts/haystack-census.ts --write > /dev/null || echo "THE HAYSTACK CENSUS WAS NOT WRITTEN"
+  git diff --quiet ratchets/haystack-census.json \
+    || git commit -q -m "The names haystack holds, after the rebase" ratchets/haystack-census.json
   # What the branch holds weaker than main: told, never a bar (a branch rebased by hand meets no merge to read it).
   bun scripts/ratchets.ts loosened origin/main
   # Those it cannot (the walks: quality, quantity …), where both sides moved a key: the command, for a person or CI.

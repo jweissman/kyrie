@@ -66,7 +66,13 @@ Feature: Documentation and the register
       (asks/2026-12-31-short-readings-and-packages.md, DR-679)
     How: the provider gives the rulings, with their state and what replaced them; and worktree.sh leaves a new tree with the
       last reading of the commit it was made from
-    Status: open (31 Dec)
+    Status: closed (31 Dec): the provider gives the 646 rulings, each with its title, its state, what replaced it, its line
+      and as much of its words as a screen holds; worktree.sh runs `hs verify` (3 s) at its end; and the census of names
+      is written again at every landing (scripts/landing/rebase-register.sh), since a proved scenario reworded had left
+      `hs` with no reading on main
+    Spec: test/small/haystack-census.test.ts
+    In: what haystack is told
+    Test: of a ruling: its title, how it stands, what replaced it, and its words as far as a screen of them
     When: M22-beta, Instruments
 
   @OR-14098 @P3 @requirement

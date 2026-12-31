@@ -229,6 +229,7 @@
     "test/small/broken-is-said-so.test.ts": 35,
     "test/small/broken-night.test.ts": 740,
     "test/small/brought-as-asked.test.ts": 305,
+    "test/small/brought-out.test.ts": 87,
     "test/small/budget-fought-where.test.ts": 80,
     "test/small/building-records.test.ts": 1,
     "test/small/bundle-fresh.test.ts": 524,
@@ -694,6 +695,7 @@
     "test/small/hands-from-afar.test.ts": 1208,
     "test/small/harm-ahead.test.ts": 1235,
     "test/small/harm-triggers-installed.test.ts": 77,
+    "test/small/haystack-census.test.ts": 10,
     "test/small/haystack.test.ts": 419,
     "test/small/hazard-not-first.test.ts": 212,
     "test/small/heads-file.test.ts": 1,
@@ -1350,6 +1352,7 @@
     "test/small/sound-carries.test.ts": 1746,
     "test/small/sound.test.ts": 373,
     "test/small/source-links.test.ts": 2,
+    "test/small/spared-uses.test.ts": 57,
     "test/small/spec-citers.test.ts": 29,
     "test/small/spec-horizons.test.ts": 171,
     "test/small/spec-play-claims.test.ts": 61,
@@ -1609,8 +1612,6 @@
     "test/small/writers.test.ts": 101,
     "test/small/yard.test.ts": 719,
     "test/small/zx-depth-said.test.ts": 9,
-    "test/small/zx-light.test.ts": 105,
-    "test/small/brought-out.test.ts": 87,
-    "test/small/spared-uses.test.ts": 57
+    "test/small/zx-light.test.ts": 105
   }
 }

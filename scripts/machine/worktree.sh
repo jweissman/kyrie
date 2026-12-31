@@ -38,4 +38,8 @@ flock -u 8
 # The generated files, where bun install did not write them: it skips the postinstall when nothing changed (OR-7780).
 (cd "$P" && { [ -f data/generation/formulas.generated.json ] || bash scripts/bootstrap-artifacts.sh > /dev/null; })
 "$here/cache-seed.sh" in "$P"
+# The register read once by haystack, so that a row or a ruling is asked for by its name there (hs show OR-13905, hs info
+# DR-676) and no page of them is printed: until then hs finds no such item (OR-14096). Three seconds; its verdict is not
+# asked here, and a machine without hs goes without.
+(cd "$P" && command -v hs > /dev/null && timeout 60 hs verify > /dev/null 2>&1) || true
 if [ -n "${FULL:-}" ]; then echo "$P (full)"; else echo "$P (without assets/)"; fi

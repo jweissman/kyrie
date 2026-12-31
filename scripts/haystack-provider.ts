@@ -6,6 +6,7 @@ import { FeatureMap } from './feature-map';
 import { FeatureCoverage } from './features/coverage';
 import { FeatureFiles } from './features/file';
 import { RegisterTickets, type Row } from './register-tickets';
+import { Rulings } from './rulings';
 type Capability = {
   id: string; // authored and stable
   title?: string;
@@ -101,7 +102,15 @@ const rows: Item[] = bronze.rows.map(row => {
 const delivered: Item[] = bronze.files.flatMap(file => file.scenarios.filter(s => FeatureFiles.met(s) && !s.id)
   .map(s => ({ id: Provider.pin(file.capability, s), what: s.title, state: 'closed', kind: 'requirement',
     capability: file.capability })));
-const items = [...rows, ...new Map(delivered.map(item => [item.id, item])).values()];
+// The standing rulings, each by its number: settled where it binds or was met, held where it waits to be built.
+const rulings: Item[] = Rulings.all().map(r => {
+  const said = [r.state, r.besides, r.by && `by ${r.by}`].filter(Boolean).join(' ');
+  return { id: r.id, what: `${r.title} | ${said}${r.text ? `: ${r.text}` : ''}`,
+    state: r.state === 'held' || r.state === 'next' ? 'held' : 'closed', kind: 'ruling', said,
+    ...r.section ? { section: r.section } : {}, ...r.date ? { date: r.date } : {}, file: Rulings.file, line: r.line,
+    source: Rulings.file };
+});
+const items = [...rows, ...new Map(delivered.map(item => [item.id, item])).values(), ...rulings];
 
 const proofContext = {
   quarantine: FeatureCoverage.quarantined(RegisterTickets.root),

@@ -125,9 +125,11 @@ export class WeekPage {
     return ['', `### ${title}`, '', this.line(head), this.line(head.map(() => '---')), ...rows.map(r => this.line(r))];
   }
   private static line(cells: readonly string[]): string { return `| ${cells.join(' | ')} |`; }
-  // What moved most, in sentences, as the health screen says it.
+  // What moved most, in sentences, as the health screen says it: only what came out of all that last week's nights ran
+  // between, since a number that moved within them is no news (the lead, 31 December, of "five outings enter 7.5
+  // adventures, from 9").
   private static most(now: Week | undefined, last: Week | undefined, far: Week | undefined): string[] {
-    const moved = now && last ? Weeks.moved(last, now) : [];
+    const moved = now && last ? Weeks.moved(last, now).filter(m => this.beyond(m)) : [];
     return [...this.list('Better', moved.filter(m => m.better).slice(0, 3)),
       ...this.list('Worse', moved.filter(m => !m.better).slice(0, 3)),
       ...this.list('Drifting: worse than four weeks ago, by little a week', this.drifting(now, far))];
@@ -137,9 +139,9 @@ export class WeekPage {
   }
   // Worse by a tenth and more than it was four weeks ago, and beyond all that week's nights ran between.
   static drifting(now: Week | undefined, far: Week | undefined): Move[] {
-    return now && far ? Weeks.moved(far, now)
-      .filter(m => !m.better && (m.now.median > m.was.most || m.now.median < m.was.least)) : [];
+    return now && far ? Weeks.moved(far, now).filter(m => !m.better && this.beyond(m)) : [];
   }
+  private static beyond({ was, now }: Move): boolean { return now.median > was.most || now.median < was.least; }
   static page(monday: string, columns: readonly Column[], walks?: readonly Walk[]): string[] {
     const [now, last, far] = columns.map(c => c.week), head = ['', 'This week', 'Last week', 'Four weeks ago'];
     return [`# The week from ${monday}, beside the last and the one four weeks ago`, '',

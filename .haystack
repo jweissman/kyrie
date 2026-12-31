@@ -2,6 +2,8 @@
 # the census of its IDs. hs provider check --name native checks it; hs adopt parity compares it with the native gate.
 [register]
 sources = ["provider:native"]
+# hs's own words, and ours for a standing ruling (doc/DECISIONS.md, scripts/rulings.ts): `hs info DR-676`.
+kinds = ["initiative", "defect", "requirement", "direction", "support", "feature", "debt", "ruling"]
 
 [atlas]
 source = "provider:native"
