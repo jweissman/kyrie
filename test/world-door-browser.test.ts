@@ -41,6 +41,25 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('a world chosen at the door', () => 
       await page.close();
     }, 120000);
   }
+  // Its first page painted, every lens out: four rows, the last of them the turn to the rest, which had been drawn in
+  // the Spectrum alone, the act that gave it its place had by no row of the page (OR-13763).
+  for (const size of [{ width: 1280, height: 800 }, { width: 390, height: 844 }]) {
+    it(`turns to the rest of its first place by a row of the painted page, at ${size.width} by ${size.height}`, async () => {
+      const { page, driver, errors } = await MonoBrowser.page(browser, size, { site, query: '?campaign=tethys&render=painted' });
+      const rows = page.locator('.world-page .choice-row');
+      await rows.first().waitFor({ timeout: 100000 }); await driver.settle();
+      const labels = () => rows.evaluateAll(all => all.map(e => e.querySelector('.row-label')?.textContent?.trim() ?? ''));
+      const first = await labels();
+      expect([first.length, first.at(-1)]).toEqual([4, 'Something else…']);
+      expect(first.some(l => l.startsWith('Cut the clamp'))).toBe(false);
+      await rows.last().click(); await driver.settle();
+      const then = await labels();
+      expect(then.length).toBeLessThanOrEqual(4);
+      expect(then.some(l => l.startsWith('Cut the clamp'))).toBe(true);
+      expect(errors).toEqual([]);
+      await page.close();
+    }, 180000);
+  }
   // Chosen again (OR-8618, the owner, 15 December: Tethys "just took me into westernesse"): its own kept game is taken
   // up at once, and a game kept at its address of another world is never continued there, nor this game's title shown.
   it('takes its own kept game up again, and never one of another world', async () => {

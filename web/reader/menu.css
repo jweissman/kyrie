@@ -176,6 +176,11 @@
 /* The map's menu is rows, not a numbered list (a stray "1." stood before Put away the map). */
 .map-menu { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--row-gap); }
 .map-menu > li { list-style: none; }
+/* Why a place cannot be set out for now is said whole under the row's words, on as many lines as it needs: beside them, a
+   long one had been dropped, and the row had looked as if it could be pressed (OR-13928). */
+:root :is(.shell, .field-map) .map-menu .choice-row.choice-row.shut { display: block; }
+:root :is(.shell, .field-map) .map-menu .choice-row.choice-row.shut > :is(.row-label, .why.why) { display: block; white-space: normal !important;
+  overflow: visible; text-wrap: pretty; }
 /* Rows in a list of acts, wherever the list stands (the notes, a journey, the ending, the map): no numerals, the rows' own
    gap, the width of the column (the owner, 17 November: an act that is not a full-width row is a P0). */
 ol.led { list-style: none; margin: 8px 0 0; padding: 0; display: grid; gap: var(--row-gap); }

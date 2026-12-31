@@ -61,8 +61,12 @@ export class TradeUse {
       food, ...led.map(l => l && l !== food?.command ? open.find(c => c.command === l && !this.sale(c)) : undefined)])]
       .filter((c): c is Choice => !!c);
   }
-  // A sale led to is Trade's own row, whose colour it bears: beside Trade it had stood in the talk twice.
-  private static sale(c: Choice): boolean { return Deals.schemas.includes(c.does ?? ''); }
+  // The one haggle over all a trader's wares (services.kyr).
+  static readonly haggle = 'haggle_wares';
+  // A sale led to is Trade's own row, whose colour it bears: beside Trade it had stood in the talk twice. So is a try
+  // at their prices, the first row there: led to for it, the company had it over the question it came with ("Haggle
+  // with Bask · unlikely · one try", 31 December).
+  private static sale(c: Choice): boolean { return c.does === this.haggle || Deals.schemas.includes(c.does ?? ''); }
   // Their care, and that of it the talk was opened for (sought): what the row they were turned to by named, till it is
   // had. The bed a level earned had led to was led for no more once they were spoken to, and stood on none of the
   // talk's six pages (OR-13384).
