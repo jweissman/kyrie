@@ -40,7 +40,7 @@ export class AimNeeds {
       // A way that will clear of itself is waited for somewhere else, as is said with it (threatened).
       ...c.lead.clears ? {} : { beyond: Guarded.hostile.bind(Guarded, c.campaign, c.here) },
       held: c.stand.stand.ways.some(w => !!w.guarded && w.to === c.lead.next[0]),
-      out() { return WalkRows.out(Itineraries.around(c.campaign)); } });
+      out: WalkRows.out.bind(WalkRows, Itineraries.around.bind(Itineraries, c.campaign)) });
     if (at?.out) { return AimAnswer.stands([Promotion.wayOut(at.out)], at.said); }
     return this.interim(c, at && !at.step ? { said: AimShutNow.threatened(c, at.said) } : at);
   }

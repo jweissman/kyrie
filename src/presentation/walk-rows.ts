@@ -31,8 +31,8 @@ export class WalkRows {
   private static long(d: Walk): boolean { return d.minutes > 10 && (!d.site || !!d.out); }
   // The walk out of the site the company stands in, by its rooms still open, as a row, whatever else the page has put
   // away while somebody warns the company off (Engaged.screen); none where it is not open.
-  static out(around: readonly Walk[]): Candidate | undefined {
-    const d = around.find(w => w.out);
+  static out(around: () => readonly Walk[]): Candidate | undefined {
+    const d = around().find(w => w.out);
     return d && { choice: `travel:${d.id}`, command: `travel:${d.id}`, label: `${this.towards(d)} ${d.name}`,
       kind: 'travel', whys: ['out'], order: 0, marks: [], minutes: d.minutes };
   }
