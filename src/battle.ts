@@ -179,7 +179,7 @@ export class Battle {
     if (automatic && !order) { return automatic; }
     const tactics = this.active?.tactics ?? this.company?.using(order);
     if (tactics && actor.team === 'fighters' && this.playerControls(actor.id)) {
-      const own = this.company ? SparedUses.by(this, this.personal()) : this.plain(this.personal());
+      const all = this.personal(), own = this.company || this.rehearsed ? SparedUses.by(this, all) : this.plain(all);
       return { ...tactics.choose(this.view, this.ungathered(own), order ?? this.company?.standing ?? 'strike') };
     }
     const intent = this.intents.get(actor.id);
