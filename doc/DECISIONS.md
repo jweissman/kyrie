@@ -5604,6 +5604,10 @@ The owner, 31 December: a wizard with a projectile, an area, an aura and a signa
   get the basics of motion and targeting down"): one very large hall, one mage, one dummy that takes blows, never dies and never
   strikes. It has walking, the view that follows, one bolt cast by itself, its range and its walls. It has no foe, level, charm
   or score. The second thing to stand in the hall comes when walking and hitting the dummy are a pleasure in themselves.
+- **The hall is a sandbox before it is a game** (the owner, 31 December, evening). E uses the one thing that is faced, or says a few
+  words of it; a passage leads on, by E or by walking into it; Space strikes. Loose things have the rules' own hit points for
+  what they are made of, and slide, spin, break and lie where they fell. What E does is said by the hall's own engine as a
+  plain value, so that a real scene of Kyrie's can answer it later. All of it is on fixed ticks, and ends the same twice.
 - **It stays small.** One builder, begun on Friday, 1 January. Beta's first hour goes before it wherever both want the same hands.
 
 Trade-off: a wizard who never runs out is not the books' wizard, so what the game finds of a spell's worth is its worth by the

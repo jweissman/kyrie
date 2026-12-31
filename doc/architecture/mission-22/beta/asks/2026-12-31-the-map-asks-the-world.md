@@ -14,9 +14,18 @@ Walking about the hall:
 
 > Maybe we could make the passage connect to other wings of the castle? Slowly start opening it up?
 
+Having walked about it for a while:
+
+> The left-right movement anim seems 2x as fast as it should be; the others look more or less okay but the human figure could be refined a bit (it would be interesting to explore variations in clothing, letting them breathe slightly, articulating the rigging a _bit_ more precisely etc). We don't need to show the huge `Hall of the last king` bottom-left detail all the time; although taht is a good space to maybe put info about the character, although we can keep it simple for now. It might be fun to put some _very simple_ npcs around and test basic integration with a simple Kyrie interaction but -- we can just play with the sandbox for awhile too
+
+And then:
+
+> Even if we don't integrate with real Kyrie scenes _immediately_ it seems like the survival/cartographer engine might have enough context on its own to handle `e` to interact (or just show flavor text/description of an item if no interaction -- but eg pressing `e` at the passage item should transport you to where the passage goes, but so should just walking over it) and pressing ` ` to deal damage. Incidentally that would be the reason to highlight mundane objects -- to show their hp and make them part of some crazy ragdoll physics magic-orb bullet hell
+
 ## The lead's reading
 
 Ruled on in DR-686. The rows, in the order they are worked: OR-14119 (the sword and the arenas), OR-14140 (each thing drawn has a
 name and an outline), OR-14141 (what a shelf holds is asked of the world).
 The hall and its tree are the next arena of OR-14116.
 The wings are OR-14143, one at a time, the library first.
+The figure and the people are OR-14144; using, striking and what flies are OR-14145.

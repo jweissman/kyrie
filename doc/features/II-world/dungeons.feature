@@ -1474,6 +1474,27 @@ Feature: Dungeons and sites
     Status: open (31 Dec)
     When: M22-gamma, World, after the hall of three squares
 
+  @OR-14145 @P2 @requirement
+  Scenario: What stands in the hall is used with one key and struck with another, and flies, breaks and lies where it fell
+    Wanted: "handle `e` to interact (or just show flavor text/description of an item if no interaction"; "pressing ` ` to deal
+      damage"; "show their hp and make them part of some crazy ragdoll physics" | the owner, 31 December (asks/2026-12-31-the-map-asks-the-world.md; DR-683)
+    How: loose things are painted apart from the floor and are small rigid bodies on its plane; each has the rules' figures for an
+      object of its size and make. Acceptance: a passage leads to another arena and back, by the key and by walking; a barrel
+      struck slides, knocks over a stool and breaks, its pieces staying; an outlined thing shows how much is left of it; the
+      same key and presses end the same with no page; how many bodies can move at once within a frame is measured and said
+    Status: open (31 Dec)
+    When: M22-gamma, Game, before the mage of OR-13983
+
+  @OR-14144 @P3 @requirement
+  Scenario: Whoever walks in the hall is a person, clothed and breathing, and a few others are there
+    Wanted: "the human figure could be refined a bit"; "variations in clothing, letting them breathe slightly, articulating the
+      rigging"; "put some _very simple_ npcs around" | the owner, 31 December (asks/2026-12-31-the-map-asks-the-world.md; DR-683)
+    How: a figure from a key, a pose and a time, its clothes a few plain values. Acceptance: feet that are down do not slide, in
+      any direction; twenty people from twenty keys stand apart at the size they are on screen; five are in the hall with
+      something to do, give way, and look round at whoever comes near; still where less motion is asked for, but for walking
+    Status: open (31 Dec)
+    When: M22-gamma, Game, after OR-14145
+
   @OR-14116 @P2 @requirement
   Scenario: A dozen great arenas, each playing unlike the others
     Wanted: "prep for survivor: make us a bunch of huge arena levels of different kinds" | the owner, 31 December
