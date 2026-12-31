@@ -10,12 +10,16 @@ export type Place = [x: number, y: number, z: number];
 // Wood of any kind, from its beginning on: where it is, from the foot of the trunk, in squares, z up; which each piece
 // grew out of, the first out of none; how thick it is there, from its middle; how far along the wood that is; and how
 // solid, where it is not all so.
-export interface Wood { tree: GreatTree; at: readonly Place[]; from: readonly number[]; thick: Float32Array; along: Float32Array;
-  solid?: Float32Array }
+export interface Wood { tree: GreatTree; at: readonly Place[]; from: readonly number[]; thick: Float32Array;
+  along: Float32Array; solid?: Float32Array }
 
-// The boughs of a great tree, grown and not drawn: every shoot goes toward the light that is nearest it, and forks where
-// it is drawn two ways; light that has been come to is gone. So no rule is seen in it, and none of it is like another
-// part. A bough is as thick as all that it carries.
+// How shoots grow: from how far off light is seen, how near it must be come to, how long a step is, and how much one
+// turns as it likes.
+interface Growth { sees: number; takes: number; step: number; turns: number }
+
+// The boughs of a great tree, grown and not drawn: every shoot goes toward the light that is nearest it, and forks
+// where it is drawn two ways; light that has been come to is gone. So no rule is seen in it, and none of it is like
+// another part. A bough is as thick as all that it carries.
 export class TreeGrown implements Wood {
   private static readonly made = new Map<string, TreeGrown>();
   readonly at: Place[] = [];
@@ -49,7 +53,9 @@ export class TreeGrown implements Wood {
       if (!i) { continue; }
       this.along[i] = this.along[this.from[i]!]! + this.far(this.at[i]!, this.at[this.from[i]!]!);
       // The great limbs are widest where they leave the trunk.
-      if (i < this.limbs) { this.thick[i] = this.thick[i]! + (i < 5 ? 0 : 0.95 * Math.exp(-(this.along[i]! - 2.6) / 2.2)); }
+      if (i < this.limbs) {
+        this.thick[i] = this.thick[i]! + (i < 5 ? 0 : 0.95 * Math.exp(-(this.along[i]! - 2.6) / 2.2));
+      }
     }
     this.tips = Array.from({ length: n }, (_, i) => i).filter(i => !kids[i]);
   }
@@ -63,7 +69,8 @@ export class TreeGrown implements Wood {
     this.at.push(at); this.from.push(from); this.toward.push(toward);
     return this.at.length - 1;
   }
-  // Where there is light to be grown to: all through the crown, a dome with less of it in the middle, where it is shaded.
+  // Where there is light to be grown to: all through the crown, a dome with less of it in the middle, where it is
+  // shaded.
   private light(many: number, name: string): Place[] {
     const { chance, tree: { crown: [wide, deep] } } = this, out: Place[] = [], edge = new Crown(this.tree);
     for (let i = 0; out.length < many; i++) {
@@ -71,7 +78,8 @@ export class TreeGrown implements Wood {
       const far = Math.sqrt(a), turn = b * 2 * Math.PI, most = edge.reach(turn);
       if (chance.of(`${name} ${i} kept`) > 0.3 + 0.9 * far) { continue; }
       const top = 5 + 9 * Math.sqrt(1 - far * far), foot = 3 + 2.6 * (1 - far);
-      out.push([far * most * wide / 2 * Math.cos(turn), far * most * deep / 2 * Math.sin(turn), foot + (top - foot) * c]);
+      out.push([far * most * wide / 2 * Math.cos(turn), far * most * deep / 2 * Math.sin(turn),
+        foot + (top - foot) * c]);
     }
     return out;
   }
@@ -101,7 +109,7 @@ export class TreeGrown implements Wood {
     }
     return best;
   }
-  private grow(light: Place[], { sees, takes, step, turns }: { sees: number; takes: number; step: number; turns: number }): void {
+  private grow(light: Place[], { sees, takes, step, turns }: Growth): void {
     this.cells = new Map();
     for (let i = 5; i < this.at.length; i++) { this.keep(i); }
     // Each light keeps what is nearest it, and looks again only among what has grown since.
@@ -122,7 +130,8 @@ export class TreeGrown implements Wood {
       for (const [i, pull] of pulled) { this.shoot(i, pull, [step, turns]); }
       let kept = 0;
       for (const i of left) {
-        const at = light[i]!, had = near[i]!, now = this.nearest(at, had < 0 ? sees : this.far(at, this.at[had]!), since);
+        const at = light[i]!, had = near[i]!;
+        const now = this.nearest(at, had < 0 ? sees : this.far(at, this.at[had]!), since);
         if (now >= 0) { near[i] = now; }
         if (near[i]! < 0 || this.far(at, this.at[near[i]!]!) > takes) { left[kept++] = i; }
       }
@@ -136,7 +145,8 @@ export class TreeGrown implements Wood {
     const wide = Math.hypot(x, y) || 1, edge = Math.min(1, 2 * wide / this.tree.crown[0]) ** 2;
     // The nearer the edge, the more it turns outward and up.
     const out: Place = [x / wide * (0.35 + 0.6 * edge), y / wide * (0.35 + 0.6 * edge), 0.05 + 0.25 * edge];
-    const way = [0, 1, 2].map(k => pull[k as 0]! / long + was[k as 0]! * 0.8 + out[k as 0]! + own[k as 0]! * 2 * turns) as Place;
+    const way = [0, 1, 2].map(k =>
+      pull[k as 0]! / long + was[k as 0]! * 0.8 + out[k as 0]! + own[k as 0]! * 2 * turns) as Place;
     const far = Math.hypot(...way) || 1, to = way.map(v => v / far) as Place;
     this.keep(this.put([x + to[0] * step, y + to[1] * step, z + to[2] * step], from, to));
   }
