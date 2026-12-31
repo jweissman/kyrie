@@ -6,6 +6,7 @@ import { Trend, type Measure } from './trend';
 // health screen (scripts/health/now.ts) and by the weekly page.
 export interface Spread { median: number; least: number; most: number; nights: number }
 export interface Week { monday: string; nights: number; values: Record<string, Spread> }
+type Read = Pick<Measure, 'id' | 'speed' | 'from'>;
 export interface Move { measure: Measure; was: Spread; now: Spread; by: number; better: boolean }
 
 export class Weeks {
@@ -19,8 +20,8 @@ export class Weeks {
     return { median: s.length % 2 ? s[i]! : (s[i - 1]! + s[i]!) / 2, least: s[0]!, most: s.at(-1)!, nights: s.length };
   }
   // The oldest week first; the speeds as the last night's runner would have read them (Trend.paced).
-  static of(nights: readonly NightRead[]): Week[] {
-    const measures = Trend.groups.flatMap(g => g.rows), rows = measures.map(m => Trend.paced(nights, m));
+  static of(nights: readonly NightRead[], measures: readonly Read[] = Trend.groups.flatMap(g => g.rows)): Week[] {
+    const rows = measures.map(m => Trend.paced(nights, m));
     const mondays = nights.map(n => this.monday(n.day));
     return [...new Set(mondays)].map(monday => {
       const mine = mondays.flatMap((m, i) => m === monday ? [i] : []);
@@ -42,7 +43,7 @@ export class Weeks {
         : [{ measure, was: a, now: b, by: Math.abs(by), better: (by < 0) === (measure.way === 'down') }];
     }).sort((x, y) => y.by - x.by);
   }
-  static amount(m: Measure, v: number): string {
+  static amount(m: Pick<Measure, 'speed' | 'unit'>, v: number): string {
     if (m.speed) { return v >= 1000 ? `${(v / 1000).toFixed(1)} s` : `${v >= 10 ? Math.round(v) : v.toFixed(1)} ms`; }
     return `${v >= 100 ? Math.round(v) : +v.toFixed(1)}${m.unit ?? ''}`;
   }

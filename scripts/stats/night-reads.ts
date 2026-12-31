@@ -1,6 +1,6 @@
 import { execFile, execSync } from 'node:child_process';
-import { existsSync, mkdirSync, readdirSync, readFileSync } from 'node:fs';
-import { basename, join } from 'node:path';
+import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { basename, dirname, join } from 'node:path';
 import { promisify } from 'node:util';
 import { Recorded } from './recorded';
 
@@ -11,7 +11,19 @@ export class NightReads {
   static readonly dir = join(Recorded.root, 'node_modules/.cache/kyrie-stats/nights');
   static readonly asked = (n: number): string => 'run list --workflow nightly.yml --branch main --event schedule '
     + `--status completed --limit ${n} --json databaseId,createdAt,headSha,conclusion`;
-  static last(n: number): NightRead[] { return this.read(JSON.parse(this.gh(this.asked(n))) as NightRun[]); }
+  static runs(n: number): NightRun[] { return JSON.parse(this.gh(this.asked(n))) as NightRun[]; }
+  static last(n: number): NightRead[] { return this.read(this.runs(n)); }
+  // The jobs of a run that has ended, asked for once.
+  static async jobs(run: number): Promise<{ name: string; conclusion: string }[]> {
+    const at = join(this.dir, '../jobs', `${run}.json`);
+    if (!existsSync(at)) {
+      const said = JSON.parse(await promisify(execFile)('gh', ['run', 'view', String(run), '--json', 'jobs'], { cwd: Recorded.root,
+        maxBuffer: 1 << 26 }).then(r => r.stdout)) as { jobs: { name: string; conclusion: string }[] };
+      mkdirSync(dirname(at), { recursive: true });
+      writeFileSync(at, JSON.stringify(said.jobs.map(({ name, conclusion }) => ({ name, conclusion }))));
+    }
+    return JSON.parse(readFileSync(at, 'utf8')) as { name: string; conclusion: string }[];
+  }
   // The nights of the runs GitHub listed, the oldest first.
   static read(runs: readonly NightRun[]): NightRead[] {
     return [...runs].reverse()

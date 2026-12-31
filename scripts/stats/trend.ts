@@ -10,9 +10,10 @@ import { NightReads, type NightRead } from './night-reads';
 //   scripts/support trend [--nights=12]      (scripts/support health speed: its speeds and the memory alone)
 type Way = 'down' | 'up';
 // within: the bounds a measure is held to where it has no better way (scripts/quantity/measures.ts: a band): a move
-// inside them is neither better nor worse. told: the measure as a sentence, {now} in its unit.
+// inside them is neither better nor worse. told: the measure as a sentence, {now} in its unit. from: the first night it
+// was counted as it is now; a night before that counted something else, and is not read beside it.
 export interface Measure { id: string; label: string; way: Way; speed?: true; target?: number;
-  within?: [number, number]; unit?: string; told: string }
+  within?: [number, number]; unit?: string; from?: string; told: string }
 export interface Moved { label: string; said: string; was: number; now: number }
 export class Trend {
   static readonly yardstick = 'commitment';
@@ -71,10 +72,10 @@ export class Trend {
         told: 'the deep can field {now} kinds of creature' }] },
   ];
   // A night's reading as the last night's runner would have had it.
-  static paced(nights: readonly NightRead[], m: Measure): (number | undefined)[] {
+  static paced(nights: readonly NightRead[], m: Pick<Measure, 'id' | 'speed' | 'from'>): (number | undefined)[] {
     const last = nights.at(-1)?.values[this.yardstick];
     return nights.map(n => {
-      const v = n.values[m.id], pace = n.values[this.yardstick];
+      const v = m.from && n.day < m.from ? undefined : n.values[m.id], pace = n.values[this.yardstick];
       // (A speed of nothing is one that night did not read.)
       return v === undefined || !m.speed ? v : v && last && pace ? v / pace * last : undefined;
     });
