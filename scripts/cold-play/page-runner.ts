@@ -109,11 +109,12 @@ export class PageRunner {
       const pick = rows[Math.floor(PageRunner.next(draw) * rows.length)]!;
       chose.push(`${at}:${pick}`);
       const row = `[data-mode="create"] [data-option="${pick}"]`;
-      await page.click(row);
+      // The page may be drawn again under the press, when the machine is busy: the step is then read again.
+      if (!await page.click(row).then(() => true, () => false)) { chose.pop(); continue; }
       // A choice that is held is read of at the first press and taken at the second; a step of many keeps its page at
       // both, and its last row goes on.
       if (await PageRunner.left(page, at)) { continue; }
-      if (await page.$(row)) { await page.click(row); }
+      if (await page.$(row)) { await page.click(row).catch(() => undefined); }
       if (!await PageRunner.left(page, at)) {
         await page.click(`[data-mode="create"] [data-option="${rows.at(-1)!}"]`);
         await PageRunner.left(page, at);
