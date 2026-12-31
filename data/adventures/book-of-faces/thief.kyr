@@ -298,7 +298,7 @@ Module ombra "The Book of Faces" {
     On success { Assert th_bells_off(actor). }
     On failure { Assert th_seen(actor). Assert th_bells_off(actor). }
     Result "You follow the cord up to where it enters the plaster, and you find, as any trap-finder knows, that the part of a trap that can be defeated is the part that is not meant to be touched. You pinch the cord between two fingers, lift the weight off the bells, and cut. They come down in your hand with a whisper, all together, and give nothing away.".
-    Otherwise "The cord is stretched tighter than you thought. When it parts, it parts upward, and the whole line sings.".
+    Otherwise "The cord is stretched tighter than you thought. When it parts, it parts upward, out of your hand, and every bell on the line rings.".
   }
   Relation th_caught_said(group).
   // ── Stage four: the take ──────────────────────────────────────────────────────────────────────────────────────────

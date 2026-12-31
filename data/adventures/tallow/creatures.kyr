@@ -63,7 +63,7 @@ Module tallow "Tallow Deep" {
     On success { Slay ghouls. Assert laid(party). }
     On failure { Assert ritedFailed(actor). }
     Result "You say the words over them, all of them, to the last. The long hands go still on the stacked boots. The dead are only dead.".
-    Otherwise "The words go out into the vault and come back changed. The nearest ghoul tips its head and smiles, and the smile is wrong in a way you recognise as grief.".
+    Otherwise "The words do not take. They go out into the vault and come back changed. The nearest ghoul tips its head and smiles, and the smile is wrong in a way you recognise as grief.".
   }
   // Told by the one who held the lamp how the Foreman laid them, the words are said in his order, and the rite is easier.
   Action lay_dead_told "Say the burial words in the order Barrick says Carr laid the dead" at ossuary before ghouls {
@@ -74,7 +74,7 @@ Module tallow "Tallow Deep" {
     On success { Slay ghouls. Assert laid(party). }
     On failure { Assert ritedFailed(actor). }
     Result "You begin with the one he laid first, nearest the wall, and go along the stack as he went, one at a time, with the lamp held low. The long hands go still on the stacked boots. The dead are only dead.".
-    Otherwise "You have the order, and not the voice. The words go out into the vault and come back changed. The nearest ghoul tips its head and smiles, and the smile is wrong in a way you recognise as grief.".
+    Otherwise "You have the order, and not the voice, and the words do not take. They go out into the vault and come back changed. The nearest ghoul tips its head and smiles, and the smile is wrong in a way you recognise as grief.".
   }
   Relation laid(group). Relation ritedFailed(group).
   Initially Assert state(escapement, running).

@@ -18,7 +18,7 @@ SITUATION smoke-gut at gut
 SITUATION kill-ledge at ledge
 * Shoot the sow as she comes, with Joss Marrick [id kill_sow; when jossWith(party) and at(joss, ledge) and not bearSettled(party); stealth against the sow's nose 14; 3 hours; cost: She does not go down at the first bolt.]
     success: *Joss shoots from a crouch, and then again, and the sow comes the length of the ledge on her knees before she lies down. He is already counting the crowns. The cub makes a sound you have not heard an animal make.* (bearDead) (joss to green) (Retract jossWith(party).)
-    failure: *The first bolt takes her in the shoulder. She does not roar. She comes up the ledge at a walk, and Joss goes the wrong way past you, and for a while the dark is full of noise.* (Assert strikes(mauling, party).)
+    failure: *The first bolt takes her in the shoulder, and does not stop her. She does not roar. She comes up the ledge at a walk, and Joss goes the wrong way past you, and for a while the dark is full of noise.* (Assert strikes(mauling, party).)
 ---
 SITUATION cub-den at den
 > [id take_cub] [when bearDead(party) and not cubTaken(party)] Pick up the cub and carry it out

@@ -213,7 +213,7 @@ Module quittance "Quittance" {
     On success { Assert state(ds_vault_lock, ds_spoken). }
     On failure { Increase ds_wrong(actor) by 1. }
     Result "You say what a notary would say, if she had been generous: and the slot opens under it like a hand.".
-    Otherwise "You say what a notary would say, if she had been paid by the line, and the slot cools a degree.".
+    Otherwise "You say what a notary would say, if she had been paid by the line. The door stays shut, and the slot cools a degree.".
   }
   Rule ds_lock_deafens when ds_wrong(party) >= 3 and state(ds_vault_lock, ds_sealed) says "At the third wrong sentence the seal's glow goes out, all at once. The door has stopped listening; it will not be argued with now." {
     Assert state(ds_vault_lock, ds_deaf). }

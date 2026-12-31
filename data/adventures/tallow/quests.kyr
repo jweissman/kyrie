@@ -29,7 +29,7 @@ Module tallow "Tallow Deep" {
     On success { Assert oreNamed(actor). Increase quantity(actor, gold) by 6. }
     On failure { Assert oreNamed(actor). }
     Result "'Ironglass,' you say, and Mistress Orpe puts down her nail for the first time. 'By what?' By the fracture, you tell her, and the way it takes the light. 'Six coin,' she says, 'for the first person in forty years who didn't say lead.'".
-    Otherwise "'Lead,' you say. 'Lead,' agrees Mistress Orpe, wearily, and takes it back, and puts it in the drawer marked NOT BLACK.".
+    Otherwise "'Lead,' you say, as everybody has, and it is not. 'Lead,' agrees Mistress Orpe, wearily, and takes it back, and puts it in the drawer marked NOT BLACK.".
   }
   Topic sib_leave with sib "Leave it. It's locked for a reason" answering sib_talk when true {
     Says "'A saint,' says Sib, without scorn. 'You'll starve. But I'd rather go down with someone who knows what's theirs.' She sets her price at eight coin and looks glad of it.".

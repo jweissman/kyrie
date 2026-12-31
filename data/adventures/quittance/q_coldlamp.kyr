@@ -194,7 +194,7 @@ Module quittance "Quittance" {
     On success { Set arc(gaunt) to 1. Assert cl_flatterTried2(gaunt). }
     On failure { Assert cl_flatterTried2(gaunt). }
     Result "It does: a thin steady A, a little flat. Lord Gaunt-Halloran has had it tuned, he confesses, at some expense, by a man who tunes organs, and in nine years nobody has noticed. He puts a hand on your arm.".
-    Otherwise "You say it hisses nicely. He says it ought to, for what it costs.".
+    Otherwise "You cannot find the tune in it, and say that it hisses nicely. He says it ought to, for what it costs.".
   }
   Action cl_profit(actor: group, site: place) "Put it to Lord Gaunt-Halloran that the Company could hold the licence for the cold-lamps, and meter them" with gaunt {
     Requires arc(gaunt) == 1 and not cl_profitTried(gaunt).

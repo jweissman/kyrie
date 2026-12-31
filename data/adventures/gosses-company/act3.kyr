@@ -127,7 +127,7 @@ Module pentrice "Gosse's Company" {
     Resolve check(actor, persuasion, dc_hard).
     On success { Assert pardoned(rierdan). Assert ysoltFree(rierdan). Assert lucanLives(rierdan). Assert actIIIDone(rierdan). Assert verrallStays(rierdan). Assert verrallShamed(rierdan). Assert state(tarn_body, taken). Assert clemFurious(rierdan). }
     Result "The King listens to you, which he does not always do, and then to the Chamberlain, which he does. 'Edric taught the boy to ride,' he says. 'Bury him.' The Chamberlain writes it down. It will be done by noon. In the doorway, with the seal of the Realm in his hand, stands the Lord Warden, who has been sent for and told, in front of the Household, that his law has been overruled. He looks past you. Lucan, behind him, looks at his father's back. The Warden will keep his office, and every man in the Seven Seats will know what it was worth on this one day.".
-    Otherwise "The King hears you out, and turns to the Chamberlain, who says that the Warden of the Realm has His Majesty's entire confidence in the matter of the Edict. The King says: 'Yes.' The Chamberlain writes it in the book.".
+    Otherwise "The King does not give you the burial. He hears you out, and turns to the Chamberlain, who says that the Warden of the Realm has His Majesty's entire confidence in the matter of the Edict. The King says: 'Yes.' The Chamberlain writes it in the book.".
   }
   Action ask_the_king_doubtful "Ask the King for the Marshal's burial, though the Prince has not trusted you" at audience {
     Speaker casimir.

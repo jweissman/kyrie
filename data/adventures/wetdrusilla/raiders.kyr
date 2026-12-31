@@ -111,7 +111,7 @@ Module wetdrusilla "Wet Drusilla" {
     Result "You lie with your cheek to the warm planks, and the Ebb comes up through the Mary in layers. The left-hand lane is a low full drumming, like a barn floor. The middle is slightly hollow. The right is hollower still.".
     Result "You lie with your cheek to the warm planks, and the Ebb comes up through the Mary in layers. The left-hand lane is hollow. The middle is a low full drumming, like a barn floor. The right is hollower still." when sinklane() == 2.
     Result "You lie with your cheek to the warm planks, and the Ebb comes up through the Mary in layers. The left-hand lane is hollow. The middle is hollower still. The right is a low full drumming, like a barn floor." when sinklane() == 3.
-    Otherwise "You lie with your cheek to the planks and hear the Mary. Ravel Balfour does not stir.".
+    Otherwise "You lie with your cheek to the planks and hear the Mary, and nothing under her. Ravel Balfour does not stir.".
   }
   Relation lanesHeard(group).
   Rule crust_safe_told heard within mary when crustSafe(party) once
