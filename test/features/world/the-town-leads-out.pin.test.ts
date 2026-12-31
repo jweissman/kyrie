@@ -98,7 +98,12 @@ describe('World › The town leads out', () => {
       const told = (id: string) => w.holds('knows', 'party', `hearsay__${/__way_(\w+)$/.exec(id)?.[1]}_told`);
       const ways = w.rows().filter(x => /^To the way to /.test(x.label) && !told(x.id));
       expect([...new Map(ways.map(x => [x.id, x.aspects]))]).toEqual([['exit:region__way_lull', ['exploration']]]);
-      expect(found()).toEqual(['eelbell', 'lull']);
+      // One at a time a place: the first of those off the wood's edge, passed on the way, and the Lull off the ride.
+      // (Which is first at the edge is the country's own draw: Eelbell till an abbey stood in the forest countries, 31
+      // December, and Tolleth since.)
+      const off = found().map(x => w.world.related('connects', `region__way_${x}_track`).flatMap(r => r.args)
+        .find(p => /_wood_/.test(p)));
+      expect([off, found().at(-1)]).toEqual([['region__s1_wood_edge', 'region__s1_wood_ride'], 'lull']);
       expect(w.holds('region__gate_lull_lead_led', 'party')).toBe(false);
       await w.say('exit:region__way_lull', 'To the way to the Lull');
       expect(w.campaign.installed).toContain('plull');

@@ -131,19 +131,23 @@ describe('a journey told leg by leg from its receipts', () => {
   // about a town takes a short walk's minutes (OR-8151) and a town's ways follow its quarters (OR-8098), every
   // thirteenth meets no band on the way within forty-five; every seventeenth meets all four, and weariness and the
   // danger, by the twenty-second, its band's fight ending the life.
+  // (Every seventeenth met no band on the way within forty-five once the map left out the rooms of a site whose way in
+  // it marks, OR-13880, 31 December, for the places are counted off that map. A mark more or fewer is no part of what
+  // is held here: each fifteen journeys go by a stride of their own, and they end once all four have been met.)
   // (Until 31 December this said that a companion was beside: the origin it begins by had dropped them, OR-13998. With
   // one there the gold where the twentieth journey ends is another's, OR-13908.)
   it('comes to the same frames, story and game through a fight on the way', async () => {
     const whole = await Both.begin(true), told = await Both.begin(false);
-    const stops = new Set<string>();
+    const wanted = ['arrived', 'Pikes come down across the road', 'Night has come on', 'You were set upon on the way'];
+    const stops = new Set<string>(), strides = [17, 13, 19, 11, 23, 7];
     let [a, b] = [whole.frame, told.frame];
-    for (let n = 0; n < 45 && a.screen.running; n++) {
+    for (let n = 0; n < 90 && a.screen.running && !wanted.every(s => stops.has(s)); n++) {
       // Nor a grown story's (region__lk…), offered once somebody has brought its trouble up as the company went by
       // (OR-11113), which moved every seventeenth.
       const screen = Both.charted(whole.host, a);
       const offered = [...screen.roads ?? [], ...screen.destinations ?? [], ...screen.mapped ?? []]
         .filter(p => !/^region__(?:gate_|lk)/.test(p.id));
-      const to = a.bound?.id ?? offered[(n * 17) % Math.max(1, offered.length)]?.id;
+      const to = a.bound?.id ?? offered[(n * strides[Math.floor(n / 15)]!) % Math.max(1, offered.length)]?.id;
       if (!to) { break; }
       a = await whole.host.handle({ kind: 'travel', destination: to }) as Frame;
       b = await told.host.handle({ kind: 'travel', destination: to }) as Frame;
@@ -152,8 +156,7 @@ describe('a journey told leg by leg from its receipts', () => {
       expect([n, Both.entries(told.host)]).toEqual([n, Both.entries(whole.host)]);
       stops.add((a.travel!.stopped ?? (a.travel!.arrived ? 'arrived' : '')).split(/[,.:]/)[0]!);
     }
-    expect([...stops]).toEqual(expect.arrayContaining(['arrived', 'Pikes come down across the road',
-      'Night has come on', 'You were set upon on the way']));
+    expect([...stops]).toEqual(expect.arrayContaining(wanted));
     const history = Both.campaign(told.host).history;
     expect(history.some(e => e.prelude && (e.voiced ?? []).some(v => v.kind === 'bark'))).toBe(true);
   }, 600000);
