@@ -9,13 +9,14 @@ import type { Frame } from '../../src/creation/protocol';
 
 type Element = ReactElement<{ children?: unknown; 'data-action'?: string; onClick?: (e?: object) => void;
   className?: string }>;
-// The map's card for a place or a hex chosen, as the reader draws it (RouteCard): what it says, its legs, and what its
-// button sets out by when it is pressed.
+// The map's card for a place or a hex chosen, as the reader draws it (RouteCard): what it says, its legs, the pictures
+// on it, and what its button sets out by when it is pressed.
+interface Card { text: string; legs: number; pictures: number; command?: string }
 export class MapCard {
-  static of(screen: Screen, chosen: string): { text: string; legs: number; command?: string } {
+  static of(screen: Screen, chosen: string): Card {
     return MapCard.held(() => MapCard.read(screen, chosen));
   }
-  private static read(screen: Screen, chosen: string): { text: string; legs: number; command?: string } {
+  private static read(screen: Screen, chosen: string): Card {
     let command: string | undefined;
     // The frame the card is drawn over, as the host sends it: with its menu and marks (MenuTree), over this screen.
     const frame = MenuTree.framed({ title: '', screen, leaf: {} } as unknown as Frame);
@@ -25,7 +26,9 @@ export class MapCard {
     const activate = { detail: 0, preventDefault: MapCard.none, stopPropagation: MapCard.none };
     all.find(k => k.props['data-action'] === 'set-out')?.props.onClick?.(activate);
     const legs = all.find(k => k.type === 'ol')?.props.children as unknown[] | undefined;
-    return { text: MapCard.text(card.props.children), legs: legs?.length ?? 0, ...command ? { command } : {} };
+    return { text: MapCard.text(card.props.children), legs: legs?.length ?? 0,
+      pictures: all.filter(k => ['img', 'picture', 'canvas'].includes(k.type as string)).length,
+      ...command ? { command } : {} };
   }
   private static none(): void { /* an event's default, here nothing */ }
   // Its components called with no renderer under them: what they keep (a ref to the card, to say it goes on; an aside

@@ -19,7 +19,8 @@ describe('setting out from the map', () => {
     expect(stones.length).toBe(4 + Countries.provinces.length);
     for (const m of stones) {
       const card = MapCard.of(screen, m.id);
-      expect([m.id, card.command, card.legs > 0]).toEqual([m.id, `travel:${m.id}`, true]);
+      // Its card words alone, no picture on it and none left empty (OR-6212).
+      expect([m.id, card.command, card.legs > 0, card.pictures]).toEqual([m.id, `travel:${m.id}`, true, 0]);
     }
     // East of every first country is the Eastern Ocean (see WorldShape): its march east is the shore, where no road
     // goes over; the rest are march-stones, and one set out for draws the country beyond (north).
