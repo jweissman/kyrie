@@ -2383,7 +2383,7 @@
     "test/the-moment.test.ts": 1629,
     "test/the-slack.test.ts": 129018,
     "test/the-third-night-legend.test.ts": 30275,
-    "test/the-third-night-small.test.ts": 28960,
+    "test/the-third-night-small.test.ts": 30460,
     "test/the-third-night-voices.test.ts": 15509,
     "test/the-third-night-wander.test.ts": 43393,
     "test/the-third-night.test.ts": 129489,
@@ -3223,6 +3223,8 @@
     "test/abbey-laid.test.ts": 9900,
     "test/aim-left-outside.test.ts": 2300,
     "test/dark-one-answer.test.ts": 4200,
-    "test/hands-kept.test.ts": 4500
+    "test/hands-kept.test.ts": 4500,
+    "test/condition-named-lint.test.ts": 5200,
+    "test/condition-named-readers.test.ts": 1500
   }
 }

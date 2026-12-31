@@ -1,9 +1,10 @@
 import { describe, expect, it } from 'bun:test';
 import { AimAdvances } from '../src/presentation/aim-advances';
+import { CoinReading } from '../src/presentation/coin-reading';
 import { PlayerFrame } from '../src/presentation/player-frame';
 import { Pursuit } from '../src/session/pursuit';
 import { Glanced } from './support/glanced';
-import { Wrayford, build, w } from './support/wrayford';
+import { Wrayford, build, home, w } from './support/wrayford';
 
 // The Third Night's small adventures, each played by the labels a player sees from the steps in test/fixtures/wrayford,
 // and each checked for what it changed in the city and what it leads to later.
@@ -25,6 +26,22 @@ describe('The Third Night: the Liberty', () => {
     expect(g.holds('hamSpoke', 'ham')).toBe(true);
     expect(g.measure('captainView', 'sefton')).toBe(1);
   }, 240000);
+});
+
+// The four acts at his press ask for coin by the Query printReady, and nothing had been said of a purse short of it
+// (OR-11556).
+describe('The Third Night: the printer', () => {
+  it('says what a sheet costs to a company short of it, its acts asking their price by a name', async () => {
+    const { j } = await Wrayford.start(home);
+    j.put('party', 'quoin_shop'); j.put('quoin', 'quoin_shop');
+    j.assert('knows', 'party', 'quoin_prints'); j.assert('knows', 'party', 'jennet_hates');
+    const elegy = () => CoinReading.read(j.campaign).filter(s => /elegy/.test(s.choice.name))
+      .map(s => CoinReading.why(s));
+    j.coin(2);
+    expect(elegy()).toEqual(['It costs 3 coin, and you have 2.']);
+    j.coin(3);
+    expect(elegy()).toEqual([]);
+  });
 });
 
 describe('The Third Night: kindnesses', () => {

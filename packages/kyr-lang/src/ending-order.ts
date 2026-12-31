@@ -1,6 +1,7 @@
 import type { Module, Predicate, WorldRule } from './module';
 import type { World } from './world';
 import { ModuleWriter } from './module-writer';
+import { SaidOut } from './said-out';
 
 interface Over { id: string; when: Predicate; over?: string[] }
 
@@ -17,9 +18,9 @@ export class EndingOrder {
     if (!rule.effects.some(c => c.kind === 'assert' && c.call.name === 'reached')) { return undefined; }
     return rule.effects.find(c => c.kind === 'assert' && !c.call.args.length)?.call.name;
   }
-  // What an ending asks, conjunct by conjunct as it is written, the latch aside.
-  static asks(rule: WorldRule): Set<string> {
-    return EndingOrder.conjuncts(rule.when.kind === 'and' ? rule.when.left : rule.when);
+  // What an ending asks, conjunct by conjunct, the latch aside: what its module's names say, not the names (OR-11557).
+  static asks(module: Module, rule: WorldRule): Set<string> {
+    return EndingOrder.conjuncts(SaidOut.own(module, rule.when.kind === 'and' ? rule.when.left : rule.when));
   }
   private static conjuncts(p: Predicate): Set<string> {
     return p.kind === 'and' ? new Set([...EndingOrder.conjuncts(p.left), ...EndingOrder.conjuncts(p.right)])
@@ -34,9 +35,10 @@ export class EndingOrder {
   static rivals(module: Module, rule: WorldRule, world: World): string[] {
     const shut = EndingOrder.shuts(rule);
     if (!shut) { return []; }
-    const asks = EndingOrder.asks(rule);
+    const asks = EndingOrder.asks(module, rule);
     return (module.rules ?? []).filter(r => r.id !== rule.id && EndingOrder.shuts(r) === shut
-      && !EndingOrder.within(EndingOrder.asks(r), asks) && !EndingOrder.within(asks, EndingOrder.asks(r))
+      && !EndingOrder.within(EndingOrder.asks(module, r), asks)
+      && !EndingOrder.within(asks, EndingOrder.asks(module, r))
       && world.test(r.when)).map(r => r.id);
   }
   // What a journey says of an ending reached while a rival held: both, and which won by the order they are written in.

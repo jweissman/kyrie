@@ -1,5 +1,5 @@
 import { type Call, type Change, type Module, type Operator, type Predicate, World, ModuleWriter, EntityIndex,
-  KeptReading, type Kept, WorldMemo } from 'kyr-lang';
+  KeptReading, type Kept, SaidOut, WorldMemo } from 'kyr-lang';
 import { EffectShadows } from '../ports/effects';
 
 // What an act would teach, carried to a later world of its line (see Outcome.carried), with what the company was
@@ -157,7 +157,9 @@ export class Outcome {
     const teachers: Teacher[] = [
       ...(module.observations ?? []).flatMap(o => o.teaches ? [{ when: o.when, fact: o.teaches, place: o.place }] : []),
       ...(module.rules ?? []).flatMap(r => r.teaches ? [{ when: r.when, fact: r.teaches,
-        ...r.place ? { place: r.place } : {} }] : [])].filter(t => !this.variable(t.when));
+        ...r.place ? { place: r.place } : {} }] : [])]
+      // Under a name its author gave as where it is written out (OR-11556).
+      .map(t => ({ ...t, when: SaidOut.own(module, t.when) })).filter(t => !this.variable(t.when));
     for (const t of teachers) {
       for (const k of new Set(this.calls(t.when).map(c => this.woke(c)))) { out.set(k, [...out.get(k) ?? [], t]); }
     }

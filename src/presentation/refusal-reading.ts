@@ -1,5 +1,5 @@
 import type { CampaignView } from '../campaign-view';
-import { type Operator, type Predicate, ModuleWriter, ObservationText } from 'kyr-lang';
+import { type Operator, type Predicate, ModuleWriter, ObservationText, SaidOut } from 'kyr-lang';
 import type { PublicChoice } from './action-presentation';
 import { PlayerView } from './player-view';
 import { PlayerRevision } from './player-revision';
@@ -16,9 +16,11 @@ export interface Refused { choice: PublicChoice; action: Operator; host: string;
 // once in a world where no one refuses it, keeping those that open there and not here. A refused service had simply
 // gone from the page, and nothing said why (the Book of Faces' gate 4, BOF-15; Skeel's Mother Jago).
 export class RefusalReading {
-  // Who a requirement says must not be refusing: not refusesService(host, actor).
-  private static hosts(p: Predicate | undefined, out: string[] = []): string[] {
-    if (!p) { return out; }
+  // Who an act asks not to be refusing: not refusesService(host, actor), written there or under a name (OR-11556).
+  private static asked(module: CampaignView['module'], a: Operator): string[] {
+    return this.hosts(SaidOut.every(module, a.requires));
+  }
+  private static hosts(p: Predicate, out: string[] = []): string[] {
     if (p.kind === 'not' && p.value.kind === 'call' && p.value.name === 'refusesService') { out.push(p.value.args[0]!); }
     if (p.kind === 'and' || p.kind === 'or') { this.hosts(p.left, out); this.hosts(p.right, out); }
     return out;
@@ -30,7 +32,7 @@ export class RefusalReading {
   private static gated(module: CampaignView['module']): { gated: Set<string>; reasons: Map<string, string[]> } {
     const actions = module.actions, had = this.gating.get(actions), length = actions.length;
     if (had?.length === length) { return had; }
-    const gated = new Set(actions.filter(a => this.hosts(a.requires).length).map(a => a.id));
+    const gated = new Set(actions.filter(a => this.asked(module, a).length).map(a => a.id));
     const kept = { length, gated, reasons: RefusalReasons.of(module) };
     this.gating.set(actions, kept);
     return kept;
@@ -51,7 +53,7 @@ export class RefusalReading {
     const opened = campaign.operators.applicable(served, actor, gated).filter(op => !legal.has(op.id));
     // As the page would offer them, each with the one who refuses it.
     const refused = PlayerView.offer(campaign, opened).flatMap(row => {
-      const host = this.hosts(row.action.requires).find(h => refusing.has(h));
+      const host = this.asked(campaign.module, row.action).find(h => refusing.has(h));
       const reason = host && RefusalReasons.known(world, reasons, host, actor);
       return host ? [{ ...row, host, ...reason ? { reason: ObservationText.render(reason, world) } : {} }] : [];
     });

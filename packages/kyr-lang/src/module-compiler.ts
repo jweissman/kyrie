@@ -113,6 +113,7 @@ export class ModuleCompiler {
       query.parameters.forEach(p => p.type === 'number' || this.kind(module, p.type));
       this.predicate(module, query.body, bindings);
       cycles.refuse(query.name);
+      BoundVariables.bound(`Query ${query.name}`, query.body);
     }
     VerbDeclarations.check(module, name => this.kind(module, name), (c, b) => this.change(module, c, b));
   }
@@ -291,11 +292,9 @@ export class ModuleCompiler {
     return { module, world: world.snapshot, budget: World.literal(module.budget) };
   }
   private subject(id: string, anchor: string | undefined, variable: string, when: Predicate) {
-    const seen = { bound: new Set<string>(), compared: new Set<string>() };
-    BoundVariables.variables(when, seen, true);
     // At or within a place the condition finds, too (Wapshott's Circus friction 2: `near` a place told nothing), and
     // beside each way it finds.
-    if (!['near', 'at', 'within', 'beside'].includes(anchor ?? 'at') || !seen.bound.has(variable)) {
+    if (!['near', 'at', 'within', 'beside'].includes(anchor ?? 'at') || !BoundVariables.found(when, variable)) {
       throw new Error(`${id} is ${anchor ?? 'at'} ${variable}, which its condition must bind (Observe ${id} near ${variable} when …)`);
     }
   }

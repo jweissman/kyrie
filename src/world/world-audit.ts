@@ -1,5 +1,5 @@
 import type { Campaign } from '../campaign/campaign';
-import { type Call, type Change, type Predicate, EntityIndex, ModuleWriter, WorldMade } from 'kyr-lang';
+import { type Call, type Change, type Predicate, EntityIndex, ModuleWriter, SaidOut, WorldMade } from 'kyr-lang';
 import { EngineWrites } from '../campaign/engine-writes';
 import type { Placement } from './world-assembler';
 import { ExpeditionContract } from './expedition-contract';
@@ -149,7 +149,8 @@ export class WorldAudit {
     }
     return undefined;
   }
-  // Each ending names only what an action, a rule, an event, the world at its start or the engine can bring about.
+  // Each ending names only what an action, a rule, an event, the world at its start or the engine can bring about, its
+  // author's own names said out (SaidOut); a shared word is the world's to bring about.
   private static outcomes(campaign: Campaign): AuditFinding[] {
     const module = campaign.module;
     const changes: Change[] = [...module.initial, ...(module.rules ?? []).flatMap(r => r.effects),
@@ -157,7 +158,7 @@ export class WorldAudit {
     const made = new Set([...changes.filter(c => c.kind !== 'retract').map(c => c.call.name), ...this.engine,
       ...module.queries.map(q => q.name)]);
     return campaign.installations.flatMap(m => [...m.outcomes.map(o => [o.id, o.predicate] as const), [`${m.id}.goal`, m.goal] as const]
-      .flatMap(([id, p]) => this.wanted(p).filter(name => !made.has(name))
+      .flatMap(([id, p]) => this.wanted(SaidOut.own(module, p)).filter(name => !made.has(name))
         .map(name => ({ kind: 'outcome' as const, subject: id, text: `waits on ${name}, which nothing in the world asserts` }))));
   }
   // The relations a predicate needs to hold, positively.

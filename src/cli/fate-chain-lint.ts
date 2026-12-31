@@ -1,8 +1,10 @@
-import { type Module, type Predicate, type WorldRule, EndingOrder, ModuleWriter, WorldMade } from 'kyr-lang';
+import { type Module, type Predicate, type WorldRule, EndingOrder, ModuleWriter, SaidOut, WorldMade } from 'kyr-lang';
 import type { CampaignLint } from './campaign-lint';
 
 // A conjunct of a condition: an atom (its JSON) and whether it is to hold.
 type Literal = [string, boolean];
+// A rule with its condition's names said out, and as its author wrote it (named).
+type Fate = WorldRule & { named: Predicate };
 // A step: its fact, its rules, each rule's literals, what every one of them asks (shared), and what of that holds.
 interface Step { fact: string; rules: string[]; lits: Literal[][]; shared: Set<string>; atoms: Map<string, Predicate>;
   asked: string[] }
@@ -29,8 +31,13 @@ export class FateChainLint {
     const own = new RegExp(`\\b(${lint.session.campaign.installed.join('|')})__`, 'g');
     for (const f of this.findings(lint.module)) { lint.add('advice', 'fate', f.replace(own, '')); }
   }
-  static findings(module: Module): string[] {
-    const rules = module.rules ?? [], steps = this.steps(rules), ends = rules.filter(r => EndingOrder.shuts(r));
+  // Its conditions are read with their names said out (OR-11557): a case that asks a name and one that asks what the
+  // name says are of one fact, and had been read as two, each free. The name is kept beside, as the moment fates are
+  // told at.
+  static findings(written: Module): string[] {
+    const module = SaidOut.module(written);
+    const rules = (module.rules ?? []).map((r, i) => ({ ...r, named: written.rules![i]!.when }));
+    const steps = this.steps(rules), ends = rules.filter(r => EndingOrder.shuts(r));
     const chained = this.fates(steps, this.chained(steps, ends)), only = this.only(module, steps);
     // A fate told one way or another (two cases or more) is held to have a case for every state; a single event of the
     // close may wait on its own occasion (Liberty's flock lands, or its squire is exposed: two facts, one each).
@@ -80,8 +87,8 @@ export class FateChainLint {
       && ![...chained].some(other => other !== fact && steps.get(other)!.asked.includes(fact));
   }
   // The rules by the fact each asserts and asks not to hold.
-  private static steps(rules: WorldRule[]): Map<string, Step> {
-    const by = new Map<string, WorldRule[]>();
+  private static steps(rules: Fate[]): Map<string, Step> {
+    const by = new Map<string, Fate[]>();
     for (const r of rules) {
       const own = r.effects.flatMap(c => c.kind === 'assert' ? [JSON.stringify(c.call)] : []);
       const fact = own.find(f => this.literals(r.when).some(([a, held]) => !held && a === f));
@@ -90,7 +97,7 @@ export class FateChainLint {
     return new Map([...by].map(([fact, rs]) => [fact, this.step(fact, rs)]));
   }
   // The steps an ending comes to, and the steps those ask, and so on.
-  private static chained(steps: Map<string, Step>, ends: WorldRule[]): Set<string> {
+  private static chained(steps: Map<string, Step>, ends: Fate[]): Set<string> {
     const seen = new Set<string>(), asked = ends.flatMap(e => [...this.asks(e)]);
     for (let fact = asked.pop(); fact !== undefined; fact = asked.pop()) {
       if (seen.has(fact) || !steps.has(fact)) { continue; }
@@ -134,7 +141,7 @@ export class FateChainLint {
     return new Set(this.literals(when).filter(([, held]) => held).map(([a]) => a));
   }
   // A step's rules read: each one's literals, and those every one of them asks.
-  private static step(fact: string, rules: WorldRule[]): Step {
+  private static step(fact: string, rules: Fate[]): Step {
     const lits = rules.map(r => this.literals(EndingOrder.shuts(r) && r.when.kind === 'and' ? r.when.left : r.when));
     const shared = new Set(lits[0]!.map(l => this.key(l)));
     for (const l of lits.slice(1)) {
@@ -145,8 +152,10 @@ export class FateChainLint {
     rules.forEach(r => this.atoms(r.when, atoms));
     // The chain goes on through what every case asks (the fate before), never through what one case asks (a deed:
     // the Warm Wall's thirdPart, which only fate_song asks).
+    const named = rules.map(r => this.literals(r.named).filter(([, held]) => held).map(([a]) => a));
     return { fact, rules: rules.map(r => r.id), atoms, lits, shared,
-      asked: lits[0]!.filter(l => l[1] && shared.has(this.key(l))).map(([a]) => a) };
+      asked: [...new Set([...lits[0]!.filter(l => l[1] && shared.has(this.key(l))).map(([a]) => a),
+        ...named[0]!.filter(a => named.every(n => n.includes(a)))])] };
   }
   // The first state no case holds in, said; nothing when every state has one, or there are too many to try.
   private static unmet(step: Step, gate: Set<string>, whose: string): string[] {

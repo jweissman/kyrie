@@ -1,4 +1,4 @@
-import { Consequence, ModuleWriter, WorldReceipts, type Call, type Module, type Operator, type Predicate } from 'kyr-lang';
+import { Consequence, ModuleWriter, SaidOut, WorldReceipts, type Call, type Module, type Operator, type Predicate } from 'kyr-lang';
 import type { CampaignLint } from './campaign-lint';
 import { LintSource } from './lint-source';
 
@@ -49,7 +49,7 @@ export class ClaimLint {
       success: a.success.filter(c => c.call.name !== 'acquainted'),
       failure: a.failure.filter(c => c.call.name !== 'acquainted') }));
     const inert = new Set(Consequence.census({ ...module, actions: withoutTopicMemory }).map(x => x.id));
-    const readers = this.readers(module);
+    const readers = this.readers(SaidOut.module(module));
     const own = module.actions.filter(a => Consequence.own(a.id) && !a.recalls && !a.movement && !a.searchPlace);
     return own.flatMap(a => [
       ...this.learning(a, module, readers) ? [] : [{ claim: 'learning' as const, id: a.id, topic: !!a.topic }],

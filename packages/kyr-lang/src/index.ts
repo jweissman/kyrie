@@ -59,6 +59,7 @@ export { AbilityParser, parseAbility, type Amount, type Area, type ArenaAbility,
 export { ParseCache, type ParseStorage } from './parse-cache';
 export { PlainCopy } from './plain-copy';
 export { QueryIndex } from './query-index';
+export { SaidOut } from './said-out';
 export { ReadDependents, type Asleep } from './read-dependents';
 export { Reads } from './reads';
 export { Stamps } from './stamps';

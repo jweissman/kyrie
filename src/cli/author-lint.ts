@@ -49,7 +49,7 @@ export class AuthorLint {
   // offered at all, and nobody says why (the Third Night's friction 1, Let One Remember's B2). A rule's count stops at
   // nothing; a price not met rightly keeps the act from being offered.
   static lowered(lint: CampaignLint) {
-    for (const a of lint.module.actions.filter(x => x.id.includes('__'))) {
+    for (const a of lint.read.actions.filter(x => x.id.includes('__'))) {
       const asked = JSON.stringify(a.requires);
       for (const c of a.success) {
         if (c.kind !== 'decrease' || c.toNothing || c.call.name === 'quantity') { continue; }
@@ -65,7 +65,7 @@ export class AuthorLint {
   static unpaid(lint: CampaignLint) {
     const world = lint.world, company = lint.session.campaign.playerActor;
     const given = JSON.stringify([lint.module.actions, lint.module.rules ?? [], lint.module.initial]);
-    for (const a of lint.module.actions.filter(x => x.id.includes('__'))) {
+    for (const a of lint.read.actions.filter(x => x.id.includes('__'))) {
       const asked = JSON.stringify(a.requires), own = new Set((a.parameters ?? []).map(p => p.name));
       for (const c of a.success) {
         if (c.kind !== 'decrease' || c.toNothing || c.call.name !== 'quantity') { continue; }
@@ -86,7 +86,7 @@ export class AuthorLint {
   // company where it is heard, or is anchored within an area (which waits for it), is left alone.
   static latched(lint: CampaignLint) {
     const company = lint.session.campaign.playerActor;
-    for (const r of company ? lint.module.rules ?? [] : []) {
+    for (const r of company ? lint.read.rules ?? [] : []) {
       const once = r.effects.some(c => c.kind === 'assert' && c.call.name === `${r.id}_once` && !c.call.args.length);
       const waits = r.anchor === 'within' || !r.place || CampaignLint.asksWhere(r.when, company!, r.place);
       if (!r.teaches || !once || waits) { continue; }
@@ -100,7 +100,7 @@ export class AuthorLint {
   // ledger at the bakehouse, told in a taproom across the town). Advice: news meant to reach everywhere is meant.
   static unheard(lint: CampaignLint) {
     const company = lint.session.campaign.playerActor, byId = new Map(lint.module.entities.map(e => [e.id, e]));
-    for (const r of company ? (lint.module.rules ?? []).filter(x => x.say && !x.place && !x.id.endsWith('_once')) : []) {
+    for (const r of company ? (lint.read.rules ?? []).filter(x => x.say && !x.place && !x.id.endsWith('_once')) : []) {
       const calls: { name: string; args: string[] }[] = [];
       ModuleWriter.conditionCalls(r.when, call => { calls.push(call); return call; });
       if (calls.some(c => c.args.includes(company!) || c.args.includes('actor'))) { continue; }
@@ -124,7 +124,7 @@ export class AuthorLint {
   static everywhere(lint: CampaignLint) {
     const company = lint.session.campaign.playerActor;
     const whole = new Set(lint.module.entities.filter(e => e.type === 'heading' || e.type === 'ending').map(e => e.id));
-    for (const r of (lint.module.rules ?? []).filter(x => x.id.includes('__') && !whole.has(x.id)
+    for (const r of (lint.read.rules ?? []).filter(x => x.id.includes('__') && !whole.has(x.id)
       && !Endings.besidesOf(x.id, whole) && !this.placed(x.when, company)
       && CampaignTick.heardAnywhere(lint.module, x))) {
       lint.add('advice', 'everywhere', `${r.id} says "${r.say!.slice(0, 50)}${r.say!.length > 50 ? '…' : ''}" `
@@ -138,7 +138,7 @@ export class AuthorLint {
   // inWing(actor), distinct(actor, torold) in a topic whose Torold is at the site), in any branch of an "or".
   static untied(lint: CampaignLint) {
     const things = new Set(lint.module.entities.filter(e => ['thing', 'scenery'].includes(e.type)).map(e => e.id));
-    for (const a of lint.module.actions.filter(x => x.id.includes('__') && !x.schema)) {
+    for (const a of lint.read.actions.filter(x => x.id.includes('__') && !x.schema)) {
       const held = this.held(a.requires), asked = this.asked(a.requires);
       const names = new Set((a.parameters ?? []).map(p => p.name).concat('actor'));
       for (const site of (a.parameters ?? []).filter(p => p.type === 'place').map(p => p.name)) {
@@ -159,10 +159,10 @@ export class AuthorLint {
   // no Bring, no Assert at(x, …)): it never holds, so it never happens (the Gathering's R86: twenty-three first moves
   // written to move someone not yet in the story). Assert their new place, and retract nothing: at is exclusive.
   static neverThere(lint: CampaignLint) {
-    const company = lint.session.campaign.playerActor, rules = lint.module.rules ?? [];
+    const company = lint.session.campaign.playerActor, rules = lint.read.rules ?? [];
     const nowhere = lint.module.entities.filter(e => e.type === 'group' && e.id.includes('__') && e.id !== company
       && !lint.world.one('at', e.id)).map(e => e.id);
-    const puts = this.puts(lint.module), never = nowhere.filter(x => !this.places(puts, x));
+    const puts = this.puts(lint.read), never = nowhere.filter(x => !this.places(puts, x));
     for (const r of rules.filter(x => x.id.includes('__'))) {
       for (const x of never.filter(n => this.asksAt(r.when, n))) {
         lint.add('advice', 'never-there', `${LintSource.at(lint.path, r.id, 'Rule')}${r.id} asks at(${x}, ?…), but `
@@ -230,8 +230,8 @@ export class AuthorLint {
   // company is, is at(actor, the_place).
   static placesAt(lint: CampaignLint) {
     const places = new Set(lint.module.entities.filter(e => e.type === 'place').map(e => e.id));
-    const asked = [...lint.module.actions.map(a => [a.schema ?? a.id, a.requires] as const),
-      ...(lint.module.rules ?? []).map(r => [r.id, r.when] as const)];
+    const asked = [...lint.read.actions.map(a => [a.schema ?? a.id, a.requires] as const),
+      ...(lint.read.rules ?? []).map(r => [r.id, r.when] as const)];
     for (const [id, when] of asked) {
       for (const m of JSON.stringify(when ?? null).matchAll(/"name":"at","args":\["([^"]+)"/g)) {
         if (!places.has(m[1]!)) { continue; }
@@ -252,8 +252,8 @@ export class AuthorLint {
   // Holding a good (rations, coin) is never true: a good is counted, not carried (Fair Weather's 11).
   static goods(lint: CampaignLint) {
     const goods = new Set(lint.module.entities.filter(e => e.type === 'good').map(e => e.id));
-    const held = [...JSON.stringify([lint.module.actions.filter(a => a.id.includes('__')).map(a => a.requires),
-      (lint.module.rules ?? []).filter(r => r.id.includes('__')).map(r => r.when)])
+    const held = [...JSON.stringify([lint.read.actions.filter(a => a.id.includes('__')).map(a => a.requires),
+      (lint.read.rules ?? []).filter(r => r.id.includes('__')).map(r => r.when)])
       .matchAll(/"name":"holding","args":\["[^"]*","([^"]+)"\]/g)].map(m => m[1]!).filter(g => goods.has(g));
     for (const g of new Set(held)) {
       lint.add('warning', 'good', `holding(…, ${g}) is never true: ${g} is a good, counted by quantity(…, ${g}) >= 1`);
@@ -288,8 +288,8 @@ export class AuthorLint {
   // thing with no `Tries prying`, which no one can ever do).
   static untried(lint: CampaignLint) {
     const suits = new Set(lint.relations('suits').map(r => `${r.args[0]}\u0000${r.args[1]}`));
-    const waits = [...(lint.module.rules ?? []).map(r => [r.id, r.when] as const),
-      ...(lint.module.observations ?? []).map(o => [o.id, o.when] as const)];
+    const waits = [...(lint.read.rules ?? []).map(r => [r.id, r.when] as const),
+      ...(lint.read.observations ?? []).map(o => [o.id, o.when] as const)];
     for (const [id, when] of waits.filter(([w]) => w.includes('__'))) {
       const asked = [...JSON.stringify(when ?? null).matchAll(/"name":"tried","args":\["([^"?]+)","([^"?]+)"\]/g)];
       // (One of several tries of a thing offered is enough: prodded or pried or pushed, Half the Hive's heart.)

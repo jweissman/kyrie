@@ -1,5 +1,5 @@
 import type { CampaignView } from '../campaign-view';
-import { type Operator, type Predicate, type Value, ModuleWriter } from 'kyr-lang';
+import { type Module, type Operator, type Predicate, type Value, ModuleWriter, SaidOut } from 'kyr-lang';
 import type { PublicChoice } from './action-presentation';
 import { PlayerView } from './player-view';
 import { PlayerRevision } from './player-revision';
@@ -12,9 +12,10 @@ export interface Short { choice: PublicChoice; action: Operator; cost: number; h
 // grounded once in a world where the company has coin to spare, keeping those that open there and not here. Tessary's
 // W21: Pounce's draft for six coin was never offered to a player with five, and nothing was said.
 export class CoinReading {
-  // The comparisons of the company's coin with a price in a requirement: quantity(actor, gold) >= price.
-  private static prices(p: Predicate | undefined, out: { right: Value; actor: string }[] = []) {
-    if (!p) { return out; }
+  // The comparisons of the company's coin with a price in what an act asks: quantity(actor, gold) >= price, written
+  // there or under a name (Wrayford's printReady(actor): OR-11556).
+  private static asked(module: Module, a: Operator) { return this.prices(SaidOut.every(module, a.requires)); }
+  private static prices(p: Predicate, out: { right: Value; actor: string }[] = []) {
     if (p.kind === 'compare' && ['>=', '>'].includes(p.operator) && p.left.kind === 'call'
       && p.left.name === 'quantity' && p.left.args[1] === 'gold') { out.push({ right: p.right, actor: p.left.args[0]! }); }
     if (p.kind === 'and' || p.kind === 'or') { this.prices(p.left, out); this.prices(p.right, out); }
@@ -29,7 +30,7 @@ export class CoinReading {
   }
   private static short(campaign: CampaignView, schemas?: ReadonlySet<string>): Short[] {
     const world = campaign.world, actor = campaign.playerActor;
-    const priced = this.priced(campaign.module.actions, schemas);
+    const priced = this.priced(campaign.module, schemas);
     if (!actor || !priced.size || !world.module.measures.some(m => m.name === 'quantity')) { return []; }
     const have = world.number(ModuleWriter.call('quantity', actor, 'gold'));
     // The same purse supposed whatever it holds, so that a coin spent asks no price again.
@@ -40,7 +41,7 @@ export class CoinReading {
     // As the page would offer them: of what the company sees, named as it would name them (the architecture review's
     // A20: they bypassed what the page keeps from the company).
     const short = PlayerView.offer(campaign, opened).map(row => ({ ...row, have,
-      cost: Math.max(0, ...this.prices(row.action.requires).filter(p => p.actor === actor)
+      cost: Math.max(0, ...this.asked(campaign.module, row.action).filter(p => p.actor === actor)
         .map(p => world.number(p.right))) }));
     return short;
   }
@@ -48,10 +49,11 @@ export class CoinReading {
   private static readonly enough = 100000;
   // The actions with a price, found once for a module's actions (again where they grow), not for every page.
   private static readonly pricing = new WeakMap<readonly Operator[], { length: number; priced: Operator[] }>();
-  private static priced(actions: readonly Operator[], schemas?: ReadonlySet<string>): Set<string> {
+  private static priced(module: Module, schemas?: ReadonlySet<string>): Set<string> {
+    const actions = module.actions;
     let had = this.pricing.get(actions);
     if (had?.length !== actions.length) {
-      had = { length: actions.length, priced: actions.filter(a => this.prices(a.requires).length) };
+      had = { length: actions.length, priced: actions.filter(a => this.asked(module, a).length) };
       this.pricing.set(actions, had);
     }
     return new Set(had.priced.filter(a => !schemas || schemas.has(a.schema ?? a.id)).map(a => a.id));

@@ -1,5 +1,5 @@
 import { type Call, type Module, type Objective, type Predicate, type Query, type Wanted, type Way, Bearing,
-  KyrObjectives, ModuleWriter, QueryIndex } from 'kyr-lang';
+  KyrObjectives, ModuleWriter, QueryIndex, SaidOut } from 'kyr-lang';
 import { Bringing } from './bringing';
 import { Givens } from './givens';
 import { type Asks, NeedsKept } from './needs-kept';
@@ -115,12 +115,11 @@ export class ProcessNeeds {
     ModuleWriter.conditionCalls(p, call => { into.push(call); return call; });
     return into;
   }
-  // A condition's parts under its ands, the names an author gave parts of it said out (Bearing.opened): one named and
+  // A condition's parts under its ands, the names an author gave parts of it said out (SaidOut): one named and
   // one written out have the same (OR-11678). A shared word (holding, dark, able) is no author's short for something:
   // it stays the word its readers look for. To be read.
   static parts(module: Module, p: Predicate | undefined): Predicate[] {
-    return p ? this.conjuncts(Bearing.opened(p, name => name.includes('__') ? QueryIndex.of(module, name) : undefined))
-      : [];
+    return p ? this.conjuncts(SaidOut.own(module, p)) : [];
   }
   // What would end a condition, by each part it wants not so: a fact, or, a name said out, whatever the name says (not
   // lullday(), that the week's count is not at its sixth day).

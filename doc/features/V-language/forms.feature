@@ -1603,5 +1603,18 @@ Feature: Authoring forms and their lint
       know is an error of the walk's own, never an empty answer. Then one way to look into a condition, named or not,
       that keeps parameters, alternatives and negation as they are. Acceptance: OR-11553 and OR-11554 by the first;
       OR-11556 and OR-11557 by the second; no text of the corpus newly refused without its fault being shown
-    Status: open (30 Dec)
+    Spec: packages/kyr-lang/test/query-cycles.test.ts
+    Test: refuses one that reads itself in a count or a sum, by the names it goes round by
+    Test: refuses an unknown nothing binds in a Query as in a rule, in the same words
+    Test: says so where it meets a kind of expression it does not know
+    Spec: test/condition-named-readers.test.ts
+    In: what is read of an act's condition, written out and named
+    Test: is the same price, the same refusal and the same lesson
+    Spec: test/condition-named-lint.test.ts
+    In: a lint asked of a condition written out and named
+    Test: says the same of it, and what is true of it
+    Status: closed (31 Dec, conditions-1231): one walk over every kind of expression, with what binds where, for cycles and
+      binding (ExpressionWalk); and one way to read a condition by its shape, named or not, its parameters, alternatives
+      and nots kept (SaidOut), for the page's readers and the lints. No text of the corpus is newly refused. Whether a
+      scenario may wait unneared, read by the name still, is its own row, OR-13858
     When: M22-beta, Instruments

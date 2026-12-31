@@ -1,4 +1,4 @@
-import type { Change, Module, Operator, Predicate, Value } from 'kyr-lang';
+import { type Change, type Module, type Operator, type Predicate, type Value, SaidOut } from 'kyr-lang';
 
 // What a choice commits the company to that it cannot take back is said before it is chosen (the audit's SLIP-09:
 // one-way and irreversible choices had been marked case by case, with no guarantee). A way that goes one way only
@@ -8,7 +8,8 @@ import type { Change, Module, Operator, Predicate, Value } from 'kyr-lang';
 export interface Commitment { action: string; place: string }
 export class CommitmentLint {
   // The actions that put the company where nothing leads out of, and say nothing of it first.
-  static unmarked(module: Module, connects: readonly string[][], company?: string): Commitment[] {
+  static unmarked(written: Module, connects: readonly string[][], company?: string): Commitment[] {
+    const module = SaidOut.module(written);
     const places = new Set(module.entities.filter(e => e.type === 'place').map(e => e.id));
     const ways = new Set(connects.map(c => c[1]!));
     return module.actions.filter(a => !a.grave).flatMap(a => this.puts(a, company)

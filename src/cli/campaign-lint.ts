@@ -2,7 +2,7 @@ import { ActionSchemas } from '../campaign/action-schemas';
 import { PlaySession } from '../session/play-session';
 import { ItemCatalog } from '../item-catalog';
 import { Canon } from '../canon/canon';
-import { Spatial, parseAbility, type Entity, type Module, EndingOrder, Makings, type Making, type Call, type World } from 'kyr-lang';
+import { Spatial, parseAbility, type Entity, type Module, EndingOrder, Makings, SaidOut, type Making, type Call, type World } from 'kyr-lang';
 import { Effects } from '../effects';
 import { EffectShadows } from '../ports/effects';
 import { DrawnChoice } from './drawn-choice';
@@ -25,6 +25,13 @@ export class CampaignLint {
     this.entities = new Map(session.campaign.module.entities.map(e => [e.id, e]));
   }
   get module(): Module { return this.session.campaign.module; }
+  // The module with its author's own names said out in what its rules, acts and words ask (SaidOut), for a check that
+  // reads a condition by its shape: named or written out, it is judged the same (OR-11557).
+  get read(): Module {
+    if (this.said?.of !== this.module) { this.said = { of: this.module, read: SaidOut.module(this.module) }; }
+    return this.said.read;
+  }
+  private said?: { of: Module; read: Module };
   get world(): World { return this.session.campaign.world; }
   add(level: Finding['level'], check: string, message: string) {
     this.findings.push({ level, check, where: this.path, message });
@@ -87,7 +94,7 @@ export class CampaignLint {
   anchors() {
     const company = this.session.campaign.playerActor;
     if (!company) { return; }
-    for (const r of this.module.rules ?? []) {
+    for (const r of this.read.rules ?? []) {
       if (!r.place || r.heard || !['at', 'beside'].includes(r.anchor ?? '')) { continue; }
       const reaches = r.effects.some(c => c.call.args[0] === company);
       if (!reaches || CampaignLint.asksWhere(r.when, company, r.place)) { continue; }
@@ -114,7 +121,7 @@ export class CampaignLint {
     const sky = this.module.entities.find(e => /(^|__)sky$/.test(e.id))?.id;
     if (!sky) { return; }
     const told = /\b(in the sun|the sun is|sunlight|sunshine|sunlit|in the rain|the rain is|raining|snowing)\b/i;
-    for (const o of this.module.observations ?? []) {
+    for (const o of this.read.observations ?? []) {
       if (o.aspect === 'weather' || !told.test(o.text) || JSON.stringify(o.when).includes(`"${sky}"`)) { continue; }
       // Near a thing or someone, where they are.
       const room = o.place && (this.world.one('at', o.place) ?? o.place);
@@ -137,7 +144,7 @@ export class CampaignLint {
     const company = this.session.campaign.playerActor;
     if (!company) { return; }
     const others = JSON.stringify({ kind: 'call', name: 'distinct', args: ['actor', company] });
-    const lists = [...this.module.actions.map(a => ({ id: a.schema ?? a.id, effects: [...a.success, ...a.failure],
+    const lists = [...this.read.actions.map(a => ({ id: a.schema ?? a.id, effects: [...a.success, ...a.failure],
       theirs: JSON.stringify(a.requires ?? {}).includes(others) })),
     ...(this.module.rules ?? []).map(r => ({ id: r.id, effects: r.effects, theirs: false }))];
     for (const { id, effects, theirs } of lists) {
@@ -227,7 +234,7 @@ export class CampaignLint {
   // closing condition (departed, fourthDay, morningAfter), and a journey says of the pairs that did hold together.
   endings() {
     const ends = (this.module.rules ?? []).filter(r => EndingOrder.shuts(r))
-      .map(r => ({ id: r.id, shuts: EndingOrder.shuts(r), asks: EndingOrder.asks(r) }));
+      .map(r => ({ id: r.id, shuts: EndingOrder.shuts(r), asks: EndingOrder.asks(this.module, r) }));
     ends.forEach((late, i) => {
       const early = ends.slice(0, i).find(e => e.shuts === late.shuts && EndingOrder.within(e.asks, late.asks));
       if (early) { this.add('warning', 'ending', `${late.id} is never reached: ${early.id} comes first, and holds whenever it does`); }

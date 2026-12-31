@@ -54,9 +54,9 @@ describe('an ending over another', () => {
     // The lint says a later ending is never reached where an earlier one asks only part of what it asks; the general
     // one, held back by the particular, asks that the particular does not hold.
     const shadowed = (over: string) => {
-      const [general, particular] = ModuleParser.parse(`Module m "M" { Place yard "the yard" is site.
-        Ending general "G" when a() "G". Ending particular "P"${over} when a() and b() "P". }`).rules!;
-      return EndingOrder.within(EndingOrder.asks(general!), EndingOrder.asks(particular!));
+      const module = ModuleParser.parse(`Module m "M" { Place yard "the yard" is site.
+        Ending general "G" when a() "G". Ending particular "P"${over} when a() and b() "P". }`), [general, particular] = module.rules!;
+      return EndingOrder.within(EndingOrder.asks(module, general!), EndingOrder.asks(module, particular!));
     };
     expect([shadowed(''), shadowed(' over general')]).toEqual([true, false]);
   });

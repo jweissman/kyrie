@@ -1,5 +1,5 @@
 {
- "version": "0.29.3",
+ "version": "0.30.0",
  "world": {
   "ActFinds": "class { static bound, static found, static of, static said, static unclear, static written }",
   "AimWords": "class { static doing, static meant, static title, static verbs }",
@@ -43,6 +43,7 @@
   "ReadDependents": "class { asleep, awake, file, free, know, sleeps, why }",
   "Reads": "class { static names }",
   "RiddleNames": "class { static of }",
+  "SaidOut": "class { static every, static module, static own }",
   "Signature": "interface { exclusive, most?, name, private?, roles?, types }",
   "SlotReads": "type Map<Map<string, unknown>, [ Map<string, unknown>, KeptRuns ]>",
   "Spreading": "class { static at, static looked, static measure, static near, static reads }",

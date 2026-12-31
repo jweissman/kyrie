@@ -11,7 +11,7 @@ import type { CampaignLint } from './campaign-lint';
 export class CrossingLint {
   static run(lint: CampaignLint) {
     const company = lint.session.campaign.playerActor ?? 'party';
-    for (const a of lint.module.actions) {
+    for (const a of lint.read.actions) {
       const found = this.crossing(lint, a, company);
       if (!found) { continue; }
       const [from, to] = found;

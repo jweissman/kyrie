@@ -1,4 +1,4 @@
-import type { Module, Predicate } from 'kyr-lang';
+import { type Module, type Predicate, SaidOut } from 'kyr-lang';
 import type { CampaignLint } from './campaign-lint';
 
 // The companion audit (OR-7452; the owner, 4 December: "companions should be more interesting too, and always have
@@ -26,7 +26,8 @@ export class CompanionAudit {
       ...c.turn ? [] : ['a turn in their arc (an act of theirs once they travel with you)'],
       ...c.exit ? [] : ['an exit (Leaves "…", or an act that parts them from the company)']];
   }
-  static census(m: Module): CompanionHas[] {
+  static census(written: Module): CompanionHas[] {
+    const m = SaidOut.module(written);
     const changes = JSON.stringify([m.initial, ...(m.rules ?? []).map(r => r.effects),
       ...m.actions.map(a => [a.success, a.failure])]);
     return this.hireable(m, changes).map(id => {

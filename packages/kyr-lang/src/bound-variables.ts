@@ -1,4 +1,5 @@
 import { ComputedRelations } from './computed-relations';
+import { type Asked, ExpressionWalk } from './expression-walk';
 import type { Change, Predicate } from './world-definition';
 import type { Operator } from './module';
 
@@ -7,12 +8,21 @@ import type { Operator } from './module';
 export class BoundVariables {
   // A condition that compares ?variables nothing in it binds is never true: the comparison reads nothing. Alone,
   // "purse(?m) > quantity(?m, gold)" is false for every dealer; "buysValuables(?m) and purse(?m) > …" binds them.
+  // One is bound by a fact asked beside the comparison or around it: what a not or a count finds is its own
+  // (Asked.within). In a rule's condition, an observation's and a Query's alike (OR-11554).
   static bound(id: string, when: Predicate) {
-    const seen = { bound: new Set<string>(), compared: new Set<string>() };
-    this.variables(when, seen, true);
-    const loose = [...seen.compared].filter(v => !seen.bound.has(v));
-    if (loose.length) { throw new Error(`${id} compares ${loose.join(', ')}, which nothing in its condition binds`); }
+    const asks = ExpressionWalk.asks(when), found = asks.filter(a => this.finds(a));
+    const loose = new Set(asks.filter(a => !this.finds(a)).flatMap(a => a.call.args.filter(v => v.startsWith('?')
+      && !found.some(f => f.call.args.includes(v) && f.within.every((w, i) => w === a.within[i])))));
+    if (loose.size) { throw new Error(`${id} compares ${[...loose].join(', ')}, which nothing in its condition binds`); }
   }
+  // Whether a fact the condition asks, under no not and in no count, finds this variable.
+  static found(when: Predicate, variable: string): boolean {
+    return ExpressionWalk.asks(when).some(a => !a.within.length && this.finds(a) && a.call.args.includes(variable));
+  }
+  // `distinct` and `within` test what is bound, and bind nothing (one asked of nothing bound threw mid-pass: the
+  // review's A9).
+  private static finds(a: Asked): boolean { return a.as === 'fact' && !ComputedRelations.has(a.call.name); }
   // What a rule writes is what its condition binds: a variable it did not bind was written as itself, and kept (the
   // architecture review's A9: `Assert marked(?t)` under `at(ann, hall)`, or under `not lit(?t)`, kept marked(?t)).
   static writes(id: string, when: Predicate, effects: Change[]) {
@@ -60,20 +70,5 @@ export class BoundVariables {
       case 'or': { const right = this.binds(p.right); return new Set([...this.binds(p.left)].filter(v => right.has(v))); }
       default: return new Set();
     }
-  }
-  static variables(p: Predicate, seen: { bound: Set<string>; compared: Set<string> }, positive: boolean) {
-    if (p.kind === 'call') {
-      // `distinct` and `within` test what is bound, and bind nothing (one asked of nothing bound threw mid-pass: the
-      // review's A9).
-      const into = ComputedRelations.has(p.name) ? seen.compared : positive ? seen.bound : undefined;
-      for (const a of p.args.filter(x => x.startsWith('?'))) { into?.add(a); }
-    }
-    if (p.kind === 'compare') {
-      for (const v of [p.left, p.right]) {
-        if (v.kind === 'call') { for (const a of v.args.filter(a => a.startsWith('?'))) { seen.compared.add(a); } }
-      }
-    }
-    if (p.kind === 'and' || p.kind === 'or') { this.variables(p.left, seen, positive); this.variables(p.right, seen, positive); }
-    if (p.kind === 'not') { this.variables(p.value, seen, false); }
   }
 }
