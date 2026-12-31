@@ -5615,3 +5615,29 @@ Trade-off: a fight that goes on by itself asks less, so what the player set befo
 
 [The ask](architecture/mission-22/beta/asks/2026-12-31-a-row-a-classical-look-and-four-slots.md). Adds to: DR-378,
 DR-131, DR-482. Rows: OR-14114, OR-10930, OR-8489.
+
+### DR-685 · The map drawer is told what things are, and is stretched by arenas and by a metropolis · 2026-12-31 · active
+
+The owner, 31 December: "design a metropolis with lots of different kinds of buildings (museums, cathedrals, palaces etc) as a
+stretch of our mapmaking"; "invert-control on kyr-cartogapher a bit further"; "a bunch of huge arena levels of different kinds".
+The lead's calls, which can be taken back:
+
+- **The drawer knows squares, walls, light and ink, and no buildings.** What a chapel or a palace is, how large, what stands in it
+  and how, is a catalogue handed to it. The game hands it the game's own, and another setting another; the package keeps a small
+  plain one for its tests.
+- **It gives back plain values:** where one can stand, what blocks a step or a sight, where the doors are, and the picture in
+  layers. Whoever asks may lay out a place and never draw it, or draw a part of it. Nothing is asked of a screen or a clock.
+- **It is turned round by its uses,** and not in the abstract: the game's floors, the arenas and the metropolis are three callers,
+  and a door is opened in the package when the second of them wants it. What is drawn today is drawn the same after.
+- **The arenas come first,** since the survival game wants them on Friday: a dozen, of a hundred squares across or more, that
+  play unlike each other for a reason that can be said (cover, a narrow way, water, open ground, a height, rooms in a ring).
+- **The metropolis is a long work, seen in stages:** its ground, walls, river and streets; its wards; then its great buildings by
+  kind, a museum, a cathedral, a palace, a library, an exchange, baths, a theatre, an arsenal and more, each entered and gone
+  through. Two buildings of a kind differ, and two kinds are told apart from above with their names covered.
+- **It is made as a drawing first.** It becomes the capital of a country when it is worth a life's going there, and the first hour
+  never waits for it, nor loads it (DR-590).
+
+Trade-off: a city drawn before anybody lives in it may have to be drawn again when they do. It is a stretch, and it is meant to be.
+
+[The ask](architecture/mission-22/beta/asks/2026-12-31-a-metropolis-and-arenas.md). Adds to: DR-632, DR-665, DR-669,
+DR-670, DR-683. Rows: OR-14116, OR-14117, OR-14118.

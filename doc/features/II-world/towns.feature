@@ -286,3 +286,15 @@ Feature: Towns and their frames
       a first name unless it is meant. Then OR-11231, OR-12020 and OR-12919 by their own
     Status: open (30 Dec)
     When: M22-beta, World
+
+  @OR-14118 @P3 @direction
+  Scenario: A metropolis is drawn, ward by ward, with its great buildings entered and gone through
+    Wanted: "a long-horizon task to design a metropolis with lots of different kinds of buildings (museums, cathedrals,
+      palaces etc) as a stretch of our mapmaking" | the owner, 31 December (asks/2026-12-31-a-metropolis-and-arenas.md; DR-685)
+    How: in stages, each with a picture to look at: the ground, its river, walls and streets; the wards, each of its own grain;
+      ten kinds of great building or more, each with its plan inside; the small houses between them; then the whole at three
+      heights, the city, a ward and a floor. From a key, so that another key is another city. Acceptance: of thirty buildings
+      shown from above with no names, somebody who has not seen them says the kind of most; every door is reached from the
+      gate; no two of a kind have one plan. Beside WD-01 and WM-06, which want people in it
+    Status: open (31 Dec)
+    When: M23, World

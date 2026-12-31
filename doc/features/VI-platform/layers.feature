@@ -2111,3 +2111,15 @@ Feature: Architecture and layers
       the package); and discovery-scale measures a time, outside every gating lane. Left: the cartographer's page, and
       the runtime read for what looks back
     When: M22-beta, Instruments
+
+  @OR-14117 @P2 @requirement
+  Scenario: The map drawer is handed what a room's use means, and knows no building of its own
+    Wanted: "how to invert-control on kyr-cartogapher a bit further as we start to consider integrating it in the application
+      in different ways" | the owner, 31 December (asks/2026-12-31-a-metropolis-and-arenas.md; DR-685)
+    How: the uses of rooms, the things that stand in them and the kinds of ward are a catalogue given by the caller (now
+      RoomUses.all and block-wards, in the package); laying out, asking where one can stand, and drawing are three doors, each
+      used without the others. Acceptance: no name of a building or a people is left in packages/kyr-cartographer/src; the
+      game's floors and great places are drawn to the same bytes; a caller of the package's own test lays out a place of uses
+      that the game has never heard of; the page loads no more than before
+    Status: open (31 Dec)
+    When: M22-gamma, Instruments

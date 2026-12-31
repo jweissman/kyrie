@@ -1432,3 +1432,14 @@ Feature: Dungeons and sites
       the way out is on that page, and brings the company to the gate at one press; before the choice no page changes
     Status: open (31 Dec)
     When: gamma, World
+
+  @OR-14116 @P2 @requirement
+  Scenario: A dozen great arenas, each playing unlike the others
+    Wanted: "prep for survivor: make us a bunch of huge arena levels of different kinds" | the owner, 31 December
+      (asks/2026-12-31-a-metropolis-and-arenas.md; DR-685)
+    How: written as the great places are, for the survival game (OR-13983): a hundred squares across or more, with where one
+      can stand and what stops a bolt as plain values. Acceptance: each says in a line what it asks of whoever fights there;
+      none has a corner that cannot be reached or a place where nothing can reach one; laid out in under a second; a sheet of
+      the twelve can be told apart at the size of a thumb
+    Status: open (31 Dec)
+    When: M22-gamma, World
