@@ -236,7 +236,7 @@ export class Board implements BoardApi {
     const cell = this.cellOf(chosen), glide = chosen !== this.chosen && cell !== undefined;
     this.chosen = chosen; this.bound = bound; this.courses = courses;
     this.lay(); this.rims();
-    if (glide) { this.view.show(this.grid.centres[cell]!, this.hereAt()); }
+    if (glide) { this.view.show(this.grid.centres[cell]!, this.hereAt(), this.land.marks.some(m => m.cell === cell)); }
     this.dirty = true;
   }
   // The ways over the land from where you are: to where you are bound, with its pennant, and paler to what is chosen

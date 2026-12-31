@@ -1,8 +1,10 @@
 import { MathUtils, PerspectiveCamera, Vector2, Vector3 } from 'three';
+import { MapControls } from 'three/examples/jsm/controls/MapControls.js';
 
 // A part of the view something lies over, from -1 to 1 across (left to right) and up (bottom to top).
 interface Box { x0: number; x1: number; y0: number; y1: number }
-import { MapControls } from 'three/examples/jsm/controls/MapControls.js';
+// How a point is brought clear: from how far off, of what, and whether it has a name to be kept clear with it.
+interface Clearing { far: number; over: Box[]; named: boolean }
 
 // What the board is looked at through: over the whole country (BoardCamera), or held on one hex of it (BoardNearView).
 export interface BoardView {
@@ -13,7 +15,7 @@ export interface BoardView {
   // Told each time it is moved by the player's own hand.
   moved(then: () => void): void;
   hold(at: Vector2, reach: number): void;
-  show(p: Vector2, here?: Vector2): void;
+  show(p: Vector2, here?: Vector2, named?: boolean): void;
   back(now?: boolean): void;
   zoom(by: number): void;
   fit(width: number, height: number): void;
@@ -90,23 +92,27 @@ export class BoardCamera implements BoardView {
   }
   // Whether a point on the land is well within the view, and not under anything over it: its sign as well as its
   // point, by the margin a sign is brought out by (see clear; a sign's foot had stood over the top of the card).
-  sees(p: Vector2, over: Box[] = []): boolean {
+  // named: whether what stands there has a name to read beside its sign (see NAME).
+  sees(p: Vector2, over: Box[] = [], named = true): boolean {
     const v = new Vector3(p.x, 0.4, p.y).project(this.camera);
-    return v.z < 1 && Math.abs(v.x) < 0.82 && Math.abs(v.y) < 0.78 && !BoardCamera.under(v, over, BoardCamera.SIGN);
+    return v.z < 1 && Math.abs(v.x) < 0.82 && Math.abs(v.y) < 0.78
+      && !BoardCamera.under(v, over, BoardCamera.SIGN, named);
   }
   // About half a sign, on the view, around the point it stands for.
   private static readonly SIGN = 0.06;
   // What is chosen brought into view only if it is not in it already: framed together with where you are, the view
   // standing off as far as it must for both to be seen, and no further; and never left under the card that says it
   // (a lone tower heard of, chosen from the Notes, had stood under "You are at Karir": the playtest of 7 November).
-  show(p: Vector2, here?: Vector2): void {
+  // A hex of the land has no name to be kept clear: touched beside the card, the map had slid away under the hand, and
+  // the second touch, which sets out for it, came down on the sign of a ruin next to it (OR-14088).
+  show(p: Vector2, here?: Vector2, named = true): void {
     const over = this.covered();
-    if (this.sees(p, over)) { return; }
-    if (!here) { this.to(this.clear(p, p, this.distance, over)); return; }
+    if (this.sees(p, over, named)) { return; }
+    if (!here) { this.to(this.clear(p, p, { far: this.distance, over, named })); return; }
     const mid = p.clone().add(here).multiplyScalar(0.5), half = p.distanceTo(here) / 2 + 1.4;
     const need = half / (Math.tan(MathUtils.degToRad(BoardCamera.FOV / 2)) * Math.min(1, this.camera.aspect));
     const far = Math.max(this.distance, Math.min(need, this.controls.maxDistance));
-    this.to(this.clear(p, mid, far, over), far);
+    this.to(this.clear(p, mid, { far, over, named }), far);
   }
   // The parts of the view covered by what lies over the board.
   private covered(): Box[] {
@@ -119,8 +125,9 @@ export class BoardCamera implements BoardView {
   }
   // The box a point is under, or too near the left of to have its name read (a chosen place's name is to the right
   // of its sign: see BoardLabels).
-  private static under(v: Vector3, over: Box[], margin: number): Box | undefined {
-    return over.find(b => v.x > b.x0 - margin - BoardCamera.NAME && v.x < b.x1 + margin && v.y > b.y0 - margin
+  static under(v: { x: number; y: number }, over: Box[], margin: number, named = true): Box | undefined {
+    const name = named ? BoardCamera.NAME : 0;
+    return over.find(b => v.x > b.x0 - margin - name && v.x < b.x1 + margin && v.y > b.y0 - margin
       && v.y < b.y1 + margin);
   }
   // About how much of the view a place's name takes, across.
@@ -129,20 +136,20 @@ export class BoardCamera implements BoardView {
   // would be under something there; then moved the least way that brings it out beside it (left of a card at the
   // right, above one along the foot), along the ground as the view is turned. Each step is reckoned as if the view
   // moved evenly, which it does not from far off, so it is taken again from where it brought the view, a few times.
-  private clear(p: Vector2, target: Vector2, far: number, over: Box[]): Vector2 {
+  private clear(p: Vector2, target: Vector2, by: Clearing): Vector2 {
     let at = target;
     for (let i = 0; i < 4; i++) {
-      const next = this.beside(p, at, far, over);
+      const next = this.beside(p, at, by);
       if (!next) { break; }
       at = next;
     }
     return at;
   }
   // One step of that: where to look instead, or nothing if the point is clear from here.
-  private beside(p: Vector2, target: Vector2, far: number, over: Box[]): Vector2 | undefined {
-    const at = this.seen(p, target, far), box = BoardCamera.under(at, over, BoardCamera.SIGN);
+  private beside(p: Vector2, target: Vector2, { far, over, named }: Clearing): Vector2 | undefined {
+    const at = this.seen(p, target, far), box = BoardCamera.under(at, over, BoardCamera.SIGN, named);
     if (!box) { return undefined; }
-    const m = 0.1, left = box.x0 - m - BoardCamera.NAME;
+    const m = 0.1, left = box.x0 - m - (named ? BoardCamera.NAME : 0);
     const moves = [[left - at.x, 0], [box.x1 + m - at.x, 0], [0, box.y0 - m - at.y], [0, box.y1 + m - at.y]]
       .filter(([dx, dy]) => Math.abs(at.x + dx!) < 0.85 && Math.abs(at.y + dy!) < 0.85)
       .sort((a, b) => Math.hypot(a[0]!, a[1]!) - Math.hypot(b[0]!, b[1]!));
@@ -176,8 +183,9 @@ export class BoardCamera implements BoardView {
   // Back to where you are, clear of the card beside it: the card stands in the frame's menu column (OR-380), over the
   // middle of the board on a wide screen, and where you are had been drawn under it.
   back(now = false): void {
-    this.to(this.clear(this.home, new Vector2(this.home.x, this.home.y - BoardCamera.AHEAD), this.distance,
-      this.covered()), this.distance, now || this.still);
+    const look = new Vector2(this.home.x, this.home.y - BoardCamera.AHEAD);
+    this.to(this.clear(this.home, look, { far: this.distance, over: this.covered(), named: true }), this.distance,
+      now || this.still);
   }
   // The glide given up where it has got to.
   stop(): void { this.glide = undefined; }
