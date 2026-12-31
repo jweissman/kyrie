@@ -38,8 +38,8 @@ describe('the resting page\'s four rows', () => {
     expect(new Set(names).size).toBe(names.length);
     expect(names.indexOf('cut')).toBeLessThan(Math.min(...['gilt', 'next', 'out', 'danger'].map(n => names.indexOf(n))));
     // What is gathered behind a row or two, once all that has a place has it, and then a place for the turn to
-    // what is past the four (Gathering).
-    expect(names.slice(-7)).toEqual(['danger', 'prized', 'works', 'onward', 'leaves', 'gathered', 'turned']);
+    // what is past the four (Gathering); and over all of it the answers to somebody dying here (OR-13859).
+    expect(names.slice(-8)).toEqual(['danger', 'prized', 'works', 'onward', 'leaves', 'gathered', 'turned', 'dying']);
   });
   it('are never more than the page has room for, the aim\'s step among them, and none of them again after', async () => {
     const at = await page(), seats = FourSeats.of(at), four = seats.four.map(c => c.id);
