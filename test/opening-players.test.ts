@@ -5,7 +5,7 @@ import { PlayTool } from '../src/cli/play-tool';
 import { Runner, type Said } from '../src/cli/runner';
 import type { Journey } from '../src/session/journey';
 import { Glanced } from './support/glanced';
-import { GoldRounds } from './support/gold-rounds';
+import { GoldWatch } from './support/gold-watch';
 import { HonestPlayer } from './support/honest-player';
 import { ModuleWriter } from 'kyr-lang';
 import { Narrator } from '../src/presentation/narrator';
@@ -171,13 +171,13 @@ describe('the oubliette\'s promises', () => {
 // the ford road. Morrow is resolved four ways besides the silver: turned by the pay he owes (he rides off whole), read
 // his own charter (the lord's share left for the reeve), outwitted (penned in his own toll-pit), or fought (his band
 // sworn to remember the company), each a contested act played by its words, each a change the world keeps, never prose
-// alone. At every turn of every path the gold keeps its contract (GoldRounds.breach). Whole drawn lives: CI's suite and
+// alone. At every turn of every path the gold keeps its contract (GoldWatch.breach). Whole drawn lives: CI's suite and
 // the night's.
 const begin = async (as = 'human/warrior/Aud'): Promise<Journey> =>
   (await PlayTool.start(PlayTool.parse(['--world', 's0', '--as', as, '--opening', 'oubliette']))).journey;
 const at = (j: Journey, who: string) => j.campaign.world.one('at', who);
 const breach = (j: Journey) => {
-  const g = Glanced.of(j.session); return GoldRounds.breach(j.campaign, g.glance, g.screen);
+  const g = Glanced.of(j.session); return GoldWatch.breach(j.campaign, g.glance, g.screen);
 };
 // Each step played by its words, a check's outcome forced where one is given, the gold's contract read after it.
 type Step = string | [string, 'pass' | 'fail'];
@@ -363,7 +363,7 @@ describe("the oubliette's knot", () => {
   it('is led by its gold from the dark to the yard, where the talk leads and the fight stands beside it', async () => {
     const j = await begin(), h = new HonestPlayer(j.session), broken: string[] = [];
     for (let n = 0; n < 40 && at(j, 'party') !== 'region__s1_oubliette_yard'; n++) {
-      const b = GoldRounds.breach(j.campaign, h.glanced.glance, h.glanced.screen);
+      const b = GoldWatch.breach(j.campaign, h.glanced.glance, h.glanced.screen);
       if (b) { broken.push(`move ${n}: ${b}`); }
       if (!await h.step()) { break; }
     }

@@ -75,9 +75,9 @@ export class FeatureCoverage {
         out.push({ call: 'it', how: 'it', words });
       }
     }
-    // CI turns on these two lanes explicitly. Recognize their suite names without treating an
-    // arbitrary skipIf condition as a proof or changing a test's own skip status.
-    const lane = String.raw`\.skipIf\(\s*!process\.env\.KYRIE_(?:BROWSER|IMAGES)\s*\)`;
+    // CI turns on these lanes explicitly (MET is the night's own, over the lives it has just led). Recognize their
+    // suite names without treating an arbitrary skipIf condition as a proof or changing a test's own skip status.
+    const lane = String.raw`\.skipIf\(\s*!process\.env\.KYRIE_(?:BROWSER|IMAGES|MET)\s*\)`;
     const re = new RegExp('\\b(describe(?:' + lane + '|\\.\\w+)?|it|test)(\\.(?:todo|failing|skip|only|if\\([^)]*\\)))?\\(\\s*'
       + '((?:([\'"`])(?:\\\\.|(?!\\4).)*\\4\\s*\\+?\\s*)+)', 'g');
     for (const m of text.matchAll(re)) {
