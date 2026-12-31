@@ -3228,6 +3228,8 @@
     "test/trouble-again.test.ts": 900,
     "test/arena-tiles.test.ts": 1500,
     "test/arenas.test.ts": 4300,
-    "test/floors-pointed.test.ts": 2600
+    "test/floors-pointed.test.ts": 2600,
+    "test/arena-canvas-browser.test.ts": 340,
+    "test/arenas-kept.test.ts": 300
   }
 }

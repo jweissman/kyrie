@@ -1,0 +1,58 @@
+import { describe, expect, test } from 'bun:test';
+import { ArenaLens } from '../../web/arenas/arena-lens';
+
+// The lens an arena is looked at through (OR-14119): the place under the hand stays under it, and nothing jumps.
+class Looking {
+  static readonly box = [4, -1, 116, 97] as const;
+  static readonly hand: [number, number] = [870, 336];
+  static of(still = false): ArenaLens {
+    const lens = new ArenaLens(still);
+    lens.of(this.box, [1280, 800]);
+    return lens;
+  }
+  // Every frame until it comes to rest, its size and how far the place first under the hand has slipped from it.
+  static run(lens: ArenaLens, each = (): void => { /* nothing asked */ }): { sizes: number[]; slip: number } {
+    const was = lens.square(this.hand), sizes = [lens.scale];
+    let slip = 0;
+    for (let i = 0; i < 400; i++) {
+      if (i < 20) { each(); }
+      if (!lens.step(16.7)) { break; }
+      sizes.push(lens.scale);
+      const [x, y] = lens.view(was);
+      slip = Math.max(slip, Math.hypot(x - this.hand[0], y - this.hand[1]));
+    }
+    return { sizes, slip };
+  }
+}
+
+describe('an arena looked at', () => {
+  test('from the whole of it to the nearest, about the hand, by even steps, and back to the whole', () => {
+    const lens = Looking.of(), near = Looking.run(lens, () => { lens.nearer(1.2, Looking.hand); });
+    expect(lens.scale).toBe(lens.greatest);
+    expect(near.slip).toBeLessThan(0.5);
+    expect(Math.max(...near.sizes.slice(1).map((s, i) => s / near.sizes[i]!))).toBeLessThan(1.25);
+    Looking.run(lens, () => { lens.nearer(1 / 1.2, [100, 700]); });
+    expect([lens.scale, ...lens.at]).toEqual([lens.least, 62, 47.5]);
+  });
+  test('asked the other way, it turns at once', () => {
+    const lens = Looking.of();
+    lens.nearer(4, Looking.hand); lens.step(16.7); lens.step(16.7);
+    const was = lens.scale;
+    lens.nearer(0.9, Looking.hand); lens.step(16.7);
+    expect(lens.scale).toBeLessThan(was);
+  });
+  test('dragged past its edge it gives less, and is drawn back when let go', () => {
+    const lens = Looking.of();
+    lens.nearer(4, [640, 400]); Looking.run(lens);
+    for (let i = 0; i < 100; i++) { lens.drag([600, 400], [640, 400]); }
+    const past = lens.at[0];
+    lens.let([0, 0]); Looking.run(lens);
+    expect(lens.at[0]).toBeGreaterThan(past);
+    expect(lens.view([4, 0])[0]).toBeLessThan(645);
+  });
+  test('for whoever asks for less motion it is there in one frame', () => {
+    const lens = Looking.of(true);
+    lens.nearer(2, Looking.hand); lens.step(16.7);
+    expect([lens.scale / lens.least, lens.moving]).toEqual([2, false]);
+  });
+});

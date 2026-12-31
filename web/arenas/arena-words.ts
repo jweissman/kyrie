@@ -1,0 +1,22 @@
+import type { Pointed } from 'kyr-cartographer';
+
+export interface Card { title: string; lines: string[] }
+
+// What a card says of a thing pointed at: asked of it by its plain value and by nothing drawn, so that the world can
+// answer by the same door when it has something to say (OR-14141). Until then, what it is, and the room it stands in.
+export class ArenaWords {
+  // Whoever walks there, until they are somebody (OR-13983).
+  static readonly walker = 'A commoner';
+  static of(at: Pointed, room?: Pointed): Card {
+    const title = this.named(at.kind);
+    return { title, lines: room && room !== at && room.kind !== 'plain' ? [`In the ${this.plain(room.kind)}`] : [] };
+  }
+  // The plain word for a kind whose own name is not one.
+  private static readonly words: Readonly<Record<string, string>> = { pier: 'pillar', plain: 'room',
+    greatfire: 'great fire', greatthrone: 'great throne', fallen: 'fallen pillar' };
+  private static plain(kind: string): string { return this.words[kind] ?? kind.replace(/[-_]+/g, ' '); }
+  private static named(kind: string): string {
+    const words = this.plain(kind);
+    return words.charAt(0).toUpperCase() + words.slice(1);
+  }
+}
