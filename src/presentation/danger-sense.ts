@@ -12,7 +12,7 @@ import { Environment } from '../campaign/environment';
 import { FightOdds } from './fight-odds';
 import { ReckonSample } from './reckon-sample'; import { PlainBlows } from './plain-blows'; import { Words } from './words';
 import { ReckonedWords } from './reckoned-words'; import { LedFight } from './led-fight';
-import { Rehearsed, type Trial } from './rehearsed'; import { Warned } from './warned';
+import { Rehearsed, type Trial } from './rehearsed'; import { Warned } from './warned'; import { SparedReading, type Spared, type Spends } from './spared-reading';
 import { ForecastKeys, type ForecastKey } from './forecast-key';
 import { ForecastScopes, type Scope, type WrittenForecast } from './forecast-scope';
 import { ForecastCause } from './forecast-cause'; import { Foreseen } from './foreseen'; import { OpenQuestion } from './open-question';
@@ -31,10 +31,13 @@ export type Danger = 'slight' | 'fair' | 'hard' | 'grave' | 'deadly';
 // cause: why it differs from what was reckoned of the same band before, in the world's terms (ForecastCause).
 // apt: they may well fall in it, in one such fight in four or more (ReckonedWords, OR-13042).
 // long: said to be a long one (grind), so that a row which hears the band says it too (ChoiceFight.hear).
+// spared: how it would go fought by the order alone, where that is clearly graver (SparedReading).
 // never: whether a company is never led into it, as the lead reads it (DangerSense.shuns), carried beside the words.
 // fallen: the same after words that have said already who falls on whom (ReckonedWords.fallen).
 export interface Reckoning { danger: Danger; text: string; mortal?: boolean; bout?: true; fallen?: string;
-  odds?: readonly [number, number]; falls?: string; apt?: true; cause?: string; never?: boolean; long?: true }
+  odds?: readonly [number, number]; falls?: string; apt?: true; cause?: string; never?: boolean; long?: true;
+  spared?: Spared }
+
 // Where a fight is fought, and, for one already joined, how it opened.
 // Of its campaign's kinds of thing (catalog): what the company fights with is of them.
 // offered: nobody of the company has acted yet, and the page offers to engage (Battle.offerTime): it is fought as that
@@ -58,13 +61,16 @@ export interface Sides { ours: Creature[]; foes: Creature[]; key: ForecastKey; i
 // apt: whether they fell in one fight played in four or more (ReckonSample.apt).
 // doubt: the least odds the fights bear out, where they sit across a line still at the most (ReckonSample.doubt).
 // warned: whom of the company the fights themselves would have warned of (Warned).
-// A trial's seed, whether the company plays it by plain blows (PlainBlows) or the game's tactics, and who looks on.
-interface Played { seed: string; plain?: boolean; warned?: Warned }
+// led: the share of the fights in which the one who plays fell; spends: what they spent in them (SparedReading).
+// A trial's seed, whether the company plays it by plain blows (PlainBlows), by the order (spared) or by the game's
+// tactics, and who looks on.
+interface Played { seed: string; plain?: boolean; spared?: boolean; warned?: Warned | undefined }
 // What is asked of a fight that is answered yes or no (Weighs).
 type Verdict = Exclude<Weighs['of'], 'there' | 'falling'>;
 interface Fight { odds: number; doubt?: number | undefined; fallen: number; hurt: number; frail?: string; held?: string;
   blunted: number; hurtBy: string[]; worst: number; harmed: boolean; sure: boolean; mortal: boolean; mended: number;
-  apt?: boolean; never?: boolean | undefined; warned?: string | undefined }
+  apt?: boolean; never?: boolean | undefined; warned?: string | undefined;
+  led: number; spends?: Spends | undefined }
 export class DangerSense {
   static readonly trials = 6;
   // How a foe is kept from fighting back, by what keeps it so; anything else, from fighting back.
@@ -88,11 +94,15 @@ export class DangerSense {
   // kept by one key under two bars (OR-9403).
   private static forecast(set: Sides): Reckoning {
     return this.kept(set, () => {
-      const reckoning = this.judge(this.play(set, this.bar(set)), set.ours, set.foes);
+      const reckoning = SparedReading.beside(this.read.bind(this, set));
       return set.place.terms?.yields ? { ...reckoning, bout: true,
         text: `${reckoning.text} ${DangerSense.bout}`, fallen: `${reckoning.fallen} ${DangerSense.bout}` }
         : reckoning;
     });
+  }
+  private static read(set: Sides, spared: boolean): { read: Fight; said: Reckoning } {
+    const read = this.play(set, this.bar(set), spared);
+    return { read, said: this.judge(read, set.ours, set.foes) };
   }
   // A fight between creatures as they stand, where an encounter would fight it (its options: Campaign.encounterOf),
   // reckoned as reckon reckons a band met there, with no world to read them from: what a calibration holds to the
@@ -346,7 +356,7 @@ export class DangerSense {
   }
   // The fight played out: how often the company wins, and in a win, how many of it fall, how hurt it is, and who fell
   // most often.
-  private static play(set: Sides, mortality = ReckonSample.mortality): Fight {
+  private static play(set: Sides, mortality = ReckonSample.mortality, spared = false): Fight {
     const played: Trial[] = [], line = this.lost(set);
     // Played six at a time until what it says is settled, as many as that takes and no more (OR-6803): its odds clear
     // of every line a word turns on, and whether it could end the one who plays clear of one fight in ten
@@ -356,11 +366,11 @@ export class DangerSense {
     // Six had been all most reckonings played: a spider that fells a lone company one fight in twenty was mortal
     // when the six saw it and not when they did not, and the gold came and went with the dice (OR-6803, OR-6802), as
     // did grave and hard about a line (OR-6307).
-    while (played.length < ReckonSample.most) {
+    while (played.length < (spared ? SparedReading.most : ReckonSample.most)) {
       for (let trial = 0; trial < this.trials; trial++) {
-        played.push(this.trial(set, played.length));
+        played.push(this.trial(set, played.length, spared));
       }
-      if (ReckonSample.settled(played, line, mortality)) { break; }
+      if (ReckonSample.settled(played, line, mortality) || (spared && SparedReading.unhurt(played))) { break; }
     }
     return { ...this.sum(played, set.ours, mortality), doubt: ReckonSample.doubt(played, line, mortality) };
   }
@@ -377,7 +387,8 @@ export class DangerSense {
       worst: ReckonSample.worst(won.map(t => t.hurt)), harmed: won.some(t => t.harmed),
       mortal: ReckonSample.mortal(played, mortality), apt: ReckonSample.mortal(played, ReckonSample.apt),
       sure: FightOdds.easy(won.length, played.length), never: LedFight.settled(played, this.trials),
-      ...held ? { held } : {}, ...this.bite(played), warned,
+      ...held ? { held } : {}, ...this.bite(played), warned, spends: SparedReading.of(played),
+      led: played.filter(t => t.lead).length / played.length,
       mended: played.reduce((n, t) => n + (t.mended ?? 0), 0) / (played.length || 1) };
   }
   // How hurt the company could come out of a fight it wins: as it does one time in four, not on average (two great
@@ -404,13 +415,14 @@ export class DangerSense {
   // The nth fight of a forecast, seeded by its random identity (`${seed}:${n}`) and kept by its whole key (where it is
   // fought, who can do what, under which rules): a fight played ahead where the company would stand otherwise than it
   // does is not the one it fights.
-  private static trial(set: Sides, n: number): Trial {
-    const tried = this.scope.tried, at = `${set.id}:${n}`, kept = tried.get(at, set.canon);
+  private static trial(set: Sides, n: number, spared = false): Trial {
+    const tried = this.scope.tried, at = `${set.id}:${spared ? 'spared:' : ''}${n}`, kept = tried.get(at, set.canon);
     if (kept) { return kept; }
     FightBudget.play();
     DangerSense.played++;
-    return tried.set(at, set.canon, this.fought(set.ours, set.foes, { seed: `${set.key.seed}:${n}`, plain: n % 2 === 1 },
-      set.place));
+    return tried.set(at, set.canon, this.fought(set.ours, set.foes,
+      { seed: `${set.key.seed}:${n}`, plain: !spared && n % 2 === 1, spared,
+        warned: spared || n >= Warned.fights ? undefined : new Warned() }, set.place));
   }
   // How many fights have been played out, every reckoning's (a count, for what a forecast costs: forecast-time).
   static played = 0;
@@ -470,11 +482,12 @@ export class DangerSense {
   }
   // One fight played out: whether the company won it, who of it fell, and how hurt it came out.
   private static fought(ours: Creature[], foes: Creature[], at: Played, place: Place): Trial {
-    const warned = new Warned(), battle = this.foughtOut(ours, foes, { ...at, warned }, place);
-    return { ...Rehearsed.read(battle, ours, foes), warned: warned.whom };
+    const battle = this.foughtOut(ours, foes, at, place);
+    return { ...Rehearsed.read(battle, ours, foes), warned: at.warned?.whom,
+      spent: at.warned && SparedReading.spent(battle, ours[0]?.id) };
   }
-  private static foughtOut(ours: Creature[], foes: Creature[], { seed, plain, warned }: Played, place: Place): Battle {
-    const { store, sides, muster } = this.mustered(ours, foes, place);
+  private static foughtOut(ours: Creature[], foes: Creature[], at: Played, place: Place): Battle {
+    const { seed, plain, spared, warned } = at, { store, sides, muster } = this.mustered(ours, foes, place);
     const maxTurns = FightOdds.turns;
     const battle = Battle.encounter(store, sides, { ...place, seed, maxTurns, rehearsed: true, muster });
     battle.offerTime = !!place.offered;
@@ -483,7 +496,7 @@ export class DangerSense {
     // the company's tactics instead, two gnolls a warrior and her companion beat one time in two had been reckoned
     // "you would likely beat them" (OR-4290, the second descent's trials). The company by turns as the game's tactics
     // play it and by plain blows, as a player who only presses Attack does (PlainBlows: the careful readers' yard).
-    PlainBlows.fight(battle, new Set(ours.map(c => c.id)), plain, { order: place.order, warned });
+    PlainBlows.fight(battle, new Set(ours.map(c => c.id)), plain, { order: place.order, warned, spared });
     return battle;
   }
   // The rounds a fight with a group would take, played out as the reckoning plays it (the same fighters as they stand,
@@ -575,8 +588,8 @@ export class DangerSense {
     // meets the foe as it is.
     const told = said[danger] + (fight.held && (danger === 'slight' || danger === 'fair')
       ? `, so long as you keep ${one ? 'them' : them} ${this.keeping[fight.held] ?? 'from fighting back'}` : '');
-    const by = judge.id !== ours[0]!.id ? judge.name : undefined;
-    const on = this.grind(fight, them) + (DangerSense.grave.has(danger) ? '' : this.mends(fight, one ?? (people ? 'They' : 'It')));
+    const by = judge.id !== ours[0]!.id ? judge.name : undefined, on = ReckonedWords.grind(fight, them)
+      + (DangerSense.grave.has(danger) ? '' : ReckonedWords.mends(fight, one ?? (people ? 'They' : 'It')));
     return { danger, text: Words.upper(by ? `${by} reckons ${told}.` : `${told}.`) + on,
       fallen: ReckonedWords.fallen(danger === 'deadly' ? ReckonedWords.beyond(alone) : told, by) + on,
     ...fight.mortal ? { mortal: true } : {}, odds: this.odds(danger, likely, grave),
@@ -597,24 +610,9 @@ export class DangerSense {
   // The odds a fight is said to be likely won at, or better (OR-10020); a line a reckoning is played clear of
   // (ReckonSample.lines), so that the word does not turn on the dice.
   static readonly likely = ReckonSample.likely;
-  // A fight the company is told it would win, in which the foes win back a quarter of their strength or more on the
-  // mean (a captain's Second Wind, twice in a fight), says so (OR-10020: Morrow came back to unhurt twice, and the
-  // company that was told it would likely beat him fled).
-  static readonly mending = 0.25;
-  private static mends(fight: Fight, who: string): string {
-    return fight.mended >= DangerSense.mending ? ` ${who} can heal in the fight.` : '';
-  }
   // Whether one is the one who could fall, and so not the one who says it: the one who plays, in a fight that
   // could fell them, before any other who could (it is they who are named).
   private static fails(c: Creature, fight: Fight, ours: Creature[]): number {
     return fight.mortal && c.id === ours[0]!.id ? 2 : Number(c.id === fight.frail);
-  }
-  // A fight in which most of what the company lands is shrugged off is a long one, whoever wins it, and says so
-  // before it is begun, with what would serve better where the foe is the worse for something (PT-23).
-  private static grind(fight: Fight, them: string): string {
-    if (fight.blunted <= 0.5) { return ''; }
-    const better = fight.hurtBy.filter(k => k !== 'all');
-    return ` It will be long: your weapons barely bite ${them}${better.length ? `; ${better.join(' or ')} would serve better`
-      : ''}.`;
   }
 }

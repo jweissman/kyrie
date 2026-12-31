@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'bun:test';
 import { Gauntlet, type Bout } from './support/gauntlet';
-import { Content } from '../src/content';
 import { DangerSense } from '../src/presentation/danger-sense';
-import { PlainBlows } from '../src/presentation/plain-blows';
+import { FightPace } from '../src/presentation/fight-pace';
+import { SparedReading } from '../src/presentation/spared-reading';
 
 // The forecast is held to the fights it forecasts (the owner, 15 November: danger readable before the player commits;
 // CB-02, a reckoning that did not match the fight). A lone level-one mage, thief and warrior against one to four rats,
@@ -59,15 +59,24 @@ describe('the fight forecast, against the fights it forecasts', () => {
     expect(warns(rat)).toBe(0);
     expect(said(rat).danger).toBe('slight');
   });
-  // Two rats before a mage of the first level: an order spends none of her spells (OR-14105), and wins six in ten.
-  it('reckons the fight of one who casts as an order fights it too, her spells unspent', () => {
-    const rats = { calling: 'mage', foe: 'rat', count: 2 }, battle = Gauntlet.encounter(rats, 'reckon');
-    battle.offerTime = true;
-    expect(DangerSense.of(battle).danger).toBe('grave');
-    const fought = Gauntlet.encounter(rats, 'spent'), own = fought.view.combatants.find(f => f.id === 'pc0')!;
-    fought.offerTime = true;
-    PlainBlows.fight(fought, new Set([own.id]), true);
-    expect(fought.record.filter(e => e.type === 'action' && e.command.actor === own.id
-      && (Content.ability(e.command.ability)?.spell?.level ?? 0) > 0)).toEqual([]);
+  // Two readings, never one mixed of both: a mage who beats two zombies nearly every time with her spells was to be
+  // told she may well lose, for an order spends none of them (OR-14105) and is beaten one time in three.
+  it('says what a fight takes where an order would spare it, on the outlook and on the order\'s own row', () => {
+    const zombies = { calling: 'mage', foe: 'zombie', count: 2, level: 5 };
+    const of = (bout: Bout) => {
+      const battle = Gauntlet.encounter(bout, 'reckon');
+      battle.offerTime = true;
+      return DangerSense.of(battle);
+    };
+    const mage = of(zombies);
+    expect(Gauntlet.wins(zombies, 60, 'mixed')).toBeGreaterThan(0.9);
+    expect(mage).toMatchObject({ danger: 'fair', spared: { danger: 'grave', kept: 'spells' },
+      text: expect.stringMatching(/ It will take your spells\.$/) });
+    // It is no fight to be pressed through unasked, and the row that presses it on says why.
+    expect(SparedReading.pressed(mage)).toBe('grave');
+    expect(FightPace.on({ foes: [], allies: [], spared: mage.spared }, true)[0]?.note)
+      .toBe('your spells kept · could be lost');
+    // Whoever has nothing of the kind has one reading.
+    expect(of({ ...zombies, calling: 'warrior' }).spared).toBeUndefined();
   });
 });

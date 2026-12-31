@@ -34,6 +34,12 @@ export class SparedUses {
     readonly Command[] {
     return this.of(legal, view.combatants, company ? company.direct : !rehearsed);
   }
+  // What a move costs whoever makes it by a row of their own, by what it is; nothing carried, nor what costs nothing.
+  static spends(actor: Fighter, id: string): 'spells' | 'powers' | undefined {
+    const a = actor.stock?.[id] ? undefined : Content.ability(id);
+    return a && (this.wounds(a) || this.costs(actor, a, true))
+      ? a.spell ? 'spells' : 'powers' : undefined;
+  }
   private static costs(actor: Fighter, a: ArenaAbility, rows: boolean): boolean {
     if (a.uses !== undefined || actor.innateSpells?.[a.id]) { return true; }
     // A spell already begun and paid for goes on.

@@ -38,7 +38,7 @@ import type { CombatantRow, CombatScreen } from '../presentation/screen-types';
 import { PresentationResources, type Face } from '../ports/presentation-resources';
 import { FightChange } from '../fight-change'; import { Hurt } from '../presentation/hurt';
 import { FightRecord } from './fight-record';
-import { FightThreshold } from '../presentation/fight-threshold'; import { FightFates } from '../presentation/fight-fates';
+import { FightThreshold } from '../presentation/fight-threshold'; import { SparedReading } from '../presentation/spared-reading'; import { FightFates } from '../presentation/fight-fates';
 
 // Encounter projection for the game screen. Abilities and targets come from Battle.legalCommands only. Who is in the
 // fight is called as the company knows them (called, from BandNames): "the agile bone hound", as the place and the
@@ -90,7 +90,7 @@ export class CombatModel {
         ...actor?.stock?.[c.ability.id] ? { carried: actor.stock[c.ability.id]!.length } : {} })),
       ...ours && !state.outcome && (!battle.company || battle.company.direct) ? this.unavailable(battle, actor!) : {},
       ...moment ? { moment: battle.opening, reckoned: moment.text } : {},
-      ...(moment ?? standing) ? { danger: (moment ?? standing)!.danger } : {},
+      ...SparedReading.shown(moment ?? standing),
       ...standing ? { standing } : {},
       ...this.grind(battle, ours, standing?.danger),
       ...this.lore(battle),
