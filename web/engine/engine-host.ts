@@ -384,8 +384,9 @@ export class EngineHost {
     this.pressing = this.flow.next(battle, pressed.command, c => this.fight(c));
     this.turn = { battle, resolve }; this.fought = battle; this.post({ kind: 'frame', frame: this.frame() });
     this.underway.turned();
-    // The fight's standing reckoned after the frame has gone (OR-1351), the frame sent again where it moved.
-    DangerSense.later(battle, () => { this.post({ kind: 'frame', frame: this.frame(), refresh: 'standing' }); }, () => this.turn?.battle === battle); this.danger.start(this.rehearsal.on ? undefined : this.session, battle);
+    // The fight's standing reckoned after the frame has gone (OR-1351), the frame sent again where it
+    // moved; not of a host let go, which had reckoned on into the next game of the process (test/small/host-let-go).
+    DangerSense.later(battle, () => { this.post({ kind: 'frame', frame: this.frame(), refresh: 'standing' }); }, () => this.turn?.battle === battle && !this.up.still); this.danger.start(this.rehearsal.on ? undefined : this.session, battle);
   });
   // The companion's choice, as one of the commands the fight allows them now; none, and they fight on their own.
   // Whatever was armed in the turn is let go by it.

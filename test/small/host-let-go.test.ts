@@ -1,4 +1,7 @@
 import { describe, expect, it, spyOn } from 'bun:test';
+import { Battle } from '../../src/battle';
+import { Content } from '../../src/content';
+import { DangerSense } from '../../src/presentation/danger-sense';
 import { PlaySession } from '../../src/session/play-session';
 import { NodeBundleSource } from '../../src/campaign/node-bundle-source';
 import { EngineHost } from '../../web/engine/engine-host';
@@ -33,5 +36,24 @@ describe('an engine host let go as a spec ends', () => {
     // Waited for, not timed: on a loaded shard the take-up came later than the grace and a moment (51523520283).
     for (let i = 0; i < 50 && !taken.mock.calls.length; i++) { await past(); }
     expect(taken).toHaveBeenCalledTimes(1);
+  });
+  // A trial of the books' left at a fight's threshold had its odds reckoned on into the spec after it, which counted
+  // them as its own (test/small/danger-later, red after book-trial in one process, 31 December).
+  it('reckons a fight that waits on the player no further once let go', async () => {
+    const { host } = await played(), content = new Content('let-go');
+    const battle = new Battle({ id: 'road', combatants: [content.character('warrior', 'a', 'fighters', 'human'),
+      content.creature('zombie', 'z', 'goblins', 1)], abilities: Content.abilities }, 'let-go', 60);
+    const of = spyOn(DangerSense, 'of').mockReturnValue(undefined);
+    try {
+      void host.controller(battle);
+      await Bun.sleep(10);
+      const waiting = of.mock.calls.length;
+      expect(waiting).toBeGreaterThan(0);
+      await HostsLetGo.after();
+      await Bun.sleep(5);
+      const then = of.mock.calls.length;
+      await Bun.sleep(20);
+      expect(of.mock.calls.length).toBe(then);
+    } finally { of.mockRestore(); }
   });
 });
