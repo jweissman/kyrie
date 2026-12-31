@@ -28,6 +28,24 @@ export class ClockAhead {
     for (const { at, ahead } of this.hours(source, turned, days)) { if (wants.some(p => ahead.test(p))) { return at; } }
     return undefined;
   }
+  // The first watch before another (by) at which all of one of these hold, read no further than that; none where it
+  // comes with the first hours of the morning and holds there still: a day or a light waited for is what the night is
+  // slept through to, and an hour of the evening is slept through (OR-13924).
+  static through(source: ProcessSource, wants: readonly (readonly Predicate[])[], by: number): number | undefined {
+    const turned = wants.flat().filter(p => this.turns(source, p));
+    const day = 24 * this.hour, now = source.world.number(ModuleWriter.call('watch', 'clock'));
+    let since: number | undefined;
+    for (const { at, ahead } of this.hours(source, turned, (by - now) / day + 1)) {
+      if (at >= by) { return since !== undefined && this.holds(wants, ahead) ? undefined : since; }
+      if (since === undefined && this.holds(wants, ahead)) { since = at; }
+      if (since !== undefined && !FictionalTime.early(since)) { return since; }
+    }
+    return since;
+  }
+  // Whether all of one of these hold.
+  private static holds(wants: readonly (readonly Predicate[])[], world: World): boolean {
+    return wants.some(ps => ps.every(p => world.test(p)));
+  }
   // The first watch of the next day at which all of these hold, the rules run on watch by watch: what a rule does once
   // in a watch, however much is done in it (a level pumped dry), would go at a sixth of its pace by the hour
   // (OR-13050).
@@ -87,9 +105,13 @@ export class ClockAhead {
       }));
   }
   // The rules that move any of these, by where they stand in their module. One that moves what it finds for itself (an
-  // unknown of its own) is left out: it is of whoever is about.
+  // unknown of its own) is left out: it is of whoever is about. Either way, a thing that is one of several at a time (a
+  // state) is moved by whatever makes it another: the calf boiled at dawn is wedged in the race no more, and a weary
+  // company, the tide at its top, was sent to bed till seven (OR-12095).
   private static moving(module: Module, asked: readonly Call[], way?: Way): number[] {
-    return Bringing.rules(module, asked.map(c => ({ ...c, way }))).map(([n]) => n)
+    const one = way ? new Set<string>() : Bringing.single(module);
+    return Bringing.rules(module, asked.map(c => ({ ...c, way,
+      args: one.has(c.name) ? [...c.args.slice(0, -1), '?other'] : c.args }))).map(([n]) => n)
       .filter(n => !module.rules![n]!.effects.some(e => e.call.args.some(a => a.startsWith('?'))));
   }
   // Whether time turns anything a condition asks.

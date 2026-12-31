@@ -22,8 +22,9 @@ export interface Turning extends Omit<Turn, 'choice'> { you?: boolean; act?: Can
 //   to turn back at a third or at their last point (an heir led straight back from the healer with Hob at one of
 //   twelve went down with him into the hall of the bones, and neither came up: OR-11106; two of vomogisa's three at
 //   four of fourteen and four of ten went round five rooms of it, told nothing: OR-13730). At home it is under three
-//   quarters, whoever's: nobody sets out again half mended, but for an aim that will not wait (Laden.presses). No less
-//   than that is one: what is known of a fight ahead is said by its own row.
+//   quarters, whoever's: nobody sets out again half mended, but for an aim that will not wait (Laden.presses), or
+//   whose hour a bed would sleep past (NightAhead). No less than that is one: what is known of a fight ahead
+//   is said by its own row.
 // - More than they can carry, of what somebody at home would buy, is the other (Laden.home).
 // It comes before any way of a site's, or of an aim that goes on into one, and before a journey. Never before what is
 // done where the company stands; and before a step into the next place under a town, or out of doors, only as what
@@ -54,7 +55,8 @@ export class Outing {
   }
   static turning({ campaign, screen, rows, s }: Pick<GlancePage, 'campaign' | 'screen' | 'rows' | 's'>):
     Turning | undefined {
-    const cands = rows.led.filter(c => !c.held), home = this.home(screen) && !Laden.presses({ campaign });
+    const cands = rows.led.filter(c => !c.held), up = !!s.past && !s.past.led;
+    const home = this.home(screen) && !up && !Laden.presses({ campaign });
     const who = this.who(campaign.playerActor, screen, home);
     if (!who) { return Laden.home(campaign, cands); }
     const act = Homeward.mend(campaign, screen, cands, { who: who.id, dying: !!s.dying });

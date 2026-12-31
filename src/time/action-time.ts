@@ -25,6 +25,13 @@ export class ActionTime {
     }
     return Math.round(pace * 10 * this.of(action, world));
   }
+  // The same, were it begun at a watch still to come: one that lasts till an hour of the clock (a night's sleep, till
+  // seven, or eight hours by day) is as long as it is from there; any other, as long as it is now.
+  static begun(action: Operator, world: World, at: number): number {
+    const { until } = Transitions.takes(action);
+    const watches = this.morning(action) ? FictionalTime.untilMorning(at) : until && FictionalTime.untilHour(at, until);
+    return watches ? FictionalTime.minutesPerTick * watches : this.minutes(action, world);
+  }
   // A passage's own minutes, walked at a member's own pace, as going by it spends them: its minutes where it says them
   // (a step into a shop, one), else its watches, ten minutes each. The town's walks and the map had counted every step
   // as ten, and said twenty minutes to the place next door (round 7, the register's NM-09).

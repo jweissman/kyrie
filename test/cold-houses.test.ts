@@ -7,6 +7,7 @@ import { CompanyLodging } from '../src/presentation/company-lodging';
 import { RefusalReading } from '../src/presentation/refusal-reading';
 import { MenuTree } from '../src/frame/menu-tree';
 import type { Frame } from '../src/creation/protocol';
+import { LevelEarned } from './support/level-earned';
 import { Tiny } from './support/tiny';
 import undertown from '../data/generation/town/undertown.kyrt' with { type: 'text' };
 
@@ -99,11 +100,18 @@ describe('a house that is cold to what somebody is', () => {
   // again (OR-11777): what brings the keeper round is the step to it, first what their own calling notices there. (The
   // act names the keeper first since OR-12765, as its row does: "Tell Finnan the lock has been picked at".)
   it('is led to for a bed by what brings its keeper round, and is let alone where nothing would', async () => {
-    const t = await Cold.at('innkeeper', 'guardian', { more: 'Initially Assert weary(party).' });
-    const lead = () => t.look().glance.acts[0]!;
-    expect([lead().label, lead().for]).toEqual(['Talk to Finnan about a bed', 'show_wrong(t__finnan,eye_lock)']);
-    await t.perform(Cold.row(t, 'show_wrong(')!);
-    expect([lead().label, lead().command]).toEqual(['Take a bed from Finnan, on the house', expect.stringMatching(/^take_lodging/)]);
+    // Weary, or for a level earned, by day: kite's warrior went in and out for hers seven times (OR-11713).
+    for (const weary of [true, false]) {
+      const t = await Cold.at('innkeeper', 'guardian', weary ? { more: 'Initially Assert weary(party).' } : {});
+      if (!weary) { LevelEarned.by(t.campaign); }
+      const lead = () => t.look(true).glance.acts[0]!;
+      expect([t.screen.expedition.daylight, lead().label, lead().for])
+        .toEqual(['day', 'Talk to Finnan about a bed', 'show_wrong(t__finnan,eye_lock)']);
+      await t.perform(Cold.row(t, 'show_wrong(')!);
+      expect([lead().label, lead().command]).toEqual(['Take a bed from Finnan, on the house', expect.stringMatching(/^take_lodging/)]);
+      await t.perform(lead().command!);
+      expect([t.screen.party[0]!.toward?.ready ?? false, !!t.screen.expedition.weary]).toEqual([false, false]);
+    }
     const payable = async (classId: string, more = '') => CompanyLodging.payable((await Cold.at('innkeeper', 'guardian',
       { classId, more })).campaign);
     expect([await payable('mage'), await payable('thief'), await payable('mage', 'Initially Assert refusesService(finnan, party).')])

@@ -80,11 +80,7 @@ export class ProcessActs {
     return c.kind === 'assert' && x.way === 'down' && x.name === c.call.name && x.args.length === c.call.args.length
       && !!now && !!was && ![now, was].some(a => a.startsWith('?')) && now !== was
       && Bringing.meets({ ...c.call, args: as }, { ...x, args: x.args.slice(0, -1) })
-      && this.single(module).has(x.name);
-  }
-  private static single(module: Module): ReadonlySet<string> {
-    return ProcessMemo.of(module, 'single', () => new Set(module.relations
-      .filter(r => r.exclusive && r.name !== 'at').map(r => r.name)));
+      && Bringing.single(module).has(x.name);
   }
   // Whether an act as offered brings about one of these. Matched call by call, not by a relation's name: knows(party,
   // told) is made so by being told what is out in the country round, not by everything that teaches the company

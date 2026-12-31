@@ -69,7 +69,8 @@ export class AimInstead {
       : AimMeanwhile.past(c, at, told);
   }
   private static roofed(c: AimCase, told: Aimed, said: string): Said | undefined {
-    if (!CompanyLodging.payable(c.campaign)) { return undefined; }
+    const { past } = c.at.s;
+    if ((past && !past.led) || !CompanyLodging.payable(c.campaign)) { return undefined; }
     const bed = AimGrown.bed(c.open) ?? (HomeTown.rooms(c.campaign)(c.here) ? undefined : c.abed);
     return bed && AimGrown.led(told.acts, bed, said);
   }

@@ -7,6 +7,7 @@ import { AimGold } from './aim-gold';
 import { AimLed } from './aim-led';
 import { AimNeeds } from './aim-needs';
 import { AimShutNow } from './aim-shut-now';
+import { NightAhead } from './night-ahead';
 
 // A rule of the aim's order: its name, and its answer where the case is one of its own.
 export interface AimRule { readonly name: string; of(c: AimCase): Answer | undefined }
@@ -42,7 +43,7 @@ export class AimOrder {
   // warrior, at six of fourteen at the foot of the stair, her aim's way beyond her, was led on into the hall of the
   // bones, and all three fell. Not before these, which are of its care themselves, or which will not wait.
   static readonly urgent: ReadonlySet<string> = new Set(['threat', 'down', 'weary']);
-  static answer(c: AimCase): Answer { return AimShutNow.told(c, this.answered(c)); }
+  static answer(c: AimCase): Answer { return NightAhead.told(c, AimShutNow.told(c, this.answered(c))); }
   private static answered(c: AimCase): Answer {
     for (const { name, of } of [...this.rules, ...this.led]) {
       const answer = of(c);

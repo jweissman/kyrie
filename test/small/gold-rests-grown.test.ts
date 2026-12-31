@@ -71,14 +71,21 @@ describe('a level earned and not yet taken', () => {
   // From the woods to the shrine for the night, and at the shrine back to the woods, twice over: the stair the aim goes
   // to is the town's own, and the one way to it goes out of the town (gold-rounds, s0's thief; OR-13096).
   it('leads to a bed in the town before a place of the town that is come to only from outside it', async () => {
-    const t = await Grown.at('vault', town.replace('  Company party', `
+    const t = await Grown.at('vault', town.replace('"the barrow" is site', '"the barrow" is site within town')
+      .replace('  Company party', `
   Place vault "the vault" is room within town underground.
   Passage lych "the lych way" is stair between mouth and vault.
   Objective vault when not been(party, vault) toward vault "Go down to {vault}.".
   Company party`));
-    await t.play('To the barrow\'s mouth', 'To the yard', 'To the inn');
+    await t.play('To the inn', 'To the yard');
     Grown.earned(t);
-    expect(t.gold[0]?.command).toMatch(/^take_lodging\(/);
+    // Read the same from the town's own ground, from the site beside it (s0's fallen stones, OR-11545), and
+    // from beside the bed, which it is led to take.
+    const gold = () => [t.where(), ...t.gold.map(a => a.label)], led = [gold()];
+    await t.play('Into the barrow'); led.push(gold());
+    await t.perform(t.gold[0]!.command!); led.push(gold());
+    expect(led).toEqual([['t__yard', 'To the inn, for a bed'], ['t__mouth', 'To the inn, for a bed'],
+      ['t__inn', 'Take a pallet by the fire · 1 coin']]);
   }, 30000);
   it('names a friend whose level it is, and leads to no bed the company cannot pay for', async () => {
     const t = Grown.earned(await Grown.at('delve', town, 'Hob'), 1);

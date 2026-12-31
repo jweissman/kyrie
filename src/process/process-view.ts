@@ -73,6 +73,9 @@ export interface ProcessWaits {
   readonly comes?: number;
   // The watch, within the next day, at which time alone takes it from the company (someone called for, or carried off).
   readonly lapses?: number;
+  // The first watch before another (by) at which it comes, opens or lapses: what a sleep that lasts till then goes
+  // through, asked wherever the company is (ProcessAhead.through).
+  through(by: number): number | undefined;
 }
 // Something open in a situation it is part of: the situation's record, the incident and its words, whether it is of
 // the situation's core, and who or what it is of.

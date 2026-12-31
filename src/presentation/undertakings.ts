@@ -31,11 +31,11 @@ export class Undertakings {
   // The aims held, as their authors declared them (Processes.aims): each asker gets its own list.
   static held(campaign: CampaignView): Objective[] { return [...Processes.aims(campaign)]; }
   // What the aim followed waits on; nothing, where none is followed.
-  static waits(campaign: CampaignView): ProcessWaits {
+  static waits(campaign: CampaignView): Omit<ProcessWaits, 'through'> {
     const def = this.followed(campaign);
     return def ? Processes.of(campaign, def).waitsOn : this.none;
   }
-  private static readonly none: ProcessWaits
+  private static readonly none: Omit<ProcessWaits, 'through'>
     = { calls: [], facts: [], searched: [], learned: [], reached: [], barred: [], teachers: [], coin: false,
       short: false, supply: { kinds: new Set(), grown: [], sold: [] }, fetched: [] };
   // The chapter an event opens, none in a contested opening: its drama heads the page, not the origin's errand.

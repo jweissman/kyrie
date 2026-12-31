@@ -25,6 +25,7 @@ import { Leaves } from './leaves';
 import { LightSought } from './light-sought';
 import { Perception } from './perception';
 import { PlayerFrame } from './player-frame';
+import { NightAhead, type Slept } from './night-ahead';
 import { Outing } from './outing';
 import { PlayerRevision } from './player-revision';
 import { RowSets } from './row-sets';
@@ -52,7 +53,7 @@ export class GlanceReading {
     const aims = this.aims(page, light.sellers);
     return { ...this.done(page, frame.rows), ...this.offered(page, { rows: frame.rows, schema, args }),
       ...this.seen(page), ...this.about(page, aims), ...WaysLed.of(page, aims), ...this.back(page), here,
-      needs: { ...this.needs(page, { schema, args }, aims.named), ...light } };
+      needs: { ...this.needs(page, { rows: frame.rows, schema, args }, aims.named), ...light } };
   }
   // What the aims are about: the one followed, those held beside it, and what of the places here has nothing more for
   // the company.
@@ -112,18 +113,32 @@ export class GlanceReading {
     const back = WaysLed.outOf(page) ?? (came && page.screen.warned && WaysLed.dead(page, came) ? undefined : came);
     return back ? { back } : {};
   }
-  private static needs({ campaign, screen }: GlancePage, { schema, args }: Pick<Offered, 'schema' | 'args'>,
+  private static needs({ campaign, screen }: GlancePage, { rows, schema, args }: Offered,
     named: ReadonlySet<string>) {
     const { expedition: e, party } = screen, night = e.daylight === 'night', weary = !!e.weary;
     const emptied = EmptyBelow.until(PlayerRevision.of(campaign), screen, schema);
     const hurt = new Set(Outing.needing(campaign.playerActor, screen).map(m => m.id));
     const needed = hurt.size > 0 || emptied === 'bed' || party.some(CompanyLodging.grown);
-    const sale = Laden.of({ campaign, screen }, named), debt = Debts.of({ campaign, screen });
-    return { hungry: e.hungry, rations: screen.purse.rations, weary, hurt, abed: night || weary || needed,
+    const { rests, past } = night || weary || needed ? this.late({ campaign, screen }, rows, { schema, needed })
+      : { rests: undefined, past: undefined };
+    const sale = Laden.of({ campaign, screen }, named), debt = Debts.of({ campaign, screen }), up = !!past && !past.led;
+    return { hungry: e.hungry, rations: screen.purse.rations, weary, hurt,
+      abed: (night || weary || needed) && !up, ...past ? { past } : {}, ...up ? { rests } : {},
       ...emptied ? { emptied } : {}, ...sale ? { sale } : {}, ...debt ? { debt } : {}, night, settled: screen.path.some(p => ['settlement', 'site'].includes(p.kind)),
       open: screen.exits.some(x => !!x.bearing), alone: party.length === 1,
-      ...CompanyLodging.needs(campaign, screen, { schema, args, needed }), ...TownFirst.stores({ campaign, screen }),
-      ...CompanyLodging.cold(campaign) };
+      ...CompanyLodging.needs(campaign, screen, { schema, args, needed, up }), ...CompanyLodging.cold(campaign),
+      ...TownFirst.stores({ campaign, screen }) };
+  }
+  // A bed that would be slept in past the hour the aim followed waits for is no bed to lead to (NightAhead), but for
+  // one of them under half their hit points or down, who is mended first whatever it costs (Outing), as is then said.
+  private static late(page: Pick<GlancePage, 'campaign' | 'screen'>, rows: Rows,
+    { schema, needed }: { schema: Map<string, string>; needed: boolean }):
+    { rests: ReadonlySet<string>; past?: Slept } {
+    const { campaign, screen } = page;
+    const { bed, rests } = NightAhead.past(campaign, rows,
+      () => CompanyLodging.bed(campaign, screen, schema, needed).bed), past = bed ?? [...rests.values()][0];
+    const low = Outing.needing(campaign.playerActor, screen, false).length > 0;
+    return { rests: new Set(rests.keys()), ...past ? { past: { ...past, ...low ? { led: true } : {} } } : {} };
   }
   // What the company has done here: not the aim's step only tried and not come off, whose fresh try is still the step
   // (OR-241; see CompanyRecall.missed).

@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'bun:test';
 import { Tiny } from '../support/tiny';
+import { Wounded } from '../support/wounded';
 import { LevelEarned } from '../support/level-earned';
 import { MenuTree } from '../../src/frame/menu-tree';
 import { QuestionAsked } from '../../src/frame/question-asked';
@@ -102,17 +103,27 @@ describe('a need, answered on the page', () => {
     expect(t.gold.map(a => a.label)).toEqual([expect.stringMatching(/road/)]);
   });
   // OR-12489: told to lie down in the Lull's own way when evening came, and weary by two, s0's company was led to the
-  // carver's for a bed, and woke past midnight with the valley shut on it for six days.
+  // carver's for a bed, and woke past midnight with the valley shut on it for six days. A bed taken from one o'clock
+  // on is slept in until seven the next morning, and one taken in the forenoon for eight hours: a night had been
+  // reckoned at eight at any hour, and with the bell at ten a bed was led to at one and at two (OR-13924).
   it('is not the bed for a weary one whose aim waits for an hour that same day, sooner than it would wake', async () => {
-    const t = await start(weary, 'Relation rung(group).',
-      'Action ring_it "Ring the bell" at n_green { Requires hour(clock) >= 19. On success { Assert rung(party). } }',
-      'Objective ring when not rung(party) toward n_green "Ring the bell when evening comes.".');
+    const t = await start(weary, 'Relation rung(group).', 'Initially Set quantity(party, rations) to 6.',
+      'Action ring_it "Ring the bell" at n_green { Requires hour(clock) >= 22. On success { Assert rung(party). } }',
+      'Objective ring when not rung(party) toward n_green "Ring the bell at ten tonight.".');
     await t.follow('ring');
-    await t.play('=08:00');
+    const led: Record<string, string[]> = {};
+    for (const hour of ['08:00', '13:00', '14:00', '15:00']) {
+      await t.play(`=${hour}`);
+      led[hour] = t.glance.acts.filter(a => a.want === 'bed').map(a => a.label);
+    }
+    expect(led).toEqual({ '08:00': [expect.stringMatching(/for a bed/)], '13:00': [], '14:00': [], '15:00': [] });
+    expect(t.glance.continuance?.said).toBe('Your aim waits until 10:00 p.m., 7 hours from now. '
+      + 'Sleep now, and you would wake at 7:00 a.m. tomorrow, too late for it.');
+    // Under half their hit points they are led to it all the same, and told what it costs.
+    Wounded.company(t.campaign, () => 1);
+    t.look(true);
     expect(t.gold.map(a => a.label)).toEqual([expect.stringMatching(/for a bed/)]);
-    await t.play('=14:00');
-    expect(t.gold.map(a => a.label)).toEqual([]);
-    expect(t.glance.continuance?.said).toBe('Your aim waits until 7:00 p.m., 5 hours from now.');
+    expect(t.glance.continuance?.said).toEndWith('From a bed you would wake at 7:00 a.m. tomorrow, too late for your aim.');
   });
   it('is food for a hungry company: the way to it, then the ration, eaten as it is bought', async () => {
     const t = await hungry();

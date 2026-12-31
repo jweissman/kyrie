@@ -94,14 +94,15 @@ export class CompanyLodging {
   // Where the company's needs lead from here: a bed, and where a hungry company can eat.
   // One worn as well sleeps where it is fed, so the bed is the one place. Else rations it can pay for, a step from
   // here; else a bed, whose host feeds it; else, out in the country, the first town it has been in.
-  static needs(campaign: CampaignView, screen: Screen, at: Offered & { needed: boolean }):
+  // up: it stays up for its aim's hour, which any bed would sleep past (NightAhead).
+  static needs(campaign: CampaignView, screen: Screen, at: Offered & { needed: boolean; up: boolean }):
     { bed?: string; food?: string; home?: true } {
-    const { hungry, weary } = screen.expedition, bed = this.bed(campaign, screen, at.schema, at.needed);
-    if (!hungry || this.fed(at) || (weary && (bed.bed || this.let(at.schema)))) { return bed; }
+    const { hungry, weary } = screen.expedition, bed = at.up ? {} : this.bed(campaign, screen, at.schema, at.needed);
+    if (!hungry || this.fed(at) || (weary && !at.up && (bed.bed || this.let(at.schema)))) { return bed; }
     const sold = Knowing.provisions(campaign), food = this.near(screen).find(d => sold.has(d.id))?.id
-      ?? (this.let(at.schema) ? undefined : this.bed(campaign, screen, at.schema, true).bed);
+      ?? (at.up || this.let(at.schema) ? undefined : this.bed(campaign, screen, at.schema, true).bed);
     const town = food || this.let(at.schema) ? undefined : this.town(campaign, screen);
-    return { ...bed, ...food ? { food } : town ? { food: town, ...weary ? { bed: town } : {} } : {} };
+    return { ...bed, ...food ? { food } : town ? { food: town, ...weary && !at.up ? { bed: town } : {} } : {} };
   }
   // The first town the company has been in, from out of it: the way from here that goes into it, else the town itself,
   // journeyed to.
@@ -149,14 +150,14 @@ export class CompanyLodging {
   static payable(campaign: CampaignView): boolean {
     return !!this.own(campaign).size || !!this.owed(campaign).size || !!this.hosts(campaign).length;
   }
-  // Who lets a bed, or heals, whose fee the company has; or, not paid, has not. Not one who will have none of it,
-  // unless they can be brought round (cold).
+  // Who lets a bed, or heals, whose fee the company has; or, not paid, has not. Not one who is in no state to, as the
+  // rules ask it of them (able), nor who will have none of it, unless they can be brought round (cold).
   private static hosts(campaign: CampaignView, paid = true, kind = 'lodging'): string[] {
     const w = campaign.world;
     if (!w.relates('offers') || !w.relates('serviceOf')) { return []; }
     const purse = w.number(ModuleWriter.call('quantity', campaign.playerActor ?? 'party', 'gold'));
     return w.related('offers').filter(r => w.test(ModuleWriter.call('serviceOf', r.args[1]!, kind))
-      && w.number(ModuleWriter.call('fee', r.args[1]!)) <= purse === paid
+      && w.number(ModuleWriter.call('fee', r.args[1]!)) <= purse === paid && w.test(ModuleWriter.call('able', r.args[0]!))
       && (!this.is(campaign, 'refusesService', r.args[0]!) || this.is(campaign, 'soured', r.args[0]!)))
       .map(r => r.args[0]!);
   }

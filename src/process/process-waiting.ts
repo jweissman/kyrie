@@ -1,5 +1,6 @@
 import { LineIndex, type Objective, type Wanted, type Way, Bearing, EntityIndex, KyrObjectives, ModuleWriter,
   QueryIndex } from 'kyr-lang';
+import { FictionalTime } from '../time/fictional-time';
 import { ProcessActs } from './process-acts';
 import { ProcessAhead } from './process-ahead';
 import { ProcessBars } from './process-bars';
@@ -141,5 +142,13 @@ export class ProcessWaiting implements ProcessWaits {
   get comes(): number | undefined { return this.once('comes', () => ProcessAhead.of(this.at, this.of)); }
   get lapses(): number | undefined {
     return this.once('lapses', () => this.comes === undefined ? ProcessAhead.lost(this.at, this.of) : undefined);
+  }
+  through(by: number): number | undefined {
+    return this.once(`through ${by}`, () => {
+      const now = this.at.world.number(ModuleWriter.call('watch', 'clock')), { opens } = this;
+      if (opens !== undefined && opens > now && opens < by && !FictionalTime.early(opens)) { return opens; }
+      const comes = ProcessAhead.through(this.at, this.of, by), lapses = comes === undefined ? this.lapses : undefined;
+      return lapses !== undefined && lapses < by ? lapses : comes;
+    });
   }
 }

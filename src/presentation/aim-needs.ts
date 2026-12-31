@@ -70,14 +70,10 @@ export class AimNeeds {
     const to = this.site(c), here = this.site(c, c.here), inside = !!here && (to === undefined || to === here);
     return inside || (AimKindle.below(c) && !(c.stand.help && this.helper(c))) ? AimKindle.first(c) : undefined;
   }
-  // A level earned, the night that takes it before the company sets out (AimGrown); never one that would take it past
-  // the hour its aim waits for.
+  // A level earned, the night that takes it before the company sets out (AimGrown).
   static grown(c: AimCase): Answer | undefined {
-    // Asked last: what the aim waits for is read days ahead, and had been for every page of a company with no level to
-    // take (the first page of a life in debt stood twelve seconds on it, OR-13420).
-    const night = AimGrown.rested(CompanyLodging.earned(c.campaign), c.screen,
+    return AimGrown.rested(CompanyLodging.earned(c.campaign), c.screen,
       () => CompanyLodging.setting(c.campaign, c.here, c.lead.next), c.at);
-    return night && !AimWaits.tonight(c.campaign) ? night : undefined;
   }
   // An aim set aside while it waited, and waiting no longer, taken up again first (AimAgain).
   static again(c: AimCase): Answer | undefined { return AimAgain.led(c); }

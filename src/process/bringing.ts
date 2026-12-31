@@ -84,6 +84,12 @@ export class Bringing {
     }
     return [...met].sort(([a], [b]) => a - b);
   }
+  // The relations that hold one thing at a time, so that one made so makes the last so no longer (a state); never where
+  // somebody stands.
+  static single(module: Module): ReadonlySet<string> {
+    return ProcessMemo.of(module, 'single', () => new Set(module.relations
+      .filter(r => r.exclusive && r.name !== 'at').map(r => r.name)));
+  }
   // Whether two calls are of the same thing, an unknown of either standing for anything.
   static meets(a: Call, b: Call): boolean {
     return a.name === b.name && a.args.length === b.args.length

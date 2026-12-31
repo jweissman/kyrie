@@ -1,5 +1,7 @@
 import { type Module, type Operator, type Predicate, ModuleLine, ModuleWriter } from 'kyr-lang';
 import type { CampaignView } from '../campaign-view';
+import { ActionTime } from '../time/action-time';
+import { FictionalTime } from '../time/fictional-time';
 import { ProcessMemo } from './process-memo';
 import type { ProcessSource } from './process-view';
 
@@ -53,6 +55,12 @@ export class Acts {
       && leaves.some(l => l.kind === 'not' && l.value.kind === 'call' && l.value.name === c.call!.name)));
     return over && so.some(name => from.module.actions.some(x => x.id !== (act.schema ?? act.id)
       && this.asserts(x, name)));
+  }
+  // How long an act would take, in minutes, begun so many minutes from now: a sleep until morning is the shorter for a
+  // walk to it (ActionTime.begun).
+  static takes({ world, elapsed, minutes }: CampaignView, act: Operator, after = 0): number {
+    const at = Math.floor(elapsed + ((minutes ?? 0) + after) / FictionalTime.minutesPerTick);
+    return ActionTime.begun(act, world, at);
   }
   private static asserts(act: Operator, name: string): boolean {
     return (act.success ?? []).some(c => c.kind === 'assert' && c.call.name === name);
