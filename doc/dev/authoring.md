@@ -176,6 +176,11 @@ Someone hurt whom the company may tend says so, `Initially Assert suits(brother,
 tended: any cure then answers the act that changes them, and its `Result` is told. A catch made not to look like one asks
 `capable(actor, lockwork) or capable(actor, catches)`, which Detect Secret Doors answers (OR-11120).
 
+One hurt past mending, whom the company can still speak with, is `Initially Assert dying(boy, lies).`, where `Entity lies:
+fact "under a stone of the broken wall".` says how. The page then says so wherever they are seen ("… lies here under a stone
+of the broken wall, and has not long."), gives every answer to them a row, and has nobody jest with them. Retract them from
+the place as they die. `data/situations/came-after` is the example.
+
 **Persons, things and facts.**
 
 ```kyr

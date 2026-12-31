@@ -23,7 +23,8 @@ import { Homeward } from './homeward';
 // The way out is offered as any act is, a row of the engine's own offer (OR-188, the owner, 24 November: the page had
 // drawn it as a row of its own making, an arrow where the indicator stands, beside the menu and not of it).
 export class Compass {
-  static of(campaign: CampaignView, screen: Screen, glance: Pick<Glance, 'lenses' | 'offer' | 'acts' | 'continuance'>):
+  static of(campaign: CampaignView, screen: Screen, glance: Pick<Glance, 'lenses' | 'offer' | 'acts' | 'continuance'
+    | 'owed'>):
     Pick<Glance, 'enclosed' | 'compass' | 'offer'> {
     const here = screen.place.id;
     if (!campaign.running) { return {}; }
@@ -35,7 +36,7 @@ export class Compass {
     // In an opening held against the company the way out is what it is there to win: no one act walks it out past its
     // rooms, in the place of what is to be done in them (OR-11082).
     const offer = ContestedOpening.holds(campaign) ? glance.offer
-      : this.offered(glance.offer, out, !Itineraries.house(campaign, here),
+      : this.offered(glance.offer, out, !Itineraries.house(campaign, here) && !glance.owed,
         HeldActs.risk(glance)?.choice);
     return { enclosed: true, compass: { ...out ? { out } : {}, ...next ? { next } : {},
       exhausted: !screen.dark && !next && !left }, ...offer ? { offer } : {} };
@@ -54,6 +55,7 @@ export class Compass {
   // it takes the place of the first of the rest; in a house of a town (its way out its door) only where the four have
   // room, never put before an act led with for a reason (CL-25: a way led with for being untaken). Offered among the
   // rest already, it is moved up, not offered twice. A way out something bars offers nothing; what bars it is said.
+  // Nor over the answers to somebody dying here (Glance.owed), which leave one row to the ways.
   // keep: the row that the page's own need names, the aim's way at a risk, which gives its place to no way out: the
   // last of the four, it had been the one displaced (OR-12531).
   static offered(offer: Glance['offer'], out?: Route, displace = true, keep?: string): Glance['offer'] {

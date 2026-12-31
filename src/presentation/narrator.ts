@@ -100,6 +100,8 @@ export interface Leaf {
 // chosen in, and whether it brought the company somewhere else.
 export interface Told { event: CampaignEvent; feedback: ActionFeedback; said?: string; moved: boolean }
 
+// Someone here as the roll of the place says them; dying: how one hurt past mending lies.
+interface Named { who: string; short: string; many: boolean; dying?: string }
 // Chooses what to tell. The world says everything that is true at a place; the narrator says what this place is, what
 // stands out, what has changed, and what came of the last thing done, and leaves out what would only repeat: the
 // passing life of a place is told the first time, the sky when the company comes under it or it changes, and the
@@ -356,7 +358,7 @@ export class Narrator {
   // after the rest in words that promise no talk (QuietPeople).
   private static presence(screen: Screen, fought = new Set<string>(), quiet = QuietPeople.none):
     { lines: string[]; roll?: string } {
-    const lines: string[] = [], named: { id: string; who: string; short: string; many: boolean; held: boolean }[] = [];
+    const lines: string[] = [], named: (Named & { id: string; held: boolean })[] = [];
     for (const t of [...screen.people.filter(p => !p.companion && !(p.state && fought.has(p.id))), ...screen.things]) {
       // Their own line said, someone is still said to be here unless it names them (the Grand Tour's X02: a line near
       // them, of what they keep, had left them unsaid).
@@ -371,7 +373,8 @@ export class Narrator {
       }
       // Whoever and whatever is here is said to be (the goblins, the bats), unless it has its own telling.
       if (t.kind === 'person' || t.kind === 'creature') {
-        named.push({ id: t.id, who: this.who(t), short: this.short(t.name), many: !!t.many, held: !!t.held });
+        named.push({ id: t.id, who: this.who(t), short: this.short(t.name), many: !!t.many, held: !!t.held,
+          ...t.dying ? { dying: t.dying } : {} });
       }
     }
     // What lies in something open here is told with it ("In the chest on the ledge: a stolen chalice."): a chest
@@ -404,8 +407,10 @@ export class Narrator {
   // Who is here, each in a short sentence of their own: three said with what they are, any more by name alone (DN-06,
   // the owner: "Here are A, the reeve …; B, an apprentice …; and C …" was one sentence of five semicolons).
   static readonly rolled = 3;
-  private static roll(named: { who: string; short: string; many: boolean }[]): string | undefined {
-    const said = named.slice(0, this.rolled).map(n => this.here(n.who, n.many));
+  // One who is dying is told of first, and how they lie, however many are here.
+  private static roll(all: Named[]): string | undefined {
+    const [hurt, named] = [all.filter(n => n.dying), all.filter(n => !n.dying)];
+    const said = [...hurt, ...named.slice(0, this.rolled)].map(n => this.here(n));
     const rest = named.slice(this.rolled);
     // Whoever is called by what they are is said apart from those called by name, for one after a name is read as what
     // that one is: "So are Hesper Lowe, the surveyor's son, Ffion Wyn …" were three, on a life's first page (OR-12918).
@@ -416,8 +421,9 @@ export class Narrator {
     return said.length ? said.join(' ') : undefined;
   }
   private static are(of: { many: boolean }[]): string { return of.length > 1 || of[0]!.many ? 'are' : 'is'; }
-  private static here(who: string, many: boolean): string {
-    return `${this.upper(who)}${who.includes(', ') ? ',' : ''} ${many ? 'are' : 'is'} here.`;
+  private static here({ who, many, dying }: Named): string {
+    const is = dying ? `${many ? 'lie' : 'lies'} here ${dying}, and ${many ? 'have' : 'has'} not long` : `${many ? 'are' : 'is'} here`;
+    return `${this.upper(who)}${who.includes(', ') ? ',' : ''} ${is}.`;
   }
   static who(t: Pick<TargetRow, 'name' | 'many'>): string {
     const [name, ...rest] = t.name.split(', '), role = rest.join(', ');

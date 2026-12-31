@@ -334,6 +334,7 @@ export class ScreenModel {
         ...Portraits.shown(portrait, likened && at.campaign, p), ...emblem ? { emblem } : {}, ...entry ? { entry } : {},
         ...Band.standing(p) > 1 ? { many: true } : {}, ...Bodies.isDevice(member?.raceId ?? '') && { device: true },
         ...(!dark && !p.state && p.activity ? { activity: p.activity } : {}), ...(look ? { look } : {}),
+        ...CampaignReading.dying(at.campaign, p.id),
         ...(p.state ? { state: p.state === 'dead' ? 'dead' as const : 'down' as const } : {}), acts };
     }
     const counted = w.module.measures.some(m => m.name === 'quantity'), [coin, food] = ['gold', 'rations']

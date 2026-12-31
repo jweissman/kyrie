@@ -203,6 +203,8 @@ export interface TargetRow {
   device?: boolean;
   // Who the company is held from by a threat it must answer first (see Engaged): what it would do toward them waits.
   held?: true;
+  // How one hurt past mending lies, who has not long: "under a stone of the broken wall" (bonds.kyr).
+  dying?: string;
   // A treasure or a wonder lying where the company is, there to be taken (not for sale).
   valuable?: boolean;
   // More than one of them (the goblins), to be spoken of as they are.

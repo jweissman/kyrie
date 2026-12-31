@@ -7,7 +7,8 @@ Module came_after "Somebody came after you" {
   // What the tables draw: his name, and what he had still to do.
   Entity unfinished: fact "a gate that he had promised to hang".
   Person boy "Wilkin" at home { Role "who came down after you". Ancestry human. Peaceable. Pronouns he. }
-  Initially Assert noWords(boy).
+  Entity lies: fact "under a stone of the broken wall".
+  Initially Assert dying(boy, lies).
 
   Relation gone(group) private. Relation stayed(group) private. Relation borne(group) private. Relation lit(group) private. Relation alone(group) private.
   Relation told(group) private. Relation truly(group) private. Relation denied(group) private. Relation fetched(group) private. Relation foundOut(group) private.
@@ -46,7 +47,7 @@ Module came_after "Somebody came after you" {
   // Nobody is held there: a company that goes by has let him die alone, or with a light, and finds him so.
   Observe looking at home as fixture when lit(party) and not gone(boy) "{boy} is looking at the light. He does not look round.".
   Rule light_out when lit(party) and not gone(boy) and not at(party, home) { Assert gone(boy). }
-  Rule left_alone when knows(party, found) and at(boy, home) and not at(party, home) { Retract at(boy, home). Assert gone(boy). Assert alone(party). }
+  Rule left_alone when knows(party, found) and at(boy, home) and not at(party, home) says "Behind you {boy} says something, and you are too far off to hear what it was." { Retract at(boy, home). Assert gone(boy). Assert alone(party). }
   Rule dated when gone(boy) and goneAt(boy) == 0 { Set goneAt(boy) to watch(clock). }
   Observe lies_kept at home as fixture when gone(boy) and stayed(party) and not fetched(boy) "{boy} lies beside the stone bed, with his hands crossed as the founder's are.".
   Observe lies_lit at home as fixture when gone(boy) and lit(party) and not fetched(boy) "{boy} is dead beside the stone bed. The lantern by him has burned dry.".

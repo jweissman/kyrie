@@ -174,7 +174,8 @@ export class Offers {
     // deliberate step further (OR-6160).
     // A perk to take after a level gained at rest leads the four, the scene's own after it (PerkAsked, OR-8123).
     const moves = this.moves(live, screen), primary = (moves.length ? moves
-      : PerkAsked.lead(screen, live, [...led, ...fill], c => this.candidate(c))).slice(0, this.four);
+      : PerkAsked.lead(screen, live, this.last([...led, ...fill], live, screen), c => this.candidate(c)))
+      .slice(0, this.four);
     const kept = new Set(primary.map(o => o.choice));
     const rest = [...this.once(live.filter(c => !kept.has(c.choice)), primary)
       .sort((a, b) => this.later(a, b, hearsay)).map(c => this.candidate(c)),
@@ -185,6 +186,16 @@ export class Offers {
     const ctx = { twice: this.twice([...primary, ...rest]), byChoice, at,
       ...screen && campaign ? { land: { screen, campaign } } : {} };
     return { primary: primary.map(o => this.told(o, ctx)), rest: rest.map(o => this.told(o, ctx)) };
+  }
+  // Somebody dying here who waits on an answer: each act that is one, after the talk that has the rest of them, before
+  // any way out (FourSeats.dying says the same of the page's rows). Nothing before a danger, which leads as it did.
+  private static last(rows: Offered[], live: Candidate[], screen?: Screen): Offered[] {
+    const dying = new Set(screen?.people.filter(p => p.dying).map(p => p.id));
+    const owed = live.filter(c => dying.has(c.subject ?? '') && c.whys.includes('answer'));
+    if (!owed.length || rows.some(o => o.whys?.includes('danger'))) { return rows; }
+    const acts = live.filter(c => c.kind === 'act' && !!c.command && owed.some(o => o.subject === c.subject));
+    const theirs = [...new Map([...owed, ...acts].map(c => [c.choice, this.candidate(c)])).values()];
+    return [...theirs, ...rows.filter(o => !theirs.some(t => t.choice === o.choice))];
   }
   // The moves of an occasion the company is engaged in, not a threat (Affordances.moves: each its own row, led as the
   // answer), in the scene's order.

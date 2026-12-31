@@ -24,7 +24,7 @@ const asking = `  Topic light with hob "Leave {hob} a light, and go on" answerin
   Person wolves "the wolves" at den { Role "wolves". Species wolf. Numbers 2. Temperament wary. }
   Goal false.`;
 const start = async (aim = 'far', kyr = vault) => (await Tiny.start(kyr, {
-  horizon: ['services', 'inhabitants', 'people', ...kyr === vault ? [] : ['conflict']],
+  horizon: ['services', 'inhabitants', 'people', ...kyr === vault ? [] : ['conflict', 'bonds']],
   party: ['Wenna', 'Thea'].map(name => ({ name, raceId: 'human', classId: 'warrior' })) })).follow(aim);
 const four = (t: Tiny) => t.glance.acts.map(a => `${a.continues ? '*' : ''}${a.label}`);
 
@@ -51,6 +51,19 @@ describe('whoever is here with a story the company holds', () => {
     expect(four(t).slice(0, 2)).toEqual(['Talk to Hob', '*To the old mill']);
     await t.play('Leave Hob a light');
     expect([t.where('t__hob'), four(t)[0]]).toEqual([undefined, '*To the old mill']);
+  });
+  // One hurt past mending is said to be so, and each answer to them has a row, before the ways out (bonds.kyr's dying).
+  it('has every answer on the page, where they are dying, and the page says that they are', async () => {
+    const t = await start('far', vault.replace('  Goal false.', `  Entity lies: fact "under a beam".
+      Initially Assert dying(hob, lies).
+      Action stays(actor: group, site: place) "Stay with {hob}" { Speaker hob. Time 1 hour. Result "He is quiet.".
+        Requires able(actor) and at(actor, site) and at(hob, site) and asks(hob, actor). On success { Retract at(hob, vault). } }
+      Action bears(actor: group, site: place) "Carry {hob} up" { Speaker hob. Time 20 minutes. Result "He is up.".
+        Requires able(actor) and at(actor, site) and at(hob, site) and asks(hob, actor). On success { Retract at(hob, vault). } }
+      ${asking}`));
+    expect((t.leaf.presence ?? []).join(' ')).toContain('Hob, a miller, lies here under a beam, and has not long.');
+    await t.play('Hear Hob out');
+    expect(t.glance.offer!.primary.map(o => o.label)).toEqual(['Talk to Hob', 'Stay with Hob', 'Carry Hob up', 'To the old mill']);
   });
   it('but never before a danger that has come on them', async () => {
     const t = await start('far', vault.replace('  Goal false.', asking));
