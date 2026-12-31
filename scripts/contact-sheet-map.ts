@@ -54,7 +54,8 @@ export class SheetMap {
     await cam.step('character', `${said}: the character's page`, () => d.key('c'));
     await cam.step('raised', `${said}: the map raised`, async () => {
       for (let i = 0; i < 3 && (await d.inspect()).mode !== 'explore'; i++) { await d.key('Escape'); }
-      await d.key(zx ? 'w' : 'm');
+      // A moment for the book to shut: the Spectrum's key had raised no map in some runs and had in others.
+      await page.waitForTimeout(700); await d.key(zx ? 'w' : 'm');
       if (!zx) { await SheetMap.ready(page); console.log(`  ${said}`, await page.evaluate(SheetMap.read)); }
     });
     if (zx) { return; }
