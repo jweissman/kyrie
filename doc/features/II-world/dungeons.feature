@@ -907,5 +907,107 @@ Feature: Dungeons and sites
       30 December (asks/2026-12-30-a-wandering-dungeon.md)
     How: after the drawn floors (OR-13870) and fights fought alone (OR-13891), of which it would be the first other use; then
       one floor, one company, an hour's work to see whether it is any fun
-    Status: open (30 Dec)
+    Status: duplicate of OR-13983 (30 Dec)
     When: later, Game
+
+  @OR-13978 @P1 @requirement
+  Scenario: A site has a building of its kind, made for the land it stands in
+    Wanted: "make sure we actually are putting these structures into the world as well!" | the owner, 30 December
+      (asks/2026-12-30-structures-by-principle.md; DR-665)
+    How: a table of kinds by lands, each with its record of rooms, ways and things, from which both the plan and the
+      places are made; the stately home first. Acceptance: a player comes to one from the first town by ordinary
+      means, walks all of it, and finds a reason for having come; a country on a shore and one in a desert have no
+      building alike
+    Status: open (30 Dec)
+    When: gamma, World
+
+  @OR-13979 @P2 @direction
+  Scenario: Every kind of structure is another building on every land
+    Wanted: "Each of the terrains could have a variation (desert temple = pyramid...)"; and of a first try: "These
+      mostly just read as the exact same dungeon type against slightly varying backgrounds?" | the owner, 30 December
+      (asks/2026-12-30-structures-by-principle.md; DR-665)
+    How: five kinds on five lands in doc/design/2026-12-30-structures-by-principle.md, some seven of them drawn.
+      Acceptance: shown in grey, any two are told apart by somebody who was told nothing
+    Status: open (30 Dec)
+    When: gamma, World
+
+  @OR-13980 @P1 @requirement
+  Scenario: A palace, a necromancer's tower and a temple garden stand in the world
+    Wanted: "We could also think about 'paragon' structures (an eminent 'good' place like a palace, an 'evil' place
+      like necromancer tower; but maybe also some 'neutral' places like a beautiful temple garden with fountains and
+      statuary)" | the owner, 30 December
+      (asks/2026-12-30-structures-by-principle.md; DR-665)
+    How: drawn already; one of each at the most in a country; each with its people, a thing out of order, and
+      something had nowhere else. Acceptance: each is come to and walked by a led life
+    Status: open (30 Dec)
+    When: gamma, World
+
+  @OR-13984 @P1 @requirement
+  Scenario: A great place is put together from great parts by an assembler
+    Wanted: "the garden is just one 'macro-cell' that the temple assembler could pick as one of its major components"
+      | the owner, 30 December
+      (asks/2026-12-30-structures-by-principle.md; DR-665)
+    How: a part fills whatever ground it is given and says nothing of its neighbours; an assembler has a principle,
+      parts it must have and parts it may. Acceptance: over 200 keys no two temples have the same parts in the same
+      places, each can be walked by PlanChecks, and each has its threshold and its last room
+    Status: open (30 Dec)
+    When: gamma, World
+
+  @OR-13985 @P1 @requirement
+  Scenario: Twenty stately homes are of one tradition, and no two are laid out alike
+    Wanted: "Can we generate twenty stately homes that are recognizably part of the same architectural tradition but
+      whose layouts differ substantially?" Small and enormous, poor and very rich; courtyards, detached kitchens,
+      private chapels, concealed stairs, older wings | the owner, 30 December
+      (asks/2026-12-30-structures-by-principle.md; DR-669)
+    How: a tradition as a Deem grammar: what is always so, what goes by means, what is chance. Acceptance: twenty keys
+      give twenty homes, each true to every rule of the tradition, no two with the same rooms in the same places; and
+      a second tradition is told from the first by its plan alone
+    Status: open (30 Dec)
+    When: gamma, World
+
+  @OR-13986 @P1 @direction
+  Scenario: A ruin is a whole building to which things happened
+    Wanted: "A ruin should ideally be the result of an architectural transformation, not simply an arrangement of
+      broken walls": abandonment, fire, flood, another's use, collapse, a fortress made of it, built into another,
+      taken by the forest | the owner, 30 December
+      (asks/2026-12-30-structures-by-principle.md; DR-669)
+    How: events as changes to the record of a building, in order, each leaving what it can be told by. Acceptance: one
+      temple through eight events gives eight places that differ in their ways and not in their dress alone; a company
+      who reads the traces finds one thing they would not have found
+    Status: open (30 Dec)
+    When: gamma, World
+
+  @OR-13987 @P2 @direction
+  Scenario: A monastery, a castle and an academy are places made of places
+    Wanted: "I would love to see them recursively composed": a monastery with its temple, dwellings, gardens, stores
+      and catacombs; a motte and bailey; an academy of several colleges; a first level with as much in it as three of
+      these | the owner, 30 December
+      (asks/2026-12-30-structures-by-principle.md; DR-669)
+    How: after OR-13971 and OR-13984. Acceptance: each has fifty rooms or more, a principle at every size, and a
+      second visit that goes elsewhere than the first
+    Status: open (30 Dec)
+    When: gamma, World
+
+  @OR-13988 @P1 @requirement
+  Scenario: What a plan shows can be walked, and nothing else can
+    Wanted: "Are the passages represented in the map actually traversable? Does a destroyed bridge sever access? ...
+      are there geometrically adjacent rooms that are correctly inaccessible from one another?" | the owner, 30
+      December
+      (asks/2026-12-30-structures-by-principle.md; DR-668)
+    How: the open floor of the drawing walked room by room, and what is found compared with the ways the place has.
+      Acceptance: over 200 floors and every structure, both ways, with none wrong; and a bridge down, a door locked, a
+      hidden way found, each seen in the drawing and in the going
+    Status: open (30 Dec)
+    When: gamma, Instruments
+
+  @OR-13983 @P3 @direction
+  Scenario: A wizard lives as long as they can in one great hall, casting by themselves
+    Wanted: "a single level infinite autobattler mostly focused on evaluating the SRD spells and equipment and seeing
+      what actually works effectively/is interesting to watch"; "can this wizard make it to level 20 this way?" | the
+      owner, 30 December
+      (asks/2026-12-30-a-plan-to-press-and-a-friday-game.md; DR-667)
+    How: a small sword beside the hammer on the title page; one wizard, magic missile, one hall, foes without end,
+      gold and gear run over. First after OR-13976, OR-13982 and OR-13891. Acceptance: it is played for ten minutes by
+      choice; a thousand games played by themselves rank the spells of each level by how far they carry
+    Status: open (30 Dec)
+    When: no sooner than Friday, 1 January 2027, Game

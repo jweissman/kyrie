@@ -677,3 +677,46 @@ Feature: Wayfinding and bearings
       guardroom with its store are each seen as one building
     Status: open (30 Dec)
     When: gamma, Instruments
+
+  @OR-13976 @P1 @requirement
+  Scenario: A building of any outline is drawn, in its own stone, on its own land
+    Wanted: Round halls, slanted walls, rooms within rooms, a stepped mass, a ruin open to the sky: the drawing knows
+      rooms on a grid of cells alone | the owner, 30 December
+      (asks/2026-12-30-structures-by-principle.md; DR-665)
+    How: a room by its outline, with a hole or none; mouths cut through; a floor inlaid; stone, lamp and land by name.
+      Acceptance: the twelve buildings kept from the trial are drawn by the package in under half a second each, and
+      PlanChecks can be asked of any
+    Status: open (30 Dec)
+    When: gamma, Instruments
+
+  @OR-13977 @P1 @defect
+  Scenario: The outer walls of a building are seen from in front of it
+    Wanted: "We've kind of lost walls down in-front of rooms on the exterior, which I think is important for selling
+      them as a plausible structure" | the owner, 30 December
+      (asks/2026-12-30-structures-by-principle.md; DR-665)
+    How: below the front wall its outer face, in courses, standing on the ground, with its shadow on the land.
+      Acceptance: every floor laid has a face under all that is outermost, and none within
+    Status: open (30 Dec)
+    When: gamma, Instruments
+
+  @OR-13981 @P1 @requirement
+  Scenario: Pointing at a room on the plan shows the way there, and pressing it goes there room by room
+    Wanted: "we should be able to hover over a room or stairway and, show a path there and it ticks us through just
+      like world travel, revealing the spaces but continuing on unless there's an interruption" | the owner, 30
+      December
+      (asks/2026-12-30-a-plan-to-press-and-a-friday-game.md; DR-666)
+    How: the way by the engine, over what is known; each room a turn; stopped by whatever stops a journey. Acceptance:
+      a stair five rooms off is come to in one press; somebody met in the third room stops it there; the way shown is
+      the way gone; a phone has the same in two presses
+    Status: open (30 Dec)
+    When: gamma, Game
+
+  @OR-13982 @P2 @requirement
+  Scenario: The company and those they see stand on the plan
+    Wanted: "I'm not sure how we should think about representing the characters but -- that does seem important" | the
+      owner, 30 December
+      (asks/2026-12-30-a-plan-to-press-and-a-friday-game.md; DR-666)
+    How: small standing figures with a cloak of their own, a height and a shadow. Acceptance: a company of four and
+      nine foes are told apart in one room at 390; nobody unseen is shown
+    Status: open (30 Dec)
+    When: gamma, Instruments

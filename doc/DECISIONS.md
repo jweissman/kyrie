@@ -5041,3 +5041,112 @@ Trade-off: many rooms are more to walk through, so a large floor has more to com
 
 [The ask, and the trial](architecture/mission-22/beta/asks/2026-12-30-maps-with-depth.md). Adds to: DR-632, DR-627, DR-628.
 Rows: OR-13971 to OR-13973, OR-13975, OR-13782.
+
+### DR-665 · A structure is told by its principle, the land changes the building, and great places are put together from great parts · 2026-12-30 · active
+
+The owner, 30 December, of five kinds on five lands: "These mostly just read as the exact same dungeon type against slightly
+varying backgrounds?"; and of a garden: "just one 'macro-cell' that the temple assembler could pick". The lead's calls, which
+can be taken back:
+
+- **Every kind of structure has one principle:** an axis, rays, rings, a comb, a line of state rooms, a process, a run, a
+  stack, a mass, islands, accretion, or quarters. Seen in grey, with nothing in it, its kind can still be told.
+- **The land changes the building itself.** A temple in a desert is a stepped mass, and on a shore it is islands half drowned.
+  Another colour of ground is no variation, and counts for none.
+- **A macro-cell is a part of a great place with a life of its own.** It fills whatever ground it is given, and says nothing
+  of its neighbours. An assembler has a principle, the parts it must have and those it may, and joins them.
+- **Three paragons,** and one of each at the most in a country: a palace, which is good; a necromancer's tower, which is evil;
+  a temple garden, which is neither.
+- **A building stands on its ground.** Its outer walls are seen from outside, and what grows or lies about it is the land's.
+- **One record gives the plan and the rooms walked,** so that they cannot differ. That record is in the building's own frame,
+  as a drawing is; no table says where in the world a building is (DR-315, DR-380).
+- **They are in the world** as each is ready, come to by any player (DR-234): the stately home first.
+
+The five kinds came of the Atlas's colours, and only there: no colour of the Atlas is a sign on a plan (DR-031).
+
+Trade-off: a building drawn by hand is the same building every time it is met. So few are, and what is drawn by hand is by
+preference a part.
+
+[The ask](architecture/mission-22/beta/asks/2026-12-30-structures-by-principle.md); [the
+design](design/2026-12-30-structures-by-principle.md). Adds to: DR-632, DR-663, DR-664. Rows: OR-13976 to OR-13980,
+OR-13984.
+
+### DR-666 · The plan is an instrument: point at a place to see the way there, press it to go · 2026-12-30 · active
+
+The owner, 30 December: "we should be able to hover over a room or stairway and, show a path there and it ticks us through
+just like world travel, revealing the spaces but continuing on unless there's an interruption". The lead's calls, which can
+be taken back:
+
+- **Pointing shows the way,** dotted along the floor from the company to a ring where it ends. On a phone a first press shows
+  it and a second goes. The way is worked out by the engine, over what the company knows, and both clients draw it (DR-005).
+- **Pressing goes there room by room,** each a turn like any other, as a road is travelled leg by leg (DR-010). Each room
+  is shown as it is entered. Whatever would stop a company on a road stops it here: somebody met, a sound, a door that will not
+  open, a light burning low, a thing seen for the first time.
+- **It says before it is pressed** what is known of it: how long, and what is known to be in the way. A room not yet
+  seen can be gone toward only as far as the door to it.
+- **The room the company is in is lit,** by their own light upon its floor (DR-663).
+- **People stand on the plan as small standing figures,** cloaked in a colour of their own, with a height and a shadow like
+  anything else there. Those the company can see are shown, and nobody else.
+
+Trade-off: a floor can be crossed in a press, and what lay in its rooms passed by. So whatever is worth stopping for has to
+stop it.
+
+[The ask](architecture/mission-22/beta/asks/2026-12-30-a-plan-to-press-and-a-friday-game.md). Adds to: DR-632, DR-663, DR-010.
+Rows: OR-13981, OR-13982.
+
+### DR-667 · A survival game of the rules alone, behind a sword on the title page, begun on a Friday · 2026-12-30 · active
+
+The owner, 30 December: "a single level infinite autobattler mostly focused on evaluating the SRD spells and equipment and
+seeing what actually works"; "it can definitely wait until Friday". The lead's calls, which can be taken back:
+
+- **It is an outlet and an instrument.** It is played for pleasure, and the same game played by itself a thousand times says
+  which spells, gear and builds carry a wizard to the twentieth level, and which never do.
+- **The rules are the game's own, and none is bent for it.** Where one makes a dull fight, that is a finding about the rule or
+  about how it is shown.
+- **The first slice:** one wizard, magic missile cast by itself at the nearest, one large hall, foes without end, gold and
+  gear to be run over and picked up, a level now and then. Prisoners who become companions come after.
+- **Its way in is a small sword beside the hammer** on the title page. Any player may press it, and it touches no life that
+  is being lived.
+- **It waits.** Begun no sooner than Friday, 1 January 2027, an afternoon at a time, and nothing waits for it.
+
+Trade-off: it asks for figures of every monster and a look for every spell. Those are the greater part of the work, and the
+main game wants them too, so they are made for both.
+
+[The ask](architecture/mission-22/beta/asks/2026-12-30-a-plan-to-press-and-a-friday-game.md). Adds to: DR-032. Takes over
+OR-13901. Rows: OR-13983.
+
+### DR-668 · What is drawn is what is there, both ways, and it is proved before it is played · 2026-12-30 · active
+
+The owner, 30 December: "I'd want to establish early that these attractive maps really are faithful realizations". The lead's
+calls, which can be taken back:
+
+- **A plan is true both ways.** Every opening drawn is a way that can be gone, and every way that can be gone is drawn, but
+  for one that is hidden and not yet found. Rooms that share a wall and no door cannot be gone between.
+- **What happens to the place happens to the plan:** a bridge that falls, a door unlocked, a hidden way found, a wall broken.
+- **It is proved by walking the drawing.** What is open on the drawn floor is worked out from the drawing itself, room by room,
+  and compared with the ways the place has. It is never enough that both were made from one record.
+- **This is a gate:** no structure goes into the world that fails it.
+
+[The ask](architecture/mission-22/beta/asks/2026-12-30-structures-by-principle.md). Adds to: DR-005, DR-010, DR-665. Rows:
+OR-13988.
+
+### DR-669 · A tradition of building is a grammar, a ruin is a history, and a great place is made of places · 2026-12-30 · active
+
+The owner, 30 December: "I'd like architectural traditions to become as interesting a design dimension as spell traditions";
+"A ruin should ideally be the result of an architectural transformation, not simply an arrangement of broken walls". The
+lead's calls, which can be taken back:
+
+- **A tradition says what is always so, what goes by means, and what is left to chance.** Its houses are kin and are not alike.
+  It has a country, a time and makers, and somebody who knows it can say where a thing must be.
+- **A ruin is a building made whole, to which things then happened, in order.** Each event changes the rooms and the ways, and
+  leaves something by which it can be told. Broken walls that no event broke are not drawn.
+- **Its history can be found out** by comparing what is there with what the place was for, and finding it out gives something
+  that can be used: a stair, a room, a name.
+- **Great places are places made of places,** with a principle at each size: a monastery, a castle, an academy, and a dungeon's
+  first level (DR-664).
+- **The lands are the world's own eleven.** The temple is worked out for all of them first, and other kinds as they are wanted.
+
+Trade-off: a history costs a whole building before it costs a ruin. The whole one is then to be had as well, elsewhere, or as it
+was.
+
+[The ask](architecture/mission-22/beta/asks/2026-12-30-structures-by-principle.md); [the
+design](design/2026-12-30-structures-by-principle.md). Adds to: DR-664, DR-665. Rows: OR-13985 to OR-13987.

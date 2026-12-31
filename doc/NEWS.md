@@ -214,6 +214,12 @@ All of it, batch by batch, is in [the news of r5](architecture/mission-22/beta/n
   moves three lives of twelve come to the third floor, where one had, and the night says how far down each came (OR-13727).
 - **Danger goes up a floor at a time in all four kinds of dungeon** (OR-13731): each floor's leader a level above the last,
   and the king of the barrow two above whoever holds the crack beside him, where he had been eleven.
+- **Buildings that differ in kind are asked for and tried** (DR-665 to DR-669, OR-13976 to OR-13988;
+  [the design](design/2026-12-30-structures-by-principle.md)): a stately home, a broken works, five temples each made by its
+  land, a palace, a necromancer's tower, and a temple put together from great parts about a garden. Drawn outside the tree; the
+  first to be walked is the stately home. The plan is to be pressed to go somewhere, and is to be proved true of the place.
+- **Every floor's ways meet their rooms whole** (OR-13974): of 200 floors no mouth has rock in it, no two doors touch, and
+  everything that stands has its foot on the floor.
 
 ## Next to land
 
