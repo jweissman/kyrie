@@ -1326,6 +1326,23 @@ Feature: Testing instruments
     Status: closed (31 Dec, hs-loop-1230): each is read as what it is, and a file that cannot be read is an error
     When: M22-beta, Instruments
 
+  @OR-14013 @P1 @requirement
+  Scenario: A push runs the specs that read what it changed
+    Wanted: main stood red in 33 specs on 31 December, and a branch passed four prose ratchets that main holds, each with
+      its three jobs green | the lead, 31 December
+    How: three holes. The push's checkout holds one commit, so that what changed since main came back empty and unsaid, and
+      not even a changed spec was run for being changed. A spec that reads every file of a kind (every template's
+      sentences, every pin) was run only if it was among the cheapest, under 180 ms of the ledger. And what a change of
+      code breaks further off is found by no name: OR-13844
+    Spec: test/small/test-for.test.ts
+    In: the specs that read what was changed
+    Test: are found from what they read
+    Status: closed (31 Dec, main-reds-1231): the first two. CI tells the lane which commit the push came upon, and a commit
+      not to be had is an error. CorpusReaders finds the readers from the globs and folders that a spec and its scripts
+      name; test:small runs them out of the same budget, before the cheapest, whose half is kept; test:for too. Over the last
+      44 pushes to main the lane would have run 61 s of the ledger at the middle where it ran 51, and 90 at nine in ten
+    When: M22-beta, Instruments
+
   @OR-13727 @P2 @requirement
   Scenario: The night says how far down led lives come
     Wanted: The first dungeon had six or seven floors, and nobody had come below the third: no reading said so | the

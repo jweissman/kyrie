@@ -39,13 +39,14 @@ describe('a talk led for a question', () => {
       Objective salt when not been(party, chapel) toward chapel "See {chapel}.". Goal false.`);
     await t.follow('salt');
     await t.perform('go(t__shop_door,t__shop)');
-    const led: string[] = [];
+    const led: string[][] = [];
     for (let n = 0; n < 4; n++) {
-      led.push(four(t).find(l => /Mik/.test(l)) ?? '-');
+      led.push(four(t).filter(l => /Mik/.test(l)));
       await t.perform('talk_to(t__mik)');
       await t.perform('take_leave(t__mik)');
     }
-    expect(led).toEqual(['Talk to Mik', 'Talk to Mik', '-', '-']);
+    // By one row, the talk itself, and none beside it for the aim held that is asked of him (DR-652).
+    expect(led).toEqual([['Talk to Mik'], ['Talk to Mik'], [], []]);
     expect(rest(t)).toContain('Talk to Mik');
   });
 });

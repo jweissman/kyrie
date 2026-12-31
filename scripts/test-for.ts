@@ -14,6 +14,7 @@ import { existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'no
 import { tmpdir } from 'node:os';
 import { basename, dirname, join } from 'node:path';
 import { Components } from './components';
+import { CorpusReaders } from './corpus-readers';
 import { ImportGraph } from './import-graph';
 import { TestWorkers } from './test-workers';
 import { TimingsFromCi } from './timings-from-ci';
@@ -41,15 +42,19 @@ export class TestFor {
     return (JSON.parse(readFileSync(this.ledger, 'utf8')) as { files: Record<string, number> }).files;
   }
   static changed(since: string): string[] {
-    const [fork] = this.git('merge-base', since, 'HEAD');
-    return [...new Set([...this.git('diff', '--name-only', fork!), ...this.git('ls-files', '--others', '--exclude-standard')])];
+    // A checkout of one commit alone (CI's) has none before it in common: the commit named is then what it came upon.
+    // Neither to be had is an error: that lane had asked after its changes for five days and been told of none.
+    const [fork] = [...this.git('merge-base', since, 'HEAD'), ...this.git('rev-parse', '--verify', `${since}^{commit}`)];
+    if (!fork) { throw new Error(`what changed since ${since} cannot be told: it is not here`); }
+    return [...new Set([...this.git('diff', '--name-only', '--no-renames', fork), ...this.git('ls-files', '--others', '--exclude-standard')])];
   }
   private static git(...args: string[]): string[] {
     return Bun.spawnSync(['git', ...args]).stdout.toString().split('\n').filter(Boolean);
   }
   // How near each spec stands to the change: 0 changed itself, 1 it imports what changed, 1.5 it imports the component,
   // then by the imports between. Data is read as the game runs, so that no import shows it: a spec that names a changed
-  // file by its path is at 1, by the name alone (horizon: ['inhabitants'], an adventure's folder) at 1.5.
+  // file by its path is at 1, one that reads every file of its kind at 1.2 (CorpusReaders), by the name alone (horizon:
+  // ['inhabitants'], an adventure's folder) at 1.5.
   static near(files: readonly string[], specs: readonly string[]): Map<string, number> {
     const code = files.filter(file => /\.tsx?$/.test(file)), far = ImportGraph.distances(specs, new Set(code));
     const parts = new Set(code.map(file => Components.of(file)).filter(name => name !== undefined));
@@ -57,9 +62,11 @@ export class TestFor {
     const data = files.filter(file => /^(data|test\/fixtures|web)\//.test(file) && !/\.tsx?$/.test(file));
     const names = [...new Set(data.flatMap(file => [basename(dirname(file)), basename(file).replace(/\..*$/, '')]))]
       .filter(name => name.length > 3 && !this.common.has(name)).flatMap(name => [`'${name}'`, `/${name}/`, `/${name}'`]);
+    const readers = new Set(CorpusReaders.of(files, specs));
     return new Map(specs.map((spec): [string, number] => {
       const text = data.length ? readFileSync(spec, 'utf8') : '';
       return [spec, Math.min(far.get(spec) ?? Infinity, data.some(file => text.includes(file)) ? 1 : Infinity,
+        readers.has(spec) ? 1.2 : Infinity,
         ImportGraph.deps(spec).some(dep => own.has(dep)) || names.some(name => text.includes(name)) ? 1.5 : Infinity)];
     }).filter(([, near]) => near < Infinity));
   }

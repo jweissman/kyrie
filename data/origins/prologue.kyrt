@@ -625,7 +625,7 @@
     Greets "'It is bread,' says {name}. 'He thinks I would carry the trouble home with me.'" when not answered(party).
   }
   Person shut_watch "the watchman" at {approach} {
-    Role "the watchman at the rope". Ancestry {folk}. Peaceable. Pronouns he. Manner stoic.
+    Role "the watchman who keeps the road shut". Ancestry {folk}. Peaceable. Pronouns he. Manner stoic.
     Greets "'Travellers may go in,' says the watchman. 'Nobody from the farms.'".
   }
   Person shut_other "{other}" at {inn} {

@@ -73,7 +73,15 @@ jobs:
           key: kyrie-parse-${{ hashFiles('kyrie/packages/kyr-lang/src/**', 'kyrie/src/canon/**', 'kyrie/src/rules/catalog-schema.ts', 'kyrie/src/rules/background-catalog.ts', 'kyrie/data/catalog/**') }}-${{ hashFiles('kyrie/data/**/*.kyr', 'kyrie/data/**/*.kyrt') }}-heads
           restore-keys: kyrie-parse-${{ hashFiles('kyrie/packages/kyr-lang/src/**', 'kyrie/src/canon/**', 'kyrie/src/rules/catalog-schema.ts', 'kyrie/src/rules/background-catalog.ts', 'kyrie/data/catalog/**') }}-
       - run: bun scripts/heads-build.ts
-      # The budget's worth of them, the cheapest first (scripts/small-lane.ts; DR-412): the night runs every one.
+      # The commit the push came upon, or the one a branch left main at: what was changed since is asked of it, and the
+      # checkout has one commit alone (OR-14013).
+      - run: |
+          since="${BEFORE:-$(gh api "repos/$GITHUB_REPOSITORY/compare/main...$GITHUB_SHA" --jq .merge_base_commit.sha)}"
+          git fetch --quiet --depth=1 --no-tags origin "$since"
+          echo "KYRIE_SINCE=$since" >> "$GITHUB_ENV"
+        env: { GH_TOKEN: "${{ github.token }}", BEFORE: "${{ github.event.before }}" }
+      # The budget's worth of them, those that read what was changed and then the cheapest (scripts/small-lane.ts; DR-412):
+      # the night runs every one.
       - run: bun run test:small
   # The page itself: loaded in Chromium, a character made, and a conversation sat at the foot of the page (frame-browser's
   # 820 × 1180). No other job has a browser in it, and on 13 November a bare process.env had stopped the game loading at

@@ -193,6 +193,8 @@ describe('a rehearsal', () => {
     await Rehearsing.moment();
     expect(asked).toEqual([{ kind: 'rehearsal', move: 'company' }]);
     expect([app.state.view, app.state.sheet, app.state.frame!.combat]).toEqual(['company', 'rehearsal', undefined]);
-    expect(app.menu.page).toMatchObject({ id: 'rehearsal', ask: 'The company together', back: '' });
+    // The rehearsal's own page, behind however many the company's doors are folded into (OR-13756 gave them one more).
+    const { id, ask, back } = app.menu.page!;
+    expect([id.split('>').at(-1), ask, id.startsWith(back ?? '')]).toEqual(['rehearsal', 'The company together', true]);
   }, 20000);
 });

@@ -56,11 +56,11 @@ export class PlayPlan {
     const seed = asked.seed ?? crypto.randomUUID().slice(0, 8);
     const drawn = await this.fitted(seed, country, refused);
     const { region, origins } = drawn, near = new PlanMatch(this.holds(drawn));
-    const begins = this.one('origin', origin, origins, refused) ?? (turn ? this.road : undefined);
+    const begins = this.chosen('origin', origin, origins, refused) ?? (turn ? this.road : undefined);
     const met = turn && this.turn(turn, drawn, refused);
     const roof = met && origins.find(o => o.id === begins)?.begins === 'under a roof';
     if (roof) { refused.push({ asked: begins!, why: 'that life begins under a roof, and meets nobody on the way in', nearest: this.road }); }
-    const opens = this.one('opening', opening, PlanChoices.openings(), refused);
+    const opens = this.chosen('opening', opening, PlanChoices.openings(), refused);
     const start = { world: seed, country: drawn.country, ...begins ? { origin: roof ? this.road : begins } : {},
       ...opens ? { opening: opens } : {}, ...met ? { turn: met } : {}, ...story ? { plan: story } : {} };
     return { country: { name: region.name, terrain: region.terrain, people: region.ancestry,
@@ -75,7 +75,7 @@ export class PlayPlan {
   // What is like none of the table's is begun as it is said (word), by whoever it is about.
   private static turn(turn: Partial<FirstTurn>, { region }: Drawn, refused: Refused[]): FirstTurn {
     const { where, id: said = this.own, ...rest } = turn, unlike: Refused[] = [];
-    const id = turn.happened ? this.own : this.one('first turn', said, FirstTurns.all(), unlike) ?? this.own;
+    const id = turn.happened ? this.own : this.chosen('first turn', said, FirstTurns.all(), unlike) ?? this.own;
     const of = { ...rest, id, ...id === this.own && said !== id && !turn.happened ? { happened: said } : {} };
     for (const r of unlike) { refused.push(id === this.own ? { ...r, nearest: this.told } : r); }
     if (turn.happened && said !== id) { refused.push({ asked: said, why: 'what has happened is told in your words', nearest: id }); }
@@ -98,7 +98,7 @@ export class PlayPlan {
     const there = peoples.find(p => r.asked.toLowerCase().includes(KingdomBook.people(p)));
     return there ? { ...r, nearest: `${KingdomBook.people(there)}, who live in ${name} among its people` } : r;
   }
-  private static one(what: string, said: string | undefined,
+  private static chosen(what: string, said: string | undefined,
     of: readonly { id: string; title: string; choice?: string; about?: string }[],
     refused: Refused[]): string | undefined {
     if (!said || of.some(o => o.id === said)) { return said; }

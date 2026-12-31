@@ -2,9 +2,10 @@
 // test:small, held to a budget (DR-412). The specs of test/small and the packages were bounded file by file and never
 // together, so that every pin written made every later check dearer: the 198 files of 18 to 25 December, fifteen in a
 // hundred, had brought twenty-eight in a hundred of its time. Here the cheapest run first, by the time each takes in a
-// process already warm (test/small-warm.json), until the budget is spent; with them always those changed since main,
-// and those not yet measured. Those left out are counted in the last line, and are the night's, which runs every one
-// (--all, in parts; lanes.yml).
+// process already warm (test/small-warm.json), until the budget is spent; before them, out of the same budget, those
+// changed since main (or since KYRIE_SINCE, the commit a push came upon: ci.yml), those that read a kind of file that
+// was changed (CorpusReaders), and those not yet measured. Those left out are counted in the last line, and are the
+// night's, which runs every one (--all, in parts; lanes.yml).
 //   bun run test:small                 the budget's worth
 //   bun run test:small:all             every one; --part=k/m the k-th of m parts, for the night's jobs
 //   … --list                           which, and in which process, running none
@@ -15,6 +16,7 @@ import { Glob } from 'bun';
 import { mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { basename, join } from 'node:path';
+import { CorpusReaders } from './corpus-readers';
 import { TestFor } from './test-for';
 import { TimingsFromCi } from './timings-from-ci';
 
@@ -35,17 +37,32 @@ export class SmallLane {
     return ['test/small', 'packages'].flatMap(dir => [...new Glob(`${dir}/**/*.test.ts`).scanSync('.')])
       .filter(spec => /^(test\/small|packages\/[^/]+\/test)\//.test(spec) && !held.has(spec)).sort();
   }
-  // The cheapest first until the budget is spent; always, whatever they cost, those named and those not measured.
+  // A quick spec of the suite's that reads what was changed comes too: under this many kept milliseconds, of which this
+  // many are its process's start, here made once for them all.
+  static readonly quick = 1500;
+  static readonly boot = 500;
+  static costs(): Record<string, number> {
+    const cold = Object.entries(TestFor.timings().files).map(([s, ms]) => [s, Math.max(50, ms - this.boot)]);
+    return { ...Object.fromEntries(cold) as Record<string, number>, ...TestFor.warm() };
+  }
+  // Always, whatever they cost, those named and those not measured, at the budget's charge; then the cheapest until it
+  // is spent, with half of it theirs however much was changed.
   static choose(specs: readonly string[], warm: Readonly<Record<string, number>>, always: ReadonlySet<string>,
     budget: number): Lane {
     const sure = specs.filter(s => always.has(s) || warm[s] === undefined), run = new Set(sure);
-    let spent = 0;
+    let spent = Math.min(sure.reduce((n, s) => n + (warm[s] ?? 0), 0), budget / 2);
     for (const s of specs.filter(x => !run.has(x)).sort((a, b) => warm[a]! - warm[b]! || (a < b ? -1 : 1))) {
       if (spent + warm[s]! > budget) { break; }
       spent += warm[s]!;
       run.add(s);
     }
     return { run: specs.filter(s => run.has(s)), left: specs.filter(s => !run.has(s)) };
+  }
+  // The specs that were changed, and those that read what was.
+  static touched(files: readonly string[], all = TestFor.specs()): string[] {
+    const cold = TestFor.timings().files, small = new Set(this.specs());
+    const read = new Set([...files, ...CorpusReaders.of(files, all)]);
+    return all.filter(s => read.has(s) && (small.has(s) || cold[s]! < this.quick));
   }
   // One not yet measured is reckoned a second.
   private static sum(specs: readonly string[], warm: Readonly<Record<string, number>>): number {
@@ -132,15 +149,17 @@ export class SmallLane {
       return code || this.keep(Object.fromEntries(now.map(([s, ms]) => [s, warm[s] ?? ms])));
     } finally { rmSync(dir, { recursive: true, force: true }); }
   }
+  private static since(): string { return process.env['KYRIE_SINCE'] ?? 'origin/main'; }
   static async main(args: string[]): Promise<number> {
     const [from, junit, part] = ['keep', 'junit', 'part']
       .map(name => args.find(a => a.startsWith(`--${name}=`))?.slice(name.length + 3));
     if (from) { return this.keep(this.kept(TestFor.warm(), this.reports(from), this.specs())); }
     if (args.includes('--time')) { return this.time(new Set(args.filter(a => a.endsWith('.test.ts')))); }
-    const specs = this.specs(), warm = TestFor.warm(), list = args.includes('--list');
+    const whole = args.includes('--all'), list = args.includes('--list');
+    const always = new Set(whole ? [] : [...this.watchers, ...this.touched(TestFor.changed(this.since()))]);
+    const specs = [...new Set([...this.specs(), ...always])], warm = this.costs();
     const [k, of] = (part ?? '1/1').split('/').map(Number) as [number, number];
-    const lane = args.includes('--all') ? { run: specs, left: [] }
-      : this.choose(specs, warm, new Set([...this.watchers, ...TestFor.changed('origin/main')]), this.budget);
+    const lane = whole ? { run: specs, left: [] } : this.choose(specs, warm, always, this.budget);
     const shards = this.dealt(this.dealt(lane.run, warm, of)[k - 1]!, warm, this.processes);
     if (list) { shards.forEach((x, i) => x.forEach(s => console.log(`${i + 1}\t${warm[s] ?? '?'}\t${s}`))); }
     if (junit) { mkdirSync(junit, { recursive: true }); }

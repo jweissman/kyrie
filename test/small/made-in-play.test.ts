@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'bun:test';
-import { EntityIndex, ModuleWriter, World, type Call } from 'kyr-lang';
+import { EntityIndex, ModuleWriter, World, type Call, type Entity } from 'kyr-lang';
+import type { Declared } from '../../src/installed-by';
 import { EventDelta } from '../../src/record/event-delta';
 import { PlaySession } from '../../src/session/play-session';
 import { Tiny } from '../support/tiny';
@@ -77,9 +78,11 @@ describe('what an act makes', () => {
     const made = Object.fromEntries(['lean', 'flap', 'hearth'].map(n => [Camp.made(n, 1), n]));
     expect(before.length).toBeGreaterThan(5);
     expect(Camp.of(s.campaign.world, { ...made, t__camp: 'ground' })).toEqual(before);
-    const { byId } = EntityIndex.of(s.campaign.module.entities);
+    // But for the name it has in its module, which what is made has none of, its own being told at its making.
+    const { byId } = EntityIndex.of(s.campaign.module.entities), { declaration, ...old } = byId.get('t__old')! as Entity & Declared;
+    expect(declaration).toBe('old');
     expect({ ...byId.get(Camp.made('lean', 1)), id: '', space: { ...byId.get(Camp.made('lean', 1))!.space, parent: '' } })
-      .toEqual({ ...byId.get('t__old'), id: '', space: { ...byId.get('t__old')!.space, parent: '' } } as never);
+      .toEqual({ ...old, id: '', space: { ...byId.get('t__old')!.space, parent: '' } } as never);
   });
   it('is there in a game saved and taken up again, and told in its history', async () => {
     const s = await Camp.start();

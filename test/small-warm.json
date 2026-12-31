@@ -1422,7 +1422,7 @@
     "test/small/terminal-hues.test.ts": 182,
     "test/small/terminal-walk.test.ts": 256,
     "test/small/terminal-ways.test.ts": 140,
-    "test/small/test-for.test.ts": 623,
+    "test/small/test-for.test.ts": 604,
     "test/small/tethys-paintings.test.ts": 2,
     "test/small/text-inference-ratchet.test.ts": 17,
     "test/small/texts-apart.test.ts": 71,

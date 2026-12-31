@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'bun:test';
 import { ModuleSource } from 'kyr-lang';
 import { DeepBelow } from '../../../src/world/deep/deep-below';
+import { DeepDanger } from '../../../src/world/deep/deep-danger';
 import { DeepLayouts } from '../../../src/world/deep/deep-layout';
 import { DeepPacing } from '../../../src/world/deep/deep-pacing';
 import { DeepPurposes } from '../../../src/world/deep/deep-purposes';
@@ -38,7 +39,9 @@ describe('World › The old dark below the makers\' works', () => {
     expect(den.dwellers).toBeUndefined();
     // (Its values read as their Kyr, as every reader of a writer's words reads them.)
     const lines = ModuleSource.text(DeepBelow.lines(deep, layout, key)).join('\n');
-    expect(lines).toMatch(/Person ud_below_warden "[^"]+" at ud_below_den \{[^}]*Level 8\.[^}]*Lair ud_below_den\. \}/);
+    // Its warden is of the level that whoever leads a floor so far down has (DR-619).
+    expect(lines).toMatch(new RegExp(`Person ud_below_warden "[^"]+" at ud_below_den \\{[^}]*Level ${DeepDanger.leader(3)}\\.`
+      + '[^}]*Lair ud_below_den\\. \\}'));
     // What it lies on waits under it, and is set down where it falls.
     expect(lines).toContain('Place ud_below_hoard "under the hoard" is room within ud_below.');
     expect(lines).toMatch(/Item ud_below_warden_carried0 "[^"]+" is \w+ at ud_below_hoard\./);

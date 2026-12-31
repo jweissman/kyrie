@@ -5008,6 +5008,8 @@ which one leads next". The rest is a builder's call that can be taken back.
   gold, plain. It is the first with a step to take now that does not go where the gold goes. It is one of the four and never a
   fifth. Six decisions unchosen here, and it gives its place to the next. There is none while the company is hurt or wants
   something first, nor under the town.
+  An aim whose step is a question for somebody here has their talk for its row and no second one, and none once it has been
+  left unasked twice (OR-12986; 31 December, OR-14014).
 - **With none followed,** or the one followed waiting, one that leads elsewhere is offered before one that leads back to a site
   or a town the company was in since it was last here: in this country, or no more than four hours off. The life's own errand
   gives way as any does, until the company has been out and home again. Where there is nothing else, what leads back is offered.

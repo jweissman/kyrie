@@ -107,8 +107,9 @@ export class NamesCensus {
       : 'written';
   }
   // What the country's templates write in plain English words, not a name made of meaning: an inn's sign, the
-  // ocean, the delvers who worked a mine.
-  static readonly plain = new Set(['Lucky Dragon', 'Eastern Ocean', "Delvers'"]);
+  // ocean, the delvers who worked a mine; and a house by the name of the family that had it, which is a person's and no
+  // place's (Harry Undley's mother built hers: data/situations/stately-home).
+  static readonly plain = new Set(['Lucky Dragon', 'Eastern Ocean', "Delvers'", 'Undley House']);
   static async run(seeds = this.seeds): Promise<Named[]> {
     return (await Promise.all(seeds.map(s => this.of(s)))).flat();
   }

@@ -1,5 +1,5 @@
 {
- "version": "0.29.0",
+ "version": "0.29.1",
  "world": {
   "ActFinds": "class { static bound, static found, static of, static said, static unclear, static written }",
   "AimWords": "class { static doing, static meant, static title, static verbs }",
@@ -34,6 +34,7 @@
   "Moved": "interface { call, maybe, way }",
   "NumberValue": "type { kind: 'number'; value: number; } | { kind: 'deem'; expression: string; }",
   "Picks": "type ReadonlyMap<string, ReadonlySet<string>>",
+  "PlaceFacts": "class { static ancestry, static holds, static of, static terrace }",
   "Placing": "interface { earlier, earlierName, placed, placedName }",
   "Predicate": "type Call | { kind: 'boolean'; value: boolean; } | { kind: 'not'; value: Predicate; } | { kind: 'and' | 'or'; left: Predicate; right: Predicate; } | { kind: 'compare'; operator: '>=' | '<=' | '>' | '<' | '==' | '!='; left: Value; right: Value; }",
   "Query": "interface { body, name, parameters }",
@@ -84,6 +85,7 @@
   "BoundVerb": "interface { change, declaration, relation }",
   "Brick": "interface { order, stakes }",
   "Bringing": "class { static change, static lower, static once, static relation, static rule }",
+  "BuildingRecords": "class { static is, static kyr }",
   "Cache": "class { bytes, clear, delete, dropOldest, evicted, get, has, hits, keys, layer, misses, name, oldest, peek, scope, set, size, stats, values }",
   "CacheKind": "interface { layer, most?, name, scope, weigh }",
   "CacheLayer": "type 'kyr' | 'runtime' | 'player' | 'setting'",

@@ -18,9 +18,11 @@ export class Counted {
     return [plural, ...of].join(' of ');
   }
   // A name whose head word, before any preposition, is plural ("the rats under the corn-store", "the hounds", "the
-  // barrow-dead").
+  // barrow-dead"); never one called by "a" or "an", nor a beast whose own name ends as several do ("A rhinoceros stand
+  // their ground and watch you").
   static several(name: string): boolean {
     const head = name.toLowerCase().split(this.where)[0]!.split(/\s+/).at(-1)?.split('-').at(-1) ?? '';
+    if (/^an? /i.test(name) || /(?:ceros|cyclops|ceratops)$/.test(head)) { return false; }
     return /[^su]s$/.test(head) || ['men', 'folk', 'people', 'mice', 'geese', 'children', 'dead'].includes(head);
   }
   // Several called by how many they are, without the number: "the robbers", of "the two robbers".

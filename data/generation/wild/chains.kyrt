@@ -235,7 +235,7 @@
 >> sign tower
 >> afar a great house among its trees
 --- porter
-  Person {e} "{name}" at {parkgate} { Role "a gatekeeper with a lantern and a long book". Ancestry {folk}. Background laborer. Peaceable. Pronouns {he}. Manner stoic. }
+  Person {e} "{name}" at {parkgate} { Role "a gatekeeper with a lantern and a long book". Ancestry {folk}. Background laborer. Carries lantern. Peaceable. Pronouns {he}. Manner stoic. }
   Topic {e}_life with {e} "Ask {name} about keeping the gates" when true once {
     Says "'I write down who goes in,' says {name}. 'It is twenty years since I wrote anybody.'".
   }

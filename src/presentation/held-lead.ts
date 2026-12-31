@@ -23,8 +23,12 @@ import { RegionIds } from '../region-ids'; import { Undertakings } from './under
 
 // How the aim followed goes on from here, and whether one of the company is down.
 type Waiting = { s: { down?: boolean }; continuance?: Continuance | undefined };
+// What the page leads with, and what it might.
+interface Led { acts: Promoted[]; cands: Candidate[] }
 // An aim held, as far as which is offered first is read of it.
 interface AnAim { id: string; own?: true; unasked?: true; places?: string[] }
+// An act that is an aim's step, and the question or deed it is that for.
+interface Talk { act: Candidate | Promoted; lead: string }
 type Aims = NonNullable<Screen['aims']>;
 type Stepping = Pick<Candidate, 'command' | 'for' | 'subject' | 'does'> & { inside?: { command: string }[] };
 // The aim to follow (HeldActs.follow), held and nothing followed, whose next step is an act offered here: that act
@@ -156,8 +160,7 @@ export class HeldLead {
   // of the others with a step here or a way out from here, the first that does not go where that one goes, and has not
   // stood here unchosen as long as a row may. S0's cleric held six at two homecomings, with a row for none, and went
   // down again each time (OR-13903). Not while the company is hurt or wants anything first (need), which is the page's.
-  private static besides(campaign: CampaignView, screen: Screen, at: Waiting & { acts: Promoted[] }):
-    Promoted | undefined {
+  private static besides(campaign: CampaignView, screen: Screen, at: Waiting & Led): Promoted | undefined {
     const followed = screen.aims?.find(a => a.followed), here = screen.place.id;
     const on = at.acts.some(a => a.continues && !!HeldActs.to(a)) && !at.s.down && !at.continuance?.need;
     if (!followed || !on || at.continuance?.kind === 'frontier'
@@ -169,9 +172,24 @@ export class HeldLead {
     for (const a of this.near(campaign, here, others)) {
       const row = this.atRisk(campaign, here, a.id, true) || Homecoming.back(campaign, to, a) ? undefined
         : this.taking(campaign, screen, a.id);
-      if (row && !LedUnchosen.stood(campaign, here, row)) { return row; }
+      const talk = row && !LedUnchosen.stood(campaign, here, row) ? this.asked(campaign, a.id, at) : 'passed';
+      if (talk !== 'passed') {
+        return talk === 'led' ? undefined : talk ? this.into(campaign, row!, talk, screen) : row;
+      }
     }
     return undefined;
+  }
+  // Where an aim's step is a question for somebody here, the talk with them, which is its row: led already, or to be
+  // led; or gone from with it unasked as often as it may be (LedUnchosen), when it has given its place. "Talk to Mik"
+  // and "Resolve to ask Mik about the rats" had been two rows of one page.
+  private static asked(campaign: CampaignView, aim: string, { acts, cands }: Led): Talk | 'led' | 'passed' | undefined {
+    const { rows } = PlayerFrame.of(campaign), def = Undertakings.held(campaign).find(o => o.id === aim);
+    const moving = AimAdvances.of(campaign, rows, def);
+    const { choice, action } = rows.find(r => moving.has(r.choice.id) && r.action.speaker) ?? {};
+    if (!choice || !action) { return undefined; }
+    if (acts.some(a => this.steps(a, choice.id, action.speaker))) { return 'led'; }
+    const act = cands.find(c => !c.passed && !c.barred && this.steps(c, choice.id, action.speaker));
+    return act ? { act, lead: choice.id } : 'passed';
   }
   // Where the one followed goes nowhere at all that the company knows of: any of the others with a step to take now,
   // one set aside for it too; else one that goes somewhere, whatever it wants first, which leads to the hands or the
@@ -368,7 +386,7 @@ export class HeldLead {
   // follow was. A talk is its step where the step is a question put to whoever it is with.
   // Matched by the aim's act as AimSaid reads it (HeldActs.saidOf), the row itself saying it as a decision.
   // Where the aim followed waits, another held, always as a decision of its own (other).
-  static fold(campaign: CampaignView, at: Waiting & { acts: Promoted[]; cands: Candidate[] }, screen: Screen): Held {
+  static fold(campaign: CampaignView, at: Waiting & Led, screen: Screen): Held {
     const raised = this.raised(campaign, screen), led = at.acts.some(a => a.choice === raised?.choice);
     const first = this.pull(campaign, screen);
     const other = (led ? undefined : raised) ?? first ?? this.other(campaign, screen, at);
@@ -401,7 +419,12 @@ export class HeldLead {
     const i = at.acts.findIndex(a => this.steps(a, lead, speaker));
     const act = at.acts[i] ?? at.cands.find(c => !c.barred && this.steps(c, lead, speaker));
     if (!act) { return { acts: at.acts, pull }; }
-    const taken: Promoted = { ...pull, choice: act.choice, ...act.command ? { command: act.command } : {},
+    return { acts: i < 0 ? at.acts : [...at.acts.slice(0, i), ...at.acts.slice(i + 1)],
+      pull: this.into(campaign, pull, { act, lead }, screen) };
+  }
+  // The row to take an aim up, as the act that is its step.
+  private static into(campaign: CampaignView, pull: Promoted, { act, lead }: Talk, screen: Screen): Promoted {
+    return { ...pull, choice: act.choice, ...act.command ? { command: act.command } : {},
       ...act.subject ? { subject: act.subject } : {}, ...act.unmet ? { unmet: true as const } : {},
       ...'inside' in act && act.inside ? { inside: act.inside } : {}, marks: act.marks,
       // A talk that is the step keeps its own words, the question it is led for what it is called (Doable.row), as
@@ -409,9 +432,9 @@ export class HeldLead {
       // the engine's rows and "Talk to your cousin" on his likeness and in the lens (offer-parity, 25 November).
       // The step itself, done, is the deed the aim bids, and is said by it ("Ask Owain how many head came down").
       // Said by the step's own words where they say the aim further ("Ask Finnan about the old woods", "Ask Finnan").
-      ...act.command === lead ? { label: PlayerFrame.of(campaign).row(lead)?.choice.name ?? said }
+      ...act.command === lead
+        ? { label: PlayerFrame.of(campaign).row(lead)?.choice.name ?? HeldActs.saidOf(screen, pull.aim)! }
         : { for: lead, label: act.label } };
-    return { acts: i < 0 ? at.acts : [...at.acts.slice(0, i), ...at.acts.slice(i + 1)], pull: taken };
   }
   private static steps(x: Stepping, lead: string, speaker?: string): boolean {
     return x.command === lead || x.for === lead || !!x.inside?.some(i => i.command === lead)

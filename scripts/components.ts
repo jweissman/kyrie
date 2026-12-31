@@ -26,8 +26,12 @@ export class Components {
   static of(path: string): string | undefined {
     return Object.keys(this.paths).find(name => this.paths[name]!.test(path));
   }
-  static files(name: string): string[] {
-    return ['src', 'packages/kyr-lang/src', 'packages/kyr-cartographer/src', 'web', 'scripts'].flatMap(dir =>
-      [...new Glob(`${dir}/**/*.{ts,tsx}`).scanSync('.')]).filter(path => !path.includes('node_modules/') && this.of(path) === name).sort();
+  static files(name: string): string[] { return this.all.get(name) ?? []; }
+  private static sorted?: Map<string, string[]>;
+  // Every file there is, by its component: listed once a process.
+  private static get all(): Map<string, string[]> {
+    return this.sorted ??= Map.groupBy(['src', 'packages/kyr-lang/src', 'packages/kyr-cartographer/src', 'web', 'scripts']
+      .flatMap(dir => [...new Glob(`${dir}/**/*.{ts,tsx}`).scanSync('.')]).filter(path => !path.includes('node_modules/'))
+      .sort(), path => this.of(path) ?? '');
   }
 }

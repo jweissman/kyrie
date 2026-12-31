@@ -46,7 +46,7 @@
   },
   "structure": {
     "__no_id": true,
-    "scenario": "=lookup(landStructure, #land)"
+    "scenario": "=lookup(landStructure, (#land ?? shore))"
   },
   "wonder": {
     "__no_id": true,

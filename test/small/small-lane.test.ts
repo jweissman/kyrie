@@ -17,6 +17,10 @@ describe('the small suite within a budget', () => {
   it('runs a spec changed since main, and one not yet measured, whatever they cost', () => {
     expect(SmallLane.choose(specs, warm, new Set([b]), 0).run).toEqual([b, fresh]);
   });
+  it('takes what is run whatever it costs out of the same budget, and leaves the cheapest half of it', () => {
+    expect(SmallLane.choose(specs, warm, new Set([b]), 700).run).toEqual([a, b, water, fresh]);
+    expect(SmallLane.choose(specs, warm, new Set([a, water]), 700).run).toEqual([a, round, water, fresh]);
+  });
   it('names as run each time only specs there are, for less than two seconds of the ledger', () => {
     const all = new Set(SmallLane.specs()), warm = TestFor.warm();
     expect(SmallLane.watchers.filter(s => !all.has(s))).toEqual([]);

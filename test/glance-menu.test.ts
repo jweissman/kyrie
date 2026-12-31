@@ -43,11 +43,13 @@ describe('the menu at a glance', () => {
     Menus.check(g);
     await g.choose(/,region__s2_green\)$/);
     Menus.check(g);
-    // Talking to your brother is led with among the rest, the keys' 2 after the aim's gold way out (the owner, 18
-    // November), as well as by his likeness (the owner, 12 November: someone with something for the company is among
-    // the few things led with, not only on the picture); and the one on the green who would come along (AT-08, MT-15).
-    expect([Menus.ids(g.frame()).slice(0, 2), [...QuestionMenu.drawn(g.frame(), 'here', []).leading ?? []]])
-      .toEqual([['exit:region__s5_s2_way', 'drover__son#talk'], ['drover__son#talk', 'region__s2_u_hand#talk']]);
+    // Talking to your brother is led with among the rest, the keys' 3 after the aim's gold way out (the owner, 18
+    // November) and the company's other work in a town (DR-652), as well as by his likeness (the owner, 12 November:
+    // someone with something for the company is among the few things led with, not only on the picture); and the one on
+    // the green who would come along (AT-08, MT-15).
+    expect([Menus.ids(g.frame()).slice(0, 3), [...QuestionMenu.drawn(g.frame(), 'here', []).leading ?? []]])
+      .toEqual([['exit:region__s5_s2_way', 'follow:raidersFolk__bell_sought', 'drover__son#talk'],
+        ['drover__son#talk', 'region__s2_u_hand#talk']]);
     expect(QuestionMenu.drawn(g.frame(), 'here', []).sheets!.look).toContain('drover__son#talk');
     await g.to(await BoundSite.of('kite', 'den', 'den'));
     Menus.check(g);
