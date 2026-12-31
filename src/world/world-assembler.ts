@@ -65,6 +65,9 @@ export interface ScenarioManifest {
   // to a place it binds (PendingPlacement.due, OR-9360), never longer. Said only where it is so: the oracle holds the
   // record.
   due?: { day: number };
+  // The remedies its modules declare: whom each would relieve is written of everyone in the world, whether it is made
+  // yet or not (LazyUnit.kinds; test/small/held-kinds holds every scenario and kit that may wait to its list).
+  kinds?: string[];
 }
 export interface Placement {
   scenario: string; instance: string; bindings: Record<string, string>; generated: string[];
@@ -249,7 +252,8 @@ export class WorldAssembler {
       if (entry.manifest.lazy && placement.rid === RegionWriter.id && (word || frame)) {
         at.lazy?.push({ id: placement.instance, modules: [...placement.modules, ...word ? [`word${i + 1}`] : []],
           ...word ? { files: own } : {}, ...frame ? { frame: true as const } : {},
-          ...entry.manifest.due && !frame ? { due: entry.manifest.due.day } : {} });
+          ...entry.manifest.due && !frame ? { due: entry.manifest.due.day } : {},
+          ...entry.manifest.kinds ? { kinds: entry.manifest.kinds } : {} });
       }
     });
   }

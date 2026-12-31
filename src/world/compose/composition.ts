@@ -95,13 +95,15 @@ export class Composition {
   // One that waits only through the first frame waits so without those who tell of it, who wait each on its own.
   static waiting(placements: readonly Placement[]): Pick<Realised, 'lazy'> {
     const lazy = placements.flatMap(p => p.lazy === 'frame' ? [{ id: p.id, frame: true as const,
-      modules: p.modules.map(m => m.id).filter(id => !p.tellers?.includes(id)), ...Composition.due(p) },
+      modules: p.modules.map(m => m.id).filter(id => !p.tellers?.includes(id)), ...Composition.held(p) },
     ...this.tellers(p)]
-      : p.lazy ? [{ id: p.id, modules: p.modules.map(m => m.id), ...Composition.due(p),
-        ...p.settles ? { settles: p.settles } : {} }] : this.tellers(p));
+      : p.lazy ? [{ id: p.id, modules: p.modules.map(m => m.id), ...Composition.held(p) }] : this.tellers(p));
     return lazy.length ? { lazy } : {};
   }
-  private static due(p: Placement): { due?: number | 'neared' } { return p.due !== undefined ? { due: p.due } : {}; }
+  // How long one waits, and what it has settled meanwhile.
+  private static held(p: Placement): { due?: number | 'neared'; settles?: Placement['settles'] } {
+    return { ...p.due !== undefined ? { due: p.due } : {}, ...p.settles ? { settles: p.settles } : {} };
+  }
   private static tellers(p: Placement): NonNullable<Realised['lazy']> {
     return (p.tellers ?? []).map(id => ({ id, modules: [id], word: true as const }));
   }

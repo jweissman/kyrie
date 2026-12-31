@@ -82,6 +82,7 @@ export class CampaignAssembly {
         last = this.last(modules, held);
       }
     }
+    PendingPlacements.declared(campaign!);
     // The last held back, everyone projected and settled after what would have come before it (JoinOrder).
     if (last < 0) { campaign!.refreshProjection(); Costs.time('rules settled', () => CampaignTick.settle(campaign!)); }
     // Settled when the last is in: everyone's facts projected once (as the last is taken in, before its rules settle;

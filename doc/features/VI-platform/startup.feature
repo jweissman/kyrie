@@ -1618,8 +1618,15 @@ Feature: Start-up and loading
     How: one narrow family first (the company's gear, or the ways of a place known), by what the join declares beside what it
       changes; held to a reading made afresh; a merchant come in still changes the shop. Acceptance: the frame after a
       join a third less, no more memory kept
-    Status: open (30 Dec)
-    When: M22-gamma, Instruments
+    Spec: test/small/line-kept.test.ts
+    Test: is handed on to the module joined, and kept once
+    Status: closed (31 Dec, first-press-1230) for the narrow family first asked: a join says what it brought (ModuleLine.brought), and
+      the ways known, what bars them, the names of the people there and what each aim waits on are carried past it wherever
+      it says nothing of them (LineKept, NeedsKept), held to a reading made afresh over eight joins each on s0 and kite. The
+      heap after nine joins is 284 MB for 284 on kite and 262 for 272 on s0. The frame after a join is 155 ms for 187 on
+      kite (the median of eight joins, each the least of four rounds), where a frame after an hour waited is 76: a third
+      less of what the join adds, and a sixth less of the whole. The rest is OR-13907
+    When: M22-beta, Instruments
 
   @OR-13896 @P1 @requirement
   Scenario: What a world holds back has settled the kinds of things it will declare
@@ -1628,8 +1635,13 @@ Feature: Start-up and loading
       (asks/2026-12-30-two-reviews.md; DR-637)
     How: LazyUnit.settles says facts now (OR-11295); it comes to say kinds too. Acceptance: test/lazy-placements-s0 the same, byte
       for byte, with only what a press needs taken up; and what asks for none, or how many, or all, is looked at apart
-    Status: open (30 Dec)
-    When: M22-gamma, Instruments
+    Spec: test/small/held-kinds.test.ts
+    Test: are said by every scenario and kit that may wait
+    Status: closed (31 Dec, first-press-1230): a scenario names the kinds its placement will declare (ScenarioManifest.kinds) and a
+      kit what it settles only sometimes; the world declares them as the life begins, each at its module's own place, so
+      that s0's record is the whole world's, byte for byte, with only what a press needs taken up. A toll's price on a
+      ration is settled so too. What asks for none, or how many, or all, is OR-13906
+    When: M22-beta, Instruments
 
   @OR-13897 @P1 @requirement
   Scenario: The first four presses of a new life are answered at once, and the same as in a world made whole
@@ -1637,7 +1649,42 @@ Feature: Start-up and loading
       | a review the owner passed on, 30 December (asks/2026-12-30-two-reviews.md; DR-637)
     How: after OR-13896; acceptance: each of the four no slower than now on either seed, their sum a third less, and the rows
       offered and the record the same as with all of it in
-    Status: open (30 Dec)
+    Spec: test/placements-a1.test.ts
+    Test: is answered on the page before the rest is taken up, and its record plays again
+    Status: closed (31 Dec, first-press-1230) at the pace of somebody who reads: a press waits only for what the place it is made in
+      and the place it goes to hold (PendingPlacements.needs), and the rest comes in between frames in two parts. With 1.5 s
+      between presses, each the least of four rounds, in ms: s0's two, 175 and 428, are 161 and 200; kite's four, 652, 640,
+      154 and 253, are 634, 121, 157 and 235; a1's four, 1445, 138, 181 and 4086, are 1365, 134, 172 and 384 (its last is
+      OR-13904's). Pressed with no pause at all, s0's are 377 and 153 for 1118 and 437, and kite's come to the same sum as
+      before: OR-13905
+    When: M22-beta, Instruments
+
+  @OR-13905 @P2 @requirement
+  Scenario: Kite's first presses with no pause between them are quicker in sum, and none slower
+    Wanted: Pressed with no pause at all, kite's four come to 3.6 s as they did, and its third is 314 ms for 157 (each the least of
+      four rounds) | split from OR-13897, 31 December
+    How: its first press goes to a green where six placements stand, and needs all six; the time is spread over loading their
+      modules, placing, painting and the first frame of the place, with none above a quarter. Fewer modules to a placement, or
+      the six drawn with the country and kept, come before any more order among them
+    Status: open (31 Dec)
+    When: M22-gamma, Instruments
+
+  @OR-13906 @P2 @requirement
+  Scenario: What asks for none of a kind, or how many, or all, is answered the same with some of the world held back
+    Wanted: A rule or a row that asks whether there is none of something, or counts it, reads fewer while a placement waits. The kinds
+      and the tolls are settled as the life begins; nothing yet refuses a scenario whose rules make another such question |
+      split from OR-13896, 31 December
+    How: a small spec over the library: for each placement that may wait, the questions of none, how many and all that other
+      modules ask of what it writes, against what it settles
+    Status: open (31 Dec)
+    When: M22-gamma, Instruments
+
+  @OR-13907 @P2 @requirement
+  Scenario: The frame after a story comes in costs what a frame after an hour waited does
+    Wanted: On kite 155 ms for 76 | split from OR-13895, 31 December
+    How: read by its parts, none is above a tenth of it: the glance's own reading is half, the acts offered and grounded an
+      eighth, the names of people a fifteenth. The next family is what the glance reads of the aims beside the one followed
+    Status: open (31 Dec)
     When: M22-gamma, Instruments
 
   @OR-13900 @P2 @requirement

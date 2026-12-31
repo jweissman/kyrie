@@ -10,6 +10,7 @@ import type { PlaySession } from '../src/session/play-session';
 import { ScreenModel } from '../src/ui/screen-model';
 import { EngineHost } from '../web/engine/engine-host';
 import { EngineTakeUp } from '../web/engine/engine-take-up';
+import { AtOnce } from './support/at-once';
 
 // The PL-07 placements in a1 (the lead's decisions of 13 November,
 // doc/architecture/mission-21/rules/placements.md (archived: docs-prune-2026-12-28)):
@@ -76,8 +77,9 @@ describe('the first page of a life in a1', () => {
     expect(other.transcript.steps[0]).toEqual(s.transcript.steps[0]);
   }, 120000);
   // What is done on the road in and stays there asks nothing of them (PendingPlacements.first, OR-9363): it is answered
-  // first, and told as it is with them made. The world is then the same as well, but for what a rule of the country's
-  // own answers them with in its next watch: the price a toll puts on a ration in two towns further on.
+  // first, and told as it is with them made. The world is then the same as well: a toll's price on a ration in two
+  // towns further on had waited for the country's next watch, and is settled as the raiders join (LazyUnit.settles,
+  // OR-13896).
   it('answers what is done beside the road before they are made, and the world is the same a command later', async () => {
     const [soon, late] = [await begun(), await begun()], both = [soon, late], talk = 'talk_to(origin__carter)';
     const facts = (s: PlaySession) => s.campaign.world.snapshot.relations.map(f => `${f.name}(${f.args.join()})`);
@@ -87,8 +89,8 @@ describe('the first page of a life in a1', () => {
     expect(told(late)).toBe(told(soon));
     await late.soon();
     expect(told(late)).toBe(told(soon));
-    const has = new Set(facts(late));
-    expect(facts(soon).filter(f => !has.has(f)).sort()).toEqual(['region__s4_toll_priced()', 'region__s5_toll_priced()']);
+    const has = new Set(facts(late)), priced = ['region__s4_toll_priced()', 'region__s5_toll_priced()'];
+    expect([facts(soon).filter(f => !has.has(f)), priced.filter(f => !has.has(f))]).toEqual([[], []]);
     for (const s of both) { await s.command({ key: 'wait' }); }
     expect([told(late) === told(soon), late.campaign.world.key() === soon.campaign.world.key()]).toEqual([true, true]);
     // More than one, and an hour waited, for the first hour of the life and no longer; and never the way to the green,
@@ -99,7 +101,8 @@ describe('the first page of a life in a1', () => {
     expect([done(long), done(going)]).toEqual([[talk, 'wait_hour', 'take-up', 'wait'], ['take-up', way]]);
   }, 120000);
   // The page takes them up as the player reads (EngineTakeUp), and hears a press between one of their modules and the
-  // next: they are given up for such a press, the world put back as it was, and made whole before any other.
+  // next: they are given up for such a press, the world put back as it was. They come in two parts, those a way offered
+  // needs (AtOnce, below) and the rest, and any other press waits for the part it needs.
   it('gives them up for such a press while the page is making them, and for no other', async () => {
     const s = await begun(), up = new EngineTakeUp(() => ({ toward: [] }), () => undefined);
     const was = [s.campaign.world.key(), told(s)];
@@ -143,7 +146,7 @@ describe('the first page of a life in a1', () => {
     }
     // (A way that is the aim's own step takes the aim up as it is gone by, OR-13284.)
     const gone = ['take-up', 'follow:origin__work', way];
-    expect(pressed).toEqual([[['wait_hour'], ['wait_hour', 'take-up']], [gone, gone]]);
+    expect(pressed).toEqual([[['wait_hour'], ['wait_hour', 'take-up']], [gone, [...gone, 'take-up']]]);
   }, 120000);
   // Turning to someone and taking leave of them change nothing of the world (Focusing): the two Escapes that leave a
   // talk for the page's own rows had waited behind them (test/way-out-browser).
@@ -151,7 +154,7 @@ describe('the first page of a life in a1', () => {
     const { s, host } = await hosted(), said = ['talk_to(origin__carter)', 'focus:place'];
     for (const command of said) { await host.handle({ kind: 'perform', command }); expect(done(s).at(-1)).toBe(command); await later(); }
     await host.handle({ kind: 'idle' });
-    expect(done(s)).toEqual([...said, 'take-up']);
+    expect(done(s)).toEqual([...said, 'take-up', 'take-up']);
   }, 120000);
   // Between two of their modules the world stands half made: what else the page asks of it then, and a keep, wait.
   it('reads nothing of the world for the page while they are being made', async () => {
@@ -163,7 +166,7 @@ describe('the first page of a life in a1', () => {
       await Promise.all(asked.slice(1).map(x => x.then(() => read.push(s.acting))));
       await later();
     } finally { EngineHost.keeps = false; }
-    expect([read.length > 2, read.includes(true), done(s)]).toEqual([true, false, ['take-up']]);
+    expect([read.length > 2, read.includes(true), done(s)]).toEqual([true, false, ['take-up', 'take-up']]);
   }, 120000);
   // The keep that had waited for them, let go by the press, went on as the next keep began them again: the page said
   // that the game could not be kept, at the first word of a life (the contact sheets of 26 December, OR-12299).
@@ -178,4 +181,43 @@ describe('the first page of a life in a1', () => {
       await host.letGo();
     } finally { EngineHost.keeps = false; EngineTakeUp.crossing = crossing; }
   }, 120000);
+});
+describe('a press made at once after a life\'s first page', () => {
+  // More than half of the eighteen acts walked are done with some still held, so that the sameness says something.
+  for (const world of ['s0', 'kite', 'a1']) {
+    it(`comes to the page one made later does, on ${world}`, async () => {
+      const life = await AtOnce.life(world);
+      let early = 0;
+      for (let walk = 0; walk < 2; walk++) {
+        const pair = await AtOnce.of(life, 7 + walk * 1009);
+        early += await pair.walk(9);
+        expect(await AtOnce.settled(pair.once)).toBe(await AtOnce.settled(pair.after));
+      }
+      expect(early).toBeGreaterThan(9);
+    }, 300000);
+  }
+  // On the page: s0's way to the green is gone by before anything is taken up, none of it being there, and kite's after
+  // the six placements that stand there and before the rest; and the next press there, which needs none, takes up the
+  // two that wait at the inn, where the third would have waited for them (PendingPlacements.alongside, OR-13897). They
+  // come as the player reads, and the record of either plays again to the same game.
+  it('is answered on the page before the rest is taken up, and its record plays again', async () => {
+    const taken: string[][] = [], green = 'go(region__s1_approach_way,region__s1_green)';
+    const barracks = 'go(fellowship__door_a,fellowship__hall_a)';
+    for (const [world, ...ways] of [['s0', green], ['kite', green, barracks]]) {
+      const life = await AtOnce.life(world!), again = life.copy(), host = new EngineHost(() => undefined);
+      host.adopt(life);
+      await Bun.sleep(20);
+      expect([life.acting, life.transcript.steps.length]).toEqual([true, 0]);
+      for (const to of ways) { await host.handle({ kind: 'perform', command: to }); }
+      taken.push([world!, ...life.transcript.steps.map(x => x.command).filter(c => c.startsWith('take-up:'))]);
+      await Bun.sleep(20);
+      await host.handle({ kind: 'idle' });
+      await host.letGo();
+      expect(AtOnce.held(life)).toBe(0);
+      await again.replay(life.transcript.steps);
+      expect(Digest.of(again.campaign)).toBe(Digest.of(life.campaign));
+    }
+    expect(taken).toEqual([['s0'], ['kite', 'take-up:unquiettower,circus,boundhowe,silentlord,fellowship,walking',
+      'take-up:factors,arcology']]);
+  }, 300000);
 });

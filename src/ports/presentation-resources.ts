@@ -75,7 +75,7 @@ export interface Peopled {
   readonly readout: { readonly seed: string; readonly inhabitants: Readonly<Record<string, readonly string[]>>;
     readonly creatures: CreatureStore['live'] };
   // The placements that may wait, each with its modules (PendingPlacements).
-  readonly waits: readonly { id: string; modules: string[] }[] | undefined;
+  readonly waits: readonly { id: string; modules: string[]; last?: true }[] | undefined;
 }
 // Everyone's painting, written out: each person's id, and their painting's or none.
 export type Hung = readonly (readonly [string, string | null])[];

@@ -27,33 +27,58 @@ export class TakingUp {
   expander?: Expander;
   private under?: Promise<void>;
   private stopping?: Stop;
+  // When what is held was begun on between frames since the last command. A player who has read the page this long has
+  // most of what the next presses need in; a hand that presses at once has none of it, and takes some along
+  // (PendingPlacements.alongside).
+  private static readonly reading = 400;
+  private begun = Infinity;
   constructor(private readonly session: Taking, private readonly step: (command: string) => Promise<unknown>) {}
-  // Before a command is done: what waited through the first frame, and with it or after it what is held to its day and
-  // due. Unless the command may go before them (first): they are then taken up after it, by whoever comes next, the
-  // page between frames or the next command that may not.
+  // Before a command is done: what it needs of what waited through the first frame (needs), the rest taken up after it
+  // by whoever comes next, the page between frames or the next command that needs it; or all of that, and with it or
+  // after it what is held to its day and due.
   // And none in a game replayed from a record that has its own (written): a journey takes up nothing on its way, and is
   // kept as its legs, each of which, played again as a way gone by, had taken up what the journey passed.
+  // A leg of a journey waits for all: a journey turns on none of it having come or not.
   async before(command: string): Promise<void> {
     await this.under?.catch(() => undefined);
     this.sourced();
-    if (this.session.written || this.first()(command)) { return; }
+    if (this.session.written) { return; }
+    const at = Travel.journeying(this.session.campaign) ? undefined : this.acts();
+    const needs = at && TakingUp.needed(at, command);
+    const read = performance.now() - this.begun >= TakingUp.reading;
+    this.begun = Infinity;
+    if (needs) {
+      const taking = needs.length || read || !at.has(command) ? needs : PendingPlacements.alongside(at.values());
+      if (taking.length) { await this.taken(taking); }
+      return;
+    }
     await this.soon();
     const due = this.dueNow(command);
     if (due.length) { await this.taken(due); }
   }
-  // Whether a command may be done before what waited through the first frame is taken up (PendingPlacements.first,
-  // OR-9363): an act, by its own id or its row's, as either may be asked; and, wherever any may, a command of the
-  // session's own, which no part of the world changes by: turning to someone, a page of their talk or taking leave
-  // (Focusing), and an aim taken up, the commonest first press of all. Leave taken of the carter as the town's stories
-  // were made had waited two seconds for them. Told while it still waits, since the page asks it of a press made as it
-  // is being taken up (EngineTakeUp.soon).
-  first(): (command: string) => boolean {
-    const { campaign, acting } = this.session, acts = acting ? new Set<string>() : PendingPlacements.first(campaign);
-    return TakingUp.goes.bind(null, acts.size ? new Set([...acts, ...PlayerFrame.of(campaign).rows
-      .filter(r => acts.has(r.action.id)).map(r => r.choice.id)]) : acts);
+  // What a command needs taken up before it while anything still waits (PendingPlacements.needs, OR-9363): an act, by
+  // its own id or its row's, as either may be asked; and nothing, wherever any act may be done before the rest, for a
+  // command of the session's own, which no part of the world changes by: turning to someone, a page of their talk or
+  // taking leave (Focusing), and an aim taken up, the commonest first press of all. Leave taken of the carter as the
+  // town's stories were made had waited two seconds for them. None said: it waits for all.
+  private acts(): ReadonlyMap<string, readonly string[]> {
+    const { campaign, acting } = this.session;
+    const acts = acting ? new Map<string, readonly string[]>() : PendingPlacements.needs(campaign);
+    for (const { action, choice } of acts.size ? PlayerFrame.of(campaign).rows : []) {
+      const needs = acts.get(action.id);
+      if (needs) { acts.set(choice.id, needs); }
+    }
+    return acts;
   }
-  private static goes(acts: ReadonlySet<string>, command: string): boolean {
-    return acts.has(command) || (acts.size > 0 && Focusing.own(command));
+  private static needed(acts: ReadonlyMap<string, readonly string[]>, command: string) {
+    return acts.get(command) ?? (acts.size > 0 && Focusing.own(command) ? [] : undefined);
+  }
+  // Whether a command may be done before these are taken up, told while all of them still wait: the page asks it of a
+  // press made as they are (EngineTakeUp.soon).
+  first(): (command: string, taking: readonly string[]) => boolean { return TakingUp.goes.bind(null, this.acts()); }
+  private static goes(acts: ReadonlyMap<string, readonly string[]>, command: string,
+    taking: readonly string[]): boolean {
+    return TakingUp.needed(acts, command)?.some(id => taking.includes(id)) === false;
   }
   // A game that holds something through its first frame, and has nowhere to take it from, is not played on without it.
   private sourced(): void {
@@ -72,14 +97,19 @@ export class TakingUp {
   // Once, whoever asks first (a command pressed while the page takes it up waits for it); never within a command. With
   // it what is held to its day and due already, one batch, projected once; and that whoever asks, a journey set out on
   // first among them, or the world would turn on whether the page had come to it before the hand did.
-  // stop: as in near, for a command that may go before it, and for no other.
+  // stop: as in near, for a command that may go before it, and for no other; it is then in two parts, what a press made
+  // here needs and the rest (PendingPlacements.parts), and asked of each by its ids.
   async soon(stop?: Stop): Promise<void> {
     if (this.under) { return this.under; }
     if (!this.holding()) { return; }
+    if (stop) { this.begun = performance.now(); }
     const { campaign } = this.session, ids = PendingPlacements.soon(campaign, PendingPlacements.dueNow(campaign));
-    const taking = this.under = this.taken(ids, stop)
+    const taking = this.under = this.parted(stop ? PendingPlacements.parts(campaign, ids) : [ids], stop)
       .finally(() => { if (this.under === taking) { this.under = undefined; } });
     return taking;
+  }
+  private async parted(parts: readonly (readonly string[])[], stop?: Stop): Promise<void> {
+    for (const ids of parts) { await this.taken(ids, stop && stop.bind(undefined, ids)); }
   }
   // What the company has come within reach of, taken up between frames, while the player reads (OR-6680): the command
   // that then comes near them finds them in the world and pays nothing for them (a1's way to the tower had taken three

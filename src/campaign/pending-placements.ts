@@ -7,8 +7,9 @@ import { Crossing } from './crossing';
 import { CampaignTick, type Happening } from './campaign-tick';
 import { ActionTime } from '../time/action-time';
 import { FictionalTime } from '../time/fictional-time';
-import { EntityIndex, Spatial, type Call, type World } from 'kyr-lang';
+import { EntityIndex, ModuleWriter, Spatial, type Call, type World } from 'kyr-lang';
 import { Costs } from '../costs';
+import { RegionIds } from '../region-ids';
 
 // What a world's manifest offers to hold back (written by the world assembler for a placement whose scenario says it
 // may wait: see unfit): the placement's modules and the word of it, in the world's order, and the files the world
@@ -21,8 +22,10 @@ import { Costs } from '../costs';
 // settles: what it has settled that the rest of the world asks after while it waits (KitManifest.settles): it stands in
 // the world from the start, as the world installed whole has it, so that what is not made yet is never taken for what
 // is not there (an inn on a tolled road charging as if the road were open: OR-11295).
+// kinds: the kinds of thing it will declare that someone already in the world is read by (a remedy, by whom it would
+// relieve), so that a first act done before it is in leaves the record the world installed whole leaves (OR-13896).
 export interface LazyUnit { id: string; modules: string[]; files?: string[]; word?: true; frame?: true; due?: Due;
-  settles?: readonly Call[] }
+  settles?: readonly Call[]; kinds?: readonly string[] }
 // How long a placement nearer than `apart` is held past the first act: to the day its first hook may fire, or, where
 // none of its rules is timed (the toll-road's, the price on the raiders': each fires only where the company is),
 // 'neared': no day, until a place it binds is where the company stands or where an act offered goes (OR-9513). A
@@ -31,7 +34,8 @@ export interface LazyUnit { id: string; modules: string[]; files?: string[]; wor
 export type Due = number | 'neared';
 // Whether a taking up is to be given up, asked between one module's install and the next (PendingPlacements.takeUp):
 // waited for, since a host has to turn its loop to hear a press at all, and no install turns it.
-export type Stop = () => boolean | Promise<boolean>;
+// taking: the ids of what is being taken up.
+export type Stop = (taking?: readonly string[]) => boolean | Promise<boolean>;
 // A placement the world holds back until the company nears it: its requests as the world drew them apart (StoryCasts:
 // so its people are named as they would have been), the places of the world it binds (its sites, its towns' rooms,
 // the carriers of its word) by entity id, and the generated files it is read from, kept with the game so that a game
@@ -43,6 +47,7 @@ export type Stop = () => boolean | Promise<boolean>;
 // command that brings either (see timed).
 export interface PendingPlacement {
   id: string; requests: BundleRequest[]; places: string[]; files?: Record<string, string>; soon?: true; due?: Due;
+  kinds?: readonly string[];
 }
 
 // The world's placements held back until first neared (lazy-provinces.md; SP-02): an s0 life began with fifteen stories
@@ -79,6 +84,7 @@ export class PendingPlacements {
     const settled = held.flatMap(h => h.unit.settles ?? []);
     if (settled.length) { campaign.commitWorld(campaign.world.apply(settled.map(call => ({ kind: 'assert', call })))); }
     return Promise.all(held.map(async ({ unit, requests, places, far }) => ({ id: unit.id, places,
+      ...unit.kinds?.length ? { kinds: unit.kinds } : {},
       ...this.isSoon({ unit, far }) ? unit.due !== undefined ? { due: unit.due } : { soon: true as const } : {},
       requests: requests.map(r => ({ ...r, bundle: this.kept(r.bundle, at.source) })),
       ...unit.files?.length ? { files: Object.fromEntries(await Promise.all(unit.files.map(async f => {
@@ -91,20 +97,19 @@ export class PendingPlacements {
   // and in one that takes them up late (Sittings; OR-8742). Not a word held apart, which has no one to paint. Those
   // nearer too where the life holds them through the first frame (frame): their people painted after everyone else,
   // so that no face the first frame shows changes as they are taken up, nor in a world made ahead with them taken up.
-  // Not one that waits only through the first frame (LazyUnit.frame): taken up before the first command wherever it
-  // lies, in the world's order (JoinOrder), it is painted where the world installed whole paints it. Unless it waits
-  // on past the first act (due: the price on the raiders), when it is painted after everyone else, as one that may
-  // wait.
+  // One that waits only through the first frame wherever it lies (LazyUnit.frame) is painted after all of these
+  // (last): a story's people are taken up before it or after it, and their faces may not turn on which (OR-7850).
+  // Unless it waits on past the first act (due: the price on the raiders), when it is painted as one that may wait.
   static mayWait(campaign: Campaign, units: readonly LazyUnit[], modules: readonly BundleRequest[],
     at: { start?: string; frame?: boolean }) {
     const waits = this.fit(campaign, units, modules, { start: at.start, ...at.frame ? { apart: 0 } : {} })
-      .filter(h => !h.unit.word && (!h.unit.frame || h.unit.due !== undefined))
-      .map(h => ({ id: h.unit.id, modules: [...h.unit.modules] }));
+      .filter(h => !h.unit.word).map(h => ({ id: h.unit.id, modules: [...h.unit.modules],
+        ...h.unit.frame && h.unit.due === undefined ? { last: true as const } : {} }));
     if (waits.length) { campaign.tickState.current.waits = waits; }
   }
   // Held only through the first frame: one nearer than `apart`, or one that waits no longer wherever it lies (frame).
   private static isSoon(h: { unit: LazyUnit; far: number }): boolean { return h.far < this.apart || !!h.unit.frame; }
-  static waits(campaign: Campaign): readonly { id: string; modules: string[] }[] {
+  static waits(campaign: Campaign): readonly { id: string; modules: string[]; last?: true }[] {
     return campaign.tickState.current.waits ?? [];
   }
   // Each unit whose places all lie `apart` hexes or more from where the company begins, and that nothing else imports.
@@ -210,24 +215,67 @@ export class PendingPlacements {
   static soon(campaign: Campaign, due: readonly string[] = []): string[] {
     return this.held(campaign).filter(p => p.soon || due.includes(p.id)).map(p => p.id);
   }
-  // How long into a life an act may still be done before what is held through the first frame is taken up (first).
+  // How long into a life an act may still be done before all that is held through the first frame is in (needs).
   static readonly early = 60;
-  // The acts offered that may be, by id (OR-9363): done where the company stands, with none of it there, and over
-  // within the life's first hour by their own time. What they come to is told the same with it or without, and it is
-  // caught up after them as one taken up late is. A company one way off a green had waited two seconds for the town's
-  // stories before a word to the carter beside it. A way gone by is no such act, wherever it leads: into the green most
-  // of them stand there, and anywhere else whoever is met before the town's people are in the world is painted before
-  // them, and changes face as they come (the lad down the golden walk's adit). Nor is a wait for the dark: who travels
-  // the roads by then is not whom the town would have had.
-  static first(campaign: Campaign): Set<string> {
-    const w = campaign.world, { elapsed } = campaign.tickState.current, held = this.held(campaign);
-    const left = this.early - elapsed * FictionalTime.minutesPerTick;
-    if (left <= 0 || !held.some(p => p.soon)) { return new Set(); }
-    const ids = new Set(this.soon(campaign, this.dueNow(campaign))), batch = held.filter(p => ids.has(p.id));
-    const here = w.one('at', campaign.playerActor ?? 'party') ?? '';
-    if (this.among(campaign, batch, [here]).length) { return new Set(); }
-    return new Set(campaign.offered().filter(a => !Crossing.whither(a) && ActionTime.minutes(a, w) <= left)
-      .map(a => a.id));
+  // What each act offered needs taken up before it, by the act's id (OR-9363, OR-7850): of what is held through the
+  // first frame or to its day, that which binds the place the company stands in or the one the act goes to. What an act
+  // over within the life's first hour comes to is told the same with the rest or without, and the rest is caught up
+  // after it, as one taken up late is. No act that takes longer has an entry, and none has once the hour is out: it
+  // waits for all (who travels the roads by dark is not whom the town would have had). A company one way off a green
+  // had waited one to three seconds for every story near before its first step, though none of them was on that green.
+  static needs(campaign: Campaign): Map<string, readonly string[]> {
+    const w = campaign.world, left = this.early - campaign.tickState.current.elapsed * FictionalTime.minutesPerTick;
+    if (left <= 0 || !this.held(campaign).some(p => p.soon)) { return new Map(); }
+    const at = new Map<string, readonly string[]>();
+    return new Map(campaign.offered().filter(a => ActionTime.minutes(a, w) <= left).map(a => {
+      const to = Crossing.whither(a) ?? '', ids = at.get(to) ?? this.wanted(campaign, to);
+      at.set(to, ids);
+      return [a.id, ids];
+    }));
+  }
+  // What an act that needs none takes up all the same, where it is pressed at once upon the last: the fewest that
+  // another act offered with it needs, where they are no more than two. Kite's green asks for six placements and its
+  // inn for two, and the press between them, which asks for none, had left the inn's to be waited for at its door,
+  // three times what that press had cost in a world made whole at the first (OR-13897).
+  static readonly along = 2;
+  static alongside(needs: Iterable<readonly string[]>): readonly string[] {
+    const few = [...needs].filter(ids => ids.length > 0 && ids.length <= this.along);
+    return few.sort((a, b) => a.length - b.length)[0] ?? [];
+  }
+  // All of them for an adventure's way in and its own rooms, and where one of those painted last is among them: their
+  // people are painted from what everyone else has left, and the lad down the golden walk's adit had changed face as
+  // the town's came.
+  private static wanted(campaign: Campaign, to: string): readonly string[] {
+    const held = this.held(campaign).filter(p => p.soon || p.due !== undefined), toward = to ? [to] : [];
+    const here = campaign.world.one('at', campaign.playerActor ?? 'party') ?? '', waits = this.waits(campaign);
+    const near = new Set([...this.among(campaign, held, [here, ...toward].flatMap(x => [x, ...this.told(campaign, x)])),
+      ...this.timed(campaign, toward, 0)]);
+    const last = new Set(waits.flatMap(u => u.last ? [u.id] : [])), { byId } = EntityIndex.of(campaign.module.entities);
+    const adventure = RegionIds.gate(to) || RegionIds.province(to, id => byId.has(id));
+    return adventure || [...near].some(p => last.has(p.id)) ? this.soon(campaign, this.dueNow(campaign))
+      : held.filter(p => near.has(p)).map(p => p.id);
+  }
+  // What is told in a place turns on, by name. Not what stands in the world from its start whoever holds it (settled):
+  // the inn of a town grumbles of whoever tolls the road out of it, and every other going-on of that road had been made
+  // for its door.
+  private static readonly settled: ReadonlySet<string> = new Set(['tolls']);
+  private static told({ module }: Campaign, place: string): string[] {
+    const names: string[] = [], { settled } = PendingPlacements;
+    for (const { when } of module.observations?.filter(o => o.place === place) ?? []) {
+      if (!when) { continue; }
+      ModuleWriter.conditionCalls(when, call => {
+        for (const name of settled.has(call.name) ? [] : call.args) { names.push(name); }
+        return call;
+      });
+    }
+    return names;
+  }
+  // These in the two parts they are taken up in while the player may press (OR-7850): what an act offered here needs,
+  // and the rest, which no press made here waits for. Not one by one: each part is projected and settled once, and nine
+  // parts had cost more than half as much again as one.
+  static parts(campaign: Campaign, ids: readonly string[]): string[][] {
+    const wanted = new Set([...this.needs(campaign).values()].flat());
+    return [ids.filter(id => wanted.has(id)), ids.filter(id => !wanted.has(id))].filter(x => x.length);
   }
   // What waited through the first frame and has not been taken up since, all of it, where an act done before it has
   // brought the company among it by some way of its own (a cart ridden, a hand taken).
@@ -255,6 +303,15 @@ export class PendingPlacements {
   // As a world is assembled, what it holds back (CampaignAssembly).
   static keep(campaign: Campaign, held: PendingPlacement[]) {
     if (held.length) { campaign.tickState.current.held = held; }
+  }
+  // The kinds of thing what it holds back will declare (LazyUnit.kinds), declared once every other module is in: each
+  // is set at the slot of the module that declares it as that one is taken up (JoinOrder.firsts).
+  static declared(campaign: Campaign) {
+    const { byId } = EntityIndex.of(campaign.module.entities), { catalog } = campaign;
+    const kinds = new Set(this.held(campaign).flatMap(p => p.kinds ?? []).filter(k => !byId.has(k)));
+    if (!kinds.size) { return; }
+    campaign.commitWorld(campaign.world.introduce([...kinds]
+      .map(id => ({ id, type: 'itemkind', name: catalog.get(id).name }))));
   }
   // Before a module is installed: anything held back that it imports, or that holds one of these modules.
   static async needed(campaign: Campaign, ids: readonly string[], source: BundleSource): Promise<void> {

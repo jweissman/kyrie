@@ -104,21 +104,25 @@ export class Sittings {
   // in the first taproom had changed face when the tinkers far off were taken up (OR-8742). A country drawn beyond the
   // march is painted after these too, so that its coming changes none of theirs (a1's tower's necromancer had lost
   // his scholar's painting to it).
+  // One that waits through the first frame alone (last: the raiders' camp) is painted after all of these, with the
+  // adventures' people: a story's faces do not turn on whether it was taken up before the camp or after it (OR-7850).
   // An adventure's people after all of these but those beyond: they are in the world from its start (AdventureHeads),
   // and take nothing the country's own were given before they were.
   private static *sitting(campaign: Peopled): Generator<void, Sat> {
     const chosen = new Map<string, string | undefined>(), given = new Map<string, string>();
     const creatures = new Map(campaign.readout.creatures.map(c => [c.id, c]));
-    const late = this.late(campaign), countries = this.countries(campaign, creatures), of = new Map<string, number>();
+    const late = this.late(campaign), last = this.lastly(campaign);
+    const countries = this.countries(campaign, creatures), of = new Map<string, number>();
     const taken: Set<string>[] = [], joining = this.joining(campaign, creatures);
     const kept = Joiners.ours(campaign, creatures);
     countries.forEach((people, n) => {
-      taken.push(new Set([...kept, ...people.flatMap(id => late.has(this.module(id)) ? []
+      taken.push(new Set([...kept, ...people.flatMap(id => late.has(this.module(id)) || last.has(this.module(id)) ? []
         : this.own(campaign, id) ?? [])]));
       for (const id of people) { of.set(id, n); }
     });
     const all = campaign.module.entities.map(e => e.id).filter(x => of.has(x));
-    const eager = all.filter(id => !late.has(this.module(id))), mine = eager.filter(id => this.adventure(campaign, id));
+    const eager = all.filter(id => !late.has(this.module(id))), mine = eager.filter(id => last.has(this.module(id))
+      || this.adventure(campaign, id));
     const adventures = new Set(mine), own = eager.filter(id => !adventures.has(id)), work = new Map<string, string>();
     const at: Painting = { chosen, given, taken, of, creatures, placed: new Set(all.filter(id => !adventures.has(id)
       && this.placed(campaign, id, creatures))), sole: this.sole(campaign, own, creatures, work),
@@ -181,7 +185,10 @@ export class Sittings {
   // The module someone is of, by their id (tinker2Apprentice__tomos), and the placements that may wait by module.
   private static module(id: string): string { return id.slice(0, Math.max(0, id.indexOf('__'))); }
   private static late(campaign: Peopled): Map<string, string> {
-    return new Map((campaign.waits ?? []).flatMap(u => u.modules.map(m => [m, u.id] as const)));
+    return new Map((campaign.waits ?? []).filter(u => !u.last).flatMap(u => u.modules.map(m => [m, u.id] as const)));
+  }
+  private static lastly(campaign: Peopled): Set<string> {
+    return new Set((campaign.waits ?? []).flatMap(u => u.last ? u.modules : []));
   }
   // Each in turn given the best left that fits their country, apart from what was given before them elsewhere.
   // One that may wait (shun: the paintings of the others' shares) is given one of its share none holds, else none:

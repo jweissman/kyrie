@@ -389,7 +389,7 @@ export class PlaySession {
   // within reach of, and what waited through the first frame, which some commands may go before (first).
   takeUp(toward: readonly string[] = [], stop?: Stop): Promise<boolean> { return this.held.near(toward, stop); }
   soon(stop?: Stop): Promise<void> { return this.held.soon(stop); }
-  first(): (command: string) => boolean { return this.held.first(); }
+  first(): (command: string, taking: readonly string[]) => boolean { return this.held.first(); }
   holding(): boolean { return this.held.holding(); }
   static taking(command: string): boolean { return CommandCarrier.taking(command); }
   private async takingUp(command: string): Promise<CampaignEvent> {

@@ -228,23 +228,24 @@ export class EngineTakeUp {
       .finally(() => { this.preparing = undefined; charged(); });
   }
   // What the world held through the first frame (PlaySession.soon), taken up at once after it, as what is being taken
-  // up: a command pressed, a keep or a grant waits for it (settled). It is given up only for a command that may go
-  // before it (first: a word to the carter on the road in had waited two seconds for the town's stories, OR-9363), and
-  // is then begun again after that command's frame, as after the first (clear). A press is heard between one module
-  // and the next (asks): the installs wait for nothing but each other, and a press made as they ran had waited for the
-  // last of them. What the next frame would read of it is worked out after another such turn, and left to the press
-  // where one was made (OR-7110: the first press of a life had waited a fifth of a second behind it).
+  // up: a command pressed, a keep or a grant waits for it (settled). It is given up only for a command that needs none
+  // of the part being made (first: a word to the carter on the road in had waited two seconds for the town's stories,
+  // OR-9363, and a step onto a green none of them was on for as long, OR-7850), and is then begun again after that
+  // command's frame, as after the first (clear). A press is heard between one module and the next (asks): the installs
+  // wait for nothing but each other, and a press made as they ran had waited for the last of them. What the next frame
+  // would read of it is worked out after another such turn, and left to the press where one was made (OR-7110: the
+  // first press of a life had waited a fifth of a second behind it).
   soon(session: PlaySession): Promise<boolean> {
     if (this.taking) { return this.taking; }
     const charged = session.charging('background'), first = session.first();
     this.yielding = this.givenUp = false;
-    const taking: Promise<boolean> = this.taking = session.soon(() => this.asks(first))
+    const taking: Promise<boolean> = this.taking = session.soon((taking = []) => this.asks(first, taking))
       .then(() => this.warmed(session), () => { this.givenUp = this.yielding; return false; })
       .finally(() => { if (this.taking === taking) { this.taking = undefined; } charged(); });
     return taking;
   }
-  private async asks(first: (command: string) => boolean): Promise<boolean> {
-    return await this.pressing() && first(this.pressed);
+  private async asks(first: ReturnType<PlaySession['first']>, taking: readonly string[]): Promise<boolean> {
+    return await this.pressing() && first(this.pressed, taking);
   }
   // Whether a press has been made since this began, one waiting heard first. What is come near was asked it at every
   // module and heard none, its installs waiting for nothing but each other: 90 to 430 ms a turn on a1's first ways.

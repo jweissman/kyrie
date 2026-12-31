@@ -37,5 +37,10 @@
       ]
     }
   ],
-  "lazy": true
+  "lazy": true,
+  "kinds": [
+    "minor_healing_potion",
+    "healing_potion",
+    "scroll_of_cure_disease"
+  ]
 }

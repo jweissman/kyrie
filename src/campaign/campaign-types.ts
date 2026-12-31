@@ -48,7 +48,8 @@ export interface CampaignState {
   // with the watch it was taken up at (see PendingPlacements): kept with the game, as its world is.
   held?: readonly import('./pending-placements').PendingPlacement[]; neared?: { id: string; at: number }[];
   // The placements that may wait, whether held back or not, by id and their modules (PendingPlacements.mayWait).
-  waits?: { id: string; modules: string[] }[];
+  // last: its people painted after everyone else's.
+  waits?: { id: string; modules: string[]; last?: true }[];
   // The stories staged and not begun, each until what brings it into the world is so (AwaitedStagings).
   awaited?: readonly import('./module-bundle').BundleRequest[];
   // What was drawn from a table for each that asked one as it came in, and why each other row was not (TableDraws).

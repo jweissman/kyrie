@@ -64,5 +64,11 @@
     }
   ],
   "lazy": true,
-  "due": { "day": 2 }
+  "due": { "day": 2 },
+  "kinds": [
+    "cinnamon_gathered",
+    "dulse_gathered",
+    "kingsfoil",
+    "lamp_oil"
+  ]
 }

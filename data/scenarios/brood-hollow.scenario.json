@@ -70,5 +70,8 @@
       ]
     }
   ],
-  "lazy": true
+  "lazy": true,
+  "kinds": [
+    "torch"
+  ]
 }

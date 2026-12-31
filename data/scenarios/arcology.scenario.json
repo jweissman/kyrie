@@ -36,5 +36,8 @@
     { "fact": "arcology.culvert_talk", "topic": "the arch where the brook comes out under the road at {works}", "channels": ["road", "market"] }
   ],
   "lazy": true,
-  "due": { "day": 3 }
+  "due": { "day": 3 },
+  "kinds": [
+    "lamp_oil"
+  ]
 }
