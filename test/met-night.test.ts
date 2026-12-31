@@ -76,7 +76,7 @@ describe('what led lives meet, read every night', () => {
     expect(MetNight.crossed(Lives.three)).toEqual([['out', 18], ['advance gold', 12]]);
     const now = MetNight.read(Lives.three), said = MetNight.table(Lives.three, now, now);
     expect(said).toContain('Led back over their own ground by: out 18, advance gold 12.');
-    expect(said).toContain('- a warrior: 100 moves, 10 in a hundred of them back, 4 for nothing, down to floor 3 at move 88, fell');
+    expect(said).toContain('- a warrior: 100 moves, 10 in a hundred of them back, 4 for nothing, on floor 1 at move 23, 2 at move 50, 3 at move 88, fell');
     // Said beside the towns and sites, which it pulls against, and holding nothing yet (OR-13727).
     expect(Object.keys(MetNight.ledger(now)).filter(k => k.includes('floor'))).toEqual([]);
   });

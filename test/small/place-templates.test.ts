@@ -82,6 +82,15 @@ describe('a place drawn by templates', () => {
     expect(drawn.every(d => d.cells.size === 2)).toBeTrue();
     expect(drawn.flatMap(d => d.refused)[0]).toBe('No drawing of the shape from hall: no way joins den');
   });
+  it('has a room as large as its author says, on cells of its own, and is refused a size there is none of', () => {
+    const hall = (size: string) => new PlaceTemplates({}, { hall: { ...T,
+      shape: `=hub(place('hall', '${size}'), place('cell'), place('chapel'), place('store'))` } });
+    const { graph, cells, spans } = hall('vast').strict('k', 'hall'), [w, h] = spans.get('hall')!, [x, y] = cells.get('hall')!;
+    expect([graph.places[0]!.size, w * h, spans.size]).toEqual(['vast', 6, 1]);
+    expect(['arm1', 'arm2', 'arm3'].map(id => cells.get(id)!).every(([a, b]) =>
+      a < x || a >= x + w || b < y || b >= y + h)).toBeTrue();
+    expect(() => hall('huge').strict('k', 'hall')).toThrow('place() knows no size huge: closet, room, great, vast');
+  });
   it('is refused by name where a template goes into itself without end', () => {
     const endless = new PlaceTemplates({}, { maze: { ...T, '>_in': '=gen(maze)', '>shape': '=place(\'hall\')' } });
     expect(() => endless.strict('k', 'maze')).toThrow('maze goes into itself without end (maze, in it maze)');

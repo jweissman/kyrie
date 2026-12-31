@@ -8,7 +8,13 @@ export interface GraphPlace {
   depth: number;
   // What it is for (a cache, a leader's hall), where whoever drew it says: what stands there is told by it.
   role?: string;
+  // Where it stands in the whole, by the names of the parts it is in, the greatest first (great.cloister.arm1), where
+  // it was drawn as parts within parts: a large floor is laid by them (PartLayout).
+  part?: string;
+  // How large a room it is, where whoever drew it says: a room, where nobody does.
+  size?: RoomSize;
 }
+export type RoomSize = 'closet' | 'room' | 'great' | 'vast';
 export interface GraphWay {
   id: string; a: string; b: string; kind: string; minutes: number;
   // From a to b alone.

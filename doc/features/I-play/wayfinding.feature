@@ -627,16 +627,17 @@ Feature: Wayfinding and bearings
     Status: open (30 Dec)
     When: gamma, Instruments
 
-  @OR-13971 @P1 @requirement
+  @OR-13971 @P1
   Scenario: A floor of a hundred rooms is laid out, part by part
-    Wanted: "none of these maps seem deep (all are tiny?)": the layout refuses a floor of more than some dozen rooms, so that
-      no shape written as parts within parts has ever been seen large | the owner, 30 December
-      (asks/2026-12-30-maps-with-depth.md; DR-664)
-    How: each part of a form one block, the innermost first, then turned and set down where its ways are shortest (tried:
-      224 rooms on four floors, a quarter of a second for the largest). Acceptance: over 200 keys, floors of 40 to 100 rooms
-      are walkable by PlanChecks; the floors laid today stand where they stood; bin/kyrie deem place shows one
-    Status: open (30 Dec)
-    When: gamma, Instruments
+    Spec: test/large-floors.test.ts
+    In: a floor of many rooms
+    Test: is laid out by its parts, and can be walked
+    Sources: OR-13971 (the owner, 30 December, "none of these maps seem deep (all are tiny?)",
+      asks/2026-12-30-maps-with-depth.md; DR-664)
+    Status: closed (30 Dec): src/topology/part-layout lays each part of a form as one block, the innermost first, then turned
+      and set down where its ways are shortest; doc/authoring/examples/great-house.json is four floors so written, shown by
+      bin/kyrie deem place. A floor of twelve rooms or fewer stands where it stood. A room may be great or vast, on several
+      cells; the cartographer is told so, and draws it as it draws any till OR-13972
 
   @OR-13972 @P1 @requirement
   Scenario: Rooms are of very different sizes, and a great one is full

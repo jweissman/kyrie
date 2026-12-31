@@ -1,0 +1,37 @@
+{
+  "about": "A very large place, written as parts inside parts: a house of the dead under a hill, four floors and some 235 rooms of it (DR-664; bin/kyrie deem place). A quarter is one large part, of courts, cloisters and ranks of tombs; each of those has parts of its own, drawn by what the quarter is for (kind) and how many more may stand inside one another (left). Each part is laid as one block, so that on the plan a quarter is seen as a quarter; and how large a room is follows from what it is for and how many ways it has, where nobody says (place('hall', 'vast') does).",
+  "tables": {
+    "small": { "groups": { "holy": ["cell", "chapel"], "arms": ["cell", "guardroom"], "dead": ["cell", "vault"], "learned": ["cell", "study"], "wild": ["den", "den", "sump"] } },
+    "large": { "groups": { "holy": ["cloister", "court", "nave"], "arms": ["barrack", "court"], "dead": ["rank", "rank", "court", "ring"], "learned": ["stacks", "cloister"], "wild": ["warren", "warren", "ring"] } }
+  },
+  "templates": {
+    "cell": { "__no_id": true, "shape": "=place('cell')" },
+    "den": { "__no_id": true, "shape": "=place('den')" },
+    "sump": { "__no_id": true, "shape": "=path(place('den'), place('pool'))" },
+    "guardroom": { "__no_id": true, "shape": "=path(place('guard'), place('store'))" },
+    "chapel": { "__no_id": true, "shape": "=behind('hidden', place('chapel'), place('cache'))" },
+    "vault": { "__no_id": true, "shape": "=behind('barred', place('tomb'), place('cache'))" },
+    "study": { "__no_id": true, "shape": "=hub(place('library'), place('cell'))" },
+    "part": { "__no_id": true, ">_kind": "=lookup(#left > 0 ? large : small, #kind)", ">_one": "=gen(#_kind, {left: #left - 1, kind: #kind})", ">shape": "=#_one.shape" },
+    "court": { "__no_id": true, ">_p": "=genList(part, 3, {left: #left, kind: #kind})", ">shape": "=split(place('court'), [at('west', #_p[0].shape), at('east', #_p[1].shape)], place('hall'))" },
+    "ring": { "__no_id": true, ">_p": "=genList(part, 2, {left: #left, kind: #kind})", ">shape": "=back('walk', path(place('gallery'), at('near', #_p[0].shape), place('hall'), at('far', #_p[1].shape), place('chapel')))" },
+    "cloister": { "__no_id": true, ">_p": "=genList(part, 3, {left: #left, kind: #kind})", ">shape": "=hub(place('cloister'), at('north', #_p[0].shape), at('west', #_p[1].shape), at('east', #_p[2].shape))" },
+    "nave": { "__no_id": true, ">_p": "=genList(part, 2, {left: #left, kind: #kind})", ">shape": "=path(place('gallery'), hub(at('crossing', place('hall')), at('west', #_p[0].shape), at('east', #_p[1].shape)), place('chapel'))" },
+    "barrack": { "__no_id": true, ">_p": "=genList(part, 2, {left: #left, kind: #kind})", ">shape": "=path(place('guard'), hub(place('hall'), at('west', #_p[0].shape), at('east', #_p[1].shape)), place('forge'))" },
+    "rank": { "__no_id": true, ">_p": "=genList(part, 2, {left: #left, kind: #kind})", ">shape": "=path(hub(at('one', place('gallery')), place('tomb'), at('left', #_p[0].shape)), hub(at('two', place('gallery')), place('tomb'), at('right', #_p[1].shape)))" },
+    "stacks": { "__no_id": true, ">_p": "=genList(part, 2, {left: #left, kind: #kind})", ">shape": "=split(place('library'), [at('west', #_p[0].shape), at('east', #_p[1].shape)], at('inner', place('library')))" },
+    "warren": { "__no_id": true, ">_p": "=genList(part, 3, {left: #left, kind: #kind})", ">shape": "=hub(place('den'), at('a', #_p[0].shape), at('b', #_p[1].shape), at('c', #_p[2].shape))" },
+    "quarter": { "__no_id": true, ">_one": "=gen(#big, {left: #left, kind: #kind})", ">shape": "=#_one.shape" },
+    "gatehouse": { "__no_id": true, "_a": "=gen(quarter, {big: 'barrack', left: 1, kind: 'arms'})", "_b": "=gen(quarter, {big: 'cloister', left: 1, kind: 'holy'})", "_c": "=gen(quarter, {big: 'stacks', left: 0, kind: 'learned'})",
+      "shape": "=path(place('stair'), split(at('forecourt', place('court')), [at('barracks', #_a.shape), at('cloister', #_b.shape)], at('great', place('hall'))), hub(at('ante', place('gallery')), at('scriptorium', #_c.shape)), place('leader'))" },
+    "minster": { "__no_id": true, "_a": "=gen(quarter, {big: 'cloister', left: 1, kind: 'holy'})", "_b": "=gen(quarter, {big: 'court', left: 1, kind: 'holy'})", "_c": "=gen(quarter, {big: 'stacks', left: 1, kind: 'learned'})", "_d": "=gen(quarter, {big: 'rank', left: 1, kind: 'dead'})",
+      "shape": "=path(place('stair'), at('narthex', place('gallery')), hub(at('nave', place('hall')), at('cloister', #_a.shape), at('chapter', #_b.shape), at('library', #_c.shape)), at('choir', place('gallery')), hub(at('apse', place('chapel')), at('crypts', #_d.shape)), place('leader'))" },
+    "halls": { "__no_id": true, "_a": "=gen(quarter, {big: 'rank', left: 1, kind: 'dead'})", "_b": "=gen(quarter, {big: 'ring', left: 1, kind: 'dead'})", "_c": "=gen(quarter, {big: 'court', left: 1, kind: 'dead'})", "_d": "=gen(quarter, {big: 'barrack', left: 0, kind: 'arms'})",
+      "shape": "=path(place('stair'), split(at('way', place('gallery')), [at('west', #_a.shape), at('east', #_b.shape)], at('crossing', place('hall'))), hub(at('procession', place('gallery')), at('princes', #_c.shape), at('guard', #_d.shape)), behind('hidden', place('leader'), place('cache')))" },
+    "under": { "__no_id": true, "_a": "=gen(quarter, {big: 'warren', left: 2, kind: 'wild'})", "_b": "=gen(quarter, {big: 'warren', left: 1, kind: 'wild'})",
+      "shape": "=path(place('stair'), split(at('shore', place('pool')), [at('west', #_a.shape), at('east', #_b.shape)], at('grotto', place('pool'))), behind('hidden', place('leader'), place('cache')))" },
+    "great_house": { "__no_id": true, "_f1": "=gen(gatehouse)", "_f2": "=gen(minster)", "_f3": "=gen(halls)", "_f4": "=gen(under)",
+      "shape": "=down('stairs', at('gatehouse', #_f1.shape), at('minster', #_f2.shape), at('halls', #_f3.shape), at('under', #_f4.shape))",
+      "plain": "=down('stairs', at('gatehouse', path(place('stair'), place('court'), place('leader'))), at('minster', hub(place('hall'), place('chapel'), place('library'))), at('halls', path(place('gallery'), place('tomb'), place('leader'))), at('under', behind('hidden', place('pool'), place('cache'))))" }
+  }
+}

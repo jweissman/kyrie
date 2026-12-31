@@ -1,4 +1,5 @@
 import { PlaceCensus } from '../topology/place-census';
+import type { Cell } from '../topology/graph-solver';
 import type { GraphWay, PlaceGraph } from '../topology/place-graph';
 import type { Drawing, PlaceDrawn, PlaceTemplates } from '../topology/place-templates';
 import { ShapeReading } from '../topology/shape-reading';
@@ -6,19 +7,23 @@ import { ShapeReading } from '../topology/shape-reading';
 // A drawn place on a page of plain characters (OR-13782), so that its author sees its shape at a glance: a floor at a
 // time, each room by its role where its cell is, each way between neighbours by how it goes, and the ways no line can
 // be drawn for written under it; and beside it, what many keys come to.
-type Cells = PlaceDrawn['cells'];
+type Laid = Pick<PlaceDrawn, 'cells' | 'spans'>;
+// The cells the rooms of a floor take, each room's together, the first of them where its name is; and of the ways
+// between neighbours, from which cell to which.
+type Taken = ReadonlyMap<string, readonly Cell[]>;
+type Lines = ReadonlyMap<GraphWay, readonly [Cell, Cell]>;
 export class PlacePrint {
   static readonly marks = '-- walk  ~~ long way  ==: stair, ladder or shaft  >v<^ one way  ? hidden  # barred'
     + '  % locked';
   private static readonly doors = { found: '?', made: '#', unlocked: '%' };
-  static drawn(key: string, { graph, cells, refused, plain, told }: PlaceDrawn): string[] {
+  static drawn(key: string, { graph, refused, plain, told, ...laid }: PlaceDrawn): string[] {
     const depths = [...new Set(graph.places.map(p => p.depth))].sort((a, b) => a - b);
     const again = plain ? `every draw refused: its plain shape (${refused[0]})`
       : refused.length ? `asked ${refused.length + 1} times: ${[...new Set(refused)].join('; ')}` : '';
     return [`${key}: ${this.shape(graph)}`, ...again ? [again] : [],
       ...Object.entries(told).filter(([k, v]) => !k.startsWith('_') && typeof v !== 'object')
         .map(([k, v]) => `${k}: ${String(v)}`),
-      ...depths.flatMap((d, i) => ['', ...depths.length > 1 ? [`Floor ${i + 1}`] : [], ...this.floor(graph, cells, d)])];
+      ...depths.flatMap((d, i) => ['', ...depths.length > 1 ? [`Floor ${i + 1}`] : [], ...this.floor(graph, laid, d)])];
   }
   // How large it is, how many ways round it has and how many dead ends, every door of it open.
   private static shape(graph: PlaceGraph): string {
@@ -26,22 +31,31 @@ export class PlacePrint {
     return `rooms ${places}, ways round ${loops}, dead ends ${deadEnds}`;
   }
   private static read(graph: PlaceGraph) {
-    return ShapeReading.of({ ...graph, ways: graph.ways.map(({ opens: _opens, ...w }): GraphWay => w) });
+    return ShapeReading.counted({ ...graph, ways: graph.ways.map(({ opens: _opens, ...w }): GraphWay => w) });
   }
-  private static floor(graph: PlaceGraph, cells: Cells, depth: number): string[] {
+  private static floor(graph: PlaceGraph, { cells, spans }: Laid, depth: number): string[] {
     const here = graph.places.filter(p => p.depth === depth), on = new Set(here.map(p => p.id));
     const ways = graph.ways.filter(w => on.has(w.a) || on.has(w.b));
-    const lined = ways.filter(w => cells.has(w.a) && cells.has(w.b) && on.has(w.a) && on.has(w.b)
-      && this.apart(cells, w) === 1);
-    const grid = here.every(p => cells.has(p.id)) ? this.grid(graph, here.map(p => p.id), cells, lined)
-      : here.map(p => p.id);
+    const taken = this.taken(here.map(p => p.id), { cells, spans }), lines = this.lines(ways, taken);
+    const lined = [...lines.keys()], ids = here.map(p => p.id);
+    const grid = taken.size === ids.length ? this.grid(graph, taken, lines) : ids;
     return [...grid, ...ways.filter(w => !lined.includes(w) && on.has(w.a)).map(w => this.said(graph, w)),
       ...lined.filter(w => w.key).map(w =>
         `${this.name(graph, w.a)} to ${this.name(graph, w.b)}: its key at ${this.name(graph, w.key!)}`)];
   }
-  private static apart(cells: Cells, { a, b }: GraphWay): number {
-    const [p, q] = [cells.get(a)!, cells.get(b)!];
-    return Math.abs(p[0] - q[0]) + Math.abs(p[1] - q[1]);
+  private static taken(ids: readonly string[], { cells, spans }: Laid): Taken {
+    return new Map(ids.filter(id => cells.has(id)).map(id => {
+      const [x, y] = cells.get(id)!, [w, h] = spans.get(id) ?? [1, 1];
+      return [id, Array.from({ length: w * h }, (_, i): Cell => [x + i % w, y + Math.floor(i / w)])];
+    }));
+  }
+  private static lines(ways: readonly GraphWay[], taken: Taken): Lines {
+    return new Map(ways.flatMap((way): [GraphWay, [Cell, Cell]][] => {
+      const [from, to] = [taken.get(way.a) ?? [], taken.get(way.b) ?? []];
+      const pair = from.flatMap(p => to.map((q): [Cell, Cell] => [p, q])).find(([p, q]) =>
+        Math.abs(p[0] - q[0]) + Math.abs(p[1] - q[1]) === 1);
+      return pair ? [[way, pair]] : [];
+    }));
   }
   // A room by its role where no other has it, else by where it stands.
   private static name({ places }: PlaceGraph, id: string): string {
@@ -55,19 +69,22 @@ export class PlacePrint {
     key && `its key at ${this.name(graph, key)}`]
       .filter(x => !!x).join(', ');
   }
-  // The rooms in their cells, each as wide as the longest name, five characters between two and a line under each.
-  private static grid(graph: PlaceGraph, ids: readonly string[], cells: Cells, ways: readonly GraphWay[]): string[] {
+  // The rooms in their cells, each as wide as the longest name, five characters between two and a line under each. A
+  // room of several cells is drawn over all of them, its name at the top.
+  private static grid(graph: PlaceGraph, taken: Taken, lines: Lines): string[] {
     const role = new Map(graph.places.map(p => [p.id, p.id === graph.entry ? `*${p.role}` : p.role ?? p.id]));
-    const wide = ids.reduce((n, id) => Math.max(n, role.get(id)!.length), 0) + 2;
-    const at = ids.map(id => ({ id, x: cells.get(id)![0], y: cells.get(id)![1] }));
-    const ys = at.map(c => c.y).sort((a, b) => a - b);
+    const wide = [...taken.keys()].reduce((n, id) => Math.max(n, role.get(id)!.length), 0) + 2;
+    const ys = [...taken.values()].flat().map(c => c[1]).sort((a, b) => a - b);
     const top = ys[0]!, rows = ys.at(-1)! - top + 1;
     const page = Array.from({ length: rows * 2 - 1 }, () => new Map<number, string>());
-    for (const { id, x, y } of at) {
-      page[(y - top) * 2]!.set(x * (wide + 5), `[${this.middle(role.get(id)!, wide - 2)}]`);
+    for (const [id, cells] of taken) {
+      const [x, y] = cells[0]!, [right, down] = cells.at(-1)!, inner = (right - x) * (wide + 5) + wide - 2;
+      for (let line = (y - top) * 2; line <= (down - top) * 2; line++) {
+        const text = line === (y - top) * 2 ? this.middle(role.get(id)!, inner) : '.'.repeat(inner);
+        page[line]!.set(x * (wide + 5), `[${text}]`);
+      }
     }
-    for (const w of ways) {
-      const [[ax, ay], [bx, by]] = [cells.get(w.a)!, cells.get(w.b)!];
+    for (const [w, [[ax, ay], [bx, by]]] of lines) {
       if (ay === by) {
         page[(ay - top) * 2]!.set(Math.min(ax, bx) * (wide + 5) + wide, this.across(w, bx > ax));
       } else {
@@ -115,9 +132,10 @@ export class PlacePrint {
       this.spread('dead ends', read.map(r => r.deadEnds))] : [],
     ...why.slice(0, 5).map(([reason, n]) => `refused ${n}: ${reason}`)];
   }
-  // How many of the draws have each number of a thing.
+  // How many of the draws have each number of a thing; or, where there are many numbers, the least, middle and most.
   private static spread(what: string, all: readonly number[]): string {
-    const of = [...new Set(all)].sort((a, b) => a - b).map(n => `${n} in ${all.filter(x => x === n).length}`);
-    return `  ${what}: ${of.join(', ')}`;
+    const of = [...new Set(all)].sort((a, b) => a - b), sorted = [...all].sort((a, b) => a - b);
+    if (of.length > 9) { return `  ${what}: ${of[0]} to ${of.at(-1)}, ${sorted[sorted.length >> 1]} in the middle`; }
+    return `  ${what}: ${of.map(n => `${n} in ${all.filter(x => x === n).length}`).join(', ')}`;
   }
 }

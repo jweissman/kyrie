@@ -214,6 +214,9 @@ All of it, batch by batch, is in [the news of r5](architecture/mission-22/beta/n
   moves three lives of twelve come to the third floor, where one had, and the night says how far down each came (OR-13727).
 - **Danger goes up a floor at a time in all four kinds of dungeon** (OR-13731): each floor's leader a level above the last,
   and the king of the barrow two above whoever holds the crack beside him, where he had been eleven.
+- **A floor may have a hundred rooms** (OR-13971, DR-664), written as parts within parts and laid part by part, so that a quarter
+  is seen as a quarter; its rooms are of four sizes. The great house, four floors and some 235 rooms, is the example an author
+  reads (`bin/kyrie deem place doc/authoring/examples/great-house.json`). On demand has `led-long`, lives of 250 moves.
 
 ## Next to land
 

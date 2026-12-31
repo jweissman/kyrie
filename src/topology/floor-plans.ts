@@ -14,9 +14,9 @@ export interface FloorHints {
 }
 // seed: the floor's own name in its world. floor: its places, of all the graph has. cells: where they stand, as the
 // plan of the whole sets them (PlanPlaces) or as they were laid when they were drawn (PlaceTemplates); worked out from
-// the ways alone where they are not given.
+// the ways alone where they are not given. spans: how many across and down a room takes that takes more than one.
 export interface FloorAsked extends FloorHints {
-  seed: string; floor: readonly string[]; cells?: ReadonlyMap<string, Cell>;
+  seed: string; floor: readonly string[]; cells?: ReadonlyMap<string, Cell>; spans?: ReadonlyMap<string, Cell>;
 }
 
 // A floor of a dungeon laid out flat (DR-632, OR-13870): the one place that knows both the world's places and ways and
@@ -25,7 +25,7 @@ export interface FloorAsked extends FloorHints {
 export class FloorPlans {
   static of(graph: PlaceGraph, asked: FloorAsked): FloorPlan { return FloorPlanner.plan(this.asked(graph, asked)); }
   static asked(graph: PlaceGraph, asked: FloorAsked): PlanAsked {
-    const { seed, floor, cells, rooms, later, made = 'cut', age = 1, wet = 0 } = asked;
+    const { seed, floor, cells, spans, rooms, later, made = 'cut', age = 1, wet = 0 } = asked;
     const on = new Set(floor), places = this.first(graph, on), all = graph.ways.filter(w => w.a !== w.b);
     const ways = all.filter(w => on.has(w.a) && on.has(w.b)), first = this.open(places.map(p => p.id), ways);
     const at = cells ?? PlanLayout.of(places.map(p => p.id), ways.map(({ a, b }) => ({ a, b })));
@@ -34,6 +34,7 @@ export class FloorPlans {
       w.opens === 'found' ? 1 : 0, later?.get(w.id) ?? 0))]));
     return { seed, made, age, wet,
       places: places.map(p => ({ id: p.id, at: at.get(p.id)!, use: this.use(p.role), ...this.kept(p),
+        ...p.size ? { size: p.size } : {}, ...spans?.has(p.id) ? { span: spans.get(p.id)! } : {},
         ...rooms?.get(p.id), ...this.since(late.get(p.id)!) })),
       ways: ways.map(w => ({ id: w.id, a: w.a, b: w.b, kind: this.kinds[w.kind] ?? 'passage', ...this.shut(w),
         ...since.get(w.id) })),

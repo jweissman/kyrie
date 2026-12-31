@@ -53,7 +53,7 @@ it is come in by and where it goes on from.
 
 | Word | Makes |
 |---|---|
-| `place(role)` | one place |
+| `place(role, size)` | one place; its size, where it matters: `closet`, `room`, `great` or `vast` |
 | `path(a, b, …)` | one after another |
 | `split(a, [x, y, …], b)` | parted and met again; `nihil` among them is the straight way |
 | `hub(middle, x, y, …)` | arms gone out to and come back from; it is gone on from by its middle |
@@ -128,13 +128,27 @@ one falls to it, and refuses one that falls oftener than twice.
 - `kept(role, a, but)`: a place of that role is in `a`, come to without going further down; and without passing the place of
   the role `but`, where that is said.
 - `rooms(least, most, a, but)`: how many places `a` has, those of the role `but` left out. Give bounds most draws meet.
-- Each floor can be laid: its places on a grid four rows high, those a way joins beside each other, two cells of stretch
-  at the most (`GraphSolver`). Every floor of the first dungeon's plan is, within the sizes the plan gives; past 13 rooms
-  some are not.
+- Each floor can be laid. One of twelve rooms or fewer stands on a grid four rows high, those a way joins beside each other,
+  two cells of stretch at the most (`GraphSolver`), and is refused where it cannot. Every floor of the first dungeon's plan
+  can be, within the sizes the plan gives. A larger one is laid by its parts, and is never refused.
 
 Refused before anything is drawn, by `bin/kyrie lint` too: a key without its `>` in a template that may stand inside itself,
 or a `_key` or `shape` that the template it is drawn in has worked out already. One that goes into itself without end is
 refused with its name.
+
+## A large place
+
+[The great house](../authoring/examples/great-house.json) is written so (DR-664, OR-13971): four floors of 40 to 80 rooms, some 235
+in all, each floor of quarters, and in each quarter wings, whose own wings are drawn by what the quarter is for.
+
+- **It is laid by its parts** (`src/topology/part-layout.ts`): the innermost first, each part one block, which is then turned and
+  set down whole where its ways are shortest and the floor most compact. What the parts are is read from the form: whatever
+  stands in an `at`, an arm, a side or a wing. So name with `at` what is to be seen as one quarter.
+- **Its rooms are of four sizes,** and a great one takes several cells: 2 by 2, a gallery 2 by 1, a vast one 3 by 2. Where nobody
+  says, one to three of a floor are vast, those of most ways among its halls, dens, pools and chapels; some are great; cells,
+  stores and caches are closets (`src/topology/place-sizes.ts`). `place('hall', 'vast')` says it. A small floor has its rooms as
+  they were, unless one of them is said to be great or vast: that floor is then laid by its parts too.
+- **It takes** some 15 ms to draw the whole, and 30 to 60 to lay a floor of 60 rooms. Floors of 80 to 157 rooms were laid too. Of its ways, one in eleven goes past the next room.
 
 ## What the first dungeon's plan has otherwise
 
