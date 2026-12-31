@@ -565,19 +565,28 @@ Feature: Companions and hirelings
   Scenario: A hire is for a week, and then they ask for a share or go
     Wanted: "hire someone for a week for 6 gold, but not indefinitely. After a few days they should ask for a share or
       say they're going to walk" | the owner, 30 December (asks/2026-12-30-hands-and-helpers.md; DR-673)
-    How: after OR-13999. Acceptance: a week is six gold; from the fourth day they ask once, at a rest, and the answer
-      is kept; refused, they go when the week is out, and can be met again; a share comes off as coin is gathered or a
-      thing sold, told in one line; and a dozen drawn trips say what a hand is worth on each bargain
-    Status: open (30 Dec)
+    Spec: test/small/stay-here-told.test.ts
+    In: somebody hired for a week
+    Test: is paid six coin, asks for a share once from the fourth day, and goes when the week is out
+    Test: may be offered a share at the first talk, which is said as the coin comes in, and is owed a week at parting
+    Status: closed (31 Dec, hire-flow-1231): a traveller met at an inn goes for six coin a week, the hands on the green for
+      the one or two of their own lines. From the fourth day they raise it once, at a rest: agreed to, they have an equal
+      part of all the coin that comes, said in one line as it comes; refused, they go in the first town once the week is
+      out, back to where they were hired, and can be hired there again. One question is put at a time. What a hand is worth
+      on each bargain, over drawn trips, is OR-14027
     When: M22-beta, Game
 
   @OR-13997 @P2 @requirement
   Scenario: A share can be offered at once, and to let go of whoever has one costs what they are owed
     Wanted: "You could offer a share straight away too but maybe it's slightly harder to dismiss them (ie they will
       have to be paid out their wages)" | the owner, 30 December (asks/2026-12-30-hands-and-helpers.md; DR-673)
-    How: after OR-13996. Acceptance: the first talk offers a week or a share and says what parting costs; letting them
-      go asks for six gold and is not offered without it; what they carried of the company's stays with it
-    Status: open (30 Dec)
+    Spec: test/small/stay-here-told.test.ts
+    In: somebody hired for a week
+    Test: may be offered a share at the first talk, which is said as the coin comes in, and is owed a week at parting
+    Test: is not parted with on a share by a company that has not the coin, and is told why
+    Test: leaves the company what was lent, and keeps their own
+    Status: closed (31 Dec, hire-flow-1231): the first talk has a row for each bargain, and each says what it costs; six
+      coin at parting, and with less in the purse the row says so and cannot be pressed
     When: M22-beta, Game
 
   @OR-13998 @P1 @requirement
@@ -617,4 +626,58 @@ Feature: Companions and hirelings
       second way to the same fault was found on s0: a village's hands go home when their part of the day is over, and the
       company was still led to where one had been. Coming there it is told that she is not there any more, and is led
       there no more (test/alone-told)
+
+  @OR-14021 @P2 @defect
+  Scenario: A row that would have somebody asked says whom
+    Wanted: The page's row was "Ask why she was left behind", with nobody named on it, where the terminal said
+      "Ermengarde Holt: why she was left behind" | the walk of OR-13999, 31 December (its third puzzle)
+    Status: open (31 Dec)
+    When: M22-beta, Game
+
+  @OR-14022 @P3 @defect
+  Scenario: Somebody hired does not go on asking to be hired
+    Wanted: Hired and paid, Caradoc still answered a question about the scholar upstairs with "Take me as well, and pay us
+      both" | the walk of OR-13999, 31 December (its ninth puzzle)
+    How: a line that asks to be taken on is said only while they are not of the company; the others like it looked for
+    Status: open (31 Dec)
+    When: M22-beta, Game
+
+  @OR-14023 @P3 @defect
+  Scenario: What a companion carries is said to be theirs
+    Wanted: On a hired woman's sheet her axe read "Yours when you set out" and her torch "Packed when you set out: a
+      warrior's kit": both are hers, and she set out with nobody | the walk of OR-13999, 31 December (its thirteenth puzzle)
+    How: ItemStow.packed is asked of whoever joined as of the one who plays
+    Status: open (31 Dec)
+    When: M22-beta, Game
+
+  @OR-14024 @P3 @defect
+  Scenario: A character's page does not praise what it calls the least
+    Wanted: "Least in charisma (charismatic)", and under hit points "a blow takes some", which says nothing | the walk of
+      OR-13999, 31 December (its fourteenth puzzle)
+    How: Heroes.rests, over a score whose word is one of praise; Heroes.figures
+    Status: open (31 Dec)
+    When: M22-beta, Game
+
+  @OR-14025 @P1 @defect
+  Scenario: A fight said to be easily won is not one that brings a companion down
+    Wanted: "Easily won: It is no match for you" on the row, and in the fight's first round "That could bring Caradoc
+      down" | the walk of OR-13999, 31 December (its sixteenth puzzle)
+    How: the row reckons whether the fight is won (Foregone, DangerSense) and the round whether one of the company falls
+      (Peril.worth, one in ten): a fight is easily won only where nobody is likely to fall in it
+    Status: open (31 Dec)
+    When: M22-beta, Game
+
+  @OR-14026 @P2 @defect
+  Scenario: On a foe's card in a fight no word is printed over another
+    Wanted: At 1280 the foe's kind ("Ghoul") stood over "falling blow" | the walk of OR-13999, 31 December (its
+      eighteenth puzzle)
+    Status: open (31 Dec)
+    When: M22-beta, Game
+
+  @OR-14027 @P2 @requirement
+  Scenario: What a hand is worth, by the week and on a share, is known
+    Wanted: A dozen drawn trips, each taken alone, with a hand for the week and with one on a share: what comes home, who
+      comes home, and what the hand has cost | split from OR-13996, 31 December (DR-673)
+    How: drawn on paper and by the seeded player; the price moved only if one bargain is never worth taking
+    Status: open (31 Dec)
     When: M22-beta, Game
