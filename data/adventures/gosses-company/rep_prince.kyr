@@ -126,7 +126,7 @@ Module pentrice "Gosse's Company" {
     On success { Assert e3Watched(actor). Assert e3Spies(rierdan). }
     On failure { Assert e3Watched(actor). }
     Result "Sir Dunmow Spargo goes to the Margrave's door every evening with a small, scrupulous face, and stays a quarter of an hour. Sir Cullen Quillan waits in the passage. They are the Prince's friends; they are also, plainly, the Margrave's ears, and neither of them thinks the less of himself for it.".
-    Otherwise "They are friendly, and talk of hawks. You learn that Dunmow is afraid of horses.".
+    Otherwise "They see you watching, and are friendly, and talk of hawks. All you learn is that Dunmow is afraid of horses.".
   }
   // The Prince asks the company things; the answers are remembered at the road and at the match.
   Topic tiernan_ask with tiernan "Ask the Prince why he talks to the rampart" when e3On(rierdan) and at(tiernan, hm_study) once {

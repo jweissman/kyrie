@@ -56,7 +56,7 @@ Module dorothea "The Dorothea" {
     Resolve check(actor, insight, dc_fair).
     On success { Assert gateRead(actor). Assert state(keepers_gate, open). }
     Result "Marren has come down as far as the last turn and stopped, with her knife in her belt. You say the numerals back to her in the order they stand, and she counts them under her breath, as she has counted the lamp's wicks all her life, and at the ninth she says 'No,' quite kindly, and gives you the right one. The gate leans inward on its own weight.".
-    Otherwise "Marren listens to the numerals, and her lips move, and she says that she can count to forty in the Aenean way but not backwards.".
+    Otherwise "Marren listens to the numerals, and her lips move, and nothing comes of it. She says that she can count to forty in the Aenean way but not backwards.".
   }
   Rule voice_teeth at lb_ledge when at(party, lb_ledge) and memberOf(?m, party) and brings(?m, lore) and awake(?m) once
     says "{?m} watches the wheels for a full minute with the stillness of someone doing a sum. 'They are not random,' {?m} says. 'Every tooth has a number and the numbers are in step. If you cross on the evens as they come up, and wait out the odds, there is a path of about thirty paces. I could do it. I'd rather not have to say how.'" {

@@ -5,9 +5,10 @@ import { ObservationText } from 'kyr-lang';
 import { Passages } from '../../src/presentation/passages';
 import { Patience } from '../../src/presentation/patience';
 import { PlayerFrame } from '../../src/presentation/player-frame';
+import { LedPages } from '../../src/presentation/led-pages';
 import { Narrator, type Told } from '../../src/presentation/narrator';
 import { Typography } from '../../src/presentation/typography';
-import type { Frame } from '../../src/creation/protocol';
+import type { Frame, Leaf } from '../../src/creation/protocol';
 import type { Travel } from '../../src/session/travel';
 
 // A leg of a journey as the page tells a leg passed (Frame.travel's legs: where it came, when, how the way went, and
@@ -18,8 +19,10 @@ export interface LegPassed {
 
 // A journey as it goes: each leg as it was told, and the frame the last one left, if it left one. passed: where the
 // last leg was told by its receipt, the host as it was before it (see passed), for the frame built where it ends.
-// taught: what each leg taught (Travel.taught), told on the page the journey ends on.
+// taught: what each leg taught (Travel.taught), told on the page the journey ends on. read: the last leg's page as the
+// narrator read it, shown to the player only where the journey ends there (LedPages).
 export interface Trail { legs: NonNullable<Frame['travel']>['legs']; taught: ReturnType<typeof Travel.taught>[]; last?: Frame;
+  read?: Leaf;
   passed?: { country?: string; recap: boolean } }
 
 // A journey's leg told from its receipt, not from a frame built for it (AX-05; platform-separation.md, the trust
@@ -29,6 +32,11 @@ export interface Trail { legs: NonNullable<Frame['travel']>['legs']; taught: Ret
 // read the screen (a warning's wait, said with what came of it; a beast that could be fought, whose name the leaf
 // turns to "it" in what came of it: see Introduced), none is given, and the leg's frame is built whole as before.
 export class LegTold {
+  // A page shown as it is read; but on a journey only where the journey ends, and none of those worked out on the way.
+  static shown(trail: Trail | undefined, read: Leaf): Leaf {
+    if (!trail) { return LedPages.shown(read); }
+    return trail.read = read;
+  }
   static of(campaign: Campaign, told: Told, view: PlayerSnapshot): LegPassed | undefined {
     const here = view.location?.id;
     if (!here || !told.moved || this.screened(campaign, view)) { return undefined; }

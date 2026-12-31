@@ -34,7 +34,7 @@ SCENE THE ASKING at home
 SCENE THE ANSWER with asker
 * Go over the wall with {asker} [perception against forty years of dust 12; when nobody has answered and you are at the wall; an hour]
     success: *Low down is a stone with a hare on it, and it turns. Behind it are eleven coins in a child's shoe. 'That was mine,' says {asker}. 'I was beaten for losing it.'* (you have looked) (+11 gold) ({asker} is obliged to you)
-    failure: *You find a second hare, a better one, and a long way under it a third with no ears. 'He cut that one in the dark,' says {asker}.* (you have looked) ({asker} likes you) ({asker} thinks it over)
+    failure: *You find nothing hidden in the wall, only more hares: a second, a better one, and a long way under it a third with no ears. 'He cut that one in the dark,' says {asker}.* (you have looked) ({asker} likes you) ({asker} thinks it over)
 * Give {asker} two hours to go back to the wall [when nobody has answered and you are gone on; 2 hours]
     *{asker} comes back with a child's shoe. 'Mine,' {they asker} says. 'It was behind the hare.'*
     (you have looked) ({asker} is obliged to you)

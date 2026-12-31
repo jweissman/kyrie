@@ -8,7 +8,8 @@
     "about": "No record of one building but how to lay one of the kind (OR-13879, OR-13885): the pattern that draws it, in the file it is in, and what a module that names this calls a room of it, by the room's role. Each installation of that module has one of its own, laid by its key as it comes into the world.",
     "patterns": "data/generation/great-places.json",
     "place": "academy",
-    "called": { "gate": "gate", "lodge": "porter", "court": "commons", "chancellor": "chancellor" }
+    "called": { "gate": "gate", "lodge": "porter", "court": "commons", "chancellor": "chancellor",
+      "kitchen": "kitchen", "library": "library", "hall": "hall" }
   },
   "rooms": [],
   "ways": []

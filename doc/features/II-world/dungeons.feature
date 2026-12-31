@@ -1264,7 +1264,7 @@ Feature: Dungeons and sites
     Test: is gone up to and through, with somebody at its gate and somebody beyond its library
     Status: closed (31 Dec, plans-laid-academy): a mountain country has an academy, or the forge of the beaten sword
       (data/situations/academy-road and great-academy), with a porter at its gate and a chancellor beyond its second
-      library. It has no story yet
+      library. Its story is OR-13864's
     When: gamma, Instruments
 
   @OR-13887 @P1 @requirement
@@ -1327,6 +1327,25 @@ Feature: Dungeons and sites
       frater keeps a sign of it. The copyist would hang the lock on the gate, and the prior would lay it away; what is
       seen at the gate, in the cloister and in the frater from the next day is as it was given, and it is heard of at the
       next inn. Its rooms are bound by their kinds (called, data/structures/laid/abbey.json), in whatever plan
+    When: gamma, World
+
+  @OR-13864 @P1 @requirement
+  Scenario: The great academy has a story, of fourteen letters that somebody below cannot read
+    Wanted: "Take it from the letters … whether the brother is still there to be found, is yours to decide. The terms are the
+      abbey's: rooms by kind and never by a seed's names, a choice between two people who are both partly right, and
+      something left that a second visit sees" | the lead, 31 December
+    Spec: test/abbey-laid.test.ts
+    In: the fourteen letters of the academy
+    Test: are taught from the first of them, and a page of leaning letters is pinned up by the gate
+    Test: are read out, all of them, and hang on the wall in their order for whoever comes in
+    Test: are led by, from the gate through the rooms that he learned them in, until both have been heard
+    Test: are asked after by the brother, of a company that has come up to the academy first
+    Status: closed (31 Dec, academy-tale-1231): data/situations/academy-road/road.kyr and great-academy/letters.kyr. The
+      innkeeper below cannot read, and has kept every letter that a brother sent down. The first is the letter A, forty
+      times over. The gate, the kitchen, the library and the hall tell how he learned his letters and sent each home as
+      he had it. He would have them taught, and the chancellor would have them read out tonight, since his eyes are
+      failing. Either is done at the inn; the gate, the hall and what is said in both are changed by it, and it is heard
+      of at the next inn. A company that comes to the academy first is sent down by him to ask whether the letters come
     When: gamma, World
 
   @OR-13880 @P2 @defect

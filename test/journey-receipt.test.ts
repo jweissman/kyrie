@@ -27,13 +27,16 @@ import { Itineraries } from '../src/presentation/itinerary';
 // now the cudgel-men standing in the road as often as the pikes.)
 class Both {
   static readonly alone = [{ name: 'Wenna', raceId: 'human', classId: 'warrior' }];
-  static async begin(whole: boolean): Promise<{ host: EngineHost; frame: Frame }> {
+  static readonly two = [...Both.alone, { name: 'Tam', raceId: 'human', classId: 'thief' }];
+  // An origin is one member's reason to come, and takes no second (OR-13998): two begin with none.
+  static async begin(whole: boolean, party = Both.alone): Promise<{ host: EngineHost; frame: Frame }> {
     // A fight on the way is the page's to choose in: pressed through by the company's own tactics, as the page can.
     const host: EngineHost = new EngineHost((m: Message) => {
       if (m.kind === 'frame' && m.frame.combat) { setTimeout(() => void host.handle({ kind: 'fight', through: true }), 0); }
     });
     host.wholeLegs = whole;
-    await host.handle({ kind: 'begin', campaign: 'world', seed: 'kite', origin: 'wanderer', party: Both.alone });
+    await host.handle({ kind: 'begin', campaign: 'world', seed: 'kite',
+      ...party.length > 1 ? {} : { origin: 'wanderer' }, party });
     // On the earned stage (OR-1245): the places set out for are the map's (charted).
     const earned = await host.handle({ kind: 'earn' }) as Frame;
     // What the world held through the first frame is in before either sets out, in the same steps: a journey set out on
@@ -48,6 +51,11 @@ class Both {
     // where they go (the map draws what the company knows since OR-810, and a fresh wanderer's offered few).
     Heard.towns((host as unknown as { session: PlaySession }).session.campaign);
     return { host, frame };
+  }
+  // Let go within the spec's own time: the country beyond where the last journey ends is being drawn ahead, 13 s of it
+  // on a busy machine, and the hook that lets go of every host (test/support/hosts-let-go) has a lane's few seconds.
+  static async letGo(...both: { host: EngineHost }[]): Promise<void> {
+    for (const { host } of both) { await host.letGo(); }
   }
   static digest(host: EngineHost): string {
     return Digest.of((host as unknown as { session: PlaySession }).session.campaign);
@@ -119,6 +127,7 @@ describe('a journey told leg by leg from its receipts', () => {
     expect(held).toBeGreaterThan(0);
     expect(legs).toBeGreaterThan(30);
     expect(screens.told).toBeLessThan(screens.whole - legs / 2);
+    await Both.letGo(whole, told);
   }, 600000);
   // A company of two on the same roads, other journeys (every thirteenth place): the pikes, night, weariness, and a
   // band that sets upon the company on the way, its fight with what one of the two calls out in it (a bark), each leg
@@ -134,14 +143,14 @@ describe('a journey told leg by leg from its receipts', () => {
   // (Every seventeenth met no band on the way within forty-five once the map left out the rooms of a site whose way in
   // it marks, OR-13880, 31 December, for the places are counted off that map. A mark more or fewer is no part of what
   // is held here: each fifteen journeys go by a stride of their own, and they end once all four have been met.)
-  // (Until 31 December this said that a companion was beside: the origin it begins by had dropped them, OR-13998. With
-  // one there the gold where the twentieth journey ends is another's, OR-13908.)
-  it('comes to the same frames, story and game through a fight on the way', async () => {
-    const whole = await Both.begin(true), told = await Both.begin(false);
-    const wanted = ['arrived', 'Pikes come down across the road', 'Night has come on', 'You were set upon on the way'];
+  // With a companion beside, the twentieth journey had ended with another act gold: the pages the engine worked out on
+  // the way were remembered as shown to the player where every leg's frame was built, and not where a receipt told the
+  // leg (LedPages, OR-13908). Two meet no pikes in ninety journeys and nobody sets upon them, so theirs are counted.
+  const alike = async (party: typeof Both.alone, wanted: string[], least: number) => {
+    const whole = await Both.begin(true, party), told = await Both.begin(false, party);
     const stops = new Set<string>(), strides = [17, 13, 19, 11, 23, 7];
     let [a, b] = [whole.frame, told.frame];
-    for (let n = 0; n < 90 && a.screen.running && !wanted.every(s => stops.has(s)); n++) {
+    for (let n = 0; n < 90 && a.screen.running && (n < least || !wanted.every(s => stops.has(s))); n++) {
       // Nor a grown story's (region__lk…), offered once somebody has brought its trouble up as the company went by
       // (OR-11113), which moved every seventeenth.
       const screen = Both.charted(whole.host, a);
@@ -157,7 +166,16 @@ describe('a journey told leg by leg from its receipts', () => {
       stops.add((a.travel!.stopped ?? (a.travel!.arrived ? 'arrived' : '')).split(/[,.:]/)[0]!);
     }
     expect([...stops]).toEqual(expect.arrayContaining(wanted));
-    const history = Both.campaign(told.host).history;
+    await Both.letGo(whole, told);
+    return Both.campaign(told.host).history;
+  };
+  it('comes to the same frames, story and game through a fight on the way', async () => {
+    const history = await alike(Both.alone,
+      ['arrived', 'Pikes come down across the road', 'Night has come on', 'You were set upon on the way'], 0);
     expect(history.some(e => e.prelude && (e.voiced ?? []).some(v => v.kind === 'bark'))).toBe(true);
+  }, 600000);
+  it('comes to the same with a companion beside', async () => {
+    const history = await alike(Both.two, ['arrived', 'There is danger here', 'Night has come on'], 24);
+    expect(history.length).toBeGreaterThan(24);
   }, 600000);
 });

@@ -28,7 +28,7 @@ describe('a way led beside a talk', () => {
     const four = () => (new Runner(t.session).said() as { offer: { primary: { label: string }[] } }).offer.primary
       .map(o => o.label);
     expect(four()).toContain('To the store');
-    // Each step as the page draws it after, the place's glance worked out at every turn (LedUnchosen.led).
+    // Each step as the page draws it after, the place's glance worked out at every turn (LedPages.keep).
     for (const step of ['Talk to Dayereth', ...Array.from({ length: LedUnchosen.after + 2 },
       (_, n) => `Ask Dayereth of thing ${n + 1}`), 'Take your leave']) { await t.play(step); }
     // Her last answer is read on her page (DR-611), and the place turned back to.

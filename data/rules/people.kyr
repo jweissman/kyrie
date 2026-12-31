@@ -60,13 +60,15 @@ Module world_people "Company and intention" {
   Relation willing(group, group). Measure hire(group). Relation travelsWith(group, group).
   // Whoever is willing asks nothing of a company with someone in it who is good company (OR-11094).
   // The first time, of one who comes by the week: the next week is paid for as anybody's is.
-  Rule comes_for_company when willing(?r, ?c) and hire(?r) > 0 and hiredUntil(?r) == 0 and together(?r, ?c) and companyHolds(?c, good_company)
+  Rule comes_for_company when company(?c) and companyHolds(?c, good_company) and willing(?r, ?c) and hire(?r) > 0 and hiredUntil(?r) == 0 and together(?r, ?c)
     says "{?r} will hear nothing of a hire. The company is enough." { Set hire(?r) to 0. }
   // On what terms somebody goes along (DR-673). By the week (byTheWeek): their hire buys seven days, to a watch
   // (hiredUntil). On a share (onShare): an equal part of all the coin the company comes by, taken as it comes (share_out),
   // and a week's wage at parting. One who asks both (andShare) is on a share from the first. Anybody else came for a
   // reason of their own, or for what an author has them ask, and neither asks nor is owed anything.
   Relation byTheWeek(group). Relation andShare(group). Measure hiredUntil(group). Relation onShare(group, group).
+  // That their week has come to its end (week_is_out, bonds.kyr).
+  Relation weekOut(group).
   // Where they were asked along, a town's place alone: gone from the company they walk back to it (goesBack, bonds.kyr).
   // On their way, they are not to be asked again: they are there, or not at all (OR-13997).
   Relation hiredAt(group, place) exclusive. Relation goesBack(group).
@@ -77,7 +79,7 @@ Module world_people "Company and intention" {
   // The coin the company had when it was last shared out, and what each has of what has come since.
   Measure purseShared(group). Measure shareOf(group).
   Relation shareDue(group).
-  Query sharing(c: group) means travelsWith(?r, c) and onShare(?r, c).
+  Query sharing(c: group) means onShare(?r, c) and travelsWith(?r, c).
   Rule share_reckoned when company(?c) and sharing(?c) and quantity(?c, gold) != purseShared(?c) {
     Set shareOf(?c) to max(quantity(?c, gold) - purseShared(?c), 0) / count(memberOf(?m, ?c)).
     Set purseShared(?c) to quantity(?c, gold). Assert shareDue(?c).
@@ -138,6 +140,7 @@ Module world_people "Company and intention" {
       Decrease quantity(actor, gold) by hire(recruit). Retract willing(recruit, actor). Retract at(recruit, site).
       Assert travelsWith(recruit, actor). If andShare(recruit), Assert onShare(recruit, actor).
       If byTheWeek(recruit) and not andShare(recruit), Set hiredUntil(recruit) to watch(clock) + 1008.
+      Retract weekOut(recruit).
       If byTheWeek(recruit), Retract raisedShare(recruit).
       If settled(site), Assert hiredAt(recruit, site). }
   }
@@ -156,22 +159,22 @@ Module world_people "Company and intention" {
       If settled(site), Assert hiredAt(recruit, site). }
   }
   // What one who goes by the week asks at a rest (raises_share), answered.
-  Action grant_share(actor: group, retainer: group, site: place) "Give {retainer} an equal share" {
+  Action grant_share(actor: group, retainer: group) "Give {retainer} an equal share" {
     Speaker retainer.
     Time 1 minute.
     Description "An equal part of all the coin you come by from now on, and six coin at parting.".
-    Requires able(actor) and company(actor) and at(actor, site) and travelsWith(retainer, actor) and asks(retainer, actor)
-      and asksShare(retainer, actor).
+    Requires able(actor) and company(actor) and asksShare(retainer, actor) and asks(retainer, actor)
+      and travelsWith(retainer, actor).
     On success { Retract asks(retainer, actor). Retract asksShare(retainer, actor). Assert onShare(retainer, actor).
       Set purseShared(actor) to quantity(actor, gold). }
     Result "'Then I am not hired,' says {retainer}. 'I am in it.'".
   }
-  Action refuse_share(actor: group, retainer: group, site: place) "Hold {retainer} to the week" {
+  Action refuse_share(actor: group, retainer: group) "Hold {retainer} to the week" {
     Speaker retainer.
     Time 1 minute.
     Description "They stay until the week is out, and then go.".
-    Requires able(actor) and company(actor) and at(actor, site) and travelsWith(retainer, actor) and asks(retainer, actor)
-      and asksShare(retainer, actor).
+    Requires able(actor) and company(actor) and asksShare(retainer, actor) and asks(retainer, actor)
+      and travelsWith(retainer, actor).
     On success { Retract asks(retainer, actor). Retract asksShare(retainer, actor). }
     Result "'For the week, then,' says {retainer}. 'You will have all of it.'".
   }
@@ -184,35 +187,35 @@ Module world_people "Company and intention" {
   Query lostRetainer(r: group) means joinedAs(?m, r) and slain(?m).
   // Where nobody would be left by choice: in the dark, or on ground that means the company harm.
   Query badToWait(p: place) means unlit(p) or peril(p) or (peril(?s) and within(p, ?s)).
-  Action hold_here(actor: group, retainer: group, site: place) "Ask {retainer} to wait here" {
+  Query standsBadly(c: group) means at(c, ?p) and badToWait(?p).
+  // None of these names the place, so that a walk with somebody along asks them once, and not at every step (test/reads-census).
+  Action hold_here(actor: group, retainer: group) "Ask {retainer} to wait here" {
     Time 1 minute.
     Description "They stay where they are until you come back for them.".
-    Requires able(actor) and company(actor) and at(actor, site) and travelsWith(retainer, actor) and distinct(actor, retainer)
+    Requires able(actor) and company(actor) and travelsWith(retainer, actor) and distinct(actor, retainer)
       and not lostRetainer(retainer).
     On success { Retract travelsWith(retainer, actor). Assert waitsHere(retainer, actor). }
     Result "{retainer} stays here, to wait for you. 'Come back for me,' says {retainer}. 'This is no place to be left in.'"
-      when badToWait(site) and talks(retainer).
+      when standsBadly(actor) and talks(retainer).
     // Said in their name, whoever they are (OR-7001: "Ask Thea to stay here" had been answered with no words at all).
     Result "{retainer} stays here, to wait for you.".
   }
-  Action part_with(actor: group, retainer: group, site: place) "Part with {retainer}" {
+  Action part_with(actor: group, retainer: group) "Part with {retainer}" {
     Time 1 minute.
     Description "They leave the company, and leave you what they carry of yours.".
-    Requires able(actor) and company(actor) and at(actor, site) and travelsWith(retainer, actor) and distinct(actor, retainer)
+    Requires able(actor) and company(actor) and travelsWith(retainer, actor) and distinct(actor, retainer)
       and not lostRetainer(retainer) and not owedAtParting(retainer, actor).
     On success { Retract travelsWith(retainer, actor). Retract onShare(retainer, actor). Assert goesBack(retainer).
       Assert partedFrom(retainer, actor). Assert dismissed(retainer, actor).
-      Set partedAt(retainer) to watch(clock). Assert willing(retainer, actor).
-      If byTheWeek(retainer) and hire(retainer) == 0, Set hire(retainer) to 6. }
+      Assert willing(retainer, actor). If byTheWeek(retainer) and hire(retainer) == 0, Set hire(retainer) to 6. }
   }
-  Action pay_off(actor: group, retainer: group, site: place) "Pay {retainer} off, and part" {
+  Action pay_off(actor: group, retainer: group) "Pay {retainer} off, and part" {
     Time 1 minute.
     Description "They leave the company with a week's wage, and leave you what they carry of yours.".
-    Requires able(actor) and company(actor) and at(actor, site) and travelsWith(retainer, actor) and distinct(actor, retainer)
+    Requires able(actor) and company(actor) and onShare(retainer, actor) and travelsWith(retainer, actor) and distinct(actor, retainer)
       and not lostRetainer(retainer) and owedAtParting(retainer, actor) and quantity(actor, gold) >= 6.
     On success { Decrease quantity(actor, gold) by 6. Retract travelsWith(retainer, actor). Retract onShare(retainer, actor).
       Assert goesBack(retainer). Assert partedFrom(retainer, actor). Assert dismissed(retainer, actor).
-      Set partedAt(retainer) to watch(clock).
       Assert willing(retainer, actor). If byTheWeek(retainer) and hire(retainer) == 0, Set hire(retainer) to 6. }
   }
   Action call_on(actor: group, retainer: group, site: place) "Ask {retainer} to come on again" {

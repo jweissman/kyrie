@@ -32,8 +32,5 @@ Module great_academy "The academy on the mountain" {
   Observe court_scene at court when true "Two people in long gowns are arguing across the grass. A third sits between them, and eats an apple, and turns her head from the one to the other.".
   Observe chancellor_scene at chancellor when true "There are books on every chair in the room but one, and a cat is asleep on that.".
 
-  Topic near_after with near "Tell {near} about the academy" when been(actor, chancellor) once {
-    Says "'My brother went up there to learn his letters,' says {near}. 'He writes to me every winter. I have kept them all. One day I mean to have somebody read them to me.'".
-    On discuss { Increase standingWith(near, actor) by 1. }
-  }
+  // The rest of the story, which is of fourteen letters, is in letters.kyr.
 }

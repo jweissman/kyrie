@@ -61,7 +61,7 @@ Module pentrice "Gosse's Company" {
     On success { Assert s2Done(rierdan). Assert maskersSeen(actor). }
     On failure { Assert s2Done(rierdan). Increase chaos(rierdan) by 1. }
     Result "The man in the mask turns out to be an entirely reasonable fellow called Spandrel who wishes only to be given a part. He is given the Chancellor, and does it very well.".
-    Otherwise "Spandrel shouts that he has been defrauded by a bear. The audience is delighted.".
+    Otherwise "Spandrel will not be seated. He shouts that he has been defrauded by a bear. The audience is delighted.".
   }
   // Scene 3: the light. If the Duke was never put to rest, he takes the box.
   Observe s3 at lant_stage when sceneV(rierdan) == 3 and not ghostSatisfied(rierdan) and not tarnByGhost(rierdan) "The ghost-light is lit at the centre of the stage. The flame leans toward the royal box. A cold air goes down the aisle, and in the third chair, between Lord Rask and the Chamberlain, an old man in a nightcap has taken a seat and is looking at the stage with polite attention. Nobody has noticed but the King.".
@@ -83,7 +83,7 @@ Module pentrice "Gosse's Company" {
     On success { Assert s4Done(rierdan). Assert pomfretStood(actor). }
     On failure { Assert s4Done(rierdan). Increase chaos(rierdan) by 2. }
     Result "Gosse, with the whole of his lungs, begins The Alderman's Ghost from the middle. Swale joins in. The Chamberlain, who has been reading the playbill, thinks it is the next scene. Master Mauger sits down by degrees with the paper still in his hand, and the King says, loudly, 'He is not a good actor, that one.'".
-    Otherwise "Mauger reads the note out in full. He has an excellent voice. It is the best reading of the evening.".
+    Otherwise "Mauger does not sit. He reads the note out in full. He has an excellent voice. It is the best reading of the evening.".
   }
   // Scene 5: the twins, and Kit.
   Observe s5 at lant_stage when sceneV(rierdan) == 5 and (twinsMet(party) or kitTaken(party)) "Oriel, who was not to go on, is on. Cyprian, in the Watch's grey, who was not to be in the house, is in the wings with his mouth open. Kit, in the part of Oriel, is on the other side. The audience sees two Oriels and a lieutenant who is the first. The Chancellor, in the second tier, has put on his spectacles.".
@@ -94,7 +94,7 @@ Module pentrice "Gosse's Company" {
     On success { Assert s5Done(rierdan). Assert twinsSorted(actor). }
     On failure { Assert s5Done(rierdan). Increase chaos(rierdan) by 1. }
     Result "Cyprian takes Kit by the shoulder, and Oriel takes Cyprian by the other. For a moment all three of them stand in a line at the footlights. 'My lord Chancellor,' says Oriel, in her own voice, 'this is my brother, and this is the person who plays me, and I am going to be an actress.' There is a pause. Lord Marchant says, from the second tier, distinctly, 'I have never in my life been so bewildered. Go on.'".
-    Otherwise "Cyprian takes Kit for Oriel and Oriel for the prompter, and the Chancellor, on his feet, shouts a fond name. Three people answer it.".
+    Otherwise "The twins come on in the wrong order. Cyprian takes Kit for Oriel and Oriel for the prompter, and the Chancellor, on his feet, shouts a fond name. Three people answer it.".
   }
   // Scene 6: the grave. What the evening is for, if she is in the vault.
   Observe s6_grave at lant_stage when sceneV(rierdan) == 6 and ysoltSealed(rierdan) "The scene of The Unburied is in Clemency's draft for the fifth act. Gosse is to speak the Chorus alone. There is a place in the third row where a girl in grey was to sit. The seat is empty and nobody has put anything on it. Gosse sees it. He stops. The house waits for the company to decide whether to go on.".

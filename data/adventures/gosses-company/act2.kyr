@@ -142,7 +142,7 @@ Module pentrice "Gosse's Company" {
     On success { Assert playDone(rierdan). Assert tarnExposed(rierdan). Assert tarnByArrest(rierdan). }
     On failure { Assert playDone(rierdan). }
     Result "The curtain goes up on the Duke of Ashmere at his supper, and the Rotunda is quiet in the way a house is quiet when it knows it is being watched. In the box the Marshal's hand goes to his collar. Then the ghost comes on, played by Swale, in the nightcap, with a face of white flour, and says the Duke's last words as the Prince gave them. In the third row a woman screams. The Marshal gets up. He looks past the stage. He looks at the Prince.".
-    Otherwise "It is a competent play. The house is moved. The Marshal watches with every sign of a clear conscience, and applauds in the right places. The Prince, in the box, sits with his hand over his mouth.".
+    Otherwise "The play does not catch the Marshal. It is competent, and the house is moved. He watches with every sign of a clear conscience, and applauds in the right places. The Prince, in the box, sits with his hand over his mouth.".
   }
   Action stage_mousetrap_vague(actor: group, site: place) "Give the signal for the curtain, and the play with the villain who is not anyone" {
     Requires able(actor) and company(actor) and at(actor, site) and (at(actor, rot_wings) or at(actor, rot_flies)) and nightOn(rierdan) and not playDone(rierdan) and modeVague(rierdan) and hour(clock) >= 21.
@@ -151,7 +151,7 @@ Module pentrice "Gosse's Company" {
     On success { Assert playDone(rierdan). Assert tarnShaken(rierdan). }
     On failure { Assert playDone(rierdan). }
     Result "The curtain goes up on Marshal Tarsus of Ashmere, and the Rotunda is a house at a play. In the box the Marshal of the Watch sits with a still face. When Tarsus is exposed at the supper he does not rise; he turns his glove over and looks into it. The Prince has seen him do it. The Prince does not understand what he has seen.".
-    Otherwise "It is a decent play about an unknown Tarsus, and the house enjoys it. The Marshal applauds in the right places and does not turn his head.".
+    Otherwise "The play does not touch the Marshal. It is a decent play about an unknown Tarsus, and the house enjoys it. The Marshal applauds in the right places and does not turn his head.".
   }
   Relation tarnShaken(place).
   Action guard_flies "Take up Pudding's place in the fly-loft with a sandbag and a cold stare" at rot_flies {

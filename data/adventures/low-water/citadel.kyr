@@ -154,7 +154,7 @@ Module lowwater "Low Water" {
     On success { Retract keeps(reflected, ninth_heart). Assert at(ninth_heart, site). Assert heartRecovered(actor). Retract heartRising(bowl). Assert reflectedStilled(bowl). }
     On failure { Assert strikes(reflected_cold, party). }
     Result "You sing it at the one with the cupped hands, all of you, four low notes, alike, over and over, until your throats are raw; and slowly, the way a reflection breaks up when the wind gets onto the water, its hands lose their shape, and the stone slips through them and lies on the ground, breathing.".
-    Otherwise "You sing until your voices go. It stands in front of you with the light in its hands and listens to you attentively, the way it listens to everything, and the cold comes off it into your chests.".
+    Otherwise "You sing until your voices go, and the light is still in its hands. It stands in front of you and listens to you attentively, the way it listens to everything, and the cold comes off it into your chests.".
   }
   // By day, after the count closes, what the night did is plain on the landing to anyone who looks.
   Observe heart_prints at ward_landing when keeps(reflected, ninth_heart) and not dark() "On the Ward landing, going down the painted steps toward the Mere, there is a line of wet prints too broad and flat for anybody's feet, and in every print, in the full sun, there is frost.".

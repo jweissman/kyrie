@@ -249,6 +249,13 @@ import kept from '../ratchets.json';
 // where a word is weighed; and the deep's tally asks first whether the company is in the deep, or has been in at
 // its mouth and has nothing tallied, where each room first been in, anywhere, had woken it: 23 -> 1. 3,275 -> 3,252,
 // the same holding, the groundings as they were.
+// hires (31 December) had put 669 on it, 3,921: whether somebody hired asks for a share, and whether their week is out,
+// were asked of whoever went along at every watch. The night slept is weighed against the week and not the clock, the
+// week's end is a rule's own part and written once (RuleTimers), and all nine rules of a hire are asked 13 times where
+// nobody is hired; over 297 watches with two and three hired, 6. Paid for by the cards, whose odds ask of each card
+// whether it is held and not of each thing (10 fewer), and by whoever is good company, asked for first (3): 3,252. Its
+// acts name no place, and the parting no watch, where each had been grounded again at every step with somebody along:
+// groundings 2,638 -> 2,592, whole 746 -> 705, nothing 2,033.
 describe('the rules and groundings asked again over the golden walk', () => {
   it('ask again no more than they did, and the same rules hold', async () => {
     ReadsCensus.install();

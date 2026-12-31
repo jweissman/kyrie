@@ -71,10 +71,10 @@ export class Glance {
       // laid down, the window table had left "Nothing at Aiden's house bears on your aim now" to be said from the room
       // over it, of an aim that was to ask Aiden for work (OR-12607).
       () => { const stop = screen.engaged ? undefined : leads.stop;
-        LedAgain.led({ campaign, here: page.here, screen, wants: this.wants(page) }, acts, cands,
-          WaysOfAim.met(campaign, page.here, stop));
-        LedUnchosen.led(campaign, page.here, offer.primary, cands);
-        HeldWay.led(page, leads.pull); });
+        const four = LedUnchosen.page(campaign, page.here, offer.primary, cands);
+        LedPages.keep(campaign, { four: { ...four, ...HeldWay.offered(four, leads.pull) },
+          again: LedAgain.page({ campaign, here: page.here, screen, wants: this.wants(page) }, acts, cands,
+            WaysOfAim.met(campaign, page.here, stop)) }); });
   }
   // A leaf with what stands beside its telling: the toasts, the instruments, and what its place leads to, which is its
   // glance (of), with what pulls next as an aim followed is seen through (Succession, PL-06) and the way out (Compass).

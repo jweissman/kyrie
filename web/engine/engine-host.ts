@@ -21,7 +21,7 @@ import { Scenarios } from '../scenarios'; import { EngineUnderway } from './engi
 import type { Entry, Frame, Leaf, Message, Request } from '../../src/creation/protocol';
 import { KeepFailure } from './keep-failure';
 import { KeptGame } from './kept-game'; import { KeptLife } from './kept-life'; import { type LifeNote, LifeNotes } from './life-notes'; import { WorldKeying } from './world-keying';
-import { Narrator, type Told } from '../../src/presentation/narrator';
+import { LedPages } from '../../src/presentation/led-pages'; import { Narrator, type Told } from '../../src/presentation/narrator';
 import { Prologue } from '../../src/presentation/prologue'; import { FightBegun } from '../../src/presentation/fight-begun'; import { FightFates } from '../../src/presentation/fight-fates';
 import { Obituary } from '../../src/narrative/obituary'; import { Fought } from '../../src/presentation/fought';
 import { Itineraries } from '../../src/presentation/itinerary';
@@ -350,11 +350,12 @@ export class EngineHost {
     if (this.bound && this.session!.campaign.running && !BoundJourney.held(this.session!.campaign, this.bound,
       this.boundFor)) { this.bound = undefined; }
   }
-  // Where the journey ends, after a leg told by its receipt: that leg's frame, built as it would have been then.
+  // Where the journey ends: after a leg told by its receipt, that leg's frame, built as it would have been then; and
+  // however the legs were told, what that page alone told the player is remembered (LedPages, OR-13908).
   private ended(trail: Trail) {
-    const passed = trail.passed; if (!passed) { return; }
-    this.country = passed.country; this.resumed = passed.recap;
-    this.framed(trail, trail.legs.length - 1);
+    const { passed, legs } = trail;
+    if (passed) { this.country = passed.country; this.resumed = passed.recap; this.framed(trail, legs.length - 1); }
+    if (trail.read) { LedPages.shown(trail.read); }
   }
   // Coming to a march-stone draws the country beyond it, the first time: some seconds, once, said while it lasts. It
   // is drawn as part of the command (see PlaySession.extend), so a replay of the game draws it too.
@@ -493,8 +494,8 @@ export class EngineHost {
       ? this.made.introduced(Prologue.of(campaign, screen, chapter), screen) : undefined;
     // The narrator's leaf is the revision's (read by every client as one: Narrator.leaf); the page's is headed on a
     // copy. The map's own question (TravelQuestion) is asked of its chart, never of a frame.
-    const leaf: Leaf = { ...this.session!.spend('narrate', () => Narrator.shown(campaign, screen, this.told,
-      this.aside.first.apart(prologue?.opening))) };
+    const leaf: Leaf = { ...LegTold.shown(this.trail, this.session!.spend('narrate', () =>
+      Narrator.leaf(campaign, screen, this.told, this.aside.first.apart(prologue?.opening)))) };
     // A fight held on its own page is told there, not again over the place; one foregone, fought through as one act
     // with no page, is told nowhere else (OP-03).
     if (this.fought && leaf.exchange?.tone === 'fight') { leaf.exchange = FightFates.held(leaf.exchange); }

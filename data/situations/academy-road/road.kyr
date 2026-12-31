@@ -7,11 +7,86 @@ Module academy_road "The road to the academy" {
 
   Entity stands: fact "There is an academy high on the mountain, about courts that are green in the snow. It teaches whoever comes up to its gate.".
   Initially Assert established(stands).
-  Objective go when knows(party, stands) and not been(party, outside) until been(party, outside) toward outside "Go and see the academy on the mountain.".
+  Objective go when knows(party, stands) and not knows(party, forty) and not been(party, outside) until been(party, outside) toward outside "Go and see the academy on the mountain.".
+
+  // ── Fourteen letters (OR-13864) ────────────────────────────────────────────────────────────────────────────────
+  // Somebody of the nearest town cannot read, and has kept every letter that a brother sent down from the academy. He
+  // sent home each thing as he learned it. Taken in their order they teach whoever has them to read. The rooms he
+  // learned it in are the academy's (great-academy/letters.kyr); what is done with the letters is done here.
+  Kind letters "bundle of fourteen letters, tied with a bootlace" is gear worth 0 weighing 0 described "Fourteen letters, one for every winter. They have been kept flat, and dry, and in their order.".
+  Entity kept_all: fact "{near} has a brother at the academy, who writes home every winter. {near} has kept every letter, and cannot read them.".
+  Entity forty: fact "The first letter that {near} had from the academy is the letter A, forty times over.".
+  // Learned in the academy, of the two there who are each partly right.
+  Entity in_order: fact "The fourteen letters begin with an A and end with a whole page. {near}'s brother sent each thing home as he learned it, so that {near} might learn it too.".
+  Entity would_teach: fact "{near}'s brother would have the letters taught, one after another, beginning with the A. He would like to have a letter back.".
+  Entity would_read: fact "The chancellor of the academy would have the letters read to {near} tonight, all of them. The eyes of {near}'s brother are failing, and he has told nobody at home.".
+  Entity last_page: fact "The last of the fourteen letters is a whole page. It says that the page is dimmer than it was, and that he would like to see {near}.".
+
+  // Heard of by its name, or by nothing but the lit windows that are pointed out from the town; or gone up to already.
+  Query heard_of() means knows(party, stands) or been(party, outside) or (knows(party, ?f) and leadsTo(?f, outside)).
+  Topic letters_kept with near "Ask {near} about the academy" when heard_of() and not knows(actor, kept_all) once {
+    Says "'My brother went up there to learn his letters,' says {near}. 'He has sent me one every winter. I have kept them all.' {near} looks round the room, and says the rest of it low. 'I cannot read. Nobody in here knows that.'".
+    On discuss { Assert knows(actor, kept_all). }
+  }
+  Topic first_letter with near "Read {near} the first of the letters" when knows(actor, kept_all) and not knows(actor, forty) once {
+    Says "It is the letter A, forty times over. There is nothing else on it, and you say so. 'I have had that one under my pillow for fourteen years,' says {near}, and ties them up again. 'Do not read me another. Take them up to him, and ask him what he meant.'".
+    On discuss { Give letters to actor. Assert knows(actor, forty). }
+  }
+  Objective ask_near when knows(party, kept_all) and not knows(party, forty) and able(near) until knows(party, forty) toward near "Read {near} the first of the letters.".
+  Objective take_up when knows(party, forty) and not been(party, outside) and not dealt_with() until been(party, outside) toward outside "Take {near}'s letters up to the academy, and ask what was meant by forty As.".
+
+  // ── What is done with them ─────────────────────────────────────────────────────────────────────────────────────
+  Relation readOut(group) private. Relation taught(group) private.
+  Measure doneOn() private.
+  Query dealt_with() means readOut(near) or taught(near).
+  Query read_since() means readOut(near) and day(clock) > doneOn() + 1.
+  Query taught_since() means taught(near) and day(clock) > doneOn().
+  Query heard_both() means knows(party, would_teach) and knows(party, last_page).
+
+  Objective home_with when heard_both() and not dealt_with() and able(near) until readOut(near) or taught(near) toward near "Take the letters home to {near}.".
+  Topic reads_all with near "Read {near} the letters, all fourteen" when heard_both() and holding(actor, letters) and not dealt_with() once {
+    Grave "{near} will have heard every word by midnight, and will have no need to learn to read them.".
+    Says "It takes until the fire is low. {near} says nothing at all, not even at the last page. Then {near} gets up, and begins to look for a pair of boots.".
+    On discuss { Spend letters from actor. Assert readOut(near). Set doneOn() to day(clock). Increase standingWith(near, actor) by 1. }
+  }
+  Topic teaches_first with near "Teach {near} the first of them" when heard_both() and holding(actor, letters) and not dealt_with() once {
+    Grave "{near} will have one letter tonight, and will not hear for a long time that a brother is waiting.".
+    Says "You chalk it on the end of the bar. {near} looks from the bar to the paper, and back again. 'Three strokes,' says {near}. 'I have slept on it for fourteen years, and it is three strokes.' The chalk is held out for before you have offered it.".
+    On discuss { Spend letters from actor. Assert taught(near). Set doneOn() to day(clock). Increase standingWith(near, actor) by 1. }
+  }
+  // Both are partly right, so the page's gold marks neither.
+  Situation fourteen "Fourteen letters" at outside {
+    Core use "what is to be done with the fourteen letters" of near resolved when readOut(near) or taught(near).
+    Turn "both have been heard" when heard_both().
+    Done when dealt_with().
+  }
+  Milestone letters_settled "carried fourteen letters up a mountain, and down again" worth 150 when dealt_with().
+
+  Topic near_taught with near "Ask {near} how far the letters go" when taught_since() once {
+    Says "'I am at C,' says {near}. 'C is only a bit of a thing. I went and looked at the last one, to see how far there was to go. I can find all the As in it. There are thirty-one.'".
+  }
+  Topic near_read with near "Ask {near} about the mountain" when read_since() once {
+    Says "'He did not hear me come in,' says {near}. 'He had a page up against the window, and his nose on it. So I read it out to him.' {near} wipes the bar for a little. 'I made it up, of course. He knew. He let me get to the end.'".
+  }
+
+  // Heard of in the next town, as it ended.
+  Entity wall_known: fact "Fourteen letters hang along the wall at the gate of the academy on the mountain. A child can learn to read by walking past them.".
+  Entity page_known: fact "Somebody in the town below the academy, who is no child, has begun to learn to read.".
+  Rule wall_known_out when readOut(near) { Assert noised(wall_known, outside, inn_talk). }
+  Rule page_known_out when taught(near) { Assert noised(page_known, outside, inn_talk). }
 
   // Which rooms it has is this country's own, and nobody has need of them before they are come to.
   Stage inside "the academy" of great-academy at outside when at(party, outside) {
     land bound to land.
     near bound to near.
+    kept_all bound to kept_all.
+    forty bound to forty.
+    in_order bound to in_order.
+    would_teach bound to would_teach.
+    would_read bound to would_read.
+    last_page bound to last_page.
+    dealt_with bound to dealt_with().
+    read_since bound to read_since().
+    taught_since bound to taught_since().
   }
 }

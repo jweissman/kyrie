@@ -434,6 +434,7 @@
    "OR-13501",
    "OR-13528",
    "OR-13529",
+   "OR-14025",
    "OR-14104",
    "OR-14105",
    "OR-14106",
@@ -541,9 +542,9 @@
     "accept": "three runs in a row pass on version 3 of the reference loop, each above 60 of 100"
    },
    {
-    "id": "OR-14102",
+    "id": "OR-14099",
     "owner": "Inner loop",
-    "accept": "one screen of some twenty lines says whether anything is broken, how near beta is, and what waits on the owner, from readings kept"
+    "accept": "one page sets the week's nights beside last week's and those of four weeks ago, each number by its middle, least and most, and says of one not read that it was not"
    },
    {
     "id": "OR-13948",
@@ -555,33 +556,33 @@
   "building": [
    {
     "who": "Circuit",
-    "what": "People for hire: a week's wage or a share, and a hire who will not have the dead man robbed",
+    "what": "Hired people make no extra work for the rules; then what a hire will not have done",
     "row": "OR-13999"
    },
    {
     "who": "Story tables",
-    "what": "Nobody says two things in one breath; then the stories near a town that are never heard of",
-    "row": "OR-14094"
+    "what": "A trouble put off is offered once more; three stories brought into the first hex",
+    "row": "OR-13850"
    },
    {
     "who": "Spectrum",
-    "what": "Journeys: only what the way needs is worked out",
-    "row": "OR-13908"
+    "what": "Flee works at the first press; an order spends no power had once a day",
+    "row": "OR-14104"
    },
    {
     "who": "Inner loop",
-    "what": "This screen; then the week's page, and old rows closed",
-    "row": "OR-14102"
+    "what": "The week's page, one week beside another; then old rows closed",
+    "row": "OR-14099"
    },
    {
     "who": "World",
-    "what": "Buildings of great size, and what the night found wrong with a long life",
-    "row": "OR-14092"
+    "what": "No failure is told as a success; what the night found in long lives",
+    "row": "OR-14106"
    },
    {
     "who": "Plans",
-    "what": "Rules that wait to be asked, so that a life begins sooner; then the page of a plan",
-    "row": "OR-13906"
+    "what": "The world put together in steps, so that a life can begin sooner",
+    "row": "OR-13898"
    }
   ]
  }

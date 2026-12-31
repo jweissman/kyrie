@@ -3,7 +3,7 @@ import type { Promoted } from './glance-types';
 import { HeldActs, type Held } from './held-acts';
 import { Homeward } from './homeward';
 import { Itineraries } from './itinerary';
-import { LedUnchosen } from './led-unchosen';
+import { LedUnchosen, type Drawn } from './led-unchosen';
 import type { Candidate } from './promotion';
 import { Undertakings } from './undertakings';
 
@@ -50,11 +50,12 @@ export class HeldWay {
   private static going(a: Pick<Promoted, 'command' | 'choice'>): boolean {
     return !!a.command && a.choice.startsWith('exit:');
   }
-  // The way a page shown has for the aim, kept with the page (LedUnchosen.remembered): only the row the player saw
-  // takes an aim up, never the same way gone by with no page between (a leg of a journey, a line of a script).
-  static led(page: GlancePage, pull: Promoted | undefined): void {
-    const shown = LedUnchosen.remembered(page.campaign), { aim, command } = pull ?? {};
-    if (shown && aim && shown.shown.has(LedUnchosen.key(pull!))) { shown.offers = aim; }
-    if (shown && aim && command && this.going(pull!)) { shown.way = { command, aim }; }
+  // The aim a page has a row to take up, and the way it has for it, kept with the page (LedPages): only the row the
+  // player saw takes an aim up, never the same way gone by with no page between (a leg of a journey, a line of a
+  // script).
+  static offered({ shown }: Drawn, pull: Promoted | undefined): Pick<Drawn, 'offers' | 'way'> {
+    const { aim, command } = pull ?? {};
+    return !aim ? {} : { ...shown.has(LedUnchosen.key(pull!)) ? { offers: aim } : {},
+      ...command && this.going(pull!) ? { way: { command, aim } } : {} };
   }
 }

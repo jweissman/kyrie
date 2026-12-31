@@ -721,7 +721,7 @@
     "test/journey-leg.test.ts": 474,
     "test/journey-named-time.test.ts": 1821,
     "test/journey-provision.test.ts": 709,
-    "test/journey-receipt.test.ts": 303659,
+    "test/journey-receipt.test.ts": 319900,
     "test/journey-review.test.ts": 53421,
     "test/journey-steps.test.ts": 2684,
     "test/journey-stopped-town.test.ts": 10724,
@@ -3199,7 +3199,7 @@
     "test/abbeys-stood.test.ts": 28400,
     "test/story-on-the-way.test.ts": 3600,
     "test/named-wood.test.ts": 5000,
-    "test/abbey-laid.test.ts": 65000,
+    "test/abbey-laid.test.ts": 110000,
     "test/aim-left-outside.test.ts": 2300,
     "test/dark-one-answer.test.ts": 4200,
     "test/hands-kept.test.ts": 4500,
@@ -3219,6 +3219,8 @@
     "test/castles-stood.test.ts": 54000,
     "test/held-answers.test.ts": 29000,
     "test/one-breath.test.ts": 1700,
-    "test/lane-shares.test.ts": 700
+    "test/lane-shares.test.ts": 700,
+    "test/failure-told.test.ts": 300,
+    "test/week-page.test.ts": 13
   }
 }

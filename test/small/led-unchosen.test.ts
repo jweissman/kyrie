@@ -196,8 +196,8 @@ describe('a row led and passed over', () => {
       const campaign = { history, changed: () => Delta.none } as unknown as Parameters<typeof LedUnchosen.run>[0];
       const rows = new Set([...shown, way]);
       return LedUnchosen.run(campaign, new Map(history.map((_, i) =>
-        [i, { here: 'green', shown: rows, led: rows, drawn: rows, owed: new Set<string>(),
-          talks: new Set<string>() }])), way);
+        [i, { four: { here: 'green', shown: rows, led: rows, drawn: rows, owed: new Set<string>(),
+          talks: new Set<string>() } }])), way);
     };
     expect([run([row]), run([])]).toEqual([LedUnchosen.after, 0]);
   });
@@ -208,7 +208,8 @@ describe('a row led and passed over', () => {
     const history = [word, { action: 'wait(party)' }, word, word];
     const campaign = { history, changed: () => Delta.none } as unknown as Parameters<typeof LedUnchosen.run>[0];
     const run = (...talks: string[]) => LedUnchosen.run(campaign, new Map(history.map((_, i) =>
-      [i, { here: 'green', shown: rows, led: rows, drawn: rows, owed: new Set<string>(), talks: new Set(talks) }])), 'to:chapel');
+      [i, { four: { here: 'green', shown: rows, led: rows, drawn: rows, owed: new Set<string>(), talks: new Set(talks) } }])),
+      'to:chapel');
     expect([run('finnan'), run()]).toEqual([3, 1]);
   });
   // A place gone through on the way to another was not chosen: the edge of the woods, crossed from the wolf hollow to
@@ -221,7 +222,7 @@ describe('a row led and passed over', () => {
     const changed = (e: { action: string }) => Delta.made(way.filter(p => e.action === `go(party,path,${p})`)
       .map(p => ({ name: 'at', args: ['party', p], sign: '+' as const })));
     const at = { here: 'hollow', shown: rows, led: rows, drawn: rows, owed: new Set<string>(), talks: new Set<string>() };
-    const by = new Map([0, 1, 2, 5].map(i => [i, at]));
+    const by = new Map([0, 1, 2, 5].map(i => [i, { four: at }]));
     const campaign = { history, changed } as unknown as Parameters<typeof LedUnchosen.run>[0];
     const run = (key: string) => LedUnchosen.run(campaign, by, key);
     expect([run('to:edge'), run('to:house')]).toEqual([4, 1]);

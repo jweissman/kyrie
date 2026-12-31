@@ -88,16 +88,20 @@ export class DefectTurnover {
     d.setUTCDate(d.getUTCDate() - (d.getUTCDay() + 6) % 7);
     return d.toISOString().slice(0, 10);
   }
-  static run(args: string[]): number {
-    const today = this.git('log', '-1', '--format=%cd', '--date=short');
-    const week = this.monday(args.find(a => a.startsWith('--week='))?.slice('--week='.length) ?? today);
-    const end = new Date(Date.parse(`${week}T12:00:00Z`) + 7 * 864e5).toISOString().slice(0, 10);
+  // The week a day is in (today's, where none is said), read from its first commit on: nothing where it has none.
+  static week(day?: string): { from: string; told?: Turnover } {
+    const from = this.monday(day ?? this.git('log', '-1', '--format=%cd', '--date=short'));
+    const end = new Date(Date.parse(`${from}T12:00:00Z`) + 7 * 864e5).toISOString().slice(0, 10);
     const log = this.git('log', '--first-parent', '--reverse', '--format=%H %cd', '--date=short',
-      `--since=${week}T00:00:00`, `--until=${end}T00:00:00`).split('\n').filter(Boolean).map(l => l.split(' '));
-    if (!log.length) { console.error(`no commit in the week from ${week}`); return 1; }
-    const days = new Map(log.map(([sha, day]) => [day!, sha!]));
-    const told = this.count([...new Set([log[0]![0]!, ...days.values()])].map(s => this.at(s)));
-    console.log(this.report(week, told).join('\n'));
+      `--since=${from}T00:00:00`, `--until=${end}T00:00:00`).split('\n').filter(Boolean).map(l => l.split(' '));
+    if (!log.length) { return { from }; }
+    const days = new Map(log.map(([sha, d]) => [d!, sha!]));
+    return { from, told: this.count([...new Set([log[0]![0]!, ...days.values()])].map(s => this.at(s))) };
+  }
+  static run(args: string[]): number {
+    const { from, told } = this.week(args.find(a => a.startsWith('--week='))?.slice('--week='.length));
+    if (!told) { console.error(`no commit in the week from ${from}`); return 1; }
+    console.log(this.report(from, told).join('\n'));
     return told.unproved.length ? 1 : 0;
   }
 }

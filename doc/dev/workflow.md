@@ -369,7 +369,7 @@ scripts/machine/heavy.sh bun scripts/looks/looks-census.ts --site=<a site built>
 |---|---|
 | [rebase-register.sh](../../scripts/landing/rebase-register.sh) (`scripts/support rebase`) | Rebases the worktree onto origin/main. It resolves the register's conflicts by row (`resolve-register.py`), `planning.json` (`planning-merge.py`), `feature-map.json`, the ratchets (by key), timings, the corpus digest and kept traces (re-pinned). It runs `ratchets.ts update`, `features.ts migrate --apply` and a duplicate-id check. Any other conflict aborts with `STOP: <file>`. It refuses the owner's checkout. |
 | [reverts-guard.sh](../../scripts/landing/reverts-guard.sh) | Refuses a stack that deletes a file main touched in the last three days. `REVERTS_OK=1` passes it knowingly. Delete a spec only by judgment, never to hide a red. |
-| [gate.sh](../../scripts/landing/gate.sh) (`WT= TAG= SHA=`) | Works in a throwaway worktree (`/var/tmp/kyrie/wt-gate`) at the sha. It rebases, installs, runs the reverts guard, then check:fast and test:small under heavy.sh, ahead of every run that waits, each retried once on failure. If main moved it rebases again; it calls land.sh with `KYRIE_LAND_FF` set to the owner's checkout. It holds `gate.lock` throughout: one gate at a time. Logs are in `/var/tmp/kyrie/logs/<tag>-*.log`. |
+| [gate.sh](../../scripts/landing/gate.sh) (`WT= TAG= SHA=`) | Works in a throwaway worktree (`/var/tmp/kyrie/wt-gate`) at the sha. It rebases, installs, runs the reverts guard, then check:fast, test:small and check:reads (the rules asked again over the golden walk and the corpus's digest, some fifty seconds) under heavy.sh, ahead of every run that waits, each retried once on failure. If main moved it rebases again; it calls land.sh with `KYRIE_LAND_FF` set to the owner's checkout. It holds `gate.lock` throughout: one gate at a time. Logs are in `/var/tmp/kyrie/logs/<tag>-*.log`. |
 | [land.sh](../../scripts/landing/land.sh) `<sha>` | Under a lock, in `/var/tmp/kyrie/wt-land`, it waits until main's push and Pages runs are idle. If main moved, it rebases with the merge drivers, re-bootstraps and runs check:fast. It lists the register rows that cite a changed spec (`READ AGAIN:`). It pushes and watches its own CI run by head sha, printing `CI GREEN` or `CI RED`. It fast-forwards `KYRIE_LAND_FF` only to a green main. |
 | [stack.sh](../../scripts/landing/stack.sh) `<sha>…` | Cherry-picks a batch onto the current worktree's HEAD, resolving the register's files as the rebase does. Any other conflict stops with `STOP at <sha>: <file>` (exit 2). It refuses the owner's checkout. |
 | [entry.sh](../../scripts/landing/entry.sh) `<sha>…` | What `hs landing` runs for each entry of the queue (below): it says what last night's run found, stacks several commits off main where there are several, then calls gate.sh. |
@@ -517,9 +517,13 @@ exist, or on a file that is not in key order. It merges by key; the merge driver
 bun scripts/planning-views.ts                       # registers, the slice's gate, the active queue
 bun scripts/planning-instruments.ts defects|atlas|roadmap|trend|turnover|next|exit|dividend|health [--no-record]
 bun scripts/haystack.ts verify                      # planning · proofs · census · ratchets (in check:fast)
-scripts/support health                              # the health page, instant
+scripts/support health                              # the state of things on one screen (--all: the whole health page)
+scripts/support health night                        # what still fails of last night, and who has it
 bun scripts/health/tracks.ts                        # the language, expressivity and maturity tracks, read now
 ```
+
+A row that answers a gate's failure says so in its state, by the lane and what failed there (`Answers: undertakings,
+stopped`), and the screen gives that failure to it.
 
 A row's kind (defect, requirement or direction) comes from its register. A reclassification goes in
 [register-kinds.json](../architecture/register-kinds.json) with its reason. The common blockers are listed in its

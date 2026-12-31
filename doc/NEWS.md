@@ -334,6 +334,13 @@ All of it, batch by batch, is in [the news of r5](architecture/mission-22/beta/n
 - **Nobody says two things in one breath** (OR-14094): whoever has just answered puts their own question at a later press.
 - **Three blind plays of the painted page, and all three failed on a basic fault** (OR-14104 to OR-14109): Flee did nothing, an
   order spent a power had once a day, and a failure was told as a success. Each wanted to go on, by 7 or 8 in ten.
+- **`scripts/support health` is one screen** (OR-14102): what is broken now, how near beta is, what the week made better or worse,
+  what is being built, and what waits on the owner. The old page is under `--all`.
+- **The great academy has a story** (OR-13864), of fourteen letters that somebody below cannot read.
+- **Only what a journey needs is worked out for it** (OR-13908), and a landing counts the rules asked again before it is pushed.
+- **A failed try is told so that nobody takes it for a success** (OR-14106): 28 of 737 such lines are written again.
+- **A page sets each week beside the last, and beside four weeks ago** (OR-14099): `bun scripts/stats/week-page.ts`.
+- **Whoever is hired costs the rules next to nothing** (OR-13996): what they are owed is weighed at the night's rest.
 
 ## Next to land
 

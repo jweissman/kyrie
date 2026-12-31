@@ -32,7 +32,9 @@ done_() { cd /; git -C "$R" worktree remove --force "$G"; exit "$1"; }
 # the gate then ran main's scripts without main's tools (12 December: tsgo, check:fast exit 127 on two landings).
 bun install --frozen-lockfile > /dev/null 2>&1 || { echo "install after rebase failed" >> "$S/${TAG}-run.log"; done_ 1; }
 "$L/reverts-guard.sh" >> "$S/${TAG}-run.log" 2>&1 || { echo "reverts guard exit $?" >> "$S/${TAG}-run.log"; done_ 1; }
-for g in check:fast test:small; do
+# And the rules asked again over the golden walk, half a minute's count that neither of the two holds: twice on 31 December
+# a landing turned main red by it (batches 44a and 50), and nobody knew until the night or a builder's own run.
+for g in check:fast test:small check:reads; do
   KYRIE_HEAVY_FIRST=1 "$L/../machine/heavy.sh" bun run $g > "$S/${TAG}-$g.log" 2>&1; r=$?
   # Once more on failure: under the machine's load a fast spec can time out (doc-links took 52 s at load 5.6);
   # a real failure fails twice.

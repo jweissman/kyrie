@@ -4,6 +4,7 @@ import { Delta } from 'kyr-lang';
 import type { Candidate, Situation } from './promotion';
 import type { Why } from './glance-types';
 import type { Screen } from './screen-types';
+import { LedPages, type Pages } from './led-pages';
 import { CompanyRecall } from './company-recall';
 import { CompanySenses } from './company-senses';
 import { Undertakings } from './undertakings';
@@ -29,16 +30,14 @@ interface Row { for?: string; command?: string; choice: string }
 // before: the page an aim was taken up from at the same place in the log (aim: the one followed on this page): chosen
 // from the four as a command is, though it is none (OR-10853: "Resolve to ask at Finnan's house about the unravelled
 // cloth" taken up at the shrine, and the way to the woods in the four an eighth turn).
-// offers: the aim the four had a row to take up (HeldWay.led).
-// way: the way out the page had for an aim to take up (HeldWay.led), which going by it takes up.
-interface Drawn { here: string; shown: Set<string>; led: Set<string>; drawn: Set<string>; owed: Set<string>;
+// offers: the aim the four had a row to take up (HeldWay.offered).
+// way: the way out the page had for an aim to take up (HeldWay.offered), which going by it takes up.
+export interface Drawn { here: string; shown: Set<string>; led: Set<string>; drawn: Set<string>; owed: Set<string>;
   talks: Set<string>; offers?: string;
   aim?: string | undefined; before?: Drawn | undefined; way?: { command: string; aim: string } }
 export class LedUnchosen {
   static readonly after = 6;
   static readonly reach = 400;
-  // What was led before each command, by the command's place in the log (see led), and what this rule gave way.
-  private static readonly logs = new WeakMap<readonly CampaignEvent[], Map<number, Drawn>>();
   // What cannot wait, and the followed aim's own steps (LensKept's continuing reasons and what the aim names).
   static readonly kept = new Set<Why>(['helpless', 'answer', 'danger', 'retreat', 'warned', 'dark', 'help']);
   static readonly aimed = new Set<Why>(['advance', 'bound', 'kin', 'about', 'named', 'toward']);
@@ -68,7 +67,7 @@ export class LedUnchosen {
   // choices without leaving, let another lead for a run. Never leave the player without a lead.
   static hold(campaign: CampaignView, all: Candidate[], s: Pick<Situation, 'aimed'> & { here: string },
     first: (cands: Candidate[]) => string | undefined): Candidate[] {
-    const log = campaign.history, by = this.logs.get(log);
+    const log = campaign.history, by = LedPages.told(campaign);
     if (!by) { return all; }
     const left = all.map(c => this.unasked(by, log, c, s) ? { ...c, passed: true as const } : c);
     const cands = first(left) ? left : all;
@@ -93,14 +92,14 @@ export class LedUnchosen {
   // A talk led for what an aim only held would have asked of somebody, and left with that unasked twice, is passed over
   // too, the question still in it: "Ask Ziven about the clerk" had stood in the four at every visit to his store for a
   // hundred presses, gone by each time (OR-12986).
-  private static unasked(by: Map<number, Drawn>, log: readonly CampaignEvent[], c: Candidate,
+  private static unasked(by: Pages, log: readonly CampaignEvent[], c: Candidate,
     s: Pick<Situation, 'aimed'>): boolean {
     if (c.kind !== 'talk' || c.need || !c.for || !c.whys.includes('held') || this.aims(c.whys, s)
       || c.whys.some(w => this.kept.has(w))) { return false; }
     const key = this.key(c), oldest = Math.max(0, log.length - this.reach);
     let left = 0;
     for (let i = log.length - 1; left < this.lets && i >= oldest; i--) {
-      if (by.get(i)?.led.has(key) && this.parted(log[i]!, c.subject)) { left++; }
+      if (by.get(i)?.four?.led.has(key) && this.parted(log[i]!, c.subject)) { left++; }
     }
     return left === this.lets;
   }
@@ -113,33 +112,36 @@ export class LedUnchosen {
   // is still not taken up: it gives its place till they go elsewhere, its words still in the Notes. "Take up this aim"
   // had stood ten turns in Finnan's house, and thirteen for another wanderer, while they talked and played at cards.
   static stood(campaign: CampaignView, here: string, row: Row): boolean {
-    const log = campaign.history, by = this.logs.get(log), key = this.key(row);
+    const log = campaign.history, by = LedPages.told(campaign), key = this.key(row);
     let n = 0;
     for (let i = log.length - 1; by && n < this.after && i >= Math.max(0, log.length - this.reach); i--) {
-      const at = by.get(i), came = log[i]!;
+      const at = by.get(i)?.four, came = log[i]!;
       if (at && at.here !== here) { break; }
       if (!at?.shown.has(key) || JourneyLeg.is(came) || this.grown(came)) { continue; }
       if (!this.talked(came) || this.turned(log, i, at)) { n++; }
     }
     return n >= this.after || (!!by && this.carried(by, log, key));
   }
+  private static pages(campaign: Pick<CampaignView, 'history'>): Drawn[] {
+    return [...LedPages.told(campaign)?.values() ?? []].flatMap(page => page.four ?? []);
+  }
   // Whether a row once led the page here and the company went on from here without it (FindsFirst).
   static left(campaign: Pick<CampaignView, 'history'>, here: string, row: Row): boolean {
-    const key = this.key(row), pages = [...this.logs.get(campaign.history)?.values() ?? []];
+    const key = this.key(row), pages = this.pages(campaign);
     return pages.some((at, i) => at.here === here && [...at.shown][0] === key && (pages[i + 1]?.here ?? here) !== here);
   }
   // Whether the row to take an aim up has stood on a page the company went on from to somewhere else: gone by.
   static goneBy(campaign: Pick<CampaignView, 'history'>, here: string, aim: string): boolean {
-    const pages = [...this.logs.get(campaign.history)?.values() ?? []];
+    const pages = this.pages(campaign);
     return pages.some((at, i) => at.offers === aim && (pages[i + 1]?.here ?? here) !== at.here);
   }
   // Nor from place to place for ever: passed over by as many decisions running on the way through several places, it
   // rests for as many, wherever they are made ("Resolve to get Lambert Pendle up", thirteen turns running about another
   // town: OR-12182). What is said in a talk counts too: the row stood by each question put to Corin Lindsell.
-  private static carried(by: Map<number, Drawn>, log: readonly CampaignEvent[], key: string): boolean {
+  private static carried(by: Pages, log: readonly CampaignEvent[], key: string): boolean {
     const at: string[] = [];
     for (let i = log.length - 1, decisions = 0; i >= 0 && decisions < 2 * this.after - 1; i--) {
-      const page = by.get(i);
+      const page = by.get(i)?.four;
       if (JourneyLeg.is(log[i]!) || this.grown(log[i]!)) { continue; }
       decisions++;
       if (page?.shown.has(key)) { at.push(page.here); } else { at.length = 0; }
@@ -149,13 +151,13 @@ export class LedUnchosen {
   }
   // Seven successive offers at this place, followed by six decisions of respite. Count the rows actually
   // shown here, unlike run(), which carries a passed row across visits. Looking again spends no decision.
-  private static ignored(by: Map<number, Drawn>, log: readonly CampaignEvent[], here: string, key: string): boolean {
+  private static ignored(by: Pages, log: readonly CampaignEvent[], here: string, key: string): boolean {
     let n = 0;
     const oldest = Math.max(0, log.length - this.reach);
     for (let i = log.length - 1, decisions = 0; i >= oldest && decisions < 2 * this.after; i--) {
       if (JourneyLeg.is(log[i]!) || this.talked(log[i]!) || this.grown(log[i]!)) { continue; }
       decisions++;
-      const at = by.get(i);
+      const at = by.get(i)?.four;
       if (at?.here !== here) { break; }
       n = at.shown.has(key) ? n + 1 : 0;
       if (n > this.after) { return true; }
@@ -172,22 +174,21 @@ export class LedUnchosen {
   private static order(cands: Candidate[], choice: string): number {
     return cands.find(c => c.choice === choice)!.order;
   }
-  // The four the page offers now, what this rule gave way, and every row drawn, kept against the next command.
-  static led(campaign: CampaignView, here: string, four: readonly Row[], cands: readonly Candidate[]) {
-    const log = campaign.history, by = this.logs.get(log) ?? this.logs.set(log, new Map()).get(log)!;
+  // The four the page offers now, what this rule gave way, and every row drawn, for the record of the pages shown.
+  static page(campaign: CampaignView, here: string, four: readonly Row[], cands: readonly Candidate[]): Drawn {
     const shown = new Set(four.map(a => this.key(a)));
     const led = [...shown, ...cands.filter(c => c.passed).map(c => this.key(c))];
     const held = cands.filter(c => shown.has(this.key(c)));
     const owed = new Set(held.flatMap(c => c.leaves?.owed ?? []));
     const talks = new Set(held.flatMap(c => c.kind === 'talk' ? c.subject ?? [] : []));
-    const aim = Undertakings.followed(campaign)?.id, was = by.get(log.length);
-    by.set(log.length, { here, shown, owed, talks, led: new Set(led), aim,
+    const aim = Undertakings.followed(campaign)?.id, was = this.remembered(campaign);
+    return { here, shown, owed, talks, led: new Set(led), aim,
       before: aim && was?.aim !== aim ? was : was?.before,
-      drawn: new Set([...led, ...cands.map(c => this.key(c))]) });
+      drawn: new Set([...led, ...cands.map(c => this.key(c))]) };
   }
   // The page remembered for the next command: the last one shown (LedPages), none where none was since the last.
   static remembered(campaign: Pick<CampaignView, 'history'>): Drawn | undefined {
-    return this.logs.get(campaign.history)?.get(campaign.history.length);
+    return LedPages.last(campaign)?.four;
   }
   // Whether an aim was the one followed on a page since the last command, another taken up in its place from there.
   static putBy(campaign: Pick<CampaignView, 'history'>, aim: string): boolean {
@@ -198,7 +199,7 @@ export class LedUnchosen {
   // elsewhere, a journey's later legs, a fight's blows) is passed over, so that a row passed over in the kitchen is
   // still passed over on coming back from the cellar; one it was drawn before and not led ends the run. Read back no
   // further than `reach` commands.
-  static run(campaign: Pick<CampaignView, 'history' | 'changed'>, by: Map<number, Drawn>, key: string): number {
+  static run(campaign: Pick<CampaignView, 'history' | 'changed'>, by: Pages, key: string): number {
     const log = campaign.history;
     let n = 0, ended: CampaignEvent | undefined;
     for (let i = log.length - 1; i >= Math.max(0, log.length - this.reach); i--) {
@@ -207,7 +208,7 @@ export class LedUnchosen {
       // chosen from the talk's own page, the place's four not on it (OR-10273: "To Myriil's store" passed over for
       // the questions put to Dayereth). But the first word to someone the four led with, and one owed them, was
       // chosen from the four: in Quillet the church green was passed over for each of three people.
-      const at = by.get(i);
+      const at = by.get(i)?.four;
       if (JourneyLeg.is(log[i]!)) { ended ??= log[i]!; continue; }
       const came = ended ?? log[i]!;
       ended = undefined;

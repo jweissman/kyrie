@@ -54,7 +54,7 @@ Module pentrice "Gosse's Company" {
     On success { Assert e2Tested2(actor). Assert knows(actor, three_truth_known). }
     On failure { Assert e2Tested2(actor). }
     Result "You ask what Toon has in his left pocket, which Toon told you in the yard: a ring. 'A ring,' says the eldest, 'with a blue stone, that he has not got, because he lost it to the Lady at cards.' It is true. It was the Lady who told Toon to put it there, yesterday, and told the women not at all. You write down the pocket's contents. You do not write down how she knew.".
-    Otherwise "'A pocket,' says the eldest, and pours the tea.".
+    Otherwise "You get no answer that proves anything. 'A pocket,' says the eldest, and pours the tea.".
   }
   Discovery three_truth_known "The women knew a thing the steward had hidden, which only the Lady could have told them, or the world.".
   Action test_boots "Look for how they came to the cairns: tracks, a purse, a path" at moor_cairns {
@@ -124,7 +124,7 @@ Module pentrice "Gosse's Company" {
     On success { Assert e2CupRefused(rierdan). }
     On failure { Assert e2Carried(rierdan). Increase c2(rierdan) by 1. }
     Result "'As you like,' says Lady Marit. She does not move, and she does not say it again. After a while the steward comes for the cup, and the cup goes down to the kitchen with a cloth over it, and you do not see it again.".
-    Otherwise "'You are particular for a hired company,' says Lady Marit. She gives the cup to the steward, who takes it up the stair on the company's authority, because a cup, once refused by the people who were told to carry it, has had the company's name put on it.".
+    Otherwise "It does not stop the cup. 'You are particular for a hired company,' says Lady Marit. She gives the cup to the steward, who takes it up the stair on the company's authority, because a cup, once refused by the people who were told to carry it, has had the company's name put on it.".
   }
   Action warn_stroud(actor: group, site: place) "Tell the Warden he is not safe in this keep, and why" with stroud {
     Requires e2StroudComes(rierdan) and not e2Warned(rierdan) and not e2Done(rierdan) and not f_warn(rierdan).

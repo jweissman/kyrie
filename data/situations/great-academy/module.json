@@ -1,18 +1,29 @@
 {
   "version": 1,
-  "about": "An academy laid for its country (OR-13885), with no story of its own: its rooms and ways are of a record that no file has, laid by this installation's key from data/structures/laid/academy.json, which says what those named here are called (gate, lodge, court, chancellor). Every other room is there by the name that it was drawn by, and none of them is spoken of here. A porter keeps the gate, and the chancellor is in her room beyond the library.",
-  "source": ["academy.kyr", "../../structures/laid/academy.json"],
+  "about": "An academy laid for its country (OR-13885), and the rooms' part of the story of fourteen letters (OR-13864). Its rooms and ways are of a record that no file has, laid by this installation's key from data/structures/laid/academy.json, which says what those named here are called (gate, lodge, court, chancellor, kitchen, library, hall). Every other room is there by the name that it was drawn by, and none of them is spoken of here. Somebody of the nearest town (near) cannot read, and has kept every letter that a brother sent down (kept_all, forty). The kitchen, the library and the hall each keep a part of how he learned to write them. He would have them taught from the first of them (would_teach); the chancellor, who knows that his eyes are failing, would have them all read out tonight (would_read). The letters are given back in the town, by the module that stages this one (data/situations/academy-road), which says here that it is done (dealt_with), and how it was, from a day after (read_since, taught_since).",
+  "source": ["academy.kyr", "letters.kyr", "../../structures/laid/academy.json"],
   "rules": ["world", "bonds"],
   "globals": ["party"],
-  "imports": ["party", "land", "outside", "near"],
+  "imports": ["party", "land", "outside", "near", "kept_all", "forty", "in_order", "would_teach", "would_read", "last_page",
+    "dealt_with", "read_since", "taught_since"],
+  "optional": ["dealt_with", "read_since", "taught_since"],
   "at": "outside",
   "roles": {
     "party": { "type": "group" },
     "land": { "type": "place" },
     "outside": { "type": "place" },
-    "near": { "type": "group" }
+    "near": { "type": "group" },
+    "kept_all": { "type": "fact" },
+    "forty": { "type": "fact" },
+    "in_order": { "type": "fact" },
+    "would_teach": { "type": "fact" },
+    "would_read": { "type": "fact" },
+    "last_page": { "type": "fact" },
+    "dealt_with": { "type": "query" },
+    "read_since": { "type": "query" },
+    "taught_since": { "type": "query" }
   },
   "generation": { "type": "great_academy", "context": { "ancestry": "human" }, "templates": "templates.json" },
-  "exports": { "house": "house", "porter": "porter", "head": "head" },
+  "exports": { "house": "house", "porter": "porter", "head": "head", "teacher": "teacher" },
   "unclocked": "the academy has stood for two hundred years, and teaches whoever comes"
 }

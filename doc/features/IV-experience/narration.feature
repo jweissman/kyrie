@@ -1490,10 +1490,13 @@ Feature: Narration
     In: a band that comes at the company
     Test: is told as many once others are with it, but in the words its place gave it
 
-  @OR-14106 @P1 @defect
+  @OR-14106 @P1
   Scenario: A try that failed is told so that nobody takes it for a success
-    Wanted: "You find a second hare, a better one, and a long way under it a third with no ears" is what is said when the search
-      fails, beside "missed, your perception 4 against 12", and the player could not say which it was | a blind play of the painted page at 610724d3, 31 December (cold/r6-1231-careful, turn 25)
-    How: the words of that failure say what was not found; and every failure an author wrote is read for the same fault
-    Status: open (31 Dec)
-    When: M22-beta, World
+    Spec: test/failure-told.test.ts
+    In: an act that fails
+    Test: is told in words of its own, and never in those of its success
+    Sources: OR-14106 (a blind play of the painted page at 610724d3, 31 December, cold/r6-1231-careful, turn 25)
+    Status: closed (31 Dec): the search over the bone-house wall says first that nothing hidden was found. All 737 failures
+      written in data/situations and data/adventures were read for the same fault: 28 were mended, and one act that had
+      no words for its failure was given them. The spec holds that each has words of its own; whether they are plain is
+      for a reader, and no check guesses at it

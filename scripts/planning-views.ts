@@ -11,14 +11,18 @@ import { RegisterTickets, type Row } from './register-tickets';
 //   the active queue: what is being worked on, at most ten blockers and three platform items; an urgent defect
 //     (a blank row, an act that lies, a softlock, lost state) displaces one, never waits.
 // Declared in doc/architecture/mission-22/planning.json; read from the two registers (doc/architecture/registers.md):
-// the gate counts the buglist's defects; a member moved to a feature file as a wanted scenario is counted beside it,
-// never in it; a queued item is a defect of the buglist or a wanted scenario, each with an owner and an acceptance.
+// the gate counts the defects, the buglist's and the scenarios tagged so (five of 31 December stood in no count); a
+// member that is a wanted thing is counted beside it, never in it; a queued item is a defect or a wanted scenario, each
+// with an owner and an acceptance.
 //   bun scripts/planning-views.ts
 export interface Queued { id: string; owner: string; accept: string }
 export interface Urgent { id: string; why: string; displaced?: string }
+// Who is building what now, in plain words, and the row it is for (scripts/support health prints them).
+export interface Building { who: string; what: string; row?: string }
 export interface Planning {
   slice: { name: string; since: string; scope: string; members: string[]; outside: Record<string, string> };
-  active: { limits: { blockers: number; platform: number }; blockers: Queued[]; platform: Queued[]; urgent: Urgent[] };
+  active: { limits: { blockers: number; platform: number }; blockers: Queued[]; platform: Queued[]; urgent: Urgent[];
+    building?: Building[] };
 }
 export class PlanningViews {
   static readonly file = 'doc/architecture/mission-22/planning.json';
@@ -29,12 +33,14 @@ export class PlanningViews {
   static rows(): Map<string, Row> {
     return new Map(RegisterTickets.every().map(r => [r.id, r]));
   }
+  // A row of the buglist, or a scenario of a feature file tagged so.
+  static defect(r: Row | undefined): boolean { return !!r && (!r.wanted || r.kind === 'defect'); }
   static live(r: Row | undefined): boolean { return !!r && RegisterTickets.live.includes(r.state); }
   // What is wrong with the views as declared: each a sentence; none means they hold.
   static faults(p: Planning = this.planning(), rows: Map<string, Row> = this.rows()): string[] {
     const members = new Set(p.slice.members), outside = p.slice.outside, out: string[] = [];
     for (const r of rows.values()) {
-      if (this.live(r) && !r.wanted && this.gate.includes(r.pri) && !members.has(r.id) && !(r.id in outside)) {
+      if (this.live(r) && this.defect(r) && this.gate.includes(r.pri) && !members.has(r.id) && !(r.id in outside)) {
         out.push(`${r.id} is a live ${r.pri} and neither in the slice nor said to be outside it`);
       }
     }
@@ -64,18 +70,18 @@ export class PlanningViews {
     }
     return out;
   }
-  // The views, said: the registers' counts, the slice's gate as the buglist's live over declared (its wanted
-  // scenarios beside it), the queue against its limits.
+  // The views, said: the registers' counts, the slice's gate as the defects live over declared (its wanted
+  // things beside it), the queue against its limits.
   static said(p: Planning = this.planning(), rows: Map<string, Row> = this.rows()): string[] {
     const all = [...rows.values()], live = all.filter(r => this.live(r)), bugs = live.filter(r => !r.wanted);
-    const gated = bugs.filter(r => this.gate.includes(r.pri));
-    const declared = p.slice.members.map(id => rows.get(id)), wanted = declared.filter(r => r?.wanted);
-    const members = declared.filter(r => !r?.wanted);
+    const gated = live.filter(r => this.defect(r) && this.gate.includes(r.pri));
+    const declared = p.slice.members.map(id => rows.get(id)), wanted = declared.filter(r => r && !this.defect(r));
+    const members = declared.filter(r => !r || this.defect(r));
     const open = members.filter(r => this.live(r) && this.gate.includes(r!.pri));
     const lowered = members.filter(r => this.live(r) && !this.gate.includes(r!.pri));
     return [
-      `The buglist: ${bugs.length} live, ${gated.length} P0/P1; the feature files: ${live.length - bugs.length} wanted `
-        + `scenarios (${all.length} rows in all, the record's with them; not a target)`,
+      `The buglist: ${bugs.length} live; defects at P0/P1, there and in the feature files: ${gated.length}; `
+        + `the feature files: ${live.length - bugs.length} live scenarios (${all.length} rows in all, the record's with them; not a target)`,
       `${p.slice.name} (since ${p.slice.since}): ${open.length} / ${members.length} P0/P1 rows live`,
       `  scope: ${p.slice.scope}`,
       ...open.map(r => `  ${r!.id} ${r!.pri} ${r!.state}: ${r!.what.slice(0, 90)}`),

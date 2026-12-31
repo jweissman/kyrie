@@ -23,6 +23,8 @@ export interface Row {
   // Said by the row's own file: its capability (the buglist's column, a feature file's name), its kind (a feature
   // file's tag), and the feature file a wanted or met scenario stands in.
   capability?: string; kind?: 'defect' | 'requirement' | 'direction'; wanted?: string; when?: string;
+  // A scenario's title, the short words for it.
+  title?: string;
 }
 export interface Feature { id: string; name: string; paths: string[]; specs: string[] }
 export interface Map { features: Feature[]; byPrefix: Record<string, string>; textFirst: string[];
@@ -120,11 +122,12 @@ export class RegisterTickets {
       capability: f.capability, wanted: f.path })));
   }
   // What a scenario says of itself, as a row: met, it is closed by the specs that prove it.
-  static scenario(s: Scenario): Pick<Row, 'id' | 'what' | 'status' | 'pri' | 'state' | 'kind' | 'when' | 'readiness'> {
+  static scenario(s: Scenario): Pick<Row, 'id' | 'what' | 'status' | 'pri' | 'state' | 'kind' | 'when' | 'readiness'
+  | 'title'> {
     const said = [s.fields.Status ?? 'open', s.fields.How].filter(Boolean).join(': ');
     const met = FeatureFiles.met(s), status = met ? `met: ${this.proving(s)}` : said;
     const state: State = met ? 'closed' : s.deferred ? 'deferred' : 'open', what = s.fields.Wanted ?? s.title;
-    return { id: s.id!, what, status, pri: s.pri ?? '', state, ...s.kind ? { kind: s.kind } : {},
+    return { id: s.id!, title: s.title, what, status, pri: s.pri ?? '', state, ...s.kind ? { kind: s.kind } : {},
       ...s.fields.When ? { when: s.fields.When } : {},
       ...this.live.includes(state) ? { readiness: this.readiness({ what, status, state }) } : {} };
   }

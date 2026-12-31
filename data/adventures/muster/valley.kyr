@@ -6,11 +6,11 @@ Module muster "The Long Muster's Road" {
   }
   Action count_with_hobbe "Stand beside him and count aloud with him, for an hour" at tally_yard before hobbe {
     Requires not hobbeFreed(actor) and not hobbeShut(actor).
-    Time 6.
-    Resolve check(actor, persuasion, dc_hard).
+    Time 6. Resolve check(actor, persuasion, dc_hard).
     On success { Assert hobbeFreed(actor). Assert knows(actor, gold_known). }
     On failure { Assert hobbeShut(actor). }
     Result "You stand by him on the flag and say the numbers with him, an hour of them, and the clerk marks both of you. The words go flat. Somewhere in the second half-hour his voice breaks off on 'Two hundred and forty' and he says, still counting, low enough to be an accident: 'Under the vine-house floor. My father's father's father's. The Hearth never sold it, the Hearth saved it. Don't let the Eagles have it till they've learned to say sorry.' 'Two hundred and forty-one.'".
+    Otherwise "You lose the count before the half-hour, and he does not. He turns his shoulder to you, and goes on, a little louder.".
   }
   Action pay_hobbe_fine "Pay the clerk Hobbe Quarry's fine, thirty coin" at tally_yard before hobbe {
     Requires quantity(actor, gold) >= 30 and not hobbeFreed(actor).

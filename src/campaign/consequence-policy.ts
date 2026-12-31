@@ -112,7 +112,8 @@ const silent = ['canTrain', 'relieves', 'untilTurn', 'dice', 'watch', 'untilDark
   // coin has been shared out, that they have raised it, where they were asked along and that they are on their way back
   // there, and that one left waiting waits no longer. Each is told in words by the act or the rule that made it so (the
   // hiring, the share as coin comes in, the week out), and stands on their page after (CompanyTerms).
-  'hiredUntil', 'hiredAt', 'onShare', 'raisedShare', 'shareDue', 'shareOf', 'purseShared', 'goesBack', 'waitsHere',
+  'hiredUntil', 'weekOut', 'hiredAt', 'onShare', 'raisedShare', 'shareDue', 'shareOf', 'purseShared', 'goesBack',
+  'waitsHere',
   // Marks taken off once what they waited on is done (OR-9563): a pile gathered to its last (belongings.kyr),
   // lights bought off a shelf (services.kyr's litFor) or carried again (its unprovided), a rest's meal reckoned
   // (care.kyr's rested), and a band's waiting or forewarning ended with the band or the company's going
