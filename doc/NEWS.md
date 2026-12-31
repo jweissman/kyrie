@@ -319,6 +319,8 @@ All of it, batch by batch, is in [the news of r5](architecture/mission-22/beta/n
   taken in first. The second, the way into the country, is the slow one on two worlds of three.
 - **A week's count of defects takes in the feature files' own** (OR-14080), and seven old closings name the spec that proves them.
 - **The instructions are held under 200 lines** (DR-679), and a weekly page of the numbers is to come (DR-680).
+- **The language's pages say which rules are read again** (OR-14101): each once, and only those that settle until none fires.
+- **Haystack's shadow takes hs 0.7.6**, and one screen that says how things stand is shaped and next to be built (DR-681).
 
 ## Next to land
 
