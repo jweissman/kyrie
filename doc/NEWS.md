@@ -309,6 +309,12 @@ All of it, batch by batch, is in [the news of r5](architecture/mission-22/beta/n
 - **Lives that several specs each drew are drawn once** (OR-13824), and a life begun again is held to the life drawn; a
   campaign is linted by the night's lint, and no more by its own spec as well.
 - **The rules asked again over the golden walk are fewer** (OR-13859): 3,252, from 3,275.
+- **No page of a place has more than four rows, whichever page it is** (DR-267): the turn to the next is the fourth of them, and
+  whoever gave it their place is asked the same question there, at one press (OR-2324). A talk and a counter are composed as
+  the place is (OR-13765).
+- **Every way of getting one lock open is behind one row that names its door** (OR-13762), and somebody dying is told of on
+  every page there (OR-13859).
+- **Village people look like village people** (OR-13768): velvet, furs and jewels are for whoever is said to be rich or of the court.
 
 ## Next to land
 
