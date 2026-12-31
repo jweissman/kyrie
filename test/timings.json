@@ -2565,8 +2565,6 @@
     "test/small/combat-alone.test.ts": 2600,
     "test/woods-traveller.test.ts": 3895,
     "test/wrongboat-public-verse.test.ts": 16996,
-    "test/no-throw-s0.test.ts": 602687,
-    "test/no-throw-s4.test.ts": 798270,
     "data/adventures/let-one-remember/specs": 2866,
     "test/small/a-bout-fall-stands.test.ts": 923,
     "test/small/adventures-raised.test.ts": 465,
@@ -3230,6 +3228,7 @@
     "test/academies-stood.test.ts": 33000,
     "test/at-once-a1.test.ts": 70000,
     "test/at-once-kite.test.ts": 100000,
-    "test/at-once-s0.test.ts": 50000
+    "test/at-once-s0.test.ts": 50000,
+    "test/no-throw.test.ts": 680000
   }
 }

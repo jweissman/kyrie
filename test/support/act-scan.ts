@@ -25,6 +25,8 @@ export interface ScanFound { kind: 'collided' | 'pruned' | 'thrown' | 'idle'; at
 // before the wait that settles the world as after it.
 export interface Scanned { found: ScanFound[]; places: number; offered: number; performed: number; means: string[];
   gone: string[];
+  // Every kind of act offered (its schema), and how many of them were passed by as performed elsewhere already.
+  kinds: string[]; passed: number;
   // The slowest acts performed, for the scan's own time (not a finding).
   slowest: { at: string; act: string; ms: number }[] }
 type Tally = Pick<Scanned, 'found' | 'slowest'>;
@@ -79,8 +81,10 @@ export class ActScan {
   static places(j: Journey): string[] {
     return j.campaign.world.module.entities.filter(e => e.type === 'place').map(e => e.id);
   }
-  // The scan of these places (all, by default): presented at each, then each distinct act performed once.
-  static async scan(j: Journey, places = this.places(j), perform = true): Promise<Scanned> {
+  // The scan of these places (all, by default): presented at each, then each distinct act performed once, but those of
+  // a kind done already on another world (done).
+  static async scan(j: Journey, places = this.places(j), perform = true, done: ReadonlySet<string> = new Set()):
+    Promise<Scanned> {
     PlayCensus.strict = false;
     const found: ScanFound[] = [], kinds: Kinds = new Map(), means = this.means(j);
     for (const kind of means) { j.give(kind); }
@@ -98,11 +102,13 @@ export class ActScan {
           }
         }
       }
-      const slowest: Scanned['slowest'] = [];
+      const slowest: Scanned['slowest'] = [], all = [...kinds.keys()];
+      const passed = all.filter(k => done.has(k));
+      passed.forEach(k => kinds.delete(k));
       const gone = perform ? await this.performed(j, places[0]!, kinds, { found, slowest }) : [];
       slowest.sort((a, b) => b.ms - a.ms).splice(8);
       return { found, places: places.length, offered, performed: perform ? kinds.size - gone.length : 0, means, gone,
-        slowest };
+        kinds: all, passed: passed.length, slowest };
     } finally { PlayCensus.strict = undefined; }
   }
   // Each kind performed, the world settled; and one the settling itself ended (the master-at-arms asked for a lesson
