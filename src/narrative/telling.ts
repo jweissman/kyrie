@@ -21,7 +21,7 @@ export class Telling {
   static readonly most = 3;
   private static readonly asks: ReadonlySet<string> = new Set(['address', 'farewell']);
   static readonly turns = '{Actor} turns to you.';
-  // Of one who is dying (bonds.kyr), and does not turn: a boy under a stone of a broken wall had.
+  // Of one with none of the tables' words (noWords), who may be dying: a boy under a stone of a broken wall had turned.
   static readonly looks = '{Actor} looks at you.';
   static readonly authored: Record<string, string> = { join: 'joining', part: 'parting', greet: 'greeting',
     address: 'greeting', farewell: 'farewelling' };
@@ -210,8 +210,8 @@ export class Telling {
     // press of "Talk to Ann" had told nothing at all (Tethys's papercut 6, OR-12297).
     // And one of whom the world says that they have none of the tables' words (noWords), dying or no living person:
     // Hal, under a stone in the vault, had said "Now then! A new face!" to whoever found him. Nor do they greet.
-    const turns = campaign.world.relates('dying') && campaign.world.related('dying', actor).length ? this.looks : this.turns;
-    const wordless = !own && !question && this.wordless(campaign, actor);
+    const quiet = this.wordless(campaign, actor), wordless = !own && !question && quiet;
+    const turns = quiet ? this.looks : this.turns;
     if (wordless && h.kind === 'greet') { return undefined; }
     const turned = h.kind === 'address' && (mine.length > 0 || wordless);
     if (mine.length && !own && !turned) { return undefined; }
