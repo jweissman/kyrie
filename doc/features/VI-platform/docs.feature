@@ -75,6 +75,20 @@ Feature: Documentation and the register
     Test: of a ruling: its title, how it stands, what replaced it, and its words as far as a screen of them
     When: M22-beta, Instruments
 
+  @OR-14087 @P2 @requirement
+  Scenario: Code is read by its name, and not by the page
+    Wanted: Some 80% of what commands print to a helper is .ts source and specs, 37% of all the text comes in prints of over
+      15,000 letters, and 18% of the files printed had been opened already in the same window; the guides are 3 to 7% of
+      what is read | the lead's measure of the day's transcripts, 31 December
+    How: scripts/support outline says what a file holds, a line each; show prints one thing of it whole, found by its name in
+      whatever file it is (scripts/code.ts, the TypeScript parser's reading), and cuts what is over 160 lines
+    Status: closed (31 Dec): src/campaign/module-bundle.ts, 40 KB, is outlined in 4; a name is found and printed in 0.5 to
+      0.8 s, one declared in some two hundred files in 1.7
+    Spec: test/small/code-by-name.test.ts
+    In: the code by name
+    Test: finds one by its whole name, its own, or some words of it, from the comment over it to its end
+    When: M22-beta, Instruments
+
   @OR-14098 @P3 @requirement
   Scenario: A page that has done its work is in the archive, and not in the tree
     Wanted: 588 pages stand under doc/. The two triages of 24 December are 284 KB, and three other pages or fewer name each |

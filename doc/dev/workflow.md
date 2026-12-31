@@ -46,6 +46,9 @@ Use a dated name; the script refuses a path that exists. Remove the worktree onc
 their commits held by a branch or tag), and `--apply` removes them; their branches stay. An idle tree with edits only
 gives back its `node_modules`. `scripts/support help` lists every tool in one word each.
 
+**Read code by its name, not by the page:** `scripts/support outline <file>` says what a file holds, a line each (a spec's
+cases and a module's Kyr among them), and `scripts/support show [<file>] <name>` prints one of them whole, wherever it is.
+
 ### Generated files
 
 [scripts/generated-outputs.json](../../scripts/generated-outputs.json) lists them, in two kinds. What the code reads as
