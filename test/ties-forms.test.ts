@@ -98,8 +98,14 @@ describe('the three forms of a tie', () => {
     const late = await start('debt');
     late.coin(30);
     await ask(late, 'debt');
+    // Seen in the town by day, he is not said to have left it before light; and his return is told (OR-7992).
+    await late.play('=until s1_tie_gone(party)');
+    late.put('party', 's1_green');
+    expect(late.seen()).toMatch(/surveyor's son has gone\. The boy at the stable says he took his mule and a spade\./);
     await late.play('=day 2 9:00');
     expect(holds(late, 'tie_back')).toBe(true);
+    late.put('party', 's1_green');
+    expect(late.seen()).toMatch(/surveyor's son has set out a table/);
     expect(late.campaign.world.test(ModuleWriter.call('at', 't__s1_tie_token', 't__w1'))).toBe(false);
     late.put('party', 'w1');
     expect(late.seen()).toMatch(/turned over/);

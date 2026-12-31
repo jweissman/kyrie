@@ -91,7 +91,7 @@ export class ChoiceGrouping {
     give_valuable: { slot: 'target', param: 'recipient', path: ['Give {gift}'] },
     give_back: { slot: 'target', param: 'owner', path: ['Give {gift} back'] },
     take_out: { slot: 'target', param: 'find', path: ['Take {find} from {box}', 'for {recipient}'] },
-    put_in: { slot: 'target', param: 'box', path: ['Put in', '{cargo}'] },
+    put_in: { slot: 'target', param: 'box', path: ['Put in {cargo}'] },
     search: { slot: 'camp', path: ['Search here'] },
     ...ChoiceTries.rules, ...ArcanaRows.rules, ...FindsRow.sales, ...ServiceRows.rules,
     open_door: { slot: 'target', param: 'door', path: ['Open'] },

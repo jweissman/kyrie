@@ -119,7 +119,7 @@ Module gate "The last sea-gate" {
   // No news of the salt can change which payment is due before the repair.
   Query gateRewardDue(g: group) means mended(party) and not gateClaimed(g).
   Topic claim with reeve "Tell the reeve the sea-gate at Gatesend shuts" when gateRewardDue(actor) and not knows(actor, saltsacks) and not knows(actor, saltwhole) and not knows(actor, saltshared) and not knows(actor, saltlost) once {
-    Says "The reeve counts out thirty crowns on the gatehouse sill. 'The fen owes you. Take my tally north to the Tower of the Scales.'".
+    Says "The reeve counts out thirty crowns. 'The fen owes you. Take my tally north to the Tower of the Scales.'".
     On discuss { Increase quantity(actor, gold) by 30. Assert gateClaimed(actor). Give tally_case to actor. Assert knows(actor, road_north). }
   }
   Topic claim_sacks with reeve "Tell the reeve the sea-gate at Gatesend shuts" when gateRewardDue(actor) and knows(actor, saltsacks) once {

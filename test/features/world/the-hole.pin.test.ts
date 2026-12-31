@@ -53,6 +53,13 @@ ${given}  }
     expect(t.screen.dark).toBeFalsy();
   }, 10000);
 
+  // A light carried is lit by a rule of the pack's: here the pack is no part of the staging, so none is offered above,
+  // in this fragment or in its fellow (OR-2425).
+  it('offers the torch carried beside it, where what is carried is in play', async () => {
+    const t = await Tiny.start(farm(), { horizon: ['conflict', 'belongings'] });
+    expect(t.glance.acts.map(a => a.label)).toEqual(['Light a torch', 'Put your eye to the gap in the hurdle']);
+  }, 10000);
+
   it('by the light holds five things, one for each promise, each grounded, the way out gold once taken up', async () => {
     const t = await start();
     await t.play('Put your eye to the gap in the hurdle');

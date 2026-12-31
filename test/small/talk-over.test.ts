@@ -78,10 +78,14 @@ describe('somebody asked again, the talk over', () => {
 });
 describe('the rows of a talk', () => {
   it('turn to the place on every page, and lead on from her where one has a row to spare', async () => {
-    const away = TalkQuestion.away.label, two = await Talk.with(road), three = await Talk.with(`${road} ${third}`);
-    const on = Talk.question(two).talk!.onward!;
+    const out = `${road} Objective out when not been(party, lane) toward lane "Go out to the lane.".`;
+    const two = (await Talk.with(out)).follow('out'), three = await Talk.with(`${road} ${third}`);
+    const away = TalkQuestion.away.label, asked = Talk.question(two).talk!, on = asked.onward!;
+    // Where nothing said in it bears on the aim followed, the gold is on the way on while it lasts (OR-7914).
+    expect(asked.rows.map(r => (asked.marks[r.id] ?? []).some(m => m.witnesses.some(w =>
+      w.aspects.includes('undertaking'))))).toEqual([false, false, true]);
     expect(Talk.rows(two)).toEqual(['Ask about the well', 'Ask about the road', on.label]);
-    expect(Talk.rows(three)).toEqual(['Ask about the well', 'Ask about the road', 'Ask about the mill', on.label]);
+    expect(Talk.rows(three)).toEqual(['Ask about the well', 'Ask about the road', 'Ask about the mill', 'Knock on the crate']);
     const five = await Talk.with(`${road} ${third} ${more('fair')} ${more('ford')}`);
     expect([0, 1].map(p => Talk.rows(five, p).at(-1))).toEqual(['Something else…', 'Something else…']);
     expect(Talk.rows(five)).toHaveLength(4);

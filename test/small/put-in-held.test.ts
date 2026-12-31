@@ -2,6 +2,7 @@ import { describe, expect, it } from 'bun:test';
 import { Tiny } from '../support/tiny';
 import { Glanced } from '../support/glanced';
 import { QuestionMenu } from '../../src/frame/question-menu';
+import { Journey } from '../../src/session/journey';
 import { Doable } from '../../src/presentation/doable';
 
 // At a casket, a "Put in X" for every thing carried (nineteen at the bone hall's casket: the RL1 cold round, T216, and
@@ -30,5 +31,8 @@ describe('what can be put in a casket', () => {
     const put = Doable.of(t.glance, t.screen).find(r => /^put_in\([^,]*torch,t__casket\)$/.test(r.id))!;
     await t.perform(put.id);
     expect(t.world.test({ kind: 'call', name: 'inside', args: [/^put_in\(([^,]+),/.exec(put.id)![1]!, 't__casket'] })).toBe(true);
+    // Said in one breath, with an article or none: her mail had been "Put in — Ring mail" (OR-2964).
+    const said = Journey.listed(t.screen).map(c => c.label).filter(l => /^Put in/.test(l));
+    expect(said).toContain('Put in ring mail'); expect(said.filter(l => / — /.test(l))).toEqual([]);
   });
 });

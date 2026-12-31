@@ -67,4 +67,26 @@ describe('a way out, by its name', () => {
     const page = ChoiceList.ways(ScreenModel.build(t.campaign).exits).choices.map(c => c.label);
     expect(page).toContain('To open fields south of Reave by the road, half an hour out');
   });
+  // Inside a site each way says the room it goes to, and none the site's own name or the way's (NM-11: a door inside
+  // Lunalac had been "Lunalac", another "toward Out to Lunalac"); and the site's plan has the same rooms.
+  it('says the room it goes to inside a site, never the site or the way itself', async () => {
+    const t = await Tiny.start(`
+      Place hollow "the hollow" is region.
+      Place mound "Lunalac" is site.
+      Place gate "the gate-passage" is room within mound underground.
+      Place pillared "the pillared hall" is room within mound underground.
+      Place stair "the long stair" is room within mound underground.
+      Passage cut "the cut in the bank" is path between hollow and gate.
+      Passage arch "the broken arch" is passage between gate and pillared.
+      Passage slab "the speaking door" is door between pillared and stair.
+      Company party "You" of 1 at gate.
+      Goal false.`, { horizon: [] });
+    const ways = () => ChoiceList.ways(ScreenModel.build(t.campaign).exits).choices.map(c => c.label);
+    expect(ways()).toEqual(['To the pillared hall', 'To the hollow']);
+    await t.play('To the pillared hall');
+    expect(ways()).toEqual(['To the gate-passage', 'To the long stair']);
+    const { name, cells } = ScreenModel.build(t.campaign).plan!;
+    expect([name, cells.map(c => c.name).sort()]).toEqual(['Lunalac',
+      ['the gate-passage', 'the hollow', 'the long stair', 'the pillared hall']]);
+  });
 });

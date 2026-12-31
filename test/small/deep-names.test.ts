@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'bun:test';
 import { readdirSync, readFileSync } from 'node:fs';
 import { DeepPurposes } from '../../src/world/deep/deep-purposes';
+import { WoodsCounsel } from '../../src/world/deep/woods-counsel';
 import { RegionLand } from '../../src/world/region-land';
 
 // Whoever a deep site's dead are heard to quote is no near-namesake of the golden route's people (cold play 4,
@@ -46,5 +47,21 @@ describe('a deep\'s rooms', () => {
       .flatMap(r => (r.names ?? []).map(name => ({ art, name }))));
     expect(rooms.length).toBeGreaterThan(20);
     expect(rooms.filter(r => hearts.has(r.name))).toEqual([]);
+  });
+});
+
+// The priest's counsel is of what lies past a level, and some levels are called by where they are: "Past under the
+// halls it is worse" (OR-2506).
+describe('a deep\'s levels, in the priest\'s counsel', () => {
+  it('are said as places', () => {
+    const names = Object.values(DeepPurposes.all).flatMap(p => p.levels.flatMap(l => l.names));
+    expect(names).toContain('under the halls');
+    const levels = names.map((name, index) => ({ id: `l${index}`, name, index }));
+    const bands = levels.map(l => ({ level: l.index, room: '', species: 'bones', keeps: true }));
+    const plan = { layout: { levels }, content: [], bands };
+    const said = WoodsCounsel.lines({ t: 's', w: 's_ud', priest: 'keeper' }, plan as never,
+      () => [{ kind: 'reduction', unless: ['bludgeoning'] }]).join('\n');
+    expect(said).toContain('Past the rooms under the halls it is worse');
+    expect(said).not.toMatch(/\b[Pp]ast (under|below|beneath) /);
   });
 });

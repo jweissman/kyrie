@@ -28,10 +28,13 @@ export class WoodsCounsel {
       const above = depths[i]!, wants = [...d.wants];
       if (!wants.length) { return []; }
       const id = `${at.w}_counsel_${i + 2}`;
-      return KyrTemplates.group(this.template, 'counsel', { id, priest: at.priest, above: above.name, level: above.id,
+      return KyrTemplates.group(this.template, 'counsel', { id, priest: at.priest, above: this.placed(above.name), level: above.id,
         wants: wants.map(w => this.said[w]).join(' ') }, 'deep woods');
     });
   }
+  // A level as it is said after "past": one called by where it is ("under the halls") is the rooms there (OR-2506: the
+  // keeper had said "Past under the halls it is worse").
+  static placed(name: string): string { return /^(under|below|beneath) /.test(name) ? `the rooms ${name}` : name; }
   // The deep place's levels in order, each with what its dwellers and the ways between its rooms want, in the order its
   // rooms are come to; its keeper and its warden after them. Not those still in the workings beyond.
   static depths(plan: DeepPlan, defenses: (species: string) => Defense[]): Depth[] {

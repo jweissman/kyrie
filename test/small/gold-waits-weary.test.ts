@@ -52,6 +52,19 @@ describe('an aim whose every act is refused now', () => {
     expect(t.gold.map(a => a.label)).toEqual(['To the inn, for a bed']);
     expect(t.glance.need).toContain(AimWaits.light);
   }, 30000);
+  // Two acts would further it and one can be had: the wood is split at the house while the store's hire is refused,
+  // where the gold had gone to the store and to nothing (OR-13940).
+  it('leads to the other act that furthers it, where that one can be done now', async () => {
+    const wood = town.replace('Goal false.', `Place house "the house" is room within town indoors.
+      Passage house_door "the house's door" is door between yard and house.
+      Action split(actor: group, site: place) "Split wood" {
+        Requires able(actor) and at(actor, site) and at(actor, house). Time 2. On success { Increase wages(actor) by 1. } Result "It is stacked.". }
+      Goal false.`);
+    const t = assert((await Tiny.start(wood, { horizon: ['services', 'needs'] })).follow('living'), 'dark');
+    expect(t.gold.map(a => a.label)).toEqual(['To the house']);
+    await t.play('To the house');
+    expect(t.gold.map(a => a.label)).toEqual(['Split wood']);
+  }, 30000);
 // What would further it is done where only somebody brings the company, and they do it by day alone: the aim waits for
 // the light, as if the act were barred itself (OR-11317; Wrayford's hanged men, cut down on the leads the sergeant
 // walks a mourner up to). Its place had led, and round it everything not yet seen.

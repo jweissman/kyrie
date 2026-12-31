@@ -55,7 +55,8 @@ describe('a job taken up', () => {
     expect(Undertakings.followed(c)?.id).toBe('standing__living');
     expect(told(t)).toContain('An aim to take up: Clear the rats out of the corn-store.');
     await t.play('Take your leave');
-    expect(t.glance.acts.map(a => a.command)).toContain('follow:standing__rats_job_aim');
+    // Among the four, so that the job said is never one to be looked for (OR-8026).
+    expect(t.glance.acts.slice(0, 4).map(a => a.command)).toContain('follow:standing__rats_job_aim');
   }, 30000);
   it('is followed, the gold on its way, and the aim it was taken over is followed again once it is done', async () => {
     const t = await start(), c = t.campaign;

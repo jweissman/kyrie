@@ -57,6 +57,20 @@ describe('a row says what it does', () => {
       said(await r.ask(JSON.stringify({ act: next.id })));
     }
   });
+  // And whoever has something to say can be turned to, and all they have be asked: in the oubliette an act of
+  // Wenna's led the page, and the rest of her questions were out of the runner's reach (OR-7917).
+  it('offers a talk with everybody who has something to say, and in it all they have', async () => {
+    const led = yard.replace(/says Wat\."\./, '$& On discuss { Assert knows(party, rain). }')
+      .replace('Goal false.', `Entity rain: fact "It will rain by noon.".
+        Topic mill with wat "Ask Wat about the mill" when true { Says "'It has no stone,' says Wat.". }
+        Topic trade with factor "Ask the factor about the trade" when true { Says "'Slow,' says the factor.". }
+        Objective dry when not knows(party, rain) until knows(party, rain) "Hear if it will rain.".`);
+    const r = new Runner((await start(led)).follow('dry').session), first = r.said();
+    expect(first.offer.primary[0]).toMatchObject({ id: 't__wat#talk', does: 't__weather' });
+    expect(rows(first).map(o => o.id)).toContain('t__factor#talk');
+    const his = said(await r.ask(JSON.stringify({ act: 't__wat#talk' })));
+    expect(rows(his).map(o => RunnerOffer.act(o))).toContain('t__mill');
+  });
   // The row that sells says the sale, and doing it sells: the purse up by the factor's price, the crown gone. Called by
   // the opener's words alone ("Talk to the factor"), it would fail here.
   it('calls a sale by the sale\'s words', async () => {
