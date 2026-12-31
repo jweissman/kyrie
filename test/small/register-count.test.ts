@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'bun:test';
+import { DefectTurnover } from '../../scripts/health/turnover';
 import { RegisterState } from '../../scripts/register-state';
 import { RegisterTickets } from '../../scripts/register-tickets';
 
@@ -31,5 +32,23 @@ describe('the register counts every row', () => {
       .toEqual([['ZZ-01', 'open'], ['ZZ-01b', 'closed']]);
     expect(RegisterTickets.rows(table).map(r => [r.id, r.state, r.pri]))
       .toEqual([['ZZ-01', 'open', ''], ['ZZ-01b', 'closed', '']]);
+  });
+  // The defects there were, apart from the defects just found (OR-13930): one total had hidden that of 367 two were
+  // closed, while 83 of 89 new ones were.
+  it('counts a week\'s defects by what became of those there were, and of those found in it', () => {
+    const table = (rows: Record<string, string>) => ['| id | what | status | pri |', '|---|---|---|---|',
+      ...Object.entries(rows).map(([id, status]) => `| ${id} | a | ${status} | P2 |`)].join('\n');
+    const proof = 'closed: test/small/register-count', past = table({ 'ZZ-00': proof });
+    const week = (last: Record<string, string>, record = past) => DefectTurnover.count([
+      DefectTurnover.read(table({ 'ZZ-01': 'open', 'ZZ-02': 'open', 'ZZ-03': proof, 'ZZ-04': 'open' }), past),
+      DefectTurnover.read(table({ 'ZZ-01': 'open', 'ZZ-02': 'open', 'ZZ-03': proof, 'ZZ-04': 'open', 'ZZ-05': 'open' }),
+        past), DefectTurnover.read(table(last), record)]);
+    // One closed and gone to the record, one a duplicate, one opened again; of two found, one mended.
+    expect(week({ 'ZZ-01': 'open', 'ZZ-03': 'open', 'ZZ-04': 'duplicate of ZZ-01', 'ZZ-05': proof, 'ZZ-06': 'open' },
+      table({ 'ZZ-00': proof, 'ZZ-02': proof }))).toEqual({ open: 3, closed: ['ZZ-02'], found: ['ZZ-05', 'ZZ-06'],
+      mended: ['ZZ-05'], aside: ['ZZ-04'], again: ['ZZ-03'], left: 3, unproved: [] });
+    // And fails where one is closed with no spec named, or by one that is not there.
+    expect(week({ 'ZZ-01': 'closed: seen to be gone', 'ZZ-02': 'closed: test/small/no-such-spec', 'ZZ-03': proof,
+      'ZZ-04': 'open' }).unproved).toEqual(['ZZ-01', 'ZZ-02']);
   });
 });

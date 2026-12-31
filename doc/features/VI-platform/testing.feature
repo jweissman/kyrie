@@ -1342,10 +1342,21 @@ Feature: Testing instruments
     Wanted: Between 28 and 30 December, of 89 newly filed 83 were mended, and of 367 that were there before, two. One
       total hides it. Each week says: open at its start; of those, closed; newly found; of those, mended; opened
       again; and left | the owner, 30 December (asks/2026-12-30-defects-by-cause.md, DR-639)
-    How: read from the register at the week's first commit, by scripts/planning-instruments.ts, shown to fail on a
-      register where a row is closed with no spec named. With it, a cause is a row and its defects wait on it
-      (register-kinds.json, blockedBy). First use: every row older than a week whose files were mended since is played
-      again on main; fifteen to begin with, OR-11361 the first
+    Spec: test/small/register-count.test.ts
+    Test: counts a week's defects by what became of those there were, and of those found in it
+    Status: closed (30 Dec, old-defects-1230): `bun scripts/planning-instruments.ts turnover [--week=<its Monday>]`
+      (scripts/health/turnover.ts), read from the register in git; it fails, and names the row, where one is closed with
+      no spec named. A cause is a row and its defects wait on it (register-kinds.json, blockedBy). First use: some
+      thirty of the old rows played again; the rest are OR-13948
+    When: M22-beta, Instruments
+
+  @OR-13948 @P2 @requirement
+  Scenario: Every old defect whose files were mended since is played again
+    Wanted: A row still open that no longer happens misleads whoever plans. Of some thirty tried on 30 December, more than
+      a third were gone or were mended in a line | split from OR-13930 (old-defects-1230)
+    How: `bun scripts/register-tickets.ts --touching <file>` for a landing's files, and `git log` for the files a row
+      names. Acceptance: every defect older than a week, but for those waiting on a cause, closed on a spec or with a
+      reproduction not older than its files' last mend
     Status: open (30 Dec)
     When: M22-beta, Instruments
 

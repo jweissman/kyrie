@@ -511,7 +511,7 @@ exist, or on a file that is not in key order. It merges by key; the merge driver
 
 ```sh
 bun scripts/planning-views.ts                       # registers, the slice's gate, the active queue
-bun scripts/planning-instruments.ts defects|atlas|roadmap|trend|next|exit|dividend|health [--no-record]
+bun scripts/planning-instruments.ts defects|atlas|roadmap|trend|turnover|next|exit|dividend|health [--no-record]
 bun scripts/haystack.ts verify                      # planning · proofs · census · ratchets (in check:fast)
 scripts/support health                              # the health page, instant
 bun scripts/health/tracks.ts                        # the language, expressivity and maturity tracks, read now

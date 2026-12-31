@@ -15,8 +15,10 @@
 //             levels (scripts/health/exit.ts; --write: doc/architecture/mission-22/beta/exit.md).
 //   dividend: the creative dividend (OR-9516): the share of creative commits that touch no native code, by week and
 //             by kind of material (scripts/health/dividend.ts; --weeks=N). Reported, never a gate.
-//   bun scripts/planning-instruments.ts [defects|atlas|roadmap|trend|next|dividend [--weeks=N]|exit [--write]
-//     |health [--no-record] [--full | --sources]]
+//   turnover: a week's defects, those there were counted apart from those just found (OR-13930; --week=<its Monday>;
+//             scripts/health/turnover.ts). It fails where one was closed with no spec named.
+//   bun scripts/planning-instruments.ts [defects|atlas|roadmap|trend|turnover [--week=…]|next|dividend [--weeks=N]
+//     |exit [--write]|health [--no-record] [--full | --sources]]
 import { execSync } from 'node:child_process';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
@@ -111,6 +113,7 @@ export class PlanningInstruments {
     if (view === 'dividend') {
       return (await import('./health/dividend')).CreativeDividend.run(RegisterTickets.root, args);
     }
+    if (view === 'turnover') { return (await import('./health/turnover')).DefectTurnover.run(args); }
     if (view === 'exit') { return (await import('./health/exit')).MissionExit.run(args.includes('--write')); }
     if (view === 'health') {
       const { HealthReport } = await import('./health/report');
@@ -124,7 +127,7 @@ export class PlanningInstruments {
     const rows = this.placed();
     const out = view === 'defects' ? this.defects(rows) : view === 'atlas' ? this.atlas(rows)
       : view === 'roadmap' ? this.roadmap(rows) : view === 'next' ? this.next(rows) : undefined;
-    if (!out) { console.error(`no view ${view}: defects, atlas, roadmap, trend, next, dividend, exit, health`); return 1; }
+    if (!out) { console.error(`no view ${view}: defects, atlas, roadmap, trend, turnover, next, dividend, exit, health`); return 1; }
     if (view === 'next') {
       const { HealthRead } = await import('./health/read'), { HealthReport } = await import('./health/report');
       const today = new Date().toISOString().slice(0, 10);
