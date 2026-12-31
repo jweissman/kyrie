@@ -36,7 +36,7 @@ export class Outmatched {
     if (Recourses.alone(campaign)) { return undefined; }
     const now = PlayerRevision.of(campaign), here = Knowing.here(campaign) ?? '';
     const dear = now.reading('dear', () => Recourses.dear(campaign, new Acquaintance(now, here)));
-    const at = dear && dear.at !== here ? `, at ${CompanySenses.label(campaign, dear.at)},` : '';
+    const at = dear && !dear.gone && dear.at !== here ? `, at ${CompanySenses.label(campaign, dear.at)},` : '';
     return dear && `Your aim waits: ${this.called(campaign, dear.who)}${at} wants ${dear.hire} coin to come.`;
   }
   // Whether a band the aim names, or that stands where it names, is beyond the company as it stands, allies and all
@@ -78,17 +78,20 @@ export class Outmatched {
   // With nobody to be had for the coin they have, whoever would go for more, where they are, and their price.
   static need(campaign: CampaignView, { why: for_, hand, dear }: Recourse): string {
     if (dear) {
-      return `Your aim's fight is beyond you alone. ${this.called(campaign, dear.who)}, at `
-        + `${CompanySenses.label(campaign, dear.at)}, would go with you for ${dear.hire} coin: more than you have.`;
+      const at = dear.gone ? '' : `, at ${CompanySenses.label(campaign, dear.at)},`;
+      return `Your aim's fight is beyond you alone. ${this.called(campaign, dear.who)}${at} would go with you for `
+        + `${dear.hire} coin: more than you have.`;
     }
     const alone = Recourses.alone(campaign), why = for_ === 'before' ? 'Before you go in alone,'
       : for_ === 'better' ? `Your aim's fight would go better with ${alone ? 'someone' : 'one more'} beside you:`
       : `Your aim's fight is beyond ${alone ? 'you alone' : 'the company as it is'}:`;
-    return `${why} ${this.asked(campaign, hand!.who)}`;
+    return `${why} ${this.asked(campaign, hand!)}`;
   }
   // Who to take along, and where, said as a need ("ask Arlen, at the taproom of the Laughing Flame, to go with you"):
   // where the company knows them to be (OR-881); by no name, where they were only heard in the dark (Strangers).
-  static asked(campaign: CampaignView, who: string): string {
+  // Gone from there, they are not named: whoever is there is asked instead (Hand.gone).
+  static asked(campaign: CampaignView, { who, at: there, gone }: Hand): string {
+    if (gone) { return `ask at ${CompanySenses.label(campaign, there)} who would go with you.`; }
     const at = CompanyRecall.where(campaign, who);
     return `ask ${this.called(campaign, who)}${at ? `, at ${CompanySenses.label(campaign, at)},` : ''} to go with you.`;
   }
@@ -105,7 +108,7 @@ export class Outmatched {
     // Nobody warns the company of their own people, nor of themselves (Morrow, asked for his price at the grate, had
     // said "Not on your own" of the fight with Kell, whom he had set on it).
     if (!giver || !bands.some(b => b !== giver && !w.test(ModuleWriter.call('allied', giver, b)))) { return undefined; }
-    const helper = this.hand(campaign);
+    const hand = this.hand(campaign), helper = hand?.gone ? undefined : hand;
     const voice = PresentationResources.voice<{ help: string; here: string; alone: string }>('outmatched');
     // Someone where the company stands is pointed to, never placed (Finnan, in her own house, had said "Thea at
     // Finnan's house is looking for work").

@@ -31,7 +31,8 @@ export class FightHelp {
   // What would help, in words; none where nothing is known to.
   static said(campaign: CampaignView, screen: Screen): string | undefined {
     // Someone who would go along, where the company knows to find them (OR-881).
-    const world = campaign.world, help = Outmatched.hand(campaign), who = help?.who, where = help?.at;
+    const world = campaign.world, hand = Outmatched.hand(campaign), help = hand?.gone ? undefined : hand;
+    const who = help?.who, where = help?.at;
     const back = CompanyRecall.of(campaign).back(screen, () => false).back;
     const place = back && screen.exits.find(e => e.id === back)?.destination.name;
     const voice = PresentationResources.voice<{ light?: string; hand?: string; back?: string; said?: string }>('fight-help');
