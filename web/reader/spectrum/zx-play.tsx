@@ -18,6 +18,7 @@ import { ZxRows, type Depths, type ZxRow } from './zx-rows';
 import { PlaceQuestion } from '../../../src/frame/place-question';
 import type { Question } from '../../../src/frame/talk-question';
 import { StandingRow } from '../../../src/frame/standing-row';
+import { WaysElse } from '../../../src/frame/ways-else';
 import { WayOut } from '../../../src/frame/way-out';
 import { RailMarks } from '../../../src/frame/rail-marks';
 import { MarkAsked } from '../../../src/frame/mark-asked';
@@ -96,7 +97,7 @@ export class ZxPlay {
     const listed = asked ? ZxPlay.listed(frame.question!) : app.menu.choices;
     // What calls for the player before what waits for nobody: the Book's note after all that is told (OR-12269).
     const { came, noted } = Toasts.parted(frame.leaf);
-    const rows = listed.map(c => ZxPlay.row(app, c, { ...asked ? { marks: asked.marks } : {}, depths }));
+    const marks = asked && WaysElse.marks(asked), rows = listed.map(c => ZxPlay.row(app, c, { ...marks ? { marks } : {}, depths }));
     const focus = frame.question?.focus, asking = focus?.kind === 'place' && focus.asking || '';
     const lit = ZxPlay.lit(listed, frame.question);
     // The place's question a page at a time, the engine's (PlaceQuestion: four rows at most, OR-8098): drawn as it is,

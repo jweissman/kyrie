@@ -2,10 +2,11 @@ import { describe, expect, it, spyOn } from 'bun:test';
 import type { Choice } from '../../src/presentation/choice-list';
 import { MenuTree } from '../../src/frame/menu-tree';
 import { PlaceMarks } from '../../src/frame/place-marks';
-import type { PlaceAsked } from '../../src/frame/place-question';
+import { PlaceQuestion, type PlaceAsked } from '../../src/frame/place-question';
 import { PlaceRest } from '../../src/frame/place-rest';
 import { TimeRow } from '../../src/frame/time-row';
 import { GatheredRow } from '../../src/frame/gathered-row';
+import { WaysElse } from '../../src/frame/ways-else';
 import { WaysRow } from '../../src/frame/ways-row';
 import { Tiny } from '../support/tiny';
 
@@ -142,6 +143,23 @@ describe('the ways of a place of more rows than two pages hold', () => {
       past.push(behind.size);
     }
     expect(Math.max(...past)).toBeGreaterThanOrEqual(6);
+  });
+  // In a client that draws no lenses the turn to the rest had been a fifth row (DR-267, OR-13760): that row has it, and
+  // bears what is under both, wherever the ways are few enough to leave it room among four.
+  it('has the turn to the rest on its own page, for a client with no lenses, and never as a fifth row', async () => {
+    const t = await start(green(5, 3)), none = { promoted: [], rest: [] };
+    const glance = { ...t.glance, lenses: { place: none, things: none } };
+    const at = { screen: t.screen, leaf: { ...t.leaf, glance } } as unknown as Tiny;
+    const first = Pages.asked(at, {}), ways = Pages.asked(at, { asking: WaysRow.id }), marks = WaysElse.marks(first);
+    // Yourself is a mark of its own.
+    const drawn = (p: PlaceAsked) => PlaceQuestion.drawn(p).filter(r => r !== p.self);
+    expect(drawn(first)).toEqual(first.rows);
+    expect([first.rows.length, first.rows.some(r => r.id === WaysRow.id)]).toEqual([4, true]);
+    expect(drawn(ways).length).toBeLessThanOrEqual(4);
+    expect(drawn(ways).at(-1)).toEqual(first.lens!);
+    expect(marks[WaysRow.id]).toEqual([...first.marks[WaysRow.id]!, ...first.marks[PlaceQuestion.more]!]);
+    // The page's own rows are the ways alone, as every client that draws the lenses has them.
+    expect(ways.rows.map(r => r.id)).not.toContain(PlaceQuestion.more);
   });
   // A way gone by at a risk is a row for each who could go first, where it would hurt one of them worse than another
   // (goes-first): the roof-garden had been named three times over, and an attic was a page further for it (the life

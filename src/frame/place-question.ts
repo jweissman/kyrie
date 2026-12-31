@@ -18,6 +18,8 @@ import { RestingPage, type Seen } from './resting-page';
 import { RowLit } from './row-lit';
 import { SceneTold } from './scene-told';
 import { WayBack } from './way-back';
+import { WaysElse } from './ways-else';
+import { WaysRow } from './ways-row';
 import { SpeechOwed } from '../presentation/speech-owed';
 import { ThingAsked } from './thing-asked';
 import { TimeRow } from './time-row';
@@ -70,6 +72,8 @@ export interface PlaceAsked {
   // lenses' rest, the question's pages past the four by kind: never among the rows nor a control, drawn by a client
   // with no lenses of its own (the Spectrum, at its rows' foot by the diamond's place, as it lists Yourself).
   lens?: Choice;
+  // The row of the page whose own page that turn stands on, for such a client, and not beside the four (WaysElse).
+  within?: string;
 }
 export interface PersonLens extends Choice { on: boolean }
 // A row of another page of the question, as a client lists it: by its id, its words and its command.
@@ -110,7 +114,7 @@ export class PlaceQuestion {
   // An opener's focus asked in place of the four (OR-1301): the speaking door's riddle said (says), its words and tries
   // the rows, Back to the four; none where the opener is no longer here (answered, the door open), and the four come
   // back.
-  static asking(frame: Asked, id: string, page = 0): PlaceAsked | undefined {
+  static asking(frame: Asked, id: string, at = 0): PlaceAsked | undefined {
     const menu = frame.menu;
     if (!menu || frame.combat) { return undefined; }
     const scene = menu.scene, opener = this.opener(frame, menu, id);
@@ -127,14 +131,14 @@ export class PlaceQuestion {
     // Four at a time, everything counted (OR-9020; doc/design/menu-items.md rules 2 and 3): its words and tries, and
     // More… the fourth where a page follows. The turn is a row of the page, never a control beside it. Back to the four
     // (focus:place) or the page before is no row (WayOut).
-    const asked = this.pager(menu, { pages: this.leaves(rows).map(r => ({ rows: r, label: '' })), page, promoted: 0,
+    const asked = this.pager(menu, { pages: this.leaves(rows).map(r => ({ rows: r, label: '' })), page: at, promoted: 0,
       out: BoxRow.within(id) ? `focus:ask:${BoxRow.within(id)!}` : 'focus:place' });
     const turn = asked.controls.find(c => c.id === this.more);
     const counted = turn ? { ...asked, controls: asked.controls.filter(c => c !== turn),
       rows: [...asked.rows, { ...turn, label: this.further }] } : asked;
     const on = { ...counted.page, at: counted.page.at + 1, of: counted.page.of + 1 };
-    return RowLit.on(this.greyed(frame, { ...counted, page: on,
-      ...says ? { says: this.unsaid(frame, says, scene.subjects) } : {} }));
+    const page = { ...counted, page: on, ...says ? { says: this.unsaid(frame, says, scene.subjects) } : {} };
+    return RowLit.on(this.greyed(frame, id === WaysRow.id ? WaysElse.asked(page, this.asked(frame, 0)) : page));
   }
   // Why nothing can be done with a thing looked at, where nothing can: the marks on a lintel in the old script were
   // looked at and said again, with only Back, and no word that lore would read them (OR-11650).
@@ -192,8 +196,9 @@ export class PlaceQuestion {
   private static asked(frame: Asked, at: number, reserved = 0): PlaceAsked | undefined {
     if (!frame.leaf.glance?.offer || !frame.menu || frame.combat) { return undefined; }
     const page = new RestingPage(frame, frame.menu, reserved), seats = FourSeats.of(page);
-    return this.pager(frame.menu, { ...PlaceRest.pages(page, seats), page: at, promoted: seats.promoted,
+    const asked = this.pager(frame.menu, { ...PlaceRest.pages(page, seats), page: at, promoted: seats.promoted,
       came: page.came, lensed: page.lensed, asks: seats.asks });
+    return at ? asked : WaysElse.first(asked, seats.asks);
   }
   // The question's pages turned by the frame's quiet control (OR-8098; the owner, 9 December: "we should _never_
   // show more than four items, even including 'Back' or 'something else...'"): never a row, and never counted in the
@@ -272,7 +277,7 @@ export class PlaceQuestion {
   // column draws them (the Spectrum); and the turn to the lenses' rest (PlaceAsked.lens) and the person lens after them
   // (OR-8198), as such a client lists them.
   static drawn(place: PlaceAsked): Choice[] {
-    return [...place.rows, ...place.controls, ...place.lens ? [place.lens] : [], ...place.self ? [place.self] : []];
+    return [...place.rows, ...place.controls, ...WaysElse.turn(place), ...place.self ? [place.self] : []];
   }
   // See more, the page turned on: its command and words, as every client offers it apart from the rows (the terminal's
   // next, the runner's page.next), none where no page is after this one.

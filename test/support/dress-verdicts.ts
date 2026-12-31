@@ -89,7 +89,7 @@ export class DressVerdicts {
     both: ['rows', 'page', 'marks', 'controls', 'depths', 'says', 'back', 'self', 'lit'],
     'engine: how the four were reached': ['promoted', 'others'],
     'painted only: a plain heading over each kind on the pages past the four, whose rows say what they are': ['groups'],
-    'spectrum only: the turn to the lenses\' rest, which the painted page has as lenses': ['lens'],
+    'spectrum only: the turn to the lenses\' rest, which the painted page has as lenses': ['lens', 'within'],
   });
   static readonly talk = new ToldFields<TalkAsked>().all({
     both: ['talk', 'dismiss', 'lines', 'rows', 'buys', 'refused', 'marks', 'depths', 'list'],
