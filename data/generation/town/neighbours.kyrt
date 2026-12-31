@@ -357,7 +357,7 @@
   // hands); each two easier for each card of the arcana the company carries, to four.
   Entity {t}_hand: difficulty "her hand". Entity {t}_hands: difficulty "her hands". Entity {t}_plain: difficulty "her hand played straight".
   Entity {t}_thumb: difficulty "her thumb on the pack".
-  Rule {t}_odds when company(?c) and toBeat({t}_hand) != 16 - 2 * min(count(holding(?c, ?k) and arcanum(?k)), 2) - {t}_omen(?c) + {t}_ill(?c) { Set toBeat({t}_hand) to 16 - 2 * min(count(holding(?c, ?k) and arcanum(?k)), 2) - {t}_omen(?c) + {t}_ill(?c). Set toBeat({t}_hands) to 13 - 2 * min(count(holding(?c, ?k) and arcanum(?k)), 2) - {t}_omen(?c) + {t}_ill(?c). Set toBeat({t}_plain) to 10 - 2 * min(count(holding(?c, ?k) and arcanum(?k)), 2) - {t}_omen(?c) + {t}_ill(?c). Set toBeat({t}_thumb) to 10 - 2 * min(count(holding(?c, ?k) and arcanum(?k)), 2) - {t}_omen(?c) + {t}_ill(?c). }
+  Rule {t}_odds when company(?c) and toBeat({t}_hand) != 16 - 2 * min(count(arcanum(?k) and holdsCard(?c, ?k)), 2) - {t}_omen(?c) + {t}_ill(?c) { Set toBeat({t}_hand) to 16 - 2 * min(count(arcanum(?k) and holdsCard(?c, ?k)), 2) - {t}_omen(?c) + {t}_ill(?c). Set toBeat({t}_hands) to 13 - 2 * min(count(arcanum(?k) and holdsCard(?c, ?k)), 2) - {t}_omen(?c) + {t}_ill(?c). Set toBeat({t}_plain) to 10 - 2 * min(count(arcanum(?k) and holdsCard(?c, ?k)), 2) - {t}_omen(?c) + {t}_ill(?c). Set toBeat({t}_thumb) to 10 - 2 * min(count(arcanum(?k) and holdsCard(?c, ?k)), 2) - {t}_omen(?c) + {t}_ill(?c). }
   // The tricks each side has taken (the arcana's, for every client to draw), her leader the Magician.
   Initially Assert cardTable({t}_cards). Initially Assert dealerLeads({t}_cards, face_magician).
   Relation {t}_cards_watched(group). Relation {t}_cards_slipped(group).
