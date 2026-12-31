@@ -332,7 +332,7 @@ Feature: Narration
     When: M22-beta, Instruments
 
   Scenario: A row's subtitle never repeats its words, over every row of the census walks
-    Spec: test/subtitle-census.test.ts
+    Spec: test/thread-census.test.ts
     In: the words under a row across the walks
     Test: say its words again no more often than the ratchet keeps
 

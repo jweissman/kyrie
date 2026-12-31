@@ -28,7 +28,7 @@ export class PlaceFacets {
     // the company has not been there.
     // Of the followed aim's steps, the one the engine says is next (its continuance) where it says one: weary in open
     // fields on the night road to Gatesend, the way west across country and "Set out for Gatesend" had both been gold
-    // on the map (test/one-gold-on-map), as Promotion.gilded keeps the scene's gold on one step.
+    // on the map (test/census-walks), as Promotion.gilded keeps the scene's gold on one step.
     const c = glance?.continuance, next = c && 'witness' in c ? c.witness : undefined;
     const shut = new Set(screen.exits.filter(e => !e.acts.some(a => this.goes(a))).map(e => e.id));
     const following = new Set((glance?.following ?? []).filter(id => !next || id === next
