@@ -4815,7 +4815,8 @@ be beautiful. The lead's calls, which can be taken back:
   under every name are out; the painted page keeps its own. How hurt anyone is is the bar alone to the eye, and the word
   to a reader.
 - **The way out is said once there:** the cross, or the row that goes back; "ESC back" where there is neither. The
-  console line has the hour and the air, and no longer says SCENE or FIGHT.
+  console line says nothing in play: SCENE and FIGHT are out, and since 31 December the day and the weather, which stand
+  on the page of how one stands.
 - **The painted place is one pane in its painting** (31 December, the lead's choice of three drawings, and the Instruments
   builder's calls in it; to be taken back like the rest):
   - the name, what is told and the rows stand on one solid ground in the menu's column, or across the foot of a phone, its

@@ -141,17 +141,18 @@ describe('Interface › The Spectrum\'s frame', () => {
     expect(ZxConsole.rom).not.toMatch(/KYR-1|Sinclair/);
     expect(`${ZxConsole.rom} ${ZxConsole.maker}`).not.toMatch(/sinclair|research ltd|amstrad/i);
     expect(Frame.css).not.toMatch(/@keyframes|animation:/);
-    const html = renderToStaticMarkup(createElement(ZxConsole.Line.Provider, { value: 'DAY 1, 9:40 A.M.' },
+    const html = renderToStaticMarkup(createElement(ZxConsole.Line.Provider, { value: 'LOADING' },
       createElement(ZxScreen.View, { parts: Frame.parts('scene') })));
-    expect(html).toContain('<p class="zx-console" data-region="console"><span class="zx-console-line">DAY 1, 9:40 A.M.</span></p>');
+    expect(html).toContain('<p class="zx-console" data-region="console"><span class="zx-console-line">LOADING</span></p>');
 
   });
   // A template of its own, registered by its file (the tarot's table: the owner, 29 November, "Let's get cards in
   // there"): drawn in play before the Spectrum's own, in the one frame, its kind its id, its body laid out in the box.
   // SCENE, FIGHT, BOOK or PAGE stood there, which the page shows by being it (DR-631).
-  it('says the hour in its console line in play, and never what kind of page it is', () => {
+  // The day stood on all five pages counted and the weather on four (DR-631): both are had on the page of how one stands.
+  it('says nothing in its console line in play, neither the hour nor what kind of page it is', () => {
     const of = (state: object) => ZxConsole.status({ state, shown: {} } as unknown as ReaderApp);
-    expect(of({ phase: 'play', frame: { screen: { clock: 'Day 1, 9:40 a.m.' } } })).toBe('DAY 1, 9:40 A.M.');
+    expect(of({ phase: 'play', frame: { screen: { clock: 'Day 1, 9:40 a.m.' } } })).toBe('');
     expect(of({ phase: 'title' })).toBe('READY');
   });
   it('lets a template of its own be registered, drawn in the one frame with a body of its own', () => {

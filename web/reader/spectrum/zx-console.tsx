@@ -1,13 +1,12 @@
 import { createContext } from 'react';
 import type { ReaderApp } from '../reader-app';
-import { ZxSky } from './zx-sky';
 
 // The KYR console (the owner, 29 November, late: "I think maybe the spectrum is the default look and we start
 // thematizing the virtual console a bit more"): the machine the Spectrum's dress is drawn on, ours and never
 // Sinclair's: its maker's name and its ROM's line (Options' foot). It no longer boots before the title: the studio's
 // stab, the prismatic wizard, is the one stab of both clients (the owner, 30 November, night; OR-4851). No border
 // stands about its screen (the owner, 1 December: the mood's border had taken from the painting, "thought we were
-// getting rid of it"); and its bottom row is its status line: the hour.
+// getting rid of it"); and its bottom row is its status line.
 // A thing amiss, and what there is to do of it; line: what the console line says while it is.
 export interface ZxWarning { id: string; said: string; line?: string; act?: { id: string; label: string; go: () => void } }
 export class ZxConsole {
@@ -22,17 +21,10 @@ export class ZxConsole {
   // answering no more. Said once, in the box over the rows, or in a fight in the line under them; what there is to do of
   // it a mark in the console line. Nothing of it lies over the words (DR-027): two of them had floated there with a cross.
   static readonly Warned = createContext<readonly ZxWarning[]>([]);
-  // The status line's words: the hour where play has one, or before play what the machine is about (its name was dropped
-  // for the room: the owner, 29 November; and in play the page's, SCENE or FIGHT, which was the template's and told a
-  // player nothing: DR-631), and the air's first word as the engine says it (Frame.atmosphere's words: the weather,
-  // else the light: RAIN, NIGHT), so that what moves is said as well as drawn (and said alone where it is still, under
-  // reduced motion); one word, so that the line keeps to a phone's width (STORM NIGHT had run past it at 390).
-  static status(app: ReaderApp): string {
-    const s = app.state;
-    const clock = s.phase === 'play' ? s.frame?.screen.clock : undefined;
-    const page = ZxConsole.pages[s.phase], air = ZxSky.of(app)?.words[0];
-    return [...page ? [page] : [], ...clock ? [clock.toUpperCase()] : [], ...air ? [air.toUpperCase()] : []].join('  ');
-  }
+  // The status line's words: before play what the machine is about (its name was dropped for the room: the owner, 29
+  // November). In play none: the day stood on every page and the weather on most, and told a player nothing of what to
+  // do next (DR-631); both are on the page a press on where one is comes to (StandingPage), and the weather is drawn.
+  static status(app: ReaderApp): string { return ZxConsole.pages[app.state.phase] ?? ''; }
   static readonly pages: Record<string, string> = { title: 'READY', begin: 'NEW GAME',
     company: 'A NEW LIFE', loading: 'LOADING', closed: 'STOPPED' };
 }

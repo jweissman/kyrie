@@ -1122,10 +1122,10 @@ Feature: The Spectrum: the player descaled, a rendering option
     In: Interface › The Spectrum's keys said whole
     Test: says Escape only where nothing on the page is pressed to go back
 
-  Scenario: The Spectrum's console line has the hour and the air, and never what kind of page it is
+  Scenario: The Spectrum's console line says nothing in play: the day and the weather are on the page of how one stands
     Spec: test/features/interface/spectrum-frame.pin.test.ts
     In: Interface › The Spectrum's frame
-    Test: says the hour in its console line in play, and never what kind of page it is
+    Test: says nothing in its console line in play, neither the hour nor what kind of page it is
 
   @OR-13757 @P3 @requirement
   Scenario: A quality on the Spectrum's sheet is told once

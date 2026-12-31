@@ -9,7 +9,7 @@ import { Stage } from '../stage/stage';
 // gone through, a stair gone down) drawn as it is at once. A template draws what of it is its own: the place's
 // paintings (a scene, a fight, a thing looked at) the weather and the light, a likeness (a talk, a trade) the light
 // alone, the book and the pages before play nothing. Under reduced motion it is still: the levels asked, at once, and
-// the weather a still texture, said in words on the console's line.
+// the weather a still texture, said in words on the page of how one stands (StandingPage).
 export interface ZxAirAsked { levels: AirLevels; sky: Sky }
 export class ZxSky {
   static shown: AirLevels = Atmospheres.none;
