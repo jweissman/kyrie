@@ -20,7 +20,8 @@ export class TinyCrypt {
     const of = { crypt: 'crypt', prize: this.options('prize')[0]!, silver: this.options('silver')[0]!, ...drawn };
     const sections = Village.whole(Object.entries(of)
       .map(([group, option]) => this.sections(group).find(x => x.option === option)!));
-    const values = { t: 'v', town: 'Ley', w: 'deep', site: 'the old workings', unwronged, ninth: '', ...Village.said(sections) };
+    const values = { t: 'v', town: 'Ley', w: 'deep', site: 'the old workings', unwronged, ninth: '',
+      aftertold: Village.afterTold('v', unwronged), ...Village.said(sections) };
     return Tiny.start(`Place v "Ley" is settlement. Place v_green "the green" is room within v outdoors.
   Place v_shrine "the church" is room within v.
   Place road "the road" is room outdoors.

@@ -170,9 +170,10 @@
   Observe {w}_wanted_seen at {place} as fixture when at({w}_wanted, {place}) {!thingseen}.
   // What is behind the seal, said in plain letters to whoever comes to it, before it is broken.
   Rule {w}_warned when at(party, {sealed}) and state({seal}, standing) and not benighted(party) once says {!warned} { }
-  // The aims, one after another: back to the church with the crypt quiet, its beast dead or sent off; or, for a company
-  // gone straight on through the vault's wall, or stolen past the beast to the vault, to the works; then the thing, the works, and home; and after that, what is still wrong at the bottom.
-  Objective {t}_crypt_tell after {t}_crypt_sell when {t}_wronged() and been(party, {t}_crypt_vault) and {t}_crypt_empty() and not {t}_crypt_silver() and able({t}_priest) and not hostile({t}_priest, party) and not been(party, {w}) and not knows(party, {t}_crypt_quiet) until knows(party, {t}_crypt_quiet) toward {t}_priest by {t}_shrine {!aimtell}.
+  // The aims, one after another: back to the church with the crypt quiet, its beast dead or sent off, whatever the
+  // company carries out of it to sell (OR-14160: the church was in no list from the first of the silver taken up); or,
+  // for a company gone straight on through the vault's wall, or stolen past the beast to the vault, to the works; then the thing, the works, and home; and after that, what is still wrong at the bottom.
+  Objective {t}_crypt_tell after {t}_crypt_go when {t}_wronged() and been(party, {t}_crypt_vault) and {t}_crypt_empty() and able({t}_priest) and not hostile({t}_priest, party) and not been(party, {w}) and not knows(party, {t}_crypt_quiet) until knows(party, {t}_crypt_quiet) toward {t}_priest by {t}_shrine {!aimtell}.
   Query {w}_passed() means been(party, {w}) or (been(party, {t}_crypt_vault) and not {t}_crypt_empty() and not {t}_crypt_silver()).
   Objective {w}_cause when {t}_wronged() and {w}_passed() and not {t}_asked() and not been(party, {spring}) until been(party, {spring}) toward {spring} {!aimcause}.
   Query {w}_unmended() means {t}_wronged() and not knows(party, {w}_mended) and ({t}_asked() or been(party, {spring})).

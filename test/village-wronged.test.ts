@@ -58,6 +58,17 @@ describe('the wrong under the village', () => {
     await TinyWrong.put(t, 'v_crypt').play('Up to the church');
     expect([t.journey.latest.includes('turn the springs home'), Wronged.aims(t).includes('deep_thing')]).toEqual([true, true]);
   });
+  // Taken up, the founder's silver had put the telling out of every list, and nothing said that it was owed (OR-14160).
+  it('is still to be told of with the founder\'s silver in hand, and the silver sold next', async () => {
+    const t = TinyWrong.set(TinyWrong.put(await TinyWrong.start(), 'v_crypt_vault'),
+      { off: ['at(v_crypt_foe, v_crypt_bones)', 'unlit(v_crypt_vault)'], on: ['quit(v_crypt_foe)', 'been(party, v_crypt_vault)'] });
+    t.follow('v_crypt_tell');
+    await t.perform(t.campaign.offered().find(o => o.schema === 'take_pile')!.id);
+    const followed = () => t.campaign.following?.id;
+    expect([Wronged.aims(t), followed()]).toEqual([['v_crypt_sell', 'v_crypt_tell'], 't__v_crypt_tell']);
+    await TinyWrong.put(t, 'v_crypt').play('Up to the church');
+    expect([Wronged.aims(t).includes('v_crypt_tell'), followed()]).toEqual([false, 't__v_crypt_sell']);
+  });
   it('is the aim of a company that stole past the beast to the vault, who has nobody to thank it', async () => {
     const t = TinyWrong.set(TinyWrong.put(await TinyWrong.start(), 'v_crypt_vault'), { on: ['been(party, v_crypt_vault)'] });
     expect(Wronged.aims(t)).toContain('deep_cause');
