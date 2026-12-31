@@ -26,6 +26,7 @@
       }
     }
   ],
+  "afar": "There is a wood where a tree is planted for each of the dead. It has grown shut, and this year's dead are standing about the town in pots.",
   "hooks": [
     {
       "fact": "rings.shut_wood",

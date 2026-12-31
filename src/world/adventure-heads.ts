@@ -6,8 +6,10 @@ import type { BundleManifest, BundleRequest } from '../campaign/module-bundle';
 import { OverlayBundleSource } from '../campaign/overlay-bundle-source';
 import type { Country } from './countries';
 import { AdventureHearsay } from './adventure-hearsay';
+import { AfarWord } from './afar-word';
 import { Provinces } from './provinces';
 import { RegionWriter, type Region } from './region-writer';
+import type { Placement, ScenarioManifest } from './world-assembler';
 import fitted from '../../data/adventures/heads.json';
 
 // An adventure's head (OR-9541, OR-8125; the owner, 14 December: every adventure "loaded just to the point of 'initial
@@ -171,9 +173,10 @@ export class AdventureHeads {
     }));
   }
   // Set among a world's requests, after all it has so far, and what the first town has heard of them after them.
-  static async into(requests: BundleRequest[], base: BundleSource, region: Region, files: Record<string, string>) {
-    for (const head of await this.drawn(base, region, files)) { requests.push(head); }
-    AdventureHearsay.into(requests, region, files);
+  static async into(requests: BundleRequest[], base: BundleSource, region: Region, at: { files: Record<string, string>;
+    placements: readonly Placement[]; from: readonly { manifest: ScenarioManifest }[] }) {
+    for (const head of await this.drawn(base, region, at.files)) { requests.push(head); }
+    AdventureHearsay.into(requests, region, at.files, AfarWord.of(at.placements, at.from, RegionWriter.id));
   }
   // The head's request, for a world's manifest: the province's installation, set within the first country.
   static request(country: Country, bundle: string): BundleRequest {

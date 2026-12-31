@@ -20,6 +20,7 @@
       }
     }
   ],
+  "afar": "There is an abbey in the forest, behind a long wall. Its gate is opened to whoever knocks, and the porter carries a key that fits nothing.",
   "hooks": [
     {
       "fact": "abbey.stands",

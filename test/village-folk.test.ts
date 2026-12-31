@@ -189,3 +189,29 @@ describe('the man under the sack at the workings beside the village', () => {
     expect(await said(`${t}_innkeeper`, /father is found$/)).toContain('What did he look like?');
   }, 60000);
 });
+// Of the stories past the town's hex, one line each, told by the people of the hex outside the town (OR-14079).
+describe('the country past the town, as the people outside it tell of it', () => {
+  it('is told a story at a time by whoever keeps a gate or a mill, with no aim and no place on the map', async () => {
+    const m = await met, porter = 'region__home_parkgate_porter', at = m.world.one('at', 'party')!;
+    const told = () => m.s.campaign.module.entities.filter(e => /^hearsay__afar_\w+_told$/.test(e.id)
+      && m.world.test(call('knows', 'party', e.id)));
+    const aims = () => m.s.campaign.module.objectives!.filter(o => /afar_/.test(o.id)).length;
+    expect(m.s.campaign.module.entities.filter(e => /^hearsay__afar_\w+_told$/.test(e.id)).length).toBeGreaterThan(2);
+    const stand = (from: string, to: string) => m.commit([{ kind: 'retract', call: call('at', 'party', from) },
+      { kind: 'assert', call: call('at', 'party', to) }]);
+    const wait = async () => Met.told(await m.act((await m.turned(m.r.said('look'), /^Wait a while/)).id));
+    stand(at, 'region__home_parkgate');
+    expect(told()).toEqual([]);
+    const first = Met.told(await m.act((await m.turned(await m.talk(porter), /keeping the gates/)).id));
+    const [one, ...none] = told();
+    expect([none, aims()]).toEqual([[], 0]);
+    expect(first).toContain(one!.name.replaceAll("'", '’').split('. ')[0]!);
+    // The next waits for the company to have been away and come again.
+    await m.act((await m.turned(m.r.said('look'), /^Leave it there/)).id); await wait();
+    expect(told().length).toBe(1);
+    const off = Met.rows(m.r.said('look')).find(r => r.does?.endsWith(`,${t}_wood_edge)`))!;
+    await m.act(off.id);
+    const again = Met.told(await m.act('exit:region__home_parkgate'));
+    expect([told().length, again.includes('has news for you: ')]).toEqual([2, true]);
+  }, 60000);
+});

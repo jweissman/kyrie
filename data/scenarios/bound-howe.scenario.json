@@ -43,6 +43,7 @@
     "known": "Behind the wall at the foot of the ridge a sheep-way goes off along the slope, keeping under the skyline.",
     "told": "Where the wall meets the scree, a sheep-way goes off along the slope, keeping well under the skyline."
   },
+  "afar": "A crew with a licence is digging into a king's howe, on a ridge. They have lost men under the hill, and they are still digging.",
   "hooks": [
     {
       "fact": "howe.ridge_told",

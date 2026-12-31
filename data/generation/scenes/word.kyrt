@@ -12,6 +12,7 @@
 // knows and is not talking with: as it leaves them, or comes again, but not while they hold their news (people.kyr);
 // a later day's, {!after}, only in its turn (`turns`, once a module; `in_turn`): once what the same one told
 // {before} is known or old and the company has left them since, so that they tell one thing at a time.
+// `afar` is a story past the first town's hex (AfarWord): kept in the words it is told in, and with no place on the map.
 --- head
 Module word_{instance} {!name} {
   Entity party: group "Your company".
@@ -36,6 +37,11 @@ Module word_{instance} {!name} {
 --- heard
   Entity {fact}: fact {!said}.
   Initially Assert established({fact}). Initially Assert revealedBy({local}, {fact}).
+--- afar
+  Entity {fact}: fact {!said}.
+  Initially Assert established({fact}).
+--- been
+  Rule {fact}_seen_since when been(party, {place}) and not knows(party, {fact}) and not stale({fact}) { Assert stale({fact}). }
 --- fresh
   Rule {topic}_fresh when day(clock) >= {day} and not noticeable({topic}) { Assert noticeable({topic}). }
 --- volunteered

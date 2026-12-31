@@ -23,6 +23,7 @@
       }
     }
   ],
+  "afar": "A fellowship has halls in four towns, and one of the halls has stopped answering. Nobody has been sent to ask why.",
   "hooks": [
     { "fact": "fellowship.rumour", "topic": "the fellowship whose head sits at {a}, and the hall that will not answer it", "channels": ["tavern", "road", "market"], "opens": false }
   ],

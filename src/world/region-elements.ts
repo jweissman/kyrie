@@ -103,6 +103,10 @@ export class RegionElements {
       return end ? this.beside(region, by, town, end) : [];
     });
   }
+  // Whoever lives there, by the ids the country gives them: they tell of the stories past the hex (AfarWord).
+  static neighbours(region: Region): string[] {
+    return this.of(region).filter(e => e.home && e.option.is === 'person').map(e => e.id);
+  }
   private static beside(region: Region, by: ElementTemplate, town: Settlement,
     end: { root: Root; path: string[]; story: ElementStory }): Element[] {
     const { on, named, home } = end.root.stands, water = on === 'lake' || on === 'river', out: Element[] = [];

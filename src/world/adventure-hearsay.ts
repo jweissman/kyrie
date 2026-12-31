@@ -1,4 +1,5 @@
 import type { BundleRequest } from '../campaign/module-bundle';
+import { AfarWord, type Afar } from './afar-word';
 import type { Country } from './countries';
 import { Draw } from './land/draw';
 import { ModuleSource } from './kyr-values';
@@ -30,13 +31,14 @@ export class AdventureHearsay {
   static readonly id = 'hearsay';
   // The module that tells it set among a world's requests, after the heads it names; none where the first town is not
   // the reference game's (whoever keeps travellers in any other tells of each province already: RegionBorders.rumour).
-  static into(requests: BundleRequest[], region: Region, files: Record<string, string>) {
+  // afar: what the people outside the town have heard of the stories past its hex (AfarWord).
+  static into(requests: BundleRequest[], region: Region, files: Record<string, string>, afar: readonly Afar[] = []) {
     const town = ReferenceSettlement.of(region), heads = new Set(requests.filter(r => r.head).map(r => r.id));
     const told = town ? RegionGates.led(region, town).filter(p => heads.has(Provinces.install(p.country))) : [];
     if (!town || !told.length) { return; }
     const dir = requests[0]!.bundle.replace(/region\/module\.json$/, this.id), imports: Record<string, string> = {};
     const { text: kyr, ir } = ModuleSource.filed('hearsay.kyr', ModuleSource.written(() =>
-      this.lines(town.id, this.order(region, told), imports)));
+      this.lines(town.id, this.order(region, told), imports, AfarWord.lines(region, afar))));
     files[`${dir}/hearsay.kyr`] = kyr.join('\n');
     if (ir) { files[`${dir}/hearsay.kyr.ir.json`] = ir; }
     files[`${dir}/module.json`] = JSON.stringify({ version: 1, source: 'hearsay.kyr', rules: ['world'],
@@ -53,14 +55,15 @@ export class AdventureHearsay {
   static source(region: Region, town: Settlement): string {
     return ModuleSource.text(this.lines(town.id, this.order(region, RegionGates.led(region, town)), {})).join('\n');
   }
-  private static lines(town: string, told: Province[], imports: Record<string, string>): string[] {
+  private static lines(town: string, told: Province[], imports: Record<string, string>,
+    afar: { lines: string[]; names: string[] } = { lines: [], names: [] }): string[] {
     const tellings = told.map((p, i) => this.telling(Provinces.country(p.country), town,
       this.tellers[i % this.tellers.length]!));
     imports.party = `${RegionWriter.id}.party`;
     // (Every source is somewhere: the town's green, as a kit's word is, KitWord.)
     imports.square = `${RegionWriter.id}.${town}_green`;
     const country = [...this.tellers.map(t => `${town}_${t}`),
-      ...tellings.flatMap(t => [...t.course, t.host, t.way, t.gate])];
+      ...tellings.flatMap(t => [...t.course, t.host, t.way, t.gate]), ...afar.names];
     for (const id of country) { imports[id] = `${RegionWriter.id}.${id}`; }
     for (const t of tellings) {
       if (!t.country.eponym) { imports[`${t.id}_seat`] = `${Provinces.install(t.id)}.seat`; }
@@ -69,6 +72,7 @@ export class AdventureHearsay {
       ...ScenarioWord.word('turns', {}),
       ...Object.keys(imports).filter(id => id !== 'party').flatMap(id => this.named(id)),
       ...tellings.flatMap((t, i) => this.told(t, i, tellings[i - this.tellers.length * this.each]?.id)),
+      ...afar.lines,
       ...ScenarioWord.word('end', {})];
   }
   // One telling: what is told and kept, who tells it, where it leads and by what ways, and when it comes to town.
@@ -106,7 +110,7 @@ export class AdventureHearsay {
   }
   private static kind(name: string): string {
     return /_track$|_wood_(path|into|burnway)$/.test(name) ? 'passage'
-      : /^way_|^gate_|_seat$|_wood_|^square$/.test(name) ? 'place' : 'group';
+      : /^way_|^gate_|_seat$|_wood_|^square$|^w\d+$/.test(name) ? 'place' : 'group';
   }
   private static telling(country: Country, town: string, who: string): Telling {
     const { id } = country;
