@@ -56,7 +56,7 @@ describe('somebody who came after the company', () => {
           'More ways…']));
       expect([four.rows.length, four.rows.at(-1)!.label]).toEqual([4, 'More ways…']);
       expect(Asked.place(t, WaysRow.id).rows.map(r => r.label)).toEqual(expect.arrayContaining(['To the bone-house']));
-      // How he lies is said over them, and he does not turn round; asked again, what the talk says is not its row's note.
+      // How he lies is said over them, and he does not turn round; asked again, the row does not say how they know.
       expect(four.told).toContain('lies here under a stone of the broken wall, and has not long.');
       expect(t.journey.latest).not.toContain('turns to you');
       expect(t.screen.people.flatMap(p => p.acts).filter(a => a.again).map(a => a.ground)).toEqual([undefined]);
