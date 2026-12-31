@@ -44,10 +44,14 @@ export class PlanRelief {
   readonly panes?: Panes;
   readonly moon: readonly Fallen[];
   private share?: Field;
-  // unit: how many points a square is across, a whole number.
-  constructor(readonly plan: FloorPlan, unit: number) {
-    const box = PlanRelief.box(plan), [left, top, across, down] = box, fine = Lamplight.fine;
-    this.sheet = new Sheet(plan, unit, { left, top, across, down });
+  // Of a part, how far about it is painted as well, in squares, and left off again: as far as light comes, or shadow.
+  private static readonly about = 9;
+  // unit: how many points a square is across, a whole number. part: so much of the whole and no more, in whole squares
+  // of the plan; it is the same there as the whole is.
+  constructor(readonly plan: FloorPlan, unit: number, private readonly part?: Box) {
+    const all = PlanRelief.box(plan), { about } = PlanRelief, fine = Lamplight.fine;
+    const [left, top, across, down] = part ? [part[0] - about, part[1] - about, part[2] + 2 * about, part[3] + 2 * about] : all;
+    this.sheet = new Sheet(plan, unit, { left, top, across, down }, [all[0], all[1]]);
     const { sheet } = this, lies = sheet.brush();
     this.things = sheet.brush();
     const wet = plan.shapes && this.marked(lies);
@@ -92,8 +96,14 @@ export class PlanRelief {
   }
   // here: the room the company is in, lit by its lantern.
   picture(here?: string): Picture {
-    const { sheet: { wide, tall, from } } = this;
-    return { wide, tall, rgba: new Raised(this, this.lamplight.lantern(this.plan, here)).rgba,
-      box: [from.left, from.top, from.across, from.down] };
+    const { sheet: { wide, tall, unit, from }, part } = this;
+    const { rgba } = new Raised(this, this.lamplight.lantern(this.plan, here));
+    if (!part) { return { wide, tall, rgba, box: [from.left, from.top, from.across, from.down] }; }
+    const [w, h] = [part[2] * unit, part[3] * unit], out = new Uint8ClampedArray(w * h * 4), off = PlanRelief.about * unit;
+    for (let y = 0; y < h; y++) {
+      const at = ((y + off) * wide + off) * 4;
+      out.set(rgba.subarray(at, at + w * 4), y * w * 4);
+    }
+    return { wide: w, tall: h, rgba: out, box: part };
   }
 }

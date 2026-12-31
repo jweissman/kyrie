@@ -1,6 +1,7 @@
 import type { FloorPlan, Point } from '../plan-types';
 import { PlanSeams } from '../plan-seams';
 import { PlanWalls } from '../plan-walls';
+import { RoomCut } from '../room-cut';
 import { Brush } from './brush';
 import { Coarse } from './coarse';
 import type { Field } from './field';
@@ -14,6 +15,8 @@ import { Stones, type Stone } from './stones';
 export class Sheet {
   readonly wide: number;
   readonly tall: number;
+  // How far along and down the whole picture this one begins, in points, where it is a part of that.
+  readonly off: Point;
   readonly stone: Stone;
   readonly finishes?: Finishes;
   readonly cave: boolean;
@@ -27,7 +30,9 @@ export class Sheet {
   // How near a wall is to where an event has gone through it, four points to a square.
   readonly broken?: Field;
   constructor(readonly plan: FloorPlan, readonly unit: number,
-    readonly from: { left: number; top: number; across: number; down: number }) {
+    readonly from: { left: number; top: number; across: number; down: number },
+    corner: Point = [from.left, from.top]) {
+    this.off = [Math.round((from.left - corner[0]) * unit), Math.round((from.top - corner[1]) * unit)];
     this.wide = Math.round(from.across * unit); this.tall = Math.round(from.down * unit);
     const { made, shapes } = plan;
     this.stone = Stones.of(plan); this.cave = made === 'cave';
@@ -42,6 +47,8 @@ export class Sheet {
     top: this.from.top }); }
   // A plain row of the picture, to read a grain or a field into.
   row(): Float32Array { return new Float32Array(this.wide); }
+  // A row of a grain, lying as it does on the whole picture.
+  grain(of: Grain, y: number, row: Float32Array): void { of.read(y + this.off[1], row, this.off[0]); }
   // Which square of the plan the first point of a row or a column is on; a square past its edge is none.
   square(x: number, y: number): number {
     const { plan: { width, height }, from: { left, top } } = this, i = x + left, j = y + top;
@@ -49,18 +56,18 @@ export class Sheet {
   }
   private mask(): Mask { return new Mask(this.wide, this.tall, { unit: this.unit, ...this.from }); }
   private opened(): Field {
-    const { plan, unit, cave } = this, holed = plan.rooms.filter(r => r.hole);
+    const { plan, unit, cave } = this, holed = plan.rooms.filter(r => RoomCut.of(r).length);
     const apart = new Set<unknown>([...holed.map(r => r.outline), ...this.outs()]);
     const whole = this.mask().with(...PlanWalls.of(plan).filter(shape => !apart.has(shape))).field;
     // What is cut out of the one room may be another.
-    for (const { outline, hole } of holed) { whole.most(this.mask().with(outline).without(hole!).field); }
+    for (const r of holed) { whole.most(this.mask().with(r.outline).without(...RoomCut.of(r)).field); }
     if (this.broken) { this.ragged(whole, this.broken); }
     if (plan.made === 'built') { return this.parted(whole); }
     // Rock that was cut or worn has no straight edge to it, and none that is quite the same twice.
     const rough = cave ? 1 : 0.35, soft = whole.blurred(unit * 0.16 * rough + 0.6), a = this.row(), b = this.row();
     const [large, small] = [Grain.of(unit * 0.9, 1), Grain.of(unit * 0.35, 2)];
     for (let y = 0; y < this.tall; y++) {
-      large.read(y, a); small.read(y, b);
+      this.grain(large, y, a); this.grain(small, y, b);
       for (let x = 0, s = y * this.wide; x < this.wide; x++, s++) {
         const v = soft.at[s]!;
         whole.at[s] = v <= 0.02 ? 0 : v >= 0.98 ? 1
@@ -94,7 +101,7 @@ export class Sheet {
     const [large, small] = [Grain.of(this.unit, 13), Grain.of(this.unit * 0.35, 14)];
     for (let y = 0; y < this.tall; y++) {
       const by = near.read(y);
-      large.read(y, a); small.read(y, b);
+      this.grain(large, y, a); this.grain(small, y, b);
       for (let x = 0, s = y * this.wide; x < this.wide; x++, s++) {
         if (by[x]! < 0.05) { continue; }
         const much = (by[x]! - 0.42 + (a[x]! - 0.5) * 0.4 + (b[x]! - 0.5) * 0.25) * 8 + 0.5;

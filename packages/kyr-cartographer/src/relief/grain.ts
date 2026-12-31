@@ -30,11 +30,13 @@ export class Grain {
     this.made.set(key, grain);
     return grain;
   }
-  // One row of it, as wide as the picture, each point from 0 to 1.
-  read(y: number, row: Float32Array): Float32Array {
-    const { at, size } = this, from = y % size * size;
-    for (let x = 0; x < row.length; x += size) {
-      row.set(at.subarray(from, from + Math.min(size, row.length - x)), x);
+  // One row of it, as wide as the picture, each point from 0 to 1. off: how far along it the picture begins, less than
+  // nothing where that is before it.
+  read(y: number, row: Float32Array, off = 0): Float32Array {
+    const { at, size } = this, from = (y % size + size) % size * size, before = (off % size + size) % size;
+    for (let x = -before; x < row.length; x += size) {
+      const skip = Math.max(0, -x);
+      row.set(at.subarray(from + skip, from + Math.min(size, row.length - x)), x + skip);
     }
     return row;
   }

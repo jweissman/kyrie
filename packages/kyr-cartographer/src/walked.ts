@@ -5,7 +5,7 @@ import { Scan } from './scan';
 // its floor and what is cut out of the middle of it; the squares where one way goes over another and none turns off;
 // and how uneven its walls are, in points.
 export interface WalkedFloor { wide: number; tall: number; unit: number; left: number; top: number; ground: Uint8Array;
-  rooms: readonly { id: string; shapes: readonly (readonly Point[])[]; hole?: readonly Point[] }[];
+  rooms: readonly { id: string; shapes: readonly (readonly Point[])[]; cut?: readonly (readonly Point[])[] }[];
   over: readonly Point[]; uneven: number }
 // A way as the record has it: the rooms it joins; one alone where it goes off the floor.
 export interface WalkedWay { id: string; joins: readonly string[] }
@@ -18,9 +18,9 @@ export class Walked {
   private constructor(private readonly floor: WalkedFloor) {
     const { wide, tall, rooms, over, unit, left, top } = floor;
     this.room = new Int16Array(wide * tall); this.at = new Int16Array(wide * tall);
-    for (const [i, { shapes, hole }] of rooms.entries()) {
-      const out = new Uint8Array(hole ? wide * tall : 0);
-      if (hole) { this.each(hole, (from, to) => { out.fill(1, from, to); }); }
+    for (const [i, { shapes, cut = [] }] of rooms.entries()) {
+      const out = new Uint8Array(cut.length ? wide * tall : 0);
+      for (const line of cut) { this.each(line, (from, to) => { out.fill(1, from, to); }); }
       for (const shape of shapes) { this.fill(shape, i + 1, out); }
     }
     for (const [i, [x, y]] of over.entries()) {

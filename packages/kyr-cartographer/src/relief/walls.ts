@@ -47,13 +47,14 @@ export class Walls {
     }
   }
   // What age or an event has brought down of them. A line of stones is left everywhere: what looks open is.
-  private fallen({ wall: { worn, tall: top }, broken, unit, wide, tall }: Sheet): void {
+  private fallen(sheet: Sheet): void {
+    const { wall: { worn, tall: top }, broken, unit, wide, tall } = sheet;
     const [large, small] = [Grain.of(unit * 2.6, 15), Grain.of(unit * 0.6, 16)], { high } = this;
     const [a, b] = [new Float32Array(wide), new Float32Array(wide)], near = broken
       && new Coarse(broken, unit / 4, wide);
     const gone = worn ? 0.18 + 0.42 * worn : -1, least = Math.max(1, Math.round(unit * top * Walls.least));
     for (let y = 0, s = 0; y < tall; y++) {
-      large.read(y, a); small.read(y, b);
+      sheet.grain(large, y, a); sheet.grain(small, y, b);
       const by = near?.read(y);
       for (let x = 0; x < wide; x++, s++) {
         if (!high[s]) { continue; }

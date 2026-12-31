@@ -87,7 +87,7 @@ export class Raised {
   private ends(aside: number, on: number): number { return aside < 2.3 && on < 2.3 ? 1 : 0; }
   private row(y: number): void {
     const { rows, grains, of: { sheet: { wide, open }, walls, things, land, outside: { low, cast } } } = this;
-    grains.mid.read(y, rows.mid); grains.great.read(y, rows.great); grains.fine.read(y, rows.fine);
+    for (const kind of ['mid', 'great', 'fine'] as const) { this.of.sheet.grain(grains[kind], y, rows[kind]); }
     this.lighten(y);
     const close = this.light.close.read(y);
     cast.read(y);
@@ -190,8 +190,8 @@ export class Raised {
   }
   // The joints between the stones of a wall: at the foot of each course, and between one stone and the next in it.
   private brick(x: number, z: number, course: number, joint: number): number {
-    const { unit } = this.of.sheet, lay = Math.floor((z - 1) / course);
-    return ((x + lay * Math.floor(unit * 0.45)) % Math.floor(unit * 0.9) < Math.max(1, unit / 20) ? 0.72 : 1)
+    const { unit, off } = this.of.sheet, lay = Math.floor((z - 1) / course);
+    return ((x + off[0] + lay * Math.floor(unit * 0.45)) % Math.floor(unit * 0.9) < Math.max(1, unit / 20) ? 0.72 : 1)
       * ((z - 1) % course === 0 ? joint : 1);
   }
   // From 1 to nothing, quickly and then slowly.

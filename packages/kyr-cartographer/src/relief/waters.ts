@@ -29,7 +29,7 @@ export class Waters {
     for (let y = 0; y < tall; y++) {
       if (!wet[Math.floor(y / unit * q)]) { continue; }
       const at = edge.read(y), deep = depth.read(y);
-      wave.read(y, waters.wave); ragged.read(y, waters.ragged); broad.read(y, waters.broad);
+      sheet.grain(wave, y, waters.wave); sheet.grain(ragged, y, waters.ragged); sheet.grain(broad, y, waters.broad);
       for (let x = 0, s = y * wide; x < wide; x++, s++) {
         if (at[x]! < 0.2 || !open.at[s]) { continue; }
         const much = Math.min(1, Math.max(0, (at[x]! - 0.5 + (waters.ragged[x]! - 0.5) * 0.25) * 6 + 0.5));

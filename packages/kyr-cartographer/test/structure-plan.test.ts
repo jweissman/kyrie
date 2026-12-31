@@ -63,6 +63,16 @@ describe('a floor of a building told as a record', () => {
     const [x, y] = windows!.find(w => w.side === 1)!.at, [red, , blue] = Lodge.at(whole, [x + 0.25, y + 0.7]);
     expect(red! - blue!).toBeGreaterThan(60);
   });
+  it('is the same painted a part at a time, but for what is out of sight of the part', () => {
+    const all = whole.box, [x, y, w, h] = [all[0] + 6, all[1] + 5, 7, 6];
+    const part = new PlanRelief(plan, Lodge.unit, [x, y, w, h]).picture(), u = Lodge.unit;
+    expect([part.wide, part.tall, part.box]).toEqual([w * u, h * u, [x, y, w, h]]);
+    const off = Array.from({ length: part.wide * part.tall }, (_, s) => {
+      const [i, j] = [s % part.wide + 6 * u, Math.floor(s / part.wide) + 5 * u];
+      return Math.max(...[0, 1, 2, 3].map(k => Math.abs(part.rgba[s * 4 + k]! - whole.rgba[(j * whole.wide + i) * 4 + k]!)));
+    });
+    expect(Math.max(...off)).toBeLessThan(3);
+  });
   it('turned a quarter is the same building', () => {
     const turned = PlanTurn.of(plan);
     expect([PlanChecks.wrong(turned), PlanWalked.wrong(turned)]).toEqual([[], []]);
