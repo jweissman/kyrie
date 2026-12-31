@@ -128,10 +128,13 @@ export class PlaceRest {
   // cold round, C9). Kept: a way down the company made sure (a descent), and one an aim names (Glance.aimed), the
   // corn-store of the rats job held; the four may still lead with any (the engine's offer). But not from a house of a
   // village, whose green has it (round, TownRooms.walks): the wood's top, which an aim held names, was a row in each.
+  // And always the one that the gold goes on by: with a perk asked as the four, a journey back into the old workings
+  // had been on no page of theirs (OR-13862).
   static far(frame: Seen): Set<string> {
-    const aimed = new Set(frame.leaf.glance?.aimed ?? []);
+    const { aimed: named = [], acts = [] } = frame.leaf.glance ?? {}, on = acts.find(a => a.continues)?.choice;
+    const aimed = new Set(named);
     return new Set((frame.screen.around ?? []).filter(d => !d.descent && (d.round || !aimed.has(`travel:${d.id}`)))
-      .map(d => `travel:${d.id}`));
+      .map(d => `travel:${d.id}`).filter(id => id !== on));
   }
   // A row that would do nothing (OR-6160): no command, and no page of its own (a way whose acts an engagement held
   // back); or the look at what the company is engaged in, every move of which is among the four (the cards on the

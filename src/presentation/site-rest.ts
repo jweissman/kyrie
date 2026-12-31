@@ -216,28 +216,39 @@ export class SiteRest {
   // fight it should win: SiteLooked, OR-13521). Last of all another stair's foot, past such a fight (other): from the
   // head of each of an adit's two stairs, somebody below both, a thief had been led to the head of the other, on three
   // trips, and down neither (OR-13540).
+  // Whether a room is left for last is asked of who is in it, and never of who stands on the way there, which is
+  // another answer from another room; and nobody is led back to one farther off than a quiet room open beside them.
+  // From an old stope the ore pass was past the dwellers of the shaft head, and led to; at the shaft head it was a
+  // quiet one, and left: back and forth between the two till the gold went out (OR-13861).
   private static open({ campaign }: Read, here: string, site: string): Open | undefined {
     return PlayerRevision.once({ campaign }, `site-open|${campaign.playerActor}|${here}|${site}`, () => {
       const near: string[][] = [], next: string[][] = [], far: string[][] = [], late: string[][] = [];
-      const behind: string[][] = [], other: string[][] = [];
+      const behind: string[][] = [], other: string[][] = [], order: string[][] = [];
       const been = this.done(campaign), marked = SiteLooked.marked({ campaign }, been, site);
-      const order = SiteLooked.at({ campaign }, been, here, site);
+      const spent = SiteLooked.at({ campaign }, been, here, site);
       for (const legs of this.rooms({ campaign }, here, site)) {
         const way = legs.map(l => l.to);
         if (legs.some(l => this.sealed({ campaign }, l)) || this.door({ campaign }, here, way.at(-1)!)
           || Stranded.risked(campaign, [here, ...way])) { continue; }
         const level = this.level({ campaign }, here, way), manned = way.some(id => Guarded.fallOn(campaign, id));
-        const left = SiteLooked.last(order, way, manned);
+        const left = SiteLooked.last(spent, way, Guarded.fallOn(campaign, way.at(-1)!));
         if (level && !manned && !left && this.free(campaign, here, way)) { return { way, quiet: true }; }
         const passed = manned ? level ? behind : other : late;
+        order.push(way);
         (left ? passed : level ? near : manned ? far : next).push(way);
       }
       // With no other level to go on to, a quiet room before a fight, but for one on the way they show.
       const on = near.filter(w => next.length > 0 || marked.has(w.at(-1)!));
       const way = [...on, ...next, ...late, ...near, ...behind, ...far, ...other]
         .find(w => this.free(campaign, here, w));
-      return way && { way, ...late.includes(way) ? { quiet: true } : {} };
+      const beside = way && been.has(way[0]!)
+        ? late.find(w => order.indexOf(w) < order.indexOf(way) && this.beside({ campaign }, here, w)) : undefined;
+      return way && { way: beside ?? way, ...late.includes(beside ?? way) ? { quiet: true } : {} };
     });
+  }
+  private static beside({ campaign }: Read, here: string, way: string[]): boolean {
+    return way.length === 1 && KnownWays.stand(campaign, here).ways.some(w => w.to === way[0] && !w.barred)
+      && this.free(campaign, here, way);
   }
   // Whether nothing on a way could end the one who goes it, nor leaves no coming back.
   private static free(campaign: Read['campaign'], here: string, way: string[]): boolean {

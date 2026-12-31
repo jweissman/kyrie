@@ -102,6 +102,16 @@ describe('the resting page\'s four rows', () => {
     glance.offer!.primary.unshift({ ...glance.offer!.primary[0]!, choice: 'perk', does: 'take_perk' });
     expect(four()).not.toContain(way);
   }, 20000);
+  // A perk asked as the four, the gold's journey back down the old workings was on no page of the crossing: the walks
+  // farther than a step are behind the map (OR-13862; sisunitu's life, after OR-13861's round was mended).
+  it('may have the journey that the gold goes on by, and no other walk so far off', async () => {
+    const { frame } = await page(), acts = frame.leaf.glance!.acts;
+    const walks = ['hall', 'stores'].map(id => ({ id, name: `the ${id}`, minutes: 12 }));
+    frame.screen.around = walks as unknown as typeof frame.screen.around;
+    expect([...PlaceRest.far(frame)]).toEqual(['travel:hall', 'travel:stores']);
+    acts.splice(0, acts.length, { ...acts[0]!, choice: 'travel:hall', continues: true });
+    expect([...PlaceRest.far(frame)]).toEqual(['travel:stores']);
+  }, 20000);
   // On a first coming to the floor in the forge that turns, the four were the bridges already joined, and the lever
   // was in the words alone (a3's warrior at Peak Anvil, an aim followed that is outside; OR-13736).
   it('keep a row for the act of a site\'s place that opens a way from it, on the first coming', async () => {
