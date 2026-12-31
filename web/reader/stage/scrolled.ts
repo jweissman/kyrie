@@ -191,6 +191,7 @@ export class Scrolled {
   }
   private static end(el: HTMLElement, state: { read: boolean; head: boolean }) {
     Scrolled.newest(el);
+    if (!state.read) { el.style.removeProperty(Scrolled.fitted); }
     if (!state.read && el.scrollHeight > el.clientHeight + 1) {
       // The rows can change height after useNewest ran. Keep the answer in sight through that resize, until
       // the reader takes over (OR-10041). Come to a new place too: what came of the act that led there is told under
@@ -202,8 +203,24 @@ export class Scrolled {
       if (state.head && !asked) { el.scrollTop = 0; }
       else if (answer) { Scrolled.reveal(answer); }
       else { el.scrollTop = Scrolled.foot(el); }
+      Scrolled.fit(el);
     }
     Scrolled.mark(el);
+  }
+  // Opened at the start of a paragraph: the tail of an older one, cut at the column's head ("nothing down here gives
+  // it.", over what came of a fight), is let go, and the column stands so much less tall (--told-fit, which place.css
+  // holds it to), what is at its foot where it was. Not where that would leave nothing whole.
+  private static readonly fitted = '--told-fit';
+  private static fit(el: HTMLElement) {
+    if (el.scrollTop < 1) { return; }
+    const zoom = el.currentCSSZoom || 1, head = el.getBoundingClientRect().top + Scrolled.signed(el) * zoom;
+    const told = [...el.querySelectorAll('p')].filter(p => p.offsetParent !== null).map(p => p.getBoundingClientRect());
+    const n = told.findIndex(r => r.top < head - 1 && r.bottom > head + 1), next = told[n + 1];
+    const over = n < 0 || !next ? 0 : (next.top - head) / zoom, tall = el.clientHeight - over;
+    if (!next || over < 1 || tall < Scrolled.signed(el) + next.height / zoom) { return; }
+    const own = getComputedStyle(el), edges = own.boxSizing === 'border-box' ? el.offsetHeight - el.clientHeight : 0;
+    Scrolled.write(el, Scrolled.fitted, Math.floor(tall + edges));
+    el.scrollTop += over;
   }
   // How tall the column must stand to show the last paragraph told whole, written on it (--newest) and returned.
   static newest(el: HTMLElement): number {

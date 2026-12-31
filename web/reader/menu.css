@@ -136,17 +136,13 @@
   color: var(--ivory); }
 :root .look-line > .second-look > p { margin: 0; display: -webkit-box; -webkit-box-orient: vertical;
   -webkit-line-clamp: var(--said-lines, 2); overflow: hidden; }
-/* Taking one's leave, quieter than what can be said. */
-:root .talk .dialogue .leave > li:not(.way-on) .choice-row.choice-row { color: var(--dim); }
-:root .talk .dialogue .choosing:not(:has(button)) + .leave .choice-row.choice-row { color: var(--ivory); }
 
 /* ---- How pages lay rows out: in a column, one spacing apart in every menu (OR-505: --row-gap, the one distance
    between one row and the next; a group's heading stands between groups, never a gap of a list's own).
    test/row-spacing-browser measures it. ---- */
-:root :is(.glance .led, .talk .replies, .talk .dialogue .answer > .leave, ol.led, .options-page .rows,
+:root :is(.glance .led, .talk .replies, ol.led, .options-page .rows,
   .title-menu ul, .journal .keep, .world-page .focus .led, .world-page.scale-scene .glance .led, .fight .hand-menu,
   .plates) { gap: var(--row-gap); }
-:root .talk .dialogue .answer > .leave { display: grid; margin-top: var(--row-gap); }
 /* Asking them to go on (SpeechOwed) is a list of its own above what can be said: the one distance after it too. */
 :root .talk .replies.owed { margin-bottom: var(--row-gap); }
 :root .talk .dialogue .answer > .choosing { padding-bottom: 0; mask-image: none; }

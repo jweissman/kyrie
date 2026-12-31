@@ -319,7 +319,7 @@ describe('the engine\'s question', () => {
       props: { query: new URLSearchParams() }, choose: () => undefined } as unknown as ReaderApp;
     const html = renderToStaticMarkup(createElement(TalkStage.Reply, { choice: { id: 'wheel', label, tone: 'person',
       command: 'wheel()' }, draw: Act.draw(app), depth }));
-    expect(few.filter(f => html.includes(`<span class="brief-said">· ${f}</span>`))).toEqual(few);
+    expect(few.filter(f => html.includes(`<span class="brief-said">${f}</span>`))).toEqual(few);
     // Drawn, the first of them its room holds, and none where it holds none.
     const drawn = (room: number) => {
       const row = new Measured(['2h · an even chance · one try', ...few], room);
@@ -339,7 +339,7 @@ describe('the engine\'s question', () => {
       choose: () => undefined } as unknown as ReaderApp;
     const q = { rows: [haggle, lamp], buys: [], marks: {}, depths } as unknown as TalkAsked;
     const html = renderToStaticMarkup(createElement(TalkStage.Trading, { app, q, draw: Act.draw(app) }));
-    expect([...html.matchAll(/class="brief-said">([^<]*)</g)].map(m => m[1])).toEqual(['· an even chance', '· even',
+    expect([...html.matchAll(/class="brief-said">([^<]*)</g)].map(m => m[1])).toEqual(['an even chance', 'even',
       '7 coin · 2 left', '7 coin']);
     expect(html).toContain('<span class="said">Haggle with Myriil</span>');
   });

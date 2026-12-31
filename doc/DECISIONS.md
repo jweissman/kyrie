@@ -4831,6 +4831,15 @@ be beautiful. The lead's calls, which can be taken back:
   - beside a row's words stand only what it costs, takes or risks. Whatever else was said there is in its second look;
   - a row's words are never cut: on the painted place alone they may go on to a second line (narrowing OR-8558);
   - who is here is drawn on the painting when the talk's lens is opened, or for a danger, and not at rest.
+- **A talk and a counter are composed as the place is** (31 December, the Instruments builder's calls; OR-13765): the name,
+  what is said and the rows on the place's foot, in its three sizes and its rows, on DR-548's plain black. So the name no
+  longer heads the black but stands over the words, and goes up as they grow (narrowing DR-548); and a reply that nothing
+  marks has a plain mark, as a place's row has (narrowing OR-149 and OR-187: "no little marks"). (Trade-off: at a counter on
+  a phone a ware with much to say takes two lines, and six wares are in view where seven were.)
+- **A telling on a phone or a desk opens at the start of a paragraph** (the same day): the tail of an older one at its head
+  is let go, and the pane is so much the lower.
+- **The menu says where the place stands in words alone** (the same day): the dash before the town was the place's mark,
+  whose colours the diamond's row has beside it.
 - **It takes nobody from content.** The dungeon, the stories and the graphs go first.
 
 [The ask, with the two pages side by side](architecture/mission-22/beta/asks/2026-12-30-learn-from-the-spectrum.md). Adds

@@ -26,8 +26,9 @@
 .world-page.scale-scene .focus > .glance { display: flex; flex-direction: column; flex: 0 1 auto; min-height: 0;
   margin: 0; max-width: none; overflow: visible; }
 .world-page.scale-scene .focus > .glance > .told-col { flex: 0 1000 auto; box-sizing: border-box; padding: 0;
-  min-height: min(var(--newest, 0px), var(--told-max)); max-height: var(--told-max); mask-image: none; overflow: hidden auto;
-  overscroll-behavior: contain; scrollbar-width: none; font: var(--type-tell-lead); }
+  min-height: min(var(--newest, 0px), var(--told-max)); max-height: min(var(--told-max), var(--told-fit, 100vh));
+  mask-image: none; overflow: hidden auto; overscroll-behavior: contain; scrollbar-width: none;
+  font: var(--type-tell-lead); }
 .world-page.scale-scene .focus > .telling { overflow: hidden auto; padding: 0; font: var(--type-tell-lead); }
 .world-page.scale-scene .focus :is(.told-col, .telling) :is(p, .life, .sight, .you, .speech, .opening, .first-goal,
   .next-pull, .came, .need, .dark-note, .asked-said, .notes) { font: inherit; letter-spacing: 0; text-shadow: none; }
@@ -40,26 +41,32 @@
 .world-page.scale-scene .focus .told-col .threat .r { font: inherit; }
 .world-page.scale-scene .focus .told-col .label { text-transform: none; letter-spacing: 0; color: var(--dim); }
 
-/* What one can do, in the frame's column to its edges and as high as every menu's rows (test/menu-placement-browser,
-   test/action-census-browser): a row's mark stands under the name's first letter; a row has no ground until it is
-   considered, and its words are never cut: they go on to a second line. */
+/* What one can do, at a place and in a talk, in the frame's column to its edges and as high as every menu's rows
+   (test/menu-placement-browser, test/action-census-browser): a row's mark is on its edge, under the name's first letter;
+   a row has no ground until it is considered, and its words are never cut: they go on to a second line. */
 .world-page.scale-scene .focus > .glance > .do-col { flex: 0 1 auto; min-height: 0; margin: 14px 0 0; padding: 0;
   overflow: hidden auto; scrollbar-width: none; background: none; }
 .world-page.scale-scene .focus > .glance .do-list { overflow: visible; padding: 0; }
-:root .shell .world-page.scale-scene .focus [data-slot="menu"] .choice-row.choice-row { display: block;
-  min-height: var(--choice-h); padding: calc((var(--choice-h) - 22px) / 2) 4px calc((var(--choice-h) - 22px) / 2) 16px;
-  white-space: normal; text-wrap: pretty; }
-:root .shell .world-page.scale-scene .focus [data-slot="menu"]
+:root .shell :is(.world-page.scale-scene .focus [data-slot="menu"], .talk .answer)
+  .choice-row.choice-row { display: block; min-height: var(--choice-h);
+  padding: calc((var(--choice-h) - 22px) / 2) 4px calc((var(--choice-h) - 22px) / 2) 16px; white-space: normal; text-wrap: pretty; }
+:root .shell :is(.world-page.scale-scene .focus [data-slot="menu"], .talk .answer)
   .choice-row.choice-row:not(.sel, :hover, :active, :focus-visible, [data-considered], [data-taken]),
-:root[data-still] .shell .world-page.scale-scene .focus [data-slot="menu"]
+:root[data-still] .shell :is(.world-page.scale-scene .focus [data-slot="menu"], .talk .answer)
   .choice-row.choice-row:not(.sel, :active, :focus-visible, [data-considered], [data-taken]) { background-color: transparent; }
-/* Its mark is on its edge: a row is pressed to it, and so is all within the safe zone. */
-:root .shell .world-page.scale-scene .focus [data-slot="menu"] .choice-row.choice-row > .row-mark { left: 0; }
-/* Its words, its icon and what it costs or risks run on as one line of words. */
-:root .shell .world-page.scale-scene .focus .choice-row.choice-row > .row-label { display: inline; white-space: normal !important; }
-:root .shell .world-page.scale-scene .focus .choice-row.choice-row > .row-icons { display: inline; margin: 0; white-space: nowrap; }
-:root .shell .world-page.scale-scene .focus .choice-row.choice-row > :is(.row-aside, .led-mark, .why, .about) {
-  display: inline-block; margin-left: 10px; max-width: 100%; white-space: normal !important; overflow: visible; font: inherit;
+:root .shell :is(.world-page.scale-scene .focus [data-slot="menu"], .talk .answer)
+  .choice-row.choice-row > .row-mark { left: 0; }
+/* Its words, its icon and what it costs or risks run on as one line of words; what goes on to a second line begins where
+   the first does. */
+:root .shell :is(.world-page.scale-scene .focus [data-slot="menu"], .talk .answer)
+  .choice-row.choice-row > :is(.row-label, .row-icons):has(+ :is(.row-aside, .led-mark, .why, .about)) { margin-right: 10px; }
+:root .shell :is(.world-page.scale-scene .focus [data-slot="menu"], .talk .answer)
+  .choice-row.choice-row > .row-label { display: inline; white-space: normal !important; }
+:root .shell :is(.world-page.scale-scene .focus [data-slot="menu"], .talk .answer)
+  .choice-row.choice-row > .row-icons { display: inline; margin: 0; white-space: nowrap; }
+:root .shell :is(.world-page.scale-scene .focus [data-slot="menu"], .talk .answer)
+  .choice-row.choice-row > :is(.row-aside, .led-mark, .why, .about) {
+  display: inline-block; margin: 0 10px 0 0; max-width: 100%; white-space: normal !important; overflow: visible; font: inherit;
   font-weight: 400; color: var(--dim); }
 /* A lens is the same page with its own rows. */
 .world-page.scale-scene .focus .glance :is(.lens, .lens > ul, .led) { margin: 0; padding: 0; }
@@ -70,14 +77,16 @@
 .world-page.scale-scene .focus .lens .seen, .world-page.scale-scene .focus .focus-said { margin: 0 0 10px;
   font: var(--type-tell-lead); color: var(--ivory); }
 .world-page.scale-scene .focus .lens > .lens-seen { width: auto; padding: 0; background: none; }
-:root[data-touch] .shell .world-page.scale-scene .focus .choice-row.choice-row:has(> .row-more) { padding-right: 44px; }
-:root[data-touch] .shell .world-page.scale-scene .focus .choice-row.choice-row > .row-more { position: absolute; inset: 0 0 0 auto;
+:root[data-touch] .shell :is(.world-page.scale-scene .focus [data-slot="menu"], .talk .answer)
+  .choice-row.choice-row:has(> .row-more) { padding-right: 44px; }
+:root[data-touch] .shell :is(.world-page.scale-scene .focus [data-slot="menu"], .talk .answer)
+  .choice-row.choice-row > .row-more { position: absolute; inset: 0 0 0 auto;
   width: 44px; margin: 0; }
 /* A row's second look opens over the rows, which stand still under it. */
 .world-page.scale-scene .focus .led { display: flex; flex-direction: column; }
-.world-page.scale-scene .focus .look-line { order: -1; min-height: 0; margin: 0; padding: 0; font: inherit; }
-.world-page.scale-scene .focus .look-line:not(:has(.second-look)), .world-page.scale-scene .focus .look-room { display: none; }
-.world-page.scale-scene .focus .look-line > .second-look { position: static; padding: 0; background: none;
+:is(.world-page.scale-scene .focus, .talk .answer) .look-line { order: -1; min-height: 0; margin: 0; padding: 0; font: inherit; }
+:is(.world-page.scale-scene .focus, .talk .answer) :is(.look-line:not(:has(.second-look)), .look-room) { display: none; }
+:is(.world-page.scale-scene .focus, .talk .answer) .look-line > .second-look { position: static; padding: 0; background: none;
   font: var(--type-choice); font-weight: 400; color: var(--dim); }
 
 /* Who is here, asked for by the talk's lens or shown for the danger they are: at the painting's foot, beside the pane. */

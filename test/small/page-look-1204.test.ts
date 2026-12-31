@@ -31,10 +31,11 @@ describe('the page\'s look (OR-7500..7507)', () => {
     expect(inputs.every(i => /hidden|data-field="name"/.test(i))).toBe(true);
     expect(read(join(reader, 'creation.css'))).toMatch(/\.composed-write > input \{[^}]*border-bottom/);
   });
-  it('gives the leave and the folio\'s rows a ground and an edge', () => {
+  it('gives the leave a mark on its edge as every row has, and the folio\'s rows a ground and an edge', () => {
     const row = read(join(reader, 'row.css'));
-    // (Not the way on, among them since the leave is no row: it is one of what can be said, DR-332.)
-    expect(row).toMatch(/\.talk \.leave > li:not\(\.way-on\) \.choice-row\.choice-row[^{]*\{[^}]*box-shadow: inset/);
+    // (The leave had an edge of its own while no row of a talk had a mark: OR-13765.)
+    expect(row).not.toContain('.talk .leave');
+    expect(read(join(reader, 'talk.css'))).not.toMatch(/row-mark[^{]*\{ display: none/);
     // On the glass since OR-8148: the row's own ground and an edge, as on every page.
     const folio = new RegExp('\\[data-theme="folio"\\] \\.choice-row\\.choice-row[^{]*\\{[^}]*'
       + 'background-color: var\\(--choice-ground\\); box-shadow: inset');
