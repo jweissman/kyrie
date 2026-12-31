@@ -54,4 +54,21 @@ describe('the game kept in the browser', () => {
     expect([ReaderStore.read()!.text, ReaderStore.read()!.world]).toEqual(['new state', 'old world']);
     expect(storage.getItem('kyrie.mono.v1')).toBeNull();
   });
+  // What was done since the game was kept (LifeNotes, OR-13909): kept beside it until it is kept with that in it.
+  it('keeps what was done since beside the game, alone where none is kept yet, and lets it go once one is', () => {
+    const storage = new Quota(10_000);
+    (globalThis as { localStorage?: unknown }).localStorage = storage;
+    const said = () => { const s = ReaderStore.read(); return s && [s.text, s.noted, s.where]; };
+    expect(ReaderStore.note('gone out', summary('the green'))).toBeTruthy();
+    expect(said()).toEqual(['', 'gone out', 'the green']);
+    expect(ReaderStore.write('state one', summary('the green'), { key: 'W1', text: 'world one' })).toBeTruthy();
+    expect(said()).toEqual(['state one', undefined, 'the green']);
+    expect(ReaderStore.note('gone in', summary('the inn'), ReaderStore.read())).toBeTruthy();
+    expect([...said()!, ReaderStore.read()!.world]).toEqual(['state one', 'gone in', 'the inn', 'world one']);
+    // No room for it: the game is as it was kept, the note before with it.
+    expect(ReaderStore.note('x'.repeat(20_000), summary('the yard'))).toBeUndefined();
+    expect(said()).toEqual(['state one', 'gone in', 'the inn']);
+    ReaderStore.clear();
+    expect(ReaderStore.read()).toBeUndefined();
+  });
 });

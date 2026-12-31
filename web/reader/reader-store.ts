@@ -8,7 +8,10 @@ import { Channel } from './channel';
 // slot: the world is kept in localStorage under this key, read only when the game is taken up (see worldOf): read
 // back whole at every keep in play, it had been eighteen megabytes decoded and a major collection on the page's
 // thread between an act's answer and its drawing (OR-145).
-export interface SavedGame extends SaveSummary { text: string; world?: string; vaulted?: string; slot?: string }
+// noted: what was done since it was kept, or in a life no game of which is kept yet (its text is then empty).
+export interface SavedGame extends SaveSummary {
+  noted?: string; text: string; world?: string; vaulted?: string; slot?: string;
+}
 // Which of two slots holds the kept state, and which the world it names (with that world's key).
 interface Pointer { stateSlot?: Slot; worldSlot?: Slot; worldKey?: string; world?: string; vaulted?: boolean }
 type Slot = 'a' | 'b';
@@ -24,7 +27,27 @@ export class ReaderStore {
   static readonly about = `${ReaderStore.key}.summary`;
   // The world the kept game is played in: kept once, and again only when it changes.
   static readonly world = Channel.named('kyrie.mono.world');
+  // What was done since it was kept (the engine's LifeNotes), in one place, written with every act and let go when a
+  // game is kept that has it: it has its own summary, which is then the game's.
+  static readonly noted = `${ReaderStore.key}.noted`;
+  static note(noted: string, summary: SaveSummary, kept?: SavedGame): SavedGame | undefined {
+    try { localStorage.setItem(this.noted, JSON.stringify({ noted, summary })); } catch { return undefined; }
+    return this.with(kept, noted, summary);
+  }
+  private static with(kept: SavedGame | undefined, noted: string, summary: SaveSummary): SavedGame {
+    const { world, vaulted, slot } = kept ?? {};
+    return { text: kept?.text ?? '', ...world ? { world } : {}, ...vaulted ? { vaulted } : {}, ...slot ? { slot } : {},
+      ...summary, noted };
+  }
   static read(): SavedGame | undefined {
+    const kept = this.kept();
+    try {
+      const text = localStorage.getItem(this.noted);
+      const { noted, summary } = text ? JSON.parse(text) as { noted: string; summary: SaveSummary } : {};
+      return noted && summary ? this.with(kept, noted, summary) : kept;
+    } catch { return kept; }
+  }
+  private static kept(): SavedGame | undefined {
     try {
       const about = localStorage.getItem(this.about);
       const pointer = about ? JSON.parse(about) as SaveSummary & Pointer : undefined;
@@ -112,7 +135,7 @@ export class ReaderStore {
   private static release(state: Slot, world: Slot | undefined) {
     localStorage.removeItem(`${this.key}.${state === 'a' ? 'b' : 'a'}`);
     if (world) { localStorage.removeItem(`${this.world}.${world === 'a' ? 'b' : 'a'}`); }
-    localStorage.removeItem(this.key); localStorage.removeItem(this.world);
+    localStorage.removeItem(this.key); localStorage.removeItem(this.world); localStorage.removeItem(this.noted);
   }
   private static summaryOf(s: SaveSummary & Pointer): SaveSummary {
     return { title: s.title, where: s.where, when: s.when, company: s.company, ...s.ended ? { ended: true } : {},
@@ -122,6 +145,7 @@ export class ReaderStore {
   // it no more (OR-300), until another game is kept in its place.
   static refuse(reason: string) {
     try {
+      localStorage.removeItem(this.noted);
       const about = localStorage.getItem(this.about);
       const was = about ? JSON.parse(about) as object : undefined;
       if (was) { localStorage.setItem(this.about, JSON.stringify({ ...was, refused: reason })); }
@@ -139,7 +163,7 @@ export class ReaderStore {
   static readonly seeds = 20;
   static clear() {
     try {
-      for (const k of [this.key, this.about, this.world, `${this.key}.a`, `${this.key}.b`, `${this.world}.a`,
+      for (const k of [this.key, this.about, this.world, this.noted, `${this.key}.a`, `${this.key}.b`, `${this.world}.a`,
         `${this.world}.b`]) { localStorage.removeItem(k); }
     } catch { /* storage may be refused */ }
     void WorldVault.clear();

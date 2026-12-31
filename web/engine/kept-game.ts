@@ -28,6 +28,8 @@ export interface KeptState {
   bound?: string;
   // The build that kept it (BuildStamp): a game kept by another build is checked as it is opened, not trusted.
   build?: string;
+  // Which life it is of, for what was noted after it (LifeNotes).
+  life?: string;
   checkpoint: Omit<SessionCheckpoint, 'save'> & {
     // introduced: who and what came into the world in play since it was kept (KeptGame.grown), its module's last.
     save: Omit<CampaignSave, 'module' | 'definition' | 'state'> & { state: Omit<State, 'world'>; facts: Facts;

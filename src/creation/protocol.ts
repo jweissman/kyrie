@@ -271,7 +271,8 @@ export type Request =
     memorial?: Memorial; chain?: string; opening?: string }
   // A kept game, with the world it was played in when that is kept apart from it (see KeptGame).
   // apart: as begin's, for a game kept before anything was done in it, which opens as it began.
-  | { kind: 'resume'; saved: string; world?: string; apart?: boolean }
+  // noted: what was done after it was kept, or in a life no game of which is kept yet (saved is then empty).
+  | { kind: 'resume'; saved: string; world?: string; apart?: boolean; noted?: string }
   // The page only chooses: what was done is worded by the engine, a way by the label its own screen gave it (the page's
   // words had been kept as the story: the architecture review's H2).
   // hand: pressed by a player's hand, so refused when it repeats the act just answered, back to back, unless again: a
@@ -362,6 +363,8 @@ export type Message =
   // The game kept after a command: its state, and its world the first time it is kept or after it changes.
   // key: the world the state was kept against, which a state is kept beside and no other.
   | { kind: 'saved'; save: string; summary: SaveSummary; key: string; world?: { key: string; text: string } }
+  // What was done since the game last kept, sent with the frame, before the game can be (LifeNotes).
+  | { kind: 'noted'; note: string; summary: SaveSummary }
   // A game the engine could not keep (it was not kept, and nobody was told: the architecture review's M8): said once
   // while it keeps failing, and tried again (KeepFailure). reason: the error, for the oracle; said: the game's words.
   | { kind: 'unkept'; reason: string; said: string }

@@ -1,9 +1,9 @@
-import { describe, expect, it } from 'bun:test';
+import { afterAll, beforeAll, describe, expect, it } from 'bun:test';
 import { CountryCache } from '../src/campaign/country-cache';
 import { PendingPlacements } from '../src/campaign/pending-placements';
 import { PlayTool } from '../src/cli/play-tool';
 import { Runner } from '../src/cli/runner';
-import type { Message } from '../src/creation/protocol';
+import type { Frame, Message, Request } from '../src/creation/protocol';
 import { PlayerView } from '../src/presentation/player-view';
 import { Digest } from '../src/session/digest';
 import type { PlaySession } from '../src/session/play-session';
@@ -44,7 +44,7 @@ describe('the first fights of a1, as placed', () => {
 });
 // What a world holds back is made before a life's first page only where the company stands among it: a way offered to
 // a place, its row and its mark, is told of the place alone (PendingPlacements.framed, OR-7850). In a1 the company
-// begins on the road into its first town, one way off the green, where eight of the seventeen stories held back begin:
+// begins on the road into its first town, one way off the green, where eight of the stories held back begin:
 // all eight, and the raiders one of them names, had been made before the first page, for the town's plan to be set out
 // round them. The one batch made after the page is all that waited on it, projected once (OR-9362, OR-9363).
 describe('the first page of a life in a1', () => {
@@ -65,7 +65,7 @@ describe('the first page of a life in a1', () => {
   it('has none of the stories one way off made for it, and says what it says once they are', async () => {
     const s = await opened();
     const first = told(s), held = PendingPlacements.held(s.campaign).length;
-    expect([held, PendingPlacements.neared(s.campaign)]).toEqual([18, []]);
+    expect([held, PendingPlacements.neared(s.campaign)]).toEqual([19, []]);
     await s.soon();
     expect(PendingPlacements.neared(s.campaign).length).toBeGreaterThan(8);
     expect(told(s)).toBe(first);
@@ -232,4 +232,58 @@ describe('a press made at once after a life\'s first page', () => {
     expect(taken).toEqual([['s0'], ['kite', 'take-up:unquiettower,circus,boundhowe,silentlord,fellowship,walking',
       'take-up:factors,arcology']]);
   }, 300000);
+});
+// Whoever closes the page a moment after a press finds their life where they left it (OR-13909). A life begun was kept
+// only once all the rest had been taken up again and its world written out, five to eight seconds after a press that
+// went before them: a page loaded again within four had no Continue (test/kept-browser). What was done is noted with
+// the frame (LifeNotes), and done again from there.
+type Noted = Extract<Message, { kind: 'noted' }>;
+type Saved = Extract<Message, { kind: 'saved' }>;
+describe('a press made while the world still holds some back', () => {
+  const paged = () => {
+    const noted: Noted[] = [], saved: Saved[] = [];
+    const host = new EngineHost(m => { if (m.kind === 'noted') { noted.push(m); } if (m.kind === 'saved') { saved.push(m); } });
+    return { host, noted, saved };
+  };
+  const press = (f: Frame): Request => ({ kind: 'perform',
+    command: f.screen.exits.flatMap(e => e.acts).find(a => a.command?.startsWith('go('))!.command! });
+  // The page as a reader has it: where they are, what is offered there, and the story so far.
+  const page = (f: Frame) => JSON.stringify([f.screen.place, f.screen.exits, f.screen.people, f.entries]);
+  const until = async (is: () => boolean) => {
+    for (let i = 0; i < 800 && !is(); i++) { await Bun.sleep(25); }
+    expect(is()).toBe(true);
+  };
+  // What is taken up a while after a frame, a part at a time, is put off: both lives are compared with the same done.
+  const { grace } = EngineTakeUp;
+  beforeAll(() => { EngineHost.keeps = true; EngineTakeUp.grace = 1e9; });
+  afterAll(() => { EngineHost.keeps = false; EngineTakeUp.grace = grace; });
+  it('is kept with its frame, and the same life goes on from it', async () => {
+    for (const [seed, origin] of [['a1', 'kin'], ['kite', 'wanderer']] as const) {
+      const one = paged(), again = paged(), third = paged(), last = paged();
+      for (const r of [{ kind: 'world', seed, opening: 'none' }, { kind: 'creation' }] as Request[]) { await one.host.handle(r); }
+      const first = await one.host.handle({ kind: 'set-out', rolled: true, origin, opening: 'none' }) as Frame;
+      const frame = await one.host.handle(press(first)) as Frame, note = one.noted.at(-1)!;
+      // Closed here: no game of it kept yet, some of the world still held back, and the note all there is.
+      expect([one.saved.length, one.host.played!.holding(), note.note.length < 60000]).toEqual([0, true, true]);
+      const came = await again.host.handle({ kind: 'resume', saved: '', noted: note.note }) as Frame;
+      expect(page(came)).toBe(page(frame));
+      expect(again.host.played!.holding()).toBe(true);
+      // The rest taken up after in both, it is one life.
+      for (const h of [one, again]) { await until(() => h.saved.length > 0 && !h.host.played!.holding()); await h.host.handle({ kind: 'idle' }); }
+      const digest = Digest.of(one.host.played!.campaign);
+      expect(Digest.of(again.host.played!.campaign)).toBe(digest);
+      // What is done after a game was kept is noted beside it, and done again after it.
+      const kept = { kind: 'resume', saved: one.saved.at(-1)!.save, world: one.saved.findLast(m => m.world)!.world!.text } as const;
+      const next = await one.host.handle({ kind: 'perform', command: 'wait' }) as Frame, after = one.noted.at(-1)!.note;
+      expect(page(await third.host.handle({ ...kept, noted: after }) as Frame)).toBe(page(next));
+      expect(Digest.of(third.host.played!.campaign)).toBe(Digest.of(one.host.played!.campaign));
+      // One that comes out otherwise, or another build's, is let go, and the game opens as it was kept.
+      const other = JSON.parse(after) as { steps: { digest?: string }[]; build?: string };
+      for (const noted of [{ ...other, steps: other.steps.map(x => ({ ...x, digest: 'other' })) }, { ...other, build: 'another' }]) {
+        await last.host.handle({ ...kept, noted: JSON.stringify(noted) });
+        expect(Digest.of(last.host.played!.campaign)).toBe(digest);
+      }
+      for (const h of [one, again, third, last]) { await h.host.letGo(); }
+    }
+  }, 240000);
 });

@@ -223,6 +223,9 @@ export class PlaySession {
       steps: structuredClone(this.steps),
       complete: this.complete };
   }
+  // What was done since so many of its steps, as they are kept; and the life's dice, where not the world's.
+  since(steps: number): readonly TranscriptStep[] { return this.steps.slice(steps); }
+  get luck(): string | undefined { return this.drawn?.luck; }
   get acting(): boolean { return this.busy; }
   // Where the game stands, by what has been done in it: one more for every command kept, an act or the session's own
   // (the focus, an aim followed), and the same in a game taken up again; never for what the world held back taken up
@@ -473,15 +476,17 @@ export class PlaySession {
   private static next(this: void, queue: Command[], _battle: Battle): Promise<Command> {
     const next = queue.shift(); return next ? Promise.resolve(next) : Promise.reject(new Error('Transcript ended during combat'));
   }
-  async replay(steps: TranscriptStep[]): Promise<void> {
+  // told: they are the player's own, done again as the game is opened (LifeNotes): each is told as it was, and only
+  // what they say was taken up is.
+  async replay(steps: readonly TranscriptStep[], { told = false } = {}): Promise<void> {
     this.replaying = true;
-    this.written = [...this.steps, ...steps].some(s => s.command.startsWith('take-up:'));
-    try { await this.replayed(steps); } finally { this.replaying = this.written = false; }
+    this.written = told || [...this.steps, ...steps].some(s => s.command.startsWith('take-up:'));
+    try { await this.replayed(steps, told); } finally { this.replaying = this.written = false; }
   }
-  private async replayed(steps: TranscriptStep[]): Promise<void> {
+  private async replayed(steps: readonly TranscriptStep[], told: boolean): Promise<void> {
     for (const [i, step] of steps.entries()) {
       const controller = PlaySession.scripted(step.combat ?? []);
-      await KeptRecord.play(this, step, controller);
+      await KeptRecord.play(this, step, controller, told);
       const recorded = this.steps[this.steps.length - 1]!;
       KeptRecord.matched(step, recorded, i);
     }

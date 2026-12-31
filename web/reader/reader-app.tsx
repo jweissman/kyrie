@@ -276,6 +276,8 @@ export class ReaderApp extends Component<{ query: URLSearchParams }, AppState> {
     if (message.kind === 'saved') {
       // Kept in order: a world going into the vault is waited on before the states after it (see WorldVault).
       this.keeping = this.keeping.then(() => this.keep(message)).catch(() => undefined);
+    } else if (message.kind === 'noted') {
+      this.keeping = this.keeping.then(() => { this.held(ReaderStore.note(message.note, message.summary, this.savedGame)); });
     } else if (message.kind === 'unkept') { if (!this.state.unkept) { this.setState({ unkept: message.said }); } }
     else if (message.kind === 'hex') { HexHeld.take(message); } else if (message.kind === 'chart') { this.charts.take(message.chart); }
     else if (message.kind === 'progress') { this.setState({ stage: message.stage, step: message.step }); }
@@ -315,6 +317,9 @@ export class ReaderApp extends Component<{ query: URLSearchParams }, AppState> {
   // The game last kept in play (see keep), and the one the title offers to carry on with: that, else the one read.
   private lastKept?: SavedGame;
   get savedGame(): SavedGame | undefined { return this.lastKept ?? this.state.saved; }
+  private held(saved?: SavedGame) {
+    if (saved) { this.lastKept = saved; if (this.state.phase !== 'play') { this.setState({ saved }); } }
+  }
   private async keep(message: Extract<Message, { kind: 'saved' }>) {
     const started = performance.now(), size = message.save.length + (message.world?.text.length ?? 0);
     // A state is kept only beside the world it was kept against; the engine is told whether its world is kept here,

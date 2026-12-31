@@ -15,7 +15,8 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('a game kept in the browser', () => 
   let site = '', browser: Awaited<ReturnType<typeof MonoBrowser.launch>>;
   beforeAll(async () => { site = await mkdtemp(join(tmpdir(), 'kyrie-k-')); await SiteBuild.site(site, {}); browser = await MonoBrowser.launch(); }, 300000);
   afterAll(async () => { await browser?.close(); });
-  it('is kept as it goes, the world apart, and taken up again after a reload', async () => {
+  // A second after the step, before the new life has been kept whole, as well as once it has (OR-13909).
+  it.each([1000, 4000])('is kept as it goes, the world apart, and taken up again after a reload %i ms on', async ms => {
     const { page, driver } = await MonoBrowser.page(browser, { width: 1280, height: 800 }, { site, pointer: false, query: '?world=a1&origin=kin&stock=none' });
     await page.waitForSelector('[data-mode="create"]', { timeout: 120000 });
     await SetOut.now(page);
@@ -23,7 +24,7 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('a game kept in the browser', () => 
     // A step anywhere in the town (no stock opening asked, so the life begins in it, OR-8672): the place it leads to is
     // the one kept.
     await driver.pick(c => c.id.startsWith('exit:'), 'a way on'); await driver.settle();
-    await page.waitForTimeout(4000);
+    await page.waitForTimeout(ms);
     const before = (await driver.inspect()).place?.id;
     const unkept = await page.locator('[data-id="unkept"]').count();
     const storage = await page.evaluate(() => ({ local: Object.keys(localStorage).map(k => [k, (localStorage.getItem(k) ?? '').length]) }));

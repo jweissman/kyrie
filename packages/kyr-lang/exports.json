@@ -1,5 +1,5 @@
 {
- "version": "0.29.1",
+ "version": "0.29.2",
  "world": {
   "ActFinds": "class { static bound, static found, static of, static said, static unclear, static written }",
   "AimWords": "class { static doing, static meant, static title, static verbs }",
@@ -85,6 +85,7 @@
   "BoundVerb": "interface { change, declaration, relation }",
   "Brick": "interface { order, stakes }",
   "Bringing": "class { static change, static lower, static once, static relation, static rule }",
+  "Brought": "interface { imports, own, words }",
   "BuildingRecords": "class { static is, static kyr }",
   "Cache": "class { bytes, clear, delete, dropOldest, evicted, get, has, hits, keys, layer, misses, name, oldest, peek, scope, set, size, stats, values }",
   "CacheKind": "interface { layer, most?, name, scope, weigh }",
@@ -161,7 +162,7 @@
   "Lens": "type 'lens_talk' | 'lens_go' | 'lens_look' | 'lens_wait' | 'lens_search'",
   "Lesson": "class { static change }",
   "LineIndex": "class { get, picked, placed, resolving, static of, teaching }",
-  "LineMark": "interface { depth, from?, of }",
+  "LineMark": "interface { brought?, depth, from?, of }",
   "LocalCallingSpec": "interface { description?, id, levels, like, name, playable?, qualities, teaches }",
   "LocalKindSpec": "interface { base, description?, grants?, id, mass?, name, slot?, teaches?, use?, worth? }",
   "LocalPeopleSpec": "interface { callings, description?, grants, homeland?, id, name, nameGroup?, never, playable?, qualities, teaches }",
@@ -189,7 +190,7 @@
   "MilestoneSpec": "interface { id, title, when, worth }",
   "Milestones": "class { static achieved, static actions, static lower, static parse, static talk, static talked, static when, static worth }",
   "ModuleCompiler": "class { instantiate, static aspects, static unique, validate }",
-  "ModuleLine": "class { static added, static brought, static descends, static from, static joined, static mark, static nearest }",
+  "ModuleLine": "class { static added, static brought, static descends, static from, static joined, static lately, static mark, static nearest }",
   "ModuleParser": "class { static chunked, static chunkedWithin, static grammar, static keptWithin, static parse, static parseWithin, static predicate, static reread, static semantics, static valuesWithin, static whole, static wholeWithin }",
   "ModuleSource": "class { static all, static asText, static asserted, static change, static condition, static description, static discovery, static door, static entity, static field, static filed, static filled, static follows, static initially, static is, static item, static milestone, static mode, static observe, static observed, static ownKind, static parted, static passage, static person, static place, static read, static set, static sharing, static sources, static templated, static text, static thing, static topic, static twin, static value, static whole, static width, static written }",
   "ModuleWriter": "class { static call, static calls, static change, static conditionCalls, static number, static passage, static person, static predicate, static query, static value, static view, static write }",

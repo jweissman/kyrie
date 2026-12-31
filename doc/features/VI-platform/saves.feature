@@ -197,3 +197,19 @@ Feature: Saving and loading
       people are the same, and the life's record keeps its dice, so that it is replayed with them. The odds shown were
       true: 10 or better needed, and the dice gave 8, 7, 8, 9, 1 and 1 in the second life
     When: M22-beta, Game
+
+  @OR-13909 @P0 @defect
+  Scenario: Whoever closes the page a second after a press finds their life where they left it
+    Wanted: With a press going before the rest of what a world holds back (OR-13896), a new life was kept only once all the
+      rest had been taken up again and its world written out, 5 s after the frame for 1.3: a page loaded again four
+      seconds after a step had no Continue. One loaded again after one second had none before that either, its world still
+      being written out | the lead, 31 December, from test/kept-browser
+    Spec: test/placements-a1.test.ts
+    In: a press made while the world still holds some back
+    Test: is kept with its frame, and the same life goes on from it
+    Status: closed (31 Dec, first-press-1230): what was done since the game was last kept goes to the page with the frame, a
+      few kilobytes (LifeNotes), and is done again from there, each step held to its digest, before the game is kept
+      whole. A reload at once, one second and four seconds after the step opens where it was left on a1, s0 and kite
+      (test/kept-browser holds the last two on a1). One that comes out otherwise is let go and the game opens as it was kept;
+      one of another edition's likewise, so that a life not yet kept whole does not outlast a new edition
+    When: M22-beta, Instruments

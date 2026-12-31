@@ -290,13 +290,13 @@ export class ReaderOpening {
   }
   // A game kept before anything was done in it opens on its opening again, where the page tells it apart. One that
   // cannot be opened goes back to the title, or where Play took it up, on to a new game (see played).
-  async resume(text: string, world?: string, otherwise: Otherwise = 'title') {
+  async resume(text: string, world?: string, otherwise: Otherwise = 'title', noted?: string) {
     // The engine lets go of a country drawn ahead as a kept game is opened (EngineForesight.drop): the page forgets it
     // too, so that a new game begun after it is rolled afresh, never asked of a country no longer drawn (AX-04).
     this.seedRequest++; this.foreseen = undefined;
     this.app.setState({ phase: 'loading', stage: 'Finding where you left off', error: '', leaving: false });
     await this.enter(this.app.engine.request<Frame>({ kind: 'resume', saved: text, ...world ? { world } : {},
-      apart: this.apart() }), otherwise);
+      ...noted ? { noted } : {}, apart: this.apart() }), otherwise);
   }
   private async enter(request: Promise<Frame>, otherwise: Otherwise, quick = false) {
     // The chart held is another game's.
@@ -478,9 +478,10 @@ export class ReaderOpening {
   // (see played), and then said so on the title, never continued.
   kept(): SavedGame | undefined {
     const saved = this.app.savedGame;
-    return saved && saved.text === this.unopened?.text ? { ...saved, refused: this.unopened.reason } : saved;
+    const { text, noted, reason } = this.unopened ?? {};
+    return saved && reason && saved.text === text && saved.noted === noted ? { ...saved, refused: reason } : saved;
   }
-  private unopened?: { text: string; reason: string };
+  private unopened?: { text: string; noted?: string | undefined; reason: string };
   // A way in from the title, by its id (FirstChoice.title, OR-1072): the game kept here taken up; or New Game, which
   // asks how a new life begins, always in a country never seen (OR-1271). The page draws
   // the engine's rows and binds each to this, nothing else.
@@ -506,7 +507,7 @@ export class ReaderOpening {
       if (!saved) { return; }
       const world = ReaderStore.worldOf(saved) ?? (saved.vaulted ? await WorldVault.get(saved.vaulted) : undefined);
       await this.resume(saved.text, world,
-        this.played.bind(this, saved));
+        this.played.bind(this, saved), saved.noted);
     })();
   };
   // The kept game Continue took up could not be opened (another edition kept it, or its world is gone): the title
@@ -514,7 +515,7 @@ export class ReaderOpening {
   // migrated (beta: no save-compatibility promise), and a new character or a new world is the player's to choose.
   private played(saved: SavedGame, error: unknown) {
     const reason = error instanceof Error ? error.message : String(error);
-    this.unopened = { text: saved.text, reason };
+    this.unopened = { text: saved.text, noted: saved.noted, reason };
     ReaderStore.refuse(reason);
     this.app.setState({ phase: 'title', leaving: false, approach: undefined, error: '' });
   }

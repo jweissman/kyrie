@@ -2,10 +2,8 @@ import { ActWhole } from './act-whole'; import { PlaySession } from '../../src/s
 import { SessionAttention } from '../../src/session/session-attention';
 import { PlayerView } from '../../src/presentation/player-view'; import { PlayerFrame } from '../../src/presentation/player-frame';
 import type { Commanded, Given } from '../../src/session/command-coordinator';
-import { ActionFeedbackView } from '../../src/presentation/action-feedback';
-import { FictionalTime } from '../../src/time/fictional-time';
-import { Undertakings } from '../../src/presentation/undertakings';
-import { ScreenModel } from '../../src/ui/screen-model'; import { FightFrame } from './fight-frame';
+import { ActionFeedbackView } from '../../src/presentation/action-feedback'; import { FictionalTime } from '../../src/time/fictional-time';
+import { Undertakings } from '../../src/presentation/undertakings'; import { ScreenModel } from '../../src/ui/screen-model'; import { FightFrame } from './fight-frame';
 import { FightFlow } from './fight-flow'; import { Tactics } from '../../src/tactics'; import { Pressing } from '../../src/pressing';
 import type { Battle } from '../../src/battle'; import { Travel } from '../../src/session/travel';
 import type { Command } from '../../src/model';
@@ -18,17 +16,14 @@ import { EngineTakeUp } from './engine-take-up'; import { ScreenViews } from '..
 import { FirstChoice } from '../../src/creation/first-choice';
 import { LifeOffers } from '../../src/world/life-offers';
 import { Frontier } from '../../src/world/frontier'; import { EngineForesight } from './engine-foresight';
-import type { Campaign } from '../../src/campaign/campaign';
-import type { CampaignEvent } from '../../src/record/command-event';
+import type { Campaign } from '../../src/campaign/campaign'; import type { CampaignEvent } from '../../src/record/command-event';
 import { Scenarios } from '../scenarios'; import { EngineUnderway } from './engine-underway';
 import type { Entry, Frame, Leaf, Message, Request } from '../../src/creation/protocol';
-import { SaveCodec } from './save-codec'; import { KeepFailure } from './keep-failure';
-import { KeptGame } from './kept-game'; import { WorldKeying } from './world-keying';
+import { KeepFailure } from './keep-failure';
+import { KeptGame } from './kept-game'; import { KeptLife } from './kept-life'; import { type LifeNote, LifeNotes } from './life-notes'; import { WorldKeying } from './world-keying';
 import { Narrator, type Told } from '../../src/presentation/narrator';
-import { Prologue } from '../../src/presentation/prologue';
-import { FightBegun } from '../../src/presentation/fight-begun'; import { FightFates } from '../../src/presentation/fight-fates';
-import { Obituary } from '../../src/narrative/obituary';
-import { Fought } from '../../src/presentation/fought';
+import { Prologue } from '../../src/presentation/prologue'; import { FightBegun } from '../../src/presentation/fight-begun'; import { FightFates } from '../../src/presentation/fight-fates';
+import { Obituary } from '../../src/narrative/obituary'; import { Fought } from '../../src/presentation/fought';
 import { Itineraries } from '../../src/presentation/itinerary';
 import { BuildStamp } from '../../src/session/build-stamp';
 import { Oracle, type OracleAct } from '../../src/presentation/oracle';
@@ -112,7 +107,7 @@ export class EngineHost {
         ...request.apart ? { apart: true } : {}, ...request.opening ? { opening: request.opening } : {} });
       case 'preview': return Creation.preview(request.party, request.generated);
       case 'begin': return this.begin(request); case 'ready': this.starts.prepare(request); return null;
-      case 'resume': return this.resume(request.saved, { world: request.world, apart: request.apart });
+      case 'resume': return this.resume(request.saved, request);
       // A grave move of a fight chosen once (OR-2802), within the battle's turn: armed, and the frame told again.
       case 'perform': return this.turn && EngineAside.arms(this.rehearsal.arming!, request.command) ? this.frame()
         : this.command(() => this.repeats.stale(request) ?? this.repeats.pressed(request)
@@ -126,15 +121,14 @@ export class EngineHost {
         return Itineraries.plan(this.session!.campaign, request.destination)?.legs.map(l => l.to) ?? null;
       // A journey given up: it is no longer held, nor shown.
       case 'unbind': this.bound = undefined; return this.frame(); case 'serial': return Serials.of(request.id) ?? null;
-      case 'kept': this.worlds.acknowledged(request.key, request.ok); return null;
+      case 'kept': this.worlds.acknowledged(request.key, request.ok); if (!request.ok) { this.notes.refused(); } return null;
       // The page's download waits for the command under way (the independent review's A2).
       // With the story so far, so that a game opened from the file has its Story page (the review's A24).
       // A save file says which build made it (COR-06: it had carried no stamp): it is checked as it is opened, as
       // any file brought in is, and one too old to open says whose it was.
       // A rehearsal under way is no command: the game is as it stood before it.
       case 'checkpoint': if (!this.rehearsal.on) { await this.working; } await this.up.settled();
-        return this.session ? JSON.stringify({ build: BuildStamp.current, checkpoint: this.session.checkpoint(true),
-          log: this.log, ...this.bound ? { bound: this.bound } : {} }) : null;
+        return this.session ? KeptLife.file(this.session, this.log, this.bound) : null;
       // Every surface earned (the oracle's; a spec's earned stage, OR-1245), and the frame drawn again with them.
       // Both once what is being taken up between frames is (EngineTakeUp.waits): read meanwhile, a take-up under way
       // was counted with the next command (OR-8825).
@@ -148,56 +142,55 @@ export class EngineHost {
     const state = this.made.choose(step, value), only = state.at === 'go' ? undefined : 'read';
     this.starts.readying(this.made.starting(), only); return state;
   }
-  private async begin(r: Starting): Promise<Frame> {
+  // noted: a life begun already, no game of which was kept: begun again, and what was done in it done again.
+  private async begin(r: Starting, noted?: LifeNote): Promise<Frame> {
     const game = this.abandon(); this.foresight.begun();
     // Made ready while the player read the page: only what is left of it is waited for, and said as it goes.
-    const session = await this.starts.take(r);
+    const session = await this.starts.take(r, noted);
     this.starts.said('Telling where you are');
     if (game !== this.game) { throw new Error('Another game was begun meanwhile.'); }
-    this.frontier = r.campaign === Creation.generated
-      ? new Frontier(r.seed, Scenarios.source(), r.terrain ? { region: { terrain: r.terrain } } : {}) : undefined;
+    this.frontier = r.campaign === Creation.generated ? KeptLife.beyond(r.seed, r.terrain) : undefined;
     if (this.frontier) { session.extend(this.widening(game)); }
-    return this.took(session, !!r.apart);
+    if (noted) { await session.replay(noted.steps, { told: true }); }
+    return this.took(session, !!r.apart, { start: r, noted });
   }
   // A session begun elsewhere, told as one begun here, its opening apart: the lookbook's fixed fragment (OR-543), whose
   // frames are the rows its specimens are drawn from, the engine's own as the page has them.
   adopt(session: PlaySession): Frame { this.abandon(); this.frontier = undefined; return this.took(session, true); }
   // A game begun: its session played, nothing of the last one's telling kept, and its first page told.
-  private took(session: PlaySession, apart: boolean): Frame {
-    this.session = session; this.log = []; this.opening = []; this.screen = undefined; this.told = undefined;
-    this.country = this.commanded = undefined; this.crossed = false; this.worlds.held = undefined; this.apart = apart;
+  private took(session: PlaySession, apart: boolean,
+    { start, noted }: { start?: Starting; noted?: LifeNote | undefined } = {}): Frame {
+    this.session = session; this.worlds.held = undefined; this.bound = noted?.bound;
+    this.notes.begun(start, noted?.life);
+    return this.opens(noted ? LifeNotes.told(noted) : [], apart);
+  }
+  // Its first page told, on its opening where nothing was done in it yet (apart: told by itself, before the place).
+  // Kept before anything was done (the page left in its opening), it opens as it began, on its opening; there is
+  // nothing to take up (reloaded in the opening, the place had said why the company came three times over: in the
+  // recap, the place and the aim).
+  private opens(log: Entry[], apart: boolean): Frame {
+    const fresh = log.every(e => Prologue.kept(e));
+    this.log = log; this.opening = []; this.screen = undefined; this.told = undefined;
+    this.country = this.commanded = undefined; this.crossed = this.resumed = !fresh; this.apart = fresh && apart;
     return this.settled();
   }
   // A game kept in this browser (packed), or a save file: a checkpoint, with or without the page's telling of it.
   // A game kept in this browser is its state and the world it names, kept apart (see KeptGame).
-  private async resume(text: string, { world, apart }: { world?: string; apart?: boolean } = {}): Promise<Frame> {
-    const game = this.abandon(); this.foresight.drop();
-    const { parsed, part } = await KeptGame.opened(text, world);
+  // noted: what was done since it was kept (LifeNotes), done again; where that comes out otherwise, it opens as kept.
+  private async resume(text: string, { world, apart, noted }: { world?: string; apart?: boolean; noted?: string } = {}):
+    Promise<Frame> {
+    const game = this.abandon(), note = LifeNotes.read(noted); this.foresight.drop();
+    const opened = await LifeNotes.beside(text, world, note);
     if (game !== this.game) { throw new Error('Another game was begun meanwhile.'); }
-    const saved = KeptGame.join(parsed, part), kept = KeptGame.state(parsed);
-    // Parsed here for this alone, it is handed over; one this very build kept (state and world) is not checked again.
-    // One kept by another build is checked as it is opened, and if it cannot be, the player is told why.
-    const trusted = kept && parsed.build === BuildStamp.current;
-    try { this.session = PlaySession.resume(saved.checkpoint, { owned: true, trusted }); } catch (error) {
-      throw trusted ? error : KeptGame.unopened(parsed, error);
-    }
-    // The world it came with is kept already: known by the same key, and by the module the campaign now holds.
-    // One another build kept is keyed and kept again, as this one writes it.
-    this.worlds.held = trusted && part
-      ? { ...KeptGame.taken(parsed.world, part, this.session.checkpoint(true).save), kept: true } : undefined;
-    const t = saved.checkpoint.transcript, terrain = t.drawn?.terrain;
-    this.frontier = Frontier.generated(t.scenario)
-      ? new Frontier(t.seed, Scenarios.source(), terrain ? { region: { terrain } } : {}) : undefined;
-    this.session.extend(this.frontier ? this.widening(game) : new AwaitedStagings(Scenarios.source()));
-    this.log = (saved.log ?? []).map((e, i) => ({ ...e, id: e.id ?? i, notes: e.notes ?? [] }));
-    this.bound = saved.bound;
-    this.opening = []; this.screen = undefined; this.told = this.commanded = undefined; this.country = undefined;
-    // Kept before anything was done (the page left in its opening), it opens as it began, on its opening; there is
-    // nothing to take up (reloaded in the opening, the place had said why the company came three times over: in the
-    // recap, the place and the aim).
-    const fresh = this.log.every(e => Prologue.kept(e));
-    this.crossed = !fresh; this.resumed = !fresh; this.apart = fresh && !!apart;
-    return this.settled();
+    if ('start' in opened) { return this.begin(opened.start, opened); }
+    const { session, held, frontier, log, bound, state } = KeptLife.opened(opened);
+    this.session = session; this.worlds.held = held; this.frontier = frontier; this.bound = bound;
+    session.extend(frontier ? this.widening(game) : new AwaitedStagings(Scenarios.source()));
+    this.notes.opened(session, log, state && (state.life ?? ''));
+    const after = LifeNotes.after(note, state);
+    if (!after.length) { return this.opens(log, !!apart); }
+    try { await session.replay(after, { told: true }); } catch { return this.resume(text, { world, apart }); }
+    this.bound = note!.bound; return this.opens(LifeNotes.told(note!, log), !!apart);
   }
   private async perform(command: string,
     context: Context = EngineAside.said(this.screen, command, this.session?.told?.question)): Promise<Frame> {
@@ -429,9 +422,19 @@ export class EngineHost {
   // with it: taken up only once the world new to keep was keyed (rest), the page's first press had come before it and
   // paid for it within its act (take-up:factors,den and go, OR-8825).
   // And a press made meanwhile goes before the keep, which waits for its command (EngineTakeUp.clear, OR-7110).
+  // What was done goes to the page at once, before any of that (LifeNotes).
   saving() {
+    this.note();
     void this.up.clear(this, () => !this.rehearsal.on && this.busy === this.game && this.working)
       .then(() => this.keep());
+  }
+  private readonly notes = new LifeNotes(m => this.post(m));
+  private note() {
+    const s = EngineHost.keeps && !this.turn && this.session;
+    if (s) { this.notes.write(s, this.log, this.summary(s), this.bound); }
+  }
+  private summary(s: PlaySession) {
+    return KeptGame.summary(s.campaign, this.screen?.place.name ?? '', this.frontier && s.seed);
   }
   private static held(session: PlaySession) { return session.campaign.world; }
   // What changed is kept; the world it happened in, only when it is new.
@@ -447,17 +450,14 @@ export class EngineHost {
       if (!checkpoint || !at) { return; }
       // Marked kept before it is packed: a second keep asked meanwhile (a followed aim's) finds nothing to keep.
       session.kept(at);
-      const world = this.worlds.of(checkpoint);
-      const save = session.spend('checkpoint', () => JSON.stringify({ ...KeptGame.split(checkpoint, world, this.log,
-        EngineHost.held(session)), ...this.bound ? { bound: this.bound } : {} }));
-      // The world goes with the state until the page says it has kept it (see WorldKeying.acknowledged).
-      const summary = KeptGame.summary(session.campaign, this.screen?.place.name ?? '', this.frontier && session.seed);
-      const fresh = world.kept || world.sent ? undefined : { key: world.key, text: await WorldKeying.packed(world) };
-      const packed = await SaveCodec.pack(save);
+      const world = this.worlds.of(checkpoint), stands = LifeNotes.stands(session, this.log);
+      const saved = await KeptLife.sending(session, checkpoint, world, { log: this.log, life: this.notes.life,
+        bound: this.bound, summary: this.summary(session), live: EngineHost.held(session) });
       // Left for another while it was packed, it is kept nowhere: the one begun is the game this page keeps.
       if (this.session !== session) { return; }
-      this.post({ kind: 'saved', save: packed, summary, key: world.key, ...fresh ? { world: fresh } : {} });
-      if (fresh) { world.sent = true; } this.unkept.kept();
+      this.post(saved);
+      // And what was done while it was written, after it.
+      if (saved.world) { world.sent = true; } this.unkept.kept(); this.notes.sent(stands); this.note();
     } catch (error) {
       if (at) { session.kept(''); }
       // A command begun before the game could be kept: it is kept after that one. Anything else is said to the page,

@@ -152,13 +152,15 @@ export class EngineStarts {
     this.ready = { key, started };
   }
   // The start Begin asks for: the one made ready for the same choices, what is left of it, or a fresh one.
-  async take(r: Starting): Promise<PlaySession> {
+  // again: a life begun already, begun again as it was (LifeNotes): with its own dice.
+  async take(r: Starting, again?: { luck?: string }): Promise<PlaySession> {
     const key = EngineStarts.key(r), ready = this.ready?.key === key ? this.ready.started : undefined;
     clearTimeout(this.soon); this.soon = undefined; this.next = undefined; this.foreseen = undefined;
     this.ready = undefined; this.waiting = key; this.saying = undefined;
     try {
       if (ready) { this.said('Placing its people'); }
-      const session = await (ready?.catch(() => this.start(r, true)) ?? this.afresh(r)), luck = this.luck.of(r.seed);
+      const session = await (ready?.catch(() => this.start(r, true)) ?? this.afresh(r));
+      const luck = again ? again.luck : this.luck.of(r.seed);
       return luck ? session.fortuned(luck) : session;
     } finally { this.waiting = undefined; }
   }
