@@ -20,7 +20,8 @@ class Drawn {
   // The plan as plain values, its lines, and, of so many of them, its painting.
   plan(name: string, plan: FloorPlan, painted: boolean): void {
     const rgba = painted && plan.rooms.length ? new PlanRelief(plan, Drawn.unit).picture(plan.rooms[0]!.id).rgba : '';
-    this.by[name] = Drawn.hash(JSON.stringify(plan), JSON.stringify(PlanInk.marks(plan, { names: {}, size: 12 })), rgba);
+    const lines = JSON.stringify(PlanInk.marks(plan, { names: {}, size: 12 }));
+    this.by[name] = Drawn.hash(JSON.stringify(plan), lines, rgba);
   }
   record(name: string, record: Structure, painted: boolean): void {
     this.by[`${name} record`] = Drawn.hash(JSON.stringify(record));
@@ -28,8 +29,9 @@ class Drawn {
       this.plan(`${name} ${floor}`, StructurePlan.of(record, { floor }), painted);
     }
   }
+  private static file(this: void, path: string): Promise<string> { return Bun.file(path).text(); }
   static async all(): Promise<Record<string, string>> {
-    const drawn = new Drawn(), file = (path: string): Promise<string> => Bun.file(path).text();
+    const drawn = new Drawn();
     for (let n = 0; n < 200; n++) { drawn.plan(`floor ${n}`, FloorPlanner.plan(Floors.asked(n, RoomUses.book), RoomUses.book), n < 40); }
     for (const [i, { name, graph, floor, cells }] of WrittenFloors.all().entries()) {
       drawn.plan(`written ${name}`, FloorPlans.of(graph, { seed: name, floor, cells }), i % 12 === 0);
@@ -40,8 +42,8 @@ class Drawn {
       }
     }
     for (const kind of ['castle', 'abbey', 'academy']) {
-      const laying = JSON.parse(await file(`data/structures/laid/${kind}.json`)) as Laying;
-      for (let n = 0; n < 6; n++) { drawn.record(`laid ${kind} ${n}`, await LaidRecords.of(laying, `key ${n}`, file), n < 3); }
+      const laying = JSON.parse(await Drawn.file(`data/structures/laid/${kind}.json`)) as Laying;
+      for (let n = 0; n < 6; n++) { drawn.record(`laid ${kind} ${n}`, await LaidRecords.of(laying, `key ${n}`, Drawn.file), n < 3); }
       for (const [i, one] of GreatStood.drawn(kind).entries()) {
         const stood = GreatStood.stood(one, i + 1, { kind, land: 'forest', principle: 'one', theme: 'dungeon' });
         if (stood) { drawn.record(`stood ${kind} ${i}`, stood, i % 50 === 0); }

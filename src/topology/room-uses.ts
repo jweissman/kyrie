@@ -59,13 +59,12 @@ export class RoomUses {
   // What stands in a cave where masons would have set the one: the rock's own work, or what can be carried in.
   private static readonly rough: Partial<Record<StructureThing, FixtureKind>> = { pillar: 'spike', statue: 'spike', shelf: 'crate' };
   // What time, water and the rock itself leave lying about, whatever the room was for.
-  private static left(made: Made, age: number, wet: number): Piece[] {
+  private static left(this: void, made: Made, age: number, wet: number): Piece[] {
     return [...made === 'cave' ? [{ kind: 'spike' as const, how: 'strewn' as const, n: 3 }] : [],
       ...wet > 1 ? [{ kind: 'mushroom' as const, how: 'walls' as const, n: wet - 1 }] : [],
       { kind: 'rubble', how: 'walls', n: age }, { kind: 'web', how: 'corners', odds: age * 0.12 },
       ...made !== 'cave' && age > 1 ? [{ kind: 'roots' as const, how: 'walls' as const, n: 1, odds: 0.35 }] : []];
   }
   // All of it, as the drawer is handed it.
-  static readonly book: UseBook = { uses: this.uses, rough: this.rough,
-    left: (made, age, wet) => this.left(made, age, wet) };
+  static readonly book: UseBook = { uses: this.uses, rough: this.rough, left: this.left };
 }

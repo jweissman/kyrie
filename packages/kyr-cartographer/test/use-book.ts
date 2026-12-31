@@ -1,4 +1,4 @@
-import type { Use, UseBook } from '../src/index';
+import type { Made, Piece, Use, UseBook } from '../src/index';
 
 // A setting of the drawer's own, for its tests: a bath-house, of rooms that no game has.
 export class BathHouse {
@@ -20,5 +20,8 @@ export class BathHouse {
       spring: { ...this.broad, shapes: { built: ['apse', 'cross'], cut: ['apse'], cave: ['cave'] },
         pieces: [{ kind: 'altar', how: 'before', across: 2 }, { kind: 'brazier', how: 'flank', across: 2 }] } },
     rough: { pillar: 'spike' },
-    left: (_, age, wet) => [{ kind: 'rubble', how: 'walls', n: age }, { kind: 'mushroom', how: 'walls', n: wet }] };
+    left: this.left };
+  private static left(this: void, _: Made, age: number, wet: number): Piece[] {
+    return [{ kind: 'rubble', how: 'walls', n: age }, { kind: 'mushroom', how: 'walls', n: wet }];
+  }
 }

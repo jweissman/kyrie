@@ -24,7 +24,9 @@ export interface FloorAsked extends FloorHints {
 // the cartographer, which knows nothing of the world (packages/kyr-cartographer). What it gives back is a drawing, and
 // the same for every client: no rule, no way's length and no fact of the world is read from it.
 export class FloorPlans {
-  static of(graph: PlaceGraph, asked: FloorAsked): FloorPlan { return FloorPlanner.plan(this.asked(graph, asked), RoomUses.book); }
+  static of(graph: PlaceGraph, asked: FloorAsked): FloorPlan {
+    return FloorPlanner.plan(this.asked(graph, asked), RoomUses.book);
+  }
   static asked(graph: PlaceGraph, asked: FloorAsked): PlanAsked {
     const { seed, floor, cells, spans, rooms, later, made = 'cut', age = 1, wet = 0 } = asked;
     const on = new Set(floor), places = this.first(graph, on), all = graph.ways.filter(w => w.a !== w.b);

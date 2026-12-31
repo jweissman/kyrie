@@ -14,7 +14,9 @@ export class PlanBuilt {
   private static readonly step = 0.18;
   private readonly ground: Ground;
   private readonly wrong: string[] = [];
-  private constructor(private readonly plan: FloorPlan, private readonly book: UseBook) { this.ground = new Ground(plan.width, plan.height); }
+  private constructor(private readonly plan: FloorPlan, private readonly book: UseBook) {
+    this.ground = new Ground(plan.width, plan.height);
+  }
   static wrong(plan: FloorPlan, book: UseBook): string[] {
     const built = new PlanBuilt(plan, book), solids = PlanSolids.of(plan);
     built.walls(PlanWalls.of(plan));
