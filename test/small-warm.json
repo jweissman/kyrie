@@ -1095,7 +1095,7 @@
     "test/small/places-to-look.test.ts": 6,
     "test/small/plain-copy.test.ts": 5,
     "test/small/plan-layout.test.ts": 86,
-    "test/small/planar-laws.test.ts": 2212,
+    "test/small/planar-laws.test.ts": 1950,
     "test/small/planning-views.test.ts": 89,
     "test/small/play-press-takes.test.ts": 28,
     "test/small/played-no-prefix.test.ts": 146,
