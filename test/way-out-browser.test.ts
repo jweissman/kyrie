@@ -135,10 +135,12 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('the way out of play', () => {
       await page.waitForSelector(HowStands.row('options'));
       expect(await page.locator('.aside, [data-control="game-mark"]').count()).toBe(0);
       await HowStands.away(page);
-      // The place's own rows, turned to their end, no page of them over four and the turn.
+      // The place's own rows, turned to their end, no page of them over four and the turn: which is within More ways…
+      // where that is among the four (WaysElse, OR-13760).
       for (let n = 0; n < 9 && !await page.locator(HowStands.row('place:standing')).count(); n++) {
         expect(await page.locator('.zx [data-row]').count()).toBeLessThanOrEqual(5);
-        await HowStands.turned(page, HowStands.row('place:more'));
+        await HowStands.turned(page, HowStands.row(await page.locator(HowStands.row('place:more')).count()
+          ? 'place:more' : 'place:kind:ways'));
       }
       await page.click(HowStands.row('place:standing'));
       await HowStands.up(page, true);

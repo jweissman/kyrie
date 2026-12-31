@@ -23,11 +23,16 @@ export class WaysElse {
     const within = { ...asked, within: WaysRow.id };
     return on ? { ...within, marks: this.both(asked, WaysRow.id, on) } : { ...within, lens: turn };
   }
-  // The page that row asks, with the turn after its ways and the turn's own mark.
+  // The page that row asks, with the turn after its ways and the turn's own mark: to the place's page and none of the
+  // ways, so by the place's own command (Focusing: focus:place:<page>).
   static asked(ways: PlaceAsked, first: PlaceAsked | undefined): PlaceAsked {
-    const on = first?.within ? this.control(first) : undefined, turn = on ?? (first?.within ? first.lens : undefined);
+    const on = first?.within ? this.past(this.control(first)) : undefined;
+    const turn = on ?? (first?.within ? this.past(first.lens) : undefined);
     return turn ? { ...ways, ...on ? { controls: [...ways.controls, on] } : { lens: turn },
       marks: { ...ways.marks, [turn.id]: first!.marks[turn.id] ?? [] } } : ways;
+  }
+  private static past(turn: Choice | undefined): Choice | undefined {
+    return turn && { ...turn, ...turn.command ? { command: turn.command.replace(/^focus:page:/, 'focus:place:') } : {} };
   }
   // The control that turns to the rest, where the page has one.
   private static control({ controls }: PlaceAsked): Choice | undefined {

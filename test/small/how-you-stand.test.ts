@@ -90,7 +90,8 @@ const Walk = {
     if ('place' in at) {
       const q = at.place.question!;
       return ZxPlay.listed(q).map(c => {
-        const page = /^focus:page:(\d+)$/.exec(c.command ?? ''), asks = /^focus:ask:(place:kind:.+)$/.exec(c.command ?? '');
+        const page = /^focus:(?:page|place):(\d+)$/.exec(c.command ?? '');
+        const asks = /^focus:ask:(place:kind:.+)$/.exec(c.command ?? '');
         const ask = (focus: object): Frame => ({ ...at.place,
           question: MenuTree.question(at.place, { kind: 'place', ...focus }) }) as Frame;
         return { does: c.command ?? c.id,

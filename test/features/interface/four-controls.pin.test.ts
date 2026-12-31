@@ -2,6 +2,7 @@ import { describe, expect, it } from 'bun:test';
 import { Tiny } from '../../support/tiny';
 import { MenuTree } from '../../../src/frame/menu-tree';
 import { PlaceQuestion } from '../../../src/frame/place-question';
+import { WaysRow } from '../../../src/frame/ways-row';
 import { TerminalPlace } from '../../../src/cli/terminal-place';
 import type { Frame } from '../../../src/creation/protocol';
 import { MenuCensus } from '../../support/menu-census';
@@ -36,7 +37,8 @@ describe('Interface › The question\'s controls', () => {
     const framed = MenuTree.framed({ screen: t.screen, leaf: t.leaf } as unknown as Frame);
     const page = (n: number) => ({ ...framed, question: MenuTree.question(framed, { kind: 'place', page: n }) }) as Frame;
     const first = page(0).question!.place!, second = page(1).question!.place!;
-    expect([first.rows.length, first.promoted]).toEqual([4, 4]);
+    // Its ways are behind one row of the four (OR-13760), after the one that leads.
+    expect([first.rows.length, first.promoted, first.rows.filter(r => r.id === WaysRow.id).length]).toEqual([4, 1, 1]);
     // Four, and nothing beside them (rule 4): no page turned on, neither Back (nowhere to go back to) nor Yourself
     // among them (OR-8198); every lens out on the rail, and what the four leave a lens away.
     expect(first.controls).toEqual([]);

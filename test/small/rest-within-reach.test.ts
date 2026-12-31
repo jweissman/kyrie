@@ -38,7 +38,7 @@ const reached = (t: Tiny): Set<string> => {
     // The page the ways are asked for on may have the turn to the rest, or to the waits (WaysElse).
     const drawn = page({ page: n }).flatMap(r => (r.id === WaysRow.id ? page({ asking: r.id }) : [r]));
     for (const r of AskedRows.whole(framed, drawn)) {
-      const turn = /^focus:page:(\d+)$/.exec(r.command ?? '');
+      const turn = /^focus:(?:page|place):(\d+)$/.exec(r.command ?? '');
       if (turn) { next.push(Number(turn[1])); } else if (r.command) { commands.add(r.command); }
     }
   }

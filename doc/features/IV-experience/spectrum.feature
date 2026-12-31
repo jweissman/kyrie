@@ -1190,14 +1190,14 @@ Feature: The Spectrum: the player descaled, a rendering option
       among them (Gathering.turned, WaysElse). The way the aim leads by keeps its row, and a place with nothing but ways
       keeps its ways, the turn its fourth. In five lives of Tethys, 101 pages at rest, those of five rows fell from 49 to
       5, and the 81 moves the lives made cost the presses they had, 86; of the 354 acts that stood on a first page 61 are
-      one press further. In four lives of the reference game, 225 pages, they fell from 144 to 77, and 164 moves cost no
-      press more. The rest of them are OR-13763. The quiet row to how one stands (DR-630) is not counted in these: it
+      one press further. In four lives of the reference game, 221 pages, they fell from 139 to 74, and 161 moves cost
+      169 presses where they had cost 168. The rest of them are OR-13763. The quiet row to how one stands (DR-630) is not counted in these: it
       stands under four on 27 more of the 101 pages
     When: M22-beta, Game
 
   @OR-13763 @P2 @requirement
   Scenario: A place in the Spectrum with one way to spare has four rows too
-    Wanted: Of the pages at rest in four lives of the reference game 77 in 225 have five rows still, and in five lives of
+    Wanted: Of the pages at rest in four lives of the reference game 74 in 221 have five rows still, and in five lives of
       Tethys 5 in 101: no two of their rows may be gathered, for one way alone may give its place, the rest being the
       aim's, a danger's, whoever has something new, or a way not yet taken. Acceptance: no place at rest has a fifth row,
       and no common journey costs more than one press more | the Instruments builder, 31 December (DR-267, OR-13760)

@@ -157,7 +157,13 @@ describe('the ways of a place of more rows than two pages hold', () => {
     expect(drawn(first)).toEqual(first.rows);
     expect([first.rows.length, first.rows.some(r => r.id === WaysRow.id)]).toEqual([4, true]);
     expect(drawn(ways).length).toBeLessThanOrEqual(4);
-    expect(drawn(ways).at(-1)).toEqual(first.lens!);
+    expect(drawn(ways).at(-1)).toEqual({ ...first.lens!, command: 'focus:place:1' });
+    // Pressed there, it comes to the place's own page of the rest, and what was asked is let go: by the command it has
+    // beside the four it had turned to the ways again, and the rest was had by nothing (test/way-out-browser).
+    for (const key of [first.rows.find(r => r.id === WaysRow.id)!.command!, drawn(ways).at(-1)!.command!]) {
+      await t.session.command({ key, quiet: true });
+    }
+    expect(t.session.focus).toEqual({ kind: 'place', page: 1 });
     expect(marks[WaysRow.id]).toEqual([...first.marks[WaysRow.id]!, ...first.marks[PlaceQuestion.more]!]);
     // The page's own rows are the ways alone, as every client that draws the lenses has them.
     expect(ways.rows.map(r => r.id)).not.toContain(PlaceQuestion.more);

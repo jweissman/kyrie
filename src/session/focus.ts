@@ -24,7 +24,8 @@ import type { Told as Opened } from '../presentation/prologue';
 // focus:ask:talk:own, let go by anything done or turned to.
 // asks (trading): whether to buy or to sell is asked first (DR-268, TradeQuestion.asked); its page is then the side.
 // asking (at the place): an opener with a focus asked in place of the four (OR-1301: the speaking door's riddle, its
-// words the rows), by its row's id; set by focus:ask:<id>, let go by anything done or focus:place.
+// words the rows), by its row's id; set by focus:ask:<id>, let go by anything done, by focus:place, or by
+// focus:place:<page>, a page of the place's own (focus:page:<page> is one of what is asked).
 export type Focus = { kind: 'place'; page?: number; owed?: Owed; armed?: string; opened?: Opening; asking?: string }
   | { kind: 'talk'; with: string; page: number; trading: boolean; asks?: true; own?: true; owed?: Owed; armed?: string }
   | { kind: 'opening'; told: Opened; page: number; answered?: boolean; owed?: Owed; armed?: string };
@@ -44,7 +45,7 @@ export interface Conversation {
 }
 // The session's commands of focus, which change no world fact and take no watch, kept as steps of the transcript so
 // that a replay reaches the same focus (as follow: is).
-export type FocusCommand = { kind: 'place' } | { kind: 'talk'; with: string } | { kind: 'page'; page: number }
+export type FocusCommand = { kind: 'place'; page?: number } | { kind: 'talk'; with: string } | { kind: 'page'; page: number }
   | { kind: 'trade'; open: boolean; page?: number; asks?: true } | { kind: 'on' } | { kind: 'arm'; command: string }
   | { kind: 'opening'; page: number } | { kind: 'ask'; id: string };
 
@@ -77,7 +78,7 @@ export class Focusing {
     on: { open: true }, sell: { open: true, page: 1 }, ask: { open: true, asks: true }, off: { open: false } };
   static parse(command: string): FocusCommand | undefined {
     const [kind, arg] = command.slice(this.prefix.length).split(/:(.*)/s);
-    if (kind === 'place') { return { kind: 'place' }; }
+    if (kind === 'place') { return { kind: 'place', ...arg && /^\d+$/.test(arg) ? { page: Number(arg) } : {} }; }
     if (kind === 'on' && arg === undefined) { return { kind: 'on' }; }
     if (kind === 'talk' && arg) { return { kind: 'talk', with: arg }; }
     if (kind === 'page' && /^\d+$/.test(arg ?? '')) { return { kind: 'page', page: Number(arg) }; }
@@ -194,6 +195,13 @@ export class Focusing {
   static turned(at: { focus: Focus; conversation?: Conversation; command: FocusCommand; campaign: CampaignView;
     turned: string[]; led?: string }): { focus: Focus; conversation?: Conversation } {
     const { command: c, campaign } = at, focus = this.unarmed(at.focus);
+    // At the place, its next page of rows (the place's question: OR-1490); the first is its own (no page said).
+    // What is owed of what was said is still to be asked for on any page (SpeechOwed). A page of the place's own is
+    // turned to from what is asked in place of the four too, which is let go (WaysElse).
+    if (focus.kind === 'place' && (c.kind === 'page' || c.kind === 'place' && c.page)) {
+      return { focus: { kind: 'place', ...c.page ? { page: c.page } : {}, ...focus.owed ? { owed: focus.owed } : {},
+        ...focus.opened ? { opened: focus.opened } : {}, ...c.kind === 'page' && focus.asking ? { asking: focus.asking } : {} } };
+    }
     if (c.kind === 'place') { return { focus: focus.kind === 'opening' ? this.opened(focus) : this.place }; }
     // The opening's next page (OR-2412); with no opening told (a replay), nothing.
     if (c.kind === 'opening') {
@@ -219,12 +227,6 @@ export class Focusing {
     // At the place, an opener with a focus asked in place of the four (OR-1301): the riddle's words its rows.
     if (focus.kind === 'place' && c.kind === 'ask') {
       return { focus: { kind: 'place', asking: c.id, ...focus.opened ? { opened: focus.opened } : {} } };
-    }
-    // At the place, its next page of rows (the place's question: OR-1490); the first is its own (no page said).
-    // What is owed of what was said is still to be asked for on any page (SpeechOwed).
-    if (focus.kind === 'place' && c.kind === 'page') {
-      return { focus: { kind: 'place', ...c.page ? { page: c.page } : {}, ...focus.owed ? { owed: focus.owed } : {},
-        ...focus.opened ? { opened: focus.opened } : {}, ...focus.asking ? { asking: focus.asking } : {} } };
     }
     if (focus.kind === 'talk' && c.kind === 'ask' && c.id === 'talk:own') {
       return { focus: { ...this.answered(focus), trading: false, own: true },
