@@ -49,8 +49,10 @@
 --- base
   Entity {t}_co: institution "{co}".
   Measure {t}_deepest(group). Measure {t}_depthOf(place).
-  // How deep the company has been: one rule, woken as a room is first been in, the deepest level's depth kept.
-  Rule {t}_deep when been(party, ?p) and deepLevelOf(?p, ?l) and {t}_depthOf(?l) > {t}_deepest(party) { Set {t}_deepest(party) to {t}_depthOf(?l). } Measure {t}_owed(group). Measure {t}_last_bounty(group). Measure {t}_co_since(group). Measure {t}_duty_by(group).
+  // How deep the company has been: one rule, the deepest level's depth kept. Whether it is in the deep now, a question
+  // of no variable, is asked first, so that no room first been in anywhere else wakes it.
+  Query {t}_inDeep() means at(party, ?q) and deepLevelOf(?q, ?m).
+  Rule {t}_deep when {t}_inDeep() and been(party, ?p) and deepLevelOf(?p, ?l) and {t}_depthOf(?l) > {t}_deepest(party) { Set {t}_deepest(party) to {t}_depthOf(?l). } Measure {t}_owed(group). Measure {t}_last_bounty(group). Measure {t}_co_since(group). Measure {t}_duty_by(group).
   Relation {t}_posted(entity). Relation {t}_taken(entity). Relation {t}_done(entity). Relation {t}_paid(entity).
   Relation {t}_co_told(group). Relation {t}_marked(place).
   Relation {t}_duty(group). Relation {t}_duty_met(group). Relation {t}_duty_told(group). Relation {t}_co_shirked(group).
