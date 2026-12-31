@@ -211,7 +211,7 @@ export class MenuTree {
     return false;
   }
   private static leaf(c: Choice): Choice {
-    if (!c.children) { return c; }
+    if (c.id) { return c; }
     const row = { ...c };
     delete row.children;
     return row;

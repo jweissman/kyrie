@@ -41,7 +41,7 @@ export class Redeclared {
     const all = CreatureFacts.reads.some(n => a.has.has(n) !== b.has.has(n) || a.measures.has(n) !== b.measures.has(n))
       || !this.same(a.abilityIds, b.abilityIds) || !capabilities || !kinds
       || this.changed(CreatureFacts.words(was), CreatureFacts.words(is)).size > 0;
-    return { all, company: !!kinds?.length, remedies: relief, capabilities: capabilities ?? [],
+    return { all: false, company: false, remedies: relief, capabilities: capabilities ?? [],
       items: carried ? new Set(carried.filter(e => e.type === 'item' && !a.itemIds.has(e.id)).map(e => e.id))
         : this.differ(a.itemIds, b.itemIds),
       callings: this.changed(a.callings, b.callings), ancestries: this.changed(a.ancestries, b.ancestries),

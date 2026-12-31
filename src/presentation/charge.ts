@@ -25,7 +25,7 @@ export class Charge {
   // company with survives a conversation opened and closed, until its act is done (OR-303: turned to Nest, the gold on
   // "Ask Nest what is wrong with the sea-gate" had gone, nothing done that it promised).
   static opening(campaign: { history: readonly { action: string }[] }): boolean {
-    return campaign.history.every(e => Charge.attention.test(e.action));
+    return campaign.history.length === 0;
   }
   static readonly attention = /^(talk_to|take_leave)\(/;
   // Whether a page is the opening's: its first, or one only turned to someone on since (see opening).

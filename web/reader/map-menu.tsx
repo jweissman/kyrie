@@ -48,7 +48,7 @@ export class MapMenu {
   // where a row of the map's is the aim's, putting the map away does not take the scene's gold beside it.
   static readonly heldAway = 'Something is here: put away the map';
   static putAway(app: ReaderApp, put: () => void, held: boolean, gilt = false) {
-    const tone = gilt ? { plain: 'neutral' as const } : MapMenu.away(app);
+    const tone = MapMenu.away(app);
     return <li><ChoiceRow.Button className={`led-act put-away${held ? ' held' : ''}`} data={{ action: 'put-away-map' }}
       onClick={put} {...tone} label={held ? MapMenu.heldAway : 'Put away the map'} /></li>;
   }

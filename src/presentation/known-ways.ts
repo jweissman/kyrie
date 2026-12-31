@@ -296,7 +296,15 @@ export class KnownWays {
   // And kept on where the company has been somewhere new since, if what that added to the ways the search goes over
   // changes nothing it found (see grown): a step into a shop off the green had searched the whole country again, from
   // every place a journey was planned from, for every frame the page charts (still-1201: most of the map's time).
+  private static last?: { key: string; module: unknown; tree: Tree };
   static tree(campaign: CampaignView, from: string, over: Over = {}): Tree {
+    const as = `${from}|${JSON.stringify(over)}`, was = this.last;
+    if (was?.key === as && was.module === campaign.module) { return was.tree; }
+    const tree = this.tree2(campaign, from, over);
+    this.last = { key: as, module: campaign.module, tree };
+    return tree;
+  }
+  static tree2(campaign: CampaignView, from: string, over: Over = {}): Tree {
     const actor = campaign.playerActor ?? '', visited = [...VisitedPlaces.of(campaign, actor)].sort();
     const key = `ways:${actor}:${from}:${this.key(over)}`, been = visited.join('\u0000');
     const token = KeptParts.keeping ? this.grown(campaign, key, been, { from, over }) : been;

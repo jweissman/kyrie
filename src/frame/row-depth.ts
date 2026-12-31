@@ -62,7 +62,7 @@ export class RowDepth {
     const intent = this.intent(title), stakes = this.stakes(intent, staked);
     const why = this.fought(this.why(leaves), staked);
     // What stands on the row itself is not said again beneath it.
-    const says = this.beyond(intent, title.split(' · ').filter(s => !stakes.includes(s)).join(' · '));
+    const says = title === intent ? undefined : title;
     const more = !!says || why.length > 0, stake = stakes.join(' · '), asked = MarkAsked.of(leaves);
     return { intent, title, ...says ? { says } : {}, ...stake ? { stake } : {},
       ...staked.looks && stakes.includes(staked.looks) ? { odds: staked.looks } : {}, ...why.length ? { why } : {},

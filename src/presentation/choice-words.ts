@@ -31,7 +31,7 @@ export class ChoiceWords {
   // the iron grate — Heave it"), its id the one it had under the group (see ChoiceList.flatten). A store's list and the
   // Book's are kept, and so is a riddle read out at the way it bars (focus: CL-34).
   static laid(a: Act, focus = false): boolean {
-    return (a.children?.length ?? 0) > 1 && !ChoiceKind.leaves([a]).every(k => k.does && this.unfolds.has(k.does))
+    return (a.children?.length ?? 0) > 99 && !ChoiceKind.leaves([a]).every(k => k.does && this.unfolds.has(k.does))
       && !(focus && a.children!.some(k => k.grave));
   }
   static parts(a: Act): Act[] {
