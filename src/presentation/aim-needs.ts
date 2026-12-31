@@ -19,6 +19,7 @@ import { Homeward } from './homeward';
 import { Laden } from './laden';
 import { CompanyLodging } from './company-lodging';
 import { CompanySenses } from './company-senses';
+import { DailyNeeds } from './daily-needs';
 import type { Promoted } from './glance-types';
 import { HandsSought } from './hands-sought';
 import { LightSought } from './light-sought';
@@ -129,7 +130,10 @@ export class AimNeeds {
     // As far as one walk goes, out of the site whole where the light is on the way out (AimStride).
     const on = c.screen.around?.find(d => d.out)?.stops ?? [];
     const walk = AimStride.of(c.screen, c.stand.ways, { step: way, cands: c.cands, grave: AimAnswer.grave, on });
-    return AimAnswer.gold(c.acts.filter(a => !a.continues), way, undefined, walk);
+    // Called what it is for: "Out to the church", and no more, had led a company up out of the second floor at the end
+    // of every torch, nine trips in one life of 250 moves (OR-13726).
+    const rest = c.acts.filter(a => !a.continues);
+    return AimAnswer.gold(rest, DailyNeeds.lit(way), undefined, DailyNeeds.lit(walk ?? way));
   }
   // A demand on the aim's way met first (the runtime's record: Recourses.demand, OR-5903: the toll before the road on
   // past it): met, it is the step, before the way on the page would lead by; one nothing here meets is said only where

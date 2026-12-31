@@ -4330,8 +4330,8 @@
    "made": "1139q5tolyggm"
   },
   "data/rules/bonds.kyr": {
-   "text": "18ss8vfx920pi",
-   "made": "ohquvj28g4wn"
+   "text": "3c2255pebib13",
+   "made": "1zuncq2tb91ur"
   },
   "data/rules/canon.kyr": {
    "text": "2t9m254vuznfj",
@@ -4346,8 +4346,8 @@
    "made": "8v668ssw7mpa"
   },
   "data/rules/core.kyr": {
-   "text": "156m0f5zfvb0c",
-   "made": "2nm7j4jjeoozc"
+   "text": "b87emmn4657m",
+   "made": "3gxnom54gpger"
   },
   "data/rules/devotion.kyr": {
    "text": "38ei0h3do6fjr",
@@ -4426,8 +4426,8 @@
    "made": "1mo9nfk8wpre0"
   },
   "data/rules/services.kyr": {
-   "text": "10sj2alegnwy9",
-   "made": "hs5ln59cnwra"
+   "text": "15janfhrws3b7",
+   "made": "2dlkgzim8redc"
   },
   "data/rules/station.kyr": {
    "text": "q3zt35ex5bin",
@@ -4509,6 +4509,10 @@
    "text": "3ld7tp2q8ptbv",
    "made": "uus5ax0hwc7s"
   },
+  "data/situations/came-after/situation.kyr": {
+   "text": "21qdqjv4oaih3",
+   "made": "1euh3vrwpvodw"
+  },
   "data/situations/cats-bell/situation.kyr": {
    "text": "3445aliwdvocu",
    "made": "zhtvg6povuan"
@@ -4548,6 +4552,10 @@
   "data/situations/lent-lamp/situation.kyr": {
    "text": "2x80ri7f8u16v",
    "made": "10phqrkb6cbrg"
+  },
+  "data/situations/name-asked/situation.kyr": {
+   "text": "3p9e2z6aojk5q",
+   "made": "4fuhqawr4mw8"
   },
   "data/situations/peat-man/situation.kyr": {
    "text": "2o1tk8r095rx",
@@ -4618,8 +4626,8 @@
    "made": "3cq87aatnfi4t"
   },
   "data/situations/unkept-word/situation.kyr": {
-   "text": "3pjup066tp27f",
-   "made": "14cmrb27vvink"
+   "text": "2najpb5znhdzu",
+   "made": "3p1r2qfii80os"
   },
   "data/situations/unquiet-tower/situation.kyr": {
    "text": "3kh9wajxzsf8g",
@@ -4648,6 +4656,10 @@
   "data/situations/walk/walk.kyr": {
    "text": "vk71v42uan4b",
    "made": "35zetj59qec6w"
+  },
+  "data/situations/year-uncut/situation.kyr": {
+   "text": "iia2eb2dve2a",
+   "made": "3h7j4ssg3lkwn"
   },
   "data/standing/aristocrat/aristocrat.kyr": {
    "text": "1j5gs4vonu3in",

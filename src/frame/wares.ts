@@ -13,7 +13,7 @@ export interface Ware {
 }
 export class Wares {
   static readonly food = 'rations';
-  private static readonly lot = 'buy_lot';
+  private static readonly lots = ['buy_lot', 'buy_lights'];
   // Each thing on the counter with the choice that buys it, matched by what it is (the kind the choice is done with),
   // never by its words (the architecture review's P0); a choice that buys for each of the company in turn is one.
   static of(counter: Counter | undefined, replies: Choice[]): { wares: Ware[]; rest: Choice[] } {
@@ -23,9 +23,10 @@ export class Wares {
       && Attending.all(c.children).filter(k => !k.children?.length).every(Attending.ware));
     const candidates = [...containers.flatMap(c => c.children!), ...replies.filter(c => !containers.includes(c))];
     const lists = new Map(containers.flatMap(c => c.children!.map(k => [k, c.label] as const)));
-    const lots = candidates.filter(c => c.does === Wares.lot);
-    const wares = counter.sells.flatMap(g => [...g.kind === Wares.food ? lots.map(c => Wares.several(g, c, lists)) : [],
-      Wares.had(g, candidates.find(c => Wares.bought(c, kinds) === g.kind), lists)]);
+    const lots = candidates.filter(c => Wares.lots.includes(c.does ?? ''));
+    const wares = counter.sells.flatMap(g => [...lots.filter(c => (c.binds?.form ?? Wares.food) === g.kind)
+      .map(c => Wares.several(g, c, lists)),
+      Wares.had(g, candidates.find(c => !lots.includes(c) && Wares.bought(c, kinds) === g.kind), lists)]);
     const used = new Set(wares.flatMap(w => w.buy ? [w.buy.id] : []));
     return { wares, rest: replies.filter(c => !containers.includes(c) && !used.has(c.id)) };
   }

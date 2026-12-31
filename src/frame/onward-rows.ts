@@ -70,11 +70,14 @@ export class OnwardRows {
     return ways <= seats || (seats > 0 && ways - (seats - 1) <= QuestionPages.acts);
   }
   // What gives its place: the last row that may, and is no way on; else one of the ways on, which goes with the
-  // others; else the whole way out, for it is a lens away; and last of all what the page leads with first.
+  // others; else the whole way out, for it is a lens away; and last of all what the page leads with first. Never the
+  // aim's gold, the way out or not: hurt, beside a prize and somebody bitten, a company was led out to a bed by a row
+  // the page did not draw, nothing on it gold and nothing said (vomogisa and winonage, 30 December; OR-13729).
   private static gives(four: readonly Choice[], { stays, golden, onward, out, first }: Laying): Choice | undefined {
     const may = four.filter(c => c !== out && !stays.includes(c) && !onward.includes(c));
     return may.findLast(c => c !== first)
-      ?? four.findLast(c => c !== out && onward.includes(c) && !golden.includes(c)) ?? four.find(c => c === out)
+      ?? four.findLast(c => c !== out && onward.includes(c) && !golden.includes(c))
+      ?? four.find(c => c === out && !golden.includes(c))
       ?? may[0];
   }
   private static more(on: Choice[], page: number): Choice {

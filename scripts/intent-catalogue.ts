@@ -46,7 +46,7 @@ export class IntentCatalogue {
       'take_lodging', 'take_lodging_guest', 'take_lodging_on_word', 'take_lodging_owed', 'sleep_own_room', 'take_healing', 'take_raising', 'take_restoration',
       'take_feat_rest',
       'have_hurts_seen'],
-    organization: ['raise_room', 'raise_house', 'buy_plot', 'buy_goods', 'buy_lot', 'buy_item', 'sell', 'sell_valuable', 'sell_ware', 'sell_finds',
+    organization: ['raise_room', 'raise_house', 'buy_plot', 'buy_goods', 'buy_lot', 'buy_lights', 'buy_item', 'sell', 'sell_valuable', 'sell_ware', 'sell_finds',
       'change_thing_paying', 'change_thing_spending', 'take_leave', 'guild_enrol', 'settle_bed'],
   };
   // Capabilities, not labels: schemas that only vary the thing acted on collapse to one.
@@ -54,7 +54,7 @@ export class IntentCatalogue {
     take_lodging_on_word: 'take_lodging', take_lodging_owed: 'take_lodging', settle_bed: 'take_lodging', light_item: 'light',
     light_lamp: 'light', change_thing_paying: 'change_thing', change_thing_spending: 'change_thing',
     appraise_beyond: 'appraise', wait_hour: 'wait', wait_watch: 'wait', rest_unfed: 'rest', sell_ware: 'sell', sell_finds: 'sell',
-    sell_valuable: 'sell', buy_item: 'buy_goods', buy_lot: 'buy_goods', haggle_wares: 'haggle', wait_for_dark: 'wait', wait_for_light: 'wait',
+    sell_valuable: 'sell', buy_item: 'buy_goods', buy_lot: 'buy_goods', buy_lights: 'buy_item', haggle_wares: 'haggle', wait_for_dark: 'wait', wait_for_light: 'wait',
     take_raising: 'take_healing', take_restoration: 'take_healing', have_hurts_seen: 'take_healing', learn_from: 'learn_skill',
     show_quiet: 'learn_skill', answer_for: 'pay_last', pay_worth: 'pay_last', ask_worth: 'appraise', rouse: 'draw_out', office_at: 'try_art', guild_no_lead: 'guild_survey',
     jest: 'praise', hearten: 'praise', plead_need: 'press_for' };

@@ -107,10 +107,11 @@ const silent = ['canTrain', 'relieves', 'untilTurn', 'dice', 'watch', 'untilDark
   // That one has left the company for something of their own, and when (people.kyr, OR-13344): told by their words as
   // they go, and by whoever speaks of them after.
   'partedFrom', 'partedAt',
-  // Marks taken off once what they waited on is done (OR-9563): a pile gathered to its last (belongings.kyr), a rest's
-  // meal reckoned (care.kyr's rested), and a band's waiting or forewarning ended with the band or the company's going
+  // Marks taken off once what they waited on is done (OR-9563): a pile gathered to its last (belongings.kyr),
+  // lights bought off a shelf (services.kyr's litFor) or carried again (its unprovided), a rest's meal reckoned
+  // (care.kyr's rested), and a band's waiting or forewarning ended with the band or the company's going
   // (inhabitants.kyr's awaits, core.kyr's forewarned), each told by what ended it.
-  'pileGathered', 'rested', 'awaits', 'forewarned',
+  'pileGathered', 'litFor', 'unprovided', 'rested', 'awaits', 'forewarned',
   // What a band of the deep has with it, taken off as it falls to the floor, and where that was (inhabitants.kyr's
   // band_shed, Aftermath: OR-10695): told by what it let fall. One warned off is gone once the company has left it
   // (band_quits), told where it was as they come by again.

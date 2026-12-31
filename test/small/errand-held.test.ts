@@ -68,6 +68,24 @@ describe('an errand for what opens the way', () => {
       expect([step, gold(t), t.glance.continuance?.said]).toEqual([step, [], said]);
     }
   });
+  // Past a snare no hand of theirs can make safe, a room is no way on: a door it has a crowbar for comes first, and the
+  // crowbar is gone for, whatever the snare shuts off (OR-13728: with an ore pass behind a pressure plate, a cleric was
+  // sent for a crowbar on every page of the workings and on none outside them, and never bought one).
+  const plate = works.replace('  Passage shop', `  Place side "a side cell" is room within works underground.
+  Passage cleft "a cleft" is passage between gallery and side.
+  Hazard dart "A dart" means "Deal (1) physical damage to ally unless dexterity save against (11).".
+  Thing plate "the pressure plate" on cleft {
+    State waiting dangerous "A flag in the floor stands proud.". State sprung "The flag is down.".
+    Hurts with dart when waiting then sprung.
+  }
+$&`);
+  it('goes on though a room is left past a snare the page would only risk', async () => {
+    const t = await begun(plate);
+    await t.play('To the Green', "To the wood's edge", ...inside);
+    const way = [...gold(t)];
+    for (const step of ['To the gallery', 'To the mouth', "To the wood's edge"]) { await t.play(step); way.push(...gold(t)); }
+    expect(way.map(row => row.endsWith(', for a crowbar'))).toEqual([true, true, true, true]);
+  });
   // With another room of the halls still to be seen, that first: nothing is bought for a door while there is a way on.
   it('waits while there is another room to be gone to', async () => {
     const t = await begun(works.replace('  Passage shop', '  Place side "a side cell" is room within works underground.\n'
@@ -129,6 +147,6 @@ describe('an errand for what opens the way', () => {
     expect([gold(t), t.glance.need]).toEqual([['Set out for Vine'], ['No light']]);
     const way: string[] = [];
     for (const step of ['To the field', 'To the Green', "To Nan's store"]) { await t.play(step); way.push(...gold(t)); }
-    expect(way).toEqual(['Set out for Vine', "To Nan's store, for a light", 'Buy a candle from Nan · 1 coin']);
+    expect(way).toEqual(['Set out for Vine', "To Nan's store, for a light", 'Buy three candles from Nan · 3 coin']);
   });
 });

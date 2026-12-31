@@ -5,6 +5,7 @@ import { OnwardRows } from '../../src/frame/onward-rows';
 import { PlaceRest } from '../../src/frame/place-rest';
 import { RestingPage } from '../../src/frame/resting-page';
 import type { Promoted } from '../../src/presentation/glance-types';
+import type { Choice } from '../../src/presentation/choice-list';
 import { Guarded } from '../../src/presentation/guarded';
 import { Narrator } from '../../src/presentation/narrator';
 import { ScreenModel } from '../../src/ui/screen-model';
@@ -100,4 +101,17 @@ describe('the resting page\'s four rows', () => {
     glance.offer!.primary.unshift({ ...glance.offer!.primary[0]!, choice: 'perk', does: 'take_perk' });
     expect(four()).not.toContain(way);
   }, 20000);
+  // Hurt, with a prize seen here and a bite that would not wait, a company was led out to a bed, in gold, and the row
+  // had given its place to the ways on: the page had nothing gold on it and said nothing (vomogisa and winonage, the
+  // browser's nights of 30 December; OR-13729).
+  it('keep the aim\'s step though it is the way out, whatever else stays and however many ways there are', () => {
+    const [step, bite, coins, ...ways] = ['out', 'bite', 'coins', 'a', 'b', 'c']
+      .map(id => ({ id, label: id, command: id }) as Choice);
+    const at = { four: [coins!, step!, bite!], bumped: [], kept: ways, promoted: 3 };
+    const laid = (golden: Choice[]) => OnwardRows.laid(at, { room: 3, stays: [bite!, coins!, ...golden], golden,
+      onward: [], out: step, first: coins, ways, page: 1 });
+    expect(laid([]).four.map(c => c.id)).toEqual(['coins', 'bite', OnwardRows.id]);
+    // With nothing else to give its place, the four are left as they were, for one that may (FourSeats.onward).
+    expect(laid([step!]).four).toBe(at.four);
+  });
 });

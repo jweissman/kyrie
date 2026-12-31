@@ -3205,6 +3205,7 @@
     "test/typecheck.test.ts": 6000,
     "test/situations-met.test.ts": 7400,
     "test/floor-sheet.test.ts": 1862,
-    "test/plan-browser.test.ts": 21000
+    "test/plan-browser.test.ts": 21000,
+    "test/lights-for-a-day.test.ts": 1100
   }
 }

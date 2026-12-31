@@ -385,8 +385,9 @@ export class Affordances {
     const cure = r.needs.hurt.size > 0 && this.offered(leaves, r, ['take_healing']);
     // Something to make light by, from one who sells it, for a company that has none (a cleric whose job lay under
     // the ground had walked from the quarry to the chandler's and back without ever being told a torch was a coin).
-    const light = r.needs.unlit && leaves.find(c => r.schema.get(c.command!) === 'buy_item'
-      && r.needs.unlit!.has(r.args.get(c.command!)?.[1] ?? ''));
+    // As many as last a day below, before one that burns an hour (OR-13726).
+    const lights = r.needs.unlit ? leaves.filter(c => r.args.get(c.command!)?.some(a => r.needs.unlit!.has(a))) : [];
+    const light = ['buy_lights', 'buy_item'].map(a => lights.find(c => r.schema.get(c.command!) === a)).find(c => !!c);
     // Someone who would join a company of one (a cleric alone had turned back from every fight of the first town's
     // jobs, and never been told the traveller at the inn would come for a few coin).
     const hand = r.needs.alone && this.offered(leaves, r, ['recruit']);

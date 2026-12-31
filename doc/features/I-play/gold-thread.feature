@@ -1185,8 +1185,8 @@ Feature: Aims and the gold thread
       less than a quarter
     Spec: test/small/gold-rests-hurt.test.ts
     In: the gold at low health, the way on into somewhere not yet been
-    Test: counts a friend at a quarter, or at their last hit point, as one blow from falling
-    Status: closed (28 Dec, meets-1229): a quarter or less, or the last one
+    Test: counts a friend at a third, or at their last hit point, as one blow from falling
+    Status: closed (28 Dec, meets-1229): a quarter or less, or the last one; a third since 30 December (OR-13730)
     When: M22-beta, Game
 
   @OR-13075 @P2 @defect

@@ -48,10 +48,17 @@ export class MetNight {
   // twelve lives, and of six since the way is by the village's own church; and the owner asked for a first country
   // with "the First Town and the Big Dungeon and not much else around at all" (DR-037, DR-510). The count it replaces
   // said 14.5, 16, 17, 7.5 and 2 of the same lives, each room of a story's own a site, and was kept at 4.5.
+  // deepest floor: the furthest down any dungeon the life came, of the middle life and of the one that came furthest
+  // (OR-13727). In a hundred moves it and the towns and sites pull against each other: a life that stayed below and
+  // went deeper met fewer sites, and the night had said no more of it than that. It is said and holds nothing till a
+  // few nights have read it.
   static read(lives: readonly Life[]): Record<string, number> {
     return { foes: this.middling(lives, l => l.foes.length), 'foes all': this.all(lives, l => l.foes).length,
       things: this.middling(lives, l => l.things.length), 'things all': this.all(lives, l => l.things).length,
-      'towns and sites': this.middling(lives, l => l.sites.length), 'spells known': this.middling(lives, l => l.known.length),
+      'towns and sites': this.middling(lives, l => l.sites.length),
+      'deepest floor': this.middling(lives, l => this.deepest(l)),
+      'deepest floor of any': Math.max(0, ...lives.map(l => this.deepest(l))),
+      'spells known': this.middling(lives, l => l.known.length),
       'spells cast': this.middling(lives, l => this.casts(l).length),
       'spells cast all': this.all(lives, l => this.casts(l)).length,
       situations: this.middling(lives, l => SituationsMet.done(l.situations).length),
@@ -64,6 +71,11 @@ export class MetNight {
       aimless: this.middling(lives, l => this.share(l.aimless, l)),
       'ran out': lives.filter(l => l.stopped).length, fell: lives.filter(l => l.fell).length,
       'ways unshown': this.lacking(lives, 'unshown'), 'no work shown': this.lacking(lives, 'workless') };
+  }
+  static deepest(l: Pick<Life, 'floors'>): number { return Math.max(0, ...Object.keys(l.floors ?? {}).map(Number)); }
+  private static down(l: Life): string {
+    const floor = this.deepest(l);
+    return floor ? `, down to floor ${floor} at move ${l.floors![floor]}` : '';
   }
   private static lacking(lives: readonly Life[], what: Lack): number {
     return lives.flatMap(l => l.lacks ?? []).filter(l => l.startsWith(what)).length;
@@ -121,7 +133,7 @@ export class MetNight {
       `Come back to it: ${this.came(lives).map(([k, n]) => `${this.kinds[k as Crossed]} ${n}`).join(', ') || 'never'}.`, '',
       `Pages that lack something: ${lives.flatMap(l => (l.lacks ?? []).map(x => `${l.life} ${x}`)).join(', ') || 'none'}.`, '',
       `An aim held and nothing leading toward it: ${this.unled(lives).map(([k, n]) => `${k} ${n}`).join(', ') || 'never'}.`, '',
-      ...lives.map(l => `- ${l.life}: ${l.moves} moves, ${this.share(l.back, l)} in a hundred of them back, ${l.came?.empty ?? 0} for nothing${l.stopped
+      ...lives.map(l => `- ${l.life}: ${l.moves} moves, ${this.share(l.back, l)} in a hundred of them back, ${l.came?.empty ?? 0} for nothing${this.down(l)}${l.stopped
         ? `, stopped (${l.stopped.slice(0, 60)})` : ''}${l.fell ? ', fell' : ''}`), '',
       `Asked for in vain: ${this.asked(lives).map(([k, n]) => `${k} ${n}`).join(', ') || 'nothing'}.`, '',
       `Foes met: ${this.all(lives, l => l.foes).join(', ')}.`, '',

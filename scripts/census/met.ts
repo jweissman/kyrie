@@ -2,6 +2,7 @@ import { EntityIndex, Spatial } from 'kyr-lang';
 import type { CampaignView } from '../../src/campaign-view';
 import { ItemCatalog } from '../../src/item-catalog';
 import { Canon } from '../../src/canon/canon';
+import { Depth } from '../../src/topology/depth';
 import { SkillReading } from '../../src/presentation/skill-reading';
 import { Crossings } from '../../test/support/crossings';
 import { FirstHour } from '../../test/support/first-hour';
@@ -18,6 +19,7 @@ import { SituationsMet, type Reached } from './situations-met';
 //   things    carried, or named by an act the page draws; deeds    the kinds of act done;
 //   places    stood in, and the towns and sites they are of (site); back    moves onto ground already stood on;
 //   walked    moves that ended in another place, a journey one however many its legs (deeds.go counts each leg);
+//   floors    the floors of a dungeon come to, each with the move it was first stood on (OR-13727);
 //   crossed   those moves by the reason the page led with (Why; gold where it was the aim's step);
 //   came      those moves by what the company had that it had not when it was last there (Crossings, OR-11283): empty
 //             is ground lost, and the rest is coming back;
@@ -37,7 +39,8 @@ export interface Life {
   carried?: string[]; equipped?: string[]; usedInCombat?: string[];
   foes: string[]; fights?: string[]; beside?: string[]; things: string[]; places: number; back: number; walked?: number;
   crossed: Record<string, number>; came?: Record<string, number>; trail: string[];
-  sites: string[]; deeds: Record<string, number>; known: string[]; field: string[]; cast: string[]; fieldCast: string[];
+  sites: string[]; floors?: Record<string, number>; deeds: Record<string, number>; known: string[];
+  field: string[]; cast: string[]; fieldCast: string[];
   asked: Record<string, number>; unled: Record<string, number>; aimless: number;
   lacks?: string[];
   situations?: Reached;
@@ -52,7 +55,7 @@ export class Met {
   static async life(seed: string, calling: string, moves: number): Promise<Life> {
     const { s } = await FirstHour.made(calling, undefined, seed), c = s.campaign, h = new HonestPlayer(s);
     const foes = new Set<string>(), things = new Set<string>(), places = new Set<string>(), field = new Set<string>();
-    const sites = new Set<string>();
+    const sites = new Set<string>(), floors: Record<string, number> = {};
     const cast = new Set<string>(), fieldCast = new Set<string>(), deeds: Record<string, number> = {};
     const carried = new Set<string>(), equipped = new Set<string>(), usedInCombat = new Set<string>();
     const asked = new Map<string, Set<string>>(), beside = new Set<string>(), trail: string[] = [];
@@ -60,7 +63,8 @@ export class Met {
     const unled: Record<string, number> = {}, fights: string[] = [], walk = new Crossings(s), lacks: string[] = [];
     let stopped: string | undefined, n = 0, aimless = 0, walked = 0;
     for (; n < moves && c.running; n++) {
-      const here = c.world.one('at', 'party') ?? ''; places.add(here); Met.site(c, here).forEach(id => sites.add(id));
+      const here = c.world.one('at', 'party') ?? '', floor = Depth.level(c.module, here); places.add(here);
+      Met.site(c, here).forEach(id => sites.add(id)); if (floor) { floors[floor] ??= n; }
       const { glance: g, screen } = h.glanced, lead = g.acts[0];
       const led = lead ? `${lead.why}${lead.continues ? ' gold' : ''}` : 'none';
       const aim = screen.aims?.find(a => a.followed)?.id;
@@ -100,7 +104,7 @@ export class Met {
       foes: [...foes], fights, beside: [...beside], things: [...things],
       carried: [...carried], equipped: [...equipped], usedInCombat: [...usedInCombat], trail, unled, aimless,
       places: places.size, back: Object.values(came).reduce((a, b) => a + b, 0), crossed, came, walked, lacks,
-      sites: [...sites], deeds, situations: stories.reached,
+      sites: [...sites], floors, deeds, situations: stories.reached,
       known: this.known(c), field: [...field], cast: [...cast], fieldCast: [...fieldCast],
       asked: Object.fromEntries([...asked].map(([k, at]) => [k, at.size])) };
   }

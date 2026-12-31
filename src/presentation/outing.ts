@@ -19,8 +19,9 @@ export interface Turning extends Omit<Turn, 'choice'> { you?: boolean; act?: Can
 // turning) and asked by whatever leads, says or explains it (OR-13282). It had been worked out in nine places, each by
 // its own measure of a hurt and its own search for what mends it.
 // - Hurt, below ground and out of doors, is under half their hit points, for the one who plays; a friend's is a reason
-//   to turn back at a quarter or at their last point (an heir led straight back from the healer with Hob at one of
-//   twelve went down with him into the hall of the bones, and neither came up: OR-11106). At home it is under three
+//   to turn back at a third or at their last point (an heir led straight back from the healer with Hob at one of
+//   twelve went down with him into the hall of the bones, and neither came up: OR-11106; two of vomogisa's three at
+//   four of fourteen and four of ten went round five rooms of it, told nothing: OR-13730). At home it is under three
 //   quarters, whoever's: nobody sets out again half mended, but for an aim that will not wait (Laden.presses). No less
 //   than that is one: what is known of a fight ahead is said by its own row.
 // - More than they can carry, of what somebody at home would buy, is the other (Laden.home).
@@ -42,7 +43,7 @@ export class Outing {
   static who(actor: string | undefined, screen: Party, home = this.home(screen)): Member | undefined {
     const me = this.me(actor, screen);
     return this.needing(actor, screen, home)
-      .find(m => m.hp > 0 && (m === me || home || m.hp === 1 || 4 * m.hp <= m.maxHp));
+      .find(m => m.hp > 0 && (m === me || home || m.hp === 1 || 3 * m.hp <= m.maxHp));
   }
   private static me(actor: string | undefined, { party }: Party): Member | undefined {
     return party.find(m => m.ref === actor) ?? party[0];

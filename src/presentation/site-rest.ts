@@ -28,12 +28,13 @@ interface Wanted { first?: string; alone?: boolean; over?: boolean }
 // What is left of a site to be gone to: the way to it; how many rooms of it are past what the company can take; and
 // whether the first is past a fight the one who plays could fall in. over: the nearest room passed by for such a fight.
 // stuck: with none, nor any past what it can take, what shuts the way to the rest of it, that it has stood before.
-// closed: with none, a room of it past a way shut by no thing that the company knows of.
+// round: there is one still, past a snare at a risk. closed: with none, a room of it past a way shut by no thing that
+// the company knows of.
 // drops: how many rooms of it are down a drop there is no coming back by. past: the ways to those past what it can
 // take.
 interface Rest { way?: string[]; shunned: number; drops: number; risk?: boolean; over?: string;
   past?: string[][];
-  stuck?: { thing: string; at: string }; closed?: string }
+  stuck?: { thing: string; at: string; round?: true }; closed?: string }
 // The rest of a site, as the company knows it: where it goes on to, what keeps it from it, and what is said of that.
 export class SiteRest {
   // The rest of a site still to be gone to (OR-2430): the nearest room of it the company knows of and has not been in,
@@ -129,6 +130,14 @@ export class SiteRest {
     return site && this.goneInto(at, site)
       && !KnownWays.way(campaign, here, id => id === place, { barred: true, roam: true }) ? site : undefined;
   }
+  // From outside such a site, a room of it been to, where the step toward that place is known: from the shrine no way
+  // was known to the sealed stair of some old workings, so that the crowbar the wheel over the shaft wants was the
+  // errand on every page of the workings and on none of the town's, and at the store that sells one the gold led back
+  // to the adit's mouth, ten times over (talirawe's cleric, OR-13728).
+  static entered(at: Read, here: string, next: readonly string[]): string | undefined {
+    const site = this.holding(at, here, next), from = site && this.inside(at, here, site);
+    return from === here ? undefined : from;
+  }
   private static within({ campaign }: Read, here: string, site: string): string | undefined {
     const { byId } = EntityIndex.of(campaign.module.entities);
     if (SiteOutsides.siteOf(byId, here) === site
@@ -194,7 +203,10 @@ export class SiteRest {
   private static left(at: Read, here: string, site: string): Rest | undefined {
     return this.open(at, here, site) ? undefined : this.of(at, here, site);
   }
-  // The room of it gone to with nothing in the way, by the order above: a quiet one of this level (quiet), then one
+  // The room of it gone to with nothing in the way, nor any snare on it that the company can do nothing to (snared, of
+  // the rest: an ore pass behind a pressure plate, which the page only risks, was still to be gone to, and so the
+  // crowbar that the wheel over the shaft beside it wanted was gone for and forgotten, seven times: OR-13728), by the
+  // order above: a quiet one of this level (quiet), then one
   // past a fight it should win here, a quiet one of the next, and one past such a fight there. A room is asked whether
   // anybody in it could end the company only once it is the next to go to. Every band on the way to eight rooms had
   // been weighed by each question, on every page of a site, before the quiet room that any page went by was come to
@@ -212,7 +224,8 @@ export class SiteRest {
       const order = SiteLooked.at({ campaign }, been, here, site);
       for (const legs of this.rooms({ campaign }, here, site)) {
         const way = legs.map(l => l.to);
-        if (legs.some(l => this.sealed({ campaign }, l)) || this.door({ campaign }, here, way.at(-1)!)) { continue; }
+        if (legs.some(l => this.sealed({ campaign }, l)) || this.door({ campaign }, here, way.at(-1)!)
+          || Stranded.risked(campaign, [here, ...way])) { continue; }
         const level = this.level({ campaign }, here, way), manned = way.some(id => Guarded.fallOn(campaign, id));
         const left = SiteLooked.last(order, way, manned);
         if (level && !manned && !left && this.free(campaign, here, way)) { return { way, quiet: true }; }
@@ -268,7 +281,7 @@ export class SiteRest {
     const been = this.done(campaign), on = this.open({ campaign }, here, site);
     // The ways to those passed over, in the order they were read.
     const shut: string[][] = [], risky: string[][] = [], drops: string[][] = [], shunned: string[][] = [];
-    const doors: string[][] = [], out: string[][] = [];
+    const doors: string[][] = [], out: string[][] = [], snared: string[][] = [];
     for (const way of this.rooms({ campaign }, here, site)) {
       const legs = way.map(l => l.to), all = [here, ...legs], room = legs.at(-1)!;
       if (on?.quiet && room === on.way.at(-1)) { break; }
@@ -276,6 +289,7 @@ export class SiteRest {
       // was led to the head of a pipe for the gallery at its foot, and out again, till nothing was led (OR-12380).
       const last = Stranded.shuns(campaign, all) ? shunned : way.some(l => this.sealed({ campaign }, l)) ? shut
         : Stranded.on(campaign, all) ? drops : legs.some(id => Guarded.dreading(campaign, id)) ? risky
+          : Stranded.risked(campaign, all) ? snared
           : !this.door({ campaign }, here, room) ? undefined
             : this.further({ campaign }, room, site) ? doors : out;
       last?.push(last === risky ? this.straight({ campaign }, here, legs) : legs);
@@ -299,9 +313,12 @@ export class SiteRest {
     const left = open || shunned.length || kept.length ? [] : shut.flatMap(w => this.met({ campaign }, been, w) ?? []);
     const [stuck] = left.flatMap(l => KnownWays.stand(campaign, l.from).ways
       .flatMap(w => w.to === l.to && w.bars ? [{ thing: w.bars, at: l.from }] : []));
-    const way = open ?? (shunned.length || kept.length || drops.length || stuck ? undefined : out[0]);
+    // Past a snare at a risk only then, and what opens the rest gone for first, where it is had (AimMeans.opener).
+    const none = shunned.length || kept.length || drops.length, way = open ?? (none ? undefined : snared[0])
+      ?? (none || stuck ? undefined : out[0]);
     return { way, shunned: shunned.length + kept.length, past: [...shunned, ...kept], drops: drops.length,
-      risk: risky.length > 0, ...this.feared({ campaign }, risky), ...stuck ? { stuck } : {},
+      risk: risky.length > 0, ...this.feared({ campaign }, risky),
+      ...stuck ? { stuck: { ...stuck, ...way ? { round: true as const } : {} } } : {},
       ...!stuck && left[0] ? { closed: left[0].to } : {} };
   }
   // The way to a room past a fight, straight in where it is beside this one, however long that way is: in the long
@@ -394,6 +411,8 @@ export class SiteRest {
   private static manned({ campaign }: Read, leg: Leg): boolean {
     return KnownWays.stand(campaign, leg.from).ways.some(w => w.to === leg.to && w.guarded);
   }
+  // Whether a leg is shut to the company, or held by whoever stands across it.
+  static kept(at: Read, leg: Leg): boolean { return this.sealed(at, leg) || this.manned(at, leg); }
   // A leg barred where nothing that bars it is there to be worked at, or the company has nothing to work it with, or
   // cannot come to it.
   static sealed({ campaign }: Read, leg: Leg): boolean {
