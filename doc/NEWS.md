@@ -352,6 +352,16 @@ All of it, batch by batch, is in [the news of r5](architecture/mission-22/beta/n
 - **The week's page is written each Sunday** (OR-14099), and names at its top what drifts. It gates nothing.
 - **What an adventure declares is put together apart from the world it comes into** (OR-13898): the first of the steps by which a
   life is to begin sooner. Nothing in 75 campaigns is changed by it.
+- **A game holds some 40 MB less on the page** (OR-14084): the shipped parses and the adventures' texts are held as the bytes they
+  come in, each read as it is asked for.
+- **A game left stops drawing the countries beyond it** (OR-14062), which it had gone on with for as long as twenty seconds behind
+  the next.
+- **What an aim is for, at hand, leads; and warned off, the open way out leads** (OR-14092, OR-14093).
+- **A trouble put off is offered once more** (OR-14075), home from the errand it was put off for. Three led lives of six meet it.
+- **The lamp over the healer's door** (OR-14076), lent and not come back, is a story of the first hex.
+- **The game and its story graph put a country together by one composer** (OR-13898). It is no faster for it: there is no tenth to
+  be had there, and the row has where the first frame's time goes.
+- **`hs show DR-676` gives a ruling** (OR-14096), and haystack judges 431 of the numbers held, by one command (OR-14095).
 
 ## Next to land
 
