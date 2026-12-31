@@ -1545,3 +1545,13 @@ Feature: Dungeons and sites
       keeps sixty frames a second on this machine with sixteen fires; at less motion all is still
     Status: open (31 Dec)
     When: M22-gamma, Game and World, with OR-14142
+
+  @OR-14149 @P2 @requirement
+  Scenario: A crystal stands at each point of the great hall's star, and touching one chooses a class
+    Wanted: "a colored crystal at each point of the star in the throne room and it lets you choose a class" | the owner, 31 December
+      (asks/2026-12-31-a-crystal-for-each-class.md; DR-691)
+    How: with E (OR-14145) and the fires' light (OR-14148): the crystals stand and glow, dark ones too; one that is faced says whose
+      it is and its slots; E dresses and arms the figure. Acceptance: every class of the rules has its point; only a class that can be
+      played is lit; the figure is told for its class at the furthest zoom that is played at; the mage's opens the wizard of OR-13983
+    Status: open (31 Dec)
+    When: M22-gamma, Game and World, after OR-14145

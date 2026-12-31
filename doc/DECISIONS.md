@@ -5765,3 +5765,26 @@ lead's calls, which can be taken back:
 Trade-off: light worked out as one walks costs frames that a painted floor does not, and a phone may get the painted shadows alone.
 
 [The ask](architecture/mission-22/beta/asks/2026-12-31-shadows-and-fog.md). Adds to: DR-663, DR-688. Rows: OR-14148, OR-14142.
+
+### DR-691 · A crystal at each point of the star makes whoever touches it somebody · 2026-12-31 · active
+
+The owner, 31 December: "maybe there's a colored crystal at each point of the star in the throne room and it lets you choose a
+class?" The lead's calls, which can be taken back:
+
+- **He starts as nobody in particular,** a commoner in the middle of the star, and walks to the one he wants. No page of classes is
+  drawn before the hall is.
+- **Faced, a crystal says whose it is** in a line, with the slots that class would have. E takes it: the light goes out of the crystal
+  and into whoever stands there, who is dressed and armed so from then on. Another touched later changes them again, between runs
+  and not within one.
+- **A crystal is dark until its class can be played,** and says so when it is faced. So the star shows how far the game has come, and
+  no choice on it is empty. The mage's wakes first (DR-683), then a warrior's, whose slots are strokes and not spells.
+- **The star has a point for each class** that the rules hold, and the floor is laid to their number, not the classes cut to the
+  floor's.
+- **Its colour is its own,** and is a lit stone's: it glows on the floor about it and is told by shape and word as well, for whoever
+  does not see the difference. It is none of the menu's marks (DR-031).
+
+Trade-off: a class is chosen by walking, which is slower than a list, and is the better way in for a first time than for a fiftieth.
+Whoever has played before may be dressed already as they last were.
+
+[The ask](architecture/mission-22/beta/asks/2026-12-31-a-crystal-for-each-class.md). Adds to: DR-683, DR-686, DR-690. Rows: OR-14149,
+OR-13983.
