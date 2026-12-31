@@ -1,6 +1,6 @@
 # Readiness by gate
 
-Written 30 Dec 08:43 by nightly run 52708380356 (scripts/health/page-write.ts; the gates by scripts/health/gates.ts, declared in doc/architecture/mission-22/beta/gates.json and BRIEF.md §11). `scripts/support health` prints it again from health.json; `--gate <id>` gives readiness for one gate.
+Written 31 Dec 08:38 by nightly run 52928281753 (scripts/health/page-write.ts; the gates by scripts/health/gates.ts, declared in doc/architecture/mission-22/beta/gates.json and BRIEF.md §11). `scripts/support health` prints it again from health.json; `--gate <id>` gives readiness for one gate.
 
 **Readiness for M22-beta's exit: 4 of 7 conditions met (57%). Structurally proved with criteria still unmet — Exit 4: Played quality, Exit 7: Independent acceptance.**
 
@@ -9,8 +9,8 @@ Written 30 Dec 08:43 by nightly run 52708380356 (scripts/health/page-write.ts; t
 ### Language
 
 - 7 of 7 gates met (gates.json, the registers).
-- Open rows: 175 (8 at P0 or P1) in the language aspect (the registers).
-- Since 29 Dec 08:49: open rows, 176 to 175.
+- Open rows: 185 (9 at P0 or P1) in the language aspect (the registers).
+- Since 30 Dec 08:43: open rows, 175 to 185.
 
 ### Expressivity
 
@@ -18,16 +18,16 @@ Written 30 Dec 08:43 by nightly run 52708380356 (scripts/health/page-write.ts; t
 - One row from ripe, 10: Component facts on a compound (OR-10600); Observations unlock inquiry (OR-2331); Named two-role collective (OR-10602); One item becomes generated pieces (OR-2330); Evidence revises knowledge (OR-2331); Aggregate participation (OR-10602); Participatory sky-ferry engagement (OR-173); Three independent trials lead through one road (OR-2220); A Situation masquerades as a campaign (OR-2220); Coordinate-free local and strategic topology (OR-7960) (gates.json, the registers).
 - More than one row from it, 5: Two-input catalog recipe (AU-57, OR-2330); Timed form and grant (OR-1205, OR-1331); Polymorph-like body change (OR-1205, OR-9878); Eleven typed terrains to a floating city (OR-4014, OR-10603); Deem varies a route and hazard (AB-12, OR-9515) (gates.json, the registers).
 - Open rows: 15 (2 at P0 or P1) that they wait on (the registers).
-- Since 29 Dec 08:49: nothing moved.
+- Since 30 Dec 08:43: nothing moved.
 
 ### Maturity
 
 - 4 of 6 properties hold; not yet: Property 3: the player has an authoritative participation contract (waits on OR-10785); Property 4: clients determine no meaning (waits on OR-8714, OR-2801) (gates.json, the registers).
 - The extraction gate: 4 of 6 conditions met; not yet: player tests off the campaign's internals (waits on OR-8471); narrow public imports (waits on OR-10785) (gates.json, the registers).
 - Words read for meaning: 117, in src/presentation, src/narrative, src/frame, src/ui, src/campaign, src/rules, src/session, src/process, src/record, src/time, src/counted.ts (scripts/engine-word-reads.ts).
-- The player's imports of the runtime: 21 of 605 files import src/campaign (scripts/player-contract.ts).
-- Open rows: 336 (56 at P0 or P1) in the platform aspect (the registers).
-- Since 29 Dec 08:49: words read for meaning, 120 to 117; open rows, 333 to 336.
+- The player's imports of the runtime: 21 of 615 files import src/campaign (scripts/player-contract.ts).
+- Open rows: 354 (62 at P0 or P1) in the platform aspect (the registers).
+- Since 30 Dec 08:43: open rows, 336 to 354.
 
 ## M22-beta's exit
 
@@ -48,9 +48,9 @@ Readiness for this gate: 100% (met, 6 of 6). Read from doc/architecture/mission-
 | focus parity, the clients apart | 0 | 0 | met |  |
 | decisions a client makes for itself | 0 | 0 | met |  |
 | the Atlas census's strict pass | passes | passes | met |  |
-| kept traces replayed | 5; test/traces.test.ts passed on main, 2026-12-29 (run 52478282678) | at least 1, passing | met |  |
-| adversarial walks within the invariants | test/escape-walks.test.ts passed on main, 2026-12-29 (run 52478282678) | passing on main | met |  |
-| a command one atomic transaction | test/small/one-transaction.test.ts passed on main, 2026-12-29 (run 52495696200) | passing on main | met |  |
+| kept traces replayed | 5; test/traces.test.ts passed on main, 2026-12-30 (run 52708380356) | at least 1, passing | met |  |
+| adversarial walks within the invariants | test/escape-walks.test.ts passed on main, 2026-12-30 (run 52708380356) | passing on main | met |  |
+| a command one atomic transaction | test/small/one-transaction.test.ts passed on main, 2026-12-30 (run 52698141520) | passing on main | met |  |
 
 ### Exit 3: Responsive play
 
@@ -60,18 +60,18 @@ Readiness for this gate: 23% (not met, 3 of 13). Read from doc/architecture/miss
 |---|---|---|---|---|
 | New life to first frame (headless ms) | 4.43 s | < 1 s | not met |  |
 | New life to first act answered (headless ms) | 4.57 s | < 1.5 s | not met |  |
-| New life to first act pressed at once, what was held through the first frame taken up first (headless ms) | 5.87 s | < 1.5 s | not met |  |
-| Median decision, act and legal actions (headless ms) | 18 ms | < 15 ms | not met |  |
-| Median turn setting out on no journey (headless ms) | 86 ms | < 30 ms | not met |  |
-| Median journey leg (headless ms) | 20.5 ms | < 5 ms | not met |  |
+| New life to first act pressed at once, what was held through the first frame taken up first (headless ms) | 5.8 s | < 1.5 s | not met |  |
+| Median decision, act and legal actions (headless ms) | 20 ms | < 15 ms | not met |  |
+| Median turn setting out on no journey (headless ms) | 87 ms | < 30 ms | not met |  |
+| Median journey leg (headless ms) | 17.3 ms | < 5 ms | not met |  |
 | A fresh world's start on s0, a new player's | 4.35 s to 4.43 s | < 1 s | not met |  |
-| An ordinary act settled in Chromium, p95 | 265 ms to 274 ms | < 300 ms | met |  |
-| Play to first actionable frame in Chromium, returning to the local file | 8.51 s to 13.23 s | < 1.5 s | not met |  |
-| Play to first actionable frame in Chromium, served prepared world | 169 ms to 184 ms | < 1.5 s | met |  |
-| Play to first actionable frame in Chromium, served drawn world | 7.83 s | < 1.5 s | not met |  |
-| p95 decision, act and legal actions (headless ms) | 73 ms | its ratchet | — |  |
-| p95 turn setting out on no journey (headless ms) | 298 ms | its ratchet | — |  |
-| p95 journey leg (headless ms) | 85.3 ms | its ratchet | — |  |
+| An ordinary act settled in Chromium, p95 | 222 ms to 223 ms | < 300 ms | met |  |
+| Play to first actionable frame in Chromium, returning to the local file | 9.25 s to 9.95 s | < 1.5 s | not met |  |
+| Play to first actionable frame in Chromium, served prepared world | 63 ms to 71 ms | < 1.5 s | met |  |
+| Play to first actionable frame in Chromium, served drawn world | 8.11 s | < 1.5 s | not met |  |
+| p95 decision, act and legal actions (headless ms) | 60 ms | its ratchet | — |  |
+| p95 turn setting out on no journey (headless ms) | 187 ms | its ratchet | — |  |
+| p95 journey leg (headless ms) | 77.9 ms | its ratchet | — |  |
 | every budget measured within two weeks | all | all | met |  |
 | the start falls by deferral, measured on an equivalent workload | OR-7850 open | OR-7850 closed | not met | OR-7850 |
 
@@ -81,7 +81,7 @@ Readiness for this gate: 83% (not met, 5 of 6). Read from doc/architecture/missi
 
 | Criterion | Reading | Target | Met | Blocked by |
 |---|---|---|---|---|
-| engage a person, gather and use supplies, explore a significant dungeon: the reference loop walked | test/features/world/the-reference-loop.pin.test.ts passed on main, 2026-12-29 (run 52478282678) | passing on main | met |  |
+| engage a person, gather and use supplies, explore a significant dungeon: the reference loop walked | test/features/world/the-reference-loop.pin.test.ts passed on main, 2026-12-30 (run 52708380356) | passing on main | met |  |
 | confront real danger: the first fights consequential (OR-8129) | OR-8129 closed | OR-8129 closed | met |  |
 | return to a settlement that responds: a return changes the next departure (OR-2053) | OR-2053 closed | OR-2053 closed | met |  |
 | the owner's report, a defect of the played row: a row's title one line, on every client (OR-8558) | OR-8558 closed | OR-8558 closed | met |  |
@@ -107,7 +107,7 @@ Readiness for this gate: 100% (met, 3 of 3). Read from doc/architecture/mission-
 
 | Criterion | Reading | Target | Met | Blocked by |
 |---|---|---|---|---|
-| a non-Westernesse scenario through the public lifecycle | test/boundary-coexist.test.ts passed on main, 2026-12-29 (run 52478282678) | passing on main | met |  |
+| a non-Westernesse scenario through the public lifecycle | test/boundary-coexist.test.ts passed on main, 2026-12-30 (run 52708380356) | passing on main | met |  |
 | the remaining debt enumerated (wrong-way layer edges) | 0 | counted | met |  |
 | the leaks still pinned failing | 0 | counted | met |  |
 
@@ -215,24 +215,24 @@ No target set. Read from doc/handbook/coverage.json, doc/architecture/mission-21
 Each line is one reading, when and whence it was read; a stale one is said as not measured.
 
 - Fun: the owner's last verdict of play is 3 of 10, and no fifth expedition made willingly (doc/architecture/owner-verdicts.jsonl, 29 Dec).
-- Cold play: cold rounds: 34 kept, 27 counting (reference-loop v2, the terminal runner, headless: 29 to 48, the median 39); 0 above 60 of 100. Another 35 failed without a score in the same period (the tree at d7343ce90, 30 Dec 08:43).
-- Rendered play: careful-reader (3 runs) 4.6 findings per 100 inputs (previous three 4.3) [telling 0.8, acts 0.3, world 0.5, unclassified 3.1], reached unknown, level 1, level 1, no scores through c9e60837. incomplete evidence for 2026-12-27-careful-reader-v3-13. incomplete evidence for 2026-12-27-careful-reader-v3-14. incomplete evidence for 2026-12-29-careful-reader-v3-17. impatient-presser (3 runs) 4.7 findings per 100 inputs (previous three 7.1) [telling 2.1, reckoning 0.2, acts 1.3, world 1.1], reached level 2, level 2, level 3, no scores through caff0e64. incomplete evidence for 2026-12-27-impatient-presser-v3-8. incomplete evidence for 2026-12-29-impatient-presser-v3-13 (rendered v3 logs, the tree at d7343ce90, 30 Dec 08:43).
-- First quarter hour: 7 of 7 walks free of gamebreakers in their first 30 presses; 0 found (the opening walks, nightly run 52708380356, 30 Dec 08:43).
-- Defects: 0 P0 and 0 P1 open in the supported slice (the tree at d7343ce90, 30 Dec 08:43).
-- Cost of change: 10 existing specs (including 0 pins) edited across 10 content commits, peak 2. Previous ten had 2 existing specs (including 0 pins) edited across 10 content commits, peak 1. Target under ten per content commit, excluding new specs. With engine or client edits, 38 existing specs (including 0 pins) edited across 10 content commits, peak 9 (first-parent git history, the tree at d7343ce90, 30 Dec 08:43).
-- Nightly gates: failed stages include suite, small, quality, quantity, earnings, met, long, browser (nightly run 52708380356, 30 Dec 08:43).
-- Experience gate: 61 of 62 measures within their bands; out: p95 turn setting out on no journey, over a fixed reckoning read beside each (times) 12.8 against ≤ 12.2 (experience gate, nightly run 52708380356, 30 Dec 08:43).
-- Performance: 0 of 6 of BRIEF.md §4's targets met; new life to first frame 4.43 s against 1 s; new life to first act answered 4.57 s against 1.5 s; new life to first act pressed at once, what was held through the first frame taken up first 5.87 s against 1.5 s; and 3 more (experience gate, nightly run 52708380356, 30 Dec 08:43).
-- World: 7 world-gate targets at 88 of 100 toward their goals; atlas colours met above ground in the first hour (median, of 5) 3, its goal 5 (60); fights per game hour delving the first dungeon (a delver) 3.06, its goal 4 (77); aims seen through by arriving alone (%) 14, its goal 0 (86); and 4 more (world gate, nightly run 52708380356, 30 Dec 08:15).
-- World guards: 44 of 46 world-gate guards hold; out: what a reference band costs a first-level company (median %) at 12; lives whose second return can buy a ware the first could not (%) at 66 (world gate, nightly run 52708380356, 30 Dec 08:15).
-- Combats per game day: 1.81 a game day off the core loop, the census walks pooled (within its band) (world gate, nightly run 52708380356, 30 Dec 08:15).
-- Atlas colours: 5 of the five Atlas colours both offered and taken, the median walk (reported, not held) (world gate, nightly run 52708380356, 30 Dec 08:15).
-- New words: 537 words not seen before in the second hour of play, the median walk (reported, not held) (world gate, nightly run 52708380356, 30 Dec 08:15).
-- Atlas census: the strict pass holds: 0 coloured claims of the first act without a ground, 0 unjustified (Atlas census, nightly run 52708380356, 30 Dec 08:43).
-- Parity: the clients diverge 0 times on what they offer and 0 on focus and questions, of zero allowed (the tree at d7343ce90, 30 Dec 08:43).
-- Features: 201 of 322 capabilities have a met scenario whose proof holds and no P0 or P1 open against them (201 represented, 0 with one open) (the tree at d7343ce90, 30 Dec 08:43).
-- Debt: stranded authored content 17, moves without a worthwhile lead 1 (the tree at d7343ce90, 30 Dec 08:43).
-- Exit: 6 of M22-beta's 7 exit conditions structurally proved, 0 accepted by a human (the tree at d7343ce90, 30 Dec 08:43).
-- Long lives: longest life: mage 61 days (alive at the day cap), monk 61 days (alive at the day cap), ranger 61 days (alive at the day cap), thief 61 days (alive at the day cap), warrior 61 days (alive at the day cap), mystic 61 days (alive at the day cap); 647 lives over 108 runs, 25 with a broken invariant (the soak's runs to run 108, 30 Dec 06:58).
+- Cold play: cold rounds: 34 kept, 27 counting (reference-loop v2, the terminal runner, headless: 29 to 48, the median 39); 0 above 60 of 100. Another 36 failed without a score in the same period (the tree at a7a292b97, 31 Dec 08:38).
+- Rendered play: careful-reader (3 runs) 4.6 findings per 100 inputs (previous three 4.3) [telling 0.8, acts 0.3, world 0.5, unclassified 3.1], reached unknown, level 1, level 1, no scores through c9e60837. incomplete evidence for 2026-12-27-careful-reader-v3-13. incomplete evidence for 2026-12-27-careful-reader-v3-14. incomplete evidence for 2026-12-29-careful-reader-v3-17. impatient-presser (3 runs) 3.4 findings per 100 inputs (previous three 7.0) [telling 1.9, reckoning 0.2, acts 0.9, world 0.4], reached level 2, level 3, level 1, no scores through 596aa49e. incomplete evidence for 2026-12-27-impatient-presser-v3-8. incomplete evidence for 2026-12-29-impatient-presser-v3-13 (rendered v3 logs, the tree at a7a292b97, 31 Dec 08:38).
+- First quarter hour: 7 of 7 walks free of gamebreakers in their first 30 presses; 0 found (the opening walks, nightly run 52928281753, 31 Dec 08:38).
+- Defects: 0 P0 and 0 P1 open in the supported slice (the tree at a7a292b97, 31 Dec 08:38).
+- Cost of change: 7 existing specs (including 0 pins) edited across 8 content commits, peak 2. Target under ten per content commit, excluding new specs. With engine or client edits, 22 existing specs (including 0 pins) edited across 10 content commits, peak 5 (first-parent git history, the tree at a7a292b97, 31 Dec 08:38).
+- Nightly gates: failed stages include suite, small, language, quality, earnings, met, held, starts, long, browser (nightly run 52928281753, 31 Dec 08:38).
+- Experience gate: 56 of 62 measures within their bands; out: intents wider than one of the four on a phone, warrior walk 1 against ≤ 0; sentences a talk's answer tells, first hour (mean) 4.3 against ≤ 2.6; screens past four lines or ten clauses, four first hours 12 against ≤ 7; and 3 more (experience gate, nightly run 52928281753, 31 Dec 08:38).
+- Performance: 0 of 6 of BRIEF.md §4's targets met; new life to first frame 4.43 s against 1 s; new life to first act answered 4.57 s against 1.5 s; new life to first act pressed at once, what was held through the first frame taken up first 5.8 s against 1.5 s; and 3 more (experience gate, nightly run 52928281753, 31 Dec 08:38).
+- World: 7 world-gate targets at 87 of 100 toward their goals; atlas colours met above ground in the first hour (median, of 5) 3, its goal 5 (60); fights per game hour delving the first dungeon (a delver) 3.02, its goal 4 (76); aims seen through by arriving alone (%) 13, its goal 0 (87); and 4 more (world gate, nightly run 52928281753, 31 Dec 08:15).
+- World guards: 44 of 46 world-gate guards hold; out: lives whose first expedition comes home with more coin than it set out with (%) at 84; debt lives whose first return holds the fifty coin owed (%) at 0 (world gate, nightly run 52928281753, 31 Dec 08:15).
+- Combats per game day: 1.8 a game day off the core loop, the census walks pooled (within its band) (world gate, nightly run 52928281753, 31 Dec 08:15).
+- Atlas colours: 5 of the five Atlas colours both offered and taken, the median walk (reported, not held) (world gate, nightly run 52928281753, 31 Dec 08:15).
+- New words: 597 words not seen before in the second hour of play, the median walk (reported, not held) (world gate, nightly run 52928281753, 31 Dec 08:15).
+- Atlas census: the strict pass holds: 0 coloured claims of the first act without a ground, 0 unjustified (Atlas census, nightly run 52928281753, 31 Dec 08:38).
+- Parity: the clients diverge 0 times on what they offer and 0 on focus and questions, of zero allowed (the tree at a7a292b97, 31 Dec 08:38).
+- Features: 201 of 322 capabilities have a met scenario whose proof holds and no P0 or P1 open against them (201 represented, 0 with one open) (the tree at a7a292b97, 31 Dec 08:38).
+- Debt: stranded authored content 17, moves without a worthwhile lead 1 (the tree at a7a292b97, 31 Dec 08:38).
+- Exit: 6 of M22-beta's 7 exit conditions structurally proved, 0 accepted by a human (the tree at a7a292b97, 31 Dec 08:38).
+- Long lives: longest life: mage 61 days (alive at the day cap), monk 61 days (alive at the day cap), ranger 61 days (alive at the day cap), thief 61 days (alive at the day cap), warrior 61 days (alive at the day cap), mystic 61 days (alive at the day cap); 671 lives over 112 runs, 25 with a broken invariant (the soak's runs to run 112, 31 Dec 06:50).
 
-Also read: the owner's fun 3/10 · exit 6 of 7 proved, 0 accepted · 1.81 fights a game day · 537 new words in the second hour · longest life: mage 61 days (alive at the day cap), monk 61 days (alive at the day cap), ranger 61 days (alive at the day cap), thief 61 days (alive at the day cap), warrior 61 days (alive at the day cap), mystic 61 days (alive at the day cap).
+Also read: the owner's fun 3/10 · exit 6 of 7 proved, 0 accepted · 1.8 fights a game day · 597 new words in the second hour · longest life: mage 61 days (alive at the day cap), monk 61 days (alive at the day cap), ranger 61 days (alive at the day cap), thief 61 days (alive at the day cap), warrior 61 days (alive at the day cap), mystic 61 days (alive at the day cap).
