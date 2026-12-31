@@ -371,6 +371,9 @@ All of it, batch by batch, is in [the news of r5](architecture/mission-22/beta/n
 - **The menu's row is in the lookbook** (OR-14111), as it is and at three closer distances. The third goes into play next.
 - **Ruled on:** the row and a classical look (DR-682), the survival game and its first cut (DR-683), fights thought over again
   (DR-684), a map drawer that is told (DR-685), and the sword, the arenas and what is on a drawn shelf (DR-686).
+- **A menu at a place or in a talk takes four and a half lines where it took seven** (OR-14111, DR-682), by a mouse: its rows touch,
+  with nothing drawn about them until one is pointed at, and every mark stands out more. Touch and fights keep their size.
+- **The map drawer is told what a room is for** (OR-14117, DR-685), and says where one can stand with nothing drawn.
 
 ## Next to land
 
