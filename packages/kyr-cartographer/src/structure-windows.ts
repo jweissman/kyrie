@@ -15,8 +15,8 @@ export class StructureWindows {
   // How far off the next room must be for there to be air between.
   private static readonly air = 3;
   // What a window would be behind.
-  private static readonly tall: readonly StructureThing[] = ['shelf', 'hearth', 'rack', 'greatbed', 'nestboxes', 'breadoven',
-    'dryingrack', 'phials', 'scrollrack', 'printingpress', 'vestments'];
+  private static readonly tall: readonly StructureThing[] = ['shelf', 'hearth', 'rack', 'greatbed', 'nestboxes',
+    'breadoven', 'dryingrack', 'phials', 'scrollrack', 'printingpress', 'vestments'];
   private static readonly dark: readonly StructureRoom['was'][] = ['store', 'gallery'];
   static of({ rooms, ways, fixtures, theme, breaches = [] }: Structure, floor: number): PlanWindow[] {
     const house = theme === 'manor';
@@ -25,16 +25,20 @@ export class StructureWindows {
     const here = rooms.filter(r => (r.floor ?? 0) === floor && (r.use ?? r.was) !== 'garden');
     const mouths = [...ways.flatMap(w => w.mouth), ...breaches];
     return here.filter(r => house ? !this.dark.includes(r.use ?? r.was) : r.finish === 'fair').flatMap(room => {
-      const { wide, every } = house ? this.plain : this.stained;
+      const fair = room.finish === 'fair';
       const { id, outline } = room, tall = fixtures.filter(f => f.room === id && this.tall.includes(f.kind));
       return outline.flatMap((a, i) => {
         const b = outline[(i + 1) % outline.length]!, long = Math.hypot(b[0] - a[0], b[1] - a[1]);
+        const great = fair && long >= 8;
+        const { wide, every } = great ? { wide: 2.55, every: 4.6 } : fair ? this.stained : this.plain;
         const side = this.side(outline, a, b), n = Math.floor((long - 2 * this.end) / every + 0.6);
         if (side === undefined || n < 1) { return []; }
         return Array.from({ length: n }, (_, k): PlanWindow => {
           const t = (this.end + (k + 0.5) * (long - 2 * this.end) / n) / long;
-          return { room: id, at: [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t], side, wide,
-            ...!house && { stained: true } };
+          const rose = great && k === Math.floor(n / 2);
+          return { room: id, at: [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t], side,
+            wide: rose ? 2.65 : wide, ...fair && { stained: true },
+            ...great && { tracery: rose ? 'rose' : 'lancets' } };
         }).filter(w => this.clear(w, 0.8, ([x, y]) => !mouths.some(m => PlanWalls.holds(m, x, y)))
           && this.clear(w, -0.5, ([x, y]) => !tall.some(({ at: [l, t, across, down] }) => x > l && x < l + across
             && y > t && y < t + down))

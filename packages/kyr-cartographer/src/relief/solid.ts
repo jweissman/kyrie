@@ -10,6 +10,7 @@ export class Solid {
   protected angle = 0;
   protected scale = 1;
   protected lift = 0;
+  protected centre?: readonly [number, number];
   constructor(protected readonly it: Placed, protected readonly by: ThingBrush) {
     this.surface = new Surface(by.on, it.box, Math.max(1.9, Math.min(it.box[2], it.box[3]) * 1.3));
     this.count = by.on.unit < 16 ? 12 : by.on.unit < 32 ? 20 : 32;
@@ -17,7 +18,8 @@ export class Solid {
   finish(): void { this.surface.finish(); }
   protected point(x: number, y: number, z: number): Vertex {
     const c = Math.cos(this.angle) * this.scale / 100, s = Math.sin(this.angle) * this.scale / 100;
-    return this.surface.point(this.it.cx + x * c - y * s, this.it.cy + x * s + y * c, this.lift + z * this.scale / 100);
+    const cx = this.centre?.[0] ?? this.it.cx, cy = this.centre?.[1] ?? this.it.cy;
+    return this.surface.point(cx + x * c - y * s, cy + x * s + y * c, this.lift + z * this.scale / 100);
   }
   private join(c: Colour, a: Vertex[], b: Vertex[]): void {
     for (let i = 0, j = a.length - 1; i < a.length; j = i++) {

@@ -5834,3 +5834,12 @@ a solid fitting is built to the scale of a floor square. The same faces give its
 heights that cast its shadow. The floor shows between the legs of a press. A book keeps its size even on a
 larger table. Only the monuments grow with their plinths. This costs a depth buffer for one fitting at a time
 and a record of its visible points for the room to light again as the company moves.
+
+The owner asked for [the great instruments and cathedral glass](architecture/mission-22/beta/asks/2026-12-31-prop-windows.md).
+The wheels, rings and planets of one instrument are seen through one another where the construction leaves
+air. On a long outer wall of a fair chapel, the rose or the lancets and the light on the floor are drawn
+from one pattern. Only a wall behind the room rises to the full height of the glass, to keep the floor in sight.
+The light through the windows takes the direction that casts the shadows. The glass on the shaded sides
+remains visible and throws no light across the room.
+The glass is judged in the room. The twelve petals and the three lights of moon, sun and star are the
+drawing on its wall. Only the fine seams fall away on a small plan.

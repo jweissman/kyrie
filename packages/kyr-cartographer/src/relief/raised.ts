@@ -148,6 +148,7 @@ export class Raised {
         wallLit[p] = Raised.eased(air[i]! * rooms.wall[x]! + c[x]! * lamp[i]! + d[x]! * lantern[i]!);
       }
     }
+    this.of.panes?.tracery?.cast(y, lit);
   }
   // Strong light is held back, so that nothing pale goes white in it.
   private static eased(light: number): number { return light <= 1 ? light : 1 + 0.75 * (light - 1) / (light - 0.1); }

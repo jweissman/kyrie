@@ -1,5 +1,6 @@
 import type { PlanWindow } from '../plan-types';
 import type { Colour } from './brush';
+import { Tracery } from './tracery';
 import type { Sheet } from './sheet';
 
 // The windows of a building in its walls: the night in them from within, and its own light from without; and in
@@ -13,6 +14,7 @@ export class Panes {
   private static readonly gold: Colour = [222, 172, 82];
   // Which colour of the glass a light of a window has: its left or its upper, 0, and the other, 1.
   static coloured(which: number, light: number): number { return (which + light) % this.glass.length; }
+  readonly tracery?: Tracery;
   readonly rgb = new Float32Array(3);
   // Whether what was asked for last shines of itself.
   glows = false;
@@ -22,6 +24,7 @@ export class Panes {
   constructor(private readonly sheet: Sheet) {
     const { plan, wide, tall, unit, from, wall } = sheet;
     this.windows = plan.shapes?.windows ?? []; this.on = new Uint16Array(wide * tall);
+    if (this.windows.some(w => w.tracery)) { this.tracery = new Tracery(sheet); }
     for (const [i, { at: [x, y], side, wide: across }] of this.windows.entries()) {
       const deep = wall.thick + 0.12, half = across / 2, near = side < 2 ? -0.02 : -deep;
       const [l, t, w, h] = side % 2 ? [x - half, y + near, across, deep] : [x + near, y - half, deep, across];
@@ -36,6 +39,7 @@ export class Panes {
   // Whether the face of a wall over a floor, so far up it, of one, is a window; and its colour.
   inside(s: number, x: number, up: number): boolean {
     const n = this.on[s]!;
+    if (n && this.windows[n - 1]!.tracery) { return this.great(n, x, (up - 0.06) / 0.9); }
     return n > 0 && (this.windows[n - 1]!.stained ? this.stained(x, n, [(up - 0.2) / 0.74, 1.05])
       : this.pane(x, n, (up - 0.3) / 0.6, Panes.night));
   }
@@ -43,6 +47,7 @@ export class Panes {
   outside(s: number, x: number, down: number): boolean {
     const n = this.on[s]!;
     if (!n || this.windows[n - 1]!.side !== 1) { return false; }
+    if (this.windows[n - 1]!.tracery) { return this.great(n, x, (0.9 - down) / 0.83); }
     return this.windows[n - 1]!.stained ? this.stained(x, n, [(0.78 - down) / 0.68, 1.12])
       : this.pane(x, n, (0.7 - down) / 0.52, Panes.lit);
   }
@@ -80,6 +85,47 @@ export class Panes {
     const { glass } = Panes, round = Math.hypot((v - 0.5) * 1.1, (up - 0.52) * 1.5), lead = up * 4 % 1 < 0.16;
     this.set(round < 0.3 ? Panes.gold : glass[Panes.coloured(which - 1, u < 0.5 ? 0 : 1)]!,
       bright * (lead && round >= 0.3 ? 0.55 : 0.95 + 0.25 * up));
+    return true;
+  }
+  private great(n: number, x: number, up: number): boolean {
+    const u = this.along(x, n);
+    if (u < 0 || u > 1 || up < -0.05 || up > 1.04) { return false; }
+    const pattern = this.windows[n - 1]!.tracery!;
+    this.glows = false;
+    if (pattern === 'rose') {
+      const r = 2 * Math.hypot(u - 0.5, up - 0.5);
+      if (r > 1) { return false; }
+      if (r > 0.88) {
+        const rim = r < 0.92 ? 0.32 : r > 0.98 ? 0.52 : 0.94 + 0.56 * (up - u);
+        this.set(Panes.pale, rim);
+        return true;
+      }
+    } else {
+      const i = Math.floor(u * 3), v = up / (i === 1 ? 1 : 0.8);
+      const edge = Math.abs(u * 3 - i - 0.5) * 2 + Math.max(0, v - 0.67) ** 1.6 * 5.8;
+      if (up < 0) { this.set(Panes.pale, up > -0.026 ? 1.1 : 0.45); return true; }
+      if (edge > 1.1) { return false; }
+      if (edge > 0.87) { this.set(Panes.pale, edge < 0.94 ? 0.38 : 0.86); return true; }
+    }
+    return this.jewels(n, u, up);
+  }
+  private jewels(n: number, u: number, v: number): boolean {
+    const { wide, tracery } = this.windows[n - 1]!, across = this.sheet.unit * wide;
+    const d = 0.24 / across, fine = across > 76;
+    let seen = 0;
+    this.rgb.fill(0);
+    for (let j = 0; j < 4; j++) {
+      const k = Tracery.pane(tracery!, u + (j % 2 ? d : -d), v + (j < 2 ? d : -d), fine);
+      if (k < 0) { continue; }
+      const c = Tracery.colours[k]!;
+      this.rgb[0]! += c[0]; this.rgb[1]! += c[1]; this.rgb[2]! += c[2]; seen++;
+    }
+    if (!seen) { return false; }
+    this.glows = true;
+    // Ripple in the glass is fixed to the pane as the plan turns.
+    const wave = Math.sin(38 * u + Math.sin(43 * v)) * Math.sin(55 * v + 9 * u);
+    const light = (0.94 + 0.17 * v + 0.14 * wave + 0.046 * Math.sin(173 * u - 116 * v)) / seen;
+    for (let j = 0; j < 3; j++) { this.rgb[j]! *= light; }
     return true;
   }
   private along(x: number, which: number): number {

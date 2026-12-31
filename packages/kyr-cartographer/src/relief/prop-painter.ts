@@ -1,5 +1,6 @@
 import type { Point } from '../plan-types';
 import type { Layer, Prop } from '../prop-patterns';
+import { Instrument } from './instrument';
 import { Statues } from './statues';
 import { StillLife } from './still-life';
 import { Grown } from './grown';
@@ -10,6 +11,7 @@ interface Frame { origin: Point; right: Point; down: Point; lift: number }
 
 // An oriented rectangle. Turning a part also turns its contents, keeping their heights and round profiles.
 export class PropPainter {
+  private instrument?: Instrument;
   constructor(private readonly by: ThingBrush, private readonly it: Placed) {}
   paint(prop: Prop, wide: boolean): void {
     const { box: [x, y, w, h], facing } = this.it;
@@ -19,6 +21,7 @@ export class PropPainter {
     const origin: Point = [x + (w - a) / 2, y + (h - b) / 2];
     const frame = this.turn({ origin, right: [a, 0], down: [0, b], lift: 0 }, wide ? (facing + 3) % 4 : 0);
     for (const part of prop.parts) { this.part(frame, part); }
+    this.instrument?.finish();
   }
   private at({ origin: [x, y], right: [a, b], down: [c, d] }: Frame, u: number, v: number): Point {
     return [x + a * u + c * v, y + b * u + d * v];
@@ -44,8 +47,11 @@ export class PropPainter {
       const angle = Math.atan2(own.right[1], own.right[0]);
       if (design === 'bound' || design === 'spread' || design === 'fountain') {
         new StillLife(placed, this.by).paint(design, own.lift, angle);
-      } else {
+      } else if (design === 'guard' || design === 'bust' || design === 'victory' || design === 'enthroned') {
         new Statues(placed, this.by).paint(design, own.lift, angle);
+      } else {
+        this.instrument ??= new Instrument(this.it, this.by);
+        this.instrument.part(design, placed, own.lift, angle);
       }
       return;
     }

@@ -1,3 +1,4 @@
+import type { Mechanism } from './instrument';
 import type { Colour } from './brush';
 
 // Each point on the ten by ten grid is written xy (27 is two across, seven down). Lines and radii use grid units.
@@ -35,6 +36,8 @@ const planks = [b(dark, 11, 88), b(wood, 11, 87), l(gold, 12, 82)];
 const beads = [d(red, 25, 1.3), d(light, 55, 1.3), d(jade, 85, 1.3)];
 
 export const motifs = {
+  bronzeDais: 'foundation', lunarTrain: 'lunar', planetTrain: 'sunEngine', eclipseArm: 'eclipse',
+  tideBasin: 'tide', beadFrame: 'reckoner', armillary: 'meridian', pipeBank: 'pipes',
   crook: [l(gold, 39, 32, 51, 72, 74, 64)],
   rose: [l(green, 39, 64, 85), d(plum, 43, 3), d(red, 63, 2.6), d(light, 53, 1)],
   book: 'bound', openBook: 'spread', fountain: 'fountain',
@@ -225,4 +228,5 @@ export const motifs = {
   sapphire: [p(blue, 51, 95, 59, 15), p(steel, 51, 55, 15)],
   ruby: [p(red, 51, 95, 59, 15), p(bone, 51, 55, 15)],
   chart: [page, l(blue, 11, 35, 78), l(red, 26, 53, 83), l(red, 62, 84)],
-} satisfies Record<string, Stroke[] | 'bound' | 'spread' | 'fountain' | 'guard' | 'victory' | 'bust' | 'enthroned'>;
+} satisfies Record<string, Stroke[] | Mechanism | 'bound' | 'spread' | 'fountain'
+  | 'guard' | 'victory' | 'bust' | 'enthroned'>;
