@@ -12,6 +12,9 @@ type Row = Float32Array;
 // there drawn up the page as far as it is high. What is nearer is drawn first, and nothing is drawn over it.
 export class Raised {
   private static readonly lantern = [0.92, 0.84, 0.7] as const;
+  // The light on it from without; and how solid that is painted, a hair less than all else, by which it is known.
+  private static readonly without = [0.62, 0.61, 0.66] as const;
+  private static readonly outer = 254;
   // Things are drawn a little higher than they are told.
   private static readonly over = 1.15;
   readonly rgba: Uint8ClampedArray<ArrayBuffer>;
@@ -25,6 +28,8 @@ export class Raised {
   private readonly top: Int32Array;
   // Which way a thing's side is turned, left to right.
   private readonly turned: Field;
+  // How high a wall that is cut low stands.
+  private readonly cut: number;
   // How far off, in points, the rock is no more seen.
   private readonly dark: number;
   // And how far off there is no wall nor anything in it.
@@ -39,6 +44,7 @@ export class Raised {
     this.lit = new Float32Array(wide * 3); this.wallLit = new Float32Array(wide * 3);
     this.top = new Int32Array(wide).fill(tall);
     this.rgba = new Uint8ClampedArray(wide * tall * 4);
+    this.cut = Math.round(unit * Walls.tall * Walls.cut);
     this.turned = this.sides(); this.dark = Math.floor(Walls.seen * unit) - 1; this.band = Math.ceil(unit * 0.5) + 1;
     for (let y = tall - 1; y >= 0; y--) { this.row(y); }
     for (const way of of.plan.ways) { if (way.open !== undefined) { this.fade(way.squares.at(-1)!, way.open); } }
@@ -58,11 +64,14 @@ export class Raised {
           past = Math.max(0, on - 1), q = (j * wide + i) * 4 + 3;
         const by = Math.min(1, Math.hypot(aside, past) / 1.5), dark = Math.min(1, Math.max(0, (on + 0.5) / 0.9));
         // Another room's wall that comes so near is left as it is.
-        const share = rgba[q]! < 255 ? (1 - by) ** 0.8 : aside || on > 1.7 ? 0 : 1;
+        const share = rgba[q] === Raised.outer ? this.ends(ex ? v : aside, on)
+          : rgba[q]! < 255 ? (1 - by) ** 0.8 : aside || on > 1.7 ? 0 : 1;
         rgba[q]! *= 1 - dark * share;
       }
     }
   }
+  // How much of a face goes with the way it is under.
+  private ends(aside: number, on: number): number { return aside < 2.3 && on < 2.3 ? 1 : 0; }
   // The light that comes to a wall is that of the floor beside it.
   private beside(light: Field): Field {
     const { small } = this.of, sum = new Field(small.wide, small.tall);
@@ -77,13 +86,15 @@ export class Raised {
     return on.blurred(Math.max(1, unit * 0.12), 1);
   }
   private row(y: number): void {
-    const { rows, grains, of: { sheet: { wide, open }, walls, things } } = this;
+    const { rows, grains, of: { sheet: { wide, open }, walls, things, outside: { low } } } = this;
     grains.mid.read(y, rows.mid); grains.great.read(y, rows.great); grains.fine.read(y, rows.fine);
     this.lighten(y);
     const close = this.light.close.read(y);
     for (let x = 0, s = y * wide; x < wide; x++, s++) {
       if (walls.far.at[s]! >= this.dark) { continue; }
-      if (y < this.top[x]!) { this.ground(s, x, open.at[s]!, close[x]!); }
+      if (y < this.top[x]!) {
+        if (low[s]) { this.outer(s * 4, x, low[s]!); } else { this.ground(s, x, open.at[s]!, close[x]!); }
+      }
       const wall = walls.high[s]!, thing = things.paint[s * 4 + 3]! > 0.5 ? things.high[s]! * Raised.over : 0;
       if (thing > wall && (open.at[s]! > 0.5 || thing > 0.88 * this.of.sheet.unit)) {
         this.thing(s, [x, y], Math.max(1, Math.round(thing)));
@@ -107,18 +118,35 @@ export class Raised {
   private static eased(light: number): number { return light <= 1 ? light : 1 + 0.75 * (light - 1) / (light - 0.1); }
   // The floor where it is open, and the rock going off into the dark.
   private ground(s: number, x: number, open: number, close: number): void {
-    const { rgba, rows, lit, of: { stone, shade, walls, sheet: { unit, stone: { rock } } } } = this, p = s * 4;
+    const { rgba, rows, lit, of: { stone, shade, walls, outside, sheet: { unit, stone: { rock } } } } = this, p = s * 4;
     const far = walls.far.at[s]! / unit, soft = shade.soft.at[s]!;
     const fall = open >= 1 ? 1 : Math.max(Raised.falls(1 - far / 2.6),
       Math.min(1, close * 3.2) * 0.34 * Math.max(0, 1 - far / Walls.seen));
     const deep = fall * (0.8 + 0.2 * (rows.mid[x]! + rows.great[x]!)) * (1 - open), all = Math.min(1, open + deep);
     if (all <= 0.004) { return; }
+    const dim = 0.5 - 0.31 * outside.cast.at[s]!;
     for (let i = 0; i < 3; i++) {
-      rgba[p + i] = (stone[s * 3 + i]! * lit[x * 3 + i]! * soft * open + rock[i]! * 0.5 * (all - open)) / all;
+      rgba[p + i] = (stone[s * 3 + i]! * lit[x * 3 + i]! * soft * open + rock[i]! * dim * (all - open)) / all;
     }
-    rgba[p + 3] = all * 255;
+    rgba[p + 3] = all * 255 < Raised.outer - 0.5 ? all * 255 : 255;
   }
   // From 1 to nothing, quickly and then slowly.
+  // The face of a wall that has nothing before it, so far down from the ground it stands on, or up from it, which is
+  // less than nothing: in courses, going down out of the light to its foot. lip: just under the top of it.
+  private outer(q: number, x: number, below: number, lip = false): void {
+    const { rgba, rows, cut, of: { outside: { deep }, sheet: { unit, cave, stone: { face } } } } = this;
+    const down = Math.max(0, below + cut) / (deep + cut), course = Math.max(3, Math.floor(unit * 0.34));
+    const tone = (1.06 - 0.8 * down ** 1.3) * (lip ? 1.25 : 1) * (0.86 + 0.28 * rows.fine[x]!)
+      * (cave ? 0.85 + 0.3 * rows.mid[x]! : this.brick(x, below + course * 8, course, 0.72));
+    for (let i = 0; i < 3; i++) { rgba[q + i] = face[i]! * tone * Raised.without[i]!; }
+    rgba[q + 3] = Raised.outer;
+  }
+  // The joints between the stones of a wall: at the foot of each course, and between one stone and the next in it.
+  private brick(x: number, z: number, course: number, joint: number): number {
+    const { unit } = this.of.sheet, lay = Math.floor((z - 1) / course);
+    return ((x + lay * Math.floor(unit * 0.45)) % Math.floor(unit * 0.9) < Math.max(1, unit / 20) ? 0.72 : 1)
+      * ((z - 1) % course === 0 ? joint : 1);
+  }
   private static falls(near: number): number { return near <= 0 ? 0 : near * (0.3 + 0.7 * near); }
   private put(q: number, r: number, g: number, b: number): void {
     const { rgba } = this;
@@ -140,11 +168,9 @@ export class Raised {
           rock[2] * tone * (0.72 + 0.28 * wallLit[l + 2]!));
         continue;
       }
-      const lay = Math.floor((z - 1) / course), brick = cave ? 1
-        : ((x + lay * Math.floor(unit * 0.45)) % Math.floor(unit * 0.9) < Math.max(1, unit / 20) ? 0.72 : 1)
-          * (z % course === 1 ? 0.74 : 1);
-      const tone = 0.86 * rough * brick * (0.46 + 0.54 * Math.min(1, z * 1.25 / (unit * Walls.tall)))
-        * (walls.before[s] ? 0.42 : 1);
+      if (walls.before[s]) { this.outer(q, x, 1 - z, high - z <= slope + unit / 12); continue; }
+      const brick = cave ? 1 : this.brick(x, z, course, 0.74);
+      const tone = 0.86 * rough * brick * (0.46 + 0.54 * Math.min(1, z * 1.25 / (unit * Walls.tall)));
       this.put(q, face[0] * tone * wallLit[l]!, face[1] * tone * wallLit[l + 1]!, face[2] * tone * wallLit[l + 2]!);
     }
     top[x] = Math.min(top[x]!, from);

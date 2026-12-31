@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'bun:test';
-import { FloorPlanner, PlanBuilt, PlanWalls } from 'kyr-cartographer';
+import { FloorPlanner, PlanBuilt, PlanRelief, PlanWalls } from 'kyr-cartographer';
 import { Floors } from '../packages/kyr-cartographer/test/floors';
 
 // Two hundred floors made by chance, each harder than anybody would write, looked at as places somebody built: one wall
@@ -16,5 +16,28 @@ describe('two hundred floors as they are built', () => {
     const [hard, all] = [plans.reduce((n, p) => n + PlanWalls.hugged(p).length, 0),
       plans.reduce((n, p) => n + p.ways.reduce((m, w) => m + w.squares.length, 0), 0)];
     expect(hard / all).toBeLessThan(0.016);
+  });
+  // Painted from without (OR-13977): a face there is a hair less solid than all else, 254 of 255. Ten of them.
+  it('have a face under whatever is outermost, in every column, and none over a floor', () => {
+    const unit = 8, wrong: string[] = [];
+    let columns = 0;
+    for (const [n, plan] of plans.slice(0, 10).entries()) {
+      const relief = new PlanRelief(plan, unit), { sheet: { open }, walls: { high } } = relief;
+      const { rgba, wide, tall } = relief.picture(), rows = Array.from({ length: tall }, (_, y) => y);
+      for (let x = unit * 3; x < wide - unit * 3; x += unit / 2) {
+        const floor = new Set(rows.filter(y => open.at[y * wide + x]! > 0.5));
+        const faced = new Set(rows.filter(y => rgba[(y * wide + x) * 4 + 3] === 254));
+        if (!floor.size) { continue; }
+        const last = rows.findLast(y => floor.has(y) || high[y * wide + x])!;
+        if (!faced.has(last + 1) || !faced.has(last + unit)) { wrong.push(`${n}: nothing under ${x}`); }
+        // Where there is floor for two squares below as well, no nearer wall stands up over it.
+        for (const y of floor) {
+          if (faced.has(y) && floor.has(y + unit) && floor.has(y + 2 * unit)) { wrong.push(`${n}: over ${x} ${y}`); }
+        }
+        columns++;
+      }
+    }
+    expect(wrong).toEqual([]);
+    expect(columns).toBeGreaterThan(500);
   });
 });

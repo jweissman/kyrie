@@ -4,6 +4,7 @@ import type { Brush } from './brush';
 import { FloorStone } from './floor';
 import { Field } from './field';
 import { Lamplight } from './light';
+import { Outside } from './outside';
 import { Raised } from './raised';
 import { Shade } from './shade';
 import { Sheet } from './sheet';
@@ -22,6 +23,7 @@ export class PlanRelief {
   readonly stone: Float32Array;
   readonly things: Brush;
   readonly walls: Walls;
+  readonly outside: Outside;
   readonly shade: Shade;
   readonly lamps: Field;
   // How much of the floor is open, four points to a square.
@@ -37,6 +39,7 @@ export class PlanRelief {
     DoorsAndStairs.of(sheet, this.things, lies);
     this.stone = FloorStone.of(sheet, lies);
     this.walls = new Walls(sheet);
+    this.outside = new Outside(sheet, this.walls);
     this.small = sheet.open.small(unit / fine, across * fine, down * fine);
     this.shade = new Shade(sheet, this.things, this.small);
     this.lamplight = new Lamplight(sheet, this.small);

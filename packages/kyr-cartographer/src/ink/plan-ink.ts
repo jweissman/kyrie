@@ -22,7 +22,7 @@ export class PlanInk {
   static readonly unit = InkPath.unit;
   // What of the paper is drawn on: the left, the top, how far across and down, in the drawing's units.
   static frame(plan: FloorPlan): Box {
-    const [x, y, w, h] = PlanBounds.of(plan), { unit } = InkPath, [side, head, foot] = [1.6, 2.2, 1.9];
+    const [x, y, w, h] = PlanBounds.of(plan), { unit } = InkPath, [side, head, foot] = [1.6, 2.2, 2.5];
     return [(x - side) * unit, (y - head) * unit, (w + 2 * side) * unit, (h + head + foot) * unit];
   }
   private static square({ width }: FloorPlan, s: number): Box { return [s % width, Math.floor(s / width), 1, 1]; }

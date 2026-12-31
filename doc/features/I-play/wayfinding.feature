@@ -706,7 +706,12 @@ Feature: Wayfinding and bearings
       (asks/2026-12-30-structures-by-principle.md; DR-665)
     How: below the front wall its outer face, in courses, standing on the ground, with its shadow on the land.
       Acceptance: every floor laid has a face under all that is outermost, and none within
-    Status: open (30 Dec)
+    Spec: test/floors-built.test.ts
+    In: two hundred floors as they are built
+    Test: have a face under whatever is outermost, in every column, and none over a floor
+    Status: closed (30 Dec, plans-roles-1230): the front of a wall that is cut low and the foot below it are one face, in
+      courses told from the ground, going down into the dark, with a shadow past it. It stands under whatever has rock
+      before it, the rock in the middle of a ring of rooms among it, and never over a floor. The names stand clear of it
     When: gamma, Instruments
 
   @OR-13981 @P1 @requirement
