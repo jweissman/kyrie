@@ -10,6 +10,9 @@ export interface StandRoom {
   per?: number;
   // The strong place of a castle, that all the rest is before: every ward on the way to it has a wall about it.
   keep?: true;
+  // Of a town: a street or a square, that is gone along from the gate; or a lane, that goes off from one and has a
+  // quarter to itself.
+  town?: 'street' | 'lane';
 }
 export interface StandWay { id: string; a: string; b: string; hidden?: true }
 // A way as it stands: its squares, the first in the one room and the last in the other.

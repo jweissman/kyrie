@@ -71,7 +71,27 @@
   "pit": {"name": "the pit", "size": [5, 5], "was": "plain", "finish": "rough", "round": true, "pieces": [{"kind": "urn", "how": "walls", "n": 1}]},
   "pits": {"name": "the saw-pits", "size": [8, 6], "was": "work", "open": true, "lies": "earth", "pieces": [{"kind": "crate", "how": "walls", "n": 3}, {"kind": "barrel", "how": "walls", "n": 2}]},
   "dovecote": {"name": "the dovecote", "size": [5, 5], "was": "work", "finish": "lime", "round": true, "pieces": [{"kind": "crate", "how": "walls", "n": 6}]},
-  "shop": {"name": "the workshop", "size": [7, 5], "was": "work", "finish": "boards", "pieces": [{"kind": "table", "how": "middle", "along": 2, "clear": true}, {"kind": "rack", "how": "walls", "across": 2, "n": 1}, {"kind": "crate", "how": "walls", "n": 2}]}
+  "shop": {"name": "the workshop", "size": [7, 5], "was": "work", "finish": "boards", "pieces": [{"kind": "table", "how": "middle", "along": 2, "clear": true}, {"kind": "rack", "how": "walls", "across": 2, "n": 1}, {"kind": "crate", "how": "walls", "n": 2}]},
+  "square": {"name": "the square", "size": [19, 14], "was": "garden", "finish": "setts", "open": true, "town": "street", "pieces": [{"kind": "statue", "how": "middle", "odds": 0.5}, {"kind": "oldtree", "how": "middle", "across": 3, "along": 3, "odds": 0.4}, {"kind": "table", "how": "rows", "across": 2}, {"kind": "crate", "how": "strewn", "n": 5}, {"kind": "barrel", "how": "strewn", "n": 4}]},
+  "street": {"name": "the street", "size": [5, 14], "was": "garden", "finish": "setts", "open": true, "town": "street", "pieces": [{"kind": "crate", "how": "walls", "n": 3}, {"kind": "barrel", "how": "walls", "n": 3}]},
+  "lane": {"name": "the lane", "size": [12, 3], "was": "garden", "finish": "setts", "open": true, "town": "lane", "pieces": [{"kind": "barrel", "how": "walls", "n": 1}]},
+  "row": {"name": "the row", "size": [12, 3], "was": "garden", "finish": "setts", "walk": true, "pieces": [{"kind": "crate", "how": "walls", "n": 2}]},
+  "close": {"name": "the close", "size": [9, 6], "was": "garden", "open": true, "lies": "earth", "town": "lane", "pieces": [{"kind": "tree", "how": "corners", "odds": 0.4}, {"kind": "crate", "how": "walls", "n": 2}, {"kind": "barrel", "how": "walls", "n": 2}, {"kind": "flowers", "how": "walls", "across": 2, "n": 1}]},
+  "house": {"name": "the house", "size": [6, 5], "was": "cell", "finish": "boards", "pieces": [{"kind": "hearth", "how": "head", "across": 2}, {"kind": "bed", "how": "walls", "along": 2, "n": 2}, {"kind": "table", "how": "middle", "clear": true}, {"kind": "stool", "how": "strewn", "n": 2}]},
+  "inn": {"name": "the inn", "size": [13, 7], "was": "hall", "finish": "boards", "pieces": [{"kind": "hearth", "how": "head", "across": 2}, {"kind": "table", "how": "rows", "along": 2}, {"kind": "bench", "how": "ranks", "across": 2}, {"kind": "barrel", "how": "walls", "n": 3}]},
+  "shambles": {"name": "the shambles", "size": [9, 5], "was": "garden", "finish": "setts", "open": true, "town": "lane", "pieces": [{"kind": "table", "how": "walls", "across": 2, "n": 3}, {"kind": "barrel", "how": "walls", "n": 2}]},
+  "camp": {"name": "the drovers' green", "size": [11, 8], "was": "garden", "open": true, "lies": "grass", "pieces": [{"kind": "brazier", "how": "middle"}, {"kind": "crate", "how": "walls", "n": 4}, {"kind": "bench", "how": "walls", "across": 2, "n": 2}]},
+  "quay": {"name": "the quay", "size": [12, 5], "was": "garden", "finish": "setts", "open": true, "town": "lane", "pieces": [{"kind": "crate", "how": "walls", "n": 6}, {"kind": "barrel", "how": "walls", "n": 5}]},
+  "depot": {"name": "the warehouse", "size": [8, 7], "was": "store", "finish": "rough", "pieces": [{"kind": "crate", "how": "ranks"}, {"kind": "crate", "how": "walls", "n": 6}, {"kind": "barrel", "how": "walls", "n": 4}]},
+  "pier": {"name": "the pier", "size": [9, 3], "was": "garden", "finish": "boards", "open": true, "walk": true, "pieces": [{"kind": "crate", "how": "corners"}]},
+  "customs": {"name": "the customs-house", "size": [7, 6], "was": "books", "finish": "boards", "pieces": [{"kind": "table", "how": "middle", "along": 2, "clear": true}, {"kind": "shelf", "how": "walls", "across": 2, "n": 2}, {"kind": "crate", "how": "walls", "n": 2}]},
+  "kiln": {"name": "the kiln", "size": [6, 6], "was": "work", "finish": "rough", "pieces": [{"kind": "hearth", "how": "head", "across": 2}, {"kind": "urn", "how": "walls", "n": 6}]},
+  "brewhouse": {"name": "the brewhouse", "size": [8, 6], "was": "work", "finish": "setts", "pieces": [{"kind": "hearth", "how": "head", "across": 2}, {"kind": "barrel", "how": "ranks"}, {"kind": "barrel", "how": "walls", "n": 3}]},
+  "taproom": {"name": "the taproom", "size": [9, 6], "was": "hall", "finish": "boards", "pieces": [{"kind": "hearth", "how": "head", "across": 2}, {"kind": "table", "how": "rows"}, {"kind": "stool", "how": "strewn", "n": 6}, {"kind": "barrel", "how": "walls", "n": 3}]},
+  "churchyard": {"name": "the churchyard", "size": [13, 7], "was": "garden", "open": true, "lies": "grass", "laid": ["trodden"], "pieces": [{"kind": "tomb", "how": "ranks", "along": 2}, {"kind": "cypress", "how": "corners"}, {"kind": "flowers", "how": "walls", "across": 2, "n": 3}]},
+  "nave": {"name": "the church", "size": [17, 9], "was": "chapel", "finish": "fair", "apse": true, "laid": ["chancel", "carpet"], "pieces": [{"kind": "figure", "how": "before", "across": 2}, {"kind": "candles", "how": "flank"}, {"kind": "candles", "how": "corners"}, {"kind": "pillar", "how": "rows"}, {"kind": "bench", "how": "pews", "across": 2}]},
+  "landing": {"name": "the bell-stair", "size": [6, 5], "was": "plain", "finish": "paving", "pieces": [{"kind": "candles", "how": "corners"}]},
+  "crypt": {"name": "the crypt", "size": [9, 7], "was": "tomb", "finish": "rough", "pieces": [{"kind": "tomb", "how": "rows", "along": 2}, {"kind": "candles", "how": "corners"}, {"kind": "pillar", "how": "corners"}]}
  },
  "kinds": {
   "castle": {"hall": {"name": "the great hall"}, "granary": {"name": "the granary"}, "cell": {"name": "the closet"}, "guard": {"name": "the guard-room"}, "founder": {"name": "the green before the gate", "size": [11, 7], "was": "garden", "open": true, "lies": "grass", "laid": ["trodden"], "pieces": [{"kind": "statue", "how": "middle"}, {"kind": "flowers", "how": "corners"}]}, "chapel": {"name": "the chapel"}},
@@ -80,6 +100,16 @@
    "dorter": {"name": "the staircase", "size": [10, 3], "per": 3},
    "cell": {"name": "the chamber"},
    "walk": {"name": "the long walk"}
+  },
+  "town": {
+   "well": {"name": "the well", "was": "garden", "open": true, "round": false},
+   "forecourt": {"name": "the forecourt", "size": [15, 8]},
+   "hall": {"name": "the hall"},
+   "yard": {"name": "the yard"},
+   "kitchen": {"name": "the kitchen", "size": [12, 6]},
+   "granary": {"name": "the granary"},
+   "vestry": {"name": "the vestry", "size": [6, 4]},
+   "walk": {"name": "the garth", "size": [11, 9], "was": "garden", "walk": false, "per": 0, "open": true, "lies": "grass", "laid": ["cross"], "pieces": [{"kind": "blossom", "how": "middle", "across": 2, "along": 2}, {"kind": "flowers", "how": "corners"}, {"kind": "bench", "how": "walls", "across": 2, "n": 2}]}
   }
  }
 }

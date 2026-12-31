@@ -19,7 +19,8 @@ export class StoodPlaces {
   private static readonly whose: Readonly<Record<string, string>> = { brothers: "brothers'", sisters: "sisters'",
     north: 'north', south: 'south', east: 'east', west: 'west', high: 'high', middle: 'middle', crossing: 'crossing' };
   // And one that has its own of what the whole has: beside the keep's kitchen, the castle's is the kitchen.
-  private static readonly own: Readonly<Record<string, string>> = { outer: 'outer', inner: 'inner', keep: "keep's" };
+  private static readonly own: Readonly<Record<string, string>> = { outer: 'outer', inner: 'inner', keep: "keep's",
+    lower: 'lower', upper: 'upper', high_street: 'high', strand: 'water', near: 'poor', palace: 'great', inn: "inn's" };
   private static readonly counted = ['first', 'second', 'third', 'fourth', 'fifth', 'sixth', 'seventh', 'eighth', 'ninth',
     'tenth', 'eleventh', 'twelfth', 'thirteenth', 'fourteenth', 'fifteenth', 'sixteenth'];
   static roles({ roles, kinds }: StandTable, kind: string): Readonly<Record<string, StandRole>> {

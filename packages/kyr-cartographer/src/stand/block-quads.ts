@@ -91,7 +91,7 @@ export class BlockQuads {
     return new BlockSketch(this.graph).room(id, [0, -wide, long, wide]).beyond(id, 3).done(id);
   }
   // A court with ranges about it on three sides.
-  private closed(id: string): Block {
+  closed(id: string): Block {
     const { graph } = this, block = BlockCourts.court(graph, this.rings.get(id)!, new Map());
     const out = new BlockSketch(graph).with(block);
     const [x, y] = block.at.get(id)!;
