@@ -41,6 +41,8 @@ export class Lamplight {
   private shine(out: Field, { x, y, bright, reach }: Lamp): void {
     const q = Lamplight.fine, { rock } = this, { left, top } = this.sheet.from, r = Math.round(reach * q);
     const cx = Math.floor((x - left) * q), cy = Math.floor((y - top) * q);
+    // What stands between is known of the paper alone: one past its edge is too far off to light what will be shown.
+    if (cx < 0 || cy < 0 || cx >= out.wide || cy >= out.tall) { return; }
     for (let j = Math.max(0, cy - r); j < Math.min(out.tall, cy + r + 1); j++) {
       for (let i = Math.max(0, cx - r); i < Math.min(out.wide, cx + r + 1); i++) {
         const far = Math.hypot(i - cx, j - cy) / r;
