@@ -12,7 +12,8 @@ export class Shade {
   readonly cast: Field;
   // The things that stand on it, with a soft edge: their feet, and which way their sides are turned.
   readonly feet: Field;
-  private static readonly aside = 0.62;
+  // The horizontal travel of a ray for one square down the page. Glass and shadows share this direction.
+  static readonly aside = 0.62;
   constructor(sheet: Sheet, on: Brush, small: Field, { high }: Walls) {
     const { unit, wide, tall, open } = sheet;
     const near = small.blurred(1), far = small.blurred(3.2);

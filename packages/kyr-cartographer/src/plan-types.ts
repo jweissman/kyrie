@@ -83,7 +83,8 @@ export interface PlanLeaving {
 export interface PlanFixture { kind: StructureThing; room?: string; at: Box; facing: Side; of?: string; prop?: Prop }
 // A window of a room, in the middle of so much of its wall, on a side of it.
 // stained: of many colours.
-export interface PlanWindow { room: string; at: Point; side: Side; wide: number; stained?: true }
+export interface PlanWindow { room: string; at: Point; side: Side; wide: number; stained?: true;
+  tracery?: 'rose' | 'lancets' }
 // What a building is that was not laid in squares but told as a record (StructurePlan): what it is of, what land it
 // stands in, and what lies on its floors.
 export type PlanShapes = Pick<Structure, 'theme' | 'land' | 'wall' | 'thick' | 'foot' | 'tiers' | 'marks' | 'worn' | 'breaches'

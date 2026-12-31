@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'bun:test';
 import { readdirSync, readFileSync } from 'node:fs';
-import { PlanTurn, PropPatterns, PlanChecks, PlanRelief, PlanWalked, StructurePlan, StructureWalked,
+import { PlanKnown, PlanTurn, PropPatterns, PlanChecks, PlanRelief, PlanWalked, StructurePlan, StructureWalked,
   StructureStood, type Structure, type StructureThing } from 'kyr-cartographer';
 import { professions } from '../data/catalog/professions.json';
 import { backgrounds } from '../data/catalog/orsino/backgrounds.json';
@@ -125,6 +125,49 @@ describe('the fittings of a great place', () => {
     expect(books[0]).toBeGreaterThan(0); expect(books[1]).toBeLessThan(unit);
     expect(w).toEqual(h); expect(w).toBeGreaterThan(unit * 2.5);
   });
+  it('lights only the known church through the rose and lancets of its outer wall', () => {
+    const plan = room('shrine'), windows = plan.shapes!.windows!;
+    const rose = windows.find(w => w.tracery === 'rose' && w.side === 3)!;
+    expect(rose.wide).toBeGreaterThan(2);
+    expect(windows.some(w => w.tracery === 'lancets')).toBe(true);
+    expect(PlanTurn.of(plan).shapes!.windows!.some(w => w.tracery === 'rose' && w.side === 0)).toBe(true);
+    const none = new Set<string>();
+    expect(PlanKnown.of(plan, { rooms: none, ways: none, leaving: none }).shapes!.windows).toEqual([]);
+    const unit = 16, { panes, sheet: { wide, from } } = new PlanRelief(plan, unit);
+    const row = new Float32Array(wide * 3).fill(1);
+    panes!.tracery!.cast(Math.floor((rose.at[1] + 3) * unit - from.top * unit), row);
+    expect(row.some(c => c > 1.1)).toBe(true);
+    expect(row.some(c => c < 0.7)).toBe(true);
+    row.fill(1); panes!.tracery!.cast(0, row);
+    expect(row.every(c => c === 1)).toBe(true);
+    expect(room('scriptorium').shapes!.windows!.some(w => w.tracery)).toBe(false);
+    const shaded = windows.filter(w => w.side < 2);
+    expect(shaded.length).toBeGreaterThan(0);
+    const other = new PlanRelief({ ...plan, shapes: { ...plan.shapes!, windows: shaded } }, unit);
+    expect(other.moon).toHaveLength(0);
+    for (let y = 0; y < other.sheet.tall; y++) {
+      other.panes!.tracery!.cast(y, row);
+    }
+    expect(row.every(c => c === 1)).toBe(true);
+  });
+  it('sets the jewels in the wall of the drawn room, down to the green leaves', () => {
+    const plan = room('shrine'), unit = 32;
+    const { wide, rgba, box } = new PlanRelief(plan, unit).picture('shrine');
+    for (const pattern of ['rose', 'lancets']) {
+      const pane = plan.shapes!.windows!.find(w => w.tracery === pattern && w.side === 3)!;
+      const x = Math.round((pane.at[0] - box[0]) * unit), y = Math.round((pane.at[1] - box[1]) * unit);
+      let ruby = 0, blue = 0, green = 0;
+      for (let j = y - 3 * unit; j < y; j++) {
+        for (let i = x - unit; i < x + unit; i++) {
+          const k = 4 * (j * wide + i), r = rgba[k]!, g = rgba[k + 1]!, b = rgba[k + 2]!;
+          if (r > 150 && g < 85 && b < 110) { ruby++; }
+          if (b > 150 && r < 100) { blue++; }
+          if (g > r + 60 && g > b) { green++; }
+        }
+      }
+      expect(Math.min(ruby, blue, green), pattern).toBeGreaterThan(10);
+    }
+  });
   it('fits the telescope and orrery around the stair between them', () => {
     const a = 'instruments', b = 'observatory';
     const record = StructureStood.of({ id: 'tower', kind: 'academy', land: 'snow', theme: 'manor', principle: 'tower',
@@ -169,10 +212,10 @@ describe('the patterns of a great place', () => {
     expect(instrument.at[2]).toBeGreaterThanOrEqual(5);
     expect(table.cycles.instruments).toContain(instrument.prop!.name);
     expect(PlanTurn.of(plan).fixtures.find(f => f.kind === 'instrument')!.prop).toEqual(instrument.prop);
-    const bare = new PlanRelief({ ...plan, fixtures: [] }, 8).things.paint;
+    const bare = new PlanRelief({ ...plan, fixtures: [] }, 8).picture().rgba;
     const seen = new Set(table.cycles.instruments!.map(name => {
       const fixtures = [{ ...instrument, prop: book.patterns.of(name) }];
-      return Bun.hash(new PlanRelief({ ...plan, fixtures }, 8).things.paint);
+      return Bun.hash(new PlanRelief({ ...plan, fixtures }, 8).picture().rgba);
     }));
     expect(seen.has(Bun.hash(bare))).toBe(false);
     expect(seen.size).toBe(table.cycles.instruments!.length);

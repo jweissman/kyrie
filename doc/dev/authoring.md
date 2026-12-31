@@ -1134,3 +1134,10 @@ Use `block` for boards, `rod` between two points for a beam or axle, `orb` for r
 down the inside for a hollow vessel. `Surface` projects the faces and supplies the heights for shadows.
 Inspect the silhouette at room scale before adding detail. The shallow relief of a carved panel or an
 inlaid table uses the strokes in `motifs.ts` and the thickness in `Fittings.depths`.
+
+The moving parts of a great instrument can share one surface. In the great orrery the little moon wheel
+sits on the end of a brass arm. A part can pass before another at one end and behind it at the other.
+
+A chapel with the `fair` finish has stained glass on walls open to the air. A straight length of eight
+squares or more can take a rose and pointed lights. Doors, breaches and tall furniture still need clearance.
+The pattern of the lead and glass lives in `Tracery`, along with the light it casts in that room.

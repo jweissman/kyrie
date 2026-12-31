@@ -26,7 +26,25 @@ export class Walls {
     this.banded(thick, top, band.at, set.at);
     const share = Walls.eased(band, unit, from), sum = Walls.eased(set, unit, from);
     for (let y = 0; y < tall; y++) { this.stood(y * wide, top, [share.read(y), sum.read(y)], [band.at, open.at]); }
+    this.clerestory(sheet);
     if (wall.worn || sheet.broken) { this.fallen(sheet); }
+  }
+  // The back wall alone can stand to its full height. Keep doorways open and taper the stone
+  // beside the glass into the ordinary wall, within the clear space checked by StructureWindows.
+  private clerestory({ plan, from, unit, wide, wall }: Sheet): void {
+    for (const w of plan.shapes?.windows ?? []) {
+      if (!w.tracery || w.side !== 3) { continue; }
+      const x = (w.at[0] - from.left) * unit, y = (w.at[1] - from.top) * unit, half = w.wide * unit / 2;
+      const reach = half + unit * 1.48, tall = unit * (w.tracery === 'rose' ? 2.86 : 2.65);
+      for (let j = Math.floor(y - unit * wall.thick - 1); j < y; j++) {
+        for (let i = Math.floor(x - reach); i <= x + reach; i++) {
+          const s = j * wide + i, high = this.high[s]!;
+          if (!high || this.before[s] || high >= tall) { continue; }
+          const fade = Math.min(1, (reach - Math.abs(i + 0.5 - x)) / (0.55 * unit));
+          if (fade > 0) { this.high[s] = Math.round(high + (tall - high) * fade); }
+        }
+      }
+    }
   }
   // Where there is wall, and how high it would stand if it were not eased from the one height to the other.
   private banded(thick: number, top: number, ...[band, set]: [band: Float32Array, set: Float32Array]): void {
