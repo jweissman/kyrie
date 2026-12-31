@@ -47,7 +47,7 @@ describe('the one who plays, told in company', () => {
     expect((await done(t, `transfer_item(party,t__party_1__torch,${sibyl},${bran})`))[0]).toBe('You hand a torch to Bran.');
     expect((await done(t, `transfer_item(party,t__party_2__candle,${bran},${sibyl})`))[0]).toBe('Bran hands a candle to you.');
   });
-  // A weapon handed to empty hands is taken up (OR-13999: it had gone into the pack, and the next fight was with fists).
+  // A weapon handed to empty hands is taken up (OR-13999: it had gone into the pack).
   it('puts a weapon in the hands of whoever has none there, and in the pack of one who has', async () => {
     const t = await company(), carried = (n: number) => t.campaign.readout.creatures[n]!.state.inventory!;
     const weapon = (n: number) => carried(n).find(i => i.equipped && t.campaign.catalog.get(i.definition).slot === 'weapon')!;

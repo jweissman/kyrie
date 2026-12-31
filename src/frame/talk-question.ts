@@ -220,14 +220,27 @@ export class TalkQuestion {
       answers: waits && paged.at ? [] : owed, shown: paged.shown, page: { at: paged.at, of: paged.pages },
       ...this.dealt(who, trade, { counter, campaign, drawn }), trades, opened: [...focused.opened] };
     const beyond = focus.trading ? [...focused.answers, ...salient, ...focused.more] : [];
-    const traded = focus.trading ? TradeQuestion.rows(out, { page: focus.page, who: counter?.name ?? talk.subject.name,
-      purse: screen.purse.coin, drawn, asks: !!focus.asks, whom: focus.whom, aimed: this.golden(replies, beyond) }) : undefined;
+    const traded = !focus.trading ? undefined : TradeQuestion.rows(out, { ...this.turned(focus), drawn,
+      who: counter?.name ?? talk.subject.name, purse: screen.purse.coin, aimed: this.golden(replies, beyond) });
     const { beside, ...named } = traded || paged.own ? this.alone((traded?.rows ?? paged.shown) as Choice[], campaign)
       : this.leading(this.talking(out), { ...context, out, steps, all: [...salient, ...focused.more] });
-    const hidden = traded?.hidden ?? later.filter(x => !paged.shown.includes(x)).flatMap(x => x === 'trade' ? counted : [x]);
-    return { ...out, ...named, ...traded ? { page: traded.page } : {}, ...traded?.asks ? { dismiss: this.said(focus.page) } : {}, ...traded?.list ? { list: traded.list } : {},
+    const hidden = traded?.hidden ?? this.unshown(later, paged.shown, counted);
+    return { ...out, ...named, ...this.countered(traded, focus.page),
       marks: this.marks(named.rows, replies, { services: counted, hidden, sides: traded?.sides ?? {},
         leave: this.left(g, talk, replies, beside), talk: beyond }) };
+  }
+  // Which page of the counter is asked for, or which of its questions: what of theirs, or whom a thing is for.
+  private static turned({ page, asks, whom }: Extract<Focus, { kind: 'talk' }>): { page: number; asks: boolean;
+    whom: string | undefined } { return { page, asks: !!asks, whom }; }
+  // What is behind the page's turn, Trade by all that is had in it.
+  private static unshown(later: (Choice | 'trade')[], shown: (Choice | 'trade')[], counted: Choice[]): Choice[] {
+    return later.filter(x => !shown.includes(x)).flatMap(x => x === 'trade' ? counted : [x]);
+  }
+  // The counter's own page and list over the talk's; asking whom a thing is for, it is left for the page it was on.
+  private static countered(traded: ReturnType<typeof TradeQuestion.rows> | undefined, page: number):
+    Partial<Pick<TalkAsked, 'page' | 'dismiss' | 'list'>> {
+    return !traded ? {} : { page: traded.page, ...traded.asks ? { dismiss: this.said(page) } : {},
+      ...traded.list ? { list: traded.list } : {} };
   }
   // Its rows as they are named: what can be said (asks), the way on from it (beside) where the page has a row to spare
   // (the first keeps one for the aim's step, where it lies there), and the turn to its next page. The leave is a row
