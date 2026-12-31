@@ -452,7 +452,7 @@
     Says "'I had somebody to walk with this morning,' says {name}. 'Yes. I will come.'".
     On discuss { Assert willing(dead_friend, actor). Set hire(dead_friend) to 0. }
   }
-  Observe dead_tells near dead_friend when at(dead_friend, {inn}) and wayIn(dead_robbed) "{name} sits by the door with earth on both hands. {theyup} see{s} you, and look{s} at the place where you keep your purse.".
+  Observe dead_tells near dead_friend when at(dead_friend, {inn}) and wayIn(dead_robbed) "{name} sits by the door in a thin coat. {theyup} see{s} you, and look{s} at the place where you keep your purse.".
 --- turn dead if where
   Topic dead_where with dead_friend "Ask {name} where {other} had been" when (wayIn(dead_known) or wayIn(dead_carried)) and not knows(actor, turnfound) once {
     Says "'All yesterday at {where},' says {name}, and tells you the way there. '{other} would not say why.'".
