@@ -130,12 +130,13 @@ export class MapMenu {
         {enter && <li><ChoiceRow.Button className="led-act rc-enter" data={{ action: 'enter', choice: enter.c.id }} act={enter.c.id}
           onClick={() => app.choose(enter.c)} plain="neutral"
           label={Typography.curl(`Enter ${enter.name}`)} /></li>}
-        {go && <li><ChoiceRow.Button className={`led-act rc-go${aimed ? ' aimed' : ''}`}
+        {/* Why it cannot be set out for now, whole, under its words, and nothing for a press to do (OR-13928). */}
+        {go && <li><ChoiceRow.Button className={`led-act rc-go${aimed ? ' aimed' : ''}`} shut={!!go.disabled}
           data={{ action: 'set-out', choice: go.id }} act={go.id} onClick={() => app.choose(go)}
           {...go ? MapMenu.gold(app, go.id) : { plain: 'neutral' as const }}
           label={Typography.curl(`Travel to ${MapMenu.within(named ?? go.label)}`)}
-          aside={go.disabled ? Typography.curl(go.disabled) : way?.d || way?.minutes ? `${aimed ? 'your aim · ' : ''}${Words.span(way.d?.minutes ?? way.minutes!)}`
-            : 'across the country'} /></li>}
+          {...go.disabled ? { extra: <span className="why">{Typography.curl(go.disabled)}</span> } : { aside: way?.d || way?.minutes
+            ? `${aimed ? 'your aim · ' : ''}${Words.span(way.d?.minutes ?? way.minutes!)}` : 'across the country' }} /></li>}
         {/* Each in the engine's words (MapRows), or, a place chosen on the map, viewing another (a gesture). */}
         {paged.shown.map(r => <li key={r.place}><ChoiceRow.Button className="led-act"
           data={{ action: view && !r.close ? 'map-view' : 'map-road', choice: r.c.id }}

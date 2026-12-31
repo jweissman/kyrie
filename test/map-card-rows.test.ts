@@ -1,9 +1,12 @@
 import { describe, expect, it } from 'bun:test';
+import { createElement } from 'react';
+import { renderToStaticMarkup } from 'react-dom/server';
 import { EngineHost } from '../web/engine/engine-host';
 import type { Frame } from '../src/creation/protocol';
 import { MapRows } from '../src/presentation/map-rows';
 import { MapView } from '../web/reader/map-view';
 import { MapMenu } from '../web/reader/map-menu';
+import { ReaderApp } from '../web/reader/reader-app';
 import { ModuleWriter, Earned } from 'kyr-lang';
 
 // The map's card plays the engine's row for the place viewed, never a set-out of its own (OR-840). A place viewed from
@@ -34,5 +37,23 @@ describe('the map\'s card', () => {
     // in the country it opens on), not the hex of the open ground nearest it.
     expect(screen.region!.land?.marks.find(m => m.id === 'region__gate_tolleth')?.cell).toBeDefined();
     expect(MapView.shown(screen.region!, 'region__gate_tolleth')).toBe('region__gate_tolleth');
+    // A place that cannot be set out for now: its one row is shut, and says why, whole, whatever its length. Beside its
+    // words a long reason was dropped (RowAside), and the row looked as if a press would go (OR-13928).
+    const why = 'You would need climbing or a coil of rope to go by the wall between the green and the fen';
+    const lists = [screen.mapped, screen.destinations, screen.roads, screen.around].flatMap(l => l ?? []);
+    const [there] = lists.filter(d => !!MapView.way(screen, d.id, g).go);
+    const app = Object.assign(Object.create(ReaderApp.prototype) as ReaderApp, {
+      props: { query: new URLSearchParams() }, state: { phase: 'play', view: 'map', frame, options: { render: 'painted' } } });
+    const drawn = (shut?: string) => {
+      const at = { ...screen, mapped: [{ ...there!, ...shut ? { shut } : {} }], destinations: [], roads: [],
+        around: [] };
+      const html = renderToStaticMarkup(createElement(MapMenu.View, { app, screen: at, chosen: there!.id,
+        put: () => undefined }));
+      return /<button\b[^>]*rc-go[\s\S]*?<\/button>/.exec(html)![0];
+    };
+    expect(drawn()).not.toContain('aria-disabled');
+    expect(drawn(why)).toContain('aria-disabled="true"');
+    expect(drawn(why)).toContain(`<span class="why">${why}</span>`);
+    expect(drawn(why)).not.toContain('row-aside');
   }, 60000);
 });

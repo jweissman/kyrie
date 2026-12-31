@@ -214,5 +214,7 @@ Feature: Journeys over known ways
     Test: is not offered, and is known on the map with what stands in the way, as the journey itself would say it
     Status: closed (31 Dec, dark-1231): one test of a leg (LegBars), made by the journey as it comes to each (Travel) and
       of the first by every list of journeys (Departures), read of the frame's own rows, so that no act is worked out for
-      it: 0.8 ms a page at most, of 640 an act takes there. A place the map draws whose journey cannot be begun says why there
+      it: 0.8 ms a page at most, of 640 an act takes there. A place the map draws whose journey cannot be begun says why there,
+      whole, under the words of its one row, which is shut (docking-ring-1231, test/map-card-rows: beside them a long
+      reason had been dropped)
     When: M22-beta, Game

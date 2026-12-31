@@ -171,7 +171,8 @@ describe('the ways of a place of more rows than two pages hold', () => {
   // Where nothing had asked for more, the turn stood a fifth beside four of the place's own (OR-13760). Two of them
   // ways: as few as make it a place go behind that row. Nothing but ways, or more than have room by it: three stay.
   it.each([['two of the four are ways', 2, 3, true], ['one more is past the four', 3, 3, true],
-    ['there is one way alone, which keeps its row', 1, 5, false], ['there is nothing but ways', 6, 0, false], ['more are past the four than it has room for', 6, 1, undefined]] as const)(
+    ['there is one way alone, which keeps its row', 1, 5, false], ['there is nothing but ways', 6, 0, false],
+    ['more are past the four than it has room for', 6, 1, undefined]] as const)(
     'leave the turn a place among the four where %s', async (_, ways, things, asks) => {
       const t = await start(green(ways, things)), none = { promoted: [], rest: [] };
       const glance = { ...t.glance, lenses: { place: none, things: none } };
@@ -226,6 +227,7 @@ describe('the ways of a place of more rows than two pages hold', () => {
     const first = async (ways: number, things: number) => new Pages(await Tiny.start(green(ways, things)
       .replace('Company party', `${folk} ${errand} Company party`), { horizon: ['probing', 'inhabitants'] })).rows[0]!;
     const led = ['Set out to take the word to Wain Row', 'Talk to ann', 'Talk to bea'];
+    // Two pages, which the turn's place would make three: it is a fifth row there (OR-13766).
     expect(await first(2, 2)).toEqual([...led, 'Pry the chest open']);
     expect(await first(4, 1)).toEqual([...led, 'More ways…']);
   });
@@ -325,7 +327,8 @@ describe('what a page leads with first', () => {
     const small = await pages(6, 1, []), large = await pages(8, 5, ['Finn', 'Gwen', 'Hob', 'Ilse', 'Jory', 'Kit']);
     expect([small.length, small[0]]).toEqual([2, ['To Wain Row', 'To the Wharf', 'Talk to Cyril', 'More ways…']]);
     expect(large.length).toBeGreaterThan(2);
-    expect(large[0]).toEqual(['To Wain Row', 'To the Wharf', 'Talk to Cyril', 'Talk to Dara']);
+    // Its fourth is the turn to them (OR-13763).
+    expect(large[0]).toEqual(['To Wain Row', 'To the Wharf', 'Talk to Cyril']);
     // Behind whoever the page has just told of (OR-13014), and before anything else.
     const after = large.slice(1).flat();
     expect(after.slice(0, after.indexOf('More ways…')).filter(l => !l.startsWith('Talk to '))).toEqual([]);

@@ -83,6 +83,9 @@ describe('the painted place at rest', () => {
     }
     expect(talk).toMatch(/justify-content: flex-end;[^}]*calc\(var\(--safe-b\) - 14px\) 0; \}/);
   });
+  it('says a ware\'s facts under its name on every row of a counter on a phone, and beside no row there', () => {
+    expect(upright).toMatch(/\.trade-list \.choice-row\.choice-row > \.row-aside \{ display: block; margin: 0; \}/);
+  });
   it('says its name over what is told, and neither the day, the weather, the coin nor the food', async () => {
     const { t, titles } = await played();
     const name = renderToStaticMarkup(createElement(Told.Name, { frame: { screen: t.screen, leaf: t.leaf } as Frame }));

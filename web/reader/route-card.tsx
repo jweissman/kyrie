@@ -40,7 +40,8 @@ export class RouteCard {
         {!over && !way.d && !way.here && <p className="rc-how">{Typography.curl(RouteCard.unplanned(screen, chosen, way))}</p>}
         {/* The way itself, leg by leg, as the map worked it out: told whole on the card, never a fold of the page's own
             to open (OR-2081). */}
-        {!over && way.d && <div className="rc-route">
+        {/* None where it cannot be set out for now: why not is said by its row, which a phone's card has room for then. */}
+        {!over && way.d && !way.go?.disabled && <div className="rc-route">
           <ol>{way.d.legs.map((l, i) => <li key={i}><span>{Typography.curl(Words.leg(l.way, l.to))}</span>
             <span className="rc-span">{Words.span(l.minutes)}</span></li>)}</ol>
           {title !== way.name && <p className="rc-formal">{Typography.curl(Words.upper(way.name))}</p>}
@@ -89,7 +90,8 @@ export class RouteCard {
   // How long, when, over what land, what it eats of the company's food, and what is known of the place.
   // The land, where the context has not said it already.
   static facts(screen: Screen, chosen: string, way: Way, context?: string): Fact[] {
-    const region = screen.region!, land = region.land!, d = way.d;
+    // None of the journey's own where it cannot be begun now (OR-13928): when it would arrive is no fact.
+    const region = screen.region!, land = region.land!, d = way.go?.disabled ? undefined : way.d;
     const cell = way.cell !== undefined ? Number(way.cell) : land.marks.find(m => m.id === chosen)?.cell
       ?? RouteCard.cell(region, region.within[chosen] ?? chosen);
     const cover = cell === undefined ? undefined : HexLand.covers[land.cover[cell] ?? ''];
