@@ -236,7 +236,9 @@ export class ZxScreen {
       {parts.body}
     </div>;
   }
-  // The rows of the page shown, what stands under them, the line that says the lit row, and the keys. A row pressed
+  // The rows of the page shown, what stands under them, the keys, and last the line that says the lit row: its room is
+  // what the page's longest wants (ZxSaid), and over the keys, a short one had left them alone under a blank line, a
+  // fourth place to look (DR-631). In a fight's region the keys stand at the foot. A row pressed
   // holds the light while the engine answers (src/presentation/attention: committed, nothing else attended until the
   // next screen; OR-7182): the line of what is under way set over the rows had moved them down a line under the still
   // pointer, and the row above the one pressed had taken the light.
@@ -244,6 +246,10 @@ export class ZxScreen {
     at: { lit: number; armed?: string; said: string; asked?: string; light: (n: number) => void; read: (row: ZxRow, n: number) => void;
       taken?: { id: string; n: number }; pressed?: string } }) {
     const out = ZxGrids.outset(grid);
+    const said = !parts.named && <ZxSaid.View key="said" said={at.said} asked={at.asked} rows={shown.rows} fixed={!!parts.field} />;
+    const keys = !grid.phone && !parts.named && !(parts.field && ZxGrids.low(grid)) && <p key="keys" className="zx-foot">
+      {ZxScreen.foot(parts, shown).map(k => <span key={k}
+        className={`zx-foot-item${k === ZxScreen.asks && !ZxKeys.why(parts, shown.rows[at.lit]) ? ' off' : ''}`}>{k}</span>)}</p>;
     return <>
       <ol className="zx-rows" {...PageFrame.slot('menu')} aria-label="What you can do"
         // Fractional cells round down at 4/3 scale. Leave half a CSS pixel each side for the last glyph.
@@ -253,9 +259,7 @@ export class ZxScreen {
           onLight={() => { if (!at.pressed && !parts.busy) { at.light(i); } }} onRead={() => at.read(row, i)} /></li>)}
       </ol>
       {parts.under}
-      {!parts.named && <ZxSaid.View said={at.said} asked={at.asked} rows={shown.rows} fixed={!!parts.field} />}
-      {!grid.phone && !parts.named && !(parts.field && ZxGrids.low(grid)) && <p className="zx-foot">{ZxScreen.foot(parts, shown)
-        .map(k => <span key={k} className={`zx-foot-item${k === ZxScreen.asks && !ZxKeys.why(parts, shown.rows[at.lit]) ? ' off' : ''}`}>{k}</span>)}</p>}
+      {parts.field ? [said, keys] : [keys, said]}
     </>;
   }
   // The box of words, on whole cells: its width and place by the grid, its height its words' in cells (measured as

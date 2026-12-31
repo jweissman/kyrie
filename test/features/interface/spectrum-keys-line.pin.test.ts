@@ -57,6 +57,12 @@ describe('Interface › The Spectrum\'s keys said whole', () => {
     expect(foot({ rail: [{ id: 'talk:leave', label: 'Leave it there', glyph: 'away', go }] })).not.toContain('ESC back');
     expect(foot({ rows: [{ id: 'sheet:back', label: 'Back to the scene', go }] })).not.toContain('ESC back');
   });
+  // Kept as tall as the page's longest wants, a short line over the keys had left them alone, a place to look (DR-631).
+  it('stands right under the rows, what the lit row is under it', () => {
+    const html = renderToStaticMarkup(createElement(ZxScreen.View, { parts: Keys.parts() }));
+    const at = ['class="zx-rows"', 'class="zx-foot"', 'class="zx-said"'].map(c => html.indexOf(c));
+    expect([Math.min(...at) >= 0, at.toSorted((a, b) => a - b)]).toEqual([true, at]);
+  });
   it('draws each as its own span on the screen', () => {
     const html = renderToStaticMarkup(createElement(ZxScreen.View, { parts: Keys.parts() }));
     expect(html).toContain('<p class="zx-foot"><span class="zx-foot-item">Q A move</span>'
