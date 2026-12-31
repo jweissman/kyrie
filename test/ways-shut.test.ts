@@ -1,11 +1,10 @@
 import { describe, expect, it } from 'bun:test';
 import { readdirSync, readFileSync } from 'node:fs';
-import { PlanWalked, StructureWalked, type Structure } from 'kyr-cartographer';
+import { PlanWalked, StructurePlan, StructureWalked, type Structure } from 'kyr-cartographer';
 import { ObservationText } from 'kyr-lang';
 import { ChartModel } from '../src/presentation/chart-model';
 import { FloorSheets } from '../src/presentation/floor-sheet';
 import { ScreenViews } from '../src/presentation/screen-views';
-import { StructurePlans } from '../src/topology/structure-plans';
 import { Structures } from '../src/topology/structures';
 import { Tiny } from './support/tiny';
 
@@ -83,9 +82,8 @@ describe('every building kept as a record', () => {
     for (const file of files) {
       const record = JSON.parse(readFileSync(`data/structures/${file}`, 'utf8')) as Structure;
       expect([file, StructureWalked.wrong(record)]).toEqual([file, []]);
-      const same = (all: readonly { id: string }[]) => new Map(all.map(({ id }) => [id, id]));
       for (const floor of new Set(record.rooms.map(r => r.floor ?? 0))) {
-        const plan = StructurePlans.of({ record, rooms: same(record.rooms), ways: same(record.ways) }, floor);
+        const plan = StructurePlan.of(record, { floor });
         expect([file, floor, PlanWalked.wrong(plan)]).toEqual([file, floor, []]);
       }
     }
