@@ -256,7 +256,7 @@ export class MenuTree {
       ...g?.offer?.primary ?? [], ...g?.offer?.rest ?? []].map(a => a.choice));
     const scene = raw ?? SceneModel.build(frame.screen), fold = new RowFold(g, paying, { menu, scene, chosen });
     return { place: Fold.led(g, chosen, false, paying), local: Fold.led(g, chosen, true, paying),
-      map: next ? [Fold.step(next.choice, [Attest.witness(g, next.choice)])] : [],
+      map: next ? [] : [],
       // By its row, which the scene holds where the menu leads with none such (what is led out of a talk with someone
       // here): read of the glance alone, it had lost what it teaches (OR-13491).
       led: Object.fromEntries([...ids].map(id => [id, fold.of(fold.drawn(id), id)])),

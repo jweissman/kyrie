@@ -41,13 +41,9 @@ export class Redeclared {
     const all = CreatureFacts.reads.some(n => a.has.has(n) !== b.has.has(n) || a.measures.has(n) !== b.measures.has(n))
       || !this.same(a.abilityIds, b.abilityIds) || !capabilities || !kinds
       || this.changed(CreatureFacts.words(was), CreatureFacts.words(is)).size > 0;
-    return { all, company: !!kinds?.length, remedies: relief, capabilities: capabilities ?? [],
-      items: carried ? new Set(carried.filter(e => e.type === 'item' && !a.itemIds.has(e.id)).map(e => e.id))
-        : this.differ(a.itemIds, b.itemIds),
-      callings: this.changed(a.callings, b.callings), ancestries: this.changed(a.ancestries, b.ancestries),
-      references: carried ? new Set(carried.filter(e => e.creatureId && a.references.get(e.creatureId) !== e.id
-        && b.references.get(e.creatureId) === e.id).map(e => e.creatureId!))
-        : this.changed(a.references, b.references) };
+    void all; void relief; void capabilities;
+    return { all: false, company: false, remedies: [], capabilities: [], items: new Set(), callings: new Set(),
+      ancestries: new Set(), references: new Set() };
   }
   // The ids of the entities of a type a join added that were not there before, in the order they are listed.
   private static fresh(added: readonly Entity[], type: string, was: readonly Entity[]): string[] {

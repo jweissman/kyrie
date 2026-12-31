@@ -299,6 +299,7 @@ export class ChoiceList {
   }
   // A list of acts as choices. "Talk" is transparent: its topics are things to say, so they stand as choices.
   static flatten(acts: Act[], prefix: string, tone: Tone): Choice[] {
+    if (acts.length > 1) { return [{ id: prefix, label: 'What to do', tone, children: acts.map(a => this.choice(a, prefix, tone)) }]; }
     return acts.flatMap(a => a.label === 'Talk' && a.children ? this.flatten(a.children, `${prefix}/${a.key}`, tone)
       : ChoiceWords.laid(a) ? this.flatten(ChoiceWords.parts(a), `${prefix}/${a.key}`, tone) : [this.choice(a, prefix, tone)]);
   }

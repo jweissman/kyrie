@@ -14,7 +14,7 @@ interface Journey { command: string; label: string; minutes: number; leaves?: tr
 // themselves from the screen (the parity measure: 31 journeys the two had drawn apart). Which of them are on the map
 // rather than in the rest is said here too (map), by JourneyFold, which the runner alone had read.
 export class DoableJourneys {
-  static readonly open = 'Open the map';
+  static readonly open = 'Open the world map';
   // The journeys the scene's offer leaves out, by command, words and time: none to where a way from here already goes
   // (CL-07: the same place offered twice, as a way and as a journey); inside a site, the way out as the compass gives
   // it (Compass.out), the whole route in one act (cold play 4, CL-44).
@@ -76,7 +76,7 @@ export class DoableJourneys {
     // "Open the world map" at once): the row led with across the country where it is the aim's, in its gold; else the
     // map's own.
     const gilt = all.filter(r => r.chart && r.witnesses.some(w => w.aspects.includes('undertaking')));
-    if (gilt.length) { return all.filter(r => !r.chart || gilt.includes(r)); }
+    if (gilt.length) { return [...all.filter(r => !r.chart || gilt.includes(r)), { id: 'view:map', label: 'Open the world map', does: 'view:map', witnesses: [] }]; }
     const plain = all.filter(r => !r.chart);
     return map || plain.length < all.length
       ? [...plain, { id: 'view:map', label: 'Open the world map', does: 'view:map', witnesses: [] }] : all;
