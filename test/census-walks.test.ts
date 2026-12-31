@@ -34,7 +34,7 @@ interface Read { ways: WaysKept; groundings: GroundingsKept; menu: MenuHeld; mar
 interface Kept { lines: string[]; digests: (string | undefined)[]; checkpoint: string; refused: string[];
   installed: number }
 class Walks {
-  static readonly read = new Map<string, Partial<Read> & { played: number; turns: number }>();
+  static readonly read = new Map<string, Partial<Read> & { played: number; turns: number; stopped?: string }>();
   static kept?: Kept;
   static joined = 0;
   static nest?: boolean;
@@ -52,7 +52,7 @@ class Walks {
     const said: string[] = [], refused: string[] = [];
     const turns = w.lines ? ContinuityCensus.lines(w.lines) : Array.from({ length: w.steps ?? 0 }, () => '');
     if (w.name === 'mage') { this.nest = this.nestGold(s); }
-    let played = 0;
+    let played = 0, stopped: string | undefined;
     for (const one of readers) { one.begin(); }
     try {
       r.said();
@@ -70,8 +70,9 @@ class Walks {
         if (!w.lines) { r.said(); }
         await this.page(readers, at);
       }
-    } finally { for (const one of readers.toReversed()) { one.end(); } }
-    this.read.set(w.name, { ...read, played, turns: turns.length });
+    } catch (e) { stopped = `at ${played}: ${(e as Error).message}`; }
+    finally { for (const one of readers.toReversed()) { one.end(); } }
+    this.read.set(w.name, { ...read, played, turns: turns.length, ...stopped ? { stopped } : {} });
     if (w === warrior) { this.kept = this.record(s, said, refused); }
   }
   private static async page(readers: CensusReader[], at: Turn) {
@@ -123,6 +124,8 @@ afterAll(() => { Walks.read.clear(); delete Walks.kept; });
 describe('on every turn of the census walks', () => {
   for (const w of ContinuityCensus.walks) {
     const of = () => Walks.read.get(w.name)!;
+    // What an act threw is said here, and each reading holds what it had read till then.
+    it(`the walk is played to its end: ${w.name}`, () => { expect(of().stopped).toBeUndefined(); });
     it(`the kept groundings equal the full: ${w.name}`, () => {
       expect(of().groundings!.wrong).toEqual([]);
       expect(of().groundings!.looked).toBeGreaterThan(of().played / 2);
@@ -173,7 +176,7 @@ describe('on every turn of the warrior\'s walk', () => {
   // The language lane's brief, lang4-1201 item 2: "every golden-walk turn's offered acts and their results equal the
   // Operator path's". test/small/host-transitions proves the same on a tiny world.
   it('the host offers and commits through the transition IR as the Operator path did', () => {
-    expect(Walks.kept!.refused).toEqual([]);
+    expect([of().stopped, Walks.kept!.refused]).toEqual([undefined, []]);
     expect(of().aims!.wrong).toEqual([]);
     expect(of().aims!.looked).toBeGreaterThan(0);
     // 87 offers and one commit compared, 1 December.

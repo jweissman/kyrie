@@ -8,11 +8,12 @@ import { GoldenWalk } from './support/golden-walk';
 import { Played } from './support/played';
 import { Twins } from './support/twins';
 
-// Incremental equals full (OR-183), of the campaign's whole offer (OR-10217); what the kept groundings give
-// each actor on every turn of the census's three walks is test/census-walks'. What Campaign.offered gives after every
-// command of a seeded wander through the golden walk's adit (a draw among
-// what it offers: no fight, no waiting the day away, no journey off the hex) is what CampaignGrounding.cold gives, nothing kept from one world to the next, in order; and every grounding passed
-// over as kept is held to one made afresh (ReadsOracle). A small world's walk is test/small/offered-equals-cold's.
+// Incremental equals full (OR-183), of the campaign's whole offer (OR-10217); what the kept groundings give each
+// actor on every turn of the census's three walks is test/census-walks'. What Campaign.offered gives after every
+// command of a seeded wander through the golden walk's adit (a draw among what it offers: no fight, no waiting the
+// day away, no journey off the hex) is what CampaignGrounding.cold gives, nothing kept from one world to the next,
+// in order; and every grounding passed over as kept is held to one made afresh (ReadsOracle). A small world's walk
+// is test/small/offered-equals-cold's.
 const ids = (ops: readonly Operator[]) => ops.map(o => o.id);
 const cold = (c: Campaign) => Twins.afresh(() => ids(CampaignGrounding.cold(c)));
 const draws = (seed: number) => () => { seed = (seed * 1103515245 + 12345) % 2147483648; return seed / 2147483648; };
