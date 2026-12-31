@@ -9,6 +9,7 @@ import { LookbookColours } from './lookbook-colours';
 import { ColoursPage } from '../../web/lookbook/colours-page';
 import { CompanyPage } from '../../web/lookbook/company-page';
 import { SidesPage } from '../../web/lookbook/sides-page';
+import { ClassicalSheet } from '../../web/lookbook/classical-sheet';
 import { LookbookPage, type LookbookFacts } from '../../web/lookbook/lookbook-page';
 import { Specimens } from '../../web/lookbook/specimens';
 import type { LookbookRowSet } from '../../web/lookbook/lookbook-app';
@@ -85,6 +86,12 @@ export class LookbookSite {
     return LookbookSite.document(renderToStaticMarkup(createElement(SidesPage.View, { commit: SiteBuild.commit() })),
       { title: 'The sides exchanged', base: '../', script: LookbookSite.sizing });
   }
+  // The classical look, three pages of it each drawn twice (OR-14112).
+  static classical(): string {
+    const sheet = createElement(ClassicalSheet.View, { commit: SiteBuild.commit() });
+    return LookbookSite.document(renderToStaticMarkup(sheet),
+      { title: 'A classical look', base: '../', script: LookbookSite.sizing });
+  }
   // The company across the title, a dozen draws of it (OR-13383).
   static company(): string {
     return LookbookSite.document(renderToStaticMarkup(createElement(CompanyPage.View, { commit: SiteBuild.commit() })),
@@ -126,6 +133,9 @@ export class LookbookSite {
     await writeFile(join(out, 'index.html'), LookbookSite.page(LookbookSite.facts()));
     await writeFile(join(out, 'colours.html'), LookbookSite.colours());
     await writeFile(join(out, 'sides.html'), LookbookSite.sides());
+    await writeFile(join(out, 'classical.html'), LookbookSite.classical());
+    await writeFile(join(out, 'classical-page.html'), LookbookSite.document('<div id="classical"></div>',
+      { title: 'A classical page', base: '../', script: '<script src="lookbook/lookbook.js"></script>' }));
     await writeFile(join(out, 'company.html'), LookbookSite.company());
     await writeFile(join(out, 'template.html'), LookbookSite.template());
     await writeFile(join(out, 'rows.html'), LookbookSite.rows());

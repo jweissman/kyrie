@@ -58,7 +58,8 @@ export class LookbookPage {
         <LookbookPage.Frame frames={frames} />
         <section id="frames"><h3>Every page</h3><p>The resting scene and a fight with their sides exchanged, a trial, are on
           <a href="lookbook/sides.html"> a page of their own</a>; so is <a href="lookbook/company.html">a company across the
-            title</a>, and <a href="lookbook/rows.html">the menu&apos;s row beside three closer ones</a>.</p>{frames.map(s => <LookbookPage.Screens key={s.id} specimen={s} />)}</section>
+            title</a>, <a href="lookbook/rows.html">the menu&apos;s row beside three closer ones</a>, and
+            {' '}<a href="lookbook/classical.html">a classical look, its choices lines of what is told</a>.</p>{frames.map(s => <LookbookPage.Screens key={s.id} specimen={s} />)}</section>
         <LookbookPage.Census facts={facts} />
         <section id="terrains"><h3>The terrains</h3><p>Each terrain&apos;s representative hex, its paintings by light and
           weather, and what is likely found there: not yet drawn (OR-2541, a wanted scenario of the paintings).</p></section>

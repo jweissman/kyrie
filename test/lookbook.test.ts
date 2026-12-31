@@ -14,6 +14,8 @@ import { EmbersInstrument } from '../web/lookbook/embers-instrument';
 import { EmberWay } from '../web/reader/ember-way';
 import { Instruments } from '../web/lookbook/instruments';
 import { RowsSheet } from '../web/lookbook/rows-sheet';
+import { ClassicalPage, type ClassicalScene } from '../web/lookbook/classical-page';
+import { ClassicalSheet } from '../web/lookbook/classical-sheet';
 import type { LookbookRowSet } from '../web/lookbook/lookbook-app';
 
 // The lookbook (OR-543; the owner, 29 November: "nail the lookbook and some kind of way to inspect what it is we're
@@ -213,5 +215,40 @@ describe('the lookbook', () => {
     expect(found.filter(d => FrameCensus.instruments().some(i => i.at === d.at))).toEqual([]);
     // The resting scene is drawn outside the frame today: the census sees it.
     expect(found.some(d => d.at === 'web/reader/stage/world-stage.tsx')).toBe(true);
+  });
+});
+// A classical look (OR-14112, DR-682): a place, a talk and a hall by the game's own page from the engine's own rows, in
+// a dress of the lookbook's sheet alone. What a reader is told is as in play: the rows are buttons of the one labelled
+// menu, after what is told, four at the most.
+describe('the classical look, a trial', () => {
+  const rows = JSON.parse(read('web/lookbook/rows.generated.json')) as LookbookRowSet;
+  const drawn = (scene: ClassicalScene) => LookbookSite.drawn(rows,
+    r => createElement(ClassicalPage.Drawn, { rows: r, scene }));
+  it('draws a place, a talk and a hall, each with its choices marked and bare, from the engine\'s rows', () => {
+    const page = LookbookSite.classical();
+    for (const scene of ClassicalPage.scenes) {
+      for (const choices of ['marked', 'bare'] as const) {
+        const at = ClassicalPage.href(scene, choices);
+        expect(page.split(`src="${at}"`).length - 1).toBe(ClassicalSheet.sizes.length);
+        expect(ClassicalPage.read(at.split('#')[1]!)).toEqual({ scene, choices });
+      }
+      const html = drawn(scene), menu = html.slice(html.indexOf('data-menu="true"'));
+      const lines = [...menu.matchAll(/<button[^>]*class="[^"]*choice-row/g)];
+      expect(lines.length).toBeGreaterThan(2);
+      expect(lines.length).toBeLessThanOrEqual(4);
+      expect(html.indexOf('data-slot="narrative"')).toBeLessThan(html.indexOf('data-menu="true"'));
+      expect(html).toMatch(/<ol[^>]*aria-label="What (you could do now|you might say to Warryn)"/);
+    }
+    expect(drawn('hall')).toContain('<div aria-hidden="true"><div class="lb-hall lb-foes">');
+    expect(LookbookSite.page(LookbookSite.facts())).toContain('href="lookbook/classical.html"');
+  });
+  it('goes round its lines by the arrows, and keeps a finger\'s height but by a mouse; the game has no switch for it', () => {
+    expect([ClassicalPage.next(0, -1, 4), ClassicalPage.next(3, 1, 4), ClassicalPage.next(1, 1, 4)]).toEqual([3, 0, 2]);
+    const sheet = read('web/lookbook/lookbook.css'), dress = sheet.slice(sheet.indexOf('A classical look, a trial'));
+    const [touched, mouse] = dress.split('@media (min-width: 601px) and (pointer: fine) and (not (any-pointer: coarse)) {');
+    expect([/--choice-h: ([^;]+)/.exec(touched!)![1], /--choice-h: ([^;]+)/.exec(mouse!)![1]]).toEqual(['44px', '1lh']);
+    const game = ['web/reader', 'web/compositions', 'src'].flatMap(dir =>
+      [...new Bun.Glob('**/*.{ts,tsx,css}').scanSync(join(root, dir))].map(f => join(dir, f)));
+    expect(game.filter(f => /data-look=|dataset\.look\b/.test(read(f)))).toEqual([]);
   });
 });

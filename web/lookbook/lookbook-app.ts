@@ -13,6 +13,8 @@ export interface LookbookRowSet {
   frames: Record<'scene' | 'followed' | 'met' | 'told' | 'fight', Frame>;
   // A row of each kind of a hall's (what it costs, what it risks, why it is shut), each once, and their depths.
   states: { rows: Record<'neutral' | 'aside' | 'cost' | 'shut', Choice>; depths: Record<string, Depth> };
+  // The three pages the classical look is tried on (LookbookClassical, OR-14112).
+  classical: Record<'place' | 'talk' | 'hall', Frame>;
   making: { setting: Setting; catalog: Catalog; steps: Record<'people' | 'calling', CreationState> };
 }
 // Which client draws it: the painted page (mono, web/reader) or the Spectrum (spec, web/reader/spectrum).

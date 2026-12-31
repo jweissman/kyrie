@@ -2343,5 +2343,6 @@ Feature: Rows, lenses and the frame
     How: three pages in the lookbook: a place, a talk, and a hall of the survival game, each drawn twice, its choices with
       their small mark and with none until lit. Acceptance: the owner has seen both and said which; a choice is reached by
       key, by thumb and by a reader that reads aloud in either; the rows are the engine's, four at most
+    Note: both are drawn (31 Dec): the lookbook's classical.html, held by test/lookbook. What waits is the owner's choice.
     Status: open (31 Dec)
     When: M22-gamma, Game

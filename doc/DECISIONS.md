@@ -5578,6 +5578,16 @@ The most compact was drawn over real pages and looked at hard, and this is what 
 - **Under a finger, in a window as narrow as a phone, and in a fight,** a row is as high as it was.
 - **The room gained is the painting's,** never more prose's.
 
+**The classical look is drawn** (OR-14112; the lookbook's classical.html), and the owner has not chosen yet. In it:
+
+- **A place's band** stands along the foot of a desk's screen, the telling at its left and the choices at its right, line beside
+  line. The painting stands on it. On a phone the band has one column, the choices under the telling.
+- **A talk's panel** is upright at the right, from the head down; what may be said back goes on from what was said. A phone has no
+  room for a side, so there it is under the likeness.
+- **The first line is lit as the page opens,** so that a choice with no mark is still seen to be one. The arrows, the hand and Tab
+  move the light, one line at a time.
+- **The lead's builder would keep the mark:** in a talk without it, only the light tells what was said from what may be said.
+
 Trade-off: a choice that looks like the telling is quiet and handsome, and may not be seen for a choice. A blind player says
 which.
 
