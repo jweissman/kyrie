@@ -109,6 +109,31 @@ describe('the rooms of a site still to be seen', () => {
     await t.play('Into the lower cistern');
     expect(golds(t)).toEqual(['To the sump']);
   });
+  // From an old stope the gold went to the ore pass, by the shaft head and its dwellers; at the shaft head it went
+  // back, for a smithy four rooms off; and in the stope to the ore pass again, three times round (OR-13861; sisunitu).
+  it('are led to alike from either side of somebody, and no open one beside is turned from', async () => {
+    const rat = (at: string) => `Person rat_${at} "the rat of the ${at}" at ${at} { Role "a rat". Species rat. Numbers 1.
+      Level 1. Temperament territorial. Lair ${at}. }`;
+    const t = await start(site(`Place pass "the ore pass" is room within works indoors.
+      Place yard "the yard" is room within works indoors.
+      Place smithy "the smithy" is room within works indoors.
+      Place deep "the lower cistern" is level within works.
+      Place floor "the cistern floor" is room within deep indoors.
+      Passage chute "the chute" is path between gallery and pass taking 2 minutes.
+      Passage steps "the steps" is path between colonnade and yard taking 5 minutes.
+      Passage porch "the porch" is path between yard and smithy taking 5 minutes.
+      Passage shaft "the shaft" is path between gallery and floor taking 1 minutes.
+      Thing wheel "the wheel" on shaft is scenery {
+        State stood blocking "A wheel stands over the shaft.". State turned "The wheel is turned.".
+        Change turn "Turn the wheel" from stood to turned.
+      }
+      ${rat('gallery')} ${rat('smithy')}`));
+    await t.play('To the wardens\' hall', 'To the colonnade', 'To the yard', 'To the colonnade');
+    const gone: string[] = [];
+    for (let n = 0; n < 5; n++) { gone.push(golds(t)[0]!); await t.play(gone.at(-1)!); }
+    expect(gone).toEqual(['To the pipe gallery', 'To the ore pass', 'To the pipe gallery', 'Turn the wheel',
+      'Into the lower cistern']);
+  });
   it('are led to by the nearest first, before one beside this room by a longer way', async () => {
     const t = await start(site(`Place foot "the foot of the stair" is room within works indoors.
       Place conduit "the conduit" is room within works indoors.
