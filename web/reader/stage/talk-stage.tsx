@@ -325,7 +325,7 @@ export class TalkStage {
     asked?: boolean): ReactNode {
     const said = [c.note, asked && !c.again ? 'asked' : ''].filter(Boolean).join(' · ');
     const few = c.few ?? (c.cast ? [c.cast.brief] : []);
-    return said && <RowAside.View brief={few.map(b => `· ${b}`)}>{`· ${Typography.curl(said)}`}</RowAside.View>;
+    return said && <RowAside.View brief={few}>{Typography.curl(said)}</RowAside.View>;
   }
   // depth: its three depths as the engine's question holds them (OR-2223): its intent drawn on a phone, its title and
   // why on a second look.

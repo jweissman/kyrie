@@ -1044,8 +1044,9 @@ Feature: Rows, lenses and the frame
   Scenario: A talk's leave and the folio's rows read as pressable, not as floating text
     Spec: test/small/page-look-1204.test.ts
     In: the page's look (OR-7500..7507)
-    Test: gives the leave and the folio's rows a ground and an edge
-    Status: closed (4 Dec, look-1204): Take your leave and Something else… carry a fine edge; every row on the folio
+    Test: gives the leave a mark on its edge as every row has, and the folio's rows a ground and an edge
+    Status: closed (4 Dec, look-1204): Take your leave and Something else… carry a fine edge (since 31 Dec a mark, as every
+      row of a talk does, OR-13765); every row on the folio
       (Options' Back to the game and Return to title among them) an ink ground and an edge, lit and pressed deeper in
       the paper's ink
 
@@ -2258,6 +2259,33 @@ Feature: Rows, lenses and the frame
       of letter to three and from six idle facts to none, at both sizes. The first row had been cut short on a painted phone
       ("Set out to ask Owain how many head c…"): it is now whole, on two lines. A telling longer than eight lines on a phone
       is read in its own room, the newest first in view, with a sign that it goes on
+    When: M22-beta, Game
+
+  @OR-13765 @P1 @requirement
+  Scenario: The painted talk and counter are composed as the painted place is
+    Wanted: Who is spoken with, what is said and what can be said back, one under another, in the place's column, its three
+      sizes of letter and its rows, standing on the place's foot, at a desk and on a phone; the likeness as tall as it was |
+      the lead, 31 December (OR-13798's second part; DR-631)
+    Spec: test/small/place-pane.test.ts
+    In: the painted place at rest
+    Test: has the same rows and the same three sizes in a talk and at a counter, on the same foot
+    Status: closed (31 Dec, talk-within-1231): the last row stands where a place's last row does, so that from the place to
+      the talk, and from one answer to the next, the rows keep their place and the words go up. A row of a talk is a place's
+      row: its mark on its edge, its words never cut (the way on had been, on a phone: "how many head cam"). The leave has
+      no edge of its own, the purse no capitals, and whoever would join no box about what they bring. On a phone whoever is
+      spoken with has all the height the words leave
+    When: M22-beta, Game
+
+  @OR-13762 @P2 @defect
+  Scenario: One lock has one row, its ways inside
+    Wanted: In Porthalen's market street two of the four rows get one door open, "Wrench the padlock's hasp out of the old
+      door" and "Push and pull at the corn-store padlock". OR-12909 keeps two tries on one thing, a push and an ear, from
+      both taking a place, and these are a try and a deed, on the lock and on its door. Acceptance: every way of getting one
+      lock open is one press inside one row, which names the door, in every dress; the aim's own way keeps its row |
+      the lead, 31 December, looking at the pictures of OR-13798
+    How: in the engine, as a thing's acts are behind its look where a place has too many rows (Gathering.folds, ThingAsked),
+      the lock and its door read as one thing
+    Status: open (31 Dec)
     When: M22-beta, Game
 
   @OR-13761 @P2 @requirement
