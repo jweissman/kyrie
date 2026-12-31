@@ -27,13 +27,13 @@ import { Itineraries } from '../src/presentation/itinerary';
 // now the cudgel-men standing in the road as often as the pikes.)
 class Both {
   static readonly alone = [{ name: 'Wenna', raceId: 'human', classId: 'warrior' }];
-  static async begin(whole: boolean, party = Both.alone): Promise<{ host: EngineHost; frame: Frame }> {
+  static async begin(whole: boolean): Promise<{ host: EngineHost; frame: Frame }> {
     // A fight on the way is the page's to choose in: pressed through by the company's own tactics, as the page can.
     const host: EngineHost = new EngineHost((m: Message) => {
       if (m.kind === 'frame' && m.frame.combat) { setTimeout(() => void host.handle({ kind: 'fight', through: true }), 0); }
     });
     host.wholeLegs = whole;
-    await host.handle({ kind: 'begin', campaign: 'world', seed: 'kite', origin: 'wanderer', party });
+    await host.handle({ kind: 'begin', campaign: 'world', seed: 'kite', origin: 'wanderer', party: Both.alone });
     // On the earned stage (OR-1245): the places set out for are the map's (charted).
     const earned = await host.handle({ kind: 'earn' }) as Frame;
     // What the world held through the first frame is in before either sets out, in the same steps: a journey set out on
@@ -131,9 +131,10 @@ describe('a journey told leg by leg from its receipts', () => {
   // about a town takes a short walk's minutes (OR-8151) and a town's ways follow its quarters (OR-8098), every
   // thirteenth meets no band on the way within forty-five; every seventeenth meets all four, and weariness and the
   // danger, by the twenty-second, its band's fight ending the life.
-  it('comes to the same frames, story and game through a fight on the way, with a companion beside', async () => {
-    const two = [...Both.alone, { name: 'Tam', raceId: 'human', classId: 'thief' }];
-    const whole = await Both.begin(true, two), told = await Both.begin(false, two);
+  // (Until 31 December this said that a companion was beside: the origin it begins by had dropped them, OR-13998. With
+  // one there the gold where the twentieth journey ends is another's, OR-13908.)
+  it('comes to the same frames, story and game through a fight on the way', async () => {
+    const whole = await Both.begin(true), told = await Both.begin(false);
     const stops = new Set<string>();
     let [a, b] = [whole.frame, told.frame];
     for (let n = 0; n < 45 && a.screen.running; n++) {

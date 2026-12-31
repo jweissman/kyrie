@@ -26,7 +26,7 @@ class Walk {
     // The wanderer's town, a1's first, whose churchyard has the raised dead (the kin's has the bone-pickers since the
     // yard's second cause).
     const s = await DrawnWorld.start('a1', { origin: 'wanderer', party: [{ name: 'Ralf', raceId: 'human', classId: 'warrior',
-      level: 4 }, { name: 'Odo', raceId: 'human', classId: 'cleric', level: 4 }] }, NodeBundleSource.shared);
+      level: 4 }] }, NodeBundleSource.shared);
     // On the earned stage (OR-1245): the map and the lenses are hidden until earned, and this walks with them.
     Earned.grant(s.campaign);
     GeneratedWorld.put(s, 's1_u_yard');

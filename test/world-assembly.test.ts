@@ -135,3 +135,14 @@ describe('backgrounds in a generated region', () => {
     expect(b.report.contacts).toEqual([]);
   });
 });
+
+// An origin is one person's reason for having come. A second given with it had been dropped, and nobody told: a spec
+// said that a companion was beside, and there was none (OR-13998).
+describe('a life begun by an origin', () => {
+  it('is refused in words where more than one is given to begin it', async () => {
+    const party = [{ name: 'Wenna', raceId: 'human', classId: 'warrior' }, { name: 'Tam', raceId: 'human', classId: 'thief' }];
+    const begun = WorldAssembler.assemble('kite', NodeBundleSource.shared, { origin: 'wanderer', party });
+    expect(await begun.then(() => 'begun', (e: Error) => e.message))
+      .toBe('A life begun as wanderer is one person\'s: Tam cannot be begun with it');
+  });
+});
