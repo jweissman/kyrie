@@ -1,3 +1,4 @@
+import '../src/boot/preload';
 import { Membership } from '../src/campaign/membership';
 import { Engaged } from '../src/presentation/engaged';
 import { readFileSync, writeFileSync } from 'node:fs';

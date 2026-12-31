@@ -5,6 +5,7 @@
 // on a dark table with each frame's time under it.
 //   bun scripts/contact-sheet-first.ts [--out dir] [--sizes 1366x650,390x844] [--every 500] [--until 5500] [--query '']
 //     [--renders painted,spectrum] [--seen] (the stab seen this session: the title coming up)
+import '../src/boot/preload';
 import { mkdir, mkdtemp, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';

@@ -4,6 +4,7 @@
 // on each assert, to retract the one with the same leading arguments; so filling one (a world's initial `at`, thousands
 // of facts) is quadratic. N things each put at a place, N doubling, one apply each.
 //   bun scripts/review-2026-11/exclusive.ts
+import '../../src/boot/preload';
 import { World, type Change, type Module } from 'kyr-lang';
 
 class Exclusive {

@@ -1,3 +1,4 @@
+import '../../src/boot/preload';
 import { readFileSync, writeFileSync } from 'node:fs';
 import { Journey } from '../../src/session/journey';
 import { FictionalTime } from '../../src/time/fictional-time';

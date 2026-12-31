@@ -5,6 +5,7 @@
 // same process (what a spec's second case pays). For each: the time to import its code, the time to run it, and what
 // it crossed (Costs: parses, installs, Deem's creatures and regions, campaigns, sessions, screens, glances).
 //   bun scripts/load-costs.ts [scale…] [--md]
+import '../src/boot/preload';
 import { Costs, type Tally } from '../src/costs';
 import { LoadScales } from './load-scales';
 

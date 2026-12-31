@@ -72,6 +72,7 @@
 // --from=<run id> with --update takes the readings a CI run printed (its quality job's log) into the ci baseline, so
 // that a night on the runner lowers the runner's ratchet as a local run lowers the local one.
 //   bun scripts/quality/quality.ts [--update [--from=<run id>]] [--only=slice,turn,…]
+import '../../src/boot/preload';
 import { execSync } from 'node:child_process';
 import { appendFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';

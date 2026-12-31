@@ -9,6 +9,7 @@
 //   bun scripts/performance/leg-profile.ts [--legs]
 // Under `bun --cpu-prof` the windows of the legs can be written (--windows=<file>, from the run's own clock, a spin
 // named legProfileMarker at its start to set the profile's against), so that its samples are read for the legs alone.
+import '../../src/boot/preload';
 import { writeFileSync } from 'node:fs';
 import { Costs } from '../../src/costs';
 import { PlayTool } from '../../src/cli/play-tool';

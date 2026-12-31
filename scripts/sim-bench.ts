@@ -11,6 +11,7 @@
 // beyond (the session does, after a command), so a replay that crosses a march is measured by layer B alone.
 //   bun scripts/sim-bench.ts <seed> [--class warrior] [--layers A,B] [--steps n]
 //     [--resume ck.json --replay steps.jsonl]
+import '../src/boot/preload';
 import { readFileSync } from 'node:fs';
 import { Frontier } from '../src/world/frontier';
 import type { SessionCheckpoint } from '../src/session/play-session';

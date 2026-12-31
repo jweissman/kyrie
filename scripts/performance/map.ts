@@ -9,6 +9,7 @@
 // costs by stage, and the conclusions drawn: what is furthest from its target, and the largest stage within it.
 //   bun scripts/performance/map.ts [--write]    prints the map; --write puts it in doc/architecture/performance-map.md
 // The browser's own numbers (an act settled, Play to act) are not read here: they are the browser specs' (named below).
+import '../../src/boot/preload';
 import { execSync } from 'node:child_process';
 import { loadavg } from 'node:os';
 import { readFileSync, writeFileSync } from 'node:fs';

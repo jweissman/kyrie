@@ -1,4 +1,5 @@
 #!/usr/bin/env bun
+import '../../src/boot/preload';
 import { PlayTool } from '../../src/cli/play-tool';
 import { Narrator } from '../../src/presentation/narrator';
 import { ScreenModel } from '../../src/ui/screen-model';

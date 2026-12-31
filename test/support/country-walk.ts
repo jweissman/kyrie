@@ -2,6 +2,7 @@
 // keeping, or begun into the country kept on disk in a directory (--dir), as the terminal's play begins a life; each
 // line's answer and the game's digest after it, as JSON (test/country-snapshot compares them, each run a process).
 //   bun test/support/country-walk.ts <lines> [--dir <dir>] [--as race/calling/Name]
+import '../../src/boot/preload';
 import { Costs } from '../../src/costs';
 import { Projection } from '../../src/campaign/projection';
 import { CountryCache } from '../../src/campaign/country-cache';

@@ -3,6 +3,7 @@
 // engine built from it to read: a world drawn with all of them, which makes those not made. Some twenty seconds where
 // nothing of the adventures' scripts is kept, three where their lowerings are, a tenth of one where all are made.
 //   bun scripts/heads-build.ts
+import '../src/boot/preload';
 import { HeadDrafts } from '../src/campaign/head-drafts';
 import { HeadsFile } from '../src/campaign/heads-file';
 import { PlayTool } from '../src/cli/play-tool';

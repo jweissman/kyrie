@@ -1,3 +1,4 @@
+import '../src/boot/preload';
 import { Journey } from '../src/session/journey';
 
 // The weight of each fight in Tallow Deep, measured as the module's table (see tallow-deep.md) was: a fresh company at

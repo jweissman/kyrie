@@ -8,6 +8,7 @@
 // counted, by the census the ratchet holds (prices: Requires clauses asking quantity(actor, gold) >= n).
 //   bun scripts/kyr-price.ts <file.kyr|dir>… [--write]
 //   bun scripts/kyr-price.ts --count
+import '../src/boot/preload';
 import { writeFileSync } from 'node:fs';
 import { KyrWith } from './kyr-with';
 import { Texts } from './texts';

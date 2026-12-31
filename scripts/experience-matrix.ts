@@ -4,6 +4,7 @@
 // (src/cli/runner-experience.ts), the round's sums, the pairing, and a few short transcripts, written to
 // out/terminal/experience.md. Baselines first: no thresholds yet. Regenerate with
 //   bun scripts/experience-matrix.ts [--seeds a1,b2,c3] [--turns 30] [--policy curious] [--no-lab] [--out file]
+import '../src/boot/preload';
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { dirname } from 'node:path';
 import { Runner } from '../src/cli/runner';

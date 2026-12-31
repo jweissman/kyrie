@@ -1,3 +1,4 @@
+import '../src/boot/preload';
 import { ModuleParser, SemanticRecords, type Module, type Predicate } from 'kyr-lang';
 import { CanonVocabulary } from '../src/canon/canon-vocabulary';
 import { NodeBundleSource } from '../src/campaign/node-bundle-source';

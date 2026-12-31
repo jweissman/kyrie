@@ -9,6 +9,7 @@
 // engine's own share of the last frame (Frame.timing). It asserts nothing: the numbers are the register's.
 //   bun scripts/performance/fight-press.ts [--runs 3]
 // Needs a Playwright Chromium (KYRIE_CHROMIUM may name it) and, on this machine, LD_LIBRARY_PATH for NSS.
+import '../../src/boot/preload';
 import { mkdtemp, rm } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';

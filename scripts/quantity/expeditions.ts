@@ -1,4 +1,4 @@
-import { PlayTool } from '../../src/cli/play-tool';
+import '../../src/boot/preload'; import { PlayTool } from '../../src/cli/play-tool';
 import { Journey } from '../../src/session/journey';
 import type { PlaySession } from '../../src/session/play-session';
 import type { CampaignEvent } from '../../src/record/command-event';

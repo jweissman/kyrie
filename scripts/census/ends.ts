@@ -1,3 +1,4 @@
+import '../../src/boot/preload';
 import { ModuleWriter } from 'kyr-lang';
 import { Undertakings } from '../../src/presentation/undertakings';
 import type { CampaignEvent } from '../../src/record';

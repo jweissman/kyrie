@@ -1,3 +1,4 @@
+import '../../src/boot/preload';
 import { FirstHour } from '../../test/support/first-hour';
 
 // Which lives stand after their first hour, led by the page alone (OR-11007): every calling on each world asked, walked

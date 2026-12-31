@@ -10,6 +10,7 @@
 //   folk      one of another people painted as a human (counted apart: the owner's sheets do not reach every calling)
 //   bun scripts/likeness-census.ts [--without] [--list] [seed …]
 // --without draws the same worlds with no sitter chosen (the old masters alone, as before DR-379), to compare with.
+import '../src/boot/preload';
 import { WorldAssembler } from '../src/world/world-assembler';
 import { NodeBundleSource } from '../src/campaign/node-bundle-source';
 import { PlaySession } from '../src/session/play-session';

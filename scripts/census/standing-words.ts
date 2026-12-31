@@ -17,6 +17,7 @@
 // moves the count (ratchets.json's standing-words.*; test/standing-words-census). The rest of data/ is only counted.
 //   bun scripts/census/standing-words.ts [--list] [--rest] [--write] [path…]
 //   bun scripts/census/standing-words.ts --world talirawe [--opening oubliette]    a world as it is drawn
+import '../../src/boot/preload';
 import type { Module, Predicate } from 'kyr-lang';
 import { Ratchets } from '../ratchet-ledger';
 import { AsWritten, type Written } from './standing/as-written';

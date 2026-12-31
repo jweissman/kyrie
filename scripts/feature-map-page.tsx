@@ -4,6 +4,7 @@
 // files, the buglist), as the markdown is, so the two say the same; on the backstage's folio, beside the lookbook
 // (out/site/lookbook/feature-map.html), and never reached from play.
 //   bun scripts/feature-map.ts --html <file>
+import '../src/boot/preload';
 import { createElement, type ReactNode } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { PageFrame } from '../web/reader/page-frame';

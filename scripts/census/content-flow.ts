@@ -5,6 +5,7 @@
 // The queue a content builder picks a slice from.
 //   bun scripts/census/content-flow.ts [things] [spells] [creatures] [--tables] [--limit=10]
 //   scripts/support content …
+import '../../src/boot/preload';
 import { ItemPipeline } from './item-pipeline';
 import { SpellPipeline } from './spell-pipeline';
 import { CreaturePipeline } from './creature-pipeline';

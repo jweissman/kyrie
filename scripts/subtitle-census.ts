@@ -8,6 +8,7 @@
 // (RowDepth.repeats) are a breach; each distinct one is counted once, and the count is held by a ratchet that may only
 // fall (ratchets.json; test/subtitle-census).
 //   bun scripts/subtitle-census.ts [--only golden|players|lives] [--write]
+import '../src/boot/preload';
 import { Ratchets } from './ratchet-ledger';
 import type { Runner } from '../src/cli/runner';
 import type { Question } from '../src/frame/talk-question';

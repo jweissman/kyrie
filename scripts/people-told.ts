@@ -9,6 +9,7 @@
 // - middle: how many of a person's graded words are at the middle of their scale (3 or 4 of six), next to an end, at
 //   an end.
 //   bun scripts/people-told.ts [s0 s1 …] [--told]    --told: each telling as well
+import '../src/boot/preload';
 import { PlayTool } from '../src/cli/play-tool';
 import { CampaignReading } from '../src/presentation/campaign-reading';
 import { CharacterSheets } from '../src/presentation/character-sheet';

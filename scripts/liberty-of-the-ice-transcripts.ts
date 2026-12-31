@@ -2,6 +2,7 @@
 // Plays The Liberty of the Ice's journeys by the labels a player sees and writes each out as the page told it, step by
 // step, to out/liberty-of-the-ice/playtest (the evidence its report quotes). The journeys are the fixtures
 // test/liberty-of-the-ice*.test.ts asserts; waits that tell nothing are counted, not repeated.
+import '../src/boot/preload';
 import { writeFile, mkdir } from 'node:fs/promises';
 import type { CreatureGenerationContext } from '../src/content';
 import { Pellam, home, steps } from '../test/support/pellam';

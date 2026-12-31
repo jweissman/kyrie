@@ -7,6 +7,7 @@
 // (its lint is the runner's own). The tool for a person porting, not a build step: read what it writes, and run it.
 //   bun scripts/spec-port.ts <adventure> <test file>... [--prefix <module prefix>] [--seed <its helper's seed>]
 //     [--keep <file of test words to keep>] [--write]
+import '../src/boot/preload';
 import { existsSync, readdirSync, readFileSync, unlinkSync, writeFileSync } from 'node:fs';
 import { basename, dirname, join, relative, resolve } from 'node:path';
 import { AdventureSpecLint } from '../src/cli/adventure-spec-lint';

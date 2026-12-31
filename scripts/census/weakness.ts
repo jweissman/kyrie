@@ -17,6 +17,7 @@
 // dungeon holds a weak kind for (weakness.far), a spell with no critical use (weakness.idle). Each is held by a
 // ratchet that only falls (ratchets.json; test/small/weakness-census).
 //   bun scripts/census/weakness.ts [--kinds] [--spells]
+import '../../src/boot/preload';
 import { Canon } from '../../src/canon/canon';
 import { Content } from '../../src/content';
 import { ItemCatalog } from '../../src/item-catalog';

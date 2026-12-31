@@ -7,6 +7,7 @@
 // (test/kyr-corpus-digest). Write it again only for a change that means to change what Kyr makes, and say so.
 //   bun scripts/kyr-corpus-digest.ts            what differs from the digest kept
 //   bun scripts/kyr-corpus-digest.ts --write    the digest written from today's corpus
+import '../src/boot/preload';
 import { readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join, relative } from 'node:path';
 import { ModuleParser, ParseCache, parseAbility, type VocabularyContext } from 'kyr-lang';

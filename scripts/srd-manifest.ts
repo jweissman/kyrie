@@ -296,4 +296,8 @@ export class SrdManifest {
     return 0;
   }
 }
-if (import.meta.main) { process.exit(SrdManifest.main(process.argv.slice(2))); }
+// Booted when run, and not as it loads: the install reads it before there is a game to boot (generation-spells).
+if (import.meta.main) {
+  await import('../src/boot/preload');
+  process.exit(SrdManifest.main(process.argv.slice(2)));
+}

@@ -1,3 +1,4 @@
+import '../src/boot/preload';
 import type { Battle } from '../src/battle';
 import type { Campaign } from '../src/campaign/campaign';
 import type { Creature } from '../src/creature';

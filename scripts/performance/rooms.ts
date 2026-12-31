@@ -8,6 +8,7 @@
 //   --apart: each room given a country of its own, as before the service kept them
 //   --openings [--runs 3] [--seeds s0,a1,kite,iscoed] [--json]: opening a country timed apart from making it, each way
 //   it is opened by its parts (Openings), as tables
+import '../../src/boot/preload';
 import { spawnSync } from 'node:child_process';
 import { mkdtempSync, readdirSync, rmSync, statSync } from 'node:fs';
 import { loadavg, tmpdir } from 'node:os';

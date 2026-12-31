@@ -5,6 +5,7 @@
 //   bun scripts/terminal-matrix.ts [--lab | --create] [--seeds a1,b2,c3] [--turns 20] [--policies straight,curious]
 //     [--out file]
 // --lab walks the laboratory (scripts/laboratory.ts) instead, each build alone in the first town's undertown.
+import '../src/boot/preload';
 import { mkdir, writeFile } from 'node:fs/promises';
 import { dirname } from 'node:path';
 import { DrawnWorld } from '../src/composition/drawn-world';

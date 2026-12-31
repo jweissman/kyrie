@@ -1,3 +1,4 @@
+import '../src/boot/preload';
 import { Campaign } from '../src/campaign/campaign';
 import { MemoryBundleSource } from '../src/campaign/memory-bundle-source';
 import { ModuleBundle } from '../src/campaign/module-bundle';

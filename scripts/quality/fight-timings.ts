@@ -1,3 +1,4 @@
+import '../../src/boot/preload';
 import { Content } from '../../src/content';
 import { ItemCatalog } from '../../src/item-catalog';
 import { CreatureStore } from '../../src/creature-store';

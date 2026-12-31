@@ -4,6 +4,7 @@
 // of the shared tables every game reads (the origins, the generation tables, the rules); what is said past it is
 // counted, by word and by adventure, for an editor to work down, and held by a ratchet (test/small/sound).
 //   bun scripts/sound/reserved-words.ts [--word=ledger] [--top=20]
+import '../../src/boot/preload';
 import list from '../../data/editorial/reserved-words.json';
 import { HeardProse, type Heard } from './heard';
 import { Scansion } from './scansion';

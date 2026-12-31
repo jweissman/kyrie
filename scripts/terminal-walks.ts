@@ -4,6 +4,7 @@
 // what each run's arrivals told: the mean, the median, the worst, and the aim said beside (the owner, 14 November:
 // TM-01, TM-05). Plain text (no colour), as a pipe gets it.
 //   bun scripts/terminal-walks.ts [--turns=30]
+import '../src/boot/preload';
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { DrawnWorld } from '../src/composition/drawn-world';
 import { NodeBundleSource } from '../src/campaign/node-bundle-source';

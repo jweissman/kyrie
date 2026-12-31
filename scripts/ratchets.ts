@@ -1,3 +1,4 @@
+import '../src/boot/preload';
 import { SpecHorizons } from './spec-horizons';
 import { RatchetMerge, type RatchetLedger } from './ratchet-merge';
 import { Ratchets } from './ratchet-ledger';

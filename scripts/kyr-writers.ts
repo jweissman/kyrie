@@ -60,6 +60,7 @@ export class KyrWriters {
       'kyr-writers.templates': { direction: 'min', value: now.templates } });
   }
   private static async started(): Promise<string> {
+    await import('../src/boot/preload');
     const { ParseCache } = await import('kyr-lang');
     const { Costs } = await import('../src/costs');
     const { PlayTool } = await import('../src/cli/play-tool');

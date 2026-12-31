@@ -9,6 +9,7 @@
 //   templated   kinds whose description is the generator's, not written for them ("A fey of Orsino's bestiary …")
 // and the score each kind loses by: one for each of the five. A measure, not a gate.
 //   bun scripts/creature-likeness.ts [--json out.json] [--all]
+import '../src/boot/preload';
 import { writeFileSync } from 'node:fs';
 import { Canon } from '../src/canon/canon';
 

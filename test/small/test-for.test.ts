@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'bun:test';
 import { existsSync } from 'node:fs';
 import { Components } from '../../scripts/components';
+import { ImportGraph } from '../../scripts/import-graph';
 import { TestFor } from '../../scripts/test-for';
 
 // The inner loop's specs for a change (scripts/test-for.ts, OR-8706): nearest first within a budget of kept time.
@@ -22,6 +23,11 @@ describe('the specs for a change', () => {
     expect(chosen(30930)).toEqual(['own', 'cheap', 'dear', 'untimed', 'far']);
     expect(chosen(930)).toEqual(['own', 'cheap', 'dear', 'far']);
     expect(chosen(0)).toEqual(['own']);
+  });
+  it('know what a program and a spec with a cast in it import', () => {
+    expect(ImportGraph.deps('scripts/matrix-walk.ts')).toContain('src/autoplay/run.ts');
+    expect(ImportGraph.atOnce('scripts/reports.ts')).toEqual(['scripts/report-maker.ts']);
+    expect(ImportGraph.atOnce('scripts/report-maker.ts')).not.toContain('src/cli/handbook.ts');
   });
   it('know a component by the files it has', () => {
     expect(Components.fights.filter(name => !existsSync(`src/${name}.ts`))).toEqual([]);

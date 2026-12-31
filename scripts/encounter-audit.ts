@@ -1,3 +1,4 @@
+import '../src/boot/preload';
 import { ItemCatalog } from '../src/item-catalog';
 import { writeFileSync } from 'node:fs';
 import { Battle } from '../src/battle';

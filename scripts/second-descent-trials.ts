@@ -5,6 +5,7 @@
 // has come in fought where it bars the way (gone by, by the blessed), the delver got up and brought out. Said: how
 // often the company came home (out of the deep and into the town), how often it was wiped, and what it met.
 //   bun scripts/second-descent-trials.ts [none|hand|bless] [trials]
+import '../src/boot/preload';
 import { TwoExpeditions } from '../test/support/two-expeditions';
 
 export class SecondDescentTrials {

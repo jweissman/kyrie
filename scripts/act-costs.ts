@@ -12,6 +12,7 @@
 //   [--json out.jsonl] writes each act's row
 //   [--fresh] keeps nothing from one world to the next (see WorldReads), to compare each act's answer against;
 //   FRAMES=out.jsonl writes each frame the page's host answered with (page)
+import '../src/boot/preload';
 import { appendFileSync, readFileSync, writeFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { Costs, type Stage, type Tally } from '../src/costs';

@@ -1,3 +1,4 @@
+import '../../src/boot/preload';
 import { readdirSync, readFileSync } from 'node:fs';
 import { Traces } from '../../src/cli/traces';
 import { KeptRecord } from '../../src/session/kept-record';

@@ -1,3 +1,4 @@
+import '../src/boot/preload';
 import { Journey } from '../src/session/journey';
 import { City, Q } from '../test/support/quittance';
 

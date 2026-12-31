@@ -42,7 +42,9 @@ export class GenerationSpells {
   }
 }
 
+// Booted when run, and not as it loads: the install makes this file's text before there is a game to boot.
 if (import.meta.main) {
+  await import('../src/boot/preload');
   const root = join(import.meta.dir, '..');
   if (process.argv.includes('--write')) { GenerationSpells.write(root); }
   else { process.stdout.write(GenerationSpells.text()); }

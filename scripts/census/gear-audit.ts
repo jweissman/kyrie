@@ -7,6 +7,7 @@
 // read only where they do something beyond their numbers.
 //   bun scripts/census/gear-audit.ts            the counts, and the kinds without a use
 //   bun scripts/census/gear-audit.ts --write    the tables of doc/design/2026-12-29-gear-audit.md, under its reading
+import '../../src/boot/preload';
 import { readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { GearUses, type GearUse } from '../../src/handbook/gear-uses';

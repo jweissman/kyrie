@@ -1,3 +1,4 @@
+import '../../src/boot/preload';
 import { PlayTool } from '../../src/cli/play-tool';
 import { Runner, type Offered, type Said } from '../../src/cli/runner';
 import { RunnerFight } from '../../src/cli/runner-fight';

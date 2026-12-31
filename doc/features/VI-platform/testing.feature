@@ -1287,22 +1287,25 @@ Feature: Testing instruments
 
   @OR-13843 @P2 @requirement
   Scenario: A script that asks nothing of the game starts without booting it
-    Wanted: bunfig.toml's preload boots the whole game before every `bun scripts/…`, 0.4 to 0.7 s and as much of a
-      processor, where bun alone starts in 0.01. Of 314 scripts, 233 import nothing of src/. Nine common ones said the
-      same without it: layers 0.09 s for 0.62, cycles 0.09 for 0.45, haystack 0.60 for 0.97, the feature census 0.47 for
-      1.26. It is why hs seems quick beside them: hs starts in 0.06 | the owner, 30 December, measured on
-      hs-loop-1230
-    How: the preload under [test] alone, and each script that needs the game importing the boot itself. Acceptance:
-      check:fast with nothing to check afresh is 5.1 s where it was 6.7; layers and cycles are under 0.15 s; every script
-      the package, the workflows and scripts/support name says what it said before
-    Status: open (30 Dec): tried in a copy, not built
+    Wanted: bunfig.toml's preload booted the whole game before every `bun scripts/…`, 0.4 to 0.7 s and as much of a
+      processor, where bun alone starts in 0.01. It is why hs seemed quick beside them: hs starts in 0.06 | the owner, 30
+      December, measured on hs-loop-1230
+    Spec: test/small/scripts-booted.test.ts
+    In: a script that asks anything of the game
+    Test: imports the boot before all else
+    Status: closed (31 Dec, hs-loop-1230): the preload is under [test] alone. Of 381 programs 262 ask something of the game
+      and import src/boot/preload first; 119 start at once. Asking is reaching, as it loads, the installed ports, the head
+      drafts, Kyrie itself, or the kept parses, without which a reader of the whole corpus is right and seven times
+      slower. The three programs under test/support that ask it boot too. What the install runs before the generated
+      files exist must not boot. (It was first filed that 233 of 314
+      imported nothing of src/; it is 83: OR-13845)
     When: M22-beta, Instruments
 
   @OR-13844 @P2 @requirement
   Scenario: The specs run for a change are those that read what changed
     Wanted: test:for goes by imports, and nearly everything imports nearly everything. Over fifteen commits taken back one
       by one, of 1,526 specs it chose whose reads were recorded, 1,053 had run nothing that changed, and it left out
-      others that had. `hs proofs` keeps the functions and files each spec read: of the 897 test:small runs, 36 were due
+      others that had (counted before OR-13845; to be counted again). `hs proofs` keeps the functions and files each spec read: of the 897 test:small runs, 36 were due
       for the middle commit. Asked in 2 s and run plainly in 4 to 5, where test:for was 13 to 30 and test:small 51 to 65 |
       the owner, 30 December, measured on hs-loop-1230 (beside OR-13826)
     How: test:for asks hs which specs are due and runs those, and goes by imports where there is no record. The price is
@@ -1311,6 +1314,16 @@ Feature: Testing instruments
       red in test:small on the same tree; the middle wait is under 10 s; and the recording costs the machine less in a day
       than is saved, or it is let go. test:small, the push and the night stay as they are
     Status: open (30 Dec): measured, not built
+    When: M22-beta, Instruments
+
+  @OR-13845 @P1 @requirement
+  Scenario: The import graph reads every file or says it cannot
+    Wanted: Of 263 files the graph test:for goes by said they import nothing: 241 begin with `#!`, which Bun's reader of
+      imports refuses, and 22 are TypeScript it read as JSX. The refusal was swallowed. Most of the programs, and
+      every spec that reaches the game through one, were left out of what a change touches | hs-loop-1230, 31 December
+    Spec: test/small/test-for.test.ts
+    Test: know what a program and a spec with a cast in it import
+    Status: closed (31 Dec, hs-loop-1230): each is read as what it is, and a file that cannot be read is an error
     When: M22-beta, Instruments
 
   @OR-13727 @P2 @requirement

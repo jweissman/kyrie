@@ -3,6 +3,7 @@
 // their paintings, and those without a print, or all with --all, handed to the converter.
 //   bun scripts/ink-plates.ts           print the plates not yet printed
 //   bun scripts/ink-plates.ts --all     print them all again
+import '../src/boot/preload';
 import { existsSync } from 'node:fs';
 import { join } from 'node:path';
 import { CanonVocabulary } from '../src/canon/canon-vocabulary';

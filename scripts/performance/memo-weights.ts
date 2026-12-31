@@ -6,6 +6,7 @@
 // largest are weighed by peeling: each cleared in turn, the heap collected, and what fell is its weight.
 //   scripts/machine/heavy.sh bun scripts/performance/memo-weights.ts [--peel 30] [--json]
 // The registered caches (kyr-lang's Caches) are reported beside them, by their own weights.
+import '../../src/boot/preload';
 import { gcAndSweep, heapStats } from 'bun:jsc';
 import { CountedMap } from './counted-map';
 

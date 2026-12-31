@@ -2,6 +2,7 @@
 // from the snapshot kept in a directory (--dir), as a new process takes it; each line's answer and the game's digest
 // after it, as JSON (test/start-snapshot-world compares the two, each in a process of its own).
 //   bun test/support/snapshot-walk.ts <lines> [--dir <dir>] [--keep]
+import '../../src/boot/preload';
 import { Costs } from '../../src/costs';
 import { PlayTool } from '../../src/cli/play-tool';
 import { Runner } from '../../src/cli/runner';

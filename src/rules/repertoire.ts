@@ -12,4 +12,4 @@ export interface RepertoireDomain {
   statuses(): Readonly<Record<string, Condition>>;
 }
 export const Repertoire = new Port<RepertoireDomain>('the setting\'s repertoire', 'boot Kyrie at the '
-  + 'composition root (Kyrie.boot: bunfig.toml preloads it for every bun run here)');
+  + 'composition root (Kyrie.boot: a script imports src/boot/preload first)');

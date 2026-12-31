@@ -1,3 +1,4 @@
+import '../../src/boot/preload';
 import { Tiny } from './tiny';
 import { Content } from '../../src/content';
 import { ItemCatalog } from '../../src/item-catalog';

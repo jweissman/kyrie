@@ -3,6 +3,7 @@
 // to out/low-water-2026-10-25 (the evidence its editorial assessment quoted, kept as
 // doc/history/playtests/low-water-2026-10-25 (archived: docs-archive-2026-12-28)). Waits that tell nothing are counted,
 // not repeated.
+import '../src/boot/preload';
 import { writeFile, mkdir } from 'node:fs/promises';
 import { Journey } from '../src/session/journey';
 import { Bowl, L } from '../test/support/low-water';

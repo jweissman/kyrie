@@ -16,6 +16,7 @@
 // Each count is held by a ratchet that only rises (ratchets.json's creature-pipeline.<stage>;
 // test/small/creature-pipeline).
 //   bun scripts/census/creature-pipeline.ts [--kinds] [--stuck <stage>]
+import '../../src/boot/preload';
 import telegraphs from '../../data/catalog/telegraphs.json';
 import { Canon } from '../../src/canon/canon';
 import { CanonRuntime } from '../../src/canon/canon-runtime';

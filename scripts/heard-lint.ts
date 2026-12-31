@@ -12,6 +12,7 @@
 // and over a life as it is told (--life), which is how the lines the first two cannot reach are found.
 //   bun scripts/heard-lint.ts [--show]
 //   bun scripts/heard-lint.ts --life <moves> --world <seed> --as <race/calling/Name> [--origin <id>]
+import '../src/boot/preload';
 import { readFileSync } from 'node:fs';
 import { Glob } from 'bun';
 import { Typography } from '../src/presentation/typography';

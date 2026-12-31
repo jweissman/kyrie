@@ -1,10 +1,13 @@
-# Kyrie booted (src/Kyrie.ts, OR-8326) before any file run here asks anything of it: the specs, and the scripts and
-# tools run with bun. One boot, in order: the configuration read, the setting's parts and paintings given, the
-# installation carried through awaits, the parse store kept on disk (src/boot/node-boot.ts). The page and the worker
-# boot at their own roots (web/page-boot.ts, web/engine/worker-boot.ts), and bin/kyrie at its own.
-preload = ["./src/boot/made-first.ts", "./src/boot/preload.ts"]
+# Any file run here is told first whether this checkout has made its generated files (a hundredth of a second). The game is
+# not booted for it: a script that asks anything of the game imports src/boot/preload before all else, and one that asks
+# nothing starts at once (OR-13843, 0.65 s; test/small/scripts-booted holds it). The page, the worker and bin/kyrie boot
+# at their own roots (web/page-boot.ts, web/engine/worker-boot.ts, src/cli/kyrie.ts).
+preload = ["./src/boot/made-first.ts"]
 
 [test]
+# Kyrie booted (src/Kyrie.ts, OR-8326) before any spec asks anything of it. One boot, in order: the configuration read,
+# the setting's parts and paintings given, the installation carried through awaits, the parse store kept on disk
+# (src/boot/node-boot.ts).
 # A spec worker collects as it goes (smol): the heaviest pins peaked some 300 MB lower, no slower (OR-7963).
 smol = true
 # And every read of a relation no module declares fails the spec that makes it (MT-25; a read that may name another

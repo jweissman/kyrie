@@ -1,3 +1,4 @@
+import '../../src/boot/preload';
 import { JourneyParts } from '../performance/journey-parts';
 import { JourneyElementary } from '../performance/journey-elementary';
 import { JourneyLedger } from '../performance/journey-ledger';

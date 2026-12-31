@@ -1,6 +1,7 @@
 // Sweeps each authored campaign for raw identifiers on the page (the register's M19-25): the company stood in every
 // room, the screen and the narrator's leaf built, and every word shown searched for snake_case, `__` and braces.
 //   bun scripts/raw-words.ts [campaign name part]
+import '../src/boot/preload';
 import { readdirSync } from 'node:fs';
 import { NodeBundleSource } from '../src/campaign/node-bundle-source';
 import { PlaySession } from '../src/session/play-session';

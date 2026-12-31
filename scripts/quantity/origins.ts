@@ -1,3 +1,4 @@
+import '../../src/boot/preload';
 import { PlayTool } from '../../src/cli/play-tool';
 import { NodeBundleSource } from '../../src/campaign/node-bundle-source';
 import { Creation } from '../../web/engine/creation';

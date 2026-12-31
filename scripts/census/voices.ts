@@ -13,6 +13,7 @@
 //     line, the kinds no manner varies, each occupation's talk, and the answers worded once for everybody.
 // Only speakers with at least eight sentences said are kept. It changes nothing and holds no ratchet.
 //   bun scripts/census/voices.ts [--json] [--min=8]
+import '../../src/boot/preload';
 import { VoiceFeatures } from './voice-features';
 import { VoiceLines, type Speaker } from './voice-lines';
 import { type Attribution, type Halved, type MannerTest, type Spread, VoiceStats } from './voice-stats';

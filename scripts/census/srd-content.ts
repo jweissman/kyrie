@@ -2,6 +2,7 @@
 // Include companion bands and preserve variations. No credit for reinforcements, a
 // possible summon or a different breed. These are authored plans before a life begins.
 //   bun scripts/census/srd-content.ts
+import '../../src/boot/preload';
 import { CreatureFidelity } from '../../src/cli/srd-creature-fidelity';
 import { DeepBelow } from '../../src/world/deep/deep-below';
 import { DeepLayouts } from '../../src/world/deep/deep-layout';

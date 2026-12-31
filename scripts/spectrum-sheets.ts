@@ -12,6 +12,7 @@
 // --sizes: the sizes to walk, comma-separated (1280x800,1024x768,820x1180,390x844 for the foe card's four: OR-3301).
 //   bun scripts/spectrum-sheets.ts [--out dir] [--fight] [--site dir] [--sizes WxH,...]
 // Needs a Playwright Chromium (KYRIE_CHROMIUM may name it) and, on this machine, LD_LIBRARY_PATH for NSS.
+import '../src/boot/preload';
 import { mkdir, mkdtemp, rm } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';

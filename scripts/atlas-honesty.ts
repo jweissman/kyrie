@@ -15,6 +15,7 @@
 //   bun scripts/atlas-honesty.ts [routes=golden,cold-2,...] [--turns 40] [--led] [--json out.json] [--update]
 // --led reads the rows led with alone, which is what the ratchet counts: the nightly's lane, in three parts of the
 // routes (OR-10748). Every surface pressed takes much longer.
+import '../src/boot/preload';
 import { readFileSync, writeFileSync } from 'node:fs';
 import { PlayTool } from '../src/cli/play-tool';
 import { Runner, type Said } from '../src/cli/runner';

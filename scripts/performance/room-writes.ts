@@ -6,6 +6,7 @@
 // time a process begun again takes to answer for the room. One line of JSON a process, so that two trees or two ways
 // of keeping can be timed in turn.
 //   scripts/machine/heavy.sh bun scripts/performance/room-writes.ts [--world s0] [--hours 5] [--runs 1]
+import '../../src/boot/preload';
 import { spawnSync } from 'node:child_process';
 import { mkdtempSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';

@@ -1,3 +1,4 @@
+import '../../src/boot/preload';
 import { QuantityExpeditions } from './expeditions';
 import type { Reading } from './measures';
 

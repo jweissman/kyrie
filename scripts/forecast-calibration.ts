@@ -7,6 +7,7 @@
 //     [--opening oubliette] [--steps 160] [--n 200] [--json out.json] [--keep <label pattern> --into fixture.json]
 // --keep: the positions whose label matches, written whole (but their catalog, which is the campaign's) for a spec to
 // hold its forecast to (test/fixtures/forecast).
+import '../src/boot/preload';
 import { writeFileSync } from 'node:fs';
 import { Campaign } from '../src/campaign/campaign';
 import { ItemCatalog } from '../src/item-catalog';

@@ -11,6 +11,7 @@
 // one, which the parser lowers to the same presence and no Speaker.
 //   bun scripts/kyr-with.ts <file.kyr|dir>… [--write]
 //   bun scripts/kyr-with.ts --count
+import '../src/boot/preload';
 import { readdirSync, readFileSync, statSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { ModuleParser } from 'kyr-lang';

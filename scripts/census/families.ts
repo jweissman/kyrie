@@ -3,6 +3,7 @@
 // its holes said (a gap is a rung nobody has written; an exclusion is one left out on purpose), and the count of
 // playable spells that stand in no family, which is most of them and is no fault. No world is started.
 //   bun scripts/census/families.ts [--family oneiromancy] [--unmapped]
+import '../../src/boot/preload';
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { Canon } from '../../src/canon/canon';

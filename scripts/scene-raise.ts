@@ -1,4 +1,5 @@
 #!/usr/bin/env bun
+import '../src/boot/preload';
 import { readFileSync, rmSync, writeFileSync, readdirSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { Glob } from 'bun';

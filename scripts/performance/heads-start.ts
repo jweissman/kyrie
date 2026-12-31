@@ -11,6 +11,7 @@
 //   scripts/machine/heavy.sh bun scripts/performance/heads-start.ts [--runs 4] [--world s0] [--cold]
 //   bun scripts/performance/heads-start.ts once with|without [world]   (one start, its reading as JSON)
 // --cold: each into a parse store of its own, empty.
+import '../../src/boot/preload';
 import { spawnSync } from 'node:child_process';
 import { gcAndSweep, heapStats } from 'bun:jsc';
 import { mkdtempSync, rmSync } from 'node:fs';

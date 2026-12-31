@@ -5,4 +5,4 @@ import { Port } from '../ports/port';
 export type IdentityFamily = 'abilities' | 'conditions' | 'traits' | 'items' | 'plants' | 'species' | 'classes';
 export interface IdentityDomain { resolve(family: IdentityFamily, id: string): string }
 export const Identities = new Port<IdentityDomain>('the setting\'s names', 'boot Kyrie at the composition root (Kyrie.boot: '
-  + 'bunfig.toml preloads it for every bun run here)');
+  + 'a script imports src/boot/preload first)');

@@ -6,6 +6,7 @@
 // (Traces.transcript) before it says so. The landing gate runs it on a trace both sides of a rebase re-pinned
 // (scripts/landing/traces-repin.sh, OR-9561), and stops only where play goes elsewhere.
 //   bun scripts/trace-repin.ts <trace>
+import '../src/boot/preload';
 import { readFile, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { KeptRecord } from '../src/session/kept-record';

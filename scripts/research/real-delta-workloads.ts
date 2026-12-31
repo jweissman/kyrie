@@ -1,4 +1,5 @@
 #!/usr/bin/env bun
+import '../../src/boot/preload';
 import { PlayTool } from '../../src/cli/play-tool';
 import { Operators } from '../../src/campaign/operators';
 import { CampaignTick } from '../../src/campaign/campaign-tick';

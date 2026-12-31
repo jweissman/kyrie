@@ -10,6 +10,7 @@
 // Each seed in a process of its own: begun as the health page begins it (HealthWalk), then walked by its rounds of the
 // health page's walk (six acts each). Prints a line a seed and exits 1 if any overflowed or failed; with each, the
 // engine's heap as it ends (heap, MB in use; held, MB after a full collection; peak, the process's resident MB).
+import '../src/boot/preload';
 import { HealthWalk } from '../src/frame/health-walk';
 
 class StackRehearsal {
@@ -19,6 +20,7 @@ class StackRehearsal {
   // spread: the save codec's run spread as it was before OR-9662 (--spread=32768), to show the rehearsal sees it.
   static child(seed: string, rounds: number, spread = StackRehearsal.arg('spread', '')): string {
     return `
+      import './src/boot/preload';
       import { EngineGuard } from './web/engine/engine-guard';
       import { HealthWalk } from './src/frame/health-walk';
       import { heapStats } from 'bun:jsc';

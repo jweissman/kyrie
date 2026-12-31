@@ -5,6 +5,7 @@
 // for each install, the joined module checked, facts projected, the kit composition's geography) and counts every
 // structuredClone and its bytes. Inclusive times; a function re-entered while already timed is counted once.
 //   bun scripts/review-2026-11/phases.ts full|scenario|tiny [--twice] [--json]
+import '../../src/boot/preload';
 import { serialize } from 'node:v8';
 import { Costs } from '../../src/costs';
 import { ModuleParser, ModuleCompiler, Discovery } from 'kyr-lang';

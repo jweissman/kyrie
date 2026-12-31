@@ -11,6 +11,7 @@
 //   bun scripts/offer-parity.ts --write      the baseline written from them
 //   bun scripts/offer-parity.ts --where      each divergence with the turn it was first met at, and the move
 //   bun scripts/offer-parity.ts --words      each words divergence with the engine's words and the client's
+import '../src/boot/preload';
 import { readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { PlayTool } from '../src/cli/play-tool';

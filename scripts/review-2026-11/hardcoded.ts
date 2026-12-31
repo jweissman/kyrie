@@ -8,6 +8,7 @@
 // code; Kyr written as strings; and, strictly, relations read by name (the first argument of world.one, related,
 // relatedTo, measured, relates, declares, stamp, ModuleWriter.call). Counted by layer.
 //   bun scripts/review-2026-11/hardcoded.ts [--json] [--examples=<category>] [--names=<category>]
+import '../../src/boot/preload';
 import { readdirSync, readFileSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 import ts from 'typescript';

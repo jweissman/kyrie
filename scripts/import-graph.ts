@@ -1,23 +1,39 @@
 import { existsSync, readFileSync } from 'node:fs';
 import { dirname, relative, resolve } from 'node:path';
+import type { Import } from 'bun';
 
 // What each file imports when it runs, read from its text (an import of types alone is erased, and is none): the
 // graph the specs a change touches are found by (scripts/test-for.ts). The packages by their names too.
+interface Read { all: string[]; atOnce: string[] }
 export class ImportGraph {
-  private static readonly transpiler = new Bun.Transpiler({ loader: 'tsx' });
-  private static readonly memo = new Map<string, string[]>();
+  private static readonly loaders = { ts: new Bun.Transpiler({ loader: 'ts' }), tsx: new Bun.Transpiler({ loader: 'tsx' }) };
+  private static readonly memo = new Map<string, Read>();
   static readonly packages: Partial<Record<string, string>> = { 'kyr-lang': 'packages/kyr-lang/src/index.ts',
     'kyr-cartographer': 'packages/kyr-cartographer/src/index.ts' };
-  static deps(file: string): string[] {
+  static deps(file: string): string[] { return this.read(file).all; }
+  // Those of its imports that load as it does, and not those brought in later by import().
+  static atOnce(file: string): string[] { return this.read(file).atOnce; }
+  private static read(file: string): Read {
     const known = this.memo.get(file);
     if (known) { return known; }
-    let found: string[] = [];
-    try {
-      const paths = this.transpiler.scanImports(readFileSync(file, 'utf8')).map(i => this.resolved(file, i.path));
-      found = [...new Set(paths.filter(path => path !== undefined))];
-    } catch { found = []; }
-    this.memo.set(file, found);
-    return found;
+    const found = this.imports(file).flatMap(({ kind, path }) => {
+      const to = this.resolved(file, path);
+      return to === undefined ? [] : [{ kind, to }];
+    });
+    const read = { all: [...new Set(found.map(i => i.to))],
+      atOnce: [...new Set(found.filter(i => i.kind !== 'dynamic-import').map(i => i.to))] };
+    this.memo.set(file, read);
+    return read;
+  }
+  // Read without a first line of `#!`, and as the kind of file it is: the scanner takes neither that line nor, of a .ts
+  // read as a page, a cast or a generic, and such a file had been said to import nothing (263 of them, OR-13845). What
+  // cannot be read at all is said, not passed over.
+  private static imports(file: string): Import[] {
+    if (!existsSync(file)) { return []; }
+    const text = readFileSync(file, 'utf8').replace(/^#!.*/, '');
+    try { return this.loaders[file.endsWith('x') ? 'tsx' : 'ts'].scanImports(text); } catch (e) {
+      throw new Error(`the imports of ${file} cannot be read`, { cause: e });
+    }
   }
   static resolved(from: string, path: string): string | undefined {
     if (!path.startsWith('.')) { return this.packages[path]; }

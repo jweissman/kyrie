@@ -7,6 +7,7 @@
 //   offered: the company put at every place the land draws, each act open to it there (before the engine withholds
 //     any) whose own changes cross, and how many ways into another hex are offered for the map's journeys.
 //   bun scripts/cross-hex-acts.ts [a1,iscoed,kite]
+import '../src/boot/preload';
 import { WorldAssembler } from '../src/world/world-assembler';
 import { NodeBundleSource } from '../src/campaign/node-bundle-source';
 import { PlaySession } from '../src/session/play-session';

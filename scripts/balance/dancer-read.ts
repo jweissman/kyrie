@@ -1,3 +1,4 @@
+import '../../src/boot/preload';
 import { Battle } from '../../src/battle';
 import { CombatProjection } from '../../src/combat-projection';
 import { Content } from '../../src/content';

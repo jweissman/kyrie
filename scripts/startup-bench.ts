@@ -7,6 +7,7 @@
 // For each: the import, then the start by stage (parse, compose, each install, validate, project, the first screen:
 // see StartupProbes), and medians over the runs. The machine's load is said, since a busy machine is a slow one.
 //   bun scripts/startup-bench.ts [full|tiny …] [--runs N] [--md] [--browser [--browser-runs N]] [--json out.json]
+import '../src/boot/preload';
 import { loadavg } from 'node:os';
 import { writeFileSync } from 'node:fs';
 import { Costs } from '../src/costs';

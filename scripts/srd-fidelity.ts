@@ -1,3 +1,4 @@
+import '../src/boot/preload';
 import { readFileSync, writeFileSync } from 'node:fs';
 import { SrdEncounters } from '../src/cli/srd-encounters';
 import { SrdFidelityReport } from '../src/cli/srd-fidelity-report';

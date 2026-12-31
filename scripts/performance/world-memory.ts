@@ -10,6 +10,7 @@
 // --hold: the modules whose installation ids match left out of the world as it loads (what installing them lazily
 // would save, as a measured estimate: their absence, not a lazy install).
 // --no-frame: the life begun but no frame told (a frame keeps the life past its letting go: see the note).
+import '../../src/boot/preload';
 import { gcAndSweep, heapStats } from 'bun:jsc';
 import { PlayTool } from '../../src/cli/play-tool';
 import { Runner } from '../../src/cli/runner';

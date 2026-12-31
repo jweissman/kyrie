@@ -1,3 +1,4 @@
+import '../../src/boot/preload';
 import { PlayTool } from '../../src/cli/play-tool';
 import { StockOpenings } from '../../src/world/stock-openings';
 import { PaintedSky } from '../../src/ui/painted-sky';

@@ -5,6 +5,7 @@
 //   bun scripts/start-snapshots.ts time [<name>] [--rounds 3]            (a fresh process each: taken up, first frame)
 //   bun scripts/start-snapshots.ts taken golden [--dir <dir>] [--first]  (one, in this process, as JSON: the gate's)
 // The defaults are the gate's golden walk and the reference worlds as the terminal begins them (StartSnapshotPlan).
+import '../src/boot/preload';
 import { join } from 'node:path';
 import { PlayTool } from '../src/cli/play-tool';
 import { Runner } from '../src/cli/runner';

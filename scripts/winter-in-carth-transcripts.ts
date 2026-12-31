@@ -2,6 +2,7 @@
 // Plays A Winter in Carth's journeys (the step files in test/fixtures/gaunt) by the labels a player sees, waits out the
 // week to the book's close, and writes each out as the page told it to out/a-winter-in-carth/playtest: the
 // evidence its editorial assessment quotes. Waits that tell nothing are counted, not repeated.
+import '../src/boot/preload';
 import { writeFile, mkdir } from 'node:fs/promises';
 import { Journey } from '../src/session/journey';
 import { ScreenModel } from '../src/ui/screen-model';

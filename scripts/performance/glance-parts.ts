@@ -6,6 +6,7 @@
 // Or (--oubliette) a warrior's life made as the page makes it on the reference seed, walked through the oubliette by
 // its gold to its release (FirstHour.made: the condemned's opening, the acts OR-8474's profile read).
 //   bun scripts/performance/glance-parts.ts [--all] [--oubliette]
+import '../../src/boot/preload';
 import { PlayTool } from '../../src/cli/play-tool';
 import { Runner } from '../../src/cli/runner';
 import { Glance } from '../../src/presentation/glance';

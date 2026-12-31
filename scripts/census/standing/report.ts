@@ -38,6 +38,7 @@ export class StandingReport {
     });
   }
   private static async drawn(seed: string, opening?: string): Promise<Map<string, Finding[]>> {
+    await import('../../../src/boot/preload');
     const { PlayTool } = await import('../../../src/cli/play-tool');
     const { journey } = await PlayTool.start(PlayTool.parse(['--world', seed, '--as', 'human/warrior/Aled',
       ...opening ? ['--opening', opening] : [], '--whole']));

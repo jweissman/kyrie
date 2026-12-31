@@ -67,7 +67,8 @@ Three things in this table surprise newcomers:
   in order, the configuration, the setting's parts (`src/canon/setting-install.ts`), the paintings
   (`src/paintings/presentation-install.ts`), the realiser, what the screen reads of the world's making
   (`ScreenReadings`), the async installation carrier and the parse store. The roots that call it are
-  `src/boot/node-boot.ts` (terminal, scripts, and specs through `src/boot/preload.ts` and `bunfig.toml`),
+  `src/boot/node-boot.ts` (the terminal; specs, by `bunfig.toml`; and each script that asks anything of the game, whose
+  first import is `src/boot/preload.ts`: one that asks nothing starts without it, `scripts/booted.ts`),
   `web/engine/worker-boot.ts` and `web/page-boot.ts`. Shared code never imports `Kyrie`
   (`test/small/kyrie-boot.test.ts`).
 - **"Westernesse" is not a directory.** It is the setting layer: the ontology and catalogs (`src/canon`,

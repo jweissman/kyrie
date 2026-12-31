@@ -8,6 +8,7 @@
 // seconds) and night falling (twenty seconds in about seven). How long each drawing of the air took is printed.
 //   bun scripts/spectrum-weather-sheets.ts [--out dir]
 // Needs a Playwright Chromium (KYRIE_CHROMIUM may name it) and, on this machine, LD_LIBRARY_PATH for NSS.
+import '../src/boot/preload';
 import { mkdir, mkdtemp, rm } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';

@@ -1,3 +1,4 @@
+import '../../src/boot/preload';
 import { appendFileSync, writeFileSync } from 'node:fs';
 import { PendingPlacements } from '../../src/campaign/pending-placements';
 import { EntityIndex, Spatial, type Entity } from 'kyr-lang';

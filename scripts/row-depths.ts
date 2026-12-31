@@ -7,6 +7,7 @@
 // experience gate reads it nightly from its one replay of the walk (scripts/quality: wide), against its baseline.
 // Today's is kept in doc/architecture/mission-22/beta/row-depths.json, with the titles a row's own words left as wide.
 //   bun scripts/row-depths.ts [--write] [--all]
+import '../src/boot/preload';
 import { writeFileSync } from 'node:fs';
 import type { Question } from '../src/frame/talk-question';
 import { RowDepth, type Depth } from '../src/frame/row-depth';

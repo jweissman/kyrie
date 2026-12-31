@@ -8,6 +8,7 @@
 // test/small/book-repetition holds it), and the words per page kind are said beside it.
 //   bun scripts/book-repetition.ts            say it: words per page kind, the counts, the clauses told most
 //   bun scripts/book-repetition.ts --write    write the counts back to ratchets.json where they fell
+import '../src/boot/preload';
 import { CanonVocabulary } from '../src/canon/canon-vocabulary';
 import { CatalogContext } from '../src/item-catalog';
 import { Handbooks } from '../src/handbook/handbooks';

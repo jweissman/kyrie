@@ -4,6 +4,7 @@
 // as the page asks it behind the frame kept (FirstKept.behind; under, its first frame). order: what the second engine
 // was asked, as it was asked. test/first-kept compares them.
 //   bun test/support/first-walk.ts <dir> <seed> [--apart]
+import '../../src/boot/preload';
 import { StartSnapshotFiles } from '../../src/cli/start-snapshot-files';
 import type { Envelope, Frame, Request } from '../../src/creation/protocol';
 import { EngineAhead } from '../../web/engine/engine-ahead';

@@ -4,6 +4,7 @@
 // (Campaign.save, the checkpoint a page keeps) and how large it is; `campaign.state` (which copies the whole state);
 // and one command (`wait`) through PlaySession.perform, then the screen and leaf after it.
 //   bun scripts/review-2026-11/turn.ts full|scenario|tiny
+import '../../src/boot/preload';
 import { Costs } from '../../src/costs';
 import { PlaySession } from '../../src/session/play-session';
 import { ReviewScales } from './scales';

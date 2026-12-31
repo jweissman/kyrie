@@ -8,6 +8,7 @@
 // whole, a black card and a major arcanum each.
 //   bun scripts/arcana-sheets.ts [--out dir] [--site built-site] [--dress painted|spectrum] [--cards: the cards alone]
 // Needs a Playwright Chromium (KYRIE_CHROMIUM may name it) and, on this machine, LD_LIBRARY_PATH for NSS.
+import '../src/boot/preload';
 import { mkdir, mkdtemp, rm } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';

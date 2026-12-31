@@ -3,6 +3,7 @@
 // test/fixtures/laboratory/lowmouth.kyr, which `bin/kyrie run` and `bin/kyrie play` play as a module alone. The same
 // render every time; test/small/laboratory holds the file to it. Regenerate with
 //   bun scripts/laboratory.ts [--company 1]
+import '../src/boot/preload';
 import { readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { KyrTemplates } from '../src/world/kyr-template';

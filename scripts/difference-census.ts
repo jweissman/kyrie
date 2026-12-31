@@ -11,6 +11,7 @@
 // not where: a generated town's id is its template's (region__s1_hesper is hesper), so two countries are compared by
 // what they hold, not by name. A measure, not a gate.
 //   bun scripts/difference-census.ts [--steps 100] [--json out.json]
+import '../src/boot/preload';
 import { writeFileSync } from 'node:fs';
 import { AutoplayRun } from '../src/autoplay/run';
 import { AutoPlayer } from '../src/autoplay/player';

@@ -1,3 +1,4 @@
+import '../../src/boot/preload';
 import { readFileSync } from 'node:fs';
 import { ModuleWriter } from 'kyr-lang';
 import { EngineHost } from '../../web/engine/engine-host';

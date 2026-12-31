@@ -9,6 +9,7 @@
 // --site: a site built already (another tree's, for the sheet before), else this tree's.
 //   bun scripts/spectrum-painting-sheets.ts [--out dir] [--size 1280x800] [--site dir] [--modes all]
 // Needs a Playwright Chromium (KYRIE_CHROMIUM may name it) and, on this machine, LD_LIBRARY_PATH for NSS.
+import '../src/boot/preload';
 import { mkdir, mkdtemp, rm } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';

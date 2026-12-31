@@ -6,6 +6,7 @@
 // request sets randomIdentity, so the seeds come out equal. Then the people both countries hold by the same local id
 // are made as an install makes them (ModuleInstallations.creature, from entry.seed) and their bodies compared.
 //   bun scripts/review-2026-11/seeds.ts [seed=a1]
+import '../../src/boot/preload';
 import { ItemCatalog } from '../../src/item-catalog';
 import { NodeBundleSource } from '../../src/campaign/node-bundle-source';
 import { ModuleBundle } from '../../src/campaign/module-bundle';

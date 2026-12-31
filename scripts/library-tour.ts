@@ -1,6 +1,7 @@
 // A career through every authored country of one generated world, by the game's own commands (src/autoplay/tour.ts):
 // what the company was told of each and where, when it came in by the country's own road, or what stopped it.
 //   bun scripts/library-tour.ts [--seed wren] [--class warrior] [--race human] [--budget 4000] [--out file.json]
+import '../src/boot/preload';
 import { writeFileSync } from 'node:fs';
 import { Tour } from '../src/autoplay/tour';
 

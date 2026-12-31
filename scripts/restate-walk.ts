@@ -8,6 +8,7 @@
 // one the walk's play had refused before the move (the --at file's `refused`, by index), is kept as it was. The file
 // is written again in place, its comments kept.
 //   bun scripts/restate-walk.ts <lines file> --at <{ at: places, refused: indices }.json> [play arguments…]
+import '../src/boot/preload';
 import { readFileSync, writeFileSync } from 'node:fs';
 import { PlayTool } from '../src/cli/play-tool';
 import { Runner } from '../src/cli/runner';

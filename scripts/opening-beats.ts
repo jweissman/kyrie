@@ -13,6 +13,7 @@
 // --across: each of the dial-back's callings (warrior, mage, monk, thief, human) under each origin the world places,
 // a line of the beats' acts each; an origin the world does not place is passed over.
 //   bun scripts/opening-beats.ts --world s0 --opening hole --strict --across
+import '../src/boot/preload';
 import { PlayTool } from '../src/cli/play-tool';
 import { Runner, type Said } from '../src/cli/runner';
 import { RunnerFight } from '../src/cli/runner-fight';

@@ -9,6 +9,7 @@
 //   LD_LIBRARY_PATH=… bun scripts/journey-browser.ts <steps.jsonl> <seed> [--class warrior] [--origin wanderer]
 //     [--throttle 1] [--width 820] [--height 1180] [--out file.jsonl] [--every 25] [--think ms]
 //     [--worker-profile file.cpuprofile]
+import '../src/boot/preload';
 import { readFileSync, writeFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { chromium, type CDPSession, type Page } from 'playwright-core';

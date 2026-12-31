@@ -1,3 +1,4 @@
+import '../src/boot/preload';
 import { writeFileSync } from 'node:fs';
 import { Journey } from '../src/session/journey';
 import { campaign } from '../test/support/quittance';

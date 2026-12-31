@@ -3,6 +3,7 @@
 // first creature, as the public CLI does), warm generation in a running Kyr (per creature, by family), the same with
 // an execution trace recorded, and serializing what was generated.
 // Usage: bun scripts/deem-bench.ts [--json] [--count n]
+import '../src/boot/preload';
 import { ItemCatalog } from '../src/item-catalog';
 import { runGeneration } from 'deem';
 import { Content } from '../src/content';

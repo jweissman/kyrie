@@ -6,6 +6,7 @@
 // A life let go whole leaves the heap where the process's caches and the code leave it, whatever lives came before.
 //   scripts/machine/heavy.sh /usr/bin/time -v bun scripts/performance/world-lives.ts [--worlds s0,iscoed,kite]
 //   [--as human/warrior/Wenna] [--no-frame]
+import '../../src/boot/preload';
 import { gcAndSweep, heapStats } from 'bun:jsc';
 import { PlayTool } from '../../src/cli/play-tool';
 import { Runner } from '../../src/cli/runner';

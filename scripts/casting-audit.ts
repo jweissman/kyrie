@@ -6,6 +6,7 @@
 // rules' route), `item` (holds and spends a thing), `calling` (gated on hasCalling or learned alone) or `bare` (none
 // of them: the author's say-so). Its resolution is `shared` where it resolves through the ordinary rules, else
 // `declared`. bun scripts/casting-audit.ts [--json] [--bare]
+import '../src/boot/preload';
 import { readdirSync, readFileSync, statSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { SceneTexts } from '../src/cli/scene-texts';

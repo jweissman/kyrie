@@ -8,6 +8,7 @@
 // Speech is passed over: a speaker may say "somebody". A deliberate exception is declared in the data, not here: in
 // JSON an object with "_literary" (why), in Kyr a line under a `// literary:` comment (the thing not yet made out).
 //   bun scripts/empty-words.ts [--show=indeterminate|similes|stock]
+import '../src/boot/preload';
 import { readFileSync } from 'node:fs';
 import { Glob } from 'bun';
 import { Sentences } from '../src/presentation/sentences';

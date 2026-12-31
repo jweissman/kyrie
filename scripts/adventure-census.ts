@@ -1,4 +1,5 @@
 #!/usr/bin/env bun
+import '../src/boot/preload';
 import { WorldDrawings } from '../src/world/world-drawings';
 import type { BundleSource } from '../src/campaign/bundle-source';
 import { RegionGeography } from '../src/world/region-geography';

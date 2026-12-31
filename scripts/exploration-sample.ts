@@ -3,6 +3,7 @@
 // curious); each lost turn (RunnerWalk.lostIndices, unless amid with somewhere to explore) is classed first by the
 // obstacle it stands at, then by where it stands. Regenerate with
 //   bun scripts/exploration-sample.ts [--seeds a1,b2,c3] [--turns 30] [--out file]
+import '../src/boot/preload';
 import { writeFile } from 'node:fs/promises';
 import { Runner, type Said } from '../src/cli/runner';
 import { RunnerWalk, type Policy, type Walk } from '../src/cli/runner-walk';

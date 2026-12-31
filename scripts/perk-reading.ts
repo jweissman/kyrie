@@ -13,4 +13,8 @@ export class PerkReading {
   }
 }
 
-if (import.meta.main) { await PerkReading.write(process.argv[2] ?? process.cwd()); }
+// Booted when run, and not as it loads: the install makes this file's text before there is a game to boot.
+if (import.meta.main) {
+  await import('../src/boot/preload');
+  await PerkReading.write(process.argv[2] ?? process.cwd());
+}

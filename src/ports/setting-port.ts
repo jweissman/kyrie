@@ -2,7 +2,7 @@
 // signs, the first of a setting's parts the runtime and the player had imported from data/imbar themselves. The
 // setting fills it (src/canon/setting-install.ts) at each composition root: the terminal (src/cli/kyrie.ts), the
 // browser's worker and pages (web/engine/engine-worker.ts, web/reader/reader-main.tsx, web/compositions), and every
-// `bun` run in the repository by bunfig.toml's preload (the specs, the scripts). Nothing is read when this loads:
+// spec by bunfig.toml's preload, and each script that asks of it (src/boot/preload). Nothing is read as this loads:
 // a part asked for before the setting has given it says so by name, at its first use (the browser boot gate: a module
 // of shared src never reads its environment as it loads).
 export interface SettingMonth { name: string; season: string }
@@ -37,7 +37,7 @@ export class SettingPort {
   private static parts(): SettingParts {
     if (!this.given) {
       throw new Error('The setting has given the runtime nothing yet: boot Kyrie at the composition root '
-        + '(Kyrie.boot: bunfig.toml preloads it for every bun run here)');
+        + '(Kyrie.boot: a script imports src/boot/preload first)');
     }
     return this.given;
   }

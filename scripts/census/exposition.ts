@@ -27,6 +27,7 @@
 // So the marked counts are a floor that is nearly all exposition and perhaps a quarter of all there is; the past
 // counts are fair for speech and poor for narration. The draws are small: each share is good to about ten points.
 //   bun scripts/census/exposition.ts [--json] [--top=15] [--sample=30 --seed=7]
+import '../../src/boot/preload';
 import { ExpositionMarks } from './exposition-marks';
 import { ExpositionReport } from './exposition-report';
 import { type Carried, type Channel, ProseChannels } from './prose-channels';

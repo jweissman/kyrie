@@ -5,6 +5,7 @@
 // FourSeats). A measure, not a gate: it exits 0 whatever it finds.
 //   bun scripts/watched.ts <file> [--each 12]
 //   bun scripts/watched.ts --files 3/8      the specs that play, the third of eight parts (WatchedSpecs)
+import '../src/boot/preload';
 import { readFileSync } from 'node:fs';
 import { WatchedSpecs } from './watched-specs';
 import { AimOrder } from '../src/presentation/aim-order';

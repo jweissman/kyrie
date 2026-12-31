@@ -5,6 +5,7 @@
 // frames: each is a page of its own), so that every frame and element in it is looked at as it is drawn.
 //   bun scripts/contact-sheet-lookbook.ts [--out dir] [--sizes 1280x800,390x844] [--pages colours.html]
 // Needs a Playwright Chromium (KYRIE_CHROMIUM may name it) and, on this machine, LD_LIBRARY_PATH for NSS.
+import '../src/boot/preload';
 import { cp, mkdir, mkdtemp, symlink, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';

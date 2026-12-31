@@ -9,6 +9,7 @@
 //   bun scripts/kyr-modern.ts --convert=once  the ready ones of those kinds written so, each file proved the same
 //     [--under=data/adventures,…]             module but for its latch against HEAD (scripts/kyr-modern/verify.ts);
 //                                             only those under the paths given, if any
+import '../src/boot/preload';
 import { KyrCensus, type Found, type Kind } from './kyr-modern/census';
 import { KyrConvert } from './kyr-modern/convert';
 import { KyrVerify } from './kyr-modern/verify';

@@ -1,3 +1,4 @@
+import '../../src/boot/preload';
 import { AimWaits } from '../../src/presentation/aim-waits';
 import { PlayerFrame } from '../../src/presentation/player-frame';
 import { PlayerView } from '../../src/presentation/player-view';

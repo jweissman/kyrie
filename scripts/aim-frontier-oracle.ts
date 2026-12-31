@@ -5,6 +5,7 @@
 // first quarter hour's walks. Each disagreement is printed with where it stood; the count is what each switch waits on.
 //   bun scripts/aim-frontier-oracle.ts [--callings warrior,monk]
 // The gold and aim specs are read the same way by preloading it: bun test --preload ./scripts/aim-frontier-oracle.ts.
+import '../src/boot/preload';
 import { appendFileSync } from 'node:fs';
 import { AimActing } from '../src/presentation/aim-acting';
 import { AimContinuity } from '../src/presentation/aim-continuity';

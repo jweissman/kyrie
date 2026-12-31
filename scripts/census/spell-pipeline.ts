@@ -25,6 +25,7 @@
 // would be every saving spell), and a led life's coming to know or cast it (the night's met: met-night).
 // Each count is held by a ratchet that only rises (ratchets.json's spell-pipeline.<stage>; test/small/spell-pipeline).
 //   bun scripts/census/spell-pipeline.ts [--spells] [--stuck <stage>]
+import '../../src/boot/preload';
 import type { ArenaAbility } from 'kyr-lang';
 import { Canon } from '../../src/canon/canon';
 import { CanonRuntime } from '../../src/canon/canon-runtime';

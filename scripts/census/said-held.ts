@@ -15,6 +15,7 @@
 //   nine: lore told as plain fact, a turn of speech, and a condition a table's own code keeps.
 // - it is a floor. A sentence whose condition is of something else is read as held, and of the five the first sixty had
 //   that nothing holds it missed four.
+import '../../src/boot/preload';
 import { readFileSync } from 'node:fs';
 import { Glob } from 'bun';
 import { Ratchets } from '../ratchet-ledger';

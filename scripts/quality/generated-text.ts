@@ -1,3 +1,4 @@
+import '../../src/boot/preload';
 import { DeclarationParses } from 'kyr-lang';
 import { NodeBundleSource } from '../../src/campaign/node-bundle-source';
 import { OverlayBundleSource } from '../../src/campaign/overlay-bundle-source';

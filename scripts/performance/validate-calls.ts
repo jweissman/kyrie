@@ -4,6 +4,7 @@
 // ModuleCompiler.validate timed with its module's id, its rule (joined or not), how many acts it checked, and how many
 // of the declarations made from another were passed on their original's check or checked whole (CheckedActions).
 //   bun scripts/performance/validate-calls.ts [seed] [--times n] [--before]
+import '../../src/boot/preload';
 import { CheckedActions, ModuleCompiler, type Module } from 'kyr-lang';
 import { PlayTool } from '../../src/cli/play-tool';
 

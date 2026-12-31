@@ -9,6 +9,7 @@
 // the rest, as every client names them So a row made from a command read and printed again reads the same. Held by
 // test/small/mercy-commands (sent) and test/mercy-census (offered, the walk replayed: CI's suite). bun
 // scripts/mercy-census.ts the counts, and any command that does not read or print back
+import '../src/boot/preload';
 import { readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { MercyCommands } from 'kyr-lang';

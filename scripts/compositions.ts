@@ -3,6 +3,7 @@
 // engine, as journey-profile does, keeps the frames of the six moments' beats, and bundles three ways of composing
 // them beside those frames, as a static page that works from file://. `--serve` previews it.
 //   bun scripts/compositions.ts [--serve]          (writes out/site/compositions, or $KYRIE_SITE_DIR)
+import '../src/boot/preload';
 import { KnownWays } from '../src/presentation/known-ways';
 import { cp, mkdir, readFile, rm, writeFile } from 'node:fs/promises';
 import { join, resolve } from 'node:path';

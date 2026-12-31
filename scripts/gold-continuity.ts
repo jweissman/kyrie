@@ -4,6 +4,7 @@
 // four bearing the undertaking, or one the glance's lead acts on), and where gold was taken and none is left after it,
 // what was taken, where the company came to, the lead's source there, and what the aim names. A measure, then a gate.
 //   bun scripts/gold-continuity.ts [world/origin/race/calling,...] [turns=40]
+import '../src/boot/preload';
 import { PlayTool } from '../src/cli/play-tool';
 import { Runner, type Offered, type Said } from '../src/cli/runner';
 import { AimLeading } from '../src/presentation/aim-lead';

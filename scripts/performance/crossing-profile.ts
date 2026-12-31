@@ -12,6 +12,7 @@
 // (Frontier.oneByOne), as before they were joined as one batch. Each crossing says the heap after it, collected, with
 // its life still held (what a crossing keeps: no composed world cached, the 40 MB lesson of OR-5320).
 //   bun scripts/performance/crossing-profile.ts [--asked|--unasked] [--gate|--beyond] [--lives=N] [--one-by-one]
+import '../../src/boot/preload';
 import { EngineHost } from '../../web/engine/engine-host';
 import { Costs, type Stage } from '../../src/costs';
 import { Campaign } from '../../src/campaign/campaign';

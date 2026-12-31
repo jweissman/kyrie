@@ -5,6 +5,7 @@
 // every relation name read that way which the campaign's module does not declare: renamed, misspelled, or belonging
 // to rules this world was not built with.
 //   bun scripts/review-2026-11/unknown-reads.ts full|scenario|tiny [turns=5]
+import '../../src/boot/preload';
 import { World } from 'kyr-lang';
 import { ReviewScales } from './scales';
 import { ScreenModel } from '../../src/ui/screen-model';

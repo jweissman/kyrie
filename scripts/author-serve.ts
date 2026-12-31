@@ -8,6 +8,7 @@
 //   - On a change to a file the books read (data/: .json, .kyr, .mercy, .scene, .kyrt) it builds the books again in a
 //     process of its own, so that every record is read afresh, and says so (/__stamp); the open book reads itself
 //     again where it stands. The engine (a life's making, play) is built once: a change to it wants a restart.
+import '../src/boot/preload';
 import { watch, type FSWatcher } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { SiteBuild } from '../src/cli/site-build';

@@ -1,3 +1,4 @@
+import '../../src/boot/preload';
 import type { Battle } from '../../src/battle';
 import { FightHand } from '../../src/frame/fight-hand';
 import type { Command } from '../../src/model';

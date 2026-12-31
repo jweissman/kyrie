@@ -10,6 +10,7 @@
 // (Grounds), the signal's class, and the words the interface is entitled to; and every claim the engine could make
 // and the company has no grounds for (Glance.unjustified), with why.
 //   bun scripts/atlas-census.ts [--strict] [--more step...]
+import '../src/boot/preload';
 import { PlaceQuestion } from '../src/frame/place-question';
 import { writeFileSync } from 'node:fs';
 import { EngineHost } from '../web/engine/engine-host';

@@ -17,6 +17,7 @@
 //     the flow, a thing known and a word of the engine's.
 // The golden walk (a warrior) and three more first hours (a mage, a monk, a thief), each forty moves.
 //   bun scripts/quality/screen-census.ts [--callings=warrior,mage,monk,thief] [--moves=40] [--show]
+import '../../src/boot/preload';
 import { FirstHour } from '../../test/support/first-hour';
 import { HonestPlayer } from '../../test/support/honest-player';
 import { TerminalScene, type Turned } from '../../src/cli/terminal-scene';
