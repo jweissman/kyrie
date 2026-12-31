@@ -249,6 +249,8 @@ All of it, batch by batch, is in [the news of r5](architecture/mission-22/beta/n
 - **What there is to look at on a page is counted** (OR-13797): five pages in both dresses, at a desk and on a phone, by their boxes,
   columns, sizes of letter, facts said twice, facts nobody needs and the wait. The counts may only fall.
 - **A band comes at the company in words that fit how many it is**, where "The banshees comes at you" was said.
+- **The page no longer leads to Undley House from under the ground** (OR-14008): with the House the aim, its gold had set out three
+  times for the crypt. A house that stands above the ground is come to from above it.
 
 ## Next to land
 
