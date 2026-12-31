@@ -6,7 +6,7 @@
 // its intent where the measure is narrow, its title where there is room, and under it what a second look says
 // (RowDepth.look), and its note beside it. Words under a row that begin with its words or hold most of them
 // (RowDepth.repeats) are a breach; each distinct one is counted once, and the count is held by a ratchet that may only
-// fall (ratchets.json; test/subtitle-census).
+// fall (ratchets.json), read as the thread censuses walk these walks (test/thread-census, test/thread-census-wide).
 //   bun scripts/subtitle-census.ts [--only golden|players|lives] [--write]
 import '../src/boot/preload';
 import { Ratchets } from './ratchet-ledger';
@@ -41,17 +41,26 @@ export class SubtitleCensus {
       }
     }
   }
-  static async walked(only?: string): Promise<SubtitleCensus> {
+  // What is said under the rows at every turn that another's walks read as they are walked, and what those walks give.
+  static async along<T>(walk: () => Promise<T>): Promise<{ census: SubtitleCensus; of: T }> {
     const census = new SubtitleCensus();
     ThreadWalks.visit = census.visit.bind(census);
-    try {
+    try { return { census, of: await walk() }; } finally { ThreadWalks.visit = undefined; }
+  }
+  static async walked(only?: string): Promise<SubtitleCensus> {
+    const { census } = await this.along(async () => {
       if (!only || only === 'golden') { await ThreadWalks.golden(); }
       if (!only || only === 'players') {
         for (const p of this.kinds) { await ThreadWalks.played(await ThreadWalks.life('s0'), `s0/${p}`, p); }
       }
       if (!only || only === 'lives') { await ThreadWalks.lives('s0'); }
-    } finally { ThreadWalks.visit = undefined; }
+    });
     return census;
+  }
+  // What is over the count kept, each named; nothing, at or under it.
+  over(): string[] {
+    const found = [...this.found.values()];
+    return found.length <= SubtitleCensus.kept() ? [] : found.map(f => `${f.walk}#${f.turn} ${f.label} | ${f.said}`);
   }
   static kept(): number {
     const entry = Ratchets.read('ratchets.json')['subtitle-census.repeats'];

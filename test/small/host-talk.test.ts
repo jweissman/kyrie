@@ -7,7 +7,7 @@ import { HostTransitions } from '../../src/campaign/host-transitions';
 // Transitions.latched) are offered by their transitions' plans and committed by their commits; a word that may not
 // come off (a lie) by its transition's choice of two means, the check's or otherwise. The oracle is the Operator's
 // path, run beside it at every offer and commit (HostTransitions.oracle), which throws where they differ.
-// test/host-transitions-golden holds it over the golden walk.
+// test/census-walks holds it over the golden walk.
 const porch = `
   Place porch "the porch" is room outdoors.
   Company party "You" of 1 at porch.

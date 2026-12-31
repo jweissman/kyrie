@@ -261,7 +261,7 @@ Feature: Architecture and layers
       place's, the way back from the map, the map's gold, each act led with), so PlaceMark, SceneRail.local and .map,
       GlanceStage.marked and the town's entrance fold the frame's leaves and compose none: frame-marks 34 → 28. Held
       by test/small/menu-tree (the atlas's grid of kinds and places, with and without an aim, each fold open and all)
-      and test/menu-tree (every turn of the census's three walks): the frame's menu equals MenuModel's with each fold
+      and test/census-walks (every turn of the census's three walks): the frame's menu equals MenuModel's with each fold
       open, and its marks the page's old folds (MenuOracle). Left: a talk's, a thing's, the fight's, the pack's and
       the company's menus still MenuModel's on the page; the lens rows, at-hand, the wayfinder, the talk drawer, the
       map menu and the terminal's Emphasis readings (28) · the same day, its second: each row of the resting scene and

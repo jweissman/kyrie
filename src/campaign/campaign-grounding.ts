@@ -43,7 +43,7 @@ export class CampaignGrounding {
     if (CampaignGrounding.checking) { CampaignGrounding.check(this.offered(world, player, operators), id, found); }
     return found;
   }
-  // The oracle (test/one-action): each action asked for is also found in the whole list, and any that is not, or that
+  // The oracle (test/census-walks): each action asked for is also found in the whole list, and any that is not, or that
   // the list has and one did not find, is kept here.
   static checking = false;
   static readonly checked = { asked: 0, differ: [] as string[] };
