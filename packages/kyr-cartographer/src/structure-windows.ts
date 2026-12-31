@@ -15,7 +15,8 @@ export class StructureWindows {
   // How far off the next room must be for there to be air between.
   private static readonly air = 3;
   // What a window would be behind.
-  private static readonly tall: readonly StructureThing[] = ['shelf', 'hearth', 'rack', 'greatbed'];
+  private static readonly tall: readonly StructureThing[] = ['shelf', 'hearth', 'rack', 'greatbed', 'nestboxes', 'breadoven',
+    'dryingrack', 'phials', 'scrollrack', 'printingpress', 'vestments'];
   private static readonly dark: readonly StructureRoom['was'][] = ['store', 'gallery'];
   static of({ rooms, ways, fixtures, theme, breaches = [] }: Structure, floor: number): PlanWindow[] {
     const house = theme === 'manor';

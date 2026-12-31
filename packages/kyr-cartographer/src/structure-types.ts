@@ -71,6 +71,10 @@ export interface StructureMark {
 export type StructureThing = FixtureKind | 'tree' | 'cypress' | 'plant' | 'fir' | 'palm' | 'blossom' | 'willow' | 'oldtree'
   | 'hedge' | 'flowers' | 'lily' | 'koi' | 'rock' | 'fountain'
   | 'piano' | 'billiard' | 'sofa' | 'greatbed' | 'books' | 'candles' | 'lantern' | 'panel' | 'console' | 'tank'
+  | 'millstone' | 'sacks' | 'hay' | 'manger' | 'trough' | 'nestboxes' | 'handcart' | 'logs' | 'sawbench'
+  | 'bellows' | 'grindstone' | 'quintain' | 'shields' | 'well' | 'breadoven' | 'kneadingboard' | 'washstand'
+  | 'skep' | 'herbbed' | 'dryingrack' | 'alembic' | 'phials' | 'lectern' | 'writingdesk' | 'scrollrack'
+  | 'printingpress' | 'telescope' | 'sundial' | 'font' | 'vestments'
   | 'turbine' | 'machine' | 'pipe' | 'cage' | 'coffin'
   | 'greatthrone' | 'idol' | 'figure' | 'obelisk' | 'crystal' | 'iceform' | 'fallen' | 'bell' | 'orrery';
 // room: none, where it stands outside on the land.

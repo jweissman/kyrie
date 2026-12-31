@@ -5884,3 +5884,14 @@ Trade-off: a coarse wind has no eddies, and a leaf goes round a pillar only by b
 
 [The ask](architecture/mission-22/beta/asks/2026-12-31-shadows-and-fog.md). Adds to: DR-688, DR-690, DR-692. Rows: OR-14189, OR-14148,
 OR-14145.
+
+### DR-687 · The tools on a plan tell the work of the room · 2026-12-31 · active
+
+The owner, 31 December, asked for more depth in the library of map props. The mill has a runner stone with its furrows,
+the press a sheet under the screw, the observatory a telescope. A room asks for its own equipment first and then for
+the stores it has space for. These are furnishings. A find, a way or a person still needs a witness in the world.
+
+The trade is fewer places for common stores. The order and the choice are the room's in `data/generation/stands.json`
+and can be changed there.
+
+[The ask](architecture/mission-22/beta/asks/2026-12-31-map-props.md). Adds to DR-632 and DR-665.
