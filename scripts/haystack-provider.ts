@@ -54,6 +54,25 @@ class Provider {
     return 'open';
   }
 
+  // A met scenario with no row of its own is known by its capability and its title: 2,494 of 3,494 were left out for
+  // want of a number, and `hs readiness` called what they prove unstarted (OR-14103). One reworded is another pin.
+  static pin(capability: string, scenario: { id?: string; title: string }): string {
+    return scenario.id ?? `${capability}/${scenario.title.toLowerCase().replace(/['’]/g, '').replace(/[^a-z0-9]+/g, '-')
+      .replace(/^-|-$/g, '')}`;
+  }
+
+  // One claim written once for each file that proves a part of it (the played census is four) is one pin: it holds
+  // where all of them do.
+  static joined(all: Pin[]): Pin[] {
+    const out = new Map<string, Pin>();
+    for (const pin of all) {
+      const was = out.get(pin.id), detail = [...was?.detail ?? [], ...pin.detail ?? []];
+      out.set(pin.id, was ? { ...was, holds: was.holds && pin.holds, proofs: [...was.proofs, ...pin.proofs],
+        ...detail.length ? { detail } : {} } : pin);
+    }
+    return [...out.values()];
+  }
+
   static byId<T extends { id: string }>(values: T[]) {
     return [...values].sort((a, b) => (a.id < b.id ? -1 : a.id > b.id ? 1 : 0));
   }
@@ -64,7 +83,7 @@ class Provider {
   }
 }
 
-const items: Item[] = bronze.rows.map(row => {
+const rows: Item[] = bronze.rows.map(row => {
   const placed = FeatureMap.placed(row, mapCapabilities);
   return {
     id: row.id,
@@ -78,17 +97,22 @@ const items: Item[] = bronze.rows.map(row => {
   };
 });
 
+// What is built is delivered whether or not a row ever asked for it: hs counts what a capability has by its items.
+const delivered: Item[] = bronze.files.flatMap(file => file.scenarios.filter(s => FeatureFiles.met(s) && !s.id)
+  .map(s => ({ id: Provider.pin(file.capability, s), what: s.title, state: 'closed', kind: 'requirement',
+    capability: file.capability })));
+const items = [...rows, ...new Map(delivered.map(item => [item.id, item])).values()];
+
 const proofContext = {
   quarantine: FeatureCoverage.quarantined(RegisterTickets.root),
   runs: FeatureCoverage.recorded(RegisterTickets.root),
 };
-const identified = bronze.files.flatMap(file => file.scenarios
-  .filter(scenario => FeatureFiles.met(scenario) && scenario.id)
+const identified = bronze.files.flatMap(file => file.scenarios.filter(FeatureFiles.met)
   .map(scenario => ({ file, scenario })));
-const pins: Pin[] = identified.map(({ file, scenario }) => {
+const pins = Provider.joined(identified.map(({ file, scenario }): Pin => {
   const broken = FeatureCoverage.broken(RegisterTickets.root, scenario, proofContext);
   return {
-    id: scenario.id!,
+    id: Provider.pin(file.capability, scenario),
     capability: file.capability,
     claim: scenario.fields.Wanted ?? scenario.title,
     holds: !broken,
@@ -96,9 +120,7 @@ const pins: Pin[] = identified.map(({ file, scenario }) => {
       .map(p => ({ file: p.spec!, test: FeatureFiles.named(p) })),
     ...broken ? { detail: [broken] } : {},
   };
-});
-const met = bronze.files.flatMap(file => file.scenarios).filter(FeatureFiles.met).length;
-console.error(`native identity gap: ${met - pins.length} of ${met} met scenarios have no authored pin id`);
+}));
 
 // The wire format: stdout is exactly one JSON manifest; anything for people goes to stderr.
 const revision = Bun.spawnSync(["git", "rev-parse", "HEAD"]).stdout.toString().trim();
