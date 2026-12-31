@@ -74,6 +74,12 @@ describe('the sheet\'s menu', () => {
       return `${ask}: ${next.label}`;
     });
     expect(seen).toEqual(['Averil: Next: Brock', 'Brock: Next: Cole', 'Cole: Next: Dori', 'Dori: Next: Averil']);
+    // To one who has joined, it is the page their terms are on, as from anywhere else (OR-13997).
+    const party = frame.screen.party.map((m, i) => i === 1 ? { ...m,
+      terms: { who: m.id, said: '', waits: '', parts: '', wait: '', part: '' } } : m);
+    const joined = QuestionMenu.drawn({ ...frame, screen: { ...frame.screen, party } }, 'company', [],
+      { member: party[0]!.id, page: '', railless: true }).page!;
+    expect(joined.rows.at(-2)).toMatchObject({ label: 'Next: Brock', command: `view:hero:${party[1]!.id}` });
     // What was pushed from the first page is a page on; one alone has no such row, nor a page with the faces by it.
     const all = QuestionMenu.drawn(frame, 'company', [], { member: who, page: 'read', railless: true }).page!;
     expect(all.of).toBe('read');

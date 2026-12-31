@@ -85,10 +85,12 @@ export class SheetMenu {
       rows: shown.rows, rail: shown.rail,
       ...at.page === HeroPage.hub ? {} : { back: HeroPage.hub } };
   }
-  // The one after them in the company, the first after the last; none where there is no other.
+  // The one after them in the company, the first after the last; none where there is no other. One who has joined opens
+  // on the page their terms are on, as from anywhere else (OR-13997).
   private static next({ party }: Screen, m: MemberRow): Choice[] {
     const to = party[(party.indexOf(m) + 1) % party.length]!;
-    return to === m ? [] : [{ id: 'next', label: `Next: ${to.name}`, tone: 'way', command: `view:company:${to.id}` }];
+    return to === m ? [] : [{ id: 'next', label: `Next: ${to.name}`, tone: 'way',
+      command: `view:${to.terms ? 'hero' : 'company'}:${to.id}` }];
   }
   // A rehearsal asked for by its name is the display page's (HeroPage), and goes back to it.
   private static rehearsed(pages: Map<string, Omit<SheetPage, 'rail'>>, member: string): void {
