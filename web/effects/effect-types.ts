@@ -18,6 +18,9 @@ export interface Substance {
   // The light it casts on the floor: its colour; how far, in squares, from a size of one, and by the root of the size
   // from others, as a small fire lights more than its share; how strongly, and how much of that comes and goes.
   light?: { colour: Rgb; reach: number; bright: number; wavers: number };
+  // Its size to that of what it is seen with; and the least size it is drawn at, in the canvas's points, under which
+  // nothing of it would be seen but the cost.
+  broad?: number; least?: number;
   // Other substances seen with it, those behind it and those before it.
   behind?: readonly string[]; before?: readonly string[];
 }
@@ -26,8 +29,16 @@ export interface Substance {
 // ring so far out. flat: how tall it is to its width, for whatever lies on the floor.
 export interface Shape { long: number; from: number; to: number; flat: number; hollow?: number }
 
-// An effect at a place: at, in squares of the floor; size, its radius in squares; toward, in radians, for a long one.
-export interface Effect { key: string; at: Point; substance: string; shape: string; size: number; toward?: number }
+// A moment of an effect: its length in seconds; its size and its strength at the start and the end of it; goes, on its
+// way from where it began to where it lands.
+export interface Moment { seconds: number; size: Point; strong: Point; goes?: boolean }
+
+// An effect at a place: at, in squares of the floor; high, how far above it; size, its radius in squares; toward, in
+// radians, for a long one; strong, how much of it there is, from 0 to 1, which is the whole.
+export interface Effect {
+  key: string; at: Point; substance: string; shape: string; size: number; high?: number;
+  toward?: number; strong?: number;
+}
 
 // What a canvas shows: where the floor's first corner falls on it, its points to a square, and its size.
 export interface View { x: number; y: number; scale: number; wide: number; tall: number }

@@ -1,12 +1,15 @@
+import type { Cell, Layer } from './effect-plan';
 import { corners, effect, light } from './effect-shader';
-import type { Cell } from './effect-plan';
-import type { Box, Rgb } from './effect-types';
+import { FireLight } from './fire-light';
+import type { Box, Rgb, Substance, View } from './effect-types';
 
-type Told = Record<string, readonly number[]>;
 interface Program { made: WebGLProgram; at: Map<string, WebGLUniformLocation | null> }
+// A substance to be drawn wherever it is on the sheet, all at once: six corners to each place.
+interface Batch { what: Substance; lights: boolean; corners: number[] }
 
 // Makes the pictures of a frame on the graphics card, all on one sheet, each in a place of its own, from which the
-// canvas takes them one at a time in the order that it wants. Where there is no such card there are no pictures.
+// canvas takes them one at a time in the order that it wants. A substance is drawn once for all that burns of it, since
+// it is the number of times that the card is spoken to that costs. Where there is no such card there are no pictures.
 export class EffectPainter {
   // The sheet as the canvas takes it. It is copied once a frame, since each picture taken straight from the card's own
   // canvas would copy the whole of that again.
@@ -17,36 +20,93 @@ export class EffectPainter {
     premultipliedAlpha: true })!;
   private readonly programs = new Map<string, Program>();
   private static readonly wide = 1024;
-  constructor() {
-    this.sheet.addEventListener('webglcontextlost', e => { e.preventDefault(); this.programs.clear(); });
+  // How many of the canvas's points there are to one of the light's.
+  private static readonly coarse = 8;
+  // What each corner is told (effect-shader's attributes), four numbers each.
+  private static readonly each = ['place', 'shape', 'turn', 'own'];
+  constructor(private readonly light: FireLight) {
+    this.sheet.addEventListener('webglcontextlost', e => {
+      e.preventDefault(); this.programs.clear(); this.round = undefined;
+    });
   }
+  // How far each light goes every way about it, a row to each; the first is no light's.
+  private readonly rows = new Map<string, number>();
+  private known = '';
+  private round?: WebGLTexture;
   get able(): boolean { return !!this.gl && !this.gl.isContextLost(); }
-  // Where on the sheet each cell's picture is.
-  paint(cells: readonly Cell[]): Map<Cell, Box> {
-    const { gl } = this, { places, tall } = EffectPainter.places(cells);
-    if (this.sheet.width !== EffectPainter.wide || this.sheet.height < tall) {
-      [this.sheet.width, this.sheet.height] = [EffectPainter.wide, Math.ceil(tall / 256) * 256];
-    }
-    gl.disable(gl.SCISSOR_TEST);
+  // Where on the sheet each cell's picture is, and where the light of all of them is, for the whole of the view.
+  paint(cells: readonly Cell[], lights: readonly Cell[], view: View): { places: Map<Cell, Box>; lit: Box } {
+    const { gl } = this, { coarse, wide } = EffectPainter, by = Math.max(coarse, view.wide / wide);
+    const lit: Box = [0, 0, Math.ceil(view.wide / by), Math.ceil(view.tall / by)];
+    const { places, tall } = EffectPainter.places(cells, lit[3] + 2);
+    this.sized(tall);
     gl.clear(gl.COLOR_BUFFER_BIT);
-    for (const [cell, [x, y, w, h]] of places) {
-      gl.viewport(x, this.sheet.height - y - h, w, h);
-      this.told(cell.lights ? light : effect, cell.lights ? EffectPainter.light(cell) : EffectPainter.effect(cell));
-      gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
-    }
-    this.copied(tall);
-    return places;
-  }
-  private copied(tall: number): void {
-    const { width, height } = this.sheet;
-    if (this.taken.height !== height) { [this.taken.width, this.taken.height] = [width, height]; }
+    gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
+    gl.enable(gl.SCISSOR_TEST); gl.scissor(0, this.sheet.height - lit[3], lit[2], lit[3]);
+    this.cut(lights);
+    this.drawn(lights.map(c => {
+      const [l, t, r, b] = c.on.map(n => n / by) as unknown as Box;
+      return [c, [l, t, r - l, b - t]];
+    }), true);
+    gl.disable(gl.SCISSOR_TEST);
+    this.drawn([...places], false);
     this.on.globalCompositeOperation = 'copy';
-    this.on.drawImage(this.sheet, 0, 0, width, tall, 0, 0, width, tall);
+    this.on.drawImage(this.sheet, 0, 0, wide, tall, 0, 0, wide, tall);
+    this.spared(view, lit, by);
+    return { places, lit };
+  }
+  // Whatever stands is left as it is painted: the light is that of the floor, and would climb over their tops.
+  private spared({ x, y, scale }: View, [, , wide, tall]: Box, by: number): void {
+    const { on } = this, at = scale / by;
+    on.save();
+    on.beginPath(); on.rect(0, 0, wide, tall); on.clip();
+    on.globalCompositeOperation = 'destination-out';
+    on.beginPath();
+    for (const { drawn } of this.light.blocks?.all ?? []) {
+      for (const [i, [px, py]] of drawn.entries()) { on[i ? 'lineTo' : 'moveTo'](x / by + px * at, y / by + py * at); }
+      on.closePath();
+    }
+    on.fill();
+    on.restore();
+  }
+  // The rows are written again when a light has come, gone or moved.
+  private cut(lights: readonly Cell[]): void {
+    const { ways, most } = FireLight, all = lights.slice(0, most - 1).map(c => c.of);
+    const known = all.map(e => `${e.key}@${e.at.join()}`).join(' ');
+    if (known === this.known && this.round) { return; }
+    this.known = known;
+    this.rows.clear();
+    const rows = new Uint8Array(ways * most).fill(255);
+    for (const [i, of] of all.entries()) {
+      const round = this.light.round(of);
+      if (!round) { continue; }
+      this.rows.set(of.key, (i + 1.5) / most);
+      rows.set(round.map(n => n * 255), (i + 1) * ways);
+    }
+    this.written(rows, [ways, most]);
+  }
+  private written(rows: Uint8Array, [wide, tall]: readonly [number, number]): void {
+    const { gl } = this;
+    this.round ??= gl.createTexture()!;
+    gl.bindTexture(gl.TEXTURE_2D, this.round);
+    gl.texImage2D(gl.TEXTURE_2D, 0, gl.LUMINANCE, wide, tall, 0, gl.LUMINANCE, gl.UNSIGNED_BYTE, rows);
+    for (const [k, v] of [[gl.TEXTURE_MIN_FILTER, gl.NEAREST], [gl.TEXTURE_MAG_FILTER, gl.NEAREST],
+      [gl.TEXTURE_WRAP_S, gl.REPEAT], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE]] as const) {
+      gl.texParameteri(gl.TEXTURE_2D, k, v);
+    }
+  }
+  private sized(tall: number): void {
+    const { sheet, taken, gl } = this, { wide } = EffectPainter;
+    if (sheet.width !== wide || sheet.height < tall) {
+      [sheet.width, sheet.height] = [wide, Math.ceil(tall / 256) * 256];
+      [taken.width, taken.height] = [wide, sheet.height];
+    }
+    gl.viewport(0, 0, wide, sheet.height);
   }
   // In rows, the tallest first, each picture with a clear point about it.
-  private static places(cells: readonly Cell[]): { places: Map<Cell, Box>; tall: number } {
+  private static places(cells: readonly Cell[], top: number): { places: Map<Cell, Box>; tall: number } {
     const places = new Map<Cell, Box>();
-    let [x, y, row] = [0, 0, 0];
+    let [x, y, row] = [0, top, 0];
     for (const cell of [...cells].sort((a, b) => b.made[1] - a.made[1])) {
       const [w, h] = cell.made;
       if (x + w > EffectPainter.wide) { [x, y, row] = [0, y + row + 2, 0]; }
@@ -55,47 +115,76 @@ export class EffectPainter {
     }
     return { places, tall: y + row };
   }
-  private static part(c: Rgb): number[] { return c.map(n => n / 255); }
-  private static effect({ what, shape, of, own, up, within }: Cell): Told {
-    const { grain } = what, way = [Math.cos(of.toward ?? 0), Math.sin(of.toward ?? 0)];
-    return { box: within, colours: what.colours.flatMap(c => EffectPainter.part(c)), own, way,
-      shape: [shape.long, shape.from, shape.to, shape.hollow ?? 0],
-      starts: [what.starts ?? 0], body: [what.rises, what.widens, what.sways, shape.flat],
-      grain: [grain.size, grain.long, grain.ragged, up],
-      more: [grain.loose ?? 0, grain.sharp ?? 0, what.strong, what.hides] };
-  }
-  private static light({ what, own, up }: Cell): Told {
-    const { colour, bright, wavers } = what.light!;
-    return { box: [-1, -1, 1, 1], colour: EffectPainter.part(colour), own, how: [bright, wavers, up] };
-  }
-  private told(source: string, told: Told): void {
-    const { gl } = this, { made, at } = this.program(source);
-    gl.useProgram(made);
-    for (const [name, v] of Object.entries(told)) {
-      if (!at.has(name)) { at.set(name, gl.getUniformLocation(made, name)); }
-      const to = at.get(name)!;
-      if (name === 'colours') { gl.uniform3fv(to, v); }
-      else { [gl.uniform1fv, gl.uniform2fv, gl.uniform3fv, gl.uniform4fv][v.length - 1]!.call(gl, to, v); }
+  // The first layer of every cell, then the second of every one, each substance of them together.
+  private drawn(places: readonly (readonly [Cell, Box])[], lights: boolean): void {
+    for (let i = 0; places.some(([c]) => c.layers[i]); i++) {
+      const batches = new Map<string, Batch>();
+      for (const [cell, place] of places) {
+        const layer = cell.layers[i];
+        if (!layer) { continue; }
+        const batch = batches.get(layer.name) ?? { what: layer.what, lights, corners: [] };
+        batches.set(layer.name, batch);
+        this.corner(batch.corners, cell, layer, place);
+      }
+      for (const b of batches.values()) { this.batch(b); }
     }
   }
+  private corner(to: number[], { of, shape, within: [l, d, r, u] }: Cell, layer: Layer, [x, y, w, h]: Box): void {
+    const { broad, own, up } = layer, row = this.rows.get(of.key) ?? 0;
+    const { width, height } = this.sheet, [wx, wy] = [Math.cos(of.toward ?? 0), Math.sin(of.toward ?? 0)];
+    for (const [a, b] of [[0, 0], [1, 0], [0, 1], [0, 1], [1, 0], [1, 1]] as const) {
+      to.push((x + a * w) / width * 2 - 1, 1 - (y + b * h) / height * 2);
+      to.push((l + a * (r - l)) / broad, (u + b * (d - u)) / broad);
+      to.push(shape.long, shape.from, shape.to, shape.hollow ?? 0);
+      to.push(wx, wy, shape.flat, of.strong ?? 1, own[0], own[1], up, row);
+    }
+  }
+  private static part(c: Rgb): number[] { return c.map(n => n / 255); }
+  private batch({ what, lights, corners: all }: Batch): void {
+    const { gl } = this, { rises, widens, sways, starts = 0, grain, strong, hides } = what;
+    const program = this.program(lights ? light : effect);
+    gl.useProgram(program.made);
+    if (lights) {
+      gl.uniform4fv(this.at(program, 'light'), [...EffectPainter.part(what.light!.colour), 0]);
+      gl.uniform4fv(this.at(program, 'how'), [what.light!.bright, what.light!.wavers, 0, 0]);
+    } else {
+      gl.uniform3fv(this.at(program, 'colours'), what.colours.flatMap(c => EffectPainter.part(c)));
+      gl.uniform4fv(this.at(program, 'body'), [rises, widens, sways, starts]);
+      gl.uniform4fv(this.at(program, 'grain'), [grain.size, grain.long, grain.ragged, 0]);
+      gl.uniform4fv(this.at(program, 'more'), [grain.loose ?? 0, grain.sharp ?? 0, strong, hides]);
+    }
+    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(all), gl.STREAM_DRAW);
+    gl.drawArrays(gl.TRIANGLES, 0, all.length / (4 * EffectPainter.each.length));
+  }
+  private at({ made, at }: Program, name: string): WebGLUniformLocation | null {
+    if (!at.has(name)) { at.set(name, this.gl.getUniformLocation(made, name)); }
+    return at.get(name)!;
+  }
   private program(source: string): Program {
-    const has = this.programs.get(source);
+    const has = this.programs.get(source), { gl } = this, { each } = EffectPainter;
     if (has) { return has; }
-    const { gl } = this, made = gl.createProgram();
+    const made = gl.createProgram();
     for (const [kind, text] of [[gl.VERTEX_SHADER, corners], [gl.FRAGMENT_SHADER, source]] as const) {
       const shader = gl.createShader(kind)!;
       gl.shaderSource(shader, text); gl.compileShader(shader); gl.attachShader(made, shader);
     }
-    gl.bindAttribLocation(made, 0, 'corner');
+    for (const [i, name] of each.entries()) { gl.bindAttribLocation(made, i, name); }
     gl.linkProgram(made);
     if (!gl.getProgramParameter(made, gl.LINK_STATUS) && !gl.isContextLost()) {
-      throw new Error(`The effects' shader: ${gl.getAttachedShaders(made)!.map(s => gl.getShaderInfoLog(s)).join(' ')}`);
+      const said = gl.getAttachedShaders(made)!.map(s => gl.getShaderInfoLog(s));
+      throw new Error(`The effects' shader: ${said.join(' ')}`);
     }
-    gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
-    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
-    gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
+    if (!this.programs.size) { this.buffer(); }
     const program = { made, at: new Map() };
     this.programs.set(source, program);
     return program;
+  }
+  // The one buffer that every batch is told by.
+  private buffer(): void {
+    const { gl } = this, { each } = EffectPainter;
+    gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
+    for (const i of each.keys()) {
+      gl.enableVertexAttribArray(i); gl.vertexAttribPointer(i, 4, gl.FLOAT, false, each.length * 16, i * 16);
+    }
   }
 }
