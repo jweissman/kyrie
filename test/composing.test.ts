@@ -2,6 +2,8 @@ import { describe, expect, it } from 'bun:test';
 import type { Module } from 'kyr-lang';
 import { Campaign } from '../src/campaign/campaign';
 import type { Unasked } from '../src/campaign/composing';
+import { ComposedWorlds } from '../scripts/story-graph/composed-worlds';
+import { StoryGraph } from '../scripts/story-graph/story-graph';
 import { ComposedApart, type Written } from './support/composed-apart';
 
 const hearth = (more: string): Written => ({ exports: ['party', 'maud', 'hall', 'town', 'shire', 'stair'], kyr: `
@@ -29,7 +31,7 @@ interface Planted { first?: string; last?: string; asks?: Record<string, string[
 // What the world's own modules say of it joined.
 const said = ({ entities, objectives = [], initial }: Module) => ({ objectives: objectives.map(o => o.id),
   entities: entities.map(e => e.id).filter(id => /^(hearth|shed|loft)__/.test(id)), changes: initial.length });
-const asked = (unasked: Unasked[]) => unasked.map(({ by, role, entity }) => `${by}: ${role} ${entity}`);
+const asked = (unasked: readonly Unasked[]) => unasked.map(({ by, role, entity }) => `${by}: ${role} ${entity}`);
 const planted = (name: string, at: Planted) => ComposedApart.source(name, { hearth: hearth(at.first ?? ''), shed,
   loft: loft(at.last ?? '', at.asks ?? {}, at.who ?? 'hearth.maud') });
 
@@ -66,6 +68,11 @@ describe('a country composed with no game begun in it', () => {
     const { fold, game } = await both('able, of a later module', { asks: { who: ['able(who)'] }, who: 'shed.oswin' });
     expect(asked(fold.unasked)).toEqual(['loft: who shed__oswin']);
     expect(said(fold.module).entities).toContain('loft__attic');
-    expect(game()).rejects.toThrow('Unsatisfied requirement for role who: shed__oswin');
+    // And its graph lists it so, for whoever reads the graph.
+    const { source, path } = planted('able, of a later module', { asks: { who: ['able(who)'] }, who: 'shed.oswin' });
+    const world = await ComposedWorlds.begun({ scenario: path, seed: 'story' }, source);
+    expect(world.unasked).toEqual(fold.unasked);
+    expect(new StoryGraph(world).nodes.has('loft__attic')).toBe(true);
+    await expect(game()).rejects.toThrow('Unsatisfied requirement for role who: shed__oswin');
   });
 });

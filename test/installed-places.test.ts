@@ -27,8 +27,9 @@ describe('where an installed declaration is written', () => {
     expect(await at('far__ask_wagoner')).toEqual({ file: 'far/story.scene', line: lines[1]! });
   });
   it('is said of a finding of the story graph, and guessed, and said to be, only where no map knows', async () => {
-    const { campaign, files, written } = await ThreeWagoners.made(false), sources = new SourceFinder();
-    const found = new StoryChecks(new StoryGraph(ComposedWorlds.taken('three', campaign, 0))).all();
+    const { files, source, written } = await ThreeWagoners.made(false), sources = new SourceFinder();
+    const composed = await ComposedWorlds.begun({ scenario: ThreeWagoners.scenario, seed: 'story' }, source);
+    const found = new StoryChecks(new StoryGraph(composed)).all();
     expect(found.map(f => `${f.check} ${f.id}`)).toEqual(['act far__ask_wagoner']);
     const far = ThreeWagoners.line(files['far/story.scene']!, question);
     expect(await sources.of(found[0]!, [undefined, written])).toBe(`far/story.scene:${far}`);

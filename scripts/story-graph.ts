@@ -6,6 +6,8 @@
 //   bun scripts/story-graph.ts --lived [<trace>…]   kept traces (test/fixtures/traces) held to their worlds' graphs
 // What waits only on how a world was made, or on what a module not in it may bring, is counted, and named by --json.
 import '../src/boot/preload';
+import { ModuleWriter } from 'kyr-lang';
+import type { Unasked } from '../src/campaign/composing';
 import { ComposedWorlds, type ComposedWorld } from './story-graph/composed-worlds';
 import { LivedReport } from './story-graph/lived-report';
 import { SourceFinder } from './story-graph/source-finder';
@@ -34,8 +36,14 @@ class StoryGraphReport {
     this.tally.add(world.module, found); this.written.push(world.written);
     this.worlds.push({ world: world.name, nodes: graph.nodes.size, edges: graph.edges.length, kinds,
       // Searches left unfinished, past which something reached may have been missed: none, where a finding is to stand.
-      cut: graph.reaching.solver.cut, composedMs: Math.round(world.ms), graphMs: Math.round(made - began),
+      cut: graph.reaching.solver.cut,
+      // Not in it, or in it on a condition nobody has asked: only a game asks, as each comes in.
+      awaited: world.awaited.length, unasked: world.unasked.map(StoryGraphReport.condition),
+      composedMs: Math.round(world.ms), graphMs: Math.round(made - began),
       checksMs: Math.round(performance.now() - made) });
+  }
+  private static condition(this: void, { by, role, entity, asks }: Unasked): string {
+    return `${by} comes in only where its ${role}, ${entity}, is found to be so as it does: ${ModuleWriter.predicate(asks)}`;
   }
   private json(): void { console.log(JSON.stringify({ worlds: this.worlds, findings: this.tally.all() }, null, 1)); }
   private async say(): Promise<void> {

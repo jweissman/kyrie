@@ -1,6 +1,4 @@
-import type { Module } from 'kyr-lang';
-import { Composing, type Step, type Unasked } from '../../src/campaign/composing';
-import { ModuleBundle } from '../../src/campaign/module-bundle';
+import { Composing, type Composed } from '../../src/campaign/composing';
 import { NodeBundleSource } from '../../src/campaign/node-bundle-source';
 import { OverlayBundleSource } from '../../src/campaign/overlay-bundle-source';
 import { Content } from '../../src/content';
@@ -31,14 +29,7 @@ export class ComposedApart {
     const source = new OverlayBundleSource(NodeBundleSource.shared, files);
     return { source, path: source.resolve(`${dir}/x.campaign.json`) };
   }
-  static async of({ source, path }: { source: OverlayBundleSource; path: string }, seed: string):
-    Promise<{ module: Module; unasked: Unasked[] }> {
-    const vocabulary = Content.vocabulary(), manifest = await ModuleBundle.campaign(path, source, vocabulary, seed);
-    const [first, ...rest] = manifest.modules, { canon, party } = manifest;
-    const composing = new Composing({ seed, source, vocabulary, canon, party });
-    const joined: Step[][] = [await composing.first(first!)];
-    for (const request of rest) { joined.push(await composing.next(request)); }
-    const steps = joined.flat();
-    return { module: steps.at(-1)!.module, unasked: steps.flatMap(s => s.unasked) };
+  static of({ source, path }: { source: OverlayBundleSource; path: string }, seed: string): Promise<Composed> {
+    return Composing.whole({ path, seed, source, vocabulary: Content.vocabulary() });
   }
 }

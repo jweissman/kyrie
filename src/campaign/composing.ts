@@ -8,6 +8,7 @@ import { ModuleBundle, type BundleRequest, type CampaignManifest } from './modul
 import { ModuleInstallations } from './module-installations';
 import type { ModuleDraft } from './module-namespace';
 import type { OwedChecks } from './owed-checks';
+import { StoryCasts } from './story-casts';
 import { VenturingSurveys } from './venturing-surveys';
 
 // What a role a module fills asks of whoever fills it, as the module would come in: said here, and asked by nobody yet.
@@ -19,6 +20,11 @@ export interface Unasked {
 export interface Step extends Declared {
   readonly request: BundleRequest; readonly draft: ModuleDraft; readonly vocabulary: VocabularyContext;
   readonly surveyed: readonly Change[]; readonly unasked: readonly Unasked[];
+}
+// A country composed whole: its last step's declarations, every step in order, what their roles have still to ask, and
+// the stories that wait for something to happen before they come in (AwaitedStagings), which are not in it.
+export interface Composed extends Declared {
+  readonly steps: readonly Step[]; readonly unasked: readonly Unasked[]; readonly awaited: readonly BundleRequest[];
 }
 interface At {
   seed: string; source: BundleSource; vocabulary: VocabularyContext; canon?: false; names?: string[];
@@ -36,6 +42,25 @@ export class Composing {
     if (!country) { return; }
     this.last = { module: country.module, definition: country.tickState.definition };
     at.vocabulary = country.vocabulary;
+  }
+  // The whole of a campaign's country, by its manifest, nothing of it held back: the modules a game of it is begun
+  // with, in the same order, its stories' people drawn apart as they are there (StoryCasts).
+  static async whole({ path, seed, source, vocabulary, party }: Pick<At, 'seed' | 'source' | 'vocabulary' | 'party'>
+    & { path: string }): Promise<Composed> {
+    const manifest = await ModuleBundle.campaign(path, source, vocabulary, seed), modules = [...manifest.modules];
+    const names = await StoryCasts.drawApart(modules, { seed, source, among: manifest.names });
+    const who = party ?? manifest.party;
+    const composing = new Composing({ seed, source, vocabulary, canon: manifest.canon, names, party: who });
+    const canon = await composing.canon(), joined = [canon ? [canon] : []];
+    for (const [i, request] of modules.entries()) {
+      if (request.head && modules[i - 1]?.head) { continue; }
+      joined.push(!i ? await composing.first(request) : await composing.next(request.head ? HeadDrafts.request(modules)
+        : { ...request, ...who ? { chosen: who } : {} }));
+    }
+    const steps = joined.flat(), { module, definition, budget } = steps.at(-1)!;
+    CanonInstall.named({ module }, manifest);
+    return { module, definition, budget, steps, unasked: steps.flatMap(s => s.unasked),
+      awaited: steps.flatMap(s => s.draft.staged?.filter(r => r.awaits) ?? []) };
   }
   private get canonless(): boolean { return this.at.canon === false; }
   // The canon, before all else, where there is one.
