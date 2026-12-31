@@ -102,15 +102,22 @@ export class Raised {
   }
   private lighten(y: number): void {
     const { light, lit, wallLit, of: { sheet: { wide, open, stone: { air, lamp } }, shade, land, things: { paint },
-      walls: { far: { at: far } } } } = this, { lantern } = Raised;
+      walls: { high, far: { at: far } } } } = this, { lantern } = Raised;
     const [a, b, c, d] = [light.lamps.read(y), light.here.read(y), light.wallLamps.read(y), light.wallHere.read(y)];
-    const moon = this.moon?.read(y), { colour } = Moonlight;
+    const moon = this.moon?.read(y), { colour } = Moonlight, { at: floor } = open, { at: cast } = shade.cast,
+      { band } = this;
     for (let x = 0, s = y * wide; x < wide; x++, s++) {
-      if (far[s]! > this.band && !open.at[s] && !(land && paint[s * 4 + 3])) { continue; }
-      const dark = 1 - 0.6 * shade.cast.at[s]!;
+      // The floor has its own light, a wall what comes to it, and a thing the more of the two.
+      const thing = paint[s * 4 + 3]! > 0.5, under = floor[s]! > 0;
+      if (!under && !high[s] && far[s]! > band && !(land && thing)) { continue; }
+      if (under || thing) {
+        const dark = 1 - 0.6 * cast[s]!, night = moon ? moon[x]! : 0;
+        for (let i = 0, p = x * 3; i < 3; i++, p++) {
+          lit[p] = Raised.eased(air[i]! * dark + a[x]! * lamp[i]! + b[x]! * lantern[i]! + night * colour[i]!);
+        }
+      }
+      if (under && !thing && !high[s]) { continue; }
       for (let i = 0, p = x * 3; i < 3; i++, p++) {
-        lit[p] = Raised.eased(air[i]! * dark + a[x]! * lamp[i]! + b[x]! * lantern[i]!
-          + (moon ? moon[x]! * colour[i]! : 0));
         wallLit[p] = Raised.eased(air[i]! + c[x]! * lamp[i]! + d[x]! * lantern[i]!);
       }
     }

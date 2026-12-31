@@ -38,17 +38,19 @@ export class Land {
     const grains = [Grain.of(u * 4, 17), Grain.of(u, 18), Grain.of(u / 4, 19), Grain.of(u * 0.7, 20),
       Grain.of(u * 2, 21)];
     this.rows = grains.map(() => sheet.row());
-    for (let y = 0, s = 0; y < tall; y++) {
+    for (let y = 0; y < tall; y++) {
       for (const [i, grain] of grains.entries()) { grain.read(y, this.rows[i]!); }
-      const off = far.read(y);
-      for (let x = 0; x < wide; x++, s++) {
-        if (open.at[s]! >= 1) { continue; }
-        const near = 1 - (off[x]! / 4 - 1) / 7;
-        if (near <= 0) { continue; }
-        this.solid[s] = Math.min(1, near) ** 1.35 * (seen ? this.out(x, y, seen) : 1);
-        if (!this.solid[s]) { continue; }
-        this.point(s * 3, x, y);
-      }
+      this.row(y, far.read(y), open.at);
+    }
+  }
+  // One row of it. off: how far from the building each point is.
+  private row(y: number, off: Float32Array, open: Float32Array): void {
+    const { solid, sheet: { plan: { shapes } } } = this, seen = shapes!.seen;
+    for (let x = 0, s = y * off.length; x < off.length; x++, s++) {
+      const near = 1 - (off[x]! / 4 - 1) / 7;
+      if (near <= 0 || open[s]! >= 1) { continue; }
+      const much = (near >= 1 ? 1 : near ** 1.35) * (seen ? this.out(x, y, seen) : 1);
+      if (much > 0) { solid[s] = much; this.point(s * 3, x, y); }
     }
   }
   // How much of a point is seen out of any of some doors.

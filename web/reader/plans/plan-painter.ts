@@ -1,4 +1,4 @@
-import type { PlanAsk, PlanPainting } from './plans-main';
+import type { PlanAsk, PlanPainting, PlanWord } from './plans-main';
 
 type Paint = (ask: PlanAsk) => PlanPainting;
 
@@ -17,14 +17,17 @@ export class PlanPainter {
     return this.dropped.bind(this, ask);
   }
   private static dropped(ask: PlanAsk): void { if (this.waiting?.ask === ask) { this.waiting = undefined; } }
-  private static beside(ask: PlanAsk): void {
+  // The painter begun before anything is asked of it, where a floor may be opened soon: it learns its work while nobody
+  // waits (PlanWarm). Where there can be no worker, nothing is done: the page would wait for it.
+  static ready(): void { if (!this.worker && !this.here() && location.protocol !== 'file:') { this.beside('ready'); } }
+  private static beside(word: PlanWord): void {
     try {
       if (!this.worker) {
         this.worker = new Worker(this.script);
         this.worker.onmessage = PlanPainter.heard;
         this.worker.onerror = PlanPainter.failed;
       }
-      this.worker.postMessage(ask);
+      this.worker.postMessage(word);
     } catch { this.fetched(); }
   }
   private static heard(this: void, { data }: MessageEvent<PlanPainting>): void { PlanPainter.given(data); }

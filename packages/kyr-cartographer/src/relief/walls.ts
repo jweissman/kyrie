@@ -23,22 +23,28 @@ export class Walls {
     const thick = Math.max(2, unit * wall.thick), top = unit * wall.tall, band = new Field(wide, tall),
       set = new Field(wide, tall);
     this.sides(within, Math.floor(thick * 2.2) + 1, Math.floor(thick) + 1);
-    const deep = new Uint8Array(wide * tall);
-    for (let s = 0; s < deep.length; s++) { deep[s] = this.far.at[s]! > thick ? 1 : 0; }
-    Walls.closed(deep, wide, Math.floor(thick * 1.4));
-    for (let s = 0; s < band.at.length; s++) {
-      if (this.far.at[s]! > 0 && !deep[s]) { band.at[s] = 1; set.at[s] = this.before[s] ? top * Walls.cut : top; }
-    }
+    this.banded(thick, top, band.at, set.at);
     const share = Walls.eased(band, unit, from), sum = Walls.eased(set, unit, from);
-    for (let y = 0, s = 0; y < tall; y++) {
-      const [much, all] = [share.read(y), sum.read(y)];
-      for (let x = 0; x < wide; x++, s++) {
-        if (!band.at[s]) { this.before[s] = 0; continue; }
-        if (open.at[s]! > 0.5) { this.before[s] = 0; continue; }
-        this.high[s] = Math.round(Math.min(top, Math.max(top * Walls.cut, all[x]! / (much[x]! + 0.001))));
-      }
-    }
+    for (let y = 0; y < tall; y++) { this.stood(y * wide, top, [share.read(y), sum.read(y)], [band.at, open.at]); }
     if (wall.worn || sheet.broken) { this.fallen(sheet); }
+  }
+  // Where there is wall, and how high it would stand if it were not eased from the one height to the other.
+  private banded(thick: number, top: number, ...[band, set]: [band: Float32Array, set: Float32Array]): void {
+    const { far: { at: far, wide }, before } = this, deep = new Uint8Array(far.length);
+    for (let s = 0; s < deep.length; s++) { deep[s] = far[s]! > thick ? 1 : 0; }
+    Walls.closed(deep, wide, Math.floor(thick * 1.4));
+    for (let s = 0; s < deep.length; s++) {
+      if (far[s]! > 0 && !deep[s]) { band[s] = 1; set[s] = before[s] ? top * Walls.cut : top; }
+    }
+  }
+  // One row of it as it stands.
+  private stood(from: number, top: number, [much, all]: readonly [Float32Array, Float32Array],
+    [band, open]: readonly [Float32Array, Float32Array]): void {
+    const { high, before } = this, least = top * Walls.cut;
+    for (let x = 0, s = from; x < much.length; x++, s++) {
+      if (!band[s] || open[s]! > 0.5) { before[s] = 0; continue; }
+      high[s] = Math.round(Math.min(top, Math.max(least, all[x]! / (much[x]! + 0.001))));
+    }
   }
   // What age or an event has brought down of them. A line of stones is left everywhere: what looks open is.
   private fallen({ wall: { worn, tall: top }, broken, unit, wide, tall }: Sheet): void {
@@ -74,18 +80,18 @@ export class Walls {
   }
   // Which points have floor over them on the page and none under them, looked for so many points up and down.
   private sides({ at, wide, tall }: Field, up: number, down: number): void {
-    const since = new Int32Array(wide).fill(up + 1);
+    const since = new Int32Array(wide).fill(up + 1), { before } = this;
     for (let y = 0, s = 0; y < tall; y++) {
       for (let x = 0; x < wide; x++, s++) {
         since[x] = at[s]! > 0.5 ? 0 : since[x]! + 1;
-        this.before[s] = since[x]! > 0 && since[x]! <= up ? 1 : 0;
+        before[s] = since[x]! > 0 && since[x]! <= up ? 1 : 0;
       }
     }
     since.fill(down + 1);
     for (let y = tall - 1, s = wide * tall - 1; y >= 0; y--) {
       for (let x = wide - 1; x >= 0; x--, s--) {
         since[x] = at[s]! > 0.5 ? 0 : since[x]! + 1;
-        if (since[x]! <= down) { this.before[s] = 0; }
+        if (since[x]! <= down) { before[s] = 0; }
       }
     }
   }

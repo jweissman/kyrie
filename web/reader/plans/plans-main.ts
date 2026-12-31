@@ -1,7 +1,10 @@
 import { PlanRelief, type FloorPlan, type Picture } from 'kyr-cartographer';
+import { PlanWarm } from './plan-warm';
 
 // What is asked of the painter of floors, and what it answers. key: the same for the same floor drawn.
 export interface PlanAsk { id: number; key: string; plan: FloorPlan; unit: number; here: string }
+// 'ready': nothing is asked yet, but soon will be.
+export type PlanWord = PlanAsk | 'ready';
 export interface PlanPainting extends Picture { id: number }
 
 // The painter of floors (PlanPainter), a script by itself beside the page's: run in a worker, so that nothing the page
@@ -17,9 +20,16 @@ class PlansMain {
     return { id, ...PlansMain.last.relief.picture(here) };
   }
   // Of several asked while one was painted, the last alone is painted.
-  static hear(this: void, { data }: MessageEvent<PlanAsk>): void {
+  static hear(this: void, { data }: MessageEvent<PlanWord>): void {
+    if (data === 'ready') { PlansMain.warm(0); return; }
     if (!PlansMain.asked) { setTimeout(PlansMain.answer, 0); }
     PlansMain.asked = data;
+  }
+  // One at a time, so that a floor asked for meanwhile is painted before the next; and no more once one has been.
+  private static warm(done: number): void {
+    if (done >= PlanWarm.times || PlansMain.last || PlansMain.asked) { return; }
+    PlanWarm.paint(done);
+    setTimeout(() => { PlansMain.warm(done + 1); }, 0);
   }
   private static answer(this: void): void {
     const ask = PlansMain.asked!;
