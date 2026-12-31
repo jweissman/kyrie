@@ -1,0 +1,124 @@
+Module tide_bell "The bell at the turn of the water" {
+  // ── The keeper ─────────────────────────────────────────────────────────────────────────────────────────────────
+  Person annis "Annis Tarrow" at names {
+    Role "the keeper of the temple, a small old woman with a mallet through her belt". Ancestry human. Background caretaker. Peaceable. Pronouns she. Manner stoic.
+    Greets "An old woman is brushing stone dust off the wall with the side of her hand. 'You will have to speak up,' says Annis Tarrow. 'I have lived under that bell for fifty years.'".
+    Greets again "Annis Tarrow turns her better ear to you.".
+  }
+  Entity silent: fact "The bell of the temple in the creeks has been silent for nine nights, and the fog has not lifted off the flats.".
+  Entity one_out: fact "One boat was out on the flats the night the bell stopped. Nobody has said whose it was.".
+  Initially Assert established(silent). Initially Assert established(night_light).
+  Topic bell_talk with annis "Ask Annis Tarrow why the bell is silent" when not wasRung() once {
+    Says "'It is not rung. It rings,' says Annis Tarrow. 'The water comes in under it and lifts a float, and down comes the hammer. It has done that twice a day for three hundred years, and boats come home by it. Then the great causeway went down in the night, and the water does not come in.'".
+    On discuss { Assert knows(actor, silent). }
+  }
+  Topic blank_talk with annis "Ask Annis Tarrow about the stone with no name on it" when not wasRung() once {
+    Says "'There was a boat out, the night it stopped,' says Annis Tarrow. 'I heard him go by, whistling. So I have smoothed a place. I have not cut it. I do not know who he is, and it would be a hard thing to have cut it and be wrong.'".
+    On discuss { Assert knows(actor, one_out). }
+  }
+  Topic hand_talk with annis "Ask Annis Tarrow whether the bell can be swung by hand" when state(stones, choked) and not wasRung() once {
+    Says "'At two, and for as long as you can stand it,' says Annis Tarrow. 'Never at another hour. Rung early, it brings them in over the bars while there is no water on the bars. I am too light to move it. I have tried every night.'".
+    On discuss { Assert knows(actor, by_hand). Assert knows(actor, hours). }
+  }
+  Topic who_talk with annis "Tell Annis Tarrow about the iron bar" when knows(actor, confessed) once {
+    Says "She looks at the smooth place on the wall for some time. 'Then I know what name I was leaving room for,' says Annis Tarrow. 'And he has sat across the water from me with a lamp in his window, and let me sharpen the chisel.' She puts the mallet back in her belt. 'Tell him that there is soup.'".
+    On discuss { Assert forgiven(slape). Increase standingWith(annis, actor) by 1. }
+  }
+  Topic after_talk with annis "Ask Annis Tarrow what she will do with the smooth place" when wasRung() once {
+    Says "'Leave it,' says Annis Tarrow. 'I should like there to be one.' She gives you something wrapped in a leaf of the old book. 'That was in the float, when I was a girl. The sea put it there. I have been wondering for fifty years who it was for.'".
+    On discuss { Assert knows(actor, pearl_given). Give tide_pearl to actor. Increase standingWith(annis, actor) by 1. }
+  }
+  Entity pearl_given: fact "The keeper of the creeks gave away the pearl that the sea had left in the float.".
+  Kind tide_pearl "the pearl from the float" is treasure worth 90 weighing 0 described "A pearl the colour of the sky before rain, as big as the end of a thumb.".
+
+  // ── The man in the boat-house ──────────────────────────────────────────────────────────────────────────────────
+  Person slape "Corin Slape" at boathouse {
+    Role "a salvager, with nine days' beard and a lamp that he keeps by the window". Ancestry human. Calling thief. Level 2. Peaceable. Pronouns he. Manner proud.
+    Greets "A man is trimming a lamp in the window that looks out over the flats. He does not turn round until he has finished. 'Mind the bales,' says Corin Slape. 'They are not mine.'".
+    Greets again "Corin Slape nods to you, and goes on listening.".
+  }
+  Entity night_light: fact "A lamp is lit all night in a window low down in the creeks, where nobody has ever kept a light.".
+  Relation forgiven(group). Relation helps(group).
+  Topic goods_talk with slape "Ask Corin Slape whose the bales are" when not wasRung() once {
+    Says "'Whoever's they were,' says Corin Slape. 'A boat goes on the bar, and what is in her comes ashore, and I pick it up. There is no law against picking things up.' He does not look at them.".
+  }
+  Topic lamp_talk with slape "Ask Corin Slape who the lamp is for" when not wasRung() once {
+    Says "'It is so that I can see,' says Corin Slape. He is holding it up to the window, and he has his back to the room.".
+  }
+  Thing bar "the iron bar in the corner" at boathouse {
+    State unread "An iron bar as long as a man is standing in the corner behind the nets.".
+    State read "The iron bar stands in the corner. Its claw is white with stone.".
+    Change look "Look at the iron bar in the corner" from unread to read.
+  }
+  Entity bar_white: fact "The iron bar in the boat-house has white stone dust in its claw. The temple is the only white stone for miles.".
+  Observe bar_learned at boathouse of bar as reading when state(bar, read) "The shaft is rusty, and the claw is bright. White dust is packed into the angle of it. There is no white stone here but the temple's." teaches bar_white.
+  Discovery meant "Corin Slape took out the stone that locked the great causeway, so that the bell would be silent and boats would go on the bar.".
+  Inference meant from levered and bar_white "Put the scratches and the iron bar together" says "The bar would fit the scratches. He took the stone out, and the causeway fell, and the bell stopped. A boat that cannot hear the bell goes on the bar. And he picks things up.".
+  Entity confessed: fact "Corin Slape silenced the bell for the sake of one night's wrecking, and his brother Wat was out on the flats that night.".
+  Topic confession with slape "Tell Corin Slape about the scratches and the iron bar" when knows(actor, meant) and not wasRung() once {
+    Says "He puts the lamp down, and then he picks it up again. 'It was to be one night,' says Corin Slape. 'Wat went out before dark to lift the nets. An hour, he said. I waited two, and I thought that he had come in by the other side. So I took out the stone.' He turns up the wick. 'That is nine nights ago. He would see this from a quarter of a mile, if he were a quarter of a mile off.'".
+    On discuss { Assert knows(actor, confessed). }
+  }
+  Topic asks_help with slape "Ask Corin Slape to help you clear the creek" when knows(actor, confessed) and state(stones, choked) and not helps(slape) once {
+    Says "'I have been out there every low water,' says Corin Slape. 'It wants two. There was nobody that I could ask.' He sets the lamp straight in the window, and takes down the rope.".
+    On discuss { Assert helps(slape). Retract at(slape, boathouse). Assert at(slape, hall). }
+  }
+  Topic soup with slape "Tell Corin Slape that there is soup" when forgiven(slape) once {
+    Says "He laughs, and it turns into something else, and he puts his sleeve over his face. 'She will be able to tell what I have done,' says Corin Slape. 'She can always tell.' He waits for you to say that she has not, and you do not say it. 'And there is soup,' he says.".
+    On discuss { Increase standingWith(slape, actor) by 1. }
+  }
+  Action shift_two "Clear the creek with Corin Slape" at hall {
+    Requires shiftable() and helps(slape) and at(slape, hall) and able(slape).
+    Time 30 minutes.
+    On success { Retract state(stones, choked). Assert state(stones, clear). }
+    Result "He knows which stone is holding the others. He goes under for it, twice, and the second time it comes. You take one end, and he takes the other.".
+  }
+
+  // ── The man on the flats ───────────────────────────────────────────────────────────────────────────────────────
+  Person wat "Wat Slape" nowhere {
+    Role "a fisherman, grey with salt, with a net round his shoulders for a cloak". Ancestry human. Background laborer. Peaceable. Pronouns he. Manner compassionate.
+    Greets "'It was on the wrong side,' says Wat Slape. 'All this time I had it in my head that the bell was on my left.' He has your hand in both of his, and has not noticed.".
+    Greets again "Wat Slape smiles at you. He is sitting very close to the brazier.".
+  }
+  Rule comes_home within house when ringing() and not wasRung() and able(slape) and at(slape, ?q) once
+    says "It goes on for a long time. When it stops, somebody is shouting far out on the flats, and the shout comes again, nearer. A flat boat slides in under the landing steps. Corin Slape has come through the water to his neck to get there, and he is holding on to the side of it with both hands." {
+    Assert wasRung(). Assert at(wat, landing).
+    Retract at(slape, ?q). Assert at(slape, landing).
+  }
+  Rule comes_home_alone within house when ringing() and not wasRung() and not able(slape) once
+    says "It goes on for a long time. When it stops, somebody is shouting far out on the flats, and the shout comes again, nearer. A flat boat slides in under the landing steps, and a man in it puts up his hand to the light." {
+    Assert wasRung(). Assert at(wat, landing).
+  }
+  Topic flats with wat "Ask Wat Slape how he lived" when true once {
+    Says "'There is a hump on the far bar that never goes under,' says Wat Slape. 'It is about as big as a cart. I had what was in the nets, and it rained. I could hear water on every side, and I could not tell which was the sea.' He listens. 'You do not know how quiet it is, until something rings.'".
+  }
+  Topic lamp_told with wat "Tell Wat Slape about the lamp in the window" when at(slape, landing) once {
+    Says "'I saw it,' says Wat Slape. 'The first night and the fourth. I took it for a wrecker's light, and kept away from it.' Neither of the brothers says anything after that for a good while.".
+  }
+  Topic bales_back with slape "Ask Corin Slape what will become of the bales" when wasRung() once {
+    Says "'They have marks on them,' says Corin Slape. 'So they can be taken back. It will be a long summer.' He nods across at the broken causeway. 'That first. She says that I am to do it in the winter as well, if it takes the winter.'".
+    On discuss { Assert knows(actor, slapes_mending). }
+  }
+  Entity slapes_mending: fact "The brothers Slape are building the great causeway up again, stone by stone, at every low water.".
+
+  // Three days after, it is whole, whoever is there to see it, and the creek under it is clear.
+  Measure rungOn().
+  Rule marked when wasRung() and rungOn() == 0 { Set rungOn() to day(clock). }
+  Rule mended when wasRung() and rungOn() > 0 and day(clock) >= rungOn() + 3 and state(great_way_shut, fallen) {
+    Assert state(great_way_shut, open). Assert state(broken_end, whole). Assert state(stones, clear). }
+
+  // ── What brings a company here, and what it can do ─────────────────────────────────────────────────────────────
+  Objective go when knows(party, silent) and not been(party, landing) until been(party, landing) toward outside "Find out why the bell in the creeks is silent.".
+  Objective ask when been(party, landing) and not wasRung() until knows(party, one_out) toward annis "Ask the keeper of the creeks about her bell.".
+  Objective ring when knows(party, one_out) and state(stones, choked) and not wasRung() until state(stones, clear) toward hall "Clear the creek that fills the bell's pool, while the water is down.".
+  Objective hear when state(stones, clear) and not wasRung() until wasRung() toward landing "Wait in the creeks until the bell rings.".
+  Topic teller_after with near "Tell {near} about the bell in the creeks" when wasRung() once {
+    Says "'I know,' says {near}. 'I was lying awake. I had got so used to there being nothing. I woke the children up to hear it.'".
+    On discuss { Increase standingWith(near, actor) by 1. }
+  }
+  // Heard of in the next town, as it ended.
+  Entity bell_known: fact "The bell in the creeks rings at every high water again, and Wat Slape, who was lost out on the flats, came home by it.".
+  Entity slape_down: fact "Somebody has killed Corin Slape in the temple in the creeks. He was waiting there for his brother.".
+  Rule bell_known_out when wasRung() and not dead(slape) { Assert noised(bell_known, outside, inn_talk). Assert ownWords(near, bell_known). }
+  Rule slape_down_out when dead(slape) { Assert noised(slape_down, outside, inn_talk). }
+}

@@ -1,0 +1,149 @@
+Module smiths_beat "The hammer in the mountain" {
+  Description "A forge in the heart of a mountain has gone on beating by itself since its last smith died, and it is slowing.".
+  Entity party: group "Your company".
+  Place land "The wild it stands in" is wilderness.
+  Place outside "The mountain's foot" is room outdoors.
+  Entity near: group "Somebody of the nearest town".
+
+  // The forge: its rooms and the bridges between them are its record's (data/structures/forge.json), which its plan is
+  // drawn from. Everything in it goes by way of a floor that turns over the fire: it stands square to the halls or
+  // square to the shops, and never to both. So it is gone through by working it.
+  Place house "the forge in the mountain" is site within land.
+
+  // ── The floor that turns ───────────────────────────────────────────────────────────────────────────────────────
+  Observe square_halls at turning_floor as sign when state(gate_gap, joined) "The floor stands square to the halls. A lever as tall as you are leans toward the north.".
+  Observe square_shops at turning_floor as sign when state(gate_gap, apart) "The floor stands square to the shops. The lever leans toward the corner.".
+  Thing gate_gap "the fire before the gate hall" on gate_way is scenery { State joined "". State apart blocking "". }
+  Thing store_gap "the fire before the metal store" on store_way is scenery { State joined "". State apart blocking "". }
+  Thing masters_gap "the fire before the master's hall" on masters_way is scenery { State joined "". State apart blocking "". }
+  Thing smiths_gap "the fire before the smiths' hall" on smiths_way is scenery { State joined "". State apart blocking "". }
+  Thing bellows_gap "the fire before the bellows shop" on bellows_way is scenery { State apart blocking "". State joined "". }
+  Thing casting_gap "the fire before the casting shop" on casting_way is scenery { State apart blocking "". State joined "". }
+  Thing hammer_gap "the fire before the hammer shop" on hammer_way is scenery { State apart blocking "". State joined "". }
+  Thing cooling_gap "the fire before the cooling shop" on cooling_way is scenery { State apart blocking "". State joined "". }
+  Action to_shops "Pull the lever, and turn the floor to the shops" at turning_floor {
+    Requires state(bellows_gap, apart).
+    Time 2 minutes.
+    On success {
+      Retract state(bellows_gap, apart). Assert state(bellows_gap, joined).
+      Retract state(casting_gap, apart). Assert state(casting_gap, joined).
+      Retract state(hammer_gap, apart). Assert state(hammer_gap, joined).
+      Retract state(cooling_gap, apart). Assert state(cooling_gap, joined).
+      Retract state(gate_gap, joined). Assert state(gate_gap, apart).
+      Retract state(store_gap, joined). Assert state(store_gap, apart).
+      Retract state(masters_gap, joined). Assert state(masters_gap, apart).
+      Retract state(smiths_gap, joined). Assert state(smiths_gap, apart).
+    }
+    Result "The floor goes round an eighth of a turn with you on it, over the fire. The bridges to the halls swing away, and four others come up to the edge.".
+  }
+  Action to_halls "Pull the lever, and turn the floor to the halls" at turning_floor {
+    Requires state(gate_gap, apart).
+    Time 2 minutes.
+    On success {
+      Retract state(gate_gap, apart). Assert state(gate_gap, joined).
+      Retract state(store_gap, apart). Assert state(store_gap, joined).
+      Retract state(masters_gap, apart). Assert state(masters_gap, joined).
+      Retract state(smiths_gap, apart). Assert state(smiths_gap, joined).
+      Retract state(bellows_gap, joined). Assert state(bellows_gap, apart).
+      Retract state(casting_gap, joined). Assert state(casting_gap, apart).
+      Retract state(hammer_gap, joined). Assert state(hammer_gap, apart).
+      Retract state(cooling_gap, joined). Assert state(cooling_gap, apart).
+    }
+    Result "The floor goes back an eighth of a turn. The bridges to the shops swing away, and those to the halls come up to the edge.".
+  }
+
+  // ── The rooms ──────────────────────────────────────────────────────────────────────────────────────────────────
+  Observe gate_scene at gate_hall when true "Two stone smiths stand on either side of the way in, with their sleeves rolled. It is as warm here as a kitchen.".
+  Observe beat_low at gate_hall as sign when state(fire, red) "Far in, a hammer falls. You have counted eleven before it falls again.".
+  Observe beat_high at gate_hall as sign when state(fire, white) "Far in, the hammer is falling as steadily as somebody walking.".
+  Observe floor_scene at turning_floor when true "A round iron floor hangs in the middle of the mountain, with a lake of fire under it. In the very middle an iron king is sitting with a hammer across his knees.".
+  Observe store_scene at metal_store when true "Bars of bronze are stacked to the roof, crosswise, each layer the other way. Nobody has taken one for a long time.".
+  Observe masters_scene at masters_hall when true "A plain room, with a table and one chair. A window has been cut through forty feet of rock, so that whoever sat here had the evening sun.".
+  Observe bellows_scene at bellows_shop when true "A bellows as big as a barn lies on its side, with a beam for six men to walk down. A pipe goes from it into the floor.".
+  Observe casting_scene at casting_shop when true "Sand is packed in a long box on the floor, and the shape of a bridge has been pressed in it, very exactly. It has not been filled.".
+  Observe hammer_scene at hammer_shop when true "A hammer as big as a cart hangs in a frame over an anvil. Steam lifts it, and lets it go. The anvil has nothing on it.".
+  Observe cooling_scene at cooling_shop when true "A tank of black water runs the length of the shop. Over it is a crane, whose arm goes out by a slot in the wall toward the fire.".
+  Observe smiths_scene at smiths_hall when true "A long wall has two hundred pegs in it. On every peg there is a leather apron, and under every apron a hammer. Each has a name burnt in the handle.".
+
+  // ── How a thing is made here, one shop after another ───────────────────────────────────────────────────────────
+  // The fire is brought up in the bellows shop; bronze is poured in the casting shop; two pins are beaten in the hammer
+  // shop; and in the cooling shop the bridge is cooled, swung out and pinned, where the old one fell.
+  Thing fire "the fire under the floor" at bellows_shop {
+    State red "The fire is low. The pipe is hardly warm to the hand.".
+    State white "The pipe sings. The fire under the floor has gone from red to white.".
+  }
+  Kind bar_kind "a bar of bronze" is gear worth 10 weighing 20 described "A bar of bronze as long as an arm, stamped with a hammer.".
+  Item bronze "a bar of bronze" is bar_kind at metal_store.
+  Action walk_beam "Walk the beam of the bellows down" at bellows_shop {
+    Requires state(fire, red) and bellowsFree().
+    Time 30 minutes.
+    Resolve check(actor, brawn, dc_fair).
+    On success { Retract state(fire, red). Assert state(fire, white). }
+    Result "It was made for six. It goes down under you an inch at a time, and breathes out, and comes up by itself. By the tenth breath the fire is white.".
+    Otherwise "You get it half-way down. It stops, and thinks, and lifts you gently back up to where you began.".
+  }
+  Action walk_two "Walk the beam down with Bertil Ask" at bellows_shop {
+    Requires state(fire, red) and bellowsFree() and at(bertil, bellows_shop) and able(bertil).
+    Time 30 minutes.
+    On success { Retract state(fire, red). Assert state(fire, white). }
+    Result "He puts his hands on the beam where the wood is worn, and calls the step as it was called to him. Between you it goes down. By the tenth breath the fire is white.".
+  }
+  Thing mould "the mould of the bridge" at casting_shop {
+    State empty "".
+    State poured "The mould is full. The bronze in it has gone from white to gold.".
+    State gone "The mould lies broken open, and there is nothing in it.".
+  }
+  Action pour "Pour the bridge" at casting_shop {
+    Requires state(mould, empty) and state(fire, white) and carries(actor, bronze).
+    Time 1 hour.
+    On success { Retract state(mould, empty). Assert state(mould, poured). Spend bronze from actor. }
+    Result "The bar goes into the pot with those that were left waiting there. You tip it, and it runs along the sand to the far end without a sound, lighting the roof.".
+  }
+  Kind pins_kind "two bronze pins" is gear worth 5 weighing 6 described "Two pins as thick as a wrist, still warm, to hold one end of a bridge.".
+  Action beat_pins "Hold the pins under the hammer" at hammer_shop {
+    Requires state(fire, white) and state(mould, poured) and not holding(actor, pins_kind) and state(smiths_way_shut, fallen).
+    Time 20 minutes.
+    On success { Give pins_kind to actor. }
+    Result "They have been lying in the tongs since the last smith put them down. You count, and turn them, and count. The hammer comes down each time exactly where you are not.".
+  }
+  Action set_bridge "Cool the bridge, and set it with the crane" at cooling_shop {
+    Requires state(mould, poured) and holding(actor, pins_kind) and state(smiths_way_shut, fallen).
+    Time 1 hour.
+    On success { Retract state(mould, poured). Assert state(mould, gone). Retract state(smiths_way_shut, fallen). Assert state(smiths_way_shut, open). }
+    Result "The tank roars, and fills the shop with steam. The crane takes the bridge out over the fire as easily as a tray. It comes down on its two old stumps. You drive in the pins.".
+  }
+  Observe stump at turning_floor as sign when state(smiths_way_shut, fallen) and state(gate_gap, joined) "To the west there is no bridge. Two stumps of bronze stick out over the fire, one from each side.".
+  Observe way_west at turning_floor as sign when state(smiths_way_shut, open) and state(gate_gap, joined) "To the west a new bridge shines like the inside of a shell.".
+
+  // ── What nests in the bellows ──────────────────────────────────────────────────────────────────────────────────
+  // Out of the fire as it sank, for the last of the warmth. They go home to it if it is fed, or are fought.
+  Species ember_kind "an ember" like mephit temperament territorial described "A thing of black crust about the size of a child, with fire in its joints and at the back of its eyes.".
+  Person embers "the embers in the bellows" at bellows_shop {
+    Role "three small fires with crusts on them, lying close together in the leather of the bellows". Species ember_kind. Numbers 3. Level 1. Lair bellows_shop.
+    Warns "Three lumps of slag in the folds of the leather open their eyes. They do not get up. They draw closer together, and the crust on them begins to glow.".
+    State cold "Three small fires with crusts on them lie close together in the leather of the bellows, and shiver.".
+    State homed "".
+  }
+  Kind coal_kind "a sack of charcoal" is gear worth 1 weighing 20 described "Good charcoal, in a sack with a hammer painted on it.".
+  Item charcoal "a sack of charcoal" is coal_kind at metal_store.
+  Action feed "Tip the charcoal down the pipe to the fire" at bellows_shop {
+    Requires carries(actor, charcoal) and able(embers) and state(embers, cold).
+    Time 10 minutes.
+    On success { Spend charcoal from actor. Retract state(embers, cold). Assert state(embers, homed). Retract at(embers, bellows_shop). Assert bellowsFree(). }
+    Result "It takes. Warm air comes back up the pipe. The three of them lift their heads. One goes to the edge and looks down, and drops in as a child drops into a bed, and then the others do.".
+  }
+  Relation bellowsFree().
+  Rule embers_beaten when not able(embers) once { Assert bellowsFree(). }
+
+  // ── The smiths' hall ───────────────────────────────────────────────────────────────────────────────────────────
+  Thing last_peg "the last peg on the wall" at smiths_hall {
+    State unread "The last peg is lower than the others. A small apron hangs on it, and there are seven hammers under it.".
+    State read "The small apron hangs on the last peg, over seven hammers in a row.".
+    Change look "Look at the seven hammers on the last peg" from unread to read.
+  }
+  Entity seven: fact "The master of the forge made a new hammer every year for a boy who had run away, each with a longer handle than the last.".
+  Observe seven_learned at smiths_hall of last_peg as reading when state(last_peg, read) "The seven are one hammer, made seven times. The first would fit a boy of fourteen. Each handle is a finger longer than the one before it, and the last is for a grown man. Every one of them says: Bertil." teaches seven.
+  Kind masters_cup "the master's cup" is treasure worth 80 weighing 1 described "A bronze cup so thin that the light comes through it. Round the rim is a row of hammers, two hundred of them, no two alike.".
+  Item cup "the master's cup" is masters_cup at smiths_hall.
+  Milestone bridge_set "cast a bridge, and set it over the fire" worth 100 when state(smiths_way_shut, open).
+}

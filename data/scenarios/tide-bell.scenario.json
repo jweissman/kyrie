@@ -1,0 +1,48 @@
+{
+  "version": 1,
+  "id": "tide-bell",
+  "name": "The bell at the turn of the water",
+  "kind": "adventure",
+  "instances": 1,
+  "places": {
+    "temple": {
+      "site": [
+        "tide"
+      ]
+    },
+    "town": {
+      "settlement": "near:temple"
+    }
+  },
+  "modules": [
+    {
+      "id": "tide",
+      "bundle": "../situations/tide-bell/module.json",
+      "imports": {
+        "party": "@party",
+        "land": "@temple.land",
+        "outside": "@temple",
+        "near": "@town.innkeeper"
+      }
+    }
+  ],
+  "hooks": [
+    {
+      "fact": "tide.silent",
+      "topic": "the bell in the creeks at {temple}",
+      "channels": [
+        "tavern",
+        "temple"
+      ]
+    },
+    {
+      "fact": "tide.night_light",
+      "topic": "the light low down in the creeks by {temple}",
+      "channels": [
+        "road",
+        "market"
+      ]
+    }
+  ],
+  "lazy": true
+}

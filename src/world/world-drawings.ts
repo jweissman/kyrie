@@ -5,6 +5,7 @@ import { TextHash } from 'kyr-lang';
 import { Countries } from './countries';
 import { PlaceNames } from './place-names';
 import { Provinces } from './provinces';
+import { RegionStructures } from './region-structures';
 import { RegionWriter, type Region } from './region-writer';
 import { StrategicAtlas } from './strategic-atlas';
 import { Costs } from '../costs';
@@ -77,7 +78,8 @@ export class WorldDrawings {
     region.further = Countries.further(region, seed); region.chain = ask.chain;
     const library = await WorldAssembler.library(base, ask.library ?? 'data/scenarios/library.json');
     const heralds = await WorldAssembler.heralds(base, region, seed);
-    const standing = (await WorldAssembler.library(base, WorldAssembler.standing))
+    const all = await WorldAssembler.library(base, WorldAssembler.standing);
+    const standing = [...all, ...await RegionStructures.of(region, base)]
       .filter(e => (ask.standing ?? StrategicAtlas.standing(region) ?? [e.manifest.id]).includes(e.manifest.id));
     const { context, eligibility, placements } = WorldAssembler.settle(region, library, { seed, rid: RegionWriter.id,
       heralds, standing, ...StrategicAtlas.settling(region, ask), ...ask.chosen ? { chosen: ask.chosen } : {} });

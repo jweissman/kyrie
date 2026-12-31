@@ -274,6 +274,9 @@ All of it, batch by batch, is in [the news of r5](architecture/mission-22/beta/n
 - **A great house stands near the first village, and can be walked** (OR-13733, DR-665): Undley House, lit from end to end
   every night, with a guest who has waited forty years at a locked door. Its map and its rooms are one record. A company that
   has been below hears of it in the town, or sees it from the edge of the wild after dark.
+- **Two more buildings to go through, each as nothing else is** (OR-13735, OR-13736, DR-665): on a shore or a marsh, a temple
+  whose causeways are under water twice a day, with a bell that has not rung since spring; in a mountain, a forge whose
+  floor turns to its halls or to its shops, with a bridge to be cast. A table says which land has which.
 
 ## After that
 

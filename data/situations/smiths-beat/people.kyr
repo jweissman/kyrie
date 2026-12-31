@@ -1,0 +1,76 @@
+Module smiths_beat "The hammer in the mountain" {
+  // ── The boy who ran away ───────────────────────────────────────────────────────────────────────────────────────
+  Entity beat: fact "The hammer in the mountain has beaten by itself for thirty years. It is slower every week, and people have begun to lie awake for it.".
+  Entity old_man: fact "An old man went up to the forge in the mountain alone, with a loaf and a clean shirt, and has not come down.".
+  Initially Assert established(beat). Initially Assert established(old_man).
+  Person bertil "Bertil Ask" at gate_hall {
+    Role "an old man in a clean shirt, sitting on his pack". Ancestry human. Background laborer. Peaceable. Pronouns he. Manner compassionate.
+    Greets "An old man is sitting on his pack with his back against a stone smith. 'Listen,' says Bertil Ask, and holds up a finger until it falls. 'Eleven. It was four, when I was a boy.'".
+    Greets again "Bertil Ask is counting under his breath. He smiles at you, and goes on.".
+  }
+  Topic who_is with bertil "Ask Bertil Ask about the forge" when true once {
+    Says "'I was the last boy they took,' says Bertil Ask. 'I was twelve. The master was a hard man to please, and I never saw him pleased. When I was fourteen I let a bridge fall. I had hurried the pins. He looked at it, and he looked at me, and he said nothing. So I ran.'".
+    On discuss { Assert knows(actor, ran). }
+  }
+  Entity ran: fact "Bertil Ask ran away from the forge when he was fourteen, on the night that he let the smiths' bridge fall.".
+  Topic wants with bertil "Ask Bertil Ask about coming back" when knows(actor, ran) once {
+    Says "'They hang up a smith's hammer when he dies, in the hall over there,' says Bertil Ask. 'He was the last. There was nobody left to do it for him, and it has been thirty years. I would like to hang it up. But there is no bridge, because of me. And I am seventy-one, and I cannot work the bellows alone.'".
+    On discuss { Assert knows(actor, unhung). }
+  }
+  Entity unhung: fact "The last master's hammer was never hung in the smiths' hall, and the bridge to it is down.".
+  Topic made_how with bertil "Ask Bertil Ask how a bridge is made" when knows(actor, unhung) and state(smiths_way_shut, fallen) once {
+    Says "'Bellows, casting, hammer, cooling,' says Bertil Ask, and taps it out on his knee. 'It goes round by the shops, and the floor turns to meet it. Bronze from the store, first. Then get the fire white, and not before it is white. Pour. Two pins under the hammer. Then cool it, and swing it out.' He stops. 'And do not hurry the pins.'".
+    On discuss { Assert knows(actor, order_known). }
+  }
+  Entity order_known: fact "At the forge a bridge is made by going round the shops: the bellows, the casting, the hammer and the cooling, with bronze from the store.".
+  Topic come_with with bertil "Ask Bertil Ask to come to the bellows" when knows(actor, unhung) and state(fire, red) and bellowsFree() and at(bertil, gate_hall) once {
+    Says "He gets up in two parts, and takes off his clean shirt, and folds it. 'He had it washed for us every week,' says Bertil Ask. 'He said that anybody can be dirty.'".
+    On discuss { Retract at(bertil, gate_hall). Assert at(bertil, bellows_shop). }
+  }
+  Rule bertil_waits when at(bertil, bellows_shop) and state(fire, white) { Retract at(bertil, bellows_shop). Assert at(bertil, gate_hall). }
+  Rule bertil_crosses when at(bertil, gate_hall) and state(smiths_way_shut, open) and at(party, smiths_hall) { Retract at(bertil, gate_hall). Assert at(bertil, smiths_hall). }
+  Rule crossed heard at smiths_hall when at(bertil, smiths_hall) once says "Bertil Ask comes over the bridge behind you, on his toes, as if it might be asleep. When he is across he lays his hand on it. Then he takes a hammer wrapped in a shirt out of his pack." { }
+  Topic look_here with bertil "Show Bertil Ask the last peg" when at(bertil, smiths_hall) and knows(actor, seven) once {
+    Says "He takes them down one at a time and tries each, and hangs it up again, until he comes to the last. It fits his hand. 'This is for a man of twenty-one,' says Bertil Ask. 'I was in the south by then. I had told everybody that he was dead.' The hammer beats five or six times before he can go on. 'He thought that I would come back tall.'".
+    On discuss { Assert reconciled(). Increase standingWith(bertil, actor) by 2. }
+  }
+  Relation reconciled().
+  Topic stays with bertil "Ask Bertil Ask what he will do now" when reconciled() once {
+    Says "He has hung the master's hammer on the peg beside his own. 'Somebody ought to see to that fire,' says Bertil Ask. 'And there was a girl in the town who asked me how iron is made. I told her to go home.' He puts on the small apron, which does not nearly go round him. 'I think that I will go down and ask her what she wanted to know.'".
+    On discuss { Assert knows(actor, staying). }
+  }
+  Entity staying: fact "Bertil Ask keeps the forge in the mountain, and is looking for somebody to teach.".
+
+  Thing day_book "the master's day-book" at masters_hall {
+    State shut "A thick book lies on the table, with a hammer drawn on the cover.".
+    State read "The master's day-book lies open at the end.".
+    Change read "Read the master's day-book" from shut to read.
+  }
+  Entity not_angry: fact "The master of the forge walked the roads for a month, looking for the boy who had let the bridge fall.".
+  Observe book_learned at masters_hall of day_book as reading when state(day_book, read) "'The bridge fell. The boy hurried the pins. So did I, my first time, and nobody told me that it was no matter. I ought to have said so. He was gone in the morning.' There is nothing written for a month. Then: 'Asked as far as the coast. Pressed the mould again, for when he comes. He will want to do it over himself.'" teaches not_angry.
+  Topic book_told with bertil "Tell Bertil Ask about the master's day-book" when knows(actor, not_angry) once {
+    Says "'As far as the coast,' says Bertil Ask. He counts three beats of the hammer, and loses his place. 'I was in the coast road inn that winter. I was washing pots.'".
+    On discuss { Increase standingWith(bertil, actor) by 1. }
+  }
+
+  // ── What brings a company here, and what it can do ─────────────────────────────────────────────────────────────
+  Objective go when knows(party, beat) and not been(party, gate_hall) until been(party, gate_hall) toward outside "Find out why the hammer in the mountain is slowing.".
+  Objective ask when been(party, gate_hall) and state(smiths_way_shut, fallen) and able(bertil) until knows(party, unhung) toward bertil "Ask the old man in the gate hall about the forge.".
+  Objective metal when knows(party, unhung) and state(mould, empty) until carries(party, bronze) toward metal_store "Fetch bronze from the metal store.".
+  Objective blow when knows(party, unhung) and state(fire, red) until state(fire, white) toward bellows_shop "Bring up the fire from the bellows shop.".
+  Objective cast after blow when knows(party, unhung) and carries(party, bronze) and state(fire, white) until state(mould, poured) toward casting_shop "Pour the new bridge in the casting shop.".
+  Objective pin after cast when state(mould, poured) and not holding(party, pins_kind) until holding(party, pins_kind) toward hammer_shop "Have two pins beaten in the hammer shop.".
+  Objective set after pin when state(mould, poured) and holding(party, pins_kind) until state(smiths_way_shut, open) toward cooling_shop "Cool the bridge and set it from the cooling shop.".
+  Objective hang after set when state(smiths_way_shut, open) and able(bertil) and not reconciled() until reconciled() toward smiths_hall "See the old man into the smiths' hall.".
+  Goal state(smiths_way_shut, open).
+  Observe beat_outside at outside as sign when state(fire, white) "The hammer in the mountain is beating as steadily as a heart.".
+  Topic near_after with near "Tell {near} about the hammer in the mountain" when state(fire, white) once {
+    Says "'So that is it,' says {near}. 'I slept through. I have not slept through since the spring, and I could not think why I felt so well.'".
+    On discuss { Increase standingWith(near, actor) by 1. }
+  }
+  // Heard of in the next town, as it ended.
+  Entity forge_known: fact "The forge in the mountain has a smith again. Old Bertil Ask has hung up his master's hammer, and is looking for somebody to teach.".
+  Entity bertil_down: fact "Somebody has killed the old man who went up to the forge in the mountain. There was a clean shirt in his pack.".
+  Rule forge_known_out when reconciled() and not dead(bertil) { Assert noised(forge_known, outside, inn_talk). Assert ownWords(near, forge_known). }
+  Rule bertil_down_out when dead(bertil) { Assert noised(bertil_down, outside, inn_talk). }
+}

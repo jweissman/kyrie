@@ -918,9 +918,31 @@ Feature: Dungeons and sites
       places are made; the stately home first. Acceptance: a player comes to one from the first town by ordinary
       means, walks all of it, and finds a reason for having come; a country on a shore and one in a desert have no
       building alike
-    Status: open (30 Dec): the stately home stands and is walked (OR-13733). The table of kinds by lands is next, with
-      the works and four of the five temples; the first temple waits for its three rooms that nobody can reach
+    Status: open (30 Dec): the stately home stands and is walked (OR-13733). The table is `landStructure` in
+      data/generation/tables/places.json, with a temple in the creeks for a shore or a marsh (OR-13735) and a forge for a
+      mountain (OR-13736). The grove, the ice nave, the works and the pyramid are next; the first temple waits for its
+      three rooms that nobody can reach
     When: gamma, World
+
+  @OR-13735 @P1
+  Scenario: A temple of a wet land is gone through by the tide
+    Spec: test/tide-bell.test.ts
+    In: the temple in the creeks
+    Test: is come to and left by the hour, and its bell rings when the water is let in to it
+    Sources: OR-13735 (split from OR-13978, 30 December; DR-665)
+    Status: closed (31 Dec): data/structures/tide.json and data/situations/tide-bell. Its four causeways are under water twice
+      a day, and its great one is broken until the bell has rung for three days. One stands in a country with a shore or a
+      marsh.
+
+  @OR-13736 @P1
+  Scenario: A forge in a mountain is gone through by working it
+    Spec: test/smiths-beat.test.ts
+    In: the forge in the mountain
+    Test: is gone through by turning its floor, and by making the bridge that it lacks
+    Sources: OR-13736 (split from OR-13978, 30 December; DR-665)
+    Status: closed (31 Dec): data/structures/forge.json and data/situations/smiths-beat. Its floor turns to its four halls or
+      to its four shops, never to both, and the bridge to its last hall is cast by going round the shops in order. One
+      stands in a country with a mountain
 
   @OR-13733 @P1
   Scenario: A great house is drawn and walked from one record

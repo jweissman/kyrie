@@ -44,6 +44,16 @@
       "look": "Grass runs to the edge of a round pit in the ground.",
       "said": "Sheep go in. They do not come out."
     },
+    "tide": {
+      "seen": "white islands out in the creeks",
+      "look": "White round islands stand in the water, eight of them, with walls about them and causeways between. A flight of steps comes down to the water on this side.",
+      "said": "Go when the water is out. It comes back when it says it will, and it waits for nobody."
+    },
+    "forge": {
+      "seen": "a door in the side of a mountain",
+      "look": "A bronze door stands in the bare side of the mountain, twice as high as it need be. The snow does not lie near it.",
+      "said": "You can hear it from here, on a still night. My mother used to rock the cradle to it."
+    },
     "hold": {
       "seen": "a walled keep on its rise",
       "look": "A walled keep stands on a rise above the fields, smoke at its chimneys and a banner over its gate.",

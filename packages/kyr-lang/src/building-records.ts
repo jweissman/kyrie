@@ -57,9 +57,11 @@ export class BuildingRecords {
   }
   private static shut({ id, name }: RecordWay, state: string): string[] {
     const said = name.charAt(0).toUpperCase() + name.slice(1), change = { from: state, to: 'open' };
+    // What has fallen in is no door: nobody listens at it, or tries it with a shoulder.
     return ModuleSource.thing(this.by, { id: `${id}_shut`, name, at: id, on: true,
+      ...state === 'fallen' ? { kind: 'scenery' } : {},
       states: [{ id: state, flags: ['blocking'], text: `${said} ${this.stands[state]}.` },
-        { id: 'open', text: `${said} stands open.` }],
+        { id: 'open', text: state === 'fallen' ? `${said} is whole again.` : `${said} stands open.` }],
       changes: state !== 'locked' ? [] : [
         { ...change, id: `${id}_pick`, label: `Pick the lock of ${name}`, needs: ['lockwork'] },
         { ...change, id: `${id}_force`, label: `Force ${name}`, needs: ['brawn'] }] });

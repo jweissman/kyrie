@@ -422,7 +422,7 @@ export class AimAside {
     }
     // What keeps the way shut, in its author's words, where it opens only while something is so and no act waits that
     // out (OR-10561): "The sea is over the causeway." Else how far it is, and by where (AimWayOn).
-    return KnownWays.shut(campaign, here, new Set([bar])) ?? this.onward(campaign, bar);
+    return KnownWays.shut(campaign, here, new Set([bar])) ?? this.onward(campaign, here, bar);
   }
   // Toward somebody the company knows no place of: that is what the aim waits on, by name. Told of the bounty on Thane
   // Mórrach, a company read for ten pages that nothing where it stood bore on it (OR-12844).
@@ -512,14 +512,14 @@ export class AimAside {
   // and by where the way goes, or that no way there is known from here. "The way toward X is known, but nothing here
   // goes on along it now" had been said for all of these: at the foot of a locked tower (KnownWays.shut), and in open
   // country an hour and a half from the door.
-  private static onward(campaign: CampaignView, to: string): string {
+  private static onward(campaign: CampaignView, here: string, to: string): string {
     // Of someone, to where the company knows them to be: at the ore pass, two rooms from the miner it had found, the
     // page had said that it knew no way to them (OR-11797).
     // Of one it knows no place of, that, and never that it knows no way there (OR-13417).
     const at = CompanyRecall.where(campaign, to), lost = at ? undefined : this.unplaced(campaign, to);
     if (lost) { return lost; }
     const plan = Itineraries.plan(campaign, at ?? to), name = CompanySenses.label(campaign, to);
-    if (!plan?.legs.length) { return `You know of ${name}, and of no way there from here.`; }
+    if (!plan?.legs.length) { return KnownWays.shut(campaign, here, new Set([at ?? to])) ?? `You know of ${name}, and of no way there from here.`; }
     const first = CompanySenses.label(campaign, plan.legs[0]!.to), on = plan.legs.length > 1;
     const far = `${this.time(plan.minutes)} from here${on ? `, by ${first}` : ''}`;
     return `${this.upper(name)} ${Counted.several(name) ? 'are' : 'is'} ${plan.toward ? `somewhere in ${plan.toward}, ` : ''}${far}.`;

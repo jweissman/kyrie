@@ -1,0 +1,48 @@
+{
+  "version": 1,
+  "id": "smiths-beat",
+  "name": "The hammer in the mountain",
+  "kind": "adventure",
+  "instances": 1,
+  "places": {
+    "forge": {
+      "site": [
+        "forge"
+      ]
+    },
+    "town": {
+      "settlement": "near:forge"
+    }
+  },
+  "modules": [
+    {
+      "id": "forge",
+      "bundle": "../situations/smiths-beat/module.json",
+      "imports": {
+        "party": "@party",
+        "land": "@forge.land",
+        "outside": "@forge",
+        "near": "@town.innkeeper"
+      }
+    }
+  ],
+  "hooks": [
+    {
+      "fact": "forge.beat",
+      "topic": "the hammer in the mountain at {forge}",
+      "channels": [
+        "tavern",
+        "market"
+      ]
+    },
+    {
+      "fact": "forge.old_man",
+      "topic": "the old man who went up to {forge}",
+      "channels": [
+        "road",
+        "temple"
+      ]
+    }
+  ],
+  "lazy": true
+}

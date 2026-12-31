@@ -1,0 +1,45 @@
+{
+  "version": 1,
+  "about": "The bell at the turn of the water (OR-13978, DR-665): the temple of a wet land, on eight islands. Its rooms and causeways are read from data/structures/tide.json, which its plan is drawn from too. It is gone through by the hour: four causeways go under the water twice a day, so that the bell is come to at low water alone, and whoever is there at the turn is shut in with it. The great causeway has fallen, and its stones keep the water from the bell, which boats came home by. They are shifted by hand, by the windlass in the boat-house, or with the man who brought them down; or the bell is swung by hand at the top of the water. Then a man comes in off the flats. The causeway is whole again three days after.",
+  "source": [
+    "temple.kyr",
+    "people.kyr",
+    "../../structures/tide.json"
+  ],
+  "rules": [
+    "world",
+    "bonds"
+  ],
+  "globals": [
+    "party"
+  ],
+  "imports": [
+    "party",
+    "land",
+    "outside",
+    "near"
+  ],
+  "roles": {
+    "party": {
+      "type": "group"
+    },
+    "land": {
+      "type": "place"
+    },
+    "outside": {
+      "type": "place"
+    },
+    "near": {
+      "type": "group"
+    }
+  },
+  "exports": {
+    "silent": "silent",
+    "night_light": "night_light",
+    "house": "house",
+    "annis": "annis",
+    "slape": "slape"
+  },
+  "experience": 300,
+  "unclocked": "the bell has been silent for nine nights, and will be silent until somebody clears the creek"
+}

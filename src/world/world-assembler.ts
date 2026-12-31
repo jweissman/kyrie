@@ -339,11 +339,13 @@ export class WorldAssembler {
         || this.newSite(region, kind, 'probe') !== undefined));
   }
   private static newSite(region: Region, kind: string, seed: string): Site | undefined {
-    const kinds = (GenerationSetting.tables as unknown as { siteKind: { groups: Record<string, { _key: string }[]> } })
-      .siteKind.groups[region.terrain] ?? [];
-    if (!kinds.some(k => k._key === kind)) { return undefined; }
+    const { siteKind: { groups } } = GenerationSetting.tables as unknown as
+      { siteKind: { groups: Record<string, { _key: string }[]> } };
+    // Of the land's own kinds, or a building's, which stands on whatever land its table gives it (RegionStructures).
+    const among = [region.terrain, 'structure'].find(g => groups[g]?.some(k => k._key === kind));
+    if (!among) { return undefined; }
     try {
-      const site = new Content(seed).generate('site', { terrain: region.terrain, kind }) as unknown as Site;
+      const site = new Content(seed).generate('site', { terrain: region.terrain, kind, among }) as unknown as Site;
       return { ...site, id: this.siteId(region, seed) };
     } catch (error) { return WorldAssembler.none(error); }
   }

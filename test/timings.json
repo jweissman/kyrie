@@ -3220,6 +3220,8 @@
     "test/country-handed-over.test.ts": 20500,
     "test/ways-shut.test.ts": 4000,
     "test/narrator-books.test.ts": 98000,
-    "test/structures-drawn.test.ts": 3000
+    "test/structures-drawn.test.ts": 3000,
+    "test/tide-bell.test.ts": 4500,
+    "test/smiths-beat.test.ts": 3500
   }
 }

@@ -1,0 +1,142 @@
+Module tide_bell "The bell at the turn of the water" {
+  Description "A temple stands on eight islands in the creeks, and its bell, which the water used to ring, has been silent for nine nights of fog.".
+  Entity party: group "Your company".
+  Place land "The wild it stands in" is wilderness.
+  Place outside "The last of the dry land" is room outdoors.
+  Entity near: group "Somebody of the nearest town".
+
+  // The temple: its islands and the causeways between them are its record's (data/structures/tide.json), which its
+  // plan is drawn from. The outer causeways stand clear of the water at all hours. The two that lead in to the bell from
+  // the sides, the one from the washing-place and the one out to the boat-house go under it, twice a day.
+  Place house "the temple in the creeks" is site within land.
+
+  // ── The water ──────────────────────────────────────────────────────────────────────────────────────────────────
+  Query ebb() means (hour(clock) >= 5 and hour(clock) < 11) or (hour(clock) >= 17 and hour(clock) < 23).
+  Query brim() means (hour(clock) >= 13 and hour(clock) < 16) or (hour(clock) >= 1 and hour(clock) < 4).
+  Relation tidal(entity).
+  Thing names_water "the water over the causeway from the names to the bell" on names_way is scenery {
+    State bare "".
+    State under blocking "".
+  }
+  Thing books_water "the water over the causeway from the books to the bell" on books_way is scenery {
+    State bare "".
+    State under blocking "".
+  }
+  Thing bell_water "the water over the causeway from the washing-place to the bell" on bell_way is scenery {
+    State bare "".
+    State under blocking "".
+  }
+  Thing boat_water "the water over the causeway to the boat-house" on boat_way is scenery {
+    State bare "".
+    State under blocking "".
+  }
+  Initially Assert tidal(names_water). Initially Assert tidal(books_water).
+  Initially Assert tidal(bell_water). Initially Assert tidal(boat_water).
+  Rule comes_in within house when not ebb() and tidal(?w) and state(?w, bare) { Retract state(?w, bare). Assert state(?w, under). }
+  Rule goes_out within house when ebb() and tidal(?w) and state(?w, under) { Retract state(?w, under). Assert state(?w, bare). }
+  Observe bared at names as sign when ebb() "The causeway to the bell is out of the water, black and shining.".
+  Observe covered at names as sign when not ebb() "The causeway to the bell is under the water.".
+  Observe bared_east at washing as sign when ebb() "The causeway to the bell is out of the water, black and shining.".
+  Observe covered_east at washing as sign when not ebb() "The causeway to the bell is under the water.".
+  Observe bared_books at books as sign when ebb() "The causeways to the bell and the boat-house are out of the water, black and shining.".
+  Observe covered_books at books as sign when not ebb() "The causeways to the bell and the boat-house are under the water.".
+  Observe covered_bell at bell as sign when not ebb() "The water has closed over every way to this island. Nobody can come to it or go from it.".
+  Observe covered_boats at boathouse as sign when not ebb() "The causeway to the book-room is under the water.".
+  // Whoever is shut in by it can sit it out, wherever they are.
+  Action sit_evening(actor: group, spot: place) "Sit until the water goes down" {
+    Requires at(actor, spot) and within(spot, house) and hour(clock) >= 11 and hour(clock) < 17.
+    Time until hour 17.
+    Result "The water stands a while, and turns. The causeways come up out of it one course of stone at a time.".
+  }
+  Action sit_morning(actor: group, spot: place) "Sit until the water goes down" {
+    Requires at(actor, spot) and within(spot, house) and (hour(clock) >= 23 or hour(clock) < 5).
+    Time until hour 5.
+    Result "You hear the water turn in the dark. By first light the causeways are showing.".
+  }
+
+  // ── The islands ────────────────────────────────────────────────────────────────────────────────────────────────
+  Observe landing_scene at landing when true "Broad steps come up out of the creek to a round floor open to the sky. Two braziers are burning, to be seen from the water.".
+  Observe hall_scene at hall when true "Pillars stand in a ring with no roof on them. Pilgrims have scratched ships on every one, as high as a man can reach.".
+  Observe hall_mended at hall as fixture when state(great_way_shut, open) "The great causeway goes from here straight to the bell. Its new stones are paler than the old, and somebody has scratched two ships on the last of them.".
+  Observe washing_scene at washing when true "Seven stone women stand up to the knee in the water, each with a jug. One of them has been given a real lamp to hold, and it is lit.".
+  Observe names_scene at names when true "The wall of this island goes all the way round it, and is cut with names from the ground to the top. They are the country's drowned.".
+  Observe cell_scene at cell when true "Half of the floor is under water. On the dry half there is a bed, a shelf with one cup on it, and a rack of chisels, very clean.".
+  Observe books_scene at books when true "The shelves are cut in the wall, above the green line that the water has left. A lectern faces the west window.".
+  Observe boathouse_scene at boathouse when true "Nets hang here, and four boats' worth of rope. Against the wall are barrels and bales with other people's marks on them.".
+  Observe bell_scene at bell when true "A bell as tall as a house hangs over a round pool. There is no rope to it. A bronze float lies in the pool, on a chain that goes up to the hammer.".
+
+  // ── What the bell says of the hour ─────────────────────────────────────────────────────────────────────────────
+  Thing tide_book "the book of the water" at books {
+    State shut "The newest of the books lies on the lectern with a ribbon in it.".
+    State read "The newest of the books lies open on the lectern.".
+    Change read "Read the book of the water" from shut to read.
+  }
+  Entity hours: fact "The low causeways of the temple in the creeks are bare from five to eleven, morning and evening. The water is highest at two.".
+  Observe hours_learned at books of tide_book as reading when state(tide_book, read) "Every line is a day, and says the same thing: bare at five, under at eleven, the bell at two. For nine days somebody has written the hours, and left the last place empty." teaches hours.
+  Thing old_book "the oldest of the books" at books {
+    State shut "The oldest of the books is on the top shelf, wrapped in oiled cloth.".
+    State read "The oldest of the books is on the lectern, with its cloth folded beside it.".
+    Change read "Unwrap the oldest of the books" from shut to read.
+  }
+  Entity by_hand: fact "The bell in the creeks can be rung by hand when the water is highest. A girl of eleven did it once, and forty-one boats came home.".
+  Observe by_hand_learned at books of old_book as reading when state(old_book, read) "'The year the chain broke, in the fog, the keeper's girl went up the frame and swung the hammer from two until four. She was eleven. Forty-one boats came in. Afterwards she could not open her hands, and people brought her bread, and held it for her.'" teaches by_hand.
+
+  // ── The great causeway, which did not fall ─────────────────────────────────────────────────────────────────────
+  // Its stones lie across the creek that fills the bell's pool; so the float has not lifted since.
+  Thing stones "the fallen stones in the creek" at hall {
+    State choked "The fallen stones lie across the creek. The water goes round them and out to sea, and none of it to the bell.".
+    State clear "The creek runs clear, straight in to the bell.".
+  }
+  Thing broken_end "the broken end of the great causeway" at hall {
+    State unread "The great causeway goes four paces out toward the bell, and breaks off there.".
+    State read "There are bright scratches in the bed of the stone that locked the great causeway.".
+    State whole "".
+    Change look "Look closely at the broken end" from unread to read.
+  }
+  Entity levered: fact "The great causeway did not fall. The stone that locked it was levered out with an iron bar.".
+  Observe levered_learned at hall of broken_end as reading when state(broken_end, read) "One stone locked the rest, as a peg does. Its bed is empty, and there are bright scratches in it as long as a hand. The sea does not make marks like that." teaches levered.
+  Query shiftable() means state(stones, choked) and ebb().
+  Item windlass "the boat-house windlass" is windlass_kind at boathouse.
+  Kind windlass_kind "a windlass" is gear worth 5 weighing 25 described "A drum, two handles and forty feet of tarred rope, for hauling a boat out.".
+  Action shift_hands "Clear the creek with your hands" at hall {
+    Requires shiftable().
+    Time 1 hour.
+    Resolve check(actor, brawn, dc_fair).
+    On success { Retract state(stones, choked). Assert state(stones, clear). }
+    Result "You go in to the waist, and roll them out one after another. When the last of them goes, the creek goes past your legs toward the bell.".
+    Otherwise "You move one, and the next comes down into its place. You climb out blue to the elbows, with the creek as it was.".
+  }
+  Action shift_windlass "Haul the stones out with the windlass" at hall {
+    Requires shiftable() and carries(actor, windlass).
+    Time 1 hour.
+    On success { Retract state(stones, choked). Assert state(stones, clear). }
+    Result "You make the windlass fast to a pillar and take the stones out in order, the least first. The creek straightens, and runs in to the bell.".
+  }
+
+  // ── The bell ───────────────────────────────────────────────────────────────────────────────────────────────────
+  // It rings when the water is highest, if water comes to it; or is swung once by hand, in the same hours and no other.
+  Relation ringing(). Relation wasRung().
+  Action swing "Climb the frame and swing the hammer by hand" at bell {
+    Requires brim() and state(stones, choked) and not wasRung() and knows(actor, by_hand).
+    Time 1 hour.
+    On success { Assert ringing(). }
+    Result "The hammer is as heavy as a calf. You get it moving, and then you have only to keep it moving. The bell speaks, and the whole island speaks with it.".
+  }
+  // The creek clear, whoever wants to hear it can sit and wait for the water to be high.
+  Action hear_day(actor: group, spot: place) "Sit and wait for the bell" {
+    Requires at(actor, spot) and within(spot, house) and state(stones, clear) and not wasRung() and hour(clock) >= 4 and hour(clock) < 13.
+    Time until hour 13.
+  }
+  Action hear_night(actor: group, spot: place) "Sit and wait for the bell" {
+    Requires at(actor, spot) and within(spot, house) and state(stones, clear) and not wasRung() and (hour(clock) >= 16 or hour(clock) < 1).
+    Time until hour 1.
+  }
+  Rule rings within house when brim() and state(stones, clear) and not ringing() { Assert ringing(). }
+  Rule stops when ringing() and not brim() { Retract ringing(). }
+  Rule heard within house when ringing() and state(stones, clear) once says "The float lifts, and the chain with it, and the hammer falls. The note is so low that you have it in your feet before you hear it. Birds go up off the flats for a mile round." { }
+  Observe rings_outside at outside as sign when ringing() "A bell is ringing out in the creeks, very low and slow.".
+  Observe great_end at bell as sign when state(great_way_shut, fallen) "The widest causeway sets out for the pilgrims' hall, and stops after six paces.".
+  Observe pool_dry at bell as sign when state(stones, choked) "The pool has a hand's depth of old water in it. The float is lying on its side.".
+  Milestone bell_rung "gave the creeks their bell again" worth 100 when wasRung() and state(stones, clear).
+  Goal wasRung().
+}

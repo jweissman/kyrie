@@ -4330,8 +4330,8 @@
    "made": "1139q5tolyggm"
   },
   "data/rules/bonds.kyr": {
-   "text": "3c2255pebib13",
-   "made": "1zuncq2tb91ur"
+   "text": "pz7os8tkxm33",
+   "made": "210nn8gbb4azl"
   },
   "data/rules/canon.kyr": {
    "text": "2t9m254vuznfj",
@@ -4609,9 +4609,17 @@
    "text": "2nol9ee97mc6u",
    "made": "u1u75m1t0g05"
   },
+  "data/situations/smiths-beat/people.kyr": {
+   "text": "155xdnvlhv8fo",
+   "made": "1xakl34adn44y"
+  },
+  "data/situations/smiths-beat/works.kyr": {
+   "text": "1vofbdvg5nrpl",
+   "made": "alzif1tl2dxq"
+  },
   "data/situations/stately-home/guest.kyr": {
-   "text": "x391pz7srucr",
-   "made": "18lw987d91f1m"
+   "text": "1m0firdjphfzr",
+   "made": "2hizoxazsvx7r"
   },
   "data/situations/stately-home/house.kyr": {
    "text": "9qfe7wbxp9cc",
@@ -4620,6 +4628,14 @@
   "data/situations/stranded/situation.kyr": {
    "text": "2ecifem7i0ybg",
    "made": "18uwz7a7g7h8v"
+  },
+  "data/situations/tide-bell/people.kyr": {
+   "text": "2peqjcdnxmtq2",
+   "made": "2ea04bllxjqyd"
+  },
+  "data/situations/tide-bell/temple.kyr": {
+   "text": "1dzhi4t31o6jt",
+   "made": "2o7ovyuysf27r"
   },
   "data/situations/toll/situation.kyr": {
    "text": "1a4sm7wu6k6jt",
@@ -4666,8 +4682,8 @@
    "made": "35zetj59qec6w"
   },
   "data/situations/year-uncut/situation.kyr": {
-   "text": "iia2eb2dve2a",
-   "made": "3h7j4ssg3lkwn"
+   "text": "hdgpmo57ekms",
+   "made": "yw4tx1b2mgi9"
   },
   "data/standing/aristocrat/aristocrat.kyr": {
    "text": "1j5gs4vonu3in",

@@ -1,0 +1,44 @@
+{
+  "version": 1,
+  "about": "The hammer in the mountain (OR-13978, DR-665): the temple of a mountain land, a forge about a lake of fire. Its rooms and bridges are read from data/structures/forge.json, which its plan is drawn from too. It is gone through by working it: its middle is a floor that turns, and stands square to the four halls or to the four shops, never to both. The bridge to the smiths' hall fell fifty years ago and more; a new one is made by going round the shops in order (bellows, casting, hammer, cooling), as anything here was. What lies in the bellows can be sent home or fought. An old man who ran away from here as a boy waits in the gate hall to cross.",
+  "source": [
+    "works.kyr",
+    "people.kyr",
+    "../../structures/forge.json"
+  ],
+  "rules": [
+    "world",
+    "bonds"
+  ],
+  "globals": [
+    "party"
+  ],
+  "imports": [
+    "party",
+    "land",
+    "outside",
+    "near"
+  ],
+  "roles": {
+    "party": {
+      "type": "group"
+    },
+    "land": {
+      "type": "place"
+    },
+    "outside": {
+      "type": "place"
+    },
+    "near": {
+      "type": "group"
+    }
+  },
+  "exports": {
+    "beat": "beat",
+    "old_man": "old_man",
+    "house": "house",
+    "bertil": "bertil"
+  },
+  "experience": 300,
+  "unclocked": "the hammer has been slowing for a year, and will not stop while anybody is likely to come"
+}

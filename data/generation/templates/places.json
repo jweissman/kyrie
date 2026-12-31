@@ -37,12 +37,16 @@
   "site": {
     "__no_id": true,
     "id": "='w' + (defined('_index') ? #_index + 1 : 0)",
-    "_kind": "=select(siteKind, (#terrain ?? forest), 'defined(\"kind\") ? dig(#__it, \"_key\") == #kind : true')",
+    "_kind": "=select(siteKind, (#among ?? #terrain ?? forest), 'defined(\"kind\") ? dig(#__it, \"_key\") == #kind : true')",
     "kind": "=dig(#_kind, '_key')",
     "feature": "=lookup(placeFeature, (#terrain ?? forest))",
     "affix": "=lookup(siteNoun, #kind)",
     "name": "=capitalize(#feature) + ' ' + capitalize(#affix)",
     "hours": "=1d2"
+  },
+  "structure": {
+    "__no_id": true,
+    "scenario": "=lookup(landStructure, #land)"
   },
   "wonder": {
     "__no_id": true,

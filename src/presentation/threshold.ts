@@ -5,6 +5,7 @@ import { Undertakings } from './undertakings';
 import { Means, type Lead } from './means';
 import { CompanyRecall } from './company-recall';
 import { WayNames } from './way-names';
+import { KnownWays } from './known-ways';
 import { WayOut } from './way-out';
 import { Words } from './words';
 
@@ -45,9 +46,15 @@ export class Threshold {
     const out = campaign && WayOut.wanting(campaign, screen.place.id);
     return screen.exits.filter(e => (!e.visited || e.destination.id === out) && !e.crosses
       && !e.acts.some(a => a.moves && !a.disabled)
-      && (e.acts.some(a => a.disabled) || (!e.acts.length && !!e.blocked))
+      && (e.acts.some(a => a.disabled) || (!e.acts.length && !!e.blocked && !this.scenic(campaign, screen, e)))
       && (site || !campaign || (at && this.toward(campaign, screen, named, e.destination.id))
         || this.into(campaign, e.destination.id)));
+  }
+  // Whether what bars a way is scenery: nothing a company could try, and told by the scene itself. A forge whose floor
+  // is turned from four of its bridges had said of each that the fire was in the way (OR-13736).
+  private static scenic(campaign: CampaignView | undefined, screen: Screen, e: Screen['exits'][number]): boolean {
+    const bar = campaign && KnownWays.bar(campaign, screen.place.id, e.destination.id);
+    return !!bar && EntityIndex.of(campaign.module.entities).byId.get(bar)?.type === 'scenery';
   }
   // Whether a way goes to a place the aim names, or to where the company knows something it names to lie or stand
   // (OR-881: never where it stands unseen).

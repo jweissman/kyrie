@@ -637,8 +637,9 @@ that asserts `sentTo(them, party)`, and a question with its answers. `data/going
 **A building kept as a record** (DR-665). `data/structures/<id>.json` has a building's rooms, its ways, and what lies and
 stands in it (its type is `Structure`, packages/kyr-cartographer/src/structure-types.ts). A situation that names the file
 among its `source`, after its own, has every room as a place and every way as a passage, by the record's ids. The
-situation declares `house`, the building they are within, and `outside`, where a way with one room goes, and then writes its
-people, things and scenes in the rooms. Neither a room nor a way is written twice.
+situation declares `house`, what they are within, and `outside`, where a way with one room goes, and then writes its
+people, things and scenes in the rooms. In open country `house` is a `site`, not a `building`: the page would take the way
+in for a journey, and raise the country's map over the first room. Neither a room nor a way is written twice.
 
 - A way that is `locked`, `barred` or `fallen` has a thing on it, `<way>_shut`, whose other state is `open`: an act that
   opens it asserts that. A lock can be picked or forced without a word from you.
@@ -648,7 +649,12 @@ people, things and scenes in the rooms. Neither a room nor a way is written twic
   between two. The first touches the first room, and the last the second.
 - Add the record to the setting's `structures` (src/canon/setting-install.ts), and the map inside the building is its plan.
   test/stately-home.test.ts says where a record cannot be walked, or has a thing standing in a doorway.
-- `data/situations/stately-home` is the example.
+- Which land has which is the table `landStructure` in data/generation/tables/places.json, a row for each land and story: a
+  country with that land has one of its row's stories, on a site of its own. A shore is read before the terrain. The site's
+  kind goes in the group `structure` of `siteKind`, with a noun, and in data/generation/scenes/sites.json; its ground is in
+  src/world/land/atlas.ts. test/small/land-structures.test.ts says what a row lacks.
+  Each of its endings is noised from `outside`, to be heard of in the next town (`noised`, data/rules/discovery.kyr).
+- `data/situations/stately-home` is the example, and `tide-bell` and `smiths-beat` those whose ways open and shut.
 
 **Story-shapes** (DR-396). The choice an adventure turned on, taken out of it as a library situation whose people and
 places are roles, can be met anywhere. A first town may draw one (the `shape` group of
