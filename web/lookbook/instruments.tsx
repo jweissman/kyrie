@@ -148,7 +148,7 @@ export class Instruments {
       ...sign ? { emblem: sign.id, name: sign.name.replace(/^the /i, '') } : {} };
     return <div className="lookbook-instrument" data-instrument="night" data-set={tried.id}>
       <div className="scene-surface sky-up lookbook-stage"><SkyOpen.View instruments={[open]} /></div>
-      <div className="lookbook-head"><SkySense.View instruments={[open]} /></div>
+      <div className="lookbook-head"><SkySense.View instruments={[open]} open /></div>
       <Instruments.Readout said={[['moon\'s age', tried.phase], ['sign read', sign?.id]]} />
     </div>;
   }

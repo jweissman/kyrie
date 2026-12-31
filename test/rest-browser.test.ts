@@ -17,9 +17,9 @@ import { LensPages } from './support/lens-pages';
 // Opt in with KYRIE_BROWSER=1.
 class Rest {
   static count(page: Page, selector: string) { return page.locator(selector).count(); }
-  // Whether the place's touches beside Look… are uncovered: the topmost thing at the middle of each is itself.
+  // Whether the rows are uncovered: the topmost thing at the middle of each is itself.
   static touchable(page: Page) {
-    return page.evaluate(() => Array.from(document.querySelectorAll('.focus .openers > *')).every(e => {
+    return page.evaluate(() => Array.from(document.querySelectorAll('.focus .choice-row')).every(e => {
       const r = e.getBoundingClientRect(), top = document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2);
       return !!top && e.contains(top);
     }));

@@ -11,13 +11,11 @@ import { Typography } from '../../../src/presentation/typography';
 import { MenuModel } from '../../../src/frame/menu-model';
 import { Aims } from '../aims';
 import { Words } from '../../../src/presentation/words';
-import { Emphasis } from '../../../src/presentation/emphasis';
 import { Pip } from './pip';
 import { Guidance } from '../guidance';
 import { LensFocused } from './lens-focused';
 import { LensRows } from './lens-rows';
 import { Act, type Draw } from './act';
-import { RowAside } from './row-aside';
 import { Moments } from './moments';
 import { PlaceStage } from './place-stage';
 import { Told } from './told';
@@ -29,14 +27,13 @@ import { Pastime } from './pastime';
 import { LensHeld } from './lens-held';
 import { Wayfinder } from './wayfinder';
 import { Scrolled } from './scrolled';
-import { Attention } from './attention';
 import { ChoiceRow, type RowParts } from './choice-row';
 import { Fold } from '../../../src/presentation/fold';
 import { CompassStage } from './compass-stage';
-import { Look } from '../look';
 import { Signs } from '../../../src/presentation/signs';
 import { PageFrame } from '../page-frame';
 import { PageAway } from './page-away';
+import { SceneRail } from './scene-rail';
 import { HeldPlace } from '../held-place';
 import { FourWords, type FourAt } from '../../../src/frame/four-words';
 import type { Depth } from '../../../src/frame/row-depth';
@@ -71,17 +68,15 @@ export class GlanceStage {
     const top = GlanceStage.first(app);
     return (
       <div className={`glance arrival-${g.arrival}${GlanceStage.sparse(app, acts, g) ? ' sparse' : ''}`} data-region="glance"
-        data-arrival={g.arrival}>
+        data-arrival={g.arrival} data-on={SceneRail.open(app)}>
         {/* What is told, as the engine composes it (Question.told: SceneTold, OR-2413), whichever way it is set. */}
         <GlanceStage.Rest app={app} glance={g} />
+        <SceneRail.Away app={app} />
         {/* What can be done here, held in view beside what is told (the owner, 4 November: never a scroll away). */}
         <div className="do-col" data-region="do">
           <div className="do-list">
             {!apart && <GlanceStage.Aim app={app} said={g.aim} />}
-            {/* Mission 21's attention composition: the lens chosen on the rail (its icons, never words: the owner, 13
-                November) promotes its kind of act into the one menu, in place of the place's own few (see Attention). */}
-            {apart && Look.is('attend') && Attention.lens(app) !== 'here' ? <Attention.Menu app={app} draw={draw} />
-              : apart ? <GlanceStage.Resting app={app} draw={draw} top={top} lens={GlanceStage.lens(app)}
+            {apart ? <GlanceStage.Resting app={app} draw={draw} top={top} lens={GlanceStage.lens(app)}
               acts={(app.menu.leads ?? g.acts).filter(a => GlanceStage.choice(app, a.choice)?.id !== MenuModel.country.id)} />
               : <><GlanceStage.Acts app={app} draw={draw} acts={acts} top={top} />
                 <GlanceStage.People app={app} draw={draw} led={new Set(acts.map(a => GlanceStage.choice(app, a.choice)?.id))}
@@ -208,8 +203,9 @@ export class GlanceStage {
   // open: the row whose second look stands open (SecondLook, OR-2270).
   static Asked({ app, draw, row, n, open }: { app: ReaderApp; draw: Draw; row: Choice; n: number; open?: string }) {
     const leaves = app.state.frame?.question?.place?.marks[row.id] ?? [], depth = GlanceStage.depth(app, row.id);
-    const words = RowDepths.words(depth, () => row.label), beside = RowDepths.beside(depth, words, row.note);
-    const seen = SecondLook.parts(open, app.state.frame, row.id, { depth, drawn: words, gilded: Guidance.shown(app) });
+    const words = RowDepths.words(depth, () => row.label), beside = RowDepths.borne(depth, words, row.note);
+    const seen = SecondLook.parts(open, app.state.frame, row.id, { depth, drawn: words, gilded: Guidance.shown(app),
+      ...row.note ? { note: row.note } : {} });
     // Done here with nothing new to give (Spent, OR-6700): its words grey, as every client draws it.
     return <li data-question="row" data-continues={GlanceStage.continues(app, row) || undefined}
       data-condition={Pip.condition({ spent: !!row.spent })}>
@@ -337,7 +333,7 @@ export class GlanceStage {
     // A way that takes an aim up is said by the aim, and which way it is beside it, as among the four (HeldWay).
     // And first what it stakes that its words leave out, as the four's do: a check's odds had been said here on no phone.
     const marks = c?.marks ?? [], drawn = [words, spends, ...marks.map(m => m.brief ?? '')].join(' ');
-    const stake = RowDepths.beside(depth, drawn), few = RowDepths.brief(depth, drawn);
+    const stake = RowDepths.borne(depth, drawn), few = RowDepths.brief(depth, drawn);
     const risks = [how ?? '', stake, a.takes ? a.note : '', spends, c?.cast?.said, ...marks.map(m => Words.upper(m.said))].filter(Boolean).join(' · ');
     if (c && draw.index.has(c.id)) {
       // What it opens (the words that can be said at a door) opened beneath it, as under the four.
@@ -575,15 +571,14 @@ export class GlanceStage {
         const gilded = !!a.continues && Guidance.shown(app), depth = GlanceStage.depth(app, a.choice);
         // Its intent on a phone, its title where there is room, as the engine's question holds them (OR-2223).
         const label = RowDepths.words(depth, () => GlanceStage.label(app, a, c));
-        const said = GlanceStage.note(a, c, label), aimed = !!said && !!a.aimSaid;
-        // Beneath it only what it adds: never what kind of thing it is (its indicator says that), but whom it is done
-        // with where its words do not say (the owner, 11 November: "Offer the heel of a loaf": to whom?).
-        const own = (aimed && !gilded ? undefined : said) ?? GlanceStage.whom(app, a, label);
+        const own = GlanceStage.note(a, c, label), whom = GlanceStage.whom(app, a, label);
         // How its fight would go stands on it once, in its mark (OR-13461).
-        const drawn = [label, ...a.marks.map(m => m.brief ?? '')].join(' '), note = RowDepths.beside(depth, drawn, own);
+        const drawn = [label, ...a.marks.map(m => m.brief ?? '')].join(' ');
+        const note = [whom, RowDepths.borne(depth, drawn, own)].filter(Boolean).join(' · ');
         // One indicator at the left carries what it is: one colour, by the precedence every client reads (see Pip);
         // the rest of it stays neutral (the owner, 11 November: colour concentrated, sparing, consistent).
-        const seen = SecondLook.parts(open, app.state.frame, a.choice, { depth, drawn: label, gilded });
+        const seen = SecondLook.parts(open, app.state.frame, a.choice, { depth, drawn: label, gilded,
+          ...own && !a.aimSaid ? { note: own } : {} });
         const parts = { ...GlanceStage.marked(app, a.choice, gilded), ...RowDepths.brief(depth, drawn), look: seen.look,
           more: seen.more };
         const tone = parts.indicator?.tone;
@@ -595,14 +590,14 @@ export class GlanceStage {
           {!draw.index.has(c.id) ? <ChoiceRow.Button className={`led-act${tone ? ` tone-${tone}` : ''}`}
             data={{ action: 'choice', choice: c.id }} act={c.id} onClick={() => app.choose(c)} number={i + 1}
             {...parts}
-            label={Typography.curl(label)} {...note ? { aside: GlanceStage.aside(note) } : {}}
+            label={Typography.curl(label)} {...note ? { aside: Typography.curl(note) } : {}}
             extra={a.marks.map(GlanceStage.mark)} />
           : <ChoiceRow.Act choice={c} draw={draw} shown={i + 1}
             className={`led-act${c.id === top ? ' first' : ''}${tone ? ` tone-${tone}` : ''}`
               + `${a.afar ? ' afar' : ''}`}
             {...parts}
             label={Typography.curl(label)}
-            aside={note && GlanceStage.aside(note)}
+            aside={note && Typography.curl(note)}
             extra={a.marks.map(GlanceStage.mark)} />}
           <PlaceStage.Opened choice={c} draw={draw} />
         </li>;
@@ -611,20 +606,10 @@ export class GlanceStage {
         {line && <SecondLook.Line app={app} />}</ol>
     );
   }
-  // What a row says under its words: what it adds (whom it is done with, what it opens); but what kind of thing it is
-  // ("an aim", "to learn", "worth a look", "for you") is its mark's to say, and said only to a reader of the page (the
-  // blind playtest of 13 November, BP-08: the indicator and the composition carry it; the words had made the scene a
-  // form's labels).
-  static get kinds(): ReadonlySet<string> {
-    return new Set(['an aim', 'another aim', 'your aim', 'for you', ...Object.values(Emphasis.words)]);
-  }
-  // What a row of the four risks, whole where the row has room for it, else in the engine's few words (Mark.brief).
+  // What a row of the four risks, in the engine's few words (Mark.brief); whole on a second look at it.
   static mark(this: void, m: Promoted['marks'][number]): ReactNode {
-    return <RowAside.Fitted key={m.kind} className={`led-mark mark-${m.kind}${m.danger ? ` danger-${m.danger}` : ''}`}
-      {...m.brief ? { brief: Words.upper(m.brief) } : {}}>{Typography.curl(Words.upper(m.said))}</RowAside.Fitted>;
-  }
-  static aside(note: string): ReactNode {
-    return GlanceStage.kinds.has(note.toLowerCase()) ? <span className="sr-only">{note}</span> : Typography.curl(note);
+    return <span key={m.kind} className={`led-mark mark-${m.kind}${m.danger ? ` danger-${m.danger}` : ''}`}>
+      {Typography.curl(Words.upper(m.brief ?? m.said))}</span>;
   }
   // As the player would say it, in the engine's words for one of the four ("Make much of the grey dog").
   static label(app: ReaderApp, a: Promoted, c: Choice): string { return FourWords.title(GlanceStage.at(app), a, c); }

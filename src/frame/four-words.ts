@@ -1,6 +1,6 @@
 import type { Glance, Promoted } from '../presentation/glance-types';
 import type { Screen } from '../presentation/screen-types';
-import type { Choice } from '../presentation/choice-list';
+import { ChoiceList, type Choice } from '../presentation/choice-list';
 import { Attending } from '../presentation/attending';
 import { Doable, type Row } from '../presentation/doable';
 import { Words } from '../presentation/words';
@@ -36,7 +36,14 @@ export class FourWords {
   }
   // Each of the four by its choice, in the words the page draws it in: its title.
   static titles(at: FourAt): Map<string, string> {
-    return new Map((this.offered(at) ?? []).map(a => [a.choice, this.named(at, a)]));
+    return new Map((this.offered(at) ?? []).map(a => [a.choice, this.gone(this.named(at, a), a, at.screen)]));
+  }
+  // The row that takes an aim up as the company goes by its way (HeldWay) says which way in its own words ("Set out to
+  // look for your sister, by Streamhold green"): what a row goes to had been beside it alone (OR-13798).
+  private static gone(title: string, { takes, note, exit }: Promoted, screen?: Screen): string {
+    const way = takes && note ? screen?.exits.find(e => e.id === exit)?.destination.name : undefined;
+    // Never where its words name it already ("Set out to search the fallen stones", to the fallen stones).
+    return way && !title.includes(ChoiceList.inline(way)) ? `${title}, by ${ChoiceList.inline(way)}` : title;
   }
   // One of the four in its words, as the choice it is taken as (taken).
   static named(at: FourAt, a: Promoted): string {

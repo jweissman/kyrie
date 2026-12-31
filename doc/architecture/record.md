@@ -1505,7 +1505,7 @@ registers' readers take from it (the views, the gate, the pace, the census, an i
 | OR-8303 | Talking to the reeve is drawn green and gives nothing. "Talk to… (cold play) | closed (9 Dec, defects-1226): test/small/promise-kept-through | P1 | atlas |
 | OR-8304 | The starstone seam is drawn violet and wakes nothing. In the adit's… | closed (9 Dec, defects-1226): test/small/promise-kept-through | P1 | atlas |
 | OR-8306 | The fight's hand has no room for its four. At 820×1180 and… | closed (13 Dec, frame-1224): test/fight-hand-room-browser | P1 | rows |
-| OR-8307 | The narrative drawn over the place's head at 1280. In the hall… | closed (13 Dec, frame-1225): test/small/head-beside-telling | P1 | rows |
+| OR-8307 | The narrative drawn over the place's head at 1280. In the hall… | closed (13 Dec, frame-1225): test/small/place-pane | P1 | rows |
 | OR-8308 | Two marks of one row read as drawn over each other. "Could… | closed (13 Dec, frame-1225): test/small/sheet-geometry | P2 | rows |
 | OR-8333 | The SRD's missing conditions: dazzled, blinded, fascinated, shaken, frightened, confused, sickened, nauseated,… | duplicate (12 Dec): split into OR-8344 to OR-8347 | P2 | spellcasting |
 | OR-8409 | A parse kept by its Kyr keeps the files its first reader… | closed (10 Dec, places-1210): test/small/kept-parse-places | P3 | layers |

@@ -28,7 +28,7 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('a lens, paged', () => {
       await SetOut.now(page); await driver.settle();
       const pager = page.locator(LensPages.pager);
       for (let step = 0; step < 8 && !await pager.count(); step++) {
-        if (await page.locator('.rail-mark.opens-go').count()) { await Rail.open(page, 'go'); await driver.settle(); }
+        if (await Rail.has(page, '.rail-mark.opens-go')) { await Rail.open(page, 'go'); await driver.settle(); }
         if (await pager.count()) { break; }
         await page.locator('.glance .lens [data-act]').first().click(); await driver.settle();
       }

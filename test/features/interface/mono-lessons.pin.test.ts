@@ -39,15 +39,12 @@ describe('Interface › The Spectrum\'s lessons on the painted page', () => {
   it('lays the place at rest on its whole painting, its words on solid ground', () => {
     // The ground is the dark table's, opaque.
     expect(/--ground:\s*#[0-9A-Fa-f]{6}\b/.test(css('foundations.css'))).toBe(true);
-    for (const at of ['.world-body > .focus.focus', '> .world-bar .title-block', '.portrait .pn', '.talk .dialogue']) {
-      expect(rule('rest.css', at)).toMatch(/background:\s*var\(--ground\)/);
-    }
-    expect(rule('rest.css', '.world-body > .focus.focus')).toMatch(/backdrop-filter:\s*none/);
-    // No band laid over the painting's top, and no shade over its foot or its side: the last word on each is none.
-    expect(rule('rest.css', '.scale-scene > .world-bar').split(';').filter(d => /background:/.test(d)).at(-1))
-      .toMatch(/background:\s*none/);
-    expect(rule('rest.css', '.world-body > .surface::after')).toMatch(/content:\s*none/);
-    expect(rule('rest.css', '.scene-surface:not(.unlit) .scene-view .scenery::after')).toMatch(/content:\s*none/);
+    expect(rule('place.css', '.world-body > .focus')).toMatch(/background:\s*var\(--ground\)/);
+    expect(rule('place.css', '.portrait .pn')).toMatch(/background:\s*var\(--ground\)/);
+    expect(rule('rest.css', '.talk .dialogue')).toMatch(/background:\s*var\(--ground\)/);
+    // No shade over the painting, whatever stands on it (OR-13798).
+    expect(rule('place.css', '.scene-view .scenery img')).toMatch(/filter:\s*none/);
+    expect(rule('place.css', '.scene-view .scenery::after')).toMatch(/content:\s*none/);
   });
   it('says a row\'s second look, once asked for, in one reserved line of fixed height, never under the row', () => {
     const depth = RowDepth.of('Ask Eamon for news of the beeches beyond the mill-race');

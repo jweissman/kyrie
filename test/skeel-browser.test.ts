@@ -37,7 +37,7 @@ const whole = async (page: Page, d: MonoDriver) => {
   }
   for (const lens of PlacePages.lenses) {
     const mark = `.rail-mark.opens-${lens}`;
-    if (!await page.locator(mark).count()) { continue; }
+    if (!await Rail.has(page, mark)) { continue; }
     await Rail.open(page, lens).catch(() => undefined); await d.settle();
     seen.push(await text(page));
     await Rail.click(page, mark).catch(() => undefined); await d.settle();

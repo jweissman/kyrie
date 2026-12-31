@@ -143,7 +143,7 @@
 /* ---- How pages lay rows out: in a column, one spacing apart in every menu (OR-505: --row-gap, the one distance
    between one row and the next; a group's heading stands between groups, never a gap of a list's own).
    test/row-spacing-browser measures it. ---- */
-:root :is(.glance .led, .glance .openers, .talk .replies, .talk .dialogue .answer > .leave, ol.led, .options-page .rows,
+:root :is(.glance .led, .talk .replies, .talk .dialogue .answer > .leave, ol.led, .options-page .rows,
   .title-menu ul, .journal .keep, .world-page .focus .led, .world-page.scale-scene .glance .led, .fight .hand-menu,
   .plates) { gap: var(--row-gap); }
 :root .talk .dialogue .answer > .leave { display: grid; margin-top: var(--row-gap); }
@@ -152,7 +152,6 @@
 :root .talk .dialogue .answer > .choosing { padding-bottom: 0; mask-image: none; }
 :root .talk .leave > .more-talk, :root .journal .keep > li { margin: 0; }
 :root :is(.composed .composed-list, .composed .composed-rows) { gap: var(--row-gap); }
-:root .world-page.scale-scene .glance .openers > .choice-row { align-self: stretch; }
 
 
 /* ---- The telling's budget (SceneBudget, Narrator's glanced): what more the place has to tell, unfolded in place by a
@@ -161,12 +160,11 @@
 /* Read over any painting (M22's review: lost against a bright sky), and said as something to open, not a heading. */
 
 /* ---- Nothing pressed is set in capitals (design-system.md: capitals are the label role's alone): the book's tabs, a
-   conversation's fold, the scene's openers and the fight's quieter options, which set their own. ---- */
-:root :is(.sheet-key, .more-talk > summary, .openers .opener, .fight-log-toggle .option,
+   conversation's fold and the fight's quieter options, which set their own. ---- */
+:root :is(.sheet-key, .more-talk > summary, .fight-log-toggle .option,
   .book-head :is(.back-to, .at-place), .option.quiet) { text-transform: none; letter-spacing: 0; }
 :root :is(.sheet-key, .more-talk > summary, .fight-log-toggle .option, .book-head :is(.back-to, .at-place)) {
   font: var(--type-aside); }
-:root .openers .opener:not(.choice-row) { font: var(--type-choice); }
 /* The fold's word stands where the rows' words do (their padding and border), not at the column's edge. */
 :root :is(.more-talk, .said-before) > summary { padding-left: 23px; }
 

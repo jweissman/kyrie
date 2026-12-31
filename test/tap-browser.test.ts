@@ -21,10 +21,8 @@ class Tapping {
     await at.scrollIntoViewIfNeeded();
     if (touch) { await at.tap(); } else { await at.click({ delay: 0 }); }
   }
-  // A sustained act drawn now: the search on the rail where there is one to make, else a wait in the time lens.
+  // A sustained act drawn now: a wait in the time lens.
   static async sustained(page: Page, d: MonoDriver): Promise<string> {
-    const search = '.scene-rail .rail-mark.by-glyph[data-act]';
-    if (await page.locator(search).count()) { return search; }
     if (!await page.locator('.glance .lens-time').count()) { await d.click('.rail-mark.opens-wait'); }
     // Of its rows the acts, no way among them: what the scene leads with stands over a lens (LensKept).
     return '.glance .lens-time [data-act]:not([data-act^="exit:"]):not([data-act^="travel:"])';

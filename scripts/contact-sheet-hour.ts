@@ -47,13 +47,13 @@ export class SheetHour {
   async town(): Promise<void> {
     const { page, d, cam } = this;
     await cam.step('town', 'The first way the place offers, taken', () => this.onward());
-    // The lenses folded at rest into their diamond (OR-1084), taken up, where they are earned.
-    if (cam.broken || !await page.locator('[data-action="lenses"]').count()) { return; }
-    await cam.step('lenses', 'The lenses unfolded from their diamond', () => Rail.click(page, '[data-action="lenses"]'));
-    await page.click('[data-action="lenses"]').catch(SheetHour.none);
+    // The lenses in the menu, unfolded there from the row that holds them (OR-13798), where they are earned.
+    if (cam.broken || !await Rail.has(page, '[data-action="lenses"]')) { return; }
+    await cam.step('lenses', 'The menu, its lenses unfolded', async () => { await Rail.reach(page, '.rail-mark.opens-look'); });
+    await Rail.aside(page, false).catch(SheetHour.none);
     for (const [part, said] of [['go', 'Go… opened'], ['look', 'Look… opened'], ['wait', 'Wait… opened']] as const) {
       const mark = `.rail-mark.opens-${part}:not(:disabled)`;
-      if (this.cam.broken || !await page.locator(mark).count()) { continue; }
+      if (this.cam.broken || !await Rail.has(page, mark)) { continue; }
       await cam.step(`${part}-lens`, said, () => Rail.click(page, mark));
       await d.key('Escape').catch(SheetHour.none);
     }
@@ -178,7 +178,7 @@ export class SheetHour {
   // The map, where it is earned (compactification hides it until a map is found).
   async map(): Promise<void> {
     const { page, d, cam } = this;
-    if (cam.broken || !await page.locator('[data-control="map-mark"]').count()) { return; }
+    if (cam.broken || !await Rail.has(page, '[data-control="map-mark"]')) { return; }
     await cam.step('map', 'The map', async () => {
       await d.mode('m');
       await page.waitForSelector('.field-land.board[data-board="ready"]', { timeout: 180000 });

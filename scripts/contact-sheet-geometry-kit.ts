@@ -7,7 +7,7 @@ export class GeometryKit {
   // The place's title block within a head; else the outermost slot about it that is not the background (a slot drawn
   // within another is the other's); else the background.
   static slotOf(el: Element): string | undefined {
-    if (el.closest('.world-bar .title-block')) { return 'title'; }
+    if (el.closest('.world-bar .title-block, .place-name')) { return 'title'; }
     let named: string | undefined, behind = false;
     for (let e: Element | null = el; e; e = e.parentElement) {
       const s = e.getAttribute('data-slot');

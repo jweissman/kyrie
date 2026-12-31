@@ -6,9 +6,10 @@ import { Pressable } from '../test/support/pressable';
 // The frame's geometry census (OR-8297; the owner, 12 December: "lots of composition errors … narrative text block
 // overlapping the title hero area"): on every page a contact sheet pictures, the frame's slots measured as boxes, and
 // what breaks the one frame named by page and size. A slot is what PageFrame.slot marks (data-slot: background,
-// header, narrative, menu, rail), and the place's title block (.world-bar .title-block) a slot of its own within its
-// head. A slot is measured by its pieces as drawn: each line of its text, each thing that can be touched, each picture,
-// each ground (a box with a background or an edge of its own), each within the window and whatever clips it. Breaches:
+// header, narrative, menu, rail), and the place's title block (.place-name, or the map's .world-bar .title-block) a
+// slot of its own within its head. A slot is measured by its pieces as drawn: each line of its text, each thing that
+// can be touched, each picture, each ground (a box with a background or an edge of its own), each within the window
+// and whatever clips it. Breaches:
 // text: a line of one slot under or over a piece of another (nothing floats over text), or two lines of one slot
 // drawn over each other; a line drawn in no slot is measured as of none (unslotted);
 // overlap: a piece of one slot over a piece of another, neither of them text;
@@ -21,9 +22,10 @@ import { Pressable } from '../test/support/pressable';
 // cut: a line of text cut across its height by its own box with nothing to say there is more (OR-9801: the character's
 // aims had ended on half a line);
 // wrap: a row's words drawn on more than one line (the owner's playtest, 13 December, OR-8558: a title on two lines
-// unreadable on a client narrower than the page);
+// unreadable on a client narrower than the page), but for the painted place's own rows (.world-page), whose words go on
+// to a second line whole where the engine's shortest do not fit one, and are never cut (OR-13798);
 // height: rows of one menu (one list) of unequal height (OR-8485: a subtitle broken onto two lines had made its row
-// taller than the others), a quiet control or move among them apart.
+// taller than the others), a quiet control or move among them apart, and the painted place's rows as above.
 // The background's paintings and grounds stand behind every slot by design and are no piece of it; its text and
 // its touches are.
 export type GeometryKind = 'text' | 'overlap' | 'outside' | 'row' | 'stray' | 'cut' | 'wrap' | 'height';
@@ -147,7 +149,7 @@ export class SheetGeometry {
       if (!el || !text || el.closest('script, style, [aria-hidden="true"]') || !kit.shown(el)) { continue; }
       const range = document.createRange(); range.selectNodeContents(n);
       nodes++;
-      const title = !!el.closest('.choice-row > .row-label');
+      const title = !!el.closest('.choice-row > .row-label') && !el.closest('.world-page');
       for (const r of range.getClientRects()) {
         const p = r.width >= 2 && r.height >= 2 ? kit.piece(el, 'text', r, text.slice(0, 40)) : undefined;
         if (p) {
@@ -163,7 +165,7 @@ export class SheetGeometry {
   private static readonly drawn = ({ touched, named }: { touched: string; named: string }): Piece[] => {
     const kit = (window as unknown as { GeometryKit: typeof GeometryKit }).GeometryKit, out: Piece[] = [];
     const lists = [...document.querySelectorAll('ol, ul')];
-    for (const el of document.querySelectorAll('[data-slot] *, [data-slot], .world-bar .title-block')) {
+    for (const el of document.querySelectorAll('[data-slot] *, [data-slot], .world-bar .title-block, .place-name')) {
       const s = getComputedStyle(el), r = el.getBoundingClientRect();
       if (s.display === 'contents' || !kit.shown(el) || !r.width || !r.height) { continue; }
       const behind = kit.slotOf(el) === 'background', touch = el.matches(touched);
@@ -174,7 +176,7 @@ export class SheetGeometry {
         : behind || el.closest(touched) || el.closest('svg:not(:scope)') ? undefined
           : el.matches('img, svg, canvas, video') ? 'image' : ground ? 'ground' : undefined;
       const p = kind && kit.piece(el, kind, r);
-      const list = el.matches('.choice-row:not(.quiet-row)') ? el.closest('ol, ul') : null;
+      const list = el.matches('.choice-row:not(.quiet-row)') && !el.closest('.world-page') ? el.closest('ol, ul') : null;
       const stray = kind === 'touch' && !el.closest('[data-menu], [data-rail]') && !el.matches(named);
       if (p) {
         out.push({ ...p, ...stray ? { stray: true as const } : {}, ...el.matches('.choice-row') ? { row: true as const,

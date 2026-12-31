@@ -15,11 +15,15 @@ import { Pip } from './pip';
 import type { Attested } from '../../../src/presentation/attest';
 import { Fold, type Leaf } from '../../../src/presentation/fold';
 import { LensRows } from './lens-rows';
-import { Look } from '../look';
 import { WorldStage } from './world-stage';
 import { PageFrame } from '../page-frame';
 import { Folded } from './folded-rail';
 import { LensHeld } from './lens-held';
+import { PageAway } from './page-away';
+import { SecondLook } from './second-look';
+import { Typography } from '../../../src/presentation/typography';
+import { Words } from '../../../src/presentation/words';
+import { Stage } from './stage';
 import { Act } from './act';
 import { RailMarks, type RailMark } from '../../../src/frame/rail-marks';
 import type { RailLens } from '../../../src/presentation/glance-types';
@@ -30,11 +34,11 @@ import type { RailLens } from '../../../src/presentation/glance-types';
 // lit: an indicator, made only of the witnesses of the rows the control opens (Attest), never a colour of its own.
 type Standing = { lit?: Attested } | { dim: true } | { shut: string } | Record<string, never>;
 
-// The scene's few touches, apart from what is told and what is led with: a small rail of marks at the foot of the
-// screen's right side, well inside its edges (the owner: "a tiny rail of icons at the hard bottom right", nothing of
-// a web page's bar). Go, Look, Wait and Search open in the scene's own panel (see Explorer); the map is
-// its own; the book is opened from the party's aside (AsideView).
-// Each says in words what it is, to a pointer and to a reader of the page.
+// The scene's few touches, apart from what is told and what is led with: the lenses, the compass and the map. They stood
+// on the page until 30 December (the owner, 11 November: "a tiny rail of icons at the hard bottom right"); a page has
+// three places to look since (DR-631), and they are rows of the menu behind its one mark (Menu, OR-13798), each by its
+// glyph and its words. Go, Look, Wait and Search open in the scene's own pane (see Explorer); the map is its own. Over
+// the map itself they are marks still (Books), its one way back among them.
 export class SceneRail {
   // The rail as the engine lists it (RailMarks, OR-8296; the owner, 12 December: "the Rail is a _mess_ now"): one list,
   // every mark drawn by one component (SceneRail.Drawn): the lenses, then the tools (no way back: OR-8724). Two or more lenses are
@@ -50,12 +54,30 @@ export class SceneRail {
         {...list.gathered ? { 'data-fold': 'folded' } : {}} data-alone={alone || undefined}
         aria-label="The lenses, the compass and the map">
         {list.gathered ? <><div className="lenses-fold" id="lenses-fold" role="group" aria-label="The lenses">
-          {lenses.map(drawn)}</div><Folded.Mark app={app} open={open} /></> : lenses.map(drawn)}
+          <SceneRail.Why app={app} />{lenses.map(drawn)}</div><Folded.Mark app={app} open={open} /></> : lenses.map(drawn)}
         {tools.length > 0 && lenses.length > 0 && <span className="rail-gap" aria-hidden="true" />}
         {tools.map(drawn)}
       </nav>
     );
   }
+  // The rail in the menu, a row each, wherever the place is at rest under it: no lens is of a talk, a fight or a book.
+  static Menu({ app }: { app: ReaderApp }) {
+    const here = app.state.frame?.leaf.glance && !app.state.outdoors && Stage.mode(app) === 'explore';
+    return here && RailMarks.of(app.state.frame).marks.length ? <SceneRail.View app={app} /> : null;
+  }
+  // Why the diamond has its colours, in words, over the lenses it holds once they are taken up in the menu.
+  private static Why({ app }: { app: ReaderApp }) {
+    const why = SecondLook.railWhy(app);
+    return why.length ? <p className="rail-why">{Typography.curl(Words.passage(why))}</p> : null;
+  }
+  // What puts away the lens open over the scene, in the window's corner, as any page turned to is (PageAway).
+  static Away({ app }: { app: ReaderApp }) {
+    return SceneRail.open(app) ? <PageAway.Mark away={RailMarks.away} go={() => {
+      LensHeld.hold(app); app.setState({ exploring: undefined, talking: false });
+    }} /> : null;
+  }
+  // The words of a mark, drawn where it is a row of the menu (aside.css): over the map it is its glyph alone.
+  static Said({ mark }: { mark: RailMark }) { return <span className="rail-said">{RailMarks.named(mark)}</span>; }
   // The rail as the engine lists it, the lens the scene holds open said (one lens on at a time: OR-9216).
   static list(app: ReaderApp, onMap?: boolean) {
     return RailMarks.of(app.state.frame, { ...onMap ? { onMap } : {}, open: SceneRail.open(app) });
@@ -81,7 +103,7 @@ export class SceneRail {
       case 'search': return <Pressable.View form="mark" className="by-glyph"
         {...search ? { 'data-action': 'explore' } : {}}
         disabled={!search} data-names={RailMarks.hover(mark)} aria-label={search ? mark.label : 'Search: nothing here to search'}
-        onClick={() => app.explore('look')} glyph={mark.glyph} />;
+        onClick={() => app.explore('look')} glyph={mark.glyph}><SceneRail.Said mark={mark} /></Pressable.View>;
       case 'compass': return <SceneRail.Compass app={app} mark={mark} />;
       case 'map': return <SceneRail.MapMark app={app} mark={mark} />;
       case 'person': return <SceneRail.Person app={app} mark={mark} />;
@@ -108,7 +130,7 @@ export class SceneRail {
       onClick={() => { LensHeld.hold(app, on ? undefined : 'people'); app.setState({ talking: !on, exploring: undefined }); }}>
       {/* Anyone here, a hooded head: not the companion's icon, which promises someone who would join (the owner,
           17 November, FM-05: a companion's icon on the mark whose lens then showed no one who would). */}
-      <Glyphs.View id="someone" className="rail-glyph" />
+      <Glyphs.View id="someone" className="rail-glyph" /><SceneRail.Said mark={mark} />
     </Pressable.View>;
   }
   // The rail where the scene's own panel is not drawn (the map open over it): the same list, the map's
@@ -124,7 +146,7 @@ export class SceneRail {
     const lit = Fold.mark(mark.leaves ?? [], Guidance.shown(app));
     return <Act.View choice={mark.act!} draw={Act.draw(app)} variant="glyph" said={mark.label} hover={RailMarks.hover(mark)}
       className={`rail-mark person-mark${mark.on ? ' pressed' : ''}${lit ? ' lit' : ''}`}>
-      <Glyphs.View id={mark.glyph} className="rail-glyph" /><Pip.View mark={lit} /></Act.View>;
+      <Glyphs.View id={mark.glyph} className="rail-glyph" /><SceneRail.Said mark={mark} /><Pip.View mark={lit} /></Act.View>;
   }
   // The compass (CN-02, CN-03; OR-1880): the ways out of the structure the company is in and between the places within
   // its hex, which is the places lens (Go), never a way into another hex, which is the map's (OR-1242). Its pip the
@@ -147,6 +169,7 @@ export class SceneRail {
     useEffect(() => { if (plan) { PlanPainter.ready(); } }, [plan]);
     return <Pressable.View form="mark" glyph={listed.glyph} data-control="map-mark" {...attrs}
       data-names={RailMarks.hover(listed)} onClick={go}>
+      <SceneRail.Said mark={listed} />
       {onMap ? <Pip.View mark={local} label={`Where you are: ${local?.words ?? ''}`} /> : <Pip.View mark={lit} />}
     </Pressable.View>;
   }
@@ -168,7 +191,7 @@ export class SceneRail {
         data-condition={Pip.condition({ idle: 'dim' in standing })} data-tone={lit?.tone} data-companion={companion || undefined}
       aria-expanded={on} aria-label={said} disabled={!!shut} data-names={RailMarks.hover(mark)}
       onClick={() => Explorer.open(app, on ? undefined : part)} glyph={mark.glyph}>
-      {!shut && <Pip.View mark={lit} />}
+      <SceneRail.Said mark={mark} />{!shut && <Pip.View mark={lit} />}
     </Pressable.View>;
   }
   // No way on from here that can be taken: none, or every one refused (the gallery from the adit's fall, unlit).
@@ -205,7 +228,7 @@ export class SceneRail {
   }
   // Whether a touch opens the engine's lens (else the panel's own list): the strip's tiles over it are marked from it.
   static lensed(app: ReaderApp, lens: 'places' | 'things'): boolean {
-    return !!app.state.frame?.leaf.glance?.lenses?.[lens] && !Look.is('attend');
+    return !!app.state.frame?.leaf.glance?.lenses?.[lens];
   }
   // Whether one of the ways Go… opens bears someone who might join (see Wayfinder.bears).
   static joins(app: ReaderApp): boolean {

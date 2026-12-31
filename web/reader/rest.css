@@ -1,36 +1,5 @@
-/* A place at rest and what is opened over it (the owner, 5 November, late). The place is the picture, its name, its
-   telling whole and who is here; a few quiet touches under the telling open one thing for one purpose: Go… (the
-   wayfinder), Look… (what is at hand), Wait…, and Search. Nothing of the browser's own grammar: no folds, no grids of
-   bordered buttons, no catalogue. */
 
-/* The telling has the column; the touches stay at its foot. */
-/* Never less tall than the last paragraph told, which is shown whole (Scrolled.useEnd: OR-243). */
-.world-page.scale-scene .focus > .glance > .told-col { flex: 1 1 auto; min-height: min(var(--newest, 0px), 46dvh); max-height: none;
-  padding: clamp(18px, 3vh, 28px) var(--menu-inset) 8px; mask-image: none; }
-/* More of the telling below than is in view: its foot fades, so that it is seen to go on (see Scrolled). Brought to
-   its end so that what was told last is whole (OR-243), what came before it is cut at its head, and its head fades. */
-.world-page.scale-scene .focus > .glance > .told-col[data-more] {
-  mask-image: linear-gradient(180deg, #000 calc(100% - 44px), transparent); }
-.world-page.scale-scene .focus > .glance > .told-col[data-above] {
-  mask-image: linear-gradient(0deg, #000 calc(100% - 44px), transparent); }
-.world-page.scale-scene .focus > .glance > .told-col[data-above][data-more] {
-  mask-image: linear-gradient(180deg, transparent, #000 44px, #000 calc(100% - 44px), transparent); }
-/* The touches keep their height at the foot until a lens is unfolded whole; then it takes what the column has left
-   and scrolls within it (the second blind playtest, BL-01: the Go lens's twenty-five ways ran off the fixed screen,
-   the way the rail pointed to among them, out of reach). */
-.world-page.scale-scene .focus > .glance > .do-col { flex: none; }
-.world-page.scale-scene .focus > .glance > .do-col:has(.lens-rest):not(:has(.lens-focus)) {
-  flex: 0 1 auto; min-height: 0; }
-/* A paged lens already fits the four rows. Give its More row the same room as the other three. */
-/* A row's second look stands in the reserved line under the rows (OR-2557), of one height: the column never grows;
-   the line's own room is the foot of the rows, so that the telling above loses no more than the line. */
-.world-page.scale-scene .focus > .glance .do-list:has(.look-line) { padding-bottom: 0; }
-.world-page.scale-scene .focus > .glance .do-list { min-height: 0; overflow-y: auto; overscroll-behavior: contain;
-  scrollbar-width: thin; padding: 4px var(--menu-inset) clamp(14px, 2.4vh, 22px); }
 .setting { margin: 0; }
-@media (min-width: 900px) and (orientation: landscape) {
-  .world-page.scale-scene .world-body { grid-template-columns: minmax(0, 1.6fr) minmax(22rem, 1fr); }
-}
 .setting > p { margin: 0 0 .6em; font: 400 15.5px/1.55 var(--told); color: var(--ivory); text-wrap: pretty; }
 .setting > p.lead { font-size: 17.5px; line-height: 1.5; }
 .setting .presence { margin: 0; }
@@ -46,35 +15,6 @@
 .told-col .next-pull { margin: .6em 0 .8em; font: 400 15px/1.5 var(--told); color: var(--ivory); }
 .told-col .next-pull .at { color: var(--dim); }
 .told-col .came { margin: 0 0 .7em; font: 400 15px/1.5 var(--told); color: var(--dim); }
-
-.openers { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 22px; margin: 6px 0 0; padding-top: 12px;
-  border-top: 1px solid var(--edge); }
-.openers .opener, .openers .act.opener { all: unset; box-sizing: border-box; cursor: pointer; padding: 6px 0;
-  font: 500 13px/1 var(--do); letter-spacing: .16em; text-transform: uppercase; color: var(--ivory);
-  border-bottom: 1px solid transparent; transition: color var(--quick), border-color var(--quick); }
-.openers .opener::before, .openers .act.opener::before { display: none; }
-/* Go…, or the one way on; and a notice posted here not yet read, which is read, not gone by (its own class, so that
-   whatever finds the way on by .opens-go finds only that). In the line's own light: gold is the aim followed's, and
-   only a dot says that what a touch opens serves it (the owner's play of 7 November: Go… in gold on every page meant
-   nothing). */
-/* Wait and Search by their glyphs, in the line's own light (the owner, 6 November). */
-.openers .by-glyph { padding: 2px 0; line-height: 0; }
-.openers .opener-glyph { width: 22px; height: 22px; fill: none; stroke: var(--ivory); stroke-width: 1.6;
-  stroke-linecap: round; stroke-linejoin: round; transition: stroke var(--quick); }
-.openers .by-glyph:hover .opener-glyph, .openers .by-glyph:focus-visible .opener-glyph,
-.openers .act.by-glyph.sel .opener-glyph { stroke: var(--accent); }
-.openers .opener:hover, .openers .opener:focus-visible, .openers .act.opener.sel,
-.openers .opener[aria-expanded="true"] { border-bottom-color: var(--accent); }
-/* The one way on offered as itself (see GlanceStage.only) keeps what it risks on it, a tag beside its name, and once
-   chosen asks again on a line of its own in the line's plain hand (the opener's capitals had run the question on from
-   the name: "To the still water…There is no coming back"); the tag goes once the question says it. */
-.openers .act.opener:is(.risk, .grave)::after { margin-left: 10px; vertical-align: 1px; }
-.openers .act.opener .grave-said { display: block; max-width: 30em; margin-top: 8px; font: 500 14px/1.45 var(--told);
-  letter-spacing: 0; text-transform: none; }
-.openers .act.opener:has(> .grave-said)::after { content: none; }
-/* The aim's step among the quiet touches marked as an action is, a short vertical bar at its left (the Atlas's colour
-   only in its three marks, the owner, 26 November). */
-.openers .opener.led { box-shadow: inset 2px 0 0 var(--gold); padding-left: 10px; }
 
 /* Who is here: everyone, in one row along the foot of the picture, each likeness giving way to the rest down to a
    small face before any is left out; more than a row holds, in two (the owner's own play, 7 November: "+3" had folded
@@ -117,7 +57,6 @@
 /* What is opened: over the whole stage under the place bar, one purpose, put away by its cross or Esc. Look… over the
    picture alone, the telling and the place's touches beside it still to hand (see Explorer). */
 .world-page .explorer { grid-template-rows: auto minmax(0, 1fr); background: rgb(17, 18, 23); backdrop-filter: none; }
-.world-page.scale-scene .world-body > .surface { grid-area: 1 / 1; }
 .world-page.scale-scene .world-body > .explorer.part-look { position: relative; inset: auto; grid-area: 1 / 1;
   min-height: 0; border-top: 0; }
 .explorer-head { padding: 14px clamp(18px, 3vw, 40px) 4px; }
@@ -225,32 +164,6 @@
 .shell.phase-play.scene-full { --frame-w: var(--vw); --frame-h: var(--vh); --gx: 0px; --gy: 0px; }
 .shell.scene-full .frame { background: transparent; border: 0; box-shadow: none; }
 .shell.scene-full .frame::after { display: none; }
-.shell.scene-full .world-page.scale-scene { position: relative; height: var(--vh); }
-.shell.scene-full .world-page.scale-scene > .world-bar { position: absolute; z-index: 3; left: 0; right: 0; top: 0;
-  padding: 18px clamp(18px, 3vw, 40px) 40px; background: linear-gradient(180deg, rgba(10, 11, 14, .78), transparent); border: 0; }
-.shell.scene-full .world-page.scale-scene .world-body { position: absolute; inset: 0; display: block; }
-.shell.scene-full .world-page.scale-scene .world-body > .surface { position: absolute; inset: 0; }
-.shell.scene-full .world-page.scale-scene .world-body > .focus { position: absolute; z-index: 4;
-  top: clamp(84px, 12vh, 120px); right: clamp(14px, 2.4vw, 36px); bottom: auto; width: var(--panel-w);
-  max-height: calc(var(--vh) - clamp(84px, 12vh, 120px) - clamp(14px, 3vh, 36px));
-  border: 1px solid var(--edge-strong); background: rgba(14, 15, 19, .80); backdrop-filter: blur(6px);
-  box-shadow: 0 18px 50px var(--black-55); }
-/* Who is here stands on the painting left of the panel, a danger at its right end (hostile right), not under it. */
-.shell.scene-full .world-page.scale-scene .surface .portraits {
-  right: calc(var(--panel-w) + var(--safe-x, 28px) + 24px); }
-@media (max-width: 899px), (orientation: portrait) {
-  .shell.scene-full .world-page.scale-scene .surface .portraits { right: 18px; }
-  .shell.scene-full .world-page.scale-scene .world-body > .focus { top: auto; left: 0; right: 0; bottom: 0; width: auto;
-    max-height: 52dvh; border-width: 1px 0 0; }
-  /* The frame's menu column at the foot: the screen within its safe zone (OR-305), which the sheet already keeps; the
-     telling over it in the same, neither inset again. */
-  .shell.scene-full .world-page.scale-scene .focus > .glance :is(.told-col, .do-list) { padding-left: 0; padding-right: 0; }
-  /* The panel's own head room is the telling's: a second 25px over it had cut a revelation's last line under the rows
-     (the oubliette's flint at 390). */
-  .shell.scene-full .world-page.scale-scene .focus > .glance > .told-col { padding-top: 0; }
-  /* Who is here, over the painting under the place's name, not under the sheet. */
-  .shell.scene-full .world-page.scale-scene .surface .portraits { top: 150px; bottom: auto; }
-}
 
 /* Someone spoken with, in the scene (amendment 6, A: a conversation is engaging with the current world, not another
    page): the place stays behind, near and dimmed, their likeness as large as before, and what is said in a panel over
@@ -284,7 +197,6 @@
 .shell.scene-full .book-frame > .book { padding-inline: max(0px, calc(var(--safe-l) - var(--book-in) - 16px)); }
 /* The way not shown (?guide=quiet, a company without a cleric: see Guidance): the aim's marks elsewhere on the page
    are drawn as anything else is, so that nothing tells the one right answer. */
-.shell.guide-quiet .openers .opener.led { box-shadow: none; }
 .shell.guide-quiet .wf-preview .wf-aim { display: none; }
 .shell.guide-quiet .wf-row.aimed { border-left-color: transparent; }
 .shell.guide-quiet .replies li.aimed > .act { border-color: var(--edge); box-shadow: none; }
@@ -303,18 +215,6 @@
 /* The safe zone drawn, for development and acceptance (?safe): a thin light line where it runs. */
 .safe-zone { position: fixed; inset: var(--safe-t) var(--safe-r) var(--safe-b) var(--safe-l); z-index: 2147483000;
   border: 1px solid rgba(214, 214, 214, .6); pointer-events: none; }
-.shell.scene-full .world-page.scale-scene > .world-bar { padding: var(--safe-y) var(--safe-x) 44px; }
-/* The place's name and its line keep to the painting's side of the panel, which starts at the same height: "25 Haysel"
-   had run into the telling's first line (the contact sheet, 12 November). */
-/* (:root: the head's own ground below sets max-width: 100%, and had won by coming later, so that a long line, "The barrow
-   under the beeches, the halls of the dead · 1 level down", ran the head under the telling at 1280: OR-8307.) */
-@media (min-width: 900px) and (orientation: landscape) {
-  :root .shell.scene-full .world-page.scale-scene > .world-bar .title-block {
-    max-width: calc(100% - var(--panel-w) - 32px); }
-}
-.shell.scene-full .world-page.scale-scene .world-body > .focus { right: var(--safe-x); top: var(--safe-t);
-  max-height: calc(var(--vh) - var(--safe-t) - var(--safe-y) - 64px); }
-.shell.scene-full .world-page.scale-scene .surface .portraits { left: var(--safe-x); bottom: var(--safe-y); }
 /* The sky sense is read at rest, never a control: its little constellation and name a quiet line under the place's
    head, in its flow, on the painting's side of a wide screen; it never floats over text (AGENTS.md). */
 .sky-sense { display: flex; align-items: center; gap: 7px; margin-top: 8px; color: var(--ivory-90);
@@ -370,28 +270,12 @@
    is said by the mark itself, plainly (the owner, 17 November, FM-05). */
 .rail-mark.pressed, .rail-mark[aria-expanded="true"] { color: var(--ivory); background: var(--ivory-16);
   box-shadow: inset 0 0 0 1.5px var(--ivory-55); }
-.scene-rail .rail-gap { width: 1px; height: 22px; margin: 0 6px; background: var(--edge-strong); }
-/* The lenses folded at rest (Folded, OR-1084): the diamond in their place on the rail, and the lenses in a strip of
-   the rail's own beside it, where they stood, never over the menu's column. Folded, the strip is not there to be
-   pressed or reached by the keys (visibility: the diamond alone is live); taken up (a press, F, Enter on it) or with a
-   lens of it open, it is; no slide, a short fade in place. */
-.scene-rail[data-fold="folded"] .lenses-fold { position: absolute; right: calc(100% + 6px); bottom: -1px; display: flex;
-  gap: 2px; padding: 4px 6px; border: 1px solid var(--edge); border-radius: var(--radius-pill);
-  background: rgba(12, 13, 17, .62); backdrop-filter: blur(6px); opacity: 0; visibility: hidden;
-  transition: opacity var(--quick), visibility 0s linear var(--quick); }
-.scene-rail[data-fold="folded"].unfolded .lenses-fold { opacity: 1; visibility: visible; transition: opacity var(--quick); }
 /* Its glitter: the cut filled, still, with the Atlas colour of what the folded lenses hold, or neutral; the facets
    drawn over it in the rail's ink. The one designed element coloured so (AGENTS.md, the colour grammar). */
 .rail-mark.lenses-mark .glint { position: absolute; inset: 9px; background: var(--glint, var(--ivory-16));
   clip-path: polygon(33.3% 18.75%, 66.7% 18.75%, 83.3% 39.6%, 50% 83.3%, 16.7% 39.6%); opacity: .9; }
 .rail-mark.lenses-mark .facets { position: relative; stroke-width: 1.2; }
-/* Unused, the diamond fades (the owner, 28 December, DR-382: "the diamond would be the only thing left and it can fade
-   when not in use"): with its ground where it is the rail's one mark, and by itself beside a way's; one holding
-   something fades less. Whole again reached by the keys or unfolded, and never by a hand going over it (OR-13518). */
-.scene-rail { transition: opacity var(--quick); }
-.scene-rail:has(> .lenses-mark):not(.unfolded, :focus-within, :has(> .rail-mark:not(.lenses-mark))) { opacity: .55; }
-.scene-rail:has(> .glinting):not(.unfolded, :focus-within, :has(> .rail-mark:not(.lenses-mark))) { opacity: .85; }
-.scene-rail:not(.unfolded, :focus-within) > .lenses-mark.dim { opacity: .35; }
+.scene-rail .rail-gap { width: 1px; height: 22px; margin: 0 6px; background: var(--edge-strong); }
 .rail-mark { all: unset; box-sizing: border-box; position: relative; display: inline-grid; place-items: center; width: 40px;
   height: 40px; border-radius: 50%; cursor: pointer; color: var(--ivory);
   transition: color var(--quick), background var(--quick), opacity var(--quick); }
@@ -425,23 +309,6 @@
 .shell.scene-full .focus > .explorer { position: static; inset: auto; background: none; border: 0; box-shadow: none;
   backdrop-filter: none; max-height: inherit; }
 @media (max-width: 899px), (orientation: portrait) {
-  /* A card inside the safe margins, standing clear above the rail: what is told and chosen never runs under the rail
-     or to the screen's edge (the owner, 11 November). */
-  .shell.scene-full .world-page.scale-scene .world-body > .focus { top: auto; left: 0; right: 0; bottom: 0;
-    /* Below the place's name and line, never over them (the contact sheet, 12 November: the panel had cut the line),
-       nor over a head grown taller (a name on two lines, the sky's sign under it: --bar-now, HeadYield), whose
-       foot of 44px the panel's own 32px of head room may share. */
-    max-height: min(calc(var(--vh) - var(--safe-t) - 96px), calc(var(--vh) - var(--bar-now, 0px) + 40px));
-    /* A scrim, not a box (the owner, 16 November): the painting stays present and darkens toward its foot, edge to edge,
-       while what is told and chosen stays inside the safe margins and clear above the rail (11 November). */
-    box-sizing: border-box; padding: 32px var(--safe-x) calc(var(--safe-b) + 64px); border: 0; box-shadow: none;
-    backdrop-filter: none; background: linear-gradient(to top, rgba(10, 11, 14, .94) 0, rgba(10, 11, 14, .9) 70%,
-      rgba(10, 11, 14, .72) 88%, rgba(10, 11, 14, 0) 100%); }
-  /* And a scrim under the place's name, its hour and the purse at the top of the painting (OR-506: 1.7:1 on a bright
-     sky), feathered out well above the middle. */
-  .shell.scene-full .world-page.scale-scene .world-body > .surface::after { content: ''; position: absolute; inset: 0;
-    pointer-events: none; z-index: 2; background: linear-gradient(180deg, rgba(8, 9, 12, .82) 0,
-      rgba(8, 9, 12, .66) calc(var(--safe-t) + 80px), rgba(8, 9, 12, 0) calc(var(--safe-t) + 170px)); }
   /* Inside the safe zone, with room for a pip standing off its marks (14px had put it past the zone on an upright
      iPad: the five-size walk, 11 November). */
   .scene-rail { bottom: calc(var(--safe-b) + 4px); }
@@ -450,43 +317,11 @@
   .shell.scene-full .setting > p, .shell.scene-full .told-col .first-goal { font-size: 14.5px; line-height: 1.5; }
   .shell.scene-full .setting > p.lead { font-size: 16px; line-height: 1.45; }
   .shell.scene-full .told-col .life, .shell.scene-full .told-col .happened p { font-size: 14.5px; line-height: 1.5; }
-  /* Who is here over the painting under the place's name, not under the sheet (as the phone rule above), inside the
-     safe zone on either side; with Talk on, the place's standing telling gives them its room (the panel had covered
-     a second row of them); what was just done is still told. Go's and Look's tiles give way to their lists in the panel, which a phone has room for alone. */
-  .shell.scene-full .world-page.scale-scene.talking .focus .told-col :is(.setting, .life, .changed, .first-goal, .sight) {
-    display: none; }
-  .shell.scene-full .world-page.scale-scene .surface .portraits { z-index: 5; }
   .shell.scene-full .world-page .surface .lens-strip { display: none; }
   /* Seven marks inside a phone's zone; eight, the folded lenses' diamond among them, unfolded beside it (OR-1084). */
   .scene-rail .rail-mark { width: 36px; height: 36px; }
-  .scene-rail[data-fold="folded"] .rail-mark { width: 31px; height: 31px; }
-  .scene-rail[data-fold="folded"] .lenses-fold { padding: 4px 3px; right: calc(100% + 4px); }
-  .scene-rail[data-fold="folded"] .rail-mark.lenses-mark .glint { inset: 6.5px; }
-  /* Under the place's name, its hour and the purse as they stand (--bar-now, the bar measured: HeadYield), less
-     the bar's own foot; never over them where they run to three lines (the purse's line had come 1 px under the faces
-     at 390: test/talk-reached-browser). */
-  .shell.scene-full .world-page.scale-scene .surface :is(.portraits, .lens-strip) {
-    top: max(calc(var(--safe-t) + 96px), calc(var(--bar-now, 0px) - 30px));
-    bottom: auto; left: var(--safe-x); right: var(--safe-x); }  /* A crowd in two rows at most, small faces and their names said to a reader (OR-503: four rows of named faces had
-     stood over the telling and the rows under it). */
-  .shell.scene-full .world-page.scale-scene .surface .portraits.crowd > li { flex: 0 0 34px; min-width: 34px; }
-  .shell.scene-full .world-page.scale-scene .surface .portraits.crowd .portrait .face { width: 34px; }
-  .shell.scene-full .world-page.scale-scene .surface .portraits.crowd .portrait .pn { position: absolute; width: 1px;
-    height: 1px; overflow: hidden; clip-path: inset(50%); }
-  .shell.scene-full .world-page.scale-scene .surface .portraits.crowd .portrait > .pip-icon { left: -4px; }
-}
-/* On a phone the head yields before the telling does (OR-7798: the bought loft's two-line name had left its column
-   96px, its first line scrolled up toward the card): the place's name a size smaller, on one line where it can be;
-   and a column that still holds more fades at its head by a line's height, not two, so that what is cut reads. */
-@media (max-width: 599px) {
-  .shell.scene-full .world-page.scale-scene > .world-bar h1.place { font-size: 22px; }
-  .world-page.scale-scene .focus > .glance > .told-col[data-above] {
-    mask-image: linear-gradient(0deg, #000 calc(100% - 22px), transparent); }
-  .world-page.scale-scene .focus > .glance > .told-col[data-above][data-more] {
-    mask-image: linear-gradient(180deg, transparent, #000 22px, #000 calc(100% - 44px), transparent); }
 }
 /* Nothing of the place's own to touch, in the scene first: no empty row, and no rule over it. */
-.shell.scene-full .openers:empty { display: none; }
 /* In the scene's panel, Look and Go read as talk with the place: one column, what is at hand (or the ways) as things
    to choose, and what is chosen said under them with what can be done (the owner, 11 November: "a conversation with
    the place, not a separate modal"). */
@@ -526,53 +361,6 @@
 .scene-surface.at-evening .scene-view { filter: brightness(.82) saturate(.85) sepia(.18); transition: filter 1.2s ease; }
 .scene-surface.at-night .scene-view { filter: brightness(.45) saturate(.4) contrast(1.05); transition: filter 1.2s ease; }
 @media (prefers-reduced-motion: reduce) { .scene-surface .scene-view { transition: none; } }
-
-/* ---- The scene at rest, stripped to the painting (the owner, 12 November: the cinematic study, made the one resting
-   scene rather than a second way of drawing it): the telling with no panel round it, and the few things to do each
-   marked only by a rounded line at its left, in the colour of what it is (neutral where it is nothing in particular).
-   A soft shade over the painting's right keeps the words readable on any painting. Who is here, the ways and the
-   things at hand are lenses (see Lenses, SceneRail.Talk), shown across the foot of the painting when one is on. ---- */
-/* A tablet held upright, the telling on the painting too, the painting darkened up from its foot, not a box over it
-   (Mission 21's scenes: the panel's hard rectangle had cut the painting in two at 820 by 1180). */
-@media (min-width: 700px) and (orientation: portrait) {
-  .shell.scene-full .world-page.scale-scene .world-body > .focus {
-    border: 0; background: none; backdrop-filter: none; box-shadow: none; }
-  .shell.scene-full .world-page.scale-scene .world-body > .surface::after {
-    content: ''; position: absolute; inset: 0; pointer-events: none; z-index: 2;
-    background: linear-gradient(0deg, rgba(8, 9, 12, .92) 0%, rgba(8, 9, 12, .82) 48%, rgba(8, 9, 12, .5) 64%,
-      rgba(8, 9, 12, 0) 80%); }
-  .world-page.scale-scene .focus .told-col p,
-  .world-page.scale-scene .focus .glance p { text-shadow: var(--halo); }
-}
-/* On a wide screen held level, the telling on the painting itself; on a phone the panel stays. */
-@media (min-width: 900px) and (orientation: landscape) {
-  .shell.scene-full .world-page.scale-scene .world-body > .focus {
-    border: 0; background: none; backdrop-filter: none; box-shadow: none; }
-  .shell.scene-full .world-page.scale-scene .world-body > .surface::after {
-    content: ''; position: absolute; inset: 0; pointer-events: none; z-index: 2;
-    /* The scrim under the words at the right (OR-506: the telling had stood at 2.3:1 where the shade thinned out); the
-       place's name and its hour stand on their band (OR-2485, below), not on a scrim of their own. */
-    background: linear-gradient(270deg, rgba(8, 9, 12, .9) 0%, rgba(8, 9, 12, .82) 36%, rgba(8, 9, 12, .5) 50%,
-      rgba(8, 9, 12, 0) 64%); }
-  .world-page.scale-scene .focus .told-col p,
-  .world-page.scale-scene .focus .glance p { text-shadow: var(--halo); }
-}
-.world-page.scale-scene .glance .led { gap: 4px; }
-.world-page.scale-scene .glance .openers { border-top: 0; }
-/* The place's head on a band the frame reserves (the external review of 29 November, OR-2485: its name, its hour and
-   the purse had stood over a painting's bright sky, at 1.5:1 at 820 by 1180 and 3.7:1 at 1280, the scrims under them
-   never enough): from a tablet's width up, solid, the dark table's own, as the folio's head is a quiet line on the
-   table, laid over the painting's top as far as the head reaches. The painting keeps its place and its crop under the
-   telling (moved down under the band, its sky had come behind the telling at 820, 2:1). On a wide screen the telling
-   keeps its place beside the head, on the band and then on the painting's shaded side. On a phone the head keeps the
-   painting behind it, where the painting is little more than the head's ground and a band would put it away: its lines
-   read on OR-506's scrim, the purse in the head's ivory. */
-@media (min-width: 700px) {
-  .shell.scene-full .world-page.scale-scene > .world-bar { background: #0A0B0E; }
-}
-@media (max-width: 699px) {
-  .shell.scene-full .world-page.scale-scene > .world-bar :is(.stage-purse, .stage-aim) { color: var(--ivory); }
-}
 /* The lens strip (see Lenses): Go's ways or Look's things across the foot of the painting, where the likenesses stand
    when the talk lens is on; each a small tile, its one pip of what it is, inside the safe zone. */
 .world-page .surface .lens-strip { position: absolute; left: var(--safe-x, 28px); bottom: var(--safe-y, 24px); z-index: 3; margin: 0; padding: 0;
@@ -603,94 +391,12 @@
 .lens-name { font: 500 11.5px/1.2 var(--do); text-align: center; max-width: 100%; overflow: hidden;
   display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; text-shadow: var(--halo); }
 
-/* A thing that can change the world, drawn among the touches (a posted notice beyond the four, something of yours
-   here, a thing found to look at): a row like the acts led with, its words in sentence case and its line at the left,
-   neutral, or the aim's gold where it serves it (the owner, 12 November: "everything should be expressed as an action
-   if it can change the world"). The ways on stay quiet words. */
-.world-page.scale-scene .glance .openers { display: flex; flex-direction: column; align-items: stretch; gap: 4px; }
-.world-page.scale-scene .glance .openers > :not(.as-act) { align-self: flex-start; }
-
 /* A crowd (more than a row holds): everyone is named under their likeness, whole, on two lines where it is long. Names had
    come up only under a hand (OR-13518), since cut short they had made the picture's foot a list ("Aldous F…"). */
 .world-page .surface .portraits.crowd .portrait .pn { white-space: normal; }
-
-/* ---- The painting whole, the words on solid ground (the Spectrum's lesson for the painted page, OR-2556: "the
-   painting fills the screen; the words sit on solid ground"). The place's painting fills the stage edge to edge at
-   every size, no band laid over its top and no shade over its foot or its right; it is covered only where a box of
-   words stands, and every box is solid, the dark table's own ground, with no transparency, fade, scrim or blur under
-   it: the place's head (its name, its hour, the purse) a box sized to its lines; what is told and done the panel,
-   beside the subject on a wide screen and along the foot on a phone or an upright tablet; who is here named on a chip
-   of the same ground; the rail's marks on it too. Words never need a shadow to be read. ---- */
-.shell.scene-full .world-page.scale-scene > .world-bar { background: none; border: 0; pointer-events: none; }
-.shell.scene-full .world-page.scale-scene > .world-bar .title-block { pointer-events: auto; box-sizing: border-box;
-  width: fit-content; max-width: 100%; margin: -12px -16px; padding: 12px 16px; background: var(--ground); }
-:root .shell.scene-full .world-page.scale-scene > .world-bar :is(h1.place, .when, .chapter, .stage-purse, .stage-aim) {
-  text-shadow: none; }
-.shell.scene-full .world-page.scale-scene .world-body > .surface::after,
-.shell.scene-full .world-page.scale-scene .scene-surface:not(.unlit) .scene-view .scenery::after { content: none; }
-.shell.scene-full .world-page.scale-scene .world-body > .focus.focus { background: var(--ground); border: 0;
-  backdrop-filter: none; box-shadow: none; }
-.shell.scene-full .world-page.scale-scene .focus :is(.told-col, .glance) p { text-shadow: none; }
-/* Cover the full text box over pale skies, keeping the face and name in place (OR-10338). */
-.shell.scene-full .world-page.scale-scene .surface .portraits .portrait .pn { padding: 3px 5px; margin-block: -2px;
-  background: var(--ground); text-shadow: none; }
 .shell.scene-full .scene-rail { background: var(--ground); backdrop-filter: none; }
 /* A conversation's words and the book's leaf, held up over the place, on the same solid ground. */
 .shell.scene-full .talk .dialogue, .shell.scene-full .book-frame { background: var(--ground); backdrop-filter: none; }
-@media (min-width: 900px) and (orientation: landscape) {
-  .shell.scene-full .world-page.scale-scene .world-body > .focus.focus { padding: 12px 0; top: calc(var(--safe-t) - 12px);
-    max-height: calc(var(--vh) - var(--safe-t) - var(--safe-y) - 52px); }
-}
-
-/* ---- The rows free (the owner, 11 December: "the menu action items -- why can't they be free, in their own space,
-   without any background? We can give them a subtle background if we have to but get them free, they're the
-   lifeblood"). The place's head and what is told stay on solid ground, the black square the owner asked for behind
-   the narration as behind the title; the panel itself is no longer a box: the rows stand on the painting in their own
-   space, each on a faint ground of its own so that it reads at any painting (held by the contact sheet's contrast
-   ratchet), the painting showing between them. ---- */
-.shell.scene-full .world-page.scale-scene .world-body > .focus.focus { background: none; }
-.shell.scene-full .world-page.scale-scene .focus .told-col { box-sizing: border-box; padding: 14px 18px;
-  background: var(--ground); }
-/* Nothing told, no ground: the empty black box where words would go (the owner's playtest, 13 December, OR-8420).
-   The column stays, unpadded, for what measures it (the held place, the scroll's cue). */
-.shell.scene-full .world-page.scale-scene .focus .told-col:not(:has(p, h1, h2, h3, li, figure, img)) {
-  padding: 0; background: none; }
-.shell.scene-full .world-page.scale-scene .focus [data-slot="menu"] { margin-top: 10px; display: flex;
-  flex-direction: column; gap: var(--row-gap); background: none; }
-:root .shell.scene-full .world-page.scale-scene .focus [data-slot="menu"]
-  .choice-row.choice-row:not(.shut, [disabled], [aria-disabled="true"]) {
-  background-color: color-mix(in oklab, var(--ground) 74%, transparent); }
-/* What a thing or a riddle asked in place of the four says over its rows is told, so on the telling's solid ground. */
-.shell.scene-full .world-page.scale-scene .focus [data-slot="menu"] > li.focus-said { margin: 0; padding: 10px 14px 10px 22px;
-  background: var(--ground); }
-/* Under the hand, never while it is still on a page that came under it (PressGuard's data-still, as row.css: OR-97;
-   unguarded here, a resting scene's row lit under a hand that had not moved, OR-8720; :where keeps its weight). */
-:root:where(:not([data-still])) .shell.scene-full .world-page.scale-scene .focus [data-slot="menu"]
-  .choice-row.choice-row:hover:not(.shut, [disabled], [aria-disabled="true"]) {
-  background-color: color-mix(in oklab, color-mix(in oklab, var(--row-tone) var(--row-hover), var(--ground)) 82%,
-    transparent); }
-:root .shell.scene-full .world-page.scale-scene .focus [data-slot="menu"]
-  .choice-row.choice-row:is(.sel, :focus-visible, [data-considered]):not(.shut, [disabled], [aria-disabled="true"]) {
-  background-color: color-mix(in oklab, color-mix(in oklab, var(--row-tone) var(--row-lit), var(--ground)) 88%,
-    transparent); }
-:root .shell.scene-full .world-page.scale-scene .focus [data-slot="menu"]
-  .choice-row.choice-row:is(.shut, [disabled], [aria-disabled="true"]) { background-color: color-mix(in oklab,
-    var(--ground) 74%, transparent); }
-/* What lies below the telling is said by a fade into its own black, not by a mask (a mask let the painting through the
-   square: the contact sheet, 11 December, the first line at 3.2:1), a sticky band of the ground at the foot within the
-   square's padding (foundations.css); what lies above is clipped at the square's top edge, on black (a band there lay across the first
-   line like a stroke through it). */
-.shell.scene-full .world-page.scale-scene .focus > .glance > .told-col:is([data-more], [data-above]) {
-  mask-image: none; -webkit-mask-image: none; }
-@media (max-width: 899px), (orientation: portrait) {
-  /* All that is told, as far as three tenths of the screen, the head giving way (HeadYield), never less than its
-     newest paragraph. */
-  .shell.scene-full .world-page.scale-scene .focus > .glance > .told-col {
-    min-height: max(min(var(--newest, 0px), 46dvh), min(var(--told-high, 0px), 30dvh)); }
-  /* The telling's own square keeps its padding on a phone (a rule above sets the column's sides to nothing, for the
-     panel's box it no longer has). */
-  .shell.scene-full .world-page.scale-scene .focus > .glance > .told-col { padding: 12px 14px; }
-}
 
 /* ---- A phone's frame (the owner, 11 December, OR-8197: "perhaps the main rail _should_ go on top for the phone
    build … the four items are pinned to very bottom of the page on the phone"). The rail at the top of the safe zone
@@ -699,30 +405,6 @@
    them. Touched things stay inside the zone (test/safe-zone-browser); the game's mark alone is the corner's. ---- */
 @media (max-width: 899px), (orientation: portrait) {
   .shell.scene-full .scene-rail { top: var(--safe-t); bottom: auto; right: var(--safe-x); }
-  /* The room the rail takes beside it (--rail-room) or above it (--rail-under), set below by the rail's marks. */
-  .shell.scene-full .world-page.scale-scene > .world-bar .title-block { max-width: calc(100% - var(--rail-room, 132px));
-    margin-top: calc(var(--rail-under, 0px) - 12px); }
-  .shell.scene-full .world-page.scale-scene .world-body > .focus { padding-bottom: var(--safe-b); }
-}
-
-/* ---- The rail over the place's head on a phone (OR-8719): its marks 44 px with 8 px between, as at every size
-   (OR-1087, scale.css; OR-8198 had made them 40 px and 2 px apart only to fit the way back beside the lenses, and the
-   way back has left the rail: OR-8724). The place's head leaves it the room its marks take (52 px a mark, the rail's
-   ends and a gap), never running under it. ---- */
-@media (max-width: 899px), (orientation: portrait) {
-  /* No rule between the lenses and the tools where the rail stands over the place's head: the head leaves it the room
-     its marks take, and no more (OR-8297: the rule had pushed the rail over the title block at 820). */
-  .shell.scene-full .scene-rail > .rail-gap { display: none; }
-  .shell.scene-full:has(.scene-rail > button:nth-of-type(3)) { --rail-room: 172px; }
-  .shell.scene-full:has(.scene-rail > button:nth-of-type(4)) { --rail-room: 224px; }
-  .shell.scene-full:has(.scene-rail > button:nth-of-type(5)) { --rail-room: 276px; }
-}
-/* On a phone, three marks or more leave the head too narrow beside them (at 390 "Lowmouth" ran out of a box 110 px
-   wide beside four, its hour over the painting below AA; beside three the head kept 140 px, the weir's gate-yard 254
-   px tall in it, and the telling and the rows under it lost the height: OR-7984): the head the page's width, under
-   the rail. */
-@media (max-width: 599px) {
-  .shell.scene-full:has(.scene-rail > button:nth-of-type(3)) { --rail-room: 0px; --rail-under: 74px; }
 }
 
 /* ---- The place's head gives way, never the rows nor the newest telling (OR-8718, the lead's call of 19 December; see
@@ -740,34 +422,3 @@
 @property --head-h { syntax: '*'; inherits: false; }
 @property --bar-now { syntax: '*'; inherits: false; }
 @property --faces-top { syntax: '*'; inherits: false; }
-:root .shell.scene-full .world-page.scale-scene[data-over] .world-body > .focus.focus {
-  max-height: max(min(calc(var(--vh) - var(--safe-t) - 96px), calc(var(--vh) - var(--bar-now, 0px) + 40px)),
-    min(var(--need, 0px), calc(var(--vh) - var(--safe-t)))); }
-/* With who is here under the head, the panel under them (scale.css), as tall as it must be all the same. */
-:root .shell.scene-full .world-page.scale-scene:is(.talking, :has(.surface .portraits))[data-over]
-  .world-body > .focus.focus {
-  max-height: max(calc(var(--vh) - var(--bar-now, 200px) - 48px), min(var(--need, 0px), calc(var(--vh) - var(--safe-t)))); }
-/* Set smaller, the head keeps who is here under it and under the rail's foot, the panel under them. */
-.shell.scene-full .world-page.scale-scene[data-head] :is(.world-body > .focus, .surface :is(.portraits, .lens-strip)) {
-  --faces-top: max(calc(var(--rail-foot, 0px) + 8px), calc(var(--bar-now, 0px) - 8px)); }
-:root .shell.scene-full .world-page.scale-scene[data-head] .surface :is(.portraits, .lens-strip) { top: var(--faces-top); }
-:root .shell.scene-full .world-page.scale-scene:is(.talking, :has(.surface .portraits))[data-head]
-  .world-body > .focus.focus {
-  max-height: max(calc(var(--vh) - var(--faces-top) - 78px), min(var(--need, 0px), calc(var(--vh) - var(--safe-t)))); }
-.shell.scene-full .world-page.scale-scene[data-head] > .world-bar { padding-bottom: 28px; }
-.shell.scene-full .world-page.scale-scene[data-head] > .world-bar {
-  padding-top: max(calc(env(safe-area-inset-top) + 8px), 16px); }
-:root .shell.scene-full .world-page.scale-scene[data-head] > .world-bar .title-block {
-  max-width: var(--head-w, calc(100% - var(--rail-room, 132px))); max-height: var(--head-h, none); overflow: hidden;
-  margin: -8px -12px; padding: 8px 12px; }
-:root .shell.scene-full .world-page.scale-scene[data-head] > .world-bar h1.place { margin: 0 0 3px; font-size: 16px;
-  line-height: 1.2; }
-.shell.scene-full .world-page.scale-scene[data-head] > .world-bar .when { gap: 0 8px; font-size: 10.5px; line-height: 1.4;
-  letter-spacing: .02em; text-transform: none; }
-.shell.scene-full .world-page.scale-scene[data-head] > .world-bar :is(.stage-purse, .stage-aim) { display: inline;
-  margin: 0; font-size: 10.5px; line-height: 1.4; }
-/* The purse and the aim run on one line there, parted as the purse's own counts are, at their own line's height. */
-.shell.scene-full .world-page.scale-scene[data-head] > .world-bar .title-block { font-size: 10.5px; line-height: 1.4; }
-.shell.scene-full .world-page.scale-scene[data-head] > .world-bar .stage-purse + .stage-aim::before { content: ' · '; }
-.shell.scene-full .world-page.scale-scene[data-head] > .world-bar :is(.chapter, .sky-sense),
-.shell.scene-full .world-page.scale-scene[data-head="least"] > .world-bar .stage-aim { display: none; }

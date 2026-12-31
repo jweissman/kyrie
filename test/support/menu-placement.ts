@@ -79,20 +79,19 @@ export class MenuPlacement {
     // taken up, so that each page of them is measured.
     await Rail.earn(page);
     for (const part of ['talk', 'go'] as const) {
-      const mark = page.locator(`.rail-mark.opens-${part}`);
-      if (!await mark.count() || !await mark.isEnabled()) { continue; }
-      // Put away by a second press on its mark: Escape with nothing nearer to go back to is the way out of play now
+      if (!await Rail.has(page, `.rail-mark.opens-${part}:not(:disabled)`)) { continue; }
+      // Put away by the corner's ×: Escape with nothing nearer to go back to is the way out of play now
       // (the game's own page, e45d964d0), and had ended the walk there.
       await Rail.open(page, part); await d.settle(); await at(`lens:${part}`);
-      await page.click(`.rail-mark.opens-${part}`); await d.settle();
+      await Rail.rest(page); await d.settle();
     }
     const talk = page.locator('[data-act$="#talk"]').first();
     if (await talk.count()) { await talk.click(); await d.settle(); await at('talk'); await d.away(); }
     for (const s of ['map', 'book'] as const) {
-      // The map by its mark on the rail, the book by the aim in the party's aside (DR-389).
-      const map = page.locator('.rail-mark[aria-label="The map"]');
-      if (s === 'map' ? !await map.count() : !await Rail.read(page)) { continue; }
-      if (s === 'map') { await map.click(); }
+      // The map by its row in the menu, the book by the aim in the party's aside (DR-389).
+      const map = '[data-control="map-mark"]';
+      if (s === 'map' ? !await Rail.has(page, map) : !await Rail.read(page)) { continue; }
+      if (s === 'map') { await Rail.click(page, map); }
       await d.settle(); await page.waitForTimeout(1200); await at(s);
       if (s === 'book') {
         // Options is the party's aside's alone (DR-382), whose mark stands on the book too.

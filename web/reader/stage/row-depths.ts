@@ -16,11 +16,15 @@ export class RowDepths {
   static words(depth: Depth | undefined, given: () => string): string {
     return depth ? RowDepth.line(depth, RowDepths.phone()) : given();
   }
-  // What the words drawn leave out of what the row stakes (Depth.stake: its coin, its hours, its one try, its odds),
-  // said beside them before whatever else is; and what is said of it where the row has no room for more (brief).
+  // What the words drawn leave out of what the row costs, takes and risks, said beside them before whatever else is;
+  // and what is said of it where the row has no room for more (brief).
   static beside(depth: Depth | undefined, drawn: string, note?: string): string | undefined {
     const stake = RowDepth.staked(depth?.stake, drawn);
     return [stake, RowDepth.unstaked(note, stake, depth?.intent)].filter(Boolean).join(' · ') || undefined;
+  }
+  // The same at the place, where nothing else is said beside a row (RowDepth.beside, OR-13798).
+  static borne(depth: Depth | undefined, drawn: string, note?: string): string | undefined {
+    return RowDepth.beside(depth ?? {}, drawn, note);
   }
   static brief(depth: Depth | undefined, drawn: string): { brief?: string[] } {
     const few = depth ? RowDepth.few(depth, drawn) : [];

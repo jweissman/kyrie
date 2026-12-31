@@ -31,7 +31,7 @@ import { SetOut } from './support/set-out';
 // In the dark of the fall no way on is open: the compass's mark, where the company has one, is shut (a life begins
 // with no compass but one it has: the owner, 28 November), and M brings up no empty lens (OR-211).
 const inTheDark = async (page: Page, d: MonoDriver) => {
-  expect(await page.locator('.scene-rail .opens-compass:not([disabled])').count()).toBe(0);
+  expect(await Rail.has(page, '.rail-mark.opens-compass:not([disabled])')).toBe(false);
   await page.keyboard.press('m');
   expect(await page.locator('.glance .lens').count()).toBe(0);
   expect((await d.inspect()).place?.id).toMatch(/adit_fall$/);

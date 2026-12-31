@@ -17,7 +17,7 @@ import { MonoDriver } from './mono-driver';
 //   at a laptop's window: "it shouldn't make content hidden due to overflowing the area"; an answer and three notes
 //   had put the four under the window's foot).
 export interface MonoPage { at: string; mode: string; four: string[]; moved: string[]; numbered: string[];
-  ground: string[]; marks: number; outside: string[]; card?: number }
+  ground: string[]; marks: number; outside: string[]; foot?: number }
 export class MonoHour {
   readonly pages: MonoPage[] = [];
   private readonly taken = new Map<string, number>();
@@ -53,10 +53,8 @@ export class MonoHour {
       const ground: string[] = [];
       const scene = document.querySelector('.shell.scene-full .world-page.scale-scene');
       if (scene) {
-        // The telling's own column, not the panel: since the rows were freed (OR-8196, the owner, 11 December) the
-        // panel is no box, its rows each on a faint ground of their own, and the words told stand on the solid ground;
-        // a column with nothing told has none (OR-8420).
-        for (const sel of ['.world-body > .focus .told-col', '.world-bar .title-block']) {
+        // One pane holds the name, what is told and the rows (OR-13798).
+        for (const sel of ['.world-body > .focus']) {
           const e = scene.querySelector(sel);
           if (!e || !(e as HTMLElement).innerText.trim()) { continue; }
           const s = getComputedStyle(e), alpha = /rgba\([^)]*,\s*([\d.]+)\)/.exec(s.backgroundColor)?.[1];
@@ -66,8 +64,7 @@ export class MonoHour {
         const body = scene.querySelector('.world-body > .surface');
         const over = body && getComputedStyle(body, '::after').content;
         if (over && over !== 'none') { ground.push(`the painting shaded: ${over}`); }
-        const bar = scene.querySelector('.world-bar');
-        if (bar && getComputedStyle(bar).backgroundColor !== 'rgba(0, 0, 0, 0)') { ground.push('a band over the painting'); }
+        if (scene.querySelector('.world-bar')) { ground.push('a band over the painting'); }
       }
       const marks = [...document.querySelectorAll('.place-mark, .place-dash')].filter(visible).length;
       // A talk opens at its first words (DR-422), upright one page that scrolls, at a desk the conversation's own
@@ -82,9 +79,10 @@ export class MonoHour {
         .filter(e => { const r = e.getBoundingClientRect();
           return r.top < -1 || (r.bottom > innerHeight + 1 && !scrolled(e, r.bottom - innerHeight)); })
         .map(e => `${(e as HTMLElement).innerText.replace(/\s+/g, ' ').trim().slice(0, 40)} at ${Math.round(e.getBoundingClientRect().top)}`);
-      // Where the place's card stands, on a screen that has it over the panel (HeadYield).
-      const card = document.querySelector('.world-page.scale-scene[data-over] .title-block')?.getBoundingClientRect().top;
-      return { four, numbered, ground, marks, outside, ...card === undefined ? {} : { card: Math.round(card) } };
+      // Where the last of the place's rows ends: one height from page to page (OR-13798).
+      const last = scene ? menus.flatMap(m => [...m.querySelectorAll('.choice-row')]).filter(visible).at(-1) : undefined;
+      return { four, numbered, ground, marks, outside,
+        ...last && !scene?.classList.contains('talking') ? { foot: Math.round(last.getBoundingClientRect().bottom) } : {} };
     });
     const moved = await this.steady();
     await this.seen?.(at);

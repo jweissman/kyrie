@@ -2,6 +2,7 @@
 import type { Page } from 'playwright-core';
 import { GeneratedWorld } from '../test/support/generated';
 import { MonoBrowser } from '../test/support/mono-browser';
+import { Rail } from '../test/support/rail';
 import type { MonoDriver } from '../test/support/mono-driver';
 import { EngineHost } from '../web/engine/engine-host';
 import { SheetWalks, type SheetRun } from './contact-sheet-walks';
@@ -94,6 +95,6 @@ export class SheetDiffers {
     if (id === 'left' && await cross.count()) { return cross.first().click(); }
     if (id === 'shut') { return d.click('.trading .choice-row >> nth=0'); }
     await d.pick(c => row.test(c.id) || row.test(c.label), id);
-    if (await page.locator('.opens-compass[aria-expanded="true"]').count()) { await d.click('.opens-compass'); }
+    await Rail.rest(page);
   }
 }

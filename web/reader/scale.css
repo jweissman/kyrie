@@ -9,47 +9,10 @@
    The checks: test/scale-browser (targets, gaps and the tablet's type, measured). ---- */
 
 /* The rail's marks: 44 px every one, a hair apart, and the dock clear of a home bar or gesture strip (OR-1087). */
-:root .scene-rail .rail-mark, :root .scene-rail[data-fold="folded"] .rail-mark { width: 44px; height: 44px; }
+:root .scene-rail .rail-mark { width: 44px; height: 44px; }
 :root .scene-rail { bottom: max(calc(var(--safe-y, 24px) + 2px), calc(env(safe-area-inset-bottom) + 16px)); gap: 8px; }
-:root .scene-rail[data-fold="folded"] .lenses-fold { gap: 8px; }
 @media (max-width: 899px), (orientation: portrait) {
   :root .scene-rail { bottom: max(calc(var(--safe-b) + 4px), calc(env(safe-area-inset-bottom) + 16px)); }
-}
-/* Where the rail stands at the top of the safe zone (a phone, an upright tablet: OR-8197), taken up, the lenses stand
-   in a strip of their own under the rail, as wide as the rail and wrapping within it, never beside it over the place's
-   head nor above it past the zone's edge (OR-8297's census: the strip had stood over the title block at 820 and past
-   the zone at 390); and the panel keeps no room at its foot for a strip that is no longer there (the telling had been
-   squeezed to an empty band at 390). */
-@media (max-width: 899px), (orientation: portrait) {
-  :root .shell.scene-full .scene-rail[data-fold="folded"] .lenses-fold { top: calc(100% + 6px); bottom: auto; right: -1px;
-    width: max-content; max-width: var(--fold-max, calc(100% + 2px)); box-sizing: border-box;
-    flex-wrap: var(--fold-wrap, wrap); justify-content: flex-end;
-    border-radius: var(--radius-pill); }
-}
-/* On a phone, where the place's head stands the page's width under the rail (--rail-under, rest.css), the lenses taken
-   up stand in one row under the rail (five marks, 260 px, inside the zone at 390) and the head under them, never the
-   strip over the head (OR-9600: at 390 it had stood in two rows over "The landing at Riverview"): the rail's 74 px,
-   the strip's 6 px off it and its 54 px. */
-@media (max-width: 599px) {
-  .shell.scene-full:has(.scene-rail[data-fold="folded"].unfolded) { --rail-room: 0px; --rail-under: 134px;
-    --fold-max: none; --fold-wrap: nowrap; }
-}
-/* On an upright tablet too in one row, the place's head beside it and no wider than what it leaves: in two rows it had
-   stood over the first line told at 820 (OR-10905). */
-@media (min-width: 600px) and (max-width: 899px), (min-width: 600px) and (orientation: portrait) {
-  .shell.scene-full:has(.scene-rail[data-fold="folded"].unfolded) { --rail-room: 284px;
-    --fold-max: none; --fold-wrap: nowrap; }
-}
-@media (max-width: 600px) {
-  :root .scene-rail .rail-gap { margin: 0 2px; }
-  :root .scene-rail[data-fold="folded"] .rail-mark.lenses-mark .glint { inset: 9px; }
-}
-
-@media (max-width: 899px), (orientation: portrait) {
-  /* With who is here shown under the heading, the panel stands under them (two rows of a crowd at most, about 76 px
-     from under the heading's foot), never over them: what it tells had run under a crowd of sixteen. */
-  .shell.scene-full .world-page.scale-scene.talking .world-body > .focus {
-    max-height: calc(var(--vh) - var(--bar-now, 200px) - 48px); }
 }
 
 /* Narration a size larger wherever it is read (the third review: 10 to 15%). */

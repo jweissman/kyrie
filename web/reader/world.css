@@ -116,8 +116,6 @@
 /* Openings by where they lead: up at the top of the surface, down at its foot, the rest along the foot beside them. */
 .scene-surface .openings.up { position: absolute; top: clamp(14px, 2.6vh, 26px); left: 0; right: 0; justify-content: center; }
 .scene-surface .openings.down { justify-content: center; padding-top: 6px; }
-/* The surface carries the ways from here: the focus does not row them again. */
-.world-page:is(.scale-scene, .scale-board) .focus .glance-row { display: none; }
 .scene-surface .opening .risk { grid-column: 1 / -1; font: 600 10px/1.2 var(--do); letter-spacing: .12em;
   text-transform: uppercase; color: var(--ivory); }
 /* Every way along the foot in one row, moved along when they are many; the first the glance ranks. */
@@ -271,15 +269,7 @@
   .portraits .portrait { width: 60px; }
   .portraits .portrait .face { width: 46px; height: 46px; }
 }
-/* At rest the told lines have the column, scrolling within it only if they must; the aim and Go… / Explore… under. */
-.world-page.scale-scene .focus > .glance > .told-col { flex: 0 1 auto; max-height: none; }
-.world-page.scale-scene .focus > .glance > .do-col { flex: none; }
-.world-page.scale-scene .focus > .glance .do-list { overflow: visible; padding-bottom: 18px; }
 .explorer-body { align-content: start; }
-@media (max-width: 899px), (orientation: portrait) {
-  .world-page.scale-scene .world-body { grid-template-rows: minmax(0, 1.3fr) minmax(0, 1fr); }
-  .world-page.scale-scene .focus { overflow-y: auto; }
-}
 /* A journey stopped short: where, marked on the map over your mark (ivory, since gold is the aim's; ember where what stopped it means harm), and
    whoever means harm drawn apart on the picture's right, ringed red (the owner, 4 November, night). */
 .world-page.interrupted .board-you::after, .world-page.threatened .board-you::after { content: '!'; position: absolute;

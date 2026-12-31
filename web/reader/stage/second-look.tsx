@@ -17,7 +17,7 @@ import { RowDepths } from './row-depths';
 // press (OR-185), so that a tap meant to read never does the act its way to its look is a small mark beside it ('beside':
 // in the slot its key stands in for the keys, hidden while the hand is a finger, menu.css), whose tap opens the look and
 // does nothing else; a second tap, or a tap anywhere else, closes it. A row the engine holds ('press') is read at a press
-// as creation's are (Press, OR-1975). The diamond's why (Rail.why) is opened the same way by a tap on the diamond.
+// as creation's are (Press, OR-1975). The diamond's why (Rail.why) stands over its lenses in the menu (SceneRail.Why).
 // Where it is shown (the Spectrum's lesson for the painted page, OR-2557): in one line of fixed height under the rows,
 // two lines or what the page's rows cost and risk takes at its tallest (SaidRoom), reserved whether or not anything is
 // open, so that nothing moves when a look is. Only what a
@@ -27,7 +27,6 @@ import { RowDepths } from './row-depths';
 export interface Looked { look?: string; more?: ReactNode }
 export class SecondLook {
   static readonly looks = new SecondLooks();
-  static readonly rail = 'rail';
   // The row whose look stands open on the frame drawn.
   static use(app: ReaderApp): string | undefined {
     const on = app.state.frame;
@@ -35,11 +34,12 @@ export class SecondLook {
   }
   // What a row's second look says, and on a touch screen the way to it and the look itself where it stands open: its
   // title's further words where what is drawn is its intent, and each colour's why (gilded: the aim's gold drawn here).
-  static parts(open: string | undefined, on: unknown, id: string, row: { depth?: Depth; drawn: string; gilded?: boolean }):
+  static parts(open: string | undefined, on: unknown, id: string, row: { depth?: Depth; drawn: string; gilded?: boolean; note?: string }):
     Looked {
-    const { depth, drawn, gilded = true } = row;
+    const { depth, drawn, gilded = true } = row, note = depth && RowDepth.further(depth, drawn, row.note);
     if (!depth?.more) { return {}; }
-    const lines = RowDepth.look(depth, drawn, gilded);
+    const { costs, rest } = RowDepth.weighed(depth, drawn, { gilded }), further = RowDepth.weighed(depth, drawn, { gilded, ...note ? { note } : {} });
+    const lines = [...costs, ...rest, ...further.costs.filter(l => !costs.includes(l))];
     if (!lines.length) { return {}; }
     const look = lines.join('\n');
     if (depth.more !== 'beside') { return { look }; }
@@ -53,7 +53,7 @@ export class SecondLook {
   static railWhy(app: ReaderApp): string[] {
     return RowDepth.look({ why: app.state.frame?.leaf.glance?.rail?.why ?? [] }, undefined, Guidance.shown(app));
   }
-  // The reserved line under a menu's rows (OR-2557): the look a finger opened (a row's, or the diamond's); empty, it
+  // The reserved line under a menu's rows (OR-2557): the look a finger opened (a row's); empty, it
   // keeps its height all the same: two lines, or what the place's or the talk's rows cost and risk takes at its tallest,
   // which is never cut (SaidRoom, OR-11206).
   static Line({ app }: { app: ReaderApp }) {

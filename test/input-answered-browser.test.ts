@@ -95,7 +95,7 @@ class Answered {
       // The ways the four have no room for are under a row of their own (More ways…: WaysRow), before the page after.
       const ways = page.locator('[data-act="place:kind:ways"]:visible');
       const more = await ways.count() ? ways : page.locator('[data-act="place:more"]:visible');
-      if (!await more.count() && await page.locator('.rail-mark.opens-go').count()) {
+      if (!await more.count() && await Rail.has(page, '.rail-mark.opens-go')) {
         await Rail.open(page, 'go').catch(() => undefined);
         return this.lensed(page);
       }

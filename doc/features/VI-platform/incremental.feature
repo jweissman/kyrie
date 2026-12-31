@@ -2055,13 +2055,6 @@ Feature: Incremental computation
     Test: has the row it was taken by let go of the focus before the page it came to is set
     Sources: OR-13486; firstway4-1229, 29 Dec
 
-  Scenario: The height of the place's bar is told to those who stand by it, and never to the page
-    Spec: test/small/head-fit-once.test.ts
-    In: the head of a page
-    Test: has the height of its bar told to those who stand by it, and never to the page
-    Sources: OR-13486; firstway4-1229, 29 Dec. The first three ways at 390 styled 334, 414 and 483 elements to be drawn,
-      and with this and the row's focus let go, 219, 206 and 226
-
   Scenario: What a command wrote is told from the entries that differ, the world's lists not gone through
     Spec: packages/kyr-lang/test/fact-lineage.test.ts
     In: a world read off its lists' lines

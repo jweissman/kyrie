@@ -35,7 +35,7 @@ class PlanPage {
     if (await this.page.locator('.fight').count()) { await this.driver.fight(); await this.driver.settle(); }
   }
   async open(): Promise<{ rooms: Record<string, string>; go: string[]; led: string[] }> {
-    await this.page.click('[data-control="map-mark"]');
+    await Rail.click(this.page, '[data-control="map-mark"]');
     await this.page.waitForSelector('.plan-still[data-painted]', { timeout: 30000 });
     return this.page.evaluate(() => {
       const spots = [...document.querySelectorAll('.plan-over .spot')], id = (e: Element) => e.getAttribute('data-place')!;

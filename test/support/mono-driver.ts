@@ -124,9 +124,9 @@ export class MonoDriver {
     // Composed creation pages its rows and cards four at a time (More…, round): turned until the choice is in view.
     for (let p = 0; p < 6 && !await this.page.locator(selector).count()
       && await this.page.locator('[data-option="more"]').count(); p++) { await this.page.click('[data-option="more"]'); }
-    // A lens folded at rest behind its diamond (OR-1084) is taken up first, as a player takes it up (Rail).
+    // A lens or the map is behind the menu's mark (OR-13798): it is opened first, as a player opens it, and put away.
     await Rail.earned(this.page, selector);
-    if (await Rail.within(this.page, selector)) { await Rail.unfold(this.page, !!this.pointer); }
+    const opened = await Rail.reach(this.page, selector, !!this.pointer);
     // Not drawn at all: said with what is drawn, so that a walk stopped tells why (OR-8924: the pinch-bar's row, among
     // the choices, had been waited on for eight seconds and said nothing of the page).
     const there = await this.page.locator(selector).first().waitFor({ state: 'attached' }).then(() => true, () => false);
@@ -137,6 +137,7 @@ export class MonoDriver {
       await this.still();
       if (held) { await MonoDriver.hold(this.page, selector); } else { await MonoDriver.tapWords(this.page, selector); }
     } else if (held) { await MonoDriver.enter(this.page, selector); } else { await this.page.click(selector); }
+    if (opened) { await Rail.aside(this.page, false, !!this.pointer); }
     await this.settle();
   }
   // A finger on a row's words, near its start, as a player taps what it says: a row's second-look mark stands in its
@@ -220,8 +221,7 @@ export class MonoDriver {
   // Who is here is drawn, their likenesses over the picture, while the talk lens is on (WorldStage.Portraits), and the
   // lenses are earned (OR-1245): a spec that talks by a likeness stands on the earned stage, as one that opens a lens.
   async talk() {
-    await Rail.earned(this.page, '.opens-talk');
-    if (await this.page.locator('.opens-talk[aria-pressed="false"]').count()) { await this.click('.opens-talk'); }
+    if (!await this.page.locator('#page.talking').count()) { await this.click('.opens-talk'); }
   }
   // A choice found in what a place at rest opens: the way chosen in Go… and gone by; the thing whose pane holds it in
   // Look…; or Wait….

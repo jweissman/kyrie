@@ -1,0 +1,92 @@
+/* ---- The place, in the painted dress: its painting, one pane in it, and the menu's mark (OR-13798, DR-631; the owner,
+   30 December: "an extremely strict UI budget"). Three places to look and three sizes of letter: the name, what is told,
+   and what one can do. The painting fills the window as it was painted, undimmed. The pane stands in the menu's column
+   (frame.css) with its foot at one height, so that the rows stand still from page to page and only the name moves; its
+   ground may pass the safe zone and nothing read or pressed in it does. What else is had of a place is behind the menu's
+   mark (aside.css). ---- */
+.world-page.scale-scene { --pane-x: var(--menu-inset); --pane-t: 24px; --pane-b: 14px; --told-max: 45dvh;
+  position: relative; height: var(--vh); }
+.world-page.scale-scene :is(.world-body, .world-body > .surface) { position: absolute; inset: 0; display: block;
+  background: none; }
+.shell.scene-full .world-page.scale-scene .scene-surface:not(.unlit) .scene-view .scenery img { filter: none; }
+.shell.scene-full .world-page.scale-scene .scene-surface:not(.unlit) .scene-view .scenery::after { content: none; }
+
+.world-page.scale-scene .world-body > .focus { position: absolute; z-index: 4; box-sizing: border-box;
+  right: var(--menu-r); bottom: calc(var(--safe-b) - var(--pane-b)); width: var(--menu-w); border: 0;
+  max-height: calc(var(--vh) - var(--safe-t) - var(--safe-b) + var(--pane-b)); overflow: hidden;
+  padding: var(--pane-t) var(--pane-x) var(--pane-b); border-radius: var(--radius-row); background: var(--ground); }
+
+/* The name, and over it the chapter of a story told in chapters. */
+.place-name { flex: none; margin: 0 0 10px; }
+.place-name h1.place { margin: 0; font: var(--type-title); color: var(--ivory); text-wrap: balance; }
+.place-name .chapter { margin: 0 0 4px; font: var(--type-choice); letter-spacing: 0; text-transform: none; color: var(--dim); }
+
+/* What is told: one size, whatever tells it. A telling longer than its room keeps the rows where they are: it is read
+   within its own lines, from what was told last, and says that it goes on (Scrolled, GlanceStage.Goes). */
+.world-page.scale-scene .focus > .glance { display: flex; flex-direction: column; flex: 0 1 auto; min-height: 0;
+  margin: 0; max-width: none; overflow: visible; }
+.world-page.scale-scene .focus > .glance > .told-col { flex: 0 1000 auto; box-sizing: border-box; padding: 0;
+  min-height: min(var(--newest, 0px), var(--told-max)); max-height: var(--told-max); mask-image: none; overflow: hidden auto;
+  overscroll-behavior: contain; scrollbar-width: none; font: var(--type-tell-lead); }
+.world-page.scale-scene .focus > .telling { overflow: hidden auto; padding: 0; font: var(--type-tell-lead); }
+.world-page.scale-scene .focus :is(.told-col, .telling) :is(p, .life, .sight, .you, .speech, .opening, .first-goal,
+  .next-pull, .came, .need, .dark-note, .asked-said, .notes) { font: inherit; letter-spacing: 0; text-shadow: none; }
+.world-page.scale-scene .focus :is(.told-col, .telling) :is(.setting, .presence, .happened, .changed, .life, .sight, .threat,
+  .first-goal, .next-pull, .came, .need, .dark-note, .asked-said, .notes, p) { margin: 0; padding: 0; border: 0; }
+.world-page.scale-scene .focus .told-col :is(p + p, * + .setting, .setting + *, .happened + *, * + .happened, * + .life,
+  * + .first-goal, * + .next-pull, * + .came, * + .need, * + .threat, * + .changed, * + .presence, * + .notes) { margin-top: 8px; }
+
+/* What one can do: a row's mark stands under the name's first letter; a row has no ground until it is considered, and
+   its words are never cut: they go on to a second line. */
+.world-page.scale-scene .focus > .glance > .do-col { flex: 0 1 auto; min-height: 0; margin: 14px -13px 0 -9px; padding: 0;
+  overflow: hidden auto; scrollbar-width: none; background: none; }
+.world-page.scale-scene .focus > .glance .do-list { overflow: visible; padding: 0; }
+:root .shell .world-page.scale-scene .focus [data-slot="menu"] .choice-row.choice-row { display: block; min-height: 44px;
+  padding: 11px 13px 11px 25px; white-space: normal; text-wrap: pretty; }
+:root .shell .world-page.scale-scene .focus [data-slot="menu"]
+  .choice-row.choice-row:not(.sel, :hover, :active, :focus-visible, [data-considered], [data-taken]) { background-color: transparent; }
+/* Its words, its icon and what it costs or risks run on as one line of words. */
+:root .shell .world-page.scale-scene .focus .choice-row.choice-row > .row-label { display: inline; white-space: normal !important; }
+:root .shell .world-page.scale-scene .focus .choice-row.choice-row > .row-icons { display: inline; margin: 0; white-space: nowrap; }
+:root .shell .world-page.scale-scene .focus .choice-row.choice-row > :is(.row-aside, .led-mark, .why, .about) {
+  display: inline-block; margin-left: 10px; max-width: 100%; white-space: normal !important; overflow: visible; font: inherit;
+  font-weight: 400; color: var(--dim); }
+/* A lens is the same page with its own rows. */
+.world-page.scale-scene .focus .glance :is(.lens, .lens > ul, .led) { margin: 0; padding: 0; }
+.world-page.scale-scene .focus .lens { display: flex; flex-direction: column; gap: var(--row-gap); }
+.world-page.scale-scene .focus .lens-look { order: -1; }
+.world-page.scale-scene .focus .lens-look:not(:has(.second-look)) { display: none; }
+/* The words a lens has over its rows are told as the place's are. */
+.world-page.scale-scene .focus .lens .seen, .world-page.scale-scene .focus .focus-said { margin: 0 13px 10px 9px;
+  font: var(--type-tell-lead); color: var(--ivory); }
+.world-page.scale-scene .focus .lens > .lens-seen { width: auto; padding: 0; background: none; }
+:root[data-touch] .shell .world-page.scale-scene .focus .choice-row.choice-row:has(> .row-more) { padding-right: 44px; }
+:root[data-touch] .shell .world-page.scale-scene .focus .choice-row.choice-row > .row-more { position: absolute; inset: 0 0 0 auto;
+  width: 44px; margin: 0; }
+/* A row's second look opens over the rows, which stand still under it. */
+.world-page.scale-scene .focus .led { display: flex; flex-direction: column; }
+.world-page.scale-scene .focus .look-line { order: -1; min-height: 0; margin: 0; padding: 0 13px 0 9px; font: inherit; }
+.world-page.scale-scene .focus .look-line:not(:has(.second-look)), .world-page.scale-scene .focus .look-room { display: none; }
+.world-page.scale-scene .focus .look-line > .second-look { position: static; padding: 0; background: none;
+  font: var(--type-choice); font-weight: 400; color: var(--dim); }
+
+/* Who is here, asked for by the talk's lens or shown for the danger they are: at the painting's foot, beside the pane. */
+.world-page.scale-scene .surface .portraits { left: var(--safe-l); bottom: var(--safe-b);
+  right: calc(var(--menu-r) + var(--menu-w) + 24px); }
+.world-page.scale-scene .surface .portraits .portrait .pn { padding: 3px 5px; margin-block: -2px; background: var(--ground); }
+
+/* On a phone, or any window held upright, the pane is the window's foot from edge to edge and the painting stands over it
+   at one size, so that neither its cut nor its scale changes with the page's length. */
+@media (max-width: 899px), (orientation: portrait) {
+  .world-page.scale-scene { --pane-x: var(--safe-l); --pane-t: 18px; --told-max: 8lh; }
+  .world-page.scale-scene .world-body > .surface { bottom: 24dvh; }
+  .world-page.scale-scene .world-body > .focus { left: 0; right: 0; bottom: 0; width: auto; border-radius: 0;
+    min-height: 24dvh; max-height: calc(var(--vh) - var(--safe-t)); padding: var(--pane-t) var(--safe-r) var(--safe-b) var(--safe-l); }
+  .world-page.scale-scene .surface .portraits { left: var(--safe-l); right: var(--safe-r); top: var(--safe-t); bottom: auto; }
+  /* A crowd in two rows at most, small faces and their names said to a reader (OR-503). */
+  .world-page.scale-scene .surface .portraits.crowd > li { flex: 0 0 34px; min-width: 34px; }
+  .world-page.scale-scene .surface .portraits.crowd .portrait .face { width: 34px; }
+  .world-page.scale-scene .surface .portraits.crowd .portrait .pn { position: absolute; width: 1px; height: 1px;
+    overflow: hidden; clip-path: inset(50%); }
+  .world-page.scale-scene .surface .portraits.crowd .portrait > .pip-icon { left: -4px; }
+}

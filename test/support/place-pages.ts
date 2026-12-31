@@ -51,13 +51,10 @@ export class PlacePages {
     return false;
   }
   // A lens left on is kept from place to place (LensHeld, OR-8539) and shows its own rows in place of the four: put
-  // away first, as a player does by its mark (the hour's walk had stood at the churchyard with the talk lens on, the
-  // door's row on no page it turned).
+  // away first, as a player does by the corner's × (the hour's walk had stood at the churchyard with the talk lens on,
+  // the door's row on no page it turned).
   private static async unlensed(page: Page, settle: () => Promise<unknown>): Promise<void> {
-    for (const lens of PlacePages.lenses) {
-      const on = `.rail-mark.opens-${lens}:is([aria-pressed="true"], [aria-expanded="true"])`;
-      if (await page.locator(on).count()) { await Rail.click(page, on); await settle(); }
-    }
+    if (await page.locator(Rail.away).count()) { await Rail.rest(page); await settle(); }
   }
   // Through each lens on the rail (the places, what is at hand, the waits, who is here), its own pages turned (its
   // More…), left open where it holds what is sought, put away where it does not.
@@ -65,7 +62,7 @@ export class PlacePages {
   private static async lensed(page: Page, find: string, settle: () => Promise<unknown>): Promise<boolean> {
     for (const lens of PlacePages.lenses) {
       const mark = `.rail-mark.opens-${lens}`;
-      if (!await page.locator(mark).count()) { continue; }
+      if (!await Rail.has(page, mark)) { continue; }
       await Rail.open(page, lens).catch(() => undefined); await settle();
       for (let turns = 0; turns < 8; turns++) {
         if (await page.locator(find).count()) { return true; }
@@ -73,9 +70,7 @@ export class PlacePages {
         if (!await more.count()) { break; }
         await more.click(); await settle();
       }
-      if (await page.locator(`${mark}:is([aria-pressed="true"], [aria-expanded="true"])`).count()) {
-        await Rail.click(page, mark); await settle();
-      }
+      await PlacePages.unlensed(page, settle);
     }
     return false;
   }
@@ -84,7 +79,7 @@ export class PlacePages {
     // A lens, gathered with the others behind the diamond where two or more are offered (OR-8296): taken up first, as a
     // player does (Rail.click), never pressed unseen.
     const self = `${PlacePages.self}:not(.pressed)`;
-    if (!await page.locator(self).count()) { return false; }
+    if (!await Rail.has(page, self)) { return false; }
     await Rail.click(page, self); await settle();
     for (let turns = 0; turns < 4; turns++) {
       if (await page.locator(find).count()) { return true; }

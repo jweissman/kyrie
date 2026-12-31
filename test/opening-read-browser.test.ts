@@ -6,6 +6,7 @@ import { join } from 'node:path';
 import type { Page } from 'playwright-core';
 import { SiteBuild } from '../src/cli/site-build';
 import { MonoBrowser } from './support/mono-browser';
+import { Rail } from './support/rail';
 import { refused } from './support/mill-journey';
 import { SetOut } from './support/set-out';
 
@@ -67,12 +68,8 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('the opening\'s pages read before th
       await page.evaluate(`window.kyrieMono.begin(${JSON.stringify(life)})`);
       await MonoBrowser.entered(page, ['explore'], 180000);
       await driver.settle();
-      const hour = page.locator('[data-id="clock"] .hour');
       const date = async () => {
-        expect(await hour.isVisible()).toBe(true);
-        // Its words, not their dress: a head set smaller has them in plain case, one at its full size in capitals
-        // (HeadYield), and the draught's telling is shorter than what stood before it (nightly 51003655881).
-        const when = (await hour.textContent())!.trim();
+        const when = (await Rail.hour(page)).day.trim();
         expect(when).toMatch(/\d+\s+\S+/);
         return when.split(', ').at(-1);
       };

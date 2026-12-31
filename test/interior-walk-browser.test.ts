@@ -46,12 +46,18 @@ class Interior {
   // its left (OR-188: it had been a row of the page's own, an arrow where the indicator stands); nothing across the
   // country offered.
   out() { return this.page.locator('.glance .choice-row', { hasText: /^\s*Out to / }); }
+  // The compass and the map, rows of the menu (OR-13798).
+  async had() {
+    await Rail.aside(this.page, true);
+    const had = { compass: await this.count('.scene-rail .opens-compass'), map: await this.count('.scene-rail [data-view="map"]') };
+    await Rail.aside(this.page, false);
+    return had;
+  }
   // The compass walked by is on still (OR-8539): put away by its mark first, for the scene's own four.
   async inside() {
     await Rail.rest(this.page);
-    const out = this.out();
-    return { compass: await this.count('.scene-rail .opens-compass'), map: await this.count('.scene-rail [data-view="map"]'),
-      out: await out.count(), marked: await out.locator('> .row-mark').count() };
+    const out = this.out(), had = await this.had();
+    return { ...had, out: await out.count(), marked: await out.locator('> .row-mark').count() };
   }
   // What is asked at each size, the screen turned between them as a tablet is, and back to the first: one life walked
   // for both (a world begun and walked is most of a case's cost: each size had begun and walked its own).
@@ -118,7 +124,7 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('the interior walk, in the browser',
     const turned = await w.sizes(async () => {
       const parts: string[] = [];
       for (const part of ['look', 'wait', 'go'] as const) {
-        if (!await w.count(`.rail-mark.opens-${part}:not([disabled])`)) { continue; }
+        if (!await Rail.has(page, `.rail-mark.opens-${part}:not([disabled])`)) { continue; }
         parts.push(part);
         await d.click(`.rail-mark.opens-${part}`);
         expect([part, await w.count('.glance .lens')]).toEqual([part, 1]);
@@ -134,7 +140,7 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('the interior walk, in the browser',
     if (await w.place() !== 'region__s2_u_warren') { await w.to('region__s2_u_warren'); }
     await w.shot('04-the-way-on');
     // A thing looked at, by the things lens: something told of it.
-    if (await w.count('.rail-mark.opens-look:not([disabled])')) { await d.click('.rail-mark.opens-look'); }
+    if (await Rail.has(page, '.rail-mark.opens-look:not([disabled])')) { await d.click('.rail-mark.opens-look'); }
     // A row that looks (the lens's first had become an act at a risk, MT-15's culvert, or the way down looked into,
     // SI-09, which a spec of a look should not lean on).
     const looks = '.glance .lens [data-act]:has-text("Look") >> nth=0';
@@ -150,7 +156,7 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('the interior walk, in the browser',
       steps.push('a thing looked at');
     }
     await w.shot('05-a-thing-looked-at');
-    if (await w.count('.glance .lens')) { await d.click('.rail-mark.opens-look'); }
+    await Rail.rest(page); await d.settle();
     // The rats fought on the fight's page by the company's own tactics: on the SRD's bodies (DR-367) a first-level
     // warrior beats two of one hit point, but may take five of his twelve for it, so it is no fight foregone. Then
     // the nest's buck, struck by the hand's own Attack: a target chosen for the blow, and another from one turn to the
@@ -202,7 +208,7 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('the interior walk, in the browser',
     // walk is begun on the earned stage, ?earned, as a map found earns it; the lenses' marks stand from the start, so
     // pressing one no longer earned it on the way) and the compass still, the character's own from the start (OR-1880).
     await d.click('.glance .choice-row:has-text("Out to") >> nth=0');
-    expect(await w.sizes(async () => [(await w.inside()).compass, await w.count('.scene-rail [data-view="map"]')]))
+    expect(await w.sizes(async () => Object.values(await w.had())))
       .toEqual(Interior.sizes.map(() => [1, 1]));
     await w.shot('08-out-in-the-town'); steps.push('out');
     console.log(`INTERIOR ${width}x${height}: ${steps.join(' | ')} (targets ${picked.join(', ')})`);

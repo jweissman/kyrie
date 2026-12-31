@@ -4816,12 +4816,22 @@ be beautiful. The lead's calls, which can be taken back:
   to a reader.
 - **The way out is said once there:** the cross, or the row that goes back; "ESC back" where there is neither. The
   console line has the hour and the air, and no longer says SCENE or FIGHT.
+- **The painted place is one pane in its painting** (31 December, the lead's choice of three drawings, and the Instruments
+  builder's calls in it; to be taken back like the rest):
+  - the name, what is told and the rows stand on one solid ground in the menu's column, or across the foot of a phone, its
+    foot at one height, so that the rows stand still from page to page. This takes the place of rows free on the painting
+    (the owner, 11 December, OR-8196);
+  - the lenses, the compass and the map are rows of the menu, with the day, the weather, the town, the food and the coin.
+    The diamond stands there, still and coloured, by the row for what is on offer; the menu's own mark has no colour;
+  - beside a row's words stand only what it costs, takes or risks. Whatever else was said there is in its second look;
+  - a row's words are never cut: on the painted place alone they may go on to a second line (narrowing OR-8558);
+  - who is here is drawn on the painting when the talk's lens is opened, or for a danger, and not at rest.
 - **It takes nobody from content.** The dungeon, the stories and the graphs go first.
 
 [The ask, with the two pages side by side](architecture/mission-22/beta/asks/2026-12-30-learn-from-the-spectrum.md). Adds
 to: DR-005, DR-018, DR-233, DR-267. Narrows, in the Spectrum: DR-035, DR-487. Supersedes there: DR-482's first point.
 Capability: IV-experience/rows.feature, IV-experience/spectrum.feature. Rows: OR-13797 to OR-13799, OR-13757 to
-OR-13759.
+OR-13761.
 
 ### DR-632 · A floor is drawn as a plan of its rooms and walls, laid out once and painted by every dress · 2026-12-30 · active
 

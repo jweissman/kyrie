@@ -189,8 +189,9 @@ class Discovery {
     await MonoDriver.enter(page, '[data-option="set-out"]');
     await page.waitForSelector('[data-mode="explore"]', { timeout: 240000 }); await page.waitForTimeout(1500);
     out['scene choice row (not pressed)'] = await Discovery.states(page, '.glance .choice-row', false, false);
-    await Rail.unfold(page);
-    out['scene rail mark (not pressed)'] = await Discovery.states(page, '.rail-mark.opens-look', false, false);
+    await Rail.reach(page, '.rail-mark.opens-look');
+    out['a lens in the menu (not pressed)'] = await Discovery.states(page, '.rail-mark.opens-look', false, false);
+    await Rail.aside(page, false);
     await page.keyboard.press('m');
     await page.waitForSelector('.field-land.board[data-board="ready"]', { timeout: 120000 });
     await page.waitForTimeout(1200);

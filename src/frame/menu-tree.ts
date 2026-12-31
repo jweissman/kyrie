@@ -10,6 +10,7 @@ import { TalkQuestion, type Question } from './talk-question';
 import { PlaceQuestion } from './place-question';
 import { OpeningQuestion } from './opening-question';
 import { SceneTold } from './scene-told';
+import { RowDepth } from './row-depth';
 import { RowDepths } from './row-depths';
 import { SheetTree, type Books } from './sheet-tree';
 import { ArmedRow } from './armed-row';
@@ -115,12 +116,13 @@ export class MenuTree {
     const armed = ArmedRow.of(focus.armed, asked);
     return armed ? { ...asked, armed, ...asked.told ? { told: SceneTold.asking(asked.told, armed) } : {} } : asked;
   }
-  // The way on from a talk, in the words its row has at the place.
+  // The way on from a talk, in the words its row has at the place, on one line.
   private static onward(frame: Told, kept: MenuNode | undefined, who: string): Onward | undefined {
     const menu = kept ?? this.kept(frame), on = TalkOnward.of(frame, menu, who);
     if (!on) { return undefined; }
     const { rows, depths } = RowDepths.placed(frame, on.place, this.opened(menu, []));
-    const row = rows.find(r => r.id === on.row)!, label = depths?.[row.id]?.title ?? row.label;
+    const row = rows.find(r => r.id === on.row)!, depth = depths?.[row.id];
+    const label = depth ? RowDepth.line(depth, false) : row.label;
     return { row: { ...row, label }, leaves: on.place.marks[row.id] ?? [] };
   }
   private static rested(menu: MenuNode): Pick<Question, 'marks' | 'ways' | 'resting' | 'books'> {

@@ -1,4 +1,5 @@
 import type { Locator, Page } from 'playwright-core';
+import { Rail } from './rail';
 
 // A lens shows four acts at a time (the owner, 16 November: never more than four, in any context). Where its acts do
 // not fit, a thing is one row that focuses it, and a run of its alike acts one row in turn (the owner, 17 November: a
@@ -35,7 +36,7 @@ export class LensPages {
   // pages turned and its things focused until the way there is on show; then taken. Where the lens does not hold it,
   // the error says what the lens holds (the browser lane had only timed out on the row, OR-8098).
   static async way(page: Page, click: (selector: string) => Promise<void>, place: string): Promise<void> {
-    if (!await page.locator(`${LensPages.compass}[aria-expanded="true"]`).count()) { await click(LensPages.compass); }
+    if (!await page.locator(Rail.on('go')).count()) { await click(LensPages.compass); }
     await page.locator('.glance .lens-places').first().waitFor({ state: 'attached', timeout: 5000 }).catch(() => undefined);
     await LensPages.top(page);
     const row = `.glance .lens :is([data-act="travel:${place}"], [data-act^="exit:${place}"]) >> nth=0`;

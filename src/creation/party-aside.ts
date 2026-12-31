@@ -8,6 +8,8 @@ import { Words } from '../presentation/words'; import { Hurt } from '../presenta
 import { Floors, type FloorRow } from '../presentation/floors';
 import { FictionalTime } from '../time';
 import { Notebook } from '../frame/notebook';
+import { WhereTold } from '../frame/where-told';
+import { Depth } from '../topology/depth';
 import type { Framed } from '../frame/rail-marks';
 import { SheetMenu } from '../frame/sheet-menu';
 import { SheetApart } from '../frame/sheet-apart';
@@ -54,14 +56,16 @@ export interface AsideAim { label: string; text: string; linked?: string; opens?
 // or cannot draw it, and for a reader of the page; and what opens the map of the land, once they have it.
 export interface AsideHex { drawn: HexDrawn; name: string; said: string; opens?: Choice }
 export interface AsideShown {
-  id: 'aside'; name: string; when?: { hour: string; day: string };
+  // where: what the place they are in stands in, and how deep under the ground (OR-13798: under the name of every room
+  // until then).
+  id: 'aside'; name: string; when?: { hour: string; day: string }; where?: string;
   // floor: in a dungeon, the floor they stand on and what they know of it (OR-13788).
   members: AsideMember[]; followers: AsideFollower[]; facts: AsideFact[]; floor?: FloorRow; aim?: AsideAim;
   hex?: AsideHex;
   foot: PageRow[];
 }
 // What the aside is made of: a frame of play, and its fight where there is one.
-export type Asided = Framed & { combat?: CombatScreen; ending?: unknown };
+export type Asided = Framed & { title?: string; combat?: CombatScreen; ending?: unknown };
 
 export class PartyAside {
   static readonly named = 'The party';
@@ -70,7 +74,8 @@ export class PartyAside {
     if (!frame) { return { id: 'aside', name: this.named, members: [], followers: [], facts: [], foot }; }
     const screen = frame.screen, fight = frame.combat?.outcome ? undefined : frame.combat;
     const shut = this.shut(frame), aim = this.aim(screen, shut), floor = Floors.here(screen);
-    return { id: 'aside', name: this.named, when: this.when(screen),
+    const where = this.where(frame);
+    return { id: 'aside', name: this.named, when: this.when(screen), ...where ? { where } : {},
       members: screen.party.map(m => this.member(m, shut, fight)), followers: this.followers(screen),
       facts: this.facts(screen), ...floor ? { floor } : {},
       ...aim ? { aim } : {}, ...screen.hex ? { hex: this.hex(screen, screen.hex, shut) } : {}, foot };
@@ -113,6 +118,11 @@ export class PartyAside {
       ...'opens' in opens && aim.linked ? { linked: aim.linked } : {}, ...opens }
       : seen ? { label: 'Your aim', text: held ? 'None followed' : 'None yet', ...opens } : undefined;
   }
+  private static where({ title, screen }: Asided): string {
+    if (!title || !screen.place) { return ''; }
+    const { name, depth } = screen.place, near = WhereTold.nearest({ title, screen }, name);
+    return [...near.filter(n => n !== name), depth && !Floors.here(screen) ? Depth.where(screen.place) : ''].filter(Boolean).join(', ');
+  }
   // The hour as the clock has it, and what of the day it is: "Day 2, 8:40 a.m." and "Morning, fair, 24 Wolfmoon".
   private static when(s: Screen): NonNullable<AsideShown['when']> {
     const part = FictionalTime.part(s.elapsed);
@@ -148,7 +158,7 @@ export class PartyAside {
   // What the aside says, a line each, for a client that prints it (the terminal): the hour, each of the company, what
   // they go by, the aim.
   static lines(a: AsideShown): string[] {
-    return [...a.when ? [`${a.when.hour} · ${a.when.day}`] : [],
+    return [...a.when ? [`${a.when.hour} · ${a.when.day}`] : [], ...a.where ? [a.where] : [],
       ...a.members.map(m => `${m.name}, ${m.line.toLowerCase()}: ${this.how(m)}`),
       ...a.followers.map(f => `${f.name}, ${f.said}`),
       ...a.facts.map(f => `${f.label}: ${f.value}${f.note ? `, ${f.note}` : ''}`),

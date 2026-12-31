@@ -6,6 +6,7 @@ import { join } from 'node:path';
 import type { Page } from 'playwright-core';
 import { SiteBuild } from '../src/cli/site-build';
 import { MonoBrowser } from './support/mono-browser';
+import { Rail } from './support/rail';
 import type { MonoDriver } from './support/mono-driver';
 import { LensPages } from './support/lens-pages';
 import { Turned } from './support/turned';
@@ -67,9 +68,9 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('portraits', () => {
     await to('region__s2_green');
     await d.talk();
     faces.push(...await measure('who is here'));
-    // The talk lens put away by its mark, as a player presses it again. Escape puts it away too since OR-7131
+    // The talk lens put away by the corner's cross. Escape puts it away too since OR-7131
     // (test/small/talk-lens-put-away); when this walk was written Escape with it open was the way out of play.
-    await page.click('.rail-mark.opens-talk'); await d.settle();
+    await Rail.rest(page); await d.settle();
     await d.mode('c');
     faces.push(...await measure('the character'));
     const where = new Set(faces.map(f => f.where.split(':')[0]!.replace(/ at \d+x\d+$/, '')));
