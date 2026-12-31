@@ -77,7 +77,6 @@ Module gate "The last sea-gate" {
   }
   Initially Set encounterXp(conger) to 60.
   Rule conger_rises when not at(conger, well) and able(conger) and not at(party, well) and hour(clock) >= 0 { Assert at(conger, well). }
-  Rule conger_sinks when at(conger, well) and not at(party, well) and hour(clock) >= 6 and hour(clock) < 21 { Retract at(conger, well). }
   Discovery fault_found "The great windlass of the sea-gate at {hamlet} has lost its pawl, the iron tooth that holds it: without it the gate cannot be wound shut and held." {
     Found by searching gatehouse "The socket beside the ratchet is empty, and its pin-holes are bright. The pawl that should stand in it, the iron tooth that holds the drum, is gone. Whatever held it, it went down: there are fresh scrapes on the slot's edge where something heavy fell.".
   }
@@ -359,7 +358,7 @@ Module gate "The last sea-gate" {
   Thing ifanboat "Ifan Rhys's boat, under the shut gate" nowhere {
     State waiting "Below the slot Ifan Rhys holds his boat against the shut gate with the pole, and waits.".
   }
-  Rule boat_comes when mended(party) and not flooded(party) and not boatCome(party) and at(party, gatehouse) says "Below the gatehouse a flat-bottomed boat noses up the sluice-cut against the shut gate, low in the water with sacks, and Ifan Rhys at the pole. He looks up at you through the slot in the floor and does not call out." { Assert boatCome(party). Retract at(ifan, hamletgreen). Assert at(ifan, gatehouse). Assert at(ifanboat, gatehouse). }
+  Rule boat_comes when mended(party) and not flooded(party) and not boatCome(party) and at(party, gatehouse) and not reeveWarned(party) says "Below the gatehouse a flat-bottomed boat noses up the sluice-cut against the shut gate, low in the water with sacks, and Ifan Rhys at the pole. He looks up at you through the slot in the floor and does not call out." { Assert boatCome(party). Retract at(ifan, hamletgreen). Assert at(ifan, gatehouse). Assert at(ifanboat, gatehouse). }
   // With the reeve come out to the gate, the boat is let through or turned back in front of her.
   Rule boat_watched when mended(party) and not flooded(party) and not boatCome(party) and at(party, gatehouse) and reeveWarned(party) says "Below the gatehouse a flat-bottomed boat noses up the sluice-cut against the shut gate, low in the water with sacks, and Ifan Rhys at the pole. Behind you the door bangs: the reeve has ridden out to see the gate for herself, as she said she would, and she stands at the slot beside you, looking down at him." { Assert boatCome(party). Retract at(ifan, hamletgreen). Assert at(ifan, gatehouse). Assert at(ifanboat, gatehouse). Retract at(reeve, green). Assert at(reeve, gatehouse). }
   // Under the reeve's eyes or not: come out to the gate, she sees who lets the boat through or turns it back, writes

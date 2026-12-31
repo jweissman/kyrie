@@ -459,7 +459,7 @@
   Action {t}_u_rats_baited "Lay ratsbane at the rats' hole in the cellar" at {t}_u_cellar {
     Requires holding(actor, ratsbane) and able({t}_u_rats) and not {t}_u_baited({t}_u_rats).
     Time 1.
-    On success { Spend ratsbane from actor. Set {t}_u_baited_at({t}_u_rats) to watch(clock). }
+    On success { Spend ratsbane from actor. Assert {t}_u_baited({t}_u_rats). Set {t}_u_baited_at({t}_u_rats) to watch(clock). }
     Result "You lay the ratsbane in twists along the foot of the wall where the droppings are thickest. Something scrabbles behind the brick, and goes quiet. By morning, it will have done its work.".
   }
   Rule {t}_u_rats_poisoned when {t}_u_baited({t}_u_rats) and able({t}_u_rats) and watch(clock) >= {t}_u_baited_at({t}_u_rats) + 36 { Slay {t}_u_rats. }

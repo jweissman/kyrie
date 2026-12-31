@@ -76,7 +76,7 @@ export class DoableJourneys {
     // "Open the world map" at once): the row led with across the country where it is the aim's, in its gold; else the
     // map's own.
     const gilt = all.filter(r => r.chart && r.witnesses.some(w => w.aspects.includes('undertaking')));
-    if (gilt.length) { return all.filter(r => !r.chart || gilt.includes(r)); }
+    if (gilt.length) { return [...all.filter(r => !r.chart || gilt.includes(r)), { id: 'view:map', label: 'Open the world map', does: 'view:map', witnesses: [] }]; }
     const plain = all.filter(r => !r.chart);
     return map || plain.length < all.length
       ? [...plain, { id: 'view:map', label: 'Open the world map', does: 'view:map', witnesses: [] }] : all;

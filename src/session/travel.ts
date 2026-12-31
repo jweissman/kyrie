@@ -143,7 +143,7 @@ export class Travel {
   // What the world said on a leg passed is said with where it was said: Gatesend's thanks, told as the journey ended on
   // the Reedbridge road, had read as if said there (GR-07, S3-0's warrior step 50).
   static way(done: Journeyed): NonNullable<CampaignEvent['way']> {
-    return done.legs.flatMap((l, i) => i < done.legs.length - 1 ? []
+    return done.legs.flatMap((l, i) => i < done.legs.length - 1 ? this.said(l.told ?? [])
       : this.found(l).map(text => ({ text })));
   }
   // Of it, what a leg taught, for the page, which keeps the rest with each leg (Frame.travel).
