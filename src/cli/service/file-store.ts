@@ -38,12 +38,13 @@ export class FileStore {
     return `${plain}?Authorization=${encodeURIComponent(authorizationToken)}`;
   }
   async list(prefix = ''): Promise<StoredFile[]> {
-    const { bucketId } = await this.session(), out: StoredFile[] = [];
+    const { bucketId } = await this.session();
+    let out: StoredFile[] = [];
     for (let from: { startFileName?: string; startFileId?: string } | undefined = {}; from;) {
       const page: { files: { fileName: string; fileId: string; contentLength: number }[]; nextFileName?: string | null;
         nextFileId?: string | null } = await this.ask('b2_list_file_versions',
         { bucketId, prefix, maxFileCount: 1000, ...from });
-      out.push(...page.files.map(f => ({ name: f.fileName, id: f.fileId, bytes: f.contentLength })));
+      out = out.concat(page.files.map(f => ({ name: f.fileName, id: f.fileId, bytes: f.contentLength })));
       from = page.nextFileName ? { startFileName: page.nextFileName, startFileId: page.nextFileId ?? undefined }
         : undefined;
     }

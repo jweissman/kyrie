@@ -16,11 +16,28 @@ Feature: Player, author and procedural agent meeting one authoritative fiction
     Test: pursues a plan past mere moving to the first conversation; a lab walker stops at the same moments
     Sources: the owner, 26 December (asks/2026-12-26-dm-fidelity-and-ground-rules.md); DR-469
 
+  @OR-14003 @P1 @requirement
   Scenario: A sheet, its portrait in it, or a picture goes by a link that opens from anywhere for a week
+    Wanted: "It just seems important for the DM to be able to send/request files like that" | the owner, 30 December
+      (asks/2026-12-30-a-narrator-made-ready.md; DR-675)
     Spec: test/small/files-handed-over.test.ts
     In: files handed over by a link (OR-14003)
     Test: gives the same page the same link, and takes a room's back with the room
-    Sources: the owner, 30 December (asks/2026-12-30-a-narrator-made-ready.md); DR-675, OR-14003, OR-14006
+    Status: closed (30 Dec, files-1230): a private bucket of Backblaze's, tried with the owner's own; opened by its link
+      alone, refused without its pass, and gone when the room closes
+    When: M22-beta, Instruments
+
+  @OR-14006 @P2 @requirement
+  Scenario: The character sheet has their portrait in it, and is laid out as a sheet
+    Wanted: "Could we fold the portrait into the character sheet pdf? Maybe good to also just go through and try to
+      improve the aesthetics of that doc a bit too" | the owner, 30 December
+      (asks/2026-12-30-a-narrator-made-ready.md)
+    Spec: test/play-service.test.ts
+    In: the common play service
+    Test: prints a live sheet with one rule per action, extra field spells and the actual resources
+    Status: closed (30 Dec, files-1230): the portrait, the figures and the six qualities first, the spells by their level
+      with their slots, then gifts and gear; three sheets looked at, at 1280, at 390 and on paper, two pages each
+    When: M22-beta, Instruments
 
   Scenario: The store of files is emptied of what is past its week, and never fills
     Spec: test/small/files-handed-over.test.ts
@@ -28,11 +45,16 @@ Feature: Player, author and procedural agent meeting one authoritative fiction
     Test: removes what is past its week, then the oldest while the store is too full, and only its own
     Sources: the owner, 30 December (asks/2026-12-30-a-narrator-made-ready.md); DR-675, OR-14003
 
+  @OR-14004 @P1 @requirement
   Scenario: A map of a floor under the ground is handed over, with the narrator's own notes, and nothing unseen on it
+    Wanted: "Here is an annotated map of the area after you search it" | the owner, 30 December
+      (asks/2026-12-30-a-narrator-made-ready.md; DR-675)
     Spec: test/maps-handed-over.test.ts
     In: a map handed over
     Test: has the places come to and nothing of the rest, and stands alone
-    Sources: the owner, 30 December (asks/2026-12-30-a-narrator-made-ready.md); DR-675, OR-14004
+    Status: closed (30 Dec, maps-1230): painted as the page paints it; a note of a place not on it is refused. The
+      country's map is OR-14007
+    When: M22-beta, Instruments
 
   Scenario: Nothing is adjudicated while anyone in the company has fallen
     Spec: test/play-pursuit.test.ts
