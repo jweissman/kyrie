@@ -57,7 +57,8 @@ export class RuleWords {
     const facts = EntityIndex.of(module.entities).byId;
     const made = { teaching: new Set(rules.map(r => r.id)),
       noting: new Set(rules.filter(r => !r.effects.length && facts.get(r.teaches!)?.name === r.say).map(r => r.id)),
-      halting: this.asserting(every, 'halts'), calling: this.asserting(every, 'bringingUp') };
+      halting: this.asserting(every, 'halts'), calling: new Set([
+        ...this.asserting(every, 'bringingUp'), ...this.asserting(every, 'remindingOf')]) };
     this.teachers.set(module, made);
     return made;
   }

@@ -242,6 +242,22 @@ Feature: Situations of participants, circumstances, interests, tensions and ways
     In: a trouble somebody knows of
     Test: is called across the green to a company that comes in, unasked, with the row that takes it up
 
+  @OR-14075
+  Scenario: A trouble told of and put aside is brought up once more, on the first visit home after the errand it was put off for has ended (DR-541, OR-14075)
+    Spec: test/trouble-again.test.ts
+    In: a trouble told of and put aside
+    Test: is brought up once more to a company that put it off, home from the errand it was put off for, and never a third time
+
+  Scenario: A trouble told of is not brought up again to a company that chose it (OR-14075)
+    Spec: test/trouble-again.test.ts
+    In: a trouble told of and put aside
+    Test: is not brought up again to a company that chose it
+
+  Scenario: Every trouble that is brought up has words of its own for the second time (OR-14075)
+    Spec: test/trouble-again.test.ts
+    In: a trouble told of and put aside
+    Test: has its words for the second time wherever it has words for the first
+
   Scenario: A trouble just told of is offered before the company's own errand, in the town that told it (OR-11113)
     Spec: test/small/trouble-brought-up.test.ts
     In: a trouble somebody knows of

@@ -27,11 +27,12 @@
 // roles are said in picayunes.json, as its own module.json has them.
 //
 // Beside its Stage a story has what is heard of it in the nearest town, where one is within a day's walk (the first
-// town, of the one in its own hex alone, once the company is back from below): five declarations, as each below has them.
+// town, of the one in its own hex alone, once the company is back from below): six declarations, as each below has them.
 //   a fact      _told: what they know of it: never what only going there would show, nor how it ends
 //   leadsTo     where it is, on the map of whoever has been told
 //   bringsUp    which of the town's people brings it up, to a company that has not asked (data/rules/bonds.kyr)
 //   a Rule      _said: the line they do it in, and that the company knows of it by them
+//   a Rule      _again: the line they do it in once more, to a company that put it off (remindingOf: bonds.kyr)
 //   an Objective, to go there, until they have told the company of it (heardFrom), or, where somebody else there tells
 //                it, until the company has met them: the page offers it to be taken up. Met by coming there, it had led
 //                off again from the pinfold and the turf-hut with nobody spoken to (OR-12505)
@@ -94,6 +95,7 @@
   Initially Assert leadsTo({e}_told, {hut}).
   Initially Assert bringsUp({innkeeper}, {e}_told).
   Rule {e}_said when bringingUp(?who, {e}_told) says "'{name} caught this perch out on the {water}, and lives there alone,' says {?who}. 'A green lamp used to hang over that door. It is gone now.'" teaches {e}_told { Assert toldBy(party, ?who, {e}_told). Retract bringingUp(?who, {e}_told). }
+  Rule {e}_again when remindingOf(?who, {e}_told) says "'That door on the {water} is still dark,' says {?who}. 'You had other business when I told you of it. {name} has hung nothing there in place of the lamp.'" { Retract remindingOf(?who, {e}_told). }
   Objective {e}_go when knows(party, {e}_told) and not heardFrom(party, {e}) toward {hut} "Go out to {name} about the green lamp.".
 --- fisherman_story bell
   // From The Still Hours: a cat that came back without its collar, and the one who went after it.
@@ -106,6 +108,7 @@
   Initially Assert leadsTo({e}_told, {hut}).
   Initially Assert bringsUp({priest}, {e}_told).
   Rule {e}_said when bringingUp(?who, {e}_told) says "'I am praying for {name}'s brother,' says {?who}. 'The {water} took him. {name} blames the cat.'" teaches {e}_told { Assert toldBy(party, ?who, {e}_told). Retract bringingUp(?who, {e}_told). }
+  Rule {e}_again when remindingOf(?who, {e}_told) says "'I am still praying for {name}'s brother,' says {?who}. 'I told you of him before you went out. {name} is alone there yet, but for the cat.'" { Retract remindingOf(?who, {e}_told). }
   Objective {e}_go when knows(party, {e}_told) and not heardFrom(party, {e}) toward {hut} "Go out to {name} about the cat.".
 --- fisherman_story lines
   // Two boats' lines laid over each other, and the mark that kept them apart gone.
@@ -118,6 +121,7 @@
   Initially Assert leadsTo({e}_told, {hut}).
   Initially Assert bringsUp({merchant}, {e}_told).
   Rule {e}_said when bringingUp(?who, {e}_told) says "'No fish today,' says {?who}. 'Two boats on the {water}, and each says the fish are its own. Ask {name}. I only sell them.'" teaches {e}_told { Assert toldBy(party, ?who, {e}_told). Retract bringingUp(?who, {e}_told). }
+  Rule {e}_again when remindingOf(?who, {e}_told) says "'Still no fish,' says {?who}. 'I told you of the two boats, and you had somewhere to be. They are out there yet, and {name} is in one of them.'" { Retract remindingOf(?who, {e}_told). }
   Objective {e}_go when knows(party, {e}_told) and not heardFrom(party, {e}) toward {hut} "Go out to {name} about the two boats.".
 --- fisherman_story tokens
   // From Quittance's Mark-Forger: lead cast for net weights, and for market tokens. What may turn the market's man is
@@ -130,6 +134,7 @@
   Initially Assert leadsTo({e}_told, {hut}).
   Initially Assert bringsUp({innkeeper}, {e}_told).
   Rule {e}_said when bringingUp(?who, {e}_told) says "'Nobody is minding the market,' says {?who}. 'Its man is out at {name}'s on the {water}, with his glass.'" teaches {e}_told { Assert toldBy(party, ?who, {e}_told). Retract bringingUp(?who, {e}_told). }
+  Rule {e}_again when remindingOf(?who, {e}_told) says "'The market's man is not back,' says {?who}. 'I told you he was out at {name}'s. Somebody ought to go and fetch him home.'" { Retract remindingOf(?who, {e}_told). }
   Objective {e}_go when knows(party, {e}_told) and not heardFrom(party, {e}) toward {hut} "Go out to {name} about the market's man.".
 //
 // A mill on a river, and its miller (OR-10482): the second chain, added here and in data alone.
@@ -157,6 +162,7 @@
   Initially Assert leadsTo({e}_told, {mill}).
   Initially Assert bringsUp({merchant}, {e}_told).
   Rule {e}_said when bringingUp(?who, {e}_told) says "'None of this flour is {name}'s,' says {?who}. 'The mill on the {water} keeps too much back. The farms cart their corn a day further.'" teaches {e}_told { Assert toldBy(party, ?who, {e}_told). Retract bringingUp(?who, {e}_told). }
+  Rule {e}_again when remindingOf(?who, {e}_told) says "'This flour is from a day off, still,' says {?who}. 'You were busy when I told you about {name}'s mill. Nobody has gone to see how the toll is taken.'" { Retract remindingOf(?who, {e}_told). }
   Objective {e}_go when knows(party, {e}_told) and not heardFrom(party, {e}) toward {mill} "Go out to {name}'s mill about the toll.".
 //
 // A turf-hut on a fen, and who cuts there (OR-10482): the third chain.
@@ -184,6 +190,7 @@
   Initially Assert leadsTo({e}_told, {turfhut}).
   Initially Assert bringsUp({priest}, {e}_told).
   Rule {e}_said when bringingUp(?who, {e}_told) says "'There is a place by the wall for {name}'s father,' says {?who}. 'He went out on {fen} with a spade when {name} was six.'" teaches {e}_told { Assert toldBy(party, ?who, {e}_told). Retract bringingUp(?who, {e}_told). }
+  Rule {e}_again when remindingOf(?who, {e}_told) says "'The place by the wall is still empty,' says {?who}. 'I told you about {name}'s father. {name} is out on {fen} again today, cutting.'" { Retract remindingOf(?who, {e}_told). }
   Objective {e}_go when knows(party, {e}_told) and not heardFrom(party, {e}) toward {turfhut} "Go out to {name} about the lost father.".
 //
 // A pinfold on a heath, and its pinder (OR-10482): a pen for strays, let out again for a fine.
@@ -210,6 +217,7 @@
   Initially Assert leadsTo({e}_told, {pinfold}).
   Initially Assert bringsUp({merchant}, {e}_told).
   Rule {e}_said when bringingUp(?who, {e}_told) says "'{name} has penned a girl's heifer on {heath} and wants a fine for it,' says {?who}. 'The girl will not go home.'" teaches {e}_told { Assert toldBy(party, ?who, {e}_told). Retract bringingUp(?who, {e}_told). }
+  Rule {e}_again when remindingOf(?who, {e}_told) says "'The girl is still at the pinfold,' says {?who}. 'I told you about her heifer, and you had to go. {name} has not let it out. She has not gone home.'" { Retract remindingOf(?who, {e}_told). }
   Objective {e}_go when knows(party, {e}_told) and not acquainted({e}, party) toward {pinfold} "Go out to {name} about the girl's heifer.".
 --- pinder_story lock
   // A lock is gone from the gate, and a boy pays for it.
@@ -221,6 +229,7 @@
   Initially Assert leadsTo({e}_told, {pinfold}).
   Initially Assert bringsUp({merchant}, {e}_told).
   Rule {e}_said when bringingUp(?who, {e}_told) says "'A boy came in barefoot and asked what boots cost,' says {?who}. '{name} has his, at the pinfold on {heath}.'" teaches {e}_told { Assert toldBy(party, ?who, {e}_told). Retract bringingUp(?who, {e}_told). }
+  Rule {e}_again when remindingOf(?who, {e}_told) says "'That boy was in again, and still barefoot,' says {?who}. 'I told you {name} had his boots. He did not ask me the price this time.'" { Retract remindingOf(?who, {e}_told). }
   Objective {e}_go when knows(party, {e}_told) and not heardFrom(party, {e}) toward {pinfold} "Go out to {name} about the boy's boots.".
 //
 // A great house in its park, and who keeps its gates (OR-13978, DR-665): the fifth chain. The house itself is the
@@ -251,4 +260,5 @@
   Initially Assert leadsTo({e}_told, {parkgate}).
   Initially Assert bringsUp({innkeeper}, {e}_told).
   Rule {e}_said when bringingUp(?who, {e}_told) says "'There are candles in every window of Undley House again,' says {?who}. 'It happens every evening. Nobody is living there but an old woman. The keeper at the gates is {name}, who refuses to go up and see.'" teaches {e}_told { Assert toldBy(party, ?who, {e}_told). Retract bringingUp(?who, {e}_told). }
+  Rule {e}_again when remindingOf(?who, {e}_told) says "'They were lit again last night at Undley House,' says {?who}. 'I told you of the candles, and you went another way. I have started to count them. I wish I had not.'" { Retract remindingOf(?who, {e}_told). }
   Objective {e}_go when knows(party, {e}_told) and not heardFrom(party, {e}) toward {parkgate} "Ask {name} who is living at Undley House.".

@@ -279,9 +279,10 @@ export class Travel {
   }
   private static bringsUp(rule: WorldRule): boolean {
     let reads = false;
-    ModuleWriter.conditionCalls(rule.when, c => { reads ||= c.name === 'bringingUp'; return c; });
-    return reads || rule.effects.some(e => e.call.name === 'bringingUp');
+    ModuleWriter.conditionCalls(rule.when, c => { reads ||= this.troubles.has(c.name); return c; });
+    return reads || rule.effects.some(e => this.troubles.has(e.call.name));
   }
+  private static readonly troubles: ReadonlySet<string> = new Set(['bringingUp', 'remindingOf']);
   // What was said, as the stop says it: the words spoken where it begins with them, else its first sentence.
   private static gist(said: string): string {
     return /^['‘](.+?)[,.!?]?['’](?:\s|$)/.exec(said)?.[1] ?? /^[^.!?]*/.exec(said)![0];

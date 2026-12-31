@@ -149,6 +149,31 @@ Module world_bonds "Standing with people, and what each of them values" {
     says "{?g} calls you over from the door." {
     Assert bringingUp(?g, ?f). Set broughtUpNext(clock) to day(clock) + 1.
   }
+  // Told of one, and gone from the town with it not taken up, the company is asked once more by whoever told it, and
+  // never again (DR-541, OR-14075): on the first visit home after the errand it was put off for has ended, whatever is
+  // followed since (askAgain, which the engine writes: Pursuit.errand), in words of the trouble's own that remember the
+  // first time (`Rule … when remindingOf(?who, trouble) says "…"`). Whether there is any is asked first, of no variable;
+  // and nobody's night is broken for it. It waits for no next day, as a second trouble does (broughtUpNext): two led
+  // lives came home from that errand on the day it was done, and had been asked nothing.
+  Relation askAgain(group, fact).
+  Relation remindingOf(group, fact). Relation remindedOf(group, fact).
+  Query anyToAsk() means company(?c) and askAgain(?c, ?f).
+  Query wouldRemind(g: group, f: fact, c: group) means askAgain(c, f) and toldBy(c, g, f)
+    and not seeks(c, f) and alert(g) and not holdsTongue(g) and not hostile(g, c)
+    and leadsTo(f, ?there) and not been(c, ?there).
+  Rule brings_up_again when anyToAsk() and hour(clock) >= 6
+    and company(?c) and at(?c, ?q) and bringsUp(?g, ?f) and at(?g, ?q) and wouldRemind(?g, ?f, ?c)
+    says "{?g} calls you over again." {
+    Assert remindingOf(?g, ?f). Assert remindedOf(?c, ?f). Retract askAgain(?c, ?f).
+    Set broughtUpNext(clock) to day(clock) + 1.
+  }
+  Rule brings_up_again_near when anyToAsk() and hour(clock) >= 6
+    and company(?c) and at(?c, ?q) and bringsUp(?g, ?f) and inCall(?g, ?q) and not at(?g, ?q)
+    and wouldRemind(?g, ?f, ?c)
+    says "{?g} calls you over again from the door." {
+    Assert remindingOf(?g, ?f). Assert remindedOf(?c, ?f). Retract askAgain(?c, ?f).
+    Set broughtUpNext(clock) to day(clock) + 1.
+  }
   // A favour (OR-11135; DR-397): what somebody who goes with the company asks of it, once: a brick of the library
   // staged where the company stands (data/generation/scenes/fellows.kyrt), wanted by a watch (favourBy), somebody the
   // worse if it is not done by then. It is asked of a company that has stopped, ten minutes in one place or a night's
@@ -268,7 +293,9 @@ Module world_bonds "Standing with people, and what each of them values" {
   Query mayBeTold(g: group) means hearsTalk(g, ?town, ?talk).
   Query wonAt(c: group, s: entity) means felled(c, s) or (felled(c, ?g) and lair(?g, ?p) and within(?p, s)).
   Query outingUntold(c: group) means outing(c, ?s) and not heardOuting(?k, ?s).
-  Rule outing_begun when peril(?s) and company(?c) and at(?c, ?p) and within(?p, ?s) and not outing(?c, ?s) { Assert outing(?c, ?s). }
+  // Whether the company stands in a peril at all is asked first, of no variable: a move elsewhere solves nothing.
+  Query perilHere() means company(?c) and at(?c, ?p) and within(?p, ?s) and peril(?s).
+  Rule outing_begun when perilHere() and peril(?s) and company(?c) and at(?c, ?p) and within(?p, ?s) and not outing(?c, ?s) { Assert outing(?c, ?s). }
   Rule outing_won when peril(?g) and company(?c) and felled(?c, ?g) and not outingNamed(?c, ?g) and not outingUntold(?c) { Assert outing(?c, ?g). }
   // Sent back by a band that stands yet (conflict.kyr's sentBack; OR-12304): whoever keeps the inn the company comes home
   // to names it, unasked, once a band, and tells how it is gone in on, so that the company meets it ready (core.kyr's

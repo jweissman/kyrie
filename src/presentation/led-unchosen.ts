@@ -130,11 +130,16 @@ export class LedUnchosen {
     const key = this.key(row), pages = this.pages(campaign);
     return pages.some((at, i) => at.here === here && [...at.shown][0] === key && (pages[i + 1]?.here ?? here) !== here);
   }
-  // Whether the row to take an aim up has stood on a page the company went on from to somewhere else: gone by.
-  static goneBy(campaign: Pick<CampaignView, 'history'>, here: string, aim: string): boolean {
-    const pages = this.pages(campaign);
-    return pages.some((at, i) => at.offers === aim && (pages[i + 1]?.here ?? here) !== at.here);
+  // Whether the row to take an aim up has stood on a page the company went on from to somewhere else: gone by. Of a
+  // trouble brought up again since, by the facts it rests on, only the pages from then count (OR-14075).
+  static goneBy(campaign: Pick<CampaignView, 'history'>, here: string, aim: string, facts: readonly string[]): boolean {
+    const pages = [...LedPages.told(campaign) ?? []].flatMap(([n, { four }]) => four ? [{ n, at: four }] : []);
+    const by = pages.findLast(({ at }, i) => at.offers === aim && (pages[i + 1]?.at.here ?? here) !== at.here)?.n;
+    return by !== undefined && by > campaign.history.findLastIndex(e => (e.perceptions ?? [])
+      .some(p => this.reminder.test(p.id) && facts.some(f => p.id.split(/[@,]/).includes(f))));
   }
+  // The rules by which somebody calls the company over about it a second time (data/rules/bonds.kyr).
+  private static readonly reminder = /^brings_up_again/;
   // Nor from place to place for ever: passed over by as many decisions running on the way through several places, it
   // rests for as many, wherever they are made ("Resolve to get Lambert Pendle up", thirteen turns running about another
   // town: OR-12182). What is said in a talk counts too: the row stood by each question put to Corin Lindsell.

@@ -33,13 +33,15 @@ export interface FactDeclared { is: 'fact'; id: string; says: string }
 export interface LeadDeclared { is: 'lead'; id: string; to: string }
 export interface TellerDeclared { is: 'teller'; id: string; by: string }
 export interface WordDeclared { is: 'word'; id: string; says: string; teaches: string }
+// And in what words they bring it up once more, to a company that put it off.
+export interface ReminderDeclared { is: 'reminder'; id: string; says: string; of: string }
 export interface AimDeclared { is: 'aim'; id: string; when: object; text: string; toward: string }
 // A situation of the library staged at a place, each of its other roles bound to one of the elements; when: what
 // brings it into the world, as its reader has it, where it is not there from the start.
 export interface StagingDeclared { is: 'staging'; id: string; title: string; situation: string; at: string;
   when?: object; roles: Readonly<Record<string, string>> }
 export type ElementDeclaration = PlaceDeclared | WayDeclared | SightDeclared | PersonDeclared | AnswerDeclared
-  | FactDeclared | LeadDeclared | TellerDeclared | WordDeclared | AimDeclared | StagingDeclared;
+  | FactDeclared | LeadDeclared | TellerDeclared | WordDeclared | ReminderDeclared | AimDeclared | StagingDeclared;
 
 // A line of a template as it is written, where it is in its file, whose it is ("a hut") and the holes it may have.
 export interface HoledLine { line: number; text: string; of: string; holes: Holes }

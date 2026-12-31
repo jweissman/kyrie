@@ -65,6 +65,22 @@ export class Processes {
     return !facts.length ? undefined : campaign.world.apply(facts.map(f => ({ kind: 'assert' as const,
       call: ModuleWriter.call('seeks', campaign.playerActor ?? 'party', f) })));
   }
+  // The troubles brought up unasked that the company has not taken up, nor been asked of again (OR-14075): told of by
+  // somebody, and not only come upon (the room of glass, seen from the edge of the woods by itself).
+  static passedBy(campaign: ProcessSource): string[] {
+    const { world: w, playerActor: who = 'party' } = campaign;
+    const told = w.relates('askAgain') && w.relates('toldBy') ? w.related('toldBy', who).map(r => r.args[2]!) : [];
+    const facts = !told.length ? [] : this.aims(campaign).flatMap(o => this.unsought(campaign, o));
+    return [...new Set(facts)].filter(f => told.includes(f)
+      && !['askAgain', 'remindedOf'].some(r => w.test(ModuleWriter.call(r, who, f))));
+  }
+  // The world once the errand that some of them were put off for has ended (askAgain): whoever told of each brings it
+  // up once more, and never a third time (data/rules/bonds.kyr). None, where each has been gone back to since.
+  static again(campaign: ProcessSource, facts: readonly string[]): World | undefined {
+    const still = facts.length ? this.passedBy(campaign).filter(f => facts.includes(f)) : [];
+    return !still.length ? undefined : campaign.world.apply(still.map(f => ({ kind: 'assert' as const,
+      call: ModuleWriter.call('askAgain', campaign.playerActor ?? 'party', f) })));
+  }
   // Every aim by each fact it waits on the company knowing, or going to see about, with all else it asks.
   private static waiting({ module }: ProcessSource, by: 'knows' | 'seeks'):
     ReadonlyMap<string, { aim: Objective; rest: Predicate[] }[]> {

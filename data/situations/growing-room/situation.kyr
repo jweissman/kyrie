@@ -51,6 +51,8 @@ Module growing_room "A room that grows" {
   Rule says_so when bringingUp(?who, glass_seen)
     says "'There is a room of green glass in {field},' says {?who}. 'It was not there when you went down, and nobody heard it fall.'"
     teaches glass_seen { Assert toldBy(party, ?who, glass_seen). Retract bringingUp(?who, glass_seen). }
+  Rule says_so_again when remindingOf(?who, glass_seen)
+    says "'It is still there, the room of glass in {field},' says {?who}. 'I told you of it, and you had to be off. Go and look at it. I would rather not go twice.'" { Retract remindingOf(?who, glass_seen). }
   Objective go_see when knows(party, glass_seen) and not been(party, field) toward field "See the room of glass in {field}.".
 
   // ── The law: it grows while nobody looks at it ─────────────────────────────────────────────────────────────────

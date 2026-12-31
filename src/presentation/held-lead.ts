@@ -109,7 +109,8 @@ export class HeldLead {
     }
   }
   // Those to be offered still: not a trouble of the country the company was only told of unasked, once it has gone on
-  // from where the row to take it up stood, while it has any other aim (DR-541). Called to from a door about a green
+  // from where the row to take it up stood, while it has any other aim (DR-541); and once more, told of it again
+  // (OR-14075). Called to from a door about a green
   // lamp, a company with a sister to find had "Resolve to go out to Randal about the green lamp" in every room for
   // fifty presses, down to the stair she was lost beyond (impatient-presser-v3-14, P88 to P158; OR-13688).
   private static still<A extends { id: string; unasked?: true }>(campaign: CampaignView, here: string, aims: A[]): A[] {
@@ -117,7 +118,9 @@ export class HeldLead {
     return left.length ? left : aims;
   }
   private static passed(campaign: CampaignView, here: string, a: { id: string; unasked?: true }): boolean {
-    return !!a.unasked && !campaign.setAside.includes(a.id) && LedUnchosen.goneBy(campaign, here, a.id);
+    if (!a.unasked || campaign.setAside.includes(a.id)) { return false; }
+    const aim = campaign.module.objectives?.find(o => o.id === a.id);
+    return LedUnchosen.goneBy(campaign, here, a.id, aim ? Processes.unsought(campaign, aim) : []);
   }
   private static halts(campaign: CampaignView, here: string, id: string): boolean {
     return !!WaysOfAim.halt(Undertakings.as(campaign, id), here);

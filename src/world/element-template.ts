@@ -207,7 +207,7 @@ export class ElementTemplate {
   }
   // A story is one staging, its situation known, each of the situation's roles bound to an element of the role's type;
   // and beside it only what is heard of it. A role given to somebody of the town near by is one it may go without.
-  private static readonly heard: readonly string[] = ['fact', 'lead', 'teller', 'word', 'aim'];
+  private static readonly heard: readonly string[] = ['fact', 'lead', 'teller', 'word', 'reminder', 'aim'];
   private staged(story: ElementStory): void {
     const [d, more] = story.declares.filter(x => !ElementTemplate.heard.includes(x.says.is));
     if (d?.says.is !== 'staging' || more) {

@@ -3837,6 +3837,15 @@ mill she had never asked about, brought up as she came onto the green.
 - **A place nobody asked about does not stand there at all,** first or last. An aim that rests on something of the
   country brought up unasked is told as it is said and offered in the talk, and is left off the page until it is chosen.
   A trouble of the town's own, told in its streets, is an offer made there and stays an aim: the crypt under the church.
+- **One told of so and put aside is offered once more** (added 31 December; the lead's ruling, OR-14075). The company was
+  told of it unasked, and left the town without taking it up. On the first visit home after the errand it was put off for
+  has ended (done, failed or given up), whatever is followed since, the same person brings it up again, in other words
+  that remember that it was put off, and the row to take it up stands on the page as it did. Gone by again, it is never
+  offered a third time; nor is it to a company that has gone back to it by itself. It waits for no next day, as the
+  telling of a second trouble does: that errand is often done and the company home on one day. The old rule took a story
+  put off for a story declined: of four led lives, two had each been told of one, done something else first, and never
+  been asked again. Asked only of a company with no errand open, as first ruled, it was offered in none of six led lives
+  of 120 moves, though five had put one off: a led life always has an aim followed or set aside.
 - **One rule for every client** (DR-005): the page, the terminal and the runner read it.
 
 Trade-off: a list that grows with every question asked could become a chore. Being there, meeting them, or their story

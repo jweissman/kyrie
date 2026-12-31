@@ -256,6 +256,9 @@ import kept from '../ratchets.json';
 // whether it is held and not of each thing (10 fewer), and by whoever is good company, asked for first (3): 3,252. Its
 // acts name no place, and the parting no watch, where each had been grounded again at every step with somebody along:
 // groundings 2,638 -> 2,592, whole 746 -> 705, nothing 2,033.
+// second-offer-1231 (31 December): a trouble put off and brought up once more (OR-14075) is asked seven times over the
+// walk. An outing's beginning had been asked at every move; whether the company stands in a peril is asked first,
+// 49 -> 1. 3,252 -> 3,211, the same holding.
 describe('the rules and groundings asked again over the golden walk', () => {
   it('ask again no more than they did, and the same rules hold', async () => {
     ReadsCensus.install();

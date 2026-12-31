@@ -575,7 +575,7 @@
   "reads-census.held.max": {"direction":"max","value":598},
   "reads-census.held.min": {"direction":"min","value":598},
   "reads-census.nothing": {"direction":"min","value":2033},
-  "reads-census.rules": {"direction":"min","value":3252},
+  "reads-census.rules": {"direction":"min","value":3211},
   "reads-census.whole": {"direction":"min","value":717},
   "repetition-census.empty": {"direction":"min","value":53},
   "repetition-census.longest": {"direction":"min","value":7},

@@ -1,46 +1,13 @@
 import { describe, expect, it } from 'bun:test';
 import { ModuleWriter } from 'kyr-lang';
 import { AimSaid } from '../../src/presentation/aim-said';
-import { PlayerView } from '../../src/presentation/player-view';
 import { Succession } from '../../src/presentation/succession';
 import { ToldLines } from '../../src/presentation/told-lines';
-import { Tiny } from '../support/tiny';
+import { Troubled } from '../support/troubled';
 
 // A trouble somebody of a town knows of is brought up to a company that has not asked (OR-11113; data/rules/bonds.kyr:
 // bringsUp): said once, in their own words, where they are or across the green from their door; and the page has the
 // row that takes it up as an aim.
-class Troubled {
-  // A green with a shrine off it, a mill and a hut on the road; the priest knows of the mill, the seller of the hut.
-  static start(more = '', at = 'road'): Promise<Tiny> {
-    return Tiny.start(`Place ley "Ley" is settlement. Place green "the green" is room within ley outdoors.
-  Place shrine "the shrine" is room within ley.
-  Place road "the road" is room outdoors.
-  Place mill "the mill" is room outdoors. Place hut "the hut" is room outdoors.
-  Passage door "the shrine door" is path between green and shrine taking 1 minutes.
-  Passage lane "the lane" is path between green and road taking 5 minutes.
-  Passage beck "the beck path" is path between road and mill taking 5 minutes.
-  Passage shore "the shore path" is path between mill and hut taking 5 minutes.
-  Person ned "Ned" at shrine { Role "a priest". Peaceable. Pronouns he. }
-  Entity mill_told: fact "Nobody grinds at the mill.". Entity hut_told: fact "The lamp is gone from the hut.".
-  Initially Assert leadsTo(mill_told, mill). Initially Assert leadsTo(hut_told, hut).
-  Initially Assert bringsUp(ned, mill_told).
-  Rule mill_said when bringingUp(?who, mill_told) says "'Nobody grinds at the mill,' says {?who}." teaches mill_told { Assert toldBy(party, ?who, mill_told). Retract bringingUp(?who, mill_told). }
-  Rule hut_said when bringingUp(?who, hut_told) says "'The lamp is gone from the hut,' says {?who}." teaches hut_told { Assert toldBy(party, ?who, hut_told). Retract bringingUp(?who, hut_told). }
-  Objective mill_go when knows(party, mill_told) and not been(party, mill) toward mill "Go out to the mill about the grinding.".
-  Objective hut_go when knows(party, hut_told) and not been(party, hut) toward hut "Go out to the hut about the lamp.".
-  ${more}
-  Company party "You" of 1 at ${at}.`, { horizon: ['bonds'], seed: 'troubled' });
-  }
-  static readonly both = 'Initially Assert bringsUp(ned, hut_told).';
-  static knows(t: Tiny): string[] {
-    return ['mill', 'hut'].filter(x => t.campaign.world.related('knows', 'party').some(r => r.args[1] === `t__${x}_told`));
-  }
-  static lit(t: Tiny): Promise<Tiny> {
-    return t.perform(PlayerView.choices(t.campaign).find(c => c.choice.name === 'Light the post')!.choice.id);
-  }
-  static rows(t: Tiny): string[] { return t.glance.acts.map(a => a.label); }
-}
-
 describe('a trouble somebody knows of', () => {
   it('is called across the green to a company that comes in, unasked, with the row that takes it up', async () => {
     const t = await Troubled.start(Troubled.both);

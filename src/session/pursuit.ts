@@ -5,6 +5,7 @@ import { Undertakings } from '../presentation/undertakings';
 import { AimAgain } from '../presentation/aim-again';
 import { AimAside } from '../presentation/aim-aside';
 import { AimLeading } from '../presentation/aim-lead';
+import { Homecoming } from '../presentation/homecoming';
 import { Knowing } from '../presentation/knowing';
 import { ContestedOpening, Processes } from '../process';
 import { RegionIds } from '../region-ids';
@@ -31,8 +32,26 @@ export class Pursuit {
     const aside = this.aside({ aside: [...kept?.aside ?? [], ...left ? [left] : []],
       waited: { ...this.waiting(campaign, kept?.waited), ...on ? { [left!]: on } : {} } }, a => a !== id);
     delete current.resume;
-    if (!id) { delete current.following; return; }
-    current.following = { id, chosen: true, ...aside };
+    if (id) { current.following = { id, chosen: true, ...aside }; } else { delete current.following; }
+    this.errand(campaign);
+  }
+  // The troubles brought up unasked that the company goes out of the town without taking up are put off for the errand
+  // it goes on (none, where it follows none); and as that errand ends, done, failed or given up, each may be brought up
+  // once more, whatever is followed since (Processes.again, OR-14075). An aim led on to a further step of the same end
+  // has not ended. Kept as a command ends, or as the player chooses.
+  private static errand(campaign: Campaign) {
+    const { current } = campaign.tickState, { following, resume } = current, here = Knowing.here(campaign);
+    const going = [...resume?.aside ?? [], ...following?.aside ?? [], ...following ? [following.id] : []];
+    const left = here && Homecoming.out(campaign, here) ? Processes.passedBy(campaign) : [];
+    const off = { ...Object.fromEntries(left.map(f => [f, going.at(-1) ?? ''])), ...current.putOff };
+    if (!Object.keys(off).length) { return; }
+    const held = new Set(Undertakings.held(campaign).map(o => o.id)), open = going.filter(id => held.has(id));
+    const now = Object.entries(off).map(([fact, aim]) => ({ fact,
+      aim: [aim, AimsConcluded.onward(campaign, aim)].find(id => id && open.includes(id)) }));
+    const on = now.flatMap(({ fact, aim }) => aim ? [[fact, aim]] : []);
+    if (on.length) { current.putOff = Object.fromEntries(on); } else { delete current.putOff; }
+    const world = Processes.again(campaign, now.filter(x => !x.aim).map(x => x.fact));
+    if (world) { campaign.commitWorld(world); }
   }
   // What each set aside waited on, but for one that waits on it no longer. That is offered first of all (AimAgain); and
   // passed over for another by the player's own press, in the notes or by asking for a job, it waits its turn (resume):
@@ -103,7 +122,8 @@ export class Pursuit {
   // page; and never held aside for the company's own state (dark, someone down, weary), which is what to do first.
   // None of them open there and then, they are kept, and the first to have a step is gone back to while nothing is
   // followed: let go for good at the one moment they were asked of, a life's own errand had been lost (OR-11543).
-  static resume(campaign: Campaign) {
+  static resume(campaign: Campaign) { this.back(campaign); this.errand(campaign); }
+  private static back(campaign: Campaign) {
     const current = campaign.tickState.current;
     if (!current.resume || current.following) { return; }
     const held = new Set(Undertakings.held(campaign).map(o => o.id));

@@ -93,10 +93,11 @@ describe('a chain of elements read as data', () => {
   Initially Assert leadsTo({e}_told, {hut}).
   Initially Assert bringsUp({priest}, {e}_told).
   Rule {e}_said when bringingUp(?who, {e}_told) says "'{name} fishes there,' says {?who}." teaches {e}_told { Assert toldBy(party, ?who, {e}_told). Retract bringingUp(?who, {e}_told). }
+  Rule {e}_again when remindingOf(?who, {e}_told) says "'{name} is there yet,' says {?who}." { Retract remindingOf(?who, {e}_told). }
   Objective {e}_go when knows(party, {e}_told) and not been(party, {hut}) toward {hut} "Go out to {name}.".
 `, story = Chain.text.replace('water bound to {hut}.', 'water bound to {hut}.\n    near bound to {priest}.') + word;
     const { declares } = RegionElements.read(story).stories('fisher')[0]!;
-    expect(declares.map(d => d.says.is)).toEqual(['staging', 'fact', 'lead', 'teller', 'word', 'aim']);
+    expect(declares.map(d => d.says.is)).toEqual(['staging', 'fact', 'lead', 'teller', 'word', 'reminder', 'aim']);
     const own = { e: 'f', hut: 'h', water: 'the Mere', name: 'Abel' },
       near = { innkeeper: 's2_innkeeper', merchant: 's2_merchant', priest: 's2_priest', town: 'Riverkeep' };
     const said = (values: Record<string, string>) => ElementDeclarations
@@ -104,7 +105,7 @@ describe('a chain of elements read as data', () => {
       .flatMap(d => ElementLowering.line('fisher', d, values)).map(l => ModuleSource.read(l).kyr).join('\n');
     expect(said({ ...own, ...near })).toContain('bringsUp(s2_priest, f_told)');
     expect(said({ ...own, ...near })).toContain('near bound to s2_priest.');
-    expect(said(own)).not.toMatch(/near|told|said/);
+    expect(said(own)).not.toMatch(/near|told|said|again/);
     expect(said(own)).toContain('keeper bound to f.');
     // Who may not be there is given no role a situation has to have; nor is an id ever said, but by Kyr's own name.
     expect(Chain.read(story.replace('keeper bound to {e}', 'keeper bound to {priest}')))

@@ -46,7 +46,8 @@ export class ToldLines {
   // And what whoever calls the company over has to say is said with the call (data/rules/bonds.kyr's brings_up, and
   // brings_up_near): "Aiden calls you over." had stood by itself, and his words under it read as said by one who was
   // not there.
-  static readonly calls: ReadonlySet<string | undefined> = new Set(['rule:brings_up', 'rule:brings_up_near']);
+  static readonly calls: ReadonlySet<string | undefined> = new Set(['rule:brings_up', 'rule:brings_up_near',
+    'rule:brings_up_again', 'rule:brings_up_again_near']);
   static paragraphs<L extends Pick<ExchangeLine, 'text' | 'run' | 'concluded' | 'source'>>(lines: readonly L[]): L[] {
     const out: L[] = [];
     let prior: L | undefined;

@@ -21,6 +21,12 @@ export class Homecoming {
   static streets(campaign: Campaign, place: string): boolean {
     return TownFirst.streets(this.line(campaign, place));
   }
+  // Whether the last move the company made took it out of a town's streets. Told by the last field, on its way home, of
+  // the room of glass, a company had not put it off by going in (OR-14075).
+  static out(campaign: Campaign, here: string): boolean {
+    const from = VisitedPlaces.trail(campaign).at(-2);
+    return !!from && this.streets(campaign, from) && !this.streets(campaign, here);
+  }
   // The sites and towns the company has been in since it was last in this town; none, out of one.
   static from(campaign: Campaign, here: string): ReadonlySet<string> {
     const been = new Set<string>();

@@ -7,8 +7,9 @@ import { HoledKyr, type HoledField } from './holed-kyr';
 interface Fielded { id: string; name: string; space: { parent: string };
   sides: [string, string]; minutes: Numeral; place: string; aspect: string; text: string; role: string; raceId: string;
   backgroundId: string; gear?: string[]; manner?: { text: string }[]; speaker: string; report: string; title: string;
-  of: string; at: string; when?: object; bindings: Record<string, string>; type: string; toward: string[];
-  call: { name: string; args: string[] }; requires: { right: { value?: unknown } }; say: string; teaches: string }
+  of: string; at: string; when?: object & { args?: string[] }; bindings: Record<string, string>; type: string;
+  toward: string[]; call: { name: string; args: string[] }; requires: { right: { value?: unknown } }; say: string;
+  teaches: string }
 
 // The one place an element's declarations meet the language: its author's Kyr read into them (read), and each made
 // into the field of today's Module that the parser makes of the same Kyr (field), which a country's files carry as a
@@ -28,7 +29,7 @@ export class ElementLowering {
   private static readonly shapes = 'a Place (a room within, outdoors), a Passage (a path, taking minutes), an '
     + 'Observe (when true), a Person (Role, Ancestry, Background, Carries, Peaceable, Pronouns, Manner), a Topic '
     + '(when, once, that Says), a fact, an Initially Assert leadsTo or bringsUp of one, a Rule '
-    + '(when it is brought up, that says and teaches it), an Objective (when, toward) or a Stage';
+    + '(when it is brought up, that says and teaches it, or again, that says it), an Objective (when, toward) or a Stage';
 
   // A country's line for a declaration of an element's, its holes filled: its value, with the Kyr it stands for.
   static line(kind: string, w: Written, values: Values): string[] {
@@ -67,6 +68,8 @@ export class ElementLowering {
       case 'word': return ['rule', { id: d.id, when: this.bringing(d.teaches).call, effects: [
         this.asserted('toldBy', 'party', '?who', d.teaches), { ...this.bringing(d.teaches), kind: 'retract' }],
       say: d.says, teaches: d.teaches }];
+      case 'reminder': return ['rule', { id: d.id, when: this.asserted('remindingOf', '?who', d.of).call,
+        effects: [{ ...this.asserted('remindingOf', '?who', d.of), kind: 'retract' }], say: d.says }];
       case 'aim': return ['objective', { id: d.id, when: d.when, text: d.text, toward: [d.toward] }];
       case 'staging': return ['stage', { id: d.id, title: d.title, of: d.situation, at: d.at,
         ...d.when ? { when: d.when } : {}, bindings: d.roles, given: {} }];
@@ -91,7 +94,8 @@ export class ElementLowering {
         ...v.requires.right.value === true ? {} : { when: v.requires.right } };
       case 'entity': return v.type === 'fact' ? { is: 'fact', id, says: name } : undefined;
       case 'initial': return this.known(v.call);
-      case 'rule': return { is: 'word', id, says: v.say, teaches: v.teaches };
+      case 'rule': return v.teaches ? { is: 'word', id, says: v.say, teaches: v.teaches }
+        : { is: 'reminder', id, says: v.say, of: v.when?.args?.[1] as string };
       case 'objective': return { is: 'aim', id, when: v.when!, text: v.text, toward: v.toward?.[0] as string };
       case 'stage': return { is: 'staging', id, title: v.title, situation: v.of, at: v.at,
         ...v.when ? { when: v.when } : {}, roles: v.bindings };

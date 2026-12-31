@@ -3223,6 +3223,7 @@
     "test/failing-brings.test.ts": 900,
     "test/more-countries.test.ts": 301894,
     "test/composing.test.ts": 3170,
-    "test/aim-at-hand.test.ts": 900
+    "test/aim-at-hand.test.ts": 900,
+    "test/trouble-again.test.ts": 900
   }
 }
