@@ -89,9 +89,9 @@ A query names a condition, so that acts and rules can ask for it by its name rat
 
 ## A rule: what the world does after an act
 
-A rule is not offered to anyone. After every act, every rule whose condition holds fires, again and again, until none
-does. The gaoler comes once the cell has been heard. Its condition asks that the company is not already caught, so it
-fires once and then holds no more:
+A rule is not offered to anyone. After every act, all rules are read once in source order; further passes read only
+rules marked to settle, until a pass fires none. The gaoler comes once the cell has been heard. Its condition asks
+that the company is not already caught, so it fires once and then holds no more:
 
 ```kyr
   Rule gaoler when heard(cell) and not caught(party) says "Boots on the stair: the hinges were heard." {
