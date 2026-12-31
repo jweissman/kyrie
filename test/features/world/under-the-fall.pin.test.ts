@@ -5,7 +5,7 @@ import { RunnerFight } from '../../../src/cli/runner-fight';
 import { ModuleWriter } from 'kyr-lang';
 import { AsMeant } from '../../support/as-meant';
 import { Glanced } from '../../support/glanced';
-import { GoldRounds } from '../../support/gold-rounds';
+import { GoldWatch } from '../../support/gold-watch';
 
 // The stock opening (BRIEF §3.1; the owner, 23 November): a new life begun in the dark of an old adit above Porthalen,
 // the roof come down behind it, ahead of the drove road's own beginning (data/openings/adit, chosen at creation:
@@ -224,7 +224,7 @@ describe('the knot under the fall', () => {
     const played = async (words: string, roll?: 'pass' | 'fail') => {
       j.roll(roll);
       try { await j.play(words); } finally { j.roll(); }
-      const g = Glanced.of(j.session), b = GoldRounds.breach(j.campaign, g.glance, g.screen);
+      const g = Glanced.of(j.session), b = GoldWatch.breach(j.campaign, g.glance, g.screen);
       if (b) { broken.push(`${words}: ${b}`); }
     };
     for (const step of ['Light a torch', 'To the old gallery', 'To the old drift']) { await played(step); }

@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'bun:test';
 import { Tiny } from '../support/tiny';
-import { GoldRounds } from '../support/gold-rounds';
+import { GoldWatch } from '../support/gold-watch';
 import type { Glance } from '../../src/presentation/glance-types';
 import type { CreatureGenerationContext } from '../../src/content';
 
@@ -18,7 +18,7 @@ const country = `
 describe('the gold\'s contract', () => {
   it('holds on a glance with an aim followed, and is broken by each way out of it', async () => {
     const t = (await Tiny.start(country, { horizon: ['inhabitants'] })).follow('tower'), g = t.glance;
-    const breach = (x: Glance) => GoldRounds.breach(t.campaign, x, t.screen);
+    const breach = (x: Glance) => GoldWatch.breach(t.campaign, x, t.screen);
     expect(g.continuance?.kind).toBeDefined();
     expect(breach(g)).toBeUndefined();
     const witness = g.acts[0]!.choice, plain = g.acts.map(a => ({ ...a, continues: undefined }));
@@ -45,21 +45,21 @@ describe('the gold\'s contract', () => {
     const g = t.glance;
     expect(g.continuance).toMatchObject({ kind: 'led', witness: 't__drake/0:Attack' });
     expect(g.acts.map(a => [a.label, !!a.continues])).toEqual([['To the nave', false], ['Attack Avarrax', false]]);
-    expect(GoldRounds.breach(t.campaign, g, t.screen)).toBeUndefined();
+    expect(GoldWatch.breach(t.campaign, g, t.screen)).toBeUndefined();
   });
   it('leads to no fight beyond the company, and says what keeps the aim', async () => {
     const t = await foe('troll. Level 5', [{ name: 'Tam', classId: 'warrior', level: 3 }]), g = t.glance;
     expect(g.continuance).toEqual({ kind: 'frontier', need: true,
       said: 'Avarrax here is beyond you as you are; more hands, or more seasoning, first.' });
     expect(g.acts.map(a => [a.label, !!a.continues])).toEqual([['To the nave', false]]);
-    expect(GoldRounds.breach(t.campaign, g, t.screen)).toBeUndefined();
+    expect(GoldWatch.breach(t.campaign, g, t.screen)).toBeUndefined();
   });
   // And the trust it carries (the impatient presser's third cold run, P73-P153; OR-8094): never gold on a row whose
   // own words say it risks the one who goes, never a journey on past one who warns the company off, and never a stop
   // the page does not draw.
   it('is broken by gold on a risk, a journey past a warning, or a frontier undrawn', async () => {
     const t = (await Tiny.start(country, { horizon: ['inhabitants'] })).follow('tower'), seen = t.glance;
-    const breach = (x: Glance, screen = t.screen) => GoldRounds.breach(t.campaign, x, screen);
+    const breach = (x: Glance, screen = t.screen) => GoldWatch.breach(t.campaign, x, screen);
     // Its first row gilded by hand, a witnessed gold step: whole.
     const g: Glance = { ...seen, acts: seen.acts.map((a, i) => ({ ...a, continues: i ? undefined : true as const })),
       continuance: { kind: 'gilded', witness: seen.acts[0]!.choice } };
@@ -82,19 +82,19 @@ describe('the gold\'s contract', () => {
   it('is broken by the same move taken a third time round, the story unmoved', () => {
     const round = ['haulage', 'bottom', 'bin', 'bottom', 'haulage'];
     const places = [...round, ...round.slice(1), ...round.slice(1)];
-    expect(GoldRounds.rounds(places, places.map(() => 1))).toContain('haulage > bottom, a third time round');
-    expect(GoldRounds.rounds(places, places.map((_, i) => i))).toEqual([]);
+    expect(GoldWatch.rounds(places, places.map(() => 1))).toContain('haulage > bottom, a third time round');
+    expect(GoldWatch.rounds(places, places.map((_, i) => i))).toEqual([]);
   });
   // And over turns (OR-8840): a frontier standing a long run while nothing done changes the story is a stall.
   it('is broken by a frontier that stands a long run of turns, the story unmoved', () => {
-    const n = GoldRounds.stall, said = 'The road-grant: it wants lore, and the company has none of it.';
-    expect(GoldRounds.stalls(Array<string>(n).fill(said), Array<number>(n).fill(3))).toEqual([
+    const n = GoldWatch.stall, said = 'The road-grant: it wants lore, and the company has none of it.';
+    expect(GoldWatch.stalls(Array<string>(n).fill(said), Array<number>(n).fill(3))).toEqual([
       `move ${n - 1}: a frontier stood ${n} turns, the story unmoved: ${said}`]);
     // One short of it; the story moved within it; another frontier, or a step, between.
-    expect(GoldRounds.stalls(Array<string>(n - 1).fill(said), Array<number>(n - 1).fill(3))).toEqual([]);
-    expect(GoldRounds.stalls(Array<string>(n).fill(said), Array.from({ length: n }, (_, i) => i < n / 2 ? 3 : 4)))
+    expect(GoldWatch.stalls(Array<string>(n - 1).fill(said), Array<number>(n - 1).fill(3))).toEqual([]);
+    expect(GoldWatch.stalls(Array<string>(n).fill(said), Array.from({ length: n }, (_, i) => i < n / 2 ? 3 : 4)))
       .toEqual([]);
     const broken = [...Array<string>(n / 2).fill(said), undefined, ...Array<string>(n / 2).fill(said)];
-    expect(GoldRounds.stalls(broken, Array<number>(n + 1).fill(3))).toEqual([]);
+    expect(GoldWatch.stalls(broken, Array<number>(n + 1).fill(3))).toEqual([]);
   });
 });

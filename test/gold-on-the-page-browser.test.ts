@@ -5,7 +5,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { SiteBuild } from '../src/cli/site-build';
 import { MonoBrowser } from './support/mono-browser';
-import { GoldRounds } from './support/gold-rounds';
+import { GoldWatch } from './support/gold-watch';
 import { MonoDriver, type MonoInspection } from './support/mono-driver';
 
 // The owner's kind of life on the deployed page (OR-8094; the owner, 9 December: "there were golden paths that seemed
@@ -122,7 +122,7 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('the gold on the deployed page, from
     const again = by.filter((_, n) => n >= 3 && [1, 2, 3].every(k => marks[n] === marks[n - k]
       && by[n]!.replace(/^\d+/, '') === by[n - k]!.replace(/^\d+/, '')));
     expect(again).toEqual([]);
-    expect({ stopped, rounds: GoldRounds.rounds(places, marks) }).toEqual({ stopped: undefined, rounds: [] });
+    expect({ stopped, rounds: GoldWatch.rounds(places, marks) }).toEqual({ stopped: undefined, rounds: [] });
     // Every press a player's control: none by the page's own automation.
     expect(by.filter(b => b.endsWith('(fallback)'))).toEqual([]);
     expect(places.length).toBeGreaterThan(5);
