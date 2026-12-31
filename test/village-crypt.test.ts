@@ -113,6 +113,9 @@ describe('the crypt under the village\'s church', () => {
     expect(seen()).toEqual(['t__v_crypt_bones_scene', 't__v_crypt_bones_after']);
     await t.perform('go(t__v_crypt_arch,t__v_crypt)'); await t.perform('go(t__v_crypt_stair,t__v_shrine)');
     expect(t.journey.holds('knows', 'party', 't__v_crypt_quiet')).toBe(true);
+    // What the priest says is still to be done is not in the book as done (OR-13473).
+    expect(t.campaign.module.entities.find(e => e.id === 't__v_crypt_quiet')!.name)
+      .toBe('The bone-house under the church of Ley is quiet again.');
     await t.perform(down); await t.perform(bones);
     expect(seen()).toEqual(['t__v_crypt_bones_straight']);
   });

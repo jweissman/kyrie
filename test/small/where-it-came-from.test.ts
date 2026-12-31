@@ -144,4 +144,12 @@ describe('where what is known came from', () => {
     await t.play('Ask Garrick what the matter is');
     expect([why('towers'), why('quarrel')]).toEqual(['Tolman may tell you something', 'Garrick told you how things are']);
   });
+  // "They would buy what you carry", on the way to a vault, of nobody a page had spoken of (OR-13529).
+  it('is of somebody here, or there, where whoever would buy is not named', async () => {
+    const t = await Tiny.start(ways, { pages: true, horizon: ['inhabitants', 'probing'] });
+    const said = (choice: string) => GroundRules.of(GroundRules.at(t.campaign, t.screen),
+      { why: 'spoils', choice } as never, 'payoff')?.said;
+    expect([said('wait'), said('travel:t__lane')]).toEqual(['somebody here would buy what you carry',
+      'someone there would buy what you carry']);
+  });
 });

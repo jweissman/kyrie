@@ -53,6 +53,17 @@ describe('the meetings on the road in, before the choice', () => {
       }
     }
   });
+  // A gatherer had promised a supper "in Streamvillage", and sat in a house off its green that nobody joined to her:
+  // she was never found (OR-13474).
+  it('name the very house to whoever is told to look for somebody again', () => {
+    const met = told.filter(s => /Look for (?:me|us) there/.test(s));
+    expect(met.length).toBeGreaterThan(0);
+    for (const section of met) {
+      const says = section.split('\n').find(l => /Look for (?:me|us) there/.test(l))!;
+      const [, who, house] = /Assert at\((\w+), \{(\w+)\}\)/.exec(section)!;
+      expect([who, says]).toEqual([who, expect.stringContaining(`{{${house}}}`)]);
+    }
+  });
   // Installed as one module with the origin it opens: a sister's word asked of the host and a stranger asked along were
   // both word_come, and no life that had lost her could begin where he asked for help (OR-14015).
   it('declare nothing by a name an origin has for its own', () => {

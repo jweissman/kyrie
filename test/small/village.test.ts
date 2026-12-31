@@ -93,6 +93,15 @@ describe('the village a life begins in', () => {
       expect(text).toMatch(new RegExp(`Item ${t}_crypt_prize .* at ${t}_crypt_vault\\.`));
     }
   });
+  // "'The oldest of these are cut backwards,' she says", with the priestess there too: two in one church (OR-13476).
+  it('has whoever is asked along in the church, where its priest stands too, named in the answer', () => {
+    const asked = Village.template.sections.filter(x => x.when === 'shrine'
+      && x.lines.some(l => l.includes('_ask with ')));
+    expect(asked.map(x => `${x.group} ${x.option}`)).toEqual(['thief pew', 'mage names']);
+    for (const { lines } of asked) {
+      expect(lines[lines.findIndex(l => l.includes('_ask with ')) + 1]).toContain(' says {{id}}.');
+    }
+  });
   it('has the country\'s town by road, which keeps what had made the first town full', () => {
     for (const seed of seeds) {
       const { region, s, all } = written(seed), town = Village.town(region)!;

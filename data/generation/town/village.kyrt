@@ -179,7 +179,7 @@
   Entity {t}_hail_commoner: {t}_hail "You have worked for a living.". Initially Assert {t}_hails(calling_commoner, {t}_hail_commoner).
   Query {t}_hailed(hail: {t}_hail) means memberOf(?m, party) and not companion(?m) and hasCalling(?m, ?k) and {t}_hails(?k, hail).
   Rule {t}_crypt_hailed when at(party, {t}_green) and {t}_crypt_untold() and {t}_hailed(?hail) once says "{{t}_priest}, who keeps the church, calls you over to its door. '{?hail} {{t}_crypt_asking}'" teaches {t}_crypt_told { Assert toldBy(party, {t}_priest, {t}_crypt_told). }
-  Rule {t}_crypt_called when at(party, {t}_green) and {t}_crypt_untold() and not {t}_hailed(?hail) says "{{t}_priest} calls you over. '{{t}_crypt_asking}'" teaches {t}_crypt_told { Assert toldBy(party, {t}_priest, {t}_crypt_told). }
+  Rule {t}_crypt_called when at(party, {t}_green) and {t}_crypt_untold() and not {t}_hailed(?hail) says "{{t}_priest}, who keeps the church, calls you over to its door. '{{t}_crypt_asking}'" teaches {t}_crypt_told { Assert toldBy(party, {t}_priest, {t}_crypt_told). }
   Rule {t}_crypt_asked when at(party, {t}_shrine) and {t}_crypt_untold() says "{{t}_priest} points you to the trapdoor. '{{t}_crypt_asking}'" teaches {t}_crypt_told { Assert toldBy(party, {t}_priest, {t}_crypt_told). }
   // The beast killed, or sent off by a calling's own way with it (quit). One only fed is there still: whoever keeps the
   // church says so, once, to a company come up from the vault past it.

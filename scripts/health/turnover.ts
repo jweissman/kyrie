@@ -2,16 +2,24 @@
 // of 89 new ones were mended and two of the 367 there had been, and one total hides it. For a week: how many stood open
 // at its first commit; how many of those are closed since; how many were newly found, and how many of them mended; how
 // many were opened again; and how many are left. Read from the register in git, at the week's first commit and at the
-// last of each day since. A row counted closed whose closing names no spec that is in the tree is a fault, named, and
-// the count fails on it: a row closed with no proof misleads more than one left open. (A duplicate, or one set aside
-// or moved to the feature files as something wanted, is no mend, and is said by itself.)
+// last of each day since: the buglist's rows, and those a feature file tags @defect (OR-14080: read without them, the
+// week from 28 December had 198 newly found and 167 mended, and with them 471 and 426). A row counted closed whose
+// closing names no spec that is in the tree is a fault, named, and the count fails on it: a row closed with no proof
+// misleads more than one left open. (A duplicate, or one set aside, or one that a feature file holds as something
+// wanted, is no mend, and is said by itself.)
 //   bun scripts/planning-instruments.ts turnover [--week=2026-12-28]      (the Monday it began; this week's, else)
 import { execFileSync } from 'node:child_process';
+import { mkdtempSync, rmSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
 import { ClosureLint } from '../closure-lint';
+import { FeatureFiles } from '../features/file';
 import { RegisterTickets, type Row, type State } from '../register-tickets';
 
-// The register's rows as they stood once, by id, and which of them are defects (the buglist's rows).
-export interface Stood { rows: ReadonlyMap<string, Pick<Row, 'id' | 'state' | 'status'>>; defects: ReadonlySet<string> }
+// The register's rows as they stood once, by id, and which of them are defects: the buglist's rows, and the feature
+// files' that are tagged so.
+type Stands = Pick<Row, 'id' | 'state' | 'status' | 'kind'>;
+export interface Stood { rows: ReadonlyMap<string, Stands>; defects: ReadonlySet<string> }
 export interface Turnover { open: number; closed: string[]; found: string[]; mended: string[]; aside: string[];
   again: string[]; left: number; unproved: string[] }
 
@@ -39,10 +47,11 @@ export class DefectTurnover {
   static proved(status: string): boolean {
     return ClosureLint.cites(status).some(c => c.files.some(f => f.endsWith('.test.ts') || f.includes('/specs/')));
   }
-  // The register's own words, read as it stood: the buglist's rows and the record's, those of the buglist the defects.
-  static read(bugs: string, record: string): Stood {
+  // The register's own words, read as it stood: the buglist's rows and the record's, and the feature files' scenarios.
+  static read(bugs: string, record: string, scenarios: readonly Stands[] = []): Stood {
     const all = RegisterTickets.rows(`${record}\n\n${bugs}`), own = RegisterTickets.rows(bugs);
-    return { rows: new Map(all.map(r => [r.id, r])), defects: new Set(own.map(r => r.id)) };
+    const defects = [...own, ...scenarios.filter(r => r.kind === 'defect')].map(r => r.id);
+    return { rows: new Map([...all, ...scenarios].map(r => [r.id, r])), defects: new Set(defects) };
   }
   private static list(ids: string[]): string {
     return !ids.length ? '' : ` (${ids.slice(0, 20).join(', ')}${ids.length > 20 ? ', …' : ''})`;
@@ -62,7 +71,16 @@ export class DefectTurnover {
   }
   private static at(sha: string): Stood {
     const [bugs, record] = [RegisterTickets.bugs, RegisterTickets.record].map(f => this.git('show', `${sha}:${f}`));
-    return this.read(bugs!, record!);
+    return this.read(bugs!, record!, this.scenarios(sha));
+  }
+  // The feature files' rows at a commit, read by the reader of the files themselves from the commit's own, laid apart.
+  private static scenarios(sha: string): Row[] {
+    const dir = mkdtempSync(join(tmpdir(), 'kyrie-turnover-')), tar = join(dir, 'files.tar');
+    try {
+      this.git('archive', '--format=tar', `--output=${tar}`, sha, FeatureFiles.dir, 'doc/architecture/feature-map.json');
+      execFileSync('tar', ['-xf', tar, '-C', dir]);
+      return RegisterTickets.wanted(dir);
+    } finally { rmSync(dir, { recursive: true, force: true }); }
   }
   // The Monday of the week a day is in.
   static monday(day: string): string {

@@ -4,6 +4,7 @@ import { mkdtemp, rm } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import type { Page } from 'playwright-core';
+import { SheetContrast } from '../scripts/contact-sheet-contrast';
 import { SiteBuild } from '../src/cli/site-build';
 import { MonoBrowser } from './support/mono-browser';
 import { Turned } from './support/turned';
@@ -93,6 +94,19 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('the company\'s likenesses in their 
       expect(frames.length).toBe(sizes.length * company.members.length);
       expect(Frames.wrong(frames)).toEqual([]);
       expect(read.flatMap(r => [...r.floating, ...r.over])).toEqual([]);
+      if (company.members.length > 4) {
+        await page.setViewportSize({ width: 390, height: 844 });
+        const door = '.sheet-menu [data-choice="rehearsal"]';
+        for (let i = 0; i < 5 && !await page.locator(door).count(); i++) {
+          await d.click('.sheet-menu [data-choice="else"]');
+        }
+        await d.click(door); await page.waitForSelector('.company-table .together');
+        await page.evaluate(() => Promise.all(document.getAnimations().map(a => a.finished)));
+        // Backstage each has 62 pixels of a phone, and their names had lain on white collars, at 1.9 to 1 (OR-12672).
+        const { lines, worst } = await SheetContrast.measure(page);
+        expect(lines).toBeGreaterThan(company.members.length);
+        expect(worst.filter(l => !l.pass).map(l => `${l.text} ${l.ratio}`)).toEqual([]);
+      }
       expect(errors).toEqual([]);
       await page.close();
     }, 300000);

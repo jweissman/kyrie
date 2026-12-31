@@ -1435,6 +1435,20 @@ Feature: Testing instruments
       thirty of the old rows played again; the rest are OR-13948
     When: M22-beta, Instruments
 
+  @OR-14080 @P1 @defect
+  Scenario: A week's count of defects reads those of the feature files with the buglist's
+    Wanted: The count read the buglist alone, and a defect found and mended in one landing is mostly filed as a met
+      scenario of its feature file. Of the week from 28 December it said 198 newly found, 167 of them mended and 349 left; with the
+      feature files' it is 471, 426 and 369. And it failed on seven closings that named no spec | a review the owner
+      passed on, 31 December (asks/2026-12-31-a-path-from-what-is-measured.md, DR-676)
+    How: a scenario tagged @defect is counted as the buglist's rows are, met or not, from each day's own files. The seven
+      each name their spec: two had one and did not say so (OR-11772, OR-12191), and of five some part was held by none
+      and now is (OR-12672, OR-13473, OR-13474, OR-13476, OR-13529)
+    Spec: test/small/register-count.test.ts
+    Test: counts a defect of a feature file with the buglist's, and nothing there that is only wanted
+    Status: closed (31 Dec, presses-1231)
+    When: M22-beta, Instruments
+
   @OR-13948 @P1 @requirement
   Scenario: Every old defect whose files were mended since is played again
     Wanted: A row still open that no longer happens misleads whoever plans. Of some thirty tried on 30 December, more than

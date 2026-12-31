@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'bun:test';
+import { FeatureFiles } from '../../scripts/features/file';
 import { DefectTurnover } from '../../scripts/health/turnover';
 import { RegisterState } from '../../scripts/register-state';
 import { RegisterTickets } from '../../scripts/register-tickets';
@@ -50,5 +51,21 @@ describe('the register counts every row', () => {
     // And fails where one is closed with no spec named, or by one that is not there.
     expect(week({ 'ZZ-01': 'closed: seen to be gone', 'ZZ-02': 'closed: test/small/no-such-spec', 'ZZ-03': proof,
       'ZZ-04': 'open' }).unproved).toEqual(['ZZ-01', 'ZZ-02']);
+  });
+  // Some twenty defects stood open in the feature files, and the count read the buglist alone (OR-14080).
+  it('counts a defect of a feature file with the buglist\'s, and nothing there that is only wanted', () => {
+    const bugs = '| id | what | status | pri |\n|---|---|---|---|\n| ZZ-01 | a | open | P2 |';
+    const stood = (...lines: string[]) => {
+      const { scenarios } = FeatureFiles.parse(lines.join('\n'), 'zz.feature');
+      return DefectTurnover.read(bugs, '', scenarios.map(s => RegisterTickets.scenario(s)));
+    };
+    const defect = ['  @ZZ-02 @P2 @defect', '  Scenario: a', '    Wanted: b'];
+    const wanted = ['  @ZZ-03 @P2 @requirement', '  Scenario: c', '    Wanted: d'];
+    const spec = '    Spec: test/small/register-count.test.ts';
+    const [open, met] = [stood(...defect, ...wanted), stood(...defect, spec, '    Test: e', ...wanted)];
+    expect(DefectTurnover.count([open, met])).toMatchObject({ open: 2, closed: ['ZZ-02'], found: [], left: 1,
+      unproved: [] });
+    const lost = stood(...defect, spec.replace('register-count', 'no-such-spec'), '    Test: e');
+    expect(DefectTurnover.count([open, lost]).unproved).toEqual(['ZZ-02']);
   });
 });

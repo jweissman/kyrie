@@ -29,6 +29,14 @@ describe('a life greeted by its calling', () => {
   });
   it('is called over without it, of a calling nobody here has a word for', async () => {
     const told = await Hail.told('noble');
-    expect([/Aiden calls you over\. '/.test(told), told.match(asked)?.length]).toEqual([true, 1]);
+    expect([/calls you over to its door\. '/.test(told), told.match(asked)?.length]).toEqual([true, 1]);
+  });
+  // No page has said the name yet, so who it is goes with it (OR-13473): said so once, and lost again from the words of
+  // a calling nobody has a word for.
+  it('is told who calls, with the name, whatever its calling', async () => {
+    for (const calling of ['warrior', 'noble']) {
+      expect([calling, (await Hail.told(calling)).match(/Aiden[^']* calls you over/)?.[0]])
+        .toEqual([calling, 'Aiden, who keeps the church, calls you over']);
+    }
   });
 });

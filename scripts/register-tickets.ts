@@ -115,16 +115,18 @@ export class RegisterTickets {
   }
   static wanted(root = this.root): Row[] {
     const features = new Map(FeatureCoverage.map(root).map(c => [c.id, c.feature]));
-    return FeatureFiles.all(root).flatMap(f => f.scenarios.filter(s => s.id).map(s => {
-      const said = [s.fields.Status ?? 'open', s.fields.How].filter(Boolean).join(': ');
-      const met = FeatureFiles.met(s), status = met ? `met: ${this.proving(s)}` : said;
-      const state: State = met ? 'closed' : s.deferred ? 'deferred' : 'open';
-      const what = s.fields.Wanted ?? s.title;
-      return { id: s.id!, section: f.title, what, status, pri: s.pri ?? '', state, loose: false,
-        feature: features.get(f.capability) ?? 'unmapped', how: 'row' as const, capability: f.capability,
-        ...s.kind ? { kind: s.kind } : {}, wanted: f.path, ...s.fields.When ? { when: s.fields.When } : {},
-        ...this.live.includes(state) ? { readiness: this.readiness({ what, status, state }) } : {} };
-    }));
+    return FeatureFiles.all(root).flatMap(f => f.scenarios.filter(s => s.id).map(s => ({ ...this.scenario(s),
+      section: f.title, loose: false, feature: features.get(f.capability) ?? 'unmapped', how: 'row' as const,
+      capability: f.capability, wanted: f.path })));
+  }
+  // What a scenario says of itself, as a row: met, it is closed by the specs that prove it.
+  static scenario(s: Scenario): Pick<Row, 'id' | 'what' | 'status' | 'pri' | 'state' | 'kind' | 'when' | 'readiness'> {
+    const said = [s.fields.Status ?? 'open', s.fields.How].filter(Boolean).join(': ');
+    const met = FeatureFiles.met(s), status = met ? `met: ${this.proving(s)}` : said;
+    const state: State = met ? 'closed' : s.deferred ? 'deferred' : 'open', what = s.fields.Wanted ?? s.title;
+    return { id: s.id!, what, status, pri: s.pri ?? '', state, ...s.kind ? { kind: s.kind } : {},
+      ...s.fields.When ? { when: s.fields.When } : {},
+      ...this.live.includes(state) ? { readiness: this.readiness({ what, status, state }) } : {} };
   }
   // The specs that prove a scenario, each once, in the order it names them.
   private static proving(s: Scenario): string { return [...new Set(FeatureFiles.proofs(s).map(p => p.spec))].join(', '); }
