@@ -1284,6 +1284,34 @@ Feature: Testing instruments
       aspect: 578 of them are of specs no scenario names
     When: M22-beta, Instruments
 
+  @OR-13843 @P2 @requirement
+  Scenario: A script that asks nothing of the game starts without booting it
+    Wanted: bunfig.toml's preload boots the whole game before every `bun scripts/…`, 0.4 to 0.7 s and as much of a
+      processor, where bun alone starts in 0.01. Of 314 scripts, 233 import nothing of src/. Nine common ones said the
+      same without it: layers 0.09 s for 0.62, cycles 0.09 for 0.45, haystack 0.60 for 0.97, the feature census 0.47 for
+      1.26. It is why hs seems quick beside them: hs starts in 0.06 | the owner, 30 December, measured on
+      hs-loop-1230
+    How: the preload under [test] alone, and each script that needs the game importing the boot itself. Acceptance:
+      check:fast with nothing to check afresh is 5.1 s where it was 6.7; layers and cycles are under 0.15 s; every script
+      the package, the workflows and scripts/support name says what it said before
+    Status: open (30 Dec): tried in a copy, not built
+    When: M22-beta, Instruments
+
+  @OR-13844 @P2 @requirement
+  Scenario: The specs run for a change are those that read what changed
+    Wanted: test:for goes by imports, and nearly everything imports nearly everything. Over fifteen commits taken back one
+      by one, of 1,526 specs it chose whose reads were recorded, 1,053 had run nothing that changed, and it left out
+      others that had. `hs proofs` keeps the functions and files each spec read: of the 897 test:small runs, 36 were due
+      for the middle commit. Asked in 2 s and run plainly in 4 to 5, where test:for was 13 to 30 and test:small 51 to 65 |
+      the owner, 30 December, measured on hs-loop-1230 (beside OR-13826)
+    How: test:for asks hs which specs are due and runs those, and goes by imports where there is no record. The price is
+      the recording: 11 minutes for the 897, some 28 reckoned for all 1,586, and all again for a change to code that runs
+      as a module loads (two commits of the fifteen). Acceptance: over fifteen landings, no spec it called untouched is
+      red in test:small on the same tree; the middle wait is under 10 s; and the recording costs the machine less in a day
+      than is saved, or it is let go. test:small, the push and the night stay as they are
+    Status: open (30 Dec): measured, not built
+    When: M22-beta, Instruments
+
   @OR-13727 @P2 @requirement
   Scenario: The night says how far down led lives come
     Wanted: The first dungeon had six or seven floors, and nobody had come below the third: no reading said so | the
