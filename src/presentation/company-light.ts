@@ -1,5 +1,6 @@
 import type { CampaignView } from '../campaign-view';
 import { EntityIndex, type World } from 'kyr-lang';
+import { HomeTown } from './home-town';
 import { KnownWays } from './known-ways';
 import { PlayerRevision } from './player-revision';
 import { VisitedPlaces } from './visited-places';
@@ -13,7 +14,8 @@ import { Lights, Ways } from '../process';
 export class CompanyLight {
   // way: the first of the known way from here to the nearest place that answers (KnownWays.first), for lit.
   static of(campaign: CampaignView, screen: Screen, way?: (to: (id: string) => boolean) => string | undefined):
-    { unlit?: ReadonlySet<string>; dark?: Set<string>; lit?: string } {
+    { unlit?: ReadonlySet<string>; dark?: Set<string>; barren?: Set<string>; lit?: string; dies?: true } {
+    if (Lights.diesHere(campaign)) { return { dies: true }; }
     const without = this.without(campaign);
     if (!without) { return {}; }
     const { w, lights } = without;
@@ -25,8 +27,18 @@ export class CompanyLight {
     // In the dark already, the first of the known way to the nearest place the company can see in again (OR-590: on
     // seed c3 the candle burned out in the undercroft, and the walk went on from room to room under the town, the
     // drain, the rat-runs, the nest, the charnel passage, never led up toward the town where a light is sold).
-    const toward = screen.dark ? way?.(id => id !== screen.place.id && !Lights.unlit(w, id)) : undefined;
-    return { unlit: lights, ...dark.size ? { dark } : {}, ...toward ? { lit: toward } : {} };
+    const toward = screen.dark ? way?.(this.seen.bind(this, w, screen.place.id)) : undefined;
+    return { unlit: lights, ...dark.size ? { dark, barren: this.barren(campaign, screen.place.id, dark) } : {},
+      ...toward ? { lit: toward } : {} };
+  }
+  // Those of them that going back into would change nothing by: any it has been in, where it can go home from here; and
+  // where it knows no way home, any with nothing beyond them still to be seen. Come up to the green for a light, and no
+  // light to be had, a company was led down into the same dark room again, and up once more for a light (OR-13925).
+  private static barren(campaign: CampaignView, here: string, dark: ReadonlySet<string>): Set<string> {
+    const been = VisitedPlaces.of(campaign, campaign.playerActor ?? 'party'), graph = KnownWays.graph(campaign);
+    const town = HomeTown.rooms(campaign), home = town(here) || !!KnownWays.way(campaign, here, town, { able: true });
+    return new Set([...dark].filter(id => been.has(id)
+      && (home || (graph.get(id) ?? []).every(w => been.has(w.to)))));
   }
   // The sites to set out for that the company has been in and found dark: with no light left, led down from the town to
   // one's court and out again, three trips and nothing new in the last (OR-12188).
@@ -59,9 +71,13 @@ export class CompanyLight {
     return without && Ways.dark(without.w, without.party) ? this.seen.bind(this, without.w, here) : undefined;
   }
   // The world to look for a light in, where there is such a thing as a light and the company carries none (Lights).
+  // Where light dies there is none to look for: what it does there, and where it goes on to, it does in the dark. Two
+  // flames had been led to on the Seventh Dark, one after the other, and neither showed anything (OR-13215).
   private static without(campaign: CampaignView): { w: World; party: string; lights: ReadonlySet<string> } | undefined {
     const { world: w, playerActor: party } = campaign, lights = Lights.wanted(campaign);
-    return party && lights ? { w, party, lights } : undefined;
+    return party && lights && !Lights.diesHere(campaign) ? { w, party, lights } : undefined;
   }
-  private static seen(w: World, here: string, id: string): boolean { return id !== here && !Lights.unlit(w, id); }
+  private static seen(w: World, here: string, id: string): boolean {
+    return id !== here && !Lights.unlit(w, id) && !Lights.dies(w, id);
+  }
 }

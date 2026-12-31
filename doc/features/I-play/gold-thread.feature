@@ -1696,7 +1696,17 @@ Feature: Aims and the gold thread
     How: one reading, its alternatives in that order, and else the page says what is in the way and leaves the rest
       open. Acceptance: following it changes the light, moves the aim or names the obstacle; two rooms gone between
       with nothing changed turn the spec red. Then OR-11036, OR-12532, OR-13215 and OR-10868 by their own
-    Status: open (30 Dec)
+    Spec: test/dark-one-answer.test.ts
+    In: in the dark
+    Test: leads to no light where light dies, but on
+    Test: leads up to the daylight alone where the aim goes on there, the light plain
+    Test: leads in gold to no light past what is beyond the company, and says where it is
+    Test: leads to no lit room that goes nowhere but back
+    Test: leads on past it where a way does go on, and not between the two
+    Status: closed (31 Dec, dark-1231): the order is one, on to daylight, a light that shows something here, one that can
+      be had, a lit place that goes on; else what is in the way is said, and nothing is led that would change nothing. Each
+      of the four is led from as a player met it, and two rooms gone between with nothing changed turn its spec red. Still
+      worked out in three files, each asking the one reading of what the company has to see by (CompanyLight)
     When: M22-beta, Game
 
   @OR-13926 @P2 @requirement

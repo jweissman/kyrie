@@ -97,7 +97,8 @@ export class Recourses {
   // nothing is said of it.
   static light(from: From, aim: Objective, known: Acquainted): Recourse | undefined {
     const kinds = Lights.wanted(from), here = this.here(from);
-    if (!kinds || !here) { return undefined; }
+    // Nor where one would show nothing (Lights.dies).
+    if (!kinds || !here || Lights.diesHere(from)) { return undefined; }
     if (!Ways.dark(from.world, from.playerActor!)) {
       const what = known.dark(), sold = what && this.sold(from, kinds, known);
       return sold ? this.kept(from, { of: aim.id, by: 'dark', what, ...sold }) : undefined;

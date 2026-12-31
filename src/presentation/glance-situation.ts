@@ -11,10 +11,10 @@ import { Conditions as ConditionSense } from '../ports/conditions';
 // What the place is like for choosing its leads (Glance.of): a threat here, a warning, the dark, the company's needs
 // settled or open, someone down or dying (as Glance.of reads it of the campaign), an aim followed.
 export class GlanceSituation {
-  static of(screen: Screen, scene: ReturnType<typeof Attending.place>, needs: Pick<Reading['needs'], 'settled' | 'open' | 'past'>,
+  static of(screen: Screen, scene: ReturnType<typeof Attending.place>, needs: Pick<Reading['needs'], 'settled' | 'open' | 'past' | 'dies'>,
     dying: boolean): Situation {
     return { threat: scene.subjects.some(x => SceneModel.threat(x)), warned: !!screen.warned,
-      dark: !!screen.dark, settled: needs.settled, open: needs.open,
+      dark: !!screen.dark && !needs.dies, settled: needs.settled, open: needs.open,
       down: screen.party.some(m => m.hp <= 0 && !ConditionSense.dead(m.conditions)), dying,
       aimed: !!screen.aims?.some(a => a.followed), ...needs.past ? { past: needs.past } : {} };
   }

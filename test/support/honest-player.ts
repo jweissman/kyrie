@@ -56,7 +56,22 @@ export class HonestPlayer {
     const acts = this.g.glance.acts.filter(a => !this.passes?.test(a.choice));
     const why = acts[0]?.why, held = why && HonestPlayer.urgent.has(why) ? undefined : this.holds?.(acts);
     if (held) { return held; }
-    return why === 'ends' || why === 'answer' || why === 'favour' ? this.taken(acts.filter(a => a.why === why)) : acts[0];
+    return why === 'ends' || why === 'answer' || why === 'favour' ? this.taken(acts.filter(a => a.why === why))
+      : acts[0] ?? this.gilded;
+  }
+  // Where nothing is led, the way that stands in the aim's gold (Glance.following), which whoever follows the gold
+  // takes: it had stopped in a den whose one way out stood gold, and said nothing of it (OR-11036).
+  private get gilded(): Promoted | undefined {
+    const { glance: { following = [] }, screen: { exits } } = this.g;
+    for (const choice of following.filter(id => !this.passes?.test(id))) {
+      const way = exits.find(e => e.id === choice && !e.blocked), command = choice.startsWith('travel:') ? choice
+        : way?.acts.find(a => a.does === 'go')?.command;
+      if (command) {
+        return { choice, command, label: way?.name ?? choice, why: 'toward', tier: 0, aspects: ['undertaking'],
+          continues: true } as unknown as Promoted;
+      }
+    }
+    return undefined;
   }
   private taken<T>(ways: readonly T[]): T | undefined { return ways[this.nth % ways.length]; }
   // A leg of a journey, with the page as it would be told there: the last of them is the arrival's.

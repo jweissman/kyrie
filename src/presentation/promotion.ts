@@ -51,7 +51,8 @@ export interface Candidate {
   // rider's "Out.", and the climb out past him), kept in sight under any lens (LensKept).
   opened?: true;
   // Done before, nothing new about it; a way to somewhere been; a way the lines told now name.
-  known?: boolean; visited?: boolean; pointed?: boolean;
+  // barren: back into the dark, with nothing to see by there (CompanyLight.barren).
+  known?: boolean; visited?: boolean; pointed?: boolean; barren?: true;
   // Not to be led with at all: disabled, on a companion, on the dead.
   barred?: boolean;
   // Its success writes of the company alone (see Affordances.chore): the place's own, and no discovery.

@@ -82,9 +82,10 @@ export interface Reading {
     // When the company carries nothing to make light by: the kinds of thing that light, any of them worth buying.
     unlit?: ReadonlySet<string>;
     // With nothing to see by, the ways from here into somewhere unlit, and who sells a light (see CompanyLight).
-    dark?: Set<string>; sellers?: Set<string>; shops?: Set<string>;
-    // In the dark with nothing to see by, the next place on the known way toward the nearest light (see CompanyLight).
-    lit?: string;
+    dark?: Set<string>; barren?: Set<string>; sellers?: Set<string>; shops?: Set<string>;
+    // In the dark with nothing to see by, the next place on the known way toward the nearest light (see CompanyLight);
+    // and whether it is where light dies, and nothing would be seen by one.
+    lit?: string; dies?: true;
     // Whether the company is one alone, for whom someone who would join is help.
     alone?: boolean };
 }
@@ -103,7 +104,7 @@ export class Affordances {
     // just left its raiser in, and the follower went to and fro between them a hundred and fifty times. In the dark,
     // light is led with (see Promotion's dark); with nothing to light, the way up or out, toward the light.
     // In the dark, nothing gives light when no one can light one (see Kindling).
-    const back = losing || !!screen.warned, lightless = !!screen.dark && !scene.you.some(c => this.kind(c, r) === 'light');
+    const back = losing || !!screen.warned, lightless = !!screen.dark && !r.needs.dies && !scene.you.some(c => this.kind(c, r) === 'light');
     const threats = new Set(scene.subjects.filter(s => SceneModel.threat(s)).map(s => s.id));
     // Whom the place is about is led for that (see Keeper; OR-7260), their talk owed a place among the four.
     return Keeper.led(scene, screen, r, Home.led(r.home, r.args, [
@@ -426,7 +427,7 @@ export class Affordances {
     const dest = exit.destination.id, tried = c.id !== exit.id && !!exit.blocked;
     // Back the way it came, in the dark with a light to hand and a way on not yet taken (thorn's adit: OR-326).
     const first = tried && this.firstTry(c, exit), turned = dest === r.back && exit.visited && !!screen.dark
-      && !at.lightless && screen.exits.some(e => !e.visited && !e.blocked);
+      && !at.lightless && !r.needs.dies && screen.exits.some(e => !e.visited && !e.blocked);
     // A way not yet taken from a place an aim names is the way on into what it is about (out of doors at the front of a
     // hold; the gnawed hole down from the corn-store cellar), but in a town not a door into the next house: at
     // Gothgiba's bailey, where the fevered child is, the gold had gone through every door on the green in turn, the
@@ -496,7 +497,7 @@ export class Affordances {
       notes: { retreat: dest === r.back ? 'the way you came' : 'up, toward the light', named: 'your aim', toward: 'toward your aim', held: this.held(r),
         help: 'someone who would go with you', ...r.sensed?.has(dest) ? { companion: r.sensed.get(dest)! } : {},
         deeper: exit.walk ? c.note ?? '' : 'further in', onward: 'toward the rest of it', out: 'back out', leads: r.on?.get(exit.id) ?? '',
-        ...DailyNeeds.notes(dest, r.needs), unlooked: exit.blocked ?? '' }, visited: exit.visited }),
+        ...DailyNeeds.notes(dest, r.needs), unlooked: exit.blocked ?? '' }, visited: exit.visited }), ...r.needs.barren?.has(dest) ? { barren: true as const } : {},
     ...Marks.dreaded(exit.acts, screen.party) || (r.lairs?.has(dest) && !whys.some(w => w === 'named' || w === 'toward')) ? { held: true as const } : {}, ...LedFight.ventured(this.marksOf(c), whys) ? { passed: true as const } : {} }];
   }
   // Someone who could join: a companion, and the help the aim's fight wants (see Outmatched).
@@ -609,7 +610,8 @@ export class Affordances {
   }
   // What a choice is, by the kind of action its command is, or by the company's own choices' kinds.
   static kind(c: Choice, r: Reading): Kind {
-    if (c.id.startsWith('light:')) { return 'light'; }
+    // A flame where light dies shows nothing, and is no light (OR-13215).
+    if (c.id.startsWith('light:')) { return r.needs.dies ? 'act' : 'light'; }
     if (c.id.startsWith('mend:') || c.id.startsWith('ward:')) { return 'tend'; }
     if (/^(prepare|advance):/.test(c.id)) { return 'study'; }
     const kinds = (c.command ? [c] : Attending.all(c.children ?? []).filter(k => k.command))

@@ -71,15 +71,18 @@ export class WayPast {
   }
   // Somewhere to see again that the way home from does not come back by here: thorn's warrior, her lights gone, was led
   // from the stair below the vault down to the barrow's forecourt, open to the sky, and from there home by the stair,
-  // five times over (test/gold-rounds).
+  // five times over (test/gold-rounds). With no way home known from there, one that a way goes on from to somewhere but
+  // here: a lit den off a dark gallery, its one way out the gallery, was led to and out of again (OR-11036).
   private static lighter(campaign: CampaignView, here: string, seen: (id: string) => boolean): (id: string) => boolean {
     const town = HomeTown.rooms(campaign);
     return this.onward.bind(this, campaign, { here, town, seen });
   }
   private static onward(campaign: CampaignView, at: { here: string; town: (id: string) => boolean;
     seen: (id: string) => boolean }, id: string): boolean {
-    return at.seen(id) && (at.town(id)
-      || !KnownWays.way(campaign, id, at.town, { able: true })?.legs.some(l => l.to === at.here));
+    if (!at.seen(id) || at.town(id)) { return at.seen(id); }
+    const home = KnownWays.way(campaign, id, at.town, { able: true });
+    return home ? !home.legs.some(l => l.to === at.here)
+      : !!KnownWays.graph(campaign).get(id)?.some(w => w.to !== at.here);
   }
   // The first place on the way by the fewest legs that goes into no such band, over ways that stand open; where a way
   // at a risk will do (risky), never one from here into a place to avoid.

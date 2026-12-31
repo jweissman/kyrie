@@ -95,7 +95,7 @@ export class Glance {
   private static said(page: GlancePage): Pick<View, 'aim' | 'goal' | 'need' | 'stood' | 'still' | 'after'> {
     const { campaign, screen, told, reading, rows: { cands } } = page, wants = this.wants(page);
     const need = [...this.need(screen, cands.some(c => c.kind === 'light' && !c.barred),
-      !!reading.needs.dark || !!reading.needs.shops), ...wants.state, ...wants.bars, ...wants.gold,
+      !!reading.needs.dark || !!reading.needs.shops, reading.needs.dies), ...wants.state, ...wants.bars, ...wants.gold,
       ...EmptyBelow.said(PlayerRevision.of(campaign), screen, cands)];
     // What holds one who can only lie there is said for as long as it does (the owner's trap, 11 November).
     const held = page.leads.acts.some(a => a.why === 'helpless');
@@ -211,9 +211,9 @@ export class Glance {
   // arbitrate between the two (the blind playtest, 13 November).
   // So with the dark ahead, nothing to see it by: why the way down is not led with (see CompanyLight). And dark with a
   // light to hand says the light is there: "Need: Dark" had read as a want of the dark (cold play 5, CL-38).
-  private static need({ expedition: e, dark }: Screen, lightable: boolean, ahead: boolean): string[] {
+  private static need({ expedition: e, dark }: Screen, lightable: boolean, ahead: boolean, dies = false): string[] {
     return [...e.hungry ? ['Hungry'] : [], ...e.weary ? ['Weary'] : [],
-      ...dark ? [lightable ? 'Dark, a light to hand' : 'No light'] : ahead ? ['No light'] : []];
+      ...dark ? [dies ? 'No light shows here' : lightable ? 'Dark, a light to hand' : 'No light'] : ahead ? ['No light'] : []];
   }
   // How each of them stands. Down is not said twice in one breath: "Wenna: down. Wenna is down, and no way to a bed or
   // a healer is known from here." (OR-12914), where what stops the gold names them.

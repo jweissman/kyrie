@@ -28,6 +28,15 @@ export class Lights {
     return !!party && w.relates('brings')
       && w.relatedTo('memberOf', party).some(m => w.test(ModuleWriter.call('brings', m.args[0]!, 'light')));
   }
+  // Whether light dies in a place, so that nothing carried shows anything there (core.kyr's lightless).
+  static dies(w: World, place: string): boolean {
+    return w.relates('lightless') && w.test(ModuleWriter.call('lightless', place));
+  }
+  // The same of where a company stands.
+  static diesHere({ world: w, playerActor: party }: Pick<From, 'world' | 'playerActor'>): boolean {
+    const here = w.one('at', party ?? 'party');
+    return !!here && this.dies(w, here);
+  }
   static unlit(w: World, place: string): boolean { return w.test(ModuleWriter.call('unlit', place)); }
   // Everyone who sells one of those kinds. (A kind of the catalog is kept on a shelf; a good of the module's own,
   // sold.)
