@@ -43,7 +43,7 @@ describe('a template linted by its file', () => {
     expect(Written.said('{!gain} }\n  }', '{!gain}\n  }')[0]).toContain('is never closed');
   });
   it('is clean for the corpus\'s own, by their files', async () => {
-    const files = ['wild/astray', 'deep/argument', 'deep/sites', 'scenes/travellers']
+    const files = ['wild/astray', 'deep/argument', 'deep/sites', 'scenes/travellers', 'scenes/sights']
       .map(f => `data/generation/${f}.kyrt`);
     expect(await KyrLint.run(files)).toEqual(Object.fromEntries(files.map(f => [f, []])));
   });

@@ -9,7 +9,7 @@ export interface Wrong extends Line { unread?: true }
 export class HoledDeclaration {
   static readonly head = 'Module t "t" {\n';
   // What a hole may stand for, the commonest first.
-  private static readonly stands = ['zq', '7', '', '"zq"', 'zq(zq)', 'true', '1, 1', 'true and ', ' and true',
+  private static readonly stands = ['zq', '7', '', '"zq"', 'zq(zq)', 'at zq', 'true', '1, 1', 'true and ', ' and true',
     'when true', 'zq zq', '7 minutes', ' Peaceable.', ' for zq', 'path', '{ }'];
   private readonly text: string;
   private readonly holes: Hole[];
