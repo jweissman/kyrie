@@ -5464,3 +5464,20 @@ Trade-off: it waits for OR-13850. While a life hears of so few of the stories ne
 
 [The ask, and where each part is held](architecture/mission-22/beta/asks/2026-12-31-tension-turns-and-hooks.md). Adds to: DR-638,
 DR-650, DR-661. Rows: OR-14090, OR-14091.
+
+### DR-678 · The register is read again: a row is closed on what proves it, and beta keeps only what bears on the loop · 2026-12-31 · active
+
+The owner, 31 December: "Maybe good to do another audit of the register at some point and mark things
+done/superseded/fixed". The lead's calls, which can be taken back:
+
+- **Four ends, and each says why.** Done or fixed: the spec that proves it is named and was run. Superseded: the ruling or the
+  row that took its place is named. A duplicate names the other. No longer wanted: the reason is given, in a line.
+- **Nothing is closed by its age or by its look.** A defect is played again as it was found; where it cannot be, it says so and
+  stays open. A sign that something was done (a spec by that name, a commit that names the row) is where to look first.
+- **Beta keeps what bears on the loop:** a world entered, a dungeon found, a town that is of use, and a next trip that the last
+  one made possible, with what stops or misleads a player on the way. The rest goes to gamma, and none of it is lost.
+- **The order:** the rows of the first priority; then those with a sign that they were done; then the rest, by what they touch.
+
+Trade-off: a wanted row moved to gamma is not less wanted, but nobody will come to it soon.
+
+[The ask](architecture/mission-22/beta/asks/2026-12-31-the-register-read-again.md). Adds to: DR-002, DR-639. Rows: OR-13948.

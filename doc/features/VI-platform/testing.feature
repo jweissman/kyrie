@@ -1435,13 +1435,15 @@ Feature: Testing instruments
       thirty of the old rows played again; the rest are OR-13948
     When: M22-beta, Instruments
 
-  @OR-13948 @P2 @requirement
+  @OR-13948 @P1 @requirement
   Scenario: Every old defect whose files were mended since is played again
     Wanted: A row still open that no longer happens misleads whoever plans. Of some thirty tried on 30 December, more than
       a third were gone or were mended in a line | split from OR-13930 (old-defects-1230)
     How: `bun scripts/register-tickets.ts --touching <file>` for a landing's files, and `git log` for the files a row
       names. Acceptance: every defect older than a week, but for those waiting on a cause, closed on a spec or with a
       reproduction not older than its files' last mend
+      And since 31 December every open row, not the defects alone (DR-678): the first priority, then the 400 or so that name a
+      spec there is or are named in the code, then the rest
     Status: open (30 Dec)
     When: M22-beta, Instruments
 
