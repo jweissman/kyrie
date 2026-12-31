@@ -6,7 +6,8 @@ import { BathHouse } from './use-book';
 // What holds of every plan, whatever is asked for: each way can be walked from room to room, no two rooms touch, no way
 // goes through another room, and nothing stands before a door or is drawn as a thing to be found that is not there.
 describe('a floor laid out', () => {
-  const asked = Array.from({ length: 12 }, (_, n) => Floors.asked(n + 5)), plans = asked.map(a => FloorPlanner.plan(a, BathHouse.book));
+  const asked = Array.from({ length: 12 }, (_, n) => Floors.asked(n + 5));
+  const plans = asked.map(a => FloorPlanner.plan(a, BathHouse.book));
   it('can be walked as it was asked for, however far apart its rooms are', () => {
     expect(plans.flatMap((p, n) => PlanChecks.wrong(p).map(w => `${n}: ${w}`))).toEqual([]);
     expect(plans.flatMap(p => PlanBuilt.wrong(p, BathHouse.book))).toEqual([]);

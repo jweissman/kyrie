@@ -5,7 +5,9 @@ import { Floors } from './floors';
 
 // A cistern: one room with a pier in it, a pool with planks over it from side to side, a low bench and a pillar.
 class Cistern {
-  static box(x: number, y: number, w: number, h: number): Point[] { return [[x, y], [x + w, y], [x + w, y + h], [x, y + h]]; }
+  static box(x: number, y: number, w: number, h: number): Point[] {
+    return [[x, y], [x + w, y], [x + w, y + h], [x, y + h]];
+  }
   static readonly record: Structure = { id: 'cistern', kind: 'cistern', principle: 'one room', land: 'under', theme: 'mossed',
     made: 'built', size: [24, 14], ways: [{ id: 'out', name: 'the way out', a: 'room', kind: 'gate', mouth: [this.box(3, 11.9, 2, 1)] }],
     rooms: [{ id: 'room', name: 'the cistern', was: 'plunge', outline: this.box(2, 2, 20, 10), piers: [this.box(4, 4, 2, 2)] }],

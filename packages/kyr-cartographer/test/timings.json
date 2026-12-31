@@ -9,6 +9,7 @@
     "test/walked.test.ts": 120,
     "test/stand.test.ts": 200,
     "test/ink-names.test.ts": 260,
-    "test/plan-built.test.ts": 8
+    "test/plan-built.test.ts": 8,
+    "test/plan-stops.test.ts": 228
   }
 }
