@@ -30,7 +30,7 @@ export class TakingUp {
   // When what is held was begun on between frames since the last command. A player who has read the page this long has
   // most of what the next presses need in; a hand that presses at once has none of it, and takes some along
   // (PendingPlacements.alongside).
-  private static readonly reading = 400;
+  static reading = 400;
   private begun = Infinity;
   constructor(private readonly session: Taking, private readonly step: (command: string) => Promise<unknown>) {}
   // Before a command is done: what it needs of what waited through the first frame (needs), the rest taken up after it
