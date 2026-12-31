@@ -2225,8 +2225,14 @@ Feature: Rows, lenses and the frame
       Spectrum: the boxes apart, the columns, the sizes of letter, the facts said twice, the facts said with no bearing on a
       row, and how long after a press the new words can be read; read from the page itself, set side by side, and held by
       ratchets | the owner, 30 December (asks/2026-12-30-learn-from-the-spectrum.md; DR-631)
-    Status: open (30 Dec)
-    When: M22-beta, Instruments
+    Spec: test/small/places-to-look.test.ts
+    Test: the worse of a page's sizes is held, a count to the letter and a wait within a tenth of a second
+    Status: closed (30 Dec, small-three-1230): scripts/looks/looks-census reads the five pages from the same two saves in
+      both dresses at both sizes, prints them side by side with the facts named, and holds the worse size of each count in
+      sixty ratchets (looks.*); test/places-to-look-browser holds them at night. The first reading, painted against
+      Spectrum: a place at rest has five boxes in both at a desk and five against three on a phone; five sizes of letter
+      against one; and six facts with no row that turns on them against three (the town, the country, the day, the
+      weather, the coin, the food; the town, the day, the weather). The Spectrum says the day at the foot of all five
 
   @OR-13798 @P1 @requirement
   Scenario: The painted place at rest has three places to look, in one column

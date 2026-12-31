@@ -357,6 +357,15 @@ A whole run holds two ratchets in `ratchets.json`:
 A run of some walks only says its counts and holds nothing. The contact-sheets workflow is evidence: it fails no CI and
 holds no deploy.
 
+What there is to look at on a page (DR-631) is counted in both dresses by
+[looks-census.ts](../../scripts/looks/looks-census.ts), from two saves it makes itself: the boxes, the columns, the sizes of
+letter, the facts said twice or with no row that turns on them, and how long a press's new words take to be read. Sixty
+ratchets hold them (`looks.<dress>.<page>.<what>`), which only fall; the night reads them.
+
+```sh
+scripts/machine/heavy.sh bun scripts/looks/looks-census.ts --site=<a site built> --list --shots=<dir>   # --update to lower
+```
+
 ## 5. Landing
 
 ### The pieces
