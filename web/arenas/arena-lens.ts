@@ -1,6 +1,7 @@
 import type { Point } from 'kyr-cartographer';
 
 type Both = [number, number];
+type Box = readonly [left: number, top: number, wide: number, tall: number];
 interface Aim { at: Both; scale: number; hold?: { square: Point; view: Point }; slow: number }
 
 // What an arena is looked at through, with nothing drawn: the square at the middle of the view, and how many points of
@@ -11,18 +12,25 @@ interface Aim { at: Both; scale: number; hold?: { square: Point; view: Point }; 
 export class ArenaLens {
   at: Both = [0, 0];
   scale = 1;
-  // How many squares are seen across the view at the nearest.
+  // How many squares are seen across the shorter side of the view at the nearest; or fewer points to a square, where
+  // the picture would be drawn past the size it is still sharp at (sharpest).
   static readonly nearest = 10;
-  // How long, in milliseconds, it takes to go most of the way: when asked nearer or further, and when let go.
-  static readonly slow = { zoom: 80, coast: 160 };
+  sharpest = Infinity;
+  // How long, in milliseconds, it takes to go most of the way: when asked nearer or further, when let go, and to
+  // somebody who walks.
+  static readonly slow = { zoom: 80, coast: 160, follow: 150 };
+  // How far from the middle whoever is followed may go before the view goes after them, as a part of its shorter side.
+  private static readonly slack = 0.08;
   // How much of a hand's going past an edge is given.
   private static readonly give = 0.35;
-  private box: readonly [number, number, number, number] = [0, 0, 1, 1];
+  private box: Box = [0, 0, 1, 1];
   private size: Both = [1, 1];
   private aim?: Aim;
+  // Somebody the view keeps near its middle while they walk, in squares.
+  follow?: Point;
   constructor(private readonly still = false) {}
-  of(box: ArenaLens['box'], size: Both): void {
-    [this.box, this.size, this.aim] = [box, size, undefined];
+  of(box: Box, size: Both): void {
+    [this.box, this.size, this.aim, this.follow] = [box, size, undefined, undefined];
     this.at = [box[0] + box[2] / 2, box[1] + box[3] / 2];
     this.scale = this.least;
   }
@@ -34,7 +42,7 @@ export class ArenaLens {
   }
   // The whole of it in view; and as near as it goes, which on a wide page is no nearer than on a square one.
   get least(): number { return Math.min(this.size[0] / this.box[2], this.size[1] / this.box[3]); }
-  get greatest(): number { return Math.max(this.least, Math.min(...this.size) / ArenaLens.nearest); }
+  get greatest(): number { return Math.max(this.least, Math.min(this.sharpest, Math.min(...this.size) / ArenaLens.nearest)); }
   // The size it is going to, for whoever has pictures to fetch.
   get going(): number { return this.aim?.scale ?? this.scale; }
   get moving(): boolean { return !!this.aim; }
@@ -66,10 +74,13 @@ export class ArenaLens {
     this.aim = { at: this.at, scale, hold: { square: this.square(view), view }, slow: ArenaLens.slow.zoom };
   }
   // By the hand, at once: what was under one point of the view is now under another, so many times nearer.
+  // Whoever is followed is let go by a drag, and held while two fingers only size the view.
   drag(from: Point, to: Point, times = 1): void {
     const square = this.square(from), past = times > 1 ? this.scale >= this.greatest : this.scale <= this.least;
     this.aim = undefined;
+    if (times === 1) { this.follow = undefined; }
     this.scale *= times ** (past ? ArenaLens.give : 1);
+    if (this.follow) { return; }
     const want = this.held({ square, view: to }, this.scale), out = this.out();
     this.at = this.at.map((a, i) => a + (want[i]! - a) * (out[i]! * (want[i]! - a) > 0 ? ArenaLens.give : 1)) as Both;
   }
@@ -88,6 +99,7 @@ export class ArenaLens {
   // The next frame, so many milliseconds on. Whether anything moved.
   step(ms: number): boolean {
     const { aim } = this;
+    if (this.follow) { return this.after(this.follow, ms); }
     if (!aim) { return false; }
     const part = this.still ? 1 : 1 - Math.exp(-ms / aim.slow), out = this.out();
     const near = Math.abs(Math.log(aim.scale / this.scale)) * (1 - part) < 5e-4;
@@ -98,6 +110,24 @@ export class ArenaLens {
     if (near && left.every(there)) { this.at = to; this.aim = undefined; return true; }
     this.at = [to[0] + left[0] * (1 - part), to[1] + left[1] * (1 - part)];
     return true;
+  }
+  // The next frame while somebody is followed: sized about them, and gone after once they are past the slack; never so
+  // held to the picture that they would leave the view.
+  private after(who: Point, ms: number): boolean {
+    const { aim } = this, was = [this.scale, ...this.at], slow = (by: number) => this.still ? 1 : 1 - Math.exp(-ms / by);
+    const off = [(who[0] - this.at[0]) * this.scale, (who[1] - this.at[1]) * this.scale] as const;
+    if (aim) {
+      this.scale *= (aim.scale / this.scale) ** slow(aim.slow);
+      if (Math.abs(Math.log(aim.scale / this.scale)) < 5e-4) { this.scale = aim.scale; this.aim = undefined; }
+    }
+    const far = Math.hypot(...off), past = far - Math.min(...this.size) * ArenaLens.slack;
+    const part = past > 0 ? 1 - past / far * slow(ArenaLens.slow.follow) : 1, room = Math.min(80, this.scale * 1.5);
+    const at = this.kept([who[0] - off[0] * part / this.scale, who[1] - off[1] * part / this.scale], this.scale);
+    this.at = at.map((a, i) => {
+      const most = Math.max(0, this.size[i]! / 2 - room) / this.scale;
+      return Math.max(who[i]! - most, Math.min(who[i]! + most, a));
+    }) as Both;
+    return !!this.aim || [this.scale, ...this.at].some((n, i) => Math.abs(n - was[i]!) > 1e-4);
   }
   // Left where it is.
   stop(): void { this.aim = undefined; }

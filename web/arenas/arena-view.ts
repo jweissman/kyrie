@@ -1,29 +1,34 @@
-import type { Point } from 'kyr-cartographer';
+import type { Point, Pointed } from 'kyr-cartographer';
+import { ArenaFigure } from './arena-figure';
 import { ArenaLens } from './arena-lens';
+import { ArenaMarks } from './arena-marks';
 import { ArenaTiles } from './arena-tiles';
-import type { Arena, Pointed } from './arena-types';
+import type { Arena } from './arena-types';
+import type { ArenaWalk } from './arena-walk';
 
-// An arena on the page: its picture as the lens sees it, and over it the outline of whatever is pointed at, which
-// keeps its own thickness however near one comes. It is drawn only while something of it changes.
+// An arena on the page: its picture as the lens sees it; whoever walks there, hidden by what stands before them; and
+// over all of it the marks. It is drawn only while something of it changes.
 export class ArenaView {
-  readonly lens: ArenaLens;
+  readonly lens = new ArenaLens(matchMedia('(prefers-reduced-motion: reduce)').matches);
   private readonly canvas = document.createElement('canvas');
   private readonly on = this.canvas.getContext('2d', { alpha: false })!;
-  private readonly ink = { line: '', glow: '', ground: '' };
-  tiles?: ArenaTiles;
+  private readonly marks = new ArenaMarks(this.on, this.lens);
+  private tiles?: ArenaTiles;
+  private walk?: ArenaWalk;
+  // What stands tall enough to hide somebody.
+  private tall: Pointed[] = [];
   private at?: Pointed;
   private size: [number, number] = [1, 1];
   // The screen's points to one of the page's: no more than two, past which nothing is seen but the cost.
   private points = 1;
   private frame = 0;
   private last = 0;
+  // How many times its own size the picture is drawn at the nearest, and does not yet look soft.
+  private static readonly enlarged = 1.6;
   // How many bytes of picture are held at the most: less on a phone, which has less to give.
   private static ceiling(): number { return (matchMedia('(pointer: coarse)').matches ? 48 : 96) * 2 ** 20; }
-  // moved: told on every frame in which the view itself moves.
+  // moved: told on every frame in which the view, or whoever walks there, moves.
   constructor(readonly box: HTMLElement, private readonly moved: () => void) {
-    const css = getComputedStyle(document.documentElement), ink = (name: string) => css.getPropertyValue(name).trim();
-    Object.assign(this.ink, { line: ink('--accent'), glow: ink('--accent-glow'), ground: ink('--ground') });
-    this.lens = new ArenaLens(matchMedia('(prefers-reduced-motion: reduce)').matches);
     box.append(this.canvas);
     new ResizeObserver(() => { this.sized(); this.lens.fit(this.size); this.wake(); }).observe(box);
   }
@@ -32,13 +37,14 @@ export class ArenaView {
     this.points = Math.min(2, window.devicePixelRatio || 1);
     [this.canvas.width, this.canvas.height] = [Math.round(this.size[0] * this.points), Math.round(this.size[1] * this.points)];
   }
-  async show(arena: Arena): Promise<void> {
+  async show(arena: Arena, walk: ArenaWalk): Promise<void> {
     const tiles = new ArenaTiles(arena, ArenaView.ceiling(), this.wake.bind(this));
     await tiles.ready();
     this.tiles?.drop();
-    this.tiles = tiles;
-    this.at = undefined;
+    [this.tiles, this.walk, this.at] = [tiles, walk, undefined];
+    this.tall = (arena.pointed ?? []).filter(p => (p.high ?? (p.what === 'pier' ? 1.7 : 0)) >= 1);
     this.sized();
+    this.lens.sharpest = arena.picture.units.at(-1)! * ArenaView.enlarged / this.points;
     this.lens.of(arena.box, this.size);
     this.wake();
   }
@@ -47,30 +53,41 @@ export class ArenaView {
   // The next frame asked for, if none is.
   wake(): void { this.frame ||= requestAnimationFrame(this.drawn.bind(this)); }
   private drawn(now: number): void {
-    const ms = Math.min(50, this.last ? now - this.last : 16), moved = this.lens.step(ms);
+    const { walk, tiles, points } = this, ms = Math.min(50, this.last ? now - this.last : 16);
     this.frame = 0;
-    if (!this.tiles) { return; }
-    if (moved) { this.moved(); }
-    this.on.fillStyle = this.ink.ground;
-    this.on.fillRect(0, 0, this.canvas.width, this.canvas.height);
-    const more = this.tiles.draw(this.on, this.lens, this.size, this.points);
-    this.outlined();
-    this.last = more || this.lens.moving ? now : 0;
+    if (!tiles || !walk) { return; }
+    const walking = walk.moving;
+    if (walking) { walk.on(ms); }
+    if (this.lens.follow) { this.lens.follow = walk.drawn.at; }
+    const moved = this.lens.step(ms);
+    if (moved || walking) { this.moved(); }
+    this.marks.cleared(this.canvas.width, this.canvas.height);
+    const more = tiles.draw(this.on, this.lens, this.size, points);
+    this.figure(walk, tiles);
+    if (this.at) { this.marks.outlined(this.at, points); }
+    if (walk.goal) { this.marks.ring(walk.goal, points, 0.3); }
+    this.marks.ring(walk.drawn.at, points);
+    // Once they stand and the view has come to them, it is the hand's again.
+    if (this.lens.follow && !walking && !moved) { this.lens.follow = undefined; }
+    this.last = more || moved || walking || this.lens.moving || this.lens.follow ? now : 0;
     if (this.last) { this.wake(); }
   }
-  private outlined(): void {
-    const { on, at, points } = this;
-    if (!at) { return; }
-    on.beginPath();
-    for (const line of [at.outline, ...at.holes ?? []]) {
-      for (const [i, p] of line.entries()) {
-        const [x, y] = this.lens.view(p) as Point;
-        if (i) { on.lineTo(x * points, y * points); } else { on.moveTo(x * points, y * points); }
-      }
-      on.closePath();
+  // Whoever walks there, and the picture laid again over them wherever something tall stands between them and the eye.
+  private figure(walk: ArenaWalk, tiles: ArenaTiles): void {
+    const { at, gone } = walk.drawn, { on, points, lens } = this, [x, y] = lens.view(at), { tall, wide } = ArenaFigure;
+    ArenaFigure.draw(on, [x * points, y * points], lens.scale * points, { facing: walk.facing, ...walk.walking && { gone } });
+    const box = [at[0] - wide, at[1] - tall, at[0] + wide, at[1] + 0.2] as const;
+    for (const p of this.tall) {
+      if (p.at[1] + p.at[3] / 2 <= at[1] || !ArenaView.meets(p.outline, box)) { continue; }
+      on.save();
+      this.marks.path(p, points);
+      on.clip('evenodd');
+      tiles.again(on, lens, box, points);
+      on.restore();
     }
-    Object.assign(on, { fillStyle: this.ink.glow, strokeStyle: this.ink.line, lineWidth: 2 * points, lineJoin: 'round' });
-    on.fill('evenodd');
-    on.stroke();
+  }
+  private static meets(line: readonly Point[], [l, t, r, b]: readonly [number, number, number, number]): boolean {
+    const xs = line.map(p => p[0]), ys = line.map(p => p[1]);
+    return Math.min(...xs) < r && Math.max(...xs) > l && Math.min(...ys) < b && Math.max(...ys) > t;
   }
 }

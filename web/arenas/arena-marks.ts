@@ -1,0 +1,47 @@
+import type { Point, Pointed } from 'kyr-cartographer';
+import type { ArenaLens } from './arena-lens';
+
+// What is drawn over an arena's picture and is no part of it: the outline of what is pointed at, a ring at the feet of
+// whoever walks there, and another where they are going. Each keeps its own thickness however near one comes.
+export class ArenaMarks {
+  private readonly ink = { line: '', glow: '', ground: '' };
+  constructor(private readonly on: CanvasRenderingContext2D, private readonly lens: ArenaLens) {
+    const css = getComputedStyle(document.documentElement), ink = (name: string) => css.getPropertyValue(name).trim();
+    this.ink = { line: ink('--accent'), glow: ink('--accent-glow'), ground: ink('--ground') };
+  }
+  cleared(wide: number, tall: number): void {
+    this.on.fillStyle = this.ink.ground;
+    this.on.fillRect(0, 0, wide, tall);
+  }
+  // An outline made the canvas's own path, points being the screen's to one of the page's.
+  path({ outline, holes = [] }: Pick<Pointed, 'outline' | 'holes'>, points: number): void {
+    const { on } = this;
+    on.beginPath();
+    for (const line of [outline, ...holes]) {
+      for (const [i, p] of line.entries()) {
+        const [x, y] = this.lens.view(p);
+        if (i) { on.lineTo(x * points, y * points); } else { on.moveTo(x * points, y * points); }
+      }
+      on.closePath();
+    }
+  }
+  // A room by its line alone: a tint over so much of the floor only dulls it.
+  outlined(at: Pointed, points: number): void {
+    this.path(at, points);
+    Object.assign(this.on, { fillStyle: this.ink.glow, strokeStyle: this.ink.line, lineWidth: 2 * points, lineJoin: 'round' });
+    if (at.what !== 'room') { this.on.fill('evenodd'); }
+    this.on.stroke();
+  }
+  // A ring on the floor about a place: as wide as a body there, but never too small to be found from far off, where it
+  // is plainest.
+  ring(at: Point, points: number, wide = 0.55): void {
+    const { on, lens: { scale } } = this, [x, y] = this.lens.view(at), round = Math.max(wide * 15, wide * scale) * points;
+    on.beginPath();
+    on.ellipse(x * points, y * points, round, round * 0.62, 0, 0, 7);
+    for (const [ink, thick] of [[this.ink.ground, 3.5], [this.ink.line, 1.75]] as const) {
+      Object.assign(on, { strokeStyle: ink, lineWidth: thick * points, globalAlpha: Math.max(0.45, Math.min(1, 1.4 - scale / 50)) });
+      on.stroke();
+    }
+    on.globalAlpha = 1;
+  }
+}

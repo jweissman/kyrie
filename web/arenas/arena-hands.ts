@@ -2,10 +2,13 @@ import type { Point } from 'kyr-cartographer';
 import type { ArenaView } from './arena-view';
 
 interface Finger { at: Point; id: number }
+// What the hands ask for: a point of the view looked at, under the mouse; one pressed; a way to walk, by the keys; and
+// that the picture has been moved by hand.
+interface Told { look(at: Point): void; press(at: Point): void; walk(to: Point): void; moved(): void }
 
 // How an arena is gone about by hand: dragged by the mouse or a finger; brought nearer or further by the wheel, by two
-// fingers on a trackpad or on the glass, by + and -, and by pressing twice, always about where the hand is. look: a
-// point of the view that is looked at, under the mouse or pressed.
+// fingers on a trackpad or on the glass, by + and -, and by pressing twice, always about where the hand is; and whoever
+// is there is walked by the arrows, or by W, A, S and D.
 export class ArenaHands {
   private readonly down: Finger[] = [];
   // Whether what is under the hand has been dragged, so that letting go is no press; and how it was last going, in
@@ -19,8 +22,11 @@ export class ArenaHands {
   // How far a hand may slip and still be pressing; and how soon a second press makes two of them, how near the first.
   private static readonly slip = 6;
   private static readonly twice = { soon: 320, near: 24 };
+  private static readonly ways: Readonly<Record<string, Point>> = { ArrowLeft: [-1, 0], ArrowRight: [1, 0],
+    ArrowUp: [0, -1], ArrowDown: [0, 1], KeyA: [-1, 0], KeyD: [1, 0], KeyW: [0, -1], KeyS: [0, 1] };
+  private readonly held = new Set<string>();
   private static readonly keys: Readonly<Record<string, number>> = { '+': 1.35, '=': 1.35, '-': 1 / 1.35, _: 1 / 1.35 };
-  constructor(private readonly view: ArenaView, private readonly look: (at: Point) => void) {
+  constructor(private readonly view: ArenaView, private readonly told: Told) {
     const { box } = view;
     box.addEventListener('pointerdown', this.pressed.bind(this));
     box.addEventListener('pointermove', this.moved.bind(this));
@@ -28,9 +34,11 @@ export class ArenaHands {
     box.addEventListener('pointerleave', () => { this.over = undefined; });
     box.addEventListener('wheel', this.wheeled.bind(this), { passive: false });
     window.addEventListener('keydown', this.keyed.bind(this));
+    window.addEventListener('keyup', e => { if (this.held.delete(e.code)) { this.headed(); } });
+    window.addEventListener('blur', () => { this.held.clear(); this.headed(); });
   }
   // What the hand is over is looked at again, the view having moved under it.
-  again(): void { if (this.over && !this.down.length) { this.look(this.over); } }
+  again(): void { if (this.over && !this.down.length) { this.told.look(this.over); } }
   private at(e: MouseEvent): Point {
     const { left, top } = this.view.box.getBoundingClientRect();
     return [e.clientX - left, e.clientY - top];
@@ -62,6 +70,7 @@ export class ArenaHands {
     const { at: to, apart } = this.hold, times = apart / was.apart, ms = Math.max(1, e.timeStamp - this.going.when);
     this.view.lens.drag(was.at, to, times);
     this.view.wake();
+    this.told.moved();
     // How it is going, the last few moves together: one alone is as uneven as the hand's own reports.
     const part = Math.min(1, ms / 40), mix = (old: number, now: number) => old + (now / ms - old) * part, g = this.going;
     this.going = { x: mix(g.x, to[0] - was.at[0]), y: mix(g.y, to[1] - was.at[1]), nearer: mix(g.nearer, Math.log(times)),
@@ -89,18 +98,25 @@ export class ArenaHands {
       return;
     }
     this.press = { at, when };
-    this.look(at);
+    this.told.press(at);
   }
   private wheeled(e: WheelEvent): void {
     e.preventDefault();
     // A trackpad's pinch comes as a wheel with Control held, in smaller steps; some mice count in lines.
     const by = e.deltaY * (e.deltaMode ? 30 : 1) * (e.ctrlKey ? 0.01 : 0.0017);
+    this.told.moved();
     this.view.lens.nearer(Math.exp(-Math.max(-0.7, Math.min(0.7, by))), this.at(e));
     this.view.wake();
   }
+  private headed(): void {
+    const ways = [...this.held].map(k => ArenaHands.ways[k]!);
+    this.told.walk([Math.sign(ways.reduce((n, w) => n + w[0], 0)), Math.sign(ways.reduce((n, w) => n + w[1], 0))]);
+  }
   private keyed(e: KeyboardEvent): void {
     const times = ArenaHands.keys[e.key], { box, lens } = this.view;
-    if (!times || e.altKey || e.ctrlKey || e.metaKey) { return; }
+    if (e.altKey || e.ctrlKey || e.metaKey) { return; }
+    if (e.code in ArenaHands.ways) { e.preventDefault(); this.held.add(e.code); this.headed(); return; }
+    if (!times) { return; }
     e.preventDefault();
     lens.nearer(times, this.over ?? [box.clientWidth / 2, box.clientHeight / 2]);
     this.view.wake();

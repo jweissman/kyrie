@@ -20,6 +20,9 @@ export class ArenaTiles {
   // The tiles in view, and those likely to be next.
   private wanted: Tile[] = [];
   private ahead: Tile[] = [];
+  // Those last drawn, the smallest size first; and when.
+  private laid: Tile[] = [];
+  private now = 0;
   // ceiling: how many bytes of picture may be held, the smallest size and what is in view apart.
   constructor(private readonly arena: Arena, private readonly ceiling: number, private readonly wake: () => void) {}
   // The smallest size, all of it.
@@ -93,6 +96,7 @@ export class ArenaTiles {
   draw(on: CanvasRenderingContext2D, lens: ArenaLens, [w, h]: readonly [number, number], points: number): boolean {
     const now = performance.now(), seen = [...lens.square([0, 0]), ...lens.square([w, h])] as [number, number, number, number];
     const { units } = this.arena.picture, unit = this.unit(lens.scale * points), going = this.unit(lens.going * points);
+    this.now = now;
     this.took(now);
     this.wanted = this.within(going, seen);
     this.ahead = [...this.about(going, seen, 0.5), ...this.about(units[Math.max(0, units.indexOf(going) - 1)]!, seen, 1)];
@@ -104,7 +108,8 @@ export class ArenaTiles {
       for (const t of tiles) { if (!covered.has(t.at)) { laid.push(t); } }
       for (const at of this.under(tiles, covered, now)) { covered.add(at); }
     }
-    for (const t of laid.reverse()) { this.lay(on, lens, t, now, points); }
+    this.laid = laid.reverse();
+    for (const t of laid) { this.lay(on, lens, t, points); }
     this.spare(now);
     return this.come.length > 0 || laid.some(t => this.held.has(t.at) && !this.full(t, now));
   }
@@ -126,13 +131,22 @@ export class ArenaTiles {
     const held = this.held.get(at);
     return !!held && now - held.since >= ArenaTiles.slow;
   }
-  private lay(on: CanvasRenderingContext2D, lens: ArenaLens, { at, unit, x, y }: Tile, now: number, points: number): void {
+  // So much of the floor drawn again as it was last drawn, for whoever has set the canvas to keep only a part of it.
+  again(on: CanvasRenderingContext2D, lens: ArenaLens, [l, t, r, b]: readonly [number, number, number, number],
+    points: number): void {
+    const { box: [left, top], picture: { tile } } = this.arena;
+    for (const at of this.laid) {
+      const across = tile / at.unit, [x, y] = [left + at.x * across, top + at.y * across];
+      if (x < r && y < b && x + across > l && y + across > t) { this.lay(on, lens, at, points); }
+    }
+  }
+  private lay(on: CanvasRenderingContext2D, lens: ArenaLens, { at, unit, x, y }: Tile, points: number): void {
     const held = this.held.get(at), { box: [left, top], picture: { tile, over, units } } = this.arena;
     if (!held) { return; }
     const [sx, sy] = lens.view([left + (x * tile - over) / unit, top + (y * tile - over) / unit]);
     const long = (tile + 2 * over) / unit * lens.scale * points;
-    held.used = now;
-    on.globalAlpha = unit === units[0] ? 1 : Math.min(1, (now - held.since) / ArenaTiles.slow);
+    held.used = this.now;
+    on.globalAlpha = unit === units[0] ? 1 : Math.min(1, (this.now - held.since) / ArenaTiles.slow);
     on.drawImage(held.picture, sx * points, sy * points, long, long);
     on.globalAlpha = 1;
   }

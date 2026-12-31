@@ -1,4 +1,4 @@
-import type { Pointed } from './arena-types';
+import type { Pointed } from 'kyr-cartographer';
 
 export interface Card { title: string; lines: string[] }
 
@@ -7,9 +7,12 @@ export interface Card { title: string; lines: string[] }
 export class ArenaWords {
   static of(at: Pointed, room?: Pointed): Card {
     const title = this.named(at.kind);
-    return { title, lines: room && room !== at ? [`In the ${this.plain(room.kind)}`] : [] };
+    return { title, lines: room && room !== at && room.kind !== 'plain' ? [`In the ${this.plain(room.kind)}`] : [] };
   }
-  private static plain(kind: string): string { return kind.replace(/[-_]+/g, ' '); }
+  // The plain word for a kind whose own name is not one.
+  private static readonly words: Readonly<Record<string, string>> = { pier: 'pillar', plain: 'room',
+    greatfire: 'great fire', greatthrone: 'great throne', fallen: 'fallen pillar' };
+  private static plain(kind: string): string { return this.words[kind] ?? kind.replace(/[-_]+/g, ' '); }
   private static named(kind: string): string {
     const words = this.plain(kind);
     return words.charAt(0).toUpperCase() + words.slice(1);

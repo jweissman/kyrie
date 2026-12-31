@@ -1,0 +1,118 @@
+import { Reach, Runs, type Point } from 'kyr-cartographer';
+import type { Arena } from './arena-types';
+
+// The floor of an arena as it is walked on: where a body is stopped, and the way from one place to another. Nothing of
+// it is drawn, so that a walk can be gone through again with no page.
+export class ArenaGround {
+  // How wide a body stands, from its middle, in squares: round, and a little less than its square, so that it goes by
+  // whatever a square body fits past.
+  static readonly round = 0.42;
+  // Ways are looked for on a floor of so many points to a square, a coarser one than is walked on.
+  private static readonly coarse = 4;
+  // How far on somebody looks for open floor, in squares.
+  private static readonly ahead = 1.6;
+  private readonly wide: number;
+  private readonly tall: number;
+  private readonly fine: number;
+  private readonly step: Uint8Array;
+  private readonly reach: Reach;
+  private readonly across: number;
+  constructor({ wide, tall, fine, step }: Pick<Arena, 'wide' | 'tall' | 'fine' | 'step'>) {
+    const by = fine / ArenaGround.coarse, coarse = new Uint8Array(wide * tall * ArenaGround.coarse ** 2);
+    [this.wide, this.tall, this.fine] = [wide * fine, tall * fine, fine];
+    this.step = Runs.laid(step, this.wide * this.tall);
+    this.across = wide * ArenaGround.coarse;
+    for (let y = 0; y < this.tall; y++) {
+      const row = Math.floor(y / by) * this.across;
+      for (let x = 0; x < this.wide; x++) { if (this.step[y * this.wide + x]) { coarse[row + Math.floor(x / by)] = 1; } }
+    }
+    this.reach = new Reach({ wide: this.across, tall: tall * ArenaGround.coarse, fine: ArenaGround.coarse, step: coarse }, 1);
+  }
+  private stops(i: number, j: number): boolean {
+    return i < 0 || j < 0 || i >= this.wide || j >= this.tall || this.step[j * this.wide + i] === 1;
+  }
+  // Where a body stands that would be at a place: put out of whatever stops it, by the shortest way, so that it goes
+  // along a wall and round a pillar and never sticks to either.
+  stood([x, y]: Point): [number, number] {
+    const { fine } = this, round = ArenaGround.round * fine;
+    let at: [number, number] = [x * fine, y * fine];
+    for (let i = 0; i < 4; i++) {
+      const next = this.put(at, round);
+      if (!next) { break; }
+      at = next;
+    }
+    return [at[0] / fine, at[1] / fine];
+  }
+  // Put out of the point that lies deepest in it, if any does.
+  private put([x, y]: Point, round: number): [number, number] | undefined {
+    let deep = 1e-3, to: [number, number] | undefined;
+    for (let j = Math.floor(y - round); j <= y + round; j++) {
+      for (let i = Math.floor(x - round); i <= x + round; i++) {
+        if (!this.stops(i, j)) { continue; }
+        const dx = x - Math.max(i, Math.min(i + 1, x)), dy = y - Math.max(j, Math.min(j + 1, y)), far = Math.hypot(dx, dy);
+        if (far && round - far > deep) { deep = round - far; to = [x + dx / far * deep, y + dy / far * deep]; }
+      }
+    }
+    return to;
+  }
+  // Which way round what stands in somebody's way: the least turn from where they are going, to the side told first,
+  // past which there is open floor a little further on. Nothing where a wall goes on both ways.
+  aside([x, y]: Point, [dx, dy]: Point, side: number): { to: Point; side: number } | undefined {
+    for (const turn of [0.5, 0.8, 1.1, 1.35]) {
+      for (const by of [side, -side]) {
+        const [c, s] = [Math.cos(turn * by), Math.sin(turn * by)], to = [dx * c - dy * s, dx * s + dy * c] as const;
+        const there: Point = [x + to[0] * ArenaGround.ahead, y + to[1] * ArenaGround.ahead], [sx, sy] = this.stood(there);
+        if (Math.hypot(sx - there[0], sy - there[1]) < 0.02) { return { to: [...to], side: by }; }
+      }
+    }
+    return undefined;
+  }
+  private point([x, y]: Point): number { return this.reach.point([x, y]); }
+  private middle(s: number): [number, number] {
+    const { coarse } = ArenaGround;
+    return [(s % this.across + 0.5) / coarse, (Math.floor(s / this.across) + 0.5) / coarse];
+  }
+  // The place nearest one told where a body can stand, no more than so many squares off.
+  near(at: Point, far = 4): Point | undefined {
+    const { fits } = this.reach, { coarse } = ArenaGround;
+    let best: Point | undefined, least = far;
+    for (let y = -far * coarse; y <= far * coarse; y++) {
+      for (let x = -far * coarse; x <= far * coarse; x++) {
+        const s = this.point(at) + y * this.across + x, [mx, my] = this.middle(s), off = Math.hypot(mx - at[0], my - at[1]);
+        if (off < least && fits[s]) { [best, least] = [[mx, my], off]; }
+      }
+    }
+    return best;
+  }
+  // The way from one place to another, corner by corner, the last of them the place itself; nothing where there is none.
+  way(from: Point, to: Point): Point[] {
+    const start = this.near(from, 2), end = this.near(to);
+    if (!start || !end) { return []; }
+    const far = this.reach.from(end), steps = [1, -1, this.across, -this.across, 1 + this.across, 1 - this.across,
+      this.across - 1, -1 - this.across], line: number[] = [this.point(start)];
+    if (far[line[0]!] === -1) { return []; }
+    while (far[line.at(-1)!]! > 0) {
+      const s = line.at(-1)!;
+      line.push(steps.map(n => s + n).filter(n => far[n]! >= 0).reduce((a, b) => far[b]! < far[a]! ? b : a, s));
+    }
+    return this.drawn([start, ...line.map(s => this.middle(s))]);
+  }
+  // A line of many steps drawn tight: only the corners that must be gone round.
+  private drawn(line: readonly Point[]): Point[] {
+    const out: Point[] = [];
+    for (let i = 0, j = 1; j < line.length; i = j++) {
+      while (this.open(line[i]!, line[j + 1])) { j++; }
+      out.push(line[j]!);
+    }
+    return out;
+  }
+  // Whether a body goes straight from one place to another.
+  private open(a: Point, b?: Point): boolean {
+    if (!b) { return false; }
+    const { fits } = this.reach, n = Math.ceil(Math.hypot(b[0] - a[0], b[1] - a[1]) * ArenaGround.coarse * 2);
+    for (let i = 0; i <= n; i++) {
+      if (!fits[this.point([a[0] + (b[0] - a[0]) * i / n, a[1] + (b[1] - a[1]) * i / n])]) { return false; }
+    }
+    return true;
+  }
+}

@@ -23,4 +23,7 @@ html, body { margin: 0; height: 100%; background: var(--ground); color: var(--iv
   .arena-choice button { white-space: nowrap; }
   .arena-away.arena-away { right: 12px; top: max(12px, env(safe-area-inset-top)); }
   .arena-card { left: 12px; right: 12px; width: auto; bottom: max(12px, env(safe-area-inset-bottom)); }
+  .arena-card[data-folded] { right: auto; padding: 8px 14px; }
+  .arena-card[data-folded] h1 { font-size: 16px; }
+  .arena-card[data-folded] p { display: none; }
 }
