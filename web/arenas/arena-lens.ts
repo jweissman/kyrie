@@ -26,11 +26,14 @@ export class ArenaLens {
   private box: Box = [0, 0, 1, 1];
   private size: Both = [1, 1];
   private aim?: Aim;
+  // A way to another view, taken evenly in so many milliseconds, unless a hand or a walk takes it over.
+  private way?: { from: { at: Both; scale: number }; to: { at: Both; scale: number }; long: number; gone: number };
   // Somebody the view keeps near its middle while they walk, in squares.
   follow?: Point;
   constructor(private readonly still = false) {}
   of(box: Box, size: Both): void {
-    [this.box, this.size, this.aim, this.follow] = [box, size, undefined, undefined];
+    this.stop();
+    [this.box, this.size, this.follow] = [box, size, undefined];
     this.at = [box[0] + box[2] / 2, box[1] + box[3] / 2];
     this.scale = this.least;
   }
@@ -44,8 +47,14 @@ export class ArenaLens {
   get least(): number { return Math.min(this.size[0] / this.box[2], this.size[1] / this.box[3]); }
   get greatest(): number { return Math.max(this.least, Math.min(this.sharpest, Math.min(...this.size) / ArenaLens.nearest)); }
   // The size it is going to, for whoever has pictures to fetch.
-  get going(): number { return this.aim?.scale ?? this.scale; }
-  get moving(): boolean { return !!this.aim; }
+  get going(): number { return this.way?.to.scale ?? this.aim?.scale ?? this.scale; }
+  // And the part of the floor it will see there: its left, top, right and bottom.
+  get ahead(): readonly [number, number, number, number] {
+    const { aim, way, going } = this, at = this.follow ? this.at : way?.to.at ?? (aim?.hold ? this.kept(this.held(aim.hold, going), going) : aim?.at)
+      ?? this.at;
+    return [...this.square([0, 0], at, going), ...this.square(this.size, at, going)];
+  }
+  get moving(): boolean { return !!this.aim || !!this.way; }
   private most(scale: number): number { return Math.max(this.least, Math.min(this.greatest, scale)); }
   square([x, y]: Point, at = this.at, scale = this.scale): Both {
     return [at[0] + (x - this.size[0] / 2) / scale, at[1] + (y - this.size[1] / 2) / scale];
@@ -69,6 +78,7 @@ export class ArenaLens {
   }
   // Nearer or further by so many times about a point of the view, eased. Asked the other way, it turns from where it is.
   nearer(times: number, view: Point): void {
+    this.way = undefined;
     const turned = this.aim && (this.aim.scale - this.scale) * (times - 1) < 0;
     const scale = this.most((turned ? this.scale : this.going) * times);
     this.aim = { at: this.at, scale, hold: { square: this.square(view), view }, slow: ArenaLens.slow.zoom };
@@ -77,7 +87,7 @@ export class ArenaLens {
   // Whoever is followed is let go by a drag, and held while two fingers only size the view.
   drag(from: Point, to: Point, times = 1): void {
     const square = this.square(from), past = times > 1 ? this.scale >= this.greatest : this.scale <= this.least;
-    this.aim = undefined;
+    this.stop();
     if (times === 1) { this.follow = undefined; }
     this.scale *= times ** (past ? ArenaLens.give : 1);
     if (this.follow) { return; }
@@ -89,6 +99,26 @@ export class ArenaLens {
     const kept = this.kept(this.at, this.scale);
     return [this.at[0] - kept[0], this.at[1] - kept[1]];
   }
+  // To another view evenly, over a place or over the middle of the picture; at once, where less motion is asked for.
+  glide(at: Point | undefined, scale: number, long: number): void {
+    const { box: [left, top, wide, tall] } = this, size = this.most(scale);
+    const to = { at: this.kept(at ?? [left + wide / 2, top + tall / 2], size), scale: size };
+    this.stop();
+    this.follow = undefined;
+    this.way = { from: { at: this.at, scale: this.scale }, to, long: this.still ? 1 : long, gone: 0 };
+  }
+  // The place it goes to comes nearer in the view at an even pace, as its size does.
+  private glided(ms: number): boolean {
+    const way = this.way!, { from, to } = way;
+    way.gone += ms;
+    const part = Math.min(1, way.gone / way.long), soft = part * part * (3 - 2 * part);
+    this.scale = from.scale * (to.scale / from.scale) ** soft;
+    const left = Math.abs(to.scale / from.scale - 1) < 1e-3 ? 1 - soft
+      : (1 / this.scale - 1 / to.scale) / (1 / from.scale - 1 / to.scale);
+    this.at = [to.at[0] + (from.at[0] - to.at[0]) * left, to.at[1] + (from.at[1] - to.at[1]) * left];
+    if (part === 1) { [this.scale, this.at, this.way] = [to.scale, to.at, undefined]; }
+    return true;
+  }
   // Let go while going so many points of the page, and so many times nearer (its logarithm), in a millisecond.
   let([x, y]: Point, nearer = 0, view?: Point): void {
     const slow = ArenaLens.slow.coast, scale = this.most(this.scale * Math.exp(this.still ? 0 : nearer * slow));
@@ -99,7 +129,8 @@ export class ArenaLens {
   // The next frame, so many milliseconds on. Whether anything moved.
   step(ms: number): boolean {
     const { aim } = this;
-    if (this.follow) { return this.after(this.follow, ms); }
+    if (this.follow) { this.way = undefined; return this.after(this.follow, ms); }
+    if (this.way) { return this.glided(ms); }
     if (!aim) { return false; }
     const part = this.still ? 1 : 1 - Math.exp(-ms / aim.slow), out = this.out();
     const near = Math.abs(Math.log(aim.scale / this.scale)) * (1 - part) < 5e-4;
@@ -130,5 +161,5 @@ export class ArenaLens {
     return !!this.aim || [this.scale, ...this.at].some((n, i) => Math.abs(n - was[i]!) > 1e-4);
   }
   // Left where it is.
-  stop(): void { this.aim = undefined; }
+  stop(): void { this.aim = undefined; this.way = undefined; }
 }

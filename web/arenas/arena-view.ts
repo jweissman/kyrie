@@ -46,6 +46,17 @@ export class ArenaView {
     this.sized();
     this.lens.sharpest = arena.picture.units.at(-1)! * ArenaView.enlarged / this.points;
     this.lens.of(arena.box, this.size);
+    this.lens.glide(walk.at, this.near, ArenaView.coming);
+    this.wake();
+  }
+  // How long it takes to be drawn in from the whole of an arena to whoever stands there, once, on coming in.
+  private static readonly coming = 1500;
+  // As near as one begins: so many squares across, fewer on a phone.
+  private get near(): number { return this.size[0] / (this.size[0] < 600 ? 12 : 24); }
+  // The whole of it seen, or from there whoever walks in it.
+  whole(): void {
+    const { lens, walk } = this;
+    if (lens.scale > lens.least * 1.05) { lens.glide(undefined, lens.least, 500); } else if (walk) { lens.glide(walk.at, this.near, 500); }
     this.wake();
   }
   // Something outlined, or nothing.
@@ -63,10 +74,9 @@ export class ArenaView {
     if (moved || walking) { this.moved(); }
     this.marks.cleared(this.canvas.width, this.canvas.height);
     const more = tiles.draw(this.on, this.lens, this.size, points);
+    if (walk.goal) { this.marks.ring(walk.goal, points, { wide: 0.3 }); }
     this.figure(walk, tiles);
     if (this.at) { this.marks.outlined(this.at, points); }
-    if (walk.goal) { this.marks.ring(walk.goal, points, 0.3); }
-    this.marks.ring(walk.drawn.at, points);
     // Once they stand and the view has come to them, it is the hand's again.
     if (this.lens.follow && !walking && !moved) { this.lens.follow = undefined; }
     this.last = more || moved || walking || this.lens.moving || this.lens.follow ? now : 0;
@@ -75,14 +85,18 @@ export class ArenaView {
   // Whoever walks there, and the picture laid again over them wherever something tall stands between them and the eye.
   private figure(walk: ArenaWalk, tiles: ArenaTiles): void {
     const { at, gone, pace } = walk.drawn, { on, points, lens } = this, [x, y] = lens.view(at), { tall, wide } = ArenaFigure;
+    // They stand in their ring; where something hides them it is seen faintly through that.
+    ArenaFigure.shadow(on, [x * points, y * points], lens.scale * points);
+    this.marks.ring(at, points);
     ArenaFigure.draw(on, [x * points, y * points], lens.scale * points, { facing: walk.facing, gone, pace });
-    const box = [at[0] - wide, at[1] - tall, at[0] + wide, at[1] + 0.2] as const;
+    const box = [at[0] - wide - 0.3, at[1] - tall, at[0] + wide + 0.4, at[1] + 0.5] as const;
     for (const p of this.tall) {
       if (p.at[1] + p.at[3] / 2 <= at[1] || !ArenaView.meets(p.outline, box)) { continue; }
       on.save();
       this.marks.path(p, points);
       on.clip('evenodd');
       tiles.again(on, lens, box, points);
+      this.marks.ring(at, points, { faint: 0.6 });
       on.restore();
     }
   }

@@ -48,6 +48,32 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('the title\'s book', () => {
     }
     expect(opened).toEqual(['reveal', 'ready'].map(beat => `${beat}: encyclopedia/index.html`));
   }, 240000);
+  // The sword beside it (DR-686, OR-14119) opens the arenas over the title in the same way: by a mouse and by the keys, in
+  // either dress, or by a finger; put away by Escape or by its own Back, the keys on the mark again. Nothing of them is
+  // asked for before it is pressed, and nothing the browser keeps of the game is touched.
+  it.each([['painted', 1280, 800], ['spectrum', 1280, 800], ['painted', 390, 844]] as const)(
+    'has a sword beside it that opens the arenas and comes back (%s, %i wide)', async (dress, width, height) => {
+      const touch = width < 900, mark = '[data-action="arenas"]', asked: string[] = [];
+      const { page, errors } = await MonoBrowser.page(browser, { width, height }, { site, pointer: touch, query: `?render=${dress}` });
+      page.on('request', r => { if (r.url().includes('/arenas/')) { asked.push(r.url()); } });
+      const kept = () => page.evaluate(() => JSON.stringify(Object.entries(localStorage)
+        .filter(([key]) => !key.startsWith('kyrie.flight')).sort()));
+      const on = () => page.evaluate(() => document.activeElement?.getAttribute('data-action'));
+      await page.waitForSelector(mark, { state: 'visible', timeout: 60000 });
+      const before = await kept();
+      expect(asked).toEqual([]);
+      for (const by of touch ? ['press'] : ['press', 'Enter']) {
+        if (by === 'Enter') { await page.focus(mark); await page.keyboard.press('Enter'); }
+        else if (touch) { await page.tap(mark); } else { await page.click(mark); }
+        const away = page.frameLocator('.enc-overlay iframe').locator('.arena-away');
+        await away.waitFor({ timeout: 5000 });
+        if (by === 'Enter') { await page.keyboard.press('Escape'); } else { await (touch ? away.tap() : away.click()); }
+        await page.waitForSelector('.enc-overlay', { state: 'detached', timeout: 5000 });
+        expect(await on()).toBe('arenas');
+      }
+      expect([errors, await kept()]).toEqual([[], before]);
+      await page.close();
+    }, 120000);
   // A trial is the fight's own page in the book's own frame (OR-12920): watched, held, and gone back from to the entry
   // it was opened at, what the browser keeps of the game untouched.
   it('plays a trial in its frame, holds it, and comes back to the entry', async () => {

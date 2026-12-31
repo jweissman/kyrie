@@ -27,7 +27,7 @@ export class ArenaPage {
     this.choice.className = 'arena-choice';
     this.choice.setAttribute('aria-label', 'The arenas');
     away.classList.add('arena-away');
-    this.choice.append(...arenas.map(a => this.button(a.name, () => { if (a === this.shown) { this.words(); } else { this.show(a); } })));
+    this.choice.append(...arenas.map(a => this.button(a.name, () => { this.named(a); })));
     page.append(frame, this.choice, this.card, away);
     this.view = new ArenaView(frame, this.moved.bind(this));
     this.hands = new ArenaHands(this.view, { look: this.look.bind(this), press: this.press.bind(this),
@@ -52,6 +52,12 @@ export class ArenaPage {
       b.setAttribute('aria-pressed', String(this.arenas[i] === arena));
     }
     this.words();
+  }
+  // Its name pressed: what it asks said again, and the whole of it seen, or whoever walks there again.
+  private named(arena: Arena): void {
+    if (arena !== this.shown) { this.show(arena); return; }
+    this.words();
+    this.view.whole();
   }
   // What an arena asks of whoever is in it, said on coming in, and again when its name is pressed, and gone in a while
   // or as the picture is moved. The corner is otherwise the walker's own: who they are, in a line.

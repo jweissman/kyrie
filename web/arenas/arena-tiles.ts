@@ -98,8 +98,9 @@ export class ArenaTiles {
     const { units } = this.arena.picture, unit = this.unit(lens.scale * points), going = this.unit(lens.going * points);
     this.now = now;
     this.took(now);
-    this.wanted = this.within(going, seen);
-    this.ahead = [...this.about(going, seen, 0.5), ...this.about(units[Math.max(0, units.indexOf(going) - 1)]!, seen, 1)];
+    // What is in view as it is drawn now, and what will be where the view is going.
+    this.wanted = going === unit ? this.within(unit, seen) : [...this.within(going, lens.ahead), ...this.within(unit, seen)];
+    this.ahead = [...this.about(going, lens.ahead, 0.5), ...this.about(units[Math.max(0, units.indexOf(going) - 1)]!, lens.ahead, 1)];
     this.ask();
     // From the size wanted down, whatever the size above it does not yet cover; and laid the smallest first.
     const laid: Tile[] = [], covered = new Set<string>();

@@ -33,13 +33,13 @@ export class ArenaMarks {
     this.on.stroke();
   }
   // A ring on the floor about a place: as wide as a body there, but never too small to be found from far off, where it
-  // is plainest.
-  ring(at: Point, points: number, wide = 0.55): void {
+  // is plainest. faint: so much of its strength.
+  ring(at: Point, points: number, { wide = 0.55, faint = 1 } = {}): void {
     const { on, lens: { scale } } = this, [x, y] = this.lens.view(at), round = Math.max(wide * 22, wide * scale) * points;
     on.beginPath();
     on.ellipse(x * points, y * points, round, round * 0.62, 0, 0, 7);
     for (const [ink, thick] of [[this.ink.ground, 3.5], [this.ink.line, 1.75]] as const) {
-      Object.assign(on, { strokeStyle: ink, lineWidth: thick * points, globalAlpha: Math.max(0.45, Math.min(1, 1.4 - scale / 50)) });
+      Object.assign(on, { strokeStyle: ink, lineWidth: thick * points, globalAlpha: Math.max(0.28, Math.min(1, 1.25 - scale / 45)) * faint });
       on.stroke();
     }
     on.globalAlpha = 1;
