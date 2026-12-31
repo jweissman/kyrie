@@ -106,6 +106,7 @@ describe('somebody hired for a week', () => {
     expect(Hire.coin(t)).toBe(65);
     expect(Hire.page(t).terms).toEqual(['On a share: an equal part of all the coin you come by.']);
     const part = Hire.page(t, HeroPage.part);
+    expect(part.terms[1]).toEndWith('On a share, he is owed a week’s wage, 6 coin.');
     expect(part.rows.map(r => [r.label, r.note])).toEqual([['Wait here', 'costs nothing'],
       ['Part with Giles', '6 coin'], ['Back', undefined]]);
     await t.play('Pay Giles Marsh off, and part');

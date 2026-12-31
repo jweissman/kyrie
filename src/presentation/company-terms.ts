@@ -36,7 +36,7 @@ export class CompanyTerms {
     const { he, many } = this.called(b), [keeps, leaves, carries, is] = many
       ? ['keep', 'leave', 'carry', 'are'] : ['keeps', 'leaves', 'carries', 'is'];
     return `If you part, ${he} ${left ? `${keeps} the coin for the ${left} left, ` : ''}${this.off(b, many)}, and `
-      + `${leaves} you what ${he} ${carries} of yours.${b.owed ? ` On a share, ${he} ${is} owed a week’s wage.` : ''}`;
+      + `${leaves} you what ${he} ${carries} of yours.${b.owed ? ` On a share, ${he} ${is} owed a week’s wage, ${this.wage} coin.` : ''}`;
   }
   // What a hire buys, beside its coin on the row that pays it.
   static asked(b: Pick<Bargain, 'andShare' | 'weekly'>): string | undefined {

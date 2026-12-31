@@ -643,7 +643,8 @@ export class ReaderApp extends Component<{ query: URLSearchParams }, AppState> {
       // map lit for the road the father went out by, and opened on where the company stood).
       this.outdoor(true, on => this.state.charted?.at === on.place.id ? undefined : MapView.aimed(this, on)); return;
     }
-    const member = who ?? (this.state.member || (this.state.frame?.screen.party[0]?.id ?? ''));
+    // "Your character" is the player's own, whoever's page was open last (OR-13997).
+    const own = screen?.party[0]?.id ?? '', member = who ?? (asked === 'hero' ? own : this.state.member || own);
     this.setState({ view: this.state.view === view && who === undefined ? 'here' : view, cursor: 0, open: [],
       hovered: undefined, member, sheet: view === asked ? page : HeroPage.hubbed(screen, asked, member, page) });
     if (view !== 'here') { void this.unmirrored(); }

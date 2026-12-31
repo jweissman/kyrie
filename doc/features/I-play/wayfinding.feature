@@ -765,3 +765,13 @@ Feature: Wayfinding and bearings
       nine foes are told apart in one room at 390; nobody unseen is shown
     Status: open (30 Dec)
     When: gamma, Instruments
+
+  @OR-14028 @P2 @defect
+  Scenario: From the market-place the inn is two presses off
+    Wanted: From the market-place of Glenwatch (kite) the inn's door is on the last page of the compass's rows: the
+      compass, "More…", "About the market-place…", "More…" twice, "Into the Ancient Lantern", six presses; and one row
+      among them says only "To the…" | a week walked with one hired, 31 December
+    How: the doors of the place stood in before the ways out of the town; and a group that has no name of its own says
+      what it holds
+    Status: open (31 Dec)
+    When: M22-beta, Game

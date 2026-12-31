@@ -681,3 +681,12 @@ Feature: Companions and hirelings
     How: drawn on paper and by the seeded player; the price moved only if one bargain is never worth taking
     Status: open (31 Dec)
     When: M22-beta, Game
+
+  @OR-14029 @P3 @defect
+  Scenario: One in a room says the name of a place, and one of the company beside them does not say it after
+    Wanted: At the inn's table Sable said "‘Tree Keep.’ That is the name of the walled keep on its rise you heard of.",
+      and Caradoc, hired and standing there, said the same words after her | a week walked with one hired, 31 December
+    How: ScenarioWord.names has the first of them there say it, and each later one asks only that they are not together
+      with an earlier one: two rumours of the one place each have their own teller
+    Status: open (31 Dec)
+    When: M22-beta, Game

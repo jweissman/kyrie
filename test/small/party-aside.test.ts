@@ -157,6 +157,14 @@ describe('the party\'s aside', () => {
     fighting.show('hero', odo.id);
     expect(set).toHaveLength(had);
   });
+  // OR-13997: the Spectrum's "Your character" opened the hired woman's page, hers having been the last one looked at.
+  it("opens the player's own page by the row that says so, whoever's was open last", () => {
+    const [ilse, odo] = frame.screen.party as [MemberRow, MemberRow], set: Partial<AppState>[] = [];
+    const page = PageCensus.app(frame, { member: odo.id });
+    (page as unknown as { setState: (s: Partial<AppState>) => void }).setState = s => { set.push(s); };
+    page.show('hero');
+    expect(set.at(-1)).toMatchObject({ view: 'hero', member: ilse.id });
+  });
   // Two or more stand together (OR-12534), and how much is left of one who is hurt is the meter under their name, as a
   // fight and the fire have it; the ring is of one who goes alone.
   it('draws hit points on the hurt alone, its word for a reader; in words what ails them, and one down', () => {
