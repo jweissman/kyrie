@@ -123,7 +123,7 @@ Module hob_folk "Hobs" {
   Relation seenTied(group). Relation leftTied(group).
   Rule boy_seen when at(party, pens) and at(captive, pens) and state(captive, penned) and not benighted(party) and not seenTied(captive) { Assert seenTied(captive). }
   Rule boy_waits when seenTied(captive) and not leftTied(captive) and not together(raiders, party) and not together(watchers, party) { Assert leftTied(captive). }
-  Objective boy_untied when leftTied(captive) and state(captive, penned) and at(captive, pens) toward captive
+  Objective boy_untied when leftTied(captive) and state(captive, penned) and at(captive, pens) until state(captive, loose) toward captive
     "Untie the shepherd's boy in {pens}, in the hobs' hold at {outside}.".
   // He says where home is, and taking him there is asked of the company while he follows (the expedition diagnosis:
   // nothing named his town, and the hobs' experience was never reached).
