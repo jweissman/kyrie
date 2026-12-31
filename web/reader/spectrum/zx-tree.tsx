@@ -56,6 +56,11 @@ export class ZxTree {
     const repeat = Presses.again(app.state.frame?.repeat, c.command);
     return { id: c.id, label: ZxPages.plain(c.label), go: () => app.choose(done, !!repeat),
       ...repeat ? { press: repeat.press } : {}, ...ZxTree.stakes(c), ...aims ? { aims } : {}, ...c.disabled ? { shut: ZxPages.plain(c.disabled) } : {},
-      ...asks ? { say: ZxPages.plain(asks) } : c.note ? { say: ZxPages.plain(c.note) } : {} };
+      ...asks ? { say: ZxPages.plain(asks) } : ZxTree.said(c) };
+  }
+  // Its note under the rows, less what stands on the row itself ("could be lost", beside the fight fought on).
+  private static said(c: Choice): Pick<ZxRow, 'say'> {
+    const note = c.note?.split(' · ').filter(s => s !== c.stakeBrief).join(' · ');
+    return note ? { say: ZxPages.plain(note) } : {};
   }
 }

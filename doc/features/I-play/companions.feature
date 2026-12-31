@@ -676,7 +676,10 @@ Feature: Companions and hirelings
     Status: closed (31 Dec, easily-won-1231). Of 42 fights told as easily won to companies of the first level, 14 warned of
       somebody and are told so now; no other warns in more than two of 24. And a fight that takes a
       caster's spells says so, "It will take your spells", where the order that spares them (OR-14105) would do clearly
-      worse, and the order's own row says how it would go
+      worse, and the order's own row says how it would go ("Fight on, your spells kept", "could be lost"), at a
+      phone's width too. A wound or a warning seen once or twice in thirty fights is played on until it counts or does
+      not: of 150 pairings against 480 fresh fights of each, five are told a step easier, where five of 90 had been,
+      and none by two
     When: M22-beta, Game
 
   @OR-14026 @P2 @defect

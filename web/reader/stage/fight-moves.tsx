@@ -93,7 +93,7 @@ export class FightMoves {
     if (pace || RehearsalRows.move(c.command) !== undefined) {
       const quiet = pace && c.command !== 'fight:through';
       return <ChoiceRow.Act choice={c} draw={Act.draw(app)} className={`move${quiet ? ' quiet-row' : ''}`}
-        label={Typography.curl(quiet ? Words.shown(c.label) : c.label)} {...c.note && !quiet ? { aside: Typography.curl(c.note) } : {}}
+        label={Typography.curl(quiet ? Words.shown(c.label) : c.label)} {...c.note && !quiet ? { aside: Typography.curl(c.note), brief: c.stakeBrief } : {}}
         {...c.id === 'fight:auto' ? { extra: <kbd className="row-key">T</kbd> } : {}} />;
     }
     if (!page?.back && app.menu.sections.find(s => s.id === 'strike')?.choices[0]?.id === c.id) {
@@ -109,7 +109,7 @@ export class FightMoves {
   private static said(app: ReaderApp, c: Choice): Pick<RowParts, 'aside' | 'brief'> {
     if (c.disabled) { return { aside: Typography.curl(c.disabled) }; }
     const told = !!app.state.frame?.combat?.threshold || app.menu.sections.find(s => s.id === 'orders')?.choices.includes(c);
-    return told && c.note ? { aside: Typography.curl(c.note) } : FightMoves.stake(c);
+    return told && c.note ? { aside: Typography.curl(c.note), ...c.stakeBrief ? { brief: c.stakeBrief } : {} } : FightMoves.stake(c);
   }
   // Whom to aim at, asked in place of the hand's rows, where they stood (the owner's playtest, 26 November, OR-1296: the
   // targets had extended a copy of the menu beneath it): each the act's own target, with how likely it is, as well as

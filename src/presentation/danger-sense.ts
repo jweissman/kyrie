@@ -12,7 +12,7 @@ import { Environment } from '../campaign/environment';
 import { FightOdds } from './fight-odds';
 import { ReckonSample } from './reckon-sample'; import { PlainBlows } from './plain-blows'; import { Words } from './words';
 import { ReckonedWords } from './reckoned-words'; import { LedFight } from './led-fight';
-import { Rehearsed, type Trial } from './rehearsed'; import { Warned } from './warned'; import { SparedReading, type Spared, type Spends } from './spared-reading';
+import { Rehearsed, type Trial } from './rehearsed'; import { Warned } from './warned'; import { SparedReading, type Read, type Spared, type Spends } from './spared-reading';
 import { ForecastKeys, type ForecastKey } from './forecast-key';
 import { ForecastScopes, type Scope, type WrittenForecast } from './forecast-scope';
 import { ForecastCause } from './forecast-cause'; import { Foreseen } from './foreseen'; import { OpenQuestion } from './open-question';
@@ -100,7 +100,7 @@ export class DangerSense {
         : reckoning;
     });
   }
-  private static read(set: Sides, spared: boolean): { read: Fight; said: Reckoning } {
+  private static read(set: Sides, spared?: Read): { read: Fight; said: Reckoning } {
     const read = this.play(set, this.bar(set), spared);
     return { read, said: this.judge(read, set.ours, set.foes) };
   }
@@ -321,7 +321,7 @@ export class DangerSense {
   static later(battle: Battle, moved: () => void, still?: () => boolean): void {
     const { reckoning, fresh } = DangerSense.known(battle);
     if (fresh) { return; }
-    setTimeout(() => { this.stepped(battle, now => { if (now.text !== reckoning?.text) { moved(); } }, still); }, 0);
+    setTimeout(() => { this.stepped(battle, n => { if (!SparedReading.same(n, reckoning)) { moved(); } }, still); }, 0);
   }
   private static stepped(battle: Battle, told: (now: Reckoning) => void, still?: () => boolean): void {
     if (still && !still()) { return; }
@@ -356,7 +356,7 @@ export class DangerSense {
   }
   // The fight played out: how often the company wins, and in a win, how many of it fall, how hurt it is, and who fell
   // most often.
-  private static play(set: Sides, mortality = ReckonSample.mortality, spared = false): Fight {
+  private static play(set: Sides, mortality = ReckonSample.mortality, spared?: Read): Fight {
     const played: Trial[] = [], line = this.lost(set);
     // Played six at a time until what it says is settled, as many as that takes and no more (OR-6803): its odds clear
     // of every line a word turns on, and whether it could end the one who plays clear of one fight in ten
@@ -368,17 +368,17 @@ export class DangerSense {
     // did grave and hard about a line (OR-6307).
     while (played.length < (spared ? SparedReading.most : ReckonSample.most)) {
       for (let trial = 0; trial < this.trials; trial++) {
-        played.push(this.trial(set, played.length, spared));
+        played.push(this.trial(set, played.length, !!spared));
       }
-      if (ReckonSample.settled(played, line, mortality) || (spared && SparedReading.unhurt(played))) { break; }
+      if (spared ? SparedReading.told(played, line, spared) : ReckonSample.settled(played, line, mortality)
+        && !ReckonSample.grazed(played, set.ours.length === 1)) { break; }
     }
     return { ...this.sum(played, set.ours, mortality), doubt: ReckonSample.doubt(played, line, mortality) };
   }
   // What the fights played say: how often the company won them, and of those won, how it came out of them.
   private static sum(played: readonly Trial[], ours: Creature[], mortality: number): Fight {
-    const won = played.filter(t => t.won), falls = new Map<string, number>();
+    const won = played.filter(t => t.won), falls = new Map<string, number>(), warned = Warned.of(played);
     for (const id of won.flatMap(t => t.fell)) { falls.set(id, (falls.get(id) ?? 0) + 1); }
-    const held = this.heldBy(won), warned = Warned.of(played);
     const fallen = won.length ? won.reduce((n, t) => n + t.fell.length, 0) / won.length : ours.length;
     // Who falls once in two dozen is not named before one the fights themselves warn of.
     const fell = [...falls].sort((a, b) => b[1] - a[1])[0]?.[0], frail = fallen < this.downed ? warned ?? fell : fell;
@@ -386,9 +386,8 @@ export class DangerSense {
       hurt: won.length ? DangerSense.worse(won.map(t => t.hurt)) : 1, ...frail ? { frail } : {},
       worst: ReckonSample.worst(won.map(t => t.hurt)), harmed: won.some(t => t.harmed),
       mortal: ReckonSample.mortal(played, mortality), apt: ReckonSample.mortal(played, ReckonSample.apt),
-      sure: FightOdds.easy(won.length, played.length), never: LedFight.settled(played, this.trials),
-      ...held ? { held } : {}, ...this.bite(played), warned, spends: SparedReading.of(played),
-      led: played.filter(t => t.lead).length / played.length,
+      led: ReckonSample.led(played), sure: FightOdds.easy(won.length, played.length), spends: SparedReading.of(played),
+      never: LedFight.settled(played, this.trials), ...this.heldBy(won), ...this.bite(played), warned,
       mended: played.reduce((n, t) => n + (t.mended ?? 0), 0) / (played.length || 1) };
   }
   // How hurt the company could come out of a fight it wins: as it does one time in four, not on average (two great
@@ -404,11 +403,11 @@ export class DangerSense {
   }
   // What kept the foes from fighting back in most of the fights won, if they were kept so: a lone barrow-king, a
   // level-five revenant, read "no match" to a fresh warrior because Sweep had him prone nearly every turn of it.
-  private static heldBy(won: Trial[]): string | undefined {
+  private static heldBy(won: Trial[]): Pick<Fight, 'held'> {
     const held = won.flatMap(t => t.held ? [t.held] : []), counts = new Map<string, number>();
-    if (held.length * 2 <= won.length) { return undefined; }
+    if (held.length * 2 <= won.length) { return {}; }
     for (const h of held) { counts.set(h, (counts.get(h) ?? 0) + 1); }
-    return [...counts].sort((a, b) => b[1] - a[1])[0]![0];
+    return { held: [...counts].sort((a, b) => b[1] - a[1])[0]![0] };
   }
   // Each fight played out, kept by its seed (which names the fighters as they stand: see setup), so that a fight
   // played ahead while the player reads (step, advance) is not played again when the reckoning is asked at the act.
@@ -561,11 +560,12 @@ export class DangerSense {
     // lost 12 fights of 192 to its one leap, said to be easily won, and lost on the second press; OR-12444).
     // Nor one that would itself warn of somebody (Warned, OR-14025): it says who could go down, as it does of one that
     // downs somebody in one win of ten.
+    const cost = fight.hurt > 0.25 || fight.worst > ReckonSample.takes.slight || fight.harmed || fight.fallen > 0;
     const alone = ours.length === 1, risked = fight.odds < DangerSense.easy || (alone && !!fight.warned);
     const falls = fight.fallen > (ours.length === 1 ? 0 : DangerSense.falls) || fight.mortal;
     const danger: Danger = fight.odds < 0.25 ? 'deadly' : fight.odds < grave ? 'grave'
-      : fight.odds < 0.9 || falls || (ours.length === 1 && fight.worst > 0.6) ? 'hard'
-        : fight.hurt > 0.25 || fight.worst > 0.4 || fight.harmed || fight.fallen > 0 || !fight.sure || risked || fight.warned ? 'fair' : 'slight';
+      : fight.odds < 0.9 || falls || (alone && fight.worst > ReckonSample.takes.alone) ? 'hard'
+        : cost || !fight.sure || risked || fight.warned ? 'fair' : 'slight';
     // The most seasoned says it; of one who would fall, someone else does.
     const judge = [...ours].sort((a, b) => this.fails(a, fight, ours) - this.fails(b, fight, ours)
       || b.base.level - a.base.level || b.state.experience - a.state.experience)[0]!;
@@ -581,7 +581,6 @@ export class DangerSense {
     // of thirteen, was downed; once in two dozen is still not said, BL-08).
     const downed = danger === 'fair' && (fight.fallen >= DangerSense.downed || (!alone && !!fight.warned));
     const apt = !!fight.apt && !alone;
-    const cost = fight.hurt > 0.25 || fight.worst > 0.4 || fight.harmed || fight.fallen > 0;
     const said = ReckonedWords.of({ they, them, it: one ?? (people ? 'they' : 'it'), who: frail ?? 'someone', alone,
       likely, apt, downed, risked, cost });
     // An easy win that rests on keeping the foe from fighting back says so: the company that does not, or cannot,

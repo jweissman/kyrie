@@ -74,8 +74,9 @@ describe('the fight forecast, against the fights it forecasts', () => {
       text: expect.stringMatching(/ It will take your spells\.$/) });
     // It is no fight to be pressed through unasked, and the row that presses it on says why.
     expect(SparedReading.pressed(mage)).toBe('grave');
-    expect(FightPace.on({ foes: [], allies: [], spared: mage.spared }, true)[0]?.note)
-      .toBe('your spells kept · could be lost');
+    expect(FightPace.on({ foes: [], allies: [], spared: mage.spared }, true)[0]).toMatchObject({
+      label: 'Fight on, your spells kept', note: 'until something changes · could be lost', stakeBrief: 'could be lost' });
+    expect(FightPace.plain('company_strike', { spared: mage.spared })).toBe('you too, your spells kept · could be lost');
     // Whoever has nothing of the kind has one reading.
     expect(of({ ...zombies, calling: 'warrior' }).spared).toBeUndefined();
   });
