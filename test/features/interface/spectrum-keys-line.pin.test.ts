@@ -43,6 +43,14 @@ describe('Interface › The Spectrum\'s keys said whole', () => {
     expect(Keys.rule('.zx-foot')).not.toMatch(/white-space: nowrap|overflow: hidden|(?<!min-)height: 1em/);
     expect(Keys.rule('.zx-foot-item')).toContain('white-space: nowrap');
   });
+  // Over a cross, or a row that goes back, it had said the way out a second time (DR-631).
+  it('says Escape only where nothing on the page is pressed to go back', () => {
+    const go = () => undefined, page = { rows: [], pages: 1 };
+    const foot = (over: Partial<ZxParts>) => ZxScreen.foot({ ...Keys.parts(), ...over }, page);
+    expect(foot({})).toContain('ESC back');
+    expect(foot({ rail: [{ id: 'talk:leave', label: 'Leave it there', glyph: 'away', go }] })).not.toContain('ESC back');
+    expect(foot({ rows: [{ id: 'sheet:back', label: 'Back to the scene', go }] })).not.toContain('ESC back');
+  });
   it('draws each as its own span on the screen', () => {
     const html = renderToStaticMarkup(createElement(ZxScreen.View, { parts: Keys.parts() }));
     expect(html).toContain('<p class="zx-foot"><span class="zx-foot-item">Q A move</span>'

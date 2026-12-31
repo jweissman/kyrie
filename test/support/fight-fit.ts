@@ -199,7 +199,7 @@ export class FightFit {
   // The Spectrum's figures (ZxSprite): each one's height as a part of the screen's, 0 where nothing is drawn on it, as
   // where the browser refused the page its picture's pixels.
   static async figures(page: Page): Promise<number[]> {
-    return page.evaluate(() => [...document.querySelectorAll<HTMLCanvasElement>('.zx-foe canvas.zx-sprite')].map(c => {
+    return page.evaluate(() => [...document.querySelectorAll<HTMLCanvasElement>('[data-foe] canvas.zx-sprite')].map(c => {
       const drawn = c.getContext('2d')!.getImageData(0, 0, c.width, c.height).data.some((v, i) => i % 4 < 3 && v > 128);
       return drawn ? c.getBoundingClientRect().height / innerHeight : 0;
     }));

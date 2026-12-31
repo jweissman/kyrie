@@ -53,7 +53,16 @@ export class ZxStand {
   private static card(height: number, lines: number): number { return Math.max(height, lines * ZxStand.line); }
   static foes(foes: readonly Called[], region: ZxRect): ZxStanding {
     // Two to a rank past three, but in a narrow region, which is higher for a file of them (ZxGrids.file).
-    const abreast = foes.length > 3 && region.height <= ZxGrids.foes ? 2 : 1;
+    return ZxStand.band(foes, region, foes.length > 3 && region.height <= ZxGrids.foes ? 2 : 1);
+  }
+  // The company, as the foes stand: on a desk the same, and on a phone, where they are over the actions, two to a rank
+  // as soon as there are two. Their names are fitted to a line (ZxCompany.called), and under it is one line more.
+  static company(ours: readonly unknown[], region: ZxRect, phone = false): ZxStanding {
+    return ZxStand.band(ours.map(() => ({ name: '' })), region, ZxStand.abreast(ours.length, phone), 1);
+  }
+  static abreast(many: number, phone: boolean): number { return many > (phone ? 1 : 3) ? 2 : 1; }
+  // said: how many lines stand under a name, where it is not the foes' own.
+  private static band(foes: readonly Called[], region: ZxRect, abreast: number, said?: number): ZxStanding {
     const ranks = Math.max(1, Math.ceil(foes.length / abreast));
     const k = foes.length === 1 && foes[0]!.great ? ZxStand.great : 1;
     const width = ZxStand.figure.width * k, height = ZxStand.figure.height * k;
@@ -65,8 +74,8 @@ export class ZxStand {
       return { abreast, ranks, room: 'low', width: ZxStand.small, height: ZxStand.small, card: Math.max(ZxStand.small, most) };
     }
     const room = (['whole', 'brief'] as const)
-      .find(r => ZxStand.card(height, named + ZxStand.words(abreast, r)) <= most) ?? 'tight';
-    const card = Math.min(most, ZxStand.card(height, named + ZxStand.words(abreast, room)));
+      .find(r => ZxStand.card(height, named + (said ?? ZxStand.words(abreast, r))) <= most) ?? 'tight';
+    const card = Math.min(most, ZxStand.card(height, named + (said ?? ZxStand.words(abreast, room))));
     return { abreast, ranks, room, width, height, card };
   }
 }

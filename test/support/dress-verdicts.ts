@@ -32,11 +32,12 @@ export class DressVerdicts {
   });
   static readonly combatant = new ToldFields<CombatantRow>().all({
     both: ['name', 'told', 'line', 'hp', 'maxHp', 'barrier', 'temporary', 'statuses', 'down', 'yielded', 'intent', 'harm',
-      'acting', 'readiness'],
+      'acting'],
     'engine: a hint of how large a foe is drawn, by each dress in its own room (GreatFoe, test/small/great-foe)': ['great'],
     'engine: what a spell can still be cast from is said on the hand\'s own rows': ['id', 'mana', 'maxMana', 'slots', 'maxSlots'],
     'neither: the company\'s lore tells what a foe shrugs off, where it knows (CombatScreen.known)': ['defenses'],
     'painted only: a likeness; the Spectrum draws a foe\'s as a sprite and none of the company\'s in a fight': ['face'],
+    'painted only: how near each is to acting; the Spectrum tells who comes next, in order, and once': ['readiness'],
     'spectrum only: a person\'s calling by its small figure, where the painted page has room for their face': ['trade'],
   });
   static readonly member = new ToldFields<MemberRow>().all({

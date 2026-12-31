@@ -316,11 +316,17 @@ export class ZxScreen {
   // needs, so that none is cut at its right (it had read "… D why M s" in the scene's box and the fight's actions). D is
   // offered where it answers (ZxKeys.why), and asks nothing on the rest (the title's, the serial's: OR-11199): last, its
   // room kept on a page with any row it answers of, and drawn while such a row is lit, so that no key moves (OR-12950).
+  // Escape is said where nothing on the page is pressed to go back: over a cross, or a row that goes back, it had said the
+  // way out a second time (DR-631). It goes back all the same, and the keys' own page has it.
   static readonly asks = 'D why';
+  private static readonly ways: ReadonlySet<string> = new Set(['back', 'title', 'sheet:back', 'keys-away', 'zx-map-away']);
+  private static outs({ rail = [], rows }: Pick<ZxParts, 'rail' | 'rows'>): boolean {
+    return rail.some(m => m.glyph === 'away' || ZxScreen.ways.has(m.id)) || rows.some(r => ZxScreen.ways.has(r.id));
+  }
   static foot(parts: ZxParts, { rows, pages }: { rows: readonly ZxRow[]; pages: number }): string[] {
     const n = Math.min(parts.rows.length, ZxRows.most);
     return [...n > 1 ? ['Q A move', 'ENTER take'] : n ? ['ENTER takes'] : [], ...pages > 1 ? ['O P page'] : [],
-      ...parts.back ? ['ESC back'] : [], 'M sound', ...rows.some(r => ZxKeys.why(parts, r)) ? [ZxScreen.asks] : []];
+      ...parts.back && !ZxScreen.outs(parts) ? ['ESC back'] : [], 'M sound', ...rows.some(r => ZxKeys.why(parts, r)) ? [ZxScreen.asks] : []];
   }
   // How many rows a page of the screen shows: the grid's four, or every row where they are a page the engine has paged
   // already (PlaceQuestion, TalkQuestion, TradeQuestion, a step of the making): the frame pages only what no engine

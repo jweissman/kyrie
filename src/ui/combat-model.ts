@@ -293,7 +293,7 @@ export class CombatModel {
       statuses: f.hp > 0 ? ConditionMarks.of(f.statuses, Effects.context(f)) : [],
       ...this.stands(f), acting: f.id === state.actor,
       down: f.hp === 0, ...yielded ? { yielded: true as const } : {}, ...great ? { great } : {},
-      ...face ? { face } : {}, ...f.team === 'fighters' ? {} : { ...this.reading(f, state, told), ...double ? {} : FoeLore.figure(f) } };
+      ...face ? { face } : {}, ...f.team === 'fighters' ? {} : this.reading(f, state, told), ...double ? {} : FoeLore.figure(f) };
   }
   // What they are, in a line: their people and their calling ("human warrior"), and of the company's their level, which
   // is not known of a foe; nothing where their name has said it ("the banshee", "Pernel's double").

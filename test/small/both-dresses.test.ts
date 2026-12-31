@@ -184,8 +184,7 @@ describe('what the engine tells, in both dresses', () => {
       hp: { painted: /<i style="width:84\./, spectrum: /aria-label="hurt"><i class="zx-left"/ },
       maxHp: { painted: /class="hurt hurt"/, spectrum: /aria-label="hurt"/ }, barrier: 'guard',
       temporary: { painted: /5 temporary hit points/, spectrum: /\+5/ }, statuses: 'zprone', down: 'down', yielded: 'yields',
-      intent: 'Wenna', harm: '1 to 6', acting: { painted: /fighter acting/, spectrum: /acting/ },
-      readiness: { painted: /class="readiness"/, spectrum: /class="zx-ready"/ } };
+      intent: 'Wenna', harm: '1 to 6', acting: { painted: /fighter acting/, spectrum: /acting/ } };
     expect(Dresses.untold(DressVerdicts.combatant.both, words, fought)).toEqual([]);
     // A double of someone's, turned about (OR-12265).
     expect(fought.painted).toMatch(/class="face mirrored"/);

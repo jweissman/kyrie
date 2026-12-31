@@ -624,7 +624,7 @@ export interface CombatantRow extends Stands {
   intent?: string; harm?: string; defenses?: string;
   // For a member of the company: their portrait, as on their page (see MemberRow).
   face?: Face;
-  // For a foe of a calling, that calling's small figure, where what they are is said (line): what a small page draws of
+  // Of whoever has a calling, on either side, but of a double: that calling's small figure, what a small page draws of
   // a person, whose portrait is nobody at that size.
   trade?: FigureCell;
 }

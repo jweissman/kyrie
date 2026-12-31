@@ -4780,11 +4780,21 @@ be beautiful. The lead's calls, which can be taken back:
   thing was a fourth place to look. The painted page keeps its diamond.
 - **What was refused is said once, in the page** (the same): the Spectrum's floating notice with its cross is out, for
   nothing floats over text (DR-027) and the page said the same words.
+- **In the Spectrum's fight the company is drawn as the foes are** (30 December, the Instruments builder's calls, and to
+  be taken back like the rest; narrowing DR-487 in that dress): a small figure of their calling, with their name
+  beside it and, of whoever is hurt, a bar at its feet, on both sides alike. One of a calling with no small figure is
+  drawn from their sitter. As painted sitters they had been the largest thing on the page.
+- **Who acts next is said once there, by the telling's "Coming up".** The word "next" on a foe and the line filling
+  under every name are out; the painted page keeps its own. How hurt anyone is is the bar alone to the eye, and the word
+  to a reader.
+- **The way out is said once there:** the cross, or the row that goes back; "ESC back" where there is neither. The
+  console line has the hour and the air, and no longer says SCENE or FIGHT.
 - **It takes nobody from content.** The dungeon, the stories and the graphs go first.
 
 [The ask, with the two pages side by side](architecture/mission-22/beta/asks/2026-12-30-learn-from-the-spectrum.md). Adds
-to: DR-005, DR-018, DR-233, DR-267. Narrows, in the Spectrum: DR-035. Supersedes there: DR-482's first point.
-Capability: IV-experience/rows.feature, IV-experience/spectrum.feature. Rows: OR-13797 to OR-13799.
+to: DR-005, DR-018, DR-233, DR-267. Narrows, in the Spectrum: DR-035, DR-487. Supersedes there: DR-482's first point.
+Capability: IV-experience/rows.feature, IV-experience/spectrum.feature. Rows: OR-13797 to OR-13799, OR-13757 to
+OR-13759.
 
 ### DR-632 · A floor is drawn as a plan of its rooms and walls, laid out once and painted by every dress · 2026-12-30 · active
 

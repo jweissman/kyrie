@@ -56,7 +56,7 @@ export class Spectrum {
     const template = Spectrum.template(app);
     const air = ZxSky.of(app), mode = ZxColour.mode(app.state.options);
     const colour = { mode, at: { ...air ? { air } : {}, depth: app.state.frame?.screen.place.depth ?? 0 } };
-    const warned = Spectrum.warned(app), line = warned.find(w => w.line)?.line ?? ZxConsole.status(app, template);
+    const warned = Spectrum.warned(app), line = warned.find(w => w.line)?.line ?? ZxConsole.status(app);
     Spectrum.useRead(app);
     return <div className="zx-app" data-render="spectrum" data-template={template} data-pulse={pulse || undefined}
       data-weather={air?.weather} data-light={air?.light} data-colour={mode}>
@@ -112,7 +112,7 @@ export class Spectrum {
     const frame = app.state.phase === 'play' ? app.state.frame : undefined;
     return frame?.leaf.exchange?.lines.some(l => l.levelled) ? `level:${frame.screen.elapsed}` : undefined;
   }
-  // Which template draws the page now (its status line says it).
+  // Which template draws the page now.
   static template(app: ReaderApp): string {
     const s = app.state;
     if (s.phase !== 'play' && s.phase !== 'loading') { return 'page'; }

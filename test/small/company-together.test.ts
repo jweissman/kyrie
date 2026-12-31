@@ -11,7 +11,8 @@ import { ZxCompany } from '../../web/reader/spectrum/zx-company';
 
 // The company as one picture (DR-487, OR-12617): a company of one to six is drawn by one component wherever it stands,
 // in the fight and backstage, each of them the sitter's own figure and nobody in a frame of their own; whoever acts, or
-// whose page it is, marked and nobody else; and the Spectrum stands the same figures side by side.
+// whose page it is, marked and nobody else; and the Spectrum stands the same figures side by side on a page with nobody
+// against them (in its fight they are small figures as the foes are: DR-631).
 const sitters = Object.keys(CompanySitters.stands).slice(0, 6);
 const face = (id: string) => ({ id, src: `s/${id}`, medium: `m/${id}`, figure: `figure/${id}.webp` });
 const html = (e: ReactElement) => renderToStaticMarkup(e);

@@ -127,11 +127,12 @@
 .zx-foes::-webkit-scrollbar, .zx-log::-webkit-scrollbar { display: none; }
 /* The foes (ZxStand says how a band stands, in cells): each a small figure with its words beside it, their paper no
    higher than they are, so that the place is seen under a few. */
-.zx-foes-region { background: none; }
-.zx-foes-region .zx-region-inner { height: auto; max-height: 100%; background: var(--zx-paper); }
+:is(.zx-foes-region, .zx-fight .zx-company-region) { background: none; }
+:is(.zx-foes-region, .zx-fight .zx-company-region) .zx-region-inner { height: auto; max-height: 100%; background: var(--zx-paper); }
 .zx-foes { list-style: none; display: grid; grid-template-columns: repeat(var(--abreast), minmax(0, 1fr));
-  gap: calc(var(--zx-cell) / 4); grid-auto-rows: minmax(calc(var(--card-h) * var(--zx-cell)), auto); scroll-padding: 1.25em 0; }
-.zx-foe { min-width: 0; display: flex; column-gap: 1ch; line-height: 1.25; background: var(--zx-paper); }
+  gap: calc(var(--zx-cell) / 4); grid-auto-rows: minmax(calc(var(--card-h) * var(--zx-cell)), auto); scroll-padding: 1.25em 0;
+  padding-bottom: calc(var(--zx-cell) / 4); margin-bottom: calc(var(--zx-cell) / -4); }
+.zx-foe { position: relative; min-width: 0; display: flex; column-gap: 1ch; line-height: 1.25; background: var(--zx-paper); }
 .zx-foe-sprite { flex: none; position: relative; width: calc(var(--figure-w) * var(--zx-cell)); height: calc(var(--figure-h) * var(--zx-cell));
   overflow: hidden; }
 .zx-sprite { display: block; width: 100%; height: 100%; image-rendering: pixelated; image-rendering: crisp-edges; }
@@ -140,33 +141,26 @@
 .zx-foe .zx-gauge-name { white-space: normal; overflow: visible; overflow-wrap: anywhere; }
 .zx-foe .zx-gauge-value { text-align: left; white-space: nowrap; }
 :is(.zx-foe-line, .zx-foe-marks, .zx-foe-at, .zx-foe-harm) { color: var(--zx-dim); }
-.zx-foe-next { color: var(--zx-bright); }
-/* Whom it goes for and what that costs them in one line, and its bar and how hurt it is in another. */
-:is(.zx-foe-stands, .zx-foe-means) { display: flex; column-gap: 1ch; align-items: center; }
-.zx-foe .zx-foe-bar { width: 8ch; margin: 0; }
-/* Two to a rank, a bar alone says how hurt it is, as the company's does. */
-.zx-foes.ranked .zx-foe-stands { min-height: 1.25em; }
-.zx-foes.ranked :is(.zx-foe-bar:has(.zx-left) ~ .zx-gauge-value, .zx-foe-bar:not(:has(i))) { display: none; }
+/* Whom it goes for and what that costs them in one line. */
+.zx-foe-means { display: flex; column-gap: 1ch; align-items: center; }
+.zx-foe-marks > span { display: block; white-space: nowrap; }
+/* How hurt anyone is, a bar at their figure's feet, in the quarter cell that parts one from the next: it takes no line. */
+.zx-foe .zx-foe-bar { position: absolute; left: 0; top: calc(var(--figure-h) * var(--zx-cell) + 1px); width: calc(var(--figure-w) * var(--zx-cell)); }
 .zx-foes.ranked .zx-foe-means { flex-wrap: wrap; }
 .zx-foes.ranked .zx-foe { column-gap: .5ch; }
-/* What is left of a foe, a bar in solid ink, what is gone of it a dim line; and in active time,
-   under it, how near it is to acting, a line a pixel of the painting high (DR-482). Both an eighth at a time. */
-.zx-foe-bar { flex: none; position: relative; height: 0.625em; margin-bottom: 0.125em; }
-.zx-foe-bar:has(.zx-left)::before { content: ''; position: absolute; inset: 0.125em 0 0.375em; background: var(--zx-dim); }
-.zx-foe-bar i { position: absolute; left: 0; }
-.zx-left { top: 0; height: 0.375em; background: var(--zx-ink); }
-.zx-ready { bottom: 0; height: 0.125em; background: var(--zx-dim); }
+/* What is left of a fighter, a bar in solid ink an eighth at a time, what is gone of it a dim line. */
+.zx-foe-bar { flex: none; position: relative; height: 0.375em; }
+.zx-foe-bar::before { content: ''; position: absolute; inset: 0.125em 0; background: var(--zx-dim); }
+.zx-left { position: absolute; left: 0; top: 0; height: 0.375em; background: var(--zx-ink); }
 /* A low card has fewer lines (ZxStand.room): not what it is, nor of two to a rank what its blow costs, which the log says
    of them together; and of the lowest, one under anything has that in the place of whom it goes for. */
-.zx-foes:is(.brief, .tight) .zx-foe-line, .zx-foes.ranked:is(.brief, .tight) :is(.zx-foe-harm, .zx-foe-next),
+.zx-foes:is(.brief, .tight) .zx-foe-line, .zx-foes.ranked:is(.brief, .tight) .zx-foe-harm,
 .zx-foes.tight .zx-foe-words:has(.zx-foe-marks) .zx-foe-means,
-.zx-foes.low :is(.zx-foe-line, .zx-foe-harm, .zx-foe-next, .zx-foe-marks) { display: none; }
+.zx-foes.low :is(.zx-foe-line, .zx-foe-harm, .zx-foe-marks) { display: none; }
 .zx-foes.low .zx-foe-words { flex-flow: row wrap; column-gap: 1ch; align-content: start; }
 .zx-foes.low .zx-gauge-name { flex: 0 0 100%; }
-.zx-foes.low .zx-foe-bar { width: 4ch; }
-.zx-foes.low .zx-foe-bar:has(.zx-left) ~ .zx-gauge-value { display: none; }
-/* Several of one kind have one plate: every second one faces the other way. So does a double, as a glass shows it. */
-:is(.zx-foe:nth-child(even), .zx-foe.mirrored) .zx-sprite { transform: scaleX(-1); }
+/* Several of one kind have one plate: every second foe faces the other way. So does a double, as a glass shows it. */
+:is(.zx-foe[data-foe]:nth-child(even), .zx-foe.mirrored) .zx-sprite { transform: scaleX(-1); }
 .zx-hit { position: absolute; left: 0; right: 0; bottom: 0; text-align: center; color: var(--zx-bright);
   background: var(--zx-paper); }
 .zx-hit[data-step="3"], .zx-hit[data-step="4"] { color: var(--zx-ink); }
@@ -174,29 +168,21 @@
 .zx-foe.acting .zx-gauge-name { color: var(--zx-bright); }
 .zx-foe.down :is(.zx-gauge-name, .zx-gauge-value) { color: var(--zx-dim); }
 .zx-foe.lit .zx-foe-words :not(i) { background-color: var(--zx-ink); color: var(--zx-paper); }
-:is(.zx-foe, .zx-ours).lit .zx-foe-bar i { background: var(--zx-paper); }
 /* The log by whole lines (its height rounded down to them, so that scrolled to its foot no line is cut), each told
    thing hanging from its first line. */
 .zx-log { flex: none; height: round(down, calc(var(--zx-h) - var(--zx-cell)), calc(var(--zx-font) * 1.5)); }
-.zx-company-region .zx-region-inner { padding-inline: 0; }
-/* The company, on the log's own ground (ZxCompany): each in a place of one width, the figures wider than it, so that one
-   stands before another; whoever acts before them all. */
+.zx:not(.zx-fight) .zx-company-region .zx-region-inner { padding-inline: 0; }
+/* The company on a page of its own (ZxCompany): each in a place of one width, the figures wider than it, so that one
+   stands before another. */
 .zx-company { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, calc(var(--each) * var(--zx-cell)));
   line-height: 1.25; text-align: center; }
 .zx-ours { position: relative; min-width: 0; display: flex; flex-direction: column; color: var(--zx-ink); }
-.zx-ours.acting { z-index: 1; }
-.zx-ours.acting::after { content: ''; position: absolute; inset: auto 1ch -0.25em; height: 0.125em; background: var(--zx-bright); }
 .zx-ours-sprite { position: relative; align-self: center; display: flex; justify-content: center; width: calc(var(--figure-w) * var(--zx-cell));
   height: calc(var(--figure-h) * var(--zx-cell)); }
 .zx-ours-sprite .zx-sprite { height: 100%; width: auto; }
 .zx-ours .zx-gauge-name { overflow: hidden; white-space: nowrap; }
 .zx-ours .zx-gauge-value { display: flex; align-items: center; justify-content: center; gap: 1ch; height: 1.25em; padding-inline: 1ch; }
-.zx-ours .zx-gauge-value.steps { white-space: nowrap; }
-.zx:not(.phone) .zx-ours .zx-gauge-value.steps { padding-inline: 0; }
 .zx-ours .zx-foe-bar { flex: 1; margin: 0.25em 0 0; }
-.zx-ours.acting > .zx-gauge-name { color: var(--zx-bright); }
-.zx-ours.down > :is(.zx-gauge-name, .zx-gauge-value) { color: var(--zx-dim); }
-.zx-ours.lit > :is(.zx-gauge-name, .zx-gauge-value) { background: var(--zx-ink); color: var(--zx-paper); }
 .zx-log .zx-line { margin: 0; line-height: 1.5; padding-left: 1ch; text-indent: -1ch; }
 .zx-foes-region .zx-line { margin: 0; line-height: 1.25; }
 .zx-line.zx-k-began, .zx-line.zx-k-coming, .zx-line.zx-k-worn { color: var(--zx-dim); }

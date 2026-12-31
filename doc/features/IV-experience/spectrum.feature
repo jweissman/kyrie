@@ -468,10 +468,10 @@ Feature: The Spectrum: the player descaled, a rendering option
       log a band along the foot always open; test/fight-geometry-browser to hold the three regions
     When: M22-beta, Game
 
-  Scenario: draws the foes at the top left, the actions at the top right, the company at the right foot and the log beside it
+  Scenario: draws the foes at the top left, the actions at the top right, the company under them and the log beside it
     Spec: test/features/interface/spectrum-fight.pin.test.ts
     In: Interface › The fight in the Spectrum, broken apart
-    Test: draws the foes at the top left, the actions at the top right, the company at the right foot and the log beside it
+    Test: draws the foes at the top left, the actions at the top right, the company under them and the log beside it
 
   Scenario: fixes each region by the grid, never by its words: more foes, a longer log and a lit row move no box
     Spec: test/features/interface/spectrum-fight.pin.test.ts
@@ -863,8 +863,8 @@ Feature: The Spectrum: the player descaled, a rendering option
   @OR-12579 @P2 @requirement
   Scenario: In the Spectrum's fight everyone of the company is read, and the place's name whole
     Spec: test/features/interface/spectrum-fight.pin.test.ts
-    In: Interface › The fight in the Spectrum, broken apart
-    Test: stands the company together, each the sitter who is them, by name and, hurt, a bar of what is left (DR-487, OR-13517)
+    In: Interface › The company in the Spectrum's fight
+    Test: draws the company as the foes are, each their calling's figure, by name and, hurt, a bar of what is left (OR-13517)
     Wanted: On a phone the head of a fight says "Roun…" and the company's hurt is cut after its second name, so a player
       cannot see who is about to fall. Acceptance: each of the company and what is left of them in view at 390 by 844 and
       from 1280 up, five of them too, no line of the log moved as one is hurt, and the place's name whole | the lead,
@@ -875,10 +875,10 @@ Feature: The Spectrum: the player descaled, a rendering option
       whole
     When: M22-beta, Game
 
-  Scenario: says of a fight in active time who comes next and whose blow falls next, and never the clock (OR-11903, OR-12542)
+  Scenario: says of a fight in active time who comes next once, in the telling, and never the clock (OR-11903, OR-12542)
     Spec: test/features/interface/spectrum-fight.pin.test.ts
     In: Interface › The fight in the Spectrum, broken apart
-    Test: says of a fight in active time who comes next and whose blow falls next, and never the clock (OR-11903, OR-12542)
+    Test: says of a fight in active time who comes next once, in the telling, and never the clock (OR-11903, OR-12542)
 
   Scenario: are each a figure with its name, whom it goes for and how hurt it is, one who is down near no act
     Spec: test/features/interface/spectrum-foe-card.pin.test.ts
@@ -900,10 +900,10 @@ Feature: The Spectrum: the player descaled, a rendering option
     In: Interface › The Spectrum's creature and juice
     Test: stands a figure whole in its box, however wide or tall, its feet at the foot
 
-  Scenario: stands the company together, each the sitter who is them, by name and, hurt, a bar of what is left (DR-487, OR-13517)
+  Scenario: draws the company as the foes are, each their calling's figure, by name and, hurt, a bar of what is left (OR-13517)
     Spec: test/features/interface/spectrum-fight.pin.test.ts
-    In: Interface › The fight in the Spectrum, broken apart
-    Test: stands the company together, each the sitter who is them, by name and, hurt, a bar of what is left (DR-487, OR-13517)
+    In: Interface › The company in the Spectrum's fight
+    Test: draws the company as the foes are, each their calling's figure, by name and, hurt, a bar of what is left (OR-13517)
 
   @OR-12763 @P3 @defect
   Scenario: A key's answer goes once the page it was said of is another
@@ -1116,3 +1116,38 @@ Feature: The Spectrum: the player descaled, a rendering option
     Spec: test/features/interface/spectrum-foe-card.pin.test.ts
     In: Interface › The Spectrum's foes
     Test: leave the room they had to the telling and the rows
+
+  Scenario: The Spectrum's way out is said once: Escape only where no cross and no row goes back
+    Spec: test/features/interface/spectrum-keys-line.pin.test.ts
+    In: Interface › The Spectrum's keys said whole
+    Test: says Escape only where nothing on the page is pressed to go back
+
+  Scenario: The Spectrum's console line has the hour and the air, and never what kind of page it is
+    Spec: test/features/interface/spectrum-frame.pin.test.ts
+    In: Interface › The Spectrum's frame
+    Test: says the hour in its console line in play, and never what kind of page it is
+
+  @OR-13757 @P3 @requirement
+  Scenario: A quality on the Spectrum's sheet is told once
+    Wanted: Each of the six qualities is told three ways in one row, a bar, a number and a word ("+2 MIGHTY"). Acceptance: one
+      of them, chosen by what the next choice asks, the others a press away | the Instruments builder's list of what no
+      machine of the time would have drawn, 30 December (DR-631)
+    Status: open (30 Dec)
+    When: M22-beta, Game
+
+  @OR-13758 @P3 @requirement
+  Scenario: The Spectrum's console line has no sign without a word but the cross
+    Wanted: The small person that opens the sheet, and in the making of a life "Set out now", "Back" and the die, are marks in
+      the console line with no word beside them, where the machine would have had a row or a key. Acceptance: each a row of
+      the page's four or a key the keys' line says, still to be pressed by a finger at 390 by 844 | the same list, 30
+      December (DR-631)
+    Status: open (30 Dec)
+    When: M22-beta, Game
+
+  @OR-13759 @P3 @requirement
+  Scenario: A grave act in the Spectrum is asked in words, and not held
+    Wanted: A grave act is taken by a second press or by holding its row while a line fills along it, which no machine of the
+      time had. Acceptance: the first press asks in the engine's words, the second takes it, and no line fills; the painted
+      page's hold as it is | the same list, 30 December (DR-631)
+    Status: open (30 Dec)
+    When: M22-beta, Game

@@ -126,17 +126,18 @@ export class ZxGrids {
   // cell in and a cell apart, and the log the whole width under them, a cell above the console's line; on a phone the
   // three stacked the whole width, foes, actions, log, a row of the painting between each. The painting shows only in
   // the cells outside them. The foes have the height of three ranks of small figures and no more, whatever the
-  // screen's (DR-631), and the telling and the rows the rest. The company stands together (DR-487): at a desk at the
-  // right, facing the foes, on the ground of the log's own foot and up to the actions'; on a phone over the actions.
+  // screen's (DR-631), and the telling and the rows the rest. The company is drawn as they are: at a desk at the
+  // telling's right, from its head down, as wide as one of them or, past three, as the actions; on a phone over the
+  // actions.
   // ours: how many they are.
   static field(grid: ZxGrid, ours = 1): ZxField {
     const { cols, rows } = grid;
     if (grid.phone) {
-      // On the lowest phones the company is their names and numbers. Elsewhere the actions have nine rows at the least:
-      // the heading, why the fight was handed back in two lines, three rows, and what the lit one costs in two (eight,
-      // at 390 by 844 and one pixel to one, had cut the last of it).
+      // The company as high as their ranks of two are, on the lowest phones by smaller figures. Elsewhere the actions
+      // have nine rows at the least: the heading, why the fight was handed back in two lines, three rows, and what the
+      // lit one costs in two (eight, at 390 by 844 and one pixel to one, had cut the last of it).
       const low = rows < 32, actions = Math.max(low ? 6 : 9, Math.round(rows * 0.28));
-      const stand = low ? 3 : Math.round(rows * 0.15);
+      const stand = Math.min(6, ZxGrids.ranks(ours, 2) - (low ? 1 : 0));
       const foes = Math.min(ZxGrids.foes, Math.max(4, rows - 6 - actions - stand));
       const log = rows - 3 - actions - stand - foes;
       const logTop = rows - 1 - log;
@@ -153,15 +154,22 @@ export class ZxGrids {
     const actions = ZxGrids.column(grid), foes = cols - 3 - actions;
     const top = foes < ZxGrids.abreast ? Math.max(ZxGrids.foes, Math.min(ZxGrids.file, rows - 9 - gap)) : ZxGrids.foes;
     const log = Math.max(4, rows - 3 - gap - top);
-    const wide = Math.min(actions, 6 + 4 * ours), foot = 1 + top + gap + log;
-    const tall = Math.min(foot - 1 - orders, Math.round(1.35 * wide / ours + 1.75));
+    const wide = ours > 3 ? actions : ZxGrids.rank, foot = 1 + top + gap + log;
+    const tall = Math.min(foot - 1 - orders, ZxGrids.ranks(ours, ours > 3 ? 2 : 1));
     return { foes: { left: 1, top: 1, width: foes, height: top },
       actions: { left: cols - 1 - actions, top: 1, width: actions, height: orders },
       log: { left: 1, top: 1 + top + gap, width: cols - 2 - wide, height: log },
-      company: { left: cols - 1 - wide, top: foot - tall, width: wide, height: tall } };
+      company: { left: cols - 1 - wide, top: Math.min(1 + top + gap, foot - tall), width: wide, height: tall } };
   }
   // The foes' height in cells: three ranks of two and a half, a quarter apart, half a cell over them and under.
   static readonly foes = 9;
+  // The height so many ranks of small figures take, up to three: two and a quarter each, a quarter apart, half a cell
+  // over them and under.
+  static ranks(many: number, abreast: number): number {
+    return Math.min(ZxGrids.foes, Math.ceil(Math.max(1, Math.ceil(many / abreast)) * 2.5 + 0.75));
+  }
+  // One of the company to a rank: a figure of two cells, half a cell, and a name of fifteen letters.
+  static readonly rank = 11;
   // The least width two to a rank stand in: two figures of two cells, and a name of nine letters beside each. In less
   // (1024 by 768; a tablet held upright) all six stand in one file, and the region is as high as that asks, where the
   // telling is left six rows.

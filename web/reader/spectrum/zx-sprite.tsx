@@ -5,8 +5,8 @@ import { FigureMark } from '../../../src/presentation/figure-mark';
 // A picture drawn in the Spectrum's one ink. A foe is a small figure told by its outline (DR-631; the owner, 30 December:
 // "I think I preferred spectrum combat when the enemies were tiny and mostly just silhouettes, not trying to draw the huge
 // painted creatures"): the creature's own painting, the engine's (CreaturePortraits: its kind's plate), its parchment
-// left black and the figure on it filled (by: 'parchment'); a sitter already cut from their ground, filled the same way
-// (by: 'outline': one of the company's double). It is drawn whole, however wide or tall, its feet at its box's foot
+// left black and the figure on it filled (by: 'parchment'); a sitter already cut from their ground, whole at that size, is lit where
+// they are lighter than the middle of themselves (by: 'sitter': filled, each had been the same head and shoulders). It is drawn whole, however wide or tall, its feet at its box's foot
 // (OR-3301: heads and feet had been cut off). A person's portrait has no parchment: all of it is diffused as the paintings
 // are (ZxFilter), held at their face (by: 'portrait'). Struck, it is drawn in inverse.
 // The same two colours draw a calling's figure on creation's rows (the owner, 29 November: "Our icons don't show on
@@ -16,7 +16,7 @@ import { FigureMark } from '../../../src/presentation/figure-mark';
 // fractions. One of the owner's sitters in the company is a figure already cut from its ground (DR-487; by: 'figure'):
 // the cut's height fills the box, its middle at the box's, and all round it is left clear, so that one stands before
 // another.
-export type ZxBy = 'parchment' | 'portrait' | 'light' | 'figure' | 'outline';
+export type ZxBy = 'parchment' | 'portrait' | 'light' | 'figure' | 'sitter';
 interface ZxAsked { src: string; width: number; height: number; by: ZxBy; cut?: ZxCut; at?: [number, number] }
 export interface ZxCut { x: number; y: number; w: number; h: number }
 export class ZxSprite {
@@ -71,11 +71,12 @@ export class ZxSprite {
     try { await img.decode(); } catch { return undefined; }
     const { width, height, by } = asked, box = { width: img.naturalWidth, height: img.naturalHeight };
     try {
-      const plate = by === 'parchment' || by === 'outline' ? ZxSprite.plate(img, by) : undefined;
+      const plate = by === 'parchment' || by === 'sitter' ? ZxSprite.plate(img, by) : undefined;
       const to = plate ? ZxSprite.stood(plate.figure, box, { width, height }) : ZxSprite.covered(box, asked);
       if (by === 'portrait') { return ZxSprite.diffused(size => ZxSprite.drawn(img, to, size), asked); }
       const data = ZxSprite.drawn(img, to, { width, height }, by === 'light' ? asked.cut : undefined);
       if (by === 'light') { return ZxSprite.lit(data, width * height); }
+      if (by === 'sitter') { return ZxSprite.shaded(data, width * height); }
       if (plate) { return ZxSprite.filled(data, plate.ground, { width, height }); }
       return ZxFilter.screen(data, { width, height }).pixels.map((p, i) => data[i * 4 + 3]! < 128 ? ZxSprite.clear : p);
     } catch { return undefined; }
@@ -104,7 +105,7 @@ export class ZxSprite {
   private static plate(img: HTMLImageElement, by: ZxBy): { ground?: number[]; figure: ZxCut } {
     const n = ZxSprite.look, k = n / Math.max(img.naturalWidth, img.naturalHeight);
     const size = { width: Math.round(img.naturalWidth * k), height: Math.round(img.naturalHeight * k) };
-    const data = ZxSprite.drawn(img, { x: 0, y: 0, k }, size), ground = by === 'outline' ? undefined : ZxSprite.ground(data, size);
+    const data = ZxSprite.drawn(img, { x: 0, y: 0, k }, size), ground = by === 'sitter' ? undefined : ZxSprite.ground(data, size);
     return { ...ground ? { ground } : {}, figure: ZxSprite.bounds(ZxSprite.filled(data, ground, size), size) };
   }
   // A figure filled in the ink, its ground the paper: told by the parchment's colour, else by what is cut away.
@@ -127,6 +128,16 @@ export class ZxSprite {
     const w = cut?.w ?? box.width, h = cut?.h ?? box.height, k = Math.max(width / w, height / h);
     const held = (to: number, size: number, share: number) => Math.min(0, Math.max(to - size * k, to / 2 - share * size * k));
     return cut ? { k, x: -cut.x * k, y: -cut.y * k } : { k, x: held(width, w, at[0]), y: held(height, h, at[1]) };
+  }
+  // A figure already cut from its ground in two tones, parted at the light so much of it is darker than: a dark robe
+  // and a pale one are both told so, which one light for all would have lost. Pure, for a spec.
+  static readonly dark = 0.4;
+  static shaded(rgba: Uint8ClampedArray | Uint8Array, n: number): Uint8Array {
+    const of = (i: number) => 0.299 * rgba[i * 4]! + 0.587 * rgba[i * 4 + 1]! + 0.114 * rgba[i * 4 + 2]!;
+    const own = Array.from({ length: n }, (_, i) => i).filter(i => rgba[i * 4 + 3]! >= 128);
+    const middle = own.map(of).sort((a, b) => a - b)[Math.floor(own.length * ZxSprite.dark)] ?? 0, out = new Uint8Array(n);
+    for (const i of own) { out[i] = of(i) >= middle ? 1 : 0; }
+    return out;
   }
   // Each pixel lit enough the figure's (a sheet of figures, light on dark, its mean at the size drawn).
   static readonly light = 80;

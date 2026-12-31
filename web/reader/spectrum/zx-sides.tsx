@@ -13,7 +13,8 @@ import { SheetFacts } from '../../../src/frame/sheet-facts';
 import { StoryTold, type StoryKind, type StoryPart } from '../../../src/frame/story-told';
 import { ZxScreen, type ZxGauge, type ZxLine, type ZxParts } from './zx-screen';
 import type { ZxOurs } from './zx-company';
-import { ZxField, type ZxFieldParts, type ZxFoe } from './zx-field';
+import type { ZxFieldParts } from './zx-field';
+import { ZxFighters, type ZxFighter } from './zx-fighter';
 import { ZxTrade } from './zx-trade';
 import { ZxTree } from './zx-tree';
 import { ZxPages } from './zx-pages';
@@ -28,8 +29,9 @@ import { FightTold, type FightKind, type FightPart } from '../../../src/frame/fi
 
 // The fight and the book in the Spectrum's templates (OR-2222). The fight, broken apart into three regions on whole
 // cells (the owner, 29 November: "enemies at top left, actions at top right, history at wide log along the bottom";
-// ZxField): the place's painting behind them; the heading of the actions whose turn it is and the round. The foes at the top left, each a name and how hurt it is under its bar and its conditions, the
-// one acting marked, the one the lit row is aimed at lit. The actions at the top right:
+// ZxField): the place's painting behind them; the heading of the actions whose turn it is and the round. The foes at the
+// top left and the company at the log's right, each a small figure, a name and a bar of the hurt (ZxFighters), the one
+// the lit row is aimed at lit. The actions at the top right:
 // what the one whose turn it is can do, the kinds and whom to aim at walked one page at a time
 // (ZxTree), each left by the console line's cross, a grave one said first and taken when chosen again, the act just done held to be done again, as the
 // engine asks. The log the whole width along the foot: how the fight began, each exchange in order, the newest last,
@@ -82,26 +84,24 @@ export class ZxSides {
       .map(p => ({ text: ZxPages.plain(FightTold.line(p)), kind: ZxSides.places[p.kind].as }));
     // The last exchange's blows, as the engine says whom they struck (OR-3052): each struck foe drawn struck, once.
     const last = combat.exchanges.at(-1), struck = new Map((last?.struck ?? []).map(s => [s.id, s.amount]));
-    // Whose blow falls next, in active time, on that foe's row: as a line of its own under the log it had pushed what
-    // the last blows did out of sight.
-    const next = FightTold.threat(combat);
     // What they are, once of those alike: three grave-robbers, "human thief" under each, had pushed what they mean to
     // do out of the region's foot.
     const first = (f: CombatantRow) => combat.foes.find(x => x.line === f.line && !FightTold.out(x)) === f;
-    return { foes: combat.foes.map(f => ZxSides.foe(f, { kind: first(f), next: f.id === next, dark: !!frame.screen.dark,
+    return { foes: combat.foes.map(f => ZxSides.foe(f, { kind: first(f), dark: !!frame.screen.dark,
       ...ZxSides.hit(struck.get(f.id), `${combat.turn}:${last?.n}:${f.id}`) })),
-      company: combat.allies.map(a => ({ ...ZxSides.ours(a), ...ZxSides.hit(struck.get(a.id), `${combat.turn}:${last?.n}:${a.id}`) })),
+      company: combat.allies.map(a => ZxSides.ours(a, ZxSides.hit(struck.get(a.id), `${combat.turn}:${last?.n}:${a.id}`))),
       log: threshold ? ZxSides.first([...at('told'), ...at('stands'), ...at('end')]) : [...at('told'), ...at('stands'),
         ...ZxSides.under(combat.allies).map(t => ({ text: ZxPages.plain(t), kind: 'worn' })), ...at('end')] };
   }
-  private static hit(amount: number | undefined, key: string): Pick<ZxFoe, 'struck'> {
+  private static hit(amount: number | undefined, key: string): Pick<ZxFighter, 'struck'> {
     return amount === undefined ? {} : { struck: { amount, key: `struck:${key}` } };
   }
-  // One of the company: the sitter who is them, else the portrait they have; and what is left of them.
-  private static ours(a: CombatantRow): ZxOurs {
-    const steps = a.statuses.find(s => s.steps)?.steps;
-    return { ...a.down ? ZxSides.stands(a, 'down') : ZxSides.stands(a, ZxSides.before(a), a), ...steps ? { steps } : {}, ...a.down ? { down: true } : {},
-      ...a.acting ? { acting: true } : {} };
+  // One of the company in a fight, drawn as a foe is: by the short of their name, what is left of them as it is and not
+  // as it looks, their conditions in the telling (under), and the figure one who dances has so far.
+  private static ours(a: CombatantRow, hit: Pick<ZxFighter, 'struck'>): ZxFighter {
+    const steps = a.statuses.find(s => s.steps)?.steps, one = ZxSides.foe(a, { kind: false, dark: false, ...hit }), left = Hurt.left(a);
+    return { ...one, name: ZxPages.plain(Words.short(a.name)), marks: [], ...one.bar !== undefined && left !== undefined ? { bar: left / 100 } : {},
+      ...steps ? { steps } : {} };
   }
   private static stands({ id, name, face }: Pick<MemberRow, 'id' | 'name' | 'face'>, value: string, of?: Bodied): ZxOurs {
     const left = of && Hurt.left(of);
@@ -141,25 +141,24 @@ export class ZxSides {
   // a fight won without a wound: OR-13462), nor a dance, whose figure stands under the dancer's name (ZxOurs.steps).
   private static under(company: readonly CombatantRow[]): string[] {
     const under = company.map(a => ({ ...a, statuses: a.statuses.filter(s => !(s.id in CarriedFlame.kinds) && !s.steps) }))
-      .filter(a => a.statuses.length).map(a => `${Words.short(a.name)} ${ZxField.marks(ZxSides.worn(a))}`);
+      .filter(a => a.statuses.length).map(a => `${Words.short(a.name)} ${ZxFighters.marks(ZxSides.worn(a))}`);
     return under.length ? [`${under.join('; ')}.`] : [];
   }
   // A beast's or a monster's plate, on its parchment; any other likeness is a person's portrait.
   private static readonly plate = /(^|\/)(animals|monsters)\//;
   // kind: whether what it is is said on its row; next: its blow is the next to fall; dark: it cannot be seen.
-  static foe(f: CombatantRow, { struck, dark, kind, next }: { struck?: ZxFoe['struck']; dark: boolean; kind: boolean;
-    next: boolean }): ZxFoe {
+  static foe(f: CombatantRow, { struck, dark, kind }: { struck?: ZxFighter['struck']; dark: boolean; kind: boolean }): ZxFighter {
     // One who yields is out of the fight and not down (FightTold.out): it had read as merely hurt (OR-11902).
-    const out = FightTold.out(f), down = !!out, sprite = f.face?.medium, ready = f.readiness, meant = FightTold.meant(f);
+    const out = FightTold.out(f), down = !!out, sprite = f.face?.medium, meant = FightTold.meant(f);
     const unseen = FightTold.unseen(f, dark), seen = Hurt.seen(f), line = kind && f.line !== f.name && f.line;
-    return { id: f.id, name: ZxPages.plain(FightTold.called(f)), ...unseen || down || seen === undefined ? {} : { bar: seen / 100 },
-      value: out ?? unseen ?? [Hurt.word(f), ZxSides.before(f)].filter(Boolean).join(' '), marks: [...f.barrier && !down ? [`guard ${f.barrier}`] : [], ...ZxSides.worn(f)],
+    return { id: f.id, name: ZxPages.plain(FightTold.called(f)), ...unseen || down || seen === undefined ? {} : { bar: seen / 100, hurt: Hurt.word(f)! },
+      value: out ?? unseen ?? ZxSides.before(f), marks: [...f.barrier && !down ? [`guard ${f.barrier}`] : [], ...ZxSides.worn(f)],
       ...line && !down ? { line: ZxPages.plain(line) } : {}, ...meant?.at && !down ? { at: ZxPages.plain(meant.at) } : {},
-      ...meant?.harm && !down ? { harm: ZxPages.plain(meant.harm) } : {}, ...next && !down ? { next } : {},
+      ...meant?.harm && !down ? { harm: ZxPages.plain(meant.harm) } : {},
       ...down ? { down } : {}, ...f.acting ? { acting: true } : {}, ...f.great ? { great: f.great } : {},
       ...sprite ? { sprite } : {}, ...f.face?.mirrored ? { mirrored: true } : {}, ...f.face?.figure ? { figure: f.face.figure } : {},
       ...f.trade ? { calling: f.trade } : {}, ...sprite && !ZxSides.plate.test(sprite) ? { face: f.face!.at ?? [.5, .3] } : {},
-      ...ready ? { ready: Math.min(8, Math.floor(8 * ready.points / ready.full)) } : {}, ...struck ? { struck } : {} };
+      ...struck ? { struck } : {} };
   }
   // A sheet read over the scene, its rows the page of its menu the engine gives (SheetMenu, OR-8545), the same the
   // painted page draws: the character's first page over the statbox, any other page of it, a note's among them, under

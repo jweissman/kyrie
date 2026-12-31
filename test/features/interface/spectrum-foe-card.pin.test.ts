@@ -2,6 +2,7 @@ import { describe, expect, it } from 'bun:test';
 import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { ZxField } from '../../../web/reader/spectrum/zx-field';
+import { ZxFighters } from '../../../web/reader/spectrum/zx-fighter';
 import { ZxGrids } from '../../../web/reader/spectrum/zx-grid';
 import { ZxSprite } from '../../../web/reader/spectrum/zx-sprite';
 import { ZxStand } from '../../../web/reader/spectrum/zx-stand';
@@ -72,6 +73,24 @@ describe('Interface › The Spectrum\'s foes', () => {
       expect([made.length, new Set(made).size]).toEqual([width * height, 2]);
     }
   });
+  // One of a calling with no small figure is drawn from their sitter: filled, each had been the same head and
+  // shoulders.
+  it('tells a sitter by their own light and dark, whether they are dark or pale', () => {
+    const rgba = (tone: number) => tone < 0 ? [0, 0, 0, 0] : [tone, tone, tone, 255];
+    const of = (tones: number[]) => ZxSprite.shaded(Uint8Array.from(tones.flatMap(rgba)), tones.length);
+    expect([...of([-1, 10, 20, 30, 40, 50])]).toEqual([0, 0, 0, 1, 1, 1]);
+    expect([...of([-1, 210, 220, 230, 240, 250])]).toEqual([0, 0, 0, 1, 1, 1]);
+  });
+  // Six at once had "bleeding 1, armor" cut through its middle by the next foe's name.
+  it('says what a foe is under in the lines there are, whole', () => {
+    const of = (marks: string[], letters: number, lines: number) => ZxFighters.under(marks, { letters, lines });
+    expect(of(['bleeding 1', 'armor shred 1'], 26, 1)).toEqual(['bleeding 1, armor shred 1']);
+    expect(of(['stunned 1', 'prone 1'], 11, 2)).toEqual(['stunned 1', 'prone 1']);
+    expect(of(['bleeding 1', 'armor shred 1'], 11, 2)).toEqual(['bleeding', 'armor shred']);
+    expect(of(['bleeding 1', 'armor shred 1'], 10, 2)).toEqual(['bleeding', 'armor shr…']);
+    expect(of(['bleeding 1', 'prone 1', 'stunned 1'], 11, 2)).toEqual(['bleeding', 'and 2 more']);
+    expect(of(['bleeding 1', 'armor shred 1'], 11, 1)).toEqual(['bleeding…']);
+  });
   // At 1280 by 800 the foes had twelve rows of cells and the telling seven; at 390 by 844 fourteen, and the telling
   // six and the actions nine.
   it('leave the room they had to the telling and the rows', () => {
@@ -81,13 +100,15 @@ describe('Interface › The Spectrum\'s foes', () => {
     expect([phone.foes.height, phone.actions.height, phone.log.height]).toEqual([9, 11, 9]);
   });
   it('are each a figure with its name, whom it goes for and how hurt it is, one who is down near no act', () => {
-    const foe = { value: 'hurt', bar: 0.5, marks: [] }, grid = ZxGrids.of(1280, 800, 1);
+    const foe = { value: '', hurt: 'hurt', bar: 0.5, marks: [] }, grid = ZxGrids.of(1280, 800, 1);
     const html = renderToStaticMarkup(createElement(ZxField.View, { grid, children: null, field: { log: [], foes: [
-      { ...foe, id: 'rat', name: 'the rat', sprite: 'paintings/animals/rat.webp', at: 'you', ready: 6 },
-      { ...foe, id: 'nab', name: 'Nab', sprite: 'pcs/nab.webp', face: [.5, .3], down: true, ready: 8 }] } }));
+      { ...foe, id: 'rat', name: 'the rat', sprite: 'paintings/animals/rat.webp', at: 'you' },
+      { ...foe, id: 'nab', name: 'Nab', sprite: 'pcs/nab.webp', face: [.5, .3], value: 'down', bar: undefined, down: true }] } }));
     expect(html.match(/<canvas class="zx-sprite" width="32" height="36"/g)).toHaveLength(2);
-    expect(html).toMatch(/the rat<\/span><span class="zx-foe-means">.*?you<.*?width:50%.*?>hurt</);
-    expect(html.match(/<i class="zx-ready" style="width:75%"/g)).toHaveLength(1);
-    expect(html).not.toContain('class="zx-ready" style="width:100%"');
+    expect(html).toMatch(new RegExp('the rat</span><span class="zx-foe-means">.*?you<.*?aria-label="hurt">'
+      + '<i class="zx-left" style="width:50%"'));
+    // How hurt it is, once to the eye: the bar, its word a reader's; who is down has a word and no bar (DR-631).
+    expect(html.match(/class="zx-foe-bar"/g)).toHaveLength(1);
+    expect(html.replace(/<[^>]*>/g, ' ')).not.toMatch(/\bhurt\b/);
   });
 });
