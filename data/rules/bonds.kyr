@@ -126,8 +126,9 @@ Module world_bonds "Standing with people, and what each of them values" {
   }
   // A trouble somebody knows of (bringsUp): they bring it up unasked, once, to a company that comes in where they are or
   // crosses the green by their door (OR-11113): bringingUp, which the trouble's own rule answers in their words, teaching
-  // it (`Rule … when bringingUp(?who, trouble) says "…" teaches trouble`). A second is brought up no sooner than two days
-  // after (broughtUpNext, the clock's); and nobody brings up anything whose tongue is held. The day, and whether anybody
+  // it (`Rule … when bringingUp(?who, trouble) says "…" teaches trouble`). A second is brought up no sooner than the next
+  // day (broughtUpNext, the clock's): at two days, three led lives of four came home past the innkeeper with his word
+  // unsaid (OR-14070); and nobody brings up anything whose tongue is held. The day, and whether anybody
   // with a trouble is near at all, are asked first, of no variable, so that a move elsewhere asks the rest of nothing.
   Relation bringsUp(group, fact). Relation bringingUp(group, fact).
   Measure broughtUpNext(clock).
@@ -139,14 +140,14 @@ Module world_bonds "Standing with people, and what each of them values" {
   Rule brings_up when day(clock) >= broughtUpNext(clock) and troubleNear() and company(?c) and at(?c, ?q)
     and bringsUp(?g, ?f) and at(?g, ?q) and wouldBringUp(?g, ?f, ?c)
     says "{?g} calls you over." {
-    Assert bringingUp(?g, ?f). Set broughtUpNext(clock) to day(clock) + 2.
+    Assert bringingUp(?g, ?f). Set broughtUpNext(clock) to day(clock) + 1.
   }
   // Somebody not here to be seen says where they call from: Aiden had spoken on the landing, and stood nowhere on the
   // page (impatient-presser-v3-10, P112; OR-13157).
   Rule brings_up_near when day(clock) >= broughtUpNext(clock) and troubleNear() and company(?c) and at(?c, ?q)
     and bringsUp(?g, ?f) and inCall(?g, ?q) and not at(?g, ?q) and wouldBringUp(?g, ?f, ?c)
     says "{?g} calls you over from the door." {
-    Assert bringingUp(?g, ?f). Set broughtUpNext(clock) to day(clock) + 2.
+    Assert bringingUp(?g, ?f). Set broughtUpNext(clock) to day(clock) + 1.
   }
   // A favour (OR-11135; DR-397): what somebody who goes with the company asks of it, once: a brick of the library
   // staged where the company stands (data/generation/scenes/fellows.kyrt), wanted by a watch (favourBy), somebody the

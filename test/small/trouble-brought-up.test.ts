@@ -55,10 +55,10 @@ describe('a trouble somebody knows of', () => {
     const facts = (relation: string) => t.campaign.world.related(relation, 'party')
       .filter(r => r.args.includes('t__mill_told')).map(r => r.args);
     expect([facts('toldBy'), facts('witnessed')]).toEqual([[['party', 't__ned', 't__mill_told']], []]);
-    // One at a time: a second no sooner than two days after.
-    await t.play('==day 2 12:00');
+    // One at a time: a second no sooner than the next day.
+    await t.play('==day 1 20:00');
     expect(Troubled.knows(t)).toEqual(['mill']);
-    await t.play('==day 3 12:00');
+    await t.play('==day 2 12:00');
     expect(Troubled.knows(t)).toEqual(['mill', 'hut']);
   });
   // Who called is told with what they had to say, whatever else there is to tell where the company comes: home to the

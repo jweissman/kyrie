@@ -10,13 +10,16 @@ Module year_uncut "The year not cut" {
   Entity word: fact "a promise".
 
   Relation came(group) private. Relation from(group, place) private. Relation answered(group) private. Relation cut(fact) private. Relation open(fact) private. Relation cutByTwo(fact) private.
-  Relation ourWord(group) private. Relation kept(group) private. Relation broke(group) private. Relation spoke(group) private. Measure homeBy(group) private. Measure lastNight(group) private.
+  Relation ourWord(group) private. Relation kept(group) private. Relation broke(group) private. Relation spoke(group) private. Measure homeBy(group) private. Measure wentHome(group) private. Measure lastNight(group) private.
   Query to_be_had(g: group) means able(g) and not asleep(g) and not hostile(g, party).
 
   // ── By her name ────────────────────────────────────────────────────────────────────────────────────────────────
   Observe names at home as fixture when not cut(word) and not cutByTwo(word) "The keepers of the church are cut in the wall here, one under another, each with two years. The last has one year, and a space.".
   Rule comes when not came(owed) and at(owed, ?from) and able(owed) { Assert came(owed). Assert from(owed, ?from). Assert at(owed, home). Set homeBy(owed) to watch(clock) + 36. }
-  Rule goes_home when came(owed) and from(owed, ?from) and at(owed, home) and not at(party, home) and (answered(party) or watch(clock) >= homeBy(owed)) { Assert at(owed, ?from). }
+  Rule goes_home when came(owed) and from(owed, ?from) and at(owed, home) and not at(party, home) and (answered(party) or watch(clock) >= homeBy(owed)) { Assert at(owed, ?from). Set wentHome(owed) to day(clock). }
+  // Not answered, she comes down again the next morning, and each after it, for as long as the word is owed: come once for
+  // six hours, she had gone before a company that was below came up by her, and was in no place it went again (OR-14072).
+  Rule comes_again when came(owed) and not answered(party) and stillOwed(word) and day(clock) > wentHome(owed) and not dark() and from(owed, ?from) and at(owed, ?from) and able(owed) and not at(party, home) and not at(party, ?from) { Assert at(owed, home). Set homeBy(owed) to watch(clock) + 36. }
   Entity stands: fact "{owed} stands in {home} with a chisel, before a name that wants a year.".
   Rule finds_her when at(party, home) and at(owed, home) and not knows(party, stands) says "{owed} has a hand flat on the wall and a chisel in the other. 'My mother,' says {owed}. 'It wants a year. I have come down three times to cut it.'" said by owed teaches stands { }
   Objective hear when knows(party, stands) and at(owed, home) and stillOwed(word) until answered(party) toward owed "Answer {owed}.".

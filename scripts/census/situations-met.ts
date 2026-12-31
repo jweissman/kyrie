@@ -1,7 +1,9 @@
 import { readdirSync, readFileSync } from 'node:fs';
+import { Earned } from 'kyr-lang';
 import type { Campaign } from '../../src/campaign/campaign';
 import { Crossing } from '../../src/campaign/crossing';
 import type { BundleRequest } from '../../src/campaign/module-bundle';
+import { HexBoundary } from '../../src/hex-boundary';
 import { InstalledBy } from '../../src/installed-by';
 import type { CampaignEvent } from '../../src/record';
 import type { Glanced } from '../../test/support/glanced';
@@ -9,8 +11,10 @@ import type { Glanced } from '../../test/support/glanced';
 // What a life has to do with each situation of the library (data/situations) that is in its world, and when it came to
 // each (the move): how far it got, and so what kept it out (OR-13850). In their order:
 //   here    in the world, or staged and waiting for something;
-//   near    there and back in a day's walk: its people, its places, or whoever and whatever it was given;
-//   said    told of (a perception of its own), an aim of it held, or somebody of it standing where the company stands;
+//   near    there and back in a day's walk: its people, its places, or whoever and whatever it was given; and not over
+//           the edge of the company's own hex before it has the map, which nothing crosses (DR-409, OR-14073);
+//   said    told of (a perception of its own, or the word that the country keeps of it, {e}_told in chains.kyrt:
+//           OR-14073), an aim of it held, or somebody of it standing where the company stands;
 //   shown   an act of its own in a row the page leads with, or in one of the four;
 //   led     the first of those rows;
 //   done    an act its author wrote was done, by whichever row it was taken; or a fight with those it brought.
@@ -54,9 +58,11 @@ export class SituationsMet {
   // The page as the life has it before its move.
   page(n: number, { glance: g, screen }: Pick<Glanced, 'glance' | 'screen'>): void {
     this.installed();
+    const told = this.told();
     for (const [id, of, asked] of this.placed()) {
       this.mark(of, 'here', n);
-      if (this.reached[of]!.near === undefined && this.near(id, asked)) { this.mark(of, 'near', n); }
+      if (this.reached[of]!.near === undefined && this.near(this.places(id, asked))) { this.mark(of, 'near', n); }
+      if (told.some(t => id.startsWith(t))) { this.mark(of, 'said', n); }
     }
     const said = [...(screen.aims ?? []).map(a => a.id), ...screen.people.map(p => p.id)];
     this.each(said, of => this.mark(of, 'said', n));
@@ -104,15 +110,25 @@ export class SituationsMet {
   private static bundled({ bundle }: Pick<BundleRequest, 'bundle'>): string | undefined {
     return /situations\/([\w-]+)\//.exec(bundle)?.[1];
   }
-  private near(id: string, asked?: BundleRequest): boolean {
-    const { module, world, installations } = this.campaign, here = world.one('at', 'party');
+  // Whom the country has told the company of, as the stories staged about them are named: {e}_told, and {e}_heifer.
+  private told(): string[] {
+    return this.campaign.world.related('knows', 'party').flatMap(({ args: [, fact] }) =>
+      /_told$/.test(fact!) ? [fact!.replace(/_told$/, '').replaceAll('_', '')] : []);
+  }
+  private places(id: string, asked?: BundleRequest): string[] {
+    const { module, world, installations } = this.campaign;
     const mine = asked ? [] : module.entities.filter(e => InstalledBy.of(e) === id).map(e => e.id);
     const given = asked ? Object.values(asked.imports ?? {}).flatMap(v => {
       const [of, name] = v.split('.') as [string, string];
       return installations.find(m => m.id === of)?.exports[name] ?? [];
     }) : installations.find(m => m.id === id)?.roles?.map(r => r.entity) ?? [];
-    const places = [...mine, ...given].filter(e => e !== 'party').flatMap(e => world.one('at', e) ?? e);
-    const far = here && Crossing.hexes(module, here, places);
+    return [...mine, ...given].filter(e => e !== 'party').flatMap(e => world.one('at', e) ?? e);
+  }
+  private near(places: readonly string[]): boolean {
+    const { module, world } = this.campaign, here = world.one('at', 'party');
+    const mapped = !module.charts || Earned.of(world, 'party').includes('the_map'), home = here && HexBoundary.hex(module, here);
+    const open = mapped || !home ? places : places.filter(p => [undefined, home].includes(HexBoundary.hex(module, p)));
+    const far = here && Crossing.hexes(module, here, open);
     return typeof far === 'number' && far <= SituationsMet.day;
   }
   // The installations named in what a row holds: its command, and the acts within it.

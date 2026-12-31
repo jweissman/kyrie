@@ -237,7 +237,7 @@ Feature: Situations of participants, circumstances, interests, tensions and ways
     In: a trouble somebody knows of
     Test: is called across the green to a company that comes in, unasked, with the row that takes it up
 
-  Scenario: Troubles are brought up one at a time, a second no sooner than two days after (OR-11113)
+  Scenario: Troubles are brought up one at a time, a second no sooner than the next day (OR-11113, OR-14070)
     Spec: test/small/trouble-brought-up.test.ts
     In: a trouble somebody knows of
     Test: is called across the green to a company that comes in, unasked, with the row that takes it up
@@ -311,7 +311,10 @@ Feature: Situations of participants, circumstances, interests, tensions and ways
       median of the second, none on that night, is one or more, and rises. The census counts by the act done since the
       evening of 30 December. Four lives read a page at a time that evening: of 57 stories in their worlds 16 were never
       near, 25 near and not said, 5 said with no row, 6 with a row and never led to, 2 led to and not gone through with,
-      and 3 acted in, 0.5 at the median. Left: a kept value, from the first night read so
+      and 3 acted in, 0.5 at the median. Read again on 31 December, with why each was never said
+      (doc/design/2026-12-31-stories-near-and-never-said.md): of 68 stories 31 were near by distance and not said, 21 of them past
+      the edge of the first hex; with three mends (OR-14070 to OR-14072) and the census put right (OR-14073), 22 are
+      said, 5 are near and not said, and a life acts in 2 at the median. Left: a kept value, from the first night read so
     Status: open (30 Dec)
     When: M22-beta, World
 
@@ -319,6 +322,50 @@ Feature: Situations of participants, circumstances, interests, tensions and ways
     Spec: test/situations-met.test.ts
     In: what a life has to do with the library's situations
     Test: counts one acted in by a row the page did not lead with, and not one gone by
+
+  @OR-14070 @P2 @defect
+  Scenario: A second trouble is brought up the next day, and not two days after
+    Wanted: in three led lives of three the innkeeper had the porter's house to tell of, and the company in the room, and
+      did not say it, since somebody had brought up another trouble within two days | the reading of 31 December
+      (doc/design/2026-12-31-stories-near-and-never-said.md, OR-13850)
+    Spec: test/small/trouble-brought-up.test.ts
+    In: a trouble somebody knows of
+    Test: is called across the green to a company that comes in, unasked, with the row that takes it up
+    Status: closed (31 Dec, unsaid-1231): broughtUpNext is the day after (data/rules/bonds.kyr). Led again, all three are
+      told of it
+    When: M22-beta, World
+
+  @OR-14071 @P2 @defect
+  Scenario: The room of glass is spoken of in the village by whoever has the field
+    Wanted: s0's warrior went down by the woods and came up under the church, and nobody ever said that a room of glass
+      stood in the field: only a company that passed the field's edge could learn of it | the reading of 31 December (OR-13850)
+    Spec: test/features/world/the-room-in-the-barley.pin.test.ts
+    In: the room in the barley
+    Test: on s0, is spoken of in the village to a company that never went by the field
+    Status: closed (31 Dec, unsaid-1231): once it has fallen, the one whose field it is and the one who buys the drawings
+      each have it to bring up (bringsUp), and the field is an aim
+    When: M22-beta, World
+
+  @OR-14072 @P2 @defect
+  Scenario: Whoever has come to cut the year comes again the next day, for as long as it is owed
+    Wanted: s4's mage was below for the six hours that she stood at the wall, and she never came again | the reading of 31
+      December (OR-13850)
+    Spec: test/year-uncut.test.ts
+    In: the year not cut
+    Test: is asked for as long as it is owed: she goes home of an evening, and comes down again the next day
+    Status: closed (31 Dec, unsaid-1231): data/situations/year-uncut (comes_again)
+    When: M22-beta, World
+
+  @OR-14073 @P2 @defect
+  Scenario: The census calls no story near that the company cannot come to, and misses none that it was told of
+    Wanted: of 31 stories read as near and never said, 21 lay past the edge of the first hex, which nothing crosses before the
+      map is had (DR-409), and two had been told by the country's own word for them | the reading of 31 December (OR-13850)
+    Spec: test/features/world/the-room-in-the-barley.pin.test.ts
+    In: the room in the barley
+    Test: is near by the census, where a story past the edge of the first hex is not until the map is had
+    Status: closed (31 Dec, unsaid-1231): scripts/census/situations-met.ts. The counts of near fall from this night on, and
+      are not to be set beside those of the nights before
+    When: M22-beta, Instruments
 
   @OR-13851 @P1 @defect
   Scenario: Whoever is here with a story the company holds is turned to before the page leads it on

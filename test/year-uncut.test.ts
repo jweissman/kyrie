@@ -50,6 +50,18 @@ describe('the year not cut', () => {
     await t.play(...GraveTable.up, 'healer');
     expect([t.where(GraveTable.healer), t.journey.latest.includes('I laid one plate')]).toEqual(['t__v_taproom', true]);
   });
+  it('is asked for as long as it is owed: she goes home of an evening, and comes down again the next day', async () => {
+    const t = await GraveTable.start(`Stage u "u" of year-uncut at v_crypt_vault {
+      far bound to road. giver bound to v_smith. owed bound to v_innkeeper. word bound to v_word. }`);
+    expect(t.where(GraveTable.healer)).toBe('t__v_crypt_vault');
+    await t.play('Wait until dark');
+    expect(t.where(GraveTable.healer)).toBe('t__v_taproom');
+    await t.play('Wait until first light', ...GraveTable.down);
+    expect(t.where(GraveTable.healer)).toBe('t__v_crypt_vault');
+    await t.play('Light a torch', 'Hear Ede Marl out', 'Say to cut the year', ...GraveTable.up);
+    for (let n = 0; n < 2; n++) { await t.play('Wait until dark', 'Wait until first light'); }
+    expect(t.where(GraveTable.healer)).toBe('t__v_taproom');
+  });
   it('left open, keeps him owing; and told by the company, he is let off, and she knows who told', async () => {
     const t = await heard('Say to leave it open');
     expect([owes(t), t.journey.seen().includes('A candle has been set on the floor')]).toEqual([true, true]);

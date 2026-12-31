@@ -90,8 +90,8 @@ class Wild {
     const go = () => (ScreenModel.build(s.campaign).aims ?? []).filter(a => a.id === `region__${keeper}_go`).map(a => a.text);
     expect([knows(), go()]).toEqual([false, []]);
     const near = await Wild.inTown(t, keeper);
-    // (One of them may know of two such: the second is said two days after the first.)
-    if (!knows()) { await t.play('==day 3 12:00'); }
+    // (One of them may know of two such: the second is said the day after the first.)
+    if (!knows()) { await t.play('==day 2 12:00'); }
     expect([knows(), go().join(' ').includes(who)]).toEqual([true, true]);
     expect(t.latest).toContain(near);
     // (A small pleasure of the town may have come in, where they are told: OR-11379.)

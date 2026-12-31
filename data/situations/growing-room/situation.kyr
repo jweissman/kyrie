@@ -41,7 +41,17 @@ Module growing_room "A room that grows" {
   // Not there on the way down, there on the way back: the first return meets it, and nothing is changed for a life
   // that has not yet been below.
   Relation landed(entity).
-  Rule falls when been(party, deep) and not landed(glass_room) and not at(party, edge) { Assert landed(glass_room). }
+  // Whoever has the field, and whoever buys the drawings, bring it up then to a company that has not asked (bonds.kyr's
+  // bringsUp): one that goes down and comes up by another way is never at the field's edge, and it had stood there with
+  // nobody saying so (OR-14071).
+  Rule falls when been(party, deep) and not landed(glass_room) and not at(party, edge) {
+    Assert landed(glass_room). Assert bringsUp(farm, glass_seen). Assert bringsUp(buyer, glass_seen).
+  }
+  Initially Assert leadsTo(glass_seen, field).
+  Rule says_so when bringingUp(?who, glass_seen)
+    says "'There is a room of green glass in {field},' says {?who}. 'It was not there when you went down, and nobody heard it fall.'"
+    teaches glass_seen { Assert toldBy(party, ?who, glass_seen). Retract bringingUp(?who, glass_seen). }
+  Objective go_see when knows(party, glass_seen) and not been(party, field) toward field "See the room of glass in {field}.".
 
   // ── The law: it grows while nobody looks at it ─────────────────────────────────────────────────────────────────
   // Looked at from the field's edge, from the field or from inside, it holds still. Left unlooked at for four hours
