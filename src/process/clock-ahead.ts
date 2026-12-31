@@ -1,5 +1,5 @@
-import { type Call, type Change, type Module, type Predicate, type World, type Way, type WorldRule, Bearing,
-  ModuleWriter, QueryIndex } from 'kyr-lang';
+import { type Call, type Change, type Module, type Predicate, type World, type Way, type WorldRule, type Kept,
+  Bearing, KeptReading, ModuleWriter, QueryIndex } from 'kyr-lang';
 import { FictionalTime, type Night } from '../time/fictional-time';
 import { Bringing } from './bringing';
 import { ProcessMemo } from './process-memo';
@@ -9,6 +9,10 @@ import { Writers } from './writers';
 
 // The rules that turn something as time goes by, in their module's order, and whether any of them reads the clock.
 interface Turning { rules: readonly WorldRule[]; clocked: boolean }
+// What is waited for, and the parts of it that time is to turn (ClockAhead.first).
+interface Turned { want: Predicate; turned: readonly Predicate[] }
+// The rules found not to hold as a world is run on, each with what it read.
+type Idle = Map<WorldRule, Kept<boolean>>;
 
 // What time alone brings, nobody doing anything (OR-11706). A story keeps its own count of days (Wrayford's, one more
 // at each dawn since the company came; the Lull's week, which turns at midnight), and an aim that waited on that count
@@ -27,6 +31,26 @@ export class ClockAhead {
     number | undefined {
     for (const { at, ahead } of this.hours(source, turned, days)) { if (wants.some(p => ahead.test(p))) { return at; } }
     return undefined;
+  }
+  // The first watch from now, before another (by), at which any of these holds, each found as `first` finds it: those
+  // that the same rules turn, in one run of them, the fewest rules first, and none run past the soonest found. Six
+  // ways a story could end, each an act that waits for the hour, had each run its seven hundred rules on for fourteen
+  // days: a company's first page at its first inn, eight seconds (OR-13904).
+  static soonest(source: ProcessSource, asks: readonly Turned[], by = Infinity): number | undefined {
+    const runs: { rules: readonly WorldRule[]; asks: Turned[] }[] = [];
+    for (const ask of asks) {
+      const { rules, clocked } = this.turning(source, ask.turned);
+      const same = runs.find(r => r.rules.length === rules.length && r.rules.every((x, i) => x === rules[i]));
+      if (clocked && same) { same.asks.push(ask); } else if (clocked) { runs.push({ rules, asks: [ask] }); }
+    }
+    let soonest = by;
+    for (const run of runs.sort((a, b) => a.rules.length - b.rules.length)) {
+      for (const { at, ahead } of this.hours(source, run.asks[0]!.turned, this.days)) {
+        if (at >= soonest) { break; }
+        if (run.asks.some(({ want }) => ahead.test(want))) { soonest = at; break; }
+      }
+    }
+    return soonest < by ? soonest : undefined;
   }
   // The first watch before another (by) at which all of one of these hold, read no further than that; none where it
   // comes with the first hours of the morning and holds there still: a day or a light waited for is what the night is
@@ -72,9 +96,10 @@ export class ClockAhead {
     if (!clocked) { return; }
     const now = world.number(ModuleWriter.call('watch', 'clock')), night = this.night(world, now);
     const last = now + days * 24 * this.hour;
+    const idle: Idle = new Map();
     let ahead = world;
     for (let at = (Math.floor(now / step) + 1) * step; at <= last; at += step) {
-      ahead = this.passed(ahead.apply(this.set(module, at, night)), rules, step);
+      ahead = this.passed(ahead.apply(this.set(module, at, night)), rules, { watches: step, idle });
       yield { at, ahead };
     }
   }
@@ -116,14 +141,23 @@ export class ClockAhead {
   }
   // Whether time turns anything a condition asks.
   static turns(at: ProcessSource, p: Predicate): boolean { return this.turning(at, [p]).clocked; }
-  // An hour's rules, asked again while they write, as the hour's watches ask them.
-  private static passed(world: World, rules: readonly WorldRule[], watches: number): World {
+  // An hour's rules, asked again while they write, as the hour's watches ask them; one that did not hold, only once
+  // something it read is written.
+  private static passed(world: World, rules: readonly WorldRule[], { watches, idle }: { watches: number; idle: Idle }):
+    World {
     let next = world;
     for (let watch = 0, was; watch < watches && was !== next; watch++) {
       was = next;
-      for (const r of rules) { if (next.test(r.when)) { next = next.apply(r.effects); } }
+      for (const r of rules) { if (this.fires(next, r, idle)) { next = next.apply(r.effects); } }
     }
     return next;
+  }
+  private static fires(world: World, rule: WorldRule, idle: Idle): boolean {
+    const had = idle.get(rule);
+    if (had && KeptReading.holds(world, had)) { return false; }
+    const { value, kept } = KeptReading.read(world, () => world.test(rule.when));
+    if (value || !kept) { idle.delete(rule); } else { idle.set(rule, kept); }
+    return value;
   }
   // The rules that move what these ask, what those rules ask, and so on back; but not back through where the company
   // is or what is in its purse, which every road and every reward of every story moves. One evening of the Lull's had

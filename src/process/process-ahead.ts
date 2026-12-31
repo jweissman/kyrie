@@ -20,8 +20,8 @@ interface Ends { of: readonly Predicate[]; acts: readonly Operator[]; dated: boo
 export class ProcessAhead {
   static of(at: ProcessSource, of: Objective): number | undefined {
     const ends = this.ending(at, of);
-    const now = [this.alone(at, ends), this.allowed(at, ends)].filter(x => x !== undefined);
-    return now.sort((a, b) => a - b)[0];
+    const alone = this.alone(at, ends);
+    return this.allowed(at, ends, alone) ?? alone;
   }
   private static ending(at: ProcessSource, of: Objective): Ends {
     return ProcessMemo.of(at.module, `ends|${of.id}|${at.playerActor}`, () => this.ends(at, KyrObjectives.ending(of)));
@@ -49,13 +49,12 @@ export class ProcessAhead {
     return ends.dated ? ClockAhead.first(at, ends.of.filter(p => ClockAhead.turns(at, p))) : undefined;
   }
   // An act that would end it, or bring its end nearer, done where the company stands but for the hour; never for
-  // someone who is not there yet, whose hours the company may not know.
-  private static allowed(at: ProcessSource, ends: Ends): number | undefined {
-    const hours = this.done(at, ends).flatMap(as => {
-      const not = ProcessNeeds.parts(at.module, as).filter(p => !at.world.test(p));
-      return not.length && this.timed(at, not) ? ClockAhead.first(at, [as], not) ?? [] : [];
-    });
-    return hours.sort((a, b) => a - b)[0];
+  // someone who is not there yet, whose hours the company may not know. by: none that comes no sooner than this.
+  private static allowed(at: ProcessSource, ends: Ends, by: number | undefined): number | undefined {
+    return ClockAhead.soonest(at, this.done(at, ends).flatMap(want => {
+      const turned = ProcessNeeds.parts(at.module, want).filter(p => !at.world.test(p));
+      return turned.length && this.timed(at, turned) ? [{ want, turned }] : [];
+    }), by);
   }
   // What each act that would end it asks, done by the company, and where it stands.
   private static done(at: ProcessSource, ends: Ends): Predicate[] {
