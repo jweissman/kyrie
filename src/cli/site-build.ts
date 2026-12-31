@@ -68,7 +68,7 @@ export class SiteBuild {
     // Its catalog's abilities each lowered and found sound here, once, and not by each page (CanonRuntime.built,
     // BattleRoll.built).
     BattleRoll.whole();
-    const files = dirs.length ? JSON.stringify(await AssetCatalog.files(this.root, ['data', ...dirs]))
+    const files = dirs.length ? AssetCatalog.packed(await AssetCatalog.files(this.root, ['data', ...dirs]))
       : await readFile(join(this.root, 'web/bundles.generated.json'), 'utf8');
     const result = await Bun.build({ entrypoints: [join(this.root, 'web/engine/engine-worker.ts')], target: 'browser',
       format: 'iife', minify, plugins: SiteBuild.engines,

@@ -1,4 +1,4 @@
-import bundled from './bundles.generated.json';
+import { BundledFiles } from './bundled-files';
 import { AuthoredTexts } from './engine/authored-texts';
 import type { BundleSource } from '../src/campaign/bundle-source';
 import type { WorldChoice } from '../src/creation/first-choice';
@@ -103,7 +103,7 @@ export class Scenarios {
   // The authored files as the site's build found them, by the same repo-relative paths the CLI reads: in the process as
   // it begins, but in the site's own engine, which is built without them (ScriptText.apart) and fetches them, or is
   // given them by a page opened from its file.
-  static texts = new AuthoredTexts((bundled as Record<string, string> | undefined)
+  static texts = new AuthoredTexts(BundledFiles.bytes()
     ?? (globalThis as unknown as Record<string, Record<string, string> | undefined>)[AuthoredTexts.named]);
   static source(): BundleSource { return Scenarios.texts; }
 }

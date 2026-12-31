@@ -1,6 +1,7 @@
 import { readdir, readFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { HeadsFile } from '../campaign/heads-file';
+import { PackedLines } from '../../web/engine/packed-lines';
 import { AtomicFile } from './atomic-file';
 
 // The authored files a campaign reads through its bundle source, for the browser. The catalogs are imported by the
@@ -26,8 +27,12 @@ export class AssetCatalog {
     }
     return files;
   }
+  // A file to a line, so that a page reads one without the rest (PackedLines).
+  static packed(files: Record<string, string>): string {
+    return PackedLines.written(Object.entries(files).map(([path, text]) => [path, JSON.stringify(text)]));
+  }
   static async write(root: string) {
-    await AtomicFile.write(join(root, 'web/bundles.generated.json'), JSON.stringify(await this.files(root)));
+    await AtomicFile.write(join(root, 'web/bundles.generated.json'), this.packed(await this.files(root)));
     await AtomicFile.write(join(root, this.heads), JSON.stringify(new HeadsFile(root).read() ?? ''));
   }
 }

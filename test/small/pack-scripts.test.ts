@@ -3,7 +3,7 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { Caches, ParseCache, SceneScript, TextHash, type Module, type ParseStorage } from 'kyr-lang';
 import { ParseRecord } from '../../src/cli/parse-record';
-import { PackedParses } from '../../web/engine/packed-parses';
+import { PackedLines } from '../../web/engine/packed-lines';
 import { ParsePack } from '../../web/engine/parse-pack';
 
 // The scripts the site's build read, given to an engine that reads the same files from its disk (the gate's start,
@@ -20,7 +20,7 @@ describe('the parses the page ships', () => {
   const packed = () => {
     const record = new ParseRecord();
     during(record, () => SceneScript.read(text, file));
-    return PackedParses.of(PackedParses.written([...record.kept].map(([key, made]) => [TextHash.of(key), made])));
+    return PackedLines.of<Module>(PackedLines.written([...record.kept].map(([key, made]) => [TextHash.of(key), made])));
   };
   it('hold a script by its file wherever the tree stands, and hand it back by the reader\'s own name', () => {
     const root = process.cwd(), whole = join(root, file), pack = packed();
@@ -37,13 +37,13 @@ describe('the parses the page ships', () => {
   // after the process has let go what it had read, as its caches' budget lets it.
   it('are read again by whoever asks again, each the asker\'s own, and none is held once it is read', () => {
     const module = (id: string) => ({ id, title: 'the “ford”, by Nûrnellë\n' }) as unknown as Module;
-    const pack = PackedParses.of(PackedParses.written(['a', 'b'].map(id => [`${id}.1`, JSON.stringify(module(id))])));
+    const pack = PackedLines.of<Module>(PackedLines.written(['a', 'b'].map(id => [`${id}.1`, JSON.stringify(module(id))])));
     expect([pack.size, pack.get('c.1')]).toEqual([2, undefined]);
     for (const id of ['a', 'b']) {
       const first = pack.get(`${id}.1`), again = pack.get(`${id}.1`);
       expect([first, again]).toEqual([module(id), module(id)]);
       expect(again).not.toBe(first);
     }
-    expect(() => PackedParses.of('{"a.1":{}}')).toThrow('not the packed parses');
+    expect(() => PackedLines.of<Module>('{"a.1":{}}')).toThrow('not packed by the line');
   });
 });

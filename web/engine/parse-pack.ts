@@ -1,7 +1,7 @@
 import { ParseCache, TextHash, type Module, type ParseStorage } from 'kyr-lang';
 import type { SnapshotStore } from '../../src/session/start-snapshots';
 import { Scenarios } from '../scenarios';
-import { PackedParses } from './packed-parses';
+import { PackedLines } from './packed-lines';
 
 // The parses every new world asks for, made as the site was built (scripts/site-snapshots.ts, OR-1138): the shared
 // rules, the kits and situations as written, the shapes of their templates, which a page's engine had parsed afresh at
@@ -11,7 +11,7 @@ import { PackedParses } from './packed-parses';
 // start taken up from a world made ahead reads none of it, and waits for none of it (OR-13225).
 export class ParsePack implements ParseStorage {
   // A store that asks the pack after another (the browser's own), and writes only to that one.
-  constructor(private readonly store: ParseStorage | undefined, private readonly pack: Pick<PackedParses, 'get'>) {}
+  constructor(private readonly store: ParseStorage | undefined, private readonly pack: Pick<PackedLines<Module>, 'get'>) {}
   get(key: string): Module | undefined { return this.store?.get(key) ?? this.pack.get(TextHash.of(key)); }
   set(key: string, module: Module): void { this.store?.set(key, module); }
   // A script is kept by its file's path within the root (KeptFiles), as the page's build names its files. A process
@@ -42,7 +42,7 @@ export class ParsePack implements ParseStorage {
   static ready(): Promise<void> {
     this.read ??= this.fetch().then(text => {
       if (!text) { return; }
-      ParseCache.store = new ParsePack(ParseCache.store, PackedParses.of(text));
+      ParseCache.store = new ParsePack(ParseCache.store, PackedLines.of<Module>(text));
       // The text let go: what is asked of the pack from now on is read of its bytes.
       this.text = Promise.resolve(undefined);
     }).catch(() => undefined);

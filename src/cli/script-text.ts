@@ -17,11 +17,11 @@ export class ScriptText {
         ? { contents: `export default /* @__PURE__ */ JSON.parse(${JSON.stringify(json)});`, loader: 'js' } : undefined;
     });
   }
-  // For the bundler: the authored files are no part of the engine's script (web/bundles.generated.json), which has none
+  // For the bundler: the authored files are no part of the engine's script (web/bundled-files.ts), which has none
   // (Scenarios.texts) until their own is read in.
   static apart(this: void, build: PluginBuilder) {
-    build.onLoad({ filter: /bundles\.generated\.json$/ },
-      () => ({ contents: 'export default undefined;', loader: 'js' }));
+    build.onLoad({ filter: /[\\/]bundled-files\.ts$/ },
+      () => ({ contents: 'export class BundledFiles { static bytes() { return undefined; } }', loader: 'js' }));
   }
   // Every letter past ASCII written by its number, as a script may write it in a string, a pattern or a name; but not
   // in a template told raw, where the number would be read as it stands.

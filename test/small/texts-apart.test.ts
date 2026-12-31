@@ -1,5 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it } from 'bun:test';
 import fantasy from '../../data/rules/fantasy.kyr' with { type: 'text' };
+import { AssetCatalog } from '../../src/cli/asset-catalog';
 import { ScriptText } from '../../src/cli/script-text';
 import { SiteBuild } from '../../src/cli/site-build';
 import type { PlaySession } from '../../src/session/play-session';
@@ -22,7 +23,8 @@ const apart = (...answers: (() => Promise<string>)[]) => {
     return (answers[asked.length - 1] ?? (() => new Promise<string>(() => undefined)))();
   }) };
 };
-const script = (files: Record<string, string>) => () => Promise.resolve(AuthoredTexts.script(JSON.stringify(files)));
+const script = (files: Record<string, string>) => () =>
+  Promise.resolve(AuthoredTexts.script(AssetCatalog.packed(files)));
 
 describe('the authored files\' texts, apart from the engine\'s script', () => {
   it('are no part of what the engine is built of', async () => {
@@ -35,7 +37,7 @@ describe('the authored files\' texts, apart from the engine\'s script', () => {
       (0, eval)(engine);
       expect(scope.given!.held).toBe(false);
       // Begun by a page opened from its file, which read them in beside it.
-      (0, eval)(ScriptText.plain(AuthoredTexts.script(JSON.stringify({ 'data/a.kyr': 'Mìr’s' }))));
+      (0, eval)(ScriptText.plain(AuthoredTexts.script(AssetCatalog.packed({ 'data/a.kyr': 'Mìr’s' }))));
       (0, eval)(engine);
       expect(scope.given!.held).toBe(true);
       expect(await scope.given!.read('data/a.kyr')).toBe('Mìr’s');
@@ -51,9 +53,10 @@ describe('the authored files\' texts, apart from the engine\'s script', () => {
   });
   it('are fetched again where a fetch failed or brought something else, and no reading fails by it', async () => {
     const { asked, texts: t } = apart(() => Promise.reject(new Error('404')),
-      () => Promise.resolve('<!doctype html>'), script({ 'data/a.kyr': 'A' }));
+      () => Promise.resolve('<!doctype html>'), async () => (await script({ 'data/a.kyr': 'A' })()).slice(0, -4),
+      script({ 'data/a.kyr': 'A' }));
     expect(await t.read('data/a.kyr')).toBe('A');
-    expect(asked).toHaveLength(3);
+    expect(asked).toHaveLength(4);
   });
   it('are asked for with the parses, where a world is to be drawn, and by a campaign opened by its name', async () => {
     const drawn = apart();
