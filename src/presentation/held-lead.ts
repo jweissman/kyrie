@@ -159,7 +159,8 @@ export class HeldLead {
   // The company's other work, in a town, beside the way on that the aim it follows is led by, and never in its place:
   // of the others with a step here or a way out from here, the first that does not go where that one goes, and has not
   // stood here unchosen as long as a row may. S0's cleric held six at two homecomings, with a row for none, and went
-  // down again each time (OR-13903). Not while the company is hurt or wants anything first (need), which is the page's.
+  // down again each time (OR-13903). Nor one just put by here for the one followed (raised). Not while the company is
+  // hurt or wants anything first (need), which is the page's.
   private static besides(campaign: CampaignView, screen: Screen, at: Waiting & Led): Promoted | undefined {
     const followed = screen.aims?.find(a => a.followed), here = screen.place.id;
     const on = at.acts.some(a => a.continues && !!HeldActs.to(a)) && !at.s.down && !at.continuance?.need;
@@ -168,7 +169,8 @@ export class HeldLead {
       || PlaceShelter.of(campaign, here) === 'underground') { return undefined; }
     const to = new Set(Homecoming.goes(campaign, followed)), town = Homecoming.area(campaign, here);
     if (town) { to.delete(town); }
-    const others = this.others(campaign, screen).filter(a => !this.passed(campaign, here, a));
+    const others = this.others(campaign, screen).filter(a => !this.passed(campaign, here, a)
+      && !LedUnchosen.putBy(campaign, a.id));
     for (const a of this.near(campaign, here, others)) {
       const row = this.atRisk(campaign, here, a.id, true) || Homecoming.back(campaign, to, a) ? undefined
         : this.taking(campaign, screen, a.id);

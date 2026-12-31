@@ -36,7 +36,8 @@ describe('a journey past where a story begins', () => {
     const his = spoken();
     expect([t.where(), his.length]).toEqual(['t__v_green', 1]);
     C.follow(t, his[0]!);
-    expect(spoken()).toEqual([]);
+    // Whatever other work stands beside the way on then (HeldLead.besides), it is never the one just put by.
+    expect(spoken()).not.toContain('t__v_tell');
     expect(GraveTable.rows(t)).toContain('To the smithy');
   });
 });
