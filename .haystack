@@ -9,7 +9,7 @@ source = "provider:native"
 [provider.native]
 description = "the repository's own control plane, read as a provider"
 command = "bun scripts/haystack-provider.ts"
-inputs = ["doc/**", "scripts/haystack*.ts", "scripts/feature-map.ts", "scripts/features/**", "scripts/register-*.ts", "test/**"]
+inputs = ["doc/**", "scripts/haystack*.ts", "scripts/feature-map.ts", "scripts/features/**", "scripts/register-*.ts", "test/**", "node_modules/.cache/kyrie-features/runs.json"]
 census = "ratchets/haystack-census.json"
 
 [adopt]
