@@ -61,7 +61,7 @@ describe('the first town', () => {
     const lands = ['east', 'west'].map(id => ({ key: id, label: id, command: id + '_renamed' }));
     const own = { key: 'own', command: 'west_beyond_told_here', label: 'Ask after her son', does: 'visit' };
     const targets = new Map<string, Act[]>([['nell', [...stories, ...lands, own]]]);
-    NewsFold.of(targets, new Map([['nell', 'Nell']]), new Map(lands.map(a => [a.command, false])));
+    NewsFold.of(targets, new Map([['nell', 'Nell']]), { lands: new Map(lands.map(a => [a.command, false])) });
     const rows = targets.get('nell')!;
     expect(rows.length).toBe(2);
     expect(rows).toContain(own);
@@ -76,8 +76,30 @@ describe('the first town', () => {
     // One word of hearsay beside her own question (three or more fold whole, as before).
     const targets = new Map([['s1_priest', [ask(3, 'the silk from the sink at a cave in the hillside west of Oakhythe'),
       own]]]);
-    NewsFold.of(targets, new Map([['s1_priest', 'Samwise, the priestess of Lugh']]), undefined, topic => topic === 't__silk');
+    NewsFold.of(targets, new Map([['s1_priest', 'Samwise, the priestess of Lugh']]), { hearsay: topic => topic === 't__silk' });
     expect(targets.get('s1_priest')!.map(a => a.label).sort()).toEqual(['Ask Samwise about the old towers',
       'Ask Samwise for news']);
+  });
+  it('and by the matter itself once the company has been told of the place it is of (OR-14031)', async () => {
+    const t = await Tiny.start(`
+      Place town "Ford" is settlement.
+      Place inn "the inn" is room within town.
+      Place mill "the mill" is room within town.
+      Company party "You" of 1 at inn.
+      Person nell "Nell" at inn { Role "an innkeeper". Peaceable. Pronouns she. }
+      Entity named: fact "The mill is called Dunnock's.". Entity lamp_seen: fact "There is a light in the mill at night.".
+      Entity cart_lost: fact "A cart is missing.".
+      Initially Assert leadsTo(named, mill). Initially Assert leadsTo(lamp_seen, mill).
+      Entity of_lamp: source "the light in the mill". Entity of_cart: source "the missing cart".
+      ${[['lamp_seen', 'of_lamp'], ['cart_lost', 'of_cart']].map(([fact, topic]) => `Initially Assert established(${fact}).
+      Initially Assert knows(nell, ${fact}). Initially Assert testimony(nell, ${topic}). Initially Assert hearsay(${topic}).
+      Initially Assert reveals(${topic}, ${fact}). Initially Assert at(${topic}, inn). Initially Assert noticeable(${topic}).`).join('\n')}
+      Action read_post(actor: group) "Read the finger-post" { Requires not knows(actor, named). Time 1.
+        On success { Assert knows(actor, named). } Result "'DUNNOCK'S MILL.'". }
+      Goal false.`, { horizon: [] });
+    const asks = () => t.journey.choices().map(c => c.label).filter(l => /light|cart|news/.test(l));
+    expect(asks()).toEqual(['Ask Nell for news']);
+    await t.play('Read the finger-post');
+    expect(asks()).toEqual(['Ask about the light in the mill', 'Ask Nell for news']);
   });
 });

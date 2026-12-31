@@ -803,3 +803,14 @@ Feature: Paintings and portraits
       reach toward (Stances.before), wherever a company stands: of all 48,620 pairs none hides more than 8 in 100 of a
       face. The spec there was had asked too little, and passed her
     When: M22-beta, Game
+
+  @OR-14032 @P3 @requirement
+  Scenario: The nave in the ice is painted as ice
+    Wanted: The nave in the glacier (OR-13739) is shown by a green cave with a waterfall and by a stone crypt, which its
+      words deny. Two paintings: a nave hewn in blue ice, as high as a church and lit by one small lantern low at the
+      left, snow falling inside it from its own roof, pillars nobody carved, and a floor of clear ice with sleepers in
+      winter coats seen dimly under it, side by side and at peace; and a small room in the same ice, a shelf and a table
+      cut from it, blue in the depth and gold where the lantern falls. No waterfall, no moss, no daylight; dread, and
+      nothing of horror (DR-589) | the World builder and the lead, 31 December, of OR-13739
+    Status: open (31 Dec): data/paintings/scenery.json has the nine rooms' stand-ins, each a line to change
+    When: M22-beta, World

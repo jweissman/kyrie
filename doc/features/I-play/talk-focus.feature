@@ -604,3 +604,16 @@ Feature: Conversation held to its focus
     Status: closed (29 Dec, talk-ends-1229): the last answer is read under the face of whoever gave it, their page left
       up with the way on from the talk and the turn back to the place, and nothing of somebody else's
     When: M22-beta, Game
+
+  @OR-14031 @P2 @defect
+  Scenario: What somebody has heard of a place is asked for by name once they have told where the place is
+    Wanted: An innkeeper asked how things are told the way to a door in the end of a glacier, and said to shut it after
+      you, for she can feel the cold; and the forty who lie behind it could be asked after only as news, drawn from
+      whatever else was said that week, on the thirteenth question of a4. "A building nobody hears of is not finished" |
+      the lead, 31 December, of OR-13739
+    Spec: test/small/town-knows-less.test.ts
+    In: the first town
+    Test: and by the matter itself once the company has been told of the place it is of (OR-14031)
+    Status: closed (31 Dec): the matter is the next question after the place's own, one such at a time (NewsFold,
+      Knowing.placed); everything else that is heard is still asked for as news
+    When: M22-beta, Game

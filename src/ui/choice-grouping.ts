@@ -148,7 +148,7 @@ export class ChoiceGrouping {
     const struck = this.struck(rows), hands = context.carrier ? Carriers.hands(rows, context.carrier) : undefined;
     const each = { ...context, several, struck, ...hands ? { hands } : {} };
     for (const row of HeroWord.most(Leaders.only(rows, context), context)) { this.place(out, row, each); }
-    NewsFold.of(out.targets, context.names, context.news?.lands, context.news?.hearsay);
+    NewsFold.of(out.targets, context.names, context.news);
     for (const acts of [...out.targets.values(), ...out.items.values(), ...out.members.values(), out.camp,
       ...[...out.exits.values()].map(e => e.acts)]) { ActTree.distinguish(acts); }
     return out;
