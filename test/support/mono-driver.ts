@@ -613,6 +613,8 @@ export class MonoDriver {
     // The map is no page of the book: from the book, back to the scene and its rail (the owner, 11 November).
     if (key === 'm' && !await this.page.locator(tab).count()) {
       for (let i = 0; i < 4 && await this.page.locator('.sheet-menu').count(); i++) { await this.back(); }
+      // Come back to from the book, it is up already.
+      if (await this.page.locator('.world-page.scale-board').count()) { return; }
     }
     // From the scene it is a row of the menu (OR-13798), which the press opens first.
     if (key !== 'm' && !await this.page.locator(tab).count()) {
