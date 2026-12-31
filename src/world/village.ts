@@ -72,10 +72,11 @@ export class Village {
   }
   // How often a company has come home from below; and what the table has for it in the crypt after ({w}: the deep's
   // first room; at.bands: who lives in the deep, whose first two floors' keepers hold the way down; at.first: as
-  // promise's).
+  // promise's; at.niche: a room on the first floor's way down, where a lamp lent from the healer's door was left).
   static under(region: Region, s: Settlement, w: string,
-    at: { bands: readonly DeepBand[]; first?: FirstLead }): string[] {
-    const homes = KyrTemplates.group(this.template, 'homes', { t: s.id, w }, 'village homes');
+    at: { bands: readonly DeepBand[]; first?: FirstLead; niche?: string }): string[] {
+    const homes = [...KyrTemplates.group(this.template, 'homes', { t: s.id, w }, 'village homes'), ...at.niche
+      ? KyrTemplates.group(this.template, 'ring', { t: s.id, town: s.name, niche: at.niche }, 'village ring') : []];
     const [leader, below] = [0, 1].map(level => at.bands.find(b => b.keeps && b.level === level)?.id);
     if (!leader) { return homes; }
     const draw = new Draw(`${region.world ?? RegionKey.of(region)}:under`), called = draw.pick([...this.named]);

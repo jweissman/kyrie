@@ -1,0 +1,19 @@
+{
+  "version": 1,
+  "about": "The lamp that was lent (OR-14076; DR-541): the lamp the water took (data/situations/lent-lamp), staged in the first hex. An iron ring over the healer's door is empty and polished from the first visit, before anybody speaks of it (the village's own line: data/generation/town/village.kyrt's ring). The lamp stands in a niche of the first floor below, on the way that everybody takes to the way down; what it is, is scratched under its foot. Taken up, it is a thing to bring home; asked about, the ring sends the company to look. Hung again it burns over the door from then on.",
+  "unclocked": "the lamp has stood there since the healer's mother lent it, and is no harder to find for another day",
+  "source": "situation.kyr",
+  "rules": ["core", "belongings", "discovery"],
+  "globals": ["party"],
+  "imports": ["party", "home", "niche", "keeper", "near", "hung"],
+  "optional": ["near"],
+  "at": "home",
+  "roles": {
+    "party": { "type": "group" },
+    "home": { "type": "place" },
+    "niche": { "type": "place" },
+    "keeper": { "type": "group" },
+    "near": { "type": "group" },
+    "hung": { "type": "fact" }
+  }
+}

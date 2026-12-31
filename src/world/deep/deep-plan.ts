@@ -41,6 +41,11 @@ export class DeepPlans {
     const bottom = layout.levels[hearts[0]?.level ?? layout.levels.length - 1]!.rooms;
     return { id: `${layout.site}_keeper`, heart: bottom.find(r => r.role === 'heart') ?? bottom.at(-1)!, bottom };
   }
+  // A room on the first floor's way down, past the one a company comes in at: one nobody lives in, where there is one.
+  static niche({ layout, bands }: Pick<DeepPlan, 'layout' | 'bands'>): string | undefined {
+    const passed = DeepPacing.passed(layout).slice(1);
+    return passed.find(room => !bands.some(b => b.room === room)) ?? passed[0];
+  }
   private static dwelling(c: DeepContent): DeepBand[] {
     const d = c.dwellers, at = { room: c.room.id, level: c.room.level };
     return d ? [{ ...at, id: d.id, name: DeepRooms.label(d), ...this.reckoned(d), ...d.holds ? { keeps: true } : {} },

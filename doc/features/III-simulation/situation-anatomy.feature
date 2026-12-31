@@ -459,3 +459,17 @@ Feature: Situations of participants, circumstances, interests, tensions and ways
     Status: closed (30 Dec, promises-1230): one of two promises is let go by its own name (letGo, of the fact) and the other
       stands; a quarrel made up (letsOff) lets go what is owed that day, and is over, so that what they come to owe after is owed
     When: M22-gamma, World
+
+  @OR-14076 @P2 @requirement
+  Scenario: A story of the first hex lies on the way that everybody takes, and can be begun by a company told nothing
+    Wanted: of 68 stories near four led lives, 41 stood where a life of a hundred presses does not go, and a life acted in two
+      (doc/design/2026-12-31-stories-near-and-never-said.md). The lamp that the water took is told again of the healer's
+      house, with the lamp below it | the lead, 31 December
+    How: data/situations/lamp-lent, staged as the company first goes below; the empty ring is the village's own line, there
+      from the first visit (village.kyrt's ring); the lamp's room is on the first floor's way down (DeepPlans.niche)
+    Spec: test/village-folk.test.ts
+    In: the lamp that was lent from the healer's door
+    Test: is missed from its ring before anybody speaks of it, stands below, and burns over the door once it is hung
+    Status: closed (31 Dec, lent-lamp-1231): seen empty from the first visit, asked about once the company has been below, or
+      begun by taking the lamp up; hung, it burns over the door, seen from the green after dark
+    When: M22-beta, World

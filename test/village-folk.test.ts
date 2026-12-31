@@ -132,3 +132,34 @@ describe('the people of the village a life begins in', () => {
     expect(faces.filter(f => Likeness.sitter(f.face)!.sex !== she(f.id))).toEqual([]);
   }, 60000);
 });
+// A lamp lent from over the healer's door to a company that went below, and never hung again (OR-14076,
+// data/situations/lamp-lent): on the way that everybody takes, so that a company told nothing can bring it home.
+describe('the lamp that was lent from the healer\'s door', () => {
+  it('is missed from its ring before anybody speaks of it, stands below, and burns over the door once it is hung', async () => {
+    const m = await met, ring = /Over the door hangs an iron ring as wide as a dinner plate/;
+    const row = (name: RegExp) => m.s.campaign.offered().find(o => name.test(o.name))?.id;
+    const looked = () => Met.told(m.r.said('look'));
+    const said = async (who: string, name: RegExp) =>
+      Met.told(await m.act((await m.turned(await m.talk(who), name)).id));
+    const wait = async () => m.act((await m.turned(m.r.said('look'), /^Wait a while/)).id);
+    m.to('taproom');
+    expect([ring.test(looked()), row(/empty ring/)]).toEqual([true, undefined]);
+    // Once it has been below, the company can ask; and the lamp is in a room of the first floor, by a light.
+    m.to('ud'); await wait();
+    const niche = m.s.campaign.module.observations!.find(o => o.id.endsWith('lent__stands'))!.place!;
+    m.to('taproom');
+    expect(await said(`${t}_innkeeper`, /empty ring/)).toContain('They came home without it.');
+    m.to(niche.slice(t.length + 1));
+    expect(row(/green lamp out of the niche/)).toBeUndefined();
+    await m.act((await m.turned(m.r.said('look'), /^Light a (?:torch|candle)$/)).id);
+    expect(looked()).toContain('A brass lamp stands in a niche in the wall');
+    expect(Met.told(await m.act(row(/green lamp out of the niche/)!))).toContain('TO BE HUNG AGAIN OVER THE HEALER’S DOOR');
+    m.to('taproom');
+    const coin = m.coin(), hung = Met.told(await m.act(row(/^Hang the green lamp/)!));
+    expect([hung.includes('the doorway turns green'), m.coin() - coin]).toEqual([true, 3]);
+    expect([ring.test(looked()), looked().includes('Over the door the lamp burns green')]).toEqual([false, true]);
+    expect(m.world.test(call('ownWords', `${t}_smith`, `${t}_lamp_home`))).toBe(true);
+    m.to('smithy');
+    expect(await said(`${t}_smith`, /that the lamp is hung$/)).toContain('I walked past that door twice.');
+  }, 60000);
+});

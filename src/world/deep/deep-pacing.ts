@@ -204,6 +204,11 @@ export class DeepPacing {
   private static weight(g: DeepGroup): number {
     return g.temperament === 'savage' ? Infinity : Challenge.of(g.species ?? g.ancestry ?? '') * g.count;
   }
+  // The rooms of the first level on the way from where it is entered to its way down, in the order they are come to.
+  static passed(layout: DeepLayout): string[] {
+    const [level] = layout.levels;
+    return level ? [...this.way(layout, level, this.order(layout, level)[0]?.room.id)].reverse() : [];
+  }
   // The rooms of a level on the way from where it is entered to its way down (the nearest room a connector to a deeper
   // level leaves from), by the level's own ways.
   private static way(layout: DeepLayout, level: DeepLevel, arrival?: string): Set<string> {

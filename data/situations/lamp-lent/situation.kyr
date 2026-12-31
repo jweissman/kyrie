@@ -1,0 +1,55 @@
+Module lamp_lent "The lamp that was lent" {
+  Entity party: group "You".
+  // The healer's house, with an empty ring over its door, and the room below, on the way that everybody takes.
+  Place home "the healer's house" is room.
+  Place niche "the room below" is room.
+  Entity keeper: group "the healer".
+  // Somebody of the town who once looked for the house in the dark, where there is one.
+  Entity near: group "somebody in the town".
+  // The country's own fact, which the ring over the door and the lamp in it are drawn by from the first visit.
+  Entity hung: fact "The green lamp burns over the healer's door again.".
+  Entity lent_told: fact "A company borrowed the lamp from over {keeper}'s door, to go down below. They came home without it.".
+
+  Kind lamp_kind "a green lamp" is gear worth 0 weighing 2 described "A brass lamp with green glass, and a foot as wide as a dinner plate. LENT. TO BE HUNG AGAIN OVER THE HEALER'S DOOR.".
+  Item lamp "the green lamp" is lamp_kind nowhere.
+  Relation taken(place) private.
+  Observe stands at niche as feature when not taken(niche) "A brass lamp stands in a niche in the wall, with its light out. Its glass is green, and its foot is as wide as a dinner plate.".
+  Action take_down "Take the green lamp out of the niche" at niche {
+    Requires not taken(niche) and not benighted(actor).
+    On success { Assert taken(niche). Give lamp to actor. }
+    Result "Words are scratched under its foot. LENT. TO BE HUNG AGAIN OVER THE HEALER'S DOOR.".
+  }
+  // Told of it at home, there is a place to look; and once it is had, a place to bring it.
+  Topic ask_ring with keeper "Ask {keeper} about the empty ring over the door" when not taken(niche) and not knows(actor, lent_told) once {
+    Says "'My mother's lamp,' says {keeper}. 'She lent it to a company that was going down there. They came home without it.'".
+    On discuss { Assert knows(actor, lent_told). }
+  }
+  Objective find_lamp when knows(party, lent_told) and not taken(niche) until taken(niche) toward niche "Look below for the lamp that was lent.".
+  Objective bring_lamp when carries(party, lamp) and not knows(party, hung) until knows(party, hung) toward home "Hang the green lamp over {keeper}'s door.".
+  // Whoever keeps the house, there to see it lit, comes out and says so; or else once they are.
+  Query minding() means at(keeper, home) and able(keeper) and not asleep(keeper) and not hostile(keeper, party).
+  Relation thanked(group) private. Relation unseen(group) private.
+  Action hang "Hang the green lamp in the ring over the door" at home {
+    Requires carries(actor, lamp) and not knows(actor, hung).
+    On success { Spend lamp from actor. Assert knows(actor, hung). }
+    Result "The foot of the lamp fits the ring. You light it, and the doorway turns green. {keeper} comes out, and stands under it for a while. 'She said that somebody would bring it back,' says {keeper}, and puts three coins in your hand." when minding().
+    Otherwise "The foot of the lamp fits the ring. You light it, and the doorway turns green.".
+  }
+  Rule hung_unseen when knows(party, hung) and not thanked(keeper) and not minding() and not unseen(keeper) { Assert unseen(keeper). }
+  Rule seen_late heard near keeper when unseen(keeper) and minding() and together(keeper, party) says "{keeper} has seen the lamp. 'She said that somebody would bring it back,' says {keeper}, and puts three coins in your hand." said by keeper { Retract unseen(keeper). }
+  Rule thanks when knows(party, hung) and not thanked(keeper) and minding() and together(keeper, party) {
+    Assert thanked(keeper). Increase quantity(party, gold) by 3.
+    Assert noised(hung, home, inn_talk). Assert ownWords(near, hung).
+  }
+  Topic tell_lamp with near "Tell {near} that the lamp is hung" when knows(actor, hung) and not toldBy(near, actor, hung) once {
+    Says "'So that is what the ring was for,' says {near}. 'I came here by night, the first time, with a burnt hand. I walked past that door twice.'".
+    On discuss { Assert heardOf(near, hung). Assert toldBy(near, actor, hung). }
+  }
+  Situation lent "The lamp that was lent" at home {
+    Incident lamp_below "the lamp in the niche" of keeper resolved when taken(niche).
+    Core ring "the empty ring" of keeper after lamp_below resolved when knows(party, hung).
+    Turn "the lamp is found" when taken(niche).
+    Done when knows(party, hung).
+  }
+  Goal false.
+}
