@@ -117,18 +117,17 @@
     { "depth": 1, "groups": [
       { "species": "banshee", "count": 1, "label": "the first cantor", "role": "the first cantor of the choir, who still leads the song", "temperament": "territorial", "heard": "One voice leads a song in {room}, and waits to be answered." },
       { "species": "lillend", "count": 1, "label": "the lillend", "role": "a winged singer with a serpent's tail, who keeps the choir for its own", "temperament": "territorial", "variations": ["coiling"] },
-      { "species": "mummy", "count": 1, "label": "the walled-up cantor", "role": "a mummy", "temperament": "territorial" },
+      { "species": "revenant", "count": 1, "label": "the walled-up cantor", "role": "a cantor who was walled up in the middle of the song", "temperament": "territorial" },
       { "species": "satyr", "count": 1, "label": "the piper", "role": "a satyr", "temperament": "territorial", "variations": ["springing"] }
     ] },
     { "depth": 2, "groups": [
-      { "species": "elemental/earth_element", "count": 1, "label": "the keeper of the chorus", "role": "the stone that keeps the chorus, and will not have them woken", "temperament": "territorial", "heard": "Stone shifts its weight in {room}.", "variations": ["heavy_handed"] }
+      { "species": "golem/bronze/custodian", "count": 1, "label": "the keeper of the chorus", "role": "the bronze the Stone-Singers set over the chorus, that will not have them woken", "temperament": "territorial", "heard": "A chain is drawn a little way over stone in {room}.", "variations": ["heavy_handed"] }
     ] }
   ],
   "keeper": {
     "species": "golem",
     "label": "the Unsung",
     "role": "the last song of the Stone-Singers, set hard in stone",
-    "level": 8,
     "temperament": "territorial",
     "refuge": "root",
     "fears": "knell",

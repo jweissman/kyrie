@@ -161,7 +161,6 @@
         "young"
       ],
       "count": 1,
-      "level": 8,
       "weight": 2,
       "label": "the wyrm",
       "role": "a young red dragon asleep on a bed of charcoal",
@@ -180,7 +179,6 @@
         "young"
       ],
       "count": 1,
-      "level": 8,
       "weight": 2,
       "label": "the wyrm",
       "role": "a young black dragon that spits acid from a ledge above the water",
@@ -199,7 +197,6 @@
         "young"
       ],
       "count": 1,
-      "level": 8,
       "weight": 2,
       "label": "the wyrm",
       "role": "a young white dragon that keeps its kills in a bank of ice",
@@ -218,7 +215,6 @@
         "young"
       ],
       "count": 1,
-      "level": 8,
       "weight": 2,
       "label": "the wyrm",
       "role": "a young blue dragon that draws sparks between its horns",
@@ -237,7 +233,6 @@
         "young"
       ],
       "count": 1,
-      "level": 8,
       "weight": 2,
       "label": "the wyrm",
       "role": "a young bronze dragon whose cry brings stone down from the roof",
@@ -252,7 +247,6 @@
       "species": "mind_destroyer",
       "kind": "aberration",
       "count": 1,
-      "level": 8,
       "weight": 5,
       "label": "the old one",
       "role": "a mind destroyer grown old in the dark, which keeps what its prey carried",
@@ -396,7 +390,6 @@
           "species": "ooze",
           "kind": "aberration",
           "count": 1,
-          "level": 9,
           "label": "the mould-mother",
           "role": "a grey film grown through the heart of the mould, that leaves nothing of what lies down there",
           "temperament": "ambush"
@@ -405,7 +398,6 @@
           "species": "golem/clay",
           "kind": "construct",
           "count": 1,
-          "level": 9,
           "label": "the mould-shaped thing",
           "role": "a clay giant the makers left below, overgrown and walking still",
           "temperament": "territorial"
@@ -551,7 +543,6 @@
             "young"
           ],
           "count": 1,
-          "level": 9,
           "label": "the forge-wyrm",
           "role": "a young red dragon that sleeps in the heat of the deep forge",
           "temperament": "territorial"
@@ -560,7 +551,6 @@
           "species": "golem/bronze",
           "kind": "construct",
           "count": 1,
-          "level": 9,
           "label": "the forge-keeper",
           "role": "a bronze giant that still tends the forge for makers long gone",
           "temperament": "territorial"
@@ -697,7 +687,6 @@
           "species": "clockwork_soldier",
           "kind": "construct",
           "count": 1,
-          "level": 9,
           "label": "the toll-keeper",
           "role": "a soldier of brass and springs that still asks the road's toll, and takes it",
           "temperament": "territorial"
@@ -706,7 +695,6 @@
           "species": "mind_destroyer",
           "kind": "aberration",
           "count": 1,
-          "level": 9,
           "label": "the road's master",
           "role": "a mind destroyer that has made the toll-hall its seat",
           "temperament": "savage"
@@ -854,7 +842,6 @@
             "young"
           ],
           "count": 1,
-          "level": 9,
           "label": "the water-wyrm",
           "role": "a young black dragon that lairs in the grotto's pool",
           "temperament": "territorial"
@@ -863,7 +850,6 @@
           "species": "chimera/five_headed_hydra",
           "kind": "beast",
           "count": 1,
-          "level": 9,
           "label": "the five-headed hydra",
           "role": "five heads rise from one scaly back, the gashes in its hide closing as it swims",
           "temperament": "territorial"
@@ -872,7 +858,6 @@
           "species": "behemoth",
           "kind": "giant",
           "count": 1,
-          "level": 9,
           "label": "the thing in the water",
           "role": "a vast beast that lies in the deep pool and rises for what comes near",
           "temperament": "territorial"

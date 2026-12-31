@@ -10,6 +10,7 @@ import type { DeepGroup, DeepPurpose } from './deep-purposes';
 import type { DeepLayout, DeepLevel, DeepLink, DeepRoom } from './deep-layout';
 import { Stones, type DeepStone } from './stones';
 import { DeepPlacement } from './deep-placement';
+import { DeepDanger } from './deep-danger';
 import { DeepGates } from './deep-gates';
 import { DeepSeconds } from './deep-seconds';
 import { Challenge } from '../challenge';
@@ -272,7 +273,7 @@ export class DeepPacing {
     // The next in their turn whose kind the level has not had, while there is one.
     const [group] = groups.splice(Math.max(0, groups.findIndex(g => !met.has(Parties.kind(g)))), 1) as [DeepGroup];
     groups.push(group);
-    const level = 1 + depth + (room.threat ?? Math.max(0, Math.round(i / 3) - 1)) + (elite ? 2 : 0);
+    const level = DeepDanger.least(depth) + (room.threat ?? Math.max(0, Math.round(i / 3) - 1)) + (elite ? 2 : 0);
     const tier = elite ? (depth > 1 ? 'epic' : 'rare') : depth === 0 ? 'common' : depth === 1 ? draw.pick(['common', 'uncommon'])
       : draw.pick(['uncommon', 'rare']);
     const aspected = elite || draw.next() < 0.3 + 0.2 * depth;
@@ -304,7 +305,7 @@ export class DeepPacing {
     // the first.
     const company = i === 0 || d.elite ? 1 : depth === 0 ? 1.5 : 2;
     const party = Parties.compose({ habitats: purpose.dwellerHabitats, challenge: d.level, draw, company, living,
-      without: [...met], written: groups.map(g => Parties.kind(g)), fair: depth === 0,
+      least: DeepDanger.least(depth), without: [...met], written: groups.map(g => Parties.kind(g)), fair: depth === 0,
       ...d.elite ? { most: 3 } : i === 0 ? { most: 2 } : {} });
     if (!party) { return d; }
     const [first, second] = party.members.map(({ level, variations, ...m }) => ({ level,
@@ -315,12 +316,15 @@ export class DeepPacing {
       ...second ? { beside: { id: `${d.id}_beside`, ...second } } : {}, ...party.overwhelming ? { overwhelming: true } : {} };
   }
   // Whoever is written for the foot of the first way down is, like a party composed for it, for one alone: two at most,
-  // each of the level its share allows, or none of them (the restless dead of s0's halls, two of the second level,
-  // felled a warrior and her friend come down unhurt; the dust at s1's is five warriors' match).
+  // each of the level its share allows and none under the floor's own (DeepDanger), or none of them (the restless dead
+  // of s0's halls, two of the second level, felled a warrior and her friend come down unhurt; the dust at s1's is
+  // five warriors' match).
   private static footed(d: DeepDwellers): DeepDwellers | undefined {
-    const count = Math.min(2, d.group.count), share = Parties.budget(d.level, 1) / count;
-    const level = Challenge.level(Parties.kind(d.group), share, d.level);
-    return level ? { ...d, level, group: { ...d.group, count } } : undefined;
+    for (let count = Math.min(2, d.group.count); count; count--) {
+      const level = Challenge.level(Parties.kind(d.group), Parties.budget(d.level, 1) / count, d.level) ?? 0;
+      if (level >= DeepDanger.least(1)) { return { ...d, level, group: { ...d.group, count } }; }
+    }
+    return undefined;
   }
   private static dead(g: DeepGroup): boolean { return !!g.species && Canon.creature(g.species).type === 'undead'; }
   // A level's traps are of as many mechanisms as it can have: not two pressure plates where one room's ways meet.

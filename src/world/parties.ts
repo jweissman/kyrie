@@ -16,7 +16,9 @@ export interface Party { members: Member[]; overwhelming?: boolean }
 // Where a party is composed for: its habitats and danger, and what it may hold (see Parties.compose). written: the
 // kinds its other rooms are written for, which one drawn in another's stead leaves to them.
 export interface Place { habitats: readonly string[]; challenge: number; draw: Draw; most?: number; company?: number;
-  without?: string[]; written?: string[]; fair?: boolean; living?: Living }
+  without?: string[]; written?: string[]; fair?: boolean; living?: Living;
+  // The least level any of them has (DeepDanger): fewer of them, or a kind that is worth less, and never one under it.
+  least?: number }
 // The kinds that live in some habitats, each with how common it is.
 export type Living = readonly (readonly [string, number])[];
 
@@ -96,29 +98,29 @@ export class Parties {
     const budget = this.budget(at.challenge, at.company), draw = at.draw;
     const kinds = (at.living ?? this.eligible(at.habitats)).filter(([species]) =>
       !at.without?.includes(this.kind({ species })) && !(at.fair && ['ambush', 'savage'].includes(Canon.temperament(species) ?? '')));
-    const within = kinds.filter(([id]) => Challenge.of(id) <= budget);
-    const beyond = kinds.filter(([id]) => Challenge.of(id) > budget && Challenge.of(id) <= budget * 4);
+    const { least = 1 } = at, within = kinds.filter(([id]) => Challenge.of(id, least) <= budget);
+    const beyond = kinds.filter(([id]) => Challenge.of(id, least) > budget && Challenge.of(id, least) <= budget * 4);
     if (!at.fair && beyond.length && draw.chance(this.overwhelming)) {
-      return { members: [this.member(draw.weighted(beyond), 1, 1)], overwhelming: true };
+      return { members: [this.member(draw.weighted(beyond), 1, least)], overwhelming: true };
     }
     if (!within.length) { return undefined; }
     // One of a kind of which five can come to half of it, each as its share allows, leads: a smaller one drawn (three
     // bats had been a level's worst) comes beside such a one, or gives way to it.
-    const worth = within.filter(([id]) => Challenge.of(id, Math.max(1, Math.ceil(budget / 5))) * 5 >= budget / 2);
+    const worth = within.filter(([id]) => Challenge.of(id, Math.max(least, Math.ceil(budget / 5))) * 5 >= budget / 2);
     const small = draw.weighted(within), led = worth.length > 0 && worth.every(([id]) => id !== small);
     const smallKind = this.kind({ species: small });
-    const leads = led ? worth.filter(([species]) => Challenge.of(species) <= budget * 2 / 3
+    const leads = led ? worth.filter(([species]) => Challenge.of(species, least) <= budget * 2 / 3
       && this.kind({ species }) !== smallKind) : [];
-    if (leads.length && Challenge.of(small) <= budget / 3) {
+    if (leads.length && Challenge.of(small, least) <= budget / 3) {
       return { members: [this.group(draw.weighted(leads), budget * 2 / 3, at),
         this.group(small, budget / 3, { ...at, most: 3 })] };
     }
     const first = led ? draw.weighted(worth) : small;
     const firstKind = first === small ? smallKind : this.kind({ species: first });
-    const others = within.filter(([species]) => Challenge.of(species) <= budget / 3
+    const others = within.filter(([species]) => Challenge.of(species, least) <= budget / 3
       && this.kind({ species }) !== firstKind);
     // A second kind only beside a first that fits its two thirds (a glass golem takes the whole of a small budget).
-    if (others.length && Challenge.of(first) <= budget * 2 / 3 && draw.chance(this.beside)) {
+    if (others.length && Challenge.of(first, least) <= budget * 2 / 3 && draw.chance(this.beside)) {
       const second = draw.weighted(others);
       return { members: [this.group(first, budget * 2 / 3, at), this.group(second, budget / 3, { ...at, most: 3 })] };
     }
@@ -126,13 +128,14 @@ export class Parties {
   }
   // So many of a kind within a budget: Orsino's two to five (one of a kind met alone), fewer where each would be beyond
   // its share, each at the highest level its share allows.
-  static group(kind: string, budget: number, at: { draw: Draw; most?: number; company?: number }): Member {
+  static group(kind: string, budget: number, at: Pick<Place, 'draw' | 'most' | 'company' | 'least'>): Member {
+    const { least = 1 } = at;
     let n = Canon.creature(kind).alone ? 1 : Math.min(at.most ?? 5, 2 + at.draw.int(4));
-    while (n > 1 && Challenge.of(kind) > budget / n) { n--; }
+    while (n > 1 && Challenge.of(kind, least) > budget / n) { n--; }
     // Each no higher than its share of the budget, as Orsino gave its members levels (a pair of bats is not of the
     // eighteenth level for being slight); one alone before a company up to two higher, having no other beside it.
-    const share = budget / n, most = Math.max(1, Math.ceil(share)) + (n === 1 && (at.company ?? 4) > 1 ? 2 : 0);
-    return this.member(kind, n, Challenge.level(kind, share, most) ?? 1);
+    const share = budget / n, most = Math.max(least, Math.ceil(share)) + (n === 1 && (at.company ?? 4) > 1 ? 2 : 0);
+    return this.member(kind, n, Math.max(least, Challenge.level(kind, share, most) ?? 1));
   }
   // One of a party: a composed kind (golem/glass) is its base with its variations, as an author would write it.
   static member(kind: string, count: number, level: number): Member {

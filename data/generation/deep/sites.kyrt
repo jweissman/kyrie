@@ -70,8 +70,11 @@
 --- wanders
   // The savage and the territorial of a level go about it, and now and then one comes to wherever the company is on
   // their level: one watch in twenty. Never into a room whose own dwellers still stand in it: the way in is reckoned by
-  // them alone (OR-13074). Nor on a company asleep with its door made fast (OR-13536).
-  Rule {id}_wanders when able({id}) and at({id}, ?o) and at(party, ?p) and deepLevelOf(?p, {level}) and deepLevelOf(?o, {level}) and distinct(?o, ?p) and dice({id}) <= 5 and not barredIn(party) and not (lair(?x, ?p) and at(?x, ?p) and able(?x)) says {!says} {
+  // them alone (OR-13074). Nor on a company asleep with its door made fast (OR-13536). That the company is on the level
+  // is one question of no variable, so that the rule is woken by its going and not by the hour (test/reads-census: each
+  // band was asked after every watch, wherever the company was).
+  Query {id}_level() means at(party, ?p) and deepLevelOf(?p, {level}).
+  Rule {id}_wanders when able({id}) and {id}_level() and at({id}, ?o) and at(party, ?p) and deepLevelOf(?o, {level}) and distinct(?o, ?p) and dice({id}) <= 5 and not barredIn(party) and not (lair(?x, ?p) and at(?x, ?p) and able(?x)) says {!says} {
     Retract at({id}, ?o). Assert at({id}, ?p). }
 --- homeward
   // What went about its level and came on the company, or was drawn out of its room, goes home: it is in its own lair

@@ -2,7 +2,9 @@ import { describe, expect, it } from 'bun:test';
 import { DeclaredLines } from 'kyr-lang';
 import { Canon } from '../src/canon/canon';
 import { CreatureVariants } from '../src/creature-variants';
+import { Challenge } from '../src/world/challenge';
 import { DeepBelow } from '../src/world/deep/deep-below';
+import { DeepDanger } from '../src/world/deep/deep-danger';
 import { DeepFloors } from '../src/world/deep/deep-floors';
 import { DeepGates } from '../src/world/deep/deep-gates';
 import { DeepKnown } from '../src/world/deep/deep-known';
@@ -54,6 +56,35 @@ describe('the gate of a makers\' level', () => {
           expect(held(plan).filter(c => c.dwellers!.group === dwellers!.group)).toHaveLength(1);
           // A level's only band stays, so that one has two.
           expect(held(plan).length).toBeLessThanOrEqual(Math.max(2, held(without[n]!.plan).length));
+        }
+      }
+    }
+  });
+  // The barrow's champions stood at two and the king beside them at twelve, the walled-up cantor at one, and five rats
+  // of the first level lived on the last floors (OR-13731).
+  it('is held by a leader a level or so past the last, the keeper within three of it, and nobody far under', () => {
+    for (const { layout, plan } of makers.flatMap(drawn)) {
+      const leads = layout.levels.map(level => Math.max(...DeepFloors.leaders(plan, level)
+        .map(id => plan.bands.find(b => b.id === id)!.rank)));
+      for (const [depth, level] of layout.levels.entries()) {
+        const holds = plan.content.find(c => c.room.level === depth && c.dwellers?.holds)?.dwellers;
+        const at = holds?.level ?? leads[depth]!;
+        expect([level.id, at <= 4 + depth && at >= 3 + depth]).toEqual([level.id, true]);
+        // The keeper and a warden are past whoever holds the gate, and by no more than three.
+        expect([level.id, leads[depth]! - at <= 3]).toEqual([level.id, true]);
+        const all = plan.bands.filter(b => b.level === depth);
+        expect(all.filter(b => 4 + depth - b.rank > 3).map(b => [level.id, b.name, b.rank])).toEqual([]);
+      }
+    }
+  });
+  // And of no more danger for it: what a floor's leaders come to, as levels of a lone warrior.
+  it('is worth no more than its depth allows, whoever holds it', () => {
+    for (const purpose of makers) {
+      for (const [depth, spec] of purpose.levels.entries()) {
+        const { groups } = purpose.elites!.find(e => e.depth === depth)!;
+        for (const g of groups.filter(e => spec.holders!.includes(e.label!))) {
+          const worth = Challenge.of(g.species ?? g.ancestry!, DeepDanger.led(g, depth)) * g.count;
+          expect([g.label, worth <= DeepDanger.most(depth)]).toEqual([g.label, true]);
         }
       }
     }

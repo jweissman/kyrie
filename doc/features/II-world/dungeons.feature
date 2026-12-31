@@ -864,6 +864,22 @@ Feature: Dungeons and sites
       already, too much alike, and are not come to
     When: M22-beta, World
 
+  @OR-13731 @P1 @requirement
+  Scenario: The danger of a dungeon goes up a floor at a time
+    Wanted: The second floor's gate was held at the fifth level, the third's in three kinds of four at the first or second,
+      with a king of the twelfth beside it; the old dark's warden was of the eighth, and rats of the first lived beside
+      him | the plan of the first dungeon, and the lead, 30 December (DR-619)
+    How: acceptance: for every kind of site, each floor's leader is a level or so above the last, its keeper no more than
+      three above whoever holds the way down beside him, and nobody on a floor more than three under its leader
+    Spec: test/deep-gates.test.ts
+    In: the gate of a makers' level
+    Test: is held by a leader a level or so past the last, the keeper within three of it, and nobody far under
+    Status: closed (30 Dec, first-deep-1230): one rule for all four kinds (src/world/deep/deep-danger.ts): a floor's leader is
+      of the fourth level on the first and one more on each, or one under that where the kind is the more dangerous; the
+      site's keeper two above it; the least on a floor three under it. The king of the barrow goes from the twelfth level
+      to the eighth, and the slight leaders of the third floors are drawn from kinds that can be of the sixth
+    When: M22-beta, World
+
   @OR-13788 @P1 @requirement
   Scenario: The page says which floor this is, who holds it, and what of it is found
     Wanted: "much clearer indication of floors, end bosses, treasure caches, ways down etc" | the owner, 30 December (asks/2026-12-30-deeper-and-more-kinds.md, DR-628)

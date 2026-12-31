@@ -4673,6 +4673,28 @@ Trade-off: the Book's note had told on arrival who holds the way down and where 
 gave away the unmet; what is heard from the next room still warns of who is there. Can be taken back by one line of
 known.kyrt. Carries out: DR-628. Rows: OR-13788.
 
+### DR-619 · The first dungeon goes deeper by being come to: reach first, then danger even, then the barrow alone · 2026-12-30 · active
+
+The lead, 30 December, on [the first dungeon, floor by floor](design/2026-12-30-first-dungeon-by-floors.md).
+
+- **Reach comes before shape.** A floor nobody comes to is not deep. Whatever stops led lives at a floor is found and mended
+  before the floors below it are drawn again, and the night says the deepest floor of the middle life and of the furthest
+  (OR-13727). That reading holds nothing until it has some nights behind it.
+- **Danger goes up a floor at a time, for all four kinds by one rule** (OR-13731): each floor's leader a level or so above
+  the last, and whoever lives there within three of its leader. No king of the twelfth level sits beside a gate held at
+  the first.
+- **A gate may ask for something got at home or in the country beyond,** under two rules. A dearer way that needs nobody
+  else always stands, so another town is never the only answer. And no gate is met before the floor above has told of it.
+- **A floor may be another people's,** come into in the middle, once the barrow has proved itself.
+- **The barrow is built first:** its first three floors, then its lower three. Floors are not drawn late.
+- **How deep it goes is hearsay.** Somebody in the village says how deep it is thought to go, in few words, and gives
+  away no floor's leader or cache.
+- **Towns and sites met stays as it is,** three of three, and is not lowered for a deeper dungeon.
+
+Trade-off: the workings, the cisterns and the singing deep keep the shapes they have until the barrow is proved, and lives
+drawn there go through floors of lines and stubs meanwhile. The king of the barrow is a lesser fight than he was. Carries out:
+DR-628. Adds to: DR-617, DR-618. Rows: OR-13787, OR-13726 to OR-13732. Capability: II-world/dungeons.feature.
+
 ### DR-628 · The first dungeon is deep, says its floors, and stories are drawn with what they bring · 2026-12-30 · active
 
 The owner, 30 December: "the starting dungeon needs to be much deeper, with much clearer indication of floors, end bosses,

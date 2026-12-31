@@ -1,5 +1,6 @@
 import { Draw } from '../land/draw';
 import { Parties } from '../parties';
+import { DeepDanger } from './deep-danger';
 import type { DeepLevel } from './deep-layout';
 import type { DeepContent, DeepDwellers } from './deep-pacing';
 import type { DeepGroup } from './deep-purposes';
@@ -20,7 +21,7 @@ export class DeepSeconds {
     // The leader at the gate has its choice before the rest.
     for (const { dwellers: d } of [...open.filter(c => c.dwellers!.holds), ...open.filter(c => !c.dwellers!.holds)]) {
       const group = d!.beside ? undefined : this.of(d!.group, met, `${at.key}:${d!.id}`);
-      if (group) { d!.beside = { id: `${d!.id}_beside`, group, level: 1 + level.index }; }
+      if (group) { d!.beside = { id: `${d!.id}_beside`, group, level: DeepDanger.least(level.index) }; }
     }
     return contents;
   }

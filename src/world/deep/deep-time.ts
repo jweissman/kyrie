@@ -5,6 +5,7 @@ import { Draw } from '../land/draw';
 import type { DeepContent } from './deep-pacing';
 import type { DeepGroup, DeepPurpose } from './deep-purposes';
 import type { DeepLayout, DeepLevel } from './deep-layout';
+import { DeepDanger } from './deep-danger';
 import { DeepKnown } from './deep-known';
 import { DeepParley } from './deep-parley';
 import { DeepRooms } from './deep-rooms';
@@ -61,7 +62,7 @@ export class DeepTime {
   // out of the hills, OR-1236), where it says any. The first band is drawn as it was before there were more.
   private static drawn(at: { purpose: DeepPurpose; level: DeepLevel; content: DeepContent[]; key: string;
     pool: DeepGroup[] }, count: number): Wave[] {
-    const { purpose, level, content, key, pool } = at, rank = 1 + level.index;
+    const { purpose, level, content, key, pool } = at, rank = DeepDanger.least(level.index);
     const here = new Set(content.filter(c => c.room.level === level.index && c.dwellers)
       .map(c => c.dwellers!.group.label));
     const fresh = pool.filter(g => !here.has(g.label)), incomers = level.index === 0 ? purpose.incomers ?? [] : [];
