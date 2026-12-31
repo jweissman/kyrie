@@ -26,7 +26,8 @@ class Hold {
       Entity party: group "Your company". Place road "the road" is room outdoors.
       Place keep "the keep" is site. Place hall "the hall" is room within keep.
       Place hearth "the hearth" is room within keep. Place cellar "the cellar" is room within keep.
-      Passage gate "the gate" is passage between road and hall. Passage arch "the arch" is passage between hall and hearth.
+      Passage gate "the gate" is passage between road and hall.
+      Passage arch "the arch" is passage between hall and hearth.
       Passage steps "the steps" is stair between hall and cellar.
       Person old "the old giantess" at hearth { Role "a giantess by the fire". Ancestry human. Peaceable. }
       Person carter "the carter" at road { Role "a carter". Ancestry human. Peaceable. }
@@ -63,14 +64,12 @@ class Hold {
     await this.go(s, ['steps', 'hall']);
     return { cellar, hall: led() };
   }
-}
-// What the page leads with and says of the aim, in the game played on and in the same game saved there and opened again.
-class Led {
-  readonly here; readonly opened;
-  constructor(s: PlaySession) {
-    this.here = Led.of(s); this.opened = Led.of(PlaySession.resume(JSON.parse(JSON.stringify(s.checkpoint()))));
+  // What the page leads with and says of the aim, in the game played on (here) and in the same game saved there and
+  // opened again.
+  static led(s: PlaySession) {
+    return { here: this.read(s), opened: this.read(PlaySession.resume(JSON.parse(JSON.stringify(s.checkpoint())))) };
   }
-  private static of(s: PlaySession) {
+  private static read(s: PlaySession) {
     const { glance: g } = new HonestPlayer(s).glanced, where = (id: string) => CompanyRecall.where(s.campaign, id);
     return { acts: g.acts.map(a => a.label), gold: g.acts.filter(a => a.continues).map(a => a.label),
       said: g.continuance?.said, last: [where('h__carter'), where('h__old')] };
@@ -80,8 +79,8 @@ describe('someone seen in a country taken up after the life began', () => {
   // OR-11361: an aim toward somebody the company had stood beside said that nobody had told it where they were, until
   // they were spoken to or the game was saved and opened again.
   it('is remembered and led toward with no word said to them, alike when the game is opened again', async () => {
-    const s = await Hold.come('true'), read: Led[] = [];
-    const at = async (...ways: [by: string, to: string][]) => { await Hold.go(s, ...ways); read.push(new Led(s)); };
+    const s = await Hold.come('true'), read: ReturnType<typeof Hold.led>[] = [];
+    const at = async (...ways: [by: string, to: string][]) => { await Hold.go(s, ...ways); read.push(Hold.led(s)); };
     expect(CompanyRecall.where(s.campaign, 'h__carter')).toBe('r__road');
     await Hold.go(s, ['gate', 'hall']);
     expect(CompanyRecall.where(s.campaign, 'h__old')).toBeUndefined();
