@@ -13,8 +13,17 @@ export interface GraphPlace {
   part?: string;
   // How large a room it is, where whoever drew it says: a room, where nobody does.
   size?: RoomSize;
+  // The realms it is in, the widest first, where whoever drew it says; and of which tradition it was built.
+  realms?: Realm[];
+  tradition?: string;
+  // What has befallen it since, in order (PlaceEvents), what it was before it was put to another use, and how it is
+  // now: under water, or lost, so that it is come to only by digging.
+  since?: string[]; was?: string; now?: 'wet' | 'lost';
 }
 export type RoomSize = 'closet' | 'room' | 'great' | 'vast';
+// Places that are one, called by where they stand in the whole (works_bailey), and who may be there (PlaceRealms).
+export interface Realm { id: string; access: Access }
+export type Access = 'public' | 'guest' | 'household' | 'guarded' | 'secret';
 export interface GraphWay {
   id: string; a: string; b: string; kind: string; minutes: number;
   // From a to b alone.
@@ -26,6 +35,8 @@ export interface GraphWay {
   // The one end of a way to be made that it can be opened from (a rope let down from above): gone from there at once,
   // and from the other end only after.
   openedAt?: string;
+  // What it is as it is by, where something has befallen the place: the event that opened, shut or changed it.
+  past?: string;
 }
 export interface PlaceGraph {
   // The place the others are gone to from: a town's heart, a deep's mouth.

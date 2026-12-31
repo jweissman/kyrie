@@ -41,8 +41,8 @@ describe('a place drawn by templates', () => {
     const draws = Array.from({ length: 12 }, (_, n) => some.strict(`k:${n}`, 'hall'));
     expect(draws.every(d => d.graph.places.some(p => p.role === 'cache'))).toBeTrue();
     expect(new Set(draws.flatMap(d => d.refused))).toEqual(new Set(['There is no cache in hall']));
-    expect(() => odd('=path(place(\'hall\'), by(\'boat\', place(\'isle\')))').strict('k', 'hall'))
-      .toThrow('No way goes "boat"');
+    expect(() => odd('=path(place(\'hall\'), by(\'barge\', place(\'isle\')))').strict('k', 'hall'))
+      .toThrow('No way goes "barge"');
     expect(() => new PlaceTemplates({}, { cell: templates.cell, hall: { ...T, _c: '=gen(cell)',
       shape: '=path(place(\'hall\'), #_c.shape)' } }).strict('k', 'hall'))
       .toThrow('path() has a part another template drew (recess, this time)');

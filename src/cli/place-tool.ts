@@ -13,8 +13,8 @@ export class PlaceTool {
       !a.startsWith('--') && !valued.includes(rest[i - 1] ?? ''));
     if (!file) { return [this.usage]; }
     const read = JSON.parse(readFileSync(file, 'utf8')) as PlaceMaking & { tables?: Tables; templates?: Templates };
-    const { tables = {}, templates = {}, goings, laid } = read;
-    const places = new PlaceTemplates(tables, templates, { goings, laid });
+    const { tables = {}, templates = {}, goings, laid, traditions } = read;
+    const places = new PlaceTemplates(tables, templates, { goings, laid, traditions });
     const template = asked ?? PlaceInheriting.alone(tables, templates).find(t => PlaceTemplates.plain in templates[t]!);
     if (!template || !templates[template]) {
       const none = asked ? `no template ${asked}` : 'none drawn by itself';

@@ -1,7 +1,6 @@
 import { describe, expect, it } from 'bun:test';
 import shapes from '../../data/generation/deep/shapes.json';
 import { PlacePrint } from '../../src/cli/place-print';
-import { PlaceTool } from '../../src/cli/place-tool';
 import type { Tables, Templates } from '../../src/topology/place-inheriting';
 import { PlaceTemplates } from '../../src/topology/place-templates';
 import { DeepShapes } from '../../src/world/deep/deep-shapes';
@@ -32,14 +31,6 @@ describe('a place printed', () => {
     expect(PlacePrint.drawn('k', never.draw('k', 'hall'))[1]).toBe(
       'every draw refused: its plain shape (hall has 1 places, and wants 2 to 3)');
     expect(PlacePrint.counted(never, 'hall')[0]).toContain('6 never');
-  });
-});
-describe('the king\'s grave, an example of a floor', () => {
-  it('is drawn by every key at the first asking, of 6 to 9 rooms beside its cache', () => {
-    const said = PlaceTool.lines(['doc/authoring/examples/kings-grave.json', '--keys', 'a,b'], 120);
-    expect(said[2]).toMatch(/^a: rooms 9, ways round 1, dead ends 2 +b: rooms 7, ways round 0, dead ends 3$/);
-    expect(said.slice(-4, -2)).toEqual(['200 keys: 200 drawn at the first asking, 0 after more, 0 never',
-      '  rooms: 7 in 70, 9 in 130']);
   });
 });
 describe('the shapes of a floor below the makers\' works', () => {

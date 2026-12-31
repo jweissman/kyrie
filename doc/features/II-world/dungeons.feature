@@ -1034,7 +1034,13 @@ Feature: Dungeons and sites
     How: the words realm, port, join, up, built and after beside the place forms; the castle, abbey, academy, town and
       deep of the trial are the examples. Acceptance: over 200 keys each, none wrong by PlaceChecks and none refused;
       100 different plans or more of each kind; a name wrongly written is refused with the names there are
-    Status: open (30 Dec)
+    Spec: test/great-places.test.ts
+    In: great places written from patterns
+    Test: draw each kind by two hundred keys, in a hundred plans or more
+    Status: closed (30 Dec, patterns-1230): the words are in src/topology/place-words.ts, and what befalls a place in
+      place-events.ts; the five kinds and an abbey in ruin are doc/authoring/examples/patterns.json, each drawn by 200 keys
+      at the first asking, in 130 to 195 plans; and a place in no realm, or behind a hidden door and not secret, is
+      refused (test/small/place-words; DR-653). Nothing in the world is written with them yet
     When: gamma, World
 
   @OR-13991 @P1 @requirement
