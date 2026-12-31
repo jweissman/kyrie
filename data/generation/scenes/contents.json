@@ -1,0 +1,981 @@
+{
+ "about": "What is on a shelf, in a crate and under a carved lid that the map drew for itself (OR-14141, DR-686): drawn by Deem, by the thing's own name (src/world/contents.ts). A book's margins are of that book alone: what a reader wrote or left in it. Each says plainly what is there, and none promises a find. Ages are the cartographer's degrees, 0 to 3: new, worn, old, ancient.",
+ "tables": {
+  "books": {
+   "discriminator": "age",
+   "groups": {
+    "new": [
+     {
+      "title": "The Household Book of {house}, for the present year",
+      "margins": [
+       "The last of the pages are ruled, and there is nothing on them yet.",
+       "Candles are entered every week, and bread every second week."
+      ]
+     },
+     {
+      "title": "On the Keeping of Bees, by {person}",
+      "margins": [
+       "Pressed in it is a clover with four leaves.",
+       "Beside the chapter on swarms: Not in my experience."
+      ]
+     },
+     {
+      "title": "Sermons for the Dark Half of the Year",
+      "margins": [
+       "The sermon for midwinter has been cut out neatly with a knife.",
+       "In the margin: Shorter. They were cold."
+      ]
+     },
+     {
+      "title": "A Child's First Letters",
+      "margins": [
+       "Every A has been given a face.",
+       "On the last leaf, in large letters: I CAN READ THIS."
+      ]
+     },
+     {
+      "title": "The Roads and Fords of This Country, by {person}",
+      "margins": [
+       "Three of the fords are struck out, each with a date.",
+       "One more road is added in ink, and has no name."
+      ]
+     },
+     {
+      "title": "Letters to a Daughter Newly Married, copied fair",
+      "margins": [
+       "The copyist has written at the end: I have changed nothing.",
+       "No answer is copied with them."
+      ]
+     },
+     {
+      "title": "The Physic Garden, by {person} of {place}",
+      "margins": [
+       "Beside foxglove, twice underlined: measure.",
+       "It smells of thyme, and there is earth in the binding."
+      ]
+     },
+     {
+      "title": "Tenants and Their Rents, in {place}",
+      "margins": [
+       "One name is let off every year, and no reason is given.",
+       "The same hand has kept it from the first page to the last."
+      ]
+     },
+     {
+      "title": "Songs for the Harvest Home, with the airs",
+      "margins": [
+       "The descant is added in pencil to all but one.",
+       "Against the last song: She will not sing this one."
+      ]
+     },
+     {
+      "title": "Of Horses, Their Ailments and Cures",
+      "margins": [
+       "It falls open at a page about the eyes.",
+       "In the margin: He got well."
+      ]
+     },
+     {
+      "title": "The Lives of Forty Good People, by {person}",
+      "margins": [
+       "A forty-first is written in on the blank leaves at the end.",
+       "A ribbon is kept at the life of a ferryman."
+      ]
+     },
+     {
+      "title": "The Game of Tables, and How It Is Won",
+      "margins": [
+       "A game is set down move by move inside the cover. It is not finished."
+      ]
+     },
+     {
+      "title": "A Plain Office for the Dead",
+      "margins": [
+       "The names of the dead are left blank, to be spoken. A single one is filled in."
+      ]
+     },
+     {
+      "title": "The Almanac for This Year",
+      "margins": [
+       "Rain is noted on each day that it fell, as far as the spring."
+      ]
+     }
+    ],
+    "worn": [
+     {
+      "title": "The Household Book of {house}, eleventh volume",
+      "margins": [
+       "In one week there is no entry but the word snow.",
+       "A hand changes in the autumn, and the sums are never so neat again."
+      ]
+     },
+     {
+      "title": "The Voyage to the White Isles, by {person}",
+      "margins": [
+       "A reader has added up the days of it, and they do not come to the number given.",
+       "Salt has stiffened the pages."
+      ]
+     },
+     {
+      "title": "A Rule for Those Who Live Alone",
+      "margins": [
+       "At the chapter on silence, a small drawing of a wren.",
+       "Inside the cover are five names, each in another hand."
+      ]
+     },
+     {
+      "title": "Of Bridges, by {person}, Mason of {place}",
+      "margins": [
+       "Beside the longest span: It stood.",
+       "The drawings are finer than the words."
+      ]
+     },
+     {
+      "title": "The Ferryman's Daughter, a Tale in Nine Parts",
+      "margins": [
+       "The ninth part is missing. A reader has written another.",
+       "It has been read more than the books beside it."
+      ]
+     },
+     {
+      "title": "Sayings of the Elder {person}",
+      "margins": [
+       "A line is marked: Go home while it is light.",
+       "One saying is crossed out, and written in again."
+      ]
+     },
+     {
+      "title": "The Siege of {place}, by One Who Was Within",
+      "margins": [
+       "Against the forty-first day: this is so. I was at the well.",
+       "The last chapter is a list of names."
+      ]
+     },
+     {
+      "title": "On the Training of Hawks",
+      "margins": [
+       "A feather marks the page about patience.",
+       "In the margin: She came back."
+      ]
+     },
+     {
+      "title": "The Laws of the Forest, with the Fines",
+      "margins": [
+       "Against the fine for a deer, a sum of money, and the word paid."
+      ]
+     },
+     {
+      "title": "The Stars of the Northern Sky, by {person}",
+      "margins": [
+       "One star is added in ink. No name is given to it.",
+       "A thread is sewn through the page, from star to star."
+      ]
+     },
+     {
+      "title": "Twelve Dialogues on Mercy",
+      "margins": [
+       "The part of the judge has been read aloud. The breaths are marked.",
+       "Beside the ninth: he never answers her."
+      ]
+     },
+     {
+      "title": "Remedies for a Hard Winter",
+      "margins": [
+       "Beside the soup of bark and barley: Be thankful for it."
+      ]
+     },
+     {
+      "title": "A Book of Hours, made for {house}",
+      "margins": [
+       "In the calendar four birthdays are kept, and one of them is crossed.",
+       "The gold is worn away on a single page, at the prayer for a journey."
+      ]
+     },
+     {
+      "title": "The Miller's Reckoner",
+      "margins": [
+       "The sums in the margins are a child's, and most of them are right."
+      ]
+     }
+    ],
+    "old": [
+     {
+      "title": "The Annals of {place}, from the First Wall",
+      "margins": [
+       "For one year there is a single line: Nothing is to be written of this.",
+       "Three scribes wrote it, and the second left off in the middle of a word."
+      ]
+     },
+     {
+      "title": "The Lay of {person} at the Ford",
+      "margins": [
+       "The names of the fallen are all in red.",
+       "A later reader has marked where to weep."
+      ]
+     },
+     {
+      "title": "Concerning Dragons, and the Sorrow They Bring",
+      "margins": [
+       "On the first leaf: Lent, and not returned. A later owner has written the same below it.",
+       "The first nine leaves of it are burned at the corner."
+      ]
+     },
+     {
+      "title": "The Testament of the Abbess {person}",
+      "margins": [
+       "She leaves her bees to the abbey, and her shoes to the first beggar they fit.",
+       "Tears or rain have fallen on the second leaf."
+      ]
+     },
+     {
+      "title": "The Book of Gates",
+      "margins": [
+       "Each gate is drawn shut but the last.",
+       "The word for gate has been scraped away in one place, and door written over it."
+      ]
+     },
+     {
+      "title": "On the Weight of Souls, by {person}",
+      "margins": [
+       "At the end, in the same hand: I was mistaken. I am glad of it.",
+       "The figures are careful. The scales are drawn from two sides."
+      ]
+     },
+     {
+      "title": "The Tree of the House of {house}",
+      "margins": [
+       "One branch is painted over in green, and the paint is thin.",
+       "The youngest name on it has no date."
+      ]
+     },
+     {
+      "title": "Prayers Against the Sea",
+      "margins": [
+       "Nine prayers are for ships, and one is for those who wait.",
+       "The tenth is written in another ink, and has no amen."
+      ]
+     },
+     {
+      "title": "The Kings Under the Hill, a Reckoning",
+      "margins": [
+       "In the margin, beside the fourth of them: He was kind.",
+       "The reckoning stops in the middle of a year."
+      ]
+     },
+     {
+      "title": "The Mirror of Good Counsel, for a Young Prince",
+      "margins": [
+       "In a boy's hand, inside the cover: I have read it all.",
+       "The chapter on war has never been cut."
+      ]
+     },
+     {
+      "title": "The Bells of {place}, Their Names and Weights",
+      "margins": [
+       "The greatest of them was called Patience.",
+       "One of them cracked in the great frost, and has been rung ever since."
+      ]
+     },
+     {
+      "title": "Of Rivers, and the Courses They Have Left",
+      "margins": [
+       "On the third map a river goes through the middle of a town.",
+       "The maps are folded, and wear has made windows in them."
+      ]
+     },
+     {
+      "title": "A Commentary on the Lost Book of {person}",
+      "margins": [
+       "The other book is quoted in it, and at length. There is no other trace of it.",
+       "In the margin: he had it in his hand, then."
+      ]
+     }
+    ],
+    "ancient": [
+     {
+      "title": "The First Song, in the Old Tongue",
+      "margins": [
+       "A few words are given their meaning between the lines: river, mother, late.",
+       "The notes of the music are only strokes, rising and falling."
+      ]
+     },
+     {
+      "title": "The King-List",
+      "margins": [
+       "The last name is cut deeper than the others.",
+       "Between two of the kings is a space as wide as a name."
+      ]
+     },
+     {
+      "title": "The Oath of the {Num} Companions",
+      "margins": [
+       "Each has signed with a mark. One is a bird.",
+       "It is folded small, and the folds are worn through."
+      ]
+     },
+     {
+      "title": "Omens of the Moon and of Still Water",
+      "margins": [
+       "The omens for good are few, and are marked with a dot of gold."
+      ]
+     },
+     {
+      "title": "The Descent, a Poem",
+      "margins": [
+       "The names of the seven doors are left out, with a warning not to supply them.",
+       "The last line is the same as the first."
+      ]
+     },
+     {
+      "title": "Words to Be Said Over Seed",
+      "margins": [
+       "Grain is still caught in the stitching.",
+       "It has been mended with thread of three colours."
+      ]
+     },
+     {
+      "title": "The Lament for {place}",
+      "margins": [
+       "The city has another name in the first verse, and none in the last.",
+       "Each verse has one line fewer than the verse before it."
+      ]
+     },
+     {
+      "title": "The Measuring of the Earth",
+      "margins": [
+       "The world is drawn as a leaf, with the sea for its stem.",
+       "A distance is given in days of walking, for a man who is not tired."
+      ]
+     },
+     {
+      "title": "The Judgment of the Two Sisters",
+      "margins": [
+       "The judgment is worn away. The two pleas can still be read.",
+       "Both sisters are drawn with the same face."
+      ]
+     },
+     {
+      "title": "The Names of the Winds",
+      "margins": [
+       "There are {n} of them. One is written very small.",
+       "Beside one name: do not call it indoors."
+      ]
+     },
+     {
+      "title": "Counsel for One Who Must Go Down Alone",
+      "margins": [
+       "The first counsel is to eat before setting out.",
+       "The leather is dark from hands."
+      ]
+     }
+    ]
+   }
+  },
+  "shelfStates": {
+   "discriminator": "age",
+   "groups": {
+    "new": [
+     "The books here are in new boards, and stand upright.",
+     "The books are few, and in good order. There is room for more."
+    ],
+    "worn": [
+     "The books have been much used, and lean on one another.",
+     "The shelf is full, and more books lie flat along the top."
+    ],
+    "old": [
+     "The bindings are cracked, and the titles are inked on the page edges.",
+     "Old books stand here under dust. Mice have been at the lowest."
+    ],
+    "ancient": [
+     "Hardly a book here has kept its binding. The others are in rolls, and a ribbon is about every one.",
+     "The leather has gone to powder. A few of the books would still bear opening."
+    ]
+   }
+  },
+  "goods": {
+   "discriminator": "keeps",
+   "groups": {
+    "food": [
+     "There are jars of {fruit} here and jars of honey, and a cover of linen over every one.",
+     "Cheeses lie on straw here, each with a date pressed in the rind.",
+     "There are {n} bowls on it, turned from one tree, and a loaf mould in the shape of a sheaf.",
+     "Onions hang from the edge in plaits. Behind them is a crock of {fruit} in vinegar."
+    ],
+    "plate": [
+     "Dishes of pewter stand on edge here, from the largest to the least.",
+     "There are {n} cups on it. Each is wrapped in green cloth, and one cloth is empty.",
+     "A ewer and a basin are set here together, both polished thin."
+    ],
+    "work": [
+     "The tools are laid on it in the order that they are used, from the awl to the whetstone.",
+     "There are pots of glue on it, and a cup of bent nails kept to be straightened.",
+     "Patterns cut from thin board hang along it. Each is marked with the name of the piece."
+    ],
+    "arms": [
+     "Oil, rags and a whetstone are set out on it. The stone is worn hollow.",
+     "There are {n} helmets on it in a row, and a name is scratched inside each.",
+     "A lantern stands here with its glass clean, and beside it the book of the watches, filled in to last night."
+    ],
+    "rite": [
+     "Candle ends are kept here in a box, to be melted down. Beside them is a folded cloth of white linen.",
+     "A bell, a cup and a dish stand on it, each on a square of cloth.",
+     "Little lamps of clay are kept here, one inside another. Each has been lit once."
+    ],
+    "grave": [
+     "Rolls of clean linen lie on it, and a jar of {herb}.",
+     "Lamps for the dead stand on it in a row. There is no oil in them.",
+     "A comb and a spindle are laid out on it. The cup beside them is a child's."
+    ],
+    "store": [
+     "There is rope on it, in coils, and a box of candles.",
+     "Sacks are folded on it by the dozen, and a needle is stuck in the topmost.",
+     "Empty jars stand here with their stoppers beside them.",
+     "It holds {n} lamps, a funnel, and a tin of wicks."
+    ],
+    "food_left": [
+     "There are jars in a row here, and nothing covers them any longer. They are clean and dry inside.",
+     "There are {n} bowls on it, turned from one tree. The smallest has split."
+    ],
+    "plate_left": [
+     "There are {n} cups on it, black with age, and a clean ring where another stood.",
+     "Dishes stand on edge here. The pattern on them was of leaves."
+    ],
+    "work_left": [
+     "Tools lie on it in the order that they were used. The handles have gone, and the iron is brown.",
+     "Patterns cut from thin board hang along it. They have warped, and no two edges meet."
+    ],
+    "arms_left": [
+     "There are {n} helmets on it in a row, and a name is scratched inside each.",
+     "A lantern stands here, and beside it the book of the watches. The last night in it is not signed."
+    ],
+    "rite_left": [
+     "A bell, a cup and a dish stand on it. The cloths under them have gone to threads.",
+     "Little lamps of clay are kept here, one inside another. Each has been lit once."
+    ],
+    "grave_left": [
+     "Lamps for the dead stand on it in a row. There is no oil in them.",
+     "A comb and a spindle are laid out on it. The cup beside them is a child's."
+    ],
+    "store_left": [
+     "It holds {n} lamps, and a coil of rope that has kept its shape and nothing else.",
+     "Empty jars stand here with their stoppers beside them."
+    ]
+   }
+  },
+  "goodsAges": {
+   "discriminator": "age",
+   "groups": {
+    "old": [
+     "Dust lies over all of it."
+    ],
+    "ancient": [
+     "All of it is so old that it would not bear being lifted."
+    ]
+   }
+  },
+  "crates": {
+   "discriminator": "keeps",
+   "groups": {
+    "food": [
+     "The lid is off. There are apples inside, laid in straw so that no two touch.",
+     "It is nailed down. On the side is painted: HERRING, FOR THE DAYS OF FASTING.",
+     "It holds dried peas, to the brim. A wooden scoop stands in them.",
+     "It is packed with {n} jars of {fruit}. The straw smells of last summer."
+    ],
+    "plate": [
+     "The lid is off. There are spoons inside, rolled in cloth by the dozen.",
+     "It holds a dinner service for {n}, packed in bran. One plate has been mended with rivets."
+    ],
+    "work": [
+     "The lid is off. There are nails in it, in papers, the longest at the bottom.",
+     "It is full of offcuts, too good to burn. On every piece is written the name of the tree.",
+     "There are {n} pairs of hinges in it, as black as they came from the forge."
+    ],
+    "arms": [
+     "It is nailed down. On the side is painted: BOLTS, {N}. COUNT THEM OUT, AND COUNT THEM IN.",
+     "The lid is off. There are boots in it, every pair of them tied together.",
+     "It holds blankets, folded square. They smell of horses."
+    ],
+    "rite": [
+     "It holds candles, laid head to foot. They have never been lit.",
+     "The lid is off. Hymn books are stacked inside, and each has a number on its spine."
+    ],
+    "grave": [
+     "There is linen in it, cut into ribbons and rolled.",
+     "It holds lamps of plain clay, {n} of them, never lit.",
+     "The lid is off. There are wreaths inside, dried, with a ribbon to each and no writing on the ribbons."
+    ],
+    "books": [
+     "The lid is off. There is paper in it, ruled by hand and never written on.",
+     "It is full of the accounts, tied together by the year. The mice have been at the lowest of them."
+    ],
+    "store": [
+     "It is nailed down. On the side is painted: LAMP OIL. KEEP FROM THE FIRE.",
+     "The lid is off. There is a rope in it, tarred, in a single coil.",
+     "There is nothing in it but straw, and the print of a wheel that was packed there.",
+     "It holds crockery in straw, {n} pieces, and a list in a neat hand that says {n}.",
+     "It holds candles, packed in sawdust, and the sawdust smells of pine."
+    ],
+    "food_left": [
+     "The lid is off. There are apple pips inside, and the print of straw.",
+     "It holds jars, {n} of them. All that was in them has dried to a stain."
+    ],
+    "plate_left": [
+     "It holds a dinner service for {n}, packed in bran. The bran has gone to dust, and the plates lie on one another."
+    ],
+    "work_left": [
+     "It holds nails, rusted into one piece, in the shape of the paper that they were wrapped in.",
+     "There are {n} pairs of hinges in it that were never hung."
+    ],
+    "arms_left": [
+     "The lid is off. There are boots in it, and the leather of them is as hard as a horn.",
+     "It is nailed down. On the side is painted: BOLTS, {N}."
+    ],
+    "rite_left": [
+     "It holds candles, yellow with age, laid head to foot.",
+     "The lid is off. Hymn books are stacked inside, and the pages have grown together."
+    ],
+    "grave_left": [
+     "It holds lamps of plain clay, {n} of them, never lit.",
+     "The lid is off. There are wreaths inside, and they are only wire now."
+    ],
+    "books_left": [
+     "The lid is off. There is paper in it, as brown as a leaf at the edges. Nobody has written on it.",
+     "It is full of the accounts, tied together by the year. The mice have been at the lowest of them."
+    ],
+    "store_left": [
+     "There is nothing in it now but the print of a wheel that was packed there.",
+     "It holds crockery, {n} pieces, and a list in a neat hand that says {n}.",
+     "It is nailed down. On the side is painted: LAMP OIL. KEEP FROM THE FIRE."
+    ]
+   }
+  },
+  "crateAges": {
+   "discriminator": "age",
+   "groups": {
+    "new": [
+     "The wood is new, and still smells of the saw."
+    ],
+    "worn": [
+     "The corners are bound with iron, and knocked about.",
+     "It has been opened and nailed up again more than once."
+    ],
+    "old": [
+     "The boards have drawn apart, and there is light between them.",
+     "The nails have rusted, and have stained the wood in long streaks."
+    ],
+    "ancient": [
+     "The wood is soft as bread. All that was in it has settled into one dark cake.",
+     "The boards have fallen outward, and all that was in it lies between them, one dark cake with straw in it."
+    ]
+   }
+  },
+  "tombLids": {
+   "discriminator": "of",
+   "groups": {
+    "he": [
+     "A man lies carved on the lid, with a dog at his feet.",
+     "A knight lies on the lid in his armour, with his helmet beside him, and his face is young.",
+     "An old man is carved on the lid, sitting up, with a book open on his knees.",
+     "A crowned figure lies on the lid. The crown has been gilded, and the gold is still in the folds."
+    ],
+    "she": [
+     "A woman lies carved on the lid. Her hands are open.",
+     "A woman lies carved on the lid, in a traveller's cloak, with her shoes on.",
+     "A queen lies on the lid. The sculptor has given her a plain face, and a long look."
+    ],
+    "two": [
+     "Two are lying together on the lid, and the sculptor has turned them a little toward each other.",
+     "Two hands are cut in the lid, one holding the other."
+    ],
+    "child": [
+     "A child's figure lies on the lid, asleep, with one shoe.",
+     "The lid is small. A wren is carved on it, with its wings shut."
+    ],
+    "none": [
+     "The lid is plain, but for a sword cut in it from end to end.",
+     "A ship is carved on the lid, under full sail.",
+     "A tree is cut in the lid. The roots of it go down over the sides, and in under the stone.",
+     "The lid is carved like a folded cloth."
+    ]
+   }
+  },
+  "tombWords": {
+   "discriminator": "of",
+   "groups": {
+    "he": [
+     "HERE LIES {PERSON}. THE HARVEST WAS IN.",
+     "{PERSON}, WHO KEPT THE BRIDGE.",
+     "HE PLANTED THE OAKS. LOOK FOR HIM THERE.",
+     "{PERSON}. HIS WORD WAS GOOD.",
+     "HERE IS {PERSON}, THE LAST OF {HOUSE}. CLOSE THE GATE.",
+     "I SERVED UNDER SEVEN KINGS, AND I LOVED ONE OF THEM.",
+     "SLEEP, {PERSON}. WE HAVE THE WATCH."
+    ],
+    "she": [
+     "{PERSON}, AND ALL THE NAMES THAT SHE REMEMBERED.",
+     "{PERSON}. SHE CAME FROM OVER THE SEA, AND WAS NOT A STRANGER LONG.",
+     "{PERSON}. SHE SPOKE FOR THE POOR, AND WAS HEARD.",
+     "{PERSON} OF {PLACE}. LET THE LAMP BE LEFT.",
+     "HERE LIES {PERSON}. SHE FOUND THE WATER."
+    ],
+    "two": [
+     "THEY WERE PARTED ONE WINTER.",
+     "THE OTHER NAME WAS ADDED THAT AUTUMN.",
+     "NOW THERE IS TIME."
+    ],
+    "child": [
+     "{PERSON}, SEVEN SUMMERS.",
+     "SPEAK LOW.",
+     "{PERSON}. THE BIRDS ARE FED."
+    ],
+    "none": [
+     "TRAVELLER, I ALSO WAS IN HASTE.",
+     "I HAVE GONE TO SEE WHETHER IT IS TRUE.",
+     "LET NOBODY MOURN HERE IN THE EVENING.",
+     "THE SHIP CAME BACK."
+    ]
+   }
+  },
+  "tombAges": {
+   "discriminator": "age",
+   "groups": {
+    "new": [
+     "The mortar is pale, and there are flowers on the step. They are a week old.",
+     "The letters are sharp, and there is stone dust still in them."
+    ],
+    "worn": [
+     "The edge of the stone is worn smooth, at the height of a hand.",
+     "Candles have burned here, and have marked the stone."
+    ],
+    "old": [
+     "The carving is rubbed almost flat.",
+     "A crack runs across it from corner to corner. It has been filled with lead."
+    ],
+    "ancient": [
+     "The rest of the writing is worn away.",
+     "The stone has sunk at one end. Nobody has set it level again."
+    ]
+   }
+  },
+  "lands": {
+   "discriminator": "theme",
+   "groups": {
+    "ice": [
+     "Frost stands on it like fur.",
+     "All of it is held fast in the ice."
+    ],
+    "coral": [
+     "Salt has dried on it in white lines, one above another.",
+     "Little shells have fastened on it, as high as the knee."
+    ],
+    "mossed": [
+     "Moss has come up over the foot of it.",
+     "A root has found its way in behind."
+    ],
+    "basalt": [
+     "Fine ash lies on it."
+    ],
+    "sandstone": [
+     "Sand has drifted against the foot of it."
+    ],
+    "garden": [
+     "A bindweed has climbed it, and is in flower."
+    ],
+    "dungeon": [
+     "The wall behind it is black with water."
+    ]
+   }
+  },
+  "people": {
+   "discriminator": "of",
+   "groups": {
+    "he": [
+     "Ansgar",
+     "Berengar",
+     "Oswin",
+     "Corvin",
+     "Thurstan",
+     "Godric",
+     "Leofric",
+     "Piers",
+     "Wystan",
+     "Edric",
+     "Ulric",
+     "Everard"
+    ],
+    "she": [
+     "Ysolde",
+     "Maude",
+     "Hildeth",
+     "Emeline",
+     "Avenel",
+     "Isaude",
+     "Merewen",
+     "Rohese",
+     "Sunniva",
+     "Ailith",
+     "Tamsin",
+     "Damaris"
+    ],
+    "any": [
+     "Ansgar",
+     "Berengar",
+     "Oswin",
+     "Corvin",
+     "Thurstan",
+     "Godric",
+     "Leofric",
+     "Piers",
+     "Wystan",
+     "Edric",
+     "Ulric",
+     "Everard",
+     "Ysolde",
+     "Maude",
+     "Hildeth",
+     "Emeline",
+     "Avenel",
+     "Isaude",
+     "Merewen",
+     "Rohese",
+     "Sunniva",
+     "Ailith",
+     "Tamsin",
+     "Damaris"
+    ],
+    "child": [
+     "Ansgar",
+     "Berengar",
+     "Oswin",
+     "Corvin",
+     "Thurstan",
+     "Godric",
+     "Leofric",
+     "Piers",
+     "Wystan",
+     "Edric",
+     "Ulric",
+     "Everard",
+     "Ysolde",
+     "Maude",
+     "Hildeth",
+     "Emeline",
+     "Avenel",
+     "Isaude",
+     "Merewen",
+     "Rohese",
+     "Sunniva",
+     "Ailith",
+     "Tamsin",
+     "Damaris"
+    ],
+    "two": [
+     "Ansgar",
+     "Berengar",
+     "Oswin",
+     "Corvin",
+     "Thurstan",
+     "Godric",
+     "Leofric",
+     "Piers",
+     "Wystan",
+     "Edric",
+     "Ulric",
+     "Everard",
+     "Ysolde",
+     "Maude",
+     "Hildeth",
+     "Emeline",
+     "Avenel",
+     "Isaude",
+     "Merewen",
+     "Rohese",
+     "Sunniva",
+     "Ailith",
+     "Tamsin",
+     "Damaris"
+    ],
+    "none": [
+     "Ansgar",
+     "Berengar",
+     "Oswin",
+     "Corvin",
+     "Thurstan",
+     "Godric",
+     "Leofric",
+     "Piers",
+     "Wystan",
+     "Edric",
+     "Ulric",
+     "Everard",
+     "Ysolde",
+     "Maude",
+     "Hildeth",
+     "Emeline",
+     "Avenel",
+     "Isaude",
+     "Merewen",
+     "Rohese",
+     "Sunniva",
+     "Ailith",
+     "Tamsin",
+     "Damaris"
+    ]
+   }
+  },
+  "places": {
+   "discriminator": "of",
+   "groups": {
+    "any": [
+     "Merrow",
+     "Harrowdale",
+     "the Long Strand",
+     "Withy End",
+     "Cold Aston",
+     "Eldermere",
+     "the Vale of Orrin",
+     "Saltby",
+     "Three Rivers",
+     "Wenlow",
+     "Highgarth",
+     "the Old Ford"
+    ]
+   }
+  },
+  "houses": {
+   "discriminator": "of",
+   "groups": {
+    "any": [
+     "Aldermoor",
+     "Carrow",
+     "Thornby",
+     "Vaudrey",
+     "Hallam",
+     "Merle",
+     "Ashdown",
+     "Quillon",
+     "Ravenser",
+     "Wyke"
+    ]
+   }
+  },
+  "fruits": {
+   "discriminator": "of",
+   "groups": {
+    "any": [
+     "damsons",
+     "quinces",
+     "pears",
+     "sloes",
+     "plums"
+    ]
+   }
+  },
+  "herbs": {
+   "discriminator": "of",
+   "groups": {
+    "any": [
+     "myrrh",
+     "rosemary",
+     "bitter wormwood",
+     "dried lavender"
+    ]
+   }
+  },
+  "numbers": {
+   "discriminator": "of",
+   "groups": {
+    "any": [
+     "seven",
+     "nine",
+     "eleven",
+     "twelve",
+     "fourteen",
+     "twenty",
+     "thirty"
+    ]
+   }
+  },
+  "figures": {
+   "discriminator": "of",
+   "groups": {
+    "any": [
+     "he",
+     "he",
+     "he",
+     "she",
+     "she",
+     "she",
+     "none",
+     "none",
+     "two",
+     "child"
+    ]
+   }
+  }
+ },
+ "templates": {
+  "figure": {
+   "__no_id": true,
+   "of": "=lookup(figures, any)"
+  },
+  "shelfOfBooks": {
+   "__no_id": true,
+   "state": "=lookup(shelfStates, #age)"
+  },
+  "shelfBook": {
+   "__no_id": true,
+   "_book": "=lookup(books, #age)",
+   "title": "=dig(#_book, 'title')",
+   "margins": "=dig(#_book, 'margins')",
+   "person": "=lookup(people, any)",
+   "place": "=lookup(places, any)",
+   "house": "=lookup(houses, any)",
+   "fruit": "=lookup(fruits, any)",
+   "herb": "=lookup(herbs, any)",
+   "n": "=lookup(numbers, any)",
+   "num": "=lookup(numbers, any)"
+  },
+  "shelfOfGoods": {
+   "__no_id": true,
+   "state": "=lookup(goods, #keeps)",
+   "person": "=lookup(people, any)",
+   "place": "=lookup(places, any)",
+   "house": "=lookup(houses, any)",
+   "fruit": "=lookup(fruits, any)",
+   "herb": "=lookup(herbs, any)",
+   "n": "=lookup(numbers, any)",
+   "num": "=lookup(numbers, any)"
+  },
+  "crate": {
+   "__no_id": true,
+   "state": "=lookup(crates, #keeps)",
+   "wear": "=lookup(crateAges, #age)",
+   "person": "=lookup(people, any)",
+   "place": "=lookup(places, any)",
+   "house": "=lookup(houses, any)",
+   "fruit": "=lookup(fruits, any)",
+   "herb": "=lookup(herbs, any)",
+   "n": "=lookup(numbers, any)",
+   "num": "=lookup(numbers, any)"
+  },
+  "tomb": {
+   "__no_id": true,
+   "state": "=lookup(tombLids, #figure)",
+   "words": "=lookup(tombWords, #figure)",
+   "wear": "=lookup(tombAges, #age)",
+   "person": "=lookup(people, #figure)",
+   "place": "=lookup(places, any)",
+   "house": "=lookup(houses, any)",
+   "fruit": "=lookup(fruits, any)",
+   "herb": "=lookup(herbs, any)",
+   "n": "=lookup(numbers, any)",
+   "num": "=lookup(numbers, any)"
+  },
+  "land": {
+   "__no_id": true,
+   "state": "=lookup(lands, #theme)"
+  }
+ }
+}
