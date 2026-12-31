@@ -44,6 +44,16 @@ describe('the gold while a threat stands the company off', () => {
       .toEqual({ step: back, said: 'A boar warns you off, and is beyond you as you are: go back while you can.' });
     expect(beyond({ ...back, marks: attack.marks })?.step).toBeUndefined();
   });
+  // A bell to be searched for in a boar's wallow, a thing the aim asks and the boar would not wait for: it had led the
+  // page, though its row said that the fight could be lost, and two thieves of the first level fell there (OR-14120).
+  it('is on the way back, never on an act of the aim that means a fight to be lost', () => {
+    const back = cand('exit:back', 'way', { whys: ['retreat'], exit: 'exit:back' });
+    const search = cand('search', 'act', { whys: ['advance'] });
+    const at = (c: Candidate) => AimStandoff.of(screen, { acts: [{ ...gilt(c), continues: undefined }],
+      cands: [c, attack, back, stand], acting: [c], grave: AimContinuity.grave, beyond: () => true });
+    expect(at({ ...search, marks: attack.marks })?.step?.choice).toBe('exit:back');
+    expect(at(search)).toBeUndefined();
+  });
   // Out of doors every way on is into the next hex, a journey: kite's monk, stopped by two footpads on her road, had
   // the gold on the one back to the bridge (OR-13422; test/gold-rounds-d).
   it('is on no journey, back or round, and says to go back all the same', () => {

@@ -27,12 +27,16 @@ export class AimStandoff {
     const threat = Engaged.threat(screen);
     if (!threat || !screen.warned) { return undefined; }
     const gold = at.acts.find(a => a.continues), own = gold && at.cands.find(c => c.choice === gold.choice);
-    if (own ? this.answers(own) && !this.journey(own) : at.acting.some(c => this.answers(c))) { return undefined; }
-    const by = screen.warned.by, who = `${by.charAt(0).toUpperCase()}${by.slice(1)}`, many = Counted.several(by);
     const subjects = new Set(Engaged.subjects(screen));
+    // An act of the aim's own there that the threat will not wait for is no answer to it, where the fight it means is
+    // one the company could lose: a cat's bell in a boar's wallow, searched for with the boar standing over them, had
+    // led two thieves on by the page's first row till it fell on them, and the way back was never led (OR-14120).
+    if (own ? this.answers(own) && !this.journey(own)
+      : at.acting.some(c => this.answers(c) && (this.at(c, subjects) || !this.lost(c, at.grave)))) { return undefined; }
+    const by = screen.warned.by, who = `${by.charAt(0).toUpperCase()}${by.slice(1)}`, many = Counted.several(by);
     // (Words at a toss that fail into a fight meet nothing safely: OR-13194.)
     const safe = at.cands.find(c => this.answers(c) && !c.toss && c.kind !== 'wait' && (this.round(c) || this.at(c, subjects))
-      && !c.marks.some(m => at.grave.includes(m.kind))) ?? at.past?.();
+      && !this.lost(c, at.grave)) ?? at.past?.();
     // Met safely, it does not stand in the aim's way, and is not said to (impatient-presser-v3-3, P143: "The sacred
     // beetles stands in your aim's way", said of them and of the hound while the way on went by them, gold).
     if (safe) { return { step: safe, said: `${who} ${many ? 'warn' : 'warns'} you off.` }; }
@@ -40,7 +44,7 @@ export class AimStandoff {
     // that way the aim waits for more hands (Guarded.beyond), and does not turn round to it again. Porthalen's warrior,
     // alone before the keeper of the vault, was led to its rings and its moonstone, and it fell on her at the second.
     const back = at.cands.find(c => c.kind === 'way' && c.whys.includes('retreat') && this.answers(c)
-      && !c.marks.some(m => at.grave.includes(m.kind)));
+      && !this.lost(c, at.grave));
     // Out of doors the way back is a journey, and none is gold while somebody warns the company off: a monk stopped on
     // her road by two footpads had it gold on to the bridge she came by (OR-13422). It leads plain, the same said.
     if (back && at.beyond?.()) {
@@ -60,6 +64,10 @@ export class AimStandoff {
     return !at.held && (out || at.cands.some(c => c.kind === 'way' && !!c.exit && this.answers(c)))
       ? { ...leads, said: `${who} ${many ? 'warn' : 'warns'} you off here, but ${many ? 'do' : 'does'} not bar the way out.` }
       : { ...leads, said: `${who} ${many ? 'stand' : 'stands'} in your aim's way, and will not let you by.` };
+  }
+  // At a risk never led in gold.
+  private static lost(c: Candidate, grave: readonly string[]): boolean {
+    return c.marks.some(m => grave.includes(m.kind));
   }
   // Offered while engaged: neither a step across the country nor a journey (Engaged.rows).
   private static answers(c: Candidate): boolean {
