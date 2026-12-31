@@ -24,3 +24,41 @@ Feature: Stories that keep their participants, stakes, pressures and continuatio
       village's scenes made again. No number of lines is asked of anybody
     Status: open (30 Dec)
     When: M22-gamma, Instruments
+
+  @OR-13962 @P2 @direction
+  Scenario: A petition, an accusation, an oath and a confession are acts of the world, each leaving what such an act leaves
+    Wanted: A small set of dramatic acts: petition, accusation, bargain, recognition, revelation, confrontation,
+      confession, promise, reconciliation, discovery. A confession changes what is known, an accusation a tie, an oath
+      makes a promise, a revelation opens a way. What somebody believes, what they claim, what the player knows and
+      what is so are four things | the owner, 30 December (asks/2026-12-30-scenes-dramatized.md, DR-661)
+    How: drawn from the first plays of OR-13919 and never before them: each act a play needed, set beside what there
+      is (belief.kyr, bonds.kyr, promises, handedOn), and only what is missing added. Acceptance: two plays share an
+      act with nothing written for either; an accusation that is false leaves the truth as it was
+    Status: open (30 Dec)
+    When: M22-gamma, Instruments
+
+  @OR-13963 @P2 @requirement
+  Scenario: Whoever can mend the thing itself may, and the errand made for it is over
+    Wanted: A priest who can heal the sick child heals her, and the scene is another scene from there: nobody is sent
+      for herbs. Today herbs are the one cure (data/goings-on/fever), and the child is nobody: she is told of on the
+      green and never met | the owner, 30 December (asks/2026-12-30-scenes-dramatized.md, DR-661)
+    How: the sickroom of OR-13919: the child a person in her own house, her mother by her; then what heals a fever
+      asked of the rules (a spell, a gift, a potion, herbs), never listed by the errand. Then the other errands are
+      read for the same: which wants could a calling, a spell or a thing carried answer at once. Acceptance: a priest,
+      a thief and a warrior each come to her; the priest may end it in one act, is thanked for that and not for herbs,
+      and no aim to find herbs is left; whoever goes away has gone away, and the child's nights go on
+    Status: open (30 Dec)
+    When: M22-gamma, World
+
+  @OR-13964 @P2 @direction
+  Scenario: A later scene comes of what an earlier one left, and never of a count of steps
+    Wanted: A story's causes are apart from the order in which the player meets its scenes. A scene is a part with
+      roles, bound to people, places and things there already are, and it is offered because something happened: the
+      sister who counted the cups, met again a year on | the owner, 30 December (asks/2026-12-30-scenes-dramatized.md,
+      DR-661)
+    How: after two plays stand: one scene that three different endings of an earlier one may lead to, its roles filled
+      from the world as it was left. Acceptance: in three lives it comes twice, for two causes, and is told by its
+      cause; in the third nothing calls for it and it does not come. Beside OR-13850's census, which says how often a
+      life meets a second scene at all
+    Status: open (30 Dec)
+    When: M22-gamma, World

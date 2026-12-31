@@ -4934,3 +4934,20 @@ are better ones to put in their place.
 
 [The ask, and what the game has toward each](architecture/mission-22/beta/asks/2026-12-30-achievements.md). Adds to: DR-638.
 Rows: OR-13960, OR-13961.
+
+### DR-661 · A scene is played and not reported; whoever is suffering is there, and whoever can mend it may · 2026-12-30 · active
+
+The owner, 30 December: "existing situations are frequently represented without being dramatized", with a commission for a few
+exemplary scenes, and "nothing to break sequence over". The lead's distilling, which can be taken back:
+
+- **Scenes first, then machinery.** Five plays are written as we would like to hear them (OR-13919). What they need and the engine
+  has not is then built, and nothing is built for scenes nobody has written.
+- **Whoever a scene is about is in it,** a person in a place, and not spoken of by another somewhere else.
+- **The author gives the predicament and never the way out.** Whoever can end it at once may, by the rules any act has (OR-13963).
+- **A plain human trouble is enough.** No conspiracy or twist is added to make a scene weigh more.
+- **It is judged by listening,** apart from whether it could be finished. A lint may refuse a line, and never passes a scene.
+
+Trade-off: the sickroom is chosen over a new story, so the first proof is an errand made again and not something nobody has seen.
+
+[The commission, and where each part of it is](architecture/mission-22/beta/asks/2026-12-30-scenes-dramatized.md). Adds to: DR-638,
+DR-045. Rows: OR-13962 to OR-13964, OR-13918, OR-13919.

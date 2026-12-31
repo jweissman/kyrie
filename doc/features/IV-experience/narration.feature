@@ -1469,6 +1469,10 @@ Feature: Narration
       wonder. Of each it is asked which people, ties, past events and acts it needs, and those are built, never its
       ending. "Let us encounter the suffering child, the frightened parents and their immediate predicament" | the
       owner, 30 December (asks/2026-12-30-territory-and-drama.md, DR-638)
+    Note: 30 December, the same night (asks/2026-12-30-scenes-dramatized.md, DR-661): the five are the sickroom, the royal
+      banquet, the failed expedition, the reunion and the discovery; each begins in the middle of things, in speech and in
+      what is done, and is judged by listening to it: are the circumstances and the stakes understood, are the people
+      remembered, is there something to do, does it matter. No lint's number stands for that
     How: the sick child first, being the smallest: written as a play, its needs listed against the engine's, the
       circumstance staged, and three characters sent through it. Acceptance: the three plays that come of it differ in
       what is done and are each worth hearing; a play edited from the record adds no tie, turn or consequence that the
