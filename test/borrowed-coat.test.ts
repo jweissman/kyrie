@@ -75,7 +75,7 @@ describe('somebody hired who will not have the dead robbed', () => {
     await t.play(...Coat.up, 'To the green', 'To the gate');
     expect([Coat.has(t), Coat.along(t)]).toEqual([true, true]);
     expect(t.journey.latest).toContain('Hob puts a hand over the founder\'s iron ring on the counter. \'Not that.\'');
-    await t.perform(t.campaign.offered().find(o => /^sell/.test(o.schema) && o.id.includes(thing))!.id);
+    await t.perform(t.campaign.offered().find(o => o.schema?.startsWith('sell') && o.id.includes(thing))!.id);
     expect(Coat.told(t)).toContain('You said you needed it.');
     expect(Coat.along(t)).toBe(false);
   });
