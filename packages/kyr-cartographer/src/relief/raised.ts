@@ -21,7 +21,7 @@ export class Raised {
   private static readonly open = [0.74, 0.74, 0.8] as const;
   private static readonly outer = 254;
   // Things are drawn a little higher than they are told.
-  private static readonly over = 1.15;
+  static readonly over = 1.15;
   readonly rgba: Uint8ClampedArray<ArrayBuffer>;
   private readonly light: Record<'lamps' | 'here' | 'wallLamps' | 'wallHere' | 'close', Coarse>;
   private readonly moon: readonly { light: Coarse; colour: Colour; over: number }[];
