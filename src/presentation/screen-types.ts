@@ -6,6 +6,7 @@ import type { QuarterRow } from './quarters';
 import type { Surface } from 'kyr-lang';
 import type { Counter } from './trade-model';
 import type { Danger } from './danger-sense';
+import type { Spared } from './spared-reading';
 import type { FloorRow } from './floors';
 import type { CharacterSheet, Development, Recruit } from './character-sheet';
 import type { Face, FigureCell, Portrait } from '../ports/presentation-resources';
@@ -219,7 +220,8 @@ export interface TargetRow {
   says?: string[];
   // For those the company could fight: how the most seasoned member reckons a fight would go, and, for one it could
   // lose, the help that can be had (FightHelp, CL-52).
-  reckoning?: { danger: Danger; text: string; help?: string; mortal?: boolean; cause?: string };
+  // spared: how it would go by the order alone, where that is clearly graver (SparedReading).
+  reckoning?: { danger: Danger; text: string; help?: string; mortal?: boolean; cause?: string; spared?: Spared };
   // Someone who has joined the company: not here so much as with you, and to be talked to wherever you are.
   companion?: boolean;
   // Lame (hobbled: a broken leg), which the party's aside says of one who follows the company (PartyAside).
@@ -598,6 +600,8 @@ export interface CombatScreen {
   // How the fight stands as the company reckons it now, every round it is not over (the owner, 6 November: a plain
   // danger line, not a ledger to read the odds from).
   standing?: { danger: Danger; text: string };
+  // How it would go from here by the order alone, where that is clearly graver, said on the order's own rows.
+  spared?: Spared;
   // Who is still to act this round, in order, the one acting first.
   order: string[];
   // The laws of the place the fight is fought in, held by everyone in it.

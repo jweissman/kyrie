@@ -33,4 +33,19 @@ export class ReckonedWords {
     return `${likely ? `you would likely beat ${them}, but` : `you could beat ${them}, but it could go against you, and`} ${
       who} could fall${alone ? ', with no one to get you up' : ''}`;
   }
+  // A fight the company is told it would win, in which the foes win back a quarter of their strength or more on the
+  // mean (a captain's Second Wind, twice in a fight), says so (OR-10020: Morrow came back to unhurt twice, and the
+  // company that was told it would likely beat him fled).
+  static readonly mending = 0.25;
+  static mends(fight: { mended: number }, who: string): string {
+    return fight.mended >= ReckonedWords.mending ? ` ${who} can heal in the fight.` : '';
+  }
+  // A fight in which most of what the company lands is shrugged off is a long one, whoever wins it, and says so
+  // before it is begun, with what would serve better where the foe is the worse for something (PT-23).
+  static grind(fight: { blunted: number; hurtBy: string[] }, them: string): string {
+    if (fight.blunted <= 0.5) { return ''; }
+    const better = fight.hurtBy.filter(k => k !== 'all');
+    return ` It will be long: your weapons barely bite ${them}${better.length ? `; ${better.join(' or ')} would serve better`
+      : ''}.`;
+  }
 }

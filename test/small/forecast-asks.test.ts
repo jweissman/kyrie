@@ -54,10 +54,10 @@ describe('whether a fight asks before it is begun', () => {
   beforeEach(() => { DangerSense.forget(); });
   it('is the whole reckoning\'s answer, by fewer of its fights, whichever is asked first', async () => {
     const cost = { asked: 0, whole: 0 }, seen = new Set<boolean>();
-    // Two clerics, a warrior and a mage: the owlbear's odds lie near a line of theirs, where a whole reckoning plays
-    // on and the question alone need not. Others are clear of it, and have little to save (a cleric with a warrior,
-    // and a thief with a mage, since half a caster's fights are reckoned with no spell spent: OR-14025).
-    for (const company of [['cleric', 'cleric'], ['warrior', 'mage']]
+    // A cleric and a warrior, a thief and a mage: the owlbear's odds lie near a line of theirs, where a whole reckoning
+    // plays on and the question alone need not. Two of one calling are clear of it, and have little to save (two
+    // clerics and two mages since a foe's blow lands as often as the SRD says: OR-11018).
+    for (const company of [['cleric', 'warrior'], ['thief', 'mage']]
       .map(of => party.map((p, i) => ({ ...p, classId: of[i]! })))) {
       const campaign = await begun(company), bands = ForecastTool.bands(campaign);
       DangerSense.forget();
@@ -94,7 +94,7 @@ describe('whether a fight asks before it is begun', () => {
   // (OR-13221).
   it('says whether she would fall as the whole does, by fewer of its fights', async () => {
     const cost = { fells: 0, whole: 0 }, seen = new Set<boolean>();
-    for (const of of [['cleric', 'cleric'], ['warrior', 'mage']]) {
+    for (const of of [['cleric', 'warrior'], ['thief', 'mage']]) {
       const campaign = await begun(party.map((p, i) => ({ ...p, classId: of[i]! })));
       const bands = ForecastTool.bands(campaign);
       const said = (how: 'fells' | 'whole', make: (band: string) => boolean) => {

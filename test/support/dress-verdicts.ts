@@ -22,6 +22,8 @@ export class DressVerdicts {
   static readonly combat = new ToldFields<CombatScreen>().all({
     both: ['whose', 'head', 'grind', 'halted', 'threshold', 'coming', 'foes', 'allies', 'moment',
       'reckoned', 'known', 'standing', 'order', 'laws', 'exchanges', 'after', 'cost', 'onward'],
+    'engine: what an order keeps back, and how the fight would go so, is said on the order\'s own rows (FightPace)':
+      ['spared'],
     'engine: whose turn, how it went and what can be done are said by whose, exchanges and the hand\'s rows':
       ['turn', 'actor', 'actorName', 'ours', 'outcome', 'you', 'round', 'abilities', 'unavailable', 'danger', 'log'],
     'engine: a fight\'s clock is seen on each fighter and never named (DR-482), and the order followed is said on its row':

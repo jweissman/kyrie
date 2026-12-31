@@ -674,9 +674,9 @@ Feature: Companions and hirelings
       against it: where one in ten of those fights would itself warn of somebody (Warned), it is a fight they should win,
       and says who could go down
     Status: closed (31 Dec, easily-won-1231). Of 42 fights told as easily won to companies of the first level, 14 warned of
-      somebody and are told so now; no other warns in more than two of 24. And half of a caster's fights are reckoned as
-      an order fights them, with nothing spent that it leaves to its own row (OR-14105): of 90 fights an order had won 11
-      less often than was said, and 4 now
+      somebody and are told so now; no other warns in more than two of 24. And a fight that takes a
+      caster's spells says so, "It will take your spells", where the order that spares them (OR-14105) would do clearly
+      worse, and the order's own row says how it would go
     When: M22-beta, Game
 
   @OR-14026 @P2 @defect

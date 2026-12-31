@@ -3,6 +3,7 @@ import type { Creature } from '../creature';
 import { Effects } from '../effects';
 import type { CombatEvent } from '../model';
 import { Muster } from '../muster';
+import type { Spends } from './spared-reading';
 import { Conditions as ConditionSense } from '../ports/conditions';
 
 // What a fight played out to be reckoned came to (DangerSense's trials).
@@ -10,9 +11,11 @@ import { Conditions as ConditionSense } from '../ports/conditions';
 // company's blows that landed on the foes, and how many of them the foes mostly shrugged off, and what the foes are
 // hurt by, tell a fight that will be a grind before it is begun (PT-23).
 // mended: how much of their strength the foes won back in it (a captain's Second Wind), of what they came in with.
-// warned: one of the company the fight itself would have warned of (Warned).
+// warned: one of the company the fight itself would have warned of (Warned). spent: what the one who plays spent of
+// what an order leaves to a row of its own (SparedReading).
 export interface Trial { won: boolean; fell: string[]; hurt: number; held?: string; blows: number; blunted: number;
-  hurtBy: string[]; harmed?: boolean; lead: boolean; mended?: number; warned?: string | undefined }
+  hurtBy: string[]; harmed?: boolean; lead: boolean; mended?: number; warned?: string | undefined;
+  spent?: Spends | undefined }
 export class Rehearsed {
   // Read as it ended, uncopied (view, record): each read a copy had been a tenth of a reckoning's fights.
   static read(battle: Battle, ours: Creature[], foes: Creature[]): Trial {

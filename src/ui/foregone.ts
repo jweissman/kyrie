@@ -2,6 +2,7 @@ import type { Battle } from '../battle';
 import type { CampaignView } from '../campaign-view';
 import { DangerSense, type Danger } from '../presentation/danger-sense';
 import type { Act, Screen } from '../presentation/screen-types';
+import { SparedReading } from '../presentation/spared-reading';
 import { FightShown } from './fight-shown';
 
 // A fight told in a line: one as good as won before it begins (its reckoning: easily won), or one that should be won
@@ -11,7 +12,8 @@ import { FightShown } from './fight-shown';
 // blind playtest, 14 November: six rounds of a fight the game had called easily won, "clerical work"; BP-01). The one
 // rule the host, the terminal and the runner read.
 export class Foregone {
-  // The reckonings a fight is foregone at, with nothing said of it but how it would go.
+  // The reckonings a fight is foregone at, with nothing said of it but how it would go: as the order that fights it
+  // through would have it go, its spender's spells unspent (SparedReading.pressed).
   static readonly dangers: ReadonlySet<string> = new Set(['slight']);
   // How the first of the fights a command brings was said to go, where the row that began it said so; and those begun.
   private said: Danger | undefined;
@@ -34,8 +36,9 @@ export class Foregone {
     return this.dangers.has(this.reckoned(screen, command) ?? '');
   }
   private static reckoned(screen: Screen | undefined, command: string): Danger | undefined {
-    return screen?.people.find(p => p.reckoning && this.attacks(p.acts).some(a => a.command === command))?.reckoning
-      ?.danger;
+    const said = screen?.people.find(p => p.reckoning && this.attacks(p.acts).some(a => a.command === command))
+      ?.reckoning;
+    return said && SparedReading.pressed(said);
   }
   // How a fight that came at the company would go, as it is first asked of them: one easily won is told in a line where
   // it is met, its costs and all, never a page of rounds (28 December, OR-10938). In its first moment alone
@@ -45,7 +48,7 @@ export class Foregone {
     if (!battle.opening || battle.rehearsed) { return undefined; }
     const ours = new Set(battle.state.combatants.filter(f => f.team === 'fighters').map(f => f.id));
     return battle.events.some(e => e.type === 'action' && ours.has(e.command.actor)) ? undefined
-      : DangerSense.of(battle).danger;
+      : SparedReading.pressed(DangerSense.of(battle));
   }
   private static attacks(acts: Act[]): Act[] {
     return acts.flatMap(a => [...a.does === 'attack' ? [a] : [], ...this.attacks(a.children ?? [])]);
