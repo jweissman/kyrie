@@ -72,6 +72,10 @@ world: the way out of a page (rule 3), a lens mark, the diamond, a likeness, a b
 - **A find before the way on** (28 December; OR-13070, a builder's call that can be taken back): where the first of the
   four would be a way out of the place, what lies there for the taking comes before it, and the gold stands second
   (FindsFirst). It is so once: gone on from, the find stands second.
+- **The company's other work beside the way on, in a town** (30 December; DR-652, a builder's call that can be taken back):
+  where the aim followed goes on by a way from here, one other aim held has a row next to the gold, plain, and gives it up
+  after six decisions (HeldLead.besides). Of the aims there are to take up at home, one that leads elsewhere comes before
+  one that leads back to where the company has just been (Homecoming).
 - **Owed speech** takes a slot, at a place and in a talk alike (today it can make five).
 - **The client's own rows** (a lens's Leave it and More…, a fight's More…, Back and Not now, the inline look, the told
   column's pull) become the engine's question's rows, or go.

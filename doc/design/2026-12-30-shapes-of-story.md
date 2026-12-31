@@ -53,6 +53,25 @@ between them, favours and pleasures apart. Near is there and back in a day: four
 - **A town gives its held work few rows:** of 83 town pages with an aim followed and another held, 13 had a row for another.
   That is OR-13903's.
 
+**Which aim a company at home is led to next** (OR-13903, DR-652). The first mend (whoever is here turned to before the way
+on, DR-651) was held because the sixteen lives came to fewer places by it: 44 where there had been 52, and 2 at the median
+where there had been 3. Twelve lives lost none. The four that did:
+
+| Life | Places | At which page | What it held besides |
+|---|---|---|---|
+| s0's cleric | 6 to 2 | The shop and the shrine, moves 64 to 67 and 75 to 80 | The pinfold, the Lull, the smith's word, the bushel. No row for any: her aim was open, and went down again each time. Before the mend it had been blocked at move 68, and only for that was she offered another |
+| kite's mage | 5 to 3 | The shop, move 69, no aim followed | The way into Battlegate, second to one man's next job at the toll-hall he had come from. Three jobs there, one after another |
+| talirawe's cleric | 3 to 2 | The shop, move 85, no aim followed | The mill, the smith's word. She was offered her sister, below, where she had come from |
+| s4's mage | 6 to 5 | Wrayford, move 99 | Nothing kept back: the same story in another order, not done by the hundredth move |
+
+- **The measure is not at fault, but for the last.** The stories' own presses come to three in a hundred at the median. Three
+  of the four lost their places by the aim that was offered next.
+- **One thing it does not see.** All the floors under a church are one place to it.
+- **A row beside the gold moves no led life,** for a led player takes the first row. The order at home does. Read again so,
+  kite's mage went by Battlegate to Streamhold, and talirawe's cleric brought the delver home, carried the smith's word and
+  came to the woods. S0's cleric has the row at each homecoming, and goes down all the same: her aim's next part is below, and
+  is followed on into.
+
 ## The shapes
 
 A shape is what is at stake, who opposes, what the company can do, and how it can end.

@@ -20,9 +20,10 @@ export interface Host { bound?: { id: string; name: string; minutes: number }; r
 
 // What the glance leads with, the aim to take up, and, where that aim comes after the place's own leads, the reasons of
 // the acts it still comes before: one of elsewhere than the adventure the company is in (HeldActs.bare), or one beside
-// an aim followed that waits (HeldActs.idle; HeldLead.fold). And whether whoever is spoken to is heard out before it.
+// an aim followed that waits (HeldActs.idle; HeldLead.fold). And whether whoever is spoken to is heard out before it;
+// or whether it stands next to the way on that the aim followed is led by (HeldLead.besides).
 export interface Held { acts: Promoted[]; pull?: Promoted; before?: ReadonlySet<string>; heard?: true;
-  continuance?: Continuance }
+  next?: true; continuance?: Continuance }
 
 // The acts the host leads the glance with: the journey set out on, and the aim to follow.
 export class HeldActs {
@@ -38,9 +39,13 @@ export class HeldActs {
   // gold once it is taken up, and two rows of the four had led to the fallen stones on the lost sister's first page
   // ("Your sister went into the fallen stones", "To the fallen stones under the beeches"). The way is still the
   // place's, among its ways.
-  static with({ acts, pull, before, heard, continuance }: Held, screen?: Pick<Screen, 'aims'>): Promoted[] {
+  static with({ acts, pull, before, heard, next, continuance }: Held, screen?: Pick<Screen, 'aims'>): Promoted[] {
     if (!pull) { return acts; }
     const beside = this.beside({ acts, continuance }, pull, screen), kept = acts.filter(a => !beside.has(a.choice));
+    if (next) {
+      const on = kept.findIndex(a => a.continues) + 1;
+      return [...kept.slice(0, on), pull, ...kept.slice(on)];
+    }
     // After what is urgent (tier 0: a danger, an answer), never before it.
     // After what the place itself leads with, before its ways back and out and last of the four at most, an aim of
     // elsewhere in an adventure or at its way in, or one beside an aim that waits (OR-8125): at the way into the vale
@@ -108,7 +113,7 @@ export class HeldActs {
     // been left with nothing but the offer (at the fallen stones, the way back to the landing, for the ring tower).
     if (screen?.aims?.some(a => a.followed) && this.leading(acts, pull, screen)) { return new Set(); }
     const about = HeldActs.own(screen, pull.aim);
-    return new Set(acts.filter(a => HeldActs.leadsBy(a, pull, about) && !this.named(a, continuance))
+    return new Set(acts.filter(a => HeldActs.leadsBy(a, pull, about) && !a.continues && !this.named(a, continuance))
       .map(a => a.choice));
   }
   // Whether it is the row the page names for the aim followed: its step, or its way said to be at a risk
