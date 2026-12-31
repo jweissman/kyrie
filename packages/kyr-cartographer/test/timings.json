@@ -10,6 +10,7 @@
     "test/stand.test.ts": 200,
     "test/ink-names.test.ts": 260,
     "test/plan-built.test.ts": 8,
-    "test/plan-stops.test.ts": 228
+    "test/plan-stops.test.ts": 228,
+    "test/pointed-at.test.ts": 1400
   }
 }

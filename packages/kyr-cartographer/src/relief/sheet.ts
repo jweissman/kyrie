@@ -1,4 +1,4 @@
-import type { FloorPlan, Point } from '../plan-types';
+import type { Box, FloorPlan, Point } from '../plan-types';
 import { PlanSeams } from '../plan-seams';
 import { PlanWalls } from '../plan-walls';
 import { RoomCut } from '../room-cut';
@@ -22,16 +22,21 @@ export class Sheet {
   readonly cave: boolean;
   // How high its walls stand over the floor, how thick they are, and how far down the foot of it goes, in squares; and
   // how much of its walls is gone, of one.
-  readonly wall: { tall: number; thick: number; foot: number; worn: number };
+  readonly wall: { tall: number; thick: number; foot: number; worn: number; pier: number };
   // How much of each point is floor; and how much is, but for the ways out of a building, which have no wall beyond
   // them.
   readonly open: Field;
   readonly within: Field;
+  // The squares whose stone is cut larger than the rest, or smaller; and where there is no floor but the land, four
+  // points to a square.
+  readonly paved: ReadonlyMap<number, 'slabs' | 'setts'>;
+  readonly ground?: Field;
   // How near a wall is to where an event has gone through it, four points to a square.
   readonly broken?: Field;
   constructor(readonly plan: FloorPlan, readonly unit: number,
     readonly from: { left: number; top: number; across: number; down: number },
-    corner: Point = [from.left, from.top]) {
+    readonly how: { corner: Point; close?: boolean } = { corner: [from.left, from.top] }) {
+    const { corner } = how;
     this.off = [Math.round((from.left - corner[0]) * unit), Math.round((from.top - corner[1]) * unit)];
     this.wide = Math.round(from.across * unit); this.tall = Math.round(from.down * unit);
     const { made, shapes } = plan;
@@ -39,14 +44,44 @@ export class Sheet {
     const finishes = Finishes.in(plan, this.stone);
     if (finishes) { this.finishes = finishes; }
     this.wall = { tall: shapes?.wall ?? 1.05, thick: shapes?.thick ?? (made === 'cave' ? 0.42 : 0.34),
-      foot: shapes?.foot ?? 1.15, worn: shapes?.worn ?? 0 };
+      foot: shapes?.foot ?? 1.15, worn: shapes?.worn ?? 0, pier: shapes?.piers ?? shapes?.wall ?? 1.05 };
+    const bare = this.bare(shapes?.marks ?? []);
+    if (bare) { this.ground = bare; }
     if (shapes?.breaches?.length) { this.broken = this.breached(shapes.breaches); }
-    this.within = this.opened(); this.open = this.gone(this.within);
+    this.paved = this.paving(); this.within = this.opened(); this.open = this.gone(this.within);
+  }
+  // Where there is no floor but the land: what is laid on it after is not bare.
+  private bare(marks: NonNullable<FloorPlan['shapes']>['marks']): Field | undefined {
+    const first = marks.findIndex(m => m.lies === 'ground');
+    if (first < 0) { return undefined; }
+    const paved = marks.slice(first).filter(m => m.lies === 'slabs' || m.lies === 'setts');
+    return this.coarse().with(...marks.filter(m => m.lies === 'ground').map(m => m.at))
+      .without(...paved.map(m => m.at)).field.blurred(1, 1);
+  }
+  private paving(): Map<number, 'slabs' | 'setts'> {
+    const { plan: { width, shapes } } = this, out = new Map<number, 'slabs' | 'setts'>();
+    for (const { at, lies } of shapes?.marks ?? []) {
+      if (lies !== 'slabs' && lies !== 'setts') { continue; }
+      const [l, t, r, f] = at.reduce<Box>(([a, b, c, d], [x, y]) => [Math.min(a, x), Math.min(b, y), Math.max(c, x),
+        Math.max(d, y)], [Infinity, Infinity, -Infinity, -Infinity]);
+      for (let y = Math.floor(t); y < f; y++) {
+        for (let x = Math.floor(l); x < r; x++) {
+          if (PlanWalls.holds(at, x + 0.5, y + 0.5)) { out.set(y * width + x, lies); }
+        }
+      }
+    }
+    return out;
   }
   brush(): Brush { return new Brush(this.wide, this.tall, { unit: this.unit, left: this.from.left,
     top: this.from.top }); }
   // A plain row of the picture, to read a grain or a field into.
   row(): Float32Array { return new Float32Array(this.wide); }
+  // The grain of a stone, of so many squares from one height of it to the next. Seen close it is finer than an eye can
+  // count, or its heights would show as so many little squares.
+  stoneGrain(by: number, which: number): Grain {
+    const { unit, how: { close } } = this;
+    return close ? Grain.of(1.5 + by * 2, which, 0.55) : Grain.of(unit * by, which);
+  }
   // A row of a grain, lying as it does on the whole picture.
   grain(of: Grain, y: number, row: Float32Array): void { of.read(y + this.off[1], row, this.off[0]); }
   // Which square of the plan the first point of a row or a column is on; a square past its edge is none.

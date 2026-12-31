@@ -1,20 +1,17 @@
-import type { Box, PlanLeaving, PlanWay, Point, Side } from '../plan-types';
+import type { Box, FloorPlan, PlanDoor, PlanLeaving, PlanWay, Point, Side } from '../plan-types';
 import { Ground } from '../ground';
 import { PlanMouths } from '../plan-mouths';
 import type { Brush, Colour } from './brush';
 import { Doors } from './doors';
 import type { Sheet } from './sheet';
+import type { Stone } from './stones';
 
 // The ways on that a floor is left by, its stairs and its holes; and its doors, each hung where it stands (Doors).
 export class DoorsAndStairs {
   static of(sheet: Sheet, on: Brush, lies: Brush): void {
     const { plan } = sheet;
-    const ways = new Map(plan.ways.map(w => [w.id, w]));
     for (const d of plan.doors) {
-      const way = ways.get(d.way), middle = this.middle(d.square, plan.width);
-      Doors.hang(sheet, d, way?.mouth ? Doors.hung(way.mouth, this.toward(way, plan.width), middle)
-        : Doors.edge(d, plan.width),
-          on);
+      this.door(plan, d, sheet.stone, on);
     }
     for (const w of plan.ways) {
       // On to what is not known it goes off into the dark.
@@ -24,6 +21,16 @@ export class DoorsAndStairs {
       for (const s of w.over) { this.crossing(sheet, w.squares.includes(s + 1), s, { on, lies }); }
     }
     for (const l of plan.leaving) { this.left(l, sheet, { on, lies }); }
+  }
+  // A door on a way of the floor, and one that the floor is left by.
+  static door({ ways, width }: FloorPlan, door: PlanDoor, stone: Stone, on: Brush): void {
+    const way = ways.find(w => w.id === door.way);
+    Doors.hang(stone, door, way?.mouth
+      ? Doors.hung(way.mouth, this.toward(way, width), this.middle(door.square, width)) : Doors.edge(door, width), on);
+  }
+  static leaf({ at: [x, y], side, door, mouth, shut }: PlanLeaving, stone: Stone, on: Brush): void {
+    Doors.hang(stone, { kind: door!, ...shut && { shut } },
+      Doors.hung(mouth!, [Ground.dx[side], Ground.dy[side]], [x + 0.5, y + 0.5]), on);
   }
   private static middle(s: number, width: number): Point { return [s % width + 0.5, Math.floor(s / width) + 0.5]; }
   // Where a way goes from its first square; of one with a bend in it, over its last two.
@@ -43,7 +50,7 @@ export class DoorsAndStairs {
     else if (l.by !== 'passage') { this.flight(l, lies, floor); }
     else if (!l.door && plan.shapes?.land === 'under') { this.stair(l, lies, floor); }
     const edge = l.mouth ? Doors.hung(l.mouth, [Ground.dx[l.side], Ground.dy[l.side]], middle) : Doors.before(l);
-    if (l.door && l.mouth) { Doors.hang(sheet, { kind: l.door, ...l.shut && { shut: l.shut } }, edge, on); }
+    if (l.door && l.mouth) { this.leaf(l, sheet.stone, on); }
     else if (l.shut) { Doors.across(edge, on); }
   }
   // One way going over another: its floor carried across between two low walls, and the other coming to it on either

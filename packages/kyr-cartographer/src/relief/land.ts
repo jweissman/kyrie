@@ -7,6 +7,7 @@ import { Coarse } from './coarse';
 import type { Field } from './field';
 import { Grain } from './grain';
 import type { Sheet } from './sheet';
+import { Terrain } from './terrain';
 
 // The ground of a land, the one and the other of its colours; what it blows or grows in over a floor, and how much.
 interface Kind { low: Colour; high: Colour; drift: Colour; much: number }
@@ -30,8 +31,9 @@ export class Land {
   // small: how much of the floor is open, four points to a square.
   constructor(private readonly sheet: Sheet, private readonly name: Exclude<StructureLand, 'under'>, small: Field) {
     const { wide, tall, unit, open } = sheet, u = unit;
-    const { seen } = sheet.plan.shapes!; this.whole = !seen;
-    const about = sheet.coarse().with(...sheet.plan.shapes?.tiers?.map(t => t.outline) ?? []).field;
+    this.whole = !sheet.plan.shapes!.seen;
+    const { rooms, shapes } = sheet.plan, wells = rooms.flatMap(r => r.wells ?? []);
+    const about = sheet.coarse().with(...shapes?.tiers?.map(t => t.outline) ?? [], ...wells).field;
     about.most(small);
     const far = new Coarse(about.far(36), u / 4, wide);
     this.rgb = new Float32Array(wide * tall * 3); this.solid = new Float32Array(wide * tall);
@@ -42,16 +44,34 @@ export class Land {
       for (const [i, grain] of grains.entries()) { sheet.grain(grain, y, this.rows[i]!); }
       this.row(y, far.read(y), open.at);
     }
+    if (sheet.ground || sheet.how.close) { Terrain.lay(sheet, name, [this.rgb, this.solid]); }
   }
   // One row of it. off: how far from the building each point is.
   private row(y: number, off: Float32Array, open: Float32Array): void {
     const { solid, sheet: { plan: { shapes } } } = this, seen = shapes!.seen;
     for (let x = 0, s = y * off.length; x < off.length; x++, s++) {
       const near = 1 - (off[x]! / 4 - 1) / 7;
-      if (near <= 0 || open[s]! >= 1) { continue; }
+      if (near <= 0 || (open[s]! >= 1 && !this.sheet.ground)) { continue; }
       const much = (near >= 1 ? 1 : near ** 1.35) * (seen
         ? Math.max(this.out(x, y, seen), Land.about(off[x]! / 4, shapes!.near)) : 1);
       if (much > 0) { solid[s] = much; this.point(s * 3, x, y); }
+    }
+  }
+  // The land itself, laid where a building has no floor: before the light, which falls on it as on any floor.
+  bare(rgb: Float32Array): void {
+    const { sheet, sheet: { ground, unit, wide, tall, stone: { air } } } = this;
+    if (!ground) { return; }
+    const near = new Coarse(ground, unit / 4, wide), ragged = Grain.of(unit * 0.8, 29), row = sheet.row();
+    for (let y = 0, s = 0; y < tall; y++) {
+      const by = near.read(y);
+      sheet.grain(ragged, y, row);
+      for (let x = 0; x < wide; x++, s++) {
+        const much = Math.min(1, Math.max(0, (by[x]! - 0.5 + (row[x]! - 0.5) * 0.5) * 7 + 0.5));
+        if (by[x]! < 0.02 || much <= 0) { continue; }
+        for (let i = 0; i < 3; i++) {
+          rgb[s * 3 + i] = rgb[s * 3 + i]! * (1 - much) + this.rgb[s * 3 + i]! / air[i]! * much;
+        }
+      }
     }
   }
   // How much is seen so far from a room that is known: all of it by the wall, and less and less.
@@ -92,7 +112,7 @@ export class Land {
   // and more the more of it has fallen.
   static drift(sheet: Sheet, rgb: Float32Array, small: Field): void {
     const land = sheet.plan.shapes?.land ?? 'under';
-    if (land === 'under') { return; }
+    if (land === 'under' || sheet.ground) { return; }
     const { unit, wide, tall, open, wall: { worn } } = sheet, { drift, much } = this.of[land];
     const share = much * Math.min(1.15, 0.72 + 0.7 * worn), near = new Coarse(small.blurred(2.8), unit / 4, wide);
     const grains = [Grain.of(unit * 2, 22), Grain.of(unit / 2, 23), Grain.of(unit / 4, 24)],
