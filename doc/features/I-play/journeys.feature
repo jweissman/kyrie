@@ -118,7 +118,7 @@ Feature: Journeys over known ways
 
   Scenario: never goes round between two places, nor stops without a word (sixteen heroes in four countries)
     Spec: test/led-lives.test.ts
-    In: the night's led lives
+    In: the lives led by night
     Test: are led by gold that never goes round, nor breaks its word, nor stops without one
 
   Scenario: never goes round between two places, nor stops without a word (a ranger, a prince, an aristocrat and a commoner)
