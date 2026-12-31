@@ -7,7 +7,7 @@ import type { StandRoom, StandWay } from './stand-types';
 // the middle of a hall; and before the altar of a church, its own tiles.
 export type Laid = 'cross' | 'pool' | 'carpet' | 'chancel';
 export interface AskedStandRoom extends StandRoom {
-  name: string; was: StructureUse; finish?: StructureFinish;
+  name: string; alike?: string; was: StructureUse; finish?: StructureFinish;
   // Which floor it is on: 0 is the ground, -1 is under it.
   floor?: number;
   // What open ground is; whether its ways to what is like it have no doors in them; and what stands in it.

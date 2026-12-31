@@ -1133,7 +1133,7 @@ Feature: Dungeons and sites
       last resort, stairs that come up where they went down. The sketch stood 23 of 24 up, with 21 of 917 ways not
       drawn. Acceptance: over 200 keys each, every ground floor passes OR-13988, and somebody shown the plans in grey
       names the kind
-    Status: open (30 Dec). The abbey is OR-13878; the castle, the campus and the town are still to do
+    Status: open (31 Dec). The abbey is OR-13878 and the campus is OR-13881; the castle and the town are still to do
     When: gamma, Instruments
 
   @OR-13878 @P1 @requirement
@@ -1150,6 +1150,62 @@ Feature: Dungeons and sites
     Status: closed (31 Dec, plans-abbey): packages/kyr-cartographer/src/stand stands it up, told of each role by
       data/generation/stands.json; 200 of 200, the longest of them in a sixth of a second. One is kept as a
       record (packages/kyr-cartographer/test/structures/abbey.json). A forest country lays one of its own (OR-13879)
+    When: gamma, Instruments
+
+  @OR-13881 @P1 @requirement
+  Scenario: An academy is laid out as itself, and no two of them alike
+    Wanted: "Keep metric geometry and graphical realization downstream of the authoritative topology" | the owner, 30
+      December (asks/2026-12-30-a-pattern-language-for-architecture.md; DR-670)
+    How: colleges stand each about a court of its own, or with one side of it open: on a great court, along a walk, or
+      on either hand of one. A gatehouse has one of four fronts. A stair goes up as well as down. Acceptance: over 200
+      keys every room and way is there, true by OR-13988 on every floor, no passage is longer than 16 squares, and each
+      plan and each front is met with at least fifteen times
+    Spec: test/academies-stood.test.ts
+    In: an academy stood up from its rooms and what joins them
+    Test: has every room and every way, by two hundred keys, and no passage that goes far
+    Status: closed (31 Dec, plans-academies): 200 of 200 (packages/kyr-cartographer/src/stand/block-quads.ts). What a room
+      is called and holds in an academy is under kinds in data/generation/stands.json. One is kept as a record
+      (packages/kyr-cartographer/test/structures/academy.json). No country lays one yet
+    When: gamma, Instruments
+
+  @OR-13882 @P1 @defect
+  Scenario: A name on a plan is in its own room or beside it, and rooms of a kind have one name between them
+    Wanted: a name on a plan says which room it is of, and ten rooms alike are not a list | found by the lead, 31
+      December, in the picture of an abbey
+    How: a name goes outside the wall, nearer to its own room than to any other, or on that room's own floor; or it is
+      left off until the company is there. Rooms told apart by a number alone are of a kind, with one name for the most of
+      them that stand together. The company's own room, and one with a note on it, is named by itself
+    Spec: packages/kyr-cartographer/test/ink-names.test.ts
+    In: the names on the plan of a great place
+    Test: stand each on its own floor, or outside the wall and nearer to its own place than to any other
+    Status: closed (31 Dec, plans-academies): the church and the frater of an abbey had been named on the yard between
+      them, two walks on the garth, and a mill-yard on the room with the hay
+    When: gamma, Instruments
+
+  @OR-13883 @P2 @defect
+  Scenario: A plan opens on a phone far enough out to show what is about the room the company is in
+    Wanted: the rooms next to the one stood in are on the page | found by the lead, 31 December, in the picture of an
+      abbey's gate at a phone's width
+    How: a map handed over is as wide as the page and no wider, with at least 24 squares by 16 on it and names of its own
+      size on a phone; the page's own plan draws no nearer than some twenty points to a square there. A room that nobody has come to
+      is still only a name where its way goes
+    Spec: test/maps-handed-over.test.ts
+    In: a map handed over
+    Test: is seen whole on a phone, with ground about what little is known
+    Status: closed (31 Dec, plans-academies)
+    When: gamma, Instruments
+
+  @OR-13884 @P1 @defect
+  Scenario: A plan turned on its side has every wall it had
+    Wanted: a plan that is wider than it is tall is the same building on a phone | found by the plans helper, 31
+      December, in the picture of an abbey at a phone's width
+    How: the open ground among the rooms is turned with the rest of a plan. Acceptance: four quarter turns of a plan
+      give the plan
+    Spec: packages/kyr-cartographer/test/structure-plan.test.ts
+    In: a floor of a building told as a record
+    Test: is itself again after four quarter turns, the open ground among its rooms with the rest
+    Status: closed (31 Dec, plans-academies): the ground had lain where it was before the turn, and taken the walls
+      between the sisters' cells and those of their church
     When: gamma, Instruments
 
   @OR-13879 @P1 @requirement

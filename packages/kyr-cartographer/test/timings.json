@@ -8,6 +8,7 @@
     "test/plan-relief.test.ts": 137,
     "test/walked.test.ts": 120,
     "test/stand.test.ts": 200,
+    "test/ink-names.test.ts": 260,
     "test/plan-built.test.ts": 8
   }
 }

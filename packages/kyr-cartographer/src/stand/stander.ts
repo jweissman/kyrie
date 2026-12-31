@@ -29,7 +29,7 @@ export class Stander {
   // As many tries as are asked for, or until one is good enough; none, where none stood.
   // root: where the first room stands, of a floor that is come to from another.
   static of(graph: StandGraph, seed: number, { tries, root }: { tries: number; root?: Box }): Stood | undefined {
-    const blocks = Blocks.of(graph);
+    const blocks = Blocks.of(graph, seed);
     let best: Stood | undefined;
     for (let t = 0, good = 0; t < tries && good < 3; t++) {
       const stood = new Stander(graph, blocks, new Dice(seed * 1000 + t)).stood(root);
@@ -39,6 +39,8 @@ export class Stander {
     }
     return best;
   }
+  // How many rooms stand as one, that are the most of a place.
+  private static readonly most = 18;
   // A passage no longer than this is one that would be built.
   static readonly far = 14;
   private stood(at?: Box): Stood | undefined {
@@ -71,8 +73,9 @@ export class Stander {
     for (const [gaps, strict] of [[[1, 3, 4, 6, 9, 13], true], [[1, 3, 5, 8], false]] as const) {
       if (!strict && this.farther(id, from, shapes)) { return true; }
       for (const gap of gaps) {
-        // One that others are to be joined to on the same side leaves them a lane.
-        if (crowd && gap < 4) { continue; }
+        // One that others are to be joined to on the same side leaves them a lane, but not courts that stand as one:
+        // they are the whole of that side.
+        if (crowd && gap < 4 && block.at.size < Stander.most) { continue; }
         const best = shapes.flatMap(shape => spots.beside({ id, from, shape, gap })).sort((p, q) => p.cost - q.cost)
           .slice(0, 60).find(s => !strict || standing.room(id, s.at, { ...s, had }));
         if (best) { this.set(id, from, best); return true; }

@@ -33,6 +33,8 @@ export interface StructureYard { outline: readonly Point[]; by: readonly string[
 export interface StructureRoom {
   // The author's word for it (drawing_room), and what it is called ("the drawing-room").
   id: string; name: string;
+  // What it and those like it are each called, where there are several of a kind: "the cell", of the third cell.
+  alike?: string;
   // What it was built for, and what it is for now, where that is another thing.
   was: StructureUse; use?: StructureUse;
   // Which floor it is on, where there is more than one: 0 is the ground, 1 is over it, -1 is under it.

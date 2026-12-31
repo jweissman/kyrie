@@ -72,7 +72,7 @@ export class PlayMaps {
     notes: readonly MapNote[]): Promise<{ title: string; svg: string }[]> {
     if (sheet) {
       return [{ title: Words.upper(screen.path.at(-1)?.name ?? screen.place.name),
-        svg: `<div class="paper">${await this.drawing(sheet, this.marks(sheet), notes)}</div>` }];
+        svg: `<div class="paper">${await this.drawing(sheet, notes)}</div>` }];
     }
     const of: Numbered[] = notes.map((n, i) => ({ placeId: n.placeId, number: i + 1 }));
     const on = new Set(town?.cells.map(c => c.id));
@@ -81,21 +81,35 @@ export class PlayMaps {
       ...country ? [{ title: Words.upper(name), svg: `<div class="paper"${CountryMap.right(country) ? ' dir="rtl"' : ''}>${
         CountryMap.svg(country, of.filter(n => !on.has(n.placeId)))}</div>` }] : []];
   }
-  private static marks({ plan, names, here }: FloorSheet): InkMarks {
-    const [, , w] = PlanInk.frame(plan);
-    return PlanInk.marks(plan, { names, here, size: Math.max(11.5, w / 78) });
+  // So much ground at the least, in squares, that a room stood in alone is seen with where its ways go.
+  private static readonly least = [24, 16] as const;
+  // How wide it is on a phone and at the most on a desk, and how tall its names are on each, in points.
+  private static readonly pages = { phone: [390, 12.5], broad: [1236, 15.5] } as const;
+  // The names for one page: those of a kind are written once, but one that has a note is named by itself.
+  private static marks({ plan, names, here, alike }: FloorSheet, notes: readonly MapNote[], page: 'phone' | 'broad'): InkMarks {
+    const within = PlanInk.frame(plan, this.least), [wide, tall] = this.pages[page];
+    return PlanInk.marks(plan, { names, here, within, near: page === 'phone', own: new Set(notes.map(n => n.placeId)), ...alike && { alike },
+      size: tall * within[2] / Math.min(wide, this.across(within[2])) });
   }
-  // The painting, and over it, in the same measure, the names and the numbers of the notes.
-  private static async drawing(sheet: FloorSheet, marks: InkMarks, notes: readonly MapNote[]): Promise<string> {
-    const { plan, here } = sheet, { unit } = PlanInk, frame = PlanInk.frame(plan);
+  // How wide a drawing is at the most, in points, so that a small one is not laid out great.
+  private static across(units: number): number { return units / PlanInk.unit * this.fine; }
+  private static text({ id, at: [x, y], lines, size }: InkMarks['names'][number], kind: string): string {
+    return `<text class="${kind}" data-place="${esc(id)}" font-size="${size.toFixed(1)}" stroke-width="${(size * .3).toFixed(1)}">${lines.map((line, i) =>
+      `<tspan x="${x.toFixed(1)}" y="${(y + i * size * 1.05).toFixed(1)}">${this.said(line)}</tspan>`).join('')}</text>`;
+  }
+  // The painting, and over it, in the same measure, the names and the numbers of the notes. Every room says its name to
+  // whoever asks it, written or not.
+  private static async drawing(sheet: FloorSheet, notes: readonly MapNote[]): Promise<string> {
+    const { plan, here, names } = sheet, { unit } = PlanInk, frame = PlanInk.frame(plan, this.least);
+    const pages = (['broad', 'phone'] as const).map(page => ({ page, marks: this.marks(sheet, notes, page) })), { marks } = pages[0]!;
     const square = Math.max(12, Math.min(this.fine,
       Math.floor(this.widest / PlanRelief.box(plan)[2])));
     const picture = new PlanRelief(plan, square).picture(here), [x, y, w, h] = picture.box.map(n => n * unit);
-    const src = await this.webp(picture), text = marks.names.map(n => `<text${n.id === here ? ' class="here"' : ''} font-size="${
-      n.size.toFixed(1)}" stroke-width="${(n.size * .3).toFixed(1)}">${n.lines.map((line, i) => `<tspan x="${n.at[0].toFixed(1)}" y="${
-      (n.at[1] + i * n.size * 1.05).toFixed(1)}">${esc(line)}</tspan>`).join('')}</text>`);
-    return `<svg viewBox="${frame.map(n => n.toFixed(1)).join(' ')}" role="img" aria-label="The rooms and ways you know">`
-      + `<image href="${src}" x="${x}" y="${y}" width="${w}" height="${h}" preserveAspectRatio="none"/>${text.join('')}${
+    const src = await this.webp(picture), text = pages.flatMap(({ page, marks: { names: all } }) =>
+      all.map(n => this.text(n, n.id === here ? `${page} here` : page)));
+    const rooms = marks.rooms.map(({ id, d }) => `<g class="room"><title>${this.said(names[id] ?? '')}</title><path d="${d}"/></g>`);
+    return `<svg class="floor" style="max-width:${this.across(frame[2]).toFixed(0)}px" viewBox="${frame.map(n => n.toFixed(1)).join(' ')}" role="img" aria-label="The rooms and ways you know">`
+      + `<image href="${src}" x="${x}" y="${y}" width="${w}" height="${h}" preserveAspectRatio="none"/>${text.join('')}${rooms.join('')}${
         this.numbers(marks, notes)}</svg>`;
   }
   // Each note's number in its room; of two notes on one room, side by side.
@@ -136,6 +150,11 @@ svg{display:block;width:100%;min-width:36rem;height:auto}
 svg text{font-family:"Sheet Sans",system-ui,sans-serif;fill:#eceae4;stroke:#0a0b0e;paint-order:stroke;stroke-linejoin:round;
  text-anchor:middle}
 svg .here{font-weight:700}
+svg.floor{min-width:0;margin:0 auto}
+.floor text{pointer-events:none}
+.room path{fill:transparent}
+.phone{display:none}
+@media(max-width:600px){.phone{display:inline}.broad{display:none}}
 .note circle{fill:#f3efe4;stroke:#0a0b0e;stroke-width:1.5}
 .note text{fill:#1a1712;stroke:none;font-weight:700}
 ol{list-style:none;counter-reset:n;max-width:46rem;margin:1.4rem auto 0}

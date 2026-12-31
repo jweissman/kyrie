@@ -3227,6 +3227,7 @@
     "test/first-leg.test.ts": 1500,
     "test/condition-named-lint.test.ts": 5200,
     "test/condition-named-readers.test.ts": 1500,
-    "test/left-tied.test.ts": 1500
+    "test/left-tied.test.ts": 1500,
+    "test/academies-stood.test.ts": 33000
   }
 }

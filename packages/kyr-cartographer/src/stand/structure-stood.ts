@@ -1,3 +1,4 @@
+import { Ground } from '../ground';
 import type { Box, Point } from '../plan-types';
 import { StructurePlan } from '../structure-plan';
 import type { Structure } from '../structure-types';
@@ -25,35 +26,60 @@ export class StructureStood {
   // The record of it; none, where no try of so many could make every way there is.
   static of(asked: StandAsked): Structure | undefined {
     const whole = new StructureStood(asked);
-    return whole.stand(0) && whole.below() ? whole.record() : undefined;
+    if (!whole.stand(0) || !whole.beyond()) { return undefined; }
+    const lost = asked.rooms.find(r => !whole.levels.some(l => l.stood.at.has(r.id)));
+    if (lost) { throw new Error(`There is no way to ${lost.id}`); }
+    return whole.record();
   }
   private level(id: string): number { return this.rooms.get(id)!.floor ?? 0; }
   private stand(floor: number, root?: { id: string; at: Box }): boolean {
-    const { asked: { rooms, ways, seed, tries = 40 } } = this, own = rooms.filter(r => this.level(r.id) === floor);
+    const { asked: { rooms, ways, seed, tries = 40 } } = this, near = this.together(root?.id ?? rooms[0]!.id);
+    const own = rooms.filter(r => near.has(r.id));
     if (root) { own.sort((p, q) => +(q.id === root.id) - +(p.id === root.id)); }
-    const graph = new StandGraph(own, ways.filter(w => [w.a, w.b].every(id => this.level(id) === floor)));
+    const graph = new StandGraph(own, ways.filter(w => near.has(w.a) && near.has(w.b)));
     const stood = Stander.of(graph, seed, { tries, ...root && { root: root.at } });
     if (!stood || stood.undone.length) { return false; }
     this.levels.push({ floor, stood, rooms: new StoodRooms(this.rooms, stood) });
     return true;
   }
-  // Every stair down from what stands, and what it comes to.
-  private below(): boolean {
-    for (const { floor, stood, rooms } of this.levels) {
+  // The rooms on one floor that are come to from one of them without a stair.
+  private together(first: string): ReadonlySet<string> {
+    const out = new Set([first]);
+    for (const id of out) {
+      for (const { a, b } of this.asked.ways) {
+        const to = a === id ? b : b === id ? a : id;
+        if (this.level(to) === this.level(id)) { out.add(to); }
+      }
+    }
+    return out;
+  }
+  // Every stair up or down from what stands, and what it comes to.
+  private beyond(): boolean {
+    for (const { stood, rooms } of this.levels) {
       for (const way of this.asked.ways) {
         const [a, b] = this.level(way.a) > this.level(way.b) ? [way.a, way.b] : [way.b, way.a];
-        if (!stood.at.has(a) || this.level(b) >= floor) { continue; }
-        const [long, wide] = this.rooms.get(b)!.size, stair = rooms.stair(a, 3);
-        const [x, y, w, h] = stair.at, d = stair.down;
-        this.stairs.push({ way: { ...way, a, b }, ...stair });
-        const off = Math.floor((wide - (d % 2 ? w : h)) / 2);
-        // The room under it goes on the way the stair comes down.
-        const at: Box = d === 0 ? [x - 1, y - off, long, wide] : d === 1 ? [x - off, y - 1, wide, long]
-          : d === 2 ? [x + w + 1 - long, y - off, long, wide] : [x - off, y + h + 1 - long, wide, long];
-        if (!this.stand(this.level(b), { id: b, at })) { return false; }
+        const under = stood.at.has(a), own = under ? a : b, next = under ? b : a;
+        const there = this.levels.some(l => l.stood.at.has(next));
+        if (this.level(a) === this.level(b) || !stood.at.has(own) || there) { continue; }
+        const stair = rooms.stair(own, 3), size = this.rooms.get(next)!.size;
+        const go = under ? stair : { at: stair.at, down: Ground.back(stair.down) };
+        this.stairs.push({ way: { ...way, a, b }, ...go });
+        const at = under ? StructureStood.under(stair, size) : StructureStood.over(stood.at.get(own)!, size);
+        if (!this.stand(this.level(next), { id: next, at })) { return false; }
       }
     }
     return true;
+  }
+  // The room under a stair goes on the way the stair comes down.
+  private static under({ at: [x, y, w, h], down: d }: Pick<StoodStair, 'at' | 'down'>, [long, wide]: Point): Box {
+    const off = Math.floor((wide - (d % 2 ? w : h)) / 2);
+    return d === 0 ? [x - 1, y - off, long, wide] : d === 1 ? [x - off, y - 1, wide, long]
+      : d === 2 ? [x + w + 1 - long, y - off, long, wide] : [x - off, y + h + 1 - long, wide, long];
+  }
+  // The room at the top of one stands over the room it goes up from.
+  private static over([x, y, w, h]: Box, [long, wide]: Point): Box {
+    const [u, v] = w >= h ? [long, wide] : [wide, long];
+    return [x + ((w - u) >> 1), y + ((h - v) >> 1), u, v];
   }
   // The same told from a corner a little way off it all.
   private frame(): { from: Point; size: Point } {
@@ -81,8 +107,8 @@ export class StructureStood {
     const { stood: { yards, at } } = ground, first = all[0]!.id;
     const own = new Map(levels.flatMap(level => [...level.stood.at.keys()].map(k => [k, level] as const)));
     const record: Structure = { id, kind, principle, land, theme, made: 'built', size, wall: 1.05, thick: 0.5, foot: 1.5,
-      rooms: all.map(({ id: k, name, was, finish, floor }) => ({ id: k, name, was, ...finish && { finish },
-        ...floor && { floor }, outline: own.get(k)!.rooms.outline(k) })),
+      rooms: all.map(({ id: k, name, alike, was, finish, floor }) => ({ id: k, name, ...alike && { alike }, was,
+        ...finish && { finish }, ...floor && { floor }, outline: own.get(k)!.rooms.outline(k) })),
       ways: [StoodWays.gate(gate, first, at.get(first)!),
         ...levels.flatMap(l => l.stood.lanes.map(q => ways.of(q))), ...stairs.map(s => StoodWays.stair(s))],
       marks: [...yards.map(y => ({ at: StoodLines.about(y.squares), lies: 'grass' as const })),

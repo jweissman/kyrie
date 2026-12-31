@@ -18,6 +18,10 @@ class Lodge {
     marks: [{ lies: 'carpet', at: this.box(9, 4, 2, 5) }], breaches: [this.box(3, 4, 2, 2)],
     fixtures: [{ kind: 'barrel', room: 'store', at: [15, 4, 1, 1], facing: 1 }, { kind: 'tree', at: [15, 11, 2, 2], facing: 1 }] };
   static readonly plan = StructurePlan.of(this.record);
+  // A number as near as a turn keeps it.
+  static near(this: void, _: string, value: unknown): unknown {
+    return typeof value === 'number' ? Math.round(value * 100) / 100 : value;
+  }
   static known(rooms: readonly string[]): FloorPlan {
     const known: Known = { rooms: new Set(rooms), ways: new Set(['door', 'front']), leaving: new Set(['front']) };
     return PlanKnown.of(this.plan, known);
@@ -64,6 +68,14 @@ describe('a floor of a building told as a record', () => {
     expect([PlanChecks.wrong(turned), PlanWalked.wrong(turned)]).toEqual([[], []]);
     expect(turned.shapes!.windows!.map(w => w.side)).toEqual(plan.shapes!.windows!.map(w => (w.side + 1) % 4 as Side));
     expect(turned.fixtures.map(f => f.kind)).toEqual(plan.fixtures.map(f => f.kind));
+  });
+  it('is itself again after four quarter turns, the open ground among its rooms with the rest', () => {
+    const yards = [{ outline: Lodge.box(13, 10, 4, 3), by: ['hall'] }], plan = StructurePlan.of({ ...Lodge.record, yards });
+    const once = PlanTurn.of(plan);
+    // Fifteen squares down, it is as far from the right after a turn as it was from the top before.
+    expect(once.shapes!.yards!.map(y => y.outline)).toEqual([[[5, 13], [5, 17], [2, 17], [2, 13]]]);
+    const again = JSON.stringify(PlanTurn.of(PlanTurn.of(PlanTurn.of(once))), Lodge.near);
+    expect(JSON.parse(again)).toEqual(JSON.parse(JSON.stringify(plan, Lodge.near)));
   });
   it('known in part has no land drawn where its other rooms may be, but what is seen out of its door', () => {
     const part = Lodge.known(['hall']), dark = Lodge.painted(part);

@@ -16,7 +16,8 @@ export class StoodFurnished {
   static of(record: Structure, floor: number, { asked, stand, stairs }: Told): StructureFixture[] {
     const plan = StructurePlan.of(record, { floor }), ground = new Ground(plan.width, plan.height);
     const chance = new Chance(record.id);
-    return plan.rooms.flatMap(room => {
+    // Two parts of one floor are furnished each by itself.
+    return plan.rooms.filter(room => stand.has(room.id)).flatMap(room => {
       const { apse, pieces } = asked.get(room.id)!;
       const doors = Furnisher.doors(room, { ground, ways: plan.ways, leaving: plan.leaving });
       room.head = apse ? stand.head(room.id) : Furnisher.head(room, doors, ground);

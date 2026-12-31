@@ -4,7 +4,7 @@ import type { PlaceGraph } from './place-graph';
 import type { Tables, Templates } from './place-inheriting';
 import { PlaceTemplates, type PlaceMaking } from './place-templates';
 import type { TraditionTable } from './place-traditions';
-import { StoodPlaces, type StandRole } from './stood-places';
+import { StoodPlaces, type StandTable } from './stood-places';
 
 // How a kind of building is laid (data/structures/laid): the pattern that draws it, and the word a module has for the
 // first room of a role, whatever the draw called it.
@@ -25,8 +25,8 @@ export class LaidRecords {
   private static read?: { texts: string; places: PlaceTemplates };
   static async of(laying: Laying, key: string, file: SettingFile): Promise<Structure> {
     const { laid: { patterns, place, called }, id, kind, principle, land, theme } = laying;
-    const places = await this.places(patterns, file), { roles } = JSON.parse(await file(this.stands)) as
-      { roles: Record<string, StandRole> };
+    const places = await this.places(patterns, file);
+    const roles = StoodPlaces.roles(JSON.parse(await file(this.stands)) as StandTable, kind);
     for (let i = 0; i < this.tries; i++) {
       const own = i ? `${key}:again:${i}` : key, { drawn } = places.tried(own, place, {});
       const stood = drawn && StructureStood.of(StoodPlaces.asked(this.called(drawn.graph, called), roles,

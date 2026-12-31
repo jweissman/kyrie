@@ -84,12 +84,12 @@ describe('a way that nobody can go along', () => {
   });
 });
 describe('the names on a small page', () => {
-  it('are those a step away first, and the rest where there is room outside', () => {
+  it('are that of where one is first, then those a step away, and the rest where there is room', () => {
     const plan = StructurePlan.of(Islands.record()), names = { west: 'the west', east: 'the east', shed: 'the shed' };
     const named = PlanInk.marks(plan, { names, here: 'shed', near: true }).names;
-    expect(named.map(n => n.id)).toEqual(['west', 'shed', 'east']);
-    const tight = PlanInk.marks(plan, { names, here: 'shed', near: true, size: 60 }).names;
-    expect(tight.map(n => n.id)).toEqual(['west', 'shed']);
+    expect(named.map(n => n.id)).toEqual(['shed', 'west', 'east']);
+    const tight = PlanInk.marks(plan, { names, here: 'shed', near: true, size: 90 }).names;
+    expect(tight.map(n => n.id)).not.toContain('east');
   });
   it('lie each on the floor of its own place and clear of the others, in a building of rings', async () => {
     const plan = StructurePlan.of(await Bun.file(`${import.meta.dir}/structures/grove.json`).json() as Structure);
