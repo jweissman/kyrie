@@ -9,6 +9,7 @@ import { RunnerFind } from './runner-find';
 import { MarkTruth } from './mark-truth';
 import { TrustCensus } from './trust-census';
 import { GoldPath } from './gold-path';
+import { Kept } from './kept';
 import { FavourAsked } from './favour-asked';
 
 // The reference life's two expeditions on s0, walked and measured (the owner's focus strike, 29 November, late night:
@@ -43,6 +44,27 @@ export class TwoExpeditions {
       '--opening', 'none']));
     const r = new Runner(journey.session);
     return new TwoExpeditions(r, journey.session.campaign, r.said('look'), o);
+  }
+  // The life back from its first trip, or come home to the board from it too, as whoever plays on from there finds it:
+  // a gold-follower's, with the trust contracts read at every turn, walked once a process and a copy handed to each.
+  private static readonly walked = new Map<string, Promise<TwoExpeditions>>();
+  static async after(way: 'first' | 'home'): Promise<TwoExpeditions> {
+    const walked = this.walked.get(way) ?? (async () => {
+      const w = way === 'home' ? await this.after('first') : await this.start({ follow: true, census: true });
+      if (way === 'home') { await w.back('main'); } else { await w.first(); }
+      return w;
+    })();
+    this.walked.set(way, walked);
+    return (await walked).copy();
+  }
+  // The life as it stands, with all that was kept of it, gone on from beside it.
+  private copy(): TwoExpeditions {
+    const session = Kept.beside(this.r.session), r = new Runner(session);
+    const w = new TwoExpeditions(r, session.campaign, r.said('look'), this.o);
+    w.steps.push(...this.steps); w.breaches.push(...this.breaches); Object.assign(w.told, this.told);
+    for (const id of this.held) { w.held.add(id); }
+    w.heard = this.heard ?? this.said(); w.trip = this.trip; w.path.as(this.path);
+    return w;
   }
   get world(): World { return this.campaign.world; }
   // The life as it stands, played on beside it under another seed (its draws keyed by it: RandomStreams), for trials

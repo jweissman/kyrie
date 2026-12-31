@@ -18,6 +18,12 @@ export class QuantityHands {
     const { avoided, turned } = trip.approach;
     if (avoided > 0 && ['nothing on', 'beyond'].includes(turned)) { this.refused.add(s); } else { this.refused.delete(s); }
   }
+  // A copy of a life, to be gone on from another way (EconomyLoop.trips): as this one's last expedition ended.
+  static alike(from: PlaySession, to: PlaySession): void {
+    if (this.refused.has(from)) { this.refused.add(to); }
+    const invested = QuantityStaging.invested.get(from);
+    if (invested !== undefined) { QuantityStaging.invested.set(to, invested); }
+  }
   // At the house, whoever is there for hire asked whether they would come, and taken on at their price: one a time.
   // With the Company's old hand or without her (QuantityStaging.enlists): a life read against the same without her is
   // to differ by her alone.

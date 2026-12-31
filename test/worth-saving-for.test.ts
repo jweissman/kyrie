@@ -6,9 +6,10 @@ import { FreshSeeds } from '../src/world/fresh-seeds';
 // Something worth saving for (OR-5443; doc/design/economy-1201.md (archived: docs-prune-2026-12-28)): the Company's old
 // hand, at the board's fire from the first return, says her price (300 coin, TownReturn.fee), and is taken on only once
 // the purse holds it.
-// The careful player makes five expeditions twice, with and without the hire, on every life of s0 to s20 begun in the
-// reference game's town (elsewhere no expeditions are made: QuantityStaging.begins): a sample fixed in advance, and
-// never chosen again for what it reads. The claims are of the lives that take her on, together:
+// The careful player makes five expeditions with the hire, and without it those from where she is taken on (what came
+// before is one life's: OR-13824), on every life of s0 to s20 begun in the reference game's town (elsewhere no
+// expeditions are made: QuantityStaging.begins): a sample fixed in advance, and never chosen again for what it reads.
+// The claims are of the lives that take her on, together:
 // the trips after bring home more with her than without, the company falls on no more of them, and the coin is spent
 // where without her it piles up. Never of one life, whose two or three trips are its dice: until 25 December four lives
 // were read here (s5, s9, s10 and s13, before them s1, s5 and s9), and each time a walk of the first town moved by an

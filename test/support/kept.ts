@@ -2,6 +2,7 @@ import { Journey } from '../../src/session/journey';
 import { StepPage, type StoredStep } from '../../src/session/step-page';
 import { PlaySession, type SessionCheckpoint } from '../../src/session/play-session';
 import { DrawnWorld } from '../../src/composition/drawn-world';
+import { PlayTool } from '../../src/cli/play-tool';
 import { NodeBundleSource } from '../../src/campaign/node-bundle-source';
 
 type Drawn = Parameters<typeof DrawnWorld.start>[1];
@@ -41,6 +42,13 @@ export class Kept {
     const journey = Journey.of(await DrawnWorld.start(seed, drawn, NodeBundleSource.shared));
     Kept.keep(start, journey);
     return new Kept(journey, start);
+  }
+  // Its journey, for a spec whose cases each begin the same life and go their own ways from it (OR-13824: a life's
+  // drawing is some four seconds and its resume a fifth of one).
+  static async begun(seed: string, drawn: Drawn): Promise<Journey> { return (await Kept.drawn(seed, drawn)).journey; }
+  // The same, as `kyrie play` is asked for it.
+  static asked(args: string[]): Promise<Journey> {
+    return Kept.of(`asked ${JSON.stringify(args)}`, async () => (await PlayTool.start(PlayTool.parse(args))).journey);
   }
   // A game a spec makes its own way (a country assembled and its gates gone through, facts given, a prefix played
   // that every case shares), made once in a process under the name the spec gives it and resumed for each case after
@@ -142,6 +150,12 @@ export class Kept {
   // A checkpoint this process kept is resumed as the engine resumes the starts it keeps (StartSnapshots): its module
   // not validated again, its facts as it kept them, and held to its record's last checksum (PlaySession.resume).
   private static readonly trusted = { trusted: true, settled: true };
+  // A game as it stands, to be gone on from beside it as whoever took up its save would: its frontier its own, where a
+  // copy (PlaySession.copy) has no story brought in by what happens in it, and no province installed as it is entered.
+  static beside(s: PlaySession): PlaySession { return this.taken(structuredClone(s.checkpoint()), this.trusted); }
+  private static taken(kept: SessionCheckpoint, handed: Parameters<typeof PlaySession.resume>[1]): PlaySession {
+    return DrawnWorld.again(PlaySession.resume(kept, handed), NodeBundleSource.shared);
+  }
   private static resumed(key: string, handed: Parameters<typeof PlaySession.resume>[1] = {}): Journey | undefined {
     const kept = this.kept.get(key);
     if (!kept) { return undefined; }
@@ -149,7 +163,7 @@ export class Kept {
     this.hits++;
     // A drawn world's frontier (what it held back, drawn when the company goes there) is the world's again, as a
     // save resumed in the terminal has it (Kyrie.resume).
-    const journey = Journey.of(DrawnWorld.again(PlaySession.resume(kept.checkpoint, handed), NodeBundleSource.shared));
+    const journey = Journey.of(this.taken(kept.checkpoint, handed));
     journey.taken.push(...StepPage.restored(structuredClone(kept.taken)));
     return journey;
   }

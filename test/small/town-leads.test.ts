@@ -20,7 +20,7 @@ const ledger = kept as unknown as Record<string, { value: number }>;
 // What the reference game's town gives of the country's provinces (the owner, 1 December: one grounded lead per
 // province, seen in town, asked of one person, only after the company's first return from the deep;
 // data/generation/town/notice.kyrt's returnlead, RegionGates.leads). The countries drawn only, no world built; the
-// life led by one into its province is CI's walk (test/features/world/the-town-leads-out).
+// life led by one into its province is CI's walk (test/features/world/the-second-expedition).
 const lead = (id: string) => Countries.provinces.find(c => c.id === id)!.lead;
 describe('the town\'s leads', () => {
   it('on s0 writes one for each province that has one, nearest first, each read only after the first return', async () => {

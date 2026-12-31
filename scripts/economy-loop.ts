@@ -5,6 +5,8 @@ import { ModuleWriter, type World } from 'kyr-lang';
 import { PlayTool } from '../src/cli/play-tool';
 import type { PlaySession } from '../src/session/play-session';
 import { QuantityExpeditions, type Trip } from './quantity/expeditions';
+import { Kept } from '../test/support/kept';
+import { QuantityHands } from './quantity/hands';
 import { QuantityLadder } from './quantity/ladder';
 import { QuantityStaging } from './quantity/staging';
 import { RepetitionCensus, type Walked } from './repetition-census';
@@ -25,6 +27,9 @@ export interface Return { n: number; coin: number; rations: number; afford: numb
   wanted?: [string, number]; dearest: [string, number]; earned: Partial<Record<Flow, number>>;
   spent: Partial<Record<Flow, number>>; eaten: number; prepared: string[]; items: number; fell: boolean;
   deepest: number; rooms: number; watches: number; hungry: number; ration: number }
+// Where a life stands as it sets about its n-th expedition, to be gone on from another way: a copy of its game, with
+// what the careful player keeps of it outside it.
+export interface Stand { s: PlaySession; n: number; seen: Map<string, Set<string>>; found: Set<string> }
 export class EconomyLoop {
   static flow(act: string, coin: number, rations: number): Flow {
     if (/^sell_/.test(act)) { return 'sale'; }
@@ -39,18 +44,24 @@ export class EconomyLoop {
   static rations(s: PlaySession): number {
     return s.campaign.world.number(ModuleWriter.call('quantity', 'party', 'rations'));
   }
-  // The session the expeditions play, its every command's coin and rations kept as it goes.
-  static async trips(seed = 's0', most = 5, rations?: number, record?: (n: number, ledger: Ledger[]) => void):
-    Promise<{ trips: Trip[]; wares: [string, number][]; returns: Return[] }> {
-    const returns: Return[] = [], trips: Trip[] = [];
+  // The session the expeditions play, its every command's coin and rations kept as it goes; and where it stood as each
+  // was set about, for a life read against the same one otherwise played: what the two share is played once (OR-13824).
+  // from: gone on from there, and only what is played after told.
+  static async trips(seed = 's0', most = 5, rations?: number, { record, from }: {
+    record?: (n: number, ledger: Ledger[]) => void; from?: Stand | undefined } = {}):
+    Promise<{ trips: Trip[]; wares: [string, number][]; returns: Return[]; stands: Stand[] }> {
+    const returns: Return[] = [], trips: Trip[] = [], stands: Stand[] = [];
     this.ledger = [];
     PlayTool.start = this.started;
     try {
       const run = QuantityExpeditions as unknown as { trip: (s: PlaySession, n: number, seen: Map<string, Set<string>>)
         => Promise<Trip>; standing: (s: PlaySession) => boolean };
-      await QuantityExpeditions.run(0, { grammar: true }, seed);
-      const s = this.session!, seen = new Map<string, Set<string>>();
-      for (let n = 1; n <= most && s.campaign.running && run.standing(s); n++) {
+      const again = from && this.stand(from);
+      if (again) { this.session = this.watched(again.s); QuantityExpeditions.found = again.found; }
+      else { await QuantityExpeditions.run(0, { grammar: true }, seed); }
+      const s = this.session!, seen = again?.seen ?? new Map<string, Set<string>>();
+      for (let n = again?.n ?? 1; n <= most && s.campaign.running && run.standing(s); n++) {
+        stands.push(this.stand({ s, n, seen, found: QuantityExpeditions.found }));
         if (rations !== undefined) { this.ration(s, rations); }
         const trip = await run.trip(s, n, seen);
         trips.push(trip);
@@ -59,7 +70,12 @@ export class EconomyLoop {
         record?.(n, ledger);
       }
     } finally { PlayTool.start = this.start; }
-    return { trips, wares: QuantityLadder.wares(this.session!.campaign), returns };
+    return { trips, wares: QuantityLadder.wares(this.session!.campaign), returns, stands };
+  }
+  private static stand({ s, n, seen, found }: Stand): Stand {
+    const copy = Kept.beside(s);
+    QuantityHands.alike(s, copy);
+    return { s: copy, n, seen: new Map([...seen].map(([at, acts]) => [at, new Set(acts)])), found: new Set(found) };
   }
   private static readonly start = PlayTool.start.bind(PlayTool);
   private static readonly commands = new WeakMap<PlaySession, PlaySession['command']>();
@@ -74,11 +90,14 @@ export class EconomyLoop {
   }
   // The life the expeditions begin, kept, and its every command's coin and rations with it.
   private static async started(...a: Parameters<typeof PlayTool.start>) {
-    const out = await EconomyLoop.start(...a), s = out.journey.session;
-    EconomyLoop.session = s;
-    EconomyLoop.commands.set(s, s.command.bind(s));
-    s.command = EconomyLoop.kept;
+    const out = await EconomyLoop.start(...a);
+    EconomyLoop.session = EconomyLoop.watched(out.journey.session);
     return out;
+  }
+  private static watched(s: PlaySession): PlaySession {
+    this.commands.set(s, s.command.bind(s));
+    s.command = this.kept;
+    return s;
   }
   // A command played as the session plays it (`this` the session), its coin, rations and hunger kept.
   private static async kept(this: PlaySession, ...a: Parameters<PlaySession['command']>) {
@@ -127,15 +146,17 @@ export class EconomyLoop {
   }
   static every(xs: number[]): string { return xs.filter((_, i) => i % 10 === 0).join(' '); }
   static name(k: string): string { return k.replace(/^.*__/, ''); }
-  // One life's five expeditions played twice, taking on the Company's old hand once the purse holds her price, and
-  // never (test/worth-saving-for, a process to a life). A life that never pays so much is played the once: what is read
-  // is of those that take her on.
+  // One life's five expeditions, taking on the Company's old hand once the purse holds her price, and the same life
+  // from as it set about the expedition she was taken on for, gone on without her (test/worth-saving-for, a process to
+  // a life). A life that never pays so much is played the once: what is read is of those that take her on.
   static async hire(seed: string, price: number): Promise<{ hired: Return[]; alone: Return[] }> {
-    const hired = (await this.trips(seed, 5)).returns;
-    if (!hired.some(r => (r.spent.hand ?? 0) >= price)) { return { hired, alone: [] }; }
+    const { returns: hired, stands } = await this.trips(seed, 5);
+    const at = hired.findIndex(r => (r.spent.hand ?? 0) >= price);
+    if (at < 0) { return { hired, alone: [] }; }
     QuantityStaging.enlists = false;
-    const alone = (await this.trips(seed, 5).finally(() => { QuantityStaging.enlists = true; })).returns;
-    return { hired, alone };
+    const { returns } = await this.trips(seed, 5, undefined, { from: stands[at] })
+      .finally(() => { QuantityStaging.enlists = true; });
+    return { hired, alone: [...hired.slice(0, at), ...returns] };
   }
   static async main(argv: string[]): Promise<number> {
     if (argv.includes('--lean')) { QuantityStaging.provision = 0; }

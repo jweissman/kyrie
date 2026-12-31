@@ -54,12 +54,12 @@ Feature: Adventures and their endings
     Test: draws the vessel, the trouble and the pay by the country, the same for the same staging
 
   Scenario: after the first return, a sign on the green is asked of one person, and its aim leads a life into the province
-    Spec: test/features/world/the-town-leads-out.pin.test.ts
+    Spec: test/features/world/the-second-expedition.pin.test.ts
     In: World › The town leads out
     Test: after the first return, a sign on the green is asked of one person, and its aim leads a life into the province
 
   Scenario: after the first return, a waymark on the old ride is noticed, nobody asked, and its track leads into the Lull
-    Spec: test/features/world/the-town-leads-out.pin.test.ts
+    Spec: test/features/world/the-second-expedition.pin.test.ts
     In: World › The town leads out
     Test: after the first return, a waymark on the old ride is noticed, nobody asked, and its track leads into the Lull
 

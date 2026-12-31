@@ -21,6 +21,11 @@ export class GoldPath {
   private readonly taken = new Map<string, number>();
   private before?: { aim: string; act: string; label: string; at?: string };
   constructor(private readonly campaign: Campaign) {}
+  // As another has read it so far, for a copy of its life.
+  as(of: GoldPath): void {
+    this.breaches.push(...of.breaches); this.judged = of.judged;
+    for (const [key, n] of of.taken) { this.taken.set(key, n); }
+  }
   // The gold as the turn offers it, read before an act is taken (that act, whether it is the gold, and the aim).
   offered(rows: readonly Offered[], act: string, at: string | undefined): void {
     const aim = Undertakings.followed(this.campaign)?.id, gold = rows.filter(x => x.aspects.includes('undertaking'));
