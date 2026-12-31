@@ -5,12 +5,15 @@ import { Recorded } from './recorded';
 
 // The nightlies' kept readings, each run's downloaded once into the cache beside the stats' own.
 export interface NightRead { day: string; run: number; values: Record<string, number> }
+export interface NightRun { databaseId: number; createdAt: string; headSha: string; conclusion: string }
 export class NightReads {
   static readonly dir = join(Recorded.root, 'node_modules/.cache/kyrie-stats/nights');
-  static last(n: number): NightRead[] {
-    const runs = JSON.parse(this.gh(`run list --workflow nightly.yml --branch main --event schedule --status completed `
-      + `--limit ${n} --json databaseId,createdAt`)) as { databaseId: number; createdAt: string }[];
-    return runs.reverse()
+  static readonly asked = (n: number): string => 'run list --workflow nightly.yml --branch main --event schedule '
+    + `--status completed --limit ${n} --json databaseId,createdAt,headSha,conclusion`;
+  static last(n: number): NightRead[] { return this.read(JSON.parse(this.gh(this.asked(n))) as NightRun[]); }
+  // The nights of the runs GitHub listed, the oldest first.
+  static read(runs: readonly NightRun[]): NightRead[] {
+    return [...runs].reverse()
       .map(r => ({ day: r.createdAt.slice(0, 10), run: r.databaseId, values: this.of(r.databaseId) }))
       .filter(r => Object.keys(r.values).length);
   }

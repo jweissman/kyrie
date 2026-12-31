@@ -5,6 +5,7 @@ import { join } from 'node:path';
 import { HealthScoreModel } from '../../scripts/health/score';
 import { Played } from '../../scripts/health/played';
 import { ColdPlay, type ColdRound } from '../../scripts/health/cold-play';
+import { ColdRuns } from '../../scripts/health/cold-runs';
 
 const round = (date: string, session: string): ColdRound => ({
   date, session, sha: 'a'.repeat(40), kind: 'reader', rubric: { id: 'first-hour', version: '1' },
@@ -69,6 +70,31 @@ describe('cold-play evidence', () => {
       expect(ColdPlay.ready(result.cold.rounds)).toBe(true);
       expect(ColdPlay.failed(root, today)).toBe(1);
       expect(ColdPlay.latest(rounds, '2026-12-19')).toEqual([]);
+    } finally { rmSync(root, { recursive: true }); }
+  });
+
+  it('says of version 3 how many runs had no basic fault and what those scored, apart from older rounds', () => {
+    const root = mkdtempSync(join(tmpdir(), 'kyrie-runs-'));
+    try {
+      const kept: [string, string, string][] = [
+        ['2026-12-19-reader-hole', '2026-12-19T01:00:00Z\non the reference loop\'s version 2', 'TOTAL: 39 / 100'],
+        ['2026-12-29-reader-v3-2', '2026-12-29T09:00:00Z', '# PASSED RUN: reader\nTOTAL: 66 / 100'],
+        ['2026-12-28-reader-v3-1', '2026-12-28T09:00:00Z', '# FAILED RUN\n## Failures of the basic elements\n'
+          + '1. **The gold went round between two rooms.**\n2. **P9: false state: a freed man still roped.**\n'
+          + '## Lesser faults\n1. **A line told twice.**']];
+      for (const [session, begun, judge] of kept) {
+        const dir = join(root, ColdPlay.judgedIn, session);
+        mkdirSync(dir, { recursive: true });
+        writeFileSync(join(dir, 'about.txt'), `begun: ${begun}\n`);
+        writeFileSync(join(dir, 'judge.md'), judge);
+      }
+      const runs = ColdRuns.read(root);
+      expect(runs.map(r => [r.session, r.passed, r.total])).toEqual([['2026-12-28-reader-v3-1', false, undefined],
+        ['2026-12-29-reader-v3-2', true, 66]]);
+      expect(ColdRuns.said(runs)).toBe('1 of 2 without a basic fault, scored 66; 1 in a row');
+      expect(runs[0]!.faults.map(f => f.kind)).toEqual(['the gold went round, or stopped without a word',
+        'the world told what was not so, or forgot']);
+      expect(ColdRuns.row([...runs, { ...runs[1]!, total: 60 }])).toBe(0);
     } finally { rmSync(root, { recursive: true }); }
   });
 

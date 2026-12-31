@@ -58,6 +58,10 @@ export class SmallLane {
     }
     return { run: specs.filter(s => run.has(s)), left: specs.filter(s => !run.has(s)) };
   }
+  // Those every push runs, whatever it changed: the half of the budget that is always the cheapest's.
+  static pushed(): string[] {
+    return this.choose(this.specs(), this.costs(), new Set(this.watchers), this.budget / 2).run;
+  }
   // The specs that were changed, and those that read what was.
   static touched(files: readonly string[], all = TestFor.specs()): string[] {
     const cold = TestFor.timings().files, small = new Set(this.specs());

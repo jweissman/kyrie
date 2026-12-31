@@ -84,7 +84,7 @@ import { join } from 'node:path';
 import { ContinuityCensus } from '../continuity-census';
 import { PlanningInstruments } from '../planning-instruments';
 import { RegisterTickets } from '../register-tickets';
-import { ColdPlay } from '../health/cold-play';
+import { ColdRuns } from '../health/cold-runs';
 import { LastReading } from '../last-reading';
 import { QualityBands } from './bands';
 import { type Reading, type Walked, WalkTimings } from './walk-timings';
@@ -308,10 +308,8 @@ export class Quality {
   static async run(args: string[]): Promise<number> {
     const only = args.find(a => a.startsWith('--only='))?.slice(7).split(',');
     const from = args.find(a => a.startsWith('--from='))?.slice(7), update = args.includes('--update');
-    const cold = !from && (!only || only.includes('cold-play'))
-      ? ColdPlay.latest(ColdPlay.judged(RegisterTickets.root), new Date().toISOString().slice(0, 10)) : undefined;
-    if (cold) {
-      console.log(`Cold-play rounds counting within 21 days: ${cold.length} (minimum 3)${!ColdPlay.ready(cold) ? ' — run a cold-play round' : ''}`);
+    if (!from && (!only || only.includes('cold-play'))) {
+      console.log(`Blind runs on version ${ColdRuns.version}: ${ColdRuns.said(ColdRuns.read(RegisterTickets.root))}`);
     }
     const env = process.env.CI || from ? 'ci' : 'local';
     const read = from ? this.ran(from) : await this.read(only);

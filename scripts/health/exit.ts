@@ -3,7 +3,8 @@ import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { PlanningViews } from '../planning-views';
 import { RegisterTickets, type Row } from '../register-tickets';
-import { ColdPlay, type Judged } from './cold-play';
+import { ColdPlay } from './cold-play';
+import { ColdRuns, type ColdRun } from './cold-runs';
 import { PerformanceSynthesis, type PerformanceRow } from './performance';
 import { QualityBands } from '../quality/bands';
 import { AtomicFile } from '../../src/cli/atomic-file';
@@ -45,23 +46,17 @@ export class MissionExit {
     const v = this.json(path)?.[field];
     return Array.isArray(v) ? v.length : typeof v === 'number' ? v : NaN;
   }
-  // The cold rounds that count tonight (ColdPlay.latest: every round of the last three weeks on the latest rubric, the
-  // rounds judge.sh judged among them), and whether each is judged above 60 of 100. Until 21 December this read only
-  // doc/cold-play/rounds, whose newest was of 5 December on version 1, and so called conditions 4 and 7 cold-agent
-  // verified while 27 rounds judged on version 2 (19 December) read 29 to 48.
-  static rounds(today: string): { all: Judged[]; counting: Judged[]; above: boolean } {
-    const all = ColdPlay.judged(this.root), counting = ColdPlay.latest(all, today);
-    return { all, counting, above: ColdPlay.ready(counting) && counting.every(r => r.total > 60) };
+  // The blind runs that count: those of the reference loop's version 3 (ColdRuns), in the order they were played, and
+  // whether the last three each got through without a basic fault and scored above 60 of 100. Until 31 December this
+  // read the newest rounds that had a total, version 2's of 19 December, for a failed run of version 3 has none.
+  static rounds(): { kept: number; runs: ColdRun[]; above: boolean } {
+    const runs = ColdRuns.read(this.root), scored = ColdPlay.judged(this.root).filter(r => r.rubric !== 'reference-loop v3');
+    return { kept: scored.length + runs.length, runs, above: ColdRuns.row(runs) >= ColdRuns.needed };
   }
-  static cold(today: string): string {
-    const { all, counting, above } = this.rounds(today), totals = counting.map(r => r.total).sort((a, b) => a - b);
-    const failed = ColdPlay.failed(this.root, today);
-    const median = (totals[Math.floor((totals.length - 1) / 2)]! + totals[Math.floor(totals.length / 2)]!) / 2;
-    const clients = [...new Set(counting.map(r => r.client))].join(', ');
-    return `cold rounds: ${all.length} kept, ${counting.length} counting${counting.length ? ` (${counting[0]!.rubric}`
-      + `, ${clients}: ${totals[0]} to ${totals.at(-1)}, the median ${median})` : ''}; `
-      + `${above ? 'each above 60' : `${counting.filter(r => r.total > 60).length} above 60 of 100`}`
-      + (failed ? `. Another ${failed} failed without a score in the same period` : '');
+  static cold(): string {
+    const { kept, runs } = this.rounds();
+    return `blind runs on the reference loop's version ${ColdRuns.version}: ${ColdRuns.said(runs)}, where `
+      + `${ColdRuns.needed} in a row must pass, each above ${ColdRuns.over} of 100 (${kept} blind rounds kept, on every version)`;
   }
   static owners(rows: Row[]): Row[] {
     return rows.filter(r => PlanningViews.live(r) && /the owner'?s (play|playtest|evening play|reading)/i
@@ -213,7 +208,7 @@ export class MissionExit {
     { id: 'OR-8558', why: 'the owner\'s report, a defect of the played row: a row\'s title one line, on every client' },
     { id: 'OR-8485', why: 'the owner\'s report, a defect of the played row: every row one height' }];
   static played(today: string, rows: Row[]): Condition {
-    const loop = this.proof(this.walked), walked = loop.met, { counting, above } = this.rounds(today);
+    const loop = this.proof(this.walked), walked = loop.met, { runs, above } = this.rounds();
     const held = this.loop.map(c => ({ ...c, row: rows.find(r => r.id === c.id) }));
     // A criterion's row met once it is closed on its spec; a row not in the register is never met.
     const open = held.filter(c => !c.row || PlanningViews.live(c.row));
@@ -225,11 +220,11 @@ export class MissionExit {
       ...held.map(c => this.blocked(this.criterion(`${c.why} (${c.id})`, !c.row ? 'not in the register'
         : PlanningViews.live(c.row) ? `${c.id} open` : `${c.id} closed`, `${c.id} closed`,
       !!c.row && !PlanningViews.live(c.row)), !c.row || PlanningViews.live(c.row) ? [c.id] : [])),
-      this.criterion('cold rounds counting, each above 60 of 100', counting.length ? `${counting.length}, `
-        + `${counting.filter(r => r.total > 60).length} above 60` : 'none', 'at least three, each above 60', above)],
+      this.criterion('blind runs without a basic fault, on version 3', ColdRuns.said(runs), 'three in a row, each above 60',
+        above)],
       cold: above, human: null,
       evidence: ['the reference loop walked (trades, finds the way down, descends, retreats, recovers, sells and '
-        + `descends again): ${loop.said}`, this.cold(today),
+        + `descends again): ${loop.said}`, this.cold(),
       `§11.4's criteria by id (the lead's ruling, 21 December): ${held.length - open.length} of ${held.length} closed`
         + `${open.length ? `, open: ${open.map(c => c.id).join(', ')}` : ''}`,
       ...others.length ? [`the owner's other reports open at P0 or P1, directions and not this condition's criteria: `
@@ -319,14 +314,13 @@ export class MissionExit {
       high: live.filter(r => PlanningViews.gate.includes(r.pri)).map(r => r.id) };
   }
   static acceptance(today: string, rows: Row[]): Condition {
-    const { all, above } = this.rounds(today), found = this.found(rows);
-    return { n: 7, name: 'Independent acceptance', implemented: all.length > 0, proved: all.length >= 3, cold: above,
-      human: null, evidence: [this.cold(today), `what cold play found, filed: ${found.filed} rows, ${found.closed} `
+    const { kept, above } = this.rounds(), found = this.found(rows);
+    return { n: 7, name: 'Independent acceptance', implemented: kept > 0, proved: kept >= 3, cold: above,
+      human: null, evidence: [this.cold(), `what cold play found, filed: ${found.filed} rows, ${found.closed} `
         + `closed on their specs, ${found.high.length} live at P0 or P1${found.high.length ? `: ${found.high.join(', ')}`
         : ''}`],
-      criteria: [this.criterion('blind cold rounds kept', all.length, 'at least 3', all.length >= 3),
-        this.criterion('the counting rounds each above 60 of 100', above ? 'yes' : 'no', 'at least three, each above 60',
-          above),
+      criteria: [this.criterion('blind cold rounds kept', kept, 'at least 3', kept >= 3),
+        this.criterion('the last three blind runs each passed, above 60 of 100', above ? 'yes' : 'no', 'yes', above),
         this.blocked(this.criterion('what cold play found at P0 or P1, still live', found.high.length,
           '0 (a direction, not this gate\'s)', null), found.high)] };
   }

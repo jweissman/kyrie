@@ -1,12 +1,12 @@
 #!/usr/bin/env bun
 import { execFileSync } from 'node:child_process';
-import { appendFileSync, readFileSync } from 'node:fs';
+import { appendFileSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 
 // What a red night says of itself (OR-13332): for each red job of a run, the first thing that failed in it and what it
 // said, whether that had failed the night before, and the cheapest spec that fails for the same reason, or that there
 // is none; and how many more failed there. It had been read by hand every morning, a log at a time.
-//   bun scripts/health/reds.ts <run> [--before=<run>]   any run that has ended, or the jobs of it that have
+//   bun scripts/health/reds.ts <run> [--before=<run>] [--keep=<file>]   any run that has ended, or its jobs that have
 // The night says it at its own end (.github/workflows/lanes.yml), on the run's page; the night before is main's last
 // nightly but this one where none is named.
 export interface Red { what: string; file?: string; said: string }
@@ -136,6 +136,9 @@ export class Reds {
       ...jobs.length ? this.told(jobs, was, this.kept()) : ['Nothing.'],
       ...running.length ? [`Still running: ${running.length} of its jobs.`] : []];
     console.log(out.join('\n'));
+    // Kept for the health screen (scripts/health/now.ts), in the shape it reads.
+    const keep = args.find(a => a.startsWith('--keep='))?.slice(7);
+    if (keep) { writeFileSync(keep, JSON.stringify({ jobs })); }
     if (process.env.GITHUB_STEP_SUMMARY) { appendFileSync(process.env.GITHUB_STEP_SUMMARY, `${out.join('\n')}\n`); }
     return 0;
   }

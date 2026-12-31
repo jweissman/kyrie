@@ -149,7 +149,7 @@ export class HealthPageWriter {
       from: 'doc/architecture/owner-verdicts.jsonl', fresh: 14 };
     }
     const today = at.slice(0, 10);
-    out.cold = { said: MissionExit.cold(today), at, from, fresh: this.nightly };
+    out.cold = { said: MissionExit.cold(), at, from, fresh: this.nightly };
     const cost = ChangeCost.said(ChangeCost.read(root));
     if (cost) { out.change = { said: cost, at, from: 'first-parent git history, ' + from, fresh: this.nightly }; }
     const played = Played.read(root);

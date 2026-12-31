@@ -562,6 +562,7 @@
     "test/small/first-hex-common.test.ts": 1314,
     "test/small/first-hour-lines.test.ts": 6,
     "test/small/first-hour-spells.test.ts": 769,
+    "test/small/first-presses.test.ts": 70,
     "test/small/first-questions.test.ts": 251,
     "test/small/first-spells-chosen.test.ts": 767,
     "test/small/first-spells-stable.test.ts": 1456,
@@ -706,6 +707,7 @@
     "test/small/health-pace.test.ts": 1,
     "test/small/health-page.test.ts": 6,
     "test/small/health-performance.test.ts": 2,
+    "test/small/health-screen.test.ts": 9,
     "test/small/health-tracks.test.ts": 94,
     "test/small/health-walk.test.ts": 2,
     "test/small/heard-alike.test.ts": 652,
@@ -1096,6 +1098,7 @@
     "test/small/places-given.test.ts": 200,
     "test/small/places-to-look.test.ts": 6,
     "test/small/plain-copy.test.ts": 5,
+    "test/small/plain-faces.test.ts": 30,
     "test/small/plan-layout.test.ts": 86,
     "test/small/planar-laws.test.ts": 1950,
     "test/small/planning-views.test.ts": 89,
@@ -1606,8 +1609,6 @@
     "test/small/writers.test.ts": 101,
     "test/small/yard.test.ts": 719,
     "test/small/zx-depth-said.test.ts": 9,
-    "test/small/zx-light.test.ts": 105,
-    "test/small/plain-faces.test.ts": 30,
-    "test/small/first-presses.test.ts": 70
+    "test/small/zx-light.test.ts": 105
   }
 }

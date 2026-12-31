@@ -891,5 +891,8 @@ jobs:
           sparse-checkout-cone-mode: false
       - uses: oven-sh/setup-bun@v2
         with: { bun-version: 1.4.3 }
-      - run: bun scripts/health/reds.ts "$GITHUB_RUN_ID"
+      - run: bun scripts/health/reds.ts "$GITHUB_RUN_ID" --keep=reds.json
         env: { GH_TOKEN: "${{ github.token }}" }
+      # What failed, kept for whoever asks how things stand (scripts/support health; OR-14102).
+      - uses: actions/upload-artifact@v4
+        with: { name: "reds-readings-${{ github.run_attempt }}", path: kyrie/reds.json, if-no-files-found: ignore }

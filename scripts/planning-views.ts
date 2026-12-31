@@ -16,9 +16,12 @@ import { RegisterTickets, type Row } from './register-tickets';
 //   bun scripts/planning-views.ts
 export interface Queued { id: string; owner: string; accept: string }
 export interface Urgent { id: string; why: string; displaced?: string }
+// Who is building what now, in plain words, and the row it is for (scripts/support health prints them).
+export interface Building { who: string; what: string; row?: string }
 export interface Planning {
   slice: { name: string; since: string; scope: string; members: string[]; outside: Record<string, string> };
-  active: { limits: { blockers: number; platform: number }; blockers: Queued[]; platform: Queued[]; urgent: Urgent[] };
+  active: { limits: { blockers: number; platform: number }; blockers: Queued[]; platform: Queued[]; urgent: Urgent[];
+    building?: Building[] };
 }
 export class PlanningViews {
   static readonly file = 'doc/architecture/mission-22/planning.json';

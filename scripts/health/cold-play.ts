@@ -98,6 +98,15 @@ export class ColdPlay {
   static readonly coldly = /\bcold[- ](play|round|agent|reader)|cold-\d|\bcold plays?\b/i;
   static readonly judgedIn = 'doc/architecture/mission-22/beta/cold/results';
   static readonly kinds = 'doc/architecture/mission-22/beta/cold/briefs';
+  // The reference loop's version a session was judged on: as its about.txt says, or its name ("careful-reader-v3-17").
+  static version(session: string, about: string): number | undefined {
+    const said = /on the reference loop's version (\d+)/.exec(about)?.[1] ?? /-v(\d+)-\d+$/.exec(session)?.[1];
+    return said ? Number(said) : undefined;
+  }
+  static total(judge: string): number | undefined {
+    const said = /^TOTAL: (\d+(?:\.\d+)?) \/ 100\.?\s*$/m.exec(judge)?.[1];
+    return said === undefined ? undefined : Number(said);
+  }
   // Every round judged to a total (the reference loop's version 2 onward, judge.sh), and every round kept as JSON, as
   // one list, oldest first. A folder without a total (the earliest results, judged in prose) is not a round of this.
   static judged(root: string): Judged[] {
@@ -109,12 +118,12 @@ export class ColdPlay {
       .map(f => f.replace(/\.md$/, '')).filter(k => k !== 'common' && k !== 'judge') : [];
     const judged = existsSync(dir) ? readdirSync(dir).sort().flatMap(session => {
       const judge = join(dir, session, 'judge.md'), about = join(dir, session, 'about.txt');
-      const total = existsSync(judge) ? /^TOTAL: (\d+(?:\.\d+)?) \/ 100\.?\s*$/m.exec(readFileSync(judge, 'utf8')) : null;
+      const total = existsSync(judge) ? this.total(readFileSync(judge, 'utf8')) : undefined;
       const said = existsSync(about) ? readFileSync(about, 'utf8') : '';
-      const version = /on the reference loop's version (\d+)/.exec(said)?.[1], date = session.slice(0, 10);
+      const version = this.version(session, said), date = session.slice(0, 10);
       const kind = kinds.find(k => session.slice(11).startsWith(`${k}-`) || session.slice(11) === k);
-      if (!total || !version || !kind || !Number.isFinite(this.date(date))) { return []; }
-      return [{ date, kind, session, total: Number(total[1]), rubric: `reference-loop v${version}`,
+      if (total === undefined || !version || !kind || !Number.isFinite(this.date(date))) { return []; }
+      return [{ date, kind, session, total, rubric: `reference-loop v${version}`,
         sources: [judge, about].map(file => relative(root, file)),
         client: /terminal runner/.test(said) ? 'the terminal runner, headless' : 'the page' }];
     }) : [];

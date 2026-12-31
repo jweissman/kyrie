@@ -1506,9 +1506,11 @@ Feature: Testing instruments
   Scenario: One screen says whether anything is broken, how near beta is, and what waits on the owner
     Wanted: `scripts/support health` prints some sixty lines, by track and by gate, and never says whether main or the last night
       is red | the owner, 31 December (asks/2026-12-31-clear-signalling.md, DR-681)
-    How: twenty lines or so from the readings already kept (health.json, last-night.ts, the active queue), each beginning with
-      its answer; the old page under --all
-    Status: open (31 Dec)
+    Spec: test/small/health-screen.test.ts
+    In: the state of things on one screen
+    Test: says each part in its order, a state once for the lines that share it, and names no gate by its number
+    Status: closed (31 Dec): NOW, BETA, WEEK, WORK and YOURS in some twenty-five lines; the night's lanes by the last run
+      of the whole of each, and what fails still by the row that has it, or as mended since; the old page under --all
     When: M22-beta, Instruments
 
   @OR-14103 @P2 @defect

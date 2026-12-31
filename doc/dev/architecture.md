@@ -212,7 +212,7 @@ restored in a fraction of the time.
 `src/costs.ts` times each stage (`Costs.timed('world')`, `'campaign'`, `'session'`, parse, install, bind…). A start is
 mostly drawing the country and composing the campaign. Read the numbers, never quote them:
 
-- `scripts/support health` prints the last nightly's (from
+- `scripts/support health speed` prints the last nights', and `health --all` the last one's with its targets (from
   [doc/architecture/health.json](../architecture/health.json));
 - `bun scripts/performance/start-stages.ts [--kept|--countries|--title|--frame] [--runs n]` times a start's stages here;
 - `bun scripts/performance/rooms.ts [--world s0]` times rooms of the play service opened from one country: each

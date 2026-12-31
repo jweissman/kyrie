@@ -517,9 +517,13 @@ exist, or on a file that is not in key order. It merges by key; the merge driver
 bun scripts/planning-views.ts                       # registers, the slice's gate, the active queue
 bun scripts/planning-instruments.ts defects|atlas|roadmap|trend|turnover|next|exit|dividend|health [--no-record]
 bun scripts/haystack.ts verify                      # planning · proofs · census · ratchets (in check:fast)
-scripts/support health                              # the health page, instant
+scripts/support health                              # the state of things on one screen (--all: the whole health page)
+scripts/support health night                        # what still fails of last night, and who has it
 bun scripts/health/tracks.ts                        # the language, expressivity and maturity tracks, read now
 ```
+
+A row that answers a gate's failure says so in its state, by the lane and what failed there (`Answers: undertakings,
+stopped`), and the screen gives that failure to it.
 
 A row's kind (defect, requirement or direction) comes from its register. A reclassification goes in
 [register-kinds.json](../architecture/register-kinds.json) with its reason. The common blockers are listed in its

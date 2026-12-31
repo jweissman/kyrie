@@ -541,9 +541,9 @@
     "accept": "three runs in a row pass on version 3 of the reference loop, each above 60 of 100"
    },
    {
-    "id": "OR-14102",
+    "id": "OR-14099",
     "owner": "Inner loop",
-    "accept": "one screen of some twenty lines says whether anything is broken, how near beta is, and what waits on the owner, from readings kept"
+    "accept": "one page sets the week's nights beside last week's and those of four weeks ago, each number by its middle, least and most, and says of one not read that it was not"
    },
    {
     "id": "OR-13948",
@@ -570,8 +570,8 @@
    },
    {
     "who": "Inner loop",
-    "what": "This screen; then the week's page, and old rows closed",
-    "row": "OR-14102"
+    "what": "The week's page, one week beside another; then old rows closed",
+    "row": "OR-14099"
    },
    {
     "who": "World",

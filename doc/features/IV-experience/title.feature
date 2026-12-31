@@ -709,7 +709,7 @@ Feature: The title and Play
     Wanted: Temperance alone of the virtues looks left and is whole on that side, so that a spread of virtues had her first
       every time. Acceptance: two more are painted so, and Spread.kinds has the virtues with nothing else changed |
       the owner, 29 December (asks/2026-12-29-the-title-spread.md, DR-610)
-    Status: open (29 Dec): waits on the owner's next plates
+    Status: open (31 Dec): two more plates to be painted looking left, by whoever paints next
     When: M22-beta, Game
 
   @OR-13966 @P3 @requirement
