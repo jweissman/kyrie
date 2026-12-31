@@ -7,7 +7,8 @@ export interface Spawn { at: Point; facing: Side; wide?: true }
 export interface Arena { key: string; kind: string; name: string; asks: string; record: Structure; start: Point;
   spawns: readonly Spawn[] }
 // The same as grids and measures, for whoever plays in it and draws nothing (ArenaSheets).
-export interface ArenaSheet extends Omit<Arena, 'record'> {
+export interface ArenaSheet extends Omit<Arena, 'record' | 'start'> {
+  start: { at: Point };
   // How many squares across and down; and how many points there are to a square in the grids.
   wide: number; tall: number; fine: number;
   // Where a step is stopped, and where a bolt is: each in runs, row by row (Runs), beginning with what is open.
