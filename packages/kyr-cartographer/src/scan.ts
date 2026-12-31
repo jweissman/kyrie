@@ -7,7 +7,10 @@ export class Scan {
       const [ax, ay] = line[j]!, [bx, by] = line[i]!;
       if (ay <= y !== by <= y) { out.push((bx - ax) * (y - ay) / (by - ay) + ax); }
     }
-    if (out.length > 1) { out.sort((a, b) => a - b); }
+    if (out.length === 2) {
+      const [a, b] = [out[0]!, out[1]!];
+      if (a > b) { out[0] = b; out[1] = a; }
+    } else if (out.length > 2) { out.sort((a, b) => a - b); }
   }
   // Each stretch of a picture that is within a line, by its first point and the one past its last: those points whose
   // middles are.

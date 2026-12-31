@@ -696,7 +696,13 @@ Feature: Wayfinding and bearings
     How: a room by its outline, with a hole or none; mouths cut through; a floor inlaid; stone, lamp and land by name.
       Acceptance: the twelve buildings kept from the trial are drawn by the package in under half a second each, and
       PlanChecks can be asked of any
-    Status: open (30 Dec)
+    Status: open (30 Dec): the painter draws any outline; eleven of the trial's buildings and Undley House are kept and
+      drawn true, and PlanChecks is asked of each (test/structures-drawn). The trial's dungeon has two rooms that lie
+      over one another, and its first temple two that cannot be crossed: neither is kept. The time, on a machine that
+      had other work: a painter that has drawn before has any of them in 0.25 to 0.35 s, and the first it draws took
+      0.65 s, most of it the browser learning the script. So the page begins its painter as soon as there is a plan to
+      open, and Undley House came 0.3 to 0.36 s after it was asked for, where it had taken 0.5 to 0.85. Opened at once,
+      or from a file, it still takes the longer. The row is open until each look is come to in play (OR-13978)
     When: gamma, Instruments
 
   @OR-13977 @P1 @defect

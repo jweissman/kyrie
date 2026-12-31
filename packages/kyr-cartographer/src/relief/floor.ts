@@ -116,11 +116,10 @@ export class FloorStone {
     for (let y = 0, s = 0; y < tall; y++) {
       if (shapes) { a.read(y, fine); b.read(y, mid); }
       for (let x = 0; x < wide; x++, s++) {
-        const much = paint[s * 4 + 3]!, tone = shapes ? 0.8 + 0.22 * fine[x]! + 0.12 * mid[x]! : 1;
-        if (much > 0) {
-          for (let i = 0; i < 3; i++) { rgb[s * 3 + i] = rgb[s * 3 + i]! * (1 - much)
-            + paint[s * 4 + i]! * tone * much; }
-        }
+        const much = paint[s * 4 + 3]!;
+        if (much <= 0) { continue; }
+        const tone = shapes ? (0.8 + 0.22 * fine[x]! + 0.12 * mid[x]!) * much : much, p = s * 3, q = s * 4;
+        for (let i = 0; i < 3; i++) { rgb[p + i] = rgb[p + i]! * (1 - much) + paint[q + i]! * tone; }
       }
     }
   }

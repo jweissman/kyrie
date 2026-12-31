@@ -1,3 +1,6 @@
+import { useEffect } from 'react';
+import { PlanTold } from '../../../src/frame/plan-told';
+import { PlanPainter } from '../plans/plan-painter';
 import { Pressable } from '../pressable';
 import type { ReaderApp } from '../reader-app';
 import { Explorer } from './explorer';
@@ -140,7 +143,8 @@ export class SceneRail {
       'aria-label': listed.label, 'data-tone': local?.tone, go: () => app.outdoor(false) }
       : { className: lit ? 'lit' : undefined, 'data-action': 'mode', 'data-view': 'map',
         'aria-label': listed.label, go: () => app.show('map') };
-    const { go, ...attrs } = mark;
+    const { go, ...attrs } = mark, plan = !onMap && PlanTold.inside(app.state.frame!.screen);
+    useEffect(() => { if (plan) { PlanPainter.ready(); } }, [plan]);
     return <Pressable.View form="mark" glyph={listed.glyph} data-control="map-mark" {...attrs}
       data-names={RailMarks.hover(listed)} onClick={go}>
       {onMap ? <Pip.View mark={local} label={`Where you are: ${local?.words ?? ''}`} /> : <Pip.View mark={lit} />}
