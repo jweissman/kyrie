@@ -3,7 +3,6 @@ import type { ReaderApp } from './reader-app';
 import type { Choice } from '../../src/presentation/choice-list';
 import { MapRows, type MapRow } from '../../src/presentation/map-rows';
 import { MapView } from './map-view';
-import { RouteCard } from './route-card';
 import { ChoiceRow, type RowParts } from './stage/choice-row';
 import { Words } from '../../src/presentation/words';
 import { Typography } from '../../src/presentation/typography';
@@ -52,8 +51,8 @@ export class MapMenu {
     return <li><ChoiceRow.Button className={`led-act put-away${held ? ' held' : ''}`} data={{ action: 'put-away-map' }}
       onClick={put} {...tone} label={held ? MapMenu.heldAway : 'Put away the map'} /></li>;
   }
-  // A place named within a sentence: its own name as it is, an article leading it lowered ("Travel to the way into
-  // Tolleth", not "Travel to The way into Tolleth"; the card's title begins with a capital as a heading does).
+  // A place named within a sentence: its own name as it is, an article leading it lowered ("View the way into
+  // Tolleth", not "View The way into Tolleth"; the card's title begins with a capital as a heading does).
   static within(name: string): string {
     return Words.upper(name).replace(/^(The|A|An) /, m => m.toLowerCase());
   }
@@ -96,7 +95,7 @@ export class MapMenu {
   // road to the same place: the act twice).
   // view: a place chosen on the map (a presentation gesture), where the map can: then each other place is a row that
   // views it, and only the place viewed is travelled to (the owner, 17 November: "View [city]" for a place not focused,
-  // "Travel to" the one that is).
+  // "Travel there" the one that is).
   static View({ app, screen, chosen, put, enter, onward, view }: { app: ReaderApp; screen: Screen; chosen?: string;
     put: () => void; enter?: { c: Choice; name: string }; onward?: { c: Choice; name: string };
     view?: (id: string) => void }) {
@@ -114,7 +113,6 @@ export class MapMenu {
     const g = app.state.frame?.leaf?.glance;
     const land = screen.region?.land, way = chosen && land ? MapView.way(screen, chosen, g) : undefined, go = way?.go;
     const aimed = !!go && MapMenu.gold(app, go.id).indicator?.tone === 'gold';
-    const named = chosen && screen.region ? RouteCard.named(screen.region, chosen, way!).title : undefined;
     const taken = [go?.id, onward?.c.id];
     const gilded = Guidance.shown(app), room = MapMenu.four - 1 - (go ? 1 : 0) - (onward ? 1 : 0) - (enter ? 1 : 0);
     const paged = MapMenu.paged(MapMenu.all(app, screen, { taken, chosen }), room, page);
@@ -130,11 +128,12 @@ export class MapMenu {
         {enter && <li><ChoiceRow.Button className="led-act rc-enter" data={{ action: 'enter', choice: enter.c.id }} act={enter.c.id}
           onClick={() => app.choose(enter.c)} plain="neutral"
           label={Typography.curl(`Enter ${enter.name}`)} /></li>}
-        {/* Why it cannot be set out for now, whole, under its words, and nothing for a press to do (OR-13928). */}
+        {/* The place is the card's own title, just over it: said again, a phone had cut it ("… bridge over th").
+            Why it cannot be set out for now, whole, under its words, and nothing for a press to do (OR-13928). */}
         {go && <li><ChoiceRow.Button className={`led-act rc-go${aimed ? ' aimed' : ''}`} shut={!!go.disabled}
           data={{ action: 'set-out', choice: go.id }} act={go.id} onClick={() => app.choose(go)}
           {...go ? MapMenu.gold(app, go.id) : { plain: 'neutral' as const }}
-          label={Typography.curl(`Travel to ${MapMenu.within(named ?? go.label)}`)}
+          label="Travel there"
           {...go.disabled ? { extra: <span className="why">{Typography.curl(go.disabled)}</span> } : { aside: way?.d || way?.minutes
             ? `${aimed ? 'your aim · ' : ''}${Words.span(way.d?.minutes ?? way.minutes!)}` : 'across the country' }} /></li>}
         {/* Each in the engine's words (MapRows), or, a place chosen on the map, viewing another (a gesture). */}

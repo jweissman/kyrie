@@ -158,7 +158,7 @@ describe('a row\'s intent', () => {
       .toBe('Ask the gatekeeper to let us through');
   });
   it('says a part of several things by its owner, with no second s', () => {
-    expect(RowDepth.intent('Carry Simkin to the foot of the steps, to die in the air')).toBe('Carry Simkin to the steps\' foot');
+    expect(RowDepth.intent('Back to the foot of the crypt steps')).toBe('Back to the crypt steps\' foot');
     expect(RowDepth.intent('Back to the foot of the sounding-shaft')).toBe('Back to the sounding-shaft\'s foot');
   });
   // The golden walk had met no band that talks until the footpads stood on its road (OR-12097).

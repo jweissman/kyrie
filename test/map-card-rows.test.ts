@@ -52,6 +52,8 @@ describe('the map\'s card', () => {
       return /<button\b[^>]*rc-go[\s\S]*?<\/button>/.exec(html)![0];
     };
     expect(drawn()).not.toContain('aria-disabled');
+    // The card is headed by the place's name, and its row does not say it again.
+    expect(drawn()).toContain('Travel there');
     expect(drawn(why)).toContain('aria-disabled="true"');
     expect(drawn(why)).toContain(`<span class="why">${why}</span>`);
     expect(drawn(why)).not.toContain('row-aside');
