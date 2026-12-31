@@ -98,8 +98,10 @@ export class Grown {
     }
   }
   private hedge(): void {
-    this.by.box(this.it.box, [34, 62, 32], 0.6, 0.05, 0.16);
-    this.leaves(20, [[38, 74, 34], [74, 122, 54]], [0.6, 0.14]);
+    // One that is two squares thick is higher than whoever walks by it.
+    const { box, box: [, , w, h] } = this.it, high = Math.min(w, h) < 2 ? 0.6 : 1.25;
+    this.by.box(box, [34, 62, 32], high, 0.05, 0.16);
+    this.leaves(20, [[38, 74, 34], [74, 122, 54]], [high, 0.14]);
   }
   private plant(): void {
     const { by, it: { box } } = this;

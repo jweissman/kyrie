@@ -4,6 +4,7 @@
   "description": "Floors laid out flat: rooms, walls, corridors, doors and what stands in them, on squares, from plain values",
   "type": "module",
   "private": true,
+  "sideEffects": false,
   "exports": {
     ".": "./src/index.ts",
     "./package.json": "./package.json"

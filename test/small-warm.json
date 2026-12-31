@@ -6,6 +6,8 @@
     "packages/kyr-cartographer/test/plan-holds.test.ts": 61,
     "packages/kyr-cartographer/test/plan-known.test.ts": 186,
     "packages/kyr-cartographer/test/plan-relief.test.ts": 77,
+    "packages/kyr-cartographer/test/plan-stops.test.ts": 90,
+    "packages/kyr-cartographer/test/pointed-at.test.ts": 1149,
     "packages/kyr-cartographer/test/shut-ways.test.ts": 37,
     "packages/kyr-cartographer/test/stand.test.ts": 89,
     "packages/kyr-cartographer/test/structure-plan.test.ts": 116,
@@ -1613,7 +1615,6 @@
     "test/small/writers.test.ts": 101,
     "test/small/yard.test.ts": 719,
     "test/small/zx-depth-said.test.ts": 9,
-    "test/small/zx-light.test.ts": 105,
-    "packages/kyr-cartographer/test/plan-stops.test.ts": 90
+    "test/small/zx-light.test.ts": 105
   }
 }
