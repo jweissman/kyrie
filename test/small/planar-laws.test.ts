@@ -29,6 +29,9 @@ const ama: CreatureGenerationContext = { name: 'Ama', raceId: 'human', classId: 
 const ysabel: CreatureGenerationContext = { name: 'Ysabel', raceId: 'human', classId: 'mage', level: 13,
   traits: ['conjurer'] };
 const start = (at: string, party = [ama], extra = '') => Tiny.start(world(at, extra), { pages: true, horizon: ['conflict', 'canon'], party, canon });
+// One company in the hall for every case that only looks at it there.
+let stood: Promise<Tiny> | undefined;
+const hall = () => stood ??= start('hall');
 const hp = (t: Tiny, i = 1) => t.campaign.readout.creatures.find(c => c.id === `t__party_${i}`)!.state.hp;
 const hurt = (t: Tiny, i: number, hp: number) => {
   const lease = (t.campaign as unknown as { creatures: CreatureStore }).creatures.acquire([`t__party_${i}`]);
@@ -108,7 +111,7 @@ describe('the planes\' laws and Plane Shift', () => {
   });
 
   it('burns the company a little each watch it stands in the Fire, and not in Imbar', async () => {
-    const fire = await start('inner_fire_threshold'), vale = await start('hall'), before = hp(fire);
+    const fire = await start('inner_fire_threshold'), vale = await hall(), before = hp(fire);
     await fire.play('Wait an hour');
     await vale.play('Wait an hour');
     const burns = told(fire).filter(e => e.type === 'damage' && e.damageType === 'fire');
@@ -134,26 +137,21 @@ describe('the planes\' laws and Plane Shift', () => {
     const changed = await Promise.all(inner.map(p => hour(p)));
     expect(Object.fromEntries(inner.map((p, i) => [p, Math.sign(changed[i]!)])))
       .toEqual({ fire: -1, air: 0, earth: 0, water: -1, positive: 1, negative: -1 });
+    // Mended whole in the Positive, of the three she had lost.
+    expect(changed[inner.indexOf('positive')]).toBe(3);
     expect(await hour('negative', 'protected')).toBe(0);
     // Death Ward, as the SRD's: the Negative's dark does not touch the warded (case 8).
     expect(await hour('negative', 'death_ward')).toBe(0);
     expect(await hour('water', 'waterproof')).toBe(0);
   });
 
-  it('is stopped by a ward against its kind of harm, and mends in the Positive', async () => {
+  it('is stopped by a ward against its kind of harm', async () => {
     // Fireproof, as a fire ward lays it, on the world's clock for two hours.
     const warded = await start('inner_fire_threshold'), before = hp(warded);
     lay(warded, 'fireproof');
     await warded.play('Wait an hour');
     expect(told(warded).filter(e => e.type === 'damage' && e.amount > 0)).toEqual([]);
     expect(hp(warded)).toBe(before);
-    const positive = await start('inner_positive_threshold'), whole = hp(positive);
-    hurt(positive, 1, whole - 3);
-    await positive.play('Wait an hour');
-    expect(hp(positive)).toBe(whole);
-    const earth = await start('inner_earth_threshold');
-    await earth.play('Wait an hour');
-    expect(hp(earth)).toBe(whole);
   });
 
   // A ward a company can carry against the Water: the sealskin focus held, its cold ward raised, an hour on the
@@ -197,7 +195,7 @@ describe('the planes\' laws and Plane Shift', () => {
   });
 
   it('is offered to no one who cannot cast it', async () => {
-    expect(names(await start('hall')).filter(n => /Plane Shift/.test(n))).toEqual([]);
+    expect(names(await hall()).filter(n => /Plane Shift/.test(n))).toEqual([]);
     const low = await prepared(await start('hall', [{ ...ysabel, level: 11 }]), false);
     expect(names(low).filter(n => /Plane Shift/.test(n))).toEqual([]);
   });
