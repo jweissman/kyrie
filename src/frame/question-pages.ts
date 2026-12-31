@@ -9,6 +9,9 @@ export interface Page { rows: Choice[]; label: string; groups?: Group[] }
 // The pages of a question, and how many of them each counted row of the first turns to, in order after it.
 export interface Paged { pages: Page[]; counted: number[] }
 
+// A question's pages as they are turned: see QuestionPages.run.
+interface Run { counted: readonly number[]; chain: number; of: number; turned?: boolean }
+
 // A question's rows cut into its pages (doc/design/menu-items.md rules 2 and 3): four acts a page after the first, the
 // way back no row of it (WayOut). The place's question lays its rest out by these (PlaceQuestion).
 export class QuestionPages {
@@ -42,14 +45,14 @@ export class QuestionPages {
   // The run of pages one of them is of, turned through by itself: from its first, whose Back is the first page of all,
   // to its last. counted: how many pages each counted row of the first page turns to, in order after it; then the rest,
   // which the first page itself turns on to, up to chain; then the company's own. own: whether the turn on is a row.
-  static run(n: number, { counted, chain, of }: { counted: readonly number[]; chain: number; of: number }):
-    { from: number; last: number; own: boolean } {
+  // turned: whether a press of the first page turns to the rest, which turns on by a row then.
+  static run(n: number, { counted, chain, of, turned = false }: Run): { from: number; last: number; own: boolean } {
     let from = 1;
     for (const c of counted) {
       if (n >= from && n < from + c) { return { from, last: from + c - 1, own: true }; }
       from += c;
     }
-    return n < chain ? { from, last: chain - 1, own: false } : { from: chain, last: of - 1, own: true };
+    return n < chain ? { from, last: chain - 1, own: turned && n > 0 } : { from: chain, last: of - 1, own: true };
   }
   // Each counted row of the first page, by its id, with the pages it turns to.
   static turnings(pages: Page[], at: { counted: readonly number[]; chain: number }): [string, Page[]][] {

@@ -33,7 +33,7 @@ describe('a greeting', () => {
     expect(said).toEqual(['Ann turns to you.', 'Cat turns to you.', "'Again,' says Cat."]);
   });
   // Hal, under a fallen stone, had said "Now then! A new face!" to whoever found him in the vault (OR-14018).
-  it('is none of the tables\' from one the world says has no words for it: they turn to the company, and no more', async () => {
+  it('is none of the tables\' from one the world says has no words for it: they look at the company, and no more', async () => {
     const t = await Tiny.start(`Place yard "the yard" is settlement. Place vault "the vault" is room.
       Passage steps "the steps" is path between yard and vault. Company party "You" of 1 at yard.
       Person boy "Hal" at vault { Role "a boy under a stone". Ancestry human. Peaceable. }
@@ -44,6 +44,6 @@ describe('a greeting', () => {
       const e = await Played.leg(t.session, act);
       told.push(...(e.voiced ?? []).filter(v => v.actor === 't__boy').map(v => v.text));
     }
-    expect(told).toEqual(['Hal turns to you.']);
+    expect(told).toEqual(['Hal looks at you.']);
   });
 });

@@ -22,7 +22,10 @@ import { RowsApart } from './rows-apart';
 // (Depth.more: 'beside'), but for one its act says is held (Press hold.: the oubliette's matches), read at a press.
 export class RowDepths {
   static placed(frame: Pick<Frame, 'screen' | 'leaf'>, place: PlaceAsked, menu: Menu): PlaceAsked {
-    const g = frame.leaf.glance, primary = place.page.at ? [] : g?.offer?.primary ?? [];
+    // On a page past the four, whoever is led for a question and gave the turn their place is asked it there still
+    // (OR-2324): the hired man of a town's green had been "Talk to Piers Tolley", a press further from his question.
+    const g = frame.leaf.glance, first = !place.page.at, all = g?.offer?.primary ?? [];
+    const primary = first ? all : all.filter(p => place.rows.some(r => r.id === p.choice));
     const titles = primary.length ? FourWords.titles({ ...g ? { glance: g } : {}, screen: frame.screen, menu })
       : new Map<string, string>();
     const depths: Record<string, Depth> = {}, stakes = new RowStakes(menu);
@@ -30,11 +33,11 @@ export class RowDepths {
     const bound = rows.map((r, i) => {
       // One of the four put after a row of its own (a perk asked between: DR-346) is that one still, in its words.
       const lead = primary.find(p => p.choice === r.id);
-      const led = (lead ?? (i < place.promoted ? primary[i] : undefined))?.choice;
-      const title = led && !r.titled ? titles.get(led) : undefined;
-      const words = title ? Hand.led(r, title, by) : r.alone ?? r.label;
+      const led = (lead ?? (first && i < place.promoted ? primary[i] : undefined))?.choice;
       // What it asks at its press is bound here, with its title, and is the row's from then on (FourAsks).
       const said = lead && g ? FourAsks.bound(g, frame.screen, r, menu.scene) : undefined;
+      const title = led && !r.titled && (first || said) ? titles.get(led) : undefined;
+      const words = title ? Hand.led(r, title, by) : r.alone ?? r.label;
       const depth = this.told(RowDepth.of(words, place.marks[r.id], r.press, stakes.of(r, said?.word)), r);
       depths[r.id] = depth;
       if (led && led !== r.id) { depths[led] = depth; }

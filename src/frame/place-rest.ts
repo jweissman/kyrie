@@ -48,7 +48,7 @@ export class PlaceRest {
   // apart: the wait, where it would have been a page by itself: the time lens has it on every client, and a room of
   // four rows had turned to "Time ›" for one row more, in each new place of a life that read them (OR-12096).
   static pages(page: RestingPage, seats: Seats):
-    { pages: Page[]; chain: number; counted: number[]; apart: Choice[] } {
+    { pages: Page[]; chain: number; counted: number[]; apart: Choice[]; turned: boolean } {
     const { frame, menu, came } = page, { kept } = seats, { late, rest } = this.behind(page, seats);
     const room = page.room - (seats.turn ? 1 : 0);
     const [time, mine] = (['time', 'yours'] as const).map(k => this.flat(page, kept.filter(c => this.kind(c) === k)));
@@ -73,9 +73,13 @@ export class PlaceRest {
     // Only where it asks for how long: a lone way to wait asks nothing, and stays a row (Stand your ground, by a foe).
     const asks = left.some(c => c.id === TimeRow.id) && Surfaces.lens(frame.leaf.glance?.rail, 'wait');
     const apart = asks && QuestionPages.full(done) ? left : [];
-    const rested = apart.length ? done : QuestionPages.onward(done, left, 'Time');
+    // Pages that a press of the first page turns to are turned on from by a counted row too (DR-267): three acts each,
+    // four on the last. A lens's pages, which no press turns to, hold four.
+    const flat = apart.length ? done : QuestionPages.onward(done, left, 'Time'), turned = !!seats.turn;
+    const rested = turned ? [flat[0]!, ...QuestionPages.recounted(flat.slice(1))] : flat;
     const { pages, counted } = DangerRows.paged(frame, rested, runs, came);
-    return { pages: [...pages, ...QuestionPages.counted(this.mending(mine!.rows), 'Yourself')], chain: pages.length, counted, apart };
+    return { pages: [...pages, ...QuestionPages.counted(this.mending(mine!.rows), 'Yourself')], chain: pages.length,
+      counted, apart, turned };
   }
   // The company's own with what mends whoever is hurt before the rest, the first of it before all: hurt below ground, a
   // player went fourteen presses for a poultice, through the pack's three pages, the row for it standing past the
