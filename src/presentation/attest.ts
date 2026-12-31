@@ -22,7 +22,8 @@ export interface Witness {
   readonly id: string; readonly aspects: readonly Aspect[]; readonly reach: Reaches;
   // Toward: how many legs off, where that is known, never rounded to "here".
   readonly legs?: number;
-  // Perceived only, off along a way (Glance.sensed): what is drawn of it alone is drawn faint.
+  // Perceived only, off along a way (Glance.sensed), or toward somewhere by a way that cannot be gone now (faint):
+  // what is drawn of it alone is drawn faint.
   readonly sensed?: true;
   // How the company knows each of its aspects (Grounds): what the interface is entitled to say of it.
   readonly grounds?: readonly Ground[];
@@ -38,7 +39,7 @@ export interface Attested {
   // chosen or is so: the aim, a danger, a companion; Indicator.said): a client with no colour says these, and reckons
   // none of its own (TB-09, OR-2061).
   readonly aspect?: Aspect; readonly said: readonly string[];
-  // Perceived only, off along a way: drawn faint.
+  // Perceived only, off along a way, or by a way that cannot be gone now: drawn faint.
   readonly faint: boolean;
   readonly witnesses: readonly Witness[];
   readonly [issued]: true;
@@ -140,8 +141,13 @@ export class Attest {
   }
   // A step toward somewhere, as what is known says it (an aim's place, a way led with): the place's own witness on the
   // map (PlaceFacets), never a thing to do there.
-  static toward(id: string, aspects: readonly Aspect[], weighs = false): Witness {
-    return this.make(id, aspects, 'toward', weighs ? { weighs } : {});
+  // legs: how many off, where it is more than the next.
+  static toward(id: string, aspects: readonly Aspect[], weighs = false, legs?: number): Witness {
+    return this.make(id, aspects, 'toward', { ...weighs ? { weighs } : {}, ...legs ? { legs } : {} });
+  }
+  // The same, by a way that is known and cannot be gone now: where it goes, and no opening there (OR-10747).
+  static faint(w: Witness | undefined): Witness | undefined {
+    return w && this.make(w.id, w.aspects, w.reach, { ...w, sensed: true });
   }
   // What a choice drawn inside something (a question under a talk, an act under a thing) is witnessed by: the act the
   // glance leads with that is it, what the glance found inside an opener that it does, and the aim's next step where

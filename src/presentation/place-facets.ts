@@ -1,4 +1,4 @@
-import type { Screen } from './screen-types';
+import type { Act, Screen } from './screen-types';
 import type { Aspect } from './glance-types';
 import { Attest, type Projected, type Witness } from './attest';
 import { Emphasis } from './emphasis';
@@ -12,6 +12,8 @@ import { Fold, type Leaf } from './fold';
 // reading, so the map, its rows and the scene's agree.
 // Each is a fold of steps (Fold.step): a place is marked only through a way or a journey from here that goes toward
 // it, by a witness kept toward it on that first step (AT-07 §4 I7), never by an aim's naming it alone.
+// And that first step can be taken now (OR-10747: a store shut for the night, a press-door, had been marked worth going
+// to on the map, and nothing went there): but for the followed aim's, whose gold is kept to where it goes, faint.
 export class PlaceFacets {
   static get order(): readonly Aspect[] { return Emphasis.order; }
   private static readonly read = new WeakMap<object, WeakMap<object, Map<string, Leaf[]>>>();
@@ -28,13 +30,14 @@ export class PlaceFacets {
     // fields on the night road to Gatesend, the way west across country and "Set out for Gatesend" had both been gold
     // on the map (test/one-gold-on-map), as Promotion.gilded keeps the scene's gold on one step.
     const c = glance?.continuance, next = c && 'witness' in c ? c.witness : undefined;
+    const shut = new Set(screen.exits.filter(e => !e.acts.some(a => this.goes(a))).map(e => e.id));
     const following = new Set((glance?.following ?? []).filter(id => !next || id === next
       || !(glance?.following ?? []).includes(next)));
     for (const id of glance?.aimed ?? []) {
-      const to = whither(id);
-      const w = following.has(id) ? Attest.only(Attest.witness(glance, id), 'undertaking')
-        : this.held(id, !!to && been.has(to));
-      if (to) { this.add(out, at(to), Fold.step(id, [w])); }
+      const to = whither(id), barred = shut.has(id.split('/')[0]!), gold = following.has(id);
+      if (!to || (barred && !gold)) { continue; }
+      const w = gold ? Attest.only(Attest.witness(glance, id), 'undertaking') : this.held(id, been.has(to));
+      this.add(out, at(to), Fold.step(id, [barred ? Attest.faint(w) : w]));
     }
     // And a journey the map knows straight to a place an aim names, or to its town: itself the first step of the way
     // there (the map's set-out on the followed aim's road, gold: test/follow-offered-browser, where the aim named a
@@ -43,9 +46,10 @@ export class PlaceFacets {
     for (const aim of screen.aims ?? []) {
       for (const d of plans) {
         const named = (aim.places ?? []).filter(p => d.id === p || d.id === within[p]), id = `travel:${d.id}`;
-        if (named.length) {
-          this.add(out, at(d.id), Fold.step(id, [aim.followed ? Attest.toward(id, ['undertaking'])
-            : this.held(id, named.every(p => been.has(p)))]));
+        if (named.length && (aim.followed || !d.shut)) {
+          const w = aim.followed ? Attest.toward(id, ['undertaking'], false, d.stops?.length)
+            : this.held(id, named.every(p => been.has(p)), d.stops?.length);
+          this.add(out, at(d.id), Fold.step(id, [d.shut ? Attest.faint(w) : w]));
         }
       }
     }
@@ -63,9 +67,11 @@ export class PlaceFacets {
   }
   // A step toward where another aim held names: somewhere to go where the company has not been, else in its place
   // among them and no more (Attest: weighs).
-  private static held(id: string, been: boolean): Witness {
-    return been ? Attest.toward(id, [], true) : Attest.toward(id, ['exploration']);
+  private static held(id: string, been: boolean, legs?: number): Witness {
+    return been ? Attest.toward(id, [], true) : Attest.toward(id, ['exploration'], false, legs);
   }
+  // Whether an act of a way goes by it, at a risk or none.
+  private static goes(a: Act): boolean { return !!a.moves || !!a.children?.some(k => this.goes(k)); }
   // The places the company has been, as its map and the ways from here have them.
   private static been(screen: Screen): Set<string> {
     return new Set([...(screen.map ?? []).filter(p => p.visited).map(p => p.id),

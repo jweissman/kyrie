@@ -134,7 +134,7 @@ export class MapMenu {
           data={{ action: 'set-out', choice: go.id }} act={go.id} onClick={() => app.choose(go)}
           {...go ? MapMenu.gold(app, go.id) : { plain: 'neutral' as const }}
           label={Typography.curl(`Travel to ${MapMenu.within(named ?? go.label)}`)}
-          aside={way?.d || way?.minutes ? `${aimed ? 'your aim · ' : ''}${Words.span(way.d?.minutes ?? way.minutes!)}`
+          aside={go.disabled ? Typography.curl(go.disabled) : way?.d || way?.minutes ? `${aimed ? 'your aim · ' : ''}${Words.span(way.d?.minutes ?? way.minutes!)}`
             : 'across the country'} /></li>}
         {/* Each in the engine's words (MapRows), or, a place chosen on the map, viewing another (a gesture). */}
         {paged.shown.map(r => <li key={r.place}><ChoiceRow.Button className="led-act"

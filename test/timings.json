@@ -3224,6 +3224,7 @@
     "test/aim-left-outside.test.ts": 2300,
     "test/dark-one-answer.test.ts": 4200,
     "test/hands-kept.test.ts": 4500,
+    "test/first-leg.test.ts": 1500,
     "test/condition-named-lint.test.ts": 5200,
     "test/condition-named-readers.test.ts": 1500
   }

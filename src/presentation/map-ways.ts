@@ -79,7 +79,7 @@ export class MapWays {
   // A journey the screen lays, as it is set out on.
   static journey(d: Planned): Choice {
     return { id: `travel:${d.id}`, label: `Set out ${d.toward ? 'toward' : 'for'} ${d.name}`, tone: 'way',
-      command: `travel:${d.id}`, minutes: d.minutes };
+      command: `travel:${d.id}`, minutes: d.minutes, ...d.shut ? { disabled: d.shut } : {} };
   }
   private static played(r: MapRow): Choice {
     return { id: r.row.id, label: r.row.label, tone: 'way', command: r.row.does!,

@@ -23,6 +23,7 @@ import { WayOut } from './way-out';
 import { FrameLeads } from './frame-leads';
 import { TownRooms } from './town-rooms';
 import { KnownCountry } from './known-country';
+import { Departures } from './departures';
 import { Descents } from './descents';
 import { Surfaces } from './surfaces';
 import { AimLeading } from './aim-lead';
@@ -235,8 +236,8 @@ export class Itineraries {
   // Kept from one world to the next while nothing they read has been written, and the company has been where it had
   // been, follows the aim it followed and has the region drawn as it was (see KeptParts).
   static shown(campaign: CampaignView, names: Map<string, Entity>, region?: RegionChart) {
-    return Costs.time('itinerary', () => this.kept(campaign, { names, region, key: 'itineraries' },
-      this.showing.bind(this, campaign, region)));
+    return Costs.time('itinerary', () => Departures.of({ campaign }, this.kept(campaign,
+      { names, region, key: 'itineraries' }, this.showing.bind(this, campaign, region))));
   }
   // What the map alone sets out for and draws besides, for a screen the map is asked of: in a country drawn in hexes,
   // every lead and road the company knows a way to (destinations, roads), a plan to each, where the scene had only the
@@ -252,7 +253,8 @@ export class Itineraries {
     if (kept) { return kept; }
     const chart = LaidOnce.within(this.charting.bind(this, campaign, screen, on));
     const out = { ...screen,
-      ...Costs.time('itinerary', () => campaign.within(() => this.kept(campaign, this.keeping(screen, 'charted'), chart))) };
+      ...Costs.time('itinerary', () => campaign.within(() => Departures.of({ campaign },
+        this.kept(campaign, this.keeping(screen, 'charted'), chart)))) };
     this.charts.set(screen, out);
     return out;
   }
@@ -280,7 +282,8 @@ export class Itineraries {
     // Kept from one world to the next as the map's chart is (see kept), under a key of its own.
     const map = Surfaces.has(screen, 'the_map'), lay = this.charting.bind(this, campaign, screen, undefined);
     const at = this.keeping(screen, map ? 'framed with the map' : 'framed');
-    const { mapped, ...lists } = Costs.time('itinerary', () => campaign.within(() => this.kept(campaign, at, lay)));
+    const { mapped, ...lists } = Costs.time('itinerary', () => campaign.within(() =>
+      Departures.of({ campaign }, this.kept(campaign, at, lay))));
     return { ...screen, ...lists, ...map ? {} : { mapped } };
   }
   // Charted for the map (whole: how each is laid), or for a frame (see framed).

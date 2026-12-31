@@ -19,6 +19,7 @@ export { Stakes } from './stakes';
 export { LineKept } from './line-kept';
 export { WayBars } from './way-bars';
 export { WayFinds } from './way-finds';
+export { LegBars } from './leg-bars';
 export { Ways } from './ways';
 export type { ChainLink, ProcessChain } from './process-chain';
 export type { Asking } from './process-asks';

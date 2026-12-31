@@ -33,7 +33,7 @@ export class PlayerContract {
   // The contracts, and the names each exports.
   static readonly contracts: Readonly<Record<string, readonly string[]>> = {
     'src/process': ['Acquainted', 'Acts', 'Asking', 'ChainLink', 'Coming', 'Comings', 'Companions',
-      'ContestedOpening', 'Dealing', 'Demands', 'Hand', 'Keepers', 'Lights', 'LineKept', 'ProcessChain', 'ProcessStep',
+      'ContestedOpening', 'Dealing', 'Demands', 'Hand', 'Keepers', 'LegBars', 'Lights', 'LineKept', 'ProcessChain', 'ProcessStep',
       'ProcessSupply', 'ProcessTarget', 'ProcessView', 'ProcessWait', 'ProcessWaits', 'Processes', 'Provocation',
       'Recourse', 'Recourses', 'RefusalReasons', 'Sellers', 'SpellCast', 'Spells', 'Stake', 'Stakes', 'Ware', 'WayBars',
       'WayFind', 'WayFinds', 'WayInfo', 'WayOn', 'WayOpening', 'WayStatus', 'Ways'],

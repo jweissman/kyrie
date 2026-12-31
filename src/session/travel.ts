@@ -7,7 +7,7 @@ import { PlayerFrame } from '../presentation/player-frame';
 import type { Leg } from '../presentation/itinerary';
 import { JourneyLaid } from '../presentation/journey-laid';
 import { KnownWays } from '../presentation/known-ways';
-import { Lights, Processes, Ways } from '../process';
+import { LegBars, Lights, Processes } from '../process';
 import { Overland } from '../presentation/overland';
 import { RuleWords } from '../narrative/rule-words';
 import { ArrivalAttention, type Attention, type AttentionReason } from '../presentation/arrival-attention';
@@ -120,25 +120,14 @@ export class Travel {
   // One leg, as the page would take it: why the journey stops there, if it does.
   // Its way, and whether the company is held where it lies, are all a leg asks of what is on offer: those two alone are
   // grounded and worded, not the whole frame (which had been built on every leg only to find the way in it).
-  private static readonly ways: ReadonlySet<string> = new Set(['go', 'lie_still']);
   // inward: the journey goes down under the ground (see unlit).
   private static async step(t: Traveller, leg: Leg & { inward: boolean }, done: Journeyed):
     Promise<string | undefined> {
-    const offered = PlayerFrame.only(t.campaign, this.ways);
+    const offered = PlayerFrame.only(t.campaign, LegBars.rows);
+    const bars = LegBars.of(t.campaign.world, t.campaign.playerActor!, leg, offered);
+    if (bars) { return bars; }
     const choice = offered.find(({ action }) => action.schema === 'go' && action.bindings?.way === leg.passage
-      && action.bindings.destination === leg.to);
-    // A company held where it lies (asleep, stunned) goes nowhere until it can: the map had set out from beside a
-    // trap and come back to where the company lay, saying that the way would not let it by (the owner, 11 November).
-    if (offered.some(c => c.choice.id === 'lie_still')) { return 'You cannot move until what holds you passes'; }
-    if (!choice) { return this.barred(t.campaign, leg); }
-    // A way that goes one way only is the player's to take, asked about, not the journey's (PT-17).
-    if (Ways.single(t.campaign.world, leg)) { return `There is no coming back by ${leg.way}`; }
-    // So is a way whose mouth shows that something lies in wait in there, as the page marks it (Ways.lurking):
-    // the careful walks had died on a deep site's second level by a journey walked past the sign into an ambush
-    // (SI-01). The ambush is kept: the way taken by hand still leads into it.
-    if (this.lurks(t.campaign, leg)) {
-      return `Something lies in wait beyond ${leg.way}`;
-    }
+      && action.bindings.destination === leg.to)!;
     const before = this.condition(t.campaign);
     // The leg is the journey's: it may cross into the next hex, as no command of the page's may (Campaign.bounded).
     const event = await t.campaign.crossing.travelling(leg.to, () => t.perform(choice.choice.id, choice.choice.name,
@@ -203,14 +192,6 @@ export class Travel {
   }
   // Water seen across the way ahead, where open country had been reckoned, and no way round it known.
   private static readonly unforeseen = 'Water lies across the way ahead, and you know no way round it';
-  // Why a leg cannot simply be taken, in the words of what stands in the way: the river in spate, a rope wanted, a
-  // watcher. Before, a ford in spate was said only to "not let you by" (mere, in a newcomer's night).
-  private static barred(campaign: Campaign, leg: Leg): string {
-    const entities = EntityIndex.of(campaign.module.entities).byId;
-    const way = new Ways(campaign.world, campaign.playerActor!, entities).ways(leg.from)
-      .find(w => w.passage === leg.passage && w.to === leg.to);
-    return way?.reason ? way.reason.replace(/\.$/, '') : `${leg.way} will not let you by from here`;
-  }
   // A place set out for, as the company knows it; nothing, where it is no place of the world (the map's sea had been
   // "region__t177": the navigation review).
   static named(campaign: Campaign, destination: string): string | undefined {
@@ -304,11 +285,6 @@ export class Travel {
   // What was said, as the stop says it: the words spoken where it begins with them, else its first sentence.
   private static gist(said: string): string {
     return /^['‘](.+?)[,.!?]?['’](?:\s|$)/.exec(said)?.[1] ?? /^[^.!?]*/.exec(said)![0];
-  }
-  // Whether the way a leg takes is marked as the page marks it, something lying in wait where it leads (ExitRow lurks,
-  // by the same reading: Ways.lurking), read from the world, never from a page built for it.
-  private static lurks(campaign: Campaign, leg: Leg): boolean {
-    return Ways.lurking(campaign.world, campaign.playerActor!, leg.from, leg.to);
   }
   // Why a journey stops after a leg, if it does: in the words the page will show under where it stopped; and what came
   // on the leg and asked nothing, kept as passed on it and told with it.

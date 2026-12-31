@@ -219,5 +219,10 @@ Feature: Journeys over known ways
     How: the departures that can be made from here, worked out once for a state of the world and read by every offer:
       it should cost less than now, and is measured. A journey broken off on its way is no fault. Acceptance: OR-10747
       and OR-11053 by their own; an act's time no longer than before
-    Status: open (30 Dec)
+    Spec: test/first-leg.test.ts
+    In: a journey whose first leg cannot be gone now
+    Test: is not offered, and is known on the map with what stands in the way, as the journey itself would say it
+    Status: closed (31 Dec, dark-1231): one test of a leg (LegBars), made by the journey as it comes to each (Travel) and
+      of the first by every list of journeys (Departures), read of the frame's own rows, so that no act is worked out for
+      it: 0.8 ms a page at most, of 640 an act takes there. A place the map draws whose journey cannot be begun says why there
     When: M22-beta, Game

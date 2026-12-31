@@ -8,9 +8,9 @@ import { SiteOutsides } from './site-outsides';
 import { DangerSense } from './danger-sense'; import { OpenQuestion } from './open-question';
 import { Knowing } from './knowing';
 import type { ExitRow } from './screen-types'; import type { PlayerSnapshot } from './player-view';
-import { Keepers, Provocation, Ways } from '../process';
+import { Keepers, LegBars, Provocation, Ways } from '../process';
 import { CompanySaid } from './company-said'; import { CompanySenses } from './company-senses';
-import { KnownWays, type Over, type Way } from './known-ways';
+import { KnownWays, type Leg, type Over, type Way } from './known-ways';
 
 // How a keeper so named holds a way: as many, as one that could only fell the one who plays, and what is wanted first.
 // past: named by the way to it, which it is beyond, and not by the place it holds. alone: the company is one.
@@ -269,6 +269,10 @@ export class Guarded {
     if (!way.legs.some(l => Ways.single(Guarded.world(campaign), l))) { return undefined; }
     const round = KnownWays.way(campaign, from, id => id === at, { ...over, back: true });
     return round?.legs.some(l => !!this.beyond(campaign, l.to)) ? undefined : round;
+  }
+  // Why a leg of a journey cannot be gone now, by the rows on offer (LegBars).
+  static bars(campaign: CampaignView, leg: Leg, rows: Parameters<typeof LegBars.of>[3]): string | undefined {
+    return LegBars.of(this.world(campaign), campaign.playerActor!, leg, rows);
   }
   private static upper(s: string): string { return s.charAt(0).toUpperCase() + s.slice(1); }
 }
