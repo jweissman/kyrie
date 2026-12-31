@@ -138,7 +138,7 @@ export class MechanicsText {
       }
     })();
     const qualifiers = [e.when ? 'when its condition holds' : '',
-      e.targetTrait ? `only ${this.kind(e.targetTrait)} creatures` : '', e.targetWithoutTrait ? `except ${this.kind(e.targetWithoutTrait)} creatures` : '',
+      e.targetTrait ? `only ${e.targetTrait.replaceAll('_', '-')} creatures` : '', e.targetWithoutTrait ? `except ${e.targetWithoutTrait.replaceAll('_', '-')} creatures` : '',
       e.targetWithoutStatus ? `not those ${this.conditionName(e.targetWithoutStatus)}` : '',
       e.hitDice !== undefined ? `${e.hitDice} Hit Dice of them, the fewest first, and none of more` : '',
       e.targetHp ? `at ${e.targetHp.min ?? 1}–${e.targetHp.max ?? '∞'} HP` : '',
@@ -222,8 +222,6 @@ export class MechanicsText {
     if (minutes % 60 === 0) { return `${minutes / 60} hour${minutes === 60 ? '' : 's'}`; }
     return minutes > 60 ? `${Math.floor(minutes / 60)}h ${minutes % 60}m` : `${minutes} minutes`;
   }
-  // A nature as a word, never as a key ("only sound_sighted creatures", on a mage's own sheet: OR-14006).
-  private static kind(trait: string): string { return trait.replaceAll('_', '-'); }
   static conditionName(id: string): string { return (Conditions.exact(id)?.name ?? id).toLowerCase(); }
   // What a condition does, from its modifiers: "Blessed: +1 to hit, +1 damage."
   static condition(id: string, actor?: Record<string, number>): string | undefined {

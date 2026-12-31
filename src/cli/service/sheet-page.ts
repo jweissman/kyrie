@@ -9,7 +9,8 @@ import { SheetStyle } from './sheet-style';
 export type SheetData = ReturnType<typeof PlaySheets.read>;
 // The portrait as it is put in the page: its bytes as a data address, where its face sits, whose painting it is, and,
 // of a sitter painted small in the dark, the part of the painting they fill (its left, its top and its side).
-export interface SheetFace { src: string; focus?: number; credit?: string; part?: { x: number; y: number; side: number } }
+export interface SheetFace { src: string; focus?: number; credit?: string;
+  part?: { x: number; y: number; side: number } }
 
 const esc = PlayShares.escape;
 

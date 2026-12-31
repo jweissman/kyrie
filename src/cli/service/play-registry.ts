@@ -74,6 +74,12 @@ export class PlayRegistry {
     { permission: 'dm', name: 'share_image', description: 'Create a public link, open until expiresAt, to a visible scene or person image.',
       inputSchema: z.strictObject({ ...session, kind: z.enum(['scene', 'person']),
         subjectId: z.string().min(1).optional() }), mutates: true },
+    { name: 'known_map', description: 'List the places on the map of the floor the company is on, as far as they know it.',
+      inputSchema: z.strictObject(session) },
+    { permission: 'dm', name: 'share_map', description: 'Create a public link, open until expiresAt, to the painted map of the floor the company is on, showing only the rooms and ways they know. Give the link to the player. Notes are numbered in their rooms and told beneath: write only what the characters could have found.',
+      inputSchema: z.strictObject({ ...session, notes: z.array(z.strictObject({ placeId: z.string().min(1),
+        text: z.string().trim().min(1).max(200) })).max(12).optional()
+        .describe('Up to twelve, each of a place known_map lists') }), mutates: true },
     { permission: 'decision', name: 'command', description: 'Commit an offered action; request-id retries are idempotent.',
       inputSchema: z.strictObject({ ...session, actionId: z.string().min(1), suggestionId: z.string().optional(),
         expectedRevision: z.number().int().nonnegative(), requestId: z.string().min(1).max(100) }), mutates: true },

@@ -194,6 +194,17 @@ from the recipient's device, not just from the server.
 This is a Kyrie sheet, not a validated D&D 3.5 character sheet or a copy of the linked third-party PDF. Kyrie's rules
 do not establish every value a 3.5 sheet requires.
 
+### Share a map
+
+Under the ground, `share_map` paints the floor the company is on, as far as they know it: a room they have not come to is not on it,
+whatever the narrator knows. `known_map` lists the places on it. Up to twelve notes may be written, each by the `placeId` of a place
+on the map; it stands by a number in its room and is told beneath. A note of any other place is refused. Above the ground there
+is no map to hand over yet (OR-14007).
+
+```sh
+bin/kyrie remote share_map '{"sessionId":"merrow","notes":[{"placeId":"<place-id>","text":"The wall sounds hollow."}]}'
+```
+
 ### Share a scene or person
 
 `visible_images` lists paintings the player can currently see. With sharing configured as above, a DM can call

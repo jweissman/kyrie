@@ -233,6 +233,8 @@ All of it, batch by batch, is in [the news of r5](architecture/mission-22/beta/n
 - **A character's sheet can be handed across the table** (OR-14003, OR-14006): a link that opens from any phone for a week, kept in
   a private store of files and taken back when its room closes. The sheet is drawn anew, for a screen, a phone and paper: the
   portrait, the figures and the six qualities first, then the spells by their level with their slots, then gifts and gear.
+- **So can a map** (OR-14004): the floor under the ground as the company knows it, painted, with up to twelve notes of the
+  narrator's numbered in their rooms and told beneath. What they have not come to is not on it.
 
 ## Next to land
 

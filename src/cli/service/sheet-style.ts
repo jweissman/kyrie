@@ -6,7 +6,7 @@ import { resolve } from 'node:path';
 export class SheetStyle {
   private static kept?: string;
   static css(): string { return this.kept ??= this.fonts() + this.rules; }
-  private static fonts(): string {
+  static fonts(): string {
     return [['Sheet Serif', 'newsreader-normal-latin'], ['Sheet Sans', 'source-sans-3-normal-latin']].map(([name, file]) => {
       const at = resolve(import.meta.dir, `../../../web/reader/fonts/${file}.woff2`);
       return existsSync(at) ? `@font-face{font-family:"${name}";font-weight:200 900;src:url(data:font/woff2;base64,${

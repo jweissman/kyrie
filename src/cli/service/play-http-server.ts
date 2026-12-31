@@ -31,7 +31,7 @@ export class PlayHttpServer {
   private readonly mcp: PlayMcp;
   private server?: ReturnType<typeof Bun.serve>;
   private readonly files?: PlayFiles;
-  private sweeping?: ReturnType<typeof setInterval>;
+  private sweeping?: ReturnType<typeof setTimeout>;
   constructor(readonly service: PlayService, private readonly options: HttpOptions) {
     this.mcp = new PlayMcp(service);
     if (options.files) {
@@ -63,13 +63,11 @@ export class PlayHttpServer {
     this.log({ event: 'ready', hostname: this.options.hostname, port: this.server.port });
     return this.server;
   }
-  stop(): void { clearInterval(this.sweeping); this.server?.stop(true); }
+  stop(): void { clearTimeout(this.sweeping); this.server?.stop(true); }
   // The store of files looked at as it begins and four times a day: a link past its time ends then, at the latest.
   private swept(): void {
-    if (!this.files) { return; }
-    const sweep = () => { this.files!.sweep().catch((e: unknown) => { this.log({ event: 'files', refused: String(e) }); }); };
-    sweep();
-    this.sweeping = setInterval(sweep, 6 * 60 * 60 * 1000);
+    this.files?.sweep().catch((e: unknown) => { this.log({ event: 'files', refused: String(e) }); });
+    this.sweeping = setTimeout(() => { this.swept(); }, 6 * 60 * 60 * 1000);
     this.sweeping.unref();
   }
 
@@ -210,7 +208,8 @@ export class PlayHttpServer {
       shareBaseUrl: env.KYRIE_SHARE_BASE_URL, files: this.files(env),
       allowedHosts: (env.KYRIE_ALLOWED_HOSTS ?? '').split(',').map(x => x.trim().toLowerCase()).filter(Boolean) };
   }
-  private static files({ KYRIE_FILES_ID: id, KYRIE_FILES_KEY: key, KYRIE_FILES_BUCKET: bucket }: Record<string, string | undefined>) {
+  private static files(env: Record<string, string | undefined>): FileKeys | undefined {
+    const { KYRIE_FILES_ID: id, KYRIE_FILES_KEY: key, KYRIE_FILES_BUCKET: bucket } = env;
     if (!id && !key && !bucket) { return undefined; }
     if (!id || !key || !bucket) { throw new Error('Set KYRIE_FILES_ID, KYRIE_FILES_KEY and KYRIE_FILES_BUCKET together'); }
     return { id, key, bucket };

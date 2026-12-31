@@ -3214,6 +3214,7 @@
     "test/heard-first.test.ts": 1500,
     "test/floors-walked.test.ts": 7600,
     "test/written-floors-walked.test.ts": 5200,
-    "test/great-places.test.ts": 4300
+    "test/great-places.test.ts": 4300,
+    "test/maps-handed-over.test.ts": 1727
   }
 }

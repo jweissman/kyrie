@@ -70,8 +70,9 @@ export class PlaySheets {
   }
   // A sitter fills the frame from a little above the crown, as wide as they were painted.
   private static part({ left, right, crown }: { left: number; right: number; crown: number }) {
-    const side = Math.min(1, Math.max(.55, right - left + .04)), within = (n: number) => Math.min(1 - side, Math.max(0, n));
-    return { side, x: within((left + right - side) / 2), y: within(crown - .05) };
+    const side = Math.min(1, Math.max(.55, right - left + .04)), most = 1 - side;
+    return { side, x: Math.min(most, Math.max(0, (left + right - side) / 2)),
+      y: Math.min(most, Math.max(0, crown - .05)) };
   }
   static html(data: ReturnType<typeof PlaySheets.read>, revision: number, face?: SheetFace): string {
     return SheetPage.html(data, revision, face);

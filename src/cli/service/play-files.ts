@@ -47,10 +47,10 @@ export class PlayFiles implements Sharing {
   // ever removed, but whatever else is in the bucket is counted.
   async sweep(): Promise<FilesHeld> {
     this.swept = this.now();
-    const all = await this.store.list(), now = this.now() / 1000, sum = (of: StoredFile[]) => of.reduce((n, f) => n + f.bytes, 0);
+    const all = await this.store.list(), now = this.now() / 1000;
     const ours = all.filter(f => PlayFiles.ends(f)).sort((a, b) => PlayFiles.ends(a) - PlayFiles.ends(b));
     const gone = ours.filter(f => PlayFiles.ends(f) <= now), live = ours.slice(gone.length);
-    let bytes = sum(all) - sum(gone);
+    let bytes = PlayFiles.sum(all) - PlayFiles.sum(gone);
     if (bytes > this.room.most) {
       while (live.length && bytes > this.room.least) { const f = live.shift()!; gone.push(f); bytes -= f.bytes; }
     }
@@ -65,12 +65,17 @@ export class PlayFiles implements Sharing {
     return `${files} files, ${size} of the 10 GB that are free (${(bytes / 1e8).toFixed(1)}%), ${links} of them links `
       + `still open; ${removed} removed just now.`;
   }
+  private static sum(files: StoredFile[]): number { return files.reduce((n, f) => n + f.bytes, 0); }
   private async removed(files: StoredFile[]): Promise<void> {
-    for (let i = 0; i < files.length; i += 8) { await Promise.all(files.slice(i, i + 8).map(f => this.store.remove(f))); }
+    for (let i = 0; i < files.length; i += 8) {
+      await Promise.all(files.slice(i, i + 8).map(f => this.store.remove(f)));
+    }
   }
   private static of(sessionId: string): string {
     return `${this.root}${createHash('sha256').update(sessionId).digest('hex').slice(0, 24)}/`;
   }
   // The second a page of ours ends, by its name; none for a file that is not ours.
-  private static ends({ name }: StoredFile): number { return Number(/^shares\/[0-9a-f]{24}\/(\d+)-/.exec(name)?.[1] ?? 0); }
+  private static ends({ name }: StoredFile): number {
+    return Number(/^shares\/[0-9a-f]{24}\/(\d+)-/.exec(name)?.[1] ?? 0);
+  }
 }

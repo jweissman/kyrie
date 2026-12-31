@@ -17,7 +17,7 @@ describe('remote play authentication', () => {
       allowedHosts: [], shareBaseUrl: 'https://table.example' });
     expect(await (await server.fetch(new Request('https://table.example/readyz'))).json())
       .toMatchObject({ status: 'ready' });
-    const shared = service.extras.shares!.create('room', '<p>snapshot</p>');
+    const shared = await service.extras.shares!.create('room', '<p>snapshot</p>');
     const page = await server.fetch(new Request(shared.url));
     expect(page.status).toBe(200);
     expect(page.headers.get('cache-control')).toBe('no-store');
@@ -26,7 +26,7 @@ describe('remote play authentication', () => {
     expect(await page.text()).toBe('<p>snapshot</p>');
     await expect(service.call({ operation: 'share_sheet', input: { sessionId: 'room' } },
       { role: 'player' })).rejects.toThrow('DM authority required');
-    service.extras.shares!.revoke('room');
+    await service.extras.shares!.revoke('room');
     expect((await server.fetch(new Request(shared.url))).status).toBe(404);
   });
   it('advertises its pinned resource and accepts only owner access tokens for MCP', async () => {

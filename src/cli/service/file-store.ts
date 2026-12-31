@@ -12,7 +12,7 @@ type Fetch = (url: string, init?: RequestInit) => Promise<Response>;
 export class FileStore {
   private static readonly gate = 'https://api.backblazeb2.com/b2api/v3/b2_authorize_account';
   private held?: Promise<Session>;
-  constructor(private readonly keys: FileKeys, private readonly fetch: Fetch = (url, init) => globalThis.fetch(url, init)) {}
+  constructor(private readonly keys: FileKeys, private readonly fetch: Fetch = globalThis.fetch.bind(globalThis)) {}
 
   async put(name: string, body: string | Uint8Array<ArrayBuffer>, type: string): Promise<void> {
     const bytes = typeof body === 'string' ? new TextEncoder().encode(body) : body;
@@ -44,7 +44,8 @@ export class FileStore {
         nextFileId?: string | null } = await this.ask('b2_list_file_versions',
         { bucketId, prefix, maxFileCount: 1000, ...from });
       out.push(...page.files.map(f => ({ name: f.fileName, id: f.fileId, bytes: f.contentLength })));
-      from = page.nextFileName ? { startFileName: page.nextFileName, startFileId: page.nextFileId ?? undefined } : undefined;
+      from = page.nextFileName ? { startFileName: page.nextFileName, startFileId: page.nextFileId ?? undefined }
+        : undefined;
     }
     return out;
   }

@@ -28,6 +28,12 @@ Feature: Player, author and procedural agent meeting one authoritative fiction
     Test: removes what is past its week, then the oldest while the store is too full, and only its own
     Sources: the owner, 30 December (asks/2026-12-30-a-narrator-made-ready.md); DR-675, OR-14003
 
+  Scenario: A map of a floor under the ground is handed over, with the narrator's own notes, and nothing unseen on it
+    Spec: test/maps-handed-over.test.ts
+    In: a map handed over
+    Test: has the places come to and nothing of the rest, and stands alone
+    Sources: the owner, 30 December (asks/2026-12-30-a-narrator-made-ready.md); DR-675, OR-14004
+
   Scenario: Nothing is adjudicated while anyone in the company has fallen
     Spec: test/play-pursuit.test.ts
     In: adjudication beside a fall
@@ -504,13 +510,13 @@ Feature: Player, author and procedural agent meeting one authoritative fiction
     Status: open (30 Dec)
     When: M22-beta, Instruments
 
-  @OR-14004 @P1 @requirement
-  Scenario: A map of what the company knows is handed over, with the narrator's own marks
-    Wanted: "Here is an annotated map of the area after you search it" | the owner, 30 December
+  @OR-14007 @P1 @requirement
+  Scenario: The country's map, as the company knows it, is handed over with the narrator's own marks
+    Wanted: "Would be nice to see character sheets/maps get transmitted" | the owner, 30 December
       (asks/2026-12-30-a-narrator-made-ready.md; DR-675)
-    How: by OR-14003's store: the country's map and the painted floor, by what is known and no more, with up to a dozen
-      short notes by place. Acceptance: nothing unseen is on it over a hundred floors half known; a note on a place not
-      known is refused; read at 390 and 1280
+    How: a floor under the ground is handed over (share_map); above the ground the country and the town are drawn by the
+      page alone. The country's hexes, roads and names that are known, drawn by the server as the page has them, with the
+      same notes. Acceptance: nothing unseen is on it over a hundred countries half walked; read at 390 and 1280
     Status: open (30 Dec)
     When: M22-beta, Instruments
 
