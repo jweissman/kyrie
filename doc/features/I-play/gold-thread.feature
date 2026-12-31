@@ -251,6 +251,18 @@ Feature: Aims and the gold thread
     In: the gold while a threat stands the company off
     Test: is on an answer that meets it safely, where there is one: done to it, or a way round, never the way back
 
+  @OR-14120 @P1 @defect
+  Scenario: Beside a threat that will not wait, the page leads back and not on, where the fight could be lost
+    Wanted: talirawe's thief and a companion, sent after a cat's bell into a boar's wallow, were led first to search for it
+      with the boar standing over them, though the row said that the fight could be lost; it fell on them, and the life ended
+      at move 21 (run 53048699765) | a led life, 31 December
+    Spec: test/small/gold-standoff.test.ts
+    In: the gold while a threat stands the company off
+    Test: is on the way back, never on an act of the aim that means a fight to be lost
+    Status: closed (31 Dec, standoff-1231): an act of the aim's own that means a fight which could be lost is no answer to the
+      threat, so the way back leads, as from any other foe beyond the company
+    When: M22-beta, Game
+
   Scenario: leaves the gold where the aim's step is itself an answer, and where nothing stands the company off
     Spec: test/small/gold-standoff.test.ts
     In: the gold while a threat stands the company off
