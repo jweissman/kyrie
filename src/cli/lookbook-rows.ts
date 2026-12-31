@@ -7,6 +7,7 @@ import { EngineCreation } from '../../web/engine/engine-creation';
 import type { Choice } from '../presentation/choice-list';
 import type { Catalog, Frame, Setting } from '../creation/protocol';
 import type { LookbookRowSet } from '../../web/lookbook/lookbook-app';
+import { LookbookClassical } from './lookbook-classical';
 import making from '../../data/origins/making.json';
 
 // The lookbook's rows (OR-543): one fixed fragment of Kyr played by the engine's own host as the page's worker plays
@@ -71,7 +72,8 @@ export class LookbookRows {
   Goal false.`;
   static async make(): Promise<LookbookRowSet> {
     const frames = { ...await LookbookRows.frames(), fight: await LookbookRows.fight() };
-    return { frames, states: await LookbookRows.states(), making: LookbookRows.making() };
+    return { frames, states: await LookbookRows.states(), classical: await LookbookClassical.frames(),
+      making: LookbookRows.making() };
   }
   // A row of each kind the hall has, and the depths they are drawn by; the rest of its frame is no row of the lookbook.
   static async states(): Promise<LookbookRowSet['states']> {

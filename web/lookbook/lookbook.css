@@ -259,3 +259,57 @@ html[data-embers] .title-page[data-mode="title"] .motes { mask-image: none; }
 @media (max-width: 1500px) { .rows small { display: block; }
   .rows [data-state] .lb-dense { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 760px) { .rows .lb-dense, .rows [data-state] .lb-dense { grid-template-columns: minmax(0, 1fr); } }
+/* ---- A classical look, a trial (OR-14112, DR-682): what is told and what one can do are one text, a place's in a band
+   along the foot and a talk's in an upright panel at the side. Here alone: classical-page.html asks for it (ClassicalPage),
+   and the game never reads this sheet. A choice is in the telling's face, size and ink, a line of it by a mouse and a
+   finger's height under a finger; its mark hangs in the margin, or is not there until the line is lit. ---- */
+.lookbook.classical .lb-pair { display: grid; grid-template-columns: 1280fr 390fr; gap: 16px; align-items: start; }
+:root[data-look="classical"] .shell :is(.world-page.scale-scene .focus [data-slot="menu"], .talk .answer) { --choice-h: 44px;
+  --row-gap: 0px; --radius-row: 2px; --mark-in: 10px; }
+:root[data-look="classical"] .shell :is(.world-page.scale-scene .focus [data-slot="menu"], .talk .answer)
+  .choice-row.choice-row.choice-row { min-height: var(--choice-h); border-width: 0; box-shadow: none;
+  padding: calc((var(--choice-h) - 1lh) / 2) 4px calc((var(--choice-h) - 1lh) / 2) 12px;
+  font: var(--type-tell-lead); letter-spacing: 0; color: var(--ivory); }
+:root[data-look="classical"] .shell :is(.world-page.scale-scene .focus [data-slot="menu"], .talk .answer)
+  .choice-row.choice-row.choice-row > .row-mark { top: var(--mark-in); bottom: var(--mark-in); }
+:root[data-look="classical"][data-choices="bare"] .shell :is(.world-page.scale-scene .focus [data-slot="menu"], .talk .answer)
+  .choice-row.choice-row.choice-row:not(.sel, [data-considered], [data-taken]) > .row-mark { opacity: 0; }
+/* Lit, it has a ground; the keys' own line an outline too, a shape and no colour. */
+:root[data-look="classical"] .shell :is(.world-page.scale-scene .focus [data-slot="menu"], .talk .answer)
+  .choice-row.choice-row.choice-row:focus-visible { box-shadow: inset 0 0 0 1.5px color-mix(in oklab, var(--ivory) 45%, transparent); outline: 0; }
+/* The mark in the margin, so that a choice begins where the telling does. */
+:root[data-look="classical"] .shell :is(.world-page.scale-scene .focus > .glance > .do-col, .talk .dialogue .answer) { margin-left: -12px; }
+:root[data-look="classical"] .shell .place-name .chapter { display: none; }
+:root[data-look="classical"] .shell :is(.place-name h1.place, .speaker .n, .speaker .r) { margin: 0; font: var(--type-tell-lead); color: var(--dim); }
+:root[data-look="classical"] .shell .place-name { margin: 0; }
+:root[data-look="classical"] .shell .world-page.scale-scene .focus > .glance > .do-col { margin-top: 0; }
+:root[data-look="classical"] .shell .talk .dialogue .answer { margin-top: 8px; }
+@media (min-width: 601px) and (pointer: fine) and (not (any-pointer: coarse)) {
+  :root[data-look="classical"] .shell :is(.world-page.scale-scene .focus [data-slot="menu"], .talk .answer) { --choice-h: 1lh; --mark-in: 5px; }
+}
+@media (min-width: 900px) and (orientation: landscape) {
+  /* The band: the telling at the left and the choices going on from it at the right, one line of each beside the other. */
+  :root[data-look="classical"] .world-page.scale-scene .world-body > .focus { left: 0; right: 0; bottom: 0; width: auto; border-radius: 0;
+    padding: 14px var(--safe-r) 18px var(--safe-l); display: grid; grid-template: auto minmax(0, 1fr) / repeat(2, minmax(0, 36rem));
+    justify-content: center; column-gap: 56px; }
+  :root[data-look="classical"] .world-page.scale-scene .focus > .glance { display: contents; }
+  /* The painting stands on the band, and is whole over it; a telling longer than four lines goes up over its foot. */
+  :root[data-look="classical"] .world-page.scale-scene .world-body > .surface { bottom: 151px; }
+  :root[data-look="classical"] .world-page.scale-scene .focus > .glance > .told-col { grid-area: 2 / 1; --told-max: 5lh; }
+  :root[data-look="classical"] .world-page.scale-scene .focus > .glance > .do-col { grid-area: 1 / 2 / span 2; }
+}
+@media (min-width: 1024px) and (orientation: landscape) {
+  /* The panel: from the head of the page down, as a column of a book is. */
+  :root[data-look="classical"] .shell { --menu-inset: 24px; }
+  :root[data-look="classical"] .shell:has(.talk) { --menu-w: 23rem; }
+  :root[data-look="classical"] .talk { justify-content: flex-start; }
+}
+/* The hall's still picture, over its painting and under everything read: the foes dark on it, the wizard light. */
+[data-specimen="classical-hall"] .world-page.scale-scene .scenery img { object-position: 50% 100%; }
+.lb-hall { position: fixed; inset: 0 0 151px; z-index: 1; pointer-events: none; }
+.lb-hall.lb-foes { mix-blend-mode: multiply; }
+.lb-hall > span { position: absolute; transform: translate(-50%, -100%); }
+.lb-hall .lb-foe { display: block; filter: invert(1) contrast(2); }
+.lb-hall .lb-wizard { color: var(--ivory); filter: drop-shadow(0 0 1px #000) drop-shadow(0 0 5px rgba(0, 0, 0, .8)); }
+@media (max-width: 899px), (orientation: portrait) { .lb-hall { inset: 0 0 45dvh; }
+  [data-specimen="classical-hall"] .world-page.scale-scene .world-body > .surface { bottom: 45dvh; } }

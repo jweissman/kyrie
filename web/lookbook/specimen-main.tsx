@@ -14,6 +14,7 @@ import type { Specimen } from './specimen';
 import { LookbookRegions } from './regions';
 import { TemplateSheet } from './template-sheet';
 import { RowsSheet } from './rows-sheet';
+import { ClassicalPage } from './classical-page';
 import rows from './rows.generated.json';
 
 // A specimen's page (specimen.html#<id>/<client>/<variant>[/outline]): the one thing drawn, by the game's component
@@ -77,6 +78,7 @@ class SpecimenMain {
 }
 SpecimenMain.start();
 // The template's own page (template.html) is measured by the same script, where it is the page; and the menu's row is
-// drawn by it at each density (rows.html).
+// drawn by it at each density (rows.html), and a page in the classical look (classical-page.html).
 TemplateSheet.start();
 RowsSheet.start(rows as unknown as LookbookRowSet);
+ClassicalPage.start(rows as unknown as LookbookRowSet);
