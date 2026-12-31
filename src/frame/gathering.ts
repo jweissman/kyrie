@@ -54,7 +54,8 @@ export class Gathering {
   // A place of two pages has four rows and the turn to the second, a fifth (DR-267, OR-13760). Where none of the four
   // asks for more, and two of them are ways, those behind More ways… make it a place there (WaysElse). The aim's way
   // keeps its row, and so does whatever stays. Where only one may be put off, or there is nothing but ways (a
-  // crossroads, a passage), it goes to the rest: three rows, the turn being the fourth.
+  // crossroads, a passage), it goes to the rest: three rows, the turn being the fourth. Where no way may, or it is the
+  // only one, the last act that nothing holds does (OR-13763): Tethys's first page had five.
   static turned(page: RestingPage, seats: Seats): Seats {
     const { frame: { screen }, came, room } = page, { pages, chain } = PlaceRest.pages(page, seats);
     if ((screen.engaged && !screen.warned) || chain < 2) { return seats; }
@@ -70,14 +71,20 @@ export class Gathering {
     const { page, at } = this, rows = [...at.four, ...page.came ? [page.came] : []], mine = this.goes(rows);
     const rest = PlaceRest.past(page, at), ways = this.goes(rest);
     const may = this.goes(at.four).filter(c => this.gives(c, at));
-    if (!may.length || mine.length < WaysRow.fewest) { return undefined; }
+    if (!may.length || mine.length < WaysRow.fewest) { return this.yielded([]); }
     const off = may.slice(-Math.max(1, WaysRow.fewest - ways.length)), all = WaysRow.once([...off, ...ways]);
     const gathered = WaysRow.near(all, this.onward(all), false), many = gathered?.length ?? 0;
     const crossing = mine.length === rows.length && rest.every(c => ways.includes(c) || TimeRow.is(c));
     if (gathered && !crossing && many >= WaysRow.fewest && many < QuestionPages.acts) {
       return this.seated(at, off, gathered);
     }
-    const last = may.findLast(c => !this.onward([c]).length);
+    return this.yielded(may);
+  }
+  // The last of these ways that has been taken gives the turn its place, else the last act of the four that may; a
+  // place's one way never does.
+  private yielded(may: readonly Choice[]): Seats | undefined {
+    const { at } = this, open = (c: Choice) => !this.onward([c]).length;
+    const last = may.findLast(open) ?? at.four.findLast(c => this.gives(c, at) && !this.goes([c]).length);
     return last && { ...at, four: at.four.filter(c => c !== last), bumped: [last, ...at.bumped], turn: true,
       promoted: Math.min(at.promoted, at.four.indexOf(last)) };
   }

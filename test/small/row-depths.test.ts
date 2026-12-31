@@ -306,6 +306,13 @@ describe('the engine\'s question', () => {
     expect(depth.stake).toBe('easily won');
     expect(RowDepth.look(depth, depth.intent)).toEqual(['Danger: It is no match for you.']);
   });
+  // "To Halcyon's docking ring · By Halcyon's docking ring", under the row of Tethys's concourse that sets out for it.
+  it('says once where a row that sets out goes', () => {
+    const depth = RowDepth.of('Set out to get Malvane\'s clamp off your shuttle\'s hatch, by Halcyon\'s docking ring');
+    expect(depth.says).toBe('To Halcyon\'s docking ring');
+    expect(RowDepth.weighed(depth, depth.intent, { note: 'To Halcyon\'s docking ring' }))
+      .toEqual({ costs: ['To Halcyon\'s docking ring'], rest: [] });
+  });
   // At 390 the hours had been kept and the odds let go on a place's row, and in a talk and a lens neither was said.
   it('keeps a check\'s odds on a row with no room for all it stakes, in one word at the least (OR-12463)', () => {
     const label = 'Work out the missing wheel\'s teeth, by the ones on either side of it';

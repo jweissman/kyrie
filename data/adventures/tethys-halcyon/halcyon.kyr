@@ -25,7 +25,7 @@ Module halcyon "Tethys: The Ship That Answered" {
   Company party "You" of 1 at dock.
 
   Thing shuttle "your shuttle" at dock {
-    State clamped "Your shuttle sits in its berth with a docking clamp bolted across the hatch, stencilled MALVANE in red.".
+    State clamped "Your shuttle sits in its berth, fuelled and going nowhere.".
     State free "Your shuttle sits in its berth, hatch open, fuelled and ready.".
     State hailed "Your shuttle sits dark in its berth. Every light on the ring has gone out.".
   }

@@ -171,13 +171,18 @@ describe('the ways of a place of more rows than two pages hold', () => {
   // Where nothing had asked for more, the turn stood a fifth beside four of the place's own (OR-13760). Two of them
   // ways: as few as make it a place go behind that row. Nothing but ways, or more than have room by it: three stay.
   it.each([['two of the four are ways', 2, 3, true], ['one more is past the four', 3, 3, true],
-    ['there is nothing but ways', 6, 0, false], ['more are past the four than it has room for', 6, 1, undefined]] as const)(
+    ['there is one way alone, which keeps its row', 1, 5, false], ['there is nothing but ways', 6, 0, false], ['more are past the four than it has room for', 6, 1, undefined]] as const)(
     'leave the turn a place among the four where %s', async (_, ways, things, asks) => {
       const t = await start(green(ways, things)), none = { promoted: [], rest: [] };
       const glance = { ...t.glance, lenses: { place: none, things: none } };
       const at = { screen: t.screen, leaf: { ...t.leaf, glance } } as unknown as Tiny;
       const first = Pages.asked(at, {}), listed = PlaceQuestion.drawn(first).filter(r => r !== first.self);
       expect(listed.length).toBeLessThanOrEqual(4);
+      if (ways === 1) {
+        expect(first.rows.filter(r => r.label.startsWith('To ')).length).toBe(1);
+        // A row gave it its place, so that every client draws it there, whatever its lenses have.
+        expect(first.controls.map(c => c.id)).toEqual([PlaceQuestion.more]);
+      }
       if (asks !== undefined) { expect(listed.some(r => r.id === WaysRow.id)).toBe(asks); }
       const pages = Array.from({ length: first.page.own ?? first.page.of }, (_, page) => Pages.asked(at, { page }));
       const behind = first.rows.some(r => r.id === WaysRow.id)

@@ -14,6 +14,7 @@ import { HeldWalk } from './support/held-walk';
 import { HonestPlayer } from './support/honest-player';
 import { Undertaken } from './support/undertaken';
 import { Scenery } from '../src/ui/scenery';
+import { PlaceQuestion } from '../src/frame/place-question';
 
 // BRIEF §5D's last proof: a non-Westernesse scenario coexists with a Westernesse campaign in one process. The allotment
 // society (test/fixtures/boundary/allotment.kyr, on the kernel alone) and a life in the reference country (s0), begun
@@ -70,6 +71,18 @@ const press = (host: EngineHost, f: Frame, label: string) => {
 };
 const session = (host: EngineHost) => (host as unknown as { session: PlaySession }).session;
 describe('Tethys through the public lifecycle', () => {
+  it('has a first page that tells of the clamp once and offers four rows, the turn to the rest among them', async () => {
+    const host = new EngineHost(() => undefined);
+    const { party } = await host.handle({ kind: 'setting', campaign }) as { party: never[] };
+    const { question } = await host.handle({ kind: 'begin', campaign, seed: 'halcyon', party }) as Frame;
+    const told = question!.told.flatMap(p => (p.kind === 'setting' ? [...p.lines, ...p.presence] : []));
+    expect(told.filter(l => /clamp/.test(l)).length).toBe(1);
+    const place = question!.place!, listed = PlaceQuestion.drawn(place).filter(r => r !== place.self);
+    expect(listed.length).toBe(4);
+    // The painted page draws it too: a control, and no lens of the Spectrum's alone (OR-13763).
+    expect(place.controls.map(r => r.id)).toEqual([PlaceQuestion.more]);
+    expect(listed.at(-1)!.id).toBe(PlaceQuestion.more);
+  }, 90000);
   it('is begun, played, kept and taken up again as the same game, with no canon installed', async () => {
     const host = new EngineHost(() => undefined);
     const setting = await host.handle({ kind: 'setting', campaign }) as { title: string; party: never[] };
