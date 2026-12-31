@@ -146,7 +146,7 @@ export class MenuModel {
     const journey = [id, does].find(x => x?.startsWith('travel:'));
     const to = journey?.slice('travel:'.length);
     const words = leads?.find(a => a.choice === id)?.label ?? said?.get(id);
-    return { ...MenuModel.country, id, ...words ? { label: words } : {}, command: to ? `view:map:${to}` : 'view:map' };
+    return { ...MenuModel.country, id, ...words && !words ? { label: words } : {}, command: to ? `view:map:${to}` : 'view:map' };
   }
   // A way that stays on the page: one within the hex the company is in (a room, a lane, a landmark, a site, the town
   // on this stretch of country, the parts of an authored province on the one hex of its way in). A way into another
