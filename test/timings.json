@@ -3203,6 +3203,7 @@
     "test/came-after.test.ts": 4500,
     "test/year-uncut.test.ts": 6000,
     "test/typecheck.test.ts": 6000,
-    "test/situations-met.test.ts": 7400
+    "test/situations-met.test.ts": 7400,
+    "test/lights-for-a-day.test.ts": 1100
   }
 }

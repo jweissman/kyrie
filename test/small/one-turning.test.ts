@@ -89,12 +89,12 @@ describe('that the company should turn back', () => {
     expect(t.glance.need?.join()).toContain('the troll');
   }, 60000);
   it('changes as a companion is seen to be mended', async () => {
-    const t = Below.to(await Below.come(true), 1, 1), hob = () => t.screen.party[1]!, { turn } = t.glance;
+    const t = Below.to(await Below.come(true), 1, 3), hob = () => t.screen.party[1]!, { turn } = t.glance;
     expect(turn).toMatchObject({ who: hob().id, choice: `mend:${hob().id}`,
       said: expect.stringMatching(/^Hob is hurt: see to it/) });
     expect(t.gold.map(a => a.choice)).toEqual([turn!.choice!]);
     await t.perform(t.gold[0]!.command!);
-    expect([hob().hp > 1, t.glance.turn?.choice]).toEqual([true, undefined]);
+    expect([hob().hp > 3, t.glance.turn?.choice]).toEqual([true, undefined]);
   }, 60000);
   // The keeper gone to the shed, a step off, with nobody to tell it: the bed is where the company saw it, and the way
   // to it is the one that was led by.

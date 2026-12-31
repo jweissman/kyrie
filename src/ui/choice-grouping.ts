@@ -423,7 +423,7 @@ export class ChoiceGrouping {
       key === 'price' ? String(data.context.prices.get(data.b.find ?? '') ?? 0) :
       key === 'fee' ? String(data.context.fees?.get(data.b.service ?? '') ?? 0) :
       key === 'goodsfee' ? String(data.context.fees?.get(`${data.b.seller}:${data.b.goods}`) ?? 0) :
-      key === 'lotfee' ? String(this.lot(data)) :
+      key === 'lotfee' ? String(this.lot(data)) : key === 'lights' || key === 'lightsfee' ? ServiceRows[key](data) :
       key === 'sellfee' ? String(data.context.fees?.get(`pays:${data.b.buyer}:${data.b.form}`) ?? 0) :
       key === 'worthfee' ? String(data.context.fees?.get(`worth:${data.b.form}`) ?? 0) :
       key === 'finds' || key === 'findsfee' ? String(data.context.fees?.get(`${key}:${data.b.buyer}`) ?? 0) :

@@ -60,7 +60,7 @@ export class ActionPresentation {
     return { id, name: action.name, time, encounter, ...detail };
   }
   private static interaction(action: Operator): PublicChoice['interaction'] {
-    if (['acquire', 'purchase', 'equip', 'consume', 'transfer_item', 'drop'].includes(action.resolve?.name ?? '')) {
+    if (['acquire', 'purchase', 'purchase_lot', 'equip', 'consume', 'transfer_item', 'drop'].includes(action.resolve?.name ?? '')) {
       return 'inventory';
     }
     if (action.resolve?.name === 'train') { return 'training'; }

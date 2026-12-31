@@ -23,7 +23,7 @@ type Page = Pick<GlancePage, 'scene' | 'campaign' | 'screen' | 'reading'>;
 type Led = Pick<Aimed, 'acts' | 'continuance'>;
 export class Served {
   private static readonly care: ReadonlySet<string> = new Set([...TalkFocus.lodging, 'work_keep', 'take_healing',
-    'buy_goods', 'buy_lot']);
+    'buy_goods', 'buy_lot', 'buy_lights']);
   static cares(c: Choice): boolean { return this.care.has(c.does ?? ''); }
   // The rows so, and the aim's own step among them still (Continuance), by the act it is now.
   static led({ acts, continuance }: Led, page: Page): Led {

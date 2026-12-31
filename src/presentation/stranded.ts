@@ -118,7 +118,16 @@ export class Stranded {
     const { creatures, partyIds } = campaign.readout;
     const most = creatures.filter(c => partyIds.includes(c.id)).reduce((hp, c) => Math.max(hp, c.state.hp), 1);
     return this.each(campaign, places, w => (w.harm ?? 0) >= most
-      && !(w.snare && WayBars.opening(campaign, campaign.playerActor ?? 'party', w.snare)?.able));
+      && !(w.snare && this.eased(campaign, w.snare)));
+  }
+  // Whether it goes over a snare they can do nothing to, whatever its harm, nor have still to be told of:
+  // crossed at a risk, or not at all.
+  static risked(campaign: CampaignView, places: readonly string[]): boolean {
+    return this.each(campaign, places, w => !!w.snare && !this.eased(campaign, w.snare, false));
+  }
+  private static eased(campaign: CampaignView, snare: string, known = true): boolean {
+    const at = WayBars.opening(campaign, campaign.playerActor ?? 'party', snare);
+    return !!at?.able || (!known && !!at?.untold);
   }
   // Whether, of the places, one follows another by such ways alone.
   private static each(campaign: CampaignView, places: readonly string[], such: (w: WayInfo, from: string) => boolean):

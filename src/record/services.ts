@@ -2,10 +2,10 @@
 // open for them).
 export class Services {
   // What is bought of a counter: a thing, a good by the one, and as many of a good as the company lacks (OR-13425).
-  static readonly wares: ReadonlySet<string> = new Set(['buy_item', 'buy_goods', 'buy_lot']);
+  static readonly wares: ReadonlySet<string> = new Set(['buy_item', 'buy_goods', 'buy_lot', 'buy_lights']);
   static readonly names: ReadonlySet<string> = new Set(['take_lodging', 'take_lodging_guest', 'take_lodging_on_word',
     'take_lodging_owed', 'settle_bed', 'take_healing', 'work_keep', 'sing_supper', 'sell', 'sell_valuable', 'sell_ware',
-    'sell_finds', 'buy_goods', 'buy_lot', 'haggle', 'haggle_wares', 'train_member', 'learn_skill', 'learn_spell', 'learn_reward',
+    'sell_finds', 'buy_goods', 'buy_lot', 'buy_lights', 'haggle', 'haggle_wares', 'train_member', 'learn_skill', 'learn_spell', 'learn_reward',
     // What a role lets the company do for a keeper, and a keeper for the company (roles.kyr).
     'play_to_room', 'work_trade', 'take_put_by', 'have_hurts_seen', 'ask_worth', 'learn_from',
     // What brings round a house that will not deal with them, beside what it will not sell (OR-13406).

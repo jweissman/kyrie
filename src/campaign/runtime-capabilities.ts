@@ -3,6 +3,7 @@ export class RuntimeCapabilities {
   static readonly signatures: Signature[] = [
     ...[
       { name: 'purchase', types: ['item', 'itemkind', 'member', 'group', 'group'] },
+      { name: 'purchase_lot', types: ['itemkind', 'lot', 'group', 'group'] },
       { name: 'acquire', types: ['item', 'itemkind', 'member'] },
       { name: 'gather_pile', types: ['group', 'member', 'place'] },
       { name: 'bless', types: ['shrine', 'faith', 'member'] },

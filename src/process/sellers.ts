@@ -1,4 +1,6 @@
+import type { World } from 'kyr-lang';
 import type { CampaignView } from '../campaign-view';
+import { Shelf } from '../campaign/shelf';
 import { SpareFinds, type Find } from '../campaign/spare-finds';
 import { Companions } from './companions';
 
@@ -18,6 +20,8 @@ type Known = Ware & Dealing;
 //   learned there; but with no coin at all there is nothing to go for.
 // - Where one of the rest stands beside the company, they are asked, and no other is gone to.
 export class Sellers {
+  // What one of them has of a kind for sale, thing by thing, as a lot of it is bought (Shelf).
+  static shelf(world: World, seller: string, form: string): string[] { return Shelf.of(world, seller, form); }
   // And the other way: all the company found that a buyer takes in one act, with the coin for each (SpareFinds, which
   // the act itself goes by).
   static finds(campaign: CampaignView, buyer: string): Find[] {

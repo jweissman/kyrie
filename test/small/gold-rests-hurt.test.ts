@@ -123,11 +123,14 @@ describe('the gold at low health, the way on into somewhere not yet been', () =>
     expect(wounded.gold.map(a => a.label)).toEqual(["To the barrow's mouth"]);
   }, 30000);
   // Read after 25 December's rule of under a quarter, a mage at one of four was led down again to what had felled her.
-  it('counts a friend at a quarter, or at their last hit point, as one blow from falling', () => {
+  // At four of fourteen and four of ten, two friends were led round five rooms of a second floor, told nothing
+  // (OR-13730).
+  it('counts a friend at a third, or at their last hit point, as one blow from falling', () => {
     const low = (hp: number, maxHp: number) => !!Outing.who('you', { place: {}, path: [], party: [
       { id: 'you', name: 'Ilse', hp: 9, maxHp: 9, conditions: [] },
       { id: 'mage', name: 'Bex', hp, maxHp, conditions: [] }] } as unknown as Screen);
-    expect([low(1, 4), low(1, 3), low(3, 12), low(2, 4), low(1, 1)]).toEqual([true, true, true, false, false]);
+    expect([low(1, 4), low(1, 3), low(4, 14), low(4, 12), low(4, 10), low(2, 4), low(1, 1)])
+      .toEqual([true, true, true, true, false, false, false]);
   });
 });
 

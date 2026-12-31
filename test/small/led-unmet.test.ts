@@ -72,8 +72,8 @@ describe('a question led to someone not yet met', () => {
       const offered = new Runner(t.session).said().offer.primary.find(o => o.id === led.choice)!;
       return [talk.for, talk.called, talk.label, led.command, offered.label, offered.does, led.unmet];
     };
-    const buys = 'buy_item(t__mabel_torch_1,t__member_party_1)';
-    const each = [undefined, undefined, 'Talk to Mabel', buys, expect.stringMatching(/^Buy a torch/), buys, undefined];
+    const buys = 'buy_lights(lot_3,torch,t__mabel)';
+    const each = [undefined, undefined, 'Talk to Mabel', buys, expect.stringMatching(/^Buy three torches/), buys, undefined];
     expect(rows()).toEqual(each);
     await t.perform('talk_to(t__mabel)');
     await t.perform('take_leave(t__mabel)');

@@ -5,6 +5,7 @@ import { FictionalTime } from '../time/fictional-time';
 import type { Recovery } from '../rules/daily-uses';
 import type { CampaignActor } from './definition';
 import type { CreatureStore } from '../creature-store';
+import { Shelf } from './shelf';
 import { EntityIndex, type Operator, type Call, type Module, type World, ModuleWriter, ObservationText } from 'kyr-lang';
 import type { CombatEvent } from '../model';
 import { FieldUse } from './field-use';
@@ -95,6 +96,7 @@ export class FieldResolver {
     }
     if (['rite', 'convey', 'invoke', 'petition'].includes(call.name)) { return this.spell(action, call, host); }
     if (call.name === 'purchase') { this.purchase(call, host); return this.take(call, host); }
+    if (call.name === 'purchase_lot') { return this.several(call.args, host); }
     if (call.name === 'acquire') { return this.take(call, host); }
     if (call.name === 'gather_pile') { return this.gather(action.resolve!.args, call.args[1]!, host); }
     if (call.name === 'rummage') {
@@ -200,6 +202,17 @@ export class FieldResolver {
       lease.creatures.find(c => c.id === seller.members[0])!.state.gold += price;
       lease.commit(lease.creatures);
     } finally { lease.release(); }
+  }
+  // So many of a kind bought at once (buy_lights), each off the shelf and at its own price, by the first of the company
+  // who is up.
+  private static several([form, lot, company, merchant]: string[], host: FieldHost): CombatEvent[] {
+    const { world: w, creatures } = host, call = ModuleWriter.call;
+    const owner = host.actors.find(a => a.id === company)?.members.find(id => creatures.get(id).state.hp > 0);
+    return Shelf.of(w, merchant!, form!).slice(0, w.number(call('many', lot!))).flatMap(item => {
+      const one = call('purchase', item, form!, owner!, company!, merchant!);
+      this.purchase(one, host);
+      return this.take(one, host);
+    });
   }
   // A pile taken up in one act (take_pile): each thing that lies loose there (the rules' loose, read as the act's
   // effects will read it) taken up as one taken alone would be, by the one who carries it all.

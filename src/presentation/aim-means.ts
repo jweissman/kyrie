@@ -113,7 +113,7 @@ export class AimMeans {
     // Nobody known sells it for the coin there is: what shuts the way on is said all the same, from every room of its
     // site (OR-12554), and from outside it (AimBarred.unsold).
     return sold ? { aim: lead.aim, source: 'means', next: [sold.seller], kinds: [sold.kind], bar }
-      : bar.at !== stand.here ? { ...lead, bar } : lead;
+      : bar.at !== stand.here && !bar.round ? { ...lead, bar } : lead;
   }
   // The place itself the aim goes to: never one where somebody is wanted, or a day waited for.
   private static goal(campaign: CampaignView): string | undefined {
@@ -133,9 +133,10 @@ export class AimMeans {
       && !recall.did(bar.at, choice.id));
   }
   // What bars the aim's way, and where: here; on the known way to the place its step is in; or on from that place, been
-  // in before, by the step it would have there (there), read once: from the town Goldford's strongroom is two steps on.
+  // in before, by the step it would have there (there), read once: from the town Goldford's strongroom is two steps on;
+  // or, of a place no way is known to, on from inside its site (SiteRest.entered), as it would be read there.
   private static barred(campaign: CampaignView, stand: Stand, lead: AimLead, there?: (at: Stand) => AimLead):
-    { thing: string; at: string } | undefined {
+    { thing: string; at: string; round?: true } | undefined {
     if (lead.source === 'barred') { return { thing: lead.next[0]!, at: stand.here }; }
     // Here, or toward the site it names whole, with nothing else of that left to see: what shuts the way on to the rest
     // of it, stood before (OR-12181).
@@ -145,9 +146,11 @@ export class AimMeans {
       : lead.next.map(id => CompanyRecall.where(campaign, id) ?? id).find(id => id !== stand.here);
     const bar = to && Shut.passed(campaign, stand.here, this.ways(campaign, stand.here, to));
     if (!to || bar || !there) { return bar || undefined; }
-    if (!VisitedPlaces.of(campaign, campaign.playerActor ?? 'party').has(to)) { return undefined; }
-    const then = KnownWays.stand(campaign, to);
-    return this.barred(campaign, then, there(then));
+    const been = VisitedPlaces.of(campaign, campaign.playerActor ?? 'party').has(to);
+    const from = been ? to : SiteRest.entered({ campaign }, stand.here, lead.next);
+    if (!from) { return undefined; }
+    const then = KnownWays.stand(campaign, from);
+    return this.barred(campaign, then, there(then), been ? undefined : there);
   }
   // The aim's place shut to the company (Shut) and a thing it wants to be had in the world: whoever tells where it is,
   // or the thing where it lies, is the step (OR-172: Orla Pennick, who knows where the old press key hangs, once the

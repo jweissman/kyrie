@@ -1284,6 +1284,19 @@ Feature: Testing instruments
       aspect: 578 of them are of specs no scenario names
     When: M22-beta, Instruments
 
+  @OR-13727 @P2 @requirement
+  Scenario: The night says how far down led lives come
+    Wanted: The first dungeon had six or seven floors, and nobody had come below the third: no reading said so | the
+      lead, 30 December (DR-619)
+    How: acceptance: what led lives meet says the deepest floor of the middle life and of the furthest, and at which move
+      each life came to its deepest; it is said, and holds nothing until it has some nights behind it
+    Spec: test/met-night.test.ts
+    In: what led lives meet, read every night
+    Test: counts the kinds a middling life meets, the kinds any did, and what of its acts was walking
+    Status: closed (30 Dec, first-deep-1230): the reading is in what led lives meet (scripts/census/met-night.ts), of the middle
+      life and of the furthest, and each life's line says its deepest floor and the move it came there at
+    When: M22-beta, Instruments
+
   @OR-13829 @P2 @requirement
   Scenario: The gold's census can say where the gold ends
     Wanted: Read of the walks into Dryfleet and Pentrice, no act taken in gold could be found dead: each came where the

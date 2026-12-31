@@ -162,6 +162,35 @@ Module world_services "Lodging, goods and camping" {
       Decrease quantity(seller, rations) by many(lot). Increase quantity(actor, rations) by many(lot). }
     Result "{seller} hands over {lot} rations.".
   }
+  // Lights to last a day below, bought at once by a company with nothing left to light: one torch burns an hour, and
+  // a company bought one at each homecoming and was home again within the hour (OR-13726: s0's warrior and her thief
+  // each came up five times for a light, with a hundred coin in the purse). As many as the coin and the shelf allow.
+  // That it has none is a fact of its own, kept by two rules, so that the act is asked again when that changes and not
+  // whenever anything is taken up or put down (test/reads-census).
+  Relation unprovided(group).
+  Query provided(c: group) means memberOf(?m, c) and ownedItem(?i, ?m) and itemKind(?i, ?k) and lightsUp(?k).
+  Rule lights_out when company(?c) and not unprovided(?c) and not provided(?c) { Assert unprovided(?c). }
+  Rule lights_had when unprovided(?c) and provided(?c) { Retract unprovided(?c). }
+  // So many of a kind, each at what one of them costs, that the seller has and the company can pay for.
+  Query lotHad(s: group, c: group, form: itemkind, lot: lot, one: entity) means
+    many(lot) <= shelf(s, form) and many(lot) * price(one) <= quantity(c, gold).
+  Relation litFor(group, group).
+  Action buy_lights(actor: group, seller: group, lot: lot, form: itemkind, site: place) "Buy {lot} of {form} from {seller}" {
+    Time 3 minutes.
+    Requires able(actor) and able(seller) and distinct(actor, seller) and at(actor, site) and at(seller, site)
+      and not refusesService(seller, actor) and lightsUp(form) and unprovided(actor)
+      and soldBy(?one, seller) and forSale(?one) and itemKind(?one, form) and at(?one, site)
+      and lotHad(seller, actor, form, lot, ?one)
+      and (not distinct(lot, lot_3) or not lotHad(seller, actor, form, lot_3, ?one)).
+    Resolve purchase_lot(form, lot, actor, seller).
+    On success { Assert litFor(actor, seller). }
+    Result "{seller} is paid, and hands over {lot} of them.".
+  }
+  // Each of them is off the shelf.
+  Rule lights_sold when litFor(?c, ?s) and soldBy(?i, ?s) and forSale(?i) and ownedItem(?i, ?m) and memberOf(?m, ?c)
+    and at(?i, ?w) and itemKind(?i, ?k) { Retract at(?i, ?w). Retract forSale(?i). Decrease shelf(?s, ?k) by 1. }
+  Rule lights_sold_all when litFor(?c, ?s) and not (soldBy(?i, ?s) and forSale(?i) and ownedItem(?i, ?m)) {
+    Retract litFor(?c, ?s). }
   Action buy_goods(actor: group, seller: group, goods: good, site: place) "Buy one {goods} from {seller}" {
     Time 3 minutes.
     Requires able(actor) and able(seller) and distinct(actor, seller) and at(actor, site) and at(seller, site)

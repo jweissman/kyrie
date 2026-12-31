@@ -52,7 +52,7 @@ describe('in the dark with nothing to light', () => {
   it('is the aim\'s step, never a way on into the dark', async () => {
     const t = await under();
     t.follow('rats');
-    expect(await walk(t)).toEqual({ at: 't__green', walked: ['Out to the green'] });
+    expect(await walk(t)).toEqual({ at: 't__green', walked: ['Out to the green, for a light'] });
   });
   // Nearer than the town, a court open to the sky, from which the way home is back through the dark.
   it('leads to no light that the way home from comes back by where the company stands', async () => {
@@ -64,7 +64,7 @@ describe('in the dark with nothing to light', () => {
     await t.perform('go(t__gap,t__drain)');
     await t.perform('go(t__steps,t__court)');
     await t.perform('go(t__steps,t__drain)');
-    expect(t.gold.map(a => a.label)).toEqual(['Out to the green']);
+    expect(t.gold.map(a => a.label)).toEqual(['Out to the green, for a light']);
   });
   // In the haulage hall of the old workings, no way up known and more of them unseen beside it, a life was told only
   // that they were still to be explored, and nothing led on (OR-13664).

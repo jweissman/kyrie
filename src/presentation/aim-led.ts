@@ -258,6 +258,8 @@ export class AimLed {
     if (!site) { return undefined; }
     const ways = c.eligible.filter(x => !c.dark(x));
     const grave = new Set(ways.filter(x => x.exit && AimAnswer.risky(x)).map(x => c.to(x)));
+    // Nor by a way shut to the company or held by a band across it, whose turn is after every other room (SiteRest):
+    // the groom before the way down, a hall's one room left at a risk, the gold went to his door and back (OR-13730).
     // The nearest such room by the known ways from here, so that each step comes nearer it; never back the way the
     // company came, which had led to and fro between the forecourt and the long passage (each nearer a room the other
     // saw past a danger).
@@ -273,7 +275,9 @@ export class AimLed {
     const legs = led ? [] : KnownWays.way(campaign, here, id => !recall.been(id) && !grave.has(id)
       && !this.outward(c, id, next) && SiteOutsides.siteOf(byId, id) === site && !Guarded.refused(campaign, id),
     { able: true })?.legs ?? [];
-    const first = led ?? (Stranded.shuns(campaign, [here, ...legs.map(l => l.to)]) ? undefined : legs[0]?.to);
+    const shut = legs.some(l => SiteRest.kept({ campaign }, l))
+      || Stranded.shuns(campaign, [here, ...legs.map(l => l.to)]);
+    const first = led ?? (shut ? undefined : legs[0]?.to);
     if (first === undefined || (first === recall.came && this.round(c, !!led))) { return undefined; }
     return ways.find(x => x.kind === 'way' && !!x.exit && c.to(x) === first && !AimAnswer.risky(x));
   }
