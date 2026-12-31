@@ -1310,3 +1310,13 @@ Feature: Openings
       filed as what is missing
     Status: open (30 Dec)
     When: M22-beta, World
+
+  Scenario: offers the torch carried beside it, where what is carried is in play
+    Spec: test/features/world/the-undercroft.pin.test.ts
+    In: the undercroft, staged
+    Test: offers the torch carried beside it, where what is carried is in play
+
+  Scenario: offers the torch carried beside it, where what is carried is in play
+    Spec: test/features/world/the-hole.pin.test.ts
+    In: the hole, staged
+    Test: offers the torch carried beside it, where what is carried is in play
