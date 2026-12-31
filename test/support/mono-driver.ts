@@ -13,8 +13,8 @@ export interface MonoInspection {
   sections: { id: string; title: string; choices: ChoiceShape[] }[];
   choices: ChoiceShape[]; selected?: string; trail: string[];
   // The engine's question at a place: the rows it asks (PlaceQuestion), a row the four draw from inside an opener too;
-  // and elsewhere, by their ids, those its other pages and the lenses hold.
-  asked?: ChoiceShape[]; elsewhere?: string[];
+  // and elsewhere, those its other pages hold and what is behind them.
+  asked?: ChoiceShape[]; elsewhere?: { id: string; label: string }[];
   // The thing, or the riddle, asked in place of the four, where one is (Focus.asking).
   asking?: string;
   combat?: { ours: boolean; outcome: string | null; actorName: string; foes: { name: string; hp: number }[] };
@@ -354,23 +354,21 @@ export class MonoDriver {
     // light no choice, and Flee, drawn there, had been given up for the automation below (OR-14104).
     const drawn = `.intentions ${state.combat ? '' : '[data-action="choice"]'}[data-choice="${id}"] >> visible=true >> nth=0`;
     if ((!on || state.combat) && await this.page.locator(drawn).count()) {
-      // Chosen again where it asks before it is done (a fight that could be lost: Grave), as pick does.
-      await this.click(drawn);
-      if (await this.asks(drawn, id)) { await this.click(drawn); }
-      return 'page';
+      return this.touched(drawn, id);
     }
+    // On another page of the place's question, or behind a row of one that asks (OR-14061).
+    const behind = state.elsewhere?.some(r => r.id === id) && await PlacePages.behind(this, id);
+    if (behind) { return this.touched(behind, id); }
     // Out of a thing asked in place of the four first, for an act it does not hold (OR-8669, OR-8924).
     if (state.asking && !await this.page.locator(`.intentions [data-choice="${id}"]`).count()) { await this.away(); }
     // A thing whose few acts the four draw flat, each its own row in its own words (GlanceStage.flat: the pinch-bar the
     // badger's scrapings turn up, its look among the choices and "Collect an old miner's pinch-bar" drawn in its place,
     // OR-8924): its one act drawn is pressed where the thing's own row is not.
     const flat = await this.flat(state, id);
-    if (flat) {
-      await this.click(flat);
-      if (await this.asks(flat, id)) { await this.click(flat); }
-      return 'page';
-    }
+    if (flat) { return this.touched(flat, id); }
     try { if (!await PlacePages.spread(this, id)) { await this.pick(c => c.id === id, id); } return 'page'; } catch (e) {
+      // Behind a row of the page shown, whose others are not among those listed elsewhere (what is in a box in view).
+      const kept = state.asked && await PlacePages.behind(this, id); if (kept) { return this.touched(kept, id); }
       // Why no control a player has was found, kept for the walk that asked to say (OR-8924).
       this.fellBack = (e as Error).message.slice(0, 2400);
       const command = MonoDriver.command(state, id);
@@ -382,6 +380,10 @@ export class MonoDriver {
       await this.settle();
       return 'fallback';
     }
+  }
+  // A row clicked, and again where it asks before it is done (a fight that could be lost: Grave), as pick does.
+  private async touched(row: string, id: string): Promise<'page'> {
+    await this.click(row); if (await this.asks(row, id)) { await this.click(row); } return 'page';
   }
   // Whether the map is up: the map's view, or the map raised over the stage (its menu drawn).
   private async mapped(): Promise<boolean> {

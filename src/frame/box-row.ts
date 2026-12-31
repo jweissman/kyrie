@@ -23,6 +23,11 @@ export class BoxRow {
     return { ...look, children: [...this.takes(frame, menu, id), ...acts.filter(k => k.does !== 'put_in'),
       ...puts.length < 2 ? puts : [this.asks(id)]] };
   }
+  // All that a box's look comes to, what may be left in it too; none for any other thing.
+  static all(frame: At, menu: MenuNode, look: string): Choice[] | undefined {
+    const [box, put] = [look, look.replace(ThingAsked.look, this.leave)].map(id => this.opener(frame, menu, id));
+    return box && [...box.children ?? [], ...put?.children ?? []];
+  }
   // The look that a box's leaving is asked from, and goes back to.
   static within(id: string): string | undefined {
     return id.endsWith(this.leave) ? `${id.slice(0, -this.leave.length)}#look` : undefined;

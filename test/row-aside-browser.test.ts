@@ -50,9 +50,17 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('a row\'s aside at 390', () => {
     await page.click('[data-action="map-view"] >> nth=0');
     await page.waitForSelector('.route-card [data-action="set-out"]');
     expect((await Cut.asides(page)).filter(a => !a.whole)).toEqual([]);
-    const card = await page.locator('.route-card').evaluate(e => ({ more: e.scrollHeight > e.clientHeight + 4,
+    const card = await page.locator('.route-card > .rc-told').evaluate(e => ({ more: e.scrollHeight > e.clientHeight + 4,
       said: e.hasAttribute('data-more') }));
     expect(card).toEqual({ more: true, said: true });
+    // And its rows stand under what it tells, each whole and none of them scrolled to: Travel there had been under the
+    // card's foot (OR-13767).
+    const rows = await page.locator('.route-card .map-menu .choice-row').evaluateAll(es => {
+      const told = document.querySelector('.route-card > .rc-told')!.getBoundingClientRect();
+      const box = document.querySelector('.world-body > .focus')!.getBoundingClientRect();
+      return es.map(e => e.getBoundingClientRect()).map(r => r.top >= told.bottom - 1 && r.bottom <= box.bottom + 1);
+    });
+    expect([rows.length > 1, rows.every(Boolean)]).toEqual([true, true]);
     expect(errors).toEqual([]);
     await page.close();
   }, 300000);

@@ -25,27 +25,30 @@ export class RouteCard {
     clear?: () => void; over?: boolean }) {
     const region = screen.region!, way = MapView.way(screen, chosen, app.state.frame?.leaf?.glance);
     const { title, context } = RouteCard.named(region, chosen, way);
-    // Taller than the room above the dock (a phone's), the card says it goes on, its foot faded (data-more: book.css).
-    const card = useRef<HTMLElement>(null);
-    Scrolled.useCue(card, chosen);
+    // Taller than the room above the dock (a phone's), what it tells scrolls and says that it goes on, its foot faded
+    // (data-more: book.css), and its rows stand under it, whole: Travel there had been under the card's foot (OR-13767).
+    const told = useRef<HTMLDivElement>(null);
+    Scrolled.useCue(told, chosen);
     return (
-      <aside ref={card} className={`plan route-card${over ? ' over' : ''}`} aria-label={`The way to ${way.name}`} data-id={chosen}
+      <aside className={`plan route-card${over ? ' over' : ''}`} aria-label={`The way to ${way.name}`} data-id={chosen}
         aria-live={over ? 'off' : 'polite'}>
-        <p className="rc-eyebrow">{RouteCard.eyebrow(screen, way)}</p>
-        <h2 className="rc-title to" tabIndex={-1}>{Typography.curl(Words.upper(title))}</h2>
-        {context && <p className="rc-context">{Typography.curl(context)}</p>}
-        {!over && <dl className="rc-facts">{RouteCard.facts(screen, chosen, way, context).map(([k, v]) => <div key={k}>
-          <dt>{k}</dt><dd>{Typography.curl(v)}</dd></div>)}</dl>}
-        {!over && (way.d ? JourneyTold.warnings(screen, way.d.minutes) : []).map(w => <p key={w} className="rc-warn">{Typography.curl(w)}</p>)}
-        {!over && !way.d && !way.here && <p className="rc-how">{Typography.curl(RouteCard.unplanned(screen, chosen, way))}</p>}
-        {/* The way itself, leg by leg, as the map worked it out: told whole on the card, never a fold of the page's own
-            to open (OR-2081). */}
-        {/* None where it cannot be set out for now: why not is said by its row, which a phone's card has room for then. */}
-        {!over && way.d && !way.go?.disabled && <div className="rc-route">
-          <ol>{way.d.legs.map((l, i) => <li key={i}><span>{Typography.curl(Words.leg(l.way, l.to))}</span>
-            <span className="rc-span">{Words.span(l.minutes)}</span></li>)}</ol>
-          {title !== way.name && <p className="rc-formal">{Typography.curl(Words.upper(way.name))}</p>}
-        </div>}
+        <div className="rc-told" ref={told}>
+          <p className="rc-eyebrow">{RouteCard.eyebrow(screen, way)}</p>
+          <h2 className="rc-title to" tabIndex={-1}>{Typography.curl(Words.upper(title))}</h2>
+          {context && <p className="rc-context">{Typography.curl(context)}</p>}
+          {!over && <dl className="rc-facts">{RouteCard.facts(screen, chosen, way, context).map(([k, v]) => <div key={k}>
+            <dt>{k}</dt><dd>{Typography.curl(v)}</dd></div>)}</dl>}
+          {!over && (way.d ? JourneyTold.warnings(screen, way.d.minutes) : []).map(w => <p key={w} className="rc-warn">{Typography.curl(w)}</p>)}
+          {!over && !way.d && !way.here && <p className="rc-how">{Typography.curl(RouteCard.unplanned(screen, chosen, way))}</p>}
+          {/* The way itself, leg by leg, as the map worked it out: told whole on the card, never a fold of the page's own
+              to open (OR-2081). */}
+          {/* None where it cannot be set out for now: why not is said by its row, which a phone's card has room for then. */}
+          {!over && way.d && !way.go?.disabled && <div className="rc-route">
+            <ol>{way.d.legs.map((l, i) => <li key={i}><span>{Typography.curl(Words.leg(l.way, l.to))}</span>
+              <span className="rc-span">{Words.span(l.minutes)}</span></li>)}</ol>
+            {title !== way.name && <p className="rc-formal">{Typography.curl(Words.upper(way.name))}</p>}
+          </div>}
+        </div>
         {!over && <MapMenu.View app={app} screen={screen} chosen={chosen} put={() => RouteCard.put(app)}
           {...view ? { view } : {}} />}
         {clear && !over && <Pressable.Own className="unchoose" data-action="map-unchoose"

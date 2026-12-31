@@ -1,6 +1,7 @@
 import type { Choice } from '../presentation/choice-list';
 import { Attending } from '../presentation/attending';
 import { Served } from '../presentation/served';
+import { BoxRow } from './box-row';
 import type { Seats } from './four-seats';
 import { GatheredRow } from './gathered-row';
 import { JustTold, type Told } from './just-told';
@@ -335,9 +336,11 @@ export class Gathering {
       marks: PlaceMarks.of(menu, rest) });
   }
   private telling?: Told[];
-  // What a client lists by commands for the rows that ask: the acts of each thing whose look has a row.
-  static asked(page: Pick<RestingPage, 'menu'>, rows: readonly Choice[]): Choice[] {
-    return rows.filter(c => ThingAsked.asks(c) && ThingAsked.look.test(c.id))
-      .flatMap(c => Attending.all(ThingAsked.opener(page.menu, c.id)?.children ?? []));
+  // What a client lists by commands for the rows that ask: the acts of each thing whose look has a row, and what may be
+  // taken out of a box and left in it (BoxRow: ten things to put in a rotted pack had been listed, and never the wand
+  // that lay in it, OR-14061).
+  static asked({ frame, menu }: Pick<RestingPage, 'frame' | 'menu'>, rows: readonly Choice[]): Choice[] {
+    return rows.filter(c => ThingAsked.asks(c) && ThingAsked.look.test(c.id)).flatMap(c =>
+      BoxRow.all(frame, menu, c.id) ?? Attending.all(ThingAsked.opener(menu, c.id)?.children ?? []));
   }
 }

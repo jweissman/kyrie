@@ -25,8 +25,8 @@ const winze = `
   Item found "gloves of dexterity" is gloves_of_dexterity nowhere. Initially Assert inside(found, pack).
   Item coil "a coil of rope" is rope at head.
   Goal false.`;
-const at = async () => {
-  const t = await Tiny.start(winze, { party: [{ name: 'Hild', raceId: 'human', classId: 'warrior' }], pages: true,
+const at = async (place = winze) => {
+  const t = await Tiny.start(place, { party: [{ name: 'Hild', raceId: 'human', classId: 'warrior' }], pages: true,
     horizon: ['belongings', 'probing'] });
   await t.play('To the winze head');
   const framed = MenuTree.framed({ screen: t.screen, leaf: t.leaf } as unknown as Frame);
@@ -52,6 +52,16 @@ describe('a box of several finds', () => {
     while (finds().length) { await t.perform(finds()[0]!.command!); left.push(finds().length); }
     expect(left).toEqual([3, 2, 1, 0]);
     expect(t.session.focus).toEqual({ kind: 'place' });
+  });
+});
+// A wand in a pack on a later page was in no client's list, though ten things to put in the pack were: a blind player
+// was told of it and could not come to it (OR-14061, careful-reader-v3-18, turns 53 to 58).
+describe('a plain find in a box on a later page', () => {
+  it('is listed with what can be left there, for a client given commands', async () => {
+    const plain = winze.replace('"gloves of dexterity" is gloves_of_dexterity', '"a dagger" is dagger');
+    const { first } = await at(plain), listed = (first.others ?? []).map(r => r.command.split('(')[0]!);
+    expect(first.rows.some(r => r.id === 't__pack#look')).toBe(false);
+    expect(['take_out', 'put_in'].filter(act => !listed.includes(act))).toEqual([]);
   });
 });
 describe('a wonder in a box here', () => {
