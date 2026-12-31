@@ -13,7 +13,7 @@ import { execSync } from 'node:child_process';
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
 import { FeatureCoverage } from './features/coverage';
-import { FeatureFiles } from './features/file';
+import { FeatureFiles, type Scenario } from './features/file';
 
 export type State = 'closed' | 'reference' | 'duplicate' | 'partly' | 'deferred' | 'open' | 'unverified' | 'other';
 export type Readiness = 'ready' | 'decision' | 'research' | 'unverified';
@@ -117,7 +117,7 @@ export class RegisterTickets {
     const features = new Map(FeatureCoverage.map(root).map(c => [c.id, c.feature]));
     return FeatureFiles.all(root).flatMap(f => f.scenarios.filter(s => s.id).map(s => {
       const said = [s.fields.Status ?? 'open', s.fields.How].filter(Boolean).join(': ');
-      const met = FeatureFiles.met(s), status = met ? `met: ${s.spec}` : said;
+      const met = FeatureFiles.met(s), status = met ? `met: ${this.proving(s)}` : said;
       const state: State = met ? 'closed' : s.deferred ? 'deferred' : 'open';
       const what = s.fields.Wanted ?? s.title;
       return { id: s.id!, section: f.title, what, status, pri: s.pri ?? '', state, loose: false,
@@ -126,6 +126,8 @@ export class RegisterTickets {
         ...this.live.includes(state) ? { readiness: this.readiness({ what, status, state }) } : {} };
     }));
   }
+  // The specs that prove a scenario, each once, in the order it names them.
+  private static proving(s: Scenario): string { return [...new Set(FeatureFiles.proofs(s).map(p => p.spec))].join(', '); }
   static place(id: string, what: string, map: Map): Pick<Row, 'feature' | 'how'> {
     if (map.rows[id]) { return { feature: map.rows[id]!, how: 'row' }; }
     const prefix = /^[A-Z]+\d*(?=-)/.exec(id)?.[0] ?? /^[A-Z]+/.exec(id)![0], text = what.toLowerCase();

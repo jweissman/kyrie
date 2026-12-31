@@ -11,6 +11,11 @@ describe('the suite\'s kept time', () => {
     expect(KeptTime.held()).toBeLessThanOrEqual(kept['suite.minutes'].value);
     expect([KeptTime.held({ a: 30 * 60_000 }), KeptTime.held({ a: 30 * 60_000, b: 1 })]).toEqual([30, 60]);
   });
+  it('is of each spec a scenario names, and not the last of them alone', () => {
+    const file = FeatureFiles.parse('Feature: F\n\n  Scenario: S\n    Spec: one\n    Test: t\n    Spec: two\n    Test: u\n',
+      'I-play/a.feature');
+    expect([...KeptTime.named([file])]).toEqual([['one', new Set(['I-play'])], ['two', new Set(['I-play'])]]);
+  });
   it('falls to the aspects whose scenarios name a spec, shared alike, and to nobody where none does', () => {
     const file = (aspect: string, spec: string) => FeatureFiles.parse(
       `Feature: F\n\n  Scenario: S\n    Spec: ${spec}\n    Test: t\n`, `${aspect}/a.feature`);
