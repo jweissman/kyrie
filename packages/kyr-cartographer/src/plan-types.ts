@@ -93,7 +93,7 @@ export interface PlanWindow { room: string; at: Point; side: Side; wide: number;
 // What a building is that was not laid in squares but told as a record (StructurePlan): what it is of, what land it
 // stands in, and what lies on its floors.
 export type PlanShapes = Pick<Structure, 'theme' | 'land' | 'wall' | 'thick' | 'foot' | 'piers' | 'monoliths' | 'tiers' | 'marks' | 'worn' | 'breaches'
-  | 'yards'> & {
+  | 'yards' | 'trees'> & {
   // The windows of a house, which are worked out from it (StructureWindows).
   windows?: readonly PlanWindow[];
   // The ways out of it that its land is seen by, each where it opens and to which side: those alone, while there is

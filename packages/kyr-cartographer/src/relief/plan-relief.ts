@@ -12,6 +12,7 @@ import { Moonlight, type Fallen } from './moonlight';
 import { Outside } from './outside';
 import { Panes } from './panes';
 import { Raised } from './raised';
+import { Rooted } from './rooted';
 import { Shade } from './shade';
 import { Sheet } from './sheet';
 import { Things } from './things';
@@ -81,7 +82,7 @@ export class PlanRelief {
     if (plan.shapes?.windows?.length) { this.panes = new Panes(sheet); }
     const glass = GlassLight.of(sheet, this.things);
     if (glass) { this.glass = glass; }
-    this.moon = Moonlight.of(sheet, this.small);
+    this.moon = [...Moonlight.of(sheet, this.small), ...Rooted.dappled(sheet)];
     this.lamplight = new Lamplight(sheet, this.small);
     this.fires = lamps.filter(lamp => lamp.fire);
     this.lamps = this.lamplight.of(lamps);
@@ -125,6 +126,8 @@ export class PlanRelief {
   picture(here?: string, sun = 1): Picture {
     const { sheet: { wide, tall, unit, from }, part } = this;
     const { rgba } = new Raised(this, this.lamplight.lantern(this.plan, here), sun);
+    Rooted.over(rgba, this);
+
     if (!part) { return { wide, tall, rgba, box: [from.left, from.top, from.across, from.down] }; }
     const [w, h] = [part[2] * unit, part[3] * unit], off = PlanRelief.about * unit;
     const out = new Uint8ClampedArray(w * h * 4);
