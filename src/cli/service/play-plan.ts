@@ -77,7 +77,7 @@ export class PlayPlan {
     const { where, id: said = this.own, ...rest } = turn, unlike: Refused[] = [];
     const id = turn.happened ? this.own : this.one('first turn', said, FirstTurns.all(), unlike) ?? this.own;
     const of = { ...rest, id, ...id === this.own && said !== id && !turn.happened ? { happened: said } : {} };
-    refused.push(...unlike.map(r => id === this.own ? { ...r, nearest: this.told } : r));
+    for (const r of unlike) { refused.push(id === this.own ? { ...r, nearest: this.told } : r); }
     if (turn.happened && said !== id) { refused.push({ asked: said, why: 'what has happened is told in your words', nearest: id }); }
     const unsaid = FirstTurns.unsaid(of);
     if (unsaid) { refused.push({ asked: `the turn's ${of.id}`, why: unsaid }); }

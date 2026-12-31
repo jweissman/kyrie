@@ -390,7 +390,7 @@
 --- turnbase if found
   // What is there, for whoever was asked to go and see: found by looking, not by coming to the place.
   Entity turntruth: fact "You looked about {where} for {who}. {found}".
-  Action turn_look "Look about {where} for {name}" at turnplace {
+  Action turn_look "Look about the place for {name}" at turnplace {
     Requires knows(actor, turnfound) and not knows(actor, turntruth).
     Time 20 minutes.
     On success { Assert knows(actor, turntruth). }
@@ -821,7 +821,7 @@
   }
   Objective word_go when wordTaken(party) until knows(party, turntruth) toward turnplace "Go to {where} for {name}, and see what is there.".
   Objective word_back when wordTaken(party) and knows(party, turntruth) until knows(party, word_done) toward word_asker "Tell {name} what you found at {where}.".
-  Topic word_told with word_asker "Tell {name} what you found" when wordTaken(actor) and knows(actor, turntruth) and not knows(actor, word_done) once {
+  Topic word_told with word_asker "Tell {name} all of it" when wordTaken(actor) and knows(actor, turntruth) and not knows(actor, word_done) once {
     Says "{name} has you tell it twice. Then {they} take{s} your hand and hold{s} it. 'Now I know,' {they} say{s}, 'and I know who went.' {theyup} give{s} you six coins, and will not take them back.".
     On discuss { Assert knows(actor, word_done). Increase quantity(actor, gold) by 6. }
   }
