@@ -33,7 +33,7 @@ describe('a country reached partway through a day', () => {
     expect([(storm - 312) % 144, storm - 312 >= reached, storm - 312 - reached < 144]).toEqual([0, true, true]);
   }, 120000);
   // A question a passage of its country opens by is the head's as the world is made, and the whole's once it is come to
-  // (ModuleInstallations.said, OR-11360): the ferry over the Quern opens when the funeral is over, which had been read
+  // (JoinedDeclarations.said, OR-11360): the ferry over the Quern opens when the funeral is over, which had been read
   // on the world's days, a day before the funeral.
   it('counts its days so in what a passage of it opens by, which its head had brought', async () => {
     const w = await WorldAssembler.assemble('kite', NodeBundleSource.shared);

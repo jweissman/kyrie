@@ -50,7 +50,7 @@ export interface BundleRequest {
   // The installed module it is a part of (ModuleExtension): named under that one's namespace, drawing on its random
   // identity, compiled against what it declares; installed after it, as no installation of its own.
   // whole: the whole of which the module it is under is the head (AdventureHeads), compiled as itself, with no
-  // header, completing what the head declared (ModuleInstallations.completes); head: an adventure's head, standing for
+  // header, completing what the head declared (JoinedDeclarations.completes); head: an adventure's head, standing for
   // its whole until the whole joins it.
   // lean: compiled against no more of its host than it names (LentNames).
   // heads: the requests of many heads, installed at once as one (HeadDrafts), each an installation by its own.

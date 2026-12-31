@@ -4,7 +4,7 @@ import type { CampaignDefinition } from './definition';
 import { CreatureStore } from '../creature-store';
 import { JoinedCheck } from './joined-check';
 import { RuleWakes } from './rule-wakes';
-import { ModuleInstallations } from './module-installations';
+import { JoinedDeclarations } from './joined-declarations';
 import { KeptJoins, type KeptJoinOrder, type SlotHeld } from './kept-joins';
 import { JoinLookups } from './join-lookups';
 import { PlacedRead } from './placed-read';
@@ -154,7 +154,7 @@ export class JoinOrder {
     if (moved) {
       JoinedCheck.joined(placedModule, was.module);
       RuleWakes.joined(was.module, placedModule, ModuleLine.mark(now.module).brought);
-      ModuleInstallations.reordered(now.module, placedModule);
+      JoinedDeclarations.reordered(now.module, placedModule);
     }
     const placed = now.world.placed(was.world, KeptJoins.world(slot), this.placing(slot.rank));
     const world = moved ? placed.withModule(placedModule) : placed;
@@ -169,7 +169,7 @@ export class JoinOrder {
     [was, slot, now]: [T, T, T]): T {
     const out: Record<string, unknown> = {}, read = JoinOrder.read.bind(JoinOrder);
     for (const list of Object.keys(keyed)) {
-      // An entity found by its id where the world keeps them so (ModuleInstallations.entity), not by reading every one.
+      // An entity found by its id where the world keeps them so (JoinedDeclarations.entity), not by reading every one.
       const modules = list === 'entities' ? { now: now as Module, slot: slot as Module } : undefined;
       const order = this.order(read(now, list), { was: read(was, list), slot: read(slot, list),
         own: read(at.own, list), list, ...modules ? { modules } : {} }, at);
@@ -257,7 +257,7 @@ export class JoinOrder {
       const there = look.holds(of.modules.slot.entities, { key: key as (x: unknown) => unknown, slots, keyed: true });
       const nh = nf.filter(x => !there(x));
       const { now } = of.modules, found = nh
-        .flatMap(x => ModuleInstallations.entity(now, (x as { id: string }).id) ?? []);
+        .flatMap(x => JoinedDeclarations.entity(now, (x as { id: string }).id) ?? []);
       return [...new Set(found as T[])].filter(x => !this.before(of, rank, x));
     }
     const xs = of.list ? look.among(name, list, of.was.length, { keys: wanted, key: key as (x: unknown) => unknown })

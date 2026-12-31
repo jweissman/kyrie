@@ -7,7 +7,7 @@ type Listed = 'entities' | 'kinds' | 'relations' | 'measures' | 'queries' | 'rul
 // The joined whole checked for what joined it since it was last checked (OR-5320): a crossing's modules, each checked
 // as it was compiled, joined one by one to a world checked already, had had the whole world checked again with the
 // road in (ModuleInstallations.check, some 0.17 s and growing with the world). What a module joins is only ever added
-// to what the world declares (a name it shares is the world's, kept once: ModuleInstallations.union), so what was
+// to what the world declares (a name it shares is the world's, kept once: JoinedDeclarations.union), so what was
 // checked holds as it was, and what joined is checked against the whole: its declarations, every name they read
 // looked up in the world joined; ids it adds where modules' are kept side by side (observations, objectives,
 // pursuits) unique among the world's; and the discoveries it places or attests. A module not joined to one checked

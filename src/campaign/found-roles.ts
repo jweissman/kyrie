@@ -3,7 +3,7 @@ import type { BundleRequest } from './module-bundle';
 import { QueryIndex, ModuleWriter } from 'kyr-lang';
 import { Expressions } from '../rules/expressions';
 import { RandomStreams } from '../rules/random-streams';
-import { ModuleInstallations } from './module-installations';
+import { JoinedDeclarations } from './joined-declarations';
 import { RoleRequirements } from './role-requirements';
 
 // Who or what fills the roles of a story that waits, where its author left them to be found (guest bound to ?who, of a
@@ -57,7 +57,7 @@ export class FoundRoles {
     return !!current.enlisted?.[id] && RandomStreams.owner(installations, id)?.id !== request.stagedBy;
   }
   private static typed(campaign: Campaign, id: string, type: string): boolean {
-    const entity = ModuleInstallations.entity(campaign.world.module, id);
+    const entity = JoinedDeclarations.entity(campaign.world.module, id);
     return !!entity && (type === 'entity' || entity.type === type);
   }
   static drawn(campaign: Campaign, request: BundleRequest, ids: string[]): number {

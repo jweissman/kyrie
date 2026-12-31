@@ -102,6 +102,10 @@ export class ModuleNamespace {
     const own = this.instance.module.catalog?.items ?? {}, taken = this.bindings.kinds?.items ?? {};
     return Object.keys(own).filter(id => taken[id] && ModuleKinds.differs(taken[id], own[id]!));
   }
+  // The kinds of two modules as one catalog, each named as it was settled above when its module came in.
+  static joinedKinds(was: Module['catalog'], incoming: Module['catalog']): Pick<Module, 'catalog'> {
+    return ModuleKinds.merge(was, incoming);
+  }
   private catalog(catalog: Module['catalog']): Pick<Module, 'catalog'> {
     if (!catalog?.items) { return catalog ? { catalog } : {}; }
     const items = Object.fromEntries(Object.entries(catalog.items).map(([id, k]) => [this.entities[id] ?? id, k]));
