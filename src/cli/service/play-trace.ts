@@ -11,7 +11,7 @@ interface Room { stored: StoredSession; runner: Runner; current: Said }
 export class PlayTrace {
   // Who asks: the client by the first of its user agent's names, and the seat it is let in by.
   static asker(request: Request, access: { role: string; principal?: string }): Kept {
-    const client = /^[\w.\-]+(?:\/[\w.\-]+)?/.exec(request.headers.get('user-agent') ?? '')?.[0].slice(0, 40);
+    const client = /^[\w.-]+(?:\/[\w.-]+)?/.exec(request.headers.get('user-agent') ?? '')?.[0].slice(0, 40);
     return { client, as: access.principal ?? access.role };
   }
   // What a message of the protocol is, where it is no call of a tool; one that greets us says who it is besides.
@@ -26,7 +26,7 @@ export class PlayTrace {
   static room({ stored, runner, current }: Room): Kept {
     const { manifest, checkpoint } = stored, { campaign } = runner.session, hero = manifest.character;
     const world = manifest.world ?? /([^/]+?)(?:\.campaign)?\.json$/.exec(checkpoint.transcript.scenario)?.[1];
-    return { room: stored.id, world: [world, manifest.seed].filter(Boolean).join('/'),
+    return { room: stored.id, world: [...new Set([world, manifest.seed].filter(Boolean))].join('/'),
       life: hero ? `${hero.name}, ${hero.calling}` : manifest.company?.map(m => m.name).join(', '), place: current.at,
     time: FictionalTime.at(campaign.elapsed, campaign.minutes), revision: stored.receipts.at(-1)?.revisionAfter,
     ...current.moment === 'fight' ? { fight: true } : {} };

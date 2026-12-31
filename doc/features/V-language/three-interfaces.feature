@@ -494,7 +494,7 @@ Feature: Player, author and procedural agent meeting one authoritative fiction
 
   @OR-14003 @P1 @requirement
   Scenario: A sheet, a map or a picture is handed over by a link that works wherever the server runs
-    Wanted: "it seems important for the DM to be able to send/request files like that" | the owner, 30 December
+    Wanted: "It just seems important for the DM to be able to send/request files like that" | the owner, 30 December
       (asks/2026-12-30-a-narrator-made-ready.md; DR-675)
     How: a store of files spoken to by the S3 protocol, which Backblaze and Cloudflare both take, set by the machine's
       own settings; the memory of the server where none is set. Links unguessable, a week long, and revoked with the

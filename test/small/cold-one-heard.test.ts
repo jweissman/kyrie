@@ -3,6 +3,8 @@ import { ItemCatalog } from '../../src/item-catalog';
 import { Content } from '../../src/content';
 import { CreatureStore } from '../../src/creature-store';
 import { Battle } from '../../src/battle';
+import { Campaign } from '../../src/campaign/campaign';
+import { NodeBundleSource } from '../../src/campaign/node-bundle-source';
 import { Terminal } from '../../src/cli/terminal';
 import type { TerminalInput } from '../../src/cli/terminal-input';
 import { MenuTree } from '../../src/frame/menu-tree';
@@ -73,11 +75,15 @@ describe('cold play 1, heard', () => {
     expect(joins.filter(j => /Ask (him|her|them) /.test(j))).toEqual([]);
   });
   it('says the company\'s health and coin on `character`', async () => {
-    const run = Bun.spawn(['bin/kyrie', 'campaign', 'test/fixtures/household/household.campaign.json'],
-      { stdin: new TextEncoder().encode('character\n'), stdout: 'pipe', stderr: 'pipe' });
-    const out = await new Response(run.stdout).text();
-    await run.exited;
-    expect(out).toMatch(/^HP \d+ · mana/m);
-    expect(out).toMatch(/^Coin \d+/m);
-  }, 30000);
+    const lines: string[] = [], log = console.log, asked = ['character', null];
+    const input = { ask: async () => asked.shift() ?? null, close: () => undefined } as unknown as TerminalInput;
+    console.log = (...a: unknown[]) => { lines.push(a.join(' ')); };
+    try {
+      await Terminal.playCampaign(await Campaign.load('test/fixtures/household/household.campaign.json', 'campaign',
+        NodeBundleSource.shared), input);
+    } finally { console.log = log; }
+    expect(asked).toEqual([]);
+    expect(lines.join('\n')).toMatch(/^HP \d+ · mana/m);
+    expect(lines.join('\n')).toMatch(/^Coin \d+/m);
+  });
 });

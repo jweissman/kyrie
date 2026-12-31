@@ -280,7 +280,7 @@
     "test/small/coin-told.test.ts": 241,
     "test/small/coins-gathered-at-once.test.ts": 99,
     "test/small/coins-varied.test.ts": 405,
-    "test/small/cold-one-heard.test.ts": 2312,
+    "test/small/cold-one-heard.test.ts": 649,
     "test/small/cold-page-lines.test.ts": 261,
     "test/small/cold-play-health.test.ts": 10,
     "test/small/colour-grammar.test.ts": 176,
@@ -930,7 +930,7 @@
     "test/small/near-dead.test.ts": 659,
     "test/small/near-ways.test.ts": 226,
     "test/small/need-told-once.test.ts": 1,
-    "test/small/needs-answered.test.ts": 1620,
+    "test/small/needs-answered.test.ts": 1508,
     "test/small/needs-given.test.ts": 161,
     "test/small/never-thrown.test.ts": 118,
     "test/small/night-rovers.test.ts": 256,
@@ -1590,7 +1590,7 @@
     "packages/kyr-cartographer/test/plan-known.test.ts": 248,
     "test/small/reeve-pays-on-the-green.test.ts": 14,
     "packages/kyr-cartographer/test/plan-built.test.ts": 29,
-    "packages/kyr-cartographer/test/plan-relief.test.ts": 90,
+    "packages/kyr-cartographer/test/plan-relief.test.ts": 77,
     "packages/kyr-cartographer/test/walked.test.ts": 90
   }
 }

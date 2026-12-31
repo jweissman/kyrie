@@ -11,12 +11,19 @@ import { Threads } from '../../src/frame/threads';
 // its marks are the page's old folds (MenuOracle). The walks hold it at every turn (test/menu-tree). And over the same
 // frames no thread of the Atlas is broken (Threads; how each is broken by hand is test/small/threads'): that spec had
 // drawn twenty of these thirty again for it (OR-13306).
+const frames = new Map<string, ReturnType<Glanced['frame']>>();
+const drawn = async (kind: Kind, at: Where, aim: boolean) => {
+  const key = `${kind} ${at} ${aim}`, frame = frames.get(key)
+    ?? Glanced.of((await Atlas.start(kind, at, { aim })).session).frame();
+  frames.set(key, frame);
+  return frame;
+};
 describe('the frame holds the resting menu, and no thread of its colours is broken', () => {
   for (const kind of ['companion', 'danger', 'payoff', 'knowledge', 'sign'] as Kind[]) {
     for (const at of ['green', 'lane', 'yard'] as Where[]) {
       for (const aim of [false, true]) {
         it(`with ${kind} at the ${at}${aim ? ', its aim followed' : ''}`, async () => {
-          const t = await Atlas.start(kind, at, { aim }), frame = Glanced.of(t.session).frame();
+          const frame = await drawn(kind, at, aim);
           expect(MenuOracle.differences(frame)).toEqual([]);
           expect(Threads.of(frame)).toEqual([]);
         });
@@ -25,7 +32,7 @@ describe('the frame holds the resting menu, and no thread of its colours is brok
   }
   // The page reads it: the resting menu is the frame's, drawn with the folds open, and nothing is built again.
   it('is what the page draws, and it survives the worker', async () => {
-    const t = await Atlas.start('payoff', 'green', { aim: true }), frame = Glanced.of(t.session).frame();
+    const frame = await drawn('payoff', 'green', true);
     const sent = structuredClone(frame);
     expect(QuestionMenu.drawn(sent, 'here', [])).toEqual(MenuTree.opened(frame.question!.resting!, []));
     expect(JSON.parse(JSON.stringify(frame.question))).toEqual(frame.question!);

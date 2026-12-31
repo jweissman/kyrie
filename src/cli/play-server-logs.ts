@@ -33,8 +33,8 @@ export class PlayServerLogs {
   static said(line: string, all = false): string | undefined {
     const kept = this.read(line);
     if (!kept || typeof kept.at !== 'string') { return line; }
-    const { at, event, method, operation, tool, status, ms, client, as, words, act, refused, room, revision, world, life,
-      place, time, fight, rpc, ...rest } = kept;
+    const { at, event, method, operation, tool, status, ms, client, as, words, act, refused, room, revision, world,
+      life, place, time, fight, rpc, ...rest } = kept;
     if (event !== 'request') { return this.told([this.when(at), event, ...this.pairs(rest)]); }
     const failed = refused !== undefined || Number(status) >= 400;
     if (!all && !tool && !failed && (operation === 'mcp' || !operation)) { return undefined; }
