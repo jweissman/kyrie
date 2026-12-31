@@ -676,9 +676,7 @@ Module inhabitants "How creatures that live somewhere answer those who come into
   // haulage, its pump's dwellers and the newcomers come in where the cave hounds fell (OR-1950).
   // So is one that stands beside another who would be drawn: it comes along with them (drawn_with). Four wraiths and the
   // two dead beside them, in s0's drowned shallows, had been two acts of the same words.
-  Query drawnFirst(lurker: group, whence: place) means (not deepHeld(lurker, whence)
-    or not (drawable(?o) and able(?o) and not routed(?o) and at(?o, whence) and not deepHeld(?o, whence)))
-    and not (beside(lurker, ?b) and drawable(?b) and able(?b) and not routed(?b) and at(?b, whence)).
+  Query drawnFirst(lurker: group, whence: place) means drawable(lurker).
   // Whoever stands beside one drawn out comes with it, whichever of the party is the one drawn, and is waited for too
   // (OR-12305): s0's burned man had come out alone and been beaten, the two rats that stand with him left where they
   // were. What lives in the water keeps to it, and one that is beaten, or lets the company be, stays.

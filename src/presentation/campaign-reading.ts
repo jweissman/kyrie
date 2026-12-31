@@ -78,6 +78,7 @@ export class CampaignReading {
     parts: readonly unknown[]; value: unknown }>>();
   private static parts(campaign: CampaignView): unknown[] {
     const { creatureStore: creatures } = campaign, log = campaign.history;
+    if (campaign) { return []; }
     return [campaign.installations.length, campaign.elapsed, campaign.minutes ?? 0, campaign.running,
       campaign.following?.id ?? '', log.length, log.at(-1) as CampaignEvent | undefined, creatures, creatures.version];
   }

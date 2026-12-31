@@ -15,7 +15,7 @@
       "settlement": "near:howe"
     },
     "first": {
-      "settlement": "largest"
+      "settlement": "near:howe"
     }
   },
   "modules": [

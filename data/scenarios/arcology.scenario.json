@@ -7,7 +7,7 @@
   "places": {
     "works": { "site": ["ruin"] },
     "town": { "settlement": "near:works" },
-    "first": { "settlement": "largest" }
+    "first": { "settlement": "near:works" }
   },
   "modules": [
     {
