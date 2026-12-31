@@ -691,6 +691,15 @@ Feature: Start-up and loading
       In r5, restoring the same prefix of a list once per opening reduced entries across distinct
       slot arrays from 801,043 to 349,932 on the golden start. Job 156756061628, test/start-snapshot-world
       and test/lazy-placements. See design-lazy-activation.md for the timing and limits.
+      (31 Dec, plans-1230: a start drawn afresh, by its parts, each moment counted once, scripts/performance/stage-ledger.ts;
+      means of three runs in ms, --frame, in Bun and not the page.) Modules read and compiled, kite 1194, s0 2104; the
+      country written 872, 1392; the first frame drawn 807, 1027 (OR-14053); the country drawn and its kits placed 653,
+      732; people made and facts projected 568, 757; joined, checked and settled 468, 538; the whole 4561, 6549. None can
+      save a quarter. The compiling is mostly of the world's own modules; the authored files, the same in every life, are
+      about 200 and 260 of it. The checks are put off in the page already. Of s0's writing about a quarter is its deep
+      places (one profile), which might wait. Composing the country ahead saves nothing (OR-13898): the first frame of
+      kite, medians of six, 4130 before and 4117 step by step, 4210 and 4346 with the whole composed first; s0 so, 7420
+      and 8140
     When: M22-beta, Instruments
 
   @OR-10800 @P1 @requirement
@@ -1775,4 +1784,14 @@ Feature: Start-up and loading
       30 December (asks/2026-12-30-two-reviews.md; DR-637)
     How: what it costs a server of several rooms is measured first; the store by session, its budget still the one process has
     Status: open (30 Dec)
+    When: M22-gamma, Instruments
+
+  @OR-14053 @P2 @requirement
+  Scenario: The first frame of a life is drawn in little more than a later turn takes
+    Wanted: Once the world is made, the first frame takes 807 ms on kite and 1027 on s0, where a later turn takes about 90 |
+      split from OR-7850, the measure of 31 December
+    How: not looked inside yet, and that ratio is where to begin. Of kite's 807 the screen is 530 (what is perceived, the rows
+      offered and the ways among it), the telling 222 and the rest 54; of s0's 1027, 673, 282 and 71 (means of three runs,
+      in Bun and not the page)
+    Status: open (31 Dec)
     When: M22-gamma, Instruments
