@@ -229,3 +229,40 @@ better of the two almost everywhere (65 won of 100 over 41 bands, plate 61, neit
 
 **What price would make it one.** At 147 coin a second hand would have to ask 48 for plate to be out of reach beside her, or
 88 for banded mail (60) to be. No price under 147 does it at 432 coin.
+
+## On paper: hands paid by a share of what is found (30 December, night)
+
+Nothing is built, and no new trip was played. It is the same warrior's life as it was traced: his first three returns
+brought home 142, 286 and 48 coin, gathered or sold. Giles is with him from the first morning and Joyce from the first
+homecoming; a share is an equal one, a half each of two and a third each of three. The finds are held the same in every
+row, which favours him alone: by the reckoning he wins 21 of 100 of the first deep's fights without Giles, and 60 with
+him, and would have brought home less.
+
+| His purse after the sale | 1st return | 2nd | 3rd |
+|---|---|---|---|
+| Alone | 151 | 437 | 482 |
+| As now, a fee: Giles (4) | 147 | 433 | 478 |
+| As now, a fee: Giles and Joyce (4 and 4) | 147 | 429 | 474 |
+| A share in place of the fee: Giles | 80 | 223 | 244 |
+| A share in place of the fee: Giles and Joyce | 80 | 175 | 188 |
+| A share beside the fee: Giles | 76 | 219 | 240 |
+| A share beside the fee: Giles and Joyce | 76 | 167 | 180 |
+
+- **It lasts, as a fee does not.** A fee is 4 coin of 433. A share is half the purse at every return, or six tenths of
+  it. A fee beside the share adds nothing that is felt.
+- **It makes the smith's shelf a question again.** At 80 coin plate (100) is out of reach and banded mail (60) is not. At
+  223 or 175 he can have plate or the wand of bless (150), and not both.
+- **She pays for herself, on the four draws there are.** His next trip with Giles alone found 331, 227, 56 and 238 coin,
+  and his half is 107 in the mean; with Joyce as well it found 331, 331, 342 and 342, and his third is 112. She costs
+  him 55 coin on the best trip and saves him 86 on the worst. So she would be the dearer the better things go, and he
+  would be paying for the bad day. That is a choice a person can feel; but a player who reckons it in coin alone
+  would always take her, and four draws do not say how often the bad day comes.
+- **It has its kin already.** A fight's experience is parted among those who fought, and no page says so. Said together
+  ("a third of what you bring up, and of what you learn") the two are one plain bargain.
+- **What stands against it.** Good Company, which makes a hire free, would want another meaning. What is found is of three
+  kinds (coin gathered, things sold, a job's pay), and only a share taken once, as a thing is sold or gathered, is easily told.
+  A frail company of one would be asked for half of its first return, at the hour it can least spare it.
+
+**My reading:** a share in place of the fee, for the second hand and any after her, the first hired for a fee as now, so that
+the opening is as it was. Before it is built, one thing to try: the same homecoming's next trips on a dozen draws, with
+Joyce and without, for whether his third is as good as his half on more than these four.
