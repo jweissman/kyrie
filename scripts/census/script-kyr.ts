@@ -4,9 +4,10 @@
 // is held by a ratchet that only falls (ratchets.json's script-kyr.<folder>, test/small/script-kyr), so that Kyr comes
 // back into no script's folder, and a folder that goes over to the dialect writes its fall back by --write.
 //   bun scripts/census/script-kyr.ts [--write]
-import { readdirSync, readFileSync, statSync } from 'node:fs';
+import { readdirSync, statSync } from 'node:fs';
 import { join, relative, resolve } from 'node:path';
 import { Ratchets } from '../ratchet-ledger';
+import { Texts } from '../texts';
 
 export class ScriptKyr {
   static readonly root = resolve(import.meta.dir, '..', '..');
@@ -33,7 +34,7 @@ export class ScriptKyr {
     const names = readdirSync(dir), files = names.filter(n => statSync(join(dir, n)).isFile());
     if (files.some(n => n.endsWith('.scene'))) {
       out[relative(ScriptKyr.data, dir)] = files.reduce((n, f) => {
-        const text = readFileSync(join(dir, f), 'utf8');
+        const text = Texts.read(join(dir, f));
         if (f.endsWith('.kyr')) { return n + text.split('\n').filter(ScriptKyr.said).length; }
         if (f.endsWith('.scene')) { return n + ScriptKyr.fenced(text).filter(ScriptKyr.said).length; }
         return n;

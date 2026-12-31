@@ -6,7 +6,7 @@
 // (test/small/world-starters.test.ts), not a verdict on any one file.
 //   bun scripts/world-starters.ts [--list]
 import { Glob } from 'bun';
-import { readFileSync } from 'node:fs';
+import { Texts } from './texts';
 
 export class WorldStarters {
   static readonly starters = new RegExp([/DrawnWorld\.start\(|WorldAssembler\.assemble\(|Kept\.drawn\(/,
@@ -24,7 +24,7 @@ export class WorldStarters {
     for (const file of new Glob('test/support/**/*.ts').scanSync('.')) {
       // Its code, not its comments (as a spec's own text is read, `starts`): HoweAlone's note of the drawn country's
       // `Howe.town` had counted every spec on the howe's own module as starting a world (OR-9510).
-      methods.push(...WorldStarters.methods(readFileSync(file, 'utf8').replace(/^\s*\/\/.*$/gm, '')));
+      methods.push(...WorldStarters.methods(Texts.read(file).replace(/^\s*\/\/.*$/gm, '')));
     }
     const found = new Set<string>();
     for (let grew = true; grew;) {
@@ -57,7 +57,7 @@ export class WorldStarters {
     return names.size ? new RegExp(`\\b(?:${[...names].map(n => n.replace('.', '\\.')).join('|')})\\b`) : undefined;
   }
   starts(file: string): boolean {
-    const text = readFileSync(file, 'utf8').replace(/^\s*\/\/.*$/gm, '');
+    const text = Texts.read(file).replace(/^\s*\/\/.*$/gm, '');
     return WorldStarters.starters.test(text) || this.starting().test(text);
   }
   static specs(): string[] {

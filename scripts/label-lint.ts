@@ -9,8 +9,8 @@
 // hour's (the origins, the generation templates, the voice tables) are rewritten to the specific thing; the rest are
 // held by a ratchet that may only fall (test/small/label-lint).
 //   bun scripts/label-lint.ts [--first-hour] [--show=40]
-import { readFileSync } from 'node:fs';
 import { Glob } from 'bun';
+import { Texts } from './texts';
 
 export interface Circumlocution { file: string; line: number; label: string; word: string }
 export class LabelLint {
@@ -27,14 +27,14 @@ export class LabelLint {
   // A Topic's, an Action's, a Change's words: the first quoted string of its line.
   private static readonly kyrLabel = /^\s*(?:Topic \S+ with \S+|Action \S+?(?:\([^)]*\))?|Change \S+) "([^"]*)"/;
   static kyr(file: string): { line: number; label: string }[] {
-    return readFileSync(file, 'utf8').split('\n').flatMap((row, i) => {
+    return Texts.read(file).split('\n').flatMap((row, i) => {
       const m = this.kyrLabel.exec(row);
       return m ? [{ line: i + 1, label: m[1]! }] : [];
     });
   }
   static json(file: string): { line: number; label: string }[] {
     const out: { line: number; label: string }[] = [];
-    readFileSync(file, 'utf8').split('\n').forEach((row, i) => {
+    Texts.read(file).split('\n').forEach((row, i) => {
       for (const m of row.matchAll(/"(?:label|act)": "((?:[^"\\]|\\.)*)"/g)) {
         out.push({ line: i + 1, label: m[1]! });
       }

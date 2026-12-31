@@ -8,15 +8,16 @@
 // counted, by the census the ratchet holds (prices: Requires clauses asking quantity(actor, gold) >= n).
 //   bun scripts/kyr-price.ts <file.kyr|dir>… [--write]
 //   bun scripts/kyr-price.ts --count
-import { readFileSync, writeFileSync } from 'node:fs';
+import { writeFileSync } from 'node:fs';
 import { KyrWith } from './kyr-with';
+import { Texts } from './texts';
 
 export class KyrPrice {
   private static readonly action = new RegExp('^( {2}Action \\w+(?:\\([^)]*\\))? "(?:[^"\\\\]|\\\\.)*"(?: once)?'
     + '(?: at \\w+)?(?: with (\\w+))?) \\{$');
   static readonly guard = /quantity\(actor, gold\) >= \d+/;
   static count(root = 'data'): number {
-    return KyrWith.files([root]).reduce((n, f) => n + readFileSync(f, 'utf8').split('\n')
+    return KyrWith.files([root]).reduce((n, f) => n + Texts.read(f).split('\n')
       .filter(l => /^\s*Requires /.test(l) && this.guard.test(l)).length, 0);
   }
   // What Kyr makes of a text (KyrWith.made), or what refused it.
@@ -54,7 +55,7 @@ if (import.meta.main) {
   const args = process.argv.slice(2);
   if (args.includes('--count')) { console.log(KyrPrice.count()); process.exit(0); }
   for (const file of KyrWith.files(args.filter(a => !a.startsWith('--')))) {
-    const text = readFileSync(file, 'utf8'), { text: after, acts } = KyrPrice.converted(text);
+    const text = Texts.read(file), { text: after, acts } = KyrPrice.converted(text);
     if (!acts.length) { continue; }
     const was = KyrPrice.made(text), same = !was.startsWith('refused') && was === KyrPrice.made(after);
     console.log(`${same ? 'same' : 'DIFFERS'}  ${file}: ${acts.join(', ')}`);

@@ -4,9 +4,9 @@
 // player reach for an ambient domain; each read is classified before any is moved, and the count only falls). Held by
 // test/small/canon-reads against ratchets.json.
 //   bun scripts/canon-reads.ts [--write]
-import { readFileSync } from 'node:fs';
 import { Glob } from 'bun';
 import { Ratchets } from './ratchet-ledger';
+import { Texts } from './texts';
 
 type Layer = 'runtime' | 'player' | 'client' | 'tools';
 export class CanonReads {
@@ -31,7 +31,7 @@ export class CanonReads {
     for (const f of files) {
       const l = this.layer(f);
       if (!l) { continue; }
-      for (const m of readFileSync(f, 'utf8').matchAll(/\bCanon\.(\w+)/g)) {
+      for (const m of Texts.read(f).matchAll(/\bCanon\.(\w+)/g)) {
         const key = `${l} ${m[1]}`;
         out[key] = (out[key] ?? 0) + 1;
       }

@@ -9,10 +9,11 @@
 // one gone that the baseline still lists (so that it only shrinks, and on purpose).
 //   bun scripts/layers.ts            the edges by kind, with counts
 //   bun scripts/layers.ts --write    the baseline written from today's edges
-import { readdirSync, readFileSync } from 'node:fs';
+import { readdirSync } from 'node:fs';
 import { dirname, join, normalize, relative } from 'node:path';
 import { Ratchets } from './ratchet-ledger';
 import { RatchetEdges } from './ratchet-edges';
+import { Texts } from './texts';
 
 export type Layer = 'lang' | 'runtime' | 'player' | 'setting' | 'client';
 
@@ -69,7 +70,7 @@ export class Layers {
     for (const file of this.seen.flatMap(d => this.files(join(this.root, d)))) {
       const rel = relative(this.root, file), from = this.of(rel);
       if (!from) { continue; }
-      for (const spec of this.imports(readFileSync(file, 'utf8'))) {
+      for (const spec of this.imports(Texts.read(file))) {
         const target = normalize(join(dirname(rel), spec)).replace(/\.(tsx?|js)$/, '');
         const to = this.of(target.startsWith('data/') ? target : `${target}.ts`) ?? this.of(target);
         if (to && !this.allowed(from, to)) { out.add(`${rel} -> ${target}`); }
@@ -80,7 +81,7 @@ export class Layers {
   // What a package that stands alone imports from outside its own folder: a file of another, or a package by its name.
   static outside(dir: string): string[] {
     return this.files(join(this.root, dir)).flatMap(file => {
-      const rel = relative(this.root, file), named = [...readFileSync(file, 'utf8').matchAll(this.named)].map(m => m[1]!);
+      const rel = relative(this.root, file), named = [...Texts.read(file).matchAll(this.named)].map(m => m[1]!);
       return named.filter(spec => !spec.startsWith('.') || !normalize(join(dirname(rel), spec)).startsWith(`${dir}/`))
         .map(spec => `${rel} -> ${spec}`);
     }).sort();

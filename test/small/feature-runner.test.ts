@@ -49,6 +49,50 @@ describe('the feature runner', () => {
     expect(said(spec.replace('finds what was hidden', 'finds what was put away'))[1]![1]).toBe('fail');
     expect(said(spec)[1]).toEqual(['a search finds what was hidden', 'pass', '']);
   }, 30_000);
+  // Each proof counts: of several only the last was read, so the others could fail, or be gone, unseen.
+  for (const [how, second] of [['under one Spec', ''], ['each with its own Spec', `    Spec: test/look.test.ts
+    In: a search
+`]] as const) {
+    it(`fails a scenario of two tests, ${how}, when either fails or is gone`, () => {
+      const two = spec.replace('is not run here', 'finds it once').replace('toBe(false)', 'toBe(true)');
+      const file = FeatureFiles.parse(feature.replace('    Test: finds what was hidden\n',
+        `    Test: finds what was hidden\n${second}    Test: finds it once\n`), 'doc/features/I-play/looking.feature');
+      const [s] = file.scenarios, ctx = { quarantine: new Set<string>(), runs: new Map<string, string>() };
+      expect(FeatureFiles.proofs(s!).map(p => FeatureFiles.named(p)))
+        .toEqual(['a search finds what was hidden', 'a search finds it once']);
+      const ran = (text: string) => {
+        writeFileSync(join(root, 'test/look.test.ts'), text);
+        FeatureCoverage.forget();
+        const [r] = FeatureRunner.run(root, [{ ...file, scenarios: [s!] }], false);
+        return [r!.result, r!.why ?? '', FeatureCoverage.broken(root, s!, ctx) ?? ''];
+      };
+      expect(ran(two)).toEqual(['pass', '', '']);
+      expect(ran(two.replace('toBe(2)', 'toBe(3)'))).toEqual(['fail', 'failed: finds what was hidden', '']);
+      expect(ran(two.replace('toBe(true)', 'toBe(false)'))).toEqual(['fail', 'failed: finds it once', '']);
+      for (const gone of ['finds what was hidden', 'finds it once']) {
+        expect(ran(two.replace(gone, 'is renamed'))).toEqual(['fail', `matched no test: ${gone}`,
+          `no test "${gone}" in test/look.test.ts`]);
+      }
+    }, 30_000);
+  }
+  // A Spec that met another before its own Test was lost, and the scenario passed on the last one alone.
+  it('fails a scenario whose first Spec names no Test, though the next proof holds, and names that Spec', () => {
+    const file = FeatureFiles.parse(feature.replace('    Spec: test/look.test.ts\n',
+      '    Spec: test/bare.test.ts\n    Spec: test/look.test.ts\n'), 'doc/features/I-play/looking.feature');
+    const [s] = file.scenarios, ctx = { quarantine: new Set<string>(), runs: new Map<string, string>() };
+    writeFileSync(join(root, 'test/look.test.ts'), spec);
+    FeatureCoverage.forget();
+    expect(FeatureFiles.proofs(s!).map(p => [p.spec, p.within, p.test]))
+      .toEqual([['test/bare.test.ts', [], undefined], ['test/look.test.ts', ['a search'], 'finds what was hidden']]);
+    const [r] = FeatureRunner.run(root, [{ ...file, scenarios: [s!] }], false);
+    expect([r!.result, r!.why]).toEqual(['fail', 'no Test named in test/bare.test.ts']);
+    expect(FeatureCoverage.broken(root, s!, ctx)).toBe('no Test named in test/bare.test.ts');
+  }, 30_000);
+  it('reads the names a table kept in a const gives its tests, and no name its rows do not hold', () => {
+    const text = `  const homes: [string, number][] = [\n    ['right', 1],\n    ['ill', 2],\n  ];
+  it.each(homes)('comes home %s, once', () => {});\n  it.each(gone)('goes %s', () => {});\n`;
+    expect(FeatureCoverage.calls(text).map(c => c.words)).toEqual(['comes home right, once', 'comes home ill, once']);
+  });
   it('says a proof that does not hold without running it: no spec, no such test, a test declared todo', () => {
     FeatureCoverage.forget();
     writeFileSync(join(root, 'test/look.test.ts'), spec.replace('it(\'finds', 'it.todo(\'finds'));

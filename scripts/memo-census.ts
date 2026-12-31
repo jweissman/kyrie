@@ -7,10 +7,10 @@
 // filled once, a registry of handlers) is counted too: moving it, or making it a record, is what lowers the count.
 // What each holds after a walk is weighed by scripts/performance/memo-weights.ts.
 //   bun scripts/memo-census.ts [--write] [--list]
-import { readFileSync } from 'node:fs';
 import { Glob } from 'bun';
 import { Layers, type Layer } from './layers';
 import { Ratchets } from './ratchet-ledger';
+import { Texts } from './texts';
 
 export class MemoCensus {
   static readonly roots = ['packages/kyr-lang/src', 'src', 'web/engine'];
@@ -23,7 +23,7 @@ export class MemoCensus {
       for (const file of [...new Glob(`${root}/**/*.ts`).scanSync('.')].sort()) {
         const layer = Layers.of(file);
         if (!layer || file.endsWith('.d.ts')) { continue; }
-        readFileSync(file, 'utf8').split('\n').forEach((text, i) => {
+        Texts.read(file).split('\n').forEach((text, i) => {
           if (this.made.test(text)) { out.push({ file, line: i + 1, layer }); }
         });
       }

@@ -71,7 +71,9 @@ Feature: Looking, searching and reading a place
   never run.
 - **A met scenario** has a `Spec:` (a path from the repository's root), an optional chain of `In:` lines (its
   `describe` blocks, outermost first) and a `Test:` (the `it` or `test` name). The runner runs it as
-  `bun test <spec> -t '(^| )<In…> <Test>$'`.
+  `bun test <spec> -t '(^| )<In…> <Test>$'`. It may name several proofs: another `Test:` under the same `Spec:` and
+  `In:`, or another `Spec:` with its own. The scenario holds only where each of them does; a
+  `Spec:` left with no `Test:` of its own does not.
 - **A wanted scenario** has no `Spec:`. It is the work championed: `Wanted:` says what we add, `How:` (where said)
   says how, and `Status:` carries the row's status with its dates. `Toward:` may name the spec that will hold it (a
   pin's `it.failing` or `it.todo`). A wanted scenario carried from the register keeps its id, priority and kind as

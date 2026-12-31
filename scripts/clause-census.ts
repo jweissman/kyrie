@@ -6,18 +6,18 @@
 // `--first-hour` keeps to what every first hour meets: the origins and their road prologues, the town and its
 // undertown, the region's generated places, the voice tables.
 //   bun scripts/clause-census.ts [--top=20] [--show=3] [--first-hour]
-import { readFileSync } from 'node:fs';
 import { Glob } from 'bun';
 import { SceneModules, SceneProse, SceneScript } from 'kyr-lang';
 import { ClauseLoad } from '../src/presentation/clause-load';
 import { ScreenEconomy } from '../src/presentation/screen-economy';
+import { Texts } from './texts';
 
 interface Counted { file: string; sentences: number; heavy: string[] }
 export class ClauseCensus {
   // Generated JSON projects an authored source for installation; counting it again would charge the same prose twice.
   static authored(file: string): boolean { return !file.endsWith('.generated.json'); }
   static strings(file: string): string[] {
-    const text = readFileSync(file, 'utf8');
+    const text = Texts.read(file);
     if (file.endsWith('.kyr') || file.endsWith('.kyrt')) { return [...text.matchAll(/"([^"\n]{40,})"/g)].map(m => m[1]!); }
     // A scene script's words told, line by line as its author wrote them (OR-5635).
     if (SceneModules.is(file)) { return SceneProse.lines(text, file).map(l => l.text).filter(t => t.length >= 40); }
@@ -58,7 +58,7 @@ export class ClauseCensus {
   // opens at, and beside the aim met by coming there, all on one screen (the Lull's first: OR-12585).
   static chapters(bound: number): string[] {
     return [...new Glob('data/adventures/*/*.scene').scanSync('.')].sort().flatMap(file =>
-      SceneScript.read(readFileSync(file, 'utf8'), file).pages.filter(p => p.kind === 'CHAPTER')
+      SceneScript.read(Texts.read(file), file).pages.filter(p => p.kind === 'CHAPTER')
         .filter(p => ScreenEconomy.clausesOf(p.beats.flatMap(b => b.kind === 'narration' ? [b.text] : [])) > bound)
         .map(p => `${file} ${p.id}`));
   }

@@ -10,12 +10,12 @@
 //   rules      the module's rules read back (`module.rules`, `.observations`, `.pursuits`, `.relations`)
 // Comments are not counted. A fall is written back with --write so that the count holds the gain.
 //   bun scripts/knowledge-door.ts [--write] [--kinds]
-import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { Glob } from 'bun';
 import { Ratchets } from './ratchet-ledger';
 import { KnowledgeRatchets } from './knowledge-ratchets';
 import { Layers } from './layers';
+import { Texts } from './texts';
 
 export type DoorKind = 'world' | 'facts' | 'creatures' | 'rules';
 export type DoorCounts = Record<string, Partial<Record<DoorKind, number>>>;
@@ -86,7 +86,7 @@ export class KnowledgeDoor {
   static count(root = '.', manifest = this.read(root).manifest): DoorCounts {
     const out: DoorCounts = {};
     for (const f of this.files(root).filter(f => !(f in manifest))) {
-      const lines = readFileSync(`${root}/${f}`, 'utf8').split('\n').filter(l => !l.trim().startsWith('//'));
+      const lines = Texts.read(`${root}/${f}`).split('\n').filter(l => !l.trim().startsWith('//'));
       const counts: Partial<Record<DoorKind, number>> = {};
       for (const [kind, re] of Object.entries(this.kinds) as [DoorKind, RegExp][]) {
         const n = lines.reduce((a, l) => a + [...l.matchAll(re)].length, 0);

@@ -92,7 +92,8 @@ const pins: Pin[] = identified.map(({ file, scenario }) => {
     capability: file.capability,
     claim: scenario.fields.Wanted ?? scenario.title,
     holds: !broken,
-    proofs: [{ file: scenario.spec!, test: FeatureFiles.named(scenario) }],
+    proofs: FeatureFiles.proofs(scenario).filter(p => p.test)
+      .map(p => ({ file: p.spec!, test: FeatureFiles.named(p) })),
     ...broken ? { detail: [broken] } : {},
   };
 });

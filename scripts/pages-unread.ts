@@ -9,8 +9,9 @@
 // told, read later, says so (StepPage), so a file the reading misses fails loudly, never quietly.
 //   bun scripts/pages-unread.ts [--list]
 import { Glob } from 'bun';
-import { existsSync, readFileSync } from 'node:fs';
+import { existsSync } from 'node:fs';
 import { dirname, join } from 'node:path';
+import { Texts } from './texts';
 
 export class PagesUnread {
   static readonly begins = /\bJourney\.start\(|\bKept\.journey\(/g;
@@ -19,7 +20,7 @@ export class PagesUnread {
   static readonly reads = new RegExp([/\.page\b|\.latest\b|\.chapter\b|pages: true/,
     /JOURNEY_TRACE|journeyTrace|\.taken\b(?!\.length)/].map(r => r.source).join('|'));
   static readonly read = /pages: 'read'/g;
-  private static code(file: string): string { return readFileSync(file, 'utf8').replace(/^\s*\/\/.*$/gm, ''); }
+  private static code(file: string): string { return Texts.read(file).replace(/^\s*\/\/.*$/gm, ''); }
   // The modules of test/support and the tools of src/cli a spec imports (a transcript, what happened, why), read for
   // their own reads of a page.
   private static helpers(file: string, text: string): string[] {
