@@ -19,7 +19,8 @@ the acts offered, or says the goal is reached.
 
 A world is a set of facts (`at(key, cell)`, `locked(door)`) and measures (`light(hall) = 2`). A module begins in the
 world its `Initially` changes make, and a `Place` and a `Company` write where things are (`at`). Then its rules are
-fired to rest (below). The only relation the reference knows of itself is `at(entity, place)`, which places and
+read once in source order, with further passes over rules marked to settle (below). The only relation the reference
+knows of itself is `at(entity, place)`, which places and
 companies are written with; the only kinds it knows are theirs, `place` and `group`. Everything else a module
 declares.
 
