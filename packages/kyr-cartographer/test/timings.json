@@ -4,6 +4,7 @@
     "test/plan-known.test.ts": 723,
     "test/structure-plan.test.ts": 260,
     "test/plan-holds.test.ts": 220,
+    "test/shut-ways.test.ts": 160,
     "test/plan-relief.test.ts": 137,
     "test/walked.test.ts": 120,
     "test/plan-built.test.ts": 8

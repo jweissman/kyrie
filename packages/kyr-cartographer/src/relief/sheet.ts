@@ -65,11 +65,12 @@ export class Sheet {
     }
     return this.parted(whole);
   }
-  // Where the ways out of a building go through its walls, and those that go on to what is not known.
+  // Where the ways out of a building go through its walls, and those that go on to what is not known; and what is left
+  // standing in the open of one that is broken off.
   private outs(): readonly (readonly Point[])[] {
-    const { ways, leaving } = this.plan;
+    const { ways, leaving, shapes } = this.plan;
     return [...leaving.flatMap(l => l.by === 'passage' ? l.mouth ?? [] : []),
-      ...ways.flatMap(w => w.open === undefined ? [] : w.mouth ?? [])];
+      ...ways.flatMap(w => w.open === undefined && !(w.stopped && shapes?.land !== 'under') ? [] : w.mouth ?? [])];
   }
   private gone(within: Field): Field {
     const outs = this.outs();

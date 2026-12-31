@@ -60,7 +60,7 @@ export class PlanRelief {
       Tiers.of(sheet, this.land);
       Land.drift(sheet, this.stone, this.small);
     }
-    this.shade = new Shade(sheet, this.things, this.small);
+    this.shade = new Shade(sheet, this.things, this.small, this.walls);
     if (plan.shapes?.theme === 'manor') { this.house = new HouseWalls(sheet); }
     const moon = Moonlight.of(sheet, this.small);
     if (moon) { this.moon = moon; }

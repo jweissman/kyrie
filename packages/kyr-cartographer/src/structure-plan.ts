@@ -2,13 +2,15 @@ import { Chance } from './chance';
 import { Ground } from './ground';
 import type { Box, FloorPlan, Lying, PlanDoor, PlanFixture, PlanLeaving, PlanRoom, PlanWay, Point,
   Side } from './plan-types';
+import { PlanKnown } from './plan-known';
 import { PlanWalls } from './plan-walls';
 import { StructureWindows } from './structure-windows';
 import type { Structure, StructureFixture, StructureRoom, StructureWay } from './structure-types';
 
 type Names = ReadonlyMap<string, string>;
 // floor: which of its floors, the ground where it is not said. rooms, ways: what whoever asks calls each of them.
-export interface StructureAsked { floor?: number; rooms?: Names; ways?: Names }
+// whole: with every way that has fallen as it was before, for whoever knows what has become of each since (PlanKnown).
+export interface StructureAsked { floor?: number; rooms?: Names; ways?: Names; whole?: boolean }
 
 // A floor of a building kept as a record, as a plan (DR-665): every room, door and way of it where the record has it,
 // and drawn by the record's own lines (PlanShapes). Nothing is laid out here and nothing is worked out but by
@@ -29,18 +31,21 @@ export class StructurePlan {
       for (const s of room.squares) { this.on.set(s, r.id); }
     }
   }
-  static of(record: Structure, { floor = 0, ...names }: StructureAsked = {}): FloorPlan {
-    return new StructurePlan(record, floor, names).plan();
+  static of(record: Structure, { floor = 0, whole = false, ...names }: StructureAsked = {}): FloorPlan {
+    const of = new StructurePlan(record, floor, names), plan = of.plan();
+    const stopped = new Set(record.ways.filter(w => w.state === 'fallen').map(w => of.known(w.id)));
+    return whole || !stopped.size ? plan : PlanKnown.of(plan, { rooms: new Set(plan.rooms.map(r => r.id)),
+      ways: new Set(plan.ways.map(w => w.id)),
+        leaving: new Set(plan.leaving.map(l => l.id).filter(id => !stopped.has(id))), stopped });
   }
   private plan(): FloorPlan {
     const { record, ground: { width, height } } = this,
       { theme, land, wall, thick, foot, tiers, worn, marks, breaches } = record;
-    // One that has fallen in goes nowhere, and is not drawn as if it did.
-    const all = record.ways.filter(w => w.state !== 'fallen'), joined = all.filter(w => this.rooms.has(w.a) && w.b !== undefined && this.rooms.has(w.b));
+    const joined = record.ways.filter(w => this.rooms.has(w.a) && w.b !== undefined && this.rooms.has(w.b));
     const windows = StructureWindows.of(record, this.floor).map(w => ({ ...w, room: this.called(w.room) }));
     const ways = joined.map(w => this.way(w)), rooms = [...this.rooms.values()];
     return { width, height, made: record.made, rooms, ways, doors: joined.flatMap((w, i) => this.door(w, ways[i]!)),
-      leaving: all.filter(w => !joined.includes(w)).flatMap(w => this.leaving(w)),
+      leaving: record.ways.filter(w => !joined.includes(w)).flatMap(w => this.leaving(w)),
       fixtures: record.fixtures.flatMap(f => this.fixture(f)), floor: this.lying(rooms, ways), from: [0, 0],
       shapes: { theme, land, marks: this.floor ? [] : marks, ...wall !== undefined && { wall }, ...thick !== undefined
         && { thick },
@@ -131,13 +136,13 @@ export class StructurePlan {
     if (!StructurePlan.hangs(kind)) { return []; }
     const [square, into] = squares.slice(-2) as [number, number];
     return [{ way: id, kind, square, side: this.ground.side(square, into),
-      ...state === 'locked' || state === 'barred' || state === 'hidden' ? { shut: state } : {} }];
+      ...state && state !== 'fallen' ? { shut: state } : {} }];
   }
   private static hangs(kind: StructureWay['kind']): kind is PlanDoor['kind'] {
     return kind === 'door' || kind === 'gate' || kind === 'arch';
   }
   // A way out of the building, or to another floor of it, from the room of this floor that it is in.
-  private leaving({ id, a, b, kind, mouth }: StructureWay): PlanLeaving[] {
+  private leaving({ id, a, b, kind, mouth, state }: StructureWay): PlanLeaving[] {
     const { ground, on, record } = this, here = this.rooms.has(a) ? a : b, room = here === undefined ? undefined
       : this.rooms.get(here);
     if (!room) { return []; }
@@ -148,6 +153,7 @@ export class StructurePlan {
     if (!out) { throw new Error(`${record.id}: ${id} does not open out of ${here}`); }
     return [{ id: this.known(id), room: room.id, at: [ground.x(out.n), ground.y(out.n), 1, 1], side: out.side as Side,
       mouth: [own], ...StructurePlan.hangs(kind) && { door: kind },
+      ...state && state !== 'hidden' && { shut: state === 'locked' ? state : 'barred' },
       ...level === this.floor ? { goes: 'out', by: 'passage' } : { goes: level > this.floor ? 'up' : 'down', by: 'stair' } }];
   }
   private fixture({ id, kind, room, at, facing }: StructureFixture): PlanFixture[] {

@@ -1043,7 +1043,14 @@ Feature: Dungeons and sites
     How: split from OR-13876. A door that stands open is painted with its leaf across the way, as a barred one is but for
       a thin bar; and a way off the floor that is flooded or barred is painted as one that is open. Acceptance: shown both
       of either, somebody who was told nothing says which is shut
-    Status: open (30 Dec)
+    Spec: packages/kyr-cartographer/test/shut-ways.test.ts
+    In: a way that nobody can go along
+    Test: is seen to be shut where it is a way off the floor
+    Status: closed (30 Dec, plans-free-1230): a door that can be gone through stands open, its leaf turned back; one that
+      cannot is across its way with a beam or a lock on it; and a stair, a hole or a way out that is shut has two beams
+      crossed over it, or a lid. An agent that was told nothing, shown a floor both ways, took every open door for open
+      and every shut one for shut, the edge-on ones with less certainty (55 to 75 in a hundred); it could not tell
+      locked from barred
     When: gamma, Instruments
 
   @OR-13983 @P3 @direction

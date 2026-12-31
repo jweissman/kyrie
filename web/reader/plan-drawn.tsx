@@ -62,7 +62,8 @@ export class PlanDrawn {
     </div>;
   }
   // Turned by the whole floor's own shape, known or not, so that it never turns round as more is found; its names as
-  // tall as the page's small print whatever the scale, and at a phone's width only those a step away.
+  // tall as the page's small print whatever the scale, and at a phone's width those a step away before the rest,
+  // which are written only where there is room outside.
   private static drawn(sheet: FloorSheet, [w, h]: Size): Drawn {
     const { plan: laid, names, here } = sheet, turned = laid.width > laid.height !== w > h && Math.abs(w - h) > 80;
     const plan = turned ? PlanTurn.of(laid) : laid, [x, y, wide, tall] = PlanInk.frame(plan);
@@ -75,7 +76,9 @@ export class PlanDrawn {
     const called = Object.fromEntries(Object.entries(names).map(([id, name]) => [id, Typography.curl(name)]));
     return { turned, scale, plan, box: [x, y, wide, tall],
       seen: [(wide * scale - w) / 2, (tall * scale - h) / 2, w, h],
-      marks: PlanInk.marks(plan, { names: called, here, near, within, size: Math.max(9, (near ? 13 : 14) / scale) }) };
+      marks: PlanInk.marks(plan, { names: called, here, near, within,
+        // Which way is north is said at its corner.
+        ...turned && { clear: [x + wide - 32 / scale, y, 32 / scale, 16 / scale] as const }, size: Math.max(9, (near ? 13 : 14) / scale) }) };
   }
   private static readonly most = 2.2;
   private static readonly phone = 560;

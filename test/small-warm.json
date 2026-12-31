@@ -1601,6 +1601,7 @@
     "packages/kyr-cartographer/test/structure-plan.test.ts": 116,
     "test/small/places-given.test.ts": 200,
     "test/small/band-spoken-as-many.test.ts": 153,
-    "test/small/places-to-look.test.ts": 6
+    "test/small/places-to-look.test.ts": 6,
+    "packages/kyr-cartographer/test/shut-ways.test.ts": 60
   }
 }

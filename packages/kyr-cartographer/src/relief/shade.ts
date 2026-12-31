@@ -2,6 +2,7 @@ import type { Brush } from './brush';
 import { Coarse } from './coarse';
 import { Field } from './field';
 import type { Sheet } from './sheet';
+import type { Walls } from './walls';
 
 // Where less light comes: at the foot of a wall and of whatever stands on the floor, and in the shadow of either, which
 // falls from the upper left.
@@ -12,7 +13,7 @@ export class Shade {
   // The things that stand on it, with a soft edge: their feet, and which way their sides are turned.
   readonly feet: Field;
   private static readonly aside = 0.62;
-  constructor(sheet: Sheet, on: Brush, small: Field) {
+  constructor(sheet: Sheet, on: Brush, small: Field, { high }: Walls) {
     const { unit, wide, tall, open } = sheet;
     const near = small.blurred(1), far = small.blurred(3.2);
     for (let s = 0; s < near.at.length; s++) {
@@ -36,18 +37,21 @@ export class Shade {
         this.soft.at[s] = light[x]! * (1 - 0.5 * thing);
       }
     }
-    this.cast = this.shadows(sheet, on);
+    this.cast = this.shadows(sheet, on, high);
   }
   // Row after row, the height the light goes over the floor at: as high as what it has just passed, and a point lower
   // for every row since.
-  private shadows({ unit, wide, tall, open, wall: { tall: high } }: Sheet, on: Brush): Field {
-    const out = new Field(wide, tall), wall = unit * (high - 0.1), edge = 1 / Math.max(1, unit * 0.14),
+  private shadows({ unit, wide, tall, open, plan: { shapes }, wall: { tall: high } }: Sheet, on: Brush,
+    walls: Uint16Array): Field {
+    // Under the ground whatever is no floor is rock; on a land there is nothing past a wall, nor where there is none.
+    const rock = !shapes || shapes.land === 'under', out = new Field(wide, tall), wall = unit * (high - 0.1), edge = 1 / Math.max(1, unit * 0.14),
       aside = Shade.aside;
     let last = new Float32Array(wide + 1).fill(wall), now = new Float32Array(wide + 1);
     for (let y = 0, s = 0; y < tall; y++) {
       let left = wall, before = 0;
       for (let x = 0; x < wide; x++, s++) {
-        const past = last[x]! * (1 - aside) + left * aside - 1, own = open.at[s]! > 0.5 ? on.high[s]! * 0.8 : wall;
+        const past = last[x]! * (1 - aside) + left * aside - 1, own = open.at[s]! > 0.5 ? on.high[s]! * 0.8
+          : rock || walls[s] ? wall : 0;
         left = last[x]!;
         now[x] = Math.max(0, past, own);
         const dark = Math.min(1, Math.max(0, (past - own) * edge)) * 0.39;

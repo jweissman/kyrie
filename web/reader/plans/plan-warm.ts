@@ -1,8 +1,8 @@
 import { PlanRelief, StructurePlan, type Picture, type Point, type Structure } from 'kyr-cartographer';
 
-// Two small rooms painted for nobody, so that the painter's script has been run through before a floor is asked for. The
-// first floor a painter draws costs it twice what the next does: most of that is the browser learning the script, and
-// a few hundredths of a second spent on something small teach it as well as a whole floor would.
+// Two small rooms painted for nobody, so that the painter's script has been run through before a floor is asked for.
+// The first floor a painter draws costs it twice what the next does: most of that is the browser learning the script,
+// and a few tenths of a second spent on something small teach it as well as a whole floor would.
 export class PlanWarm {
   // How many are painted, by turns of a house and of a ruin, and how large.
   static readonly times = 4;
