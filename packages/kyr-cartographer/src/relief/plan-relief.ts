@@ -50,7 +50,8 @@ export class PlanRelief {
   // of the plan; it is the same there as the whole is.
   constructor(readonly plan: FloorPlan, unit: number, private readonly part?: Box) {
     const all = PlanRelief.box(plan), { about } = PlanRelief, fine = Lamplight.fine;
-    const [left, top, across, down] = part ? [part[0] - about, part[1] - about, part[2] + 2 * about, part[3] + 2 * about] : all;
+    const [left, top, across, down] = part
+      ? [part[0] - about, part[1] - about, part[2] + 2 * about, part[3] + 2 * about] : all;
     this.sheet = new Sheet(plan, unit, { left, top, across, down }, [all[0], all[1]]);
     const { sheet } = this, lies = sheet.brush();
     this.things = sheet.brush();
@@ -99,7 +100,8 @@ export class PlanRelief {
     const { sheet: { wide, tall, unit, from }, part } = this;
     const { rgba } = new Raised(this, this.lamplight.lantern(this.plan, here));
     if (!part) { return { wide, tall, rgba, box: [from.left, from.top, from.across, from.down] }; }
-    const [w, h] = [part[2] * unit, part[3] * unit], out = new Uint8ClampedArray(w * h * 4), off = PlanRelief.about * unit;
+    const [w, h] = [part[2] * unit, part[3] * unit], off = PlanRelief.about * unit;
+    const out = new Uint8ClampedArray(w * h * 4);
     for (let y = 0; y < h; y++) {
       const at = ((y + off) * wide + off) * 4;
       out.set(rgba.subarray(at, at + w * 4), y * w * 4);

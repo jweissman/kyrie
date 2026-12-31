@@ -60,13 +60,13 @@ export class StructurePlan {
   private room({ id, was, use = was, outline, hole, piers, finish }: StructureRoom): PlanRoom {
     const [left, top, right, foot] = StructurePlan.reach(outline), [x, y] = [Math.floor(left), Math.floor(top)];
     const at: Box = [x, y, Math.ceil(right) - x, Math.ceil(foot) - y];
+    const cut = { outline, ...hole && { hole }, ...piers && { piers } };
     const square = outline.length === 4 && !hole && !piers
       && outline.every(p => [x, x + at[2]].includes(p[0]) && [y, y + at[3]].includes(p[1]));
     return { id: this.called(id), use: use === 'garden' || use === 'rest' ? 'plain' : use, at, head: 3,
       shape: square ? 'square' : 'cut', outline: [...outline], ...hole && { hole }, ...piers && { piers },
       ...finish && { finish },
-      squares: this.ground.squares(at).filter(s => RoomCut.holds({ outline, ...hole && { hole }, ...piers && { piers } },
-        ...this.middle(s))) };
+      squares: this.ground.squares(at).filter(s => RoomCut.holds(cut, ...this.middle(s))) };
   }
   // How far a line goes: its left, top, right and foot.
   private static reach(line: readonly Point[]): [number, number, number, number] {

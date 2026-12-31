@@ -70,10 +70,12 @@ export class Land {
     return most;
   }
   private point(p: number, x: number, y: number): void {
-    const { rows: [great, mid, fine, clump, broad], name, rgb, sheet: { unit, off } } = this, { low, high } = Land.of[name];
+    const { rows: [great, mid, fine, clump, broad], name, rgb, sheet: { unit, off } } = this;
+    const { low, high } = Land.of[name];
     let n = great![x]! * 0.5 + mid![x]! * 0.3 + fine![x]! * 0.2, by = 1, hot = 0;
     if (name === 'desert') {
-      n = n * 0.7 + 0.3 * (0.5 + 0.5 * Math.sin((y + off[1] + (x + off[0]) * 0.35 + broad![x]! * unit * 9) * 2 * Math.PI / (unit * 1.1)));
+      const on = y + off[1] + (x + off[0]) * 0.35 + broad![x]! * unit * 9;
+      n = n * 0.7 + 0.3 * (0.5 + 0.5 * Math.sin(on * 2 * Math.PI / (unit * 1.1)));
     }
     if (name === 'forest') { by = 0.62 + 0.72 * clump![x]!; }
     if (name === 'shore' && Math.abs(broad![x]! - 0.5) < 0.02) { by = 1.5; }

@@ -15,8 +15,8 @@ type Size = readonly [least: number, most: number];
 export interface Use { long: Size; short: Size; shapes: Readonly<Record<Made, readonly RoomShape[]>>;
   pieces: readonly Piece[]; floods?: true }
 
-// All that a setting has to say of its rooms, handed over by whoever asks for a floor: the drawer has no use of its own,
-// and knows none by its name but plain, which is that of a room nothing is said of.
+// All that a setting has to say of its rooms, handed over by whoever asks for a floor: the drawer has no use of its
+// own, and knows none by its name but plain, which is that of a room nothing is said of.
 export interface UseBook {
   uses: Readonly<Record<string, Use>> & { plain: Use };
   // What stands in a cave where masons would have set another thing.

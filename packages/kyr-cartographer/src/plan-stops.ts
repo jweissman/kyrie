@@ -26,17 +26,18 @@ export class PlanStops {
   readonly tall: number;
   readonly step: Uint8Array;
   readonly bolt: Uint8Array;
-  private constructor(plan: FloorPlan, readonly fine: number, private readonly stops: NonNullable<StopsAsked['stops']>) {
+  private constructor(plan: FloorPlan, readonly fine: number,
+    private readonly stops: NonNullable<StopsAsked['stops']>) {
     const { open, wide, tall } = new Sheet(plan, fine, { left: 0, top: 0, across: plan.width, down: plan.height });
     this.wide = wide; this.tall = tall;
     this.step = Uint8Array.from(open.at, v => v > 0.5 ? 0 : 1); this.bolt = this.step.slice();
-    for (const { kind, square } of plan.doors.flatMap(d => d.shut ? [{ kind: 'both' as const, square: d.square }] : [])) {
-      this.box([square % plan.width, Math.floor(square / plan.width), 1, 1], kind);
+    for (const { square } of plan.doors.filter(d => d.shut)) {
+      this.box([square % plan.width, Math.floor(square / plan.width), 1, 1], 'both');
     }
     this.lying(plan.shapes?.marks ?? []);
     for (const { kind, foot, round } of PlanSolids.of(plan)) {
-      const stop = this.of(kind) ?? 'step';
-      if (round) { this.round(foot[0] + foot[2] / 2, foot[1] + foot[3] / 2, foot[2] / 2, stop); } else { this.box(foot, stop); }
+      const stop = this.of(kind) ?? 'step', [x, y, w, h] = foot;
+      if (round) { this.round([x + w / 2, y + h / 2], w / 2, stop); } else { this.box(foot, stop); }
     }
   }
   static of(plan: FloorPlan, { fine = this.fine, stops }: StopsAsked = {}): PlanStops {
@@ -49,14 +50,15 @@ export class PlanStops {
     for (const { at, lies, line } of marks) {
       if (line) { continue; }
       const stop = this.of(lies) ?? 'nothing', as = stop === 'nothing' ? 0 : stop === 'step' ? 1 : 2;
-      Scan.each(at.map(([x, y]): Point => [x * fine, y * fine]), [wide, tall], (from, to) => { on.fill(as, from, to); });
+      const shape = at.map(([x, y]): Point => [x * fine, y * fine]);
+      Scan.each(shape, [wide, tall], (from, to) => { on.fill(as, from, to); });
     }
     for (let s = 0; s < on.length; s++) { if (on[s]) { this.step[s] = 1; if (on[s] === 2) { this.bolt[s] = 1; } } }
   }
   private box([x, y, w, h]: readonly [number, number, number, number], stop: Stop): void {
     this.put([x, y, x + w, y + h], stop, () => true);
   }
-  private round(cx: number, cy: number, r: number, stop: Stop): void {
+  private round([cx, cy]: Point, r: number, stop: Stop): void {
     this.put([cx - r, cy - r, cx + r, cy + r], stop, (x, y) => (x - cx) ** 2 + (y - cy) ** 2 <= r * r);
   }
   // Every point whose middle is within.
