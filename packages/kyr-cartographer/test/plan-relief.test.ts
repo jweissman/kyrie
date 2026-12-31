@@ -36,9 +36,11 @@ describe('a floor painted', () => {
     const [x, y, w, h] = plan.rooms.find(r => r.id === 'far')!.at, open = PlanWalls.of(plan);
     // A column of it where no way goes through either wall.
     const column = Array.from({ length: w }, (_, i) => x + i + 0.5)
-      .find(c => ![y - 0.5, y + h + 0.5].some(row => PlanWalls.open(open, c, row)))!;
+      .find(c => ![y - 2.5, y - 1.5, y - 0.5, y + h + 0.5].some(row => PlanWalls.open(open, c, row)))!;
     expect(Two.at(picture, column, y - 0.9)[3]).toBe(255);
-    expect(Two.at(picture, column, y + h + 0.9)[3]).toBeLessThan(255);
+    // Its top is not over the last of the floor, and past the foot it stands on there is nothing.
+    expect(Two.at(picture, column, y + h - 0.05)[3]).toBe(255);
+    expect(Two.at(picture, column, y + h + 2.6)[3]).toBeLessThan(255);
   });
   it('is the same picture whenever it is made', () => {
     expect(new PlanRelief(plan, unit).picture('cell').rgba).toEqual(picture.rgba);

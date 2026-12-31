@@ -15,10 +15,11 @@ export class InkNames {
       ? [InkNames.wall([s % plan.width, Math.floor(s / plan.width), 1, 1])] : []),
       ...plan.leaving.map(l => InkNames.wall(l.at))];
   }
-  // A wall is thick about what is open, and stands over it where it is behind.
+  // A wall is thick about what is open, stands over it where it is behind, and has a foot below it where it is before:
+  // so far that a name may stand on no more than the dark end of it.
   private static wall([x, y, w, h]: Box): Box {
     const { unit } = InkPath;
-    return [(x - 0.5) * unit, (y - 1.45) * unit, (w + 1) * unit, (h + 2.05) * unit];
+    return [(x - 0.5) * unit, (y - 1.45) * unit, (w + 1) * unit, (h + 2.75) * unit];
   }
   // names: what each place is called, by its id, and those of the places that ways go on to.
   static of(plan: FloorPlan, names: Readonly<Record<string, string>>, frame: Box, size: number): InkName[] {
@@ -50,7 +51,7 @@ export class InkNames {
   private about(id: string, [x, y, w, h]: Box, ways: string[][]): boolean {
     const { unit } = InkPath;
     for (const lines of ways) {
-      const [wide, tall] = this.across(lines), under = y + h + 0.7 * unit, over = y - 1.5 * unit - tall, middle = y
+      const [wide, tall] = this.across(lines), under = y + h + 1.35 * unit, over = y - 1.5 * unit - tall, middle = y
         + h / 2 - tall / 2;
       const steps = [0, -0.25, 0.25, -0.375, 0.375, -0.5, 0.5].map(q => x + w / 2 - wide / 2 + q * Math.max(w, wide));
       const at: Point[] = [...steps.map((left): Point => [left, under]), ...steps.map((left): Point => [left, over]),

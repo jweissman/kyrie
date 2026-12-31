@@ -8,7 +8,7 @@ export class Walls {
   // How thick they are and how high, in squares, and how much is left of those that are cut.
   static readonly thick = { built: 0.34, cut: 0.34, cave: 0.42 };
   static readonly tall = 1.05;
-  private static readonly cut = 0.22;
+  static readonly cut = 0.22;
   readonly high: Uint16Array;
   // Those before a room, whose faces are turned from its light.
   readonly before: Uint8Array;
