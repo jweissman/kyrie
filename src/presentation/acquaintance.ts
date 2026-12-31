@@ -8,6 +8,7 @@ import { CompanySenses } from './company-senses';
 import { DangerSense } from './danger-sense';
 import { Guarded } from './guarded';
 import { Itineraries } from './itinerary';
+import { Knowing } from './knowing';
 import { KnownWays } from './known-ways';
 import { LightSought } from './light-sought';
 import type { PlayerRevision } from './player-revision';
@@ -27,6 +28,7 @@ export class Acquaintance implements Acquainted {
   slight(band: string): boolean { return (DangerSense.there(this.campaign, band)?.danger ?? 'slight') === 'slight'; }
   where(who: string): string | undefined { return CompanyRecall.found(this.campaign, who); }
   met(who: string): boolean { return !!CompanyRecall.of(this.campaign).sawAt(who); }
+  told(who: string): boolean { return !!Knowing.toldAt(this.campaign, who); }
   held(): string | undefined { return AimAside.keeper(this.campaign, { place: { id: this.here } })?.room; }
   // The site the aim goes into, or stands in, gone into already, with nothing more of it open from here (SiteRest). A
   // room with somebody in it beyond the company opens no more of it than its door had: from the door of the Delvers'

@@ -44,9 +44,9 @@ export interface Acquainted {
   // The site the undertaking goes on into with nothing more of it open; the one it is about to go into; and the place
   // on its way that a keeper met holds.
   spent(): string | undefined; entering(): string | undefined; held(): string | undefined;
-  // Where the company knows somebody to be, whether it has met them, and its way there: the first place of it, and
-  // whether it is a journey the company can set out on whole.
-  where(who: string): string | undefined; met(who: string): boolean;
+  // Where the company knows somebody to be, whether it has met them or was told by name where they are, and its way
+  // there: the first place of it, and whether it is a journey the company can set out on whole.
+  where(who: string): string | undefined; met(who: string): boolean; told(who: string): boolean;
   way(to: string): { by?: string; journey: boolean };
   // Of several places, the one it would come to first.
   nearest(places: ReadonlySet<string>): string | undefined;
@@ -230,7 +230,10 @@ export class Recourses {
   // was told to ask a man in the town, and led to him, where one a step behind her would come for the same coin.
   private static nearest(some: Hand[], known: Acquainted): Hand | undefined {
     const places = new Set(some.map(h => h.at)), at = places.size > 1 ? known.nearest(places) : undefined;
-    return some.find(h => h.at === at) ?? some[0];
+    // Of several in one place, whoever it was told of by name there, before another nobody spoke of (OR-14020): the
+    // keeper on kite had sent a warrior to the herb-shop for Emeny Rook, and its page named Joyce Hayward beside her.
+    const near = some.filter(h => !at || h.at === at), among = near.length ? near : some;
+    return among.find(h => known.told(h.who)) ?? among[0];
   }
   // The gold goes back to whoever would go from any way off, where the undertaking's step is on to a fight beyond one
   // alone: in the pit, his hour's work there paid, a ranger was led down to the den, the one at the landing his for a

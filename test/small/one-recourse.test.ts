@@ -30,8 +30,8 @@ const row = `
     Requires able(actor) and at(actor, green) and willing(hob, actor).
     On success { Retract willing(hob, actor). } }
   Goal false.`;
-const begun = async () => {
-  const t = await Tiny.start(row, { horizon: ['conflict', 'people'], party: [{ name: 'Alma', raceId: 'human',
+const begun = async (more = '') => {
+  const t = await Tiny.start(row.replace('Goal false.', `${more} Goal false.`), { horizon: ['conflict', 'people'], party: [{ name: 'Alma', raceId: 'human',
     classId: 'warrior' }] });
   t.journey.coin(10);
   return t.follow('slay');
@@ -90,5 +90,20 @@ describe('who is to be asked along for an aim', () => {
     await t.perform('go(t__track,t__green)');
     await t.perform('recruit(t__hob)');
     expect(help(t)?.hand).toBeUndefined();
+  }, 60000);
+  // On kite the inn's keeper sent a warrior to the herb-shop for Emeny Rook, a priest, and the shop's page named only
+  // the mystic beside her, whom nobody had spoken of (OR-14020).
+  it('is the one it was told of by name, of several in one place, from there and from a way off', async () => {
+    const beside = `Person ada "Ada" at green { Role "a hired hand". Ancestry human. Calling warrior. Peaceable. Pronouns she. }
+      Initially Assert willing(ada, party). Initially Set hire(ada) to 4.`;
+    const said = (who: string) => `${beside} Entity word: fact "Somebody at the green is looking for work.".
+      Initially Assert established(word). Initially Assert knows(party, word). Initially Assert tellsWhere(word, ${who}, green).`;
+    for (const who of ['hob', 'ada']) {
+      const t = await begun(said(who));
+      expect(help(t)!.hand!.who).toBe(`t__${who}`);
+      expect(gold(t)).toEqual([expect.stringMatching(new RegExp(`^recruit\\(.*t__${who}`))]);
+      await t.perform('go(t__track,t__mouth)');
+      expect([help(t)!.hand!.who, help(t)!.hand!.act]).toEqual([`t__${who}`, 'go(party,t__track,t__mouth,t__green)']);
+    }
   }, 60000);
 });

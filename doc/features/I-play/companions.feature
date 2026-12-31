@@ -604,3 +604,17 @@ Feature: Companions and hirelings
       player hires, arms and parts with somebody, and says afterwards what it cost and what changed
     Status: open (30 Dec)
     When: M22-beta, Game
+
+  @OR-14020 @P1 @defect
+  Scenario: Somebody the company is told of by name is found where they were said to be, or said to be gone
+    Wanted: The keeper on kite sent a warrior to the herb-shop for "Emeny Rook"; the shop's page named Joyce Hayward and
+      had no row for Emeny | the walk of OR-13999, 31 December (its second puzzle)
+    Spec: test/small/one-recourse.test.ts
+    In: who is to be asked along for an aim
+    Test: is the one it was told of by name, of several in one place, from there and from a way off
+    Status: closed (31 Dec, named-found-1231): she stood there all the while, beside another who would come along, and the
+      page led with the first of the two: whoever the company was told of by name is led to first (Recourses.nearest). A
+      second way to the same fault was found on s0: a village's hands go home when their part of the day is over, and the
+      company was still led to where one had been. Coming there it is told that she is not there any more, and is led
+      there no more (test/alone-told)
+    When: M22-beta, Game

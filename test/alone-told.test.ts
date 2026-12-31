@@ -4,6 +4,7 @@ import { WorldAssembler } from '../src/world/world-assembler';
 import { Foundings } from '../src/world/founding';
 import { NodeBundleSource } from '../src/campaign/node-bundle-source';
 import { PlaySession } from '../src/session/play-session';
+import { Knowing } from '../src/presentation/knowing';
 import { PlayerView } from '../src/presentation/player-view';
 import { ScreenModel } from '../src/ui/screen-model';
 import { Narrator } from '../src/presentation/narrator';
@@ -60,4 +61,18 @@ describe('one who comes alone', () => {
       const of = j.session.campaign.world.related('memberOf').filter(r => r.args[1] === 'party');
       expect(new Set(of.map(r => j.session.campaign.world.one('hasCalling', r.args[0]!))).size).toBe(2);
     }, 60000);
+  // Those for hire in a village keep hours: told of one of them, a company that comes for her once her part of the day
+  // is over is told that she is gone, and is led there no more (OR-14020).
+  it('is told that one they were told of has gone home, and is led after them no more', async () => {
+    const { journey: j } = await PlayTool.start(PlayTool.parse(['--world', 's0', '--as', 'human/warrior/Aud']));
+    const world = () => j.session.campaign.world, [, who, place] = world().related('tellsWhere')[0]!.args as [string, string, string];
+    const name = /, (\w+ \w+), an? /.exec(
+      ScreenModel.build(j.session.campaign).knowledge.find(k => k.text.includes('looking for work'))!.text)![1]!;
+    for (let i = 0; i < 9 && world().one('at', who) === place; i++) { await j.step('Wait an hour'); }
+    expect(world().one('at', who)).not.toBe(place);
+    await j.play(`>${place.replace('region__', '')}`);
+    expect(j.page).toContain(`${name} is not here any more.`);
+    expect(Knowing.toldAt(j.session.campaign, who)).toBeUndefined();
+    expect(ScreenModel.build(j.session.campaign).knowledge.some(k => k.text.includes('looking for work'))).toBe(false);
+  }, 60000);
 });

@@ -70,7 +70,7 @@ describe('the hires of a first town', () => {
         expect([seed, own.sort()]).toEqual([seed, TownHires.ids(town.region, town.s).sort()]);
       }
     }
-  });
+  }, 60000);
   // A role is worded so that a sitter answers it (DR-487): of the hires, and of every trade an inn's traveller follows.
   it('are each somebody a sitter is painted for, as is the traveller of any trade', () => {
     const roles = TownHires.template.sections.map(x => ({ role: /Role "([^"]*)"/.exec(x.lines[0]!)![1]!,

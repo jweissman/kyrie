@@ -23,6 +23,9 @@ Module arrival "Why the company came" {
 // {who} and {where} are the inn's traveller and the inn; or another of the town's and theirs, where the one who comes is
 // of the traveller's own calling (TownHires.other). Both are the module's to name whoever comes, so that a country kept
 // is the same for all who come into it (RegionHeld).
+// The keeper sends nobody to one who stands there no longer; and whoever comes where they were said to be once they have
+// gone (a village's go home when their part of the day is over: VillageFolk) is told so, and is led there no more
+// (OR-14020).
 // One who has been of the company is no stranger looking for work, whoever's side they are by now: gone back to a wall
 // for his father's sake, Giles had been offered that evening as one at the well, where he did not stand (OR-13344).
 --- hiring
@@ -31,9 +34,10 @@ Module arrival "Why the company came" {
   Place whereabouts "Where they are" is room.
 --- hiring
   Initially Assert tellsWhere(hire, {who}, {where}).
-  Observe hiring at inn as feature when not willing({who}, party) and not travelsWith({who}, party) and not stale(hire) {!hiring}.
+  Observe hiring at inn as feature when not willing({who}, party) and not travelsWith({who}, party) and at({who}, {where}) and not stale(hire) {!hiring}.
   Observe hiring_parted at inn as feature when partedFrom({who}, party) and heardParted({who}) and at({who}, ?where) and distinct(?where, inn) {!parted}.
   Rule hire_taken when travelsWith({who}, party) and not stale(hire) { Assert stale(hire). }
+  Rule hire_gone when at(party, {where}) and not at({who}, {where}) and not travelsWith({who}, party) and not stale(hire) says "{{who}} is not here any more." { Assert stale(hire). }
 --- end
   Goal false.
 }
