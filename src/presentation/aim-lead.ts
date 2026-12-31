@@ -7,7 +7,7 @@ import { AimChain } from './aim-chain'; import { AimClears, type Cleared } from 
 import { Undertakings } from './undertakings';
 import { CompanyRecall } from './company-recall'; import { KeptOff } from './kept-off';
 import { KnownWays } from './known-ways'; import { WaysInto } from './ways-into'; import { Itineraries } from './itinerary'; import { Knowing } from './knowing';
-import { AimMeans } from './aim-means';
+import { AimLeft } from './aim-left'; import { AimMeans } from './aim-means';
 import { AimWords } from './aim-words';
 import { CompanySenses } from './company-senses';
 import { Passages } from './passages';
@@ -126,9 +126,10 @@ export class AimLeading {
       return unshut ?? within ?? AimMeans.lead(campaign, def, named) ?? { aim, source: 'here', next: [stand.here] };
     }
     const among = this.among(campaign, stand, this.addressed(campaign, def, named));
-    if (!among && (!this.entered(campaign, stand, named) || this.home(campaign, stand, def, named))) {
+    const left = AimLeft.outside({ campaign }, stand, def, named);
+    if (left.length || !among && (!this.entered(campaign, stand, named) || this.home(campaign, stand, def, named))) {
       return unshut ?? within ?? this.sought(campaign, stand, def) ?? AimMeans.lead(campaign, def, named)
-        ?? { aim, source: 'toward', next: [...named] };
+        ?? { aim, source: 'toward', next: left.length ? left : [...named] };
     }
     const told = among ? undefined : { stand, joins: this.joins(campaign) };
     return unshut ?? within ?? (among ? undefined : this.passed(campaign, stand, def, named))

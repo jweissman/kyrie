@@ -1,5 +1,5 @@
-import { LineIndex, type Objective, type Wanted, type Way, Bearing, EntityIndex, KyrObjectives, ModuleWriter,
-  QueryIndex } from 'kyr-lang';
+import { LineIndex, type Objective, type Wanted, type Way, Bearing, ComputedRelations, EntityIndex, KyrObjectives,
+  ModuleWriter, QueryIndex } from 'kyr-lang';
 import { FictionalTime } from '../time/fictional-time';
 import { ProcessActs } from './process-acts';
 import { ProcessAhead } from './process-ahead';
@@ -25,6 +25,15 @@ export class ProcessWaiting implements ProcessWaits {
     return ProcessMemo.once(this.at, `${this.of.id}|${this.player}|${part}`, read);
   }
   get calls(): readonly Wanted[] { return this.needs.calls; }
+  // A number wanted (coin paid, an hour) is counted elsewhere, and is not said here to be come about; nor is one that
+  // compares somebody still to be found (within(?w, hall)).
+  get left(): readonly Wanted[] {
+    const { world: w } = this.at;
+    return this.once('left', () => this.calls.filter(c => this.uncounted(c) || w.test(c) === (c.way === 'down')));
+  }
+  private uncounted({ name, args }: Wanted): boolean {
+    return !this.at.world.relates(name) || ComputedRelations.has(name) && args.some(a => a.startsWith('?'));
+  }
   // Those, with where the things among them lie hidden, and what would bring its facts about: what an act is held
   // against (ProcessActs).
   get wanted(): readonly Wanted[] {

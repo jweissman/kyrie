@@ -36,7 +36,7 @@ export class Undertakings {
     return def ? Processes.of(campaign, def).waitsOn : this.none;
   }
   private static readonly none: Omit<ProcessWaits, 'through'>
-    = { calls: [], facts: [], searched: [], learned: [], reached: [], barred: [], teachers: [], coin: false,
+    = { calls: [], left: [], facts: [], searched: [], learned: [], reached: [], barred: [], teachers: [], coin: false,
       short: false, supply: { kinds: new Set(), grown: [], sold: [] }, fetched: [] };
   // The chapter an event opens, none in a contested opening: its drama heads the page, not the origin's errand.
   static chapter(campaign: CampaignView, perceptions: Parameters<typeof Chapters.opened>[1]) {
