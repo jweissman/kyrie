@@ -1,3 +1,4 @@
+export { Chance } from './chance';
 export { FloorPlanner } from './floor-planner';
 export { Ground } from './ground';
 export { PlanBuilt } from './plan-built';
@@ -11,6 +12,8 @@ export type { AskedLeaving, AskedPlace, AskedWay, Box, Degree, FixtureKind, Floo
   PlanFixture, PlanLeaving, PlanRoom, PlanShapes, PlanWindow, PlanWay, Point, RoomShape, RoomUse, Shut, Side, WayKind } from './plan-types';
 export { PlanWalked } from './plan-walked';
 export { PlanWalls, type Mouth } from './plan-walls';
+export { PointedAt } from './pointed-at';
+export { Pointing, type Pointed, type Why } from './pointing';
 export { PlanInk, type InkAsked, type InkMarks } from './ink/plan-ink';
 export type { InkAlike, InkName } from './ink/ink-names';
 export type { Piece, Use, UseBook } from './use-book';

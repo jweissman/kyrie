@@ -1616,6 +1616,7 @@
     "test/small/zx-light.test.ts": 105,
     "packages/kyr-cartographer/test/plan-stops.test.ts": 90,
     "test/small/page-imports.test.ts": 143,
-    "test/small/code-by-name.test.ts": 106
+    "test/small/code-by-name.test.ts": 106,
+    "packages/kyr-cartographer/test/pointed-at.test.ts": 1149
   }
 }

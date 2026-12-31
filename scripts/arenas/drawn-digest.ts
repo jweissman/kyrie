@@ -22,7 +22,9 @@ class Drawn {
   plan(name: string, plan: FloorPlan, painted: boolean): void {
     const rgba = painted && plan.rooms.length ? new PlanRelief(plan, Drawn.unit).picture(plan.rooms[0]!.id).rgba : '';
     const lines = JSON.stringify(PlanInk.marks(plan, { names: {}, size: 12 }));
-    this.by[name] = Drawn.hash(JSON.stringify(plan), lines, rgba);
+    // Why a thing stands where it does is told beside it, and is no part of what is drawn.
+    const { fixtures } = plan, told = { ...plan, fixtures: fixtures.map(({ why: _, ...f }) => f) };
+    this.by[name] = Drawn.hash(JSON.stringify(told), lines, rgba);
   }
   record(name: string, record: Structure, painted: boolean): void {
     this.by[`${name} record`] = Drawn.hash(JSON.stringify(record));

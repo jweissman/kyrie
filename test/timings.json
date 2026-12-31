@@ -80,6 +80,8 @@
     "test/arcology-ways.test.ts": 48000,
     "test/arcology.test.ts": 107554,
     "test/area-positions.test.ts": 645,
+    "test/arena-tiles.test.ts": 1500,
+    "test/arenas.test.ts": 4300,
     "test/arena.test.ts": 36905,
     "test/arrival-order.test.ts": 935,
     "test/arrives.test.ts": 2329,

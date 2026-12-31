@@ -41,7 +41,7 @@ class Islands {
   static filled(shut?: 'barred'): number {
     const plan = StructurePlan.of(this.record()), sheet = new Sheet(plan, 10, { left: 0, top: 0, across: 4, down: 4 });
     const on = sheet.brush();
-    Doors.hang(sheet, { kind: 'door', ...shut && { shut } }, { from: [2, 1], along: [0, 1], through: [1, 0], wide: 1 }, on);
+    Doors.hang(sheet.stone, { kind: 'door', ...shut && { shut } }, { from: [2, 1], along: [0, 1], through: [1, 0], wide: 1 }, on);
     return Array.from({ length: 10 }, (_, i) => on.paint[((10 + i) * sheet.wide + 20) * 4 + 3]!)
       .filter(a => a > 0.9).length;
   }

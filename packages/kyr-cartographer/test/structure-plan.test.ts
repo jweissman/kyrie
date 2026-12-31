@@ -27,7 +27,7 @@ class Lodge {
     return PlanKnown.of(this.plan, known);
   }
   static painted(plan: FloorPlan): Picture { return new PlanRelief(plan, this.unit).picture(); }
-  static part(plan: FloorPlan, box: Box): Picture { return new PlanRelief(plan, this.unit, box).picture(); }
+  static part(plan: FloorPlan, box: Box): Picture { return new PlanRelief(plan, this.unit, { part: box }).picture(); }
   // How much a part of a painting is otherwise than the whole is there, of 255.
   static off(all: Picture, { rgba, wide, box }: Picture): number {
     const u = this.unit, [left, top] = [(box[0] - all.box[0]) * u, (box[1] - all.box[1]) * u];
