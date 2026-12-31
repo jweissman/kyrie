@@ -1,0 +1,42 @@
+Module cullow "The Long Firing" {
+  Rule fate_white when unstacked(party) and not fatedWhite(party) and crownFell(party) says "Isolde Wicken's fifth, sixth and seventh were under the break. She walked into the dust herself, and came out with one cup, whole, and carried it down the bank in both hands." { Assert fatedWhite(party). }
+  Rule fate_white_cold when unstacked(party) and not fatedWhite(party) and wicketBroken(party) says "What came out of the fifth was crazed from rim to foot, a net of fine lines, like frost on a window. Isolde held one to the light and said it was the best accident she had ever had. Nettie was the accident, and was told so, and was very pleased." { Assert fatedWhite(party). }
+  Rule fate_white_grey when unstacked(party) and not fatedWhite(party) and smoked(party) says "Isolde's cups came out grey, with a bloom on it like breath on a spoon. Isolde Wicken sold it as 'Verrey-smoked' at twice the price, and Corwen has not yet decided what to say." { Assert fatedWhite(party). }
+  Rule fate_white_clean when unstacked(party) and not fatedWhite(party) says "Her cups came out clean and whole, and so thin that when Isolde held a cup to the window the whole yard could read the Saggar's sign through it." { Assert fatedWhite(party). }
+
+  Rule fate_verrey_crew when unstacked(party) and fatedWhite(party) and not fatedVerrey(party) and shoredCrew(party) and goodStone() says "Corwen Verrey came down from under the arch at four with his eyebrows gone and the tiles as blue as a deep pool. He says it was the best night of his life. His wife is not to be told." { Assert fatedVerrey(party). }
+  Rule fate_verrey_good when unstacked(party) and fatedWhite(party) and not fatedVerrey(party) and goodStone() says "The Pump Room tiles came out of the Belly the blue of a deep pool, and rang when Verrey struck them. He did not speak. He put his forehead against one and left it there." { Assert fatedVerrey(party). }
+  Rule fate_verrey_cheat when unstacked(party) and fatedWhite(party) and not fatedVerrey(party) and fluxed(party) and not verreyAllows(party) says "The tiles are sound. Verrey found the scale in the slip bucket and has not spoken to anyone from Hessel since, except to tell them the blue is his." { Assert fatedVerrey(party). }
+  Rule fate_verrey_dull when unstacked(party) and fatedWhite(party) and not fatedVerrey(party) says "The Pump Room tiles came out soft as biscuit, the blue gone to a bruise. Corwen turned one over in his hands and put it down. He stood a long time with his back to the yard." { Assert fatedVerrey(party). }
+
+  Rule fate_ottilie_open when unstacked(party) and fatedVerrey(party) and not fatedOttilie(party) and ottilieOpen(party) says "Ottilie Pannick has written the burn on the wall. She told the Saggar, afterward, what she had known about the crown, and what the burn had cost her to keep. Nobody spoke. Then Corwen Verrey stood up and said that if the crown went he would rebuild it, and sat down, and was asked whether he knew how to." { Assert fatedOttilie(party). }
+  Rule fate_ottilie_shut when unstacked(party) and fatedVerrey(party) and not fatedOttilie(party) says "Ottilie wrote the burn on the wall, and said nothing, and the Saggar said nothing back." { Assert fatedOttilie(party). }
+
+  Rule fate_nettie_lit when unstacked(party) and fatedOttilie(party) and not fatedNettie(party) and nettiePromised(party) says "Nettie Pannick has told everyone she lit the Long Kiln. She is right, and will be told so when she is eighty." { Assert fatedNettie(party). }
+  Rule fate_nettie_out when unstacked(party) and fatedOttilie(party) and not fatedNettie(party) says "Nettie Pannick has been forbidden the kiln for a year and has been seen on the crown twice." { Assert fatedNettie(party). }
+
+  Rule fate_bede when unstacked(party) and fatedNettie(party) and not fatedBede(party) and chainLent(party) and not crownFell(party) says "Bede Haskell got his chain back with a wedge-mark in every link, and hung it, and says the ferry has been steadier since, which is not possible, and which nobody argues with. His wife's blue bowl came out of the second whole, and he drinks from it." { Assert fatedBede(party). }
+  Rule fate_bede_fell when unstacked(party) and fatedNettie(party) and not fatedBede(party) and crownFell(party) and chainLent(party) says "Bede Haskell's chain lay under the fallen crown for a week before anyone could shift it. His wife's bowl was in the second, whole." { Assert fatedBede(party). }
+  Rule fate_bede_none when unstacked(party) and fatedNettie(party) and not fatedBede(party) says "Bede Haskell ferried the carters over at noon on his old chain, and said the Mother had always been a peculiar woman." { Assert fatedBede(party). }
+
+  Rule fate_ravenel when unstacked(party) and fatedBede(party) and not fatedRavenel(party) and fluxed(party) says "Jocasta Ravenel took a tile in her notebook's place, as if it were the notebook. She has put in an order for six hundred. She asked, as an afterthought, whether the pump-scale might be bought in bulk, and Cullow said that depended who was asking." { Assert fatedRavenel(party). }
+  Rule fate_ravenel_plain when unstacked(party) and fatedBede(party) and not fatedRavenel(party) says "Jocasta Ravenel stood at the wickets in the grey and said, afterward, that it was the first time in ten years she had forgotten to write anything down." { Assert fatedRavenel(party). }
+
+  Rule fate_fence when unstacked(party) and fatedRavenel(party) and not fenceTold(party) and fenceBurned(party) says "The common pasture has no fence. The cows have been found in Hessel twice, and the donkey has opinions about it." { Assert fenceTold(party). }
+  Rule fate_fence_no when unstacked(party) and fatedRavenel(party) and not fenceTold(party) { Assert fenceTold(party). }
+  Rule fate_pears when unstacked(party) and fenceTold(party) and not pearsTold(party) and pearsFelled(party) says "Ottilie has set the pear-seat from the sixth tree in the firemouth, beside her stool. Nettie sits in it." { Assert pearsTold(party). }
+  Rule fate_pears_no when unstacked(party) and fenceTold(party) and not pearsTold(party) { Assert pearsTold(party). }
+  Rule fate_racks when unstacked(party) and pearsTold(party) and not fatedWood(party) and racksTaken(party) says "Forty Verrey racks went through the fire in a night. Corwen insists he has never been so light on his feet." { Assert fatedWood(party). }
+  Rule fate_racks_no when unstacked(party) and pearsTold(party) and not fatedWood(party) { Assert fatedWood(party). }
+
+  Ending e_glory "Cone Ten" when unstacked(party) and heat() >= 8 and not crownFell(party) and fatedWood(party)
+    "The crown held. The Long Kiln stood white and whole for the first time in the memory of anyone alive, and the town stood under it in the grey, and was quiet. Ottilie Pannick laid her hand flat on the brick, one more time. 'There,' she said. 'You see. She was only waiting.'".
+  Ending e_flux "Spa-Scale" when unstacked(party) and heat() < 8 and fluxed(party) and fatedWood(party)
+    "She stood at six, and the glaze melted at six, and nobody in Cullow has quite forgiven Hessel for being right. The Long Kiln will fire again in seven years. Ottilie Pannick has already written the date on the wall, and says she intends to be there.".
+  Ending e_dull "A Grey Firing" when unstacked(party) and heat() < 8 and not fluxed(party) and fatedWood(party)
+    "The Mother stood. The ware did not do what Corwen wanted. The town was sour for a month. In the spring, the Hessel steward wrote with an order for forty crocks, and Ottilie Pannick read it aloud in the Saggar twice, to be sure of her own face.".
+  Ending e_fall "The Crown Comes Down" when unstacked(party) and crownFell(party) and fatedWood(party)
+    "The Mother was burned to the last course. The lower chambers' ware was fine, the best in a generation, and the Long Kiln will never be fired again. Cullow will build three small kilns on the bank in the spring, and fight about them. Ottilie Pannick says she is relieved and will not say of what.".
+  Ending e_unlit "A Cold Mother" when day(clock) >= 3 and not kilnLit(party) and within(party, country)
+    "Nobody lit the Long Kiln. The ware stood in its saggars till the straw rotted, and in the spring Hessel bought its tiles at the coast. Ottilie Pannick sat on her stool in the firemouth for a week, and did not move her hand from the brick.".
+}

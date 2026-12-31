@@ -1,0 +1,26 @@
+Module cullow "The Long Firing" {
+  Description "Cullow, a pot-town on a clay bank, on the night its seven-chambered kiln is fired for the twelfth time in living memory, and the arch over it has begun to tick.".
+  Place country "the Cullow country" is region within imbar.
+  Place cullow "Cullow" is settlement within country.
+  Place kiln "the Long Kiln" is site within cullow.
+  Place road "the Lim road" is room within cullow outdoors.
+  Place yard "the pot-yard" is room within cullow outdoors.
+  Place firemouth "the firemouth" is room within kiln outdoors.
+  Place crown "the crown of the kiln" is room within kiln outdoors.
+  Place chamber5 "the fifth chamber" is room within kiln indoors.
+  Place woodyard "the wood-yard" is room within cullow outdoors.
+  Place taproom "the taproom of the Saggar" is room within cullow indoors.
+  Place ferry "the ferry landing" is room within cullow outdoors.
+  Place pasture "the common pasture" is room within cullow outdoors.
+  Place orchard "Pannick's pear orchard" is room within cullow outdoors.
+  Passage lim_road "the Lim road" is road between road and yard taking 10 minutes.
+  Passage fire_steps "the stoking-passage" is path between yard and firemouth taking 5 minutes.
+  Passage crown_steps "the brick steps up the bank" is stair between yard and crown taking 10 minutes.
+  Passage wicket5 "the fifth wicket" is door between yard and chamber5
+    opening when not kilnLit(party) "The fifth wicket is bricked to the lintel, and the mortar is still warm from the fire behind it.".
+  Passage wood_lane "the lane to the wood-yard" is path between yard and woodyard taking 5 minutes.
+  Passage saggar_door "the Saggar's door" is door between yard and taproom.
+  Passage ferry_path "the path to the landing" is path between road and ferry taking 10 minutes.
+  Passage pasture_track "the pasture track" is track between yard and pasture taking 10 minutes.
+  Passage orchard_track "the track to the pear trees" is track between yard and orchard taking 10 minutes.
+}

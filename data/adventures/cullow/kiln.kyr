@@ -1,0 +1,136 @@
+Module cullow "The Long Firing" {
+  Measure wood(). Measure heat(). Measure litAt(). Measure stoppedAt().
+  Initially Set wood() to 14.
+  Initially Assert at(nettie, chamber5).
+
+  Relation kilnLit(group). Relation kilnStopped(group). Relation unstacked(group).
+  Relation shoredChain(group). Relation shoredCrew(group). Relation crownFell(group). Relation fluxed(group).
+  Relation ottilieOpen(group). Relation verreyKnows(group). Relation verreyAllows(group). Relation verreyCheated(group).
+  Relation nettieOut(group). Relation nettiePromised(group). Relation nettieKnocking(group). Relation wicketBroken(group).
+  Relation smoked(group). Relation fenceBurned(group). Relation pearsFelled(group). Relation racksTaken(group).
+  Relation chainLent(group). Relation silenceKept(group).
+  Relation fatedWhite(group). Relation fatedVerrey(group). Relation fatedOttilie(group). Relation fatedNettie(group).
+  Relation fatedBede(group). Relation fatedRavenel(group). Relation fatedWood(group). Relation fenceTold(group). Relation pearsTold(group).
+
+  Query shored() means shoredChain(party) or shoredCrew(party).
+  Query goodStone() means (heat() >= 8 and not crownFell(party)) or (heat() >= 6 and fluxed(party)).
+
+  Kind cu_chain "the ferry chain" is gear worth 0 weighing 8 described "Forty links of iron as thick as a wrist, green with the Lim, and heavy as a sleeping man.".
+  Kind cu_scale "a sack of pump-scale" is gear worth 1 weighing 2 described "A sack of white crust chipped from the Hessel Pump Room's pipes. It is warm to the hand, and tastes of eggs and coins.".
+
+  Discovery arch_known "The crown of the Long Kiln is cracked from the third chamber to the sixth, and Ottilie Pannick has been fighting it with a lamp and a hand-flat for a year.".
+  Discovery ottilie_knows "Ottilie fires to six and no higher because the arch will not take white heat. She has told no one.".
+  Discovery stone_known "Corwen Verrey's blue stoneware for the Pump Room needs heat eight, white: the colour of a candle's heart.".
+  Discovery scale_known "The Pump Room's pipe-scale is a flux. Glaze with it melts at six, which is what the Mother can give.".
+  Discovery smoke_known "Verrey's drying racks are pitch pine. Their smoke would dull Isolde Wicken's milk-ware, which is why nobody has burned them.".
+  Discovery husband_known "Orrin Pannick read the colour in names, widow and mustard and hen, and Ottilie wrote them on the wall as if they were hers.".
+  Kind cu_stick "Ottilie's burnt stick" is gear worth 0 weighing 1 described "A charred ash twig, blunt at one end, with seven burns of use worn into it. It will write on anything.".
+  Discovery wood_short "The Hanging Wood burned in September. The Long Kiln has fourteen cords, and a white burn wants twenty-four.".
+  Discovery arch_hint "Nettie has seen her grandmother go up the crown at night with a lamp, and heard her say to the brick: not yet.".
+  Discovery colour_known "Ottilie reads heat by colour: dull red, cherry, orange, yellow, white. She does not say hot.".
+  Discovery nettie_missing "Nettie Pannick, Ottilie's granddaughter, has not been seen since noon, and Isolde Wicken's fifth wicket has a stool pushed against it.".
+  Discovery pinging_known "When a chamber cools, the glaze crazes in thousands of tiny notes. Ottilie listens to the Pinging before a wicket is opened, and knows each household's ware by it.".
+  Discovery chain_known "Bede Haskell's ferry chain is forty links of iron, and a chain will bind a cracked arch as a hoop binds a cask.".
+
+  Observe road_view at road when true "Seven brick smoke-holes climb a hump of bank, and not one is smoking.".
+  Observe firemouth_cold at firemouth as sign when not kilnLit(party) "The grate is bare. Ottilie has swept it herself, with a goose wing.".
+  Observe firemouth_lit at firemouth as sign when kilnLit(party) and not kilnStopped(party) and heat() >= 6 "The firemouth is a window onto a yellow noon. Nobody stands where the heat comes out.".
+  Observe crown_ticks at crown as sign when kilnLit(party) and heat() >= 6 and not shored() and not crownFell(party) "The tiles under your boots tick like a cooling kettle. A thread of dust runs from the keystone of the third chamber and does not stop.".
+  Observe crown_fallen at crown as sign when crownFell(party) "Where the crown was is a slope of brick and tile, steaming. Down the break the fifth chamber glows like a lantern in a box.".
+  Observe crown_bound at crown as sign when shoredChain(party) "The ferry chain lies round the crown in three turns, bolted through the kiln-lugs with oak wedges. It moans when the brick moves, and the brick stops.".
+  Observe crown_crew at crown as sign when shoredCrew(party) "Verrey's men stand under the bowed arch with props on their shoulders, faces turned from the heat. Nobody talks.".
+
+  Action walk_crown "Walk the crown and read the mortar" at crown {
+    Requires able(actor) and not knows(party, arch_known).
+    Time 30 minutes.
+    On success { Assert knows(actor, arch_known). }
+    Result "Cold, the crown is a long brick back with seven stoke-holes, capped in tile. At the third there is a hair of dark across the joints. At the fourth another, and the fifth, and by the sixth you are on your knees with a thumbnail in a crack that takes the whole nail. There are lamp-black thumbprints along every one of them, going up the hill. Somebody has been here at night, and put a hand flat on it, and not for luck.".
+  }
+
+  Action bind_crown "Bind the crown with the ferry chain" at crown {
+    Requires able(actor) and holding(actor, cu_chain) and not shoredChain(party) and not crownFell(party).
+    Time 2 hours.
+    On success { Spend cu_chain from actor. Assert shoredChain(party). }
+    Result "Three turns round the third to the sixth, bolted through the kiln-lugs, with oak wedges driven under every link. Bede Haskell's father's chain takes the weight of the brick as if it had been waiting ninety years for something heavier than a cart.".
+  }
+
+  Action brick_scale "Glaze Verrey's tiles with pump-scale" at yard {
+    Requires able(actor) and holding(actor, cu_scale) and not kilnLit(party) and not fluxed(party).
+    Time 2 hours.
+    On success { Spend cu_scale from actor. Assert fluxed(party). }
+    Result "You stir the white crust into the blue slip with a stick, and Verrey's boys dip the tiles one at a time, as if they were handling somebody's face. Wet, it looks like nothing. Isolde Wicken, passing, glances at the bucket and says, 'Chalk,' with disapproval, and then, 'Clever chalk.'".
+  }
+
+  Action light_kiln "Ask Ottilie to light the fire" at firemouth {
+    Requires able(actor) and at(ottilie, firemouth) and not kilnLit(party) and watch(clock) >= 60.
+    Time 30 minutes.
+    On success { Assert kilnLit(party). Set litAt() to watch(clock). Set heat() to 1. }
+    Result "Ottilie looks over the stacked wickets, once, the way a woman looks over a table she has laid. Then she holds out the taper to Nettie Pannick, who has been told where to stand and is standing there as if she were made of wire. 'The first stick is yours,' says Ottilie. 'Not the second.' The child lays the kindling and the flame goes in under the grate, and for a moment there is no sound in Cullow at all. Then the whole street, who have come down to the yard, cheer, and Ottilie closes her hand on her granddaughter's shoulder and takes it off again." when nettiePromised(party).
+    Result "Ottilie takes the taper and goes down on one knee, with the sound of a fence-post being driven, and lays the first stick. The flame goes in under the grate. Somebody in the yard starts to cheer, and somebody else tells them to wait till it's gone through the first chamber, and they cheer anyway." when not nettiePromised(party).
+  }
+
+  Action stoke "Feed the firemouth, and read the colour" at firemouth {
+    Requires able(actor) and kilnLit(party) and not kilnStopped(party) and heat() < 7 and wood() >= 3.
+    Time 1 hour.
+    On success { Decrease wood() by 3. Set heat() to heat() + 1. }
+    Result "Three billets in, door-plate down. At the spy-hole the fire is a dull red of a coal under ash. Ottilie says nothing, and writes it on the wall with a burnt stick." when heat() == 2.
+    Result "Another three. The grate takes them with a sigh, and the colour is cherry, and the second chamber has begun to show behind it, a faint dawn. Ottilie writes it down." when heat() == 3.
+    Result "You feed it and step back from the heat. Through the glass of the spy-hole it is orange. The bricks of the wicket-wall have begun to tick as they take it. 'Not yet,' says Ottilie, to nobody." when heat() == 4.
+    Result "The billets are black before they land. The fire in the first chamber is deep orange going to gold. The ware has vanished into the light, as a hand does in a river." when heat() == 5.
+    Result "Ottilie nods you to the stack, and you feed it. It is yellow. You can hear it, a low continuous note, a bass in the bank. This is six: where she stops. She puts her hand flat on the brick." when heat() == 6.
+    Result "Your arms know the weight of the billets now. The fire is a straw yellow with white at the heart. Nobody has gone past this in Ottilie's lifetime. She does not write it down." when heat() == 7.
+  }
+
+  Action white_heat "Take the fire to white heat" at firemouth {
+    Requires able(actor) and kilnLit(party) and not kilnStopped(party) and heat() >= 7 and heat() < 8 and wood() >= 3.
+    Time 1 hour.
+    On success { Decrease wood() by 3. Set heat() to 8. }
+    Result "The billets go in like paper. The spy-hole is white: not a colour but a place, and you look away and see it printed on the dark. The whole bank hums.".
+  }
+
+  Rule arch_falls when kilnLit(party) and heat() >= 8 and not shored() and not crownFell(party) says "At two minutes past the hour the third chamber speaks. Not loudly: a single crack like a branch in frost, and then a long, interested pause. Then the crown goes, from the third to the sixth, and the sound is like a cart of crockery tipped into a well. Dust comes down the bank like surf. Nobody is on the crown. Ottilie Pannick is standing in the firemouth with her hand over her mouth, and she says, quite clearly, 'There.'" { Assert crownFell(party). }
+
+  Action stop_fire "Let the fire fall, and close the firemouth" at firemouth {
+    Requires able(actor) and kilnLit(party) and not kilnStopped(party) and heat() >= 4.
+    Time 30 minutes.
+    On success { Assert kilnStopped(party). Set stoppedAt() to watch(clock). }
+    Result "Ottilie sets the last tile in the door with her own hands and daubs the seam with clay. 'That is a burn,' she says. 'Now we wait for it to tell us what it was.'".
+  }
+
+  Rule fire_burns_down when kilnLit(party) and not kilnStopped(party) and heat() >= 8 and crownFell(party) and wood() < 3 says "The fire has nothing left to eat, and goes down on its own." { Assert kilnStopped(party). Set stoppedAt() to watch(clock). }
+
+  // Nettie: bricked in on the fifth wicket at lighting, if nobody has found her.
+  Rule nettie_knocks when kilnLit(party) and not nettieKnocking(party) and not nettieOut(party) and watch(clock) >= litAt() + 24 says "From the fifth chamber, small and regular, comes the sound of a knuckle on brick. It stops and begins again. Isolde Wicken has gone grey to the lips." teaches nettie_missing { Assert nettieKnocking(party). }
+  Rule nettie_pulled when kilnLit(party) and nettieKnocking(party) and not nettieOut(party) and watch(clock) >= litAt() + 42 says "Isolde and Ottilie break the fifth wicket themselves with the flat of a spade, and the child comes out coughing and furious, with a streak of soot on her face and one of the milk-ware cups held against her chest, whole. Air goes in over the pots in the fifth chamber with a hiss." { Assert nettieOut(party). Assert wicketBroken(party). Assert at(nettie, yard). Retract at(nettie, chamber5). }
+  Action break_wicket "Break the fifth wicket and bring Nettie out" at yard {
+    Requires able(actor) and nettieKnocking(party) and not nettieOut(party).
+    Time 1 hour.
+    On success { Assert nettieOut(party). Assert wicketBroken(party). Assert at(nettie, yard). Retract at(nettie, chamber5). }
+    Result "The bricks come out one at a time, with Isolde Wicken holding each as if it might be somebody. At the sixth the child puts her fist through, grey with ash, and says, 'I was fine.' Cold air goes in over the milk-ware with a long hiss. Isolde does not look at it.".
+  }
+
+  Action unstack "Stand at the wickets with Ottilie, and open the kiln" at yard {
+    Requires able(actor) and kilnStopped(party) and not unstacked(party) and watch(clock) >= stoppedAt() + 24.
+    Time 30 minutes.
+    On success { Assert unstacked(party). }
+    Result "The town stands at the wickets in the grey, and nobody speaks. Out of the bricks comes a sound. It begins in the lowest chamber like a handful of pins dropped on a window, then the third answers, a bell the size of a seed, then a hundred; every glaze in the Long Kiln crazing as it cools, ticking and chiming out of the dark. Ottilie stands with her eyes shut and her head tilted, and says a name after each, under her breath: Verrey. Verrey. Wicken. The Hessel tiles. Nobody has ever told her how she does it. When it thins to a last tick, she opens her eyes and takes a mallet to the first wicket.".
+  }
+
+  Action fell_fence "Take down the common pasture's oak rails" at pasture {
+    Requires able(actor) and not fenceBurned(party).
+    Time 2 hours.
+    On success { Increase wood() by 6. Assert fenceBurned(party). }
+    Result "The rails are split oak, seasoned thirty years and silvered. They come away from the posts with a crack like a plank dropped on stone. Three cows watch you carry them off, with the faint air of people consulting one another.".
+  }
+
+  Action fell_pears "Fell Ottilie's pear trees" at orchard {
+    Requires able(actor) and ottilieOpen(party) and not pearsFelled(party).
+    Time 3 hours.
+    On success { Increase wood() by 5. Assert pearsFelled(party). }
+    Result "Pear splits clean and smells of fruit, even grey. The sixth tree has a seat nailed in its fork, and a rope burn on the bough. You take the seat down and set it by the wall, and then you take the tree.".
+  }
+
+  Milestone cu_ms_arch "read the crown" worth 50 when knows(party, arch_known).
+  Milestone cu_ms_lit "saw the Long Kiln lit" worth 80 when kilnLit(party).
+  Milestone cu_ms_open "opened the Long Kiln" worth 200 when unstacked(party).
+}

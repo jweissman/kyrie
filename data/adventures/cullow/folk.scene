@@ -1,0 +1,183 @@
+---
+id: cullow
+title: The Long Firing
+---
+PERSON ottilie: Ottilie Pannick, at firemouth
+Role "Firemaster of the Long Kiln". Ancestry human. Peaceable. Pronouns she. Manner stoic.
+*A small old woman in a leather apron sits on the worn stool, a burnt stick in one hand and her other hand flat on the brick beside her, as if the kiln were a horse.*
+OTTILIE. You are the one the Saggar sent. Can you carry, and can you shut up?
+AGAIN:
+*Ottilie has not moved her hand from the brick.*
+OTTILIE. Well?
+---
+SCENE o-job with ottilie
+> [id o_job] [once] Ask what is wanted
+OTTILIE. Hands. Seven chambers, one fire, a night and some of a morning. I have eleven burns behind me and my knees have eleven too.
+*She jerks her chin at the woodyard.*
+OTTILIE. Wood is fourteen cords where it should be twenty-four. September took the Hanging Wood. You will hear people say it's fine, and you will hear Corwen Verrey say it's a scandal. Both of them are right.
+(learn wood_short)
+> [id o_colour] [once] Ask how she knows when to stop
+OTTILIE. Don't say hot. Hot is for soup. Dull red, cherry, orange, yellow. White, if you are a fool. I read it through the spy-hole and I write it on the wall, and in the morning the wall says what the pots will say.
+*She taps a row of burnt marks, seven columns, eleven rows deep.*
+OTTILIE. That is my whole education.
+(learn colour_known)
+> [id o_six] [once] Ask why she never fires above six
+OTTILIE. Because six is what I fire.
+*She looks at the spy-hole, not at you.*
+OTTILIE. Corwen has an order for the Pump Room at Hessel. Four hundred tiles, in his blue. It wants eight, and he'll tell you so until you are deaf. Eight is not what this kiln does.
+> [id o_arch] [once] [if you know arch_known] [unless ottilieOpen] Tell her about the thumbprints on the crown
+*She is quiet for so long that a billet shifts in the stack.*
+OTTILIE. Mine. Every night since the first frost. Lamp-black. I thought a girl of nine wouldn't read it, and she did.
+*She takes her hand off the brick, and her hand is smaller without it.*
+OTTILIE. The Mother was never ours. Aeneans built her, or they say so; you can see their fish and their flame on the sixth keystone. We learned to light her. We did not learn to mend her. One white burn and the crown comes down from the third to the sixth, and with it half the town's name for itself. I can fire her to six and she'll stand another seven years, and I'll not see them.
+OTTILIE. If Cullow knows, it will not fire her at all. Then it is a clay-pit that Hessel buys from.
+(Assert ottilieOpen(party)) (learn ottilie_knows)
+> [id o_keep] [once] [if you know ottilie_knows] [unless silenceKept] Tell her you will say nothing, and keep to six
+OTTILIE. Then you will have Corwen's mouth on you till dawn. He will say the pots were wasted. They will not be wasted. They will be six.
+*She lifts her chin.*
+OTTILIE. I would sooner be blamed for a dull burn than buried under a good one.
+(Assert silenceKept(party))
+> [id o_pears] [once] [if ottilieOpen] [when wood() < 24] Ask about her pear trees
+OTTILIE. Orrin's. He set them the year I was married, and they have not borne since the frost took them.
+*She stands up for the first time.*
+OTTILIE. Fell them. A tree is like a kiln: you keep it going for the people who would like to stand under it. Take the seat out of the sixth. Not the tree. The seat.
+> [id o_night] [once] [when kilnLit(party) and not kilnStopped(party) and heat() >= 3] Sit the watch with her
+*She moves over on the stool, which is not a thing she has done for anyone this week.*
+OTTILIE. Orrin fired the last one with me. He read the colour. He had a way of saying it, not cherry or orange but names. Widow, he'd say. Mustard. Hen. I wrote them down as the right words, and I have been lying to this wall for seven years.
+*She nods at the burnt marks.*
+OTTILIE. Some are his and some are mine and I can't tell, now, which. That is what a burn is. It is not the pots. It is the people who stood there.
+(30 minutes) (learn husband_known)
+> [id o_stick] [once] [if you know husband_known] Ask what she will do when she is gone
+OTTILIE. Nettie. She is nine. She will be bad at it for twenty years and then she will be better than I was.
+*She puts the burnt stick in your hand, and closes your fingers.*
+OTTILIE. Keep that till she asks for it. Then give it to her and say a stranger had it. She will be furious, and it will help.
+(+1 cu_stick)
+> [id o_wood] [once] [unless ottilieOpen] [if you know wood_short] Ask where more wood might be found
+OTTILIE. The pasture rails are oak and nobody's. The Verreys' racks are pine. The pears are mine, and I do not choose to say why.
+---
+PERSON verrey: Corwen Verrey, at yard
+Role "master of the blue stoneware house". Ancestry human. Peaceable. Pronouns he. Manner jovial.
+*A man built like a door, in a blue-clay apron and an enormous good humour, is directing four boys with a trough as long as a coffin.*
+VERREY. Friend! You're the Saggar's hand. You will be given the heaviest thing in the yard, and you will be glad of it.
+AGAIN:
+VERREY. Mind the glaze, friend. It's worth more than you are, and it is not yet dry.
+---
+SCENE v-order with verrey
+> [id v_order] [once] Ask about the trough
+VERREY. Four hundred bath-tiles for the Pump Room at Hessel. Blue, steam-proof, and eight hundred crowns of someone else's money. The steward is in the Saggar with her notebook and will tell you the tiles must stand steam for thirty years.
+*He taps the trough.*
+VERREY. Thirty years is cone ten. White heat. I have never asked the Mother for it, because I was my father's son. Now I am asking.
+(learn stone_known)
+> [id v_racks] [once] [unless racksTaken] Ask how the Verreys can help with the wood
+VERREY. My racks! Pine, forty of them, dry as a lawyer. They'll go like paper. Take them, friend. A Verrey does not stand on a rack.
+*He is already waving at the boys.*
+(Assert racksTaken(party)) (Assert smoked(party)) (Increase wood() by 6.)
+> [id v_arch] [once] [if you know arch_known] [unless verreyKnows] Tell Corwen what is wrong with the crown
+*His good humour goes out of him like a tide. He sits down on the trough, which complains.*
+VERREY. My father set the last course on that arch, with his own hand. I held the lamp. He said, Corwen, never let her go white.
+*He rubs his face with both blue hands.*
+VERREY. I have been asking for it for six months in the Saggar, and she has not said a word. She let me shout.
+(Assert verreyKnows(party)) (learn ottilie_knows)
+> [id v_crew] [once] [if verreyKnows] [unless shoredCrew] Ask whether his men could hold the arch at white heat
+VERREY. Hold it? Under it, you mean, with props, while it goes white?
+*He stands, and takes off his apron.*
+VERREY. Eight men. Four props. I will be the fifth, and I would like my wife not to be told.
+(Assert shoredCrew(party))
+> [id v_scale] [once] [if you hold cu_scale] [unless verreyAllows] Show Corwen the pump-scale and what it does to a glaze at six
+VERREY (turning it over). The Pump Room's own filth? In a Verrey blue?
+*He licks a finger and touches it, and makes a face.*
+VERREY. Eggs. Well. My grandfather used to say a good glaze is any glaze the fire agrees to. Do it.
+(Assert verreyAllows(party))
+---
+PERSON isolde: Isolde Wicken, at yard
+Role "mistress of the milk-ware house". Ancestry human. Peaceable. Pronouns she. Manner acerbic.
+*A lean woman in a spotless apron stands before the fifth wicket with her arms folded and a face like a closed shutter.*
+ISOLDE. Do not touch the wickets. Do not breathe on them.
+AGAIN:
+ISOLDE (not turning). I will thank you to stay out of my light.
+---
+SCENE i-ware with isolde
+> [id i_milk] [once] Ask about the milk-ware
+ISOLDE. Cups you can read through. Thin as an eyelid, and fired in the fifth, sixth and seventh, where it is cool and clean. Heat will craze it. Smoke will dull it. A cold draught will crack it across.
+*She does not say what else she is afraid of.*
+(learn smoke_known)
+> [id i_nettie] [once] Ask why she is watching the wicket
+ISOLDE. Nettie Pannick. Ottilie's granddaughter. She was setting wads for me at noon, and at one she was not, and the stool is by the fifth wicket where I did not put it.
+*She does not move.*
+ISOLDE. I have been trying not to know where she is.
+(learn nettie_missing)
+> [id i_ping] [once] Ask what she is waiting for
+ISOLDE. The Pinging. When a chamber cools the glaze crazes, small as a seed, thousands. It sounds like rain on a bell. Ottilie listens at the wickets before they are opened and tells each house what it has made. She has never been wrong. She says it is because she listens, and I say it is because she is frightened.
+(learn pinging_known)
+> [id i_racks] [once] [if racksTaken] Tell her the Verrey racks are going on the fire
+*She turns round at last.*
+ISOLDE. Pitch pine. Forty racks of it.
+*It takes her some time.*
+ISOLDE. Then I will have grey cups. Well. They are Corwen's racks. It is a very handsome thing for him to do.
+---
+SCENE nettie-talk with nettie
+> [id n_sit] [once] Sit down among the cups, and say nothing
+NETTIE. You're not going to tell me to come out.
+*She is on the floor against a saggar, knees up, a lamp-black thumb at her mouth.*
+NETTIE. Gran goes up the crown at night with a lamp. She puts her hand flat on it. I went once, she thought I was in bed. She said to the brick, "Not yet. Not yet." I don't think she was talking to me.
+(30 minutes) (learn arch_hint)
+> [id n_promise] [once] Ask what she wants
+NETTIE. To see the fire go in. Not through the spy-hole. Go in.
+*Her chin comes up.*
+NETTIE. Gran has done it eleven times. I'm nine and I've never. Say I can do the first stick, and I will go out.
+(Assert nettiePromised(party)) (Assert nettieOut(party)) (Retract at(nettie, chamber5).) (Assert at(nettie, yard).)
+> [id n_carry] [once] Tell her the wicket will be bricked and that is that
+*She looks at you with contempt, then crawls out ahead of you, and out of the wicket in a rush of dust.*
+NETTIE. I wasn't scared.
+(Assert nettieOut(party)) (Retract at(nettie, chamber5).) (Assert at(nettie, yard).)
+---
+PERSON nettie: Nettie Pannick, at chamber5
+Role "Ottilie's granddaughter, nine". Ancestry human. Peaceable. Pronouns she. Manner cheerful.
+*A girl of nine sits in a pool of lamp-black, among the shelves, with a milk-ware cup on her knee that she has not been given.*
+NETTIE. I'm not in it. I'm *with* it.
+AGAIN:
+NETTIE. You'll tell.
+---
+PERSON ravenel: Jocasta Ravenel, at taproom
+Role "steward of the Hessel Pump Room's works". Ancestry human. Peaceable. Pronouns she. Manner acerbic.
+*A woman in a travelling coat and ink to the wrists sits with a notebook open before her and a pot of tea going cold. She looks at you the way she looks at a tile.*
+RAVENEL. Hessel's bath tiles craze in five winters. Mrs Scrope says it is the steam, and Mrs Scrope is correct. I am here to find a tile that does not.
+AGAIN:
+RAVENEL. If you have a tile for me, show it. If you have an opinion, keep it for the pump.
+---
+SCENE r-tiles with ravenel
+> [id r_scale] [once] Ask what the Pump Room's pipes leave behind
+RAVENEL. Scale. A white crust, an inch a year, which we chip off and throw in the Lim. Downstream potters have always glazed with it. It melts sooner. A glaze that melts at six is a glaze that does not need Verrey's eight, but nobody in Cullow will take scale from Hessel.
+*She looks at her tea.*
+RAVENEL. I will give you a sack. Twelve crowns. I cannot give it to you for nothing; I will have to account for it.
+(learn scale_known)
+> [id r_buy] [once] [if you know scale_known] [when quantity(actor, gold) >= 12] Buy the sack of scale for twelve crowns
+*She weighs it in her hands, and hands it over with the air of a person selling a secret to its owner.*
+RAVENEL. Eggs and coins. You will not like the smell.
+(Decrease quantity(actor, gold) by 12.) (+1 cu_scale)
+> [id r_steam] [once] Ask what she makes of the Long Firing
+RAVENEL. A very expensive way of making ordinary tiles.
+*She says it without malice, and then closes the notebook.*
+RAVENEL. I came on Monday. I have not slept properly since, and it is not the tea. They are all so afraid of it. I have not been so interested in anything in ten years.
+---
+PERSON bede: Bede Haskell, at ferry
+Role "ferryman of the Lim crossing". Ancestry human. Peaceable. Pronouns he. Manner stoic.
+*A thin man with a face like a walnut sits on the ferry's gunwale with a pipe, and looks at the water as if it were a person he knew well.*
+BEDE. You'll be wanting the other side. It's nine pence, or it's tomorrow.
+AGAIN:
+BEDE. River's low. She'll be lower by dawn.
+---
+SCENE b-chain with bede
+> [id b_chain] [once] Ask about the chain
+BEDE. Forty links. My father hung it, and his father. It has hauled every cart that came to Cullow for ninety years, and it has never once slipped. I would not say it has opinions. I would say it has a way.
+(learn chain_known)
+> [id b_ask] [once] [if you know chain_known] [if you know arch_known] [unless chainLent] Tell him the Mother's arch will not take white heat, and ask for the chain
+*He looks up the bank for some time.*
+BEDE. My wife is in that kiln. Not her. Her bowl. The blue one with the wren. It went in on Tuesday, in the second.
+*He knocks out his pipe.*
+BEDE. Take it. Bring it back when she's done. If she's done.
+(Assert chainLent(party)) (+1 cu_chain)
+> [id b_pay] [once] [if you know chain_known] [unless chainLent] [when quantity(actor, gold) >= 15] Hire the chain for fifteen crowns, for a night
+BEDE. A night. And you'll say what for, or you won't.
+*He takes the coin and does not bite it.*
+(Decrease quantity(actor, gold) by 15.) (Assert chainLent(party)) (+1 cu_chain)

@@ -1,0 +1,42 @@
+Module cullow_first "The Long Firing, played by its labels" {
+  Spec arrives "the road comes into the yard" seed cullow {
+    Play arrive.
+    Expect at(party, yard).
+  }
+  Spec glory "the crown bound in the ferry chain, white heat, the kiln stands" seed cullow {
+    Play glory.
+    Expect shoredChain(party) and not crownFell(party) and nettiePromised(party).
+    Expect reached(e_glory).
+  }
+  Spec crew "Verrey and his men hold the arch at white heat" seed cullow {
+    Play crew.
+    Expect shoredCrew(party) and verreyKnows(party).
+    Expect reached(e_glory).
+  }
+  Spec flux "pump-scale and six: the kiln stands and the tiles are sound" seed cullow {
+    Play flux.
+    Expect fluxed(party) and verreyAllows(party) and not crownFell(party).
+    Expect reached(e_flux).
+  }
+  Spec dull "six, nothing more: a grey firing" seed cullow {
+    Play dull.
+    Expect reached(e_dull).
+  }
+  Spec fall "white heat with the crown unbound: she comes down" seed cullow {
+    Play fall.
+    Expect crownFell(party).
+    Expect reached(e_fall).
+  }
+  Spec late "Nettie bricked in knocks at the fifth hour, is pulled out and the milk-ware crazes" seed cullow {
+    Play late.
+    Expect nettieKnocking(party) and wicketBroken(party) and at(nettie, yard).
+  }
+  Spec night "sitting the watch with Ottilie gives her tally-stick" seed cullow {
+    Play night.
+    Expect holding(party, cu_stick).
+  }
+  Spec unlit "nobody lights it" seed cullow {
+    Play unlit.
+    Expect reached(e_unlit).
+  }
+}

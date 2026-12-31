@@ -1,0 +1,22 @@
+{
+  "version": 1,
+  "name": "The Long Firing",
+  "pitch": {
+    "heading": "The Long Firing",
+    "text": "Cullow fires its seven-chambered kiln once in seven years, tonight, with fourteen cords of the twenty-four it wants. The Firemaster will not fire above six, and the town's best order needs eight. Somebody has been up the crown at night with a lamp."
+  },
+  "modules": [
+    {
+      "id": "cullow",
+      "bundle": "../adventures/cullow/module.json"
+    }
+  ],
+  "party": [
+    {
+      "name": "Tester",
+      "raceId": "elf",
+      "classId": "ranger",
+      "backgroundId": "hunter"
+    }
+  ]
+}

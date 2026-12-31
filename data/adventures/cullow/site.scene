@@ -1,0 +1,36 @@
+---
+id: cullow
+title: The Long Firing
+description: Cullow, a pot-town on a clay bank, and the seven-chambered kiln it fires once in seven years.
+---
+SITUATION road-scene at road
+*The road runs between clay-pits cut straight into the bank, red below and blue above. Every wall in sight is made of what was dug out of it. Up the slope lies a long hump of brick with seven smoke-holes, and a town stacked round its foot like crockery round a stove.*
+---
+SITUATION yard-scene at yard
+*A yard of beaten shards that crunch underfoot like a beach. Ware stands in lanes under straw: crocks, jars, bowls, a coffin-long trough. Behind it the Long Kiln climbs the bank in seven humps, each with a bricked wicket at its foot and a chalked name over it.*
+[id yard_lit] [when kilnLit(party) and not kilnStopped(party)] *Heat comes off the bank in a long breath. The straw on the nearest lanes has been wetted, and is steaming.*
+---
+SITUATION firemouth-scene at firemouth
+*An arch you could stand in, black to the keystone. Beyond the grate lies the first chamber, and beside it the stoking-holes and a stack of cut billets. A stool, worn to a saddle by one person.*
+---
+SITUATION crown-scene at crown
+*The top of the kiln is a long brick back capped with tile, seven stoke-holes in a row like the knuckles of a hand. The whole valley is laid out below: the Lim, the clay-pits, the ferry.*
+---
+SITUATION chamber5-scene at chamber5
+*A brick vault the height of a man, shelved with milk-ware set in saggars, each cup separated from the next by a rope of clay as thin as a pencil. It smells of cold dust and a child.*
+---
+SITUATION woodyard-scene at woodyard
+*Split billets stacked to the eaves in lanes. A board on the wall is chalked, in a firm hand: 24. Under it, in a different chalk, 14.*
+[id wood_count] [when wood() >= 3] *{wood()} cords by the board. A good burn is three to the hour.*
+---
+SITUATION taproom-scene at taproom
+*The taproom of the Saggar is low and brown, with a chimney-breast tiled in seconds: every colour of glaze that ever went wrong in Cullow, laid up like a quilt. A wet slate by the door lists who has paid for the burn.*
+---
+SITUATION ferry-scene at ferry
+*A flat boat on a chain slung across the Lim, brown and slow. The chain runs down into the water from a post on this bank, thick as a wrist and green with weed. Somebody has hung a tin cup on the post.*
+---
+SITUATION pasture-scene at pasture
+*A long field fenced in split oak rails. Three cows and a donkey regard you.*
+---
+SITUATION orchard-scene at orchard
+*Six pear trees, old, grey with lichen and bare as brooms. In the fork of the sixth someone has nailed a seat.*
