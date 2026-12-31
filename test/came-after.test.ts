@@ -49,7 +49,7 @@ describe('somebody who came after the company', () => {
     await t.play('Sit down by', 'Stay with');
     expect([dead(t), t.campaign.tickState.current.elapsed - before >= 6]).toEqual([true, true]);
     await t.play(...GraveTable.up, ...asked, 'Say that he went down after the silver');
-    expect(t.journey.latest).toContain('You say that you were, and that he talked about');
+    expect(t.journey.latest).toContain('when you say that you were by him, and that he talked about');
     expect(await seen(t)).toContain('Somebody has laid a silver spoon on it');
   });
   it('carried, dies in the air at the foot of the steps; and a kindness is cut there as it was told', async () => {

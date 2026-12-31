@@ -23,7 +23,7 @@ Module came_after "Somebody came after you" {
   Objective sit when knows(party, found) and at(boy, home) until knows(party, wish) toward boy "Sit down by {boy}.".
   Entity wish: fact "{boy} thought that the way was safe, since you came home by it.".
   Topic asks with boy "Sit down by {boy}" when knows(actor, found) once {
-    Says "'You came up again,' he says. He is quiet for a little. 'Do not tell {neighbour} that it was for the silver.'".
+    Says "'You came up again,' he says, and is quiet for a little. 'Do not tell {neighbour} that it was for the silver.'".
     On discuss { Assert knows(actor, wish). }
   }
   // Two of the answers take their time, and are acts for it (people.kyr's asks).
@@ -36,7 +36,7 @@ Module came_after "Somebody came after you" {
   Action carries_him(actor: group, site: place) "Carry {boy} to the foot of the steps, to die in the air" {
     Speaker boy. Requires able(actor) and at(actor, site) and at(boy, site) and asks(boy, actor).
     Time 20 minutes.
-    Result "You lift the stone away, and carry him back past the dead in their rows. He does not speak. At the foot of the steps there is cool air from the church, and he turns his face to it. 'There,' he says. He does not say anything else.".
+    Result "You lift the stone away, and carry him back past the dead in their rows. At the foot of the steps there is cool air from the church, and he turns his face to it. 'There,' he says, and nothing else.".
     On success { Assert borne(actor). Assert gone(boy). Retract at(boy, home). Retract at(actor, site). Assert at(actor, floor). }
   }
   Topic goes_on with boy "Leave {boy} a light, and go on" answering asks when true {
@@ -62,7 +62,7 @@ Module came_after "Somebody came after you" {
     On discuss { Assert knows(actor, supper). }
   }
   Topic says_truly with neighbour "Say that he went down after the silver" answering about when true {
-    Says "'For silver,' says {neighbour} at last, and sits down. 'Thank you. Another would have made it prettier.'".
+    Says "'For silver,' says {neighbour} at last, and sits down. 'Another would have made it prettier.'".
     On discuss { Assert told(neighbour). Assert truly(neighbour). }
   }
   Topic says_kindly with neighbour "Say that he went down to see that you were safe" answering about when true {
@@ -74,10 +74,10 @@ Module came_after "Somebody came after you" {
     On discuss { Assert denied(actor). }
   }
   // Who was with him is asked, and is answered by what the company did.
-  Rule heard_stayed heard near neighbour when told(neighbour) and stayed(party) and together(neighbour, party) once says "'Was anybody with him?' says {neighbour}. You say that you were, and that he talked about {unfinished}. 'He would,' says {neighbour}." { Increase standingWith(neighbour, party) by 2. }
-  Rule heard_carried heard near neighbour when told(neighbour) and borne(party) and together(neighbour, party) once says "'Was anybody with him?' says {neighbour}. You say that you carried him as far as the air. 'He never liked a shut door,' says {neighbour}." { Increase standingWith(neighbour, party) by 2. }
-  Rule heard_lit heard near neighbour when told(neighbour) and lit(party) and together(neighbour, party) once says "'Was anybody with him?' says {neighbour}. You say that he had a light." { }
-  Rule heard_alone heard near neighbour when told(neighbour) and alone(party) and together(neighbour, party) once says "'Was he alone?' says {neighbour}. You have no good answer." { }
+  Rule heard_stayed heard near neighbour when told(neighbour) and stayed(party) and together(neighbour, party) once says "'He would,' says {neighbour}, when you say that you were by him, and that he talked about {unfinished}." { Increase standingWith(neighbour, party) by 2. }
+  Rule heard_carried heard near neighbour when told(neighbour) and borne(party) and together(neighbour, party) once says "'He never liked a shut door,' says {neighbour}, when you say that you carried him as far as the air." { Increase standingWith(neighbour, party) by 2. }
+  Rule heard_lit heard near neighbour when told(neighbour) and lit(party) and together(neighbour, party) once says "'Was anybody with him?' says {neighbour}, and you say that he had a light." { }
+  Rule heard_alone heard near neighbour when told(neighbour) and alone(party) and together(neighbour, party) once says "'Was he alone?' says {neighbour}, and you have no good answer." { }
 
   // ── What is cut in the floor ───────────────────────────────────────────────────────────────────────────────────
   // Brought up the night after it is told, or found by whoever kept his supper, two days on, where it never was.
