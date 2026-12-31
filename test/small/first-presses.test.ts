@@ -26,7 +26,7 @@ describe('the first four presses of a life, as the night reads them', () => {
     expect(Object.keys(read).sort()).toEqual([...PressedMeasures.names].sort());
     // The milliseconds of all four are said with each, and what a press costs by itself.
     expect(read.kiteNextAtOnce.note).toContain('600, 120, 160, 240 ms (the middle 1200, 240, 320, 480)');
-    expect(read.kiteNextAtOnce.note).toEndWith('with nothing held at all 100, 100, 100, 100');
+    expect(read.kiteNextAtOnce.note).toEndWith('with the world whole 100, 100, 100, 100');
   });
   // The first made half and the third doubled had been one sum, and no slower.
   it('tell a press made slower from one made quicker beside it', () => {

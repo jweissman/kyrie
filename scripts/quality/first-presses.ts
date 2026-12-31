@@ -17,8 +17,7 @@ import type { Reading } from './walk-timings';
 // (GoldFollower.pick), the same four commands in three ways:
 //   atOnce   each press as soon as the frame before it is there
 //   read     each after a reader's pause, in which the page's host takes up what it does
-//   whole    the first after all that the world held back is in, and nothing left to wait for: what a press costs by
-//            itself
+//   whole    the first after all that the world held back is in, the far places too: what a press costs by itself
 // Of each press: how long until its frame is there (ms), what of that the frame was (its screen and its telling, by the
 // host's own account), and how much of the world was still held back when it came. The rows of every page and the
 // record at the end are the same in all three, and a life whose are not is counted (pressedUnlike): a press answered
@@ -109,13 +108,15 @@ export class FirstPresses {
     await host.letGo();
     return out;
   }
-  // All that the world held through the first frame in, and what lies held to its day with it.
+  // All that the world held back in, what waited through the first frame and then the rest, far off or held to its day.
+  // At a life's end too: a host that has read ahead has more of it in than one pressed at once, and neither has less of
+  // the game.
   private static async whole(host: EngineHost): Promise<void> {
     await host.handle({ kind: 'idle' });
     const session = host.played!;
     await session.soon();
-    const due = PendingPlacements.held(session.campaign).filter(p => p.due !== undefined).map(p => p.id);
-    if (due.length) { await session.command({ key: `take-up:${due.join(',')}` }); }
+    const held = PendingPlacements.held(session.campaign).map(p => p.id);
+    if (held.length) { await session.command({ key: `take-up:${held.join(',')}` }); }
   }
   // Every row the page's question draws: what it says, what it does and how it is marked.
   private static rows(f: Frame): string {

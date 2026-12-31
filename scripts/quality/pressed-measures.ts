@@ -4,8 +4,9 @@
 //   s0FirstAtOnce … a1NextRead   of each world and each of two ways to press (at once, or after a reader's pause), the
 //                first press; and the slowest of the three after it, which one sum of all four would not have shown (of
 //                OR-13897's mends one press had halved and another doubled). Each the least of its rounds over the
-//                least of the fixed reckoning's runs between the lives (SteadyReckoning), as a runner's speed is its
-//                own; the milliseconds of every press are in the note, with their middle and what was still held
+//                least of the fixed reckoning's runs between all the lives (SteadyReckoning), as a runner's speed is
+//                its own: read by the lives of one world, it had been 12.7 to 16.5 ms in one job. The milliseconds of
+//                every press are in the note, with their middle and what was still held
 //   pressedUnlike   the lives whose pages or record were not those of the first: a count, and none is let by
 export type Pace = 'atOnce' | 'read' | 'whole';
 export interface Spread { least: number; median: number }
@@ -41,21 +42,21 @@ export class PressedMeasures {
   }
   // A world pressed on none of its ways is a measure not read, and so one that does not hold.
   static read(all: readonly Pressed[]): Record<PressedMeasure, Reading> {
-    const unlike = all.flatMap(p => p.unlike);
+    const unlike = all.flatMap(p => p.unlike), by = Math.min(...all.map(p => p.by));
     return { ...Object.fromEntries(this.each.map(m => {
       const p = all.find(x => x.world === m.world), presses = p?.ways[m.pace] ?? [];
       const of = m.which === 'First' ? presses.slice(0, 1) : presses.slice(1);
       const ms = of.length ? Math.max(...of.map(x => x.ms.least)) : undefined;
       return [m.name, ms === undefined ? { value: null, note: 'not read' }
-        : { value: Math.round(100 * ms / p!.by) / 100, note: this.note(p!, m.pace, ms) }];
+        : { value: Math.round(100 * ms / by) / 100, note: this.note(p!, m.pace, `${ms} ms over ${by}`) }];
     })), pressedUnlike: { value: unlike.length, note: unlike.map(x => x.split('\n')[0]).join('; ') || 'none' } } as
       Record<PressedMeasure, Reading>;
   }
-  private static note(p: Pressed, pace: Pace, ms: number): string {
+  private static note(p: Pressed, pace: Pace, said: string): string {
     const four = p.ways[pace];
-    return `${ms} ms over ${p.by}; the four, the least of ${p.rounds}: ${this.list(four.map(x => x.ms.least))} ms (the `
+    return `${said}; the four, the least of ${p.rounds}: ${this.list(four.map(x => x.ms.least))} ms (the `
       + `middle ${this.list(four.map(x => x.ms.median))}), of it the frame ${this.list(four.map(x => x.frame.least))}, `
-      + `still held after each ${this.list(four.map(x => x.held))}; with nothing held at all `
+      + `still held after each ${this.list(four.map(x => x.held))}; with the world whole `
       + this.list(p.ways.whole.map(x => x.ms.least));
   }
   private static list(xs: number[]): string { return xs.join(', '); }
