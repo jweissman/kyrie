@@ -78,7 +78,7 @@ Module world_people "Company and intention" {
   // What has come into the purse since they were hired, while they go by the week: the first finds sold, they ask for a
   // share of it (weekShare), and of what is still to come (raises_share_home, bonds.kyr; DR-657).
   Measure purseSeen(group). Measure broughtIn(group). Measure weekShare(group).
-  Rule brought_in when company(?c) and travelsWith(?r, ?c) and hiredUntil(?r) > 0 and not onShare(?r, ?c)
+  Rule brought_in when byTheWeek(?r) and hiredUntil(?r) > 0 and travelsWith(?r, ?c) and company(?c) and not onShare(?r, ?c)
     and quantity(?c, gold) != purseSeen(?r) {
     Set weekShare(?r) to (broughtIn(?r) + max(quantity(?c, gold) - purseSeen(?r), 0)) / count(memberOf(?m, ?c)).
     Increase broughtIn(?r) by max(quantity(?c, gold) - purseSeen(?r), 0). Set purseSeen(?r) to quantity(?c, gold).
