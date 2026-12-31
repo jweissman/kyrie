@@ -1101,3 +1101,18 @@ Feature: The Spectrum: the player descaled, a rendering option
     Spec: test/features/interface/spectrum-frame.pin.test.ts
     In: Interface › The Spectrum's frame
     Test: has no bar across the top of any template: the painting from the top edge, and its heading among the words
+
+  Scenario: are of a person their calling's figure, before their portrait
+    Spec: test/features/interface/spectrum-foe-card.pin.test.ts
+    In: Interface › The Spectrum's foes
+    Test: are of a person their calling's figure, before their portrait
+
+  Scenario: are drawn from a person's portrait too, at every size a foe has
+    Spec: test/features/interface/spectrum-foe-card.pin.test.ts
+    In: Interface › The Spectrum's foes
+    Test: are drawn from a person's portrait too, at every size a foe has
+
+  Scenario: leave the room they had to the telling and the rows
+    Spec: test/features/interface/spectrum-foe-card.pin.test.ts
+    In: Interface › The Spectrum's foes
+    Test: leave the room they had to the telling and the rows
