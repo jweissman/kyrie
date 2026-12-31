@@ -1189,3 +1189,8 @@ Feature: The Spectrum: the player descaled, a rendering option
       in four a press further off in the dress played fastest, which is to be weighed
     Status: open (30 Dec)
     When: M22-beta, Game
+
+  Scenario: leaves the line over them, in a fight, all the room there is under the rows
+    Spec: test/features/interface/spectrum-keys-line.pin.test.ts
+    In: Interface › The Spectrum's keys said whole
+    Test: leaves the line over them, in a fight, all the room there is under the rows
