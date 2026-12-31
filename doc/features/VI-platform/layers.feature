@@ -2112,6 +2112,17 @@ Feature: Architecture and layers
       the runtime read for what looks back
     When: M22-beta, Instruments
 
+  @OR-14140 @P2 @requirement
+  Scenario: Every thing on a drawn floor has a name of its own and an outline to be pointed at
+    Wanted: "something where you can hover/outline most objects and rooms and see a card with details" | the owner, 31
+      December (asks/2026-12-31-the-map-asks-the-world.md; DR-686)
+    How: a fixture has a name made from its room, its kind and its place there, and the drawer answers what is at a point with that
+      name, its outline as it stands in the picture, and why it was set there. Acceptance: the name is the same when the floor is
+      laid again, when more of it is found, and when something is added elsewhere; what is nearer is answered before what it
+      hides; the pictures are the same to the byte; an answer takes under a millisecond on the largest arena
+    Status: open (31 Dec)
+    When: M22-gamma, Instruments, with OR-14117
+
   @OR-14117 @P2 @requirement
   Scenario: The map drawer is handed what a room's use means, and knows no building of its own
     Wanted: "how to invert-control on kyr-cartogapher a bit further as we start to consider integrating it in the application

@@ -1435,6 +1435,30 @@ Feature: Dungeons and sites
     Status: open (31 Dec)
     When: gamma, World
 
+  @OR-14119 @P2 @requirement
+  Scenario: The sword on the title page opens the arenas, to be chosen and looked over
+    Wanted: "go ahead and add a sword icon, and just make it an arena selector/inspector for now" | the owner, 31 December
+      (asks/2026-12-31-the-map-asks-the-world.md; DR-686)
+    How: a small sword beside the hammer; a page of its own with the arenas there are, one drawn large, and a card for the room
+      or the thing that is pointed at, or pressed on a phone. The mage and the dummy of OR-13983 are put on this page after.
+      Acceptance: reached and left by mouse, keys and touch, with no life touched; a room, a pillar and a shelf are each outlined
+      and named; the title downloads no more than before, but for the mark; looked at 1280 and 390
+    Status: open (31 Dec)
+    When: M22-gamma, Game, before the rest of OR-13983
+
+  @OR-14141 @P2 @requirement
+  Scenario: A shelf the map drew for itself is asked about, and the world says what is on it
+    Wanted: "pass _back_ to Deem/world assembler and _ask_ for the generation of a collection of books or items to fill the
+      container"; "the world engine can choose whether or not to integrate those items in any deeper way" | the owner, 31
+      December (asks/2026-12-31-the-map-asks-the-world.md; DR-686)
+    How: one door, given the thing's name, kind, room, use, age and theme, and answered by key from Deem's tables: first a
+      shelf, a crate and a tomb. Described, then told, then taken up, and only the world moves a thing on. Acceptance: the same
+      shelf answers the same in every client and after a reload; nothing is drawn for what is not looked at; two libraries of
+      different ages hold different books; one book taken up is carried off and is gone from its shelf, with nothing else on the
+      floor moved; a card promises no find
+    Status: open (31 Dec)
+    When: M22-gamma, World
+
   @OR-14116 @P2 @requirement
   Scenario: A dozen great arenas, each playing unlike the others
     Wanted: "prep for survivor: make us a bunch of huge arena levels of different kinds" | the owner, 31 December

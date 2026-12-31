@@ -5645,3 +5645,29 @@ Trade-off: a city drawn before anybody lives in it may have to be drawn again wh
 
 [The ask](architecture/mission-22/beta/asks/2026-12-31-a-metropolis-and-arenas.md). Adds to: DR-632, DR-665, DR-669,
 DR-670, DR-683. Rows: OR-14116, OR-14117, OR-14118.
+
+### DR-686 · The sword opens the arenas to be looked over; a drawn thing can be asked about, and the world answers · 2026-12-31 · active
+
+The owner, 31 December: "go ahead and add a sword icon, and just make it an arena selector/inspector for now"; "pass _back_ to
+Deem/world assembler and _ask_ for the generation of a collection of books"; "the world engine can choose whether or not to
+integrate those items in any deeper way". The lead's calls, which can be taken back:
+
+- **The sword is on the title now,** and opens a page of its own: choose an arena, look over it, point at a room or a thing to
+  see its outline and a card. The mage and the dummy (DR-683) come to that page next. Its script is loaded when it is pressed.
+- **Every thing drawn has a name that stays its own,** from its room, its kind and its place there. The drawer gives its name and its
+  outline, and what it was set there for. It writes no words of its own.
+- **The drawer asks, and the world answers.** It hands over a plain value: which thing, in what room, of what use, age and
+  theme. The world draws the answer by that name from Deem's tables, so the same shelf always holds the same books. Nothing is
+  drawn or kept until somebody looks. The arenas have no world, and are answered from the tables alone, by the same door.
+- **There are three depths, and only the world moves a thing from one to the next.** Described: a card, worked out again each
+  time and kept nowhere. Told: once a life has been shown it, it holds, and nothing later may gainsay it. Taken up: it is a thing
+  of the world, which can be carried off, read or sought by somebody.
+- **A thing taken up stays where it was drawn,** and moves nothing about it.
+- **Pointing is looking, and is never an act.** In a life, only what the company can see answers. A card promises no find and
+  leads nobody to it (DR-010, DR-663); what can be done with a thing taken up is a row of the menu like any other (DR-007).
+
+Trade-off: a player may look over a whole library and find that no book in it matters. So a card is short, and says plainly
+what is there.
+
+[The ask](architecture/mission-22/beta/asks/2026-12-31-the-map-asks-the-world.md). Adds to: DR-663, DR-666, DR-685. Changes:
+DR-667 (the sword no longer waits for the game). Rows: OR-14119, OR-14140, OR-14141.
