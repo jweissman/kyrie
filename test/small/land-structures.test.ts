@@ -4,9 +4,12 @@ import { NodeBundleSource } from '../../src/campaign/node-bundle-source';
 import { GenerationSetting } from '../../src/canon/generation-setting';
 import { Structures } from '../../src/topology/structures';
 import { Terrain } from '../../src/world/land/terrain';
+import { Countries } from '../../src/world/countries';
 import { RegionStructures } from '../../src/world/region-structures';
 import type { Region } from '../../src/world/region-writer';
 import { WorldAssembler } from '../../src/world/world-assembler';
+import { WorldGrid } from '../../src/world/world-grid';
+import { WorldShape } from '../../src/world/world-shape';
 
 // Which building a country has, by its land (OR-13978): a row of a table, whose story stands on a site of its own.
 class Lands {
@@ -34,10 +37,22 @@ class Lands {
     return [source, ...sources].flat().some(s => /structures\/laid\/\w+\.json$/.test(s));
   }
   static async placed(region: Region): Promise<string[]> {
-    const standing = await RegionStructures.of(region, NodeBundleSource.shared);
+    const standing = await RegionStructures.of(region, NodeBundleSource.shared,
+      { seed: `lands-${region.terrain}-${region.shore ?? ""}`, x: 0, y: 0, first: region.terrain });
     const { placements } = WorldAssembler.settle(region, [], { seed: 'lands', rid: 'region', rounds: [0, 0],
       exclude: [], standing });
     return placements.map(p => p.scenario);
+  }
+  // The building of each country within three marches, the countries asked for in an order.
+  static async given(seed: string, order: (cells: [number, number][]) => [number, number][]) {
+    (RegionStructures as unknown as { given: Map<string, unknown> }).given.clear();
+    const first = WorldGrid.drawn(seed, 0, 0).terrain, out = new Map<string, string>();
+    for (const [x, y] of order([0, 1, 2, 3].flatMap(r => Countries.ring(r)).filter(c => !WorldShape.sea(...c)))) {
+      const [has] = await RegionStructures.of(WorldGrid.drawn(seed, x, y), NodeBundleSource.shared,
+        { seed, x, y, first });
+      if (has) { out.set(WorldGrid.id(x, y), has.manifest.id); }
+    }
+    return out;
   }
 }
 
@@ -71,6 +86,14 @@ describe('the table of buildings by land', () => {
   it('gives a country of the shore the shore\'s and no other, and a land with no row none', async () => {
     expect(await Lands.placed(Lands.region('mountain', { shore: 'west' }))).toEqual(['tide-bell']);
     expect(await Lands.placed(Lands.region('nowhere'))).toEqual([]);
+  });
+  it('gives each to one country of a world at most, whichever is come to first', async () => {
+    for (const seed of ['kite', 'a1', 'b1']) {
+      const there = await Lands.given(seed, c => c), back = await Lands.given(seed, c => c.reverse());
+      expect(there.size).toBeGreaterThan(2);
+      expect([...new Set(there.values())].length).toBe(there.size);
+      expect(new Map([...back].reverse())).toEqual(there);
+    }
   });
   it('calls its site by words the languages library has in its Common (test/small/first-hex-common)', () => {
     const { siteNoun } = GenerationSetting.tables as unknown as { siteNoun: { groups: Record<string, string[]> } };

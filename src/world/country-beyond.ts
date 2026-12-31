@@ -32,7 +32,7 @@ export class CountryBeyond {
     const lib = await WorldAssembler.library(base, 'data/scenarios/library.json');
     const own = await StrategicAtlas.own(base, region);
     const recurrent = [...await WorldAssembler.library(base, WorldAssembler.recurrent),
-      ...(await RegionStructures.of(region, base)).filter(e => !at.exclude.includes(e.manifest.id))];
+      ...(await RegionStructures.of(region, base, { seed, ...at })).filter(e => !at.exclude.includes(e.manifest.id))];
     const { context, placements } = WorldAssembler.settle(region, lib, { seed: WorldGrid.seed(seed, at.x, at.y), rid,
       rounds: [3, 2], exclude: at.exclude, heralds: own, standing: recurrent });
     const root = `world-${seed.replace(/[^A-Za-z0-9]/g, '').slice(0, 24) || 'world'}/${rid}`;

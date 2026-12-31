@@ -26,6 +26,7 @@ import quarters from '../../data/generation/town/quarters.json';
 import forge from '../../data/structures/forge.json';
 import grove from '../../data/structures/grove.json';
 import manor from '../../data/structures/manor.json';
+import nave from '../../data/structures/nave.json';
 import tide from '../../data/structures/tide.json';
 import type { Structure } from 'kyr-cartographer';
 import tracts from '../../data/generation/scenes/tracts.json';
@@ -61,7 +62,7 @@ export class SettingInstall {
       // Its editorial's banned words, a town's quarters, and what open ground takes to cross (a meadow's minutes).
       proseLint: (proseLint as { banned: ProseLintEntry[] }).banned,
       quarters: quarters.quarters,
-      structures: [manor, tide, forge, grove] as unknown as Structure[],
+      structures: [manor, tide, forge, grove, nave] as unknown as Structure[],
       openGround: (tracts as { land: Record<string, { minutes: number }> }).land.meadow!.minutes,
     });
     // And the rules what they ask of the setting (OR-7212), and the canon how it reads an effect.

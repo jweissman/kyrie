@@ -1,0 +1,45 @@
+{
+  "version": 1,
+  "about": "One light for forty (OR-13978, DR-665): the temple of a land of frost, a nave hewn in a glacier. Its rooms and ways are read from data/structures/nave.json, which its plan is drawn from too. It is gone through by one light: carried, it opens the doors of ice, and the lake in the nave will not bear it; left on a hook, it opens the doors that it shines on. Forty people were put to sleep under the lake in a hungry winter, and the light will wake one of them. An old woman asks for her mother, and a man asks for all of them to be let sleep, and neither is wrong; nothing puts it right.",
+  "source": [
+    "nave.kyr",
+    "people.kyr",
+    "../../structures/nave.json"
+  ],
+  "rules": [
+    "world",
+    "bonds"
+  ],
+  "globals": [
+    "party"
+  ],
+  "imports": [
+    "party",
+    "land",
+    "outside",
+    "near"
+  ],
+  "roles": {
+    "party": {
+      "type": "group"
+    },
+    "land": {
+      "type": "place"
+    },
+    "outside": {
+      "type": "place"
+    },
+    "near": {
+      "type": "group"
+    }
+  },
+  "exports": {
+    "forty": "forty",
+    "oil_goes": "oil_goes",
+    "house": "house",
+    "sunniva": "sunniva",
+    "jon": "jon"
+  },
+  "experience": 300,
+  "unclocked": "the forty have slept for sixty-two years, and will sleep for as long as the light is filled"
+}

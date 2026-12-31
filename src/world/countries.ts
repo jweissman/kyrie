@@ -134,7 +134,8 @@ export class Countries {
   // one country fewer).
   private static readonly reach = 4;
   private static far([x, y]: [number, number]): number { return Math.abs(x) + Math.abs(y); }
-  private static ring(r: number): [number, number][] {
+  // The cells so many marches out from the first.
+  static ring(r: number): [number, number][] {
     const cells: [number, number][] = [];
     for (let x = -r; x <= r; x++) {
       for (let y = -r; y <= r; y++) { if (this.far([x, y]) === r) { cells.push([x, y]); } }

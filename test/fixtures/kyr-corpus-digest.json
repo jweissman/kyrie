@@ -4346,8 +4346,8 @@
    "made": "8v668ssw7mpa"
   },
   "data/rules/core.kyr": {
-   "text": "b87emmn4657m",
-   "made": "3gxnom54gpger"
+   "text": "2kb9igwwxzdut",
+   "made": "1v3xduyc389pl"
   },
   "data/rules/devotion.kyr": {
    "text": "38ei0h3do6fjr",
@@ -4514,8 +4514,8 @@
    "made": "uus5ax0hwc7s"
   },
   "data/situations/came-after/situation.kyr": {
-   "text": "21qdqjv4oaih3",
-   "made": "1euh3vrwpvodw"
+   "text": "3six4q1tt8nyq",
+   "made": "m8mzrj92ng7r"
   },
   "data/situations/cats-bell/situation.kyr": {
    "text": "3445aliwdvocu",
@@ -4562,8 +4562,8 @@
    "made": "10phqrkb6cbrg"
   },
   "data/situations/name-asked/situation.kyr": {
-   "text": "3p9e2z6aojk5q",
-   "made": "4fuhqawr4mw8"
+   "text": "ayeo3b5i5eoq",
+   "made": "32tg2gr28pm2z"
   },
   "data/situations/named-wood/people.kyr": {
    "text": "2y78ueyll7v55",
@@ -4572,6 +4572,14 @@
   "data/situations/named-wood/wood.kyr": {
    "text": "2pup09yo1j9rh",
    "made": "3amg012llsu7q"
+  },
+  "data/situations/one-light/nave.kyr": {
+   "text": "1ga81anvq6lhb",
+   "made": "xtnytswtrzlo"
+  },
+  "data/situations/one-light/people.kyr": {
+   "text": "1ubveue64zr40",
+   "made": "2ygwtzpc1g225"
   },
   "data/situations/peat-man/situation.kyr": {
    "text": "2o1tk8r095rx",

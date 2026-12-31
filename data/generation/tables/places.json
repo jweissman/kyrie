@@ -460,6 +460,9 @@
         "named-wood",
         "great-abbey"
       ],
+      "frost": [
+        "one-light"
+      ],
       "marsh": [
         "tide-bell"
       ],
@@ -486,6 +489,9 @@
         },
         {
           "_key": "abbey"
+        },
+        {
+          "_key": "nave"
         }
       ],
       "forest": [
@@ -608,6 +614,11 @@
         "tree",
         "leaf",
         "rest"
+      ],
+      "nave": [
+        "winter",
+        "light",
+        "ice"
       ],
       "tide": [
         "bell",

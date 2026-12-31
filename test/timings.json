@@ -3231,6 +3231,7 @@
     "test/academies-stood.test.ts": 33000,
     "test/at-once-a1.test.ts": 70000,
     "test/at-once-kite.test.ts": 100000,
-    "test/at-once-s0.test.ts": 50000
+    "test/at-once-s0.test.ts": 50000,
+    "test/one-light.test.ts": 4500
   }
 }
