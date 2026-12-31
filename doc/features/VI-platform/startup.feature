@@ -1680,7 +1680,18 @@ Feature: Start-up and loading
     How: the four presses themselves on s0, kite and a1, in three ways: with no pause; with a reader's; and in a world made whole
       beforehand. Of each: its time, what was still held after it, its frame's time, and that the rows and the record are the
       same in all three. The older reading stays beside it
-    Status: open (31 Dec)
+    Spec: test/small/first-presses.test.ts
+    In: the first four presses of a life, as the night reads them
+    Test: are the first, and the slowest of the three after it, at once and after a reader's pause
+    Spec: test/small/first-presses.test.ts
+    In: the first four presses of a life, as the night reads them
+    Test: hold no night on which a life has another page or another record than the first, however quick
+    Status: closed (31 Dec, presses-1231): scripts/quality/first-presses.ts, in the night's quality job, each way three times a
+      world, in turn. Held are the first press and the slowest of the next three, at once and after 1.5 s, over the fixed
+      reckoning; the milliseconds of each, its frame's, and what was still held after it are said beside them, and a life
+      whose rows or record are another's is counted, and none is let by. The first reading, in ms, of the faster of two of
+      CI's runners (52988495749), the least of four: s0 at once 113, 102, 794, 105, read 99, 121, 318, 106; kite 965, 960,
+      84, 317 and 448, 579, 95, 260; a1 1209, 814, 69, 338 and 448, 637, 90, 246. The baseline is the slower's (52992245339)
     When: M22-beta, Instruments
 
   @OR-13905 @P2 @requirement
@@ -1690,6 +1701,10 @@ Feature: Start-up and loading
     How: its first press goes to a green where six placements stand, and needs all six; the time is spread over loading their
       modules, placing, painting and the first frame of the place, with none above a quarter. Fewer modules to a placement, or
       the six drawn with the country and kept, come before any more order among them
+    Note: read by its modules, 31 December: one that brings four entities, or none, takes 60 ms to install where the circus,
+      with 904, takes 257, and half of the first press's twelve bring next to nothing (a word told of each placement).
+      Two parts of the 60 are worked out again of the whole world for each: which queries read which (QueryCycles, 8 ms)
+      and which observations it has already (ModuleInstallations.noticed, 8 ms by a profile)
     Status: open (31 Dec)
     When: M22-gamma, Instruments
 

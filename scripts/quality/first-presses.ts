@@ -22,13 +22,13 @@ import type { Reading } from './walk-timings';
 // host's own account), and how much of the world was still held back when it came. The rows of every page and the
 // record at the end are the same in all three, and a life whose are not is counted (pressedUnlike): a press answered
 // sooner with another page is no gain. What the gate holds of them: scripts/quality/pressed-measures.ts.
-//   bun scripts/quality/first-presses.ts [s0|kite|a1 …] [--rounds=4]
+//   bun scripts/quality/first-presses.ts [s0|kite|a1 …] [--rounds=3]
 interface Press { ms: number; frame: number; held: number }
 interface Life { presses: Press[]; commands: string[]; labels: string[]; rows: string[]; record: string }
 
 export class FirstPresses {
   static readonly presses = 4;
-  static readonly rounds = 4;
+  static readonly rounds = 3;   // each way first in one of them
   // A reader's pause before each press, in ms.
   static readonly pause = 1500;
   // The three ways in turn, each round begun by another, so that none is always the first in a cold process or the last

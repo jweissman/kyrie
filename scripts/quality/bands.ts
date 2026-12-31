@@ -34,6 +34,7 @@ export class QualityBands {
   // a fifth. Three runs of one tree read within a thirtieth of each other on a quiet machine, and within a seventh with
   // three helpers' suites beside them (29 December). They are what says a slow creep: over the revision of December an
   // act waited grew by a quarter to a half, and every band above was too wide to say so, or had been taken again.
+  // A new life's first presses (OR-14009) have theirs beside their names (PressedMeasures.slack).
   // A journey's parts (OR-8443) are a leg's, so its slack; the microsecond readings (move, commitment) twice, a
   // median of thousands of runs that a collection moves.
   static readonly slack: Readonly<Record<string, number>> = { legMove: 2, legRules: 2, legSchedule: 2, legWorld: 2,
@@ -41,7 +42,7 @@ export class QualityBands {
     leg: 2, still95: 2, decision95: 2, leg95: 2, page: 2, page95: 2, begun: 1.1, plateau: 1.1, compile: 1.75, bind: 2,
     country: 1.75, compose: 1.75, startSteady: 1.15, turnSteady: 1.25, stillSteady: 1.25, still95Steady: 1.25,
     decisionSteady: 1.4, decision95Steady: 2, legSteady: 1.75, leg95Steady: 1.6, aheadSteady: 1.2, sameWait: 1.2,
-    sameAimed: 1.2, sameWalk: 1.2, ...Object.fromEntries(PressedMeasures.timed.map(m => [m, 1.4])) };
+    sameAimed: 1.2, sameWalk: 1.2, ...PressedMeasures.slack };
   static readonly slackOf = 1.5;
   // The walk's times held over the reckoning read beside each turn, by the milliseconds they are read from, which are
   // reported (reported, below).

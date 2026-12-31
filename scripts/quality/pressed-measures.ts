@@ -31,6 +31,10 @@ export class PressedMeasures {
       ...this.held[way] }))));
   static readonly timed: PressedMeasure[] = this.each.map(m => m.name);
   static readonly names: PressedMeasure[] = [...this.timed, 'pressedUnlike'];
+  // How far each may pass its baseline: of one tree on two of CI's runners, one half again as fast as the other
+  // (52988495749 and 52992245339, 31 December), a press at once read 1.33 times the other's at the most, and one after
+  // a pause 1.39, for how far the host has read ahead by then is the runner's too.
+  static readonly slack = Object.fromEntries(this.each.map(m => [m.name, m.pace === 'read' ? 1.5 : 1.4]));
   static readonly labels = Object.fromEntries([...this.each.map(m => [m.name,
     `${this.which[m.which]} on ${m.world}, ${m.said}, over a fixed reckoning read beside them (times)`]),
   ['pressedUnlike', 'Lives of the same first presses whose pages or record are another\'s']]) as
