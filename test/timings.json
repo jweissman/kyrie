@@ -3199,7 +3199,7 @@
     "test/abbeys-stood.test.ts": 28400,
     "test/story-on-the-way.test.ts": 3600,
     "test/named-wood.test.ts": 5000,
-    "test/abbey-laid.test.ts": 36000,
+    "test/abbey-laid.test.ts": 65000,
     "test/aim-left-outside.test.ts": 2300,
     "test/dark-one-answer.test.ts": 4200,
     "test/hands-kept.test.ts": 4500,
@@ -3216,7 +3216,6 @@
     "test/census-walks.test.ts": 236600,
     "test/weir-life.test.ts": 50780,
     "test/kept-life.test.ts": 78000,
-    "test/castles-stood.test.ts": 54000,
-    "test/abbey-lock.test.ts": 29000
+    "test/castles-stood.test.ts": 54000
   }
 }

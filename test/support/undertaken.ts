@@ -2,6 +2,7 @@ import type { Call, Predicate } from 'kyr-lang';
 import type { PlaySession } from '../../src/session/play-session';
 import { AimAdvances } from '../../src/presentation/aim-advances';
 import { AimAgain } from '../../src/presentation/aim-again';
+import { AimAnswer } from '../../src/presentation/aim-answer';
 import { AimAside } from '../../src/presentation/aim-aside';
 import { AimContinuity } from '../../src/presentation/aim-continuity';
 import { AimKindle } from '../../src/presentation/aim-kindle';
@@ -193,7 +194,7 @@ export class Undertaken {
   // What comes before any undertaking, followed or not, by the page's own words over the row it leads with: a light
   // where an aim's way goes on into the dark, and whoever is down tended (OR-13697).
   private static readonly first = [AimKindle.said, / (is|are) down[,:] /];
-  private static readonly bars = [AimLed.dark, AimAside.unmapped, AimAside.forked,
+  private static readonly bars = [AimLed.dark, AimAside.unmapped, AimAnswer.forked, AimAnswer.either,
     / stands? in your aim's way/,
     /^Your aim waits: (?!nothing)/, /^Your aim's fight is beyond/, / bars? the way/, /^The way on is held by/,
     /^The way on, to .+ (is held by|goes into) /, / lies past a fight you may not /, /as (it|you) stands?: /,

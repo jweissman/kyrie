@@ -84,6 +84,47 @@ describe('a story that may end one way or another', () => {
     expect(t.glance.continuance?.said).not.toBe('This is where your aim is. How it ends is yours to choose.');
     expect(t.gold.map(a => a.label)).toEqual(['To the lane']);
   });
+  // Two who would each do something else with one thing, in two houses: whichever the company stands before, each is
+  // led to and neither is gold, on the page or on the map (OR-13863).
+  it('is led to whoever each end is to be had with, from beside either and from between them', async () => {
+    const t = await Tiny.start(`Place lane "the lane" is room outdoors.
+      Place mill "the mill" is room outdoors. Passage mill_way "the mill path" is path between lane and mill taking 5 minutes.
+      Place forge "the forge" is room outdoors. Passage forge_way "the forge path" is path between lane and forge taking 5 minutes.
+      Person ann "Ann" at mill { Role "a miller". Peaceable. } Person bet "Bet" at forge { Role "a smith". Peaceable. }
+      Relation bellKept(group). Relation bellSunk(group).
+      Situation bell "The bell" at lane {
+        Core use "what is to be done with the bell" of ann resolved when bellKept(party) or bellSunk(party).
+        Turn "it is up" when been(party, lane).
+        Done when bellKept(party) or bellSunk(party).
+      }
+      Topic give_ann with ann "Give Ann the bell" when true once { Says "'I will hang it.'". On discuss { Assert bellKept(party). } }
+      Topic give_bet with bet "Give Bet the bell" when true once { Says "'I will sink it.'". On discuss { Assert bellSunk(party). } }
+      Objective settle when not bellKept(party) and not bellSunk(party) until bellKept(party) or bellSunk(party) toward ann, bet "Give up the bell.".
+      Company party "You" of 1 at lane.`, { horizon: ['belongings'] });
+    await t.play('To the mill', 'To the lane', 'To the forge', 'To the lane');
+    t.follow('settle');
+    const led = () => t.glance.acts.filter(a => a.why === 'ends').map(a => a.label).sort();
+    expect([led(), t.gold.length, t.glance.following]).toEqual([['To the forge', 'To the mill'], 0, undefined]);
+    expect(t.glance.continuance?.said).toBe('How it ends is yours to choose.');
+    await t.play('To the mill');
+    expect([t.glance.acts.slice(0, 2).map(a => a.label).sort(), t.gold.length, t.glance.following])
+      .toEqual([['Talk to Ann', 'To the lane'], 0, undefined]);
+    expect(t.glance.continuance?.said).toBe('This is where your aim is. How it ends is yours to choose.');
+  });
+  // Asked after a dead boy, the company had the truth to say, a kindness and nothing, and the truth stood in gold.
+  it('has its question led to in gold, and none of several answers that would each meet the aim', async () => {
+    const t = await Tiny.start(`Place hut "the hut" is room outdoors. Person ann "Ann" at hut { Role "a keeper". Peaceable. }
+      Relation toldHer(group). Relation truly(group).
+      Topic asks with ann "Hear Ann out" when true once { Says "'Did he say anything?'". }
+      Topic says_truly with ann "Say that he did not" answering asks when true { Says "'No.'". On discuss { Assert toldHer(party). Assert truly(party). } }
+      Topic says_kindly with ann "Say that he spoke of her" answering asks when true { Says "'Yes.'". On discuss { Assert toldHer(party). } }
+      Objective tell when not toldHer(party) until toldHer(party) toward ann "Answer Ann.".
+      Company party "You" of 1 at hut.`, { horizon: ['belongings'] });
+    t.follow('tell');
+    await t.play('Hear Ann out');
+    expect(t.gold.map(a => [a.label, a.for, (a.inside ?? []).filter(i => i.aspects.includes('undertaking'))]))
+      .toEqual([['Talk to Ann', undefined, []]]);
+  });
   // A life that kept to the page had shown the market's man the scarf before it knew what he was there for.
   it('leads to whoever may yet tell of it before any end', async () => {
     const t = await Fork.at('false-tokens', []);

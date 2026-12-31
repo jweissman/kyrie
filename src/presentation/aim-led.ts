@@ -1,5 +1,6 @@
 import { EntityIndex } from 'kyr-lang';
 import { Processes } from '../process';
+import { AimActing } from './aim-acting';
 import { AimAdvances } from './aim-advances';
 import { AimAgain } from './aim-again';
 import { AimAnswer, type Answer, type Said } from './aim-answer';
@@ -40,10 +41,23 @@ export class AimLed {
   // hut to the wood's edge and in again, to and fro.
   static forked(c: AimCase): Answer | undefined {
     const away = c.lead.source === 'toward' || c.lead.source === 'route';
-    if (!AimAdvances.forked(c.campaign, PlayerFrame.of(c.campaign).rows, away)) { return undefined; }
-    const ends = c.open.filter(x => !x.barred && x.whys.includes('ends')).map(x => c.acts
-      .find(a => a.choice === x.choice) ?? Promotion.ledFor(x, 'ends')), rest = c.acts.filter(a => !ends.includes(a));
-    return AimAnswer.stands(AimAnswer.plain([...ends, ...rest].slice(0, Promotion.all)), AimAside.forked, {});
+    const here = AimAdvances.forked(c.campaign, PlayerFrame.of(c.campaign).rows, away), to = this.settled(c);
+    if (!here && !to.length) { return undefined; }
+    const own = c.open.filter(x => !x.barred && x.whys.includes('ends')).map(x => c.acts.find(a => a.choice === x.choice)
+      ?? Promotion.ledFor(x, 'ends')), ends = [...own, ...to.map(x => Promotion.ledFor(x, 'ends'))];
+    const rest = c.acts.filter(a => !ends.some(e => e.choice === a.choice));
+    return AimAnswer.stands(AimAnswer.plain([...ends, ...rest].slice(0, Promotion.all)),
+      here ? AimAnswer.forked : AimAnswer.either, {});
+  }
+  // And the ways to whoever else it may be ended with, where its author says that it is toward more than one: each is
+  // led beside the end to be had here, or beside the other where none is, and no more in gold than that (OR-13863). A
+  // prior and a copyist who would each do something else with one lock had been told apart by which was nearer.
+  private static settled(c: AimCase): Candidate[] {
+    const def = Undertakings.followed(c.campaign), to = def?.toward ?? [];
+    if (to.length < 2 || !Processes.choosing(c.campaign, def!)) { return []; }
+    const ways = to.flatMap(id => AimActing.of(c.campaign, c.screen, { aim: def!.id, source: 'toward', next: [id] },
+      c.open.filter(x => x.kind === 'way' && !x.barred)).slice(0, 1));
+    return ways.filter((x, i) => ways.findIndex(o => o.choice === x.choice) === i);
   }
   // Inside a site with nothing known to lie within (AimLeading.deeper): a frontier, named, its way on gold (inward).
   // So where the room the aim waits to be come to is known to lie further in, by no way the company knows: into what of

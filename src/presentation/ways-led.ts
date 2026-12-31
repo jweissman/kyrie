@@ -1,6 +1,7 @@
 import { EntityIndex, Spatial, type Entity } from 'kyr-lang';
 import { RegionIds } from '../region-ids';
 import type { Reading } from './affordances';
+import { AimAnswer } from './aim-answer';
 import { AimLeading } from './aim-lead';
 import { AimLeads } from './aim-leads';
 import { AimRoute } from './aim-route';
@@ -218,12 +219,14 @@ export class WaysLed {
   // Whatever the page leads to meanwhile (a stop of the aim's, held): with the way home gold, for hands enough to face
   // a she-bear, the way in to her was gold beside it (OR-12516). And whatever row the need itself is gold on: with two
   // of four down, a room "beyond you" had been lit in gold beside the way up to a healer (OR-13093).
+  // Nor a way to one end of a story where it may come to another (AimAnswer.open, OR-13863).
   static aimed({ campaign, screen, reading: r, helped, leads: { stop } }: GlancePage, continuance?: View['continuance']):
     Pick<View, 'aimed' | 'following' | 'lead' | 'continuance'> {
     const byId = EntityIndex.of(campaign.module.entities).byId, lead = AimLeading.at(campaign, screen);
     const turning = !!continuance && 'witness' in continuance && continuance.witness.startsWith('follow:');
     const waits = !!continuance?.need && (['frontier', 'gilded'].includes(continuance.kind) || !!stop?.held);
-    const following = helped || turning || waits ? [] : AimStride.past(screen, continuance, this.going({ screen, r, byId }, r.named, 'toward'));
+    const forked = continuance?.kind === 'frontier' && AimAnswer.open(continuance.said);
+    const following = helped || turning || waits || forked ? [] : AimStride.past(screen, continuance, this.going({ screen, r, byId }, r.named, 'toward'));
     const aimed = [...new Set([...following, ...this.going({ screen, r, byId }, r.held, 'held')])];
     return { aimed, ...following.length ? { following } : {}, ...lead ? { lead } : {},
       ...continuance ? { continuance } : {} };

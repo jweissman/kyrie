@@ -221,6 +221,16 @@ Feature: Situations of participants, circumstances, interests, tensions and ways
     In: a story that may end one way or another
     Test: comes to different ends for two who keep to the page and take a different row of those it leads with: peat-man
 
+  Scenario: An aim that may be settled with either of two people leads to both, and gilds neither (OR-13863)
+    Spec: test/story-ends.test.ts
+    In: a story that may end one way or another
+    Test: is led to whoever each end is to be had with, from beside either and from between them
+
+  Scenario: Of several answers that would each meet the aim, none is gold (OR-13863)
+    Spec: test/story-ends.test.ts
+    In: a story that may end one way or another
+    Test: has its question led to in gold, and none of several answers that would each meet the aim
+
   @OR-11113
   Scenario: A trouble somebody of a town knows of is brought up to a company that has not asked, with the row that takes it up (OR-11113)
     Spec: test/small/trouble-brought-up.test.ts

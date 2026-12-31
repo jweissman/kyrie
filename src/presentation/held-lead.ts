@@ -1,6 +1,7 @@
 import type { CampaignView } from '../campaign-view';
 import { EntityIndex, type Operator } from 'kyr-lang';
 import { AimAdvances } from './aim-advances';
+import { AimAnswer } from './aim-answer';
 import { AimAside } from './aim-aside';
 import type { Continuance } from './aim-answer';
 import { AimLeading } from './aim-lead';
@@ -151,7 +152,7 @@ export class HeldLead {
     Promoted | undefined {
     // Nor where it may be ended here one way or another, which is no waiting (OR-11112).
     const followed = screen.aims?.find(a => a.followed), waits = at.continuance?.kind === 'frontier' && !at.s.down
-      && at.continuance.said !== AimAside.forked;
+      && !AimAnswer.open(at.continuance.said);
     const none = !at.acts.length;
     return !followed || !waits || (!none && this.open(campaign, screen, followed.id)) ? undefined
       : this.instead(campaign, screen, none);

@@ -22,6 +22,7 @@ import { SheetCompose } from './contact-sheet-compose';
 import { SheetHour } from './contact-sheet-hour';
 import { SheetRatchet } from './contact-sheet-ratchet';
 import { SheetCore } from './contact-sheet-core';
+import { SheetAbbey } from './contact-sheet-abbey';
 import { SheetLake } from './contact-sheet-lake';
 import { SheetWalks, type SheetRun } from './contact-sheet-walks';
 import { SheetRail } from './contact-sheet-rail';
@@ -67,7 +68,8 @@ export class ContactSheets {
   // OR-7412); the sky instrument opened by lying back, to one who cannot read the stars and one who can (OR-9700);
   // a lake and the hut by it (OR-10375); the herbs' errand, its asking, its picking and its steeping (OR-11051);
   // what two lives of one country meet for who they are (OR-11380); the first pages in the default dress (OR-12349);
-  // the map with a place chosen, the Options and the letters at Larger (DR-639).
+  // the map with a place chosen, the Options and the letters at Larger (DR-639);
+  // the lock of a laid abbey, its choice and the gate after either end (OR-13863).
   static readonly asked: [string, (run: SheetRun) => Promise<void>][] = [['rail', SheetRail.walk],
     ['home', SheetHome.walk], ['fight', SheetFight.walk], ['undercroft', SheetUndercroft.walk],
     ['hole', SheetOpenings.walkHole], ['ravine', SheetOpenings.walkRavine], ['coast', SheetOpenings.walkCoast],
@@ -76,7 +78,7 @@ export class ContactSheets {
     ['sure', SheetSure.walk], ['classes', SheetClasses.walk], ['schools', SheetClasses.schools], ['encyclopedia', SheetEncyclopedia.walk],
     ['character', SheetCharacter.walk], ['sky', SheetSky.walk], ['dark', SheetDark.walk],
     ['lake', SheetLake.walk], ['herbs', SheetHerbs.walk], ['differs', SheetDiffers.walk],
-    ['played', SheetPlayed.walk], ['map', SheetMap.walk]];
+    ['played', SheetPlayed.walk], ['map', SheetMap.walk], ['abbey', SheetAbbey.walk]];
   // --core: the core pages alone, each at its full resolution, at a desk's, an upright tablet's and a phone's size, for
   // a design review (OR-1091: SheetCore); held to no ratchet, the whole run's to hold.
   static readonly core = '1280x800,820x1180,390x844';

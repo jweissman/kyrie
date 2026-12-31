@@ -130,7 +130,13 @@ Module one_light "One light for forty" {
   Objective bear_aim when been(party, den) and able(bear) and peaceable(bear) and not fed(bear) and not lightAt(den) and not been(party, study) and not holding(party, fish_kind) and able(jon) until holding(party, fish_kind) toward jon "Ask the man with the broom about the white bear.".
   Objective reach when knows(party, osk_shut) and been(party, lake) and not been(party, study) until been(party, study) toward study "Come to Brother Osk's room, over the lake.".
   Objective learn when been(party, study) and not knows(party, one) until knows(party, one) toward study "Read what Brother Osk was writing.".
-  Objective choose when knows(party, one) and not decided() until decided() toward stair "Settle what is to be done with the one light.".
+  Objective choose when knows(party, one) and not decided() until decided() toward stair, nave "Settle what is to be done with the one light.".
+  // To wake one, to leave them all, or to lie of it: the page's gold marks none of the three.
+  Situation spending "The one light" at stair {
+    Core lantern "what is to be done with the one light" of sunniva resolved when spent() or kept() or hidden().
+    Turn "it is known that the light wakes one and no more" when knows(party, one).
+    Done when decided().
+  }
   Milestone light_settled "settled what was to be done with one light" worth 100 when decided().
   Goal decided().
   // Heard of in the next town, as it ended.

@@ -343,7 +343,9 @@ one part's forms; `data/openings/oubliette/opening.scene` is the fullest example
    Each line is an incident: its words; `of` whom; `after` which other incidents; `resolved when`. `core` marks the
    incident that must be resolved; `turn:` and `done when` close it; `left:` says what stands where it is given up. A
    core `resolved when` one thing `or` another, each of them some act's doing, is a choice of ends: the page has a row
-   for each, and none of them in the aim's gold (OR-11112).
+   for each, and none of them in the aim's gold (OR-11112). In Kyr it is a `Situation` with such a `Core`. Where the
+   ends are to be had with different people, the aim is `toward` all of them (`toward superior, copyist`), and the page
+   leads to each, and gilds none, wherever the company stands (OR-13863; `data/situations/great-abbey/lock.kyr`).
 4. **`## Aims`**: `id: what the company is told; when <words>; until <words>; toward <whom, or a place or thing>`. Each
    lowers to an `Objective`. For someone not yet found, say by where they are gone in after (`toward Mara Venn by the
    square`). The page finds the way to an act by what the act is asked for, so a story led from its road to its ending is

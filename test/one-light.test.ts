@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'bun:test';
+import { Pursuit } from '../src/session/pursuit';
 import { StoryBuilding } from './support/story-building';
 import type { Tiny } from './support/tiny';
 
@@ -9,6 +10,10 @@ class Light {
     const t = await StoryBuilding.start('one-light');
     await t.play('Into the nave in the ice', 'who lies in the ice', 'about the red mitten', 'about the lantern');
     return t;
+  }
+  // The rows that each lead to one of its ends, and how many are gold.
+  static fork(t: Tiny): [string[], number] {
+    return [t.glance.acts.filter(a => a.why === 'ends').map(a => a.label).sort(), t.gold.length];
   }
   // By the long way round, which asks nothing of anybody.
   static async read(): Promise<Tiny> {
@@ -43,6 +48,20 @@ describe('the nave with one light', () => {
     expect(t.journey.latest).toContain('It does not fit me now');
     await t.play('what she remembers', 'To the nave', 'what he will do');
     expect(t.journey.latest).toContain('Do not tell me that you are sorry');
+  }, 60000);
+  // Its page read, waking her had stood in gold, and beside the old woman the keeping of it (OR-13863).
+  it('is led to every use of it, and none of them is the page\'s own', async () => {
+    const t = await Light.read();
+    Pursuit.follow(t.campaign, 'tstory__choose');
+    t.look();
+    const { fork } = Light;
+    expect(fork(t)).toEqual([['To the choir'], 0]);
+    await t.play('To the choir');
+    expect(fork(t)).toEqual([['To the six abbots', 'Wake Marit Hale with the light'], 0]);
+    await t.play('To the six abbots', 'To the bread store', 'To the nave');
+    expect(fork(t)).toEqual([['To the head of the stair', 'Wake Marit Hale with the light'], 0]);
+    await t.play('the light will wake only one', 'To the head of the stair', 'the light will wake only one', 'Hang the lantern');
+    expect(fork(t)).toEqual([['Talk to Sunniva Hale', 'To the nave'], 0]);
   }, 60000);
   it('or is left where it is, and nobody says that it was right', async () => {
     const t = await Light.read();

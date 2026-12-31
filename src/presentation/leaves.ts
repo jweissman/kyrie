@@ -127,6 +127,10 @@ export class Leaves {
     const all = Attending.all(opener.children ?? []).filter(c => c.command && !c.disabled);
     return { all, leaves: all.filter(c => !!c.answer || !r.ends?.has(c.command!)) };
   }
+  // Whether each of these is an answer to one who has asked, and there are several: the aim is to answer, and no answer
+  // is more its step than another (OR-13863). Of the truth and a kindness to say to whoever had kept a dead boy's
+  // supper, the first written had stood in gold.
+  static either(moving: readonly Choice[]): boolean { return moving.length > 1 && moving.every(c => !!c.answer); }
   // The ends a story here may come to, had by more rows than one (the lines cut, or a stake driven beside them; the
   // heifer paid for to her keeper, or let out by night), are led side by side or not at all (OR-11112).
   static sided(c: Candidate, all: readonly Candidate[]): Candidate {

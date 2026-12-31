@@ -273,11 +273,12 @@ export class Affordances {
       && !r.done.has(c.command) && (!answering || !!c.answer || !r.speakers.has(c.command)));
     // What brings it about, by what it does (AimAdvances, AimLeads), not a question whose words echo the aim's: every
     // question in the creditor's shop binds the shop (M21's PL-15).
-    const serving = moving;
+    // Nor one of several answers that would each do it, which is for the player to say (Leaves.either).
+    const either = Leaves.either(moving), serving = either ? [] : moving;
     // Whoever has what the aim followed waits on is owed it, stake or none: the fever's mother, the cup to be kept by
     // the child's bed, had dropped from the page once asked how the child was (the owner, 12 November).
     const owed = (moving.length > 0 && r.named.has(s.id)) || (s.stake && (r.named.has(s.id)
-      ? !talked || serving.length > 0 : !talked || fresh.some(c => !r.done.has(c.command!))));
+      ? !talked || moving.length > 0 : !talked || fresh.some(c => !r.done.has(c.command!))));
     // Led for that aim, gilded as the aim's (the merchant the rats job sends the company to had been led as kin, and
     // not drawn in the aim's gold: the owner, 8 November).
     const named = owed && r.named.has(s.id), answer = leaves.find(x => x.answer), kin = owed && ours && !named;
@@ -323,7 +324,7 @@ export class Affordances {
     // A talk is never led for a sale (OR-7530); the sale is kept inside it as borne (Promotion.inside), its witness,
     // so that the talk drawn payoff has a row inside that is (Uriel's, the Atlas threads' holds).
     const needs = this.served(leaves, r), leading = needs.find(n => !n.choice?.binds?.buyer)?.choice?.command;
-    const asked = named ? serving[0] ?? (talked ? undefined : fresh.find(c => !r.done.has(c.command!)))
+    const asked = named ? serving[0] ?? (talked || either ? undefined : fresh.find(c => !r.done.has(c.command!)))
       : this.unasked(fresh, r, fresh_);
     // The act within that each reason is for, so that the page finds it again inside (see Promotion.inside).
     const kept = (kin || named || held) && (asked?.command ?? fresh_?.command);

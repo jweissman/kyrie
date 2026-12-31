@@ -1,4 +1,5 @@
-import type { Module, Operator, Predicate, Wanted } from 'kyr-lang';
+import type { Call, Module, Operator, Predicate, Wanted } from 'kyr-lang';
+import { Bringing } from './bringing';
 import { ContestedOpening } from './contested-opening';
 import { ProcessActs } from './process-acts';
 import { ProcessMemo } from './process-memo';
@@ -20,6 +21,13 @@ export class ProcessEnds {
   static ending(at: ProcessSource, action: Operator): boolean {
     return !action.movement && this.open(at).some(wants =>
       wants.every(n => !!n.call && ProcessActs.advance(at, [this.wanted(n)!], action)));
+  }
+  // Whether what is waited on is one of the ends a situation may come to, whichever it is (OR-13863): something of each
+  // way it may still be resolved is among it, and there is more than one.
+  static choosing(at: ProcessSource, waits: readonly Call[]): boolean {
+    const ways = this.open(at);
+    return ways.length > 1
+      && ways.every(w => w.some(n => this.done(n) && waits.some(x => Bringing.meets(n.call!, x))));
   }
   // What each way to an end still wants; none while a contested opening holds, whose own drama leads.
   private static open(at: ProcessSource): readonly Need[][] {

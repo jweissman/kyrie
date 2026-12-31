@@ -40,6 +40,11 @@ export type Answer = Aimed | { again: Led };
 export class AimAnswer {
   // The marks never led in gold.
   static readonly grave: readonly string[] = ['grave', 'fight', 'trap', 'one-way'];
+  // At a place where the aim may be ended one way or another (OR-11112): no act is gold, and none is recommended. And
+  // where each way of ending it is to be had somewhere else (OR-13863).
+  static readonly forked = 'This is where your aim is. How it ends is yours to choose.';
+  static readonly either = 'How it ends is yours to choose.';
+  static open(said: string): boolean { return said === this.forked || said === this.either; }
   static risky(c: Pick<Candidate, 'marks'>): boolean { return c.marks.some(m => this.grave.includes(m.kind)); }
   // An act gold and first, what else led after it, with what is said beside it. walk: the walk it begins, which is gold
   // in its place (AimStride).

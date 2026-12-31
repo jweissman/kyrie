@@ -29,7 +29,7 @@ Module great_abbey "The abbey in the forest" {
   Objective read_stone when knows(party, one_night) and not knows(party, strokes) until knows(party, strokes) toward crypt "Read the founder's stone, low down.".
   Objective hear_copyist when knows(party, strokes) and able(copyist) and not knows(party, would_hang) until knows(party, would_hang) toward copyist "Tell {copyist} about the nine.".
   Objective hear_prior when knows(party, strokes) and knows(party, would_hang) and able(superior) and not knows(party, would_lay) until knows(party, would_lay) toward superior "Ask the prior for his mind on the lock.".
-  Objective choose when knows(party, would_hang) and knows(party, would_lay) and not decided(party) until decided(party) toward party "Give up the lock, to {superior} or to {copyist}.".
+  Objective choose when knows(party, would_hang) and knows(party, would_lay) and not decided(party) until hung(house) or laid(house) toward superior, copyist "Give up the lock, to {superior} or to {copyist}.".
 
   // ── The cloister ───────────────────────────────────────────────────────────────────────────────────────────────
   Person copyist "Someone" at cloister {
@@ -89,15 +89,22 @@ Module great_abbey "The abbey in the forest" {
     Says "'Two winters ago there was fever, and three of the brothers asked for a lock,' says {copyist}. 'They thought that the founder had never been afraid. I would hang it on the gate, where it can be read.'".
     On discuss { Assert knows(actor, would_hang). }
   }
-  Topic gives_prior with superior "Give {superior} the lock, to be laid away" when knows(actor, would_lay) and holding(actor, gate_lock) once {
+  // Neither takes it until both have been heard.
+  Topic gives_prior with superior "Give {superior} the lock, to be laid away" when knows(actor, would_lay) and knows(actor, would_hang) and holding(actor, gate_lock) once {
     Grave "He will put it where nobody will find it again, and tell nobody.".
     Says "He takes it from you as if it were asleep. 'Somebody will come in tonight who might have gone by,' says {superior}. 'She is right about the three who asked me.'".
     On discuss { Spend gate_lock from actor. Assert laid(house). Assert decided(actor). Set doneOn() to day(clock). Increase standingWith(superior, actor) by 1. }
   }
-  Topic gives_copyist with copyist "Give {copyist} the lock, to be hung on the gate" when knows(actor, would_hang) and holding(actor, gate_lock) once {
+  Topic gives_copyist with copyist "Give {copyist} the lock, to be hung on the gate" when knows(actor, would_hang) and knows(actor, would_lay) and holding(actor, gate_lock) once {
     Grave "Everybody who comes to the gate will read it, on a good night or a bad one.".
     Says "'He will not forgive me this week,' says {copyist}. She takes up her knife, and very slowly begins to part the two leaves. 'Tell the porter that I want a hammer, and the longest nail he has.'".
     On discuss { Spend gate_lock from actor. Assert hung(house). Assert decided(actor). Set doneOn() to day(clock). Increase standingWith(copyist, actor) by 1. }
+  }
+  // Each of them is partly right, so what is done with it is one of two ends, and the page's gold marks neither.
+  Situation gate_kept "The lock of the gate" at house {
+    Core lock "what is to be done with the lock of the gate" of superior resolved when hung(house) or laid(house).
+    Turn "both have been heard" when knows(party, would_hang) and knows(party, would_lay).
+    Done when decided(party).
   }
   Milestone settled "settled what was to be done with the lock of an abbey" worth 150 when decided(party).
 

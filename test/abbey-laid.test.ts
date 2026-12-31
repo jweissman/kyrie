@@ -6,7 +6,10 @@ import { PlaySession } from '../src/session/play-session';
 import { ModuleGraph } from '../src/topology/module-graph';
 import type { Laying } from '../src/topology/laid-records';
 import { Structures } from '../src/topology/structures';
+import { AbbeyTold } from './support/abbey-told';
 import { CastleLaid } from './support/castle-laid';
+import { Glanced } from './support/glanced';
+import { HonestPlayer } from './support/honest-player';
 import { Laid } from './support/laid';
 
 // A building that a country lays for itself (OR-13879): no file has the record of it. A forest country has an abbey on
@@ -133,5 +136,71 @@ describe('a castle that a country lays', () => {
     await under.to('top');
     await under.j.play('Talk to');
     expect(under.told()).toContain('I was watching the road');
+  }, 120_000);
+});
+
+// What each of the page's rows leads to at the choice, and whether any is gold; and what is said of it.
+const choice = (t: AbbeyTold) => {
+  const { acts, following, continuance } = Glanced.of(t.s).glance;
+  return { ends: acts.filter(a => a.why === 'ends').length, following, said: continuance?.said,
+    gold: acts.filter(a => a.continues || a.aspects.includes('undertaking')).length };
+};
+
+describe('the lock of the abbey', () => {
+  it('is found by going through the building, and hung on the gate is read there by whoever comes', async () => {
+    const t = await AbbeyTold.start('holly');
+    await t.to('frater');
+    expect(t.j.seen()).toContain('Nine bowls stand upside down');
+    await t.to('gate');
+    await t.learned();
+    expect(t.j.latest).toContain('THEY HAD ARRIVED');
+    await t.heard();
+    await t.hung();
+    expect(new Set(t.gone)).toEqual(new Set(['frater', 'gate', 'cloister', 'vestry', 'church', 'crypt']));
+    await t.to('gate');
+    expect(t.j.seen()).toContain('SHUT ONCE, FOR ONE NIGHT');
+    await t.j.play('about the lock on the gate');
+    expect(t.j.latest).toContain('for letting somebody in');
+    await t.nextDay();
+    expect(t.j.seen()).toContain('where people have put their hands');
+    await t.to('frater');
+    expect(t.j.seen()).toContain('stand the right way up');
+    await t.to('church');
+    await t.j.play('how the nights have been');
+    expect(t.j.latest).toContain('I do not know how to add those together');
+  }, 120_000);
+  // Led from the gate until both have been heard; then the page leads to each of them, gilds neither, and says that
+  // there is something to choose, whichever of the two the company stands before (OR-13863).
+  it('is led to by the page from the gate, and what is to be done with it is led to either way', async () => {
+    const t = await AbbeyTold.start('rowan'), h = new HonestPlayer(t.s);
+    let moves = 0;
+    while (!(t.knows('would_hang') && t.knows('would_lay')) && moves < 30) { await h.step(); moves++; }
+    expect([t.knows('would_hang'), t.knows('would_lay'), t.j.holds('decided', 'party')]).toEqual([true, true, false]);
+    const said = 'This is where your aim is. How it ends is yours to choose.';
+    expect([t.here, choice(t)]).toEqual(['church', { ends: 2, gold: 0, following: undefined, said }]);
+    await t.to('cloister');
+    expect(choice(t)).toEqual({ ends: 2, gold: 0, following: undefined, said });
+    await t.to('gate');
+    expect(choice(t)).toMatchObject({ gold: 0, following: undefined, said: 'How it ends is yours to choose.' });
+  }, 120_000);
+  it('laid away again, it leaves a lamp at the gate and a white leaf in the book', async () => {
+    const t = await AbbeyTold.start('rowan');
+    await t.learned();
+    await t.heard();
+    await t.laid();
+    await t.to('gate');
+    expect(t.j.seen()).not.toContain('A lamp burns');
+    // The gate is its one way in, so that what was done is the first thing told on the next visit.
+    await t.j.play('^Out to ');
+    await t.nextDay();
+    await t.j.play('Into the abbey');
+    expect([t.here, t.j.latest]).toEqual(['gate', expect.stringContaining('A lamp burns in the arch of the gate')]);
+    await t.j.play('found no door for the key');
+    await t.to('cloister');
+    expect(t.j.seen()).toContain('One leaf of it has been left white');
+    await t.j.play('about the white leaf');
+    expect(t.j.latest).toContain('I can wait, as she did.');
+    await t.to('frater');
+    expect(t.j.seen()).toContain('Nine bowls stand upside down');
   }, 120_000);
 });

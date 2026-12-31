@@ -114,6 +114,10 @@ export class Processes {
   }
   // Whether an act, as offered, would bring about one end of a situation the company has come to, that has others.
   static ending(campaign: ProcessSource, action: Operator): boolean { return ProcessEnds.ending(campaign, action); }
+  // Whether an aim is to bring a situation to one of its ends, whichever the company will.
+  static choosing(campaign: ProcessSource, aim: Objective): boolean {
+    return ProcessEnds.choosing(campaign, this.of(campaign, aim).waitsOn.calls);
+  }
   // Where that end stands as the answer to what one who goes with the company has asked of it; none, where it is none.
   static asked(campaign: ProcessSource, action: Operator) { return ProcessAsks.stands(campaign, action); }
   // Who of those who go with the company have asked something of it so far.
