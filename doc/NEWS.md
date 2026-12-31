@@ -327,6 +327,10 @@ All of it, batch by batch, is in [the news of r5](architecture/mission-22/beta/n
   staying and parting are two acts. Somebody who wants a share asks for it, and what each answer costs is said beside it.
 - **The first 21 old rows are read again** (OR-13948): 11 done, 2 duplicates, 8 still open. Haystack is told of all that is
   proved, and says 58 capabilities ready where it said 7 (OR-14103).
+- **A great church is painted as one** (OR-14052), a castle's hall as a hall, and a room by its own word, not by the way to it.
+- **No answer waits on a place not yet come to** (OR-13906): of the 29 that may wait, four would have changed an answer.
+- **A second trouble is told of the next day** (OR-14070), and it is known why the stories near a life go unheard: most lie past
+  the edge of the first hex (OR-13850).
 
 ## Next to land
 
