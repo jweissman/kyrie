@@ -52,14 +52,15 @@ export class GlanceLines {
     const sight = at.arrival === 'stay' ? undefined : this.sight(screen, own, { defs, recall: at.recall,
       back: ['return', 'resume'].includes(at.arrival), opened: !!charge });
     // Staying, what was done leads: the place and its life are as they were.
-    const lively = at.arrival === 'stay' ? undefined
-      : this.lively(screen, { defs, present, kept: at.kept, own, sight, arrival: at.arrival, recall: at.recall,
-        warned: new Set((at.delta ? Delta.facts(at.delta, 'warned') : []).flatMap(a => a.length >= 2 ? [a[0]!] : [])) });
+    const warned = new Set((at.delta ? Delta.facts(at.delta, 'warned') : []).flatMap(a => a.length >= 2 ? [a[0]!] : []));
+    const [lively, untold] = at.arrival === 'stay' ? [] : this.lively(screen, at.apart?.texts ?? new Set(),
+      { defs, present, kept: at.kept, own, sight, arrival: at.arrival, recall: at.recall, warned });
     // Nor, at the opening, anyone's doings: the incident has just said who is at the company's elbow.
     const life = charge && own.length ? undefined : lively;
     // Who is alive here is read as ever (every client alike, the opening told apart or not); only its words go unsaid
-    // where the opening has just said them (OR-1687).
-    const said = life && at.apart?.texts.has(life.text) ? undefined : life;
+    // where the opening has just said them (OR-1687); and of whoever it met, with a story to tell besides, that alone
+    // is said (OR-14011: they had been told over whole for the sake of it).
+    const said = life && untold;
     const passing = new Set(screen.observed.filter(o => ['weather', 'ambience'].includes(this.def(defs, o.id)?.aspect ?? ''))
       .map(o => Typography.curl(FictionalTime.prose(o.text))));
     const back = ['return', 'resume'].includes(at.arrival);
@@ -287,14 +288,21 @@ export class GlanceLines {
   // spoken to (Givers, OR-11795): said the first time, and come back to, of one not seen before. Never beside what
   // presses: a danger, a warning, a sound that marks a way; nor of one the place's own line has just told of ("Finnan,
   // who keeps the house, points out Thea. ‘That one is looking for work.’ Finnan has a story to tell."): their row is
-  // led with first all the same.
-  private static lively(screen: Screen, at: Parameters<typeof GlanceLines.life>[1]): Glance['life'] {
-    const life = this.life(screen, at), giver = screen.people.find(p => p.gives);
-    if (!giver || life?.danger || life?.sounds || screen.warned) { return life; }
-    if (['return', 'resume'].includes(at.arrival) && at.recall.sawAt(giver.id)) { return life; }
-    if (life?.id && this.whom(this.def(at.defs, life.id), life.id).includes(giver.id)) { return life; }
+  // led with first all the same. As it is, and as much of it as has not been told.
+  private static lively(screen: Screen, told: ReadonlySet<string>, at: Parameters<typeof GlanceLines.life>[1]):
+    [life: Glance['life'], untold: Glance['life']] {
+    const life = this.life(screen, at), untold = life && told.has(life.text) ? undefined : life;
+    const giver = this.giver(screen, life, at);
+    if (!giver) { return [life, untold]; }
     const has = `${Words.upper(giver.name.split(', ')[0]!)} ${giver.many ? 'have' : 'has'} a story to tell.`;
-    return { ...life, text: this.curl(life ? `${life.text} ${has}` : has), subject: giver.id };
+    const one = { ...life, text: this.curl(life ? `${life.text} ${has}` : has), subject: giver.id };
+    return [one, life && !untold ? { ...one, text: this.curl(has) } : one];
+  }
+  private static giver(screen: Screen, life: Glance['life'], at: Parameters<typeof GlanceLines.life>[1]) {
+    const giver = screen.people.find(p => p.gives);
+    if (!giver || life?.danger || life?.sounds || screen.warned) { return undefined; }
+    if (['return', 'resume'].includes(at.arrival) && at.recall.sawAt(giver.id)) { return undefined; }
+    return life?.id && this.whom(this.def(at.defs, life.id), life.id).includes(giver.id) ? undefined : giver;
   }
   // What is alive here now, the first that holds: a danger; whoever warns the company off; someone it has a stake in;
   // someone doing something; a line that is someone's; someone with something to be asked; and the first time only,

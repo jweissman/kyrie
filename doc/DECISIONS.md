@@ -4638,6 +4638,8 @@ back:
   is met, and walks with nobody.
 - **Somebody sent to look finds something.** The errand is done by looking about the place, not by coming to it, and what
   is found is the plan's or the table's; where a plan has not said, nothing is there, and the plan is told so.
+- **What is asked may be done where they stand.** A turn in a plan's own words that names nowhere is answered on the spot
+  (to be read to, to be hidden), and what comes of it, and what the asker says to it, are the plan's.
 - **In a village start an errand leads under the church** (DR-510): an aim past the edge of the first map is not held, and
   so the plan is told, and not left with a stranger's errand that the notes never show.
 - **The game's own openings too.** Half the lives made at creation open on one, half on the road's meetings as before; a

@@ -208,6 +208,16 @@ describe('a first turn in a plan\'s own words', () => {
     await Narrator.inn(j);
     expect(j.choices().map(c => c.label)).toContain('Ask Captain Brandt whether he would come with you');
   }, 60000);
+  // Told over whole where she had a story to tell besides, for the sake of that one sentence (OR-14011).
+  it('is told once as the room opens, whoever else has a story to tell', async () => {
+    const turn = { id: 'word', who: 'Brunna', role: 'a dwarf miner on strike', pronouns: 'she', what: 'go down and see',
+      happened: 'Something below the mine is knocking back', where: 'Rockhigh' };
+    const { observation } = await new Narrator().call<{ observation: { scene: { lines: string[] } } }>('start_session',
+      { sessionId: 'g', world: 'bb2c876f', country: { terrain: 'mountain', people: 'dwarf' }, origin: 'wanderer', turn,
+        character: { name: 'Thora', calling: 'warrior' } });
+    const said = observation.scene.lines.join('\n');
+    expect(said.split('Something below the mine').length).toBe(2); expect(said).toContain('Brunna has a story to tell.');
+  }, 60000);
   it('is what a plan is given whose turn is like none of the table\'s, and it is told what it has left unsaid', async () => {
     const table = new Narrator(), who = { who: 'Captain Brandt', role: 'the captain of the fort, who cannot read' };
     const { refused, start } = await table.call<{ refused: { why: string }[]; start: { turn: FirstTurn } }>('plan_story',

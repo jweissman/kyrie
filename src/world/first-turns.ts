@@ -117,7 +117,7 @@ export class FirstTurns {
     const names = this.named(region, key, `${as}:who ${other}:other`);
     const role = turn.role ?? new Draw(`${key}:role`).pick(this.said(option, 'role')), who = turn.who ?? names.who!;
     // Told already in what has happened, they are not said over again as they speak.
-    const told = turn.happened?.toLowerCase().includes(this.head(role).at(-1)!) ? `${this.up(forms.they)} turn${forms.s}`
+    const told = turn.happened?.toLowerCase().split(/[^\p{L}-]+/u).includes(this.head(role).at(-1)!) ? `${this.up(forms.they)} turn${forms.s}`
       : `${this.up(role)}${this.aside(role)} turns`;
     return { ...forms, turner: told, es: forms.s ? 'es' : '', as, theyup: this.up(forms.they), who, name: this.called(who),
       other: turn.other ?? names.other!.split(' ')[0]!, role, rolec: `${role},`,

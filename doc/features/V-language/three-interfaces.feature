@@ -534,8 +534,10 @@ Feature: Player, author and procedural agent meeting one authoritative fiction
       described in their own words, 6 lands (the sea coast, islands, desert, canals, a river plain, high snow), 5
       faiths (the sea, the sun, trickery, forge), 3 peoples (nomads, the fey, pirates), an origin and an opening. Mended
       since: every adventure and opening is told by its author's description, wants are looked for there and no more in
-      what people say, none is taken without being asked for, and the World says what a first country can be. What is
-      left is OR-13847, OR-13848 and more lands, the coast and the desert first
+      what people say, none is taken without being asked for, and the World says what a first country can be. 31
+      December, a second narrator's twenty, the ten and ten more: the place held 3, near 6, not there 11. What is left
+      is OR-13848 (a place up the road is offered, and cannot be begun at or led to), OR-14012 and more lands, the coast
+      and the desert first
     When: M22-beta, Instruments
 
   @OR-14002 @P1 @requirement
@@ -572,6 +574,18 @@ Feature: Player, author and procedural agent meeting one authoritative fiction
     Status: closed (30 Dec, narrator-1231)
     When: M22-beta, Instruments
 
+  @OR-14012 @P2 @requirement
+  Scenario: A plan names a cast, and each has a post, a trade and a people the world knows
+    Wanted: of twenty people a narrator named, thirteen were met and were not what they were said to be: the captain
+      left his fort for the inn, the physician could heal nobody, the boy king and the other student were nowhere, and
+      the fey court could not be asked for | a cold narrator, 31 December, first-turn-1231, after OR-13847
+    How: a plan's cast of up to three, each by name, by what they are (a calling or a profession the rules know, whose
+      acts they then have), by where they are found (the place the turn leads to, the inn, the shrine, the road) and by
+      what they are to the first; each drawn as the town's own people are, and kept where they are posted; and a people
+      that keeps no country lent to one of them. Acceptance: of the same twenty, fifteen people held
+    Status: open (31 Dec)
+    When: M22-beta, Instruments
+
   @OR-13847 @P2 @requirement
   Scenario: A narrator sets the first turn of a life, one person who wants one thing as it opens
     Wanted: of ten stories a cold narrator planned, none had its first turn as written; eight rooms opened without the
@@ -585,7 +599,23 @@ Feature: Player, author and procedural agent meeting one authoritative fiction
     Status: open (31 Dec): the five are written (data/origins/prologue.kyrt, DR-643) and drawn for the game too, which
       begins sixty lives on s0 in 24 first scenes, not 10. A second cold narrator, on ten stories of its own and
       the first ten, had none begin as written and nine near it; fourteen first turns said in its own words were each
-      refused, the person with them. Since then one is told in a plan's own words; the count again is left
+      refused, the person with them. Since then one is told in a plan's own words. The twenty again, by the same narrator:
+      every one opened on its own event, and by its strict marks 2 turns were held and 18 near, 7 people held, 12 near and
+      1 not there (30 December's ten: 0 and 4; 0 and 4). A turn is near where its place is not in the country: a hold, a
+      court, a library are told of and not stood in. That is OR-13848 and OR-14001. What a plan cannot say yet is a
+      second person, a people of its own or a post that is kept (OR-14012)
+    When: M22-beta, Instruments
+
+  @OR-14011 @P1 @defect
+  Scenario: Whoever is met on the road is told once, though they have a story to tell besides
+    Wanted: "G printed its opening twice": the meeting whole, and whole again two lines below it | a cold narrator, 31
+      December, first-turn-1231
+    How: what an opening has told was dropped from the first place's lines only where the line was the same to the letter,
+      and "Brunna has a story to tell." had been joined to it; only what is not told yet is said
+    Spec: test/narrator-books.test.ts
+    In: a first turn in a plan's own words
+    Test: is told once as the room opens, whoever else has a story to tell
+    Status: closed (31 Dec, first-turn-1231)
     When: M22-beta, Instruments
 
   @OR-14010 @P1 @defect
