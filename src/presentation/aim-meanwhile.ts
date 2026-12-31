@@ -1,4 +1,4 @@
-import { type Hand, Processes } from '../process';
+import { Companions, type Hand, Processes } from '../process';
 import { EntityIndex } from 'kyr-lang';
 import { AimBesides } from './aim-besides';
 import { AimAnswer, type Aimed, type Ended, type Said } from './aim-answer';
@@ -62,20 +62,24 @@ export class AimMeanwhile {
     const other = HeldLead.instead(campaign, screen);
     if (this.lying(aim)) {
       const at = other || told.continuance?.kind !== 'frontier' ? undefined : this.home(aim)?.name;
-      return this.stays(told, at ? this.look(said, at) : said);
+      return this.stays(told, at ? this.sought(aim, said, at) : said);
     }
-    if (other) { return this.taking(other, told, said); }
+    if (other) { return this.taking(other, told, this.whoever(aim, said)); }
     if (told.continuance?.kind !== 'frontier' || told.acts.some(a => this.goes(a))) { return undefined; }
     const untaken = this.untaken(aim);
     if (untaken) {
       // Never beside itself, where the way back is that very way.
       const acts = told.acts.filter(a => a.choice !== untaken.choice);
       const here = acts.filter(a => !this.back.has(a.why)), back = acts.filter(a => this.back.has(a.why));
-      return { acts: [...here, untaken, ...back].slice(0, Promotion.all), continuance: told.continuance };
+      return { acts: [...here, untaken, ...back].slice(0, Promotion.all),
+        continuance: { ...told.continuance, said: this.whoever(aim, said) } };
     }
     const home = this.home(aim);
-    if (!home) { return undefined; }
-    return this.sent(aim, told, home.step, this.look(said, home.name));
+    if (!home) {
+      const asks = this.whoever(aim, said);
+      return asks === said ? undefined : { acts: told.acts, continuance: { ...told.continuance, said: asks } };
+    }
+    return this.sent(aim, told, home.step, this.sought(aim, said, home.name));
   }
   // The hands; home in a town, other work in hand (homework); or the rooms unseen.
   private static sooner(aim: AimCase, told: Aimed, said: string): Said | undefined {
@@ -84,7 +88,7 @@ export class AimMeanwhile {
   // What of these is worth doing before a fight led into last of all (AimInstead.first): with none, that is led.
   static before(aim: AimCase, told: Said): Said | undefined {
     const said = told.continuance.said ?? '', other = HeldLead.instead(aim.campaign, aim.screen);
-    return this.sooner(aim, told, said) ?? (other && this.taking(other, told, said));
+    return this.sooner(aim, told, said) ?? (other && this.taking(other, told, this.whoever(aim, said)));
   }
   // Barred by a thing nothing the company knows of would open: another aim held with a step to take now, as where it
   // waits on hands (OR-11549: at the gap in the Shift Bridge three lives had been led nowhere for forty moves).
@@ -164,10 +168,11 @@ export class AimMeanwhile {
     return (at.hands ? this.hands(aim, told, at) ?? this.homework(aim, told, at.said) ?? this.unseen(aim, told, at.said)
       : at.through && this.nowhere(aim, told, true)) || told;
   }
-  private static homework({ campaign, screen }: AimCase, told: Aimed, said: string): Said | undefined {
+  private static homework(aim: AimCase, told: Aimed, said: string): Said | undefined {
+    const { campaign, screen } = aim;
     const home = screen.path.some(p => p.kind === 'settlement') && !screen.path.some(p => p.kind === 'site');
     const other = home ? HeldLead.instead(campaign, screen) : undefined;
-    return other && { ...told, ...this.taking(other, told, said) };
+    return other && { ...told, ...this.taking(other, told, this.whoever(aim, said)) };
   }
   // Someone here, or the way to someone known of; asked: whom to ask is said already.
   static hands(aim: AimCase, told: Aimed, { said, hands }: Ended): Said | undefined {
@@ -191,7 +196,7 @@ export class AimMeanwhile {
     const { byId } = EntityIndex.of(aim.campaign.module.entities), site = SiteOutsides.siteOf(byId, at)!;
     // Said of a site with nothing more of it open, it stands alone: the two together were each the other's denial.
     const more = `There is more of ${byId.get(site)!.name} to be seen first.`;
-    const said = stands === aim.stand.spent ? more : `${stands} ${more}`;
+    const said = stands === aim.stand.spent ? more : `${this.whoever(aim, stands)} ${more}`;
     const led = AimGrown.led(AimStride.besides(aim.screen, step, told.acts), step, said);
     return !AimAnswer.risky(step) ? led : { acts: AimAnswer.ungilded(led.acts),
       continuance: { kind: 'led', witness: step.choice, need: true, said } };
@@ -267,12 +272,13 @@ export class AimMeanwhile {
     return open.some(c => FindsFirst.lies(c));
   }
   // Someone the company stands beside who could go with it, by their talk's row; what is gold in it is the asking them
-  // along (the thread census, s4: the talk with the one at the stair gold, and no row in it).
+  // along (the thread census, s4: the talk with the one at the stair gold, and no row in it). By that asking, whether
+  // or not the talk is marked as a companion's: with one along already none is (Companions.marked, OR-14110).
   private static hand({ campaign, screen, open }: AimCase): { step: Candidate; name: string } | undefined {
     const help = Outmatched.hand(campaign);
     const step = help?.at === screen.place.id ? open.find(c => !c.barred && !c.exit && c.subject === help!.who
-      && c.whys.some(w => w === 'companion' || w === 'help')) : undefined;
-    const asking = step?.leaves?.companion ?? step?.leaves?.help;
+      && (!!c.leaves?.help || c.whys.some(w => w === 'companion' || w === 'help'))) : undefined;
+    const asking = step?.leaves?.help;
     return step && { step: asking ? { ...step, leaves: { ...step.leaves, advance: asking } } : step,
       name: CompanySenses.label(campaign, help!.who) };
   }
@@ -280,9 +286,22 @@ export class AimMeanwhile {
   // it as one; else home, where they are in the first town; else the first step of the way there.
   private static known(aim: AimCase): { step: Candidate; said: string } | undefined {
     const help = Outmatched.hand(aim.campaign), step = this.to(aim, help) ?? this.camp(aim, help);
-    const at = help && (EntityIndex.of(aim.campaign.module.entities).byId.get(help.at)?.name ?? help.at);
-    return step && help ? { step, said: `${Words.upper(Outmatched.called(aim.campaign, help.who))}, at ${at}, ${
-      help.paid ? 'is looking for work' : 'might come along'}.` } : undefined;
+    return step && help ? { step, said: this.would(aim, help) } : undefined;
+  }
+  private static would({ campaign }: AimCase, { who, at, paid }: Hand): string {
+    const name = EntityIndex.of(campaign.module.entities).byId.get(at)?.name ?? at;
+    return `${Words.upper(Outmatched.called(campaign, who))}, at ${name}, ${paid ? 'is looking for work' : 'might come along'}.`;
+  }
+  // Where nobody is led to for their hands: whoever would go, though the way to them is no row here (in kite's
+  // undercroft a way not yet taken led, and nobody was named: OR-14037), or who would for more coin than it has.
+  private static whoever(aim: AimCase, said: string): string {
+    const help = Outmatched.hand(aim.campaign), dear = help ? undefined : Outmatched.dearer(aim.campaign);
+    return help && help.at !== aim.here ? `${said} ${this.would(aim, help)}` : dear ? `${said} ${dear}` : said;
+  }
+  // And what home is gone to for: either; or paid work, where it is coin that is wanting, or no hands could be had.
+  private static sought(aim: AimCase, said: string, town: string): string {
+    const { campaign } = aim, paid = Companions.full(campaign.readout) || !!Outmatched.dearer(campaign);
+    return this.look(this.whoever(aim, said), town, paid && !Outmatched.hand(campaign) ? 'paid work' : 'either');
   }
   // The row of the way to them from here (Hand.by); none where they are here.
   static to(aim: AimCase, help: Hand | undefined): Candidate | undefined {

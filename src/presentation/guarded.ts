@@ -8,7 +8,7 @@ import { SiteOutsides } from './site-outsides';
 import { DangerSense } from './danger-sense'; import { OpenQuestion } from './open-question';
 import { Knowing } from './knowing';
 import type { ExitRow } from './screen-types'; import type { PlayerSnapshot } from './player-view';
-import { Keepers, LegBars, Provocation, Ways } from '../process';
+import { Companions, Keepers, LegBars, Provocation, Ways } from '../process';
 import { CompanySaid } from './company-said'; import { CompanySenses } from './company-senses';
 import { KnownWays, type Leg, type Over, type Way } from './known-ways';
 
@@ -172,8 +172,12 @@ export class Guarded {
       const site = held && (SiteOutsides.siteOf(byId, held) ?? held);
       const now = CompanySaid.moreNow(CompanySaid.alone(campaign.readout.partyIds));
       return site && `By all they say of ${CompanySenses.label(campaign, site)}, what keeps it is ${now}: `
-        + `${AimGrown.first(CompanyLodging.earned(campaign))}`;
+        + `${Guarded.wants(campaign)}`;
     });
+  }
+  // What the company wants first, as it is, before what is beyond it (AimGrown.first).
+  static wants(campaign: CampaignView): string {
+    return AimGrown.first(CompanyLodging.earned(campaign), Companions.full(campaign.readout));
   }
   private static world(campaign: CampaignView) { return campaign.world; }
   // Whether any there would fall on the company, however the fight would go: dwellers not peaceable that do not let
@@ -236,7 +240,7 @@ export class Guarded {
   // company wants first.
   static held(campaign: CampaignView, room: string, keeper: string): Required<Omit<Held, 'past'>> {
     const there = Keepers.bands(campaign, room).filter(g => Guarded.named(campaign, g) === keeper);
-    return { many: Guarded.many(campaign, keeper), first: AimGrown.first(CompanyLodging.earned(campaign)),
+    return { many: Guarded.many(campaign, keeper), first: Guarded.wants(campaign),
       felling: there.length > 0 && !there.some(g => DangerSense.beyond(campaign, g)),
       alone: CompanySaid.alone(campaign.readout.partyIds) };
   }

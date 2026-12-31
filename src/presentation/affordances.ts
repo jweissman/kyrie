@@ -331,7 +331,10 @@ export class Affordances {
     const within: Partial<Record<Why, string>> = { ...answer?.command ? { answer: answer.command } : {},
       ...this.kept(kept, asked), ...moving[0] ? { advance: moving[0].command! } : {},
       ...take ? { spoils: take, ...!moving[0] ? { advance: take } : {} } : {},
-      ...this.spoken({ learned, next }), ...anew.leaves, ...joining ? { companion: joining.command! } : {},
+      ...this.spoken({ learned, next }), ...anew.leaves,
+      // Whoever an aim wants (help) as whoever might join at all: with one along nobody is marked as a companion, and
+      // the talk led to then had no asking in it to go on to (OR-14110).
+      ...joining ? { companion: joining.command!, help: joining.command! } : {},
       ...looked ? { unlooked: looked.command! } : {}, ...person ? this.owedFor(s, leaves, screen) : {},
       ...Leaves.sign(s, { opener: this.command(opener), looked, leaves, r }),
       // The place's own act within (AT-07: the cart in the ditch lit worth a look, and nothing inside it).

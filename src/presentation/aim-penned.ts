@@ -1,8 +1,6 @@
 import { EntityIndex } from 'kyr-lang';
 import { AimAnswer, type Aimed } from './aim-answer';
 import type { AimCase } from './aim-case';
-import { AimGrown } from './aim-grown';
-import { CompanyLodging } from './company-lodging';
 import { CompanyRecall } from './company-recall';
 import { CompanySenses } from './company-senses';
 import { Guarded } from './guarded';
@@ -48,7 +46,7 @@ export class AimPenned {
   }
   // What was said, less what the company would want first (as it was, where it wants nothing first).
   static beyond(campaign: Campaign, said: string): string {
-    const first = AimGrown.first(CompanyLodging.earned(campaign));
+    const first = Guarded.wants(campaign);
     return said.endsWith(first) ? `${said.slice(0, -first.length).replace(/[:;]\s*$/, '')}.` : said;
   }
   // The nearest room not yet seen with nothing in it to ask twice of, else with nothing beyond the company, and by no

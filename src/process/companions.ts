@@ -26,9 +26,11 @@ export class Companions {
   static marked(campaign: From): ReadonlySet<string> {
     return campaign.partyIds.length > 1 ? new Set() : this.possible(campaign);
   }
+  // Whether it is as many as it can be, and none could join it whoever would.
+  static full({ partyIds }: Pick<From, 'partyIds'>): boolean { return partyIds.length >= Membership.most; }
   static among(campaign: From): Among {
     const actor = campaign.playerActor, { world, partyIds } = campaign;
-    if (!actor || partyIds.length >= Membership.most || !world.relates('willing')) {
+    if (!actor || this.full({ partyIds }) || !world.relates('willing')) {
       return { possible: new Set(), dear: [] };
     }
     return ProcessMemo.carried(campaign, `companions|${actor}`, () => this.read(world, actor));

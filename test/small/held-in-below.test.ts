@@ -1,7 +1,6 @@
 import { describe, expect, it } from 'bun:test';
 import { AimAside } from '../../src/presentation/aim-aside';
-import { AimGrown } from '../../src/presentation/aim-grown';
-import { CompanyLodging } from '../../src/presentation/company-lodging';
+import { Guarded } from '../../src/presentation/guarded';
 import { GlanceLeads } from '../../src/presentation/glance-leads';
 import { GlancePage } from '../../src/presentation/glance-page';
 import { LevelEarned } from '../support/level-earned';
@@ -78,7 +77,7 @@ describe('a company held in below by what is beyond it', () => {
     const told = (stands: string) => GlanceLeads.past({ acts: [], continuance: { kind: 'frontier', said: stands } }, page)
       .continuance;
     LevelEarned.by(t.campaign);
-    for (const stands of [`The foot of the winze: ${AimGrown.first(CompanyLodging.earned(t.campaign))}`, AimAside.unfound]) {
+    for (const stands of [`The foot of the winze: ${Guarded.wants(t.campaign)}`, AimAside.unfound]) {
       expect(told(stands)).toMatchObject({ kind: 'led', said });
     }
     expect(told(day)).toMatchObject({ kind: 'frontier', said: day });

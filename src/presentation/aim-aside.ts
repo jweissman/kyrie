@@ -13,7 +13,7 @@ import { AimMeans } from './aim-means'; import { KeptOff } from './kept-off';
 import { KnownWays } from './known-ways'; import { Knowing } from './knowing';
 import { LightSought } from './light-sought';
 import { Guarded } from './guarded';
-import { AimBesides } from './aim-besides'; import { AimGrown } from './aim-grown'; import { CompanyLodging } from './company-lodging';
+import { AimBesides } from './aim-besides';
 import { HandsSought } from './hands-sought';
 import { Outmatched } from './outmatched';
 import { SiteOutsides } from './site-outsides';
@@ -353,7 +353,7 @@ export class AimAside {
   }
   private static wanted(campaign: CampaignView): { first: string; alone: boolean } {
     const { partyIds } = campaign.readout;
-    return { first: AimGrown.first(CompanyLodging.earned(campaign)), alone: CompanySaid.alone(partyIds) };
+    return { first: Guarded.wants(campaign), alone: CompanySaid.alone(partyIds) };
   }
   // That site, gone into already; none where the step is something known within it.
   private static into(campaign: CampaignView, stand: Stand, lead: AimLead): string | undefined {

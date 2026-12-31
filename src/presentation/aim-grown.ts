@@ -15,13 +15,16 @@ import type { Screen } from './screen-types';
 //   stair, back, round the chamber and into the dead of the mound, where one of the four fell (OR-11106).
 export class AimGrown {
   static readonly more = 'more hands, or more seasoning, first.';
+  // A company as many as it can be is told of no hands: s4's cleric, three beside her, had been told to find more, whom
+  // none of them could have asked along (OR-13989).
+  static readonly seasoned = 'more seasoning, first.';
   private static is({ who, you, level }: Earned): string {
     return `${you ? 'you are' : `${who} is`} ready for level ${level}`;
   }
   // What a company wants before what is beyond it as it stands: the end of what is said of that, wherever it is said.
-  // earned: who has a level to take (CompanyLodging.earned), here and below.
-  static first(earned: Earned | undefined): string {
-    return earned ? `a night under a roof first, for ${this.is(earned)}.` : this.more;
+  // earned: who has a level to take (CompanyLodging.earned), here and below; full: the company is as many as it can be.
+  static first(earned: Earned | undefined, full: boolean): string {
+    return earned ? `a night under a roof first, for ${this.is(earned)}.` : full ? this.seasoned : this.more;
   }
   // setting: where the aim's step goes (CompanyLodging.setting), which nothing here may go on toward (come in to the
   // inn, the way back out is not led again). A bed here is slept in before any way on goes out of it, unless the step

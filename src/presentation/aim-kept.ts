@@ -1,9 +1,7 @@
 import type { Said } from './aim-answer';
-import { AimGrown } from './aim-grown';
 import type { AimCase } from './aim-case';
 import { AimInstead } from './aim-instead';
 import { AimMeanwhile } from './aim-meanwhile';
-import { CompanyLodging } from './company-lodging';
 import { CompanySaid } from './company-said';
 import { CompanySenses } from './company-senses';
 import { Guarded } from './guarded';
@@ -39,7 +37,7 @@ export class AimKept {
     const { campaign, here } = c, to = c.to(step), { subject } = step;
     if (to || !subject) {
       const over = step.marks.some(m => m.kept && (m.danger === 'grave' || m.danger === 'deadly'));
-      const first = AimGrown.first(CompanyLodging.earned(campaign));
+      const first = Guarded.wants(campaign);
       return to ? SiteRest.held(CompanySenses.label(campaign, to),
         { over, first, alone: CompanySaid.alone(campaign.readout.partyIds) })
         : `Your aim's way on is a fight you may ${over ? 'well lose' : 'not come out of'}: ${first}`;
