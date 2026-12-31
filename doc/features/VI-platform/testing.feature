@@ -1483,3 +1483,21 @@ Feature: Testing instruments
       difference looked into; then the older check of that number is taken away. No ceiling moves on the way
     Status: open (31 Dec)
     When: M22-beta, Instruments
+
+  @OR-14099 @P2 @requirement
+  Scenario: Each Sunday a page says how the week's numbers stand beside the last
+    Wanted: The night's readings are kept for ninety days (the artifacts of lanes.yml), and nothing compares them: whether the game
+      grew slower in a month is found by hand | the owner, 31 December (asks/2026-12-31-a-weekly-run.md, DR-680)
+    How: a script reads the artifacts of the week's nights and writes the page, so the first can look back over the weeks already
+      kept; weekly.yml runs it on Sunday. A number that was not read says so, and is not taken for nothing
+    Status: open (31 Dec)
+    When: M22-beta, Instruments
+
+  @OR-14100 @P2 @requirement
+  Scenario: The longest walks are the week's, where the night holds their promise more cheaply
+    Wanted: The kept times come to 857 minutes, the ten longest specs being 14 in the hundred of it and the fifty longest 32 | the
+      owner, 31 December (asks/2026-12-31-a-weekly-run.md, DR-680)
+    How: a `week` list in test/lanes.json, each entry with why and the night's spec that holds the same; the fifty longest are read
+      first. One that has nothing cheaper beside it is made shorter, or gets that spec, before it moves. On demand can run the list
+    Status: open (31 Dec)
+    When: M22-beta, Instruments

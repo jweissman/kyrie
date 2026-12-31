@@ -5503,3 +5503,23 @@ Trade-off: two keepers of one number for a week is more to run, and a disagreeme
 
 [The ask](architecture/mission-22/beta/asks/2026-12-31-short-readings-and-packages.md). Adds to: DR-012, DR-247, DR-421,
 DR-641. Rows: OR-14095, OR-14096, OR-14097, OR-14098.
+
+### DR-680 · A weekly run: one page of what changed in the week, and the longest walks · 2026-12-31 · active
+
+The owner, 31 December: "having a _weekly_ run that we can shift _very_ long journeys etc to, but which mostly just tracks
+things it would be interesting to know week over week". The lead's calls, which can be taken back:
+
+- **It is a page before it is a run.** On Sunday, after the night's run, one page gives each number for this week, the last, and
+  four weeks ago. It gates nothing.
+- **A week's number is the median of its nights,** with the least and the most beside it. One night proves little: the first
+  frame was read at 4,429 ms on one night and at 3,248 the next day.
+- **What it follows:** how fast the game is (a start, the first frame, the first presses, a turn, its heap); what the tests cost
+  (minutes, the longest, how many need the player or more); the register (opened, closed, left); the world (towns with a use,
+  what a trip earns); and size (code, documents, the largest knot of imports).
+- **A long walk moves to the week** only where something cheaper holds the same promise every night, and the page names both.
+  What guards against a dead end or a lost game stays with the night until it has that.
+- **A red week is a red main,** read on Monday and mended first, as a red night is.
+
+Trade-off: a fault that only a moved walk would find may be a week old when it is found.
+
+[The ask](architecture/mission-22/beta/asks/2026-12-31-a-weekly-run.md). Adds to: DR-521, DR-286. Rows: OR-14099, OR-14100.
