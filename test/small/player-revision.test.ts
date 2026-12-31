@@ -19,7 +19,7 @@ import { Played } from '../support/played';
 // perceived, the knowledge door and what is withheld (a skill lacked, coin short, a service refused) each read, in
 // place of a key of their own. Two readers of one revision read one value; a changed world or log is a new revision,
 // and every reading is worked out again for it; two campaigns never share one; and what is kept is what would be
-// worked out afresh, at every place of the arrivals track (test/player-revision-oracle holds the golden walk and a
+// worked out afresh, at every place of the arrivals track (test/screen-oracle holds the golden walk and a
 // journey to the same).
 const readings = (c: Campaign) => ({ frame: PlayerFrame.of(c), seen: PlayerView.observe(c), knowing: Knowing.of(c),
   skills: SkillReading.read(c), coin: CoinReading.read(c), refused: RefusalReading.read(c) });
