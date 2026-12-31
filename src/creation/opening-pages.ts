@@ -160,7 +160,10 @@ export class OpeningPages {
     said: 'The encyclopedia: which book', act: { kind: 'read', href: 'encyclopedia/index.html' } };
   static readonly tools: PageRow = { id: 'options', label: 'Options', glyph: 'the_tools',
     said: 'Options: the settings, a save file, the crystal ball', act: { kind: 'options' } };
-  static readonly rail: readonly PageRow[] = [SerialPage.mark, OpeningPages.tools, OpeningPages.book];
+  // The arenas (DR-686, OR-14119), a page of their own: nothing of them is loaded until this is pressed.
+  static readonly arenas: PageRow = { id: 'arenas', label: 'The arenas', glyph: 'the_sword',
+    said: 'The arenas: great floors to look over', act: { kind: 'read', href: 'arenas/index.html' } };
+  static readonly rail: readonly PageRow[] = [SerialPage.mark, OpeningPages.arenas, OpeningPages.tools, OpeningPages.book];
   // New Game (FirstChoice.step): its question over its rows, under the sky the title's fire is let go into, which every
   // page of the making has too (DR-533, OR-13303); where a country is kept, which world.
   static begin(where: Where = {}): EnginePage {

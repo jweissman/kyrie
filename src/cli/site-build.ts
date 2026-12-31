@@ -155,6 +155,7 @@ export class SiteBuild {
     // The site's front page is the door before any world's console (WorldDoor, OR-8598); the console is mono.html.
     await writeFile(join(out, 'index.html'), WorldDoor.html(WorldDoor.doors(Scenarios.worlds)));
     await this.health(out);
+    await this.arenas(out);
     await writeFile(join(out, '.nojekyll'), '');
     await writeFile(join(out, 'version.json'), `${JSON.stringify({ commit: this.commit(), built: new Date().toISOString() })}\n`);
     const handbooks = new Handbooks(this.root, CanonVocabulary.context(), CatalogContext.canon);
@@ -171,6 +172,15 @@ export class SiteBuild {
         KYRIE_DEV: 'false' } });
     if (!result.success) { throw new AggregateError(result.logs, 'Health build failed'); }
     await cp(join(this.root, 'web/reader/health.html'), join(out, 'health.html'));
+  }
+  // The arenas behind the title's sword (web/arenas, OR-14119): a page and a script of their own, with their pictures as
+  // scripts/arenas/tiles.ts painted them, none of it loaded with the title.
+  static async arenas(out: string) {
+    const from = join(this.root, 'web/arenas'), to = join(out, 'arenas');
+    const result = await Bun.build({ entrypoints: [join(from, 'arenas-main.ts')], target: 'browser', format: 'iife',
+      outdir: to, naming: 'arenas.js', minify: true });
+    if (!result.success) { throw new AggregateError(result.logs, 'Arenas build failed'); }
+    for (const file of ['index.html', 'arenas.css', 'made']) { await cp(join(from, file), join(to, file), { recursive: true }); }
   }
   // An author's preview: the reader unminified, with the campaign's directories, and a page that reloads itself when
   // the preview server says it has built again.

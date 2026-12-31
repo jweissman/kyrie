@@ -1,0 +1,104 @@
+import type { Point } from 'kyr-cartographer';
+
+type Both = [number, number];
+interface Aim { at: Both; scale: number; hold?: { square: Point; view: Point }; slow: number }
+
+// What an arena is looked at through, with nothing drawn: the square at the middle of the view, and how many points of
+// the page there are to a square. A hand moves it at once; let go, or asked by the wheel or a key, it eases to where it
+// is going, and goes the other way as soon as it is asked to. What is under the hand stays under it. Taken past the
+// picture's edge, or nearer or further than it goes, it gives less and less, and is drawn back when let go
+// (BoardCamera's manners, for a flat picture).
+export class ArenaLens {
+  at: Both = [0, 0];
+  scale = 1;
+  // How many squares are seen across the view at the nearest.
+  static readonly nearest = 10;
+  // How long, in milliseconds, it takes to go most of the way: when asked nearer or further, and when let go.
+  static readonly slow = { zoom: 80, coast: 160 };
+  // How much of a hand's going past an edge is given.
+  private static readonly give = 0.35;
+  private box: readonly [number, number, number, number] = [0, 0, 1, 1];
+  private size: Both = [1, 1];
+  private aim?: Aim;
+  constructor(private readonly still = false) {}
+  of(box: ArenaLens['box'], size: Both): void {
+    [this.box, this.size, this.aim] = [box, size, undefined];
+    this.at = [box[0] + box[2] / 2, box[1] + box[3] / 2];
+    this.scale = this.least;
+  }
+  fit(size: Both): void {
+    const whole = this.scale <= this.least * 1.001;
+    [this.size, this.aim] = [size, undefined];
+    this.scale = whole ? this.least : this.most(this.scale);
+    this.at = this.kept(this.at, this.scale);
+  }
+  // The whole of it in view; and as near as it goes, which on a wide page is no nearer than on a square one.
+  get least(): number { return Math.min(this.size[0] / this.box[2], this.size[1] / this.box[3]); }
+  get greatest(): number { return Math.max(this.least, Math.min(...this.size) / ArenaLens.nearest); }
+  // The size it is going to, for whoever has pictures to fetch.
+  get going(): number { return this.aim?.scale ?? this.scale; }
+  get moving(): boolean { return !!this.aim; }
+  private most(scale: number): number { return Math.max(this.least, Math.min(this.greatest, scale)); }
+  square([x, y]: Point, at = this.at, scale = this.scale): Both {
+    return [at[0] + (x - this.size[0] / 2) / scale, at[1] + (y - this.size[1] / 2) / scale];
+  }
+  view([x, y]: Point): Both {
+    return [this.size[0] / 2 + (x - this.at[0]) * this.scale, this.size[1] / 2 + (y - this.at[1]) * this.scale];
+  }
+  // How far from the picture's middle the view may look, brought back to it: nowhere but the middle with the whole in
+  // view, and as far as its edge from near. No further in than this, or a place pressed on would slip from under the
+  // hand while the picture still has room to spare beside it.
+  private kept(at: Point, scale: number): Both {
+    const part = Math.max(0, 1 - this.least / scale) / 2;
+    return ([0, 1] as const).map(i => {
+      const middle = this.box[i]! + this.box[i + 2]! / 2, far = this.box[i + 2]! * part;
+      return Math.max(middle - far, Math.min(middle + far, at[i]));
+    }) as Both;
+  }
+  // The middle of the view at a size, so that a square of the floor stands at a point of the view.
+  private held({ square, view }: NonNullable<Aim['hold']>, scale: number): Both {
+    return [square[0] - (view[0] - this.size[0] / 2) / scale, square[1] - (view[1] - this.size[1] / 2) / scale];
+  }
+  // Nearer or further by so many times about a point of the view, eased. Asked the other way, it turns from where it is.
+  nearer(times: number, view: Point): void {
+    const turned = this.aim && (this.aim.scale - this.scale) * (times - 1) < 0;
+    const scale = this.most((turned ? this.scale : this.going) * times);
+    this.aim = { at: this.at, scale, hold: { square: this.square(view), view }, slow: ArenaLens.slow.zoom };
+  }
+  // By the hand, at once: what was under one point of the view is now under another, so many times nearer.
+  drag(from: Point, to: Point, times = 1): void {
+    const square = this.square(from), past = times > 1 ? this.scale >= this.greatest : this.scale <= this.least;
+    this.aim = undefined;
+    this.scale *= times ** (past ? ArenaLens.give : 1);
+    const want = this.held({ square, view: to }, this.scale), out = this.out();
+    this.at = this.at.map((a, i) => a + (want[i]! - a) * (out[i]! * (want[i]! - a) > 0 ? ArenaLens.give : 1)) as Both;
+  }
+  // How far past the picture's edge it has been taken, each way, in squares.
+  private out(): Both {
+    const kept = this.kept(this.at, this.scale);
+    return [this.at[0] - kept[0], this.at[1] - kept[1]];
+  }
+  // Let go while going so many points of the page, and so many times nearer (its logarithm), in a millisecond.
+  let([x, y]: Point, nearer = 0, view?: Point): void {
+    const slow = ArenaLens.slow.coast, scale = this.most(this.scale * Math.exp(this.still ? 0 : nearer * slow));
+    const far = this.still ? 0 : slow / this.scale;
+    if (view && nearer) { this.aim = { at: this.at, scale, hold: { square: this.square(view), view }, slow }; return; }
+    this.aim = { at: this.kept([this.at[0] - x * far, this.at[1] - y * far], scale), scale, slow };
+  }
+  // The next frame, so many milliseconds on. Whether anything moved.
+  step(ms: number): boolean {
+    const { aim } = this;
+    if (!aim) { return false; }
+    const part = this.still ? 1 : 1 - Math.exp(-ms / aim.slow), out = this.out();
+    const near = Math.abs(Math.log(aim.scale / this.scale)) * (1 - part) < 5e-4;
+    this.scale = near ? aim.scale : this.scale * (aim.scale / this.scale) ** part;
+    const to = aim.hold ? this.kept(this.held(aim.hold, this.scale), this.scale) : aim.at;
+    const left = aim.hold ? out : [this.at[0] - to[0], this.at[1] - to[1]] as const, there = (n: number) =>
+      Math.abs(n) * (1 - part) * this.scale < 0.1;
+    if (near && left.every(there)) { this.at = to; this.aim = undefined; return true; }
+    this.at = [to[0] + left[0] * (1 - part), to[1] + left[1] * (1 - part)];
+    return true;
+  }
+  // Left where it is.
+  stop(): void { this.aim = undefined; }
+}

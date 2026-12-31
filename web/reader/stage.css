@@ -490,6 +490,9 @@
 .enc-overlay .enc-narrow { display: none; }
 @media (max-width: 599px) { .enc-overlay .enc-whole { display: none; } .enc-overlay .enc-narrow { display: inline; } }
 .enc-page { display: block; width: 100%; height: 100%; border: 0; background: var(--folio-paper); }
+/* The arenas, opened over the title in the same way: the dark, edge to edge (OR-14119). */
+.enc-overlay.enc-frame:not([data-books]) { display: block; background: var(--ground); }
+.enc-overlay.enc-frame:not([data-books]) .enc-page { background: var(--ground); }
 .story .story-search { display: flex; align-items: baseline; gap: 12px; margin: 0 0 18px; }
 .story .story-search input { flex: 1 1 auto; max-width: 22em; font: 400 15px/1.3 var(--do); color: var(--ivory); background: var(--choice-ground);
   border: 1px solid var(--choice-edge); border-radius: var(--radius-control); padding: 9px 12px; }
