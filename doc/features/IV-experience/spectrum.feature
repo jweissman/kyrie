@@ -1244,3 +1244,8 @@ Feature: The Spectrum: the player descaled, a rendering option
     Spec: test/features/interface/spectrum-frame.pin.test.ts
     In: Interface › The Spectrum's frame
     Test: says nothing in its console line in play, neither the hour nor what kind of page it is
+
+  Scenario: stands right under the rows, what the lit row is under it
+    Spec: test/features/interface/spectrum-keys-line.pin.test.ts
+    In: Interface › The Spectrum's keys said whole
+    Test: stands right under the rows, what the lit row is under it
