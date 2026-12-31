@@ -10,7 +10,7 @@ export { Demands } from './demands';
 export { Keepers } from './keepers';
 export { Lights } from './lights';
 export { Processes } from './processes';
-export { Provocation } from './provocation';
+export { Provocation, type Failing } from './provocation';
 export { Recourses } from './recourses';
 export { RefusalReasons } from './refusal-reasons';
 export { Sellers } from './sellers';

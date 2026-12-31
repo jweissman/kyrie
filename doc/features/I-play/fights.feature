@@ -1979,5 +1979,14 @@ Feature: Fights that cost
     Test: says so, where they fall on the company at once
     Sources: a blind play of the painted page at 610724d3, 31 December (cold/results, wanderer, turns 34 and 35)
     Status: closed (31 Dec): the row says "fail, and you fight: beyond you", or "fail, and you go or fight" where failing only
-      ends their leave to be there, in the words a foe is judged by; read of every try in the data; and who casts a spell for it is
-      said once
+      ends their leave to be there, in the words a foe is judged by; every try in the data whose own failure brings one was read; and who casts a spell for
+      it is said once. A fight brought later by a rule of its own is OR-14036
+
+  @OR-14036 @P2 @defect
+  Scenario: A try whose failure brings a fight by a later rule says so too
+    Wanted: A failure that only sets a mark, which a rule reads a turn or more later, brings a fight its row does not name: the
+      mint's fuse (the bailiff wakes), the Silent Lord's hunt, the tins of bound-howe (the foreman), the hum of the arcology |
+      read from the data for OR-14109, 31 December
+    How: the act says whom its failure rouses, and Provocation reads it as it reads whom a failure sets on the company
+    Status: open (31 Dec)
+    When: M22-beta, World

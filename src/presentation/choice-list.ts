@@ -81,13 +81,12 @@ export interface Choice {
   // compares, dear, a sale's (TradeQuestion). costs, decides: what doing it takes from the purse (Act.costs), and
   // whether it rules out others said there (Act.decides), drawn by no client (OR-9890, OR-10432); final: whether a try
   // failed is the only one (Act.final); spends: the minutes it takes, half an hour or more (Act.spends);
-  // follows: what comes of it that its words leave out (Act.follows); looks: how the try looks (Act.looks); fails: the
-  // fight that failing brings (Act.fails). What costs coin or hours, has one try, or may bring on a fight, is said on the row where its words do not (Depth.stake).
+  // follows: what its words leave out (Act.follows); looks: how the try looks (Act.looks); fails: the fight failing
+  // brings (Act.fails). What costs coin or hours, has one try or may bring a fight is said where its words do not.
   emblem?: string;
   // terms: what it is for, beside its coin ("6 coin for a week": Act.terms).
   priced?: { coin: number; terms?: string; left?: number; use?: string; versus?: string; dear?: true; fetches?: true };
-  costs?: number; decides?: true; final?: true; spends?: number; follows?: string; looks?: string;
-  fails?: string;
+  costs?: number; decides?: true; final?: true; spends?: number; follows?: string; looks?: string; fails?: string;
 }
 // What the choices are about: a person, a creature, a thing, the ways out, the company itself.
 export interface Section {

@@ -34,6 +34,7 @@ export class RowStakes {
     return c.costs || c.final || c.looks || c.fails || c.follows || spends || fight ? {
       ...c.costs ? { costs: c.costs, ...this.terms(c) } : {},
       ...c.final ? { final: c.final } : {}, ...spends ? { spends } : {}, ...c.follows ? { follows: c.follows } : {},
-      ...c.looks ? { looks: c.looks } : {}, ...c.fails ? { fails: c.fails } : {}, ...fight ? { fight } : {} } : undefined;
+      ...c.looks ? { looks: c.looks } : {}, ...c.fails ? { fails: c.fails } : {},
+      ...fight ? { fight } : {} } : undefined;
   }
 }

@@ -25,8 +25,9 @@ import { MarkAsked, type Asked } from './mark-asked';
 // - stake: what the press takes from the purse, the hours of a long way or of a try that may fail, that there is one
 //   try, its odds, the fight that failing brings, a load that would slow the company, and how a fight it begins would
 //   go, where the intent drops them: from the act's own fields (Choice.costs, Choice.spends, Choice.final,
-//   Choice.looks, Choice.fails, Choice.follows, its fight's mark), the one that weighs most first, drawn on the row by every client, lit or not (OR-11567: "Sit down
-//   across from Morwen" had taken a coin, said only in the line under the rows, and only of the row lit).
+//   Choice.looks, Choice.fails, Choice.follows, its fight's mark), the one that weighs most first, drawn on the row by
+//   every client, lit or not (OR-11567: "Sit down across from Morwen" had taken a coin, said only in the line under
+//   the rows, and only of the row lit).
 // - more: whether a second look at it says anything (what it says beyond its intent, or a why), and how a hand that
 //   cannot hover reaches it (OR-2270; the owner, 28 November: a tap reads, a long press commits): 'press', the row's
 //   own press, where the engine says the row is held (Press, OR-1975: a press reads it and a hold takes it); 'beside',
