@@ -1,321 +1,238 @@
-import type { Box, Point } from '../plan-types';
 import type { StructureThing } from '../structure-types';
-import type { Colour } from './brush';
-import { ThingBrush, type Placed } from './thing-brush';
+import type { Colour, ProfileDepth } from './brush';
+import { StillLife } from './still-life';
+import type { Placed, ThingBrush } from './thing-brush';
+import { Workshop } from './workshop';
 
-const oak: Colour = [128, 82, 48], dark: Colour = [68, 43, 32], pine: Colour = [177, 125, 74];
-const straw: Colour = [208, 170, 96], linen: Colour = [225, 210, 177], russet: Colour = [150, 58, 43];
-const iron: Colour = [63, 66, 74], steel: Colour = [157, 169, 174], brass: Colour = [200, 145, 74];
-const water: Colour = [70, 124, 136], black: Colour = [39, 30, 33], sage: Colour = [108, 144, 80];
+const oak: Colour = [133, 82, 46], pine: Colour = [181, 126, 72], dark: Colour = [85, 55, 35];
+const straw: Colour = [207, 162, 79], iron: Colour = [67, 69, 72], steel: Colour = [152, 161, 162];
+const sand: Colour = [179, 167, 142], gold: Colour = [213, 165, 77], stone: Colour = [135, 130, 122];
+const water: Colour = [57, 113, 128], red: Colour = [151, 51, 36], paper: Colour = [226, 207, 166];
+const green: Colour = [47, 98, 65], copper: Colour = [183, 98, 48];
 
-// The fittings of a working household. A piece is drawn facing the reader, from its back left (0,0) to its front
-// right (1,1), then turned to face into the room. A round part keeps its shape even on a long bench.
-export class Fittings {
-  private readonly unit: number;
-  private constructor(private readonly it: Placed, private readonly by: ThingBrush) {
-    this.unit = Math.min(it.box[2], it.box[3]);
-  }
-  private at([u, v]: Point): Point {
-    const { box: [x, y, w, h], facing } = this.it;
-    switch (facing) {
-      case 0: return [x + w * v, y + h * (1 - u)];
-      case 1: return [x + w * u, y + h * v];
-      case 2: return [x + w * (1 - v), y + h * u];
-      default: return [x + w * (1 - u), y + h * (1 - v)];
-    }
-  }
-  private box([x, y, w, h]: Box, colour: Colour, high: number, round = 0.02): void {
-    const [l, t] = this.at([x, y]), [r, b] = this.at([x + w, y + h]);
-    this.by.on.box([Math.min(l, r), Math.min(t, b), Math.abs(r - l), Math.abs(b - t)], { colour, high }, round);
-  }
-  private disc([x, y, r]: readonly [number, number, number], colour: Colour, high: number, to = high): void {
-    this.by.dome([...this.at([x, y]), r * this.unit], colour, high, to);
-  }
-  private line(points: Point[], width: number, colour: Colour, high: number): void {
-    this.by.on.line(points.map(p => this.at(p)), width * this.unit, { colour, high });
-  }
-  private shape(points: Point[], colour: Colour, high: number): void {
-    this.by.on.shape(points.map(p => this.at(p)), { colour, high });
-  }
+export class Fittings extends Workshop {
+  private static readonly depths: Partial<Record<StructureThing, ProfileDepth>> = {
+    worktable: [0.22, 0.02, undefined, 0.48], inlay: [0.19, 0.04, undefined, 0.42],
+    canopy: [0.02, 0.05, 0.22, 0.55], instrument: [0.2, 0.04, undefined, 0.54],
+    effigy: [0.12, 0.18, 0.28, 0.44], shrinework: [0.12, 0.08, 0.23, 0.5], find: [0.02, 0, undefined, 0.45],
+  };
+  static depth(kind: StructureThing): ProfileDepth { return this.depths[kind] ?? [0.1, 0.3, 0.12]; }
+  private static readonly pieces = ['millstone', 'sacks', 'skep', 'well', 'printingpress', 'orrery', 'breadoven',
+    'telescope', 'hay', 'manger', 'trough', 'nestboxes', 'handcart', 'sawbench', 'bellows', 'grindstone',
+    'quintain', 'shields', 'kneadingboard', 'washstand', 'herbbed', 'dryingrack', 'alembic', 'phials',
+    'lectern', 'writingdesk', 'scrollrack', 'sundial', 'font', 'vestments', 'anvil'] as const;
   static paint(kind: StructureThing, it: Placed, by: ThingBrush): boolean {
+    const piece = this.pieces.find(p => p === kind);
+    if (!piece) { return false; }
     const f = new Fittings(it, by);
-    switch (kind) {
-      case 'millstone': f.millstone(); break;
-      case 'sacks': f.sacks(); break;
-      case 'hay': f.hay(); break;
-      case 'manger': f.manger(); break;
-      case 'trough': f.trough(); break;
-      case 'nestboxes': f.nestboxes(); break;
-      case 'handcart': f.handcart(); break;
-      case 'logs': f.logs(); break;
-      case 'sawbench': f.sawbench(); break;
-      case 'bellows': f.bellows(); break;
-      case 'grindstone': f.grindstone(); break;
-      case 'quintain': f.quintain(); break;
-      case 'shields': f.shields(); break;
-      case 'well': f.well(); break;
-      case 'breadoven': f.breadoven(); break;
-      case 'kneadingboard': f.kneadingboard(); break;
-      case 'washstand': f.washstand(); break;
-      case 'skep': f.skep(); break;
-      case 'herbbed': f.herbbed(); break;
-      case 'dryingrack': f.dryingrack(); break;
-      case 'alembic': f.alembic(); break;
-      case 'phials': f.phials(); break;
-      case 'lectern': f.lectern(); break;
-      case 'writingdesk': f.writingdesk(); break;
-      case 'scrollrack': f.scrollrack(); break;
-      case 'printingpress': f.printingpress(); break;
-      case 'telescope': f.telescope(); break;
-      case 'sundial': f.sundial(); break;
-      case 'font': f.font(); break;
-      case 'vestments': f.vestments(); break;
-      default: return false;
-    }
+    f.angle = it.across || Math.max(it.box[2], it.box[3]) < 2 ? 0 : Math.PI / 2;
+    f[piece]();
+    f.finish();
     return true;
   }
-
-  // The runner stone, its furrows cut in fans about the eye.
-  private millstone(): void {
-    this.disc([0.5, 0.5, 0.45], dark, 0.24);
-    this.disc([0.5, 0.5, 0.4], [179, 168, 149], 0.52, 0.45);
-    for (let i = 0; i < 8; i++) {
-      const t = i * Math.PI / 4;
-      this.line([[0.5 + 0.13 * Math.cos(t), 0.5 + 0.13 * Math.sin(t)],
-        [0.5 + 0.39 * Math.cos(t + 0.45), 0.5 + 0.39 * Math.sin(t + 0.45)]], 0.024, [106, 99, 88], 0.46);
-    }
-    this.disc([0.5, 0.5, 0.105], black, 0.29);
-    this.box([0.46, 0.35, 0.08, 0.3], iron, 0.56);
-    this.disc([0.5, 0.5, 0.05], oak, 0.7);
-  }
-  private sacks(): void {
-    for (const [x, y, h] of [[0.3, 0.34, 0.39], [0.7, 0.42, 0.43], [0.45, 0.68, 0.5]] as const) {
-      this.disc([x, y, 0.22], ThingBrush.of3(linen, this.it.dice.between(0.7, 0.95)), h, h - 0.16);
-      this.disc([x, y, 0.09], dark, h);
-      this.disc([x + 0.02, y, 0.065], linen, h + 0.08);
-    }
+  private well(): void {
+    this.scale = Math.min(this.it.box[2], this.it.box[3], 1.6);
+    this.turn(stone, 0, 0, 0, 42, 41, 42, 41, 32, 5, 32);
+    this.turn(sand, 0, 0, 39, 45, 46, 45, 46, 32, 39, 32);
+    this.turn(water, 0, 0, 23, 33, 23, 0);
+    for (const x of [-38, 38]) { this.block(oak, x, -4, 44, 8, 10, 58); }
+    this.rod(dark, 5, [-45, -4, 91], [46, -4, 91]);
+    this.rod(pine, 8, [-13, -4, 91], [13, -4, 91]); this.rod(straw, 1.5, [0, 1, 90], [0, 1, 23]);
+    this.rod(oak, 3, [45, -4, 91], [45, 9, 79]);
   }
   private hay(): void {
-    this.box([0.1, 0.12, 0.8, 0.76], pine, 0.38, 0.1);
-    for (let i = 0; i < 12; i++) {
-      const y = 0.17 + i * 0.06;
-      this.line([[0.1, y], [0.9, y + this.it.dice.either(0.06)]], 0.065,
-        ThingBrush.of3(straw, this.it.dice.between(0.78, 1.08)), 0.45);
+    for (let i = 0; i < 5; i++) {
+      this.block(i % 2 ? pine : straw, 0, 0, i * 9, 83 - i % 2 * 5, 60, 9);
     }
-    for (const x of [0.28, 0.72]) { this.box([x - 0.03, 0.1, 0.06, 0.8], dark, 0.46); }
-  }
-  private manger(): void {
-    this.box([0.08, 0.13, 0.84, 0.7], dark, 0.38);
-    this.box([0.12, 0.18, 0.76, 0.56], straw, 0.45);
-    for (let i = 0; i < 6; i++) { this.box([0.12 + i * 0.14, 0.1, 0.05, 0.74], oak, 0.53); }
-    this.box([0.07, 0.72, 0.86, 0.15], pine, 0.58);
+    for (const x of [-23, 23]) { this.block(dark, x, 0, 0, 4, 63, 47); }
   }
   private trough(): void {
-    this.box([0.08, 0.13, 0.84, 0.74], this.it.face, 0.35, 0.13);
-    this.box([0.14, 0.24, 0.72, 0.52], water, 0.26, 0.1);
-    for (const x of [0.27, 0.65]) { this.box([x, 0.37, 0.1, 0.06], steel, 0.27); }
+    this.block(dark, 0, 0, 0, 168, 61, 36);
+    this.block(water, 0, 0, 36, 161, 53, 2);
+    for (const y of [-30, 30]) { this.block(oak, 0, y, 35, 178, 7, 10); }
+    for (const x of [-85, 85]) { this.block(pine, x, 0, 35, 8, 54, 10); }
+  }
+  private manger(): void {
+    for (const x of [-72, 72]) {
+      for (const y of [-32, 32]) { this.rod(dark, 5, [x, y, 2], [x, -y, 56]); }
+    }
+    for (const y of [-32, 32]) { this.block(oak, 0, y, 48, 174, 8, 9); }
+    for (let i = -5; i <= 5; i++) {
+      for (const y of [-32, 32]) { this.rod(pine, 4, [15 * i, y, 50], [15 * i, 0, 31]); }
+      this.orb(i % 2 ? straw : pine, 14 * i, 0, 48, 13, 24, 14 + i % 3 * 3);
+    }
   }
   private nestboxes(): void {
-    this.box([0.08, 0.12, 0.84, 0.68], pine, 0.86);
-    for (const y of [0.32, 0.64]) {
-      for (const x of [0.23, 0.5, 0.77]) { this.disc([x, y, 0.115], dark, 0.6); }
-    }
-    this.box([0.08, 0.78, 0.84, 0.1], oak, 0.62);
-  }
-  private handcart(): void {
-    for (const x of [0.22, 0.72]) { this.box([x, 0.2, 0.06, 0.74], pine, 0.19); }
-    this.box([0.18, 0.07, 0.64, 0.56], dark, 0.48);
-    for (let i = 0; i < 4; i++) { this.box([0.23, 0.12 + 0.12 * i, 0.54, 0.105], oak, 0.34); }
-    for (const x of [0.07, 0.82]) { this.box([x, 0.18, 0.11, 0.36], iron, 0.56, 0.08); }
-  }
-  private logs(): void {
-    for (const y of [0.23, 0.49, 0.75]) {
-      const x = this.it.dice.between(0.09, 0.17);
-      this.box([x, y - 0.12, 0.74, 0.24], dark, 0.3, 0.1);
-      this.box([x + 0.05, y - 0.07, 0.65, 0.09], oak, 0.35);
-      this.box([x, y - 0.1, 0.07, 0.2], straw, 0.31, 0.06);
-    }
-  }
-  private sawbench(): void {
-    for (const x of [0.25, 0.68]) { this.box([x, 0.1, 0.07, 0.8], dark, 0.38); }
-    this.box([0.06, 0.3, 0.88, 0.4], pine, 0.48);
-    this.line([[0.4, 0.24], [0.66, 0.74]], 0.16, steel, 0.54);
-    this.line([[0.62, 0.76], [0.73, 0.62]], 0.12, russet, 0.59);
-  }
-  private bellows(): void {
-    this.box([0.45, 0.08, 0.1, 0.79], iron, 0.32);
-    this.shape([[0.16, 0.66], [0.45, 0.2], [0.55, 0.2], [0.84, 0.66], [0.5, 0.8]], dark, 0.46);
-    this.shape([[0.22, 0.64], [0.5, 0.24], [0.78, 0.64], [0.5, 0.73]], russet, 0.53);
-    this.disc([0.5, 0.54, 0.08], black, 0.45);
-    this.box([0.42, 0.7, 0.16, 0.22], pine, 0.56);
-  }
-  private grindstone(): void {
-    this.box([0.16, 0.24, 0.68, 0.52], dark, 0.35);
-    this.box([0.1, 0.44, 0.8, 0.12], iron, 0.48);
-    this.box([0.34, 0.1, 0.32, 0.8], steel, 0.62, 0.1);
-    this.box([0.35, 0.38, 0.3, 0.22], linen, 0.68);
-    this.box([0.8, 0.44, 0.1, 0.31], pine, 0.5);
-  }
-  // A practice shield on a swivel, with a sandbag at the other end.
-  private quintain(): void {
-    this.disc([0.5, 0.5, 0.21], dark, 0.17);
-    this.box([0.13, 0.44, 0.74, 0.12], pine, 0.76);
-    this.disc([0.5, 0.5, 0.08], iron, 0.86);
-    this.disc([0.22, 0.5, 0.19], russet, 0.81);
-    this.disc([0.22, 0.5, 0.1], linen, 0.83);
-    this.disc([0.83, 0.5, 0.13], straw, 0.8, 0.67);
-  }
-  private shields(): void {
-    this.box([0.08, 0.28, 0.84, 0.44], dark, 0.48);
-    for (const x of [0.25, 0.5, 0.75]) {
-      this.disc([x, 0.5, 0.26], steel, 0.6);
-      this.disc([x, 0.5, 0.21], x === 0.5 ? iron : russet, 0.7, 0.61);
-      this.disc([x, 0.5, 0.08], brass, 0.78, 0.71);
-    }
-  }
-  private well(): void {
-    this.disc([0.5, 0.5, 0.42], this.it.face, 0.42);
-    this.disc([0.5, 0.5, 0.32], iron, 0.23);
-    this.disc([0.5, 0.5, 0.26], [40, 66, 76], 0.06);
-    for (const x of [0.12, 0.78]) { this.box([x, 0.42, 0.1, 0.16], dark, 0.94); }
-    this.box([0.08, 0.46, 0.84, 0.08], pine, 0.91);
-    for (const x of [0.41, 0.48, 0.55]) { this.box([x, 0.43, 0.055, 0.14], linen, 0.97); }
-    this.box([0.49, 0.56, 0.02, 0.15], straw, 0.47);
-  }
-  private breadoven(): void {
-    this.box([0.09, 0.12, 0.82, 0.79], this.it.face, 0.26);
-    this.disc([0.5, 0.44, 0.36], [168, 90, 55], 0.95, 0.52);
-    this.box([0.31, 0.61, 0.38, 0.22], black, 0.36, 0.12);
-    this.box([0.38, 0.72, 0.24, 0.07], [238, 123, 52], 0.39);
-  }
-  private kneadingboard(): void {
-    this.box([0.08, 0.1, 0.84, 0.8], pine, 0.46);
-    for (const x of [0.25, 0.52]) {
-      this.disc([x, 0.45, 0.2], linen, 0.58, 0.47);
-      this.line([[x - 0.04, 0.52], [x + 0.04, 0.38]], 0.04, straw, 0.55);
-    }
-    this.box([0.77, 0.15, 0.06, 0.7], dark, 0.5);
-    this.box([0.73, 0.27, 0.14, 0.46], oak, 0.6, 0.08);
-  }
-  private washstand(): void {
-    this.box([0.1, 0.11, 0.8, 0.78], oak, 0.48);
-    this.disc([0.42, 0.53, 0.27], linen, 0.61);
-    this.disc([0.42, 0.53, 0.2], water, 0.56);
-    this.disc([0.73, 0.29, 0.13], linen, 0.76, 0.54);
-    this.disc([0.73, 0.29, 0.06], iron, 0.75);
-  }
-  private skep(): void {
-    this.box([0.12, 0.14, 0.76, 0.73], dark, 0.16);
-    for (let i = 0; i < 5; i++) {
-      this.disc([0.5, 0.47, 0.35 - i * 0.065], i % 2 ? pine : straw, 0.35 + i * 0.09);
-    }
-    this.box([0.43, 0.73, 0.14, 0.07], black, 0.32);
-  }
-  private herbbed(): void {
-    this.box([0.06, 0.09, 0.88, 0.82], oak, 0.15);
-    this.box([0.11, 0.17, 0.78, 0.66], dark, 0.11);
-    const { dice } = this.it, flowers: Colour = dice.next() < 0.5 ? [184, 147, 198] : linen;
-    for (const y of [0.34, 0.66]) {
-      for (let i = 0; i < 5; i++) {
-        const x = 0.2 + i * 0.15, h = dice.between(0.24, 0.42);
-        this.disc([x, y, 0.17], ThingBrush.of3(sage, dice.between(0.75, 1.2)), h, 0.16);
-        if (dice.next() < 0.5) { this.disc([x, y, 0.06], flowers, h + 0.05); }
+    this.block(dark, 0, -7, 0, 87, 42, 101);
+    for (const z of [8, 38, 68]) {
+      this.block(pine, 0, 5, z, 92, 44, 4);
+      for (const x of [-28, 0, 28]) {
+        this.block(oak, x, 14, z + 4, 26, 6, 25);
+        this.rod([41, 32, 26], 9, [x, 17, z + 16], [x, 19, z + 16]);
       }
     }
+    this.block(oak, 0, -4, 101, 94, 54, 6);
+  }
+  private handcart(): void {
+    for (const y of [-40, 40]) {
+      this.rod(dark, 27, [-32, y - 4, 27], [-32, y + 4, 27]);
+      this.rod(pine, 8, [-32, y - 7, 27], [-32, y + 7, 27]);
+      this.block(oak, -26, y * 0.74, 37, 104, 6, 21);
+      this.block(pine, 43, y * 0.6, 28, 105, 5, 6);
+    }
+    this.block(dark, -26, 0, 30, 104, 60, 7);
+    for (const x of [-75, 23]) { this.block(pine, x, 0, 37, 6, 55, 21); }
+  }
+  private sawbench(): void {
+    this.bench(Math.min(240, Math.max(this.it.box[2], this.it.box[3]) * 90), 58);
+    this.rod(steel, 6, [-63, -9, 54], [48, 10, 54]);
+    this.block(dark, 60, 12, 48, 28, 19, 9); this.block(oak, 60, 12, 57, 14, 8, 1);
+    for (let i = 0; i < 13; i++) { this.orb(steel, i * 8 - 59, i * 1.38 - 3, 53, 3); }
+  }
+  private anvil(): void {
+    this.angle = -0.21;
+    this.turn(dark, 0, 0, 0, 27, 24, 24, 24, 0);
+    this.block(iron, -2, 0, 24, 46, 31, 8); this.block(iron, -2, 0, 32, 24, 20, 15);
+    this.block(iron, -5, 0, 47, 53, 27, 10); this.block(steel, -5, 0, 57, 54, 27, 2);
+    for (let j = 0; j < 4; j++) { this.rod(steel, 10 - j * 2, [20 + 6 * j, 0, 52], [27 + 6 * j, 0, 52]); }
+  }
+  private bellows(): void {
+    this.angle = -0.62;
+    this.rod(iron, 5, [25, 0, 13], [51, 0, 13]);
+    for (const z of [6, 13, 20]) {
+      this.orb(z === 13 ? dark : oak, -5, 0, z, 36, 23, 6);
+      this.rod(oak, 4, [-51, 0, z], [-26, 0, z]);
+    }
+    this.turn(gold, -14, 0, 24, 10, 27, 10, 27, 5);
+    this.turn(dark, -14, 0, 26, 5, 26, 0);
+  }
+  private grindstone(): void {
+    this.angle = -0.48;
+    this.rod(stone, 35, [0, -10, 47], [0, 10, 47]);
+    for (const y of [-16, 16]) {
+      for (const x of [-28, 28]) { this.rod(oak, 4, [x, y, 2], [0, y, 48]); }
+    }
+    this.rod(iron, 5, [0, -25, 47], [0, 28, 47]);
+    this.rod(pine, 3, [0, 27, 47], [18, 27, 32]);
+  }
+  private quintain(): void {
+    this.angle -= 0.19;
+    this.turn(dark, 0, 0, 0, 23, 7, 23, 16, 8, 118, 7, 118, 0);
+    this.block(pine, 0, 0, 94, 164, 8, 7);
+    this.rod(gold, 26, [-60, 4, 88], [-60, 10, 88]);
+    this.rod(red, 23, [-60, 10, 88], [-60, 13, 88]);
+    this.orb(gold, -60, 13, 88, 8);
+    this.rod(dark, 2, [69, 0, 94], [69, 0, 69]); this.orb(oak, 69, 0, 55, 14, 14, 21);
+  }
+  private shields(): void {
+    this.block(oak, 0, 0, 0, 171, 36, 8); this.block(dark, 0, -12, 8, 160, 8, 50);
+    for (const x of [-55, 0, 55]) {
+      this.rod(gold, 27, [x, -7, 32], [x, 3, 31]);
+      this.rod(x ? red : water, 23, [x, 3, 31], [x, 6, 30]); this.orb(gold, x, 7, 30, 8);
+    }
+  }
+  private kneadingboard(): void {
+    this.bench(168, 73);
+    this.block(pine, 0, 0, 48, 140, 60, 3);
+    for (const x of [-38, 3]) {
+      this.orb(straw, x, 0, 56, 16, 23, 10);
+      for (const y of [-7, 3]) { this.rod(paper, 1.8, [x - 9, y + 4, 64], [x + 8, y - 4, 64]); }
+    }
+    this.rod(dark, 3, [49, -33, 58], [49, 33, 58]); this.rod(oak, 7, [49, -22, 58], [49, 22, 58]);
+  }
+  private washstand(): void {
+    this.bench(93, 67);
+    this.turn(paper, -12, 1, 48, 13, 63, 25, 63, 21, 52, 12);
+    this.turn(water, -12, 1, 60, 21, 60, 0);
+    this.orb(sand, 27, -7, 61, 12, 12, 15); this.turn(sand, 27, -7, 69, 8, 79, 6, 81, 9, 81, 5);
+  }
+  private herbbed(): void {
+    const n = Math.min(3, Math.min(this.it.box[2], this.it.box[3]) > 1 ? 3 : 2);
+    this.block(oak, 0, 0, 0, 176, 51 * n, 21); this.block([68, 48, 35], 0, 0, 21, 167, 51 * n - 8, 1);
+    for (let i = 0; i < 4 * n; i++) {
+      const x = (i % 4 - 1.5) * 40, y = (Math.floor(i / 4) - (n - 1) / 2) * 47;
+      for (let j = 0; j < 6; j++) {
+        const dx = Math.cos(j * 1.05) * 11, dy = Math.sin(j * 1.05) * 11;
+        this.orb(j % 2 ? green : [94, 131, 62], x + dx, y + dy, 30, 9, 8, 10);
+      }
+      this.orb(i % 3 ? [163, 104, 139] : paper, x, y, 42, 6);
+    }
+  }
+  private rail(): void {
+    if (!this.it.across) { this.angle -= 0.23; }
+    for (const x of [-83, 83]) {
+      this.block(dark, x, 0, 0, 12, 49, 6); this.block(oak, x, 0, 5, 7, 7, 94);
+    }
+    this.rod(pine, 4, [-92, 0, 93], [92, 0, 93]);
   }
   private dryingrack(): void {
-    this.box([0.07, 0.16, 0.86, 0.14], dark, 0.83);
-    for (const x of [0.21, 0.4, 0.6, 0.79]) {
-      this.line([[x, 0.21], [x, 0.55]], 0.06, straw, 0.84);
-      const leaf = ThingBrush.of3(sage, this.it.dice.between(0.75, 1.25));
-      this.shape([[x, 0.35], [x - 0.09, 0.75], [x + 0.09, 0.75]], leaf, 0.66);
-      this.disc([x, 0.73, 0.11], [163, 134, 171], 0.7, 0.55);
+    this.rail();
+    for (let j = -2; j <= 2; j++) {
+      const x = 31 * j, z = 51 + j % 2 * 8;
+      this.rod(straw, 2, [x, 0, 96], [x, 0, z]);
+      for (const q of [-1, 0, 1]) {
+        this.rod(q ? green : [104, 130, 62], 5, [x, 0, z + 9], [x + q * 9, q * 6, z - 16]);
+        this.orb([135, 87, 126], x + q * 9, q * 6, z - 17, 5);
+      }
     }
   }
   private alembic(): void {
-    this.box([0.08, 0.11, 0.84, 0.78], dark, 0.35);
-    this.disc([0.33, 0.5, 0.31], iron, 0.48);
-    this.disc([0.33, 0.5, 0.26], [196, 102, 58], 0.88, 0.54);
-    this.disc([0.75, 0.63, 0.17], water, 0.68, 0.47);
-    this.line([[0.33, 0.5], [0.58, 0.28], [0.75, 0.28], [0.75, 0.63]], 0.08, brass, 0.95);
-    this.disc([0.33, 0.5, 0.08], linen, 1);
+    this.bench(165, 71);
+    this.turn(iron, -40, 0, 48, 29, 66, 29, 66, 0); this.orb(copper, -40, 0, 85, 28);
+    this.turn(gold, -40, 0, 102, 13, 116, 9, 117, 0);
+    this.rod(copper, 5, [-40, 0, 114], [6, 0, 121]); this.rod(copper, 4, [6, 0, 121], [47, 0, 93]);
+    this.orb(water, 47, 0, 66, 19); this.turn(steel, 47, 0, 80, 9, 95, 6, 95, 0);
   }
   private phials(): void {
-    this.box([0.07, 0.09, 0.86, 0.82], dark, 0.59);
-    for (const y of [0.3, 0.69]) {
-      for (const [i, colour] of [sage, water, russet, brass].entries()) {
-        const x = 0.2 + i * 0.2, h = this.it.dice.between(0.8, 1);
-        this.disc([x, y, 0.16], colour, h, 0.63);
-        this.disc([x, y, 0.065], linen, h + 0.03);
-      }
+    this.bench(170, 51);
+    for (const [j, c] of [green, water, red, gold, green].entries()) {
+      const x = 32 * j - 64, h = 82 - j % 2 * 7;
+      this.turn(c, x, 0, 48, 11, h - 12, 11, h - 7, 5, h, 5, h, 0);
+      this.rod(pine, 5, [x, 0, h], [x, 0, h + 5]); this.block(paper, x, 11, 55, 12, 1, 8);
     }
   }
   private lectern(): void {
-    this.disc([0.5, 0.5, 0.3], dark, 0.16);
-    this.box([0.08, 0.18, 0.84, 0.64], oak, 0.66);
-    for (const x of [0.18, 0.52]) { this.box([x, 0.25, 0.3, 0.48], linen, 0.72); }
-    this.box([0.61, 0.45, 0.07, 0.39], russet, 0.74);
+    this.block(dark, 0, 0, 0, 55, 42, 7); this.block(oak, 0, 0, 7, 18, 16, 59);
+    this.block(oak, 0, 0, 66, 74, 55, 6);
+    new StillLife(this.it, this.by).paint('spread', 0.72);
   }
   private writingdesk(): void {
-    this.box([0.08, 0.12, 0.84, 0.76], oak, 0.5);
-    this.box([0.16, 0.24, 0.44, 0.52], linen, 0.52);
-    for (const y of [0.36, 0.48, 0.6]) { this.box([0.22, y, 0.28, 0.035], dark, 0.53); }
-    this.disc([0.73, 0.62, 0.11], black, 0.6);
-    this.shape([[0.72, 0.62], [0.74, 0.35], [0.88, 0.18], [0.83, 0.45]], linen, 0.74);
+    const w = Math.min(156, 91 * Math.max(this.it.box[2], this.it.box[3]));
+    this.bench(w, 66);
+    const x = w * 0.28;
+    this.block(paper, -15, 0, 48, 37, 46, 1);
+    for (let i = -2; i <= 2; i++) { this.block(dark, -15, i * 6, 49, 24, 1.5, 0.5); }
+    this.turn(iron, x, -5, 48, 10, 61, 8, 61, 0);
+    this.rod(straw, 1.6, [x, -5, 59], [x + 13, -17, 96]);
+    this.orb(paper, x + 10, -14, 87, 4, 4, 13);
   }
   private scrollrack(): void {
-    this.box([0.07, 0.11, 0.86, 0.78], dark, 0.72);
-    for (let i = 0; i < 5; i++) {
-      const x = 0.13 + i * 0.155, h = this.it.dice.between(0.76, 0.9);
-      this.box([x, 0.2, 0.12, 0.6], linen, h, 0.08);
-      this.box([x, 0.44, 0.12, 0.1], i % 2 ? russet : oak, h + 0.02);
+    this.block(dark, 0, 0, 0, 173, 44, 47);
+    for (let j = -3; j <= 3; j++) {
+      const x = j * 23, h = 72 + j % 2 * 9;
+      this.turn(paper, x, 0, 47, 9, h, 9, h, 4, h - 6, 4);
+      this.turn(red, x, 0, 54, 10, 58, 10);
     }
-  }
-  private printingpress(): void {
-    this.box([0.19, 0.07, 0.62, 0.86], dark, 0.34);
-    this.box([0.26, 0.38, 0.48, 0.48], linen, 0.37);
-    for (let i = 0; i < 4; i++) { this.box([0.34, 0.55 + i * 0.07, 0.3, 0.025], iron, 0.38); }
-    this.box([0.11, 0.22, 0.78, 0.21], oak, 0.96);
-    for (const x of [0.19, 0.81]) { this.disc([x, 0.32, 0.065], pine, 1.02); }
-    this.disc([0.5, 0.32, 0.11], iron, 1.08);
-    this.line([[0.5, 0.32], [0.84, 0.67]], 0.05, brass, 1.1);
-    this.disc([0.84, 0.67, 0.055], russet, 1.14);
-  }
-  private telescope(): void {
-    for (const end of [[0.16, 0.27], [0.46, 0.86], [0.87, 0.64]] as const) {
-      this.line([[0.5, 0.5], end], 0.065, oak, 0.28);
-    }
-    this.disc([0.5, 0.5, 0.15], iron, 0.68);
-    this.line([[0.15, 0.85], [0.8, 0.2]], 0.12, brass, 0.56);
-    this.line([[0.36, 0.64], [0.8, 0.2]], 0.2, [58, 69, 93], 0.65);
-    for (const x of [0.4, 0.68, 0.79]) {
-      this.line([[x - 0.08, 0.92 - x], [x + 0.08, 1.08 - x]], 0.055, brass, 0.69);
-    }
-    this.disc([0.79, 0.21, 0.1], brass, 0.73);
-    this.disc([0.79, 0.21, 0.073], water, 0.76);
-    this.disc([0.81, 0.19, 0.028], linen, 0.77);
   }
   private sundial(): void {
-    this.disc([0.5, 0.5, 0.39], this.it.face, 0.52);
-    this.disc([0.5, 0.5, 0.32], linen, 0.54);
-    for (let i = 0; i <= 8; i++) {
-      const a = i * Math.PI / 8;
-      this.line([[0.5, 0.5], [0.5 + 0.3 * Math.cos(a), 0.5 - 0.3 * Math.sin(a)]], 0.025, oak, 0.55);
+    this.turn(stone, 0, 0, 0, 30, 9, 30, 15, 15, 58, 15, 66, 36, 70, 36, 70, 0);
+    this.turn(sand, 0, 0, 71, 35, 71, 0);
+    for (let i = 0; i < 12; i++) {
+      this.angle = i * Math.PI / 6; this.block(dark, 27, 0, 71, 9, 2, 1);
     }
-    this.shape([[0.49, 0.28], [0.42, 0.67], [0.58, 0.67]], iron, 0.76);
+    this.rod(iron, 3, [0, 0, 72], [13, 0, 99]);
   }
   private font(): void {
-    this.box([0.2, 0.2, 0.6, 0.6], this.it.face, 0.2);
-    this.disc([0.5, 0.5, 0.37], linen, 0.64);
-    this.disc([0.5, 0.5, 0.26], water, 0.56);
-    this.disc([0.58, 0.42, 0.065], steel, 0.57);
+    this.turn(sand, 0, 0, 0, 31, 7, 31, 18, 14, 49, 14, 63, 37, 75, 37, 75, 29, 64, 22);
+    this.turn(water, 0, 0, 69, 28, 69, 0);
   }
   private vestments(): void {
-    this.box([0.08, 0.13, 0.84, 0.74], dark, 0.67);
-    for (const [i, cloth] of [russet, linen, [88, 69, 109] as const].entries()) {
-      const x = 0.13 + i * 0.26;
-      this.box([x, 0.18, 0.22, 0.64], cloth, 0.74, 0.06);
-      this.box([x, 0.63, 0.22, 0.09], brass, 0.76);
+    this.rail();
+    for (const x of [-52, 0, 52]) {
+      const c = x === 0 ? paper : x < 0 ? red : [93, 55, 93] as const;
+      this.block(c, x, 0, 21, 35, 11, 75);
+      this.block(c, x, 0, 65, 49, 9, 24); this.block(gold, x, 6, 23, 6, 2, 67);
+      this.block(gold, x, 6, 24, 35, 2, 4);
     }
   }
 }

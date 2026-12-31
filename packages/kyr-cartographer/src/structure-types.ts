@@ -1,3 +1,4 @@
+import type { Prop } from './prop-patterns';
 import type { Box, FixtureKind, Made, Point, RoomUse, Side, WayKind } from './plan-types';
 
 // A whole building as one record (DR-665): its rooms, the ways between them, what lies on its floors and what stands in
@@ -68,7 +69,8 @@ export interface StructureMark {
 }
 // What only a building kept as a record has standing in it or about it: what grows; what a house has, and what a
 // workshop; and what is a sight in itself.
-export type StructureThing = FixtureKind | 'tree' | 'cypress' | 'plant' | 'fir' | 'palm' | 'blossom' | 'willow' | 'oldtree'
+export type StructureThing = FixtureKind | 'worktable' | 'inlay' | 'effigy' | 'canopy' | 'instrument' | 'shrinework' | 'find'
+  | 'tree' | 'cypress' | 'plant' | 'fir' | 'palm' | 'blossom' | 'willow' | 'oldtree'
   | 'hedge' | 'flowers' | 'lily' | 'koi' | 'rock' | 'fountain'
   | 'piano' | 'billiard' | 'sofa' | 'greatbed' | 'books' | 'candles' | 'lantern' | 'panel' | 'console' | 'tank'
   | 'millstone' | 'sacks' | 'hay' | 'manger' | 'trough' | 'nestboxes' | 'handcart' | 'logs' | 'sawbench'
@@ -78,4 +80,5 @@ export type StructureThing = FixtureKind | 'tree' | 'cypress' | 'plant' | 'fir' 
   | 'turbine' | 'machine' | 'pipe' | 'cage' | 'coffin'
   | 'greatthrone' | 'idol' | 'figure' | 'obelisk' | 'crystal' | 'iceform' | 'fallen' | 'bell' | 'orrery';
 // room: none, where it stands outside on the land.
-export interface StructureFixture { id?: string; kind: StructureThing; room?: string; at: Box; facing: Side }
+export interface StructureFixture { id?: string; kind: StructureThing; room?: string; at: Box; facing: Side;
+  prop?: Prop }

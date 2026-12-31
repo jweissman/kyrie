@@ -1,3 +1,4 @@
+import type { Prop } from './prop-patterns';
 import type { FixtureKind, Made, RoomShape } from './plan-types';
 import type { StructureThing } from './structure-types';
 
@@ -8,7 +9,7 @@ export type Setting = 'head' | 'before' | 'flank' | 'middle' | 'corners' | 'rank
 // across, along: how many squares it takes, as it stands with its back to the wall; n: how many, where not as many as
 // there is room for; odds: that there are any; clear: with nothing about it but what one sits on.
 export interface Piece { kind: StructureThing; how: Setting; across?: number; along?: number; n?: number; odds?: number;
-  clear?: true }
+  clear?: true; prop?: Prop }
 type Size = readonly [least: number, most: number];
 // What a use of a room makes of it: how long and how wide it is, what shapes it may have, and what stands in it, the
 // first thing first. floods: it was made to hold water, all but a walk about the edge.

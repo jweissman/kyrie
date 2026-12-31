@@ -1078,6 +1078,7 @@
     "chambername": "the boarded store",
     "chamber": "A store cut square into the rock and shelved with timber. Most of the shelves are bare; on the lowest, things have been laid out and covered with sacking.",
     "way": "the gap behind the planks",
+    "docform": "tallyBoard",
     "docname": "a tally-board",
     "docshut": "A tally-board hangs from a nail, notched and written on.",
     "doclabel": "Read the tally-board",

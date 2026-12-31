@@ -1,4 +1,6 @@
 import { PlanChecks, PlanWalked, StructurePlan, StructureStood, StructureWalked, type StandAsked, type Structure } from 'kyr-cartographer';
+import patterns from '../../data/generation/prop-patterns.json';
+import { PropBook, type PropTable } from '../../src/topology/prop-book';
 import stands from '../../data/generation/stands.json';
 import { PlaceFiles } from '../../src/cli/place-file';
 import { PlaceCensus } from '../../src/topology/place-census';
@@ -10,6 +12,7 @@ type As = Pick<StandAsked, 'kind' | 'land' | 'principle' | 'theme'>;
 // A kind of great place as its patterns draw it, stood up as the building it is, and all that is wrong with it by every
 // check there is of a building.
 export class GreatStood {
+  private static readonly book = new PropBook(patterns as unknown as PropTable);
   // No passage of one goes farther than this, in squares.
   static readonly far = 16;
   static readonly keys = PlaceCensus.keys;
@@ -19,7 +22,7 @@ export class GreatStood {
   }
   static stood({ graph }: PlaceDrawn, seed: number, as: As): Structure | undefined {
     const roles = StoodPlaces.roles(stands as unknown as StandTable, as.kind);
-    return StructureStood.of(StoodPlaces.asked(graph, roles, { ...as, id: `${as.kind}_${seed}`, seed }));
+    return StructureStood.of(StoodPlaces.asked(graph, roles, { ...as, id: `${as.kind}_${seed}`, seed }, this.book));
   }
   static wrong(structure: Structure): string[] {
     const floors = new Set(structure.rooms.map(r => r.floor ?? 0));

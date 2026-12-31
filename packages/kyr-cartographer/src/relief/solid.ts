@@ -1,0 +1,75 @@
+import type { Colour } from './brush';
+import { Surface, type Vertex } from './surface';
+import type { Placed, ThingBrush } from './thing-brush';
+
+// Dimensions are hundredths of a square about the centre of the footprint. A post is a beam, a rim
+// is a turned section, a wheel is a beam with a short axle. The projection belongs to Surface alone.
+export class Solid {
+  protected readonly surface: Surface;
+  protected readonly count: number;
+  protected angle = 0;
+  protected scale = 1;
+  protected lift = 0;
+  constructor(protected readonly it: Placed, protected readonly by: ThingBrush) {
+    this.surface = new Surface(by.on, it.box, Math.max(1.9, Math.min(it.box[2], it.box[3]) * 1.3));
+    this.count = by.on.unit < 16 ? 12 : by.on.unit < 32 ? 20 : 32;
+  }
+  finish(): void { this.surface.finish(); }
+  protected point(x: number, y: number, z: number): Vertex {
+    const c = Math.cos(this.angle) * this.scale / 100, s = Math.sin(this.angle) * this.scale / 100;
+    return this.surface.point(this.it.cx + x * c - y * s, this.it.cy + x * s + y * c, this.lift + z * this.scale / 100);
+  }
+  private join(c: Colour, a: Vertex[], b: Vertex[]): void {
+    for (let i = 0, j = a.length - 1; i < a.length; j = i++) {
+      this.surface.triangle(c, a[j]!, b[j]!, a[i]!); this.surface.triangle(c, b[i]!, b[j]!, a[i]!);
+    }
+  }
+  protected block(c: Colour, ...[x, y, z, w, d, h]: [number, number, number, number, number, number]): void {
+    const [bottom, top] = [z, z + h].map(v => [this.point(x - w / 2, y - d / 2, v), this.point(x + w / 2, y - d / 2, v),
+      this.point(x + w / 2, y + d / 2, v), this.point(x - w / 2, y + d / 2, v)]);
+    this.join(c, bottom!, top!);
+    this.surface.triangle(c, top![0]!, top![1]!, top![2]!); this.surface.triangle(c, top![2]!, top![3]!, top![0]!);
+  }
+  // Pairs of height and radius, in order around the section. A return down the inside leaves a hollow.
+  protected turn(c: Colour, x: number, y: number, ...section: number[]): void {
+    this.lathe(c, [x, y], section, this.count);
+  }
+  private lathe(c: Colour, [x, y, ratio = 1]: number[], section: number[], n: number): void {
+    let last: Vertex[] | undefined;
+    for (let i = 0; i < section.length; i += 2) {
+      const z = section[i]!, r = section[i + 1]!, ring: Vertex[] = [];
+      for (let j = 0; j < n; j++) {
+        const a = j * 2 * Math.PI / n;
+        ring.push(this.point(x! + r * Math.cos(a), y! + ratio * r * Math.sin(a), z));
+      }
+      if (last) { this.join(c, last, ring); }
+      last = ring;
+    }
+  }
+  protected orb(c: Colour, ...[x, y, z, r, d = r, h = r]: [number, number, number, number, number?, number?]): void {
+    const shape: number[] = [], n = this.count === 12 || r * this.scale * this.by.on.unit < 450 ? 4 : 8;
+    for (let j = 0; j <= n; j++) {
+      const t = Math.PI * j / n;
+      shape.push(z - h * Math.cos(t), r * Math.sin(t));
+    }
+    this.lathe(c, [x, y, d / r], shape, n * 2);
+  }
+  protected rod(c: Colour, r: number, a: Vertex, b: Vertex): void {
+    const x = b[0] - a[0], y = b[1] - a[1], z = b[2] - a[2], flat = Math.hypot(x, y);
+    const u = flat ? x / flat : 1, v = flat ? y / flat : 0, len = Math.hypot(flat, z);
+    if (!len) { return; }
+    const n = r * this.scale * this.by.on.unit > 420 ? this.count : 8;
+    const start: Vertex[] = [], end: Vertex[] = [];
+    for (let j = 0; j < n; j++) {
+      const t = j * 2 * Math.PI / n, k = r * Math.cos(t), l = r * Math.sin(t) / len;
+      const dx = -v * k - u * l * z, dy = u * k - v * l * z;
+      start.push(this.point(a[0] + dx, a[1] + dy, a[2] + flat * l));
+      end.push(this.point(b[0] + dx, b[1] + dy, b[2] + flat * l));
+    }
+    this.join(c, start, end);
+    for (let j = 2; j < n; j++) {
+      this.surface.triangle(c, start[0]!, start[j - 1]!, start[j]!);
+      this.surface.triangle(c, end[0]!, end[j - 1]!, end[j]!);
+    }
+  }
+}

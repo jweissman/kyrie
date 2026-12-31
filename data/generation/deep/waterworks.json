@@ -349,6 +349,7 @@
     "chambername": "the plastered-up room",
     "chamber": "A small dry room above the water, shelved with stone. Things have been put by on the shelves in order, each where it could be found again.",
     "way": "the hole in the plaster",
+    "docform": "sealedJar",
     "docname": "a stoppered jar",
     "docshut": "A jar of grey clay stands on the top shelf, its mouth stopped with wax.",
     "doclabel": "Break the wax and read the scroll inside",

@@ -2,6 +2,8 @@ export { FloorPlanner } from './floor-planner';
 export { Ground } from './ground';
 export { PlanBuilt } from './plan-built';
 export { PlanChecks } from './plan-checks';
+export { PlanFinds, type Find } from './plan-finds';
+export { PropPatterns, type Prop, type Part, type Motif, type Recipes } from './prop-patterns';
 export { PlanKept } from './plan-kept';
 export { PlanKnown, type Known } from './plan-known';
 export { PlanSolids, type Solid } from './plan-solids';

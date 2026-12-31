@@ -25,7 +25,6 @@ export class Grown {
       case 'flowers': grown.flowers(); return true;
       case 'lily': case 'koi': grown.afloat(kind); return true;
       case 'rock': grown.rock(); return true;
-      case 'fountain': grown.fountain(); return true;
       default: return false;
     }
   }
@@ -39,15 +38,20 @@ export class Grown {
       return [cx + 0.56 * wide * Math.cos(at), cy + 0.56 * wide * Math.sin(at), wide * dice.between(0.36, 0.52)];
     }), [cx, cy, wide * 0.6] as [number, number, number]];
     for (const [i, [x, y, r]] of boughs.entries()) {
-      const top = 0.78 + (i === 6 ? 0.26 : 0.04) + 0.07 * wide, n = Math.round((7 + 9 * r * r) * by.fine);
-      by.dome([x, y, r * 0.92], ThingBrush.between(dark, light, 0.12), top - 0.12, top - 0.4);
-      for (let k = 0; k < n; k++) {
-        const z = k / n, far = r * (0.95 - 0.5 * z) * Math.sqrt(dice.next()), at = dice.next() * 6.283;
-        by.dome([x - 0.2 * r * z + far * Math.cos(at), y - 0.24 * r * z + far * Math.sin(at),
-          Math.min(0.3, 0.16 + r * 0.14) * dice.between(0.75, 1.2) / Math.sqrt(by.fine)],
-        ThingBrush.between(dark, light, Math.min(1, Math.max(0, z * 0.9 + dice.either(0.14)))), top - 0.1 + 0.22 * z,
-          top - 0.3 + 0.2 * z);
-      }
+      const top = 0.78 + (i === 6 ? 0.26 : 0.04) + 0.07 * wide;
+      Grown.bough(by, dice, [x, y, r, top], [dark, light]);
+    }
+  }
+  static bough(by: ThingBrush, dice: Placed['dice'], [x, y, r, top]: [number, number, number, number],
+    [dark, light]: Crown): void {
+    const n = Math.round((7 + 9 * r * r) * by.fine);
+    by.dome([x, y, r * 0.92], ThingBrush.between(dark, light, 0.12), top - 0.12, top - 0.4);
+    for (let k = 0; k < n; k++) {
+      const z = k / n, far = r * (0.95 - 0.5 * z) * Math.sqrt(dice.next()), at = dice.next() * 6.283;
+      by.dome([x - 0.2 * r * z + far * Math.cos(at), y - 0.24 * r * z + far * Math.sin(at),
+        Math.min(0.3, 0.16 + r * 0.14) * dice.between(0.75, 1.2) / Math.sqrt(by.fine)],
+      ThingBrush.between(dark, light, Math.min(1, Math.max(0, z * 0.9 + dice.either(0.14)))), top - 0.1 + 0.22 * z,
+        top - 0.3 + 0.2 * z);
     }
   }
   private fallen(wide: number): void {
@@ -142,15 +146,5 @@ export class Grown {
         return [cx - 0.06 * z + r * far * Math.cos(at), cy - 0.08 * z + r * far * Math.sin(at)] as const;
       }), { colour: ThingBrush.of3(face, 0.5 + 0.34 * z), high: (0.14 + 0.34 * z) * Math.max(1, size) });
     }
-  }
-  private fountain(): void {
-    const { by, it: { box: [, , w], cx, cy, dice } } = this, r = w / 2 - 0.08;
-    by.round(cx, cy, r, [196, 190, 176], 0.42); by.round(cx, cy, r * 0.84, [46, 98, 114], 0.3);
-    for (let i = 0; i < 9 * w; i++) {
-      const at = dice.next() * 6.283, far = r * dice.between(0.5, 0.8);
-      by.round(cx + far * Math.cos(at), cy + far * Math.sin(at), 0.045, [180, 214, 220], 0.31);
-    }
-    by.round(cx, cy, r * 0.45, [204, 198, 184], 0.62); by.round(cx, cy, r * 0.34, [74, 134, 148], 0.6);
-    by.dome([cx, cy, r * 0.13], [222, 234, 234], 1.1, 0.8);
   }
 }

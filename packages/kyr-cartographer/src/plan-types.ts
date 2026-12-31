@@ -1,3 +1,4 @@
+import type { Prop } from './prop-patterns';
 import type { Structure, StructureFinish, StructureThing } from './structure-types';
 
 // What a plan is asked for by, and what comes back. Plain values, both ways: whoever asks says what rooms there are,
@@ -79,7 +80,7 @@ export interface PlanLeaving {
 }
 // facing: the side it is turned to, away from what it stands against. of: what of the world's it is; nothing else is.
 // room: none, where it stands outside.
-export interface PlanFixture { kind: StructureThing; room?: string; at: Box; facing: Side; of?: string }
+export interface PlanFixture { kind: StructureThing; room?: string; at: Box; facing: Side; of?: string; prop?: Prop }
 // A window of a room, in the middle of so much of its wall, on a side of it.
 // stained: of many colours.
 export interface PlanWindow { room: string; at: Point; side: Side; wide: number; stained?: true }

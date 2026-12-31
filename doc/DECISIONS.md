@@ -5822,3 +5822,15 @@ The trade is fewer places for common stores. The order and the choice are the ro
 and can be changed there.
 
 [The ask](architecture/mission-22/beta/asks/2026-12-31-map-props.md). Adds to DR-632 and DR-665.
+
+The owner also asked for [cycles and composition](architecture/mission-22/beta/asks/2026-12-31-prop-cycles.md).
+In a great place each profession has its bench and each ancestry a piece of carving. They are examples of work.
+They tell nothing of the people in the room. The great instruments, trees, shrines and statues are built up of parts,
+as the moon wheel of the orrery can stand alone. The whole takes one place on the floor. A loose thing needs its
+own row in sight and the world must still have it there. In a full room the row alone tells of it.
+
+Following the owner's [review of the profiles](architecture/mission-22/beta/asks/2026-12-31-prop-outlines.md),
+a solid fitting is built to the scale of a floor square. The same faces give its outline from the room and the
+heights that cast its shadow. The floor shows between the legs of a press. A book keeps its size even on a
+larger table. Only the monuments grow with their plinths. This costs a depth buffer for one fitting at a time
+and a record of its visible points for the room to light again as the company moves.

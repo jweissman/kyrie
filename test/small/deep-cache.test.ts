@@ -1,4 +1,6 @@
 import { describe, expect, it } from 'bun:test';
+import { ScreenViews } from '../../src/presentation/screen-views';
+import { FloorFinds } from '../../src/presentation/floor-finds';
 import { Tiny } from '../support/tiny';
 import { Placed } from '../support/placed';
 import { Canon } from '../../src/canon/canon';
@@ -30,7 +32,7 @@ ${kinds}
   Place b "the barrow" is site. Place halls "the halls" is level within b.
   Place hall "the hall of the bones" is room within halls underground.
   ${lit ? '' : 'Initially Assert unlit(hall).'}
-  Relation deepLevelOf(place, place).
+  Relation deepLevelOf(place, place). Relation foldedPaper(entity).
   Discovery history_successors "After the makers came the kingdom of Aergodríce.".
   Company party "You" of 1 at hall.
 ${lines}
@@ -71,6 +73,8 @@ describe('a walled-up cache in a deep site', () => {
     expect(t.journey.watch() - watch).toBeGreaterThanOrEqual(6);
     expect(knows(t, `${cache}_found`)).toBe(true);
     Placed.at(t.journey, `t__${cache}_chamber`);
+    const screen = ScreenViews.paged(t.campaign, t.look().screen);
+    expect(FloorFinds.of(t.world, screen)).toContainEqual({ id: `t__${cache}_doc`, draw: 'folded' });
     await t.play('Unfold the paper and read it');
     expect(knows(t, 'history_successors')).toBe(true);
     // On its level as the hall is: come out of the vestry, the company had been read as gone down again, and ate again

@@ -1,6 +1,9 @@
-import type { Point } from '../plan-types';
+import type { Box, Point } from '../plan-types';
 import { Cover, type Laid, type Spans } from './cover';
 
+// Height at the foot, rise towards the back, thickness where the underside is open, and the share of the
+// relief of individual parts. All distances are in squares.
+export type ProfileDepth = readonly [base: number, rise: number, depth?: number, relief?: number];
 export type Colour = readonly [r: number, g: number, b: number];
 // How high a point of a shape is, told by how far it is from the middle, 0, to the edge, 1.
 export interface Paint { colour: Colour; high?: number; dark?: number; to?: number; glow?: boolean;
@@ -12,13 +15,39 @@ export class Brush {
   // Red, green and blue, and how much of the point is covered.
   readonly paint: Float32Array;
   readonly high: Float32Array;
+  // Visible faces grouped by their row on the ground, in runs of x, screen y and colour.
+  surfaces?: Map<number, number[]>;
   readonly glow: Uint8Array;
   private readonly cover: Cover;
-  constructor(readonly wide: number, readonly tall: number, private readonly from: Laid) {
+  constructor(readonly wide: number, readonly tall: number, readonly from: Laid) {
     this.paint = new Float32Array(wide * tall * 4);
     this.high = new Float32Array(wide * tall);
     this.glow = new Uint8Array(wide * tall);
     this.cover = new Cover(wide, tall, from);
+  }
+  // A height alone fills the whole column down to the floor. For an open form, record how much of the
+  // column is material. Store that extra field only on floors with such a piece, in points plus one.
+  thickness?: Uint8Array;
+  profile([x, y, w, h]: Box, [base, rise, depth, relief = 0]: ProfileDepth): void {
+    const { unit, left, top } = this.from, { wide, tall, paint, high } = this;
+    const a = Math.max(0, Math.round((x - left) * unit)), b = Math.max(0, Math.round((y - top) * unit));
+    const r = Math.min(wide, Math.round((x + w - left) * unit)), d = Math.min(tall, Math.round((y + h - top) * unit));
+    const thin = depth && (this.thickness ??= new Uint8Array(wide * tall));
+    for (let j = b; j < d; j++) {
+      const level = (base + rise * (d - j - 0.5) / (h * unit)) * unit;
+      for (let i = a, s = j * wide + a; i < r; i++, s++) {
+        const p = s * 4 + 3;
+        if (paint[p]! < 0.5) { continue; }
+        high[s] = level + relief * high[s]!;
+        if (thin) { thin[s] = Math.min(255, 1 + Math.round(depth! * unit)); }
+        // A narrow rim inside the profile. Keep its material on the side that the room will raise.
+        const rim = (i > a && paint[p - 4]! < 0.5) || (i + 1 < r && paint[p + 4]! < 0.5)
+          || (j > b && paint[p - wide * 4]! < 0.5) || (j + 1 < d && paint[p + wide * 4]! < 0.5);
+        if (rim && unit >= 14) {
+          for (let k = p - 3; k < p; k++) { paint[k]! *= 0.78; }
+        }
+      }
+    }
   }
   get unit(): number { return this.from.unit; }
   shape(points: readonly Point[], paint: Paint): void {

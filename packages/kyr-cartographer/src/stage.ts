@@ -54,6 +54,11 @@ export class Stage {
     return { at: [this.ground.x(s), this.ground.y(s), 1, 1], facing: Ground.back(this.wall(s) ?? 3) };
   }
   set(piece: Piece): void {
+    const first = this.fixtures.length;
+    this.place(piece);
+    if (piece.prop) { for (const f of this.fixtures.slice(first)) { f.prop = piece.prop; } }
+  }
+  private place(piece: Piece): void {
     if (piece.odds !== undefined && this.chance.of(`${this.room.id} ${piece.kind} ${piece.how}`) >= piece.odds) { return; }
     if (piece.how === 'walls' || piece.how === 'strewn') { this.about(piece); return; }
     if (piece.clear) { this.alone(piece); return; }

@@ -1580,3 +1580,23 @@ Feature: Dungeons and sites
     Spec: test/structures-drawn.test.ts
     In: the fittings of a great place
     Test: tells the work of each room by the tools drawn in it
+
+  Scenario: A worktable for each profession and a carving for each ancestry
+    Spec: test/structures-drawn.test.ts
+    In: the patterns of a great place
+    Test: gives every profession a different pair of tools and every ancestry a different carving
+
+  Scenario: The parts of the great instrument turn with the floor
+    Spec: test/structures-drawn.test.ts
+    In: the patterns of a great place
+    Test: fits a great instrument into the commons and keeps its parts together when the map turns
+
+  Scenario: Coin, books and jewels have a witness in the room
+    Spec: test/floor-sheet.test.ts
+    In: a floor as the company knows it
+    Test: shows a visible find only while it lies here, and keeps its place clear of doors
+
+  Scenario: The telescope stands on three legs, with daylight between them
+    Spec: test/structures-drawn.test.ts
+    In: the fittings of a great place
+    Test: leaves the space between the tripod legs open even in a bay wider than the telescope

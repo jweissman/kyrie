@@ -7,6 +7,7 @@ import { Grain } from './grain';
 import type { Land } from './land';
 import type { PlanRelief } from './plan-relief';
 import { RoomRow } from './room-row';
+import { Surface } from './surface';
 import { Walls } from './walls';
 
 type Row = Float32Array;
@@ -21,7 +22,7 @@ export class Raised {
   private static readonly open = [0.74, 0.74, 0.8] as const;
   private static readonly outer = 254;
   // Things are drawn a little higher than they are told.
-  private static readonly over = 1.15;
+  private static readonly over = Surface.rise;
   readonly rgba: Uint8ClampedArray<ArrayBuffer>;
   private readonly light: Record<'lamps' | 'here' | 'wallLamps' | 'wallHere' | 'close', Coarse>;
   private readonly moon: readonly { light: Coarse; colour: Colour; over: number }[];
@@ -31,7 +32,8 @@ export class Raised {
   // The light on the row in hand, and that which comes to a wall on it; red, green and blue.
   private readonly lit: Row;
   private readonly wallLit: Row;
-  // The highest row of each column that is painted.
+  // The highest row of each column that is solid all the way down. A suspended part occupies only the
+  // pixels it has painted. Their alpha is already set when the floor or wall behind them comes to be drawn.
   private readonly top: Int32Array;
   // Which way a thing's side is turned, left to right.
   private readonly turned: Field;
@@ -89,23 +91,38 @@ export class Raised {
     const { rows, grains, of: { sheet: { wide, open }, walls, things, land, outside: { low, cast } } } = this;
     for (const kind of ['mid', 'great', 'fine'] as const) { this.of.sheet.grain(grains[kind], y, rows[kind]); }
     this.lighten(y);
+    const faces = things.surfaces?.get(y);
+    if (faces) { this.faces(faces); }
     const close = this.light.close.read(y);
     cast.read(y);
     for (let x = 0, s = y * wide; x < wide; x++, s++) {
       if (walls.far.at[s]! >= this.dark && !(land && (land.solid[s]! > 0 || things.paint[s * 4 + 3]))) { continue; }
-      if (y < this.top[x]!) {
+      const last = this.rgba[s * 4 + 3] ? y - 1 : y;
+      if (last === y && y < this.top[x]!) {
         if (low[s]) { this.outer(s * 4, x, low[s]!); } else { this.ground(s, x, open.at[s]!, close[x]!); }
         if (low[s]) { this.pane(s * 4, s - low[s]! * wide, x, low[s]!); }
         if (low[s] && land?.whole) { this.drifted(s, x, low[s]!); }
       }
       const wall = walls.high[s]!, thing = things.paint[s * 4 + 3]! > 0.5 ? things.high[s]! * Raised.over : 0;
       if (thing > wall && (open.at[s]! > 0.5 || (land && !wall) || thing > 0.88 * this.of.sheet.unit)) {
-        this.thing(s, [x, y], Math.max(1, Math.round(thing)));
-      } else if (wall) { this.wall(s, [x, y], wall); }
+        this.thing(s, [x, y], Math.max(1, Math.round(thing)), last);
+      } else if (wall) { this.wall(s, [x, y], wall, last); }
+    }
+  }
+  private faces(row: number[]): void {
+    const { rgba, lit, wallLit, of: { sheet: { wide } } } = this;
+    for (let i = 0; i < row.length; i += 5) {
+      const x = row[i]!, y = row[i + 1]!, q = (y * wide + x) * 4;
+      if (rgba[q + 3]) { continue; }
+      for (let j = 0; j < 3; j++) {
+        const l = x * 3 + j;
+        rgba[q + j] = row[i + j + 2]! * Math.max(lit[l]!, wallLit[l]! * 0.8);
+      }
+      rgba[q + 3] = 255;
     }
   }
   private lighten(y: number): void {
-    const { light, lit, wallLit, of: { sheet: { wide, open, stone: { air, lamp } }, shade, land, things: { paint },
+    const { light, lit, wallLit, of: { sheet: { wide, open, stone: { air, lamp } }, shade, land,
       walls: { high, far: { at: far } } } } = this, { lantern } = Raised;
     const [a, b, c, d] = [light.lamps.read(y), light.here.read(y), light.wallLamps.read(y), light.wallHere.read(y)];
     const { at: floor } = open, { at: cast } = shade.cast, { band, rooms } = this;
@@ -113,7 +130,7 @@ export class Raised {
     for (const { light: moon } of this.moon) { moon.read(y); }
     for (let x = 0, s = y * wide; x < wide; x++, s++) {
       // The floor has its own light, a wall what comes to it, and a thing the more of the two.
-      const thing = paint[s * 4 + 3]! > 0.5, under = floor[s]! > 0;
+      const thing = this.of.things.high[s]! > 0, under = floor[s]! > 0;
       if (!under && !high[s] && far[s]! > band && !(land && thing)) { continue; }
       if (under || thing) {
         const dark = (1 - 0.6 * cast[s]!) * rooms.floor[x]!;
@@ -206,7 +223,7 @@ export class Raised {
     if (!panes?.outside(wall, x, (below + cut) / (deep + cut))) { return; }
     rgba[q] = panes.rgb[0]!; rgba[q + 1] = panes.rgb[1]!; rgba[q + 2] = panes.rgb[2]!;
   }
-  private wall(s: number, [x, y]: readonly [number, number], high: number): void {
+  private wall(s: number, [x, y]: readonly [number, number], high: number, last: number): void {
     const { top, rows, wallLit,
       of: { walls, house, panes, sheet: { wide, unit, open, cave, wall: { tall }, stone } } } = this;
     const from = Math.max(0, y - high), under = y + 1 < walls.far.tall ? walls.high[s + wide]! : 0;
@@ -219,7 +236,8 @@ export class Raised {
     const above = s >= wide ? open.at[s - wide]! : 0, lip = 1 + 0.35 * Math.max(0, above - open.at[s]!);
     const own = this.rooms.faces[Math.floor(x / unit)], face = own?.face ?? stone.face, { rock } = stone;
     const grain = rows.mid[x]! * 0.5 + rows.great[x]! * 0.5, rough = 0.84 + 0.3 * rows.fine[x]!;
-    for (let k = Math.min(y, top[x]! - 1); k >= from; k--) {
+    for (let k = Math.min(last, top[x]! - 1); k >= from; k--) {
+      if (k < y && this.rgba[(k * wide + x) * 4 + 3]) { continue; }
       const z = y - k, q = (k * wide + x) * 4, l = x * 3;
       if (high - z <= slope) {
         if (glass) { panes!.above(s); this.put(q, panes!.rgb[0]!, panes!.rgb[1]!, panes!.rgb[2]!); continue; }
@@ -247,7 +265,7 @@ export class Raised {
     }
     top[x] = Math.min(top[x]!, from);
   }
-  private thing(s: number, [x, y]: readonly [number, number], high: number): void {
+  private thing(s: number, [x, y]: readonly [number, number], high: number, last: number): void {
     const { top, rows, lit, wallLit, turned, of: { things: { paint, glow, high: tall },
       sheet: { wide, unit } } } = this, p = s * 4, l = x * 3;
     const from = Math.max(0, y - high), reach = Math.max(1, Math.round(unit / 8)), rough = 0.94 + 0.14 * rows.fine[x]!;
@@ -259,12 +277,16 @@ export class Raised {
     const [r, g, b] = [paint[p]!, paint[p + 1]!, paint[p + 2]!], fire = glow[s];
     const [lr, lg, lb] = fire ? [1, 1, 1] : [Math.max(lit[l]!, wallLit[l]! * 0.8),
       Math.max(lit[l + 1]!, wallLit[l + 1]! * 0.8), Math.max(lit[l + 2]!, wallLit[l + 2]! * 0.8)];
-    for (let k = Math.min(y, top[x]! - 1); k >= from; k--) {
+    const depth = this.of.things.thickness?.[s] ?? 0;
+    const bottom = depth ? Math.min(y, from + depth - 1) : y;
+    for (let k = Math.min(bottom, last, top[x]! - 1); k >= from; k--) {
+      if (k < y && this.rgba[(k * wide + x) * 4 + 3]) { continue; }
       const up = k - from, q = (k * wide + x) * 4;
-      const tone = fire ? 1 - 0.3 * up / high : up <= 0 ? rough * (slope > 0.5 ? 1 + 0.3 * side : 1.08)
+      const tone = fire ? 1 - 0.3 * up / high : up <= 0 || (up === 1 && slope === 1)
+        ? rough * (slope > 1 ? 1 + 0.3 * side : 1.08)
         : up <= slope ? rough * (0.92 + 0.42 * side) : (0.8 + 0.36 * side) * (1 - 0.4 * up / high);
       this.put(q, r * tone * lr, g * tone * lg, b * tone * lb);
     }
-    top[x] = Math.min(top[x]!, from);
+    if (bottom === y) { top[x] = Math.min(top[x]!, from); }
   }
 }
