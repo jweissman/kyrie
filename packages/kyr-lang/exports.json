@@ -1,5 +1,5 @@
 {
- "version": "0.29.2",
+ "version": "0.29.3",
  "world": {
   "ActFinds": "class { static bound, static found, static of, static said, static unclear, static written }",
   "AimWords": "class { static doing, static meant, static title, static verbs }",
@@ -86,6 +86,7 @@
   "Brick": "interface { order, stakes }",
   "Bringing": "class { static change, static lower, static once, static relation, static rule }",
   "Brought": "interface { imports, own, words }",
+  "BuildingRecord": "interface { id, kind, land, rooms, ways }",
   "BuildingRecords": "class { static is, static kyr }",
   "Cache": "class { bytes, clear, delete, dropOldest, evicted, get, has, hits, keys, layer, misses, name, oldest, peek, scope, set, size, stats, values }",
   "CacheKind": "interface { layer, most?, name, scope, weigh }",
@@ -365,7 +366,7 @@
    "why": "a module, the state of a world begun from it, and its budget"
   },
   "Module": {
-   "is": "interface  extends WorldDefinition { actions, bound?, budget, catalog?, charts?, company?, description, goal, id, initial, kinds, name, objectives?, observations?, openings?, people?, pursuits?, rules?, semantic?, settles?, sites?, specs?, stagings?, verbs? }",
+   "is": "interface  extends WorldDefinition { actions, bound?, budget, catalog?, charts?, company?, description, goal, id, initial, kinds, laid?, name, objectives?, observations?, openings?, people?, pursuits?, rules?, semantic?, settles?, sites?, specs?, stagings?, verbs? }",
    "why": "what a World runs on (its relations, measures, queries, entities and first facts) and every other declaration an author made, in one value"
   },
   "ObservationText": {

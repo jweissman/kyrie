@@ -116,12 +116,15 @@ export class HexBoundary {
   // toll-house's hall, and the hobs' cave behind it, had stood in the middle of their wild country, a hex from their
   // own doorstep, so the page left the way in to the map: a player invited in found no way in (Mission 20's cold play).
   private static door(module: Module, site: string): number | undefined {
-    const found = this.found(module);
-    return (found.doors ??= this.opened(module)).get(site);
+    return this.doorways(module).get(site);
+  }
+  // The cell of every site's way in.
+  static doorways(module: Module): ReadonlyMap<string, number> {
+    return this.found(module).doors ??= this.opened(module);
   }
   // The cells every site's way in opens onto, read before a page asks for one (the engine, between frames): some
   // eleven thousand ways walked, which a new life's first way out of doors had paid for (OR-5350).
-  static ready(module: Module): void { this.found(module).doors ??= this.opened(module); }
+  static ready(module: Module): void { this.doorways(module); }
   private static opened(module: Module): Map<string, number> {
     const byId = EntityIndex.of(module.entities).byId, out = new Map<string, number>(), next: [string, string][] = [];
     for (const c of Initially.named(module, 'connects')) {

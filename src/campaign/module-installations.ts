@@ -206,6 +206,7 @@ export class ModuleInstallations {
       ...base?.semantic || incoming.semantic ? { semantic: [...base?.semantic ?? [], ...incoming.semantic ?? []] } : {},
       initial: [...(base?.initial ?? []), ...incoming.initial], actions: schemas,
       ...base?.charts || incoming.charts ? { charts: { ...base?.charts, ...incoming.charts } } : {},
+      ...base?.laid || incoming.laid ? { laid: { ...base?.laid, ...incoming.laid } } : {},
       ...ModuleKinds.merge(base?.catalog, incoming.catalog),
       ...base?.seen || incoming.seen ? { seen: { ...base?.seen, ...incoming.seen } } : {},
       goal: { kind: 'boolean', value: false }, budget: ModuleWriter.number(0) };

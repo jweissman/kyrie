@@ -1,0 +1,40 @@
+Module great_abbey "The abbey in the forest" {
+  Description "An abbey stands in the forest, behind a long wall, and lets in whoever comes to its gate.".
+  Entity party: group "Your company".
+  Place land "The wild it stands in" is wilderness.
+  Place outside "The end of the abbey's road" is room outdoors.
+  Entity near: group "Somebody of the nearest town".
+
+  Place house "the abbey" is site within land.
+
+  Person porter "Someone" at gate {
+    Role "the porter of the abbey, with the keys at his belt". Peaceable. Pronouns he. Manner compassionate.
+    Greets "'Come in out of the road,' says {porter}. 'Nobody is asked anything here before they have eaten.'".
+    Greets again "{porter} lifts a hand to you, and the keys ring.".
+  }
+  Topic within with porter "Ask {porter} what there is to see" when true once {
+    Says "'The church first,' says {porter}. 'Everybody goes to the church. The founder lies under it. {superior} is there at most hours. Go where you like, and shut the doors after you.'".
+    On discuss { Assert knows(actor, founder_there). }
+  }
+  Entity founder_there: fact "The founder of the abbey lies in a crypt under its church.".
+  Person superior "Someone" at church {
+    Role "the prior of the abbey, trimming the lamps himself". Peaceable. Pronouns he. Manner stoic.
+    Greets "{superior} finishes the lamp that he is at before he turns round. 'You have walked a long way to look at a roof,' he says. 'I did the same. I was nineteen.'".
+    Greets again "{superior} nods to you, and goes on to the next lamp.".
+  }
+  Topic founder with superior "Ask {superior} about the founder" when knows(actor, founder_there) once {
+    Says "'She built the wall first, and then the gate in it, and she never let the gate be locked,' says {superior}. 'People asked her why she had troubled with the wall. She said that it was so that they would know when they had arrived.'".
+    On discuss { Assert knows(actor, unlocked). }
+  }
+  Entity unlocked: fact "The gate of the abbey has never been locked. The founder built the wall so that people would know when they had arrived.".
+
+  Observe gate_scene at gate when true "Two towers stand over the gate, and swifts go in and out of the stonework. The doors have been open so long that grass has grown against them.".
+  Observe court_scene at court when true "Here everything is being carried somewhere: water, straw, a ladder, a very small goat.".
+  Observe church_scene at church when true "The roof goes up into the dark, and the coloured windows lie along the floor. Every sound that you make comes back to you a little later, and better.".
+  Observe crypt_scene at crypt when true "A plain stone lies in the middle of the floor. One corner of it is worn as smooth as a cup by people's hands.".
+
+  Topic near_after with near "Tell {near} about the abbey" when been(actor, church) once {
+    Says "'I was married there,' says {near}. 'It rained, and they brought everybody in, and the horses.'".
+    On discuss { Increase standingWith(near, actor) by 1. }
+  }
+}

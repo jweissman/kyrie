@@ -183,7 +183,7 @@ not yet anything in play, and a visit leaves no mark.
 ## In what order
 
 1. The six words, in `src/topology`, with the table of what rooms give and want (OR-13990, OR-13992). The words are
-   there, and the five kinds with a first table are `doc/authoring/examples/patterns.json`.
+   there, and the five kinds with a first table are `data/generation/great-places.json`.
 2. Parts that say how they stand, in the layout, held to DR-668 (OR-13991).
 3. One of these in the world, near the first town's hex or in it: the abbey, whole in one country and a ruin in another,
    so that the one teaches the other (OR-13993, OR-13986).

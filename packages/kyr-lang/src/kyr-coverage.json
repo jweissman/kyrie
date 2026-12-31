@@ -20,6 +20,7 @@
     "actions": {"tier": "reference", "by": ["packages/kyr-lang/src/kyr-interpreter.ts"]},
     "budget": {"tier": "host-only", "by": ["src/campaign/module-assembly.ts", "src/campaign/module-symbols.ts"]},
     "charts": {"tier": "host-only", "by": ["src/campaign/crossing.ts", "src/campaign/module-drafts.ts"]},
+    "laid": {"tier": "projection", "by": ["src/topology/structures.ts", "src/campaign/module-drafts.ts"], "note": "the record of a building laid as it came into the world (OR-13879), read for its drawing alone; its rooms and ways are entities, and no module writes it"},
     "catalog": {"tier": "host-only", "by": ["src/campaign/module-assembly.ts", "src/campaign/compiled-modules.ts"]},
     "seen": {"tier": "reference", "by": ["packages/kyr-lang/src/kyr-observations.ts", "src/campaign/module-assembly.ts"]},
     "reckoned": {"tier": "reference", "by": ["packages/kyr-lang/src/world.ts", "src/world/compose/ledger.ts"], "note": "a measure nobody set, answered when it is asked for by whoever made the world (OR-11294); no module writes it"},

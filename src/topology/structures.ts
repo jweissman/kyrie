@@ -15,12 +15,18 @@ export class Structures {
   static all(): readonly Structure[] { return PresentationResources.structures(); }
   // The building a place is a room of, as the world has it.
   static at(module: Module, place: string): Raised | undefined { return this.raised(module).get(place); }
+  // Those an installation may be: the one laid for it as it came into the world (LaidRecords), or any that
+  // the setting keeps.
+  private static of(module: Module, installation: string): readonly Structure[] {
+    const laid = module.laid?.[installation];
+    return laid ? [laid as Structure] : this.all();
+  }
   private static raised(module: Module): ReadonlyMap<string, Raised> {
     return HexBoundary.laid(module, 'structures', () => {
       const by = new Map<string, Map<string, string>>(), out = new Map<string, Raised>();
       for (const e of module.entities) { this.declared(by, e); }
-      for (const own of by.values()) {
-        for (const record of this.all()) {
+      for (const [installation, own] of by) {
+        for (const record of this.of(module, installation)) {
           const [rooms, ways] = [record.rooms, record.ways].map(all => this.found(own, all));
           if (rooms && ways) { for (const id of rooms.values()) { out.set(id, { record, rooms, ways }); } }
         }

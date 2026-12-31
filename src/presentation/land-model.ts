@@ -21,9 +21,11 @@ export interface Walked { passage: string; from: string; to: string }
 // takes over the land. Drawn from the region's chart and what the company has walked, seen and heard, never from
 // anything it has not.
 export class LandModel {
-  // ways: the places each is joined to, where they are known (see stands).
+  // ways: the places each is joined to, where they are known (see stands). doors: the hex that the way into each site
+  // opens from (HexBoundary.doorways), by which a site that the chart does not draw stands where it is gone into.
   constructor(private readonly chart: LandChart, private readonly entities: Map<string, Entity>,
-    private readonly ways?: ReadonlyMap<string, readonly string[]>) {}
+    private readonly ways?: ReadonlyMap<string, readonly string[]>,
+    private readonly doors?: ReadonlyMap<string, number>) {}
   // A stretch of a country's open country (see RegionTracts), by its id.
   static readonly tract = /__t\d+$/;
   // How far the eye goes from a stretch looked out from, by its land: from the heights far, from a wood or a fen
@@ -31,7 +33,8 @@ export class LandModel {
   static readonly sight: Record<string, number> = { p: 4, f: 3, h: 3, '.': 2, w: 1, ',': 1 };
   // The cell a place stands at: its own, or else its site's, its settlement's or its wild country's.
   cell(id: string): number | undefined {
-    return Spatial.ancestry(this.entities, id).map(e => this.chart.places[e.id]).find(c => c !== undefined);
+    return Spatial.ancestry(this.entities, id).map(e => this.chart.places[e.id] ?? this.doors?.get(e.id))
+      .find(c => c !== undefined);
   }
   // The place that stands for one on the land: itself, or the site, settlement or wild country it lies in.
   // A place told of that stands in wild country (a bridge on the road a father went out by) is marked as itself, not
@@ -277,8 +280,10 @@ export class LandModel {
   // stretch of country; else any place of that stretch. Underground in Neblalac the map had put the company by
   // Mossminster, the first place of the wild it stands in, and offered "Journey to Neblalac, 1 minute" (round 11, T).
   private ground(site: Entity): number | undefined {
+    const own = this.chart.grounds?.[site.id], door = this.doors?.get(site.id);
+    if (own === undefined && door !== undefined) { return door; }
     const near = Object.keys(this.chart.places).filter(p => this.entities.get(p)?.space?.parent === site.space?.parent);
-    const id = this.chart.grounds?.[site.id] ?? near.find(p => this.entities.get(p)?.name === site.name) ?? near[0];
+    const id = own ?? near.find(p => this.entities.get(p)?.name === site.name) ?? near[0];
     return id === undefined ? undefined : this.chart.places[id];
   }
   // Each place on the land the company knows of that is not a settlement or a stretch of wild country (a landmark in
@@ -304,7 +309,14 @@ export class LandModel {
       rows.set(e.id, { id: e.id, name: e.name, cell, kind, visited: state === 'visited', here: false, state,
         ...sign ? { sign } : {}, ...form ? { form } : {} });
     }
-    return [...rows.values()];
+    return this.outdoors([...rows.values()]);
+  }
+  // Without the rooms of a site that the chart does not draw, where the place its way in opens from is marked: every
+  // room come to of a temple out in the creeks had been a mark of its own about the hex (OR-13880).
+  private outdoors(rows: Land['marks']): Land['marks'] {
+    const placed = new Set(rows.filter(m => this.chart.places[m.id] !== undefined).map(m => m.cell));
+    return rows.filter(m => this.chart.places[m.id] !== undefined || !placed.has(m.cell)
+      || !Spatial.ancestry(this.entities, m.id).some(e => this.doors?.has(e.id)));
   }
   // A site standing on the known land, or a hex beyond it, that the company knows nothing of (a ruin, a tower, a
   // cave): something there, not made out, one to a hex where nothing it knows of stands (no town, no place). Not

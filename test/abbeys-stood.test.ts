@@ -12,7 +12,7 @@ import { StoodPlaces, type StandRole } from '../src/topology/stood-places';
 class Abbeys {
   static readonly far = 16;
   static drawn(): readonly PlaceDrawn[] {
-    const { tables, templates, making } = PlaceFiles.read('doc/authoring/examples/patterns.json');
+    const { tables, templates, making } = PlaceFiles.read('data/generation/great-places.json');
     return PlaceCensus.of(new PlaceTemplates(tables, templates, { ...making, laid: false }), 'abbey').drawn;
   }
   static stood({ graph }: PlaceDrawn, seed: number): Structure | undefined {

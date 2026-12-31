@@ -1,4 +1,5 @@
 import type { BundleRequest, BundleManifest } from './module-bundle';
+import type { InstalledModule } from './definition';
 import type { BundleSource } from './bundle-source';
 import { Bricks, type Candidate } from './bricks';
 import { BundleManifests } from './bundle-manifests';
@@ -115,6 +116,11 @@ export class StagedSituations {
       [role, manifest.roles?.[role]?.type ?? 'entity'])), ...meets.length ? { meets } : {} } : {};
   }
   private static export(spec: StagingSpec, role: string): string { return `${spec.id}__${role}`; }
+  // Whether an installed module exports a global as its own word for it, and not only for what it stages: a story of
+  // the country that stages another names the company for it before anybody has come, and declares nobody.
+  static owns({ exports }: Pick<InstalledModule, 'exports'>, name: string): boolean {
+    return Object.entries(exports).some(([word, id]) => id === name && !word.includes('__'));
+  }
   // The requests that install them, after the module that stages them (request: its own).
   static requests(staged: Staged[], request: BundleRequest): BundleRequest[] {
     return staged.map(({ spec, path, manifest, among }) => ({ id: this.install(request.id, spec.id),

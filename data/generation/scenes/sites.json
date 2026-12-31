@@ -49,6 +49,11 @@
       "look": "White round islands stand in the water, eight of them, with walls about them and causeways between. A flight of steps comes down to the water on this side.",
       "said": "Go when the water is out. It comes back when it says it will, and it waits for nobody."
     },
+    "abbey": {
+      "seen": "a tower above the trees",
+      "look": "A long wall runs through the trees, and a road goes up to a gate in it between two towers. Over the wall there are roofs, a great many, and over the roofs a church.",
+      "said": "Knock, and they will let you in. They let in everybody."
+    },
     "forge": {
       "seen": "a door in the side of a mountain",
       "look": "A door of dark metal stands in the bare side of the mountain, twice as high as it need be. The snow does not lie near it.",

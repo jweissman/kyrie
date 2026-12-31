@@ -1,0 +1,15 @@
+{
+  "id": "abbey",
+  "kind": "abbey",
+  "principle": "walks about a garth",
+  "land": "forest",
+  "theme": "temple",
+  "laid": {
+    "about": "No record of one building but how to lay one of the kind (OR-13879): the pattern that draws it, in the file it is in, and what a module that names this calls a room of it, by the room's role. Each installation of that module has one of its own, laid by its key as it comes into the world.",
+    "patterns": "data/generation/great-places.json",
+    "place": "abbey",
+    "called": { "gate": "gate", "lodge": "porter", "court": "forecourt", "church": "shrine", "prior": "prior", "crypt": "founder" }
+  },
+  "rooms": [],
+  "ways": []
+}

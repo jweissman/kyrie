@@ -187,6 +187,9 @@ export interface Module extends WorldDefinition {
   settles?: boolean;
   // The land of each region with one, by the region's id: what its map is drawn from.
   charts?: Record<string, LandChart>;
+  // The buildings laid as they came into the world, of which no file has the record, by the installation of each: kept
+  // whole, so that one laid once stands as it stood.
+  laid?: Record<string, import('./building-records').BuildingRecord>;
   // The kinds of thing and of creature the module declares for itself (see LocalKinds).
   catalog?: import('./vocabulary').KindsMade;
   // Each high-level declaration (a Route, a Promise, an Occasion) as written, beside what it was lowered into: for

@@ -111,5 +111,5 @@
     "sunless_sea": { "__no_id": true, ">shape": "=path(place('landing'), hub(at('shore', place('pool')), place('refuge')), by('boat', hub(at('water', place('abyss')), at('isle', path(place('landing'), place('singular'))), at('reef', place('den')))))" },
     "first_temple": { "__no_id": true, ">shape": "=path(place('landing'), hub(place('nave'), place('vestry'), place('founder')), behind('hidden', place('shrine'), place('singular')))" }
   },
-  "traditions": "../../../data/generation/traditions.json"
+  "traditions": "traditions.json"
 }

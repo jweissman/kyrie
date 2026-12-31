@@ -21,7 +21,7 @@ import { StandardRules } from './standard-rules'; import { ModuleSymbols } from 
 import { ActionBinding } from './action-binding';
 import { StoryCasts } from './story-casts'; import type { OwedChecks } from './owed-checks'; import { PendingPlacements } from './pending-placements';
 import { StagedSituations } from './staged-situations'; import { ModuleDrafts } from './module-drafts';
-import { ModuleExtension } from './module-extension'; import { ParseWeights } from './parse-weights';
+import { LaidSource } from './laid-source'; import { ModuleExtension } from './module-extension'; import { ParseWeights } from './parse-weights';
 // A file read ahead: its text, the kinds it was read among, and what was declared for it as values.
 interface Ahead { text: string; kinds: string; values?: FileValues }
 
@@ -318,7 +318,7 @@ export class ModuleBundle {
       if ((imports[name] && imports[name] !== name) || !module.entities.some(e => e.id === name)) {
         throw new Error(`Invalid global declaration ${name}`);
       }
-      if (installed?.some(m => Object.values(m.exports).includes(name))) { imports[name] = name; }
+      if (installed?.some(m => StagedSituations.owns(m, name))) { imports[name] = name; }
     }
     return imports;
   }
@@ -429,8 +429,9 @@ export class ModuleBundle {
     const canon = ModuleCanon.is(path, source) ? undefined : await ModuleCanon.declarations(source, options.vocabulary);
     // Its own files first, each read among every kind they declare (see `own`), and then the shared rules; or its own
     // as they were compiled before beside the same rules (see CompiledModules).
-    const { texts, own, rules } = await Costs.timed('read',
-      () => this.files(manifest, path, source, options.canonless));
+    // A building that no file has is laid as it is read, and is this installation's own (LaidSource).
+    const laying = new LaidSource(source, RandomStreams.key(options.seed, 'laid', request.randomIdentity ?? request.id));
+    const { texts, own, rules } = await Costs.timed('read', () => this.files(manifest, path, laying, options.canonless));
     const ruleSources = rules.map(f => ({ file: f.path, module: this.parsed(options.vocabulary.fork(), f) }));
     const vocabulary = options.vocabulary.withRuleSources(ruleSources);
     const { key, kept, mine, sources, read } = await this.reading(vocabulary, own, rules, { manifest, path, source });
@@ -478,7 +479,7 @@ export class ModuleBundle {
       throw Diagnostics.explain(error, own, rules);
     }
     draft.roles = options.unbound ? [] : RoleRequirements.bind(manifest.roles ?? {}, imports, manifest.optional);
-    return ModuleDrafts.finish(draft, { request, manifest, staged });
+    return ModuleDrafts.finish(draft, { request, manifest, staged, laid: laying.record });
   }
   // A module's files read: its own, then the shared rules it is read with; and the texts of all, in that order.
   static async files(manifest: BundleManifest, path: string, source: BundleSource, canonless?: boolean) {
