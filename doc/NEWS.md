@@ -238,6 +238,8 @@ All of it, batch by batch, is in [the news of r5](architecture/mission-22/beta/n
 - **And above the ground, the town and the country** (OR-14007): the land they have seen with its rivers, roads and towns, and the
   places they have only been told of. On the page's own map a road is now signed where the company stands on it (OR-13853), and is
   no longer drawn as a ruin (OR-13854).
+- **Undley House is drawn as a house that is lived in** (OR-13877): boards, panelling and carpets in its rooms, flags in its kitchens
+  and stores, hearths that open to the room, and windows lit from within, the night's light falling through them on the floor.
 
 ## Next to land
 
