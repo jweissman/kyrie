@@ -31,8 +31,9 @@ export class AimStandoff {
     // An act of the aim's own there that the threat will not wait for is no answer to it, where the fight it means is
     // one the company could lose: a cat's bell in a boar's wallow, searched for with the boar standing over them, had
     // led two thieves on by the page's first row till it fell on them, and the way back was never led (OR-14120).
-    if (own ? this.answers(own) && !this.journey(own)
-      : at.acting.some(c => this.answers(c) && (this.at(c, subjects) || !this.lost(c, at.grave)))) { return undefined; }
+    const answered = own ? this.answers(own) && !this.journey(own)
+      : at.acting.some(c => this.answers(c) && (this.at(c, subjects) || !this.lost(c, at.grave)));
+    if (answered && !this.astray(at)) { return undefined; }
     const by = screen.warned.by, who = `${by.charAt(0).toUpperCase()}${by.slice(1)}`, many = Counted.several(by);
     // (Words at a toss that fail into a fight meet nothing safely: OR-13194.)
     const safe = at.cands.find(c => this.answers(c) && !c.toss && c.kind !== 'wait' && (this.round(c) || this.at(c, subjects))
@@ -64,6 +65,14 @@ export class AimStandoff {
     return !at.held && (out || at.cands.some(c => c.kind === 'way' && !!c.exit && this.answers(c)))
       ? { ...leads, said: `${who} ${many ? 'warn' : 'warns'} you off here, but ${many ? 'do' : 'does'} not bar the way out.` }
       : { ...leads, said: `${who} ${many ? 'stand' : 'stands'} in your aim's way, and will not let you by.` };
+  }
+  // Whether what the page leads with, whatever it is done to, could mean a fight with one beyond the company. The same
+  // search, once it calmed the boar where it came off, was done to the boar and "likely", and led again: failing it was
+  // the same fight (OR-14122).
+  private static astray(at: { acts: Promoted[]; cands: Candidate[]; grave: readonly string[];
+    beyond?: () => boolean }): boolean {
+    const first = at.cands.find(c => c.choice === at.acts[0]?.choice);
+    return !!first && this.lost(first, at.grave) && !!at.beyond?.();
   }
   // At a risk never led in gold.
   private static lost(c: Candidate, grave: readonly string[]): boolean {

@@ -54,6 +54,17 @@ describe('the gold while a threat stands the company off', () => {
     expect(at({ ...search, marks: attack.marks })?.step?.choice).toBe('exit:back');
     expect(at(search)).toBeUndefined();
   });
+  // The same search once it calmed the boar where it came off, and so was done to the boar, "likely": the page led to
+  // it again, and what failing it brought was the same fight (OR-14122).
+  it('is on no act done to one beyond the company, where failing it is a fight to be lost', () => {
+    const back = cand('exit:back', 'way', { whys: ['retreat'], exit: 'exit:back' });
+    const calm = cand('boar/0:Search', 'act', { subject: 'boar', whys: ['advance'], marks: attack.marks });
+    const at = (beyond: boolean, c = calm) => AimStandoff.of(screen, { acts: [{ ...gilt(c), continues: undefined }],
+      cands: [c, attack, back, stand], acting: [c], grave: AimContinuity.grave, beyond: () => beyond });
+    expect(at(true)?.step?.choice).toBe('exit:back');
+    // One the company may well beat is still theirs to be answered; and so is any, where failing it is no such fight.
+    expect([at(false), at(true, { ...calm, marks: [] })]).toEqual([undefined, undefined]);
+  });
   // Out of doors every way on is into the next hex, a journey: kite's monk, stopped by two footpads on her road, had
   // the gold on the one back to the bridge (OR-13422; test/gold-rounds-d).
   it('is on no journey, back or round, and says to go back all the same', () => {

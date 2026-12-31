@@ -263,6 +263,17 @@ Feature: Aims and the gold thread
       threat, so the way back leads, as from any other foe beyond the company
     When: M22-beta, Game
 
+  @OR-14122 @P1 @defect
+  Scenario: Beside one beyond the company, the page leads to nothing done to them that fails into that fight
+    Wanted: the search for the cat's bell, once it calmed the boar where it came off, counted as done to the boar, and was led
+      to again at "likely", though failing it was a fight that the company may well lose (run 53053294757: talirawe's thief
+      lived by the roll) | a led life, 31 December
+    Spec: test/small/gold-standoff.test.ts
+    In: the gold while a threat stands the company off
+    Test: is on no act done to one beyond the company, where failing it is a fight to be lost
+    Status: closed (31 Dec, standoff-1231): the way back leads, till the company is strong enough for the fight
+    When: M22-beta, Game
+
   Scenario: leaves the gold where the aim's step is itself an answer, and where nothing stands the company off
     Spec: test/small/gold-standoff.test.ts
     In: the gold while a threat stands the company off
