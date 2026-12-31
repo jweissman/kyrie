@@ -9,6 +9,7 @@
 #   scripts/support finish <worktree>                       regenerate, fast lanes, push and dispatch its CI lane
 #   scripts/support guard                                   the reverts guard, after a rebase
 #   scripts/support cache-seed in|out <worktree>            seed a worktree's caches, or keep a warm one's as the seed
+#   scripts/support outline <file> | show [<file>] <name>   the code by name: what a file holds, a line each; one thing of it whole
 #   scripts/support red                                     is main's last push run red? (exit 0 if it is)
 #   scripts/support health [speed | night | plays | --all]           the state of things on one screen; the speeds, night by night; what stands failed; what the blind runs failed on; the whole page (or a part: --detail, --readings, --gate <id>, --full, --sources)
 #   scripts/support trend [--nights=12]                      what moved, night by night: speed, memory, the page's words, what a life meets
@@ -51,7 +52,8 @@ case "$cmd" in
     voices) shift; exec bun scripts/census/voices.ts "$@" ;;
     talks) shift; exec bun scripts/census/talk-forms.ts "$@" ;;
     *) echo "prose: sound, words, exposition, voices or talks" >&2; exit 2 ;; esac ;;
+  outline|show) exec bun --config=/dev/null "$D/code.ts" "$cmd" "$@" ;;
   red) c=$(gh run list --workflow ci.yml --branch main --event push --limit 1 --json conclusion -q '.[0].conclusion')
     echo "main: ${c:-pending}"; [ "$c" = failure ] ;;
-  help|*) sed -n '2,18p' "$0" | sed 's/^# \{0,1\}//'; [ "$cmd" = help ] ;;
+  help|*) sed -n '2,19p' "$0" | sed 's/^# \{0,1\}//'; [ "$cmd" = help ] ;;
 esac
