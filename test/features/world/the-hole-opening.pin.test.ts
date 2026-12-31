@@ -3,7 +3,7 @@ import { OpeningBeats } from '../../../scripts/opening-beats';
 import { StockOpenings } from '../../../src/world/stock-openings';
 import { PlayTool } from '../../../src/cli/play-tool';
 import { Glanced } from '../../support/glanced';
-import { GoldRounds } from '../../support/gold-rounds';
+import { GoldWatch } from '../../support/gold-watch';
 
 // The hole begun in the reference country (OR-2310): `--opening hole` on s0, the brothers' errand, played by the
 // page's gold as a cold player follows it on the runner's own offer (scripts/opening-beats.ts), every glance in the
@@ -46,7 +46,7 @@ describe('the hole, opened in the reference country', () => {
     const played = async (words: string, roll?: 'pass' | 'fail') => {
       j.roll(roll);
       try { await j.play(words); } finally { j.roll(); }
-      const g = Glanced.of(j.session), b = GoldRounds.breach(j.campaign, g.glance, g.screen);
+      const g = Glanced.of(j.session), b = GoldWatch.breach(j.campaign, g.glance, g.screen);
       if (b) { broken.push(`${words}: ${b}`); }
     };
     expect(j.campaign.installations.some(i => i.id === 'hole')).toBe(true);
@@ -69,7 +69,7 @@ describe('the hole, opened in the reference country', () => {
     const played = async (words: string, roll?: 'pass' | 'fail') => {
       j.roll(roll);
       try { await j.play(words); } finally { j.roll(); }
-      const g = Glanced.of(j.session), b = GoldRounds.breach(j.campaign, g.glance, g.screen);
+      const g = Glanced.of(j.session), b = GoldWatch.breach(j.campaign, g.glance, g.screen);
       if (b) { broken.push(`${words}: ${b}`); }
     };
     expect(j.campaign.installations.some(i => i.id === 'ravine')).toBe(true);

@@ -7,7 +7,7 @@ import { GoldRounds } from './support/gold-rounds';
 // two places between which the company is led back and forth more than twice with nothing happened between, and never
 // a page that leads nothing without saying what stands (a frontier). A census held at zero: each lead reads one target
 // from every place, or a frontier the page names (SiteRest, Guarded.dreaded, AimLeading.ahead). And at every turn the
-// gold keeps its contract (GoldRounds.breach, OR-8752).
+// gold keeps its contract (GoldWatch.breach, OR-8752).
 // The first four lives here, the others in -d, -b and -e: one test of twenty had taken eight and a half minutes, the
 // last shard of every run waiting on it (12 December), and one of ten seventeen (26 December). CI's suite and the
 // night's.
