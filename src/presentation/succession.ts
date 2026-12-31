@@ -52,10 +52,14 @@ export class Succession {
       const who = calls.find(c => c.name === 'at' && c.args[0] !== 'actor' && byId.get(c.args[0]!)?.type === 'group');
       // Where the company knows them to be, never where they stand unseen (OR-881).
       const place = who && CompanyRecall.where(campaign, who.args[0]!);
-      if (!thing || !place || place === screen.place.id || !this.would(campaign, a, { place, thing })) { continue; }
+      const done = thing && place && place !== screen.place.id ? this.would(campaign, a, { place, thing }) : undefined;
+      if (!thing || !place || !done) { continue; }
       const take = taking.get(thing), there = this.town(byId, place, screen.place.id);
       if (!take && !Itineraries.plan(campaign, there)) { continue; }
-      return { kind: 'consequence', text: a.name, at: ObservationText.label(w, there),
+      // By the names the company has for them, as its row there would say it: written of whoever keeps a drawn town's
+      // church, the act's own name was "Give {region__s1_priest} back the altar-cloth" (OR-14045).
+      const text = ObservationText.render(done.name, w, true, done.bindings);
+      return { kind: 'consequence', text, at: ObservationText.label(w, there),
         ...take ? { command: take.choice.id, label: take.choice.name }
           : { command: `travel:${there}`, label: `To ${ObservationText.label(w, there)}` } };
     }
@@ -66,18 +70,19 @@ export class Succession {
     ModuleWriter.conditionCalls(a.requires, c => { out.push(c); return c; });
     return out;
   }
-  // Whether the act would be offered were the company standing there with the thing: carried already, or as if it
-  // were taken (by the first of the company).
-  private static would(campaign: CampaignView, a: Operator, at: { place: string; thing: string }): boolean {
+  // The act as it would be offered were the company standing there with the thing, if it would be: carried already, or
+  // as if it were taken (by the first of the company).
+  private static would(campaign: CampaignView, a: Operator,
+    at: { place: string; thing: string }): Operator | undefined {
     const w = campaign.world, actor = campaign.playerActor ?? 'party', here = w.one('at', actor);
     const member = w.related('memberOf').find(r => r.args[1] === actor)?.args[0];
-    if (!here || !member) { return false; }
+    if (!here || !member) { return undefined; }
     const lying = !w.test(ModuleWriter.call('carries', actor, at.thing)), was = w.one('at', at.thing);
     const moved = w.apply([{ kind: 'retract', call: ModuleWriter.call('at', actor, here) },
       { kind: 'assert', call: ModuleWriter.call('at', actor, at.place) },
       ...lying ? [{ kind: 'assert' as const, call: ModuleWriter.call('ownedItem', at.thing, member) },
         ...was ? [{ kind: 'retract' as const, call: ModuleWriter.call('at', at.thing, was) }] : []] : []]);
-    return campaign.operators.applicable(moved, actor, new Set([a.id])).length > 0;
+    return campaign.operators.applicable(moved, actor, new Set([a.id]))[0];
   }
   // The town or site a place lies in, as the company sets out for it; the place itself where it lies in neither, or
   // in the one the company is in.
