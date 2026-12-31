@@ -118,7 +118,7 @@ export class KyrInterpreter {
   }
   // The aims the world holds, in the module's order (KyrObjectives).
   aims(): KyrAim[] { return KyrObjectives.held(this.world); }
-  // The same company having learned what it perceives: the next interpreter, the rules fired to rest after.
+  // The same company having learned what it perceives: the next interpreter, all rules read once and settling rules repeated.
   learn(actor: string, dark = false): KyrInterpreter {
     const { taught } = this.perceived(actor, dark);
     if (!taught.length) { return this; }
