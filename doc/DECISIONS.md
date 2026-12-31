@@ -5668,6 +5668,9 @@ integrate those items in any deeper way". The lead's calls, which can be taken b
   see its outline and a card. It zooms smoothly from the whole floor to a few squares, and a commoner with nothing to do walks
   about in it, so that moving and pointing are settled first. The mage and the dummy (DR-683) come after. Its script is loaded
   when it is pressed.
+- **The hall's passages open into a castle, a wing at a time** (the owner, the same evening). It is one floor, walked through with no
+  page between and seen whole from far off. The library is first, since its shelves are what is asked about. A new wing moves
+  nothing that is there already, and a door can be shut where a fight wants the hall alone.
 - **Every thing drawn has a name that stays its own,** from its room, its kind and its place there. The drawer gives its name and its
   outline, and what it was set there for. It writes no words of its own.
 - **The drawer asks, and the world answers.** It hands over a plain value: which thing, in what room, of what use, age and

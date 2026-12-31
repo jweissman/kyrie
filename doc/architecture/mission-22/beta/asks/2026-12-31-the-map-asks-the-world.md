@@ -10,8 +10,13 @@ Looking at the great hall with its outlines:
 
 > Can you make the hall even more grand, maybe have three of the current main square side by side, with a huge tree in the center one with really intricate branching (maybe the top/leaves go partially transparent when you're beneath them?)
 
+Walking about the hall:
+
+> Maybe we could make the passage connect to other wings of the castle? Slowly start opening it up?
+
 ## The lead's reading
 
 Ruled on in DR-686. The rows, in the order they are worked: OR-14119 (the sword and the arenas), OR-14140 (each thing drawn has a
 name and an outline), OR-14141 (what a shelf holds is asked of the world).
 The hall and its tree are the next arena of OR-14116.
+The wings are OR-14143, one at a time, the library first.

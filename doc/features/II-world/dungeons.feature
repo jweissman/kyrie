@@ -1462,6 +1462,18 @@ Feature: Dungeons and sites
     Status: open (31 Dec)
     When: M22-gamma, World
 
+  @OR-14143 @P2 @requirement
+  Scenario: The great hall's passages open into the wings of its castle, one wing at a time
+    Wanted: "make the passage connect to other wings of the castle? Slowly start opening it up?" | the owner, 31 December
+      (asks/2026-12-31-the-map-asks-the-world.md; DR-686)
+    How: one floor, joined by the ports of the pattern language (OR-13990): a gallery and a library to the east of the hall; then
+      the kitchens and stores, a chapel, a cloister with a garden, the lodgings, a gatehouse. Acceptance: a commoner walks from the
+      throne to a shelf of the library with no page between; every opening drawn can be gone through and no other (DR-668); a
+      wing added moves no wall that was there; each wing is told from the others from far off, with its name covered; the
+      whole is zoomed as smoothly as the hall alone; a door can be shut for a fight
+    Status: open (31 Dec)
+    When: M22-gamma, World, after the hall of three squares
+
   @OR-14116 @P2 @requirement
   Scenario: A dozen great arenas, each playing unlike the others
     Wanted: "prep for survivor: make us a bunch of huge arena levels of different kinds" | the owner, 31 December
