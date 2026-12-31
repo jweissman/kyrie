@@ -40,8 +40,11 @@ async function mornings(session: PlaySession, n: number): Promise<string[][]> {
 }
 
 describe('the world\'s words, told', () => {
+  // Five days of the one yard, for the cases that read what was told in them.
+  let days: Promise<{ t: Tiny; told: string[][] }> | undefined;
+  const five = () => days ??= start(world, { party }).then(async t => ({ t, told: await mornings(t.session, 5) }));
   it('are told the first morning, held back for days after, then told again', async () => {
-    const t = await start(world, { party }), told = await mornings(t.session, 5);
+    const { t, told } = await five();
     const bells = told.map(m => m.filter(l => l.includes('bell')).length);
     expect(bells[0]).toBe(1);
     expect(bells.slice(1, 3)).toEqual([0, 0]);
@@ -52,8 +55,7 @@ describe('the world\'s words, told', () => {
     expect(held.every(e => (e.perceptions ?? []).some(p => e.unsaid!.includes(p.id)))).toBe(true);
   });
   it('say the lines their author wrote for after the first time', async () => {
-    const t = await start(world, { party });
-    const told = (await mornings(t.session, 3)).map(m => m.filter(l => /cock/i.test(l)));
+    const told = (await five()).told.slice(0, 3).map(m => m.filter(l => /cock/i.test(l)));
     expect(told.map(m => m.join(''))).toEqual(['A cock crows.', 'The cock again.', 'The cock again.']);
   });
   it('go on from what was told in a game kept and opened again, as the same game does', async () => {

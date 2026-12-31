@@ -27,6 +27,13 @@ class Pages {
   get rows(): string[][] { return this.all.map(p => p.rows.map(r => r.label)); }
 }
 const start = (kyr: string) => Tiny.start(kyr, { horizon: ['probing'] });
+// The pages of a place that is only read, and nothing done at it: one world of each, for every case that reads it.
+const seen = new Map<string, Promise<Pages>>();
+const read = (kyr: string): Promise<Pages> => {
+  const kept = seen.get(kyr) ?? start(kyr).then(t => new Pages(t));
+  seen.set(kyr, kept);
+  return kept;
+};
 const chests = (at: string, n: number) => ['chest', 'crate', 'barrel', 'trunk', 'basket', 'coffer'].slice(0, n)
   .map(x => `Thing ${x} "a ${x}" at ${at} { State shut "A shut ${x}.". State open "An open ${x}.".
     Change pry_${x} "Pry the ${x} open" from shut to open. }`).join('\n');
@@ -56,7 +63,7 @@ describe('the ways to let time pass', () => {
   // Of the pages a life that read them all had turned in its first places, every other had held this one row
   // (nuvabefu's mage, 29 December: OR-12096).
   it('are no page by themselves beside four rows, the time mark having them; in the dark, with no mark, they are', async () => {
-    const four = green(4, 0), lit = new Pages(await start(four));
+    const four = green(4, 0), lit = await read(four);
     expect(lit.rows.map(p => p.length)).toEqual([4]);
     expect(lit.all[0]!.controls).toEqual([]);
     expect(lit.all[0]!.others!.map(c => c.label)).toContain('Wait an hour');
@@ -109,7 +116,7 @@ describe('an act already begun', () => {
 });
 describe('the ways of a place of more rows than two pages hold', () => {
   it('are behind one row of its first page, which names them, each once and one press off', async () => {
-    const pages = new Pages(await start(green(8, 0))), [first] = pages.all;
+    const pages = await read(green(8, 0)), [first] = pages.all;
     expect(pages.all.length).toBeLessThanOrEqual(2);
     expect(pages.all.every(p => p.rows.length + p.controls.length <= 4)).toBe(true);
     const more = first!.rows.find(r => r.id === WaysRow.id)!;
@@ -126,7 +133,7 @@ describe('the ways of a place of more rows than two pages hold', () => {
   it('are every one of them behind that row or before it, and none on the page after', async () => {
     const past = [];
     for (const [ways, things] of [[5, 3], [6, 2], [7, 1], [7, 2], [8, 0], [8, 1]] as const) {
-      const pages = new Pages(await start(green(ways, things))), [first, ...after] = pages.rows;
+      const pages = await read(green(ways, things)), [first, ...after] = pages.rows;
       expect(first).toContain('More ways…');
       expect(after.flat().filter(l => l.startsWith('To '))).toEqual([]);
       const asked = [0, 1, 2].flatMap(page => pages.asked({ page, asking: WaysRow.id }).rows.map(r => r.label));
@@ -177,7 +184,7 @@ describe('the ways of a place of more rows than two pages hold', () => {
   });
   it('stay rows of their own where two pages hold them, and where gathering them would not make it two', async () => {
     for (const [ways, things, held] of [[4, 0, 1], [2, 6, 2]] as const) {
-      const pages = new Pages(await start(green(ways, things)));
+      const pages = await read(green(ways, things));
       expect(pages.rows.flat()).not.toContain('More ways…');
       expect(pages.all.length).toBe(held);
     }
@@ -197,7 +204,7 @@ describe('what there is to do at a place of more rows than two pages hold', () =
   const behind = (pages: Pages) => asked(pages, GatheredRow.things)
     .filter((r, i, all) => !r.command!.startsWith('focus:') && all.findIndex(x => x.id === r.id) === i).map(r => r.label);
   it('is behind one row that names it, as little as does, each act there at a press and on no page beside', async () => {
-    const pages = new Pages(await start(placed(2, 6))), rows = pages.all.flatMap(p => p.rows);
+    const pages = await read(placed(2, 6)), rows = pages.all.flatMap(p => p.rows);
     expect(pages.all.map(p => p.rows.length + p.controls.length <= 4)).toEqual([true, true]);
     const more = rows.find(r => r.id === GatheredRow.things)!, things = behind(pages);
     expect(pages.asked({ asking: GatheredRow.things }).says).toBe('What do you do here?');
@@ -233,7 +240,7 @@ describe('what there is to do at a place of more rows than two pages hold', () =
   });
   // Three to talk to and three things to open had Wait… alone on a third page.
   it('has letting time pass behind it too, only where nothing less makes it two', async () => {
-    const less = new Pages(await start(placed(2, 6)));
+    const less = await read(placed(2, 6));
     const more = new Pages(await start(placed(1, 4, folk('green', friends, false))));
     expect([less, more].map(p => [p.all.length, behind(p).includes('Wait an hour')])).toEqual([[2, false], [2, true]]);
     expect(more.rows.flat()).not.toContain('Wait…');
