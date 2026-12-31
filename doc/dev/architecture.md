@@ -484,7 +484,7 @@ Every incremental path has a **cold oracle**, and that is what makes the caches 
 | `test/small/offered-equals-cold.test.ts` | after every command of a seeded walk, `campaign.offered()` equals `CampaignGrounding.cold` (nothing kept), in order; every kept grounding is checked against a fresh one (`ReadsOracle`) |
 | `test/small/chart-equals-cold.test.ts` | the region's chart kept equals the chart computed cold, every node is checked against itself recomputed (`PresenterNode.oracle`), and the chart is recomputed for fewer commands than the walk took |
 | `test/screen-oracle.test.ts` | the screen with `KeptParts.keeping = false` equals the kept one |
-| `test/reads-oracle.test.ts`, `test/player-revision-oracle.test.ts`, `test/travel-ways-oracle.test.ts` | what sleeps or is kept by its reads; the player's revision; the ways of travel |
+| `test/reads-oracle.test.ts`, `test/screen-oracle.test.ts`, `test/travel-ways-oracle.test.ts` | what sleeps or is kept by its reads; the player's revision; the ways of travel |
 
 When you add a cache, add it to an oracle. A cache without one is a defect waiting to happen.
 
