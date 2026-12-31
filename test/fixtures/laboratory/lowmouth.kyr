@@ -609,7 +609,7 @@ Module lab "The undercroft at Lowmouth" {
   Entity low_u_hand_horizon: fact "The sellsword says the Black Pike garrison once offered contracts. Her torn copy is evidence of the claim. She cannot name a paymaster or show a route there.".
   Topic low_u_hand_ask with low_u_hand "Ask the sellsword what work she is after" when not willing(low_u_hand, actor) and not travelsWith(low_u_hand, actor) once {
     Says "'Two coin and a share, and I'll come,' she says. 'I have a torn Black Pike contract, and no captain to honour it.'".
-    On discuss { Assert willing(low_u_hand, actor). Assert knows(actor, low_u_hand_horizon). Set hire(low_u_hand) to 2. }
+    On discuss { Assert willing(low_u_hand, actor). Assert knows(actor, low_u_hand_horizon). Set hire(low_u_hand) to 2. Assert byTheWeek(low_u_hand). Assert andShare(low_u_hand). }
   }
   Entity red_dragon: creaturekind "red dragon".
   Entity low_u_dragon_word: fact "A drover saw a red dragon above the western road.".
