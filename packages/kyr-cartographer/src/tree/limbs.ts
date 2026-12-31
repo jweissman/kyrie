@@ -1,0 +1,145 @@
+import type { Colour } from '../relief/brush';
+import type { Wood } from './tree-grown';
+
+// A picture of its own, as far as it goes: which square its corner is on, how many points there are to one; and its
+// paint, with how solid it is.
+export interface Laid { wide: number; tall: number; unit: number; left: number; top: number }
+
+type Seen = [x: number, y: number, z: number];
+// One length of wood on the picture: its two ends in points, how thick it is at each in squares, and how far along it is.
+interface Length { a: Seen; b: Seen; ra: number; rb: number; begun: number; done: number }
+
+// The boughs of a tree as they are seen from over it: each round, lit from the upper left, its bark running along it,
+// and the higher over the lower with their shadow on them. What is higher stands a little farther up the page.
+export class Limbs {
+  // How far up the page a square of height is.
+  static readonly lift = 0.42;
+  private static readonly light: Colour = [-0.46, -0.55, 0.7];
+  private static readonly shade: Colour = [15, 15, 24];
+  private static readonly bark: Colour = [184, 158, 134];
+  readonly rgba: Float32Array;
+  readonly high: Float32Array;
+  // What is over each place, by how high it is, a few points to a square.
+  private readonly over: Float32Array[];
+  private readonly across: number;
+  // What goes on from each: the thickest of what grew out of it.
+  private readonly next: Int32Array;
+  private static readonly fine = 5;
+  private static readonly slabs = 7;
+  private static readonly slab = 1.6;
+  constructor(private readonly tree: Wood, private readonly laid: Laid) {
+    this.rgba = new Float32Array(laid.wide * laid.tall * 4); this.high = new Float32Array(laid.wide * laid.tall).fill(-1);
+    this.across = Math.ceil(laid.wide / laid.unit * Limbs.fine) + 1;
+    const down = Math.ceil(laid.tall / laid.unit * Limbs.fine) + 1;
+    this.over = Array.from({ length: Limbs.slabs + 1 }, () => new Float32Array(this.across * down));
+    this.next = new Int32Array(tree.at.length).fill(-1);
+    tree.from.forEach((from, i) => { if (from >= 0 && (this.next[from]! < 0 || tree.thick[i]! > tree.thick[this.next[from]!]!)) { this.next[from] = i; } });
+    this.shadows(down);
+    const order = tree.at.map((_, i) => i).filter(i => tree.from[i]! >= 0).sort((a, b) => tree.at[a]![2] - tree.at[b]![2]);
+    for (const i of order) { this.limb(i); }
+  }
+  // Where a place of the tree is on the picture, in points.
+  private on(i: number): Seen {
+    const { tree: { at, tree: { at: [ox, oy] } }, laid: { unit, left, top } } = this, [x, y, z] = at[i]!;
+    return [(x + ox - left) * unit, (y + oy - z * Limbs.lift - top) * unit, z];
+  }
+  // How much wood there is over each height, gone a little soft.
+  private shadows(down: number): void {
+    const { tree, over, across, laid: { unit } } = this, { fine, slab, slabs } = Limbs;
+    for (let i = 0; i < tree.at.length; i++) {
+      if (tree.from[i]! < 0) { continue; }
+      const [x, y, z] = this.on(i), wide = tree.thick[i]! * fine, k = Math.min(slabs - 1, Math.max(0, Math.floor(z / slab)));
+      // It lies down and to the right of what throws it.
+      const [cx, cy] = [x / unit * fine + 1.6, y / unit * fine + 2.6], r = Math.ceil(wide + 0.5), much = Math.min(1, wide * 1.4);
+      for (let v = Math.floor(cy - r); v <= cy + r; v++) {
+        for (let u = Math.floor(cx - r); u <= cx + r; u++) {
+          if (u < 0 || v < 0 || u >= across || v >= down) { continue; }
+          const near = Math.max(0, Math.min(1, wide + 0.5 - Math.hypot(u - cx, v - cy))) * much, s = v * across + u;
+          if (near > over[k]![s]!) { over[k]![s] = near; }
+        }
+      }
+    }
+    for (let k = slabs - 1; k >= 0; k--) {
+      const [own, up] = [over[k]!, over[k + 1]!];
+      for (let s = 0; s < own.length; s++) { own[s] = own[s]! + up[s]! * 0.86; }
+    }
+  }
+  private shaded(x: number, y: number, z: number): number {
+    const { over, across, laid: { unit } } = this, { fine, slab, slabs } = Limbs;
+    const k = Math.min(slabs, Math.floor(z / slab + 1)), at = over[k]!, u = x / unit * fine, v = y / unit * fine;
+    const [i, j] = [Math.min(across - 2, Math.floor(u)), Math.floor(v)], [p, q] = [u - i, v - j], s = j * across + i;
+    const a = at[s]! + (at[s + 1]! - at[s]!) * p, b = (at[s + across] ?? 0) + ((at[s + across + 1] ?? 0) - (at[s + across] ?? 0)) * p;
+    return Math.exp(-0.85 * (a + (b - a) * q));
+  }
+  // From where it grew to where it is. What is thick is gone over in short lengths on a bend, so that no joint is seen.
+  private limb(i: number): void {
+    const { tree, laid: { unit } } = this, from = tree.from[i]!, end = this.on(i), foot = this.on(from), wide = tree.thick[i]!;
+    // Where a thin one leaves a thick one it is thin from the first.
+    const first = Math.min(tree.thick[from]!, wide * 1.25), [begun, done] = [tree.along[from]!, tree.along[i]!];
+    if (wide * unit < 2.5) { this.length({ a: foot, b: end, ra: first, rb: wide, begun, done }); return; }
+    const before = this.on(Math.max(0, tree.from[from]!)), after = this.on(this.next[i]! < 0 ? i : this.next[i]!), n = wide > 0.5 ? 6 : 4;
+    const side = tree.thick[from]! > wide * 1.3 ? foot : before;
+    let last = foot, wideLast = first, far = begun;
+    for (let k = 1; k <= n; k++) {
+      const t = k / n, at = [0, 1, 2].map(d => Limbs.bent(side[d as 0], foot[d as 0], end[d as 0], after[d as 0], t)) as Seen;
+      const own = first + (wide - first) * t, on = begun + (done - begun) * t;
+      this.length({ a: last, b: at, ra: wideLast, rb: own, begun: far, done: on });
+      last = at; wideLast = own; far = on;
+    }
+  }
+  private static bent(a: number, b: number, c: number, d: number, t: number): number {
+    return b + 0.5 * t * (c - a + t * (2 * a - 5 * b + 4 * c - d + t * (3 * (b - c) + d - a)));
+  }
+  // Every point within its thickness, as high as the round of it is there.
+  private length({ a: [ax, ay, az], b: [bx, by, bz], ra: wa, rb: wb, begun, done }: Length): void {
+    const { laid: { wide, tall, unit }, high } = this, [ra, rb] = [wa * unit, wb * unit], [dx, dy] = [bx - ax, by - ay];
+    const long = Math.hypot(dx, dy) || 1e-6, r = Math.max(ra, rb, 0.5) + 1, [ux, uy] = [dx / long, dy / long], [lx, ly, lz] = Limbs.light;
+    for (let y = Math.max(0, Math.floor(Math.min(ay, by) - r)); y <= Math.min(tall - 1, Math.max(ay, by) + r); y++) {
+      for (let x = Math.max(0, Math.floor(Math.min(ax, bx) - r)); x <= Math.min(wide - 1, Math.max(ax, bx) + r); x++) {
+        const [px, py] = [x + 0.5 - ax, y + 0.5 - ay], on = (px * dx + py * dy) / (long * long), t = Math.min(1, Math.max(0, on));
+        const off = Math.hypot(px - dx * t, py - dy * t), real = ra + (rb - ra) * t, own = Math.max(0.42, real);
+        // What is thinner than a point is not drawn as wide as one, but fainter.
+        const much = Math.min(1, own - off + 0.5) * Math.min(1, (real / 0.42) ** 0.7);
+        if (much <= 0) { continue; }
+        const round = Math.sqrt(Math.max(0, 1 - (off / own) ** 2)), z = az + (bz - az) * t + round * own / unit, s = y * wide + x;
+        // Where two of a height meet they go into one another.
+        const soft = Math.min(0.3, own / unit * 0.3), over = this.rgba[s * 4 + 3]! < 0.5 ? 1 : (z - high[s]!) / soft + 0.5;
+        if (over <= 0) { continue; }
+        const side = (px * uy - py * ux) / own, lit = Math.max(0, side * (uy * lx - ux * ly) + round * lz), wood = own / unit;
+        const bark = own < 1.6 ? 0.5 : this.barked(begun + (done - begun) * on, Math.asin(Math.max(-1, Math.min(1, side))) * wood, wood);
+        this.put(s, [much * Math.min(1, over), z], (0.14 + 0.95 * lit) * (0.5 + 0.9 * bark) * this.shaded(x, y, z) * (0.5 + 0.052 * z));
+      }
+    }
+  }
+  private put(s: number, [much, z]: readonly [number, number], tone: number): void {
+    const { rgba, high } = this, p = s * 4, had = rgba[p + 3]! * (1 - much), all = had + much, light = Limbs.bark;
+    for (let k = 0; k < 3; k++) {
+      // Cool in the shade, and warm where the sun is on it.
+      const own = Limbs.shade[k as 0] + (light[k as 0] - Limbs.shade[k as 0]) * tone;
+      rgba[p + k] = (rgba[p + k]! * had + own * much) / all;
+    }
+    rgba[p + 3] = all;
+    if (much > 0.5) { high[s] = Math.max(high[s]!, z); }
+  }
+  // Ridges that run along it and part and join, and lie closer the thinner it is.
+  private barked(along: number, about: number, thick: number): number {
+    const fine = Math.max(-3, Math.min(0.99, Math.log2(thick))), whole = Math.floor(fine), t = fine - whole;
+    const a = this.ridges(along, about, 1 / (0.3 * 2 ** whole));
+    return t < 0.02 ? a : a * (1 - t) + this.ridges(along, about, 1 / (0.3 * 2 ** (whole + 1))) * t;
+  }
+  private ridges(along: number, about: number, by: number): number {
+    const bend = Limbs.uneven(along * by * 0.35 + 9, about * by * 0.6) - 0.5;
+    const a = Limbs.uneven(along * by * 0.3, about * by * 1.7 + bend * 2.6), b = Limbs.uneven(along * by * 1.1 + 40, about * by * 4 + bend);
+    return Math.min(1, Math.max(0, 0.62 + (Math.abs(a - 0.5) * 2.4 - 0.42) + (b - 0.5) * 0.4 - 0.7 * Math.max(0, 1 - Math.abs(a - 0.5) * 14)));
+  }
+  static uneven(x: number, y: number): number {
+    const [i, j] = [Math.floor(x), Math.floor(y)], [u, v] = [x - i, y - j], s = u * u * (3 - 2 * u), t = v * v * (3 - 2 * v);
+    const [a, b, c, d] = [this.hash(i, j), this.hash(i + 1, j), this.hash(i, j + 1), this.hash(i + 1, j + 1)];
+    return a + (b - a) * s + (c + (d - c) * s - a - (b - a) * s) * t;
+  }
+  private static hash(i: number, j: number): number {
+    let n = Math.imul(i, 0x27d4eb2d) ^ Math.imul(j, 0x165667b1);
+    n = Math.imul(n ^ n >>> 15, 0x85ebca6b);
+    return ((n ^ n >>> 13) >>> 0) / 4294967296;
+  }
+}
