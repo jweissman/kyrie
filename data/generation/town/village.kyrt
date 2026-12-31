@@ -100,6 +100,12 @@
   Stage {t}_sack "the man under the sack" of man-under-sack at {t}_shrine when {t}_homes(party) >= 1 {
     far bound to {t}_wood_burners. keeper bound to {t}_priest. near bound to {t}_innkeeper.
   }
+// And what the trader's old cat came home without (data/situations/bell-and-cat, OR-14078), from the lair of the beast in
+// the wild beside the village.
+--- bell
+  Stage {t}_bell "the bell the cat came home without" of bell-and-cat at {t}_shop when {t}_homes(party) >= 1 {
+    water bound to {t}_wood_wallow. beast bound to {t}_wood_boar. track bound to {t}_wood_tracks. keeper bound to {t}_merchant. near bound to {t}_priest.
+  }
 --- promise
   Entity {t}_word: fact "{{t}_smith} promised {{t}_innkeeper} to go to the fallen stones with the last keeper.".
   Initially Assert doneBy({t}_word, {t}_smith). Initially Assert doneTo({t}_word, {t}_innkeeper). Initially Set doneAgo({t}_word) to 1100.

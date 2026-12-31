@@ -487,3 +487,17 @@ Feature: Situations of participants, circumstances, interests, tensions and ways
     Status: closed (31 Dec, sack-man-1231): a candle in the window is asked about, the sack is lifted, and he is called
       father or stranger, or laid back and not spoken of; the candle and the stone keep the answer
     When: M22-beta, World
+
+  @OR-14078 @P2 @requirement
+  Scenario: The village trader's old cat came home without its bell, and it can be looked for where a beast lies
+    Wanted: the cat's bell told again in the first hex, at the trader's shop and the lair in the wild beside the village; the
+      danger there is said on the row before it is taken (doc/design/2026-12-31-stories-near-and-never-said.md; OR-14109) |
+      the lead, 31 December
+    How: data/situations/bell-and-cat, staged at the first homecoming; the search is a try against the beast's hearing, or
+      done at leisure once it is gone
+    Spec: test/village-folk.test.ts
+    In: the bell that the trader's old cat came home without
+    Test: is searched for with the beast near, which the row says, and is worn by the cat again
+    Status: closed (31 Dec, cat-bell-1231): the cat's bare neck is asked about, the bell is found at the wallow and given
+      back, the cat wears it, and the food is given
+    When: M22-beta, World
