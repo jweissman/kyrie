@@ -1671,6 +1671,18 @@ Feature: Start-up and loading
       test/at-once-kite holds, on the page, that what goes along is what another act needs, and names no building
     When: M22-beta, Instruments
 
+  @OR-14009 @P1 @requirement
+  Scenario: The first four presses of a life are measured as they are pressed
+    Wanted: The night's reading takes up all that is held before its first act (walk-timings.ts), and says of an act pressed at once
+      that it waits for the whole of it (start-together.ts). A press waits now only for what it needs (OR-13897), and no
+      reading can see that | a review the owner passed on, 31 December
+      (asks/2026-12-31-a-path-from-what-is-measured.md, DR-676)
+    How: the four presses themselves on s0, kite and a1, in three ways: with no pause; with a reader's; and in a world made whole
+      beforehand. Of each: its time, what was still held after it, its frame's time, and that the rows and the record are the
+      same in all three. The older reading stays beside it
+    Status: open (31 Dec)
+    When: M22-beta, Instruments
+
   @OR-13905 @P2 @requirement
   Scenario: Kite's first presses with no pause between them are quicker in sum, and none slower
     Wanted: Pressed with no pause at all, kite's four come to 3.6 s as they did, and its third is 314 ms for 157 (each the least of
@@ -1681,7 +1693,7 @@ Feature: Start-up and loading
     Status: open (31 Dec)
     When: M22-gamma, Instruments
 
-  @OR-13906 @P2 @requirement
+  @OR-13906 @P1 @requirement
   Scenario: What asks for none of a kind, or how many, or all, is answered the same with some of the world held back
     Wanted: A rule or a row that asks whether there is none of something, or counts it, reads fewer while a placement waits. The kinds
       and the tolls are settled as the life begins; nothing yet refuses a scenario whose rules make another such question |
@@ -1689,7 +1701,7 @@ Feature: Start-up and loading
     How: a small spec over the library: for each placement that may wait, the questions of none, how many and all that other
       modules ask of what it writes, against what it settles
     Status: open (31 Dec)
-    When: M22-gamma, Instruments
+    When: M22-beta, Instruments
 
   @OR-13907 @P2 @requirement
   Scenario: The frame after a story comes in costs what a frame after an hour waited does

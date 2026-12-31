@@ -5408,3 +5408,46 @@ customization"; "they shouldn't be able to run one-shot campaigns really". The l
 - **`countries.json` stays:** it is where the adventures lie in a country. It is renamed for that when countries are written.
 
 [The ask](architecture/mission-22/beta/asks/2026-12-30-a-narrator-made-ready.md). Adds to: DR-468. Rows: OR-14000 to OR-14005.
+
+### DR-676 · The stories that are here reach the player before more are made, and nothing more is held back until it is shown safe · 2026-12-31 · active
+
+The owner, 31 December: "Here's some arch feedback if it's helpful for sequencing", with a review that finds the engine
+growing faster than the experience of living in its world. The lead's calls, which can be taken back:
+
+- **The hired companion, played whole, comes first in the game** (OR-13999): found, bargained with, equipped, come through
+  something together, wanting what the aim would cost them, and kept or parted with. Then their share against armour (OR-13781).
+- **Of the stories a life passes near and never hears of, each is told why** (OR-13850), and the three commonest causes are
+  mended. No new adventure, and no new kind of building, goes before that; those begun are finished.
+- **A journey leads the same however it is reckoned** (OR-13908, now P1): what guidance the player was in fact given is one
+  record, written at one point, whether a leg was drawn as a page or only gone through.
+- **No more of the world is held back** until a spec can say, for each placement that waits, that nothing asking for none, how
+  many or all would be answered otherwise (OR-13906, now P1). Where it cannot be shown, it is not held back.
+- **Then a country is composed as a value,** with no game begun in it (OR-13898, now P1), for the story graph and the campaign
+  both. Whether it is a package waits until the two of them read it.
+- **The first four presses are measured as they are pressed** (OR-14009), beside the older reading, which cannot see the gain.
+- **The defects open are to come below 350.** It is a target for planning and gates nothing.
+
+Trade-off: towns laid out as plans (OR-13991), the academy's story (OR-13863) and further great structures wait behind these.
+
+[The review](architecture/mission-22/beta/asks/2026-12-31-a-path-from-what-is-measured.md). Adds to: DR-637, DR-638, DR-639.
+
+### DR-677 · Tension is read from what the world holds, and is never a number an author raises · 2026-12-31 · active
+
+The owner, 31 December: "There's an interesting idea about dramaturgy we should explore before much longer", with a piece on
+tension, set pieces and hooks. The lead's calls, which can be taken back:
+
+- **Derived, and not stored** (the owner, agreeing: "read _from_ the built dramatic environment rather than authors
+  specifying values literally"). A threat that is near, a promise falling due, a hurt, a light burning down, a companion
+  crossed: the world has these already. Tension is a reading of them, so that it rises and falls by what happened and can
+  say why.
+- **Tried before it is used** (OR-14090). It is read over lives already played, turn by turn, beside what a reader who does not
+  know the number found tense. Only if the two agree does it help choose which story comes in, and whether now or later.
+- **It chooses among what could happen, and makes nothing happen.** No foe comes and no secret is told because a number is high.
+- **An end gives what was waited for and leaves something to look into** (OR-14091): something known, wanted or feared that was
+  not before. It is counted first and refuses nothing. An end may also be a rest, where its author says so.
+- **What is left untold is left out of the words only.** What the company did is always kept by the world.
+
+Trade-off: it waits for OR-13850. While a life hears of so few of the stories near it, choosing better among them gains little.
+
+[The ask, and where each part is held](architecture/mission-22/beta/asks/2026-12-31-tension-turns-and-hooks.md). Adds to: DR-638,
+DR-650, DR-661. Rows: OR-14090, OR-14091.

@@ -2079,11 +2079,11 @@ Feature: Architecture and layers
     Status: open (30 Dec)
     When: M22-gamma, Instruments
 
-  @OR-13898 @P2 @requirement
+  @OR-13898 @P1 @requirement
   Scenario: A whole country is composed and read with no game begun in it
     Wanted: The story graph makes a campaign and fires its first rules to come by the joined declarations, and lets the rest go
       (scripts/story-graph/composed-worlds.ts) | a review the owner passed on, 30 December (asks/2026-12-30-two-reviews.md; DR-637)
     How: CampaignAssembly gives what it composed (declarations, first changes, order, what is held back, where each came from) as
       a value; the graph reads it, and a campaign goes on from the same. Acceptance: the five kept lives the same
     Status: open (30 Dec)
-    When: M22-gamma, Instruments
+    When: M22-beta, Instruments

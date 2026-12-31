@@ -62,3 +62,25 @@ Feature: Stories that keep their participants, stakes, pressures and continuatio
       life meets a second scene at all
     Status: open (30 Dec)
     When: M22-gamma, World
+
+  @OR-14090 @P2 @direction
+  Scenario: How tense a life is can be read from the world, turn by turn, with its reasons
+    Wanted: A story comes in by its conditions and a draw, and nothing knows that the last hour was a flight and the next should be a
+      rest, or that four quiet days have gone by | the owner, 31 December (asks/2026-12-31-tension-turns-and-hooks.md, DR-677)
+    How: a reading and not a fact: threats near, promises falling due, hurts, light and hours left, a companion crossed. Taken over
+      eight lives already played, beside the turns a reader who has not seen it calls tense or slack. Acceptance: the two agree
+      better than a shuffled reading does, and each rise and fall names its cause; shown to fail on a life with its threats taken
+      out. Then, and only then, a story's draw may prefer by it (DR-650), and a stretch be held open or drawn tight
+    Status: open (31 Dec)
+    When: M22-beta, World
+
+  @OR-14091 @P2 @requirement
+  Scenario: A story's end gives what was waited for, and leaves something to look into
+    Wanted: Nothing says which of the library's endings close what they opened, or which leave the player with something new to want,
+      fear or find out | the owner, 31 December (asks/2026-12-31-tension-turns-and-hooks.md, DR-677)
+    How: a count first, beside OR-13918's of turns: for each ending, what asked at the start it answers, and what it writes that
+      another rule, aim or person reads afterwards. An ending may be marked a rest by its author, and those are counted too.
+      Acceptance: the count names those with neither, is shown to fail on a planted one, and the three weakest that a village
+      life comes to are written again
+    Status: open (31 Dec)
+    When: M22-beta, World
