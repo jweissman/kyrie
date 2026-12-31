@@ -5,6 +5,7 @@ import type { BundleSource } from '../campaign/bundle-source';
 import { OverlayBundleSource } from '../campaign/overlay-bundle-source';
 import { Borders, type Side } from './land/borders';
 import { Career } from './career';
+import { RegionStructures } from './region-structures';
 import { WorldAssembler } from './world-assembler';
 import { Turns } from './turns';
 import { ModuleBundle, type BundleRequest } from '../campaign/module-bundle';
@@ -340,7 +341,7 @@ export class Frontier {
   // other stories beyond them). The countries beyond are each drawn from what the first leaves, by where they lie and
   // the world's seed alone; one may hold a story another beyond holds too.
   static async placed(base: BundleSource, held: Iterable<string>): Promise<string[]> {
-    const library = await WorldAssembler.library(base, 'data/scenarios/library.json');
+    const library = [...await WorldAssembler.library(base, 'data/scenarios/library.json'), ...await RegionStructures.all(base)];
     const own = new Set([...held].filter(id => !/^x(m?\d+)y(m?\d+)/.test(id)).map(id => id.replace(/\d+$/, '')));
     return library.filter(e => e.manifest.modules.some(m => own.has(m.id.replace(/[^A-Za-z0-9]/g, ''))))
       .map(e => e.manifest.id);
