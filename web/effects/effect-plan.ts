@@ -2,14 +2,12 @@ import type { Box, Effect, Point, Shape, Substance, View } from './effect-types'
 import { shapes } from './shapes';
 import { substances } from './substances';
 
-// One picture to be made: what of, where on the canvas it goes, and how many points it is made at, each way.
-export interface Cell {
-  of: Effect; what: Substance; shape: Shape; lights: boolean; own: Point; up: number;
-  // In sizes about its middle, up being more; and in the canvas's points.
-  within: Box; on: Box; made: Point;
-}
-
-interface Asked { name: string; seconds: number; lights: boolean; view: View }
+// A substance of an effect, as it is at a time: two numbers of its own, how far up its grain has gone, and its size to
+// that of the effect.
+export interface Layer { name: string; what: Substance; own: Point; up: number; broad: number }
+// One picture to be made: what of, where it goes, and at how many points. within is in the effect's sizes about its
+// middle, up being more; on is in the canvas's points.
+export interface Cell { of: Effect; shape: Shape; layers: Layer[]; within: Box; on: Box; made: Point; lights?: true }
 
 // What is to be drawn of so many effects in a view at a time: a function of these alone, with nothing kept between.
 export class EffectPlan {
@@ -17,21 +15,34 @@ export class EffectPlan {
   private static readonly round = 6400;
   // A picture is made at no more points than this, each way, and at more than the canvas has where it is very small.
   private static readonly most = 512;
-  private static readonly small = 40;
-  static cells(effects: readonly Effect[], view: View, seconds: number, lights = false): Cell[] {
-    return effects.flatMap(of => EffectPlan.made(of).filter(s => !lights || substances[s]!.light)
-      .map(name => EffectPlan.cell(of, { name, seconds, lights, view })).filter(c => EffectPlan.seen(c.on, view)));
+  private static readonly small = 80;
+  // The pictures of what is in view: for each effect its smoke, or whatever else has no edge to lose, made at half; and
+  // the rest of it, in one.
+  static cells(effects: readonly Effect[], view: View, seconds: number): Cell[] {
+    return effects.flatMap(of => {
+      const layers = EffectPlan.layers(of, seconds).filter(l => of.size * view.scale >= (l.what.least ?? 0));
+      return [true, false].flatMap(soft => {
+        const those = layers.filter(l => EffectPlan.soft(l.what) === soft);
+        return those.length ? EffectPlan.cell(of, those, view) ?? [] : [];
+      });
+    });
   }
-  static made({ substance }: Effect): string[] {
-    const { behind = [], before = [] } = substances[substance]!;
-    return [...behind, substance, ...before];
+  // The light of each upon the floor, a square about it.
+  static lights(effects: readonly Effect[], view: View, seconds: number): Cell[] {
+    return effects.flatMap(of => {
+      const lit = EffectPlan.layers(of, seconds).filter(l => l.what.light);
+      return lit.flatMap(l => {
+        const r = l.what.light!.reach / Math.sqrt(of.size), within: Box = [-r, -r, r, r];
+        const layers = [{ ...l, broad: r }], cell = { of, shape: shapes[of.shape]!, layers, within };
+        return EffectPlan.placed({ ...cell, made: [1, 1], lights: true }, view) ?? [];
+      });
+    });
   }
   // How far an effect reaches, in squares of the floor, all that is seen with it.
-  static reach({ at: [x, y], size, shape, toward = 0, ...of }: Effect): Box {
-    const all = EffectPlan.made({ at: [x, y], size, shape, ...of })
-      .map(name => EffectPlan.within(substances[name]!, shapes[shape]!, toward));
-    return [x + size * Math.min(...all.map(b => b[0])), y - size * Math.max(...all.map(b => b[3])),
-      x + size * Math.max(...all.map(b => b[2])), y - size * Math.min(...all.map(b => b[1]))];
+  static reach(of: Effect): Box {
+    const [l, d, r, u] = EffectPlan.about(of, EffectPlan.layers(of, 0)), { at: [x, floor], size, high = 0 } = of;
+    const y = floor - high;
+    return [x + size * l, y - size * u, x + size * r, y - size * d];
   }
   // Two numbers of a key's own, from 0 to 64.
   static own(key: string): Point {
@@ -40,22 +51,38 @@ export class EffectPlan {
     n = Math.imul(n ^ n >>> 15, 2246822507) >>> 0;
     return [n % 6400 / 100, Math.floor(n / 6400) % 6400 / 100];
   }
-  private static cell(of: Effect, { name, seconds, lights, view }: Asked): Cell {
-    const what = substances[name]!, shape = shapes[of.shape]!, points = of.size * view.scale;
-    const reach = (what.light?.reach ?? 1) / Math.sqrt(of.size);
-    const within: Box = lights ? [-reach, -reach, reach, reach] : EffectPlan.within(what, shape, of.toward ?? 0);
-    const [x, y] = [view.x + of.at[0] * view.scale, view.y + of.at[1] * view.scale];
-    const on: Box = [x + within[0] * points, y - within[3] * points, x + within[2] * points, y - within[1] * points];
-    return { of, what, shape, lights, own: EffectPlan.own(`${of.key}/${name}`), within, on,
-      up: seconds * what.grain.speed % EffectPlan.round, made: EffectPlan.points(on, lights, what) };
+  // How far up a grain has gone at a time.
+  static up(seconds: number, speed: number): number { return seconds * speed % EffectPlan.round; }
+  // A substance and those seen with it, the furthest from the eye first.
+  private static layers({ key, substance }: Effect, seconds: number): Layer[] {
+    const { behind = [], before = [] } = substances[substance]!;
+    return [...behind, substance, ...before].map(name => {
+      const what = substances[name]!, up = EffectPlan.up(seconds, what.grain.speed);
+      return { name, what, up, own: EffectPlan.own(`${key}/${name}`), broad: name === substance ? 1 : what.broad ?? 1 };
+    });
   }
-  private static points(on: Box, lights: boolean, { hides, grain }: Substance): Point {
-    if (lights) { return [48, 48]; }
-    const [wide, tall] = [on[2] - on[0], on[3] - on[1]], long = Math.max(wide, tall);
-    // What has no edge to lose is made at half.
-    const fine = (long < EffectPlan.small * 2 ? 2 : 1) * (hides === 1 && !grain.sharp ? 0.5 : 1);
+  private static soft({ hides, grain }: Substance): boolean { return hides === 1 && !grain.sharp; }
+  private static cell(of: Effect, layers: Layer[], view: View): Cell | undefined {
+    const within = EffectPlan.about(of, layers), points = of.size * view.scale;
+    const [wide, tall] = [(within[2] - within[0]) * points, (within[3] - within[1]) * points];
+    const long = Math.max(wide, tall);
+    const fine = EffectPlan.soft(layers[0]!.what) ? 0.5 : long < EffectPlan.small ? 2 : 1;
     const by = Math.min(fine, EffectPlan.most / long);
-    return [Math.max(2, Math.ceil(wide * by)), Math.max(2, Math.ceil(tall * by))];
+    const made: Point = [Math.max(2, Math.ceil(wide * by)), Math.max(2, Math.ceil(tall * by))];
+    return EffectPlan.placed({ of, shape: shapes[of.shape]!, layers, within, made }, view);
+  }
+  // Where a picture falls on the canvas, if any of it does.
+  private static placed(cell: Omit<Cell, 'on'>, view: View): Cell | undefined {
+    const { of: { at, size, high = 0 }, within: [l, d, r, u], lights } = cell, points = size * view.scale;
+    const [x, y] = [view.x + at[0] * view.scale, view.y + (at[1] - (lights ? 0 : high)) * view.scale];
+    const on: Box = [x + l * points, y - u * points, x + r * points, y - d * points];
+    return on[2] > 0 && on[3] > 0 && on[0] < view.wide && on[1] < view.tall ? { ...cell, on } : undefined;
+  }
+  // How far so many layers go about the effect's middle, in its sizes.
+  private static about({ shape, toward = 0 }: Effect, layers: readonly Layer[]): Box {
+    const all = layers.map(({ what, broad }) => EffectPlan.within(what, shapes[shape]!, toward).map(n => n * broad));
+    const far = ([0, 1, 2, 3] as const).map(i => Math[i < 2 ? 'min' : 'max'](...all.map(b => b[i]!)));
+    return far as unknown as Box;
   }
   private static within({ rises, widens, sways, grain: { ragged } }: Substance, shape: Shape, toward: number): Box {
     const { long, from, to, flat, hollow = 0 } = shape, wide = hollow + Math.max(from, to);
@@ -63,8 +90,5 @@ export class EffectPlan {
     const more = (1 + 0.6 * ragged) * Math.max(1, widens) * wide + sways, down = wide * flat * (1 + 0.5 * ragged);
     const up = rises * 1.25 + (1 + 0.4 * ragged) * wide * flat;
     return [Math.min(0, x) - more, Math.min(0, y) - down, Math.max(0, x) + more, Math.max(0, y) + up];
-  }
-  private static seen([l, t, r, b]: Box, { wide, tall }: View): boolean {
-    return r > 0 && b > 0 && l < wide && t < tall;
   }
 }
