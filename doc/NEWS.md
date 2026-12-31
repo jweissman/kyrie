@@ -272,6 +272,11 @@ All of it, batch by batch, is in [the news of r5](architecture/mission-22/beta/n
 - **The painted page is its painting and one quiet block** (OR-13798, DR-630): the place's name, what is told, and four rows, at the
   lower right, or across the foot of a phone. The lenses, the compass, the map, the hour and the purse are behind one mark.
   A row says only what it costs or risks; the rest is a second look away.
+- **A game is kept with every press** (OR-13909): whoever closed the page within a second or so of a press could lose it, and in a new
+  life lost the whole of it. What was done since the game was last written out now goes with the page, and is done again
+  as the game is opened.
+- **A press waits only for what it needs** (OR-13895, OR-13896, OR-13897): the first step of a life had waited one to three seconds for
+  every story near, though none of them stood where the company did.
 
 ## Next to land
 
