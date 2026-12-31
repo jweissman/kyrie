@@ -5,6 +5,7 @@
 // A pin is "missing: …" (an it.failing proof of what cannot yet be done), "unwritten: …" (an it.todo), or met. A run
 // with a real failure is said so at the head of the matrix: a pin met that broke, or a missing one that now passes
 // (an it.failing whose inner test passed fails the run, and must be promoted to a pin met).
+//   scripts/machine/heavy.sh bun scripts/feature-pins.ts      (every pin: some 5 GB, a quarter of an hour)
 import { spawnSync } from 'node:child_process';
 import { readFileSync, writeFileSync } from 'node:fs';
 
@@ -71,6 +72,14 @@ class FeaturePins {
   }
 }
 
+// It takes no options: asked for its use with --help, it had run every pin.
+const asked = process.argv.slice(2);
+if (asked.length) {
+  const help = asked.every(a => a === '--help' || a === '-h');
+  console.error(`${help ? '' : `no such option: ${asked.join(' ')}\n`}usage: scripts/machine/heavy.sh bun scripts/feature-pins.ts`
+    + ` (no options: runs all of test/features, and writes ${FeaturePins.out})`);
+  process.exit(help ? 0 : 2);
+}
 const pins = FeaturePins.run();
 writeFileSync(FeaturePins.out, FeaturePins.write(pins));
 console.log(`${FeaturePins.out}: ${pins.length} pins`);
