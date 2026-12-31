@@ -74,7 +74,7 @@ Module named_wood "A tree for each of the dead" {
 
   // ── What brings a company here, and what it can do ─────────────────────────────────────────────────────────────
   Topic walnut_talk with near "Ask {near} about the pot on the windowsill" when knows(actor, shut_wood) and not rejoined() and not planted() once {
-    Says "'That is my father,' says {near}. 'He is a walnut. He ought to have gone in at the new year, and the wood would not have me.' {near} turns the pot a little toward the light. 'Would you take him, if you are going? He never took up much room.'".
+    Says "'That is my father,' says {near}. 'He is a walnut. I took him up at the new year, and the wood would not have me. Would you take him, if you are going? He never took up much room.'".
     On discuss { Give walnut_kind to actor. }
   }
   Kind snuffbox "a silver snuffbox" is treasure worth 40 weighing 0 described "A silver snuffbox with a walnut tree on the lid, worn almost flat.".
