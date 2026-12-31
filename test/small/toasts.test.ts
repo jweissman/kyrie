@@ -200,6 +200,15 @@ describe('what an act came to', () => {
     const legs = [part([coin('acquired', 14)]), JourneyLeg.mark(part([coin('spent', 14)]))];
     expect(Toasts.of(view(['tam'], legs), legs[1]!, {} as Leaf).map(x => x.text)).toEqual(['You gain 14 coin, and pay it all away']);
   });
+  // Hungry, a company eats one of the three it has just bought: it had been told that it paid for two (OR-14046).
+  it('is what was bought, however many of it went again in the same act, and what went', () => {
+    const coin = { of: 'gold', name: 'coin' }, ration = { of: 'rations', name: 'ration' };
+    const all: ActConsequence[] = [{ kind: 'spent', ...coin, quantity: 6, left: 116, ...engine },
+      { kind: 'acquired', ...ration, quantity: 3, left: 3, ...engine },
+      { kind: 'spent', ...ration, quantity: 1, left: 2, ...engine }], event = part(all);
+    expect(of(event)).toEqual(['coin: You pay 6 coin for three rations', 'goods:rations: You spend 1 ration (2 left)']);
+    expect(Toasts.of(view(['tam']), event, {} as Leaf).flatMap(x => x.of)).toEqual(all);
+  });
   it('is nothing a line drawn carries, and is what one held for a look, or an update, carries', () => {
     const c: ActConsequence = { kind: 'joined', who: 'ama', name: 'Ama', ...engine };
     const exchange = (l: object) => ({ exchange: { lines: [{ text: 'Ama joins you.', kind: 'event', consequences: [c],

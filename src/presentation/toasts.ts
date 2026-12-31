@@ -90,16 +90,23 @@ export class Toasts {
       by.set(c.of, { ...was, n: was.n + (got || -c.quantity), got: was.got + got, left: c.left, of: [...was.of, c] });
     }
     const purse = [...by].find(([id]) => id === 'gold')?.[1];
-    const goods = [...by.values()].filter(x => x !== purse);
-    const swapped = purse && swaps ? this.swapped(purse, goods, things) : [];
+    const goods = [...by].filter(([, x]) => x !== purse).flatMap(([id, x]) => (purse && purse.n < 0 && swaps
+      ? this.apart(x) : [x]).map(of => ({ id, of })));
+    const swapped = purse && swaps ? this.swapped(purse, goods.map(g => g.of), things) : [];
     const coin = purse && { id: 'coin', kind: 'coin' as const, of: [...purse.of, ...swapped.flatMap(x => x.of)],
       text: swapped.length ? ToastWords.swapped(purse.n, purse.name, swapped.map(x => x.said))
         : this.sum(purse, purse.name, 'pay', come) };
-    return [...coin ? [coin] : [], ...[...by].filter(([, x]) => x !== purse && !swapped.some(y => y.of === x.of))
-      .map(([id, x]) => ({ id: `goods:${id}`, kind: 'goods' as const, of: x.of,
+    return [...coin ? [coin] : [], ...goods.filter(g => !swapped.some(y => y.of === g.of.of))
+      .map(({ id, of: x }) => ({ id: `goods:${id}`, kind: 'goods' as const, of: x.of,
         text: ate && x.n < 0 && ToldSearch.food(id) ? ToastWords.eaten(-x.n, x.left)
           : this.sum(x, (Math.abs(x.n) || x.got) === 1 ? x.name : Words.plural(x.name), 'spend') })),
     ...things.filter(t => !swapped.some(x => x.of === t.of))];
+  }
+  // Goods bought and gone again in the one act, as what was bought and what went: three rations bought and one of them
+  // eaten had been "You pay 6 coin for two rations" (OR-14046).
+  private static apart(x: Sum): Sum[] {
+    const gone = x.got - x.n, [came, went] = (['acquired', 'spent'] as const).map(k => x.of.filter(c => c.kind === k));
+    return x.got && gone ? [{ ...x, n: x.got, of: came! }, { ...x, n: -gone, got: 0, of: went! }] : [x];
   }
   private static ate(campaign: Parameters<typeof ToldConsequences.of>[0], u: Unit): boolean {
     return u.of.some(c => 'of' in c && ToldSearch.food(c.of)) && ToldConsequences.ate(campaign, u.event);
