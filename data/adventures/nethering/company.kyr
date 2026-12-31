@@ -1,0 +1,4 @@
+Module nethering "The Parting Figure" {
+  Company party "You" of 1 at road.
+  Initially Set quantity(party, gold) to 8. Initially Set quantity(party, rations) to 2.
+}

@@ -1,0 +1,45 @@
+// The Parting Figure, played by the labels a player sees: one journey to each ending, and the threads that decide them.
+Module nethering_reel "The Parting Figure, the journeys" {
+  Spec whole_full "Both lines of the day done, the Caller told with her son: everyone sent, nobody kept" seed nethering {
+    Roll pass.
+    Play "To Highnether green", "Ask Hetty what tonight is", "Ask Hetty who called it", "Ask Hetty if she can call it", "Ask Ruth to let Linnet dance with her father", "To the Stillwater shore", "Ask Amos Cobbledick to come up to the Reelhouse", "To Highnether green", "Wait until dark", "Into the Reelhouse".
+    Expect ruthYields(party) and cobbledickUp(party).
+    Play "Take Jory Plumtree's hand", "Stand out the Hey beside Bram Lovibond's fiddle", "Take Jory by the hand to his mother", "Tell her she is dead, with Jory holding her hand", "Stand by Bram's fiddle for the Ladder", "Tell Hetty what you have learned of the fifth figure", "Stand with Hetty while she calls the Parting".
+    Expect reached(parted_whole) and befell(nethering_sent) and not befell(nethering_kept).
+    Expect told "takes his hat off".
+  }
+
+  Spec whole_kept "The same night with the day left alone: Ruth holds on to Joss, and he stays" seed nethering {
+    Play "To Highnether green", "Ask Hetty what tonight is", "Ask Hetty who called it", "Ask Hetty if she can call it", "Wait until dark", "Into the Reelhouse", "Take Jory Plumtree's hand", "Stand out the Hey beside Bram Lovibond's fiddle", "Take Jory by the hand to his mother", "Tell her she is dead, with Jory holding her hand", "Stand by Bram's fiddle for the Ladder", "Tell Hetty what you have learned of the fifth figure", "Stand with Hetty while she calls the Parting".
+    Expect reached(parted_whole) and befell(nethering_kept) and not befell(nethering_sent).
+    Expect told "Ruth Starling does not let go".
+  }
+
+  Spec unsent "The Caller never told: she goes, and her son does not" seed nethering {
+    Play "To Highnether green", "Ask Hetty what tonight is", "Ask Hetty who called it", "Ask Hetty if she can call it", "Wait until dark", "Into the Reelhouse", "Take Jory Plumtree's hand", "Stand out the Hey beside Bram Lovibond's fiddle", "Ask Agnes Plumtree to dance the Sleeve", "Dance on, and say nothing", "Stand by Bram's fiddle for the Ladder", "Tell Hetty what you have learned of the fifth figure", "Stand with Hetty while she calls the Parting".
+    Expect reached(parted_unsent) and not agnesTold(party).
+  }
+
+  Spec stranger "Miss Gillow's words, a stranger's voice: you call it" seed nethering {
+    Play "To Highnether green", "Ask Hetty what tonight is", "Ask Hetty who called it", "Ask Hetty if she can call it", "Wait until dark", "Into the Reelhouse", "Take Miss Gillow's hand", "Stand out the Hey beside Bram Lovibond's fiddle", "Take Miss Gillow's sleeve", "Say that she may stay on the floor and teach, if she wishes", "Stand by Bram's fiddle for the Ladder", "Call the Parting yourself".
+    Expect reached(parted_stranger) and gillowStays(party).
+    Expect told "I'll do it next year".
+  }
+
+  Spec halting "Hetty talked round and knowing nothing of the figure: she calls what she can" seed nethering {
+    Roll pass.
+    Play "To Highnether green", "Ask Hetty what tonight is", "Ask Hetty who called it", "Ask Hetty if she can call it", "Tell Hetty she will know it when it wants calling", "Wait until dark", "Into the Reelhouse", "Take Joss Starling's hand", "Weave the Hey with Joss Starling", "Ask Agnes Plumtree to dance the Sleeve", "Dance on, and say nothing", "Stand by Bram's fiddle for the Ladder", "Stand with Hetty while she calls what she can".
+    Expect reached(parted_halting) and not befell(nethering_sent).
+  }
+
+  Spec good_night "Agnes, never told, says her good night as she always has" seed nethering {
+    Play "To Highnether green", "Ask Hetty what tonight is", "Ask Hetty who called it", "Ask Hetty if she can call it", "Wait until dark", "Into the Reelhouse", "Take Jory Plumtree's hand", "Stand out the Hey beside Bram Lovibond's fiddle", "Ask Agnes Plumtree to dance the Sleeve", "Dance on, and say nothing", "Stand by Bram's fiddle for the Ladder", "Ask Agnes to say her good night, as she always has".
+    Expect reached(good_night) and befell(nethering_dragged).
+    Expect told "Mind the step".
+  }
+
+  Spec light "Nobody calls anything" seed nethering {
+    Play "To Highnether green", "Ask Hetty what tonight is", "Ask Hetty who called it", "Ask Hetty if she can call it", "Wait until dark", "Into the Reelhouse", "Wait until first light".
+    Expect reached(the_light) and befell(nethering_dragged).
+  }
+}

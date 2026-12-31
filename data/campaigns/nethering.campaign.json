@@ -1,0 +1,22 @@
+{
+  "version": 1,
+  "name": "The Parting Figure",
+  "pitch": {
+    "heading": "The Parting Figure",
+    "text": "Once a year, when the Stillwater stands lowest, the fourteen who drowned in Nethering come up through the Reelhouse floor and dance until the light. The Caller was buried eleven days ago. She has come up with them, and she does not know she is dead, and nobody living knows the last figure."
+  },
+  "modules": [
+    {
+      "id": "nethering",
+      "bundle": "../adventures/nethering/module.json"
+    }
+  ],
+  "party": [
+    {
+      "name": "Tester",
+      "raceId": "elf",
+      "classId": "ranger",
+      "backgroundId": "hunter"
+    }
+  ]
+}

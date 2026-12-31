@@ -1,0 +1,196 @@
+---
+id: nethering
+title: The Parting Figure
+cast: agnes (Agnes), jory (Jory), joss (Joss), gillow (Miss Gillow), bram (Bram), ferrand (Ferrand)
+---
+THING reel: the Reel, at floor
+WAITING. The floor is swept and the lamps are trimmed, and nobody is dancing.
+GATHER. The Reel is on.
+HEY. The Reel is on.
+SLEEVE. The Reel is on.
+LADDER. The Reel is on.
+PARTING. The Reel has come to its end, and nobody is calling.
+ENDED. The Reel is over.
+---
+EVENT reel_opens when watch(clock) >= 78 and state(reel, waiting)
+*At moonrise a fiddle starts in the Reelhouse, and the boards of the floor, which have not been walked on since the spring, begin to give back the sound of feet.*
+(reel is gather) (hetty to floor) (ruth to floor) (linnet to floor) (wethers to floor)
+---
+EVENT dawn when watch(clock) >= 132 and not state(reel, ended)
+*Light comes up behind the east window. Nobody has called anything, and the floor goes quiet under it, and then, one by one, the dancers look down.*
+(partingNone) (Assert befell(nethering_dragged).) (reel is ended)
+---
+SITUATION gather-scene at floor
+[id gather_night] [if reel is gather] *Agnes Plumtree stands on the stool at the head of the hall, in a good blue skirt, forty years younger than when she was buried. She calls, and the set forms: fourteen of the dead, dry in the clothes they drowned in, and the living between them, taking hands.*
+---
+SITUATION the-gather-intro at floor
+[when state(reel, gather)] *Hetty plays beside the old fiddler on the bench. She has gone white. It is the first time she has played the Gather with her great-aunt calling it.*
+[when state(reel, gather)] AGNES (says Agnes). Gather, gather, gather in. Hands to the ends of the lines. Not you, dear, the other you. Where's Hetty? Late for her own aunt.
+---
+SITUATION the-gather at floor
+> [id g_jory] [when state(reel, gather)] Take Jory Plumtree's hand
+*A boy of eleven in a nightshirt and boots has your hand before you have offered it.*
+JORY (says Jory). You're tall. Tall ones go on the arch. Hold up. Higher.
+*You go under an arch of twelve joined hands and come out laughing, and cannot say at what.*
+JORY (says Jory). Mam's calling. She's good at it, isn't she? She's new this year, so she keeps asking what the date is.
+*He says it as a boy says that his boots are wet.*
+JORY (says Jory). She doesn't do the last one, you know. She says good night. We all go, but it isn't the same as being sent. I could show you the step. Three back, and you don't turn round. (beat) You could tell her. She'd take it from a stranger.
+(learn agnes_unaware) (learn jory_skipped) (learn parting_step) (2 hours) (reel is hey)
+> [id g_gillow] [when state(reel, gather)] Take Miss Gillow's hand
+*Miss Orpha Gillow is sixty and upright, and takes your hand as though it were a slate she meant to check.*
+MISS GILLOW (says Miss Gillow). Left foot. Left. The other left.
+*You go down the set on the wrong foot, and she cannot say anything, because she is holding your hand.*
+MISS GILLOW (says Miss Gillow). Twenty-seven years the dead children have had no one to teach them the steps, and the living ones will not stand still. I have the last figure, since you will be wondering. The words of it. I had them from Miss Tarn, who had them from hers. Nobody has asked me for them since the water.
+*She turns you at the end of the line, precisely.*
+MISS GILLOW (says Miss Gillow). I am not sure that I should give them away.
+(learn gillow_has_words) (2 hours) (reel is hey)
+> [id g_joss] [when state(reel, gather)] Take Joss Starling's hand
+*A man of twenty-nine with his sleeves rolled and a flower in his buttonhole bows to you from the waist, and is already looking over your shoulder.*
+JOSS (says Joss). You'll do. You're not the one, but you'll do till she's free.
+*He dances the way other people talk: well, and without checking.*
+JOSS (says Joss). Who is the girl by the stove? Dark, in the green. She's not dancing. Why is she not dancing?
+*Linnet Starling is by the stove with her arms folded, looking at him as one looks at a word one has been using all one's life and never seen written.*
+JOSS (says Joss). She's got my mother's chin. She'd be twenty-seven. I keep count. (beat) I can't ask her. Her mother watches me like a heron. Would you ask her for the Ladder? Tell her left foot first.
+(learn joss_asks_linnet) (2 hours) (reel is hey)
+---
+SITUATION the-hey-intro at floor
+[when state(reel, hey)] *The Hey: two lines, and each dancer weaves through the other line, left hand, right hand, left, and never the same hand twice. The dead have it in their feet. At the fiddlers' bench Hetty plays beside Bram Lovibond, who is half a bar ahead of her and has been for an hour.*
+---
+SITUATION the-hey at floor
+> [id hey_joss] [when state(reel, hey)] Weave the Hey with Joss Starling
+*He weaves it as if the Hey were his own idea.*
+JOSS (says Joss). Did you ask her?
+*You say what you can. He nods, and takes the next hand without looking, and misses it, the only time all night.*
+JOSS (says Joss). And Ruth. If you speak to Ruth. (beat) Tell her I'd stay for it again. No. Don't tell her that. Tell her I've never once been sorry for the dancing, only that I wasn't home. She'll know which half is the apology.
+(learn joss_message) (2 hours) (reel is sleeve)
+> [id hey_bram] [when state(reel, hey)] Stand out the Hey beside Bram Lovibond's fiddle
+*Bram Lovibond is fifty, in a velvet waistcoat gone green at the seams, and he does not stop playing to speak.*
+BRAM (says Bram). Your friend Hetty. Very correct. Every note where Agnes put it. (beat) Mine's the one the room can feel.
+*It is. When Bram plays, the floor answers.*
+BRAM (says Bram). There's a strain at the end I've never been let play. Four bars, going down, and it doesn't come round again. Nobody's asked me for it in twenty-seven years.
+*He plays it low, to you alone.*
+BRAM (says Bram). Hum it. Flat. No, flat, you've got it.
+(learn parting_tune) (2 hours) (reel is sleeve)
+> [id hey_ferrand] [when state(reel, hey)] Stand out the Hey at the door with Master Ferrand
+*By the door a man in a surveyor's coat stands with his back to the post where a lamp hung. He is the one of the fourteen who has not danced.*
+FERRAND (says Ferrand). Aubrey Ferrand. I was the Rì's engineer on the Nether Water, and I gave the order. You will want to know whether I am sorry. I am not the person to ask.
+*He watches the Hey as one watches a gauge.*
+FERRAND (says Ferrand). The storm was early. I had nine hundred below us and one hall. If you see the keeper, Cobbledick, tell him I would give the same order at the same hour. Tell him that is no sentence on him. It is the only comfort I have, and he is welcome to it.
+(learn ferrand_message) (2 hours) (reel is sleeve)
+---
+SITUATION the-sleeve-intro at floor
+[when state(reel, sleeve) and not partnerAgnes(party) and not partnerGillow(party)] *The Sleeve is the slow figure, for two: the set breaks, and each dancer takes one partner by the sleeve and goes away along the wall and back. Agnes has stepped down from her stool. Nobody has taken her sleeve.*
+---
+SITUATION the-sleeve at floor
+> [id sleeve_agnes] [when state(reel, sleeve) and not partnerAgnes(party) and not partnerGillow(party)] Ask Agnes Plumtree to dance the Sleeve
+*She looks you over like a new tenant.*
+AGNES (says Agnes). I never dance the Sleeve. Who would call?
+*Then she takes your sleeve anyway, in two fingers.*
+(partnerAgnes)
+> [id sleeve_jory] [when state(reel, sleeve) and not partnerAgnes(party) and not partnerGillow(party)] [when knows(party, jory_skipped)] Take Jory by the hand to his mother
+*Jory goes ahead of you down the wall with his chin up. Agnes sees him, and holds out her hand without looking, as she has every year.*
+(joryBrought) (partnerAgnes)
+> [id sleeve_gillow] [when state(reel, sleeve) and not partnerAgnes(party) and not partnerGillow(party)] Take Miss Gillow's sleeve
+*Miss Gillow takes yours as she took your hand, with the clear intention of marking it.*
+(partnerGillow)
+---
+SITUATION sleeve-agnes-intro at floor
+[when state(reel, sleeve) and partnerAgnes(party)] [when joryBrought(party)] *Jory has your other hand, and hers.*
+[when state(reel, sleeve) and partnerAgnes(party)] AGNES (says Agnes). You have a good arm. Whose are you? You're not from Nethering.
+[when state(reel, sleeve) and partnerAgnes(party)] *She looks along the wall to the door, where there is no lamp.*
+[when state(reel, sleeve) and partnerAgnes(party)] AGNES (says Agnes). What is the date? (beat) It is the twenty-eighth of September. It has been the twenty-eighth for a very long time.
+---
+SITUATION sleeve-agnes at floor
+> [id a_tell] [when state(reel, sleeve) and partnerAgnes(party)] [unless joryBrought(party)] Tell her she is dead
+*You say it as plainly as you can. She was buried on the seventeenth, in the high yard. Hetty is playing. She is calling for the dead.*
+*Agnes goes on walking for three steps.*
+AGNES (says Agnes). I can count. Eleven days.
+*Down the wall a boy of eleven in a nightshirt has stopped dancing to watch.*
+AGNES (says Agnes). Jory. You never said.
+JORY (says Jory). You never asked.
+AGNES (says Agnes). Then it was me that called the Gather. Every year.
+*'Every year,' you say. She laughs behind her hand, once.*
+AGNES (says Agnes). Hetty will want to call the last one. She'll make a poor job of it. Tell her not to hurry.
+(agnesTold) (Retract partnerAgnes(party).) (2 hours) (reel is ladder)
+> [id a_tell_jory] [when state(reel, sleeve) and partnerAgnes(party)] [when joryBrought(party)] Tell her she is dead, with Jory holding her hand
+*You say it as plainly as you can. She was buried on the seventeenth, in the high yard. Hetty is playing. She is calling for the dead.*
+*Agnes goes on walking for three steps. Jory squeezes her hand.*
+AGNES (says Agnes). I can count. Eleven days.
+JORY (says Jory). It's all right, Mam. It's me.
+AGNES (says Agnes). Then it was me that called the Gather. Every year.
+*'Every year,' you say. She laughs behind her hand, once, and puts her other hand over his.*
+AGNES (says Agnes). Hetty will want to call the last one. She'll make a poor job of it. Tell her not to hurry.
+(agnesTold) (Retract partnerAgnes(party).) (2 hours) (reel is ladder)
+> [id a_last] [when state(reel, sleeve) and partnerAgnes(party)] Ask her for the last figure
+AGNES (says Agnes). The last. (beat) You'll know it when it wants calling.
+*She says it kindly, as she has said it to every apprentice for forty years.*
+AGNES (says Agnes). I never did say it, did I. Every year I get to the end of the Ladder, and I think, not yet.
+(Retract partnerAgnes(party).) (2 hours) (reel is ladder)
+> [id a_dance] [when state(reel, sleeve) and partnerAgnes(party)] Dance on, and say nothing
+*You dance the Sleeve with the Caller along the wall and back. She is light and exact. At the end she pats your sleeve, as if it were a child's, and goes back to her stool.*
+(Retract partnerAgnes(party).) (2 hours) (reel is ladder)
+---
+SITUATION sleeve-gillow-intro at floor
+[when state(reel, sleeve) and partnerGillow(party)] MISS GILLOW (says Miss Gillow). I said I would give you the Hey if you earned it. You did not earn it. I shall give you something else, because you are tall and nobody has asked.
+[when state(reel, sleeve) and partnerGillow(party)] *She keeps hold of your sleeve.*
+[when state(reel, sleeve) and partnerGillow(party)] MISS GILLOW (says Miss Gillow). The words. The Caller says two things to each of us, the name and the sending. And there is a rhyme under it that nobody has said aloud since the water. *Name the one and name the road. One hand holds and one lets go. Three steps back, and do not turn. Home is where the dance is done.*
+[when state(reel, sleeve) and partnerGillow(party)] MISS GILLOW (says Miss Gillow). I should like to be asked something first.
+---
+SITUATION sleeve-gillow at floor
+> [id gi_stay] [when state(reel, sleeve) and partnerGillow(party)] Say that she may stay on the floor and teach, if she wishes
+*Her mouth goes thin, and then does something else.*
+MISS GILLOW (says Miss Gillow). Nobody has said that. They say, go home. (beat) I have a school here.
+*She says the rhyme again, slowly, so that you have it.*
+(learn parting_words) (gillowStays) (Retract partnerGillow(party).) (2 hours) (reel is ladder)
+> [id gi_home] [when state(reel, sleeve) and partnerGillow(party)] Ask her to go home with the rest
+*Miss Gillow considers it, with her head on one side, as she would a sum.*
+(check persuasion hard) (learn parting_words) (Retract partnerGillow(party).) (2 hours) (reel is ladder)
+OTHERWISE:
+*She lets go of your sleeve.*
+MISS GILLOW (says Miss Gillow). I see. I had thought you were going to say something else.
+(Retract partnerGillow(party).) (2 hours) (reel is ladder)
+---
+SITUATION the-ladder-intro at floor
+[when state(reel, ladder)] *The Ladder is the long figure. The lines face, each couple goes down the middle and up again, and the rest clap the beat. It takes an hour if it takes a minute. The windows have begun to lose their black.*
+---
+SITUATION the-ladder at floor
+> [id ladder_jory] [when state(reel, ladder)] Take Jory Plumtree down the Ladder
+*A boy of eleven does not tire.*
+JORY (says Jory). I want to do the last one with Mam. If anybody sends us. She's sent everyone else's off, in her head, the whole time. She never gets to mine.
+*He shows you the step. Three back, and you do not turn.*
+JORY (says Jory). Joss says that's the hard part. It isn't. The hard part's the not.
+(learn jory_skipped) (learn parting_step) (2 hours) (reel is parting)
+> [id ladder_bram] [when state(reel, ladder)] Stand by Bram's fiddle for the Ladder
+BRAM (says Bram). Hetty plays the Ladder like a woman hanging out washing. Tell her I said it was good.
+*He plays a long way ahead of her, and every few bars he lets her catch up.*
+BRAM (says Bram). The last strain wants a caller with a voice. It does not want me. A fiddle is only the floor.
+(learn parting_tune) (2 hours) (reel is parting)
+> [id ladder_linnet] [when state(reel, ladder)] [when linnetAsked(party)] Watch Linnet take the head of the Ladder
+*Linnet crosses the floor to Joss Starling and says something you cannot hear. He takes both her hands in both of his.*
+JOSS (says Joss). Left foot first.
+LINNET. I know. A stranger told me.
+*They go down the Ladder. Nobody in the hall pretends not to look. At the wall Ruth Starling stands with her arms folded, and does not look away either.*
+*After a while her arms come unfolded, and she does not seem to know it.*
+(linnetDanced) (ruthYields) (2 hours) (reel is parting)
+---
+SITUATION the-parting-intro at floor
+[when state(reel, parting)] *The Ladder ends and the lamps burn low. Through the east window the black has thinned to the colour of dishwater. The dead come back to the set without being told, fifteen of them with Agnes, and stand in two lines facing the living. Nobody is calling. Hetty has lowered her fiddle. Bram has not.*
+[when state(reel, parting)] [when cobbledickUp(party)] *At the wall an old man in a blanket has his hand over his mouth. He is looking at the door, at the post where a lamp hung.*
+---
+SITUATION the-parting at floor
+> [id p_hetty_strong] [when state(reel, parting)] [when hettyWilling(party) and strong()] Stand with Hetty while she calls the Parting
+*Hetty gets up on the stool, and does not look at anybody. Bram lifts his bow.*
+(partingHetty) (an hour) (reel is ended)
+> [id p_hetty_weak] [when state(reel, parting)] [when hettyWilling(party) and not strong()] Stand with Hetty while she calls what she can
+*Hetty gets up on the stool and says that she will try. Bram lifts his bow, and looks at her, and waits.*
+(partingHetty) (an hour) (reel is ended)
+> [id p_you] [when state(reel, parting)] [when knows(party, parting_words)] Call the Parting yourself
+*You step up on the stool. The hall looks at you: thirty living, fifteen dead, and one fiddler who is already playing four bars going down.*
+(partingYou) (an hour) (reel is ended)
+> [id p_agnes] [when state(reel, parting)] [unless agnesTold(party)] Ask Agnes to say her good night, as she always has
+*Agnes gets up on the stool in her blue skirt, pleased to be asked.*
+(partingAgnes) (an hour) (reel is ended)
+> [id p_stop] [when state(reel, parting)] Let the fiddle stop
+*You put a hand on Bram's bow arm. The floor goes quiet, and the dead stand in their lines, and look at you.*
+(partingNone) (an hour) (reel is ended)
+---

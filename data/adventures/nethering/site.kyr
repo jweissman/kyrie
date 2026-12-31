@@ -1,0 +1,41 @@
+Module nethering "The Parting Figure" {
+  Description "Once a year, when the Stillwater stands lowest, the fourteen who drowned in Nethering come up through the Reelhouse floor and dance until the light. The Caller was buried eleven days ago. She has come up with them, and she does not know.".
+  Place country "the Stillwater country" is region within imbar.
+  Place highnether "Highnether" is settlement within country.
+  Place road "the road into Highnether" is room within highnether outdoors.
+  Place green "Highnether green" is room within highnether outdoors.
+  Place shore "the Stillwater shore" is room within highnether outdoors.
+  Place reelhouse "the Reelhouse" is building within highnether.
+  Place floor "the Reelhouse floor" is room within reelhouse.
+  Passage street "the street" is road between road and green taking 5 minutes.
+  Passage reel_door "the Reelhouse door" is door between green and floor.
+  Passage shore_path "the path down to the water" is path between green and shore taking 20 minutes.
+
+  // What the world keeps of the night (read by whoever comes after).
+  Entity nethering_sent: fact "The drowned of Nethering were sent home by name, and the Reelhouse floor is only a floor.".
+  Entity nethering_kept: fact "Someone of Nethering was not sent, and stays in the Reelhouse floor.".
+  Entity nethering_dragged: fact "The Stillwater took the drowned of Nethering back at first light, as it always has.".
+  Entity parting_written: fact "The Parting Figure of Nethering has been set down in the Harp Tower's books.".
+
+  Rule sent_world when (partingHetty(party) and strong() or partingYou(party)) and agnesTold(party) and ruthYields(party) and not gillowStays(party) { Assert befell(nethering_sent). }
+  Rule kept_world when (partingHetty(party) and strong() or partingYou(party)) and (not agnesTold(party) or not ruthYields(party) or gillowStays(party)) { Assert befell(nethering_kept). }
+  Rule dragged_world when partingAgnes(party) or partingNone(party) { Assert befell(nethering_dragged). }
+  Rule written_world when wethersWrites(party) and (partingHetty(party) or partingYou(party)) { Assert befell(parting_written). }
+
+  Relation cobbledickEased(group). Relation linnetDanced(group). Relation partnerAgnes(group). Relation partnerGillow(group).
+  Relation agnesTold(group). Relation joryBrought(group). Relation hettyWilling(group). Relation ruthYields(group).
+  Relation linnetAsked(group). Relation gillowStays(group). Relation cobbledickUp(group). Relation wethersKnows(group).
+  Relation wethersWrites(group). Relation wethersSilent(group). Relation partingHetty(group). Relation partingYou(group).
+  Relation partingAgnes(group). Relation partingNone(group).
+
+  Objective ask_hetty when not knows(party, reel_known) toward hetty by green "Hetty Merrick, on the green, is short a set for tonight's Reel.".
+  Objective find_last when knows(party, reel_known) and not knows(party, no_last_figure) toward hetty by green "Ask who is to call the Reel, now that the Caller is dead.".
+  Objective be_there when knows(party, no_last_figure) and not state(reel, ended) toward floor "The Reel begins at moonrise, in the Reelhouse.".
+  Milestone m_agnes "told the Caller she was dead" worth 80 when agnesTold(party).
+  Milestone m_tune "had the last strain from Bram Lovibond" worth 40 when knows(party, parting_tune).
+  Milestone m_ruth "brought Ruth Starling to let her daughter dance" worth 60 when ruthYields(party).
+  Milestone m_sluice "brought the sluice-keeper up to the Reelhouse" worth 60 when cobbledickUp(party).
+  Milestone m_sent "danced the drowned of Nethering down" worth 150 when befell(nethering_sent).
+
+  Query strong() means (knows(party, parting_words) and knows(party, parting_tune)) or (knows(party, parting_words) and knows(party, parting_step)) or (knows(party, parting_tune) and knows(party, parting_step)).
+}

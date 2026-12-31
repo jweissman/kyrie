@@ -1,0 +1,53 @@
+---
+id: nethering
+title: The Parting Figure
+---
+ENDING parted_whole: The Parting Figure when partingHetty(party) and strong() and agnesTold(party)
+*Hetty climbs onto the stool and does not look at anyone. Bram lifts his bow and plays the four bars that go down. She says the rhyme once, badly, and then she calls the names in the order of the set. To each she says the name, and then, in a voice that steadies with every one, 'Go home.' Each of the dead takes the hands of the living opposite, and walks three steps back, and does not turn.*
+*When she comes to Jory Plumtree she stops. Nobody breathes. Agnes says it herself, in the voice that called the Gather for forty years: 'Jory. Go home.' He walks back three steps with his chin up. Then Hetty says her aunt's name, and Agnes, who has been the Caller since before Hetty was born, goes after him like a woman late for her own party.*
+*The lamps are out. Light lies across the east window and across a floor that is only a floor, and the boards are warm. Hetty sits on the stool with the fiddle across her knees. She plays one note, and then she plays the whole of the Gather, for nobody, alone, correctly.*
+[when linnetDanced(party)] *Joss Starling goes last but one, with both of his daughter's hands in his, and Linnet lets go first. Ruth takes her by the shoulders from behind and holds her up.*
+[unless ruthYields(party)] *Ruth Starling does not let go. 'Not yet,' she says, to a man of twenty-nine with a flower in his coat. Hetty, who has called his name, waits, and does not call it again. Joss looks at his wife with great tenderness and some guilt, and stays.*
+[unless cobbledickUp(party)] *Master Ferrand goes from the door alone. Down at the shore an old man with an unlit lamp watches the lane go under, and does not know whom he has missed.*
+[when gillowStays(party)] *Miss Gillow does not move from the set, and nobody calls her. In the spring the children of Highnether will be taught their left foot from their right by a woman nobody can see, and be better dancers for it.*
+[when cobbledickUp(party)] *Amos Cobbledick, at the wall, takes his hat off to a man in a surveyor's coat. The man nods once, as to a gauge that reads true, and goes.*
+[when wethersWrites(party)] *Corliss Wethers writes the whole of it down, with the rhyme, and the tune, and the three steps, and stops twice to wipe his eyes on the pen.*
+[when wethersSilent(party)] *Corliss Wethers closes his book on a page that says, in his best hand, what follows is theirs.*
+---
+ENDING parted_unsent: The Boy at the Door when partingHetty(party) and strong() and not agnesTold(party)
+*Hetty climbs onto the stool and calls the Parting by the rhyme, with Bram's four bars going down under it. One by one the dead take the hands of the living, and walk three steps back, and do not turn. Agnes, when her own name is called, looks round for whoever is meant. 'Well, Hetty,' she says, 'you took your time.' She goes, pleased, and does not know where.*
+*When Hetty calls Jory Plumtree, he does not move. It is his mother who has to send him, and she has gone. He stands in the set with his hands at his sides, a boy of eleven in a nightshirt, and looks at the door. Hetty calls it again, and then she stops calling.*
+*The light comes in. The boards are warm. A boy sits on the end of the Caller's stool with his boots hanging, and when the Reelhouse is open next, he will be there, and will want to know the date.*
+[when gillowStays(party)] *Miss Gillow crosses the floor to him and takes his hand, and says nothing at all about his feet.*
+[when cobbledickUp(party)] *Amos Cobbledick, at the wall, takes off his hat to a man in a surveyor's coat, who nods and goes.*
+---
+ENDING parted_stranger: A Stranger's Parting when partingYou(party)
+*You say the rhyme in a stranger's voice, and the dead, who have heard nothing else said to them kindly in twenty-seven years, listen like children. You call them by name, as Ruth and Hetty and Bram supply the names. To each you say, 'Go home.' They go, politely, in order, as one leaves a house where one has been well received, three steps back and not turning.*
+*Hetty sits on the bench with the fiddle in her lap. 'You did it wrong,' she says. 'You did it. I'll do it next year.' It is the first time she has said she will be there.*
+[when agnesTold(party)] *When you call Jory Plumtree, his mother says it after you: 'Jory. Go home.' Then she goes after him.*
+[unless agnesTold(party)] *Agnes looks round for the Caller who is late. When you call her name she says, 'Oh, is it as late as that,' and goes. Jory Plumtree does not. He stays in the set, and nobody can tell him why.*
+[when linnetDanced(party)] *Linnet lets go of her father's hands first, and Ruth catches her.*
+[unless ruthYields(party)] *Ruth Starling does not let go. 'Not yet,' she says, to a man of twenty-nine with a flower in his coat. Hetty, who has called his name, waits, and does not call it again. Joss looks at his wife with great tenderness and some guilt, and stays.*
+[when gillowStays(party)] *Miss Gillow does not go. Nobody called her, and she did not ask to be.*
+[when wethersWrites(party)] *Corliss Wethers writes it all down, in the stranger's version, and will not be told it is wrong.*
+---
+ENDING parted_halting: What Hetty Had when partingHetty(party) and not strong()
+*Hetty calls the names. She has the order of the set and not the rhyme, and Bram, who has the tune, will not play it for a caller who has not got the words. Some of the dead go anyway, three steps back, out of kindness. The rest turn to her and wait for the thing she does not have, the way one waits for the end of a sentence.*
+*Then the light comes in at the window and the water takes them, and it is not gentle.*
+*Hetty says, 'I'll know it next year.' Nobody believes her. She does not stop playing until the floor is quiet.*
+[when agnesTold(party)] *Agnes is the last to go. She says, 'Next year, then,' and means Hetty, and it is the first Reel she has ever called to its end.*
+---
+ENDING good_night: Good Night when partingAgnes(party)
+*Agnes says her good night, as she has every year. 'Thank you all. Mind the step. Home safe.' She says it with her whole heart, to fifteen of the dead and thirty of the living, and she is pleased with it.*
+*The light comes in at the window. The water takes them, one after another, and it is not gentle. Jory Plumtree looks back at his mother. She is still on the stool, waving.*
+*Hetty never picks up the fiddle again. In the spring the Stillwater rises, and the Reelhouse floor is only a floor with some water under it.*
+[when linnetDanced(party)] *Joss Starling does not look back at all. He is looking at his daughter, and she at him, until the boards close.*
+[when wethersWrites(party)] *Corliss Wethers writes it down, the good night and the drawing back, and then he puts his pen in his pocket and goes out to be sick on the green.*
+[when wethersSilent(party)] *Corliss Wethers writes nothing.*
+---
+ENDING the_light: Light on the Floor when partingNone(party)
+*The dead stand in their lines and nobody calls. The light comes up at the east window, and one by one they look down, and the water comes up through the boards to take them. It is not gentle. A boy of eleven turns his face to you as he goes, and does not seem to blame you. That is worse.*
+*Agnes goes on calling the Gather until the last board is wet.*
+[when linnetDanced(party)] *Joss Starling is holding his daughter's hands when it takes him. She does not let go until there is nothing in them.*
+[when cobbledickUp(party)] *Amos Cobbledick stands at the wall and watches the lane go under, and does not light the lamp.*
+---

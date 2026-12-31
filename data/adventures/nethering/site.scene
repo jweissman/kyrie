@@ -1,0 +1,19 @@
+---
+id: nethering
+title: The Parting Figure
+facts: reel_known (The drowned of Nethering come up through the Reelhouse floor on the night the Stillwater stands lowest, and dance until first light, and at first light the water takes them back), agnes_died (Agnes Plumtree, who called the Reel for forty years, was buried eleven days ago), no_last_figure (Nobody living knows the last figure of the Reel, Agnes never taught it), agnes_unaware (Agnes has come up with the drowned and does not know she is dead), jory_skipped (Agnes ends every Reel with a plain good night, and the drowned are drawn back by the water, not sent), parting_step (In the last figure each pair walks three steps apart and does not turn), parting_tune (The last strain of the Reel goes down, and does not come round again), parting_words (The words of the last figure are a name and a second thing, said to each dancer in turn), joss_asks_linnet (Joss Starling would dance the Ladder with his daughter, and will not ask her himself), joss_message (Joss is not sorry for the dancing, only that he was not at home), ferrand_message (Master Ferrand would give the order again, and wants the sluice-keeper told that this is no sentence on him), gillow_has_words (Miss Gillow has the last figure's words, from her own teacher, and is not sure she wishes to use them)
+---
+SITUATION road-scene at road
+*The road comes down off the fell into Highnether, and below the village lies the Stillwater, drawn back into the middle of its bed. Where the water has left, chimneys stand up out of the mud in two rows, with a lane between them that runs down into the grey.*
+---
+SITUATION green-scene at green
+*Trestles are going up on the green, and someone is carrying chairs the wrong way. The Reelhouse stands on the east side with its doors propped open. Its walls are new stone and its floor is black, and you can see from here that they were never meant to go together.*
+[id green_night] [if reel is gather] *Every window on the green is lit. A fiddle is going inside the Reelhouse, and the whole village has stopped talking to listen to the floor.*
+---
+SITUATION shore-scene at shore
+*The path ends in a bank of reeds. Beyond them the old lane goes down into the water between doorsteps, each with its stone threshold and nothing behind it. At the end of the lane, where it dips under, a lamp has been set on a post.*
+---
+SITUATION floor-scene at floor
+[id floor_waiting] [if reel is waiting] *A long hall with benches pushed to the walls and lamps on every bracket. The boards are dark, and uneven, and under them, very faintly, water is moving.*
+[id floor_after] [if reel is ended] *The lamps are out. Light comes in at the east window and lies on a floor of black boards, worn pale down the middle where feet have gone.*
+---

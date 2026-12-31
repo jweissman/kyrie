@@ -1,0 +1,148 @@
+---
+id: nethering
+title: The Parting Figure
+---
+PERSON hetty: Hetty Merrick, at green
+Role "the Caller's great-niece". Ancestry human. Calling bard. Level 2. Peaceable. Manner compassionate. Pronouns she.
+*A woman of twenty-eight sits on an upturned bucket with a fiddle across her knees, not playing it.*
+HETTY. You can dance? I mean, you've got legs. (beat) Sorry. We're short a set.
+AGAIN:
+HETTY. Still here. Good.
+---
+PERSON ruth: Ruth Starling, at green
+Role "a widow of Nethering". Ancestry human. Peaceable. Manner grim. Pronouns she.
+*A woman of fifty-six sets out chairs one at a time, in a line that was straight before she began.*
+RUTH. If you're dancing, Linnet's at the end, with the Weir boy. If you're not, you can carry.
+AGAIN:
+*Ruth moves a chair a thumb's width.*
+---
+PERSON linnet: Linnet Starling, at green
+Role "a dancer of Highnether". Ancestry human. Peaceable. Manner cheerful. Pronouns she.
+*A woman of twenty-seven in a green dress sits on the rim of the pump, lacing and unlacing one shoe.*
+LINNET. They'll tell you I don't like dancing. I'm very good. I'm only never asked by the right person.
+AGAIN:
+*Linnet laces the shoe.*
+---
+PERSON wethers: Corliss Wethers, at green
+Role "a notator of the Bards' Hall". Ancestry human. Peaceable. Manner jovial. Pronouns he.
+*A stout man in a coat made for a colder country sits at a trestle with an ink-horn, a ruled book and four pens.*
+WETHERS. Don't speak, I'm counting the village. (beat) Forty-one. It will be fifty-five tonight, I'm told: fourteen more in from the lower farms. A marvellous turnout.
+AGAIN:
+WETHERS. Splendid. Still here.
+---
+PERSON cobbledick: Amos Cobbledick, at shore
+Role "the Rì's sluice-keeper, long retired". Ancestry human. Peaceable. Manner grim. Pronouns he.
+*An old man sits on an upturned boat with a blanket over his knees and a lamp beside him that he has not lit.*
+COBBLEDICK. Not tonight. Whatever it is. I'm busy.
+AGAIN:
+COBBLEDICK. They'll have begun.
+---
+// Hetty
+SCENE h-reel with hetty
+> [id h_reel] [once] Ask Hetty what tonight is
+HETTY (CONT'D). The Reel. Fourteen of them come up through the floor at moonrise, dry as bread, and we dance until it's light. Then the water has them back.
+*She stops a string with one finger.*
+HETTY. It's the best night of the year. People think I'm being ironic.
+(learn reel_known)
+> [id h_agnes] [once] Ask Hetty who called it
+HETTY (CONT'D). My great-aunt. Agnes Plumtree. Forty years on the stool at the head of the floor, and the years before that on the other floor, the one under the water. She was eighty-two. We buried her on the seventeenth, up in the high yard, because she would not lie near it.
+HETTY. They all say I'm to call it now. I've said yes. (beat) I've said yes eleven times.
+(learn agnes_died)
+> [id h_set] [once] Ask Hetty why she wants a stranger
+HETTY (CONT'D). The set's fifteen couples. We've thirty-one who'll dance and some of them are Weirs. And the dead are careful with us. They've known us since we were born; they spare us. A stranger they say things to.
+*She looks at the open door of the Reelhouse.*
+HETTY. Ask them things. Nobody who wasn't kin has asked them anything in twenty-seven years.
+> [id h_last] [once] [when knows(party, agnes_died)] Ask Hetty if she can call it
+HETTY (CONT'D). The Gather. The Hey. The Sleeve, the Ladder: I've the whole of those. (beat) There's a fifth. Nobody calls it. She'd finish the Ladder and say good night, and the lamps went down. I asked her in August. She said, *Oh, you'll know it when it wants calling.*
+*Hetty looks at her hands.*
+HETTY. I've been through her Bible and her sewing box.
+(learn no_last_figure)
+> [id h_ready] [once] [when knows(party, no_last_figure) and strong() and not hettyWilling(party)] Tell Hetty what you have learned of the fifth figure
+*You tell her. Hetty says it after you under her breath, the tune first, then the three steps, then the words, and then she says it all again with her eyes shut.*
+HETTY. That's a figure. That's an actual, ordinary figure. (beat) I can call that.
+(hettyWilling)
+---
+SCENE h-urge with hetty
+* Tell Hetty she will know it when it wants calling [id h_urge; once; when knows(party, no_last_figure) and not hettyWilling(party); persuasion against her fear 12; 10 minutes]
+    success: *She laughs, once, with her mouth shut.* HETTY. You're quoting her at me. (beat) All right. I'll stand on the stool. I'm not saying I'll know it. (hettyWilling)
+    failure: *Hetty puts her chin on the fiddle.* HETTY. She said that to me too. It didn't help then.
+---
+// Ruth
+SCENE r-joss with ruth
+> [id r_joss] [once] Ask Ruth who she lost
+RUTH (CONT'D). Joss. He was twenty-nine. We were to be out by the first of the month and every cart was loaded. He said one more Reel. The water came up through the floor in the middle of the Hey.
+*She sets a chair square.*
+RUTH. I was on the hill with the cart, seven months gone. I've got old waiting for him to finish that dance.
+> [id r_linnet] [once] Ask Ruth why Linnet does not dance with the dead
+RUTH (CONT'D). She dances. With the Weir boys.
+*Ruth looks at the chair in front of her.*
+RUTH. She'd go to him and say, Da. And he'd say, who's this, then, in that voice, and she'd go home with a father who's the age of her husband. I'll not have it. That is not generosity. I want you to know I know it is not generosity.
+> [id r_message] [once] [when knows(party, joss_message) and not ruthYields(party)] Give Ruth what Joss said
+RUTH (CONT'D). He said that.
+*She sits on the chair she has just set out, which she has not tested.*
+RUTH. 'Not sorry for the dancing.' Of course he's not. (beat) 'Only that I wasn't home.' That's the apology. He always did put it at the back of a sentence, where you had to wait for it.
+*She holds out a hand, flat, to be told to stop shaking, and it does not.*
+RUTH. All right. Let her dance with him. I'll watch from the wall.
+(ruthYields)
+---
+SCENE r-ask with ruth
+* Ask Ruth to let Linnet dance with her father [id r_ask; once; when knows(party, reel_known) and not ruthYields(party); persuasion against her grief 15; 10 minutes]
+    success: *Ruth puts the chair down.* RUTH. One dance. The Ladder. (beat) I'll watch from the wall, mind. (ruthYields)
+    failure: *Ruth does not look up.* RUTH. No. And you may take that to him, since you're so thick with him.
+---
+// Linnet
+SCENE l-dad with linnet
+> [id l_dad] [once] Ask Linnet about her father
+LINNET (CONT'D). I've his hands, everybody says. I've never seen them move. Every year I stand by the stove and watch a man a year younger than my own husband dance the Hey with somebody's cousin, and he's very good, and I'm not to go over.
+*She stops lacing.*
+LINNET. Mam says it's cruel to him. I think it's cruel to me, but nobody asked.
+> [id l_asked] [once] [when knows(party, joss_asks_linnet) and not linnetAsked(party)] Tell Linnet her father asked for her
+LINNET (CONT'D). Asked. What did he say? Exactly.
+*You tell her: the Ladder, and that her mother was watching him like a heron.*
+LINNET. That's him. That's the man. (beat) I've never heard him say a thing in my life and I'd know him anywhere.
+(linnetAsked)
+---
+// Mr Wethers
+SCENE w-what with wethers
+> [id w_what] [once] Ask Mr Wethers what he is writing
+WETHERS (CONT'D). The Reel of Nethering. The Harp Tower has it as 'a rustic round, four figures, tune lost.' I have come two hundred miles to un-lose it.
+*He taps the book.*
+WETHERS. Four figures. They have no fifth, or none that anyone will own to. I find that very interesting.
+> [id w_dead] [once] [when knows(party, reel_known)] Tell Wethers who the other fourteen are
+*Wethers takes off his hat and finds that there is nowhere to put it.*
+WETHERS (CONT'D). The third lady from the end has had her hair arranged the same way in every lamp I've seen. I put it down to discipline.
+*He sits down on the bench, rather suddenly.*
+WETHERS. I am a great deal less comfortable than I was. (beat) I am also, I find, no less interested. What a thing to have been asked to notate.
+(wethersKnows)
+> [id w_write] [once] [when wethersKnows(party) and not wethersWrites(party) and not wethersSilent(party)] Ask Wethers to set down the fifth figure, when there is one
+WETHERS (CONT'D). The Tower would have it taught in every hall in the Rì's march by midsummer. They'd dance it wrong. They always do.
+*He uncaps an ink-horn that was already uncapped.*
+WETHERS. I'd put it in anyway. It is somebody's last night, in a shape anyone can have.
+(wethersWrites)
+> [id w_silent] [once] [when wethersKnows(party) and not wethersWrites(party) and not wethersSilent(party)] Ask Wethers to leave the fifth figure unwritten
+WETHERS (CONT'D). Not a mark.
+*He turns to the last page of the book and writes, slowly, in his best hand.*
+WETHERS. 'A rustic round, four figures; what follows is theirs.' (beat) It is rather good, I think. It is much the best thing I have written.
+(wethersSilent)
+---
+// Amos Cobbledick
+SCENE c-why with cobbledick
+> [id c_why] [once] Ask the old man why he sits here
+COBBLEDICK (CONT'D). My night. I come down at moonrise and sit till the light. They come down the lane at the end of it, and I see them go. Some of them wave.
+*He moves the lamp a hand's breadth to the left, and then back.*
+COBBLEDICK. I shut the sluice. A stranger wouldn't know that.
+> [id c_night] [once] Ask him about the night the sluice was shut
+COBBLEDICK (CONT'D). The engineer said noon on the first. Said it twice, to the village and to me. At midnight the storm put the Water up a yard an hour, and there were nine hundred in the lower dale to think of. He sent his boy up with it: *Shut it.*
+*He does not look at the water.*
+COBBLEDICK. The lamp was in the Reelhouse window the whole while. He'd left it to say they were not done. I shut it by the book, and the lamp stayed lit. (beat) They tell me it was right. I say I'd not have asked a village to wait.
+> [id c_give] [once] [when knows(party, ferrand_message)] Give Cobbledick Master Ferrand's message
+COBBLEDICK (CONT'D). He said that.
+*He takes a long time with it.*
+COBBLEDICK. 'The same hour.' (beat) Dry as a biscuit, he was. He'd say a thing was right as if he were reading it off a gauge. (beat) It's a kind thing to be told by a gauge.
+(cobbledickEased)
+---
+SCENE c-ask with cobbledick
+* Ask Amos Cobbledick to come up to the Reelhouse [id c_ask; once; when not cobbledickUp(party); persuasion against his shame 14, or 6 when cobbledickEased(party); 20 minutes]
+    success: *He looks at the lamp for a long time. Then he puts the blanket on the boat and stands up in two pieces, the way old men do.* COBBLEDICK. I'll stand at the wall. I'll not dance. (cobbledickUp) (cobbledick to floor)
+    failure: *Cobbledick shakes his head without looking round.* COBBLEDICK. Nobody's asked me up in twenty-seven years. I'd not know what to do with my hands. Go on.
+---
