@@ -5125,8 +5125,9 @@ at some wall of their own; nothing of theirs had ever stood against what the com
 - **It is asked where the aim is, of the best thing there.** In the founder's vault, which the company was told to empty,
   whoever is hired by the week will not have the dead man's own thing taken off him (data/situations/borrowed-coat).
 - **Three answers, and none is the right one.** Left on him, they go on for no wage, for good, and the priest has a bed for
-  whoever left it. Promised that it will be worn and never sold, it is the company's, and they stay on their terms. Gathered
-  up with the rest, it may be sold; and at the top of the steps they give the week's wage back, and go.
+  whoever left it. Gathered up with the rest, they say nothing, and hold the light; then it may be put back, or promised to
+  be worn and never sold, and they stay on their terms. Said neither, at the top of the steps they give the week's wage
+  back, and go. The promise comes after the taking, so that leaving it and gathering it up stand side by side on the page.
 - **No die is thrown.** Talking them round had been a check at first, and the best talker made it: the one hired argued
   with themselves. A promise is the player's to make and to break, and the world sees which.
 - **What was done is kept.** Whoever went over it does not deal with the company again, until the thing is given back to

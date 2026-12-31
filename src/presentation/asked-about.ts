@@ -8,15 +8,20 @@ import { SceneBudget } from './scene-budget';
 // stood on a page where no boots were told of (careful-reader-v3-8, #105: OR-10877). Read from the topics' own
 // conditions, as a row's ground is. So with a line an aim comes of (an objective's `when knows(party, crypt)`): the aim
 // is named from then on, and the words it came of had been left for a look (OR-13500).
+// So with what one who goes with the company asks of it here (story: whose story a thing heard is of): the answers had
+// stood first of the rows, and the question, behind a vault's own words and an aim met there, on no page (OR-14044).
 // over: told over by something else on the same page, so held for a look (a trap's sign: MadeOut).
-export type Part = { text: string; teaches?: string; aspect?: string; asked?: true; over?: true };
+export type Part = { text: string; teaches?: string; aspect?: string; asked?: true; over?: true;
+  story?: string };
 export class AskedAbout {
   static marked<P extends { parts: Part[] }>(
-    of: { module: { actions: readonly Operator[]; objectives?: readonly Objective[] } }, paragraphs: P[]): P[] {
-    if (!paragraphs.some(p => p.parts.some(x => x.teaches))) { return paragraphs; }
+    of: { module: { actions: readonly Operator[]; objectives?: readonly Objective[] } }, paragraphs: P[],
+    asking?: (story: string) => boolean): P[] {
+    if (!paragraphs.some(p => p.parts.some(x => x.teaches ?? x.story))) { return paragraphs; }
     const facts = this.ready(of.module), aims = this.aims(of.module);
     return paragraphs.map(p => ({ ...p, parts: p.parts.map(x => x.teaches
-      && (facts.has(x.teaches) || aims.has(x.teaches)) ? { ...x, asked: true as const } : x) }));
+      && (facts.has(x.teaches) || aims.has(x.teaches)) || x.story && asking?.(x.story)
+      ? { ...x, asked: true as const } : x) }));
   }
   // Whether a line of a place is told whatever the room (SceneBudget.bears), what rests on it counted.
   static bears(of: Parameters<typeof AskedAbout.marked>[0], line: { teaches?: string; aspect?: string }): boolean {
