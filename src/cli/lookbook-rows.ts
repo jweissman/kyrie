@@ -4,6 +4,7 @@ import { Earned } from 'kyr-lang';
 import { EngineHost } from '../../web/engine/engine-host';
 import { Creation } from '../../web/engine/creation';
 import { EngineCreation } from '../../web/engine/engine-creation';
+import type { Choice } from '../presentation/choice-list';
 import type { Catalog, Frame, Setting } from '../creation/protocol';
 import type { LookbookRowSet } from '../../web/lookbook/lookbook-app';
 import making from '../../data/origins/making.json';
@@ -45,9 +46,51 @@ export class LookbookRows {
   Company party "You" of 2 at yard.
   Person wolves "the wolves" at yard { Role "wolves come down from the hill". Species wolf. Numbers 3. Level 1. Lair yard. }
   Goal false.`;
+  // A hall whose rows say what a row may say beside its words (OR-14111): what it costs, what it takes and risks, and
+  // why it is shut.
+  static readonly inn = `
+  Place hall "the hall" is room indoors.
+  Place cellar "the cellar" is room indoors.
+  Place loft "the loft" is room indoors.
+  Passage hatch "the cellar hatch" is door between hall and cellar opening when fed(party) "The cellar hatch is barred from below.".
+  Passage stair "the loft stair" is stair between hall and loft.
+  Company party "You" of 1 at hall.
+  Relation fed(group). Relation lifted(group).
+  Initially Set quantity(party, gold) to 12.
+  Action supper "Eat a supper by the fire" at hall {
+    Requires not fed(actor) and quantity(actor, gold) >= 3.
+    Time 20 minutes.
+    On success { Decrease quantity(actor, gold) by 3. Assert fed(actor). }
+  }
+  Action lift "Lift the great stone by the door" at hall {
+    Requires not lifted(actor).
+    Time 2 hours.
+    Resolve check(actor, brawn, dc_hard).
+    On success { Assert lifted(actor). }
+  }
+  Goal false.`;
   static async make(): Promise<LookbookRowSet> {
     const frames = { ...await LookbookRows.frames(), fight: await LookbookRows.fight() };
-    return { frames, making: LookbookRows.making() };
+    return { frames, states: await LookbookRows.states(), making: LookbookRows.making() };
+  }
+  // A row of each kind the hall has, and the depths they are drawn by; the rest of its frame is no row of the lookbook.
+  static async states(): Promise<LookbookRowSet['states']> {
+    const { source, campaign } = SingleModule.source(LookbookRows.inn,
+      { party: [{ name: 'Wenna', raceId: 'human', classId: 'warrior', level: 4 }] });
+    const frame = new EngineHost(LookbookRows.unheard).adopt(await PlaySession.start(campaign, 'lookbook', source));
+    const q = frame.question!, place = q.place!, all = [...place.rows, ...q.ways?.map(w => w.c) ?? []];
+    const rows = { neutral: LookbookRows.one('a way', all.find(c => c.moves && !c.disabled)),
+      aside: LookbookRows.one('a risk', all.find(c => c.looks)), cost: LookbookRows.one('paid for', all.find(c => c.costs)),
+      shut: LookbookRows.one('shut', all.find(c => c.disabled)) };
+    const depths = Object.fromEntries(Object.values(rows).flatMap(c => {
+      const depth = place.depths?.[c.id];
+      return depth ? [[c.id, depth]] : [];
+    }));
+    return { rows, depths };
+  }
+  private static one(what: string, found: Choice | undefined): Choice {
+    if (!found) { throw new Error(`The lookbook's hall has no row that is ${what}`); }
+    return found;
   }
   // The scene at rest; its aim followed; Wenna turned to; and asked about the road, a turn of hers owed.
   static async frames(): Promise<Omit<LookbookRowSet['frames'], 'fight'>> {

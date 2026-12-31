@@ -13,6 +13,7 @@ import { Elements } from '../web/lookbook/elements';
 import { EmbersInstrument } from '../web/lookbook/embers-instrument';
 import { EmberWay } from '../web/reader/ember-way';
 import { Instruments } from '../web/lookbook/instruments';
+import { RowsSheet } from '../web/lookbook/rows-sheet';
 import type { LookbookRowSet } from '../web/lookbook/lookbook-app';
 
 // The lookbook (OR-543; the owner, 29 November: "nail the lookbook and some kind of way to inspect what it is we're
@@ -164,6 +165,31 @@ describe('the lookbook', () => {
       [...new Bun.Glob('**/*.{ts,tsx,css}').scanSync(join(root, dir))].map(f => join(dir, f)));
     expect(game.length).toBeGreaterThan(100);
     expect(game.filter(f => /data-sides|dataset\.sides/.test(read(f)))).toEqual([]);
+  });
+  // The menu's row and three closer (OR-14111, DR-682): the game's own row, by the menu that draws it in play, at each
+  // density in each state; how many lines of the telling the four take is measured in the window it is open in.
+  it('shows the menu\'s row at four densities in every state it has, and no page of the game\'s has a density', () => {
+    const rows = JSON.parse(read('web/lookbook/rows.generated.json')) as LookbookRowSet;
+    const html = renderToStaticMarkup(createElement(RowsSheet.View, { rows })), parts = html.split('<section ');
+    const count = (text: string, mark: string) => text.split(mark).length - 1, one = 'data-control="row"';
+    const row = (id: string) => parts.find(p => p.startsWith(`data-state="${id}"`))!;
+    for (const { id } of RowsSheet.densities) {
+      expect(count(parts.find(p => p.startsWith(`data-density="${id}"`))!, 'led-act')).toBe(4);
+      for (const s of RowsSheet.shown) { expect(row(s.id)).toContain(`data-density="${id}"`); }
+    }
+    expect(RowsSheet.shown.map(s => s.id)).toEqual(['neutral', 'keyed', 'lit', 'taken', 'shut', 'aside', 'cost', 'figure']);
+    // Each says what it is in words: why it is shut, what it risks, what it costs.
+    expect([count(row('shut'), 'The cellar hatch is barred from below.'), count(row('shut'), 'aria-disabled="true"')]).toEqual([4, 4]);
+    for (const [id, said] of [['aside', 'an even chance'], ['cost', '3 coin']]) { expect(row(id!)).toContain(said!); }
+    expect([count(row('figure'), 'row-figure'), count(row('figure'), one)]).toEqual([4, 4]);
+    expect([RowsSheet.lines(208, 28), RowsSheet.lines(112, 28)]).toEqual([7.4, 4]);
+    // Under a finger no row is lower than 44 px.
+    const touched = /@media \(max-width: 600px\), \(any-pointer: coarse\) \{([^@]+)/.exec(read('web/lookbook/lookbook.css'))![1]!;
+    expect([...touched.matchAll(/--choice-h: (\d+)px/g)].map(m => Number(m[1]))).toEqual([44, 44]);
+    expect(LookbookSite.page(LookbookSite.facts())).toContain('href="lookbook/rows.html"');
+    const game = ['web/reader', 'web/compositions', 'src'].flatMap(dir =>
+      [...new Bun.Glob('**/*.{ts,tsx,css}').scanSync(join(root, dir))].map(f => join(dir, f)));
+    expect(game.filter(f => /data-density|dataset\.density/.test(read(f)))).toEqual([]);
   });
   // The company across the title (OR-13383, DR-537), the game's own page, the owner's five among draws of every kind.
   it('shows draws of the title\'s company of every kind, each named by who looks where', () => {

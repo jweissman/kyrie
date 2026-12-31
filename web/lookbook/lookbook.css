@@ -225,3 +225,39 @@ html[data-embers] .title-page[data-mode="title"] .motes { mask-image: none; }
   transition: transform var(--quick) var(--ease); }
 .lb-chip:hover .lb-time { transform: translateX(52px); }
 
+
+/* ---- The menu's row, and three closer (OR-14111, DR-682): the game's own row under another density, here alone. Under a
+   finger (a phone, or any screen that can be touched) no row is less than 44 px. ---- */
+.lookbook.colours.rows { padding-inline: clamp(8px, 3vw, 40px); }
+.rows h2 { margin: 28px 0 4px; }
+.rows .lb-dense { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px 16px; }
+.rows small { display: none; margin: 0 0 2px; font: var(--type-aside); color: var(--dim); }
+.rows .lb-taken b { font-weight: 600; color: #fff; }
+.rows .lookbook-element { position: relative; box-sizing: border-box; min-height: 0; width: 100%; height: auto; inset: auto; padding: 0; }
+[data-density="close"] { --choice-h: 38px; --row-gap: 2px; --row-pad: 3px; --row-mark-in: 9px; }
+[data-density="line"] { --choice-h: 28px; --row-gap: 0px; --row-pad: 0px; --row-mark-in: 5px; --radius-row: 2px; }
+:root :is([data-density="close"], [data-density="line"]) .world-page .choice-row.choice-row { padding-block: var(--row-pad); }
+:root :is([data-density="close"], [data-density="line"]) .world-page .choice-row.choice-row > .row-mark { top: var(--row-mark-in);
+  bottom: var(--row-mark-in); }
+/* A figure 32 px high had been cut by a line's height: half of it, a whole fraction of its cell still. */
+@media (min-width: 601px) and (not (any-pointer: coarse)) {
+  [data-density="line"] .choice-row > .row-icons > .row-figure.row-figure.row-figure { width: 16px !important; height: 16px !important; }
+}
+.rows .look-line.look-line { display: none; }
+@media (max-width: 600px), (any-pointer: coarse) {
+  [data-density="close"] { --choice-h: 44px; --row-gap: 4px; }
+  [data-density="line"] { --choice-h: 44px; --row-mark-in: 11px; }
+}
+/* For play, by a mouse alone; under a finger the row is as it is, its marks as strong. */
+[data-density="play"] .choice-row.choice-row.choice-row:not(.shut) > .row-mark.row-mark { opacity: .8; }
+[data-density="play"] .choice-row.choice-row.choice-row:not(.shut) > .row-mark.neutral { opacity: 1; background: rgba(236, 230, 217, .4); }
+@media (min-width: 601px) and (not (any-pointer: coarse)) {
+  [data-density="play"] { --choice-h: 32px; --row-gap: 0px; --radius-row: 6px; }
+  :root [data-density="play"] .world-page .choice-row.choice-row { padding-block: 5px; }
+  :root [data-density="play"] .world-page .choice-row.choice-row:not(.sel, [data-considered], [data-taken], :hover) { background-color: transparent; }
+  :root [data-density="play"] .world-page .choice-row.choice-row > .row-mark { top: 5px; bottom: 5px; }
+  :root [data-density="play"] .world-page .choice-row.choice-row.sel { box-shadow: inset 0 0 0 1.5px rgba(236, 230, 217, .45); }
+}
+@media (max-width: 1500px) { .rows small { display: block; }
+  .rows [data-state] .lb-dense { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 760px) { .rows .lb-dense, .rows [data-state] .lb-dense { grid-template-columns: minmax(0, 1fr); } }

@@ -1,5 +1,7 @@
 import { ReaderApp, type AppState } from '../reader/reader-app';
 import { ReaderOpening } from '../reader/reader-opening';
+import type { Choice } from '../../src/presentation/choice-list';
+import type { Depth } from '../../src/frame/row-depth';
 import type { Catalog, Frame, Setting } from '../../src/creation/protocol';
 import type { CreationState } from '../engine/engine-creation';
 
@@ -9,6 +11,8 @@ import type { CreationState } from '../engine/engine-creation';
 // the catalog it reads).
 export interface LookbookRowSet {
   frames: Record<'scene' | 'followed' | 'met' | 'told' | 'fight', Frame>;
+  // A row of each kind of a hall's (what it costs, what it risks, why it is shut), each once, and their depths.
+  states: { rows: Record<'neutral' | 'aside' | 'cost' | 'shut', Choice>; depths: Record<string, Depth> };
   making: { setting: Setting; catalog: Catalog; steps: Record<'people' | 'calling', CreationState> };
 }
 // Which client draws it: the painted page (mono, web/reader) or the Spectrum (spec, web/reader/spectrum).

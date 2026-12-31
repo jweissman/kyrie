@@ -2316,7 +2316,12 @@ Feature: Rows, lenses and the frame
     How: one page of the lookbook, on the engine's rows: today's row and two closer, each neutral, lit, shut, with an aside,
       with a cost and with a figure, at 1280 and 390. Acceptance: the page says how many lines four rows take in each; no
       state is told by colour alone; a thumb has 44 px or more; nothing in play is changed by it
-    Status: open (31 Dec)
+    Spec: test/lookbook.test.ts
+    In: the lookbook
+    Test: shows the menu's row at four densities in every state it has, and no page of the game's has a density
+    Status: closed (31 Dec, row-1231): lookbook/rows.html, with a fourth for play (DR-682). Four rows take 7.4 lines of the
+      telling at 1280 as they are, 5.6 closer, 4 at a line each and 4.6 for play; at 390, 8.4, 7.3 and 6.9, for a finger's
+      44 px holds there. The game has no switch for it
     When: M22-beta, Game
 
   @OR-14112 @P2 @direction
