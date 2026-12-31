@@ -64,6 +64,11 @@
       "look": "A round wood stands by itself in the open, inside a bank no higher than a knee. A gap in the bank has been worn by a great many feet.",
       "said": "My mother is the third birch on the left. Say good day to her, if you go by."
     },
+    "nave": {
+      "seen": "a door in the end of the glacier",
+      "look": "The glacier ends in a blue wall, as high as a hill. There is a carved arch in the foot of it, and a door. A path has been kept clear to the door.",
+      "said": "Shut the door after you. They cannot feel the cold, but she can."
+    },
     "hold": {
       "seen": "a walled keep on its rise",
       "look": "A walled keep stands on a rise above the fields, smoke at its chimneys and a banner over its gate.",

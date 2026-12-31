@@ -1,0 +1,145 @@
+Module one_light "One light for forty" {
+  Description "Forty people lay down in the ice in a hungry winter, so that the bread would do for their children. They are there yet, and so is the last of the children.".
+  Entity party: group "Your company".
+  Place land "The wild it stands in" is wilderness.
+  Place outside "The door in the ice" is room outdoors.
+  Entity near: group "Somebody of the nearest town".
+
+  // The nave: its rooms and ways are its record's (data/structures/nave.json), which its plan is drawn from. It is gone
+  // through by one light. Carried, it opens the doors of ice, and the lake will not bear it; left upon a hook, it opens
+  // the doors that it shines on, and no more. So what is over the lake is come to by leaving the light where it will do
+  // the most good, and walking away from it in the dark.
+  Place house "the nave in the ice" is site within land.
+
+  // ── The light ──────────────────────────────────────────────────────────────────────────────────────────────────
+  Relation lightHeld(). Relation lightAt(place). Relation spent().
+  Initially Assert lightAt(stair).
+  Action take_stair "Take the lantern down from its hook" at stair {
+    Requires lightAt(stair).
+    Time 1 minutes.
+    On success { Retract lightAt(stair). Assert lightHeld(). }
+    Result "It weighs next to nothing. All the shadows in the nave get up together, and lean the other way.".
+  }
+  Action hang_stair "Hang the lantern on its hook" at stair {
+    Requires lightHeld().
+    Time 1 minutes.
+    On success { Retract lightHeld(). Assert lightAt(stair). }
+    Result "You hang it up by the arch. The flame stands quite straight.".
+  }
+  Action hang_den "Hang the lantern in the great window" at den {
+    Requires lightHeld() and (fed(bear) or not able(bear)).
+    Time 1 minutes.
+    On success { Retract lightHeld(). Assert lightAt(den). }
+    Result "The whole wall takes the light, from the floor to the roof. Away on the other side of it, in the choir, something begins to drip.".
+  }
+  // What lies between the company and the hook: the act over her is an act of the room, and has a row there.
+  Relation under_hook(). Initially Assert under_hook().
+  Rule hook_clear when under_hook() and not able(bear) { Retract under_hook(). }
+  Hazard bear_paw "The white bear's paw" means { Deal (1d8) physical damage to ally unless dexterity save against (13). }
+  Action creep_den "Reach over the bear, and hang the lantern" at den {
+    Requires lightHeld() and under_hook().
+    Time 1 minutes.
+    Resolve check(actor, stealth, dc_fair).
+    On success { Retract lightHeld(). Assert lightAt(den). }
+    Result "You lean out over her, with a hand on the ice. Her breath goes up your sleeve. The hook takes the lantern, and she sighs, and turns her face to it like a cat.".
+    On failure { Retract lightHeld(). Assert lightAt(stair). Retract at(party, den). Assert at(party, boots). Assert strikes(bear_paw, actor). }
+    Otherwise "The lantern knocks against the hook. It is not a loud noise. An eye opens under your arm, and after that there is a great deal of bear. You are among the boots, on your back, and she has not troubled to come after you. The light has gone back to its hook by the arch.".
+  }
+  Action take_den "Take the lantern down from the window" at den {
+    Requires lightAt(den).
+    Time 1 minutes.
+    On success { Retract lightAt(den). Assert lightHeld(). }
+    Result "You lift it down. The wall goes blue again, and then black.".
+  }
+  // It does not leave the ice.
+  Rule goes_back when lightHeld() and at(party, ?p) and not within(?p, house)
+    says "The lantern goes out at the last step. When you look back, it is burning on its hook by the arch, as if nobody had touched it." {
+    Retract lightHeld(). Assert lightAt(stair). }
+
+  // ── The doors of ice, and the lake ─────────────────────────────────────────────────────────────────────────────
+  Query denDoor() means lightHeld() or lightAt(den).
+  Thing den_ice "the ice door behind the boots" on den_door is scenery { State shut blocking "". State run "". }
+  Thing study_ice "the small door in the north end" on study_door is scenery { State shut blocking "". State run "". }
+  Thing south_edge "the south edge of the lake" on south_brink is scenery { State firm "". State soft blocking "". }
+  Thing north_edge "the north edge of the lake" on north_brink is scenery { State firm "". State soft blocking "". }
+  Relation iceDoor(entity). Relation brink(entity).
+  Initially Assert iceDoor(den_ice). Initially Assert iceDoor(study_ice).
+  Initially Assert brink(south_edge). Initially Assert brink(north_edge).
+  Rule runs within house when denDoor() and iceDoor(?d) and state(?d, shut) { Retract state(?d, shut). Assert state(?d, run). }
+  Rule closes within house when not denDoor() and iceDoor(?d) and state(?d, run) { Retract state(?d, run). Assert state(?d, shut). }
+  Rule softens within house when lightHeld() and brink(?b) and state(?b, firm) { Retract state(?b, firm). Assert state(?b, soft). }
+  Rule firms within house when not lightHeld() and brink(?b) and state(?b, soft) { Retract state(?b, soft). Assert state(?b, firm). }
+  Observe den_shut at boots as sign when state(den_ice, shut) "A door of ice stands behind the boots. It has no latch. There is a hollow melted in it, at the height of a lantern.".
+  Observe den_run at boots as sign when state(den_ice, run) "The ice door behind the boots is running with water, and has drawn back to let you by.".
+  Observe study_shut at choir as sign when state(study_ice, shut) "There is a small door of ice in the north end, with a hollow melted in it at the height of a lantern.".
+  Observe study_lit at choir as sign when lightAt(den) "Light is coming through the west wall. It falls across the altar and on to a small door in the north end, and the door has run away in water.".
+  Observe study_run at choir as sign when lightHeld() "The small door in the north end runs away in water as you bring the light to it.".
+  Observe lake_soft at nave as sign when lightHeld() "Where your light falls on the lake, the ice goes grey, and ticks.".
+  Observe lake_soft_north at choir as sign when lightHeld() "Where your light falls on the lake, the ice goes grey, and ticks.".
+  // The other way round, which needs nobody and nothing but the light, and a long time.
+  Thing old_wall "the old ice at the back of the store" on old_ice is scenery { State whole blocking "". State cut "". }
+  Observe old_whole at store as sign when state(old_wall, whole) "There was another door at the back. The glacier has come through it, and stands in the room as far as the second shelf.".
+  Observe old_cut at store as sign when state(old_wall, cut) "A way goes through the old ice at the back, as wide as one person.".
+  Action thaw_through "Hold the lantern to the old ice until it gives" at store {
+    Requires lightHeld() and state(old_wall, whole).
+    Time 4 hours.
+    On success { Retract state(old_wall, whole). Assert state(old_wall, cut). }
+    Result "It goes back from the light a hand's breadth at a time, creaking. There is a glove in it, and further on a psalm-book. By the end you have changed arms more often than you can count, and there is a room on the other side.".
+  }
+  // Over the lake with the light, for whoever will chance it. One who ran out with it before them is there still.
+  Hazard lake_cold "The water of the lake" means { Deal (2d6) cold damage to ally unless constitution save against (13). }
+  Action dash "Run for it, over the lake" at nave {
+    Requires lightHeld() and state(south_edge, soft).
+    Time 1 minutes.
+    Resolve check(actor, tumbling, dc_hard).
+    On success { Retract at(party, nave). Assert at(party, choir). }
+    Result "You run. The ice goes grey behind you, and then beside you, and the last of it is not there when you jump from it. You are lying on your face before the altar, and the lantern is burning in your hand.".
+    On failure { Retract lightHeld(). Assert lightAt(stair). Assert strikes(lake_cold, actor). }
+    Otherwise "The lake lets you in as if it had been water all the time. It is black, and there is no top to it. Then somebody under you sets a hand in the small of your back, and pushes. When you can see again, the lantern is on its hook by the arch.".
+  }
+
+  // ── The rooms ──────────────────────────────────────────────────────────────────────────────────────────────────
+  Observe stair_scene at stair when true "Steps cut in blue ice come down to an arch. A stone saint stands on either side of it, and the cold has worn their faces smooth.".
+  Observe stair_light at stair as sign when lightAt(stair) "One small lantern hangs on a hook by the arch. There is no other light, and it is enough.".
+  Observe nave_scene at nave when true "The nave is so high that it is snowing in here, out of its own roof. Pillars of blue ice go up on either side, and nobody carved them.".
+  Observe lake_scene at lake when not spent() "The floor is a lake, and the ice on it is as clear as a window. Forty people are lying under it in their coats, side by side, with their eyes shut. Their faces have been swept.".
+  Observe lake_boy at lake as fixture when not spent() "A little way off from the others lies a young man in his shirt, with one hand held up.".
+  Observe lake_after at lake when spent() "The floor is a lake. The ice on it has gone white, from wall to wall, and there is nothing to be seen in it.".
+  Observe choir_scene at choir when true "A long white altar stands here, with forty stone cups on it, all upside down.".
+  Observe boots_scene at boots when true "Forty pairs of boots stand along the walls, two and two. Each has been stuffed with straw to keep its shape, and the straw is new.".
+  Observe den_scene at den when true "This was the monks' warm room. The whole of the east wall is clear ice, and you can see the choir through it. There is a hook in the middle.".
+  Observe tomb_scene at tomb when true "Six abbots lie in six blocks of ice, with their hands folded. The seventh block has been cut and squared, and there is nobody in it.".
+  Observe store_scene at store when true "The shelves were scrubbed before they were left. Somebody has ruled a line on the wall for every day until the spring, and drawn a loaf against each.".
+  Observe study_scene at study when true "A monk is sitting at the table with a pen in his hand. Frost has grown all over him, as fine as fur. He might have looked up a moment ago to see who was at the door.".
+  Thing seventh "the seventh block" at tomb {
+    State unread "Something is cut in the end of the seventh block.".
+    State read "The seventh block has a monk's name on it.".
+    Change look "Look at the end of the seventh block" from unread to read.
+  }
+  Entity osk_late: fact "Brother Osk had his own place cut among the abbots. He meant to lie down in it when he had called the others.".
+  Observe osk_learned at tomb of seventh as reading when state(seventh, read) "'OSK. HE WILL COME WHEN HE HAS CALLED THE OTHERS.'" teaches osk_late.
+
+  // ── The bear ───────────────────────────────────────────────────────────────────────────────────────────────────
+  Person bear "the white bear" at den { Role "a white bear as long as a cart, asleep under the window". Species bear. Variant polar_bear. Level 2. Peaceable. Pronouns she. }
+  Relation fed(group).
+  Kind fish_kind "a frozen fish" is gear worth 0 weighing 1 described "A char as long as your forearm, frozen as hard as a stick.".
+  Observe bear_here at den as feature when at(bear, den) and able(bear) and peaceable(bear) and not fed(bear) "A white bear as long as a cart is asleep under the window, just where you would have to stand.".
+  Observe bear_fed at den as feature when at(bear, den) and able(bear) and fed(bear) "The white bear has gone to sleep again by the far wall, with her nose on a fish.".
+  Action feed "Slide the fish across to the bear" at den {
+    Requires holding(actor, fish_kind) and able(bear) and peaceable(bear) and not fed(bear).
+    Time 2 minutes.
+    On success { Spend fish_kind from actor. Assert fed(bear). Retract under_hook(). }
+    Result "Her nose wakes first. She follows it across the floor, with her eyes shut, and lies down round the fish on the other side of the room.".
+  }
+
+  // ── Brother Osk ────────────────────────────────────────────────────────────────────────────────────────────────
+  Thing osk_book "the book under the dead man's hand" at study {
+    State shut "The page that he was writing is under his hand.".
+    State read "The dead man's hand lies beside the book.".
+    Change read "Move his hand, and read the page" from shut to read.
+  }
+  Entity one: fact "The light will wake one of the forty who lie in the ice. While it burns the others sleep. When it has been used they are dead.".
+  Observe one_learned at study of osk_book as reading when state(osk_book, read) "'I have written down their names. I counted the people before I counted the lights. There is one light, and it will wake one. While it burns the rest will sleep, and when it is used they will not be asleep. I have not told them. They were so glad to be of use.' The last line has only two words in it. 'I shall'" teaches one.
+  Kind calling_bell "the bell that was to call them" is treasure worth 90 weighing 1 described "A silver hand-bell with a leather tongue-strap. It was to have been rung in the spring, and the strap has never been undone.".
+  Item bell "the silver hand-bell on the dead man's table" is calling_bell at study.
+}

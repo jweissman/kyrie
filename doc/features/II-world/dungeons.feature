@@ -920,7 +920,9 @@ Feature: Dungeons and sites
       building alike
     Status: open (30 Dec): the stately home stands and is walked (OR-13733). The table is `landStructure` in
       data/generation/tables/places.json, with a temple in the creeks for a shore or a marsh (OR-13735), a forge for a
-      mountain (OR-13736) and a wood in rings for a forest (OR-13737). The ice nave, the pyramid and the works are next; the first temple waits for its
+      mountain (OR-13736), a wood in rings for a forest (OR-13737) and a nave in a glacier for a land of frost (OR-13739).
+      A building is given to one country of a world at most, the countries gone through outward from the first by the
+      seed and the map (test/small/land-structures). The pyramid and the works are next; the first temple waits for its
       three rooms that nobody can reach
     When: gamma, World
 
@@ -954,6 +956,17 @@ Feature: Dungeons and sites
       knee. The tree beside each gap of its rings lets by whoever greets it by its name, and the names are found in the
       wood; its last gap is opened by a green shoot of the ash that was felled there, or is hacked through. One stands in
       a country with a forest
+
+  @OR-13739 @P1
+  Scenario: A temple of a land of frost is gone through by one light
+    Spec: test/one-light.test.ts
+    In: the nave with one light
+    Test: is gone through by where the light is left
+    Sources: OR-13739 (split from OR-13978, 31 December; DR-665)
+    Status: closed (31 Dec): data/structures/nave.json and data/situations/one-light. Carried, the light opens the doors of
+      ice, and the lake in the nave will not bear it; left on a hook, it opens the doors that it shines on. It will wake
+      one of the forty who sleep there, and no more. Two people ask for it who are both right, and nothing puts it
+      right. One stands in a country of frost
 
   @OR-13738 @P2
   Scenario: The act that opens a way from a site's place has a row on the first coming

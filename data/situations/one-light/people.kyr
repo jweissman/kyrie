@@ -1,0 +1,145 @@
+Module one_light "One light for forty" {
+  Entity forty: fact "Forty people of the town lay down in the ice sixty-two years ago, so that the bread would do for their children. They were to be woken in the spring, and nobody has come to do it.".
+  Entity oil_goes: fact "The town sends up a can of oil every month to an old woman who keeps a lantern in the ice.".
+  Initially Assert established(forty). Initially Assert established(oil_goes).
+  Query decided() means spent() or kept() or hidden().
+  Relation kept(). Relation hidden(). Relation told(group).
+
+  // ── The last of the children ───────────────────────────────────────────────────────────────────────────────────
+  Person sunniva "Sunniva Hale" at stair {
+    Role "an old woman with a child's red mitten on a string round her neck". Ancestry human. Background caretaker. Peaceable. Pronouns she. Manner stoic.
+    Greets "An old woman is filling a can from a barrel, and does not spill any. 'You are letting the cold in,' says Sunniva Hale. Then she laughs. 'He used to say that.'".
+    Greets again "Sunniva Hale looks past you at the lantern, and then at you.".
+  }
+  Topic forty_talk with sunniva "Ask Sunniva Hale who lies in the ice" when not decided() once {
+    Says "'Our fathers and mothers,' says Sunniva Hale. 'There was bread until the spring for thirty-one, and there were thirty-one of us, without them. So they lay down. Brother Osk knew how to put people to sleep, as bears do it. He was to call them when the snow went. He walked over to his room to write down the names, and the ice shut behind him. I was ten. I am seventy-two.'".
+    On discuss { Assert knows(actor, osk_shut). }
+  }
+  Entity osk_shut: fact "Brother Osk, who was to call the forty, was shut in his room in the north end of the nave by a door of ice.".
+  Entity marit_lies: fact "Marit Hale lies by the third pillar, with a child's red mitten buttoned to her coat.".
+  Topic mitten_talk with sunniva "Ask Sunniva Hale about the red mitten" when not decided() once {
+    Says "'She has the other one,' says Sunniva Hale. 'It is buttoned to her coat, so that we should know each other. Marit Hale, by the third pillar. She is thirty.' She turns the mitten over. 'I used to be able to hear her voice whenever I liked. I have to be very quiet for it now.'".
+    On discuss { Assert knows(actor, marit_lies). }
+  }
+  Entity rule_of_light: fact "The lantern in the ice opens the doors that it shines on. The lake will not bear anybody who carries it.".
+  Topic light_talk with sunniva "Ask Sunniva Hale about the lantern" when not decided() once {
+    Says "'It is not to go out,' says Sunniva Hale. 'He told me that much. It opens the ice for whoever carries it, but the lake will not have it. My brother ran out with it when he was twenty. The ice let him in like water, and then it was ice again. The light came up by itself.' She wipes the glass with her sleeve. 'It will do as much from a hook as it will from your hand, if it has something to shine on.'".
+    On discuss { Assert knows(actor, rule_of_light). }
+  }
+  Kind oil_can "a can of lamp oil" is gear worth 1 weighing 4 described "A gallon can of clear oil, with a rag round the neck of it.".
+  Topic oil_given with sunniva "Give Sunniva Hale the oil from the town" when holding(actor, oil_can) and not spent() once {
+    Says "She weighs it in her hand. 'That is the seven hundred and forty-first,' says Sunniva Hale. 'I thank them for it every time. I hope that somebody tells them.'".
+    On discuss { Spend oil_can from actor. Increase standingWith(sunniva, actor) by 1. }
+  }
+
+  // ── The man with the broom ─────────────────────────────────────────────────────────────────────────────────────
+  Person jon "Jon Aske" at lake {
+    Role "a man of thirty with a broom, and snow on his shoulders". Ancestry human. Background laborer. Peaceable. Pronouns he. Manner compassionate.
+    Greets "A man with a broom is sweeping the snow off a face in the ice, as you would brush crumbs off a cloth. 'Go round them, if you are going over,' says Jon Aske.".
+    Greets again "Jon Aske leans on his broom.".
+  }
+  // He comes off the ice when he sees the light carried, and goes back to it when the light is on its hook.
+  Rule jon_off when lightHeld() and at(jon, lake) and able(jon) and not spent() { Retract at(jon, lake). Assert at(jon, nave). }
+  Rule jon_on when lightAt(stair) and at(jon, nave) and able(jon) and not at(party, nave) and not spent() { Retract at(jon, nave). Assert at(jon, lake). }
+  Topic sweep_talk with jon "Ask Jon Aske why he sweeps the ice" when not decided() once {
+    Says "'They would be covered by the morning,' says Jon Aske. 'My father did it, and his aunt before him. My great-grandmother is in the second row, next to her husband. Her mouth is open. I have never met her, and I know that she snores.'".
+  }
+  Topic bear_talk with jon "Ask Jon Aske about the bear" when been(actor, den) and able(bear) and not fed(bear) once {
+    Says "'She comes in for the winter,' says Jon Aske. 'She will not hurt you if you do not tread on her. She will do anything for a fish.' He takes one out of his coat, frozen as hard as a stick, and gives it to you as if everybody carried one.".
+    On discuss { Give fish_kind to actor. }
+  }
+
+  // ── One light ──────────────────────────────────────────────────────────────────────────────────────────────────
+  // What the book says can be told to either of them, or to neither. Each has a claim, and neither claim is wrong.
+  Entity sunniva_asks: fact "Sunniva Hale asks for her mother to be woken, whom she has waited for since she was ten.".
+  Entity jon_asks: fact "Jon Aske asks for the light to be left alone, so that the forty go on sleeping.".
+  Topic tell_sunniva with sunniva "Tell Sunniva Hale that the light will wake only one" when knows(actor, one) and not decided() once {
+    Says "She sets the can down. 'One,' says Sunniva Hale. It is some time before she says anything else. 'I have buried the other thirty of us. There is nobody left but me whom any of them ever spoke to. Who would you be keeping them for?' She has the mitten in her fist. 'I have been the eldest since I was ten years old. I should like somebody to tell me that it is time for bed.'".
+    On discuss { Assert told(sunniva). Assert knows(actor, sunniva_asks). }
+  }
+  Topic tell_jon with jon "Tell Jon Aske that the light will wake only one" when knows(actor, one) and not decided() once {
+    Says "'Then leave it where it is,' says Jon Aske. 'They are not dead. On a still night you can hear them breathing, all together. She would have her mother, and I would have thirty-nine to look at. You would have to go round with me, and say to which of them I need not come any more.' He looks along the rows. 'I would say the same if she were mine. I think that I would.'".
+    On discuss { Assert told(jon). Assert knows(actor, jon_asks). }
+  }
+  // Wake her.
+  Person marit "Marit Hale" nowhere {
+    Role "a woman of thirty in a wet coat, with a child's red mitten buttoned to it". Ancestry human. Background laborer. Peaceable. Pronouns she. Manner compassionate.
+    Greets "'You are not from here,' says Marit Hale. She is holding the old woman's hand in both of hers, and rubbing it, as one does with a child who has been out in the snow.".
+    Greets again "Marit Hale smiles at you. She keeps looking at the lake.".
+  }
+  Relation lakeside(place).
+  Initially Assert lakeside(nave). Initially Assert lakeside(choir).
+  Action wake(actor: group, spot: place) "Wake Marit Hale with the light" {
+    Requires at(actor, spot) and lakeside(spot) and lightHeld() and knows(actor, one) and knows(actor, marit_lies) and not decided().
+    Time 10 minutes.
+    On success { Retract lightHeld(). Assert spent(). Retract at(party, spot). Assert at(party, lake). Assert at(marit, lake). }
+    Result "You walk out, and the ice goes grey, and then there is no ice, and you are standing upon water. A woman is coming up through it with her eyes shut. The light goes out in your hand. Then it goes out under the lake, one face after another, all the way to the walls.".
+  }
+  Rule met when spent() and able(sunniva) once
+    says "'Is it the spring?' says Marit Hale. 'Have you seen a girl of ten?' An old woman has come out on to the ice in her slippers. She holds up a red mitten. 'It does not fit me now,' says Sunniva Hale." {
+    Retract at(sunniva, stair). Assert at(sunniva, lake). }
+  Rule warm when spent() and at(marit, lake) and not at(party, lake) { Retract at(marit, lake). Assert at(marit, stair). }
+  Rule warm_too when spent() and at(sunniva, lake) and not at(party, lake) { Retract at(sunniva, lake). Assert at(sunniva, stair). }
+  Topic marit_talk with marit "Ask Marit Hale what she remembers" when true once {
+    Says "'I lay down between the Askes,' says Marit Hale. 'He was telling us a story, to pass the time until we were asleep. There was a man, and he had a pig.' She waits, as if somebody might go on with it. 'I did not hear the end.'".
+  }
+  Topic sunniva_after with sunniva "Ask Sunniva Hale about her mother" when spent() once {
+    Says "'She says that I look tired,' says Sunniva Hale. 'She has told me to sit down.' She is sitting down. She has not taken her eyes off the other woman's face. 'I know what it cost. I shall know it again in the morning. Let me have this evening.'".
+  }
+  Topic jon_after with jon "Ask Jon Aske what he will do" when spent() once {
+    Says "'I was in the second row when it went out,' says Jon Aske. He has laid his broom down very carefully, as if somebody might want it. 'Do not tell me that you are sorry. I dare say she is worth it. I dare say that they all were.'".
+  }
+  // Leave them.
+  Topic keep_talk with sunniva "Tell Sunniva Hale that the light must stay" when told(sunniva) and lightAt(stair) and not decided() once {
+    Says "'For how long?' says Sunniva Hale. You tell her that you do not know. 'No,' she says. 'He did not, either.' She climbs up on the step, and fills the lantern to the brim, and does not spill any. She does not say anything else to you.".
+    On discuss { Assert kept(). }
+  }
+  Action keep_alone "Fill the lantern, and leave it on its hook" at stair {
+    Requires knows(actor, one) and lightAt(stair) and not able(sunniva) and not decided().
+    Time 5 minutes.
+    On success { Assert kept(). }
+    Result "There is oil in the barrel yet. You fill the lantern to the brim. Down in the nave, when you hold your own breath, there is the sound of a great many people breathing.".
+  }
+  Topic jon_kept with jon "Ask Jon Aske what he will do" when kept() once {
+    Says "'Sweep,' says Jon Aske. 'And after her, the lantern. She has been showing me how to trim it. She held my hands, to do it, and hers were shaking. She did not once look round at the lake.' He begins on the first row. 'My girl is four. I bring her on Sundays. I had been wondering what to tell her.'".
+  }
+  // Or do as Osk did.
+  Topic hide_talk with sunniva "Tell Sunniva Hale that the page is past reading" when knows(actor, one) and not told(sunniva) and not told(jon) and lightAt(stair) and not decided() once {
+    Says "'Is it?' says Sunniva Hale. She looks at you for a long time. 'You have a kind face. So had he.' Then she takes up her can again, and goes to see to the lantern. 'Well,' she says, with her back to you. 'It may be a late spring.'".
+    On discuss { Assert hidden(). }
+  }
+
+  // ── What brings a company here, and what comes of it ───────────────────────────────────────────────────────────
+  Topic oil_talk with near "Ask {near} about the can of oil by the door" when knows(actor, forty) and not decided() once {
+    Says "'That is Sunniva's,' says {near}. 'It goes up to the ice on the first of the month, and the lad who takes it has put his back out. Would you?' {near} counts some coins on to the lid of it. 'We have never missed one. It would feel like shutting a door on them.'".
+    On discuss { Give oil_can to actor. Give carriage to actor. }
+  }
+  Kind carriage "the carrier's money" is treasure worth 10 weighing 0 described "A few warm coins, counted out for carrying a can up a hill.".
+  Topic near_spent with near "Tell {near} about the one light" when spent() once {
+    Says "'They came down before you,' says {near}. 'The old one and the young one. The young one was carrying the bag.' {near} looks at the empty hook by the door, and the can under it. 'I do not know what to do with the oil,' says {near}.".
+  }
+  Topic near_kept with near "Tell {near} about the forty in the ice" when kept() once {
+    Says "'So they will not all come home,' says {near}. 'Nor any of them.' {near} fetches a can, and begins to fill it. 'I had not known that I was hoping. You do it without looking. This goes up on the first, then, as it always has.'".
+  }
+  Topic near_hidden with near "Tell {near} that the page is past reading" when hidden() once {
+    Says "'Oh,' says {near}. 'Then we are no further on.' You would have expected {near} to be sorry. 'Well, it leaves the door open,' says {near}, and goes to fill the can.".
+  }
+  Objective go when knows(party, forty) and not been(party, stair) until been(party, stair) toward outside "Find out why the forty in the ice were never woken.".
+  Objective ask when been(party, stair) and not knows(party, osk_shut) and able(sunniva) until knows(party, osk_shut) toward sunniva "Ask the old woman in the ice who lies there.".
+  Objective see when knows(party, osk_shut) and not been(party, lake) and not been(party, study) until been(party, lake) toward lake "See the forty, where they lie under the lake.".
+  Objective bear_aim when been(party, den) and able(bear) and peaceable(bear) and not fed(bear) and not lightAt(den) and not been(party, study) and not holding(party, fish_kind) and able(jon) until holding(party, fish_kind) toward jon "Ask the man with the broom about the white bear.".
+  Objective reach when knows(party, osk_shut) and been(party, lake) and not been(party, study) until been(party, study) toward study "Come to Brother Osk's room, over the lake.".
+  Objective learn when been(party, study) and not knows(party, one) until knows(party, one) toward study "Read what Brother Osk was writing.".
+  Objective choose when knows(party, one) and not decided() until decided() toward stair "Settle what is to be done with the one light.".
+  Milestone light_settled "settled what was to be done with one light" worth 100 when decided().
+  Goal decided().
+  // Heard of in the next town, as it ended.
+  Entity one_woken: fact "One of the forty who lay down in the ice has been woken, and has gone home with her daughter, who is seventy-two. The other thirty-nine are dead.".
+  Entity all_kept: fact "The forty in the ice can never all be woken. Their light is to be kept burning, so that they may go on sleeping.".
+  Entity still_waiting: fact "A company has been in to Brother Osk's room in the ice, and says that his book cannot be read. They are still waiting there for the spring.".
+  Entity sunniva_down: fact "Somebody has killed Sunniva Hale, who kept the lantern in the ice for sixty-two years.".
+  Rule one_woken_out when spent() { Assert noised(one_woken, outside, inn_talk). Assert ownWords(near, one_woken). }
+  Rule all_kept_out when kept() { Assert noised(all_kept, outside, inn_talk). Assert ownWords(near, all_kept). }
+  Rule still_waiting_out when hidden() { Assert noised(still_waiting, outside, inn_talk). Assert ownWords(near, still_waiting). }
+  Rule sunniva_down_out when dead(sunniva) { Assert noised(sunniva_down, outside, inn_talk). }
+}

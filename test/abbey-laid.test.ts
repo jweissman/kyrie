@@ -56,7 +56,8 @@ class Laid {
 
 describe('an abbey that a country lays', () => {
   it('is no part of the world until its gate is come to, and is then gone through as it is drawn', async () => {
-    const { s, site } = await Laid.start('oak');
+    // A seed whose first country, of the two buildings of the forest, has this one (RegionStructures).
+    const { s, site } = await Laid.start('holly');
     expect(Laid.records(s)).toEqual([]);
     // Come to by the last of the roads to it: how far off it lies is no matter here.
     GeneratedWorld.put(s, GeneratedWorld.path(s, site).at(-2)![1].replace('region__', ''));

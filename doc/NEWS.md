@@ -306,6 +306,9 @@ All of it, batch by batch, is in [the news of r5](architecture/mission-22/beta/n
 - **A wood where a tree is planted for each of the dead** (OR-13737, DR-665): in a forest country, three rings with no wall
   higher than a knee, gone through by finding out whose tree stands at each gap. Someone in the town may ask a company to
   take a father there, in a pot.
+- **A nave in a glacier, and one light to go through it by** (OR-13739, DR-665): in a country of frost, forty people lie
+  asleep under a lake, and the light that opens the ice will wake one of them. A company settles what is done with it, and
+  is not thanked for it. And no building stands in two countries of a world.
 
 ## After that
 

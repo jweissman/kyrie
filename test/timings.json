@@ -3220,6 +3220,7 @@
     "test/abbeys-stood.test.ts": 28400,
     "test/story-on-the-way.test.ts": 3600,
     "test/named-wood.test.ts": 5000,
-    "test/abbey-laid.test.ts": 9900
+    "test/abbey-laid.test.ts": 9900,
+    "test/one-light.test.ts": 4500
   }
 }

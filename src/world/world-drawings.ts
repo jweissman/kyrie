@@ -79,7 +79,8 @@ export class WorldDrawings {
     const library = await WorldAssembler.library(base, ask.library ?? 'data/scenarios/library.json');
     const heralds = await WorldAssembler.heralds(base, region, seed);
     const all = await WorldAssembler.library(base, WorldAssembler.standing);
-    const standing = [...all, ...await RegionStructures.of(region, base)]
+    const standing = [...all, ...await RegionStructures.of(region, base,
+      { seed, x: 0, y: 0, first: region.terrain })]
       .filter(e => (ask.standing ?? StrategicAtlas.standing(region) ?? [e.manifest.id]).includes(e.manifest.id));
     const { context, eligibility, placements } = WorldAssembler.settle(region, library, { seed, rid: RegionWriter.id,
       heralds, standing, ...StrategicAtlas.settling(region, ask), ...ask.chosen ? { chosen: ask.chosen } : {} });

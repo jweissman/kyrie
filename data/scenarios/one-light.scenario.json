@@ -1,0 +1,48 @@
+{
+  "version": 1,
+  "id": "one-light",
+  "name": "One light for forty",
+  "kind": "adventure",
+  "instances": 1,
+  "places": {
+    "nave": {
+      "site": [
+        "nave"
+      ]
+    },
+    "town": {
+      "settlement": "near:nave"
+    }
+  },
+  "modules": [
+    {
+      "id": "nave",
+      "bundle": "../situations/one-light/module.json",
+      "imports": {
+        "party": "@party",
+        "land": "@nave.land",
+        "outside": "@nave",
+        "near": "@town.innkeeper"
+      }
+    }
+  ],
+  "hooks": [
+    {
+      "fact": "nave.forty",
+      "topic": "the forty who lay down in the ice",
+      "channels": [
+        "tavern",
+        "temple"
+      ]
+    },
+    {
+      "fact": "nave.oil_goes",
+      "topic": "the oil that goes up to the ice",
+      "channels": [
+        "market",
+        "road"
+      ]
+    }
+  ],
+  "lazy": true
+}
