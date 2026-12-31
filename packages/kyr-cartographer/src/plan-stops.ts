@@ -30,7 +30,9 @@ export class PlanStops {
     private readonly stops: NonNullable<StopsAsked['stops']>) {
     const { open, wide, tall } = new Sheet(plan, fine, { left: 0, top: 0, across: plan.width, down: plan.height });
     this.wide = wide; this.tall = tall;
-    this.step = Uint8Array.from(open.at, v => v > 0.5 ? 0 : 1); this.bolt = this.step.slice();
+    this.step = Uint8Array.from(open.at, v => v > 0.5 ? 0 : 1);
+    // With no walls, what is about a floor is lower than it is, and a bolt goes over.
+    this.bolt = plan.shapes?.wall === 0 ? new Uint8Array(wide * tall) : this.step.slice();
     for (const { square } of plan.doors.filter(d => d.shut)) {
       this.box([square % plan.width, Math.floor(square / plan.width), 1, 1], 'both');
     }
@@ -40,8 +42,8 @@ export class PlanStops {
         for (let s = from; s < to; s++) { if (this.step[s]) { this.bolt[s] = 0; } }
       });
     }
-    // A pier that stands up out of a well stops a bolt as any other.
-    for (const line of plan.rooms.flatMap(r => r.wells ? r.piers ?? [] : [])) {
+    // A pier stops a bolt wherever it stands.
+    for (const line of plan.rooms.flatMap(r => r.piers ?? [])) {
       Scan.each(line.map(([x, y]): Point => [x * fine, y * fine]), [wide, tall], (from, to) => { this.bolt.fill(1, from, to); });
     }
     this.lying(plan.shapes?.marks ?? []);

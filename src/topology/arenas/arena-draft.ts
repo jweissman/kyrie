@@ -57,6 +57,21 @@ export class ArenaDraft {
     this.fixtures.push({ kind, room, at: [x, y, w, h], facing });
     return this;
   }
+  // A thing over every square of a pattern that is told row by row, in as few and as large boxes as will do.
+  strewn(kind: StructureThing, rows: readonly (readonly boolean[])[], [left, top]: Point): this {
+    const done = rows.map(row => row.map(on => !on));
+    for (const [y, row] of done.entries()) {
+      for (let x = 0; x < row.length; x++) {
+        if (row[x]) { continue; }
+        let [w, h] = [1, 1];
+        while (row[x + w] === false) { w++; }
+        while (done[y + h]?.slice(x, x + w).every(had => !had)) { h++; }
+        for (let j = y; j < y + h; j++) { done[j]!.fill(true, x, x + w); }
+        this.thing(kind, [left + x, top + y], { size: [w, h] });
+      }
+    }
+    return this;
+  }
   // What stands about it where nobody goes, to be seen and no more.
   beyond(kind: StructureThing, [x, y]: Point, [w, h]: Point = [1, 1]): this {
     this.fixtures.push({ kind, at: [x, y, w, h], facing: 1 });
@@ -79,12 +94,12 @@ export class ArenaDraft {
   }
   // Where foes come up onto it out of what is about it, with no wall there: over its edge, going that way.
   landing([x, y]: Point, facing: Side): this { this.spawns.push({ at: [x, y], facing }); return this; }
-  done({ kind, name, asks, start }: Pick<Arena, 'kind' | 'name' | 'asks' | 'start'>,
+  done({ kind, name, asks, start, stops }: Pick<Arena, 'kind' | 'name' | 'asks' | 'start' | 'stops'>,
     { made = 'built', ...look }: Look): Arena {
     const rooms = this.rooms.map((r): StructureRoom =>
       ({ ...r, ...this.piers.has(r.id) && { piers: this.piers.get(r.id)! } }));
     const { key, size, spawns, ways, marks, fixtures } = this;
     const record = { id: kind, kind, principle: asks, made, size, ...look, rooms, ways, marks, fixtures };
-    return { key, kind, name, asks, start, spawns, record };
+    return { key, kind, name, asks, start, spawns, record, ...stops && { stops } };
   }
 }
