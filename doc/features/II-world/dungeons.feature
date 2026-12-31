@@ -1459,7 +1459,7 @@ Feature: Dungeons and sites
       shelf answers the same in every client and after a reload; nothing is drawn for what is not looked at; two libraries of
       different ages hold different books; one book taken up is carried off and is gone from its shelf, with nothing else on the
       floor moved; a card promises no find
-    Status: open (31 Dec)
+    Status: open (31 Dec): the described card is OR-14121's; left are the card on the page (OR-14119), and told and taken up
     When: M22-gamma, World
 
   @OR-14146 @P2 @requirement
@@ -1519,6 +1519,18 @@ Feature: Dungeons and sites
       something to do, give way, and look round at whoever comes near; still where less motion is asked for, but for walking
     Status: open (31 Dec)
     When: M22-gamma, Game, after OR-14145
+
+  @OR-14121 @P2 @requirement
+  Scenario: A shelf, a crate and a tomb say what they hold, by the name each has
+    How: Contents.of (src/world/contents.ts) takes the thing's name, kind, room, use, age and theme as plain values, and
+      answers from Deem's tables (data/generation/scenes/contents.json) by that name, with no world and nothing kept
+    Spec: test/contents.test.ts
+    In: what a thing holds that the map drew for itself
+    Test: is the same for the same thing whenever it is asked, and another for the shelf beside it
+    Test: is fitted to its age: two libraries of different ages hold different books
+    Test: is whole sentences with every name set in, no title twice on a shelf, and no find promised
+    Test: is nothing for a kind that the world has no answer for yet
+    Status: closed (31 Dec, shelf-1231)
 
   @OR-14116 @P2 @requirement
   Scenario: A dozen great arenas, each playing unlike the others
