@@ -52,8 +52,9 @@ export interface BundleRequest {
   // whole: the whole of which the module it is under is the head (AdventureHeads), compiled as itself, with no
   // header, completing what the head declared (ModuleInstallations.completes); head: an adventure's head, standing for
   // its whole until the whole joins it.
+  // lean: compiled against no more of its host than it names (LentNames).
   // heads: the requests of many heads, installed at once as one (HeadDrafts), each an installation by its own.
-  under?: string; whole?: true; head?: true; heads?: readonly BundleRequest[];
+  under?: string; whole?: true; lean?: true; head?: true; heads?: readonly BundleRequest[];
   // The company chosen for the one that declares the company (CompanyChoices), where a campaign assembles it.
   chosen?: import('../content').CreatureGenerationContext[];
 }
@@ -455,7 +456,7 @@ export class ModuleBundle {
     ModuleBundle.catalogs([vocabulary, options.vocabulary], [combined.catalog, composed.catalog]);
     let draft: ModuleDraft, imports: Record<string, string>;
     const rolled = { n: 0 }, header = host && !request.whole ? ModuleExtension.header(host.module, host.record.id,
-      composed, { rules: combined, globals: bound.globals ?? [] }) : undefined;
+      composed, { rules: combined, globals: bound.globals ?? [], ...request.lean ? { lean: true } : {} }) : undefined;
     try {
       const instance = ModuleAssembly.compose(header?.module ?? composed, combined, generated,
         { seed, kinds: options.kinds, vocabulary, rolled, ...header ? { declared: header.declared } : {},
@@ -467,7 +468,7 @@ export class ModuleBundle {
       // What its stagings are bound to is exported for them, a relation bound as a role among it (KX-03).
       const exports = StagedSituations.exports(ModuleExports.locals(manifest.exports), staged);
       draft = new ModuleNamespace(instance, combined, { id, seed, imports,
-        globals: bound.globals ?? [], exports, kinds: options.kinds }).draft();
+        globals: bound.globals ?? [], exports, kinds: options.kinds, lent: header?.lent }).draft();
       ModuleExtension.drafted(draft, { host, rolled: rolled.n, compiled: instance.module, own: composed, request });
       ModuleSymbols.prepare(draft, { id: draft.id, context: vocabulary, imports, source, module: instance.module,
         requested: request.imports, exports: { ...exports, ...manifest.exports }, installed: options.installed,

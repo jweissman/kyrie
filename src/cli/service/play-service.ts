@@ -5,25 +5,26 @@ import { PlaySession } from '../../session/play-session';
 import { NodeBundleSource } from '../../campaign/node-bundle-source';
 import { CountryCache } from '../../campaign/country-cache';
 import { DrawnWorld } from '../../composition/drawn-world';
+import type { CountryDesign } from '../../world/country-design';
 import { AutoPlayer, type PolicyName } from '../../autoplay/player';
 import { Draw } from '../../autoplay/draw';
 import { AutoplayRun } from '../../autoplay/run';
 import { PlayInquiry } from './play-inquiry';
 import { PlaySetup } from './play-setup';
-import { PlaySituation } from './play-situation';
-import { PlayCountry } from './play-country';
+import { PlayBooks } from './play-books';
+import { PlayPlan } from './play-plan';
 import { PlayCatalog } from './play-catalog';
 import { PlayExtras } from './play-extras';
 import { PlayAdjudication } from './play-adjudication';
 import { PlayRuling } from './play-ruling';
 import { PlayDesk } from './play-desk';
-import { RulingVet } from './play-ruling-vet';
 import { PlayRecord } from './play-record';
 import { PlayNarration } from './play-narration';
 import { PlayPursuit } from './play-pursuit';
 import { PlayRegistry } from './play-registry';
 import { PlayHandbook } from './play-handbook';
 import { PlayRooms } from './play-rooms';
+import { RoomOpening } from './room-opening';
 import { PlayTrace } from './play-trace';
 import { FileSessionRepository, type Suggestion, type SessionRepository, type StoredSession,
   type ServiceReceipt } from './session-repository';
@@ -62,8 +63,8 @@ export class PlayService {
     if (operation === 'catalog') { return this.catalog(input); }
     if (operation === 'create_character') { return PlaySetup.create(input); }
     if (operation === 'creation_flow') { return PlaySetup.flow(input); }
-    if (operation === 'draw_situation') { return PlaySituation.draw(input); }
-    if (operation === 'draw_country') { return PlayCountry.draw(input); }
+    if (operation === 'plan_story') { return PlayPlan.read(input); }
+    if (operation === 'study' && input.sessionId === undefined) { return this.study(input); }
     if (operation === 'info' && input.sessionId === undefined) { return PlayHandbook.info(this.required(input, 'id')); }
     if (operation === 'list_sessions') {
       return { sessions: (await this.repository.list())
@@ -93,15 +94,11 @@ export class PlayService {
     const live = this.load(stored, across), { current, runner } = live, revision = this.revision(stored);
     const at = { sessionId: id, revision, pending: runner.session.acting };
     switch (operation) {
-      case 'propose_adjudication': {
+      case 'propose_ruling': {
         const { terms, proposalId } = await PlayAdjudication.prepare(live, input);
         return { terms, proposalId, status: 'proposed' };
       }
-      case 'propose_ruling': {
-        const { terms, proposalId } = await PlayAdjudication.prepareRuling(live, input);
-        return { terms, proposalId, status: 'proposed' };
-      }
-      case 'adjudicate': case 'rule': return this.mutate(live, { operation, input }, access);
+      case 'rule': return this.mutate(live, { operation, input }, access);
       case 'autoplay': return this.autoplay(live, input, access);
       case 'pursue': return this.pursue(live, input, access);
       case 'resume_session': if (across) { await this.persist(live); } return this.summary(live);
@@ -113,6 +110,7 @@ export class PlayService {
       case 'focus': return this.focus(live, input);
       case 'suggestions': return { ...at, suggestions: stored.suggestions?.filter(s => s.revision === revision) ?? [] };
       case 'suggest': case 'command': return this.mutate(live, { operation, input }, access);
+      case 'study': return this.study(input, live);
       case 'info': case 'inspect': return this.info(live, input, operation === 'inspect' || input.scope === 'dm');
       case 'checkpoint': {
         if (runner.session.acting) { throw new Error('Checkpoint only between campaign commands'); }
@@ -126,16 +124,22 @@ export class PlayService {
   capabilities(access: ServiceAccess = { role: 'player' }, schemas = false) {
     return { version: 1, operations: PlayRegistry.for(access).map(c => c.name), access, build: PlayRecord.build(),
       ...schemas ? { schemas: PlayRegistry.schemas(access) } : {},
-      available: ['authored company or explicit party', 'seeded character drafts', 'shared company commands',
+      available: ['one life in a drawn country', 'seeded character drafts', 'shared company commands',
         'room suggestions are untrusted player text', 'read-only focus', 'canonical receipts and teleplay',
-        'Merrow relief setup and surety adjudication', 'rulings on attempts in Mercy phrases',
-        'DM relation views and capped autoplay', 'a generated country designed (draw_country)'],
-      design: PlayCountry.design(),
+        'rulings on attempts in Mercy phrases',
+        'DM relation views and capped autoplay', 'five books to study, and a story planned before play'],
+      ...access.role === 'dm' ? { books: PlayBooks.shelf } : {},
       unsupported: ['separate character controllers', 'a country designed past its choices', 'arbitrary scenario particulars',
         'general NPC command authority', 'free Kyr in a ruling', 'raw fact mutation', 'mid-command checkpointing'],
-      narration: PlayNarration.all(),
-      ...access.role === 'dm' ? { adjudication: { phrases: PlayRuling.vocabulary(), refused: PlayRuling.refused,
-        open: RulingVet.open, caps: RulingVet.caps } } : {} };
+      narration: PlayNarration.all(), };
+  }
+  // The Kingdom is of the country a room is in, or of one planned; the other books are the same for every table.
+  private async study({ book, seed, country }: Input, room?: LiveSession) {
+    if (book !== 'kingdom') { return { book, text: PlayBooks.text(book as Parameters<typeof PlayBooks.text>[0]) }; }
+    const world = room ? room.stored.manifest.world : this.text(seed);
+    if (!world) { throw new Error(room ? 'No book is kept of an authored campaign' : 'Which kingdom? Give a sessionId, or plan_story\'s seed and country'); }
+    const design = room ? room.stored.checkpoint.transcript.drawn?.country : country as CountryDesign | undefined;
+    return { book, text: await PlayPlan.kingdom(world, design) };
   }
   catalog(input: Input = {}) { return PlayCatalog.read(input); }
   private async start(id: string, input: Input, access: ServiceAccess) {
@@ -151,16 +155,8 @@ export class PlayService {
       .filter(s => this.current(s.build) && PlayRooms.visible(access, s.owner));
     if (held.length >= this.limit) { throw new Error('Session limit reached'); }
     this.capacity();
-    const { session, manifest, setup, prepared } = await PlaySetup.begin(input, this.countries);
-    manifest.build = PlayRecord.build();
-    const runner = new Runner(session), current = runner.said(), now = new Date().toISOString();
-    const stored: StoredSession = { version: 1, id, ...PlayRooms.owned(access), createdAt: now, updatedAt: now,
-      manifest, startKey: this.key(input),
-      country: await this.repository.country?.(prepared), checkpoint: session.checkpoint(true), setup,
-      settled: session.campaign.settled,
-      opening: PlayRecord.opening(current, runner), receipts: [], requests: {} };
-    const live = { stored, runner, current };
-    await this.repository.write(stored);
+    const live = await RoomOpening.write(id, await PlaySetup.begin(input, this.countries), this.repository,
+      { ...PlayRooms.owned(access), startKey: this.key(input) });
     this.live.set(id, live);
     return this.summary(live);
   }
@@ -188,7 +184,6 @@ export class PlayService {
     if (runner.session.acting) { throw new Error('Finish the fight before inspecting the scene'); }
     const campaign = runner.session.campaign;
     if (dm && input.view !== undefined) {
-      if (input.view === 'situation') { return { scope: 'dm', situation: stored.setup ?? null }; }
       return { sessionId: stored.id, revision: this.revision(stored), scope: 'dm', ...PlayInquiry.read(campaign, input) };
     }
     const id = this.required(input, 'id');
@@ -214,9 +209,7 @@ export class PlayService {
     }
     const before = this.revision(stored);
     if (input.expectedRevision !== before) { throw new Error(`Revision conflict: current ${before}`); }
-    if (operation === 'adjudicate' || operation === 'rule') {
-      return this.adjudicate(live, input, { fingerprint, by, before, ruling: operation === 'rule' });
-    }
+    if (operation === 'rule') { return this.rule(live, input, { fingerprint, by, before }); }
     const command = operation === 'command' || input.actionId !== undefined ? this.required(input, 'actionId') : '';
     if (command && !runner.choices(current).some(a => (a.does ?? a.id) === command)) {
       throw new Error('Action not offered. Read available_actions.');
@@ -247,12 +240,9 @@ export class PlayService {
       throw error;
     }
   }
-  private async adjudicate(live: LiveSession, input: Input,
-    call: { fingerprint: string; by: string; before: number; ruling: boolean }) {
-    const { proposalId, requestId, ...proposal } = (call.ruling ? PlayRuling.resolution : PlayAdjudication.resolution)
-      .parse(input);
-    const prepared = call.ruling ? await PlayAdjudication.prepareRuling(live, proposal)
-      : await PlayAdjudication.prepare(live, proposal);
+  private async rule(live: LiveSession, input: Input, call: { fingerprint: string; by: string; before: number }) {
+    const { proposalId, requestId, ...proposal } = PlayRuling.resolution.parse(input);
+    const prepared = await PlayAdjudication.prepare(live, proposal);
     if (prepared.proposalId !== proposalId) { throw new Error('Adjudication terms changed'); }
     const { terms, staged } = prepared;
     staged.stored = { ...live.stored, requests: { ...live.stored.requests }, receipts: [...live.stored.receipts] };
@@ -271,7 +261,7 @@ export class PlayService {
     stored.receipts.push(receipt);
     const response = { sessionId: stored.id, revision: receipt.revisionAfter, receipt: PlayRecord.player(receipt),
       observation: PlayRecord.observation(output, runner), pending: session.acting };
-    stored.requests['id:' + requestId] = { operation: take.adjudication ? 'adjudicate' : 'command', fingerprint, response };
+    stored.requests['id:' + requestId] = { operation: take.adjudication ? 'rule' : 'command', fingerprint, response };
     if (!session.acting) { await this.persist(live); }
     return response;
   }

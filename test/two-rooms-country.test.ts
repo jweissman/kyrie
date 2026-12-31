@@ -121,10 +121,11 @@ describe('a country designed for a room', () => {
   it('is drawn as said, begun as previewed and kept', async () => {
     const rooms = new CountryRooms(), call = (operation: string, input: Record<string, unknown>) =>
       rooms.service.call({ operation, input }, { role: 'dm' }) as Promise<Record<string, unknown>>;
-    const preview = await call('draw_country', { seed: 's0', country });
+    const planned = await call('plan_story', { seed: 's0', country }), preview = planned.country as Record<string, unknown>;
+    expect(planned.start).toEqual({ world: 's0', country });
     expect(preview).toMatchObject({ terrain: 'marsh', people: 'dwarf', faith: 'death' });
-    expect(preview.adventures).toEqual(expect.arrayContaining(country.adventures));
-    const [origin] = preview.origins as { id: string; choice: string }[];
+    expect((preview.adventures as { id: string }[]).map(a => a.id)).toEqual(expect.arrayContaining(country.adventures));
+    const [origin] = planned.origins as { id: string; choice: string }[];
     expect(origin!.choice).not.toContain('{');
     const begun = await call('start_session', { sessionId: 'd', world: 's0', country, origin: origin!.id,
       opening: 'none', character: { name: 'Wren', calling: 'warrior' } });
@@ -135,12 +136,12 @@ describe('a country designed for a room', () => {
     const kept = await rooms.kept('d'), world = PlaySession.resume(kept).campaign.world;
     expect(kept.transcript.drawn?.country).toEqual(country);
     expect(world.one('terrain', 'region__region')).toEndWith('marsh');
-    await expect(call('draw_country', { seed: 's0', country: { people: 'gnome' } })).rejects.toThrow(/people/);
+    await expect(call('start_session', { sessionId: 'h', world: 's0', character: { name: 'Wren', calling: 'warrior' },
+      country: { people: 'gnome' } })).rejects.toThrow(/people/);
     await expect(call('start_session', { sessionId: 'g', world: 's0', character: { name: 'Wren', calling: 'warrior' },
       country: { terrain: 'marsh', adventures: ['brood-hollow'] } })).rejects.toThrow('brood-hollow wants terrain');
     await expect(call('start_session', { sessionId: 'f', world: 's0', opening: 'cellar',
       character: { name: 'Wren', calling: 'warrior' } })).rejects.toThrow(/opening/);
-    await expect(call('start_session', { sessionId: 'e', campaign: 'the-long-man',
-      country })).rejects.toThrow(/generated options/);
+    await expect(call('start_session', { sessionId: 'e', world: 's0', country })).rejects.toThrow('Say who is played');
   }, 120000);
 });

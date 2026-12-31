@@ -1,7 +1,7 @@
 import { afterAll, beforeAll, describe, expect, it } from 'bun:test';
 import { createHash } from 'node:crypto';
-import { PlaySituation } from '../src/cli/service/play-situation';
 import type { StoredSession } from '../src/cli/service/session-repository';
+import { AuthoredRoom } from './support/authored-room';
 import { ShelvedRooms } from './support/shelved-rooms';
 
 // A play service's rooms on the disk (OR-7740): the country they were opened in kept once beside them, by what is in
@@ -36,21 +36,25 @@ describe('the files of a play service\'s rooms', () => {
     expect(shelf.text('a.json').length * 4).toBeLessThan(shelf.text(country).length);
     expect(JSON.stringify((await shelf.repository.read('a'))!.checkpoint)).toBe(rooms.live('a'));
   }, 30000);
-  it('have what their host set up in them as their own, one country beside them all', async () => {
-    const rooms = new ShelvedRooms(), { shelf } = rooms, relief = { id: 'merrow_relief', pressure: 'lean' };
-    const setups = { a: { situation: { ...relief, need: 'bread', deadline: 'ten' } },
-      b: { situation: { ...relief, need: 'wages', deadline: 'noon' } }, c: {} };
-    for (const [sessionId, setup] of Object.entries(setups)) {
-      await rooms.call('start_session', { sessionId, seed: 'rain', campaign: PlaySituation.campaign, ...setup });
+  it('have what their narrator ruled in them as their own, one country beside them all', async () => {
+    const rooms = new ShelvedRooms(), { shelf } = rooms;
+    for (const sessionId of ['a', 'b', 'c']) {
+      await AuthoredRoom.open(rooms.service, sessionId, { campaign: manifest });
+    }
+    const asked = { a: 'I sing on the road for a copper', b: 'I beg at the roadside' };
+    for (const [sessionId, intent] of Object.entries(asked)) {
+      const ruling = { sessionId, expectedRevision: 0, actor: 'party', label: intent, intent, reason: 'people pass',
+        minutes: 10, skill: 'persuasion', difficulty: 'dc_fair', success: ['+2 gold'], result: 'Two coppers.',
+        otherwise: 'Nobody spares a thing.' };
+      const { proposalId } = await rooms.call('propose_ruling', ruling) as { proposalId: string };
+      await rooms.call('rule', { ...ruling, proposalId, requestId: 'coppers' });
     }
     expect(shelf.files).toEqual(['a.json', 'b.json', 'c.json', shelf.countries[0]!, ...shelf.installed]);
     expect(shelf.installed.map(f => f.slice(0, 11))).toEqual(['installed/a', 'installed/b']);
-    expect(shelf.files.map(f => /reliefAsked/.test(shelf.text(f)))).toEqual([false, false, false, false, true, true]);
+    expect(shelf.files.map(f => /"name":"I (sing|beg)/.test(shelf.text(f))))
+      .toEqual([false, false, false, false, true, true]);
     rooms.again();
-    const drawn = await Promise.all(Object.keys(setups).map(sessionId =>
-      rooms.call('inspect', { sessionId, view: 'situation' }) as Promise<{ situation: unknown }>));
-    expect(drawn.map(d => d.situation)).toEqual([expect.objectContaining({ need: 'bread' }),
-      expect.objectContaining({ need: 'wages' }), null]);
+    expect(await Promise.all(['a', 'b', 'c'].map(id => rooms.revision(id)))).toEqual([1, 1, 0]);
   }, 30000);
   it('open with the very country they name or not at all, and none is made in its place', async () => {
     const rooms = new ShelvedRooms(), { shelf } = rooms;
@@ -60,7 +64,7 @@ describe('the files of a play service\'s rooms', () => {
     const refused = async (why: string) => {
       const files = shelf.files;
       rooms.again();
-      for (const [operation, input] of [['resume_session', {}], ['start_session', { campaign: manifest }]] as const) {
+      for (const [operation, input] of [['resume_session', {}], ['start_session', { character: { calling: 'warrior' } }]] as const) {
         await expect(rooms.call(operation, { sessionId: 'a', ...input })).rejects.toThrow(
           `This room cannot be opened: the country ${why}. Nothing of it was read.`);
       }

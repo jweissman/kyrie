@@ -3,6 +3,7 @@ import type { ModuleDraft } from './module-namespace';
 import type { BundleRequest } from './module-bundle';
 import type { InstalledModule } from './definition';
 import { HostNames } from './host-names';
+import { LentNames } from './lent-names';
 
 // A module installed as a part of another already installed (a request `under` it): compiled against its host's
 // declarations, named under the host's namespace and drawn on the host's random identity, so that every id it
@@ -49,8 +50,13 @@ export class ModuleExtension {
   // rules declare, which the extension has of its own (named as the host's is); nor anyone else's (another
   // installation's, the canon's), which the host's own files did not have to be compiled with.
   // globals: what the extension names by the world's own names (party), which it is given where it declares none.
-  static header(host: Module, scope: string, own: Module, at: { rules: Module; globals: readonly string[] }):
-    { module: Module; declared: string[] } {
+  // lean: only what it names, and what that needs, the world's among it (LentNames).
+  static header(host: Module, scope: string, own: Module, at: { rules: Module; globals: readonly string[];
+    lean?: true }): { module: Module; declared: string[]; lent?: ReadonlySet<string> } {
+    if (at.lean) {
+      const { lists, lent } = LentNames.header(host, scope, own, at);
+      return { module: this.under(lists, own), declared: lists.entities.map(e => e.id), lent };
+    }
     // An entity may share a name with a relation. Merrow's galleries are "inside", also the
     // belongings relation. Dropping that place from the header left every room without its parent.
     const local = new HostNames(scope), apart = new Set([...this.names(at.rules), ...this.names(own)]);
@@ -59,9 +65,12 @@ export class ModuleExtension {
     const header = local.of({ kinds: this.ours(host.kinds, taken, k => k),
       entities: this.ours(host.entities, entities, e => e.id), relations: this.ours(host.relations, taken, f => f.name),
       measures: this.ours(host.measures, taken, f => f.name), queries: this.ours(host.queries, taken, q => q.name) });
-    return { module: { ...own, kinds: [...header.kinds, ...own.kinds], entities: [...header.entities, ...own.entities],
+    return { module: this.under(header, own), declared: header.entities.map(e => e.id) };
+  }
+  private static under(header: Pick<Module, 'kinds' | 'entities' | 'relations' | 'measures' | 'queries'>, own: Module): Module {
+    return { ...own, kinds: [...header.kinds, ...own.kinds], entities: [...header.entities, ...own.entities],
       relations: [...header.relations, ...own.relations], measures: [...header.measures, ...own.measures],
-      queries: [...header.queries, ...own.queries] }, declared: header.entities.map(e => e.id) };
+      queries: [...header.queries, ...own.queries] };
   }
   private static names(m: Module): string[] {
     return [...m.kinds, ...[...m.relations, ...m.measures, ...m.queries].map(f => f.name)];

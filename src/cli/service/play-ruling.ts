@@ -5,6 +5,8 @@ import { SceneTexts } from '../scene-texts';
 import { NodeBundleSource } from '../../campaign/node-bundle-source';
 import type { Entity } from 'kyr-lang';
 import type { CheckTerms } from './play-ruling-check';
+import { RulingNames } from './play-ruling-names';
+import { RulingVet } from './play-ruling-vet';
 
 // What a narrator may rule, on a player's explicit attempt the world does not offer (DR-471): a one-action extension
 // of the place's own module, its effects the authors' Mercy phrases (data/rules/scene.mercy) or single Kyr changes of
@@ -28,6 +30,8 @@ export interface Degree { says: string; effects: string[] }
 export interface Later { hours: number; on: 'success' | 'failure' | 'either'; says: string; effects: string[] }
 export interface RulingPlace {
   host: string; hostName: string; here: string; entities: readonly Entity[]; check?: CheckTerms | undefined;
+  // Whether something is where the company stands: what is of another module's is named only there.
+  present?: ReadonlySet<string> | undefined;
 }
 type Proposed = z.infer<typeof PlayRuling.proposal>;
 interface Read { statements: string[]; needs?: string }
@@ -94,7 +98,7 @@ export class PlayRuling {
     const lost = failure.map(p => this.read(p, place, library));
     // Who resists it must be here for it, as whoever it is with.
     const said = proposal.with ?? place.check?.against?.id;
-    const present = said === undefined ? undefined : this.entity(said, place);
+    const present = said === undefined ? undefined : RulingNames.find({ said, somebody: true }, place);
     if (said !== undefined && !present) { throw new Error(`No one here is called "${said}"`); }
     if (place.check?.against && present !== place.check.against.id) {
       throw new Error('Who resists it is who it is with: name them once, as against');
@@ -103,7 +107,8 @@ export class PlayRuling {
       .slice(0, 12);
     const at = `${place.host}__${place.here}`;
     const terms: RulingTerms = { form: 'ruling', label: this.clean(proposal.label), intent: proposal.intent,
-      reason: proposal.reason, key, host: place.host, at, ...present ? { with: `${place.host}__${present}` } : {},
+      reason: proposal.reason, key, host: place.host, at, 
+      ...present ? { with: RulingNames.world(present, place.host) } : {},
       actionId: `${place.host}__ruling_${key}(party,${at})`, minutes: proposal.minutes,
       ...place.check ? { check: place.check } : {}, standing: !!proposal.standing,
       success: proposal.success, failure, result: this.clean(proposal.result),
@@ -121,6 +126,8 @@ export class PlayRuling {
   private static kept(d: { says: string; effects?: string[] | undefined }): Degree {
     return { says: this.clean(d.says), effects: d.effects ?? [] };
   }
+  // Whoever it is with, it is before them (Kyr's word): an act with somebody is put away under the talk with them,
+  // where a ruling is not found.
   // One action, latched: once ever, or (standing) once a day, either way it goes.
   private static kyr(terms: RulingTerms, place: RulingPlace, { won, lost, present, due, degrees }: { won: Read[];
     lost: Read[]; present?: string; due?: Read[]; degrees: { strong: Read[]; badly: Read[] } }): string {
@@ -137,7 +144,7 @@ export class PlayRuling {
     const failure = [this.body(sides[1]!, lost), ...this.guarded(degrees.badly, `margin(dc_${k}) + 5 <= 0`)].join(' ');
     return [`Module ${place.host} "${this.clean(place.hostName)}" {`, `  ${latch[0]}`, ...later ? later.lines : [],
       ...check?.lines ?? [],
-      `  Action ruling_${k} "${terms.label}" at ${place.here}${present ? ` with ${present}` : ''} {`,
+      `  Action ruling_${k} "${terms.label}" at ${place.here}${present ? ` before ${present}` : ''} {`,
       `    Requires ${[latch[1], ...check?.requires ?? [], ...needs].join(' and ')}.`, `    Time ${terms.minutes} minutes.`,
       ...check ? [`    Resolve check(${check.maker}, ${terms.check!.skill}, dc_${k}).`] : [],
       `    On success { ${success} }`, ...check ? [`    On failure { ${failure} }`] : [],
@@ -153,13 +160,10 @@ export class PlayRuling {
   // makes it, standing to, where it is one of them.
   private static check(check: CheckTerms, k: string, host: string) {
     const d = `dc_${k}`, edge = check.edge ? [`  Initially Set edge(${d}) to ${check.edge > 0 ? '1' : '0 - 1'}.`] : [];
-    return { maker: check.by ? this.local(check.by.id, host) : 'actor',
-      requires: [check.by, check.help].flatMap(m => m ? [`awake(${this.local(m.id, host)})`] : []),
+    return { maker: check.by ? RulingNames.local(check.by.id, host) : 'actor',
+      requires: [check.by, check.help].flatMap(m => m ? [`awake(${RulingNames.local(m.id, host)})`] : []),
       lines: [`  Entity ${d}: difficulty "how hard".`, `  Initially Set toBeat(${d}) to ${check.toBeat}.`, ...edge,
         `  Initially Assert keptMargin(${d}).`] };
-  }
-  private static local(id: string, host: string): string {
-    return id.startsWith(`${host}__`) ? id.slice(host.length + 2) : id;
   }
   // A measure set to the watch it falls due (a watch is ten minutes), and the rule that keeps it then, once.
   private static due(later: Later, k: string, here: string, due: Read[]) {
@@ -180,6 +184,7 @@ export class PlayRuling {
   private static statement(words: string, place: RulingPlace): Read {
     let text = words.replace(/\.?$/, '.');
     for (const name of new Set(text.match(/\b[a-z][a-z0-9]*__\w+/g) ?? [])) {
+      if (!name.startsWith(`${place.host}__`) && place.present?.has(name)) { continue; }
       if (!name.startsWith(`${place.host}__`)) { throw new Error(`${name} is not of this place's world`); }
       text = text.replaceAll(name, name.slice(place.host.length + 2));
     }
@@ -189,14 +194,14 @@ export class PlayRuling {
   private static phrase(words: string, place: RulingPlace, library: MercyPhrases): Read {
     const matches = library.matches(words);
     if (!matches.length) {
-      throw new Error(`Neither a Mercy phrase nor a Kyr change: "${words}". Read capabilities.adjudication`);
+      throw new Error(`Neither a Mercy phrase nor a Kyr change: "${words}". Read the book of Mercy (study mercy)`);
     }
     let unread = '';
     for (const match of matches) {
       const why = this.refused[match.phrase.name];
       if (why) { throw new Error(`Refused "${words}": ${why}`); }
       const values = this.values(match, place);
-      if (typeof values === 'string') { unread = values; continue; }
+      if (typeof values === 'string') { unread ||= values; continue; }
       const filled = MercyPhrases.fill(match.phrase, values);
       if (!filled.statements.length) { throw new Error(`Refused "${words}": a condition, not an act`); }
       if (filled.parts.length) { throw new Error(`Refused "${words}": it would roll or take time of its own`); }
@@ -214,27 +219,28 @@ export class PlayRuling {
         values[hole.name] = said;
         continue;
       }
-      const name = ['person', 'place', 'thing', 'belief', 'fact'].includes(hole.type) ? this.entity(said, place)
-        : /^[a-z][a-z0-9_]*$/.test(said) ? said : undefined;
+      const name = ['person', 'place', 'thing', 'belief', 'fact'].includes(hole.type) 
+        ? RulingNames.find({ said, somebody: hole.type === 'person' }, place)
+        : /^[a-z][a-z0-9_]*$/.test(said) ? RulingNames.local(said, place.host) : undefined;
       if (!name) { return `no ${hole.type} here is called "${said}"`; }
       values[hole.name] = name;
     }
     return values;
   }
-  // A name as the place's module wrote it: its id with or without the module's prefix, or what it is called.
-  private static entity(said: string, place: RulingPlace): string | undefined {
-    const prefix = `${place.host}__`, lower = said.toLowerCase().replace(/^the\s+/, '');
-    const own = place.entities.filter(e => e.id.startsWith(prefix));
-    const found = own.find(e => e.id === said || e.id === prefix + said)
-      ?? own.find(e => e.name.toLowerCase().replace(/^the\s+/, '') === lower);
-    return found?.id.slice(prefix.length);
-  }
   private static clean(text: string): string {
     return text.replace(/["\\{}]/g, m => m === '"' ? '\u2019' : '').replace(/\s+/g, ' ').trim();
   }
   static library(): MercyPhrases { return SceneTexts.phrases(NodeBundleSource.root); }
-  // Every act phrase a narrator may use, as its readings, for capabilities.
-  static vocabulary(): string[] {
-    return this.library().phrases().filter(p => !this.refused[p.name] && p.body.trim()).flatMap(p => p.readings);
+  static readonly skills = skills;
+  // Every phrase a narrator may use: one that acts, takes no time of its own, and changes only what a ruling may
+  // (RulingVet), each hole said in its words, for the book of them (MercyBook).
+  static phrases(): ReturnType<MercyPhrases['phrases']> {
+    return this.library().phrases().map(p => ({ ...p, readings: p.readings.filter(r => p.holes.every(({ name }) =>
+      MercyPhrases.given.includes(name) || r.includes(`{${name}}`))) })).filter(({ name, body, readings }) => {
+      const changes = [...body.matchAll(/\b(Assert|Retract|Increase|Decrease|Set|Give|Spend) (\w+)/g)];
+      return !this.refused[name] && readings.length > 0 && changes.length > 0 && !/\b(Time|Resolve)\b/.test(body)
+        && changes.every(([, kind, of]) => kind === 'Give' || kind === 'Spend'
+          || RulingVet.open[of!] !== undefined && (kind !== 'Set' || of === 'sleptOnBy'));
+    });
   }
 }

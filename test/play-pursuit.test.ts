@@ -23,7 +23,8 @@ describe('adjudication beside a fall', () => {
     const campaign = { partyIds: ['elen', 'bran'], creatureStore: { get: (id: string) => ({ state: { hp: hp[id] } }) } };
     const live = { stored: { receipts: [] }, runner: { session: { campaign } } } as unknown as TableState;
     await expect(PlayAdjudication.prepare(live, { sessionId: 'fallen', expectedRevision: 0, actor: 'party',
-      target: 'longman__folk', form: 'stand_surety', intent: 'Bran is only stunned', reason: 'He was lucky' }))
+      label: 'Wake Bran', intent: 'Bran is only stunned', reason: 'He was lucky', minutes: 10, success: ['+1 gold'],
+      result: 'He sits up.' }))
       .rejects.toThrow('No adjudication while anyone in the company has fallen');
   });
 });

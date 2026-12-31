@@ -22,8 +22,7 @@ export class PlayInquiry {
     const limit = Math.min(100, Math.max(1, Number(input.limit ?? 30)));
     if (!Number.isInteger(limit)) { throw new Error('Invalid limit'); }
     const names: string[] = this.relations[view];
-    const measures = view === 'clocks' ? ['watch', 'untilDark', 'untilLight', 'untilTurn',
-      'longman__hiringEnds', 'longman__crewDue']
+    const measures = view === 'clocks' ? ['watch', 'untilDark', 'untilLight', 'untilTurn']
       : view === 'beliefs' ? ['conviction'] : [];
     const facts = [...world.view.relations.filter(c => names.includes(c.name))
       .map(c => ({ name: c.name, args: c.args })), ...world.view.measures.filter(m =>

@@ -27,10 +27,8 @@ kyrie_rehearsal_ready
 kyrie_rehearsal_request capabilities '{}' | jq -e '.build'
 declare -A records
 for room in merrow halcyon; do
-  module=the-long-man
-  if [ "$room" = halcyon ]; then module=tethys; fi
   session="$(jq -cn --arg r "$room" '{sessionId:$r}')"
-  start="$(jq -c --arg m "$module" '.+{seed:.sessionId,campaign:("data/campaigns/"+$m+".campaign.json")}' <<<"$session")"
+  start="$(jq -c '.+{world:.sessionId,character:{name:"Wren",calling:"warrior"}}' <<<"$session")"
   kyrie_rehearsal_request start_session "$start" | jq -e '.manifest.moduleDigest'
   move="$(kyrie_rehearsal_request available_actions "$session" |
     jq -er '[.actions[]|select(.id=="wait")]|first|.id')"

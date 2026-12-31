@@ -114,7 +114,7 @@ There are two ways in.
   only on the build that started it. After the deploy, a DM moves each room with `resume_session` and `acrossBuilds`.
 - **After every deploy, smoke it** until OR-12029 does this itself:
   - healthz and readyz answer 200; an anonymous POST /mcp gets 401; http answers 301.
-  - With `KYRIE_URL` and `KYRIE_TOKEN` set, `bin/kyrie remote --mcp` runs, in order: capabilities, draw_country, a
+  - With `KYRIE_URL` and `KYRIE_TOKEN` set, `bin/kyrie remote --mcp` runs, in order: capabilities, plan_story, a
     start_session, observe, available_actions, a command, then close_session on the smoke room.
   - Record each tool's `serviceMs` from `fly logs` in this page's table.
 - **Once the owner sets the tunnel's secrets,** read the logs for the client's connection, and report what they show.
@@ -163,11 +163,11 @@ The MCP's operations (play-registry.ts), by who may call them:
 
 | Who | Operations |
 | --- | --- |
-| Anyone admitted | capabilities, catalog, draw_country, create_character, focus, suggestions, list_sessions, resume_session, observe, available_actions, info, history, teleplay |
+| Anyone admitted | capabilities, catalog, create_character, creation_flow, focus, suggestions, list_sessions, resume_session, observe, available_actions, character_sheet, visible_images, known_map, info, history, teleplay |
 | The host (starts a room) | start_session |
 | The player's decision | command, pursue, checkpoint |
 | A suggester | suggest |
-| The DM | draw_situation, propose_adjudication, adjudicate, propose_ruling, rule, inspect, autoplay |
+| The DM | study, plan_story, propose_ruling, rule, inspect, autoplay, note, close_session, share_sheet, share_image, share_map |
 
 The CLI's verbs (src/cli/kyrie.ts) are an author's and a tester's: compile, lint, validate, verify, test, replay,
 review, forecast, deem, world, lookbook, handbook, bestiary and the rest. Through the service, the room-shaped
@@ -213,12 +213,13 @@ Either way, the first thing the narrator reads is the welcome and the ground rul
 
 ## The first five minutes, as the service leads them
 
-1. **The welcome.** At the handshake the narrator reads the ground rules and the narrator guide (DR-468, DR-469).
+1. **The welcome.** At the handshake the narrator reads how to get ready, the ground rules and the narrator guide
+   (DR-468, DR-469), and then studies the books it is sent to (`study`, DR-675).
 2. **The door.** `list_sessions`: an account with rooms is offered its campaigns to resume; one without is offered
    a new one.
-3. **The design.** `catalog` and `draw_country`: the narrator shapes the country with the player (terrain, people,
-   faith) and offers the origins it allows. The opening is none unless one is named (DR-473).
-4. **The character.** `create_character`, a draft the player accepts or redraws.
+3. **The plan.** `plan_story`: having asked the player what they would like, the narrator says the story it hopes for
+   and what it wants of a country, and is told what came of it, what did not and the origins a life may have there. The opening is none unless one is named (DR-473).
+4. **The character.** `creation_flow`, or `create_character`, a draft the player accepts or redraws.
 5. **The first scene.** `start_session`, then `observe`: the narrator tells the scene in the second person and asks
    what you do.
 

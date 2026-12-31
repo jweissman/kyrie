@@ -10,7 +10,7 @@ export class PlayPursuit {
   // outside the command path.
   static readonly walkers: PolicyName[] = ['wander', 'intent', 'fight', 'investigate', 'care', 'expedition', 'deviate',
     'follow', 'silver', 'mixed'];
-  private static readonly kinds: Record<string, string> = {
+  static readonly kinds: Record<string, string> = {
     learned: 'discovery', opened: 'discovery', acquired: 'discovery', aim: 'discovery', 'gone-off': 'discovery',
     spent: 'expense', condition: 'condition', health: 'harm', experience: 'growth', level: 'growth',
     'level-ready': 'growth', 'fight-ended': 'fight', changed: 'change',

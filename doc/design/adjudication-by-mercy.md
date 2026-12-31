@@ -6,7 +6,8 @@ open-ended Mercy eval".
 
 ## Where it stands
 
-`propose_adjudication` and `adjudicate` cover one case, the Merrow relief's surety. The extension behind it,
+`propose_adjudication` and `adjudicate` covered one case, the Merrow relief's surety, until DR-675 took them away with
+the one-shots. The extension behind it,
 data/adventures/the-long-man/relief/bond.kyr, is an ordinary Kyr action with five parts:
 
 - guards (`Requires …`);
@@ -15,8 +16,8 @@ data/adventures/the-long-man/relief/bond.kyr, is an ordinary Kyr action with fiv
 - success and failure effects;
 - a line for each outcome.
 
-The service installs it on a private copy of the session, finds the grounded action, shows the terms, and commits
-only on a second call that names the same proposal id. Nothing about that path is particular to the surety except
+The service installed it on a private copy of the session, found the grounded action, showed the terms, and committed
+only on a second call that named the same proposal id. Nothing about that path was particular to the surety except
 the file.
 
 ## The general form

@@ -1,5 +1,6 @@
 import { describe, expect, it, spyOn } from 'bun:test';
 import { road, prepare, owner } from './support/field-magic';
+import { AuthoredRoom } from './support/authored-room';
 import { PlayService } from '../src/cli/service/play-service';
 import { MemorySessionRepository } from '../src/cli/service/memory-session-repository';
 import { PlaySession } from '../src/session/play-session';
@@ -46,24 +47,27 @@ describe('the common play service', () => {
     expect(hostile).toContain('A&amp;B');
     expect(hostile).not.toMatch(/<img|<script/);
   });
-  it('distinguishes catalog campaigns from generated-world seeds before assembly', async () => {
-    const service = new PlayService(new MemorySessionRepository());
-    const { campaign } = await service.call({ operation: 'draw_situation', input: {
-      seed: 'rain', situation: { id: 'merrow_relief', pressure: 'lean' } } }, { role: 'dm' }) as { campaign: string };
-    const standings = await service.call({ operation: 'catalog', input: { category: 'standings' } },
-      { role: 'player' }) as { category: string; entries: { id: string }[] };
+  it('begins one life in a drawn country, asks who is played, and knows no campaign, company or old tool', async () => {
+    const service = new PlayService(new MemorySessionRepository()), character = { name: 'Fen', calling: 'warrior' };
+    const call = (operation: string, input: object) => service.call({ operation, input: { ...input } }, { role: 'dm' });
+    const standings = await call('catalog', { category: 'standings' }) as { category: string; entries: { id: string }[] };
     expect(standings.category).toBe('standings');
     expect(standings.entries.map(s => s.id)).toContain('hero');
-    await expect(service.call({ operation: 'start_session', input: { sessionId: 'draft', world: { seed: 'merrow' } } },
-      { role: 'dm' })).rejects.toThrow('Invalid input');
-    await expect(service.call({ operation: 'start_session', input: { sessionId: 'draft', campaign: 'The Long Man' } },
-      { role: 'dm' })).rejects.toThrow('No catalog campaign');
-    await expect(service.call({ operation: 'start_session', input: { sessionId: 'draft',
-      campaign, character: { standing: 'commoner' } } },
-    { role: 'dm' })).rejects.toThrow('standing is supported for generated worlds');
-    await expect(service.call({ operation: 'start_session', input: { sessionId: 'draft', world: 'merrow', chain: 'The Long Man' } },
-      { role: 'dm' })).rejects.toThrow('expected salvage, carry or recover');
-  }, 240000);
+    const { operations, schemas } = await call('capabilities', { schemas: true }) as { operations: string[]; schemas: object };
+    expect(operations.filter(o => /situation|adjudicat/.test(o))).toEqual([]);
+    expect(JSON.stringify(schemas)).not.toMatch(/campaign":|"party":\{"(min|desc|type":"array)|merrow/i);
+    await expect(call('catalog', { category: 'campaigns' })).rejects.toThrow('Invalid option');
+    const begin = (input: object) => call('start_session', { sessionId: 'draft', world: 'merrow', ...input });
+    await expect(begin({})).rejects.toThrow('Say who is played');
+    await expect(begin({ character, creation: { choices: [] } })).rejects.toThrow('one of the two');
+    await expect(begin({ character: { name: 'Fen' } })).rejects.toThrow('has a calling');
+    await expect(begin({ character, world: { seed: 'merrow' } })).rejects.toThrow('Invalid input');
+    await expect(begin({ character, chain: 'The Long Man' })).rejects.toThrow('expected salvage, carry or recover');
+    for (const old of [{ campaign: 'data/campaigns/the-long-man.campaign.json' }, { party: [character] },
+      { situation: { id: 'merrow_relief' } }, { seed: 'rain' }]) {
+      await expect(begin({ character, ...old })).rejects.toThrow('Unrecognized key');
+    }
+  });
   it('resolves specialization names and rejects invalid or forbidden choices in a draft', async () => {
     const service = new PlayService(new MemorySessionRepository());
     const draft = (character: object) => service.call({ operation: 'create_character',
@@ -107,10 +111,10 @@ describe('a company made over the play service', () => {
   }, 10000);
   it('gives an authored company its chosen specializations and keeps their mechanics on reload', async () => {
     const repo = new MemorySessionRepository(), service = new PlayService(repo);
-    const input = { sessionId: 'company', campaign: 'data/campaigns/the-long-man.campaign.json', seed: 'rain',
-      party: [{ name: 'Fen', calling: 'cleric/darkness' }, { name: 'Bran', calling: 'mage', specialization: 'evoker' },
-        { name: 'Dori', calling: 'ranger' }] };
-    const started = await service.call({ operation: 'start_session', input }, { role: 'dm' });
+    const started = await AuthoredRoom.open(service, 'company', { campaign: 'data/campaigns/the-long-man.campaign.json',
+      seed: 'rain', party: [{ name: 'Fen', raceId: 'human', classId: 'cleric', traits: ['shadowmancer'] },
+        { name: 'Bran', raceId: 'human', classId: 'mage', traits: ['evoker'] },
+        { name: 'Dori', raceId: 'human', classId: 'ranger' }] });
     expect(started).toMatchObject({ manifest: { company: [
       { name: 'Fen', calling: 'cleric', specialization: 'shadowmancer' },
       { name: 'Bran', calling: 'mage', specialization: 'evoker' }, { name: 'Dori' }] } });
