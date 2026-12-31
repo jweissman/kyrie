@@ -39,8 +39,8 @@ export class Marks {
     for (const { id, outline } of rooms) { if (boards.has(id)) { this.boards(outline, { colour: [122, 80, 48] }); } }
   }
   private lay(mark: StructureMark): void {
-    const { on, sheet: { stone } } = this, { at, lies, tone = 0 } = mark;
-    if (mark.line) { on.line(at, mark.wide ?? 0.12, { colour: this.colour(mark), dark: 0.86 }); return; }
+    const { on, sheet: { stone } } = this, { at, lies, tone = 0, through } = mark, dark = 1 - (through ?? 0.06);
+    if (mark.line) { on.line(at, mark.wide ?? 0.12, { colour: this.colour(mark), dark: through === undefined ? 0.86 : dark }); return; }
     switch (lies) {
       case 'carpet': {
         const [x, y] = Marks.middle(at), [, , w, h] = Marks.bounds(at), far = Math.max(w, h) / 2;
@@ -52,7 +52,7 @@ export class Marks {
       case 'tile': this.tiles(at, stone.tiles ?? [Marks.toned(stone.floor, 1.2), Marks.toned(stone.floor, 0.98)]); return;
       case 'planks': this.boards(at, { colour: [138, 96, 62] }); return;
       case 'steps': this.steps(at, tone); return;
-      default: on.shape(at, { colour: this.colour(mark), dark: 0.94 });
+      default: on.shape(at, { colour: this.colour(mark), dark });
     }
   }
   private colour({ lies, tone = 0 }: StructureMark): Colour {

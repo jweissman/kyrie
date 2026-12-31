@@ -1,6 +1,8 @@
 import { Coarse } from './coarse';
 import { Field } from './field';
 import { Grain } from './grain';
+import type { Point } from '../plan-types';
+import { Scan } from '../scan';
 import type { Sheet } from './sheet';
 
 // How high the walls stand over the floor, in points: those behind a room and beside it whole, those before it cut low
@@ -23,16 +25,22 @@ export class Walls {
     const thick = Math.max(2, unit * wall.thick), top = unit * wall.tall, band = new Field(wide, tall),
       set = new Field(wide, tall);
     this.sides(within, Math.floor(thick * 2.2) + 1, Math.floor(thick) + 1);
-    this.banded(thick, top, band.at, set.at);
+    this.banded(thick, top, [band.at, set.at], sheet.plan.rooms.flatMap(r => r.piers ?? []).map(line =>
+      line.map(([x, y]): Point => [(x - from.left) * unit, (y - from.top) * unit])));
     const share = Walls.eased(band, unit, from), sum = Walls.eased(set, unit, from);
     for (let y = 0; y < tall; y++) { this.stood(y * wide, top, [share.read(y), sum.read(y)], [band.at, open.at]); }
     if (wall.worn || sheet.broken) { this.fallen(sheet); }
   }
   // Where there is wall, and how high it would stand if it were not eased from the one height to the other.
-  private banded(thick: number, top: number, ...[band, set]: [band: Float32Array, set: Float32Array]): void {
+  // piers: those of its rooms, in points of the picture; each is of stone all through, and stands whole.
+  private banded(thick: number, top: number, [band, set]: readonly [band: Float32Array, set: Float32Array],
+    piers: readonly (readonly Point[])[]): void {
     const { far: { at: far, wide }, before } = this, deep = new Uint8Array(far.length);
     for (let s = 0; s < deep.length; s++) { deep[s] = far[s]! > thick ? 1 : 0; }
     Walls.closed(deep, wide, Math.floor(thick * 1.4));
+    for (const line of piers) { Scan.each(line, [wide, deep.length / wide], (from, to) => {
+      deep.fill(0, from, to); before.fill(0, from, to);
+    }); }
     for (let s = 0; s < deep.length; s++) {
       if (far[s]! > 0 && !deep[s]) { band[s] = 1; set[s] = before[s] ? top * Walls.cut : top; }
     }
