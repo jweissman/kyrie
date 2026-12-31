@@ -804,6 +804,18 @@ Feature: Paintings and portraits
       face. The spec there was had asked too little, and passed her
     When: M22-beta, Game
 
+  @OR-14033 @P3 @requirement
+  Scenario: The queen's tomb is painted as a tomb in a desert
+    Wanted: The queen's tomb (OR-14030) is shown by day with the sphinx's own dunes, at evening and by night with dunes and
+      no hill at all, and inside by a crypt with a window, a hall with a statue and a barrow of rough stone, which its
+      words deny. Three paintings: a hill of four straight sides in the waste at evening, one place near its top still
+      gold; a long straight gallery of dressed stone, painted from end to end with people carrying water-jars, in blue
+      and red as fresh as this morning, by lamplight; and a small high room under a roof of gold stars, a bed of black
+      stone in it, and someone lying there who is only a shape. Dry air, no moss, no roots; majesty, and nothing of
+      horror (DR-589) | the World builder, 31 December, of OR-14030
+    Status: open (31 Dec): data/paintings/scenery.json has the nine rooms' stand-ins, each a line to change
+    When: M22-beta, World
+
   @OR-14032 @P3 @requirement
   Scenario: The nave in the ice is painted as ice
     Wanted: The nave in the glacier (OR-13739) is shown by a green cave with a waterfall and by a stone crypt, which its

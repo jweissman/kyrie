@@ -525,11 +525,11 @@ export class ReaderApp extends Component<{ query: URLSearchParams }, AppState> {
         () => { Explorer.settle(this); if (next.serial) { SerialSet.open(this, next.serial); } });
     } catch (error) { this.failed(error); }
   }
-  // Whether the map is up after a command: come into open country, it is; come into a town or a site, or anything done
-  // where the company already was, the place is shown.
+  // Whether the map is up after a command: come into open country, it is; come into a town or a site, or brought there by
+  // an act that tells of it (WorldStage.brought), or anything done where the company already was, the place is shown.
   static outdoors(before: Frame, after: Frame): boolean {
     return after.screen.place.id !== before.screen.place.id && !after.combat && WorldStage.wild(after.screen)
-      && Surfaces.has(after.screen, 'the_map');
+      && Surfaces.has(after.screen, 'the_map') && !WorldStage.brought(after);
   }
   // What is opened over the place (see Explorer), or put away.
   readonly explore = (part?: Part) => { Explorer.open(this, part); };

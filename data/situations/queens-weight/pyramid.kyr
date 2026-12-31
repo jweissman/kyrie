@@ -1,0 +1,142 @@
+Module queen_of_the_wells "The queen of the wells" {
+  Description "Five people went into a queen's tomb for her gold, sixty years ago, and four came out. One of the four has sat at the door ever since, and writes down who goes in.".
+  Entity party: group "Your company".
+  Place land "The waste it stands in" is wilderness.
+  Place outside "The foot of the hill with four sides" is room outdoors.
+  Entity near: group "Somebody of the nearest town".
+
+  // The tomb: its rooms and ways are its record's (data/structures/pyramid.json), which its plan is drawn from. It is
+  // gone through by weight. Every stone in it hangs from a plate, and is up while something lies on the plate: so a way
+  // in is paid for with a jar of sand, and whatever is lifted off a plate shuts a door.
+  Place house "the queen's tomb" is site within land.
+
+  // ── The plates, and the stones that hang from them ─────────────────────────────────────────────────────────────
+  Relation jar_held(). Relation weighted(place). Relation all_down().
+  Relation plate(place). Initially Assert plate(lions). Initially Assert plate(lesser).
+  Thing first_stone "the stone behind the lions" on gallery_way is scenery { State down blocking "". State up "". }
+  Thing second_stone "the stone before the queen's room" on queen_way is scenery { State down blocking "". State up "". }
+  Rule first_up within house when weighted(lions) and not all_down() and state(first_stone, down) { Retract state(first_stone, down). Assert state(first_stone, up). }
+  Rule second_up within house when weighted(lesser) and not all_down() and state(second_stone, down) { Retract state(second_stone, down). Assert state(second_stone, up). }
+  Rule first_falls when all_down() and state(first_stone, up) { Retract state(first_stone, up). Assert state(first_stone, down). }
+  Rule second_falls when all_down() and state(second_stone, up) { Retract state(second_stone, up). Assert state(second_stone, down). }
+  Action fill_jar "Fill a burial jar with sand" at hole {
+    Requires not jar_held() and not all_down().
+    Time 10 minutes.
+    On success { Assert jar_held(). }
+    Result "You hold the jar under the crack until the sand runs over. It is as heavy as a child of six, and you have to carry it as you would carry one.".
+  }
+  Action set_first "Set the jar on the dish between the lions" at lions {
+    Requires jar_held() and not weighted(lions) and not all_down().
+    Time 1 minutes.
+    On success { Retract jar_held(). Assert weighted(lions). }
+    Result "The dish goes down by a finger's breadth. Somewhere in the wall a rope takes up its load. The stone behind the lions rises into the roof, as quietly as a sleeper turning over.".
+  }
+  Action set_second "Set the jar on the plate in the little tomb" at lesser {
+    Requires jar_held() and not weighted(lesser) and not all_down().
+    Time 1 minutes.
+    On success { Retract jar_held(). Assert weighted(lesser). }
+    Result "The plate goes down. At the end of the gallery a stone goes up. Something that has been leaning on the other side of it slides over, softly, on to the floor.".
+  }
+  Action set_down "Set down the jar of sand" at gallery {
+    Requires jar_held().
+    Time 1 minutes.
+    On success { Retract jar_held(). }
+    Result "You set it down by the wall, among the painted ones.".
+  }
+
+  // ── The gold face ──────────────────────────────────────────────────────────────────────────────────────────────
+  // It lies on the last of the plates, and every stone in the house hangs from that one.
+  Kind face_kind "the queen's gold face" is treasure worth 250 weighing 15 described "A woman's face in beaten gold, a little larger than life. She was not young, and whoever made it liked her.".
+  Item face "the gold face of the queen" is face_kind nowhere.
+  Relation bare_faced().
+  Action snatch "Lift the gold face, and run" at queen {
+    Requires not bare_faced() and not jar_held().
+    Time 1 minutes.
+    Resolve check(actor, tumbling, dc_hard).
+    On success { Assert bare_faced(). Assert all_down(). Give face_kind to actor. Retract at(party, queen). Assert at(party, porch). }
+    Result "You run. The gallery is a hundred feet long, and every painted face in it goes by you the other way. The last stone takes the heel off your boot. You are lying in the long way in with her face under you, and behind you there is only wall.".
+    On failure { Assert bare_faced(). Assert all_down(). Give face_kind to actor. }
+    Otherwise "The stone is down before you have turned round. Farther off, another one falls. Then it is very quiet. Her face is in your hands, and it looks at you kindly.".
+  }
+  Action exchange "Set the jar in its place, and lift the gold face" at queen {
+    Requires jar_held() and not bare_faced().
+    Time 5 minutes.
+    Resolve check(actor, trapwork, dc_fair).
+    On success { Assert bare_faced(). Retract jar_held(). Give face_kind to actor. }
+    Result "One goes on as the other comes off. The plate sinks by the width of a hair. It seems to think. You count to a hundred, and nothing in the house has moved.".
+    On failure { Assert bare_faced(). Retract jar_held(). Assert all_down(). Give face_kind to actor. }
+    Otherwise "The jar is on, and the gold is off, and the plate goes on sinking. She was heavier than sand. The stone comes down across the door, and a long way off another one answers it.".
+  }
+
+  // ── The way that is always open ────────────────────────────────────────────────────────────────────────────────
+  // It asks for both hands. Whatever is the queen's is left at the foot of it, whoever took it up.
+  Relation going_up().
+  Query arms_full() means holding(party, face_kind) or holding(party, cub_kind).
+  Action go_up "Climb the air-shaft, with nothing in your arms" at boat {
+    Requires true.
+    Time 20 minutes.
+    On success { Assert going_up(). Retract at(party, boat). Assert at(party, outside). }
+    Result "It is as wide as a person, and it is all knees and elbows. Then there is wind on your face. You are sitting on the side of the hill, with the whole of the waste below you, and the light on it.".
+  }
+  Rule face_left when going_up() and holding(party, face_kind)
+    says "Her gold face is lying at the bottom, in the boat, looking up at the sky." { Spend face_kind from party. }
+  Rule cub_left when going_up() and holding(party, cub_kind)
+    says "The gold cub is sitting at the foot of the shaft, where you put it down." { Spend cub_kind from party. }
+  Rule climbed when going_up() and not arms_full() { Retract going_up(). }
+
+  // ── The rooms ──────────────────────────────────────────────────────────────────────────────────────────────────
+  Observe porch_scene at porch when true "The way in is as long as a street, and only as wide as two people who like each other. It goes down a little all the way.".
+  Observe lions_scene at lions when true "Two stone lions sit facing each other, with a bronze dish between their paws.".
+  Observe lions_shut at lions as sign when state(first_stone, down) and not all_down() "The dish is empty. A rope goes from the foot of it into the wall, towards a great square stone that fills the way on.".
+  Observe lions_open at lions as sign when state(first_stone, up) "A jar of sand stands in the dish. The stone behind the lions hangs in the roof, over the way on.".
+  Observe lions_fallen at lions as sign when all_down() "The dish is as low as it can go, and the stone behind the lions has come down all the same.".
+  Observe hole_scene at hole when true "Somebody has dug this room who did not mean to live in it. Burial jars lie about, all empty. Sand is running out of a crack in the roof in a thin, bright string, and has not finished.".
+  Observe beds_scene at beds when true "Five beds were made up here. Four of the blankets have been snatched off them, and the fifth is still tucked in.".
+  Observe gallery_scene at gallery when true "Ninety towns are walking in along the walls, in blue and red, as bright as if they had been painted this morning. Each has a jar of water on its shoulder. She had dug them their wells, and they have come to give her a drink.".
+  Observe gallery_one at gallery as fixture when true "Near the far end there is one small figure who is walking the other way. Both its hands are open, and there is nothing in them.".
+  Observe gallery_shut at gallery as sign when state(second_stone, down) "The gallery ends at a great square stone. A rope comes out from under it, and goes back along the wall and in at the arch on the west side.".
+  Observe lesser_scene at lesser when true "A stone chest stands here, and all round the walls, at the height of a knee, runs a row of little holes. The floor in front of the chest has been scored by whatever comes out of them. The room is much too small for a queen.".
+  Observe lesser_plate at lesser as sign when not weighted(lesser) "There is a gold plate let into the floor, with a rope under it. In the dust on it are the marks of four big paws, and two sets of fingers.".
+  Observe lesser_jar at lesser as sign when weighted(lesser) "A jar of sand stands on the gold plate, in the marks of the paws.".
+  Observe queen_scene at queen when not bare_faced() "Under a roof of gold stars the queen lies on a bed of black stone, with a face of gold over her own, and more ropes than you can count go down from under it into the floor.".
+  Observe queen_bare at queen when bare_faced() "Under a roof of gold stars the queen lies on a bed of black stone. She has only her own face now. It is a small one, and brown, and she looks as if she had been listening to something, and had just made up her mind.".
+  Observe queen_face at queen as fixture when not bare_faced() "The gold face lies upon a plate, and the plate is what the ropes go to. Every stone in the house hangs from here.".
+  Observe larder_scene at larder when true "Everything was put by here for a long evening with friends. There are forty cups, and wine that has gone to dust, and a row of honey-jars with a picture of an open hand on each.".
+  Observe boat_scene at boat when true "A boat stands here, on dry stone, with its oars out. It was built inside this room, and could never have left it. Over the mast there is a shaft, as wide as a person, with a small piece of the sky at the end of it.".
+
+  // ── The fifth of them ──────────────────────────────────────────────────────────────────────────────────────────
+  Relation robbed(). Rule cub_lifted when holding(party, cub_kind) and not robbed() { Assert robbed(). }
+  Observe corin_scene at queen as sign when not robbed() "By the door a dead man is sitting with his knees drawn up, and both his arms round a gold lion cub. His cheek is on its head.".
+  Observe corin_robbed at queen as sign when robbed() "The dead man by the door has his arms round nothing.".
+  Kind cub_kind "a gold lion cub" is treasure worth 90 weighing 20 described "A lion cub in solid gold, asleep, as big as a loaf. One ear has been worn quite smooth.".
+  Item cub "the gold cub in the dead man's arms" is cub_kind at queen.
+  Thing corin_wall "the wall beside the dead man" at queen {
+    State unread "The dead man has scratched something on the wall beside him.".
+    State read "The dead man's scratches go along the wall, a day at a time.".
+    Change read "Read the scratches on the wall" from unread to read.
+  }
+  Entity corin_stayed: fact "The fifth of them could have climbed out of the queen's tomb by the air-shaft. He would not leave the gold cub behind.".
+  Observe corin_learned at queen of corin_wall as reading when state(corin_wall, read) "'DAY 3. THEY HAVE GONE FOR A BAR. DAY 5. THERE IS A WAY UP OVER THE BOAT. IT CANNOT BE DONE WITH THE CUB. DAY 8. NEARLY. DAY 9. I WILL TRY IT AGAIN WHEN I HAVE SLEPT.'" teaches corin_stayed.
+
+  // ── What the house does to whoever looks in the wrong place ────────────────────────────────────────────────────
+  Hazard knee_darts "The darts from the little holes" means { Deal (1d6) piercing damage to ally unless dexterity save against (14). }
+  Thing lesser_lid "the lid of the stone chest" at lesser {
+    State shut "The lid of the chest is on.".
+    State off "The lid of the chest is off.".
+  }
+  Entity lesser_empty: fact "The little tomb in the queen's house was made for thieves to find.".
+  Observe lid_learned at lesser of lesser_lid as reading when state(lesser_lid, off) "There is nobody in it. On the floor of the chest somebody has cut: 'SHE IS NOT HERE. SHE HOPES THAT YOU ARE NOT MUCH HURT. GO HOME.'" teaches lesser_empty.
+  // Told by the holes and the floor before anybody lays a hand on it: a quick way that is paid for, and a slow one.
+  Action push_lid "Push the lid off the stone chest" at lesser {
+    Requires state(lesser_lid, shut).
+    Time 1 minutes.
+    On success { Retract state(lesser_lid, shut). Assert state(lesser_lid, off). Assert strikes(knee_darts, actor). }
+    Result "Every hole in the wall coughs at once. The darts go by at the height of a knee, and ring on the stone behind you.".
+  }
+  Action stop_holes "Stop the little holes with rag, and push off the lid" at lesser {
+    Requires state(lesser_lid, shut).
+    Time 30 minutes.
+    On success { Retract state(lesser_lid, shut). Assert state(lesser_lid, off). }
+    Result "It takes most of a blanket, torn small. When the lid goes over, something clicks behind every one of the rags, all the way round the room.".
+  }
+}
