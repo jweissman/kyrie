@@ -116,24 +116,14 @@ Feature: Journeys over known ways
       that room (securedBy, secureWhen); and the town gives a reason to carry a rope down
     When: M22-beta, World
 
-  Scenario: never goes round between two places, nor stops without a word (the first four lives)
+  Scenario: never goes round between two places, nor stops without a word (sixteen heroes in four countries)
+    Spec: test/led-lives.test.ts
+    In: the night's led lives
+    Test: are led by gold that never goes round, nor breaks its word, nor stops without one
+
+  Scenario: never goes round between two places, nor stops without a word (a ranger, a prince, an aristocrat and a commoner)
     Spec: test/gold-rounds.test.ts
-    In: the gold over sixteen lives, the first four
-    Test: never goes round between two places, nor stops without a word
-
-  Scenario: never goes round between two places, nor stops without a word (the second four lives)
-    Spec: test/gold-rounds-d.test.ts
-    In: the gold over sixteen lives, the second four
-    Test: never goes round between two places, nor stops without a word
-
-  Scenario: never goes round between two places, nor stops without a word (the third four lives)
-    Spec: test/gold-rounds-b.test.ts
-    In: the gold over sixteen lives, the third four
-    Test: never goes round between two places, nor stops without a word
-
-  Scenario: never goes round between two places, nor stops without a word (the last four lives)
-    Spec: test/gold-rounds-e.test.ts
-    In: the gold over sixteen lives, the last four
+    In: the gold over the lives that nobody else walks
     Test: never goes round between two places, nor stops without a word
 
   Scenario: never draws a retreat as worth a look

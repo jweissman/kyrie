@@ -18,6 +18,13 @@ export class LedWatch {
     this.toward = new Toward(h.s.campaign);
   }
   page(): void { this.gold.page(this.h.glanced); this.toward.page(); }
+  // A life led for this alone, from where it stands till it is in an adventure (Toward), every page held to the gold's
+  // contract on the way.
+  async entered(): Promise<LedRead> {
+    const refused = await this.toward.on(this.h, () => { this.page(); });
+    const broken = GoldWatch.broken(this.gold.read(), this.gold.places.length);
+    return { broken: [...broken, ...refused ? [refused] : []], toward: this.toward.read };
+  }
   // At the end of what it was led for; on a country the corpus is counted on it goes on toward an adventure from there.
   // stopped: what it stopped at before then. The page leading nowhere is no breach where it says so; a page that cannot
   // be followed at all always is ("The page led round").
