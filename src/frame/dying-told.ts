@@ -21,16 +21,20 @@ export class DyingTold {
   private static readonly place: ReadonlySet<ToldPart['kind']> = new Set(['life', 'setting', 'place', 'presence', 'happened']);
   // The roll's sentences of those who are dying.
   private static lines({ roll }: Pick<Leaf, 'roll'>, { people }: Pick<Screen, 'people'>): string[] {
+    if (!roll) { return []; }
     const how = people.flatMap(p => p.dying ? [Typography.curl(`here ${p.dying}, and ha`)] : []);
-    return !roll || !how.length ? [] : Typography.curl(roll).split(/(?<=\.)\s+/).filter(s => how.some(h => s.includes(h)));
+    return !how.length ? [] : Typography.curl(roll).split(/(?<=\.)\s+/).filter(s => how.some(h => s.includes(h)));
   }
   private static without(part: ToldPart, lines: readonly string[]): ToldPart {
-    const less = (t: string): string => lines.reduce((rest, l) => rest.replace(l, ''), Typography.curl(t)).trim();
-    const left = (of: readonly string[]): string[] => of.map(t => lines.some(l => Typography.curl(t).includes(l)) ? less(t) : t)
-      .filter(Boolean);
-    if (part.kind === 'presence') { return { ...part, lines: left(part.lines) }; }
+    if (part.kind === 'presence') { return { ...part, lines: this.left(part.lines, lines) }; }
     if (part.kind !== 'setting') { return part; }
-    const { roll, ...setting } = part, other = roll && less(roll);
-    return { ...setting, presence: left(part.presence), held: left(part.held), ...other ? { roll: other } : {} };
+    const { roll, ...setting } = part, [other] = this.left(roll ? [roll] : [], lines);
+    return { ...setting, presence: this.left(part.presence, lines), held: this.left(part.held, lines),
+      ...other ? { roll: other } : {} };
+  }
+  // What is left of these once those lines are taken out; what has none of them is as it was.
+  private static left(of: readonly string[], lines: readonly string[]): string[] {
+    return of.map(t => lines.some(l => Typography.curl(t).includes(l))
+      ? lines.reduce((rest, l) => rest.replace(l, ''), Typography.curl(t)).trim() : t).filter(Boolean);
   }
 }
