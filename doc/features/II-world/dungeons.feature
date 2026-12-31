@@ -1440,8 +1440,11 @@ Feature: Dungeons and sites
     Wanted: "go ahead and add a sword icon, and just make it an arena selector/inspector for now" | the owner, 31 December
       (asks/2026-12-31-the-map-asks-the-world.md; DR-686)
     How: a small sword beside the hammer; a page of its own with the arenas there are, one drawn large, and a card for the room
-      or the thing that is pointed at, or pressed on a phone. The mage and the dummy of OR-13983 are put on this page after.
-      Acceptance: reached and left by mouse, keys and touch, with no life touched; a room, a pillar and a shelf are each outlined
+      or the thing that is pointed at, or pressed on a phone. "especially important to be able to _zoom in_ and out of the map
+      smoothly"; "we could put a commoner in there for now with no actions": the floor is held in tiles at a few sizes and
+      zoomed about the pointer, and one commoner walks there, the view following. The mage and the dummy of OR-13983 come after.
+      Acceptance: from the whole arena to ten squares across with no jump, seam or blank, 95 frames in a hundred within 16 ms,
+      walking or zooming; the figure slides along walls and is hidden behind them; reached and left by mouse, keys and touch, with no life touched; a room, a pillar and a shelf are each outlined
       and named; the title downloads no more than before, but for the mark; looked at 1280 and 390
     Status: open (31 Dec)
     When: M22-gamma, Game, before the rest of OR-13983

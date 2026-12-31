@@ -5653,7 +5653,9 @@ Deem/world assembler and _ask_ for the generation of a collection of books"; "th
 integrate those items in any deeper way". The lead's calls, which can be taken back:
 
 - **The sword is on the title now,** and opens a page of its own: choose an arena, look over it, point at a room or a thing to
-  see its outline and a card. The mage and the dummy (DR-683) come to that page next. Its script is loaded when it is pressed.
+  see its outline and a card. It zooms smoothly from the whole floor to a few squares, and a commoner with nothing to do walks
+  about in it, so that moving and pointing are settled first. The mage and the dummy (DR-683) come after. Its script is loaded
+  when it is pressed.
 - **Every thing drawn has a name that stays its own,** from its room, its kind and its place there. The drawer gives its name and its
   outline, and what it was set there for. It writes no words of its own.
 - **The drawer asks, and the world answers.** It hands over a plain value: which thing, in what room, of what use, age and
