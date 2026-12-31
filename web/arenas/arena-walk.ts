@@ -1,16 +1,18 @@
 import type { Point } from 'kyr-cartographer';
+import { ArenaGait } from './arena-gait';
 import type { ArenaGround } from './arena-ground';
 
 // Whoever walks about an arena: where they are and which way they are going, in ticks of one length, so that the same
 // presses walk the same walk however fast it is drawn. It is drawn between the last tick and the one before.
 export class ArenaWalk {
-  // Ticks to a second; squares walked in one; and how much of the way to its new pace a body gets in a tick.
+  // Ticks to a second; squares walked in one; and how much of the way to its new pace a body gets in a tick,
+  // which is most of it in a tenth of a second.
   static readonly ticks = 30;
-  static pace = 5;
-  private static readonly gather = 0.45;
+  static pace = 6.75;
+  private static readonly gather = 0.7;
   at: [number, number];
   facing = Math.PI / 2;
-  // How far they have walked in all, by which their feet are drawn.
+  // How many double steps they have taken in all, by which their limbs are drawn: longer ones the faster they go.
   gone = 0;
   private was: [number, number];
   private before = 0;
@@ -37,10 +39,10 @@ export class ArenaWalk {
     this.going = [this.going[0] + (x - this.going[0]) * gather, this.going[1] + (y - this.going[1]) * gather];
     if (!x && !y && Math.hypot(...this.going) < 0.05) { this.going = [0, 0]; return; }
     this.at = this.moved([this.going[0] * each, this.going[1] * each]);
-    this.gone += Math.hypot(this.at[0] - this.was[0], this.at[1] - this.was[1]);
+    this.gone += Math.hypot(this.at[0] - this.was[0], this.at[1] - this.was[1]) / ArenaGait.of(Math.hypot(...this.going)).whole;
     if (x || y) {
       const turn = Math.atan2(y, x) - this.facing;
-      this.facing += Math.atan2(Math.sin(turn), Math.cos(turn)) * 0.4;
+      this.facing += Math.atan2(Math.sin(turn), Math.cos(turn)) * 0.75;
     }
   }
   // Where a step brings them: along whatever stops it, and round it where it all but stops them.
@@ -60,7 +62,8 @@ export class ArenaWalk {
     while (this.way.length) {
       const [next] = this.way, dx = next![0] - this.at[0], dy = next![1] - this.at[1], far = Math.hypot(dx, dy);
       if (far < (this.way.length > 1 ? 0.3 : each / 2)) { this.way.shift(); continue; }
-      const pace = this.way.length > 1 ? 1 : Math.min(1, far / each / 3);
+      // The last of the way is walked, and not run.
+      const pace = this.way.length > 1 ? 1 : Math.max(Math.min(0.3, far / each), Math.min(1, far / 1.8));
       return [dx / far * pace, dy / far * pace];
     }
     return [0, 0];

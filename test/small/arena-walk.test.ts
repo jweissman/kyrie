@@ -1,6 +1,6 @@
 import { describe, expect, test } from 'bun:test';
 import { Runs } from 'kyr-cartographer';
-import { ArenaFigure } from '../../web/arenas/arena-figure';
+import { ArenaGait } from '../../web/arenas/arena-gait';
 import { ArenaGround } from '../../web/arenas/arena-ground';
 import { ArenaWalk } from '../../web/arenas/arena-walk';
 
@@ -38,18 +38,20 @@ describe('somebody walking about an arena', () => {
     expect([walk.moving, Math.hypot(walk.at[0] - goal[0], walk.at[1] - goal[1]) < 0.2]).toEqual([false, true]);
     expect(walk.to([15, 40])).toBeUndefined();
   });
-  test('sets each foot down on one spot and leaves it there until it lifts, one foot and then the other', () => {
-    for (const front of [0, 0.7, 1]) {
-      const spots = new Set<string>();
-      for (let gone = 0; gone < ArenaFigure.step * 4; gone += 0.01) {
-        for (const left of [true, false]) {
-          const { ahead, up } = ArenaFigure.foot(gone, front, left);
-          if (!up) { spots.add(`${left} ${(gone + ahead).toFixed(4)}`); }
-        }
+  test('sets each foot down at a jog on one spot, and leaves it there until it lifts', () => {
+    const gait = ArenaGait.of(1), spots = new Set<string>();
+    let least = Infinity, most = -Infinity;
+    for (let gone = 0; gone < 3; gone += 0.002) {
+      for (const left of [true, false]) {
+        const { ahead, up } = ArenaGait.foot(gone, gait, left);
+        if (!up) { spots.add(`${left} ${Math.floor(gone + (left ? 0.5 : 0))}`); }
+        if (!up) { [least, most] = [Math.min(least, ahead), Math.max(most, ahead)]; }
       }
-      // Four steps, four spots.
-      expect(spots.size).toBe(4);
     }
+    // Two feet, three double steps; each carried over just as far as the body goes.
+    expect(spots.size).toBe(6);
+    expect(Math.abs(gait.down * gait.whole - gait.carried)).toBeLessThan(0.01);
+    expect(most - least).toBeLessThan(0.45);
   });
   test('the same presses walk the same walk, however the frames fall', () => {
     const [a, b] = [new ArenaWalk(Floor.of(), [5, 6]), new ArenaWalk(Floor.of(), [5, 6])];

@@ -2,7 +2,7 @@ import type { Arena } from './arena-types';
 import type { ArenaLens } from './arena-lens';
 
 interface Tile { unit: number; x: number; y: number; at: string; far: number }
-interface Held { picture: ImageBitmap; since: number; used: number }
+interface Held { picture: HTMLCanvasElement; since: number; used: number }
 
 // An arena's picture, kept in tiles at a few sizes and drawn through a lens. The smallest size is held whole, so that no
 // part of the floor is ever blank; the size wanted is laid over it, tile by tile as they come, those nearest the middle
@@ -15,7 +15,11 @@ export class ArenaTiles {
   private static readonly taken = 1;
   private readonly held = new Map<string, Held>();
   private readonly coming = new Set<string>();
-  private readonly come: { at: string; picture: ImageBitmap }[] = [];
+  private readonly failed = new Map<string, number>();
+  private readonly come: { at: string; image: HTMLImageElement }[] = [];
+  // Canvases let go, drawn on again for the next to come. Each tile is held on one: held as pictures of their own, they
+  // stopped the page for a tenth or a fifth of a second every few seconds as it was dragged (31 December).
+  private readonly spares: HTMLCanvasElement[] = [];
   private over = false;
   // The tiles in view, and those likely to be next.
   private wanted: Tile[] = [];
@@ -33,11 +37,11 @@ export class ArenaTiles {
   }
   // How many bytes of picture are held.
   get bytes(): number { return [...this.held.values()].reduce((n, { picture }) => n + ArenaTiles.bytes(picture), 0); }
-  private static bytes({ width, height }: ImageBitmap): number { return width * height * 4; }
-  get count(): number { return this.held.size; }
+  private static bytes({ width, height }: HTMLCanvasElement): number { return width * height * 4; }
   drop(): void {
     this.over = true;
-    for (const { picture } of [...this.held.values(), ...this.come]) { picture.close(); }
+    // A canvas's memory goes with its size, and not before.
+    for (const picture of [...[...this.held.values()].map(h => h.picture), ...this.spares]) { picture.width = 0; }
     this.held.clear();
   }
   // The size drawn for so many points of the screen to a square: the first with as many, or the greatest there is.
@@ -63,14 +67,21 @@ export class ArenaTiles {
       const image = new Image();
       image.src = `made/${this.arena.kind}/${at}.webp`;
       await image.decode();
-      const picture = await createImageBitmap(image);
-      if (this.over) { picture.close(); } else { this.come.push({ at, picture }); }
-    } catch { /* A tile that does not come leaves the size below it in view, and is asked for again. */ }
+      if (!this.over) { this.come.push({ at, image }); }
+    } catch {
+      // One that does not come leaves the size below it in view, and is asked for twice more.
+      this.failed.set(at, (this.failed.get(at) ?? 0) + 1);
+    }
     this.coming.delete(at);
     if (!this.over) { this.ask(); this.wake(); }
   }
   private took(now: number, most = ArenaTiles.taken): void {
-    for (const { at, picture } of this.come.splice(0, most)) { this.held.set(at, { picture, since: now, used: now }); }
+    const { tile, over } = this.arena.picture, long = tile + 2 * over;
+    for (const { at, image } of this.come.splice(0, most)) {
+      const picture = this.spares.pop() ?? Object.assign(document.createElement('canvas'), { width: long, height: long });
+      picture.getContext('2d')!.drawImage(image, 0, 0);
+      this.held.set(at, { picture, since: now, used: now });
+    }
   }
   // What is in view is always asked for; what may be next, only while there is room for it.
   private ask(): void {
@@ -79,6 +90,7 @@ export class ArenaTiles {
       const coming = this.coming.size + this.come.length;
       if (this.coming.size >= ArenaTiles.asked) { return; }
       if (i >= this.wanted.length && this.bytes + (coming + 1) * one > this.ceiling) { return; }
+      if ((this.failed.get(t.at) ?? 0) > 2) { continue; }
       if (!this.held.has(t.at) && !this.coming.has(t.at) && !this.come.some(c => c.at === t.at)) { void this.fetched(t); }
     }
   }
@@ -89,7 +101,7 @@ export class ArenaTiles {
     const least = `${this.arena.picture.units[0]}/`, idle = [...this.held].filter(([at, h]) => h.used < now && !at.startsWith(least));
     for (const [at, { picture }] of idle.sort(([, a], [, b]) => a.used - b.used)) {
       if (past <= 0) { return; }
-      past -= ArenaTiles.bytes(picture); picture.close(); this.held.delete(at);
+      past -= ArenaTiles.bytes(picture); this.spares.push(picture); this.held.delete(at);
     }
   }
   // The picture as the lens sees it, points being the screen's to one of the page's. Whether more of it is on its way in.
