@@ -128,6 +128,11 @@ describe('somebody hired for a week', () => {
     expect(page.terms[0]).toMatch(/^Waiting at the inn until /);
     expect(page.rows.map(r => r.label)).toEqual(['Go back for Giles', 'Back']);
     expect(PartyAside.of({ screen: t.screen } as never).followers).toHaveLength(1);
+    // Come back to, their talk is the first row there, and takes them along again.
+    await t.play('To the inn');
+    expect(Hire.rows(t)[0]!.label).toBe('Talk to Giles Marsh');
+    await t.play('Talk to Giles', 'Ask Giles Marsh to come on again');
+    expect(Hire.with(t)).toBe(true);
   }, 60000);
   it('says so in plain words, and says it back, of a bad place to be left in', async () => {
     const t = await hired(' Initially Assert unlit(road).');

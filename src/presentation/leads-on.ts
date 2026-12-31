@@ -102,10 +102,13 @@ export class LeadsOn {
   // What the company has begun here and not done with (Acts.begun): the question gives it the first row (FourSeats). A
   // try at it that failed had put it off the page, behind the waits (OR-13284). And what would open a way from here
   // that something bars (WayBars.frees), which has a row there too. And every answer to one who is dying here, who will
-  // not be there to be answered later (FourSeats.dying).
+  // not be there to be answered later (FourSeats.dying). And the talk with one of the company told to wait here, which
+  // takes them along again (OR-13997: gone back for at the inn, she was on none of its four rows).
   static begun(campaign: CampaignView, screen: Screen): Pick<Glance, 'begun' | 'works' | 'owed'> {
     if (Engaged.holds(screen)) { return {}; }
-    const begun = this.offered(campaign, o => Acts.begun(campaign, o));
+    const left = new Set(screen.waiting?.filter(w => w.here).map(w => w.id));
+    const begun = [...this.offered(campaign, o => Acts.begun(campaign, o)), ...screen.people.filter(p => left.has(p.id))
+      .flatMap(p => p.acts.flatMap(a => a.does === 'talk_to' && a.command ? [a.command] : []))];
     const works = this.offered(campaign, o => WayBars.frees(campaign, screen.place.id, o));
     const last = new Set(screen.people.filter(p => p.dying).map(p => p.id));
     // By either name a row may do it by: each is said to one person, so that its schema is no other act's.
