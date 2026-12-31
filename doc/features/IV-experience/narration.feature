@@ -1479,3 +1479,13 @@ Feature: Narration
       world did not have. Beside OR-13785, OR-7950, OR-13492
     Status: open (30 Dec)
     When: M22-gamma, World
+
+  Scenario: A band comes at the company in the words of as many as it is
+    Spec: test/small/band-spoken-as-many.test.ts
+    In: a band that comes at the company
+    Test: is one or many by its own name, and not by what is said of it after
+
+  Scenario: A band that others have joined is told as many
+    Spec: test/small/band-spoken-as-many.test.ts
+    In: a band that comes at the company
+    Test: is told as many once others are with it, but in the words its place gave it

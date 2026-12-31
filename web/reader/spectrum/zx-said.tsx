@@ -9,7 +9,8 @@ interface ZxKept { words: string; page: string; away?: true }
 // The line under the rows that says what the lit row is: what its press costs, risks or asks (ZxRow.say) never cut, its
 // room kept for the tallest of the page's rows (SaidRoom, OR-11206), two lines at the least; what more is said of a row
 // (ZxRow.more) follows it in the room that is left. What a key asked (asked) has all the room it needs, and keeps it as
-// long as the page stands. In the fight's region, fixed by the grid, two lines and no more.
+// long as the page stands. In the fight's region, fixed by the grid, all that is left under the rows, two lines at
+// the least (spectrum.css).
 export class ZxSaid {
   static View({ said, asked, rows, fixed }: { said: string; asked?: string; rows: readonly ZxRow[]; fixed: boolean }) {
     const at = useRef<HTMLParagraphElement>(null), now = useRef<HTMLSpanElement>(null);

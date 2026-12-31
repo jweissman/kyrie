@@ -27,6 +27,6 @@ export class SaidRoom {
   private static lines(el: HTMLElement) {
     const own = getComputedStyle(el), line = parseFloat(own.lineHeight);
     const room = el.clientHeight - parseFloat(own.paddingTop) - parseFloat(own.paddingBottom);
-    if (line > 0) { el.style.setProperty('--said-lines', String(Math.max(1, Math.round(room / line)))); }
+    if (line > 0) { el.style.setProperty('--said-lines', String(Math.max(1, Math.floor(room / line + 0.1)))); }
   }
 }

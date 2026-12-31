@@ -43,6 +43,12 @@ describe('Interface › The Spectrum\'s keys said whole', () => {
     expect(Keys.rule('.zx-foot')).not.toMatch(/white-space: nowrap|overflow: hidden|(?<!min-)height: 1em/);
     expect(Keys.rule('.zx-foot-item')).toContain('white-space: nowrap');
   });
+  // "Current order - each strikes as they judge best, until i…" had stood over a hand's breadth of nothing on a phone:
+  // the regions of a fight are fixed by the grid, so that all that is left of one under the rows is the line's.
+  it('leaves the line over them, in a fight, all the room there is under the rows', () => {
+    expect(Keys.rule('.zx-fight .zx-said')).toContain('flex: 1 1 2.5em');
+    expect(Keys.rule('.zx-said')).toContain('min-height: 2.5em');
+  });
   // Over a cross, or a row that goes back, it had said the way out a second time (DR-631).
   it('says Escape only where nothing on the page is pressed to go back', () => {
     const go = () => undefined, page = { rows: [], pages: 1 };

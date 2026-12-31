@@ -1,7 +1,6 @@
 import { FieldSpells } from '../rules/field-spells'; import { SpellModes } from '../rules/spell-modes';
 import { OutsideFight } from '../rules/outside-fight';
 import { Counted } from '../counted';
-import { ModuleLine } from 'kyr-lang';
 import { Tended } from '../rules/tended';
 import { CharacterFacts } from '../rules/character-facts';
 import { Spellcasting } from '../rules/spellcasting';
@@ -25,6 +24,7 @@ import { Content } from '../content';
 import { PersonaFacts } from './persona-facts';
 import { JoinedLives } from './joined-lives';
 import { DeclaredChoices } from './declared-choices';
+import { Tempers, type Tempered } from './tempers';
 
 type Entity = Module['entities'][number];
 export interface Declared {
@@ -65,10 +65,11 @@ export class CreatureFacts {
   // lit torch (PL-09). A save that differs only in these is brought up to date, not refused.
   // So too what everyone outside the company could wield, which is no longer said (Mission 21).
   // So too the surfaces a company has earned (Earned), which a save from before them never said.
+  // So too the shared words a band is told in, which had not followed how many it is (Tempers).
   // So too who each of the company is (PersonaFacts), which a save from before the persona never said, and the perks
   // they hold. And what a stranger could be treated with, wards no longer among it.
   static readonly revised: ReadonlySet<string> = new Set(['needsCare', 'sorelyHurt', 'proficient', 'earned', 'keenness', 'persona',
-    'holdsPerk', 'treatable']);
+    'holdsPerk', 'treatable', 'warning', 'onslaught', 'flinch', 'withdraw', 'sign']);
   // A saved world's creature facts as the creatures project them: the same, or stale; anything else is refused.
   static saved(world: World, actors: CampaignActor[], store: CreatureStore): 'same' | 'stale' {
     const different = this.changes(world, actors, store);
@@ -100,60 +101,26 @@ export class CreatureFacts {
       if (scope.has.has('featOpen')) { changes.push(...this.feats(world, members, scope.references)); }
       changes.push(...this.perks(world, actor, members, scope));
       if (scope.has.has('skillOpen')) { changes.push(...this.schooling(world, members, scope)); }
-      if (scope.has.has('warning')) { changes.push(...this.temperament(world, actor.id, members, scope.catalog)); }
+      if (scope.has.has('warning')) { changes.push(...Tempers.of(world, this.tempered(world, actor.id, members, scope.catalog), this.words(world.module))); }
     }
     return changes.filter(c => c.kind === 'assert' ? !world.holds(World.key(c.call)) :
       c.kind === 'retract' ? world.holds(World.key(c.call)) :
         'value' in c && (c.value.kind === 'number' || c.value.kind === 'deem')
           && World.literal(c.value) !== world.number(c.call));
   }
-  // A group of one species takes its species' temperament, unless the place has given it one; and a group the place
-  // has given no words of its own (and whose meeting with the company it has not scripted in states) speaks in the
-  // plain words of its temperament.
-  private static temperament(world: World, group: string, members: Creature[], catalog: ItemCatalog): Change[] {
-    // Of its kind as it is made: a starving rat "will not wait to be sure of you" (BP-04), a rat is wary.
+  // Its kind as it is made: a starving rat "will not wait to be sure of you" (BP-04), a rat is wary. And how it is
+  // spoken of: as many ("the wolves come at you"), by number, or by name: one great rat called "the rats under the
+  // corn-store" is spoken of as they are named ("the rats … is here … stands its ground": M19-149). By the name alone,
+  // not what is said after it: "the cave spider, spiders in the dark" had come on as many do. One who is of a people is
+  // someone, not something: not "it stands its ground" (a robbers' captain).
+  private static tempered(world: World, group: string, members: Creature[], catalog: ItemCatalog): Tempered {
     const kinds = new Set(members.map(c => catalog.temperament([c.raceId, ...c.variations ?? []].join('/'))));
-    const kind = [...kinds][0] ? `temper_${[...kinds][0]!}` : undefined, words = this.words(world.module);
-    const given = world.one('temperament', group);
-    // One the place has made peaceable keeps the peace, whatever its kind would do; a tame kind is peaceable anyway.
-    const peaceable = world.holds(World.key(ModuleWriter.call('peaceable', group))) && kind !== 'temper_tame';
-    const own = kinds.size === 1 && kind && words.has(kind) && !peaceable;
-    const temper = given ?? (own ? kind : undefined);
-    if (!temper) { return []; }
-    const scripted = world.related('state', group).length > 0;
-    // Many by number, or by name: one great rat called "the rats under the corn-store" is spoken of as they are named
-    // ("the rats … is here … stands its ground": M19-149).
-    const many = members.length > 1 || Counted.several(EntityIndex.of(world.module.entities).byId.get(group)?.name ?? '');
-    // One who is of a people is someone, not something: not "it stands its ground" (a robbers' captain).
-    const person = !many && members.some(c => Object.hasOwn(CharacterFacts.given.ancestries(), c.raceId));
-    const said = scripted ? [] : (['warning', 'onslaught', 'flinch', 'withdraw', 'sign'] as const).flatMap(name => {
-      // The shared words live in whichever installation joined the inhabitants rules first. A band of more than one
-      // is spoken of as many ("the wolves come at you"), where the words differ.
-      const plain = `${temper.replace(/^temper_/, 'temper_words_')}_${name}`;
-      const entity = (many ? words.get(`${plain}_many`) : person ? words.get(`${plain}_person`) : undefined)
-        ?? words.get(plain);
-      return world.related(name, group).length || !entity ? [] : [ModuleWriter.call(name, group, entity)];
-    });
-    return [...given ? [] : [ModuleWriter.call('temperament', group, temper)], ...said]
-      .map(call => ({ kind: 'assert' as const, call }));
+    const [kind] = kinds, name = EntityIndex.of(world.module.entities).byId.get(group)?.name.split(', ')[0] ?? '';
+    return { group, ...kind && kinds.size === 1 ? { kind } : {}, number: members.length > 1 || Counted.several(name) ? 'many'
+      : members.some(c => Object.hasOwn(CharacterFacts.given.ancestries(), c.raceId)) ? 'person' : 'one' };
   }
-  // The temperaments a module declares, and the plain words of each, by their unprefixed ids.
-  private static readonly worded = new WeakMap<Module, Map<string, string>>();
-  static words(module: Module): Map<string, string> {
-    let words = this.worded.get(module);
-    if (!words) {
-      const near = CreatureFacts.afresh ? undefined : ModuleLine.nearest(module, m => this.worded.get(m));
-      const added = near && ModuleLine.added(near.from.entities, module.entities);
-      words = added ? new Map(near.was) : new Map();
-      for (const e of added ?? module.entities) {
-        const plain = e.id.replace(/^.*__/, '');
-        if (e.type === 'temperament' && e.id === plain) { words.set(e.id, e.id); }
-        if (plain.startsWith('temper_words_') && !words.has(plain)) { words.set(plain, e.id); }
-      }
-      this.worded.set(module, words);
-    }
-    return words;
-  }
+  // The temperaments a module declares, and the shared words of each (Tempers).
+  static words(module: Module): Map<string, string> { return Tempers.words(module, CreatureFacts.afresh); }
   // What the world declares that the projection writes about: which relations it has, and its capabilities,
   // items, item kinds, member bindings and abilities. Read once for a module while its lists are as long as they were
   // (a frontier adds to them).

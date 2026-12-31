@@ -1171,3 +1171,21 @@ Feature: The Spectrum: the player descaled, a rendering option
     Spec: test/features/interface/spectrum-foe-card.pin.test.ts
     In: Interface › The Spectrum's foes
     Test: says what a foe is under in the lines there are, whole
+
+  Scenario: What the lit row says in a fight has all the room there is under the rows
+    Spec: test/features/interface/spectrum-keys-line.pin.test.ts
+    In: Interface › The Spectrum's keys said whole
+    Test: leaves the line over them, in a fight, all the room there is under the rows
+
+  @OR-13760 @P2 @requirement
+  Scenario: A place in the Spectrum has four rows, "Something else…" counted
+    Wanted: Every place at rest has the engine's four and "Something else…" under them, five to press (the docking ring of
+      Tethys, and any other place with more to do): it is the one dress that draws no lenses, and the engine gives the turn
+      to their rest beside the four (PlaceAsked.lens, DR-500), where the owner has it that no more than four are ever shown,
+      Something else… among them (DR-267). Acceptance: three acts and the turn, the fourth act at the head of the page
+      turned to, and the painted page's four as they are | the coordinator and the Instruments builder, 30 December
+    How: as a page is asked with a row kept for owed speech (PlaceQuestion.of, reserved); the session told that its client
+      lists no lenses, as it is told of a lens (PlaySession.lens), so that the question stays the engine's. It puts one act
+      in four a press further off in the dress played fastest, which is to be weighed
+    Status: open (30 Dec)
+    When: M22-beta, Game
