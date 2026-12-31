@@ -30,7 +30,8 @@ export type KyrChecked = { module: Module; notes: string[] } | { error: string; 
 // packages/kyr-lang/doc/design/direction-2026-11-28-kyr-product.md (archived: docs-prune-2026-12-28)): a module, a
 // World and an act to the next World and a trace of why, standing on the language alone and knowing nothing of any
 // host. Its semantics, which a host's runtime is held to (packages/kyr-lang/doc/reference/semantics.md): - a module
-// begins in the world its Initially changes make, its rules then fired to rest (KyrRest); - an act is offered for each
+// begins in the world its Initially changes make, its rules read once and settling rules repeated (KyrRest);
+// - an act is offered for each
 // binding of its parameters to the module's entities of their types (an `entity` parameter takes any) for which its
 // Requires holds and whose changes the world admits (no count past nothing); - an act taken is its transition committed
 // (Transitions): its On success changes, bound, made as one moment (each If read before any change), then the rules are
