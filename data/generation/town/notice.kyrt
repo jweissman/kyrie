@@ -460,12 +460,12 @@
   Relation {id}_led(group).
   Entity {id}_seen: fact {!seen}.
   Observe {id}_sign at {t}_green as sign when {t}_deepest(party) >= 1 and not {id}_led(party){after} and not {reached} {!seen} teaches {id}_seen.
-  Objective {id}_asking when knows(party, {id}_seen) and not {!reached} until {id}_led(party) toward {who} by {standing} "Ask at {{standing}} about {about}.".
+  Objective {id}_asking when {t}_deepest(party) >= 99 and knows(party, {id}_seen) and not {!reached} until {id}_led(party) toward {who} by {standing} "Ask at {{standing}} about {about}.".
   Topic {id}_ask with {who} {!title} when knows(actor, {id}_seen) and not {id}_led(actor) and not {reachedby} once {
     Says {!says}.
     On discuss { Assert knows(actor, {beyond}). Assert knows(actor, {way}_known). Assert {id}_led(actor). }
   }
-  Objective {id}_aim when ({id}_led(party){shown}) and not {reached} toward {way} {!aim}.
+  Objective {id}_aim when {t}_deepest(party) >= 99 and ({id}_led(party){shown}) and not {reached} toward {way} {!aim}.
   Place {way} {!wayname} is room within {t}_wood outdoors.
   Passage {way}_track {!track} is path between {host} and {way} taking 30 minutes hidden until {way}_known.
   Entity {way}_known: fact {!wayfact}.
