@@ -180,8 +180,8 @@ export class Runner {
     // The question asked of the turn told (the session's focus: a talk's rows, as every client has them).
     // With the resting scene's menu, so that the place's pages are asked of it as the page's are (OR-1494).
     const question = c.running ? QuestionAsked.settle(this.session, { screen, leaf }) : undefined;
-    // And what a focus asked in place of the four reads out (OR-1301: the speaking door's riddle).
-    const lines = [...this.scene.lines(screen, leaf, turned), Typography.plain(question?.place?.says ?? '')].filter(l => l.trim());
+    // And what a focus asked in place of the four reads out (OR-1301: the speaking door's riddle), or a page of a talk.
+    const lines = [...this.scene.lines(screen, leaf, turned), ...RunnerTalks.read(question)].filter(l => l.trim());
     const g = leaf.glance, aim = AimSaid.of(screen, g?.aim);
     const { offer } = c.running ? this.offer(screen, g, question) : { offer: RunnerEnding.offer(this.session) };
     const led = RunnerLed.of(now.frame, screen, offer.primary, { ...RunnerLed.glanced(g), rest: offer.rest });

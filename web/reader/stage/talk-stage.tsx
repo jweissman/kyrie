@@ -244,17 +244,16 @@ export class TalkStage {
       </div>
     );
   }
-  // Someone who would join you, as they would come: what they are and ask, how they fight, their qualities, skills
-  // and what they can do (the cold playtest could not see what a recruit could do until they had joined), as a card
-  // of a few lines: in full it had filled the middle of the conversation (the play-structure investigation's PT-12),
-  // and folded it was a web page's disclosure (the owner's interim report).
+  // Someone who would join you, as they would come: what they are and ask, and what they are good at (the cold playtest
+  // could not see what a recruit could do until they had joined), two lines over the rows that take them on; the rest
+  // is a page of the talk's own (TalkHire). In full it had filled the middle of the conversation (the play-structure
+  // investigation's PT-12), and folded it was a web page's disclosure (the owner's interim report).
   static Recruit({ recruit: r, coin }: { recruit: NonNullable<Talk['subject']['recruit']>; coin: number }) {
+    const [summary, ...more] = RecruitSaid.card(r, coin);
     return (
       <section className="recruit" aria-label="What they would bring">
-        <p className="summary">{Typography.curl(Words.upper(RecruitSaid.summary(r, coin)))}</p>
-        {r.sheet.persona && <p className="like">{Typography.curl(r.sheet.persona.like)}</p>}
-        <p className="bearing">{Typography.curl(RecruitSaid.fight(r) ?? '')}</p>
-        {RecruitSaid.knows(r) && <p className="skills-line">{Typography.curl(RecruitSaid.knows(r)!)}</p>}
+        <p className="summary">{Typography.curl(summary!)}</p>
+        {more.map(l => <p key={l} className="skills-line">{Typography.curl(l)}</p>)}
       </section>
     );
   }

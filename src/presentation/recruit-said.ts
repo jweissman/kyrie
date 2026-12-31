@@ -9,12 +9,24 @@ import { Words } from './words';
 // menu; CL-08).
 export class RecruitSaid {
   static article(noun: string): string { return /^(a|an|the) /i.test(noun) ? noun : `${/^[aeiou]/i.test(noun) ? 'an' : 'a'} ${noun}`; }
-  // "a human ranger of level 1, asking 6 coin for a week, or a share and 6 coin at parting" (", more than you have"
-  // when the purse is short): both bargains are said, and what each costs, before either is struck (DR-673).
+  // "a human ranger of level 1, asking 6 coin for a week; or a share of what you find, and 6 coin at parting" (", more
+  // than you have" when the purse is short): both bargains are said, and what each costs, before either is struck
+  // (DR-673).
   static summary(r: Recruit, coin: number): string {
     const ask = r.hire ? `${r.hire} coin${r.terms ? ` ${r.terms}` : ''}${r.hire > coin ? ', more than you have' : ''}${
-      r.terms === CompanyTerms.weekly ? `, or a share and ${CompanyTerms.wage} coin at parting` : ''}` : 'nothing';
+      r.terms === CompanyTerms.weekly ? `; or a share of what you find, and ${CompanyTerms.wage} coin at parting` : ''}`
+      : 'nothing';
     return `${this.article(r.line)} of level ${r.level}, asking ${ask}`;
+  }
+  // Over the rows that take them on, as every client's talk says it: who they are and what they ask, then what they are
+  // good at, a line each. The rest of it is a page of the talk's own (whole, TalkHire): said with this it had put
+  // "Ask Caradoc to join the company" under a phone's foot.
+  static card(r: Recruit, coin: number): string[] {
+    return [`${Words.upper(this.summary(r, coin))}.`, this.can(r)].filter(Boolean);
+  }
+  // What the card leaves out: what they are like, their fight in figures, and what they know.
+  static whole(r: Recruit): string[] {
+    return [r.sheet.persona?.like, this.fight(r), this.skilled(r)].filter((l): l is string => !!l);
   }
   // Their fight in the figures one would ask of them: "Longsword 1d8+4 slashing · armour class 6 (lower is better) ·
   // 11 hit points". The whole working is their own page's, once they have joined: said here, it had filled a phone's
@@ -25,17 +37,10 @@ export class RecruitSaid {
       `armour class ${b.armour} (lower is better)${b.worn ? `, ${b.worn}` : ''}`,
       [`${b.maxHp} hit points`, Hurt.word(b)].filter(Boolean).join(', ')].join(' · ');
   }
-  // What they know and can do: "Knows lore, woodcraft. Can shoot, call animal companion."
-  static knows(r: Recruit): string | undefined {
-    return [this.skilled(r), this.can(r)].filter(Boolean).join(' ') || undefined;
-  }
   private static skilled(r: Recruit): string {
     const skills = r.sheet.skills.filter(s => !s.means).map(s => s.name.toLowerCase());
     return skills.length ? `Knows ${skills.join(', ')}.` : '';
   }
-  // Under `line`, which has said what they can do: their fight in figures, and what they know. A talk had said "Can
-  // defend, guard, cleave, second wind." of everybody for hire twice, one line under the other (OR-12973).
-  static under(r: Recruit): string { return [this.fight(r), this.skilled(r)].filter(Boolean).join('. '); }
   // A spell as it is said in a line: "summon monster II".
   private static spell(name: string): string {
     return name.toLowerCase().replace(/ [ivx]+$/, n => n.toUpperCase());

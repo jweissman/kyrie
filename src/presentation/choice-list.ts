@@ -84,7 +84,8 @@ export interface Choice {
   // follows: what comes of it that its words leave out (Act.follows); looks: how the try looks (Act.looks). What costs
   // coin or hours, or has one try, is said on the row where its words do not (Depth.stake).
   emblem?: string;
-  priced?: { coin: number; left?: number; use?: string; versus?: string; dear?: true; fetches?: true };
+  // terms: what it is for, beside its coin ("6 coin for a week": Act.terms).
+  priced?: { coin: number; terms?: string; left?: number; use?: string; versus?: string; dear?: true; fetches?: true };
   costs?: number; decides?: true; final?: true; spends?: number; follows?: string; looks?: string;
 }
 // What the choices are about: a person, a creature, a thing, the ways out, the company itself.
@@ -329,7 +330,7 @@ export class ChoiceList {
     // One that cannot be made now says why beneath it (the coin it costs, the skill it wants), not that no one can.
     // Of a fight only failing would bring on, that it would be one: its odds are the check's, said on the row.
     const odds = a.reckoned ? a.reckoned.failed ? 'a fight if it fails' : this.chances[a.reckoned.danger] : '';
-    const note = a.disabled ? '' : [[priced, a.terms].filter(Boolean).join(', '), span, a.cast?.said, a.by?.join(', '), odds, a.ground].filter(Boolean).join(' · ');
+    const note = a.disabled ? '' : [[priced, a.terms].filter(Boolean).join(' '), span, a.cast?.said, a.by?.join(', '), odds, a.ground].filter(Boolean).join(' · ');
     const about = [a.about, a.reckoned?.text].filter(Boolean).join(' ');
     return { id, label, tone, ...(a.command ? { command: a.command } : {}), ...a.act ? { act: a.act } : {},
       ...(note ? { note } : {}), ...a.cast && !a.disabled ? { cast: a.cast } : {},
@@ -350,7 +351,7 @@ export class ChoiceList {
       ...(a.apart ? { apart: a.apart } : {}), ...(a.instead ? { instead: a.instead } : {}),
       ...(a.folds ? { folds: a.folds } : {}), ...(a.lesson ? { lesson: a.lesson } : {}),
       ...SpellSchools.field(a.targets), ...a.cast?.emblem ? { emblem: a.cast.emblem } : {},
-      ...a.price ? { priced: { coin: a.price } } : {} };
+      ...a.price ? { priced: { coin: a.price, ...a.terms ? { terms: a.terms } : {} } } : {} };
   }
   // Nothing is held (the owner, 23 November, OR-185: "No long presses"; a night's rest, a camp and a journey had been,
   // 16 and 18 November): every act is done at one press, and what one spends is said on its row before it is chosen,

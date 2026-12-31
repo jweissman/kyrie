@@ -95,7 +95,7 @@ export class DressVerdicts {
   static readonly talk = new ToldFields<TalkAsked>().all({
     both: ['talk', 'dismiss', 'lines', 'rows', 'buys', 'refused', 'marks', 'depths', 'list'],
     'engine: the rows are made of them': ['trading', 'owed', 'own', 'asked', 'opened', 'answers', 'shown', 'page', 'trades', 'sales',
-      'services', 'wares', 'short', 'opens', 'onward'],
+      'services', 'wares', 'short', 'opens', 'onward', 'brings'],
   });
   static readonly choice = new ToldFields<Choice>().all({
     both: ['label', 'children', 'note', 'disabled', 'grave', 'press', 'marks', 'spent', 'priced', 'focus', 'odds', 'harm',
@@ -142,7 +142,7 @@ export class DressVerdicts {
       'tone', 'title'],
   });
   static readonly priced = new ToldFields<Priced>().all({
-    both: ['coin', 'left', 'use', 'versus', 'dear'],
+    both: ['coin', 'left', 'use', 'versus', 'dear', 'terms'],
     'spectrum only: a sale\'s price has a plus before it; its row says "Sell" in both': ['fetches'],
   });
   static readonly every = { combat: this.combat, combatant: this.combatant, member: this.member, sheet: this.sheet,

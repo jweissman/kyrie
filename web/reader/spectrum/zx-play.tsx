@@ -173,17 +173,16 @@ export class ZxPlay {
     }
   }
   // Someone talked with: their likeness where they have one, else the place's; the exchange's last lines, and under
-  // them, of one who would join, who they are and what they ask (RecruitSaid, as the terminal says it); the talk's
+  // them, of one who would join, who they are, what they ask and what they are good at (RecruitSaid.card); the talk's
   // question (TalkQuestion: an answer owed, what can be said, Trade, the leave).
   static talk(app: ReaderApp): ZxParts {
     const s = app.state, frame = s.frame!, t = frame.question!.talk!, subject = t.talk.subject, face = subject.portrait;
     const depths = (t as { depths?: Depths }).depths;
     const rows = t.rows.map(c => ZxPlay.row(app, c, { marks: t.marks, depths }));
-    const joins = subject.recruit && RecruitSaid.line(subject.name, subject.recruit, frame.screen.purse.coin);
-    const ware = subject.recruit && RecruitSaid.under(subject.recruit);
+    const joins = subject.recruit ? RecruitSaid.card(subject.recruit, frame.screen.purse.coin) : [];
     // Who they are, under their name, as the painted page has it (OR-11907).
     const lines = [...ZxPlay.lines('who', subject.note ? [Words.role(subject.note)] : []),
-      ...ZxPlay.said(t.lines, ZxPlay.heard, frame.screen), ...ZxPlay.lines('line', [joins, ware].filter((l): l is string => !!l))];
+      ...ZxPlay.said(t.lines, ZxPlay.heard, frame.screen), ...ZxPlay.lines('line', joins)];
     return { kind: 'talk', id: `talk:${subject.id}:${frame.screen.elapsed}:${t.page.at}:${t.trading}:${t.lines.length}`,
       head: ZxPlay.where(frame).slice(0, 1), ...ZxPlay.toast(frame), ...ZxPlay.asked(frame), title: ZxPages.plain(subject.name),
       ...face ? { picture: ZxPainting.sitter(ZxPainting.sitting(subject.id, face.large, s.seed), face) } : ZxPlay.picture(frame),

@@ -16,7 +16,6 @@ import type { Menu } from './menu-model';
 import type { CampaignView } from '../campaign-view';
 import { PlayerFrame } from '../presentation/player-frame';
 import { RefusalReading } from '../presentation/refusal-reading';
-import { SpeechOwed } from '../presentation/speech-owed';
 import { Knowing } from '../presentation/knowing';
 import type { PlaceAsked } from './place-question';
 import type { Depth } from './row-depth';
@@ -30,6 +29,7 @@ import type { Lens } from '../presentation/glance-types';
 import type { LensAsked } from './lens-question';
 import type { Hand } from './fight-hand';
 import { type Onward, TalkOnward } from './talk-onward';
+import { TalkHire } from './talk-hire';
 
 // The question asked from the focus, on every frame (OR-1451, engine-focus.md §4): the focus, and while it is a talk,
 // the talk's menu, worked out once here for every client (the page draws it, the terminal prints it, the runner offers
@@ -88,6 +88,8 @@ export interface TalkAsked {
   refused?: string;
   // The company's own words, under one row of its rows (TalkPages.folded), where they are.
   own?: Choice[];
+  // On the page of what somebody who would come along can do (TalkHire), what it tells: its lines, by themselves.
+  brings?: string[];
   // The command that takes trade up (TradeQuestion.opens): on the side that bears a mark, else the question of which.
   opens: string;
   // The way on from the talk, among the rows where the page has one to spare, or the aim's next step lies there: the
@@ -164,7 +166,7 @@ export class TalkQuestion {
       weighty: screen.weighty ?? [], paying: screen.paying ?? [], coloured, leading: screen.leading ?? [] });
     const trades = wares.length > 0 || focused.services.length > 0 || (counter?.buys.length ?? 0) > 0;
     // Asking them to go on stands over the first page, and takes a row of its four; the pages after have that row back.
-    const { on, past } = SpeechOwed.rows(focus.owed, who);
+    const hire = TalkHire.rows(all, talk), { on, past } = TalkHire.owed(focus.owed, who, hire);
     // Where the aim's next step lies at the place, and nothing said here has it, the first page keeps a row for it.
     const steps = !context.answers && !!this.elsewhere(g, talk, replies)[0], lead = Number(!!on) + Number(steps);
     // Four rows, everything counted (doc/design/menu-items.md rule 2).
@@ -189,8 +191,8 @@ export class TalkQuestion {
     const salient = TalkPages.salient([...first, ...care, ...own, ...wanted, ...news], { sought, care, cheaper });
     // Their care first of all: the bed kept for a company at night had stood on the second page, behind a blue question
     // and a green Trade (OR-12602).
-    const { order, own: mine } = TalkPages.ordered({ salient, more: focused.more, past, care, cheaper },
-      { asked, room: room - Number(trades && !leads), leads, bears, bearing });
+    const { order, own: mine } = TalkHire.ordered(TalkPages.ordered({ salient, more: focused.more, past, care,
+      cheaper }, { asked, room: room - Number(trades && !leads), leads, bears, bearing }), hire, talk, replies);
     if (mine.length) { replies[TalkPages.own.id] = mine.flatMap(c => replies[c.id] ?? []); }
     // Everything asked and nothing new to say (OR-5445): the page leads with the leave, and what can be asked again is
     // a page on (Ask again…). A gold-follower on Iscoed had asked Carlin each thing again twice over, the leave beside
@@ -201,7 +203,7 @@ export class TalkQuestion {
     const hues = this.hued.bind(this, replies, counted), drawn = this.drawn.bind(this, replies);
     const tail = trades && !leads ? ['trade' as const] : [], later = [...order, ...tail];
     const said = TalkPages.stood(order, tail, { room, hues, shop: wares.length > 0, sold: use.wanted,
-      kept: TalkPages.kept.bind(TalkPages, [...care, ...cheaper], screen.paying), weighty: screen.weighty });
+      kept: TalkPages.kept.bind(TalkPages, [...hire, ...care, ...cheaper], screen.paying), weighty: screen.weighty });
     // Beside an answer owed, what a colour promised, or else what the company needs of them (OR-11311: "Talk to
     // Zachariah about food" had opened on his question alone, the work for its keep behind Something else…). With two
     // answers to choose of, what was left had been turned through a row at a time, six pages of it (OR-13406).
@@ -210,10 +212,10 @@ export class TalkQuestion {
     // Where the answers they wait on leave no row, there is nothing else to say until one is given (OR-13337: a healer
     // asking for a plant's name, with more to say besides, had made five of the page).
     const paged = room ? TalkPages.of({ page: focus.page, room, lead }, { said, later, spent,
-      trade: wares.length ? ['trade'] : [], promised }, focus.own ? mine : []) : { shown: [], at: 0, pages: 1 };
+      trade: wares.length ? ['trade'] : [], promised }, focus.brings ? hire : focus.own ? mine : []) : { shown: [], at: 0, pages: 1 };
     const trade = { sales, services, wares, short: counter?.short ?? [] };
     const out = { talk, dismiss: focus.trading ? TradeQuestion.back : paged.own ? this.said(paged.at) : talk.leave,
-      lines: conversation?.lines ?? [], trading: focus.trading, asked, opened: [...focused.opened],
+      ...this.heard(focus, talk, hire, conversation), trading: focus.trading, asked, opened: [...focused.opened],
       ...on && !paged.at && !paged.own ? { owed: on } : {}, ...mine.length ? { own: mine } : {}, trades, ...trade,
       answers: waits && paged.at ? [] : owed, shown: paged.shown, page: { at: paged.at, of: paged.pages },
       ...this.dealt(who, trade, { counter, campaign, drawn }) };
@@ -257,6 +259,12 @@ export class TalkQuestion {
     const spent = TalkPages.spent.bind(TalkPages, asked);
     return order.some(c => c !== 'trade' && spent(c))
       && order.every(c => c !== 'trade' && (spent(c) || (TalkFocus.aside(c) && !TalkFocus.favoured(c))));
+  }
+  // What has passed between them; or, where it is asked what somebody who would come along can do, that alone.
+  private static heard(focus: Extract<Focus, { kind: 'talk' }>, talk: Talk, hire: Choice[], conversation?: Conversation):
+    Pick<TalkAsked, 'lines' | 'brings'> {
+    const told = focus.brings && hire.length ? TalkHire.told(talk) : [];
+    return told.length ? { lines: told, brings: told.map(l => l.text) } : { lines: conversation?.lines ?? [] };
   }
   // How the trade opens, and what they buy; or, where they will not deal with the company, why.
   private static dealt(who: string, trade: Trading, { counter, campaign, drawn }: { counter?: Counter;

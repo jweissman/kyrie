@@ -6,7 +6,7 @@ import { TalkFocus } from '../presentation/talk-focus';
 import { Paging } from './paging';
 
 interface Asks<T> { said: T[]; later: T[]; spent: boolean; trade: T[]; promised?: T[] | undefined }
-interface Ordered { order: (Choice | 'trade')[]; own: Choice[] }
+export interface Ordered { order: (Choice | 'trade')[]; own: Choice[] }
 export interface Shown<T> { shown: T[]; at: number; pages: number; own?: true }
 // What can be said in a talk, in its order, a page at a time (TalkQuestion).
 export class TalkPages {

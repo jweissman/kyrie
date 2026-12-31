@@ -48,6 +48,13 @@ describe('a hireling\'s calling', () => {
     const wenna = { line: 'human warrior', level: 1, hire: 6, techniques: [{ name: 'Defend', text: '' }],
       sheet: { skills: [{ name: 'Brawn' }], battle: { blow: '1d8 slashing', best: [], armour: 4, hp: 9, maxHp: 9 } } } as unknown as Recruit;
     expect(RecruitSaid.line('Wenna', wenna, 9)).toContain('Can defend.');
-    expect(RecruitSaid.under(wenna)).toBe('1d8 slashing · armour class 4 (lower is better) · 9 hit points. Knows brawn.');
+    expect(RecruitSaid.card(wenna, 9)).toEqual(['A human warrior of level 1, asking 6 coin.', 'Can defend.']);
+    expect(RecruitSaid.whole(wenna)).toEqual(['1d8 slashing · armour class 4 (lower is better) · 9 hit points', 'Knows brawn.']);
+  });
+  it('says both bargains apart, and which of them the purse is short of', () => {
+    const hand = { line: 'human soldier', level: 1, hire: 6, terms: 'for a week', techniques: [], sheet: {} } as unknown as Recruit;
+    expect(RecruitSaid.summary(hand, 9))
+      .toBe('a human soldier of level 1, asking 6 coin for a week; or a share of what you find, and 6 coin at parting');
+    expect(RecruitSaid.summary(hand, 2)).toContain('6 coin for a week, more than you have; or a share');
   });
 });

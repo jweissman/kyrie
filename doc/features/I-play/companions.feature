@@ -569,11 +569,14 @@ Feature: Companions and hirelings
     In: somebody hired for a week
     Test: is paid six coin, asks for a share once from the fourth day, and goes when the week is out
     Test: may be offered a share at the first talk, which is said as the coin comes in, and is owed a week at parting
+    Test: is taken on by the first rows of their talk, and what they can do is a page of its own
     Status: closed (31 Dec, hire-flow-1231): a traveller met at an inn goes for six coin a week, the hands on the green for
       the one or two of their own lines. From the fourth day they raise it once, at a rest: agreed to, they have an equal
       part of all the coin that comes, said in one line as it comes; refused, they go in the first town once the week is
-      out, back to where they were hired, and can be hired there again. One question is put at a time. What a hand is worth
-      on each bargain, over drawn trips, is OR-14027
+      out, back to where they were hired, and can be hired there again. One question is put at a time,
+      and its two answers are on their own page as in their talk. The rows that take them on are the first of the talk,
+      under two lines of who they are, their terms and what they are good at; the rest is a page of the talk's own. What a
+      hand is worth on each bargain, over drawn trips, is OR-14027
     When: M22-beta, Game
 
   @OR-13997 @P2 @requirement
@@ -611,7 +614,10 @@ Feature: Companions and hirelings
     How: walked first, on three lives, at 1280 and 390, every page kept and each thing that puzzles written down; then
       the least change that makes it one flow, before OR-13996, OR-13998 and OR-8141 are built. Acceptance: a cold
       player hires, arms and parts with somebody, and says afterwards what it cost and what changed
-    Status: open (30 Dec)
+    Status: open (30 Dec). Mended so far (31 Dec, hire-flow-1231): the page of whoever has joined holds all there is to do
+      with them; whoever has been asked along is taken on without scrolling at 390; and the companion's icon is for one
+      alone, quiet on every way and likeness once somebody has joined (test/small/companion-sensed). To do: what is
+      handed to empty hands is taken up, a counter asks whom a thing is for, and a cold player's word
     When: M22-beta, Game
 
   @OR-14020 @P1 @defect

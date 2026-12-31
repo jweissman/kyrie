@@ -156,7 +156,7 @@ describe('what a press costs, risks or asks, in the Spectrum', () => {
     expect(said.map(l => l.text)).toEqual(['> Ask.', 'You know now: She went north.', 'At dawn.', 'A new aim: Find her.',
       'Of your aim: She owes you.']);
   });
-  it('says who is spoken with, and the fight and the skills of one who would join (OR-11907)', () => {
+  it('says who is spoken with, and what one who would join asks and is good at (OR-11907)', () => {
     const recruit = { line: 'human ranger', level: 1, hire: 6, techniques: [{ name: 'Shoot' }], sheet: { skills: [{ name: 'Woodcraft' }],
       battle: { best: [], blow: 'Shortbow 1d6', armour: 7, worn: 'leather', hp: 8, maxHp: 8 } } };
     const subject = { id: 'carlin', name: 'Carlin', note: 'a ranger out of the fens', recruit };
@@ -166,8 +166,7 @@ describe('what a press costs, risks or asks, in the Spectrum', () => {
     const said = ZxPlay.talk(app).lines.map(l => l.text);
     expect(said[0]).toBe('A ranger out of the fens');
     expect(said.join(' ')).toContain('asking 6 coin, more than you have');
-    expect(said.at(-1)).toStartWith('Shortbow 1d6 · armour class 7 (lower is better), leather · 8 hit points. '
-      + 'Knows woodcraft.');
+    expect(said.at(-1)).toBe('Can shoot.');
   });
   it('is asked whole with the scene, last of what is told, the row saying to choose it again and moving nothing', () => {
     const calm = Said.row(false), row = Said.row(true), asked = Grave.said(Said.wolves)!;

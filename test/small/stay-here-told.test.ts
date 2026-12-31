@@ -2,7 +2,7 @@ import { describe, expect, it } from 'bun:test';
 import { Tiny } from '../support/tiny';
 import { HeroPage } from '../../src/frame/hero-page';
 import { MenuTree } from '../../src/frame/menu-tree';
-import { PlaceQuestion } from '../../src/frame/place-question';
+import { TalkQuestion } from '../../src/frame/talk-question';
 import { Narrator } from '../../src/presentation/narrator';
 import { ScreenModel } from '../../src/ui/screen-model';
 import { PartyAside } from '../../src/creation/party-aside';
@@ -59,9 +59,17 @@ class Hire {
     expect(this.told(t)).toMatch(words);
     return (t.campaign.readout.elapsed - from) / 6;
   }
-  static rows(t: Tiny) {
+  static rows(t: Tiny) { return this.place(t).rows; }
+  static place(t: Tiny) {
     const screen = ScreenModel.build(t.campaign), told = { screen, leaf: Narrator.leaf(t.campaign, screen) };
-    return PlaceQuestion.of({ ...told, menu: MenuTree.of(told) })!.rows;
+    return MenuTree.question(told, { kind: 'place' }, undefined, t.campaign).place!;
+  }
+  // Their talk as it is asked, the page of what they can do where that is turned to; owing, with more yet to say.
+  static talk(t: Tiny, { brings, owing }: { brings?: true; owing?: true } = {}) {
+    const screen = ScreenModel.build(t.campaign), leaf = Narrator.leaf(t.campaign, screen), who = 't__giles';
+    const owed = owing ? { owed: { with: who, by: 'Giles', turns: ['And so on.'], said: '' } } : {};
+    return TalkQuestion.of({ screen, leaf }, { kind: 'talk', with: who, page: 0, trading: false, ...owed,
+      ...brings ? { brings } : {} }, { campaign: t.campaign }).talk!;
   }
   static page(t: Tiny, part?: string) {
     t.look();
@@ -69,6 +77,19 @@ class Hire {
   }
 }
 describe('somebody hired for a week', () => {
+  it('is taken on by the first rows of their talk, and what they can do is a page of its own', async () => {
+    const t = await hired(), taking = ['Ask Giles Marsh to join the company', 'Offer a share in place of a wage'];
+    const talk = Hire.talk(t, { owing: true });
+    expect(talk.rows.slice(0, 3).map(r => r.label)).toEqual([...taking, 'What Giles can do']);
+    expect(talk.rows[0]!.note).toBe('6 coin for a week');
+    expect(talk.rows.length).toBeLessThanOrEqual(4);
+    const can = Hire.talk(t, { brings: true });
+    expect([can.rows.map(r => r.label), can.dismiss.label]).toEqual([taking, 'Back']);
+    expect(can.lines.map(l => l.text).join(' ')).toContain('hit points');
+    // And the row of the place that asks him says for how long the coin is.
+    const place = Hire.place(t);
+    expect(place.depths![place.rows[0]!.id]).toMatchObject({ title: 'Giles Marsh: to join the company', stake: '6 coin for a week' });
+  }, 30000);
   it('has terms that say when the last day has come, and what comes of parting where they were hired', () => {
     const inn = { id: 'inn', label: 'the inn' };
     const hire: Bargain = { who: 'giles', pronoun: 'he', hire: 6, weekly: true, andShare: false, onShare: false,
@@ -89,6 +110,12 @@ describe('somebody hired for a week', () => {
     expect(asked).toBeLessThan(96);
     // Asked, the answers are a press from the page of the place, in his talk, which says that he waits for one.
     expect(Hire.rows(t).map(r => [r.label, r.note])).toContainEqual(['Talk to Giles Marsh', 'waits for your answer']);
+    // And on his own page, which says so too, the rest of it a page on.
+    const page = Hire.page(t), rest = Hire.page(t, HeroPage.rest);
+    expect(page.terms[0]).toEndWith('Has asked you for a share, and waits to be answered.');
+    expect(page.rows.map(r => [r.label, r.note])).toEqual([['Give Giles Marsh an equal share', 'an equal part of the coin'],
+      ['Hold Giles Marsh to the week', 'gone when the week is out'], ['Something else…', undefined], ['Back', undefined]]);
+    expect(rest.rows.map(r => r.label)).toEqual(['Talk with Giles', 'What Giles carries and can do', 'Wait here, or part…', 'Back']);
     await t.play('Hold Giles Marsh to the week');
     const left = await Hire.until(t, /That is the week.* leaves the company/);
     expect(asked + left).toBeGreaterThanOrEqual(168);

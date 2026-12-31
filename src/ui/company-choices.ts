@@ -9,6 +9,11 @@ export class CompanyChoices {
     recruit: { slot: 'target', param: 'recruit', path: ['Ask {recruit} to join the company{hirefee}'] },
     offer_share: { slot: 'target', param: 'recruit', path: ['Offer {recruit} a share in place of a wage'],
       terms: 'an equal part of the coin' },
+    // What a share asked for is answered with, each by what comes of it.
+    grant_share: { slot: 'target', param: 'retainer', path: ['Give {retainer} an equal share'],
+      terms: 'an equal part of the coin' },
+    refuse_share: { slot: 'target', param: 'retainer', path: ['Hold {retainer} to the week'],
+      terms: 'gone when the week is out' },
     part_ways: { slot: 'target', param: 'companion', path: ['Let {them} make {their} own way'] },
     send_off: { slot: 'target', param: 'companion', path: ['Tell {them} not to wait for you'] },
     // What is told to whoever has joined (the owner, 16 November: through the companion, as a real act). By name, as

@@ -39,7 +39,7 @@ export type More = 'press' | 'beside';
 export interface Depth { intent: string; title: string; says?: string; stake?: string; odds?: string; why?: Why[];
   more?: More; asked?: Asked[] }
 // What a row stakes, as its act says it.
-export type Staked = Pick<Choice, 'costs' | 'final' | 'spends' | 'follows' | 'looks' | 'disabled'> & { fight?: string };
+export type Staked = Pick<Choice, 'costs' | 'final' | 'spends' | 'follows' | 'looks' | 'disabled'> & { fight?: string; terms?: string };
 // What of a depth a second look is said from.
 type Colour = Pick<Why, 'aspect' | 'said'> & Partial<Pick<Why, 'means'>>;
 interface Weighed { title: string; says: string; why: readonly Colour[] }
@@ -76,7 +76,7 @@ export class RowDepth {
   }
   // In the order a title says them ("Heave · unlikely · one try"). One that cannot be done says why instead.
   private static stakes(intent: string, c: Staked): string[] {
-    const said = c.disabled ? [] : [c.costs && !ChoicePrice.says(intent, c.costs) ? `${c.costs} coin` : '',
+    const said = c.disabled ? [] : [c.costs && !ChoicePrice.says(intent, c.costs) ? [`${c.costs} coin`, c.terms].filter(Boolean).join(' ') : '',
       c.spends ? ChoiceList.minutes(c.spends) : '', ...c.follows?.split(' · ') ?? [], c.looks ?? '',
       c.final ? 'one try' : '', c.fight ?? ''];
     return said.filter(s => s && !intent.includes(s));

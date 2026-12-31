@@ -1,4 +1,4 @@
-import type { Choice } from '../presentation/choice-list';
+import { ChoiceList, type Choice } from '../presentation/choice-list';
 import type { MemberRow, Screen, Waiting } from '../presentation/screen-types';
 import type { View } from './menu-model';
 import { SheetApart } from './sheet-apart';
@@ -28,6 +28,8 @@ export class HeroPage {
   static readonly back = 'hero:back';
   // The page of a companion's the two acts are on.
   static readonly part = 'part';
+  // The page the rest of a companion's is on, while they wait to be answered.
+  static readonly rest = 'rest';
   // By the act it leads to, on the sheet as here: "Gather the company" promised companions to one who had none
   // (the blind reader, OR-12536).
   static readonly rehearse = 'Rehearse a fight';
@@ -40,7 +42,7 @@ export class HeroPage {
     const parting = !!m.terms && page === this.part;
     return { member: m.id, hero, rail: this.others(screen, m), ...!m.terms ? { terms: [], rows: this.own(screen, m) }
       : parting ? { asks: true as const, terms: [m.terms.waits, m.terms.parts], rows: this.parting(m) }
-      : { terms: [m.terms.said], rows: this.companion(screen, m) } };
+      : { terms: [m.terms.said], rows: this.companion(screen, m, page) } };
   }
   private static own(screen: Shown, m: MemberRow): Choice[] {
     return [this.changing(m), ...screen.party.some(p => p.hp > 0) ? [{ id: 'hero:company',
@@ -48,15 +50,27 @@ export class HeroPage {
     this.away()];
   }
   private static away(command = 'view:here'): Choice { return { id: this.back, label: 'Back', tone: 'company', command }; }
-  // Somebody who has joined: talked to, seen to, told to wait or parted with.
-  private static companion(screen: Shown, m: MemberRow): Choice[] {
+  // Somebody who has joined: talked to, seen to, told to wait or parted with. One who has asked for a share is answered
+  // here, where the page says that they wait to be, and the rest is a page on.
+  private static companion(screen: Shown, m: MemberRow, page?: string): Choice[] {
     const name = Words.given(m.name), row = screen.people?.find(p => p.id === m.terms!.who);
+    const answers = this.answers(row);
+    if (answers.length && page !== this.rest) {
+      return [...answers, { id: 'hero:rest', label: 'Something else…', tone: 'company',
+        command: `view:hero:${m.id}#${this.rest}` }, this.away()];
+    }
     const told = this.told(m).length > 0;
     return [...m.hp > 0 && row?.companion ? [{ id: `${row.id}#talk`, label: `Talk with ${name}`, tone: 'person' as const,
       command: `focus:talk:${row.id}` }] : [],
     { ...this.changing(m), label: `What ${name} carries and can do` },
     ...told || m.terms!.owing ? [{ id: 'hero:part', label: 'Wait here, or part…', tone: 'company' as const,
-      command: `view:hero:${m.id}#${this.part}` }] : [], this.away()];
+      command: `view:hero:${m.id}#${this.part}` }] : [],
+    this.away(answers.length ? `view:hero:${m.id}` : undefined)];
+  }
+  // What a share asked for is answered with.
+  private static answers(row: { id: string; acts: MemberRow['acts'] } | undefined): Choice[] {
+    return ChoiceList.flatten(row?.acts ?? [], row?.id ?? '', 'person')
+      .filter(c => ['grant_share', 'refuse_share'].includes(c.does ?? '') && !!c.command);
   }
   private static told(m: MemberRow): MemberRow['acts'] {
     return m.acts.filter(a => Services.orders.has(a.does ?? '') && !!a.command);

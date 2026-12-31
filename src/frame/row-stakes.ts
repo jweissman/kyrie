@@ -20,16 +20,19 @@ export class RowStakes {
   // word: what a talk's row says at its press, being titled by it (FourAsks): what that costs is the row's to say.
   // "Averne Fennick: to join the company" had said her three coin only once it was pressed (OR-13388).
   of(row: Choice, word?: Choice): Staked {
-    const staked = word?.priced ? { costs: word.priced.coin }
+    const staked = word?.priced ? { costs: word.priced.coin, ...RowStakes.terms(word) }
       : RowStakes.own(row) ?? (row.command ? this.by.get(row.command) : undefined);
     return { ...staked, ...row.disabled ? { disabled: row.disabled } : {} };
   }
+  // What its coin is for ("6 coin for a week").
+  private static terms({ priced }: Choice): Staked { return priced?.terms ? { terms: priced.terms } : {}; }
   // What a row's own fields say it stakes, none where it stakes nothing.
   private static own(c: Choice): Staked | undefined {
     const way = c.moves || ChoiceList.journey(c.command);
     const spends = c.spends ?? (way && c.minutes && c.minutes >= 60 ? c.minutes : 0);
     const fight = way ? undefined : c.marks?.find(m => m.kind === 'fight')?.brief;
-    return c.costs || c.final || c.looks || c.follows || spends || fight ? { ...c.costs ? { costs: c.costs } : {},
+    return c.costs || c.final || c.looks || c.follows || spends || fight ? {
+      ...c.costs ? { costs: c.costs, ...this.terms(c) } : {},
       ...c.final ? { final: c.final } : {}, ...spends ? { spends } : {}, ...c.follows ? { follows: c.follows } : {},
       ...c.looks ? { looks: c.looks } : {}, ...fight ? { fight } : {} } : undefined;
   }

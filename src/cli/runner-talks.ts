@@ -75,6 +75,10 @@ export class RunnerTalks {
         marks: this.marked(base.marks, r), ...r.note && !known ? { note: r.note } : {} }];
     });
   }
+  // What the question reads out of its own: a focus asked in place of the four, or a page of a talk (TalkAsked.brings).
+  static read(q: Question | undefined): string[] {
+    return [...q?.talk?.brings ?? [], q?.place?.says ?? ''].map(l => Typography.plain(l));
+  }
   // What the talk is left by, where no row of it is (TalkAsked.dismiss, DR-332): beside its rows, in the rest.
   static away({ talk }: Question): Offered[] {
     const away = talk && WayOut.of({ talk });
