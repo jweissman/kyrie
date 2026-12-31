@@ -1062,7 +1062,10 @@ Feature: Dungeons and sites
     How: a table by tradition of what each room gives and wants, kept when a place is made. Acceptance: two shrines
       whole and one a ruin, of one tradition, within one country; the ruin's founder can be dug for with no word from
       the page that it is there; and a blind player finds it from the other two
-    Status: open (30 Dec)
+    Status: open (30 Dec): the table is there (data/generation/traditions.json; src/topology/place-traditions.ts; DR-654),
+      and is kept by whatever is built by it: 200 keys each of a shrine, a hall and a library in two traditions are told
+      apart by the plan alone, and what an abbey in ruin goes without is named (test/great-places; test/small/place-words).
+      Left: all of it in play, the two shrines and the ruin in one country, the digging, and the blind player
     When: gamma, World
 
   @OR-13993 @P1 @requirement

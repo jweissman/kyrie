@@ -609,8 +609,14 @@ those of one floor (`src/topology/place-forms.ts` and `place-words.ts` list them
 - `port('serve', 'buttery', …)` in a part, and `join('walk', 'hall.serve', 'kitchen.dish', …)` where the parts are put
   together. A name that is not one is refused with the names there are.
 - `up('stairs', …)`: floor over floor, rising, as `down` sinks.
-- `built('old_rite', …)`: refused where a room goes without what the file's `traditions` say it must have, and within
-  how many ways: `gives` by role, and `wants` by tradition and role (`all` for what every tradition wants).
+- `built('old_rite', …, 'shrine')`: refused where a room goes without what the tradition says it must have. The table is
+  `data/generation/traditions.json`, which a file of templates names under `traditions`: what each role `gives`, and what
+  each `wants`, by tradition (`all` for what holds in every one). A want is a number, the most ways off it may be; or how
+  it lies: `within`, `lies` (below, level, above), `past`, where whoever comes must pass it first, and `round`, where it is
+  on a way round (or, false, on none). Give the tradition its ground plan, which is what anybody sees first. The last word of
+  `built` is the place's heart, the room the rest is for, and the tradition's `heart` wants are held of it whatever it is.
+  So a shrine and a hall of one people are put together alike, and a new tradition is a line of the table that asks
+  something of the heart that no other does. `doc/authoring/examples/two-traditions.json` builds one set of rooms in two.
 - `after('fallen', …, {at: 'founder'})`: the same place when this has befallen it (abandoned, burned, drowned, fallen,
   turned, held, added, parted, dug, overgrown; `src/topology/place-events.ts` says what each does). Rooms keep their
   names, and one that is lost is there still, behind ways that must be made.

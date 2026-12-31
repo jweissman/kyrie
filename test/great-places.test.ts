@@ -1,9 +1,8 @@
 import { describe, expect, it } from 'bun:test';
-import patterns from '../doc/authoring/examples/patterns.json';
+import { PlaceFiles } from '../src/cli/place-file';
 import { PlaceTool } from '../src/cli/place-tool';
 import type { GraphPlace } from '../src/topology/place-graph';
 import { PlaceCensus } from '../src/topology/place-census';
-import type { Tables, Templates } from '../src/topology/place-inheriting';
 import { PlaceRealms } from '../src/topology/place-realms';
 import { PlaceTemplates, type PlaceDrawn } from '../src/topology/place-templates';
 import { PlaceTraditions } from '../src/topology/place-traditions';
@@ -11,9 +10,9 @@ import { PlaceTraditions } from '../src/topology/place-traditions';
 // The great places an author reads (OR-13990, DR-670 to DR-672; doc/authoring/examples/patterns.json), each drawn by
 // two hundred keys: every one at its first asking, none wrong by the engine's own checks, and a hundred different
 // plans or more of each kind. A few keys of each are the push's (test/small/place-words).
-const { tables, templates, traditions, ...making } = patterns;
-const places = new PlaceTemplates(tables as unknown as Tables, templates as unknown as Templates,
-  { ...making, traditions: traditions as never, laid: false });
+const at = 'doc/authoring/examples', patterns = PlaceFiles.read(`${at}/patterns.json`);
+const traditions = new PlaceTraditions(patterns.making.traditions);
+const places = new PlaceTemplates(patterns.tables, patterns.templates, { ...patterns.making, laid: false });
 class Great {
   static readonly drawn = new Map<string, PlaceDrawn[]>();
   static of(kind: string): PlaceDrawn[] {
@@ -48,17 +47,41 @@ describe('great places written from patterns', () => {
     expect(Great.who('deep', 'singular')).toEqual(['secret']);
   }, 20_000);
   it('are read, when something has befallen them, by what their tradition says is not there', () => {
-    const of = new PlaceTraditions(traditions as never), roles = new Map<string, string>();
     let read = 0;
     for (const { graph } of Great.of('abbey_in_ruin')) {
-      for (const p of graph.places) { roles.set(p.id, p.was ?? p.role!); }
-      const lost = new Set(graph.places.filter(p => p.now === 'lost').map(p => p.id));
-      for (const want of of.missing(graph.places.filter(p => !lost.has(p.id)), graph.ways)) {
+      const lost = graph.places.filter(p => p.now === 'lost');
+      for (const want of traditions.missing({ ...graph, places: graph.places.filter(p => !lost.includes(p)) })) {
         read++;
-        expect([want, [...lost].some(id => of.gives(roles.get(id)).includes(want.what))]).toEqual([want, true]);
+        // A room is gone; or, of what ought to be passed, there is a way in that whoever built it did not make.
+        const gone = lost.some(p => traditions.gives(p.tradition, p.was ?? p.role).includes(want.what));
+        const round = want.past && graph.ways.some(w => w.past && w.opens !== 'made');
+        expect([want, gone || round]).toEqual([want, true]);
       }
     }
     expect(read).toBeGreaterThan(50);
+  }, 20_000);
+});
+describe('two traditions of one set of rooms', () => {
+  it('are told apart by the plan alone, in a shrine, a hall and a library of each', () => {
+    const { tables, templates, making } = PlaceFiles.read(`${at}/two-traditions.json`), both = ['old_rite', 'march_lords'];
+    const drawer = new PlaceTemplates(tables, templates, { ...making, laid: false });
+    for (const kind of ['a_shrine', 'a_hall', 'a_library']) {
+      const roles = both.map(tradition => {
+        const { drawn, fell, why } = PlaceCensus.of(drawer, kind, { given: { tradition } });
+        expect([kind, tradition, fell, why]).toEqual([kind, tradition, [], []]);
+        expect(new Set(drawn.map(d => Great.plan(d))).size).toBeGreaterThanOrEqual(40);
+        const could = drawn.map(d => traditions.could(d.graph).filter(t => both.includes(t)).join());
+        expect([kind, ...new Set(could)]).toEqual([kind, tradition]);
+        return [...new Set(drawn.flatMap(d => d.graph.places).map(p => p.role))].sort();
+      });
+      expect(roles[0]).toEqual(roles[1]!);
+    }
+  }, 20_000);
+  it('are kept to by the castle and the abbey', () => {
+    for (const [kind, tradition, other] of [['castle', 'march_lords', 'old_rite'], ['abbey', 'old_rite', 'march_lords']] as const) {
+      const could = Great.of(kind).map(d => traditions.could(d.graph));
+      expect([kind, could.every(c => c.includes(tradition) && !c.includes(other))]).toEqual([kind, true]);
+    }
   }, 20_000);
 });
 describe('the king\'s grave, an example of a floor', () => {

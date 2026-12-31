@@ -1,0 +1,48 @@
+{
+  "about": "What each people builds by (OR-13992, DR-671, DR-654; src/topology/place-traditions.ts reads it). `gives`: what a room of each role gives; `wants`: what a room cannot do without; each by tradition, and under `all` what holds in every one. A want is a number, the most ways off it may be, or how it lies: within so many ways, on a floor below, level or above; past, where whoever comes to the room must pass it first; and round, where it is on a way round (or, false, on none). `heart` is the room a place is for, whatever that is, so that one tradition's shrine, hall and library are put together alike: the old rite goes round by water before it and has its founder beneath it; the march lords let nobody by but in one line, past their dead and their watch, and stand on their stores. A tradition is added by a line here, and wants at least one thing of its heart that no other does. `wood` burns, and `open` is open ground (place-events.ts).",
+  "gives": {
+    "all": {
+      "well": ["water"], "cistern": ["water"], "pool": ["water"], "kitchen": ["food"], "cellar": ["stores"],
+      "store": ["stores"], "granary": ["stores", "grain"], "undercroft": ["stores"], "depot": ["stores"], "guard": ["watch"],
+      "barrack": ["watch"], "vestry": ["vestments"], "founder": ["founder"], "crypt": ["the dead"], "chapel": ["rite"],
+      "shrine": ["rite"], "nave": ["rite"], "oratory": ["rite"], "library": ["books"], "archive": ["books"],
+      "stable": ["beasts"], "armoury": ["arms"], "forge": ["arms"], "refuge": ["shelter"]
+    },
+    "old_rite": {"prior": ["rule"]},
+    "schoolmen": {"chancellor": ["rule"]}
+  },
+  "wants": {
+    "all": {
+      "hall": {"food": 3},
+      "kitchen": {"water": 2, "stores": 2},
+      "forge": {"stores": 2},
+      "kiln": {"stores": 2},
+      "brewhouse": {"stores": 1},
+      "stable": {"stores": 3},
+      "barrack": {"arms": 1},
+      "gatehall": {"watch": 1},
+      "scriptorium": {"books": 1},
+      "chapel": {"vestments": 1},
+      "mill": {"grain": 1}
+    },
+    "old_rite": {
+      "heart": {"water": {"past": true, "round": true}, "founder": {"within": 1, "lies": "below"}},
+      "shrine": {"vestments": 1, "founder": {"within": 1, "lies": "below"}},
+      "dorter": {"rule": 3}
+    },
+    "march_lords": {
+      "heart": {"founder": {"past": true, "round": false}, "watch": {"past": true, "round": false}, "stores": {"within": 1, "lies": "below"}},
+      "solar": {"rite": 1},
+      "hall": {"watch": 6}
+    },
+    "schoolmen": {
+      "lecture": {"books": 1}
+    },
+    "townsfolk": {
+      "nave": {"vestments": 1, "the dead": 2}
+    },
+    "many_hands": {}
+  },
+  "wood": ["cell", "dorter", "stable", "granary", "store", "library", "solar", "buttery", "brewhouse", "shop", "hut", "inn", "house", "schoolroom", "press"],
+  "open": ["approach", "forecourt", "court", "ward", "yard", "garden", "walk", "well", "churchyard", "square", "street", "lane", "close", "pond", "quay", "commons", "lists"]
+}

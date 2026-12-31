@@ -12,7 +12,8 @@ import { PlaceTraditions } from './place-traditions';
 //   port(name, where, a)                   others may join it here, where being a role or where it stands
 //   join(going, x, y, a, door, key)        one more way, from one part's port to another's: 'hall.serve', by the part's
 //                                          name and the port's, so that nobody outside a part need know its rooms
-//   built(tradition, a)                    refused where a room goes without what the tradition says it must have
+//   built(tradition, a, heart)             refused where a room goes without what the tradition says it must have; the
+//                                          heart, by its role or where it stands, being the room the rest is for
 //   after(event, a, {at, reach, …})        the same place when this has befallen it (PlaceEvents)
 // A name that is not one is refused, with those there are.
 export class PlaceWords {
@@ -58,17 +59,20 @@ export class PlaceWords {
     return ported.flatMap(p => p.ports!.map(q => `${FormNames.parts(a, p).join(' ')}.${q}`)).join(', ') || 'none';
   }
   // Those of a part built in another tradition, or before something befell it, were held to their own.
-  built(tradition: string, a: Maybe): Maybe {
+  built(tradition: string, a: Maybe, heart?: string): Maybe {
     const { names } = this.traditions;
     if (!names.includes(tradition)) {
       throw new Error(`built() knows no tradition ${String(tradition)}: ${names.join(', ') || 'there are none'}`);
     }
     if (!a) { return a; }
+    const middle = heart && FormNames.one(a, heart).id;
     const theirs = new Set(a.places.filter(p => !p.tradition).map(p => p.id));
-    const places = a.places.map(p => theirs.has(p.id) ? { ...p, tradition } : p);
-    const missing = this.traditions.missing(places, [...a.run, ...a.off]).filter(w => theirs.has(w.by));
+    const places = a.places.map(p => theirs.has(p.id)
+      ? { ...p, tradition, ...p.id === middle ? { heart: true as const } : {} } : p);
+    const missing = this.traditions.missing({ entry: '', places, ways: [...a.run, ...a.off] })
+      .filter(w => theirs.has(w.by));
     if (missing.length) {
-      throw new Error(missing.map(w => `${PlaceForms.id(w.by, a.name)} (${w.role}) wants ${w.what} within ${w.within}`)
+      throw new Error(missing.map(w => `${PlaceForms.id(w.by, a.name)} (${w.role}) ${PlaceTraditions.said(w)}`)
         .join('; '));
     }
     return PlaceForms.kin(a, { ...a, places });

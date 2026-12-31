@@ -1,15 +1,15 @@
 import type { Finding } from './kyr-lint';
+import { PlaceFiles } from './place-file';
 import { PlaceCensus } from '../topology/place-census';
-import { PlaceInheriting, type Tables, type Templates } from '../topology/place-inheriting';
-import { PlaceTemplates, type PlaceMaking } from '../topology/place-templates';
+import { PlaceInheriting } from '../topology/place-inheriting';
+import { PlaceTemplates } from '../topology/place-templates';
 
 // A file of Deem's templates linted (OR-13782): what a template would keep of the one it is drawn in; and of each that
 // draws a place by itself, whether it has a plain shape for a life whose every draw is refused, whether that is sound,
 // and whether it is wanted oftener than once in a hundred lives.
-interface TemplateFile extends PlaceMaking { tables?: Tables; templates?: Templates }
 export class PlaceLint {
   static findings(path: string, text: string): Finding[] {
-    const { tables = {}, templates = {}, goings, laid, traditions } = JSON.parse(text) as TemplateFile;
+    const { tables, templates, making } = PlaceFiles.of(path, text);
     const kept = PlaceInheriting.wrong(tables, templates);
     if (kept.length) { return kept.map(m => this.said(path, m)); }
     const plain = Object.keys(templates).filter(t => PlaceTemplates.plain in templates[t]!);
@@ -19,7 +19,7 @@ export class PlaceLint {
       + ' shape a life has where every draw is refused'));
     if (!plain.length) { return none; }
     try {
-      const places = new PlaceTemplates(tables, templates, { goings, laid, traditions });
+      const places = new PlaceTemplates(tables, templates, making);
       return [...none, ...plain.flatMap(t => this.counted(path, t, places))];
     } catch (e) { return [...none, this.said(path, (e as Error).message)]; }
   }
