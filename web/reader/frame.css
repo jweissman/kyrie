@@ -84,9 +84,10 @@ html, body { overflow: hidden; }
 .title-menu ul { list-style: none; margin: 0; padding: 0; }
 .title-menu ul { display: grid; gap: 6px; }
 /* The title's composition (OR-12571; the owner, 27 December: "a very simple layout"): the name, and the ways in under it
-   in words, about the screen's middle, and nothing else on it but the rail's marks. The name stands where it does with
+   in words, a little under the screen's middle (--title-low), so that the company over it has room above their heads, and
+   nothing else on it but the rail's marks. The name stands where it does with
    one way in or two. */
-.title-menu.simple { width: auto; margin-top: calc((100vh - var(--title-name) * 1.1 - var(--title-gap) - var(--title-way) * 2) / 2); }
+.title-menu.simple { width: auto; margin-top: calc((100vh - var(--title-name) * 1.1 - var(--title-gap) - var(--title-way) * 2) / 2 + var(--title-low)); }
 .title-page[data-mode="title"] .title-main { align-self: start; }
 .title-menu.simple .mark { margin: 0 0 var(--title-gap); font: 400 var(--title-name)/1.1 var(--told); letter-spacing: -.02em;
   color: var(--ivory); text-align: center; white-space: nowrap; }
@@ -124,19 +125,25 @@ html, body { overflow: hidden; }
   text-transform: uppercase; padding-left: .26em; }
 /* On the title a way in is its words and its mark: no ground and no edge at rest. The rows' own face and small caps, a
    touch's height. */
-:root .title-menu.simple .way-in.choice-row.choice-row { width: auto; height: var(--title-way); min-width: 200px;
-  justify-content: center; padding: 0 26px; background: none; border-color: transparent; box-shadow: none;
-  color: var(--ivory-78); }
-:root .title-menu.simple .way-in.choice-row.choice-row > .row-mark { left: 4px; top: 13px; bottom: 13px; }
+:root .title-menu.simple .way-in.choice-row.choice-row { width: auto; height: var(--title-way); min-width: 156px;
+  justify-content: center; padding: 0 24px; background: none; border-color: transparent; box-shadow: none;
+  color: var(--ivory-55); }
+:root .title-menu.simple .way-in.choice-row.choice-row > .row-mark { left: 6px; top: 15px; bottom: 15px; }
 :root .title-menu.simple .way-in.choice-row.choice-row > .row-label { font-size: 14px; letter-spacing: .26em;
   padding-left: .26em; }
 :root .title-menu .way-in.choice-row.choice-row:is([data-considered], :focus-visible) { color: var(--ivory); }
+/* The one the hand or the keys are on is told from the other by its words, full where the other's are dim: still no box
+   (DR-662: a grey button was the one thing here that was no painting and no word). */
+:root .title-menu.simple .way-in.choice-row.choice-row:is([data-considered], :focus-visible, :hover, :active) { background: none;
+  border-color: transparent; box-shadow: none; outline: none; }
 .title-page .credit { position: absolute; left: max(20px, env(safe-area-inset-left)); bottom: max(16px, env(safe-area-inset-bottom));
   margin: 0; font: 400 11.5px var(--do); color: var(--dim); letter-spacing: .04em; }
 /* The title stands in the dark with nothing behind it but the embers going up (the owner, 15 November: "just embers
    and getting rid of the background"): no painting, no sky, no ridge, no glow. They are pale, not gold: gold is seen
    only in an indicator (OR-189). */
-:is(.title-page, .sky-page) { --deep-top: #07080b; --deep-low: #141016; }
+/* Their dark is the paintings' own, a warm black: on the page's blue one each of the company had a shade about them, as if
+   stuck there (DR-662). */
+.shell:is(.phase-title, .phase-begin, .phase-closed) { background: #020202; }
 .motes { position: absolute; inset: 0; overflow: hidden; pointer-events: none; z-index: 0; }
 /* The embers are a field of particles drawn on a canvas (EmberField, EmberLoop; OR-2224): heat rising and cooling to
    the night's blue-white (OR-530), near and far, blown in the wind (OR-1803). Every colour of it within grey's range. */

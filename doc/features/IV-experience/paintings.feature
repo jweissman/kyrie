@@ -767,3 +767,16 @@ Feature: Paintings and portraits
     Spec: test/small/company-sitters.test.ts
     In: whoever is called somebody's child, or is still learning
     Test: has a young face, and whoever is only told by their work any
+
+  @OR-13965 @P2 @defect
+  Scenario: Nobody's arm lies across the face of whoever stands beside them
+    Spec: test/small/title-spread.test.ts
+    In: a company composed
+    Test: stands whoever holds an arm out behind the one it is held out to, whoever that is, and two liked as they were seen
+    Wanted: "When the dancer is immediately to the left of the lover, she needs to be behind him or her upraised arm
+      will be in his face". Her arm hid over a quarter of the face of 220 of the 221 who could stand at her right, and
+      the puppeteer's hid 17 at his left | the owner, 30 December (asks/2026-12-30-who-stands-by-whom.md, DR-662)
+    Status: closed (30 Dec, r6-batch17): whoever reaches so far at the height of the head stands behind the one they
+      reach toward (Stances.before), wherever a company stands: of all 48,620 pairs none hides more than 8 in 100 of a
+      face. The spec there was had asked too little, and passed her
+    When: M22-beta, Game

@@ -711,3 +711,30 @@ Feature: The title and Play
       the owner, 29 December (asks/2026-12-29-the-title-spread.md, DR-610)
     Status: open (29 Dec): waits on the owner's next plates
     When: M22-beta, Game
+
+  @OR-13966 @P3 @requirement
+  Scenario: Two who look well side by side are brought together on the title
+    Spec: test/small/title-spread.test.ts
+    In: a spread of sitters
+    Test: has two who look well side by side in a good part of its companies, and no two of them time after time
+    Wanted: "Orestes immediately to the right of ariadne looks like they're 'together' or even holding one another,
+      their heads close ... possibly encouraging certain ones that look nice" | the owner, 30 December
+      (asks/2026-12-30-who-stands-by-whom.md, DR-662)
+    Status: closed (30 Dec, r6-batch17): forty-one pairs chosen by eye (data/paintings/pairs.json), each with who
+      stands before; one title in two has a pair where it is drawn by glances or a theme, and none where hue draws it
+    When: M22-beta, Game
+
+  @OR-13967 @P2 @requirement
+  Scenario: The title's company is a group in one dark, with room over their heads
+    Spec: test/small/title-spread.test.ts
+    In: a company composed
+    Test: hides nobody's face, and leaves no two of them apart
+    Wanted: "It might be good just to review the title page overall too; it's starting to come together but somehow
+      not quite there". Seen on eight draws at three sizes: the highest hats ten pixels from the window's top and two
+      fifths of the page empty under them; every face of one size at one height; a dark shade about each figure, the
+      paintings' black being warm and the page's blue; and a grey button in the middle of a painting | the owner, 30
+      December (asks/2026-12-30-who-stands-by-whom.md, DR-662)
+    Status: closed (30 Dec, r6-batch17): the whole stands lower (--title-low); whoever is behind is a little higher,
+      smaller and dimmer; the page is the paintings' own dark; and a way in is its words and its mark, the one
+      considered in full ink. Looked at from 390 to 1920 wide, with one way in and with two
+    When: M22-beta, Game

@@ -4951,3 +4951,24 @@ Trade-off: the sickroom is chosen over a new story, so the first proof is an err
 
 [The commission, and where each part of it is](architecture/mission-22/beta/asks/2026-12-30-scenes-dramatized.md). Adds to: DR-638,
 DR-045. Rows: OR-13962 to OR-13964, OR-13918, OR-13919.
+
+### DR-662 · An arm goes behind a neighbour's face; pairs that look well are kept by eye; the title is a group and not a row · 2026-12-30 · active
+
+The owner, 30 December, of the sittings: "we should maybe consider either forbidding certain combinations or forcing a certain
+layering, and possibly encouraging certain ones that look nice", and of the title, "somehow not quite there". The lead's calls,
+which can be taken back:
+
+- **Layering is a rule and no list.** Whoever reaches out at the height of a head stands behind the one they reach toward, in
+  every company the game shows. Nobody is forbidden another but at the title, where a pair with no clean join is passed over.
+- **What looks well is a list and no rule.** data/paintings/pairs.json names two, the left one first, and who stands before. A
+  pair is added by somebody who has looked at it. A story they share is a reason, and heads that come close are a better one.
+- **A pair comes in one title of two** where glances or a theme draw it, and less where few are of the theme, so that nobody
+  leads it every time. Hue is left to its colours.
+- **Depth is shown:** behind is higher, smaller and dimmer, to the second place back, on the title alone.
+- **The page takes the paintings' dark,** near to black and warm. It is no light behind them (DR-047).
+- **The ways in have no box,** even considered: full ink against dim, and one width as they had.
+
+Trade-off: the name stands a little under the screen's middle, where it stood on it (DR-484).
+
+[The ask](architecture/mission-22/beta/asks/2026-12-30-who-stands-by-whom.md). Adds to: DR-610, DR-537, DR-484. Rows: OR-13965 to
+OR-13967.

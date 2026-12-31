@@ -1,4 +1,5 @@
 import measured from '../../data/paintings/figures.json';
+import liked from '../../data/paintings/pairs.json';
 import type { Standing } from '../ports/presentation-resources';
 
 // How each figure of a company stands, as measured from its picture (scripts/sitters-figures.py --measure; DR-610), in
@@ -28,14 +29,19 @@ export class Stances {
   // A company as one picture: how wide each one's place is, how far their face stands from the middle of it, and who
   // stands before whom. Between two, whoever is whole on that side stands before whoever the painting's edge cuts, so
   // that the cut is behind a shoulder and nobody is seen through; where neither is cut, or both are, the nearer to
-  // the middle.
+  // the middle. But an arm held out as high as a head goes behind whoever it is held out to, or it would lie across
+  // their face (the owner, 30 December, of the dancer beside the lover; DR-662), and two liked together stand as they
+  // were looked at (data/paintings/pairs.json).
   static together(ids: readonly (string | undefined)[]): Standing[] {
     const all = ids.map(id => this.of(id)), apart: number[] = [], depth = [0];
     let top = 0;
     for (let i = 0; i + 1 < all.length; i++) {
-      const [a, b] = [all[i]!, all[i + 1]!], left = this.before(a, b) ?? i + 1 >= all.length / 2;
+      const [a, b] = [all[i]!, all[i + 1]!];
+      const left = this.liked(ids[i], ids[i + 1]) ?? this.before(a, b) ?? i + 1 >= all.length / 2;
       const clear = (left ? a.head[1] : b.head[0]) + this.near.face;
-      apart.push(Math.min(this.near.most, Math.max(clear, (a.reach[1] + b.reach[0]) * this.near.of)));
+      // Two who hold an arm out to each other stand as far apart as the shorter arm.
+      const most = Math.max(this.near.most, Math.min(a.head[1], b.head[0]) + this.near.face);
+      apart.push(Math.min(most, Math.max(clear, (a.reach[1] + b.reach[0]) * this.near.of)));
       depth.push(depth[i]! + (left ? -1 : 1));
       top = Math.max(top, depth[i + 1]!);
     }
@@ -45,8 +51,28 @@ export class Stances {
         depth: depth[i]! - top };
     });
   }
-  // Whether the one at the left stands before the one at the right, by where the paintings' edges cut them.
+  // Two who look well together, by their pictures' ids from the left, and whether the one at the left is before.
+  static readonly pairs: Readonly<Record<string, boolean>> = Object.fromEntries(Object.entries(liked.pairs)
+    .map(([two, before]) => [two.split(' ').map(n => `sitting-${n}`).join(' '), before === 'left']));
+  static liked(left: string | undefined, right: string | undefined): boolean | undefined {
+    return this.pairs[`${left} ${right}`];
+  }
+  // Whether two side by side have a clean join: they were looked at and liked; or whoever stands before is whole on
+  // that side, and they do not both hold an arm out to the other.
+  static joined(left: string, right: string): boolean {
+    if (this.liked(left, right) !== undefined) { return true; }
+    const a = this.of(left), b = this.of(right);
+    if (this.reaching(a.head[1]) && this.reaching(b.head[0])) { return false; }
+    const before = this.before(a, b);
+    return before === undefined ? Math.min(a.cut[1], b.cut[0]) <= .05 : (before ? a.cut[1] : b.cut[0]) <= .05;
+  }
+  // Whether somebody reaches so far at the height of the head that no neighbour's face could be clear of it.
+  private static reaching(head: number): boolean { return head > this.near.most - this.near.face; }
+  // Whether the one at the left stands before the one at the right: by an arm held out, then by where the paintings'
+  // edges cut them.
   private static before(a: Stance, b: Stance): boolean | undefined {
+    const out = this.reaching(a.head[1]);
+    if (out !== this.reaching(b.head[0])) { return !out; }
     const [mine, theirs] = [a.cut[1], b.cut[0]];
     return Math.abs(mine - theirs) < .05 ? undefined : mine < theirs;
   }

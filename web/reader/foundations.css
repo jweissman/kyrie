@@ -160,7 +160,7 @@
   --tone-gold: var(--gold); --tone-green: var(--verdigris); --tone-blue: var(--azure);
   --tone-red: var(--ember); --tone-violet: var(--violet);
   /* The title's composition (frame.css): its name, a way in under it, and the room between. */
-  --title-name: clamp(46px, min(15.4vw, 17vh), 118px); --title-way: 48px; --title-gap: clamp(20px, 6vh, 56px);
+  --title-name: clamp(46px, min(15.4vw, 17vh), 118px); --title-way: 48px; --title-gap: clamp(20px, 6vh, 56px); --title-low: 9vh;
   /* The aside beside the scene (aside.css): its width, and the least a scene keeps beside it. */
   --aside-w: 360px; --scene-least: 880px;
   /* The page's size (Options): a zoom of the whole page, its window units divided by it (reader.css). */

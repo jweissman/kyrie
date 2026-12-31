@@ -85,9 +85,9 @@
    before the name does. Nobody is let go at a side: who stands at an end is whole there
    (Spread), and where a picture is cut a neighbour stands before it (Stances). ---- */
 .title-company { --half: calc((var(--title-name) * 1.1 + var(--title-gap) + var(--title-way) * 2) / 2);
-  --head: calc(50vh - var(--half)); position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+  --head: calc(50vh - var(--half) + var(--title-low)); position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
 .title-company.coming { animation: fade-in 1200ms var(--ease) both; }
-.title-company .together { --least: 0px; --fig: min(calc(var(--head) * 1.56), calc(100vw / (var(--span) + .22)));
+.title-company .together { --least: 0px; --fig: min(calc(var(--head) * 1.46), calc(100vw / (var(--span) + .08)));
   --breast: calc(var(--fig) * .72); --row: calc(var(--breast) + var(--title-name) * 1.1 + var(--title-gap) * .8);
   position: absolute; left: 0; right: 0; top: calc(var(--head) - var(--breast)); overflow: visible; background: none;
   --let-go: linear-gradient(180deg, transparent, #000 5%, #000 calc(var(--fig) * .58), rgb(0 0 0 / .68) var(--breast),
@@ -95,5 +95,9 @@
     transparent min(100%, calc(var(--fig) * 1.07)));
   mask-image: var(--let-go); }
 .title-company .together::after { display: none; }
-/* Each picture whole from its top, where the tallest hat is. */
-.title-company .together .fighter .face img { top: 0; }
+/* Each picture whole from its top, where the tallest hat is; and a group and not a row (the owner, 30 December: "somehow
+   not quite there"; DR-662): whoever stands behind is a little higher, smaller and further out of the light, by how far
+   behind they are, to the second. */
+.title-company .together .fighter { --behind: calc(0 - max(-2, var(--depth, 0))); }
+.title-company .together .fighter .face img { top: calc(var(--fig) * (.055 - .034 * var(--behind)));
+  scale: calc(1.03 - .045 * var(--behind)); filter: brightness(calc(1.04 - .13 * var(--behind))); transform-origin: 50% 30%; }

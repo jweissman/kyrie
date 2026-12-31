@@ -753,6 +753,7 @@ owner's sitters (`assets/sittings`) are chosen before the old masters for whoeve
    The script measures the figure as it makes it (`data/paintings/figures.json`: how far it reaches, where the painting's
    edge cuts it, what colour it wears), by which a company is composed; name it under a theme or more in
    `data/paintings/themes.json` (divinity, virtue, fiction, archetype), and look at it in the lookbook's title spreads.
+   Where they look well beside somebody, name the two in `data/paintings/pairs.json`, and who stands before.
 5. Count what goes against people's words with `bun scripts/likeness-census.ts`.
 
 `bin/kyrie suggest paintings [--terrain t]` lists painted places no place uses yet.

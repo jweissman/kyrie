@@ -80,20 +80,32 @@ export class Spread {
     return [...of].filter(id => CompanySitters.stands[id] && this.whole(id));
   }
   static drawn(key: string, asked?: SpreadKind): { kind: SpreadKind; by: string; ids: string[] } {
-    const kind = asked ?? this.kinds[Likeness.hash(`${key}:kind`) % this.kinds.length]!;
+    const kind = asked ?? this.kinds[Likeness.hash(`${key}:kind`) % this.kinds.length]!, two = this.two(kind, key);
     for (let n = 0; ; n++) {
-      const ids = this.once(kind, `${key}:${n}`);
+      const ids = this.once(kind, `${key}:${n}`, two);
+      if (two && n < this.tries && !(ids && ` ${ids.join(' ')} `.includes(` ${two.join(' ')} `))) { continue; }
       if (ids && new Set(ids.map(id => Likeness.sitter(id)!.sex)).size > 1) {
         return { kind, by: this.said[kind], ids };
       }
     }
   }
-  private static once(kind: SpreadKind, key: string): string[] | undefined {
+  // Two who look well side by side (Stances.pairs), for one company in two, and fewer where few pairs are of the kind,
+  // or the same two would lead it every time: a line is drawn again until it has them, and after so many tries goes on
+  // without. None where hue draws, which asks a colour of each place.
+  private static readonly tries = 30;
+  private static two(kind: SpreadKind, key: string): string[] | undefined {
+    if (kind === 'hue') { return undefined; }
+    const may = new Set(this.sitters(kind));
+    const pairs = Object.keys(Stances.pairs).map(p => p.split(' ')).filter(p => p.every(id => may.has(id)));
+    if (Likeness.hash(`two:${key}`) / 2 ** 32 >= Math.min(.5, pairs.length * .06)) { return undefined; }
+    return pairs[Math.floor(Likeness.hash(`${key}:pair`) / 2 ** 32 * pairs.length)];
+  }
+  private static once(kind: SpreadKind, key: string, two?: readonly string[]): string[] | undefined {
     const slots = this.slots(kind, key);
     const pool = this.sitters(kind)
       .map(id => ({ id, at: Likeness.hash(`${key}:${id}`) / (slots[0]!.worn ? this.plain(id) : 1) }))
       .sort((a, b) => a.at - b.at).map(d => d.id);
-    return this.stood(slots, pool, []);
+    return this.stood(slots, two ? [two[0]!, ...pool] : pool, [], two);
   }
   // Where each in the line looks, and what they wear: the ways round, each one or two, and for the colours as many as
   // there are colours.
@@ -109,22 +121,23 @@ export class Spread {
   }
   // The line filled from the left, the first in the drawn order who may stand in each place; gone back on where
   // nobody may.
-  private static stood(slots: readonly Slot[], pool: readonly string[], line: string[]): string[] | undefined {
+  private static stood(slots: readonly Slot[], pool: readonly string[], line: string[],
+    two?: readonly string[]): string[] | undefined {
     const slot = slots[line.length];
     if (!slot) { return line; }
-    for (const id of pool) {
+    for (const id of two && line.at(-1) === two[0] ? [two[1]!, ...pool] : pool) {
       const last = line.length === slots.length - 1;
       if (line.includes(id) || this.gaze(id) !== slot.gaze || slot.worn && this.worn(id) !== slot.worn
         || !this.beside(line.at(-1), id) || last && !this.beside(id, undefined)) { continue; }
-      const whole = this.stood(slots, pool, [...line, id]);
+      const whole = this.stood(slots, pool, [...line, id], two);
       if (whole) { return whole; }
     }
     return undefined;
   }
   // Whether two may stand side by side, or one at the line's end with nobody beside them: an end is no cut one's, and
-  // of two together one at the least is whole where they meet.
+  // of two together whoever stands before is whole where they meet (Stances.joined).
   private static beside(left: string | undefined, right: string | undefined): boolean {
-    const mine = left ? Stances.of(left).cut[1] : 0, theirs = right ? Stances.of(right).cut[0] : 0;
-    return left && right ? Math.min(mine, theirs) <= .05 : Math.max(mine, theirs) <= this.cut;
+    if (left && right) { return Stances.joined(left, right); }
+    return Math.max(left ? Stances.of(left).cut[1] : 0, right ? Stances.of(right).cut[0] : 0) <= this.cut;
   }
 }

@@ -50,10 +50,22 @@ describe('a spread of sitters', () => {
     const cut = (id: string) => Stances.of(id).cut;
     for (const ids of lines) {
       expect([ids, cut(ids[0]!)[0] <= Spread.cut, cut(ids.at(-1)!)[1] <= Spread.cut]).toEqual([ids, true, true]);
-      const bare = ids.slice(1).filter((id, i) => Math.min(cut(ids[i]!)[1], cut(id)[0]) > .05);
+      // (But two who were looked at together and liked: Stances.pairs.)
+      const bare = ids.slice(1).filter((id, i) => Math.min(cut(ids[i]!)[1], cut(id)[0]) > .05
+        && Stances.liked(ids[i], id) === undefined);
       expect([ids, bare]).toEqual([ids, []]);
     }
     expect(lines.flat().filter(id => Stances.of(id).shaft)).toEqual([]);
+  });
+  // The owner, 30 December: "orestes immediately to the right of ariadne looks like they're 'together' ... possibly
+  // encouraging certain ones that look nice" (DR-662).
+  it('has two who look well side by side in a good part of its companies, and no two of them time after time', () => {
+    const held = lines.map(ids => ids.slice(1).map((id, i) => `${ids[i]} ${id}`).filter(two => two in Stances.pairs));
+    const of = Map.groupBy(held.flat(), two => two), share = held.filter(h => h.length).length / lines.length;
+    expect([share > .2, share < .5]).toEqual([true, true]);
+    expect([...of].filter(([, n]) => n.length > lines.length * .05).map(([two]) => two)).toEqual([]);
+    expect(Spread.drawn('draw 72', 'fiction').ids.join(' ')).toContain('sitting-ariadne sitting-orestes');
+    expect(Object.keys(Stances.pairs).join(' ').split(' ').filter(id => !(id in Stances.all))).toEqual([]);
   });
 });
 
@@ -71,12 +83,32 @@ describe('a company composed', () => {
       for (let i = 1; i < line.length; i++) {
         const apart = at[i]! - at[i - 1]!, left = stand[i - 1]!.depth > stand[i]!.depth;
         const [a, b] = [Stances.of(line[i - 1]), Stances.of(line[i])];
-        // Whoever is behind has their face clear of the head before it; and the two overlap at the shoulder.
-        const face = Math.min(Stances.near.most, left ? a.head[1] : b.head[0]);
-        expect([line, i, apart >= face - .01]).toEqual([line, i, true]);
-        expect([line, i, apart <= Stances.near.most + .01]).toEqual([line, i, true]);
+        // Whoever is behind has their face clear of all that is held before it at that height; and the two overlap at
+        // the shoulder, but for two who hold an arm out to each other. (It had asked for no more than the
+        // furthest two may stand, and so passed the dancer with her arm across the lover's face: OR-13965.)
+        const held = left ? a.head[1] : b.head[0], most = Math.max(Stances.near.most, held + Stances.near.face);
+        expect([line, i, apart >= held + Stances.near.face - .01]).toEqual([line, i, true]);
+        expect([line, i, apart <= most + .01]).toEqual([line, i, true]);
       }
     }
+  });
+  // The owner, 30 December: "when the dancer is immediately to the left of the lover, she needs to be behind him or her
+  // upraised arm will be in his face".
+  it('stands whoever holds an arm out behind the one it is held out to, whoever that is, and two liked as they were seen', () => {
+    const before = (l: string, r: string) => { const [a, b] = Stances.together([l, r]); return a!.depth > b!.depth; };
+    expect([before('sitting-dancer', 'sitting-lover'), before('sitting-ariadne', 'sitting-orestes')]).toEqual([false, true]);
+    // Everybody beside each who reaches far at the height of the head (the dancer, the puppeteer, the sentry …).
+    const far = ids.filter(id => Math.max(...Stances.of(id).head) > .25);
+    expect(far.length).toBeGreaterThan(3);
+    const across = ids.flatMap(l => ids.filter(r => r !== l && (far.includes(l) || far.includes(r))).filter(r => {
+      const left = before(l, r), [a, b] = Stances.together([l, r]);
+      const apart = a!.wide / 2 - a!.aside + b!.wide / 2 + b!.aside;
+      return (left ? Stances.of(l).head[1] : Stances.of(r).head[0]) + Stances.near.face > apart + .01;
+    }).map(r => `${l} ${r}`));
+    expect(across).toEqual([]);
+    const otherwise = Object.entries(Stances.pairs)
+      .filter(([two, left]) => before(...two.split(' ') as [string, string]) !== left);
+    expect(otherwise).toEqual([]);
   });
   it('stands whoever is whole before whoever the painting\'s edge cuts, and has somebody foremost', () => {
     for (const line of five) {
@@ -84,6 +116,9 @@ describe('a company composed', () => {
       expect(Math.max(...stand.map(s => s.depth))).toBe(0);
       const wrong = line.slice(1).filter((id, i) => {
         const mine = Stances.of(line[i]).cut[1], theirs = Stances.of(id).cut[0];
+        // An arm held out goes behind whatever is cut; two who are liked stand as they were seen.
+        const out = Math.max(Stances.of(line[i]).head[1], Stances.of(id).head[0]) > .32;
+        if (out || Stances.liked(line[i], id) !== undefined) { return false; }
         return Math.abs(mine - theirs) >= .05 && (mine < theirs) !== (stand[i]!.depth > stand[i + 1]!.depth);
       });
       expect([line, wrong]).toEqual([line, []]);

@@ -203,6 +203,9 @@ All of it, batch by batch, is in [the news of r5](architecture/mission-22/beta/n
   the head of the words, and a press on it opens how the company stands.
 - **Three ways gone on from one homecoming** (OR-13781; doc/design/2026-12-30-why-coin-poses-no-choice.md): a second hand
   wins fights that were lost, plate keeps its wearer up, and the first purse buys both. No price was moved for it.
+- **The title's company stands as a group** (OR-13965 to OR-13967, DR-662): whoever is behind is higher and dimmer, the
+  page is as dark as the paintings are, and there is room over their heads. An arm held out goes behind the neighbour it
+  is held out to, and forty-one pairs who look well together, Ariadne and Orestes the first, are brought together.
 
 ## Next to land
 
