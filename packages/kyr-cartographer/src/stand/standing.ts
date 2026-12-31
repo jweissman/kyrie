@@ -12,6 +12,8 @@ export class Standing {
   readonly undone: StandWay[] = [];
   // The left, the top, the right and the foot of all that stands.
   box: readonly [number, number, number, number] = [Infinity, Infinity, -Infinity, -Infinity];
+  // The ground that has a wall about it.
+  readonly walled: Box[] = [];
   // How far down the page anything may come.
   front = Infinity;
   // Whether what is well to one side of the way in may come farther, as it must where there is no other ground.
@@ -44,6 +46,7 @@ export class Standing {
   raise(block: Block, [X, Y]: Point | Box): void {
     for (const [id, [x, y, w, h]] of block.at) { this.put(id, [X + x, Y + y, w, h]); }
     for (const [x, y, w, h] of block.yards ?? []) { this.plot.lay([X + x, Y + y, w, h], Plot.yard); }
+    for (const [x, y, w, h] of block.walled ?? []) { this.walled.push([X + x, Y + y, w, h]); }
     for (const { way, at: [x, y], from, more = [] } of block.doors) {
       const own = this.no(from), 
         side = Ground.sides.find(d => this.plot.at(X + x - Ground.dx[d], Y + y - Ground.dy[d]) === own)!;

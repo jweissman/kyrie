@@ -1,0 +1,18 @@
+{
+  "version": 1,
+  "about": "A castle laid for its country (OR-13888), with no story of its own: its rooms and ways are of a record that no file has, laid by this installation's key from data/structures/laid/castle.json, which says what those named here are called (gate, ward, keep, solar, top, and the crawl). Every other room is there by the name that it was drawn by, and none of them is spoken of here. Whoever goes in by the gate is written in the book there, and whoever goes in by the crawl is not; the castellan and the lookout each know which it was.",
+  "source": ["castle.kyr", "../../structures/laid/castle.json"],
+  "rules": ["world", "bonds"],
+  "globals": ["party"],
+  "imports": ["party", "land", "outside", "near"],
+  "at": "outside",
+  "roles": {
+    "party": { "type": "group" },
+    "land": { "type": "place" },
+    "outside": { "type": "place" },
+    "near": { "type": "group" }
+  },
+  "generation": { "type": "great_castle", "context": { "ancestry": "human" }, "templates": "templates.json" },
+  "exports": { "house": "house", "serjeant": "serjeant", "castellan": "castellan", "lookout": "lookout", "written": "written" },
+  "unclocked": "the castle has stood for three hundred years, and lets in whoever is written in its book"
+}

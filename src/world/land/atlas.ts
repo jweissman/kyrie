@@ -53,7 +53,7 @@ export class Atlases {
     ruin: ['meadow', 'wood', 'heath', 'fell'], tower: ['fell', 'peak', 'heath'], grove: ['wood'], bog: ['fen'],
     mine: ['fell', 'peak'], sinkhole: ['heath', 'meadow', 'wood'], tide: ['fen'],
     forge: ['peak', 'fell'], rings: ['wood', 'meadow'], abbey: ['wood', 'meadow'], nave: ['peak', 'fell', 'heath'],
-    academy: ['fell', 'heath', 'meadow'] };
+    academy: ['fell', 'heath', 'meadow'], castle: ['heath', 'meadow', 'fell'] };
   // What a mine is sunk for, where the ground holds it (see Geology).
   static readonly ores = new Set(['iron', 'tin', 'copper', 'lead', 'silver', 'gold']);
   static place(atlas: Atlas, kind: string, at: { key: string; taken: number[] }): Spot | undefined {

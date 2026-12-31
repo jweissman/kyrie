@@ -75,6 +75,7 @@ export class StoodRooms {
       out.push({ at: StoodLines.box([x, middle[1] - 0.8, w, 1.6]), lies: 'path' }, { at: StoodLines.box([middle[0] - 0.8, y, 1.6, h]),
         lies: 'path' }, { at: StoodLines.round(middle, [2.4, 2.4], 20), lies: 'path' });
     }
+    for (const path of laid.includes('trodden') ? this.trodden(id, middle) : []) { out.push(path); }
     if (laid.includes('pool')) { out.push({ at: StoodLines.round(middle, [w / 2 - 1.2, h / 2 - 1.2], 18), lies: 'water' }); }
     if (deep) { out.push({ at: StoodLines.within(line, this.part(at, head, [0, deep])), lies: 'tile' }); }
     if (laid.includes('carpet')) {
@@ -82,6 +83,33 @@ export class StoodRooms {
       out.push({ at: StoodLines.box(this.part(at, head, [from, long - (deep ? 0 : 1)], 1.4)), lies: 'carpet' });
     }
     return out;
+  }
+  // From the wall by each door that is gone through, and not only gone into, to the middle.
+  private trodden(id: string, middle: Point): StructureMark[] {
+    const [x, y, w, h] = this.at(id), as = { lies: 'earth', tone: 1 } as const;
+    return [...this.floor.lanes].flatMap(({ way: { a, b }, squares }): StructureMark[] => {
+      const { walk, arched, open, keep } = this.rooms.get(a === id ? b : a)!;
+      if ((a !== id && b !== id) || !(walk ?? arched ?? open ?? keep)) { return []; }
+      const [u, v] = a === id ? squares[0]! : squares.at(-1)!;
+      return [{ at: [[StoodRooms.out(u, x, w), StoodRooms.out(v, y, h)], middle], ...as, line: true, wide: 1.6 }];
+    }).concat({ at: StoodLines.round(middle, [2.4, 2.4], 20), ...as });
+  }
+  // The middle of a square; or of one by a wall, where the wall is.
+  private static out(at: number, from: number, long: number): number {
+    return at === from ? at : at === from + long - 1 ? at + 1 : at + 0.5;
+  }
+  // A hole in the floor of a room, one square broad and two long, going down to the wall: by the corner that is
+  // farthest from its doors and from every stair there is in it, and clear of the walls at its head and foot.
+  hatch(id: string, stairs: readonly StoodStair[]): Pick<StoodStair, 'at' | 'down'> {
+    const [x, y, w, h] = this.at(id), held = stairs.filter(({ way: { a, b } }) => a === id || b === id)
+      .map(({ at: [u, v, p, q] }): Point => [u + p / 2, v + q / 2]), from = [...this.doors.get(id) ?? [], ...held];
+    const [u, v] = ([[x, y + 2], [x + w - 2, y + 2], [x, y + h - 2], [x + w - 2, y + h - 2]] as const)
+      .reduce((p, q) => StoodRooms.off(q, from) > StoodRooms.off(p, from) ? q : p);
+    return { at: [u, v, 2, 1], down: u === x ? 2 : 0 };
+  }
+  // How far a square is from the nearest of some.
+  private static off([x, y]: Point, all: readonly Point[]): number {
+    return all.reduce((n, [u, v]) => Math.min(n, Math.hypot(u - x, v - y)), Infinity);
   }
   // The ground a stair and whoever comes to it need clear.
   static kept({ at, down }: StoodStair): Box {

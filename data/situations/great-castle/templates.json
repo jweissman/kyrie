@@ -1,0 +1,37 @@
+{
+  "great_castle": {
+    "__no_id": true,
+    "ancestry": "human",
+    "name": "The castle that keeps the marsh",
+    "creatures": [],
+    "actors": { "order": [] },
+    "initial": [],
+    "outcomes": [],
+    "labels": {},
+    "casting": "=gen(great_castle_casting)"
+  },
+  "great_castle_casting": {
+    "__no_id": true,
+    "serjeant": "=gen(great_castle_serjeant)",
+    "castellan": "=gen(great_castle_castellan)",
+    "lookout": "=gen(great_castle_lookout)"
+  },
+  "great_castle_serjeant": {
+    "__no_id": true,
+    "_drawn": "=lookup(townsfolkName, #ancestry)",
+    ">name": "=another(#_drawn, defined('taken') ? #taken : nihil, #ancestry, 'he:great_castle_serjeant')",
+    ">raceId": "=#ancestry"
+  },
+  "great_castle_castellan": {
+    "__no_id": true,
+    "_drawn": "=lookup(townsfolkName, #ancestry)",
+    ">name": "=another(#_drawn, defined('taken') ? #taken : nihil, #ancestry, 'she:great_castle_castellan')",
+    ">raceId": "=#ancestry"
+  },
+  "great_castle_lookout": {
+    "__no_id": true,
+    "_drawn": "=lookup(townsfolkName, #ancestry)",
+    ">name": "=another(#_drawn, defined('taken') ? #taken : nihil, #ancestry, 'he:great_castle_lookout')",
+    ">raceId": "=#ancestry"
+  }
+}

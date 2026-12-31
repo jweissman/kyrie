@@ -5,10 +5,11 @@ import type { Block } from './stand-types';
 export class BlockTurn {
   // Turned so that what was at the foot of it is toward whoever comes from a side; and its left for its right.
   static of(block: Block, side: Side, mirror = false): Block {
-    const { size: [W, H], at, doors, yards } = block;
+    const { size: [W, H], at, doors, yards, walled } = block;
     return { ...block, size: side % 2 ? [W, H] : [H, W],
       at: new Map([...at].map(([id, box]) => [id, this.box(box, block.size, [side, mirror])])),
       ...yards && { yards: yards.map(y => this.box(y, block.size, [side, mirror])) },
+      ...walled && { walled: walled.map(y => this.box(y, block.size, [side, mirror])) },
       doors: doors.map(d => ({ ...d, at: this.point(d.at, block.size, [side, mirror]),
         ...d.more && { more: d.more.map(p => this.point(p, block.size, [side, mirror])) } })) };
   }
@@ -31,6 +32,7 @@ export class BlockTurn {
     return { ...block, at: new Map([...block.at].map(([id, [x, y, w, h]]) => [id, [x + dx, y + dy, w, h]])),
       doors: block.doors.map(d => ({ ...d, at: [d.at[0] + dx, d.at[1] + dy],
         ...d.more && { more: d.more.map(([x, y]): Point => [x + dx, y + dy]) } })),
+      ...block.walled && { walled: block.walled.map(([x, y, w, h]): Box => [x + dx, y + dy, w, h]) },
       ...block.yards && { yards: block.yards.map(([x, y, w, h]): Box => [x + dx, y + dy, w, h]) } };
   }
 }

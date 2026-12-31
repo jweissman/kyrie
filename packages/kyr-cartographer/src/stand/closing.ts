@@ -80,6 +80,9 @@ export class Closing {
     const { plot, box: [l, t, r, f] } = this.standing, { on } = plot, n = Plot.across, found: Yard[] = [];
     for (let s = 0; s < on.length; s++) { if (on[s] === Plot.yard) { on[s] = 0; } }
     const done = this.outside();
+    for (const [x, y, w, h] of this.standing.walled) {
+      for (let j = y; j < y + h; j++) { done.fill(0, j * n + x, j * n + x + w); }
+    }
     for (let y = t; y < f; y++) {
       for (let x = l; x < r; x++) {
         if (done[y * n + x] || !plot.free([x, y, 1, 1])) { continue; }

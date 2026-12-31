@@ -4354,8 +4354,8 @@
    "made": "1efd5l0f7afto"
   },
   "data/rules/discovery.kyr": {
-   "text": "mxe8t9xwzc7q",
-   "made": "31moiwflmvy9o"
+   "text": "3cjlf7j6idv0n",
+   "made": "3dschretdvt1m"
   },
   "data/rules/dominion.kyr": {
    "text": "1uggubhj4q47j",
@@ -4521,6 +4521,10 @@
    "text": "nls7cy45mq60",
    "made": "8l6lzsi29vgq"
   },
+  "data/situations/castle-road/road.kyr": {
+   "text": "252nz1pb922xb",
+   "made": "3c4k29vnuo8qw"
+  },
   "data/situations/cats-bell/situation.kyr": {
    "text": "3445aliwdvocu",
    "made": "zhtvg6povuan"
@@ -4556,6 +4560,10 @@
   "data/situations/great-academy/academy.kyr": {
    "text": "3q2kf9b27drkk",
    "made": "3ur5ivs1xvpzf"
+  },
+  "data/situations/great-castle/castle.kyr": {
+   "text": "kqm63w1cz5nn",
+   "made": "mzszz5du08uh"
   },
   "data/situations/growing-room/situation.kyr": {
    "text": "2bx0evd3c3rqm",

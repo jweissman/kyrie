@@ -1,5 +1,6 @@
 import { Chance } from '../chance';
 import type { FloorPlan, Point } from '../plan-types';
+import { PlanWalls } from '../plan-walls';
 import type { StructureFixture } from '../structure-types';
 
 // What grows about a place and in its yards.
@@ -25,9 +26,10 @@ export class StoodGreen {
     if (this.out.some(({ at: [u, v, w] }) => u < x + size && x < u + w && v < y + size && y < v + w)) { return; }
     this.out.push({ kind, at: [x, y, size, size], facing: 1 });
   }
-  // About a building: trees that stand near it and clear of it, and none before the way in.
+  // About a building: trees that stand near it and clear of it, and none in its ditch or before the way in.
   static land(plan: FloorPlan, seed: string, [gx, gy]: Point): StructureFixture[] {
-    const green = new StoodGreen(new Chance(`${seed} land`)), { width, height, floor } = plan;
+    const green = new StoodGreen(new Chance(`${seed} land`)), { width, height, floor, shapes } = plan;
+    const water = shapes!.marks.filter(m => m.lies === 'water');
     for (let i = 0; i < 260; i++) {
       const x = green.chance.whole(`x ${i}`, 0, width - 3), y = green.chance.whole(`y ${i}`, 0, height - 3);
       if (Math.abs(x + 1 - gx) < 4 && y > gy) { continue; }
@@ -39,6 +41,8 @@ export class StoodGreen {
       }
       const by = green.out.some(({ at: [u, v] }) => Math.abs(u - x) < 3 && Math.abs(v - y) < 3);
       if (near < 4 || near > 7 || by) { continue; }
+      const corners = [[x, y], [x + 2, y], [x, y + 2], [x + 2, y + 2]] as const;
+      if (water.some(m => corners.some(([u, v]) => PlanWalls.holds(m.at, u, v)))) { continue; }
       green.put(green.chance.of(`kind ${i}`) < 0.7 ? 'tree' : 'cypress', x, y, 2);
     }
     return green.out;

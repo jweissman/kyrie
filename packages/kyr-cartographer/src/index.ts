@@ -16,7 +16,7 @@ export type { Piece } from './room-uses';
 export { PlanRelief, type Picture } from './relief/plan-relief';
 export { StructurePlan, type StructureAsked } from './structure-plan';
 export { StructureStood } from './stand/structure-stood';
-export type { AskedStandRoom, AskedStandWay, Laid, StandAsked } from './stand/stood-asked';
+export type { AskedStandOut, AskedStandRoom, AskedStandWay, Laid, StandAsked } from './stand/stood-asked';
 export { StructureWalked, type WalkedStructure } from './structure-walked';
 export type { Structure, StructureFixture, StructureLand, StructureMark, StructureRoom, StructureTheme, StructureThing,
   StructureFinish, StructureUse, StructureWay } from './structure-types';

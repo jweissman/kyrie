@@ -1146,7 +1146,7 @@ Feature: Dungeons and sites
       last resort, stairs that come up where they went down. The sketch stood 23 of 24 up, with 21 of 917 ways not
       drawn. Acceptance: over 200 keys each, every ground floor passes OR-13988, and somebody shown the plans in grey
       names the kind
-    Status: open (31 Dec). The abbey is OR-13878 and the campus is OR-13881; the castle and the town are still to do
+    Status: open (31 Dec). The abbey is OR-13878, the campus OR-13881 and the castle OR-13887; the town is still to do
     When: gamma, Instruments
 
   @OR-13878 @P1 @requirement
@@ -1248,7 +1248,8 @@ Feature: Dungeons and sites
     Test: is no part of the world until its gate is come to, and is then gone through as it is drawn
     Status: closed (31 Dec, plans-laid): a forest country has an abbey, or the wood of OR-13737 (data/situations/abbey-road
       and great-abbey), with a porter at its gate and a prior in its church. Laying takes from a twentieth to a fifth of a second, once. The
-      castle and the town want a file each beside data/structures/laid/abbey.json, once they stand (OR-13991)
+      castle has a file beside data/structures/laid/abbey.json (OR-13888), and the town wants one once it stands
+      (OR-13991)
     When: gamma, Instruments
 
   @OR-13885 @P1 @requirement
@@ -1264,6 +1265,51 @@ Feature: Dungeons and sites
     Status: closed (31 Dec, plans-laid-academy): a mountain country has an academy, or the forge of the beaten sword
       (data/situations/academy-road and great-academy), with a porter at its gate and a chancellor beyond its second
       library. It has no story yet
+    When: gamma, Instruments
+
+  @OR-13887 @P1 @requirement
+  Scenario: A castle is laid out as itself, with one wall about its wards and the keep at their head
+    Wanted: "Keep metric geometry and graphical realization downstream of the authoritative topology" | the owner, 30
+      December (asks/2026-12-30-a-pattern-language-for-architecture.md; DR-670)
+    How: a ward is open ground, and what the household needs is built against its wall. The keep is at the head of the
+      last ward, over a ditch where a bridge goes to it. The gate is at the foot. Acceptance: over 200 keys every room
+      and way is there, true by OR-13988 on every floor, with no passage; and each of three ways to come to the keep is
+      met with at least forty times
+    Spec: test/castles-stood.test.ts
+    In: a castle stood up from its rooms and what joins them
+    Test: has every room and every way, by two hundred keys, and no passage at all
+    Status: closed (31 Dec, plans-castles): 200 of 200 (packages/kyr-cartographer/src/stand/block-wards.ts and
+      block-ranges.ts), a tenth of a second each. The crawl from the foot of the keep goes down through its floor and
+      out of the building
+    When: gamma, Instruments
+
+  @OR-13888 @P1 @requirement
+  Scenario: A marsh country lays a castle, with a way in that is watched and another that is not
+    Wanted: whoever goes in by the gate is seen and spoken to, and by the crawl is not, and the world knows which it
+      was | the lead, 31 December, for the owner's "maybe good to also make sure we actually are putting these
+      structures into the world as well!" (asks/2026-12-30-structures-by-principle.md)
+    How: it is laid as an abbey is (OR-13879). The serjeant of the gate writes the company in his book. A search of the
+      ground before the gate finds a crawl to the foot of the keep. Acceptance: each way in is walked from one kept
+      game, and the lookout, the castellan and the serjeant each speak by which it was
+    Spec: test/abbey-laid.test.ts
+    In: a castle that a country lays
+    Test: has a gate where whoever comes in is written down, and a keep whose top shows the country
+    Status: closed (31 Dec, plans-castles): data/situations/castle-road and great-castle. A marsh country has a castle, or
+      the tide bell. It has no story yet, and nobody is the worse for having come in unseen
+    When: gamma, Instruments
+
+  @OR-13889 @P1 @requirement
+  Scenario: The country is seen from the top of a castle's keep, and more is known of it from there
+    Wanted: from the top something is learnt of the country that is not to be had below, a way or a place shown on the
+      map | the lead, 31 December
+    How: a building says which of its rooms is a lookout over the country (data/rules/discovery.kyr), and the country writes
+      what is seen from there as it does for its own heights (src/world/region-sights.ts): what is within two hexes,
+      each site by its name and with the way to it. Where no site is in sight, the lookout tells of the nearest. The
+      map opens there though the top is the whole of its floor (src/frame/plan-told.ts), and the country is one press on
+    Spec: test/abbey-laid.test.ts
+    In: a castle that a country lays
+    Test: has a gate where whoever comes in is written down, and a keep whose top shows the country
+    Status: closed (31 Dec, plans-castles)
     When: gamma, Instruments
 
   @OR-13880 @P2 @defect
