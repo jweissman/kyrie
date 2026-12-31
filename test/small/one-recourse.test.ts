@@ -80,11 +80,12 @@ describe('who is to be asked along for an aim', () => {
     expect(hand).toMatchObject({ who: 't__hob', at: 't__green', by: 't__green', near: true });
     expect(hand!.act).toBe('go(party,t__track,t__mouth,t__green)');
     expect(gold(t)).toEqual([hand!.act]);
-    // Two ways off, toward them by the first; and not said to be at hand, so that the gold does not lead there yet
-    // (OR-12661).
+    // Two ways off, toward them by the first, and led to and said there as from anywhere (OR-12661).
     await t.perform('go(t__spur,t__ridge)');
-    expect(help(t)!.hand).toEqual({ who: 't__hob', at: 't__green', paid: true, by: 't__mouth',
+    expect(help(t)!.hand).toEqual({ who: 't__hob', at: 't__green', paid: true, near: true, by: 't__mouth',
       act: 'go(party,t__spur,t__ridge,t__mouth)' });
+    expect(t.gold.map(a => a.command)).toEqual(['travel:t__holm']);
+    expect(t.glance.continuance?.said).toBe('Your aim\'s fight is beyond you alone: ask Hob, at the green, to go with you.');
     await t.perform('go(t__spur,t__mouth)');
     await t.perform('go(t__track,t__green)');
     await t.perform('recruit(t__hob)');

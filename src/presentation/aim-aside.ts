@@ -54,7 +54,7 @@ export class AimAside {
     // And what bars a way on from here, the step (AimLeading's barred): the known way runs through that way alone.
     const way = lead!.source === 'barred' ? this.barred(campaign, screen, next) : this.way(campaign, screen, next);
     const met = this.met(campaign, screen, sites, way) ?? this.reached(campaign, screen, sites);
-    return met ? new AimReason(() =>
+    return met ? AimReason.held(() =>
       `Your aim waits: ${Guarded.said(met.name, met.keeper, Guarded.held(campaign, met.id, met.keeper))}`, met.id)
       : this.room(campaign, { rooms, here: screen.place.id }, names);
   }
@@ -144,7 +144,7 @@ export class AimAside {
     for (const room of rooms) {
       const keeper = room === here && !names.has(here) ? undefined : Guarded.keeper(campaign, room);
       if (keeper && !names.has(keeper)) {
-        return new AimReason(() =>
+        return AimReason.held(() =>
           `Your aim waits: ${Guarded.at(campaign, { room, here }, Guarded.named(campaign, keeper))}`, room);
       }
     }
@@ -172,7 +172,7 @@ export class AimAside {
   static otherwise(campaign: CampaignView, from: string): AimReason | undefined {
     const stand = AimLeading.stand(campaign, { place: { id: from } }), lead = AimLeading.of(campaign, stand);
     return !lead?.next[0] ? undefined : this.against(campaign, stand, lead)
-      ?? (this.held(campaign, lead, from) ? new AimReason(() => this.deeper(campaign, stand, lead)) : undefined);
+      ?? (this.held(campaign, lead, from) ? AimReason.held(() => this.deeper(campaign, stand, lead)) : undefined);
   }
   // The same, of what is at that place or past it alone: neither the want of a map, nor what is told of a place across
   // the hex, which is as true of any other place, and by which the aim goes on after all once nothing nearer leads
@@ -206,7 +206,7 @@ export class AimAside {
         ...AimLeading.route(campaign, stand)?.next ?? []]) ? this.unmapped : undefined, true);
   }
   private static warned(campaign: CampaignView, here: string, by?: { room: string; keeper: string }) {
-    return by && new AimReason(() => Guarded.at(campaign, { room: by.room, here }, by.keeper), by.room);
+    return by && AimReason.held(() => Guarded.at(campaign, { room: by.room, here }, by.keeper), by.room);
   }
   // In the site the aim followed names whole, its lead's step here (AimContinuity's within, OR-7351); or where a room
   // of it that it goes to is further in than any way known (OR-11791: the barrow's robbers beyond her and a hound past

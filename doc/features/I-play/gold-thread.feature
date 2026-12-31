@@ -1717,5 +1717,11 @@ Feature: Aims and the gold thread
     How: after OR-13924, and drawn from the two together: food, a fare, a healer, a key or an hour may come to use it,
       each on its own evidence. Acceptance: one aim beyond a lone warrior, entered from four places of the town, leads
       to the same person, and after they join leads to the aim. Then OR-10869, OR-12661 and OR-11693 by their own
-    Status: open (30 Dec)
+    Spec: test/hands-kept.test.ts
+    In: an aim beyond one alone
+    Test: leads to the same one from anywhere the company stands, and once she has joined, to the aim
+    Status: closed (31 Dec, dark-1231): one aim beyond a lone warrior, entered from six places in and about the town, says
+      the same want and the same person, and leads to her and to no foe before she joins; every step after is the aim's.
+      Hands are found by the one record of it (Recourses), and AimMeanwhile's word gives way to it wherever a foe is what
+      holds the aim (AimReason.hands). Food, a fare, a healer or a key are as they were, each by its own evidence
     When: M22-beta, Game

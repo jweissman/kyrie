@@ -50,8 +50,8 @@ export interface Acquainted {
   way(to: string): { by?: string; journey: boolean };
   // Of several places, the one it would come to first.
   nearest(places: ReadonlySet<string>): string | undefined;
-  // Whether the undertaking's own way goes on from here in the open, and not by that place.
-  away(by: string): boolean;
+  // Whether the way to whoever would go leads from here, however far they are.
+  turning(): boolean;
   // What the undertaking's next step is about, where it goes on from this place and not back the way the company came.
   onward(): readonly string[] | undefined;
   // Where that step is, as far as it knows, unless the step is what bars the way there, or the means past it.
@@ -233,10 +233,11 @@ export class Recourses {
     return some.find(h => h.at === at) ?? some[0];
   }
   // The gold goes back to whoever would go from any way off, where the undertaking's step is on to a fight beyond one
-  // alone and away from them: in the pit, his hour's work there paid, a ranger was led down to the den, the one at the
-  // landing his for a coin (OR-12516). Where they lie on its way, it goes on by them.
+  // alone: in the pit, his hour's work there paid, a ranger was led down to the den, the one at the landing his for a
+  // coin (OR-12516); and in a shrine two doors from the inn, a warrior was told that she knew of no way to the troll,
+  // and nothing of who was to be asked (OR-12661).
   private static near(hand: Hand, known: Acquainted): Hand {
-    return !hand.near && hand.by && known.away(hand.by) ? { ...hand, near: true } : hand;
+    return !hand.near && hand.by && known.turning() ? { ...hand, near: true } : hand;
   }
   // Where they are here, what is asked of them; else the way toward them, a journey there before its first leg.
   private static toward(from: From, { at }: Hand, known: Acquainted, ask: () => string | undefined):

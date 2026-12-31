@@ -74,16 +74,16 @@ export class Acquaintance implements Acquainted {
   nearest(places: ReadonlySet<string>): string | undefined {
     return KnownWays.way(this.campaign, this.here, id => places.has(id), { able: true })?.legs.at(-1)?.to;
   }
-  // In the open alone: once within, the aim goes on. Led up from the undercroft for one at the landing, a warrior had
-  // not come to the vault a room off. Within, only from beside somebody beyond the company (spent). Nor where something
-  // else holds the aim there, which the page says (AimMeanwhile).
-  away(by: string): boolean {
-    const { shelter = '' } = this.places.get(this.here)?.space ?? {};
-    const lead = AimLeading.at(this.campaign, { place: { id: this.here } });
-    const on = lead && AimLeading.along(this.campaign, lead, this.here)[0];
-    const open = !['indoors', 'underground'].includes(shelter) || Guarded.hostile(this.campaign, this.here);
-    return !!on && open && on !== by
-      && !AimAside.otherwise(this.campaign, this.here);
+  // In the open, in a house, or beside a foe; not where the aim's step is here, nor within a site, where it goes on:
+  // led up from the undercroft for one at the landing, a warrior had not come to the vault a room off. Nor where
+  // something other than a fight holds the aim, which the page says (AimMeanwhile). Held by the troll in the next room,
+  // it is hands that it wants: from the adit's mouth the gold had gone on down to him (OR-13926).
+  turning(): boolean {
+    const { shelter = '' } = this.places.get(this.here)?.space ?? {}, { campaign, here } = this;
+    const lead = AimLeading.at(campaign, { place: { id: here } });
+    const within = shelter === 'underground' || shelter === 'indoors' && !!SiteOutsides.siteOf(this.places, here);
+    return !!lead && !lead.next.includes(here) && (!within || Guarded.hostile(campaign, here))
+      && (AimAside.otherwise(campaign, here)?.hands ?? true);
   }
   onward(): readonly string[] | undefined {
     const lead = AimLeading.at(this.campaign, { place: { id: this.here } });
