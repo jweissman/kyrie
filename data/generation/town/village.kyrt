@@ -218,6 +218,11 @@
   Query {t}_crypt_sold() means realized({t}_crypt_a) or realized({t}_crypt_b) or realized({t}_crypt_c) or realized({t}_crypt_d).
   Objective {t}_crypt_sell{!aftertold} when been(party, {t}_crypt_vault) and {t}_crypt_silver() until {t}_crypt_sold() toward {t}_merchant by {t}_shop "Take the founder's things up to {{t}_merchant} at the gate, who buys such things.".
   Objective {t}_crypt_on after {t}_crypt_sell when knows(party, {t}_crypt_through) and ({t}_crypt_sold() or not {t}_crypt_silver()) and not been(party, {w}){!unwronged} until been(party, {w}) toward {w} "Go through the broken wall of the founder's vault into {site}.".
+  // Whoever is hired and stands by the founder with the company will not have his best thing taken off him
+  // (data/situations/borrowed-coat, OR-14041).
+  Stage {t}_coat "what the founder wears" of borrowed-coat at {t}_crypt_vault when at(party, {t}_crypt_vault) and at({t}_crypt_prize, {t}_crypt_vault) and not benighted(party) and travelsWith(?who, party) and byTheWeek(?who) and hiredAt(?who, ?hired) {
+    asker bound to ?who. keepsake bound to {t}_crypt_prize. keeper bound to {t}_priest. church bound to {t}_shrine. green bound to {t}_green.
+  }
 // What the beast had of the church's, where it had any (its section's "lost"): seen once it is dead, there to be taken up,
 // and given back to whoever keeps the church. The page had told of a candle in the owl's nest, and a company in want of
 // a light had no way to take it (OR-12257).
@@ -321,7 +326,7 @@
 --- prize cloak
   Item {t}_crypt_prize "the founder's grey cloak" is cloak_of_protection at {t}_crypt_vault.
 --- prize bracers
-  Item {t}_crypt_prize "a pair of silver bracers off the stone man's wrists" is silvered_bracers at {t}_crypt_vault.
+  Item {t}_crypt_prize "the founder's silver bracers" is silvered_bracers at {t}_crypt_vault.
 --- prize ring
   Item {t}_crypt_prize "the founder's iron ring" is ring_of_strength at {t}_crypt_vault.
 --- prize boots

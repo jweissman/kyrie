@@ -53,6 +53,25 @@ Phrase leavesYou(who: group, person: person, place: place) reads "{person} leave
   Retract travelsWith(person, who). Assert waitsHere(person, who). Assert partedFrom(person, who).
   Set partedAt(person) to watch(clock). Assert at(person, place).
 }
+// One hired who stays on for no wage and no share, and is theirs for as long as they go on; one who goes back to where
+// they were hired and will not deal with the company again, until something is put right; and one who is won back by it
+// (data/situations/borrowed-coat, DR-656).
+Phrase freelyWith(who: group, person: person) reads "{person} is with you for nothing" {
+  Retract byTheWeek(person). Set hiredUntil(person) to 0. Set hire(person) to 0. Retract onShare(person, who).
+  Retract asks(person, who). Retract asksShare(person, who).
+}
+Phrase noFurther(who: group, person: person) reads "{person} will go no further with you" {
+  Retract travelsWith(person, who). Retract onShare(person, who). Retract asks(person, who). Retract asksShare(person, who).
+  Assert partedFrom(person, who). Set partedAt(person) to watch(clock). Assert goesBack(person).
+  Assert refusesService(person, who).
+}
+Phrase wonBack(who: group, person: person) reads "{person} will come with you for nothing" {
+  Retract refusesService(person, who). Retract byTheWeek(person). Set hiredUntil(person) to 0. Set hire(person) to 0.
+  Assert willing(person, who).
+}
+// A thing of its own, not one of a kind: left where it lies for good, or given up out of the company's hands.
+Phrase staysIn(thing: thing, place: place) reads "{thing} stays in {place}" { Retract at(thing, place). }
+Phrase givesUp(who: group, thing: thing) reads "you give up {thing}" { Spend thing from who. }
 Phrase disliked(who: group, person: person) reads "{person} disliked that", "{person} did not like that" {
   Decrease standingWith(person, who) by 1 or to nothing.
 }
