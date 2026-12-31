@@ -248,7 +248,7 @@ export class MonoDriver {
       // The place's own Look… (a find led with has a touch of its own before it, opening the same: GlanceStage.found).
       // One shut, with nothing in it (see SceneRail), is passed over, as a player passes it.
       const opener = `.opens-${part}:not([disabled]) >> nth=-1`;
-      if (!await has(opener)) { continue; }
+      if (!await Rail.has(this.page, opener)) { continue; }
       await this.click(opener);
       // A lens in the scene (CN-01): the act among its four, or among the rest unfolded beneath; a place in another
       // quarter of the town by its walk there or its way in. Not in this lens, it is put away.
@@ -511,10 +511,10 @@ export class MonoDriver {
     }
     const rest = state.glance && !await has(modal);
     if (rest && !await has(`.intentions [data-choice="${id}"]`)) {
-      if (!await has('.opens-go')) { return false; }
+      if (!await Rail.has(this.page, '.rail-mark.opens-go')) { return false; }
       // The places lens, its rest unfolded where the way is not among its four. Left on from the place before
       // (LensHeld), it is open already: G would put it away, and Escape with nothing left on opens the game's page.
-      const on = '.opens-go:is([aria-pressed="true"], [aria-expanded="true"])';
+      const on = Rail.on('go');
       if (!await has(on)) { await this.key('g'); }
       await LensPages.seek(this.page, `:is([data-pick="${id}"], .lens [data-act="${id}"])`);
       if (!await has(`:is([data-pick="${id}"], .lens [data-act="${id}"])`)) {

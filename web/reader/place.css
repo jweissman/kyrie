@@ -35,6 +35,10 @@
   .first-goal, .next-pull, .came, .need, .dark-note, .asked-said, .notes, p) { margin: 0; padding: 0; border: 0; }
 .world-page.scale-scene .focus .told-col :is(p + p, * + .setting, .setting + *, .happened + *, * + .happened, * + .life,
   * + .first-goal, * + .next-pull, * + .came, * + .need, * + .threat, * + .changed, * + .presence, * + .notes) { margin-top: 8px; }
+/* A danger is told as the rest is: its row is marked for one, and a reader is told it first (its section's name). */
+.world-page.scale-scene .focus .told-col .threat > .label { display: none; }
+.world-page.scale-scene .focus .told-col .threat .r { font: inherit; }
+.world-page.scale-scene .focus .told-col .label { text-transform: none; letter-spacing: 0; color: var(--dim); }
 
 /* What one can do: a row's mark stands under the name's first letter; a row has no ground until it is considered, and
    its words are never cut: they go on to a second line. */
@@ -83,6 +87,9 @@
   .world-page.scale-scene .world-body > .focus { left: 0; right: 0; bottom: 0; width: auto; border-radius: 0;
     min-height: 24dvh; max-height: calc(var(--vh) - var(--safe-t)); padding: var(--pane-t) var(--safe-r) var(--safe-b) var(--safe-l); }
   .world-page.scale-scene .surface .portraits { left: var(--safe-l); right: var(--safe-r); top: var(--safe-t); bottom: auto; }
+  /* What came of the last act and is told nowhere else, in the painting's own corner as at a desk, under whoever is
+     shown there: at the window's foot a long one had stood over the last row (DR-027). */
+  .stage:has(.world-page.scale-scene) > .toast-line { top: calc(var(--safe-t) + var(--faces-h, 0px)); bottom: auto; }
   /* A crowd in two rows at most, small faces and their names said to a reader (OR-503). */
   .world-page.scale-scene .surface .portraits.crowd > li { flex: 0 0 34px; min-width: 34px; }
   .world-page.scale-scene .surface .portraits.crowd .portrait .face { width: 34px; }
