@@ -112,14 +112,4 @@ describe('the conger in the gate-well, on the warrior\'s route', () => {
     expect(plain).toBeLessThanOrEqual(0.6);
     expect(both).toBeGreaterThanOrEqual(0.9);
   }, 60000);
-  it('is down in the sluice by day: the weir\'s mage goes down at a quarter to nine and meets nothing', async () => {
-    const cold5 = readFileSync('doc/architecture/mission-22/cold/cold-5-lines.txt', 'utf8').split('\n').filter(Boolean);
-    const { journey } = await PlayTool.start(PlayTool.parse(['--earned', '--world', 'iscoed', '--as', 'elf/mage/Ilse/scholar']));
-    const mage = new Runner(journey.session);
-    let s: Said | undefined;
-    for (const line of cold5.slice(0, 10)) { const x = await AsMeant.ask(mage, line); if (!('error' in x)) { s = x; } }
-    expect(journey.session.campaign.world.one('at', conger)).toBeUndefined();
-    expect(s!.moment).not.toBe('fight');
-    expect(text(s!)).not.toContain('conger');
-  }, 60000);
 });

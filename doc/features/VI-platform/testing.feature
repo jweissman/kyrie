@@ -1243,11 +1243,13 @@ Feature: Testing instruments
     Status: open (30 Dec). The first ten read: the-town-leads-on and gold-path-census made one, each province walked
       once; standing-modules-gates let go to all-in-one-world; observations-court asks what is near once at a place, not
       four times; Kept.play keeps a game where it is worth a resume; hex-ways and the two mills kept as they are.
-      Then, 31 December: the two hard scans are one, each kind of act done once; standing-modules-found is read in
-      seven countries and played in two; the screen's oracle walks for the revision's too; and what the night's led lives
-      walk already is asked of them (test/led-lives), so that gold-rounds and adventures-entered walk only the lives
-      that those are not. The two mills are not one walk: 387 of the 5,753 states that whoever knows nothing comes to
-      are never come to by whoever knows all.
+      Then, 31 December: standing-modules-found is read in seven countries and played in two; the screen's oracle
+      walks for the revision's too; what the night's led lives walk already is asked of them (test/led-lives), so that
+      gold-rounds and adventures-entered walk only the lives that those are not; the census's three walks are played
+      once and read by all who had played them (test/census-walks), the subtitles on the threads' walks, and the
+      weir's mage once for seven files (test/weir-life). The two hard scans stay two: an act that threw on one world
+      alone would be found by no other. The two mills are not one walk: 387 of the 5,753 states that whoever knows
+      nothing comes to are never come to by whoever knows all.
       A province's acts are not what makes the hard scan dear, as OR-13306 had it: they are not in it (OR-13830)
     When: M22-beta, Instruments
 
