@@ -85,11 +85,14 @@ Module walk "The Walk of the Milestones" {
     On success { Decrease quantity(actor, gold) by 30. Assert raid_off(walk). Assert tolerates(hask, actor). Assert tolerates(riders, actor). }
     Result "'The Marcher's horse,' says {hask}, counting it with his thumb, 'is not for sale.' He pockets it. 'But my time is mine, and I find that tonight I have a great deal of it at the other end of the town. You will understand that I shall hear nothing, and that I do not know you.' He turns his horse. 'It is a pity. I should have liked to see what they were.'".
   }
+  // His word is kept: on the ninth night the riders stay where they are (hask_goes_b, _c and _d).
+  Entity hask_waits: promise "{hask} has said that he will wait for the bailiff's word until noon of the tenth day.".
+  Rule hask_waited when promiseMade(hask_waits) and raid_done(walk) and tolerates(hask, party) and not promiseKept(hask_waits) { Assert promiseKept(hask_waits). }
   Action parley_hask(actor: group, site: place) "Ask {hask} to put his orders in writing before he carries them out" with hask {
     Requires flashpoint(?f) and not raid_off(walk).
     Time 15 minutes.
     Resolve check(actor, persuasion, dc_hard).
-    On success { Assert raid_off(walk). Assert tolerates(hask, actor). Assert tolerates(riders, actor). }
+    On success { Assert raid_off(walk). Assert promiseMade(hask_waits). Assert tolerates(hask, actor). Assert tolerates(riders, actor). }
     Result "{hask} considers this for some time, with courtesy. 'There is no writing,' he says. 'There is the bailiff's word, which he has not given me yet, and a sergeant who has been told to wait for it.' A very small smile. 'I will wait for it until noon of the tenth. That is a thing I can do without any writing at all.'".
     Otherwise "{hask} hears you with the whole of his attention and then says, 'No,' with great kindness.".
   }
@@ -123,7 +126,7 @@ Module walk "The Walk of the Milestones" {
     Time 60 minutes.
     Resolve check(actor, lore, dc_hard).
     On success { Assert knows(actor, stone_true). Assert readIn(actor, stone_true). }
-    Result "You rub the recut number with the ash from the bench, and under it the older number comes up, and under that, in the Office's square letters, four lines. It is not a milestone. It is a grant: THE OFFICE TO THE WAYFARER WHO KEEPS THE ROAD, THE ROAD. Whoever walks and clears it, holds it for the Office until the Office comes. It is the very thing the Walk has been saying without knowing, and the very thing a woman with a lead seal has been saying without meaning. The first line is in a hand you have seen on the Bailiff's seal: an old wheel, with a wing.".
+    Result "You rub the recut number with the ash from the bench, and under it the older number comes up, and under that, in the Office's square letters, four lines. It is not a milestone. It is a grant: THE OFFICE TO THE WAYFARER WHO KEEPS THE ROAD, THE ROAD. Whoever walks and clears it, holds it for the Office until the Office comes. It is the very thing the Walk has been saying without knowing, and the very thing a woman with a lead seal has been saying without meaning. The first line is in lettering that you have seen on the Bailiff's seal: an old wheel, with a wing.".
     Otherwise "The old inscription is under the new one. It is in a script you do not read well enough. You make out 'wayfarer' and 'keeps', and then the ash gives out.".
   }
   Observe stone_hint at ?s as sign noticed by lore when flashpoint(?f) and flashStation(?f, ?s) "The newer number on the stone has been cut over an older inscription; the rim of the older letters shows around it. It is not the Office's mile-mark. It is a line of text.".
@@ -143,9 +146,9 @@ Module walk "The Walk of the Milestones" {
     Requires duel_called(walk) and not duel_settled(walk) and memberOf(?m, actor) and awake(?m) and hasCalling(?m, calling_warrior).
     Time 2 minutes.
     On success { Retract peaceable(teague). Assert assails(teague, actor). Assert duel_settled(walk). Assert bench_blooded(walk). }
-    Result "'Very well,' says {teague}, and takes off his jerkin, and hands it to a lad, which is a courtesy and a threat.".
+    Result "'Very well,' says {teague}, and takes off his jerkin, and folds it on the grass, which is a courtesy and a threat.".
   }
-  Action talk_down_lads(actor: group, site: place) "Take the lads aside and tell them what a corporal's life is worth to a bailiff" with lads {
+  Action talk_down_lads(actor: group, site: place) "Draw the lads aside and tell them what a corporal's life is worth to a bailiff" with lads {
     Requires duel_called(walk) and not duel_settled(walk).
     Time 20 minutes.
     Resolve check(actor, persuasion, dc_hard).

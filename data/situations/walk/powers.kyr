@@ -67,7 +67,7 @@ Module walk "The Walk of the Milestones" {
     Requires knows(actor, stone_true) and not grant_shown(walk).
     Time 10 minutes.
     On success { Assert grant_shown(walk). Assert reprieve(walk). }
-    Result "You give {dray} the inscription as you read it, line by line, and the Office's old phrases for the wayfarer who keeps the road. He asks you to say the third line again, and then the fourth, and then he takes out his tablet and writes it down, slowly, and reads it back to himself. 'Item,' he says, quietly. 'It is a lawful thing.' He closes the tablet. 'I will hold the Bench's hand until noon.'".
+    Result "You read {dray} the inscription, line by line, with the Office's old phrases for the wayfarer who keeps the road. He asks you to say the third line again, and then the fourth, and then he takes out his tablet and writes it down, slowly, and reads it back to himself. 'Item,' he says, quietly. 'It is a lawful thing.' He closes the tablet. 'I will hold the Bench's hand until noon.'".
   }
   Action ledger_to_bench(actor: group, site: place) "Lay the steward's ledger before {dray}, with the note on his debt" with dray {
     Requires holding(actor, walk_ledger_kind) and not ledger_shown(walk).
