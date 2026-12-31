@@ -240,6 +240,12 @@ All of it, batch by batch, is in [the news of r5](architecture/mission-22/beta/n
   no longer drawn as a ruin (OR-13854).
 - **Undley House is drawn as a house that is lived in** (OR-13877): boards, panelling and carpets in its rooms, flags in its kitchens
   and stores, hearths that open to the room, and windows lit from within, the night's light falling through them on the floor.
+- **A narrator is made ready before the first line** (OR-14000, OR-14002): five books, each read whole in one call (how to narrate, the
+  table, the world, the kingdom and mercy), made from what the game itself reads. A game played through ChatGPT now always begins
+  one life in a drawn country; the authored campaigns and the company given whole are no longer offered, and rooms begun on them go on.
+- **A narrator can plan a story and is told what the world can hold of it** (OR-14001, still open): of ten stories a fresh narrator
+  planned, three had their place and none its people or first turn as written. First turns are next (OR-13847).
+- **A ruling is taken wherever the company stands** (OR-13846): in a drawn country every one tried had been refused.
 
 ## Next to land
 
