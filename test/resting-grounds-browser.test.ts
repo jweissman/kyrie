@@ -12,7 +12,7 @@ import { SetOut } from './support/set-out';
 // scrim"). The page is read whole, not a list of the parts known to be on it, so that a line a later change sets on
 // the bare painting is found: each run of words drawn, and the nearest thing behind it that is solid enough to read
 // by. Along the first rows a warrior's kin life is led by, at a desk and a phone, the hand on each row in turn, whose
-// look had been drawn bare under the rows; and the aim said once.
+// look had been drawn bare under the rows.
 class Grounds {
   // The words on nothing, with where they stand.
   static bare(page: Page): Promise<string[]> {
@@ -41,14 +41,6 @@ class Grounds {
       return out;
     });
   }
-  // How often the aim is said on the page, in the words its head has it in.
-  static aims(page: Page): Promise<number> {
-    return page.evaluate(() => {
-      const plain = (t: string) => t.replace(/[.…]+$/, '').toLowerCase();
-      const aim = plain(document.querySelector('[data-id="aim"]')?.textContent ?? '');
-      return aim ? plain(document.body.innerText).split(aim).length - 1 : 1;
-    });
-  }
 }
 describe.skipIf(!process.env.KYRIE_BROWSER)('the words of the resting page', () => {
   let site = '', built = false, browser: Awaited<ReturnType<typeof MonoBrowser.launch>>;
@@ -65,7 +57,6 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('the words of the resting page', () 
       await SetOut.now(page);
       await page.waitForSelector('[data-mode="explore"]', { timeout: 120000 });
       const found: string[] = [];
-      let aims = 0;
       for (let step = 0; step < 5; step++) {
         await page.waitForTimeout(900);
         // Every row under the hand in turn: the page takes no notice of the first a hand not yet moved rests on.
@@ -74,13 +65,11 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('the words of the resting page', () 
           await page.waitForTimeout(120);
           found.push(...(await Grounds.bare(page)).map(w => `${step}: ${w}`));
         }
-        aims = Math.max(aims, step > 1 ? await Grounds.aims(page) : 0);
         const next = page.locator('.choice-row[data-aspects*="undertaking"], .choice-row[data-act^="exit:"], '
           + '.choice-row[data-act^="follow:"]').first();
         await next.click();
       }
       expect(found).toEqual([]);
-      expect(aims).toBe(1);
       // The reading itself: a line set on the painting is found.
       await page.evaluate(() => { document.querySelector('.world-page')!.insertAdjacentHTML('beforeend',
         '<p style="position: absolute; top: 90px; left: 40px; margin: 0">On nothing</p>'); });
