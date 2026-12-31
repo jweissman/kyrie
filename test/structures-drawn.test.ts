@@ -168,6 +168,22 @@ describe('the fittings of a great place', () => {
       expect(Math.min(ruby, blue, green), pattern).toBeGreaterThan(10);
     }
   });
+  it('keeps the glass and its light in place when the painter draws a section of the church', () => {
+    const plan = room('shrine'), unit = 12, all = new PlanRelief(plan, unit).picture('shrine');
+    for (const { at, side, tracery } of plan.shapes!.windows!) {
+      if (!tracery || side !== 3) { continue; }
+      const x = Math.floor(at[0]) - 2, y = at[1] - 3;
+      const part = new PlanRelief(plan, unit, [x, y, 6, 9]).picture('shrine');
+      let most = 0;
+      for (let j = 0; j < part.tall; j++) {
+        const start = ((j + (y - all.box[1]) * unit) * all.wide + (x - all.box[0]) * unit) * 4;
+        for (let i = 0; i < part.wide * 4; i++) {
+          most = Math.max(most, Math.abs(part.rgba[j * part.wide * 4 + i]! - all.rgba[start + i]!));
+        }
+      }
+      expect(most, tracery).toBeLessThan(3);
+    }
+  });
   it('fits the telescope and orrery around the stair between them', () => {
     const a = 'instruments', b = 'observatory';
     const record = StructureStood.of({ id: 'tower', kind: 'academy', land: 'snow', theme: 'manor', principle: 'tower',

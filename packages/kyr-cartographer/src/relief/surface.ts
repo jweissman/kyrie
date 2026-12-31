@@ -56,6 +56,7 @@ export class Surface {
         if (p < -1e-6 || q < -1e-6 || p + q > 1.000001) { continue; }
         const z = a[2] + p * (b[2] - a[2]) + q * (c[2] - a[2]);
         if (!colour) {
+          if (this.left + i < 0 || this.left + i >= this.on.wide) { continue; }
           const s = (this.top + j) * this.on.wide + this.left + i;
           if (z > this.on.high[s]!) { this.on.high[s] = z; }
         } else {
@@ -71,7 +72,7 @@ export class Surface {
     const { scale, top, left, width, height, near, rgb, on } = this;
     for (let j = 0; j < height; j++) {
       if (j + top < 0 || j + top >= on.tall) { continue; }
-      for (let i = 0; i < width; i++) {
+      for (let i = Math.max(0, -left); i < Math.min(width, on.wide - left); i++) {
         let z = -1, r = 0, g = 0, b = 0, count = 0;
         for (let v = 0; v < scale; v++) {
           for (let u = 0; u < scale; u++) {

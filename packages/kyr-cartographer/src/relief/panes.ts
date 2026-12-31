@@ -28,9 +28,12 @@ export class Panes {
     for (const [i, { at: [x, y], side, wide: across }] of this.windows.entries()) {
       const deep = wall.thick + 0.12, half = across / 2, near = side < 2 ? -0.02 : -deep;
       const [l, t, w, h] = side % 2 ? [x - half, y + near, across, deep] : [x + near, y - half, deep, across];
-      for (let j = Math.round((t - from.top) * unit); j < Math.round((t + h - from.top) * unit); j++) {
-        const row = j * wide;
-        this.on.fill(i + 1, row + Math.round((l - from.left) * unit), row + Math.round((l + w - from.left) * unit));
+      const start = Math.max(0, Math.round((l - from.left) * unit));
+      const end = Math.min(wide, Math.round((l + w - from.left) * unit));
+      if (start >= end) { continue; }
+      const foot = Math.min(tall, Math.round((t + h - from.top) * unit));
+      for (let j = Math.max(0, Math.round((t - from.top) * unit)); j < foot; j++) {
+        this.on.fill(i + 1, j * wide + start, j * wide + end);
       }
     }
   }

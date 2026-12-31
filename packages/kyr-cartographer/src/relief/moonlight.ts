@@ -17,12 +17,13 @@ export class Moonlight {
   private static readonly strong = 1 / 150;
   // small: how much of the floor is open, four points to a square, which is as fine as this is.
   static of(sheet: Sheet, small: Field): Fallen[] {
-    const windows = (sheet.plan.shapes?.windows ?? []).filter(w => !w.tracery && w.side > 1);
-    const clear = windows.filter(w => !w.stained);
+    const windows = sheet.plan.shapes?.windows ?? [];
+    const clear = windows.filter(w => !w.stained && w.side > 1);
+    const glass = windows.flatMap((w, n) => w.stained && !w.tracery && w.side > 1 ? [{ w, n }] : []);
     return [...clear.length ? [{ field: this.clear(sheet, small, clear), colour: this.colour }] : [],
-      ...clear.length < windows.length ? Panes.glass.map(([r, g, b], i): Fallen => ({ stained: true,
+      ...glass.length ? Panes.glass.map(([r, g, b], i): Fallen => ({ stained: true,
         colour: [r * this.strong, g * this.strong, b * this.strong], field: this.within(small, sheet.coarse()
-          .with(...windows.flatMap((w, n) => w.stained ? this.lights(w, [n, i]) : [])).field) })) : []];
+          .with(...glass.flatMap(({ w, n }) => this.lights(w, [n, i]))).field) })) : []];
   }
   private static clear(sheet: Sheet, small: Field, windows: readonly PlanWindow[]): Field {
     return this.within(small, sheet.coarse().with(...windows.map(w => this.fallen(w, 3.4))).field);
