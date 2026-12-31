@@ -1536,7 +1536,7 @@
     "test/small/way-under-water.test.ts": 147,
     "test/small/way-wanted.test.ts": 54,
     "test/small/ways-found.test.ts": 17,
-    "test/small/ways-in-above.test.ts": 62,
+    "test/small/ways-in-above.test.ts": 36,
     "test/small/ways-kept.test.ts": 72,
     "test/small/ways-of-a-choice.test.ts": 40,
     "test/small/ways-on-have-a-row.test.ts": 1107,
@@ -1601,6 +1601,7 @@
     "packages/kyr-cartographer/test/structure-plan.test.ts": 116,
     "test/small/places-given.test.ts": 200,
     "test/small/band-spoken-as-many.test.ts": 153,
-    "test/small/places-to-look.test.ts": 6
+    "test/small/places-to-look.test.ts": 6,
+    "test/small/one-promise-let-go.test.ts": 49
   }
 }

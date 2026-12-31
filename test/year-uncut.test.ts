@@ -15,8 +15,8 @@ describe('a story that carries on a thread', () => {
   // As the village stages it: any that stands on the vault's ground, once the company has been below and come home.
   const drawn = async (...heard: string[]) => {
     const t = await GraveTable.start(`Stage u "u" of any situation at v_crypt_vault when v_homes(party) >= 1 and at(party, v_crypt) { ${bound} }
-      Action v_off "Say that the smith is let off" at v_green { Requires not letsOff(v_innkeeper, v_smith). Time 1.
-        On success { Assert letsOff(v_innkeeper, v_smith). } Result "It is said." . }`);
+      Action v_off "Say that the smith is let off" at v_green { Requires not letGo(v_word). Time 1.
+        On success { Assert letGo(v_word). } Result "It is said." . }`);
     await t.play(...GraveTable.down, ...GraveTable.up, ...heard, 'To the church', 'Down to the crypt');
     return TableDraws.drawn(t.campaign)[0]!;
   };

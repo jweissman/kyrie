@@ -4443,7 +4443,8 @@ Rows: OR-13621, OR-13622, OR-13623.
 The World builder's call, which can be taken back, from three stories of the first village laid over one cast by hand.
 
 - **A promise or a loan is a kept act** (DR-585), and is owed for (`owedFor`) until it is made good, or until whoever it was
-  given to lets the other off (`letsOff`). Both are the world's, in data/rules/bonds.kyr.
+  given to lets it go (`letGo`, of that one alone), or makes up a quarrel (`letsOff`: all that is owed that day, and
+  nothing owed after; OR-13899). All are the world's, in data/rules/bonds.kyr.
 - **Another story asks who stands owing, and to whom** (`standsOwing`, `owesWord`), and never which story it was of. So one
   history tells on somebody's coming, trust or prices in stories that were not written for each other.
 - **Only those it lies between and whoever saw it speak of it.** Somebody who could not know has no line about it, and no

@@ -1,4 +1,4 @@
-import { describe, expect, it } from 'bun:test';
+import { beforeAll, describe, expect, it } from 'bun:test';
 import { AimPlaces } from '../../src/presentation/aim-places';
 import { Tiny } from '../support/tiny';
 
@@ -32,17 +32,18 @@ const country = `
   Company party "You" of 1 at green.
   Goal false.`;
 describe('the ways into a site, for an aim at one of its places', () => {
-  const ways = async (aim: string) => {
-    const t = await Tiny.start(country, { horizon: ['exploring'] });
+  let t: Tiny;
+  beforeAll(async () => { t = await Tiny.start(country, { horizon: ['exploring'] }); });
+  const ways = (aim: string) => {
     return [...AimPlaces.holding({ campaign: t.campaign, screen: t.screen }, new Set([`t__${aim}`]))].sort();
   };
-  it('to a place above the ground are those above it', async () => {
-    expect(await ways('ride')).toEqual(['t__edge', 't__ride', 't__town', 't__wood']);
+  it('to a place above the ground are those above it', () => {
+    expect(ways('ride')).toEqual(['t__edge', 't__ride', 't__town', 't__wood']);
   });
-  it('to a house above the ground are those above it', async () => {
-    expect(await ways('house')).toEqual(['t__edge', 't__house', 't__town', 't__wood']);
+  it('to a house above the ground are those above it', () => {
+    expect(ways('house')).toEqual(['t__edge', 't__house', 't__town', 't__wood']);
   });
-  it('to a place under it are those under it too', async () => {
-    expect(await ways('hall')).toEqual(['t__barrow', 't__hall', 't__stair', 't__town']);
+  it('to a place under it are those under it too', () => {
+    expect(ways('hall')).toEqual(['t__barrow', 't__hall', 't__stair', 't__town']);
   });
 });

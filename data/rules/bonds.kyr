@@ -201,16 +201,20 @@ Module world_bonds "Standing with people, and what each of them values" {
   // (discovery.kyr). It is said from here, by those it lies between and whoever saw it, and by nobody else.
   Relation doneBy(fact, group). Relation doneTo(fact, group). Measure doneAgo(fact).
   Query remembers(g: group, f: fact) means doneBy(f, g) or doneTo(f, g) or witnessed(g, f).
-  // A word given, or a thing lent, is such an act, and is owed for until it is made good, or until whoever it was given
-  // to lets them off (letsOff, as another story may have them do). Any story may ask whether somebody stands owing, and
-  // to whom, and none asks which story it was of (DR-616).
-  Relation owedFor(fact). Relation letsOff(group, group).
+  // A word given, or a thing lent, is such an act, and is owed for until it is made good, or until it is let go by whoever
+  // it was given to (letGo, of that one and of no other they are owed: OR-13899). Any story may ask whether somebody
+  // stands owing, and to whom, and none asks which story it was of (DR-616).
+  Relation owedFor(fact). Relation letGo(fact).
+  Query stillOwed(f: fact) means owedFor(f) and not letGo(f).
+  Query owesWord(g: group, to: group) means stillOwed(?f) and doneBy(?f, g) and doneTo(?f, to).
+  Query standsOwing(g: group) means stillOwed(?f) and doneBy(?f, g).
+  // A quarrel made up (letsOff(to, by), said by a story that need not know what is owed): all that is owed by the one to
+  // the other that day is let go, and it is over; what they come to owe after is owed.
+  Relation letsOff(group, group).
+  Rule let_off when letsOff(?to, ?g) and stillOwed(?f) and doneBy(?f, ?g) and doneTo(?f, ?to) { Assert letGo(?f). }
+  Rule made_up when letsOff(?to, ?g) and not owesWord(?g, ?to) { Retract letsOff(?to, ?g). }
   // A light somebody has left burning at a place, for one who went there and is not come home: two stories may ask for it.
   Relation burnsFor(place).
-  Query letOff(f: fact) means doneBy(f, ?g) and doneTo(f, ?to) and letsOff(?to, ?g).
-  Query stillOwed(f: fact) means owedFor(f) and not letOff(f).
-  Query owesWord(g: group, to: group) means owedFor(?f) and doneBy(?f, g) and doneTo(?f, to) and not letsOff(to, g).
-  Query standsOwing(g: group) means owedFor(?f) and doneBy(?f, g) and not letOff(?f).
   // Home from somewhere that might have kept the company (OR-12377). A site where something lives that means it harm is
   // written so (peril), and is its outing from the time it goes in, until another is. Whoever keeps the inn it next
   // comes to reads it off the company, once for each such place, and asks: unasked, nobody at home had said a word of a

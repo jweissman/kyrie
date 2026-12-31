@@ -675,7 +675,9 @@ wrong at its line.
   nearest has heard of it (`heardOf(who, rim_off)`, which any rule, topic or greeting may read) and can be asked what is
   said of the place. One with words of their own for it has a Topic of yours: add `Assert ownWords(near, rim_off).`
 - A promise or a loan between two of the town is an act the world keeps: a fact with `doneBy`, `doneTo` and `doneAgo`,
-  `witnessed` by whoever saw it, and `owedFor` until it is made good or `letsOff(to, by)` ends it. A story that has
+  `witnessed` by whoever saw it, and `owedFor` until it is made good or let go: `letGo(word)`, of that one and no other.
+  A story that has a quarrel made up, and need not know what was owed, asserts `letsOff(to, by)`: all that is owed that
+  day is let go, and what comes to be owed after is owed. A story that has
   either of them reads `owesWord(who, to)` or `standsOwing(who)`, and never the story the promise was of (DR-616;
   `data/situations/unkept-word`, test/one-cast).
 - A line that says where somebody is teaches it as well: `Assert toldWhere(party, giver, home)` (services.kyr). An aim

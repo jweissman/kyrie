@@ -339,5 +339,9 @@ Feature: Situations of participants, circumstances, interests, tensions and ways
       (asks/2026-12-30-two-reviews.md; DR-637)
     How: the debt let go by name, and a quarrel made up as it is now. Acceptance: two promises between the smith and one other,
       one let go: the other is still owed
-    Status: open (30 Dec)
+    Spec: test/small/one-promise-let-go.test.ts
+    In: promises between the same two people
+    Test: are let go one at a time, or all together when the quarrel is made up, and what is owed after it is owed
+    Status: closed (30 Dec, promises-1230): one of two promises is let go by its own name (letGo, of the fact) and the other
+      stands; a quarrel made up (letsOff) lets go what is owed that day, and is over, so that what they come to owe after is owed
     When: M22-gamma, World

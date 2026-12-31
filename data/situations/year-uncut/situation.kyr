@@ -27,7 +27,7 @@ Module year_uncut "The year not cut" {
   }
   Topic says_cut with owed "Say to cut the year" answering asks when stillOwed(word) {
     Says "It takes four figures, and {owed} does not hurry them. 'There,' says {owed}, and blows the dust out. 'I had better go and tell {giver}.'".
-    On discuss { Assert answered(actor). Assert cut(word). Assert letsOff(owed, giver). }
+    On discuss { Assert answered(actor). Assert cut(word). Assert letGo(word). }
   }
   Topic says_open with owed "Say to leave it open" answering asks when stillOwed(word) {
     Says "'Then it stays,' says {owed}, and puts the chisel away. 'I think I came down here to be told so.'".
@@ -35,7 +35,7 @@ Module year_uncut "The year not cut" {
   }
   Topic takes_it with owed "Take {giver}'s word on yourself, to go there with a light" answering asks when stillOwed(word) {
     Says "'You?' says {owed}, and looks at you for some time. 'She went after dark. Go when she went. I will watch for three nights, and cut it when I have seen it.'".
-    On discuss { Assert answered(actor). Assert ourWord(actor). Set lastNight(actor) to day(clock) + 3. Assert letsOff(owed, giver).
+    On discuss { Assert answered(actor). Assert ourWord(actor). Set lastNight(actor) to day(clock) + 3. Assert letGo(word).
       Assert doneBy(ours, actor). Assert doneTo(ours, owed). Assert owedFor(ours). }
   }
 
@@ -67,7 +67,7 @@ Module year_uncut "The year not cut" {
   // Left open, it is the company's to keep to itself, or not: whoever gave their word still thinks they slept through it.
   Topic tells with giver "Tell {giver} that she did not knock" when knows(actor, unwoken) and open(word) and stillOwed(word) once {
     Says "{giver} is quiet for a long time. 'Three years,' says {giver}. 'And {owed} knew.'".
-    On discuss { Assert letsOff(owed, giver). Assert spoke(actor). }
+    On discuss { Assert letGo(word). Assert spoke(actor). }
   }
   Rule told_on heard near owed when spoke(party) and together(owed, party) and to_be_had(owed) once says "'That was mine to tell,' says {owed}." said by owed { If standingWith(owed, party) > 0, Decrease standingWith(owed, party) by 1. }
   Goal false.
