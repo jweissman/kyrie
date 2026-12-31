@@ -26,6 +26,7 @@
       }
     }
   ],
+  "afar": "A company is walking the old road barefoot, from town to town. They chalk the milestones, and call out each number as they come to it.",
   "hooks": [
     { "fact": "walk.rumour", "topic": "the Walk, the barefoot company who are chalking the milestones", "channels": ["tavern", "road", "market"], "opens": false }
   ],

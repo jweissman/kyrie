@@ -1,4 +1,4 @@
-import { afterEach, beforeEach, describe, expect, it, spyOn } from 'bun:test';
+import { afterAll, afterEach, beforeEach, describe, expect, it, spyOn } from 'bun:test';
 import { readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { Countries } from '../src/world/countries';
@@ -40,6 +40,8 @@ const listed = (rows: readonly Counted[], c: Class) => rows.filter(r => r.class 
 // The reference country, started once for both censuses: without its adventures' heads, which are installed below into
 // copies of it.
 AdventureHeads.drawing = false;
+// And drawn again for the specs run after this one in its process: they had worlds with no heads and no hearsay.
+afterAll(() => { AdventureHeads.drawing = true; });
 const reference = PlayTool.start(PlayTool.parse(['--world', 's0', '--as', 'human/warrior/Wenna']));
 // The speech census over it (OR-9500): acts that address a person outside their talk, a ratchet that only falls. It
 // stood at 24 (28 addressed, 13 of them the rules') before the rules' words to a person were said in the talk of

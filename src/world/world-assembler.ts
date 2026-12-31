@@ -58,6 +58,7 @@ export interface ScenarioManifest {
   // A hook is a fact the scenario establishes (module.export) that people pass on through some channels; unless it
   // `opens: false`, hearing it reveals the way in.
   hooks?: { fact: string; topic: string; channels: Carrier['channel'][]; opens?: boolean }[];
+  afar?: string; // What the people outside the first town tell of it, a line or two (AfarWord).
   // Whether its placement in a first country may wait until the company nears it (see PendingPlacements.unfit); or,
   // 'frame', only through the first frame, where the life asks it (a first town's goings-on: LazyUnit.frame).
   lazy?: boolean | 'frame';
@@ -136,11 +137,10 @@ export class WorldAssembler {
     // The family an origin makes the protagonist's own are of the protagonist's people: a human mage's brother had
     // been an elf ranger, the town's folk (play 10).
     const family = { own: party[0]!.name, ...origin?.manifest.binder === 'kin' ? { folk: party[0]!.raceId } : {} };
-    const lazy: LazyUnit[] = [];
-    this.spread(placements, { library: [...library, ...heralds, ...standing], base, region, contacts, context, files,
-      root, modules, family, lazy });
+    const lazy: LazyUnit[] = [], all = [...library, ...heralds, ...standing];
+    this.spread(placements, { library: all, base, region, contacts, context, files, root, modules, family, lazy });
     // Every province's head, its key places and faces there from the start, where heads are drawn (AdventureHeads).
-    if (options.heads !== false) { await AdventureHeads.into(modules, base, region, files); }
+    if (options.heads !== false) { await AdventureHeads.into(modules, base, region, { files, placements, from: all }); }
     // Where the life begins: its origin, a stock opening chosen ahead of it, and what comes with them (WorldStart).
     const told = await WorldStart.begun(base, origin, options, { seed, region, placements, party, contacts,
       root, files, modules: life });

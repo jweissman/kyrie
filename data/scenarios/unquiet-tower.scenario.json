@@ -44,6 +44,7 @@
     "known": "The old well behind the tower with the green light goes down under its walls.",
     "told": "Pulling the nettles back from the well-head, you find the shaft open, and going down under the walls."
   },
+  "afar": "A green light burns at night in the top of a tower. Something walks in the lane below it.",
   "hooks": [
     {
       "fact": "tower.lights",

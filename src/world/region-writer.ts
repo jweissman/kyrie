@@ -12,6 +12,7 @@ import { RegionIds } from '../region-ids';
 import type { Landmark } from './region-land';
 import { RegionExplore } from './region-explore';
 import { RegionBounds } from './region-bounds';
+import { RegionElements } from './region-elements';
 import { RegionGeography } from './region-geography';
 import { RegionPeoples } from './region-peoples';
 import { RegionRumours } from './region-rumours';
@@ -477,7 +478,7 @@ export class RegionWriter {
     ...(region.history?.makers ?? []).flatMap(m => [`history_${m.art}`, `history_${m.art}_fate`]),
     ...RegionUndertown.unwritten(region).map(f => f.id),
     ...region.history ? ['history_successors'] : [],
-    ...practitioners.map(p => p.id)];
+    ...practitioners.map(p => p.id), ...RegionElements.neighbours(region)];
     // A site's land is the wild country it stands in, or its own stretch of open country.
     const lands = region.sites.map(w => [`${w.id}_land`, w.zone ?? `${w.id}_land`]);
     // A ford, a bridge and a pass are where a road can be held; a road through a wood and the edge of wild country

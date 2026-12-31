@@ -34,6 +34,7 @@
       }
     }
   ],
+  "afar": "There is a keep whose lord is not seen now. His castellan signs for him, and has called up spears.",
   "hooks": [
     {
       "fact": "keep.levy_called",

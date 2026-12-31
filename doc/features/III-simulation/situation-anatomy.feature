@@ -474,6 +474,20 @@ Feature: Situations of participants, circumstances, interests, tensions and ways
       begun by taking the lamp up; hung, it burns over the door, seen from the green after dark
     When: M22-beta, World
 
+  @OR-14079 @P2 @requirement
+  Scenario: The people outside the first town tell of the stories past its hex, a story at a time, and somebody wants the map
+    Wanted: nine stories whose places are the point of them (the numbered house, the howe, the keep, the tower, the brood, the
+      abbey, the wood of the dead, the fellowship, the walk) stand past the first hex, and a life of a hundred presses never
+      heard of one; one line of each told near home, outside the town (OR-1074) | the lead, 31 December
+    How: a scenario's `afar` line, told by the chain beside the town (src/world/afar-word.ts), in the hearsay's module; no aim
+      and no place on the map
+    Spec: test/village-folk.test.ts
+    In: the country past the town, as the people outside it tell of it
+    Test: is told a story at a time by whoever keeps a gate or a mill, with no aim and no place on the map
+    Status: closed (31 Dec, near-home2-1231): the keeper of the park gates tells of one as they are talked with, and of the
+      next when the company has been away and come again
+    When: M22-beta, World
+
   @OR-14077 @P2 @requirement
   Scenario: Whoever keeps the village church has a story for a company home from below, and it ends as the company says
     Wanted: of 68 stories near four led lives, 41 stood where a life of a hundred presses does not go, the man in the peat among
