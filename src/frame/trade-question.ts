@@ -108,7 +108,8 @@ export class TradeQuestion {
       entries: this.led([...this.allFirst(q.sales).map(c => this.sale(c)), ...q.short.map(x => this.short(x, at.who))],
         at.drawn) }];
   }
-  private static early({ drawn, each }: { drawn?: Drawn | undefined; each: Record<string, Choice[]> }, c: Choice): number {
+  private static early({ drawn, each }: { drawn?: Drawn | undefined; each: Record<string, Choice[]> },
+    c: Choice): number {
     const drawing = Math.min(this.plain, ...(each[c.id] ?? [c]).map(x => drawn?.(x) ?? this.plain));
     return c.does === TradeUse.haggle ? Math.min(drawing, 1) : drawing;
   }
@@ -124,9 +125,9 @@ export class TradeQuestion {
   // question of which, where both sides have something.
   static opens(q: Trading, drawn: Drawn): string {
     const sides = this.sides(q, { who: '', purse: Infinity });
-    const each = this.each(q), all = (x: Side) => x.entries.flatMap(c => each[c.id] ?? [c]);
-    const [buying, selling] = sides.map(x => all(x).map(drawn).reduce((a, b) => Math.min(a, b), this.plain)) as
-      [number, number];
+    const each = this.each(q);
+    const [buying, selling] = sides.map(x => Math.min(this.plain,
+      ...x.entries.flatMap(c => each[c.id] ?? [c]).map(drawn))) as [number, number];
     if (selling < buying) { return 'focus:trade:sell'; }
     return buying === this.plain && sides.every(x => x.entries.length) ? 'focus:trade:ask' : 'focus:trade:on';
   }
