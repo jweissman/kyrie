@@ -188,8 +188,9 @@ Module world_bonds "Standing with people, and what each of them values" {
     Retract waitsHere(?r, ?c). Assert partedFrom(?r, ?c). Set partedAt(?r) to watch(clock). Assert goesBack(?r).
     Assert willing(?r, ?c). If hire(?r) == 0, Set hire(?r) to 6.
   }
-  // Whoever has parted with the company walks back to where they were asked along, and is there an hour after.
-  Rule walks_back when goesBack(?r) and partedFrom(?r, ?c) and heardParted(?r) and able(?r) and hiredAt(?r, ?h) {
+  // Whoever has parted with the company goes back to where they were asked along, as they say they do, and stands no
+  // longer where they were parted with (OR-13997: at the churchyard one just let go had stood there to be asked again).
+  Rule walks_back when goesBack(?r) and partedFrom(?r, ?c) and able(?r) and hiredAt(?r, ?h) {
     Retract goesBack(?r). Assert at(?r, ?h).
   }
   // An hour before it is over, not answered, whoever would be lost by it asks again, and says what they will do (`{asker}

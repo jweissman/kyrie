@@ -2,6 +2,7 @@ import { describe, expect, it } from 'bun:test';
 import { Tiny } from '../support/tiny';
 import { HeroPage } from '../../src/frame/hero-page';
 import { PartyAside } from '../../src/creation/party-aside';
+import { Companions } from '../../src/process/companions';
 import type { CreatureStore } from '../../src/creature-store';
 
 // A companion asked to stay, or to come on, answers in their own name, whoever they are (OR-7001: on s0 "Ask Thea to
@@ -16,6 +17,9 @@ describe('a companion asked to stay, and to come on', () => {
     await t.play('Ask Thea to wait here');
     expect(told(t)).toContain('Thea stays here, to wait for you.');
     await t.play('Ask Thea to come on again');
+    expect(told(t)).toContain('Thea takes up a place beside you again.');
+    // Nor is a second time the same day an answer given over again (OR-13997).
+    await t.play('Ask Thea to wait here', 'Ask Thea to come on again');
     expect(told(t)).toContain('Thea takes up a place beside you again.');
   }, 30000);
 });
@@ -106,10 +110,21 @@ describe('somebody hired for a week', () => {
     const t = await hired(' Initially Assert unlit(road).');
     await t.play('Talk to Giles', Hire.join, 'To the road');
     const page = Hire.page(t, HeroPage.part);
-    expect(page.terms[0]).toContain('He would be alone in it.');
+    expect(page.terms[0]).toContain('He would be alone here.');
     expect(page.rows[0]!.note).toBe('a bad place to be left in');
     await t.play('Ask Giles Marsh to wait here');
     expect(Hire.told(t)).toContain('This is no place to be left in.');
+  }, 60000);
+  it('goes back where they were asked along, let go on the way, and is not whom the company is led to', async () => {
+    const t = await hired();
+    await t.play('Talk to Giles', Hire.join, 'To the road', 'Part with Giles Marsh');
+    expect(Hire.offers(t, /Ask Giles|Offer Giles/)).toBe(false);
+    expect(Companions.possible(t.campaign).size).toBe(0);
+    await t.play('Wait a while');
+    expect(t.world.one('at', 't__giles')).toBe('t__inn');
+    // They would come again, if they are asked.
+    await t.play('To the inn', 'Talk to Giles', Hire.join);
+    expect(Hire.with(t)).toBe(true);
   }, 60000);
   it('leaves the company what was lent, and keeps their own', async () => {
     const t = await hired();

@@ -68,7 +68,9 @@ Module world_people "Company and intention" {
   // reason of their own, or for what an author has them ask, and neither asks nor is owed anything.
   Relation byTheWeek(group). Relation andShare(group). Measure hiredUntil(group). Relation onShare(group, group).
   // Where they were asked along, a town's place alone: gone from the company they walk back to it (goesBack, bonds.kyr).
+  // On their way, they are not to be asked again: they are there, or not at all (OR-13997).
   Relation hiredAt(group, place) exclusive. Relation goesBack(group).
+  Query onWayBack(who: group) means goesBack(who) and hiredAt(who, ?h) and not at(who, ?h).
   // The question of a share, put once by one who goes by the week, and not answered yet (raises_share, bonds.kyr).
   Relation raisedShare(group). Relation asksShare(group, group).
   Query owedAtParting(r: group, c: group) means onShare(r, c) and not companyHolds(c, good_company).
@@ -96,8 +98,11 @@ Module world_people "Company and intention" {
   // One who left the company for something of their own (scene.mercy's leavesYou), until they go with it again; and,
   // an hour after (partedAt, a watch), that it is known where they are.
   Relation partedFrom(group, group). Measure partedAt(group).
+  // Let go by the company itself, and not at the end of their week, they are dismissed: nothing leads it back to them.
   Query heardParted(who: group) means watch(clock) >= partedAt(who) + 6.
-  Rule together_again when partedFrom(?r, ?c) and travelsWith(?r, ?c) { Retract partedFrom(?r, ?c). Retract goesBack(?r). }
+  Rule together_again when partedFrom(?r, ?c) and travelsWith(?r, ?c) {
+    Retract partedFrom(?r, ?c). Retract goesBack(?r). Retract dismissed(?r, ?c).
+  }
   // A company of the one who plays and three companions has no room for another (the owner's ruling, 5 December):
   // kept by the engine as its members come and go (see Membership.sized).
   Relation companyFull(group).
@@ -127,7 +132,7 @@ Module world_people "Company and intention" {
     Description "They fight beside you from now on, and what they can do, you can.".
     Requires able(actor) and company(actor) and able(recruit) and distinct(actor, recruit) and at(actor, site)
       and at(recruit, site) and willing(recruit, actor) and quantity(actor, gold) >= hire(recruit) and not companyFull(actor)
-      and not shuns(recruit, actor).
+      and not shuns(recruit, actor) and not onWayBack(recruit).
     Resolve enlist(recruit, actor).
     On success { If andShare(recruit), Set purseShared(actor) to quantity(actor, gold) - hire(recruit).
       Decrease quantity(actor, gold) by hire(recruit). Retract willing(recruit, actor). Retract at(recruit, site).
@@ -144,7 +149,7 @@ Module world_people "Company and intention" {
     Description "An equal part of all the coin you come by, and six coin at parting.".
     Requires able(actor) and company(actor) and able(recruit) and distinct(actor, recruit) and at(actor, site)
       and at(recruit, site) and willing(recruit, actor) and byTheWeek(recruit) and hire(recruit) > 0 and not andShare(recruit)
-      and not companyFull(actor) and not shuns(recruit, actor).
+      and not companyFull(actor) and not shuns(recruit, actor) and not onWayBack(recruit).
     Resolve enlist(recruit, actor).
     On success { Retract willing(recruit, actor). Retract at(recruit, site). Assert travelsWith(recruit, actor).
       Assert onShare(recruit, actor). Set purseShared(actor) to quantity(actor, gold).
@@ -196,7 +201,8 @@ Module world_people "Company and intention" {
     Requires able(actor) and company(actor) and at(actor, site) and travelsWith(retainer, actor) and distinct(actor, retainer)
       and not lostRetainer(retainer) and not owedAtParting(retainer, actor).
     On success { Retract travelsWith(retainer, actor). Retract onShare(retainer, actor). Assert goesBack(retainer).
-      Assert partedFrom(retainer, actor). Set partedAt(retainer) to watch(clock). Assert willing(retainer, actor).
+      Assert partedFrom(retainer, actor). Assert dismissed(retainer, actor).
+      Set partedAt(retainer) to watch(clock). Assert willing(retainer, actor).
       If byTheWeek(retainer) and hire(retainer) == 0, Set hire(retainer) to 6. }
   }
   Action pay_off(actor: group, retainer: group, site: place) "Pay {retainer} off, and part" {
@@ -205,7 +211,8 @@ Module world_people "Company and intention" {
     Requires able(actor) and company(actor) and at(actor, site) and travelsWith(retainer, actor) and distinct(actor, retainer)
       and not lostRetainer(retainer) and owedAtParting(retainer, actor) and quantity(actor, gold) >= 6.
     On success { Decrease quantity(actor, gold) by 6. Retract travelsWith(retainer, actor). Retract onShare(retainer, actor).
-      Assert goesBack(retainer). Assert partedFrom(retainer, actor). Set partedAt(retainer) to watch(clock).
+      Assert goesBack(retainer). Assert partedFrom(retainer, actor). Assert dismissed(retainer, actor).
+      Set partedAt(retainer) to watch(clock).
       Assert willing(retainer, actor). If byTheWeek(retainer) and hire(retainer) == 0, Set hire(retainer) to 6. }
   }
   Action call_on(actor: group, retainer: group, site: place) "Ask {retainer} to come on again" {

@@ -30,7 +30,7 @@ export class CompanyTerms {
   private static waits(b: Bargain, first: string): string {
     const { he, him, many } = this.called(b);
     return `If ${first} waits, ${he} ${many ? 'stay' : 'stays'} here${this.until(b)}, and you can come back for ${him}.`
-      + (b.bad ? ` ${Words.upper(he)} would be alone in it.` : '');
+      + (b.bad ? ` ${Words.upper(he)} would be alone here.` : '');
   }
   private static parts(b: Bargain, left?: string): string {
     const { he, many } = this.called(b), [keeps, goes, leaves, carries, is] = many

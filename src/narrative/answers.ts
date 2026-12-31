@@ -10,7 +10,9 @@ import type { Voiced } from './telling';
 // changed since, is told as given again (data/voice/answer.json), not again in full: what it said is in the Notes.
 // Asking again had given the same answer word for word each time (the boredom census, BO-10: Honoria's tea-shop,
 // Hulda's work). An answer that has changed (a larder's days, counted again) is told as it is, as is one with something
-// else told beside it now (whoever says who is about says others at another hour, in the same first words: OR-13291).
+// else told beside it now (whoever says who is about says others at another hour, in the same first words: OR-13291),
+// and as is one that is no answer but somebody's coming along or staying: asked on again a second time in a day, a
+// companion had said "As I said" (OR-13997).
 export class Answers {
   static readonly rested = 24 * 60 / FictionalTime.minutesPerTick;
   static tell(campaign: CampaignView, event: CampaignEvent, used: Set<string>): Voiced[] {
@@ -20,13 +22,16 @@ export class Answers {
       && e.elapsed > event.elapsed - this.rested && (e.voiced ?? []).some(v => v.id === id && v.text === text)
       && this.beside(event).every(t => this.beside(e).includes(t)));
     const told: Voiced = { id, kind: 'answer', actor: speaker, text };
-    if (!before) { return [told]; }
+    if (!before || this.moved(campaign, event, speaker)) { return [told]; }
     const line = Editor.choose(Voice.fitting('answer-again', {}), `${campaign.readout.seed}:${event.elapsed}:again`, used);
     if (!line) { return [told]; }
     Editor.said(used, line.id);
     // Kept as the answer it was, so that a third asking is reckoned from it, and as what was told in its place.
     return [told, { id: line.id, kind: 'answer-again', actor: speaker, ...line.speech ? { delivery: 'speech' } : {},
       text: Voice.render(line.text, { actor: Editor.called(campaign, speaker), many: false }) }];
+  }
+  private static moved(campaign: CampaignView, event: CampaignEvent, who: string): boolean {
+    return campaign.changed(event).changes.some(c => c.name === 'travelsWith' && c.args[0] === who);
   }
   // What the world's rules told with it.
   private static beside(event: CampaignEvent): string[] {
