@@ -1470,5 +1470,8 @@ Feature: Dungeons and sites
       can stand and what stops a bolt as plain values. Acceptance: each says in a line what it asks of whoever fights there;
       none has a corner that cannot be reached or a place where nothing can reach one; laid out in under a second; a sheet of
       the twelve can be told apart at the size of a thumb
+    Next: the great hall in three squares side by side, with a huge tree in the middle one, its branching grown and not
+      repeated, and a crown that thins to be seen through when somebody is beneath it (the owner, 31 December;
+      asks/2026-12-31-the-map-asks-the-world.md)
     Status: open (31 Dec)
     When: M22-gamma, World

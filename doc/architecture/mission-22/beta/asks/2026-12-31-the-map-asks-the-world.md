@@ -6,7 +6,12 @@ A little later:
 
 > I think it's especially important to be able to _zoom in_ and out of the map smoothly so maybe worth going ahead and working that out here too! Even if we're not ready for mage we could put a commoner in there for now with no actions and just start figuring out motion/interaction design
 
+Looking at the great hall with its outlines:
+
+> Can you make the hall even more grand, maybe have three of the current main square side by side, with a huge tree in the center one with really intricate branching (maybe the top/leaves go partially transparent when you're beneath them?)
+
 ## The lead's reading
 
 Ruled on in DR-686. The rows, in the order they are worked: OR-14119 (the sword and the arenas), OR-14140 (each thing drawn has a
 name and an outline), OR-14141 (what a shelf holds is asked of the world).
+The hall and its tree are the next arena of OR-14116.
