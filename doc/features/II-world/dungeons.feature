@@ -1011,3 +1011,64 @@ Feature: Dungeons and sites
       choice; a thousand games played by themselves rank the spells of each level by how far they carry
     Status: open (30 Dec)
     When: no sooner than Friday, 1 January 2027, Game
+
+  @OR-13990 @P1 @requirement
+  Scenario: A great place is written from patterns joined by their ports, in realms
+    Wanted: "Use named connection points to compose subordinate templates" | the owner, 30 December
+      (asks/2026-12-30-a-pattern-language-for-architecture.md; DR-670)
+    How: the words realm, port, join, up, built and after beside the place forms; the castle, abbey, academy, town and
+      deep of the trial are the examples. Acceptance: over 200 keys each, none wrong by PlaceChecks and none refused;
+      100 different plans or more of each kind; a name wrongly written is refused with the names there are
+    Status: open (30 Dec)
+    When: gamma, World
+
+  @OR-13991 @P1 @requirement
+  Scenario: A castle, an abbey, a campus and a town are laid out as themselves
+    Wanted: "Keep metric geometry and graphical realization downstream of the authoritative topology" | the owner, 30
+      December (asks/2026-12-30-a-pattern-language-for-architecture.md; DR-670)
+    How: parts say how they stand: open ground with ranges about it, one wall with its gatehouse in it, a corridor the
+      last resort, stairs that come up where they went down. The sketch stood 23 of 24 up, with 21 of 917 ways not
+      drawn. Acceptance: over 200 keys each, every ground floor passes OR-13988, and somebody shown the plans in grey
+      names the kind
+    Status: open (30 Dec)
+    When: gamma, Instruments
+
+  @OR-13992 @P1 @requirement
+  Scenario: A ruin can be read: what is missing is where the tradition says
+    Wanted: "inferring from previous explorations that there ought to be another chamber beneath the central shrine.
+      They excavate. And they're right." | the owner, 30 December (asks/2026-12-30-a-pattern-language-for-
+      architecture.md; DR-671)
+    How: a table by tradition of what each room gives and wants, kept when a place is made. Acceptance: two shrines
+      whole and one a ruin, of one tradition, within one country; the ruin's founder can be dug for with no word from
+      the page that it is there; and a blind player finds it from the other two
+    Status: open (30 Dec)
+    When: gamma, World
+
+  @OR-13993 @P1 @requirement
+  Scenario: What is offered in a great place goes by its realms
+    Wanted: "It can fundamentally improve the intelligibility of the action menu" | the owner, 30 December (asks/2026-12-30-a-pattern-
+      language-for-architecture.md; DR-670)
+    How: ways are grouped by the realm they lead to, and Back goes to the realm about this one. Acceptance: in none of
+      the five kinds over 200 keys is a player offered more than four intentions, wards and squares among them
+    Status: open (30 Dec)
+    When: gamma, Game
+
+  @OR-13994 @P2 @direction
+  Scenario: What befalls a building changes its plan, by time or by the player's hand
+    Wanted: "Transformations should alter architecture, traversal, use and relevant world state" | the owner, 30
+      December (asks/2026-12-30-a-pattern-language-for-architecture.md; DR-672)
+    How: the events as changes to a kept plan; ten are written in the trial. Acceptance: a place burned, held and dug
+      out in one game keeps every room's name; the ways a player can go are those of the changed plan after a save is
+      taken up again; and somebody in the world speaks of what was done
+    Status: open (30 Dec)
+    When: gamma, World
+
+  @OR-13995 @P2 @direction
+  Scenario: A deep of several peoples, with frontiers, is come back to
+    Wanted: "A persistent multilevel dungeon with alternative routes, distinct regions and recognizable frontiers of
+      progress" | the owner, 30 December
+      (asks/2026-12-30-a-pattern-language-for-architecture.md; DR-672)
+    How: after OR-13973 and OR-13990. Acceptance: three regions, two ways in, and a short way opened from within; a
+      second visit starts elsewhere than the first; and one frontier has moved because of what the player did
+    Status: open (30 Dec)
+    When: gamma, World

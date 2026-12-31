@@ -223,6 +223,9 @@ All of it, batch by batch, is in [the news of r5](architecture/mission-22/beta/n
 - **A floor may have a hundred rooms** (OR-13971, DR-664), written as parts within parts and laid part by part, so that a quarter
   is seen as a quarter; its rooms are of four sizes. The great house, four floors and some 235 rooms, is the example an author
   reads (`bin/kyrie deem place doc/authoring/examples/great-house.json`). On demand has `led-long`, lives of 250 moves.
+- **A pattern language for buildings is designed and tried** (DR-670 to DR-672, OR-13990 to OR-13995): a castle, an abbey, an
+  academy, a walled town and a deep, written in Deem from patterns joined by their ports; a table of what each room gives and
+  wants, by which a ruin can be read; and events that change the plan itself. The trial is outside the game.
 
 ## Next to land
 

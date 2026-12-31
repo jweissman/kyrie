@@ -5150,3 +5150,46 @@ was.
 
 [The ask](architecture/mission-22/beta/asks/2026-12-30-structures-by-principle.md); [the
 design](design/2026-12-30-structures-by-principle.md). Adds to: DR-664, DR-665. Rows: OR-13985 to OR-13987.
+
+### DR-670 · A pattern of building is a Deem template that says what it gives, what it wants and how it stands · 2026-12-30 · active
+
+The owner, 30 December: "I'd like you to try to design a pattern language for architectural forms". The lead's calls, which can
+be taken back:
+
+- **No language apart from Deem.** A pattern is a template like another, and calls the smaller ones that complete it. Six words
+  are added to the place forms: `realm`, `port`, `join`, `up`, `built` and `after`.
+- **Parts are joined by named ports,** and keep their insides to themselves.
+- **Realms lie within realms, each with those who may be there,** and what a player is offered goes by them: the ways of the realm
+  they stand in, and Back to the realm about it.
+- **A kind has several ground plans, and slots that may be left empty.** Other rooms in one plan are not another place.
+- **A pattern says how its parts stand,** as well as what they are joined to: open ground with ranges about it, one wall about a
+  castle, a corridor the last resort.
+
+[The ask](architecture/mission-22/beta/asks/2026-12-30-a-pattern-language-for-architecture.md); [the
+design](design/2026-12-30-a-pattern-language-for-architecture.md). Adds to: DR-267, DR-665, DR-669. Rows: OR-13990, OR-13991,
+OR-13993.
+
+### DR-671 · What a room gives and wants is written down, and a place can be read by it · 2026-12-30 · active
+
+The owner's paste, 30 December: "the player has learned something about the generative architectural logic of the world". The
+lead's calls, which can be taken back:
+
+- **One table, by tradition, says what each room gives, what it cannot do without, and how far off that may be.** A place that
+  breaks it when it is made is refused.
+- **What is missing from a ruin is therefore somewhere,** or was. Nothing is hidden that a tradition gives no reason for, but where
+  a person hid it and can be found to have done so.
+- **The game does not say it for the player.** Somebody in the world may teach a tradition; the plan never marks the gap.
+
+[The design](design/2026-12-30-a-pattern-language-for-architecture.md). Adds to: DR-009, DR-669. Rows: OR-13992.
+
+### DR-672 · What befalls a building changes its plan, and every room keeps its name through it · 2026-12-30 · active
+
+The owner's paste, 30 December: "Transformations should alter architecture, traversal, use and relevant world state, not merely
+apply visual effects. Preserve the identities of surviving structures." The lead's calls, which can be taken back:
+
+- **An event is a change to the plan:** rooms lost, ways shut or opened, uses put on over the first. The picture follows from it.
+- **A lost room is kept, behind a way that must be made.** So it can be found, and it is the same room.
+- **The player's own acts are the same events:** to dig, open, hold, flood or mend. The world keeps them (DR-045).
+- **A place is laid out once for every room it ever had,** so that nothing moves when time passes.
+
+[The design](design/2026-12-30-a-pattern-language-for-architecture.md). Adds to: DR-045, DR-668, DR-669. Rows: OR-13994, OR-13995.
