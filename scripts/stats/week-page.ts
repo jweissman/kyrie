@@ -11,13 +11,14 @@ import { Lanes } from '../health/lanes';
 import { DefectTurnover, type Turnover } from '../health/turnover';
 import { NightReads, type NightRead, type NightRun } from './night-reads';
 import { Trend, type Measure } from './trend';
-import { Weeks, type Spread, type Week } from './weeks';
+import { Weeks, type Move, type Spread, type Week } from './weeks';
 
 // One week beside another (OR-14099, DR-680; the owner, 31 December: "a weekly run that … mostly just tracks things it
 // would be interesting to know week over week"). Read from what the nights leave and keep for ninety days: each number
 // the middle of a week's nights, its least and most beside it, this week by the last and by the one four weeks ago. It
-// holds nothing. A number no night of a week read says so, and so does one counted another way then; a move is told
+// gates nothing. A number no night of a week read says so, and so does one counted another way then; a move is told
 // only past a tenth, and one that keeps inside what the older week's nights ran between is said to.
+// weekly.yml writes it on Sunday, once the night is over.
 //   bun scripts/stats/week-page.ts [--week=2026-12-28]      (the week a day is in; this one's, else), as Markdown
 type Row = Pick<Measure, 'id' | 'label' | 'way' | 'speed' | 'within' | 'unit' | 'from'>;
 interface Group { title: string; rows: readonly Row[] }
@@ -45,7 +46,12 @@ export class WeekPage {
       { id: 'met.foes', label: 'kinds of foe', way: 'up' }, { id: 'met.things', label: 'kinds of thing', way: 'up' },
       // By the map since the night of 30 December; before it, each room of a story's own was one (OR-11102).
       { id: 'met.towns and sites', label: 'towns and sites', way: 'up', from: '2026-12-30' },
-      { id: 'met.situations', label: 'situations', way: 'up' }, { id: 'met.stories', label: 'stories', way: 'up' },
+      // Stories: of the situations written, those that are no favour and no pastime, by how far a life came with each
+      // (SituationsMet, OR-13850), read since the night of 31 December.
+      { id: 'met.stories near', label: 'stories within a day of it', way: 'up' },
+      { id: 'met.stories said', label: 'stories it is told of', way: 'up' },
+      { id: 'met.stories', label: 'stories it does an act in', way: 'up' },
+      { id: 'met.stories all', label: 'stories any of the sixteen does an act in', way: 'up' },
       { id: 'met.walked', label: 'moves that only walk (%)', way: 'down' },
       { id: 'met.aimless', label: 'moves with no aim held (%)', way: 'down' },
       { id: 'met.fell', label: 'lives that fell', way: 'down' }] }];
@@ -53,10 +59,17 @@ export class WeekPage {
   private static lives(name: string, lines: unknown[]): Record<string, number> {
     switch (name) {
       case 'held': return HeldNight.read(lines as HeldLife[]);
-      case 'met': return MetNight.read(lines as Life[]);
+      case 'met': return this.met(lines as Life[]);
       case 'loop': return LoopCensus.read(lines as LoopLife[]);
       default: return {};
     }
+  }
+  // What an older night did not write of its lives is not read, and is no 0.
+  private static met(lives: Life[]): Record<string, number> {
+    const { stories, 'stories all': all, walked, ...read } = MetNight.read(lives);
+    return { ...read, ...lives.some(l => l.walked === undefined) ? {} : { walked: walked! },
+      ...lives.some(l => !l.situations) ? {} : { stories: stories!, 'stories all': all!,
+        'stories near': MetNight.reached(lives, 'near'), 'stories said': MetNight.reached(lives, 'said') } };
   }
   static whole(n: NightRead): NightRead {
     const at = join(NightReads.dir, String(n.run)), values = { ...n.values };
@@ -110,19 +123,26 @@ export class WeekPage {
   }
   private static line(cells: readonly string[]): string { return `| ${cells.join(' | ')} |`; }
   // What moved most, in sentences, as the health screen says it.
-  private static most(now: Week | undefined, last: Week | undefined): string[] {
+  private static most(now: Week | undefined, last: Week | undefined, far: Week | undefined): string[] {
     const moved = now && last ? Weeks.moved(last, now) : [];
-    return [true, false].flatMap(way => {
-      const mine = moved.filter(m => m.better === way).slice(0, 3);
-      return mine.length ? ['', way ? '**Better**' : '**Worse**', '', ...mine.map(m => `- ${Weeks.said(m)}`)] : [];
-    });
+    return [...this.list('Better', moved.filter(m => m.better).slice(0, 3)),
+      ...this.list('Worse', moved.filter(m => !m.better).slice(0, 3)),
+      ...this.list('Drifting: worse than four weeks ago, by little a week', this.drifting(now, far))];
+  }
+  private static list(title: string, moves: readonly Move[]): string[] {
+    return moves.length ? ['', `**${title}**`, '', ...moves.map(m => `- ${Weeks.said(m)}`)] : [];
+  }
+  // Worse by a tenth and more than it was four weeks ago, and beyond all that week's nights ran between.
+  static drifting(now: Week | undefined, far: Week | undefined): Move[] {
+    return now && far ? Weeks.moved(far, now)
+      .filter(m => !m.better && (m.now.median > m.was.most || m.now.median < m.was.least)) : [];
   }
   static page(monday: string, columns: readonly Column[]): string[] {
     const [now, last, far] = columns.map(c => c.week), head = ['', 'This week', 'Last week', 'Four weeks ago'];
     return [`# The week from ${monday}, beside the last and the one four weeks ago`, '',
       `The middle of ${now?.nights ?? 0} nights, and what they ran between; last week ${last?.nights ?? 0} nights, four `
-      + `weeks ago ${far?.nights ?? 0}. Speeds are as the last night's runner would have read them. It holds nothing.`,
-      ...this.most(now, last),
+      + `weeks ago ${far?.nights ?? 0}. Speeds are as the last night's runner would have read them. It gates nothing.`,
+      ...this.most(now, last, far),
       ...this.groups.flatMap(g => this.table(g.title, [...head, 'On last week', 'On four weeks ago'],
         g.rows.map(m => [m.label.trim(), ...columns.map(c => this.cell(m, c)),
           ...[last, far].map(w => this.word(m, w?.values[m.id], now?.values[m.id]))]))),
@@ -154,6 +174,7 @@ export class WeekPage {
     const columns: Column[] = [];
     for (const m of mondays) { columns.push(await this.column(m, runs, weeks, raw)); }
     console.log(this.page(monday, columns).join('\n'));
+    if (!columns[0]?.week) { console.error(`No night of the week from ${monday} was read.`); return 1; }
     return 0;
   }
 }

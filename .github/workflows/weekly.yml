@@ -1,0 +1,42 @@
+# The week's page (OR-14099, DR-680; the owner, 31 December: "a weekly run that … mostly just tracks things it would be
+# interesting to know week over week"): this week's nights beside the last week's and those of four weeks ago, read from
+# what each night keeps for ninety days (scripts/stats/week-page.ts), in the run's summary and as an artifact. It plays
+# nothing and gates nothing; it fails only where no night of the week could be read. On Sunday two hours after the night
+# begins, which is over in about one.
+name: Weekly
+on:
+  schedule: [{ cron: '0 10 * * 0' }]
+  workflow_dispatch:
+    inputs:
+      week: { description: "a day of the week to read (this week, unsaid)", required: false, default: "" }
+permissions: { contents: read, actions: read }
+concurrency: { group: "weekly-${{ github.ref }}", cancel-in-progress: true }
+defaults:
+  run: { working-directory: kyrie }
+jobs:
+  page:
+    name: the week beside the last
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      GH_TOKEN: "${{ github.token }}"
+      WEEK: "${{ inputs.week }}"
+    steps:
+      # The whole history: the week's defects are read from the registers as they stood each day.
+      - uses: actions/checkout@v4
+        with:
+          path: kyrie
+          fetch-depth: 0
+          sparse-checkout: |
+            /*
+            !/assets/
+          sparse-checkout-cone-mode: false
+      - uses: oven-sh/setup-bun@v2
+        with: { bun-version: 1.4.3 }
+      - run: bun install --frozen-lockfile
+      - name: The page
+        run: |
+          bun scripts/stats/week-page.ts ${WEEK:+"--week=$WEEK"} > week.md
+          cat week.md >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        with: { name: week-page, path: kyrie/week.md, retention-days: 90 }

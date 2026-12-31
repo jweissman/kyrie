@@ -1490,7 +1490,11 @@ Feature: Testing instruments
       grew slower in a month is found by hand | the owner, 31 December (asks/2026-12-31-a-weekly-run.md, DR-680)
     How: a script reads the artifacts of the week's nights and writes the page, so the first can look back over the weeks already
       kept; weekly.yml runs it on Sunday. A number that was not read says so, and is not taken for nothing
-    Status: open (31 Dec)
+    Spec: test/week-page.test.ts
+    In: a week beside another
+    Test: what climbed in a month and by little in the week is named at the top as drifting
+    Status: closed (31 Dec): scripts/stats/week-page.ts, and weekly.yml each Sunday once the night is over: this week beside
+      the last and four weeks ago, what drifts named at the top. It gates nothing
     When: M22-beta, Instruments
 
   @OR-14100 @P2 @requirement

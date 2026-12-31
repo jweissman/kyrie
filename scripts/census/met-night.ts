@@ -8,7 +8,7 @@ import { ItemPipeline } from './item-pipeline';
 import { Met, type Life } from './met';
 import type { Lack } from './page-lacks';
 import { Shortfall } from './shortfall';
-import { SituationsMet, stages } from './situations-met';
+import { SituationsMet, stages, type Stage } from './situations-met';
 
 // What led lives meet, read every night (OR-11102, DR-395): scripts/census/met.ts over sixteen lives (four countries,
 // four callings), a life to a process, and what they came upon held by ratchets (ratchets.json: met.<reading>). A
@@ -117,6 +117,11 @@ export class MetNight {
     const used = this.all(measured, l => l.usedInCombat!);
     return [`In ${measured.length} measured ${measured.length === 1 ? 'life' : 'lives'}, `
       + `companies carried ${packed.length} kinds of gear, equipped ${worn.length} and used ${used.length} in combat (${used.join(', ') || 'none'}).`, ''];
+  }
+  // How many stories the middle life came so far with.
+  static reached(lives: readonly Life[], stage: Stage): number {
+    return this.middling(lives, l => Object.entries(l.situations ?? {})
+      .filter(([id, at]) => !SituationsMet.favours.has(id) && at[stage] !== undefined).length);
   }
   // Each story that is no favour, by how far any life came with it, and how many came so far.
   static stories(lives: readonly Life[]): string[] {

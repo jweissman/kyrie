@@ -209,7 +209,8 @@ runners serve every branch at once, so ask for one lane, once for a batch, and n
 
 The `funnel` job reads every stage and is red if any of its jobs is not green, but for the evidence. Every job runs
 whatever the others do. Other scheduled workflows are [soak.yml](../../.github/workflows/soak.yml) (every six hours:
-each calling's longest life), [contact-sheets.yml](../../.github/workflows/contact-sheets.yml) (09:30 UTC) and
+each calling's longest life), [contact-sheets.yml](../../.github/workflows/contact-sheets.yml) (09:30 UTC),
+[weekly.yml](../../.github/workflows/weekly.yml) (Sunday: the week's numbers beside the last week's, gating nothing) and
 [haystack-shadow.yml](../../.github/workflows/haystack-shadow.yml) (informational).
 
 ### Led lives
