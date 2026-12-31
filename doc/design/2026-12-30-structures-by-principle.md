@@ -157,3 +157,25 @@ Before any of this is played, the plan is held to the place, both ways (DR-668):
    building's own plan is in its own frame, as a drawing is.
 3. **The first is the stately home,** reached from the first town by ordinary means; then the seven that are drawn; then the
    three paragons; then the parts and the assembler.
+
+## What the trials of 30 December showed
+
+Drawn outside the tree, from records alone; nothing here is built yet.
+
+**Walking the drawings** (OR-13988). The open floor of each of seventeen drawings was worked out from its shapes and compared
+with its record. Fourteen were true. A first temple had three rooms that nobody could come to. The tower's floors were joined
+by a stair in the picture and by nothing in the record. The pyramid had two ways with a bend in them, which a record of rooms
+and mouths could not say. All three had looked right.
+
+**Twenty homes of one tradition** (OR-13985). Twenty keys gave twenty houses of 8 to 31 rooms, and each was true at the first
+asking. They are plainly kin. The small and the middling differ well. **The richest eight are nearly one house with things added
+to it:** wealth had only lengthened the same line. So a tradition needs two or three ground plans to choose among, by means and by
+age, beside the parts that are hung on one.
+
+**One shrine through eight events** (OR-13986). Fire, flood, a landslide, a granary, a fort, a great house and the wood each gave
+a place that is gone about differently. The walk named every room that an event had shut off: two cells behind burnt doors, a
+third walled up by the granary's keepers, the herb garden behind the fort's stopped door, the old gate choked by the wood.
+**Those are the rooms worth finding,** and no author has to choose them. Two events did little to the ways, and are best as
+the first of several: a place left empty, and a flood that only makes the way in wet.
+
+The order of events matters. A fort that burned and a burnt shrine made a fort are two places.
