@@ -228,7 +228,7 @@
 // data/structures/manor.json). One stands in the hex of the village in every country that has a village.
 --- parkgate
   Place {e} "the gates of Undley House" is room within {within} outdoors.
-  Observe {e}_scene at {e} as fixture when true "Two stone posts stand where the wood gives way to a park, with an iron gate between them and a lodge beside it. An avenue of limes goes up from here.".
+  Observe {e}_scene at {e} as fixture when true "The wood opens on a park. There is an iron gate here, and a lodge beside it. An avenue of limes goes up from the gate.".
 >> stands wood 25 park
 >> home Park always
 >> spawns porter 100
@@ -250,5 +250,5 @@
   Entity {e}_told: fact "Candles are lit every night along the front of a great house in {park}, and hardly anybody lives there.".
   Initially Assert leadsTo({e}_told, {parkgate}).
   Initially Assert bringsUp({innkeeper}, {e}_told).
-  Rule {e}_said when bringingUp(?who, {e}_told) says "'Undley House is lit from end to end again,' says {?who}. 'Every night, and only one old woman living there. {name} keeps the gates, and will not go up to look.'" teaches {e}_told { Assert toldBy(party, ?who, {e}_told). Retract bringingUp(?who, {e}_told). }
-  Objective {e}_go when knows(party, {e}_told) and not heardFrom(party, {e}) toward {parkgate} "Go out to {name} at the gates of Undley House.".
+  Rule {e}_said when bringingUp(?who, {e}_told) says "'There are candles in every window of Undley House again,' says {?who}. 'It happens every evening. Nobody is living there but an old woman. The keeper at the gates is {name}, who refuses to go up and see.'" teaches {e}_told { Assert toldBy(party, ?who, {e}_told). Retract bringingUp(?who, {e}_told). }
+  Objective {e}_go when knows(party, {e}_told) and not heardFrom(party, {e}) toward {parkgate} "Ask {name} who is living at Undley House.".

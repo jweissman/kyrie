@@ -267,7 +267,7 @@ describe('a great house near the first town', () => {
     await t.play('Wait a while');
     expect(t.latest).toContain('a candle is lit in a window');
     expect(Park.knows(s, `${keeper}_told`)).toBe(true);
-    expect((ScreenModel.build(s.campaign).aims ?? []).map(a => a.text).join(' ')).toContain(`Go out to ${who} at the gates of Undley House`);
+    expect((ScreenModel.build(s.campaign).aims ?? []).map(a => a.text).join(' ')).toContain(`Ask ${who} who is living at Undley House`);
     // It is no part of the world till its gates are come to.
     const house = () => s.campaign.module.entities.some(e => e.name === 'the forecourt of Undley House');
     expect(house()).toBe(false);
