@@ -534,8 +534,18 @@ Feature: Conversation held to its focus
     In: whoever comes with a question
     Test: asks it as well when another installation has the word that is said to them
     Status: closed (29 Dec, keepers-pins-1229): Comers.greeted, as the act is done. What the company asked is answered
-      first, and theirs told after it, at the one press (OR-10820)
+      first; theirs, told after it at the one press till 31 December (OR-10820), waits for a later one (OR-14094)
     When: M22-beta, Game
+
+  Scenario: One breath holds one turn of a talk (OR-14094)
+    Spec: test/one-breath.test.ts
+    In: one breath of a talk
+    Test: holds an answer and no question of theirs, which is put as they are next turned to
+
+  Scenario: What the company chose to ask is answered at one press, and theirs is put the next time (OR-14094)
+    Spec: test/small/question-asked-at-a-press.test.ts
+    In: a row titled by a question, of one with a question of her own
+    Test: is answered alone by one who has a question of her own, and hers is put when she is next spoken with
 
   @OR-12098 @P2 @defect
   Scenario: Whoever pays a wager knows what brought the company, and does not ask

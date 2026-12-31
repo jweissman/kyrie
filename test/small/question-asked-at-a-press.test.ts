@@ -201,7 +201,10 @@ describe('a row of the four titled by a question', () => {
     await t.perform('follow:t__water');
     const place = asked(t).question.place!, row = place.rows[0]!;
     expect(place.depths?.[row.id]?.title).toBe('Ask Nell about the road');
+    // Asked of the road from her row, she answers that; and spoken with again puts hers (OR-14094).
     await t.perform(row.command!);
+    await t.perform('take_leave(t__nell)');
+    await t.perform('talk_to(t__nell)');
     const { rows, marks } = asked(t).question.talk!;
     const gold = rows.slice(0, 4).filter(r => marks[r.id]?.some(l => l.witnesses.some(w => w.aspects.includes('undertaking'))));
     expect(gold.map(r => r.label)).toEqual(['Ask about the well']);
@@ -251,27 +254,37 @@ describe('a row of the four titled by a question', () => {
     await t.perform(row.command!);
     expect(t.session.transcript.steps.map(s => s.command)).toEqual(['talk_to(t__wenna)', 't__wenna_come']);
   });
-  // The talk's opening is told with the answer it led to (OR-10820): someone with a question of their own puts it as
-  // they are greeted, and the talk had shown its answers ("Your answer") under a question no one had told. The
-  // company's word, their answer, then what they ask, by one telling in every client.
-  it('tells what the one spoken with asks, after answering what the company asked', async () => {
-    const t = await Tiny.start(porch, { horizon: [] }), place = asked(t).question.place!;
-    const row = place.rows.find(r => r.command === 'talk_to(t__nell)')!;
-    const done = await t.session.command({ key: row.command! }), telling = done.telling();
-    expect(t.session.transcript.steps.map(s => s.command)).toEqual(['talk_to(t__nell)', 't__nell_weather']);
+});
+describe('a row titled by a question, of one with a question of her own', () => {
+  // One breath holds one turn of a talk (OR-14094). Somebody with a question of their own had put it as they were
+  // greeted, so that the row called by the company's was answered and asked something in the same press (OR-10820). The
+  // row is what it was, at the one press: what the company chose to ask is answered, and that alone; and when she is
+  // next spoken with, by a row that is called her talk, she asks.
+  it('is answered alone by one who has a question of her own, and hers is put when she is next spoken with', async () => {
+    const t = await Tiny.start(porch, { horizon: [] }), titled = () => {
+      const { rows, depths } = asked(t).question.place!, row = rows.find(r => r.command === 'talk_to(t__nell)')!;
+      return depths?.[row.id]?.title ?? row.label;
+    };
+    expect(titled()).toBe('Ask Nell about the weather');
+    const done = await t.session.command({ key: 'talk_to(t__nell)' }), telling = done.telling();
+    expect(t.session.transcript.steps.map(s => s.command)).toEqual(['focus:talk:t__nell', 't__nell_weather']);
     const screen = ScreenModel.of(t.session.framed(done));
     const leaf = Narrator.leaf(t.campaign, screen, telling.told('Ask Nell about the weather'));
-    const said = ['Nell looks at your boots.', '‘Rain by dark,’ says Nell.', '‘What brings you up here?’ Nell asks.'];
     // The terminal and the runner tell the exchange; the page, the talk's lines with the company's own among them.
-    expect(leaf.exchange!.lines.map(l => l.text)).toEqual(said);
+    expect(leaf.exchange!.lines.map(l => l.text)).toEqual(['‘Rain by dark,’ says Nell.', 'Nell looks at your boots.']);
     const talk = QuestionAsked.settle(t.session, { screen, leaf } as Frame).talk!;
-    expect(talk.lines.map(l => `${l.kind}: ${l.text}`)).toEqual([`event: ${said[0]}`,
-      'you: You ask Nell about the weather.', `speech: ${said[1]}`, `speech: ${said[2]}`]);
-    expect(talk.rows.filter(r => r.answer).map(r => r.label)).toEqual(['Say you have come for herbs',
-      'Say you would rather not say']);
+    expect(talk.lines.map(l => `${l.kind}: ${l.text}`)).toEqual(['you: You ask Nell about the weather.',
+      'speech: ‘Rain by dark,’ says Nell.', 'event: Nell looks at your boots.']);
+    expect(talk.rows.some(r => r.answer)).toBe(false);
     // And the Story keeps it as it was told.
     const kept = telling.entry({ id: 1, said: 'Ask Nell about the weather', move: false }).lines.join(' ');
-    expect(kept).toMatch(/boots\..*Rain by dark.*What brings you up here/);
+    expect(kept).toMatch(/Rain by dark.*boots/);
+    await t.perform(t.campaign.offered().find(a => a.name.startsWith('Take your leave'))!.id);
+    expect(titled()).toBe('Talk to your aunt');
+    await t.perform('talk_to(t__nell)');
+    expect(t.leaf.exchange!.lines.at(-1)!.text).toBe('‘What brings you up here?’ Nell asks.');
+    expect(asked(t.look()).question.talk!.rows.map(r => r.label).slice(0, 2)).toEqual(['Say you have come for herbs',
+      'Say you would rather not say']);
   });
 });
 // Put off to a page past the four, to give the turn to it a place there: a town's hired man had been "Talk to Piers

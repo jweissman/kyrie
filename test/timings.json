@@ -3217,6 +3217,7 @@
     "test/weir-life.test.ts": 50780,
     "test/kept-life.test.ts": 78000,
     "test/castles-stood.test.ts": 54000,
-    "test/held-answers.test.ts": 29000
+    "test/held-answers.test.ts": 29000,
+    "test/one-breath.test.ts": 1700
   }
 }

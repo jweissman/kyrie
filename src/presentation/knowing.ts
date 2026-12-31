@@ -137,7 +137,8 @@ export class Knowing {
   private hearsay(topic: string): boolean { return !!this.world.related('hearsay', topic).length; }
   // These relations run from the speaker to this company. A campaign may install
   // only some of them, in which case the others give no grounds for a question.
-  private toCompany(relation: 'toldMatter' | 'asks' | 'acquainted' | 'willing', speaker: string): boolean {
+  private toCompany(relation: 'toldMatter' | 'asks' | 'acquainted' | 'willing' | 'addressed', speaker: string):
+    boolean {
     return this.world.relates(relation) && this.world.test(ModuleWriter.call(relation, speaker, this.actor));
   }
   // Heard: whether someone has told the company what the matter is where they are (toldMatter), the testimony that
@@ -193,6 +194,11 @@ export class Knowing {
     const spoken = world.apply(PutQuestions.greeting(who, actor)), is: Record<string, string> = { '?c': actor, '?s': here };
     return theirs.map(r => ModuleWriter.conditionCalls(r.when, c => ({ ...c, args: c.args.map(a => is[a] ?? a) })))
       .some(when => spoken.test(when) && (!since || Telling.newly(spoken, when, since)));
+  }
+  // And that they would be greeted: a talk that has only been turned from is turned to again with no greeting, and
+  // nothing is put (OR-14094).
+  static greeted(campaign: CampaignView, who: string): boolean {
+    return this.puts(campaign, who) && !this.of(campaign).toCompany('addressed', who);
   }
   // News an act brings whoever it is said to: something the company knows, that they are told and have not heard.
   brings(action: Operator): boolean { return Beliefs.news(this.world, action).some(f => this.knows(f)); }

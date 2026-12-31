@@ -20,7 +20,7 @@ import { HeldAlone } from './held-alone';
 import type { Stop } from '../campaign/pending-placements';
 import { HexBoundary } from '../hex-boundary';
 import { Undertakings } from '../presentation/undertakings'; import { HeldLead } from '../presentation/held-lead';
-import { HeldActs } from '../presentation/held-acts';
+import { HeldActs } from '../presentation/held-acts'; import { Knowing } from '../presentation/knowing';
 import { Digest } from './digest';
 import { SessionAttention } from './session-attention'; import type { Lens } from '../presentation/glance-types';
 import { RepeatGuard } from './repeat-guard';
@@ -332,12 +332,27 @@ export class PlaySession {
   }
   private async enacting(command: string, controller: CombatController, id?: Known): Promise<Commanded> {
     const then = typeof id !== 'string' && !this.replaying ? this.attending.then(command) : undefined;
+    if (then && this.outright(then)) {
+      await this.performing(`${Focusing.prefix}talk:${then.of}`, controller);
+      return this.answering(then, await this.performing(then.command, controller, then));
+    }
     const done = await this.performing(command, controller, id);
     if (!then || !this.says(then)) { return done; }
     // Told with what the talk's opening told (CampaignEvent.greeted): a copy, not the campaign's record.
     const { voiced, perceptions, unsaid } = done.result, after = await this.performing(then.command, controller, then);
-    if (after.receipt) { after.receipt.asked = { act: then.act, of: then.of }; }
+    this.answering(then, after);
     return { ...after, result: { ...after.result, greeted: { voiced, perceptions, unsaid } } };
+  }
+  private answering({ act, of }: Asked, done: Commanded): Commanded {
+    if (done.receipt) { done.receipt.asked = { act, of }; }
+    return done;
+  }
+  // Asked with no greeting before it, their talk opened by the session alone: of somebody with a question of their own,
+  // which a greeting has them put. What the company chose to ask is answered first, and theirs is put at a later press
+  // (OR-14094: Finnan, asked about the crypt, had asked what brought it there, and then answered, in the one breath).
+  private outright({ act, of }: Asked): boolean {
+    const op = this.campaign.offered().find(o => o.id === act);
+    return !!op?.topic && op.speaker === of && Knowing.puts(this.campaign, of);
   }
   // A word said to them, offered now: a question (Topic), something spoken (Speaker) or asking them to join the company
   // (recruit: the row titled "to join the company" had only opened the talk, OR-8017), never a trade or any other act

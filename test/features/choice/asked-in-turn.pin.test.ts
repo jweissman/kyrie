@@ -99,10 +99,14 @@ describe('Choice › Asked in turn', () => {
     expect(answers(t).sort()).toEqual(['Name the plant', 'Say you do not know']);
   }, 30000);
 
-  it('is put after whatever the company first asks her, a talk led for a question being that question', async () => {
+  // Never in the breath of an answer (OR-14094): it had been told after hers, at the one press.
+  it('is put as she is next turned to, where the company has asked her something first', async () => {
     const t = await start();
     await say(t, 'Ask Nell about the weather');
-    expect(said(t)).toEqual(['speech: ‘Rain by dark,’ says Nell.', 'speech: ‘What brings you up to the woods?’ Nell asks.']);
+    expect([said(t), answers(t)]).toEqual([['speech: ‘Rain by dark,’ says Nell.'], []]);
+    await t.play('Take your leave');
+    await say(t, 'Talk to Nell');
+    expect(said(t)).toEqual(['speech: ‘What brings you up to the woods?’ Nell asks.']);
     expect(answers(t)).toHaveLength(3);
   }, 30000);
 

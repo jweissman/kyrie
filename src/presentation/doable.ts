@@ -372,8 +372,9 @@ export class Doable {
     // Never by a word that costs coin (OR-9890), nor by one that decides (OR-10432: "Talk to the boy — hold the boy for
     // the keeper" at one press): the talk is called a talk, and the word is its own row within it. Nor by a ware
     // of theirs: it is bought, not said to them ("Talk to Levan — a torch — 1 coin"), and the press opens the talk and
-    // buys nothing ("Buy a torch for Aud · 1 coin", OR-10590).
-    const inner = led && at.led !== false && c && (act?.unmet || (!!c.command && c.does === 'talk_to'))
+    // buys nothing ("Buy a torch for Aud · 1 coin", OR-10590). Nor where they have been spoken with and
+    // have yet to put a question of their own (Promoted.puts): what it is led for is asked after theirs, in the talk.
+    const inner = led && at.led !== false && c && !act?.puts && (act?.unmet || (!!c.command && c.does === 'talk_to'))
       ? Attending.all(c.children ?? []).find(k => k.command === led)
         ?? [...at.tree.values()].find(k => k.command === led)
       : undefined;
@@ -388,7 +389,8 @@ export class Doable {
     const note = [(act?.takes || act?.off) && at.led !== false ? act.note : undefined, c?.note].filter(Boolean).join(' · ');
     const base = { id, label: full, ...short ? { short } : {},
       witnesses, ...at.lens ? { lens: at.lens } : {},
-      ...at.led ? { led: true as const } : {}, ...led && at.led !== false && !inner?.decides ? { for: led } : {},
+      ...at.led ? { led: true as const } : {},
+      ...led && at.led !== false && !act?.puts && !inner?.decides ? { for: led } : {},
       // One led for what the company needs says the need, a talk still a talk (DailyNeeds, OR-11311).
       ...act?.want && at.led !== false ? { called: act.label, needed: true as const }
         : act?.takes && at.led !== false ? { called: act.label }

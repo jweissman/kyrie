@@ -38,7 +38,7 @@ export class WatchLoop {
   // (see CampaignTick.endings).
   // What an act says holds while it runs (Meanwhile) holds for its watches, and not after (LUL-02).
   static pass(host: WatchHost, action: Operator, at: Passing) {
-    const page = new OneStory(at.before, host.world);
+    const page = new OneStory(at.before, host.world, action);
     this.meanwhile(host, action, 'assert');
     const passed = this.watches(host, action, { ...at, page });
     this.meanwhile(host, action, 'retract');

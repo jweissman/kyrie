@@ -54,7 +54,8 @@ describe('whoever comes with a question', () => {
   });
   // Spoken to by a word of another installation (an origin's "Ask Finnan about the crypt"), they put it as by any of
   // their own (Comers.greeted, OR-13434; 29 December): it had begun no talk, and what he had asked of a company come
-  // back with his herb was told it nowhere.
+  // back with his herb was told it nowhere. Put as they are next spoken with, never in the breath of an answer
+  // (OR-14094).
   it('asks it as well when another installation has the word that is said to them', async () => {
     const t = await Tiny.start(mill, { horizon: ['people'] });
     const song = `Module song "A song" {
@@ -67,7 +68,10 @@ describe('whoever comes with a question', () => {
         roles: { party: { type: 'group' }, hob: { type: 'group' } } }) }));
     await t.play('To the yard');
     await t.perform('song__hob_song');
-    expect(t.leaf.exchange!.lines.map(l => l.text)).toEqual(['‘I have none,’ says Hob.', '‘Who’s up there?’ Hob asks.']);
+    expect(t.leaf.exchange!.lines.map(l => l.text)).toEqual(['‘I have none,’ says Hob.']);
+    await t.play('Take your leave');
+    await t.perform('talk_to(t__hob)');
+    expect(t.leaf.exchange!.lines.map(l => l.text).join(' ')).toContain('Who’s up there?');
     expect(t.journey.holds('asks', 't__hob', 'party')).toBe(true);
   });
 });

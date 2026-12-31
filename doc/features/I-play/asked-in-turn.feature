@@ -9,10 +9,10 @@ Feature: Interlocutors who ask, test and teach
     In: Choice › Asked in turn
     Test: is a question put by the one greeted, answered from the engine's rows, one answer given
 
-  Scenario: is put after whatever the company first asks her, a talk led for a question being that question
+  Scenario: is put as she is next turned to, where the company has asked her something first
     Spec: test/features/choice/asked-in-turn.pin.test.ts
     In: Choice › Asked in turn
-    Test: is put after whatever the company first asks her, a talk led for a question being that question
+    Test: is put as she is next turned to, where the company has asked her something first
 
   Scenario: takes a word that may not come off as an answer, rolled and told in the talk, either way leading on
     Spec: test/features/choice/asked-in-turn.pin.test.ts

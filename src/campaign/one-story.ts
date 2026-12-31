@@ -1,4 +1,5 @@
-import { EngineOwned, ModuleWriter, Reads, type Change, type World, type WorldRule } from 'kyr-lang';
+import { EngineOwned, ModuleWriter, PutQuestions, Reads, type Change, type Operator, type World, type WorldRule }
+  from 'kyr-lang';
 import type { CampaignEvent } from '../record/command-event';
 import { CampaignTick } from './campaign-tick';
 import { Happenings, type Happening } from './happening';
@@ -16,13 +17,18 @@ type Hears = (rule: WorldRule, binding: Record<string, string>) => boolean;
 // then. What answers the act itself never waits, nor what the clock has a part in, a question put, a warning, or
 // anything done to the company; and one that waits is told before the company, or whoever tells it, is gone. Where the
 // act itself brings somebody to tell of something at length, that is the page's story, and goes first.
-// Of one command: the world before its act, and as the act left it.
+// Nor does one breath hold two turns of a talk (OR-14094): somebody who has just answered the company, or been asked
+// something that it has now to answer, puts no question of their own until a later act (second). Asked of the dead boy,
+// Pernel had said that he would not be long, and asked in the same breath for a lantern to be set down for somebody
+// else's mother. Read here, as the world's rules run, and not where a question is lowered: two questions of one person
+// come of modules joined at different times, neither of which sees the other.
+// Of one command: the world before its act, as the act left it, and the act.
 export class OneStory {
   static readonly length = 3;
   private static readonly clock: ReadonlySet<string> = new Set(EngineOwned.clock);
   private readonly waited = new Map<string, World>();
   private wrote?: ReadonlySet<string>;
-  constructor(private readonly before: World, private readonly done: World) {}
+  constructor(private readonly before: World, private readonly done: World, private readonly act?: Operator) {}
   static telling(rule: WorldRule, binding: Record<string, string>, effects: Change[]): Telling {
     const of = Object.values(binding);
     return { rule, binding, effects, instance: of.length ? `${rule.id}@${of.join(',')}` : rule.id };
@@ -41,11 +47,32 @@ export class OneStory {
   // Whether this one is a second story on the page, which waits where the company hears it; never one told already and
   // holding still, whose words are none now (RuleTelling.holds).
   waits(host: Host, t: Telling, told: readonly Happening[], hears: Hears): boolean {
+    if (this.second(host.world, t)) { return true; }
     const waits = this.may(host.world, t) && !Happenings.rouses(t.effects, host.playerActor)
       && OneStory.untold(host, t.instance) && hears(t.rule, t.binding)
       && (told.some(h => OneStory.long(h.text)) || this.answered(host, hears));
     if (waits) { this.waited.set(t.instance, host.world); }
     return waits;
+  }
+  // Whether a rule is somebody's question that would be their second turn in the one breath: put as they answer or are
+  // asked something, unless what was said opened it, in its own story ("'Good. And will you carry it?'"); or put over
+  // one the company has asked of them and has the answers to still before it, whichever story each is of.
+  private second(world: World, { rule, binding }: Telling): boolean {
+    const who = PutQuestions.putBy(rule), { '?c': actor, '?s': site } = binding;
+    if (!who || !actor) { return false; }
+    const is = { actor, site: site ?? world.one('at', actor) ?? '' }, { act } = this;
+    return !!act && act.speaker === who && !!(act.topic || act.answers) && !this.opened(world, { rule, binding }, act)
+      || world.module.actions.some(a => a.topic && a.answers && a.speaker === who && world.test(a.requires, is));
+  }
+  // What the act itself made theirs to ask, in its own story: the next of theirs, where it answered one of theirs (the
+  // captain at the mill asks what the company is, and then for its word); or one not theirs before it, had they been
+  // spoken to and owed no answer.
+  private opened({ module }: World, { rule, binding }: Pick<Telling, 'rule' | 'binding'>, act: Operator): boolean {
+    const who = rule.place!, company = binding['?c']!, theirs = module.actions.find(a => `${a.id}_put` === rule.id);
+    if (theirs?.identity?.installation !== act.identity?.installation) { return false; }
+    const free = this.before.apply([...PutQuestions.greeting(who, company),
+      { kind: 'retract', call: ModuleWriter.call(PutQuestions.relation, who, company) }]);
+    return !!act.answers && !!module.rules?.some(r => r.id === `${act.answers}_put`) || !free.test(rule.when, binding);
   }
   private static untold(host: Host, instance: string): boolean {
     return host.tickState?.current.standing?.[instance] === undefined;

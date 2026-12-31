@@ -46,8 +46,12 @@ export class Telling {
       ...talking ? [] : Telling.deferred(campaign, event, company, petted)]
       .filter(h => !talking || h.kind !== 'greet' || h.actor === Telling.spokenTo(campaign, event))
       .filter(h => this.priority[h.kind] !== undefined)
-      // Nor does one who spoke within the hour take being asked something as being spoken to again: they answer it (a
-      // talk is over with its last answer: OR-13285. "'Again,' says Finnan, as a thing noted" had followed one).
+      // Nor does whoever has just answered greet the company after it (OR-14094: Samwise had told it of the short
+      // bushel, and then met it as a stranger), nor one who spoke within the hour take being asked something as being
+      // spoken to again: they answer it (a talk is over with its last answer: OR-13285. "'Again,' says Finnan, as a
+      // thing noted" had followed one).
+      .filter(h => !['address', 'greet'].includes(h.kind) || !action?.topic || !event.response
+        || h.actor !== Telling.spokenTo(campaign, event))
       .filter(h => h.kind !== 'address' || !action?.topic
         || !(Telling.lately(campaign, event, h.actor) || this.wordless(campaign, h.actor ?? '')))
       .filter(h => !(h.kind === 'part' && home.has(h.actor)))

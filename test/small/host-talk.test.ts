@@ -48,7 +48,8 @@ describe('talk run through the transition IR on the host', () => {
     const asked = t.campaign.operators.schema(t.campaign.operator('t__weather(party,t__porch)')!)!;
     expect(HostTransitions.family(asked)).toBe('talk');
     expect(HostTransitions.of(asked)?.source).toEqual({ form: 'Operator', id: 't__weather' });
-    await t.play('Ask Nell about the weather', 'Say you have come for herbs');
+    // Hers is put as she is greeted, never in the breath of an answer (OR-14094).
+    await t.play('Ask Nell about the weather', 'Take your leave', 'Talk to Nell', 'Say you have come for herbs');
     expect(t.journey.holds('t__herbsShown', 'party')).toBe(true);
     expect(talk().offered).toBeGreaterThan(0);
     expect(talk().committed).toBe(2);

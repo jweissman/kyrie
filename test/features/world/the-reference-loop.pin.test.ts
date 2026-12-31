@@ -128,10 +128,10 @@ describe('World › The reference loop', () => {
     expect(coin()).toBe(purse - 3);
     // Trader 2: the woods asked about, and someone at the fire taken on.
     await to('green'); await to('taproom');
-    // Asked what the company has come for, he asks at the same press what brings it up to the woods (OR-13434), and
-    // tells the way by what it answers. (Re-homed 29 December, DR-510: a village's healer had been asked of the woods
-    // first.)
-    await talk(dealer);
+    // Asked what the company has come for, he answers; spoken with again, he asks what brings it up to the woods
+    // (OR-13434, OR-14094), and tells the way by what it answers. (Re-homed 29 December, DR-510: a village's healer had
+    // been asked of the woods first.)
+    await talk(dealer); await to('green'); await to('taproom'); await talk(dealer);
     expect(s.scene.lines.join(' ')).toMatch(/What brings you up to the old woods\?/);
     await act('^Say you are going up to the old stones');
     expect(s.scene.lines.join(' ')).toMatch(/Then stay on the ride/);

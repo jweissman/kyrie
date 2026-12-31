@@ -1385,3 +1385,16 @@ Feature: Dungeons and sites
       second visit starts elsewhere than the first; and one frontier has moved because of what the player did
     Status: open (30 Dec)
     When: gamma, World
+
+  @OR-14074 @P2 @requirement
+  Scenario: Once a great building's story is done, the page has a way straight out of it
+    Wanted: "what the page could offer once the choice is made (a way straight out, as other places have)" | the lead, 31
+      December (the great abbey, walked by the page after its lock was given up: some forty presses through rooms with
+      nothing to be done in them, before the page led out by the gate)
+    How: a site's way out is one journey, gone room by room and stopped by whatever happens on it (src/presentation/
+      compass.ts), and is one of the four where nothing before it has more claim to the place. Learn first why it was
+      not in the abbey. Rooms not yet seen are a reason to stay while the building's own story is under way, and none
+      once it is done. Acceptance: from each of the rooms that the choice may be made in, in five countries' abbeys,
+      the way out is on that page, and brings the company to the gate at one press; before the choice no page changes
+    Status: open (31 Dec)
+    When: gamma, World

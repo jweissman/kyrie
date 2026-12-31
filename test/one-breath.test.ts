@@ -1,0 +1,65 @@
+import { describe, expect, it } from 'bun:test';
+import { Tiny } from './support/tiny';
+
+// One breath of a talk holds one turn of it (OR-14094): whoever has just answered the company, or been asked something
+// it has the answers to before it, neither puts a question of their own nor greets it in the same press. Asked about a
+// dead boy, Pernel Marsh had said that he would not be long, and asked in the same breath for a lantern to be set down
+// for somebody else's mother; and Samwise had answered, and then met the company as a stranger.
+class Breath {
+  static readonly rats = `Topic asks with gek "Gek asks something of you" when addressed(gek, actor) and not knows(actor, word) once {
+      Says "'Will you see to the rats?'". On discuss { Assert knows(actor, word). } }
+    Topic takes with gek "Say that you will" answering asks when true { Says "'Good,' says Gek.". }`;
+  static readonly hal = `Topic about with gek "Ask Gek about Hal" when true once { Says "'He said that he would not be long,' says Gek.". }`;
+  static yard(topics: string): Promise<Tiny> {
+    return Tiny.start(`Place yard "the yard" is room outdoors.
+      Company party "You" of 1 at yard.
+      Person gek "Gek" at yard { Role "merchant". Ancestry human. Peaceable. Pronouns she. Manner proud. }
+      Entity word: fact "a word". Entity dead: fact "Hal is dead".
+      ${topics} Goal false.`, { horizon: [] });
+  }
+  // What the last press told: the world's own words, and the tables'.
+  static told(t: Tiny): string {
+    const e = t.session.campaign.history.at(-1)!;
+    return [e.response, ...(e.perceptions ?? []).map(p => p.text), ...(e.voiced ?? []).map(v => v.text)].join(' ');
+  }
+  static asked(t: Tiny): boolean { return t.session.campaign.world.related('asks').length > 0; }
+}
+describe('one breath of a talk', () => {
+  it('holds an answer and no greeting after it', async () => {
+    const t = await Breath.yard(Breath.hal);
+    await t.perform('t__about');
+    expect(t.session.campaign.history.at(-1)!.voiced?.map(v => v.kind)).toEqual(['answer']);
+    expect(Breath.told(t)).toContain('would not be long');
+  });
+  it('holds an answer and no question of theirs, which is put as they are next turned to', async () => {
+    const t = await Breath.yard(`${Breath.hal} ${Breath.rats}`);
+    await t.perform('t__about');
+    expect(Breath.told(t)).not.toContain('rats');
+    expect(Breath.asked(t)).toBe(false);
+    await t.play('Take your leave');
+    expect(t.glance.acts[0]?.label).toBe('Talk to Gek');
+    await t.play('Talk to Gek');
+    expect(Breath.told(t)).toContain('Will you see to the rats?');
+    await t.perform('t__takes');
+    expect(Breath.asked(t)).toBe(false);
+  });
+  it('puts no question over one the company has the answers to still before it', async () => {
+    const t = await Breath.yard(`${Breath.hal} ${Breath.rats}
+      Topic truly with gek "Say that he is dead" answering about when true { Says "'Dead,' says Gek.". }`);
+    await t.perform('t__about');
+    await t.play('Take your leave', 'Talk to Gek');
+    expect(Breath.told(t)).not.toContain('rats');
+    await t.perform('t__truly');
+    expect(Breath.told(t)).not.toContain('rats');
+    await t.play('Take your leave', 'Talk to Gek');
+    expect(Breath.told(t)).toContain('Will you see to the rats?');
+  });
+  it('holds an answer and the question that it opened, of the one story', async () => {
+    const t = await Breath.yard(`Topic about with gek "Tell Gek that Hal is dead" when true once {
+        Says "'Dead,' says Gek.". On discuss { Assert knows(actor, dead). } }
+      Topic asks with gek "Gek asks who saw it" when addressed(gek, actor) and knows(actor, dead) once { Says "'Who saw it?'". }
+      Topic takes with gek "Say that you did" answering asks when true { Says "'Good,' says Gek.". }`);
+    await t.perform('t__about');
+    expect(Breath.told(t)).toContain('Who saw it?');
+  });
+});
