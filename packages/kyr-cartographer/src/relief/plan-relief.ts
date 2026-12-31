@@ -3,12 +3,17 @@ import { PlanBounds } from '../plan-bounds';
 import type { Brush } from './brush';
 import { FloorStone } from './floor';
 import { Field } from './field';
+import { HouseWalls } from './house-walls';
+import { Land } from './land';
 import { Lamplight } from './light';
+import { Marks, type Wet } from './marks';
+import { Moonlight } from './moonlight';
 import { Outside } from './outside';
 import { Raised } from './raised';
 import { Shade } from './shade';
 import { Sheet } from './sheet';
 import { Things } from './things';
+import { Tiers } from './tiers';
 import { Walls } from './walls';
 import { DoorsAndStairs } from './ways';
 
@@ -24,31 +29,64 @@ export class PlanRelief {
   readonly things: Brush;
   readonly walls: Walls;
   readonly outside: Outside;
+  // The land about a building that is told as a record; under the ground there is none.
+  readonly land?: Land;
   readonly shade: Shade;
   readonly lamps: Field;
+  // The light of them that comes to a wall.
+  readonly wallLamps: Field;
   // How much of the floor is open, four points to a square.
   readonly small: Field;
   readonly lamplight: Lamplight;
+  // Of a house that is lived in: how its walls look within, and the night's light through its windows.
+  readonly house?: HouseWalls;
+  readonly moon?: Field;
+  private share?: Field;
   // unit: how many points a square is across, a whole number.
   constructor(readonly plan: FloorPlan, unit: number) {
     const box = PlanRelief.box(plan), [left, top, across, down] = box, fine = Lamplight.fine;
     this.sheet = new Sheet(plan, unit, { left, top, across, down });
     const { sheet } = this, lies = sheet.brush();
     this.things = sheet.brush();
+    const wet = plan.shapes && this.marked(lies);
     const lamps = Things.of(plan, this.things, lies);
     DoorsAndStairs.of(sheet, this.things, lies);
-    this.stone = FloorStone.of(sheet, lies);
+    this.stone = FloorStone.of(sheet, lies, wet);
     this.walls = new Walls(sheet);
     this.outside = new Outside(sheet, this.walls);
     this.small = sheet.open.small(unit / fine, across * fine, down * fine);
+    if (plan.shapes && plan.shapes.land !== 'under') {
+      this.land = new Land(sheet, plan.shapes.land, this.small);
+      Tiers.of(sheet, this.land);
+      Land.drift(sheet, this.stone, this.small);
+    }
     this.shade = new Shade(sheet, this.things, this.small);
+    if (plan.shapes?.theme === 'manor') { this.house = new HouseWalls(sheet); }
+    const moon = Moonlight.of(sheet, this.small);
+    if (moon) { this.moon = moon; }
     this.lamplight = new Lamplight(sheet, this.small);
     this.lamps = this.lamplight.of(lamps);
+    if (wet?.lava.at.some(v => v > 0)) { this.lamps.more(wet.lava.blurred(fine * 1.2), 1.1); }
+    this.wallLamps = this.beside(this.lamps);
+  }
+  // The light that comes to a wall is that of the floor beside it.
+  beside(light: Field): Field {
+    const { small } = this, sum = new Field(small.wide, small.tall);
+    for (let s = 0; s < sum.at.length; s++) { sum.at[s] = light.at[s]! * small.at[s]!; }
+    const out = sum.blurred(2), share = this.share ??= small.blurred(2);
+    for (let s = 0; s < out.at.length; s++) { out.at[s]! /= share.at[s]! + 0.01; }
+    return out;
+  }
+  // What a building has lying on its floors, laid on lies; and where of that there is water, or what is as wet.
+  private marked(lies: Brush): Record<Wet, Field> {
+    const { sheet } = this, [water, lava, ice] = [sheet.coarse(), sheet.coarse(), sheet.coarse()];
+    Marks.of(sheet, lies, { water, lava, ice });
+    return { water: water.field, lava: lava.field, ice: ice.field };
   }
   // What of the plan is drawn on: all of the floor, and about it as far as the rock is seen.
   static box(plan: FloorPlan): Box {
-    const [x, y, w, h] = PlanBounds.of(plan);
-    return [x - 3, y - 3, w + 6, h + 6];
+    const [x, y, w, h] = PlanBounds.of(plan), far = plan.shapes && plan.shapes.land !== 'under' ? 5 : 3;
+    return [x - far, y - far, w + 2 * far, h + 2 * far];
   }
   // here: the room the company is in, lit by its lantern.
   picture(here?: string): Picture {

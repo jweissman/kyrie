@@ -39,7 +39,7 @@ describe('a floor known in part', () => {
         expect(plan.floor.filter((lying, s) => lying && about.has(s))).toEqual([]);
         expect([...plan.ways.map(w => w.id), ...plan.doors.map(d => d.way)].filter(id =>
           !known.ways.has(id))).toEqual([]);
-        expect([...plan.fixtures, ...plan.leaving].filter(f => !known.rooms.has(f.room))).toEqual([]);
+        expect([...plan.fixtures, ...plan.leaving].filter(f => !known.rooms.has(f.room!))).toEqual([]);
       }
     }
   });

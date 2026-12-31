@@ -930,10 +930,10 @@ Feature: Dungeons and sites
     Sources: OR-13733 (split from OR-13978, 30 December; DR-665, DR-668)
     Status: closed (30 Dec): data/structures/manor.json has 16 rooms and 22 ways, and is named among the sources of
       data/situations/stately-home, whose places and passages are read from it. The map inside the house is that record's
-      plan (src/topology/structure-plans): the last door is drawn shut until it is opened, and a hidden way is drawn once
+      plan (kyr-cartographer's StructurePlan): the last door is drawn shut until it is opened, and a hidden way is drawn once
       it is found. It stands off the edge of the first town's wild in every country that has the village, told of in the
-      town or seen from there after dark, once the company has been below (test/wild-meetings). It is drawn in a
-      dungeon's stone and fittings until the painted floors are used for it
+      town or seen from there after dark, once the company has been below (test/wild-meetings). It is drawn as
+      a house that is lived in (OR-13877)
 
   @OR-13979 @P2 @direction
   Scenario: Every kind of structure is another building on every land

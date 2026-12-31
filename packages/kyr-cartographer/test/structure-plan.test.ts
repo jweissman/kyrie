@@ -1,0 +1,77 @@
+import { describe, expect, it } from 'bun:test';
+import { PlanChecks, PlanKnown, PlanRelief, PlanTurn, PlanWalked, StructurePlan, type FloorPlan, type Known,
+  type Picture,
+  type Point, type Side, type Structure } from '../src/index';
+
+// A hall in the woods with a pit in the middle of its floor, a store beside it, and its west wall broken through.
+class Lodge {
+  static readonly unit = 6;
+  static box(x: number, y: number, w: number, h: number): Point[] {
+    return [[x, y], [x + w, y], [x + w, y + h], [x, y + h]];
+  }
+  static readonly record: Structure = { id: 'lodge', kind: 'lodge', principle: 'a ring', land: 'forest', theme: 'manor',
+    made: 'built', size: [20, 15], rooms: [
+      { id: 'hall', name: 'the hall', was: 'hall', outline: this.box(4, 3, 8, 8), hole: this.box(7, 6, 2, 2) },
+      { id: 'store', name: 'the store', was: 'store', outline: this.box(13, 3, 4, 6) }],
+    ways: [{ id: 'door', name: 'the door', a: 'hall', b: 'store', kind: 'door', mouth: [this.box(11.5, 5, 2, 1)] },
+      { id: 'front', name: 'the front door', a: 'hall', kind: 'door', mouth: [this.box(5, 10.5, 2, 2)] }],
+    marks: [{ lies: 'carpet', at: this.box(9, 4, 2, 5) }], breaches: [this.box(3, 4, 2, 2)],
+    fixtures: [{ kind: 'barrel', room: 'store', at: [15, 4, 1, 1], facing: 1 }, { kind: 'tree', at: [15, 11, 2, 2], facing: 1 }] };
+  static readonly plan = StructurePlan.of(this.record);
+  static known(rooms: readonly string[]): FloorPlan {
+    const known: Known = { rooms: new Set(rooms), ways: new Set(['door', 'front']), leaving: new Set(['front']) };
+    return PlanKnown.of(this.plan, known);
+  }
+  static painted(plan: FloorPlan): Picture { return new PlanRelief(plan, this.unit).picture(); }
+  // Red, green, blue and how solid, at a point of the plan.
+  static at({ rgba, wide, box }: Picture, [x, y]: Point): number[] {
+    const [i, j] = [Math.floor((x - box[0]) * this.unit), Math.floor((y - box[1]) * this.unit)];
+    return [...rgba.subarray((j * wide + i) * 4, (j * wide + i) * 4 + 4)];
+  }
+}
+describe('a floor of a building told as a record', () => {
+  const { plan } = Lodge, whole = Lodge.painted(plan);
+  it('has the record\'s rooms, and its ways where it opens them, by the names of whoever asks', () => {
+    expect([PlanChecks.wrong(plan), PlanWalked.wrong(plan)]).toEqual([[], []]);
+    expect([plan.ways.map(w => [w.id, w.a, w.b]), plan.leaving.map(l => [l.id, l.room, l.goes, l.side])])
+      .toEqual([[['door', 'hall', 'store']], [['front', 'hall', 'out', 1]]]);
+    const named = StructurePlan.of(Lodge.record, { rooms: new Map([['hall', 'e1']]), ways: new Map([['door', 'e2']]) });
+    expect([named.rooms.map(r => r.id), named.ways.map(w => [w.id, w.a])]).toEqual([['e1', 'store'], [['e2', 'e1']]]);
+  });
+  it('is no floor where something is cut out of a room, and no wall where an event broke through it', () => {
+    expect([[7, 6], [8, 7], [6, 6]].map(([x, y]) => plan.floor[y! * plan.width + x!] !== '')).toEqual([false, false, true]);
+    // The broken wall is as low as the floor it is by; the same wall whole is not.
+    const sound = Lodge.painted(StructurePlan.of({ ...Lodge.record, breaches: [] }));
+    expect(Lodge.at(whole, [3.7, 5])).not.toEqual(Lodge.at(sound, [3.7, 5]));
+  });
+  it('has boards and paper where a house is lived in, and flags and limewash where the work is done', () => {
+    const [hall, store] = ([[10.5, 9.7], [14.4, 7.4]] as const).map(at => Lodge.at(whole, at)),
+      [paper, lime] = ([[8, 2.4], [15, 2.4]] as const).map(at => Lodge.at(whole, at));
+    expect(hall![0]! / hall![2]!).toBeGreaterThan(1.3 * store![0]! / store![2]!);
+    expect(paper![0]! / paper![1]!).toBeGreaterThan(1.3 * lime![0]! / lime![1]!);
+  });
+  it('has windows in the walls of its rooms that are on the open air, and in no other', () => {
+    const { windows } = plan.shapes!;
+    // The store has none, nor the hall where the store is, or its door, or the wall is gone.
+    expect(windows!.map(w => `${w.room} ${w.side}`).sort()).toEqual(['hall 1', 'hall 2', 'hall 3', 'hall 3']);
+    expect(windows!.filter(w => w.side === 1).every(({ at: [x] }) => x > 7.5)).toBe(true);
+    // One in the front wall is lit from within, and is no part of the wall beside it.
+    const [x, y] = windows!.find(w => w.side === 1)!.at, [red, , blue] = Lodge.at(whole, [x + 0.25, y + 0.7]);
+    expect(red! - blue!).toBeGreaterThan(60);
+  });
+  it('turned a quarter is the same building', () => {
+    const turned = PlanTurn.of(plan);
+    expect([PlanChecks.wrong(turned), PlanWalked.wrong(turned)]).toEqual([[], []]);
+    expect(turned.shapes!.windows!.map(w => w.side)).toEqual(plan.shapes!.windows!.map(w => (w.side + 1) % 4 as Side));
+    expect(turned.fixtures.map(f => f.kind)).toEqual(plan.fixtures.map(f => f.kind));
+  });
+  it('known in part has no land drawn where its other rooms may be, but what is seen out of its door', () => {
+    const part = Lodge.known(['hall']), dark = Lodge.painted(part);
+    expect([part.rooms.map(r => r.id), part.fixtures, PlanWalked.wrong(part)]).toEqual([['hall'], [], []]);
+    expect([Lodge.at(dark, [16, 10.5])[3], Lodge.at(whole, [16, 10.5])[3]! > 200]).toEqual([0, true]);
+    const [red, green] = Lodge.at(dark, [6, 14.5]);
+    expect(green!).toBeGreaterThan(red!);
+    // With every room of it known, all of the land is there.
+    expect(Lodge.at(Lodge.painted(Lodge.known(['hall', 'store'])), [15.5, 10.5])).toEqual(Lodge.at(whole, [15.5, 10.5]));
+  });
+});

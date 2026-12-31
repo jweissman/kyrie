@@ -1,35 +1,38 @@
-import type { FloorPlan, Made } from '../plan-types';
+import type { FloorPlan, Point } from '../plan-types';
 import { PlanSeams } from '../plan-seams';
 import { PlanWalls } from '../plan-walls';
-import { Brush, type Colour } from './brush';
-import { Field } from './field';
+import { Brush } from './brush';
+import { Coarse } from './coarse';
+import type { Field } from './field';
 import { Grain } from './grain';
-
-// The stone of a floor: of its flags, of the tops of its walls, and of their faces; and what colour its lamps are, and
-// the light that is everywhere.
-export interface Stone { floor: Colour; rock: Colour; face: Colour; lamp: Colour; air: Colour }
+import { Mask } from './mask';
+import { Stones, type Stone } from './stones';
 
 // The paper a floor is painted on: how many points a square of the plan is across, which square it begins at, and all
 // that is open of the floor, a point at a time.
 export class Sheet {
-  static readonly stones: Record<Made, Stone> = {
-    built: { floor: [118, 107, 92], rock: [62, 57, 52], face: [118, 107, 92], lamp: [1, 0.66, 0.38],
-      air: [0.82, 0.8, 0.82] },
-    cut: { floor: [112, 98, 80], rock: [60, 52, 45], face: [112, 98, 80], lamp: [1, 0.66, 0.38],
-      air: [0.82, 0.8, 0.82] },
-    cave: { floor: [96, 84, 68], rock: [54, 47, 41], face: [96, 84, 68], lamp: [1, 0.66, 0.38],
-      air: [0.82, 0.8, 0.82] } };
   readonly wide: number;
   readonly tall: number;
   readonly stone: Stone;
   readonly cave: boolean;
-  // How much of each point is floor.
+  // How high its walls stand over the floor, how thick they are, and how far down the foot of it goes, in squares; and
+  // how much of its walls is gone, of one.
+  readonly wall: { tall: number; thick: number; foot: number; worn: number };
+  // How much of each point is floor; and how much is, but for the ways out of a building, which have no wall beyond
+  // them.
   readonly open: Field;
+  readonly within: Field;
+  // How near a wall is to where an event has gone through it, four points to a square.
+  readonly broken?: Field;
   constructor(readonly plan: FloorPlan, readonly unit: number,
     readonly from: { left: number; top: number; across: number; down: number }) {
     this.wide = Math.round(from.across * unit); this.tall = Math.round(from.down * unit);
-    this.stone = Sheet.stones[plan.made]; this.cave = plan.made === 'cave';
-    this.open = this.opened();
+    const { made, shapes } = plan;
+    this.stone = Stones.of(plan); this.cave = made === 'cave';
+    this.wall = { tall: shapes?.wall ?? 1.05, thick: shapes?.thick ?? (made === 'cave' ? 0.42 : 0.34),
+      foot: shapes?.foot ?? 1.15, worn: shapes?.worn ?? 0 };
+    if (shapes?.breaches?.length) { this.broken = this.breached(shapes.breaches); }
+    this.within = this.opened(); this.open = this.gone(this.within);
   }
   brush(): Brush { return new Brush(this.wide, this.tall, { unit: this.unit, left: this.from.left,
     top: this.from.top }); }
@@ -40,11 +43,14 @@ export class Sheet {
     const { plan: { width, height }, from: { left, top } } = this, i = x + left, j = y + top;
     return i < 0 || j < 0 || i >= width || j >= height ? -1 : j * width + i;
   }
+  private mask(): Mask { return new Mask(this.wide, this.tall, { unit: this.unit, ...this.from }); }
   private opened(): Field {
-    const brush = this.brush(), { plan, unit, cave } = this;
-    for (const shape of PlanWalls.of(plan)) { brush.shape(shape, { colour: [0, 0, 0] }); }
-    const whole = new Field(this.wide, this.tall);
-    for (let s = 0; s < whole.at.length; s++) { whole.at[s] = brush.paint[s * 4 + 3]!; }
+    const { plan, unit, cave } = this, holed = plan.rooms.filter(r => r.hole);
+    const apart = new Set<unknown>([...holed.map(r => r.outline), ...this.outs()]);
+    const whole = this.mask().with(...PlanWalls.of(plan).filter(shape => !apart.has(shape))).field;
+    // What is cut out of the one room may be another.
+    for (const { outline, hole } of holed) { whole.most(this.mask().with(outline).without(hole!).field); }
+    if (this.broken) { this.ragged(whole, this.broken); }
     if (plan.made === 'built') { return this.parted(whole); }
     // Rock that was cut or worn has no straight edge to it, and none that is quite the same twice.
     const rough = cave ? 1 : 0.35, soft = whole.blurred(unit * 0.16 * rough + 0.6), a = this.row(), b = this.row();
@@ -59,13 +65,44 @@ export class Sheet {
     }
     return this.parted(whole);
   }
+  // Where the ways out of a building go through its walls, and those that go on to what is not known.
+  private outs(): readonly (readonly Point[])[] {
+    const { ways, leaving } = this.plan;
+    return [...leaving.flatMap(l => l.by === 'passage' ? l.mouth ?? [] : []),
+      ...ways.flatMap(w => w.open === undefined ? [] : w.mouth ?? [])];
+  }
+  private gone(within: Field): Field {
+    const outs = this.outs();
+    if (!outs.length) { return within; }
+    const open = this.mask().with(...outs).field;
+    open.most(within);
+    return open;
+  }
+  // A mask of the whole of it, drawn small: four points to a square.
+  coarse(): Mask { return new Mask(this.from.across * 4, this.from.down * 4, { unit: 4, ...this.from }); }
+  private breached(breaches: readonly (readonly Point[])[]): Field {
+    return this.coarse().with(...breaches).field.blurred(1.4);
+  }
+  // Open where a wall was broken through, and its edge as broken.
+  private ragged(whole: Field, broken: Field): void {
+    const near = new Coarse(broken, this.unit / 4, this.wide), a = this.row(), b = this.row();
+    const [large, small] = [Grain.of(this.unit, 13), Grain.of(this.unit * 0.35, 14)];
+    for (let y = 0; y < this.tall; y++) {
+      const by = near.read(y);
+      large.read(y, a); small.read(y, b);
+      for (let x = 0, s = y * this.wide; x < this.wide; x++, s++) {
+        if (by[x]! < 0.05) { continue; }
+        const much = (by[x]! - 0.42 + (a[x]! - 0.5) * 0.4 + (b[x]! - 0.5) * 0.25) * 8 + 0.5;
+        whole.at[s] = Math.max(whole.at[s]!, Math.min(1, Math.max(0, much)));
+      }
+    }
+  }
   // With the rock put back between what lies side by side and is not joined.
   private parted(open: Field): Field {
     const seams = PlanSeams.of(this.plan);
     if (!seams.length) { return open; }
-    const brush = this.brush();
-    for (const seam of seams) { brush.shape(seam, { colour: [0, 0, 0] }); }
-    for (let s = 0; s < open.at.length; s++) { open.at[s]! *= 1 - brush.paint[s * 4 + 3]!; }
+    const rock = this.mask().with(...seams).field;
+    for (let s = 0; s < open.at.length; s++) { open.at[s]! *= 1 - rock.at[s]!; }
     return open;
   }
 }

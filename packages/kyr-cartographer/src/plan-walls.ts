@@ -34,17 +34,17 @@ export class PlanWalls {
       for (const s of w.squares) { this.on.set(s, (this.on.get(s) ?? new Set()).add(w.id)); }
     }
   }
-  static of(plan: FloorPlan): Point[][] { return new PlanWalls(plan).shapes(); }
+  static of(plan: FloorPlan): (readonly Point[])[] { return new PlanWalls(plan).shapes(); }
   static mouths(plan: FloorPlan): Mouth[] {
     const walls = new PlanWalls(plan);
     walls.shapes();
     return walls.mouths;
   }
-  private shapes(): Point[][] {
+  private shapes(): (readonly Point[])[] {
     const { plan } = this;
     return [...[...this.rooms.values()].map(r => r.line),
-      ...plan.ways.flatMap(w => plan.made === 'cave' ? [this.wandering(w)] : this.straight(w)),
-      ...plan.leaving.filter(l => !l.inside).map(l => this.mouth(l))];
+      ...plan.ways.flatMap(w => w.mouth ? [...w.mouth] : plan.made === 'cave' ? [this.wandering(w)] : this.straight(w)),
+      ...plan.leaving.filter(l => !l.inside).flatMap(l => l.mouth ? [...l.mouth] : [this.mouth(l)])];
   }
   // Whether a point is within a line; or within any of several shapes.
   static holds(line: readonly Point[], x: number, y: number): boolean {

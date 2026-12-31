@@ -1,7 +1,7 @@
 import type { FloorPlan } from '../plan-types';
 import { Field } from './field';
 import type { Sheet } from './sheet';
-import type { Lamp } from './things';
+import type { Lamp } from './thing-brush';
 
 // The light of flames, four points to a square: each goes out so far from where it burns, and is stopped by the walls
 // it meets.
@@ -23,10 +23,20 @@ export class Lamplight {
   lantern(plan: FloorPlan, here: string | undefined): Field {
     const room = plan.rooms.find(r => r.id === here);
     if (!room) { return new Field(this.rock.wide, this.rock.tall); }
+    if (plan.shapes) { return this.throughout(plan, room); }
     const [x, y] = room.squares.reduce(([a, b], s) => [a + s % plan.width + 0.5, b + Math.floor(s / plan.width) + 0.5],
       [0, 0]);
     const n = room.squares.length;
     return this.of([{ x: x / n, y: y / n, bright: 1.7, reach: Math.max(room.at[2], room.at[3]) * 0.9 + 2 }]);
+  }
+  // A room that may be of any shape, and round something, is lit in all of it alike.
+  private throughout({ width }: FloorPlan, { squares }: FloorPlan['rooms'][number]): Field {
+    const q = Lamplight.fine, { wide, tall } = this.rock, out = new Field(wide, tall), { left, top } = this.sheet.from;
+    for (const s of squares) {
+      const x = (s % width - left) * q, y = (Math.floor(s / width) - top) * q;
+      for (let j = y; j < y + q; j++) { out.at.fill(0.44, j * wide + x, j * wide + x + q); }
+    }
+    return out.blurred(1.6);
   }
   private shine(out: Field, { x, y, bright, reach }: Lamp): void {
     const q = Lamplight.fine, { rock } = this, { left, top } = this.sheet.from, r = Math.round(reach * q);

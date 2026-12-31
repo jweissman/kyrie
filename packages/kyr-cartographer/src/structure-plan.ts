@@ -1,0 +1,158 @@
+import { Chance } from './chance';
+import { Ground } from './ground';
+import type { Box, FloorPlan, Lying, PlanDoor, PlanFixture, PlanLeaving, PlanRoom, PlanWay, Point,
+  Side } from './plan-types';
+import { PlanWalls } from './plan-walls';
+import { StructureWindows } from './structure-windows';
+import type { Structure, StructureFixture, StructureRoom, StructureWay } from './structure-types';
+
+type Names = ReadonlyMap<string, string>;
+// floor: which of its floors, the ground where it is not said. rooms, ways: what whoever asks calls each of them.
+export interface StructureAsked { floor?: number; rooms?: Names; ways?: Names }
+
+// A floor of a building kept as a record, as a plan (DR-665): every room, door and way of it where the record has it,
+// and drawn by the record's own lines (PlanShapes). Nothing is laid out here and nothing is worked out but by
+// squares: a
+// room's are those whose middles are within its line, and a way's go from the one room to the other through where the
+// record says it opens.
+export class StructurePlan {
+  private static readonly wear = new Chance('wear');
+  private readonly ground: Ground;
+  private readonly rooms = new Map<string, PlanRoom>();
+  private readonly on = new Map<number, string>();
+  private constructor(private readonly record: Structure, private readonly floor: number,
+    private readonly names: Pick<StructureAsked, 'rooms' | 'ways'>) {
+    this.ground = new Ground(...record.size);
+    for (const r of record.rooms.filter(r => (r.floor ?? 0) === floor)) {
+      const room = this.room(r);
+      this.rooms.set(r.id, room);
+      for (const s of room.squares) { this.on.set(s, r.id); }
+    }
+  }
+  static of(record: Structure, { floor = 0, ...names }: StructureAsked = {}): FloorPlan {
+    return new StructurePlan(record, floor, names).plan();
+  }
+  private plan(): FloorPlan {
+    const { record, ground: { width, height } } = this,
+      { theme, land, wall, thick, foot, tiers, worn, marks, breaches } = record;
+    // One that has fallen in goes nowhere, and is not drawn as if it did.
+    const all = record.ways.filter(w => w.state !== 'fallen'), joined = all.filter(w => this.rooms.has(w.a) && w.b !== undefined && this.rooms.has(w.b));
+    const windows = StructureWindows.of(record, this.floor).map(w => ({ ...w, room: this.called(w.room) }));
+    const ways = joined.map(w => this.way(w)), rooms = [...this.rooms.values()];
+    return { width, height, made: record.made, rooms, ways, doors: joined.flatMap((w, i) => this.door(w, ways[i]!)),
+      leaving: all.filter(w => !joined.includes(w)).flatMap(w => this.leaving(w)),
+      fixtures: record.fixtures.flatMap(f => this.fixture(f)), floor: this.lying(rooms, ways), from: [0, 0],
+      shapes: { theme, land, marks: this.floor ? [] : marks, ...wall !== undefined && { wall }, ...thick !== undefined
+        && { thick },
+        ...foot !== undefined && { foot }, ...worn !== undefined && { worn },
+        ...windows.length && { windows },
+        ...!this.floor && { ...tiers && { tiers }, ...breaches && { breaches } } } };
+  }
+  private called(id: string): string { return this.names.rooms?.get(id) ?? id; }
+  private known(id: string): string { return this.names.ways?.get(id) ?? id; }
+  private room({ id, was, use = was, outline, hole }: StructureRoom): PlanRoom {
+    const [left, top, right, foot] = StructurePlan.reach(outline), [x, y] = [Math.floor(left), Math.floor(top)];
+    const at: Box = [x, y, Math.ceil(right) - x, Math.ceil(foot) - y];
+    const square = outline.length === 4 && !hole
+      && outline.every(p => [x, x + at[2]].includes(p[0]) && [y, y + at[3]].includes(p[1]));
+    return { id: this.called(id), use: use === 'garden' || use === 'rest' ? 'plain' : use, at, head: 3,
+      shape: square ? 'square' : 'cut', outline: [...outline], ...hole && { hole },
+      squares: this.ground.squares(at).filter(s => PlanWalls.holds(outline, ...this.middle(s))
+        && !(hole && PlanWalls.holds(hole, ...this.middle(s)))) };
+  }
+  // How far a line goes: its left, top, right and foot.
+  private static reach(line: readonly Point[]): [number, number, number, number] {
+    return line.reduce<[number, number, number, number]>(([l, t, r, b], [x, y]) => [Math.min(l, x), Math.min(t, y),
+      Math.max(r, x), Math.max(b, y)], [Infinity, Infinity, -Infinity, -Infinity]);
+  }
+  private middle(s: number): [number, number] { return [this.ground.x(s) + 0.5, this.ground.y(s) + 0.5]; }
+  // How the floor lies: as whole as the building is, and worn along the ways through it.
+  private lying(rooms: readonly PlanRoom[], ways: readonly PlanWay[]): Lying[] {
+    const { ground, record: { worn = 0, marks } } = this, out = new Array<Lying>(ground.width * ground.height).fill('');
+    const laid = marks.filter(m => !m.line), { wear } = StructurePlan;
+    for (const s of [...rooms, ...ways].flatMap(r => r.squares)) {
+      const [x, y] = this.middle(s), low = wear.field(x, y, { across: 3.5, which: 1 }), own = wear.at(x, y, 2);
+      // What has been laid over the flags is not seen to be broken with them.
+      const over = laid.some(m => PlanWalls.holds(m.at, x, y));
+      out[s] = !over && low < 0.05 + worn * 0.5 && own < worn * 1.4 ? 'missing' : own > 0.86 ? 'cracked'
+        : own < 0.2 ? 'worn' : 'whole';
+    }
+    return out;
+  }
+  // The squares a stretch of a way is over any part of, and how far each one's middle is from the middle of it.
+  private over(stretch: readonly Point[]): Map<number, number> {
+    const [l, t, r, b] = StructurePlan.reach(stretch), out = new Map<number, number>();
+    for (let y = Math.max(0, Math.floor(t)); y < Math.min(b, this.ground.height); y++) {
+      for (let x = Math.max(0, Math.floor(l)); x < Math.min(r, this.ground.width); x++) {
+        const parts = [0.04, 0.27, 0.5, 0.73, 0.96];
+        if (parts.some(u => parts.some(v => PlanWalls.holds(stretch, x + u, y + v)))) {
+          out.set(this.ground.square(x, y), Math.hypot(x + 0.5 - (l + r) / 2, y + 0.5 - (t + b) / 2));
+        }
+      }
+    }
+    return out;
+  }
+  // The shortest way from the one room to the other through the squares it opens over, down the middle of its mouth.
+  private way({ id, a, b, kind, mouth }: StructureWay): PlanWay {
+    const { ground, on } = this, open = new Map(mouth.flatMap(stretch => [...this.over(stretch)]));
+    // One that comes into a room aslant may be over no square that is that room's: then it goes on to the next to it.
+    for (const [room, stretch] of [[a, mouth[0]!], [b, mouth.at(-1)!]] as const) {
+      const ends = [...this.over(stretch)];
+      if (ends.some(([s]) => on.get(s) === room)) { continue; }
+      for (const [s, far] of ends) {
+        for (const n of Ground.sides.map(side => ground.next(s, side))) {
+          if (on.get(n) === room && !open.has(n)) { open.set(n, far + 1); }
+        }
+      }
+    }
+    const squares = this.shortest(open, a, b!);
+    if (!squares) { throw new Error(`${this.record.id}: ${id} does not open from ${a} to ${b}`); }
+    return { id: this.known(id), a: this.called(a), b: this.called(b!), kind, squares, over: [], mouth };
+  }
+  private shortest(open: ReadonlyMap<number, number>, a: string, b: string): number[] | undefined {
+    const { ground, on } = this;
+    const begins = [...open.keys()].filter(s => on.get(s) === a).sort((p, q) => open.get(p)! - open.get(q)!);
+    const from = new Map<number, number>(begins.map(s => [s, -1])), reached = [...begins];
+    for (const s of reached) {
+      if (on.get(s) === b) {
+        const squares: number[] = [];
+        for (let at = s; at !== -1; at = from.get(at)!) { squares.unshift(at); }
+        return squares;
+      }
+      for (const n of Ground.sides.map(side => ground.next(s, side))) {
+        if (!open.has(n) || from.has(n) || ![undefined, b].includes(on.get(n))) { continue; }
+        from.set(n, s); reached.push(n);
+      }
+    }
+    return undefined;
+  }
+  // A door stands where its way comes out of the wall, into the second of its rooms; and is drawn shut as it is found.
+  private door({ kind, state }: StructureWay, { id, squares }: PlanWay): PlanDoor[] {
+    if (!StructurePlan.hangs(kind)) { return []; }
+    const [square, into] = squares.slice(-2) as [number, number];
+    return [{ way: id, kind, square, side: this.ground.side(square, into),
+      ...state === 'locked' || state === 'barred' || state === 'hidden' ? { shut: state } : {} }];
+  }
+  private static hangs(kind: StructureWay['kind']): kind is PlanDoor['kind'] {
+    return kind === 'door' || kind === 'gate' || kind === 'arch';
+  }
+  // A way out of the building, or to another floor of it, from the room of this floor that it is in.
+  private leaving({ id, a, b, kind, mouth }: StructureWay): PlanLeaving[] {
+    const { ground, on, record } = this, here = this.rooms.has(a) ? a : b, room = here === undefined ? undefined
+      : this.rooms.get(here);
+    if (!room) { return []; }
+    const own = here === a ? mouth[0]! : mouth.at(-1)!, open = this.over(own), there = here === a ? b : a;
+    const level = there === undefined ? this.floor : record.rooms.find(r => r.id === there)?.floor ?? 0;
+    const out = [...open].sort((p, q) => p[1] - q[1]).flatMap(([s]) => on.get(s) !== here ? [] : Ground.sides
+      .flatMap(side => { const n = ground.next(s, side); return open.has(n) && !on.has(n) ? [{ n, side }] : []; }))[0];
+    if (!out) { throw new Error(`${record.id}: ${id} does not open out of ${here}`); }
+    return [{ id: this.known(id), room: room.id, at: [ground.x(out.n), ground.y(out.n), 1, 1], side: out.side as Side,
+      mouth: [own], ...StructurePlan.hangs(kind) && { door: kind },
+      ...level === this.floor ? { goes: 'out', by: 'passage' } : { goes: level > this.floor ? 'up' : 'down', by: 'stair' } }];
+  }
+  private fixture({ id, kind, room, at, facing }: StructureFixture): PlanFixture[] {
+    const of = room === undefined ? undefined : this.rooms.get(room);
+    if (!of && (room !== undefined || this.floor)) { return []; }
+    return [{ kind, at, facing, ...of && { room: of.id }, ...id !== undefined && { of: id } }];
+  }
+}

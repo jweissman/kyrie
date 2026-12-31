@@ -42,6 +42,12 @@ export class Field {
       }
     }
   }
+  // So much of another added to it.
+  more({ at }: Field, by: number): void { for (let s = 0; s < at.length; s++) { this.at[s]! += at[s]! * by; } }
+  // At every point the more of this one and another.
+  most({ at }: Field): void {
+    for (let s = 0; s < at.length; s++) { if (at[s]! > this.at[s]!) { this.at[s] = at[s]!; } }
+  }
   // The same drawn small: each point the mean of a few of this one's in the square it stands for.
   small(by: number, wide: number, tall: number): Field {
     const out = new Field(wide, tall), { at } = this, most = this.wide - 1;
