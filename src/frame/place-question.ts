@@ -196,7 +196,9 @@ export class PlaceQuestion {
   private static asked(frame: Asked, at: number, reserved = 0): PlaceAsked | undefined {
     if (!frame.leaf.glance?.offer || !frame.menu || frame.combat) { return undefined; }
     const page = new RestingPage(frame, frame.menu, reserved), seats = FourSeats.of(page);
-    const rest = PlaceRest.pages(page, seats), { came, lensed } = page, { asks, promoted } = seats;
+    const rest = PlaceRest.pages(page, seats), { came } = page, { asks, promoted } = seats;
+    // Where a row has given its place to the turn, every client draws it there, whatever its lenses have (OR-13763).
+    const lensed = page.lensed && !seats.turn;
     const asked = this.pager(frame.menu, { ...rest, page: at, promoted, came, lensed, asks });
     return at ? asked : WaysElse.first(asked, asks, rest.apart);
   }
