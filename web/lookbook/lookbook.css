@@ -263,7 +263,7 @@ html[data-embers] .title-page[data-mode="title"] .motes { mask-image: none; }
    along the foot and a talk's in an upright panel at the side. Here alone: classical-page.html asks for it (ClassicalPage),
    and the game never reads this sheet. A choice is in the telling's face, size and ink, a line of it by a mouse and a
    finger's height under a finger; its mark hangs in the margin, or is not there until the line is lit. ---- */
-.lookbook.classical .lb-pair { display: grid; grid-template-columns: 1280fr 390fr; gap: 16px; align-items: start; }
+.lookbook.classical .lb-pair { display: grid; gap: 16px; align-items: start; }
 :root[data-look="classical"] .shell :is(.world-page.scale-scene .focus [data-slot="menu"], .talk .answer) { --choice-h: 44px;
   --row-gap: 0px; --radius-row: 2px; --mark-in: 10px; }
 :root[data-look="classical"] .shell :is(.world-page.scale-scene .focus [data-slot="menu"], .talk .answer)
@@ -279,24 +279,53 @@ html[data-embers] .title-page[data-mode="title"] .motes { mask-image: none; }
   .choice-row.choice-row.choice-row:focus-visible { box-shadow: inset 0 0 0 1.5px color-mix(in oklab, var(--ivory) 45%, transparent); outline: 0; }
 /* The mark in the margin, so that a choice begins where the telling does. */
 :root[data-look="classical"] .shell :is(.world-page.scale-scene .focus > .glance > .do-col, .talk .dialogue .answer) { margin-left: -12px; }
+:root[data-look="classical"] { --band: 208px; }
 :root[data-look="classical"] .shell .place-name .chapter { display: none; }
 :root[data-look="classical"] .shell :is(.place-name h1.place, .speaker .n, .speaker .r) { margin: 0; font: var(--type-tell-lead); color: var(--dim); }
 :root[data-look="classical"] .shell .place-name { margin: 0; }
 :root[data-look="classical"] .shell .world-page.scale-scene .focus > .glance > .do-col { margin-top: 0; }
 :root[data-look="classical"] .shell .talk .dialogue .answer { margin-top: 8px; }
+/* A line whose words wrap goes on further in, so that where the next begins is seen with no room between them. */
+:root[data-look="classical"] .shell :is(.world-page.scale-scene .focus [data-slot="menu"], .talk .answer)
+  .choice-row.choice-row.choice-row { padding-left: 28px; text-indent: -16px; }
+:root[data-look="classical"] .shell :is(.focus, .talk) .choice-row > :is(.row-aside, .led-mark, .why, .about) { text-indent: 0; }
+:root[data-look="classical"] .shell :is(.focus, .talk) .choice-row.shut > .row-label.row-label { color: var(--dim); }
+/* A telling's paragraphs are told apart by an indent, as a book's are, so that its lines and the choices' are on one grid. That
+   there is more of it is said beside its words, and a line is whole or not there. */
+:root[data-look="classical"] .shell .world-page.scale-scene .focus > .glance > .told-col { --sign-tall: 0; padding-right: 24px; }
+:root[data-look="classical"] .shell .world-page.scale-scene .focus .told-col :is(p, .setting) { margin: 0; }
+:root[data-look="classical"] .shell .world-page.scale-scene .focus .told-col p + p { text-indent: 1.2em; }
+:root[data-look="classical"] .shell .focus .told-col:is([data-more], [data-above])::before,
+:root[data-look="classical"] .shell .focus .told-col:is([data-more], [data-above])::after { content: none; }
+:root[data-look="classical"] .shell .focus .told-col:is([data-more], [data-above]) { --head: 0px; --foot: 0px; --up: none; --down: none;
+  background: var(--up) no-repeat calc(100% - 3px) 9px, var(--down) no-repeat calc(100% - 3px) calc(100% - 9px);
+  mask: linear-gradient(#000, #000) no-repeat 100% 0 / 24px 100%,
+    linear-gradient(180deg, transparent var(--head), #000 0, #000 calc(100% - var(--foot)), transparent 0); }
+:root[data-look="classical"] .shell .focus .told-col[data-more] { --foot: var(--cut-foot, 0px); --down: var(--sign); }
+:root[data-look="classical"] .shell .focus .told-col[data-above] { --head: var(--cut-head, 0px); --up: var(--sign-up); }
+/* A talk's choices stay in view: what was said goes by over them, in its own lines. */
+:root[data-look="classical"] .shell .talk { overflow: hidden; }
+:root[data-look="classical"] .shell .talk .dialogue { display: flex; flex-direction: column; flex: 0 1 auto; min-height: 0; overflow: hidden; }
+:root[data-look="classical"] .shell .talk .dialogue .lines { flex: 0 1 auto; min-height: 0; overflow: hidden auto; scrollbar-width: none; }
+:root[data-look="classical"] .shell .talk .dialogue .answer { flex: none; }
+/* Upright the likeness has what the words leave, and a face's height at the least. */
+:root[data-look="classical"] .shell .talk .sitter { flex: 1 1 132px; min-height: 132px; }
 @media (min-width: 601px) and (pointer: fine) and (not (any-pointer: coarse)) {
   :root[data-look="classical"] .shell :is(.world-page.scale-scene .focus [data-slot="menu"], .talk .answer) { --choice-h: 1lh; --mark-in: 5px; }
+  :root[data-look="classical"] { --band: 151px; }
 }
-@media (min-width: 900px) and (orientation: landscape) {
-  /* The band: the telling at the left and the choices going on from it at the right, one line of each beside the other. */
+@media (min-width: 700px) and (orientation: landscape) {
+  /* The band: the telling at the left and the choices going on from it at the right, one line of each beside the other.
+     The choices stand on its foot, so that they are still while a long telling goes up (ClassicalTelling). It leans on
+     nothing of the page but a name, a telling and a menu: another page may have it by the same three. */
   :root[data-look="classical"] .world-page.scale-scene .world-body > .focus { left: 0; right: 0; bottom: 0; width: auto; border-radius: 0;
-    padding: 14px var(--safe-r) 18px var(--safe-l); display: grid; grid-template: auto minmax(0, 1fr) / repeat(2, minmax(0, 36rem));
-    justify-content: center; column-gap: 56px; }
+    max-height: none; padding: 14px var(--safe-r) 18px var(--safe-l); display: grid; justify-content: center; column-gap: 56px;
+    grid-template: auto minmax(0, 1fr) / minmax(0, 40rem) minmax(0, 26rem); }
   :root[data-look="classical"] .world-page.scale-scene .focus > .glance { display: contents; }
   /* The painting stands on the band, and is whole over it; a telling longer than four lines goes up over its foot. */
-  :root[data-look="classical"] .world-page.scale-scene .world-body > .surface { bottom: 151px; }
-  :root[data-look="classical"] .world-page.scale-scene .focus > .glance > .told-col { grid-area: 2 / 1; --told-max: 5lh; }
-  :root[data-look="classical"] .world-page.scale-scene .focus > .glance > .do-col { grid-area: 1 / 2 / span 2; }
+  :root[data-look="classical"] .world-page.scale-scene .world-body > .surface { bottom: var(--band); }
+  :root[data-look="classical"] .world-page.scale-scene .focus > .glance > .told-col { grid-area: 2 / 1; --told-max: calc(40dvh - 32px - 1lh); }
+  :root[data-look="classical"] .world-page.scale-scene .focus > .glance > .do-col { grid-area: 1 / 2 / span 2; align-self: end; }
 }
 @media (min-width: 1024px) and (orientation: landscape) {
   /* The panel: from the head of the page down, as a column of a book is. */
@@ -304,6 +333,8 @@ html[data-embers] .title-page[data-mode="title"] .motes { mask-image: none; }
   :root[data-look="classical"] .shell:has(.talk) { --menu-w: 23rem; }
   :root[data-look="classical"] .talk { justify-content: flex-start; }
 }
+/* Three lines and no more: a telling held, or one that has been read (ClassicalTelling). */
+:root[data-look="classical"]:is([data-telling="held"], [data-settled]) .shell .world-page.scale-scene .focus > .glance > .told-col { --told-max: 3lh; }
 /* The hall's still picture, over its painting and under everything read: the foes dark on it, the wizard light. */
 [data-specimen="classical-hall"] .world-page.scale-scene .scenery img { object-position: 50% 100%; }
 .lb-hall { position: fixed; inset: 0 0 151px; z-index: 1; pointer-events: none; }
@@ -311,5 +342,5 @@ html[data-embers] .title-page[data-mode="title"] .motes { mask-image: none; }
 .lb-hall > span { position: absolute; transform: translate(-50%, -100%); }
 .lb-hall .lb-foe { display: block; filter: invert(1) contrast(2); }
 .lb-hall .lb-wizard { color: var(--ivory); filter: drop-shadow(0 0 1px #000) drop-shadow(0 0 5px rgba(0, 0, 0, .8)); }
-@media (max-width: 899px), (orientation: portrait) { .lb-hall { inset: 0 0 45dvh; }
+@media (max-width: 699px), (orientation: portrait) { .lb-hall { inset: 0 0 45dvh; }
   [data-specimen="classical-hall"] .world-page.scale-scene .world-body > .surface { bottom: 45dvh; } }

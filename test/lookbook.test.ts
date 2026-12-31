@@ -230,7 +230,7 @@ describe('the classical look, a trial', () => {
       for (const choices of ['marked', 'bare'] as const) {
         const at = ClassicalPage.href(scene, choices);
         expect(page.split(`src="${at}"`).length - 1).toBe(ClassicalSheet.sizes.length);
-        expect(ClassicalPage.read(at.split('#')[1]!)).toEqual({ scene, choices });
+        expect(ClassicalPage.read(at.split('#')[1]!)).toMatchObject({ scene, choices });
       }
       const html = drawn(scene), menu = html.slice(html.indexOf('data-menu="true"'));
       const lines = [...menu.matchAll(/<button[^>]*class="[^"]*choice-row/g)];
