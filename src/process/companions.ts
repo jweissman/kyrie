@@ -20,6 +20,12 @@ export class Companions {
   // who would have come, and whom a company of four could not ask.
   // An unrelated turn leaves the answer alone. A changed price, purse, roster or condition of asking can change it.
   static possible(campaign: From): ReadonlySet<string> { return this.among(campaign).possible; }
+  // Those of them the page marks (the companion's icon, on a way and on whoever would come): for one alone. Once
+  // somebody has joined, the icon at every door of an inn says only that people are there, and whoever is wanted for
+  // an aim is led to by the aim (Recourses).
+  static marked(campaign: From): ReadonlySet<string> {
+    return campaign.partyIds.length > 1 ? new Set() : this.possible(campaign);
+  }
   static among(campaign: From): Among {
     const actor = campaign.playerActor, { world, partyIds } = campaign;
     if (!actor || partyIds.length >= Membership.most || !world.relates('willing')) {

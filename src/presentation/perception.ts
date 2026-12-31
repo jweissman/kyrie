@@ -26,7 +26,7 @@ export class Perception {
   // By each way the company can see from here: what kind of thing lies along it within reach, and how many places
   // off the nearest is.
   static sensed(campaign: CampaignView, screen: Screen): Sensed[] {
-    const range = this.range(campaign, 'companionship'), who = Companions.possible(campaign);
+    const range = this.range(campaign, 'companionship'), who = Companions.marked(campaign);
     if (!range || !who.size) { return []; }
     // Where each who could join stands: a few lookups, not every fact of where everyone is.
     const at = CompanySenses.standing(campaign, who);

@@ -61,6 +61,18 @@ describe('a companion perceived, on a lane of three', () => {
     expect(row('t__taproom')?.aspects.includes('companionship') ?? false).toBe(false);
     expect(row('t__shop')?.note).toBe('someone who might go with you');
   });
+  // For one alone: once somebody goes along, an icon at every door of an inn says only that people are there (OR-13999).
+  it('is marked no more once somebody has joined, and she can still be asked', async () => {
+    const t = await start(`${lane.replace('  Goal false.', '')}
+      Person giles "Giles" at green { Role "a drover". Ancestry human. Level 1. Peaceable. Pronouns he. }
+      Initially Assert willing(giles, party). Goal false.`);
+    await t.play('Ask Giles to join the company');
+    expect(t.look().glance.sensed).toBeUndefined();
+    t.journey.put('party', 't__taproom');
+    const g = t.look().glance;
+    expect(g.acts.filter(a => a.aspects.includes('companionship'))).toEqual([]);
+    expect(t.journey.choices().some(c => c.full.includes('Ask Ysolde whether she would come along'))).toBe(true);
+  });
   it('three places off for a Gregarious company', async () => {
     const t = await start(lane), world = facts(t);
     t.journey.put('party', 't__shop');

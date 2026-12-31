@@ -92,7 +92,7 @@ export class GlanceReading {
       anew: Anew.of(PlayerFrame.of(campaign)),
       ...RowSets.of(campaign, rows),
       deals: Deals.among(Knowing.worn.bind(Knowing, campaign), schema, args),
-      companions: Companions.possible(campaign), ...Home.reading(campaign, screen) };
+      companions: Companions.marked(campaign), ...Home.reading(campaign, screen) };
   }
   // What is here to be seen, and what the last telling pointed to.
   private static seen(page: GlancePage) {
