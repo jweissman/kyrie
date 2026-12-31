@@ -28,7 +28,7 @@ Module unkept_word "The word not kept" {
   // The question put, the answer is what is next, and then the going.
   Objective answer after hear when knows(party, word) and stillOwed(word) and able(giver) and keeps(giver, lantern) until willGo(giver) toward giver "Tell {giver} whether you will take the lantern.".
   Topic asks with giver "{giver} asks something of you" when addressed(giver, actor) and knows(actor, hailed) and stillOwed(word) and keeps(giver, lantern) once {
-    Says "'When {owed}'s mother went out to the stones, I had promised to go with her,' says {giver}. 'She went alone. I had made this lantern for the walk. Will you set it down there for me?'".
+    Says "'When {owed}'s mother went out to the stones, I had promised to go with her,' says {giver}, 'and she went alone. I had made this lantern for the walk. Will you set it down there for me?'".
     On discuss { Assert knows(actor, word). }
   }
   Topic takes with giver "Take the lantern" answering asks when true {

@@ -102,7 +102,7 @@ SCENE WITH THE KEEPER with keeper
 > [id weighed] [asks] [when you know it is short and you have heard of the seed and not {keeper} knows it is short and the founder is praised] What {trader} said of the bushel
 KEEPER. What did {trader} say of our bushel?
 > [answers weighed] Say it is a hand short
-KEEPER. Then {trader}'s is a hand long. Ask the farms. They pay in this week, one a day.
+KEEPER. Then {trader}'s is a hand long. Ask the farms: they pay in this week, one a day.
 (you tell keeper of short)
 > [answers weighed] Say it is good silver
 KEEPER. It would be. The founder never stinted.
@@ -110,7 +110,7 @@ KEEPER. It would be. The founder never stinted.
 KEEPER. The founder's own bushel. One full of seed for every farm, the year he came. Each pays us one back at harvest.
 (you have heard of the seed)
 > [once] [when you know it is short and you have heard of the seed and the founder is praised] Tell {keeper} the founder's bushel is a hand short
-KEEPER. Then {trader}'s is a hand long. Ask the farms. They pay in this week, one a day.
+KEEPER. Then {trader}'s is a hand long. Ask the farms: they pay in this week, one a day.
 (you tell keeper of short)
 // Whoever has the ninth farm may not come in to say so.
 > [once] [when you know of the chest and the founder is praised] Tell {keeper} what is written in the lid of the seed-chest
