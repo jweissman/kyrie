@@ -2287,7 +2287,14 @@ Feature: Rows, lenses and the frame
       the lead, 31 December, looking at the pictures of OR-13798
     How: in the engine, as a thing's acts are behind its look where a place has too many rows (Gathering.folds, ThingAsked),
       the lock and its door read as one thing
-    Status: open (31 Dec)
+    Spec: test/small/lock-row.test.ts
+    In: one lock
+    Test: has one row, which names its door, and asks for each way of getting it open at one press
+    Test: leaves the aim its own row for the way it goes on by
+    Status: closed (31 Dec, one-lock-1231): all that is done to a barred way and to the lock on it is behind one row that
+      names the door ("The corn-store door…"), where there are two acts or more, on the page and in every dress (LockRow, a
+      pass of FourSeats). It asks for each at one press, under how the door is barred. The aim's gold, the act that takes an
+      aim up and what is begun keep their own rows. A riddle on a door, which has a page of its own, is not among them
     When: M22-beta, Game
 
   @OR-13761 @P2 @requirement

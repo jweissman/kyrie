@@ -1,6 +1,7 @@
 {
   "about": "The time each small spec takes in a process already warm, in milliseconds (scripts/small-lane.ts --keep): the order test:small spends its budget in.",
   "files": {
+    "packages/kyr-cartographer/test/ink-names.test.ts": 234,
     "packages/kyr-cartographer/test/plan-built.test.ts": 29,
     "packages/kyr-cartographer/test/plan-holds.test.ts": 61,
     "packages/kyr-cartographer/test/plan-known.test.ts": 186,
@@ -897,6 +898,7 @@
     "test/small/list-tool.test.ts": 14,
     "test/small/lizardfolk-home.test.ts": 151,
     "test/small/loadouts.test.ts": 346,
+    "test/small/lock-row.test.ts": 150,
     "test/small/long-cell-draw.test.ts": 34,
     "test/small/look-closely-says.test.ts": 38,
     "test/small/look-in-place.test.ts": 205,
@@ -1604,7 +1606,6 @@
     "test/small/writers.test.ts": 101,
     "test/small/yard.test.ts": 719,
     "test/small/zx-depth-said.test.ts": 9,
-    "test/small/zx-light.test.ts": 105,
-    "packages/kyr-cartographer/test/ink-names.test.ts": 234
+    "test/small/zx-light.test.ts": 105
   }
 }
