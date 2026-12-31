@@ -4,7 +4,7 @@ import type { ReaderApp } from '../reader-app';
 import type { Attested } from '../../../src/presentation/attest';
 import { Glyphs } from '../creation/glyphs';
 import { Guidance } from '../guidance';
-import { SecondLook } from './second-look';
+import { AsideStands } from '../aside-stands';
 import { LensHeld } from './lens-held';
 import { RailMarks } from '../../../src/frame/rail-marks';
 
@@ -26,13 +26,11 @@ export class Folded {
     return (!!rail?.unfolded && s.folded !== here) || s.rail === here || (!!s.exploring && s.exploring !== 'go')
       || !!s.talking;
   }
-  // A press on the diamond: the lenses folded or unfolded where it holds any; and, to a finger, its why opened or
-  // closed at the menu's foot where it has one.
-  static tapped(app: ReaderApp, why: boolean) {
-    if (why && SecondLook.touching()) {
-      SecondLook.looks.toggle(SecondLook.rail, app.state.frame, SecondLook.railWhy(app));
-    }
-    Folded.toggle(app);
+  // F: the lenses taken up in the menu, unfolded there if it is put away; or folded again.
+  static key(app: ReaderApp) {
+    const up = AsideStands.open(app);
+    if (up || !Folded.open(app)) { Folded.toggle(app); }
+    if (!up) { app.aside(); }
   }
   static toggle(app: ReaderApp) {
     const s = app.state, here = s.frame?.screen.place.id;
@@ -71,17 +69,14 @@ export class Folded {
   static Mark({ app, open }: { app: ReaderApp; open: boolean }) {
     const held = Folded.held(app), glint = Folded.fill(held.tones);
     if (!Folded.holds(app)) { return null; }
-    const said = `The lenses${held.words.length ? `: ${held.words.join('; ')}` : ''}`;
-    // Why it holds each colour it does, in the grounds' words (Rail.why, OR-2223), on a second look at it: its title to
-    // a hand that hovers, and to a finger's tap, at the menu's foot, as a row's is (SecondLook, OR-2270).
-    const why = SecondLook.railWhy(app);
+    const said = `${RailMarks.offers}${held.words.length ? `: ${held.words.join('; ')}` : ''}`;
     return <Pressable.View form="mark" className={`lenses-mark${glint || held.companion ? ' glinting' : ' dim'}`}
       data-action="lenses" aria-expanded={open} aria-controls="lenses-fold" aria-label={said}
-      {...why.length ? { title: why.join('\n'), 'data-look-for': SecondLook.rail } : {}}
-      onClick={() => Folded.tapped(app, why.length > 0)}>
+      onClick={() => Folded.toggle(app)}>
       <i className="glint" aria-hidden="true" style={glint ? { '--glint': glint } as CSSProperties : undefined} />
       <svg className="rail-glyph facets" viewBox="0 0 48 48" aria-hidden="true" focusable="false">
         <path d={Folded.cut} vectorEffect="non-scaling-stroke" /></svg>
+      <span className="rail-said">{RailMarks.offers}</span>
       {/* Someone who might join is an icon, never a colour (TP-03): carried as Go's mark carries it. */}
       {held.companion && <Glyphs.View id="companion" className="pip-icon companion" />}
     </Pressable.View>;

@@ -194,9 +194,9 @@ export class ReaderKeys {
       app.explore(app.state.exploring === part ? undefined : part);
       return true;
     }
-    // F: the folded lenses taken up, or folded again (Folded, OR-1084).
+    // F: the folded lenses taken up, or folded again, in the menu (Folded, OR-1084, OR-13798).
     if (key === 'f' && Folded.holds(app) && !app.state.outdoors
-      && Stage.mode(app) === 'explore') { Folded.toggle(app); return true; }
+      && Stage.mode(app) === 'explore') { Folded.key(app); return true; }
     if (key === '?') { app.setState({ help: !app.state.help }); return true; }
     return false;
   }

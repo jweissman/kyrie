@@ -5,7 +5,6 @@ import { createRoot } from 'react-dom/client';
 import { ReaderApp } from './reader-app';
 import { TrialReader } from './trial-reader';
 import { Identity } from '../../src/presentation/identity';
-import { Look } from './look';
 import { RowWords } from './stage/row-words';
 import { BoardField } from './board-field';
 import { Tone } from './instrument/tone';
@@ -32,8 +31,6 @@ class ReaderMain {
     // A design experiment, by the address: another face for the controls.
     const face = query.get('face');
     if (face && ReaderMain.faces.includes(face)) { document.documentElement.classList.add(`face-${face}`); }
-    // Mission 21's compositions (see Look), never the default.
-    Look.set(query.get('look'));
     // The commitment's sound, an address away while M22 tries it (?sound=1; see Tone).
     Tone.set(query);
     const App = trial ? TrialReader : ReaderApp;
@@ -71,9 +68,7 @@ class ReaderMain {
         app()?.forceUpdate(); },
       // A capture's colour for the Spectrum (ZxColour's modes, Options' Colour), for this visit alone.
       spectrumColour: (colour: 'world' | 'plain' | 'light' | 'land') => {
-        const a = app(); if (a) { a.setState({ options: { ...a.state.options, colour } }); } },
-      // A composition drawn over the same state, for captures (see Look).
-      relook: (name: string) => { Look.set(name); app()?.forceUpdate(); } };
+        const a = app(); if (a) { a.setState({ options: { ...a.state.options, colour } }); } } };
   }
   static inspect(this: void) {
     return ReaderMain.app.current?.inspect() ?? { mode: 'title', sections: [], choices: [], trail: [], log: [],

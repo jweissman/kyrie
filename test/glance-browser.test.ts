@@ -99,7 +99,8 @@ class Glancing {
   static async atRest(page: Page) {
     await Rail.rest(page);
     const at = (s: string) => page.locator(`.world-page ${s}`).count();
-    const rest = { talk: await at('.opens-talk'), go: await at('.opens-go'),
+    const had = async (s: string) => Number(await Rail.has(page, `.rail-mark.${s}`));
+    const rest = { talk: await had('opens-talk'), go: await had('opens-go'),
       told: await at('.focus .setting p') > 0, folds: await at('details'), listed: await at('.focus .ways-here'),
       keys: await page.locator('.glance-keys').count() };
     await Rail.click(page, '.opens-go');

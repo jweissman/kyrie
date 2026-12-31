@@ -6,6 +6,7 @@ import { join } from 'node:path';
 import type { Page } from 'playwright-core';
 import { SiteBuild } from '../src/cli/site-build';
 import { MonoBrowser } from './support/mono-browser';
+import { Rail } from './support/rail';
 import type { MonoDriver } from './support/mono-driver';
 import { LensPages } from './support/lens-pages';
 import { SetOut } from './support/set-out';
@@ -75,7 +76,7 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('the scenes', () => {
     await d.click('.rail-mark.opens-wait');
     // Resting, crowded: the green, its people shown.
     await s.to('region__s2_green');
-    if (await page.locator('.rail-mark.opens-talk[aria-pressed="false"]').count()) { await d.click('.rail-mark.opens-talk'); }
+    await Rail.open(page, 'talk'); await d.settle();
     faults.push(...await s.held('resting-crowded')); await s.shot('resting-crowded');
     // A conversation: the salter.
     await d.click('.surface .portraits [data-subject="region__s2_merchant"] .portrait');

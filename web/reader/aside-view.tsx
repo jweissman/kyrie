@@ -16,6 +16,9 @@ import { HexHeld } from './hex-held';
 import { News } from './news';
 import { SaidLine } from './said-line';
 import { Act, type Draw } from './stage/act';
+import { PlaceMark } from './stage/place-mark';
+import { SceneRail } from './stage/scene-rail';
+import { SkySense } from './stage/sky-sense';
 import { Scrolled } from './stage/scrolled';
 import { Told } from './stage/told';
 import { Together } from './together';
@@ -41,9 +44,10 @@ export class AsideView {
       {...over ? { role: 'dialog', 'aria-modal': true } : {}}>{inside}</aside>;
   }
   // A page opened from it, by a row or by a name in the aim's words, puts it away where it covers play, so that what is
-  // opened is seen.
+  // opened is seen. Not the row that holds the lenses, which are unfolded in it.
   static taken(app: ReaderApp, over: boolean, e: Pick<MouseEvent, 'target'>) {
-    if (over && (e.target as Element).closest('button, a[href]')) { app.aside(); }
+    const pressed = over && (e.target as Element).closest('button, a[href]');
+    if (pressed && !(e.target as Element).closest('[data-action="lenses"]')) { app.aside(); }
   }
   static View({ app }: { app: ReaderApp }) {
     const over = AsideStands.use(app) === 'over';
@@ -54,8 +58,11 @@ export class AsideView {
     return AsideView.framed(app, { name: shown.name, over }, <>
       <GameMark.View app={app} within />
       <header className="aside-head">
-        {shown.when && <p className="aside-when"><b>{shown.when.hour}</b>{AsideView.words(shown.when.day)}</p>}</header>
+        {shown.when && <p className="aside-when"><b>{shown.when.hour}</b>{AsideView.words(shown.when.day)}</p>}
+        {shown.where && <p className="aside-where"><PlaceMark.View app={app} />{AsideView.words(shown.where)}</p>}
+        {play && <SkySense.View instruments={app.state.frame?.leaf.instruments} />}</header>
       <AsideView.In at={AsideView.at(app)} parts={`${shown.members.length}:${shown.facts.length}:${shown.floor?.id}:${!!shown.hex}:${!!shown.aim}`}>
+        {play && <div onClick={taken}><SceneRail.Menu app={app} /></div>}
         {lead && <div onClick={taken}>
           {together ? <AsideView.Party members={shown.members} draw={draw} /> : <AsideView.Lead m={lead} draw={draw} />}
           {(together ? 0 : others.length) + shown.followers.length > 0 && <ul className="aside-company">

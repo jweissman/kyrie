@@ -35,12 +35,12 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('a generated world in the browser', 
     await page.waitForFunction(() => !!localStorage.getItem('kyrie.mono.v1.summary'), null, { timeout: 30000 });
     const kept = await page.evaluate(() => localStorage.getItem('kyrie.mono.v1.summary'));
     await driver.pick(c => c.id.startsWith('exit:'), 'a way on');
-    const [place, clock] = [(await driver.inspect()).place?.id, await page.textContent('[data-id="clock"] .at')];
+    const [place, clock] = [(await driver.inspect()).place?.id, (await Rail.hour(page)).hour];
     await page.waitForFunction(was => localStorage.getItem('kyrie.mono.v1.summary') !== was, kept, { timeout: 30000 });
     await page.reload();
     await driver.click('[data-action="continue"]');
     await page.waitForSelector('[data-mode="explore"]', { timeout: 60000 });
-    expect([(await driver.inspect()).place?.id, await page.textContent('[data-id="clock"] .at')]).toEqual([place, clock]);
+    expect([(await driver.inspect()).place?.id, (await Rail.hour(page)).hour]).toEqual([place, clock]);
     expect(errors).toEqual([]);
     await page.close();
   }, 240000);
@@ -64,13 +64,13 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('a generated world in the browser', 
     await page.waitForTimeout(1500);
     const laid = await page.evaluate(() => {
       const box = (s: string) => document.querySelector(s)!.getBoundingClientRect();
-      const [surface, focus, bar, page, frame] = ['.world-page .surface', '.world-page .focus', '.world-bar', '#page',
+      const [surface, focus, name, page, frame] = ['.world-page .surface', '.world-page .focus', '.focus .place-name', '#page',
         '.frame'].map(box) as DOMRect[];
       const r = Math.round;
       return { whole: r(surface!.left) === 0 && r(surface!.top) === 0 && r(surface!.right) === innerWidth
           && r(surface!.bottom) === r(page!.bottom),
         over: r(focus!.left) > r(surface!.left) && r(focus!.right) <= innerWidth && r(focus!.bottom) <= innerHeight
-          && r(bar!.top) === r(surface!.top),
+          && r(name!.top) > r(focus!.top),
         scroll: document.scrollingElement!.scrollHeight > innerHeight + 1,
         margins: Math.min(r(frame!.left), r(innerWidth - frame!.right)) };
     });

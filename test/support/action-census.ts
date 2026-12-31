@@ -168,17 +168,16 @@ export class ActionCensus {
     await page.waitForSelector('[data-mode="explore"]', { timeout: 60000 }); await d.settle(); await d.enter();
     await at('scene');
     for (const part of ['talk', 'go', 'look', 'wait']) {
-      const mark = page.locator(`.rail-mark.opens-${part}`);
-      if (!await mark.count() || !await mark.isEnabled()) { continue; }
+      if (!await Rail.has(page, `.rail-mark.opens-${part}:not(:disabled)`)) { continue; }
       await Rail.click(page, `.rail-mark.opens-${part}`); await d.settle(); await at(`lens:${part}`); await page.keyboard.press('Escape'); await d.settle();
     }
     const talk = page.locator('[data-act$="#talk"]').first();
     if (await talk.count()) { await talk.click(); await d.settle(); await at('talk'); await d.away(); }
     for (const s of ['map', 'book'] as const) {
-      // The map by its mark on the rail, the book by the aim in the party's aside (DR-389).
-      const map = page.locator('.rail-mark[aria-label="The map"]');
-      if (s === 'map' ? !await map.count() : !await Rail.read(page)) { continue; }
-      if (s === 'map') { await map.click(); }
+      // The map by its row in the menu, the book by the aim in the party's aside (DR-389).
+      const map = '[data-control="map-mark"]';
+      if (s === 'map' ? !await Rail.has(page, map) : !await Rail.read(page)) { continue; }
+      if (s === 'map') { await Rail.click(page, map); }
       await d.settle(); await page.waitForTimeout(1200); await at(s);
       await page.keyboard.press('Escape'); await d.settle();
     }

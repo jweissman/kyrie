@@ -129,23 +129,18 @@
   /* Type: seven roles, two faces. The telling's voice (Newsreader) tells and speaks; the doing voice (Source Sans 3)
      names what can be done and where one is. Capitals only for the one small label role, never for a choice. */
   --type-title: 300 clamp(26px, 2.5vw, 34px)/1.12 var(--do);
-  --type-tell-lead: 400 clamp(17.5px, 1.35vw, 19.5px)/1.5 var(--told);
+  --type-tell-lead: 400 clamp(18px, 1.55vw, 20px)/1.5 var(--told);
   --type-tell: 400 clamp(16px, 1.2vw, 17.5px)/1.55 var(--told);
   --type-choice: 500 15.5px/1.25 var(--do);
   --type-aside: 400 13px/1.35 var(--do);
   --type-label: 600 10.5px/1.2 var(--do); --track-label: .16em;
   --type-key: 600 10.5px/1 var(--do);
-  /* Surfaces: one panel over a painting, one choice, one sheet. */
-  --panel-ground: rgba(12, 13, 17, .76); --panel-blur: blur(18px) saturate(1.12);
-  --panel-edge: rgba(236, 230, 217, .09); --panel-shadow: 0 24px 60px rgba(0, 0, 0, .5);
+  /* Surfaces: one choice. */
   --choice-ground: rgba(236, 230, 217, .045); --choice-edge: rgba(236, 230, 217, .08);
   --choice-ground-hot: rgba(236, 230, 217, .1); --choice-edge-hot: rgba(236, 230, 217, .22);
   --choice-h: 46px; --indicator-w: 3px;
   /* Radiance, restrained: the followed step's gold breathes a little light. */
   --glow-step: 0 0 14px rgba(242, 189, 76, .38);
-  /* Paper: the one light composition (the book), its ink and its rules. */
-  --paper-ground: #EDE6D6; --paper-raised: #E3DAC6; --paper-ink: #29241D; --paper-dim: #6A6153; --paper-faint: #998E7C;
-  --paper-edge: rgba(41, 36, 29, .14);
   /* One distance between one row and the next, in every menu (OR-505; test/row-spacing-browser measures it). */
   --row-gap: 8px;
   /* A row with no tone of its own: its mark in the neutral ink. */

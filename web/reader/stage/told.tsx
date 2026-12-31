@@ -14,6 +14,7 @@ import { AimNear } from '../../../src/presentation/aim-near';
 import { MenuModel } from '../../../src/frame/menu-model';
 import { Moments } from './moments';
 import { Panorama } from './panorama';
+import { PageFrame } from '../page-frame';
 import { Stage } from './stage';
 import { Journey } from './journey';
 import { Check } from './check';
@@ -93,7 +94,15 @@ export class Told {
     if (id.startsWith('#')) { return <a className="wikilink" href={id}>{label}</a>; }
     return <a className="wikilink" href={Books.entry(id)} target="_blank" rel="noopener">{label}</a>;
   }
-  // The chapter a place opens (a country come into, a story's chapter), the place's name, and where and when.
+  // The place's name over what is told of it, and the chapter it opens, on the page that opens it. Where it stands, the
+  // day, the coin and the food are the menu's (PartyAside), each said once (OR-13798, DR-631).
+  static Name({ frame }: { frame: Frame }) {
+    const heading = frame.leaf.heading, said = WhereTold.heading(frame.leaf);
+    return <header className="place-name" {...PageFrame.slot('header')}>
+      {heading && <p className={`chapter kind-${heading.kind}`}>{Typography.curl(said!)}</p>}
+      <h1 className="place" data-id="place">{Typography.curl(Words.upper(frame.screen.place.name))}</h1></header>;
+  }
+  // The map's own head: the chapter, the place's name, and where and when.
   static Heading({ frame, app }: { frame: Frame; app?: ReaderApp }) {
     const heading = frame.leaf.heading, said = WhereTold.heading(frame.leaf);
     return <>

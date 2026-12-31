@@ -30,11 +30,8 @@ import { PlaceStage } from './place-stage';
 import { JourneyTold } from '../../../src/frame/journey-told';
 import { SceneSurface } from './scene-surface';
 import { Raised } from './raised';
-import { Told } from './told';
-import { Look } from '../look';
-import { Folded } from './folded-rail';
 import { SkySense } from './sky-sense';
-import { HeadYield } from './head-yield';
+import { Told } from './told';
 import { ThingAsked } from '../../../src/frame/thing-asked';
 
 // Where the company is, as a world it moves through (the owner, 4 November, evening; spatial-play.md). Across the
@@ -58,21 +55,13 @@ export class WorldStage {
     // A journey stopped here (a toll, a band on the road, a cart gone off it), and whether what stopped it means harm:
     // the map marks where, and says so (the owner, 4 November, night).
     const stopped = frame.travel && !frame.travel.arrived, threat = (app.menu.scene?.subjects ?? []).some(x => x.danger);
-    // Mission 21's compositions (see Look): one panel holding the place's name, its telling, its menu and its tools
-    // (veil, plate); lenses that never open a page (attend).
-    const resting = !overworld && !!frame.leaf.glance, panel = resting && Look.is('veil', 'plate');
-    const page = useRef<HTMLElement>(null);
-    HeadYield.use(page, frame);
     return (
-      <article ref={page} className={`world-page scale-${overworld ? 'board' : 'scene'} kind-${PlaceStage.kind(screen)}`
+      <article className={`world-page scale-${overworld ? 'board' : 'scene'} kind-${PlaceStage.kind(screen)}`
         + `${screen.dark ? ' dark' : ''}${up ? ` raised-${up}` : ''}`
-        + `${stopped ? ' interrupted' : ''}${threat ? ' threatened' : ''}${!overworld && SceneRail.talking(app) ? ' talking' : ''}`
-        + `${resting && Folded.open(app) ? ' lenses-up' : ''}`}
+        + `${stopped ? ' interrupted' : ''}${threat ? ' threatened' : ''}${!overworld && SceneRail.talking(app) ? ' talking' : ''}`}
         id="page">
-        {/* The sky sense under the place's head, in its flow (nothing floats over text): the painting's side on a wide
-            screen, the head's own line on a phone. */}
-        {!panel && <header className="world-bar" {...PageFrame.slot('header')}><div className="title-block"><Told.Heading frame={frame} app={app} />
-          {resting && <SkySense.View instruments={frame.leaf.instruments} />}</div></header>}
+        {overworld && <header className="world-bar" {...PageFrame.slot('header')}>
+          <div className="title-block"><Told.Heading frame={frame} app={app} /></div></header>}
         <div className="world-body">
           <section className="surface" aria-label="Where you are" {...PageFrame.slot('background')}>
             {overworld ? <WorldStage.Board app={app} screen={screen} chosen={focus} choose={pick} />
@@ -80,8 +69,11 @@ export class WorldStage {
                 {frame.leaf.glance && !app.state.exploring && <WorldStage.Portraits app={app} draw={draw} />}
                 </>}
           </section>
-          <aside className={`focus${panel ? ' scene-panel' : ''}`} aria-label={overworld ? 'On the map' : 'What you are attending to'}>
-            {panel && <header className="panel-head" {...PageFrame.slot('header')}><Told.Heading frame={frame} app={app} /></header>}
+          {/* The place is one pane (OR-13798, DR-631): its name, what is told of it and what one can do, in one column.
+              Whatever else is had of it is behind the menu's mark (AsideView). */}
+          <aside className="focus" aria-label={overworld ? 'On the map' : 'What you are attending to'}>
+            {!overworld && <Told.Name frame={frame} />}
+            {!overworld && <SkySense.View instruments={frame.leaf.instruments} open />}
             {overworld && (app.state.walking || app.state.pending?.going) ? <WorldStage.Going app={app} />
               : overworld ? <WorldStage.Hex app={app} screen={screen} id={focus} clear={() => pick()} see={pick}
               enter={() => app.outdoor(false)} />
@@ -93,10 +85,8 @@ export class WorldStage {
                 {frame.leaf.glance ? <GlanceStage.View app={app} draw={draw} apart />
                   : <div className="telling"><Told.Place app={app}
                     here={<PlaceStage.Here app={app} draw={draw} />} /></div>}</>}
-            {panel && <SceneRail.View app={app} />}
           </aside>
-          {resting && !panel && <SceneRail.View app={app} />}
-          {(overworld || !frame.leaf.glance) && <SceneRail.Books app={app} alone onMap={overworld} />}
+          {overworld && <SceneRail.Books app={app} alone onMap />}
         </div>
       </article>
     );
@@ -109,9 +99,10 @@ export class WorldStage {
   // Everyone is on the picture, the faces smaller the more there are (the owner's own play, 7 November: "+3" had
   // folded people into a second screen, the wagoner who owed two coin among them).
   static Portraits({ app, draw }: { app: ReaderApp; draw: Draw }) {
-    // At rest keep the company in sight. Talk or a present danger brings everyone else into view too.
+    // At rest the painting is whole, the company by their faces in the menu (AsideView.Party): asked for by the talk
+    // lens, or by a danger, everyone is on it.
     const { company, shown } = WorldStage.placed(app);
-    const faces = SceneRail.talking(app) ? [...company, ...shown] : company, many = faces.length;
+    const faces = SceneRail.talking(app) ? [...company, ...shown] : [], many = faces.length;
     if (!many) { return null; }
     return (
       <ul className={`portraits${many > WorldStage.crowd ? ' crowd' : ''}`} aria-label="Who is here">

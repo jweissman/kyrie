@@ -31,7 +31,7 @@ type Bare = Omit<RailMark, 'covers'>;
 // The rail as every client draws it (OR-8296; the owner, 12 December: "the Rail is a _mess_ now … We seem to have lost
 // the diamond that was supposed to gather up the lenses"): one list, in its order, the lenses, then the tools.
 // gathered: the lenses folded behind the diamond (OR-1084), wherever two or more are offered; one lens stands alone,
-// unfolded.
+// unfolded. The painted page has them behind the menu's mark, a row each (OR-13798), and none stands on the page.
 export interface RailList { marks: RailMark[]; gathered: boolean }
 // A mark as a client given commands lists it (RailMarks.listed).
 export interface Railed { part: RailPart; kind: RailKind; label: string; covers: string; on?: true; command?: string }
@@ -136,8 +136,14 @@ export class RailMarks {
     return { tones: [...new Set(pips.flatMap(p => p.tone ?? []))],
       words: [...new Set(pips.flatMap(p => p.words || []))], companion: pips.some(p => !!p.companion) };
   }
+  // The lenses gathered, as the one row that holds them.
+  static readonly offers = 'What is on offer here';
+  // What puts away the lens open over the scene, for a client whose marks do not stand beside it.
+  static readonly away: Choice = { id: 'lens:away', label: 'Back to the place', tone: 'company' };
+  // What a mark is called, without what it leads to or why.
+  static named(m: Pick<RailMark, 'label'>): string { return m.label.split(':')[0]!; }
   // What a hover over a mark says: its name, and the kind of thing it marks (OR-8537).
-  static hover(m: RailMark): string { return `${m.label.split(':')[0]}: ${m.covers}`; }
+  static hover(m: RailMark): string { return `${RailMarks.named(m)}: ${m.covers}`; }
   // The lenses of a rail, in its order.
   static folded(list: RailList): RailMark[] { return list.marks.filter(m => m.kind === 'lens'); }
   // The one mark on, of the lenses and the compass that opens the places lens (the map's own is the way back from it).

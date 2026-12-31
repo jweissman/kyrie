@@ -102,6 +102,22 @@ export class RowDepth {
       return own ? s.slice(0, -own.length - 2) : s;
     }).filter(s => !(asks && s === 'would join you')).join(' · ') || undefined;
   }
+  // What stands beside a row's words: what it costs, takes and risks that they leave out, of its stake and of its own
+  // note; nothing else (OR-13798, the owner's strict budget: 393 of 1318 rows had carried a note, 9 in 10 of them the
+  // indicator's meaning again, a list of what More ways holds, or a way already named).
+  static beside({ stake, intent }: Partial<Depth>, drawn: string, note?: string): string | undefined {
+    const on = this.staked(stake, drawn), own = this.unstaked(note, on, intent)?.split(' · ') ?? [];
+    const sells = /^Sell /.test(drawn);
+    return [on, ...own.filter(s => this.borne.test(s) || sells && / coin$/.test(s))].filter(Boolean).join(' · ') || undefined;
+  }
+  // The rest of its note, for a second look at it.
+  static further({ stake, intent }: Partial<Depth>, drawn: string, note?: string): string | undefined {
+    const on = this.beside({ stake, intent }, drawn, note)?.split(' · ') ?? [];
+    return this.unstaked(note, stake, intent)?.split(' · ').filter(s => !on.includes(s)).join(' · ') || undefined;
+  }
+  // Hours, the odds of a fight and those of a try, alone.
+  private static readonly borne = new RegExp(`^(?:\\d+h(?: \\d+m)?|\\d+m|likely|unlikely|an even chance|${
+    Object.values(ChoiceList.chances).join('|')})$`);
   static wide(intent: string): boolean { return intent.length > this.width; }
   // What a second look at a row says beyond the words drawn, and never those words again: what its title says beyond
   // its intent, where the intent was drawn, and each colour's why ("To learn: Holgar told you how things are"); for

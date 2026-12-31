@@ -175,6 +175,32 @@
 .aside-aim .unread { display: inline-block; width: 7px; height: 7px; margin-left: 7px; border-radius: 50%;
   vertical-align: 1px; background: var(--ivory); }
 
+/* Where the place they are in stands, under the day; its mark the colour of what is perceived there. */
+.aside-where { margin-top: 2px !important; font: var(--type-note); color: var(--dim); }
+/* The lenses, the compass and the map, a row each (OR-13798): their glyph in one column and their words beside it, the
+   lenses under the row that holds them once it is opened. Over the map the same marks are glyphs alone. */
+.rail-said, .rail-why { display: none; }
+.aside .rail-why { display: block; margin: 0; padding: 0 10px 6px; font: var(--type-note); color: var(--dim); }
+:root .aside .scene-rail.scene-rail { position: static; display: grid; gap: var(--row-gap);
+  margin: 0 -10px; padding: 0; border: 0; border-radius: 0; box-shadow: none; opacity: 1; background: none; }
+.aside .rail-gap { display: none; }
+.aside .rail-mark[data-names]::after { content: none; }
+.aside .lenses-fold { display: none; }
+.aside .unfolded > .lenses-fold { display: grid; gap: var(--row-gap); order: 1; padding-left: 24px; }
+.aside .lenses-mark { order: 0; }
+.aside .scene-rail > .rail-mark:not(.lenses-mark) { order: 2; }
+:root .aside .scene-rail .rail-mark.rail-mark { width: 100%; height: auto; min-height: 44px; display: flex; align-items: center;
+  gap: 12px; padding: 4px 10px; border-radius: var(--radius-row); box-shadow: none; }
+.aside .scene-rail .rail-mark:is(:hover, .pressed, [aria-expanded="true"]:not(.lenses-mark)) { background: var(--ivory-4); }
+.aside .rail-mark .rail-glyph { flex: none; }
+/* What has nothing new is as plain to read, its glyph alone lowered; what cannot be opened now, dim. */
+.aside .scene-rail .rail-mark.dim { opacity: 1; }
+.aside .rail-mark.dim > .rail-glyph { opacity: var(--cond-idle); }
+.aside .scene-rail .rail-mark[disabled] { opacity: 1; color: var(--faint); }
+.aside .rail-mark .rail-said { display: block; white-space: nowrap; font: var(--type-choice); text-align: left; }
+.aside .rail-mark.lenses-mark .glint { inset: auto; left: 10px; width: 24px; height: 24px; }
+.aside .rail-mark > :is(.pip, .pip-icon, .unread) { position: static; }
+
 /* The game's own, smaller and dim, held to the foot; before play, where there is nothing else, at the head. */
 .aside-foot { margin-top: auto; padding-top: 12px; border-top: 1px solid var(--edge); }
 .aside-foot ul { margin: 0 -10px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }

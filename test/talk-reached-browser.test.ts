@@ -9,14 +9,14 @@ import type { Page } from 'playwright-core';
 import { Rail } from './support/rail';
 import { SetOut } from './support/set-out';
 
-// Talk is reached from the resting scene by pointer and by key, at a desk and on a phone, with the lenses folded behind
-// their diamond (OR-1084), which refuses presses until it is taken up. A builder's walk had timed out on a talk row
-// after Rail.open (26 November); the walk below found every way through, and Rail.open now leaves a lens already open
-// as it is, a second press on its mark having put it away. Who is shown on the painting stands clear of the place's
-// name, its hour and the purse (at 390 the likeness had been drawn over the purse: nothing floats over text). A talk
-// led for a word says the word at the same press (OR-2324): where that word ends the talk (a1's boy held for the
-// keeper), the talk was reached all the same, its own act committed first (the receipts' acts), and the page is back
-// at the place.
+// Talk is reached from the resting scene by pointer and by key, at a desk and on a phone, with the lenses folded
+// behind their diamond (OR-1084), a row of the menu (OR-13798), which refuses presses until it is taken up. A
+// builder's walk had timed out on a talk row after Rail.open (26 November); the walk below found every way through,
+// and Rail.open now leaves a lens already open as it is, a second press on its mark having put it away. Who is shown
+// on the painting stands clear of the place's name, its hour and the purse (at 390 the likeness had been drawn over
+// the purse: nothing floats over text). A talk led for a word says the word at the same press (OR-2324): where that
+// word ends the talk (a1's boy held for the keeper), the talk was reached all the same, its own act committed first
+// (the receipts' acts), and the page is back at the place.
 describe.skipIf(!process.env.KYRIE_BROWSER)('talk, from the resting scene', () => {
   let site = '', browser: Awaited<ReturnType<typeof MonoBrowser.launch>>;
   beforeAll(async () => {
@@ -46,24 +46,25 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('talk, from the resting scene', () =
   for (const [width, height, touch] of [[1280, 800, false], [390, 844, true]] as const) {
     it(`by the rail's talk lens and a likeness at ${width}`, async () => {
       const { page, driver, errors } = await begun(width, height, touch, true);
+      await Rail.aside(page, true, touch);
       expect(await page.locator(Rail.folded).count()).toBe(1);
       // Folded, the talk mark is not to be pressed unseen.
-      expect(await page.locator('.rail-mark.opens-talk').evaluate(e => getComputedStyle(e).visibility)).toBe('hidden');
+      expect(await page.locator('.rail-mark.opens-talk').isVisible()).toBe(false);
+      await Rail.aside(page, false, touch);
       await Rail.open(page, 'talk'); await driver.settle();
       await Rail.open(page, 'talk'); await driver.settle();
-      expect(await page.locator('.rail-mark.opens-talk').getAttribute('aria-pressed')).toBe('true');
+      expect(await page.locator(Rail.on('talk')).count()).toBe(1);
       // Escape puts the lens away, the party's aside left folded (OR-7131); the lens is there to be taken up again.
       if (!touch) {
         await page.keyboard.press('Escape'); await driver.settle();
-        expect(await page.locator('.rail-mark.opens-talk').getAttribute('aria-pressed')).toBe('false');
+        expect(await page.locator(Rail.on('talk')).count()).toBe(0);
         expect(await page.locator('.aside').count()).toBe(0);
         await Rail.open(page, 'talk'); await driver.settle();
       }
       const likeness = page.locator(`.surface .portraits ${talkRow}`).first();
-      // Clear of the heading's words above it.
-      const [face, head] = await Promise.all([likeness.boundingBox(),
-        page.locator('.world-bar .title-block').boundingBox()]);
-      expect(face!.y).toBeGreaterThanOrEqual(head!.y + head!.height - 1);
+      // Clear of the pane its name and its rows stand in: over it on a phone, beside it at a desk.
+      const [face, pane] = await Promise.all([likeness.boundingBox(), page.locator('.world-body > .focus').boundingBox()]);
+      expect(face!.y + face!.height <= pane!.y + 1 || face!.x + face!.width <= pane!.x + 1).toBe(true);
       if (touch) { await likeness.tap(); } else { await likeness.click(); }
       await driver.settle();
       expect(await reached(page, (await driver.inspect()).mode)).toBe('talk');
@@ -89,8 +90,7 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('talk, from the resting scene', () =
     it(`F takes the lenses up from the keys at ${width}`, async () => {
       const { page, driver } = await begun(width, height, touch, true);
       await page.keyboard.press('f'); await driver.settle();
-      expect(await page.locator('.scene-rail.unfolded .opens-talk').evaluate(e => getComputedStyle(e).visibility))
-        .toBe('visible');
+      expect(await page.locator('.aside .scene-rail.unfolded .opens-talk').isVisible()).toBe(true);
       await page.close();
     }, 120000);
   }

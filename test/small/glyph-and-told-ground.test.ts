@@ -15,8 +15,10 @@ describe('what is drawn only where there is something', () => {
   it('a glyph draws no row diamond', () => {
     expect(Sheet.text('web/reader/reader.css')).toMatch(/\.act\.act-glyph::before \{ content: none; \}/);
   });
-  it('nothing told draws no ground', () => {
-    expect(Sheet.text('web/reader/rest.css'))
-      .toMatch(/\.told-col:not\(:has\(p, h1, h2, h3, li, figure, img\)\) \{\s*padding: 0; background: none; \}/);
+  it('nothing told draws no ground: the pane is the one ground of the place\'s words', () => {
+    const css = Sheet.text('web/reader/place.css');
+    expect(css.match(/background: var\(--ground\)/g)).toHaveLength(2);
+    expect(css).toMatch(/> \.focus \{[^}]*background: var\(--ground\)/);
+    expect(css).toMatch(/\.portrait \.pn \{[^}]*background: var\(--ground\)/);
   });
 });

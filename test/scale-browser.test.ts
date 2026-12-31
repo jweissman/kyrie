@@ -49,36 +49,30 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('the page in proportion', () => {
   afterAll(async () => { await browser?.close(); await rm(site, { recursive: true, force: true }); });
   const rows = '.choice-row, .way-in';
   // The resting scene at each size by one life, the screen turned between them (a world begun is most of a case's
-  // cost: three had been begun for one place), on the earned stage, its lenses unfolded behind their diamond.
-  it('the resting scene, its rows and its rail at 1280, 820 and 390', async () => {
+  // cost: three had been begun for one place), on the earned stage, its lenses taken up in the menu.
+  it('the resting scene, its rows and its menu at 1280, 820 and 390', async () => {
     const sizes = [[1280, 800], [820, 1180], [390, 844]] as const;
     const { page, driver } = await MonoBrowser.page(browser, { width: 1280, height: 800 }, { site, query: '?world=a1&origin=lost' });
     await page.waitForSelector('[data-mode="create"]', { timeout: 120000 });
     await SetOut.now(page); await driver.settle();
-    // The lenses are earned (OR-1245); folded, at rest, behind the diamond (OR-1084).
+    // The lenses are earned (OR-1245).
     await Rail.earn(page);
     for (const [width, height] of sizes) {
       const tablet = width === 820;
       await page.setViewportSize({ width, height });
       await page.evaluate(() => new Promise(r => requestAnimationFrame(() => setTimeout(r, 300))));
-      if (await page.locator('.scene-rail.unfolded').count()) { await page.click('[data-action="lenses"]'); }
-      await page.waitForSelector('.scene-rail:not(.unfolded) [data-action="lenses"]', { state: 'visible' });
       const led = await Targets.boxes(page, '.world-page .focus ol.led .choice-row');
       expect(led.length).toBeGreaterThan(0);
       expect(Targets.faults(led)).toEqual([]);
-      expect(Targets.faults(await Targets.boxes(page, '.scene-rail .rail-mark'))).toEqual([]);
-      await page.click('[data-action="lenses"]');
-      await page.waitForSelector('.scene-rail.unfolded .lenses-fold', { state: 'visible' });
-      const marks = await Targets.boxes(page, '.scene-rail .rail-mark');
+      for (const r of led) { expect(r.x).toBeGreaterThanOrEqual(0); expect(r.x + r.w).toBeLessThanOrEqual(width); }
+      // The lenses, the compass and the map are rows of the menu (OR-13798), as far apart as any.
+      await Rail.aside(page, true);
+      await Rail.unfold(page);
+      const marks = await Targets.boxes(page, '.aside .scene-rail .rail-mark');
       expect(marks.length).toBeGreaterThan(4);
       expect(Targets.faults(marks)).toEqual([]);
-      // Inside the screen, and clear of the rows: below them, or above them where the rail stands at the top of a
-      // phone's or an upright tablet's safe zone (OR-8197).
       for (const m of marks) { expect(m.x).toBeGreaterThanOrEqual(0); expect(m.x + m.w).toBeLessThanOrEqual(width); }
-      const rows = await Targets.boxes(page, '.world-page .focus ol.led .choice-row');
-      const lowest = Math.max(...rows.map(b => b.y + b.h)), highest = Math.min(...rows.map(b => b.y));
-      const top = Math.min(...marks.map(m => m.y)), foot = Math.max(...marks.map(m => m.y + m.h));
-      expect(top > lowest || foot < highest).toBe(true);
+      await Rail.aside(page, false);
       if (tablet) { expect(await Targets.size(page, '.setting > p')).toBeGreaterThanOrEqual(18); }
     }
     await page.close();

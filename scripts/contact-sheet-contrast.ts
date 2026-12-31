@@ -5,8 +5,8 @@ import type { Page } from 'playwright-core';
 // asked whether light text over the paintings holds WCAG AA, and the owner rules a scrim only where it is measured to
 // fail). ratio: the line's contrast, its 10th percentile over the pixels behind it (see SheetContrast.ratio); large:
 // 24 px and over, or bold at 18.66 px and over, held to 3:1, the rest to 4.5:1.
-// head: a line of a place's head (its name, where and when, its purse: .world-bar), which every page holds at AA
-// (OR-2485: SheetRatchet.heads).
+// head: a line of a place's head (its name: the pane's .place-name, or the map's .world-bar with where and when), which
+// every page holds at AA (OR-2485: SheetRatchet.heads).
 export interface ContrastLine { text: string; where: string; ratio: number; large: boolean; pass: boolean; head?: true }
 // heads: the lines of a place's head below AA.
 export interface PageContrast { lines: number; failing: number; worst: ContrastLine[]; heads?: ContrastLine[] }
@@ -105,7 +105,7 @@ export class SheetContrast {
         const top = st.pointerEvents === 'none' ? null : document.elementFromPoint(x + w / 2, y + h / 2);
         if (top && !el.contains(top) && !top.contains(el)) { continue; }
         out.push({ text: text.slice(0, 60), where, rect: [x, y, w, h], rgba: [m[0]!, m[1]!, m[2]!, alpha],
-          large: size >= 24 || (bold && size >= 18.66), head: !!el.closest('.world-bar') });
+          large: size >= 24 || (bold && size >= 18.66), head: !!el.closest('.world-bar, .place-name') });
       }
     }
     return out;

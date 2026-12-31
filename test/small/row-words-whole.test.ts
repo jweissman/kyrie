@@ -44,7 +44,9 @@ describe('a row\'s words', () => {
     expect(row.length).toBe(1);
     expect(row[0]!.body).toMatch(/min-height:\s*var\(--choice-h\)/);
     expect(row[0]!.body).toMatch(/flex-wrap:\s*nowrap/);
-    const label = rules.filter(r => /\.choice-row\.choice-row > \.row-label\s*$/.test(r.selector)
+    // But for the painted place's own rows (place.css), whose words go on to a second line where the engine's shortest
+    // do not fit one, and are never cut (OR-13798; test/small/place-pane).
+    const label = rules.filter(r => r.f !== 'place.css' && /\.choice-row\.choice-row > \.row-label\s*$/.test(r.selector)
       && /white-space/.test(r.body));
     expect(label.map(r => /white-space:\s*nowrap/.test(r.body))).toEqual([true]);
     // No width's rule lets them take a second line, nor makes a row's height room for one (a phone's had been 56 px).

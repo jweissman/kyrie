@@ -48,9 +48,7 @@ export class SheetRail {
     // Look opened over Yourself's page: one lens on, Look's mark pressed and Yourself's not (OR-9216); the diamond lit
     // by the pips of the lenses it folds (OR-9215).
     await cam.step('yourself-look', 'Look opened over Yourself: one lens on, the diamond by its lenses\' pips', async () => {
-      const look = page.locator('.scene-rail .rail-mark.opens-look').first();
-      if (!await look.isVisible()) { await page.locator('[data-action="lenses"]').first().click(); await d.settle(); }
-      if (await look.isVisible()) { await look.click(); await d.settle(); }
+      await Rail.open(page, 'look'); await d.settle();
     });
     await page.keyboard.press('Escape'); await d.settle();
     await SheetRail.yourself(page, d).catch(SheetHour.none);
@@ -74,14 +72,13 @@ export class SheetRail {
     });
     await page.close();
   }
-  // Yourself pressed, folded behind the diamond at rest or out on the rail (Rail).
+  // Yourself pressed, in the menu (Rail).
   private static async yourself(page: Page, d: MonoDriver): Promise<void> {
-    await Rail.click(page, `.scene-rail ${PlacePages.self}`); await d.settle();
+    await Rail.click(page, PlacePages.self); await d.settle();
   }
-  // The compass's mark pressed, where it stands; else the places lens's, as before the compass was a tool of its own.
+  // The compass's row pressed, where it stands.
   private static async compass(page: Page, d: MonoDriver): Promise<void> {
-    const mark = await page.locator('[data-action="compass"]').count() ? '[data-action="compass"]' : '.rail-mark.opens-go';
-    if (await page.locator(mark).count()) { await page.click(mark); }
+    if (await Rail.has(page, '.rail-mark.opens-go')) { await Rail.open(page, 'go'); }
     await d.settle();
   }
 }

@@ -1136,22 +1136,25 @@ Feature: Rows, lenses and the frame
 
   @OR-8196 @P1 @requirement
   Scenario: The resting scene's rows free on the painting, the telling in a black square
-    Spec: test/small/rows-free.test.ts
-    In: the resting scene's rows, and a phone's frame
-    Test: sets each row on a faint ground of its own, the painting between them
+    Spec: test/small/place-pane.test.ts
+    In: the painted place at rest
+    Test: is one pane on one ground, its painting undimmed
     Wanted: The place's head and the telling on solid ground, the panel no longer a box, the rows standing on the
       painting in their own space, each on a faint ground of its own at most. Acceptance: a contact sheet at 1280 and
       390 looked at, page by page, its contrast ratchet held | the owner, 11 December (asks/2026-12-11-resting-scene.md (archived: docs-decisions-2026-12-28))
-    Status: closed (12 Dec, rest-1219): the head and the telling on solid ground, the panel no box, each row on a faint ground of its own; the contact sheets at 1280 and 390, 4 lines below AA → 0
+    Status: closed (12 Dec, rest-1219): the head and the telling on solid ground, the panel no box, each row on a faint ground of its own; the contact sheets at 1280 and 390, 4 lines below AA → 0.
+      Superseded (31 Dec, OR-13798, DR-631): the name, the telling and the rows stand in one pane on one solid ground, and
+      the painting is free of all three; a row has no ground of its own until it is considered
     When: M22-beta, Game
 
   @OR-8197 @P1 @requirement
   Scenario: On a phone the rail on top with the game menu in it, the four rows pinned to the foot
-    Spec: test/small/rows-free.test.ts
-    In: the resting scene's rows, and a phone's frame
-    Test: puts a phone's rail at the top of the safe zone and the four at its foot
+    Spec: test/small/place-pane.test.ts
+    In: the painted place at rest
+    Test: stands its rows at the foot of the pane, inside the safe zone, what is told giving way before them
     Wanted: On a phone (390 by 844): the rail at the top of the page, the game menu (GAME) one of its marks rather than a hamburger of its own; the four rows pinned to the foot of the page inside the safe zone, the telling above them. Acceptance: a contact sheet at 390 looked at page by page, the safe-zone and contrast ratchets held, test/small four-rows guards green | the owner, 11 December (asks/2026-12-11-resting-scene.md (archived: docs-decisions-2026-12-28))
-    Status: closed (12 Dec, rest-1219): the rail at the top of the safe zone under the game's mark, the four at the zone's foot; the contact sheets at 390 and 820, 0 lines below AA. The game's mark joined into the rail as one control is the engine's, with OR-8198's rail
+    Status: closed (12 Dec, rest-1219): the rail at the top of the safe zone under the game's mark, the four at the zone's foot; the contact sheets at 390 and 820, 0 lines below AA. The game's mark joined into the rail as one control is the engine's, with OR-8198's rail.
+      Its rail is behind the game's mark since 31 Dec (OR-13798); the four are at the zone's foot still
     When: M22-beta, Game
 
   @OR-8198 @P1 @requirement
@@ -1292,7 +1295,7 @@ Feature: Rows, lenses and the frame
     Wanted: A resting scene with no narration drew the told column's black ground and padding with nothing in it, an empty box where words would go. Acceptance: with nothing told, the column has no ground and no padding, and the rows stand where it would have been; seen at 1280 | the owner's playtest, 13 December, morning (asks/2026-12-13-playtest-morning.md (archived: docs-decisions-2026-12-28))
     Spec: test/small/glyph-and-told-ground.test.ts
     In: what is drawn only where there is something
-    Test: nothing told draws no ground
+    Test: nothing told draws no ground: the pane is the one ground of the place's words
     Status: closed (13 Dec): the told column's ground and padding only where it holds words (rest.css, :has); seen in
       the built page at 1280, the oubliette's first page with its telling emptied: no box, the rows beside the head
     When: M22-beta, Game
@@ -2240,5 +2243,31 @@ Feature: Rows, lenses and the frame
       and the coin said only where they bear on a row; the painting seen the better for it; and a press as soon read as in
       the Spectrum | the owner, 30 December (asks/2026-12-30-learn-from-the-spectrum.md; DR-631)
     How: after OR-13797; three compositions drawn and looked at before one is built
-    Status: open (30 Dec)
+    Spec: test/small/place-pane.test.ts
+    In: the painted place at rest
+    Test: has three sizes of letter and no other
+    Test: says its name over what is told, and neither the day, the weather, the coin nor the food
+    Test: stands beside a row's words only what it costs, takes or risks, and leaves the rest to a second look
+    Test: never cuts a row's words: they go on to a second line
+    Test: holds a long telling to eight lines on a phone, read in its own room, the painting and the rows left standing
+    Status: closed (31 Dec, place-within-1230): the composition called "within". One pane stands in the painting, in the
+      menu's column at a desk and across the foot of an upright window, with its foot at one height: the name, what is told
+      and the rows, in three sizes of letter, on one ground. The painting is not dimmed. The lenses, the compass and the map
+      are rows of the menu, with the day, the weather, where the place stands, the food and the coin; their keys are as they
+      were. By the census (OR-13797) the painted place went from five boxes to two, from two columns to one, from five sizes
+      of letter to three and from six idle facts to none, at both sizes. The first row had been cut short on a painted phone
+      ("Set out to ask Owain how many head c…"): it is now whole, on two lines. A telling longer than eight lines on a phone
+      is read in its own room, the newest first in view, with a sign that it goes on
+    When: M22-beta, Game
+
+  @OR-13761 @P2 @requirement
+  Scenario: A fight has fewer places to look, in every dress
+    Wanted: A fight has the most to look at of any page. In the Spectrum it has ten boxes at a desk and nine on a phone, and
+      six facts said twice; painted, seven and nine, with two said twice at a desk and seven on a phone (whom each foe is
+      about to strike, and for how much, once in the order of the turns and once under the foe). On a phone it comes to be
+      read 1.1 seconds after the press. Acceptance: each fact of a fight said once; the boxes and the facts said twice lower
+      in both dresses at both sizes, by looks-census, and their ratchets with them; the foes still the picture of a fight |
+      the count of OR-13797, 31 December (DR-631; asks/2026-12-30-learn-from-the-spectrum.md)
+    How: looks-census --list names each box and each fact said twice
+    Status: open (31 Dec)
     When: M22-beta, Game

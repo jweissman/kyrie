@@ -6,6 +6,7 @@ import { join } from 'node:path';
 import type { Page } from 'playwright-core';
 import { SiteBuild } from '../src/cli/site-build';
 import { MonoBrowser } from './support/mono-browser';
+import { Rail } from './support/rail';
 import type { MonoDriver } from './support/mono-driver';
 
 // The reader as a player meets it: an answer the moment the company sets out, what someone says told once and where
@@ -149,15 +150,13 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('the reader', () => {
     expect(await page.locator('.sheet').count()).toBe(0);
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
     // A reload carries on where the company stands.
-    const [place, clock] = [(await d.inspect()).place?.id, await page.textContent('[data-id="clock"] .at')];
+    const [place, clock] = [(await d.inspect()).place?.id, (await Rail.hour(page)).hour];
     // A campaign named in the address takes up its own kept game at once (OR-8618); else Continue.
     await page.reload();
     await page.waitForSelector('[data-action="continue"], [data-mode="explore"]', { timeout: 60000 });
     if (await page.locator('[data-action="continue"]').count()) { await d.click('[data-action="continue"]'); }
     await page.waitForSelector('[data-mode="explore"]');
-    expect([(await d.inspect()).place?.id, await page.textContent('[data-id="clock"] .at')]).toEqual([place, clock]);
-    // Taken up again, the hour is news, and said (the doctrine: said where it is news, not under every act).
-    expect(await page.locator('[data-id="clock"] .hour:not(.stale)').count()).toBe(1);
+    expect([(await d.inspect()).place?.id, (await Rail.hour(page)).hour]).toEqual([place, clock]);
     expect(errors).toEqual([]);
     await page.close();
   }, 300000);

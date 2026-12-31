@@ -1,4 +1,6 @@
 import { describe, expect, it } from 'bun:test';
+import { createElement } from 'react';
+import { renderToStaticMarkup } from 'react-dom/server';
 import { Tiny } from '../support/tiny';
 import type { Witness } from '../../src/presentation/attest';
 import { Fold } from '../../src/presentation/fold';
@@ -10,6 +12,7 @@ import { TerminalPlace } from '../../src/cli/terminal-place';
 import type { Frame } from '../../src/creation/protocol';
 import { MenuCensus } from '../support/menu-census';
 import { RailMarks } from '../../src/frame/rail-marks';
+import { SceneRail } from '../../web/reader/stage/scene-rail';
 import { PlayerView } from '../../src/presentation/player-view';
 
 // Re-pinned on purpose (OR-8724; the owner, 18 December: "There should be no 'back' icon in the rail"): the way
@@ -74,9 +77,10 @@ describe('the way back and the person lens', () => {
     for (let n = 0; n < self; n++) {
       expect(asked(framed, n).rows.map(r => r.command)).not.toContain('view:hero');
     }
-    // The page: the way back the × in its corner, never among the rows nor on the rail; the person lens on the rail,
-    // never among the rows. The first page has none, having nothing to go back to.
-    const html = drawn(framed, 1), rail = /<nav[^>]*scene-rail[\s\S]*?<\/nav>/.exec(html)?.[0] ?? '';
+    // The page: the way back the × in its corner, never among the rows nor on the rail; the person lens on the rail (in
+    // the menu, OR-13798), never among the rows. The first page has none, having nothing to go back to.
+    const html = drawn(framed, 1), turned = { ...framed, question: MenuTree.question(framed, { kind: 'place', page: 1 }) };
+    const rail = renderToStaticMarkup(createElement(SceneRail.View, { app: MenuCensus.app(turned as Frame) }));
     const cross = /data-control="page-away" data-action="place:back"/;
     expect([html, drawn(framed, 0)].map(x => cross.test(x))).toEqual([true, false]);
     expect(menu(html)).not.toMatch(/place:back/);

@@ -99,7 +99,6 @@ const rows: Record<string, string[]> = {
   // Options: the engine's page, every row by its own id (OpeningPages.options, OR-382).
   'web/reader/options-page.tsx': ['action'],
   'web/reader/stage/at-hand.tsx': ['pick'],
-  'web/reader/stage/attention.tsx': ['pick', 'lens-page'],
   // The end of a life: the engine's page, every row by its own id (EndingPage, OR-2416).
   'web/reader/stage/book-stage.tsx': ['action'],
   'web/reader/stage/fight-moves.tsx': ['attack', 'engage', 'panel', 'whom', 'move'],

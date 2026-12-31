@@ -9,8 +9,8 @@ import { SkyOpen } from '../../web/reader/stage/sky-open';
 // The page draws the sky instrument the engine opens (OR-9700): lying back to watch the sky opens it for the next frame
 // (Instrument.open, Fun Friday, 24 December), and the terminal said it whatever its mode while the page drew nothing.
 // Now the page draws it where the engine's frame says it is open, and nowhere else: Imbar's sky as the scene's surface
-// in place of the painting, the moon by the engine's age of it (Instrument.phase), and its reading in the head, the
-// sign's emblem only for one who reads the stars; put away by the next act. A field on the fifth of Haysel at dusk.
+// in place of the painting, the moon by the engine's age of it (Instrument.phase), and its reading over what is told,
+// the sign's emblem only for one who reads the stars; put away by the next act. A field on the fifth of Haysel at dusk.
 const field = `
   Place field "the stubble field" is room outdoors.
   Company party "You" of 1 at field.`;
@@ -19,7 +19,8 @@ const at = (calling: string) => Tiny.start(field, { horizon: ['probing'],
 const drawn = (t: Tiny) => ({
   surface: renderToStaticMarkup(createElement(SceneSurface.View,
     { screen: t.screen, instruments: t.leaf.instruments })),
-  sense: renderToStaticMarkup(createElement(SkySense.View, { instruments: t.leaf.instruments })) });
+  sense: [true, false].map(open => renderToStaticMarkup(
+    createElement(SkySense.View, { instruments: t.leaf.instruments, open }))).join('') });
 const sky = (t: Tiny) => t.leaf.instruments?.find(i => i.id === 'sky');
 
 describe('the sky instrument, opened', () => {
