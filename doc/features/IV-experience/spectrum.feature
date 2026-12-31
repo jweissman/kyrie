@@ -1151,3 +1151,23 @@ Feature: The Spectrum: the player descaled, a rendering option
       page's hold as it is | the same list, 30 December (DR-631)
     Status: open (30 Dec)
     When: M22-beta, Game
+
+  Scenario: says the hour in its console line in play, and never what kind of page it is
+    Spec: test/features/interface/spectrum-frame.pin.test.ts
+    In: Interface › The Spectrum's frame
+    Test: says the hour in its console line in play, and never what kind of page it is
+
+  Scenario: says Escape only where nothing on the page is pressed to go back
+    Spec: test/features/interface/spectrum-keys-line.pin.test.ts
+    In: Interface › The Spectrum's keys said whole
+    Test: says Escape only where nothing on the page is pressed to go back
+
+  Scenario: tells a sitter by their own light and dark, whether they are dark or pale
+    Spec: test/features/interface/spectrum-foe-card.pin.test.ts
+    In: Interface › The Spectrum's foes
+    Test: tells a sitter by their own light and dark, whether they are dark or pale
+
+  Scenario: says what a foe is under in the lines there are, whole
+    Spec: test/features/interface/spectrum-foe-card.pin.test.ts
+    In: Interface › The Spectrum's foes
+    Test: says what a foe is under in the lines there are, whole
