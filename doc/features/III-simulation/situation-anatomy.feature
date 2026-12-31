@@ -355,6 +355,22 @@ Feature: Situations of participants, circumstances, interests, tensions and ways
       its warning, in the dark, or with somebody down; and once he is dead or has nothing more to ask, there is no such row
     When: M22-beta, Game
 
+  @OR-13859 @P1 @defect
+  Scenario: Somebody dying is said to be, and every answer to them has a row
+    Wanted: "Simkin, who came down after you, is here" was all that the page said of him once a candle was lit, and while he
+      waited on an answer two ways out had places among the four, with "Carry Simkin to the foot of the steps" a page off
+      | the scene as a player reads it, on s1's ranger, 31 December (OR-13857); both asked for by the lead the same day
+    Spec: test/came-after.test.ts
+    In: somebody who came after the company
+    Test: is past mending, and said to be so at the first sight of him; nothing the page offers is a rescue
+    Test: gone by, dies alone; and where nobody is told, whoever kept his supper goes down and finds him
+    Status: closed (31 Dec, dark-1231): a story says of anybody past mending how they lie (dying, data/rules/bonds.kyr), and
+      the page tells it of them wherever they are seen, first of whoever is there. While they wait on an answer the four are
+      the answers, three at the most, and the ways, the aim's with them, behind the fourth (FourSeats.dying, Offers.last);
+      not where a danger is, which is met first. Whoever goes out by a way without an answer has left him, and is told
+      that he said something as they went
+    When: M22-beta, Game
+
   @OR-13899 @P2 @defect
   Scenario: One of two promises between the same two people is let go, and the other stands
     Wanted: `letsOff` is said of two people and not of a promise (data/rules/bonds.kyr), so that whoever is let off once is let off

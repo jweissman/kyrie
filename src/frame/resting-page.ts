@@ -42,7 +42,20 @@ export class RestingPage {
       .map(o => ThingAsked.rows(this.frame, this.menu, RestingPage.chosen(this.frame, this.all, o), o.command)));
   }
   // The way the company came, which takes the fourth place (OR-8724), once, whatever else leads that way (WayBack).
-  get came(): Choice | undefined { return this.once('came', () => WayBack.of(this.frame, this.menu)); }
+  // None while somebody dying waits on an answer: it is behind the one row of the ways then (FourSeats.dying).
+  get came(): Choice | undefined {
+    return this.once('came', () => (this.owed.length ? undefined : WayBack.of(this.frame, this.menu)));
+  }
+  // The answers to whoever is dying here and waits on one, a row each (Glance.owed); none where something here means
+  // the company harm, which is met first.
+  get owed(): Choice[] {
+    return this.once('owed', () => {
+      const { glance } = this.frame.leaf;
+      if (glance?.acts.some(a => a.why === 'danger')) { return []; }
+      return (glance?.owed ?? []).flatMap(o => this.all.find(c => c.command === o && !c.disabled) ?? [])
+        .map(c => (c.alone ? { ...c, label: c.alone } : c));
+    });
+  }
   get room(): number { return RestingPage.most - this.reserved - (this.came ? 1 : 0); }
   // Whether every lens is out (OR-8629; the diamond stands where two or more are offered, OR-8296): then the four are
   // all the first page holds, no page turned on from it (doc/design/menu-items.md rule 4, "The default view has no

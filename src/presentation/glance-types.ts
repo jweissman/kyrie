@@ -217,6 +217,8 @@ export interface Glance {
   begun?: string[];
   // The acts of the place that would open a way from here that is barred (WayBars.frees), by their commands.
   works?: string[];
+  // The answers to whoever is dying here and waits on one, by their commands (TargetRow.dying).
+  owed?: string[];
   // Places left twice having done nothing there, with nothing new since (see CompanyRecall.idle): a way to one has
   // nothing new to give for now, and is drawn dim, though it can be taken (and is lit again when anything changes).
   idle?: string[];

@@ -25,8 +25,9 @@ export class Departures {
   static of<T extends Listed>(at: Read, lists: T): T {
     const offered = ['destinations', 'roads', 'around'] as const;
     const all = [...offered, 'mapped' as const].flatMap(k => lists[k] ?? []);
+    const open = all.length ? this.open(at) : new Set<string>();
     const shut = new Map<string, Going>(all.flatMap(d => {
-      const why = this.why(at, d);
+      const why = this.why(at, d, open);
       return why ? [[d.id, { ...d, shut: why }] as const] : [];
     }));
     if (!shut.size) { return lists; }
@@ -39,9 +40,9 @@ export class Departures {
   }
   // Why a journey cannot be begun, by the way it would be laid as it sets out (JourneyLaid), asked only of one whose
   // first stop no way open now comes to.
-  private static why(at: Read, d: Going): string | undefined {
+  private static why(at: Read, d: Going, open: ReadonlySet<string>): string | undefined {
     const first = d.stops?.[0];
-    if (!first || this.open(at).has(first)) { return undefined; }
+    if (!first || open.has(first)) { return undefined; }
     const leg = JourneyLaid.of(at, d.id)?.legs[0];
     return leg && this.bars(at, leg);
   }

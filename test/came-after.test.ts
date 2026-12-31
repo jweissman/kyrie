@@ -1,5 +1,8 @@
 import { describe, expect, it } from 'bun:test';
 import { GraveTable } from './support/grave-table';
+import { MenuTree } from '../src/frame/menu-tree';
+import type { PlaceAsked } from '../src/frame/place-question';
+import { WaysRow } from '../src/frame/ways-row';
 import { Knowing } from '../src/presentation/knowing';
 import type { Tiny } from './support/tiny';
 
@@ -9,6 +12,7 @@ import type { Tiny } from './support/tiny';
 const stage = `Stage u "what waits under the church" of came-after at v_crypt_vault {
   floor bound to v_crypt. neighbour bound to v_smith. }`;
 const has = (t: Tiny, relation: string, ...of: string[]) => t.journey.holds(relation, ...of);
+const here = (t: Tiny) => (t.leaf.presence ?? []).join(' ');
 const dead = (t: Tiny) => has(t, 'tu__gone', 'tu__boy') && t.where('tu__boy') === undefined;
 const down = async (calling = 'warrior'): Promise<Tiny> => {
   const t = await GraveTable.start(stage, { callings: [calling] });
@@ -23,6 +27,14 @@ const seen = async (t: Tiny, nights = 1): Promise<string> => {
   return t.journey.seen();
 };
 
+// The page as every client has it: the place's own rows, or those that one of them asks for.
+class Asked {
+  static place(t: Tiny, asking?: string): PlaceAsked {
+    const framed = MenuTree.framed({ entries: [], screen: t.screen, leaf: t.leaf } as never);
+    return MenuTree.question(framed, { kind: 'place', ...asking ? { asking } : {} }).place!;
+  }
+}
+
 describe('somebody who came after the company', () => {
   it('is past mending, and said to be so at the first sight of him; nothing the page offers is a rescue', async () => {
     for (const calling of ['warrior', 'cleric']) {
@@ -31,7 +43,17 @@ describe('somebody who came after the company', () => {
       const his = () => t.campaign.offered().map(o => o.id).filter(id => id.includes('tu__')).map(id => id.split('(')[0]).sort();
       expect(his()).toEqual(['talk_to', 'tu__asks']);
       expect(GraveTable.rows(t)).toEqual(expect.arrayContaining(['To the ledge', 'Out to the church']));
+      if (t.journey.offers('Light a candle')) { await t.play('Light a candle'); }
+      // Said of him for as long as he is there, after the first sight of him too (bonds.kyr's dying).
+      expect(here(t)).toContain('lies here under a stone of the broken wall, and has not long.');
       await t.play('Sit down by');
+      // While he waits on an answer every one has a row, and the ways are behind the fourth.
+      const four = Asked.place(t);
+      expect(four.rows.map(r => r.label.replace(/^(Leave|Stay with|Carry) \S+/, '$1'))).toEqual(expect.arrayContaining(
+        ['Leave a light, and go on', 'Stay with until it is over', 'Carry to the foot of the steps, to die in the air',
+          'More ways…']));
+      expect([four.rows.length, four.rows.at(-1)!.label]).toEqual([4, 'More ways…']);
+      expect(Asked.place(t, WaysRow.id).rows.map(r => r.label)).toEqual(expect.arrayContaining(['To the bone-house']));
       // No jest, and no word of praise (bonds.kyr's noWords).
       expect(his()).toEqual(['take_leave', 'tu__asks_again', 'tu__carries_him', 'tu__goes_on', 'tu__stays']);
       expect(t.campaign.offered().map(o => o.id).some(id => id.startsWith('go(') && id.includes('t__deep'))).toBe(true);
@@ -67,7 +89,9 @@ describe('somebody who came after the company', () => {
   });
   it('gone by, dies alone; and where nobody is told, whoever kept his supper goes down and finds him', async () => {
     const t = await down();
-    await t.play('ledge', 'vault');
+    await t.play('ledge');
+    expect(t.journey.latest).toContain('you are too far off to hear what it was');
+    await t.play('vault');
     expect(dead(t)).toBe(true);
     await t.play(...GraveTable.up, ...asked, 'Say that you have not seen him');
     expect(await seen(t, 3)).toContain('The dust round it is gone, where somebody kneels');

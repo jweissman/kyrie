@@ -65,7 +65,12 @@ Module world_bonds "Standing with people, and what each of them values" {
   // Offered once it is weighed for them (word_ready): somebody who speaks to the company as a watch ends, by a rule after
   // these, is weighed in the next, and a word to them pressed at once had had no difficulty at all.
   // Nobody is praised or jested with whose author says that it is no time for it: one who is dying, or no living person.
-  Relation noWords(group).
+  Relation noWords(group) private.
+  // Hurt past mending, and still to be spoken with: the fact says how they lie ("under a stone of the broken wall"). The
+  // page says so of them for as long as they are there, has a row for every answer to what they ask, and praises or
+  // jests with them no more than with anybody who has no words for it.
+  Relation dying(group, fact).
+  Rule dying_quiet when dying(?p, ?how) and not noWords(?p) { Assert noWords(?p). }
   Query takesWord(p: group, c: group) means addressed(p, c) and not noWords(p) and wordWeighed(p) and wordHeard(p) < day(clock) and standingWith(p, c) < 3
     and peaceable(p) and not hostile(p, c) and not threatened(c).
   Rule word_weighed when addressed(?p, ?c) and company(?c) and heardBy(?d, ?f) and toBeat(?d) != 16 - grade(?p, ?f)

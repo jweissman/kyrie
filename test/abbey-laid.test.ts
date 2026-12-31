@@ -80,8 +80,8 @@ describe('an abbey that a country lays', () => {
     expect(at()).toBe(raised.rooms.get('gate')!);
     expect(Laid.sheet(s)?.plan.rooms.map(r => r.id)).toContain(at());
     // Rooms that are told apart by a number alone are of a kind on its plan (OR-13882).
-    expect(Laid.sheet(s)!.alike![raised.rooms.get(record.rooms.find(r => r.name === 'the first cloister walk')!.id)!])
-      .toEqual({ one: 'the cloister walk', many: 'the cloister walks' });
+    const first = record.rooms.find(r => r.name.startsWith('the first '))!, one = first.name.replace(' first', '');
+    expect(Laid.sheet(s)!.alike![raised.rooms.get(first.id)!]).toEqual({ one, many: `${one}s` });
     await j.play('Talk to', 'what there is to see');
     for (const room of [...Laid.through(record, 'gate', 'church'), 'crypt']) {
       await j.play(`To ${name(room)}`);

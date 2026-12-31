@@ -110,7 +110,8 @@ export class DressVerdicts {
   static readonly glance = new ToldFields<Glance>().all({
     both: ['came', 'sight', 'life', 'contents', 'changed', 'acts', 'back', 'spent', 'idle', 'aim', 'continuance', 'goal',
       'next', 'need', 'rail'],
-    'engine: what the rows, their marks and the telling are made of': ['arrival', 'asks', 'ways', 'onward', 'begun', 'works', 'sensed',
+    'engine: what the rows, their marks and the telling are made of': ['arrival', 'asks', 'ways', 'onward', 'begun', 'works',
+      'owed', 'sensed',
       'aimed', 'following', 'pointed', 'lead', 'lenses', 'enclosed', 'stood', 'still', 'leads', 'after', 'offer', 'why', 'recourses', 'turn',
       'grounds', 'legs', 'unjustified'],
     'painted only: a likeness of who is here; the Spectrum says who (the setting\'s roll)': ['likenesses'],

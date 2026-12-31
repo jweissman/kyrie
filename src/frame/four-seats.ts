@@ -8,6 +8,7 @@ import { Pulled } from './pulled';
 import type { Page } from './question-pages';
 import type { RestingPage } from './resting-page';
 import { WayBack } from './way-back';
+import { WaysRow } from './ways-row';
 
 // The page's rows as the passes leave them: the four, those put off them, the rest, how many of the four stand as the
 // offer has them (Laid); what is given to a danger here, which gives its place to nothing (held), and the pages its
@@ -19,7 +20,7 @@ export interface Seats extends Laid { held: Choice[]; danger: Page[]; ways: Choi
 // One rule of who sits: its name, and the seats as it leaves them, given them as the last left them.
 export interface SeatPass { readonly name: string; of(at: Seats, page: RestingPage): Seats }
 type PassName = 'came' | 'apart' | 'beside' | 'cut' | 'gilt' | 'begun' | 'next' | 'out' | 'danger' | 'prized'
-  | 'works' | 'onward' | 'leaves' | 'gathered' | 'turned';
+  | 'works' | 'onward' | 'leaves' | 'gathered' | 'turned' | 'dying';
 
 // Which rows have the resting page's four places, by one rule after another over the engine's offer (DR-429). Each
 // knows what it seats and what never gives way to it, and nothing of the others; a new claim on the four is a name in
@@ -30,9 +31,10 @@ export class FourSeats {
   // later claim over an earlier one's: the aim's step, an act begun here, what pulls next, the way out, then a danger
   // here, a prize seen here, the act that opens a way from here, and each way on, which counts what is left; then,
   // where after all of them no row leaves the place, one that does; then, when what is past them is known, what a
-  // place of more rows than two pages hold gathers; and last a place for the turn to what is past them.
+  // place of more rows than two pages hold gathers; then a place for the turn to what is past them; and over all
+  // of it, the answers to somebody dying here.
   static readonly passes: readonly SeatPass[] = this.named('came', 'apart', 'beside', 'cut', 'gilt', 'begun', 'next',
-    'out', 'danger', 'prized', 'works', 'onward', 'leaves', 'gathered', 'turned');
+    'out', 'danger', 'prized', 'works', 'onward', 'leaves', 'gathered', 'turned', 'dying');
   static of(page: RestingPage): Seats {
     const four = page.led.map(r => r[0]!);
     return this.passes.reduce<Seats>((at, pass) => pass.of(at, page),
@@ -161,6 +163,22 @@ export class FourSeats {
   static gathered(at: Seats, page: RestingPage): Seats { return Gathering.of(page, at); }
   // A place among the four for the turn to the rest, which the ways give (Gathering.turned).
   static turned(at: Seats, page: RestingPage): Seats { return Gathering.turned(page, at); }
+  // Whoever is dying here and waits on an answer has every answer to them on the page, and the ways are behind the
+  // fourth row, the aim's with them: one of three had been a page off, and two ways out before it. The ways are
+  // had at a press, and what else there is here a page on.
+  static dying(at: Seats, page: RestingPage): Seats {
+    const owed = page.owed.slice(0, page.room - 1);
+    if (!owed.length) { return at; }
+    const { [WaysRow.id]: behind = [], ...asks } = at.asks, not = new Set([...owed.map(c => c.command), undefined]);
+    const four = at.four.filter(c => c.id !== WaysRow.id && !not.has(c.command));
+    const rest = [...four, ...behind, ...at.ways, ...at.bumped, ...at.kept].filter(c => !not.has(c.command));
+    const ways = WaysRow.once(rest.filter(c => page.leaves(c) && !c.command!.startsWith('focus:')));
+    const row = ways.length < WaysRow.fewest ? ways : [WaysRow.row(ways)], off = new Set([...owed, ...ways]);
+    return { four: [...owed, ...row], promoted: 0, held: owed, danger: [], ways: [],
+      bumped: [...four.filter(c => !off.has(c)), ...at.bumped.filter(c => !off.has(c))],
+      kept: at.kept.filter(c => !off.has(c) && !not.has(c.command)),
+      asks: ways.length < WaysRow.fewest ? asks : { ...asks, [WaysRow.id]: ways } };
+  }
   private static named(...names: PassName[]): SeatPass[] {
     return names.map(name => ({ name, of: this[name].bind(this) }));
   }

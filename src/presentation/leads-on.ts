@@ -101,12 +101,17 @@ export class LeadsOn {
   }
   // What the company has begun here and not done with (Acts.begun): the question gives it the first row (FourSeats). A
   // try at it that failed had put it off the page, behind the waits (OR-13284). And what would open a way from here
-  // that something bars (WayBars.frees), which has a row there too.
-  static begun(campaign: CampaignView, screen: Screen): Pick<Glance, 'begun' | 'works'> {
+  // that something bars (WayBars.frees), which has a row there too. And every answer to one who is dying here, who will
+  // not be there to be answered later (FourSeats.dying).
+  static begun(campaign: CampaignView, screen: Screen): Pick<Glance, 'begun' | 'works' | 'owed'> {
     if (Engaged.holds(screen)) { return {}; }
     const begun = this.offered(campaign, o => Acts.begun(campaign, o));
     const works = this.offered(campaign, o => WayBars.frees(campaign, screen.place.id, o));
-    return { ...begun.length ? { begun } : {}, ...works.length ? { works } : {} };
+    const last = new Set(screen.people.filter(p => p.dying).map(p => p.id));
+    // By either name a row may do it by: each is said to one person, so that its schema is no other act's.
+    const owed = last.size ? PlayerRevision.of(campaign).offered.filter(o => !!o.answers && last.has(o.speaker ?? ''))
+      .flatMap(o => [o.id, ...o.schema ? [o.schema] : []]) : [];
+    return { ...begun.length ? { begun } : {}, ...works.length ? { works } : {}, ...owed.length ? { owed } : {} };
   }
   // The acts offered that are so, by the command each one's row has: an act that asks for nobody and nothing but the
   // company is said by its name alone.

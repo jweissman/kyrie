@@ -104,6 +104,11 @@ export class CampaignReading {
   static role(campaign: CampaignView, id: string): string | undefined {
     return campaign.world.relates('roleOf') ? Roles.of(campaign.world.one('roleOf', id)) : undefined;
   }
+  // One hurt past mending, whom the company can still speak with: how they lie, as their story says it (bonds.kyr).
+  static dying({ world }: CampaignView, who: string): { dying?: string } {
+    const how = world.relates('dying') ? world.related('dying', who)[0]?.args[1] : undefined;
+    return how ? { dying: ObservationText.label(world, how) } : {};
+  }
   // A member's pronouns as the world gives them: their own; the ones they had before they joined (joinedAs); or the
   // company's, for whoever began it, as creation says the hero's of it (VoiceContext.pronoun). With Aled or Wenna
   // along, "she, her" had been "they" on the hero's own sheet (careful-reader-v3-8, #44, #45, #90: OR-10879).
