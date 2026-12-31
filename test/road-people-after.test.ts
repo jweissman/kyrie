@@ -12,7 +12,7 @@ import type { Frame } from '../src/creation/protocol';
 // page, at the inn by the fire, and over her own talk). Each meeting of data/origins/prologue.kyrt, answered in every
 // way it offers, whoever is come to the inn after it.
 class Road {
-  static readonly sections = OriginPrologue.template.sections.filter(s => s.group !== 'base');
+  static readonly sections = OriginPrologue.template.sections.filter(s => s.group === 'road');
   // The meeting alone, between a road and an inn.
   static async start(section: KyrSection) {
     const base = OriginPrologue.template.sections.filter(s => s.group === 'base');
