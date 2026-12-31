@@ -1,7 +1,6 @@
 import { describe, expect, it } from 'bun:test';
 import { Lanes, type Ran, type Stands } from '../../scripts/health/lanes';
-import type { Gate } from '../../scripts/health/page';
-import { HealthScreen, type NightState, type State } from '../../scripts/health/screen';
+import { HealthScreen, type Condition, type NightState, type State } from '../../scripts/health/screen';
 import type { Row } from '../../scripts/register-tickets';
 import type { NightRead } from '../../scripts/stats/night-reads';
 import { Weeks } from '../../scripts/stats/weeks';
@@ -9,15 +8,15 @@ import { Weeks } from '../../scripts/stats/weeks';
 // The state of things (scripts/support health; OR-14102), over given readings: no network, no register.
 const now = new Date('2026-12-31T17:00:00Z');
 type Criterion = [name: string, reading: string, target: string, met: boolean];
-const gate = (id: string, met: boolean, ...criteria: Criterion[]): Gate => ({ id, name: `Exit ${id}`, track: '', source: '',
-  met, readiness: null, criteria: criteria.map(([name, reading, target, ok]) =>
-    ({ name, reading, target, met: ok, blockers: [] })) });
+const condition = (n: number, met: boolean, ...criteria: Criterion[]): Condition => ({ n, met,
+  criteria: criteria.map(([name, reading, target, ok]) => ({ name, reading, target, met: ok, blockers: [] })) });
 const night: NightState = { ok: false, at: '2026-12-31T08:00:00Z', jobs: 43, red: 23, behind: 111, unread: [], rows: [],
   nobody: ['led lives'], mended: ['the suite (1 of 16)'], again: { at: '2026-12-31T14:00:00Z', jobs: 32, red: 5 } };
 const state: State = { now, main: { ok: true, at: '2026-12-31T16:48:00Z' }, play: { up: false, said: 'is down' }, night,
-  beta: { at: '2026-12-31T08:38:00Z', gates: [gate('exit-1', true, ['P0 and P1 defects', '0 of 347', '0', true]),
-    gate('exit-3', false, ['Median decision, act', '20 ms', '< 15 ms', false],
-      ['New life to first frame (headless ms)', '4.35 s to 4.43 s', '< 1 s', false], ['settled', '222 ms', '< 300 ms', true]), gate('exit-4', false)] },
+  beta: [condition(1, true, ['P0 and P1 defects', '0 of 347', '0', true]),
+    condition(3, false, ['Median decision, act', '20 ms', '< 15 ms', false],
+      ['New life to first frame (headless ms)', '4.35 s to 4.43 s', '< 1 s', false], ['settled', '222 ms', '< 300 ms', true]),
+    condition(4, false)],
   plays: { runs: 37, scored: [66] },
   week: { better: ['a decision takes 20 ms, from 27 ms'], worse: [] },
   defects: { before: 362, opened: 12, closed: 20, left: 354 }, work: ['World: Buildings of great size (OR-1)'],
@@ -42,13 +41,18 @@ describe('the state of things on one screen', () => {
       'Further: scripts/support health speed | night | plays | --all']);
   });
   it('says what could not be read, and how old an answer is that is not of now', () => {
-    const lines = HealthScreen.lines({ now, asked: '2026-12-31T14:00:00Z', work: [], yours: [],
+    const lines = HealthScreen.lines({ now, asked: '2026-12-31T14:00:00Z', work: [], yours: [], beta: [],
       urgent: { defects: 0, wanted: 0 } });
     expect(lines[0]).toBe('NOT YET  NOW    GitHub does not answer; this is as it stood 3 hours ago');
     for (const what of ['Main\'s last check', 'Last night', 'The play server']) {
       expect(lines.join('\n')).toContain(`${what} could not be read`);
     }
     expect(lines.join('\n')).not.toMatch(/\b(OK|RED)\b/);
+  });
+  it('says how many urgent defects stand in the first hour, and the first of them in its own words', () => {
+    const beta = [condition(1, false, ['P0 and P1 defects', '4 (0 P0) of 351 declared', '0', false])];
+    expect(HealthScreen.lines({ ...state, beta, slice: 'Flee is a flight (OR-1)' })).toContain('NOT YET  BETA   0 of 1 met. '
+      + 'Urgent defects in the first hour: 4 open, first: Flee is a flight (OR-1)');
   });
   it('gives the lanes nobody has two lines at the most, and says how many more there are', () => {
     const nobody = Array.from({ length: 30 }, (_, i) => `a lane of some length ${i}`);

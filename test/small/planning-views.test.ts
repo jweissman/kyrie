@@ -24,6 +24,14 @@ describe('the planning views', () => {
     expect(PlanningViews.faults(plan(['A-1'], { 'A-3': ' ' }), rows)).toEqual([
       'A-2 is a live P0 and neither in the slice nor said to be outside it', 'A-3 is outside the slice with no reason']);
   });
+  it('count a defect that a feature file holds as they count the buglist\'s, and a wanted thing beside them', () => {
+    const filed = (id: string, kind: Row['kind']): Row => ({ ...row(id), kind, wanted: 'a feature file' });
+    const rows = new Map([filed('A-1', 'defect'), filed('A-2', 'requirement'), filed('A-3', 'defect')].map(r => [r.id, r]));
+    const said = PlanningViews.said(plan(['A-1', 'A-2'], {}), rows);
+    expect(said[1]).toBe('slice (since 2026-11-20): 1 / 1 P0/P1 rows live');
+    expect(PlanningViews.faults(plan(['A-1', 'A-2'], {}), rows)).toEqual([
+      'A-3 is a live P1 and neither in the slice nor said to be outside it']);
+  });
   it('keep a closed member in the count, so the gate reads live over declared', () => {
     const rows = new Map([row('A-1'), row('A-2', 'P1', 'closed')].map(r => [r.id, r]));
     expect(PlanningViews.said(plan(['A-1', 'A-2'], {}), rows)[1]).toBe('slice (since 2026-11-20): 1 / 2 P0/P1 rows live');

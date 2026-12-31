@@ -1,4 +1,5 @@
 import { Calendar } from '../calendar';
+import { PlanningViews } from '../planning-views';
 import type { Row } from '../register-tickets';
 import type { Red, RedJob } from './reds';
 
@@ -53,7 +54,7 @@ export class Lanes {
   // row that has it.
   static fate(rows: readonly Row[], day: string, lane: Stands, red: Red): Fate {
     const open = rows.filter(r => r.readiness), row = open.find(r => this.answers(r, lane.name, red.what))
-      ?? open.find(r => (!r.wanted || r.kind === 'defect') && this.names(r, red) && this.dated(r, day));
+      ?? open.find(r => PlanningViews.defect(r) && this.names(r, red) && this.dated(r, day));
     if (row) { return { fate: 'row', row }; }
     const said = lane.run.since.join('\n'), spec = this.spec(red);
     const mended = !!spec?.includes('-') && this.words(said).includes(this.words(spec))

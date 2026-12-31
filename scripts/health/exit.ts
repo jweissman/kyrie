@@ -68,7 +68,7 @@ export class MissionExit {
   static blocked(c: Criterion, blockers: string[]): Criterion { return { ...c, blockers }; }
   static gate(): Condition {
     const p = PlanningViews.planning(), rows = PlanningViews.rows();
-    const members = p.slice.members.map(id => rows.get(id)).filter((r): r is Row => !!r && !r.wanted);
+    const members = p.slice.members.map(id => rows.get(id)).filter((r): r is Row => PlanningViews.defect(r));
     const open = members.filter(r => PlanningViews.live(r) && PlanningViews.gate.includes(r.pri));
     const p0 = open.filter(r => r.pri === 'P0');
     return { n: 1, name: 'Defect gate', implemented: true, proved: open.length === 0, cold: null, human: null,

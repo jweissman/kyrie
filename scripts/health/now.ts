@@ -10,16 +10,15 @@ import { SmallLane } from '../small-lane';
 import { NightReads, type NightRun } from '../stats/night-reads';
 import { Weeks } from '../stats/weeks';
 import { ColdRuns } from './cold-runs';
+import { MissionExit } from './exit';
 import { Lanes, type Fated, type Job, type Ran, type Stands } from './lanes';
-import { HealthPage } from './page';
 import { Reds, type Red, type RedJob } from './reds';
 import { HealthScreen, type NightState, type State } from './screen';
 import { DefectTurnover } from './turnover';
 
-// What the health screen (screen.ts) is said of, gathered in some two seconds from what is kept: GitHub's word on
-// main's last check and last night, the night's readings, the beta conditions as the night wrote them
-// (doc/architecture/health.json), the register, the active queue and the play server. GitHub's last answer is kept,
-// and said with its age where it does not answer.
+// What the health screen (screen.ts) is said of, gathered in a few seconds from what is kept: GitHub's word on main's
+// last check and last night, the night's readings, beta's conditions as they are read now (exit.ts), the register, the
+// active queue and the play server. GitHub's last answer is kept, and said with its age where it does not answer.
 //   scripts/support health          the screen
 //   scripts/support health night    what failed last night, a line a lane (some forty seconds the first time)
 interface Later { id: number; head_sha: string; head_commit: { message: string }; created_at: string;
@@ -140,8 +139,8 @@ export class HealthNow {
   private static lanes(of: readonly Failing[]): string[] { return of.map(l => this.lane(l.lane)); }
   private static day(n: NightRun): string { return Calendar.here(new Date(n.createdAt)); }
   private static lane(s: Stands): string { return s.jobs.length > 1 ? `${s.name} (${s.red} of ${s.jobs.length})` : s.name; }
-  static week(runs: readonly NightRun[]): State['week'] {
-    if (runs[0] && !existsSync(join(NightReads.dir, String(runs[0].databaseId)))) { console.error('reading last night…'); }
+  static async week(runs: readonly NightRun[]): Promise<State['week']> {
+    await NightReads.fetched(runs);
     const [was, now] = Weeks.of(NightReads.read(runs)).slice(-2);
     if (!was || !now) { return undefined; }
     const moved = Weeks.moved(was, now), [better, worse] = [true, false].map(way => moved.filter(m => m.better === way)
@@ -154,19 +153,21 @@ export class HealthNow {
     const rows = RegisterTickets.every(), live = this.live(rows);
     const { building = [] } = PlanningViews.planning().active;
     const urgent = live.filter(r => PlanningViews.gate.includes(r.pri));
-    const { told } = DefectTurnover.week(), page = HealthPage.read(this.root), { said, old } = await asking;
+    const { told } = DefectTurnover.week(), conditions = MissionExit.conditions(), { said, old } = await asking;
     const last = said?.ci.find(r => ['success', 'failure'].includes(r.conclusion));
-    const week = said && this.week(said.nights), night = said?.nights.length ? this.night(said, rows) : undefined;
+    const week = said && await this.week(said.nights), night = said?.nights.length ? this.night(said, rows) : undefined;
     const play = await playing;
     const runs = ColdRuns.read(this.root), plays = { runs: runs.length, scored: runs.flatMap(r => r.total ?? []) };
-    const defects = urgent.filter(r => !r.wanted || r.kind === 'defect').length;
+    const defects = urgent.filter(r => PlanningViews.defect(r)).length;
+    const first = live.find(r => conditions[0]!.criteria[0]!.blockers.includes(r.id));
     return { now, ...runs.length ? { plays } : {}, ...old && said ? { asked: said.at } : {},
       urgent: { defects, wanted: urgent.length - defects },
       work: building.map(b => `${b.who}: ${HealthScreen.cut(b.what, 80 - b.who.length)}${b.row ? ` (${b.row})` : ''}`),
       yours: live.filter(r => /waits on the owner/.test(`${r.what} ${r.status}`)).map(r => this.words(r, 90)),
       ...last ? { main: { ok: last.conclusion === 'success', at: last.createdAt } } : {},
       ...night ? { night } : {}, ...week ? { week } : {}, ...play ? { play } : {},
-      ...page?.gates && page.gatesAt ? { beta: { at: page.gatesAt, gates: page.gates } } : {},
+      beta: conditions.map(c => ({ n: c.n, met: c.criteria.every(x => x.met !== false), criteria: c.criteria })),
+      ...first ? { slice: this.words(first, 31) } : {},
       ...told ? { defects: { before: told.open, opened: told.found.length, left: told.left,
         closed: told.closed.length + told.mended.length } } : {} };
   }

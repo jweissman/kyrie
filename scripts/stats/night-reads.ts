@@ -1,6 +1,7 @@
-import { execSync } from 'node:child_process';
+import { execFile, execSync } from 'node:child_process';
 import { existsSync, mkdirSync, readdirSync, readFileSync } from 'node:fs';
-import { join } from 'node:path';
+import { basename, join } from 'node:path';
+import { promisify } from 'node:util';
 import { Recorded } from './recorded';
 
 // The nightlies' kept readings, each run's downloaded once into the cache beside the stats' own.
@@ -16,6 +17,17 @@ export class NightReads {
     return [...runs].reverse()
       .map(r => ({ day: r.createdAt.slice(0, 10), run: r.databaseId, values: this.of(r.databaseId) }))
       .filter(r => Object.keys(r.values).length);
+  }
+  // The nights not yet here, all asked for at once: some three seconds each, and one after another 48 for sixteen.
+  static async fetched(runs: readonly NightRun[]): Promise<void> {
+    const away = runs.map(r => join(this.dir, String(r.databaseId))).filter(at => !existsSync(at));
+    if (away.length > 1) { console.error(`reading ${away.length} nights, this once: some ten seconds…`); }
+    else if (away.length) { console.error('reading last night, this once: some three seconds…'); }
+    await Promise.all(away.map(async at => {
+      mkdirSync(at, { recursive: true });
+      await promisify(execFile)('gh', ['run', 'download', basename(at), '--pattern', '*-readings-*', '--dir', at],
+        { cwd: Recorded.root, timeout: 60_000 }).catch(() => '');
+    }));
   }
   private static of(run: number): Record<string, number> {
     const at = join(this.dir, String(run));

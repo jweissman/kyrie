@@ -1,4 +1,4 @@
-import type { Gate, GateCriterion } from './page';
+import type { Criterion } from './exit';
 
 // The state of things on one screen (OR-14102; the owner, 31 December: "I really could use some clear signalling"):
 // five parts, whether anything is broken, how near beta is, what the week did, what is being built, and what waits on
@@ -14,6 +14,8 @@ export interface Part { name: string; lines: Line[] }
 export interface NightState { ok: boolean; at: string; jobs: number; red: number; behind: number;
   again?: { at: string; jobs: number; red: number }; nobody: string[]; mended: string[];
   rows: string[]; unread: string[] }
+// One of beta's seven conditions (exit.ts), by its number: what it is read by, and whether all of that is met.
+export interface Condition { n: number; met: boolean; criteria: Criterion[] }
 export interface State {
   now: Date;
   // asked: when GitHub last answered, where it does not now.
@@ -21,7 +23,8 @@ export interface State {
   main?: { ok: boolean; at: string };
   night?: NightState;
   play?: { up: boolean; said: string };
-  beta?: { at: string; gates: Gate[] };
+  // slice: the first of the urgent defects that stand in the first hour, in its own words.
+  beta: Condition[]; slice?: string;
   // The blind runs on the rubric of today: how many, and what those with no basic fault scored (cold-runs.ts).
   plays?: { runs: number; scored: number[] };
   week?: { better: string[]; worse: string[] };
@@ -88,26 +91,28 @@ export class HealthScreen {
     }
     return out;
   }
-  // What each of beta's conditions asks, in plain words, by the gate's id; and the number that tells how it stands.
-  static readonly conditions: Readonly<Record<string, string>> = { 'exit-1': 'No urgent defect in the first hour',
-    'exit-2': 'Nothing lost or untrue', 'exit-3': 'Fast enough', 'exit-4': 'Worth playing', 'exit-5': 'Easy to write for',
-    'exit-6': 'Runs a world not ours', 'exit-7': 'Accepted by others' };
-  private static told(g: Gate, plays: State['plays']): string {
-    switch (g.id) {
-      case 'exit-1': return `${/^\d+/.exec(g.criteria[0]!.reading)?.[0]} open`;
-      case 'exit-3': return `${this.count(g, 'targets')}; ${this.furthest(g)}`;
-      case 'exit-4': return !plays ? 'the blind runs could not be read' : `${plays.scored.length} of ${plays.runs} blind runs `
-        + `had no basic fault${plays.scored.length ? `, and scored ${plays.scored.join(', ')}` : ''}; three in a row must, above 60`;
-      case 'exit-7': return 'waits on the same three runs in a row';
-      default: return this.count(g, 'checks');
+  // What each of beta's conditions asks, in plain words, by its number; and the number that tells how it stands.
+  static readonly conditions = ['No urgent defect in the first hour', 'Nothing lost or untrue', 'Fast enough',
+    'Worth playing', 'Easy to write for', 'Runs a world not ours', 'Accepted by others'];
+  private static told(c: Condition, { plays, slice }: State): string {
+    const asks = this.conditions[c.n - 1]!;
+    switch (c.n) {
+      case 1: return `Urgent defects in the first hour: ${/^\d+/.exec(c.criteria[0]!.reading)?.[0]} open${
+        slice ? `, first: ${slice}` : ''}`;
+      case 3: return `${asks}: ${this.count(c, 'targets')}; ${this.furthest(c)}`;
+      case 4: return `${asks}: ${!plays ? 'the blind runs could not be read' : `${plays.scored.length} of ${plays.runs} blind `
+        + `runs had no basic fault${plays.scored.length ? `, and scored ${plays.scored.join(', ')}` : ''}; three in a row `
+        + 'must, above 60'}`;
+      case 7: return `${asks}: waits on the same three runs in a row`;
+      default: return `${asks}: ${this.count(c, 'checks')}`;
     }
   }
-  static count(g: Gate, of: string): string {
+  static count(g: Condition, of: string): string {
     const all = g.criteria.filter(c => c.met !== null);
     return `${all.filter(c => c.met).length} of ${all.length} ${of}`;
   }
   // The speed furthest from its target, by how many times it is over it.
-  static furthest(g: Gate): string {
+  static furthest(g: Condition): string {
     const over = g.criteria.filter(c => c.met === false).flatMap(c => {
       const [now, target] = [c.reading, c.target].map(x => this.ms(x));
       return now && target ? [{ c, by: now / target }] : [];
@@ -125,14 +130,11 @@ export class HealthScreen {
     [/^Median turn/, 'a turn in one place'], [/^Median journey leg/, 'a leg of a journey'],
     [/^A fresh world/, 'a new world\'s first picture'], [/returning to the local file/, 'opening the game again from a file'],
     [/served drawn world/, 'opening it on a world drawn in the browser']];
-  static plain(c: GateCriterion): string { return this.acts.find(([re]) => re.test(c.name))?.[1] ?? c.name; }
-  private static beta({ beta, now, plays }: State): Line[] {
-    const all = beta?.gates.filter(g => this.conditions[g.id]) ?? [], met = all.filter(g => g.met);
-    if (!beta || !all.length) { return [{ mark: 'NOT YET', said: 'How near beta is has not been read' }]; }
-    const old = now.getTime() - Date.parse(beta.at) > 864e5 ? `, as read ${this.ago(beta.at, now)}` : '';
-    return [...all.filter(g => !g.met).map((g, i) => ({ mark: 'NOT YET' as const, said: `${i ? '' : `${met.length} of ${
-      all.length} met${old}. `}${this.conditions[g.id]}: ${this.told(g, plays)}` })),
-    ...met.length ? [{ mark: 'OK' as const, said: this.sentence(met.map(g => this.conditions[g.id]!)) }] : []];
+  static plain(c: Criterion): string { return this.acts.find(([re]) => re.test(c.name))?.[1] ?? c.name; }
+  private static beta(s: State): Line[] {
+    const met = s.beta.filter(c => c.met), unmet = s.beta.filter(c => !c.met);
+    return [...this.marked('NOT YET', unmet.map((c, i) => `${i ? '' : `${met.length} of ${s.beta.length} met. `}${
+      this.told(c, s)}`)), ...met.length ? this.marked('OK', [this.sentence(met.map(c => this.conditions[c.n - 1]!))]) : []];
   }
   private static week({ week, defects: d }: State): Line[] {
     return [...!week ? [{ mark: 'NOT YET' as const, said: 'No week\'s nights to set beside the last could be read' }] : [
