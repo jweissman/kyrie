@@ -54,6 +54,11 @@
       "look": "A long wall runs through the trees, and a road goes up to a gate in it between two towers. Over the wall there are roofs, a great many, and over the roofs a church.",
       "said": "Knock, and they will let you in. They let in everybody."
     },
+    "academy": {
+      "seen": "lit windows high in the snow",
+      "look": "A pale wall goes about the shoulder of the mountain, with a great many roofs behind it and lights in the windows. The snow lies up to the wall. Through the gate there is grass.",
+      "said": "They teach anybody who can walk that far. It is most of the lesson, my aunt used to say."
+    },
     "forge": {
       "seen": "a door in the side of a mountain",
       "look": "A door of dark metal stands in the bare side of the mountain, twice as high as it need be. The snow does not lie near it.",

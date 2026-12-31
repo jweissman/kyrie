@@ -35,12 +35,19 @@ export class InkNames {
     const mark = north && laid.ground.north(north), called = laid.called();
     for (const named of called.filter(n => n.id === here)) { laid.room(named); }
     for (const named of called.filter(n => n.id !== here && first?.has(n.id) !== false)) { laid.room(named); }
-    laid.ends();
+    laid.ends(plan.ways.filter(w => InkNames.near(plan, w, wanted)));
     for (const named of called.filter(n => n.id !== here && first?.has(n.id) === false)) { laid.room(named); }
+    laid.ends(plan.ways);
     return { names: laid.names, ...mark && { north: mark } };
   }
   // The place a way goes on to: whichever of its two is not drawn.
   static told(plan: FloorPlan, way: PlanWay): string { return plan.rooms.some(r => r.id === way.a) ? way.b : way.a; }
+  // Whether a way out of the drawing is from the company's own place, or from a place named before the rest. Where any
+  // other goes on to is named last, or it would stand beside a place with no name and be read as that one's.
+  private static near(plan: FloorPlan, way: PlanWay, { here, first }: InkWanted): boolean {
+    const from = InkNames.told(plan, way) === way.a ? way.b : way.a;
+    return from === here || first?.has(from) !== false;
+  }
   // What is to be written: each place's own name, and one for each kind.
   private called(): Named[] {
     const { names } = this.wanted, rooms = this.plan.rooms.filter(r => names[r.id]);
@@ -58,9 +65,9 @@ export class InkNames {
     return id === here || own?.has(id) ? undefined : alike?.[id];
   }
   // Of a place that several ways go on to, the name is written once.
-  private ends(): void {
+  private ends(ways: readonly PlanWay[]): void {
     const { plan, wanted: { names, size } } = this, { unit } = InkPath;
-    for (const way of plan.ways) {
+    for (const way of ways) {
       const told = way.open === undefined ? '' : InkNames.told(plan, way), square = way.squares.at(-1)!;
       if (names[told] && !this.names.some(n => n.id === told)) {
         this.beside(told, [square % plan.width * unit, Math.floor(square / plan.width) * unit, unit, unit],

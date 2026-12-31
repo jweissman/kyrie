@@ -1,0 +1,31 @@
+{
+  "version": 1,
+  "id": "great-academy",
+  "name": "The academy on the mountain",
+  "kind": "adventure",
+  "instances": 1,
+  "places": {
+    "academy": { "site": ["academy"] },
+    "town": { "settlement": "near:academy" }
+  },
+  "modules": [
+    {
+      "id": "academy",
+      "bundle": "../situations/academy-road/module.json",
+      "imports": {
+        "party": "@party",
+        "land": "@academy.land",
+        "outside": "@academy",
+        "near": "@town.innkeeper"
+      }
+    }
+  ],
+  "hooks": [
+    {
+      "fact": "academy.stands",
+      "topic": "the academy at {academy}",
+      "channels": ["tavern", "road"]
+    }
+  ],
+  "lazy": true
+}

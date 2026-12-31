@@ -1,0 +1,39 @@
+Module great_academy "The academy on the mountain" {
+  Description "An academy stands high on the mountain, about courts that are green in the snow, and teaches whoever comes up to its gate.".
+  Entity party: group "Your company".
+  Place land "The wild it stands in" is wilderness.
+  Place outside "The end of the academy's road" is room outdoors.
+  Entity near: group "Somebody of the nearest town".
+
+  Place house "the academy" is site within land.
+
+  Person porter "Someone" at gate {
+    Role "the porter of the academy, with a broom". Peaceable. Pronouns he. Manner compassionate.
+    Greets "'Stamp your boots, if you would,' says {porter}. 'The snow stops at the wall. We like it to stop there.'".
+    Greets again "{porter} leans the broom on the wall to give you good day, and takes it up again.".
+  }
+  Topic within with porter "Ask {porter} what is taught here" when true once {
+    Says "'Anything that two people will sit still for,' says {porter}. 'Stars, and bones, and the law. {head} has a room beyond the shelves, and the door of it is always open. Go up and ask. People walk for a month to ask.'".
+    On discuss { Assert knows(actor, door_open). }
+  }
+  Entity door_open: fact "The chancellor of the academy sees whoever comes to the door.".
+  Person head "Someone" at chancellor {
+    Role "the chancellor of the academy, writing a letter in a large plain hand". Peaceable. Pronouns she. Manner stoic.
+    Greets "{head} finishes the line, and blots it. 'Take the chair that has the cat on it,' she says. 'She will move. She only likes to be asked.'".
+    Greets again "{head} looks up over the letter, and nods you to a chair.".
+  }
+  Topic so_high with head "Ask {head} about the founder" when knows(actor, door_open) once {
+    Says "'He taught in a market for twenty years,' says {head}. 'Half of them were only waiting for a cart. So he came up here, and left the gate open, and sat down to wait. It was a year before anybody came. She was a shepherd, and she had lost a sheep. She had his chair after him.'".
+    On discuss { Assert knows(actor, first_scholar). }
+  }
+  Entity first_scholar: fact "The first scholar of the academy was a shepherd who had come up after a lost sheep. She was its second chancellor.".
+
+  Observe gate_scene at gate when true "The road comes up out of the snow to a gate of pale stone. The step is swept, and there is grass beyond it.".
+  Observe court_scene at court when true "Two people in long gowns are arguing across the grass. A third sits between them, and eats an apple, and turns her head from the one to the other.".
+  Observe chancellor_scene at chancellor when true "There are books on every chair in the room but one, and a cat is asleep on that.".
+
+  Topic near_after with near "Tell {near} about the academy" when been(actor, chancellor) once {
+    Says "'My brother went up there to learn his letters,' says {near}. 'He writes to me every winter. I have kept them all. One day I mean to have somebody read them to me.'".
+    On discuss { Increase standingWith(near, actor) by 1. }
+  }
+}

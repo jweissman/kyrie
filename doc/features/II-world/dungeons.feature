@@ -1178,7 +1178,7 @@ Feature: Dungeons and sites
     Test: has every room and every way, by two hundred keys, and no passage that goes far
     Status: closed (31 Dec, plans-academies): 200 of 200 (packages/kyr-cartographer/src/stand/block-quads.ts). What a room
       is called and holds in an academy is under kinds in data/generation/stands.json. One is kept as a record
-      (packages/kyr-cartographer/test/structures/academy.json). No country lays one yet
+      (packages/kyr-cartographer/test/structures/academy.json). A mountain country lays one of its own (OR-13885)
     When: gamma, Instruments
 
   @OR-13882 @P1 @defect
@@ -1192,7 +1192,21 @@ Feature: Dungeons and sites
     In: the names on the plan of a great place
     Test: stand each on its own floor, or outside the wall and nearer to its own place than to any other
     Status: closed (31 Dec, plans-academies): the church and the frater of an abbey had been named on the yard between
-      them, two walks on the garth, and a mill-yard on the room with the hay
+      them, two walks on the garth, and a mill-yard on the room with the hay. A cell stays without a name of its own even
+      where somebody is in it, for now. The abbey's story may put somebody in one, and this is looked at again then
+    When: gamma, Instruments
+
+  @OR-13886 @P2 @defect
+  Scenario: The name of a place nobody has come to does not stand where a room's own name should
+    Wanted: a name on a plan says which room it is of | found by the plans helper, 31 December, in the picture of an
+      academy at a phone's width
+    How: about the company's own room, the places that its ways go on to are named first. Everywhere else the rooms on
+      the plan are named before them
+    Spec: packages/kyr-cartographer/test/ink-names.test.ts
+    In: the names on the plan of a great place
+    Test: are those of the rooms before those of where the ways go on to, but about the company
+    Status: closed (31 Dec, plans-laid-academy): the great court of an academy had had no name but that of the chapel
+      beyond it
     When: gamma, Instruments
 
   @OR-13883 @P2 @defect
@@ -1234,7 +1248,22 @@ Feature: Dungeons and sites
     Test: is no part of the world until its gate is come to, and is then gone through as it is drawn
     Status: closed (31 Dec, plans-laid): a forest country has an abbey, or the wood of OR-13737 (data/situations/abbey-road
       and great-abbey), with a porter at its gate and a prior in its church. Laying takes from a twentieth to a fifth of a second, once. The
-      castle, the campus and the town want a file each beside data/structures/laid/abbey.json, once they stand (OR-13991)
+      castle and the town want a file each beside data/structures/laid/abbey.json, once they stand (OR-13991)
+    When: gamma, Instruments
+
+  @OR-13885 @P1 @requirement
+  Scenario: A mountain country lays an academy, and the company goes up to it and through it
+    Wanted: "maybe good to also make sure we actually are putting these structures into the world as well!" | the owner,
+      30 December (asks/2026-12-30-structures-by-principle.md)
+    How: it is laid as an abbey is (OR-13879), by its own file beside the abbey's. Acceptance: somebody at its gate is
+      talked to, and somebody in a room beyond its library, which is gone to by the ways on its plan; and both have a room to be
+      in, whatever country it is laid in
+    Spec: test/abbey-laid.test.ts
+    In: an academy that a country lays
+    Test: is gone up to and through, with somebody at its gate and somebody beyond its library
+    Status: closed (31 Dec, plans-laid-academy): a mountain country has an academy, or the forge of the beaten sword
+      (data/situations/academy-road and great-academy), with a porter at its gate and a chancellor beyond its second
+      library. It has no story yet
     When: gamma, Instruments
 
   @OR-13880 @P2 @defect

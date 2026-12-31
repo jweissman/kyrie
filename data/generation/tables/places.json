@@ -467,7 +467,8 @@
         "tide-bell"
       ],
       "mountain": [
-        "smiths-beat"
+        "smiths-beat",
+        "great-academy"
       ],
       "shore": [
         "tide-bell"
@@ -492,6 +493,9 @@
         },
         {
           "_key": "nave"
+        },
+        {
+          "_key": "academy"
         }
       ],
       "forest": [
@@ -604,6 +608,11 @@
         "gate",
         "garden",
         "silence"
+      ],
+      "academy": [
+        "star",
+        "sky",
+        "thought"
       ],
       "forge": [
         "iron",

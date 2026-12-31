@@ -668,7 +668,8 @@ speak of; the rest are there under the names they were drawn by. Each installati
 a game kept has too.
 
 - A country should not pay for a building nobody has come to. Write its road as a situation of its own, and let that
-  one `Stage` the building `when at(party, outside)`. `data/situations/abbey-road` and `great-abbey` are the example.
+  one `Stage` the building `when at(party, outside)`. `data/situations/abbey-road` and `great-abbey` are the example,
+  and `academy-road` and `great-academy` the next.
 - The rules for a building kept as a record hold here too: `house` is a `site`, and `outside` is where its gate opens.
 - A row of `landStructure` with no story to it needs no endings.
 

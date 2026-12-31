@@ -1,0 +1,18 @@
+{
+  "version": 1,
+  "about": "An academy laid for its country (OR-13885), with no story of its own: its rooms and ways are of a record that no file has, laid by this installation's key from data/structures/laid/academy.json, which says what those named here are called (gate, lodge, court, chancellor). Every other room is there by the name that it was drawn by, and none of them is spoken of here. A porter keeps the gate, and the chancellor is in her room beyond the library.",
+  "source": ["academy.kyr", "../../structures/laid/academy.json"],
+  "rules": ["world", "bonds"],
+  "globals": ["party"],
+  "imports": ["party", "land", "outside", "near"],
+  "at": "outside",
+  "roles": {
+    "party": { "type": "group" },
+    "land": { "type": "place" },
+    "outside": { "type": "place" },
+    "near": { "type": "group" }
+  },
+  "generation": { "type": "great_academy", "context": { "ancestry": "human" }, "templates": "templates.json" },
+  "exports": { "house": "house", "porter": "porter", "head": "head" },
+  "unclocked": "the academy has stood for two hundred years, and teaches whoever comes"
+}

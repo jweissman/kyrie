@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'bun:test';
-import { PlanInk, StructurePlan, type InkAsked, type InkMarks, type InkName, type PlanRoom, type Structure } from '../src/index';
+import { PlanInk, PlanKnown, StructurePlan, type InkAsked, type InkMarks, type InkName, type PlanRoom, type Structure } from '../src/index';
 import academy from './structures/academy.json';
 
 // The names on the plan of a great place, where many rooms are of a kind (OR-13882).
@@ -10,8 +10,8 @@ class Academy {
   static readonly names = Object.fromEntries(this.record.rooms.map(r => [r.id, r.name]));
   static readonly alike = Object.fromEntries(this.record.rooms.flatMap(r => r.alike
     ? [[r.id, { one: r.alike, many: `${r.alike}s` }] as const] : []));
-  static marks(more: Partial<InkAsked> = {}): InkMarks {
-    return PlanInk.marks(this.plan, { names: this.names, alike: this.alike, here: 'gatehouse', ...more });
+  static marks(more: Partial<InkAsked> = {}, plan = this.plan): InkMarks {
+    return PlanInk.marks(plan, { names: this.names, alike: this.alike, here: 'gatehouse', ...more });
   }
   static of({ names }: InkMarks): string[] { return names.map(n => n.lines.join(' ')); }
   // The box a name is written in, in squares, less the little of a wall that it may stand over.
@@ -65,6 +65,16 @@ describe('the names on the plan of a great place', () => {
   it('are left off where there is no room for them, but for that of where the company is', () => {
     expect(Academy.of(Academy.marks({ size: 60 }))).not.toContain('the fifth chamber');
     expect(Academy.of(Academy.marks({ size: 60, here: 'colleges_third_left_arm1' }))).toContain('the fifth chamber');
+  });
+  it('are those of the rooms before those of where the ways go on to, but about the company', () => {
+    const { plan: whole } = Academy, unseen = 'commons_chapel', from = 'commons';
+    const plan = PlanKnown.of(whole, { rooms: new Set([...Academy.on.keys()].filter(id => id !== unseen)),
+      ways: new Set(whole.ways.map(w => w.id)), leaving: new Set() });
+    const [near, far] = [from, 'stacks_closed'].map(here =>
+      Academy.marks({ size: 14, here, near: true }, plan).names.map(n => n.id)) as [string[], string[]];
+    expect(near).toContain(unseen);
+    expect(near.indexOf(unseen)).toBeLessThan(near.indexOf('commons_chapel_vestry'));
+    expect(far.indexOf(unseen)).toBeGreaterThan(far.indexOf(from));
   });
   it('have ground about them where little is drawn', () => {
     const [x, y, w, h] = PlanInk.frame(Academy.plan), { unit } = PlanInk;

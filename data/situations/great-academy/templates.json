@@ -1,0 +1,30 @@
+{
+  "great_academy": {
+    "__no_id": true,
+    "ancestry": "human",
+    "name": "The academy on the mountain",
+    "creatures": [],
+    "actors": { "order": [] },
+    "initial": [],
+    "outcomes": [],
+    "labels": {},
+    "casting": "=gen(great_academy_casting)"
+  },
+  "great_academy_casting": {
+    "__no_id": true,
+    "porter": "=gen(great_academy_porter)",
+    "head": "=gen(great_academy_head)"
+  },
+  "great_academy_porter": {
+    "__no_id": true,
+    "_drawn": "=lookup(townsfolkName, #ancestry)",
+    ">name": "=another(#_drawn, defined('taken') ? #taken : nihil, #ancestry, 'he:great_academy_porter')",
+    ">raceId": "=#ancestry"
+  },
+  "great_academy_head": {
+    "__no_id": true,
+    "_drawn": "=lookup(townsfolkName, #ancestry)",
+    ">name": "=another(#_drawn, defined('taken') ? #taken : nihil, #ancestry, 'she:great_academy_head')",
+    ">raceId": "=#ancestry"
+  }
+}
