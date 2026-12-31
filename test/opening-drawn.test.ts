@@ -99,9 +99,11 @@ describe('the opening, drawn', () => {
       // Every answer but walking on changes something read later; walking on is the one that changes nothing.
       expect([m.option, profiles.filter(p => !p).length <= 1]).toEqual([m.option, true]);
       expect([m.option, new Set(profiles).size]).toEqual([m.option, profiles.length]);
-      // And one answer opens a later act: someone at the inn who would come along.
-      expect([m.option, new RegExp(`Topic ${m.option}_come .*when .*wayIn\\(`).test(m.lines.join('\n'))])
-        .toEqual([m.option, true]);
+      // And one answer opens a later act: someone at the inn who would come along; or, of the turn told in a plan's own
+      // words (OR-13847), whose asker may be a wolf and promises no company, what was found where it leads, to be told.
+      const opens = m.option === 'word' ? /Topic word_told .*when knows\(actor, turntruth\)/
+        : new RegExp(`Topic ${m.option}_come .*when .*wayIn\\(`);
+      expect([m.option, opens.test(m.lines.join('\n'))]).toEqual([m.option, true]);
     }
   });
 });
