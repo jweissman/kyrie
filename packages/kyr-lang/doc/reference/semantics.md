@@ -75,7 +75,8 @@ signatures.
 
 ## A rule
 
-After an act, the rules are fired to rest. Pass after pass, the rules are read in the order they are written. Each
+After an act, all rules run once in source order; further passes run only rules marked to settle, including every rule
+of a module declaring `Rules settle.`. Each
 fires once for each binding of its `?variables` for which its `when` holds, in the world the firings before it left.
 A firing that changes nothing is no firing, and says nothing. The rules are at rest after a pass in which none
 fires. A module whose rules never come to rest (one rule undoes what another does) is refused, naming the rules still
