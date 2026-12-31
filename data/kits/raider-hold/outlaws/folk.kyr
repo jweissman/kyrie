@@ -174,7 +174,7 @@ Module outlaw_folk "Outlaws" {
   Relation seenChained(group). Relation leftChained(group).
   Rule odo_seen when at(party, pens) and at(mercer, pens) and state(mercer, held) and not benighted(party) and not seenChained(mercer) { Assert seenChained(mercer). }
   Rule odo_waits when seenChained(mercer) and not leftChained(mercer) and not together(band, party) { Assert leftChained(mercer). }
-  Objective odo_loosed when leftChained(mercer) and state(mercer, held) and at(mercer, pens) toward mercer
+  Objective odo_loosed when leftChained(mercer) and state(mercer, held) and at(mercer, pens) until state(mercer, loose) toward mercer
     "Strike the chain off Odo the mercer in {pens}, in Sir Hamo's hold at {outside}.".
   Objective odo_home_aim when acceptsEscort(mercer, party) and not ended(mercer) toward town
     "Take Odo the mercer to {town}. He says that there is money in it.".
