@@ -2,6 +2,7 @@ import { describe, expect, it } from 'bun:test';
 import { Client } from '@modelcontextprotocol/sdk/client/index.js';
 import { StreamableHTTPClientTransport } from '@modelcontextprotocol/sdk/client/streamableHttp.js';
 import { createLocalJWKSet, exportJWK, generateKeyPair, SignJWT } from 'jose';
+import { PlayNarration } from '../src/cli/service/play-narration';
 import { PlayOAuth } from '../src/cli/service/play-oauth';
 import { Serve } from '../src/cli/serve';
 import { PlayHttpServer } from '../src/cli/service/play-http-server';
@@ -73,6 +74,33 @@ describe('remote play authentication', () => {
     expect(owner).toEqual({ role: 'dm', principal: 'dm' });
     expect([ada?.role, ada?.principal, /^t[0-9a-f]{20}$/.test(ada?.tenant ?? '')]).toEqual(['dm', ada?.tenant, true]);
     expect([again?.tenant === ada?.tenant, bo?.tenant === ada?.tenant, visitor]).toEqual([true, false, undefined]);
+  });
+  it('discovers and calls tools without initialize on MCP 2026-07-28', async () => {
+    const dmToken = crypto.randomUUID(), playerToken = crypto.randomUUID();
+    const server = new PlayHttpServer(new PlayService(new MemorySessionRepository()), {
+      port: 0, hostname: '127.0.0.1', data: '.', dmToken, playerToken, maxSessions: 1,
+      timeoutMs: 5000, maxRssMb: 2048, allowedHosts: [],
+    });
+    const version = '2026-07-28', name = 'capabilities';
+    const ask = (token: string, method: string) => server.fetch(new Request('http://127.0.0.1/mcp', {
+      method: 'POST', headers: { authorization: 'Bearer ' + token, 'content-type': 'application/json',
+        accept: 'application/json, text/event-stream', 'mcp-protocol-version': version, 'mcp-method': method,
+        ...method === 'tools/call' ? { 'mcp-name': name } : {} },
+      body: JSON.stringify({ jsonrpc: '2.0', id: 1, method, params: { _meta: {
+        'io.modelcontextprotocol/protocolVersion': version, 'io.modelcontextprotocol/clientCapabilities': {},
+        'io.modelcontextprotocol/clientInfo': { name: 'kyrie-service-test', version: '1' } },
+      ...method === 'tools/call' ? { name, arguments: {} } : {} } }),
+    }));
+    expect((await ask('unknown', 'server/discover')).status).toBe(401);
+    const discovery = await ask(dmToken, 'server/discover');
+    expect(discovery.status).toBe(200);
+    expect(await discovery.json()).toMatchObject({ result: {
+      _meta: { 'io.modelcontextprotocol/serverInfo': { name: 'kyrie-play' } },
+      supportedVersions: expect.arrayContaining([version]), instructions: PlayNarration.instructions() } });
+    for (const [token, role] of [[dmToken, 'dm'], [playerToken, 'player']] as const) {
+      expect(await (await ask(token, 'tools/call')).json()).toMatchObject({
+        result: { structuredContent: { access: { role } } } });
+    }
   });
   it('rejects anonymous play and supports MCP discovery and invocation over Streamable HTTP', async () => {
     const credential = crypto.randomUUID();

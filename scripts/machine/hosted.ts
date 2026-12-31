@@ -2,6 +2,7 @@
 // Secure MCP Tunnel is configured (CONTROL_PLANE_TUNNEL_ID, CONTROL_PLANE_API_KEY), its client dialling out to the
 // service, so that ChatGPT reaches the table by the tunnel's id with no sign-in of Kyrie's own. The tunnel carries the
 // DM's bearer: one generated here unless KYRIE_DM_TOKEN is set. Either process ending ends both, for Fly to restart.
+import { PlayTunnel } from '../../src/cli/play-tunnel';
 import { randomBytes } from 'node:crypto';
 
 class HostedTable {
@@ -22,10 +23,8 @@ class HostedTable {
     return code || 1;
   }
   private tunnel(): void {
-    const { env } = this, auth = 'Authorization: env:KYRIE_MCP_AUTH';
-    this.children.push(Bun.spawn([env.TUNNEL_CLIENT ?? '/opt/tunnel-client/tunnel-client', 'run',
-      '--mcp.server-url', `${this.local}/mcp`, '--mcp.extra-headers', auth, '--mcp.discovery-extra-headers', auth,
-      '--mcp.oauth-discovery', 'auto', '--health.listen-addr', '127.0.0.1:3002'],
+    const { env } = this, client = env.TUNNEL_CLIENT ?? '/opt/tunnel-client/tunnel-client';
+    this.children.push(Bun.spawn(PlayTunnel.command(client, this.local, 3002, env),
     { env: { ...env, KYRIE_MCP_AUTH: `Bearer ${env.KYRIE_DM_TOKEN}` }, stdout: 'inherit', stderr: 'inherit' }));
     console.log(JSON.stringify({ event: 'tunnel', tunnel: env.CONTROL_PLANE_TUNNEL_ID }));
   }

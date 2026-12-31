@@ -23,6 +23,7 @@
   },
   "dependencies": {
     "@modelcontextprotocol/sdk": "^1.32.3",
+    "@modelcontextprotocol/server": "^2.6.0",
     "deem": "git+https://github.com:443/jweissman/deem.git#12cebde050de752ab484f1d84055c7a54d63a38a",
     "eslint": "^10.13.0",
     "jose": "^6.3.1",

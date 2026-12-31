@@ -58,8 +58,9 @@ the default port. Check `tailscale serve status` again. Never reset other servic
   address, and a browser on the tailnet does not change this. [Tailscale Serve](https://tailscale.com/kb/1312/serve)
   alone covers the private clients.
 - OpenAI's Secure MCP Tunnel reaches a loopback server without opening a port. Run `tunnel-client` beside
-  `bin/kyrie serve --http` with a tunnel-scoped key and `--mcp.oauth-discovery auto`; it polls OpenAI outward and
-  adds the local DM bearer on the last hop. In ChatGPT's developer mode, add a custom MCP server with Connection
+  `bin/kyrie serve --http` with a tunnel-scoped key. The tunnel polls OpenAI outward and adds the local DM
+  bearer on the last hop. Both launchers use `--mcp.oauth-discovery disabled` for a bearer alone and `auto` when
+  `KYRIE_OAUTH_ISSUER` is set. In ChatGPT's developer mode, add a custom MCP server with Connection
   Tunnel and No authentication. This route was played end to end from WSL on 26 December. If the form rejects the
   app, connect `tunnel-client --embedded-stateless-mcp-stub` on the same tunnel first: if the stub is accepted, the
   fault is in Kyrie's tool schemas (a regex property escape was one).
@@ -90,8 +91,10 @@ or number the actions. Start and resume return the rules again as `groundRules` 
 
 Where the time goes. Each request's log line carries the tool, `serviceMs`, `encodeMs`, `bytes` and the receipt.
 In ChatGPT's first game through the tunnel the median gap between tool calls was 3.6 s. The server took a median
-205 ms of it and the engine 123 ms. The MCP handshake's three extra round trips took 0.66 s: protocol 2026-07-28's
-`server/discover` is answered 400 by the SDK, and the client falls back to `initialize`. The rest is the model's.
+205 ms of it and the engine 123 ms. The old SDK refused `server/discover` and the fallback handshake took
+0.66 s over three extra round trips. The server now answers MCP 2026-07-28 discovery and tool calls directly.
+Older clients can still use `initialize`. Run `bin/kyrie play-server logs --all` to see successful greetings and
+`bin/kyrie play-server logs --tunnel` to check the tunnel's startup probe.
 A plan through `pursue` saves a round trip for each step it passes through.
 
 Keep the recording in two columns during the debrief. Quote canonical lines with receipt IDs on the left.

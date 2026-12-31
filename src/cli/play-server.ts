@@ -4,6 +4,7 @@ import { homedir } from 'node:os';
 import { dirname, join, resolve } from 'node:path';
 import { parseEnv } from 'node:util';
 import { randomBytes } from 'node:crypto';
+import { PlayTunnel } from './play-tunnel';
 import { PlayServerLogs } from './play-server-logs';
 import { FileStore, type FileKeys } from './service/file-store';
 import { PlayFiles } from './service/play-files';
@@ -126,7 +127,8 @@ export class PlayServer {
     for (const s of ['SIGTERM', 'SIGINT'] as const) { process.on(s, () => { PlayServer.end(both); }); }
     while (!game.killed && game.exitCode === null && !await this.up()) { await Bun.sleep(250); }
     if (tunnel && !game.killed && game.exitCode === null) {
-      both.push(this.begun(PlayServer.client(tunnel, port), 'tunnel', { CONTROL_PLANE_API_KEY: PlayServer.key(tunnel),
+      const command = PlayTunnel.command(tunnel.client, `http://127.0.0.1:${port}`, tunnel.port, process.env);
+      both.push(this.begun(command, 'tunnel', { CONTROL_PLANE_API_KEY: PlayServer.key(tunnel),
         CONTROL_PLANE_TUNNEL_ID: tunnel.id, KYRIE_MCP_AUTH: `Bearer ${token}` }));
     }
     await Promise.race(both.map(p => p.exited));
@@ -139,11 +141,6 @@ export class PlayServer {
     return Bun.spawn(cmd, { cwd: this.c.tree, env: { ...process.env, ...env }, stdin: 'ignore', stdout: out, stderr: out });
   }
   private static end(both: Bun.Subprocess[]): void { for (const p of both) { p.kill('SIGTERM'); } }
-  private static client(t: NonNullable<PlayServerConfig['tunnel']>, port: number): string[] {
-    const by = 'Authorization: env:KYRIE_MCP_AUTH';
-    return [t.client, 'run', '--mcp.server-url', `http://127.0.0.1:${port}/mcp`, '--mcp.extra-headers', by,
-      '--mcp.discovery-extra-headers', by, '--mcp.oauth-discovery', 'auto', '--health.listen-addr', `127.0.0.1:${t.port}`];
-  }
   private static key({ env, key }: { env: string; key: string }): string {
     const said = parseEnv(readFileSync(env, 'utf8'))[key];
     if (!said) { throw new Error(`${key} is not in ${env}`); }

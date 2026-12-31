@@ -2,6 +2,7 @@ import { afterAll, beforeAll, describe, expect, it } from 'bun:test';
 import { appendFileSync, chmodSync, existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
+import { PlayTunnel } from '../src/cli/play-tunnel';
 import { PlayServer, type PlayServerConfig } from '../src/cli/play-server';
 
 // The hosted play server's own command (OR-13786), on a tree of three small commits and a port of its own: never the
@@ -77,6 +78,16 @@ describe('a small server in a tree of its own', () => {
     expect(await version()).toBe('other');
     await other.stop(true);
   }, 30_000);
+
+  it('probes MCP with the bearer and seeks OAuth metadata only for a configured issuer', () => {
+    for (const issuer of [undefined, 'https://login.example/']) {
+      const command = PlayTunnel.command('client', 'http://127.0.0.1:9000', 9001, { KYRIE_OAUTH_ISSUER: issuer });
+      const value = (flag: string) => command[command.indexOf(flag) + 1];
+      expect(value('--mcp.oauth-discovery')).toBe(issuer ? 'auto' : 'disabled');
+      expect(value('--mcp.discovery-extra-headers')).toBe('Authorization: env:KYRIE_MCP_AUTH');
+      expect(value('--mcp.extra-headers')).toBe('Authorization: env:KYRIE_MCP_AUTH');
+    }
+  });
 
   it('its log is told a request to a line, and followed as more comes', async () => {
     const log = join(dir, 'work/server.log'), asked = (tool: string) => `${JSON.stringify({ at: '2026-12-30T22:14:47.958Z',

@@ -1,5 +1,4 @@
-import { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js';
-import { WebStandardStreamableHTTPServerTransport } from '@modelcontextprotocol/sdk/server/webStandardStreamableHttp.js';
+import { createMcpHandler, isLegacyRequest, McpServer, WebStandardStreamableHTTPServerTransport } from '@modelcontextprotocol/server';
 import { PlayNarration } from './play-narration';
 import { PlayTrace } from './play-trace';
 import { PlayRegistry, type PlayOperation } from './play-registry';
@@ -19,17 +18,24 @@ export class PlayMcp {
   // trace: what the request log adds for a tool call, so its time divides into the service's, its encoding and the
   // transport's; a receipt's id joins it to the engine's own timings (PlayLatency).
   async handle(request: Request, access: ServiceAccess, trace: Record<string, unknown> = {}): Promise<Response> {
-    // The SDK's stateless transport is single-request by design. Gameplay session identity lives in PlayService,
-    // never in this short-lived MCP connection.
-    const server = this.server(access, trace), transport = new WebStandardStreamableHTTPServerTransport({
-      sessionIdGenerator: undefined, enableJsonResponse: true, maxRequestBodySize: 256 * 1024 });
-    await server.connect(transport);
-    if (request.method === 'POST') { Object.assign(trace, PlayTrace.message(await request.clone().text())); }
-    return transport.handleRequest(request);
+    const maxRequestBodySize = 256 * 1024;
+    if (request.method === 'POST') {
+      Object.assign(trace, PlayTrace.message(await request.clone().text()));
+      // The default legacy fallback begins streaming before the tool finishes. Keep the JSON response so the
+      // request timeout and the trace still cover the whole call, including its receipt.
+      if (await isLegacyRequest(request, undefined, { maxRequestBodySize })) {
+        const transport = new WebStandardStreamableHTTPServerTransport({
+          sessionIdGenerator: undefined, enableJsonResponse: true, maxRequestBodySize });
+        await this.server(access, trace).connect(transport);
+        return transport.handleRequest(request);
+      }
+    }
+    const handler = createMcpHandler(() => this.server(access, trace), { maxRequestBodySize, maxSubscriptions: 0 });
+    return handler.fetch(request);
   }
   private server(access: ServiceAccess, trace: Record<string, unknown>): McpServer {
     const server = new McpServer({ name: 'kyrie-play', version: '0.1.0' }, { maxToolInputElements: 200,
-      instructions: PlayNarration.instructions() });
+      capabilities: { tools: { listChanged: false } }, instructions: PlayNarration.instructions() });
     for (const tool of PlayRegistry.for(access)) { this.tool(server, access, tool, trace); }
     return server;
   }
