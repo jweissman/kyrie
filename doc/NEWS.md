@@ -338,6 +338,9 @@ All of it, batch by batch, is in [the news of r5](architecture/mission-22/beta/n
   what is being built, and what waits on the owner. The old page is under `--all`.
 - **The great academy has a story** (OR-13864), of fourteen letters that somebody below cannot read.
 - **Only what a journey needs is worked out for it** (OR-13908), and a landing counts the rules asked again before it is pushed.
+- **A failed try is told so that nobody takes it for a success** (OR-14106): 28 of 737 such lines are written again.
+- **A page sets each week beside the last, and beside four weeks ago** (OR-14099): `bun scripts/stats/week-page.ts`.
+- **Whoever is hired costs the rules next to nothing** (OR-13996): what they are owed is weighed at the night's rest.
 
 ## Next to land
 

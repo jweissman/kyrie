@@ -1,8 +1,8 @@
 import { describe, expect, test } from 'bun:test';
-import type { NightRead } from '../../scripts/stats/night-reads';
-import { Trend } from '../../scripts/stats/trend';
-import { WeekPage } from '../../scripts/stats/week-page';
-import { Weeks } from '../../scripts/stats/weeks';
+import type { NightRead } from '../scripts/stats/night-reads';
+import { Trend } from '../scripts/stats/trend';
+import { WeekPage } from '../scripts/stats/week-page';
+import { Weeks } from '../scripts/stats/weeks';
 
 // The weekly page (OR-14099, DR-680): this week beside the last and the one four weeks ago, from nights made here.
 class Page {
