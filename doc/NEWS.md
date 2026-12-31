@@ -323,6 +323,10 @@ All of it, batch by batch, is in [the news of r5](architecture/mission-22/beta/n
 - **Haystack's shadow takes hs 0.7.6**, and one screen that says how things stand is shaped and next to be built (DR-681).
 - **The great abbey has a story, told by going through it** (OR-13860): a black key, and a lock with no door. How it ends is
   the player's to choose, the gold takes no side (OR-13863), and the gate remembers which way it went.
+- **People can be hired** (OR-13999): whoever would come along is asked on their own page, for a week's wage or for a share, and
+  staying and parting are two acts. Somebody who wants a share asks for it, and what each answer costs is said beside it.
+- **The first 21 old rows are read again** (OR-13948): 11 done, 2 duplicates, 8 still open. Haystack is told of all that is
+  proved, and says 58 capabilities ready where it said 7 (OR-14103).
 
 ## Next to land
 
