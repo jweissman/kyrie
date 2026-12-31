@@ -391,6 +391,11 @@ All of it, batch by batch, is in [the news of r5](architecture/mission-22/beta/n
   more; older clients greet it as before. The tunnel no longer looks for a sign-in page that is not there, so its log is quieter.
 - **Nobody unseen bars a way** (OR-14039): a band the company does not see holds no place against it and is named on no page, so one
   of the fallen is led to the priest behind it.
+- **No page says a template's own name** (OR-14045): "Give {region__s1_priest} back the candle" is said by the priest's name. Two blind
+  plays of three had met it.
+- **The trader's old cat came home without its bell** (OR-14078), and beside a foe beyond the company the page leads to nothing that
+  fails into that fight (OR-14122): it leads home, to ask for more hands.
+- **Ruled on:** a crystal at each point of the great hall's star, to choose a class by (DR-691).
 
 ## Next to land
 
