@@ -1,4 +1,5 @@
 import type { Screen } from './screen-types';
+import type { Reading } from './affordances';
 import type { Attending } from './attending';
 import { SceneModel } from './scene';
 import { Promotion, type Candidate, type Situation } from './promotion';
@@ -10,12 +11,12 @@ import { Conditions as ConditionSense } from '../ports/conditions';
 // What the place is like for choosing its leads (Glance.of): a threat here, a warning, the dark, the company's needs
 // settled or open, someone down or dying (as Glance.of reads it of the campaign), an aim followed.
 export class GlanceSituation {
-  static of(screen: Screen, scene: ReturnType<typeof Attending.place>, needs: { settled: boolean; open: boolean },
+  static of(screen: Screen, scene: ReturnType<typeof Attending.place>, needs: Pick<Reading['needs'], 'settled' | 'open' | 'past'>,
     dying: boolean): Situation {
     return { threat: scene.subjects.some(x => SceneModel.threat(x)), warned: !!screen.warned,
       dark: !!screen.dark, settled: needs.settled, open: needs.open,
       down: screen.party.some(m => m.hp <= 0 && !ConditionSense.dead(m.conditions)), dying,
-      aimed: !!screen.aims?.some(a => a.followed) };
+      aimed: !!screen.aims?.some(a => a.followed), ...needs.past ? { past: needs.past } : {} };
   }
   // Nothing led at all, everything here gone round (OR-417): the way toward the town, where the next true lead is.
   // And hurt, with still nothing led: what mends them (Outing), or the way out it came by.

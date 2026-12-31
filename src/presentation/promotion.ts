@@ -5,7 +5,7 @@ import { Attending } from './attending';
 import { Aspects } from './aspects';
 import { Emphasis } from './emphasis';
 import { Obligations, type Weighed } from './obligations';
-import { FourWhys } from './four-why';
+import { FourWhys } from './four-why'; import type { Slept } from './night-ahead';
 import { LensKept } from './lens-kept'; import { DailyNeeds, type Want } from './daily-needs';
 import { Adrift } from './adrift'; import { MarkedFirst } from './marked-first';
 
@@ -64,9 +64,9 @@ export interface Candidate {
 // Where the company stands: a danger here, someone warning it off, in the dark with no light, in a settlement or a
 // site (where a way not yet taken is worth leading with), in the open country (where the ways are the compass).
 // down: someone of the company is senseless (no hit points); dying: so, and not dead yet, whom a rest may kill.
-// aimed: an aim is followed.
+// aimed: an aim is followed. past: its hour, which a night begun now would sleep past (NightAhead).
 export interface Situation { threat: boolean; warned: boolean; dark: boolean; settled: boolean; open: boolean;
-  down?: boolean; dying?: boolean; aimed?: boolean }
+  down?: boolean; dying?: boolean; aimed?: boolean; past?: Slept }
 
 // Chooses the few choices a place leads with (OWN-18, OWN-19; the cold review's affordance facets): urgent first (an
 // answer owed, a danger, a warning, the dark), then what the aim names, then what the company needs, then what the

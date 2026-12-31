@@ -19,14 +19,29 @@ interface Ends { of: readonly Predicate[]; acts: readonly Operator[]; dated: boo
 // player's. ProcessDays says the stricter thing, that nothing can end it sooner.
 export class ProcessAhead {
   static of(at: ProcessSource, of: Objective): number | undefined {
-    const ends = ProcessMemo.of(at.module, `ends|${of.id}|${at.playerActor}`, () => this.ends(at, KyrObjectives.ending(of)));
+    const ends = this.ending(at, of);
     const now = [this.alone(at, ends), this.allowed(at, ends)].filter(x => x !== undefined);
     return now.sort((a, b) => a - b)[0];
+  }
+  private static ending(at: ProcessSource, of: Objective): Ends {
+    return ProcessMemo.of(at.module, `ends|${of.id}|${at.playerActor}`, () => this.ends(at, KyrObjectives.ending(of)));
   }
   // Taken from the company by time alone within the day, and not given back with the next: what it is held by comes to
   // hold no longer, with nobody doing anything (OR-12210: what presses comes before a sale).
   static lost(at: ProcessSource, of: Objective): number | undefined {
     return ClockAhead.lasting(at, { kind: 'not', value: of.when }, 1);
+  }
+  // The first watch before another (by) at which its end, or an act that would end it, comes by nothing but time: what
+  // a sleep that lasts till then goes through (OR-13924). Asked of the acts wherever they are done, for a bed is slept
+  // in away from there; none where one can be done now, but for the walk there.
+  static through(at: ProcessSource, of: Objective, by: number): number | undefined {
+    const ends = this.ending(at, of), party = at.playerActor ?? 'party';
+    const acts = this.done(at, ends).map(as => ProcessNeeds.parts(at.module, as)
+      .filter(p => !(p.kind === 'call' && p.name === 'at' && p.args[0] === party)));
+    if (acts.some(parts => parts.every(p => at.world.test(p)))) { return undefined; }
+    const alone = ends.dated ? ends.of.filter(p => ClockAhead.turns(at, p)).map(p => [p]) : [];
+    return ClockAhead.through(at,
+      [...acts.filter(parts => this.timed(at, parts.filter(p => !at.world.test(p)))), ...alone], by);
   }
   // Ended by time alone; none where an act that waits for no day would end it too (a gate to be mended before the
   // spring tide: the tide is no day to wait for).
@@ -36,18 +51,25 @@ export class ProcessAhead {
   // An act that would end it, or bring its end nearer, done where the company stands but for the hour; never for
   // someone who is not there yet, whose hours the company may not know.
   private static allowed(at: ProcessSource, ends: Ends): number | undefined {
+    const hours = this.done(at, ends).flatMap(as => {
+      const not = ProcessNeeds.parts(at.module, as).filter(p => !at.world.test(p));
+      return not.length && this.timed(at, not) ? ClockAhead.first(at, [as], not) ?? [] : [];
+    });
+    return hours.sort((a, b) => a - b)[0];
+  }
+  // What each act that would end it asks, done by the company, and where it stands.
+  private static done(at: ProcessSource, ends: Ends): Predicate[] {
     const party = at.playerActor ?? 'party', here = at.world.one('at', party);
-    const asked = !here ? [] : ends.acts.flatMap(a => {
+    return !here ? [] : ends.acts.flatMap(a => {
       const names = (a.parameters ?? []).map(p => p.name), [who, site] = names;
       if (!a.requires || !who || names.length > 2 || (site !== undefined && site !== 'site')) { return []; }
-      const as = ModuleWriter.conditionCalls(a.requires, c => ({ ...c,
-        args: c.args.map(x => (x === who ? party : x === site ? here : x)) }));
-      const not = ProcessNeeds.parts(at.module, as).filter(p => !at.world.test(p));
-      const hour = not.every(p => ClockAhead.turns(at, p) && !ProcessNeeds.reads(p).some(c => c.name === 'at'));
-      return not.length && hour ? [{ as, not }] : [];
+      return [ModuleWriter.conditionCalls(a.requires, c => ({ ...c,
+        args: c.args.map(x => (x === who ? party : x === site ? here : x)) }))];
     });
-    const hours = asked.flatMap(({ as, not }) => ClockAhead.first(at, [as], not) ?? []);
-    return hours.sort((a, b) => a - b)[0];
+  }
+  // Whether these wait for the hour and no more.
+  private static timed(at: ProcessSource, not: readonly Predicate[]): boolean {
+    return not.every(p => ClockAhead.turns(at, p) && !ProcessNeeds.reads(p).some(c => c.name === 'at'));
   }
   private static ends({ module, playerActor }: ProcessSource, when: Predicate): Ends {
     const of = [...ProcessNeeds.ends(module, when), ...ProcessNeeds.parts(module, when)

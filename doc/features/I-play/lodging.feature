@@ -178,5 +178,14 @@ Feature: Lodging and rest
     How: the first reading of what an act will come to, and no general planner. Acceptance: with an aim that waits for
       ten at night, no bed is led to from eight in the morning until it is past; then OR-11755, OR-12095, OR-11713,
       OR-11545 and OR-11329 are each played again against it, and closed only by their own acceptance
-    Status: open (30 Dec)
+    Spec: test/small/needs-answered.test.ts
+    In: a need, answered on the page
+    Test: is not the bed for a weary one whose aim waits for an hour that same day, sooner than it would wake
+    Status: closed (30 Dec, circuit-1230): one reading (NightAhead) of when the company would wake, the walk there and the
+      rule's own hours counted, and of what the aim followed waits for that would come or be lost before then. A bed that
+      would sleep past it is led to from nowhere: not by the lead, the way to it, its keeper's talk or a rest in the open;
+      but for one of them under half their hit points, and then with what it costs said. Whether it is let and can be paid
+      for stays CompanyLodging's, which asks now whether its keeper is able; and no sleep slept through mends
+      nothing (OR-11329), so that is not asked. Read of the acceptance: no bed is led to that
+      would sleep past ten. One taken from eight until one is over by nine that evening, and is led to still
     When: M22-beta, Game

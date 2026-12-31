@@ -3,7 +3,7 @@ import { ThreatBearing } from './threat-bearing'; import { Attending } from './a
 import type { Choice } from './choice-list'; import type { ExitRow, Screen } from './screen-types';
 import { Anew, type News } from './anew'; import { AimRoute } from './aim-route'; import { AimPlaces } from './aim-places';
 import { Leaves } from './leaves'; import { Keeper } from './keeper'; import { Home, type HomeReading } from './home';
-import type { Candidate, Kind } from './promotion'; import { Marks } from './marks'; import { LedFight } from './led-fight'; import { DailyNeeds } from './daily-needs'; import { Obligations } from './obligations'; import type { Sale } from './laden'; import type { Debt } from './debts';
+import type { Candidate, Kind } from './promotion'; import { Marks } from './marks'; import { LedFight } from './led-fight'; import { DailyNeeds } from './daily-needs'; import { Obligations } from './obligations'; import type { Sale } from './laden'; import type { Debt } from './debts'; import type { Slept } from './night-ahead';
 import type { Asking } from '../process'; import { ChoicePrice } from './choice-price'; import { Deals } from './deals'; import { CompanyLodging } from './company-lodging';
 import { WalkRows } from './walk-rows'; import { TalkFocus } from './talk-focus';
 
@@ -69,13 +69,15 @@ export interface Reading {
   // Where someone or something the aim names stands, still able (see Glance.occupied).
   occupied?: Set<string>;
   needs: { hungry: boolean; rations: number; hurt: Set<string>; night: boolean; weary: boolean; settled: boolean;
+    // past: the hour the aim followed waits for, which the bed there is would sleep past (NightAhead); rests: the rests
+    // to be had here that would too, where none is led to.
     // emptied: a site emptied, others to come into it at first light, and nothing else on (EmptyBelow): what leads.
-    open: boolean; abed?: boolean; emptied?: 'bed' | 'dusk';
+    open: boolean; abed?: boolean; emptied?: 'bed' | 'dusk'; debt?: Debt; past?: Slept; rests?: ReadonlySet<string>;
     // Where in the settlement a bed is to be had, a step from here, when there is none here (home: the company's own);
     // and for a hungry company, where it is fed, when nothing here feeds it (DailyNeeds).
     // bare, lots: its pack wants food (TownFirst). cold: who lets a bed here, but not to them. sale: who buys (Laden).
     // debt: who pays what the company is owed (Debts).
-    bed?: string; home?: true; food?: string; bare?: true; lots?: true; cold?: string; sale?: Sale; debt?: Debt;
+    bed?: string; home?: true; food?: string; bare?: true; lots?: true; cold?: string; sale?: Sale;
     // When the company carries nothing to make light by: the kinds of thing that light, any of them worth buying.
     unlit?: ReadonlySet<string>;
     // With nothing to see by, the ways from here into somewhere unlit, and who sells a light (see CompanyLight).
@@ -564,16 +566,16 @@ export class Affordances {
   // (A healer's hour is offered and not led to, till a company it mends below is led on from there: OR-11190.)
   private static yours(c: Choice, screen: Screen,
     at: { r: Reading; threat: boolean; lightless: boolean; threats?: Set<string> }): Candidate[] {
-    const r = at.r, n = r.needs, kind = this.kind(c, r);
+    const r = at.r, n = r.needs, kind = this.kind(c, r), late = !!n.rests?.has(c.command ?? '');
     const lit = at.lightless && kind === 'wait'
       ? (c.children ?? []).find(k => r.schema.get(k.command ?? '') === 'wait_for_light') : undefined;
     const mended = kind === 'tend' && [...n.hurt].some(id => c.id === `mend:${id}`);
     const whys: Why[] = [...kind === 'light' && screen.dark ? ['dark' as const] : [], ...lit ? ['dark' as const] : [],
       ...mended ? ['hurt' as const] : [], ...c.id.startsWith('ward:') ? ['ward' as const] : [], ...n.hungry && CompanyLodging.feeds(c.command, r) ? ['hungry' as const] : [],
-      ...Home.abed(c, r) || n.emptied === 'dusk' && r.schema.get(c.command ?? '') === 'wait_for_dark' ? ['night' as const] : [], ...kind === 'camp' && ((n.night && !n.settled) || n.weary) ? ['exposed' as const] : [],
+      ...Home.abed(c, r) || n.emptied === 'dusk' && r.schema.get(c.command ?? '') === 'wait_for_dark' ? ['night' as const] : [], ...kind === 'camp' && !late && ((n.night && !n.settled) || n.weary) ? ['exposed' as const] : [],
       // Not a rest with nothing to eat, which mends nothing ("you would get up no better"): a hungry company had been
       // led to lie down and get up again, over and over (the laboratory's lost turns).
-      ...kind === 'rest' && !at.threat && r.schema.get(c.command ?? '') !== 'rest_unfed'
+      ...kind === 'rest' && !late && !at.threat && r.schema.get(c.command ?? '') !== 'rest_unfed'
         ? [...n.hurt.size > 0 ? ['hurt' as const] : [], ...n.weary ? ['exposed' as const] : []] : [], ...kind === 'search' && r.signs.has('') ? ['sign' as const] : [],
       // What the aim waits on, done by the company here (sitting up with the fevered child, a search where what it
       // waits on is hidden): its next step. A search is not the aim's for being made where the aim is: at Seolforfyrd

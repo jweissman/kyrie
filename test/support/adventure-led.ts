@@ -2,6 +2,7 @@ import { NodeBundleSource } from '../../src/campaign/node-bundle-source';
 import { OverlayBundleSource } from '../../src/campaign/overlay-bundle-source';
 import { Journey } from '../../src/session/journey';
 import { PlaySession } from '../../src/session/play-session';
+import type { Glance } from '../../src/presentation/glance-types';
 import { Undertakings } from '../../src/presentation/undertakings';
 import countries from '../../data/adventures/countries.json';
 import { HonestPlayer } from './honest-player';
@@ -61,6 +62,8 @@ export class AdventureLed {
     const w = this.journey.campaign.world;
     return w.relates('reached') ? w.related('reached').map(r => this.own(r.args[0]!)) : [];
   }
+  // The page as it stands.
+  get page(): Glance { return this.player.glanced.glance; }
   get aim(): string | undefined {
     const f = this.player.glanced.screen.aims?.find(a => a.followed)?.id;
     return f && this.own(f);

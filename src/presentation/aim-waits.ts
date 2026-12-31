@@ -150,20 +150,15 @@ export class AimWaits {
   // (a word, a thing tried) is no setting out, and stands. Weariness alone is the body's must: a company ready to
   // spend a development is led as ever, for that wants no sleep.
   static readonly rest = 'You are weary: rest before you go on.';
-  // Where weariness bars every act the aim wants, its wait says so instead (led: until you have slept). Nor to a bed
-  // that would take it past the hour its aim waits for (tonight): told to lie down in the Lull's own way when evening
-  // came, and weary by two in the afternoon, a led life was put to bed at the carver's, and woke with the valley shut
-  // on it for six days (OR-12489).
+  // Where weariness bars every act the aim wants, its wait says so instead (led: until you have slept). No bed
+  // that would take it past the hour its aim waits for is led to at all (NightAhead): told to lie down in the Lull's
+  // own way when evening came, and weary by two in the afternoon, a led life was put to bed at the carver's, and woke
+  // with the valley shut on it for six days (OR-12489).
   static rested(campaign: CampaignView, screen: Pick<Screen, 'expedition'>, at: { acts: Promoted[]; cands: Candidate[] }):
     Said | undefined {
-    return screen.expedition.weary && !this.of(campaign)?.sleep && !this.tonight(campaign) ? this.before(at, 'night', this.rest) : undefined;
+    return screen.expedition.weary && !this.of(campaign)?.sleep
+      ? this.before(at, 'night', this.rest) : undefined;
   }
-  // Whether what the aim waits for comes sooner than a night's sleep, begun now, would be over.
-  static tonight(campaign: CampaignView): boolean {
-    const def = Undertakings.followed(campaign), comes = def && Processes.of(campaign, def).waitsOn.comes;
-    return comes !== undefined && comes > campaign.elapsed && comes - campaign.elapsed < this.night;
-  }
-  private static readonly night = 8 * 6;
   // Hungry in a town, with food to be had there that the company can pay for (OR-12486): the same. Hungry, a company
   // cannot camp, and what it had with it is eaten: s0's had been led from the innkeeper's out to the woods and over to
   // another town, "To Levan's store, for food" passed by on eight pages of its four. Out of a town it goes on, for food
