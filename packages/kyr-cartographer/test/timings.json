@@ -2,6 +2,7 @@
   "version": 1,
   "files": {
     "test/plan-known.test.ts": 538,
-    "test/plan-holds.test.ts": 171
+    "test/plan-holds.test.ts": 171,
+    "test/plan-built.test.ts": 20
   }
 }

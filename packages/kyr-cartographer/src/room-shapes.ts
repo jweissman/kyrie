@@ -59,12 +59,14 @@ export class RoomShapes {
   private static cave(w: number, h: number, chance: Chance): Point[] {
     const lean = [2, 3, 4, 5, 7].map(n => ({ n, by: chance.of(`lean ${n}`) * 2 * Math.PI, much: 1 / Math.sqrt(n) }));
     const most = lean.reduce((sum, l) => sum + l.much, 0);
-    return this.ring(w, h, 40, turn => {
+    const drawn = this.ring(w, h, 40, turn => {
       const swell = lean.reduce((sum, l) => sum + l.much * Math.sin(l.n * turn + l.by), 0) / most;
       // Fuller than an egg toward its corners.
       const full = 1 + 0.13 * Math.sin(2 * turn) ** 2;
       return Math.min(1.08, full * (0.93 + 0.3 * swell));
     });
+    // And never past the squares it was given.
+    return drawn.map(([x, y]) => [Math.min(w, Math.max(0, x)), Math.min(h, Math.max(0, y))]);
   }
   // The squares within a line, those of them that hang together with the middle one.
   static squares(line: readonly Point[], [x, y, w, h]: Box, ground: Ground): number[] {

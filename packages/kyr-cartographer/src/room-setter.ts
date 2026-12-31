@@ -1,10 +1,12 @@
 import type { Chance } from './chance';
 import { Ground } from './ground';
+import { PlanWalls } from './plan-walls';
 import { RoomShapes } from './room-shapes';
 import { RoomUses } from './room-uses';
 import type { AskedPlace, Box, PlanAsked, PlanRoom, RoomShape, Side } from './plan-types';
 
-interface Sized { place: AskedPlace; w: number; h: number; shape: RoomShape }
+// least: how few squares across it may be, for its doors to stand clear of one another.
+interface Sized { place: AskedPlace; w: number; h: number; shape: RoomShape; least: number }
 // How many squares each column (or row) of cells is across, and where it begins; how many there are in all, and where
 // the first of all begins; and how far the plan had come, by the time.
 interface Track { wide: Map<number, number>; from: Map<number, number>; whole: number; first: number;
@@ -34,7 +36,7 @@ export class RoomSetter {
       if (!RoomShapes.fits(s.shape, at[2], at[3])) { s.shape = 'square'; }
       const own = this.chance.pick(`${id} head`, Ground.sides), head = s.shape === 'apse' ? this.upright(at, own) : own;
       const outline = RoomShapes.line(s.shape, at, { chance: this.chance.about(id), head });
-      const squares = RoomShapes.squares(outline, at, this.ground);
+      const squares = RoomShapes.squares(PlanWalls.line({ shape: s.shape, outline }), at, this.ground);
       this.rooms.push({ id, use, shape: s.shape, at, squares, outline, head });
       this.ground.carve(this.rooms.length, squares);
     }
@@ -45,17 +47,20 @@ export class RoomSetter {
   }
   private size(place: AskedPlace): Sized {
     const { asked } = this, use = RoomUses.all[place.use ?? 'plain'], own = this.chance.about(place.id);
-    const ways = [...asked.ways.filter(w => !w.later && (w.a === place.id || w.b === place.id)),
-      ...asked.leaving.filter(l => !l.later && l.from === place.id)].length;
+    // A room there from the first says nothing of the ways cut into it since.
+    const ways = [...asked.ways.filter(w => w.a === place.id || w.b === place.id),
+      ...asked.leaving.filter(l => l.from === place.id)].filter(x => (x.later ?? 0) <= (place.later ?? 0)).length;
     // Room enough on its sides for the doors it is seen to have.
-    const least = ways > 6 ? 6 : ways > 4 ? 5 : ways > 2 ? 4 : 3;
+    const shape = place.shape ?? own.pick('shape', use.shapes[asked.made]);
+    const enough = ways > 6 ? 7 : ways > 4 ? 6 : ways > 2 ? 5 : 3;
+    // Where a wall bends no door is hung.
+    const least = enough + (ways > 2 && (shape === 'cut' || shape === 'round') ? 1 : 0);
     const long = Math.max(least, own.whole('long', use.long[0], use.long[1]));
     const short = Math.max(least, own.whole('short', use.short[0], use.short[1]));
-    const shape = place.shape ?? own.pick('shape', use.shapes[asked.made]);
     // The line of a cave runs in from its bounds, here and there.
     const more = shape === 'cave' ? 1 : 0, turned = own.of('turned') < 0.5;
     const [w, h] = turned ? [short + more, long + more] : [long + more, short + more];
-    return { place, w, h, shape };
+    return { place, w, h, shape, least };
   }
   // The columns of the rooms there from the first, each as wide as its widest; and past them on either side, as each
   // comes, those of what is later.
@@ -103,10 +108,11 @@ export class RoomSetter {
   // The nearest to its own cell that is all rock, and rock about it; smaller where it must be.
   private about(s: Sized, taken: (square: number) => boolean): Box {
     const own = this.own(s), to = [this.middle(s, 0), this.middle(s, 1)] as const;
-    if (own && this.free(own, 2, taken)) { return own; }
+    if (own && Math.min(own[2], own[3]) >= Math.min(s.least, s.w, s.h) && this.free(own, 2, taken)) { return own; }
     const [[left, right], [top, foot]] = this.tracks.map(t => t.reach.get(s.place.later!)!) as
       [readonly [number, number], readonly [number, number]];
-    for (const [w, h, rock] of [[s.w, s.h, 2], [4, 4, 2], [3, 3, 2], [3, 3, 1]] as const) {
+    for (const [w, h, rock] of [[s.w, s.h, 2], [s.least, s.least, 2], [s.least, s.least, 1], [s.least, 4, 1],
+      [4, s.least, 1], [4, 4, 2], [3, 3, 2], [3, 3, 1]] as const) {
       let best: Box | undefined, least = Infinity;
       for (let y = top + 1; y + h < foot; y++) {
         for (let x = left + 1; x + w < right; x++) {

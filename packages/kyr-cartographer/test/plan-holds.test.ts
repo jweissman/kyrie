@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'bun:test';
-import { FloorPlanner, PlanChecks, PlanTurn, type FloorPlan, type PlanAsked } from '../src/index';
+import { FloorPlanner, PlanBuilt, PlanChecks, PlanTurn, type FloorPlan, type PlanAsked } from '../src/index';
 import { Floors } from './floors';
 
 // What holds of every plan, whatever is asked for: each way can be walked from room to room, no two rooms touch, no way
@@ -8,6 +8,7 @@ describe('a floor laid out', () => {
   const asked = Array.from({ length: 12 }, (_, n) => Floors.asked(n + 5)), plans = asked.map(a => FloorPlanner.plan(a));
   it('can be walked as it was asked for, however far apart its rooms are', () => {
     expect(plans.flatMap((p, n) => PlanChecks.wrong(p).map(w => `${n}: ${w}`))).toEqual([]);
+    expect(plans.flatMap(p => PlanBuilt.wrong(p))).toEqual([]);
     expect(plans.every((p, n) => p.rooms.length === asked[n]!.places.length && p.ways.length === asked[n]!.ways.length
       && p.leaving.length === 3)).toBeTrue();
     const far = asked.flatMap(a => {

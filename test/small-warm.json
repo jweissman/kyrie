@@ -1588,6 +1588,7 @@
     "test/small/hidden-types.test.ts": 19,
     "test/small/rules-apart.test.ts": 48,
     "packages/kyr-cartographer/test/plan-known.test.ts": 248,
-    "test/small/reeve-pays-on-the-green.test.ts": 14
+    "test/small/reeve-pays-on-the-green.test.ts": 14,
+    "packages/kyr-cartographer/test/plan-built.test.ts": 29
   }
 }

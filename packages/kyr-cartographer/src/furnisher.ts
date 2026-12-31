@@ -13,7 +13,10 @@ export class Furnisher {
       if (room.shape !== 'apse') { room.head = this.head(room, doors, ground); }
       const stage = new Stage(ground, room, doors, chance);
       const holes = laying.leaving.filter(l => l.inside && l.room === room.id);
-      stage.hold(holes.map(l => ground.square(l.at[0], l.at[1])));
+      stage.hold(holes.flatMap(l => {
+        const s = ground.square(l.at[0], l.at[1]);
+        return [s, ...Ground.sides.map(d => ground.next(s, d))];
+      }));
       for (const { id, kind } of place.has ?? []) { stage.stand(id, kind); }
       stage.hold(room.squares.filter(s => laying.wet.has(s)));
       const age = place.age ?? asked.age, wet = place.wet ?? asked.wet;
@@ -36,7 +39,9 @@ export class Furnisher {
         if (!last) { break; }
         left = left.filter(f => f !== last);
       }
-      return left;
+      // Lights stand on both sides of an altar, or on neither.
+      const lights = left.filter(f => f.kind === 'brazier' && f.of === undefined);
+      return lights.length === 1 && left.some(f => f.kind === 'altar') ? left.filter(f => f !== lights[0]) : left;
     });
   }
   // The squares of a room its ways and its stairs come into.

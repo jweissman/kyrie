@@ -6,8 +6,8 @@ import type { FloorPlan, PlanAsked } from './plan-types';
 // about. Whatever is asked for the same is laid the same.
 export class FloorPlanner {
   // How much rock is left between two rooms: so much, and more where a corridor cannot be had without going over
-  // another.
-  static readonly between = [3, 4, 5] as const;
+  // another, or lying hard against it.
+  static readonly between = [3, 4, 5, 6] as const;
   static plan(whole: PlanAsked): FloorPlan {
     this.checked(whole);
     if (!whole.places.length) {
@@ -41,8 +41,8 @@ export class FloorPlanner {
     let best: FloorLaying | undefined;
     for (const between of this.between) {
       const laying = new FloorLaying(asked, chance, between);
-      if (!best || laying.over < best.over) { best = laying; }
-      if (!laying.over) { break; }
+      if (!best || laying.amiss < best.amiss) { best = laying; }
+      if (!laying.amiss) { break; }
     }
     return best!;
   }

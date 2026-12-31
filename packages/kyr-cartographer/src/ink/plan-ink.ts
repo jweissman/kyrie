@@ -1,4 +1,5 @@
 import type { Box, FloorPlan, Point } from '../plan-types';
+import { PlanSolids } from '../plan-solids';
 import { InkGround } from './ink-ground';
 import { InkNames, type InkName } from './ink-names';
 import { InkPath } from './ink-path';
@@ -31,7 +32,7 @@ export class PlanInk {
       [left, top] = [Math.min(left, x), Math.min(top, y)];
       [right, bottom] = [Math.max(right, x + w), Math.max(bottom, y + h)];
     }
-    const { unit } = InkPath, [side, head, foot] = [1.6, 1.8, 2.6];
+    const { unit } = InkPath, [side, head, foot] = [1.6, 2.2, 1.9];
     return [(left - side) * unit, (top - head) * unit, (right - left + 2 * side) * unit,
       (bottom - top + head + foot) * unit];
   }
@@ -64,7 +65,7 @@ export class PlanInk {
   }
   private static body(plan: FloorPlan): string {
     const ground = new InkGround(plan, InkTones.made[plan.made], this.frame(plan));
-    const things = [...plan.fixtures].sort(({ at: a }, { at: b }) => a[1] + a[3] - b[1] - b[3]).map(f => InkSolids.of(plan, f)).join('');
+    const things = PlanSolids.of(plan).map(f => InkSolids.of(plan, f)).join('');
     return `<defs>${ground.defs()}</defs><g${plan.ways.some(w => w.open !== undefined) ? ' mask="url(#known)"' : ''}>${
       ground.drawn()}${things}${plan.doors.map(d => InkWays.door(plan, d)).join('')}${ground.lights()}</g>`;
   }

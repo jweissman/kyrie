@@ -1,6 +1,8 @@
 import type { Chance } from './chance';
 import { Ground } from './ground';
-import type { Box, FixtureKind, PlanFixture, PlanRoom, Side } from './plan-types';
+import type { Box, FixtureKind, PlanFixture, PlanRoom, Point, Side } from './plan-types';
+import { PlanSolids } from './plan-solids';
+import { PlanWalls } from './plan-walls';
 import type { Piece } from './room-uses';
 
 // How far a thing stands from the room's head, and how far across; how much of each it takes; and the side it faces,
@@ -12,6 +14,10 @@ interface Spot { across: number; down: number; wide: number; deep: number; facin
 // from another.
 export class Stage {
   private readonly held = new Set<number>();
+  // Where nothing stands but what one sits on: about a table; and the straight way between two doors that face.
+  private readonly ring = new Set<number>();
+  private readonly aisle = new Set<number>();
+  private readonly line: readonly Point[];
   private readonly own: ReadonlySet<number>;
   // How far across the room is, and how far down from its head.
   private readonly wide: number;
@@ -21,27 +27,63 @@ export class Stage {
     private readonly doors: readonly number[], private readonly chance: Chance) {
     const [, , w, h] = room.at;
     this.own = new Set(room.squares);
+    this.line = PlanWalls.line(room);
     [this.wide, this.long] = room.head % 2 ? [w, h] : [h, w];
     for (const s of doors) { this.held.add(s); for (const d of Ground.sides) { this.held.add(ground.next(s, d)); } }
+    for (const s of doors) { for (const t of doors) { this.straight(s, t); } }
+  }
+  // The straight way from a door to one that faces it, kept clear of what is only put where there is room.
+  private straight(from: number, to: number): void {
+    const { ground } = this, side = ground.x(from) === ground.x(to) ? 1 : 0;
+    if (from >= to || (!side && ground.y(from) !== ground.y(to))) { return; }
+    for (let s = from; s !== to; s = ground.next(s, side)) { this.aisle.add(s); }
   }
   hold(squares: readonly number[]): void { for (const s of squares) { this.held.add(s); } }
   // Set wherever there is a place for it: what the world has there, which is drawn whatever is not.
   stand(id: string, kind: FixtureKind): void {
-    const free = this.room.squares.filter(s => !this.doors.includes(s)), clear = free.filter(s => !this.held.has(s));
-    const by = clear.filter(s => this.wall(s) !== undefined), from = by.length ? by : clear.length ? clear : free;
-    const square = this.chance.pick(`${this.room.id} ${id}`, from.length ? from : this.room.squares);
+    const free = this.room.squares.filter(s => !this.doors.includes(s));
+    const whole = free.filter(s => PlanSolids.fits(this.line, { kind, ...this.lies(s) }));
+    const out = whole.filter(s => !this.held.has(s)), by = out.filter(s => this.wall(s) !== undefined);
+    const from = [by, out, whole, free].find(some => some.length) ?? this.room.squares;
+    const square = this.chance.pick(`${this.room.id} ${id}`, from);
     this.held.add(square);
-    this.fixtures.push({ kind, room: this.room.id, at: [this.ground.x(square), this.ground.y(square), 1, 1],
-      facing: Ground.back(this.wall(square) ?? 3), of: id });
+    this.fixtures.push({ kind, room: this.room.id, ...this.lies(square), of: id });
+  }
+  private lies(s: number): Pick<PlanFixture, 'at' | 'facing'> {
+    return { at: [this.ground.x(s), this.ground.y(s), 1, 1], facing: Ground.back(this.wall(s) ?? 3) };
   }
   set(piece: Piece): void {
     if (piece.odds !== undefined && this.chance.of(`${this.room.id} ${piece.kind} ${piece.how}`) >= piece.odds) { return; }
     if (piece.how === 'walls' || piece.how === 'strewn') { this.about(piece); return; }
-    for (const pair of this.spots(piece)) {
-      // Both of a pair, or neither: one alone looks a mistake.
-      const boxes = pair.map(spot => ({ at: this.box(spot), facing: this.turned(spot.facing) }));
-      if (boxes.every(b => this.fits(b.at)) && this.passes(boxes.map(b => b.at))) {
-        for (const b of boxes) { this.put(piece.kind, b.at, b.facing); }
+    if (piece.clear) { this.alone(piece); return; }
+    if (piece.how !== 'head' && piece.how !== 'before' && piece.how !== 'flank') {
+      for (const pair of this.spots(piece)) { this.pair(piece.kind, pair); }
+      return;
+    }
+    // Where the wall bends at the head there may be no room for it but a little way down.
+    for (let off = 0; off < 3; off++) {
+      const [pair] = this.spots(piece);
+      if (this.pair(piece.kind, pair!.map(s => ({ ...s, down: s.down + off })))) { return; }
+    }
+  }
+  // Both of a pair, or neither: one alone looks a mistake.
+  private pair(kind: FixtureKind, pair: readonly Spot[]): boolean {
+    const boxes = pair.map(spot => ({ at: this.box(spot), facing: this.turned(spot.facing) }));
+    if (!boxes.every(b => this.fits(kind, b)) || !this.passes(boxes.map(b => b.at))) { return false; }
+    for (const b of boxes) { this.put(kind, b.at, b.facing); }
+    return true;
+  }
+  // What one goes about, as long as there is room for and no longer, with floor on every side of it.
+  private alone(piece: Piece): void {
+    for (let along = piece.along ?? 1; along > 0; along--) {
+      const [[spot] = []] = this.spots({ ...piece, along }), at = this.box(spot!), facing = this.turned(spot!.facing);
+      const full = new Set(this.fixtures.flatMap(f => this.squares(f.at)));
+      const about = this.squares([at[0] - 1, at[1] - 1, at[2] + 2, at[3] + 2]);
+      if (this.fits(piece.kind, { at, facing }) && about.every(s => this.own.has(s) && !full.has(s))
+        && this.passes([at])) {
+        this.put(piece.kind, at, facing);
+        for (const s of about) { this.ring.add(s); }
+        return;
       }
     }
   }
@@ -53,6 +95,9 @@ export class Stage {
     const { wide, long } = this, even = across + (wide - across) % 2, mid = (wide - even) / 2;
     if (how === 'head') { return [[{ across: mid, down: 0, wide: even, deep: along, facing: 1 }]]; }
     if (how === 'before') { return [[{ across: mid, down: 1, wide: even, deep: along, facing: 1 }]]; }
+    if (how === 'flank') {
+      return [[mid - 1, mid + even].map((a): Spot => ({ across: a, down: 1, wide: 1, deep: 1, facing: 1 }))];
+    }
     if (how === 'middle') {
       const deep = Math.min(along + (long - along) % 2, long - 2);
       return [[{ across: mid, down: (long - deep) / 2, wide: even, deep, facing: 1 }]];
@@ -61,8 +106,9 @@ export class Stage {
       return [0, long - 1].map(down => [0, wide - 1].map((a): Spot =>
         ({ across: a, down, wide: 1, deep: 1, facing: 1 })));
     }
-    // Two rows: against the walls, turned to the middle; or a square off them, turned to the head.
-    const rows = how === 'rows', [w, d] = rows ? [across, along] : [along, across], first = rows ? 1 : 0;
+    // Two rows: against the walls, turned to the middle; or, where it is wide enough, a square off them, turned to the
+    // head.
+    const rows = how === 'rows', [w, d] = rows ? [across, along] : [along, across], first = rows && wide > 6 ? 1 : 0;
     const out: Spot[][] = [];
     if (wide < 2 * (w + first) + 1) { return out; }
     const step = d + 1, n = Math.floor((long - 2 + 1) / step), start = Math.floor((long - (n * step - 1)) / 2);
@@ -77,10 +123,11 @@ export class Stage {
   private about({ kind, how, across = 1, along = 1, n = 1 }: Piece): void {
     for (let i = 0; i < n; i++) {
       const spots = this.room.squares.flatMap(s => this.lying(s, how === 'walls', [across, along]))
-        .filter(b => this.fits(b.at));
-      const order = spots.map(b => ({ b, by: this.chance.of(`${this.room.id} ${kind} ${i} ${this.ground.told(this.ground.square(b.at[0], b.at[1]))} ${b.facing}`) }))
+        .filter(b => this.empty(b.at) && this.spare(kind, b.at));
+      const near = kind === 'stool' ? spots.filter(b => this.ring.has(this.ground.square(b.at[0], b.at[1]))) : [];
+      const order = (near.length ? near : spots).map(b => ({ b, by: this.chance.of(`${this.room.id} ${kind} ${i} ${this.ground.told(this.ground.square(b.at[0], b.at[1]))} ${b.facing}`) }))
         .sort((p, q) => p.by - q.by);
-      const free = order.find(({ b }) => this.passes([b.at]));
+      const free = order.find(({ b }) => PlanSolids.fits(this.line, { kind, ...b }) && this.passes([b.at]));
       if (free) { this.put(kind, free.b.at, free.b.facing); }
     }
   }
@@ -96,7 +143,14 @@ export class Stage {
     return Ground.sides.find(d => !this.own.has(this.ground.next(square, d)));
   }
   private squares(at: Box): number[] { return this.ground.squares(at); }
-  private fits(at: Box): boolean { return this.squares(at).every(s => this.own.has(s) && !this.held.has(s)); }
+  private fits(kind: FixtureKind, thing: Pick<PlanFixture, 'at' | 'facing'>): boolean {
+    return this.empty(thing.at) && PlanSolids.fits(this.line, { kind, ...thing });
+  }
+  private empty(at: Box): boolean { return this.squares(at).every(s => this.own.has(s) && !this.held.has(s)); }
+  // Whether what is only put here and there may stand on some squares: not on the way through, nor about a table.
+  private spare(kind: FixtureKind, at: Box): boolean {
+    return this.squares(at).every(s => !this.aisle.has(s) && (kind === 'stool' || !this.ring.has(s)));
+  }
   // Whether every door can still be come to from every other, and most of the floor is still floor.
   private passes(more: readonly Box[]): boolean {
     const all = [...this.fixtures.map(f => f.at), ...more];

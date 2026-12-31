@@ -30,8 +30,8 @@ export class FloorLaying {
   }
   get ground() { return this.setter.ground; }
   get rooms() { return this.setter.rooms; }
-  // How many times a corridor of those laid so far goes over another.
-  get over(): number { return this.ways.reduce((n, w) => n + w.over.length, 0); }
+  // How much of the corridors laid so far goes over another, or lies hard against another or against a room.
+  get amiss(): number { return this.ways.reduce((n, w) => n + w.over.length * 2, 0) + this.finder.hard(this.ways); }
   // The rest of a time, once its corridors are led.
   finish(later: number): void {
     const rooms = this.rooms.filter(r => this.asked.places.some(p => p.id === r.id && (p.later ?? 0) === later));
@@ -41,7 +41,9 @@ export class FloorLaying {
     for (const s of FloorWear.wet(this, rooms)) { this.wet.add(s); }
     for (const s of FloorWear.trodden(this, rooms)) { this.trodden.add(s); }
     this.fixtures = [...Furnisher.cleared(this, this.fixtures), ...Furnisher.of(this, rooms)];
-    this.finder.furnish(this.fixtures.flatMap(f => this.ground.squares(f.at)));
+    const [all, kept] = [this.fixtures, this.fixtures.filter(f => f.of !== undefined)]
+      .map(of => of.flatMap(f => this.ground.squares(f.at)));
+    this.finder.furnish(all!, kept!);
   }
   add(later: number): void {
     this.setter.set(later, s => this.finder.isUsed(s));

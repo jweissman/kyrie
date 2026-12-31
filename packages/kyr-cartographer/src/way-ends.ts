@@ -1,6 +1,7 @@
 import type { Chance } from './chance';
 import { Ground } from './ground';
-import type { AskedLeaving, AskedWay, Box, PlanAsked, PlanDoor, PlanLeaving, PlanRoom, PlanWay, Side } from './plan-types';
+import type { AskedLeaving, AskedWay, Box, PlanAsked, PlanDoor, PlanLeaving, PlanRoom, PlanWay, Point, Side } from './plan-types';
+import { PlanWalls } from './plan-walls';
 import type { WayFinder } from './way-finder';
 
 interface Mouth { at: Box; side: Side; squares: number[]; door: number }
@@ -12,6 +13,7 @@ export class WayEnds {
   // How many ways in each room is, from where the plan is come in by: as it was told when the room was laid.
   private readonly steps = new Map<string, number>();
   private readonly taken = new Set<number>();
+  private readonly lines = new Map<number, Point[]>();
   // A way has one door. One that is shut is met with from the nearer room, and hangs there; any other opens into the
   // farther. A passage dug or grown has none.
   doors(ways: readonly PlanWay[]): PlanDoor[] {
@@ -42,20 +44,22 @@ export class WayEnds {
     return this.asked.leaving.filter(l => (l.later ?? 0) === later).map(l => {
       const number = this.laid.rooms.findIndex(r => r.id === l.from) + 1, room = this.laid.rooms[number - 1]!;
       const sizes = l.by === 'ladder' ? [] : l.goes === 'out' ? [[1, 3], [1, 2]] : [[2, 3], [2, 2], [1, 3], [1, 2]];
-      const mouth = this.mouth(l, number, sizes as [number, number][], taken) ?? this.hole(l, room, taken);
-      for (const s of [...mouth.squares, mouth.door]) { for (const n of this.laid.ground.round(s)) { taken.add(n); } }
-      this.laid.finder.close(mouth.squares, mouth.door);
+      // Beside no other door where that can be had, if it is only by a hole in the floor.
+      const mouth = this.mouth(l, number, sizes as [number, number][], true)
+        ?? (l.goes === 'out' ? this.mouth(l, number, [[1, 3], [1, 2]], false) : undefined) ?? this.hole(l, room, taken);
+      const doors = mouth.squares.length ? this.doorstep(mouth) : [mouth.door];
+      for (const s of [...mouth.squares, ...doors]) { for (const n of this.laid.ground.round(s)) { taken.add(n); } }
+      this.laid.finder.close(mouth.squares, doors);
       return { id: l.id, room: l.from, goes: l.goes, by: l.by, at: mouth.at, side: mouth.side,
         ...mouth.squares.length ? {} : { inside: true as const } };
     });
   }
   // Cut into the rock from the room's wall, so many squares wide and deep, where nothing else is.
-  private mouth(l: AskedLeaving, number: number, sizes: readonly [number, number][], taken: ReadonlySet<number>):
-  Mouth | undefined {
+  private mouth(l: AskedLeaving, number: number, sizes: readonly [number, number][], free: boolean): Mouth | undefined {
     for (const [wide, deep] of sizes) {
       const all = this.laid.rooms[number - 1]!.squares.flatMap(square => Ground.sides.flatMap(side => {
         const mouth = this.cut(square, side, [wide, deep]);
-        return mouth && this.clear(mouth, number, taken) ? [mouth] : [];
+        return mouth && this.clear(mouth, number, free) ? [mouth] : [];
       }));
       if (all.length) {
         return all.reduce((a, b) => this.worth(l, a) >= this.worth(l, b) ? a : b);
@@ -63,8 +67,21 @@ export class WayEnds {
     }
     return undefined;
   }
-  private worth(l: AskedLeaving, { side, door }: Mouth): number {
-    return this.laid.chance.of(`${l.id} ${side}`) + this.laid.chance.of(`${l.id} ${this.laid.ground.told(door)}`) / 4;
+  // By chance: but not at a corner of its wall where there is anywhere else.
+  private worth(l: AskedLeaving, mouth: Mouth): number {
+    const { side, door } = mouth, { ground, chance } = this.laid, step = this.doorstep(mouth);
+    const along = (side + 1) % 4 as Side, number = ground.room[door]!;
+    const flat = ([[step[0]!, Ground.back(along)], [step.at(-1)!, along]] as const).every(([s, to]) => {
+      const by = ground.next(s, to);
+      return ground.room[by] === number && ground.room[ground.next(by, side)] !== number;
+    });
+    return (flat ? 2 : 0) + chance.of(`${l.id} ${side}`) + chance.of(`${l.id} ${ground.told(door)}`) / 4;
+  }
+  // The squares of its room it is come to from, along its side.
+  private doorstep({ at: [, , w, h], side, door }: Mouth): number[] {
+    const { ground } = this.laid, out = [door];
+    while (out.length < (side % 2 ? w : h)) { out.push(ground.next(out.at(-1)!, (side + 1) % 4 as Side)); }
+    return out;
   }
   private cut(square: number, side: Side, [wide, deep]: [number, number]): Mouth | undefined {
     const { ground } = this.laid, along = (side + 1) % 4 as Side, squares: number[] = [];
@@ -79,10 +96,22 @@ export class WayEnds {
     const ys = squares.map(s => ground.y(s)).sort((a, b) => a - b);
     return { at: [xs[0]!, ys[0]!, xs.at(-1)! - xs[0]! + 1, ys.at(-1)! - ys[0]! + 1], side, squares, door: square };
   }
-  private clear({ squares, door }: Mouth, number: number, taken: ReadonlySet<number>): boolean {
-    const { ground, finder } = this.laid;
-    return !taken.has(door) && !finder.isDoor(door) && squares.every(s => !ground.room[s] && !finder.isUsed(s)
-      && !taken.has(s) && (ground.beside[s] === 0 || ground.beside[s] === number));
+  // free: whether it must stand clear of every other door.
+  private clear(mouth: Mouth, number: number, free: boolean): boolean {
+    const { ground, finder } = this.laid, { taken } = this, { squares, door } = mouth;
+    if (!this.enters(mouth, number)) { return false; }
+    return !(free && this.doorstep(mouth).some(s => finder.touches(s)))
+      && !taken.has(door) && !finder.isDoor(door)
+      && squares.every(s => !ground.room[s] && !finder.isUsed(s) && !taken.has(s)
+        && (ground.beside[s] === 0 || ground.beside[s] === number));
+  }
+  // Whether the whole of its width comes to the floor of its room.
+  private enters({ at: [x, y, w, h], side }: Mouth, number: number): boolean {
+    const line = this.lines.get(number) ?? PlanWalls.line(this.laid.rooms[number - 1]!);
+    const half = (side % 2 ? w : h) / 2, long = (side % 2 ? h : w) / 2;
+    const from = [x + w / 2 - Ground.dx[side] * (long + 0.5), y + h / 2 - Ground.dy[side] * (long + 0.5)] as const;
+    this.lines.set(number, line);
+    return PlanWalls.into(line, from, Ground.back(side), half) !== undefined;
   }
   // In the room's own floor, by a wall and out of every door's way.
   private hole(l: AskedLeaving, room: PlanRoom, taken: ReadonlySet<number>): Mouth {

@@ -1,6 +1,7 @@
 import type { Chance } from './chance';
 import { Ground } from './ground';
-import type { PlanRoom, Side } from './plan-types';
+import type { PlanRoom, Point, Side } from './plan-types';
+import { PlanWalls } from './plan-walls';
 import { WayHeap } from './way-heap';
 
 export interface Found { squares: number[]; over: number[] }
@@ -12,10 +13,12 @@ interface Search {
 // other room, and of the other corridors where it can be. Where it cannot, it goes straight over one, as a way does
 // over another; and only where even that is not to be had does it run along with one.
 export class WayFinder {
-  // What a square costs beside the one it is: for a turn; beside its own two rooms, or another; beside a corridor;
-  // over one; along with one; and a door hard by another, off the middle of its wall, or at the room's head.
-  private static readonly price = { turn: 1.6, own: 0.8, other: 9, crowd: 3, over: 30, along: 60, door: 9, aside: 0.35,
-    head: 3 };
+  // What a square costs beside the one it is: for a turn; beside its own two rooms, or another; near a corridor, and
+  // hard by one; hard by a stair; over one; along with one. And what a door costs hard by another, at a corner from
+  // one, off the middle of its wall, where the wall has a corner, where the wall leaves it no room to come in, at the
+  // room's head, where something stands, and where that is one of the world's own things.
+  private static readonly price = { turn: 1.6, own: 7, other: 14, crowd: 2, hard: 22, stair: 400, over: 30, along: 90,
+    door: 400, near: 40, aside: 0.35, corner: 16, bent: 200, head: 3, thing: 60, real: 500 };
   // The number of the way through each square, from 1, and which way it runs there: 1 across, 2 down, 3 neither.
   private readonly used: Int16Array;
   private readonly runs: Uint8Array;
@@ -27,6 +30,10 @@ export class WayFinder {
   // The squares no corridor may take: a stair cut there. And those of a room something stands on.
   private readonly shut: Uint8Array;
   private furnished: ReadonlySet<number> = new Set();
+  private kept: ReadonlySet<number> = new Set();
+  // Whether a door on a side of a square opens on the floor with the whole of its width, once that is asked.
+  private readonly opens = new Map<number, boolean>();
+  private readonly lines = new Map<number, Point[]>();
   private count = 0;
   // stray: how far a corridor wanders of itself.
   constructor(private readonly ground: Ground, private readonly rooms: readonly PlanRoom[],
@@ -41,12 +48,32 @@ export class WayFinder {
   isUsed(square: number): boolean {
     return this.used[square] !== 0 || this.crowd[square] !== 0 || this.shut[square] !== 0;
   }
-  // A stair's own squares, and the one of the room it is come to from.
-  close(squares: readonly number[], door: number): void {
-    for (const s of squares) { this.shut[s] = 1; }
-    this.doors.add(door);
+  // A stair's own squares, and those of the room it is come to from.
+  close(squares: readonly number[], doors: readonly number[]): void {
+    for (const s of squares) {
+      this.shut[s] = 1;
+      for (const n of this.ground.round(s)) { this.crowd[n] = 1; }
+    }
+    for (const s of doors) { this.doors.add(s); }
   }
-  furnish(squares: readonly number[]): void { this.furnished = new Set(squares); }
+  furnish(squares: readonly number[], kept: readonly number[]): void {
+    [this.furnished, this.kept] = [new Set(squares), new Set(kept)];
+  }
+  private open(square: number): boolean {
+    return square >= 0 && (this.ground.room[square] !== 0 || this.used[square] !== 0);
+  }
+  // How many squares of these ways have something open hard by them that they do not go on to.
+  hard(ways: readonly Found[]): number {
+    return ways.reduce((n, { squares, over }) => n + squares.slice(1, -1).filter((s, i) => !over.includes(s)
+      && Ground.sides.some(d => {
+        const by = this.ground.next(s, d);
+        return by !== squares[i] && by !== squares[i + 2] && this.open(by) && !over.includes(by);
+      })).length, 0);
+  }
+  // Whether a door on this square would touch another.
+  touches(square: number): boolean {
+    return this.doors.has(square) || Ground.sides.some(d => this.doors.has(this.next[square * 4 + d]!));
+  }
   isDoor(square: number): boolean { return this.doors.has(square); }
   // Between two rooms by their numbers.
   lead(from: number, to: number): Found {
@@ -101,7 +128,7 @@ export class WayFinder {
       if (to === Ground.back(side) || (straight && to !== side)) { continue; }
       const next = this.next[square * 4 + to]!, room = this.ground.room[next];
       if (next < 0 || (room && room !== s.to)) { continue; }
-      const turn = to === side ? 0 : WayFinder.price.turn;
+      const turn = to === side ? 0 : WayFinder.price.turn + this.hardBy(square, side);
       if (room) { this.arrive(s, { state, square: next, side: to }, cost + turn); continue; }
       this.go(s, { square: next, side: to, state }, cost + turn);
     }
@@ -126,7 +153,13 @@ export class WayFinder {
       const across = this.runs[square] === 2 - side % 2;
       return across ? cost + price.over : s.merging ? cost + price.along : Infinity;
     }
-    return cost + (this.crowd[square] ? price.crowd : 0);
+    if (!this.crowd[square]) { return cost; }
+    return cost + price.crowd + this.hardBy(square, (side + 1) % 4 as Side)
+      + this.hardBy(square, (side + 3) % 4 as Side);
+  }
+  private hardBy(square: number, side: Side): number {
+    const by = this.next[square * 4 + side]!;
+    return this.shut[by] ? WayFinder.price.stair : this.used[by] ? WayFinder.price.hard : 0;
   }
   // The least there can still be to go.
   private far(square: number, to: number): number {
@@ -137,9 +170,25 @@ export class WayFinder {
   private door(number: number, square: number, side: Side): number {
     const { price } = WayFinder, { at: [x, y, w, h], head, shape } = this.rooms[number - 1]!;
     const off = side % 2 ? this.ground.x(square) + 0.5 - x - w / 2 : this.ground.y(square) + 0.5 - y - h / 2;
-    const near = this.ground.round(square).some(s => this.doors.has(s));
-    return Math.abs(off) * price.aside + (near ? price.door : 0)
+    const near = this.touches(square) ? price.door
+      : this.ground.round(square).some(s => this.doors.has(s)) ? price.near : 0;
+    const flat = ([1, 3] as const).every(turn => {
+      const by = this.ground.next(square, (side + turn) % 4 as Side);
+      return this.ground.room[by] === number && this.ground.room[this.ground.next(by, side)] !== number;
+    });
+    return Math.abs(off) * price.aside + near + (this.enters(number, square, side) ? 0 : price.bent)
+      + (flat ? 0 : price.corner)
       + (shape === 'apse' && side === head ? price.head * 3 : 0)
-      + (this.furnished.has(square) ? price.over : 0);
+      + (this.kept.has(square) ? price.real : this.furnished.has(square) ? price.thing : 0);
+  }
+  private enters(number: number, square: number, side: Side): boolean {
+    const key = square * 4 + side, known = this.opens.get(key);
+    if (known !== undefined) { return known; }
+    const line = this.lines.get(number) ?? PlanWalls.line(this.rooms[number - 1]!);
+    const at = [this.ground.x(square) + 0.5, this.ground.y(square) + 0.5] as const;
+    this.lines.set(number, line);
+    const opens = PlanWalls.into(line, at, Ground.back(side), PlanWalls.half) !== undefined;
+    this.opens.set(key, opens);
+    return opens;
   }
 }

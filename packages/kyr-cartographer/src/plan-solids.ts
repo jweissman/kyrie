@@ -1,0 +1,72 @@
+import { Ground } from './ground';
+import type { Box, FixtureKind, FloorPlan, PlanFixture, Point, Side } from './plan-types';
+import { PlanWalls } from './plan-walls';
+
+// A thing that stands on a floor as whoever draws it needs it: its foot on the floor and its height, both in squares of
+// the plan, and whether it is round.
+export interface Solid extends PlanFixture { foot: Box; high: number; round?: true }
+
+// The feet of the things in the rooms: how much of its squares each takes, and how high it is.
+export class PlanSolids {
+  // How far a foot is kept from any wall.
+  static readonly margin = 0.08;
+  static readonly high: Partial<Record<FixtureKind, number>> = { pillar: 0.75, tomb: 0.35, bier: 0.2, altar: 0.45,
+    statue: 0.8, brazier: 0.4, bench: 0.15, table: 0.3, stool: 0.2, bed: 0.175, shelf: 0.7, crate: 0.4, barrel: 0.45,
+    urn: 0.3, fire: 0.05, throne: 0.5, rack: 0.55, anvil: 0.3, hearth: 0.6, chest: 0.35, spike: 0.55, mushroom: 0.15 };
+  // What a thing leaves clear of its squares, seen from its back: on its left, behind it, on its right, before it.
+  private static readonly apart: Partial<Record<FixtureKind, readonly [number, number, number, number]>> = {
+    tomb: [0.15, 0.125, 0.15, 0.125], bier: [0.1, 0.1, 0.1, 0.1], altar: [0.1, 0.15, 0.1, 0.15],
+    bench: [0.1, 0.33, 0.1, 0.33], table: [0.15, 0.1, 0.15, 0.1], bed: [0.175, 0.1, 0.175, 0.1],
+    shelf: [0.1, 0.1, 0.1, 0.5], crate: [0.175, 0.175, 0.175, 0.175], rack: [0.1, 0.1, 0.1, 0.6],
+    anvil: [0.1, 0.35, 0.1, 0.35], hearth: [0.1, 0.1, 0.1, 0.35], chest: [0.1, 0.225, 0.1, 0.225],
+    fire: [0.1, 0.1, 0.1, 0.1], throne: [0.65, 0.1, 0.65, 0.325], rubble: [0.1, 0.1, 0.1, 0.1],
+    bones: [0.1, 0.1, 0.1, 0.1], roots: [0.1, 0.1, 0.1, 0.1], spike: [0.15, 0.2, 0.15, 0.2],
+    mushroom: [0.1, 0.1, 0.1, 0.1] };
+  // Of what is round, how far it reaches from its middle, its plinth with it.
+  private static readonly round: Partial<Record<FixtureKind, number>> = { pillar: 0.38, statue: 0.38, barrel: 0.3,
+    brazier: 0.28, stool: 0.19, urn: 0.23 };
+  static foot({ kind, at: [x, y, w, h], facing }: Pick<PlanFixture, 'kind' | 'at' | 'facing'>): Box {
+    const r = this.round[kind];
+    if (r) { return [x + w / 2 - r, y + h / 2 - r, r * 2, r * 2]; }
+    // A seat is as wide on one square as on two.
+    const narrow = kind === 'throne' && (facing % 2 ? w : h) < 2 ? 0.5 : 0;
+    const [left, back, right, front] = (this.apart[kind] ?? [0, 0, 0, 0]).map((n, i) => i % 2 ? n : n - narrow);
+    const [l, t, e, f] = [[back, left, front, right], [left, back, right, front], [front, left, back, right],
+      [right, front, left, back]][facing]!;
+    return [x + l!, y + t!, w - l! - e!, h - t! - f!];
+  }
+  // How far it is from a foot to its room's wall on a side: from the nearest point of it.
+  private static gap(line: readonly Point[], [x, y, w, h]: Box, side: Side): number {
+    // Told as if the side were the far end of a line: along it how far out, and across it the breadth of the foot.
+    const at = side % 2 ? 0 : 1, out = side < 2 ? 1 : -1, ends = at ? [y, y + h] : [x, x + w];
+    const middle = (at ? x + w / 2 : y + h / 2) * out, edge = middle + (at ? w : h) / 2;
+    let least = Infinity;
+    for (let i = 0, j = line.length - 1; i < line.length; j = i++) {
+      const a = line[j]!, b = line[i]!, low = Math.min(a[at], b[at]), most = Math.max(a[at], b[at]);
+      if (most <= ends[0]! || low >= ends[1]!) { continue; }
+      for (const t of [Math.max(low, ends[0]!), Math.min(most, ends[1]!)]) {
+        for (const k of a[at] === b[at] ? [a[1 - at]!, b[1 - at]!]
+          : [a[1 - at]! + (b[1 - at]! - a[1 - at]!) * (t - a[at]) / (b[at] - a[at])]) {
+          if (k * out > middle) { least = Math.min(least, k * out - edge); }
+        }
+      }
+    }
+    return least;
+  }
+  // How far it is from a foot to the nearest wall of its room; less than nothing where it is in it.
+  static clear(line: readonly Point[], foot: Box): number {
+    const [x, y, w, h] = foot;
+    return PlanWalls.holds(line, x + w / 2, y + h / 2)
+      ? Ground.sides.reduce((least, side) => Math.min(least, this.gap(line, foot, side)), Infinity) : -1;
+  }
+  // Whether a thing may stand so in its room: its whole foot on the floor and clear of every wall.
+  static fits(line: readonly Point[], thing: Pick<PlanFixture, 'kind' | 'at' | 'facing'>): boolean {
+    return thing.kind === 'web' || this.clear(line, this.foot(thing)) >= this.margin;
+  }
+  // Everything that stands or lies in the rooms, the farther back before the nearer.
+  static of(plan: FloorPlan): Solid[] {
+    return plan.fixtures.map(f => ({ ...f, foot: this.foot(f), high: this.high[f.kind] ?? 0,
+      ...this.round[f.kind] ? { round: true as const } : {} }))
+      .sort((a, b) => a.foot[1] + a.foot[3] - b.foot[1] - b.foot[3]);
+  }
+}

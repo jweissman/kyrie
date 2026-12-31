@@ -1,4 +1,6 @@
+import { PlanSolids } from '../plan-solids';
 import type { Box, FloorPlan, Point } from '../plan-types';
+import { PlanWalls } from '../plan-walls';
 import { InkFloor } from './ink-floor';
 import { InkPath } from './ink-path';
 import type { Tone } from './ink-tones';
@@ -6,41 +8,37 @@ import { InkTones as T } from './ink-tones';
 import { InkWays } from './ink-ways';
 import { Pen } from './pen';
 
-// The model a floor is seen as: its walls standing on the dark, with a thickness and a height, and the floor down
-// between them. The same shapes are used for each, drawn with a thicker line for a wall and farther down for its foot.
+// The model a floor is seen as, from above and a little to the south: its floor where the plan has it, the walls behind
+// standing over it with their faces seen, and those before it cut low, so that nothing on the floor is hidden.
 export class InkGround {
-  // How far the floor lies under the tops of the walls, and how thick a wall is, in squares.
+  // How high the walls behind stand, and how thick a wall is, in squares: over half of one, so
+  // that two with a square of rock between them are one wall.
   static readonly deep = 0.62;
-  static readonly wall = 0.45;
+  static readonly wall = 0.56;
   constructor(private readonly plan: FloorPlan, private readonly tone: Tone, private readonly frame: Box) {}
   defs(): string {
-    const { plan } = this, join = plan.made === 'cave' ? 'round' : 'miter', stairs = plan.leaving.filter(l => !l.inside);
-    const [crawls, ways] = [true, false].map(low => plan.ways.filter(w => (w.kind === 'crawl') === low)
-      .map(w => InkPath.way(plan, w)).join(''));
-    return `<path id="rooms" d="${plan.rooms.map(r => InkPath.room(r)).join('')}${stairs.map(l => InkPath.box(InkPath.mouth(l))).join('')}" stroke-linejoin="${join}"/>`
-      + `<path id="ways" d="${ways}" fill="none" stroke-linejoin="${join}"/>`
-      + `<path id="crawls" d="${crawls}" fill="none" stroke-linejoin="round"/>`
-      + this.mask('open', this.mass(0, '#fff'))
-      + this.mask('floor', `<g mask="url(#open)">${this.down(InkGround.deep, this.mass(0, '#fff'))}</g>`)
-      + this.mask('all', this.mass(InkGround.wall, '#fff')) + this.faded()
+    const { plan } = this, walls = PlanWalls.of(plan).map(shape => `<path d="${InkPath.line(shape)}"/>`).join('');
+    return `<g id="walls" stroke-linejoin="${plan.made === 'cave' ? 'round' : 'miter'}">${walls}</g>`
+      + this.mask('floor', this.mass(0, '#fff')) + this.mask('open', this.raised(0, '#fff'))
+      + this.mask('all', this.raised(InkGround.wall, '#fff')) + this.faded()
       + '<filter id="soft" x="-5%" y="-5%" width="110%" height="110%"><feGaussianBlur stdDeviation="7"/></filter>'
       + `<radialGradient id="glow">${([[0, 0.6], [0.35, 0.34], [0.7, 0.1], [1, 0]] as const).map(([at, much]) =>
         `<stop offset="${at}" stop-color="${T.glow}" stop-opacity="${much}"/>`).join('')}</radialGradient>`;
   }
   // The walls, and the floor in them, with its stairs.
   drawn(): string {
-    const { tone, plan } = this, { wall } = InkGround;
-    return `<g filter="url(#soft)" opacity=".9">${this.down(0.9, this.mass(0.5, '#000'))}</g>`
-      + [0.75, 0.6, 0.45, 0.3, 0.15].map(d => this.down(d, this.mass(wall - 0.03, tone.face))).join('')
-      + this.down(0.02, this.mass(wall, tone.edge)) + this.mass(wall - 0.05, tone.top) + this.mass(0.06, tone.edge)
-      + `<g mask="url(#open)">${this.sheet(tone.inner)}${Pen.drawn(this.courses(), tone.face, 1.1)}</g>`
+    const { tone, plan } = this, { wall, deep } = InkGround;
+    return `<g filter="url(#soft)" opacity=".9">${this.up(-0.45, this.mass(0.5, '#000'))}</g>`
+      + [0.3, 0.15].map(d => this.up(-d, this.mass(wall - 0.03, tone.face))).join('')
+      + this.raised(wall, tone.edge) + this.raised(wall - 0.05, tone.top) + this.raised(0.06, tone.edge)
+      + `<g mask="url(#open)">${this.sheet(tone.inner)}${this.up(deep, Pen.drawn(this.courses(), tone.face, 1.1))}</g>`
       + `<g mask="url(#floor)">${this.sheet(tone.bed)}${InkFloor.of(plan, tone)}${
         plan.leaving.map(l => InkWays.leaving(l, tone)).join('')}</g>`;
   }
   // The light of every flame, on the floor, the things and the tops of the walls of its own room.
   lights(): string {
     const { unit } = InkPath, far = { fire: 5.6, hearth: 5.6, brazier: 3.4, altar: 3 } as Record<string, number>;
-    const lit = this.plan.fixtures.filter(f => far[f.kind]);
+    const lit = PlanSolids.of(this.plan).filter(f => far[f.kind]);
     return `<g mask="url(#all)">${lit.map(f => {
       const [x, y, w, h] = this.plan.rooms.find(r => r.id === f.room)!.at, r = far[f.kind]! * unit;
       const [left, top] = [(x - 0.5) * unit, (y - 0.5) * unit],
@@ -57,11 +55,14 @@ export class InkGround {
     const [x, y, w, h] = this.frame.map(n => InkPath.say(n));
     return `<mask id="${id}" maskUnits="userSpaceOnUse" x="${x}" y="${y}" width="${w}" height="${h}">${what}</mask>`;
   }
-  private down(squares: number, what: string): string { return `<g transform="translate(0 ${InkPath.say(squares * InkPath.unit)})">${what}</g>`; }
+  private up(squares: number, what: string): string { return `<g transform="translate(0 ${InkPath.say(-squares * InkPath.unit)})">${what}</g>`; }
+  // The same from the floor to the tops of the walls behind.
+  private raised(more: number, colour: string): string {
+    return [0, 0.25, 0.5, 0.75, 1].map(d => this.up(d * InkGround.deep, this.mass(more, colour))).join('');
+  }
   // Everything that is open, and so much more about it.
   private mass(more: number, colour: string): string {
-    const [rooms, ways, crawls] = [0, 0.94, 0.5].map(n => InkPath.say((n + 2 * more) * InkPath.unit));
-    return `<g fill="${colour}" stroke="${colour}"><use href="#rooms" stroke-width="${rooms}"/><use href="#ways" stroke-width="${ways}"/><use href="#crawls" stroke-width="${crawls}"/></g>`;
+    return `<use href="#walls" fill="${colour}" stroke="${colour}" stroke-width="${InkPath.say(2 * more * InkPath.unit)}"/>`;
   }
   // The courses of the walls that face whoever looks, where they were built or cut.
   private courses(): string {

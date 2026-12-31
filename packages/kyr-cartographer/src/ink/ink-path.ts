@@ -1,5 +1,5 @@
 import { Chance } from '../chance';
-import type { Box, FloorPlan, PlanLeaving, PlanRoom, PlanWay, Point } from '../plan-types';
+import type { Box, PlanRoom, Point } from '../plan-types';
 
 // The lines of a drawing, as the paths of an SVG: points in squares of the plan, told in the drawing's own units.
 export class InkPath {
@@ -38,36 +38,6 @@ export class InkPath {
   }
   static room(r: PlanRoom): string {
     return r.shape === 'cave' || r.shape === 'round' ? this.curve(r.outline) : this.line(r.outline);
-  }
-  // A corridor by its middle: with its corners where it was cut, and wandering where it was not. One that goes on out
-  // of what is known goes on to the edge of its last square.
-  static way(plan: FloorPlan, way: PlanWay): string {
-    const at = way.squares.map((s): Point => [s % plan.width + 0.5, Math.floor(s / plan.width) + 0.5]);
-    if (way.open !== undefined) {
-      const [x, y] = at.at(-1)!, d = way.open;
-      at.push([x + [0.5, 0, -0.5, 0][d]!, y + [0, 0.5, 0, -0.5][d]!]);
-    }
-    if (plan.made !== 'cave') {
-      return this.line(at.filter((_, i) => !i || i === at.length - 1
-        || at[i - 1]![0] !== at[i + 1]![0] && at[i - 1]![1] !== at[i + 1]![1]), false);
-    }
-    const bent = at.map(([x, y], i): Point => i < 1 || i > at.length - 2 ? [x, y]
-      : [x + (this.uneven(x * 2, y * 2, 5) - 0.5) * 0.34, y + (this.uneven(x * 2, y * 2, 6) - 0.5) * 0.34]);
-    const [first, last] = [bent[0]!, bent.at(-1)!];
-    return `M${this.at(first[0], first[1])}${bent.slice(1, -1).map((p, i) => {
-      const [a, b] = this.middle(p, bent[i + 2]!);
-      return `Q${this.at(p[0], p[1])} ${this.at(a, b)}`;
-    }).join('')}L${this.at(last[0], last[1])}`;
-  }
-  // The floor of a stair or a passage that leaves, and half a square of the room it leaves, so that no wall is between.
-  static mouth({ at: [x, y, w, h], side }: PlanLeaving): Box {
-    const into = 0.5, off = 0.03;
-    switch (side) {
-      case 0: return [x - into, y + off, w + into, h - 2 * off];
-      case 2: return [x, y + off, w + into, h - 2 * off];
-      case 1: return [x + off, y - into, w - 2 * off, h + into];
-      default: return [x + off, y, w - 2 * off, h + into];
-    }
   }
   // The edge of a patch of squares, round its corners: of water, of ground that lies higher.
   static patch(squares: ReadonlySet<number>, width: number): string {
