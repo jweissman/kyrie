@@ -189,12 +189,22 @@ Module world_bonds "Standing with people, and what each of them values" {
   // Somebody hired for a week (people.kyr's hiredUntil; DR-673) raises it themselves, once, after a night's rest from the
   // fourth day: a share, or they go when the week is out. One question is asked at a time, and the next waits a day.
   // The week out, they go from the first town the company is in; and one left waiting goes when it is out.
+  // Or before that, once the company is home with coin come in since they were hired (broughtIn, people.kyr): they ask it
+  // of what has been counted out in front of them, which the company may have other uses for (DR-657).
   // None of it is asked at every step (test/reads-census): the night slept is weighed against the week, and not the clock;
   // the hour a question may be put, and the week's end, are each a part of a rule by itself, which waits for its watch
   // (RuleTimers); and that the week is out is written once, so that only then is it asked where the company stands.
-  Query raisesShare(who: group, c: group) means hiredUntil(who) > lastSlept(c) and hiredUntil(who) <= lastSlept(c) + 576
-    and not raisedShare(who) and not onShare(who, c) and not asks(who, c)
-    and not asleep(c) and not threatened(c) and joinedAs(?m, who) and awake(?m).
+  Query mayRaise(who: group, c: group) means hiredUntil(who) > lastSlept(c) and not raisedShare(who) and not onShare(who, c)
+    and not asks(who, c) and not asleep(c) and not threatened(c) and joinedAs(?m, who) and awake(?m).
+  Query broughtHome(who: group, c: group) means broughtIn(who) >= 24 and at(c, ?p) and settled(?p).
+  Query raisesShare(who: group, c: group) means hiredUntil(who) <= lastSlept(c) + 576 and mayRaise(who, c)
+    and not broughtHome(who, c).
+  Rule raises_share_home when broughtIn(?r) >= 24 and travelsWith(?r, ?c) and company(?c) and not weekOut(?r) and mayRaise(?r, ?c)
+    and broughtHome(?r, ?c)
+    says "'{broughtIn(?r) / count(memberOf(?m, ?c))} coin of that would be an equal share,' says {?r}. 'Give me it, and I am in this with you. If not, I go when the week is out.'" {
+    Assert raisedShare(?r). Assert asksShare(?r, ?c). Assert asks(?r, ?c). Assert addressed(?r, ?c).
+    Set favourNext(clock) to watch(clock) + 144.
+  }
   Rule raises_share when byTheWeek(?r) and hiredUntil(?r) > 0 and travelsWith(?r, ?c) and company(?c) and raisesShare(?r, ?c) and watch(clock) >= favourNext(clock)
     says "'You have me for the week,' says {?r}. 'I would sooner have an equal share of what we find. Otherwise I go when the week is out.'" {
     Assert raisedShare(?r). Assert asksShare(?r, ?c). Assert asks(?r, ?c). Assert addressed(?r, ?c).
