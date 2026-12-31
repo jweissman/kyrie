@@ -36,9 +36,9 @@ describe('a row before play', () => {
     expect(pages.flatMap(([at, p]) => p.rows.filter(r => !r.act?.kind).map(r => `${at}: ${r.id}`))).toEqual([]);
     const acts = (p: { rows: { act: PageAct }[] }) => p.rows.map(r => r.act);
     expect(acts(OpeningPages.title(kept))).toEqual([{ kind: 'new' }, { kind: 'continue' }]);
-    // And its rail's (OR-4850): the serial (DR-393), Options, and the encyclopedia's first page.
-    expect(acts({ rows: [...OpeningPages.title(kept).rail!] })).toEqual([{ kind: 'serial', to: 'on' }, { kind: 'options' },
-      { kind: 'read', href: 'encyclopedia/index.html' }]);
+    // And its rail's (OR-4850): the serial (DR-393), the arenas (DR-686), Options, and the encyclopedia's first page.
+    expect(acts({ rows: [...OpeningPages.title(kept).rail!] })).toEqual([{ kind: 'serial', to: 'on' },
+      { kind: 'read', href: 'arenas/index.html' }, { kind: 'options' }, { kind: 'read', href: 'encyclopedia/index.html' }]);
     expect(acts(OpeningPages.begin())).toEqual([{ kind: 'begin', how: 'build' }, { kind: 'begin', how: 'set-out-now' },
       { kind: 'title' }]);
     // Options' rows turn to its parts, each part's set or open, and Back goes to where it was turned to from (OR-8546).
@@ -62,7 +62,8 @@ describe('a row before play', () => {
     // The encyclopedia's front door over the page in both (EncyclopediaOverlay), never a window of its own.
     for (const row of [...title.rows, ...title.rail!]) { PageActs.take(painted, row)(); }
     for (const row of [...ZxPages.title(zx).rows, ...ZxPages.title(zx).rail!]) { row.go(); }
-    expect(painted.did).toEqual(['anew', 'way continue', 'phase serial', 'phase options', 'entry encyclopedia/index.html']);
+    expect(painted.did).toEqual(['anew', 'way continue', 'phase serial', 'entry arenas/index.html', 'phase options',
+      'entry encyclopedia/index.html']);
     expect(zx.did).toEqual(painted.did);
     const begun = app('begin'), zxBegun = app('begin');
     for (const row of BeginMenu.rows(begun)) { row.go(); }

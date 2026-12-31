@@ -32,9 +32,10 @@ export class ZxKeys {
     if (e.metaKey || e.ctrlKey || e.altKey) { return; }
     // An entry of the encyclopedia over the screen has them all (EncyclopediaOverlay).
     if (document.querySelector('.enc-overlay')) { return; }
-    // What is pressed and is no row, come to by Tab, has its own Enter: where one is, and the save to take.
+    // What is pressed and is no row, come to by Tab, has its own Enter: where one is, the save to take, and
+    // a mark of the rail, by which the title's arenas, Options and books are opened.
     if ((e.key === 'Enter' || e.key === ' ')
-      && (e.target as HTMLElement | null)?.closest?.('[data-control="where"], [data-action="download"]')) { return; }
+      && (e.target as HTMLElement | null)?.closest?.('[data-control="where"], [data-control="rail-mark"], [data-action="download"]')) { return; }
     if ((e.target as HTMLElement | null)?.closest?.('input, textarea')) {
       if (e.key === 'Escape') { (e.target as HTMLElement).blur(); }
       return;
