@@ -189,6 +189,11 @@ export class LedUnchosen {
   static remembered(campaign: Pick<CampaignView, 'history'>): Drawn | undefined {
     return this.logs.get(campaign.history)?.get(campaign.history.length);
   }
+  // Whether an aim was the one followed on a page since the last command, another taken up in its place from there.
+  static putBy(campaign: Pick<CampaignView, 'history'>, aim: string): boolean {
+    for (let page = this.remembered(campaign); page; page = page.before) { if (page.aim === aim) { return true; } }
+    return false;
+  }
   // How many commands running it was led before, and not chosen: a command it was not drawn before at all (the company
   // elsewhere, a journey's later legs, a fight's blows) is passed over, so that a row passed over in the kitchen is
   // still passed over on coming back from the cellar; one it was drawn before and not led ends the run. Read back no

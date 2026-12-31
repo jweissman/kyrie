@@ -3223,6 +3223,7 @@
     "test/structures-drawn.test.ts": 3000,
     "test/tide-bell.test.ts": 4500,
     "test/smiths-beat.test.ts": 3500,
-    "test/abbeys-stood.test.ts": 28400
+    "test/abbeys-stood.test.ts": 28400,
+    "test/story-on-the-way.test.ts": 3600
   }
 }

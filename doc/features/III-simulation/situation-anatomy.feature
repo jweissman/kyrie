@@ -329,7 +329,16 @@ Feature: Situations of participants, circumstances, interests, tensions and ways
       | a led life read by page, 30 December (OR-13850)
     How: acceptance: a leg on which somebody of a story speaks to the company, or a story begins where it stands, is the
       journey's last, and the page there has the row for it
-    Status: open (30 Dec)
+    Spec: test/story-on-the-way.test.ts
+    In: a journey past where a story begins
+    Test: stops where somebody of it is dying, and he may be sat down by
+    Test: stops where somebody of it calls to the company, once, and goes on by them after
+    Test: and there offers to take up what he wants, but not in turn with what she had to tell him
+    Status: closed (30 Dec, promises-1230): a leg on which somebody of a story speaks to the company, and teaches it what an
+      aim of the story stands on, is the journey's last (StoryBegun); so it is where the story begins with somebody dying at its
+      feet, and the page there has the row to talk to him. A country's own errand told on the way stops nothing, as before.
+      And an aim put by for one that somebody there has spoken of is not offered back in its turn with nothing done between
+      (LedUnchosen.putBy): the first led life stopped so was offered the two of them by turns
     When: M22-beta, World
 
   @OR-13899 @P2 @defect

@@ -14,6 +14,7 @@ import { ArrivalAttention, type Attention, type AttentionReason } from '../prese
 import { ActionFeedbackView } from '../presentation/action-feedback';
 import { LightOnTheWay } from './light-on-the-way';
 import { SeenPerceptions } from './seen-perceptions';
+import { StoryBegun } from './story-begun';
 import { ToldConsequences } from '../presentation/told-consequences';
 import { TaughtInPassing } from '../presentation/taught-in-passing';
 
@@ -335,6 +336,11 @@ export class Travel {
     // way out, and the journey went on to the church without a word of it (OR-13341).
     const asking = this.asking(campaign, now, before);
     if (asking) { return this.stops('answer', asking); }
+    // A story begun to its face is taken up or gone by on a page, never by the journey (OR-13852).
+    const story = StoryBegun.among(campaign, event, RuleWords.said(event).filter(p => !this.aside(campaign, p)));
+    if (story) {
+      return { requiresDecision: true, reasons: ['said', 'story'], stop: this.gist(story.text), by: `rule:${story.id.split('@')[0]!}` };
+    }
     const heard = this.heard(campaign, event, here), asks = heard.why ? ArrivalAttention.asks(campaign) : [];
     const groups = this.groups(campaign), hostile = groups.some(g => this.hostile(campaign, g));
     const reasons: AttentionReason[] = [...heard.reasons, ...asks,

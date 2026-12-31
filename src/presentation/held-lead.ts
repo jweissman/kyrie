@@ -204,9 +204,13 @@ export class HeldLead {
   // One that whoever is here has spoken of (Undertakings.raised), with a step to take now: offered while the company
   // stays, whatever else it follows, and before any other. It is said to somebody who waits for it, as an answer is, so
   // it ranks among the marked, and is drawn plain (weighs).
+  // Never one just put by here for the one followed, nothing done between: called to from the forge, with word for the
+  // smith already her aim, s4's mage was offered to hear him, then to tell him, then to hear him, five pages of the
+  // green, the way to him in gold beneath (OR-13852).
   private static raised(campaign: CampaignView, screen: Screen): Promoted | undefined {
     const by = Undertakings.raised(campaign), aim = !by.size ? undefined
-      : this.others(campaign, screen).find(a => by.has(a.id) && this.open(campaign, screen, a.id));
+      : this.others(campaign, screen).find(a => by.has(a.id) && !LedUnchosen.putBy(campaign, a.id)
+        && this.open(campaign, screen, a.id));
     const row = aim && HeldActs.follow({ ...screen, aims: [aim] });
     return row && { ...row, weighs: true };
   }
