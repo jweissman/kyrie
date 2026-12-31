@@ -1,4 +1,5 @@
 import { Outline } from './outline';
+import { Overhead } from './overhead';
 import type { Box, FloorPlan, PlanFixture, PlanLeaving, PlanRoom, PlanWay, Point } from './plan-types';
 import { PlanWalls } from './plan-walls';
 import type { Pointed } from './pointing';
@@ -8,6 +9,7 @@ import { Stones } from './relief/stones';
 import { Things } from './relief/things';
 import { DoorsAndStairs } from './relief/ways';
 import { Scan } from './scan';
+import { TreeRoots } from './tree/tree-roots';
 
 type Line = readonly Point[];
 
@@ -22,7 +24,8 @@ export class PointedAt {
   private readonly rooms: ReadonlyMap<string, PlanRoom>;
   private constructor(private readonly plan: FloorPlan) { this.rooms = new Map(plan.rooms.map(r => [r.id, r])); }
   static all(plan: FloorPlan): Pointed[] {
-    const of = new PointedAt(plan), standing = [...plan.fixtures.map(f => of.thing(f)), ...of.piers(), ...of.doors()];
+    const of = new PointedAt(plan);
+    const standing = [...plan.fixtures.map(f => of.thing(f)), ...of.piers(), ...of.doors(), ...of.trees()];
     // What stands nearer is drawn over what it hides: the lower its foot is on the page, the nearer.
     standing.sort((a, b) => b.at[1] + b.at[3] - a.at[1] - a.at[3]);
     return [...standing, ...of.ways(), ...plan.rooms.map(r => of.room(r))].filter(p => p.outline.length > 2);
@@ -49,6 +52,16 @@ export class PointedAt {
       return { name: this.name('pier', [at[0], at[1]], id), what: 'pier', kind: 'pier', room: id, at,
         outline: PointedAt.shaped([line], high), high, why: { by: 'record' } };
     }));
+  }
+  // A great tree, told by its trunk where it stands and by all of its crown where that is not seen through.
+  private trees(): Pointed[] {
+    const trees = this.plan.shapes?.trees ?? [], { unit } = PointedAt;
+    return Overhead.of(this.plan).map(({ of, crown }, i): Pointed => {
+      const { at: [x, y], trunk } = trees[i]!, half = trunk * TreeRoots.wide;
+      const { on, wide, corner } = TreeRoots.of(trees[i]!).seen(unit);
+      return { name: of, what: 'thing', kind: 'greattree', at: [x - half, y - half, 2 * half, 2 * half], high: 4,
+        outline: PointedAt.traced(on, wide, corner), crown, why: { by: 'record' } };
+    });
   }
   private doors(): Pointed[] {
     const { plan, plan: { doors, leaving, width } } = this, stone = Stones.of(plan);
