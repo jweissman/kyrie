@@ -212,7 +212,7 @@ export class Recourses {
   // That one; and, of those met who would go for more than the company has, the one who asks least.
   private static sought(from: From, known: Acquainted): { first: Hand | undefined; dear: Dear | undefined } {
     const here = this.here(from), purse = Companions.purse(from.world, from.playerActor ?? 'party');
-    const ranked: Hand[][] = [[], [], []], { possible, dear } = Companions.among(from);
+    const ranked: Hand[][] = [[], [], []], { possible } = Companions.among(from);
     for (const who of possible) {
       const at = known.where(who), hire = at ? Companions.hire(from.world, who) : 0;
       // Told of here, and not here to be seen: they are nowhere it knows (OR-13290: on a village's green, the one its
@@ -220,11 +220,13 @@ export class Recourses {
       if (!at || hire > purse || (at === here && from.world.one('at', who) !== here)) { continue; }
       ranked[at === here ? 0 : known.met(who) ? 1 : 2]!.push({ who, at, ...hire > 0 ? { paid: true as const } : {} });
     }
-    const more = dear.flatMap(who => {
+    return { first: this.nearest(ranked.find(some => some.length) ?? [], known), dear: this.dear(from, known) };
+  }
+  static dear(from: From, known: Acquainted): Dear | undefined {
+    return Companions.among(from).dear.flatMap(who => {
       const at = known.met(who) ? known.where(who) : undefined;
       return at ? [{ who, at, hire: Companions.hire(from.world, who) }] : [];
-    }).toSorted((a, b) => a.hire - b.hire);
-    return { first: this.nearest(ranked.find(some => some.length) ?? [], known), dear: more[0] };
+    }).toSorted((a, b) => a.hire - b.hire)[0];
   }
   // Of those met, or of those told of, the one the company comes to first (OR-12901): at the cisterns' doorway a cleric
   // was told to ask a man in the town, and led to him, where one a step behind her would come for the same coin.

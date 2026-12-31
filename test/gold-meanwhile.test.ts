@@ -23,8 +23,8 @@ const country = `
   Relation delved(group). Relation heard(group).
   Objective delve when not delved(party) toward hall "Go down into the barrow.".
   Goal false.`;
-const at = async (more = '') => {
-  const t = (await Tiny.start(country.replace('Goal false.', `${more} Goal false.`), { party: [{ name: 'Tam',
+const at = async (more = '', of = country) => {
+  const t = (await Tiny.start(of.replace('Goal false.', `${more} Goal false.`), { party: [{ name: 'Tam',
     raceId: 'human', classId: 'warrior' }], horizon: ['services', 'needs', 'inhabitants', 'bonds', .../looking|Hazard/.test(more) ? ['probing'] : []] })).follow('delve');
   await t.play('To the barrow\'s mouth');
   return t;
@@ -230,6 +230,20 @@ describe('an aim beyond the company as it stands', () => {
     await t.follow('delve').play('To the smithy');
     expect(t.glance.continuance?.said).toContain(AimGrown.more);
     expect(gold(t)).toEqual([]);
+  }, 30000);
+});
+describe('an aim that waits on hands', () => {
+  // Down a drop, no way back known, nobody was named where a way not yet taken led: kite's mage in the undercroft was
+  // told who was looking for work in every room about it, and not there (OR-14037).
+  it('says who and where though no way to them is known from here', async () => {
+    const t = await at(`${told} Place pit "the bone-pit" is room within barrow indoors.
+      Place nook "the bone-nook" is room within barrow indoors. Passage slot "the slot" is door between pit and nook.
+      Passage hatch "the hatch" is door between pit and hall. Passage pipe "the pipe" is path between mouth and pit one way. Passage crawl "the crawl" is path between nook and mouth.`,
+    country.replace('  Passage stair "the stair" is path between mouth and hall.\n', ''));
+    for (const s of ['pipe,t__pit', 'hatch,t__hall', 'hatch,t__pit']) { await t.perform(`go(t__${s})`); }
+    expect(gold(t)).toEqual(['To the bone-nook']);
+    expect(t.glance.continuance?.said).toEndWith(
+      `${AimGrown.more} Nell, at the inn, is looking for work. There is more of the barrow to be seen first.`);
   }, 30000);
 });
 describe('an aim beyond the company in another country', () => {

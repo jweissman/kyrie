@@ -9,6 +9,7 @@ import { CompanyRecall } from './company-recall';
 import { Strangers } from './strangers';
 import { CompanySenses } from './company-senses';
 import { Knowing } from './knowing';
+import { Words } from './words';
 import { PlayerRevision } from './player-revision';
 import { type Hand, Processes, type Recourse, Recourses } from '../process';
 
@@ -29,6 +30,15 @@ export class Outmatched {
   static hand(campaign: CampaignView): Hand | undefined {
     const now = PlayerRevision.of(campaign);
     return now.reading('hand', () => Recourses.hand(campaign, new Acquaintance(now, Knowing.here(campaign) ?? '')));
+  }
+  // Whoever it has met that would come for more coin than it has, where nobody would for what it has: who, where they
+  // are and their price (OR-14110). One alone is told so of the fight itself (need).
+  static dearer(campaign: CampaignView): string | undefined {
+    if (Recourses.alone(campaign)) { return undefined; }
+    const now = PlayerRevision.of(campaign), here = Knowing.here(campaign) ?? '';
+    const dear = now.reading('dear', () => Recourses.dear(campaign, new Acquaintance(now, here)));
+    const at = dear && dear.at !== here ? `, at ${CompanySenses.label(campaign, dear.at)},` : '';
+    return dear && `${Words.upper(this.called(campaign, dear.who))}${at} would come for ${dear.hire} coin: more than you have.`;
   }
   // Whether a band the aim names, or that stands where it names, is beyond the company as it stands, allies and all
   // (a contested opening's lead: contested).

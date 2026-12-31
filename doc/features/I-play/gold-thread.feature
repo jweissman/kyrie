@@ -1743,11 +1743,15 @@ Feature: Aims and the gold thread
     In: World › Gold to the deep, on the coast
     Test: leads every life on coast12 by gold into the deep, and a first expedition home
 
-  @OR-14037 @P3 @defect
+  @OR-14037 @P3
   Scenario: Wherever an aim waits on more hands, the page says who would go, if anybody is known who would
     Wanted: In the undercroft the page says that the aim waits on "more hands, or more seasoning", and names nobody; in the
       charnel passage, the old working face and the old drain beside it, it goes on "Joyce Hayward, at Falkor's herb-shop, is
       looking for work." | what led lives meet, the night of 31 December (52928281753): kite's mage, moves 30 to 39
-    How: to be looked into: on those pages of the undercroft a way to a room not yet seen leads, in no gold, and the word of who would go is left out with it
-    Status: open (31 Dec)
+    Spec: test/gold-meanwhile.test.ts
+    In: an aim that waits on hands
+    Test: says who and where though no way to them is known from here
+    Status: closed (31 Dec): whoever would go was named only where a row leads toward them; they are named now wherever
+      the aim waits on hands, a way to a room not yet seen leading or none. Shown in a small country, down a drop with
+      no way back known; kite's undercroft itself was not played again
     When: M22-beta, World

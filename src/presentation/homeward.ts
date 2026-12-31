@@ -47,7 +47,8 @@ export class Homeward {
       // With no way that stands open known, the way the company knows, shut while such a band holds a room of it (the
       // ford road, below Morrow's yard), is never said to be unknown. A healer's own room is the way's end.
       : this.band(campaign, !bed ? this.legs(campaign, Knowing.here(campaign), town, { barred: true })
-        : next ? [next.id, ...healer || town(next.id) ? [] : this.legs(campaign, next.id, town, { able: true })] : []);
+        : healer && !town(next?.id ?? '') ? this.ahead(campaign, healer, next?.id)
+        : next ? [next.id, ...town(next.id) ? [] : this.legs(campaign, next.id, town, { able: true })] : []);
     const round = past && (!healer || risky) ? this.round(campaign, screen, cands)
       : !healer && this.snared(campaign, town) ? this.round(campaign, screen, cands, this.snares) : undefined;
     return round ? { bed: round } : past ? { past }
@@ -129,10 +130,22 @@ export class Homeward {
   // toldWhere; DR-528): toward the place one way on from the nearest it has been in (KnownWays.told), as an aim is led
   // to a place only told of.
   private static told(campaign: Campaign, open: Candidate[], ways: Map<string, string>): Candidate | undefined {
-    const here = Knowing.here(campaign), on = CompanyLodging.healers(campaign).filter(p => p !== here)
-      .flatMap(p => KnownWays.told(campaign, p)?.to ?? []);
-    const [first] = on.flatMap(to => this.legs(campaign, here, id => id === to, { able: true })[0] ?? []);
+    const first = this.tellings(campaign)[0]?.[0];
     return first ? open.find(c => (ways.get(c.exit ?? '') ?? this.journey(c)) === first) : undefined;
+  }
+  // The rooms of the way to each healer so told of, one that goes past no band that would fall on the company first.
+  private static tellings(campaign: Campaign): string[][] {
+    const here = Knowing.here(campaign);
+    return CompanyLodging.healers(campaign).filter(p => p !== here).flatMap(p => KnownWays.told(campaign, p)?.to ?? [])
+      .map(to => this.legs(campaign, here, id => id === to, { able: true })).filter(legs => legs.length > 0)
+      .toSorted((a, b) => Number(!!this.band(campaign, a)) - Number(!!this.band(campaign, b)));
+  }
+  // The rooms led to by a healer's step: the whole of the way to one only told of, which a band further on holds as
+  // surely as one next door. Read of its next room alone, the gold carried one of the fallen out of Rosemound toward
+  // Fieldkeep, whose yard is held, and stopped a step on; and from Rosemound led there again (OR-14038).
+  private static ahead(campaign: Campaign, step: Candidate, next = this.journey(step)): string[] {
+    const told = this.tellings(campaign)[0];
+    return !next ? [] : told?.[0] === next ? told : [next];
   }
   // Somebody here to ask where one is, in talk with them: nobody tends the company where it stands, and it knows of
   // nobody who would.

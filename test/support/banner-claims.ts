@@ -18,7 +18,7 @@ export class BannerClaims {
   static readonly none = /no way to a bed or a healer is known from here/;
   static readonly seasoning = new RegExp('^What is left of (.+) lies past more than (?:the company|you) can take as '
     + '(?:it stands|you stand): '
-    + '(?:more hands, or more seasoning, first|a night under a roof first, for .+)\\.$');
+    + '(?:(?:more hands, or )?more seasoning, first|a night under a roof first, for .+)\\.$');
   static breaches(campaign: Campaign, glance: Pick<Glance, 'continuance'> | undefined): string[] {
     const said = glance?.continuance?.said;
     if (!said) { return []; }
