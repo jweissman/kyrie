@@ -8,9 +8,9 @@ import { Threads } from '../../src/frame/threads';
 
 // The resting scene's menu is the frame's (OR-1071): over the atlas's grid of kinds and places, with and without an
 // aim followed, the frame's tree drawn with each fold open, and with all of them, is the menu the page had built, and
-// its marks are the page's old folds (MenuOracle). The walks hold it at every turn (test/menu-tree). And over the same
-// frames no thread of the Atlas is broken (Threads; how each is broken by hand is test/small/threads'): that spec had
-// drawn twenty of these thirty again for it (OR-13306).
+// its marks are the page's old folds (MenuOracle). The walks hold it at every turn (test/census-walks). And over the
+// same frames no thread of the Atlas is broken (Threads; how each is broken by hand is test/small/threads'): that spec
+// had drawn twenty of these thirty again for it (OR-13306).
 const frames = new Map<string, ReturnType<Glanced['frame']>>();
 const drawn = async (kind: Kind, at: Where, aim: boolean) => {
   const key = `${kind} ${at} ${aim}`, frame = frames.get(key)

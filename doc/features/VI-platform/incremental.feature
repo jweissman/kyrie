@@ -161,7 +161,7 @@ Feature: Incremental computation
       so every install of a crossing projected every actor of the world again (kite's southern march: 4,796 actors,
       1.6 s). Redeclared reads the two modules' declarations; the oracle (Projection.oracle) holds each install to
       everyone projected again, fact for fact and in order, over every start and two crossings
-      (test/projection-joined), and the golden walk's digests and checkpoint (test/projection-joined-walk)
+      (test/projection-joined), and the golden walk's digests and checkpoint (test/census-walks)
 
   Scenario: The country beyond a march-stone a journey is bound for is drawn before the journey comes to it
     Spec: test/prepared-toward.test.ts
