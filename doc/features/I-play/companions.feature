@@ -620,6 +620,30 @@ Feature: Companions and hirelings
       handed to empty hands is taken up, a counter asks whom a thing is for, and a cold player's word
     When: M22-beta, Game
 
+  @OR-14041 @P1 @requirement
+  Scenario: Whoever was hired wants something the company's aim would cost them
+    Wanted: "Find somebody, negotiate, equip them, survive something together, encounter a conflict of interest, and decide
+      whether to continue together" | a review the owner passed on, 31 December (DR-656)
+    Spec: test/borrowed-coat.test.ts
+    In: somebody hired who will not have the dead robbed
+    Test: asks it in the vault, and his answers lead there before the gathering up
+    Test: left what he wears, he stays for nothing and for good, and the priest has a bed for whoever left it
+    Test: robbed with the rest, he gives his wage back at the top of the steps, and is won back by what is given back
+    Test: taken, may be put back while the company is still down there
+    Test: promised that it will not be sold, he lets it be worn, and goes if it is
+    Status: closed (31 Dec): one such, under the village's church. A second, of another want and on other ground, is
+      OR-14042
+    When: M22-beta, Game
+
+  @OR-14042 @P2 @requirement
+  Scenario: A hire's want against the aim is met in other places than one vault
+    Wanted: found walking OR-13999, 31 December: every life's hire has the one quarrel with it, over what the founder wears
+    How: two or three more, of other wants (a prisoner they know, a debt to whoever the company is set against, a way
+      they will not go), drawn for the life and by the ground. Acceptance: of a dozen drawn lives that hire, no two in a
+      row meet the same one first
+    Status: open (31 Dec)
+    When: M22-beta, Game
+
   @OR-14020 @P1 @defect
   Scenario: Somebody the company is told of by name is found where they were said to be, or said to be gone
     Wanted: The keeper on kite sent a warrior to the herb-shop for "Emeny Rook"; the shop's page named Joyce Hayward and
