@@ -2002,3 +2002,8 @@ Feature: Fights that cost
     How: the act says whom its failure rouses, and Provocation reads it as it reads whom a failure sets on the company
     Status: open (31 Dec)
     When: M22-beta, World
+
+  Scenario: says on its row that failing means a fight, and how hard a one
+    Spec: test/features/conflict/going-in-unseen.pin.test.ts
+    In: Conflict › Going in unseen
+    Test: says on its row that failing means a fight, and how hard a one

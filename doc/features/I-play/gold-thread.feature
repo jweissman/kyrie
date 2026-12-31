@@ -1725,3 +1725,8 @@ Feature: Aims and the gold thread
       Hands are found by the one record of it (Recourses), and AimMeanwhile's word gives way to it wherever a foe is what
       holds the aim (AimReason.hands). Food, a fare, a healer or a key are as they were, each by its own evidence
     When: M22-beta, Game
+
+  Scenario: leads every life on coast12 by gold into the deep, and a first expedition home
+    Spec: test/features/world/gold-to-the-deep.pin.test.ts
+    In: World › Gold to the deep, on the coast
+    Test: leads every life on coast12 by gold into the deep, and a first expedition home
