@@ -47,7 +47,7 @@ describe('trade\'s question', () => {
     // Buying: every ware and service at once, one list (rule 10), never three a page; Sell… after it.
     expect(first.page).toEqual({ at: 0, of: 2 });
     const entries = first.rows.slice(0, -1);
-    expect(entries.length).toBe(1 + 1 + 2 + 10 + 1 + 1);
+    expect(entries.length).toBe(1 + 1 + 1 + 10 + 1 + 1);
     // The haggle over all of them first: it had been last, past every sale that it lowers (OR-13426).
     expect(entries.map(r => r.label).slice(0, 3)).toEqual(['Haggle with Levan', 'A torch', 'Plate mail']);
     expect(first.list).toEqual({ id: TradeQuestion.buying, label: 'Their wares', rows: entries.map(r => r.id) });
@@ -96,10 +96,12 @@ describe('trade\'s question', () => {
     expect(at('A torch')).toMatchObject({ command: 'buy_item(A torch,p1)', priced: { coin: 1, left: 8 } });
     // Beyond the purse, dear, by the purse and the price (no words read).
     expect(at('Plate mail').priced).toEqual({ coin: 100, left: 1, dear: true });
-    // A ware bought for one of the company: a row for each in the act's own words, its comparison a field.
-    expect(at('A spear for Wenna · better than your club')).toMatchObject({ command: 'buy_item(spear,wenna)',
-      priced: { coin: 3, left: 2, versus: 'better than your club' } });
-    expect(at('A spear for Bran').priced).toEqual({ coin: 3, left: 2 });
+    // A ware two of the company could have is one row, which asks whom it is for: a row for each in the act's own
+    // words, its comparison a field.
+    expect(at('A spear…')).toMatchObject({ command: 'focus:ask:trade:spear', priced: { coin: 3, left: 2 } });
+    const whom = TradeQuestion.rows(Counter.trading(), { page: 0, who: 'Levan', purse: 12, whom: 'spear' }).rows;
+    expect(whom).toMatchObject([{ label: 'A spear for Wenna · better than your club', command: 'buy_item(spear,wenna)',
+      priced: { coin: 3, left: 2, versus: 'better than your club' } }, { label: 'A spear for Bran', priced: { coin: 3, left: 2 } }]);
     // What nothing buys is shut, its price and none left said as fields.
     expect(at('Lamp oil')).toMatchObject({ id: 'trade:ware:oil', disabled: 'Not to be bought today',
       priced: { coin: 1, left: 0 } });
@@ -107,6 +109,11 @@ describe('trade\'s question', () => {
     const drawn = (c: Choice) => c.label === 'Plate mail' ? 0 : c.label === 'A torch' ? 1 : TradeQuestion.plain;
     const led = TradeQuestion.rows(Counter.trading(), { page: 0, who: 'Levan', purse: 12, drawn }).rows;
     expect(led.slice(0, 3).map(r => r.label)).toEqual(['Plate mail', 'Haggle with Levan', 'A torch']);
+    // And the aim's own where it is bought for one of them: the row that asks is led with, and bears what is in it.
+    const bran = TradeQuestion.rows(Counter.trading(), { page: 0, who: 'Levan', purse: 12,
+      drawn: c => c.label === 'for Bran' ? 0 : TradeQuestion.plain });
+    expect(bran.rows[0]!.label).toBe('A spear…');
+    expect(bran.sides![bran.rows[0]!.id]!.map(c => c.label)).toContain('for Bran');
   });
   it('keeps the trade\'s page through a thing bought, and goes back to the first on Back', () => {
     const focus: Focus = { kind: 'talk', with: 'levan', page: 2, trading: true };
@@ -119,5 +126,9 @@ describe('trade\'s question', () => {
     expect(bought.focus).toEqual(focus);
     expect(Focusing.turned({ focus, command: { kind: 'trade', open: false }, campaign, turned: [] }).focus)
       .toMatchObject({ trading: false, page: 0 });
+    // Whom a thing is for, asked on the same page of it, and let go by anything done.
+    const asked = Focusing.turned({ focus, command: Focusing.parse('focus:ask:trade:spear')!, campaign, turned: [] }).focus;
+    expect(asked).toEqual({ ...focus, whom: 'spear' });
+    expect(Focusing.unarmed(asked)).toEqual(focus);
   });
 });

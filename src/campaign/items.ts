@@ -139,7 +139,9 @@ export class Items {
       targetId: options.target, seed: options.seed,
       source: { id: options.source, kind: 'shrine', name: options.name ?? domain.name } });
   }
-  // worn: back into its own slot where that is free (a thing taken off someone and given back to them).
+  // worn: back into its own slot where that is free (a thing taken off someone and given back to them). A weapon they
+  // can use is taken up by whoever has none in hand (OR-13999: an axe handed to a bare-handed hire went into her pack,
+  // and she fought the next fight with her fists).
   static transfer(store: CreatureStore, moved: ItemRef & { worn?: boolean }, owner: string,
     recipient: string): CombatEvent[] {
     const { id, label, worn } = moved;
@@ -151,8 +153,9 @@ export class Items {
       if (!item || !to.state.hp) { throw new Error('Transfer needs an owned item and living recipient'); }
       from.state.inventory = from.state.inventory!.filter(i => i.id !== id);
       WeaponMagic.move(id, from, to);
-      const slot = worn ? store.catalog.get(item.definition).slot : undefined;
-      const free = !!slot && !to.state.inventory?.some(i => i.equipped
+      const { slot } = store.catalog.get(item.definition);
+      const taken = slot === 'weapon' && Creation.canEquip(store.catalog, to, item.definition);
+      const free = (worn || taken) && !!slot && !to.state.inventory?.some(i => i.equipped
         && store.catalog.get(i.definition).slot === slot);
       (to.state.inventory ??= []).push({ ...item, equipped: free });
       lease.commit(lease.creatures);

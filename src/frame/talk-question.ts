@@ -98,7 +98,8 @@ export interface TalkAsked {
   // What the talk is left by, offered on every page of it for each client to draw its own way (DR-332, OR-9744: the
   // page an × in the corner, and Escape; the terminal its back): a row of the four only where there is nothing else to
   // say or do. Of somebody who waits on an answer it is their leave, their question left as it is. Trading, it goes
-  // back to what can be said (TradeQuestion.back), as is the page of the company's own words.
+  // back to what can be said (TradeQuestion.back), as is the page of the company's own words; whom a thing is
+  // for, to the counter.
   dismiss: Choice;
   // Every row of the question as drawn, each with its command: Trade (opens), the next page
   // (focus:page:<n>) and the leave where it is one (focus:place, or take_leave); trading, a page of the trade
@@ -220,11 +221,11 @@ export class TalkQuestion {
       ...this.dealt(who, trade, { counter, campaign, drawn }), trades, opened: [...focused.opened] };
     const beyond = focus.trading ? [...focused.answers, ...salient, ...focused.more] : [];
     const traded = focus.trading ? TradeQuestion.rows(out, { page: focus.page, who: counter?.name ?? talk.subject.name,
-      purse: screen.purse.coin, drawn, asks: !!focus.asks, aimed: this.golden(replies, beyond) }) : undefined;
+      purse: screen.purse.coin, drawn, asks: !!focus.asks, whom: focus.whom, aimed: this.golden(replies, beyond) }) : undefined;
     const { beside, ...named } = traded || paged.own ? this.alone((traded?.rows ?? paged.shown) as Choice[], campaign)
       : this.leading(this.talking(out), { ...context, out, steps, all: [...salient, ...focused.more] });
     const hidden = traded?.hidden ?? later.filter(x => !paged.shown.includes(x)).flatMap(x => x === 'trade' ? counted : [x]);
-    return { ...out, ...named, ...traded ? { page: traded.page } : {}, ...traded?.list ? { list: traded.list } : {},
+    return { ...out, ...named, ...traded ? { page: traded.page } : {}, ...traded?.asks ? { dismiss: this.said(focus.page) } : {}, ...traded?.list ? { list: traded.list } : {},
       marks: this.marks(named.rows, replies, { services: counted, hidden, sides: traded?.sides ?? {},
         leave: this.left(g, talk, replies, beside), talk: beyond }) };
   }
