@@ -43,9 +43,7 @@
     "test/advancement.test.ts": 21513,
     "test/adventure-library.test.ts": 9697,
     "test/adventure-names.test.ts": 1695,
-    "test/adventures-entered-s4.test.ts": 435915,
-    "test/adventures-entered-s7.test.ts": 225987,
-    "test/adventures-entered.test.ts": 866264,
+    "test/adventures-entered.test.ts": 150000,
     "test/adventures-played-census-1.test.ts": 554838,
     "test/adventures-played-census-2.test.ts": 426494,
     "test/adventures-played-census-3.test.ts": 535379,
@@ -624,10 +622,8 @@
     "test/gold-follow.test.ts": 20585,
     "test/gold-into-the-dark.test.ts": 27697,
     "test/gold-riddle-way.test.ts": 21443,
-    "test/gold-rounds-b.test.ts": 89337,
-    "test/gold-rounds-d.test.ts": 247334,
-    "test/gold-rounds-e.test.ts": 308535,
-    "test/gold-rounds.test.ts": 116620,
+    "test/gold-rounds-b.test.ts": 37000,
+    "test/gold-rounds.test.ts": 421000,
     "test/gold-second-trip.test.ts": 93446,
     "test/gold-thread.test.ts": 116465,
     "test/gold-walk.test.ts": 60135,
@@ -2559,7 +2555,7 @@
     "test/small/destroyed-grave.test.ts": 397,
     "test/small/gold-rests-hurt.test.ts": 5100,
     "test/small/idle-after-wait.test.ts": 745,
-    "test/gold-rounds-c.test.ts": 262966,
+    "test/gold-rounds-c.test.ts": 191000,
     "test/small/ledger-merge.test.ts": 1500,
     "test/small/test-for.test.ts": 1800,
     "test/small/combat-alone.test.ts": 2600,
@@ -3229,6 +3225,7 @@
     "test/at-once-a1.test.ts": 70000,
     "test/at-once-kite.test.ts": 100000,
     "test/at-once-s0.test.ts": 50000,
-    "test/no-throw.test.ts": 680000
+    "test/no-throw.test.ts": 680000,
+    "test/led-lives.test.ts": 400
   }
 }
