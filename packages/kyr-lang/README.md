@@ -44,8 +44,9 @@ The types of a member's arguments are not kept: Kyrie's typecheck reads every us
 | `bun scripts/kyr-corpus-digest.ts` | every module of `data/` makes what it made before (half a minute) |
 | `bun run test:lang:corpus` | that, and the whole corpus linted (`bin/kyrie lint`, some three minutes): the contract Kyrie holds the language to |
 
-CI's job "the language" runs the first and the last. A spec whose subject is the language belongs in `test/`, importing
-nothing of Kyrie; its time is kept in `test/timings.json` (`bun run timings` in this folder).
+CI's job "the language" runs the first and the last. A spec whose subject is the language belongs in `test/`,
+importing nothing of Kyrie. Time it with `bun test <file>` in this folder, and write that into `test/timings.json` by
+hand: `bun run timings` for one spec changes the kept times of others too.
 
 ## The grammars, base first
 
@@ -97,8 +98,8 @@ An effect sentence is read by `parseAbility(id, name, text, resolve)`. Its own f
 
 `KyrInterpreter` is a module, a World and an act to the next World and a trace of why, knowing nothing of any host.
 `KyrInterpreter.check(text)` reads and checks a module; `KyrInterpreter.start(module)` begins it in the world its
-Initially changes make, its rules fired to rest; `offered()` lists the acts the world offers, and `take(act)` gives
-the next interpreter and what the act did. Its semantics are written down in
+Initially changes make, each rule read once and those that settle until none fires; `offered()` lists the acts the world
+offers, and `take(act)` gives the next interpreter and what the act did. Its semantics are written down in
 [packages/kyr-lang/doc/reference/semantics.md](doc/reference/semantics.md), and its examples are `src/examples/door.kyr` (a room,
 a key and a door), `src/examples/lamps.kyr` and `src/examples/cell.kyr` (the door grown into a small story). From Kyrie's checkout: `bin/kyrie kyr check <file.kyr>` and
 `bin/kyrie kyr run <file.kyr> [<act> ...]`. Kyrie's runtime is held to it: each example played on the runtime by the

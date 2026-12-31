@@ -30,11 +30,12 @@ export type KyrChecked = { module: Module; notes: string[] } | { error: string; 
 // packages/kyr-lang/doc/design/direction-2026-11-28-kyr-product.md (archived: docs-prune-2026-12-28)): a module, a
 // World and an act to the next World and a trace of why, standing on the language alone and knowing nothing of any
 // host. Its semantics, which a host's runtime is held to (packages/kyr-lang/doc/reference/semantics.md): - a module
-// begins in the world its Initially changes make, its rules then fired to rest (KyrRest); - an act is offered for each
-// binding of its parameters to the module's entities of their types (an `entity` parameter takes any) for which its
-// Requires holds and whose changes the world admits (no count past nothing); - an act taken is its transition committed
+// begins in the world its Initially changes make, its rules then read (KyrRest: each once, and those that settle
+// until none fires); - an act is offered for each binding of its parameters to the module's entities of their types
+// (an `entity` parameter takes any) for which its Requires holds and whose changes the world admits (no count past
+// nothing); - an act taken is its transition committed
 // (Transitions): its On success changes, bound, made as one moment (each If read before any change), then the rules are
-// fired to rest; - the goal is reached when the module's Goal holds; - a company perceives the module's observations
+// read so again; - the goal is reached when the module's Goal holds; - a company perceives the module's observations
 // where it stands, and learns what they teach (KyrObservations: by their senses, against a difficulty, noticed by a
 // capability; lang5-1201), and holds the objectives whose condition holds (KyrObjectives); - an act resolved by a check
 // (`Resolve check(…)`) is offered as any act is, and taken, comes off or not by the dice (KyrDice, a port), its On
@@ -116,7 +117,7 @@ export class KyrInterpreter {
   }
   // The aims the world holds, in the module's order (KyrObjectives).
   aims(): KyrAim[] { return KyrObjectives.held(this.world); }
-  // The same company having learned what it perceives: the next interpreter, the rules fired to rest after.
+  // The same company having learned what it perceives: the next interpreter, the rules read after.
   learn(actor: string, dark = false): KyrInterpreter {
     const { taught } = this.perceived(actor, dark);
     if (!taught.length) { return this; }
@@ -133,7 +134,7 @@ export class KyrInterpreter {
     const chosen = offer.act;
     const action = this.module.actions.find(a => a.id === chosen.action)!;
     // Its transition run through the one lifecycle (a check's outcome drawn by the dice, its means planned again by
-    // it), then the rules fired to rest.
+    // it), then the rules read (KyrRest).
     const attempt = this.attempts.get(chosen.id) ?? 0;
     const plan = action.resolve ? Transitions.plan(this.world, offer.t, chosen.binding,
       { check: this.drawn.bind(this, chosen, attempt) }) : offer.plan;

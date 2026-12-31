@@ -19,9 +19,9 @@ the acts offered, or says the goal is reached.
 
 A world is a set of facts (`at(key, cell)`, `locked(door)`) and measures (`light(hall) = 2`). A module begins in the
 world its `Initially` changes make, and a `Place` and a `Company` write where things are (`at`). Then its rules are
-fired to rest (below). The only relation the reference knows of itself is `at(entity, place)`, which places and
-companies are written with; the only kinds it knows are theirs, `place` and `group`. Everything else a module
-declares.
+read once, and those that settle again until none fires (below). The only relation the reference knows of itself is
+`at(entity, place)`, which places and companies are written with; the only kinds it knows are theirs, `place` and
+`group`. Everything else a module declares.
 
 ## An act
 
@@ -69,26 +69,28 @@ bin/kyrie kyr run packages/kyr-lang/src/examples/stuck.kyr "force(party)" "force
 ```
 
 An act resolved by anything else (a fight, `combat(…)`; a purchase; a spell, `invoke(…)`) is a host's: the reference
-never offers it, and `check` says so.
+never offers it, and `check`, which does not know the name, refuses the module (OR-14101). A module with such an act is
+checked by a `ModuleCompiler` given the host's signatures.
 
 ## A rule
 
-After an act, the rules are fired to rest. Pass after pass, the rules are read in the order they are written. Each
-fires once for each binding of its `?variables` for which its `when` holds, in the world the firings before it left.
-A firing that changes nothing is no firing, and says nothing. The rules are at rest after a pass in which none
-fires. A module whose rules never come to rest (one rule undoes what another does) is refused, naming the rules still
-firing.
+After an act, the rules are read once, in the order they are written. Those that settle, which are all the rules of a
+module that says `Rules settle.`, are then read again, pass after pass. In a pass each fires once for each binding of
+its `?variables` for which its `when` holds, in the world the firings before it left. A firing that changes nothing is
+no firing, and says nothing. The rules are at rest after a pass in which none fires. Rules that settle and never come
+to rest (one undoes what another does) are refused, naming those still firing; without `Rules settle.` the same two
+fire once each, and that is all.
 
 In lamps.kyr, `glow` fires twice after the act, once for `?l` the brass lamp and once for the tin, and each says its
 own words. A rule written `once` keeps its own latch (`outside_once()` in door.kyr), and the trace shows it.
 
 Each firing is told with why: each test of its `when` as it held, bound (`at(party, yard) and not outside_once()`).
 
-Kyrie's runtime reads its rules a pass a watch, as time passes, where the reference reads them to rest. For a rule
-that latches what it does, which is how the corpus is written, the two agree. As a game begins it fires them once,
-before anyone acts, as a watch fires them, so that what they make true holds from the start; but only those that say
-nothing. One that says something waits for the first watch, where the company hears it and the runtime answers it (a
-warning, a foe falling on the company), until an opening can tell it (OR-8030).
+Kyrie's runtime reads its rules a pass a watch, as time passes, where the reference reads them after each act. For a
+rule that latches what it does, which is how the corpus is written, the two agree. As a game begins it fires them
+once, before anyone acts, as a watch fires them, so that what they make true holds from the start; but only those that
+say nothing. One that says something waits for the first watch, where the company hears it and the runtime answers it
+(a warning, a foe falling on the company), until an opening can tell it (OR-8030).
 
 A module of several files is read as its files' declarations one after another, in the order its manifest names
 them. In a watch, a rule that reads what a rule written after it writes waits for the next watch, so the order of its
