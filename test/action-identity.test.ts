@@ -47,7 +47,8 @@ describe('one action identity across clients', () => {
       const kept = (host as unknown as { session: PlaySession }).session.campaign;
       expect(Digest.of(terminal.campaign)).toBe(Digest.of(kept));
       expect(Identity.offer(done.leaf.glance?.offer)).toEqual(Identity.offer(Identity.terminal(terminal)?.offer));
-      expect(Identity.terminal(terminal)?.acts.some(a => a.why === 'held')).toBe(false);
+      // The aim taken up is offered no more; another the company holds may stand beside its gold (DR-652).
+      expect(Identity.terminal(terminal)?.acts.map(a => a.choice)).not.toContain(follow.choice);
     }
   }, 300000);
 });

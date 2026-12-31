@@ -412,8 +412,11 @@ export class RowDepth {
     if (lenient && this.parted(words)) { return true; }
     if (this.particles.has(last.toLowerCase()) || this.subject(words) || this.part(words)) { return false; }
     if (words.length > 1 && /^[A-Z]/.test(last)) { return !/^(Ask|Tell)$/.test(words[0]!) || words.length > 2; }
-    return words.slice(1, -1).some((w, i) => this.articles.test(w) && words.length - (i + 1) <= 5);
+    return this.fetched.test(words.at(-2) ?? '')
+      || words.slice(1, -1).some((w, i) => this.articles.test(w) && words.length - (i + 1) <= 5);
   }
+  // What is had by the measure, with no article ("Resolve to get charcoal", of "… from Ianto's fuel boat").
+  private static readonly fetched = /^(get|fetch|bring|buy)$/i;
   // A head that ends on a clause's subject still waiting for its verb ("Resolve to find out why the survey outpost",
   // shed of "on Tethys IV went silent": OR-8694): the words after its last "why", "whether", "how" … are a thing named
   // after its article and no copula, so what was shed held the clause's verb.

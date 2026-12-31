@@ -42,20 +42,27 @@ describe('an undertaking held to from the page', () => {
   }, 20_000);
   // A job asked for is not followed over a story's aim the player follows (gold-follows-the-job), and its gold is that
   // aim's: PursuitWalk, which takes any gold, reads such a walk as never lost. Asked for, it has a row to be taken up
-  // by while the company is there (Undertakings.raised), and none once it goes out after the other.
+  // by while the company is there (Undertakings.raised) and in the town's streets (DR-652), and none once it is out of
+  // the town after the other.
   it('is lost at the first press whose gold is another aim\'s, with the place, the rows and why', async () => {
-    const t = await T.start(Board.key('mark'), 30, ['Objective vigil when not been(party, oak_shrine) toward oak_shrine "Sit the vigil at the shrine.".']);
+    const t = await T.start(Board.key('mark'), 30, ['Place moor "the moor" is room outdoors.',
+      'Passage lane "the lane" is path between oak_green and moor.', 'Place cairn "the cairn" is room outdoors.',
+      'Passage track "the track" is path between moor and cairn.',
+      'Objective vigil when not been(party, cairn) toward cairn "Sit the vigil at the cairn.".']);
     await t.play(Board.matter);
     Pursuit.follow(t.campaign, 't__vigil');
     const asking = new HonestPlayer(t.session);
     const ask = PlayerView.choices(t.campaign).find(r => r.choice.name === 'Ask Finnan what work there is')!;
     const work = (await Undertaken.by(asking.glanced, ask.choice.id))!;
-    expect(work.given(asking.glanced)).toMatchObject({ kept: 'step', by: expect.stringMatching(/^Resolve to/) });
+    const resolved = { kept: 'step', by: expect.stringMatching(/^Resolve to/) };
+    expect(work.given(asking.glanced)).toMatchObject(resolved);
     await t.play('To the green');
+    expect(work.given(new HonestPlayer(t.session).glanced)).toMatchObject(resolved);
+    await t.play('To the moor');
     const player = new HonestPlayer(t.session), walk = await HeldWalk.of(player, work, 1);
-    expect(walk.lost).toMatchObject({ n: 0, place: 't__oak_green', follows: 't__vigil',
+    expect(walk.lost).toMatchObject({ n: 0, place: 't__moor', follows: 't__vigil',
       by: 'held, in the Notes alone; the page follows t__vigil' });
-    expect(walk.lost!.rows).toContain('*To the shrine');
+    expect(walk.lost!.rows).toContain('*To the cairn');
   }, 20_000);
   // Sent on an errand while what they chose is beyond them, and the errand done: nothing is followed, and the page
   // names the one that waits (OR-13501). Written lost, for the census read no more than the aim followed (OR-13696).

@@ -5,6 +5,8 @@ import { PlaySession } from '../src/session/play-session';
 import { PlayerView } from '../src/presentation/player-view';
 import { ScreenModel } from '../src/ui/screen-model';
 import { ActionFeedbackView } from '../src/presentation/action-feedback';
+import { CompanyRecall } from '../src/presentation/company-recall';
+import { GlanceLines } from '../src/presentation/glance-lines';
 import { Narrator, type Leaf } from '../src/presentation/narrator';
 import { ObservationText } from 'kyr-lang';
 import { Expressions } from '../src/rules/expressions';
@@ -52,7 +54,13 @@ class Audit {
     for (const e of world.module.entities.filter(x => x.alias && ObservationText.known(world, x) !== x.name)) {
       if (e.name.length > 4 && all.some(t => t.includes(e.name))) { out.push(`unlearned name ${e.name}`); }
     }
-    return all.length ? out : [...out, 'nothing told'];
+    return all.length || (leaf.moved && this.known(s)) ? out : [...out, 'nothing told'];
+  }
+  // Come to a place known well, each of whose sentences has been recalled: its name tells it, and what is new there
+  // (GlanceLines.wellKnown, OR-11250). A fen gone back and forth over had been said to answer with nothing.
+  private static known(s: PlaySession): boolean {
+    const recall = CompanyRecall.of(s.campaign), lines = ScreenModel.build(s.campaign).observed;
+    return lines.length > 0 && lines.every(o => GlanceLines.wellKnown(o.text, recall.recalledSince(o.id)));
   }
   static async walk(seed: string, origin: string, steps: number): Promise<string[]> {
     const w = await WorldAssembler.assemble(seed, NodeBundleSource.shared,

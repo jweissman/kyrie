@@ -72,6 +72,9 @@ Module name_asked "The name asked for" {
 
   // ── What is different below ────────────────────────────────────────────────────────────────────────────────────
   // Called by it, whoever keeps the way down stands aside: for good, or, where the company gave its own, for a day.
+  // Where they are to be found is told with it: led lives had held the errand, and been told by the page that nobody had
+  // said where they were.
+  Rule tells_where when knows(party, told) and at(leader, ?where) once { Assert tellsWhere(told, leader, ?where). }
   Objective says_it when knows(party, told) and able(leader) until heard(leader) toward leader "Call {leader} by the name of {first}.".
   Action say_name(actor: group, site: place) "Call {leader} by the name of {first}" before leader {
     Requires knows(actor, told) and at(leader, site) and at(actor, site) and able(leader) and not heard(leader) and not tolerates(leader, actor).

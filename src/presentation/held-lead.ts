@@ -174,7 +174,7 @@ export class HeldLead {
         : this.taking(campaign, screen, a.id);
       const talk = row && !LedUnchosen.stood(campaign, here, row) ? this.asked(campaign, a.id, at) : 'passed';
       if (talk !== 'passed') {
-        return talk === 'led' ? undefined : talk ? this.into(campaign, row!, talk, screen) : row;
+        return talk === 'led' ? undefined : { ...talk ? this.into(campaign, row!, talk, screen) : row!, weighs: true };
       }
     }
     return undefined;

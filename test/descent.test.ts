@@ -47,6 +47,11 @@ import { Played } from './support/played';
 // out, and Arlen and Aghavan went home from the first town's door. It is answered as it is asked, by the first of its
 // answers, and is in no record: which of them it is is drawn, and moves with the troubles there are.)
 class Descent {
+  private static readonly tends = /^\^(Use .* on |See to |Bind )/;
+  private static whole(s: PlaySession): boolean {
+    const { creatures, partyIds } = s.campaign.readout;
+    return creatures.filter(c => partyIds.includes(c.id)).every(c => c.state.hp >= c.base.maxHp);
+  }
   static choices(seed: string): string[] {
     return readFileSync(new URL(`./fixtures/descent/${seed}.choices`, import.meta.url), 'utf8').split('\n').filter(Boolean);
   }
@@ -71,6 +76,8 @@ class Descent {
     for (const [i, step] of this.choices(seed).entries()) {
       // Taken as a player would where the town's ways follow its quarters (OR-8098): by the quarter's heart.
       const c = await Quartered.choice(s, new RegExp(step, 'i'));
+      // What the record used on somebody hurt, where the dice have left nobody hurt.
+      if (!c && this.tends.test(step) && this.whole(s)) { continue; }
       const offered = () => PlayerView.choices(s.campaign).map(x => x.choice.name).join(' | ');
       if (!c) { throw new Error(`Choice ${i + 1}, ${step}, is not offered: ${offered()}`); }
       await Played.leg(s, c.choice.id);

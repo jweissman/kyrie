@@ -148,9 +148,8 @@ export class QuantityExpeditions {
       for (let i = 0; i < 80 && s.campaign.running && this.here(s) !== 'region__s1_ud'; i++) {
         const from = s.campaign.history.length;
         if (!await h.step().catch(() => false)) { break; }
-        // And whoever asks a favour on the way there is answered, as below: unanswered, the man with the adze came for
-        // Wenna on her way home, and she lay senseless in the shop with a pearl in her pack (pufopude's debt life).
-        await FavourAsked.put(s.campaign.history.slice(from), () => this.ids(s), x => this.act(s, x));
+        // Whoever asks a favour is answered by the same player, or he would answer again from the page he had.
+        await FavourAsked.put(s.campaign.history.slice(from), () => this.ids(s), x => h.glanced.perform(x));
       }
       for (const e of s.campaign.history.slice(at)) { trip.presses[this.kind(e.action)]++; }
       // And, come to the stair, made ready there as every later expedition is: the ledge searched, the one waiting

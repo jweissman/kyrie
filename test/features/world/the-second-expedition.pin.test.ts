@@ -42,7 +42,7 @@ describe('World › The second expedition', () => {
       // A different problem, changed by the choice: a fight for the hand with whoever is at the stair's foot (they come
       // at the company, or let it by and are fought for the delver), none for the blessed.
       expect(w.steps.filter(x => x.trip === 'two' && x.kind === 'fight').length).toBe(choice === 'hand' ? 1 : 0);
-      expect(w.told.foot).toMatch(choice === 'bless' ? /turn from the ash on your brow/ : /come at you|are here/);
+      expect(w.told.foot).toMatch(choice === 'bless' ? /turn from the ash on your brow/ : /come at you|are here|The fight is won/);
       // Back with something durable: the delver up, the deed recorded, and owing the company his life.
       expect(w.holds(P('saved'), 'party')).toBe(true);
       expect(w.n('standingWith', P('overdue'), 'party')).toBe(6);

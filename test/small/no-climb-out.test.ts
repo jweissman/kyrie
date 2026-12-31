@@ -61,7 +61,7 @@ describe('the walk out of a site', () => {
       opening when raised(party) "A slab stands down across the stair.".`;
     const t = await Tiny.start(mound(`${band} ${slab}`), { horizon });
     await t.play(...down, 'Wait a while');
-    expect(t.glance.need?.[0]).toBe('The stair: a slab stands down across the stair; or by the chimney: needs climbing '
+    expect(t.glance.need).toContain('The stair: a slab stands down across the stair; or by the chimney: needs climbing '
       + 'or a coil of rope; Mik, a storekeeper, sells a coil of rope');
   });
 

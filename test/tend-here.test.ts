@@ -60,7 +60,9 @@ describe('a hurt companion', () => {
       const leaf = structuredClone(r.leaf!), tend = leaf.glance!.acts.find(a => a.choice.startsWith('mend:'))!;
       if (waits) { Object.assign(tend, { continues: true, aspects: ['undertaking'] }); }
       const frame = { screen: ScreenModel.build(s.campaign), leaf } as Frame;
-      const c = MenuTree.question(frame, { kind: 'place' }).place!.rows.find(x => x.id === tend.choice)!;
+      const place = MenuTree.question(frame, { kind: 'place' }).place!, c = place.rows.find(x => x.id === tend.choice)!;
+      // Drawn by whose hurt it is too: the page had drawn its title, "Dori: cast Cure Light Wounds", over those words.
+      expect(place.depths![c.id]!.title).toBe(c.label);
       return [c.label, c.note, c.command === tend.command, PlaceMarks.tone(MenuTree.kept(frame), c)];
     };
     expect(row(false)).toEqual(['Tend yourself', 'Dori: cast Cure Light Wounds', true, undefined]);

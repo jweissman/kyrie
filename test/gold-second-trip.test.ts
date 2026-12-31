@@ -15,9 +15,11 @@ import { FirstQuarter } from '../scripts/first-quarter';
 // stones, to the barrow and home.
 // The cleric's life since 26 December. The warrior's takes along whoever waits on the stair and wins the barrow in one
 // trip, then goes on down, a way the page gives no gold and calls "at a risk", and dies below: no second trip to hold.
+// Seventy steps since 31 December: its first trip takes the barrow's first level whole now, with a friend from the
+// stair and two fights at the back-stone, and is home at its forty-second.
 describe('the gold on a second trip out', () => {
   it('goes from the village on down, never back and forth between it and either way in', async () => {
-    const q = await FirstQuarter.walk('s0', 'debt', 'cleric', 56);
+    const q = await FirstQuarter.walk('s0', 'debt', 'cleric', 70);
     const places = q.steps.map(x => x.place), seq = places.filter((p, i) => i === 0 || p !== places[i - 1]);
     const ends = [/^(the edge of the old woods|the crypt)$/,
       /^(Streamhold green|the gate of Streamhold|the church of Lugh|Finnan's house|the smithy)$/];

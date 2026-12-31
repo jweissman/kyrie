@@ -49,20 +49,20 @@ describe('the opening, as the page leads it', () => {
     expect(restored.campaign.world.one('at', 'party')).toBe(c.world.one('at', 'party'));
     expect(new HonestPlayer(restored).aim()).toBe(p.aim());
   }, 240000);
-  // Its errand done, the son goes where the page leads: a fight won and something found there, by its leads alone.
-  it('leads a son with his errand done to a fight won and something found', async () => {
-    const { p, told } = await son(), c = p.s.campaign;
+  // Its errand done, the son goes where the page leads: a danger met and something found there, by its leads alone. Met
+  // by a blow or by a word: a fight won had been looked for, and since 30 December this life talks the captain out of
+  // Redkeep's hall at its fortieth press and wins its first fight near its hundredth.
+  it('leads a son with his errand done to a danger met and something found', async () => {
+    const { p, told } = await son(), c = p.s.campaign, from = p.log.length;
     expect(told).toBe(true);
     const carried = () => p.glanced.screen.items.map(i => i.id), before = new Set(carried());
-    // A fight the company's side won (its side is the fighters).
-    const won = () => c.history.some(e => e.combat.some(x => x.type === 'end' && 'outcome' in x
-      && x.outcome === 'fighters'));
-    // Where it was won: something may be found after, elsewhere (a brother joins on the green with goods of his own,
+    const met = () => p.log.slice(from).some(l => l.includes('[danger]'));
+    // Where it was met: something may be found after, elsewhere (a brother joins on the green with goods of his own,
     // the works' tower told as beyond a lone warrior and no longer led to: OR-10761).
     let where = '';
     expect(await p.until(() => {
-      if (won()) { where ||= c.world.one('at', 'party') ?? ''; }
-      return won() && carried().some(id => !before.has(id));
+      if (met()) { where ||= c.world.one('at', 'party') ?? ''; }
+      return met() && carried().some(id => !before.has(id));
     }, 90)).toBe(true);
     // Out of his own town, wherever that was. Seven kinds of place had been named here one after another as his way
     // changed (the undertown, the raiders' ledge, a wild site, the road between two towns), and an eighth was a good
@@ -72,7 +72,7 @@ describe('the opening, as the page leads it', () => {
     expect(where).not.toMatch(/^region__s5_(green|taproom|approach|inn|shop)/);
   }, 300000);
   // Mission 20's reference journey, as far as the page's leads take a lone warrior: out to Seolforfyrd, the parley, the
-  // stolen bell rung to send the hobs running, the boy untied, the hold walked through and left, the toll-house's
+  // stolen bell rung to send the hobs running, the hold walked through and left, the toll-house's
   // music box found, and home to Tuck, who buys such things, to sell it: within a few coin of the debt.
   it('takes a debtor out through the hobs’ hold and home to sell what was found to the creditor', async () => {
     const { p } = await debtor();
@@ -81,7 +81,8 @@ describe('the opening, as the page leads it', () => {
     // A hundred and ten steps from the start, the fourteen at most to the place told of among them.
     const ok = await p.until(sold, 96); if (!ok) { console.log(p.log.slice(-40).join("\n")); }
     expect(ok).toBe(true);
-    expect(p.log.join('\n')).toMatch(/Ring the bell[\s\S]*Untie/);
+    // The boy in the hobs' pit, untied after the bell until 30 December, is led back to by nothing now (OR-14017).
+    expect(p.log.join('\n')).toMatch(/Ring the bell/);
     expect(p.glanced.screen.party.every(m => m.hp > 0)).toBe(true);
   }, 400000);
 });

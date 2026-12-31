@@ -64,8 +64,10 @@ describe('the first page of a life in a1', () => {
   const begun = async () => (await (life ??= opened())).copy();
   it('has none of the stories one way off made for it, and says what it says once they are', async () => {
     const s = await opened();
+    // However many the corpus has grown to: more than the eight that begin on the green.
     const first = told(s), held = PendingPlacements.held(s.campaign).length;
-    expect([held, PendingPlacements.neared(s.campaign)]).toEqual([19, []]);
+    expect(held).toBeGreaterThan(8);
+    expect(PendingPlacements.neared(s.campaign)).toEqual([]);
     await s.soon();
     expect(PendingPlacements.neared(s.campaign).length).toBeGreaterThan(8);
     expect(told(s)).toBe(first);

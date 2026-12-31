@@ -46,7 +46,7 @@ describe('s0, its far placements held back', () => {
     // Those who tell of the raiders in the inns further on wait too, however many inns the world drew them in.
     const teller = /^raidersWord\d+Teller\d+$/, tellers = held.filter(id => teller.test(id));
     expect(held.filter(id => !teller.test(id))).toEqual(['factors', 'players', 'broodhollow', 'unquiettower',
-      'arcology', 'boundhowe', 'silentlord', 'fellowship', 'walking']);
+      'arcology', 'boundhowe', 'silentlord', 'fellowship', 'walking', 'namedwood']);
     expect(tellers).toEqual(eager.campaign.installed.filter(id => teller.test(id)));
     expect(tellers.length).toBeGreaterThan(0);
     expect(lazy.campaign.installed.filter(id => LazyProof.pending(lazy.campaign).includes(id))).toEqual([]);

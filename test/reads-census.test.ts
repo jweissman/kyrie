@@ -240,6 +240,10 @@ import kept from '../ratchets.json';
 // it, one question of no variable (sites.kyrt's wanders), where each had been asked again every watch wherever the
 // company was; and lights bought for a day are two rules and two that keep whether it has any: 3,446 -> 3,317, the
 // same holding, the groundings as they were.
+// reds-1231 (31 December): the bonds' two rules for a quarrel made up (OR-13899) are asked once each: rules 3,317 ->
+// 3,319. Where a company has been is written as it comes there by the two rules that say it came, and by the engine at
+// each commit, so that the rule of its own, woken at every move with nothing left to write, is gone: 3,319 -> 3,270,
+// the same holding.
 describe('the rules and groundings asked again over the golden walk', () => {
   it('ask again no more than they did, and the same rules hold', async () => {
     ReadsCensus.install();

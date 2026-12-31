@@ -10,19 +10,21 @@ import { MonoDriver, type MonoInspection } from './support/mono-driver';
 
 // The owner's kind of life on the deployed page (OR-8094; the owner, 9 December: "there were golden paths that seemed
 // to lead in circles or else just peter out"): a fresh life begun by Set out now, as the deployed page begins one (no
-// world asked for), and the gold followed from the first scene by a player's controls alone, the one gold row among
-// the four (li[data-continues]) pressed each turn. The headless census (test/gold-rounds) walks the engine's leads;
-// this walks what the page draws of them. Read as GoldRounds reads a walk: never back and forth between the same two
-// places more than twice running with the story unmoved (here, by what the page shows of it: the aims as the journal
-// draws them), and never a page that leads nothing without saying why (a frontier the glance says, as the engine's
-// question holds it: kyrieMono.inspect's glance.frontier). A fight met on the way is fought by the page's own fight; a
-// conversation the gold opens is taken leave of when it leads nothing more within it (OR-9501 is that row's).
+// world asked for), and the gold followed from the first scene by a player's controls alone, the one gold row among the
+// four (li[data-continues]) pressed each turn. The headless census (test/gold-rounds) walks the engine's leads; this
+// walks what the page draws of them. Read as GoldRounds reads a walk: never back and forth between the same two places
+// more than twice running with the story unmoved (here, by what the page shows of it: the aims as the journal draws
+// them, and who goes along), and never a page that leads nothing without saying why (a frontier the glance says, as the
+// engine's question holds it: kyrieMono.inspect's glance.frontier). A fight met on the way is fought by the page's own
+// fight; a conversation the gold opens is taken leave of when it leads nothing more within it (OR-9501 is that row's).
 // The cheapest failing route this finds becomes a headless pin.
 class GoldOnThePage {
   static readonly moves = 60;
-  // What the page shows of the story's state: the aims, their words and which is followed.
+  // What the page shows of the story's state: the aims, their words and which is followed; and who goes with the
+  // company, as the engine's own mark counts somebody hired (LedAgain): led up from the gatehouse to fetch Thia, and
+  // down the same rooms with her, is no round (31 December).
   static mark(s: MonoInspection): string {
-    return JSON.stringify((s.aims ?? []).map(a => [a.id, a.text, !!a.followed]));
+    return JSON.stringify([(s.aims ?? []).map(a => [a.id, a.text, !!a.followed]), (s.party ?? []).map(m => m.name)]);
   }
   // The opening read on to the life's first place, whoever is met on the road left to it (the last answer): its pages
   // lead nothing, and the gold is followed from the first scene (a life begins on the road into its town, OR-10895).

@@ -31,7 +31,7 @@ export class RowDepths {
       // One of the four put after a row of its own (a perk asked between: DR-346) is that one still, in its words.
       const lead = primary.find(p => p.choice === r.id);
       const led = (lead ?? (i < place.promoted ? primary[i] : undefined))?.choice;
-      const title = led && titles.get(led);
+      const title = led && !r.titled ? titles.get(led) : undefined;
       const words = title ? Hand.led(r, title, by) : r.alone ?? r.label;
       // What it asks at its press is bound here, with its title, and is the row's from then on (FourAsks).
       const said = lead && g ? FourAsks.bound(g, frame.screen, r, menu.scene) : undefined;
