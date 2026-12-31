@@ -14,7 +14,12 @@ export class PlanSolids {
   static readonly high: Partial<Record<StructureThing, number>> = { pillar: 0.75, tomb: 0.35, bier: 0.2, altar: 0.45,
     statue: 0.8, brazier: 0.4, bench: 0.15, table: 0.3, stool: 0.2, bed: 0.175, shelf: 0.7, crate: 0.4, barrel: 0.45,
     urn: 0.3, fire: 0.05, throne: 0.5, rack: 0.55, anvil: 0.3, hearth: 0.6, chest: 0.35, spike: 0.55, mushroom: 0.15,
-    piano: 0.5, billiard: 0.5, sofa: 0.4, greatbed: 0.45, plant: 0.4, cypress: 1.2, tree: 1.2 };
+    piano: 0.5, billiard: 0.5, sofa: 0.4, greatbed: 0.45, plant: 0.4, cypress: 1.2, tree: 1.2,
+    millstone: 0.52, sacks: 0.42, hay: 0.45, manger: 0.53, trough: 0.35, nestboxes: 0.86, handcart: 0.48,
+    logs: 0.3, sawbench: 0.48, bellows: 0.46, grindstone: 0.62, quintain: 0.76, shields: 0.6, well: 0.42,
+    breadoven: 0.8, kneadingboard: 0.46, washstand: 0.48, skep: 0.55, herbbed: 0.24, dryingrack: 0.83,
+    alembic: 0.88, phials: 0.8, lectern: 0.66, writingdesk: 0.5, scrollrack: 0.72, printingpress: 0.96,
+    telescope: 0.65, sundial: 0.54, font: 0.64, vestments: 0.74 };
   // What a thing leaves clear of its squares, seen from its back: on its left, behind it, on its right, before it.
   private static readonly apart: Partial<Record<StructureThing, readonly [number, number, number, number]>> = {
     tomb: [0.15, 0.125, 0.15, 0.125], bier: [0.1, 0.1, 0.1, 0.1], altar: [0.1, 0.15, 0.1, 0.15],
@@ -26,7 +31,8 @@ export class PlanSolids {
     mushroom: [0.1, 0.1, 0.1, 0.1] };
   // Of what is round, how far it reaches from its middle, its plinth with it.
   private static readonly round: Partial<Record<StructureThing, number>> = { pillar: 0.38, statue: 0.38, barrel: 0.3,
-    brazier: 0.28, stool: 0.19, urn: 0.23, plant: 0.3, cypress: 0.3, tree: 0.3, fir: 0.3, palm: 0.3, candles: 0.2 };
+    brazier: 0.28, stool: 0.19, urn: 0.23, plant: 0.3, cypress: 0.3, tree: 0.3, fir: 0.3, palm: 0.3, candles: 0.2,
+    font: 0.37, sundial: 0.39, skep: 0.38 };
   // What is not told of leaves a little all round it.
   private static readonly little = [0.1, 0.1, 0.1, 0.1] as const;
   static foot({ kind, at: [x, y, w, h], facing }: Pick<PlanFixture, 'kind' | 'at' | 'facing'>): Box {

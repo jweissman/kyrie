@@ -2,6 +2,7 @@ import type { FloorPlan, PlanFixture, Point } from '../plan-types';
 import type { StructureThing } from '../structure-types';
 import type { Brush, Colour } from './brush';
 import { Dice } from './dice';
+import { Fittings } from './fittings';
 import { Grown } from './grown';
 import { Housed } from './housed';
 import { Sights } from './sights';
@@ -33,7 +34,7 @@ export class Things {
     const [x, y, w, h] = at, dice = new Dice((x - ox) * 977 + (y - oy) * 31 + kind.length);
     const placed: Placed = { box: at, cx: x + w / 2, cy: y + h / 2, across: w >= h, facing, dice, face: this.face };
     if (Grown.paint(kind, placed, this.by) || Housed.paint(kind, placed, this.by)
-      || Sights.paint(kind, placed, this.by)) { return; }
+      || Sights.paint(kind, placed, this.by) || Fittings.paint(kind, placed, this.by)) { return; }
     if (!this.stony(kind, placed) && !this.lit(kind, placed) && !this.wooden(kind, placed)
       && !this.kept(kind, placed)) { this.left(kind, placed); }
   }

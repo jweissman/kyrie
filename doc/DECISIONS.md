@@ -5811,3 +5811,14 @@ and a layer that fails is left out and not the page.
 
 [The ask](architecture/mission-22/beta/asks/2026-12-31-one-engine-and-a-pool.md). Adds to: DR-686, DR-688, DR-690. Rows: OR-14180,
 OR-14181, OR-14142, OR-14147, OR-14148.
+
+### DR-687 · The tools on a plan tell the work of the room · 2026-12-31 · active
+
+The owner, 31 December, asked for more depth in the library of map props. The mill has a runner stone with its furrows,
+the press a sheet under the screw, the observatory a telescope. A room asks for its own equipment first and then for
+the stores it has space for. These are furnishings. A find, a way or a person still needs a witness in the world.
+
+The trade is fewer places for common stores. The order and the choice are the room's in `data/generation/stands.json`
+and can be changed there.
+
+[The ask](architecture/mission-22/beta/asks/2026-12-31-map-props.md). Adds to DR-632 and DR-665.

@@ -1,6 +1,9 @@
 import { describe, expect, it } from 'bun:test';
 import { readdirSync, readFileSync } from 'node:fs';
-import { PlanChecks, PlanRelief, PlanWalked, StructurePlan, StructureWalked, type Structure } from 'kyr-cartographer';
+import { PlanChecks, PlanRelief, PlanWalked, StructurePlan, StructureWalked,
+  StructureStood, type Structure, type StructureThing } from 'kyr-cartographer';
+import stands from '../data/generation/stands.json';
+import { StoodPlaces, type StandTable } from '../src/topology/stood-places';
 import { Structures } from '../src/topology/structures';
 import { PlanWarm } from '../web/reader/plans/plan-warm';
 
@@ -36,5 +39,53 @@ describe('a building of any outline', () => {
     const all = Kept.all();
     expect(new Set(all.map(r => r.theme)).size).toBeGreaterThanOrEqual(11);
     expect(new Set(all.map(r => r.land)).size).toBeGreaterThanOrEqual(5);
+  });
+});
+
+describe('the fittings of a great place', () => {
+  const roles = StoodPlaces.roles(stands as unknown as StandTable, 'abbey');
+  // Give each room its usual size and one way in. With several ways or a stair there can be less room to furnish.
+  const room = (id: string) => {
+    const record = StructureStood.of({ id, kind: 'abbey', land: 'under', theme: 'manor', principle: 'one room',
+      seed: 4, rooms: [{ id, ...roles[id]! }], ways: [], gate: 'gate' })!;
+    return StructurePlan.of(record);
+  };
+  it('tells the work of each room by the tools drawn in it', () => {
+    const equipment: Record<string, StructureThing[]> = {
+      mill: ['millstone', 'sacks'], stable: ['manger', 'hay', 'trough'], dovecote: ['nestboxes'], millyard: ['handcart'],
+      pits: ['sawbench', 'logs'], forge: ['bellows', 'grindstone'], armoury: ['shields'], lists: ['quintain'],
+      well: ['well'], kitchen: ['breadoven', 'kneadingboard'], infirmary: ['washstand'], herbs: ['skep', 'herbbed'],
+      stillroom: ['dryingrack', 'alembic', 'phials'], scriptorium: ['lectern', 'writingdesk'], archive: ['scrollrack'],
+      press: ['printingpress'], observatory: ['telescope'], instruments: ['orrery'], shrine: ['font'],
+      vestry: ['vestments'], garden: ['sundial'],
+    };
+    for (const [id, wanted] of Object.entries(equipment)) {
+      const plan = room(id);
+      expect(PlanChecks.wrong(plan)).toEqual([]);
+      const unit = 8, { things, sheet: { from, wide } } = new PlanRelief(plan, unit);
+      for (const kind of wanted) {
+        const piece = plan.fixtures.find(f => f.room === id && f.kind === kind);
+        expect(piece, `${id} has a ${kind}`).toBeDefined();
+        expect(piece!.of).toBeUndefined();
+        const [x, y, w, h] = piece!.at;
+        const first = ((y - from.top) * wide + x - from.left) * unit;
+        const painted = Array.from({ length: h * unit }, (_, row) => first + row * wide)
+          .some(at => things.high.subarray(at, at + w * unit).some(v => v > 0));
+        expect(painted, kind).toBe(true);
+      }
+    }
+  });
+  it('fits the telescope and orrery around the stair between them', () => {
+    const a = 'instruments', b = 'observatory';
+    const record = StructureStood.of({ id: 'tower', kind: 'academy', land: 'snow', theme: 'manor', principle: 'tower',
+      seed: 4, rooms: [{ id: a, ...roles[a]! }, { id: b, ...roles[b]!, floor: 1 }],
+      ways: [{ id: 'stair', a, b, name: 'the stair' }], gate: 'gate' })!;
+    for (const [floor, kind] of ['orrery', 'telescope'].entries()) {
+      const plan = StructurePlan.of(record, { floor });
+      expect(PlanChecks.wrong(plan)).toEqual([]);
+      const [x, y, w, h] = plan.fixtures.find(f => f.kind === kind)!.at;
+      const [l, t, across, down] = plan.leaving.find(s => s.inside)!.at;
+      expect(x + w <= l || y + h <= t || x >= l + across || y >= t + down).toBe(true);
+    }
   });
 });

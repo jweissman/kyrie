@@ -1575,3 +1575,8 @@ Feature: Dungeons and sites
       motion the water is still
     Status: open (31 Dec)
     When: M22-gamma, Game and World, after OR-14180
+
+  Scenario: A mill, a press and an observatory can be told apart by their fittings
+    Spec: test/structures-drawn.test.ts
+    In: the fittings of a great place
+    Test: tells the work of each room by the tools drawn in it
