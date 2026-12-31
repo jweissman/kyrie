@@ -68,11 +68,11 @@ describe('what a press costs, risks or asks, in the Spectrum', () => {
   // Asked of a page as it stood, and left standing once an aim was taken up there (OR-12763).
   it('is what a key said only while the page it was said of stands', () => {
     const go = () => undefined, landing = { id: 'go', label: 'To the landing', go };
-    const parts = (rows: ZxRow[], words: string[] = []) => ({ rows, diamond: { words } }) as unknown as ZxParts;
-    const asked = parts([{ id: 'aim', label: 'Take up this aim', go }, landing], ['to learn']);
+    const parts = (rows: ZxRow[]) => ({ rows }) as unknown as ZxParts;
+    const asked = parts([{ id: 'aim', label: 'Take up this aim', go, why: 'It is asked of you.' }, landing]);
     const kept = ZxSaid.keeps(ZxKeys.why(asked, asked.rows[0]), asked);
-    expect(ZxSaid.still(kept, parts([...asked.rows], ['to learn']))).toBe('Here: to learn.');
-    expect(ZxSaid.still(kept, parts([{ ...landing, tone: 'undertaking' }], ['your aim']))).toBeUndefined();
+    expect(ZxSaid.still(kept, parts([...asked.rows]))).toBe('It is asked of you.');
+    expect(ZxSaid.still(kept, parts([{ ...landing, tone: 'undertaking' }]))).toBeUndefined();
   });
   it('has its room under the rows whichever row is lit, a held row\'s asking and all, and is never cut there', () => {
     const card = { id: 'card', label: 'The Wick', say: 'Gift: you never grow weary. Price: no candle lit is ever yours.',
@@ -192,7 +192,7 @@ describe('what a press costs, risks or asks, in the Spectrum', () => {
   it('reads a first page and a place first come to from their own first line, and one come back to from what happened', () => {
     const told = [{ kind: 'setting', lines: ['A cart lies on its side.'], presence: [], held: [] },
       { kind: 'happened', lines: [{ text: 'The man with the adze comes up with you.', kind: 'event' }] }];
-    const answer = (arrival: string) => ZxPlay.told({ state: {} } as ReaderApp,
+    const answer = (arrival: string) => ZxPlay.told(
       { leaf: { glance: { arrival } }, question: { told } } as unknown as Frame).filter(l => l.now).map(l => l.text);
     expect(answer('first')).toEqual(['A cart lies on its side.', 'The man with the adze comes up with you.']);
     expect(answer('opening')).toEqual(answer('first'));
@@ -207,6 +207,6 @@ describe('what a press costs, risks or asks, in the Spectrum', () => {
     expect(told.flatMap(p => ZxPlay.part(p)).map(l => l.text)).toEqual(['The yoke', 'Choose.', said]);
     // A grave act's own asking is the page's, last of all, and not said twice.
     const app = { state: { frame: { leaf: {}, question: { told, armed: { said: 'Choose.' } } } } } as unknown as ReaderApp;
-    expect(ZxPlay.told(app, app.state.frame!).map(l => l.text)).toEqual(['The yoke', said]);
+    expect(ZxPlay.told(app.state.frame!).map(l => l.text)).toEqual(['The yoke', said]);
   });
 });

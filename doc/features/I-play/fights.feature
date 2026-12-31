@@ -1399,7 +1399,8 @@ Feature: Fights that cost
       screen's height and two stand two fifths, one alone has the whole height, and six are whole in view two and two; the
       spec asks a sixth of each of three and a quarter of one or two, at six sizes up to 1920 by 1440. The threshold has the
       same pictures. On a phone they lead the page and the hand's four rows are whole. In the Spectrum each foe is lit out
-      of the dark from its plate (test/fight-fit-browser.test.ts, test/features/interface/spectrum-foe-card.pin.test.ts)
+      of the dark from its plate (test/fight-fit-browser.test.ts, test/features/interface/spectrum-foe-card.pin.test.ts).
+      Since 30 December this is the painted page's alone: the Spectrum's foes are small again (DR-631, OR-13799)
     When: M22-beta, Game
 
   @OR-12615 @P2 @requirement

@@ -51,7 +51,7 @@ export class ZxSides {
     const read = !!combat.time || path.length > 0;
     return <ZxScreen.View parts={{ kind: 'fight', id: FightPlay.page(combat) ?? `fight:${combat.turn}:${combat.exchanges.length}:${HandWalk.key(path)}`,
       ...ZxSides.head(combat, frame.screen.place.name, turn),
-      ...ZxPlay.picture(frame), diamond: ZxPlay.diamond(app, frame),
+      ...ZxPlay.picture(frame),
       lines: ZxSides.over(frame), rows, lit: 0, field: ZxSides.field(frame, { read, ...s.fight?.aim ? { aim: s.fight.aim } : {} }), ...ZxSides.shake(frame),
       ...ZxTree.away(hand, { path, go }), ...s.pending ? { busy: ZxPlay.busy(s.pending.said) } : {} }} />;
   }
@@ -157,8 +157,8 @@ export class ZxSides {
       ...line && !down ? { line: ZxPages.plain(line) } : {}, ...meant?.at && !down ? { at: ZxPages.plain(meant.at) } : {},
       ...meant?.harm && !down ? { harm: ZxPages.plain(meant.harm) } : {}, ...next && !down ? { next } : {},
       ...down ? { down } : {}, ...f.acting ? { acting: true } : {}, ...f.great ? { great: f.great } : {},
-      ...sprite ? { sprite } : {}, ...f.face?.mirrored ? { mirrored: true, ...f.face.figure ? { figure: f.face.figure } : {} } : {},
-      ...sprite && !ZxSides.plate.test(sprite) ? { face: f.face!.at ?? [.5, .3] } : {},
+      ...sprite ? { sprite } : {}, ...f.face?.mirrored ? { mirrored: true } : {}, ...f.face?.figure ? { figure: f.face.figure } : {},
+      ...f.trade ? { calling: f.trade } : {}, ...sprite && !ZxSides.plate.test(sprite) ? { face: f.face!.at ?? [.5, .3] } : {},
       ...ready ? { ready: Math.min(8, Math.floor(8 * ready.points / ready.full)) } : {}, ...struck ? { struck } : {} };
   }
   // A sheet read over the scene, its rows the page of its menu the engine gives (SheetMenu, OR-8545), the same the
@@ -175,7 +175,7 @@ export class ZxSides {
         ? [ZxTrade.purse(p), `${p.rations} ${p.rations === 1 ? 'ration' : 'rations'}`] : [],
       ...page?.rehearsal ? { company: frame.screen.party.map(x => ZxSides.stands(x, '', x)) }
         : m?.portrait ? { picture: ZxPainting.sitter(m.portrait.large, m.portrait) } : m?.face ? { picture: ZxPainting.faced(m.face) } : ZxPlay.picture(frame),
-      diamond: ZxPlay.diamond(app, frame), title: ZxPages.plain(page?.ask ?? m?.name ?? ''),
+      title: ZxPages.plain(page?.ask ?? m?.name ?? ''),
       lines: [...first && m ? [...ZxSides.who(m), ...ZxSides.read(app, undefined), ...ZxSides.bonds(frame.screen)]
         : ZxSides.read(app, s.view === 'company' ? m : undefined), ...ZxSides.done(app)],
       gauges: first && m ? ZxSides.stats(m) : [], rows, ...fixed ? { fixed } : {}, lit: 0,

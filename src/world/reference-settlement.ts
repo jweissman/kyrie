@@ -16,6 +16,7 @@ import type { Region, Settlement } from './region-writer';
 import chest from '../../data/generation/town/chest.json';
 import making from '../../data/origins/making.json';
 import { LifeOffers, type LifeOffered } from './life-offers';
+import { CardFaces } from '../paintings/card-faces';
 import { CompanySitters } from '../paintings/company-sitters';
 import neighbours from '../../data/generation/town/neighbours.kyrt' with { type: 'text' };
 import { KyrTemplates, type KyrSection } from './kyr-template';
@@ -86,11 +87,8 @@ export class ReferenceSettlement {
     return this.of(region) ? LifeOffers.reference() : LifeOffers.elsewhere([...CompanySitters.peoples]);
   }
   // The country's settlements but the reference game's.
-  // A calling's small figure, where the owner's sheet has one (making.json's figures; FigureMark draws it, OR-2512).
-  static figure(id: string): { sheet: string; at: number; of: number } | undefined {
-    const { sheet, cells } = making.figures, at = cells.indexOf(id);
-    return at < 0 ? undefined : { sheet, at, of: cells.length };
-  }
+  // A calling's small figure (CardFaces.calling), for the instrument that asks the calling and the encyclopedia.
+  static figure(id: string) { return CardFaces.calling(id); }
   // A calling's emblem, the owner's picture of it, where there is one (making.json's emblems): its path among the
   // paintings, for the instrument that asks the calling.
   static emblem(id: string): string | undefined {

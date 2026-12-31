@@ -1,12 +1,12 @@
 // The frame's regions outlined over a page drawn (OR-543: "the painting, the narrative, the menu column, the rail and
 // the diamond"), as the page marks them: PageFrame's slots (data-slot; a slot that lays nothing out is outlined about
-// what it holds), the Spectrum's painting and the diamond. A tool's overlay over the page, drawn after it, which
-// changes nothing of it: neutral dashed lines and their names, no Atlas colour.
+// what it holds), the Spectrum's painting and the painted page's diamond. A tool's overlay over the page, drawn after
+// it, which changes nothing of it: neutral dashed lines and their names, no Atlas colour.
 export class LookbookRegions {
   static readonly marks: [string, string][] = [['[data-slot="background"]', 'painting'],
     ['[data-region="painting"]', 'painting'], ['[data-slot="header"]', 'header'], ['[data-slot="narrative"]', 'narrative'],
     ['[data-slot="menu"]', 'menu'], ['[data-slot="rail"]', 'rail'], ['.scene-rail:not([data-slot])', 'rail (no slot)'],
-    ['.lenses-mark, .zx-diamond', 'diamond']];
+    ['.lenses-mark', 'diamond']];
   static draw(page: Document) {
     page.querySelector('.lookbook-regions')?.remove();
     const layer = page.createElement('div');

@@ -39,7 +39,7 @@ One line each; the rest are in [doc/DECISIONS.md](doc/DECISIONS.md), by area, ea
   - one small left indicator per opportunity; the title modestly tinted;
   - words never in a hue, but the books' red rubrics (DR-221);
   - nothing flashes or blinks a colour (test/small/no-flash);
-  - the folded lenses' diamond, still, filled with their opportunities' colours.
+  - the folded lenses' diamond, still, filled with their opportunities' colours; none in the Spectrum (DR-631).
 - **At most four menu items** on a page, Back and More… counted, four intentions (DR-267); menus unfold only in a fight
   (DR-270); long lists only where the engine hints one, as a store.
 - **No hidden switches** (DR-234): nothing reaches an adventure, world or mode unless the player can reach it too; a

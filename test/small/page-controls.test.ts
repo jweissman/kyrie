@@ -71,11 +71,11 @@ const allowed: Record<string, [string, Why][]> = {
   // The engine's stages of a long act (Stages, OR-2256: creation's), a stage done gone back to from the rail.
   'web/reader/stages-rail.tsx': [['stage', 'before play']],
   'web/reader/stage/wayfinder.tsx': [['way-row', 'unreached']],
-  // The Spectrum's (OR-2222): its one row, every engine row drawn by it, and its diamond, the lens's mark.
+  // The Spectrum's (OR-2222): its one row, every engine row drawn by it.
   'web/reader/spectrum/zx-rows.tsx': [['zx-row', 'row']],
   // And the rail's marks in its console line (the title's, OpeningPages.rail, OR-4850; the person lens, RailMarks),
   // never rows.
-  'web/reader/spectrum/zx-screen.tsx': [['rail-mark', 'lens'], ['diamond', 'lens'], ['where', 'way out']],
+  'web/reader/spectrum/zx-screen.tsx': [['rail-mark', 'lens'], ['where', 'way out']],
 };
 // The rows of the one row that are no engine choice of their own, by kind (data.action, else the data's first key),
 // file by file: the menu's turns (a page, a focus, out of one, a kind of move opened), a talk's Trade, the map's
@@ -182,9 +182,10 @@ describe('the page\'s own controls', () => {
   // 46 with the character sheet read and not pressed (OR-8545, 28 December): a thing carried chosen in the grid and a
   // rule read in place are rows of the frame's menu (SheetMenu).
   // 47 with the × a talk is left by (OR-9744, DR-332), the engine's dismiss, in place of a row on every page of it.
-  it('count no more than they did: 70 in 28 files on 18 November, 53 on the 19th, 35 on the 25th, 47 now', async () => {
+  // 46 with the Spectrum's diamond gone (DR-631).
+  it('count no more than they did: 70 in 28 files on 18 November, 53 on the 19th, 35 on the 25th, 46 now', async () => {
     const drawn = await Source.scan(Source.controls);
-    expect(Object.values(drawn).flat().length).toBe(47);
+    expect(Object.values(drawn).flat().length).toBe(46);
   });
   it('make rows of the one row of no kind not named', async () => {
     const drawn = await Source.scan(src => Source.tags(src, '<ChoiceRow.Button').map(t => Source.row(t)));

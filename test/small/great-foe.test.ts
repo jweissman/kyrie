@@ -49,7 +49,7 @@ describe('a great foe', () => {
     expect([...great([of(0), { ...of(1), hp: 0 }, { ...of(2), hp: 0 }, bear])]).toEqual([]);
     expect([...great([of(0), { ...of(1), summoner: 'w0' }, bear])]).toEqual(['bear']);
   });
-  it('is drawn with the height the rest leave it, every other foe a card, on the painted page and the Spectrum', () => {
+  it('is drawn with the height the rest leave it, every other foe a card, and in the Spectrum at twice a figure\'s size', () => {
     const side = (fighters: CombatantRow[]) => createElement(FightCard.Side, { fighters, foe: true });
     const drawn = (foes: CombatantRow[]) => [...renderToStaticMarkup(side(foes))
       .matchAll(/class="(side foes|fighter)([^"]*)"/g)].map(m => m[2]!.replace('acting', '').trim());
@@ -60,7 +60,7 @@ describe('a great foe', () => {
       const region = ZxGrids.field(ZxGrids.of(...size)).foes, name = 'The beetle';
       const [card, great] = [ZxStand.foes([{ name }], region), ZxStand.foes([{ name, great: true }], region)];
       expect(card.height).toBeLessThan(great.height);
-      expect([card.abreast, card.height]).toEqual([1, ZxStand.foes([{ name }, { name }], region).height]);
+      expect([card.abreast, card.height * 2]).toEqual([1, great.height]);
     }
   });
 });

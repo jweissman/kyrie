@@ -28,7 +28,8 @@ describe('the colour grammar', () => {
     expect([...ColourCensus.inline()]).toEqual(expect.arrayContaining(['prism', 'pip', 'wf-tone']));
   });
   // The Atlas's colour only in its marks (the owner, 26 November): place-marks (horizontal), action-marks (vertical)
-  // and lens-marks with the diamond; and, since 1 December, a fourth, the sure mark below; nothing else, held at none.
+  // and lens-marks with the painted page's diamond; and, since 1 December, a fourth, the sure mark below; nothing
+  // else, held at none.
   it('draws the Atlas\'s colour only in its four marks', () => { expect(ColourCensus.atlasOff()).toEqual([]); });
   // The fourth mark, and exactly it (the owner, 1 December: "some things will be 'deep' blue — a sure thing … we
   // should consider getting specific about color shades as well as hues"; OR-4916). It is the one Atlas colour let

@@ -59,7 +59,7 @@ Source: AGENTS.md (27 December) › Design and experience › The map is an in-w
 ### DR-035 · Colour grammar · 2026-11-26 · active
 
 One small left indicator per opportunity; the title modestly tinted; words never in a hue except the books' red rubrics (13 December); nothing flashes, the map least of all. The folded lenses' diamond is filled, still, with their opportunities' colours (26 November).
-Source: AGENTS.md (27 December) › Design and experience › Colour grammar. Capability: IV-experience/atlas.feature. Rows: OR-1084.
+Source: AGENTS.md (27 December) › Design and experience › Colour grammar. Capability: IV-experience/atlas.feature. Narrowed in the Spectrum by: DR-631. Rows: OR-1084.
 
 ### DR-036 · Composition by contrast · 2026-11-26 · active
 
@@ -4775,11 +4775,16 @@ be beautiful. The lead's calls, which can be taken back:
 - **A press is as soon read in one dress as in the other.** What fades or settles never keeps the words waiting.
 - **A dress keeps its own ways.** One projection (DR-005) is the same marks from the same rows, not the same composition:
   the Spectrum's foes are small silhouettes again, and what is asked of one dress is not done to the other unasked.
+- **The diamond goes from the Spectrum, and from there alone** (the lead's call, later the same day, narrowing DR-035 in
+  that dress): "Something else…" is marked there with the colours of what is under it, and a second mark of the same
+  thing was a fourth place to look. The painted page keeps its diamond.
+- **What was refused is said once, in the page** (the same): the Spectrum's floating notice with its cross is out, for
+  nothing floats over text (DR-027) and the page said the same words.
 - **It takes nobody from content.** The dungeon, the stories and the graphs go first.
 
 [The ask, with the two pages side by side](architecture/mission-22/beta/asks/2026-12-30-learn-from-the-spectrum.md). Adds
-to: DR-005, DR-018, DR-233, DR-267. Supersedes, in the Spectrum: DR-482's first point. Capability:
-IV-experience/rows.feature, IV-experience/spectrum.feature. Rows: OR-13797 to OR-13799.
+to: DR-005, DR-018, DR-233, DR-267. Narrows, in the Spectrum: DR-035. Supersedes there: DR-482's first point.
+Capability: IV-experience/rows.feature, IV-experience/spectrum.feature. Rows: OR-13797 to OR-13799.
 
 ### DR-632 · A floor is drawn as a plan of its rooms and walls, laid out once and painted by every dress · 2026-12-30 · active
 

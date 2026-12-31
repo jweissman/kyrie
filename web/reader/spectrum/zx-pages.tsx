@@ -131,7 +131,7 @@ export class ZxPages {
     const s = app.state, [at, of] = s.step ?? [0, 0], plate = Shell.plate(app);
     const bar = of ? `${'█'.repeat(Math.round(at * 16 / of))}${'░'.repeat(16 - Math.round(at * 16 / of))}` : '';
     return { kind: 'page', id: 'loading', title: s.stage ? `${s.stage}…` : 'Telling where you are…',
-      lines: [...bar ? [{ text: bar, kind: 'bar' }] : [], ...s.error ? [{ text: s.error, kind: 'error' }] : []], rows: [],
+      lines: bar ? [{ text: bar, kind: 'bar' }] : [], rows: [],
       ...plate ? { picture: { src: Shell.url(plate) } } : {} };
   }
 }

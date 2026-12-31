@@ -104,8 +104,7 @@ export class Elements {
         { id: 'companion', title: 'With a companion' }],
       about: 'The folded lenses behind one faceted diamond: filled, still, with the colours of the opportunities they '
         + 'hold (one tone, or a restrained OKLab gradient), dim with none; a companion its icon, never a colour.',
-      draw: { mono: (r, { variant }) => Elements.diamond(r, variant ?? 'empty'),
-        spec: (r, { variant }) => Elements.zxDiamond(r, variant ?? 'empty') } },
+      draw: { mono: (r, { variant }) => Elements.diamond(r, variant ?? 'empty') } },
     { id: 'place-mark', kind: 'element', tier: 'atom', title: 'A place-mark', height: 90,
       variants: [{ id: 'scene', title: 'At rest' }, { id: 'followed', title: 'Its aim followed' }],
       about: 'For a physical place alone: the action row\'s indicator turned on its side, before the place\'s name, with '
@@ -138,11 +137,6 @@ export class Elements {
     const app = Elements.app(Elements.railed(r.frames.scene, Elements.diamonds[variant] ?? []));
     return <Elements.Mono><div className="scene-rail lookbook-rail"><Folded.Mark app={app} open={false} /></div>
     </Elements.Mono>;
-  }
-  static zxDiamond(r: LookbookRowSet, variant: string): ReactNode {
-    const app = LookbookApp.of({ frame: Elements.railed(r.frames.scene, Elements.diamonds[variant] ?? []) }, 'spec');
-    return <ZxScreen.View parts={{ kind: 'page', id: `diamond:${variant}`, lines: [], rows: [],
-      diamond: ZxPlay.head(app, app.state.frame!).diamond }} />;
   }
   static pressed(variant: string): ReactNode {
     const state = { pressed: { 'aria-pressed': true, className: 'pressed' }, shut: { disabled: true } }[variant] ?? {};

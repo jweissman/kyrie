@@ -3,9 +3,9 @@
 // iterating on that and making it as deep as we can as a client"; OR-2222): from the title and Options through a life
 // made step by step, the opening, the first scene, a talk, a trade (a ware bought and a thing sold, by the keys at a
 // desk and by touch on a phone), the character's page, the barrow's stair and its first fight fought through. Every
-// page is drawn by one of the Spectrum's templates (none left to the painted page), none blank, the diamond in the
-// screen's bottom right cell on each, nothing running past the screen's side (the owner: a long subtitle had flexed a
-// trade's row off the page), and nothing thrown. Opt in with KYRIE_BROWSER=1.
+// page is drawn by one of the Spectrum's templates (none left to the painted page), none blank, nothing running past
+// the screen's side (the owner: a long subtitle had flexed a trade's row off the page), and nothing thrown. Opt in
+// with KYRIE_BROWSER=1.
 import { afterAll, beforeAll, describe, expect, it } from 'bun:test';
 import { mkdtemp, rm } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
@@ -38,7 +38,6 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('the Spectrum\'s first hour', () => 
       const census = hour.pages;
       if (process.env.KYRIE_ZX_SHOTS) { console.log(census.map(p => `${p.at} [${p.template}] ${p.where} ${p.rows}`).join('\n'), traded); }
       expect(census.filter(p => p.fallback || p.blank).map(p => p.at)).toEqual([]);
-      expect(census.filter(p => !p.diamond).map(p => p.at)).toEqual([]);
       expect(census.flatMap(p => p.overflow.map(o => `${p.at}: ${o}`))).toEqual([]);
       expect(new Set(census.map(p => p.template))).toEqual(new Set(['page', 'scene', 'talk', 'trade', 'book', 'fight']));
       expect(traded).toEqual({ bought: true, sold: true });

@@ -4,6 +4,7 @@ import { PressTwice } from '../../web/reader/press-twice';
 import { PressGuard } from '../../web/reader/press-guard';
 import { ZxKeys, type ZxNow, type ZxSet } from '../../web/reader/spectrum/zx-keys';
 import type { ZxRow } from '../../web/reader/spectrum/zx-rows';
+import type { ZxParts } from '../../web/reader/spectrum/zx-screen';
 import { Presses } from '../../src/presentation/press';
 
 // A second press of the choice just read takes it (OR-11208, the wanderer's run of 24 December: every step of making a
@@ -86,16 +87,13 @@ describe('the row just taken', () => {
 });
 describe('the key that asks why', () => {
   // It had answered "Nothing stands out here." under a row lit in gold, and again under a red one (careful-reader-
-  // v3-11, P47, P111): of a marked row it says why that row is marked, else what the diamond holds, else nothing, and
+  // v3-11, P47, P111): of a marked row it says why that row is marked, else nothing, and
   // is not offered (OR-12950; test/small/why-answers).
   const row = (id: string, more: Partial<ZxRow> = {}): ZxRow => ({ id, label: id, go: () => undefined, ...more });
   const gold = row('stones', { tone: 'gold', more: 'Your aim: the map marks them', why: 'The map marks them.' }), plain = row('lane');
-  const parts = (rows: ZxRow[], words: string[] = []) => ({ kind: 'page' as const, id: 'p', lines: [], rows,
-    diamond: { words } });
+  const parts = (rows: ZxRow[]) => ({ kind: 'page' as const, id: 'p', lines: [], rows }) as ZxParts;
   it('says of a marked row why it is marked, and never that nothing stands out beside one', () => {
     expect(ZxKeys.why(parts([gold, plain]), gold)).toBe('The map marks them.');
-    expect(ZxKeys.why(parts([gold, plain], ['To learn: the sack']), gold)).toBe('The map marks them.');
-    expect(ZxKeys.why(parts([gold, plain], ['To learn: the sack']), plain)).toBe('Here: To learn: the sack.');
     expect(ZxKeys.why(parts([gold, plain]), plain)).toBeUndefined();
     expect(ZxKeys.why(parts([plain]), plain)).toBeUndefined();
   });

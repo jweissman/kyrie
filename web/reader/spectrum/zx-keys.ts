@@ -60,7 +60,7 @@ export class ZxKeys {
     if (key === 'd' || key === 'D') {
       const why = ZxKeys.why(now.parts, now.rows[now.lit]);
       if (why) { set.say(now.said === why ? undefined : why); }
-      return !!why || !!now.parts.diamond;
+      return true;
     }
     return /^[1-9]$/.test(key);
   }
@@ -79,17 +79,12 @@ export class ZxKeys {
   static read(row: ZxRow, n: number, set: Pick<ZxSet, 'light' | 'arm' | 'say'>) {
     set.light(n); set.arm(row.id); set.say(ZxRows.again(row));
   }
-  // What the key that asks why answers of the row lit: why it is marked, whole, in the engine's words (ZxRow.why), else
-  // what the diamond holds; and nothing where there is neither, so that the key is not offered there (ZxScreen.foot).
+  // What the key that asks why answers of the row lit: why it is marked, whole, in the engine's words (ZxRow.why); and
+  // nothing of one that is not, so that the key is not offered there (ZxScreen.foot).
   // It had said again the line that stood under the row already, and pressed twice seemed dead (careful-reader-v3-14,
   // P44, P45, P108; OR-12950); and before that "Nothing stands out here." (careful-reader-v3-11, P47, P111; v3-14,
   // P34). Not in a fight, whose line under the rows is two lines and no more.
-  static why(parts: Pick<ZxParts, 'diamond' | 'field'>, lit?: Pick<ZxRow, 'why'>): string | undefined {
-    return parts.field ? undefined : lit?.why ?? ZxKeys.held(parts);
-  }
-  // What the diamond holds, as the engine says it, in a line.
-  static held(parts: Pick<ZxParts, 'diamond'>): string | undefined {
-    const words = parts.diamond?.words ?? [];
-    return words.length ? `Here: ${words.join('; ')}.` : undefined;
+  static why(parts: Pick<ZxParts, 'field'>, lit?: Pick<ZxRow, 'why'>): string | undefined {
+    return parts.field ? undefined : lit?.why;
   }
 }

@@ -125,34 +125,34 @@ export class ZxGrids {
   // moves when a row is lit or a line told. On a desk the foes and the actions side by side, a
   // cell in and a cell apart, and the log the whole width under them, a cell above the console's line; on a phone the
   // three stacked the whole width, foes, actions, log, a row of the painting between each. The painting shows only in
-  // the cells outside them. The foes have the most of the height (DR-482: they are the picture of the page): on a
-  // phone near a third, and at a desk all that the log leaves over its eight lines or so; the actions no more than
-  // they need. The company stands together (DR-487): at a desk at the right, facing the foes, on the ground of the
-  // log's own foot and up to the actions'; on a phone over the actions. ours: how many they are.
+  // the cells outside them. The foes have the height of three ranks of small figures and no more, whatever the
+  // screen's (DR-631), and the telling and the rows the rest. The company stands together (DR-487): at a desk at the
+  // right, facing the foes, on the ground of the log's own foot and up to the actions'; on a phone over the actions.
+  // ours: how many they are.
   static field(grid: ZxGrid, ours = 1): ZxField {
     const { cols, rows } = grid;
     if (grid.phone) {
-      // On the lowest phones two ranks of foes want the figures' room: the company is their names and numbers there.
-      // Elsewhere the actions have nine cells at the least: the heading, why the fight was handed back in two lines,
-      // three rows, and what the lit one costs in two (at 390 by 844, one pixel to one, eight had cut the last of it).
-      const low = rows < 32, actions = Math.max(low ? 6 : 9, Math.round(rows * 0.23));
+      // On the lowest phones the company is their names and numbers. Elsewhere the actions have nine rows at the least:
+      // the heading, why the fight was handed back in two lines, three rows, and what the lit one costs in two (eight,
+      // at 390 by 844 and one pixel to one, had cut the last of it).
+      const low = rows < 32, actions = Math.max(low ? 6 : 9, Math.round(rows * 0.28));
       const stand = low ? 3 : Math.round(rows * 0.15);
-      const log = Math.max(3, Math.floor(rows * (low ? 0.15 : 0.16)));
-      const foes = Math.max(4, rows - 3 - actions - stand - log);
+      const foes = Math.min(ZxGrids.foes, Math.max(4, rows - 6 - actions - stand));
+      const log = rows - 3 - actions - stand - foes;
       const logTop = rows - 1 - log;
       return { foes: { left: 0, top: 0, width: cols, height: foes },
         company: { left: 0, top: foes + 1, width: cols, height: stand },
         actions: { left: 0, top: foes + 1 + stand, width: cols, height: actions },
         log: { left: 0, top: logTop, width: cols, height: log } };
     }
-    // Rows 1 to rows - 3 for the regions, two between the top two and the log (one on a short screen); the log a
-    // quarter of it, but the actions at least ZxGrids.actions cells.
+    // Rows 1 to rows - 3 for the regions, two between the foes and the log (one on a short screen); the log all that is
+    // under them.
     const low = ZxGrids.low(grid), gap = low ? 1 : 2, orders = low ? ZxGrids.unkeyed : ZxGrids.actions;
-    const top = Math.max(orders, rows - 3 - gap - Math.max(5, Math.round(rows * 0.28)));
-    const log = Math.max(4, rows - 3 - gap - top);
     // The actions in the menu's own column (ZxGrids.column), the foes in what is left of the width, a cell between
     // them.
     const actions = ZxGrids.column(grid), foes = cols - 3 - actions;
+    const top = foes < ZxGrids.abreast ? Math.max(ZxGrids.foes, Math.min(ZxGrids.file, rows - 9 - gap)) : ZxGrids.foes;
+    const log = Math.max(4, rows - 3 - gap - top);
     const wide = Math.min(actions, 6 + 4 * ours), foot = 1 + top + gap + log;
     const tall = Math.min(foot - 1 - orders, Math.round(1.35 * wide / ours + 1.75));
     return { foes: { left: 1, top: 1, width: foes, height: top },
@@ -160,6 +160,13 @@ export class ZxGrids {
       log: { left: 1, top: 1 + top + gap, width: cols - 2 - wide, height: log },
       company: { left: cols - 1 - wide, top: foot - tall, width: wide, height: tall } };
   }
+  // The foes' height in cells: three ranks of two and a half, a quarter apart, half a cell over them and under.
+  static readonly foes = 9;
+  // The least width two to a rank stand in: two figures of two cells, and a name of nine letters beside each. In less
+  // (1024 by 768; a tablet held upright) all six stand in one file, and the region is as high as that asks, where the
+  // telling is left six rows.
+  static readonly abreast = 15;
+  static readonly file = 18;
   // The fight's actions' least height in cells: the heading, four rows and More…, the line that says the lit one (two
   // lines) and the keys on two, a line apart, in half a cell's padding: sixteen lines of the face, eight cells and a
   // fraction, and a row's second line spare (OR-8748: at 1366 by 650 and 1536 by 730 nine had held them to the pixel

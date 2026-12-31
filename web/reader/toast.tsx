@@ -7,10 +7,12 @@ import type { ReaderApp } from './reader-app';
 // itself if the engine answers after all. One control either way, the notice put away (the stall's by beginning again):
 // the page invents no more of its own.
 export class Toast {
+  // The engine answering no more, in every dress's words, and what is done of it.
+  static readonly stalled = { said: 'The game has stopped answering.', act: 'Begin again' } as const;
   static View({ app }: { app: ReaderApp }) {
     const stalled = !!app.state.stalled;
     if (!stalled && !app.state.error) { return null; }
-    const [said, label, glyph] = stalled ? ['The game has stopped answering.', 'Begin again', 'Begin again']
+    const [said, label, glyph] = stalled ? [Toast.stalled.said, Toast.stalled.act, Toast.stalled.act]
       : [app.state.error, 'Dismiss', '×'];
     return (
       <div className="toast" role="alert" data-id={stalled ? 'stalled' : 'error'}>

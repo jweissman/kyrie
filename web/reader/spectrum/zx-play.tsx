@@ -73,22 +73,9 @@ export class ZxPlay {
     return armed ? { asked: ZxPages.plain(armed.said) } : {};
   }
   // Where: the place, how deep, and the town, the site or the country it is in (WhereTold, OR-11913).
-  static head(app: ReaderApp, frame: Frame): Pick<ZxParts, 'head' | 'diamond'> {
-    return { head: ZxPlay.where(frame), diamond: ZxPlay.diamond(app, frame) };
-  }
   static where(frame: Frame): string[] {
     const place = frame.screen.place;
     return [Words.upper(place.name), Depth.where(place) ?? '', WhereTold.within(frame) ?? ''].filter(Boolean).map(ZxPages.plain);
-  }
-  // The diamond: the pips of the lenses it folds, as the engine says them (RailMarks.diamond, OR-9215), one ink.
-  static diamond(app: ReaderApp, frame: Frame): NonNullable<ZxParts['diamond']> {
-    const rail = frame.leaf.glance?.rail;
-    const held = rail?.drawn ? RailMarks.diamond(frame, RailMarks.of(frame), Guidance.shown(app)) : undefined;
-    // Lit only where a lens it holds would add a row to the menu (rail.drawn, as the painted page's Folded.holds: the
-    // owner, 29 November, "The diamond shouldn't be blue unless it actually has investigation/perception/knowledge
-    // checks you can do"); else empty.
-    const lit = !!held && held.tones.length > 0;
-    return held && lit ? { words: held.words, tone: held.tones[0]! } : { words: [] };
   }
   // What the last act came to (Leaf.toasts), in a line of its own over the rows (ZxParts.toast).
   static toast(frame: Frame): Pick<ZxParts, 'toast'> { return { toast: ZxPages.plain(Toasts.line(frame.leaf)) }; }
@@ -116,8 +103,8 @@ export class ZxPlay {
     // never paged again.
     return { kind: 'scene', id: `scene:${frame.screen.elapsed}:${frame.screen.place.id}:${asked?.page.at ?? 0}:${asking}`,
       ...asked ? { paged: true } : {}, ...frame.revision !== undefined ? { offer: frame.revision } : {},
-      ...ZxPlay.head(app, frame), toast: ZxPages.plain(came), ...ZxPlay.picture(frame), rows, lit, ...ZxPlay.rail(app, frame),
-      ...ZxPlay.asked(frame), lines: [...ZxPlay.told(app, frame),
+      head: ZxPlay.where(frame), toast: ZxPages.plain(came), ...ZxPlay.picture(frame), rows, lit, ...ZxPlay.rail(app, frame),
+      ...ZxPlay.asked(frame), lines: [...ZxPlay.told(frame),
         ...ZxPlay.now(ZxPlay.lines('says', asked?.says ? [asked.says] : [])), ...ZxPlay.lines(ZxTold.idle, noted ? [noted] : [])],
       ...s.pending ? { busy: ZxPlay.busy(s.pending.said) } : {} };
   }
@@ -129,7 +116,8 @@ export class ZxPlay {
       : id ? Math.max(0, listed.findIndex(c => c.id === id)) : ZxRows.first(listed.map(c => ({ spent: !!c.spent, shut: c.disabled })));
   }
   // The one mark of the console line (DR-631): the cross, on a page gone back from; else the person lens (RailMarks),
-  // the one lens the Spectrum turns to by a mark: the others' acts are the diamond's to say.
+  // the one lens the Spectrum turns to by a mark: what the others hold is under the row that says there is more, in its
+  // colour (DR-631).
   static rail(app: ReaderApp, frame: Frame): Pick<ZxParts, 'rail'> {
     const m = RailMarks.of(frame).marks.find(x => x.part === 'person'), act = m?.act;
     const away = ZxPlay.away(app).rail;
@@ -141,14 +129,13 @@ export class ZxPlay {
   // its order: coming here, the way and then the place and who is about, then what came of it; doing something where
   // the company stands, what came of it, the place only looked about. An act's telling within the budget's sentences
   // (ToldLines), the dice behind a look the Spectrum does not draw.
-  static told(app: ReaderApp, frame: Frame): ZxLine[] {
-    const error = ZxPlay.now(app.state.error ? [{ text: app.state.error, kind: 'error' }] : []);
+  static told(frame: Frame): ZxLine[] {
     const asked = frame.question?.armed?.said, opens = WhereTold.heading(frame.leaf);
     // The country or the chapter come into, but where the heading has just said it (OR-13796).
     const headed = !!opens && ZxPlay.where(frame).some(w => w.toLowerCase() === opens.toLowerCase());
     const told = [...opens && !headed ? ZxPlay.lines('heading', [opens]) : [], ...(frame.question?.told ?? [])
       .filter(p => p.kind !== 'asked' || p.text !== asked).flatMap(p => ZxPlay.part(p))];
-    return [...error, ...SceneTold.fresh(frame.leaf.glance) ? ZxPlay.now(told) : told];
+    return SceneTold.fresh(frame.leaf.glance) ? ZxPlay.now(told) : told;
   }
   // Each line as said, marked where the engine's telling names it sure (ToldPart's sure: the Atlas's deep blue beside
   // it, OR-4915), never read from the words here.
@@ -197,7 +184,7 @@ export class ZxPlay {
     const lines = [...ZxPlay.lines('who', subject.note ? [Words.role(subject.note)] : []),
       ...ZxPlay.said(t.lines, ZxPlay.heard, frame.screen), ...ZxPlay.lines('line', [joins, ware].filter((l): l is string => !!l))];
     return { kind: 'talk', id: `talk:${subject.id}:${frame.screen.elapsed}:${t.page.at}:${t.trading}:${t.lines.length}`,
-      ...ZxPlay.head(app, frame), head: ZxPlay.where(frame).slice(0, 1), ...ZxPlay.toast(frame), ...ZxPlay.asked(frame), title: ZxPages.plain(subject.name),
+      head: ZxPlay.where(frame).slice(0, 1), ...ZxPlay.toast(frame), ...ZxPlay.asked(frame), title: ZxPages.plain(subject.name),
       ...face ? { picture: ZxPainting.sitter(ZxPainting.sitting(subject.id, face.large, s.seed), face) } : ZxPlay.picture(frame),
       lines, rows, paged: true, lit: ZxRows.first(rows), back: app.back, ...ZxPlay.away(app),
       ...s.pending ? { busy: ZxPlay.busy(s.pending.said) } : {} };

@@ -4,11 +4,11 @@
    templates (ZxScreen): the screen a grid of character cells, centred in the window with no border about it (the
    owner, 1 December): the painting in black and white to the grid and a cell past it each side, bleeding to the window's edges,
    shown by whole device pixels to the window's top, and the console line reaching across its foot; one solid box of words standing on whole cells of the painting; the rows with a one-cell bar in the colour of
-   what each is, a plain row none, and no digits; the diamond in the cell at the bottom right. In an 8×8 face (Unscii,
+   what each is, a plain row none, and no digits. In an 8×8 face (Unscii,
    public domain: fonts/PD-Unscii.txt). Nothing a Spectrum could not draw (the owner, 29 November: "No transparency or
    any effects that couldn't be made on ZX spectrum"): no alpha, no blur, no gradient, no shadow, no rounding, no
    opacity, held by test/features/interface/spectrum-frame.pin. Words are never in a hue (the colour grammar): the
-   Atlas's colours stand only in a row's bar and the diamond, as the Spectrum's own BRIGHT colours. Hovering or lighting
+   Atlas's colours stand only in a row's bar (DR-631), as the Spectrum's own BRIGHT colours. Hovering or lighting
    a row changes no size (OR-2550).
    Its three exceptions (the owner, 1 December), each held by test/features/interface/spectrum-dress.pin and nowhere
    wider: (1) 24-bit colour for the weather alone, on the canvas (the paintings' share of it superseded the same day:
@@ -125,33 +125,46 @@
   padding: calc(var(--zx-cell) / 2) 1ch; }
 .zx-foes, .zx-log { flex: 0 1 auto; min-height: 0; margin: 0; padding: 0; overflow-y: auto; scrollbar-width: none; }
 .zx-foes::-webkit-scrollbar, .zx-log::-webkit-scrollbar { display: none; }
-/* The foes (ZxStand says how a band stands, in cells): in ranks, each figure over its words or beside them; a figure stands
-   at the foot of its box, every one of a rank on one line. */
+/* The foes (ZxStand says how a band stands, in cells): each a small figure with its words beside it, their paper no
+   higher than they are, so that the place is seen under a few. */
+.zx-foes-region { background: none; }
+.zx-foes-region .zx-region-inner { height: auto; max-height: 100%; background: var(--zx-paper); }
 .zx-foes { list-style: none; display: grid; grid-template-columns: repeat(var(--abreast), minmax(0, 1fr));
   gap: calc(var(--zx-cell) / 4); grid-auto-rows: minmax(calc(var(--card-h) * var(--zx-cell)), auto); scroll-padding: 1.25em 0; }
-.zx-foe { min-width: 0; display: flex; line-height: 1.25; background: var(--zx-paper); }
-.zx-foes.under .zx-foe { flex-direction: column; align-items: center; }
-.zx-foes.beside .zx-foe { column-gap: 1ch; }
+.zx-foe { min-width: 0; display: flex; column-gap: 1ch; line-height: 1.25; background: var(--zx-paper); }
 .zx-foe-sprite { flex: none; position: relative; width: calc(var(--figure-w) * var(--zx-cell)); height: calc(var(--figure-h) * var(--zx-cell));
   overflow: hidden; }
 .zx-sprite { display: block; width: 100%; height: 100%; image-rendering: pixelated; image-rendering: crisp-edges; }
 .zx-foe-words { flex: 1 1 auto; min-width: 0; align-self: stretch; display: flex; flex-direction: column; }
-.zx-foes.beside .zx-foe-words { justify-content: end; }
 /* A foe's name whole at every width: wrapped to a second line where it is narrow, never cut. */
 .zx-foe .zx-gauge-name { white-space: normal; overflow: visible; overflow-wrap: anywhere; }
 .zx-foe .zx-gauge-value { text-align: left; white-space: nowrap; }
 :is(.zx-foe-line, .zx-foe-marks, .zx-foe-at, .zx-foe-harm) { color: var(--zx-dim); }
 .zx-foe-next { color: var(--zx-bright); }
-/* What is left of a foe, a bar the width of its card in solid ink, what is gone of it a dim line; and in active time,
+/* Whom it goes for and what that costs them in one line, and its bar and how hurt it is in another. */
+:is(.zx-foe-stands, .zx-foe-means) { display: flex; column-gap: 1ch; align-items: center; }
+.zx-foe .zx-foe-bar { width: 8ch; margin: 0; }
+/* Two to a rank, a bar alone says how hurt it is, as the company's does. */
+.zx-foes.ranked .zx-foe-stands { min-height: 1.25em; }
+.zx-foes.ranked :is(.zx-foe-bar:has(.zx-left) ~ .zx-gauge-value, .zx-foe-bar:not(:has(i))) { display: none; }
+.zx-foes.ranked .zx-foe-means { flex-wrap: wrap; }
+.zx-foes.ranked .zx-foe { column-gap: .5ch; }
+/* What is left of a foe, a bar in solid ink, what is gone of it a dim line; and in active time,
    under it, how near it is to acting, a line a pixel of the painting high (DR-482). Both an eighth at a time. */
 .zx-foe-bar { flex: none; position: relative; height: 0.625em; margin-bottom: 0.125em; }
 .zx-foe-bar:has(.zx-left)::before { content: ''; position: absolute; inset: 0.125em 0 0.375em; background: var(--zx-dim); }
 .zx-foe-bar i { position: absolute; left: 0; }
 .zx-left { top: 0; height: 0.375em; background: var(--zx-ink); }
 .zx-ready { bottom: 0; height: 0.125em; background: var(--zx-dim); }
-/* A low card has fewer lines: whom it goes for and not what that costs, which the log says of them together, or what it
-   is under. */
-.zx-foes.brief :is(.zx-foe-harm, .zx-foe-next, .zx-foe-line, .zx-foe-marks ~ .zx-foe-at) { display: none; }
+/* A low card has fewer lines (ZxStand.room): not what it is, nor of two to a rank what its blow costs, which the log says
+   of them together; and of the lowest, one under anything has that in the place of whom it goes for. */
+.zx-foes:is(.brief, .tight) .zx-foe-line, .zx-foes.ranked:is(.brief, .tight) :is(.zx-foe-harm, .zx-foe-next),
+.zx-foes.tight .zx-foe-words:has(.zx-foe-marks) .zx-foe-means,
+.zx-foes.low :is(.zx-foe-line, .zx-foe-harm, .zx-foe-next, .zx-foe-marks) { display: none; }
+.zx-foes.low .zx-foe-words { flex-flow: row wrap; column-gap: 1ch; align-content: start; }
+.zx-foes.low .zx-gauge-name { flex: 0 0 100%; }
+.zx-foes.low .zx-foe-bar { width: 4ch; }
+.zx-foes.low .zx-foe-bar:has(.zx-left) ~ .zx-gauge-value { display: none; }
 /* Several of one kind have one plate: every second one faces the other way. So does a double, as a glass shows it. */
 :is(.zx-foe:nth-child(even), .zx-foe.mirrored) .zx-sprite { transform: scaleX(-1); }
 .zx-hit { position: absolute; left: 0; right: 0; bottom: 0; text-align: center; color: var(--zx-bright);
@@ -160,7 +173,7 @@
 .zx-hit[data-step="5"] { color: var(--zx-dim); }
 .zx-foe.acting .zx-gauge-name { color: var(--zx-bright); }
 .zx-foe.down :is(.zx-gauge-name, .zx-gauge-value) { color: var(--zx-dim); }
-.zx-foe.lit .zx-foe-words > * { background-color: var(--zx-ink); color: var(--zx-paper); }
+.zx-foe.lit .zx-foe-words :not(i) { background-color: var(--zx-ink); color: var(--zx-paper); }
 :is(.zx-foe, .zx-ours).lit .zx-foe-bar i { background: var(--zx-paper); }
 /* The log by whole lines (its height rounded down to them, so that scrolled to its foot no line is cut), each told
    thing hanging from its first line. */
@@ -295,19 +308,8 @@
   column-gap: 2ch; row-gap: 0.25em; }
 .zx-foot-item { white-space: nowrap; }
 .zx-foot-item.off { visibility: hidden; }
-/* The diamond: the cell at the bottom right of the screen, paper under it, its ink the first colour of what the folded
-   lenses hold; dim, blue. */
-.rail-mark.zx-diamond { all: unset; position: absolute; right: 0; bottom: 0; width: var(--zx-cell); height: var(--zx-cell);
-  display: grid; place-items: center; font-family: 'Unscii', monospace; font-size: var(--zx-font);
-  line-height: 1; cursor: pointer; background: var(--zx-paper); color: #0000D7; }
-.rail-mark.zx-diamond.tone-gold { color: #FFFF00; }
-.rail-mark.zx-diamond.tone-red { color: #FF0000; }
-.rail-mark.zx-diamond.tone-green { color: #00FF00; }
-.rail-mark.zx-diamond.tone-blue { color: #00FFFF; }
-.rail-mark.zx-diamond.tone-violet { color: #FF00FF; }
-.rail-mark.zx-diamond:focus-visible { background: var(--zx-ink); }
 /* The title's rail (OpeningPages.rail, OR-4850): Options and the encyclopedia, each a cell of the machine's graphics in
-   the console line by the diamond, in the dim ink, bright under the hand or the keys; no box, never a row. */
+   the console line's end, in the dim ink, bright under the hand or the keys; no box, never a row. */
 .zx-mark { all: unset; box-sizing: border-box; flex: none; display: grid; place-items: center; width: var(--zx-cell);
   height: var(--zx-cell); margin-left: 1ch; color: var(--zx-dim); cursor: pointer; }
 .zx-mark.words { width: auto; white-space: nowrap; }
@@ -317,12 +319,9 @@
 .zx-input input { flex: 1; min-width: 0; font: inherit; color: var(--zx-bright); background: var(--zx-paper); border: 0;
   border-radius: 0; outline: none; caret-color: var(--zx-bright); padding: 0; }
 .zx-input input::placeholder { color: var(--zx-dim); }
-/* The notice, in the Spectrum's own: solid paper, ink, no shadow, no rounding. */
-.zx-app .toast { font-family: 'Unscii', monospace; background: var(--zx-ink); color: var(--zx-paper); box-shadow: none;
-  border-radius: 0; border: 0; opacity: 1; backdrop-filter: none; filter: none; }
 /* The KYR console (the owner, 29 November, late): no border about its screen (the owner, 1 December: "thought we
    were getting rid of it"), the window black past the painting's bleed; its status line the screen's bottom row of
-   cells (the machine, the page, the hour), reaching across the window, the diamond at its right end; a level gained
+   cells (the machine, the page, the hour), reaching across the window, its one mark at its right end; a level gained
    pulses it once, BRIGHT inverse for the pulse's span (ZxJuice.ms.pulse), never a flash. Ours, never Sinclair's. */
 .zx-console { position: absolute; left: calc(-1 * var(--zx-sx)); right: calc(-1 * var(--zx-sx)); bottom: calc(-1 * var(--zx-sy));
   height: calc(var(--zx-cell) + var(--zx-sy)); margin: 0; display: flex; align-items: center;

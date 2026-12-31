@@ -33,7 +33,7 @@ export class ZxTrade {
     return { kind: 'trade', paged: !t.list, ...fixed ? { fixed, keeps: `trade:${who.id}:${t.page.at}` } : {},
       // Its first page, where to buy or to sell is asked, a screen apart from the side come to: each lights its own row.
       id: `trade:${who.id}:${frame.screen.elapsed}:${t.lines.length}:${t.page.at}:${t.list?.id ?? ''}`,
-      diamond: ZxPlay.diamond(app, frame), head: [ZxTrade.purse(purse)], title: ZxPages.plain(who.name),
+      head: [ZxTrade.purse(purse)], title: ZxPages.plain(who.name),
       ...ZxPlay.toast(frame), ...ZxPlay.asked(frame),
       ...who.portrait ? { picture: ZxPainting.sitter(ZxPainting.sitting(who.id, who.portrait.large, s.seed), who.portrait) }
         : ZxPlay.picture(frame),

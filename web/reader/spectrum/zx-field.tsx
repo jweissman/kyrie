@@ -2,7 +2,9 @@ import { useLayoutEffect, useRef, type CSSProperties, type ReactNode } from 'rea
 import { PageFrame } from '../page-frame';
 import { Scrolled } from '../stage/scrolled';
 import { ZxGrids, type ZxGrid, type ZxRect } from './zx-grid';
-import { ZxSprite } from './zx-sprite';
+import { ZxSprite, type ZxBy, type ZxCut } from './zx-sprite';
+import { FigureMark } from '../../../src/presentation/figure-mark';
+import type { FigureCell } from '../../../src/ports/presentation-resources';
 import { ZxBar } from './zx-bar';
 import { ZxStand, type ZxStanding } from './zx-stand';
 import { ZxCompany, type ZxOurs } from './zx-company';
@@ -11,8 +13,8 @@ import { ZxJuice } from './zx-juice';
 
 // The fight broken apart into three regions on whole cells (the owner, 29 November: "the spectrum forces us to make
 // some useful decisions about placement of information ... The combat window needs to be completely broken apart
-// (enemies at top left, actions at top right, history at wide log along the bottom)"): the foes, each its figure lit
-// out of the dark (ZxSprite) as large as its band allows (ZxStand), its name, its bar and how hurt it is, its conditions and
+// (enemies at top left, actions at top right, history at wide log along the bottom)"): the foes, each a small
+// figure told by its outline (ZxSprite, ZxStand; DR-631), its name, its bar and how hurt it is, its conditions and
 // whom it goes for, the one the lit row is aimed at lit, the one acting marked; the actions, whose turn, its rows,
 // the line that says the lit row and the keys (the frame's own, drawn in this region); and the log the whole width
 // along the foot, the fight's telling in order, the newest last, scrolling within its height by whole lines. Where
@@ -31,8 +33,10 @@ export interface ZxFoe {
   down?: boolean; acting?: boolean; great?: true;
   // Its kind's painting (the engine's: CreaturePortraits, the foe's face), drawn as its sprite (ZxSprite; OR-3052);
   // face: a person's portrait, and where their face sits on it, which has no parchment to be told from.
-  // figure: one of the owner's sitters, alone; mirrored: turned about (a double of one of the company's).
-  sprite?: string; face?: [number, number]; figure?: string; mirrored?: boolean;
+  // figure: the figure alone, where they are one of the owner's sitters; mirrored: turned about (a double of one of the
+  // company's).
+  // calling: a person's calling's small figure, drawn before their portrait, which at this size is nobody.
+  sprite?: string; face?: [number, number]; figure?: string; mirrored?: boolean; calling?: FigureCell;
   // In active time, how near it is to acting, of eight parts.
   ready?: number;
   // Struck by the last exchange: its sprite in inverse a moment, and what it cost (ZxCost).
@@ -52,7 +56,7 @@ export class ZxField {
       '--figure-h': String(stand.height), '--card-h': String(stand.card) } as CSSProperties;
     return <>
       <ZxField.Region name="foes" rect={at.foes} grid={grid}>
-        <ul className={`zx-foes ${stand.under ? 'under' : 'beside'}${stand.brief ? ' brief' : ''}`} aria-label="Whom you face" ref={foes} style={size}>
+        <ul className={`zx-foes${stand.abreast > 1 ? ' ranked' : ''}${stand.room === 'whole' ? '' : ` ${stand.room}`}`} aria-label="Whom you face" ref={foes} style={size}>
           {field.foes.map(f => <ZxField.Foe key={f.id} foe={f} aimed={aimed === f.id} stand={stand} />)}</ul>
       </ZxField.Region>
       <ZxField.Region name="actions" rect={at.actions} grid={grid}>{children}</ZxField.Region>
@@ -74,8 +78,9 @@ export class ZxField {
     return <section className={`zx-region zx-${name}-region`} data-region={name} style={style}>
       <div className="zx-region-inner">{children}</div></section>;
   }
-  // A foe: its figure; its name, bright while it acts; its bar and how near it is to acting, how hurt it is and its conditions;
-  // whom it goes for. Its words lit (ink and paper swapped, nothing moved) where the lit row is aimed at it.
+  // A foe: its figure; its name, bright while it acts; whom it goes for and what that costs them; its bar and how near it is
+  // to acting, how hurt it is, and its conditions. What of it is whole stands blank under the rest. Its words lit (ink and
+  // paper swapped, nothing moved) where the lit row is aimed at it.
   private static Foe({ foe, aimed, stand }: { foe: ZxFoe; aimed: boolean; stand: ZxStanding }) {
     const ref = useRef<HTMLLIElement>(null);
     useLayoutEffect(() => { if (aimed) { ref.current?.scrollIntoView?.({ block: 'nearest' }); } }, [aimed]);
@@ -83,19 +88,24 @@ export class ZxField {
     return <li ref={ref} className={`zx-foe${aimed ? ' lit' : ''}${foe.down ? ' down' : ''}${foe.acting ? ' acting' : ''}${foe.mirrored ? ' mirrored' : ''}`}
       data-foe={foe.id} {...aimed ? { 'aria-current': true } : {}}>
       <span className="zx-foe-sprite" aria-hidden="true">
-        {foe.sprite && <ZxSprite.View src={foe.figure ?? foe.sprite} inverse={hit} {...foe.down ? { down: true } : {}}
-          size={[stand.width * ZxSprite.fine, stand.height * ZxSprite.fine]}
-          {...foe.figure ? { by: 'figure' as const, cut: ZxCompany.cut } : foe.face ? { by: 'portrait' as const, at: foe.face } : {}} />}
+        {(foe.calling ?? foe.sprite) && <ZxSprite.View {...ZxField.drawn(foe)} inverse={hit} {...foe.down ? { down: true } : {}}
+          size={[stand.width * ZxSprite.fine, stand.height * ZxSprite.fine]} />}
         <ZxCost.View struck={foe.struck} /></span>
       <span className="zx-foe-words"><span className="zx-gauge-name">{foe.name}</span>
         {foe.line && <span className="zx-foe-line">{foe.line}</span>}
-        <ZxBar.View part={foe.bar} ready={foe.down ? undefined : foe.ready} />
-        <span className="zx-gauge-value">{foe.value || '\u00a0'}</span>
-        {foe.marks.length > 0 && <span className="zx-foe-marks">{ZxField.marks(foe.marks)}</span>}
-        {foe.next && <span className="zx-foe-next">next</span>}
-        {foe.at && <span className="zx-foe-at">→{'\u00a0'}{foe.at}</span>}
-        {foe.harm && <span className="zx-foe-harm">{foe.harm}</span>}</span>
+        {foe.at && <span className="zx-foe-means">{foe.next && <span className="zx-foe-next">next</span>}
+          <span className="zx-foe-at">→{'\u00a0'}{foe.at}</span>{foe.harm && <span className="zx-foe-harm">{foe.harm}</span>}</span>}
+        <span className="zx-foe-stands"><ZxBar.View part={foe.bar} ready={foe.down ? undefined : foe.ready} said={stand.abreast > 1 || stand.room === 'low' ? foe.value : undefined} />
+          <span className="zx-gauge-value">{foe.value || '\u00a0'}</span></span>
+        {foe.marks.length > 0 && <span className="zx-foe-marks">{ZxField.marks(foe.marks)}</span>}</span>
     </li>;
+  }
+  // What a foe is drawn from, and how: a person by their calling's figure; a double by the cut-out of whose they are; anyone
+  // else of a face by their portrait; a creature by its plate.
+  private static drawn({ calling, figure, face, sprite = '' }: ZxFoe): { src: string; by?: ZxBy; cut?: ZxCut; at?: [number, number] } {
+    if (calling) { return { src: FigureMark.src(calling.sheet), by: 'light', cut: ZxSprite.cell(calling) }; }
+    if (figure) { return { src: figure, by: 'outline' }; }
+    return face ? { src: sprite, by: 'portrait', at: face } : { src: sprite };
   }
   // What someone is under, in a line of words, a count never parted from the name it counts.
   static marks(marks: readonly string[]): string {

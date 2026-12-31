@@ -39,10 +39,10 @@ Feature: The Spectrum: the player descaled, a rendering option
     In: Interface › The Spectrum, a rendering of the main player
     Test: is applied by the frame to every page, the title too, and asked for by the address
 
-  Scenario: puts the diamond in the screen's bottom right cell, in every template
+  Scenario: draws no diamond, in any template, and one mark at the most in the console line
     Spec: test/features/interface/spectrum-frame.pin.test.ts
     In: Interface › The Spectrum's frame
-    Test: puts the diamond in the screen's bottom right cell, in every template
+    Test: draws no diamond, in any template, and one mark at the most in the console line
 
   Scenario: draws no digit on a row, only a one-cell bar in its tone's ink, a plain row none
     Spec: test/features/interface/spectrum-frame.pin.test.ts
@@ -294,15 +294,15 @@ Feature: The Spectrum: the player descaled, a rendering option
     In: Interface › The Spectrum's creature and juice
     Test: moves no row and no words: the sheet animates nothing, the painting shakes a quarter of a cell at most
 
-  Scenario: stand abreast to three on a desk, each over six times the size of the blot it was
+  Scenario: are thirty-two pixels by thirty-six at every size, however few they are, and a great one alone twice that
     Spec: test/features/interface/spectrum-foe-card.pin.test.ts
     In: Interface › The Spectrum's foes
-    Test: stand abreast to three on a desk, each over six times the size of the blot it was
+    Test: are thirty-two pixels by thirty-six at every size, however few they are, and a great one alone twice that
 
-  Scenario: at 1280 by 800 stand whole in their region, one of them or six
+  Scenario: stand whole in their region at every size, one of them or six
     Spec: test/features/interface/spectrum-foe-card.pin.test.ts
     In: Interface › The Spectrum's foes
-    Test: at 1280 by 800 stand whole in their region, one of them or six
+    Test: stand whole in their region at every size, one of them or six
 
   @OR-2222 @P3 @direction
   Scenario: The Spectrum
@@ -880,10 +880,10 @@ Feature: The Spectrum: the player descaled, a rendering option
     In: Interface › The fight in the Spectrum, broken apart
     Test: says of a fight in active time who comes next and whose blow falls next, and never the clock (OR-11903, OR-12542)
 
-  Scenario: are drawn at that size, a person's portrait as well, with how near each is to acting along its foot
+  Scenario: are each a figure with its name, whom it goes for and how hurt it is, one who is down near no act
     Spec: test/features/interface/spectrum-foe-card.pin.test.ts
     In: Interface › The Spectrum's foes
-    Test: are drawn at that size, a person's portrait as well, with how near each is to acting along its foot
+    Test: are each a figure with its name, whom it goes for and how hurt it is, one who is down near no act
 
   Scenario: keeps low on the title, under its name and its ways in, and goes the whole way up elsewhere (OR-12571)
     Spec: test/features/interface/spectrum-embers.pin.test.ts
@@ -1070,9 +1070,27 @@ Feature: The Spectrum: the player descaled, a rendering option
     Wanted: Each foe a small figure in one ink, told by its outline, with its name and how hurt it is, and the room given
       back to the telling and the rows; as it was before 27 December (a530daab8b), or smaller | the owner, 30 December
       (asks/2026-12-30-learn-from-the-spectrum.md; DR-631)
-    How: the pin that holds them at over six times the size (test/features/interface/spectrum-foe-card.pin) is turned about
-    Status: open (30 Dec)
+    Spec: test/features/interface/spectrum-foe-card.pin.test.ts
+    In: Interface › The Spectrum's foes
+    Test: leave the room they had to the telling and the rows
+    Status: closed (30 Dec, spectrum-foes-1230): each stands thirty-two pixels by thirty-six, as before 27 December, filled in
+      one ink from its plate's outline and its words beside it: its name whole, whom it goes for, and how hurt it is. One to
+      a rank to three of them, two past that, six in view; a great one alone is twice the size. A person of a
+      calling is that calling's small figure from the owner's sheet, for a portrait at this size was nobody. Every second
+      one of a kind faces about, and a double the other way from whom it is of. At 1280 by 800 they have nine rows of
+      cells where they had twelve, and the telling ten where it had seven; at 390 by 844 nine for fourteen, the telling
+      nine for six and the rows eleven for nine; and the place is seen under a few of them
     When: M22-beta, Game
+
+  Scenario: The Spectrum's page says once what was refused, and nothing floats over its words
+    Spec: test/small/spectrum-unkept.test.ts
+    In: a game that can no longer be kept, in the Spectrum
+    Test: says once, in the page, what the engine refused and that it has stopped answering, and floats nothing
+
+  Scenario: From one of the company's sheets to the next is one press where no faces are drawn
+    Spec: test/small/sheet-menu.test.ts
+    In: the sheet's menu
+    Test: has the next of the company as a row where no faces are drawn, within the four, and round to the first again
 
   Scenario: stands under the dancer's own name, in view at any size, and is no line of the log (OR-13702)
     Spec: test/features/interface/spectrum-fight.pin.test.ts

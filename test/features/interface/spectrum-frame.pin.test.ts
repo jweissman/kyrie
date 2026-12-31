@@ -10,7 +10,7 @@ import { ZxTemplates } from '../../../web/reader/spectrum/zx-templates';
 import type { ReaderApp } from '../../../web/reader/reader-app';
 
 // Feature pins: see test/features/choice/consequence.pin.test.ts. Interface › The Spectrum's frame (the owner, 29
-// November, having played it: "diamond should still be at bottom right"; "can we get rid of the numbers and make the
+// November, having played it: "can we get rid of the numbers and make the
 // indicator/atlas sigil just the simple left bar"; "make the image take up the entire background. No transparency or
 // any effects that couldn't be made on ZX spectrum"; OR-2222, OR-2552): in every template the diamond is the one
 // character cell at the screen's bottom right; a row draws no digit, only a one-cell bar in its tone's ink (a plain
@@ -37,20 +37,17 @@ class Frame {
 
 describe('Interface › The Spectrum\'s frame', () => {
   const kinds: ZxKind[] = ['page', 'scene', 'talk', 'trade', 'fight', 'book'];
-  it('puts the diamond in the screen\'s bottom right cell, in every template', () => {
+  // The diamond had stood here in the screen's last cell (the owner, 29 November: "diamond should still be at bottom
+  // right"). The lead's call of 30 December (DR-631, narrowing DR-035 in this dress alone): the row that says there is
+  // more is marked with what is under it, and a second mark of the same thing was a fourth place to look.
+  it('draws no diamond, in any template, and one mark at the most in the console line', () => {
     for (const kind of kinds) {
       const html = Frame.html(kind);
       expect(html).toContain(`data-template="${kind}"`);
-      expect([...html.matchAll(/data-action="diamond"/g)]).toHaveLength(1);
-      expect(html).toMatch(/<button type="button" class="rail-mark zx-diamond dim" data-action="diamond"/);
+      expect(html).not.toMatch(/diamond|◆/);
+      expect([...html.matchAll(/data-control="rail-mark"/g)]).toHaveLength(0);
     }
-    // One character cell, at the right and the bottom of the screen, paper under it.
-    expect(Frame.rule('.rail-mark.zx-diamond')).toMatch(/position: absolute; right: 0; bottom: 0; width: var\(--zx-cell\); height: var\(--zx-cell\)/);
-    // In the engine's colour where it gives one.
-    const toned = renderToStaticMarkup(createElement(ZxScreen.View, { parts: { ...Frame.parts('scene'),
-      diamond: { tone: 'gold', words: ['the aim'] } } }));
-    expect(toned).toContain('class="rail-mark zx-diamond tone-gold"');
-    expect(toned).toContain('aria-label="What stands out here: the aim"');
+    expect(Frame.css).not.toContain('diamond');
   });
   it('draws no digit on a row, only a one-cell bar in its tone\'s ink, a plain row none', () => {
     const html = Frame.html('scene');
@@ -161,6 +158,5 @@ describe('Interface › The Spectrum\'s frame', () => {
     const html = renderToStaticMarkup(createElement(ZxTemplates.for(playing)!.View, { app: playing }));
     expect(html).toContain('data-template="pin-cards"');
     expect(html).toContain('<div class="zx-spread">THE TOWER</div>');
-    expect([...html.matchAll(/data-action="diamond"/g)]).toHaveLength(1);
   });
 });

@@ -3,7 +3,6 @@ import { useCallback, useContext, useEffect, useLayoutEffect, useRef, useState, 
 import { PageFrame } from '../page-frame';
 import { CommitHold } from '../commit-hold';
 import { PressGuard } from '../press-guard';
-import { Notices } from '../notices';
 import { ZxPainting } from './zx-painting';
 import { ZxRows, type ZxRow } from './zx-rows';
 import { ZxGrids, type ZxGrid } from './zx-grid';
@@ -26,8 +25,7 @@ import type { Backdrop } from '../../../src/creation/opening-pages';
 // effects that couldn't be made on ZX spectrum"): the screen a grid of character cells (ZxGrid), the painting filling
 // it to its top edge (no bar across it: the owner, 30 December, DR-630), one solid box of words on whole cells of it
 // (the heading: where one is, whole, or whom one talks with; the words, the rows, the line that says what the lit row is,
-// the keys), and the diamond in the cell at the bottom right, in the engine's colour, on every page. Every template (scene,
-// talk, trade, fight, page, book) is these parts filled from the engine's rows; the frame lays them out the same way
+// the keys). Every template (scene, talk, trade, fight, page, book) is these parts filled from the engine's rows; the frame lays them out the same way
 // at every size and keeps nothing but which row is lit, which held row is armed, and which page of a long list is up.
 // Hovering or lighting a row changes no size (OR-2550): the line that says it is reserved (ZxSaid). A template
 // that divides the screen (the fight: ZxField) gives its regions in place of the one box, the rows and the lines under
@@ -54,7 +52,7 @@ export interface ZxParts {
   picture?: ZxPicture;
   // title: the heading; head: what stands after it in the same line, dim (where the place is, the purse at a counter),
   // or the heading itself where there is no title.
-  head?: string[]; diamond?: { tone?: string; words: string[] };
+  head?: string[];
   title?: string; lines: ZxLine[]; rows: ZxRow[];
   // The page is its title and its rows alone, on the screen's middle, the title in the machine's letters several times
   // their size (PageHints.heading 'name', the game's own; OR-12571): no line that says the lit row, and no keys.
@@ -94,7 +92,7 @@ export interface ZxParts {
   // purchase had turned nine pages of wares back to the first); none, a new screen begins at its lit row's page.
   keeps?: string;
   back?: () => void;
-  // The page's rail (the title's; the person lens, in play): marks in the console line, by the diamond.
+  // The page's rail (the title's; the person lens, in play): marks in the console line.
   rail?: ZxMark[];
   // What the engine hints stands behind the page (PageHints.backdrop): the embers drawn in the Spectrum's dress where
   // it is 'embers' (ZxEmbers, OR-4490), and those let go into stars where it is the 'sky' (DR-533); any other, the
@@ -134,6 +132,8 @@ export class ZxScreen {
     // What the lit row is, else what a key said; and where a page held for a long press's answer was let go with none
     // (CommitHold), that, in the same line.
     const considered = lit >= 0 && shown.rows[lit] ? ZxRows.said(shown.rows[lit]) : undefined, late = PageFrame.useUnanswered();
+    // In a fight, whose regions hold still, what is amiss is in that line too, before the rest.
+    const amiss = useContext(ZxConsole.Warned).filter(w => parts.field && w.id !== 'unkept').map(w => w.said).join(' ');
     const air = ZxSky.asked(useContext(ZxSky.Air), parts.kind), colour = useContext(ZxColour.Asked);
     const ink = colour ? ZxColour.ink(colour.mode, colour.at, parts.kind) : undefined;
     const text = <><ZxScreen.Heading said={ZxScreen.heading(parts, grid)} /><ZxScreen.Words parts={parts} grid={grid} /></>;
@@ -141,7 +141,7 @@ export class ZxScreen {
     const attend = (n: number) => { if (n !== lit) { say(undefined); } light(n); };
     const menu = <ZxScreen.Menu parts={parts} grid={grid} shown={shown} at={{ lit, armed, light: attend, pressed,
       read: (row, n) => ZxKeys.read(row, n, { light, arm, say }), ...taken ? { taken } : {},
-      said: late ? CommitHold.said : said ?? considered ?? '', ...asked ? { asked } : {} }} />;
+      said: amiss ? amiss : late ? CommitHold.said : said ?? considered ?? '', ...asked ? { asked } : {} }} />;
     // The fighter the lit row is aimed at, as its row says it: lit among the foes.
     const aimed = lit >= 0 ? shown.rows[lit]?.aims : undefined;
     const shaking = ZxJuice.steps(parts.shake, ZxJuice.shake.length, ZxJuice.ms.shake), shaken = ZxJuice.shake[shaking];
@@ -163,11 +163,10 @@ export class ZxScreen {
         ? <ZxField.View grid={grid} field={parts.field} {...aimed ? { aimed } : {}}>{text}{menu}</ZxField.View>
         : <ZxScreen.Box grid={grid} pictured={!!parts.picture || !!parts.company} {...parts.named ? { named: parts.title ?? '' } : {}}>{text}
           {parts.toast !== undefined && <p className="zx-toast" data-id="toasts" role="status">{parts.toast}</p>}
-          <ZxScreen.Unkept />{menu}</ZxScreen.Box>}
+          <ZxScreen.Warned />{menu}</ZxScreen.Box>}
       <p className="zx-console" data-region="console"><span className="zx-console-line">{useContext(ZxConsole.Line)}</span>
         {parts.rail?.map(m => <ZxScreen.Mark key={m.id} mark={m} />)}
-        <ZxScreen.Save /></p>
-      <ZxScreen.Diamond parts={parts} say={say} />
+        <ZxScreen.Amends /></p>
     </div>;
   }
   // What the heading says, first and then the rest: in a fight, one line of its region, the first alone where the rest is
@@ -186,16 +185,14 @@ export class ZxScreen {
       ? <Pressable.Own className="zx-where" data-control="where" aria-label={`${[first, ...rest].join('')}. ${StandingRow.row.label}`}
         onClick={e => { PressGuard.unfocused(e); go(); }}>{words}</Pressable.Own> : words}</h1>;
   }
-  // That the game can no longer be kept, over the rows as what an act came to is; and the save to take instead, a mark in
-  // the console line on every page, the fight's among them (Notices.Unkept, OR-11910).
-  private static Unkept() {
-    const unkept = useContext(ZxConsole.Unkept);
-    return unkept ? <p className="zx-toast" data-id="unkept" role="alert">{unkept.said}</p> : null;
+  // What is amiss (ZxConsole.Warned), over the rows as what an act came to is; and what there is to do of it, a mark in the
+  // console line on every page, the fight's among them.
+  private static Warned() {
+    return <>{useContext(ZxConsole.Warned).map(w => <p key={w.id} className="zx-toast" data-id={w.id} role="alert">{w.said}</p>)}</>;
   }
-  private static Save() {
-    const unkept = useContext(ZxConsole.Unkept);
-    return unkept ? <ZxScreen.Mark mark={{ id: 'download', label: Notices.save, said: `${Notices.save}. ${unkept.said}`,
-      go: unkept.go }} /> : null;
+  private static Amends() {
+    return <>{useContext(ZxConsole.Warned).map(({ id, said, act }) => act && <ZxScreen.Mark key={id}
+      mark={{ ...act, said: `${act.label}. ${said}` }} />)}</>;
   }
   // A mark of the rail: its emblem a cell of the machine's own graphics (a UDG: ZxScreen.udg), in the dim ink, bright
   // under the hand or the keys; its words said to a pointer and a reader.
@@ -314,14 +311,6 @@ export class ZxScreen {
       <span className="zx-gauge-name">{ZxScreen.named(g, short)}</span>
       {barred && <span className="zx-gauge-bar" aria-hidden="true">{ZxField.bar(g.bar, ZxScreen.bar(short))}</span>}
       <span className="zx-gauge-value">{g.value}</span></p>)}</div>;
-  }
-  // The diamond: one character cell at the bottom right, its ink the first colour of what the folded lenses hold as
-  // the engine says it; dim where nothing does (and before play, where there is no engine of play to say).
-  private static Diamond({ parts, say }: { parts: ZxParts; say: (s?: string) => void }) {
-    const d = parts.diamond;
-    return <Pressable.View form="mark" className={`zx-diamond${d?.tone ? ` tone-${d.tone}` : ' dim'}`} data-action="diamond"
-      aria-label={d?.words.length ? `What stands out here: ${d.words.join('; ')}` : 'Nothing stands out here'}
-      {...d?.tone ? {} : { 'aria-hidden': true, tabIndex: -1 }} onClick={() => say(ZxKeys.held(parts))}>{d?.tone ? '◆' : ''}</Pressable.View>;
   }
   // The keys, each whole (a key and what it does never parted at a line's end): as many lines as the box's width
   // needs, so that none is cut at its right (it had read "… D why M s" in the scene's box and the fight's actions). D is

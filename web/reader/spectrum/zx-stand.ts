@@ -1,18 +1,18 @@
-import type { ZxRect } from './zx-grid';
+import { ZxGrids, type ZxRect } from './zx-grid';
 
-// How a band stands in its region of the Spectrum's fight (DR-482: the foes are the picture of the page), fixed by the
-// region and by how many they are, their names and what they are, never by what befalls them: one to three in a rank,
-// each one's words under its figure or beside it, whichever way gives the largest figures and leaves every name its
-// width. In half cells of the screen, so that a figure's pixels are whole ones.
+// How a band stands in its region of the Spectrum's fight: each foe a small figure at the left with its words beside
+// it (DR-631; the owner, 30 December: they liked it better "when the enemies were tiny and mostly just silhouettes"),
+// one to a rank to three of them and two to a rank past that, six in view. Fixed by the region, by how many they are,
+// and by their names and what they are, never by what befalls them. In cells of the screen.
+export type ZxRoom = 'whole' | 'brief' | 'tight' | 'low';
 export interface ZxStanding {
-  // How many to a rank, in how many ranks, and whether each one's words stand under its figure, else beside it; brief:
-  // a card too low for all of them.
-  abreast: number; ranks: number; under: boolean; brief: boolean;
-  // A figure's box, and a card's height, in cells.
+  // How many to a rank, in how many ranks, and how many of its words a card has room for.
+  abreast: number; ranks: number; room: ZxRoom;
+  // A figure's box, and a card's height.
   width: number; height: number; card: number;
 }
 // A foe's name, and what it is where its name has not said it.
-interface Called { name: string; line?: string }
+interface Called { name: string; line?: string; great?: true }
 export class ZxStand {
   // A character of the face, and a line of it, in cells; and what parts one foe from the next.
   static readonly char = 0.5;
@@ -20,15 +20,18 @@ export class ZxStand {
   static readonly apart = 0.25;
   // A name's least width in characters: "Banshee 3".
   static readonly name = 9;
-  // The lines of words under a figure: a name, its bar and numbers, whether its blow is next, whom it goes for and what
-  // that costs them; and of a low card a name, its bar and numbers and whom it goes for (spectrum.css, .zx-foes.brief).
-  // named: the lines the longest of their names takes; each past the first is the figures' to give up. "Pernel Pike's
-  // double" on three lines had pushed how hurt it was off the foot of its card (returner-v3-3, P167; OR-12265).
-  static words(brief: boolean, named = 1): number { return (brief ? 2.75 : 4.75) + named; }
-  // The least height in cells of a card with all of its words: its figure over them taller than they are, or beside
-  // them, they and a line of what it is under (three ranks at 1366 by 650 had run each foe's last line into the next).
-  static whole(under: boolean, named = 1): number {
-    return under ? 8 + (named - 1) * ZxStand.line : (ZxStand.words(false, named) + 1) * ZxStand.line;
+  // A figure's box, thirty-two pixels by thirty-six, as it was until 27 December; and a great one's, met alone
+  // (DR-547), twice that each way.
+  static readonly figure = { width: 2, height: 2.25 } as const;
+  static readonly great = 2;
+  // And where a file of them is too low for that (six at 1024 by 768), a little smaller.
+  static readonly small = 1.5;
+  // The lines beside a figure, besides its name's own: whom it goes for, how hurt it is and what it is under; with
+  // room, what it is (whole), and of two to a rank what its blow would cost, which one to a rank has in the line of
+  // whom it goes for. With the least (tight), one under anything has that in the place of whom it goes for
+  // (spectrum.css).
+  static words(abreast: number, room: ZxRoom): number {
+    return room === 'low' ? 1 : room === 'tight' ? 2 : room === 'brief' ? 3 : abreast > 1 ? 5 : 4;
   }
   // How many lines a name takes in so many characters, broken between its words, and within one longer than the line.
   static lines(name: string, chars: number): number {
@@ -40,41 +43,30 @@ export class ZxStand {
     }
     return lines;
   }
-  // A great one alone has the region (DR-547); any other alone is as large as one of two would be, in its middle.
-  static foes(foes: readonly (Called & { great?: true })[], region: ZxRect): ZxStanding {
-    if (foes.length !== 1 || foes[0]!.great) { return ZxStand.of(foes.length, region, foes); }
-    return { ...ZxStand.of(2, region, [foes[0]!, foes[0]!]), abreast: 1, ranks: 1 };
-  }
-  static of(foes: number, region: ZxRect, called: readonly Called[] = []): ZxStanding {
-    const ways = [1, 2, 3].filter(n => n <= Math.max(1, foes))
-      .flatMap(n => [true, false].map(under => ZxStand.way({ foes, abreast: n, under, called }, region)));
-    // As large as the smaller of its two sides, a figure being about as wide as tall; and where two ways come to the
-    // same, the one with fewer places left empty. Where no way has room for every line of their names, as they would
-    // stand by shorter ones, the rest scrolled to.
-    const best = ways.reduce((most, w) => ZxStand.size(w) > ZxStand.size(most) ? w : most);
-    return best.width || !called.length ? best : ZxStand.of(foes, region);
-  }
-  private static size(s: ZxStanding): number { return Math.min(s.width, s.height); }
-  // A band stood one way: its figures none at all where a name would not have its width, or its words their height.
-  private static way({ foes, abreast, under, called }: { foes: number; abreast: number; under: boolean;
-    called: readonly Called[] }, region: ZxRect): ZxStanding {
-    // The region less a character at either side, and half a cell over and under.
-    const { apart, char, name } = ZxStand, ranks = Math.max(1, Math.ceil(foes / abreast));
-    const card = (region.height - 1 - (ranks - 1) * apart) / ranks;
+  // The characters a foe's words have beside its figure, a character from it, or half of one of two to a rank.
+  static chars(region: ZxRect, abreast: number, width: number = ZxStand.figure.width): number {
+    const { char, apart } = ZxStand, gap = abreast > 1 ? char / 2 : char;
     const each = (region.width - 2 * char - (abreast - 1) * apart) / abreast;
-    const width = under ? each : each - (name + 1) * char;
-    // What a name has to stand in: its card's width, or beside a figure as wide as it may be, a name's least.
-    const chars = Math.floor((under ? each : Math.max(name * char, each - card * 1.25 - char)) / char);
-    // What they are is said on a card with room for all, and on none with less; past a line, it is the figures' too.
-    const named = ZxStand.most(called, c => ZxStand.lines(c.name, chars));
-    const all = ZxStand.most(called, c => ZxStand.lines(c.name, chars) + ZxStand.lines(c.line ?? '', chars) - 1);
-    const brief = card < ZxStand.whole(under, all), words = ZxStand.words(brief, brief ? named : all) * ZxStand.line;
-    const height = under ? card - words : card, least = under && called.length ? 0.5 : 0;
-    return { abreast, ranks, under, brief, card, height: ZxStand.half(height),
-      width: each < name * char || words + least > card ? 0 : ZxStand.half(Math.min(width, card * 1.25)) };
+    return Math.floor((each - width - gap) / char);
   }
-  private static most(called: readonly Called[], lines: (c: Called) => number): number {
-    return called.reduce((most, c) => Math.max(most, lines(c)), 1);
+  // A card's height: its figure's, or its words' where they are taller.
+  private static card(height: number, lines: number): number { return Math.max(height, lines * ZxStand.line); }
+  static foes(foes: readonly Called[], region: ZxRect): ZxStanding {
+    // Two to a rank past three, but in a narrow region, which is higher for a file of them (ZxGrids.file).
+    const abreast = foes.length > 3 && region.height <= ZxGrids.foes ? 2 : 1;
+    const ranks = Math.max(1, Math.ceil(foes.length / abreast));
+    const k = foes.length === 1 && foes[0]!.great ? ZxStand.great : 1;
+    const width = ZxStand.figure.width * k, height = ZxStand.figure.height * k;
+    const chars = ZxStand.chars(region, abreast, width);
+    const named = foes.reduce((most, f) => Math.max(most, ZxStand.lines(f.name, chars)), 1);
+    // The region less half a cell over and under, shared by the ranks in view (six foes, the rest scrolled to).
+    const shown = Math.min(6 / abreast, ranks), most = (region.height - 1 - (shown - 1) * ZxStand.apart) / shown;
+    if (most < height) {
+      return { abreast, ranks, room: 'low', width: ZxStand.small, height: ZxStand.small, card: Math.max(ZxStand.small, most) };
+    }
+    const room = (['whole', 'brief'] as const)
+      .find(r => ZxStand.card(height, named + ZxStand.words(abreast, r)) <= most) ?? 'tight';
+    const card = Math.min(most, ZxStand.card(height, named + ZxStand.words(abreast, room)));
+    return { abreast, ranks, room, width, height, card };
   }
-  private static half(cells: number): number { return Math.max(0.5, Math.floor(cells * 2) / 2); }
 }

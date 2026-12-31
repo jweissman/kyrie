@@ -7,10 +7,10 @@ import { ZxWalk, type ZxWalkRow } from './zx-walk';
 // title and Options, a life made step by step in the reference country s0, the opening, the first scene, a talk, a
 // trade (a ware bought, a thing sold), the character's page, the way to the barrow's stair and down it to the first
 // fight, fought through. Every page come to is read as it stands (looked), for the census: which template drew it,
-// whether the painted page stood in for it, whether it was blank (no words, no rows, nothing under way), where the
-// diamond stood, and whether anything ran past the screen's side, was cut short or was paged twice (two More…).
+// whether the painted page stood in for it, whether it was blank (no words, no rows, nothing under way),
+// and whether anything ran past the screen's side, was cut short or was paged twice (two More…).
 export interface ZxPage {
-  at: string; template: string | null; where: string; fallback: boolean; blank: boolean; diamond: boolean;
+  at: string; template: string | null; where: string; fallback: boolean; blank: boolean;
   overflow: string[];
   rows: number;
   // A likeness's face, where the page holds one (talk, trade, the book): where it stands by the box of words, measured
@@ -39,7 +39,6 @@ export class ZxHour {
     await this.page.waitForTimeout(250);
     const read = await this.page.evaluate(() => {
       const zx = document.querySelector<HTMLElement>('.zx'), box = zx?.getBoundingClientRect();
-      const d = document.querySelector('.zx-diamond')?.getBoundingClientRect();
       // The heading is a word of the page: a page that waits is that alone ("Drawing a region…").
       const words = [...document.querySelectorAll('.zx-title, .zx-text')].map(e => e.textContent ?? '').join('').trim();
       const rows = document.querySelectorAll('.zx-row').length;
@@ -47,7 +46,7 @@ export class ZxHour {
         .filter(e => {
           const r = e.getBoundingClientRect();
           // Phone menus use the paper out to the sides of the window (OR-10330).
-          // Check both the clipping region and the window. The diamond, gauges and
+          // Check both the clipping region and the window. Gauges and
           // ordinary lines still stand on the inner painting grid.
           const menu = e.matches('.zx.phone .zx-row') && e.closest('.zx-box, .zx-actions-region');
           const bounds = menu ? menu.getBoundingClientRect() : box;
@@ -85,7 +84,6 @@ export class ZxHour {
       })();
       return { ...face ? { face } : {}, template: zx?.dataset.template ?? null, where: document.querySelector('.zx-title')?.textContent ?? '', fallback: !zx || !!document.querySelector('.shell'),
         blank: !zx || (!words && !rows && !zx.getAttribute('aria-busy')), rows,
-        diamond: !!(box && d && Math.abs(d.right - box.right) < 1 && Math.abs(d.bottom - box.bottom) < 1),
         overflow: [...wide, ...cut, ...squeezed, ...outside, ...mores > 1 ? [`${mores} More… rows`] : [],
           ...document.documentElement.scrollWidth > innerWidth ? ['the page scrolls sideways'] : []] };
     });
@@ -222,7 +220,7 @@ export class ZxHour {
     const sold = await this.find(sell) || (await this.find(/^Sell…$/) && await this.find(sell));
     await this.look('a thing sold');
     await this.out();
-    // Yourself, a mark of the console's line, by the diamond.
+    // Yourself, the mark of the console's line.
     await Rail.click(this.page, '.zx [data-action="person"]', this.touch);
     await this.look('yourself');
     await this.take(/^Your character/);

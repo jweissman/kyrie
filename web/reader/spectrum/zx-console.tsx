@@ -9,6 +9,8 @@ import { ZxSky } from './zx-sky';
 // stab, the prismatic wizard, is the one stab of both clients (the owner, 30 November, night; OR-4851). No border
 // stands about its screen (the owner, 1 December: the mood's border had taken from the painting, "thought we were
 // getting rid of it"); and its bottom row is its status line: the page, the hour.
+// A thing amiss, and what there is to do of it; line: what the console line says while it is.
+export interface ZxWarning { id: string; said: string; line?: string; act?: { id: string; label: string; go: () => void } }
 export class ZxConsole {
   static readonly maker = 'KYR STUDIOS';
   static readonly rom = '© 2026 KYR STUDIOS';
@@ -16,11 +18,11 @@ export class ZxConsole {
   static readonly Line = createContext('');
   // What a press on where one is, at the head of the words, comes to (Spectrum.named, DR-630).
   static readonly Named = createContext<(() => void) | undefined>(undefined);
-  // The game no longer kept, in the painted notice's words, and its one control (Notices.Unkept, OR-11910): this dress
-  // had said nothing of it, and a player lost the life they thought was saved. Said in the box, over the rows, and in
-  // the console line, where the fight says it too; nothing of it lies over the words.
-  static readonly Unkept = createContext<{ said: string; go: () => void } | undefined>(undefined);
-  static readonly unkept = 'NOT KEPT';
+  // What is amiss, in the painted notices' words (Spectrum.warned): the game no longer kept, which this dress had once
+  // said nowhere, and a player lost the life they thought was saved (OR-11910); an act the engine refused; the engine
+  // answering no more. Said once, in the box over the rows, or in a fight in the line under them; what there is to do of
+  // it a mark in the console line. Nothing of it lies over the words (DR-027): two of them had floated there with a cross.
+  static readonly Warned = createContext<readonly ZxWarning[]>([]);
   // The status line's words: the page, and the hour where play has one (the machine's name was dropped for the room:
   // the owner, 29 November), and the air's first word as the engine says it (Frame.atmosphere's words: the weather,
   // else the light: RAIN, NIGHT), so that what moves is said as well as drawn (and said alone where it is still, under

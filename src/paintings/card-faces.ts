@@ -34,6 +34,11 @@ export class CardFaces {
     if (!painting || !(face || Likeness.ids.has(painting))) { return undefined; }
     return CardPictures.painted(painting, face?.crop);
   }
+  // A calling's small figure, where the owner's sheet has one (making.json's figures; FigureMark draws it, OR-2512).
+  static calling(id: string): { sheet: string; at: number; of: number } | undefined {
+    const { sheet, cells } = making.figures, at = cells.indexOf(id);
+    return at < 0 ? undefined : { sheet, at, of: cells.length };
+  }
   private static readonly found: { id: string; painting: string; crop?: CardCrop }[] =
     (faces as { found?: { id: string; painting: string; crop?: CardCrop }[] }).found ?? [];
 }

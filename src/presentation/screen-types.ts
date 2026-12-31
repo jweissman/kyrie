@@ -8,7 +8,7 @@ import type { Counter } from './trade-model';
 import type { Danger } from './danger-sense';
 import type { FloorRow } from './floors';
 import type { CharacterSheet, Development, Recruit } from './character-sheet';
-import type { Face, Portrait } from '../ports/presentation-resources';
+import type { Face, FigureCell, Portrait } from '../ports/presentation-resources';
 import type { CardPicture } from '../ports/card-picture';
 import type { LikenessFrame } from './likeness-frame';
 import type { Stands } from '../rules/pools';
@@ -624,6 +624,9 @@ export interface CombatantRow extends Stands {
   intent?: string; harm?: string; defenses?: string;
   // For a member of the company: their portrait, as on their page (see MemberRow).
   face?: Face;
+  // For a foe of a calling, that calling's small figure, where what they are is said (line): what a small page draws of
+  // a person, whose portrait is nobody at that size.
+  trade?: FigureCell;
 }
 // Someone or somewhere the company's knowledge names, as it names them.
 export interface Named { id: string; name: string; kind: 'person' | 'place' }

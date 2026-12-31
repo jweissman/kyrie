@@ -70,8 +70,8 @@ class SpectrumSheets {
     if (at.board) { await hour.board(); }
     await hour.fight();
     if (frames.fight) { frames.fight.going = false; await frames.fight.done; }
-    const left = hour.pages.filter(p => p.fallback || p.blank || !p.diamond || p.overflow.length);
-    console.log(`${at.size}: ${hour.pages.length} pages, ${left.length} fallen back, blank, without the diamond or overflowing`
+    const left = hour.pages.filter(p => p.fallback || p.blank || p.overflow.length);
+    console.log(`${at.size}: ${hour.pages.length} pages, ${left.length} fallen back, blank or overflowing`
       + `${left.length ? `: ${left.map(p => p.at).join('; ')}` : ''}`);
     await page.close();
   }

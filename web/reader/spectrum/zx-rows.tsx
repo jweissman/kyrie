@@ -127,7 +127,7 @@ export class ZxRows {
       <i className={`row-mark zx-bar${row.tone ? ` tone-${row.tone}` : ''}${many ? ' tones' : ''}`} aria-hidden="true"
         {...many ? { style: ZxRows.gradient(row.tones!, step), 'data-tones': row.tones!.join(' ') } : {}} />
       {f && <ZxSprite.View src={FigureMark.src(f.sheet)} by="light" size={[16, 16]} className="zx-figure"
-        cut={{ x: 0, y: (f.h ?? FigureMark.cell) * f.at, w: f.w ?? FigureMark.cell, h: f.h ?? FigureMark.cell }}
+        cut={ZxSprite.cell(f)}
         inverse={lit} down={!!row.shut} />}
       <span className="zx-words">{row.chosen ? '* ' : ''}{row.label}
         {(row.aside ?? row.shut) && <span className="zx-aside">{row.aside ?? row.shut}</span>}</span>

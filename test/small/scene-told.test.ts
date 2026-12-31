@@ -128,7 +128,7 @@ describe('what the scene tells', () => {
       notes: [], tone: 'event' }, glanced: { situation: [], presence: [], held: [], unsaid: [coming] },
     } as unknown as Frame['leaf'], question = asked(t, { leaf });
     expect(part(question.told, 'happened')!.lines.map(l => l.text)).toEqual([gone]);
-    const said = ZxPlay.told({ state: {} } as never, { question, leaf } as never).map(l => l.text);
+    const said = ZxPlay.told({ question, leaf } as never).map(l => l.text);
     expect(said).toContain(gone);
     expect(said.join(' ')).not.toContain('is coming along');
   });
@@ -146,7 +146,7 @@ describe('what the scene tells', () => {
       Goal false.`, line = 'A sack lies by the door, tied at the neck.';
     const t = await Tiny.start(hut, { horizon: ['probing', 'inhabitants'] });
     const drawn = () => { const q = asked(t); return { rows: q.place!.rows.map(r => r.label),
-      said: ZxPlay.told({ state: {} } as never, { question: q, leaf: {} } as never).map(l => l.text).join(' ') }; };
+      said: ZxPlay.told({ question: q, leaf: {} } as never).map(l => l.text).join(' ') }; };
     await t.play('To the hut');
     const come = drawn();
     expect(come.rows).toContain('Untie the sack');

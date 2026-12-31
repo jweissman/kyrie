@@ -153,7 +153,7 @@ class Dresses {
       aims: [] } } as unknown as Frame;
   }
   static head(frame: Frame): string[] | undefined {
-    return ZxPlay.head({ state: { frame, options: {} } } as unknown as ReaderApp, frame).head;
+    return ZxPlay.where(frame);
   }
 }
 
@@ -287,7 +287,7 @@ describe('where the company is, in both dresses', () => {
   });
   it('says the country and the chapter a place opens', () => {
     const into = Dresses.at('the green', [], { heading: { kind: 'country', title: 'the Marches' } });
-    expect(ZxPlay.told({ state: {} } as unknown as ReaderApp, into)[0]).toEqual({ text: 'Into the Marches', kind: 'heading' });
+    expect(ZxPlay.told(into)[0]).toEqual({ text: 'Into the Marches', kind: 'heading' });
     expect(renderToStaticMarkup(createElement(Told.Heading, { frame: into }))).toContain('>Into the Marches</p>');
     expect(WhereTold.heading({ heading: { kind: 'chapter', title: 'the long night' } })).toBe('The long night');
   });

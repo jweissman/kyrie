@@ -1,8 +1,11 @@
 import { describe, expect, it } from 'bun:test';
+import { readFileSync } from 'node:fs';
 import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import type { ReaderApp } from '../../web/reader/reader-app';
+import { PlayCensus } from '../../src/presentation/play-census';
 import { Notices } from '../../web/reader/notices';
+import { Toast } from '../../web/reader/toast';
 import { ReaderKeys } from '../../web/reader/reader-keys';
 import { Spectrum } from '../../web/reader/spectrum/spectrum';
 import { ZxConsole } from '../../web/reader/spectrum/zx-console';
@@ -19,13 +22,14 @@ class Unkept {
   static app(state: Record<string, unknown>): ReaderApp {
     return { state: { phase: 'play', ...state }, download: Unkept.saved, back: Unkept.saved } as unknown as ReaderApp;
   }
+  static written(words: string): string { return renderToStaticMarkup(createElement('i', undefined, words)).slice(3, -4); }
   static saved(this: void) { /* the save taken, here nothing */ }
   static drawn(parts: Partial<ZxParts>, state: Record<string, unknown>): string {
     const was = ZxGrids.now;
     ZxGrids.now = () => ZxGrids.of(1280, 800, 1);
     try {
-      const value = Spectrum.unkept(Unkept.app(state));
-      return renderToStaticMarkup(createElement(ZxConsole.Unkept.Provider, { value },
+      const value = Spectrum.warned(Unkept.app(state));
+      return renderToStaticMarkup(createElement(ZxConsole.Warned.Provider, { value },
         createElement(ZxScreen.View, { parts: { kind: 'scene', id: 'p', lines: [], rows: [], ...parts } })));
     } finally { ZxGrids.now = was; }
   }
@@ -45,11 +49,26 @@ describe('a game that can no longer be kept, in the Spectrum', () => {
   });
   it('says nothing while it is kept, nor before play', () => {
     expect(Unkept.drawn({}, {})).not.toMatch(/unkept|download/);
-    expect(Spectrum.unkept(Unkept.app({ unkept: true, phase: 'title' }))).toBeUndefined();
+    expect(Spectrum.warned(Unkept.app({ unkept: true, phase: 'title' }))).toEqual([]);
   });
   it('gives the save to take, by the page\'s own act', () => {
     const app = Unkept.app({ unkept: true });
-    expect(Spectrum.unkept(app)!.go).toBe(app.download);
+    expect(Spectrum.warned(app)[0]!.act!.go).toBe(app.download);
+  });
+  // They had floated over the words with a cross of their own, and the page said the first of them besides (DR-027,
+  // DR-631).
+  it('says once, in the page, what the engine refused and that it has stopped answering, and floats nothing', () => {
+    const error = PlayCensus.cannot, times = (html: string, words: string) => html.split(`>${Unkept.written(words)}<`).length - 1;
+    const field = { foes: [], log: [] };
+    for (const [at, state] of [['scene', { error }], ['fight', { error }], ['page', { phase: 'loading', error }]] as const) {
+      const html = Unkept.drawn(at === 'fight' ? { kind: at, field } : { kind: at }, state);
+      expect([at, times(html, error), html.includes('dismiss')]).toEqual([at, 1, false]);
+    }
+    expect(Unkept.drawn({}, { error })).toContain(`data-id="error" role="alert">${Unkept.written(error)}<`);
+    const stalled = Unkept.drawn({ kind: 'fight', field }, { error, stalled: { why: 'silent' } });
+    expect([times(stalled, Toast.stalled.said), times(stalled, error)]).toEqual([1, 0]);
+    expect(stalled).toMatch(/data-action="begin-again"[^>]*>BEGIN AGAIN</);
+    expect(readFileSync('web/reader/spectrum/spectrum.tsx', 'utf8')).not.toContain('<Toast');
   });
   it('draws the keys asked for as a page with its way back, its own and those of the page\'s it lets through', () => {
     const app = Unkept.app({ help: true }), page = ZxPages.keys(app), said = page.lines.map(l => l.text);

@@ -1,22 +1,22 @@
 import { useEffect, useRef, useState } from 'react';
 import { ZxFilter } from './zx-filter';
+import { FigureMark } from '../../../src/presentation/figure-mark';
 
-// A foe drawn as the Spectrum's games drew one (the owner, 29 November: "Combat needs to show the creature somehow,
-// but not sure we can make that aesthetically pleasing at that scale"; OR-3052): the creature's own painting, the
-// engine's (CreaturePortraits: its kind's plate, a figure on its parchment, carried as the foe's face), lit out of
-// the dark. The parchment goes black, and the figure is drawn in the one ink by its own light and shade, diffused as
-// the paintings are (ZxFilter), at the pixel of the face, half the painting's. It is drawn whole, however wide or
-// tall, standing at its box's foot (OR-3301: heads and feet had been cut off), and as large as its card allows
-// (ZxStand). At 32 pixels by 36 it had been a silhouette, and three of a kind three blots (OR-12542). A person's
-// portrait has no parchment: all of it is diffused, held at their face. Struck or aimed at, it is drawn in inverse.
+// A picture drawn in the Spectrum's one ink. A foe is a small figure told by its outline (DR-631; the owner, 30 December:
+// "I think I preferred spectrum combat when the enemies were tiny and mostly just silhouettes, not trying to draw the huge
+// painted creatures"): the creature's own painting, the engine's (CreaturePortraits: its kind's plate), its parchment
+// left black and the figure on it filled (by: 'parchment'); a sitter already cut from their ground, filled the same way
+// (by: 'outline': one of the company's double). It is drawn whole, however wide or tall, its feet at its box's foot
+// (OR-3301: heads and feet had been cut off). A person's portrait has no parchment: all of it is diffused as the paintings
+// are (ZxFilter), held at their face (by: 'portrait'). Struck, it is drawn in inverse.
 // The same two colours draw a calling's figure on creation's rows (the owner, 29 November: "Our icons don't show on
-// the pick class page"; OR-3055): its cell of the figures' sheet (FigureMark: light on dark), two character cells
-// square, each pixel the figure's where the cell's mean is light enough (by: 'light'), as the design system's icon is
-// at half its cell. cut: the part of the image to draw (its left, top, width and height); by: how the figure is told
-// from its ground (the parchment's colour, none for a portrait, or the sheet's light); at: where a portrait's face
-// sits, as fractions. One of the owner's sitters is a figure already cut from its ground (DR-487): the cut's height
-// fills the box, its middle at the box's, and all round it is left clear, so that one stands before another.
-export type ZxBy = 'parchment' | 'portrait' | 'light' | 'figure';
+// the pick class page"; OR-3055), and a foe's who has one: its cell of the figures' sheet (FigureMark: light on dark),
+// each pixel the figure's where the cell's mean is light enough (by: 'light'), as the design system's icon is at half its
+// cell. cut: the part of the image to draw (its left, top, width and height); at: where a portrait's face sits, as
+// fractions. One of the owner's sitters in the company is a figure already cut from its ground (DR-487; by: 'figure'):
+// the cut's height fills the box, its middle at the box's, and all round it is left clear, so that one stands before
+// another.
+export type ZxBy = 'parchment' | 'portrait' | 'light' | 'figure' | 'outline';
 interface ZxAsked { src: string; width: number; height: number; by: ZxBy; cut?: ZxCut; at?: [number, number] }
 export interface ZxCut { x: number; y: number; w: number; h: number }
 export class ZxSprite {
@@ -55,6 +55,10 @@ export class ZxSprite {
     return <canvas ref={canvas} className={className} width={width} height={height} aria-hidden="true"
       data-sprite={src} data-drawn={mask ? true : undefined} data-inverse={inverse || undefined} />;
   }
+  // Where a figure's cell stands in its sheet.
+  static cell({ at, w = FigureMark.cell, h = FigureMark.cell }: { at: number; w?: number; h?: number }): ZxCut {
+    return { x: 0, y: h * at, w, h };
+  }
   // The two colours of a picture, made once for each.
   static mask(key: string, at: ZxAsked): Promise<Uint8Array | undefined> {
     let made = ZxSprite.masks.get(key);
@@ -67,31 +71,46 @@ export class ZxSprite {
     try { await img.decode(); } catch { return undefined; }
     const { width, height, by } = asked, box = { width: img.naturalWidth, height: img.naturalHeight };
     try {
-      const plate = by === 'parchment' ? ZxSprite.plate(img) : undefined;
+      const plate = by === 'parchment' || by === 'outline' ? ZxSprite.plate(img, by) : undefined;
       const to = plate ? ZxSprite.stood(plate.figure, box, { width, height }) : ZxSprite.covered(box, asked);
-      const data = ZxSprite.drawn(img, to, { width, height });
+      if (by === 'portrait') { return ZxSprite.diffused(size => ZxSprite.drawn(img, to, size), asked); }
+      const data = ZxSprite.drawn(img, to, { width, height }, by === 'light' ? asked.cut : undefined);
       if (by === 'light') { return ZxSprite.lit(data, width * height); }
-      const { pixels } = ZxFilter.screen(plate ? ZxSprite.cleared(data, plate.ground, { width, height }) : data, { width, height });
-      return by === 'figure' ? pixels.map((p, i) => data[i * 4 + 3]! < 128 ? ZxSprite.clear : p) : pixels;
+      if (plate) { return ZxSprite.filled(data, plate.ground, { width, height }); }
+      return ZxFilter.screen(data, { width, height }).pixels.map((p, i) => data[i * 4 + 3]! < 128 ? ZxSprite.clear : p);
     } catch { return undefined; }
   }
-  // An image's pixels drawn with its top left at x and y, k times its size, clear where it does not reach.
+  // A picture diffused as the paintings are, at a sprite's size: the filter works in whole characters of eight pixels, and a
+  // foe is four of them and a half high, so that what is drawn is as many as hold it, and as much of that kept as it has.
+  static diffused(drawn: (size: { width: number; height: number }) => Uint8ClampedArray, { width, height }: { width: number; height: number }): Uint8Array {
+    const whole = { width, height: Math.ceil(height / 8) * 8 };
+    return ZxFilter.screen(drawn(whole), whole).pixels.slice(0, width * height);
+  }
+  // An image's pixels drawn with its top left at x and y, k times its size, clear where it does not reach; of a sheet,
+  // those of the cut alone, and none of the cells beside it.
   private static drawn(img: HTMLImageElement, { x, y, k }: { x: number; y: number; k: number },
-    { width, height }: { width: number; height: number }): Uint8ClampedArray {
+    { width, height }: { width: number; height: number }, cut?: ZxCut): Uint8ClampedArray {
     const canvas = document.createElement('canvas');
     canvas.width = width; canvas.height = height;
     const ctx = canvas.getContext('2d', { willReadFrequently: true })!;
     ctx.imageSmoothingQuality = 'high';
+    if (cut) { ctx.beginPath(); ctx.rect(x + cut.x * k, y + cut.y * k, cut.w * k, cut.h * k); ctx.clip(); }
     ctx.drawImage(img, x, y, img.naturalWidth * k, img.naturalHeight * k);
     return ctx.getImageData(0, 0, width, height).data;
   }
-  // The plate looked at small: its parchment's colour, and where its figure stands on it, as fractions.
+  // The plate looked at small: its parchment's colour, none of a figure already cut from its ground, and where its figure
+  // stands on it, as fractions.
   static readonly look = 96;
-  private static plate(img: HTMLImageElement): { ground: number[]; figure: ZxCut } {
+  private static plate(img: HTMLImageElement, by: ZxBy): { ground?: number[]; figure: ZxCut } {
     const n = ZxSprite.look, k = n / Math.max(img.naturalWidth, img.naturalHeight);
     const size = { width: Math.round(img.naturalWidth * k), height: Math.round(img.naturalHeight * k) };
-    const data = ZxSprite.drawn(img, { x: 0, y: 0, k }, size), ground = ZxSprite.ground(data, size);
-    return { ground, figure: ZxSprite.bounds(ZxSprite.silhouette(data, ground, size), size) };
+    const data = ZxSprite.drawn(img, { x: 0, y: 0, k }, size), ground = by === 'outline' ? undefined : ZxSprite.ground(data, size);
+    return { ...ground ? { ground } : {}, figure: ZxSprite.bounds(ZxSprite.filled(data, ground, size), size) };
+  }
+  // A figure filled in the ink, its ground the paper: told by the parchment's colour, else by what is cut away.
+  private static filled(rgba: Uint8ClampedArray, ground: readonly number[] | undefined, size: { width: number; height: number }): Uint8Array {
+    return ground ? ZxSprite.silhouette(rgba, ground, size)
+      : Uint8Array.from({ length: size.width * size.height }, (_, i) => rgba[i * 4 + 3]! < 128 ? 0 : 1);
   }
   // Where a figure's plate is drawn so that all of it is seen, as large as it can be, its feet at the foot.
   static stood(figure: ZxCut, box: { width: number; height: number }, to: { width: number; height: number }):
@@ -103,6 +122,8 @@ export class ZxSprite {
   private static covered(box: { width: number; height: number }, { width, height, by, cut, at = [.5, .5] }: ZxAsked):
     { x: number; y: number; k: number } {
     if (by === 'figure' && cut) { const k = height / cut.h; return { k, x: width / 2 - (cut.x + cut.w / 2) * k, y: -cut.y * k }; }
+    // A sheet's cell whole, its feet at the foot.
+    if (by === 'light' && cut) { const k = Math.min(width / cut.w, height / cut.h); return { k, x: (width - cut.w * k) / 2 - cut.x * k, y: height - (cut.y + cut.h) * k }; }
     const w = cut?.w ?? box.width, h = cut?.h ?? box.height, k = Math.max(width / w, height / h);
     const held = (to: number, size: number, share: number) => Math.min(0, Math.max(to - size * k, to / 2 - share * size * k));
     return cut ? { k, x: -cut.x * k, y: -cut.y * k } : { k, x: held(width, w, at[0]), y: held(height, h, at[1]) };
@@ -152,12 +173,6 @@ export class ZxSprite {
       down.findLastIndex(v => v > 1)];
     return l < 0 || t < 0 ? { x: 0, y: 0, w: 1, h: 1 }
       : { x: l / width, y: t / height, w: (r + 1 - l) / width, h: (b + 1 - t) / height };
-  }
-  // The plate's pixels with its ground let clear, for the filter to leave black.
-  static cleared(rgba: Uint8ClampedArray, ground: readonly number[], size: { width: number; height: number }): Uint8ClampedArray {
-    const mask = ZxSprite.silhouette(rgba, ground, size), out = rgba.slice();
-    for (let i = 0; i < mask.length; i++) { if (!mask[i]) { out[i * 4 + 3] = 0; } }
-    return out;
   }
   private static at(rgba: Uint8ClampedArray | Uint8Array, x: number, y: number, width: number): number[] {
     const i = (y * width + x) * 4;

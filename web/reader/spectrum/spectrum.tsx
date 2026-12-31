@@ -16,7 +16,7 @@ import { ZxPainting } from './zx-painting';
 import { ZxTrade } from './zx-trade';
 import { ZxSound } from './zx-sound';
 import { ZxTemplates } from './zx-templates';
-import { ZxConsole } from './zx-console';
+import { ZxConsole, type ZxWarning } from './zx-console';
 import { ZxStanding } from './zx-standing';
 import { ZxSky } from './zx-sky';
 import { ZxColour } from './zx-colour';
@@ -56,14 +56,15 @@ export class Spectrum {
     const template = Spectrum.template(app);
     const air = ZxSky.of(app), mode = ZxColour.mode(app.state.options);
     const colour = { mode, at: { ...air ? { air } : {}, depth: app.state.frame?.screen.place.depth ?? 0 } };
-    const unkept = Spectrum.unkept(app), line = unkept ? ZxConsole.unkept : ZxConsole.status(app, template);
+    const warned = Spectrum.warned(app), line = warned.find(w => w.line)?.line ?? ZxConsole.status(app, template);
+    Spectrum.useRead(app);
     return <div className="zx-app" data-render="spectrum" data-template={template} data-pulse={pulse || undefined}
       data-weather={air?.weather} data-light={air?.light} data-colour={mode}>
       <ZxConsole.Line.Provider value={line}><ZxSky.Air.Provider value={air}>
-        <ZxConsole.Named.Provider value={Spectrum.named(app)}><ZxConsole.Unkept.Provider value={unkept}>
+        <ZxConsole.Named.Provider value={Spectrum.named(app)}><ZxConsole.Warned.Provider value={warned}>
           <ZxColour.Asked.Provider value={air ? colour : undefined}><Spectrum.Page app={app} /></ZxColour.Asked.Provider>
-        </ZxConsole.Unkept.Provider></ZxConsole.Named.Provider>
-      </ZxSky.Air.Provider></ZxConsole.Line.Provider><Toast.View app={app} /></div>;
+        </ZxConsole.Warned.Provider></ZxConsole.Named.Provider>
+      </ZxSky.Air.Provider></ZxConsole.Line.Provider></div>;
   }
   // The stab drawn by the page before its script, put away as it ends (what is left of it by its own clock:
   // TitlePage.left), at once where it is not being played, or sooner at Escape or a touch on its Skip (as the painted
@@ -84,10 +85,26 @@ export class Spectrum {
     const s = app.state;
     return s.phase === 'play' && s.frame && !s.standing && !app.apart ? app.standAt.bind(app, 'first') : undefined;
   }
-  // That the game can no longer be kept, on every page of play, and the save to take instead (OR-11910).
-  static unkept(app: ReaderApp): { said: string; go: () => void } | undefined {
-    const said = app.state.phase === 'play' ? Notices.unkept(app.state) : undefined;
-    return said ? { said: ZxPages.plain(said), go: app.download } : undefined;
+  // What is amiss, each said once in the page: the engine answering no more, and the one thing to do but wait; an act it
+  // refused; and, on every page of play, that the game can no longer be kept, and the save to take instead (OR-11910).
+  static warned(app: ReaderApp): ZxWarning[] {
+    const s = app.state, said = s.phase === 'play' ? Notices.unkept(s) : undefined;
+    const { stalled } = Toast;
+    return [...s.stalled ? [{ id: 'stalled', said: stalled.said, line: 'NO ANSWER',
+      act: { id: 'begin-again', label: stalled.act, go: app.beginAgain } }] : [],
+    ...s.error && !s.stalled ? [{ id: 'error', said: ZxPages.plain(s.error) }] : [],
+    ...said ? [{ id: 'unkept', said: ZxPages.plain(said), line: 'NOT KEPT',
+      act: { id: 'download', label: Notices.save, go: app.download } }] : []];
+  }
+  // What was refused is read by the next press, wherever it is, and goes with it: it has no cross of its own.
+  private static useRead(app: ReaderApp) {
+    const { error } = app.state;
+    useEffect(() => {
+      if (!error) { return; }
+      // From the next press on: never the one it came of, still on its way up the page.
+      const read = setTimeout(() => { addEventListener('click', app.dismiss); addEventListener('keydown', app.dismiss); });
+      return () => { clearTimeout(read); removeEventListener('click', app.dismiss); removeEventListener('keydown', app.dismiss); };
+    }, [error]);
   }
   // A level gained in what was just told, as the engine types the line (Typed's levelled): the console's line pulses
   // once (OR-3057), as a Spectrum game's border answered its moment.

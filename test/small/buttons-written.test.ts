@@ -28,7 +28,8 @@ describe('the buttons of the page', () => {
       'web/reader/spectrum/zx-rows.tsx', 'web/reader/stage/act.tsx', 'web/reader/stage/choice-row.tsx']);
   });
   it('draws a rail\'s mark and a quiet word by the one atom, and writes neither class on a button by hand', () => {
-    expect(count(/<Pressable\.View form="(mark|word)"/g)).toBeGreaterThanOrEqual(10);
+    // Nine since the Spectrum's diamond, a mark, went (DR-631).
+    expect(count(/<Pressable\.View form="(mark|word)"/g)).toBeGreaterThanOrEqual(9);
     // Neither class is handed to the atom's other door either: a mark or a quiet word is a form, in both dresses.
     const classed = /<(button|Pressable\.Own)[^>]*className=["{`]+(rail-mark|quiet-word)\b/;
     const byHand = files.filter(f => classed.test(source(f)));

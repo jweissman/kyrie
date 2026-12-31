@@ -75,18 +75,18 @@ describe('Interface › The fight in the Spectrum, broken apart', () => {
     // painting over them; under them the log, and at its end, on the same ground, the company (DR-487), as wide as they
     // are many and no nearer the actions than their foot; a phone's 390 by 844, seventeen by thirty-eight: the four
     // stacked, the company over the actions. The actions the wider of the top two (their rows and keys the longer
-    // words), and no taller than they need; the foes the taller (DR-482).
-    const foes = { left: 1, top: 1, width: 16, height: 12 }, actions = { left: 18, top: 1, width: 20, height: 10 };
+    // words), and no taller than they need; the foes three ranks of small figures, and the telling the rest (DR-631).
+    const foes = { left: 1, top: 1, width: 16, height: 9 }, actions = { left: 18, top: 1, width: 20, height: 10 };
     expect(ZxGrids.field(ZxGrids.of(1280, 800, 1), 4)).toEqual({ foes, actions,
-      log: { left: 1, top: 15, width: 17, height: 7 }, company: { left: 18, top: 13, width: 20, height: 9 } });
+      log: { left: 1, top: 12, width: 17, height: 10 }, company: { left: 18, top: 13, width: 20, height: 9 } });
     expect(ZxGrids.field(ZxGrids.of(1280, 800, 1), 1)).toEqual({ foes, actions,
-      log: { left: 1, top: 15, width: 27, height: 7 }, company: { left: 28, top: 11, width: 10, height: 11 } });
-    expect(ZxGrids.field(ZxGrids.of(390, 844, 3))).toEqual({ foes: { left: 0, top: 0, width: 17, height: 14 },
-      company: { left: 0, top: 15, width: 17, height: 6 }, actions: { left: 0, top: 21, width: 17, height: 9 },
-      log: { left: 0, top: 31, width: 17, height: 6 } });
+      log: { left: 1, top: 12, width: 27, height: 10 }, company: { left: 28, top: 11, width: 10, height: 11 } });
+    expect(ZxGrids.field(ZxGrids.of(390, 844, 3))).toEqual({ foes: { left: 0, top: 0, width: 17, height: 9 },
+      company: { left: 0, top: 10, width: 17, height: 6 }, actions: { left: 0, top: 16, width: 17, height: 11 },
+      log: { left: 0, top: 28, width: 17, height: 9 } });
     // At one pixel to one the same phone has fewer cells and larger, and its actions no fewer than nine of them: eight
     // had cut what the lit row costs by a pixel at the region's foot.
-    expect(ZxGrids.field(ZxGrids.of(390, 844, 1), 4).actions.height).toBe(9);
+    expect(ZxGrids.field(ZxGrids.of(390, 844, 1), 4).actions.height).toBe(10);
     // A laptop's short windows, 1366 by 650 and 1536 by 730 (nineteen and twenty-one rows): the keys' two lines are the
     // company's, the actions hold the rest (OR-8748), and the log is a cell nearer them and still a cell above the
     // console's line.
@@ -99,15 +99,13 @@ describe('Interface › The fight in the Spectrum, broken apart', () => {
     }
     const html = Fight.html();
     expect(html).toContain('class="zx-foot"');
-    expect(Fight.regions(html)).toEqual(['foes left:32px;top:32px;width:512px;height:384px',
-      'actions left:576px;top:32px;width:640px;height:320px', 'log left:32px;top:480px;width:864px;height:224px',
+    expect(Fight.regions(html)).toEqual(['foes left:32px;top:32px;width:512px;height:288px',
+      'actions left:576px;top:32px;width:640px;height:320px', 'log left:32px;top:384px;width:864px;height:320px',
       'company left:896px;top:352px;width:320px;height:352px']);
-    // No box of words besides them, and no bar over them (DR-630): whose turn it is and the round head the actions; the
-    // diamond its cell.
+    // No box of words besides them, and no bar over them (DR-630): whose turn it is and the round head the actions.
     expect(html).not.toContain('data-region="box"');
     expect(html).toContain('<h1 class="zx-title" data-slot="header">Your turn<span class="zx-rest"> · Round two</span></h1>');
     expect(html).not.toContain('<header');
-    expect([...html.matchAll(/data-action="diamond"/g)]).toHaveLength(1);
   });
   // On a phone the company had been "DUNSTAN 5/5 NAI…" (OR-12579), and at any size a line of numbers.
   it('stands the company together, each the sitter who is them, by name and, hurt, a bar of what is left (DR-487, OR-13517)', () => {
@@ -156,7 +154,7 @@ describe('Interface › The fight in the Spectrum, broken apart', () => {
     expect(ZxSides.field(app.state.frame!).foes.map(f => [f.name, f.value, f.marks]))
       .toEqual([['The first rat', '', []], ['The second rat', 'badly hurt', ['prone 1', 'guarded']], ['The third rat', 'down', []]]);
     expect(html).toMatch(new RegExp('data-foe="rat2".*?<i class="zx-left" style="width:50%"></i></span>'
-      + '<span class="zx-gauge-value">badly hurt</span><span class="zx-foe-marks">prone\u00a01, guarded<'));
+      + '<span class="zx-gauge-value">badly hurt</span></span><span class="zx-foe-marks">prone\u00a01, guarded<'));
     // The actions: the fight's hand as the engine asks it, walked a level at a time, under whose turn it is.
     const hand = FightHand.asked(app.state.frame, app.menu.sections);
     const rows = ZxTree.hand(app, hand, { path: [], go: () => undefined });

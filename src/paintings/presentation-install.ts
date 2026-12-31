@@ -1,5 +1,6 @@
 import scenery from '../../data/paintings/scenery.json';
 import { PresentationResources, type SceneryTable } from '../ports/presentation-resources';
+import { CardFaces } from './card-faces';
 import { CompanyPortraits } from './company-portraits';
 import { CreaturePortraits } from './creature-portraits';
 import { ItemPlates } from './item-plates';
@@ -23,11 +24,13 @@ export class PresentationInstall {
         band: PresentationInstall.band, ready: PresentationInstall.cast,
         written: PresentationInstall.written, given: PresentationInstall.hung },
       itemPlates: { of: PresentationInstall.item, kind: PresentationInstall.kind },
+      calling: PresentationInstall.calling,
       // Which painting for which kind of place (data/paintings/scenery.json).
       scenery: scenery as unknown as SceneryTable,
     });
   }
   static readonly ids = Likeness.ids;
+  static calling(id: string) { return CardFaces.calling(id); }
   static src(id: string): string { return Likeness.src(id); }
   static portrait(id: string) { return Likeness.portrait(id); }
   static said(...args: Parameters<typeof CompanyPortraits.said>) { return CompanyPortraits.said(...args); }

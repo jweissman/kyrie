@@ -90,6 +90,7 @@ export interface SittingResources {
   written(campaign: Peopled): Hung;
   given(campaign: Peopled, hung: Hung): void;
 }
+export interface FigureCell { sheet: string; at: number; of: number }
 export interface ItemPlateResources {
   of(world: World, item: string, catalog: ItemCatalog): Portrait | undefined;
   kind(kind: string, catalog: ItemCatalog): Portrait | undefined;
@@ -124,6 +125,8 @@ export interface PresentationDomain {
   creaturePortraits: CreaturePortraitResources;
   sittings: SittingResources;
   itemPlates: ItemPlateResources;
+  // A calling's small figure, one cell of a sheet of them, light on dark; none where the setting draws none.
+  calling(id: string): FigureCell | undefined;
   scenery: SceneryTable;
   proseLint: readonly ProseLintEntry[];
   // The quarters of a town by id, each with the roles of the places it holds (data/generation/town/quarters.json).
@@ -157,6 +160,7 @@ export class PresentationResources {
   private static unhung(): void { /* no one is painted */ }
   private static noBand(): ReadonlyMap<string, string> { return new Map(); }
   private static noItem(): Portrait | undefined { return undefined; }
+  private static noCalling(): FigureCell | undefined { return undefined; }
   private static noKind(): Portrait | undefined { return undefined; }
   private static sameTerrain(terrain: string): string { return terrain; }
   private static noChart(): LandChart | undefined { return undefined; }
@@ -175,6 +179,7 @@ export class PresentationResources {
   static readonly creaturePortraits = (): CreaturePortraitResources => this.current().creaturePortraits;
   static readonly sittings = (): SittingResources => this.current().sittings;
   static readonly itemPlates = (): ItemPlateResources => this.current().itemPlates;
+  static calling(id: string): FigureCell | undefined { return this.current().calling(id); }
   static readonly scenery = (): SceneryTable => this.current().scenery;
   static readonly proseLint = (): readonly ProseLintEntry[] => this.current().proseLint;
   static readonly quarters = (): Record<string, { roles: string[] }> => this.current().quarters;
@@ -194,6 +199,7 @@ export class PresentationResources {
       sittings: { painted: this.unpainted, of: this.noSitting, band: this.noBand, ready: this.unready,
         written: this.noneHung, given: this.unhung },
       itemPlates: { of: this.noItem, kind: this.noKind },
+      calling: this.noCalling,
       scenery: { views: {}, within: {}, approaches: {}, winter: [], spring: [], summer: [], autumn: [], winterOpen: [],
         places: {}, kinds: [], generic: [] },
       proseLint: [],

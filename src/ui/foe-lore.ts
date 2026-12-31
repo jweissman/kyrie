@@ -4,6 +4,7 @@ import { Checks } from '../rules/checks';
 import type { ItemCatalog } from '../item-catalog';
 import type { Creature } from '../creature';
 import type { Fighter } from '../model';
+import { PresentationResources, type FigureCell } from '../ports/presentation-resources';
 
 interface Kind { name: string; kind?: string; type?: string; variations?: string[] }
 
@@ -17,6 +18,11 @@ interface Kind { name: string; kind?: string; type?: string; variations?: string
 export class FoeLore {
   // The skill each kind is known by, by its type; anything else by lore. A setting without the skill knows it by lore.
   private static readonly by: Record<string, string> = { undead: 'rites', beast: 'woodcraft', plant: 'woodcraft' };
+  // A person's calling is seen in how they stand: its small figure (CombatantRow.trade), where the setting draws one.
+  static figure(f: Fighter): { trade?: FigureCell } {
+    const trade = f.classId && PresentationResources.calling(f.classId);
+    return trade ? { trade } : {};
+  }
   // What the company recalls of the kinds it faces, a line for each kind it knows something of.
   static told(catalog: ItemCatalog, ours: readonly Creature[], foes: readonly Fighter[]): string[] {
     const kinds = [...new Map(foes.filter(f => !f.summoner && catalog.isBody(f.raceId)).map(f => [f.raceId, f]))

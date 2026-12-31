@@ -58,15 +58,14 @@ describe('Interface › The Spectrum\'s creature and juice', () => {
     expect(ZxSides.shake(Fight.frame(combat as unknown as Frame['combat'])).shake).toMatch(/^shake:3:0$/);
     const html = renderToStaticMarkup(createElement(ZxField.View, { grid: ZxGrids.of(1280, 800, 1), field,
       children: null }));
-    // As large as its card lets it be (ZxStand): a rat alone a card, a great foe alone a third of the desk's height and
-    // more (the owner, 29 December: only a great enemy has the whole height, OR-13519).
+    // A small figure (DR-631), a great foe alone twice its size each way (the owner, 29 December: only a great enemy
+    // has more than the rest, OR-13519).
     const size = (drawn: string) =>
       /<canvas class="zx-sprite" width="(\d+)" height="(\d+)"/.exec(drawn)!.slice(1).map(Number);
     const large = size(renderToStaticMarkup(createElement(ZxField.View, { grid: ZxGrids.of(1280, 800, 1),
       children: null, field: ZxSides.field(Fight.frame({ ...combat, foes: [{ ...foe, great: true }] } as unknown as Frame['combat'])) })));
     const small = size(html);
-    expect([large[0]! >= 128, large[1]! >= 160]).toEqual([true, true]);
-    expect([small[0]! >= 64, small[1]! >= 64, small[1]! < large[1]!]).toEqual([true, true, true]);
+    expect([small, large]).toEqual([[32, 36], [64, 72]]);
     expect(html).toContain('data-sprite="paintings/animals/rat.webp"');
   });
   // The plate a parchment, on it a ring of the figure's dark with a pale robe inside it, and a ground let in between

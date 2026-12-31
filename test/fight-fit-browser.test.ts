@@ -33,9 +33,9 @@ const wide = [[1366, 650], [1536, 730], [1744, 887], [1920, 960], [1920, 1440], 
 // and at 768 by 1024 the hand's last row under the page's foot (27 December).
 const upright = [[820, 1180], [768, 1024], [390, 844]] as const;
 
-// The least part of the screen's height a figure stands, by how many there are, at a desk and on a phone; one alone,
-// where it is no great one, as large as one of two (DR-547).
-const least: Record<number, readonly [number, number]> = { 1: [0.18, 0.14], 3: [0.13, 0.1], 6: [0.08, 0.08] };
+// The part of the screen's height a small figure stands, from a phone's to the lowest laptop's (DR-631): from 27
+// December each of three had been at least an eighth of it here, and one alone more.
+const small = [0.05, 0.12] as const;
 // Read in a browser only (KYRIE_BROWSER): each case says nothing where there is none.
 const asked = !!process.env.KYRIE_BROWSER;
 describe('a fight that fits its window', () => {
@@ -119,9 +119,9 @@ describe('a fight that fits its window', () => {
   // In active time (DR-441, DR-482): the same page, how near each is to acting a bar on its card.
   it.each([[1, 1], [2, 3], [4, 6], [4, 1]] as const)('in active time, %i against %i, at every size',
     (ours, foes) => fits(ours, foes, 'time'), 300000);
-  // The Spectrum's foes are the picture of its fight too (DR-482, OR-12541): each drawn, lit out of the dark, as large
-  // as its region allows and none of its words cut or over another's; and drawn on a page opened from its file, as the
-  // contact sheets open them, whose every fight in this dress had shown no foes (OR-12570: MonoBrowser.pictures).
+  // The Spectrum's foes are small figures told by their outline (DR-631, OR-13799), each drawn, and none of its words
+  // cut or over another's; and drawn on a page opened from its file, as the contact sheets open them, whose every fight
+  // in this dress had shown no foes (OR-12570: MonoBrowser.pictures).
   it.each([[1, 1], [2, 3], [4, 6]] as const)('the Spectrum\'s foes stand in the light, %i against %i', async (company, foes) => {
     if (!asked) { return; }
     const { page, driver: d, errors } = await MonoBrowser.page(browser, { width: 1280, height: 800 }, { site,
@@ -137,11 +137,11 @@ describe('a fight that fits its window', () => {
     await page.waitForSelector('.zx-fight .zx-rows li');
     await press(/Engage/);
     const faults: string[] = [];
-    for (const [width, height] of [[1280, 800], [1366, 650], [1920, 960], [390, 844]] as const) {
+    for (const [width, height] of [[1280, 800], [1366, 650], [1920, 960], [1024, 768], [390, 844]] as const) {
       await page.setViewportSize({ width, height });
       await d.settle(); await page.waitForTimeout(600);
-      const tall = await FightFit.figures(page), floor = least[foes]![width < 900 ? 1 : 0];
-      if (tall.length !== foes || Math.min(...tall) < floor) {
+      const tall = await FightFit.figures(page);
+      if (tall.length !== foes || Math.min(...tall) < small[0] || Math.max(...tall) > small[1]) {
         faults.push(`${width}x${height}: figures of ${tall.map(t => t.toFixed(2)).join(' ')} of the screen's height`);
       }
       faults.push(...(await FightFit.faults(page, false, '.zx-fight')).map(f => `${width}x${height}: ${f}`));
