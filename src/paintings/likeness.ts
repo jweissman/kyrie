@@ -5,6 +5,7 @@ import pcs from '../../data/paintings/pcs.json';
 import painted from '../../data/paintings/paint.json';
 import type { Paint, Portrait } from '../ports/presentation-resources';
 import { PaintingConcepts } from './painting-concepts';
+import { Finery } from './finery';
 import { LikenessWords, type Said } from './likeness-words';
 
 // Who a portrait shows, as recorded by looking at it (data/paintings/seen.json, through bun scripts/paintings.ts).
@@ -12,7 +13,9 @@ import { LikenessWords, type Said } from './likeness-words';
 export interface Asked { own?: string; background?: string; profession?: string; role?: string; name?: string;
   sex?: 'man' | 'woman';
   // The lines a player reads of them when they are met, which may say their years ("A small grey woman sits …").
-  seen?: readonly string[] }
+  seen?: readonly string[];
+  // Of a game begun before the plain were painted plainly (CampaignState.plainFaces): its faces are as they were.
+  before?: true }
 // years: a child's, the fewest and the most they could be, since a girl of six and one of twelve are two pictures.
 export interface Sitter { sex: 'man' | 'woman'; age?: string; station?: string; era: string; face: number;
   years?: [number, number] }
@@ -22,6 +25,8 @@ export interface Sitting { callings: string; shows: string; gaze: 'left' | 'view
 // Whom a painting is wanted for: as much as the world knows of them.
 export interface Wanted { sex?: 'man' | 'woman'; age?: string; stations?: string[]; concept?: string; mourning?: boolean;
   homely?: boolean;
+  // Neither rich nor of the court, by anything said of them: painted in nobody's velvet (Finery).
+  plain?: boolean;
   // Someone's parent, painted by no young sitter (see Likeness.parents).
   elder?: boolean;
   // Said in so many words to be young (a lad, a girl), painted as no one grown (see Likeness.youths).
@@ -85,7 +90,7 @@ export class Likeness {
     let best: string | undefined, score = -Infinity;
     for (const [id, s] of this.sitters) {
       if ((who.sex && s.sex !== who.sex) || this.unfit.has(id) || this.sittings[id] || s.years || at.taken.has(id)
-        || (who.elder && s.age === 'young') || (who.years && s.age !== who.years)
+        || (who.plain && Finery.shown(id, s.station)) || (who.elder && s.age === 'young') || (who.years && s.age !== who.years)
         || (at.fitting && !this.fits(id, who))) {
         continue;
       }
@@ -135,6 +140,16 @@ export class Likeness {
     const concept = words.slice(0, k < 0 ? undefined : k).map(w => this.resolve(w)).find(Boolean);
     return { words, ...kin ? { kin } : {}, ...concept ? { concept } : {} };
   }
+  // Whether nothing said of someone makes them rich, or of the court. What they are said to be is before their trade:
+  // a bookseller has a merchant's.
+  static plain(at: Asked): boolean {
+    const { words } = this.read(at.role ? { ...at, profession: '', background: at.background === 'merchant' ? ''
+      : at.background ?? '' } : at);
+    return !Finery.theirs(at.name, words, w => {
+      const id = this.resolve(w);
+      return !!id && this.stations[id] === 'high' && PaintingConcepts.of(id).family === 'court';
+    });
+  }
   // Whether someone's words place them (their work's painting or station, its family's, whose they are), or they
   // would be painted only as one of the middling folk of their sex (see of).
   static placed(at: Asked): boolean { return !!this.of({ ...at, placed: true }); }
@@ -146,14 +161,19 @@ export class Likeness {
     placed?: boolean; near?: boolean }): string | undefined {
     if (at.own && this.ids.has(at.own)) { return at.own; }
     const { words, kin, concept: read } = this.read(at);
-    const concept = at.sole === false && read && this.work(at) ? undefined : read;
+    const plain = !at.before && this.plain(at);
+    const theirs = read && !(plain && Finery.shown(read, this.stations[read])) ? read : undefined;
+    const concept = at.sole === false && read && this.work(at) ? undefined : theirs;
     // A work whose own painting is not of one person (a priest's is a shrine) is painted in its family's station.
     // A painting refused (data/paintings/unfit.json) lends nothing: not even the station it shows.
-    const own = read && !this.unfit.has(read) ? this.stations[read] : undefined;
+    // Nor does a lady's at a cabinet of herbs lend hers to a herbalist: a plain work is of its family's (Finery).
+    const lent = read && !this.unfit.has(read) ? this.stations[read] : undefined;
+    const own = plain && lent === 'high' ? undefined : lent;
     // One of a work whose painting is another's is painted in the work's family's station (the painting's own says
     // none, as a tavernkeeper's does not).
     const family = read && this.families[PaintingConcepts.of(read).family ?? '']?.[0];
-    const station = read && (concept === read ? own ?? family : own || family);
+    const shown = read && (concept === read ? own ?? family : own || family);
+    const station = plain && shown === 'high' ? 'middling' : shown;
     const title = this.titles[(at.name ?? '').split(' ')[0]!.toLowerCase()];
     const sex = at.sex ?? title?.sex ?? (kin && this.kin[kin]);
     // The years their words give them, as a sitter for the talk page is held to (LikenessWords): an old boatwoman had
@@ -176,7 +196,8 @@ export class Likeness {
     // the working people's paintings, stern under a wreath: play 10).
     const parent = words.some(w => this.parents.has(w));
     const homely = !concept && !!kin && (this.clauses(at.role ?? '').length === 1 || parent);
-    const painted = station ?? (kin ? 'labouring' : 'middling'), wanted: Wanted = { ...sex ? { sex } : {}, ...concept ? { concept } : {},
+    const painted = station ?? (kin || plain ? 'labouring' : 'middling'), wanted: Wanted = {
+      ...plain ? { plain } : {}, ...sex ? { sex } : {}, ...concept ? { concept } : {},
       ...age ? { age } : {}, ...mourning ? { mourning } : {}, ...homely ? { homely } : {},
       ...parent ? { elder: true } : {},
       ...said === 'young' || words.some(w => this.youths.has(w)) ? { youth: true } : {} };

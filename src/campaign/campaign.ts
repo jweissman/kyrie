@@ -418,6 +418,7 @@ export class Campaign implements WatchHost {
   // canonless: of a setting of its own, without the canon (CanonInstall.dated), whose people none of the canon's
   // likenesses are of (Sittings.painted).
   commitWorld(world: World) { this.commit(world); } get canonless(): boolean { return !!this.current.canonless; }
+  get plainFaces(): boolean { return !!this.current.plainFaces; }
   advanceWatch(combat: CombatEvent[], asleep = false) { return Installed.within(this.installation, () => {
       const elapsed = ++this.current.elapsed;
       const scene = { world: this.world, actors: this.live, player: this.playerActor, asleep,

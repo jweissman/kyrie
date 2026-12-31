@@ -30,6 +30,8 @@ export interface CampaignView {
   readonly elapsed: number;
   readonly minutes: number | undefined;
   readonly canonless: boolean;
+  // Whether the plain are painted plainly (CampaignState.plainFaces).
+  readonly plainFaces: boolean;
   readonly persistent: boolean;
   readonly running: boolean;
   // Read whole, noted as a reading of everything; and by its parts, noted nowhere (ReadoutReads stamps them).

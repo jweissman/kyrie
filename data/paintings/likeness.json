@@ -5167,6 +5167,37 @@
   "writer": "high",
   "writing-master": "learned"
  },
+ "fine": [
+  "arms-dealer",
+  "art-dealer",
+  "assessor",
+  "auctioneer",
+  "banker",
+  "benefactor",
+  "broker",
+  "builder",
+  "businessman",
+  "convoker",
+  "dancing-master",
+  "disputant",
+  "encyclopedist",
+  "furrier",
+  "governess",
+  "jailer",
+  "lutenist",
+  "madrileña",
+  "medium",
+  "merchant",
+  "promoter",
+  "rumormonger",
+  "scribe",
+  "shipowner",
+  "silversmith",
+  "skinner",
+  "songwriter",
+  "trader",
+  "warden"
+ ],
  "faces": {
   "apprentice": 15
  }

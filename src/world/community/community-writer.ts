@@ -103,7 +103,8 @@ export class CommunityWriter {
     const work = station === 'high' ? { stations: ['middling', 'labouring'] }
       : { concept: who.painting, ...station ? { stations: [station] } : {} };
     const sex = who.pronoun === 'she' ? { sex: 'woman' as const } : who.pronoun === 'he' ? { sex: 'man' as const } : {};
-    const id = portraits.take({ ...sex, ...work }, `${RegionKey.of(region)}:${who.id}`, { ...who.said, ...sex });
+    const plain = Likeness.plain(who.said ?? { role: who.painting });
+    const id = portraits.take({ ...sex, ...work, plain }, `${RegionKey.of(region)}:${who.id}`, { ...who.said, ...sex });
     return id ? ` Likeness ${this.q(id)}.` : '';
   }
   // Their own lines in the author's words (community.kyrt's `resident`, then what they know, tell and recognise, then

@@ -18,12 +18,15 @@ export class Sitters {
   static is(id: string): boolean { return id in this.callings; }
   // The sitter for someone, of those that fit them and nobody has: the one who sits for the first of the words they are
   // called by; among those as near, by their own name, so that a town's innkeeper is not one face in every world.
-  static of(at: Sought): string | undefined {
+  // country: asked for as one of the country, whatever they are called, where nobody of their calling is left
+  // (Sittings).
+  static of(at: Sought, country = false): string | undefined {
     if (!at.sex || !at.folk || !this.folk.has(at.folk) || LikenessWords.other(at)) { return undefined; }
-    const called = this.called(at);
+    const called = this.called(at), plain = country || this.nobody(at, called);
     const fit = Object.entries(this.callings).filter(([id]) => Likeness.sitter(id)!.sex === at.sex
       && Likeness.people(id) === at.folk && !at.taken?.has(id) && !at.held?.has(id))
-      .map(([id, callings]) => ({ id, rank: called.findIndex(w => callings.has(w)) }))
+      .map(([id, callings]) => ({ id, rank: plain ? this.common(id, callings)
+        : called.findIndex(w => callings.has(w)) }))
       .filter(f => f.rank >= 0);
     if (!fit.length) { return undefined; }
     const years = LikenessWords.years(at) ?? this.kin(called), parent = LikenessWords.parent(at);
@@ -33,6 +36,18 @@ export class Sitters {
       && LikenessWords.shows(at, Likeness.sittings[f.id]!.shows))
       .map(f => ({ ...f, far: f.rank + Likeness.hash(`${at.key}:${f.id}`) / 2 ** 32 }))
       .sort((a, b) => a.far - b.far)[0]?.id;
+  }
+  // Whether nothing said of them is anybody's calling, nor places them any other way: they are one of the country, and
+  // painted as one (OR-13768: such a one had been painted from the old masters' middling folk, in a courtier's velvet).
+  private static nobody(at: Sought, called: readonly string[]): boolean {
+    return !at.before && !called.some(w => this.known.has(w)) && !Likeness.placed(at);
+  }
+  private static readonly known: ReadonlySet<string> = new Set(Object.values(this.callings).flatMap(c => [...c]));
+  private static readonly country = ['villager', 'peasant', 'farmer', 'laborer', 'goodwife', 'neighbour', 'ploughman'];
+  // Any sitter who could be one of the country is as near as another; a goddess of the harvest is none (-1).
+  private static common(id: string, callings: ReadonlySet<string>): number {
+    return ['labouring', 'middling'].includes(Likeness.sitter(id)!.station ?? '')
+      && this.country.some(w => callings.has(w)) ? 0 : -1;
   }
   // The words that say what someone is, the plainest first: the head of their role before its first comma or "who"
   // ("a steward in a good plain coat" is a steward), a name that is a description ("the prior"), then their trade.

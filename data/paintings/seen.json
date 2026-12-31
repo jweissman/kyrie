@@ -350,6 +350,7 @@
    "sex": "man",
    "age": "old",
    "station": "middling",
+   "dress": "fine",
    "face": 20
   },
   "arsonist": {
@@ -368,6 +369,7 @@
    "sex": "man",
    "age": "adult",
    "station": "middling",
+   "dress": "fine",
    "face": 20
   },
   "art-thief": {
@@ -442,6 +444,7 @@
    "sex": "man",
    "age": "adult",
    "station": "middling",
+   "dress": "fine",
    "face": 20
   },
   "astrolabe": {
@@ -489,6 +492,7 @@
    "sex": "man",
    "age": "young",
    "station": "middling",
+   "dress": "fine",
    "face": 22
   },
   "augur": {
@@ -556,6 +560,7 @@
    "sex": "man",
    "age": "adult",
    "station": "middling",
+   "dress": "fine",
    "face": 22
   },
   "banquet": {
@@ -639,6 +644,7 @@
    "sex": "woman",
    "age": "young",
    "station": "middling",
+   "dress": "fine",
    "face": 25
   },
   "berserker": {
@@ -811,6 +817,7 @@
    "sex": "man",
    "age": "young",
    "station": "middling",
+   "dress": "fine",
    "face": 20
   },
   "broncobuster": {
@@ -842,6 +849,7 @@
    "sex": "man",
    "age": "young",
    "station": "middling",
+   "dress": "fine",
    "face": 18
   },
   "bullring": {
@@ -857,6 +865,7 @@
    "sex": "man",
    "age": "adult",
    "station": "middling",
+   "dress": "fine",
    "face": 25
   },
   "butcher": {
@@ -1375,6 +1384,7 @@
    "sex": "woman",
    "age": "old",
    "station": "middling",
+   "dress": "fine",
    "face": 20
   },
   "cook": {
@@ -1577,6 +1587,7 @@
    "sex": "man",
    "age": "adult",
    "station": "middling",
+   "dress": "fine",
    "face": 25
   },
   "dawn": {
@@ -1755,6 +1766,7 @@
    "sex": "man",
    "age": "adult",
    "station": "middling",
+   "dress": "fine",
    "face": 20
   },
   "disruptor": {
@@ -2017,6 +2029,7 @@
    "sex": "woman",
    "age": "adult",
    "station": "middling",
+   "dress": "fine",
    "face": 36
   },
   "engineer": {
@@ -2462,6 +2475,7 @@
    "sex": "woman",
    "age": "young",
    "station": "middling",
+   "dress": "fine",
    "face": 22
   },
   "futurist": {
@@ -2654,6 +2668,7 @@
    "sex": "woman",
    "age": "adult",
    "station": "middling",
+   "dress": "fine",
    "face": 20
   },
   "governor": {
@@ -3178,6 +3193,7 @@
    "sex": "man",
    "age": "old",
    "station": "middling",
+   "dress": "fine",
    "face": 15
   },
   "jester": {
@@ -3500,6 +3516,7 @@
    "sex": "woman",
    "age": "adult",
    "station": "middling",
+   "dress": "fine",
    "face": 20
   },
   "luthier": {
@@ -3643,6 +3660,7 @@
    "sex": "woman",
    "age": "adult",
    "station": "middling",
+   "dress": "fine",
    "face": 20
   },
   "memoirist": {
@@ -3684,6 +3702,7 @@
    "sex": "man",
    "age": "adult",
    "station": "middling",
+   "dress": "fine",
    "face": 20
   },
   "mesmerist": {
@@ -4667,6 +4686,7 @@
    "sex": "man",
    "age": "adult",
    "station": "middling",
+   "dress": "fine",
    "face": 20
   },
   "prophet": {
@@ -5030,6 +5050,7 @@
    "sex": "woman",
    "age": "adult",
    "station": "middling",
+   "dress": "fine",
    "face": 25
   },
   "sacrifice": {
@@ -5167,6 +5188,7 @@
    "sex": "woman",
    "age": "adult",
    "station": "middling",
+   "dress": "fine",
    "face": 20
   },
   "scrivener": {
@@ -5289,6 +5311,7 @@
    "sex": "man",
    "age": "adult",
    "station": "middling",
+   "dress": "fine",
    "face": 25
   },
   "shipwright": {
@@ -5336,6 +5359,7 @@
    "sex": "man",
    "age": "adult",
    "station": "middling",
+   "dress": "fine",
    "face": 15
   },
   "singer": {
@@ -5375,6 +5399,7 @@
    "sex": "woman",
    "age": "young",
    "station": "middling",
+   "dress": "fine",
    "face": 22
   },
   "smelter": {
@@ -5420,6 +5445,7 @@
    "sex": "man",
    "age": "adult",
    "station": "middling",
+   "dress": "fine",
    "face": 25
   },
   "soothsayer": {
@@ -5794,6 +5820,7 @@
    "sex": "woman",
    "age": "adult",
    "station": "middling",
+   "dress": "fine",
    "face": 20
   },
   "tragedian": {
@@ -6027,6 +6054,7 @@
    "sex": "man",
    "age": "adult",
    "station": "middling",
+   "dress": "fine",
    "face": 18
   },
   "warlord": {
@@ -6215,6 +6243,7 @@
    "sex": "woman",
    "age": "young",
    "station": "middling",
+   "dress": "fine",
    "face": 22
   },
   "scene-alchemist-still": {

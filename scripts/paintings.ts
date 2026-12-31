@@ -62,6 +62,8 @@ class PaintingsTool {
           ...e.seen.people ? { people: e.seen.people } : {} }])),
       // The station of whoever a painting shows, portrait or not (the farmer's field hand is labouring).
       stations: Object.fromEntries(entries.filter(e => e.seen.station).map(e => [e.id, e.seen.station])),
+      // Whoever is painted in the clothes of the rich (Finery).
+      fine: entries.filter(e => e.seen.dress === 'fine').map(e => e.id),
       // Where the face, or what matters, sits in the others, for cropping.
       faces: Object.fromEntries(entries.filter(e => e.seen.form !== 'portrait' && e.seen.face).map(e => [e.id, e.seen.face])) },
     null, 1)}\n`);

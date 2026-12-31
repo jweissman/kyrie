@@ -57,7 +57,8 @@ export class Supposed implements CampaignView {
   get actors() { return this.of.actors; } get playerActor() { return this.of.playerActor; }
   get partyIds() { return this.of.partyIds; } get fighters() { return this.of.fighters; }
   get elapsed() { return this.of.elapsed; } get minutes() { return this.of.minutes; }
-  get canonless() { return this.of.canonless; } get persistent() { return this.of.persistent; }
+  get canonless() { return this.of.canonless; }
+  get plainFaces() { return this.of.plainFaces; } get persistent() { return this.of.persistent; }
   get running() { return this.of.running; } get readout() { return this.of.readout; }
   get live() { return this.of.live; } get creatureStore() { return this.of.creatureStore; }
   get following() { return this.of.following; } get waits() { return this.of.waits; }

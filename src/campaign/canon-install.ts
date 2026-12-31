@@ -36,7 +36,7 @@ export class CanonInstall {
   // of its own (kept, so that no module installed into it later, nor its save, brings the canon in).
   static dated(m: CampaignManifest): Dated {
     const night = m.night === 'none' ? FictionalTime.none : m.night;
-    return { calendar: m.calendar, night, ...m.canon === false ? { canonless: true as const } : {} };
+    return { calendar: m.calendar, night, plainFaces: true, ...m.canon === false ? { canonless: true as const } : {} };
   }
   // What a campaign calls itself, and its money where it names its own (a station's credits: BX-01's L4), the shared
   // currency's word in the world's own text and on its purse.

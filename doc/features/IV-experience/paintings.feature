@@ -34,10 +34,15 @@ Feature: Paintings and portraits
     In: a place painted for the sky it is under
     Test: opens the way in on the land, or the wild, where its own land has nothing for the sky
 
-  Scenario: paints one whose words name no work as one of the middling folk of their sex, of their years
+  Scenario: paints one whose words name no work as one of the country of their sex, of their years
     Spec: test/features/character/a-portrait-for-anyone-met.pin.test.ts
     In: a portrait for anyone met
-    Test: paints one whose words name no work as one of the middling folk of their sex, of their years
+    Test: paints one whose words name no work as one of the country of their sex, of their years
+
+  Scenario: whoever is neither rich nor of the court is painted in nobody's velvet, with a trade or with none
+    Spec: test/small/plain-faces.test.ts
+    In: whoever is neither rich nor of the court
+    Test: is painted in nobody's velvet, with a trade or with none
 
   Scenario: reads a preacher as the faith and a sexton as the church's servant
     Spec: test/features/character/a-portrait-for-anyone-met.pin.test.ts

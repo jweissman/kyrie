@@ -71,6 +71,7 @@ export interface Peopled {
   readonly world: World;
   readonly module: Readonly<Module>;
   readonly canonless: boolean;
+  readonly plainFaces?: boolean;
   readonly playerActor: string | undefined;
   readonly readout: { readonly seed: string; readonly inhabitants: Readonly<Record<string, readonly string[]>>;
     readonly creatures: CreatureStore['live'] };

@@ -7,18 +7,18 @@ import { Sittings } from '../../../src/paintings/sittings';
 // life's first steps a talk had been in type one time in twenty (the quantity gate's painting misses, 27 November,
 // OR-1761): the boy in the bracken with a hare in a snare, a sellsword on the well-kerb, a sexton, an old man with a
 // stick, a wandering preacher, whose words named no work with a painting and placed them in no station. Now whoever no
-// word places is painted as one of the middling folk of their sex and years; and they are painted
+// word places is painted as one of the country's folk of their sex and years (OR-13768); and they are painted
 // after whoever their words do place, from what no one holds, so that they never take a pedlar's painting nor hang in
 // another's; a life's own cast, met first, is painted before anyone (the wagoner on the road in had been left none by
 // a country of two hundred: OR-1764). No world is started: the words are as the world gives them.
 describe('a portrait for anyone met', () => {
-  it('paints one whose words name no work as one of the middling folk of their sex, of their years', () => {
+  it('paints one whose words name no work as one of the country of their sex, of their years', () => {
     const cases = [['a boy down in the bracken with a hare in a snare', 'man', 'young'],
       ['a sellsword between masters, sitting on the well-kerb', 'woman', undefined],
       ['an old man with a stick and a bad hip', 'man', undefined]] as const;
     for (const [role, sex, age] of cases) {
       const sitter = Likeness.sitter(Likeness.of({ role, sex, key: role }) ?? '');
-      expect([role, sitter?.sex, sitter?.station, age ? sitter?.age : age]).toEqual([role, sex, 'middling', age]);
+      expect([role, sitter?.sex, sitter?.station, age ? sitter?.age : age]).toEqual([role, sex, 'labouring', age]);
       expect([role, Likeness.placed({ role, sex })]).toEqual([role, false]);
     }
     // Only where nothing says even their sex is anyone left in type.

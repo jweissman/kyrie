@@ -381,7 +381,11 @@ export class Sittings {
       return this.portrait(campaign, id, { key, taken: new Set([...at.taken, ...at.held ?? []]),
         ...at.creatures ? { creatures: at.creatures } : {} }) ?? Likeness.of(masters);
     }
-    return Likeness.of(masters);
+    const own = Likeness.of(masters);
+    if (own || asked.before || !Likeness.plain(asked)) { return own; }
+    // Where nobody is left who could be of their work, one of the country, plainly dressed; then the nearest of their
+    // sex and years: a portrait before none, now that no velvet is given them.
+    return Sitters.of({ ...masters, folk }, true) ?? Likeness.of({ ...masters, near: true });
   }
   // The lines a player reads of someone met, by whom they are of: what is seen of them where they stand, and how they
   // greet, what they say themselves left out (OR-11096: "A small grey woman sits on the tail-board …").
@@ -409,7 +413,8 @@ export class Sittings {
     const sex = /pron_he$/.test(pronoun ?? '') ? 'man' as const : /pron_she$/.test(pronoun ?? '') ? 'woman' as const
       : undefined;
     const own = this.own(campaign, id);
-    return { ...own ? { own } : {}, ...member?.backgroundId ? { background: member.backgroundId } : {},
+    return { ...campaign.plainFaces ? {} : { before: true as const },
+      ...own ? { own } : {}, ...member?.backgroundId ? { background: member.backgroundId } : {},
       ...member?.professionId ? { profession: member.professionId } : {}, ...role ? { role } : {},
       ...name ? { name } : {}, ...sex ? { sex } : {} };
   }
