@@ -43,7 +43,7 @@ describe('an engine host let go as a spec ends', () => {
     const { host } = await played(), content = new Content('let-go');
     const battle = new Battle({ id: 'road', combatants: [content.character('warrior', 'a', 'fighters', 'human'),
       content.creature('zombie', 'z', 'goblins', 1)], abilities: Content.abilities }, 'let-go', 60);
-    const of = spyOn(DangerSense, 'of').mockReturnValue(undefined);
+    const of = spyOn(DangerSense, 'of').mockReturnValue(undefined as unknown as ReturnType<typeof DangerSense.of>);
     try {
       void host.controller(battle);
       await Bun.sleep(10);
