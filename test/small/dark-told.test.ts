@@ -26,6 +26,26 @@ describe('the dark', () => {
     expect(SceneTold.dark({ ...bare, exits: [] }, ['No light'])).toBeUndefined();
     expect(SceneTold.dark({ ...bare, exits: [{ ...way, blocked: 'Sheer walls.' }] }, ['No light'])).toBeUndefined();
   });
+  // "You take a lantern." and then "No light.", there and in every dark room after, with no word that it was dry,
+  // in the cisterns' doorway (a blind play of 1 January, T14; OR-14229); and another was sent for a torch to a
+  // chandler's that the town had not got.
+  it('says that a lantern taken up is dry, and where oil or a light is sold, by the name of a shop it knows', async () => {
+    const t = await Tiny.start(`Place gate "the gate" is room outdoors. Place hall "the hall" is room underground.
+      Passage steps "the steps" is passage between gate and hall. Initially Assert unlit(hall).
+      Company party "You" of 1 at gate.
+      Person nell "Nell" at gate { Role "a dealer". Ancestry human. Peaceable. Pronouns she.
+        Sells lamp_oil for 1 coin from 9. Sells candle for 1 coin from 9. }
+      Item found "a lantern" is lantern at gate. Goal false.`, { horizon: ['services', 'belongings'],
+      party: [{ name: 'Wynn', raceId: 'human', classId: 'warrior', outfit: 'own' }] });
+    await t.perform('go(t__steps,t__hall)');
+    expect(t.glance.need).toEqual(['No light', 'A light is cheap at the gate.']);
+    await t.perform('go(t__steps,t__gate)');
+    await t.play('Take');
+    expect(t.glance.need).toContain('The lantern is dry: lamp oil is sold here.');
+    await t.perform('go(t__steps,t__hall)');
+    expect(t.glance.need).toEqual(['No light', 'The lantern is dry: lamp oil is sold at the gate.']);
+    expect(SceneTold.unlit).not.toContain('chandler');
+  });
   // "In the dark you can hear Beatrix close by", of a woman never met, seen or told of (careful-reader-v3-11, P90): a
   // voice is nobody's name, in the scene, on her row and in its why, till a light shows her or she is spoken to.
   it('names nobody the company does not know, till a light shows them or they are spoken to', async () => {

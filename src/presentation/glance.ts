@@ -21,6 +21,7 @@ import { LedAgain } from './led-again';
 import { LedPages } from './led-pages';
 import { LedUnchosen } from './led-unchosen';
 import { LensSubjects } from './lens-subjects';
+import { LightHad } from './light-had';
 import { Likenesses } from './likenesses';
 import type { Leaf, Told } from './narrator';
 import { NeedStood, type Wants } from './need-stood';
@@ -114,7 +115,8 @@ export class Glance {
     const { acts, continuance, past } = leads, offered = GlanceLeads.taking(leads)?.aim;
     const aside = screen.engaged ? undefined : SetAsideWaits.said(campaign, screen, offered);
     const gold = [...new Set([...GoldSaid.drawn(continuance, helped, acts, past), ...aside ? [aside] : []])];
-    return { state: this.state(screen, gold), gold,
+    const { dark, shops } = reading.needs, light = LightHad.said(campaign, screen, !!dark || !!shops);
+    return { state: [...this.state(screen, gold), ...light], gold,
       bars: [...ThreatBearing.beyond(screen, gold), ...Threshold.barred(screen, reading.named, campaign)] };
   }
   // The aim this place is about, if one is; said on coming somewhere new, at the opening and on resuming, and when the
