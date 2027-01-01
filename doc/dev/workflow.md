@@ -67,6 +67,9 @@ each under a memory ceiling (5 GB, or `KYRIE_HEAVY_MAX`), so that a runaway run 
 hanging WSL. A run waits until a slot frees; a landing's gate goes before every run that waits. Where there is no lock
 directory or no systemd (CI, a cloud builder), it simply runs the command, and a call nested in a slot runs in place.
 `bun run typecheck` has a slot of its own, one at a time, so that it never stands behind a suite.
+A measure of time takes them all: [scripts/machine/alone.sh](../../scripts/machine/alone.sh) `<command…>` waits for what
+runs, holds every slot for four minutes at most, and says before and after whether anything begun outside the slots was
+busy beside it. Numbers taken when it says NOT ALONE are not kept.
 
 - `bun run check:fast` wraps itself in heavy.sh. **`bun run test:small` does not**: call it as
   `scripts/machine/heavy.sh bun run test:small`, as gate.sh and finish.sh do.

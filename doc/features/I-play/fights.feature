@@ -2587,6 +2587,30 @@ Feature: Fights that cost
     Status: open (1 Jan)
     When: M22-beta, Game
 
+  @OR-14387 @P1 @requirement
+  Scenario: Foes are deceived by mirror images, and go for one of them by chance
+    Wanted: "it should actually mess with their pathing (ie only one in n chance to pick the right target)" | the owner, 1 January (asks/2027-01-01-images-that-deceive-and-a-nova-that-hits.md; DR-743)
+    How: each foe draws which of them it believes in, goes to that one and strikes it; once that one has burst it draws again.
+      Acceptance: over a hundred foes and three images, about one in four goes for whoever plays; the crowd is seen to part; the same with images as an aura alone and with likenesses
+    Status: open (1 Jan)
+    When: M22-beta, Game
+
+  @OR-14388 @P1 @requirement
+  Scenario: Every missile that follows the nova has somebody to go to
+    Wanted: "they don't seem to hit anyone or do anything" | the owner, 1 January (asks/2027-01-01-images-that-deceive-and-a-nova-that-hits.md; DR-743)
+    How: the ring harms and throws as it goes out; then as many missiles rise as there are foes in reach, by level, and each finds one.
+      Acceptance: in seeded runs at least nine in ten of them strike; with nobody near there are none; filmed, and looked at beside the old one
+    Status: open (1 Jan)
+    When: M22-beta, Game
+
+  @OR-14389 @P1 @requirement
+  Scenario: What a player has in their five slots is read where their things are
+    Wanted: "I don't see those in inventory" | the owner, 1 January (asks/2027-01-01-images-that-deceive-and-a-nova-that-hits.md; DR-743)
+    How: each slot, its spell, how many go off at once, and the charms on it, by the same words as the card.
+      Acceptance: whatever was chosen at a level is there at once, with its number; a number on the page is the number in the rules, by a spec
+    Status: open (1 Jan)
+    When: M22-beta, Game
+
   @OR-14280 @P1
   Scenario: Two foes of a run ask for other feet than a rat does: one keeps off, and one is slow and goes to the sparks
     Spec: test/hall-foes.test.ts
