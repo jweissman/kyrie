@@ -9,6 +9,8 @@ export class HallWays {
   private static readonly ahead = 3;
   // How wide a body the ways are found for, from its middle.
   private static readonly round = 0.4;
+  // And how far aside from its middle one may have to stand in a part, as in a door of one square (OR-14349).
+  private static readonly aside = 0.2;
   private static readonly lost = 0x3fffffff;
   // How far the ways go, in squares: nobody comes from further off.
   private static readonly reach = 100;
@@ -42,7 +44,7 @@ export class HallWays {
       const at = ground.stood([x, y], round);
       // The edge of the floor is never stood on, so that no part is next to one that is not there.
       const edge = s < wide || s >= wide * (tall - 1) || s % wide === 0 || s % wide === wide - 1;
-      if (!edge && Math.hypot(at[0] - x, at[1] - y) < 0.05) { fits[s] = 1; }
+      if (!edge && Math.hypot(at[0] - x, at[1] - y) < HallWays.aside) { fits[s] = 1; }
     }
     return { fits, out: HallWays.ways(fits, wide, [1, -1, wide, -wide, 1 + wide, 1 - wide, wide - 1, -1 - wide]) };
   }
