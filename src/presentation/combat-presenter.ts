@@ -175,6 +175,11 @@ export class CombatPresenter {
     return `${event.success ? `${actor}'s spell gets past ${target}'s resistance`
       : `${target} resists ${actor}'s spell, untouched by it`}${rolled}.`;
   }
+  // Whether it was done to one side by the other.
+  private static across(event: { actor?: string; target: string }, { combatants }: BattleState): boolean {
+    const [by, on] = [event.actor, event.target].map(id => combatants.find(f => f.id === id)?.team);
+    return !!by && by !== on;
+  }
   private static foe(event: { target: string }, state: BattleState): boolean {
     return state.combatants.find(f => f.id === event.target)?.team === 'goblins';
   }
@@ -298,7 +303,7 @@ export class CombatPresenter {
       case 'gain': return this.gained(event, target);
       case 'learn': return this.learnt([event], state);
       case 'summon': return this.answered(event.detail, actor, this.foe(event, state));
-      case 'shift': return target + (event.detail === 'press' ? ' appears in the press.' : ' appears in the rear.');
+      case 'shift': return `${target} ${this.across(event, state) ? 'is thrown back to' : 'appears in'} the ${event.detail}.`;
       case 'dismiss': return `${event.detail} goes back whence it came.`;
       case 'react': return `${actor} answers ${target}.`;
       case 'travel': return `${actor} travels to ${event.detail}.`;

@@ -5,6 +5,7 @@ export type { Creature } from './creature';
 
 import type { ArenaAbility } from 'kyr-lang';
 import type { Equipment } from './item-catalog';
+import type { Shot } from './rules/shots';
 import type { Daily, InnateSpells } from './rules/daily-uses';
 
 export type RememberedFighter = Pick<Fighter, 'raceId' | 'classId' | 'name' | 'level'>;
@@ -30,6 +31,8 @@ export interface Fighter {
   // The spell prepared in each slot, by spell level, and those of them not yet cast.
   spellHistory?: Record<string, number>;
   prepared?: string[][]; ready?: string[][];
+  // What the charm in its socket does to each spell that has one, by the spell (Shots).
+  shots?: Record<string, Shot>;
   gold: number; experience: number;
   abilitySources?: Record<string, { id: string; kind: 'item'; name: string; use?: string; casterLevel?: number }>;
   // Lessons received during this projection, including powers also supplied by equipment.

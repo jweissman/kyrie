@@ -16,9 +16,8 @@ import { Amounts } from '../rules/amounts';
 import { StatExpressions } from '../rules/stat-expressions';
 import { StatBlockCheck } from './stat-block-check'; import { CatalogFields } from './catalog-fields';
 import { Subschools } from './subschools'; import { CanonRuntime } from './canon-runtime';
-import { ModifierSet } from '../rules/modifiers';
-import type { Variation } from '../creature-variants';
-import { CreatureConcepts } from './creature-concepts';
+import { ModifierSet } from '../rules/modifiers'; import { Shots } from '../rules/shots';
+import type { Variation } from '../creature-variants'; import { CreatureConcepts } from './creature-concepts';
 
 // Category and reference checks over the canonical catalogs. A creature species cannot be a class, a natural attack
 // cannot be a class technique, a specialization must belong to a real class and open a real school or domain, a
@@ -304,6 +303,7 @@ export class CanonValidation {
         this.fail(where, 'caster level must be a positive whole number');
       }
       if (i.casterLevel !== undefined && !i.use) { this.fail(where, 'caster level requires a spell use'); }
+      if (i.socket && !Shots.valid(i.socket)) { this.fail(where, 'a charm for a socket says how far, in whole numbers'); }
       if (i.fuel && !Canon.items[i.fuel]?.use) { this.fail(where, `burns ${i.fuel}, which gives no light`); }
       if (i.weapon && !i.unsupported && !Canon.rules.damageTypes.includes(i.weapon.type)) {
         this.fail(where, `unknown damage type ${i.weapon.type}`);
