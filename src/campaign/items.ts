@@ -1,4 +1,5 @@
 import { WeaponMagic } from '../rules/weapon-magic';
+import { Breaking } from '../rules/breaking';
 import { Belief } from '../ports/belief';
 import { Conditions } from '../ports/conditions';
 import { Creation } from '../rules/creation';
@@ -34,7 +35,7 @@ export class Items {
       const free = !!slot && !inventory.some(i => i.equipped && store.catalog.get(i.definition).slot === slot);
       const kept = store.loose.get(id);
       if (kept && kept.item.definition !== definition) { throw new Error('Cannot replace instantiated item identity'); }
-      inventory.push({ ...kept?.item, id, definition, ...free ? { equipped: true } : {} });
+      inventory.push({ ...kept?.item, id, definition, ...free && !Breaking.broken(kept?.item ?? {}) ? { equipped: true } : {} });
       if (kept) { creature.state.conditions = creature.state.conditions.concat(kept.spells); }
       store.loose.collect(id, () => lease.commit(lease.creatures));
       return [{ type: 'gain', turn: 0, actor: owner, target: owner, detail: label ?? store.catalog.get(definition).name, amount: 1,
@@ -70,6 +71,7 @@ export class Items {
       if (!Creation.canEquip(store.catalog, creature, item.definition)) {
         throw new Error(`${creature.name} is not proficient with ${definition.name}`);
       }
+      if (Breaking.broken(item)) { throw new Error(Breaking.refusal(definition.name)); }
       // As many to a slot as it holds (a ring to each hand: the item audit's G10), the first worn taken off for more.
       // The record says it (PutBy), as its row had before it was pressed (ChoiceGrouping).
       for (const other of store.catalog.displaced(creature.state.inventory!, item)) { other.equipped = false; }
@@ -155,7 +157,7 @@ export class Items {
       WeaponMagic.move(id, from, to);
       const { slot } = store.catalog.get(item.definition);
       const taken = slot === 'weapon' && Creation.canEquip(store.catalog, to, item.definition);
-      const free = (worn || taken) && !!slot && !to.state.inventory?.some(i => i.equipped
+      const free = (worn || taken) && !!slot && !Breaking.broken(item) && !to.state.inventory?.some(i => i.equipped
         && store.catalog.get(i.definition).slot === slot);
       (to.state.inventory ??= []).push({ ...item, equipped: free });
       lease.commit(lease.creatures);

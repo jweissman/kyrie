@@ -1,5 +1,6 @@
 import { ModuleWriter, type Change } from 'kyr-lang';
 import type { ItemCatalog } from '../item-catalog';
+import { Breaking } from '../rules/breaking';
 import { Creation } from '../rules/creation';
 import type { Creature } from '../creature';
 import type { TickHost } from './campaign-tick';
@@ -43,9 +44,9 @@ export class StateKinds {
   // calling, and with the charges it had left where that kind has any.
   private static changed(catalog: ItemCatalog, wearer: Creature, item: NonNullable<Creature['state']['inventory']>[number],
     kind: string) {
-    const { charges, equipped, ...rest } = item, was = catalog.get(item.definition), is = catalog.get(kind);
+    const { charges, equipped, hits, ...rest } = item, was = catalog.get(item.definition), is = catalog.get(kind);
     const worn = equipped && is.slot === was.slot && Creation.canEquip(catalog, wearer, kind);
-    return { ...rest, definition: kind, ...worn ? { equipped } : {},
+    return { ...rest, definition: kind, ...worn ? { equipped } : {}, ...Breaking.kept(is, hits),
       ...is.charges && charges !== undefined ? { charges: Math.min(charges, is.charges) } : {} };
   }
 }

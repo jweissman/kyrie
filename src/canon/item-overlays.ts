@@ -1,5 +1,6 @@
 import overlays from '../../data/catalog/item-variations.json';
 import type { ItemKind } from '../rules/catalog-schema';
+import { Breaking } from '../rules/breaking';
 import type { Modifiers } from '../rules/modifiers';
 
 // One way a thing differs from its kind, on one axis (data/catalog/item-variations.json): its word, what is seen of it,
@@ -75,6 +76,7 @@ export class ItemOverlays {
       ...modifiers ? { modifiers } : {},
       ...b.weapon ? { weapon: { ...b.weapon, damage: this.bonus(this.stepped(b.weapon.damage, steps), plus),
         ...magic ? { tags: [...new Set([...b.weapon.tags ?? [], 'magic'])] } : {} } } : {},
+      ...b.breaks ? { breaks: Breaking.enchanted(b.breaks, plus) } : {},
       ...b.armor ? { armor: { ...b.armor, ac: b.armor.ac + plus + this.sum(over, 'armor') } } : {},
       ...material ? { material } : {}, ...plate ? { portrait: plate } : {},
       source: { kyr: true, notes: `${baseId} with ${ids.join(', ')} laid over it (data/catalog/item-variations.json).` } };

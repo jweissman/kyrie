@@ -1573,6 +1573,43 @@ Feature: Fights that cost
     Status: open (29 Dec), raised (30 Dec)
     When: M22-gamma, Game
 
+  @OR-14307 @P1
+  Scenario: A shield is worn on the arm, turns blows by its armour class, and wears out as the books have things break
+    Spec: test/shields-wear.test.ts
+    In: a shield in the hall
+    Test: is harmed only by a blow that it turned by its own bonus, and by what of it gets past its hardness
+    Sources: OR-14307; "A 'shield' should be an actual shield you equip with specific durability, not a three-hit damage-prevention boon" |
+      the owner, 1 January (asks/2027-01-01-the-hall-played-on-friday.md; DR-710)
+    Calls: each can be taken back. A shield is harmed by a blow that it alone turned, which would have landed without it: the SRD harms a
+      shield only by a blow aimed at it, and nobody in Kyrie has that act, while the older books have this one. What the blow does to it is
+      the SRD's: the weapon's harm less the shield's hardness, and half of it first from a thing shot or thrown. Hardness and hit points are
+      on the kind in the catalogue (a round shield's 5 and 15; 2 and 10 more to each point of enchantment), and what is left of them on the
+      thing itself. Suits of armour have theirs too, and nothing harms them, for the SRD lets nobody strike at armour on a body
+    Spec: test/shields-wear.test.ts
+    In: a shield in the hall
+    Test: breaks at the last of its hit points, and its bearer is as they would be without it
+    Spec: test/shields-wear.test.ts
+    In: a shield that was struck
+    Test: is off the arm once broken, and is not put on again, in words; nor is it whole for having been set down
+    Spec: test/shields-wear.test.ts
+    In: a shield in a fight by turns
+    Test: wears no more than it did
+    Status: closed (1 Jan, wear-0101): src/shields.ts and src/rules/breaking.ts. Against the hall's own foes a rat's bite and a kobold's stone
+      never get past a round shield. The dead ogre breaks it in two blows or so that it turns, some thirty at a mage who wears bracers of
+      defence too, in the middle of forty tries. At a mage with the shield and nothing else the ogre misses only by a natural 1, so the
+      shield turns nothing and never wears
+
+  @OR-14315 @P3 @direction
+  Scenario: Shields wear in the fights of the main game too, and can be mended
+    Wanted: A shield there wears by the same rule as in the hall, by Breaking.inFights alone | DR-710 (the lead, 1 January: "shields there
+      do not wear until I say so")
+    How: what would change if they did: a blow turned by a shield throws the weapon's dice once more, so every kept trace with a shield in
+      it plays otherwise from that blow on; shields are lost in fights, foes' among them, and are looted harmed; a forecast of a fight is
+      kept by what the shield has left. Needed before it: a smith or a spell that mends (the SRD's Mending and Craft), a price that falls
+      with the harm, the card's line on every page of things (WearTold), and no row that offers to put on a broken one
+    Status: open (1 Jan)
+    When: M22-gamma, Game
+
   @OR-14300 @P2 @direction
   Scenario: A company of four goes down a made dungeon, and its virtues are seen in how it fights
     Wanted: Some ten rooms, one below another, with no town to go back to. Four companions, each bearing one virtue or two,
