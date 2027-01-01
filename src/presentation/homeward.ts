@@ -58,10 +58,14 @@ export class Homeward {
   private static strode(campaign: Campaign, screen: Screen, cands: Candidate[],
     { bed, town }: { bed: Candidate; town: (id: string) => boolean }): Way {
     const on = this.legs(campaign, Knowing.here(campaign), town, { able: true });
+    const walk = bed.exit ? this.stride({ campaign, screen }, cands, bed, on) : undefined;
+    return walk ? { bed: walk, ...town(AimStride.to(screen, walk) ?? '') ? {} : { short: true } } : { bed };
+  }
+  static stride({ campaign, screen }: { campaign: Campaign; screen: Screen }, cands: readonly Candidate[],
+    step: Candidate, on: readonly string[]): Candidate | undefined {
     const been = VisitedPlaces.of(campaign, campaign.playerActor ?? 'party');
     const ways = { been: been.has.bind(been), falls: Guarded.fallOn.bind(Guarded, campaign) };
-    const walk = bed.exit ? AimStride.of(screen, ways, { step: bed, cands, grave: this.risks, on }) : undefined;
-    return walk ? { bed: walk, ...town(AimStride.to(screen, walk) ?? '') ? {} : { short: true } } : { bed };
+    return AimStride.of(screen, ways, { step, cands, grave: this.risks, on });
   }
   // What mends the hurt, the nearest first: here, a bed, what tends them (a spell of somebody's, a thing carried), a
   // healer, or a rest that rests; else the way to a bed or a healer; or, with none known, somebody here is asked after

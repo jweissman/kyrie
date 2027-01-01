@@ -14,19 +14,22 @@ import type { Candidate } from './promotion';
 export class AimStride {
   // The walk that goes furthest along the way to the lead's step, past where this row goes; none where the row is the
   // furthest there is.
-  // on: the places it goes by, where the way is not the aim's (to a light, in the dark with none).
+  // on: the places it goes by, where the way is not the aim's (to a light, in the dark with none). past: the aim's own
+  // walk may go on past the last of them, into the site the aim goes on in (Onward).
   // A way down made sure is such a walk too (Descents): past the crypt a company had come home by, the gold had gone
   // down again a room at a time, "Down to the head of the stair" on the page beside it (OR-13449).
   static of(screen: Screen, ways: Pick<AimWays, 'been' | 'falls'> & Partial<Pick<AimWays, 'from'>>,
     at: { step: Pick<Candidate, 'exit' | 'choice'>; cands: readonly Candidate[]; grave: readonly string[];
-      on?: readonly string[] }): Candidate | undefined {
+      on?: readonly string[]; past?: true }): Candidate | undefined {
     const around = screen.around ?? [], to = this.to(screen, at.step);
-    if (!to || !around.length || !ways.been(to)) { return undefined; }
+    // The aim's own walk has seen to its stops (Onward), a street first seen among them.
+    if (!to || !(around.some(d => d.aim && d.stops?.[0] === to) || ways.been(to))) { return undefined; }
     const on = at.on ?? ways.from?.(screen.place.id) ?? [], from = on.indexOf(to);
     if (from < 0) { return undefined; }
-    const walks = new Map(around.filter(d => !d.crosses && d.stops?.every(id => ways.been(id)
-      && !ways.falls(id))).map(d => [d.id, `travel:${d.id}`]));
-    for (const place of on.slice(from + 1).reverse()) {
+    const walks = new Map(around.filter(d => !d.crosses && (d.aim || d.stops?.every(id => ways.been(id)
+      && !ways.falls(id)))).map(d => [d.id, `travel:${d.id}`]));
+    const end = at.past ? around.find(d => d.aim && !d.crosses && d.stops?.[0] === to && d.stops.includes(on.at(-1)!)) : undefined;
+    for (const place of [...end ? [end.id] : [], ...on.slice(from + 1).reverse()]) {
       const walk = at.cands.find(c => c.choice === walks.get(place) && !c.held && !c.barred
         && !c.marks.some(m => at.grave.includes(m.kind)));
       if (walk) { return walk; }

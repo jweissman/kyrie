@@ -29,7 +29,7 @@ export class AimGold {
     const { gold, screen, stand } = c;
     if (!gold || this.wrong(c)) { return undefined; }
     const walk = AimStride.of(screen, stand.ways,
-      { step: gold, cands: c.eligible, grave: AimAnswer.grave, on: c.along });
+      { step: gold, cands: c.eligible, grave: AimAnswer.grave, on: c.along, past: true });
     // By another way than the one it was warned off, why (KeptOff).
     const said = c.back ? KeptOff.round(c, c.here, c.lead.next) : undefined;
     if (walk) { return AimAnswer.gold(c.acts.filter(a => a !== gold), walk, said); }

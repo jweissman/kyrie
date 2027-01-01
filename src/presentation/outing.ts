@@ -58,7 +58,7 @@ export class Outing {
     const cands = rows.led.filter(c => !c.held), up = !!s.past && !s.past.led;
     const home = this.home(screen) && !up && !Laden.presses({ campaign });
     const who = this.who(campaign.playerActor, screen, home);
-    if (!who) { return Laden.home(campaign, cands); }
+    if (!who) { return Laden.home({ campaign, screen }, cands); }
     const act = Homeward.mend(campaign, screen, cands, { who: who.id, dying: !!s.dying });
     const you = who === this.me(campaign.playerActor, screen);
     const said = you ? this.hurt : this.hurt.replace('You are', `${who.name.split(', ')[0]} is`);

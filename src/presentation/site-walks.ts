@@ -4,8 +4,9 @@ import { KnownWays, type Tree, type Way } from './known-ways';
 import type { PlayerRevision } from './player-revision';
 import { VisitedPlaces } from './visited-places';
 
-// A walk within a site, or out of it whole (out); or one that is no row but where the gold goes by it (round).
-export interface SiteWalk { id: string; way: Way; out?: true; round?: true }
+// A walk within a site, or out of it whole (out); or one that is no row but where the gold goes by it (round). aim: the
+// aim's own, over whatever ground (Onward); down: one that goes down under the ground.
+export interface SiteWalk { id: string; way: Way; out?: true; round?: true; aim?: true; down?: true }
 // The walks inside a site (a barrow, a keep, the workings under a wood), as a town has its own: each room gone through
 // already, further than a step, that is still open (a way on from it not yet taken, or into a room where a band would
 // fall on the company), by ways open now and through rooms been to alone; and the way out of it whole, the compass's.

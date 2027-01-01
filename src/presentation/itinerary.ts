@@ -26,6 +26,7 @@ import { KnownCountry } from './known-country';
 import { Departures } from './departures';
 import { Descents } from './descents';
 import { Surfaces } from './surfaces';
+import { Onward } from './onward';
 import { AimLeading } from './aim-lead';
 import { Knowing } from './knowing';
 import { CompanyRecall } from './company-recall';
@@ -38,7 +39,7 @@ export type { Leg } from './known-ways';
 // needs of the aim's journey across the country, which the map lays when it opens (see aimed).
 // about: of one beyond, how long it is by the ways known, near enough to say which of two lies nearer (FrameLeads).
 export interface Itinerary { id: string; to: string; name: string; legs: Leg[]; minutes: number; toward?: string;
-  beyond?: true; about?: number; site?: true; out?: true; round?: true }
+  beyond?: true; about?: number; site?: true; out?: true; round?: true; aim?: true; down?: true }
 
 type Destination = NonNullable<Screen['destinations']>[number];
 // Which places a list of journeys keeps (only), and how each is laid (lay: a plan, where none is said).
@@ -367,8 +368,13 @@ export class Itineraries {
       .map(d => ({ ...this.named(d, names), name: d.name, descent: true as const }));
     // A walk under the town that the aim's journey or a way made sure goes already is that alone.
     const had = new Set([...lists.destinations ?? [], ...down].map(d => d.id));
-    return { ...lists, around: [...around.filter(d => !d.round || !d.site || !had.has(d.id))
-      .map(d => Passages.leaving(leaving, this.named(d, names))), ...down],
+    // One the town or the site has already is the aim's too; else the aim's own come last (Onward).
+    const walks = around.filter(d => !d.round || !d.site || !had.has(d.id)), on = new Set(walks.map(d => d.id));
+    const onward = Onward.walks(campaign, at).filter(w => !had.has(w.id)), aims = new Set(onward.map(w => w.id));
+    return { ...lists, around: [...walks.map(d => aims.has(d.id) ? { ...d, aim: true as const } : d),
+      ...this.walked(campaign, onward.filter(w => !on.has(w.id)).map(w => ({ ...w, round: true as const })))]
+      .map(d => Passages.leaving(leaving, this.named(d, names)))
+      .concat(down),
       ...aim ? { overland: true as const } : {} };
   }
   // The journey of the aim followed alone (to a place it names, or a town or site one lies within): planned where its
@@ -476,8 +482,8 @@ export class Itineraries {
       .flatMap(id => { const p = lay(id); return p?.legs.length ? [p] : []; });
   }
   private static walked(campaign: CampaignView, walks: SiteWalk[]): Itinerary[] {
-    return walks.map(({ id, way: { legs, minutes }, out, round }) => ({ id, to: id, name: this.label(campaign, id),
-      legs, minutes, site: true as const, ...out ? { out } : {}, ...round ? { round } : {} }));
+    return walks.map(({ id, way: { legs, minutes }, ...of }) => ({ id, to: id, name: this.label(campaign, id),
+      legs, minutes, site: true as const, ...of }));
   }
   // The other places of the town the company is in that are further than a step: each a walk by the town's own ways
   // (from a shop to the inn, by the square), so that going about a town is not going back to its square every time
@@ -518,6 +524,7 @@ export class Itineraries {
   private static named(d: Itinerary, names: Map<string, Entity>): NonNullable<Screen['destinations']>[number] {
     return { id: d.id, name: names.get(d.id)?.name ?? d.name, minutes: d.minutes, ...d.out ? { out: d.out } : {},
       ...d.toward ? { toward: d.toward } : {}, ...d.site ? { site: d.site } : {}, ...d.round ? { round: true } : {},
+      ...d.aim ? { aim: true } : {}, ...d.down ? { down: true } : {},
       legs: this.told(d.legs, id => names.get(id)?.name ?? id), stops: d.legs.map(l => l.to) };
   }
   // The legs of a journey as the page tells them: by each way, to the place it comes to by its name, and one stretch

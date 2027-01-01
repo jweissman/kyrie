@@ -10,7 +10,7 @@ import { Undertakings } from './undertakings';
 import { AimLeading, type AimLead } from './aim-lead';
 import { Guarded } from './guarded';
 import { Passages } from './passages';
-import { CompanyRecall } from './company-recall';
+import { CompanyRecall, type Standing } from './company-recall';
 import { CompanySenses } from './company-senses';
 import { TriedAgain } from './tried-again';
 import { Processes } from '../process';
@@ -26,7 +26,7 @@ export class AimActing {
     return legs[0]?.from === here ? legs.map(l => l.to) : [];
   }
   // Or where the step is a site not yet come to: the way it is known to be gone to by, else to where it is gone into.
-  private static toward(campaign: CampaignView, screen: Screen, lead: AimLead): string[] {
+  private static toward(campaign: CampaignView, screen: Standing, lead: AimLead): string[] {
     const plan = this.planned(campaign, screen.place.id, lead);
     return plan.length ? plan : AimLeading.mouths(campaign, AimLeading.stand(campaign, screen), new Set(lead.next));
   }
@@ -35,7 +35,7 @@ export class AimActing {
   // broken stair, the journey there laid and nothing gold). And someone never met whom the aim's own words place, there
   // (CompanySenses.toldFrom; OR-10897: the bell taken off its nail, the money held by Finnan, woodwright at Streamhold,
   // and no way out toward Streamhold gold).
-  private static whereabouts(campaign: CampaignView, screen: Screen, lead: AimLead): string[] {
+  private static whereabouts(campaign: CampaignView, screen: Standing, lead: AimLead): string[] {
     const { byId } = EntityIndex.of(campaign.module.entities), def = Undertakings.followed(campaign);
     return lead.next.flatMap(id => byId.get(id)?.space ? [] : CompanyRecall.whereabouts(campaign, screen, id)
       ?? (lead.source === 'means' ? CompanyRecall.shop(campaign, id) : def
@@ -44,7 +44,7 @@ export class AimActing {
   // The places on the way there from here, where the step names no place, or names one that no way known comes to. Led
   // to a barrow whose stair she had only been told of, s0's warrior had gone back down to the vault beside it by the
   // green, the church and the crypt, a press each, over ground she had walked (OR-13489).
-  static along(campaign: CampaignView, screen: Screen, lead: AimLead): readonly string[] {
+  static along(campaign: CampaignView, screen: Standing, lead: AimLead): readonly string[] {
     const to = new Set(this.whereabouts(campaign, screen, lead));
     const way = to.size ? Guarded.way(campaign, screen.place.id, to.has.bind(to), { able: true }) : undefined;
     return way?.legs.map(l => l.to) ?? this.toward(campaign, screen, lead);

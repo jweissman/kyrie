@@ -38,7 +38,9 @@ export class WalkRows {
   }
   // One word for it on every client's page: the page had said "To the church" of the walk out of a cellar that its
   // compass and the terminal said "Out to" of (OR-13483).
-  static towards(d: Pick<Walk, 'descent' | 'out'>): string { return d.descent ? 'Down to' : d.out ? 'Out to' : 'To'; }
+  static towards(d: Pick<Walk, 'descent' | 'down' | 'out'>): string {
+    return d.descent || d.down ? 'Down to' : d.out ? 'Out to' : 'To';
+  }
   // Why a walk about the town would be taken. One within a site has no reason of its own but that it leads on to the
   // unseen (LeadsOn): it carries the gold further along a way it goes already (AimStride). The way out had been the
   // aim's wherever the aim named a place outside, and led a mage back to a road just found to have nothing for it.

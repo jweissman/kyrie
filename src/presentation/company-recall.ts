@@ -14,6 +14,9 @@ import { Tries, type Try } from './tries';
 // with, what it has done where, and what it has seen, as of the command before the last (so that what the last one
 // showed is new) and with the last. Read from the event log as VisitedPlaces reads it: kept per log, read on from where
 // the last reading stopped, and from the start again if the log was cut back or its last entry rewritten.
+// Where a company stands, and who and what is in view there: all that is read of a page here; none in view, of a place
+// it is not at (Onward).
+export interface Standing { place: { id: string }; people: readonly { id: string }[]; things: readonly { id: string }[] }
 interface Read {
   actor: string; read: number; last?: CampaignEvent; at: Map<string, string>;
   // Up to the command before the last: the places been to, the observations seen (by id and by their words).
@@ -372,7 +375,7 @@ export class CompanyRecall {
   // Where the company knows what an aim names to be: a place is where it is; someone or something, here where it is
   // seen now, else where the company last saw it (sawAt), or was told they are (Knowing.toldAt). Else nowhere: the
   // aim's other words (the town it names, who is to be asked) lead instead, never the world's truth (OR-880).
-  static whereabouts(campaign: CampaignView, screen: Screen, id: string): string | undefined {
+  static whereabouts(campaign: CampaignView, screen: Standing, id: string): string | undefined {
     if (EntityIndex.of(campaign.module.entities).byId.get(id)?.space) { return id; }
     if ([...screen.people, ...screen.things].some(t => t.id === id)) { return screen.place.id; }
     return CompanyRecall.of(campaign).sawAt(id) ?? Knowing.toldAt(campaign, id) ?? this.home(campaign, id);

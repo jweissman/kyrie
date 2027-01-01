@@ -49,12 +49,18 @@ export class Laden {
     return Knowing.eased(campaign, new Set(sold.map(s => s.item))) ? sold.toSorted((a, b) => b.coin - a.coin)[0]
       : undefined;
   }
-  // The way home for it, and there the way to who buys; and that it is so, said.
-  static home(campaign: Town['campaign'], cands: readonly Candidate[]): Turning | undefined {
+  // The places on the way there from here.
+  static way(campaign: Town['campaign'], here: string): string[] {
+    const at = this.full(campaign)?.at;
+    return at ? KnownWays.way(campaign, here, id => id === at, { able: true })?.legs.map(l => l.to) ?? [] : [];
+  }
+  // The way home for it, as far as one walk goes (AimStride), and there the way to who buys; and that it is so, said.
+  static home({ campaign, screen }: Town, cands: readonly Candidate[]): Turning | undefined {
     const full = this.full(campaign);
     if (!full) { return undefined; }
     const [who, where] = [full.buyer, full.at].map(id => CompanySenses.label(campaign, id));
-    const act = cands.find(c => !c.barred && this.goes(c)) ?? Homeward.toward(campaign, cands);
+    const step = cands.find(c => !c.barred && this.goes(c)) ?? Homeward.toward(campaign, cands);
+    const act = step && (Homeward.stride({ campaign, screen }, cands, step, this.way(campaign, screen.place.id)) ?? step);
     // The aim followed waits, but where it is the sale itself (OR-13478).
     const waits = Undertakings.followed(campaign)?.toward?.includes(full.buyer) ? '' : ', and your errand will wait';
     return { why: 'full', ...act ? { act } : {}, said: `You can carry no more: ${who} at ${where} buys such things${waits}.` };
