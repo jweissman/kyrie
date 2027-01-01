@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'bun:test';
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { dirname, join } from 'node:path';
-import { CreatureFacts } from '../../src/campaign/creature-facts';
+import { Relief } from '../../src/campaign/creature-sources/relief';
 import { ItemCatalog } from '../../src/item-catalog';
 
 // A remedy a placement held back will declare is said by its manifest (LazyUnit.kinds, OR-13896): whom it would relieve
@@ -13,7 +13,7 @@ class Declared {
     const texts = [...new Set(modules.map(m => dirname(join(dirname(path), m.bundle))))]
       .flatMap(dir => readdirSync(dir).filter(f => f.endsWith('.kyr')).map(f => readFileSync(join(dir, f), 'utf8')));
     const kinds = new Set(texts.flatMap(t => [...t.matchAll(/^\s*Item \w+ "[^"]*" is (\w+)/gm)].map(m => m[1]!)));
-    return [...kinds].filter(k => ItemCatalog.canon.has(k) && CreatureFacts.relief(ItemCatalog.canon, k)).sort();
+    return [...kinds].filter(k => ItemCatalog.canon.has(k) && Relief.of(ItemCatalog.canon, k)).sort();
   }
 }
 describe('the remedies of a placement held back', () => {

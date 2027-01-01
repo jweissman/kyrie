@@ -25,10 +25,10 @@ describe('a module joined, projected for what it declares', () => {
   const whole = held.whole.bind(Projection);
   beforeAll(() => {
     Projection.oracle = true;
-    CreatureFacts.project = (w, actors, store, partly) => {
-      const relieved = partly && 'relieved' in partly ? partly.relieved?.size ?? 0 : 0;
+    CreatureFacts.project = (w, actors, store, turned) => {
+      const relieved = [...turned?.values() ?? []].filter(turns => turns.has('remedy')).length;
       if (!projected.oracle) { projected.actors += actors.length - relieved; }
-      return project(w, actors, store, partly);
+      return project(w, actors, store, turned);
     };
     held.whole = (...a) => { projected.oracle = true; try { whole(...a); } finally { projected.oracle = false; } };
   });

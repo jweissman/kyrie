@@ -1,7 +1,7 @@
 import { ModuleLine, ModuleWriter, World, type Change, type Module } from 'kyr-lang';
 
 // A band as its temper is told: the kind its members are all of (none where they are of several), as the catalog names
-// its temperament; and how it is spoken of, as one, as many or as someone (CreatureFacts.tempered).
+// its temperament; and how it is spoken of, as one, as many or as someone (the Temper source).
 export interface Tempered { group: string; kind?: string; number: 'one' | 'many' | 'person' }
 // How a band meets the company, and in what words, as its creatures' projection says it (CreatureFacts).
 export class Tempers {
@@ -34,7 +34,7 @@ export class Tempers {
       { kind: 'assert' as const, call: ModuleWriter.call(name, group, is) }];
   }
   // The temperaments a module declares, and the shared words of each, by their unprefixed ids. afresh: none taken from
-  // the module it was joined from (CreatureFacts.afresh).
+  // the module it was joined from (CreatureDeclared.afresh).
   private static readonly worded = new WeakMap<Module, Map<string, string>>();
   static words(module: Module, afresh = false): Map<string, string> {
     let words = this.worded.get(module);

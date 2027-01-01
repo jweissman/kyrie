@@ -36,8 +36,15 @@ const house = (tie: string, move: string) => `
   Rule ghost_goes when ${move} and state(drawer, open) { Assert at(ghost, hall). }
   Rule heir_goes when at(heir, ?p) and state(drawer, open) { Assert at(heir, landing). }
   Goal false.`;
+// Each house started once: a lint reads it and changes nothing, and nobody reads its page.
+const started = new Map<string, Promise<Tiny>>();
+const start = (kyr: string): Promise<Tiny> => {
+  const t = started.get(kyr) ?? Tiny.start(kyr, { unread: true });
+  started.set(kyr, t);
+  return t;
+};
 const lint = async (tie: string, move: string) => {
-  const l = new CampaignLint('tiny', (await Tiny.start(house(tie, move))).session);
+  const l = new CampaignLint('tiny', (await start(house(tie, move))).session);
   l.shadows(); AuthorLint.untied(l); AuthorLint.neverThere(l);
   return l.findings.map(f => `${f.level} ${f.check}: ${f.message}`);
 };
@@ -59,7 +66,7 @@ describe('the intention lint', () => {
     expect((await lint('', 'not at(ghost, ?p)')).filter(f => f.includes('shadow'))).toEqual(['warning shadow: t: '
       + 'settled is a name of the shared rules too; in this module it is the module\'s own, t__own_settled to a spec '
       + 'or a save']);
-    const t = await Tiny.start(house('', 'not at(ghost, ?p)'));
+    const t = await start(house('', 'not at(ghost, ?p)'));
     expect(t.world.test({ kind: 'call', name: 't__own_settled', args: ['t__drawer'] }, {})).toBe(false);
     const probe = await KyrLint.campaign('test/fixtures/probes/shadow/probe.campaign.json');
     expect(probe.filter(f => f.check === 'shadow').map(f => f.message.replace(/ is .*own, /, ' → '))).toEqual([
@@ -76,7 +83,7 @@ describe('the intention lint', () => {
       AuthorLint.pitch(own);
       return own.findings.map(f => `${f.level} ${f.check}: ${f.message}`);
     };
-    const session = (await Tiny.start(house('', 'not at(ghost, ?p)'))).session;
+    const session = (await start(house('', 'not at(ghost, ?p)'))).session;
     try {
       expect(said(LintSource.blankPitch)).toEqual(['advice pitch: its pitch is still the template\'s own ("What is asked, '
         + 'and why it matters."): say in two or three sentences what is happening there and to whom']);

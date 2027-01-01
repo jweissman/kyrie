@@ -47,13 +47,10 @@ describe('the attention lenses', () => {
     const gold = lenses.flatMap(l => g.lenses[l].promoted.filter(a => a.continues).map(a => a.choice));
     expect(gold).toEqual(g.acts.filter(a => a.continues).map(a => a.choice));
   });
-  it('holds the waiting acts in the time lens, each by its own command', async () => {
+  it('hold the waiting acts in time, and are chosen without a world act: no time passes and nothing is done', async () => {
     const t = await Tiny.start(inn);
     const lens = t.glance.lenses.time, time = [...lens.promoted, ...lens.rest].map(a => a.command);
     expect(time).toEqual(expect.arrayContaining(['wait', 'wait_hour']));
-  });
-  it('is chosen without a world act: no time passes and nothing is done', async () => {
-    const t = await Tiny.start(inn);
     const before = { world: t.world, elapsed: t.campaign.readout.elapsed, done: t.campaign.history.length };
     for (const lens of lenses) { expect(t.look().glance.lenses[lens]).toBeDefined(); }
     expect({ world: t.world, elapsed: t.campaign.readout.elapsed, done: t.campaign.history.length }).toEqual(before);
@@ -118,13 +115,10 @@ const passage = `
     Change open "Lift the chest's lid" from shut to open. Change kick "Kick the chest" from shut to shut. }
   Goal false.`;
 describe('the things lens', () => {
-  it('holds what is done at a thing on a way, the thing its subject', async () => {
+  it('holds what is done at a thing on a way, the thing its subject, and reaches every act within an opener', async () => {
     const t = await Tiny.start(passage), things = t.glance.lenses.things;
     const heave = [...things.promoted, ...things.rest].find(a => /heave/.test(a.command ?? ''));
     expect(heave?.subject).toBe('t__portcullis');
-  });
-  it('reaches every act within an opener by the lens', async () => {
-    const t = await Tiny.start(passage), things = t.glance.lenses.things;
     const chest = [...things.promoted, ...things.rest].find(a => a.subject === 't__chest')!;
     expect(things.leaves?.[chest.choice]?.map(a => a.command)).toEqual(expect.arrayContaining(['change_thing(t__chest_open)',
       'change_thing(t__chest_kick)']));

@@ -360,7 +360,7 @@
     "test/small/contrast-measure.test.ts": 7,
     "test/small/conversation-consequence.test.ts": 381,
     "test/small/conversation-pressure.test.ts": 533,
-    "test/small/conversation-replies.test.ts": 1314,
+    "test/small/conversation-replies.test.ts": 402,
     "test/small/coordinates-out.test.ts": 41,
     "test/small/cord-not-given-away.test.ts": 148,
     "test/small/corpus-counts.test.ts": 57,
@@ -796,7 +796,7 @@
     "test/small/instrument-commands.test.ts": 16,
     "test/small/instruments.test.ts": 322,
     "test/small/intent-catalogue.test.ts": 10,
-    "test/small/intention-lint.test.ts": 1294,
+    "test/small/intention-lint.test.ts": 710,
     "test/small/introduced-in-play.test.ts": 1031,
     "test/small/inventory-alone.test.ts": 562,
     "test/small/inventory.test.ts": 159,
@@ -902,7 +902,7 @@
     "test/small/lens-question.test.ts": 10,
     "test/small/lens-way-out.test.ts": 121,
     "test/small/lens-words.test.ts": 45,
-    "test/small/lenses.test.ts": 1380,
+    "test/small/lenses.test.ts": 1262,
     "test/small/lesser-arcana.test.ts": 138,
     "test/small/letter-for-priestess.test.ts": 529,
     "test/small/level-earned-told.test.ts": 2,
@@ -1642,6 +1642,8 @@
     "test/small/writers.test.ts": 101,
     "test/small/yard.test.ts": 719,
     "test/small/zx-depth-said.test.ts": 9,
-    "test/small/zx-light.test.ts": 98
+    "test/small/zx-light.test.ts": 98,
+    "test/small/creature-sources.test.ts": 259,
+    "test/small/creatures-mended.test.ts": 672
   }
 }

@@ -25,7 +25,7 @@ export class FieldSpells {
     return this.shapes[field.delivery]![0];
   }
   // Project the span for known spells, including the last prepared copy as it is spent.
-  static spans(list: ArenaAbility[], known: Set<string>, member: string, level: number): Change[] {
+  static spans(list: ArenaAbility[], known: ReadonlySet<string>, member: string, level: number): Change[] {
     const changes: Change[] = [];
     for (const id of known) {
       const field = AbilityIndex.find(list, id)?.spell?.field;

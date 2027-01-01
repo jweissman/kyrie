@@ -5,7 +5,8 @@ import { CombatModel } from '../src/ui/combat-model';
 import { Battle } from '../src/arena';
 import { FieldUse } from '../src/campaign/field-use';
 import { Items } from '../src/campaign/items';
-import { CreatureFacts } from '../src/campaign/creature-facts';
+import { Relief } from '../src/campaign/creature-sources/relief';
+import { OutsideFight } from '../src/rules/outside-fight';
 import { CombatProjection } from '../src/combat-projection';
 import { CreatureStore } from '../src/creature-store';
 import { AbilityUse } from '../src/ability-use';
@@ -215,7 +216,7 @@ describe('the effects of magic on a particular weapon', () => {
       expect(tags).toContain(option);
       expect(tags).not.toContain('magic');
       expect(s.get('mage').state.ready![1]).toHaveLength(1);
-      expect(CreatureFacts.helps(lookup('align_weapon'), s.get('hero'), s.catalog)).toBeFalse();
+      expect(OutsideFight.helps(lookup('align_weapon'), s.get('hero'), s.catalog)).toBeFalse();
       const damage = (id: string, extra: string[] = []) => KindDefenses.through(content.creature(id, id, 'goblins'),
         { amount: 20, bonus: 0, type: 'slashing', tags: [...tags, ...extra] }, false).amount;
       // Devas and titans also resist two points of slashing damage.
@@ -269,7 +270,7 @@ describe('magic on a particular weapon', () => {
     const hero = restored.get('hero'), f = CombatProjection.fighter(restored.catalog, hero, 'fighters');
     expect(f.equipment.routine?.map(w => w.id)).toEqual(['talons', 'talons', 'bite']);
     expect(wield(restored).weapon.enhancement).toBeUndefined();
-    expect(CreatureFacts.helps(lookup('magic_weapon'), hero, s.catalog)).toBe(false);
+    expect(OutsideFight.helps(lookup('magic_weapon'), hero, s.catalog)).toBe(false);
     FieldUse.advance(restored, 1, []);
     FieldUse.advance(restored, 2, []);
     expect(wield(restored).weapon).toEqual(before);
@@ -399,7 +400,7 @@ describe('magic on a particular weapon', () => {
     expect(s.get('mage').state.conditions).toContainEqual(expect.objectContaining({
       id: 'mage_armored', remaining: 6, casterLevel: 1 }));
     expect(s.get('mage').state.inventory![0]!.charges).toBe(1);
-    expect(CreatureFacts.relief(ItemCatalog.canon, 'wand_of_blur')).toBeUndefined();
+    expect(Relief.of(ItemCatalog.canon, 'wand_of_blur')).toBeUndefined();
   });
 });
 

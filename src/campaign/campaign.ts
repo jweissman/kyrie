@@ -6,7 +6,7 @@ import { type Operator, KeptReading, ModuleCompiler, WorldReads, ModuleWriter, E
 import { FieldResolver } from './field-resolver'; import { Costs } from '../costs';
 import { HeadDrafts } from './head-drafts'; import type { Step } from './composing'; import type { InstalledInstance } from './installed-instance'; import type { BundleRequest } from './module-bundle'; import type { BundleSource } from './bundle-source';
 import { ModuleInstallations } from './module-installations'; import { CanonInstall } from './canon-install';
-import { CreatureFacts } from './creature-facts'; import { Progression } from './progression';
+import { CreaturePurse } from './creature-purse'; import { Progression } from './progression';
 import type { InstalledModule, CampaignActor, CampaignDefinition, CampaignInstance } from './definition';
 import { CreatureStore } from '../creature-store'; import { HeldConditions } from './held-conditions';
 import { Projection } from './projection'; import { CampaignGrounding } from './campaign-grounding';
@@ -91,7 +91,7 @@ export class Campaign implements WatchHost {
       elapsed: 0, deadline: instance.budget, outcome: 'active', ...Object.fromEntries(Object.entries(dated ?? {}).filter(([, v]) => v)) };
     // The clock reads the hour from the start: how long until dark, until first light, until the day turns.
     this.commit(this.world.apply(CampaignTick.clock(this.world, this.current)));
-    CreatureFacts.initialize(this.world, this.definition.actors, this.creatures);
+    CreaturePurse.taken(this.world, this.definition.actors, this.creatures);
     this.refresh(); CampaignTick.settle(this); this.observe(); this.updateOutcome();
   }
   // Loading is deterministic in (source, path, seed, party), so later loads fork the first, with its own kinds.
@@ -452,7 +452,7 @@ export class Campaign implements WatchHost {
   // A world committed, the gold it moved counted into and out of the purses of whoever it moved it between, and the
   // things it handed on kept as handed on (HandedOn).
   commitPaid(next: World, done: Done = {}) {
-    if (this.definition) { CreatureFacts.commitMoney(this.world, next, this.live, this.creatures); }
+    if (this.definition) { CreaturePurse.spent(this.world, next, this.live, this.creatures); }
     this.commit(HandedOn.record(this.world, next, { ...done, player: this.playerActor }));
   }
   // Experience changes what members may train; the facts must agree with the store before anything is saved.
