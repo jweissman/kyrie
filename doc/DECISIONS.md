@@ -6290,3 +6290,17 @@ to think about other ways to give character/verisimilitude". The lead's calls, w
 Trade-off: baked light is wrong as soon as a thing it was baked with is moved. So what can be moved is never baked in, and keeps its own shadow.
 
 [The ask](architecture/mission-22/beta/asks/2026-12-31-light-through-water.md). Adds to: DR-688, DR-695, DR-701. Rows: OR-14215, OR-14216, OR-14214.
+
+### DR-706 · A push is checked for what its data names as well, in a fourth job beside the three · 2027-01-01 · active
+Batch 71 gave every spell its range and landed green, and thirty specs that hold a spell's facts whole were red on main for three hours. The
+three jobs leave them out, and so did the specs nearest to the change, which were asked of the same landings afterwards and would have caught
+none. What catches them is the name: the specs that say an id the changed data says.
+
+So a fourth job runs beside the three (scripts/near-lane.ts): the specs changed, then those that name what the data changed, then the small
+ones near it that the push's budget left out, about two minutes of them. A spec that fails is run again alone, one red before the change is
+named and not counted, and what was left out for time is said. Played over batch 71 it catches 27 of the 31.
+
+What it costs: a push's check is as long as its longest job, and that may now be two minutes and not one. The owner asked for three jobs and
+about a minute (DR-521), so this is the lead's call, reported, and taken back by deleting the job.
+
+Source: the landings of 31 December 2026 (OR-14222). Amends: DR-521. Adds to: DR-412.

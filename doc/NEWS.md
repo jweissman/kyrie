@@ -458,6 +458,7 @@ All of it, batch by batch, is in [the news of r5](architecture/mission-22/beta/n
 - **X in the great hall only shows what is ready** (OR-14214): all that the effects need is made, sent and drawn out of sight while whoever walks stands
   still. What made it ahead until now had stopped the plain page itself for a second or more, some seconds after it opened. X pressed in the
   first seconds still waits two, with a stop in them.
+- **A push is checked for what it could have broken** (OR-14222, DR-706): a fourth job beside the three runs the specs that name what its data changed.
 
 ## Next to land
 
