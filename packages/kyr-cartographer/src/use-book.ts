@@ -7,7 +7,7 @@ import type { StructureLaid, StructureThing } from './structure-types';
 // against a wall; or anywhere.
 export type Setting = 'head' | 'before' | 'flank' | 'middle' | 'corners' | 'ranks' | 'rows' | 'pews' | 'walls' | 'strewn';
 // across, along: how many squares it takes, as it stands with its back to the wall; n: how many, where not as many as
-// there is room for; odds: that there are any; clear: with nothing about it but what one sits on.
+// there is room for; odds: that there are any; clear: space to sit about it, or to stand in front of it at a wall.
 export interface Piece { kind: StructureThing; how: Setting; across?: number; along?: number; n?: number; odds?: number;
   clear?: true; prop?: Prop; laid?: StructureLaid }
 type Size = readonly [least: number, most: number];

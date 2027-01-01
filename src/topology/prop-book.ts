@@ -2,10 +2,12 @@ import { PropPatterns, type Hanging, type Motif, type StructureLand, type Part, 
 import { TextHash } from 'kyr-lang';
 
 type Pair = readonly [string, string];
-interface Ask extends Omit<Piece, 'prop'> { pick: string; after: number }
+interface Ask extends Omit<Piece, 'prop' | 'kind'> { pick: string; kind?: Piece['kind']; after: number }
+interface FixtureCycle { kinds: readonly Piece['kind'][]; across: number; along: number }
 export interface PropTable {
   classes: Record<string, Pair>;
   professions: Record<string, Pair>; ancestries: Record<string, Pair>; patterns: Recipes;
+  fixtureCycles: Record<string, FixtureCycle>;
   cycles: Record<string, readonly string[]>; rooms: Record<string, readonly Ask[]>;
 }
 
@@ -22,7 +24,7 @@ export class PropBook {
     this.cycles = { ...table.cycles, professions: tools.map(([id]) => id), ancestries: panels.map(([id]) => id) };
     this.patterns = new PropPatterns({ ...table.patterns, ...Object.fromEntries([...tools, ...panels]) });
   }
-  private choose(key: string, cycle: readonly string[]): string {
+  private choose<T extends string>(key: string, cycle: readonly T[]): T {
     return cycle[parseInt(TextHash.of(key), 36) % cycle.length]!;
   }
   hanging(role: string, key: string, land: StructureLand): Hanging | undefined {
@@ -53,8 +55,15 @@ export class PropBook {
       }
     }
     for (const { pick, after, ...piece } of [...asks].sort((a, b) => b.after - a.after)) {
+      const fittings = this.table.fixtureCycles[pick];
+      if (fittings) {
+        const { kinds, across, along } = fittings;
+        out.splice(after, 0, { ...piece, kind: this.choose(`${key} ${pick}`, kinds), across, along });
+        continue;
+      }
+      if (!piece.kind) { throw new Error(`Missing kind for ${pick} in ${role}`); }
       const cycle = this.cycles[pick], name = cycle ? this.choose(`${key} ${pick}`, cycle) : pick;
-      out.splice(after, 0, { ...piece, prop: this.patterns.of(name) });
+      out.splice(after, 0, { ...piece, kind: piece.kind, prop: this.patterns.of(name) });
     }
     return out;
   }

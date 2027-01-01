@@ -5819,6 +5819,10 @@ In the [inventory](architecture/mission-22/beta/asks/2027-01-01-prop-inventory.m
 by use and subject. Count kinds and placements separately in [the comparison](design/2027-01-01-prop-inventory.md).
 A whole profession's worth of tools can dress a single bench. The inventory gives no new power to a fitting.
 
+For the [next cycles](architecture/mission-22/beta/asks/2027-01-01-stalls-and-baths.md) a room can
+ask for any one of several whole fittings that take the same space. The chosen kind goes on the plan.
+At a wall the builder may leave the front clear. A market counter costs the room an extra row of floor.
+
 ### DR-688 · An effect is a substance in a shape through its moments, and the braziers burn first · 2026-12-31 · active
 
 The owner, 31 December: "take what we have of the embers and start designing a simple pattern language for expressing different

@@ -14,6 +14,8 @@ export class PlanSolids {
   static readonly margin = 0.08;
   static readonly high: Partial<Record<StructureThing, number>> = { pillar: 0.75, tomb: 0.35, bier: 0.2, altar: 0.45,
     statue: 0.8, brazier: 0.4, bench: 0.15, pew: 0.4, table: 0.3, stool: 0.2, bed: 0.175, shelf: 0.7, crate: 0.4,
+    fruitstall: 1.7, silkstall: 1.7, spicestall: 1.7, balance: 1.34, spinningwheel: 1.3, windlass: 0.97,
+    settle: 1, daybed: 0.78, foldingbench: 0.44, cedartub: 0.68, laver: 0.96, ewer: 1.28,
     chair: 0.72, armour: 1.35, wayside: 0.6,
     barrel: 0.45, urn: 0.3, fire: 0.05, throne: 0.5, rack: 0.55, anvil: 0.3, hearth: 0.6, chest: 0.35, spike: 0.55,
     mushroom: 0.15, piano: 0.5, billiard: 0.5, sofa: 0.4, greatbed: 0.45, plant: 0.4, cypress: 1.2, tree: 1.2,
@@ -30,6 +32,9 @@ export class PlanSolids {
     tomb: [0.15, 0.125, 0.15, 0.125], bier: [0.1, 0.1, 0.1, 0.1], altar: [0.1, 0.15, 0.1, 0.15],
     bench: [0.1, 0.33, 0.1, 0.33], pew: [0.06, 0.24, 0.06, 0.24], table: [0.15, 0.1, 0.15, 0.1],
     chair: [0.17, 0.16, 0.17, 0.16], armour: [0.1, 0.19, 0.1, 0.19],
+    balance: [0.12, 0.16, 0.12, 0.16], spinningwheel: [0.1, 0.17, 0.1, 0.17], windlass: [0.24, 0.1, 0.1, 0.1],
+    settle: [0.14, 0.12, 0.14, 0.14], daybed: [0.1, 0.12, 0.16, 0.1], foldingbench: [0.14, 0.13, 0.14, 0.13],
+    ewer: [0.16, 0.49, 0.16, 0.49], laver: [0.24, 0.24, 0.24, 0.24],
     bed: [0.175, 0.1, 0.175, 0.1],
     shelf: [0.1, 0.1, 0.1, 0.5], crate: [0.175, 0.175, 0.175, 0.175], rack: [0.1, 0.1, 0.1, 0.6],
     anvil: [0.1, 0.35, 0.1, 0.35], hearth: [0.1, 0.1, 0.1, 0.35], chest: [0.1, 0.225, 0.1, 0.225],
@@ -39,8 +44,8 @@ export class PlanSolids {
   // Of what is round, how far it reaches from its middle, its plinth with it.
   private static readonly round: Partial<Record<StructureThing, number>> = { pillar: 0.38, statue: 0.38, barrel: 0.3,
     brazier: 0.28, stool: 0.19, urn: 0.23, plant: 0.3, cypress: 0.3, tree: 0.3, fir: 0.3, palm: 0.3,
-    font: 0.37, sundial: 0.39, skep: 0.38, gem: 0.44, candlestand: 0.22, oillamp: 0.26, litlamp: 0.26,
-    jar: 0.34 };
+    jar: 0.34,
+    cedartub: 0.82, font: 0.37, sundial: 0.39, skep: 0.38, gem: 0.44, candlestand: 0.22, oillamp: 0.26, litlamp: 0.26 };
   static is(kind: StructureThing): boolean { return this.round[kind] !== undefined || kind === 'greatfire' || kind === 'basin'; }
   // What is not told of leaves a little all round it.
   private static readonly little = [0.1, 0.1, 0.1, 0.1] as const;

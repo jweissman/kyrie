@@ -1852,6 +1852,16 @@ Feature: Dungeons and sites
     In: windows in working rooms
     Test: lets light between the slats and through the stars of the pierced screen
 
+  Scenario: The market, machinery, seats and baths can be picked by cycle and turned with the room
+    Spec: test/structures-drawn.test.ts
+    In: furnishing a room
+    Test: chooses a solid fitting from every cycle at its own size and draws it from each side
+
+  Scenario: The court has room to stand at a market counter
+    Spec: test/structures-drawn.test.ts
+    In: furnishing a room
+    Test: leaves a strip of floor for customers even after the court is furnished
+
   Scenario: A builder can choose a fitting by its use, subject and room
     Spec: test/structures-drawn.test.ts
     In: a builder choosing a map prop

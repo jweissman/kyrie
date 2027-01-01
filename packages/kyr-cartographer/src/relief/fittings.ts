@@ -1,4 +1,8 @@
 import type { StructureThing } from '../structure-types';
+import { Bathing } from './bathing';
+import { Machinery } from './machinery';
+import { Market } from './market';
+import { Rest } from './rest';
 import type { Colour, ProfileDepth } from './brush';
 import { StillLife } from './still-life';
 import type { Placed, ThingBrush } from './thing-brush';
@@ -22,6 +26,18 @@ export class Fittings extends Workshop {
     'quintain', 'shields', 'kneadingboard', 'washstand', 'herbbed', 'dryingrack', 'alembic', 'phials',
     'pew', 'lectern', 'writingdesk', 'sundial', 'font', 'vestments', 'anvil'] as const;
   static paint(kind: StructureThing, it: Placed, by: ThingBrush): boolean {
+    if (kind === 'fruitstall' || kind === 'silkstall' || kind === 'spicestall') {
+      new Market(it, by).paint(kind); return true;
+    }
+    if (kind === 'balance' || kind === 'spinningwheel' || kind === 'windlass') {
+      new Machinery(it, by).paint(kind); return true;
+    }
+    if (kind === 'settle' || kind === 'daybed' || kind === 'foldingbench') {
+      new Rest(it, by).paint(kind); return true;
+    }
+    if (kind === 'cedartub' || kind === 'laver' || kind === 'ewer') {
+      new Bathing(it, by).paint(kind); return true;
+    }
     const piece = this.pieces.find(p => p === kind);
     if (!piece) { return false; }
     const f = new Fittings(it, by);

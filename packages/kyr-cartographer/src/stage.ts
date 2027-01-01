@@ -150,7 +150,7 @@ export class Stage {
     return out;
   }
   // One thing after another, here and there.
-  private about({ kind, how, across = 1, along = 1, n = 1 }: Piece): void {
+  private about({ kind, how, across = 1, along = 1, n = 1, clear }: Piece): void {
     for (let i = 0; i < n; i++) {
       const spots = this.room.squares.flatMap(s => this.lying(s, how === 'walls', [across, along]))
         .filter(b => this.empty(b.at) && this.spare(kind, b.at));
@@ -159,13 +159,20 @@ export class Stage {
       const close = kind === 'chair' ? near.filter(b => this.towardTable(b.at) !== undefined) : [];
       const order = (close.length ? close : near.length ? near : spots).map(b => ({ b, by: this.chance.of(`${this.room.id} ${kind} ${i} ${this.ground.told(this.ground.square(b.at[0], b.at[1]))} ${b.facing}`) }))
         .sort((p, q) => p.by - q.by);
-      const free = order.find(({ b }) => PlanSolids.fits(this.line, { kind, ...b }) && this.passes([b.at]));
+      const free = order.find(({ b }) => PlanSolids.fits(this.line, { kind, ...b })
+        && (!clear || this.empty(this.front(b.at, b.facing))) && this.passes([b.at]));
       if (free) {
         const { at, facing } = free.b;
         const to = kind === 'chair' ? this.towardTable(at) : undefined;
         this.put(kind, at, to ?? facing);
+        if (clear) { this.hold(this.squares(this.front(at, facing))); }
       }
     }
+  }
+  // Leave a strip for customers along the counter, including when later pieces are put against the wall.
+  private front([x, y, w, h]: Box, side: Side): Box {
+    if (side % 2) { return [x, side === 1 ? y + h : y - 1, w, 1]; }
+    return [side === 0 ? x + w : x - 1, y, 1, h];
   }
   private towardTable([x, y]: Box): Side | undefined {
     const table = this.fixtures.find(f => f.kind === 'table' || f.kind === 'writingdesk');

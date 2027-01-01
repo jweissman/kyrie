@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'bun:test';
 import { readdirSync, readFileSync } from 'node:fs';
-import { PlanWalls, PlanKnown, PlanTurn, PropPatterns, PlanChecks, PlanRelief, PlanWalked, StructurePlan,
+import { PlanSolids, PlanWalls, PlanKnown, PlanTurn, PropPatterns, PlanChecks, PlanRelief, PlanWalked, StructurePlan,
   StructureWalked, StructureStood, type Structure, type StructureThing } from 'kyr-cartographer';
 import { classes } from '../data/catalog/classes.json';
 import { professions } from '../data/catalog/professions.json';
@@ -353,6 +353,51 @@ describe('furnishing a room', () => {
         expect(height(6, 9)).toBeGreaterThan(0);
         expect(height(33, 9)).toBeGreaterThan(0);
       } else { expect(height(20, 9)).toBeGreaterThan(0); }
+    }
+  });
+  it('chooses a solid fitting from every cycle at its own size and draws it from each side', () => {
+    const items = Inventory.all(), plan = StructurePlan.of(stood('shop'));
+    const [x, y] = plan.rooms[0]!.at, seen = new Set<number | bigint>();
+    const rolesByCycle = [['stalls', 'ward'], ['seats', 'solar'], ['machines', 'shop'], ['baths', 'prior']] as const;
+    for (const [name, role] of rolesByCycle) {
+      const { kinds, across, along } = table.fixtureCycles[name]!;
+      const chosen = new Set<StructureThing>();
+      for (let seed = 0; seed < 32; seed++) {
+        const pieces = book.pieces(role, [], String(seed));
+        const pick = pieces.find(p => kinds.includes(p.kind))!;
+        expect(pick).toMatchObject({ across, along });
+        chosen.add(pick.kind);
+      }
+      expect(chosen).toEqual(new Set(kinds));
+      for (const kind of kinds) {
+        const item = items.find(i => i.id === kind && i.group === 'fixture');
+        expect(item).toMatchObject({ cycle: name, size: [across, along] });
+        const at = [x + 2, y + 1, across, along] as const;
+        let sample: typeof plan = { ...plan, fixtures: [{ kind, at, facing: 1 as const, room: 'one' }] };
+        for (let i = 0; i < 4; i++) {
+          expect(PlanSolids.of(sample)).toHaveLength(1);
+          const pic = new PlanRelief(sample, 10).picture('one');
+          if (i === 0) { seen.add(Bun.hash(pic.rgba)); }
+          sample = PlanTurn.of(sample);
+        }
+      }
+    }
+    expect(seen.size).toBe(Object.values(table.fixtureCycles).flatMap(c => c.kinds).length);
+  });
+  it('leaves a strip of floor for customers even after the court is furnished', () => {
+    const stalls = table.fixtureCycles.stalls!.kinds;
+    for (const key of ['market', 'gates', 'wares', 'fair']) {
+      let plan = StructurePlan.of(stood('ward', 'forest', key));
+      for (let i = 0; i < 4; i++) {
+        const stall = plan.fixtures.find(f => stalls.includes(f.kind))!;
+        if (stall.facing === 1) {
+          const [x, y, w, h] = stall.at;
+          expect([w, h]).toEqual([3, 2]);
+          expect(plan.fixtures.some(({ at: [a, b, u, v] }) =>
+            a < x + w && a + u > x && b <= y + h && b + v > y + h)).toBe(false);
+        }
+        plan = PlanTurn.of(plan);
+      }
     }
   });
   it('keeps a reading table among the shelves with the chairs facing its edges', () => {

@@ -1116,6 +1116,12 @@ inside a recipe. A cut needs a fixture with a position and facing. A hanging nee
 For new kinds, give the fitting a subject in `scripts/props/tags.ts`. This is a builder's search aid.
 The world determines the actions available to the player.
 
+To choose a whole fitting, use a list in `fixtureCycles` in `prop-patterns.json`. The list gives
+the kinds and their common footprint. For example, add `{"pick":"stalls","how":"walls","after":1,"clear":true}`
+to a court in `rooms`. This tries a stall after the first piece. At a wall, `clear` keeps the strip in front
+free for customers. Use `machines`, `seats` or `baths` the same way. To specify the exact model, copy
+its `stands.json` entry from the inventory. A fixed structure takes the kind, position, size and facing directly.
+
 ### Composing a map prop
 
 Write a named pattern in `data/generation/prop-patterns.json`. A part is a motif from

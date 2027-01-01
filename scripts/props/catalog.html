@@ -39,7 +39,7 @@ th small{display:none}th,td button{font-size:13px}td,th{padding:2px}#filters{gap
 Use the sample filter to look for alternatives. A zero opens the unused fittings for that role.</p>
 <div class="scroll"><table><thead id="head"></thead><tbody id="places"></tbody></table></div>
 <small>Each kind counts once per sample under its primary use. The palace is a reference plan. The city is a snapshot of one market and gatehouse pair. Wall treatments, patterns and small drawings are outside this count.</small>
-<p id="advice" style="margin:10px 0 0">Start with the city market. Twenty of its 31 fittings are braziers. Try a weighing bench, a stall with an awning and a public seat. The manor already has the models for a working kitchen and stillroom. Search for <b>breadoven</b>, <b>kneadingboard</b> and <b>alembic</b>.</p>
+<p id="advice" style="margin:10px 0 0">Choose <b>Fixture cycles</b> to see the stalls, machines, seats and baths. Select any card to copy a piece or add it to the shortlist. Room requests include every possible choice of a cycle.</p>
 </details>
 <main>
 <nav id="filters" aria-label="Primary use"></nav>
@@ -72,7 +72,7 @@ function distinct(values){return [...new Set(values)].sort()}
 function label(r){return r.id.replace(/^(profession|ancestry)\//,'').replace(/[-_]/g,' ')}
 function count(r,i){return r.group==='fixture'?samples[i].cells[r.use].kinds[r.id]||0:0}
 function init(){
- option('group','','All collections');Object.entries(groups).forEach(([k,v])=>option('group',k,v));
+ option('group','','All collections');option('group','cycles','Fixture cycles');Object.entries(groups).forEach(([k,v])=>option('group',k,v));
  option('theme','','All themes');distinct(items.map(r=>r.subject)).forEach(k=>option('theme',k,k));
  option('room','','All rooms');distinct(items.flatMap(r=>r.rooms)).forEach(k=>option('room',k,k));
  option('sample','','All entries');option('sample','unused','Absent from all four');
@@ -97,7 +97,8 @@ function clear(){pinned=false;use='';for(const k of ['q','group','theme','room',
 function matches(r,i,terms){
  if(pinned&&!saved.has(i)||use&&use!==r.use)return false;
  const g=el('group').value,t=el('theme').value,room=el('room').value,s=el('sample').value;
- if(g&&r.group!==g||t&&r.subject!==t||room&&!r.rooms.includes(room))return false;
+ if(g==='cycles'?r.group!=='fixture'||!r.cycle:g&&r.group!==g)return false;
+ if(t&&r.subject!==t||room&&!r.rooms.includes(room))return false;
  if(s){
    if(r.group!=='fixture')return false;
    if(s==='unused'?samples.some((_,idx)=>count(r,idx)):!!count(r,+s.slice(-1))!==s.startsWith('in'))return false;
@@ -148,6 +149,6 @@ el('reset').onclick=()=>{clear();refresh()};el('more').onclick=more;
 for(const k of ['q','theme','room'])el(k).oninput=refresh;
 el('sample').onchange=()=>{el('group').value=el('sample').value?'fixture':'';refresh()};
 el('group').onchange=()=>{if(el('group').value!=='fixture')el('sample').value='';refresh()};
-init();refresh();
+init();if(location.hash==='#cycles')el('group').value='cycles';refresh();
 </script>
 </body></html>

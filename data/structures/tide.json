@@ -107,6 +107,8 @@
   {"kind": "pillar", "at": [26, 32, 1, 1], "facing": 1, "room": "hall"},
   {"kind": "pillar", "at": [29, 33, 1, 1], "facing": 1, "room": "hall"},
   {"kind": "rock", "at": [36, 33, 1, 1], "facing": 1},
+  {"kind": "windlass", "at": [59, 37, 2, 1], "facing": 1, "room": "boathouse"},
+  {"kind": "laver", "at": [44, 37, 2, 2], "facing": 1, "room": "washing"},
   {"kind": "statue", "at": [45, 34, 1, 1], "facing": 1, "room": "washing"},
   {"kind": "altar", "at": [26, 34, 2, 1], "facing": 1, "room": "hall"},
   {"kind": "rubble", "at": [24, 34, 1, 1], "facing": 1, "room": "hall"},

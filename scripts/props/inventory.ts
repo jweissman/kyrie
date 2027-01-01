@@ -54,12 +54,22 @@ export class Inventory {
   private static basic(kind: StructureThing, subject: Subject, laid?: StructureLaid): Item {
     const asks = Object.entries(this.roles).flatMap(([room, role]) =>
       role.pieces.filter(p => p.kind === kind && (!laid || p.laid === laid)).map(piece => ({ room, piece })));
+    const cycle = Object.keys(this.table.fixtureCycles).find(k => this.table.fixtureCycles[k]!.kinds.includes(kind));
+    const set = cycle && this.table.fixtureCycles[cycle];
+    const rooms = asks.map(a => a.room);
+    let clear = false;
+    if (cycle) {
+      for (const [room, picks] of Object.entries(this.table.rooms)) {
+        const pick = picks.find(p => p.pick === cycle);
+        if (pick) { rooms.push(room); clear ||= !!pick.clear; }
+      }
+    }
     const piece = asks[0]?.piece;
     const size: Point = laid ? kind === 'shelf' ? [2, 1] : [5, 2] :
-      sizes[kind] ?? [piece?.across ?? 1, piece?.along ?? 1];
+      set ? [set.across, set.along] : sizes[kind] ?? [piece?.across ?? 1, piece?.along ?? 1];
     return { ...this.entry(laid ?? kind, laid ? 'setting' : 'fixture', subject), kind, size,
-      rooms: [...new Set(asks.map(a => a.room))], value: { kind, how: piece?.how ?? 'walls', across: size[0],
-        along: size[1], ...laid && { laid } } };
+      cycle, rooms: [...new Set(rooms)], value: { kind, how: piece?.how ?? 'walls', across: size[0],
+        along: size[1], ...clear && { clear }, ...laid && { laid } } };
   }
   private static pairs(group: 'ancestry' | 'profession'): Item[] {
     const panel = group === 'ancestry', cycle = panel ? 'ancestries' : 'professions';
