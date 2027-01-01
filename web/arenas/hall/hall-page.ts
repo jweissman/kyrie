@@ -52,9 +52,11 @@ export class HallPage {
   private static plain(this: void): ArenaPainter { return new ArenaPlain(); }
   private taken({ canvas }: ArenaPainter): void { this.box.prepend(canvas); }
   private static async waits(this: void): Promise<void> { await new Promise(done => { setTimeout(done, 4); }); }
-  // Every effect on, or off again, once all that it needs is ready; the play goes on meanwhile.
+  // Every effect on, or off again, once it can be drawn at all, the rest of it coming in as it is made; the play goes
+  // on meanwhile.
   private async turned(): Promise<void> {
-    await this.painters.ready({ arena: this.scene.arena, canvas: this.page.dots }, HallPage.waits);
+    await this.painters.ready({ arena: this.scene.arena, canvas: this.page.dots }, HallPage.waits,
+      () => false);
     this.painters.turned();
   }
   private square(view: Point): Point { return this.lens.square(view); }

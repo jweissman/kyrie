@@ -51,9 +51,11 @@ void main() {
 // tremble aside of all these. It is laid over the bed, which is seen through it, and least where something is in it.
 // about: the middle of the pool and half its size. how: seconds, how strong. piers: the middle, half the width and the
 // foot of each. eye: who looks at it, as a place on the floor. fires: where, and how bright. All of it is in squares of
-// the floor.
-export const water = `${still}
-uniform vec4 colours[4], about, how, glow, eye, piers[6], fires[6];
+// the floor. most: how many pillars and fires it is made for; a card is the longer over it the more they are.
+export class WaterShader {
+  static of(most: number): string {
+    return `${still}
+uniform vec4 colours[4], about, how, glow, eye, piers[${most}], fires[${most}];
 void main() {
   float t = how.x; vec2 out_ = (at - about.xy) / about.zw; vec3 stir = stirred(at, t);
   float lean = stir.x, crest = stir.z;
@@ -62,7 +64,7 @@ void main() {
   float much = mix(0.52, 0.34, smoothstep(0.0, 0.6, near));
   // What stands beyond is broken by level strokes, the more the further from its foot, as a fire is.
   float level = noise(vec2(at.x * 0.5 + 7.0, at.y * 2.9 - t * 0.22)) + 0.6 * noise(vec2(at.x * 1.1, at.y * 6.7 + t * 0.3));
-  for (int i = 0; i < 6; i++) {
+  for (int i = 0; i < ${most}; i++) {
     vec4 pier = piers[i]; if (pier.y <= 0.0) { continue; }
     float up = at.y - pier.z, soft = 0.05 + 0.009 * up, aside = (x - pier.x + level * (0.12 + 0.03 * up)) / pier.y;
     float in_ = smoothstep(1.0 + 2.0 * soft, 1.0 - 2.0 * soft, abs(aside)) * (1.0 - 0.9 * smoothstep(0.02, 0.72, near));
@@ -73,7 +75,7 @@ void main() {
   colour *= much;
   vec3 more = vec3(0.0);
   // What lies between a fire and the eye throws the fire to it, in level strokes, the more the nearer the fire.
-  for (int i = 0; i < 6; i++) {
+  for (int i = 0; i < ${most}; i++) {
     vec4 fire = fires[i]; if (fire.w <= 0.0) { continue; }
     vec2 way = eye.xy - fire.xy, off = at - fire.xy; float long_ = length(way); way /= long_;
     float on = dot(off, way), aside = off.x * way.y - off.y * way.x + 0.6 * lean, s = on / long_;
@@ -90,3 +92,5 @@ void main() {
   more = more / (1.0 + more);
   gl_FragColor = vec4(colour + more * (1.0 - colour), max(much, max(more.r, max(more.g, more.b)))) * how.y;
 }`;
+  }
+}

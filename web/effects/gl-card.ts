@@ -1,11 +1,13 @@
 import type { Box, Rgb } from './effect-types';
+import { Grain } from './grain';
 import { HallClock } from './hall-clock';
 
 // Corners told once and kept by the card, to be drawn as often as is wanted.
 export interface Kept { buffer: WebGLBuffer; long: number }
 // known: that it has been asked whether it was made, which the page stands still for until it is.
 // told: what each of its values was last, and the number each picture of it goes by, which it keeps.
-interface Program { made: WebGLProgram; at: Map<string, WebGLUniformLocation | null>; known: boolean;
+// wavers: whether it reads the picture of noise.
+interface Program { made: WebGLProgram; at: Map<string, WebGLUniformLocation | null>; known: boolean; wavers: boolean;
   told: Map<string, Values | number> }
 type Values = readonly number[] | Float32Array;
 // A picture that is drawn on and then read from: the light of the floor, or mist, at a part of the canvas's size.
@@ -41,6 +43,7 @@ export class GlCard {
   use(source: string, values: Readonly<Record<string, Values>>,
     pictures: Readonly<Record<string, WebGLTexture>> = {}, corners = this.corners): void {
     const { gl } = this, program = this.program(source, corners);
+    if (program.wavers) { this.grain ??= this.grained(Grain.of(this)); }
     gl.useProgram(program.made);
     for (const name in values) {
       const all = values[name]!;
@@ -55,6 +58,16 @@ export class GlCard {
     }
     gl.activeTexture(gl.TEXTURE0);
   }
+  // The picture of noise, always at hand under a number of its own, the last that every card has.
+  private grain?: WebGLTexture;
+  private static readonly unit = 15;
+  private grained(grain: WebGLTexture): WebGLTexture {
+    const { gl } = this;
+    gl.activeTexture(gl.TEXTURE0 + GlCard.unit);
+    gl.bindTexture(gl.TEXTURE_2D, grain);
+    gl.activeTexture(gl.TEXTURE0);
+    return grain;
+  }
   private from(buffer: WebGLBuffer): void {
     const { gl, each } = this;
     gl.bindBuffer(gl.ARRAY_BUFFER, buffer);
@@ -64,6 +77,7 @@ export class GlCard {
   back(): void {
     this.gl.bindBuffer(this.gl.ARRAY_BUFFER, this.told);
     this.gl.pixelStorei(this.gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, true);
+    if (this.grain) { this.grained(this.grain); }
   }
   keep(corners: readonly number[]): Kept {
     const { gl, each, told } = this, buffer = gl.createBuffer()!;
@@ -159,27 +173,41 @@ export class GlCard {
     if (!program.known) { this.linked(program); }
     return program;
   }
-  // Programs made before any picture wants them, one at a time, while the page goes on; and each used once, for a card
-  // does the last of its making at its first use. wait: until the page has had its turn.
-  async ahead(all: readonly Shaders[], wait: () => Promise<unknown>): Promise<void> {
-    const { gl } = this, asked = gl.getExtension('KHR_parallel_shader_compile') as
-      { COMPLETION_STATUS_KHR: number } | null, blank = this.picture(new Uint8Array(1), [1, 1]);
-    for (const { source, corners = this.corners } of all) {
-      const program = this.begun(source, corners);
-      if (program.known) { continue; }
-      do { await wait(); } while (asked && !program.known && !gl.isContextLost()
-        && !gl.getProgramParameter(program.made, asked.COMPLETION_STATUS_KHR));
-      if (gl.isContextLost()) { return; }
-      this.use(source, {}, { blank }, corners);
-      this.draw(new Float32Array(12 * this.each.length));
-    }
-    gl.deleteTexture(blank);
+  // Whether it has a program, made and used already.
+  has({ source, corners = this.corners }: Shaders): boolean {
+    return !!this.programs.get(corners)?.get(source)?.known;
   }
+  // A program before any picture wants it, a step at a time: asked for; and then, once the card has it, used, since a
+  // card does the last of its making at its first use. Nothing more is asked of a card that is still at the last, or
+  // they would all be one long stop. Whether there is no more to do.
+  made({ source, corners = this.corners }: Shaders): boolean {
+    const { gl } = this, had = this.programs.get(corners)?.has(source), program = this.begun(source, corners);
+    if (program.known || gl.isContextLost()) { return true; }
+    if (had && this.busy) { return false; }
+    this.asks ??= gl.getExtension('KHR_parallel_shader_compile') as { COMPLETION_STATUS_KHR: number } | null;
+    if (!had || (this.asks && !gl.getProgramParameter(program.made, this.asks.COMPLETION_STATUS_KHR))) { return false; }
+    this.blank ??= this.picture(new Uint8Array(1), [1, 1]);
+    this.use(source, {}, { blank: this.blank }, corners);
+    this.draw(new Float32Array(12 * this.each.length));
+    this.last = gl.fenceSync(gl.SYNC_GPU_COMMANDS_COMPLETE, 0);
+    gl.flush();
+    return true;
+  }
+  // Until the card has come to the end of what was last made.
+  private get busy(): boolean {
+    const { gl, last } = this;
+    if (last && gl.getSyncParameter(last, gl.SYNC_STATUS) !== gl.SIGNALED) { return true; }
+    if (last) { gl.deleteSync(last); this.last = null; }
+    return false;
+  }
+  private last: WebGLSync | null = null;
+  private asks?: { COMPLETION_STATUS_KHR: number } | null;
+  private blank?: WebGLTexture;
   private begun(source: string, corners: string): Program {
     const by = this.programs.get(corners) ?? new Map<string, Program>(), has = by.get(source);
     if (has) { return has; }
     const program = { made: this.compiled(source, corners), at: new Map<string, null>(), known: false,
-      told: new Map<string, number>() };
+      wavers: source.includes('sampler2D noises;'),      told: new Map<string, number>() };
     by.set(source, program);
     this.programs.set(corners, by);
     return program;
@@ -202,5 +230,8 @@ export class GlCard {
       throw new Error(`The shader of the floor: ${said.join(' ')}`);
     }
     program.known = true;
+    if (!program.wavers) { return; }
+    gl.useProgram(made);
+    gl.uniform1i(this.at(program, 'noises'), GlCard.unit);
   }
 }

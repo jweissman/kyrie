@@ -1,9 +1,9 @@
 import type { Box, Point, View } from './effect-types';
-import { GlCard, type Kept } from './gl-card';
+import { GlCard, type Kept, type Shaders } from './gl-card';
 import { lying } from './hall-shader';
 import { type Pool, Pools, type Ring } from './pools';
 import { substances } from './substances';
-import { bed, water } from './water-shader';
+import { bed, WaterShader } from './water-shader';
 
 // What stands beyond a pool and is seen in it: the middle of each pillar, half its width and the foot of its near side;
 // and each fire, where it is and how bright.
@@ -13,9 +13,10 @@ export interface Surface {
   pool: Pool; within: readonly Point[]; beyond: Beyond; rings: readonly Ring[]; seconds: number;
 }
 
-// What of a pool is always the same: as much of it as is seen, which the card keeps; its box; and what its shader is
-// told of it.
-interface Told { within: Kept; box: Box; about: readonly number[]; piers: readonly number[]; fires: readonly number[] }
+// What of a pool is always the same: the program that draws it; as much of it as is seen, which the card keeps; its
+// box; and what its shader is told of it.
+interface Told { by: string; within: Kept; box: Box; about: readonly number[]; piers: readonly number[];
+  fires: readonly number[] }
 
 // Draws the surface of still water, by the light that lies on the floor.
 export class PoolPainter {
@@ -32,7 +33,8 @@ export class PoolPainter {
   // field: the light; deep: how far from the eye it is, which is the floor's.
   draw(surface: Surface, field: WebGLTexture, { view, deep }: { view: View; deep: number }): void {
     const { card, net } = this, { strong, grain } = substances.water!, { colours, glow, sky, lit } = PoolPainter;
-    const { within, box, about, piers, fires } = this.known(surface, deep), when = surface.seconds * grain.speed % 6400;
+    const { by, within, box, about, piers, fires } = this.known(surface, deep);
+    const when = surface.seconds * grain.speed % 6400;
     const { x, y, scale, wide, tall } = view, same = { about, rings: PoolPainter.round(surface),
       seen: [scale / wide, -scale / tall, x / wide, 1 - y / tall],
       onto: [2 * scale / wide, -2 * scale / tall, 2 * x / wide - 1, 1 - 2 * y / tall] };
@@ -42,9 +44,18 @@ export class PoolPainter {
       card.again(within);
       card.clock.at('water');
     }
-    card.use(water, { ...same, colours, glow, piers, fires, eye: PoolPainter.eye(view, box),
+    card.use(by, { ...same, colours, glow, piers, fires, eye: PoolPainter.eye(view, box),
       how: [when, strong, 0, 0] }, { field }, lying);
     card.again(within);
+  }
+  // All that it needs for the surface of so many pools, and for the bed of any.
+  static surfaces(all: readonly Beyond[]): Shaders[] {
+    return [...new Set(all.map(b => WaterShader.of(PoolPainter.most(b))))].map(source => ({ source, corners: lying }));
+  }
+  static readonly bed: Shaders = { source: bed, corners: lying };
+  // How many pillars, or fires, the program of a pool is made for: two, four or six.
+  private static most({ piers, fires }: Beyond): number {
+    return Math.min(6, Math.max(2, 2 * Math.ceil(Math.max(piers.length, fires.length) / 2)));
   }
   private static round({ rings, seconds }: Surface): readonly number[] {
     const { rows, unmoved } = PoolPainter;
@@ -54,7 +65,8 @@ export class PoolPainter {
     const known = this.told.get(pool);
     if (known) { return known; }
     const box = Pools.box(pool), [left, top, right, foot] = box, { rows } = PoolPainter;
-    const told = { box, piers: rows(beyond.piers, 6), fires: rows(beyond.fires, 6),
+    const most = PoolPainter.most(beyond);
+    const told = { by: WaterShader.of(most), box, piers: rows(beyond.piers, most), fires: rows(beyond.fires, most),
       about: [(left + right) / 2, (top + foot) / 2, (right - left) / 2, (foot - top) / 2],
       within: this.card.keep(within.flatMap(([a, b]) => [a, b, 0, deep, ...Array<number>(16).fill(0)])) };
     this.told.set(pool, told);
