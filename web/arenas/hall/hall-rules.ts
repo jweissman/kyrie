@@ -1,5 +1,6 @@
 import type { PackAsked } from '../../../src/presentation/pack-told';
 import { HallClock } from '../../../src/survival/hall-clock';
+import type { Kept } from '../../../src/survival/hall-kept';
 import type { Hand, Place, Standing } from '../../../src/survival/hall-types';
 import type { Floor } from './hall-room';
 import type { Said, Told, Trod } from './hall-told';
@@ -28,10 +29,10 @@ export class HallRules {
     far.onmessage = this.said.bind(this);
     this.opens(key, floor);
   }
-  // A run begun, by its key.
-  opens(key: string, floor?: Floor): void {
+  // A run begun, by its key; or taken up from where another stood.
+  opens(key: string, floor?: Floor, from?: Kept): void {
     [this.you, this.heard, this.hand, this.was] = [undefined, [], {}, undefined];
-    this.far?.postMessage({ key, ...floor && { floor } });
+    this.far?.postMessage({ key, ...floor && { floor }, ...from && { from } });
   }
   private stopped({ message }: { message: string }): void {
     console.error('The rules of the hall have stopped', message);
