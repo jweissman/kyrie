@@ -110,6 +110,11 @@ describe('a crowd that is deceived', () => {
       expect([kind, Images.of(all, 'shivers').length > 2]).toEqual([kind, true]);
     }
   });
+  test('of those who stand about one and bite by turns, each has its turn, and not the same few', () => {
+    const fight = Images.fight('rat', 6, { far: 1.1 });
+    fight.slots.holds([]);
+    expect(new Set(Images.of(Images.on(fight, 9), 'crouches').map(c => c.who)).size).toBe(6);
+  });
   test('the images stand off on every side and go as whoever plays goes', () => {
     const fight = Images.fight('rat', 1, { far: 30 }), off = (at: Place): Place[] => Images.seen(fight)
       .map(l => [l.at[0] - at[0], l.at[1] - at[1]]);
