@@ -94,7 +94,8 @@ describe('asking after a healer', () => {
     expect(Village.asked(t)).toEqual(['Ask Hob Ware after a healer', 'Ask Ansa Pell after a healer']);
     await t.play('Talk to Hob Ware');
     // (Ansa Pell is asked on the place's page, and not among what is said to Hob: DR-591.)
-    expect(Village.talk(t)).toEqual(['Ask after a healer']);
+    // And the way on from the talk is the hour beside Wenna that stops the bleeding (OR-14239, OR-13285).
+    expect(Village.talk(t)).toEqual(['Ask after a healer', 'Bind Wenna\'s wounds']);
   });
   it('is answered with their own town\'s healer by name and place, which the world keeps, and asked no more', async () => {
     const t = await Village.start(ruth);

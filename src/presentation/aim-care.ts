@@ -47,8 +47,11 @@ export class AimCare {
     const rest = down.every(d => d.bound) && CompanyLodging.resting(open, screen);
     if (rest) { return { step: rest, said: `${who}: wounds bound. At a rest, ${who} will come round.` }; }
     // Never carried past a band that would fall on the company (see past): an hour's care stops the bleeding where the
-    // try did not (care.kyr's bind_again, OR-14239); and with neither, what stands is said.
-    if (stay && (at.past || !at.bed)) {
+    // try did not (care.kyr's bind_again, OR-14239); with neither, what stands is said. But with nothing in the way,
+    // somebody here is asked first where a healer is (DR-528): the page had said that none was in reach, and sat by her
+    // for an hour, two doors from the priestess whom everybody on the green knew of.
+    const ask = at.past || at.bed ? undefined : Homeward.asking(open);
+    if (stay && !ask && (at.past || !at.bed)) {
       return { step: stay, said: `${who} ${is} down, and no healer is in reach: an hour beside them, and the bleeding stops.` };
     }
     if (at.past) { return { said: `${who} ${is} down, and the way to a healer lies through ${at.past}.` }; }
@@ -62,7 +65,6 @@ export class AimCare {
       return { step: at.bed, said: `${who} ${is} down, and nothing here mends them: carried to a healer, first.` };
     }
     // Nobody here tends them and no way to anybody who would is known: somebody here is asked where one is (DR-528).
-    const ask = Homeward.asking(open);
     if (ask) { return { step: ask, said: `${who} ${is} down, and no healer is known: somebody here may know of one.` }; }
     return { said: `${who} ${is} down, and no way to a bed or a healer is known from here.` };
   }
