@@ -1,5 +1,5 @@
-import { EngineOwned, ModuleWriter, PutQuestions, Reads, type Operator, type World, type WorldRule }
-  from 'kyr-lang';
+import { EngineOwned, LineIndex, ModuleWriter, PutQuestions, Reads, type Call, type Operator, type World,
+  type WorldRule } from 'kyr-lang';
 import { InstalledBy } from '../installed-by';
 import type { CampaignEvent } from '../record/command-event';
 import { EventDelta } from '../record/event-delta';
@@ -38,6 +38,18 @@ export class OneVoice {
       .map(([effects, b]) => ({ rule: r, binding: b, effects, instance: r.id }))
       .some(x => this.unasked(host, x) && hears(r, x.binding)));
   }
+  // Whether a word said on the last act had been kept back for another of theirs: since anything it turns on, they have
+  // told the company something of another story. A journey through where they are goes on past it, and tells it where
+  // it ends (Travel.aside): the keeper's thanks for a quiet crypt, kept back for a bed there was to let, had stopped
+  // the company on its next way down.
+  static kept({ world, history = [] }: Host, rule: WorldRule): boolean {
+    const by = this.speaker(rule), earlier = history.slice(0, -1), rules = LineIndex.of(world.module.rules);
+    if (!by || Reads.names(world.module, [rule.when]).some(n => this.clock.has(n))) { return false; }
+    return earlier.slice(this.since({ world, history: earlier }, rule) + 1).some(e => e.perceptions?.some(p => {
+      const other = p.kind === 'event' ? rules.get(p.id.split('@')[0]!) : undefined;
+      return !!other && this.speaker(other) === by && this.apart(other, rule);
+    }));
+  }
   // What they have told the company since the act began, by whichever rule (toldBy).
   private toldNow(world: World, player: string, by: string): string[] {
     return !world.relates('toldBy') ? [] : world.related('toldBy', player)
@@ -64,9 +76,16 @@ export class OneVoice {
     return !!this.act?.movement || world.one('at', player) !== this.before.one('at', player);
   }
   // How lately the company did something that a word turns on, by its place in the history; none, before all of it.
+  // What the company knows is turned on by the fact: a tale heard at the inn since is nothing to the keeper's thanks.
   private static since({ world, history = [] }: Host, rule: WorldRule): number {
-    const reads = new Set(Reads.names(world.module, [rule.when]).filter(n => !this.everywhere.has(n)));
-    return history.findLastIndex((e: CampaignEvent) => EventDelta.of(e).changes.some(c => reads.has(c.name)));
+    const { module } = world, asked: Call[] = [];
+    ModuleWriter.conditionCalls(rule.when, c => { asked.push(c); return c; });
+    const within = Reads.names(module, asked.filter(c => c.name !== 'knows')).includes('knows');
+    const facts = new Set(asked.filter(c => c.name === 'knows').map(c => c.args[1]!));
+    const any = within || [...facts].some(f => f.startsWith('?'));
+    const reads = new Set(Reads.names(module, [rule.when]).filter(n => !this.everywhere.has(n)));
+    return history.findLastIndex((e: CampaignEvent) => EventDelta.of(e).changes
+      .some(c => reads.has(c.name) && (c.name !== 'knows' || any || facts.has(c.args[1]!))));
   }
   // Written by nearly every act, and so nearer to none.
   private static readonly everywhere: ReadonlySet<string> =
