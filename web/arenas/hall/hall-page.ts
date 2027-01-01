@@ -1,12 +1,5 @@
 import type { Point } from 'kyr-cartographer';
-import { ArenaCanvas } from '../arena-canvas';
-import { ArenaFrames } from '../arena-frames';
-import { ArenaLens } from '../arena-lens';
 import type { ArenaPainter } from '../arena-painter';
-import { ArenaPainters } from '../arena-painters';
-import { ArenaPlain } from '../arena-plain';
-import { ArenaRests } from '../arena-rests';
-import { ArenaSpared } from '../arena-spared';
 import { HallCarried } from './hall-carried';
 import { HallFalls } from './hall-falls';
 import { HallTiles, type HallFloor } from './hall-floor';
@@ -16,25 +9,25 @@ import { HallPlay } from './hall-play';
 import type { Room } from './hall-room';
 import { HallRules } from './hall-rules';
 import { HallScene } from './hall-scene';
+import type { HallStage, OnStage } from './hall-stage';
 import { HallWords } from './hall-words';
 
 // The plain hall on the page (OR-13983). In every frame the hand is read first, whoever it walks is moved, and the view
 // with them, and only then is anything else thought of (OR-14205): they stand always at the middle of it, and the floor
-// goes by.
-export class HallPage {
-  private readonly still = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  readonly lens = new ArenaLens(this.still);
+// goes by. What it is drawn on is its stage's (HallStage).
+export class HallPage implements OnStage {
+  private readonly still: boolean;
+  readonly lens: HallStage['lens'];
   readonly play: HallPlay;
-  private readonly page: ArenaCanvas;
+  private readonly box: HTMLElement;
+  private readonly page: HallStage['page'];
   private readonly hands: HallHands;
   private readonly scene: HallScene;
-  private readonly painters: ArenaPainters;
-  private readonly frames: ArenaFrames;
+  private readonly painters: HallStage['painters'];
+  private readonly frames: HallStage['frames'];
   private readonly words: HallWords;
   readonly things: HallCarried;
-  private readonly rests = new ArenaRests();
-  private readonly spared = new ArenaSpared();
-  private last = 0;
+  private readonly spared: HallStage['spared'];
   // How many points of the page there are to a square, as it is, and as it is going to be.
   private nearer = 0;
   // How many squares are seen across the page at first, and how long it takes to be brought nearer, in milliseconds.
@@ -48,16 +41,15 @@ export class HallPage {
   private readonly small = matchMedia('(pointer: coarse)').matches;
   private readonly lights = new HallLights({ ready: this.readies.bind(this), on: this.isLit.bind(this),
     turns: this.turns.bind(this), why: this.why.bind(this) });
-  // others: whoever else can draw it, asked for by X; it begins with the plain painter, always (ArenaPainters).
   // leaves: how the page is left.
-  constructor(readonly box: HTMLElement, { rules, room, others = [], leaves }: { rules: HallRules; room: Room;
-    others?: readonly (() => ArenaPainter)[]; leaves(): void }) {
+  constructor(stage: HallStage, { rules, room, leaves }: { rules: HallRules; room: Room; leaves(): void }) {
+    const { box } = stage;
     this.rules = rules;
-    this.page = new ArenaCanvas(box, this.sized.bind(this));
-    this.frames = new ArenaFrames(box);
+    [this.still, this.lens, this.page] = [stage.still, stage.lens, stage.page];
+    [this.painters, this.frames, this.spared] = [stage.painters, stage.frames, stage.spared];
+    this.box = box;
     this.play = new HallPlay(rules, room);
     this.scene = new HallScene(this.play, this.lens);
-    this.painters = new ArenaPainters([...others, HallPage.plain], this.taken.bind(this));
     this.hands = new HallHands({ box, square: this.square.bind(this), stands: this.stands.bind(this),
       uses: this.play.uses.bind(this.play), nearer: this.zoomed.bind(this), other: this.other.bind(this),
       tabs: this.tabs.bind(this) });
@@ -66,14 +58,10 @@ export class HallPage {
       opens: this.opens.bind(this) });
     box.after(this.words.box, this.lights.line);
     this.words.box.hidden = true;
-    this.page.fit();
-    this.sized();
-    requestAnimationFrame(this.drawn.bind(this));
+    stage.shows(this);
     // A phone is not asked for so much of its own accord.
     if (!this.small) { void this.lights.set(); }
   }
-  private static plain(this: void): ArenaPainter { return new ArenaPlain(); }
-  private taken({ canvas }: ArenaPainter): void { this.box.prepend(canvas); }
   private static async waits(this: void): Promise<void> { await new Promise(done => { setTimeout(done, 4); }); }
   private floor(by: ArenaPainter): HallFloor {
     const { floors, play: { room: { arena, indoors } }, lens, small } = this;
@@ -112,7 +100,7 @@ export class HallPage {
     this.words.key(key);
   }
   // Fewer squares on a phone.
-  private sized(): void {
+  sized(): void {
     const { lens, page: { size, points } } = this, [wide] = size;
     lens.points = points;
     lens.fit(size);
@@ -130,28 +118,20 @@ export class HallPage {
   // Whether it has been light yet, as it softly comes to be (HallLights.isDark).
   private readonly since = performance.now();
   private seen = false;
-  private isOpen(): boolean {
+  isOpen(): boolean {
     if (this.seen || this.lights.isDark(performance.now() - this.since)) { return this.seen; }
     this.words.box.hidden = false;
     if (!this.still) { this.box.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 400, easing: 'ease-out' }); }
     return this.seen = true;
   }
-  private drawn(now: number): void {
-    requestAnimationFrame(this.drawn.bind(this));
-    if (!this.isOpen()) { return; }
-    if (this.rests.due(now, performance.now() - now)) { return; }
-    const gap = this.last && now - this.last, ms = Math.min(50, gap || 16);
-    this.last = now;
-    this.spared.drawn(gap, this.painters.now.spares ?? 0);
+  draws(ms: number, now: number): void {
     this.play.on(ms, this.hands.read(now));
     this.looks(ms);
     const { page: { size, points, dots } } = this;
     this.scene.floor = this.floor(this.painters.now);
     if (this.painters.paint(this.scene.frame({ size, points, canvas: dots, seconds: now / 1000,
       still: this.still, spared: this.spared.gone, lit: this.isLit() })) === undefined) { this.lights.failed(); }
-    this.frames.drawn(now, gap, () => `${dots.join(' by ')} points, ${this.painters.now.name}`, this.painters.now);
     this.says();
-    this.rests.done(performance.now() - now, true);
   }
   // Over whoever walks, to the whole point of the screen, so that neither they nor the floor tremble.
   private looks(ms: number): void {
