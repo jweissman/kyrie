@@ -91,6 +91,7 @@ ${shown}`;
 // sheet that edge goes, each way.
 export const figure = `precision highp float; varying vec2 at; varying vec4 form, turned, self, stood;
 uniform sampler2D shown, net; uniform vec4 how;
+float any(vec2 p) { return fract(sin(dot(p, vec2(12.9898, 78.233))) * 43758.5453); }
 vec3 warmed(vec3 c, float a, vec4 fire) {
   float told = floor(fire.w + 0.5);
   vec3 glow = vec3(floor(told / 4096.0), floor(mod(told, 4096.0) / 64.0), mod(told, 64.0)) / 63.0;
@@ -119,9 +120,17 @@ void main() {
       texture2D(net, p * 0.15 + 0.37 + t * vec2(-0.006, 0.008), 1.0).r);
   }
   if (form.x > 1.0) {
-    vec2 bit = floor(stood.xy * 26.0);
-    float left = fract(sin(dot(bit, vec2(12.9898, 78.233))) * 43758.5453) - (form.x - 1.0) * 1.25 + 0.25;
-    c = left < 0.0 ? vec4(0.0) : left < 0.2 ? vec4(vec3(1.0, 0.56, 0.2) * c.a, c.a) : c;
+    // Whoever fell turns to ash in their own shape, the darkest of them first, and crumbles from there. Past 2 it is a
+    // fire that had them, and its edge glows.
+    float fire = step(2.0, form.x), u = form.x - 1.0 - fire, light = dot(c.rgb, vec3(0.4, 0.45, 0.15));
+    vec2 p = stood.xy * 9.0, f = fract(p * 3.0); f = f * f * (3.0 - 2.0 * f);
+    float whole = mix(any(floor(p)), mix(mix(any(floor(p * 3.0)), any(floor(p * 3.0) + vec2(1.0, 0.0)), f.x),
+      mix(any(floor(p * 3.0) + vec2(0.0, 1.0)), any(floor(p * 3.0) + 1.0), f.x), f.y), 0.7);
+    float left = whole - max(0.0, u - 0.25) * 1.45, turn = smoothstep(0.0, 0.3, u + 0.12 * (whole - 0.5));
+    vec3 ash = vec3(0.2, 0.19, 0.205) * c.a * 0.55 + light * vec3(0.5, 0.48, 0.5);
+    c.rgb = mix(c.rgb, ash, turn * (1.0 - 0.35 * fire));
+    c.rgb = mix(c.rgb, mix(vec3(0.62, 0.56, 0.66), vec3(1.0, 0.5, 0.16), fire) * c.a, smoothstep(0.14, 0.0, left) * step(0.02, u - 0.25) * (0.5 + 0.5 * fire));
+    c *= smoothstep(-0.02, 0.03, left) * (1.0 - smoothstep(0.75, 1.0, u));
   }
   gl_FragColor = c * (at.y > form.y ? form.z : 1.0);
 }`;

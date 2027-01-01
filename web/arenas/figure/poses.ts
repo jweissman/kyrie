@@ -84,6 +84,21 @@ export class Poses {
     const { shrinks } = Poses, u = hurt < shrinks ? hurt / shrinks : (1 - hurt) / (1 - shrinks);
     return [now[now[2] < 0.5 ? 0 : 1], this.round(name, [1, 0], bones)[0], u * u * (3 - 2 * u)];
   }
+  // Of whoever does what no kept moment has, as an arm flung at any place there is: a row that is written anew each
+  // time, for one of them in a frame.
+  lives(bones: Float32Array): Between {
+    const row = this.kept('whoever lives', 1, () => bones);
+    this.rows.set(bones, row * Bones.wide);
+    this.living = row;
+    return [row, row, 0];
+  }
+  private living?: number;
+  // That row, if it was written since this was last asked.
+  again(): number | undefined {
+    const { living } = this;
+    this.living = undefined;
+    return living;
+  }
   // The rows that were reckoned since this was last asked: where they begin, and how many.
   fresh(): readonly [from: number, many: number] {
     const from = this.told;

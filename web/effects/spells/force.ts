@@ -1,0 +1,101 @@
+import type { Effect, Point } from '../effect-types';
+import { FireParts as F, type Held } from './fire-parts';
+import type { Piece } from './piece';
+
+// A blow as its force is seen: a name for it; where on whoever it met it landed, and how high; which way it went along
+// the floor, a length of one; with what; how hard it was, of what they had left and of all that they can have; whether
+// they fell by it; whether it was the last of those loosed together; how large they are, one being a man; and how many
+// seconds since.
+export interface Struck { key: string; at: Point; up: number; way: Point; with: string; hard: number; share: number;
+  kills: boolean; last: boolean; large: number; since: number }
+type Rgb = readonly [number, number, number];
+interface Tint { hue: Rgb; heart: Rgb; shines: number; light?: string }
+
+// What every blow has, whatever it was struck with (DR-717): how far it throws whoever took it, and for how long it
+// holds them first; what it flings off them; and the light that leaps out of it and is slow to go. Each goes by how
+// much was done: a graze is small, and a kill is large. All are functions of the blow and of the time since alone.
+export class Force {
+  // What flies off somebody by what they were struck with: its colour, and that of its heart; whether it shines; and
+  // the name of its light, where it gives any.
+  private static readonly tints: Readonly<Record<'magic' | 'fire' | 'dust', Tint>> = {
+    magic: { hue: [0.5, 0.24, 1], heart: [1, 0.93, 0.86], shines: 1, light: 'light of magic' },
+    fire: { hue: [1, 0.36, 0.06], heart: [1, 0.86, 0.5], shines: 1, light: 'light of fire' },
+    dust: { hue: [0.3, 0.27, 0.25], heart: [0.46, 0.43, 0.4], shines: 0 } };
+  private static readonly of: Readonly<Record<string, keyof typeof Force.tints>> = { magic_missile: 'magic',
+    burning_hands: 'fire', flaming_sphere: 'fire', fireball: 'fire' };
+  static tint(what: string): Tint { return this.tints[this.of[what] ?? 'dust']; }
+  // How strong it is, from 0.15 to 1.
+  static strong({ hard, share, kills, last, large }: Pick<Struck, 'hard' | 'share' | 'kills' | 'last' | 'large'>):
+  number {
+    const did = 0.16 + 0.24 * Math.min(1, hard) + 0.2 * share + (kills ? 0.2 : 0) + (last ? 0.1 : 0);
+    return Math.max(0.15, Math.min(1, did * (0.55 + 0.6 * Math.min(1.6, large))));
+  }
+  // For how long whoever took it is held where they are, in seconds: a frame or two, and three for a great one.
+  static holds(strong: number): number { return 0.02 + 0.035 * strong; }
+  // How far along its way they have been thrown, in parts of how far they will be: nothing while they are held; out at
+  // once; and, where they live, back again more slowly.
+  static push(since: number, strong: number, lives: boolean): number {
+    const t = since - this.holds(strong);
+    if (t <= 0) { return 0.1 * Math.min(1, since * 60); }
+    return lives ? Math.min(1, 0.1 + t / 0.05) * (1 - F.soft((t - 0.05) / 0.3)) : 0.1 + 0.9 * F.nears(t, 7.5);
+  }
+  // How far through being hurt somebody is, who is as bent by it as they will be at a part of that (at): there at once,
+  // held, and then slowly back.
+  static bends(since: number, strong: number, at: number): number {
+    const held = 0.016 + this.holds(strong), lasts = 0.26 + 0.2 * strong;
+    return since < held ? at * Math.min(1, (since + 0.016) / 0.032)
+      : Math.min(1, at + (1 - at) * (since - held) / lasts);
+  }
+  // What it throws off them, on the side that it came from; and past them too, where it killed them. It falls, leaps
+  // once, and lies there as it pales.
+  static bits(one: Struck): Piece[] {
+    const { key, kills } = one, strong = this.strong(one), many = Math.round(2 + 11 * strong ** 1.3), out: Piece[] = [];
+    const t = one.since - this.holds(strong) * 0.5;
+    for (let i = 0; i < many && t >= 0; i++) {
+      const own = `${key}/bit/${i}`, life = 0.3 + 0.8 * (F.own(own)[1] / 64) ** 2 + 0.3 * strong;
+      if (t < life) { out.push(this.thrown(one, { own, t, strong, on: kills && i % 5 > 2, dull: i % 4 === 3,
+        much: Math.min(1, (life - t) / (life * 0.6)) })); }
+    }
+    return out;
+  }
+  // One of them. on: it goes past them; dull: it is their own dust, which does not shine.
+  private static thrown({ at, up, way: [x, y], with: what }: Struck, { own, t, strong, on, dull, much }:
+  { own: string; t: number; strong: number; on: boolean; dull: boolean; much: number }): Piece {
+    const [a] = F.own(own), turn = Math.atan2(-y, -x) + (on ? Math.PI : 0) + (a / 32 - 1) * (on ? 0.5 : 1.05);
+    const fast = (1.6 + 3.4 * F.part(`${own}/fast`)) * (0.7 + 0.8 * strong) * (on ? 1.3 : 1);
+    const how = [turn, fast, (1 + 2.6 * F.part(`${own}/up`)) * (0.7 + 0.6 * strong), up] as const;
+    const now = this.flung(how, t), was = this.flung(how, Math.max(0, t - 0.035));
+    const tint = this.tint(dull ? '' : what), wide = (tint.shines ? 0.034 : 0.045) * (0.75 + 0.5 * strong);
+    return this.bit({ at: [at[0] + now.at[0], at[1] + now.at[1]], up: now.up },
+      [was.at[0] - now.at[0], was.up - was.at[1] - now.up + now.at[1]], { ...tint, wide, much });
+  }
+  private static readonly weight = 13;
+  private static flung([turn, fast, rise, up]: readonly [number, number, number, number], t: number): Held {
+    const { weight } = this, first = (rise + Math.sqrt(rise * rise + 2 * weight * up)) / weight, next = t - first;
+    const on = next < 0 ? t : first + F.nears(next, 5) * 0.12, leap = rise * 0.28;
+    return { at: [Math.cos(turn) * fast * on, Math.sin(turn) * fast * on],
+      up: next < 0 ? up + rise * t - weight * t * t / 2 : Math.max(0.01, leap * next - weight * next * next / 2) };
+  }
+  // Something small that flies, from a place on the screen to where it is, or as it lies.
+  static bit({ at, up }: Held, [x, y]: Point, { wide, much, hue, heart, shines }: Tint & { wide: number;
+    much: number }): Piece {
+    const far = Math.hypot(x, y), long = Math.max(far, wide * 1.6), way: Point = far > 0.01 ? [-x / far, -y / far]
+      : [1, 0];
+    return { of: 'bit', at, up, row: at[1] + 0.04, box: [-long / 2 - wide, -wide, long / 2 + wide, wide], way,
+      form: [much, shines, (long / 2 + wide) / wide, 0], turned: [...hue, 0], self: [...heart, 0] };
+  }
+  // The light that leaps out of it, on the side that it came from: up in two frames, and a good while in going.
+  static light(one: Struck): Effect | undefined {
+    const { light } = this.tint(one.with), { key, at, way: [x, y], since } = one, strong = this.strong(one);
+    const now = Math.min(1, 0.3 + since * 24) * Math.exp(-Math.max(0, since - 0.05) * 5.5);
+    if (!light || now < 0.02) { return undefined; }
+    return { key: `${key}/light`, at: [at[0] - x * 0.3, at[1] - y * 0.3], substance: light, shape: 'none', size: 1,
+      reach: 1.3 + 2 * strong, bright: (0.5 + 1.1 * strong) * now, strong: Math.min(1, 1.4 * strong) * now };
+  }
+  // Small lights that are many at once share so much between them, so that the floor is not flooded: each keeps its part
+  // of what there would be, and so none leaps as another comes.
+  static shared(lights: readonly Effect[], most = 4): Effect[] {
+    const whole = lights.reduce((n, l) => n + (l.bright ?? 1), 0), part = Math.min(1, most / (whole || 1));
+    return lights.map(l => ({ ...l, bright: (l.bright ?? 1) * part }));
+  }
+}
