@@ -1618,6 +1618,6 @@
     "test/small/page-imports.test.ts": 143,
     "test/small/code-by-name.test.ts": 106,
     "test/small/board-touched-twice.test.ts": 26,
-    "packages/kyr-cartographer/test/pointed-at.test.ts": 1149
+    "packages/kyr-cartographer/test/pointed-at.test.ts": 6
   }
 }

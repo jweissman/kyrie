@@ -3227,6 +3227,7 @@
     "test/aim-at-hand.test.ts": 900,
     "test/trouble-again.test.ts": 900,
     "test/arena-tiles.test.ts": 1500,
-    "test/arenas.test.ts": 4300
+    "test/arenas.test.ts": 4300,
+    "test/floors-pointed.test.ts": 2600
   }
 }
