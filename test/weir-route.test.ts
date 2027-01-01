@@ -28,7 +28,10 @@ describe('the weir route', () => {
     let p = new HonestPlayer(s);
     const done = (act: string) => c.history.some(h => JSON.stringify(h).includes(act));
     const hp = () => p.glanced.screen.party.map(m => `${m.name} ${m.hp}`);
-    let paid = await p.until(() => done('rats_job_paid'), 80);
+    // Paid whole, or in halves: the rats told of, a night slept on their wounds, and the rest had for the nest. So it
+    // goes since a turn nobody chose spends nothing of theirs had once a day (OR-14105): the nest waits for the morrow.
+    const all = () => done('rats_job_paid') || done('rats_job_rest');
+    let paid = await p.until(all, 80);
     if (!paid) {
       // The old buck, reckoned to fell Ilse as the rats left her (OR-412), is not led into: the need says so, and the
       // player answers it as one would, by choosing the fight, asked.
@@ -39,7 +42,7 @@ describe('the weir route', () => {
       const fought = await r.ask(JSON.stringify({ act: 'attack(region__s4_u_buck)' }));
       if (!('error' in fought) && fought.moment === 'fight') { await r.ask(JSON.stringify({ act: RunnerFight.through })); }
       p = new HonestPlayer(s);
-      paid = await p.until(() => done('rats_job_paid'), 80);
+      paid = await p.until(all, 80);
     }
     console.log(`weir route: rats ${reckoned.join(', ')}; after the job ${hp().join(', ')}`);
     expect(paid).toBe(true);
@@ -49,11 +52,13 @@ describe('the weir route', () => {
     expect(await r.ask(JSON.stringify({ follow: 'gate__gate_aim' }))).not.toHaveProperty('error');
     // The page looked at again, the aim followed: the player's last page was drawn before it, and had led with the
     // weir's aim to take up (no aim followed then), which the player took, in the sea-gate's place.
+    const job = p.log;
     p = new HonestPlayer(s);
     const shut = () => c.world.related('knows').some(k => k.args[0] === 'party' && k.args[1] === 'gate__shut');
     const at = () => c.world.one('at', 'party') ?? '';
     expect(await FavourAsked.along(p, () => shut() && /^region__s1_/.test(at()), 60)).toBe(true);
-    expect(p.log.some(l => l.startsWith('  answers: '))).toBe(true);
+    // Gesk's favour answered, whether he asked it on the road or while the job was still to be finished.
+    expect([...job, ...p.log].some(l => l.startsWith('  answers: ') || l.includes('[favour]'))).toBe(true);
     console.log(`weir route: at Porthalen (${at()}) ${hp().join(', ')}, ${c.history.length} acts`);
     expect(p.log.some(l => /journey: arrived/.test(l))).toBe(true);
   }, 300000);
