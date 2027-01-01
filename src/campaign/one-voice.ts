@@ -1,5 +1,5 @@
-import { EngineOwned, LineIndex, ModuleWriter, PutQuestions, Reads, type Call, type Operator, type World,
-  type WorldRule } from 'kyr-lang';
+import { EngineOwned, EntityIndex, LineIndex, ModuleWriter, PutQuestions, QueryIndex, Reads, type Call,
+  type Operator, type Predicate, type World, type WorldRule } from 'kyr-lang';
 import { InstalledBy } from '../installed-by';
 import type { CampaignEvent } from '../record/command-event';
 import { EventDelta } from '../record/event-delta';
@@ -76,16 +76,23 @@ export class OneVoice {
     return !!this.act?.movement || world.one('at', player) !== this.before.one('at', player);
   }
   // How lately the company did something that a word turns on, by its place in the history; none, before all of it.
-  // What the company knows is turned on by the fact: a tale heard at the inn since is nothing to the keeper's thanks.
-  private static since({ world, history = [] }: Host, rule: WorldRule): number {
-    const { module } = world, asked: Call[] = [];
-    ModuleWriter.conditionCalls(rule.when, c => { asked.push(c); return c; });
-    const within = Reads.names(module, asked.filter(c => c.name !== 'knows')).includes('knows');
-    const facts = new Set(asked.filter(c => c.name === 'knows').map(c => c.args[1]!));
-    const any = within || [...facts].some(f => f.startsWith('?'));
+  // By what it asks of whom: a tale heard at the inn, or a rope untied, is nothing to the keeper's thanks for a quiet
+  // crypt, though the thanks ask what the company knows and how things stand.
+  private static since({ world: { module }, history = [] }: Host, rule: WorldRule): number {
+    const asked = new Map<string, Call[]>(), { byId } = EntityIndex.of(module.entities);
+    this.asks(module, rule.when, asked);
     const reads = new Set(Reads.names(module, [rule.when]).filter(n => !this.everywhere.has(n)));
-    return history.findLastIndex((e: CampaignEvent) => EventDelta.of(e).changes
-      .some(c => reads.has(c.name) && (c.name !== 'knows' || any || facts.has(c.args[1]!))));
+    return history.findLastIndex((e: CampaignEvent) => EventDelta.of(e).changes.some(({ name, args }) => reads.has(name)
+      && (asked.get(name)?.some(c => c.args.every((a, i) => !byId.has(a) || a === args[i])) ?? true)));
+  }
+  // Each thing that a condition asks, through the queries it asks it by.
+  private static asks(module: World['module'], when: Predicate, asked: Map<string, Call[]>): void {
+    ModuleWriter.conditionCalls(when, c => {
+      const had = asked.get(c.name), query = QueryIndex.of(module, c.name);
+      asked.set(c.name, [...had ?? [], c]);
+      if (query && !had) { this.asks(module, query.body, asked); }
+      return c;
+    });
   }
   // Written by nearly every act, and so nearer to none.
   private static readonly everywhere: ReadonlySet<string> =
