@@ -2209,6 +2209,13 @@ Feature: Dungeons and sites
     Status: open (1 Jan)
     When: M22-beta, World
 
+  @OR-14398 @P2 @requirement
+  Scenario: The king's menagerie is a walk through small countries whose beasts live in them
+    Given the palace garden, and a path that leads off it beside the stream
+    When someone walks it, and then stands still by the water
+    Then each terrain is met by itself, with its own ground, plants, light and beasts, and no bars
+    And a beast is where its wants have brought it at that hour, and comes nearer to whoever stands still
+
   @OR-14216 @P2 @requirement
   Scenario: A hall shows by its stones where people have gone, what has burned and what is wet
     Wanted: "try to think about other ways to give character/verisimilitude" | the owner, 31 December

@@ -6952,3 +6952,13 @@ The owner, 1 January, of the branch rooms-city-0101: "it supports what we need t
 Trade-off: what Cities has drawn for the quay already is set against these plans piece by piece, and the better one stays.
 
 [The ask](architecture/mission-22/beta/asks/2027-01-01-the-spear-and-the-breath-between-waves.md). Adds to: DR-734, DR-738. Row: OR-14397.
+
+### DR-747 · The king has a menagerie: six small countries without bars, and an aviary one climbs · 2027-01-01 · active
+The owner, 1 January: "a menagerie off the palace garden where we can show off all the animals and terrains in little microhabitats". The lead's calls, which can be taken back:
+
+- **Each terrain is a small country** with its own ground, plants, light and weather: wood, sand, snow, ash, shore, and a dark house. Ditch, water, ledge and glass divide them, never bars.
+- **Its beasts live there:** each has wants, and the country has a place for each, so that where a beast is depends on the hour, on its keeper and on who is near.
+- **Standing still is the way to be approached,** and is how the ranger or the druid is found.
+- **It is where our beasts and terrains are judged,** at play's size. It comes after the grove and the quay; the wood and the shore are first.
+
+[The ask](architecture/mission-22/beta/asks/2027-01-01-a-menagerie-off-the-garden.md); [the design](design/2027-01-01-the-kings-menagerie.md). Adds to: DR-736, DR-742. Row: OR-14398.
