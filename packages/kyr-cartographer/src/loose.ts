@@ -1,17 +1,18 @@
+import { Candles } from './candles';
 import type { FloorPlan, PlanFixture, Point } from './plan-types';
 import { PlanSolids } from './plan-solids';
 import { PointedAt } from './pointed-at';
 import type { StructureThing } from './structure-types';
 
 // What a thing is made of, for whoever would break it.
-export type Stuff = 'wood' | 'clay' | 'iron' | 'stone' | 'cloth';
+export type Stuff = 'wax' | 'wood' | 'clay' | 'iron' | 'stone' | 'cloth';
 // Something that stands on a floor and is no part of it: it may be pushed, thrown or broken. name: as it is pointed at
 // (Pointed). kind: which of the pictures of it is its own (LooseLook). at: its middle on the floor, in squares. turn:
 // how many sixteenths of a whole turn it stands clockwise from how it is pictured first, lying across the page with its
 // face to the foot of it. foot: how far across and down it is as it is pictured first; or, of what is round, how far
 // its edge is from its middle. weight: in pounds.
 export interface Loose { name: string; kind: string; at: Point; turn: number; foot: Point | number; high: number;
-  of: Stuff; weight: number }
+  of: Stuff; weight: number; cluster?: { feet: readonly Point[]; radius: number } }
 
 // What is loose on a floor told apart from the floor itself.
 export class LooseThings {
@@ -19,7 +20,7 @@ export class LooseThings {
   // Of each kind that is loose: what it is made of, and how heavy a square of it is.
   static readonly made: Partial<Record<StructureThing, readonly [Stuff, number]>> = { chair: ['wood', 15],
     stool: ['wood', 8],
-    crate: ['wood', 40], barrel: ['wood', 70], urn: ['clay', 15], candles: ['iron', 6], bench: ['wood', 25],
+    crate: ['wood', 40], barrel: ['wood', 70], urn: ['clay', 15], candles: ['wax', 6], bench: ['wood', 25],
     shelf: ['wood', 110], bier: ['stone', 500], chest: ['wood', 60], table: ['wood', 40], books: ['cloth', 9] };
   // The floor with none of it there, and all that was; and the gems, which are fast in their places and are pictured by
   // themselves because each is dark or lit. The names are those it has with everything in its place.
@@ -41,7 +42,9 @@ export class LooseThings {
     const [x, y, w, h] = PlanSolids.foot(f), [, , a, b] = PlanSolids.foot(this.first(f)), round = PlanSolids.is(f.kind);
     const [of, weight] = this.made[f.kind]!;
     return { name: PointedAt.named(plan, f), kind: this.kind(f), at: [this.near(x + w / 2), this.near(y + h / 2)],
-      turn: round ? 0 : this.turn(f), foot: round ? this.near(a / 2) : [this.near(a), this.near(b)], high, of,
+      ...f.kind === 'candles' && { cluster: { feet: Candles.feet, radius: Candles.radius } },
+      turn: round || f.kind === 'candles' ? 0 : this.turn(f),
+      foot: round ? this.near(a / 2) : [this.near(a), this.near(b)], high, of,
       weight: weight * f.at[2] * f.at[3] };
   }
   private static near(n: number): number { return Math.round(n * 1000) / 1000; }

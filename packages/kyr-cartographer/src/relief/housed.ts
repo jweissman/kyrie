@@ -1,3 +1,4 @@
+import { Candles } from '../candles';
 import type { StructureThing } from '../structure-types';
 import type { Colour } from './brush';
 import { ThingBrush, type Placed } from './thing-brush';
@@ -49,15 +50,14 @@ export class Housed {
       default: return false;
     }
   }
-  private static lit(kind: StructureThing, { box, cx, cy, dice }: Placed, by: ThingBrush): boolean {
+  private static lit(kind: StructureThing, { box, cx, cy }: Placed, by: ThingBrush): boolean {
     switch (kind) {
       case 'lantern':
         by.box(box, [120, 112, 100], 0.6, 0.24, 0.06); by.glow(cx, cy, 0.15, [255, 214, 140], 0.72);
         by.light(cx, cy, 0.62, 4.2);
         return true;
       case 'candles':
-        for (let i = 0; i < 4; i++) { by.candle(cx + dice.either(0.26), cy + dice.either(0.22),
-          dice.between(-0.05, 0.12)); }
+        for (const { x, y, height } of Candles.wax) { by.candle(cx + x, cy + y, height - 0.24); }
         by.light(cx, cy, 0.42, 2.8);
         return true;
       case 'panel':

@@ -1,4 +1,5 @@
 import type { FloorPlan, PlanLeaving, Point } from './plan-types';
+import { Candles } from './candles';
 import { PlanSolids } from './plan-solids';
 import { Reach } from './reach';
 import { LowWalls } from './relief/low-walls';
@@ -82,7 +83,9 @@ export class PlanStops {
   stand(things: Pick<FloorPlan, 'fixtures'>): this {
     for (const { kind, foot, round } of PlanSolids.of(things)) {
       const stop = this.of(kind) ?? 'step', [x, y, w, h] = foot;
-      if (round) { this.round([x + w / 2, y + h / 2], w / 2, stop); } else { this.box(foot, stop); }
+      if (kind === 'candles') {
+        for (const [a, b] of Candles.feet) { this.round([x + w / 2 + a, y + h / 2 + b], Candles.radius, stop); }
+      } else if (round) { this.round([x + w / 2, y + h / 2], w / 2, stop); } else { this.box(foot, stop); }
     }
     return this;
   }

@@ -8,7 +8,6 @@ import type { ArenaPlay } from './arena-play';
 import { ArenaRatFigure } from './arena-rat-figure';
 import { ArenaStrips } from './arena-strips';
 import { ArenaThings } from './arena-things';
-import type { Strip } from './arena-types';
 
 type Both = readonly [number, number];
 
@@ -58,7 +57,7 @@ export class ArenaStanding {
       const look = ArenaThings.look(t, kinds), picture = look && this.strips.of(look.file);
       const { at, turn } = play.thingAt(t);
       if (!picture || !this.sees(at, size, 4)) { continue; }
-      const { size: [wide, tall], foot, unit, file } = look, left = ArenaStanding.turned(turn, look) * wide;
+      const { size: [wide, tall], foot, unit, file } = look, left = ArenaThings.turned(turn, look) * wide;
       out.push({ key: file, picture, cut: [left, 0, wide, tall], shade: [left, tall, wide, tall], foot, unit, at,
         up: t.up, wide: Math.max(t.foot[0], t.foot[1]) / 2 });
     }
@@ -75,7 +74,7 @@ export class ArenaStanding {
     return play.birds.all.flatMap((b): Thing[] => {
       const { at, up } = play.birdAt(b), pose = ArenaStanding.pose(b) * 2 * tall;
       if (still && b.doing === 'flies' || !this.sees([at[0], at[1] - up], size)) { return []; }
-      const left = ArenaStanding.turned(b.facing, dove) * wide;
+      const left = ArenaThings.turned(b.facing, dove) * wide;
       return [{ key: file, picture, cut: [left, pose, wide, tall], shade: [left, pose + tall, wide, tall], foot,
         unit: unit / (1 + up * 0.045), at, up, wide: 0.25 }];
     });
@@ -118,10 +117,5 @@ export class ArenaStanding {
           wide: reach }];
       });
     });
-  }
-  // Which of a strip's pictures a thing turned so is.
-  private static turned(turn: number, { turns }: Strip): number {
-    const at = Math.round(turn / (2 * Math.PI) * turns) % turns;
-    return at < 0 ? at + turns : at;
   }
 }

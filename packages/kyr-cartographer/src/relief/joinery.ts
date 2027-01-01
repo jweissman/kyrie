@@ -9,7 +9,7 @@ const oak: Colour = [145, 86, 46], dark: Colour = [76, 45, 29], edge: Colour = [
 const iron: Colour = [57, 59, 64], brass: Colour = [224, 171, 78], paper: Colour = [229, 205, 154];
 const leather: Colour[] = [[157, 48, 34], [49, 104, 99], [185, 107, 42], [94, 58, 77], [101, 118, 67], [197, 155, 99]];
 
-interface Bay { left: number; width: number; floor: number; height: number; depth: number }
+interface Bay { outside: boolean; left: number; width: number; floor: number; height: number; depth: number }
 
 // Uprights, boards and the clear space between them. A fitting supplies the contents of each opening.
 // The long axis follows the run of squares, even on plans that give the end as the facing.
@@ -57,7 +57,7 @@ export class Joinery extends Solid {
         for (const side of [-1, 1]) {
           this.block(edge, x + pitch / 2, side * depth / 2, floor - 2, pitch - 6, 2, 2);
         }
-        fill({ left: x + 3, width: pitch - 6, floor, height, depth });
+        fill({ outside: i === 0 || i === columns - 1, left: x + 3, width: pitch - 6, floor, height, depth });
       }
     }
     this.block(dark, 0, 0, top - 4, width - 2, depth + 1, 4);
@@ -88,7 +88,7 @@ export class Joinery extends Solid {
   private shelf(width: number): void {
     this.bays(width, 25, [Math.ceil(width / 106), 3, 28], bay => this.volumes(bay));
   }
-  private volumes({ left, width, floor, height, depth }: Bay): void {
+  private volumes({ outside, left, width, floor, height, depth }: Bay): void {
     const { dice } = this.it, gap = dice.between(0.12, 0.29) * width;
     const n = Math.max(2, Math.round((width - gap) / 9));
     const space = Math.floor(dice.next() * (n + 1));
@@ -99,6 +99,15 @@ export class Joinery extends Solid {
       const h = height - dice.between(2, 10), y = depth / 2 - dice.between(2, 5);
       const c = leather[Math.floor(dice.next() * leather.length)]!;
       const mid = x + w / 2;
+      x += w; free -= w;
+      // One binding per shelf at either end can come free. Consume exactly the same draws for the
+      // remaining books and record each departure once, in the local coordinates of the case.
+      if (this.by.shed && outside && i === Math.ceil(n / 2)) {
+        if (this.by.turn === undefined) {
+          this.by.shed.push({ colour: c, from: [mid / 100, y / 100, (floor + h / 2) / 100] });
+        }
+        continue;
+      }
       this.block(c, mid, y - 9.5, floor, w - 0.6, 19, h);
       if (this.by.on.unit >= 32) {
         this.block(paper, mid, y - 11, floor + 1, w - 2.5, 16.5, h - 0.7);
@@ -111,7 +120,6 @@ export class Joinery extends Solid {
           this.block(c, mid, y - 9.5, floor + h / 2 - 3, w + 0.5, 6, 6);
         }
       }
-      x += w; free -= w;
     }
   }
   private scrollrack(width: number): void {

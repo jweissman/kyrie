@@ -12,6 +12,8 @@ export interface Pointed {
   name: string; what: 'thing' | 'pier' | 'door' | 'stair' | 'way' | 'room'; kind: string; room?: string; of?: string;
   // Its squares on the floor; and the shape of it as it stands in the picture, its height and all, in squares.
   at: Box; outline: readonly Point[];
+  // Disjoint parts and the air between them. The outer line still measures the whole thing.
+  paths?: readonly (readonly Point[])[];
   // Of what stands: how high, in squares. Of what is over the floor as well: the outline of that, as it is seen.
   high?: number; crown?: readonly Point[];
   // Of a room, where its floor stops short.
@@ -26,7 +28,8 @@ export class Pointing {
   // said, it is.
   static at(all: readonly Pointed[], [x, y]: Point, beneath = true): Pointed | undefined {
     const over = beneath ? undefined : all.find(({ crown }) => crown && this.within(crown, x, y));
-    return over ?? all.find(({ outline, holes }) => this.within(outline, x, y)
+    return over ?? all.find(({ outline, paths, holes }) => (paths
+      ? paths.reduce((inIt, line) => inIt !== this.within(line, x, y), false) : this.within(outline, x, y))
       && !holes?.some(line => this.within(line, x, y)));
   }
   private static within(line: readonly Point[], x: number, y: number): boolean {

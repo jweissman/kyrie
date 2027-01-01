@@ -20,10 +20,10 @@ export class ArenaMarks {
     this.on.fillRect(0, 0, wide, tall);
   }
   // An outline made the canvas's own path, points being the screen's to one of the page's.
-  path({ outline, holes = [] }: Pick<Pointed, 'outline' | 'holes'>, points: number): void {
+  path({ outline, paths, holes = [] }: Pick<Pointed, 'outline' | 'paths' | 'holes'>, points: number): void {
     const { on } = this;
     on.beginPath();
-    for (const line of [outline, ...holes]) {
+    for (const line of [...paths ?? [outline], ...holes]) {
       for (const [i, p] of line.entries()) {
         const [x, y] = this.lens.view(p);
         if (i) { on.lineTo(x * points, y * points); } else { on.moveTo(x * points, y * points); }

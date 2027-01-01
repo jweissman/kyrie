@@ -1,14 +1,16 @@
 import type { Point } from '../plan-types';
 import type { StructureThing } from '../structure-types';
+import { Candles } from '../candles';
+import type { Binding } from './thing-brush';
 import type { Brush, Colour } from './brush';
 import { Dice } from './dice';
 
 // One of the pieces something comes to when it is broken: what sort it is, how far it goes across and down and how high
 // it lies, in squares, and its colour.
-export interface Piece { how: 'plank' | 'half' | 'shard' | 'ring' | 'chunk' | 'book'; foot: Point; high: number;
-  colour: Colour }
+export interface Piece { how: 'plank' | 'half' | 'shard' | 'ring' | 'chunk' | 'book' | 'wax' | 'cover'; foot: Point; high: number;
+  colour: Colour; from?: readonly [number, number, number]; spill?: true }
 
-// The pieces of every kind of thing that is loose, two or three of each, and how each is painted from over it.
+// The pieces of every kind of thing that is loose, and how each is painted from over it.
 export class Broken {
   private static readonly wood: Colour = [116, 82, 52];
   private static readonly dark: Colour = [78, 55, 37];
@@ -24,11 +26,11 @@ export class Broken {
       this.piece('half', [0.5, 0.26], 0.07, [130, 92, 58])],
     urn: [this.piece('shard', [0.36, 0.26], 0.17, this.clay), this.piece('shard', [0.24, 0.2], 0.12, this.clay),
       this.piece('ring', [0.26, 0.26], 0.09, [120, 80, 56])],
-    candles: [this.piece('plank', [0.26, 0.1], 0.1, [206, 194, 164]),
-      this.piece('plank', [0.14, 0.1], 0.1, [206, 194, 164])],
+    candles: Candles.wax.map(({ x, y, height }): Piece => ({ how: 'wax', from: [x, y, height / 2],
+      foot: [height + 0.04, 2 * Candles.radius], high: 0.12, colour: [225, 204, 157] })),
     bench: [this.piece('plank', [0.95, 0.3], 0.08, this.wood), this.piece('plank', [0.6, 0.26], 0.09, this.wood),
       this.piece('plank', [0.26, 0.1], 0.12, this.dark)],
-    shelf: [this.piece('plank', [0.95, 0.26], 0.08, this.dark), this.piece('book', [0.42, 0.3], 0.08, [118, 60, 46]),
+    shelf: [this.piece('plank', [0.95, 0.26], 0.08, this.dark),
       this.piece('plank', [0.5, 0.2], 0.1, this.dark)],
     bier: [this.piece('chunk', [0.62, 0.5], 0.34, this.stone), this.piece('chunk', [0.42, 0.36], 0.24, this.stone),
       this.piece('chunk', [0.24, 0.2], 0.13, this.stone)],
@@ -42,7 +44,27 @@ export class Broken {
   private static piece(how: Piece['how'], foot: Point, high: number, colour: Colour): Piece {
     return { how, foot, high, colour };
   }
-  static of(kind: StructureThing): readonly Piece[] { return this.by[kind] ?? []; }
+  static of(kind: StructureThing, shed: readonly Binding[]): readonly Piece[] {
+    return [...this.by[kind] ?? [], ...shed.map(({ colour, from }, i): Piece => ({
+      how: i % 3 ? 'cover' : 'book', foot: [i % 3 ? 0.2 : 0.39, 0.26], high: 0.07, colour, from, spill: true,
+    }))];
+  }
+  private static small(how: 'wax' | 'cover', [w, h, high]: [number, number, number], colour: Colour, on: Brush): void {
+    const [r, f] = [w / 2, h / 2], pale = this.toned(colour, 1.35), dim = this.toned(colour, 0.62);
+    switch (how) {
+      case 'wax':
+        on.box([-r, -f, w - 0.04, h], { colour, high, to: high * 0.45 }, f * 0.9);
+        on.line([[-r + 0.04, -f * 0.25], [r - 0.07, -f * 0.25]], 0.022, { colour: pale, high });
+        on.line([[r - 0.045, 0], [r, -0.012]], 0.024, { colour: this.dark, high: high / 2 });
+        return;
+      case 'cover':
+        on.box([-r, -f, w, h], { colour: [209, 190, 146], high: high * 0.75 }, 0.01);
+        on.box([-r, -f, w, h], { colour, high }, 0.01);
+        on.line([[-r + 0.04, -f], [-r + 0.04, f]], 0.025, { colour: dim, high });
+        on.line([[-0.025, -0.05], [0.06, -0.05]], 0.04, { colour: [241, 188, 89], high });
+        return;
+    }
+  }
   // Its middle at nought.
   static paint({ how, foot: [w, h], high, colour }: Piece, on: Brush, which: number): void {
     const dice = new Dice(which * 131 + Math.round(w * 977)), [r, f] = [w / 2, h / 2];
@@ -85,6 +107,7 @@ export class Broken {
           { colour: this.toned(colour, 1.12), high });
         return;
       }
+      case 'wax': case 'cover': this.small(how, [w, h, high], colour, on); return;
       case 'book':
         // Open, on its face or its back.
         on.box([-r, -f, w, h], { colour, high: high * 0.4 }, 0.02);

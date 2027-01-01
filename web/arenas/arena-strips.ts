@@ -18,7 +18,8 @@ export class ArenaStrips {
     const used = [...new Set([...letters, ...birds, ...loose.map(l => l.kind), ...crystals.map(c => `gem-${c.cut}`)])]
       .flatMap(k => kinds[k] ? [kinds[k]] : []);
     // The whole things first, and their pieces after.
-    void this.fetched([...used, ...used.flatMap(k => [...k.broken ?? [], ...k.lit ? [k.lit] : []])].map(k => k.file));
+    const rest = used.flatMap(k => [...k.broken ?? [], ...k.lit ? [k.lit] : [], ...k.spilled ? [k.spilled] : []]);
+    void this.fetched([...used, ...rest].map(k => k.file));
   }
   private async fetched(files: readonly string[]): Promise<void> {
     for (const file of files) {

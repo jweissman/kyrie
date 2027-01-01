@@ -1,3 +1,4 @@
+import { Candles } from './candles';
 import { Outline } from './outline';
 import { Overhead } from './overhead';
 import type { Box, FloorPlan, PlanFixture, PlanLeaving, PlanRoom, PlanWay, Point } from './plan-types';
@@ -48,10 +49,14 @@ export class PointedAt {
   private static short(n: number): number { return Math.round(n * 100) / 100; }
   private thing(f: PlanFixture): Pointed {
     const { kind, room, at, of, why } = f, [x, y, w, h] = at, own = room === undefined ? {} : { room };
-    const { outline, high } = this.painted([x - 2, y - 3, w + 4, h + 5],
-      (on, lies) => { Things.one(this.plan, f, { on, lies }); }, Grown.isTree(kind) ? PointedAt.leafy : undefined);
+    const paths: Point[][] = [], candles = kind === 'candles';
+    const bounds: Box = candles ? [x + w / 2 - 0.5, y + h / 2 - 0.75, 1, 1] : [x - 2, y - 3, w + 4, h + 5];
+    const { outline, high } = this.painted(bounds,
+      (on, lies) => { Things.one(this.plan, f, { on, lies }); }, Grown.isTree(kind) ? PointedAt.leafy
+        : candles ? 64 : undefined, candles ? paths : undefined);
     return { name: this.called(f),
-      what: 'thing', kind, ...own, ...of !== undefined && { of }, at,
+      what: 'thing', kind, ...paths.length && { paths }, ...own, ...of !== undefined && { of },
+      at: candles ? Candles.foot(x + w / 2, y + h / 2) : at,
       outline: outline.length > 2 ? outline : PlanWalls.box([x, y], [x + w, y + h]), ...high && { high },
       why: why ?? { by: this.plan.shapes ? 'record' : 'use' } };
   }
@@ -115,8 +120,8 @@ export class PointedAt {
   }
   // The outline of what is painted within a box of the plan: as high as it stands, or, where nothing of it does, as it
   // lies. unit: how many points to a square of it.
-  private painted([x, y, w, h]: Box, paint: (on: Brush, lies: Brush) => void, unit = PointedAt.unit):
-  { outline: Point[]; high: number } {
+  private painted([x, y, w, h]: Box, paint: (on: Brush, lies: Brush) => void, unit = PointedAt.unit,
+    paths?: Point[][]): { outline: Point[]; high: number } {
     const from = { unit, left: x, top: y }, wide = Math.ceil(w * unit);
     const tall = Math.ceil(h * unit), on = new Brush(wide, tall, from), lies = new Brush(wide, tall, from);
     const out = new Uint8Array(wide * tall);
@@ -128,6 +133,11 @@ export class PointedAt {
       most = Math.max(most, high); PointedAt.up(out, s, [wide, high]);
     }
     if (!out.includes(1)) { for (let s = 0; s < out.length; s++) { out[s] = lies.paint[s * 4 + 3]! > 0.1 ? 1 : 0; } }
+    if (paths) {
+      for (const line of Outline.paths(out, wide, 0.8)) {
+        paths.push(line.map(([a, b]) => [PointedAt.short(x + a / unit), PointedAt.short(y + b / unit)]));
+      }
+    }
     return { outline: PointedAt.traced(out, wide, [x, y], unit), high: PointedAt.short(most / unit) };
   }
   // Every point that is seen of what is made of faces (Surface), each told by the row that its foot is on; and how high

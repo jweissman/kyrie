@@ -182,21 +182,31 @@ export class ArenaPlay {
   // All that can be pointed at, as it is now: what is loose where it lies, and nothing of what is broken. A stair of a
   // town is no thing: it is walked on.
   get pointed(): readonly Standing[] {
-    const { loose: { stirred }, people: { pointed: people } } = this;
-    if (this.all?.stirred !== stirred || this.all.people !== people) {
-      this.all = { stirred, people, pointed: [...people, ...this.pointable()] };
+    const { loose: { stirred }, people: { pointed: people }, part } = this;
+    if (!this.all || this.all.stirred !== stirred || this.all.people !== people
+      || (this.all.moving && this.all.part !== part)) {
+      this.all = { stirred, people, part, moving: this.loose.all.some(t => t.awake && t.piece === undefined),
+        pointed: [...people, ...this.pointable()] };
     }
     return this.all.pointed;
   }
   // Asked for three times in a frame, and the same until something moves.
-  private all?: { stirred: number; people: readonly Standing[]; pointed: readonly Standing[] };
+  private all?: { stirred: number; part: number; moving: boolean;
+    people: readonly Standing[]; pointed: readonly Standing[] };
+  // Keep the first paths as long as a thing has never moved.
+  private readonly still = new WeakMap<Thing, Standing>();
   private pointable(): readonly Standing[] {
     const { pointed = [], loose = [] } = this.arena, was = new Set(loose.map(l => l.name));
     const now = new Map(this.loose.all.map(t => [t.name, t]));
     return pointed.flatMap(p => {
       if (p.of !== undefined && this.stairs.leads(p.of)) { return []; }
       const t = now.get(p.name);
-      return t ? [ArenaThings.outline(t, p)] : was.has(p.name) ? [] : [p];
+      if (!t) { return was.has(p.name) ? [] : [p]; }
+      const pose = this.still.get(t);
+      if (pose && !t.awake && !t.moved) { return [pose]; }
+      const outline = ArenaThings.outline(t, p, ArenaThings.look(t, this.arena.kinds ?? {}), this.thingAt(t));
+      if (!t.moved) { this.still.set(t, outline); }
+      return [outline];
     });
   }
   thing(name: string): Thing | undefined { return this.loose.all.find(t => t.name === name); }

@@ -15,12 +15,14 @@ export class LooseTiles {
     const { floor, looks, gems } = LooseThings.apart(plan), kinds: Record<string, object> = {};
     mkdirSync(`${folder}/${name}/loose`, { recursive: true });
     for (const [kind, first] of looks) {
-      const { strip, light, broken } = LooseLook.of(plan, first, { cold: true }), pieces: object[] = [];
+      const { strip, light, broken, spilled } = LooseLook.of(plan, first, { cold: true }), pieces: object[] = [];
       for (const [i, { strip: piece, ...told }] of broken.entries()) {
         pieces.push({ ...await this.kept(piece, folder, `${name}/loose/${kind}-broken-${i + 1}.webp`), ...told });
       }
+      const left = spilled && { ...await this.kept(spilled, folder, `${name}/loose/${kind}-spilled.webp`),
+        paths: LooseLook.paths(spilled) };
       kinds[kind] = { ...await this.kept(strip, folder, `${name}/loose/${kind}.webp`), ...light && { light },
-        broken: pieces };
+        paths: LooseLook.paths(strip), ...left && { spilled: left }, broken: pieces };
     }
     // A gem is dark, and what lights it is laid over it as strongly as it is lit; no light of the floor's falls on
     // that.

@@ -12,6 +12,11 @@ export class Outline {
     return this.fewer(most >= all * 0.8 ? loops[sizes.indexOf(most)]! : this.about(loops.flat()), near);
   }
   // Every edge between a point that is covered and one that is not, followed round with what is covered on the right.
+  // Separate paths for islands and openings. Keep the winding of each for even-odd clipping.
+  static paths(on: Uint8Array, wide: number, near: number): Point[][] {
+    return this.loops(on, wide).filter(line => Math.abs(this.size(line)) >= 3)
+      .map(line => this.fewer(line, near)).filter(line => line.length >= 3);
+  }
   private static loops(on: Uint8Array, wide: number): Point[][] {
     const across = wide + 1, tall = on.length / wide, next = new Map<number, number[]>(), out: Point[][] = [];
     for (let y = 0, p = 0; y < tall; y++) {

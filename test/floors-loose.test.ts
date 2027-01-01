@@ -1,7 +1,11 @@
 import { describe, expect, it } from 'bun:test';
+import { ArenaDraws } from '../web/arenas/arena-draws';
+import { ArenaGround } from '../web/arenas/arena-ground';
+import { ArenaLoose } from '../web/arenas/arena-loose';
+import { ArenaThings } from '../web/arenas/arena-things';
 import patterns from '../data/generation/prop-patterns.json';
 import { PropPatterns, type Recipes, CutStone, Fires, LooseLook, LooseThings, PlanRelief, PlanStops, StructurePlan,
-  type Box, type Picture, type Point,
+  PointedAt, Pointing, Runs, type Box, type Picture, type Point,
   type Structure } from 'kyr-cartographer';
 
 // A cellar lit by a great fire, with a barrel and a bench loose on its floor, a stone on its foot and a pool.
@@ -152,5 +156,89 @@ describe('a stone on its foot, and a pool', () => {
   });
   it('stops a step, where a pool and its rim stop none', () => {
     expect(([[10, 10], [14.5, 11], [17, 11], [3, 12]] as const).map(at => Cellar.step(at))).toEqual([1, 0, 0, 0]);
+  });
+});
+
+describe('the parts of a loose thing', () => {
+  const blow = { hp: 4, ac: 10, hit: 30, die: 1, plus: 1 };
+  const trial = (kind: 'candles' | 'shelf', kitchen = false) => {
+    const plan = StructurePlan.of({ ...Cellar.record, fixtures: [{ kind, room: 'room', facing: 1,
+      at: [kind === 'shelf' ? 9 : 9.5, 9.5, kind === 'shelf' ? 2 : 1, 1], ...kitchen && { laid: 'crocks' as const } }] });
+    const { loose, looks } = LooseThings.apart(plan), key = loose[0]!.kind;
+    const { strip, spilled, broken } = LooseLook.of(plan, looks.get(key)!, { unit: kind === 'candles' ? 48 : 16 });
+    const look = { ...strip, file: 'whole', paths: LooseLook.paths(strip),
+      ...spilled && { spilled: { ...spilled, file: 'spilled', paths: LooseLook.paths(spilled) } },
+      broken: broken.map(({ strip, ...piece }, i) => ({ ...piece, ...strip, file: String(i) })) };
+    const kinds = { [key]: look };
+    const ground = new ArenaGround({ wide: 24, tall: 16, fine: 8, step: Runs.of(new Uint8Array(24 * 16 * 64)) });
+    const floor = new ArenaLoose({ loose, kinds }, ground, new ArenaDraws('strike'));
+    return { floor, kinds, look, whole: floor.all[0]!, first: PointedAt.all(plan).find(p => p.kind === kind)! };
+  };
+  it('clips to four separate candles before and after a shove and scatters four lengths of wax on a hit', () => {
+    const { floor, first, whole, look } = trial('candles');
+    expect(first.paths).toHaveLength(4);
+    expect(look.paths[0]).toHaveLength(4);
+    expect(ArenaThings.feet(whole)).toHaveLength(4);
+    const check = () => {
+      const picked = ArenaThings.outline(whole, first, look);
+      for (const [x, y] of ArenaThings.feet(whole)) {
+        expect(Pointing.at([picked], [x, y - 0.1])).toBe(picked);
+      }
+      for (const gap of [-0.18, 0, 0.18]) {
+        expect(Pointing.at([picked], [whole.at[0] + gap, whole.at[1] - 0.12])).toBeUndefined();
+      }
+    };
+    check();
+    floor.shoved([10, 10.35], [0, -0.1]);
+    floor.on(() => undefined);
+    expect(whole.at[1]).toBeLessThan(10);
+    expect(floor.all).toHaveLength(1);
+    check();
+    floor.struck([10, 11], -Math.PI / 2, blow);
+    expect(floor.all.map(t => t.piece)).toEqual([0, 1, 2, 3]);
+    expect(floor.all.map((t): Point => t.at)).toEqual(ArenaThings.feet(whole));
+    for (let i = 0; i < 90; i++) { floor.on(() => undefined); }
+    expect(floor.awake).toHaveLength(0);
+    expect(new Set(floor.all.map(t => t.at.join())).size).toBe(4);
+    for (const t of floor.all) { expect(floor.against(t.at)).toBeUndefined(); }
+  });
+  it('throws books from their own shelves once even when the wood withstands the blow', () => {
+    const { floor, whole, look, kinds } = trial('shelf');
+    const books = look.broken.filter(p => p.spill);
+    expect(books).toHaveLength(6);
+    expect(Bun.hash(look.spilled!.rgba)).not.toBe(Bun.hash(look.rgba));
+    whole.turn = Math.PI / 2;
+    floor.struck([10, 11], -Math.PI / 2, blow);
+    expect(whole.left).toBe(whole.hp);
+    expect(ArenaThings.look(whole, kinds)?.file).toBe('spilled');
+    const flying = floor.all.filter(t => t.piece !== undefined);
+    expect(flying).toHaveLength(books.length);
+    for (const [i, t] of flying.entries()) {
+      const [x, y, z] = books[i]!.from!;
+      expect(t.at[0]).toBeCloseTo(whole.at[0] - y);
+      expect(t.at[1]).toBeCloseTo(whole.at[1] + x);
+      expect(t.up).toBeCloseTo(z);
+      expect(t.rises).toBeGreaterThan(0);
+    }
+    expect(new Set(flying.map(t => Math.floor(t.up * 3)))).toEqual(new Set([0, 1, 2]));
+    floor.struck([10, 11], -Math.PI / 2, { ...blow, plus: 30 });
+    expect(floor.all).not.toContain(whole);
+    expect(floor.all).toHaveLength(look.broken.length);
+    expect(new Set(floor.all.map(t => t.name)).size).toBe(floor.all.length);
+    expect(flying.every(t => floor.all.includes(t))).toBe(true);
+  });
+  it('releases the bindings and the frame together on a single heavy strike', () => {
+    const { floor, whole, look } = trial('shelf');
+    floor.struck([10, 11], -Math.PI / 2, { ...blow, plus: 30 });
+    expect(floor.all).not.toContain(whole);
+    expect(floor.all.map(p => p.piece)).toEqual(look.broken.map((_, i) => i));
+  });
+  it('keeps books out of the kitchen even when the dresser breaks', () => {
+    const { floor, whole, look } = trial('shelf', true);
+    expect(look.spilled).toBeUndefined();
+    expect(look.broken.some(p => p.spill)).toBe(false);
+    floor.struck([10, 11], -Math.PI / 2, { ...blow, plus: 30 });
+    expect(floor.all).not.toContain(whole);
+    expect(floor.all).toHaveLength(2);
   });
 });

@@ -5805,6 +5805,11 @@ a pair of objects and a dye. A hanging takes a clear span of wall between openin
 from a craft tradition or a calling and make no claim about the occupants. In the library, set the reading
 table before the cases. There must be room to sit at it.
 
+The [parts of a loose thing](architecture/mission-22/beta/asks/2027-01-01-loose-parts.md) keep their own
+edges. A hand pointing between candles reaches the floor. A shove carries the group along, a blow scatters
+the wax. A case can shed books while its frame holds. Each book leaves a gap on the shelf it came from
+and falls from that height. In the arena the fallen books lie like the other pieces underfoot.
+
 ### DR-688 · An effect is a substance in a shape through its moments, and the braziers burn first · 2026-12-31 · active
 
 The owner, 31 December: "take what we have of the embers and start designing a simple pattern language for expressing different

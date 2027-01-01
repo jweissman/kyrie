@@ -1847,6 +1847,26 @@ Feature: Dungeons and sites
     In: what is loose on a floor
     Test: keeps the shelf open between its boards and turns the whole case with its shadow
 
+  Scenario: A shove moves the candles together and a blow scatters them
+    Spec: test/floors-loose.test.ts
+    In: the parts of a loose thing
+    Test: clips to four separate candles before and after a shove and scatters four lengths of wax on a hit
+
+  Scenario: The books can fall while the case stands
+    Spec: test/floors-loose.test.ts
+    In: the parts of a loose thing
+    Test: throws books from their own shelves once even when the wood withstands the blow
+
+  Scenario: A broken case gives up its books and its boards
+    Spec: test/floors-loose.test.ts
+    In: the parts of a loose thing
+    Test: releases the bindings and the frame together on a single heavy strike
+
+  Scenario: The kitchen dresser holds no books
+    Spec: test/floors-loose.test.ts
+    In: the parts of a loose thing
+    Test: keeps books out of the kitchen even when the dresser breaks
+
   Scenario: The chairs face the reading table and the armour stands by the walls
     Spec: test/structures-drawn.test.ts
     In: furnishing a room

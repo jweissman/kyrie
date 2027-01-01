@@ -30,7 +30,8 @@ export class ArenaLoose {
   private tick = 0;
   // How many ticks there have been in which anything moved: while this stands, each lies where it did.
   stirred = 0;
-  constructor(private readonly arena: Arena, private readonly ground: ArenaGround, private readonly draws: ArenaDraws) {
+  constructor(private readonly arena: Pick<Arena, 'loose' | 'kinds'>,
+    private readonly ground: ArenaGround, private readonly draws: ArenaDraws) {
     this.all = (arena.loose ?? []).map(l => ArenaThings.of(l));
     ground.else = this.out.bind(this);
     ground.heavy = this.heavy.bind(this);
@@ -101,17 +102,25 @@ export class ArenaLoose {
     }
     return met;
   }
-  // Harm less its hardness; at none left it comes to pieces.
+  // The first hit can shake the contents free even if the frame withstands the blow.
+  // Later hits break only the frame. A second collision in the same tick cannot break it twice.
   private harmed(t: Thing, harm: number): void {
+    if (harm <= 0 || t.left <= 0) { return; }
     t.left -= Math.max(0, harm - t.hard);
-    if (t.left > 0) { return; }
-    const pieces = ArenaThings.pieces(t, this.arena.kinds?.[t.kind]?.broken ?? []);
+    const look = this.arena.kinds?.[t.kind];
+    if (t.left > 0 && (t.spilled || !look?.spilled)) { return; }
+    const pieces = ArenaThings.pieces(t, look?.broken ?? []);
+    if (look?.spilled) { t.spilled = true; }
     for (const p of pieces) {
-      const way = this.draws.of('way', p.name) * 2 * Math.PI, pace = 0.06 + 0.12 * this.draws.of('pace', p.name);
+      const part = look!.broken![p.piece!]!, roll = this.draws.of('way', p.name);
+      const way = part.spill ? t.turn + Math.PI * (0.12 + 0.76 * roll) : roll * 2 * Math.PI;
+      const pace = (part.from ? 0.55 : 1) * (0.06 + 0.12 * this.draws.of('pace', p.name));
+      if (part.from) { p.going = [t.going[0] * 0.12, t.going[1] * 0.12]; }
       this.sent(p, [Math.cos(way) * pace, Math.sin(way) * pace], (this.draws.of('spin', p.name) - 0.5) * 0.5);
-      p.rises = 0.05 + 0.1 * this.draws.of('rise', p.name);
+      p.rises = (part.from ? 0.6 : 1) * (0.05 + 0.1 * this.draws.of('rise', p.name));
     }
-    this.all = [...this.all.filter(o => o !== t), ...pieces];
+    this.all = [...this.all.filter(o => o !== t || t.left > 0), ...pieces];
+    this.stirred++;
   }
   // A tick of all that moves. flown: told of each that flies fast enough to hurt.
   on(flown: (t: Thing, pace: number) => void): void {
@@ -123,12 +132,12 @@ export class ArenaLoose {
       const pace = Math.hypot(...t.going), steps = Math.max(1, Math.ceil(pace / Math.max(0.08, t.round)));
       for (let i = 0; i < steps; i++) {
         t.at = [t.at[0] + t.going[0] / steps, t.at[1] + t.going[1] / steps];
-        t.turn += t.spin / steps;
+        if (!t.fixed) { t.turn += t.spin / steps; }
         this.walled(t);
         this.knocks(t);
       }
       this.slowed(t);
-      if (pace > 0.1 && t.piece === undefined) { flown(t, pace); }
+      if (pace > 0.1 && t.piece === undefined && t.left > 0) { flown(t, pace); }
     }
   }
   private slowed(t: Thing): void {

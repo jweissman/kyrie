@@ -1,3 +1,4 @@
+import { Candles } from '../candles';
 import type { Brush, Colour } from './brush';
 import type { Dice } from './dice';
 
@@ -8,7 +9,8 @@ export interface Lamp { x: number; y: number; bright: number; reach: number; fir
   bare?: true; steady?: true }
 // Where things are painted: what stands, and what is flat on the floor. cold: every fire is down to its coals, and no
 // flame is painted.
-export interface ThingPaint { on: Brush; lies: Brush; cold?: boolean | undefined;
+export interface Binding { from: readonly [number, number, number]; colour: Colour }
+export interface ThingPaint { shed?: Binding[] | undefined; on: Brush; lies: Brush; cold?: boolean | undefined;
   turn?: number | undefined }
 
 type Box = readonly [x: number, y: number, w: number, h: number];
@@ -27,7 +29,9 @@ export class ThingBrush {
   readonly cold: boolean;
   // A loose solid turns about the middle of its foot, the origin of the strip.
   readonly turn: number | undefined;
-  constructor({ on, lies, cold = false, turn }: ThingPaint) {
+  readonly shed: Binding[] | undefined;
+  constructor({ on, lies, cold = false, turn, shed }: ThingPaint) {
+    this.shed = shed;
     this.turn = turn;
     this.on = on; this.lies = lies; this.cold = cold; this.fine = Math.min(1, Math.max(0.4, on.unit / 16));
   }
@@ -59,7 +63,7 @@ export class ThingBrush {
     this.lamps.push({ x, y, bright, reach, fire, ...steady && { steady } });
   }
   candle(x: number, y: number, on: number): void {
-    this.round(x, y, 0.07, [206, 194, 164], on + 0.24);
+    this.round(x, y, Candles.radius, [206, 194, 164], on + 0.24);
     this.glow(x, y, 0.04, [255, 214, 140], on + 0.32);
   }
 }

@@ -17,14 +17,15 @@ export interface Way { id: string; at: Point; facing: number; wide?: true; throu
 // pictured; foot: how far across and down that is, or how far the edge of a round one is from its middle; of: what it
 // is made of; weight: in pounds.
 export interface Loose { name: string; kind: string; at: Point; turn: number; foot: Point | number; high: number;
-  of: string; weight: number }
+  of: string; weight: number; cluster?: { feet: readonly Point[]; radius: number } }
 // A strip of pictures, one to a turn and its shadow under each: the size of one, where the middle of its foot is in it,
 // and how many of its points there are to a square.
 export interface Strip { file: string; size: readonly [number, number]; unit: number; foot: readonly [number, number];
-  turns: number }
-export interface Piece extends Strip { lies: Point; high: number; weight: number }
+  turns: number; paths?: readonly (readonly (readonly Point[])[])[] }
+export interface Piece extends Strip { lies: Point; high: number; weight: number;
+  from?: readonly [number, number, number]; spill?: true }
 // lit: the same with its light in it, of a thing that has one.
-export interface LooseKind extends Strip { broken?: readonly Piece[]; lit?: Strip }
+export interface LooseKind extends Strip { broken?: readonly Piece[]; lit?: Strip; spilled?: Strip }
 // What burns: how far its coals go from their middle and how high they are, and how strong its light is and how far it
 // goes. Still water: its edge; what of it the near side of its rim does not hide; and how deep it is.
 export interface Fire { name: string; kind: string; at: Point; wide: number; high: number; bright: number;
