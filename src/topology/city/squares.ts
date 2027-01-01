@@ -18,6 +18,22 @@ export class Squares {
   has(x: number, y: number): boolean {
     return x >= 0 && y >= 0 && x < this.size[0] && y < this.size[1] && this.on[y * this.size[0] + x] === 1;
   }
+  // As oblongs, each as wide as it goes and then as far down as that goes, so that there are few of them.
+  rects(): Rect[] {
+    const left = new Squares(this.size, []), out: Rect[] = [], [wide, tall] = this.size;
+    left.on.set(this.on);
+    for (let y = 0; y < tall; y++) {
+      for (let x = 0; x < wide; x++) {
+        if (!left.has(x, y)) { continue; }
+        let [w, h] = [1, 1];
+        while (left.has(x + w, y)) { w++; }
+        while (Array.from({ length: w }, (_, i) => left.has(x + i, y + h)).every(Boolean)) { h++; }
+        left.fill([x, y, w, h], 0);
+        out.push([x, y, w, h]);
+      }
+    }
+    return out;
+  }
   // Each piece of it that hangs together by a side, apart.
   pieces(): Squares[] {
     const [wide] = this.size, left = Uint8Array.from(this.on), out: Squares[] = [];

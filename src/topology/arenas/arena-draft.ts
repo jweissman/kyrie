@@ -83,15 +83,19 @@ export class ArenaDraft {
   }
   // The star of the kings: eight plain points, a ring at its heart and a circle about it, its points so far out.
   star(middle: Point, far: number): this {
-    const { on } = ArenaDraft, by = far / 11.6;
+    const by = far / 11.6;
     this.rings(middle, 0.4, ([[13.4, 0.9, 1], [12.4, 0.2, 2], [4.6, 0.5, 1]] as const)
       .map(([out, wide, tone]) => [out * by, wide * by, tone]));
-    for (let i = 0; i < 8; i++) {
+    for (const at of ArenaDraft.points(middle, far)) { this.mark(at, { lies: 'inlay', tone: 1, through: 0.55 }); }
+    return this;
+  }
+  // The eight points of such a star, each a stone with four corners.
+  static points(middle: Point, far: number): Point[][] {
+    return Array.from({ length: 8 }, (_, i) => {
       const [a, b] = [i / 8 * 2 * Math.PI, (i + 0.5) / 8 * 2 * Math.PI];
       const star = [[11.6, a], [5.4, b], [4.9, a], [5.4, 2 * a - b]] as const;
-      this.mark(star.map(([out, turn]) => on(middle, out * by, turn)), { lies: 'inlay', tone: 1, through: 0.55 });
-    }
-    return this;
+      return star.map(([out, turn]) => this.on(middle, out * far / 11.6, turn));
+    });
   }
   mark(at: Line, mark: Mark): this { this.marks.push({ at, ...mark }); return this; }
   thing(kind: StructureThing, [x, y]: Point, { size: [w, h] = [1, 1], facing = 1, room = this.rooms[0]!.id, laid }: {

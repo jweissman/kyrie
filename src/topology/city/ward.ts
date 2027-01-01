@@ -25,7 +25,10 @@ export class Ward {
   // A floor: what it is called, where it is gone on, and where it is open to what is under it.
   level(floor: number, [id, name]: readonly [string, string], floored: readonly Rect[],
     open: readonly Rect[] = []): this {
-    this.levels.set(floor, { id, name, floored: [...floored], open: [...open] });
+    // Several wards that stand side by side are one floor of one record.
+    const had = this.levels.get(floor);
+    this.levels.set(floor, { id: had?.id ?? id, name: had?.name ?? name, floored: [...had?.floored ?? [], ...floored],
+      open: [...had?.open ?? [], ...open] });
     return this;
   }
   // What is built, from the floor that it stands on to that which its roof is level with.
@@ -41,6 +44,10 @@ export class Ward {
   }
   mark(floor: number, at: Rect, mark: Omit<StructureMark, 'at' | 'floor'>): this {
     this.marks.push({ at: Ward.box(at), ...mark, ...floor && { floor } });
+    return this;
+  }
+  shape(floor: number, at: readonly Point[], mark: Omit<StructureMark, 'at' | 'floor'>): this {
+    this.marks.push({ at, ...mark, ...floor && { floor } });
     return this;
   }
   // A stair from a floor to that under it, on the same squares of both, and the side that it goes down to.
@@ -69,8 +76,11 @@ export class Ward {
       const [[x, y], , [r, b]] = outline as [Point, Point, Point];
       return [x, y, r - x, b - y];
     });
-    const { size } = this, walked = new Squares(size, floored).less(through);
-    const drops = new Squares(size, open).less(floored), all = new Squares(size, [...floored, ...open]).less(through);
+    // And nothing is gone on in the last square about it all, which is where its ends go out through.
+    const { size, size: [wide, tall] } = this;
+    const not = [...through, [0, 0, wide, 1], [0, tall - 1, wide, 1], [0, 0, 1, tall], [wide - 1, 0, 1, tall]] as const;
+    const walked = new Squares(size, floored).less(not), drops = new Squares(size, open).less([...floored, ...not]);
+    const all = new Squares(size, [...floored, ...open]).less(not);
     return all.pieces().map((on, i) => {
       const { outline, within } = on.lines();
       const wells = drops.pieces().map(d => d.lines().outline).filter(([at]) => on.has(...Ward.near(at!)));
