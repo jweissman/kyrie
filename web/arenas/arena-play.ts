@@ -117,8 +117,8 @@ export class ArenaPlay {
   private get part(): number { return this.holds ? 1 : this.spare * ArenaWalk.ticks / 1000; }
   private get carried(): number { return this.holds || this.down ? 0 : this.part; }
   get bearing(): Bearing & { at: Point } {
-    const drawn = this.walk.ahead(this.carried), swing = this.swing ? (this.swing - 1 + this.part) / ArenaBlows.long : 0;
-    return { ...drawn, swing, lies: Math.min(1, this.lain / 8), look: this.person.look };
+    const swing = this.swing ? (this.swing - 1 + this.part) / ArenaBlows.long : 0;
+    return { ...this.walk.ahead(this.carried), swing, lies: Math.min(1, this.lain / 8), look: this.person.look };
   }
   ratAt({ at, was, before, gone }: Rat): { at: Point; gone: number } {
     return { at: this.partly(was, at), gone: before + (gone - before) * this.part };

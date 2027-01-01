@@ -1,6 +1,5 @@
 import type { Arm, Joints, Leg } from './joints';
 import type { Lofts, Ring, Thick } from './lofts';
-import type { Ink } from './solids';
 import { Space, type Turned, type V } from './space';
 
 // The body itself, on its joints: the trunk, the head, the arms and the legs, in what is worn next to the skin.
