@@ -1,4 +1,5 @@
 import type { Point } from 'kyr-cartographer';
+import type { Bird } from './arena-birds';
 import { ArenaFigure } from './arena-figure';
 import type { ArenaLens } from './arena-lens';
 import type { ArenaPainter, Stood, Thing } from './arena-painter';
@@ -54,6 +55,26 @@ export class ArenaStanding {
         up: t.up, wide: Math.max(t.foot[0], t.foot[1]) / 2 });
     }
     return out;
+  }
+  // Past this many squares up, a bird is over every arch there is.
+  static readonly high = 3.4;
+  // The birds in view, each larger the nearer it comes to the eye. still: of one who asks for less motion, those that
+  // are in the air are gone until they are down.
+  birds(size: Both, still: boolean): Thing[] {
+    const { play, play: { arena: { kinds: { dove } = {} } } } = this, picture = dove && this.strips.of(dove.file);
+    if (!picture) { return []; }
+    const { size: [wide, tall], foot, unit, file } = dove;
+    return play.birds.all.flatMap((b): Thing[] => {
+      const { at, up } = play.birdAt(b), pose = ArenaStanding.pose(b) * 2 * tall;
+      if (still && b.doing === 'flies' || !this.sees([at[0], at[1] - up], size)) { return []; }
+      const left = ArenaStanding.turned(b.facing, dove) * wide;
+      return [{ key: file, picture, cut: [left, pose, wide, tall], shade: [left, pose + tall, wide, tall], foot,
+        unit: unit / (1 + up * 0.045), at, up, wide: 0.25 }];
+    });
+  }
+  // Which row of its pictures: asleep, awake, and its wings wide, half in, and down.
+  private static pose({ doing, beats }: Bird): number {
+    return doing === 'sleeps' ? 0 : doing === 'flies' ? [2, 3, 4, 3][Math.floor(beats) % 4]! : 1;
   }
   // The letters in view that are not taken yet.
   letters(size: Both): Thing[] {

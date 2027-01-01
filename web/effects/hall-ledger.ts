@@ -24,6 +24,7 @@ export class HallLedger {
     flames: { is: 'flames and spells' },
     smoke: { is: 'smoke', gives: 2 },
     crown: { is: 'what hangs over' },
+    birds: { is: 'birds in the air' },
   };
   // Those that give way where a screen does not keep up, the first to go first: what is missed the least for what it
   // costs. The hand, the floor and its light, and whoever stands there never do.

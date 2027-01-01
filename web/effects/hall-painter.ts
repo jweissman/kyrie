@@ -110,6 +110,8 @@ export class HallPainter implements ArenaPainter {
     clock.at('crown');
     gl.disable(gl.DEPTH_TEST);
     floor.tiles(frame.over, hall, 0.35);
+    clock.at('birds');
+    if (frame.aloft?.length) { things.things(frame.aloft, hall); }
     clock.done();
     return !wants.ready || !frame.still && (fires.length > 0 || !!low || pools.pools.all.length > 0);
   }
@@ -130,7 +132,7 @@ export class HallPainter implements ArenaPainter {
     const { canvas, card } = this, { view, points, canvas: [wide, tall] } = frame;
     card.held();
     ArenaCanvas.sized(canvas, [wide, tall]);
-    for (const all of [frame.tiles, frame.over, frame.things]) {
+    for (const all of [frame.tiles, frame.over, frame.things, frame.aloft ?? []]) {
       for (const t of all) { if ('key' in t) { this.takes(t.key, t.picture); } }
     }
     const [x, y] = view.view([0, 0]);

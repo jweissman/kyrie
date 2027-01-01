@@ -47,6 +47,7 @@ export class ArenaPlain implements ArenaPainter {
       this.figure(one, points, rings.find(r => r.through && r.at === one.at));
     }
     for (const t of over) { this.lay(frame, t); }
+    for (const t of frame.aloft ?? []) { this.thing(frame, t, t.cut); }
     if (outlined) { marks.outlined(outlined, points); }
     return false;
   }

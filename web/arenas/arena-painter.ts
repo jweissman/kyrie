@@ -31,11 +31,13 @@ export interface Ring { at: Point; wide: number; through?: number; part?: number
 // All there is to draw of an arena in one frame, by plain values. points: the canvas's to one of the page's; canvas:
 // how many it has each way. seconds: since the page began, or the same always for one who asks for less motion
 // (still). tiles: the floor, in the order they are laid; over: what hangs over it, after all the rest. things: whoever
-// stands there and whatever lies there, the nearest the eye last. swing: a blow, and how far through it is. outlined:
+// stands there and whatever lies there, the nearest the eye last. aloft: what is higher than all that hangs over the
+// floor. swing: a blow, and how far through it is. outlined:
 // what is pointed at. marks: of spells, for a painter that draws effects (SpellMarks).
 export interface Frame { view: ArenaLens; points: number; seconds: number; still: boolean; size: [number, number];
   arena: Arena; who: readonly Stood[]; canvas: readonly [number, number]; tiles: readonly Tile[];
-  over: readonly Tile[]; things: readonly (Stood | Thing)[]; rings: readonly Ring[]; holes: readonly Point[];
+  over: readonly Tile[];
+  things: readonly (Stood | Thing)[]; aloft?: readonly Thing[]; rings: readonly Ring[]; holes: readonly Point[];
   swing?: { at: Point; facing: number; part: number }; marks?: readonly Effect[]; outlined?: Pointed;
   // How many of the painter's effects are done without, the first to go first (ArenaSpared): none, if it is not said.
   spared?: number }

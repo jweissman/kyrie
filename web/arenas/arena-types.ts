@@ -38,6 +38,8 @@ export interface Errand { id: string; does: 'takes' | 'gives'; thing: string; at
   verb: string; after: readonly string[] }
 // A gate as it stands open, laid over its picture for whoever has what opens it (key).
 export interface Open { way: string; key: string; piece: Single }
+// Where birds come down: its middle, how far about that they are, and how many sleep there at first.
+export interface Roost { at: Point; reach: number; many: number }
 // A crystal that makes whoever takes it somebody (DR-691). name: as it is pointed at. of: the class it is for; cut:
 // which of the pictures it is (gem- and this, among the kinds); reach: how far its foot goes from its middle.
 export interface Crystal { name: string; of: string; cut: string; at: Point; reach: number }
@@ -65,7 +67,7 @@ export interface Arena {
   overhead?: readonly Overhead[]; below?: Below; crystals?: readonly Crystal[];
   // held: what the shelves, the crates and the tombs hold, by the name of each (src/world/contents.ts).
   held?: Readonly<Record<string, Held>>;
-  errands?: readonly Errand[]; opened?: readonly Open[];
+  errands?: readonly Errand[]; opened?: readonly Open[]; roosts?: readonly Roost[];
   // It is not among those offered by name until it has been come to.
   later?: true;
   // rats: how many it has. wakes: where one who falls there wakes, if not where one comes in.

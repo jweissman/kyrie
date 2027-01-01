@@ -4,6 +4,7 @@ import type { ArenaSheet } from '../../src/topology/arenas/arena-types';
 import { ArenaBook } from './arena-book';
 import { ArenaRules } from './arena-rules';
 import { ArenaTiles } from './arena-tiles';
+import { DoveDrawn } from './dove-drawn';
 import { LetterDrawn } from './letter-drawn';
 import { Pictures } from './pictures';
 import { SeenBelow, type Flat } from './seen-below';
@@ -34,9 +35,10 @@ export class ArenasKept {
   }
   // Put beside a site's arenas' page: the pictures, and every sheet in one script the page reads them from.
   static async put(site: string): Promise<void> {
-    const made = join(site, 'arenas/made'), sheets: string[] = [], letter = LetterDrawn.strip();
+    const made = join(site, 'arenas/made'), sheets: string[] = [], letter = LetterDrawn.strip(), dove = DoveDrawn.strip();
     await mkdir(made, { recursive: true });
     await Pictures.clear({ ...letter, box: [0, 0, 0, 0] }, join(made, ArenaTellings.letter), 90);
+    await Pictures.clear({ ...dove, box: [0, 0, 0, 0] }, join(made, ArenaTellings.dove), 80);
     for (const { kind, key } of this.shown) {
       const laid = ArenaBook.all.laid(kind, key);
       const at = await this.drawn(kind, key, await this.digest([laid, SeenBelow.under(laid)]));
@@ -45,7 +47,9 @@ export class ArenasKept {
       // A floor that there is no going down to is not seen either.
       const goes = below && this.shown.some(s => s.kind === below.arena);
       const told = ArenaTellings.of(sheet), takes = told.errands?.some(e => e.does === 'takes');
-      const kinds = takes && { kinds: { ...told.kinds, letter: ArenaTellings.pictured(letter) } };
+      const more = { ...takes && { letter: ArenaTellings.pictured(letter) },
+        ...told.roosts?.length && { dove: ArenaTellings.pictured(dove, ArenaTellings.dove) } };
+      const kinds = Object.keys(more).length && { kinds: { ...told.kinds, ...more } };
       sheets.push(JSON.stringify({ ...told, ...kinds, ...goes && { below } }));
     }
     await Bun.write(join(made, 'arenas.js'), `self.kyrieArenas=[${sheets.join(',')}];\nself.kyrieRules=${

@@ -30,7 +30,7 @@ export class ArenaWalk {
   // The side by which they last went round something, 1 to the right of their way and -1 to the left.
   private side = 1;
   constructor(private readonly ground: ArenaGround, start: Point) { this.at = ground.stood(start); }
-  // By the keys: so much across and down. It ends any walk to a place.
+  // By the keys: so much across and down, less than one of both where they are to walk. It ends any walk to a place.
   head(to: Point): void { this.heading = to; if (to[0] || to[1]) { this.way = []; } }
   // To a place, as near as can be stood; where that is, if there is a way.
   to(place: Point): Point | undefined { this.way = this.ground.way(this.at, place); return this.way.at(-1); }
@@ -67,7 +67,8 @@ export class ArenaWalk {
   // what is left of the way.
   private wanted(): { to: Point; way: Point[] } {
     const long = Math.hypot(...this.heading as [number, number]), each = ArenaWalk.full / ArenaWalk.ticks;
-    if (long) { return { to: [this.heading[0] / long, this.heading[1] / long], way: this.way }; }
+    const [x, y] = this.heading, whole = Math.max(1, long);
+    if (long) { return { to: [x / whole, y / whole], way: this.way }; }
     for (const [i, [x, y]] of this.way.entries()) {
       const dx = x - this.at[0], dy = y - this.at[1], far = Math.hypot(dx, dy), last = i === this.way.length - 1;
       if (far < (last ? each / 2 : 0.3)) { continue; }

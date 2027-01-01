@@ -25,6 +25,7 @@ export class GreatArcade {
       d.room(id, box(left, 82, 12, 9), { finish: 'rough' });
     }
     this.over(d); this.ground(d); this.stands(d); this.found(d); this.planted(d); this.lights(d);
+    this.birds(d);
     d.way('west_stair', ['arcade', 'west_tower'], box(23, 88, 3.5, 2)).way('east_stair', ['arcade', 'east_tower'],
       box(37.5, 88, 3.5, 2));
     const part = d.done({ kind: 'great-arcade', of: 'hall-of-the-tree', name: 'The long arcade', start: [mid, 4],
@@ -140,6 +141,14 @@ export class GreatArcade {
         d.thing('hedge', [mid + side * 17 - 0.7, at + way * 4.6 - 0.7], { size: [1.4, 1.4] });
         d.thing('flowers', [x - 4, at + way * 9 - 0.5], { size: [3, 1] });
       }
+    }
+  }
+  // Doves asleep on the star, and where else they come down: the grass of either court, at either end of it.
+  private static birds(d: ArenaDraft): void {
+    const { mid, round: { at } } = this;
+    d.roost([mid, at], 5, 9);
+    for (const side of [-1, 1]) {
+      for (const way of [-1, 1]) { d.roost([mid + side * 13.5, at + way * 20], 2.2); }
     }
   }
   private static lights(d: ArenaDraft): void {
