@@ -1,3 +1,4 @@
+import type { City } from 'kyr-cartographer';
 import { ArenaCanvas } from '../arenas/arena-canvas';
 import { ArenaLens } from '../arenas/arena-lens';
 import { CityLaid } from './city-laid';
@@ -13,10 +14,16 @@ class CityMain {
   hour = Number(new URLSearchParams(location.search).get('hour') ?? 18);
   private last = 0;
   private held?: [number, number];
-  constructor() {
-    const city = CitySample.city();
+  // plan: the name of a city kept beside the page, as it was planned.
+  static async start(): Promise<void> {
+    const plan = new URLSearchParams(location.search).get('plan');
+    new CityMain(plan ? await (await fetch(`${plan}.json`)).json() as City : CitySample.city());
+  }
+  constructor(city: City) {
     this.box.append(this.painter.canvas);
-    this.painter.takes(new CityLaid(city));
+    const from = performance.now(), laid = new CityLaid(city), then = performance.now();
+    this.painter.takes(laid);
+    console.info(`laid in ${Math.round(then - from)} ms, given to the card in ${Math.round(performance.now() - then)}`);
     this.page.fit();
     this.lens.of([0, -66, city.size[0], city.size[1] + 72], this.page.size);
     this.box.addEventListener('wheel', e => { e.preventDefault(); this.lens.nearer(Math.exp(-e.deltaY * 0.0017), [e.clientX, e.clientY]); }, { passive: false });
@@ -35,4 +42,4 @@ class CityMain {
     this.painter.paint({ lens, size, canvas: dots, hour, seconds: now / 1000 });
   }
 }
-new CityMain();
+void CityMain.start();

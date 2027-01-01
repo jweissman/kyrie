@@ -25,7 +25,7 @@ export class CityPainter {
   // How many squares stand for a square of height, up the page: the hall's own measure.
   static readonly rise = 1.15;
   private static readonly shade = 4096;
-  private static readonly high = 2048;
+  private static readonly high = 4096;
   private given: Given[] = [];
   private laid?: CityLaid;
   private heights?: Drawn;
@@ -77,7 +77,7 @@ export class CityPainter {
   }
   private glowed({ glows }: CityLaid): void {
     const { card, card: { gl } } = this, told = new Float32Array(glows.flatMap(({ at, high, reach, ink }) => [...at, high, reach, ...ink, 0]));
-    this.glows ??= card.drawn([2048, 2048], { of: gl.RGBA16F });
+    this.glows ??= card.drawn([3072, 3072], { of: gl.RGBA16F });
     card.onto(this.glows, [0, 0, 0, 0]);
     const vao = gl.createVertexArray(), buffer = gl.createBuffer();
     gl.bindVertexArray(vao);
@@ -142,7 +142,7 @@ export class CityPainter {
     const { laid, texel, top } = this, toward = CityHour.toward(of), [wide, tall] = laid!.city.size;
     const scale = canvas[0] / size[0] * lens.scale, rows = [box[1] - 4, box[3] - box[1] + CityPainter.rise * top + 8];
     return { lens: [box[0], box[1], scale, 1], canvas, rows, flips: [1, 0], sunward: this.sunward, about: this.about, sun: toward, sunlight: of.sun,
-      skylight: of.sky, haze: of.haze, hazes: [box[3] + 10, 0.0011 * of.thick, 0.03, Math.max(wide, tall)], how: [of.lamps * 1.5, 0.05 + texel * 1.6, 1.1 / CityPainter.shade, of.windows],
+      skylight: of.sky, haze: of.haze, hazes: [box[3] + 10, Math.min(0.0011, 0.42 / (box[3] - box[1])) * of.thick, 0.03, Math.max(wide, tall)], how: [of.lamps * 1.5, 0.05 + texel * 1.6, 1.1 / CityPainter.shade, of.windows],
       seconds: [seconds], above: of.haze, picked: [picked, 0, 0, 0] };
   }
   paint(seen: Seen): void {

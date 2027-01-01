@@ -71,8 +71,8 @@ vec3 lamplit(vec3 p, vec3 n) {
 }
 vec3 hazed(vec3 c, vec3 p) {
   float far = max(0., hazes.x - p.y), low = exp(-max(0., p.z) * hazes.z);
-  float past = max(0., max(max(-p.x, p.x - hazes.w), max(-p.y, 0.)));
-  return mix(mix(c, haze, (1. - exp(-far * hazes.y)) * (.25 + .75 * low)), haze, smoothstep(0., 170., past));
+  float past = max(max(-p.x, p.x - hazes.w), -p.y);
+  return mix(mix(c, haze, (1. - exp(-far * hazes.y)) * (.25 + .75 * low)), haze, smoothstep(-160., 240., past));
 }`;
 
 const n = (name: Parameters<typeof CityStuffs.of>[0]): string => `${CityStuffs.of(name)}`;
@@ -127,14 +127,19 @@ Made stuff(int of, vec2 p, vec3 w, float own, float px) {
     m.ink = mix(tint(146., 128., 96.), tint(116., 106., 88.), broad) * (.66 + .5 * straw) * mix(1., .74 + .3 * smoothstep(0., .2, row), seen(px, .5));
   } else if (of == ${n('lead')} || of == ${n('copper')}) {
     float roll = abs(fract(p.x / .7) - .5) * .7, seam = line(.35 - roll, .03, px);
-    m.ink = (of == ${n('lead')} ? tint(124., 132., 142.) : mix(tint(86., 148., 128.), tint(112., 142., 116.), broad)) * (.76 + .4 * mid) * (1. - .35 * seam); m.shine = .8;
+    m.ink = (of == ${n('lead')} ? tint(92., 99., 108.) : mix(tint(86., 148., 128.), tint(112., 142., 116.), broad)) * (.76 + .4 * mid) * (1. - .35 * seam); m.shine = .8;
   } else if (of == ${n('cobble')}) {
     vec2 q = p / .27, i = floor(q + .5 * vec2(mod(floor(q.y), 2.), 0)), f = fract(q + .5 * vec2(mod(floor(q.y), 2.), 0)) - .5; float there = seen(px, .27);
     m.ink = mix(tint(116., 108., 98.), tint(98., 96., 96.), broad) * mix(.86, (.62 + .5 * hash(i)) * (1.15 - 1.5 * dot(f, f)), there) * (.82 + .3 * mid);
     m.way = normalize(w + vec3(f * .9 * there, 0)); m.shine = .2;
   } else if (of == ${n('earth')} || of == ${n('gravel')}) {
     m.ink = (of == ${n('earth')} ? tint(106., 94., 78.) : tint(150., 138., 116.)) * (.66 + .36 * broad + .24 * mid + .2 * fine);
-  } else if (of == ${n('grass')} || of == ${n('field')}) {
+  } else if (of == ${n('field')}) {
+    // Each field is at its own work, and is ploughed its own way.
+    float turn = own * 40., row = sin(dot(p, vec2(cos(turn), sin(turn))) * 2.6) * seen(px, 2.4), at_ = dot(p, vec2(cos(turn), sin(turn))) * .11;
+    vec3 a = own < .3 ? tint(96., 104., 58.) : own < .55 ? tint(152., 132., 82.) : own < .75 ? tint(112., 94., 72.) : tint(122., 120., 70.);
+    m.ink = a * (.74 + .22 * broad + .1 * mid + .1 * row + .16 * noise(vec2(at_ * 6., own * 9.)));
+  } else if (of == ${n('grass')}) {
     m.ink = mix(tint(78., 88., 54.), tint(112., 108., 70.), broad * .7 + .3 * noise(p * .07)) * (.72 + .3 * mid + .24 * fine);
   } else if (of == ${n('boards')}) {
     float board = floor(p.x / .26);
@@ -242,7 +247,7 @@ void main() {
   float open = opened(at, vec3(0, 0, 1)), lit = sunned(at, vec3(0, 0, 1));
   vec3 mirrored = texture(turned, s).rgb; float there = texture(turned, s).a;
   vec3 sky = mix(above * .6, skylight * .8, .5);
-  vec3 deep = vec3(.014, .028, .03) * (skylight * 2.2 * open + sunlight * .5 * lit) + lamplit(at, vec3(0)) * .05;
+  vec3 deep = vec3(.01, .026, .03) * (skylight * 2.2 * open + sunlight * .5 * lit) + lamplit(at, vec3(0)) * .05;
   float fresnel = .17 + .5 * pow(1. - max(0., dot(n, vec3(0, .7546, .6562))), 2.);
   vec3 c = deep + mix(sky * open, mirrored, there) * fresnel * 1.35;
   vec3 half_ = normalize(sun + vec3(0, .7546, .6562));

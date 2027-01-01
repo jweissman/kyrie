@@ -11,8 +11,8 @@ export class CityHour {
     [5, { turn: 0.52, up: 0.11, sun: [0.16, 0.22, 0.4], sky: [0.07, 0.1, 0.2], haze: [0.05, 0.07, 0.13], lamps: 0.8, windows: 0.12, thick: 1.1, bright: 1.5 }],
     [7, { turn: 0.97, up: 0.04, sun: [3.2, 1.7, 0.9], sky: [0.3, 0.36, 0.52], haze: [0.66, 0.5, 0.46], lamps: 0.35, windows: 0.18, thick: 1.5, bright: 0.95 }],
     [12, { turn: 0.66, up: 0.14, sun: [3.3, 2.95, 2.45], sky: [0.42, 0.54, 0.74], haze: [0.6, 0.7, 0.8], lamps: 0, windows: 0, thick: 0.8, bright: 0.72 }],
-    [16.5, { turn: 0.44, up: 0.065, sun: [3.9, 2.35, 1.15], sky: [0.34, 0.42, 0.62], haze: [0.62, 0.5, 0.44], lamps: 0.12, windows: 0.1, thick: 1.1, bright: 0.88 }],
-    [18, { turn: 0.455, up: 0.034, sun: [3.3, 1.5, 0.66], sky: [0.2, 0.25, 0.44], haze: [0.33, 0.25, 0.28], lamps: 0.8, windows: 0.42, thick: 1.3, bright: 1.12 }],
+    [16.5, { turn: 0.44, up: 0.065, sun: [3.9, 2.35, 1.15], sky: [0.34, 0.42, 0.62], haze: [0.5, 0.45, 0.45], lamps: 0.12, windows: 0.1, thick: 0.7, bright: 0.88 }],
+    [18, { turn: 0.455, up: 0.034, sun: [3.3, 1.5, 0.66], sky: [0.2, 0.25, 0.44], haze: [0.27, 0.22, 0.27], lamps: 0.8, windows: 0.42, thick: 0.8, bright: 1.14 }],
     [20, { turn: 0.6, up: 0.1, sun: [0.3, 0.4, 0.66], sky: [0.085, 0.12, 0.235], haze: [0.06, 0.085, 0.16], lamps: 1, windows: 0.5, thick: 1, bright: 1.45 }],
     [24, { turn: 0.65, up: 0.13, sun: [0.3, 0.41, 0.7], sky: [0.07, 0.1, 0.2], haze: [0.05, 0.07, 0.13], lamps: 1, windows: 0.2, thick: 1, bright: 1.5 }],
   ];

@@ -17,7 +17,7 @@ export interface Glow { at: Point; high: number; reach: number; ink: readonly [n
 // are drawn. It makes up nothing that the plan does not say.
 export class CityLaid {
   // How many squares of the ground a piece is over, each way.
-  private static readonly tile = 48;
+  private static readonly tile = 120;
   readonly land: CityLand;
   readonly things: CityThing[] = [];
   readonly glows: Glow[] = [];
@@ -54,7 +54,8 @@ export class CityLaid {
     }
     // The greater lies under the less.
     for (const [i, open] of opens.toSorted((a, b) => Math.abs(Flat.round(b.outline)) - Math.abs(Flat.round(a.outline))).entries()) {
-      this.spread(open, open.outline, { lies: 1 + Math.min(i, 60), stuff: CityStuffs.of(open.paved) });
+      this.spread(open, open.outline, { lies: 1 + Math.min(i, 60), own: CityLaid.own(open.id),
+        stuff: CityStuffs.of(open.kind === 'field' ? 'field' : open.paved) });
     }
     for (const way of ways.filter(w => w.kind !== 'wall-walk')) {
       const thing = this.named(way), rank = { lane: 64, stair: 65, street: 66, quay: 67, road: 68, 'wall-walk': 0 }[way.kind];

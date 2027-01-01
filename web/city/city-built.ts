@@ -92,7 +92,7 @@ export class CityBuilt {
   private chimney([x, y]: Point, [level, high]: U, how: Of): void {
     const on = (half: number): Point[] => [[x - half * 1.3, y - half], [x + half * 1.3, y - half], [x + half * 1.3, y + half],
       [x - half * 1.3, y + half]], stuff = CityStuffs.of('brick'), top = level + high;
-    this.roofs.slab(on(0.34), [top - Math.min(high, 4), top], { ...how, stuff });
+    this.roofs.slab(on(0.34), [level, top], { ...how, stuff });
     this.roofs.slab(on(0.43), [top - 0.3, top - 0.12], { ...how, stuff });
   }
 }
