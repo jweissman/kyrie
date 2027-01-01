@@ -1,4 +1,5 @@
 import type { Point } from 'kyr-cartographer';
+import type { Kept } from '../../../src/survival/hall-kept';
 import { HallNames } from '../../../src/survival/hall-names';
 import type { Happening, Harms, Receipt, SpellId } from '../../../src/survival/hall-types';
 import { ArenaFigure } from '../arena-figure';
@@ -67,14 +68,15 @@ export class HallPlay {
     this.ground = HallRoom.ground(room);
     this.walk = new HandWalk(this.ground, room.start);
   }
-  // Another run, by its key.
-  opens(key: string): void {
-    this.rules.opens(key);
+  // Another run, by its key; from: taken up where one stood, for whoever looks at the hall late in a run
+  // (scripts/survival/hall-late.ts).
+  opens(key: string, from?: Kept): void {
+    this.rules.opens(key, undefined, from);
     for (const those of [this.rats, this.sparks, this.bolts, this.spells, this.stones, this.found, this.blows,
       this.feel, this.balls]) {
       those.clear();
     }
-    this.walk = new HandWalk(this.ground, this.room.start);
+    this.walk = new HandWalk(this.ground, from?.at ?? this.room.start);
     [this.hurts.all, this.hurts.edge] = [[], 0];
     this.done = { met: 0, fell: 0 };
     this.sees = [0, 0];
