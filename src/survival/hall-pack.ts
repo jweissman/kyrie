@@ -81,13 +81,8 @@ export class HallPack {
     const { signature: { ability } } = HallCast.spells();
     const does = Content.abilities.find(a => a.id === ability)?.effects.find(e => e.kind === 'damage');
     if (does?.kind !== 'damage') { throw new Error(`${ability} does no harm`); }
-    return Amounts.mean(does.amount, Effects.context(f)) + this.added(f);
+    return Amounts.mean(does.amount, Effects.context(f)) + (Effects.modifiers(f).bonusSpellDamage ?? 0);
   }
-  private static added(f: Fighter): number { return Effects.modifiers(f).bonusSpellDamage ?? 0; }
-  // The harm of one that nobody adds to.
-  static get bare(): number { return this.plain ??= this.unhelped(this.mage([]).fighter); }
-  private static plain?: number;
-  private static unhelped(f: Fighter): number { return this.harm(f) - this.added(f); }
   // What each number is made of: theirs with nothing on, and then by how much each thing worn moves it, put on in the
   // body's order, head to foot. So it always comes to the number, and a coat under better bracers is said to do
   // nothing. What halves the pace of one who is laden is said last, of all before it.
