@@ -60,6 +60,10 @@ export class ArenaView {
     this.lens.glide(play.walk.at, this.near, once ? 1 : ArenaView.coming);
     this.wake();
   }
+  // Every effect put on, or off again, in place: another painter has the floor (ArenaPainters).
+  turned(): void {
+    if (this.painters.turned() && this.shown) { void this.set(this.shown.standing.play).then(this.wake.bind(this)); }
+  }
   // Made ready for the painter there is, and then put in the place of what was shown.
   private async set(play: ArenaPlay): Promise<void> {
     const { painters: { now: painter }, lens } = this;
