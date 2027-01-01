@@ -49,7 +49,8 @@ export class ThingBrush {
   }
   light(x: number, y: number, bright: number, reach: number): void { this.lamps.push({ x, y, bright, reach }); }
   // A fire, whose flame may be another's to draw.
-  burns([x, y]: readonly [number, number], [bright, reach]: readonly [number, number], fire: Lamp['fire'] & object): void {
+  burns([x, y]: readonly [number, number], [bright, reach]: readonly [number, number],
+    fire: Lamp['fire'] & object): void {
     this.lamps.push({ x, y, bright, reach, fire });
   }
   candle(x: number, y: number, on: number): void {

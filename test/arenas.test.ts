@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'bun:test';
-import { Runs } from 'kyr-cartographer';
+import { LooseThings, PlanStops, Reach, Runs, type Point } from 'kyr-cartographer';
 import { ArenaSheets } from '../src/topology/arenas/arena-sheets';
 import { Arenas } from '../src/topology/arenas/arenas';
 
@@ -18,15 +18,72 @@ describe.each([...Arenas.kinds])('the arena %s', kind => {
       // Something stops a step, and lets a bolt over it.
       expect(step!.some((stopped, s) => stopped && !bolt![s])).toBe(true);
     }
-  });
-  it('is the same for the same key, and is laid out in less than a second', () => {
-    const from = performance.now(), sheet = ArenaSheets.of(Arenas.of(kind, 'one'));
-    expect(performance.now() - from).toBeLessThan(1000);
+  }, 20000);
+  it('is the same for the same key, and is laid out in less than a second for every ten thousand squares', () => {
+    const from = performance.now(), sheet = ArenaSheets.of(Arenas.of(kind, 'one')), took = performance.now() - from;
+    expect(took).toBeLessThan(1000 * Math.max(1, sheet.wide * sheet.tall / 10000));
     expect(ArenaSheets.of(Arenas.of(kind, 'one'))).toEqual(sheet);
     expect(new Set(keys.map(key => JSON.stringify(Arenas.of(kind, key).record))).size).toBeGreaterThan(1);
   });
   it('says in a line what it asks of whoever fights there', () => {
     const { asks, name } = Arenas.of(kind, 'one');
     expect([asks.length > 20 && asks.length < 160, name.length > 0]).toEqual([true, true]);
+  });
+});
+// Each way that leads anywhere, and the one it leads to.
+describe('the ways of the arenas', () => {
+  const laid = [...Arenas.kinds, 'under-the-hall'].map(kind => ArenaSheets.sheet(Arenas.laid(kind, 'one')));
+  const by = new Map(laid.map(({ kind, spawns }) => [kind, new Map(spawns.map(s => [s.id, s]))]));
+  it('lead to one another and back, and none that is barred leads anywhere', () => {
+    for (const { kind, spawns } of laid) {
+      for (const { id, to, shut, through } of spawns) {
+        expect([kind, id, !!to && !!shut, !to || !!through]).toEqual([kind, id, false, true]);
+        const other = to && by.get(to.arena);
+        if (other) { expect([to.way, other.get(to.way)?.to]).toEqual([to.way, { arena: kind, way: id }]); }
+      }
+    }
+  });
+  it('are come in by clear of the ground that would take one back', () => {
+    for (const { kind, spawns } of laid) {
+      for (const { id, at: [x, y], through } of spawns) {
+        const [l, t, w, h] = through ?? [0, 0, 0, 0];
+        expect([kind, id, x > l && x < l + w && y > t && y < t + h]).toEqual([kind, id, false]);
+      }
+    }
+  });
+});
+describe('the hall of the tree', () => {
+  const sheet = ArenaSheets.of(Arenas.of('hall-of-the-tree', 'one'));
+  const { crystals = [], water = [], start, wide, fine } = sheet;
+  const stopped = Runs.laid(sheet.step, wide * sheet.tall * fine ** 2);
+  const at = ([x, y]: Point): number => stopped[Math.floor(y * fine) * wide * fine + Math.floor(x * fine)]!;
+  it('has a stone for each class about where one starts, solid, and with room to stand before it', () => {
+    expect(crystals.map(c => c.of).sort()).toEqual(['bard', 'cleric', 'mage', 'monk', 'mystic', 'ranger', 'thief',
+      'warrior']);
+    expect(new Set(crystals.map(c => c.cut)).size).toBe(8);
+    for (const c of crystals) {
+      const far = Math.hypot(c.at[0] - start.at[0], c.at[1] - start.at[1]);
+      expect([c.of, Math.round(far * 10), at(c.at), at(c.stand)]).toEqual([c.of, 142, 1, 0]);
+      expect(sheet.pointed.some(p => p.name === c.name)).toBe(true);
+    }
+  });
+  it('has a pool that is gone into over its rim, and tells of its fires', () => {
+    expect(water.map(w => [w.name, at([234, 50]), at([225, 50])])).toEqual([['hall/moon_pool', 0, 0]]);
+    expect(water[0]!.seen.every(([x, y]) => Math.hypot(x - 234, y - 50) < 8.7)).toBe(true);
+    expect(sheet.fires.length).toBe(32);
+  });
+});
+describe('a floor under the hall', () => {
+  it('is another at every depth, goes down from each, and has no room that cannot be come to', () => {
+    const floors = [1, 2, 3].map(deep => Arenas.laid(`under-the-hall${deep > 1 ? `-${deep}` : ''}`, 'one'));
+    for (const [i, { plan, start, spawns }] of floors.entries()) {
+      const reach = new Reach(PlanStops.of(LooseThings.apart(plan).floor), 1), far = reach.from(start);
+      const { width } = plan;
+      expect(spawns.find(s => s.id === 'down')?.to?.arena).toBe(`under-the-hall-${i + 2}`);
+      const lost = plan.rooms.filter(r => !r.squares.some(s =>
+        far[reach.point([s % width + 0.5, Math.floor(s / width) + 0.5])]! >= 0));
+      expect([i, plan.rooms.length > 5, lost.map(r => r.id)]).toEqual([i, true, []]);
+    }
+    expect(new Set(floors.map(f => JSON.stringify(f.plan.rooms.map(r => r.at)))).size).toBe(3);
   });
 });

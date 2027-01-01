@@ -22,7 +22,8 @@ export class PlanStops {
     roots: 'nothing', bones: 'nothing', rubble: 'nothing', mushroom: 'nothing', flowers: 'nothing', lily: 'nothing',
     koi: 'nothing', pillar: 'both', statue: 'both', shelf: 'both', rack: 'both', hearth: 'both', spike: 'both',
     tree: 'both', cypress: 'both', fir: 'both', palm: 'both', blossom: 'both', willow: 'both', oldtree: 'both',
-    obelisk: 'both', idol: 'both', crystal: 'both', gem: 'both', basin: 'nothing', bed: 'nothing', iceform: 'both', bell: 'both', orrery: 'both', tank: 'both', turbine: 'both', machine: 'both', panel: 'both',
+    obelisk: 'both', idol: 'both', crystal: 'both', gem: 'both', basin: 'nothing', bed: 'nothing', iceform: 'both',
+      bell: 'both', orrery: 'both', tank: 'both', turbine: 'both', machine: 'both', panel: 'both',
     greatthrone: 'both', cage: 'both' };
   readonly wide: number;
   readonly tall: number;
@@ -30,7 +31,8 @@ export class PlanStops {
   readonly bolt: Uint8Array;
   private constructor(plan: FloorPlan, readonly fine: number,
     private readonly stops: NonNullable<StopsAsked['stops']>) {
-    const { open, within, wide, tall } = new Sheet(plan, fine, { left: 0, top: 0, across: plan.width, down: plan.height });
+    const { open, within, wide, tall } = new Sheet(plan, fine,
+      { left: 0, top: 0, across: plan.width, down: plan.height });
     this.wide = wide; this.tall = tall;
     this.step = Uint8Array.from(open.at, v => v > 0.5 ? 0 : 1);
     if (!plan.shapes && plan.made !== 'built') { this.worn(plan); }
@@ -58,10 +60,15 @@ export class PlanStops {
     }
     this.lying(plan.shapes?.marks ?? []);
     for (const tree of plan.shapes?.trees ?? []) { this.rooted(TreeRoots.of(tree)); }
-    for (const { kind, foot, round } of PlanSolids.of(plan)) {
+    this.stand(plan);
+  }
+  // Puts more things on it, each where it stops what it does.
+  stand(things: Pick<FloorPlan, 'fixtures'>): this {
+    for (const { kind, foot, round } of PlanSolids.of(things)) {
       const stop = this.of(kind) ?? 'step', [x, y, w, h] = foot;
       if (round) { this.round([x + w / 2, y + h / 2], w / 2, stop); } else { this.box(foot, stop); }
     }
+    return this;
   }
   static of(plan: FloorPlan, { fine = this.fine, stops }: StopsAsked = {}): PlanStops {
     return new PlanStops(plan, fine, { ...this.by, ...stops });

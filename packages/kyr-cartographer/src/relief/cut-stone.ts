@@ -11,13 +11,13 @@ type Four = [r: number, g: number, b: number, a: number];
 type Line = readonly [from: Three, along: Three];
 // What a line comes to first: a face of the stone or, where it is not that, of its foot; and where.
 interface Met { facets: Facets; through: Through; gem: boolean; at: Three }
-// How the light takes the face that a line goes in by; how much comes back of the face behind that; how near it is to an
-// edge of either; and how high up it is.
+// How the light takes the face that a line goes in by; how much comes back of the face behind that; how near it is to
+// an edge of either; and how high up it is.
 interface Seen { surface: number; inner: number; edge: number; back: number; high: number }
 export interface CutAsked { cut: StructureCut; unit: number; face: Colour; light?: Colour }
 
-// A stone set up on its foot, as it is looked at through its faces: dark; its shadow; and the light within it by itself,
-// to be laid over it as strongly as it is lit.
+// A stone set up on its foot, as it is looked at through its faces: dark; its shadow; and the light within it by
+// itself, to be laid over it as strongly as it is lit.
 export class CutStone {
   // How far up the page a square of height goes (Raised).
   private static readonly over = 1.15;
@@ -36,7 +36,8 @@ export class CutStone {
   private readonly all: readonly Facets[];
   private readonly rough = Grain.of(7, 11);
   private readonly veils = Grain.of(9, 5);
-  private constructor(cut: StructureCut, private readonly face: Colour, private readonly lit: Colour = CutStone.bright) {
+  private constructor(cut: StructureCut, private readonly face: Colour,
+    private readonly lit: Colour = CutStone.bright) {
     this.stone = Cuts.of(cut); this.all = [...Cuts.base, ...this.stone.parts];
   }
   private static long([x, y, z]: Three): Three { const l = Math.hypot(x, y, z); return [x / l, y / l, z / l]; }
@@ -54,10 +55,12 @@ export class CutStone {
         const out: Four = [0, 0, 0, 0], within: Four = [0, 0, 0, 0];
         let shade = 0;
         for (let k = 0; k < n * n; k++) {
-          const i = k % n, j = Math.floor(k / n), u = (x + (i + 0.5) / n - left) / unit, v = (y + (j + 0.5) / n - top) / unit;
+          const i = k % n, j = Math.floor(k / n), u = (x + (i + 0.5) / n - left) / unit;
+          const v = (y + (j + 0.5) / n - top) / unit;
           of.seen([u, v], out, within);
           // The sun is broad: what is far off throws a softer edge.
-          shade += of.shaded([[u, v, 0], [this.sun[0] + 0.05 * (i - 1), this.sun[1] + 0.05 * (j - 1), this.sun[2]]]) ? 1 : 0;
+          shade += of.shaded([[u, v, 0], [this.sun[0] + 0.05 * (i - 1), this.sun[1] + 0.05 * (j - 1), this.sun[2]]])
+            ? 1 : 0;
         }
         this.keep(dark, p, out); this.keep(lit, p, within); dark[wide * tall * 4 + p + 3] = 107 * shade / n / n;
       }
@@ -107,7 +110,8 @@ export class CutStone {
     const taken = Math.max(0, CutStone.dot(CutStone.light, facets.faces[through.into]!));
     const rough = 0.9 + 0.2 * this.rough.point(Math.floor((x + z) * 96), Math.floor((y + z) * 96));
     // Darker close about what stands in it.
-    const near = Cuts.foot.high - z < 0.001 && this.stone.parts.some(p => p.through([x - 0.05, y - 0.03, z + 0.01], [0, 0, 1]));
+    const near = Cuts.foot.high - z < 0.001
+      && this.stone.parts.some(p => p.through([x - 0.05, y - 0.03, z + 0.01], [0, 0, 1]));
     const tone = (0.4 + 0.72 * taken) * rough * (near ? 0.6 : 1) * (through.edge < 0.012 ? 1.16 : 1);
     return this.in(this.face, tone);
   }
@@ -132,7 +136,8 @@ export class CutStone {
   // With no light of its own: its colour is deep in it, and its faces are told by the light of the room on them.
   private dull({ surface, inner, edge, back, high }: Seen): Colour {
     const [r, g, b] = this.mixed(0.05 + 0.34 * inner + 0.08 * back), grey = (r + g + b) / 3 * 0.28;
-    return this.in([grey + r * 0.72, grey + g * 0.72, grey + b * 0.72], (0.34 + 0.62 * surface) * (0.75 + 0.25 * Math.min(1, high / 0.6)),
+    return this.in([grey + r * 0.72, grey + g * 0.72, grey + b * 0.72], (0.34 + 0.62 * surface)
+      * (0.75 + 0.25 * Math.min(1, high / 0.6)),
       46 * surface ** 1.6 + 26 * edge);
   }
   // Lit from within, most at its heart, so that the faces behind are seen through those before.

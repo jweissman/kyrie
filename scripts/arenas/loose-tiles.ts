@@ -22,7 +22,8 @@ export class LooseTiles {
       kinds[kind] = { ...await this.kept(strip, folder, `${name}/loose/${kind}.webp`), ...light && { light },
         broken: pieces };
     }
-    // A gem is dark, and what lights it is laid over it as strongly as it is lit; no light of the floor's falls on that.
+    // A gem is dark, and what lights it is laid over it as strongly as it is lit; no light of the floor's falls on
+    // that.
     for (const { cut = 'spire' } of gems) {
       const { dark, lit } = CutStone.drawn({ cut, unit: 48, face: CutStone.face(plan) });
       kinds[`gem-${cut}`] = { ...await this.kept(dark, folder, `${name}/loose/gem-${cut}.webp`),
@@ -32,7 +33,8 @@ export class LooseTiles {
     await Pictures.write(light, `${folder}/${name}/light.webp`, 90);
     return { kinds, light: { file: `${name}/light.webp`, unit: FloorLight.unit } };
   }
-  private static async kept({ size, unit, foot, turns, ...picture }: Strip, folder: string, file: string): Promise<Shown> {
+  private static async kept({ size, unit, foot, turns, ...picture }: Strip, folder: string,
+    file: string): Promise<Shown> {
     await Pictures.clear({ ...picture, box: [0, 0, 0, 0] }, `${folder}/${file}`, 86);
     return { file, size, unit, foot, turns };
   }

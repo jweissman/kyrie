@@ -65,8 +65,12 @@ export class GreatHall {
     d.mark(box(60, 9, 4, 18), { lies: 'carpet', tone: 0 }); d.mark(box(60, 73, 4, 14), { lies: 'carpet', tone: 0 });
   }
   private static fires(d: ArenaDraft): void {
-    for (const [x, y] of [[38, 34], [83, 34], [38, 63], [83, 63]] as const) { d.thing('greatfire', [x, y], { size: [3, 3] }); }
-    for (const [x, y] of [[16, 16], [106, 16], [16, 82], [106, 82]] as const) { d.thing('greatfire', [x, y], { size: [2, 2] }); }
+    for (const [x, y] of [[38, 34], [83, 34], [38, 63], [83, 63]] as const) {
+      d.thing('greatfire', [x, y], { size: [3, 3] });
+    }
+    for (const [x, y] of [[16, 16], [106, 16], [16, 82], [106, 82]] as const) {
+      d.thing('greatfire', [x, y], { size: [2, 2] });
+    }
     for (const x of [55, 68]) { d.thing('brazier', [x, 5]); }
   }
   // What whoever was here last left in the aisles: benches along the walls and between the pillars, stores by two of
@@ -76,7 +80,9 @@ export class GreatHall {
     for (const [x, y] of [[38, 15], [82, 15], [29, 84], [52, 84], [69, 84], [92, 14]] as const) {
       d.thing('bench', [x, y], { size: [4, 1] });
     }
-    for (const [x, y] of [[15, 58], [108, 38], [15, 27]] as const) { d.thing('bench', [x, y], { size: [1, 4], facing: 0 }); }
+    for (const [x, y] of [[15, 58], [108, 38], [15, 27]] as const) {
+      d.thing('bench', [x, y], { size: [1, 4], facing: 0 });
+    }
     d.thing('table', [105, 46], { size: [2, 4], facing: 0 });
     for (const y of [46, 48, 49]) { d.thing('stool', [104, y]).thing('stool', [107, y]); }
     for (const x of [33, 36, 60, 63, 87, 90]) { d.thing('candles', [x, 90]); }

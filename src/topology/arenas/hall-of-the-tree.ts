@@ -79,7 +79,8 @@ export class HallOfTheTree {
       // How far out, and how much of half its width to the one side or the other.
       const ray = i % 2 ? [[5.6, -1], [7.4, -0.1], [9, -0.7], [long, 0.1], [9, 0.35], [7.4, 0.8], [5.6, 1]] as const
         : [[5.6, -1], [long, 0], [5.6, 1]] as const;
-      d.mark(ray.map(([far, off]) => ArenaDraft.on([x, y], far, t + half * off)), { lies: 'inlay', tone: i % 2 ? 2 : 0, through: 0.3 });
+      d.mark(ray.map(([far, off]) => ArenaDraft.on([x, y], far, t + half * off)),
+        { lies: 'inlay', tone: i % 2 ? 2 : 0, through: 0.3 });
     }
     d.mark(ArenaDraft.round([x, y], [4.7, 4.7], 48), { lies: 'inlay', tone: 0, through: 0.25 });
     d.rings([x, y], 0.35, [[5.2, 0.25, 2], [3.6, 0.2, 1]]);

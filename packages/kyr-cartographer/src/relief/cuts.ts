@@ -2,7 +2,8 @@ import type { Colour } from './brush';
 import type { StructureCut as Cut } from '../structure-types';
 import { Facets, type Ring } from './facets';
 
-// How a stone that is set up is cut, told by its shape before its colour. deep: where the light goes far into it; pale: where it comes back.
+// How a stone that is set up is cut, told by its shape before its colour. deep: where the light goes far into it;
+// pale: where it comes back.
 export interface Stone { deep: Colour; pale: Colour; parts: readonly Facets[] }
 
 type At = readonly [x: number, y: number];
@@ -20,8 +21,8 @@ export class Cuts {
   // A length of six sides or so with a point to it, standing at a place of the foot and leaning so much for each square
   // that it goes up.
   private static length([at, lean]: readonly [At, At], [r, high, tip]: readonly [number, number, number],
-    { n = 6, turn = 0.3, flat = 1, low = 0.17 }: { n?: number; turn?: number; flat?: number; low?: number } = {}): Facets {
-    const steep = Math.atan2(r, tip) * 180 / Math.PI, rings: Ring[] = [[n, turn, r, high - tip, 2.5],
+    { n = 6, turn = 0.3, flat = 1 }: { n?: number; turn?: number; flat?: number } = {}): Facets {
+    const low = 0.17, steep = Math.atan2(r, tip) * 180 / Math.PI, rings: Ring[] = [[n, turn, r, high - tip, 2.5],
       [n, turn, r * 0.98, high - tip, steep]];
     return new Facets({ rings, low, high, at, lean, flat });
   }
@@ -31,12 +32,13 @@ export class Cuts {
   }
   // A squat square one with a face to whoever comes, its edges and its corners taken off, and flat on top.
   private static block(): Stone {
-    return { deep: [84, 4, 14], pale: [255, 112, 78], parts: [new Facets({ low: 0.17, high: 0.74, rings: [[4, 0, 0.32, 0.5, 0],
+    return { deep: [66, 0, 16], pale: [240, 44, 66],
+      parts: [new Facets({ low: 0.17, high: 0.74, rings: [[4, 0, 0.32, 0.5, 0],
       [4, 0.5, 0.4, 0.5, 0], [4, 0, 0.32, 0.56, 40], [4, 0.5, 0.4, 0.54, 38], [4, 0, 0.32, 0.34, -22]] })] };
   }
   // Two thin ones that lean from one another, as if it had been split down.
   private static blades(): Stone {
-    return { deep: [26, 20, 30], pale: [176, 150, 150], parts: [
+    return { deep: [8, 7, 14], pale: [98, 88, 116], parts: [
       this.length([[-0.09, 0.03], [-0.16, 0]], [0.12, 1.12, 0.62], { n: 4, turn: 0.42, flat: 0.5 }),
       this.length([[0.1, -0.02], [0.2, 0.02]], [0.11, 0.84, 0.5], { n: 4, turn: 0.6, flat: 0.5 })] };
   }
@@ -61,13 +63,15 @@ export class Cuts {
   }
   // One cut all round in small faces, sunk a little in the stone.
   private static round(): Stone {
-    const rings = [[8, 0, 0.32, 0.5, 0], [8, 0.5, 0.32, 0.55, 26], [8, 0, 0.29, 0.66, 52], [8, 0.5, 0.32, 0.45, -26]] as const;
+    const rings = [[8, 0, 0.32, 0.5, 0], [8, 0.5, 0.32, 0.55, 26], [8, 0, 0.29, 0.66, 52],
+      [8, 0.5, 0.32, 0.45, -26]] as const;
     return { deep: [120, 40, 0], pale: [255, 206, 96], parts: [new Facets({ low: 0.17, high: 0.84, rings })] };
   }
   // Narrow in its middle and wide at both ends, like a glass that sand runs in.
   private static hourglass(): Stone {
     return { deep: [54, 14, 96], pale: [220, 156, 255], parts: [
       new Facets({ low: 0.17, high: 0.74, rings: [[6, 0, 0.27, 0.22, 4], [6, 0, 0.27, 0.26, 25]] }),
-      new Facets({ low: 0.56, high: 1.24, rings: [[6, 0, 0.25, 1.02, -24], [6, 0, 0.25, 1.04, 32], [6, 0.5, 0.2, 1.14, 50]] })] };
+      new Facets({ low: 0.56, high: 1.24,
+        rings: [[6, 0, 0.25, 1.02, -24], [6, 0, 0.25, 1.04, 32], [6, 0.5, 0.2, 1.14, 50]] })] };
   }
 }
