@@ -23,7 +23,7 @@ describe('Remove Disease, by the SRD\'s resolution', () => {
   it('is a third-level conjuration of Life on a creature', () => {
     expect(spell.spell).toEqual({ willingAllies: true, resistance: true,
       subschool: 'healing', instantaneous: true,
-      tradition: 'divine', level: 3, domain: 'life', school: 'conjuration' });
+      tradition: 'divine', level: 3, domain: 'life', range: 'touch', school: 'conjuration' });
     expect(spell.effects.map(e => [e.kind, e.target])).toEqual([['remove', 'creature']]);
   });
   it('ends every disease on a companion in a fight, the Diseased and the Infected, and nothing else', () => {

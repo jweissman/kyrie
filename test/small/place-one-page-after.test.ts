@@ -38,7 +38,7 @@ const town = `
   Person dog "Fly" at square { Role "a yard dog". Species dog. Peaceable. }
   Action look_quay "Look down at the water" at square {
     Time 5 minutes.
-    Result "Below the square the tide is in. {{quay}} runs out over it, and nobody is on it.".
+    Result "Below the square the tide is in. {quay} runs out over it, and nobody is on it.".
   }
   Company party "You" of 1 at square.
   Goal false.`;

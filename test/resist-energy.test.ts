@@ -26,7 +26,7 @@ const fire = (amount: number, statuses: string[]) => Defenses.mitigate({ amount,
 describe('Resist Energy against fire, by the SRD\'s resolution', () => {
   it('is a second-level abjuration of Life, on a creature, for ten minutes a level', () => {
     expect(resist.spell).toEqual({ willingAllies: true, resistance: true,
-      subschool: 'warding', tradition: 'divine', level: 2, domain: 'life', school: 'abjuration' });
+      subschool: 'warding', tradition: 'divine', level: 2, domain: 'life', range: 'touch', school: 'abjuration' });
     expect(resist.effects).toEqual([{ kind: 'apply', status: 'fire_resistant',
       amount: expect.objectContaining({ kind: 'deem' }),
       duration: { kind: 'deem', expression: '100 * #castingLevel' }, target: 'creature', onResist: 'negate' }]);

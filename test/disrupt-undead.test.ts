@@ -36,7 +36,8 @@ describe('Disrupt Undead', () => {
     expect(battle.state.actor).toBe('mage');
     expect(battle.legalCommands().filter(c => c.ability === 'disrupt_undead').map(c => c.target)).toEqual(['dead']);
     expect(Content.abilities.find(a => a.id === 'disrupt_undead')!.spell)
-      .toEqual({ subschool: 'death', tradition: 'arcane', level: 0, school: 'necromancy', resistance: true,
+      .toEqual({ subschool: 'death', tradition: 'arcane', level: 0,
+        range: 'close', school: 'necromancy', resistance: true,
         instantaneous: true });
   });
   it('can be cast at the actual ghoul placed under the first town', async () => {

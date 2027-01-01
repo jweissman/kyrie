@@ -110,7 +110,8 @@ describe('Shatter', () => {
     const t = await company('mage', 'shatter', site('bone').kyr);
     const shatter = Content.abilities.find(a => a.id === 'shatter')!;
     expect([shatter.spell, shatter.effects.map(e => e.kind)]).toEqual([
-      { subschool: 'sound', tradition: 'arcane', level: 2, school: 'evocation', descriptors: ['sonic'], instantaneous: true },
+      { subschool: 'sound', tradition: 'arcane', level: 2, range: 'close',
+        school: 'evocation', descriptors: ['sonic'], instantaneous: true },
       ['try']]);
     expect(cast(t, 'shatter')).toEqual(['loose_at(t__member_party_1,shatter,t__room_brittle)']);
     await t.perform(cast(t, 'shatter')[0]!);

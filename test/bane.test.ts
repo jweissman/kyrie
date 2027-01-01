@@ -31,7 +31,7 @@ describe('Bane, by the SRD\'s numbers', () => {
     expect(bane.name).toBe('Bane');
     expect(bane.spell).toEqual({ subschool: 'compulsion',
       descriptors: ['fear', 'mind-affecting'],
-      tradition: 'divine', level: 1, domain: 'death', school: 'enchantment',
+      tradition: 'divine', level: 1, domain: 'death', range: 50, school: 'enchantment',
       resistance: true });
     const e = bane.effects[0]!, d = e.save!.difficulty;
     expect([e.kind, e.target, e.kind === 'apply' && e.status, e.kind === 'apply' && e.duration, e.save!.kind])

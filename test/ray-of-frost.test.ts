@@ -24,7 +24,7 @@ describe('Ray of Frost, by the SRD\'s numbers', () => {
   it('is an evocation cantrip every evoker knows, which spell resistance answers', () => {
     expect(ray.spell).toEqual({ subschool: 'frost',
       descriptors: ['cold'], instantaneous: true,
-      tradition: 'arcane', level: 0, school: 'evocation', resistance: true });
+      tradition: 'arcane', level: 0, range: 'close', school: 'evocation', resistance: true });
     expect(Creation.spellbook('arcane', 0, 'evocation')).toContain('ray_of_frost');
   });
   it('is a ranged touch for 1d3 cold, spending nothing, and freezes no one', () => {
@@ -49,7 +49,7 @@ describe('Polar Ray', () => {
     const spell = Content.abilities.find(a => a.id === 'polar_ray')!;
     expect(spell.spell).toEqual({ subschool: 'frost',
       descriptors: ['cold'], instantaneous: true,
-      tradition: 'arcane', level: 8, school: 'evocation', resistance: true });
+      tradition: 'arcane', level: 8, range: 'close', school: 'evocation', resistance: true });
     expect(spell.effects[0]).toMatchObject({ amount: { expression: 'roll(cappedLevel(25), 6)' }, triggers: false });
     for (const level of [15, 25, 30]) {
       const mage = { ...hardy(c.character('mage', 'mage', 'fighters')), level, abilities: [spell.id],

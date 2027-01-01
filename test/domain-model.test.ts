@@ -104,7 +104,7 @@ describe('4-6: classes, specializations, backgrounds, feats, spells and traits',
       'sanctify', 'virtue', ...picks]);
     // The SRD's abjuration beside Life since srd-proving-cases.md case 38.
     expect(Canon.abilities.resist_fire!.spell).toEqual({ subschool: 'warding', tradition: 'divine', level: 2, domain: 'life',
-      school: 'abjuration', resistance: true, willingAllies: true });
+      range: 'touch', school: 'abjuration', resistance: true, willingAllies: true });
     expect(source('divineSpell:resist_fire').domain).toBe('life');
     const plan = SpellSelection.plan(Canon.traits.vitalist!);
     expect(plan.levels.map(l => l.count)).toEqual([3, 2, 1]);

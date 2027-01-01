@@ -122,7 +122,7 @@ describe('Delayed Blast Fireball, by the SRD\'s numbers', () => {
   it('is a seventh-level evocation with a 20d6 cap and the SRD saving difficulty', () => {
     expect(spell('delayed_blast_fireball').spell).toEqual({ subschool: 'fire',
       descriptors: ['fire'],
-      tradition: 'arcane', level: 7, school: 'evocation', resistance: true,
+      tradition: 'arcane', level: 7, range: 'long', school: 'evocation', resistance: true,
     });
     expect(Creation.spellbook('arcane', 7, 'evocation')).toContain('delayed_blast_fireball');
     expect(Positions.area(spell('delayed_blast_fireball'))).toBe('burst');

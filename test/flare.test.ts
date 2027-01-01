@@ -27,7 +27,7 @@ describe('Conflict › Fights that cost', () => {
     expect(SpellSelection.plan(Canon.traits.evoker!).cantrips).toContain('flare');
     expect(flare.spell).toEqual({ subschool: 'light',
       descriptors: ['light'], instantaneous: true,
-      tradition: 'arcane', level: 0, school: 'evocation', resistance: true });
+      tradition: 'arcane', level: 0, range: 'close', school: 'evocation', resistance: true });
     const effect = flare.effects[0];
     expect(effect).toMatchObject({ kind: 'apply', status: 'dazzled', duration: 10, target: 'enemy',
       save: { kind: 'fortitude' } });

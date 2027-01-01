@@ -32,7 +32,8 @@ describe('Shield of Faith, by the SRD\'s numbers', () => {
       .toEqual(['cleric', 'g1', 'warrior']);
     expect([shield.spell, shield.effects.map(e => [e.kind, e.target])]).toEqual([
       { willingAllies: true, resistance: true,
-      subschool: 'warding', tradition: 'divine', level: 1, domain: 'law', school: 'abjuration' }, [['apply', 'creature']]]);
+      subschool: 'warding', tradition: 'divine', level: 1, domain: 'law',
+      range: 'touch', school: 'abjuration' }, [['apply', 'creature']]]);
   });
   it('makes the armoured companion two harder to hit, for thirty rounds at the third level, no hit points more, the slot spent once', () => {
     const b = battle(), before = ac(b, 'warrior'), hp = b.state.combatants.find(f => f.id === 'warrior')!.hp;

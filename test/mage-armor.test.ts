@@ -30,7 +30,7 @@ describe('Mage Armor, by the SRD\'s resolution', () => {
     expect(b.legalCommands().filter(x => x.ability === 'armor').map(x => x.target).sort())
       .toEqual(['g1', 'mage', 'warrior']);
     expect(armor.spell).toEqual({ willingAllies: true,
-      subschool: 'creation', tradition: 'arcane', level: 1, school: 'conjuration',
+      subschool: 'creation', tradition: 'arcane', level: 1, range: 'touch', school: 'conjuration',
       descriptors: ['force'] });
   });
   it('armours the unarmoured mage as a mail coat would, and adds nothing to the warrior\'s own; no hit points more', () => {
