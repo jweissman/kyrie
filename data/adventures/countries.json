@@ -3663,6 +3663,60 @@
     "about": "the lantern for the Brazier",
     "says": "'She was a dragon, over the fell at Kettlewarm,' says {who}. 'She kept them warm. They are sitting up with her, and there is a buyer from Gaunt sitting up with them.'"
    }
+  },
+  {
+   "id": "tholl",
+   "province": true,
+   "late": true,
+   "bundle": "tholl/placed.json",
+   "entry": "road",
+   "marker": "aldith",
+   "side": "north",
+   "beside": [
+    "hills",
+    "mountain",
+    "forest",
+    "marsh",
+    "frost"
+   ],
+   "covers": [
+    "heath",
+    "fell"
+   ],
+   "name": "the Tholl",
+   "topic": "the face being cut in the cliff over the Undley gate",
+   "terrain": "mountain",
+   "rumour": "'North at Undley,' says {keeper}, 'the quarrymen are cutting the old Warden's face in the cliff over their gate, and the mason is blind. Word is she will not begin until she has the right one.' {keeper} looks at the weather. 'The Ash has fires on the moor beyond.'",
+   "heard": "North lies Undley, a quarry town under the Tholl, where the dying Warden of the Gate is to have her face cut forty feet high in the cliff. The mason is blind, and the Ash has fires on the moor.",
+   "skyline": "a pale cliff over a gate, and a scaffold on it with a red oval",
+   "far": "a blind mason is to cut a dying woman's face in a cliff",
+   "after": {
+    "talk": "The carters down from Undley say the face is cut, and that you look up at it going under the gate. They will not say what it is doing.",
+    "told": "You tell {keeper} about the cliff at Undley. '{keeper} asks whose face it is, and you say. 'Sixty-one years,' says {keeper}. 'She might have been let say something.'",
+    "by": {
+     "speaking": {
+      "endings": [
+       "e_speaking"
+      ],
+      "talk": "The carters down from Undley say the Warden on the cliff is about to speak, and that the wind in the mouth says the watch at dusk.",
+      "told": "You tell {keeper} that the face is about to speak. 'To whom?' says {keeper}. You say that was the point."
+     },
+     "quiet": {
+      "endings": [
+       "e_unfinished",
+       "e_mouthless"
+      ],
+      "talk": "The carters down from Undley say the cliff is bare, or all but, and they do not care to discuss it.",
+      "told": "You tell {keeper} that Undley has no face on its cliff, or none with a mouth. 'Well,' says {keeper}, 'it has a gate.'"
+     }
+    }
+   },
+   "lead": {
+    "seen": "A carter on {heart} has a block of pale stone on his cart, chalked: FOR THE WARDEN'S FACE, IF THE MASON BEGINS.",
+    "ask": "innkeeper",
+    "about": "the pale stone",
+    "says": "'Undley stone,' says {who}. 'The Warden there is dying, and they are to cut her in the cliff. Only the mason has not started.'"
+   }
   }
  ]
 }
