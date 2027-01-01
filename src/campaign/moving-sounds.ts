@@ -1,5 +1,6 @@
-import type { Species } from '../rules/catalog-schema';
-
+// The part of a kind's record that an ear can tell: what it wears is its own, or its people's gear (outfit).
+interface Heard { type?: string; water?: true; traits?: string[]; statistics?: { armor?: string; weapon?: string };
+  outfit?: { armor?: string } }
 // What is heard of a band that only moves about, as far as an ear can tell, by the body its kind has: what it lives
 // in, whether it flies, what covers it and what it has on its feet. Never a name, nor anything listed kind by kind: a
 // kind added with its record is heard by it. "Something is moving in…" had been ten of the twenty signs that four
@@ -12,13 +13,13 @@ export class MovingSounds {
   // What goes as no beast does, by its kind; and the dead, on feet that drag, but those with no body.
   private static readonly strange: Record<string, string> = { elemental: 'snd_weather', aberration: 'snd_wet',
     construct: 'snd_grinding', undead: 'snd_dragging' };
-  static of({ type, water, traits, statistics }: Species): string | undefined {
+  static of({ type, water, traits, statistics, outfit }: Heard): string | undefined {
     if (water) { return 'snd_water'; }
     if (traits?.includes('incorporeal')) { return undefined; }
     const strange = this.strange[type ?? ''];
     if (strange) { return strange; }
     if (traits?.includes('flying')) { return 'snd_wings'; }
-    const cover = this.covered[statistics?.armor ?? ''], foot = this.footed[statistics?.weapon ?? ''];
+    const cover = this.covered[outfit?.armor ?? statistics?.armor ?? ''], foot = this.footed[statistics?.weapon ?? ''];
     return cover === 'snd_mail' || cover === 'snd_wings' ? cover : foot ?? cover ?? 'snd_feet';
   }
 }

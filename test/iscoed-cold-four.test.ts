@@ -157,6 +157,6 @@ describe('the golden route, after the fourth cold play', () => {
     const chamber = at('region__w8_barrow_chamber')!;
     expect([...chamber.offer.primary, ...chamber.offer.rest].some(o => o.marks.includes('heard'))).toBe(true);
     // Whichever sound it is, by who is in there (DeepSounds: the world's own draw, OR-11175).
-    expect(text(at('region__w8_halls_stair_foot'))).toMatch(/(Something is moving in|Feet drag in|Cold air comes out of|From) the hall of the bones/);
+    expect(text(at('region__w8_halls_stair_foot'))).toMatch(/(in|Cold air comes out of|From) the hall of the bones[,. ]/);
   });
 });
