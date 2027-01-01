@@ -1,0 +1,69 @@
+---
+id: pentrice
+title: Gosse's Company
+flags: watchPromised, sailSeen, sailTold, lapwingHome
+---
+// The Salt Quay by day: one of the herring-wives, at her slab (OR-14352). Whoever walks the quay can speak with her, a
+// stranger to the city too: nothing here waits on the King's Players.
+
+## Glossary
+
+the watch is promised: watchPromised(party)
+the sail is seen: sailSeen(party)
+Ebba is told: sailTold(party)
+the Lapwing is home: lapwingHome(party)
+it is light on the quay: hour(clock) >= 6 and hour(clock) < 18
+---
+## Aims
+
+sail_watched: Look for the Lapwing's brown sail from the roof of the Tower of Lamps.; when the watch is promised and not the sail is seen; toward lamp_roof
+sail_told: Tell Ebba Garrow that the Lapwing is coming home.; when the sail is seen and not Ebba is told; toward salt_quay
+
+---
+PERSON herring_wife: Ebba Garrow, at salt_quay
+Role "a herring-wife of the guild of Salt, gutting the morning's catch". Ancestry human. Peaceable. Pronouns she. Manner acerbic.
+*Ebba Garrow has a short knife in her hand and silver scales to the elbow. 'Mind the wet,' she says, and does not stop.*
+---
+// She works by daylight, and sits in the guild's hall after it.
+EVENT herring_wife_home when not it is light on the quay and at(herring_wife, salt_quay)
+(herring_wife to salt_hall)
+---
+EVENT herring_wife_out when it is light on the quay and at(herring_wife, salt_hall)
+(herring_wife to salt_quay)
+---
+// The boat comes in on the night's tide.
+EVENT lapwing_in once when Ebba is told and hour(clock) < 6
+(the Lapwing is home)
+---
+SCENE quay-slab with herring_wife
+> [id quay_work] Ask Ebba about her work
+EBBA. Forty a minute, when there is a crowd to see it.
+*The knife goes in under the gill and out again.*
+EBBA. My mother had this slab, and hers before her. The stone is worn to our hands.
+> [id quay_city] Ask Ebba what a stranger should see of the city
+*She points the knife over the roofs.*
+EBBA. The Tower of Lamps, up the hill from the Concourse. Anybody may climb to the roof, and see every sail out to the bar. Kings have gone up there, and come down quiet.
+> [id quay_sail] [once] [when not Ebba is told] Ask Ebba why she looks at the water
+*The knife stops.*
+EBBA. The Lapwing. My son's boat, a brown sail with a white patch. She is four days late, and from the roof of the Lamps you would see her before I do.
+> [answers quay_sail] I'll go up and look for her
+*She wipes her hand on the blue apron and holds it out, and it is as cold as the fish.*
+EBBA. I will be here till dark.
+(the watch is promised)
+> [answers quay_sail] I can't promise that
+EBBA. No. Well. You said so to my face.
+*The knife goes in under the gill again.*
+> [id quay_sail_told] [when the sail is seen and not Ebba is told] Tell Ebba the Lapwing is past the bar
+*She lays the knife down on the slab, straight, as one lays a thing down in church. She looks at the water, where there is nothing yet to see.*
+EBBA. Past the bar.
+*Along the quay, one after another, the knives stop.*
+(Ebba is told)
+> [id quay_after] [when the Lapwing is home] Ask Ebba how her son does
+EBBA. Thin. He lost a good net, and he has been asleep ever since.
+*She picks out the best fish on the slab and wraps it in a dock leaf.*
+EBBA. He knows who was on the roof. So does the whole Quay.
+---
+SCENE lamp-roof-watch at lamp_roof when the watch is promised and not the sail is seen and it is light on the quay
+* Look out past the bar for a brown sail [id watch_for_sail; 20 minutes]
+success: *The sea past the bar is as wide as the land behind you. For a long time there is nothing on it. Then, far out, where the light comes down in one place, there is a speck of brown, and in the brown a patch of white. She is coming home.* (the sail is seen)
+---
