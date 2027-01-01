@@ -92,16 +92,16 @@ describe('the hand in the plain hall', () => {
   });
   test('shows each point that is lost, of a bite or of a wound, and for a moment only', () => {
     const worker = new Far(), play = new HallPlay(new HallRules(worker, 'one'));
-    const lost = (amount: number, damageType: string): Receipt => ({ kind: 'rules', tick: 3, event: { type: 'damage', amount,
-      damageType, target: 'you' } as Extract<Receipt, { kind: 'rules' }>['event'] });
+    const lost = (harm: number, by: string): Receipt => ({ kind: 'harms', tick: 3, who: 'you', by, with: by, harm, had: 20,
+      most: 20, kills: false });
     worker.says({ ready: Far.fresh });
-    worker.tells([lost(1, 'piercing'), lost(12, 'bleed')]);
+    worker.tells([lost(1, 'melee'), lost(12, 'bleed')]);
     play.on(frame, { asked: [] });
     expect(play.hurts.all.map(h => [h.digits, h.wound])).toEqual([[[1], false], [[1, 2], true]]);
     // The edge of the page comes up with it, is held by another, and goes again; and it never comes and goes by turns.
     const edge = [play.hurts.edge];
     for (let i = 0; i < 180; i++) {
-      if (i < 60 && i % 12 === 0) { worker.tells([lost(1, 'piercing')]); }
+      if (i < 60 && i % 12 === 0) { worker.tells([lost(1, 'melee')]); }
       play.on(frame, { asked: [] });
       edge.push(play.hurts.edge);
     }
