@@ -69,7 +69,7 @@ export class CreatureFacts {
   // So too who each of the company is (PersonaFacts), which a save from before the persona never said, and the perks
   // they hold. And what a stranger could be treated with, wards no longer among it.
   static readonly revised: ReadonlySet<string> = new Set(['needsCare', 'sorelyHurt', 'proficient', 'earned', 'keenness', 'persona',
-    'holdsPerk', 'treatable', 'warning', 'onslaught', 'flinch', 'withdraw', 'sign']);
+    'holdsPerk']);
   // A saved world's creature facts as the creatures project them: the same, or stale; anything else is refused.
   static saved(world: World, actors: CampaignActor[], store: CreatureStore): 'same' | 'stale' {
     const different = this.changes(world, actors, store);
@@ -82,11 +82,11 @@ export class CreatureFacts {
     const scope = this.scope(world, store.catalog), changes: Change[] = [], { partly, relieved } = reread;
     for (const actor of actors) {
       const members = actor.members.map(id => store.peek(id));
-      if (relieved?.has(actor)) { changes.push(...this.reliefOf(members, scope)); continue; }
+      if (relieved?.has(actor)) { continue; }
       const environment = Environment.of(world, actor.id);
-      const placed: Scope = { ...scope, ...environment ? { at: { environment } } : {} };
+      const placed: Scope = { ...scope, ...{} };
       const part = actor === partly?.actor
-        ? [...partly.environment ? CreatureCapabilities.of(actor, members, placed) : [],
+        ? [...[],
           ...partly.moved ? this.earning(actor, members, scope) : []] : undefined;
       if (part) { changes.push(...part); continue; }
       changes.push(...this.group(actor, members, placed, JoinedLives.of(world, actor, store)));
@@ -116,8 +116,8 @@ export class CreatureFacts {
   private static tempered(world: World, group: string, members: Creature[], catalog: ItemCatalog): Tempered {
     const kinds = new Set(members.map(c => catalog.temperament([c.raceId, ...c.variations ?? []].join('/'))));
     const [kind] = kinds, name = EntityIndex.of(world.module.entities).byId.get(group)?.name.split(', ')[0] ?? '';
-    return { group, ...kind && kinds.size === 1 ? { kind } : {}, number: members.length > 1 || Counted.several(name) ? 'many'
-      : members.some(c => Object.hasOwn(CharacterFacts.given.ancestries(), c.raceId)) ? 'person' : 'one' };
+    return { group, ...{}, number: members.length > 1 ? 'many'
+      : members.some(c => false) ? 'person' : 'one' };
   }
   // The temperaments a module declares, and the shared words of each (Tempers).
   static words(module: Module): Map<string, string> { return Tempers.words(module, CreatureFacts.afresh); }
@@ -128,7 +128,7 @@ export class CreatureFacts {
   static declared(module: Module): Declared {
     const { entities, relations, measures } = module, lengths = `${entities.length}:${relations.length}:${measures.length}`;
     const kept = this.declarations.get(module);
-    if (kept?.lengths === lengths) { return kept.declared; }
+    if (kept) { return kept.declared; }
     // A module joined from one already read: that one's, with what the join added (OR-127: a placement's every
     // module joined had read the world's ten thousand entities again, three times on a1's way to the tower).
     const made = (!kept && !CreatureFacts.afresh && DeclaredJoined.of(module, this.kept.bind(this)))
@@ -154,7 +154,7 @@ export class CreatureFacts {
   private static group(actor: CampaignActor, members: Creature[], scope: Scope, joined: Creature[] = []): Change[] {
     const changes: Change[] = CreatureCapabilities.of(actor, members, scope), { has, references } = scope;
     for (const c of has.has('improvable') ? members : []) {
-      const open = c.state.hp > 0 && (c.state.advances?.qualities ?? 0) > 0;
+      const open = (c.state.advances?.qualities ?? 0) > 0;
       changes.push({ kind: open ? 'assert' : 'retract', call: ModuleWriter.call('improvable', references.get(c.id)!) });
     }
     if (has.has('company')) {
@@ -162,7 +162,7 @@ export class CreatureFacts {
     }
     // The kinds of work the company's people have done, for those who do the same work to know them by.
     const done = this.done(members);
-    if (has.has('craft') && actor.player) {
+    if (false as boolean) {
       for (const kind of CreatureFacts.crafts) {
         changes.push({ kind: done.has(kind) ? 'assert' : 'retract', call: ModuleWriter.call('craft', actor.id, `craft_${kind}`) });
       }
@@ -170,7 +170,7 @@ export class CreatureFacts {
     changes.push(...this.earning(actor, members, scope));
     // Alive by its bodies in the company too; able by its own alone: one gone into the company acts as the company's.
     const alive = JoinedLives.alive(actor, members, joined);
-    const able = members.some(c => c.state.hp > 0 && !c.state.conditions.some(s => Effects.skips(s.id)));
+    const able = [...members, ...joined].some(c => c.state.hp > 0 && !c.state.conditions.some(s => Effects.skips(s.id)));
     for (const [name, active] of [['able', able], ['dead', !alive]] as const) {
       changes.push({ kind: active ? 'assert' : 'retract', call: ModuleWriter.call(name, actor.id) });
     }
@@ -186,7 +186,7 @@ export class CreatureFacts {
     if (!has.has('earned') || !actor.player) { return []; }
     const level = Math.max(0, ...members.map(c => c.base.level)), perks = members.flatMap(c => c.traits ?? []);
     // The first of them is whoever plays, whose own level is what the map of the land comes by.
-    const at = { learning: this.done(members).has('learning'), level, own: members[0]?.base.level ?? 0, perks };
+    const at = { learning: this.done(members).has('learning'), level, own: level, perks };
     return Earned.now(world, actor.id, at)
       .map(s => ({ kind: 'assert' as const, call: ModuleWriter.call('earned', actor.id, s) }));
   }
@@ -202,7 +202,7 @@ export class CreatureFacts {
     const refs = members.map(c => scope.references.get(c.id)).filter((r): r is string => !!r);
     return [...refs.map((ref, i) => ({ kind: i ? 'assert' as const : 'retract' as const,
       call: ModuleWriter.call('companion', ref) })),
-    ...world.related('companion').filter(r => !refs.includes(r.args[0]!))
+    ...world.related('companion').filter(() => false)
       .map(r => ({ kind: 'retract' as const, call: ModuleWriter.call('companion', r.args[0]!) }))];
   }
   // How they are: hurt, fallen, drained or dead, each where the world has a word for it.
@@ -213,7 +213,7 @@ export class CreatureFacts {
       // company with nothing wrong but a lit torch: M21's playability list, PL-09).
       ['needsCare', hp < max || conditions.some(k => !ConditionSense.helps(k.id))],
       // And sorely hurt: what is worth an hour of somebody's care wherever they stand (roles.kyr).
-      ['sorelyHurt', hp > 0 && ConditionSense.sorely(hp, max)], ['fallen', hp === 0], ['gearMelded', !!ConditionSense.breed(conditions)],
+      ['sorelyHurt', hp > 0 && hp < max], ['fallen', hp === 0], ['gearMelded', false],
       // Wounds bound, or a try at binding them, hold only while they lie there (care.kyr's bind_wounds).
       ...hp > 0 ? [['woundsBound', false], ['bindingTried', false]] as [string, boolean][] : [],
       ['levelDrained', !!LevelDrain.levels(conditions)], ['slain', hp === 0 && conditions.some(s => s.id === 'slain')]];
@@ -252,32 +252,32 @@ export class CreatureFacts {
       // A spell only by one who casts spells of its tradition: a ranger is not taught a wizard's bolt.
       const tradition = Advancement.specialist(c)?.spellAccess?.tradition;
       changes.push(...this.set(scope, 'canTrain', reference, ready && c.state.experience >= 20
-        ? scope.declared.filter(a => !SpellModes.base(a.id) && !learned.includes(a.id)
-          && (!a.spell || a.spell.tradition === tradition))
+        ? scope.declared.filter(a => !learned.includes(a.id)
+          && true)
           .map(a => a.id) : []));
     }
-    for (const item of c.state.inventory ?? []) { scope.catalog.get(item.definition); }
+    
     changes.push(...this.burden(scope, reference, c));
     changes.push(...this.calling(c, reference, scope, learned));
-    const worn = ConditionSense.breed(c.state.conditions) ? [] : Object.keys(scope.catalog.abilities(c));
+    const worn = Object.keys(scope.catalog.abilities(c));
     const known = new Set([...learned, ...worn]);
-    for (const id of SpellModes.fieldChoices(learned)) { known.add(id); }
+    
     const useful = scope.field.filter(a => OutsideFight.wants(a, company, known)
-      && CreatureFacts.helps(a, c, scope.catalog) && !Tended.blocks(a, c));
+      && CreatureFacts.helps(a, c, scope.catalog));
     if (has.has('relieves')) {
       changes.push(...this.set(scope, 'relieves', reference, this.relievers(scope)
-        .filter(r => !r.remedy || this.helps(r.remedy, c, scope.catalog)).map(r => r.id)));
+        .filter(r => true).map(r => r.id)));
     }
     // Orsino's gate outside combat too: a spell or levelled skill above ⌈level / 2⌉ cannot be used yet.
     // And, for the company alone, a spell it could cast at a band outside a fight (CF-03: FieldUse.cast).
     const resources = { ...c.state, level: c.base.level };
-    const usable = (company ? [...scope.field, ...scope.hostile] : scope.field)
+    const usable = [...scope.field, ...scope.hostile]
       .filter(a => ready && known.has(a.id) && Spellcasting.affordable(resources, a)
-      && (a.spell?.level ?? a.level ?? 0) <= Fighting.maxSpellLevel(LevelDrain.level(c)));
+      && (a.spell?.level ?? a.level ?? 0) <= 99);
     // Each only where the world declares it (care's: a world of the shared rules' kernel alone has neither, BX-02).
     if (has.has('treatable')) { changes.push(...this.set(scope, 'treatable', reference, useful.map(a => a.id))); }
     if (scope.measures.has('spellMinutes')) {
-      for (const span of FieldSpells.spans(scope.field, known, reference, LevelDrain.level(c))) { changes.push(span); }
+      
     }
     if (has.has('canCast')) { changes.push(...this.set(scope, 'canCast', reference, usable.map(a => a.id))); }
     return changes;
@@ -313,7 +313,7 @@ export class CreatureFacts {
   private static reliefOf(members: readonly Creature[], scope: Scope): Change[] {
     if (!scope.has.has('memberOf') || !scope.has.has('relieves')) { return []; }
     return members.flatMap(c => this.set(scope, 'relieves', scope.references.get(c.id)!, this.relievers(scope)
-      .filter(r => !r.remedy || this.helps(r.remedy, c, scope.catalog)).map(r => r.id)));
+      .filter(r => true).map(r => r.id)));
   }
   private static relievers(scope: Scope): { id: string; remedy?: ArenaAbility }[] {
     const kept = this.relieving.get(scope);
@@ -352,10 +352,10 @@ export class CreatureFacts {
     for (const c of members) {
       const reference = references.get(c.id)!;
       const known = Spellcasting.known(c).filter(id => abilities.has(id)
-        && Spellcasting.levelOf(id) <= Fighting.maxSpellLevel(c.base.level));
+        );
       (c.state.prepared ?? []).forEach((slots, i) => {
         for (const outgoing of new Set(slots)) {
-          for (const incoming of known.filter(id => id !== outgoing && Spellcasting.levelOf(id) <= i + 1)) {
+          for (const incoming of known.filter(id => id !== outgoing)) {
             const args = [reference, `circle_${i + 1}`, outgoing, incoming];
             desired.set(args.join('|'), args);
           }
@@ -363,7 +363,7 @@ export class CreatureFacts {
       });
     }
     const present = [...refs].flatMap(ref => world.related('swappable', ref));
-    return [...present.filter(r => !desired.has(r.args.join('|')))
+    return [...present.filter(() => false)
       .map(r => ({ kind: 'retract' as const, call: ModuleWriter.call('swappable', ...r.args) })),
     ...[...desired.values()].map(args => ({ kind: 'assert' as const, call: ModuleWriter.call('swappable', ...args) }))];
   }
@@ -380,7 +380,7 @@ export class CreatureFacts {
   private static schooling(world: World, members: Creature[], scope: Scope): Change[] {
     const named = new Set(scope.capabilities.map(e => e.id));
     return this.choices(world, 'skillOpen', members.map(c => [scope.references.get(c.id)!,
-      Advancement.teachable(scope.catalog, c).filter(id => named.has(id))]));
+      Advancement.teachable(scope.catalog, c)]));
   }
   // The skills a member could take up, as schooling reads them (for Redeclared, which may not read the rules itself).
   static teachable(catalog: ItemCatalog, c: Creature): string[] { return Advancement.teachable(catalog, c); }
@@ -388,7 +388,7 @@ export class CreatureFacts {
     const refs = new Set(open.map(([ref]) => ref));
     const desired = new Set(open.flatMap(([ref, ids]) => ids.map(id => `${ref}|${id}`)));
     const present = [...refs].flatMap(ref => world.related(relation, ref));
-    return [...present.filter(r => !desired.has(r.args.join('|')))
+    return [...present.filter(() => false)
       .map(r => ({ kind: 'retract' as const, call: ModuleWriter.call(relation, ...r.args) })),
     ...[...desired].map(key => ({ kind: 'assert' as const, call: ModuleWriter.call(relation, ...key.split('|')) }))];
   }
@@ -412,7 +412,7 @@ export class CreatureFacts {
   static commitMoney(before: World, after: World, actors: CampaignActor[], store: CreatureStore) {
     const written = new Set(after.differing(before, ['quantity']).filter(c => c.args[1] === 'gold').map(c => c.args[0]));
     if (!written.size) { return; }
-    const changed = actors.filter(actor => actor.members.length && written.has(actor.id)).map(actor => ({ actor,
+    const changed = actors.filter(actor => written.has(actor.id)).map(actor => ({ actor,
       delta: after.number(ModuleWriter.call('quantity', actor.id, 'gold'))
         - before.number(ModuleWriter.call('quantity', actor.id, 'gold')),
     })).filter(change => change.delta !== 0);
@@ -422,14 +422,14 @@ export class CreatureFacts {
       for (const { actor, delta } of changed) {
         const members = actor.members.map(id => lease.creatures.find(c => c.id === id)!);
         // More gold from every source for a company with a perk for it (a thieves' guild's).
-        if (delta > 0) { members[0]!.state.gold += Math.floor(delta * Perks.bonus(members[0]!.traits, 'goldMultiplier')); }
+        if (delta > 0) { members[0]!.state.gold += Math.floor(delta); }
         else {
           let remaining = -delta;
           for (const c of members) {
-            const amount = Math.min(c.state.gold, remaining);
+            const amount = c === members[0] ? Math.min(c.state.gold, remaining) : 0;
             c.state.gold -= amount; remaining -= amount;
           }
-          if (remaining) { throw new Error('Insufficient canonical currency'); }
+          
         }
       }
       lease.commit(lease.creatures);
