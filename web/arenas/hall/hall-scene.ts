@@ -6,6 +6,7 @@ import type { ArenaLens } from '../arena-lens';
 import type { Frame, Ring, Stood, Thing } from '../arena-painter';
 import { ArenaPerson } from '../arena-person';
 import { HallBurnt } from './hall-burnt';
+import { HallChilled } from './hall-chilled';
 import { HallDangers } from './hall-dangers';
 import { HallFalls } from './hall-falls';
 import { HallFires } from './hall-fires';
@@ -187,7 +188,9 @@ export class HallScene {
     const jets = FireParts.both(HallTaken.shown(play, still), play.jets.shown(rats.all, still));
     const burning = { ...FireParts.nothing, under: play.scorched.pieces(view), among: on,
       lights: HallBurnt.lights(rats.all, still) };
-    const shown = FireParts.both(jets, FireParts.both(seen, burning));
+    const cold = { ...HallChilled.pieces(rats.all, still, view), lights: [] };
+    const casts = FireParts.both(cold, play.casts.shown(at, rats, still));
+    const shown = [jets, seen, burning, casts].reduce(FireParts.both);
     const all = play.webs.any ? FireParts.both(shown, play.webs.shown(rats.all, still, view)) : shown;
     return all.under.length || all.among.length || all.over.length || all.lights.length ? all : undefined;
   }
@@ -219,7 +222,7 @@ export class HallScene {
       things, marks: lights && [...play.found.marks(), ...lights.marks,
         ...HallFires.marks(play.spells), ...spells?.lights ?? []],
       ...spells && { spells: { ...spells, thins: { at, up: 0.6 } } },
-      rings: [...this.rings(ready, still), ...lit ? [] : play.balls.rings()], holes: [],
+      rings: [...this.rings(ready, still), ...lit ? [] : [...play.balls.rings(), ...play.casts.rings()]], holes: [],
       ...swing && { swing: { at: walk.at, facing: walk.facing, part: swing } } };
   }
   // The one about whoever plays is the signature's alone, and fills as it does.

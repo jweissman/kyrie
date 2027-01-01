@@ -23,10 +23,12 @@ export interface Rat { was: Point; at: Point; since: number; facing: number; gon
   kind: FoeKind; bites?: number; whirls?: number; draws?: number; looses?: number; raised?: Blow;
   smote?: Blow; has?: number;
   large?: number; crouches?: number; snaps?: number; held?: boolean; hung?: number; dead?: number; struck?: Hit;
-  burns?: number; alight?: number; quenched?: number; lick?: Point; flies?: Flies; waits?: boolean }
+  burns?: number; alight?: number; quenched?: number; lick?: Point; flies?: Flies; waits?: boolean;
+  deep?: number; chilled?: number; cracked?: number; acid?: number }
 // burns: how long since a great fire came upon it. alight, quenched: how long since it caught fire, and since it
 // burnt out (HallBurning); and lick: where the one was that it caught it of. waits: it is thrown, and the bolt
-// that does it is not seen to have come yet.
+// that does it is not seen to have come yet. deep, chilled: how deep the cold in it is, and since when; cracked: how
+// long since it was broken; and acid: since acid last told on it.
 // One who is thrown (HallThrown): since when, which way, how far and for how long off the floor; from where; since
 // when it lies, and since when it gets up.
 export interface Flies { since: number; way: Point; far: number; lasts: number; from: Point; lies?: number;
@@ -74,6 +76,7 @@ export class HallRats {
   struck({ who, way, hard, share, with: what, kills, last }: Omit<Dealt, 'id' | 'at' | 'since' | 'harm'>): void {
     const rat = this.all.get(HallNames.number(who));
     if (rat) { rat.struck = { since: 0, way, hard, share, with: what, kills, last }; }
+    if (rat && what.startsWith('acid')) { rat.acid = 0; }
     if (rat && (what === 'fireball' || what === 'burning_hands')) { rat.burns = 0; }
   }
   falls(id: string): void {
@@ -108,6 +111,8 @@ export class HallRats {
       Object.assign(rat,
         { alight: 0, quenched: undefined, lick: r.from === undefined ? undefined : this.where(r.from) });
     }
+    if (r.kind === 'chills') { Object.assign(rat, { deep: r.deep, chilled: 0 }); }
+    if (r.kind === 'splits') { Object.assign(rat, { deep: 0, cracked: 0 }); }
     if (r.kind === 'quenched') { rat.quenched = 0; }
     if (r.kind === 'whirls') { rat.whirls = 0; }
     if (r.kind === 'draws') { rat.draws = 0; }
@@ -194,7 +199,7 @@ export class HallRats {
   on(ms: number, you?: Point): void {
     for (const [n, rat] of this.all) {
       if (rat.struck) { rat.struck.since += ms; }
-      for (const fire of ['burns', 'alight', 'quenched'] as const) {
+      for (const fire of ['burns', 'alight', 'quenched', 'chilled', 'cracked', 'acid'] as const) {
         if (rat[fire] !== undefined) { rat[fire] += ms; }
       }
       HallRats.flying(rat, ms);
