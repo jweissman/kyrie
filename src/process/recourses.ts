@@ -156,9 +156,6 @@ export class Recourses {
   // The first band the aim names, or that stands where it names, which the company reckons beyond it, by as few fights
   // as settle it (OR-145 (b)); or one that could fell the one who goes alone (OR-412); none for a company that is more
   // than one already.
-  static band(from: From, aim: Objective, known: Acquainted): string | undefined {
-    return this.facing(this.grounds(from, aim), known);
-  }
   private static facing({ alone, bands }: Grounds, known: Acquainted): string | undefined {
     return alone ? bands.find(id => known.beyond(id) || known.fells(id)) : undefined;
   }

@@ -10,8 +10,11 @@ import { Strangers } from './strangers';
 import { CompanySenses } from './company-senses';
 import { Knowing } from './knowing';
 import { PlayerRevision } from './player-revision';
-import { type Hand, Processes, type Recourse, Recourses } from '../process';
+import { AimGiver } from './aim-giver';
+import { Companions, type Hand, Processes, type Recourse, Recourses } from '../process';
 
+// A giver's warning, by who would go along: somebody elsewhere, somebody here, or nobody.
+type Warned = Record<'help' | 'here' | 'alone', string>;
 // A fight an aim leads to that is beyond the company, as the company itself reckons it (DangerSense: grave or
 // deadly), for a company going alone (OR-64, the owner, 17 November: "way too easy for a starting mage to die …
 // the initial quest-giver could hint 'you need to get some friends'"). Its giver says so as it is given, pointing to
@@ -62,7 +65,6 @@ export class Outmatched {
   // giver says as it is given: reckoned ahead while the player reads (DangerAhead, OR-145 (b)), so that the act reads
   // its verdict kept. A guess at what is worth reckoning, never at what is said: the verdict is the same either way.
   static ahead(campaign: CampaignView): string[] {
-    if (!Recourses.alone(campaign)) { return []; }
     const asserted = new Set(PlayerRevision.of(campaign).offered.flatMap(a => (a.success ?? [])
       .flatMap(c => c.kind === 'assert' ? [World.format(c.call)] : [])));
     const held = new Set(Undertakings.held(campaign).map(o => o.id));
@@ -99,25 +101,41 @@ export class Outmatched {
     const name = CompanySenses.label(campaign, who);
     return Strangers.unmet({ campaign }, { id: who, name }) ? 'whoever you heard' : name;
   }
-  // What the one who gave an aim says of it, where its fight is beyond the company: by those aims just taken.
-  static warning(campaign: CampaignView, event: CampaignEvent, taken: { id: string }[]): string | undefined {
-    const giver = campaign.operator(event.action)?.speaker, ids = new Set(taken.map(t => t.id));
-    const given = (campaign.module.objectives ?? []).filter(o => ids.has(o.id));
-    const w = campaign.world, known = new Acquaintance(PlayerRevision.of(campaign), Knowing.here(campaign) ?? '');
-    const bands = giver ? given.flatMap(o => Recourses.band(campaign, o, known) ?? []) : [];
-    // Nobody warns the company of their own people, nor of themselves (Morrow, asked for his price at the grate, had
-    // said "Not on your own" of the fight with Kell, whom he had set on it).
-    if (!giver || !bands.some(b => b !== giver && !w.test(ModuleWriter.call('allied', giver, b)))) { return undefined; }
-    const hand = this.hand(campaign), helper = hand?.gone ? undefined : hand;
-    const voice = PresentationResources.voice<{ help: string; here: string; alone: string }>('outmatched');
+  // What the one who gave an aim says of it, where its fight is beyond the company as it stands, one or several
+  // (DR-707): by those aims just taken. Once of each band, not again as the aim's next part is given: had, the aims
+  // held before, of which any that somebody gave had its warning then.
+  static warning(campaign: CampaignView, event: CampaignEvent, taken: { id: string }[],
+    had: readonly { id: string }[] = []): string | undefined {
+    const giver = campaign.operator(event.action)?.speaker;
+    if (!giver || !this.warned(campaign, giver, this.of(campaign, taken), this.of(campaign, had))) { return undefined; }
+    const w = campaign.world, hand = this.hand(campaign), helper = hand?.gone ? undefined : hand;
     // Someone where the company stands is pointed to, never placed (Finnan, in her own house, had said "Thea at
     // Finnan's house is looking for work").
     const here = helper && helper.at === CompanyRecall.where(campaign, giver);
-    const said = here && voice?.here ? voice.here
-      : helper ? voice?.help ?? 'Ask {helper}, at {where}, to go with you.'
-      : voice?.alone ?? 'The fight may be beyond you alone.';
-    return said.replace('{giver}', ObservationText.label(w, giver))
+    return this.words(campaign, here ? 'here' : helper ? 'help' : 'alone')
+      .replace('{giver}', ObservationText.label(w, giver))
       .replace('{helper}', helper ? ObservationText.label(w, helper.who) : '')
       .replace('{where}', helper ? ObservationText.label(w, helper.at) : '');
   }
+  private static of(campaign: CampaignView, aims: readonly { id: string }[]): Objective[] {
+    const ids = new Set(aims.map(a => a.id));
+    return (campaign.module.objectives ?? []).filter(o => ids.has(o.id));
+  }
+  // Nobody warns the company of their own people, nor of themselves (Morrow, asked for his price at the grate, had
+  // said "Not on your own" of the fight with Kell, whom he had set on it).
+  private static warned(campaign: CampaignView, giver: string, given: Objective[], had: Objective[]): boolean {
+    const alone = Recourses.alone(campaign);
+    const said = new Set(had.filter(o => AimGiver.of(campaign, o).length).flatMap(o => Recourses.bands(campaign, o)));
+    return given.flatMap(o => Recourses.bands(campaign, o)).some(b => b !== giver && !said.has(b)
+      && !campaign.world.test(ModuleWriter.call('allied', giver, b))
+      && (DangerSense.beyond(campaign, b) || (alone && DangerSense.fells(campaign, b))));
+  }
+  private static words(campaign: CampaignView, whom: 'here' | 'help' | 'alone'): string {
+    const voice = PresentationResources.voice<Warned & { more: Warned & { full: string } }>('outmatched');
+    if (Recourses.alone(campaign)) { return voice?.[whom] ?? this.plain[whom]; }
+    return (Companions.full(campaign.readout) ? voice?.more.full : voice?.more[whom])
+      ?? 'The fight may be beyond you as you are.';
+  }
+  private static readonly plain: Warned = { help: 'Ask {helper}, at {where}, to go with you.',
+    here: 'Ask {helper} to go with you.', alone: 'The fight may be beyond you alone.' };
 }

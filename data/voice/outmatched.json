@@ -1,6 +1,12 @@
 {
- "about": "What the one who gives an aim says when the fight it leads to is beyond the company, as the company itself reckons it (DangerSense: grave or deadly), and the company goes alone (OR-64, the owner, 17 November: 'way too easy for a starting mage to die … the initial quest-giver could hint you need to get some friends'). {giver} is who gave it; {helper} someone who could go with the company, and {where} where they are (here: they are where this is said, and are pointed to). Read by Outmatched.warning; one short sentence or two, said in the giver's voice.",
+ "about": "What the one who gives an aim says when the fight it leads to is beyond the company, as the company itself reckons it (DangerSense: grave or deadly) (OR-64, the owner, 17 November: 'way too easy for a starting mage to die … the initial quest-giver could hint you need to get some friends'). {giver} is who gave it; {helper} someone who could go with the company, and {where} where they are (here: they are where this is said, and are pointed to). more: the same to a company of two or more, weighed as it stands (DR-707), and to one as many as may go, for whom there is nobody to ask along (full). Read by Outmatched.warning; one short sentence or two, said in the giver's voice.",
  "help": "‘Don’t go there on your own,’ says {giver}. ‘{helper} at {where} is looking for work.’",
  "here": "‘Don’t go there on your own,’ says {giver}. ‘{helper} there is looking for work.’",
- "alone": "‘Don’t go there on your own,’ says {giver}. ‘Find someone to go with you.’"
+ "alone": "‘Don’t go there on your own,’ says {giver}. ‘Find someone to go with you.’",
+ "more": {
+  "help": "‘You are too few to go there,’ says {giver}. ‘{helper} at {where} is looking for work.’",
+  "here": "‘You are too few to go there,’ says {giver}. ‘{helper} there is looking for work.’",
+  "alone": "‘You are too few to go there,’ says {giver}. ‘Find someone else to go with you.’",
+  "full": "‘Don’t go there yet,’ says {giver}. ‘It is more than you can take as you are.’"
+ }
 }

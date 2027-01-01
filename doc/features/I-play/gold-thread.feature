@@ -263,6 +263,18 @@ Feature: Aims and the gold thread
       threat, so the way back leads, as from any other foe beyond the company
     When: M22-beta, Game
 
+  @OR-14049 @P1 @defect
+  Scenario: Whoever gives an aim warns any company that its fight is beyond, and once
+    Wanted: a cleric with one friend beside her, and two thieves, were sent after a cat's bell into a boar's wallow with no word
+      of the boar: the giver warned only one who goes alone, and warned them again with each further aim at the same foe |
+      led lives, 31 December; DR-707
+    Spec: test/giver-warns.test.ts
+    In: whoever gives an aim whose fight is beyond the company
+    Test: warns two of them too, once, and says who is to be had
+    Status: closed (1 Jan, warns-0101): weighed for the company as it stands, one or several; as many as may go are told to leave
+      it for now, and a company that can do it is told nothing
+    When: M22-beta, Game
+
   @OR-14122 @P1 @defect
   Scenario: Beside one beyond the company, the page leads to nothing done to them that fails into that fight
     Wanted: the search for the cat's bell, once it calmed the boar where it came off, counted as done to the boar, and was led

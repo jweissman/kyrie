@@ -3244,6 +3244,7 @@
     "test/hall-replay.test.ts": 900,
     "test/great-arcade.test.ts": 3400,
     "test/arena-over.test.ts": 300,
-    "test/arena-below.test.ts": 900
+    "test/arena-below.test.ts": 900,
+    "test/giver-warns.test.ts": 2600
   }
 }
