@@ -39,6 +39,8 @@ export class HallFilm {
     reaction: { goes: 0, foes: this.sides, lasts: 2.6 }, ward: { goes: 0, foes: this.near, lasts: 2.5 },
     area: { goes: 0, foes: this.sides, across: 12, lasts: 2.8 }, cone: { goes: 0, foes: this.sides, lasts: 2.6 },
     invulnerability: { goes: 0, foes: [[7, -1.6], [7.6, 1.4], [-7, 0.4]], kind: 'adept', across: 17, lasts: 3.6 },
+    protection_from_arrows: { goes: 0, foes: [[7.5, -1.4], [8, 1.2], [-7.5, 0.5], [-7, -1.6]], kind: 'archer',
+      across: 17, lasts: 3.4 },
     signature: { goes: 2.4, foes: [...this.ahead, ...this.crowds], slow: 0.5, signs: 0.3, across: 12 },
   };
   private readonly fight: HallFight;

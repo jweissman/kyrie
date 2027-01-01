@@ -139,3 +139,18 @@ void main() {
   vec3 c = mix(vec3(0.36, 0.54, 1.0), vec3(0.95, 0.98, 1.0), clamp(edge * 1.1 + tail * 0.3, 0.0, 1.0));
   gl_FragColor = vec4(c * much, clamp(much * 0.6, 0.0, 0.9));
 }`;
+
+// A small six-sided pane that a shaft is stopped by, with rings that run out from its middle. form: how its breadth is
+// seen, aside and up; how long since, in seconds; and how much of it there is. turned: how far a corner of it is.
+export const wardFacet = `precision highp float; varying vec2 at; varying vec4 form, turned, self, stood;
+void main() {
+  float x = at.x / form.x; vec2 p = vec2(x, at.y - x * form.y) / turned.x, q = abs(p);
+  float d = 0.866 - max(q.y, q.x * 0.866 + q.y * 0.5), since = form.z, r = length(p), px = 0.03;
+  float grown = smoothstep(0.0, 0.09, since), hot = exp(-since * 4.0);
+  float edge = smoothstep(0.0, px, d) * smoothstep(0.13, 0.05, d), in_ = smoothstep(0.0, px, d);
+  float front = exp(-pow((r - since * 4.0) / 0.12, 2.0)) * exp(-since * 3.0) + 0.5 * exp(-pow((r - since * 2.0) / 0.09, 2.0)) * exp(-since * 2.4);
+  float heart = exp(-r * r * 26.0) * (0.35 + 0.65 * hot);
+  float much = (in_ * (0.1 + 0.1 * hot + front * 0.8 + heart * 0.9) + edge * (0.42 + 0.5 * hot)) * grown * form.w;
+  vec3 c = mix(vec3(0.42, 0.58, 1.0), vec3(0.95, 0.98, 1.0), clamp(edge * 0.8 + front + heart, 0.0, 1.0));
+  gl_FragColor = vec4(c * much, clamp(much * 0.6, 0.0, 0.9));
+}`;

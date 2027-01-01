@@ -54,7 +54,8 @@ export class HallFight {
       lesser: this.lesser.bind(this), foes: this.all.bind(this), say: this.say.bind(this), lands: this.lands.bind(this),
       flings: this.flings.bind(this) }, ground, slots, signature);
     const nerves = { ground, player, say: this.say.bind(this), strikes: this.strikes.bind(this),
-      casts: this.cast.bind(this), stops: this.stops.bind(this), sees: this.seen.bind(this) };
+      casts: this.cast.bind(this), stops: this.stops.bind(this), hangs: this.hangs.bind(this),
+      sees: this.seen.bind(this) };
     this.darts = new HallDarts(nerves);
     this.shooters = new HallShooters(nerves);
     this.blows = new HallBlows(nerves);
@@ -180,6 +181,15 @@ export class HallFight {
     if (foe && this.near(player, foe)) { this.strikes(player, foe); }
   }
   private stops(spell: Passing): Place | undefined { return this.slots.stops(spell); }
+  // What is shot and stops in the air is a blow all the same to the rules, which take it from what the ward has left.
+  private hangs(by: Body, from: Place, to: Place): Place | undefined {
+    const { player } = this, at = HallRules.up(player.fighter) ? this.slots.hangs(from, to) : undefined;
+    if (at) {
+      this.rules.does(by.fighter, this.rules.weaker('melee', 1), player.fighter.id, this.tick);
+      this.told({ with: 'melee', way: HallSpace.way(by.at, player.at) });
+    }
+    return at;
+  }
   // A spell of a foe's has come to whoever plays, with half of its force: the hall's own rule, as there are so many of
   // them. A pane is no help against it, as by the books.
   private cast(by: Body, ability: string): boolean {
