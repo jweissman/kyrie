@@ -19,6 +19,8 @@ import { Runner, type Said } from '../src/cli/runner';
 import { RunnerFight } from '../src/cli/runner-fight';
 import type { Offered } from '../src/cli/runner';
 import type { Journey } from '../src/session/journey';
+import { Narrator } from '../src/presentation/narrator';
+import { ScreenModel } from '../src/ui/screen-model';
 import origins from '../data/origins/library.json';
 
 export type Beat = 'light' | 'undertaking' | 'danger' | 'payoff' | 'knowledge' | 'wonder' | 'companion' | 'release'
@@ -51,7 +53,7 @@ export class OpeningBeats {
     for (let acts = 0; ; acts++) {
       this.read(j, s, { acts, rooms, skills, m, out });
       if (m.beats.chain || acts >= (o.most ?? 40)) { break; }
-      const pick = this.pick(s);
+      const pick = this.pick(s, j);
       if (!pick) { out.stopped = `nothing to take at ${j.at('party')}`; break; }
       log.push(`${acts + 1}. ${pick.label}`);
       if (/^attack\(/.test(pick.does ?? '')) { this.mark(m, 'fight', acts + 1); }
@@ -85,9 +87,13 @@ export class OpeningBeats {
     if (gained.length) { this.mark(at.m, 'chain', at.acts, gained.join(', ')); }
   }
   // The row a cold player following the page takes: the aim's gold, else the aim to take up, else the first led.
-  private static pick(s: Said): Offered | undefined {
+  // The aim offered is taken up by a row of its own, or by the act that is its step, done (HeldLead, OR-14233).
+  private static pick(s: Said, { session: { campaign } }: Journey): Offered | undefined {
     const rows = [...s.offer.primary, ...s.offer.rest];
+    const held = Narrator.shown(campaign, ScreenModel.build(campaign)).glance?.acts.find(a => a.why === 'held');
+    const taking = held?.aim ? [held.command, ...held.inside?.map(i => i.command) ?? []] : [];
     return rows.find(x => x.aspects.includes('undertaking')) ?? rows.find(x => x.id.startsWith('follow:'))
+      ?? rows.find(x => !!x.does && taking.includes(x.does))
       ?? s.offer.primary[0];
   }
   private static async through(r: Runner, s: Said): Promise<Said> {
