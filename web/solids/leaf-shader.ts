@@ -35,10 +35,10 @@ void main() {
   at = p + (X * d.x + Y * (grown ? d.y + 1. : d.y)) * size;
   n = normalize(X * d.x + vec3(0., .2, 1.) * (d.y * .8 + .35) + vec3(0., .5, .2));
   on = (vec2(mod(kind, 4.), floor(kind / 4.)) + c * vec2(.5, -.5) * .985 + .5) / vec2(4., 2.);
-  told = vec3(kind, look.z, dark * (.86 + .28 * own));
+  told = vec3(kind, look.z, abs(dark) * (.86 + .28 * own));
   // Those that are over whoever plays go one by one, each whole.
   vec3 root = look.w < 0. ? p : put4.xyz; vec4 middle = put(root); vec2 page2 = (middle.xy * .5 + .5) * page.zw;
-  float here = left(well, vec3(root.z - flip.z - 2.2, root.y - rows.z, 0.), page2), goes = smoothstep(-.12, .12, here - .13 - .8 * fract(own * 7.3));
+  float here = dark < 0. ? 1. : left(well, vec3(root.z - flip.z - (grown ? .6 : 2.2), root.y - rows.z, 0.), page2), goes = smoothstep(-.12, .12, here - .13 - .8 * fract(own * 7.3));
   at = root + (at - root) * goes; gl_Position = goes < .02 ? vec4(2., 2., 2., 1.) : put(at);
 }`;
 const shape = `uniform sampler2D leaves; in vec2 on;

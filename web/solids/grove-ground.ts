@@ -54,7 +54,7 @@ export class GroveGround {
         out: [0, 0, 1],
         worn: GroveGround.worn.bind(undefined, terrace), stuff: 'grass',
         // It is opened about nobody, but where one goes under it.
-        ...(up > 5 || l + w <= 3) && { whole: true } });
+        ...(up > 5 || l + w <= 3 || l >= 19 || t + h <= grove.hollow.back) && { whole: true } });
       of.bodies.push(new SquaredBody([l + w / 2, t + h / 2, up - 0.75], [w / 2, h / 2, 0.25], Ways.plain));
     }
   }
