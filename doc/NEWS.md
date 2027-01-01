@@ -424,6 +424,8 @@ All of it, batch by batch, is in [the news of r5](architecture/mission-22/beta/n
   the same key and the same hand make the same fight. Each spell has its range (378 of them), which play had never read.
 - **Ruled on tonight:** the mouse alone is enough, and a stair is walked and not pressed (DR-703); what an aim does next is to be found by one
   search (DR-704); one net of light is baked for water, leaves and heat (DR-705); the whole hall is to be drawn in half a frame (OR-14214).
+- **Every stair of an arena lies on the same squares above and below,** goes the same way, and has a clear pace at either end and a fire at its
+  foot; and the floor under the hall has its faint picture, for the page to hang beneath it (DR-703, OR-14207, in part).
 
 ## Next to land
 
