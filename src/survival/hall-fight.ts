@@ -12,6 +12,7 @@ import { HallGoing } from './hall-going';
 import { HallHarms, type Struck } from './hall-harms';
 import { HallHunts } from './hall-hunts';
 import type { HallJars } from './hall-jars';
+import { HallLeaps } from './hall-leaps';
 import { HallOgres } from './hall-ogres';
 import { HallRules } from './hall-rules';
 import { HallShooters } from './hall-shooters';
@@ -41,6 +42,7 @@ export class HallFight {
   readonly shooters: HallShooters;
   readonly blows: HallBlows;
   private readonly ogres: HallOgres;
+  private readonly leaps: HallLeaps;
   private readonly darts: HallDarts;
   private readonly bites: HallBites;
   private readonly hunts: HallHunts;
@@ -75,6 +77,7 @@ export class HallFight {
     this.blows = new HallBlows(nerves);
     this.hunts = new HallHunts(nerves);
     this.ogres = new HallOgres(nerves, this.blows, sparks);
+    this.leaps = new HallLeaps(nerves);
     this.bites = new HallBites(nerves, this.ready.bind(this));
     this.thrown = new HallThrown({ ground, foes: this.all.bind(this), say: this.say.bind(this),
       strikes: this.knocked.bind(this), touched: this.touched.bind(this), passes: this.breaks.bind(this) });
@@ -119,7 +122,7 @@ export class HallFight {
     this.thrown.on(this.tick);
     this.cold.on(this.tick, this.foes);
     const able = this.standing(), sane = able.filter(f => !this.burning.wild(f));
-    for (const mind of [this.hunts, this.darts, this.shooters, this.blows, this.ogres]) {
+    for (const mind of [this.hunts, this.darts, this.shooters, this.blows, this.ogres, this.leaps]) {
       if (!this.over) { mind.on(sane, this.tick); }
     }
     // Whoever can do nothing is put back all the same.
