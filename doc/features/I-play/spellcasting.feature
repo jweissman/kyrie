@@ -1534,6 +1534,15 @@ Feature: Spellcasting
     Status: open (1 Jan)
     When: M22-beta, Game
 
+  @OR-14305 @P3 @direction
+  Scenario: Boots of speed shorten a road as they quicken a run
+    Wanted: "some additional explorer/world level effect" | the owner, 1 January
+      (asks/2027-01-01-one-in-a-hundred-and-spells-plugged-together.md; DR-712)
+    How: a journey goes at the speed of its slowest (ActionTime), which reads no pace yet. Acceptance: what quickens the slowest shortens the
+      road, and by as much as the card says; until then the card says nothing of it outside the hall
+    Status: open (1 Jan)
+    When: M22-gamma, Game
+
   @OR-14302 @P3 @direction
   Scenario: A kind of thing comes in several versions, each with something the others have not
     Wanted: "_more interesting and varied versions_ of items with different aspects over time"; "some legendary object that grants

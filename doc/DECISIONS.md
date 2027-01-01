@@ -6386,4 +6386,4 @@ level and possibly improved by certain items". The lead's calls, which can be ta
   socket takes a spell; no joining has code of its own.
 
 [The ask](architecture/mission-22/beta/asks/2027-01-01-one-in-a-hundred-and-spells-plugged-together.md). Adds to: DR-699, DR-709, DR-710. Rows: OR-14301
-to OR-14303.
+to OR-14303, and OR-14305.
