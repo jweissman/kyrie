@@ -5,6 +5,7 @@ import { AimAside } from './aim-aside';
 import { AimCare } from './aim-care';
 import type { AimCase } from './aim-case';
 import { AimFriend } from './aim-friend';
+import { AimGold } from './aim-gold';
 import { AimGrown } from './aim-grown';
 import { AimInstead } from './aim-instead';
 import { AimKindle } from './aim-kindle';
@@ -42,16 +43,17 @@ export class AimNeeds {
       held: c.stand.stand.ways.some(w => !!w.guarded && w.to === c.lead.next[0]),
       out: WalkRows.out.bind(WalkRows, Itineraries.around.bind(Itineraries, c.campaign)) });
     if (at?.out) { return AimAnswer.stands([Promotion.wayOut(at.out)], at.said); }
-    return this.interim(c, at && !at.step ? { said: AimShutNow.threatened(c, at.said) } : at);
+    // What would send it off is before a step of the aim's that it will not wait for (AimGold.answering, OR-11709).
+    return this.interim(c, at && !at.step ? { said: AimShutNow.threatened(c, at.said) } : at, AimGold.answering(c));
   }
   // One of the company down (AimCare).
   static down(c: AimCase): Answer | undefined {
     const care = this.interim(c, AimCare.of(c.campaign, c.screen, { cands: c.open, ...c.at.s.down ? c.care() : {} }));
     return care && AimAnswer.needed(care);
   }
-  private static interim(c: AimCase, at: { step?: Candidate; said: string } | undefined): Said | undefined {
-    return at && (at.step ? AimAnswer.interim(c.acts, at.step, at.said)
-      : AimAnswer.stands(AimAnswer.plain(c.acts), at.said));
+  private static interim(c: AimCase, at: { step?: Candidate; said: string } | undefined, acts = c.acts): Said | undefined {
+    return at && (at.step ? AimAnswer.interim(acts, at.step, at.said)
+      : AimAnswer.stands(AimAnswer.plain(acts), at.said));
   }
   // Weary with a bed to be had, the bed before the aim's way on (OR-7537).
   static weary(c: AimCase): Answer | undefined { return AimWaits.rested(c.campaign, c.screen, c.at); }
