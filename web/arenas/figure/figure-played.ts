@@ -18,37 +18,44 @@ export class FigurePlayed implements Crowd {
   private readonly worn = new Map<string, Worn>();
   private crowd?: FigureCrowd;
   private making?: Promise<void>;
-  constructor(private readonly gl: WebGL2RenderingContext) {}
-  // The mesh, then every calling's movements, one to a turn of the page's, and the card's programs last: until then
-  // nobody is drawn here.
+  // wanted: who there may be there, the first of them whoever plays; and all there are, where it is not told.
+  constructor(private readonly gl: WebGL2RenderingContext, private readonly wanted?: readonly string[]) {}
+  // The mesh, the movements of whoever plays, one to a turn of the page's, and the card's programs: until then nobody
+  // is drawn here. It is waited for no longer than that, and the others come in after them, one by one (OR-14311).
   async ahead(wait: () => Promise<unknown>, onto: (drawn: () => void) => void): Promise<void> {
     return this.making ??= this.made(wait, onto);
   }
   private async made(wait: () => Promise<unknown>, onto: (drawn: () => void) => void): Promise<void> {
     const { gl } = this, program = FigureCrowd.asked(gl);
     await wait();
-    const made = FigureMesh.made();
-    for (const [n, [of, { look, played }]] of Object.entries(this.all()).entries()) {
-      await played.ready(wait);
-      this.worn.set(of, { n, look, played });
-    }
+    const made = FigureMesh.made(), all = this.all(), [first, ...others] = all;
+    await this.wears(first!, wait);
     do { await wait(); } while (!FigureCrowd.made(gl, program));
     if (gl.isContextLost()) { return; }
-    const crowd = new FigureCrowd(gl, { mesh: made, program }, this.poses,
-      [...this.worn.values()].map(w => w.look));
+    const crowd = new FigureCrowd(gl, { mesh: made, program }, this.poses, all.map(([, { look }]) => look));
     await wait();
     // A card does the last of its making at the first use, and so they are all drawn once where nobody sees them.
-    onto(() => { crowd.draw(FigurePlayed.sight(1, [8, 8], 0), [...this.worn.values()].map(({ n }): Somebody =>
+    onto(() => { crowd.draw(FigurePlayed.sight(1, [8, 8], 0), all.map(([, { n }]): Somebody =>
       ({ at: [4, 4], facing: 0, pose: [0, 0, 0], look: n }))); });
     this.crowd = crowd;
+    void this.follow(others, wait);
+  }
+  private async wears([of, worn]: readonly [string, Worn], wait: () => Promise<unknown>): Promise<void> {
+    await worn.played.ready(wait);
+    this.worn.set(of, worn);
+  }
+  private async follow(others: readonly (readonly [string, Worn])[], wait: () => Promise<unknown>): Promise<void> {
+    try { for (const one of others) { await this.wears(one, wait); } } catch (e) { console.error('Not all are drawn', e); }
   }
   // Everybody there may be: a person of each calling, and a rat.
-  private all(): Record<string, Omit<Worn, 'n'>> {
+  private all(): (readonly [string, Worn])[] {
     const { poses } = this, people = Object.entries(Callings.drawn).map(([calling, { wears }]) => {
       const { look, stance } = Callings.dressed(calling, wears);
       return [calling, { look, played: new PersonPlayed(poses, stance) }] as const;
     });
-    return { ...Object.fromEntries(people), rat: { look: FigurePlayed.rat, played: new RatPoses(poses) } };
+    const all: Record<string, Omit<Worn, 'n'>> = { ...Object.fromEntries(people),
+      rat: { look: FigurePlayed.rat, played: new RatPoses(poses) } };
+    return (this.wanted ?? Object.keys(all)).map((of, n) => [of, { n, ...all[of]! }] as const);
   }
   private static readonly rat: Look = { parts: RatMesh.parts, inks: { ...Looks.plain, hair: [92, 74, 62],
     skin: [150, 116, 104], eye: [13, 10, 9] } };

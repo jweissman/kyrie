@@ -64,6 +64,7 @@ export class HallPage {
     this.words = new HallWords({ takes: this.play.takes.bind(this.play), begins: this.begins.bind(this),
       opens: this.opens.bind(this) });
     box.after(this.words.box, this.lights.line);
+    this.words.box.hidden = true;
     this.page.fit();
     this.sized();
     requestAnimationFrame(this.drawn.bind(this));
@@ -79,14 +80,14 @@ export class HallPage {
     floors.set(by.name, had);
     return had;
   }
-  // All that is needed before the hall can be drawn with its lights; whether there is anybody to draw them. The rest of
-  // it comes in as it is made, and the play goes on meanwhile.
+  // All that is needed before the hall can be drawn with its lights, the floor and the card's part of it side by side;
+  // whether there is anybody to draw them. The rest of it comes in as it is made, and the play goes on meanwhile.
   private async readies(): Promise<boolean> {
     const { painters, page, play: { room: { arena } } } = this;
-    await painters.ready({ arena, canvas: page.dots }, HallPage.waits, () => false);
     const by = painters.other();
-    if (by) { await this.floor(by).ready?.(); }
-    return !!by;
+    await Promise.all([painters.ready({ arena, canvas: page.dots }, HallPage.waits, () => false),
+      by && this.floor(by).ready?.()]);
+    return !!painters.other();
   }
   private isLit(): boolean { return !!this.painters.now.ahead; }
   private why(): string { return this.painters.why; }
@@ -122,8 +123,18 @@ export class HallPage {
       least = Math.max(wide / Math.min(across, HallPage.widest), tall / down), most = Math.min(wide, tall) / 6;
     this.nearer = this.lens.whole(Math.max(least, Math.min(most, this.nearer * times)));
   }
+  // Whether it has been light yet, as it softly comes to be (HallLights.isDark).
+  private readonly since = performance.now();
+  private seen = false;
+  private opens(): boolean {
+    if (this.seen || this.lights.isDark(performance.now() - this.since)) { return this.seen; }
+    this.words.box.hidden = false;
+    if (!this.still) { this.box.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 400, easing: 'ease-out' }); }
+    return this.seen = true;
+  }
   private drawn(now: number): void {
     requestAnimationFrame(this.drawn.bind(this));
+    if (!this.opens()) { return; }
     if (this.rests.due(now, performance.now() - now)) { return; }
     const gap = this.last && now - this.last, ms = Math.min(50, gap || 16);
     this.last = now;
