@@ -2058,6 +2058,22 @@ Feature: Dungeons and sites
     Status: open (31 Dec)
     When: M22-gamma, Instruments, after the table of OR-14214; the water's own sheet is OR-14198's
 
+  @OR-14349 @P1 @requirement
+  Scenario: One enters the great hall, tries a calling at the circle, takes it, and goes down to the cellars for the run
+    Wanted: "we enter into the main hall, try a profession in the circle, confirm it; we can go to the basement for survivor" | the owner, 1 January (asks/2027-01-01-more-frantic-and-joined-up.md; DR-730)
+    How: the crystal lends the calling, then asks. Acceptance: from the title to the first rat of the cellars by walking and one question, in under a
+      minute; the calling taken is the one played below; who comes up again is in the hall, as the same person
+    Status: open (1 Jan)
+    When: M22-beta, Game
+
+  @OR-14351 @P1 @requirement
+  Scenario: South of the hall one walks through the palace quarter and the wards to the harbour, and out to the country
+    Wanted: "down south to explore the palace quarter, then the surrounding wards and harbors; and then the countryside" | the owner, 1 January (asks/2027-01-01-more-frantic-and-joined-up.md; DR-730)
+    How: each place joined as soon as it can be walked, and bettered where it stands. Acceptance: walked there and back with no menu and no wait over a
+      second, each place known at a glance, the country the one that the rest of the game is played in
+    Status: open (1 Jan)
+    When: M22-beta, Game
+
   @OR-14216 @P2 @requirement
   Scenario: A hall shows by its stones where people have gone, what has burned and what is wet
     Wanted: "try to think about other ways to give character/verisimilitude" | the owner, 31 December

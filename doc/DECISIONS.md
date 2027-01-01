@@ -6694,3 +6694,35 @@ jets"; "a chance to catch enemies on fire, for fire to spread"; the nova "had a 
 Trade-off: fire that spreads makes big crowds easier, and the foes are weighed again after it.
 
 [The ask](architecture/mission-22/beta/asks/2027-01-01-the-hall-played-on-friday.md). Adds to: DR-720, DR-725, DR-727. Rows: OR-14327, OR-14343, OR-14344.
+
+### DR-729 · A run rises to a frenzy, and what one becomes is a path · 2027-01-01 · active
+The owner, 1 January: "more frantic -- way more juice (at least by level 16), more effective use of ragdoll physics, faster enemies, more danger; but
+better upgrades, real development paths, way more build options". The lead's calls, which can be taken back:
+
+- **The run has a slope.** Its first minute teaches; from there foes come quicker, closer and from more sides, and by the sixteenth level whoever
+  stands still is caught. Danger comes from pace and from foes that work together, before it comes from more hit points.
+- **What is seen rises with it.** The sixteenth level looks and feels unlike the first, in the size of a blow and in how many fall to it at once.
+- **Force moves bodies.** A blow throws by its strength and side; who is thrown strikes walls, things and other foes, hurts them, and lies as they fell.
+- **A path is a few choices that feed one another.** A level offers something that deepens the path one is on, something that opens another, and
+  something that crosses two. Now and then a turning is offered that changes how the whole is played. No offer is a bare number.
+- **Smooth first.** None of it lands while a late run lags (DR-728).
+
+Trade-off: a faster hall is harder for the hand that is new to it; the first minute stays kind, and the rest does not.
+
+[The ask](architecture/mission-22/beta/asks/2027-01-01-more-frantic-and-joined-up.md). Adds to: DR-725, DR-727, DR-728. Rows: OR-14346, OR-14347, OR-14348.
+
+### DR-730 · One walk joins what has been made: the hall, a calling, the cellars or the city, and the country · 2027-01-01 · active
+The owner, 1 January: "start stitching things together ie make sure we enter into the main hall, try a profession in the circle, confirm it; we can go to
+the basement for survivor or down south to explore the palace quarter, then the surrounding wards and harbors; and then the countryside". The lead's
+calls, which can be taken back:
+
+- **One begins in the great hall, as nobody in particular.** A crystal of the circle lends its calling to be tried, and is then asked for or given back.
+- **Two ways lead on.** A stair goes down to the cellars, where the run is; the arcade goes south to the palace quarter. Each is walked, with no menu
+  between, and whoever walks is the same person on both sides.
+- **The join comes before the finish.** Each place beyond the hall is joined on as soon as it can be walked, rough and small, and made better where it
+  stands. The palace quarter is first, then a ward, the harbour, and the gate to the country.
+- **The run keeps its own door** on the title, for whoever wants only that.
+
+Trade-off: places will be seen before they are finished.
+
+[The ask](architecture/mission-22/beta/asks/2027-01-01-more-frantic-and-joined-up.md). Adds to: DR-719, DR-722, DR-724. Rows: OR-14349, OR-14351; also OR-14199, OR-14201.

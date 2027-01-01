@@ -2385,6 +2385,30 @@ Feature: Fights that cost
     Status: open (1 Jan)
     When: M22-beta, Game
 
+  @OR-14346 @P1 @requirement
+  Scenario: A run in the hall rises from a kind first minute to a frenzy by the sixteenth level
+    Wanted: "more frantic -- way more juice (at least by level 16) … faster enemies, more danger" | the owner, 1 January (asks/2027-01-01-more-frantic-and-joined-up.md; DR-729)
+    How: foes quicken with the run and come from more sides, some faster than whoever plays. Acceptance: by seeded runs, one who stands still at
+      the sixteenth level is down within seconds and one who moves well is not; the frames hold; the first minute is as kind as it was
+    Status: open (1 Jan)
+    When: M22-beta, Game
+
+  @OR-14347 @P1 @requirement
+  Scenario: A blow throws whoever it strikes, and they strike what they are thrown at
+    Wanted: "more effective use of ragdoll physics" | the owner, 1 January (asks/2027-01-01-more-frantic-and-joined-up.md; DR-729)
+    How: by the strength and side of the blow. Acceptance: a thrown foe hurts the foes and breaks the things it hits, stops at a wall, and lies as
+      it fell; a big blow throws many, each its own way; the frames hold with forty thrown at once
+    Status: open (1 Jan)
+    When: M22-beta, Game
+
+  @OR-14348 @P1 @requirement
+  Scenario: What is chosen in the hall makes a path, and there are many of them
+    Wanted: "better upgrades, real development paths, way more build options" | the owner, 1 January (asks/2027-01-01-more-frantic-and-joined-up.md; DR-729)
+    How: a level offers what deepens the path, what opens another and what crosses two; now and then a turning that changes how all is played.
+      Acceptance: at least six paths of the mage alone are won by seeded runs that play unlike one another, and no offer is a bare number
+    Status: open (1 Jan)
+    When: M22-beta, Game
+
   @OR-14280 @P1
   Scenario: Two foes of a run ask for other feet than a rat does: one keeps off, and one is slow and goes to the sparks
     Spec: test/hall-foes.test.ts
