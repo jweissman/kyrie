@@ -115,10 +115,9 @@ export class HallPage implements OnStage {
   sized(): void {
     const { lens, page: { size, points } } = this, [wide] = size;
     lens.points = points;
-    lens.fit(size);
     this.nearer ||= wide / (wide < 600 ? 13 : HallPage.across);
     this.zoomed(1);
-    lens.scale = this.nearer;
+    lens.given(size, this.nearer);
     // Over whoever walks from the first, and not from the first frame: a press may come before the hall is lit.
     lens.at = [...this.play.walk.at];
   }
@@ -143,7 +142,7 @@ export class HallPage implements OnStage {
   }
   private hall(ms: number, now: number): void {
     const { page: { size, points, dots }, lens } = this;
-    if (this.reels.held.isConnected) { lens.fit(size); }
+    if (this.reels.held.isConnected) { lens.given(size, this.nearer); }
     this.looks(ms);
     this.scene.floor = this.floor(this.painters.now);
     if (this.painters.paint(this.scene.frame({ size, points, canvas: dots, seconds: now / 1000,

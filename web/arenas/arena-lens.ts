@@ -52,6 +52,8 @@ export class ArenaLens {
     this.scale = whole ? this.least : this.most(this.scale);
     this.at = this.kept(this.at, this.scale);
   }
+  // For a view that says by itself how near it is, and has told of no box: a fit would be as near as one square.
+  given(size: Both, scale: number): void { [this.size, this.aim, this.scale] = [size, undefined, scale]; }
   // The whole of it in view; and as near as it goes, which on a wide page is no nearer than on a square one.
   get least(): number { return Math.min(this.size[0] / this.box[2], this.size[1] / this.box[3]); }
   get greatest(): number {
