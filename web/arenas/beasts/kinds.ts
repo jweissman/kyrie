@@ -21,7 +21,7 @@ export interface Four extends Measures { kind: 'four'; long: number; hump: numbe
 // On two legs. wide: across its shoulders; hips, belly: across those, and how far that stands out; arm, leg: how
 // long; bare: nothing but bones. holds: what it has in its right hand, or a bow in its left. wears: how it is clad.
 export interface Two extends Measures { kind: 'two'; wide: number; hips: number; belly: number; arm: number; leg: number;
-  bare?: true; holds?: 'club' | 'spear' | 'blade' | 'sling' | 'bow'; wears?: 'cloth' | 'coat'; shield?: true; ears: 'up' | 'side';
+  bare?: true; holds?: 'club' | 'spear' | 'blade' | 'sling' | 'staff' | 'bow'; wears?: 'cloth' | 'coat'; shield?: true; ears: 'up' | 'side';
   blow: Blow; colours: Colours }
 // On two legs with its back level, as a bird goes, or a great lizard that runs. long: from its vent to its breast,
 // and stoop how steep that goes up; leg: how high its hips are; beak: it has one; tails: a fan of feathers, or a

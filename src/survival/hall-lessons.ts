@@ -9,7 +9,8 @@ export interface Choice { slot?: string; name: string; says: string; short: stri
 // books have a mage learn one (HallSelf.lessons). What each is called, and what it does, in eight words at the most.
 // They differ in where one has to stand for them, and not by how much they do.
 export class HallLessons {
-  static readonly all: Readonly<Record<SpellId, { name: string; says: string; family: Family }>> = {
+  static readonly all: Readonly<Record<SpellId, { name: string; says: string; family: Family;
+    slot?: SlotName }>> = {
     magic_missile: { name: 'Magic Missile', says: 'Goes after the nearest.',
       family: 'missile' },
     burning_hands: { name: 'Burning Hands', says: 'Flames at whoever comes close.',
@@ -22,6 +23,9 @@ export class HallLessons {
       family: 'field' },
     fireball: { name: 'Fireball', says: 'Bursts in the thickest of them.',
       family: 'ball' },
+    // It is there the whole while, and so it does not stand where an answer to a blow does.
+    invulnerability: { name: 'Globe of Invulnerability', says: 'Spells die on it. People walk through it.',
+      family: 'ward', slot: 'aura' },
   };
   // By how each goes, as the list of the books' spells has it (data/catalog/spell-families.json).
   static family(id: SpellId): Family { return this.all[id].family; }

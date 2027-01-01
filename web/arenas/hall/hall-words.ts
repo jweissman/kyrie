@@ -104,7 +104,7 @@ export class HallWords {
     const how = { rat: 'The bite of a rat killed you', slinger: 'The stone of a kobold killed you',
       trapper: 'The arrow of a kobold killed you', archer: 'The arrow of a goblin killed you',
       ogre: 'The club of a dead ogre killed you', goblin: 'The blow of a goblin killed you',
-      wolf: 'The bite of a wolf killed you', zombie: 'The hands of a dead man killed you',
+      wolf: 'The bite of a wolf killed you', adept: 'The spell of a goblin adept killed you', zombie: 'The hands of a dead man killed you',
       gnoll: 'The axe of a gnoll killed you' }[who.split('-')[0]!] ?? 'A blow killed you';
     return `${how}${about > 2 ? `, with ${about} of them about you` : ''}.`;
   }

@@ -13,7 +13,7 @@ import { HallShooters } from './hall-shooters';
 import { HallShots } from './hall-shots';
 import { HallSlots } from './hall-slots';
 import { HallSpace } from './hall-space';
-import type { Falls } from './hall-standing';
+import type { Falls, Passing } from './hall-standing';
 import type { Body, Bolt, Ground, Hand, Happening, Place, Receipt, Signature, Slot } from './hall-types';
 
 // A fight in a hall with nothing drawn (OR-14202; DR-683): somebody who goes where they are taken, spells that go off
@@ -54,7 +54,7 @@ export class HallFight {
       lesser: this.lesser.bind(this), foes: this.all.bind(this), say: this.say.bind(this), lands: this.lands.bind(this),
       flings: this.flings.bind(this) }, ground, slots, signature);
     const nerves = { ground, player, say: this.say.bind(this), strikes: this.strikes.bind(this),
-      sees: this.seen.bind(this) };
+      casts: this.cast.bind(this), stops: this.stops.bind(this), sees: this.seen.bind(this) };
     this.darts = new HallDarts(nerves);
     this.shooters = new HallShooters(nerves);
     this.blows = new HallBlows(nerves);
@@ -178,6 +178,17 @@ export class HallFight {
   private struck(): void {
     const { player } = this, foe = HallRules.able(player.fighter) && this.shots.nearest(player.at, Infinity);
     if (foe && this.near(player, foe)) { this.strikes(player, foe); }
+  }
+  private stops(spell: Passing): Place | undefined { return this.slots.stops(spell); }
+  // A spell of a foe's has come to whoever plays, with half of its force: the hall's own rule, as there are so many of
+  // them. A pane is no help against it, as by the books.
+  private cast(by: Body, ability: string): boolean {
+    const { player, player: { fighter } } = this, { hp } = fighter;
+    if (!HallRules.up(fighter)) { return false; }
+    if (player.wards) { this.say({ kind: 'wards', who: fighter.id, left: --player.wards }); return false; }
+    this.rules.falls(by.fighter, ability, fighter, { when: String(this.tick), level: 3, force: 0.5 });
+    this.told({ with: ability, way: HallSpace.way(by.at, player.at) });
+    return fighter.hp < hp;
   }
   // Who takes half of a blow that is struck at whoever plays, where a fork stands in the slot of their reactions: the
   // foe who is nearest, and whoever struck it if there is nobody else.

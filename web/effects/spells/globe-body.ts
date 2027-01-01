@@ -71,7 +71,7 @@ void main() {
   float d = p.z * R, thin = px / max(0.16, m.w), off = acos(clamp(dot(m.xyz, over(self.xy)), -1.0, 1.0)) * R, t = turned.w;
   // The colour runs out through the glass from where it was struck, and is deepest along the lead.
   float front = t * 7.0 - off, filled = smoothstep(0.0, 0.18, front), new_ = exp(-front * front * 26.0) * exp(-t * 3.0);
-  float deep = 0.62 + 0.38 * exp(-d * 7.0) + 0.14 * (any(floor(m.xy * R * 9.0)) - 0.5), heart = exp(-off * off * 16.0) * exp(-t * 5.0);
+  float deep = 0.62 + 0.38 * exp(-d * 7.0), heart = exp(-off * off * 16.0) * exp(-t * 5.0);
   float bright = exp(-pow((d - 0.055) / (0.016 + thin), 2.0)), within = smoothstep(0.022, 0.03 + thin, d);
   vec3 c = turned.rgb * deep * (0.5 + 0.9 * self.w) + mix(turned.rgb, vec3(1.0), 0.65) * (bright * (0.35 + 0.5 * self.w) + new_ + heart * 1.4);
   float much = (0.5 * filled + 0.4 * new_ + heart) * within;

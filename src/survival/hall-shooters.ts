@@ -1,25 +1,30 @@
 import { HallClock } from './hall-clock';
+import { HallNames } from './hall-names';
 import { HallSpace } from './hall-space';
 import type { Mind, Nerves } from './hall-standing';
 import type { Body, FoeKind, Missile, Place } from './hall-types';
 
 // How a kind shoots. least, most: how near they let anybody come, and how far off they shoot from, in squares; ready:
 // for how long it is seen that they are about to, and waits, how long they rest after it, in seconds; pace: how far
-// what they shoot goes in a second; past: how far beyond whoever it is meant for it comes down.
+// what they shoot goes in a second; past: how far beyond whoever it is meant for it comes down. spells: of one that casts, what it has, of
+// which each has one.
 interface Shoots { what: Missile; least: number; most: number; ready: number; waits: number; pace: number;
-  past: number }
+  past: number; spells?: readonly string[] }
 // A stone or an arrow in the air: whose; where; which way it goes, a length of one; and how far it has yet to go.
-interface Shot { id: number; by: Body; at: Place; way: Place; left: number }
+interface Shot { id: number; by: Body; at: Place; way: Place; left: number;
+  ability?: string }
 
 // Whoever shoots from afar (OR-14280, OR-14334): a kobold that whirls a sling, and kobolds and goblins that draw a
-// short bow. One keeps off, stands and makes ready for a while that can be seen, and lets go at where whoever plays is
+// short bow, and a goblin adept with a staff (OR-14363). One keeps off, stands and makes ready for a while that can be seen, and lets go at where whoever plays is
 // then. What it shoots goes straight, and so misses one who goes aside; and since whoever shoots goes back slowly and
 // waits between shots, they can be gone to.
 export class HallShooters implements Mind {
   static readonly of: Readonly<Partial<Record<FoeKind, Shoots>>> = {
     slinger: { what: 'stone', least: 5, most: 8.5, ready: 0.7, waits: 1.8, pace: 13, past: 3 },
     trapper: { what: 'arrow', least: 5, most: 9, ready: 0.9, waits: 2.2, pace: 17, past: 2 },
-    archer: { what: 'arrow', least: 5.5, most: 9.5, ready: 0.9, waits: 1.8, pace: 17, past: 2 } };
+    archer: { what: 'arrow', least: 5.5, most: 9.5, ready: 0.9, waits: 1.8, pace: 17, past: 2 },
+    adept: { what: 'spell', least: 6, most: 10, ready: 1.1, waits: 2.6, pace: 10.5, past: 4,
+      spells: ['scorching_ray', 'acid_arrow', 'ray_of_frost'] } };
   private static readonly round = 0.1;
   private static readonly edge = 0.8;
   private shots: Shot[] = [];
@@ -60,24 +65,31 @@ export class HallShooters implements Mind {
     const { player: { at }, sees } = this.nerves, [wide, tall] = sees(), { edge } = HallShooters;
     return Math.abs(x - at[0]) < wide - edge && Math.abs(y - at[1]) < tall - edge;
   }
-  private shoots(by: Body, { what, past }: Shoots): void {
+  private shoots(by: Body, { what, past, spells = [] }: Shoots): void {
     const { at } = this.nerves.player, off = HallSpace.far(by.at, at), id = ++this.many, far = off + past;
     const way: Place = [(at[0] - by.at[0]) / (off || 1), (at[1] - by.at[1]) / (off || 1)];
-    this.shots.push({ id, by, at: by.at, way, left: far });
-    this.nerves.say({ kind: 'throws', stone: id, who: by.fighter.id, at: by.at, way, what, far });
+    const ability = spells[HallNames.number(by.fighter.id) % spells.length], spell = ability ? { ability } : {};
+    this.shots.push({ id, by, at: by.at, way, left: far, ...spell });
+    this.nerves.say({ kind: 'throws', stone: id, who: by.fighter.id, at: by.at, way, what, far, ...spell });
   }
   private flies(): void {
-    const { nerves: { player, ground, say, strikes } } = this;
+    const { nerves: { player, ground, say, strikes, casts, stops: kept } } = this;
     for (const shot of this.shots) {
-      const from = shot.at, by = Math.min(shot.left, HallShooters.of[shot.by.kind!]!.pace / HallClock.ticks);
+      const { ability, by: whose } = shot, from = shot.at, by = Math.min(shot.left, HallShooters.of[shot.by.kind!]!.pace / HallClock.ticks);
       const at: Place = [from[0] + shot.way[0] * by, from[1] + shot.way[1] * by];
+      const dies = ability && kept({ ability, by: whose.at, from, to: at });
+      if (dies) {
+        shot.left = 0;
+        say({ kind: 'dies', stone: shot.id, ability, from: whose.at, at: dies });
+        continue;
+      }
       const met = HallSpace.past(from, at, player.at) <= player.round + HallShooters.round;
       const stops = met || !ground.clear(from, at);
       [shot.at, shot.left] = [at, stops ? 0 : shot.left - by];
       if (shot.left > 1e-6) { continue; }
       // What does no harm to whoever it comes to falls at their feet.
       say({ kind: 'breaks', stone: shot.id, at: met ? player.at : stops ? from : at,
-        in: met ? strikes(shot.by, player) ? 'body' : 'floor' : stops ? 'wall' : 'floor' });
+        in: met ? (ability ? casts(whose, ability) : strikes(whose, player)) ? 'body' : 'floor' : stops ? 'wall' : 'floor' });
     }
     this.shots = this.shots.filter(s => s.left > 1e-6);
   }

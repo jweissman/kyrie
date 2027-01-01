@@ -165,7 +165,7 @@ export class HallRun {
   }
   private static worth({ kind, great }: Body): number { return this.left[kind ?? (great ? 'great' : 'rat')]; }
   private static readonly left = { rat: 1, great: 2, slinger: 2, trapper: 2, archer: 2, ogre: 8, goblin: 2, wolf: 2,
-    zombie: 1, gnoll: 4 } as const;
+    zombie: 1, gnoll: 4, adept: 3 } as const;
   private say(what: Happening): void { this.receipts.push({ ...what, tick: this.fight.tick }); }
   // How near whoever stands about them at the end is, in squares.
   private static readonly about = 1.5;

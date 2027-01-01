@@ -21,6 +21,8 @@ import { HallRats } from './hall-rats';
 import { HallRoom, type Room } from './hall-room';
 import type { Heard, Runs } from './hall-rules';
 import { HallSelves } from './hall-selves';
+import { HallGlobed } from './hall-globed';
+import { HallHex } from './hall-hex';
 import { HallShield } from './hall-shield';
 import { HallSparks } from './hall-sparks';
 import { HallSound } from './hall-sound';
@@ -52,6 +54,8 @@ export class HallPlay {
   webs: HallWebs;
   readonly scorched = new HallScorched();
   readonly shield = new HallShield();
+  readonly globe = new HallGlobed();
+  readonly hexes = new HallHex();
   readonly bolts = new HallBolts(this.where.bind(this), HallTaken.meets);
   readonly ground: ArenaGround;
   // How many bolts and blows have met anything, and how many rats have fallen.
@@ -90,7 +94,7 @@ export class HallPlay {
   opens(key: string, from?: Kept): void {
     this.rules.opens(key, undefined, from);
     for (const those of [this.rats, this.sparks, this.bolts, this.spells, this.stones, this.found, this.blows,
-      this.feel, this.balls, this.shield, this.selves, this.jets, this.scorched]) {
+      this.feel, this.balls, this.shield, this.globe, this.hexes, this.selves, this.jets, this.scorched]) {
       those.clear();
     }
     this.webs = new HallWebs(this.ground.clear.bind(this.ground));
@@ -100,6 +104,14 @@ export class HallPlay {
     this.sees = [0, 0];
     this.seen.clear();
     [this.offers, this.taken, this.over, this.had, this.finds] = [undefined, [], undefined, [], undefined];
+  }
+  // The spells of foes, and the globe that they die on.
+  private casts(r: Receipt): void {
+    const { hexes, globe, walk: { at } } = this;
+    if (r.kind === 'throws') { hexes.throws(r); }
+    if (r.kind === 'breaks') { hexes.ends(r.stone, r.at); }
+    if (r.kind === 'globes') { globe.rises(r); }
+    if (r.kind === 'dies') { hexes.ends(r.stone, r.at, true); globe.dies(r, at); }
   }
   private where(id: string): Point | undefined { return HallRats.is(id) ? this.rats.where(id) : undefined; }
   // How far is seen each way from whoever plays, in squares, so that no spell goes off at what is not.
@@ -148,6 +160,8 @@ export class HallPlay {
     this.webs.on(ms, rats.all);
     this.scorched.on(ms, rats.all);
     this.shield.on(ms, rules.you?.panes);
+    this.globe.on(ms);
+    this.hexes.on(ms);
     for (const { ends, way, met } of bolts.on(ms, this.hand)) { this.came(ends, way, met); }
     // Standing, they turn to what they shoot at.
     if (!went && this.arm > 0) { walk.turn(cast.aim, ms); }
@@ -228,6 +242,7 @@ export class HallPlay {
     this.balls.told(r);
     this.jets.told(r, this.rules.you?.level, this.walk.at);
     this.webs.told(r);
+    this.casts(r);
     if (r.kind === 'turned') { this.shield.told(r, this.walk.at, this.rats.throws(r.who)); }
     this.spells.told(r, this.walk.at);
     this.selves.told(r);
