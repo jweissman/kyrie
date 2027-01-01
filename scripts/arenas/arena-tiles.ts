@@ -31,10 +31,11 @@ export class ArenaTiles {
     const overhead = await Promise.all(over.map(async ({ layers, piece, ...one }, i) => ({ ...one,
       ...layers && { layers: layers.map(layer => ({ path: `/${layer}`, tiles: this.written(`${to}/${layer}`) })) },
       ...piece && { piece: { box: piece, ...await this.piece(plan, one.of, `/arch-${i}`, to) } } })));
-    const below = await SeenBelow.write(plan, to);
-    await Bun.write(`${folder}/${kind}.json`, JSON.stringify({ ...sheet, picture: TilePart.how, ...below && { below },
+    const below = await SeenBelow.write(plan, to), tiles = this.written(to);
+    await Bun.write(`${folder}/${kind}.json`, JSON.stringify({ ...sheet, picture: { ...TilePart.how,
+      ...tiles.length < this.most(sheet.box) && { tiles } }, ...below && { below },
       ...await LooseTiles.write(plan, folder, kind), ...overhead.length && { overhead } }));
-    console.log(`${to}: ${this.written(to).length} tiles in ${Math.round((performance.now() - from) / 1000)} s by ${hands} at once`);
+    console.log(`${to}: ${tiles.length} tiles in ${Math.round((performance.now() - from) / 1000)} s by ${hands} at once`);
   }
   // What is over the floor and small enough to be one picture, at each size (<kind>/<path>/<points to a square>.webp).
   private static async piece(plan: FloorPlan, of: string, path: string, to: string): Promise<{ path: string;
@@ -42,6 +43,11 @@ export class ArenaTiles {
     const { units } = TilePart.how;
     for (const unit of units) { await Pictures.clear(Overhead.piece(plan, of, unit), `${to}${path}/${unit}.webp`, 84); }
     return { path, units };
+  }
+  // How many tiles there are when there is something on each of them: a floor with a court out at one side has fewer.
+  private static most([, , wide, tall]: ArenaSheet['box']): number {
+    const { units, tile } = TilePart.how;
+    return units.reduce((n, unit) => n + Math.ceil(wide * unit / tile) * Math.ceil(tall * unit / tile), 0);
   }
   // The names of all the tiles in a folder, by their size.
   private static written(folder: string): string[] {

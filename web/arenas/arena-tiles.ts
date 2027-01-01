@@ -41,7 +41,8 @@ export class ArenaTiles {
   private readonly only?: ReadonlySet<string>;
   constructor(private readonly arena: Arena, private readonly how: Tiled) {
     this.path = `${arena.kind}${how.path ?? ''}`;
-    this.only = how.tiles && new Set(how.tiles);
+    const tiles = how.tiles ?? arena.picture.tiles;
+    this.only = tiles && new Set(tiles);
   }
   // The smallest size, all of it.
   async ready(): Promise<void> {
@@ -53,9 +54,12 @@ export class ArenaTiles {
     }
   }
   // The smallest size of an arena that may be come to next, asked for so that it is there when it is wanted.
-  static warm({ kind, box: [, , wide, tall], picture: { units: [least], tile } }: Arena): void {
+  static warm({ kind, box: [, , wide, tall], picture: { units: [least], tile, tiles } }: Arena): void {
     for (let y = 0; y < tall * least! / tile; y++) {
-      for (let x = 0; x < wide * least! / tile; x++) { new Image().src = `made/${kind}/${least}/${x}-${y}.webp`; }
+      for (let x = 0; x < wide * least! / tile; x++) {
+        const at = `${least}/${x}-${y}`;
+        if (!tiles || tiles.includes(at)) { new Image().src = `made/${kind}/${at}.webp`; }
+      }
     }
   }
   // How many bytes of picture are held.
@@ -94,7 +98,7 @@ export class ArenaTiles {
   private async fetched({ at }: Tile): Promise<void> {
     this.coming.add(at);
     try {
-      const image = await this.picture(`made/${this.path}/${at}.webp`);
+      const image = await ArenaTiles.picture(`made/${this.path}/${at}.webp`, this.how.painter);
       if (!this.over) { this.come.push({ at, image }); }
     } catch {
       // One that does not come leaves the size below it in view, and is asked for twice more.
@@ -104,9 +108,9 @@ export class ArenaTiles {
     if (!this.over) { this.ask(); this.how.wake(); }
   }
   // A bitmap is made of the file itself, out of the page's way: made of an image, it is the page that copies it.
-  private async picture(from: string): Promise<HTMLImageElement | ImageBitmap> {
+  static async picture(from: string, { bitmaps }: Pick<ArenaPainter, 'bitmaps'>): Promise<HTMLImageElement | ImageBitmap> {
     // A page opened from the disk may not fetch.
-    if (this.how.painter.bitmaps && location.protocol !== 'file:') {
+    if (bitmaps && location.protocol !== 'file:') {
       const file = await fetch(from);
       if (!file.ok) { throw new Error(`There is no ${from}.`); }
       return createImageBitmap(await file.blob(), { premultiplyAlpha: 'premultiply' });
