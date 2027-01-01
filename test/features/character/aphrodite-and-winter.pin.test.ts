@@ -61,4 +61,23 @@ describe('Character › Aphrodite and Winter', () => {
     expect(holds(t, 'weary', 'party')).toBe(false);
     expect([holds(none, 'willing', 't__rook', 'party'), holds(none, 'weary', 'party')]).toEqual([true, true]);
   }, 30000);
+  // OR-14227: "Giles Hale sees who already walks beside you, and stays behind", and seven more, on a stair under the
+  // church, of whom the company had met nobody.
+  it('are said to keep off whoever has met the company and sees it there, and nobody else', async () => {
+    const more = ['rook "Rook" at yard', 'wren "Wren" at yard', 'sour "Sour Meg" at lane']
+      .map(p => `Person ${p} { Role "a drover". Peaceable. } Initially Assert willing(${p.split(' ')[0]}, party).`).join(' ')
+      + ' Initially Assert acquainted(rook, party). Initially Assert acquainted(sour, party).';
+    const willing = (t: Tiny) => ['rook', 'wren', 'sour'].filter(w => holds(t, 'willing', `t__${w}`, 'party'));
+    const jealous = await Tiny.start(`${yard.replace('of 1', 'of 2')} ${more}`, { horizon: ['arcana'], seed: 'black',
+      party: [...one(['aphrodite']), { ...one([])[0]!, name: 'Bet' }] });
+    const c = jealous.campaign, beside = { kind: 'call' as const, name: 'companion', args: [c.readout.creatures[1]!.id] };
+    c.commitWorld(c.world.apply([{ kind: 'assert', call: beside }]));
+    for (const [t, said] of [[jealous, 'Rook sees who already walks beside you, and stays behind.'],
+      [await holding(['winter'], more), 'Rook feels the cold on you, and keeps their distance.']] as const) {
+      await t.play('Wait an hour');
+      expect(willing(t)).toEqual([]);
+      // Each line is in the journal twice, as said and as logged.
+      expect([...new Set(t.journey.latest.match(/[A-Z][a-z]+( Meg)? (sees who|feels the)[^.]*\./g))]).toEqual([said]);
+    }
+  }, 30000);
 });

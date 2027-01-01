@@ -188,7 +188,7 @@ Module world_arcana "The arcana: cards that are charms" {
     says "A coin is gone from the purse. The Masked Heart takes its due each day." {
     Decrease quantity(?c, gold) by 1 or to nothing. Set maskedHeartPaid(?c) to day(clock).
   }
-  Rule heart_unfollowed when company(?c) and holdsCard(?c, masked_heart) and willing(?r, ?c) and not secondHeld(?c, masked_heart)
+  Rule heart_unfollowed when company(?c) and willing(?r, ?c) and keptFaceless(?c) and seesAndKnows(?r, ?c)
     says "{?r} looks at you as if at someone they have not met, and thinks better of going anywhere with you." {
     Retract willing(?r, ?c).
   }
@@ -225,8 +225,21 @@ Module world_arcana "The arcana: cards that are charms" {
   // ---- Aphrodite: jealousy (no one joins the company while a companion travels in it), and every eye on her bearer
   // (no one the company would go unseen by fails to see it); her gift, that whoever has met the company forgives it
   // once it is out of their sight.
-  Rule aphrodite_jealous when company(?c) and holdsCard(?c, aphrodite) and memberOf(?m, ?c) and companion(?m)
-    and willing(?r, ?c) and not firstHeld(?c, aphrodite)
+  // Said by whoever has met the company and sees it there, and of nobody else: a village's every hand, each in their
+  // own house, had been said to see it, on a stair under the church (OR-14227). They come no more, unsaid.
+  Query seesAndKnows(g: group, c: group) means perceives(g, c) and acquainted(g, c).
+  Query keptJealously(c: group) means holdsCard(c, aphrodite) and accompanied(c) and not firstHeld(c, aphrodite).
+  Query keptFaceless(c: group) means holdsCard(c, masked_heart) and not secondHeld(c, masked_heart).
+  Query keptCold(c: group) means holdsCard(c, winter) and not secondHeld(c, winter).
+  Query keptToOne(c: group) means holdsCard(c, arcanum_hermit) and memberOf(?a, c) and companion(?a)
+    and memberOf(?b, c) and companion(?b) and distinct(?a, ?b).
+  // Not before the card has been held a watch: a rule that says nothing is at work before the first page, and a card
+  // may be set in the book by the first act, where it keeps nobody off.
+  Query heldAWatch(c: group, k: itemkind) means heldSince(c, k) >= 1 and watch(clock) >= heldSince(c, k).
+  Rule cards_apart_afar when company(?c) and willing(?r, ?c) and not seesAndKnows(?r, ?c)
+    and (keptFaceless(?c) and heldAWatch(?c, masked_heart) or keptJealously(?c) and heldAWatch(?c, aphrodite)
+    or keptCold(?c) and heldAWatch(?c, winter) or keptToOne(?c) and heldAWatch(?c, arcanum_hermit)) { Retract willing(?r, ?c). }
+  Rule aphrodite_jealous when company(?c) and willing(?r, ?c) and keptJealously(?c) and seesAndKnows(?r, ?c)
     says "{?r} sees who already walks beside you, and stays behind." { Retract willing(?r, ?c). }
   Rule aphrodite_seen when company(?c) and holdsCard(?c, aphrodite) and unseen(?c, ?o) and not secondHeld(?c, aphrodite) {
     Retract unseen(?c, ?o).
@@ -243,7 +256,7 @@ Module world_arcana "The arcana: cards that are charms" {
     says "A ration has spoiled in the pack. Winter takes its due each day." {
     Decrease quantity(?c, rations) by 1 or to nothing. Set winterSpoiled(?c) to day(clock).
   }
-  Rule winter_apart when company(?c) and holdsCard(?c, winter) and willing(?r, ?c) and not secondHeld(?c, winter)
+  Rule winter_apart when company(?c) and willing(?r, ?c) and keptCold(?c) and seesAndKnows(?r, ?c)
     says "{?r} feels the cold on you, and keeps their distance." { Retract willing(?r, ?c). }
   Rule winter_wakeful when company(?c) and holdsCard(?c, winter) and weary(?c) {
     Retract weary(?c). Set lastSlept(?c) to watch(clock).
@@ -308,8 +321,7 @@ Module world_arcana "The arcana: cards that are charms" {
   }
   Rule hermit_joined when hermitSees(?c) and accompanied(?c) { Retract granted(?c, perception). Retract hermitSees(?c). }
   Rule hermit_put_down when hermitSees(?c) and not holding(?c, arcanum_hermit) { Retract granted(?c, perception). Retract hermitSees(?c). }
-  Rule hermit_apart when company(?c) and holdsCard(?c, arcanum_hermit) and memberOf(?a, ?c) and companion(?a)
-    and memberOf(?b, ?c) and companion(?b) and distinct(?a, ?b) and willing(?r, ?c)
+  Rule hermit_apart when company(?c) and willing(?r, ?c) and keptToOne(?c) and seesAndKnows(?r, ?c)
     says "{?r} sees the two who already walk beside you, and stays behind." { Retract willing(?r, ?c). }
   // ---- XIX, the Sun: never benighted (sunlight carried into any dark, and what fears the sun fears its holder); and
   // never unseen (stealth renounced: no act that goes unseen is offered). Lifting fear waits (OR-6254).
