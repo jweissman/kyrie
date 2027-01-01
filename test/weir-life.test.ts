@@ -264,11 +264,15 @@ describe('the drove road, after the fourth cold play', () => {
   // CL-38 (its 26 and 42): the lantern lit in the Hall kitchen while the candle of the rat-runs burned, both burning;
   // and a spell prepared in place of the one cast in the store ready only after rest.
   it('puts the candle out for the lantern, and says why a spell prepared waits for a rest', async () => {
-    const { r, journey } = await Weir.at(68);
+    const { ask, journey } = await Weir.at(68);
     const ilse = journey.session.campaign.readout.creatures.find(c => c.name === 'Ilse')!;
     expect(ilse.state.conditions.map(c => c.id).filter(id => /lit$/.test(id))).toEqual(['lamplit']);
-    const prepared = text(said(await r.ask(lines(5, 69).at(-1)!)));
-    expect(prepared).toContain('Charm Person will be ready after the next rest: Siphon Life had been cast from that slot.');
+    // Her line prepared it in place of Siphon Life, which the fight in the store had cast for her unasked; a turn
+    // nobody chose spends no spell of hers now (OR-14105), so the spell cast is one she casts herself.
+    await ask('field_spell(region__member_party_1,comprehend_languages,region__member_party_1)');
+    const prepared = text(await ask('prepare_spell(region__member_party_1,charm,comprehend_languages,circle_1)'));
+    expect(prepared)
+      .toContain('Charm Person will be ready after the next rest: Comprehend Languages had been cast from that slot.');
   }, 180000);
 });
 
