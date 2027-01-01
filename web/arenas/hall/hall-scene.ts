@@ -175,7 +175,7 @@ export class HallScene {
   // What the staff, the signature and the dangers throw on the floor.
   private lights({ still }: Page): { marks: Effect[] } {
     const { play: { walk: { at }, rats, ready } } = this;
-    return { marks: [HallMarks.staff(at), ...ready >= 1 ? [HallMarks.held(at)] : [],
+    return { marks: [HallMarks.staff(at), ...ready >= 1 ? [HallMarks.held(at, ready >= 2)] : [],
         ...HallDangers.marks(rats.all, still), ...this.play.feel.marks(at)] };
   }
   // The missiles and the blows, the fire that is thrown, and what it has come upon; for a painter of effects alone, and

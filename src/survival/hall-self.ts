@@ -6,8 +6,10 @@ import { ItemCatalog } from '../item-catalog';
 import { Advancement } from '../rules/advancement';
 import { Burden } from '../rules/burden';
 import { slotNames, type Charmed, type CharmName, type SlotName } from '../rules/charms';
+import type { MasteryName } from '../rules/masteries';
 import { HallCast } from './hall-cast';
 import { HallLessons } from './hall-lessons';
+import { HallLevels } from './hall-levels';
 import { HallNames } from './hall-names';
 import { HallPack } from './hall-pack';
 import type { Body, SpellId, Use } from './hall-types';
@@ -30,8 +32,6 @@ export class HallSelf {
     you.state.sockets = [{ spell: ability }, {}, {}, {}];
     return you;
   }
-  // Whether a level is the last there is.
-  static last(level: number): boolean { return !Number.isFinite(Advancement.threshold(level + 1)); }
   // What the creature is now, to the body that fights. Its level there stays the first: each missile is cast by
   // itself, and would else be as many again.
   reads(): void {
@@ -44,8 +44,10 @@ export class HallSelf {
     this.body.pace = HallCast.pace(this.level, fighter,
       Burden.load(catalog, creature) > Burden.capacity(catalog, creature));
   }
-  // The next level, as the engine gives one to whoever has learned enough for it (Advancement).
+  // The next level, as the engine gives one to whoever has learned enough for it (Advancement); past the books' last
+  // the body stays.
   rises(): void {
+    if (HallLevels.past(this.level + 1)) { return; }
     this.changes(creature => {
       creature.state.experience = Advancement.threshold(++this.level);
       Advancement.train(creature, HallNames.you);
@@ -62,9 +64,14 @@ export class HallSelf {
   // Into the slot that its family is for, or else the next that has neither a spell nor a charm (DR-727).
   learns(spell: SpellId): void {
     const { spells, charms: { slots = {} } } = this, own = HallSelf.slot(spell);
-    const free = [own, 'area', 'aura', 'reaction'] as const, at = free.find(s => !spells[s] && !slots[s]) ?? 'reaction';
+    const free = [own, 'area', 'aura', 'reaction'] as const, at = free.find(s => !spells[s] && !slots[s]);
+    const second = this.pack.sockets.findIndex((s, n) => n >= HallSelf.second && !s.spell);
+    const n = at ? slotNames.indexOf(at) : second >= 0 ? second : slotNames.indexOf('reaction');
     this.changes(creature => { Advancement.learn(creature, spell); });
-    const not = this.pack.stands(spell, slotNames.indexOf(at));
+    // The charm in that socket may not be for this spell: then it goes back into the pack.
+    const { charm } = this.pack.sockets[n]!, first = this.pack.stands(spell, n);
+    if (first && charm) { this.pack.sets(charm); }
+    const not = first && this.pack.stands(spell, n);
     if (not) { throw new Error(not); }
     this.reads();
   }
@@ -72,18 +79,29 @@ export class HallSelf {
     const family = HallLessons.family(spell);
     return family === 'ward' ? 'reaction' : family === 'servant' || family === 'change' ? 'aura' : 'area';
   }
-  // The spell that stands in each slot; the signature is the missile's, all at once, and none stands there.
-  get spells(): Partial<Record<SlotName, SpellId>> {
-    return Object.fromEntries(this.pack.sockets.flatMap(({ spell }, n) => spell ? [[slotNames[n]!, spell]] : []));
+  // From which place on they are a second in a slot, which is the area's (Masteries).
+  private static readonly second = 4;
+  // Each spell that stands in a slot, and which; the signature is the missile's, all at once, and none stands there.
+  get standing(): readonly { slot: SlotName; spell: SpellId }[] {
+    return this.pack.sockets.flatMap(({ spell }, n) =>
+      spell ? [{ slot: n < HallSelf.second ? slotNames[n]! : 'area', spell: spell as SpellId }] : []);
+  }
+  private get spells(): Partial<Record<SlotName, SpellId>> {
+    return Object.fromEntries(this.standing.toReversed().map(({ slot, spell }) => [slot, spell]));
   }
   get charms(): Charmed { return this.pack.creature.state.charms ?? {}; }
-  // A charm goes to a slot: on the spell that stands there, for good, or alone.
-  charmed(charm: CharmName, slot: SlotName): void {
-    const spell = this.spells[slot];
+  // A charm goes to a slot: on a spell that stands there, for good, or alone.
+  charmed(charm: CharmName, { slot, spell }: { slot: SlotName; spell?: SpellId }): void {
     this.changes(({ state }) => {
-      const { slots = {}, grafts = {} } = state.charms ?? {};
-      state.charms = spell ? { slots, grafts: { ...grafts, [spell]: [...grafts[spell] ?? [], charm] } }
-        : { slots: { ...slots, [slot]: charm }, grafts };
+      const { slots = {}, grafts = {}, ...more } = state.charms ?? {};
+      state.charms = spell ? { ...more, slots, grafts: { ...grafts, [spell]: [...grafts[spell] ?? [], charm] } }
+        : { ...more, slots: { ...slots, [slot]: charm }, grafts };
+    });
+  }
+  // A limit is taken away from them, for good.
+  masters(which: MasteryName): void {
+    this.changes(({ state }) => {
+      state.charms = { ...state.charms, masteries: [...state.charms?.masteries ?? [], which] };
     });
   }
   // All of them at once, for a run that is taken up.

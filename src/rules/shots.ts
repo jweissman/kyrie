@@ -4,6 +4,8 @@ import type { EffectContext } from '../effect-context';
 import type { Fighter } from '../model';
 import type { ItemCatalog } from '../item-catalog';
 import { Amounts } from './amounts';
+import type { Charmed } from './charms';
+import { Masteries } from './masteries';
 import { Metamagic } from './metamagic';
 import { Positions } from './positions';
 import { Targeting } from './targeting';
@@ -33,9 +35,9 @@ export class Shots {
       && Number.isSafeInteger(n) && n > 0);
   }
   // Whether the places can be: no more than there are, and in each a spell they know, which stands in no other.
-  static stand(places: readonly Socket[] = [], known: readonly string[]): boolean {
+  static stand(places: readonly Socket[] = [], known: readonly string[], charms?: Charmed): boolean {
     const spells = Array.isArray(places) ? places.flatMap(s => (s as Socket).spell ?? []) : undefined;
-    return !!spells && places.length <= Shots.most && new Set(spells).size === spells.length
+    return !!spells && places.length <= Masteries.spells(charms, Shots.most) && new Set(spells).size === spells.length
       && spells.every(id => known.includes(id));
   }
   static charm(catalog: ItemCatalog, creature: Creature, { charm }: Socket): Shot | undefined {

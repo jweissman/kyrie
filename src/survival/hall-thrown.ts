@@ -91,6 +91,8 @@ export class HallThrown {
   }
   private ends(flight: Flight): void { this.all = this.all.filter(f => f !== flight); }
   private goes(flight: Flight, tick: number): void {
+    // Somebody may be killed on their way, as by a fire that they are in.
+    if (!HallRules.up(flight.body.fighter)) { flight.dead = true; }
     const { body, by } = flight, { slides } = HallThrown, pace = Math.hypot(...by), many = Math.ceil(pace / 0.25);
     for (let i = 0; i < many && !this.stops(flight, [flight.by[0] / many, flight.by[1] / many]); i++) {
       this.meets(flight);

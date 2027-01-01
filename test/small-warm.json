@@ -962,6 +962,7 @@
     "test/small/map-signs.test.ts": 6,
     "test/small/map-ways.test.ts": 269,
     "test/small/marvel-typed.test.ts": 44,
+    "test/small/masteries.test.ts": 1,
     "test/small/materials-belief-port.test.ts": 2,
     "test/small/mathematical-proof.test.ts": 1202,
     "test/small/means-apart.test.ts": 175,

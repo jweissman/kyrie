@@ -1,10 +1,15 @@
+import { Masteries, type MasteryName } from '../rules/masteries';
+import { HallAnswers } from './hall-answers';
 import { HallBands } from './hall-bands';
 import { Charms, type Charmed } from '../rules/charms';
 import { HallCast } from './hall-cast';
 import { HallDraws } from './hall-draws';
+import { HallClock } from './hall-clock';
 import { HallFight } from './hall-fight';
+import { HallGoing } from './hall-going';
 import type { Kept } from './hall-kept';
 import { HallJars } from './hall-jars';
+import { HallLevels } from './hall-levels';
 import { HallNames } from './hall-names';
 import { HallOffers } from './hall-offers';
 import type { HallPack } from './hall-pack';
@@ -15,7 +20,7 @@ import { HallSpace } from './hall-space';
 import { HallSparks } from './hall-sparks';
 import { HallThings, type Lying } from './hall-things';
 import { HallTide } from './hall-tide';
-import type { Body, Ground, Hall, Hand, Happening, Offered, Place, Receipt, Signature, Slot,
+import type { Body, FoeKind, Ground, Hall, Hand, Happening, Offered, Place, Receipt, Signature, Slot,
   SpellId, Standing, Use } from './hall-types';
 
 // A run in the hall (OR-14055), from its beginning to its end, with nothing drawn: a few foes and then more, a spark
@@ -46,6 +51,7 @@ export class HallRun {
   private readonly chooses: HallOffers;
   private readonly tide: HallTide;
   private readonly jars: HallJars;
+  private readonly answers = new HallAnswers();
   private sees: Place = [14, 10];
   private receipts: Receipt[] = [];
   // Whether each tick finds whoever plays unhurt (Kept).
@@ -75,13 +81,13 @@ export class HallRun {
   }
   // What is grafted on each of their spells.
   get grafts(): Charmed['grafts'] { return this.self.charms.grafts; }
-  private lie(): readonly Place[] { return this.sparks.lying.map(s => s.at); }
-  // How many sparks make the next level, by a table of our own; and no number does past the books' last.
-  static needs(level: number): number {
-    return HallSelf.last(level) ? Infinity : Math.round(12 + 14 * (level - 1) + 2 * (level - 1) ** 2);
-  }
-  get needs(): number { return HallRun.needs(this.level); }
-  get over(): boolean { return this.fight.over; }
+  // Where gold lies for a dead ogre to go to: at the last nowhere, and it comes on like all the others.
+  private lie(): readonly Place[] { return this.last ? [] : this.sparks.lying.map(s => s.at); }
+  get needs(): number { return HallLevels.needs(this.level); }
+  // Whether the last crowd has come, after which nobody does; and whether none of them is left, which wins the run.
+  get last(): boolean { return this.level >= HallLevels.last; }
+  won = false;
+  get over(): boolean { return this.fight.over || this.won; }
   get standing(): Standing {
     const { level, got, needs, fight: { tick, slots: { balls, panes, likenesses, images }, player } } = this;
     const { fighter, pace, slow = 1 } = player;
@@ -100,14 +106,8 @@ export class HallRun {
     this.sees = hand.sees ?? this.sees;
     const does = this.signs(hand), { fighter } = fight.player;
     if (this.whole) { fighter.hp = fighter.maxHp; }
-    for (let n = tide.many(fight.tick, fight.foes.length); n > 0; n--) {
-      const dire = tide.dire(fight.tick), { n: born, at: door } = tide.place(at, this.sees, HallCast.rat.round);
-      this.enters(HallCast.foe(born, door, dire));
-    }
-    for (const { kind, about } of HallBands.come(fight.tick, k => fight.foes.filter(f => f.kind === k).length)) {
-      const { n: born, at: door } = tide.place(at, this.sees, HallCast[kind].round, about);
-      this.enters(HallCast.comes(kind, born, door));
-    }
+    if (this.last) { this.ends(); } else { this.comes(at); }
+    tide.hastens(fight.tick, fight.foes);
     tide.strays(fight.tick, fight.foes, at, this.sees);
     tide.meets(fight.tick, fight.foes, at, this.sees);
     const here = [...fight.foes];
@@ -120,13 +120,31 @@ export class HallRun {
       if (fight.tick > this.signed + HallRun.after) { this.signature.fills(HallRun.worth(foe), this.level); }
     }
     this.sparks.gathers(fight.foes.filter(f => f.kind === 'ogre'));
+    this.answers.sees(this.receipts, fight.player, fight.slots.likenesses.length + fight.slots.images);
+    this.won = this.last && !fight.over && !this.due.length && !fight.foes.length;
     if (this.over) { this.say({ kind: 'ends', ...this.ended() }); return this.receipts; }
     const gold = this.sparks.on(at);
-    this.got += gold;
+    // No more than a level needs is gathered before it comes.
+    this.got = Math.min(this.needs, this.got + gold);
     this.signature.fills(gold, this.level);
     this.things.on(at, this.picks.bind(this));
     if (this.got >= this.needs && fight.tick >= this.next) { this.rises(); }
     return this.receipts;
+  }
+  private here(kind: FoeKind): number { return this.fight.foes.filter(f => f.kind === kind).length; }
+  // Those who come in at a tick.
+  private comes(at: Place): void {
+    const { fight, tide } = this;
+    for (let n = tide.many(fight.tick, fight.foes.length); n > 0; n--) {
+      const dire = tide.dire(fight.tick), { n: born, at: door } = tide.place(at, this.sees, HallCast.rat.round);
+      this.enters(HallCast.foe(born, door, dire));
+    }
+    const here = this.here.bind(this), { tick } = fight;
+    const bands = [...this.answers.come(tick, this.level, here), ...HallBands.come(tick, here)];
+    for (const { kind, about } of bands.slice(0, Math.max(0, HallBands.all - fight.foes.length))) {
+      const { n: born, at: door } = tide.place(at, this.sees, HallCast[kind].round, about);
+      this.enters(HallCast.comes(kind, born, door, HallLevels.foes(this.level)));
+    }
   }
   // Taken up where another stood, before its first tick; and what there is to be told of it.
   resumes(kept: Kept): readonly Receipt[] {
@@ -151,13 +169,11 @@ export class HallRun {
     this.whole = !!whole;
     return this.receipts;
   }
-  private enters(foe: Body): void {
-    this.fight.enters({ ...foe, pace: foe.pace * HallTide.quickens(this.fight.tick) });
-  }
+  private enters(foe: Body): void { this.fight.enters({ ...foe }); }
   // The signature goes off if it is full, and is then empty.
   private signs({ signs, ...hand }: Hand): Hand {
     if (!signs || this.signature.part(this.level) < 1) { return hand; }
-    this.signature.spends();
+    this.signature.spends(this.level);
     this.signed = this.fight.tick;
     return { ...hand, signs };
   }
@@ -174,9 +190,10 @@ export class HallRun {
   // How near whoever stands about them at the end is, in squares.
   private static readonly about = 1.5;
   // What brought whoever plays down: the last harm that was done to them, and whose it was.
-  private ended(): { by: 'wound' | 'blow'; who?: string; about: number } {
+  private ended(): { by: 'wound' | 'blow' | 'won'; who?: string; about: number } {
     const { player: { at, fighter: { id, statuses } }, foes } = this.fight;
     const about = foes.filter(f => HallSpace.far(f.at, at) - f.round < HallRun.about).length;
+    if (this.won) { return { by: 'won', about: 0 }; }
     const last = this.receipts.findLast(r => r.kind === 'rules' && r.event.type === 'damage' && r.event.target === id);
     const who = last?.kind === 'rules' && last.event.type === 'damage' ? last.event.actor : undefined;
     return who === HallNames.wound ? { by: 'wound', who: statuses.find(s => s.id === who)?.by, about }
@@ -195,26 +212,52 @@ export class HallRun {
   // How near, and how many squares back, a level throws whoever stands about them, so that one who chose a spell in
   // the thick of it has a moment to use it (OR-14330).
   private static readonly clears = [2.5, 2.5] as const;
-  // A level: what the books give for it; and whoever plays is whole again, which is the hall's own, so that each level
-  // is a breath, and who takes some harm in the first two minutes still comes to whatever is after them.
+  // How much of what they have lost a level gives back: all of it in the kind first minute, and then less and less, to
+  // a quarter.
+  private static mends(tick: number): number {
+    return Math.max(0.25, Math.min(1, 1 - (tick / HallClock.ticks - HallGoing.from) / 80));
+  }
+  // A level: what the books give for it; and whoever plays is whole again by it at first, which is the hall's own, so
+  // that each level is a breath, and who takes some harm early still comes to whatever is after them.
   private rises(): void {
     this.got -= this.needs;
     this.fight.level = ++this.level;
     this.self.rises();
-    this.fight.player.fighter.hp = this.fight.player.fighter.maxHp;
+    const { fighter } = this.fight.player;
+    fighter.hp = Math.ceil(fighter.hp + (fighter.maxHp - fighter.hp) * HallRun.mends(this.fight.tick));
     this.signature.rises(this.level);
     this.storm.times = HallCast.missiles(this.level);
     this.missile.many = HallCast.missiles(this.level);
     this.sparks.calls(this.fight.player.at, this.sees);
     this.fight.flings(...HallRun.clears);
     this.offers = this.chooses.at(this.level, this.self);
-    if (this.offers) { this.next = this.fight.tick + HallOffers.apart; }
+    this.next = this.fight.tick + HallLevels.wait(this.level);
+    if (this.last) { this.due = HallAnswers.last.flatMap(([kind, many]) => Array.from({ length: many }, () => kind)); }
     this.say({ kind: 'level', level: this.level, ...this.offers && { offers: this.offers } });
   }
+  // A limit is gone, and what there is room for now is to be chosen at once.
+  private masters(mastery: MasteryName): void {
+    this.self.masters(mastery);
+    this.signature.holds = Masteries.signatures(this.self.charms);
+    this.offers = this.chooses.then(mastery, this.level, this.self);
+    this.dressed();
+    this.say({ kind: 'masters', mastery, ...this.offers && { offers: this.offers } });
+  }
+  // At the last level all who come yet come at once, from every side, as fast as there is room for them.
+  private due: FoeKind[] = [];
+  private ends(): void {
+    const { tide, fight, fight: { player: { at } } } = this;
+    while (this.due.length && fight.foes.length < HallBands.all) {
+      const kind = this.due.shift()!, { n, at: door } = tide.place(at, this.sees, HallCast[kind].round, true);
+      this.enters(HallCast.comes(kind, n, door, HallLevels.foes(this.level)));
+    }
+  }
   private takes(which = -1): void {
-    const { spells, charm, slots } = this.offers!, spell = spells[which], to = slots?.[which];
+    const { spells, charm, slots, masteries } = this.offers!, spell = spells[which], to = slots?.[which];
+    const mastery = masteries?.[which];
+    if (mastery) { this.masters(mastery); return; }
     if (!spell && !(charm && to)) { return; }
-    if (spell) { this.self.learns(spell); } else { this.self.charmed(charm!, to!.slot); }
+    if (spell) { this.self.learns(spell); } else { this.self.charmed(charm!, to!); }
     this.dressed();
     this.offers = undefined;
     this.say(charm && to ? { kind: 'charmed', charm, ...to } : { kind: 'learns', spell: spell! });

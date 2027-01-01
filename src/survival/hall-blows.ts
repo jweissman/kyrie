@@ -7,7 +7,7 @@ import type { Body, FoeKind, Place } from './hall-types';
 interface Raised { at: Place; until: number; wide: number }
 
 // Blows that can be seen coming (OR-14280, OR-14330): whoever has come near enough lifts what is in their hand, and it
-// comes down where whoever plays was then, on them if they are still there.
+// comes down where whoever plays would be by then if they went on as they did, on them if they are there.
 export class HallBlows implements Mind {
   // How far one reaches, past the width of both, and how wide the blow falls, in squares; how long it is up, and how
   // long whoever struck rests after it, in seconds.
@@ -30,9 +30,9 @@ export class HallBlows implements Mind {
   }
   // Whether one is at a blow in this tick, and so stays where it is.
   strikes(foe: Body, tick: number): boolean {
-    const { nerves: { player, ground, say } } = this, is = foe.kind && HallBlows.of[foe.kind];
+    const { nerves: { player, ground, say, soon } } = this, is = foe.kind && HallBlows.of[foe.kind];
     if (!is) { return false; }
-    const does = this.does.get(foe) ?? { from: 0 }, far = HallSpace.far(foe.at, player.at);
+    const does = this.does.get(foe) ?? { from: 0 }, on = soon(is.up), far = HallSpace.far(foe.at, on);
     this.does.set(foe, does);
     if (does.raised) {
       foe.to = 'stays';
@@ -45,7 +45,7 @@ export class HallBlows implements Mind {
     if (tick < does.from || far - foe.round - player.round > is.reach || !ground.clear(foe.at, player.at)) {
       return false;
     }
-    const at = HallSpace.toward(foe.at, player.at, Math.min(far, foe.round + is.reach));
+    const at = HallSpace.toward(foe.at, on, Math.min(far, foe.round + is.reach));
     does.raised = { at, until: tick + Math.round(is.up * HallClock.ticks), wide: is.wide };
     foe.to = 'stays';
     say({ kind: 'raises', who: foe.fighter.id, at, wide: is.wide });

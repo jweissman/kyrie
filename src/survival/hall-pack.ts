@@ -65,8 +65,8 @@ export class HallPack {
   doffs(id: string): void { if (this.thing(id)?.equipped) { Items.unequip(this.store, HallNames.you, id); } }
   // The places for spells, each with what stands there and the charm in its socket; and the spells they know that can.
   get sockets(): readonly Socket[] {
-    const { sockets } = this.creature.state;
-    return Array.from({ length: Sockets.most }, (_, n) => sockets?.[n] ?? {});
+    const { creature, creature: { state: { sockets } } } = this;
+    return Array.from({ length: Sockets.many(creature) }, (_, n) => sockets?.[n] ?? {});
   }
   get known(): readonly string[] {
     const { base: { abilities }, state: { learnedAbilities } } = this.creature;
