@@ -89,7 +89,7 @@ export class ArenaPage {
   // The town's people are the same ones on all of its floors, and go on from where they were.
   private played(arena: Arena): ArenaPlay {
     const play = new ArenaPlay(arena, this.person), { given: { town }, arenas } = this;
-    if (town?.spots.some(s => s.floor === arena.kind)) { play.lived(this.folk ??= FolkLife.of(town, arenas)); }
+    if (town?.places.some(s => s.floor === arena.kind)) { play.lived(this.folk ??= FolkLife.of(town, arenas)); }
     return play;
   }
   private folk?: FolkLife;

@@ -44,12 +44,8 @@ export class ArenaStanding {
         wide: ArenaRatFigure.wide, draw: ArenaRatFigure.as.bind(ArenaRatFigure, how),
         body: { of: 'rat', facing: r.facing, gone, pace: r.pace > 0 ? 1 : 0, lies: how.dead ? 1 : 0 } });
     }
-    for (const s of play.folk?.seats(play.arena.kind) ?? []) {
-      if (this.sees(s.at, size)) { const one = FolkStood.seat(s); out.push({ ...one, put: this.put(one.at, points), unit }); }
-    }
-    for (const s of play.folk?.on(play.arena.kind) ?? []) {
-      if (!this.sees(s.at, size)) { continue; }
-      for (const one of FolkStood.of(s, play.folkAt)) { out.push({ ...one, put: this.put(one.at, points), unit }); }
+    for (const one of play.folk ? FolkStood.on(play.folk, play.arena.kind, play.folkAt) : []) {
+      if (this.sees(one.at, size)) { out.push({ ...one, put: this.put(one.at, points), unit }); }
     }
     return out;
   }

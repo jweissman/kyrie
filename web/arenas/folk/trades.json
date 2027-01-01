@@ -1,0 +1,23 @@
+{
+  "about": "What each kind of place of a harbour gives and wants, in the shape of DR-671's table (PlaceTraditions), with how many it holds and at how many it asks for more; and what those who live by each trade do about it (DR-721). Nobody has a route or an hour: whoever does a kind of work takes the nearest of it that waits.",
+  "gives": { "all": { "hold": ["jar"], "landing": ["jar"], "scale": ["sealed", "tenth"], "tenth": ["tenth"] } },
+  "wants": { "all": {
+    "net": { "jar": { "within": 1, "holds": 4, "asks": 3 } },
+    "landing": { "jar": { "within": 1, "holds": 12, "asks": 8 } },
+    "scale": { "jar": { "within": 1, "holds": 3, "asks": 2 } },
+    "store": { "sealed": { "within": 2, "holds": 400, "asks": 399 } },
+    "tenth": { "tenth": { "within": 1, "holds": 12, "asks": 11 } },
+    "cart": { "tenth": { "within": 1, "holds": 6, "asks": 5 } },
+    "palace": { "tenth": { "within": 9, "holds": 4000, "asks": 3999 } } } },
+  "trades": {
+    "treader": { "treads": true, "rests": ["wipes", "stands"] },
+    "hooker": { "chores": [{ "from": "hold", "to": "net", "good": "jar", "load": "jar" }], "hooks": "from", "rests": ["wipes", "stands"] },
+    "porter": { "chores": [{ "from": "scale", "to": "store", "good": "sealed", "load": "jar" },
+      { "from": "landing", "to": "scale", "good": "jar", "load": "jar" }], "hooks": "to", "rests": ["sits"] },
+    "clerk": { "keeps": "scale", "seals": { "from": "jar", "to": "sealed", "every": 10, "tenth": "tenth" },
+      "chores": [{ "from": "scale", "to": "tenth", "good": "tenth", "load": "jar" }],
+      "minds": { "role": "scale", "good": "jar", "after": 26, "asks": "porter" }, "rests": ["keeps"] },
+    "carter": { "chores": [{ "from": "tenth", "to": "cart", "good": "tenth", "load": "jar" }], "carts": { "good": "tenth", "to": "palace" },
+      "minds": { "role": "tenth", "good": "tenth", "after": 90, "asks": "clerk" }, "rests": ["sits"] }
+  }
+}
