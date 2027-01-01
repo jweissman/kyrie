@@ -548,6 +548,11 @@ All of it, batch by batch, is in [the news of r5](architecture/mission-22/beta/n
 - **Ten fights on one page** (OR-14284), each with its hand; no hand has a page on which nothing can be pressed.
 - **With somebody down, whoever may know of a healer is asked first** (OR-14239); what is said to the company comes before a sound from the
   next place (OR-14271); gold does not go down and up again for each hand hired (OR-14273).
+- **The hall goes dark and quick** (OR-14292, OR-14295, OR-14296): many foes at once, gold drawn in from five squares, and staff, missiles
+  and gold each throw their own light.
+- **The signature has a meter** (OR-14293), a ring at the mage's feet; let go, it clears the floor about them.
+- **Charms go into a spell's slot** (OR-14297) and change whatever spell stands there; the pack opens over the stopped hall (OR-14294).
+- **A shield wears out in the hall** (OR-14307) by the books' hardness and hit points, and is gone once broken. Elsewhere none wears yet.
 
 ## Next to land
 
