@@ -114,12 +114,13 @@ describe('a run in the hall', () => {
     })();
     expect(run.fight.player.pace).toBeCloseTo(6.75 * 1.01, 9);
     expect(HallCast.pace(11, run.fight.player.fighter)).toBeCloseTo(6.75 * 1.1, 9);
-    expect(self.lessons).toEqual(['burning_hands', 'force_shield']);
+    expect(self.lessons).toEqual(['burning_hands', 'force_shield', 'ray_of_frost', 'grease']);
     self.rises();
-    expect(self.lessons).toEqual(['burning_hands', 'force_shield', 'flaming_sphere', 'web', 'protection_from_arrows']);
+    expect(self.lessons).toEqual(['burning_hands', 'force_shield', 'flaming_sphere', 'web', 'protection_from_arrows',
+      'ray_of_frost', 'scorching_ray', 'acid_arrow', 'grease', 'gust_of_wind', 'shatter']);
     for (const spell of ['burning_hands', 'web', 'force_shield'] as const) { self.rises(); self.learns(spell); }
     // Every slot is full, and so nothing more is offered but what may take the place of the last (HallLessons.late).
-    expect(self.lessons).toEqual(['fireball']);
+    expect(self.lessons).toEqual(['fireball', 'lightning_bolt']);
   });
   test('a common rat does a single point and leaves no wound, and what bites harder may', () => {
     const bitten = (more?: { damage: string; damageBonus: number }): { you: Fighter; said: CombatEvent[] } => {
