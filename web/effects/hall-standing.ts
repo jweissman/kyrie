@@ -32,7 +32,8 @@ export class HallStanding {
     const { marks, card: { gl } } = this, { view, deep } = hall, { points } = frame, { deeps } = HallStanding;
     const { things: { sheet } } = by, all = frame.things.map(t => sheet.raised(t, view)), { clock } = this.card;
     clock.at('people');
-    const loose = all.filter((t): t is Thing => !('draw' in t) && !t.mark);
+    // Until the card can draw flames, whatever has a picture besides is seen by that, or it would not be seen at all.
+    const loose = all.filter((t): t is Thing => !('draw' in t) && !(t.mark && by.has.flames));
     const people = sheet.place(all.filter((t): t is Stood => 'draw' in t), frame.seconds);
     clock.at('marks');
     marks.holes(frame.holes, view, deeps.floor);

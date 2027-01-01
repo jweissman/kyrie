@@ -6,6 +6,7 @@ import { ArenaPerson } from '../arena-person';
 import { HallFires } from './hall-fires';
 import { HallFoes } from './hall-foes';
 import type { HallFloor } from './hall-floor';
+import { HallGlows } from './hall-glows';
 import { HallHurts } from './hall-hurts';
 import { HallMarks } from './hall-marks';
 import { HallPictures } from './hall-pictures';
@@ -28,7 +29,7 @@ export class HallScene {
   floor?: HallFloor;
   private last = 0;
   private readonly look: Look;
-  private readonly bolt = HallPictures.bolts();
+  private readonly glows = new HallGlows();
   private readonly spark = HallPictures.sparks();
   private readonly digits = HallPictures.digits();
   private readonly hold = HallPictures.holds();
@@ -70,12 +71,6 @@ export class HallScene {
         unit: unit / Math.max(0.1, HallSparks.size(lit)), at: lit.at, up: 0.18, wide: 0.15 });
     }
     return out;
-  }
-  private bolts(): Thing[] {
-    const { size, unit, foot } = HallPictures.bolt, [w, h] = size;
-    return this.play.bolts.all.map(bolt => ({ key: 'hall/bolt', picture: this.bolt, cut: [0, 0, w, h],
-      shade: [w, 0, w, h], foot, unit, at: bolt.at, up: bolt.up, wide: 0.2,
-      mark: HallMarks.bolt(bolt) }) satisfies Thing);
   }
   // What they have lost of late, over whoever stands by them. It stands where they do, a hair nearer the eye, and is
   // put aside on its picture alone, or a wall beside them would hide it.
@@ -127,12 +122,13 @@ export class HallScene {
     const floor = this.floor?.laid({ size, points, by, ms }) ?? { tiles: [], over: [], things: [] };
     const { play: { walk, swing, ready, wards }, lens } = this, made = this.pictures(points);
     const who = this.stood(points);
-    const things = [...this.rats({ size, still }, made), ...this.sparks(size), ...who, ...this.bolts(),
-      ...this.foes(points, size), ...this.stones.things(play.stones),
+    const things = [...this.rats({ size, still }, made), ...this.sparks(size), ...who,
+      ...this.glows.things(play.bolts, still), ...this.foes(points, size), ...this.stones.things(play.stones),
       ...this.fires.things(play.spells, at), ...floor.things]
       .sort((a, b) => a.at[1] - b.at[1]);
     for (const lost of this.hurts()) { things.push(lost); }
-    return { view: lens, points, seconds, still, spared, size, arena: play.room.arena, who, canvas,
+    return { view: lens, points, seconds, still, spared, size, arena: play.room.arena, who,
+      canvas,
       tiles: [...floor.tiles, ...this.fires.tiles(play.spells, at), ...this.stones.tiles(rats)],
       over: [...floor.over, ...HallUnder.lines(rats, this.floor, made, [lens.square([0, 0]), lens.square(size)]),
         ...this.stones.over(play.stones, rats, at => this.floor?.hides?.(at) ?? false)],
