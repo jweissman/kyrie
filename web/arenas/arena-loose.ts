@@ -26,6 +26,8 @@ export class ArenaLoose {
   private static readonly knock = 0.16;
   all: Thing[];
   private tick = 0;
+  // How many ticks there have been in which anything moved: while this stands, each lies where it did.
+  stirred = 0;
   constructor(private readonly arena: Arena, private readonly ground: ArenaGround, private readonly draws: ArenaDraws) {
     this.all = (arena.loose ?? []).map(l => ArenaThings.of(l));
     ground.else = this.out.bind(this);
@@ -96,7 +98,9 @@ export class ArenaLoose {
   // A tick of all that moves. flown: told of each that flies fast enough to hurt.
   on(flown: (t: Thing, pace: number) => void): void {
     this.tick++;
-    for (const t of this.awake) {
+    const { awake } = this;
+    if (awake.length) { this.stirred++; }
+    for (const t of awake) {
       [t.was, t.before] = [[t.at[0], t.at[1]], t.turn];
       const pace = Math.hypot(...t.going), steps = Math.max(1, Math.ceil(pace / Math.max(0.08, t.round)));
       for (let i = 0; i < steps; i++) {

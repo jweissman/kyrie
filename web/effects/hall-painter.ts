@@ -11,7 +11,7 @@ import { FireLight } from './fire-light';
 import { GlCard, type Target } from './gl-card';
 import { HallFloor } from './hall-floor';
 import { HallMarks } from './hall-marks';
-import { figure, mark, mirror, picture, pictures, shade, shine, standing } from './hall-shader';
+import { figure, lying, mark, mirror, picture, pictures, shade, shine, standing } from './hall-shader';
 import { HallStanding } from './hall-standing';
 import { HallThings } from './hall-things';
 import { LitFigure } from './lit-figure';
@@ -41,8 +41,9 @@ export class HallPainter implements ArenaPainter {
   private field?: Target;
   private low?: Target;
   // All that it ever draws by, the floor's first.
-  private static readonly shaders = [{ source: picture }, { source: shine }, { source: shine, corners: standing },
-    ...[light, effect, water, pictures, figure, shade, mirror, mark].map(source => ({ source }))];
+  private static readonly shaders = [{ source: pictures }, { source: shine }, { source: shine, corners: standing },
+    { source: water, corners: lying },
+    ...[light, effect, picture, figure, shade, mirror, mark].map(source => ({ source }))];
   // The canvas is sized too: a card stands an eighth of a second over that, if it was another size before.
   async ahead({ arena, canvas }: Pick<Frame, 'arena' | 'canvas'>, wait: () => Promise<unknown>): Promise<void> {
     await wait();
@@ -66,7 +67,7 @@ export class HallPainter implements ArenaPainter {
     const hall = { view, field: this.field.picture, sky, fires, seconds, deep: HallPainter.deep(frame.arena) };
     card.onto(undefined, this.standing.ground);
     floor.tiles(frame.tiles, hall);
-    floor.light(hall, HallStanding.deeps.floor);
+    floor.light(hall);
     this.standing.draw(frame, hall, { things, pools, effects, mist: low?.picture,
       flames: EffectPlan.cells(fires, view, seconds) });
     gl.disable(gl.DEPTH_TEST);
@@ -116,7 +117,7 @@ export class HallPainter implements ArenaPainter {
     const blocks = Blocks.of(arena.pointed ?? []), fires = EffectPlaces.of(arena.fires), { card } = this;
     const shown = this.shown.bind(this), made = { fires, mists: EffectPlaces.mists(arena.pointed),
       pools: new PoolView(arena.water ?? [], blocks, fires),
-      floor: new HallFloor(card, blocks, { shown, deep: HallPainter.deep(arena) }),
+      floor: new HallFloor(card, blocks, { shown, deep: HallPainter.deep(arena), far: HallStanding.deeps.floor }),
       things: new HallThings(card, new LitFigure(blocks), shown),
       effects: new EffectPainter(card, new FireLight(blocks)) };
     this.known.set(arena, made);

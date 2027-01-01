@@ -2,6 +2,7 @@ import type { Frame, Ring } from '../arenas/arena-painter';
 import type { Point, View } from './effect-types';
 import type { GlCard } from './gl-card';
 import { mark } from './hall-shader';
+import { Quads } from './quads';
 
 // A mark to be laid: its middle; half its width and its height, in points, and how far past that it is drawn; what its
 // shader is told of it; how far off it is; and whether only its upper half is there.
@@ -16,7 +17,10 @@ interface Laid { points: number; hidden?: boolean; deep: number | ((y: number) =
 // them (ArenaMarks), drawn by the card (OR-14180).
 export class HallMarks {
   private readonly ink: { line: number[]; ground: number[] };
+  private readonly quads: Quads;
+  private readonly told = Array<number>(16).fill(0);
   constructor(private readonly card: GlCard) {
+    this.quads = new Quads(card);
     const css = getComputedStyle(document.documentElement);
     const [line, ground] = ['--accent', '--ground'].map(name => HallMarks.parts(css.getPropertyValue(name).trim()));
     this.ink = { line: line!, ground: ground! };
@@ -54,11 +58,14 @@ export class HallMarks {
   }
   private drawn(view: View, all: readonly Mark[]): void {
     if (!all.length) { return; }
-    this.card.use(mark, this.ink);
-    this.card.draw(all.flatMap(({ at: [x, y], wide, tall, more, told, deep, half }) => {
+    const { told, quads } = this;
+    for (const { at: [x, y], wide, tall, more, told: own, deep, half } of all) {
       const [cx, cy] = [view.x + x * view.scale, view.y + y * view.scale], [w, h] = [wide * more, tall * more];
-      return this.card.box([cx - w, cy - h, cx + w, half ? cy : cy + h], (a, b) =>
-        [(a * 2 - 1) * more, half ? b - 1 : (b * 2 - 1) * more, ...told, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, deep]);
-    }));
+      for (let i = 0; i < 4; i++) { told[i] = own[i]!; }
+      told[15] = deep;
+      quads.add([cx - w, cy - h, cx + w, half ? cy : cy + h], [-more, half ? -1 : -more, more, half ? 0 : more], told);
+    }
+    this.card.use(mark, this.ink);
+    quads.sent();
   }
 }

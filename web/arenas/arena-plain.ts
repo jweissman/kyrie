@@ -75,11 +75,15 @@ export class ArenaPlain implements ArenaPainter {
     this.thing(frame, t, t.cut);
     this.on.restore();
   }
-  // What stands tall between something and the eye.
+  // What stands tall between something and the eye. Asked for every thing in view of every pillar there is, and so
+  // makes nothing for those that do not hide it.
   private before([x, y]: Point, [l, t, r, b]: Within): Pointed[] {
-    const box = [x - l, y - t, x + r, y + b] as const;
-    return this.tall.filter(({ thing: { at }, within }) => at[1] + at[3] / 2 > y && ArenaPlain.meets(within, box))
-      .map(({ thing }) => thing);
+    const left = x - l, top = y - t, right = x + r, under = y + b, out: Pointed[] = [];
+    for (const { thing, within } of this.tall) {
+      if (within[0] < right && within[2] > left && within[1] < under && within[3] > top
+        && thing.at[1] + thing.at[3] / 2 > y) { out.push(thing); }
+    }
+    return out;
   }
   // Somebody, and their ring if they have one, hidden by whatever tall thing stands between them and the eye, through
   // which the ring is seen faintly.
@@ -98,8 +102,5 @@ export class ArenaPlain implements ArenaPainter {
       marks.ring(at, points, { faint: ring });
       on.restore();
     }
-  }
-  private static meets([left, top, right, bottom]: Within, [l, t, r, b]: Within): boolean {
-    return left < r && right > l && top < b && bottom > t;
   }
 }

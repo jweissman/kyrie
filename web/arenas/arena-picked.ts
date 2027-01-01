@@ -38,20 +38,21 @@ export class ArenaPicked {
   }
   // Whether somebody at a place stands by a thing.
   static close(at: Pointed | undefined, from: Point): boolean {
-    return !!at && Math.hypot(...this.off(at, from)) < this.near;
+    return !!at && Math.hypot(this.across(at, from[0]), this.down(at, from[1])) < this.near;
   }
   // How far off a thing's nearest edge is, across and down.
-  private static off({ at: [l, t, w, h] }: Pointed, [x, y]: Point): [number, number] {
-    return [Math.max(l, Math.min(l + w, x)) - x, Math.max(t, Math.min(t + h, y)) - y];
-  }
-  // What somebody at a place stands by: the nearest thing before them or beside them, or the room they are in.
+  private static across({ at }: Pointed, x: number): number { return Math.max(at[0], Math.min(at[0] + at[2], x)) - x; }
+  private static down({ at }: Pointed, y: number): number { return Math.max(at[1], Math.min(at[1] + at[3], y)) - y; }
+  // What somebody at a place stands by: the nearest thing before them or beside them, or the room they are in. Asked on
+  // every frame of all there is, three hundred things, and so makes nothing for any of them.
   static by<T extends Pointed>(all: readonly T[], [x, y]: Point, facing: number): T | undefined {
     let best: T | undefined, least = this.near;
     for (const p of all) {
       if (p.what === 'room') { continue; }
-      const [dx, dy] = this.off(p, [x, y]), far = Math.hypot(dx, dy);
-      const behind = far > 0.1 && (dx * Math.cos(facing) + dy * Math.sin(facing)) / far < -0.3;
-      if (!behind && far < least) { [best, least] = [p, far]; }
+      const dx = this.across(p, x), dy = this.down(p, y);
+      if (Math.abs(dx) >= least || Math.abs(dy) >= least) { continue; }
+      const far = Math.hypot(dx, dy), along = dx * Math.cos(facing) + dy * Math.sin(facing);
+      if (!(far > 0.1 && along / far < -0.3) && far < least) { [best, least] = [p, far]; }
     }
     return best ?? this.room(all, [x, y]);
   }

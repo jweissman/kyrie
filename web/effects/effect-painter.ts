@@ -3,7 +3,7 @@ import { effect, light } from './effect-shader';
 import { FireLight } from './fire-light';
 import { GlCard } from './gl-card';
 import { Quads } from './quads';
-import type { Box, Point, Substance } from './effect-types';
+import type { Box, Effect, Point, Substance } from './effect-types';
 
 // A substance to be drawn wherever it is, all at once.
 interface Batch { what: Substance; lights: boolean; of: (readonly [Cell, Layer])[] }
@@ -14,7 +14,7 @@ export class EffectPainter {
   // How far each light goes every way about it, a row to each; the first is no light's.
   private readonly rows = new Map<string, number>();
   private holes: number[] = [];
-  private known?: string;
+  private known: readonly Effect[] = [];
   private round?: WebGLTexture;
   private readonly quads: Quads;
   constructor(private readonly card: GlCard, private readonly light: FireLight) { this.quads = new Quads(card); }
@@ -33,10 +33,9 @@ export class EffectPainter {
   }
   // The rows are written again when a light has come, gone or moved.
   private cut(lights: readonly Cell[]): void {
-    const { ways, most } = FireLight, all = lights.slice(0, most - 1).map(c => c.of);
-    const known = all.map(e => `${e.key}@${e.at.join()}`).join(' ');
-    if (known === this.known) { return; }
-    this.known = known;
+    const { ways, most } = FireLight, { known } = this, many = Math.min(lights.length, most - 1);
+    if (this.round && known.length === many && known.every((e, i) => EffectPainter.same(e, lights[i]!.of))) { return; }
+    const all = this.known = lights.slice(0, many).map(c => c.of);
     this.rows.clear();
     const rows = new Uint8Array(ways * most).fill(255);
     for (const [i, of] of all.entries()) {
@@ -48,6 +47,9 @@ export class EffectPainter {
     const { card, card: { gl } } = this;
     this.round = card.picture(rows, [ways, most], this.round);
     card.read(gl.NEAREST, gl.REPEAT);
+  }
+  private static same(a: Effect, b: Effect): boolean {
+    return a === b || a.key === b.key && a.at[0] === b.at[0] && a.at[1] === b.at[1];
   }
   // Eight places at the most that a mist gives way at, and how far.
   private static parted(walkers: readonly Point[]): number[] {

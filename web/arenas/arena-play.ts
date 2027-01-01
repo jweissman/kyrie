@@ -136,6 +136,13 @@ export class ArenaPlay {
   }
   // All that can be pointed at, as it is now: what is loose where it lies, and nothing of what is broken.
   get pointed(): readonly Standing[] {
+    const { stirred } = this.loose;
+    if (this.all?.stirred !== stirred) { this.all = { stirred, pointed: this.pointable() }; }
+    return this.all.pointed;
+  }
+  // Asked for three times in a frame, and the same until something moves.
+  private all?: { stirred: number; pointed: readonly Standing[] };
+  private pointable(): readonly Standing[] {
     const { pointed = [], loose = [] } = this.arena, was = new Set(loose.map(l => l.name));
     const now = new Map(this.loose.all.map(t => [t.name, t]));
     return pointed.flatMap(p => {

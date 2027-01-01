@@ -31,24 +31,30 @@ export class FireLight {
     return [0.065 * Noise.at(up * 0.5, a), -0.065 * Noise.at(b, up * 0.44)];
   }
   at([x, y]: Point, fires: readonly Effect[], seconds: number): Lit[] {
-    return fires.flatMap(of => {
+    const out: Lit[] = [];
+    // Asked of every fire in a hall for everybody in view, and nearly all of them are too far.
+    for (const of of fires) {
       const { light, grain } = substances[of.substance]!, reach = EffectPlan.reaches(of);
-      const [dx, dy] = [(x - of.at[0]) / reach, (y - of.at[1]) / reach], far = Math.hypot(dx, dy);
-      if (!light || far >= 1) { return []; }
+      const dx = (x - of.at[0]) / reach, dy = (y - of.at[1]) / reach, far = Math.hypot(dx, dy);
+      if (!light || far >= 1) { continue; }
       const own = EffectPlan.own(`${of.key}/${of.substance}`), up = EffectPlan.up(seconds, grain.speed);
       const [lx, ly] = FireLight.lean(own, up), whole = 1 + light.wavers * 0.45 * Noise.at(up * 0.4, own[0]);
       const past = this.past(of, [dx - lx * 0.5, dy - ly * 0.5]);
       const strong = (1 - far * far) ** 2 / (1 + 4 * far * far) * whole * past * (of.strong ?? 1);
-      return strong > 0.02 ? [{ by: of.key, strong: Math.min(1, strong), far: far * reach, colour: light.colour,
-        from: FireLight.one([lx * 0.5 - dx, ly * 0.5 - dy]) }] : [];
-    });
+      if (strong <= 0.02) { continue; }
+      out.push({ by: of.key, strong: Math.min(1, strong), far: far * reach, colour: light.colour,
+        from: FireLight.one([lx * 0.5 - dx, ly * 0.5 - dy]) });
+    }
+    return out;
   }
   private static one([x, y]: Point): Point { const n = Math.hypot(x, y) || 1; return [x / n, y / n]; }
   // How much of the light goes past whatever stands about, softly at its edges, to a place in parts of its reach.
   private past(of: Effect, [dx, dy]: Point): number {
     const round = this.round(of), far = Math.hypot(dx, dy), { ways } = FireLight;
     if (!round) { return 1; }
-    const way = Math.round(Math.atan2(dy, dx) / (2 * Math.PI) * ways), taps = [-9, -7, -5, -3, -1, 1, 3, 5, 7, 9];
-    return taps.filter(n => round[((way + n) % ways + ways) % ways]! >= far).length / taps.length;
+    const way = Math.round(Math.atan2(dy, dx) / (2 * Math.PI) * ways);
+    let past = 0;
+    for (let n = -9; n <= 9; n += 2) { past += round[((way + n) % ways + ways) % ways]! >= far ? 1 : 0; }
+    return past / 10;
   }
 }

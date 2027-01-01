@@ -17,6 +17,7 @@ export class EffectPlan {
   // the rest of it, in one.
   static cells(effects: readonly Effect[], view: View, seconds: number): Cell[] {
     return effects.flatMap(of => {
+      if (!EffectPlan.sees(view, of.at, EffectPlan.far(of))) { return []; }
       const layers = EffectPlan.layers(of, seconds).filter(l => of.size * view.scale >= (l.what.least ?? 0));
       return [true, false].flatMap(soft => {
         const those = layers.filter(l => EffectPlan.soft(l.what) === soft);
@@ -27,6 +28,7 @@ export class EffectPlan {
   // The light of each upon the floor, a square about it.
   static lights(effects: readonly Effect[], view: View, seconds: number): Cell[] {
     return effects.flatMap(of => {
+      if (!EffectPlan.sees(view, of.at, EffectPlan.reaches(of))) { return []; }
       const lit = EffectPlan.layers(of, seconds).filter(l => l.what.light);
       return lit.flatMap(l => {
         const r = EffectPlan.reaches(of) / of.size, within: Box = [-r, -r, r, r];
@@ -34,6 +36,22 @@ export class EffectPlan {
         return EffectPlan.placed({ ...cell, lights: true }, view) ?? [];
       });
     });
+  }
+  // Whether anything is in view of whatever goes so far about a place. Asked of every fire in a hall before any more is
+  // worked out of it.
+  private static sees({ x, y, scale, wide, tall }: View, at: Point, far: number): boolean {
+    const [px, py, by] = [x + at[0] * scale, y + at[1] * scale, far * scale];
+    return px + by > 0 && py + by > 0 && px - by < wide && py - by < tall;
+  }
+  // How far anything of an effect goes from the place it is at, known for as long as the effect is the same one.
+  private static readonly fars = new WeakMap<Effect, number>();
+  private static far(of: Effect): number {
+    const known = EffectPlan.fars.get(of);
+    if (known !== undefined) { return known; }
+    const [l, t, r, b] = EffectPlan.reach(of), { at: [x, y] } = of;
+    const far = Math.max(x - l, y - t, r - x, b - y);
+    EffectPlan.fars.set(of, far);
+    return far;
   }
   // How far the light of an effect goes, in squares.
   static reaches({ substance, size, reach }: Effect): number {
@@ -48,6 +66,15 @@ export class EffectPlan {
   static lies({ substance }: Effect): boolean { return !!substances[substance]!.lies; }
   // Two numbers of a key's own, from 0 to 64.
   static own(key: string): Point {
+    const { owns } = EffectPlan, known = owns.get(key);
+    if (known) { return known; }
+    if (owns.size > 1000) { owns.clear(); }
+    const own = EffectPlan.drawn(key);
+    owns.set(key, own);
+    return own;
+  }
+  private static readonly owns = new Map<string, Point>();
+  private static drawn(key: string): Point {
     let n = 2166136261;
     for (const c of key) { n = Math.imul(n ^ c.codePointAt(0)!, 16777619); }
     n = Math.imul(n ^ n >>> 15, 2246822507) >>> 0;

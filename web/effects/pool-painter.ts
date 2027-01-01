@@ -1,5 +1,6 @@
 import type { Box, Point, View } from './effect-types';
-import { GlCard } from './gl-card';
+import { GlCard, type Kept } from './gl-card';
+import { lying } from './hall-shader';
 import { type Pool, Pools, type Ring } from './pools';
 import { substances } from './substances';
 import { water } from './water-shader';
@@ -12,25 +13,39 @@ export interface Surface {
   pool: Pool; within: readonly Point[]; beyond: Beyond; rings: readonly Ring[]; seconds: number;
 }
 
+// What of a pool is always the same: as much of it as is seen, which the card keeps; its box; and what its shader is
+// told of it.
+interface Told { within: Kept; box: Box; about: readonly number[]; piers: readonly number[]; fires: readonly number[] }
+
 // Draws the surface of still water, by the light that lies on the floor.
 export class PoolPainter {
+  private static readonly colours = substances.water!.colours.flatMap(c => GlCard.part(c));
+  private static readonly glow = GlCard.part(substances.fire!.light!.colour);
+  private static readonly unmoved = Array<number>(4 * Pools.rings.most).fill(0);
+  private readonly told = new Map<Pool, Told>();
   constructor(private readonly card: GlCard) {}
   // field: the light; deep: how far from the eye it is, which is the floor's.
-  draw({ pool, within, beyond, rings, seconds }: Surface, field: WebGLTexture,
-    { view, deep }: { view: View; deep: number }): void {
-    const { card } = this, { colours, strong, grain } = substances.water!, { rows } = PoolPainter;
-    const [left, top, right, foot] = Pools.box(pool), { x, y, scale, wide, tall } = view;
-    card.use(water, {
-      colours: colours.flatMap(c => GlCard.part(c)),
-      about: [(left + right) / 2, (top + foot) / 2, (right - left) / 2, (foot - top) / 2],
-      eye: PoolPainter.eye(view, [left, top, right, foot]),
-      how: [seconds * grain.speed % 6400, strong, 0, 0], glow: GlCard.part(substances.fire!.light!.colour),
-      piers: rows(beyond.piers, 6), fires: rows(beyond.fires, 6),
-      rings: rows(rings.map(ring => PoolPainter.ring(ring, seconds)), Pools.rings.most),
+  draw(surface: Surface, field: WebGLTexture, { view, deep }: { view: View; deep: number }): void {
+    const { card } = this, { strong, grain } = substances.water!, { rows, colours, glow } = PoolPainter;
+    const { rings, seconds } = surface, { within, box, about, piers, fires } = this.known(surface, deep);
+    const { x, y, scale, wide, tall } = view;
+    card.use(water, { colours, about, glow, piers, fires, eye: PoolPainter.eye(view, box),
+      how: [seconds * grain.speed % 6400, strong, 0, 0],
+      rings: rings.length ? rows(rings.map(ring => PoolPainter.ring(ring, seconds)), Pools.rings.most)
+        : PoolPainter.unmoved,
       seen: [scale / wide, -scale / tall, x / wide, 1 - y / tall],
-    }, { field });
-    card.draw(within.flatMap(([a, b]) =>
-      [...card.put(x + a * scale, y + b * scale), a, b, ...Array<number>(15).fill(0), deep]));
+      onto: [2 * scale / wide, -2 * scale / tall, 2 * x / wide - 1, 1 - 2 * y / tall] }, { field }, lying);
+    card.again(within);
+  }
+  private known({ pool, within, beyond }: Surface, deep: number): Told {
+    const known = this.told.get(pool);
+    if (known) { return known; }
+    const box = Pools.box(pool), [left, top, right, foot] = box, { rows } = PoolPainter;
+    const told = { box, piers: rows(beyond.piers, 6), fires: rows(beyond.fires, 6),
+      about: [(left + right) / 2, (top + foot) / 2, (right - left) / 2, (foot - top) / 2],
+      within: this.card.keep(within.flatMap(([a, b]) => [a, b, 0, deep, ...Array<number>(16).fill(0)])) };
+    this.told.set(pool, told);
+    return told;
   }
   // Whoever looks is over the foot of what is seen, and past the pool: so the fires' paths turn as one walks by it.
   private static eye({ x, y, scale, wide, tall }: View, [left, , right, foot]: Box): number[] {

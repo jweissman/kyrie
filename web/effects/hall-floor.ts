@@ -1,8 +1,9 @@
 import type { Tile } from '../arenas/arena-painter';
 import type { Block, Blocks } from './blocks';
-import type { Box, View } from './effect-types';
-import type { GlCard, Kept } from './gl-card';
+import type { View } from './effect-types';
+import { GlCard, type Kept } from './gl-card';
 import { picture, shine, standing } from './hall-shader';
+import { Quads } from './quads';
 import { Triangles } from './triangles';
 
 // What the floor is seen by: the view, the light that lies on it, and how much there is of the sky's.
@@ -14,15 +15,19 @@ interface Seen { view: View; field: WebGLTexture; sky: readonly number[] }
 export class HallFloor {
   private static readonly nothing = Array<number>(14).fill(0);
   private readonly stands: Kept;
-  // deep: how far off a place on the floor is, by how far down it is.
+  // The whole of the view.
+  private readonly whole: Kept;
+  private readonly quads: Quads;
+  private readonly told = Array<number>(16).fill(0);
+  // deep: how far off a place on the floor is, by how far down it is; far: how far the floor itself is.
   constructor(private readonly card: GlCard, blocks: Blocks,
-    { shown, deep }: { shown: (key: string) => WebGLTexture; deep: (y: number) => number }) {
-    this.shown = shown;
+    { shown, deep, far }: { shown: (key: string) => WebGLTexture; deep: (y: number) => number; far: number }) {
+    [this.shown, this.quads] = [shown, new Quads(card)];
     // The nearest first, and of each its top: what is drawn is not drawn on again.
     this.stands = card.keep([...blocks.all].sort((a, b) => b.box[3] - a.box[3])
       .flatMap(b => HallFloor.side(b, deep(b.box[3]))));
+    this.whole = card.keep(GlCard.six.flatMap(([a, b]) => [a * 2 - 1, b * 2 - 1, a, b, 1, ...HallFloor.nothing, far]));
   }
-  private readonly shown: (key: string) => WebGLTexture;
   // Its top has no light, and its side that of the floor before it, less the higher.
   private static side({ foot, high, drawn, box: [, , , last] }: Block, deep: number): number[] {
     const top = foot.map(([x, y]) => [x, y - high] as const);
@@ -33,17 +38,22 @@ export class HallFloor {
   }
   // lit: how much of the fires' light each has here; where it is not said, the floor is lit afterwards.
   tiles(all: readonly Tile[], { view, field, sky }: Seen, lit?: number): void {
-    const { card } = this, { x, y, scale, wide, tall } = view, now = lit === undefined ? 0 : 1;
+    const { card, told, quads } = this, { x, y, scale, wide, tall } = view;
+    told[1] = lit === undefined ? 0 : 1; told[2] = lit ?? 0;
+    told[12] = 1 / wide; told[13] = 1 / tall; told[14] = 1;
     for (const { key, at: [l, t, w, h], part } of all) {
-      const to: Box = [x + l * scale, y + t * scale, x + (l + w) * scale, y + (t + h) * scale];
-      if (to[2] < 0 || to[3] < 0 || to[0] > wide || to[1] > tall) { continue; }
+      const [left, over] = [x + l * scale, y + t * scale], [right, under] = [left + w * scale, over + h * scale];
+      if (right < 0 || under < 0 || left > wide || over > tall) { continue; }
+      told[0] = part;
+      quads.add([left, over, right, under], HallFloor.all, told);
       card.use(picture, { sky }, { shown: this.shown(key), field });
-      card.draw(card.box(to, (a, b) => [a, b, part, now, lit ?? 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
-        (to[0] + a * (to[2] - to[0])) / wide, 1 - (to[1] + b * (to[3] - to[1])) / tall, 0, 0]));
+      quads.sent();
     }
   }
-  // All of what is drawn so far taken so many times as the light there is. deep: how far off the floor itself is.
-  light({ view: { x, y, scale, wide, tall }, field, sky }: Seen, deep: number): void {
+  private static readonly all = [0, 0, 1, 1] as const;
+  private readonly shown: (key: string) => WebGLTexture;
+  // All of what is drawn so far taken so many times as the light there is.
+  light({ view: { x, y, scale, wide, tall }, field, sky }: Seen): void {
     const { card, card: { gl } } = this;
     gl.blendFunc(gl.DST_COLOR, gl.SRC_COLOR);
     gl.enable(gl.DEPTH_TEST); gl.depthFunc(gl.LESS); gl.depthMask(true);
@@ -51,7 +61,7 @@ export class HallFloor {
     card.use(shine, { sky, onto }, { field }, standing);
     card.again(this.stands);
     card.use(shine, { sky }, { field });
-    card.draw(card.box([0, 0, wide, tall], (a, b) => [a, 1 - b, 1, ...HallFloor.nothing, deep]));
+    card.again(this.whole);
     gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
     gl.depthFunc(gl.LEQUAL); gl.depthMask(false);
   }
