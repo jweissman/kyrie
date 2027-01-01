@@ -2588,7 +2588,13 @@ WINGROW
     Wanted: "use lvl 2/3 spells as signatures and build them up in different ways; but then let you drop higher-level spells as you level up" | the owner, 1 January (asks/2027-01-01-the-ranger-and-a-broader-algebra.md; DR-741)
     How: Fireball in three ways first; the meter's second ring; then two great spells, as Wall of Fire and Meteor Swarm.
       Acceptance: the three Fireballs are told apart with their names covered; a great spell comes once or twice in five minutes, and the frames hold
-    Status: open (1 Jan)
+    Status: open (1 Jan). The rules are in (src/rules/signatures.ts, src/survival/hall-called.ts; test/hall-called.test.ts, test/hall-hands.test.ts): at the fifth
+      level, after the virtue, one of three Fireballs is chosen and kept, vast, a string of nine, or one that stays and burns; past the signature a second
+      ring fills, as long as five of them, and the same key held lets go the greatest spell there is: Wall of Fire from the seventh level, a ring that burns
+      whoever comes through it, and Meteor Swarm from the seventeenth. A hand that saves for it has one to three in five minutes. In a minute at the
+      eleventh level, by one hand that is never hurt, some 1900 fall with every missile at once, 2000 with the one that stays, 1600 with the string
+      and 1300 with the vast one. Not done: how each is drawn is a first draft; the other signatures of the second and third level; and what parts
+      a signature further on
     When: M22-beta, Game
 
   @OR-14381 @P2 @requirement
