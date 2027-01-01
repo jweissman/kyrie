@@ -1,6 +1,7 @@
 import { EffectPainter } from './effect-painter';
 import { type Cell, EffectPlan } from './effect-plan';
 import { FireLight } from './fire-light';
+import type { Surface } from './pool-painter';
 import type { Blocks } from './blocks';
 import type { Box, Effect, Point, View } from './effect-types';
 import { substances } from './substances';
@@ -14,24 +15,32 @@ export class Effects {
   private painter?: EffectPainter;
   private view?: View;
   private places = new Map<Cell, Box>();
+  private waters = new Map<Surface, Box>();
   private lit?: Box;
   constructor(private readonly how: { still?: boolean; blocks?: Blocks } = {}) {}
   static reach(effect: Effect): Box { return EffectPlan.reach(effect); }
-  // walkers: where whoever walks there stands, in squares.
-  see(view: View, seconds: number, effects: readonly Effect[], walkers: readonly Point[] = []): void {
+  // walkers: where whoever walks there stands, in squares. surfaces: the still water there.
+  see(view: View, seconds: number, effects: readonly Effect[],
+    { walkers = [], surfaces = [] }: { walkers?: readonly Point[]; surfaces?: readonly Surface[] } = {}): void {
     const at = this.how.still ? Effects.moment : seconds;
     const cells = EffectPlan.cells(effects, view, at), lights = EffectPlan.lights(effects, view, at);
-    [this.view, this.places, this.lit] = [view, new Map(), undefined];
-    if (!cells.length && !lights.length) { return; }
+    [this.view, this.places, this.waters, this.lit] = [view, new Map(), new Map(), undefined];
+    if (!cells.length && !lights.length && !surfaces.length) { return; }
     this.painter ??= new EffectPainter(new FireLight(this.how.blocks));
     if (!this.painter.able) { return; }
-    const { places, lit } = this.painter.paint(cells, lights, { view, walkers });
+    const { places, lit } = this.painter.paint(cells, lights, { view, walkers, surfaces });
     // In the order they were given, and not in that of the sheet.
     this.places = new Map(cells.map(c => [c, places.get(c)!]));
+    this.waters = new Map(surfaces.map(s => [s, places.get(s)!]));
     if (lights.length) { this.lit = lit; }
   }
   // Whether another frame is wanted.
-  get moving(): boolean { return !this.how.still && (this.places.size > 0 || !!this.lit); }
+  get moving(): boolean { return !this.how.still && (this.places.size > 0 || !!this.lit || this.waters.size > 0); }
+  // The picture of a pool's surface, where it is to be laid.
+  water(on: CanvasRenderingContext2D, surface: Surface, to: Box): void {
+    const from = this.waters.get(surface);
+    if (from) { on.drawImage(this.painter!.taken, ...from, ...to); }
+  }
   light(on: CanvasRenderingContext2D): void {
     const { lit, view } = this;
     if (!lit || !view) { return; }
