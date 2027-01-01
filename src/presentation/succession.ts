@@ -57,8 +57,9 @@ export class Succession {
       const take = taking.get(thing), there = this.town(byId, place, screen.place.id);
       if (!take && !Itineraries.plan(campaign, there)) { continue; }
       // By the names the company has for them, as its row there would say it: written of whoever keeps a drawn town's
-      // church, the act's own name was "Give {region__s1_priest} back the altar-cloth" (OR-14045).
-      const text = ObservationText.render(done.name, w, true, done.bindings);
+      // church, the act's own name was "Give {region__s1_priest} back the altar-cloth" (OR-14045). Of the act as it is
+      // written, and not as it is readied for one of them, which has the doer's name after it: "Hang the yoke (Ama)".
+      const text = ObservationText.render(a.name, w, true, done.bindings);
       return { kind: 'consequence', text, at: ObservationText.label(w, there),
         ...take ? { command: take.choice.id, label: take.choice.name }
           : { command: `travel:${there}`, label: `To ${ObservationText.label(w, there)}` } };
