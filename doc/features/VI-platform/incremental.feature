@@ -2245,6 +2245,9 @@ Feature: Incremental computation
       old reading beside the new over 96 led lives, 13,891 readings: the same 2,234,485 changes in the same order, and no slower. Of the last
       ten commits that had touched creature-facts.ts, none would now
     When: M22-gamma, Instruments; the first of them, as the smallest proof of the shape
+    Spec: test/small/creature-sources.test.ts
+    In: the sources of the creatures' facts
+    Test: each write, and read, no more than they say
 
   @OR-14212 @P2 @requirement
   Scenario: What is made ahead of the player has one owner, who alone says when it is taken up

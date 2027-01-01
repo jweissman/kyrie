@@ -1,6 +1,5 @@
 import { ModuleWriter, type World } from 'kyr-lang';
-import type { CreatureStore } from '../creature-store';
-import { Perks } from '../rules/perks';
+import { Perks, type CreatureStore } from './creature-rules';
 import type { CampaignActor } from './definition';
 
 // Coin that the world gives or takes, in the purses of whoever holds it: the creatures' store is the authority for what

@@ -1,7 +1,4 @@
-import { Effects } from '../../effects';
-import type { Creature } from '../../creature';
-import { Conditions as ConditionSense } from '../../ports/conditions';
-import { SpellModes } from '../../rules/spell-modes';
+import { ConditionSense, Effects, SpellModes, type Creature } from '../creature-rules';
 import type { Band } from './source';
 
 // One of a band, and what more than one source works out of them, once.

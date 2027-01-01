@@ -1,5 +1,4 @@
-import { Counted } from '../../counted';
-import { CharacterFacts } from '../../rules/character-facts';
+import { CharacterFacts, Counted } from '../creature-rules';
 import { CreatureDeclared } from '../creature-declared';
 import { Tempers, type Tempered } from '../tempers';
 import type { Band, BandSource } from './source';

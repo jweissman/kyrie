@@ -1,6 +1,5 @@
 import type { ArenaAbility, Change } from 'kyr-lang';
-import type { ItemCatalog } from '../../item-catalog';
-import { OutsideFight } from '../../rules/outside-fight';
+import { OutsideFight, type ItemCatalog } from '../creature-rules';
 import type { Body } from './body';
 import type { BodySource, Scope } from './source';
 import { Written } from './written';

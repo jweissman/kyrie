@@ -1,7 +1,5 @@
 import type { Change, World } from 'kyr-lang';
-import type { Creature } from '../../creature';
-import type { ItemCatalog } from '../../item-catalog';
-import type { PerkContext } from '../../rules/perks';
+import type { Creature, ItemCatalog, PerkContext } from '../creature-rules';
 import type { Declared } from '../creature-declared';
 import type { CampaignActor } from '../definition';
 import type { Body } from './body';

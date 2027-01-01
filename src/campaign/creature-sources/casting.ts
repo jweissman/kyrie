@@ -1,9 +1,4 @@
-import { FieldSpells } from '../../rules/field-spells';
-import { Fighting } from '../../rules/fighting';
-import { LevelDrain } from '../../rules/level-drain';
-import { OutsideFight } from '../../rules/outside-fight';
-import { Spellcasting } from '../../rules/spellcasting';
-import { Tended } from '../../rules/tended';
+import { FieldSpells, Fighting, LevelDrain, OutsideFight, Spellcasting, Tended } from '../creature-rules';
 import type { Body } from './body';
 import type { BodySource } from './source';
 import { Written } from './written';

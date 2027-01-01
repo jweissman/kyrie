@@ -1,5 +1,5 @@
 import { ModuleWriter, type Change, type World } from 'kyr-lang';
-import type { Creature } from '../../creature';
+import type { Creature } from '../creature-rules';
 import type { Body } from './body';
 import type { Band } from './source';
 

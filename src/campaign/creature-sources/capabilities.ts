@@ -1,4 +1,4 @@
-import { PartyCapabilities } from '../../rules/party-capabilities';
+import { PartyCapabilities } from '../creature-rules';
 import type { Band, BandSource, Scope } from './source';
 import { Written } from './written';
 import type { Change } from 'kyr-lang';

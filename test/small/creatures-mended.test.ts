@@ -49,7 +49,8 @@ class Yard {
 const written = (edit?: (by: Bodies) => void, world?: Change[]) => new Yard(edit, world).written();
 const is = (relation: string, y: Yard): Name[] => names.filter(n => y.holds(relation, ref[n]));
 describe('what was mended in the creatures\' facts', () => {
-  beforeAll(async () => { kept = await Tiny.start(yard, { party }); });
+  beforeAll(async () => { kept = await Tiny.start(yard,
+    { party, horizon: ['belongings', 'inhabitants', 'care', 'station', 'canon'] }); });
   it('says who is sorely hurt, and who may better themselves, of none for a scratch or while they lie down', () => {
     const y = written(by => {
       by.Ama.state.hp -= 1; by.Odo.state.hp = 1; by.Kit.state.hp = 0;

@@ -1,4 +1,4 @@
-import { Advancement } from '../../rules/advancement';
+import { Advancement } from '../creature-rules';
 import { DeclaredChoices } from '../declared-choices';
 import type { Band, BandSource } from './source';
 import { Written } from './written';
