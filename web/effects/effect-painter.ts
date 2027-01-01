@@ -3,7 +3,7 @@ import { effect, light } from './effect-shader';
 import { FireLight } from './fire-light';
 import { GlCard } from './gl-card';
 import { Quads } from './quads';
-import type { Box, Effect, Point, Substance } from './effect-types';
+import type { Box, Point, Substance } from './effect-types';
 
 // A substance to be drawn wherever it is, all at once.
 interface Batch { what: Substance; lights: boolean; of: (readonly [Cell, Layer])[] }
@@ -14,7 +14,8 @@ export class EffectPainter {
   // How far each light goes every way about it, a row to each; the first is no light's.
   private readonly rows = new Map<string, number>();
   private holes: number[] = [];
-  private known: readonly Effect[] = [];
+  private readonly written: Float32Array[] = [];
+  private readonly row = new Uint8Array(FireLight.ways);
   private round?: WebGLTexture;
   private readonly quads: Quads;
   constructor(private readonly card: GlCard, private readonly light: FireLight) { this.quads = new Quads(card); }
@@ -31,25 +32,26 @@ export class EffectPainter {
     this.holes = EffectPainter.parted(walkers);
     this.drawn(cells, deep);
   }
-  // The rows are written again when a light has come, gone or moved.
+  // Only the row of a light that has come or moved is written again; and one that nothing stands near has none.
   private cut(lights: readonly Cell[]): void {
-    const { ways, most } = FireLight, { known } = this, many = Math.min(lights.length, most - 1);
-    if (this.round && known.length === many && known.every((e, i) => EffectPainter.same(e, lights[i]!.of))) { return; }
-    const all = this.known = lights.slice(0, many).map(c => c.of);
+    const { ways, most } = FireLight, { card, written } = this;
     this.rows.clear();
-    const rows = new Uint8Array(ways * most).fill(255);
-    for (const [i, of] of all.entries()) {
+    this.round ??= this.uncut();
+    for (const [i, { of }] of lights.slice(0, most - 1).entries()) {
       const round = this.light.round(of);
       if (!round) { continue; }
       this.rows.set(of.key, (i + 1.5) / most);
-      rows.set(round.map(n => n * 255), (i + 1) * ways);
+      if (written[i] === round) { continue; }
+      for (let n = 0; n < ways; n++) { this.row[n] = round[n]! * 255; }
+      card.row(this.round, i + 1, this.row);
+      written[i] = round;
     }
-    const { card, card: { gl } } = this;
-    this.round = card.picture(rows, [ways, most], this.round);
-    card.read(gl.NEAREST, gl.REPEAT);
   }
-  private static same(a: Effect, b: Effect): boolean {
-    return a === b || a.key === b.key && a.at[0] === b.at[0] && a.at[1] === b.at[1];
+  private uncut(): WebGLTexture {
+    const { ways, most } = FireLight, { card, card: { gl } } = this;
+    const made = card.picture(new Uint8Array(ways * most).fill(255), [ways, most]);
+    card.read(gl.NEAREST, gl.REPEAT);
+    return made;
   }
   // Eight places at the most that a mist gives way at, and how far.
   private static parted(walkers: readonly Point[]): number[] {
