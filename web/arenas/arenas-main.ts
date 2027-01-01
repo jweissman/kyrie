@@ -4,6 +4,7 @@ import type { Arena } from './arena-types';
 import type { Act } from './arena-uses';
 import { HallPainter } from '../effects/hall-painter';
 import { ArenaPage } from './arena-page';
+import { FigurePlayed } from './figure/figure-played';
 
 // The arenas' own script, loaded with their page when the title's sword is pressed. The arenas themselves are drawn as
 // the site is built (scripts/arenas/kept.ts) and come beside it, in made/arenas.js. Left for the title it was opened
@@ -14,7 +15,7 @@ class ArenasMain {
   }
   // Whoever draws an arena before the plain floor does: the next is tried where one cannot (web/effects).
   private static painters(): (() => ArenaPainter)[] { return [ArenasMain.hall]; }
-  private static hall(this: void): ArenaPainter { return new HallPainter(); }
+  private static hall(this: void): ArenaPainter { return new HallPainter(gl => new FigurePlayed(gl)); }
   // What a pressed thing comes to. Here each way is only gone through; a life would be told of it first (OR-14184).
   private static page?: ArenaPage;
   private static does(this: void, act: Act): void { 

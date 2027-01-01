@@ -1586,6 +1586,17 @@ Feature: Dungeons and sites
     Status: closed (31 Dec): web/effects/hall-painter.ts, chosen by web/arenas/arena-painters.ts. An arena begins on the plain
       canvas, until the hand feels no slower with all of it on
 
+  @OR-14150 @P2
+  Scenario: Whoever is walked is drawn in the round in the hall, and a hundred cost what one did
+    Spec: test/small/arena-shown.test.ts
+    In: what stands loose in an arena
+    Test: is somebody by the card where it has their body, and else by their own hand
+    Sources: OR-14150 (the owner, 31 December: "what it's like with 100 characters onscreen"; DR-697): with X pressed, the figure of
+      /arenas/figure/ stands, runs, strikes and falls in the hall, in its firelight and its water, dressed as its calling is
+    Status: closed (31 Dec): web/arenas/figure/figure-played.ts, on the sheet of web/effects/figure-sheet.ts. On the owner's kind of
+      card a frame with a hundred of them is 1.6 ms of script, where one drawn by hand was 1.4; a key is seen no later. Not yet in
+      the round: the rats, and whoever is seen with effects off
+
   @OR-14181 @P2 @requirement
   Scenario: The moon court's floor is a still pool that holds what stands about it
     Wanted: "Now maybe just a reflecting pool" | the owner, 31 December (asks/2026-12-31-one-engine-and-a-pool.md; DR-692)

@@ -64,7 +64,7 @@ void main() {
     deep = .8 - 1.6 * clamp((place.y + p.y + skirt + high * .06 - rows.x) / rows.y, 0., 1.);
   }
   vec2 put = (page - lens.xy) * lens.z / canvas * 2. - 1.;
-  gl_Position = vec4(put.x, -put.y, deep, 1);
+  gl_Position = vec4(put.x, put.y * lens.w, deep, 1);
 }`;
 // The light is the sum that the floor's own things are lit by; round the edge of a form it is a little darker.
 export const lit = `#version 300 es

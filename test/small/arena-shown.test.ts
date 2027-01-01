@@ -1,7 +1,8 @@
 import { afterAll, beforeAll, describe, expect, test } from 'bun:test';
 import { ArenaLens } from '../../web/arenas/arena-lens';
-import type { Frame } from '../../web/arenas/arena-painter';
+import type { Frame, Stood } from '../../web/arenas/arena-painter';
 import { ArenaPlain } from '../../web/arenas/arena-plain';
+import { FigureSheet } from '../../web/effects/figure-sheet';
 import type { GlCard } from '../../web/effects/gl-card';
 import { HallThings } from '../../web/effects/hall-things';
 import { Both } from '../support/arena-both';
@@ -33,8 +34,25 @@ describe('what stands loose in an arena', () => {
     const given = new Set<string>(), sent: number[] = [];
     const card = Both.any({ canvas: { width: 300, height: 200 },
       draw: (all: Float32Array) => { sent.push(all.length / 120); } });
-    const hall = new HallThings(card as GlCard, undefined as never, key => { given.add(key); return {}; });
+    const shown = (key: string): WebGLTexture => { given.add(key); return {}; };
+    const hall = new HallThings(card as GlCard, undefined as never, undefined as never, shown);
     hall.things(things, { view: { x: 0, y: 0, scale: 10, wide: 300, tall: 200 }, deep: () => 0 } as never);
     expect([[...given], sent]).toEqual([keys, [keys.length]]);
+  });
+  test('is somebody by the card where it has their body, and else by their own hand', () => {
+    const by: string[] = [], card = Both.any({ canvas: { width: 300, height: 200 },
+      gl: Both.any({ getParameter: () => 4 }),
+      target: () => ({ wide: 1024, tall: 512, picture: {}, frame: {} }) }) as GlCard;
+    const sheet = new FigureSheet(card, { ahead: async () => Promise.resolve(), draws: one => !!one.body,
+      draw: all => { by.push(...all.map(c => `${c.one.id} in the round`)); } });
+    const somebody = (id: string, x: number, body?: Stood['body']): Stood => ({ id, at: [x, 5], put: [x * 20, 100],
+      unit: 20, tall: 1.4, wide: 0.4, draw: () => { by.push(`${id} by hand`); }, ...(body && { body }) });
+    const body = { of: 'mage', facing: 0, gone: 0, pace: 0 };
+    const all = sheet.place([somebody('one', 3, body), somebody('rat', 5), somebody('two', 7, body),
+      somebody('far', 40, body)]);
+    expect(by).toEqual(['one in the round', 'two in the round', 'rat by hand']);
+    expect(all.map(p => p.one.id)).toEqual(['one', 'rat', 'two']);
+    // Each has their own room on it.
+    expect(new Set(all.map(p => p.from.join())).size).toBe(3);
   });
 });

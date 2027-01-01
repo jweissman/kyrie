@@ -8,6 +8,7 @@ import { GlCard, type Kept } from './gl-card';
 import type { HallMarks } from './hall-marks';
 import { picture } from './hall-shader';
 import type { Hall, HallThings } from './hall-things';
+import { Mingled } from './mingled';
 import type { PoolPainter } from './pool-painter';
 import { PoolView } from './pool-view';
 
@@ -27,7 +28,7 @@ export class HallStanding {
   draw(frame: Frame, hall: Hall, by: With): void {
     const { marks, card: { gl } } = this, { view, deep } = hall, { points } = frame, { deeps } = HallStanding;
     const loose = frame.things.filter((t): t is Thing => !('draw' in t));
-    const people = by.things.sheet.place(frame.things.filter((t): t is Stood => 'draw' in t));
+    const people = by.things.sheet.place(frame.things.filter((t): t is Stood => 'draw' in t), frame.seconds);
     marks.holes(frame.holes, view, deeps.floor);
     by.things.things(loose, hall, deeps.floor);
     by.things.shadows(people, hall, deeps.floor);
@@ -85,13 +86,9 @@ export class HallStanding {
   }
   private mingled(hall: Hall, { loose, people }: { loose: readonly Thing[]; people: readonly Placed[] },
     { things, pools }: With): void {
-    let i = 0;
-    for (const p of people) {
-      const from = i;
-      while (i < loose.length && loose[i]!.at[1] <= p.one.at[1]) { i++; }
-      things.things(loose.slice(from, i), hall);
-      things.figures([p], hall, at => pools.pools.sunk(at));
+    for (const go of Mingled.goes(loose, people, hall.view)) {
+      things.things(go.loose, hall);
+      things.figures(go.people, hall, at => pools.pools.sunk(at));
     }
-    things.things(loose.slice(i), hall);
   }
 }

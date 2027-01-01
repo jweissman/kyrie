@@ -1,12 +1,12 @@
-import type { Box } from './effect-types';
+import type { Box, Point } from './effect-types';
 import { GlCard } from './gl-card';
 
 // Boxes of the canvas told to the card all together: written straight into one long row of numbers, which is kept from
 // frame to frame, since there are hundreds of them to a frame.
 export class Quads {
   // Twenty numbers to a corner, and six corners to a box.
-  private static readonly corner = 20;
-  private static readonly most = Quads.corner * 6;
+  private static readonly wide = 20;
+  private static readonly most = Quads.wide * 6;
   private all = new Float32Array(Quads.most * 64);
   private long = 0;
   constructor(private readonly card: GlCard) {}
@@ -21,8 +21,20 @@ export class Quads {
       const at = this.long, a = corner[0], b = corner[1];
       all[at] = a ? x2 : x; all[at + 1] = b ? y2 : y; all[at + 2] = a ? u2 : u; all[at + 3] = b ? v2 : v;
       for (let i = 0; i < 16; i++) { all[at + 4 + i] = told[i]!; }
-      this.long += Quads.corner;
+      this.long += Quads.wide;
     }
+  }
+  // The same where the numbers after its place on the canvas, eighteen of them, are not alike at its corners.
+  box([l, t, r, b]: Box, told: (a: number, b: number) => readonly number[]): void {
+    for (const [a, c] of GlCard.six) { this.corner([l + a * (r - l), t + c * (b - t)], told(a, c)); }
+  }
+  // One corner by itself: a place on the canvas, in points, and the numbers after it. Three make a face.
+  corner([x, y]: Point, told: readonly number[]): void {
+    this.room();
+    const { width, height } = this.card.canvas, { all, long } = this;
+    all[long] = x / width * 2 - 1; all[long + 1] = 1 - y / height * 2;
+    for (let i = 0; i < Quads.wide - 2; i++) { all[long + 2 + i] = told[i]!; }
+    this.long += Quads.wide;
   }
   private room(): void {
     if (this.long + Quads.most <= this.all.length) { return; }
