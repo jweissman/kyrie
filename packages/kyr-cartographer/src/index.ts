@@ -1,3 +1,4 @@
+export type * from './city/city-types';
 export { Chance } from './chance';
 export { Fires, type Fire } from './fires';
 export { FloorPlanner } from './floor-planner';
