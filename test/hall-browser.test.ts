@@ -4,6 +4,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import type { Page } from 'playwright-core';
 import { SiteBuild } from '../src/cli/site-build';
+import { HallRoom } from '../web/arenas/hall/hall-room';
 import { MonoBrowser } from './support/mono-browser';
 
 interface Hall { play: { walk: { at: readonly [number, number]; goal?: unknown } } }
@@ -82,4 +83,26 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('the plain hall by hand', () => {
     expect(await told.isVisible()).toBe(false);
     await page.close();
   }, 120000);
+  // As the title has them: the arenas in a frame over it, which say to it when they are left (EncyclopediaOverlay).
+  test('the hall is among the places of the arenas behind the sword, and the way back leads to the one it was left from',
+    async () => {
+    const two = ['one', 'two'].map(kind => ({ ...HallRoom.arena(), kind, name: `Arena ${kind}` }));
+    await Bun.write(join(site, 'arenas/made/arenas.js'), `window.kyrieArenas = ${JSON.stringify(two)};`);
+    await Bun.write(join(site, 'title.html'), '<iframe src="arenas/index.html" width="1000" height="700"></iframe>'
+      + '<script>addEventListener("message", e => { document.title = e.data.kyrie; });</script>');
+    page = await browser.newPage({ viewport: { width: 1120, height: 800 } });
+    await page.goto(`http://localhost:${server.port}/title.html`);
+    const frame = page.frameLocator('iframe'), chosen = frame.locator('.arena-choice [aria-pressed="true"]');
+    await frame.getByRole('button', { name: 'Arena two' }).click();
+    for (const back of [async () => page.keyboard.press('Escape'), async () => frame.locator('#hall-away').click()]) {
+      await frame.getByRole('button', { name: 'Rats in the hall' }).click();
+      await frame.locator('.hall-line').filter({ hasText: /^5 of 5 hit points/ }).waitFor();
+      await back();
+      await chosen.waitFor();
+      expect(await chosen.textContent()).toBe('Arena two');
+    }
+    await frame.getByRole('button', { name: 'Back to the title' }).click();
+    await page.waitForFunction(() => document.title === 'arenas-away');
+    await page.close();
+  }, 60000);
 });

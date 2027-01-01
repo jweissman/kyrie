@@ -17,6 +17,8 @@ export class HallRules {
   private hand: Hand = {};
   private heard: Heard[] = [];
   private was?: Place;
+  // The key of a run nobody has asked for by name. A page that is not served in a secure way has no randomUUID.
+  static key(): string { return crypto.getRandomValues(new Uint32Array(1))[0]!.toString(36); }
   constructor(private readonly far: Far | undefined, key: string) {
     if (!far) { this.none = true; return; }
     far.onerror = this.stopped.bind(this);

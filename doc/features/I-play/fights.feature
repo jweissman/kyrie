@@ -2145,3 +2145,12 @@ Feature: Fights that cost
       a blow (SpellMarks, BlowMarks). With a hundred rats, from a key to the screen is 24 ms in the middle and 32 at nine
       in ten, where the bare one is 14 and 28, and no frame is late.
       A number lost stands over the mage's head, as a wall beside them hid it
+
+  @OR-14057 @P1
+  Scenario: A run in the hall is begun from the title, by the arenas behind its sword
+    Spec: test/hall-browser.test.ts
+    In: the plain hall by hand
+    Test: the hall is among the places of the arenas behind the sword, and the way back leads to the one it was left from
+    Sources: OR-14057 (the lead, 1 January; DR-234): "Rats in the hall" stands among the arenas' names, and is a page of its own. Escape and
+      its Back lead to the arena it was left from, and Back there to the title
+    Status: closed (1 Jan, hall-door-1231): ArenaPage's places. Each coming in is another run, by a key of its own

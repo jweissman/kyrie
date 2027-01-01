@@ -9,7 +9,7 @@ import { ArenaRests } from '../arena-rests';
 import { HallHands } from './hall-hands';
 import { HallPlay } from './hall-play';
 import { HallRoom } from './hall-room';
-import type { HallRules } from './hall-rules';
+import { HallRules } from './hall-rules';
 import { HallScene } from './hall-scene';
 import { HallWords } from './hall-words';
 
@@ -103,7 +103,7 @@ export class HallPage {
     const [wide, tall] = this.page.size;
     if (lens.resting) { this.play.shows([Math.floor(wide / 2 / nearer), Math.floor(tall / 2 / nearer)]); }
   }
-  private begins(): void { this.play.opens(crypto.randomUUID().slice(0, 8)); }
+  private begins(): void { this.play.opens(HallRules.key()); }
   private says(): void {
     const { rules: { none, you }, play: { offers, taken, over, done: { fell }, learned, hurts: { edge } } } = this;
     this.words.says({ none, you, offers, taken, over, fell, edge,
