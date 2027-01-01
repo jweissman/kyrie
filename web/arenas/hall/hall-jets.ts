@@ -1,0 +1,69 @@
+import type { Point } from 'kyr-cartographer';
+import type { Happening } from '../../../src/survival/hall-types';
+import { BurningHands, type Aimed, type Jets } from '../../effects/spells/burning-hands';
+import { FireParts, type Held, type Shown } from '../../effects/spells/fire-parts';
+import { ArenaFigure } from '../arena-figure';
+import { Deeds } from '../figure/deeds';
+import { HallFalls } from './hall-falls';
+import type { Rat } from './hall-rats';
+import { HallTaken } from './hall-taken';
+
+// One burning of both hands: since when, in seconds; how long it is held, and how far it goes; the moments of it, and
+// where it has been on the floor.
+interface Burning { id: number; since: number; lasts: number; far: number; large: number; aimed: Aimed[];
+  burnt: { at: Point; t: number }[] }
+
+// The flames out of the hands of whoever plays (HallFlames), as the page carries them by the frame: where the hands
+// were, and which way they were held, at every frame of late, which all that is seen of them is a function of.
+export class HallJets {
+  all: Burning[] = [];
+  private many = 0;
+  // How long ago what is still in the air can have left a hand; and how often the floor is marked, both in seconds.
+  private static readonly kept = BurningHands.times.runs + 0.1;
+  private static readonly marks = 0.14;
+  clear(): void { this.all = []; }
+  // level: of whoever plays; their flames are the greater for it.
+  told(r: Happening, level = 1): void {
+    if (r.kind === 'fans') {
+      this.all.push({ id: ++this.many, since: 0, lasts: r.lasts ?? 0.4, far: r.far, large: HallTaken.grown(level), aimed: [], burnt: [] });
+    }
+  }
+  on(ms: number, at: Point, facing: number): void {
+    for (const one of this.all) {
+      one.since += ms / 1000;
+      const { since, lasts, aimed, burnt, far } = one, { runs } = BurningHands.times, { kept, marks } = HallJets;
+      if (since > lasts + runs) { continue; }
+      const way: Point = [Math.cos(facing), Math.sin(facing)], hands = [-1, 1].map(side => HallJets.hand(at, facing, side));
+      aimed.push({ t: since, hands: hands as [Held, Held], way });
+      while (aimed[1] && aimed[1].t < since - kept) { aimed.shift(); }
+      if (since > 0.4 && since < lasts + 0.2 && since - (burnt.at(-1)?.t ?? 0) > marks) {
+        const off = far * (0.55 + 0.42 * (burnt.length * 0.618 % 1));
+        burnt.push({ at: [at[0] + way[0] * off, at[1] + way[1] * off], t: since });
+      }
+    }
+    this.all = this.all.filter(one => one.since < BurningHands.over(one));
+  }
+  // Where a hand is that is held out, of somebody who stands at a place and faces one way. side: -1 for the left.
+  private static hand([x, y]: Point, facing: number, side: number): Held {
+    const [right, before, up] = Deeds.spread(side), { tall } = ArenaFigure;
+    const [c, s] = [Math.cos(facing) * tall, Math.sin(facing) * tall];
+    return { at: [x + c * before - s * right, y + s * before + c * right], up: up * tall };
+  }
+  // How far out both of their arms are, from 0 to 1.
+  get held(): number {
+    const last = this.all.at(-1), { soft } = FireParts;
+    return last ? soft(last.since / 0.14) * (1 - soft((last.since - last.lasts - 0.05) / 0.3)) : 0;
+  }
+  shown(rats: ReadonlyMap<number, Rat>, still: boolean): Shown {
+    let out = FireParts.nothing;
+    for (const { id, since, ...how } of this.all) {
+      const at = how.aimed.at(-1)?.hands[0].at ?? [0, 0], among = [...rats.values()].flatMap(rat => {
+        const on = HallFalls.at(rat, still), { round } = HallTaken.of[rat.kind];
+        return rat.dead === undefined && Math.hypot(on[0] - at[0], on[1] - at[1]) < how.far + 1 ? [{ at: on, round }] : [];
+      });
+      const one: Jets = { key: `jets/${id}`, ...how, among };
+      out = FireParts.both(out, still ? BurningHands.still(one, since) : BurningHands.at(one, since));
+    }
+    return out;
+  }
+}

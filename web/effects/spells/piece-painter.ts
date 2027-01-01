@@ -2,13 +2,14 @@ import type { Point, View } from '../effect-types';
 import { GlCard, type Shaders } from '../gl-card';
 import { Quads } from '../quads';
 import { fireBody, fireFloor, fireSpark } from './fire-body';
+import { fireClings, fireJet } from './jet-body';
 import { bit, forceDart, forceSplash, forceTrail } from './force-body';
 import type { Four, Piece, Pieces } from './piece';
 
 // Draws the pieces of spells (DR-717), those of one program that follow each other in one go.
 export class PiecePainter {
   static readonly sources = { fireBody, fireFloor, fireSpark, forceDart, forceTrail, forceSplash,
-    bit } as const;
+    bit, fireJet, fireClings } as const;
   // What the card must make before any of them is drawn (HallMaking).
   static readonly wants: readonly Shaders[] = Object.values(PiecePainter.sources).map(source => ({ source }));
   private static readonly none: Four = [0, 0, 0, 1];
@@ -35,19 +36,22 @@ export class PiecePainter {
     return [(x + at[0] * scale) * by, canvas.height - (y + (at[1] - up) * scale) * high, 1.5 * scale * by, 0];
   }
   // A ribbon along its line: a strip whose corners are shared, so that it bends and never breaks.
-  private ribbon({ line = [], wide = 0.1, form }: Piece, { x: left, y: top, scale, wide: w, tall: h }: View,
+  private ribbon({ line = [], wide = 0.1, wides, turns: [before, after] = [], form, turned, self, stood = [0, 1, 0] }: Piece, { x: left, y: top, scale, wide: w, tall: h }: View,
     far: number): void {
     const { canvas } = this.card, { none } = PiecePainter, across = canvas.width / w, down = canvas.height / h;
-    const seen = line.map(({ at: [x, y], up }): Point => [(left + x * scale) * across, (top + (y - up) * scale) * down]);
+    const put = ({ at: [x, y], up }: NonNullable<Piece['line']>[number]): Point => [(left + x * scale) * across,
+      (top + (y - up) * scale) * down], seen = line.map(put);
     const sides = seen.map(([x, y], i) => {
-      const [a, b] = [seen[Math.max(0, i - 1)]!, seen[Math.min(seen.length - 1, i + 1)]!], [dx, dy] = [b[0] - a[0],
-        b[1] - a[1]], thin = wide * scale * across * (0.3 + 0.7 * i / seen.length) / (Math.hypot(dx, dy) || 1);
+      const [a, b] = [seen[i - 1] ?? (before ? put(before) : seen[0]!), seen[i + 1] ?? (after ? put(after) : seen[i]!)], [dx, dy] = [b[0] - a[0],
+        b[1] - a[1]], part = i / (seen.length - 1),
+        half = wides ? wides[0] + (wides[1] - wides[0]) * part : wide * (0.3 + 0.7 * part), thin = half * scale * across / (Math.hypot(dx, dy) || 1);
       return [[x - dy * thin, y + dx * thin], [x + dy * thin, y - dx * thin]] as const;
     });
     for (let i = 1; i < sides.length; i++) {
       for (const [a, b] of GlCard.six) {
         const [x, y] = sides[i - 1 + b]![a as 0 | 1];
-        this.quads.corner(x, y, [a * 2 - 1, (i - 1 + b) / (sides.length - 1), ...form, ...none, ...none, 0, 1, 0, far]);
+        this.quads.corner(x, y, [a * 2 - 1, (i - 1 + b) / (sides.length - 1), ...form, ...turned ?? none, ...self ?? none,
+          ...stood, far]);
       }
     }
   }

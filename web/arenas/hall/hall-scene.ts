@@ -72,7 +72,8 @@ export class HallScene {
     const { balls: { casts: cast } } = this.play;
     const bearing = { ...how, look, ...arm && { casts: { aim, up: arm } } };
     return [{ id: 'walker', at: walk.at, put: this.put(walk.at, points), unit, tall: ArenaFigure.tall,
-      wide: ArenaFigure.wide, draw: ArenaFigure.as.bind(ArenaFigure, bearing), body: { of: 'mage', ...how, cast, looses: this.play.looses },
+      wide: ArenaFigure.wide, draw: ArenaFigure.as.bind(ArenaFigure, bearing), body: { of: 'mage', ...how, cast, looses: this.play.flings,
+        spreads: this.play.jets.held },
       pale: 0.6 * this.play.feel.part('hurt') }];
   }
   private sparks({ size: [wide, tall], lit: glows, still }: Page): Thing[] {
@@ -161,7 +162,8 @@ export class HallScene {
   private burns({ size, still }: Page): Shown | undefined {
     const { lens, play, play: { balls, rats, walk: { at, facing } } } = this, [l, t] = lens.square([0, 0]);
     const seen = balls.shown(at, facing, still), on = HallBurnt.pieces(rats.all, still, [l, t, ...lens.square(size)]);
-    const shown = FireParts.both(HallTaken.shown(play, still), balls.all.length || on.length
+    const jets = FireParts.both(HallTaken.shown(play, still), play.jets.shown(rats.all, still));
+    const shown = FireParts.both(jets, balls.all.length || on.length
       ? FireParts.both(seen, { ...FireParts.nothing, among: on }) : FireParts.nothing);
     return shown.among.length || shown.over.length || shown.lights.length ? shown : undefined;
   }
@@ -179,7 +181,7 @@ export class HallScene {
       ...lit ? [] : this.glows.things(play.bolts, still), ...this.foes(page), ...stones,
       ...play.found.things(), ...lit ? [] : play.found.places.map(p => this.glows.gold(p, 4, 0)),
       ...play.warded ? [this.glows.ward(at)] : [],
-      ...this.fires.things(play.spells, at), ...floor.things]
+      ...this.fires.things(play.spells, at, lit), ...floor.things]
       .sort((a, b) => a.at[1] - b.at[1]);
     if (ready >= 1 && !lit) { things.unshift(this.glows.held(walk.at)); }
     for (const lost of this.hurts()) { things.push(lost); }

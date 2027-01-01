@@ -2,9 +2,10 @@ import type { Point } from 'kyr-cartographer';
 import type { Happening } from '../../../src/survival/hall-types';
 
 // Flames that have gone out of the hand: from where, which way, a length of one, and how far; and how many milliseconds
-// since. A web upon the floor: where, and how far about; how long since it was spun; and since it went, if it has, and
+// since, and for how many they are held. A web upon the floor: where, and how far about; how long since it was spun; and since it went, if it has, and
 // whether by fire.
-export interface Fan { id: number; at: Point; way: Point; far: number; since: number }
+export interface Fan { id: number; at: Point; way: Point; far: number; since: number;
+  held: number }
 export interface Spun { at: Point; far: number; since: number; gone?: number; burnt?: boolean }
 
 // The spells that stand in the slots, as the page shows them, carried by the frame from what the rules last told.
@@ -23,7 +24,8 @@ export class HallSpells {
     this.webs.clear();
   }
   told(r: Happening): void {
-    if (r.kind === 'fans') { this.fans.push({ id: ++this.many, at: r.at, way: r.way, far: r.far, since: 0 }); }
+    if (r.kind === 'fans') { this.fans.push({ id: ++this.many, at: r.at, way: r.way, far: r.far, since: 0,
+      held: (r.lasts ?? 0) * 1000 }); }
     if (r.kind === 'spins') { this.webs.set(r.web, { at: r.at, far: r.far, since: 0 }); }
     const web = r.kind === 'frays' && this.webs.get(r.web);
     if (web) { Object.assign(web, { gone: 0, burnt: r.burnt }); }
@@ -33,7 +35,7 @@ export class HallSpells {
   on(ms: number, ball?: Point): void {
     const { lasts } = HallSpells;
     for (const fan of this.fans) { fan.since += ms; }
-    this.fans = this.fans.filter(f => f.since < lasts.fan);
+    this.fans = this.fans.filter(f => f.since < lasts.fan + f.held);
     for (const [id, web] of this.webs) {
       web.since += ms;
       if (web.gone !== undefined) { web.gone += ms; }
@@ -49,6 +51,11 @@ export class HallSpells {
     had.turn += by + Math.atan2(Math.sin(apart), Math.cos(apart)) * near;
     had.off += (off - had.off) * near;
     had.gone += by * had.off;
+  }
+  // How far through they are, from 0 to 1: as they come, held in the middle of that, and as they go.
+  static fanned({ since, held }: Fan): number {
+    const { fan } = this.lasts, half = fan / 2;
+    return since < half ? since / fan : since < half + held ? 0.5 : Math.min(0.999, (since - held) / fan);
   }
   // How much of a web is there, from 0 to 1.
   static part({ since, gone = 0 }: Spun): number {

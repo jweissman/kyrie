@@ -66,7 +66,7 @@ export class HallRats {
   struck({ who, way, hard, share, with: what, kills, last }: Omit<Dealt, 'id' | 'at' | 'since'>): void {
     const rat = this.all.get(HallNames.number(who));
     if (rat) { rat.struck = { since: 0, way, hard, share, with: what, kills, last }; }
-    if (rat && what === 'fireball') { rat.burns = 0; }
+    if (rat && (what === 'fireball' || what === 'burning_hands')) { rat.burns = 0; }
   }
   falls(id: string): void {
     const rat = this.all.get(HallNames.number(id));
