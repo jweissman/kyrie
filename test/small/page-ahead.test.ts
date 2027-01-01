@@ -66,9 +66,10 @@ describe('the page of a way on, read ahead of the step that comes to it', () => 
     expect(pages[0]).toEqual(pages[1]!);
     expect(JSON.stringify(pages[0]!.screen)).not.toContain('t__pail');
   });
+  // With nobody about: a page that waits on a fight, the rats' heard from the barn, is read only as far as that.
   it('is found read by the step: what the page keeps of the place is not worked out again', async () => {
     const worked = async (read: boolean) => {
-      const { session } = await begun(), r = new Runner(session), act = way(r, 'barn');
+      const { session } = await begun(calm), r = new Runner(session), act = way(r, 'barn');
       if (read) { EngineTakeUp.read(session); }
       let parts = 0;
       KeptParts.told = () => { parts++; };

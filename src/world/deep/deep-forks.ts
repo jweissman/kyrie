@@ -2,16 +2,15 @@ import { Throughways } from '../../topology/throughways';
 import { KyrTemplates } from '../kyr-template';
 import { DeepBelow } from './deep-below';
 import type { DeepLayout, DeepLevel } from './deep-layout';
-import type { DeepContent } from './deep-pacing';
 import { DeepSounds } from './deep-sounds';
 
 // On a level drawn as a shape (DeepShapes), a choice of way is a choice: where the ways part, something is told of each
 // before one is taken, who is that way or that nobody is (OR-10896); and the arrival shows the level's end, answered
 // when the company comes there. Its words are the sounds' (data/generation/deep/sounds.kyrt).
 export class DeepForks {
-  static lines(layout: DeepLayout, content: readonly DeepContent[]): string[] {
+  static lines(layout: DeepLayout): string[] {
     return layout.levels.filter(l => l.shape)
-      .flatMap(level => [...this.told(layout, level, content), ...this.met(level)]);
+      .flatMap(level => [...this.told(layout, level), ...this.met(level)]);
   }
   // The places on the way through a level where its ways part, and the rooms they lead to.
   static forks(layout: DeepLayout, level: DeepLevel): Map<string, string[]> {
@@ -19,12 +18,8 @@ export class DeepForks {
     return new Throughways({ entry: from, places: level.rooms.map(r => ({ id: r.id, depth: 0 })),
       ways: layout.links.filter(l => ids.has(l.a) && ids.has(l.b)) }, to).forks();
   }
-  private static told(layout: DeepLayout, level: DeepLevel, content: readonly DeepContent[]): string[] {
-    return [...this.forks(layout, level)].flatMap(([at, rooms]) => rooms.flatMap(room => {
-      const d = content.find(c => c.room.id === room)?.dwellers;
-      return [...this.kyr('quiet', { at, room }),
-        ...d && !d.elite && d.group.temperament === 'wary' ? this.kyr('soft', { at, room, band: d.id }) : []];
-    }));
+  private static told(layout: DeepLayout, level: DeepLevel): string[] {
+    return [...this.forks(layout, level)].flatMap(([at, rooms]) => rooms.flatMap(room => this.kyr('quiet', { at, room })));
   }
   private static met(level: DeepLevel): string[] {
     const { met, from, to } = level.shape!;

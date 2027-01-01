@@ -76,6 +76,7 @@ describe('two games reckoning ahead by turns', () => {
     const begun = async (name: string) => (await Tiny.start(world(true).replace('Numbers 3', `Numbers ${name.length}`), {
       horizon: ['inhabitants', 'canon'], party: [{ name, raceId: 'human', classId: 'warrior' }] })).session.campaign;
     const games = [await begun('Wyn'), await begun('Hild')], alone: number[] = [];
+    DangerSense.forget();
     const rats = (c: typeof games[number]) => DangerSense.near(c, 2)[0]!;
     for (const c of games) {
       const from = DangerSense.played;

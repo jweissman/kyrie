@@ -656,6 +656,16 @@ Module inhabitants "How creatures that live somewhere answer those who come into
   Observe heard_moving beside ?w as sound when comesBeside(?w, ?q, snd_moving) "Something is moving in {?q}. It stops when you stop.".
   Observe heard_large beside ?w as sound when comesBeside(?w, ?q, snd_large) "From {?q} comes the sound of a large body moving, in no hurry.".
   Observe heard_whetstone beside ?w as sound when comesBeside(?w, ?q, snd_whetstone) "From {?q} comes the slow scrape of a whetstone on steel.".
+  // And of a band whose place says nothing of it (src/campaign/band-sounds.ts; DR-707): the wary, and folk.
+  Entity snd_soft: element "soft steps". Entity snd_someone: element "someone who has stopped to listen".
+  Observe heard_soft beside ?w as sound when comesBeside(?w, ?q, snd_soft) "Soft steps in {?q} stop to listen.".
+  Observe heard_someone beside ?w as sound when comesBeside(?w, ?q, snd_someone) "Someone is in {?q}, and has stopped to listen.".
+  // Where no sound of it carries, by a shut way or a long one, its tracks are seen on the way in; of one whose maker
+  // wrote what it leaves on the ways to it (the deep's spoor), that alone.
+  Relation leavesSpoor(group).
+  Query unheardBeside(w: passage, q: place, g: group) means company(?c) and at(?c, ?p) and connects(w, ?p, q) and at(g, q)
+    and gives(g, ?e) and temperament(g, ?t) and able(g) and not leavesSpoor(g) and not tolerates(g, ?c) and strongAt(g, ?e, ?p) < 1.
+  Observe tracked beside ?w by sight when unheardBeside(?w, ?q, ?g) "Tracks go to {?q}, and none come back.".
   // What it smells of there, light or no light (OR-11702).
   Entity rank_smell: element "the rank smell of a lair".
   Observe smelt_rank beside ?w by smell when comesBeside(?w, ?q, rank_smell) "The air on the way to {?q} has the rank smell of a lair.".
@@ -669,6 +679,11 @@ Module inhabitants "How creatures that live somewhere answer those who come into
   // What lies in wait in a place, whose sign shows at the mouth of each way to it (the deep sites' ambushes): the page
   // marks the way red to a company that can see it (OR-12).
   Relation lurks(group, place).
+  // And one of whose sign its place says nothing, which lies in wait wherever it is: it is known by the quiet.
+  Relation liesLow(group).
+  Query quietBeside(w: passage, q: place) means company(?c) and at(?c, ?p) and connects(w, ?p, q) and at(?g, q)
+    and liesLow(?g) and able(?g) and not tolerates(?g, ?c).
+  Observe too_quiet beside ?w by sight when quietBeside(?w, ?q) "The way to {?q} is too quiet.".
   Rule awaiting_over when awaits(?c, ?g) and (not together(?c, ?g) or not able(?g)) { Retract awaits(?c, ?g). }
   // What is in a room is one act to draw out, whoever is there: where the deep's newcomers have moved in (deepHeld)
   // beside a band that was there before them, the one there before comes first. Two bands to draw out of one room had

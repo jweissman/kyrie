@@ -1,4 +1,5 @@
 import text from '../../../data/generation/deep/sounds.kyrt' with { type: 'text' };
+import { BandSounds } from '../../campaign/band-sounds';
 import { Canon } from '../../canon/canon';
 import { KyrTemplates } from '../kyr-template';
 import type { DeepLayout } from './deep-layout';
@@ -13,9 +14,8 @@ export class DeepSounds {
   // Of what falls on whoever comes in, what kind of thing it is can be told from the sound of it (the follow-up review
   // met a banshee as a fight the moment its room was entered, with breathing for its warning); and one of the worst who
   // is someone, not something (a robbers' captain), is heard as a man or a woman is.
-  static readonly sounds: Record<string, string> = { savage: 'snd_breathing', 'savage:undead': 'snd_cold_breath',
-    'savage:elemental': 'snd_weather', 'savage:aberration': 'snd_wet', 'savage:construct': 'snd_grinding',
-    territorial: 'snd_moving', elite: 'snd_large', leader: 'snd_whetstone' };
+  static readonly sounds: Record<string, string> = { ...BandSounds.by, elite: 'snd_large',
+    leader: 'snd_whetstone' };
   // What lies in wait, as whoever reads sign knows it for a lair; and what anyone sees at the mouth of a way to it,
   // read for what it is or not: a lone first-level thief had walked into the barrow's ossuary spiders unwarned (PL-07,
   // decision 4: every lethal band is told before it is engaged; placements.md). The surprise is kept: it still springs.
@@ -94,7 +94,8 @@ export class DeepSounds {
   // of, by its kind.
   private static tracks(band: Band, next: string[]): string[] {
     const { id, room } = band, kind = band.person ? 'person' : this.spoor[band.kind ?? ''] ? band.kind! : 'any';
-    return [...next.flatMap(at => this.kyr('spoor', { id, room, at, said: this.told(this.spoor[kind]!, room) })),
+    return [...this.kyr('spoored', { id }),
+      ...next.flatMap(at => this.kyr('spoor', { id, room, at, said: this.told(this.spoor[kind]!, room) })),
       ...this.rank[kind] ? this.kyr('sound', { id, sound: this.rank[kind] }) : []];
   }
   // A thing that carries the sound of its level (a listening-room's bowl) can be listened at; once it has been, what

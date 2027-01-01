@@ -26,6 +26,9 @@
   Observe {id}_heard_{room}_{at} at {at} as sign noticed by woodcraft when able({id}) and at({id}, {room}) {!said}.
 --- seen
   Observe {id}_seen_{room}_{at} at {at} by sight when able({id}) and at({id}, {room}) {!said}.
+--- spoored
+  // What its maker wrote of its tracks is told in place of the rules' own (inhabitants.kyr's unheardBeside).
+  Initially Assert leavesSpoor({id}).
 --- spoor
   // What a band leaves on the ways to it is seen.
   Observe {id}_spoor_{room}_{at} at {at} by sight when able({id}) and at({id}, {room}) {!said}.
@@ -39,8 +42,6 @@
   // Told at a parting of the ways before one is taken, on a level drawn as a shape (src/world/deep/deep-forks.ts;
   // OR-10896): {at} is where the ways part, {room} one they lead to. A band that is loud, or lies in wait, tells itself.
   Observe {at}_{room}_quiet at {at} as sound when not stirs({room}, party) "No sound comes from {{room}}.".
---- soft
-  Observe {at}_{room}_soft at {at} as sound when able({band}) and at({band}, {room}) "Soft steps in {{room}} stop to listen.".
 --- met_heard
   // What a shaped level's arrival ({from}) shows of its end ({to}) and what keeps it ({warden}).
   Observe {to}_far at {from} as sound when able({warden}) and at({warden}, {to}) "Far in, where both ways go, a great weight drags.".
