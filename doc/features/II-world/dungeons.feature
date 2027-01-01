@@ -1643,3 +1643,16 @@ Feature: Dungeons and sites
       as the rules' book has it. Acceptance: one fight is fought better behind the pillars than in the open, and the page says why
     Status: open (31 Dec)
     When: M22-gamma, Game and World
+
+  @OR-14188 @P2 @requirement
+  Scenario: A church is dark and lit by its glass, which reads as glass, and its light falls on whoever walks there
+    Wanted: "the stained glass is still much too bright somehow (or maybe the rest of the area needs to be darker etc?)"; the moon, the
+      sun and the star "still don't quite read as stained glass" | the owner, 31 December
+      (asks/2026-12-31-the-church-and-its-glass.md; DR-694)
+    How: the room first, then the light, then the glass, then the stone about it; each shown beside the last. The window's light as a
+      layer of the arena's page (OR-14180). Acceptance, by measure: the bare floor at no more than 0.25 of white; a pool two to
+      four times the stone beside it; blue and ruby over half of a window, white and gold under a tenth; no two windows of a wall
+      the same. By eye: a window cut out of its wall and shown alone is taken for stained glass by somebody not told what it is; the
+      nave is walked in the one engine, and the colours pass over a shoulder
+    Status: open (31 Dec)
+    When: M22-gamma, World, as map-props-1231 comes in

@@ -5838,3 +5838,27 @@ Trade-off: two ways of playing one world can drift apart. What holds them togeth
 
 [The ask](architecture/mission-22/beta/asks/2026-12-31-the-westernesse-explorer.md). Adds to: DR-683, DR-685, DR-686, DR-689, DR-691,
 DR-692. Rows: OR-14183 to OR-14187.
+
+### DR-694 · A church is dark, and its windows are what it is lit by · 2026-12-31 · active
+
+The owner, 31 December, of the nave: "it's maybe the nicest building we've designed and the light is very important". The lead's calls,
+which can be taken back:
+
+- **Dark first.** The stone stands in a dim, cool light, and the glass is the brightest thing of any colour. The bare floor is at no more than
+  a quarter of white; a pool on it is two to four times as bright as the stone beside it.
+- **Light adds to light,** and takes none away. The sun is broad, so a pool is clear near its wall and melts as it goes: past the first
+  square or two no lead is seen in it, only colour passing into colour.
+- **Glass is deep and broken small.** Most of it is blue and ruby, with little white and gold, and those small. Pieces of one colour differ
+  from each other in tone. The leads are thin, and straight iron bars cross them. It is lighter at the head, and its light spreads a
+  little over the leads.
+- **A figure is built of pieces,** and has no line about it: the moon is four or five cuts of pale glass in a field of blue ones. One
+  window has one subject, told down its whole height, and no two along a wall are the same.
+- **A window is a hole in a thick wall.** It stands deep, and the stone at its sides takes its colour.
+- **By day the glass is dark from without,** and by night it shines there and throws nothing within.
+- **The window's light is a layer of its own,** as a fire's is (DR-690, DR-692): pillars cut it, it passes over whoever walks, dust hangs in
+  it, and it dims and comes back as a cloud goes by. The candles are warm against it. A picture that stands alone is made by the same
+  sums.
+
+Trade-off: a dark room hides what stands in it. What can be used is found by candle, by pool and by the card, and not by a lit floor.
+
+[The ask](architecture/mission-22/beta/asks/2026-12-31-the-church-and-its-glass.md). Adds to: DR-663, DR-690, DR-692. Rows: OR-14188.
