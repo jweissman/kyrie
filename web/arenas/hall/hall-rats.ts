@@ -22,8 +22,9 @@ export interface Rat { was: Point; at: Point; since: number; facing: number; gon
   kind: FoeKind; bites?: number; whirls?: number; draws?: number; looses?: number; raised?: Blow;
   smote?: Blow; has?: number;
   large?: number; crouches?: number; snaps?: number; held?: boolean; hung?: number; dead?: number; struck?: Hit;
-  burns?: number }
-// burns: how long since a great fire came upon it.
+  burns?: number; alight?: number; quenched?: number; lick?: Point }
+// burns: how long since a great fire came upon it. alight, quenched: how long since it caught fire, and since it
+// burnt out (HallBurning); and lick: where the one was that it caught it of.
 // How one was struck last, and how long since (Dealt).
 type Hit = Omit<Dealt, 'id' | 'who' | 'at'>;
 
@@ -79,6 +80,11 @@ export class HallRats {
     if (!rat) { return; }
     if (r.kind === 'crouches') { if (rat.kind === 'wolf') { rat.bites = 0; } else { rat.crouches = HallRats.crouches; } }
     if (r.kind === 'swings' && rat.crouches) { HallRats.snap(rat); }
+    if (r.kind === 'catches') {
+      Object.assign(rat,
+        { alight: 0, quenched: undefined, lick: r.from === undefined ? undefined : this.where(r.from) });
+    }
+    if (r.kind === 'quenched') { rat.quenched = 0; }
     if (r.kind === 'whirls') { rat.whirls = 0; }
     if (r.kind === 'draws') { rat.draws = 0; }
     if (r.kind === 'throws') {
@@ -151,7 +157,9 @@ export class HallRats {
   on(ms: number, you?: Point): void {
     for (const [n, rat] of this.all) {
       if (rat.struck) { rat.struck.since += ms; }
-      if (rat.burns !== undefined) { rat.burns += ms; }
+      for (const fire of ['burns', 'alight', 'quenched'] as const) {
+        if (rat[fire] !== undefined) { rat[fire] += ms; }
+      }
       if (rat.dead !== undefined) {
         rat.dead += ms;
         if (rat.dead > HallRats.lies) { this.all.delete(n); }

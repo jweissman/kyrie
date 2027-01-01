@@ -22,7 +22,7 @@ export class Force {
     fire: { hue: [1, 0.36, 0.06], heart: [1, 0.86, 0.5], shines: 1, light: 'light of fire' },
     dust: { hue: [0.3, 0.27, 0.25], heart: [0.46, 0.43, 0.4], shines: 0 } };
   private static readonly of: Readonly<Record<string, keyof typeof Force.tints>> = { magic_missile: 'magic',
-    burning_hands: 'fire', flaming_sphere: 'fire', fireball: 'fire' };
+    burning_hands: 'fire', flaming_sphere: 'fire', fireball: 'fire', burning: 'fire' };
   static tint(what: string): Tint { return this.tints[this.of[what] ?? 'dust']; }
   // How strong it is, from 0.15 to 1.
   static strong({ hard, share, kills, last, large }: Pick<Struck, 'hard' | 'share' | 'kills' | 'last' | 'large'>):

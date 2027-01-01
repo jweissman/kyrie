@@ -35,8 +35,8 @@ export class HallFalls {
     return Math.max(0, Math.min(1, (dead - from) / (to - from)));
   }
   // The same for the card, to which more than 1 is a fire's (Stood.burnt).
-  static ash({ struck }: Rat, burnt: number): number {
-    return burnt && Force.tint(struck?.with ?? '').light === 'light of fire' ? 1 + burnt : burnt;
+  static ash({ struck, alight }: Rat, burnt: number): number {
+    return burnt && (alight !== undefined || Force.tint(struck?.with ?? '').light === 'light of fire') ? 1 + burnt : burnt;
   }
   // Which way it faces: whoever falls is turned about by the blow.
   static facing({ facing, dead, struck }: Rat, still: boolean): number {

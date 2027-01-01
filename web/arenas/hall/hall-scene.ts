@@ -183,8 +183,9 @@ export class HallScene {
     const view = [...lens.square([0, 0]), ...lens.square(size)] as const;
     const seen = balls.shown(at, facing, still), on = HallBurnt.pieces(rats.all, still, view);
     const jets = FireParts.both(HallTaken.shown(play, still), play.jets.shown(rats.all, still));
-    const shown = FireParts.both(jets, balls.all.length || on.length
-      ? FireParts.both(seen, { ...FireParts.nothing, among: on }) : FireParts.nothing);
+    const burning = { ...FireParts.nothing, under: play.scorched.pieces(view), among: on,
+      lights: HallBurnt.lights(rats.all, still) };
+    const shown = FireParts.both(jets, FireParts.both(seen, burning));
     const all = play.webs.any ? FireParts.both(shown, play.webs.shown(rats.all, still, view)) : shown;
     return all.under.length || all.among.length || all.over.length || all.lights.length ? all : undefined;
   }
