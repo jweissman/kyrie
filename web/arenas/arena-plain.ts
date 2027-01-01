@@ -42,6 +42,7 @@ export class ArenaPlain implements ArenaPainter {
     marks.cleared(...frame.canvas);
     if (this.fresh) { this.first(frame.who); }
     for (const t of tiles) { this.lay(frame, t); }
+    if (frame.dusk) { this.darkened(frame, frame.dusk); }
     for (const hole of holes) { ArenaRatFigure.hole(on, this.put(frame, hole), unit); }
     for (const t of laid) { this.thing(frame, t, t.shade); }
     for (const r of rings) { if (!r.through) { marks.ring(r.at, points, r); } }
@@ -61,6 +62,15 @@ export class ArenaPlain implements ArenaPainter {
   private first([one]: Frame['who']): void {
     this.fresh = false;
     one?.draw(this.on, one.put, one.unit);
+  }
+  // What little light is left is about whoever plays. It is laid on the floor alone, and nobody is darker for it.
+  private darkened(frame: Frame, dusk: number): void {
+    const { on } = this, [one] = frame.who, [wide, tall] = frame.canvas, [x, y] = one?.put ?? [wide / 2, tall / 2];
+    const light = on.createRadialGradient(x, y, 0, x, y, 9 * frame.view.scale * frame.points);
+    light.addColorStop(0, `rgba(9, 11, 24, ${0.28 * dusk})`);
+    light.addColorStop(1, `rgba(9, 11, 24, ${0.72 * dusk})`);
+    on.fillStyle = light;
+    on.fillRect(0, 0, wide, tall);
   }
   private put({ view, points }: Frame, at: Point): [number, number] {
     const [x, y] = view.view(at);
