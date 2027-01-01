@@ -656,6 +656,20 @@ Module inhabitants "How creatures that live somewhere answer those who come into
   Observe heard_moving beside ?w as sound when comesBeside(?w, ?q, snd_moving) "Something is moving in {?q}. It stops when you stop.".
   Observe heard_large beside ?w as sound when comesBeside(?w, ?q, snd_large) "From {?q} comes the sound of a large body moving, in no hurry.".
   Observe heard_whetstone beside ?w as sound when comesBeside(?w, ?q, snd_whetstone) "From {?q} comes the slow scrape of a whetstone on steel.".
+  // What only moves about, as far as an ear can tell it by its body (src/campaign/moving-sounds.ts).
+  Entity snd_feet: element "feet". Entity snd_claws: element "claws". Entity snd_hooves: element "hooves".
+  Entity snd_wings: element "wings". Entity snd_mail: element "mail". Entity snd_ticking: element "hard feet ticking".
+  Entity snd_scraping: element "something scraping along". Entity snd_water: element "water stirring".
+  Entity snd_dragging: element "feet dragging".
+  Observe heard_feet beside ?w as sound when comesBeside(?w, ?q, snd_feet) "Feet move about in {?q}, and stop when you stop.".
+  Observe heard_dragging beside ?w as sound when comesBeside(?w, ?q, snd_dragging) "Feet drag in {?q}, and stop when you stop.".
+  Observe heard_claws beside ?w as sound when comesBeside(?w, ?q, snd_claws) "Claws scratch in {?q}, and then are still.".
+  Observe heard_hooves beside ?w as sound when comesBeside(?w, ?q, snd_hooves) "A hoof strikes the ground in {?q}, twice.".
+  Observe heard_wings beside ?w as sound when comesBeside(?w, ?q, snd_wings) "Wings open in {?q}, and fold again.".
+  Observe heard_mail beside ?w as sound when comesBeside(?w, ?q, snd_mail) "Mail chinks in {?q}, and is quiet.".
+  Observe heard_ticking beside ?w as sound when comesBeside(?w, ?q, snd_ticking) "Hard feet tick to and fro in {?q}. They stop when you stop.".
+  Observe heard_scraping beside ?w as sound when comesBeside(?w, ?q, snd_scraping) "Something scrapes along the ground in {?q}, and stops.".
+  Observe heard_water beside ?w as sound when comesBeside(?w, ?q, snd_water) "Water stirs in {?q}, and is flat again.".
   // And of a band whose place says nothing of it (src/campaign/band-sounds.ts; DR-707): the wary, and folk.
   Entity snd_soft: element "soft steps". Entity snd_someone: element "someone who has stopped to listen".
   Observe heard_soft beside ?w as sound when comesBeside(?w, ?q, snd_soft) "Soft steps in {?q} stop to listen.".

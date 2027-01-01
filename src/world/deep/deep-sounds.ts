@@ -1,5 +1,6 @@
 import text from '../../../data/generation/deep/sounds.kyrt' with { type: 'text' };
 import { BandSounds } from '../../campaign/band-sounds';
+import { MovingSounds } from '../../campaign/moving-sounds';
 import { Canon } from '../../canon/canon';
 import { KyrTemplates } from '../kyr-template';
 import type { DeepLayout } from './deep-layout';
@@ -45,10 +46,11 @@ export class DeepSounds {
     person: 'voices, too low to make out', elite: 'a large body, in no hurry',
     leader: 'a whetstone going on steel, slow and even' };
   static readonly template = KyrTemplates.parse(text);
-  // What a band's species says of how it is told of: its kind of thing, and whether it lives in the water.
-  static of(species: string): Pick<Band, 'kind' | 'water'> {
-    const { type, water } = Canon.creature(species);
-    return { ...type ? { kind: type } : {}, ...water ? { water } : {} };
+  // What a band's species says of how it is told of: its kind of thing, whether it lives in the water,
+  // and what is heard of it as it moves about.
+  static of(species: string): Pick<Band, 'kind' | 'water' | 'moves'> {
+    const made = Canon.creature(species), { type, water } = made, moves = MovingSounds.of(made);
+    return { ...type ? { kind: type } : {}, ...water ? { water } : {}, ...moves ? { moves } : {} };
   }
   private static kyr(group: string, values: Record<string, string>): string[] {
     return KyrTemplates.group(this.template, group, values, 'deep sounds');
@@ -73,7 +75,8 @@ export class DeepSounds {
   static beside(band: Band, next: string[], drawn = false): string[] {
     const { id, room, temperament, elite } = band, kindly = `${temperament}:${band.kind ?? ''}`;
     const waits = !elite && temperament === 'ambush', falls = !!elite || temperament === 'savage';
-    const sound = waits ? undefined : this.sounds[this.worst(band) ?? (this.sounds[kindly] ? kindly : temperament)];
+    const sound = waits ? undefined
+      : BandSounds.closer(this.sounds[this.worst(band) ?? (this.sounds[kindly] ? kindly : temperament)], band.moves);
     const told = !waits && !!(band.heard ?? sound), { sign, seen } = this.ambush;
     return [...band.water ? this.kyr('water', { id }) : [],
       ...told && !band.water && (falls || drawn) ? this.kyr('drawn', { id }) : [],
@@ -112,4 +115,4 @@ export class DeepSounds {
   }
 }
 export interface Band { id: string; room: string; temperament: string; elite?: boolean; person?: boolean;
-  kind?: string; heard?: string; water?: true }
+  kind?: string; heard?: string; water?: true; moves?: string }

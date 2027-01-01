@@ -8,14 +8,25 @@ import { Tiny } from './support/tiny';
 // countries, and all 68 of the adventures'.
 const heard = { horizon: ['inhabitants'] };
 describe('a way to a fight', () => {
-  const at = async ({ more = '' } = {}, temper = 'territorial') => {
+  const at = async ({ more = '', species = 'wolf' } = {}, temper = 'territorial') => {
     const t = await Tiny.start(`Place yard "the yard" is room outdoors. Place pit "the pit" is room outdoors.
       Passage down "the way down" is path between yard and pit. Company party "You" of 1 at yard.
-      Person wolves "the wolves" at pit { Role "wolves". Species wolf. Numbers 2. Temperament ${temper}. } ${more}`, heard);
+      Person wolves "the wolves" at pit { Role "wolves". Species ${species}. Numbers 2. Temperament ${temper}. } ${more}`, heard);
     return Knowing.of(t.journey.campaign).perceived.observations.map(o => o.text).join('\n');
   };
   it('tells of it by the sound of its temper, where whoever placed it says nothing', async () => {
-    expect(await at()).toContain('Something is moving in the pit. It stops when you stop.');
+    expect(await at()).toContain('Feet move about in the pit, and stop when you stop.');
+  });
+  // Of ten bands of four lives all ten had been "something moving" (MovingSounds).
+  it('tells what moves there, as far as an ear can tell a body, and never a name', async () => {
+    const told = { badger: 'Claws scratch in the pit, and then are still.',
+      eagle: 'Wings open in the pit, and fold again.',
+      snake: 'Something scrapes along the ground in the pit, and stops.',
+      zombie: 'Feet drag in the pit, and stop when you stop.',
+      beetle: 'Hard feet tick to and fro in the pit. They stop when you stop.',
+      gnoll_guard: 'Mail chinks in the pit, and is quiet.',
+      spirit: 'Something is moving in the pit. It stops when you stop.' };
+    for (const [species, said] of Object.entries(told)) { expect(await at({ species })).toContain(said); }
   });
   it('tells of it by its tracks, where the way is too long for a sound', async () => {
     expect(await at({ more: 'Initially Set travelTime(down) to 6.' })).toContain('Tracks go to the pit, and none come back.');
@@ -48,6 +59,6 @@ describe('a way to a fight', () => {
     expect(await told('A yard, broad, bare, grey, cold, wide, and swept by the wind.')).toEqual([true, undefined]);
   });
   it('says nothing of one that keeps the peace', async () => {
-    expect(await at({ more: 'Initially Assert peaceable(wolves).' })).not.toMatch(/moving in the pit|Tracks go/);
+    expect(await at({ more: 'Initially Assert peaceable(wolves).' })).not.toMatch(/about in the pit|Tracks go/);
   });
 });

@@ -1,5 +1,6 @@
 import { CharacterFacts, Counted } from '../creature-rules';
 import { CreatureDeclared } from '../creature-declared';
+import { MovingSounds } from '../moving-sounds';
 import { Tempers, type Tempered } from '../tempers';
 import type { Band, BandSource } from './source';
 import { EntityIndex, type Change } from 'kyr-lang';
@@ -27,8 +28,9 @@ export class Temper implements BandSource {
     const [kind] = kinds, name = EntityIndex.of(world.module.entities).byId.get(actor.id)?.name.split(', ')[0] ?? '';
     const peoples = CharacterFacts.given.ancestries(), folk = members.some(c => Object.hasOwn(peoples, c.raceId));
     const [first] = members;
-    const type = first && catalog.isSpecies(first.raceId) ? catalog.creature(first.raceId).type : undefined;
-    return { group: actor.id, ...kind && kinds.size === 1 ? { kind } : {}, type, folk,
+    const species = first && catalog.isSpecies(first.raceId) ? catalog.creature(first.raceId) : undefined;
+    return { group: actor.id, ...kind && kinds.size === 1 ? { kind } : {}, type: species?.type, folk,
+      moves: species && MovingSounds.of(species),
       number: members.length > 1 || Counted.several(name) ? 'many'
         : folk ? 'person' : 'one' };
   }
