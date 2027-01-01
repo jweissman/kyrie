@@ -28,12 +28,13 @@ export class TreeRoots implements Wood {
   private readonly wides: number[] = [];
   private readonly far: number[] = [];
   private constructor(readonly tree: GreatTree) {
-    const { trunk } = tree, half = trunk / 2;
+    const { trunk } = tree, half = trunk / 2, size = TreeLimbs.size(tree);
     this.chance = new Chance(`tree ${tree.key}`);
     TreeLimbs.of(tree, this.chance, (at, from) => this.put(at, from, 0));
     this.foot = this.at.length;
     for (let i = 0; i < this.foot; i++) {
-      this.wides[i] = i < 5 ? half * (0.78 - 0.03 * i) : 1.15 + 0.95 * Math.exp(-(this.far[i]! - 2.6) / 2.2);
+      this.wides[i] = i < 5 ? half * (0.78 - 0.03 * i)
+        : size * (1.15 + 0.95 * Math.exp(-(this.far[i]! - 2.6) / (2.2 * size)));
     }
     const { chance } = this, many = 13, first = chance.of('first root');
     for (let i = 0; i < many; i++) {
@@ -47,7 +48,8 @@ export class TreeRoots implements Wood {
       this.creep(`${i}`, from, { turn, wide, long: trunk * (0.9 + 0.9 * chance.of(`root long ${i}`)) });
     }
     this.thick = Float32Array.from(this.wides); this.along = Float32Array.from(this.far);
-    this.solid = Float32Array.from(this.far, (far, i) => i >= this.foot ? 1 : Math.min(1, Math.max(0, (6 - far) / 2)));
+    this.solid = Float32Array.from(this.far,
+      (far, i) => i >= this.foot ? 1 : Math.min(1, Math.max(0, (2.6 + 3.4 * size - far) / (2 * size))));
   }
   private static readonly made = new Map<string, TreeRoots>();
   static of(tree: GreatTree): TreeRoots {

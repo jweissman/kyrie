@@ -62,7 +62,7 @@ export class TitlePage {
         {page.told && <p className="title-told" data-id="refused" role="status">{page.told}</p>}
       </nav>}
       // The engine's rail (OpeningPages.rail): Options and the encyclopedia, marks at the corner, never rows.
-      rail={!over && page.rail?.length ? <nav className="title-rail" aria-label="The arenas, Options and the encyclopedia">
+      rail={!over && page.rail?.length ? <nav className="title-rail" aria-label="The great hall, Options and the encyclopedia">
         {page.rail.map(row => TitlePage.mark(app, row, item))}</nav> : undefined}
       over={<>{beat === 'ident' && <TitlePage.Skip skip={skip} />}
         <Toast.View app={app} /></>} />;

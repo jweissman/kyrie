@@ -4,8 +4,11 @@ import type { GreatTree, Place } from './tree-grown';
 // The trunk of a great tree to where it parts, and its great limbs as far as they go before they fork, no two of a
 // length: six low and wide, and four that climb over them. Whatever grows of it grows on from these.
 export class TreeLimbs {
+  // How great its limbs are. Those of a root that came down through a roof are as great as it is.
+  static size({ trunk, crown }: GreatTree): number { return crown[0] ? 1 : trunk / 9; }
   // put: at a place, out of which of those before it, going which way; it says which that one is.
-  static of({ trunk }: GreatTree, chance: Chance, put: (at: Place, from: number, toward: Place) => number): void {
+  static of(tree: GreatTree, chance: Chance, put: (at: Place, from: number, toward: Place) => number): void {
+    const { trunk } = tree, size = this.size(tree);
     let top = put([0, 0, 0], -1, [0, 0, 1]);
     for (let z = 0.6; z < 3; z += 0.6) { top = put([0, 0, z], top, [0, 0, 1]); }
     const first = chance.of('first');
@@ -18,7 +21,7 @@ export class TreeLimbs {
       for (let k = 0; k * 0.6 < long + trunk / 4; k++) {
         const t = turn + bend * k + 0.16 * Math.sin(k * 0.7 + i * 2);
         const way: Place = [Math.cos(t), Math.sin(t) * 0.92, lift * (high && k > 7 ? 0.25 : 1)];
-        x += way[0] * 0.6; y += way[1] * 0.6; z += way[2] * 0.6;
+        x += way[0] * 0.6 * size; y += way[1] * 0.6 * size; z += way[2] * 0.6 * size;
         last = put([x, y, z], last, way);
       }
     }

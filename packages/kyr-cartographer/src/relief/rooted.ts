@@ -32,7 +32,7 @@ export class Rooted {
     const [r, f] = [Math.min(wide / unit, left + across - from.left + about),
       Math.min(tall / unit, top + down - from.top + about)];
     for (const tree of shapes?.trees ?? []) {
-      const [x, y] = tree.at, far = Math.ceil(0.58 * Math.max(tree.crown[0], tree.crown[1]));
+      const [x, y] = tree.at, far = Math.ceil(Math.max(0.58 * Math.max(...tree.crown), 3 * tree.trunk));
       const l = Math.max(l0, Math.floor(x - far - from.left)), t = Math.max(t0, Math.floor(y - far - from.top));
       const w = Math.min(r, x + far - from.left) - l, h = Math.min(f, y + far - from.top) - t;
       if (w <= 0 || h <= 0) { continue; }
@@ -45,7 +45,7 @@ export class Rooted {
   private static under(over: Crown, x: number, y: number): number {
     return 1 - 0.36 * Math.min(1, Math.max(0, (1.06 - over.far(x - 1.6, y - 2.4)) * 5));
   }
-  static crowns({ shapes }: FloorPlan): Crown[] { return (shapes?.trees ?? []).map(tree => new Crown(tree)); }
+  static crowns({ shapes }: FloorPlan): Crown[] { return Crown.over(shapes?.trees).map(tree => new Crown(tree)); }
   static shade(crowns: readonly Crown[], x: number, y: number): number {
     return crowns.reduce((all, over) => all * this.under(over, x, y), 1);
   }
@@ -53,7 +53,7 @@ export class Rooted {
   // at its edge it is not kept off at all.
   static dappled(sheet: Sheet): Fallen[] {
     const { plan: { shapes }, from: { left, top, across, down } } = sheet, fine = 4;
-    return (shapes?.trees ?? []).map(tree => {
+    return Crown.over(shapes?.trees).map(tree => {
       // Each round is told from the foot of the tree, so that it stays when the plan about that grows.
       const { key, at: [ox, oy] } = tree, crown = new Crown(tree), chance = new Chance(`day ${key}`);
       const dark = new Field(across * fine, down * fine, 1), cell = 0.62;
@@ -92,7 +92,7 @@ export class Rooted {
     for (let s = 0; s < on.at.length; s++) { on.at[s] = limbs.high[s]! > 0 ? limbs.rgba[s * 4 + 3]! : 0; }
     const near = on.blurred(unit * 0.42), dark = on.blurred(unit * 0.22, 1), chance = new Chance(roots.tree.key);
     const { rgba, at: [ax, ay], of: { sheet } } = this, { earth } = Rooted, off = Math.round(unit * 0.32);
-    const over = new Crown(roots.tree);
+    const [over] = Crown.over([roots.tree]).map(tree => new Crown(tree));
     const lit = [0, 0, 0], [ox, oy] = roots.tree.at;
     for (let y = 0, s = 0; y < tall; y++) {
       this.read(y + ay);
@@ -102,7 +102,7 @@ export class Rooted {
         const p = ((y + ay) * sheet.wide + x + ax) * 4;
         const u = this.laid.left + x / unit, v = this.laid.top + y / unit;
         // All that is under the crown is in its shade, whatever stands there; it falls a little to the right and down.
-        const dim = Rooted.under(over, u, v);
+        const dim = over ? Rooted.under(over, u, v) : 1;
         for (let k = 0; k < 3; k++) { rgba[p + k] = rgba[p + k]! * dim; }
         if (soft < 0.02 && !solid && !leaf) { continue; }
         this.lit(x + ax, lit);

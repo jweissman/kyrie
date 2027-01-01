@@ -13,6 +13,9 @@ export class Crown {
     this.lobes = [0, 1, 2, 3].map(i => ({ at: (i + 0.8 * chance.of(`lobe ${i}`)) / 4 * 2 * Math.PI,
       high: 0.1 + 0.2 * chance.of(`lobe far ${i}`) }));
   }
+  // The trees that are open to the sky; of one that has no crown only the foot is on a floor, as a root's is that came
+  // down through the roof of it.
+  static over(trees: readonly GreatTree[] = []): readonly GreatTree[] { return trees.filter(({ crown }) => crown[0]); }
   // Toward a side, of one.
   reach(turn: number): number {
     const { waves, lobes } = this;

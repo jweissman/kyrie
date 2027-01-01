@@ -16,20 +16,27 @@ export class TheUndercroft {
   private static readonly rows = { x: [22, 34, 46, 58, 70, 82, 94], y: [23, 35, 53, 65] } as const;
   private static readonly mouths: readonly (readonly [at: Point, side: Side])[] = [[[28, 14], 3], [[88, 14], 3],
     [[28, 74], 1], [[88, 74], 1], [[13, 29], 2], [[13, 59], 2], [[103, 29], 0], [[103, 59], 0]];
+  // The roots of the tree overhead, come down through the roof below where it stands: the great one, and
+  // lesser about it.
+  private static readonly roots: readonly (readonly [at: Point, trunk: number])[] = [[[92.5, 44], 5.5], [[88, 29], 2.6],
+    [[88, 59], 2.8], [[76, 45], 1.8]];
   static of(key: string): Arena {
     const d = new ArenaDraft(key, this.size), { box, cut } = ArenaDraft, { at, side } = HallOfTheTree.near;
     const [x, y] = this.foot, down: Box = [x, y, at[2], at[3]];
     d.room('undercroft', box(...this.floor));
     d.room('head_of_the_stair', box(x - 4, y - 2, 11, 6), { floor: 1 });
     for (const px of this.rows.x) {
-      for (const py of this.rows.y) { d.pier(cut([px - 1.1, py - 1.1, 2.2, 2.2], 0.6)); }
+      for (const py of this.rows.y) {
+        if (this.roots.some(([[x, y], wide]) => Math.hypot(px - x, py - y) < wide + 4.5)) { continue; }
+        d.pier(cut([px - 1.1, py - 1.1, 2.2, 2.2], 0.6));
+      }
     }
     for (const [to, out] of this.mouths) { d.mouth(to, out, 6); }
     d.steps('up', ['head_of_the_stair', 'undercroft'], down, side);
     this.ground(d); this.rooms(d); this.stands(d);
     return { ...d.done({ kind: this.kind, name: 'Under the hall', start: [x + 7, y + 1],
       asks: 'One great floor of pillars, and a way in on every side: keep moving, and never with a wall behind you.' },
-    { theme: 'dusk', land: 'under', wall: 1.9, thick: 0.6, foot: 1.6 }), from: [x - at[0], y - at[1]] };
+    { theme: 'dusk', land: 'under', wall: 1.9, thick: 0.6, foot: 1.6, trees: this.roots.map(([at, trunk], i) => ({ key: `root ${i} ${key}`, at, trunk, crown: [0, 0] })) }), from: [x - at[0], y - at[1]] };
   }
   private static ground(d: ArenaDraft): void {
     const { box } = ArenaDraft, [l, t, w, h] = this.floor;
@@ -50,8 +57,8 @@ export class TheUndercroft {
   }
   private static stands(d: ArenaDraft): void {
     for (const x of [39, 75]) { for (const y of [28, 58]) { d.thing('greatfire', [x, y], { size: [2, 2] }); } }
-    for (const [x, y] of [[13, 43], [102, 43], [57, 14], [57, 73]] as const) { d.thing('brazier', [x, y]); }
-    for (const x of [51, 63, 75, 87]) { for (const y of [36, 51]) { d.thing('brazier', [x, y]); } }
+    for (const [x, y] of [[13, 43], [101, 36], [101, 53], [57, 14], [57, 73]] as const) { d.thing('brazier', [x, y]); }
+    for (const x of [51, 63, 75]) { for (const y of [36, 51]) { d.thing('brazier', [x, y]); } }
     for (const x of [41, 42, 43, 50, 51, 52]) { d.thing('barrel', [x, 4], { room: 'casks' }); }
     for (const x of [64, 68, 72]) { d.thing('tomb', [x, 5], { size: [2, 1], room: 'bones' }); }
     d.thing('table', [45, 80], { size: [4, 2], room: 'old_guardroom' });

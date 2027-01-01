@@ -62,7 +62,8 @@ export class ArenaUses {
       verb: 'Give it back', act: { does: 'gives back' } }; }
     return { title: `The ${of}'s crystal`, verb: 'Try its light', lines: says ? [says] : [], act: { does: 'become', thing: name, of } };
   }
-  private static way({ to, shut, told, up }: Way, { what, name }: Standing, { arenas, person }: Asking): Use | undefined {
+  private static way({ to, shut, told, up }: Way, { what, name }: Standing, asking: Asking): Use | undefined {
+    const { arenas, person } = asking;
     const title = told && { title: told.title };
     if (shut) { return { ...title, lines: [told?.says ?? 'It is barred.'] }; }
     if (!to) { return undefined; }

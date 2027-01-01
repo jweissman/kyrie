@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'bun:test';
-import { LooseThings, PlanGlass, PlanStops, Reach, Runs, type Box, type Point } from 'kyr-cartographer';
+import { LooseThings, Overhead, PlanGlass, PlanStops, Reach, Runs, type Box, type Point } from 'kyr-cartographer';
 import { ArenaSheets } from '../src/topology/arenas/arena-sheets';
 import { ArenaBook } from '../scripts/arenas/arena-book';
 import { ArenaTellings } from '../scripts/arenas/arena-told';
@@ -144,6 +144,15 @@ describe('the undercroft', () => {
       expect([mouths.length, mouths.filter(s => s.through ?? s.to ?? s.shut)]).toEqual([24, []]);
       expect(sheet.spawns.find(s => s.id === 'up')).toMatchObject({ up: true, to: { way: 'near_stair' } });
     }
+  });
+  it('has the roots of the tree through its roof, which stop a step and a bolt and have no crown over it', () => {
+    const { plan } = ArenaBook.all.laid('the-undercroft', 'one'), on = PlanStops.of(plan), { trees = [] } = plan.shapes ?? {};
+    expect(trees.length).toBeGreaterThan(2);
+    for (const { at: [x, y] } of trees) {
+      const s = Math.floor(y * on.fine) * on.wide + Math.floor(x * on.fine);
+      expect([on.step[s], on.bolt[s]]).toEqual([1, 1]);
+    }
+    expect(Overhead.of(plan)).toEqual([]);
   });
   it('is gone down to by a stair some ten squares from where a calling is taken', () => {
     const { crystals = [], spawns, plan } = ArenaBook.all.laid('hall-of-the-tree', 'one');

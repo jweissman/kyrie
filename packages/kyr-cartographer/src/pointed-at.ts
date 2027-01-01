@@ -10,6 +10,7 @@ import { Stones } from './relief/stones';
 import { Things } from './relief/things';
 import { DoorsAndStairs } from './relief/ways';
 import { Scan } from './scan';
+import { Crown } from './tree/crown';
 import { TreeRoots } from './tree/tree-roots';
 
 type Line = readonly Point[];
@@ -64,7 +65,7 @@ export class PointedAt {
   }
   // A great tree, told by its trunk where it stands and by all of its crown where that is not seen through.
   private trees(): Pointed[] {
-    const trees = this.plan.shapes?.trees ?? [], { unit } = PointedAt;
+    const trees = Crown.over(this.plan.shapes?.trees), { unit } = PointedAt;
     return Overhead.trees(this.plan).map(({ of, crown }, i): Pointed => {
       const { at: [x, y], trunk } = trees[i]!, half = trunk * TreeRoots.wide;
       const { on, wide, corner } = TreeRoots.of(trees[i]!).seen(unit);

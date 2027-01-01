@@ -2,6 +2,7 @@ import { Outline } from './outline';
 import type { Box, FloorPlan, Point } from './plan-types';
 import type { Picture } from './relief/plan-relief';
 import { Spanned } from './relief/spanned';
+import { Crown } from './tree/crown';
 import { Leaves } from './tree/leaves';
 import { Limbs } from './tree/limbs';
 import { TreeGrown, type GreatTree } from './tree/tree-grown';
@@ -36,7 +37,7 @@ export class Overhead {
     return Spanned.picture(plan, span, unit);
   }
   static trees(plan: FloorPlan): (Over & { layers: readonly OverLayer[] })[] {
-    return (plan.shapes?.trees ?? []).map(tree => ({ of: this.name(tree), layers: this.layers,
+    return Crown.over(plan.shapes?.trees).map(tree => ({ of: this.name(tree), layers: this.layers,
       beneath: this.outline(tree, 0, 0.45), crown: this.outline(tree, Limbs.lift, 0.8) }));
   }
   // The line about every twig of it, so far about each; lift: how far up the page each is for its height.
@@ -57,7 +58,7 @@ export class Overhead {
   static picture(plan: FloorPlan, layer: OverLayer, unit: number, box: Box): Picture {
     const [left, top, across, down] = box, wide = across * unit, tall = down * unit;
     const rgba = new Uint8ClampedArray(wide * tall * 4);
-    for (const tree of plan.shapes?.trees ?? []) {
+    for (const tree of Crown.over(plan.shapes?.trees)) {
       const [x, y] = tree.at, [w, h] = tree.crown;
       if (x + w < left || y + h < top || x - w > left + across || y - h > top + down) { continue; }
       const grown = TreeGrown.of(tree), laid = { wide, tall, unit, left, top };
