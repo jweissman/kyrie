@@ -12,15 +12,16 @@ import { Both } from '../support/arena-both';
 // and the card are asked for is kept.
 describe('what stands loose in an arena', () => {
   const was = { Image: globalThis.Image, bitmap: globalThis.createImageBitmap, document: globalThis.document,
-    css: globalThis.getComputedStyle }, drawn: unknown[] = [];
+    css: globalThis.getComputedStyle, fetch: globalThis.fetch, location: globalThis.location }, drawn: unknown[] = [];
   beforeAll(() => {
     const canvas = { getContext: () => Both.any({ drawImage: (p: unknown) => { drawn.push(p); } }) };
-    Object.assign(globalThis, { Image: class { decode = async () => Promise.resolve(); },
+    Object.assign(globalThis, { Image: class { decode = async () => Promise.resolve(); }, location: { protocol: 'http:' },
+      fetch: async (src: string) => Promise.resolve({ ok: true, blob: async () => Promise.resolve({ src }) }),
       createImageBitmap: (image: { src: string }) => Promise.resolve({ of: image.src, width: 4, height: 8 }),
       document: { createElement: () => canvas }, getComputedStyle: () => ({ getPropertyValue: () => '' }) });
   });
   afterAll(() => { Object.assign(globalThis, { Image: was.Image, createImageBitmap: was.bitmap, document: was.document,
-    getComputedStyle: was.css }); });
+    getComputedStyle: was.css, fetch: was.fetch, location: was.location }); });
   test('is a crystal on its stand, its light over it where it is awake, and all of it for either painter', async () => {
     const things = await Both.things(), keys = things.map(t => t.key);
     expect(keys).toEqual(['barrel', 'spire', 'spire-lit', 'fan']);

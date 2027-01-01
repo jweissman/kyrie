@@ -8,9 +8,11 @@ interface Held { picture: Picture; bytes: number; since: number; used: number }
 
 // ceiling: how many bytes of picture may be held, the smallest size and what is in view apart. painter: whoever draws
 // them. room: whether a picture may be handed to them in this frame, asked by every layer, and answered yes to one of
-// them. path, tiles: of a layer of the picture, where it is kept, and the tiles there are of it.
+// them. wait: until the page has had its turn, as the smallest size is made ready. path, tiles: of a layer of the
+// picture, where it is kept, and the tiles there are of it.
 interface Tiled {
-  ceiling: number; painter: ArenaPainter; wake(): void; room(): boolean; path?: string; tiles?: readonly string[];
+  ceiling: number; painter: ArenaPainter; wake(): void; room(): boolean; wait(): Promise<unknown>;
+  path?: string; tiles?: readonly string[];
 }
 
 // An arena's picture, kept in tiles at a few sizes and told of as a lens sees them. The smallest size is held whole, so
@@ -46,10 +48,16 @@ export class ArenaTiles {
   // The smallest size, all of it.
   async ready(): Promise<void> {
     const [least] = this.arena.picture.units, [left, top, wide, tall] = this.arena.box;
-    await Promise.all(this.within(least!, [left, top, left + wide, top + tall]).map(async t => this.fetched(t)));
+    const all = this.within(least!, [left, top, left + wide, top + tall]), { together, asked } = ArenaTiles;
+    const coming: Promise<unknown>[] = [];
+    for (let i = 0; i < all.length; i += asked) {
+      coming.push(Promise.all(all.slice(i, i + asked).map(async t => this.fetched(t))));
+      await this.how.wait();
+    }
+    await Promise.all(coming);
     while (this.come.length && !this.over) {
-      for (let i = 0; i < ArenaTiles.together; i++) { this.took(performance.now()); }
-      await new Promise(done => { setTimeout(done); });
+      for (let i = 0; i < together; i++) { this.took(performance.now()); }
+      await this.how.wait();
     }
   }
   // The smallest size of an arena that may be come to next, asked for so that it is there when it is wanted.
@@ -94,7 +102,7 @@ export class ArenaTiles {
   private async fetched({ at }: Tile): Promise<void> {
     this.coming.add(at);
     try {
-      const image = await this.picture(`made/${this.path}/${at}.webp`);
+      const image = await ArenaTiles.unpacked(`made/${this.path}/${at}.webp`, this.how.painter);
       if (!this.over) { this.come.push({ at, image }); }
     } catch {
       // One that does not come leaves the size below it in view, and is asked for twice more.
@@ -104,9 +112,9 @@ export class ArenaTiles {
     if (!this.over) { this.ask(); this.how.wake(); }
   }
   // A bitmap is made of the file itself, out of the page's way: made of an image, it is the page that copies it.
-  private async picture(from: string): Promise<HTMLImageElement | ImageBitmap> {
+  static async unpacked(from: string, by: ArenaPainter): Promise<HTMLImageElement | ImageBitmap> {
     // A page opened from the disk may not fetch.
-    if (this.how.painter.bitmaps && location.protocol !== 'file:') {
+    if (by.bitmaps && location.protocol !== 'file:') {
       const file = await fetch(from);
       if (!file.ok) { throw new Error(`There is no ${from}.`); }
       return createImageBitmap(await file.blob(), { premultiplyAlpha: 'premultiply' });

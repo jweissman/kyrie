@@ -1,4 +1,5 @@
 import type { Point, Pointed } from 'kyr-cartographer';
+import { ArenaAside, type Shown } from './arena-aside';
 import { ArenaCanvas } from './arena-canvas';
 import { ArenaFrames } from './arena-frames';
 import { ArenaLens } from './arena-lens';
@@ -10,9 +11,6 @@ import type { ArenaPlay } from './arena-play';
 import { ArenaRests } from './arena-rests';
 import { ArenaStanding } from './arena-standing';
 import { ArenaTiles } from './arena-tiles';
-
-// An arena as it is shown: its tiles, what hangs over them, and all that stands there.
-interface Shown { tiles: ArenaTiles; over: ArenaOver; standing: ArenaStanding }
 
 // An arena on the page. What is to be seen of it in each frame is told to its painter in plain values. It is drawn only
 // while something of it changes.
@@ -37,7 +35,11 @@ export class ArenaView {
   // How many times its own size the picture is drawn at the nearest, and does not yet look soft.
   private static readonly enlarged = 1.6;
   // How many bytes of picture are held at the most: less on a phone, which has less to give.
-  private static ceiling(): number { return (matchMedia('(pointer: coarse)').matches ? 48 : 96) * 2 ** 20; }
+  private readonly small = matchMedia('(pointer: coarse)').matches;
+  private get ceiling(): number { return (this.small ? 48 : 96) * 2 ** 20; }
+  private readonly aside = new ArenaAside({ made: this.made.bind(this), next: this.next.bind(this),
+    still: this.resting.bind(this),
+    told: this.toldAside.bind(this) });
   // moved: told on every frame in which the view, or anything there, moves. painters: whoever draws it, and who does if
   // they cannot.
   constructor(readonly box: HTMLElement, private readonly moved: () => void,
@@ -70,45 +72,73 @@ export class ArenaView {
     this.lens.of(arena.box, this.page.size);
     this.lens.glide(play.walk.at, this.near, once ? 1 : ArenaView.coming);
     this.wake();
-    const { painters, page } = this;
-    setTimeout(() => void painters.ready({ arena, canvas: page.dots }, this.resting.bind(this)), ArenaView.coming);
+    setTimeout(() => void this.inTurn(async () => this.readied(play)), ArenaView.coming);
   }
+  // What the best painter needs is made while the plain one draws, unless the arena has been left since; and not on a
+  // phone, which has less to hold it in. spare: it is, in time that nobody waits for.
+  private spare = false;
+  private async readied(play: ArenaPlay): Promise<void> {
+    const { painters, page, aside } = this;
+    this.spare = true;
+    try {
+      await painters.ready({ arena: play.arena, canvas: page.dots }, this.resting.bind(this));
+      const best = this.small || painters.now.ahead ? undefined : painters.other();
+      if (best && this.shown?.standing.play === play) { await aside.make(play, best); }
+    } finally { this.spare = false; }
+  }
+  // The page's next frame, whether or not it has anything to draw in it.
+  private async next(): Promise<void> { await new Promise(done => { requestAnimationFrame(done); }); }
   // How evenly it is drawn told of, or no longer.
   measured(): void { this.frames.turned(); this.wake(); }
-  // Until the page has nothing to draw, or has gone on drawing for a second: there is always a rat about somewhere.
+  // Until whoever walks here has stood for half a second, and the view with them. The card does nothing else while it
+  // finishes a program, and the page stands with it for a tenth of a second up to a whole one: nobody feels it who has
+  // their hand still, and nobody should who has not (OR-14214).
   private async resting(): Promise<void> {
-    for (let i = 0; i < 20 && (this.last || !i); i++) { await new Promise(done => { setTimeout(done, 50); }); }
+    do { await new Promise(done => { setTimeout(done, this.unhurried ? 100 : 20); }); }
+    while (this.unhurried && performance.now() - this.stirred < 500);
   }
+  private get unhurried(): boolean { return this.spare && this.waiting < 2; }
+  // When whoever walks here last went anywhere, or the view did.
+  private stirred = 0;
   // Every effect put on, or off again, in place: another painter has the floor (ArenaPainters), once all that it needs
   // is ready. Until then the picture goes on as it was.
   turned(): void { void this.inTurn(this.turn.bind(this)); }
   private async turn(): Promise<void> {
-    const { painters, shown } = this;
-    const by = painters.other(), next = by && shown && await this.made(shown.standing.play, by);
+    const { painters, shown, aside } = this, by = painters.other(), play = shown?.standing.play;
+    // One that fails out of sight fails again as it is asked to draw, and is done without from then on.
+    const next = by && play && await aside.taken(play, by).catch(() => undefined);
     painters.turned(by);
     if (next) { this.put(next); }
     this.wake();
   }
   // One arena made ready at a time, and by one painter.
   private turns: Promise<unknown> = Promise.resolve();
+  private waiting = 0;
   private async inTurn(work: () => Promise<void>): Promise<void> {
-    const done = this.turns.then(work);
+    this.waiting++;
+    const done = this.turns.then(work).finally(() => { this.waiting--; });
     this.turns = done.catch(() => undefined);
     return done;
   }
   // Made ready for the painter there is, and then put in the place of what was shown.
   private async set(play: ArenaPlay): Promise<void> { this.put(await this.made(play, this.painters.now)); }
-  private async made(play: ArenaPlay, painter: ArenaPainter): Promise<Shown> {
-    const { lens } = this, how = { ceiling: ArenaView.ceiling(), painter, wake: this.wake.bind(this),
+  private async made(play: ArenaPlay, painter: ArenaPainter,
+    wait: () => Promise<unknown> = ArenaView.soon): Promise<Shown> {
+    const { lens } = this, how = { ceiling: this.ceiling, painter, wait, wake: this.wake.bind(this),
       room: this.roomed.bind(this) };
-    const next = { tiles: new ArenaTiles(play.arena, how), over: new ArenaOver(play.arena, how),
+    const next = { by: painter, tiles: new ArenaTiles(play.arena, how), over: new ArenaOver(play.arena, how),
       standing: new ArenaStanding(play, lens, painter, how.wake) };
     await Promise.all([next.tiles.ready(), next.over.ready(), painter.ahead?.({ arena: play.arena,
-      canvas: this.page.dots }, async () => new Promise(done => { setTimeout(done, 4); }))]);
+      canvas: this.page.dots }, ArenaView.soon)]);
     return next;
   }
+  private static async soon(this: void): Promise<void> { await new Promise(done => { setTimeout(done, 4); }); }
   private put(next: Shown): void {
-    for (const part of [this.shown?.tiles, this.shown?.over, this.shown?.standing]) { part?.drop(); }
+    const { shown, aside, small } = this;
+    // What the best painter shows is kept while the plain one has the same arena again.
+    if (shown?.by.ahead && !small && shown.by !== next.by && shown.standing.play === next.standing.play) {
+      aside.put(shown);
+    } else if (shown) { ArenaAside.let(shown); }
     this.shown = next;
     this.wake();
   }
@@ -145,6 +175,7 @@ export class ArenaView {
     const moved = lens.step(ms);
     if (moved || lives) { this.moved(); }
     lens.resting = !moved && !acting && !lens.moving;
+    if (!lens.resting) { this.stirred = now; }
     const more = this.painted(now, ms, shown);
     // Once they stand and the view has come to them, it is the hand's again.
     if (lens.follow && !acting && !moved) { lens.follow = undefined; }
@@ -166,6 +197,11 @@ export class ArenaView {
     if (wants !== undefined) { return wants || more; }
     void this.inTurn(async () => this.set(shown.standing.play));
     return true;
+  }
+  // For whoever is not seen, and has a picture to a frame of their own.
+  private toldAside(shown: Shown): { frame: Frame; more: boolean } {
+    this.room = true;
+    return this.told(performance.now(), 16, shown);
   }
   private told(now: number, ms: number, { tiles, over, standing }: Shown): { frame: Frame; more: boolean } {
     const { lens, still, page: { points, size, dots }, at: outlined } = this, { play } = standing;
