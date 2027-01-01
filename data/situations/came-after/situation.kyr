@@ -11,7 +11,7 @@ Module came_after "Somebody came after you" {
   Initially Assert dying(boy, lies).
 
   Relation gone(group) private. Relation stayed(group) private. Relation borne(group) private. Relation lit(group) private. Relation alone(group) private.
-  Relation told(group) private. Relation truly(group) private. Relation denied(group) private. Relation fetched(group) private. Relation foundOut(group) private.
+  Relation told(group) private. Relation truly(group) private. Relation plainly(group) private. Relation denied(group) private. Relation fetched(group) private. Relation foundOut(group) private.
   Measure goneAt(group) private.
   Query to_be_had(g: group) means able(g) and not asleep(g) and not hostile(g, party).
 
@@ -62,11 +62,17 @@ Module came_after "Somebody came after you" {
     Says "'He said that he would not be long,' says {neighbour}.".
     On discuss { Assert knows(actor, supper). }
   }
-  Topic says_truly with neighbour "Say that he went down after the silver" answering about when true {
+  // That he is dead is in each of the answers but the last: what he went for, where he said it; or the kind lie; or the
+  // plain fact, of a company that let him die with nothing asked.
+  Topic says_truly with neighbour "Say that he died looking for silver" answering about when knows(actor, wish) {
     Says "'For silver,' says {neighbour} at last, and sits down. 'Another would have made it prettier.'".
     On discuss { Assert told(neighbour). Assert truly(neighbour). }
   }
-  Topic says_kindly with neighbour "Say that he went down to see that you were safe" answering about when true {
+  Topic says_plainly with neighbour "Say that he died under the church" answering about when not knows(actor, wish) {
+    Says "{neighbour} takes his plate down from the shelf, and does not know where to put it.".
+    On discuss { Assert told(neighbour). Assert plainly(neighbour). }
+  }
+  Topic says_kindly with neighbour "Say that he died looking for you" answering about when true {
     Says "'That is like him,' says {neighbour} at last. 'That is very like him.'".
     On discuss { Assert told(neighbour). }
   }
@@ -74,18 +80,36 @@ Module came_after "Somebody came after you" {
     Says "'He will be at the mill, then,' says {neighbour}, and looks past you at the church.".
     On discuss { Assert denied(actor). }
   }
-  // Who was with him is asked, and is answered by what the company did.
-  Rule heard_stayed heard near neighbour when told(neighbour) and stayed(party) and together(neighbour, party) once says "'He would,' says {neighbour}, when you say that you were by him, and that he talked about {unfinished}." { Increase standingWith(neighbour, party) by 2. }
-  Rule heard_carried heard near neighbour when told(neighbour) and borne(party) and together(neighbour, party) once says "'He never liked a shut door,' says {neighbour}, when you say that you carried him as far as the air." { Increase standingWith(neighbour, party) by 2. }
-  Rule heard_lit heard near neighbour when told(neighbour) and lit(party) and together(neighbour, party) once says "'Was anybody with him?' says {neighbour}, and you say that he had a light." { }
-  Rule heard_alone heard near neighbour when told(neighbour) and alone(party) and together(neighbour, party) once says "'Was he alone?' says {neighbour}, and you have no good answer." { }
+  // Who was with him is asked, and it is the company that says: what it did, or a kind word in its place. Nothing of it
+  // is told for the company (OR-14235).
+  Topic who_with with neighbour "{neighbour} asks after {boy}'s end" when addressed(neighbour, actor) and told(neighbour) once {
+    Says "'Was anybody with him?' says {neighbour}.".
+  }
+  Topic was_by with neighbour "Say that you were by him, and that he talked" answering who_with when stayed(actor) {
+    Says "'About {unfinished},' says {neighbour}. 'He would.'".
+    On discuss { Increase standingWith(neighbour, actor) by 2. }
+  }
+  Topic was_borne with neighbour "Say that you carried him up to the air" answering who_with when borne(actor) {
+    Says "'He never liked a shut door,' says {neighbour}.".
+    On discuss { Increase standingWith(neighbour, actor) by 2. }
+  }
+  Topic was_lit with neighbour "Say that you left him a light" answering who_with when lit(actor) {
+    Says "'That was my lantern,' says {neighbour}. 'I said that he would want it.'".
+  }
+  Topic was_alone with neighbour "Say that nobody was" answering who_with when alone(actor) {
+    Says "'Then he called,' says {neighbour}, 'and nobody came.'".
+  }
+  Topic was_quick with neighbour "Say that it was quick" answering who_with when true {
+    Says "'Then he did not lie there and think of his supper,' says {neighbour}.".
+  }
 
   // ── What is cut in the floor ───────────────────────────────────────────────────────────────────────────────────
   // Brought up the night after it is told, or found by whoever kept his supper, two days on, where it never was.
   Rule brought_up when told(neighbour) and dark() and not fetched(boy) and not at(party, home) and not at(party, floor) { Assert fetched(boy). }
   Rule found_out when gone(boy) and goneAt(boy) > 0 and watch(clock) >= goneAt(boy) + 288 and not told(neighbour) and not fetched(boy) and able(neighbour) and dark() and not at(party, home) and not at(party, floor) { Assert fetched(boy). Assert foundOut(neighbour). }
   Observe cut_truly at floor as fixture when fetched(boy) and truly(neighbour) "A new name is cut in the floor: {boy}. Somebody has laid a silver spoon on it, and nobody has taken it.".
-  Observe cut_kindly at floor as fixture when fetched(boy) and told(neighbour) and not truly(neighbour) "A new name is cut in the floor: {boy}, who went down to see that others were safe.".
+  Observe cut_kindly at floor as fixture when fetched(boy) and told(neighbour) and not truly(neighbour) and not plainly(neighbour) "A new name is cut in the floor: {boy}, who went down to see that others were safe.".
+  Observe cut_plainly at floor as fixture when fetched(boy) and plainly(neighbour) "A new name is cut in the floor: {boy}. Somebody has set a plate on it, turned over.".
   Observe cut_alone at floor as fixture when fetched(boy) and foundOut(neighbour) "A new name is cut in the floor: {boy}. The dust round it is gone, where somebody kneels.".
   Rule blames heard near neighbour when foundOut(neighbour) and together(neighbour, party) and to_be_had(neighbour) once says "'I went down for him myself,' says {neighbour}. 'There was dust on everything, but not where you had walked.'" said by neighbour { If standingWith(neighbour, party) > 0, Decrease standingWith(neighbour, party) by 1. }
   Goal false.
