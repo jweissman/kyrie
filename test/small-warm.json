@@ -145,6 +145,7 @@
     "test/small/arcane-schools.test.ts": 500,
     "test/small/area-names-you.test.ts": 94,
     "test/small/arena-aside.test.ts": 21,
+    "test/small/arena-boxes.test.ts": 623,
     "test/small/arena-lens.test.ts": 5,
     "test/small/arena-named.test.ts": 1,
     "test/small/arena-painters.test.ts": 1,
