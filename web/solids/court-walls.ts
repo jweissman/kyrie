@@ -70,7 +70,7 @@ export class CourtWalls {
   private south(): void {
     const { of, masonry } = this, { dressed } = CourtWalls, { from, to, mouth: { x }, gate } = court;
     const { at, half, high } = gate;
-    for (const [a, b] of [[from, x - half], [x + half, to]] as const) {
+    for (const [a, b] of [[from, x - half], [x + half + 0.42, to]] as const) {
       masonry.wall([a, b], [at, 0], [high / 2, high / 2], dressed);
       masonry.core([a, b], [0, high], at - 0.2);
       masonry.row(a, b, [1.3, 2], (c, d) => {
