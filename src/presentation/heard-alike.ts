@@ -11,8 +11,12 @@ type Heard = { key: string; before: string; after: string; room: string };
 // (DeepSounds writes a sound for each band and each way to it), and so do two quiet ways. Joined as the lines are told
 // and never in the world, where each is its own; known by the words its author wrote, the same but for the one room
 // they name, never by the sentences compared. Only a room said after a preposition is joined, whose verb is not the
-// rooms' ("Something is moving in the crypt and the well-room"); and by "or" where the sentence denies ("No sound
+// rooms' ("You hear breathing in the crypt and the well-room"); and by "or" where the sentence denies ("No sound
 // comes from the crypt or the well-room").
+// One being is never told of in two rooms: where the words are of one ("Someone is in the oubliette, and has stopped to
+// listen."), what is heard in the first room is told whole, and who or what is in each other after it by itself
+// ("Someone else is in the mill yard."). Captain Morrow in the yard and his rider in the pit had been one somebody in
+// both (OR-14391).
 export class HeardAlike {
   private static readonly prepositions: ReadonlySet<string> = new Set(['in', 'from', 'of', 'to', 'into', 'at', 'on',
     'beyond', 'behind', 'under', 'inside', 'toward']);
@@ -35,9 +39,22 @@ export class HeardAlike {
     const ids = new Map(observed.map(o => [FictionalTime.prose(o.text), o.id]));
     return this.joined(texts.map(text => ({ id: ids.get(text) ?? '', text })), defs).map(l => l.text);
   }
-  private static said({ before, after }: Heard, rooms: string[]): string {
+  private static readonly being = /\b(some(one|body|thing)|a hoof|a large body)\b/i;
+  private static said(heard: Heard, rooms: string[]): string {
+    const { before, after } = heard;
+    if (this.being.test(`${before}${after}`)) { return this.apart(heard, rooms); }
     const words = (Sentences.split(before).at(-1) ?? '').toLowerCase().split(' ');
     return `${before}${Words.listed(rooms, words.some(w => this.denies.has(w)) ? 'or' : 'and')}${after}`;
+  }
+  // The first room's whole, and the others' as far as the room: "Someone else is in the yard.", "Cold air comes out of
+  // the crypt too.", and where the room leads, a preposition alone before it, "From the crypt comes the same.".
+  private static apart({ before, after }: Heard, [first, ...others]: string[]): string {
+    const whole = `${before}${first}${after}`, other = before.replace(/^Some(one|body|thing)\b/, '$& else');
+    if (!others.length) { return whole; }
+    const leads = before.split(' ').length === 2;
+    const rest = other !== before ? others.map(r => `${other}${r}.`).join(' ')
+      : `${before}${Words.listed(others, 'and')}${leads ? ' comes the same' : ' too'}.`;
+    return `${whole} ${rest}`;
   }
   // A sound that names one room and nothing else, after a preposition, parted there; the room as the company names it.
   private static heard(line: Line, defs: ReadonlyMap<string, Observation>): Heard | undefined {
