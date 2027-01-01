@@ -13,16 +13,18 @@ describe('the arenas kept for the site', () => {
   beforeAll(async () => {
     root = await mkdtemp(join(tmpdir(), 'kyrie-kept-'));
     await put('packages/kyr-cartographer/src/relief/walls.ts', 'one');
-    await put('src/topology/arenas/great-hall.ts', 'two');
+    await put('src/topology/arenas/arena-sheets.ts', 'two');
     await put('scripts/arenas/arena-tiles.ts', 'three');
   });
   afterAll(() => rm(root, { recursive: true, force: true }));
-  test('are known by all the code that draws them, and by nothing else', async () => {
-    const first = await ArenasKept.digest(root);
-    await put('src/topology/arenas/notes.txt', 'nothing that draws');
-    expect(await ArenasKept.digest(root)).toBe(first);
+  test('are known by what each is and by the code that draws it, and not by another of them', async () => {
+    const told = { start: [1, 2] }, first = await ArenasKept.digest(told, root);
+    await put('src/topology/arenas/another-hall.ts', 'another');
+    await put('scripts/arenas/notes.txt', 'nothing that draws');
+    expect(await ArenasKept.digest({ start: [1, 2] }, root)).toBe(first);
+    expect(await ArenasKept.digest({ start: [1, 3] }, root)).not.toBe(first);
     await put('packages/kyr-cartographer/src/relief/walls.ts', 'one, thicker');
-    expect(await ArenasKept.digest(root)).not.toBe(first);
+    expect(await ArenasKept.digest(told, root)).not.toBe(first);
   });
   test('are arenas that there are', () => {
     const { shown } = ArenasKept;
