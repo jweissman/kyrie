@@ -87,6 +87,17 @@ export class HallRules {
     this.effect(actor, { kind: 'damage', target: 'enemy', damageType: 'fire', amount, triggers: false }, on,
       { when: `${ability}:fire:${when}`, level, of: act });
   }
+  // Whether what an ability does is fire.
+  burning(ability: string): boolean {
+    return this.act(ability).effects.some(e => e.kind === 'damage' && e.damageType === 'fire');
+  }
+  // What Shatter does to what is of crystal, by the books: a die of six for each level, to ten.
+  cracks(actor: Fighter, on: Fighter, { when, level, force = 1 }: { when: string; level: number;
+  force?: number }): void {
+    const of = this.act('shatter'), effect: Effect = { kind: 'damage', target: 'enemy', damageType: 'sonic', triggers: false,
+      amount: { kind: 'deem', expression: 'roll(cappedLevel(10), 6)' } };
+    this.effect(actor, Shots.part(effect, Math.round(1 / force), 1), on, { when: `shatter:${when}`, level, of });
+  }
   // Fire that has come to somebody from another who burns: they save, as the rules have them do who are harmed by fire,
   // or burn; and whoever fire does nothing to does not.
   kindles(actor: Fighter, on: Fighter, when: string): void {

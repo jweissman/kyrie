@@ -41,6 +41,10 @@ export class HallFilm {
     ball: { goes: 0, foes: this.crowds, slow: 0.3, across: 21 },
     reaction: { goes: 0, foes: this.sides, lasts: 2.6 }, ward: { goes: 0, foes: this.near, lasts: 2.5 },
     area: { goes: 0, foes: this.sides, across: 12, lasts: 2.8 }, cone: { goes: 0, foes: this.sides, lasts: 2.6 },
+    ray: { goes: 0, foes: HallFilm.ahead, slow: 0.5, across: 13, lasts: 3 },
+    grease: { goes: 0, foes: HallFilm.ahead, across: 13, lasts: 3.4 },
+    shatter: { goes: 0, foes: HallFilm.ahead, slow: 0.3, across: 13 },
+    ice_storm: { goes: 0, foes: HallFilm.crowds, slow: 0.3, across: 21, lasts: 3.4 },
     signature: { goes: 2.4, foes: [...this.ahead, ...this.crowds], slow: 0.5, signs: 0.3, across: 12 },
   };
   private readonly fight: HallFight;
@@ -52,7 +56,7 @@ export class HallFilm {
     for (let n = 1; n < level; n++) { self.rises(); }
     for (const one of [spell, of.beside]) { if (one && one !== 'magic_missile') { self.learns(one); } }
     const shows = spell ? HallLessons.family(spell) : slot;
-    const scene = HallFilm.scenes[shows] ?? { goes: 0, foes: HallFilm.sides };
+    const scene = HallFilm.scenes[spell ?? ''] ?? HallFilm.scenes[shows] ?? { goes: 0, foes: HallFilm.sides };
     // What is done to a ward is seen where there are some on either side.
     this.scene = scene.foes === HallFilm.near && grafts.length ? { ...scene, foes: HallFilm.sides } : scene;
     const { foes: all, slow = 1 } = this.scene, foes = all.map(([x, y], n): Body => {

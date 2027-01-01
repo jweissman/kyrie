@@ -1,4 +1,4 @@
-import type { Body, Ground, Happening, Place } from './hall-types';
+import type { Body, Ground, Happening, Place, SpellId } from './hall-types';
 
 // When a spell comes to somebody: a word of its own for this casting, with how much of its force, from where, and
 // how many squares it throws them back, besides what the blow itself does.
@@ -9,12 +9,17 @@ export interface Falls { when: string; force?: number; from?: Place; back?: numb
 // what the rules say of whoever is in a web as it burns; fire: that there is fire at a place, so far about it. casters:
 // from where a spell goes off, which is whoever plays, and any double of theirs. self: of a spell on whoever plays.
 // sees: how far whoever plays sees, across and down. level: of whoever plays. gives: to have a foe's own blow fall on
-// one of them, whoever struck it among them. alight: whether one burns.
+// one of them, whoever struck it among them. alight: whether one burns. throws: one is thrown that way, so many
+// squares, whether it is harmed or not. cold: how deep the cold is in one, three being frozen; chills: it is so much
+// deeper; cracks: one that is frozen is broken.
 export interface Around { ground: Ground; player: Body; way(): Place; back(): Place; foes(): readonly Body[];
-  say(what: Happening): void; falls(ability: string, on: Body, how: Falls): void; ignites(on: Body, when: string): void;
+  say(what: Happening): void; falls(ability: string, on: Body, how: Falls): void;
+  ignites(on: Body, when: string, of?: SpellId): void;
   fire(at: Place, far: number): void; casters(): readonly Place[];
   self(ability: string, when: string): void; sees(): Place; level(): number;
-  gives(by: Body, on: Body, how: Falls): void; alight(foe: Body): boolean }
+  gives(by: Body, on: Body, how: Falls): void; alight(foe: Body): boolean;
+  throws(on: Body, way: Place, squares: number): void;
+  cold(on: Body): number; chills(on: Body, by: number): void; cracks(on: Body, how: Falls): void }
 // A spell that stands in a slot, and does what it does by itself. pace: how long it rests, as a part of what it would:
 // one in the first slot goes off far oftener. burns: fire has come to a place, so far about it.
 // ends: it stands there no more. again: it goes off now, however lately it did.
