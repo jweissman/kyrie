@@ -1,18 +1,20 @@
 import type { Effect, Point } from '../effect-types';
 import { EffectPlan } from '../effect-plan';
-import { bodies } from './fire-body';
+import { bodies, slabs } from './fire-body';
 import type { Piece, Pieces } from './piece';
 
 // A ball of fire, from the hand that gathers it to the last ember (DR-717). Everything of it is a function of its name
 // and how long since, in seconds, and it lasts as long as it has something to leave.
-export interface Thrown { key: string; from: Point; up: number; to: Point; far: number }
+// from, up: where it leaves the hand; held: where the hand has it before that, by how far through the gathering it is.
+export interface Thrown { key: string; from: Point; up: number; to: Point; far: number;
+  held?: (part: number) => { at: Point; up: number } }
 export interface Shown extends Pieces { lights: readonly Effect[] }
 interface Flung { at: Point; up: number; was: Point; wasUp: number; heat: number }
 
 export class Fireball {
   // How long it is gathered; how many squares a second it goes; how long its fire, its smoke, its embers and its
   // scorch are seen.
-  static readonly times = { gathers: 0.62, pace: 21, burns: 2.3, embers: 4.2, scorch: 7 } as const;
+  static readonly times = { gathers: 0.62, pace: 21, burns: 4.4, embers: 4.2, scorch: 7 } as const;
   private static readonly weight = 11;
   static lands({ from, to }: Thrown): number {
     const { gathers, pace } = Fireball.times;
@@ -31,8 +33,8 @@ export class Fireball {
     return { key, at, substance: 'light of fire', shape: 'none', size: 1, reach, bright };
   }
   // Sparks are drawn in to the hand, each on a turn of its own, and a coal is kindled there.
-  private static gathered({ key, from, up }: Thrown, u: number): Shown {
-    const over: Piece[] = [], grown = Fireball.soft(u);
+  private static gathered({ key, held, ...one }: Thrown, u: number): Shown {
+    const { at: from, up } = held?.(u) ?? { at: one.from, up: one.up }, over: Piece[] = [], grown = Fireball.soft(u);
     for (let i = 0; i < 16; i++) {
       const own = Fireball.part(`${key}/draws/${i}`), from_ = own * 0.62, v = (u - from_) / 0.38;
       if (v <= 0 || v >= 1) { continue; }
@@ -103,10 +105,10 @@ export class Fireball {
     // The air that it drives out along the floor, ahead of itself, thinner the further.
     if (t < 0.5) {
       const u = t / 0.5, out = far * (0.3 + 1.35 * (1 - (1 - u) ** 2.4));
-      under.push({ of: 'fireFloor', at: to, box: [-out * 1.4, -out * 1.4, out * 1.4, out * 1.4], form: [1, out, u, 0.75 * (1 - u) ** 1.4],
+      under.push({ of: 'fireFloor', at: to, box: [-out * 1.4, -out * 1.4, out * 1.4, out * 1.4], form: [1, out, u, 1.25 * (1 - u) ** 1.3],
         turned: [0.9 * (1 - u) ** 2, 0, 0, 0], self: [b, a, t, Math.min(1, t / 0.05)] });
     }
-    if (t < burns) { among.push(Fireball.burst(key, to, far, t)); }
+    if (t < burns) { among.push(...Fireball.burst(key, to, far, t)); }
     Fireball.lasts(key, to, far, t, among);
     for (let i = 0; i < 64; i++) {
       const own = `${key}/flung/${i}`, long = 0.55 + 1.5 * Fireball.part(`${own}/long`) ** 2, big = i < 12;
@@ -132,34 +134,61 @@ export class Fireball {
     return u <= 0 || u >= 1 ? [] : [0, 1, 2].map((i): Piece => {
       const own = `${key}/${i}`, [a, b] = Fireball.own(own), strong = Math.min(1, u * 7) * (1 - Fireball.soft((u - 0.35) / 0.65));
       const R = tall * (0.2 + 0.08 * (a / 64)), high = tall * (1.1 - 0.2 * i) * (0.3 + 0.7 * strong);
-      return { of: 'fireBody', at: [at[0] + (i - 1) * tall * 0.17, at[1] + 0.02 + i * 0.01], up: up + tall * 0.12 * (i % 2), box: [-R * 2.4, -R * 1.2, R * 2.4, high * 1.5],
+      return { of: 'fireBody', at: [at[0] + (i - 1) * tall * 0.17, at[1] + 0.02 + i * 0.01], up: up + tall * 0.12 * (i % 2), box: [-R * 2.4, -R * 1.2, R * 2.4, high * 2.1],
         form: [bodies.flame, R * (0.45 + 0.55 * strong), high, 1.05], turned: [0, 0, 0.55 * (1 - strong), 1], self: [a, b, t * 2.9, 1] };
     });
   }
-  private static burst(key: string, at: Point, far: number, t: number): Piece {
-    const [a, b] = Fireball.own(key), { burns } = Fireball.times, R = far * (0.16 + 0.72 * (1 - Math.exp(-t * 12)) + 0.1 * Math.min(1, t));
-    const heat = Math.min(1, 0.9 + t * 2) * (1.38 * Math.exp(-Math.max(0, t - 0.1) * 1.9)), up = far * (0.12 + 0.42 * (1 - Math.exp(-t * 1.5)));
-    const u = t / burns, worn = Math.max(0, u - 0.14) * 1.35, tall = 0.7 + 0.3 * Math.min(1, t * 1.2);
-    return { of: 'fireBody', at, box: [-R * 1.55, -R * 1.15, R * 1.55, up + R * 2.3], form: [bodies.blast, R, 0, heat],
-      turned: [0, 0, worn, 1.35 * (1 - Fireball.soft((u - 0.25) / 0.7) * 0.93)], self: [a, b, 0.5 * (1 - Math.exp(-t * 7)) + t * 0.42, 1], stood: [up, tall] };
+  // The burst itself, in slabs from the furthest to the nearest. Its light goes first; then it lifts, narrows, drifts
+  // and thins, and is out of the picture before it is gone.
+  private static burst(key: string, at: Point, far: number, t: number): Piece[] {
+    const { soft, times: { burns } } = Fireball, [a, b] = Fireball.own(key), quick = 1 - Math.exp(-t * 12);
+    const u = t / burns, cools = soft((t - 0.55) / 1.9), R = far * (0.14 + 0.56 * quick + 0.05 * Math.min(1, t))
+      * (1 - 0.16 * cools + 0.34 * soft((t - 1.8) / 2.4));
+    const heat = Math.min(1, 0.9 + t * 2) * (1.38 * Math.exp(-Math.max(0, t - 0.12) * 1.75));
+    const lift = far * (0.04 + 0.16 * (1 - Math.exp(-t * 2))) + 1.9 * Math.max(0, t - 0.4) ** 1.5, tall = 0.72 + 0.34 * soft(t / 1.1);
+    const thick = 1.25 * (1 - soft((u - 0.2) / 0.8)), rolls = 0.5 + 0.82 * (1 - Math.exp(-t * 7)), skirt = 0.44 * (1 - soft((t - 0.1) / 1.25)) - 0.06;
+    const drift = 1.1 * soft((t - 0.5) / 2.5), { of, deep } = slabs, wide = R * deep * 2 / of, top = lift + R * tall * 1.75, foot = skirt > 0 ? 0 : Math.max(0, lift - R * tall * 1.5);
+    return Array.from({ length: of }, (_, i): Piece => {
+      const y = -R * deep + i * wide;
+      // at.y is how far up the screen: the nearer a slab, the further down it begins.
+      return { of: 'fireBody', at, row: at[1] + y + wide / 2, box: [-R * 1.9, foot - (y + wide), R * 1.9 + drift * top * top * 0.045, top - y],
+        form: [bodies.blast, R, drift, heat], turned: [rolls, skirt, Math.max(0, u - 0.1) * 0.5, thick],
+        self: [a, b, 0.5 * (1 - Math.exp(-t * 7)) + t * 0.42, 1], stood: [lift, tall, i] };
+    });
+  }
+  // A thin smoke that goes up from something burnt, leans away, and is thinner until it is not seen. R: how wide.
+  static smokes(key: string, at: Point, t: number, R: number): Piece[] {
+    const [a, b] = Fireball.own(key), long = 3.2 + 2.2 * (b / 64), life = 3.6 + a / 40, u = t / life;
+    if (u <= 0 || u >= 1) { return []; }
+    const high = long * (0.25 + 0.75 * Fireball.soft(u * 2.2)), lean = 1.1 * (high / long) ** 2;
+    return [{ of: 'fireBody', at, box: [-R * 3.4, -0.3, R * 3.4 + lean, high * 1.1], form: [bodies.smoke, R, high, 0],
+      turned: [lean, 0, 0.2 + 0.5 * u, 0.75 * Math.min(1, u * 6) * (1 - u) ** 1.3], self: [a, b, t * 0.8, 1] }];
+  }
+  // A small fire left in the soot: one tall flame, and two lesser beside it, which share its foot and go before it.
+  private static hearth(key: string, i: number, { to, far, t }: { to: Point; far: number; t: number }): Piece[] {
+    const [a, b] = Fireball.own(key), turn = i * 2.39996 + a / 64, out = far * 0.85 * Math.sqrt((i + 0.4) / 6);
+    const big = 0.5 + 0.85 * Fireball.part(`${key}/big`), all: Piece[] = [];
+    // The wind of the burst lays them over, outward, and they come upright as it drops.
+    const lean = 1.5 * Math.exp(-Math.max(0, t - 0.3) * 1.6) + 0.14 * Math.sin(t * 1.7 + b);
+    for (const [side, share] of [[0, 1], [-1, 0.62], [1, 0.45]] as const) {
+      const u = (t - 0.22 - 0.05 * Math.abs(side)) / ((1.5 + 2 * (b / 64)) * (0.6 + 0.4 * share));
+      if (u <= 0 || u >= 1) { continue; }
+      const strong = Math.min(1, u * 8) * (1 - Fireball.soft((u - 0.45) / 0.55)), R = 0.36 * big * (0.55 + 0.45 * share);
+      const long = 1.9 * big * share * (0.35 + 0.65 * strong);
+      all.push({ of: 'fireBody', at: [to[0] + Math.cos(turn) * out + side * R * 1.15, to[1] + Math.sin(turn) * out * 0.9 - side * 0.03],
+        box: [-R * 2.4, -R * 1.2, R * 2.4, long * 2.1], form: [bodies.flame, R * (0.5 + 0.5 * strong), long, 1],
+        turned: [lean * Math.cos(turn) + side * 0.12, lean * Math.sin(turn) * 0.8, 0.5 * (1 - strong), 1.1],
+        self: [a + side * 7, b, t * 2.3, 1] });
+    }
+    return all;
   }
   // What burns on after it: small flames here and there in the soot, and the smoke that goes up from it.
   private static lasts(key: string, to: Point, far: number, t: number, among: Piece[]): void {
-    for (let i = 0; i < 7; i++) {
-      const own = `${key}/burns/${i}`, [a, b] = Fireball.own(own), turn = i * 2.39996 + a / 64, out = far * 0.8 * Math.sqrt((i + 0.5) / 7);
-      const life = 1.7 + 2 * (b / 64), u = (t - 0.22) / life;
-      if (u <= 0 || u >= 1) { continue; }
-      const strong = Math.min(1, u * 8) * (1 - Fireball.soft((u - 0.45) / 0.55)), R = 0.34 + 0.24 * (a / 64), long = R * 3.6 * (0.35 + 0.65 * strong);
-      among.push({ of: 'fireBody', at: [to[0] + Math.cos(turn) * out, to[1] + Math.sin(turn) * out * 0.9], box: [-R * 2.2, -R * 1.2, R * 2.2, long * 1.5],
-        form: [bodies.flame, R * (0.5 + 0.5 * strong), long, 1], turned: [0, 0, 0.5 * (1 - strong), 1.1], self: [a, b, t * 2.3, 1] });
-    }
+    for (let i = 0; i < 6; i++) { among.push(...Fireball.hearth(`${key}/burns/${i}`, i, { to, far, t })); }
     for (let i = 0; i < 4; i++) {
-      const own = `${key}/smokes/${i}`, [a, b] = Fireball.own(own), turn = i * 1.9 + a / 30, out = far * 0.45 * (i ? 1 : 0), u = (t - 0.6 - i * 0.12) / 4;
-      if (u <= 0 || u >= 1) { continue; }
-      const R = 0.5 + 0.2 * (b / 64), long = 2.4 + 2.2 * Math.min(1, u * 2);
-      among.push({ of: 'fireBody', at: [to[0] + Math.cos(turn) * out, to[1] + Math.sin(turn) * out], box: [-R * 3.4, -0.2, R * 3.4, long * 1.1],
-        form: [bodies.smoke, R, long, 0], turned: [0, 0, 0.25 + 0.9 * Fireball.soft((u - 0.35) / 0.65), 0.55 * Math.min(1, u * 5)], self: [a, b, t * 0.75, 0.75] });
+      const turn = i * 1.9 + Fireball.part(`${key}/smokes/${i}`) * 2, out = far * 0.5 * (i ? 1 : 0);
+      among.push(...Fireball.smokes(`${key}/smokes/${i}`, [to[0] + Math.cos(turn) * out, to[1] + Math.sin(turn) * out], t - 1.3 - i * 0.2, 0.3));
     }
-    among.sort((p, q) => p.at[1] - q.at[1]);
+    among.sort((p, q) => (p.row ?? p.at[1]) - (q.row ?? q.at[1]));
   }
 }

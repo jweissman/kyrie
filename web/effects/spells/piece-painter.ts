@@ -23,7 +23,7 @@ export class PiecePainter {
     }
   }
   private told({ at: [x, y], up = 0, box: [l, d, r, u], way, form, turned = PiecePainter.none, self = PiecePainter.none,
-    stood = [0, 1] }: Piece, { x: left, y: top, scale, wide, tall }: View, far: number): void {
+    stood = [0, 1, 0] }: Piece, { x: left, y: top, scale, wide, tall }: View, far: number): void {
     const { canvas } = this.card, [c, s]: Point = way ?? [1, 0], on: number[][] = [];
     for (const [a, b] of GlCard.six) {
       const [px, py] = [a ? r : l, b ? u : d], sx = px * c - py * s, sy = px * s + py * c;
@@ -34,7 +34,7 @@ export class PiecePainter {
     for (const [i, [a, b]] of GlCard.six.entries()) {
       // What flies is told in parts of its own box, and everything else in squares.
       const [px, py] = way ? [a * 2 - 1, b * 2 - 1] : [a ? r : l, b ? u : d];
-      this.quads.corner(on[i]![0]!, on[i]![1]!, [px, py, ...form, ...turned, ...self, ...stood, 0, far]);
+      this.quads.corner(on[i]![0]!, on[i]![1]!, [px, py, ...form, ...turned, ...self, ...stood, far]);
     }
   }
 }

@@ -24,7 +24,7 @@ export interface Pose { key: string;
 // being hurt by one, or down. light: whether it holds one up in its free hand (LightHeld);
 // whirls: for how many seconds a sling has gone round over its head (BeastPlayed). who: which of those of one name it
 // is, by any number, where they are not all alike (Peoples.crowd).
-export interface Body { of: string; facing: number; gone: number; pace: number; swing?: number; hurt?: number;
+export interface Body { of: string; facing: number; gone: number; pace: number; swing?: number; cast?: number; hurt?: number;
   lies?: number; light?: boolean; whirls?: number; who?: number }
 // Something loose: where on its picture it is, and its shadow (cut, shade), and where in either of those the middle of
 // its foot is; how many of its points there are to a square; where it stands, and how high off the floor. body: the

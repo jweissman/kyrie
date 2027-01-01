@@ -10,6 +10,9 @@ import { noise } from '../effect-shader';
 // much taller than wide it is, and how far from the eye.
 export const bodies = { blast: 0, comet: 1, flame: 2, smoke: 3 } as const;
 export const steps = 44;
+// Into how many slabs a burst is cut, how far out the first and the last of them are in parts of its size, and how many
+// steps there are in each.
+export const slabs = { of: 8, deep: 1.75, steps: 7 } as const;
 export const fireBody = `${noise}
 const vec3 above = vec3(-0.42, 0.3, 0.86);
 float solid(vec3 p) {
@@ -19,14 +22,34 @@ float solid(vec3 p) {
 // Lobes, as of a cloud that boils: round outward, and cut in between.
 float lobes(vec3 p) { return 1.0 - 1.5 * abs(solid(p)) - 0.75 * abs(solid(p * 2.1 + 5.0)) - 0.4 * abs(solid(p * 4.3 + 11.0)); }
 float rags(vec3 p) { return solid(p) + 0.55 * solid(p * 2.2 + 3.0) + 0.3 * solid(p * 4.6 + 9.0); }
+vec4 balls[4]; vec4 runs[3];
+float any(float n) { return fract(sin(n * 12.9898 + self.x * 3.17) * 43758.5453); }
+// Where the lesser balls of a burst are and how great each is, and which way its tongues run and how far.
+void parts() {
+  for (int i = 0; i < 4; i++) {
+    float n = float(i), turn = n * 1.72 + any(n) * 1.3, big = 0.26 + 0.46 * any(n + 9.0), off = 1.12 - big * 0.62;
+    balls[i] = vec4(cos(turn) * off, sin(turn) * off * 0.8, 0.05 + 0.62 * any(n + 17.0) * off, big);
+  }
+  for (int i = 0; i < 3; i++) {
+    float n = float(i), turn = n * 2.2 + any(n + 31.0) * 1.9;
+    runs[i] = vec4(normalize(vec3(cos(turn), sin(turn) * 0.7, 0.3 + 0.9 * any(n + 37.0))), 1.2 + 0.6 * any(n + 41.0));
+  }
+}
 // How far inside it a place is, in parts of its size.
 float inside(vec3 p) {
   float k = form.x, R = form.y, L = form.z, flow = self.z; vec3 own = vec3(self.xy, self.x + self.y);
   if (k < 0.5) {
-    vec3 q = (p - vec3(0.0, 0.0, stood.x)) / vec3(R, R, R * stood.y); float r = length(q);
+    // It lifts off the floor and narrows as it cools, and the higher the further it drifts.
+    float up = max(0.0, p.z); vec3 q = (p - vec3(L * up * up * 0.045, 0.0, stood.x)) / vec3(R, R, R * stood.y); float r = length(q);
     // What is seen lies along the floor and up alike, and so is made the finer that way, or its lobes are drawn out.
     vec3 b = q * vec3(2.2, 3.3, 3.0) + own - vec3(0.0, 0.0, flow) - q / (r + 0.3) * flow * 0.55;
-    return 1.0 - r + 0.46 * (lobes(b) - 0.3) + 0.07 * solid(b * 7.0) - turned.z;
+    // Balls of unlike sizes, some tongues that run out ahead of them, and the skirt, which rolls out along the floor.
+    float d = 0.74 - r;
+    for (int i = 0; i < 4; i++) { vec4 o = balls[i]; d = max(d, o.w * 1.05 - length(q - o.xyz)); }
+    for (int i = 0; i < 3; i++) { vec4 o = runs[i]; float on = clamp(dot(q, o.xyz), 0.0, o.w); d = max(d, 0.34 * (1.0 - 0.72 * on / o.w) - length(q - o.xyz * on)); }
+    vec2 roll = vec2(length(p.xy) / R - turned.x * (0.94 + 0.62 * solid(vec3(p.xy / (length(p.xy) + 0.1) * 1.5, own.x))), (p.z / R - turned.y * 0.55) * 1.25);
+    d = max(d, turned.y - length(roll));
+    return d + 0.4 * (lobes(b) - 0.3) + 0.07 * solid(b * 7.0) - turned.z;
   }
   if (k < 1.5) {
     vec2 w = turned.xy; vec3 a = vec3(w.x, -w.y * 0.5, w.y * 0.5) / sqrt(w.x * w.x + w.y * w.y * 0.5 + 1e-4);
@@ -35,7 +58,8 @@ float inside(vec3 p) {
     return (wide - length(off)) / R + (0.2 + 1.15 * s) * rags(p / R * vec3(0.8, 1.15, 1.15) + own + a * flow) - turned.z - s * s * 0.2;
   }
   float u = p.z / L, sway = solid(vec3(own.x, p.z * 1.3 / R * 0.4 - flow, own.y)) * u;
-  vec2 o = (p.xy - vec2(sway, sway * 0.5) * (k < 2.5 ? R * 0.8 : R * 1.6)) / R;
+  // turned.xy: how far its top leans, or drifts.
+  vec2 o = (p.xy - turned.xy * u * u - vec2(sway, sway * 0.5) * (k < 2.5 ? R * 0.8 : R * 1.6)) / R;
   if (k < 2.5) {
     // Each side of it goes up to a height of its own, and so it has tongues, which part from it as they go.
     float high = 0.5 + 0.95 * solid(vec3(o * 1.55, flow * 0.42) + own) + 0.3 * solid(vec3(o * 3.4, flow * 0.8) + own), v = u / max(0.2, high);
@@ -52,14 +76,16 @@ vec3 shines(float h) {
   return mix(c, vec3(1.0, 0.86, 0.5), smoothstep(0.58, 1.0, h));
 }
 void main() {
-  float k = form.x, R = form.y, heat = form.w, thick = turned.w, far = k < 0.5 ? R * 1.1 : R * 1.5;
-  float mid = k < 0.5 ? stood.x - at.y * 0.5 : k < 1.5 ? 0.0 : k < 2.5 ? -at.y * 0.5 + R : 0.0;
-  float each = 2.0 * far / ${steps}.0, left = 1.0, from = fract(52.98 * fract(dot(gl_FragCoord.xy, vec2(0.0671, 0.00584))));
+  float k = form.x, R = form.y, heat = form.w, thick = turned.w, far = R * 1.5, n = ${steps}.0;
+  float mid = k < 1.5 ? 0.0 : k < 2.5 ? -at.y * 0.5 + R : 0.0, near = mid + far, each = 2.0 * far / n;
+  // A burst is drawn in slabs, the furthest first, so that whoever is in it has some of it before them.
+  if (k < 0.5) { parts(); n = ${slabs.steps}.0; each = R * ${(slabs.deep * 2 / slabs.of / slabs.steps).toFixed(5)}; near = at.y * 0.5 + R * (${(slabs.deep * 2 / slabs.of).toFixed(5)} * (stood.z + 1.0) - ${slabs.deep.toFixed(2)}); }
+  float left = 1.0, from = fract(52.98 * fract(dot(gl_FragCoord.xy, vec2(0.0671, 0.00584))));
   vec3 c = vec3(0.0);
   for (int i = 0; i < ${steps}; i++) {
-    float s = mid + far - (float(i) + from) * each; vec3 p = vec3(at.x, -at.y * 0.5 + s, at.y * 0.5 + s);
-    if (k > 0.5 && k < 1.5) { p = vec3(at.x, -at.y * 0.5 + s, at.y * 0.5 + s); }
-    else if (p.z < 0.0) { break; }
+    if (float(i) >= n) { break; }
+    float s = near - (float(i) + from) * each; vec3 p = vec3(at.x, -at.y * 0.5 + s, at.y * 0.5 + s);
+    if ((k < 0.5 || k > 1.5) && p.z < 0.0) { break; }
     float d = inside(p); if (d <= 0.0) { continue; }
     float much = smoothstep(0.0, k < 0.5 ? 0.09 : k < 2.5 ? 0.2 : 0.9, d) * thick, a = 1.0 - exp(-much * each * 6.0 / max(R, 0.18));
     // The deeper the hotter, and so the cracks glow and the crust of it goes dark first.
@@ -85,14 +111,17 @@ void main() {
   vec2 own = self.xy;
   if (form.x < 0.5) {
     // Rays of soot, longer and shorter, and a middle that is burnt clean.
-    float ray = noise(vec2(cos(a), sin(a)) * 3.1 + own) * 0.5 + noise(vec2(cos(a), sin(a)) * 9.0 + own + 9.0) * 0.28;
+    float ray = noise(vec2(cos(a), sin(a)) * 3.1 + own) * 0.55 + noise(vec2(cos(a), sin(a)) * 11.0 + own + 9.0) * 0.55;
     float grain = cloud(at * 1.9 + own), edge = 0.86 + 0.36 * ray + 0.1 * grain;
-    float soot = smoothstep(edge, edge * 0.3, r) * (0.72 + 0.28 * grain);
+    float soot = smoothstep(edge, edge * 0.5, r) * (0.72 + 0.28 * grain);
     float crack = 1.0 - smoothstep(0.0, 0.16, 0.62 * abs(noise(at * 1.9 + own + 31.0) + 0.35 * noise(at * 4.7 + own)) + 0.08 * (noise(at * 7.0 + own) + 0.6));
     float fleck = smoothstep(0.52, 0.86, noise(at * 6.3 + own + 3.0) + 0.25 * noise(at * 13.0 + own));
     float live = form.z * (0.75 + 0.25 * noise(vec2(self.z * 1.2, 0.0) + floor(at * 2.0) * 7.3));
     float h = max(crack * 0.85, fleck) * smoothstep(edge * 0.95, edge * 0.15, r) * live;
-    gl_FragColor = vec4(shines(h) * smoothstep(0.06, 0.4, h), clamp(soot * form.w, 0.0, 0.9)) * self.w;
+    // Where it was hottest the soot itself has burnt off, and what is left is pale ash.
+    float ash = smoothstep(0.62, 0.1, r + 0.5 * grain - 0.2) * (0.6 + 0.4 * noise(at * 5.0 + own)), dark = clamp(soot * form.w, 0.0, 0.88);
+    vec3 dust = mix(vec3(0.02, 0.018, 0.022), vec3(0.155, 0.145, 0.15), ash) * dark;
+    gl_FragColor = vec4(dust + shines(h) * smoothstep(0.06, 0.4, h), dark) * self.w;
   } else {
     float w = 0.05 + 0.1 * form.z, ring = exp(-pow((r - 1.0 - 0.035 * noise(vec2(a * 5.0, 0.0) + own)) / w, 2.0));
     float much = ring * (0.55 + 0.45 * noise(at * 1.7 + own)) * form.w;

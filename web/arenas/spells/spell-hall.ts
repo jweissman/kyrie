@@ -11,7 +11,7 @@ import { HallTiles } from '../hall/hall-floor';
 import { Peoples } from '../beasts/peoples';
 
 // Somebody on the stage: who, where, which way they face, and what they are at (Body). up: how high they are thrown.
-export interface Somebody { id: string; of: string; at: Point; up?: number; facing: number; swing?: number; hurt?: number;
+export interface Somebody { id: string; of: string; at: Point; up?: number; facing: number; swing?: number; cast?: number; hurt?: number;
   lies?: number; burnt?: number; pale?: number }
 
 // The stage on which spells are seen (DR-717): the floor of a hall in its own dark, with the same painter, the same
@@ -44,11 +44,11 @@ export class SpellHall {
     lens.at = [middle[0] + aside[0], middle[1] + aside[1]];
     lens.resting = true;
     const { tiles, over } = this.floor.laid({ size: [wide, tall], points, by: [], ms: 1000 });
-    const who = people.map(({ id, of, at, up = 0, facing, swing, hurt, lies, burnt, pale }): Stood => {
+    const who = people.map(({ id, of, at, up = 0, facing, swing, cast, hurt, lies, burnt, pale }): Stood => {
       const [x, y] = lens.view(at), { tall: high, wide: broad } = SpellHall.size(of);
       return { id, at, put: [x * points, (y - up * lens.scale) * points], unit: lens.scale * points, tall: high,
-        wide: broad * (lies || swing ? 2 : 1.2), burnt, pale, draw: SpellHall.none,
-        body: { of, facing, gone: 0, pace: 0, swing, hurt, lies } };
+        wide: broad * (lies || swing || cast ? 2 : 1.2), burnt, pale, draw: SpellHall.none,
+        body: { of, facing, gone: 0, pace: 0, swing, cast, hurt, lies } };
     }).sort((a, b) => a.at[1] - b.at[1]);
     this.painter.paint({ view: lens, points, seconds, still: false, size: [wide, tall], arena, who, canvas, tiles, over,
       things: who, rings: [], holes: [], marks: seen.lights, spells: seen, dusk: SpellHall.dusk });

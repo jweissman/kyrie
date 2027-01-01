@@ -87,7 +87,10 @@ void main() {
   vec4 c = texture2D(shown, at);
   c.rgb = form.x < 0.0 ? mix(c.rgb, vec3(0.97, 0.92, 1.0) * c.a, -form.x)
     : mix(c.rgb, vec3(0.063, 0.067, 0.118) * c.a, form.x > 1.0 ? 0.3 : form.x);
+  // Whoever is black with soot gives little of a fire's light back.
+  vec3 soot = c.rgb;
   c.rgb = warmed(warmed(c.rgb, c.a, turned), c.a, self);
+  if (form.x <= 1.0) { c.rgb = mix(c.rgb, soot, 0.72 * smoothstep(0.62, 0.72, form.x)); }
   if (how.y > 0.0) {
     float over = texture2D(shown, at - vec2(0.0, how.w)).a + 0.5 * texture2D(shown, at - how.zw).a
       + 0.5 * texture2D(shown, at - vec2(-how.z, how.w)).a;

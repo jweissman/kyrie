@@ -109,13 +109,14 @@ export class HallStanding {
     among: readonly Piece[]): void {
     let row = -Infinity;
     by.effects.cells(by.flames, c => hall.deep(c.of.at[1]));
-    for (const to of [...among.map(p => p.at[1]), Infinity]) {
+    for (const to of [...new Set(among.map(HallStanding.row)), Infinity]) {
       const mine = [...loose.filter(t => t.at[1] > row && t.at[1] <= to)];
       this.mingled(hall, { loose: mine, people: people.filter(({ one: { at: [, y] } }) => y > row && y <= to) }, by);
-      this.pieces.draw(among.filter(p => p.at[1] === to), hall.view, hall.deep);
+      this.pieces.draw(among.filter(p => HallStanding.row(p) === to), hall.view, hall.deep);
       row = to;
     }
   }
+  private static row(this: void, { row, at }: Piece): number { return row ?? at[1]; }
   // Asked of every loose thing in view at every fire: so nothing is made here, a point taken apart being thrown away.
   private static behind(flames: readonly Cell[], at: Point): boolean {
     for (const { of: { at: fire } } of flames) {
