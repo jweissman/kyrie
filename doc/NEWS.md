@@ -577,6 +577,8 @@ All of it, batch by batch, is in [the news of r5](architecture/mission-22/beta/n
 - In the hall, whoever plays runs as a person does, and goes on running through a blow and a casting. Kobolds and goblins draw short
   bows and shoot plain arrows, slings throw plain stones, and no rat's eyes glow. A run begins more kindly. A wall hides whoever is
   behind it, and nobody beside it.
+- **The rat of the hall has its own ways of going** (OR-14320): it bounds, each foot staying where it is set; draws back before it bites, darts and
+  comes back; is flung by the side a blow comes from; and is tossed over as it dies, to lie on its side.
 
 ## Next to land
 

@@ -74,7 +74,7 @@ export class Rig {
     return [0, 4, 8].map(i => m[i]! * p[0] + m[i + 1]! * p[1] + m[i + 2]! * p[2] + m[i + 3]!) as unknown as V;
   }
   // Where a place was before it was so moved.
-  private static back(m: Moved, p: V): V {
+  static back(m: Moved, p: V): V {
     const o: V = [p[0] - m[3]!, p[1] - m[7]!, p[2] - m[11]!];
     return [0, 1, 2].map(i => m[i]! * o[0] + m[i + 4]! * o[1] + m[i + 8]! * o[2]) as unknown as V;
   }
