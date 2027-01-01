@@ -48,9 +48,10 @@ export interface Body { of: string; facing: number; gone: number; pace: number; 
 // its foot is; how many of its points there are to a square; where it stands, and how high off the floor. body: the
 // same in the round, and how tall that is, for a painter that can have it so; mark: the same as an effect, for one that
 // can have that: its picture is then not drawn. glows: it is seen by its own light, and no darker where the place is.
+// says: it tells something, and nothing at all is before it.
 export interface Thing { key: string; picture: Picture; cut: Box; shade: Box; foot: readonly [number, number];
   unit: number; at: Point; up: number; wide: number; body?: Body & { tall: number };
-  mark?: Effect; glows?: true; pale?: number; seen?: number; burnt?: number }
+  mark?: Effect; glows?: true; says?: true; pale?: number; seen?: number; burnt?: number }
 // A ring about a place on the floor, so wide; seen so faintly through whatever hides it, where it is seen so at all.
 // part: of one that fills as something grows ready, how much of it has, from the top of it round by the right.
 // thick: how many times as thick as another, and then so much the dimmer where it has yet to fill. row: as Stood's.
@@ -85,7 +86,8 @@ export interface Frame { view: Pick<ArenaLens, 'scale' | 'view' | 'put'>; points
   spared?: number;
   // About whom the floor is opened (DR-733): what hangs over them is let through there, so many squares each way, and
   // what is dark of the floor is paler, roots as all else, so that bodies are found on it at once.
-  opens?: { at: Point; reach: number };
+  // line: the colour of their own outline, where others stand before them (OR-14400).
+  opens?: { at: Point; reach: number; line?: readonly [number, number, number] };
   // Only what is still: no fire's light, no flames, no mist.
   quiet?: true }
 // What a part of the picture costs in the middle frame of the last hundred or so, in milliseconds: of the page's own

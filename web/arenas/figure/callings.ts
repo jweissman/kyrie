@@ -46,6 +46,13 @@ export class Callings {
     return { look, stance: `${of?.manner ?? 'easy'} ${all.some(w => w.skirt) ? 'skirt' : 'free'} ${
       all.find(w => w.right)?.right ?? 'empty'} ${all.find(w => w.left)?.left ?? 'empty'}` };
   }
+  // The light colour of whoever plays, that of their cloak or their robe, by which their outline is drawn over a press
+  // (OR-14400): as bright as it can be, and a part of the way to white.
+  static line(calling: string): readonly [number, number, number] {
+    const { own, clothing } = this.drawn[calling] ?? this.drawn.commoner!, [r, g, b] = own ?? clothing.inks!.cloth!;
+    const most = Math.max(r, g, b), [x, y, z] = [r, g, b].map(n => Math.round(255 * (0.62 * n / most + 0.38)));
+    return [x!, y!, z!];
+  }
   // Whether cloth is of no strong colour, as most is that anybody wears: whoever is known by a colour has it then at
   // its edges, as at the hem of every cloak, so that what they have found does not hide them (DR-733).
   private static faint([r, g, b]: V): boolean { return Math.max(r, g, b) - Math.min(r, g, b) < 70; }

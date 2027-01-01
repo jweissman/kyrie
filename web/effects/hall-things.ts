@@ -1,9 +1,9 @@
 import type { Thing } from '../arenas/arena-painter';
-import type { Effect, Point, View } from './effect-types';
+import type { Effect, Point, Rgb, View } from './effect-types';
 import type { FigureSheet, Placed } from './figure-sheet';
 import { GlCard } from './gl-card';
 import { HallPictures } from './hall-pictures';
-import { figure, mirror, shade } from './hall-shader';
+import { figure, mirror, outline, shade } from './hall-shader';
 import type { LitFigure, Shadow } from './lit-figure';
 import type { Pools } from './pools';
 import { Quads } from './quads';
@@ -15,7 +15,10 @@ export interface Hall { view: View; field: WebGLTexture; sky: readonly number[];
   // The net of light that water throws (DR-705), where there is one.
   net?: WebGLTexture;
   // How those who are between two storeys are lit, where somebody is.
-  light?: Pick<LitFigure, 'shadows' | 'lit'> }
+  light?: Pick<LitFigure, 'shadows' | 'lit'>;
+  // Whoever plays, where others stand before them (Press): where on the canvas, in points, and how far off; how far
+  // about them those are thinner, and by how much of themselves.
+  veil?: { at: Point; deep: number; far: number; part: number } }
 
 // Whoever stands on the floor and whatever lies there, with their shadows, and turned over in the water (OR-14180).
 export class HallThings {
@@ -78,13 +81,33 @@ export class HallThings {
       if (p.glows) { this.glow(p, hall.deep(p.one.at[1])); continue; }
       this.figure(p, hall, { sunk: water.sunk(p.one.at), near: net ? water.near(p.one.at) : 0 });
     }
-    this.people(figure, { how: [seconds % 6400, pale, edge / wide, edge / tall] },
+    this.people(figure, { how: [seconds % 6400, pale, edge / wide, edge / tall], ...this.veiled(hall) },
       net && { net });
   }
   // Whoever plays again, as through a veil, over whatever hides them (DR-733): where nothing does it changes nothing.
-  through(all: readonly Placed[], hall: Hall): void {
-    for (const p of all) { this.figure(p, hall, { sunk: 0, near: 0, hidden: 0.75 }); }
-    this.people(figure, { how: [0, 0, 0, 0] });
+  // In a press there is hardly any veil.
+  through(all: readonly Placed[], hall: Hall, press: number): void {
+    for (const p of all) { this.figure(p, hall, { sunk: 0, near: 0, hidden: 0.75 + 0.2 * press }); }
+    this.people(figure, { how: [0, 0, 0, 0], ...this.veiled() });
+  }
+  private veiled({ veil }: Pick<Hall, 'veil'> = {}): { veil: number[]; thins: number[] } {
+    const { at: [x, y], deep, far, part } = veil ?? { at: [0, 0], deep: 0, far: 1, part: 0 };
+    // Whoever is no nearer than they are is as they were.
+    return { veil: [x, this.card.canvas.height - y, far, deep * 0.5 + 0.4999], thins: [part, 0, 0, 0] };
+  }
+  // Their outline over the press: so many points wide, in a colour, and so much of it.
+  outlined(all: readonly Placed[], { wide, colour, part }: { wide: number; colour: Rgb; part: number }): void {
+    const { told } = this;
+    for (const { from, to, square: [across, down], one: { unit } } of all) {
+      told.fill(0);
+      told[2] = wide * across / unit; told[3] = wide * down / unit; told[4] = part;
+      for (let i = 0; i < 4; i++) { told[10 + i] = from[i]!; }
+      for (const [a, b] of GlCard.six) {
+        told[0] = from[0] + a * (from[2] - from[0]); told[1] = from[1] + b * (from[3] - from[1]);
+        this.quads.corner(to[0] + a * (to[2] - to[0]), to[1] + b * (to[3] - to[1]), told);
+      }
+    }
+    this.people(outline, { line: GlCard.part(colour) });
   }
   // A small light among them, as it is.
   private glow({ from, to }: Placed, deep: number): void {

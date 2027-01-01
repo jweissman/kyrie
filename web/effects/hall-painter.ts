@@ -19,13 +19,14 @@ import { HallThings } from './hall-things';
 import { LitFigure } from './lit-figure';
 import { PoolPainter } from './pool-painter';
 import { PoolView } from './pool-view';
+import { Press } from './press';
 import { StoreyPainter } from './storey-painter';
 import { SolidsAsked } from '../solids/solids-asked';
 import { ThrownLight } from './thrown-light';
 
 // All that is worked out once for an arena.
 interface Known { fires: readonly Effect[]; mists: readonly Effect[]; pools: PoolView; floor: HallFloor;
-  things: HallThings; effects: EffectPainter; thrown: ThrownLight; wants: Wants }
+  things: HallThings; press: Press; effects: EffectPainter; thrown: ThrownLight; wants: Wants }
 
 // An arena drawn whole by the graphics card on one canvas (OR-14180, DR-692): its tiles; the sky's light and the
 // fires', cut by what stands; shadows, still water and mist on the floor; whoever stands there among the flames; and
@@ -98,7 +99,7 @@ export class HallPainter implements ArenaPainter {
   paint(frame: Frame): boolean {
     const { card, card: { gl, clock } } = this, view = this.seen(frame), { seconds, quiet } = frame;
     const spared = quiet ? HallLedger.gives.length : frame.spared ?? 0;
-    const { mists, floor, pools, things, effects, thrown, wants, fires: kept } = this.of(frame.arena);
+    const { mists, floor, pools, press, things, effects, thrown, wants, fires: kept } = this.of(frame.arena);
     const has = this.making.ready(wants), sky = quiet ? HallPainter.day : HallPainter.left(frame.dusk);
     const fires = HallPainter.burning(quiet ? HallPainter.none : kept, frame);
     this.spared = spared;
@@ -135,7 +136,7 @@ export class HallPainter implements ArenaPainter {
     if (net && has.thrown) { thrown.draw(hall, net); }
     clock.at('flames');
     this.water.net = has.net ? net : undefined;
-    this.standing.draw(solid ? { ...frame, holes: [] } : frame, hall, { floor, things, pools, effects, has,
+    this.standing.draw(solid ? { ...frame, holes: [] } : frame, hall, { floor, things, press, pools, effects, has,
       mist: low?.picture, flames: has.flames ? EffectPlan.cells(frame.storeys
         ? StoreyPainter.seen(fires, frame.storeys.own, frame.storeys) : fires, view, seconds, HallLedger.gone('smoke', spared)) : [] });
     clock.at('crown');
@@ -205,7 +206,7 @@ export class HallPainter implements ArenaPainter {
     const blocks = Blocks.of(arena.pointed ?? []), fires = EffectPlaces.of(arena.fires), { card } = this,
       light = new FireLight(blocks);
     const pools = new PoolView(arena.water ?? [], blocks, fires);
-    const shown = this.shown.bind(this), made = { fires, pools,
+    const shown = this.shown.bind(this), made = { fires, pools, press: new Press(blocks),
       wants: HallMaking.wants(arena, pools.beyond), mists: EffectPlaces.mists(arena.pointed),
       floor: new HallFloor(card, blocks, { shown, deep: HallPainter.deep(arena), far: HallStanding.deeps.floor }),
       things: new HallThings(card, this.sheet, new LitFigure(blocks, light), shown),

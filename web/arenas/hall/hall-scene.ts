@@ -11,6 +11,7 @@ import { ArenaFigure, type Look } from '../arena-figure';
 import type { ArenaLens } from '../arena-lens';
 import type { Frame, Ring, Stood, Thing } from '../arena-painter';
 import { ArenaPerson } from '../arena-person';
+import { Callings } from '../figure/callings';
 import { HallBurnt } from './hall-burnt';
 import { HallChilled } from './hall-chilled';
 import { HallDangers } from './hall-dangers';
@@ -136,7 +137,7 @@ export class HallScene {
       const aside = hurt.aside + (i - (hurt.digits.length - 1) / 2) * 0.3;
       return { key: 'hall/digits', picture, cut: [n * w, hurt.wound ? h : 0, w, h], shade: [...none],
         foot: [middle - aside * unit, line], unit, at: [x, y + 0.02], up: HallHurts.up(hurt),
-        wide: 0.2 } satisfies Thing;
+        wide: 0.2, says: true } satisfies Thing;
     }));
   }
   private rats({ size: [wide, tall], still, lit }: Page, { unit, rats: picture }: Made): Thing[] {
@@ -254,7 +255,7 @@ export class HallScene {
     if (ready >= 1 && !lit) { things.unshift(this.glows.held(walk.at)); }
     for (const lost of this.hurts()) { things.push(lost); }
     return { view: lens, points, seconds, still, spared, size, who, canvas, ...lights && { dusk: HallScene.dusk },
-      arena: play.room.arena, opens: { at, reach: HallScene.open },
+      arena: play.room.arena, opens: { at, reach: HallScene.open, line: Callings.line(play.calling) },
       tiles: [...floor.tiles, ...this.fires.tiles(play.spells, lit), ...this.stones.tiles(rats)],
       over: [...floor.over, ...HallUnder.lines(rats, this.floor, made, [lens.square([0, 0]), lens.square(size)]),
         ...this.stones.over(rats, at => this.floor?.hides?.(at) ?? false)],

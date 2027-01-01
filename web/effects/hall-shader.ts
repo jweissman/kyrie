@@ -88,9 +88,10 @@ ${shown}`;
 // much of the light that water throws they have. turned, self: a fire, which way it is, how strong, and the colour of
 // its light, as one number (GlCard.packed). stood: where on them this is, from their breast, in squares; and how far
 // the net has gone by as they walk. how: seconds; how pale the edge of them is, which the last of the daylight finds
-// from above; and how far on the sheet that edge goes, each way.
+// from above; and how far on the sheet that edge goes, each way. veil: where whoever plays is on the canvas, how far
+// about them others are thinner who stand before them, and how far off they are; and thins: how much thinner.
 export const figure = `precision highp float; varying vec2 at; varying vec4 form, turned, self, stood;
-uniform sampler2D shown, net; uniform vec4 how;
+uniform sampler2D shown, net; uniform vec4 how, veil, thins;
 float any(vec2 p) { return fract(sin(dot(p, vec2(12.9898, 78.233))) * 43758.5453); }
 vec3 warmed(vec3 c, float a, vec4 fire) {
   float told = floor(fire.w + 0.5);
@@ -133,7 +134,30 @@ void main() {
     c.rgb = mix(c.rgb, mix(vec3(0.62, 0.56, 0.66), vec3(1.0, 0.5, 0.16), fire) * c.a, smoothstep(0.14, 0.0, left) * step(0.02, u - 0.25) * (0.5 + 0.5 * fire));
     c *= smoothstep(-0.02, 0.03, left) * (1.0 - smoothstep(0.75, 1.0, u));
   }
+  if (thins.x > 0.0 && gl_FragCoord.z < veil.w) {
+    c *= 1.0 - thins.x * (1.0 - smoothstep(0.55, 1.0, length((gl_FragCoord.xy - veil.xy) * vec2(1.5, 1.0)) / veil.z));
+  }
   gl_FragColor = c * (at.y > form.y ? form.z : 1.0);
+}`;
+
+// The outline of somebody over whatever hides them (OR-14400): a thin light line just about them, and a dark one as
+// thin without it, so that it is seen on pale bodies and on a dark floor. form: how wide the one is on the sheet, each
+// way; and how much of it there is. self: the box of their picture. line: its colour.
+export const outline = `precision highp float; varying vec2 at; varying vec4 form, self; uniform sampler2D shown;
+uniform vec4 line;
+float there(vec2 p) {
+  vec2 in_ = step(self.xy, p) * step(p, self.zw); return texture2D(shown, p).a * in_.x * in_.y;
+}
+float about(float far) {
+  float most = 0.0;
+  for (int i = 0; i < 12; i++) {
+    float way = float(i) * 0.5235988; most = max(most, there(at + vec2(cos(way), sin(way)) * form.xy * far));
+  }
+  return most;
+}
+void main() {
+  float own = smoothstep(0.3, 0.7, there(at)), in_ = about(1.0) * (1.0 - own), out_ = about(1.75) * (1.0 - own);
+  gl_FragColor = vec4(line.rgb * in_, max(in_, 0.72 * out_)) * form.z;
 }`;
 
 // Their shadow along the floor: their own outline, dark and sharp at the feet, fainter and softer the further off.
