@@ -9,6 +9,7 @@ import type { HallFloor } from './hall-floor';
 import type { Ready } from './hall-making';
 import type { HallMarks } from './hall-marks';
 import { picture } from './hall-shader';
+import { Press } from './press';
 import type { Hall, HallThings } from './hall-things';
 import { Mingled } from './mingled';
 import type { PoolPainter } from './pool-painter';
@@ -19,7 +20,7 @@ import { PiecePainter } from './spells/piece-painter';
 // What there is besides the frame: who draws things, the water and the flames; the flames in view; and the mist, drawn
 // small, where there is any.
 interface With {
-  floor: HallFloor; things: HallThings; pools: PoolView; effects: EffectPainter; flames: readonly Cell[];
+  floor: HallFloor; things: HallThings; press: Press; pools: PoolView; effects: EffectPainter; flames: readonly Cell[];
   mist?: WebGLTexture; has: Ready;
 }
 
@@ -33,14 +34,16 @@ export class HallStanding {
     this.pieces = new PiecePainter(card);
   }
   get ground(): HallMarks['ground'] { return this.marks.ground; }
-  draw(frame: Frame, hall: Hall, by: With): void {
-    const { marks, card: { gl } } = this, { view, deep } = hall, { points } = frame, { deeps } = HallStanding;
+  draw(frame: Frame, whole: Hall, by: With): void {
+    const { marks, card: { gl } } = this, { view, deep } = whole, { points } = frame, { deeps } = HallStanding;
     const { things: { sheet } } = by, all = frame.things.map(t => sheet.raised(t, view)), { clock } = this.card;
     clock.at('people');
     // Until the card can draw flames, whatever has a picture besides is seen by that, or it would not be seen at all.
     const seen = all.filter(t => 'draw' in t || !(t.mark && by.has.flames));
-    const lit = seen.filter((t): t is Thing => !('draw' in t)), loose = lit.filter(t => !t.glows);
+    const lit = seen.filter((t): t is Thing => !('draw' in t)), loose = lit.filter(t => !t.glows && !(t.says && frame.opens));
     const people = sheet.place(seen.filter(t => 'draw' in t || t.glows), view, frame.seconds);
+    const own = frame.opens ? people.filter(p => frame.who.some(w => w.id === p.one.id)) : [];
+    const press = by.press.now(own[0], people, frame), hall = HallStanding.veiled(whole, own[0], press);
     clock.at('marks');
     marks.holes(frame.holes, view, deeps.floor);
     clock.at('things');
@@ -68,9 +71,24 @@ export class HallStanding {
     // And whoever plays, as through a veil, whatever is before them: a wall, a pillar, or the crowd that they are in.
     if (frame.opens) {
       gl.depthFunc(gl.ALWAYS);
-      by.things.through(people.filter(p => frame.who.some(w => w.id === p.one.id)), hall);
+      by.things.through(own, hall, press);
+      if (press) { by.things.outlined(own, { ...HallStanding.line, wide: HallStanding.line.wide * points,
+        colour: frame.opens.line ?? HallStanding.line.colour, part: press }); }
+      // What the numbers say is over all of that.
+      by.things.things(lit.filter(t => t.says), hall);
     }
     gl.depthFunc(gl.LEQUAL);
+  }
+  // How much of those who stand before whoever plays is not seen, just about them, and how far about, in squares.
+  private static readonly thins = 0.6;
+  private static readonly about = 1.15;
+  // How wide their outline is, in points of the page, and its colour where none is told.
+  private static readonly line = { wide: 1.4, colour: [255, 236, 200] } as const;
+  private static veiled(hall: Hall, own: Placed | undefined, part: number): Hall {
+    if (!own || !part) { return hall; }
+    const { put: [x, y], tall, unit, at, row = at[1] } = own.one;
+    return { ...hall, veil: { at: [x, y - tall * 0.5 * unit], deep: hall.deep(row), part: part * this.thins,
+      far: this.about * unit } };
   }
   private pools(frame: Frame, hall: Hall, people: readonly Placed[], { pools, things, has }: With): void {
     const { card: { gl } } = this, { view, field } = hall, deep = HallStanding.deeps.water;

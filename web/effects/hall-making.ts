@@ -2,7 +2,8 @@ import type { Arena } from '../arenas/arena-types';
 import { effect, light } from './effect-shader';
 import type { FigureSheet } from './figure-sheet';
 import type { GlCard, Shaders } from './gl-card';
-import { figure, mark, mirror, opened, picture, pictures, shade, shine, standing, storeyed } from './hall-shader';
+import { figure, mark, mirror, opened, outline, picture, pictures, shade, shine, standing,
+  storeyed } from './hall-shader';
 import { type Beyond, PoolPainter } from './pool-painter';
 import { PiecePainter } from './spells/piece-painter';
 import { thrown } from './thrown-shader';
@@ -37,7 +38,7 @@ export class HallMaking {
       thrown: wet || overhead?.length ? [{ source: thrown, corners: standing }] : [] };
     // The spells last of all: a burst's own program takes longer than a frame may, and is wanted all at once.
     return { of, first: town ? [{ source: storeyed }, WardPainter.shaders] : [],
-      rest: [...Object.values(of).flat(), ...PiecePainter.wants] };
+      rest: [...Object.values(of).flat(), { source: outline }, ...PiecePainter.wants] };
   }
   // idle: whether there is still time that nobody waits for.
   async ahead({ first, rest }: Wants, wait: Wait, idle: () => boolean): Promise<void> {

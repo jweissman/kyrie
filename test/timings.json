@@ -1038,6 +1038,7 @@
     "test/presence-own-line.test.ts": 499,
     "test/presenting.test.ts": 35369,
     "test/press-guard-browser.test.ts": 454,
+    "test/press-seen.test.ts": 1900,
     "test/press-key.test.ts": 20060,
     "test/press-on-ends.test.ts": 8055,
     "test/prize-told-home.test.ts": 8679,
