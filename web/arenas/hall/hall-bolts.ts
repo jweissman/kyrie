@@ -1,15 +1,15 @@
 import type { Point } from 'kyr-cartographer';
 import type { Happening } from '../../../src/survival/hall-types';
+import { HallArc, type Aloft, type Arc } from './hall-arc';
 
 type Loosed = Extract<Happening, { kind: 'looses' }>;
 // How a bolt ends, once the rules have said so: where; on whom; and who fell by it.
 export interface End { at: Point; on?: string; fell: string[] }
-// A bolt as the page shows it: where it is, and how high; which way it goes, a length of one, and how many squares it
-// has come; after whom it goes, or which way.
-export interface Shown { id: number; at: Point; up: number; way: Point; flown: number; to?: string; toward?: Point;
-  ends?: End }
-// One that has broken: where, and how many milliseconds since.
-export type Broken = Pick<Shown, 'id' | 'at' | 'up'> & { since: number };
+// A bolt as the page shows it: the way it goes, and how many squares it has come along that; where that is, and how
+// high; which way it is seen to go there, a length of one; and after whom it goes.
+export interface Shown extends Aloft { id: number; arc: Arc; flown: number; way: Point; to?: string; ends?: End }
+// One that has broken: where, which way it went, and how many milliseconds since.
+export type Broken = Pick<Shown, 'id' | 'at' | 'up' | 'way'> & { since: number };
 
 // The bolts in the air, flown by the frame. The rules say when one is loosed and what came of it; each is seen to come
 // there before that is shown.
@@ -17,15 +17,28 @@ export class HallBolts {
   all: Shown[] = [];
   broken: Broken[] = [];
   private static readonly pace = 18;
-  // How high one flies, and how high it meets a rat.
-  private static readonly high = { flies: 0.6, meets: 0.2 } as const;
+  // How high one flies, and how high it meets a rat; and how high one goes that springs from one foe to the next.
+  private static readonly high = { flies: 0.6, meets: 0.2, springs: 0.9 } as const;
+  // To which side each of them swings by turns, and how far, for each square that it has to go and at the most: three
+  // that leave a hand together go three ways.
+  private static readonly sides = [1, -1, 0.3, -0.5, 0.65] as const;
+  private static readonly swing = { each: 0.26, most: 1.5 } as const;
+  // How far one is sent that goes after nobody, in squares, until the rules say where it stops.
+  private static readonly reach = 14;
   // How long one that has broken is kept, in milliseconds.
   private static readonly kept = 500;
   // where: where somebody is, as they are seen.
   constructor(private readonly where: (id: string) => Point | undefined) {}
-  // from: the hand it leaves, and how high that is.
-  looses({ bolt: id, to, toward }: Loosed, { at, up }: { at: Point; up: number }): void {
-    this.all.push({ id, at, up, way: [1, 0], flown: 0, ...to !== undefined && { to }, ...toward && { toward } });
+  // from: what it leaves, a hand or the foe that it springs from, and how high that is.
+  looses({ bolt: id, to, toward }: Loosed, { at, up, springs }: Aloft & { springs?: boolean }): void {
+    const { flies, meets, springs: high } = HallBolts.high, { reach, sides, swing } = HallBolts;
+    const after = to === undefined ? undefined : this.where(to), [x, y] = toward ?? [1, 0];
+    const end: Point = after ?? [at[0] + x * reach, at[1] + y * reach];
+    const arc: Arc = { from: at, leaves: up, to: end, meets: after ? meets : flies, bend: 0,
+      springs: springs ? high : 0 };
+    // One that is sent a way, and not after anybody, goes straight.
+    if (after) { arc.bend = sides[id % sides.length]! * Math.min(swing.most, swing.each * HallArc.long(arc)); }
+    this.all.push({ id, arc, at, up, flown: 0, way: HallArc.way(arc, 0), ...to !== undefined && { to } });
   }
   clear(): void { [this.all, this.broken] = [[], []]; }
   // What the rules say of one; nothing where it is not seen.
@@ -40,19 +53,19 @@ export class HallBolts {
     this.broken = this.broken.filter(b => b.since < HallBolts.kept);
     const over: { ends: End; way: Point }[] = [], far = HallBolts.pace * ms / 1000;
     for (const bolt of this.all) {
-      const { ends } = bolt, to = ends?.at ?? (bolt.to !== undefined && this.where(bolt.to)) ?? undefined;
-      const [dx, dy] = to ? [to[0] - bolt.at[0], to[1] - bolt.at[1]] : bolt.toward ?? [0, 0], off = Math.hypot(dx, dy);
-      const by = to ? Math.min(off, far) : far, way: Point = off ? [dx / off, dy / off] : bolt.way;
-      bolt.at = [bolt.at[0] + way[0] * by, bolt.at[1] + way[1] * by];
-      [bolt.way, bolt.flown] = [way, bolt.flown + by];
-      const high = to ? HallBolts.high.meets : HallBolts.high.flies;
-      bolt.up += (high - bolt.up) * Math.min(1, to && off ? by / off : far / 6);
-      if (ends && off - by < 0.01) {
-        over.push({ ends, way });
-        this.broken.push({ id: bolt.id, at: bolt.at, up: bolt.up, since: 0 });
-        this.all = this.all.filter(b => b !== bolt);
+      const { arc, ends } = bolt, to = ends?.at ?? (bolt.to !== undefined && this.where(bolt.to));
+      if (to) { arc.to = to; }
+      const long = HallArc.long(arc);
+      bolt.flown = Math.min(long, bolt.flown + far);
+      const part = long ? bolt.flown / long : 1;
+      Object.assign(bolt, HallArc.place(arc, part), { way: HallArc.way(arc, part) });
+      if (ends && part >= 1) {
+        const { from: [x, y] } = arc, { id, at, up, way } = bolt;
+        over.push({ ends, way: long ? [(at[0] - x) / long, (at[1] - y) / long] : way });
+        this.broken.push({ id, at, up, way, since: 0 });
       }
     }
+    if (over.length) { this.all = this.all.filter(b => !b.ends || !this.broken.some(c => c.id === b.id)); }
     return over;
   }
 }

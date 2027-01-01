@@ -53,7 +53,7 @@ ${Array.from({ length: most }, (_, i) => `  if (turned.x < ${i}.5) { return text
 ${shown}`;
 
 // How many colours of light the card is told of together.
-export const lights = 8;
+export const lights = 12;
 
 // Somebody. form: how much darker they are; how far down their picture the water comes, and how much of them is seen
 // under it; and how much of the light that water throws they have. turned, self: a fire, which way it is, how strong,
