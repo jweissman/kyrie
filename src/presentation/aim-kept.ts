@@ -25,7 +25,7 @@ export class AimKept {
     const told = AimInstead.said(c, this.said(c, step)), weak = !!c.at.turn?.you;
     if (kept === 'last' && !weak) { return AimInstead.first(c, told); }
     const instead = AimInstead.grown(c, told);
-    return weak || instead === told || AimMeanwhile.elsewhere(instead, told, step) ? instead : undefined;
+    return weak || instead === told || AimMeanwhile.elsewhere(c, { instead, told, step }) ? instead : undefined;
   }
   // The least kept from of several.
   static least(steps: readonly Candidate[]): Candidate | undefined {
