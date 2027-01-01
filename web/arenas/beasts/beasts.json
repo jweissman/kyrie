@@ -185,6 +185,128 @@
       "like": "man", "girth": 25, "limb": 0.95, "jaw": 0.6, "stoop": 0.3, "blow": "claw",
       "colours": {
         "hide": [126, 128, 106], "under": [112, 114, 96], "bare": [108, 104, 88], "wear": [78, 72, 62],
-        "eye": [214, 206, 170] } }
+        "eye": [214, 206, 170] } },
+    "crow": {
+      "kind": "bird", "high": 30, "long": 20, "girth": 13, "deep": 14, "leg": 13, "limb": 0.8, "neck": 6,
+      "rise": 0.9, "droop": 0.8, "head": 14, "broad": 0.32, "snout": 0.46, "jaw": 0.5, "ear": 0, "horn": 0, "tail": 15,
+      "brush": 5, "tails": "fan", "beak": true, "stoop": 0.42, "wing": 42, "vane": 17, "wings": "feather", "blow": "bite",
+      "colours": {
+        "hide": [44, 44, 52], "under": [50, 50, 58], "bare": [40, 38, 40], "mane": [32, 32, 40], "horn": [52, 50, 52],
+        "eye": [160, 150, 130] } },
+    "hawk": {
+      "like": "crow", "high": 44, "long": 26, "girth": 18, "deep": 20, "leg": 19, "limb": 1.4, "neck": 7, "head": 17,
+      "broad": 0.36, "snout": 0.36, "jaw": 1, "tail": 20, "brush": 7, "stoop": 0.72, "wing": 66, "vane": 25, "blow": "claw",
+      "colours": {
+        "hide": [104, 78, 54], "under": [190, 168, 136], "bare": [196, 160, 70], "mane": [76, 56, 40],
+        "horn": [66, 60, 56], "eye": [214, 160, 50] } },
+    "owl": {
+      "like": "hawk", "high": 40, "long": 22, "girth": 21, "deep": 21, "leg": 12, "neck": 3, "rise": 1.1, "droop": 1.05,
+      "head": 19, "broad": 0.52, "snout": 0.2, "jaw": 0.8, "ear": 5, "tail": 12, "stoop": 1, "wing": 54,
+      "colours": {
+        "hide": [124, 102, 74], "under": [186, 168, 138], "bare": [150, 130, 100], "mane": [90, 72, 52],
+        "horn": [70, 62, 54], "eye": [226, 170, 50] } },
+    "hen": {
+      "like": "crow", "high": 34, "long": 24, "girth": 18, "deep": 20, "leg": 13, "neck": 12, "rise": 1.15, "head": 11,
+      "broad": 0.36, "snout": 0.36, "jaw": 0.4, "horn": 4, "tail": 14, "brush": 7, "stoop": 0.12, "wing": 26, "vane": 15,
+      "colours": {
+        "hide": [134, 84, 52], "under": [158, 110, 72], "bare": [190, 150, 78], "mane": [152, 50, 40],
+        "horn": [196, 164, 96], "eye": [20, 14, 12] } },
+    "lark": {
+      "like": "crow", "high": 16, "long": 11, "girth": 8, "deep": 8, "leg": 7, "limb": 0.5, "neck": 2.5, "head": 8.5,
+      "broad": 0.38, "snout": 0.36, "jaw": 0.25, "tail": 9, "brush": 2.6, "wing": 20, "vane": 9,
+      "colours": {
+        "hide": [128, 104, 72], "under": [196, 178, 144], "bare": [130, 96, 76], "mane": [92, 72, 50],
+        "horn": [96, 82, 64], "eye": [20, 14, 12] } },
+    "bat": {
+      "like": "crow", "high": 20, "long": 15, "girth": 10, "deep": 10, "leg": 8, "limb": 0.6, "neck": 2, "rise": 0.5,
+      "droop": 0.5, "head": 12, "broad": 0.36, "snout": 0.3, "jaw": 0.4, "ear": 9, "tail": 0, "stoop": 0.5, "wing": 50,
+      "vane": 27, "wings": "skin", "beak": null, "hovers": true,
+      "colours": {
+        "hide": [74, 60, 54], "under": [98, 80, 70], "bare": [62, 46, 46], "mane": [60, 48, 46], "eye": [20, 14, 14] } },
+    "runner": {
+      "like": "crow", "high": 108, "long": 56, "girth": 26, "deep": 32, "leg": 62, "limb": 2.4, "neck": 26, "rise": 0.9,
+      "droop": 0.95, "head": 34, "broad": 0.21, "snout": 0.6, "jaw": 0.55, "tail": 84, "brush": 10, "tails": "long",
+      "stoop": 0.1, "wing": 0, "arm": 20, "beak": null,
+      "colours": {
+        "hide": [112, 98, 66], "under": [160, 144, 104], "bare": [70, 60, 46], "mane": [84, 70, 50],
+        "horn": [204, 194, 166], "eye": [206, 160, 50] } },
+    "tyrant": {
+      "like": "runner", "high": 230, "long": 112, "girth": 68, "deep": 84, "leg": 122, "limb": 6, "neck": 34, "rise": 0.7,
+      "droop": 0.72, "head": 92, "broad": 0.24, "snout": 0.56, "jaw": 1, "tail": 150, "brush": 26, "arm": 24,
+      "colours": {
+        "hide": [88, 84, 62], "under": [132, 122, 90], "bare": [60, 54, 44], "mane": [66, 60, 46],
+        "horn": [204, 194, 166], "eye": [212, 150, 46] } },
+    "snake": {
+      "kind": "snake", "high": 30, "long": 130, "girth": 11, "deep": 9.5, "limb": 1, "neck": 0, "head": 14, "broad": 0.3,
+      "snout": 0.5, "jaw": 0.7, "ear": 0, "horn": 0, "tail": 0, "stoop": 0, "rears": 0.17, "blow": "bite",
+      "colours": {
+        "hide": [88, 92, 58], "under": [168, 156, 112], "bare": [120, 50, 48], "mane": [60, 62, 40],
+        "horn": [214, 206, 184], "eye": [214, 170, 50] } },
+    "viper": {
+      "like": "snake", "long": 96, "girth": 12, "deep": 10, "head": 16, "broad": 0.4, "jaw": 1, "rears": 0.2,
+      "colours": {
+        "hide": [126, 96, 62], "under": [176, 150, 112], "bare": [120, 50, 48], "mane": [84, 60, 42],
+        "horn": [214, 206, 184], "eye": [214, 120, 40] } },
+    "naga": {
+      "like": "snake", "high": 120, "long": 300, "girth": 26, "deep": 23, "head": 32, "rears": 0.26, "hood": 34, "horn": 10,
+      "colours": {
+        "hide": [56, 84, 82], "under": [176, 158, 110], "bare": [120, 50, 48], "mane": [150, 120, 60],
+        "horn": [214, 206, 184], "eye": [226, 180, 60] } },
+    "worm": {
+      "like": "snake", "high": 90, "long": 420, "girth": 74, "deep": 70, "head": 60, "broad": 0.58, "jaw": 1, "rears": 0.22,
+      "maw": true, "blunt": true,
+      "colours": {
+        "hide": [104, 70, 92], "under": [140, 104, 116], "bare": [66, 28, 34], "mane": [80, 52, 70],
+        "horn": [210, 200, 176] } },
+    "centipede": {
+      "like": "snake", "high": 14, "long": 90, "girth": 14, "deep": 7.5, "head": 12, "broad": 0.5, "jaw": 0.8, "rears": 0,
+      "legs": 11, "blunt": true, "horn": 12,
+      "colours": {
+        "hide": [96, 46, 34], "under": [136, 88, 58], "bare": [176, 120, 62], "mane": [70, 34, 28],
+        "horn": [170, 120, 66], "eye": [20, 14, 12] } },
+    "eel": {
+      "like": "snake", "long": 120, "girth": 13, "deep": 14, "head": 16, "broad": 0.3, "rears": 0.03, "fin": 5,
+      "colours": {
+        "hide": [56, 64, 66], "under": [128, 130, 116], "bare": [92, 50, 50], "mane": [44, 52, 56],
+        "horn": [214, 206, 184], "eye": [200, 190, 120] } },
+    "couatl": {
+      "like": "snake", "high": 130, "long": 260, "girth": 21, "deep": 19, "head": 26, "rears": 0.16, "aloft": 62, "wing": 118, "vane": 52,
+      "wings": "feather", "fin": 7,
+      "colours": {
+        "hide": [60, 116, 84], "under": [196, 176, 104], "bare": [120, 50, 48], "mane": [176, 76, 52],
+        "horn": [214, 206, 184], "eye": [226, 186, 70] } },
+    "griffon": {
+      "like": "cat", "high": 92, "long": 84, "girth": 32, "deep": 40, "limb": 1.5, "neck": 24, "rise": 0.7, "droop": 0.85,
+      "head": 32, "broad": 0.3, "snout": 0.4, "jaw": 1, "beak": true, "ears": "up", "ear": 9, "mane": 5, "wing": 128, "vane": 56, "wings": "feather",
+      "colours": {
+        "hide": [150, 112, 66], "under": [196, 170, 128], "bare": [64, 44, 38], "mane": [112, 78, 48],
+        "horn": [84, 72, 58], "eye": [214, 170, 50] } },
+    "pegasus": {
+      "like": "horse", "wing": 138, "vane": 58, "wings": "feather",
+      "colours": {
+        "hide": [200, 196, 188], "under": [186, 182, 174], "bare": [90, 80, 76], "mane": [170, 164, 154] } },
+    "hippogriff": {
+      "like": "pegasus", "neck": 40, "droop": 1.05, "head": 36, "broad": 0.25, "snout": 0.4, "beak": true, "blow": "claw",
+      "colours": {
+        "hide": [132, 100, 72], "under": [176, 152, 120], "bare": [60, 50, 44], "mane": [96, 70, 50],
+        "horn": [196, 158, 74], "eye": [214, 170, 50] } },
+    "owlbear": {
+      "like": "bear", "high": 96, "beak": true, "ear": 0, "broad": 0.42, "snout": 0.36, "head": 38, "mane": 0,
+      "colours": {
+        "hide": [112, 86, 60], "under": [158, 134, 104], "bare": [56, 46, 40], "mane": [84, 62, 44], "horn": [190, 166, 110],
+        "eye": [222, 168, 50] } },
+    "mephit": {
+      "like": "imp", "wing": 52, "vane": 34, "wings": "skin" },
+    "gargoyle": {
+      "like": "imp", "high": 116, "girth": 36, "deep": 28, "wide": 46, "hips": 30, "arm": 58, "leg": 50, "limb": 1.5, "neck": 8, "head": 26,
+      "snout": 0.24, "jaw": 1, "ear": 12, "horn": 12, "tail": 52, "stoop": 0.5, "wing": 96, "vane": 60, "wings": "skin",
+      "colours": {
+        "hide": [112, 112, 108], "under": [100, 100, 96], "bare": [84, 84, 82], "eye": [214, 90, 40] } },
+    "fiend": {
+      "like": "minotaur", "high": 190, "snout": 0.2, "jaw": 1, "ear": 10, "horn": 26, "tail": 70, "wing": 150, "vane": 92,
+      "wings": "skin", "wears": "cloth",
+      "colours": {
+        "hide": [110, 42, 34], "under": [100, 38, 32], "bare": [58, 26, 26], "wear": [50, 38, 34], "horn": [70, 58, 50],
+        "eye": [240, 180, 60] } }
   }
 }

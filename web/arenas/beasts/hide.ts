@@ -11,19 +11,21 @@ export const Coat = { hide: Ink.hair, under: Ink.hose, bare: Ink.skin, mane: Ink
 // faces,
 // by an angle up from straight ahead, where that is not the way from the last to the next.
 export interface Cut { at: V; w: number; d?: number; on: Hung['bones']; ink?: number; dark?: number; push?: number; tilt?: number }
-// How a part is skinned. sides: how many; ends: whether it is shut at each; under: how much darker its lower side is.
+// How a part is skinned. sides: how many; ends: whether it is shut at each; under: how much darker its lower side is;
+// belly: that
+// is in its lighter hide.
 export interface Skin { sides?: number; ink?: number; under?: number; ends?: readonly [boolean,
-  boolean]; start?: number }
+  boolean]; start?: number; belly?: boolean }
 
 // The skin of beasts, by a few cross-sections to a part (DR-714), on the mesh that people are made in.
 export class Hide {
   constructor(readonly mesh: Mesh) {}
   // A part through its cuts, each square to the way from the one before it to the one after.
   tube(cuts: readonly Cut[],
-    { sides = 6, ink = Coat.hide, under = 0.4, ends = [true, true], start = 0 }: Skin = {}): number[][] {
+    { sides = 6, ink = Coat.hide, under = 0.4, ends = [true, true], start = 0, belly = false }: Skin = {}): number[][] {
     const { mesh } = this;
     mesh.apart();
-    const all = { sides, ink, under, start }, rings = cuts.map((_, i) => this.ring(cuts, i, all));
+    const all = { sides, ink, under, start, belly }, rings = cuts.map((_, i) => this.ring(cuts, i, all));
     for (let i = 1; i < rings.length; i++) { mesh.tube(rings[i - 1]!, rings[i]!); }
     for (const [end, i] of [[0, 0], [1, rings.length - 1]] as const) {
       if (!ends[end]) { continue; }
@@ -34,10 +36,15 @@ export class Hide {
     }
     return rings;
   }
-  private ring(cuts: readonly Cut[], i: number, { sides, ink, under, start }: Required<Omit<Skin, 'ends'>>): number[] {
+  private ring(cuts: readonly Cut[], i: number, { sides, ink, under, start, belly }: Required<Omit<Skin,
+    'ends'>>): number[] {
     const { at, w, d = w, on, dark = 1, push = 0, ...own } = cuts[i]!, [r, f] = Hide.square(cuts, i);
-    return this.mesh.hoop({ on: at, r, f, w, d, push, bones: on, ink: own.ink ?? ink, dark,
+    const ring = this.mesh.hoop({ on: at, r, f, w, d, push, bones: on, ink: own.ink ?? ink, dark,
       inner: [[0, 0, -1], under] }, sides, start);
+    for (const n of belly ? ring : []) {
+      if (this.mesh.told(n).at[2] < at[2] - d * 0.3) { this.mesh.dye(n, Coat.under); }
+    }
+    return ring;
   }
   private static square(cuts: readonly Cut[], i: number): readonly [V, V] {
     const { tilt } = cuts[i]!, u = tilt === undefined
@@ -56,7 +63,8 @@ export class Hide {
     mesh.shut(ring, mesh.corner({ at: to, on: from, bones: on, ink }));
   }
   // A flat thing seen from both sides, as an ear or a wing is: its edge told in order from its root.
-  flap(places: readonly V[], on: readonly Hung['bones'][], { ink = Coat.hide, dark = 1, thick = 0.8 } = {}): void {
+  flap(places: readonly V[], on: readonly Hung['bones'][],
+    { ink = Coat.hide, dark = 1, thick = 0.8 }: { ink?: number; dark?: number; thick?: number } = {}): void {
     const { mesh } = this, [a, b, c] = places as [V, V, V],
       way = Space.unit(Space.cross(Space.from(a, b), Space.from(a, c)));
     for (const side of [1, -1]) {

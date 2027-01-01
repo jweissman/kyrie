@@ -1,6 +1,7 @@
 import type { V } from '../figure/space';
 import type { Four } from './kinds';
 import type { Limb } from './rig';
+import { Wings, type Pair } from './wings';
 
 // The bones of a beast on four legs, by number: its haunches, its chest, its neck in two, its head and its jaw, three
 // lengths of tail, and three to a leg: the two behind first, and the left of each first.
@@ -17,8 +18,9 @@ export class FourFrame {
   readonly face: V;
   readonly tail: readonly [V, V, V, V];
   readonly limbs: readonly Limb[];
+  readonly wing: Pair;
   constructor(readonly m: Four) {
-    const { high, long, deep, croup, neck, rise, droop, head, tail } = m, half = long / 2, hips = high * croup;
+    const { high, long, girth, deep, croup, neck, rise, droop, head, tail } = m, half = long / 2, hips = high * croup;
     this.hip = [-half, 0, hips - deep * 0.42];
     this.back = [0, 0, (high + hips) / 2 - deep * 0.4];
     this.withers = [half, 0, high - deep * 0.42];
@@ -27,6 +29,7 @@ export class FourFrame {
     this.nape = up(this.neck, rise * 0.85, neck * 0.55);
     this.skull = up(this.nape, rise * 1.15, neck * 0.45);
     this.face = up(this.skull, rise - droop, head);
+    this.wing = { root: [half - deep * 0.3, girth * 0.4, high - deep * 0.16], first: Wings.bone };
     const root: V = [-half - deep * 0.3, 0, hips - deep * 0.14], hangs = m.foot === 'hoof' ? -1.25 : -0.8;
     const one = up(root, Math.PI - hangs * 0.75, tail * 0.34), two = up(one, Math.PI - hangs, tail * 0.33);
     this.tail = [root, one, two, up(two, Math.PI - hangs * 0.8, tail * 0.33)];

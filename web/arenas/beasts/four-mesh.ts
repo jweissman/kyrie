@@ -3,6 +3,7 @@ import { FourBone as B, type FourFrame } from './four-frame';
 import { Coat, type Cut, type Hide } from './hide';
 import type { Four } from './kinds';
 import type { Limb } from './rig';
+import { Wings } from './wings';
 
 // A beast on four legs in the round, from its measures: one skin from its rump to its nape, a head and a jaw set on
 // that,
@@ -16,6 +17,7 @@ export class FourMesh {
     this.horns();
     if (to.m.mane) { this.mane(); }
     this.tail();
+    new Wings(hide, to.wing, to.m);
     for (const [i, limb] of to.limbs.entries()) { this.leg(limb, i < 2); }
   }
   // How wide and how deep its trunk is at its hips and at its shoulders, where its legs grow out of it.
@@ -45,7 +47,8 @@ export class FourMesh {
       this.across(half - deep * 0.02, [0.94, 1], [B.chest], hump),
       { at: chest, w: girth * 0.33, d: low, on: [B.chest, B.neck, 0.4], tilt: slant },
       { at: nape, w: thin * 1.05, d: thin * 1.45, on: [B.neck, B.nape, 0.5] },
-      { at: skull, w: thin * 0.92, d: thin * 1.05, on: [B.nape, B.head, 0.6] }], { sides: 8, start: 0.5, under: 0.5 });
+      { at: skull, w: thin * 0.92, d: thin * 1.05, on: [B.nape, B.head, 0.6] }],
+        { sides: 8, start: 0.5, under: 0.4, belly: true });
   }
   // A place on the head: so far along it, and so far over it, each in parts of how long it is.
   private on(along: number, over = 0, side = 0): V {
@@ -62,6 +65,7 @@ export class FourMesh {
   private head(): void {
     const { snout, jaw, head, broad: half } = this.to.m, brow = 1 - snout;
     const thin = 0.08 + 0.1 * jaw;
+    if (this.to.m.beak) { this.beak(brow); return; }
     this.hide.tube([this.cut([-0.16, 0.02], [half * 0.55, half * 0.62], B.head),
       this.cut([0.04, 0.03], [half, half * 0.95], B.head),
       this.cut([brow * 0.72, 0.04], [half * 0.94, half * 0.86], B.head),
@@ -72,7 +76,24 @@ export class FourMesh {
       this.hide.eye([x, side * half * head * 0.8, z], [0.45, side, 0.55], head * 0.06, { on: B.head });
     }
   }
+  // The head of a bird upon it, round, with a beak as heavy as its jaw.
+  private beak(brow: number): void {
+    const { snout, jaw, head, broad: half } = this.to.m, thick = half * (0.42 + 0.3 * jaw), at = brow - 0.1;
+    this.hide.tube([this.cut([-0.16, 0.02], [half * 0.6, half * 0.65], B.head),
+      this.cut([0.06, 0.05], [half, half], B.head),
+      this.cut([at * 0.8, 0.05], [half * 0.95, half * 0.9], B.head),
+        this.cut([at, 0.02], [half * 0.6, half * 0.6], B.head)], { sides: 6, under: 0.3 });
+    this.hide.tube([this.cut([at - 0.05, 0.03], [thick, thick], B.head),
+      this.cut([at + snout * 0.5, 0.05], [thick * 0.66, thick * 0.8], B.head),
+      this.cut([at + snout * 0.95, -thick * 0.9], [thick * 0.14, thick * 0.24], B.head)],
+        { sides: 4, ink: Coat.horn, under: 0.25 });
+    for (const side of [-1, 1]) {
+      const [x, , z] = this.on(at * 0.8, half * 0.42);
+      this.hide.eye([x, side * half * head * 0.86, z], [0.6, side, 0.4], head * 0.08, { on: B.head });
+    }
+  }
   private jaw(): void {
+    if (this.to.m.beak) { return; }
     const { snout, jaw, broad: half } = this.to.m, brow = 1 - snout, thin = 0.06 + 0.1 * jaw;
     this.hide.tube([this.cut([brow * 0.4, -half * 0.75], [half * 0.6, half * 0.4], B.jaw),
       this.cut([brow * 1.05, -0.05 - thin], [thin * 1.05, thin * 0.55], B.jaw),

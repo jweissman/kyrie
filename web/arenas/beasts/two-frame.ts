@@ -1,6 +1,7 @@
 import type { V } from '../figure/space';
 import type { Two } from './kinds';
 import type { Limb } from './rig';
+import { Wings, type Pair } from './wings';
 
 // The bones of a beast on two legs: its hips and chest, its neck, its head and its jaw, three lengths of tail, and
 // three
@@ -17,6 +18,7 @@ export class TwoFrame {
   readonly tail: readonly [V, V, V, V];
   readonly arms: readonly (readonly [V, V, V])[];
   readonly legs: readonly Limb[];
+  readonly wing: Pair;
   // Whether it goes on its toes, its heel high behind it, as what has a tail and a snout does.
   readonly toes: boolean;
   constructor(readonly m: Two) {
@@ -36,6 +38,8 @@ export class TwoFrame {
       const bend: V = [top[0] - arm * 0.02, top[1] + s * arm * 0.13, top[2] - arm * 0.5];
       return [top, bend, [bend[0] + arm * 0.05, bend[1] + s * arm * 0.05, bend[2] - arm * 0.46]];
     });
+    this.wing = { root: [this.ribs[0] - m.deep * 0.44, wide * 0.1, this.ribs[2] + (this.neck[2] - this.ribs[2]) * 0.6],
+      first: Wings.bone, tilt: 1.25 - stoop * 0.5 };
     this.legs = [-1, 1].map(s => this.leg(s));
   }
   // So far from a place, forward by an angle from straight up.

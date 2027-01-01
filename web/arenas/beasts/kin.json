@@ -17,7 +17,7 @@
     { "type": "ooze", "as": "shapeless" }, { "type": "elemental", "as": "shapeless" },
     { "type": "dragon", "as": "dragon" }, { "type": "vermin", "as": "insect" }, { "type": "plant", "as": "armed" },
     { "does": "tentacles", "as": "armed" }, { "does": "arms", "as": "armed" }, { "does": "hooves", "as": "horse" },
-    { "type": "animal", "does": "talons", "as": "bird" }, { "type": "beast", "does": "talons", "as": "bird" },
+    { "type": "animal", "does": "talons", "as": "hawk" }, { "type": "beast", "does": "talons", "as": "hawk" },
     { "type": "animal", "does": "gore", "as": "ox" }, { "type": "beast", "does": "gore", "as": "ox" },
     { "type": "animal", "does": "claws", "as": "cat" }, { "type": "beast", "does": "claws", "as": "cat" },
     { "type": "animal", "as": "wolf" }, { "type": "beast", "as": "wolf" }, { "type": "giant", "as": "ogre" },
@@ -29,37 +29,27 @@
       "howler~", "yeth hound", "shadow mastiff", "barghest~"] },
     { "as": "cat", "size": "Large", "names": [
       "cat", "lion", "tiger", "leopard", "cheetah", "panther", "hellcat", "dragonne~", "displacer~", "lammasu~",
-      "manticore~", "chimera~", "sea cat~", "androsphinx~", "gynosphinx~", "criosphinx~", "hieracosphinx~",
-      "griffon~", "lamia~"] },
-    { "as": "bear", "size": "Large", "names": [
-      "bear", "owlbear~", "render~", "bear form", "tarrasque~"] },
-    { "as": "boar", "names": [
-      "boar", "pig", "boar form"] },
+      "manticore~", "chimera~", "sea cat~", "androsphinx~", "gynosphinx~", "criosphinx~", "lamia~"] },
+    { "as": "bear", "size": "Large", "names": ["bear", "render~", "bear form", "tarrasque~"] },
+    { "as": "boar", "names": ["boar", "pig", "boar form"] },
     { "as": "horse", "size": "Large", "names": [
-      "horse", "warhorse", "pony", "mule", "donkey", "zebra", "nightmare", "cauchemar", "pegasus~", "hippogriff~",
-      "centaur~", "unicorn~", "charger~", "camel~", "dromedary~"] },
-    { "as": "stag", "names": [
-      "stag", "deer", "elk"] },
+      "horse", "warhorse", "pony", "mule", "donkey", "zebra", "nightmare", "cauchemar", "centaur~", "unicorn~",
+      "charger~", "camel~", "dromedary~"] },
+    { "as": "stag", "names": ["stag", "deer", "elk"] },
     { "as": "ox", "size": "Large", "names": [
       "bison", "ox", "cow", "bull", "gorgon", "rhinoceros~", "rhino~", "triceratops~", "three horn~", "catoblepas~",
       "bulette~"] },
-    { "as": "elephant", "size": "Huge", "names": [
-      "elephant~", "mammoth~"] },
-    { "as": "goat", "names": [
-      "goat", "ram", "sheep~"] },
+    { "as": "elephant", "size": "Huge", "names": ["elephant~", "mammoth~"] },
+    { "as": "goat", "names": ["goat", "ram", "sheep~"] },
     { "as": "rat", "size": "Small", "names": [
       "rat", "dire rat", "mouse", "rat form", "squirrel~", "rabbit~", "kangaroo rat~"] },
-    { "as": "badger", "size": "Small", "names": [
-      "badger", "wolverine", "hedgehog~", "mole~", "marmot~"] },
-    { "as": "monkey", "size": "Small", "names": [
-      "monkey"] },
-    { "as": "weasel", "names": [
-      "weasel", "ferret", "stoat", "otter"] },
+    { "as": "badger", "size": "Small", "names": ["badger", "wolverine", "hedgehog~", "mole~", "marmot~"] },
+    { "as": "monkey", "size": "Small", "names": ["monkey"] },
+    { "as": "weasel", "names": ["weasel", "ferret", "stoat", "otter"] },
     { "as": "lizard", "names": [
       "lizard", "monitor", "crocodile", "basilisk~", "pseudodragon~", "shocker lizard", "behir~", "toad~", "frog~",
       "turtle~", "tojanida~", "dragon turtle~", "mud skimmer~", "shore brooder~", "plate back~", "lantern neck~"] },
-    { "as": "ape", "size": "Large", "names": [
-      "ape", "baboon", "girallon~", "skum~", "sasquatch"] },
+    { "as": "ape", "size": "Large", "names": ["ape", "baboon", "girallon~", "skum~", "sasquatch"] },
     { "as": "human", "names": [
       "human", "human form", "noble~", "janni~", "discerner~", "kyton~", "medusa~", "mind destroyer~"] },
     { "as": "half_elf", "names": ["half elf"] },
@@ -73,11 +63,10 @@
     { "as": "svirfneblin", "names": ["svirfneblin"] },
     { "as": "halfling", "names": ["halfling"] },
     { "as": "half_orc", "names": ["half orc"] },
-    { "as": "aasimar", "names": [
-      "aasimar", "angel~", "deva~", "solar~", "planetar~", "archon~", "trumpet archon~", "celestial~"] },
-    { "as": "tiefling", "names": ["tiefling", "erinyes~", "succubus~"] },
+    { "as": "aasimar", "names": ["aasimar", "planetar~", "celestial~"] },
+    { "as": "tiefling", "names": ["tiefling"] },
     { "as": "satyr", "names": ["satyr~"] },
-    { "as": "nymph", "names": ["nymph", "nixie~", "sprite~", "pixie~"] },
+    { "as": "nymph", "names": ["nymph", "nixie~"] },
     { "as": "dryad", "names": ["dryad~"] },
     { "as": "djinni", "names": ["djinni~"] },
     { "as": "efreeti", "names": ["efreeti", "ifrit"] },
@@ -90,53 +79,31 @@
     { "as": "fire_giant", "names": ["fire giant"] },
     { "as": "cloud_giant", "names": ["cloud giant"] },
     { "as": "storm_giant", "names": ["storm giant", "titan~"] },
-    { "as": "goblin", "size": "Small", "names": [
-      "goblin", "choker~"] },
-    { "as": "orc", "names": [
-      "orc", "hobgoblin", "bugbear", "bailiff~"] },
+    { "as": "goblin", "size": "Small", "names": ["goblin", "choker~"] },
+    { "as": "orc", "names": ["orc", "hobgoblin", "bugbear", "bailiff~"] },
     { "as": "gnoll", "names": [
-      "gnoll", "hybrid form", "hybrid boar form~", "leonal", "rakshasa", "barbazu~", "wendigo~",
-      "hound archon"] },
-    { "as": "kobold", "size": "Small", "names": [
-      "kobold", "kobold zombie"] },
+      "gnoll", "hybrid form", "hybrid boar form~", "leonal", "rakshasa", "barbazu~", "wendigo~", "hound archon"] },
+    { "as": "kobold", "size": "Small", "names": ["kobold", "kobold zombie"] },
     { "as": "lizardman", "names": [
-      "lizardfolk", "troglodyte", "sahuagin", "locathah", "locatah", "babau~", "hezrou~", "barbed devil~",
-      "yuanti~", "xill~", "slaad~"] },
-    { "as": "ogre", "size": "Large", "names": [
-      "ogre", "athach~", "ettin~", "ogre mage"] },
+      "lizardfolk", "troglodyte", "sahuagin", "locathah", "locatah", "babau~", "hezrou~", "barbed devil~", "yuanti~",
+      "xill~", "slaad~"] },
+    { "as": "ogre", "size": "Large", "names": ["ogre", "athach~", "ettin~", "ogre mage"] },
     { "as": "troll", "size": "Large", "names": [
       "troll", "hag", "annis", "grendel", "ettercap~", "drider~", "nightwalker~"] },
-    { "as": "minotaur", "size": "Large", "names": [
-      "minotaur", "horned devil~", "balor~", "pit fiend~", "glabrezu~", "nalfeshnee~", "fiend~", "gelugon~"] },
-    { "as": "imp", "size": "Small", "names": [
-      "imp~", "quasit~", "dretch", "mephit~", "homunculus~", "gargoyle~", "magmin~", "lemure~", "vargouille~",
-      "grig~", "osyluth~", "bone devil~"] },
+    { "as": "minotaur", "size": "Large", "names": ["minotaur", "glabrezu~", "nalfeshnee~", "gelugon~"] },
+    { "as": "imp", "size": "Small", "names": ["quasit~", "dretch", "magmin~", "lemure~", "osyluth~", "bone devil~"] },
     { "as": "golem", "size": "Large", "names": [
       "golem", "guardian~", "animated object~", "clockwork soldier~", "automaton", "shambling mound~", "treant~",
       "zelekhut~", "retriever~", "colossus", "kolyarut~", "marut~"] },
-    { "as": "skeleton", "names": [
-      "skeleton", "bodak~", "devourer~", "mohrg", "lich~"] },
-    { "as": "dead", "names": [
-      "zombie", "ghoul", "ghast", "mummy", "wight", "revenant", "toll widow~"] },
-    { "as": "bird", "names": [
-      "eagle", "hawk", "owl", "raven", "roc", "crow", "falcon", "grouse", "curlew", "lark", "hen", "harpy",
-      "arrowhawk", "avoral", "cockatrice", "vrock", "achaierai", "deinonychus", "megaraptor", "tyrannosaurus",
-      "tyrant", "digester", "destrachan", "fern runner", "hook claw", "stilt runner", "hummingbird", "dawn piper",
-      "ethereal filcher", "ethereal marauder"] },
-    { "as": "bat", "names": [
-      "bat", "nightwing", "cloaker", "darkmantle", "sail wing", "yrthak", "bone kite", "glide lizard", "rast",
-      "stirge"] },
-    { "as": "serpent", "names": [
-      "snake", "viper", "naga", "couatl", "worm", "centipede", "eel", "grick", "lillend", "marilith", "salamander",
-      "nightcrawler", "remorhaz", "thoqqua", "ravid", "delver", "wyrm"] },
+    { "as": "skeleton", "names": ["skeleton", "bodak~", "devourer~", "mohrg", "lich~"] },
+    { "as": "dead", "names": ["zombie", "ghoul", "ghast", "mummy", "wight", "revenant", "toll widow~"] },
     { "as": "swimmer", "names": [
       "shark", "whale", "orca", "porpoise", "dolphin", "pike", "manta ray", "aboleth", "merfolk", "triton",
       "elasmosaurus", "plesiosaur"] },
     { "as": "insect", "names": [
       "ant", "bee", "wasp", "beetle", "mantis", "ankheg", "formian", "rust monster", "spider eater", "chuul",
       "butterfly", "moth", "dragonfly", "bone scuttler", "gelugon"] },
-    { "as": "spider", "names": [
-      "spider", "scorpion", "aranea", "bebilith", "retriever"] },
+    { "as": "spider", "names": ["spider", "scorpion", "aranea", "bebilith", "retriever"] },
     { "as": "armed", "names": [
       "octopus", "squid", "kraken", "hydra", "otyugh", "roper", "chaos beast", "assassin vine", "violet fungus",
       "tendriculos", "mouther", "xorn", "phantom fungus", "shrieker"] },
@@ -145,143 +112,142 @@
       "allip", "stalker", "belker", "spirit", "banshee", "air elemental"] },
     { "as": "dragon", "names": [
       "dragon", "wyvern", "wyrmling", "drake", "dragon skeleton", "pseudodragon", "half dragon"] },
-    { "as": "swarm", "names": [
-      "swarm"] }
+    { "as": "swarm", "names": ["swarm"] },
+    { "as": "griffon", "size": "Large", "names": ["griffon", "hieracosphinx"] },
+    { "as": "pegasus", "size": "Large", "names": ["pegasus"] },
+    { "as": "hippogriff", "size": "Large", "names": ["hippogriff"] },
+    { "as": "owlbear", "size": "Large", "names": ["owlbear"] },
+    { "as": "mephit", "size": "Small", "names": ["mephit", "imp", "homunculus~", "vargouille~"] },
+    { "as": "gargoyle", "names": ["gargoyle"] },
+    { "as": "fiend", "size": "Large", "names": ["fiend", "balor", "pit fiend", "horned devil"] },
+    { "as": "angel", "names": ["angel", "deva", "solar", "planetar", "archon", "trumpet archon"] },
+    { "as": "fallen", "names": ["erinyes"] },
+    { "as": "succubus", "names": ["succubus"] },
+    { "as": "sprite", "names": ["sprite", "pixie", "grig~"] },
+    { "as": "crow", "size": "Tiny", "names": ["crow", "raven", "dawn piper~"] },
+    { "as": "hawk", "size": "Small", "names": [
+      "hawk", "eagle", "falcon", "roc", "arrowhawk~", "avoral~", "vrock~", "harpy~"] },
+    { "as": "owl", "size": "Tiny", "names": ["owl"] },
+    { "as": "hen", "size": "Tiny", "names": ["hen", "grouse", "cockatrice~"] },
+    { "as": "lark", "size": "Diminutive", "names": ["lark", "hummingbird~", "curlew~"] },
+    { "as": "runner", "size": "Large", "names": [
+      "deinonychus", "megaraptor", "fern runner", "hook claw", "stilt runner", "achaierai~", "digester~",
+      "destrachan~", "ethereal filcher~", "ethereal marauder~"] },
+    { "as": "tyrant", "size": "Huge", "names": ["tyrannosaurus", "tyrant"] },
+    { "as": "bat", "size": "Tiny", "names": [
+      "bat", "nightwing", "sail wing~", "bone kite~", "glide lizard~", "cloaker~", "darkmantle~", "yrthak~", "rast~",
+      "stirge~"] },
+    { "as": "snake", "names": ["snake", "ravid~", "wyrm~"] },
+    { "as": "viper", "names": ["viper"] },
+    { "as": "naga", "size": "Large", "names": ["naga", "lillend~", "marilith~", "salamander~"] },
+    { "as": "worm", "size": "Gargantuan", "names": ["worm", "nightcrawler", "grick~", "thoqqua~", "delver~"] },
+    { "as": "centipede", "names": ["centipede", "remorhaz~"] },
+    { "as": "eel", "names": ["eel"] },
+    { "as": "couatl", "size": "Large", "names": ["couatl"] }
   ],
   "marks": [
-    { "part": "a person, in clothes", "state": "drawn", "names": [
-      "human", "human form", "aasimar", "nymph"] },
-    { "part": "a broad low body and a beard", "state": "drawn", "names": [
-      "dwarf", "duergar", "azer", "derro"] },
-    { "part": "a low body and a great nose", "state": "drawn", "names": [
-      "gnome", "svirfneblin"] },
-    { "part": "a low body and a round face", "state": "drawn", "names": [
-      "halfling"] },
-    { "part": "pointed ears and a narrow face", "state": "drawn", "names": [
-      "elf", "drow", "half elf"] },
-    { "part": "horns on a person", "state": "drawn", "names": [
-      "tiefling", "efreeti", "ifrit"] },
-    { "part": "a pale face and dark hair", "state": "drawn", "names": [
-      "vampire"] },
+    { "part": "a person, in clothes", "state": "drawn", "names": ["human", "human form", "aasimar", "nymph"] },
+    { "part": "a broad low body and a beard", "state": "drawn", "names": ["dwarf", "duergar", "azer", "derro"] },
+    { "part": "a low body and a great nose", "state": "drawn", "names": ["gnome", "svirfneblin"] },
+    { "part": "a low body and a round face", "state": "drawn", "names": ["halfling"] },
+    { "part": "pointed ears and a narrow face", "state": "drawn", "names": ["elf", "drow", "half elf"] },
+    { "part": "horns on a person", "state": "drawn", "names": ["tiefling", "efreeti", "ifrit"] },
+    { "part": "a pale face and dark hair", "state": "drawn", "names": ["vampire"] },
     { "part": "a person's shape, twice as tall", "state": "drawn", "names": [
       "hill giant", "stone giant", "frost giant", "fire giant", "cloud giant", "storm giant"] },
-    { "part": "a goat's legs", "state": "must", "names": [
-      "satyr"] },
-    { "part": "snakes for hair", "state": "must", "names": [
-      "medusa"] },
-    { "part": "arms about its mouth", "state": "must", "names": [
-      "mind destroyer"] },
-    { "part": "chains", "state": "wanted", "names": [
-      "kyton"] },
-    { "part": "no eyes", "state": "wanted", "names": [
-      "grimlock"] },
+    { "part": "a goat's legs", "state": "must", "names": ["satyr"] },
+    { "part": "snakes for hair", "state": "must", "names": ["medusa"] },
+    { "part": "arms about its mouth", "state": "must", "names": ["mind destroyer"] },
+    { "part": "chains", "state": "wanted", "names": ["kyton"] },
+    { "part": "no eyes", "state": "wanted", "names": ["grimlock"] },
     { "part": "a long jaw, ears up and a brush of a tail", "state": "drawn", "names": [
       "wolf", "worg", "hound", "hellhound", "warhound", "mastiff", "dog", "shadow mastiff"] },
-    { "part": "a hump at the shoulder and a broad head", "state": "drawn", "names": [
-      "bear", "bear form"] },
-    { "part": "tusks and a ridge of bristles", "state": "drawn", "names": [
-      "boar", "boar form", "pig"] },
+    { "part": "a hump at the shoulder and a broad head", "state": "drawn", "names": ["bear", "bear form"] },
+    { "part": "tusks and a ridge of bristles", "state": "drawn", "names": ["boar", "boar form", "pig"] },
     { "part": "a long neck with a mane", "state": "drawn", "names": [
       "horse", "warhorse", "pony", "mule", "donkey", "nightmare", "cauchemar"] },
-    { "part": "antlers", "state": "drawn", "names": [
-      "stag", "deer"] },
-    { "part": "horns and a high shoulder", "state": "drawn", "names": [
-      "bison", "ox", "cow", "bull", "gorgon"] },
-    { "part": "curled horns", "state": "drawn", "names": [
-      "goat", "ram"] },
-    { "part": "a bare tail and a low back", "state": "drawn", "names": [
-      "rat", "mouse", "rat form"] },
-    { "part": "a long low body", "state": "drawn", "names": [
-      "weasel", "ferret", "stoat", "otter"] },
+    { "part": "antlers", "state": "drawn", "names": ["stag", "deer"] },
+    { "part": "horns and a high shoulder", "state": "drawn", "names": ["bison", "ox", "cow", "bull", "gorgon"] },
+    { "part": "curled horns", "state": "drawn", "names": ["goat", "ram"] },
+    { "part": "a bare tail and a low back", "state": "drawn", "names": ["rat", "mouse", "rat form"] },
+    { "part": "a long low body", "state": "drawn", "names": ["weasel", "ferret", "stoat", "otter"] },
     { "part": "a belly near the floor and a thick tail", "state": "drawn", "names": [
       "lizard", "monitor", "crocodile"] },
-    { "part": "arms to its knees", "state": "drawn", "names": [
-      "ape", "baboon", "troll"] },
-    { "part": "a round head and a long tail", "state": "drawn", "names": [
-      "cat", "panther", "hellcat"] },
-    { "part": "a long tail over an arm's reach", "state": "drawn", "names": [
-      "monkey"] },
+    { "part": "arms to its knees", "state": "drawn", "names": ["ape", "baboon", "troll"] },
+    { "part": "a round head and a long tail", "state": "drawn", "names": ["cat", "panther", "hellcat"] },
+    { "part": "a long tail over an arm's reach", "state": "drawn", "names": ["monkey"] },
     { "part": "ears out to the sides and an underjaw", "state": "drawn", "names": [
       "goblin", "orc", "hobgoblin", "bugbear"] },
-    { "part": "a hound's head on a man", "state": "drawn", "names": [
-      "gnoll", "hybrid form", "hound archon"] },
-    { "part": "horns, a snout and a tail", "state": "drawn", "names": [
-      "kobold", "kobold zombie"] },
-    { "part": "a lizard's head and tail on a man", "state": "drawn", "names": [
-      "lizardfolk", "troglodyte"] },
-    { "part": "a great belly, tusks and a stoop", "state": "drawn", "names": [
-      "ogre"] },
-    { "part": "a bull's head on a man", "state": "drawn", "names": [
-      "minotaur"] },
+    { "part": "a hound's head on a man", "state": "drawn", "names": ["gnoll", "hybrid form", "hound archon"] },
+    { "part": "horns, a snout and a tail", "state": "drawn", "names": ["kobold", "kobold zombie"] },
+    { "part": "a lizard's head and tail on a man", "state": "drawn", "names": ["lizardfolk", "troglodyte"] },
+    { "part": "a great belly, tusks and a stoop", "state": "drawn", "names": ["ogre"] },
+    { "part": "a bull's head on a man", "state": "drawn", "names": ["minotaur"] },
     { "part": "bare bones", "state": "drawn", "names": [
       "human warrior skeleton", "troll skeleton", "giant skeleton"] },
-    { "part": "a great block of a body", "state": "drawn", "names": [
-      "golem"] },
-    { "part": "a stoop and arms held out", "state": "drawn", "names": [
-      "zombie", "ghoul", "ghast", "wight"] },
-    { "part": "a trunk", "state": "must", "names": [
-      "elephant", "mammoth"] },
-    { "part": "a hump", "state": "must", "names": [
-      "camel", "dromedary"] },
-    { "part": "two heads", "state": "must", "names": [
-      "ettin"] },
-    { "part": "three heads", "state": "must", "names": [
-      "chimera"] },
-    { "part": "a spider's body", "state": "must", "names": [
-      "drider"] },
-    { "part": "a horse's body under a man", "state": "must", "names": [
-      "centaur"] },
-    { "part": "a cat's body under a man", "state": "must", "names": [
-      "lamia"] },
-    { "part": "a shell", "state": "must", "names": [
-      "turtle", "tojanida", "dragon turtle"] },
-    { "part": "a beak", "state": "must", "names": [
-      "owlbear", "griffon", "hippogriff", "hieracosphinx"] },
-    { "part": "a horn on its brow", "state": "must", "names": [
-      "unicorn", "charger"] },
-    { "part": "long hind legs", "state": "must", "names": [
-      "rabbit", "kangaroo rat", "toad", "frog"] },
-    { "part": "a man's face", "state": "must", "names": [
-      "androsphinx", "gynosphinx", "lammasu", "manticore"] },
-    { "part": "more arms", "state": "must", "names": [
-      "girallon", "xill", "athach"] },
-    { "part": "a frill", "state": "must", "names": [
-      "triceratops", "three horn"] },
-    { "part": "spines", "state": "must", "names": [
-      "hedgehog"] },
-    { "part": "a mane", "state": "wanted", "names": [
-      "lion", "dragonne"] },
-    { "part": "stripes", "state": "wanted", "names": [
-      "tiger", "zebra", "badger"] },
-    { "part": "spots", "state": "wanted", "names": [
-      "leopard", "cheetah", "hyena"] },
-    { "part": "leaves", "state": "must", "names": [
-      "treant", "shambling mound"] },
-    { "part": "pincers", "state": "must", "names": [
-      "glabrezu"] },
-    { "part": "long arms without bones", "state": "must", "names": [
-      "choker"] },
-    { "part": "eight legs", "state": "must", "names": [
-      "basilisk", "behir"] },
-    { "part": "hair", "state": "wanted", "names": [
-      "hag", "annis"] },
-    { "part": "a horn on its nose", "state": "wanted", "names": [
-      "rhinoceros", "rhino"] },
-    { "part": "bandages", "state": "wanted", "names": [
-      "mummy"] },
-    { "part": "a fish's head", "state": "wanted", "names": [
-      "sahuagin", "locathah", "locatah"] },
-    { "part": "a tiger's head", "state": "wanted", "names": [
-      "rakshasa", "weretiger hybrid form", "leonal"] },
-    { "part": "a boar's head", "state": "wanted", "names": [
-      "hybrid boar form", "wereboar hybrid form"] },
-    { "part": "horses for legs", "state": "must", "names": [
-      "zelekhut"] },
+    { "part": "a great block of a body", "state": "drawn", "names": ["golem"] },
+    { "part": "a stoop and arms held out", "state": "drawn", "names": ["zombie", "ghoul", "ghast", "wight"] },
+    { "part": "a trunk", "state": "must", "names": ["elephant", "mammoth"] },
+    { "part": "a hump", "state": "must", "names": ["camel", "dromedary"] },
+    { "part": "two heads", "state": "must", "names": ["ettin"] },
+    { "part": "three heads", "state": "must", "names": ["chimera"] },
+    { "part": "a spider's body", "state": "must", "names": ["drider"] },
+    { "part": "a horse's body under a man", "state": "must", "names": ["centaur"] },
+    { "part": "a cat's body under a man", "state": "must", "names": ["lamia"] },
+    { "part": "a shell", "state": "must", "names": ["turtle", "tojanida", "dragon turtle"] },
+    { "part": "a horn on its brow", "state": "must", "names": ["unicorn", "charger"] },
+    { "part": "long hind legs", "state": "must", "names": ["rabbit", "kangaroo rat", "toad", "frog"] },
+    { "part": "a man's face", "state": "must", "names": ["androsphinx", "gynosphinx", "lammasu", "manticore"] },
+    { "part": "more arms", "state": "must", "names": ["girallon", "xill", "athach"] },
+    { "part": "a frill", "state": "must", "names": ["triceratops", "three horn"] },
+    { "part": "spines", "state": "must", "names": ["hedgehog"] },
+    { "part": "a mane", "state": "wanted", "names": ["lion", "dragonne"] },
+    { "part": "stripes", "state": "wanted", "names": ["tiger", "zebra", "badger"] },
+    { "part": "spots", "state": "wanted", "names": ["leopard", "cheetah", "hyena"] },
+    { "part": "leaves", "state": "must", "names": ["treant", "shambling mound"] },
+    { "part": "pincers", "state": "must", "names": ["glabrezu"] },
+    { "part": "long arms without bones", "state": "must", "names": ["choker"] },
+    { "part": "eight legs", "state": "must", "names": ["basilisk", "behir"] },
+    { "part": "hair", "state": "wanted", "names": ["hag", "annis"] },
+    { "part": "a horn on its nose", "state": "wanted", "names": ["rhinoceros", "rhino"] },
+    { "part": "bandages", "state": "wanted", "names": ["mummy"] },
+    { "part": "a fish's head", "state": "wanted", "names": ["sahuagin", "locathah", "locatah"] },
+    { "part": "a tiger's head", "state": "wanted", "names": ["rakshasa", "weretiger hybrid form", "leonal"] },
+    { "part": "a boar's head", "state": "wanted", "names": ["hybrid boar form", "wereboar hybrid form"] },
+    { "part": "horses for legs", "state": "must", "names": ["zelekhut"] },
+    { "part": "a beak and wings on a cat", "state": "drawn", "names": ["griffon", "hieracosphinx"] },
+    { "part": "a horse with wings", "state": "drawn", "names": ["pegasus"] },
+    { "part": "a horse with a beak and wings", "state": "drawn", "names": ["hippogriff"] },
+    { "part": "an owl's head on a bear", "state": "drawn", "names": ["owlbear"] },
+    { "part": "horns, a tail and wings of skin", "state": "drawn", "names": [
+      "mephit", "imp", "gargoyle", "balor", "pit fiend", "fiend", "horned devil"] },
+    { "part": "a person with wings", "state": "drawn", "names": [
+      "angel", "deva", "solar", "planetar", "trumpet archon", "erinyes", "succubus"] },
+    { "part": "small, with wings", "state": "drawn", "names": ["sprite", "pixie"] },
+    { "part": "a heavy beak and dark wings", "state": "drawn", "names": ["crow", "raven"] },
+    { "part": "a hooked beak and talons", "state": "drawn", "names": ["hawk", "eagle", "falcon", "roc"] },
+    { "part": "a flat face and tufts", "state": "drawn", "names": ["owl"] },
+    { "part": "a round body and short wings", "state": "drawn", "names": ["hen", "grouse"] },
+    { "part": "a very small bird", "state": "drawn", "names": ["lark"] },
+    { "part": "long ears and wings of skin", "state": "drawn", "names": ["bat", "nightwing"] },
+    { "part": "a level back, a long tail and claws", "state": "drawn", "names": [
+      "deinonychus", "megaraptor", "fern runner", "hook claw", "stilt runner"] },
+    { "part": "a great head on two legs", "state": "drawn", "names": ["tyrannosaurus", "tyrant"] },
+    { "part": "no legs, and a body that bends", "state": "drawn", "names": ["snake", "viper", "eel"] },
+    { "part": "a ring of teeth", "state": "drawn", "names": ["worm", "nightcrawler"] },
+    { "part": "legs to every length of it", "state": "drawn", "names": ["centipede"] },
+    { "part": "a serpent with wings", "state": "drawn", "names": ["couatl"] },
+    { "part": "a person's face", "state": "wanted", "names": ["naga"] },
+    { "part": "a comb and a lizard's tail", "state": "wanted", "names": ["cockatrice"] },
+    { "part": "a long thin bill", "state": "wanted", "names": ["hummingbird", "curlew"] },
+    { "part": "long arms about its beak", "state": "wanted", "names": ["grick"] },
+    { "part": "a person's body on a serpent's", "state": "must", "names": ["lillend", "marilith", "salamander"] },
+    { "part": "a person's body on a bird's legs", "state": "must", "names": ["harpy"] },
+    { "part": "a bird's head on a man", "state": "must", "names": ["vrock", "avoral"] },
+    { "part": "four legs", "state": "must", "names": ["achaierai"] },
     { "part": "wings", "state": "must", "names": [
-      "hippogriff", "pegasus", "griffon", "manticore", "chimera", "dragonne", "lammasu", "androsphinx",
-      "gynosphinx", "criosphinx", "hieracosphinx", "angel", "deva", "planetar", "solar", "erinyes", "succubus",
-      "balor", "pit fiend", "imp", "mephit", "gargoyle", "pixie", "grig", "horned devil", "trumpet archon",
-      "nalfeshnee", "vargouille", "homunculus", "sprite", "fiend"] }
+      "chimera", "dragonne", "lammasu", "manticore", "androsphinx", "gynosphinx", "criosphinx", "nalfeshnee",
+      "vargouille", "grig"] }
   ],
   "dyes": {
     "black": [44, 42, 46], "white": [196, 196, 190], "polar": [204, 200, 186], "winter": [188, 196, 204],

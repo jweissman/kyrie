@@ -2,12 +2,14 @@ import { expect, test } from 'bun:test';
 import { BeastMade } from '../web/arenas/beasts/beast-made';
 import { BeastPlayed } from '../web/arenas/beasts/beast-played';
 import { Beasts } from '../web/arenas/beasts/beasts';
+import { BirdFrame } from '../web/arenas/beasts/bird-frame';
 import { FourFrame } from '../web/arenas/beasts/four-frame';
 import type { Beast } from '../web/arenas/beasts/kinds';
 import { PeopleMesh } from '../web/arenas/beasts/people-mesh';
 import { Peoples } from '../web/arenas/beasts/peoples';
 import { Rig } from '../web/arenas/beasts/rig';
 import { BeastRule, type Creature } from '../web/arenas/beasts/rule';
+import { SnakeFrame } from '../web/arenas/beasts/snake-frame';
 import { TwoFrame } from '../web/arenas/beasts/two-frame';
 import { FigureMesh } from '../web/arenas/figure/figure-mesh';
 import { Looks } from '../web/arenas/figure/inks';
@@ -23,13 +25,20 @@ const all = Object.entries(Beasts.all), { made, goes } = BeastMade.all(Beasts.al
 const creatures = Object.values(books.monsters).map((m): Creature =>
   ({ name: m.name, type: m.type, attacks: m.attacks.map(a => a.name) }));
 const ends = (beast: Beast, row: Float32Array): number[] => {
-  const limbs = beast.kind === 'four' ? new FourFrame(beast).limbs : new TwoFrame(beast).legs;
+  if (beast.kind === 'snake') {
+    const { line } = new SnakeFrame(beast);
+    return [9, 17].map(n => Rig.put([...row.subarray(n * 12, n * 12 + 12)], line[n]!)[2] - line[n]![2]);
+  }
+  const limbs = beast.kind === 'four' ? new FourFrame(beast).limbs
+    : beast.kind === 'bird' ? new BirdFrame(beast).legs : new TwoFrame(beast).legs;
   return limbs.map(({ first, places }) =>
     Rig.put([...row.subarray((first + 2) * 12, (first + 3) * 12)], places[3])[2]);
 };
 
-test('every beast is made of fewer than five hundred faces, so that a hundred of them cost little', () => {
-  for (const [name] of all) { expect([name, made.parts[name]![1] < 500]).toEqual([name, true]); }
+test('every beast is made of fewer than five hundred faces, and its wings of no more than a hundred', () => {
+  for (const [name, { wing }] of all) {
+    expect([name, made.parts[name]![1] <= (wing ? 600 : 499)]).toEqual([name, true]);
+  }
 });
 test('each has a whole row of numbers for every moment of whatever it does', () => {
   for (const [name] of all) {
@@ -40,7 +49,8 @@ test('each has a whole row of numbers for every moment of whatever it does', () 
   }
 });
 test('whoever stands has every foot on the floor, and whoever walks has one there at each moment', () => {
-  for (const [name, beast] of all) {
+  const floor = all.filter(([, b]) => !(b.kind === 'bird' && b.hovers) && !(b.kind === 'snake' && b.aloft));
+  for (const [name, beast] of floor) {
     const stands = ends(beast, goes[name]!.still(0)).map(z => Math.abs(z) < beast.high * 0.02);
     const walks = [0, 0.15, 0.3, 0.45, 0.6, 0.75, 0.9].map(part => Math.min(...ends(beast, goes[name]!.walk(part))));
     expect([name, stands.every(Boolean), walks.every(z => Math.abs(z) < beast.high * 0.03)]).toEqual([name, true,
@@ -60,7 +70,7 @@ test('the rule gives every creature of the books a body, and says how well it is
     many = (how: string): number => ruled.filter(r => r.how === how).length;
   expect(ruled.every(r => r.how === 'not' || r.beast || r.body === 'person')).toBe(true);
   // A body that is drawn for more of them may only raise these.
-  expect([many('well') >= 113, many('well') + many('passably') >= 186]).toEqual([true, true]);
+  expect([many('well') >= 172, many('well') + many('passably') >= 269]).toEqual([true, true]);
 });
 test('none is drawn well by its name alone: it has a part that it is known by, and that is made', () => {
   const well = creatures.filter(c => BeastRule.of(c).how === 'well').map(c => c.name);
