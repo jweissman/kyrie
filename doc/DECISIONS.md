@@ -6316,6 +6316,10 @@ for, and its number then says the world is fairer than it is.
 
 And a giver warns a company of two or more as they warn one who comes alone: what is too strong for the company is said before they set out.
 
+Nor does the gold shun a room in silence: a company led round it with no reason told has been told something false. Where a way leads to a fight
+beyond the company and nothing says so, the world gives the sign at the door, by a sound, a smell or a track that the foe has already; then the
+search may know of it, and say it. The sign is the world's, and never a spec's alone.
+
 Source: the led lives of 31 December 2026 and 1 January 2027, the lead. Adds to: DR-016.
 
 ### DR-708 · A landing leaves the next one two seconds of the quick specs' time · 2027-01-01 · active
