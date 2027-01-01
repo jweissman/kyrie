@@ -11,7 +11,7 @@ import { BuiltMesh } from '../../web/built/built-mesh';
 import { PlainFaces } from '../../web/built/plain-faces';
 import { WardBuilt } from '../../web/built/ward-built';
 
-// A place built up in storeys, as it is seen from each of them (OR-14322): a yard with a well in the middle of it, a
+// A place built up in storeys, as it is seen from each of them (OR-14321): a yard with a well in the middle of it, a
 // bridge over that, and a cellar under it, four squares apart; and a house on the yard as high as the bridge.
 class Storeyed {
   static readonly size = [1600, 1100] as const;

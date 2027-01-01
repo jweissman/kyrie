@@ -559,6 +559,10 @@ All of it, batch by batch, is in [the news of r5](architecture/mission-22/beta/n
   lights together make a brighter light of their colour, and no white.
 - **Beasts and peoples in the round** (OR-14320): wolf, bear, horse, ogre, kobold, goblin, skeleton and the rest from two kinds of body and
   their measures, and twenty-eight peoples and giants from the mage's own. A rule draws 186 of the books' 445 so far; the hall has yet to use them.
+- **The city's first ward is walked on five levels** (OR-14321), at /arenas/: quay, street, raised walk, high street and roofs, each seen at its
+  height from the others; what is overhead thins for whoever goes beneath it. With effects off all of them are seen, and stand still.
+- **A whole city, or a stately house with its land, is one large grid** (OR-14312), made from a key: what each cell is, and what crosses every
+  edge and at which level. No ward is made from it by rule yet.
 
 ## Next to land
 

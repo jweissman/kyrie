@@ -7,7 +7,7 @@ import { HallPainter } from '../../web/effects/hall-painter';
 import { Both } from '../support/arena-both';
 
 // Every floor of a place built up in storeys is drawn by either painter, the lowest first; and with the effects put off
-// nothing there moves by itself, so that no more frames are asked for (OR-14322).
+// nothing there moves by itself, so that no more frames are asked for (OR-14321).
 describe('the floors of a place of storeys', () => {
   const was = { document: globalThis.document, css: globalThis.getComputedStyle }, drawn: string[] = [];
   const gl = { isContextLost: () => false, getProgramParameter: () => true, createProgram: () => ({}),
