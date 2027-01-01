@@ -50,7 +50,7 @@ const lane = (things: string) => `
 
 describe('a container\'s rows bear what it is drawn as', () => {
   it('draws the reading inside a tablet lit blue in blue, and the other two plain', async () => {
-    const t = await Tiny.start(lane(tablet('t1', true)));
+    const t = await Tiny.start(lane(tablet('t1', true)), { horizon: ['probing'] });
     const opener = Attending.all(Attending.place(SceneModel.build(t.screen)).subjects.flatMap(s => s.choices))
       .find(c => c.id === 't__t1#look')!;
     const page = Page.of(t, { open: [opener.id] });
@@ -61,7 +61,7 @@ describe('a container\'s rows bear what it is drawn as', () => {
     expect(Object.entries(drawn).filter(([k]) => k !== read).map(([, v]) => v)).toEqual(['none', 'none']);
   });
   it('marks the things lens\'s More… by the tablets on the pages it turns to', async () => {
-    const t = await Tiny.start(lane(['a', 'b', 'c', 'd', 'e', 'f'].map((id, i) => tablet(id, i < 4)).join('\n')));
+    const t = await Tiny.start(lane(['a', 'b', 'c', 'd', 'e', 'f'].map((id, i) => tablet(id, i < 4)).join('\n')), { horizon: ['probing'] });
     const page = Page.of(t, { exploring: 'look' });
     const html = renderToStaticMarkup(createElement(GlanceStage.Lens, { app: page.app, draw: Act.draw(page.app),
       lens: 'things' }));

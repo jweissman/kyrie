@@ -14,7 +14,7 @@ const cellar = `
   Person rats "the rats" at cellar { Role "rats, fat and bold". Species rat. Numbers 2. Level 1. Lair cellar. }
   Company party "You" of 1 at cellar.`;
 const hosted = async () => {
-  const t = await Tiny.start(cellar, { party: [{ name: 'Wenna', raceId: 'human', classId: 'warrior', level: 3 }] });
+  const t = await Tiny.start(cellar, { horizon: ['conflict'], party: [{ name: 'Wenna', raceId: 'human', classId: 'warrior', level: 3 }] });
   const host = new EngineHost(() => undefined);
   (host as unknown as { session: PlaySession }).session = t.session;
   return host;

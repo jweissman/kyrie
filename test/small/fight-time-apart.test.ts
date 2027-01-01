@@ -13,7 +13,7 @@ describe('an act\'s engine time, with a fight in it', () => {
     const t = await Tiny.start(`
       Place cellar "the cellar" is room indoors.
       Person band "the rats" at cellar { Role "rats". Species rat. Numbers 2. Level 1. Lair cellar. }
-      Company party "You" of 1 at cellar.`, { party: [{ name: 'Ilse', raceId: 'human', classId: 'warrior' } as never] });
+      Company party "You" of 1 at cellar.`, { horizon: ['conflict'], party: [{ name: 'Ilse', raceId: 'human', classId: 'warrior' } as never] });
     const posts: Frame[] = [], host = new EngineHost(m => { if (m.kind === 'frame') { posts.push(m.frame); } });
     (host as unknown as { session: PlaySession }).session = t.session;
     const turn = () => (host as unknown as { turn?: object }).turn;

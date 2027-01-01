@@ -27,7 +27,7 @@ describe('a receipt\'s timings', () => {
   beforeAll(() => { EngineHost.keeps = true; });
   afterAll(() => { EngineHost.keeps = false; });
   it('say where a page\'s request went, its frame and the game kept charged to it, and add up to no more', async () => {
-    const s = (await Tiny.start(yard, { party })).session, host = new EngineHost(() => undefined);
+    const s = (await Tiny.start(yard, { horizon: [], party })).session, host = new EngineHost(() => undefined);
     (host as unknown as { session: PlaySession }).session = s;
     const mark = Costs.mark(), began = performance.now();
     await host.handle({ kind: 'perform', command: 'wait' });
@@ -49,7 +49,7 @@ describe('a receipt\'s timings', () => {
     expect(s.receipts.at(-1)!.timings.checkpoint).toBeGreaterThan(kept);
   });
   it('say what the runner\'s frame and the fights reckoned ahead took, after the command', async () => {
-    const s = (await Tiny.start(yard, { party })).session, r = new Runner(s);
+    const s = (await Tiny.start(yard, { horizon: [], party })).session, r = new Runner(s);
     r.said();
     await r.ask(JSON.stringify({ act: 'wait' }));
     const t = s.receipts.at(-1)!.timings, projected = t.project, narrated = t.narrate, glanced = t.glance;
@@ -59,7 +59,7 @@ describe('a receipt\'s timings', () => {
     expect(t.project).toBe(projected);
   });
   it('are a fresh account for a command undone by a host', async () => {
-    const s = (await Tiny.start(yard, { party })).session, mark = s.mark();
+    const s = (await Tiny.start(yard, { horizon: [], party })).session, mark = s.mark();
     await Played.perform(s, 'wait');
     s.retract(mark, 'wait');
     expect(sum(s.receipts.at(-1)!.timings)).toBe(0);
