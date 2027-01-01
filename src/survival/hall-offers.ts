@@ -1,7 +1,9 @@
 import { Charms, slotNames, type CharmName } from '../rules/charms';
+import { Masteries, type MasteryName } from '../rules/masteries';
 import { HallClock } from './hall-clock';
 import type { HallDraws } from './hall-draws';
 import { HallLessons } from './hall-lessons';
+import { HallLevels } from './hall-levels';
 import type { HallSelf } from './hall-self';
 import type { Offered, SpellId } from './hall-types';
 
@@ -13,15 +15,27 @@ export class HallOffers {
   private static readonly charms: readonly number[] = [2, 4, 5, 7, 8, 10];
   private static readonly most = 3;
   // For how long one plays with what was chosen before the next choice comes, in seconds.
-  static readonly apart = 25 * HallClock.ticks;
+  static readonly apart = 12 * HallClock.ticks;
   constructor(private readonly draws: HallDraws) {}
   at(level: number, self: HallSelf): Offered | undefined {
+    const had = self.charms.masteries ?? [], all = Object.keys(HallLessons.masteries) as MasteryName[];
+    const masteries = HallLevels.past(level) ? this.some(all.filter(m => !had.includes(m)), level) : [];
+    return masteries.length ? { spells: [], masteries } : this.lesser(level, self);
+  }
+  // What there is to choose at once as a limit is gone: a spell for the slot, or a charm for where there is room.
+  then(mastery: MasteryName, level: number, self: HallSelf): Offered | undefined {
+    const spells = mastery === 'second' ? this.some(self.lessons, level) : [];
+    return spells.length ? { spells } : mastery === 'third' ? this.grafts(level, self) : undefined;
+  }
+  private lesser(level: number, self: HallSelf): Offered | undefined {
     const spells = HallOffers.charms.includes(level) ? [] : this.some(self.lessons, level);
-    if (spells.length) { return { spells }; }
+    return spells.length ? { spells } : this.grafts(level, self);
+  }
+  private grafts(level: number, self: HallSelf): Offered | undefined {
     const charm = this.charm(level), slots = HallOffers.slots(self, charm);
     return slots.length ? { spells: [], charm, slots } : undefined;
   }
-  private some(all: readonly SpellId[], level: number): readonly SpellId[] {
+  private some<T extends SpellId | MasteryName>(all: readonly T[], level: number): readonly T[] {
     const by = new Map(all.map(id => [id, this.draws.of('offer', level, id)]));
     return [...all].sort((a, b) => by.get(a)! - by.get(b)!).slice(0, HallOffers.most);
   }
@@ -30,11 +44,12 @@ export class HallOffers {
     return all[Math.floor(this.draws.of('charm', level) * all.length)]!;
   }
   // Every slot that it can go to: the spell there has room for it, and it does something there.
-  private static slots({ spells, charms: { slots = {}, grafts = {} } }: HallSelf, charm: CharmName): Offered['slots'] & object {
-    const does = HallLessons.charms[charm]!;
+  private static slots({ standing, charms, charms: { slots = {}, grafts = {} } }: HallSelf, charm: CharmName):
+    Offered['slots'] & object {
+    const does = HallLessons.charms[charm]!, room = Masteries.grafts(charms, Charms.places);
     return slotNames.flatMap(slot => {
-      const spell = spells[slot];
-      if (spell) { return does.on[spell] && (grafts[spell] ?? []).length < Charms.places ? [{ slot, spell }] : []; }
+      const here = standing.filter(s => s.slot === slot);
+      if (here.length) { return here.filter(({ spell }) => does.on[spell] && (grafts[spell] ?? []).length < room); }
       return does.alone[slot] && !slots[slot] ? [{ slot }] : [];
     });
   }

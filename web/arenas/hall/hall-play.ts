@@ -233,7 +233,7 @@ export class HallPlay {
     if (r.kind === 'looses') { this.looses(r); }
     if (r.kind === 'signs') { this.learned.fan = true; }
     if (r.kind === 'falls' && r.who !== HallNames.you) { this.rats.falls(r.who); this.done.fell++; }
-    if (r.kind === 'level' && r.offers) { this.offers = r.offers; }
+    if ((r.kind === 'level' || r.kind === 'masters') && r.offers) { this.offers = r.offers; }
     if (r.kind === 'finds') { this.had.push(r.name); }
     // Of a thing that they have seen before, as a potion, no more is said.
     if (r.kind === 'lies' && !this.seen.has(r.name)) {
