@@ -459,6 +459,8 @@ All of it, batch by batch, is in [the news of r5](architecture/mission-22/beta/n
   still. What made it ahead until now had stopped the plain page itself for a second or more, some seconds after it opened. X pressed in the
   first seconds still waits two, with a stop in them.
 - **A push is checked for what it could have broken** (OR-14222, DR-706): a fourth job beside the three runs the specs that name what its data changed.
+- **The survival game in the round** (OR-14056): with X the mage and the rats are solid, the bolts light what they go by, and a rat that is struck
+  shrinks back. A wall no longer hides the number of what was lost.
 
 ## Next to land
 
