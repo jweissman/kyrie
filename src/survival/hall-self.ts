@@ -8,6 +8,7 @@ import { Burden } from '../rules/burden';
 import { Charms, slotNames, type Charmed, type CharmName, type SlotName } from '../rules/charms';
 import { Masteries, type MasteryName } from '../rules/masteries';
 import type { Family } from '../rules/spell-family';
+import type { SignatureName } from '../rules/signatures';
 import type { VirtueName } from '../rules/virtues';
 import { HallCast } from './hall-cast';
 import { HallLessons } from './hall-lessons';
@@ -136,6 +137,10 @@ export class HallSelf {
     const room = spell ? here?.spell === spell && (grafts[spell] ?? []).length < Masteries.grafts(charms, Charms.places)
       : !here && !slots[slot];
     if (room) { this.charmed(charm, { slot, ...spell && { spell } }); }
+  }
+  // The signature that they have chosen, for good.
+  signs(which: SignatureName): void {
+    this.changes(({ state }) => { state.charms = { ...state.charms, signature: which }; });
   }
   // All of them at once, for a run that is taken up.
   keeps(charms: Charmed): void { this.changes(({ state }) => { state.charms = structuredClone(charms); }); }

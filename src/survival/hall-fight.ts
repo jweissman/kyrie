@@ -5,6 +5,7 @@ import { HallBites } from './hall-bites';
 import { HallBlows } from './hall-blows';
 import { HallBurning } from './hall-burning';
 import { HallCold } from './hall-cold';
+import { HallCalled } from './hall-called';
 import { HallClock } from './hall-clock';
 import { HallCoats } from './hall-coats';
 import { HallCrowd } from './hall-crowd';
@@ -25,7 +26,7 @@ import type { Falls, Passing } from './hall-standing';
 import { HallThrown } from './hall-thrown';
 import { HallVirtues } from './hall-virtues';
 import { HallWeb } from './hall-web';
-import type { Body, Bolt, Ground, Hand, Happening, Place, Receipt, Signature, Slot, SpellId } from './hall-types';
+import type { Body, Bolt, Called, Ground, Hand, Happening, Place, Receipt, Signature, Slot, SpellId } from './hall-types';
 
 // A fight in a hall with nothing drawn (OR-14202; DR-683): somebody who goes where they are taken, spells that go off
 // by themselves at whoever is nearest (HallShots), and foes who come on (HallCrowd) and strike. It goes by ticks of one
@@ -40,6 +41,7 @@ export class HallFight {
   private readonly shots: HallShots;
   // What stands in the slots besides; at what level it is cast; and which way whoever plays went last, a length of one,
   // and whether they go now.
+  private readonly called: HallCalled;
   readonly slots: HallSlots;
   level = 1;
   // The foes that have a mind of their own.
@@ -90,13 +92,15 @@ export class HallFight {
     this.coats = new HallCoats({ ground, foes: this.all.bind(this), say: this.say.bind(this),
       blasts: this.blasts.bind(this), fire: this.burns.bind(this) });
     this.virtues = new HallVirtues({ player, foes: this.all.bind(this), stands: this.leans.bind(this) });
-    this.slots = new HallSlots({ ground, player, way: this.way.bind(this), back: this.back.bind(this),
+    const around = { ground, player, way: this.way.bind(this), back: this.back.bind(this),
       foes: this.all.bind(this), say: this.say.bind(this), falls: this.falls.bind(this),
       ignites: this.ignites.bind(this), fire: this.fire.bind(this), casters: this.casters.bind(this),
       lays: this.coats.lays.bind(this.coats), self: this.self.bind(this), sees: this.seen.bind(this),
       level: this.at.bind(this), gives: this.gives.bind(this), alight: this.alight.bind(this),
       throws: this.throws.bind(this),
-      cold: HallCold.deep.bind(HallCold), cracks: this.cracks.bind(this) });
+      cold: HallCold.deep.bind(HallCold), cracks: this.cracks.bind(this) };
+    this.slots = new HallSlots(around);
+    this.called = new HallCalled(around);
     this.burning = new HallBurning({ ground, foes: this.all.bind(this), say: this.say.bind(this),
       kindles: this.kindles.bind(this), fire: this.burns.bind(this) }, new HallDraws(`${key}:fire`));
   }
@@ -127,7 +131,7 @@ export class HallFight {
   // One more foe, come in by a door.
   enters(foe: Body): void { this.foes.push(foe); this.rules.enters(foe.fighter); }
   // The next tick, whoever plays being where they have walked to, with whatever else their hand does. What happened.
-  on(at: Place, { strikes, signs, sees }: Hand = {}): readonly Receipt[] {
+  on(at: Place, { strikes, signs, lets, sees }: Hand = {}): readonly Receipt[] {
     this.receipts = [];
     if (this.over) { return this.receipts; }
     this.tick++;
@@ -137,10 +141,9 @@ export class HallFight {
     this.virtues.on(this.tick, this.goes);
     this.shots.casts(this.tick);
     if (this.able()) { this.slots.on(this.tick); }
-    if (signs && this.shots.signed(signs)) {
-      this.slots.signed(at, this.tick);
-      this.virtues.fills(this.shots.signature?.fills ?? 0, this.tick);
-    }
+    if (signs && this.shots.signed(signs)) { this.signed(at); }
+    if (lets && this.able()) { this.lets(lets); }
+    this.called.on(this.tick);
     if (strikes) { this.struck(); }
     this.shots.flies();
     this.burning.on(this.tick);
@@ -156,6 +159,17 @@ export class HallFight {
     this.crowd.comes(this.foes.filter(f => f.flung !== undefined || able.includes(f)), this.player);
     if (!this.over) { this.bites.on(sane, this.tick); }
     return this.receipts;
+  }
+  private lets(what: Called): void {
+    const { near, back = 0, here, seeks } = this.shots.signature ?? {};
+    if (near) { this.flings(near, back); }
+    this.called.lets({ ...what, here, seeks }, this.tick);
+    this.signed(this.player.at);
+  }
+  // What comes of any signature, and any great spell.
+  private signed(at: Place): void {
+    this.slots.signed(at, this.tick);
+    this.virtues.fills(this.shots.signature?.fills ?? 0, this.tick);
   }
   // Those who can do anything now, and are not thrown or down.
   private standing(): Body[] { return this.foes.filter(f => HallRules.able(f.fighter) && !this.thrown.has(f)

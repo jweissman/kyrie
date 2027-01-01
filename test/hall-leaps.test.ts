@@ -4,6 +4,7 @@ import { HallCast } from '../src/survival/hall-cast';
 import { HallClock } from '../src/survival/hall-clock';
 import { HallLeaps } from '../src/survival/hall-leaps';
 import { HallSpace } from '../src/survival/hall-space';
+import type { Nerves } from '../src/survival/hall-standing';
 import type { Body, FoeKind, Happening, Place } from '../src/survival/hall-types';
 import { HallRoom } from '../web/arenas/hall/hall-room';
 
@@ -24,8 +25,9 @@ type Leapt = Extract<Happening, { kind: 'leaps' }>;
 const leapt = (at: Place, { kind = 'rat' as FoeKind, many = 12, seconds = 6 } = {}): { all: Leapt[]; foes: Body[] } => {
   const all: Leapt[] = [], player = HallCast.you(at);
   const foes = Array.from({ length: many }, (_, n) => HallCast.comes(kind, n, [26 + n % 4, 24 + n / 4]));
-  const leaps = new HallLeaps({ ground, player, strikes: () => false, sees: () => [14, 10], soon: () => at,
-    say: r => { if (r.kind === 'leaps') { all.push(r); } } } as unknown as ConstructorParameters<typeof HallLeaps>[0]);
+  const nerves = { ground, player, strikes: () => false, sees: () => [14, 10], soon: () => at,
+    say: (r: Happening) => { if (r.kind === 'leaps') { all.push(r); } } };
+  const leaps = new HallLeaps(nerves as unknown as Nerves);
   for (let tick = 1; tick <= seconds * HallClock.ticks; tick++) { leaps.on(foes, tick); }
   return { all, foes };
 };

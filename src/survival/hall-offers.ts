@@ -1,5 +1,6 @@
 import { Charms, slotNames, type CharmName } from '../rules/charms';
 import { Masteries, type MasteryName } from '../rules/masteries';
+import { signatureNames } from '../rules/signatures';
 import { virtueNames, Virtues, type VirtueName } from '../rules/virtues';
 import type { HallDraws } from './hall-draws';
 import { HallJoins } from './hall-joins';
@@ -41,6 +42,10 @@ export class HallOffers {
     const spells = mastery === 'second' ? this.some(self.lessons, level) : [];
     const then = spells.length ? { spells } : mastery === 'third' ? this.grafts(level, self) : undefined;
     return then && HallOffers.told(then, self);
+  }
+  // The signature that is kept from then on.
+  static signatures(self: HallSelf): Offered | undefined {
+    return self.charms.signature ? undefined : { spells: [], signatures: signatureNames };
   }
   private lesser(level: number, self: HallSelf): Offered | undefined {
     const spells = HallOffers.charms.includes(level) ? [] : this.some(self.lessons, level);

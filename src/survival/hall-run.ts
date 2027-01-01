@@ -2,7 +2,9 @@ import { Masteries, type MasteryName } from '../rules/masteries';
 import { HallAnswers } from './hall-answers';
 import { HallBands } from './hall-bands';
 import { Charms, type Charmed } from '../rules/charms';
+import { Signatures, type SignatureName } from '../rules/signatures';
 import type { VirtueName } from '../rules/virtues';
+import { HallCalled } from './hall-called';
 import { HallCast } from './hall-cast';
 import { HallDraws } from './hall-draws';
 import { HallClock } from './hall-clock';
@@ -81,8 +83,13 @@ export class HallRun {
     const { fight, self: { charms: { virtues } } } = this;
     fight.slots.holds(this.self.pack.sockets.map(s => s.spell), this.self.charms);
     fight.virtues.holds(virtues);
+    this.rings();
     Object.assign(this.storm, HallVirtues.signs(virtues));
     this.missile.cast = Charms.cast('missile', this.self.charms.grafts?.[this.missile.ability]);
+  }
+  // How many times over what they let go can fill: once more where there is a great spell to let go.
+  private rings(): void {
+    this.signature.holds = Masteries.signatures(this.self.charms) + (Signatures.great(this.level) ? 1 : 0);
   }
   // What is grafted on each of their spells.
   get grafts(): Charmed['grafts'] { return this.self.charms.grafts; }
@@ -97,7 +104,7 @@ export class HallRun {
     const { level, got, needs, fight: { tick, slots: { balls, panes, likenesses, images }, player } } = this;
     const { fighter, pace, slow = 1 } = player;
     return { tick, hp: Math.max(0, fighter.hp), of: fighter.maxHp, level, got, needs, pace: pace * slow,
-      ready: this.signature.part(level), bleeds: HallRules.bleeds(fighter),
+      ready: this.signature.part(level), great: Signatures.great(level), bleeds: HallRules.bleeds(fighter),
       balls, panes, likenesses, images,
       ...this.self.charms.virtues && { leant: this.fight.virtues.leant },
       ...this.self.found && { things: this.self.found } };
@@ -177,12 +184,14 @@ export class HallRun {
     return this.receipts;
   }
   private enters(foe: Body): void { this.fight.enters({ ...foe }); }
-  // The signature goes off if it is full, and is then empty.
-  private signs({ signs, ...hand }: Hand): Hand {
-    if (!signs || this.signature.part(this.level) < 1) { return hand; }
-    this.signature.spends(this.level);
-    this.signed = this.fight.tick;
-    return { ...hand, signs };
+  // The signature goes off if it is full, and is then empty; or the great spell, for two of it.
+  private signs({ signs, great, ...hand }: Hand): Hand {
+    const { level, signature, fight, self: { charms } } = this, full = signature.part(level);
+    if (!signs || full < 1) { return hand; }
+    const greatest = great && full >= 2 ? Signatures.great(level) : undefined, what = greatest ?? charms.signature;
+    for (let n = greatest ? 2 : 1; n > 0; n--) { signature.spends(level); }
+    this.signed = fight.tick + (what ? HallCalled.lasts(what) * HallClock.ticks : 0);
+    return { ...hand, ...what ? { lets: { what, to: signs } } : { signs } };
   }
   // The stronger leave more, and whatever they had gathered.
   private leaves(foe: Body, at: Place): void {
@@ -232,6 +241,7 @@ export class HallRun {
     this.self.rises();
     const { fighter } = this.fight.player;
     fighter.hp = Math.ceil(fighter.hp + (fighter.maxHp - fighter.hp) * HallRun.mends(this.fight.tick));
+    this.rings();
     this.signature.rises(this.level);
     this.storm.times = HallCast.missiles(this.level);
     this.missile.many = HallCast.missiles(this.level);
@@ -245,7 +255,6 @@ export class HallRun {
   // A limit is gone, and what there is room for now is to be chosen at once.
   private masters(mastery: MasteryName): void {
     this.self.masters(mastery);
-    this.signature.holds = Masteries.signatures(this.self.charms);
     this.offers = this.chooses.then(mastery, this.level, this.self);
     this.dressed();
     this.say({ kind: 'masters', mastery, ...this.offers && { offers: this.offers } });
@@ -253,9 +262,15 @@ export class HallRun {
   // Whoever plays leans by a virtue from now on.
   private leans(virtue: VirtueName): void {
     this.self.leans(virtue);
-    this.offers = undefined;
+    this.offers = HallOffers.signatures(this.self);
     this.dressed();
-    this.say({ kind: 'leans', virtue });
+    this.say({ kind: 'leans', virtue, ...this.offers && { offers: this.offers } });
+  }
+  // Their signature, for good.
+  private keeps(signature: SignatureName): void {
+    this.self.signs(signature);
+    this.offers = undefined;
+    this.say({ kind: 'keeps', signature });
   }
   // At the last level all who come yet come at once, from every side, as fast as there is room for them.
   private due: FoeKind[] = [];
@@ -267,10 +282,11 @@ export class HallRun {
     }
   }
   private takes(which = -1): void {
-    const { spells, charm, slots, masteries, virtues } = this.offers!, spell = spells[which], to = slots?.[which];
-    const mastery = masteries?.[which], virtue = virtues?.[which];
+    const { spells, charm, slots, masteries, virtues, signatures } = this.offers!, spell = spells[which], to = slots?.[which];
+    const mastery = masteries?.[which], virtue = virtues?.[which], signature = signatures?.[which];
     if (mastery) { this.masters(mastery); return; }
     if (virtue) { this.leans(virtue); return; }
+    if (signature) { this.keeps(signature); return; }
     if (!spell && !(charm && to)) { return; }
     if (spell) { this.self.learns(spell); } else { this.self.charmed(charm!, to!); }
     this.dressed();

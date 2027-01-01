@@ -27,7 +27,7 @@ export class HallVirtues {
     moon: { does: 'goes', gives: ['veil_rising', 'veiled'], begins: { slot: 'aura', charm: 'fork' },
       signs: { fills: 4 } },
     sword: { does: 'near', gives: ['drawn', 'white_hot'], begins: { slot: 'area', spell: 'burning_hands' },
-      signs: { spread: 1.1, reach: 15 } },
+      signs: { spread: 1.1, reach: 15, here: true } },
     eye: { does: 'whole', gives: ['watching', 'seeing_through'],
       begins: { slot: 'primary', spell: 'magic_missile', charm: 'fork' }, signs: { seeks: true }, foresees: true },
   };

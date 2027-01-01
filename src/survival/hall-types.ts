@@ -2,6 +2,7 @@ import type { CombatEvent, Fighter } from '../model';
 import type { Cast, CharmName, SlotName, Step } from '../rules/charms';
 import type { Coat, Substance } from '../rules/coats';
 import type { MasteryName } from '../rules/masteries';
+import type { GreatName, SignatureName } from '../rules/signatures';
 import type { VirtueName } from '../rules/virtues';
 
 // A place on the floor of a hall, in squares across and down.
@@ -40,8 +41,10 @@ export interface Slot { ability: string; every: number; reach: number; pace: num
   back?: number; times?: number; wide?: number; cast?: Cast }
 // A spell let go by the hand and not by itself: so many bolts of it at once, over so much of a turn. near: how near one
 // is thrown back who is met by none of them. seeks: each goes after a foe of its own, as far as there are so many, and
-// not straight on. fills: for how many seconds all that whoever plays gathers by their virtues is full.
-export interface Signature extends Slot { many: number; spread: number; near?: number; seeks?: boolean; fills?: number }
+// not straight on. fills: for how many seconds all that whoever plays gathers by their virtues is full. here: a ball of
+// it comes down about whoever plays, and not where they point.
+export interface Signature extends Slot { many: number; spread: number; near?: number; seeks?: boolean; fills?: number;
+  here?: boolean }
 // A virtue of whoever plays, and how far what it gathers has come, from 0 to 1 (HallVirtues).
 export interface Leant { virtue: VirtueName; part: number }
 // How whoever plays stands at a tick: their hit points, of how many; their level, with how many sparks they have toward
@@ -50,7 +53,7 @@ export interface Leant { virtue: VirtueName; part: number }
 // there are, and how many mirror images stand about them; how many things they have found and not put on; and what
 // their virtues have gathered.
 export interface Standing { tick: number; hp: number; of: number; level: number; got: number; needs: number;
-  pace: number; ready: number; bleeds: boolean; panes: readonly number[]; balls: readonly Rolling[];
+  pace: number; ready: number; great?: GreatName; bleeds: boolean; panes: readonly number[]; balls: readonly Rolling[];
   likenesses: readonly Likeness[]; images: number; things?: number; leant?: readonly Leant[] }
 export interface Rolling { id: number; at: Place }
 // One who looks like whoever plays: a likeness that runs and draws foes off, or a double that casts.
@@ -69,18 +72,21 @@ export interface Works { with: SpellId; of: Substance | 'heap'; makes?: true; ca
 // Which slot a spell would stand in, and instead of which other, if the slot is not free.
 export interface Goes { slot: SlotName; instead?: SpellId }
 // What a level is a choice of: one of these spells; or, of a charm, which of these slots it goes to: on the spell that
-// stands there, for good, or alone where none does; or one of these virtues; or, past the books' last level, one of these
+// stands there, for good, or alone where none does; or one of these virtues, or signatures; or, past the books' last level, one of these
 // masteries. goes: where each of the spells would go; works: with what of one's own each of them works.
 export interface Offered { spells: readonly SpellId[]; charm?: CharmName; masteries?: readonly MasteryName[];
-  virtues?: readonly VirtueName[];
+  virtues?: readonly VirtueName[]; signatures?: readonly SignatureName[];
   slots?: readonly { slot: SlotName; spell?: SpellId }[]; goes?: readonly Goes[];
   works?: readonly (Works | undefined)[] }
 // What came of a thing that was picked up: it was put on, set in the socket of a spell, drunk, or kept in the pack.
 export type Use = 'worn' | 'set' | 'drunk' | 'kept';
+// What is let go by the hand that is not every missile at once (HallCalled): a signature or a great spell; toward where;
+// and what the virtues change of it, as they have it of a Signature.
+export interface Called { what: SignatureName | GreatName; to: Place; here?: boolean; seeks?: boolean }
 // What a hand does in a tick besides walking. strikes: a blow. signs: the signature, toward a place. sees: how far is
 // seen each way from whoever plays, in squares, when that has changed; no spell goes off by itself at what is not seen.
-// takes: which of what is offered.
-export interface Hand { strikes?: true; signs?: Place; sees?: Place; takes?: number }
+// takes: which of what is offered. great: that is to be the great spell and not the signature; lets: what it comes to.
+export interface Hand { strikes?: true; signs?: Place; great?: true; lets?: Called; sees?: Place; takes?: number }
 // A bolt goes after somebody (to), or straight on (toward). on: what it does when it has come to somebody
 // (Charms.next); force: with how much of its spell's. carries: what it has on it of whoever it came to last.
 export interface Bolt { id: number; ability: string; to?: string; toward?: Place; at: Place; left: number;
@@ -100,7 +106,7 @@ export interface Bolt { id: number; ability: string; to?: string; toward?: Place
 // either side of that; until: the tick at which it is gone. returns: the blow goes back to whoever struck it, and falls
 // on them. cracks: a pane is broken by a blow too heavy for it, which it has taken. gives: as it goes, all that it took
 // goes out at once, all round and so far, so many blows of them. masters: a mastery, and what it gives a choice of at
-// once; leans: a virtue. steps, joins: a likeness steps out of whoever plays as an image of theirs is struck, and comes home as one.
+// once; leans: a virtue, and what it gives a choice of; keeps: a signature. steps, joins: a likeness steps out of whoever plays as an image of theirs is struck, and comes home as one.
 // shared: a blow has told on another too, who is not whoever
 // plays. lies, finds: a thing of the catalogue (of) is left, and what it is worth in gold; and is picked up. ebbs: the
 // flames that were to be held for so long are let go now. crouches: a rat is about to spring, or to bite. catches,
@@ -122,7 +128,7 @@ export interface Bolt { id: number; ability: string; to?: string; toward?: Place
 export type Happening =
   | { kind: 'looses'; bolt: number; ability: string; by: string; to?: string; toward?: Place; at: Place;
     from?: string }
-  | { kind: 'signs'; at: Place }
+  | { kind: 'signs'; at: Place; what?: SignatureName | GreatName }
   | { kind: 'passes'; bolt: number; on: string; at: Place }
   | { kind: 'lands'; bolt: number; on: string; at: Place }
   | { kind: 'stopped'; bolt: number; by: 'wall' | 'reach' | 'nobody'; at: Place }
@@ -133,13 +139,13 @@ export type Happening =
   | { kind: 'ebbs' }
   | { kind: 'spins'; web: number; at: Place; far: number; lasts: number }
   | { kind: 'frays'; web: number; burnt: boolean; from?: Place }
-  | { kind: 'casts'; id: number; ability: SpellId; at: Place; way?: Place; line?: readonly Place[]; to?: string;
+  | { kind: 'casts'; id: number; ability: SpellId | GreatName; at: Place; way?: Place; line?: readonly Place[]; to?: string;
     far: number; lasts: number }
-  | { kind: 'ceases'; id: number; ability: SpellId; burnt?: Place }
+  | { kind: 'ceases'; id: number; ability: SpellId | GreatName; burnt?: Place }
   | { kind: 'chills'; who: string; deep: number }
   | { kind: 'splits'; who: string; at: Place }
   | { kind: 'gathers'; ability: string; lasts: number }
-  | { kind: 'hurls'; ball: number; at: Place; to: Place; far: number; lasts: number }
+  | { kind: 'hurls'; ball: number; at: Place; to: Place; far: number; lasts: number; above?: true }
   | { kind: 'bursts'; ball: number; at: Place; far: number }
   | { kind: 'crouches'; who: string }
   | { kind: 'catches'; who: string; from?: string }
@@ -181,7 +187,8 @@ export type Happening =
   | { kind: 'level'; level: number; offers?: Offered }
   | { kind: 'learns'; spell: SpellId }
   | { kind: 'masters'; mastery: MasteryName; offers?: Offered }
-  | { kind: 'leans'; virtue: VirtueName }
+  | { kind: 'leans'; virtue: VirtueName; offers?: Offered }
+  | { kind: 'keeps'; signature: SignatureName }
   | { kind: 'charmed'; charm: CharmName; slot: SlotName; spell?: SpellId }
   | { kind: 'lies'; thing: number; of: string; name: string; value: number; at: Place }
   | { kind: 'finds'; thing: number; of: string; name: string; use: Use }

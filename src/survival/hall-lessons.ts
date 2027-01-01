@@ -2,6 +2,7 @@ import type { Family } from '../rules/spell-family';
 import type { Substance } from '../rules/coats';
 import type { CharmName, SlotName } from '../rules/charms';
 import type { MasteryName } from '../rules/masteries';
+import type { GreatName, SignatureName } from '../rules/signatures';
 import type { VirtueName } from '../rules/virtues';
 import type { Goes, Offered, SpellId, Works } from './hall-types';
 
@@ -105,11 +106,20 @@ export class HallLessons {
     sword: { name: 'Sword', says: 'Stay among them: you cast ever faster.' },
     eye: { name: 'Eye', says: 'Go unharmed: strike harder, and foresee a blow.' },
   };
+  // The signatures that a mage can choose (DR-741), and the great spells that come with a level, by what the page says
+  // of them then.
+  static readonly signatures: Readonly<Record<SignatureName, { name: string; says: string }>> = {
+    vast: { name: 'Fireball, vast', says: 'One, as wide as a room.' },
+    string: { name: 'Fireball, in a string', says: 'Seven small ones, each beyond the last.' },
+    stays: { name: 'Fireball, lasting', says: 'It stays where it fell, and burns.' },
+  };
+  static readonly greats: Readonly<Record<GreatName, string>> = { wall_of_fire: 'Wall of Fire', meteor_swarm: 'Meteor Swarm' };
   private static readonly slots: Readonly<Record<SlotName, string>> = { primary: 'Primary', area: 'Area', aura: 'Aura',
     reaction: 'Reaction', signature: 'Signature' };
   // What is offered, in words, each in the order it is taken by.
-  static told({ spells, charm, slots = [], masteries, virtues, goes = [], works = [] }: Offered): Choice[] {
+  static told({ spells, charm, slots = [], masteries, virtues, signatures, goes = [], works = [] }: Offered): Choice[] {
     if (virtues) { return virtues.map(v => ({ ...this.virtues[v], slot: 'Virtue', short: this.virtues[v].name })); }
+    if (signatures) { return signatures.map(s => ({ ...this.signatures[s], slot: 'Signature', short: this.signatures[s].name })); }
     if (masteries) { return masteries.map(m => ({ ...this.masteries[m]!, short: this.masteries[m]!.name })); }
     const of = charm && this.charms[charm];
     return of ? slots.map(({ slot, spell }, n) => {
