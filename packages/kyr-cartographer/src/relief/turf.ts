@@ -44,7 +44,7 @@ export class Turf {
       for (let x = 0; x < wide; x++, s++) {
         if (!open.at[s]) { continue; }
         const off = (rows[0][x]! - 0.5) * 0.75 + (rows[1][x]! - 0.5) * 0.45;
-        const green = Turf.edge(grass.row[x]! + off * 0.5), stone = Turf.edge(path.row[x]! + off);
+        const green = Turf.edge(grass.row[x]!, off * 0.5), stone = Turf.edge(path.row[x]!, off);
         if (!green && !stone) { continue; }
         const tone = 0.62 + 0.46 * rows[2][x]! + 0.22 * rows[3][x]!;
         for (let k = 0, p = s * 3; k < 3; k++, p++) {
@@ -54,5 +54,8 @@ export class Turf {
       }
     }
   }
-  private static edge(much: number): number { return Math.min(1, Math.max(0, (much - 0.5) * 7 + 0.5)); }
+  // It wanders only where there is some of it: off alone, which is a grain of the whole picture, lays none.
+  private static edge(much: number, off: number): number {
+    return Math.min(1, Math.max(0, (much + off * Math.min(1, much * 5) - 0.5) * 7 + 0.5));
+  }
 }

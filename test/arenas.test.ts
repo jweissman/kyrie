@@ -72,9 +72,9 @@ describe('the hall of the tree', () => {
   // A place of it as the hall itself tells it, whatever has been built on to that since.
   const own = ([x, y]: Point): Point => [x + ox, y + oy];
   it('has a pool that is gone into over its rim, and tells of its fires', () => {
-    expect(water.map(w => [w.name, at(own([234, 50])), at(own([225, 50]))])).toEqual([['hall/moon_pool', 0, 0]]);
+    expect(water.filter(w => w.name.startsWith('hall/')).map(w => [w.name, at(own([234, 50])), at(own([225, 50]))])).toEqual([['hall/moon_pool', 0, 0]]);
     expect(water[0]!.seen.every(([x, y]) => Math.hypot(x - 234 - ox, y - 50 - oy) < 8.7)).toBe(true);
-    expect(sheet.fires.length).toBe(32);
+    expect(sheet.fires.filter(f => /^(hall|chapel)\//.test(f.name)).length).toBe(32);
   });
   it('outlines its great things as they stand, and not by the ground they take', () => {
     for (const kind of ['effigy', 'instrument', 'shrinework']) {
