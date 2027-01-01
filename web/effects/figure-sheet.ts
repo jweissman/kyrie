@@ -95,7 +95,7 @@ export class FigureSheet {
   }
   private posed(one: Stood, unit: number): Placed | undefined {
     const { pose, put: [x, y] } = one, key = `${pose!.key}/${unit}`;
-    const slot = this.kept.slot(key, () => FigureSheet.drawing(one, unit));
+    const slot = this.kept.of(one.id, key, () => FigureSheet.drawing(one, unit));
     return slot && this.laid(one, slot, [Math.round(x), Math.round(y)], one.unit / unit);
   }
   private static drawing(one: Stood, unit: number): Drawing {

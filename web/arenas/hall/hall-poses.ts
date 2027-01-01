@@ -12,9 +12,11 @@ export class HallPoses {
   private static readonly is = { ways: 16, few: 8, steps: 8, falls: 5, lifts: 5, whirl: 48, lift: 320 } as const;
   static nearest(rat: Rat): { key: string; rat: Rat } {
     const { is } = HallPoses, { kind, whirls, raised, smote, has = 0 } = rat, here = HallRats.seen(rat);
-    const way = HallPoses.way(rat.facing, whirls === undefined ? is.ways : is.few), lies = HallRats.down(rat);
-    const runs = HallRats.runs(rat) && !lies, stride = HallPoses.strides[kind];
-    const step = runs ? HallPoses.part(rat.gone / stride, is.steps) : 0, fell = Math.ceil(lies * is.falls) / is.falls;
+    const ways = whirls === undefined && !raised && !smote ? is.ways : is.few;
+    const way = HallPoses.way(rat.facing, ways), lies = HallRats.down(rat);
+    // With its club up, or down, it stays where it is.
+    const runs = HallRats.runs(rat) && !lies && !raised && !smote, stride = HallPoses.strides[kind];
+    const step = runs ? HallPoses.part(rat.gone / stride, kind === 'ogre' ? 6 : is.steps) : 0, fell = Math.ceil(lies * is.falls) / is.falls;
     const whirl = whirls === undefined ? undefined : Math.floor(whirls / is.whirl) * is.whirl;
     const lift = raised && Math.min(is.lifts, Math.round(raised.since / is.lift * is.lifts)) * is.lift / is.lifts;
     const blow = raised ?? smote, at = blow && HallPoses.toward(here, blow.at);
