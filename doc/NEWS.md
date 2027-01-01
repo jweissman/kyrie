@@ -535,6 +535,8 @@ All of it, batch by batch, is in [the news of r5](architecture/mission-22/beta/n
 - **A town's own job takes up nothing unchosen** (OR-14254): the blow that ended the rats had set the company on the old ways below.
 - **Aled, cut loose, is not hanged on the open road** (OR-14268); left in the mill he is, and he says so first.
 - **A light that is carried is held in the free hand**, whichever way one faces.
+- **Whoever calls the company over says what they wanted** (OR-14290), and a favour wanted by an hour is answered before a night is slept
+  over it (OR-14291).
 
 ## Next to land
 
