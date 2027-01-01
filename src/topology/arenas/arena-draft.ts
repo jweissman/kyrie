@@ -1,11 +1,12 @@
 import { Chance, type Box, type Fire, type Point, type Prop, type Side, type Structure, type StructureFixture,
-  type StructureMark, type StructureCut, type StructureRoom, type StructureThing, type StructureWay } from 'kyr-cartographer';
+  type StructureMark, type StructureCut, type StructureRoom, type StructureSpan, type StructureThing, type StructureWay } from 'kyr-cartographer';
 import { ArenaLinks } from './arena-links';
 import type { Arena, ComeTo, Crystal, Phase, Pool, Spawn } from './arena-types';
 
 type Line = readonly Point[];
 type Look = Pick<Structure, 'theme' | 'land'> & Partial<Pick<Structure,
   'wall' | 'thick' | 'foot' | 'piers' | 'monoliths' | 'worn' | 'made' | 'trees'>>;
+type Span = Omit<StructureSpan, 'from' | 'to'>;
 type Mark = Pick<StructureMark, 'lies' | 'tone' | 'line' | 'wide' | 'through'>;
 
 // An arena as it is put together: the ground of it, what stands on that and lies on it, and the ways that foes come in.
@@ -21,6 +22,7 @@ export class ArenaDraft {
   private readonly ways: StructureWay[] = [];
   private readonly marks: StructureMark[] = [];
   private readonly fixtures: StructureFixture[] = [];
+  private readonly spans: StructureSpan[] = [];
   private static readonly toward = [[1, 0], [0, 1], [-1, 0], [0, -1]] as const;
   constructor(private readonly key: string, private readonly size: Point) { this.chance = new Chance(key); }
   static box(x: number, y: number, w: number, h: number): Point[] {
@@ -147,6 +149,8 @@ export class ArenaDraft {
     this.told.push({ name, ...to, ...fire && { fire: { name: `${name}/${fire.kind}`, ...fire } } });
     return this;
   }
+  // An arch from the middle of one pier to that of another.
+  span(from: Point, to: Point, how: Span): this { this.spans.push({ from, to, ...how }); return this; }
   // A phase of the moon in its ring, which whoever is about may walk over.
   phase(nth: number, at: Point, reach: number): this {
     this.phases.push({ name: `${this.rooms[0]!.id}/phase_${nth}`, nth, at: ArenaDraft.near(at), reach });
@@ -220,7 +224,8 @@ export class ArenaDraft {
     const barred = new Set(spawns.filter(s => s.shut).map(s => s.id));
     const ways = this.ways.map((w): StructureWay => barred.has(w.id)
       ? { ...w, kind: 'gate', state: 'barred', dark: undefined } : w);
-    const record = { id: kind, kind, principle: asks, made, size, ...look, rooms, ways, marks, fixtures };
+    const record = { id: kind, kind, principle: asks, made, size, ...look, rooms, ways, marks, fixtures,
+      ...this.spans.length && { spans: this.spans } };
     return { key, kind, name, asks, start, spawns, record,
       ...this.crystals.length && { crystals: this.crystals },
       ...this.phases.length && { phases: this.phases },

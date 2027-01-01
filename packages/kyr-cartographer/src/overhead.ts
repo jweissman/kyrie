@@ -1,12 +1,13 @@
 import { Outline } from './outline';
 import type { Box, FloorPlan, Point } from './plan-types';
 import type { Picture } from './relief/plan-relief';
+import { Spanned } from './relief/spanned';
 import { Leaves } from './tree/leaves';
 import { Limbs } from './tree/limbs';
 import { TreeGrown, type GreatTree } from './tree/tree-grown';
 
 // One layer of what is over a floor, the lowest first.
-export type OverLayer = 'boughs' | 'leaves';
+export type OverLayer = 'boughs' | 'leaves' | 'arches';
 // What is over a floor and hides it, as the crown of a great tree does: of, the name of it among all that can be
 // pointed at (Pointed); beneath, where whoever stands is under it, in squares of the floor; crown, the outline of it as
 // it is seen in the picture.
@@ -40,6 +41,7 @@ export class Overhead {
   static picture(plan: FloorPlan, layer: OverLayer, unit: number, box: Box): Picture {
     const [left, top, across, down] = box, wide = across * unit, tall = down * unit;
     const rgba = new Uint8ClampedArray(wide * tall * 4);
+    if (layer === 'arches') { Spanned.over(rgba, plan, { wide, tall, unit, left, top }); return { wide, tall, rgba, box }; }
     for (const tree of plan.shapes?.trees ?? []) {
       const [x, y] = tree.at, [w, h] = tree.crown;
       if (x + w < left || y + h < top || x - w > left + across || y - h > top + down) { continue; }

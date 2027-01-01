@@ -9,6 +9,7 @@ import { GlassLight } from './glass/glass-light';
 import type { Rgb } from './glass/drawn';
 import { Grain } from './grain';
 import type { Land } from './land';
+import { OpenSky } from './open-sky';
 import type { PlanRelief } from './plan-relief';
 import { Power } from './power';
 import { RoomRow } from './room-row';
@@ -169,22 +170,26 @@ export class Raised {
     const [a, b, c, d] = [light.lamps.read(y), light.here.read(y), light.wallLamps.read(y), light.wallHere.read(y)];
     const { at: floor } = open, { at: cast } = shade.cast, { band, rooms } = this;
     rooms.read(y);
+    const { sky } = this.of, { night } = OpenSky;
+    sky?.read(y);
     for (const { light: moon } of this.moon) { moon.read(y); }
     for (let x = this.from, s = y * wide + x; x < this.to; x++, s++) {
       // The floor has its own light, a wall what comes to it, and a thing the more of the two.
       const thing = this.of.things.high[s]! > 0, under = floor[s]! > 0;
       if (!under && !high[s] && far[s]! > band && !(land && thing)) { continue; }
       if (under || thing) {
-        const dark = (1 - 0.6 * cast[s]!) * rooms.floor[x]!;
+        const out = sky ? sky.row[x]! : 0;
+        const dark = (1 - (0.6 + OpenSky.cast * out) * cast[s]!) * rooms.floor[x]!;
         for (let i = 0, p = x * 3; i < 3; i++, p++) {
-          lit[p] = air[i]! * dark + a[x]! * lamp[i]! + b[x]! * lantern[i]!;
+          lit[p] = (air[i]! + (night[i]! - air[i]!) * out) * dark + a[x]! * lamp[i]! + b[x]! * lantern[i]!;
           for (const { light: { row }, colour } of this.moon) { lit[p] = lit[p]! + row[x]! * colour[i]!; }
           lit[p] = Raised.eased(lit[p]!) * (under || !land ? 1 : land.light(s));
         }
       }
       if (under && !thing && !high[s]) { continue; }
+      const out = sky ? sky.row[x]! : 0;
       for (let i = 0, p = x * 3; i < 3; i++, p++) {
-        wallLit[p] = Raised.eased(air[i]! * rooms.wall[x]! + c[x]! * lamp[i]! + d[x]! * lantern[i]!);
+        wallLit[p] = Raised.eased((air[i]! + (night[i]! - air[i]!) * out) * rooms.wall[x]! + c[x]! * lamp[i]! + d[x]! * lantern[i]!);
       }
     }
     if (this.of.glass) { this.glazed(y, this.of.glass); }
@@ -305,7 +310,7 @@ export class Raised {
     // It is seen from without where no floor is before it.
     const without = !walls.pier?.[s] && (walls.before[s] || (!under && (open.at[s + wide] ?? 0) <= 0.5));
     const jewelled = panes?.jewelled(s), glass = panes !== undefined && !jewelled && (panes.side(s) ?? 3) !== 3;
-    const shut = 1 - 0.62 * (this.of.glass?.mask[x] ?? 0);
+    const shut = (1 - 0.62 * (this.of.glass?.mask[x] ?? 0)) * (1 - 0.48 * (this.of.sky?.row[x] ?? 0));
     const above = s >= wide ? open.at[s - wide]! : 0, lip = 1 + 0.35 * Math.max(0, above - open.at[s]!);
     const own = this.rooms.faces[Math.floor(x / unit)], face = own?.face ?? stone.face, { rock } = stone;
     const rim = walls.pier?.[s] ? walls.rim!.at : undefined;

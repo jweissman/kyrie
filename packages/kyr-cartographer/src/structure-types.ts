@@ -32,6 +32,8 @@ export interface Structure {
   // Very great trees, each grown and not set down as a thing is: its trunk and its roots come up through the floor, and
   // its crown is over all that is beneath it, painted apart (Overhead).
   trees?: readonly GreatTree[];
+  // Stone that is carried over its floors from pier to pier, painted apart as a crown is.
+  spans?: readonly StructureSpan[];
   // Raised ground, each stretch of it lifted so far.
   tiers?: readonly { outline: readonly Point[]; lift: number }[];
   rooms: readonly StructureRoom[]; ways: readonly StructureWay[];
@@ -42,6 +44,10 @@ export interface Structure {
   // Open ground among its rooms that is no room: nobody goes there, and it is seen from those that stand by it.
   yards?: readonly StructureYard[];
 }
+// An arch between the middles of two piers, as wide as they are, or the walk over a gate. foot: how high it begins; rise:
+// how much higher its crown is; over: the stone on that; parapet: how high a low wall is along either edge of it.
+export interface StructureSpan { from: Point; to: Point; wide: number; foot: number; rise: number; over: number;
+  parapet?: number }
 export interface StructureYard { outline: readonly Point[]; by: readonly string[] }
 export interface StructureRoom {
   // The author's word for it (drawing_room), and what it is called ("the drawing-room").
@@ -59,6 +65,8 @@ export interface StructureRoom {
   finish?: StructureFinish;
   // Of a room of fair stone that has one window and no more, in the middle of the wall at its head: the story in that.
   window?: StoryName;
+  // It has no roof, and is lit by the night.
+  sky?: true;
 }
 export interface StructureWay {
   id: string; name: string;

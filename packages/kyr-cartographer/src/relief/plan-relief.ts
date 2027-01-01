@@ -9,6 +9,7 @@ import { Land } from './land';
 import { Lamplight } from './light';
 import { Marks, type Wet } from './marks';
 import { Moonlight, type Fallen } from './moonlight';
+import { OpenSky } from './open-sky';
 import { Outside } from './outside';
 import { Panes } from './panes';
 import { Raised } from './raised';
@@ -56,6 +57,8 @@ export class PlanRelief {
   // Of a room with coloured glass: how it is lit.
   readonly glass?: GlassLight;
   readonly moon: readonly Fallen[];
+  // Of a floor that is part under the sky: how that is lit.
+  readonly sky?: OpenSky;
   private readonly part?: Box;
   private share?: Field;
   // Of a part, how far about it is painted as well, in squares, and left off again: as far as light comes, or shadow.
@@ -85,6 +88,8 @@ export class PlanRelief {
     const glass = GlassLight.of(sheet, this.things);
     if (glass) { this.glass = glass; }
     this.moon = [...Moonlight.of(sheet, this.small), ...Rooted.dappled(sheet)];
+    const sky = OpenSky.of(sheet);
+    if (sky) { this.sky = sky; }
     this.lamplight = new Lamplight(sheet, this.small);
     this.fires = lamps.filter(lamp => lamp.bare);
     this.lamps = this.lamplight.of(lamps);

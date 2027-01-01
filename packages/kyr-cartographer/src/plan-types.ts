@@ -100,7 +100,9 @@ export interface PlanWindow { room: string; at: Point; side: Side; wide: number;
 // stands in, and what lies on its floors.
 export type PlanShapes = Pick<Structure,
   'theme' | 'land' | 'wall' | 'thick' | 'foot' | 'piers' | 'monoliths' | 'tiers' | 'marks' | 'worn' | 'breaches'
-  | 'yards' | 'trees'> & {
+  | 'yards' | 'trees' | 'spans'> & {
+  // The rooms that have the sky over them.
+  sky?: readonly (readonly Point[])[];
   // The windows of a house, which are worked out from it (StructureWindows).
   windows?: readonly PlanWindow[];
   // The ways out of it that its land is seen by, each where it opens and to which side: those alone, while there is
