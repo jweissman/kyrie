@@ -6,7 +6,7 @@ import type { Trailed } from './folk-beside';
 import type { Someone } from './folk-life';
 import { FolkLooks } from './folk-looks';
 import type { Sort, Spot } from './folk-types';
-import type { Work } from './works';
+import { Works, type Work } from './works';
 
 type Seen = Pick<Stood, 'id' | 'at' | 'tall' | 'wide' | 'draw'> & { body: Body };
 
@@ -17,7 +17,7 @@ export class FolkStood {
     child: [1.05, 0.42], guard: [1.95, 0.62], dog: [0.62, 0.62], cat: [0.42, 0.4], horse: [1.55, 1.15] };
   private static readonly person = [1.5, 0.62] as const;
   // How far back of where they stood they come to sit, which is where the step is.
-  private static readonly back = 0.24;
+  private static readonly back = Works.settles.back / 100;
   // A child's steps are shorter by as much as the child is.
   private static readonly small = 0.74;
   static of(s: Someone, part: number): Seen[] {
@@ -28,8 +28,8 @@ export class FolkStood {
     const beast = ['dog', 'cat', 'horse'].includes(of), rower = of === 'rower';
     const who = beast ? n : FolkLooks.who(n, bears, work?.what),
       body: Body = { of: FolkLooks.of(rower ? 'man' : of), who,
-      facing: rower ? facing + Math.PI : facing, gone, pace: s.pace, looks, ...bears && { bears },
-        ...work && { work } };
+      facing: rower ? facing + Math.PI : facing, gone, pace: s.pace, looks, turns: { spun: s.spun, by: Math.max(-1, Math.min(1, s.spin / 1.5)) }, ...bears && { bears },
+        ...work && { work }, ...s.takes && { takes: s.takes } };
     const one = { id: `folk-${id}`, at, tall, wide, body, draw: beast
       ? ArenaRatFigure.as.bind(ArenaRatFigure, { facing, gone }) : ArenaFigure.as.bind(ArenaFigure, body) };
     return rower ? [this.boat(one), one] : s.cart ? [this.cart(one.id, s.cart, part), one] : [one];
@@ -54,7 +54,8 @@ export class FolkStood {
     return does?.what === 'rows' ? [1.5, 1.2] : this.sizes[of] ?? this.person;
   }
   private static at({ at, was, does, facing }: Someone, part: number): Point {
-    const sits = does?.what === 'sits' ? Math.max(0, Math.min(1, does.since / 0.55, does.left / 0.55)) * this.back : 0;
+    const sits = does?.what === 'sits'
+      ? Works.back(Math.min(does.since + part / 30, does.left - part / 30) / Works.settles.lasts) * this.back : 0;
     return [was[0] + (at[0] - was[0]) * part - Math.cos(facing) * sits,
       was[1] + (at[1] - was[1]) * part - Math.sin(facing) * sits];
   }

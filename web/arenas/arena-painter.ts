@@ -28,7 +28,11 @@ export interface Body { of: string; facing: number; gone: number; pace: number; 
   lies?: number; light?: boolean; whirls?: number; who?: number;
   // Of somebody of a town (web/arenas/folk): their work, how long they have been at it and will be yet, in seconds;
   // what they carry; and which way their head is turned, from -1, the left, to 1.
-  work?: { what: Work; since: number; left: number }; bears?: Load; looks?: number }
+  work?: { what: Work; since: number; left: number }; bears?: Load; looks?: number;
+  // Turning where they stand: how far they have in all, in radians, and how fast, from -1, to the left, to 1.
+  turns?: { spun: number; by: number };
+  // Taking something up from the floor, to be carried, so far of the way from 0 to 1; or from 1, setting it down.
+  takes?: { what: Load; part: number } }
 // Something loose: where on its picture it is, and its shadow (cut, shade), and where in either of those the middle of
 // its foot is; how many of its points there are to a square; where it stands, and how high off the floor. body: the
 // same in the round, and how tall that is, for a painter that can have it so; mark: the same as an effect, for one that

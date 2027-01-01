@@ -15,6 +15,8 @@ export class FolkMesh {
     const [left, right] = to.j.arms.map(({ hand, end }) => Space.between(hand, end, 0.55));
     this.hands = [left!, right!];
     by.part('basket', () => { this.basket(); }, true);
+    by.part('jar', () => { this.jar(); }, true);
+    by.part('board', () => { this.board(); });
     by.part('sack', () => { this.sack(); });
     by.part('yoke', () => { this.yoke(); });
     by.part('broom', () => { this.broom(); });
@@ -35,6 +37,32 @@ export class FolkMesh {
     const [heap] = this.rings(left, Bone.left, [[[2, mid, 3], 10.6, 8.2]], [mail, 8]);
     this.by.shut(heap!, this.by.corner({ at: Space.plus(left, [2, mid, 9.5]), on: Space.plus(left, [2, mid, 3]),
       bones: [Bone.left], ink: mail }));
+  }
+  // A jar such as oil and wine go in, held by its side in the right hand: pointed at the foot, and two-handled.
+  private jar(): void {
+    const [, right] = this.hands, { helm } = Ink, y = -12;
+    const all = this.rings(right, Bone.right, ([[-25, 3], [-17, 8.4], [-3, 12.6], [8, 11.6], [14, 5.6], [21, 4], [24, 5.6]] as const)
+      .map(([z, w]): Ring => [[0, y, z], w, w]), [helm, 8]);
+    this.to.limbs(all);
+    this.by.shut(all.at(-1)!);
+    for (const side of [-1, 1]) {
+      this.by.apart();
+      this.to.limbs(this.rings(right, Bone.right, [[[0, y + side * 4.2, 20], 1.1, 1.5], [[0, y + side * 9.6, 17], 1.1, 1.5],
+        [[0, y + side * 10, 9], 1.1, 1.5]], [helm, 4]));
+    }
+  }
+  // A board with wax in it, on the left fore-arm, and the pen in the right hand.
+  private board(): void {
+    const [left, right] = this.hands, { wood, white } = Ink;
+    const flat = (z: number, w: number, d: number, ink: number): number[] =>
+      this.rings(left, Bone.left, [[[7, 8, z], w, d]], [ink, 4, [0.7071, 0.7071, 0], [0.7071, -0.7071, 0]])[0]!;
+    this.by.apart();
+    this.to.limbs([flat(0.5, 15, 15, wood), flat(2.4, 15, 15, wood)]);
+    this.by.shut(flat(2.4, 15, 15, wood));
+    this.by.apart();
+    this.by.shut(flat(2.8, 12, 12, white));
+    this.by.apart();
+    this.to.limbs(this.rings(right, Bone.right, [[[0, 0, -5], 0.5, 0.5], [[0, 0, 8], 0.9, 0.9]], [wood, 4]));
   }
   // Over the right shoulder and down the back, its neck in the hand.
   private sack(): void {

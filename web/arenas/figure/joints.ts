@@ -4,8 +4,9 @@ import { Space, type Turned, type V } from './space';
 // Or to: a place its hand is to reach, to the right of the hips, before them, and over the floor; and then the elbow is
 // wherever that leaves it. So much of the one and the other as by says.
 export interface ArmPose { swing: number; out: number; bend: number; turn?: number; to?: V; by?: number }
-// A foot: how far before the hips, how high, and how far its toe is up, by an angle; wide: how far out of its own line.
-export interface FootPose { ahead: number; up: number; toe?: number; wide?: number }
+// A foot: how far before the hips, how high, and how far its toe is up, by an angle; wide: how far out of its own line;
+// turn: how far it is turned from the way they face, to the right.
+export interface FootPose { ahead: number; up: number; toe?: number; wide?: number; turn?: number }
 // How somebody holds themselves at one moment. Angles in radians, lengths in hundredths of a square. down: how far the
 // hips are let down; lean, twist, nod, look: bent forward, the shoulders turned, the head bent and turned; sway: the
 // hips to the right; breath: how full the chest is, from 0 to 1; lies: how far they have gone down, to their back. The
@@ -86,7 +87,7 @@ export class Joints {
       front: Space.square([-down[0], -down[1], -down[2]], way) };
   }
   // The foot is where it is set, and the knee wherever that leaves it, before them and a little out.
-  private leg({ ahead, up, toe = 0, wide = 0 }: FootPose, side: number, sway: number): Leg {
+  private leg({ ahead, up, toe = 0, wide = 0, turn = 0 }: FootPose, side: number, sway: number): Leg {
     const { long } = Joints, { low, hips, facing } = this, { f, r } = Space.turned(facing);
     const top = Space.plus(hips, low.r, side * long.hips);
     const set = Space.plus(Space.plus([0, 0, long.ankle + up], r, side * (long.hips + 0.8 + wide) + sway * 0.3), f,
@@ -95,7 +96,8 @@ export class Joints {
     const ankle = far > most ? Space.plus(top, way, most / far) : set, d = Math.min(far, most), along = Space.unit(way);
     const down = (long.thigh ** 2 - long.shin ** 2 + d * d) / (2 * d),
       bent = Math.sqrt(Math.max(0, long.thigh ** 2 - down ** 2));
-    const front = Space.square(Space.plus(f, r, side * 0.14), along), turned = facing + side * (0.16 + wide * 0.02);
+    const front = Space.square(Space.plus(f, r, side * 0.14 + turn * 0.6), along);
+    const turned = facing + side * (0.16 + wide * 0.02) + turn;
     return { top, knee: Space.plus(Space.plus(top, along, down), front, bent), ankle, front,
       toe: [Math.cos(turned) * Math.cos(toe), Math.sin(turned) * Math.cos(toe), Math.sin(toe)] };
   }

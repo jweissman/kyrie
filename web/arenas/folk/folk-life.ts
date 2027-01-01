@@ -3,6 +3,7 @@ import { ArenaDraws } from '../arena-draws';
 import { ArenaGround } from '../arena-ground';
 import type { Arena } from '../arena-types';
 import { FolkBeside, type Trailed } from './folk-beside';
+import { FolkGait, type Goer } from './folk-gait';
 import { FolkSteps, type Mover } from './folk-steps';
 import type { Flight, Landing, Soul, Sort, Spot, Town, Turn } from './folk-types';
 import type { Load, Work } from './works';
@@ -11,9 +12,10 @@ import type { Load, Work } from './works';
 // have them in sight. gone: how far they have walked. does: what they are at, how long they have been and how long
 // they will be yet, in seconds. looks: which way the head is turned, from -1, the left, to 1. pace: how
 // fast they are seen to go, 0.5 of it a walk and 1 a run. within: indoors.
-export interface Someone extends Mover { soul: Soul; floor: string; to?: string | undefined; at: Point; was: Point; going: Point;
-  facing: number; gone: number; before: number; pace: number; does?: { what: Work | 'stands'; since: number; left: number };
-  bears?: Load | undefined; looks: number; within: boolean; cart?: Trailed }
+export interface Someone extends Goer { soul: Soul; floor: string; to?: string | undefined; at: Point; was: Point; going: Point;
+   does?: { what: Work | 'stands'; since: number; left: number };
+  bears?: Load | undefined; looks: number; within: boolean; cart?: Trailed;
+  takes?: { what: Load; part: number } }
 interface Going extends Someone { turn: number; spot?: Spot | undefined; way: Point[]; legs: Flight[]; left: number; stuck: number;
   climbs?: { flight: Flight; part: number; lasts: number } | undefined }
 
@@ -49,7 +51,7 @@ export class FolkLife {
     const [, wide] = FolkLife.sorts[soul.of], spot = this.free(soul.day[0]), leader = this.leader(soul);
     const at = spot?.at ?? soul.water?.line[0] ?? (leader ? FolkBeside.place(leader, soul.of) : [0, 0]);
     const one: Going = { soul, floor: spot?.floor ?? soul.water?.floor ?? leader?.floor ?? '', at, was: at, going: [0, 0], wide, turn: 0,
-      facing: spot?.facing ?? 0, gone: 0, before: 0, pace: 0, looks: 0, within: false, way: [], legs: [], left: 0,
+      facing: spot?.facing ?? 0, gone: 0, before: 0, pace: 0, spin: 0, spun: 0, looks: 0, within: false, way: [], legs: [], left: 0,
         stuck: 0,
         spot };
     if (soul.cart) { one.cart = FolkBeside.cartOf(at, one.facing); }
@@ -100,8 +102,6 @@ export class FolkLife {
       else if (s.soul.with) { this.follows(s, him); }
       else if (s.does) { this.works(s, him); }
       else { this.walks(s, him); }
-      const fast = (s.gone - s.before) * FolkLife.ticks, pace = fast > 2.5 ? 1 : Math.min(0.5, fast * 0.4);
-      s.pace = fast < 0.05 && s.pace < 0.06 ? 0 : s.pace + (pace - s.pace) * 0.3;
       this.heeds(s, him);
     }
   }
@@ -128,7 +128,7 @@ export class FolkLife {
       return;
     }
     const to = FolkBeside.place(by, s.soul.of), far = Math.hypot(to[0] - s.at[0], to[1] - s.at[1]);
-    if (far < 0.25) { this.moves(s, [0, 0], him); this.turns(s, by.facing, 0.1); return; }
+    if (far < 0.25) { this.moves(s, [0, 0], him, by.facing); return; }
     // From further off they look for the way, and else go straight.
     if (far > 3 && this.tick % FolkLife.ticks === 0) { s.way = this.grounds[s.floor]!.way(s.at, to); }
     if (far <= 3) { s.way = []; }
@@ -137,14 +137,13 @@ export class FolkLife {
     const fast = Math.min(pace * 1.3, far * 1.6);
     this.moves(s, [dx / long * fast, dy / long * fast], him);
   }
-  private moves(s: Going, wish: Point, him?: Mover & { floor: string }): void {
+  private moves(s: Going, wish: Point, him?: Mover & { floor: string }, face?: number): void {
     const steps = this.steps[s.floor]!, others = this.others(s, him), want = steps.wants(s, wish, others);
-    s.going = [s.going[0] + (want[0] - s.going[0]) * 0.22, s.going[1] + (want[1] - s.going[1]) * 0.22];
+    FolkGait.heads(s, want, FolkLife.ticks, face);
     const at = this.drawn(s, steps.moves(s, 1 / FolkLife.ticks, others), others), went = Math.hypot(at[0] - s.at[0], at[1] - s.at[1]);
     if (went < 1e-6) { s.going = [s.going[0] * 0.6, s.going[1] * 0.6]; }
     s.at = at;
-    s.gone += went;
-    if (went * FolkLife.ticks > 0.25) { this.turns(s, Math.atan2(s.going[1], s.going[0]), 0.2); }
+    FolkGait.went(s, went, FolkLife.ticks);
   }
   // With a cart nobody goes where that would touch anybody.
   private drawn(s: Going, at: Point, others: readonly Mover[]): Point {
@@ -166,9 +165,8 @@ export class FolkLife {
     if (spot && !s.within) {
       const [dx, dy] = [spot.at[0] - s.at[0], spot.at[1] - s.at[1]], far = Math.hypot(dx, dy);
       if (['stands', 'talks', 'hears', 'looks over'].includes(does!.what)) {
-        this.moves(s, far > 0.12 ? [dx / far * 0.9, dy / far * 0.9] : [0, 0], him);
-      }
-      if (far < 0.3) { this.turns(s, spot.facing, 0.15); }
+        this.moves(s, far > 0.12 ? [dx / far * 0.9, dy / far * 0.9] : [0, 0], him, spot.facing);
+      } else { FolkGait.heads(s, [0, 0], FolkLife.ticks, spot.facing); s.pace *= 0.6; }
       does!.what = this.says(spot, does!.what, does!);
     }
     if (does!.left <= 0) { this.leaves(s); }

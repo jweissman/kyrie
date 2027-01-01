@@ -24,8 +24,8 @@ interface Worn { looks: readonly Look[]; played: Played }
 export class FolkLooks {
   static readonly many = 8;
   // What they have with them, the first of them with nothing.
-  private static readonly with = ['', 'basket', 'sack', 'yoke', 'broom', 'oars'] as const;
-  private static readonly held: Readonly<Partial<Record<Work, 'broom' | 'oars'>>> = { sweeps: 'broom', rows: 'oars' };
+  private static readonly with = ['', 'basket', 'sack', 'yoke', 'broom', 'oars', 'jar', 'board'] as const;
+  private static readonly held: Readonly<Partial<Record<Work, 'broom' | 'oars' | 'board'>>> = { sweeps: 'broom', rows: 'oars', writes: 'board' };
   // What lies in a basket; and wicker and sacking, in the colours that nobody of a town wears (FolkMesh).
   private static readonly goods = [[150, 62, 46], [182, 146, 70], [104, 126, 62], [196, 170, 128],
     [120, 84, 110]] as const;
@@ -35,7 +35,7 @@ export class FolkLooks {
   // Which of the looks of their sort somebody has, by which of them they are and what they have with them.
   static who(n: number, bears?: Load, work?: Work): number {
     const has = bears ?? (work && this.held[work]) ?? '';
-    return n % this.many * this.with.length + this.with.indexOf(has);
+    return n % this.many * this.with.length + Math.max(0, this.with.indexOf(has as 'jar'));
   }
   static all(mesh: Mesh, poses: Poses): Record<string, Worn> {
     new FolkMesh(mesh, new Tailor(mesh));
@@ -50,7 +50,7 @@ export class FolkLooks {
         played: new BeastPlayed(poses, name, goes) }] as const;
     });
     const wains = Wains.names.map(name => [name,
-      { looks: [Wains.looks[name]], played: new WainPlayed(poses) }] as const);
+      { looks: Wains.some(name), played: new WainPlayed(poses) }] as const);
     return Object.fromEntries<Worn>([...people, ...beasts, ...wains]);
   }
   private static person(sort: Person, poses: Poses): Worn {
@@ -59,7 +59,7 @@ export class FolkLooks {
     const looks = all.flatMap(({ look }, n) => this.with.map((has): Look => ({ ...look,
       parts: has ? [...look.parts, has] : look.parts,
         inks: { ...look.inks, ...sort !== 'guard' && { leather: [150, 120, 76],
-        mail: goods[n % goods.length]!, shield: [150, 136, 108] } } })));
+        mail: goods[n % goods.length]!, shield: [150, 136, 108], helm: [172, 104, 66] } } })));
     return { looks, played: new FolkPlayed(poses, all[0]!.stance) };
   }
 }
