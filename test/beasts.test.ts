@@ -1,4 +1,6 @@
 import { expect, test } from 'bun:test';
+import { Plate } from '../scripts/models/plate';
+import { Sitter } from '../scripts/models/sitter';
 import { CreaturesTold } from '../src/cli/creatures-told';
 import { SiteBuild } from '../src/cli/site-build';
 import { BeastList } from '../web/arenas/beasts/beast-list';
@@ -95,6 +97,44 @@ test('a beast that is told like another has that one’s measures where it says 
   expect(BeastMade.into(mesh, 'slinger', Beasts.all.slinger).whirl).toBeDefined();
   expect(goes.kobold!.whirl).toBeUndefined();
 });
+test('the two human builds share clothes, grips, poses and the body budget', () => {
+  const mesh = FigureMesh.mesh();
+  new PeopleMesh(mesh, new Tailor(mesh));
+  const people = mesh.made();
+  for (const member of [{}, { robe: true }, { soldier: true, arms: 'blade' }] as const) {
+    const woman = Peoples.dressed('human', { ...member, build: 'woman' });
+    const man = Peoples.dressed('human', { ...member, build: 'man' });
+    expect(woman.stance).toBe(man.stance);
+    expect(woman.look.parts).toEqual(man.look.parts);
+    expect(FigureMesh.many(people, woman.look.parts)).toBeLessThanOrEqual(950);
+    expect(Looks.row(woman.look)[Looks.colours * 4 + Looks.build]).toBe(255);
+    expect(Looks.row(man.look)[Looks.colours * 4 + Looks.build]).toBe(128);
+  }
+  for (const name of ['trunk', 'tunic', 'belt', 'robe', 'jerkin', 'mail', 'hair']) {
+    expect(mesh.faced(name).flat().some(n => mesh.told(n).traits?.some(([i]) => i === Looks.build)), name).toBe(true);
+  }
+  expect(mesh.faced('hands').flat().every(n => !mesh.told(n).traits)).toBe(true);
+  expect(Peoples.crowd('villager').map(d => d.look.build)).toContain('woman');
+  expect(Peoples.crowd('herring-wife').every(d => d.look.build === 'woman')).toBe(true);
+});
+
+test('the study draws every body in the same six poses, including both rat rigs', () => {
+  const ids = Object.values(Sitter.groups).flat();
+  expect(new Set(ids).size).toBe(ids.length);
+  for (const id of [...Object.keys(Beasts.all), ...Peoples.names, 'woman', 'hall_rat']) {
+    expect(ids).toContain(id);
+    const sitter = new Sitter(id);
+    for (const pose of ['stand', 'walk', 'run', 'strike', 'hurt', 'fall'] as const) {
+      const study = sitter.study(pose, 0.32);
+      expect(study.faces.length, id).toBeLessThanOrEqual(sitter.limit);
+      expect(study.points.some(p => p.bone === study.head), id).toBe(true);
+      expect(study.points.every(p => p.at.every(Number.isFinite)), id).toBe(true);
+      const plate = new Plate(48, 48).draw(study, { focus: 'whole', yaw: 1, pitch: 0.2, mode: 'Silhouette', zoom: 1 });
+      expect(plate.pixels.includes(255), id).toBe(true);
+    }
+  }
+});
+
 test('a person is of their people: as tall and as broad, and with what they are known by', () => {
   const ruled = (name: string): [string, string, string | undefined] => {
     const { body, as, arms } = BeastRule.of(creatures.find(c => c.name === name)!);

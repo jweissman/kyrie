@@ -11,10 +11,8 @@ import { Wings } from './wings';
 export class FourMesh {
   constructor(private readonly hide: Hide, private readonly to: FourFrame) {
     this.trunk();
-    this.head();
-    this.jaw();
-    this.ears();
-    this.horns();
+    if (to.m.trunk) { this.elephant(to.m.trunk); }
+    else { this.head(); this.jaw(); this.ears(); this.horns(); }
     if (to.m.mane) { this.mane(); }
     this.tail();
     new Wings(hide, to.wing, to.m);
@@ -48,7 +46,7 @@ export class FourMesh {
       { at: chest, w: girth * 0.33, d: low, on: [B.chest, B.neck, 0.4], tilt: slant },
       { at: nape, w: thin * 1.05, d: thin * 1.45, on: [B.neck, B.nape, 0.5] },
       { at: skull, w: thin * 0.92, d: thin * 1.05, on: [B.nape, B.head, 0.6] }],
-        { sides: 8, start: 0.5, under: 0.4, belly: true });
+        { sides: m.trunk ? 6 : 8, start: 0.5, under: 0.4, belly: true });
   }
   // A place on the head: so far along it, and so far over it, each in parts of how long it is.
   private on(along: number, over = 0, side = 0): V {
@@ -62,6 +60,26 @@ export class FourMesh {
     const { head } = this.to.m;
     return { at: this.on(along, over), w: w * head, d: d * head, on: [bone], ...ink !== undefined && { ink } };
   }
+  // A domed forehead, fan ears and a tapering trunk turned up at the tip, all on the existing head joint.
+  private elephant(length: number): void {
+    const { head, ear, horn } = this.to.m, on = [B.head] as const, h = horn / head, e = ear / head;
+    this.hide.tube([this.cut([-0.26, 0.1], [0.34, 0.4], B.head), this.cut([0.2, 0.14], [0.46, 0.49], B.head),
+      this.cut([0.55, 0.1], [0.36, 0.35], B.head), this.cut([0.75, 0], [0.17, 0.22], B.head)], { sides: 7 });
+    const [x, , z] = this.on(0.64, 0.04);
+    const line = [[0, 0, 0.2], [0.12, -0.24, 0.145], [0.1, -0.65, 0.105], [0.19, -0.92, 0.085],
+      [0.35, -1, 0.065], [0.44, -0.93, 0.05]] as const;
+    this.hide.tube(line.map(([u, v, w]) => ({ at: [x + u * length, 0, z + v * length], w: w * head, on })),
+      { sides: 5, ends: [false, true] });
+    for (const s of [-1, 1]) {
+      this.hide.flap(this.beside(s, [[0.25, 0.38, 0.27], [-0.16, 0.38, e], [-0.4, 0.12, e * 1.18],
+        [-0.35, -0.38, e * 1.15], [0.1, -0.54, e * 0.86], [0.32, -0.2, 0.31]]), [on], { thick: head * 0.035 });
+      const ivory = this.beside(s, [[0.47, -0.12, 0.2], [0.55 + h * 0.54, -0.17, 0.27],
+        [0.52 + h, 0.1, 0.31]]);
+      this.hide.tube(ivory.map((at, i) => ({ at, w: head * [0.08, 0.055, 0.01][i]!, on })),
+        { sides: 3, ink: Coat.horn });
+      this.hide.eye(this.on(0.52, 0.19, s * 0.37), [0.6, s, 0.25], head * 0.047, { on: B.head });
+    }
+  }
   private head(): void {
     const { snout, jaw, head, broad: half } = this.to.m, brow = 1 - snout;
     const thin = 0.08 + 0.1 * jaw;
@@ -72,8 +90,8 @@ export class FourMesh {
       this.cut([brow, 0], [thin * 1.15, thin * 1.12], B.head),
       this.cut([1, -0.02], [thin * 0.8, thin * 0.72], B.head, Coat.bare)], { sides: 6, under: 0.35 });
     for (const side of [-1, 1]) {
-      const [x, , z] = this.on(brow * 0.8, half * 0.42);
-      this.hide.eye([x, side * half * head * 0.8, z], [0.45, side, 0.55], head * 0.06, { on: B.head });
+      const [x, , z] = this.on(brow * 0.75, half * 0.47);
+      this.hide.eye([x, side * half * head * 0.74, z], [0.82, side, 0.45], head * 0.06, { on: B.head });
     }
   }
   // The head of a bird upon it, round, with a beak as heavy as its jaw.
@@ -108,10 +126,11 @@ export class FourMesh {
     const { ear, ears, head, broad: half } = this.to.m, long = ear / head, root = half * 0.62;
     const by = ears === 'side' ? 0.85 : 0.15, rise = ears === 'side' ? 0.3 : 1;
     const edge: V[] = ears === 'round' ? [[0.02, half * 0.85, half * 0.4], [-0.02, half * 0.9 + long, half * 0.5],
-      [-0.04, half * 0.9 + long * 1.1, half * 0.5 + long], [-0.04, half * 0.7 + long * 0.5, half * 0.7 + long * 1.2],
+      [-0.04, half * 0.9 + long * 1.04, half * 0.64 + long * 0.63],
+      [0.02, half * 0.7 + long * 0.48, half * 0.73 + long * 0.87],
       [-0.02, half * 0.55, half * 0.85]]
-      : [[0.1, half * 0.72, root * 0.6], [-0.03, half * 0.62 + long * rise, root + long * by],
-        [-0.1, half * 0.55, root + 0.06]];
+      : [[0.13, half * 0.62, root * 0.16], [-0.03, half * 0.62 + long * rise, root + long * by],
+        [0.01, half * 0.4, root + 0.1]];
     for (const side of ear ? [-1, 1] : []) {
       this.hide.flap(this.beside(side, edge), [[B.head]], { thick: head * 0.05, dark: 0.85 });
     }
@@ -167,9 +186,10 @@ export class FourMesh {
   private leg({ first, places: [top, knee, heel, end] }: Limb, hind: boolean): void {
     const { m: { limb, high, deep, foot } } = this.to, t = limb * 2.4 * Math.sqrt(high / 52), body = hind ? B.rump
       : B.chest;
-    const y = top[1], side = Math.sign(y), hoof = foot === 'hoof', slim = hoof ? 0.62 : 0.82,
+    const y = top[1], side = Math.sign(y), slim = foot === 'hoof' ? 0.72 : foot === 'pad' ? 1.14 : 0.92,
       flank = this.flank[hind ? 0 : 1];
-    const wide = deep * (hind ? 0.34 : 0.27), low = Space.between(heel, end, hoof ? 0.74 : 0.55), into = t * 1.2;
+    const wide = deep * (hind ? 0.34 : 0.27), low = foot === 'hoof' ? high * 0.06 : t * 0.58,
+      into = t * 1.2;
     // It grows out of the flank: as wide as that where it begins, within its skin, and out of it only below.
     this.hide.tube([
       { at: [top[0], side * (flank * 0.97 - into), high * (hind ? this.to.m.croup : 1) - deep * 0.5], w: into, d: wide,
@@ -178,15 +198,20 @@ export class FourMesh {
         top[2] + (knee[2] - top[2]) * 0.45], w: t * 1.35, d: wide * 0.84, on: [body, first, 0.85] },
       { at: knee, w: t * 1.05, d: t * (hind ? 1.7 : 1.45), on: [first, first + 1, 0.5] },
       { at: heel, w: t * slim * 0.8, d: t * slim, on: [first + 1, first + 2, 0.5] },
-      { at: [low[0], y, low[2]], w: t * slim * 0.72, d: t * slim * 0.72, on: [first + 2] }],
+      { at: [end[0], y, low], w: t * slim * 0.72, d: t * slim * 0.72, on: [first + 2] }],
         { sides: 5, start: 0.25, under: 0, ends: [false, false] });
     this.foot(end, t, first + 2);
   }
   private foot([x, y]: V, t: number, bone: number): void {
     const { foot, high } = this.to.m, on = [bone] as const, hoof = foot === 'hoof';
+    if (foot === 'pad') {
+      this.hide.tube([{ at: [x, y, t * 1.15], w: t * 0.92, on }, { at: [x, y, 0], w: t * 1.14, on }],
+        { sides: 5, ink: Coat.bare, ends: [false, true] });
+      return;
+    }
     if (hoof) {
-      this.hide.tube([{ at: [x, y, high * 0.085], w: t * 0.5, on },
-        { at: [x + t * 0.35, y, 0], w: t * 0.85, d: t, on }],
+      this.hide.tube([{ at: [x, y, high * 0.085], w: t * 0.65, on },
+        { at: [x + t * 0.35, y, 0], w: t * 0.92, d: t * 1.2, on }],
         { sides: 4, start: 0.5, ink: Coat.bare, under: 0, ends: [false, true] });
       return;
     }

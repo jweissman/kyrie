@@ -47,8 +47,10 @@ export class SnakeMesh {
         { sides: 4, start: 0.5, ink: Coat.under, under: 0.3, ends: [false, true] });
     for (const side of [-1, 1]) {
       hide.eye(this.at(0.5, broad * 0.34, side * broad * 0.68), [0.5, side, 0.6], head * 0.09, { on: B.head });
-      hide.spike(this.at(0.86, -broad * 0.16, side * broad * 0.34),
-        this.at(0.82, -broad * (0.5 + 0.5 * jaw), side * broad * 0.32), { w: head * 0.035, on: [B.head] });
+      if (jaw >= 0.9) {
+        hide.spike(this.at(0.86, -broad * 0.16, side * broad * 0.34),
+          this.at(0.82, -broad * 0.74, side * broad * 0.32), { w: head * 0.035, on: [B.head] });
+      }
       if (horn) {
         hide.spike(this.at(0.1, broad * 0.5, side * broad * 0.5),
           this.at(-0.3, broad * 0.6 + horn / head, side * broad * 0.9), { w: head * 0.08, on: [B.head] });

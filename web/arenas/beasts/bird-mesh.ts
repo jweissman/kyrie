@@ -95,11 +95,14 @@ export class BirdMesh {
       return;
     }
     // A fan: narrow where it leaves the body, and of feathers that end side by side.
-    const [root, , , end] = places, over = deep * 0.1;
+    const [root, , , end] = places, over = deep * 0.05;
     const edge = [[0, -0.3], [-0.34, 0], [-1, 0.86], [-0.5, 0.95], [0, 1], [0.5, 0.95], [1, 0.86], [0.34, 0]] as const;
+    // A central pair of feathers gives the fan a profile even seen exactly edge on.
+    this.hide.tube([{ at: root, w: brush * 0.35, d: deep * 0.1, on: [B.body, B.tail, 0.5] },
+      { at: end, w: brush * 0.4, d: deep * 0.025, on: [B.tail] }], { sides: 4, under: 0.2 });
     this.hide.flap(edge.map(([out, far]): V => [root[0] + (end[0] - root[0]) * far, out * brush,
       root[2] + over * (1 - far) + (end[2] - root[2]) * far]),
-      [[B.tail]], { ink: Coat.hide, dark: 0.78, thick: deep * 0.06 });
+      [[B.tail]], { ink: Coat.hide, dark: 0.78, thick: deep * 0.026 });
   }
   private arm(side: number): void {
     const { breast, m: { arm = 0, girth, deep, limb } } = this.to, y = side * girth * 0.4, on = [B.body] as const;
