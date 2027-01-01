@@ -15,6 +15,7 @@ import { Guarded } from './guarded';
 import { HeldLead } from './held-lead';
 import { HomeTown } from './home-town';
 import { Homeward } from './homeward';
+import { KnownWays } from './known-ways';
 import { LedAgain } from './led-again';
 import { LensKept } from './lens-kept';
 import { Outmatched } from './outmatched';
@@ -324,7 +325,18 @@ export class AimMeanwhile {
     const open = aim.open.filter(c => !c.barred && !c.marks.some(m => !!m.ask));
     return open.find(c => c.choice === `travel:${help.at}` || aim.to(c) === help.at)
       ?? (HomeTown.rooms(campaign)(help.at) ? this.home(aim)?.step : undefined)
-      ?? this.toward(aim, open, help.by);
+      ?? this.strode(aim, open, help);
+  }
+  // The first step of the way there, or as far along it as one walk goes (AimStride).
+  private static strode(aim: AimCase, open: Candidate[], { at, by }: Hand): Candidate | undefined {
+    const { campaign, screen } = aim, step = this.toward(aim, open, by);
+    // Across the country the whole journey, as the map has it: a step out of the hex is the map's to take as well.
+    const { byId } = EntityIndex.of(campaign.module.entities);
+    const over = screen.exits.find(e => e.id === step?.exit)?.crosses;
+    const laid = over && (screen.destinations ?? []).find(d => KnownWays.within(byId, at, d.id));
+    if (laid) { return AimStride.setting(laid); }
+    const on = step && KnownWays.way(campaign, screen.place.id, id => id === at, { able: true })?.legs.map(l => l.to);
+    return step && (Homeward.stride({ campaign, screen }, open, step, on ?? []) ?? step);
   }
   // Where the way there is one the page asks about, and it is dark: the night waited out here first. The cold come down
   // on the pass between, s8's warrior was led home at one field, forgetting who was at the old stones, and back toward

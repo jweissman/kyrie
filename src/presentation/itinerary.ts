@@ -26,7 +26,9 @@ import { KnownCountry } from './known-country';
 import { Departures } from './departures';
 import { Descents } from './descents';
 import { Surfaces } from './surfaces';
-import { Onward } from './onward';
+import { JourneyRows } from './journey-rows';
+import { AimWalks } from './aim-walks';
+import { Outmatched } from './outmatched';
 import { AimLeading } from './aim-lead';
 import { Knowing } from './knowing';
 import { CompanyRecall } from './company-recall';
@@ -237,8 +239,8 @@ export class Itineraries {
   // Kept from one world to the next while nothing they read has been written, and the company has been where it had
   // been, follows the aim it followed and has the region drawn as it was (see KeptParts).
   static shown(campaign: CampaignView, names: Map<string, Entity>, region?: RegionChart) {
-    return Costs.time('itinerary', () => Departures.of({ campaign }, this.kept(campaign,
-      { names, region, key: 'itineraries' }, this.showing.bind(this, campaign, region))));
+    return Costs.time('itinerary', () => Departures.of({ campaign }, AimWalks.beside(campaign, names, this.kept(campaign,
+      { names, region, key: 'itineraries' }, this.showing.bind(this, campaign, region)))));
   }
   // What the map alone sets out for and draws besides, for a screen the map is asked of: in a country drawn in hexes,
   // every lead and road the company knows a way to (destinations, roads), a plan to each, where the scene had only the
@@ -306,7 +308,8 @@ export class Itineraries {
       : { destinations: screen.destinations ?? [], roads: screen.roads ?? [] };
     if (!whole) { return { ...all, mapped: [] }; }
     const listed = new Set([...all.destinations, ...all.roads, ...screen.around ?? []].map(d => d.id));
-    return { ...all, mapped: this.mapped(campaign, screen.region, listed, whole).map(d => this.named(d, names)) };
+    const mapped = this.mapped(campaign, screen.region, listed, whole);
+    return { ...all, mapped: mapped.map(d => JourneyRows.named(d, names)) };
   }
   // A country drawn in hexes, whose journeys across it are the map's (the owner, 25 November).
   private static drawn(region?: RegionChart): boolean { return !!region?.land?.tracts; }
@@ -318,7 +321,7 @@ export class Itineraries {
     const { at, names, leads } = on, leaving = { module: campaign.module, from: at };
     const roads = this.onMap(on.roads ?? this.roads(campaign, leads), on.region);
     return { destinations: leads.map(d => this.marked(leaving, d, this.scaled(campaign, d, names))),
-      roads: roads.map(d => this.marked(leaving, d, this.named(d, names))) };
+      roads: roads.map(d => this.marked(leaving, d, JourneyRows.named(d, names))) };
   }
   // A journey whose legs are not laid (beyond) leaves the hex: the scene knew only that.
   private static marked(leaving: { module: CampaignView['module']; from: string }, d: Itinerary, shown: Destination):
@@ -365,15 +368,11 @@ export class Itineraries {
       : this.lists(campaign, { at, names, leads, region, ...aim ? { roads: this.roads(campaign, leads, aim) } : {} });
     // And the ways down the company has made sure, from above ground in the town (Descents).
     const down = Descents.of(campaign, this.plan.bind(this), this.country(campaign))
-      .map(d => ({ ...this.named(d, names), name: d.name, descent: true as const }));
+      .map(d => ({ ...JourneyRows.named(d, names), name: d.name, descent: true as const }));
     // A walk under the town that the aim's journey or a way made sure goes already is that alone.
     const had = new Set([...lists.destinations ?? [], ...down].map(d => d.id));
-    // One the town or the site has already is the aim's too; else the aim's own come last (Onward).
-    const walks = around.filter(d => !d.round || !d.site || !had.has(d.id)), on = new Set(walks.map(d => d.id));
-    const onward = Onward.walks(campaign, at).filter(w => !had.has(w.id)), aims = new Set(onward.map(w => w.id));
-    return { ...lists, around: [...walks.map(d => aims.has(d.id) ? { ...d, aim: true as const } : d),
-      ...this.walked(campaign, onward.filter(w => !on.has(w.id)).map(w => ({ ...w, round: true as const })))]
-      .map(d => Passages.leaving(leaving, this.named(d, names)))
+    return { ...lists, around: around.filter(d => !d.round || !d.site || !had.has(d.id))
+      .map(d => Passages.leaving(leaving, JourneyRows.named(d, names)))
       .concat(down),
       ...aim ? { overland: true as const } : {} };
   }
@@ -388,7 +387,10 @@ export class Itineraries {
   private static aimed(campaign: CampaignView, at: string): Laying {
     // And the first town, where a healer and a bed are, while one of the company lies senseless (OR-6020).
     const bed = this.bed(campaign), means = this.means(campaign);
-    const followed = [...Undertakings.aimed(campaign).followed, ...bed ? [bed] : [], ...means ? [means] : []];
+    // And to whoever would come along, where the aim waits on hands (AimMeanwhile.to): home from a tower for one,
+    // kite's cleric had been led a hex at a time, three presses each way (OR-14182).
+    const hand = Outmatched.hand(campaign)?.at;
+    const followed = [...Undertakings.aimed(campaign).followed, ...[bed, means, hand].filter(id => id !== undefined)];
     const byId = this.byId(campaign);
     const ways = new Set((this.graph(campaign).get(at) ?? []).map(w => w.to));
     return { only: this.aimsAt.bind(this, { byId, ways, followed, entities: campaign.module.entities }),
@@ -441,9 +443,7 @@ export class Itineraries {
   // Whether a place is enclosed: indoors or under the ground, or within a building or a site (a keep, a ship, a
   // dungeon). The country is not crossed from one; the way out is.
   static enclosed(campaign: CampaignView, place: string): boolean {
-    const byId = this.byId(campaign), space = byId.get(place)?.space;
-    return !!space && (['indoors', 'underground'].includes(space.shelter ?? '') || (space.depth ?? 0) > 0
-      || Spatial.ancestry(byId, place).some(e => e.id !== place && ['building', 'site'].includes(e.space?.kind ?? '')));
+    return SiteOutsides.enclosed(this.byId(campaign), place);
   }
   // A house of a town on the ground (a shop, the customs-house), not under it nor deep in a site.
   static house(campaign: CampaignView, place: string): boolean {
@@ -481,7 +481,7 @@ export class Itineraries {
     return [...ids].filter(id => !listed.has(id))
       .flatMap(id => { const p = lay(id); return p?.legs.length ? [p] : []; });
   }
-  private static walked(campaign: CampaignView, walks: SiteWalk[]): Itinerary[] {
+  static walked(campaign: CampaignView, walks: SiteWalk[]): Itinerary[] {
     return walks.map(({ id, way: { legs, minutes }, ...of }) => ({ id, to: id, name: this.label(campaign, id),
       legs, minutes, site: true as const, ...of }));
   }
@@ -519,27 +519,7 @@ export class Itineraries {
   // A place set out for, with how big it is where it is a site (see SiteScale).
   private static scaled(campaign: CampaignView, d: Itinerary, names: Map<string, Entity>): NonNullable<Screen['destinations']>[number] {
     const scale = SiteScale.of(campaign.module.entities, d.id, this.connects(campaign.world));
-    return { ...this.named(d, names), ...scale ? { scale } : {} };
-  }
-  private static named(d: Itinerary, names: Map<string, Entity>): NonNullable<Screen['destinations']>[number] {
-    return { id: d.id, name: names.get(d.id)?.name ?? d.name, minutes: d.minutes, ...d.out ? { out: d.out } : {},
-      ...d.toward ? { toward: d.toward } : {}, ...d.site ? { site: d.site } : {}, ...d.round ? { round: true } : {},
-      ...d.aim ? { aim: true } : {}, ...d.down ? { down: true } : {},
-      legs: this.told(d.legs, id => names.get(id)?.name ?? id), stops: d.legs.map(l => l.to) };
-  }
-  // The legs of a journey as the page tells them: by each way, to the place it comes to by its name, and one stretch
-  // of wild country after another by the same way one leg, their times together (a plan across Beorquudu had said
-  // "By the way across country to among the trees of Beorquudu" seven times over: the navigation review).
-  static told(legs: Leg[], name: (id: string) => string): { way: string; to: string; minutes: number }[] {
-    const out: { way: string; to: string; minutes: number }[] = [];
-    for (const l of legs) {
-      // Water not yet seen, reckoned open country (see Overland.unseen), is no place to be named.
-      const said = name(l.to), to = said === l.to && Overland.reckoned(l.passage) ? Overland.unknown : said;
-      const last = out.at(-1);
-      if (last?.way === l.way && last.to === to) { last.minutes += l.minutes; }
-      else { out.push({ way: l.way, to, minutes: l.minutes }); }
-    }
-    return out;
+    return { ...JourneyRows.named(d, names), ...scale ? { scale } : {} };
   }
   // The entities by id, read once for the world as it is (a route had read every entity of the world again for each
   // place it planned for).

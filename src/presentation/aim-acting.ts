@@ -10,6 +10,7 @@ import { Undertakings } from './undertakings';
 import { AimLeading, type AimLead } from './aim-lead';
 import { Guarded } from './guarded';
 import { Passages } from './passages';
+import { SiteOutsides } from './site-outsides';
 import { CompanyRecall, type Standing } from './company-recall';
 import { CompanySenses } from './company-senses';
 import { TriedAgain } from './tried-again';
@@ -41,13 +42,21 @@ export class AimActing {
       ?? (lead.source === 'means' ? CompanyRecall.shop(campaign, id) : def
         && CompanySenses.toldFrom(campaign, def, id, screen.place.id)) ?? []);
   }
+  // Where no way there is known but across the country (a journey's), the way out of the site, which is how it is set
+  // out for: word of a spring taken home had gone up out of its deep by three rows, and then set out (OR-14182).
+  private static outward(campaign: CampaignView, here: string): readonly string[] {
+    const { byId } = EntityIndex.of(campaign.module.entities);
+    return !SiteOutsides.enclosed(byId, here) ? []
+      : Guarded.way(campaign, here, id => !SiteOutsides.enclosed(byId, id), { able: true })?.legs.map(l => l.to) ?? [];
+  }
   // The places on the way there from here, where the step names no place, or names one that no way known comes to. Led
   // to a barrow whose stair she had only been told of, s0's warrior had gone back down to the vault beside it by the
   // green, the church and the crypt, a press each, over ground she had walked (OR-13489).
   static along(campaign: CampaignView, screen: Standing, lead: AimLead): readonly string[] {
     const to = new Set(this.whereabouts(campaign, screen, lead));
     const way = to.size ? Guarded.way(campaign, screen.place.id, to.has.bind(to), { able: true }) : undefined;
-    return way?.legs.map(l => l.to) ?? this.toward(campaign, screen, lead);
+    const on = way?.legs.map(l => l.to) ?? this.toward(campaign, screen, lead);
+    return on.length ? on : this.outward(campaign, screen.place.id);
   }
   static of(campaign: CampaignView, screen: Screen, lead: AimLead, cands: Candidate[]): Candidate[] {
     if (!lead.next.length) { return []; }

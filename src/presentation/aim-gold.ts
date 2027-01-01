@@ -32,7 +32,7 @@ export class AimGold {
       { step: gold, cands: c.eligible, grave: AimAnswer.grave, on: c.along, past: true });
     // By another way than the one it was warned off, why (KeptOff).
     const said = c.back ? KeptOff.round(c, c.here, c.lead.next) : undefined;
-    if (walk) { return AimAnswer.gold(c.acts.filter(a => a !== gold), walk, said); }
+    if (walk) { return AimAnswer.gold(AimStride.besides(screen, walk, c.acts.filter(a => a !== gold)), walk, said); }
     return { acts: c.acts, continuance: { kind: 'step', witness: gold.choice, ...said ? { said, need: true } : {} } };
   }
   // Gold on what is no step of the aim's: taken off, with what its way comes to said (AimStops).

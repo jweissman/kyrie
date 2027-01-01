@@ -372,11 +372,15 @@ export class HeldLead {
     if (Undertakings.followed(campaign, held)) { return undefined; }
     if (way) { return held.find(o => o.id === way)?.id; }
     if (!held.some(o => AimAdvances.of(campaign, this.own(campaign, command), o).has(command))) { return undefined; }
-    const view = PlayerView.observe(campaign);
-    const here = view.location?.id ?? '', aims = Undertakings.shown(campaign, view.objectives ?? [], here).aims ?? [];
-    const pull = this.first(campaign, here, aims, left => HeldActs.pull(left)?.id);
+    const view = PlayerView.observe(campaign), pull = this.pulled(campaign);
     const said = pull && (HeldActs.said({ map: view.map.places }, pull) ?? HeldActs.taking);
     return pull && said && this.of(campaign, pull.id, said) === command ? pull.id : undefined;
+  }
+  // The aim held that the page would have taken up next, none being followed.
+  static pulled(campaign: CampaignView) {
+    const view = PlayerView.observe(campaign), here = view.location?.id ?? '';
+    const aims = Undertakings.shown(campaign, view.objectives ?? [], here).aims ?? [];
+    return this.first(campaign, here, aims, left => HeldActs.pull(left)?.id);
   }
   // The command's own row, where its schema says which (a journey's leg, its way: PlayerView.only), else every row:
   // whether a row moves an aim on is read of that row alone (AimAdvances.of), so the frame is not built to ask it of

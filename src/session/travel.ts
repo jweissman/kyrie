@@ -12,6 +12,7 @@ import { Overland } from '../presentation/overland';
 import { RuleWords } from '../narrative/rule-words';
 import { ArrivalAttention, type Attention, type AttentionReason } from '../presentation/arrival-attention';
 import { ActionFeedbackView } from '../presentation/action-feedback';
+import { FirstSeen } from './first-seen';
 import { LightOnTheWay } from './light-on-the-way';
 import { SeenPerceptions } from './seen-perceptions';
 import { StoryBegun } from './story-begun';
@@ -61,10 +62,13 @@ export class Travel {
   // otherwise than it was reckoned (water where open country was reckoned: see Overland), which stops it, saying so.
   // Laid again at every leg, the way had wandered between ways as quick, other than the way drawn (OR-35).
   // The campaigns on a journey now, leg by leg (what is due is not taken up within one: PlaySession.dueFirst).
-  private static readonly going = new WeakSet<object>();
+  // Each with its own command until the first leg of it is made, by which an aim is taken up (HeldWay); and whether it
+  // is the aim's own walk (FirstSeen).
+  private static readonly going = new WeakMap<object, { row?: string; own: boolean }>();
   static journeying(campaign: object): boolean { return this.going.has(campaign); }
+  static setOut(campaign: object): string | undefined { return this.going.get(campaign)?.row; }
   static async go(t: Traveller, destination: string): Promise<Journeyed> {
-    this.going.add(t.campaign);
+    this.going.set(t.campaign, { row: `travel:${destination}`, own: FirstSeen.own(t.campaign, destination) });
     try { return await this.went(t, destination); } finally { this.going.delete(t.campaign); }
   }
   private static async went(t: Traveller, destination: string): Promise<Journeyed> {
@@ -132,10 +136,12 @@ export class Travel {
     // The leg is the journey's: it may cross into the next hex, as no command of the page's may (Campaign.bounded).
     const event = await t.campaign.crossing.travelling(leg.to, () => t.perform(choice.choice.id, choice.choice.name,
       choice.action.id, leg.to), done.legs.length > 0);
+    const own = !!this.going.get(t.campaign)?.own;
+    this.going.set(t.campaign, { own });
     const made: Journeyed['legs'][number] = { command: choice.choice.id, said: choice.choice.name, event,
       ...this.brought(t.campaign, event, leg.to) };
     done.legs.push(made);
-    return this.interrupted(t.campaign, event, before, { leg, made });
+    return this.interrupted(t.campaign, event, before, { leg: { ...leg, own }, made });
   }
   // What a journey's legs brought, for a telling of its last leg alone (the runner's, the terminal's): every leg's,
   // but what the last one's own telling tells. A Light run out on the second of three legs had been told nowhere
@@ -146,11 +152,17 @@ export class Travel {
     return done.legs.flatMap((l, i) => i < done.legs.length - 1 ? this.said(l.told ?? [])
       : this.found(l).map(text => ({ text })));
   }
-  // Of it, what a leg taught, for the page, which keeps the rest with each leg (Frame.travel).
+  // Of it, the sight of a place first passed and what a leg taught, for the page, which keeps the rest with each leg
+  // (Frame.travel).
   static taught(campaign: Campaign, event: CampaignEvent, to: string): NonNullable<CampaignEvent['way']> {
     const at = this.named(campaign, to);
-    return this.said(TaughtInPassing.of(campaign, event)
-      .map(l => ({ text: l.text, taught: l.source, ...at ? { at } : {} })));
+    return [...this.sight(campaign, to).map(({ text }) => ({ text })), ...this.said(TaughtInPassing.of(campaign, event)
+      .map(l => ({ text: l.text, taught: l.source, ...at ? { at } : {} })))];
+  }
+  // A place first seen and gone by on the aim's own walk, which no page of its own tells (FirstSeen.sight).
+  private static sight(campaign: Campaign, to: string): { text: string; own: true }[] {
+    const seen = this.going.get(campaign)?.own ? FirstSeen.sight(campaign, to) : [];
+    return seen.map(text => ({ text, own: true as const }));
   }
   private static said(told: readonly Brought[]): NonNullable<CampaignEvent['way']> {
     return told.map((b, n) => ({ text: b.at && b.at !== told[n - 1]?.at ? this.placed(b.at, b.text) : b.text,
@@ -180,7 +192,7 @@ export class Travel {
     const words = RuleWords.said(event).map(p => ({ p, source: `rule:${p.id.split('@')[0]!}` }))
       .map(({ p, source }) => ({ text: p.text, ...where, ...taught.has(source) ? { taught: source } : {} }));
     const ended = ToldConsequences.owed(event).filter(c => c.kind === 'condition' && !c.gained);
-    const told = [...ActionFeedbackView.lapses(campaign, event)
+    const told = [...this.sight(campaign, to), ...ActionFeedbackView.lapses(campaign, event)
       .map(text => ({ text, own: true as const, kept: true as const, consequences: ended })),
       ...words, ...lessons.filter(l => !l.source.startsWith('rule:'))
         .map(l => ({ text: l.text, ...where, taught: l.source })),
@@ -290,7 +302,7 @@ export class Travel {
   // Why a journey stops after a leg, if it does: in the words the page will show under where it stopped; and what came
   // on the leg and asked nothing, kept as passed on it and told with it.
   private static interrupted(campaign: Campaign, event: CampaignEvent, before: Condition,
-    { leg, made }: { leg: Pick<Leg, 'to' | 'way'> & { inward?: boolean }; made: Journeyed['legs'][number] }): string | undefined {
+    { leg, made }: { leg: Pick<Leg, 'to' | 'way'> & { inward?: boolean; own?: boolean }; made: Journeyed['legs'][number] }): string | undefined {
     const attention = this.attention(campaign, event, before, leg);
     if (attention.passed) { made.passed = attention.passed; }
     if (attention.by) { made.by = attention.by; }
@@ -303,7 +315,7 @@ export class Travel {
   // wave and a hayward's word had stopped journeys every few legs, nothing to be done but go on). Until 25 November a
   // leg with something said built the whole screen and the narrator's leaf to ask its glance (Travel.weighty).
   static attention(campaign: Campaign, event: CampaignEvent, before: Condition,
-    leg: Pick<Leg, 'to' | 'way'> & { inward?: boolean }): Attention {
+    leg: Pick<Leg, 'to' | 'way'> & { inward?: boolean; own?: boolean }): Attention {
     const now = this.condition(campaign), here = campaign.world.one('at', campaign.playerActor!);
     // Set upon is a fight fought, not anything in the fight's log (a light going out stopped a journey for nothing).
     if (event.prelude || event.combat.some(e => e.type === 'end')) { return this.stops('set-upon', 'You were set upon on the way'); }
@@ -326,6 +338,8 @@ export class Travel {
       return { requiresDecision: true, reasons, stop: heard.why, ...heard.by ? { by: heard.by } : {} };
     }
     if (hostile) { return { requiresDecision: true, reasons, stop: 'There is danger here' }; }
+    const first = leg.own ? FirstSeen.asks(campaign) : undefined;
+    if (first) { return { requiresDecision: true, reasons: [...reasons, ...first.reasons], stop: first.stop }; }
     const passed = heard.why ? { passed: heard.why } : {}, after = this.after(now, before, !!leg.inward);
     return after ? { requiresDecision: true, reasons: [...reasons, after.reason], stop: after.stop, ...passed }
       : { requiresDecision: false, reasons, ...passed };

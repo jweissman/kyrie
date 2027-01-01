@@ -21,20 +21,36 @@ export class AimStride {
   static of(screen: Screen, ways: Pick<AimWays, 'been' | 'falls'> & Partial<Pick<AimWays, 'from'>>,
     at: { step: Pick<Candidate, 'exit' | 'choice'>; cands: readonly Candidate[]; grave: readonly string[];
       on?: readonly string[]; past?: true }): Candidate | undefined {
-    const around = screen.around ?? [], to = this.to(screen, at.step);
+    const around = screen.around ?? [], to = this.to(screen, at.step), over = this.over(screen, at);
+    if (over) { return over; }
     // The aim's own walk has seen to its stops (Onward), a street first seen among them.
     if (!to || !(around.some(d => d.aim && d.stops?.[0] === to) || ways.been(to))) { return undefined; }
     const on = at.on ?? ways.from?.(screen.place.id) ?? [], from = on.indexOf(to);
     if (from < 0) { return undefined; }
     const walks = new Map(around.filter(d => !d.crosses && (d.aim || d.stops?.every(id => ways.been(id)
       && !ways.falls(id)))).map(d => [d.id, `travel:${d.id}`]));
-    const end = at.past ? around.find(d => d.aim && !d.crosses && d.stops?.[0] === to && d.stops.includes(on.at(-1)!)) : undefined;
+    const end = at.past
+      && around.find(d => d.aim && !d.crosses && d.stops?.[0] === to && d.stops.includes(on.at(-1)!));
     for (const place of [...end ? [end.id] : [], ...on.slice(from + 1).reverse()]) {
       const walk = at.cands.find(c => c.choice === walks.get(place) && !c.held && !c.barred
         && !c.marks.some(m => at.grave.includes(m.kind)));
       if (walk) { return walk; }
     }
     return undefined;
+  }
+  // Where the step leaves the hex, the whole journey the page has laid there, and not the next hex alone: with the
+  // crowbar bought, a cleric had gone back to her tower by three rows, a hex to each, "Set out for Winebridge" none of
+  // them (OR-14182). Which the map asks after either way.
+  private static over(screen: Screen, { step, cands, on }: { step: Pick<Candidate, 'exit'>; cands: readonly Candidate[];
+    on?: readonly string[] }): Candidate | undefined {
+    const crosses = screen.exits.find(e => e.id === step.exit)?.crosses;
+    const laid = crosses ? (screen.destinations ?? []).find(d => on?.slice(1).includes(d.id)) : undefined;
+    return laid && (cands.find(c => c.choice === `travel:${laid.id}`) ?? this.setting(laid));
+  }
+  // A journey the scene has laid, as a row.
+  static setting({ id, name, minutes }: NonNullable<Screen['destinations']>[number]): Candidate {
+    return { choice: `travel:${id}`, command: `travel:${id}`, kind: 'travel', order: 0, label: `Set out for ${name}`, minutes,
+      marks: [], whys: [] };
   }
   // The aim's ways, but the way out a walk led begins by: it goes the walk's way and no further, and is no gold beside
   // it (at Arannis's house the green had been gilded with the walk through it to the fallen stones; one thread,
@@ -44,11 +60,14 @@ export class AimStride {
     return [...new Set(ways)].filter(id => !by.has(id));
   }
   // Nor is it led plain beside it, whatever else had led it: at the foot of an adit "Up to the adit mouth" had stood
-  // under the walk out by it (OR-13449).
-  static besides<T extends Pick<Candidate, 'exit'>>(screen: Screen, walk: Pick<Candidate, 'choice'>,
+  // under the walk out by it (OR-13449). Nor any walk to a place it goes through: the way out of a deep, under the walk
+  // out by it and on to the inn (OR-14182).
+  static besides<T extends Pick<Candidate, 'exit' | 'choice'>>(screen: Screen, walk: Pick<Candidate, 'choice'>,
     acts: readonly T[]): T[] {
     const by = this.begins(screen, walk.choice);
-    return acts.filter(a => !by.has(a.exit ?? ''));
+    const stops = screen.around?.find(d => walk.choice === `travel:${d.id}`)?.stops ?? [];
+    const past = new Set(stops.slice(0, -1).map(id => `travel:${id}`));
+    return acts.filter(a => !by.has(a.exit ?? '') && !past.has(a.choice));
   }
   // The place each walk or journey among some rows goes to first, by its command: a step to any other is none of it
   // (LedAgain).

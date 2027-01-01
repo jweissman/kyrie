@@ -121,10 +121,13 @@ export class ArrivalAttention {
       || (bound.get(r.choice.id) ?? []).includes(id)
       || (r.action.success ?? []).some(c => (c.call?.args ?? []).includes(id))));
   }
-  // The aim followed's own act here, not done here yet (AimLeads.advances: what brings about what it waits on).
+  // The aim followed's own act here, not done here yet (AimLeads.advances: what brings about what it waits on). A way
+  // on to where the aim is to be is no act here: the last street before an inn had asked to be stopped in, for its
+  // door.
   private static aimed(campaign: CampaignView, frame: Rows): boolean {
     const here = Knowing.here(campaign) ?? '', recall = CompanyRecall.of(campaign);
-    return [...AimLeads.advances(campaign, frame.rows)].some(c => !!frame.byId.get(c) && !recall.did(here, c));
+    return [...AimLeads.advances(campaign, frame.rows)].some(c => !c.startsWith('go(') && !!frame.byId.get(c)
+      && !recall.did(here, c));
   }
   // A treasure lying here to take up, not someone's; something of the company's to sell; a lesson to be had.
   private static payoff(campaign: CampaignView, r: FrameRow, frame: Rows): boolean {

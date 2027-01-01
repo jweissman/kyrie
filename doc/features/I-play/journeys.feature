@@ -224,9 +224,12 @@ Feature: Journeys over known ways
     Wanted: fewer presses between two things worth deciding | the lead, 31 December, from eight led lives of a hundred moves (run
       53057615617): 388 of 800 presses went from place to place, 227 of them single steps, and 78 walks went on for two presses or
       more with nothing between them; a story takes about a quarter of a life's presses
-    How: ten of the 78 are read first, page by page, to say what each step told that was new. Then the lead's row names where it goes
-      and goes the whole way, stopping where there is danger, a find, somebody, a choice, a light going out, or a place first seen.
-      Acceptance: the same eight lives make half as many such walks; they miss no find, meeting or fight that they had; no story is
-      acted in less; each place that is passed first is still told in a line
+    How: the lead's row names where it goes and how long it takes, and goes the whole way over ground gone over before, streets and
+      open country first seen, which are told in a line as they are passed. It stops at a room first seen, and where there is danger,
+      a find, somebody never met, something asked, or a light going out, and says first why it stopped.
+      Acceptance: over the same eight lives at least 100 of the 278 presses such walks took are saved; they miss no find, meeting,
+      offer or fight that they had; no story is acted in less; each place that is passed first is told in a line. (Presses and not
+      walks, the lead, 31 December: ten of the walks read page by page had half their pages on rooms first seen, which are what one
+      walks for, so that a walk is often two presses still, and a count of walks would ask for those rooms to be passed.)
     Status: open (31 Dec)
     When: M22-beta, Game

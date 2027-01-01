@@ -2,6 +2,7 @@ import type { Campaign } from '../../src/campaign/campaign';
 import type { Frame } from '../../src/creation/protocol';
 import { Undertakings } from '../../src/presentation/undertakings';
 import { Itineraries } from '../../src/presentation/itinerary';
+import { JourneyRows } from '../../src/presentation/journey-rows';
 import { ObservationText, Spatial } from 'kyr-lang';
 
 // The journey held, as the page shows it (see EngineHost.bound): where to, the way on from here leg by leg and how
@@ -14,8 +15,8 @@ export class BoundJourney {
     const plan = Itineraries.plan(campaign, id);
     if (!plan) { return undefined; }
     // Each leg by where it comes, as the company knows the place (the card had said "to region__z1_heart": play 11),
-    // as the page tells a journey's legs (see Itineraries.told).
-    const legs = Itineraries.told(plan.legs, to => ObservationText.label(campaign.world, to));
+    // as the page tells a journey's legs (see JourneyRows.told).
+    const legs = JourneyRows.told(plan.legs, to => ObservationText.label(campaign.world, to));
     const toward = plan.toward ? { toward: plan.toward } : {};
     return { bound: { id, name: plan.name, minutes: plan.minutes, legs, ...toward } };
   }

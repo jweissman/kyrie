@@ -400,8 +400,10 @@ export class PlaySession {
   // OR-7985).
   private resolving(command: string, known?: Known): { id: string; aims: string[]; asked?: string } {
     const id = typeof known === 'string' ? known : CommandCoordinator.act(this.campaign, command, known?.act), action = this.campaign.operator(id);
-    // Never by a leg of a journey, whose first way out of here may be the aim's: where it goes is what was chosen.
-    const takes = Travel.journeying(this.campaign) ? undefined : HeldLead.taken(this.campaign, command, action);
+    // Of a journey's legs only by the first, and by where the journey goes: its first way out of here may be another
+    // aim's.
+    const row = Travel.journeying(this.campaign) ? Travel.setOut(this.campaign) : command;
+    const takes = row && HeldLead.taken(this.campaign, row, action);
     if (takes) { this.follow(takes); }
     return { id, aims: Undertakings.held(this.campaign).map(o => o.id),
       ...action?.topic ? { asked: action.schema ?? action.id } : {} };
