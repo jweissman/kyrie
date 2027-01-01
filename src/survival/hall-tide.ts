@@ -34,6 +34,8 @@ export class HallTide {
   private owed = 0;
   private born = 0;
   constructor(private readonly draws: HallDraws, private readonly ground: Ground, private readonly hall: Hall) {}
+  // The next that comes in is of that number.
+  follows(born: number): void { this.born = born; }
   // How many come in by a tick, where there are so many already.
   many(tick: number, here: number): number {
     if (!tick) { return HallTide.first; }
