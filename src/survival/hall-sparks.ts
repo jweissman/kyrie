@@ -37,8 +37,11 @@ export class HallSparks {
   // Left a little aside of whoever fell, each another way, so that it is not taken for a part of them.
   // n: of how many that are left at once it is, which lie the wider.
   leaves(from: Place, n = 1): void {
-    const id = ++this.many, turn = id * 2.39996, { round } = HallSparks, aside = HallSparks.aside * Math.sqrt(n);
-    const at = this.ground.stood([from[0] + Math.cos(turn) * aside, from[1] + Math.sin(turn) * aside], round);
+    const turn = (this.many + 1) * 2.39996, { round } = HallSparks, aside = HallSparks.aside * Math.sqrt(n);
+    this.lays(this.ground.stood([from[0] + Math.cos(turn) * aside, from[1] + Math.sin(turn) * aside], round));
+  }
+  lays(at: Place): void {
+    const id = ++this.many;
     this.lying.push({ id, at });
     this.say({ kind: 'leaves', spark: id, at });
   }

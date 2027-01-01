@@ -3,6 +3,7 @@ import { Charms, type Charmed } from '../rules/charms';
 import { HallCast } from './hall-cast';
 import { HallDraws } from './hall-draws';
 import { HallFight } from './hall-fight';
+import type { Kept } from './hall-kept';
 import { HallNames } from './hall-names';
 import { HallOffers } from './hall-offers';
 import type { HallPack } from './hall-pack';
@@ -45,6 +46,8 @@ export class HallRun {
   private readonly tide: HallTide;
   private sees: Place = [14, 10];
   private receipts: Receipt[] = [];
+  // Whether each tick finds whoever plays unhurt (Kept).
+  private whole = false;
   constructor(key: string, ground: Ground, hall: Hall) {
     const you = HallCast.you(hall.start), { slot, signature } = HallCast.spells();
     this.self = new HallSelf(you);
@@ -91,7 +94,8 @@ export class HallRun {
     if (this.offers) { this.takes(hand.takes); return this.receipts; }
     const { fight, tide } = this;
     this.sees = hand.sees ?? this.sees;
-    const does = this.signs(hand);
+    const does = this.signs(hand), { fighter } = fight.player;
+    if (this.whole) { fighter.hp = fighter.maxHp; }
     for (let n = tide.many(fight.tick, fight.foes.length); n > 0; n--) {
       const dire = tide.dire(fight.tick), { n: born, at: door } = tide.place(at, this.sees, HallCast.rat.round);
       this.enters(HallCast.foe(born, door, dire));
@@ -118,6 +122,26 @@ export class HallRun {
     this.signature.fills(gold, this.level);
     this.things.on(at, this.picks.bind(this));
     if (this.got >= this.needs && fight.tick >= this.next) { this.rises(); }
+    return this.receipts;
+  }
+  // Taken up where another stood, before its first tick; and what there is to be told of it.
+  resumes({ tick, at, level, got, spells, found, foes, gold, things, whole }: Kept): readonly Receipt[] {
+    const { fight, fight: { player } } = this;
+    player.at = at;
+    while (this.level < level) { this.got = this.needs; this.rises(); }
+    for (const spell of spells) { this.self.learns(spell as SpellId); }
+    for (const [n, of] of found.entries()) { this.self.finds(`found-was-${n}`, of); }
+    this.dressed();
+    [this.got, this.offers, this.receipts, fight.tick] = [got, undefined, [], tick];
+    for (const [kind, great, n, x, y, hp] of foes) {
+      const foe = great ? HallCast.foe(n, [x, y], true) : HallCast.comes(kind, n, [x, y]);
+      foe.fighter.hp = hp;
+      this.enters(foe);
+    }
+    this.tide.follows(Math.max(0, ...foes.map(([, , n]) => n + 1)));
+    for (const place of gold) { this.sparks.lays(place); }
+    for (const [of, x, y] of things) { this.things.lays([x, y], of); }
+    this.whole = !!whole;
     return this.receipts;
   }
   private enters(foe: Body): void {

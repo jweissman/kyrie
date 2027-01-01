@@ -25,7 +25,7 @@ class HallWorker {
     return new HallRun(key, this.ground, this.floor);
   }
   static hear(this: void, { data }: MessageEvent<Told>): void {
-    if ('key' in data) { HallWorker.open(data.key, data.floor); return; }
+    if ('key' in data) { HallWorker.open(data); return; }
     const { run } = HallWorker;
     if (!run) { return; }
     if ('pack' in data) { HallWorker.packed(run, data.pack); return; }
@@ -72,7 +72,7 @@ class HallWorker {
     return Float32Array.from(foes.flatMap(foe => HallRats.telling(foe)));
   }
   // Another is begun first for a few seconds and thrown away, so that the first bolt of this one is not the slowest.
-  private static open(key: string, floor?: Floor): void {
+  private static open({ key, floor, from }: Extract<Told, { key: string }>): void {
     if (floor) { [this.floor, this.ground] = [floor, HallRoom.ground(floor)]; }
     const { start } = this.floor;
     if (!this.run) {
@@ -81,7 +81,9 @@ class HallWorker {
     }
     this.run = this.opened(key);
     this.telling = new PackTelling(this.run.pack);
+    const receipts = from && this.run.resumes(from);
     this.say({ ready: this.run.standing });
+    if (receipts) { this.say({ receipts, you: this.run.standing, rats: this.rats(this.run) }); }
   }
   static start(): void {
     WorkerAbilities.given();

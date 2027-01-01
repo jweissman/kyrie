@@ -1,13 +1,15 @@
 import type { PackAsked, PackTold } from '../../../src/presentation/pack-told';
+import type { Kept } from '../../../src/survival/hall-kept';
 import type { Hand, Place, Receipt, Standing } from '../../../src/survival/hall-types';
 import type { Floor } from './hall-room';
 
-// What the page and the rules' worker tell each other (OR-14202). The page: the key of a run to begin, and the
-// hall it is in, where that is not the last one's; and where
-// whoever plays was at each tick since it last told, with whatever else their hand did, which is all that a run is made
-// of; and, while the run stands still, what is asked of the things of whoever plays, or only to be shown them.
+// What the page and the rules' worker tell each other (OR-14202). The page: the key of a run to begin, and the hall
+// it is in, where that is not the last one's; and where whoever plays was at each tick since it last told, with
+// whatever else their hand did, which is all that a run is made of; from: how another run stood, where this one is
+// to be taken up from there; and, while the run stands still, what is asked of the things of whoever plays, or only
+// to be shown them.
 export interface Trod extends Hand { at: Place }
-export type Told = { key: string; floor?: Floor } | { trod: readonly Trod[] }
+export type Told = { key: string; floor?: Floor; from?: Kept } | { trod: readonly Trod[] }
   | { pack: PackAsked | 'shown' };
 // One tick of a film of something that can be chosen (HallFilm), told as the run's own are; and where whoever plays is
 // in it. across: how many squares of it are seen.
