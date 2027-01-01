@@ -1,8 +1,8 @@
-# What every push to main and every pull request must pass, in three jobs of about a minute each, which a landing and
+# What every push to main and every pull request must pass, in four jobs of a minute or two each, which a landing and
 # the deploy (pages.yml) wait on, and nothing else (DR-521; the owner, 28 December: "migrate anything to nightly that's
 # keeping push checks running any longer than 1m or so"): lint, types and the ultrafast specs; the small worlds within
-# their budget; the page booted in Chromium. The whole suite, the language, the images, the player's contracts, the gates
-# and every measure are the night's (nightly.yml, by the lanes of lanes.yml), and any one of them, of any branch, a
+# their budget; what it could have broken that they leave out; the page booted in Chromium. The whole suite, the
+# language, the images, the player's contracts, the gates and every measure are the night's (nightly.yml, by the lanes of lanes.yml), and any one of them, of any branch, a
 # person's to ask for (on-demand.yml). A step that would take a job past its minute goes there.
 # Deem and the languages package are pinned in package.json (github:owner/name#commit) and installed by bun from the
 # lockfile, so a clean clone needs no sibling checkouts.
@@ -83,6 +83,35 @@ jobs:
       # The budget's worth of them, those that read what was changed and then the cheapest (scripts/small-lane.ts; DR-412):
       # the night runs every one.
       - run: bun run test:small
+  # What the push could have broken that those leave out (scripts/near-lane.ts, OR-14222; DR-521): the specs that name
+  # what its data changed, and the small ones near it, about two minutes of them, and its summary says what was left.
+  near:
+    name: what it could have broken
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: kyrie
+          sparse-checkout: |
+            /*
+            !/assets/
+          sparse-checkout-cone-mode: false
+      - uses: oven-sh/setup-bun@v2
+        with: { bun-version: 1.4.3 }
+      - run: bun install --frozen-lockfile
+      - uses: actions/cache@v4
+        with:
+          path: kyrie/node_modules/.cache/kyrie-parse
+          key: kyrie-parse-${{ hashFiles('kyrie/packages/kyr-lang/src/**', 'kyrie/src/canon/**', 'kyrie/src/rules/catalog-schema.ts', 'kyrie/src/rules/background-catalog.ts', 'kyrie/data/catalog/**') }}-${{ hashFiles('kyrie/data/**/*.kyr', 'kyrie/data/**/*.kyrt') }}-heads
+          restore-keys: kyrie-parse-${{ hashFiles('kyrie/packages/kyr-lang/src/**', 'kyrie/src/canon/**', 'kyrie/src/rules/catalog-schema.ts', 'kyrie/src/rules/background-catalog.ts', 'kyrie/data/catalog/**') }}-
+      - run: bun scripts/heads-build.ts
+      - run: |
+          since="${BEFORE:-$(gh api "repos/$GITHUB_REPOSITORY/compare/main...$GITHUB_SHA" --jq .merge_base_commit.sha)}"
+          git fetch --quiet --depth=1 --no-tags origin "$since"
+          echo "KYRIE_SINCE=$since" >> "$GITHUB_ENV"
+        env: { GH_TOKEN: "${{ github.token }}", BEFORE: "${{ github.event.before }}" }
+      - run: bun run test:near
   # The page itself: loaded in Chromium, a character made, and a conversation sat at the foot of the page (frame-browser's
   # 820 × 1180). No other job has a browser in it, and on 13 November a bare process.env had stopped the game loading at
   # all, which only the reference hour (evidence, not a gate) saw.

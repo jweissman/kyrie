@@ -58,6 +58,11 @@ export class SmallLane {
     }
     return { run: specs.filter(s => run.has(s)), left: specs.filter(s => !run.has(s)) };
   }
+  // What a push that changed these runs, and what it leaves.
+  static lane(files: readonly string[]): Lane {
+    const always = new Set([...this.watchers, ...this.touched(files)]);
+    return this.choose([...new Set([...this.specs(), ...always])], this.costs(), always, this.budget);
+  }
   // Those every push runs, whatever it changed: the half of the budget that is always the cheapest's.
   static pushed(): string[] {
     return this.choose(this.specs(), this.costs(), new Set(this.watchers), this.budget / 2).run;
@@ -159,11 +164,9 @@ export class SmallLane {
       .map(name => args.find(a => a.startsWith(`--${name}=`))?.slice(name.length + 3));
     if (from) { return this.keep(this.kept(TestFor.warm(), this.reports(from), this.specs())); }
     if (args.includes('--time')) { return this.time(new Set(args.filter(a => a.endsWith('.test.ts')))); }
-    const whole = args.includes('--all'), list = args.includes('--list');
-    const always = new Set(whole ? [] : [...this.watchers, ...this.touched(TestFor.changed(this.since()))]);
-    const specs = [...new Set([...this.specs(), ...always])], warm = this.costs();
+    const whole = args.includes('--all'), list = args.includes('--list'), warm = this.costs();
     const [k, of] = (part ?? '1/1').split('/').map(Number) as [number, number];
-    const lane = whole ? { run: specs, left: [] } : this.choose(specs, warm, always, this.budget);
+    const lane = whole ? { run: this.specs(), left: [] } : this.lane(TestFor.changed(this.since()));
     const shards = this.dealt(this.dealt(lane.run, warm, of)[k - 1]!, warm, this.processes);
     if (list) { shards.forEach((x, i) => x.forEach(s => console.log(`${i + 1}\t${warm[s] ?? '?'}\t${s}`))); }
     if (junit) { mkdirSync(junit, { recursive: true }); }

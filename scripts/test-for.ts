@@ -42,11 +42,19 @@ export class TestFor {
     return (JSON.parse(readFileSync(this.ledger, 'utf8')) as { files: Record<string, number> }).files;
   }
   static changed(since: string): string[] {
+    return [...new Set([...this.git('diff', '--name-only', '--no-renames', this.fork(since)),
+      ...this.git('ls-files', '--others', '--exclude-standard')])];
+  }
+  // What changed in a folder since, line by line.
+  static diff(since: string, folder: string): string {
+    return this.git('diff', '--unified=0', '--no-renames', this.fork(since), '--', folder).join('\n');
+  }
+  static fork(since: string): string {
     // A checkout of one commit alone (CI's) has none before it in common: the commit named is then what it came upon.
     // Neither to be had is an error: that lane had asked after its changes for five days and been told of none.
     const [fork] = [...this.git('merge-base', since, 'HEAD'), ...this.git('rev-parse', '--verify', `${since}^{commit}`)];
     if (!fork) { throw new Error(`what changed since ${since} cannot be told: it is not here`); }
-    return [...new Set([...this.git('diff', '--name-only', '--no-renames', fork), ...this.git('ls-files', '--others', '--exclude-standard')])];
+    return fork;
   }
   private static git(...args: string[]): string[] {
     return Bun.spawnSync(['git', ...args]).stdout.toString().split('\n').filter(Boolean);

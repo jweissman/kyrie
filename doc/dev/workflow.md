@@ -180,7 +180,7 @@ It runs on a push to main (except a push touching `assets/bg/**` alone), on a pu
 Each is held to about a minute (OR-13305). A step that would take one past it goes to the night. Before a landing, the
 same checks run here: `scripts/support finish <worktree>` regenerates the generated files, builds the web, runs
 check:fast and test:small under heavy.sh, force-pushes the branch and prints the commit to land. Where this machine's
-slots are taken, `gh workflow run ci.yml --ref <branch>` gives the same three jobs on a branch in two minutes.
+slots are taken, `gh workflow run ci.yml --ref <branch>` gives the same four jobs on a branch in two or three minutes.
 
 The Pages deploy ([pages.yml](../../.github/workflows/pages.yml)) runs only after a green CI run on a push to main, and
 then checks the deployed page's health.
@@ -642,7 +642,7 @@ mechanism each has.
 | Heavy runs go through heavy.sh; no long tests, browsers or world walks on this machine | check:fast, gate.sh and finish.sh use it. `bun run test:small` and `bun test` do not. |
 | Gate on the exit status; guard spec paths | The scripts do. A command run by hand is yours to read. |
 | Flaky specs are quarantined, with why and a lower replacement | The lanes hold them out. test/small/push-lane holds each to one case, with `why` and `lower` filled. |
-| Builders ask for the push's three jobs alone; the lead asks On demand for one lane at a time | Anyone can ask for any lane. |
+| Builders ask for the push's four jobs alone; the lead asks On demand for one lane at a time | Anyone can ask for any lane. |
 | Lint limits are never loosened | CI holds the limits. An edit to eslint.config.mts is not detected. |
 | Every change to the page is looked at, at 1280 and 390 | The contact sheets' ratchets hold contrast and geometry, and gate nothing. |
 

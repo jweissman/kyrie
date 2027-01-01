@@ -1066,7 +1066,7 @@ Feature: Testing instruments
       else, and no lane but the schedule's runs under the nightly's name | the owner, 28 December (asks/2026-12-28-the-push-in-a-minute.md, DR-521)
     Spec: test/small/push-lane.test.ts
     In: what runs when
-    Test: checks a push in three jobs, runs every lane at night and by no dispatch, and any lane when it is asked for
+    Test: checks a push in four jobs, runs every lane at night and by no dispatch, and any lane when it is asked for
     Status: closed (28 Dec, lanes-1228): a push to main takes three jobs, 52, 58 and 97 seconds long on the branch's
       second run, 1:49 from end to end where main's had taken fifteen jobs and eight minutes. A landing waits for its
       gate and nothing else; the slower checks have migrated to the nightly's lanes, no lane but the schedule's runs

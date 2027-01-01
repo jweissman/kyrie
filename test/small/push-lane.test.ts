@@ -87,9 +87,9 @@ describe('the week\'s lane', () => {
 // DR-521, OR-13305).
 describe('what runs when', () => {
   const workflow = (name: string) => readFileSync(`.github/workflows/${name}.yml`, 'utf8');
-  it('checks a push in three jobs, runs every lane at night and by no dispatch, and any lane when it is asked for', () => {
+  it('checks a push in four jobs, runs every lane at night and by no dispatch, and any lane when it is asked for', () => {
     const jobs = [...workflow('ci').split('\njobs:\n')[1]!.matchAll(/^ {2}([a-z-]+):$/gm)].map(m => m[1]);
-    expect(jobs).toEqual(['check', 'small', 'boot']);
+    expect(jobs).toEqual(['check', 'small', 'near', 'boot']);
     expect(workflow('nightly')).not.toContain('dispatch:');
     for (const name of ['nightly', 'on-demand']) {
       expect(workflow(name)).toContain('uses: ./.github/workflows/lanes.yml');
