@@ -1,7 +1,9 @@
 import { Space, type Turned, type V } from './space';
 
 // An arm by its angles: swung forward, held out from the side, bent at the elbow, and turned in or out at the shoulder.
-export interface ArmPose { swing: number; out: number; bend: number; turn?: number }
+// Or to: a place its hand is to reach, to the right of the hips, before them, and over the floor; and then the elbow is
+// wherever that leaves it. So much of the one and the other as by says.
+export interface ArmPose { swing: number; out: number; bend: number; turn?: number; to?: V; by?: number }
 // A foot: how far before the hips, how high, and how far its toe is up, by an angle; wide: how far out of its own line.
 export interface FootPose { ahead: number; up: number; toe?: number; wide?: number }
 // How somebody holds themselves at one moment. Angles in radians, lengths in hundredths of a square. down: how far the
@@ -9,13 +11,13 @@ export interface FootPose { ahead: number; up: number; toe?: number; wide?: numb
 // to the right; breath: how full the chest is, from 0 to 1; lies: how far they have gone down, to their back.
 // The left is told first.
 export interface Pose { down?: number; lean?: number; twist?: number; sway?: number; nod?: number; look?: number;
-  breath?: number; lies?: number; arms: readonly [ArmPose, ArmPose]; feet: readonly [FootPose, FootPose] }
+  breath?: number; lies?: number; wind?: number; arms: readonly [ArmPose, ArmPose]; feet: readonly [FootPose, FootPose] }
 export interface Arm { root: V; shoulder: V; elbow: V; hand: V; end: V; front: V; way: V }
 export interface Leg { top: V; knee: V; ankle: V; front: V; toe: V }
 
 // The joints of a body in space, seventeen of them, from how it holds itself and which way it faces.
 export class Joints {
-  static readonly long = { hip: 53, thigh: 24.5, shin: 23.5, ankle: 6, waist: 9, chest: 18, neck: 14.5, head: 11.5,
+  static readonly long = { hip: 53, thigh: 24.5, shin: 23.5, ankle: 6, waist: 9, chest: 18, neck: 12.5, head: 11.5,
     upper: 17.5, fore: 15.5, palm: 7, wide: 16, hips: 7.6 } as const;
   readonly hips: V;
   readonly waist: V;
@@ -28,9 +30,11 @@ export class Joints {
   readonly arms: readonly [Arm, Arm];
   readonly legs: readonly [Leg, Leg];
   readonly breath: number;
+  readonly wind: number;
   constructor(readonly facing: number, pose: Pose) {
     const { down = 0, lean = 0, twist = 0, sway = 0, nod = 0, look = 0, breath = 0 } = pose, { long } = Joints;
     this.breath = breath;
+    this.wind = pose.wind ?? 0;
     this.low = Space.turned(facing - twist * 0.5, lean * 0.35);
     this.high = Space.turned(facing + twist, lean);
     // The head is held up however the chest is bent.
@@ -45,7 +49,7 @@ export class Joints {
     this.legs = [this.leg(one, -1, sway), this.leg(other, 1, sway)];
   }
   // side: -1 the left, 1 the right.
-  private arm({ swing, out, bend, turn = 0 }: ArmPose, side: number): Arm {
+  private arm({ swing, out, bend, turn = 0, to, by = 1 }: ArmPose, side: number): Arm {
     const { high, chest, breath } = this, { long } = Joints, part = (from: V, by: number, up: number): V =>
       Space.plus(Space.plus(from, high.r, side * by), high.u, up);
     const shoulder = part(chest, long.wide, 6 + breath * 0.7), root = part(chest, 5, 7.5), back: V = [-high.u[0], -high.u[1], -high.u[2]];
@@ -53,8 +57,24 @@ export class Joints {
     const hinge = Space.turn(Space.turn(high.r, fore, side * out), hangs, side * turn);
     const elbow = Space.plus(shoulder, hangs, long.upper), way = Space.turn(hangs, hinge, -bend);
     const hand = Space.plus(elbow, way, long.fore);
+    if (to) { return this.reach({ root, shoulder }, Space.between(hand, this.place(to), by), side); }
     return { root, shoulder, elbow, hand, end: Space.plus(hand, way, long.palm), way,
-      front: Space.unit(Space.cross(hinge, hangs)) };
+      front: Space.unit(Space.cross(hangs, hinge)) };
+  }
+  // A place told from the floor under the hips: so far to the right, before them, and up.
+  place([right, before, up]: V): V {
+    const { f, r } = Space.turned(this.facing);
+    return [f[0] * before + r[0] * right, f[1] * before + r[1] * right, up];
+  }
+  // The arm by where its hand is to be, the elbow down and out.
+  private reach({ root, shoulder }: Pick<Arm, 'root' | 'shoulder'>, to: V, side: number): Arm {
+    const { upper, fore, palm } = Joints.long, { high } = this, whole = upper + fore - 0.2, line = Space.from(shoulder, to);
+    const d = Math.max(Math.abs(upper - fore) + 1, Math.min(whole, Math.hypot(...line))), along = Space.unit(line);
+    const on = (upper ** 2 - fore ** 2 + d * d) / (2 * d), bent = Math.sqrt(Math.max(0, upper ** 2 - on ** 2));
+    const down = Space.square(Space.plus(Space.plus([0, 0, -1], high.r, side * 0.75), high.f, -0.35), along);
+    const elbow = Space.plus(Space.plus(shoulder, along, on), down, bent), hand = Space.plus(shoulder, along, d);
+    const way = Space.unit(Space.from(elbow, hand));
+    return { root, shoulder, elbow, hand, end: Space.plus(hand, way, palm), way, front: Space.square([-down[0], -down[1], -down[2]], way) };
   }
   // The foot is where it is set, and the knee wherever that leaves it, before them and a little out.
   private leg({ ahead, up, toe = 0, wide = 0 }: FootPose, side: number, sway: number): Leg {

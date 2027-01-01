@@ -85,7 +85,7 @@ export class FigureSheet {
     for (const at of [s - off, s + off, s - off * wide, s + off * wide]) { most = Math.max(most, (near[at] ?? -1e9) - near[s]!); }
     return Math.max(0, Math.min(1, (most - 2.4) / 5));
   }
-  picture(): Uint8ClampedArray {
+  picture(): Uint8ClampedArray<ArrayBuffer> {
     const { size: [wide, tall], fine } = this.cell, out = new Uint8ClampedArray(wide * tall * 4), { inks } = this.solids;
     for (let n = 0; n < wide * tall; n++) {
       const from = Math.floor(n / wide) * fine * this.wide + n % wide * fine;

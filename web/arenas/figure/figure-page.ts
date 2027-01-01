@@ -1,42 +1,48 @@
-import { FigureCells, type Both } from './figure-cells';
-import { FigureFloor } from './figure-floor';
-import { FigureHands } from './figure-hands';
+import { FigureBeside } from './figure-beside';
+import type { Somebody } from './figure-crowd';
+import { FigureMeasure } from './figure-measure';
+import { FigureStage } from './figure-stage';
 import { Moves, type Move } from './moves';
 
 type Spot = readonly [number, number];
+type Turn = 'slow' | 'sides' | 'outline' | 'head' | 'wires' | 'solids';
 
 // One figure, looked at closely (DR-697, OR-14191): large on the floor, and beside it at the size it is played. It is
-// turned, brought near, slowed, or held at any moment of what it does; and shown from eight sides, or by its outline.
+// turned, brought near, slowed, or held at any moment of what it does; shown from eight sides, by its outline, by its
+// head alone, or with the edges of its faces; and among a crowd of its like, to be timed (OR-14197).
 export class FigurePage {
   // As large as the hall shows them by itself, in points of the page to a square.
   private static readonly played = 53;
   private static readonly names: Readonly<Record<Move, string>> = { stand: 'Stand', walk: 'Walk', run: 'Run' };
-  private readonly floor: FigureFloor;
-  private readonly cells: FigureCells;
-  // The same large, for the few ways of facing looked at last.
-  private readonly large: { way: number; cells: FigureCells }[] = [];
-  private readonly hands = new FigureHands();
+  private static readonly turns: readonly (readonly [Turn, string, string])[] = [['slow', 'Slow', 's'], ['sides', 'Eight sides', '8'],
+    ['outline', 'Outline', 'o'], ['head', 'Head', 'h'], ['wires', 'Wires', 'w'], ['solids', 'Solids', 'b']];
+  static readonly crowds: readonly number[] = [1, 20, 100, 300];
+  private readonly stage = new FigureStage();
+  private readonly beside = new FigureBeside();
+  private readonly measure = new FigureMeasure();
   private readonly moves = document.createElement('nav');
+  private readonly crowd = document.createElement('nav');
   private readonly moment = document.createElement('input');
   private readonly told = document.createElement('p');
   private readonly held: HTMLButtonElement;
+  private readonly on: Partial<Record<Turn, boolean>> = {};
+  private readonly buttons = {} as Record<Turn, HTMLButtonElement>;
   private facing = Math.PI / 4;
   private move: Move = 'run';
   private part = 0;
-  private gone: [number, number] = [0, 0];
+  private gone: Spot = [0, 0];
   private near = 1;
-  private pace = 1;
   private still = false;
-  private black = false;
-  private eight = false;
+  private many = 1;
   private last = 0;
-  constructor(private readonly page: HTMLElement, leave: () => void) {
-    const canvas = Object.assign(document.createElement('canvas'), { className: 'figure-floor' });
-    this.floor = new FigureFloor(canvas);
-    this.cells = new FigureCells(this.hands, { unit: 80, ways: 16, fine: 2 }, () => undefined);
+  private since = 0;
+  constructor(page: HTMLElement, private readonly leave: () => void) {
     this.moves.className = 'figure-choice';
     this.moves.setAttribute('aria-label', 'What they do');
     this.moves.append(...Moves.all.map(m => this.button(FigurePage.names[m], () => { this.does(m); })));
+    this.crowd.className = 'figure-choice figure-crowd';
+    this.crowd.setAttribute('aria-label', 'How many of them');
+    this.crowd.append(...FigurePage.crowds.map(n => this.button(n === 1 ? 'One' : String(n), () => { this.among(n); })));
     const away = this.button('Back', leave), foot = document.createElement('div');
     away.className = 'arena-away';
     foot.className = 'figure-foot';
@@ -44,13 +50,17 @@ export class FigurePage {
     Object.assign(this.moment, { type: 'range', min: '0', max: '1', step: 'any', value: '0' });
     this.moment.setAttribute('aria-label', 'The moment of it');
     this.moment.addEventListener('input', () => { this.holds(true); this.to(Number(this.moment.value)); });
-    foot.append(this.held, this.moment, this.turns('Slow', () => { this.pace = this.pace === 1 ? 0.2 : 1; return this.pace !== 1; }),
-      this.turns('Eight sides', () => this.eight = !this.eight), this.turns('Outline', () => this.black = !this.black));
+    for (const [turn, label] of FigurePage.turns) {
+      const b = this.buttons[turn] = this.button(label, () => { this.turned(turn); });
+      b.setAttribute('aria-pressed', 'false');
+    }
+    foot.append(this.held, this.moment, ...Object.values(this.buttons));
     this.told.className = 'figure-told';
-    page.append(canvas, this.moves, away, foot, this.told);
+    page.append(this.stage.canvas, this.beside.canvas, this.moves, this.crowd, away, foot, this.told);
     this.does(this.move);
-    this.hand(canvas);
-    window.addEventListener('keydown', e => { if (e.key === 'Escape') { leave(); } else { this.keyed(e); } });
+    this.among(1);
+    this.hand(this.stage.canvas);
+    window.addEventListener('keydown', this.keyed.bind(this));
     requestAnimationFrame(this.frame.bind(this));
   }
   private button(label: string, press: () => void): HTMLButtonElement {
@@ -58,14 +68,26 @@ export class FigurePage {
     b.addEventListener('click', press);
     return b;
   }
-  private turns(label: string, turn: () => boolean): HTMLButtonElement {
-    const b = this.button(label, () => { b.setAttribute('aria-pressed', String(turn())); });
-    b.setAttribute('aria-pressed', 'false');
-    return b;
+  private turned(turn: Turn): void {
+    this.on[turn] = !this.on[turn];
+    if (this.on[turn] && turn !== 'slow' && turn !== 'outline' && turn !== 'wires') {
+      // The head and the eight sides are two ways of looking, and the solids go beside one figure.
+      for (const other of turn === 'sides' ? ['head', 'solids'] as const : ['sides'] as const) { this.on[other] = false; }
+      if (this.many > 1) { this.among(1); }
+    }
+    for (const [t, b] of Object.entries(this.buttons)) { b.setAttribute('aria-pressed', String(!!this.on[t as Turn])); }
+    this.beside.canvas.hidden = !this.on.solids;
   }
   private does(move: Move): void {
     this.move = move;
     for (const [i, b] of [...this.moves.children].entries()) { b.setAttribute('aria-pressed', String(Moves.all[i] === move)); }
+  }
+  private among(many: number): void {
+    this.many = many;
+    this.near = 1;
+    this.measure.clear();
+    if (many > 1) { for (const t of ['head', 'sides', 'solids'] as const) { if (this.on[t]) { this.turned(t); } } }
+    for (const [i, b] of [...this.crowd.children].entries()) { b.setAttribute('aria-pressed', String(FigurePage.crowds[i] === many)); }
   }
   private holds(still: boolean): void {
     this.still = still;
@@ -88,65 +110,75 @@ export class FigurePage {
     for (const end of ['pointerup', 'pointercancel']) { canvas.addEventListener(end, () => { from = undefined; }); }
     canvas.addEventListener('wheel', e => { e.preventDefault(); this.nearer(Math.exp(-e.deltaY / 700)); }, { passive: false });
   }
-  private nearer(by: number): void { this.near = Math.max(0.3, Math.min(2.4, this.near * by)); }
-  private keyed(e: KeyboardEvent): void {
-    const one = Moves.moments[this.move], does: Record<string, () => void> = { ArrowLeft: () => { this.facing += Math.PI / 8; },
+  private nearer(by: number): void { this.near = Math.max(0.3, Math.min(3, this.near * by)); }
+  private act(key: string): (() => void) | undefined {
+    const one = Moves.moments[this.move], turn = FigurePage.turns.find(t => t[2] === key)?.[0];
+    if (turn) { return () => { this.turned(turn); }; }
+    const does: Record<string, () => void> = { Escape: this.leave, ArrowLeft: () => { this.facing += Math.PI / 8; },
       ArrowRight: () => { this.facing -= Math.PI / 8; }, ArrowUp: () => { this.nearer(1.15); }, ArrowDown: () => { this.nearer(1 / 1.15); },
       ' ': () => { this.holds(!this.still); }, ',': () => { this.holds(true); this.to(this.part - 1 / one); },
       '.': () => { this.holds(true); this.to(this.part + 1 / one); }, 1: () => { this.does('stand'); }, 2: () => { this.does('walk'); },
       3: () => { this.does('run'); } };
-    const act = does[e.key];
+    return does[key];
+  }
+  private keyed(e: KeyboardEvent): void {
+    const act = this.act(e.key);
     // A key pressed on a button is the button's own.
-    if (!act || (e.key === ' ' && e.target instanceof HTMLButtonElement) || e.target === this.moment) { return; }
+    if (!act || e.ctrlKey || e.metaKey || e.altKey || (e.key === ' ' && e.target instanceof HTMLButtonElement) || e.target === this.moment) { return; }
     e.preventDefault();
     act();
   }
   private frame(now: number): void {
-    const since = Math.min(0.1, (now - this.last) / 1000);
+    const gap = now - this.last;
     this.last = now;
-    if (!this.still) { this.to(this.part + since * this.pace / Moves.lasts[this.move]); }
+    if (gap < 1000) { this.measure.frame(gap); }
+    if (!this.still) { this.to(this.part + Math.min(0.1, gap / 1000) * (this.on.slow ? 0.2 : 1) / Moves.lasts[this.move]); }
     if (document.activeElement !== this.moment || !this.still) { this.moment.value = String((this.part % 1 + 1) % 1); }
-    this.draw();
+    this.draw(Math.min(2, devicePixelRatio || 1));
+    if (now - this.since > 500) { this.since = now; this.say(); }
     requestAnimationFrame(this.frame.bind(this));
   }
-  private draw(): void {
-    const { floor: { canvas }, page } = this, points = Math.min(2, devicePixelRatio || 1);
-    const [wide, tall] = [Math.round(page.clientWidth * points), Math.round(page.clientHeight * points)];
-    if (canvas.width !== wide || canvas.height !== tall) { Object.assign(canvas, { width: wide, height: tall }); }
-    if (this.eight) { this.sides([wide, tall], points); } else { this.one([wide, tall], points); }
-    const { took } = this.cells, mean = took.reduce((a, b) => a + b, 0) / (took.length || 1);
-    this.told.textContent = took.length ? `${took.length} pictures at 80 points, ${mean.toFixed(0)} ms each` : 'Drawing';
+  private say(): void {
+    const { middle, slow, late, of } = this.measure.told, { triangles, by } = this.stage;
+    const many = this.on.sides ? 8 : this.many, all = (triangles * many).toLocaleString('en');
+    this.told.textContent = [many > 1 ? `${many} of ${triangles} triangles, ${all} in all` : `${triangles} triangles`,
+      `A frame in ${middle} ms, one in twenty over ${slow}; ${late} of ${of} late`, by].join('\n');
   }
-  private one([wide, tall]: Spot, points: number): void {
-    const { floor, facing, move, part, black } = this, unit = tall * 0.42 * this.near, at: Spot = [wide / 2, tall * 0.5 + unit * 0.62];
-    floor.lay(at, unit, this.gone);
-    const small = this.cells.at(facing, move, part), large = small?.exact ? this.closely() : undefined;
-    this.cells.rest(facing, move, part);
-    const shown = large?.whole || (large?.exact && this.still) ? large : small;
-    if (shown) { floor.stand(shown, at, unit, black); }
-    if (small) { floor.stand(small, [wide / 2 + Math.min(wide * 0.3, unit * 1.1), at[1]], FigurePage.played * points, black); }
+  private draw(points: number): void {
+    const { stage, on, many } = this, [wide, tall] = stage.fit(points), { wires, outline: black } = on;
+    if (on.sides) { stage.draw({ ...this.sides(wide, tall), wires, black }); return; }
+    if (many > 1) { stage.draw({ ...this.all(wide, tall), wires, black }); return; }
+    const { gone, facing } = this, pose = stage.pose(this.move, this.part), unit = tall * (on.head ? 1.9 : 0.44) * this.near;
+    // The head is in the middle of the page, or the middle of the body is.
+    const [x, y] = on.head ? stage.head(this.move, this.part, facing) : [0, -0.62], look: Spot = [gone[0] + x, gone[1] + y];
+    stage.draw({ look, unit, people: [{ at: gone, facing, pose, look: 0 }], wires, black },
+      { unit: FigurePage.played * points, right: Math.min(wide * 0.36, unit * 1.2), down: tall * 0.26 });
+    if (on.solids) { this.solids([wide, tall], unit, [x, y, points]); }
   }
-  private closely(): Both | undefined {
-    const { large, facing, move, part } = this, way = Math.round(facing / Math.PI * 16);
-    let own = large.find(l => l.way === way);
-    if (!own) {
-      own = { way, cells: new FigureCells(this.hands, { unit: 300, ways: 1, fine: 1, from: way * Math.PI / 16 }, () => undefined) };
-      large.push(own);
-      if (large.length > 5) { large.shift(); }
-    }
-    return own.cells.at(facing, move, part);
+  // The same beside it, from the solids, with the same place in its middle.
+  private solids([wide, tall]: Spot, unit: number, [x, y, points]: readonly [number, number, number]): void {
+    const size: Spot = [Math.round(Math.min(unit * 1.6, wide * 0.34)), Math.round(Math.min(unit * 2, tall))], { canvas } = this.beside;
+    const { facing, move, part } = this, moments = Moves.moments[move];
+    canvas.style.cssText = `width:${size[0] / points}px;height:${size[1] / points}px`;
+    this.beside.show({ facing: Math.round(facing * 32) / 32, move, part: Math.round(part * moments) / moments % 1, unit: Math.round(unit), size,
+      foot: [Math.round(size[0] / 2 - x * unit), Math.round(size[1] / 2 - y * unit)] });
   }
-  // All eight ways of facing, as large as the page will hold in two rows, and as played below each.
-  private sides([wide, tall]: Spot, points: number): void {
-    const { floor, move, part, black } = this, across = wide > tall ? 4 : 2, rows = 8 / across;
-    const unit = Math.min(wide / across / 1.7, tall * 0.84 / rows / 1.9), put = (n: number): Spot =>
-      [wide * (n % across + 0.5) / across, tall * 0.06 + unit * 1.62 + Math.floor(n / across) * unit * 1.9];
-    floor.lay([wide / 2, tall / 2], unit, [0, 0]);
-    for (let n = 0; n < 8; n++) {
-      const both = this.cells.at(Math.PI / 2 - n * Math.PI / 4, move, part), [x, y] = put(n);
-      if (!both) { continue; }
-      floor.stand(both, [x - unit * 0.12, y], unit, black);
-      floor.stand(both, [x + unit * 0.55, y], FigurePage.played * points, black);
-    }
+  // All eight ways of facing, in two rows.
+  private sides(wide: number, tall: number): { look: Spot; unit: number; people: Somebody[] } {
+    const across = wide > tall ? 4 : 2, rows = 8 / across, unit = Math.min(wide / across / 1.3, tall * 0.84 / rows / 1.7), { gone } = this;
+    const pose = this.stage.pose(this.move, this.part), step: Spot = [wide / unit / across, 1.72];
+    return { look: [gone[0], gone[1] - 0.55], unit, people: Array.from({ length: 8 }, (_, n): Somebody => ({ facing: Math.PI / 2 - n * Math.PI / 4, pose, look: 0,
+      at: [gone[0] + (n % across - (across - 1) / 2) * step[0], gone[1] + (Math.floor(n / across) - (rows - 1) / 2) * step[1]] })) };
+  }
+  // A crowd over the whole page, each in a coat of their own, facing their own way and at their own moment.
+  private all(wide: number, tall: number): { look: Spot; unit: number; people: Somebody[] } {
+    const { many, gone, part, stage } = this, across = Math.ceil(Math.sqrt(many * wide / tall)), down = Math.ceil(many / across);
+    const unit = Math.min(wide / across, tall / down) * this.near, own = (n: number, by: number): number => (n * by) % 1;
+    return { look: [gone[0], gone[1] - 0.5], unit, people: Array.from({ length: many }, (_, n): Somebody => {
+      const move = Moves.all[n % 7 === 0 ? 0 : n % 3 === 0 ? 1 : 2]!;
+      return { facing: own(n, 0.618) * 2 * Math.PI, pose: stage.pose(move, part * Moves.lasts[this.move] / Moves.lasts[move] + own(n, 0.377)),
+        look: 1 + n % (FigureStage.looks - 1), at: [gone[0] + n % across - (across - 1) / 2 + own(n, 0.71) * 0.5 - 0.25,
+          gone[1] + Math.floor(n / across) - (down - 1) / 2 + own(n, 0.53) * 0.5 - 0.25] };
+    }) };
   }
 }

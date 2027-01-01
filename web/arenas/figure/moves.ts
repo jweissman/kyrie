@@ -10,7 +10,7 @@ export class Moves {
   static readonly all: readonly Move[] = ['stand', 'walk', 'run'];
   // How many moments of each are drawn and kept; how long one goes about, in seconds; and how far over the floor it
   // goes meanwhile, in squares.
-  static readonly moments: Readonly<Record<Move, number>> = { stand: 6, walk: 12, run: 12 };
+  static readonly moments: Readonly<Record<Move, number>> = { stand: 8, walk: 24, run: 24 };
   static readonly lasts: Readonly<Record<Move, number>> = { stand: 4.2, walk: 0.86, run: 0.47 };
   static readonly goes: Readonly<Record<Move, number>> = { stand: 0, walk: 0.74, run: 3.1 };
   // A foot through a double step, from when it comes down. A run is so fast that it is on the floor for a sixth of it.
