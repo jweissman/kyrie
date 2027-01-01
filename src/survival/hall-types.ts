@@ -20,12 +20,12 @@ export interface Hall { start: Place; doors: readonly Place[]; indoors?: true }
 // both, where that is less than most have (HallSpace.blow). slow: how much of its pace is left it, from 0, where
 // something has a hold on it; quick: how many times that it goes, as it darts. kind: of a foe; great: a dire rat.
 // flung: how far it is thrown in the next tick. to: where one that has a mind of its own would go, or stays: all others
-// come after whoever plays.
+// come after whoever plays. heads: where one goes that would cut them off (HallHunts).
 export type FoeKind = 'rat' | 'slinger' | 'trapper' | 'archer' | 'ogre' | 'goblin' | 'wolf' | 'zombie' | 'gnoll';
 export type Missile = 'stone' | 'arrow';
 export interface Body { fighter: Fighter; at: Place; round: number; pace: number; lane?: Place;
   wards?: number; reach?: number; slow?: number; quick?: number; kind?: FoeKind; great?: true; flung?: Place;
-  to?: Place | 'stays' }
+  to?: Place | 'stays'; heads?: Place }
 // A spell that goes off by itself (DR-683): how many rounds from one casting to the next; how far it reaches, in
 // squares; how far it flies in a second; and at how many foes it goes off at once, if at more than one.
 // through: to how many more each goes on, past the first it meets. back: how many squares whoever it meets is thrown.
@@ -124,7 +124,7 @@ export type Happening =
   | { kind: 'charmed'; charm: CharmName; slot: SlotName; spell?: SpellId }
   | { kind: 'lies'; thing: number; of: string; name: string; value: number; at: Place }
   | { kind: 'finds'; thing: number; of: string; name: string; use: Use }
-  | { kind: 'ends'; by: 'wound' | 'blow'; who?: string; about: number }
+  | { kind: 'ends'; by: 'wound' | 'blow' | 'won'; who?: string; about: number }
   | { kind: 'rules'; event: CombatEvent };
 export type Harms = Extract<Happening, { kind: 'harms' }>;
 export type Receipt = Happening & { tick: number };

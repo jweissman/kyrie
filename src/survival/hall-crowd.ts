@@ -53,7 +53,7 @@ export class HallCrowd {
     const from = going.map(foe => foe.at);
     for (const foe of going) {
       if (foe.flung) { this.flies(foe, foe.flung); continue; }
-      const own = foe.to && foe.to !== 'stays' ? foe.to : undefined;
+      const own = foe.to && foe.to !== 'stays' ? foe.to : foe.heads;
       const far = own ? HallSpace.far(foe.at, own)
         : HallSpace.far(foe.at, at) - round - foe.round - Math.min(HallCrowd.close, (foe.reach ?? 1) / 2);
       if (far <= 0 || foe.to === 'stays') { continue; }

@@ -98,8 +98,9 @@ export class HallWords {
       this.told.replaceChildren(HallWords.made('p', '', 'The rules are not to be had here. You can walk about.'));
     }
   }
-  // What brought them down. Whoever is in the hall is known by the first word of their name.
+  // What brought them down, or that nothing did. Whoever is in the hall is known by the first word of their name.
   private static killed({ by, who = '', about }: NonNullable<Saying['over']>): string {
+    if (by === 'won') { return 'None of the last of them is left standing.'; }
     if (by === 'wound') { return 'You bled to death of a bite.'; }
     const how = { rat: 'The bite of a rat killed you', slinger: 'The stone of a kobold killed you',
       trapper: 'The arrow of a kobold killed you', archer: 'The arrow of a goblin killed you',
@@ -120,7 +121,7 @@ export class HallWords {
     const found = [...many].map(([name, n]) => n > 1 ? `${name}, ${n} times` : name).join('. ');
     const { leaves } = this.asks;
     again.addEventListener('click', this.begins.bind(this));
-    return [HallWords.made('h1', '', 'You are down'), HallWords.made('p', '', HallWords.killed(over!)),
+    return [HallWords.made('h1', '', over!.by === 'won' ? 'The hall is won' : 'You are down'), HallWords.made('p', '', HallWords.killed(over!)),
       HallWords.made('p', '', `You lasted ${HallWords.time(you!.tick)}, and came to level ${you!.level}.`),
       HallWords.made('p', '', `${fell} of them fell.`),
       ...learned ? [HallWords.made('p', '', `Learned: ${learned}.`)] : [],

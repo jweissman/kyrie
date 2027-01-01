@@ -19,8 +19,8 @@ export interface Stands { readonly ability: string; on(tick: number): void; burn
   ends?(): void }
 // What a foe with a mind of its own asks of the fight; and such a mind, which says by the body where each would go
 // (Body.to), and does the rest by itself. strikes: a blow that has met somebody, for the rules to settle,
-// and whether it did harm. sees: how far
-// whoever plays sees, across and down.
+// and whether it did harm. sees: how far whoever plays sees, across and down. soon: where they will be in so many
+// seconds if they go on as they do, for whoever looks ahead; which nobody does in the kind first minute (HallGoing).
 export interface Nerves { ground: Ground; player: Body; say(what: Happening): void;
-  strikes(by: Body, on: Body): boolean; sees(): Place }
+  strikes(by: Body, on: Body): boolean; sees(): Place; soon(seconds: number): Place }
 export interface Mind { on(all: readonly Body[], tick: number): void }
