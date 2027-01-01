@@ -11,6 +11,7 @@ import { MechanicsText } from './mechanics-text';
 import { PackSpells } from './pack-spells';
 import { Words } from './words';
 import { WornSlots } from './worn-slots';
+import { WearTold } from './wear-told';
 
 // A number as the page has it: what it is called, what it is, a word beside it, and what made it, in a line.
 export interface PackNumber { id: Reading; label: string; value: string; note: string; made: string }
@@ -134,7 +135,8 @@ export class PackTelling {
     const tries = of.slot ? (off.length ? off : ['']).map(o => [o, this.tried(i, o, now)] as const) : [];
     const not = of.slot ? tries.find(t => typeof t[1] === 'string')?.[1] as string | undefined : PackTelling.unworn;
     const set = of.socket ? spells.charm(i.id) : not ? { not } : {};
-    return { id: i.id, name: Words.upper(of.name), says: kind?.description ?? '', does: this.says(i.definition), off,
+    return { id: i.id, name: Words.upper(of.name), says: kind?.description ?? '', off,
+      does: [this.says(i.definition), WearTold.says(of, i)].filter(Boolean).join('. '),
       ...plate && { picture: plate }, ...mark && { mark }, ...of.slot && { slot: of.slot }, ...set,
       would: not ? {} : Object.fromEntries(tries) as PackThing['would'] };
   }
@@ -152,10 +154,11 @@ export class PackTelling {
   // What a thing does, in the words its card has for it; and its pace, which no card of the main game says, for nothing
   // there goes by it yet (OR-14305). here: only what it does in the hall, where no fight begins.
   says(kind: string, here = false): string {
-    const { catalog } = this.pack, { modifiers = {}, hooks, armor, weapon, socket } = catalog.get(kind);
+    const { catalog } = this.pack, { modifiers = {}, hooks, armor, weapon, socket, spares } = catalog.get(kind);
     const use = catalog.use(kind);
     const all = [...armor?.ac ? [`armour of ${armor.ac}`] : [], ...weapon ? [`${weapon.damage} ${weapon.type}`] : [],
       ...modifiers.pace ? [`goes ${modifiers.pace}% faster on foot`] : [], ...MechanicsText.modifiers(modifiers),
+      ...spares ? ['takes one blow whole, and flies apart'] : [],
       ...here ? [] : MechanicsText.hooks(hooks), ...use ? [MechanicsText.full(use)] : []];
     if (socket) {
       const says = PackSpells.says(socket).join(' ');

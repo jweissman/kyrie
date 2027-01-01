@@ -9,11 +9,11 @@ export interface Lying { id: number; of: string; at: Place }
 // The things of the catalogue that the fallen leave (DR-710, OR-14318). Each lies where it fell until whoever plays
 // walks to it. The hall says only which, where and how often: what one does is the catalogue's.
 export class HallThings {
-  // Each of these is found once: the boots first, then a charm, then any, and the great ones only after so many others;
-  // and a potion again and again.
+  // Each of these is found once, and again only where it is broken and gone: the boots first, then a charm, then
+  // any, and the great ones only after so many others; and a potion again and again.
   private static readonly boots: readonly string[] = ['boots_of_speed'];
   private static readonly charms: readonly string[] = ['rams_horn', 'long_needle', 'looking_glass'];
-  private static readonly all: readonly string[] = [...this.boots, ...this.charms, 'round_shield',
+  private static readonly all: readonly string[] = [...this.boots, ...this.charms, 'round_shield', 'suit_of_wood',
     'ring_of_protection', 'bracers_of_defense', 'cloak_of_protection'];
   private static readonly great: readonly string[] = ['greater_boots_of_speed', 'cloak_of_swiftness'];
   private static readonly after = 5;

@@ -1,5 +1,6 @@
 import { expect, test } from 'bun:test';
 import { ItemCatalog } from '../src/item-catalog';
+import { HallClock } from '../src/survival/hall-clock';
 import { HallCast } from '../src/survival/hall-cast';
 import { HallDraws } from '../src/survival/hall-draws';
 import { HallFight } from '../src/survival/hall-fight';
@@ -23,7 +24,7 @@ test('things are left more and more seldom, each but the potion once, and all ar
   expect([left(11), left(12), left(53), left(54)].map(t => t.lying.length)).toEqual([0, 1, 1, 2]);
   const all = left(20000).lying.map(l => l.of), once = all.filter(of => of !== HallThings.potion);
   expect(new Set(once).size).toBe(once.length);
-  expect(once).toHaveLength(10);
+  expect(once).toHaveLength(11);
   expect(all.indexOf('cloak_of_swiftness')).toBeGreaterThan(4);
   for (const of of all) { expect(ItemCatalog.canon.get(of).name).toBeString(); }
 });
@@ -36,6 +37,19 @@ test('what is found is worn where it is the better, and else is kept', () => {
   expect(self.finds('c', 'round_shield')).toBe('worn');
   expect(self.pack.readings.armour).toBe(before - 1);
   expect(worn()).toContain('round_shield');
+});
+test('a shield wears out as the books have it, a suit of wood is gone with one blow, and each can be found again', () => {
+  const run = new HallRun('one', ground, HallRoom), { start } = HallRoom, { fighter } = run.fight.player;
+  const has = (of: string): boolean => run.pack.things.some(i => i.definition === of && i.equipped);
+  for (const [id, of] of ['suit_of_wood', 'round_shield'].entries()) { run.things.lying.push({ id, of, at: start }); }
+  run.on(start);
+  expect([has('suit_of_wood'), has('round_shield')]).toEqual([true, true]);
+  const kinds = new Set<string>();
+  for (let i = 0; i < 90 * HallClock.ticks && (has('suit_of_wood') || has('round_shield')); i++) {
+    fighter.hp = fighter.maxHp;
+    for (const r of run.on(start, run.offers && { takes: 0 })) { if (r.kind === 'rules') { kinds.add(r.event.type); } }
+  }
+  expect([has('suit_of_wood'), has('round_shield'), kinds.has('spared'), kinds.has('wear')]).toEqual([false, false, true, true]);
 });
 test('a charm goes into the first socket that has room, and the next is kept', () => {
   const self = new HallSelf(HallCast.you([0, 0]));

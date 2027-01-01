@@ -41,7 +41,7 @@ export class HallFound {
   // What each throws on the floor about it, for a painter that has lights.
   marks(): Effect[] {
     return Array.from(this.all, ([id, { at, far }]): Effect => ({ key: `found/${id}`, at, substance: 'gold', shape: 'none',
-      size: 1, reach: far, bright: 1.5 }));
+      size: 1, reach: far, bright: 2 }));
   }
   private static place(of: string): number { return Math.max(0, Object.keys(this.pictures).indexOf(of)); }
   private static drawn(): HTMLCanvasElement {
@@ -100,6 +100,13 @@ export class HallFound {
     HallFound.shape(on, 'M0 -12 A12 12 0 1 0 0.01 -12 Z', '#c7ced8');
     HallFound.line(on, 'M-30 -25 A39 39 0 0 1 4 -39', '#e7edf5', 4);
   }
+  private static suit(on: CanvasRenderingContext2D): void {
+    for (const x of [-26, 0, 26]) {
+      HallFound.shape(on, `M${x - 12} -32 L${x + 12} -32 L${x + 11} 40 L${x - 11} 40 Z`, x ? '#c89a5c' : '#dcb274');
+    }
+    HallFound.line(on, 'M-36 -16 L36 -16 M-36 24 L36 24', '#6a4422', 5);
+    HallFound.line(on, 'M-26 -34 C-22 -48 -12 -48 -8 -34 M26 -34 C22 -48 12 -48 8 -34', '#6a4422', 5);
+  }
   private static ring(on: CanvasRenderingContext2D): void {
     HallFound.line(on, 'M0 -14 A29 29 0 1 0 0.01 -14 Z', '#1a1210', 17);
     HallFound.line(on, 'M0 -14 A29 29 0 1 0 0.01 -14 Z', '#e2b04a', 10);
@@ -151,7 +158,7 @@ export class HallFound {
   private static readonly pictures: Readonly<Record<string, Draws>> = { '': this.sack.bind(this),
     boots_of_speed: this.boots.bind(this, { of: '#8a5630', edge: '#c79a5e' }),
     greater_boots_of_speed: this.boots.bind(this, { of: '#e6dcc6', edge: '#e2b04a', more: '#f6f8ff' }),
-    round_shield: this.shield.bind(this), ring_of_protection: this.ring.bind(this),
+    round_shield: this.shield.bind(this), suit_of_wood: this.suit.bind(this), ring_of_protection: this.ring.bind(this),
     bracers_of_defense: this.bracers.bind(this),
     cloak_of_protection: this.cloak.bind(this, { of: '#3565b0', edge: '#1f3f78', more: '#e2b04a' }),
     cloak_of_swiftness: this.cloak.bind(this, { of: '#a3adba', edge: '#667080', more: '#8fe0ff' }),
