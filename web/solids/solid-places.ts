@@ -4,6 +4,7 @@ import { CourtStair } from './court-stair';
 import { CourtWalls } from './court-walls';
 import { QuayJars } from './quay-jars';
 import { quay } from './quay-measures';
+import { QuaySalt } from './quay-salt';
 import { QuayStones } from './quay-stones';
 import { QuayTimbers } from './quay-timbers';
 import type { SolidPlace } from './solid-types';
@@ -31,9 +32,9 @@ export class SolidPlaces {
   }
   private static bay(): SolidPlace {
     const of = new Solids();
-    new QuayStones(of).put(); new QuayTimbers(of).put(); new QuayJars(of).put();
+    new QuayStones(of).put(); new QuayTimbers(of).put(); new QuayJars(of).put(); new QuaySalt(of).put();
     const { floats, faces, bodies } = of;
     return { solids: { floats, ...faces, bodies }, lamp: quay.lamp, bright: 7.5, water: quay.water, edge: quay.edge,
-      foot: quay.wall, lo: [-2, 0, -3], hi: [17, 12, 7] };
+      foot: quay.wall, lo: [-7, 0, -3], hi: [17, 12, 7] };
   }
 }

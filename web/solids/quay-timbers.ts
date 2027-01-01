@@ -60,7 +60,7 @@ export class QuayTimbers {
     for (let at = lip + 0.02; at < far - 0.1; at += 0.27) {
       of.piece({ at: [(x + top) / 2 - 0.04, at + 0.13, up - 0.05 + r.of(-0.005, 0.005)],
         half: [(top - x) / 2 + 0.1 + r.of(-0.02, 0.02), 0.125, 0.045], round: 0.014, rough: 0.007, fine: 0.9,
-        stuff: 'wood', shade: r.of(0.85, 1.2) });
+        stuff: 'wood', whole: true, shade: r.of(0.85, 1.2) });
     }
     of.piece({ at: [x, y, 0.06], half: [0.24, 0.24, 0.1], stuff: 'paving', round: 0.05, rough: 0.02 });
     this.wood([x, y, 0.1], [x, y, up + 1.05], [0.2, 0.2], { round: 0.03, rough: 0.014 });
@@ -80,8 +80,8 @@ export class QuayTimbers {
     for (let i = 0; i < many; i++) {
       const x = foot - run * (i + 0.5), z = rise * (i + 1);
       of.piece({ at: [x + 0.03, middle + r.of(-0.012, 0.012), z + r.of(-0.006, 0.006)],
-        half: [run * 0.5 + 0.035, half, 0.055], round: 0.028, rough: 0.012, fine: 0.6, stuff: 'wood', fades: 0.62,
-        shade: r.of(1.2, 1.45), ways: Masonry.tilted(of, 0.01) });
+        half: [run * 0.5 + 0.035, half, 0.055], round: 0.028, rough: 0.012, fine: 0.6, stuff: 'wood', whole: true,
+        fades: 0.62, shade: r.of(1.2, 1.45), ways: Masonry.tilted(of, 0.01) });
       of.piece({ at: [x + run * 0.5 - 0.02, middle, z - rise / 2], half: [0.016, half - 0.06, rise / 2], round: 0,
         stuff: 'wood', shade: 0.5 });
     }

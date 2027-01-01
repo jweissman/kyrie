@@ -1,4 +1,5 @@
 import { court } from './court-measures';
+import { CourtPortal } from './court-portal';
 import { CourtRails } from './court-rails';
 import { type Laying, Masonry } from './masonry';
 import type { Line } from './solid-types';
@@ -12,15 +13,16 @@ export class CourtWalls {
     look: { stuff: 'wall', round: 0.035, rough: 0.016, fine: 0.9, shade: 1.22 } };
   private static readonly column: Line = [[0.3, 0], [0.34, 0.04], [0.34, 0.1], [0.27, 0.16], [0.285, 0.2],
     [0.25, 0.28], [0.258, 1.2], [0.222, 2.72], [0.25, 2.76], [0.235, 2.82], [0.33, 3], [0.33, 3.06]];
-  private static readonly ball: Line = [[0.2, 0], [0.14, 0.04], [0.13, 0.08], [0.24, 0.13], [0.31, 0.22], [0.33, 0.32],
-    [0.3, 0.42], [0.21, 0.51], [0.08, 0.565], [0, 0.57]];
   private readonly masonry: Masonry;
   constructor(private readonly of: Solids) { this.masonry = new Masonry(of); }
-  put(): void { this.north(); this.columns(); this.passage(); this.terrace(); this.south(); this.piers(); }
+  put(): void {
+    this.north(); this.columns(); this.passage(); this.terrace(); this.south(); this.piers();
+    new CourtPortal(this.of).put();
+  }
   private north(): void {
     const { masonry } = this, { dressed } = CourtWalls, { from, to, wall, loft, up, mouth } = court;
     const arch = { ...mouth, over: mouth.half + 0.44 };
-    masonry.wall([from, to], [wall, 0], [0.62, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5], { ...dressed, arch });
+    masonry.wall([from, to], [wall, 0], [0.62, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5], { ...dressed, arches: [arch] });
     masonry.cores([from, to], arch, 3.6, wall);
     masonry.arch(arch, wall, 15, 1.16);
     masonry.wall([from, to], [loft, up], [0.6, 0.5, 0.5, 0.5, 0.5], dressed);
@@ -64,7 +66,8 @@ export class CourtWalls {
         rough: 0.014, fine: 1, stuff: 'wall', shade: r.of(1.1, 1.25) });
     });
     const rails = new CourtRails(of);
-    rails.put([from, landing], lip - 0.25); rails.put([top, to], lip - 0.25);
+    const { mouth: { x }, portal: { out } } = court;
+    rails.put([from, x - out - 0.1], lip - 0.25); rails.put([top, to], lip - 0.25);
   }
   // Low, so that the court is seen over it.
   private south(): void {
@@ -79,15 +82,14 @@ export class CourtWalls {
       });
     }
   }
-  // Where one goes out, each with a ball of stone on it.
+  // Where one goes out: no higher than the waist, so that nobody is hidden who goes by.
   private piers(): void {
     const { of } = this, { mouth: { x }, gate: { at, half } } = court, y = at - 0.28;
     const look = { stuff: 'wall', rough: 0.014, round: 0.04, shade: 1.3 } as const;
     for (const c of [x - half - 0.36, x + half + 0.36]) {
-      of.piece({ at: [c, y, 0.15], half: [0.46, 0.46, 0.17], ...look });
-      of.piece({ at: [c, y, 0.95], half: [0.37, 0.37, 0.68], ...look, shade: 1.2 });
-      of.piece({ at: [c, y, 1.7], half: [0.47, 0.47, 0.09], ...look });
-      of.turned([c, y, 1.78], CourtWalls.ball, 'wall', { sides: 20, shade: 1.3 });
+      of.piece({ at: [c, y, 0.12], half: [0.46, 0.46, 0.13], ...look });
+      of.piece({ at: [c, y, 0.48], half: [0.37, 0.37, 0.3], ...look, shade: 1.2 });
+      of.piece({ at: [c, y, 0.84], half: [0.47, 0.47, 0.08], ...look });
     }
   }
 }

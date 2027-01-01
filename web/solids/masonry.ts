@@ -2,8 +2,8 @@ import type { Finish, U, V } from './solid-types';
 import type { Solids } from './solids';
 
 // How a wall is laid: how long its stones are, by how much each stands out or back, how round and how rough they are
-// and of what; how many of the tall ones are three small ones instead; and the arch that goes through it.
-export interface Laying { long: U; out: U; look: Finish; parted?: number; arch?: Arch }
+// and of what; how many of the tall ones are three small ones instead; and the arches that go through it.
+export interface Laying { long: U; out: U; look: Finish; parted?: number; arches?: readonly Arch[] }
 // An arch: its middle, half its width, and how high it springs from; over: how far from its middle the wall begins.
 export interface Arch { x: number; half: number; spring: number; over: number }
 
@@ -28,16 +28,23 @@ export class Masonry {
   wall([from, to]: U, [y, foot]: U, courses: readonly number[], how: Laying): void {
     let z = foot;
     for (const [k, tall] of courses.entries()) {
-      for (const [a, b] of Masonry.beside(from - k % 2 * 0.4, to, z + tall / 2, how.arch)) {
+      for (const [a, b] of Masonry.beside(from - k % 2 * 0.4, to, z + tall / 2, how.arches ?? [])) {
         this.row(a, b, how.long, this.stone.bind(this, how, [y, z, tall]));
       }
       z += tall;
     }
   }
-  private static beside(from: number, to: number, middle: number, arch?: Arch): readonly U[] {
-    const open = !arch ? 0 : middle < arch.spring ? arch.half
-      : Math.sqrt(Math.max(0, arch.over ** 2 - (middle - arch.spring) ** 2));
-    return open && arch ? [[from, arch.x - open], [arch.x + open, to]] : [[from, to]];
+  // What is left of a course beside the arches that it comes to, from the first of them to the last.
+  private static beside(from: number, to: number, middle: number, arches: readonly Arch[]): readonly U[] {
+    const all: U[] = [];
+    let at = from;
+    for (const { x, half, spring, over } of arches) {
+      const open = middle < spring ? half : Math.sqrt(Math.max(0, over ** 2 - (middle - spring) ** 2));
+      if (!open) { continue; }
+      all.push([at, x - open]);
+      at = x + open;
+    }
+    return [...all, [at, to]];
   }
   // One stone of a wall, or three small ones in its place.
   private stone(how: Laying, [y, z, tall]: V, a: number, b: number): void {

@@ -58,7 +58,8 @@ export class Ward {
   // A stair from a floor to that under it, on the same squares of both, and the side that it goes down to.
   stair(id: string, upper: number, at: Rect, down: Side): this { this.stairs.push({ id, upper, at,
     down }); return this; }
-  // Where a street or a walk goes on out of it, at its edge; id: what the way is called, where a place is joined to it.
+  // Where a street or a walk goes on out of it, at its edge; id: what the way is called, where a place is joined to it. A door that is within the
+  // edge is told with the squares behind it, which nobody walks on, and the last of its squares is on the floor.
   end(floor: number, at: Rect, id?: string): this { this.ends.push({ floor, at, id }); return this; }
   thing(kind: StructureThing, floor: number, [x, y, w = 1, h = 1]: readonly [number, number, number?, number?],
     facing: Side = 1): this {
@@ -131,8 +132,8 @@ export class Ward {
       // It goes out through the wall about the floor, from a little within.
       const at: Rect = [x <= 1 ? 0 : x, y <= 1 ? 0 : y, x <= 1 ? w + 1 : x + w >= wide - 1 ? wide - x : w, y <= 1
         ? h + 1 : y + h >= tall - 1 ? tall - y : h];
-      return { id: id ?? `end_${i + 1}`, name: 'the way on', a: this.room(rooms, floor, [x, y]), kind: 'passage',
-        mouth: [Ward.box(at)], dark: true };
+      return { id: id ?? `end_${i + 1}`, name: 'the way on', a: this.room(rooms, floor, [x + w - 1, y + h - 1]),
+        kind: 'passage', mouth: [Ward.box(at)], dark: true };
     })];
   }
   private fixtures(rooms: readonly { room: StructureRoom }[]): StructureFixture[] {

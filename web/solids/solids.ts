@@ -1,5 +1,6 @@
 import { SolidChance } from './solid-chance';
-import { type Body, type Finish, type Line, type Piece, stuffs, type Turned, type U, type V } from './solid-types';
+import { type Body, type Finish, type Hung, type Line, type Piece, stuffs, type Turned, type U,
+  type V } from './solid-types';
 import { SquaredBody } from './solid-body';
 import { Ways } from './solid-ways';
 import { TurnedBody } from './turned-body';
@@ -73,9 +74,10 @@ export class Solids {
     return [-half, ...Array.from({ length: many + 1 }, (_, i) => (half - round) * (2 * i / many - 1)), half];
   }
   piece(piece: Piece): void {
-    const { at, half, round = 0.03, ways = Ways.plain, stuff, shade = 1, cast = true, fine = 0.5 } = piece;
+    const { at, half, round = 0.03, ways = Ways.plain, stuff, shade = 1, cast = true, fine = 0.5, whole } = piece;
     const own = this.chance.next(), r = round < 0.012 ? 0 : half.reduce((n, h) => Math.min(n, h * 0.9), round);
-    const parts = half.map(h => Solids.parts(h, r, fine)), told = [stuffs.indexOf(stuff), own, 0, shade];
+    const parts = half.map(h => Solids.parts(h, r, fine));
+    const told = [stuffs.indexOf(stuff), own + (whole ? 1 : 0), 0, shade];
     for (const axis of [0, 1, 2]) {
       const [b, c] = [(axis + 1) % 3, (axis + 2) % 3];
       for (const side of [-1, 1]) {
@@ -96,7 +98,7 @@ export class Solids {
     [stuff, own, , shade]: readonly number[]): number {
     const inner = p.map((v, i) => Math.max(r - half[i]!, Math.min(half[i]! - r, v))) as unknown as V;
     const out = r ? Ways.unit(Ways.less(p, inner)) : [0, 1, 2].map(i => i === axis ? side : 0) as unknown as V;
-    const edge = 1 - Math.max(Math.abs(out[0]), Math.abs(out[1]), Math.abs(out[2])), seed = own! * 97;
+    const edge = 1 - Math.max(Math.abs(out[0]), Math.abs(out[1]), Math.abs(out[2])), seed = own! % 1 * 97;
     const bump = !r ? 0 : rough * (SolidChance.noise(p[0] * 2.1 + seed, p[1] * 2.1, p[2] * 2.1 + seed)
       + (edge > 0.1 ? 1.1 * SolidChance.noise(p[0] * 5 + seed, p[1] * 5, p[2] * 5) - 0.5 : 0));
     const q = Ways.and(inner, [out[0] * (r + bump), out[1] * (r + bump), out[2] * (r + bump)]);
@@ -129,5 +131,18 @@ export class Solids {
     });
     this.nets.push({ cast, net: { ids, wide: sides + 1, out: [0, 0, 0] } });
     if (cast) { this.bodies.push(new TurnedBody([x, y, z], line)); }
+  }
+  // What hangs, as so many places across and down.
+  hung({ many: [wide, tall], at, out, stuff, shade = 1 }: Hung): void {
+    const told = [stuffs.indexOf(stuff), this.chance.next(), 0, shade], ids: number[] = [];
+    for (let i = 0; i <= tall; i++) {
+      for (let k = 0; k <= wide; k++) {
+        const [a, b] = [k / wide, i / tall], here = at(a, b);
+        const [x, y] = [Ways.less(at(a + 0.02, b), at(a - 0.02, b)), Ways.less(at(a, b + 0.02), at(a, b - 0.02))];
+        const n = Ways.unit(Ways.cross(x, y)), way = Ways.dot(n, out) < 0 ? [-n[0], -n[1], -n[2]] as const : n;
+        ids.push(this.corner([here, way, [a, b, 0]], told));
+      }
+    }
+    this.nets.push({ cast: false, net: { ids, wide: wide + 1, out: [0, 0, 0] } });
   }
 }

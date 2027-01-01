@@ -23,13 +23,14 @@ export class PalaceCourt {
       .level(1, ['terrace', 'the terrace'], [[3, 3, 23, 3], [16, 6, 6, 2]])
       .stair('terrace_stair', 1, [18, 6, 4, 2], 0);
     ward.end(0, [11, 1, 4, 1], 'court_tower').end(0, [11, 16, 4, 1], 'to_court');
-    ward.thing('basin', 0, [x + 7.2, y + 7.6, 3.6, 3.6]);
-    for (const a of [0.6, 3.5, 6.35, 11.65]) { ward.thing('pillar', 0, [x + a - 0.5, y + 5]); }
-    for (const [a, b] of [[4.95, 5.75], [4.9, 12.1], [13.1, 12.1]] as const) {
+    ward.thing('basin', 0, [x + 8, y + 8.4, 2, 2]);
+    for (const a of [0.2, 3.1, 6.35, 11.65]) { ward.thing('pillar', 0, [x + a - 0.5, y + 5]); }
+    for (const [a, b] of [[4.7, 5.75], [4.9, 12.1], [13.1, 12.1]] as const) {
       ward.thing('cypress', 0, [x + a - 0.5, y + b - 0.5]);
     }
-    return new WardFloors(ward.record({ id: 'palace-court', principle: 'one court, seen at a glance', land: 'under',
-      theme: 'palace' }), this.floors);
+    // Its rails are solids, and no low wall is built of it besides.
+    return new WardFloors({ ...ward.record({ id: 'palace-court', principle: 'one court, seen at a glance',
+      land: 'under', theme: 'palace' }), masses: [] }, this.floors);
   }
   static laid(key: string, kind: string): Laid {
     const laid = (this.made ??= this.ward()).laid(key, kind), { storeyed } = laid;

@@ -38,7 +38,7 @@ export class QuayJars {
     }
     this.jar([x - 0.98, 3.5, 0], footed, 0.84, { lid: true }); this.jar([x + 0.96, 3.42, 0], footed, 0.64);
     this.jar([6.5, 4.92, 0], footed, 0.7, { lid: true });
-    this.jar([2.6, 4.92, 0], broad, 0.92); this.jar([1.15, 4.9, 0], broad, 0.72, { shade: 0.8 });
+    this.jar([2.6, 4.92, 0], broad, 0.92);
   }
   private static sized(line: Line, size: number): Line { return line.map(([a, b]) => [a * size, b * size]); }
   private jar(at: V, kind: Line, size: number,
@@ -48,7 +48,7 @@ export class QuayJars {
     for (const way of [turn, turn + Math.PI]) {
       const on = sized(ears.get(kind)!, size).map(p => QuayJars.at(at, p, way));
       for (const [i, p] of on.slice(1).entries()) {
-        of.beam(on[i]!, p, [0.075 * size, 0.055 * size], { stuff: 'clay', round: 0.02, rough: 0.004, shade,
+        of.beam(on[i]!, p, [0.075 * size, 0.055 * size], { stuff: 'clay', round: 0, rough: 0.004, shade,
           cast: false });
       }
     }
