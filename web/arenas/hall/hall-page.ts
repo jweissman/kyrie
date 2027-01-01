@@ -1,13 +1,15 @@
 import type { Point } from 'kyr-cartographer';
 import type { ArenaLeads } from '../arena-leads';
-import type { ArenaPainter } from '../arena-painter';
+import type { ArenaPainter, Frame } from '../arena-painter';
 import { HallCarried } from './hall-carried';
 import { HallFalls } from './hall-falls';
 import { HallTiles, type HallFloor } from './hall-floor';
 import { HallHands } from './hall-hands';
+import { HallLevel } from './hall-level';
 import { HallLights } from './hall-lights';
 import { HallPlay } from './hall-play';
 import type { Room } from './hall-room';
+import { HallReels } from './hall-reels';
 import { HallRules } from './hall-rules';
 import { HallScene } from './hall-scene';
 import type { HallStage, OnStage } from './hall-stage';
@@ -29,6 +31,7 @@ export class HallPage implements OnStage {
   private readonly scene: HallScene;
   private readonly painters: HallStage['painters'];
   private readonly frames: HallStage['frames'];
+  private readonly reels: HallReels;
   private readonly words: HallWords;
   readonly things: HallCarried;
   private readonly spared: HallStage['spared'];
@@ -60,8 +63,11 @@ export class HallPage implements OnStage {
       uses: this.play.uses.bind(this.play), nearer: this.zoomed.bind(this), other: this.other.bind(this),
       tabs: this.tabs.bind(this) });
     this.things = new HallCarried(rules, { stops: this.play.stops.bind(this.play), leaves, sound: this.play.sound });
-    this.words = new HallWords({ takes: this.play.takes.bind(this.play), begins: this.begins.bind(this),
+    this.reels = new HallReels(this.play, this.lens);
+    const level = new HallLevel(this.reels, which => { this.words.takes(which); });
+    this.words = new HallWords({ level, takes: this.play.takes.bind(this.play), begins: this.begins.bind(this),
       opens: this.opens.bind(this), ...given.leads && { leaves } });
+    rules.filmed = level.shows.bind(level);
     box.after(this.words.box, this.lights.line);
     this.words.box.hidden = true;
     stage.shows(this);
@@ -132,12 +138,17 @@ export class HallPage implements OnStage {
   }
   draws(ms: number, now: number): void {
     this.play.on(ms, this.hands.read(now));
+    if (this.reels.on) { this.films(ms, now); } else { this.hall(ms, now); }
+    this.says();
+  }
+  private hall(ms: number, now: number): void {
+    const { page: { size, points, dots }, lens } = this;
+    if (this.reels.held.isConnected) { lens.fit(size); }
     this.looks(ms);
-    const { page: { size, points, dots } } = this;
     this.scene.floor = this.floor(this.painters.now);
     if (this.painters.paint(this.scene.frame({ size, points, canvas: dots, seconds: now / 1000,
       still: this.still, spared: this.spared.gone, lit: this.isLit() })) === undefined) { this.lights.failed(); }
-    this.says();
+    this.reels.lets();
     const { given: { leads, leaves }, play: { walk } } = this;
     if (!this.play.still && leads?.at(walk.at, walk.pace < 0.05)) { leaves(); }
   }
@@ -149,6 +160,16 @@ export class HallPage implements OnStage {
     words.box.remove();
     for (const floor of floors.values()) { floor.drop?.(); }
     return rules.you ? HallWords.came(rules.you, fell, !!over) : '';
+  }
+  // While a level is chosen: the hall as it was left, and the films of what can be had.
+  private films(ms: number, now: number): void {
+    const { reels, painters, page: { points }, still } = this;
+    if (!reels.held.isConnected) { this.hall(ms, now); reels.holds(painters.now.canvas); }
+    reels.draws(ms, { points, seconds: now / 1000, lit: this.isLit(), still, floor: this.floor(painters.now),
+      paints: this.paints.bind(this) });
+  }
+  private paints(frame: Frame): HTMLCanvasElement | undefined {
+    return this.painters.paint(frame) === undefined ? undefined : this.painters.now.canvas;
   }
   // Over whoever walks, to the whole point of the screen, so that neither they nor the floor tremble.
   private looks(ms: number): void {

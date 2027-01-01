@@ -2,6 +2,7 @@ import { expect, test } from 'bun:test';
 import { HallClock } from '../src/survival/hall-clock';
 import { HallRun } from '../src/survival/hall-run';
 import { HallSignature } from '../src/survival/hall-signature';
+import { HallSpace } from '../src/survival/hall-space';
 import type { Receipt } from '../src/survival/hall-types';
 import { ArenaGround } from '../web/arenas/arena-ground';
 import { HallRoom } from '../web/arenas/hall/hall-room';
@@ -32,7 +33,9 @@ test('let go, it empties, fells what is about, and is not filled by that', () =>
   const run = new HallRun('one', ground, HallRoom);
   run.fight.player.wards = 1e6;
   let ticks = 0;
-  while (run.standing.ready < 1 && ticks++ < 60 * HallClock.ticks) {
+  // Held until somebody is near, for it reaches eleven squares, and a tick or two are no time to cross them.
+  const near = (): boolean => run.fight.foes.some(f => HallSpace.far(f.at, HallRoom.start) < 4);
+  while ((run.standing.ready < 1 || !near()) && ticks++ < 60 * HallClock.ticks) {
     run.on(HallRoom.start, run.offers && { takes: 0 });
   }
   const before = run.fell, said = run.on(HallRoom.start, { signs: [0, 0] });

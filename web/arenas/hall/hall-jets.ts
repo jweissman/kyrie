@@ -6,12 +6,14 @@ import { ArenaFigure } from '../arena-figure';
 import { Deeds } from '../figure/deeds';
 import { HallFalls } from './hall-falls';
 import type { Rat } from './hall-rats';
+import { HallSpells } from './hall-spells';
 import { HallTaken } from './hall-taken';
 
 // One burning of both hands: since when, in seconds; how long it is held, and how far it goes; the moments of it, and
-// where it has been on the floor. aim: which way it is held, by the compass, and to: which way the rules last said.
-interface Burning { id: number; aim: number; to: number; since: number; lasts: number; far: number; large: number;
-  aimed: Aimed[]; burnt: { at: Point; t: number }[] }
+// where it has been on the floor. aim: which way it is held, by the compass, and to: which way the rules last said;
+// turned: how far round that is from the way whoever plays holds theirs. from: where it goes out, if from another.
+interface Burning { id: number; aim: number; to: number; turned: number; from?: Point; since: number; lasts: number;
+  far: number; large: number; aimed: Aimed[]; burnt: { at: Point; t: number }[] }
 
 // The flames out of the hands of whoever plays (HallFlames), as the page carries them by the frame: where the hands
 // were, and which way they were held, at every frame of late, which all that is seen of them is a function of.
@@ -23,18 +25,23 @@ export class HallJets {
   private static readonly marks = 0.14;
   clear(): void { this.all = []; }
   // level: of whoever plays; their flames are the greater for it.
-  told(r: Happening, level = 1): void {
-    const last = this.all.at(-1), aim = 'way' in r && r.way ? Math.atan2(r.way[1], r.way[0]) : 0;
-    if (r.kind === 'sweeps' && last) { last.to = aim; }
+  // you: where they are.
+  told(r: Happening, level = 1, you?: Point): void {
+    if (r.kind === 'sweeps') {
+      for (const one of this.all) { one.to = Math.atan2(r.way[1], r.way[0]) + one.turned; }
+    }
     if (r.kind === 'fans') {
-      this.all.push({ id: ++this.many, aim, to: aim, since: 0, lasts: r.lasts ?? 0.4, far: r.far,
+      const aim = Math.atan2(r.way[1], r.way[0]), { turned = 0 } = r;
+      this.all.push({ id: ++this.many, aim, to: aim, turned, ...HallSpells.others(r.at, you) && { from: r.at },
+        since: 0, lasts: r.lasts ?? 0.4, far: r.far,
         large: HallTaken.grown(level), aimed: [], burnt: [] });
     }
   }
   // Which way the hands are held, by the compass.
-  get aim(): number { return this.all.at(-1)?.aim ?? 0; }
-  on(ms: number, at: Point): void {
+  get aim(): number { return this.all.findLast(o => !o.turned && !o.from)?.aim ?? 0; }
+  on(ms: number, you: Point): void {
     for (const one of this.all) {
+      const at = one.from ?? you;
       one.since += ms / 1000;
       const { since, lasts, aimed, burnt, far } = one, { runs } = BurningHands.times, { kept, marks } = HallJets;
       if (since > lasts + runs) { continue; }

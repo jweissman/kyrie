@@ -5,16 +5,24 @@ import type { Point } from 'kyr-cartographer';
 // throws on the floor.
 export class HallFlare {
   // How many steps; how many points there are to a square; how many squares a step is across; from how high off the
-  // floor they go; and a quarter of a turn, which is how wide they are.
-  static readonly is = { steps: 7, unit: 48, across: 7.4, up: 0.72, wide: Math.PI / 2 } as const;
+  // floor they go; a quarter of a turn, which is how wide they are; and how many ways they are drawn for.
+  static readonly is = { steps: 7, unit: 36, ways: 16, across: 7.4, up: 0.72, wide: Math.PI / 2 } as const;
   private static readonly tongues = 9;
   // From the edge inward: the ink of each, how far it goes, and how wide.
   private static readonly inks = [['#a5300c', 1.04, 1.04], ['#e2601a', 0.97, 0.96], ['#fa9d30', 0.84, 0.84],
     ['#ffd271', 0.64, 0.66], ['#fff4cf', 0.4, 0.44]] as const;
   private static readonly unit = HallFlare.is.unit;
   static readonly one = Math.ceil(HallFlare.is.across * HallFlare.unit);
-  // far: in squares.
-  static drawn(turn: number, far: number): HTMLCanvasElement {
+  // One picture for all that go about the same way and as far, and its name. far: in squares.
+  private static readonly all = new Map<string, HTMLCanvasElement>();
+  static of([x, y]: Point, far: number): { key: string; picture: HTMLCanvasElement; turn: number } {
+    const { all, is: { ways } } = HallFlare, each = 2 * Math.PI / ways;
+    const turn = Math.round(Math.atan2(y, x) / each) * each;
+    const key = `hall/fan/${turn.toFixed(2)}/${far}`, picture = all.get(key) ?? HallFlare.drawn(turn, far);
+    all.set(key, picture);
+    return { key, picture, turn };
+  }
+  private static drawn(turn: number, far: number): HTMLCanvasElement {
     const { is: { steps }, one, unit } = HallFlare;
     const canvas = Object.assign(document.createElement('canvas'), { width: steps * one, height: one * 2 });
     const on = canvas.getContext('2d')!;

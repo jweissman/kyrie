@@ -3285,6 +3285,7 @@
     "test/hall-late.test.ts": 1200,
     "test/gate-town.test.ts": 2800,
     "test/places-of-solids.test.ts": 2600,
-    "test/hall-joined-browser.test.ts": 340
+    "test/hall-joined-browser.test.ts": 340,
+    "test/hall-fork.test.ts": 1500
   }
 }

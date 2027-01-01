@@ -1,0 +1,120 @@
+import { describe, expect, test } from 'bun:test';
+import { Charms, type Charmed } from '../src/rules/charms';
+import { HallCast } from '../src/survival/hall-cast';
+import { HallClock } from '../src/survival/hall-clock';
+import { HallFight } from '../src/survival/hall-fight';
+import { HallLessons } from '../src/survival/hall-lessons';
+import { HallOffers } from '../src/survival/hall-offers';
+import { HallRun } from '../src/survival/hall-run';
+import { HallSpace } from '../src/survival/hall-space';
+import type { Body, Ground, Place, Receipt, SpellId, Standing } from '../src/survival/hall-types';
+import { HallRoom } from '../web/arenas/hall/hall-room';
+
+// One charm whole (OR-14338, OR-14340): fork, alone in each of the slots and grafted on a spell of each family that the
+// hall has a way for.
+const open: Ground = { stood: at => at, clear: () => true };
+let many = 0;
+const straw = (at: Place, more: Partial<Body> = {}): Body => {
+  const rat = HallCast.foe(many++, at);
+  return { ...rat, pace: 0, ...more, fighter: { ...rat.fighter, hp: 9000, maxHp: 9000 } };
+};
+const begun = (foes: readonly Body[], charmed: Charmed, spell?: SpellId): HallFight => {
+  const you = HallCast.you([0, 0]), first = HallCast.spells();
+  Object.assign(you.fighter, { hp: 9000, maxHp: 9000 });
+  const cast = Charms.cast('missile', charmed.grafts?.magic_missile);
+  const fight = new HallFight('one', open, you, { foes, signature: first.signature,
+    slots: spell === 'magic_missile' ? [{ ...first.slot, cast }] : [] });
+  fight.level = 5;
+  fight.slots.holds(spell ? [spell] : [], charmed);
+  return fight;
+};
+const played = (fight: HallFight, seconds: number): Receipt[] =>
+  Array.from({ length: seconds * HallClock.ticks }, () => fight.on([0, 0])).flat();
+const on = (spell: SpellId): Charmed => ({ grafts: { [spell]: ['fork'] } });
+const touched = (all: readonly Receipt[], ability: string): Set<string> =>
+  new Set(all.flatMap(r => r.kind === 'touches' && r.ability === ability ? [r.who] : []));
+
+describe('fork alone in a slot', () => {
+  test('in the area has likenesses run out, and foes go after them', () => {
+    const foes = [0, 1, 2, 3].map(n => straw([5, n - 1.5], { pace: 3 })), fight = begun(foes, { slots: { area: 'fork' } });
+    played(fight, 1);
+    expect(fight.slots.likenesses.map(l => l.as)).toEqual(['likeness', 'likeness']);
+    const to = foes.map(f => f.to);
+    expect(to.filter(t => t && t !== 'stays').length).toBeGreaterThan(0);
+  });
+  test('in the aura gives mirror images, which take blows, to whoever has it', () => {
+    const fight = begun([straw([0.8, 0], { pace: 5 })], { slots: { aura: 'fork' } });
+    played(fight, 0.1);
+    const { images } = fight.slots;
+    expect(images).toBeGreaterThan(0);
+    played(fight, 6);
+    expect(fight.slots.images).toBeLessThan(images);
+  });
+  test('as a reaction shares a blow with whoever stands nearest, and is nothing until there is a blow', () => {
+    const far = straw([3, 0]), fight = begun([far], { slots: { reaction: 'fork' } });
+    expect(played(fight, 3).filter(r => r.kind === 'shared')).toEqual([]);
+    const near = straw([0.8, 0], { pace: 5 }), both = begun([near, straw([0, 2])], { slots: { reaction: 'fork' } });
+    expect(played(both, 6).filter(r => r.kind === 'shared').length).toBeGreaterThan(0);
+  });
+  test('in the signature has two cast for a while, and then one', () => {
+    const fight = begun([straw([5, 0]), straw([-5, 0])], { slots: { signature: 'fork' } }, 'magic_missile');
+    fight.on([0, 0], { signs: [5, 0] });
+    for (let i = 0; i < 30; i++) { fight.on([0.1 * i, 0]); }
+    expect(fight.slots.doubles.map(d => d.at)).toEqual([[0, 0]]);
+    const from = Array.from({ length: 30 }, () => fight.on([3, 0])).flat()
+      .flatMap(r => r.kind === 'looses' ? [HallSpace.far(r.at, [0, 0]) < 1] : []);
+    expect(new Set(from)).toEqual(new Set([true, false]));
+    played(fight, 6);
+    expect(fight.slots.doubles).toEqual([]);
+  });
+});
+
+describe('fork on a spell', () => {
+  test('has a missile part in two where it strikes, each with half of its force', () => {
+    const fight = begun([straw([4, 0]), straw([5, 2]), straw([5, -2])], on('magic_missile'), 'magic_missile');
+    const all = played(fight, 1), parted = all.filter(r => r.kind === 'looses' && r.from);
+    expect(parted.length).toBeGreaterThanOrEqual(2);
+    expect(Charms.next(Charms.cast('missile', ['fork']).on, 1)).toMatchObject({ many: 2, force: 0.5, on: [] });
+  });
+  test('has flames go out behind one too, and a second shield stand there', () => {
+    const before = straw([2, 0]), behind = straw([-2, 0]), fire = begun([before, behind], on('burning_hands'), 'burning_hands');
+    expect(touched(played(fire, 1), 'burning_hands').size).toBe(2);
+    const { slots } = begun([], on('force_shield'), 'force_shield');
+    expect([slots.turns(straw([2, 0])), slots.turns(straw([-2, 0])), slots.panes.length]).toEqual([true, true, 2]);
+  });
+  test('has a ball of fire part where it strikes, and a fireball go to two crowds', () => {
+    const roll = begun([straw([3, 0]), straw([5, 2]), straw([5, -2])], on('flaming_sphere'), 'flaming_sphere');
+    let most = 0;
+    for (let i = 0; i < 90; i++) { roll.on([0, 0]); most = Math.max(most, roll.slots.balls.length); }
+    expect(most).toBe(2);
+    const crowds = [7, 7.5, 8, 8.5].flatMap(x => [straw([x, 0]), straw([-x, 0])]);
+    const thrown = played(begun(crowds, on('fireball'), 'fireball'), 2).filter(r => r.kind === 'hurls');
+    expect(thrown.map(h => Math.sign(h.to[0])).sort()).toEqual([-1, 1]);
+  });
+  test('grows no more for being there twice than a bound', () => {
+    const fight = begun(Array.from({ length: 40 }, (_, n) => straw([4 + n % 5, n % 8 - 4])),
+      { grafts: { magic_missile: ['fork', 'fork'] } }, 'magic_missile');
+    const all = played(fight, 5);
+    expect(all.filter(r => r.kind === 'looses').length).toBeGreaterThan(50);
+    expect(fight.bolts.length).toBeLessThanOrEqual(120);
+  });
+});
+
+describe('a level of charms', () => {
+  test('offers one for every slot it does something in, in at most eight words each, and it stays there', () => {
+    const floor = HallRoom.room(), run = new HallRun('one', HallRoom.ground(floor), floor);
+    const own = run as unknown as { got: number; rises(): void; next: number };
+    const levels = (): void => { own.got = run.needs; own.rises(); };
+    levels();
+    const offers = run.offers!, told = HallLessons.told(offers), at = offers.slots!.findIndex(s => s.slot === 'aura');
+    expect(offers).toMatchObject({ spells: [], charm: 'fork' });
+    expect(offers.slots!.map(s => s.slot)).toEqual(['primary', 'area', 'aura', 'reaction', 'signature']);
+    for (const { says } of told) { expect(says.split(' ').length).toBeLessThanOrEqual(8); }
+    expect(own.next - run.fight.tick).toBe(HallOffers.apart);
+    run.on(floor.start, { takes: at });
+    expect(run.pack.creature.state.charms).toEqual({ slots: { aura: 'fork' }, grafts: {} });
+    run.on(floor.start);
+    const { images }: Standing = run.standing;
+    expect(images).toBeGreaterThan(0);
+  });
+});

@@ -3,12 +3,15 @@ import { HallClock } from '../../../src/survival/hall-clock';
 import type { Kept } from '../../../src/survival/hall-kept';
 import type { Hand, Place, Standing } from '../../../src/survival/hall-types';
 import type { Floor } from './hall-room';
-import type { Said, Told, Trod } from './hall-told';
+import type { Film, Said, Told, Trod } from './hall-told';
 
 // The worker as the page needs it: what is told to one, and what is heard of it.
 export interface Far { postMessage(told: Told): void; terminate?(): void;
   onmessage: ((e: MessageEvent<Said>) => void) | null; onerror?: ((e: ErrorEvent) => void) | null }
 export type Heard = Extract<Said, { receipts: unknown }>;
+
+// What a play asks of the rules, or of whatever stands in for them (HallReel).
+export type Runs = Pick<HallRules, 'you' | 'on' | 'taken' | 'does' | 'opens'>;
 
 // The page's end of the rules. It keeps their clock, of even ticks, by the time the frames take; sends where whoever
 // plays was at each; and holds what comes back until a frame asks for it. Nothing here is waited for.
@@ -47,9 +50,12 @@ export class HallRules {
   private said({ data }: MessageEvent<Said>): void {
     if ('ready' in data) { this.you = data.ready; return; }
     if (!this.you) { return; }
+    if ('film' in data) { this.filmed?.(data.film, data.n); return; }
     if ('pack' in data) { this.you = data.you; this.packed?.(data); return; }
     this.heard.push(data);
   }
+  // Who shows the film of one of the things that a level offers.
+  filmed?: (film: Film, n: number) => void;
   // What is asked of the things of whoever plays, or only to be shown them, while nobody goes anywhere; and who hears
   // how they are after it.
   packed?: (said: Extract<Said, { pack: unknown }>) => void;

@@ -86,9 +86,12 @@ export class Shots {
     return [...fighters.slice(at + 1), ...fighters.slice(0, Math.max(0, at))]
       .filter(f => f.hp > 0 && foes.has(f) && Targeting.reaches(actor, f));
   }
-  static half(effect: Effect): Effect {
+  static half(effect: Effect): Effect { return this.part(effect, 2); }
+  // What does so many times less harm, and the same else. least: that it does some, however small it is.
+  static part(effect: Effect, less: number, least = 0): Effect {
     if (effect.kind !== 'damage' && effect.kind !== 'drain') { return effect; }
-    return { ...effect, amount: { kind: 'deem', expression: `floor((${Amounts.text(effect.amount)}) / 2)` } };
+    const some = `floor((${Amounts.text(effect.amount)}) / ${less})`;
+    return { ...effect, amount: { kind: 'deem', expression: least ? `max(${least}, ${some})` : some } };
   }
   private static readonly thrown = { kind: 'shift', destination: 'rear', target: 'creature', group: { limit: 1 } } as const;
   private static throws(actor: Fighter, target: Fighter, context: EffectContext): void {

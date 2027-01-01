@@ -61,12 +61,13 @@ export class HallRules {
     if (!act) { throw new Error(`There is no ${ability} in the rules`); }
     return act;
   }
-  // The same with half the harm, as it is once it has leapt (Shots.half).
-  halved(ability: string): ArenaAbility {
-    const act = this.act(ability);
-    return this.halves[ability] ??= { ...act, effects: act.effects.map(e => Shots.half(e)) };
+  // The same with so much of its force (Cast.force), and a point of harm at the least.
+  weaker(ability: string, force: number): ArenaAbility {
+    const act = this.act(ability), less = Math.round(1 / force);
+    if (less <= 1) { return act; }
+    return this.parts[`${ability}/${less}`] ??= { ...act, effects: act.effects.map(e => Shots.part(e, less, 1)) };
   }
-  private readonly halves: Record<string, ArenaAbility> = {};
+  private readonly parts: Record<string, ArenaAbility> = {};
   // Something drunk, or used in any other way, by whoever has it.
   drinks(actor: Fighter, what: ArenaAbility, when: number): void {
     const key = `${actor.id}:drinks:${when}`;
@@ -74,8 +75,9 @@ export class HallRules {
   }
   // What a spell does to one whom the hall has found in it, cast at a level: each of its effects in turn, as the rules
   // have it of whoever is in a cloud (SpellAreas).
-  falls(actor: Fighter, ability: string, on: Fighter, { when, level }: { when: string; level: number }): void {
-    const act = this.act(ability);
+  falls(actor: Fighter, ability: string, on: Fighter, { when, level, force = 1 }: { when: string; level: number;
+    force?: number }): void {
+    const act = this.weaker(ability, force);
     for (const effect of act.effects) { this.effect(actor, effect, on, { when: `${ability}:${when}`, level, of: act }); }
   }
   // What a web does to whoever is in it as it burns.

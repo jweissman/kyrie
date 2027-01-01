@@ -1,3 +1,4 @@
+import { Charms } from '../rules/charms';
 import { HallClock } from './hall-clock';
 import { HallSignature } from './hall-signature';
 import { HallSpace } from './hall-space';
@@ -5,7 +6,8 @@ import type { Body, Bolt, Ground, Happening, Place, Signature, Slot } from './ha
 
 // What the shots ask of the fight: whoever plays, and whether they can do anything; the foes there are now; to be told;
 // and to have the rules settle a bolt that has come to somebody.
-interface Fight { player: Body; able(): boolean; foes(): readonly Body[]; say(what: Happening): void;
+interface Fight { player: Body; able(): boolean; casters(): readonly Place[]; foes(): readonly Body[];
+  say(what: Happening): void;
   lands(bolt: Bolt, foe: Body): void; flings(near: number, back: number): void }
 
 // The spells of whoever plays (DR-683): those that go off by themselves, at the nearest foe that is seen and is in
@@ -24,13 +26,15 @@ export class HallShots {
     private readonly signature?: Signature) { this.ready = slots.map(() => 0); }
   // Each slot that is ready goes off, if there is anybody to go off at. It waits for somebody, and is not wasted.
   casts(tick: number): void {
-    const { at } = this.fight.player;
     if (!this.fight.able()) { return; }
     for (const [n, slot] of this.slots.entries()) {
-      const foes = tick >= this.ready[n]! ? this.aimed(at, slot) : [];
-      if (!foes.length) { continue; }
+      if (tick < this.ready[n]!) { continue; }
+      const all = this.fight.casters().map(at => ({ at, foes: this.aimed(at, slot) }));
+      if (!all.some(a => a.foes.length)) { continue; }
       this.ready[n] = tick + Math.round(slot.every * HallClock.ticks);
-      for (const foe of foes) { this.looses(slot, { to: foe.fighter.id, left: slot.reach * HallShots.after }); }
+      for (const { at, foes } of all) {
+        for (const foe of foes) { this.looses(slot, { at, to: foe.fighter.id, left: slot.reach * HallShots.after }); }
+      }
     }
   }
   // The nearest, as many as it goes off at; and first those that nothing is on its way to yet.
@@ -47,40 +51,50 @@ export class HallShots {
   }
   // The signature, toward a place: its bolts spread to either side of that, or all round, and each goes straight on;
   // and whoever is at hand is thrown back.
-  signed([x, y]: Place): void {
+  signed([x, y]: Place): boolean {
     const { signature, fight: { player: { at } } } = this;
-    if (!signature || !this.fight.able()) { return; }
+    if (!signature || !this.fight.able()) { return false; }
     const { many, spread, reach, back = 0 } = signature, gaps = spread < 6.28 ? many - 1 : many;
     const aim = Math.atan2(y - at[1], x - at[0]);
     this.fight.say({ kind: 'signs', at });
     this.fight.flings(HallSignature.near, back);
     for (let i = 0; i < many; i++) {
       const turn = aim + spread * (many > 1 ? i / gaps - 0.5 : 0);
-      this.looses(signature, { toward: [Math.cos(turn), Math.sin(turn)], left: reach });
+      this.looses(signature, { at, toward: [Math.cos(turn), Math.sin(turn)], left: reach });
     }
+    return true;
   }
-  private looses({ ability, pace, through, back, times, wide }: Slot,
-    where: Pick<Bolt, 'to' | 'toward' | 'left'>): void {
-    const { player: { at, fighter: { shots } } } = this.fight, charm = shots?.[ability];
-    this.sends({ ability, at, pace: pace / HallClock.ticks, ...where, times, wide,
+  // What is grafted on a spell, and the charm in the socket of its slot, which springs on to so many others.
+  private looses({ ability, pace, through, back, times, wide, cast }: Slot,
+    where: Pick<Bolt, 'at' | 'to' | 'toward' | 'left'>): void {
+    const { player: { fighter: { shots } } } = this.fight, charm = shots?.[ability], springs = charm?.springs;
+    this.sends({ ability, pace: pace / HallClock.ticks, ...where, times, wide,
       back: HallShots.sum(back, charm?.back), through: HallShots.sum(through, charm?.through),
-      springs: charm?.springs });
+      on: [...cast?.on ?? [], ...springs ? [{ does: 'springs' as const, many: springs }] : []], force: cast?.force });
   }
   private static sum(a = 0, b = 0): number | undefined { return a + b || undefined; }
   private sends(bolt: Omit<Bolt, 'id'>, from?: Body): void {
-    const id = ++this.many, { ability, at, to, toward } = bolt;
+    if (this.bolts.length >= HallShots.most) { return; }
+    const id = ++this.many, { ability, at, to, toward } = bolt, { at: own, fighter } = this.fight.player;
     this.bolts.push({ ...bolt, id });
-    this.fight.say({ kind: 'looses', bolt: id, ability, by: this.fight.player.fighter.id, at,
+    this.fight.say({ kind: 'looses', bolt: id, ability, by: from || at === own ? fighter.id : 'double', at,
       ...to === undefined ? { toward } : { to }, ...from && { from: from.fighter.id } });
   }
-  // What a charm has one do that has harmed somebody (Shots): it leaps to so many of the nearest others, each leap with
-  // half the harm; and one that went after somebody goes on, straight, through as many more as it can.
+  // The most that are in the air at once.
+  private static readonly most = 120;
+  // What one that has come to somebody does next (Charms.next): it goes on to so many of the nearest others, each with
+  // less force, and where there are not so many others it flies aside of its way; and one that went after somebody goes
+  // on, straight, through as many more as it can.
   private goesOn({ id: _, met = [], ...bolt }: Bolt, foe: Body, way: Place): void {
     const { beyond, leaps, wide } = HallShots.on, met_ = [...met, foe.fighter.id];
-    const on = { ...bolt, at: foe.at, met: met_, springs: undefined };
-    for (const next of this.others(foe, met_, bolt.springs ?? 0)) {
-      this.sends({ ...on, through: undefined, half: true, toward: undefined, to: next.fighter.id, left: leaps * 1.5 },
-        foe);
+    const next = Charms.next(bolt.on ?? [], bolt.force ?? 1), on = { ...bolt, at: foe.at, met: met_, on: [] };
+    const others = next ? this.others(foe, met_, next.many) : [];
+    for (let n = 0; next && n < next.many; n++) {
+      const other = others[n], goes = { ...on, through: undefined, on: next.on, force: next.force, left: leaps * 1.5 };
+      if (other) { this.sends({ ...goes, toward: undefined, to: other.fighter.id }, foe); continue; }
+      if (next.does === 'springs') { break; }
+      const turn = Math.atan2(way[1], way[0]) + (n - (next.many - 1) / 2) * 1.2;
+      this.sends({ ...goes, to: undefined, toward: [Math.cos(turn), Math.sin(turn)], left: leaps }, foe);
     }
     if (bolt.through && bolt.to) {
       this.sends({ ...on, to: undefined, toward: way, left: beyond, wide, through: bolt.through - 1 || undefined },
@@ -143,7 +157,7 @@ export class HallShots {
       if (!bolt.through) { this.lands(bolt, foe); this.goesOn(bolt, foe, [x, y]); return; }
       bolt.through--;
       this.goesOn({ ...bolt, through: undefined }, foe, [x, y]);
-      bolt.springs = undefined;
+      bolt.on = [];
       (bolt.met ??= []).push(foe.fighter.id);
       this.fight.say({ kind: 'passes', bolt: bolt.id, on: foe.fighter.id, at: foe.at });
       this.fight.lands(bolt, foe);

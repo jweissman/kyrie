@@ -2,13 +2,14 @@
 import { Kyrie } from '../../../src/Kyrie';
 import { CombatPresenter } from '../../../src/presentation/combat-presenter';
 import { PackTelling, type PackAsked } from '../../../src/presentation/pack-told';
+import { HallFilm } from '../../../src/survival/hall-film';
 import { HallRun } from '../../../src/survival/hall-run';
 import { HallNames } from '../../../src/survival/hall-names';
-import type { Happening, Receipt } from '../../../src/survival/hall-types';
+import type { Body, Happening, Receipt } from '../../../src/survival/hall-types';
 import { WorkerAbilities } from '../../engine/worker-abilities';
 import { HallRats } from './hall-rats';
 import { HallRoom, type Floor } from './hall-room';
-import type { Said, Told } from './hall-told';
+import type { Film, Said, Told } from './hall-told';
 
 // The rules of the hall, in a worker of their own (OR-14202): told where whoever plays has been, it says what came of
 // it. The page never waits for it: until it is ready they walk, and nothing goes off.
@@ -28,9 +29,26 @@ class HallWorker {
     const { run } = HallWorker;
     if (!run) { return; }
     if ('pack' in data) { HallWorker.packed(run, data.pack); return; }
-    const receipts = data.trod.flatMap(({ at, ...hand }) => run.on(at, hand)), rats = HallWorker.rats(run);
+    const receipts = data.trod.flatMap(({ at, ...hand }) => run.on(at, hand)), rats = HallWorker.rats(run.fight);
     const found = receipts.flatMap(r => HallWorker.says(r) ?? []);
     HallWorker.say({ receipts, you: run.standing, rats, ...found.length && { found } }, [rats.buffer]);
+    if (run.offers && receipts.some(r => r.kind === 'level')) { HallWorker.films(run); }
+  }
+  // What each thing that is offered would do, acted while the run stands still for the choice: one after another, and
+  // no more of them once one has been taken, so that the run never waits for what nobody will see.
+  private static films(run: HallRun, { offers, level, grafts }: Pick<HallRun, 'offers' | 'level' | 'grafts'> = run,
+    n = 0): void {
+    const film = offers && run === this.run && run.offers === offers
+      ? HallFilm.of(offers, { level, grafts, start: this.floor.start }, n) : undefined;
+    if (!film) { return; }
+    this.say({ film: this.filmed(film), n });
+    setTimeout(() => { this.films(run, { offers, level, grafts }, n + 1); });
+  }
+  private static filmed(film: HallFilm): Film {
+    return { across: film.across, all: Array.from({ length: film.lasts }, () => {
+      const receipts = film.on();
+      return { receipts, you: film.standing, rats: this.rats(film), at: film.at };
+    }) };
   }
   // What there is to say of a thing: of one that is found, and of one that is broken by a blow.
   private static says(r: Receipt): string | undefined {
@@ -50,7 +68,7 @@ class HallWorker {
     run.dressed();
     this.say({ pack: telling!.told, you: run.standing, ...not && { not } });
   }
-  private static rats({ fight: { foes } }: HallRun): Float32Array<ArrayBuffer> {
+  private static rats({ foes }: { foes: readonly Body[] }): Float32Array<ArrayBuffer> {
     return Float32Array.from(foes.flatMap(foe => HallRats.telling(foe)));
   }
   // Another is begun first for a few seconds and thrown away, so that the first bolt of this one is not the slowest.
@@ -60,12 +78,13 @@ class HallWorker {
     if (!this.run) {
       const first = this.opened('first');
       for (let i = 0; i < 120; i++) { first.on(start, i === 60 ? { strikes: true, signs: [start[0], 0] } : {}); }
+      HallFilm.of({ spells: ['burning_hands'] }, { level: 2, start }, 0)!.on();
     }
     this.run = this.opened(key);
     this.telling = new PackTelling(this.run.pack);
     const receipts = from && this.run.resumes(from);
     this.say({ ready: this.run.standing });
-    if (receipts) { this.say({ receipts, you: this.run.standing, rats: this.rats(this.run) }); }
+    if (receipts) { this.say({ receipts, you: this.run.standing, rats: this.rats(this.run.fight) }); }
   }
   static start(): void {
     WorkerAbilities.given();

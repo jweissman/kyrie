@@ -17,7 +17,7 @@ export class HallNews {
     }
     for (const r of receipts) {
       if (r.kind === 'lies') { this.add(now, r.of); }
-      if (r.kind === 'level' && r.spells.length) { this.add(now, `level ${r.level}`); }
+      if (r.kind === 'level' && r.offers) { this.add(now, `level ${r.level}`); }
     }
   }
   private static kind({ kind, great, fighter }: Body): string { return kind ?? (great ? 'dire rat' : fighter.id.split('-')[0]!); }

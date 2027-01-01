@@ -5,6 +5,7 @@ import type { Creature } from '../creature';
 import { ItemCatalog } from '../item-catalog';
 import { Advancement } from '../rules/advancement';
 import { Burden } from '../rules/burden';
+import { slotNames, type Charmed, type CharmName, type SlotName } from '../rules/charms';
 import { HallCast } from './hall-cast';
 import { HallLessons } from './hall-lessons';
 import { HallNames } from './hall-names';
@@ -58,12 +59,32 @@ export class HallSelf {
     const all = Advancement.learnable(creature), full = sockets.every(s => s.spell);
     return (full ? HallLessons.late : HallLessons.ids).filter(id => all.includes(id));
   }
+  // Into the slot that its family is for, or else the next that has neither a spell nor a charm (DR-727).
   learns(spell: SpellId): void {
+    const { spells, charms: { slots = {} } } = this, own = HallSelf.slot(spell);
+    const free = [own, 'area', 'aura', 'reaction'] as const, at = free.find(s => !spells[s] && !slots[s]) ?? 'reaction';
     this.changes(creature => { Advancement.learn(creature, spell); });
-    const { sockets } = this.pack, free = sockets.findIndex(s => !s.spell);
-    const not = this.pack.stands(spell, free < 0 ? sockets.length - 1 : free);
+    const not = this.pack.stands(spell, slotNames.indexOf(at));
     if (not) { throw new Error(not); }
     this.reads();
+  }
+  private static slot(spell: SpellId): SlotName {
+    const family = HallLessons.family(spell);
+    return family === 'ward' ? 'reaction' : family === 'servant' || family === 'change' ? 'aura' : 'area';
+  }
+  // The spell that stands in each slot; the signature is the missile's, all at once, and none stands there.
+  get spells(): Partial<Record<SlotName, SpellId>> {
+    return Object.fromEntries(this.pack.sockets.flatMap(({ spell }, n) => spell ? [[slotNames[n]!, spell]] : []));
+  }
+  get charms(): Charmed { return this.pack.creature.state.charms ?? {}; }
+  // A charm goes to a slot: on the spell that stands there, for good, or alone.
+  charmed(charm: CharmName, slot: SlotName): void {
+    const spell = this.spells[slot];
+    this.changes(({ state }) => {
+      const { slots = {}, grafts = {} } = state.charms ?? {};
+      state.charms = spell ? { slots, grafts: { ...grafts, [spell]: [...grafts[spell] ?? [], charm] } }
+        : { slots: { ...slots, [slot]: charm }, grafts };
+    });
   }
   has(of: string): boolean { return this.pack.things.some(i => i.definition === of); }
   // A thing that was found, into the pack by the game's own acts; and put to use, where it is the better of two or the

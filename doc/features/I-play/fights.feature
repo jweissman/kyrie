@@ -2566,7 +2566,7 @@ Feature: Fights that cost
     Spec: test/hall-self.test.ts
     Test: what is found and not put on is counted for the page, and nothing that they came with
     Spec: test/hall-self.test.ts
-    Test: a spell that is learned stands in the first place that is free, goes off there, and is over once it is put out
+    Test: a spell that is learned stands in the slot its family is for, goes off there, and is over once it is put out
     Status: closed (1 Jan, hall-pack-25-0101): src/survival/hall-pack, web/arenas/pack, web/arenas/hall/hall-carried; played by hand in
       test/hall-browser and test/pack-browser. Nothing lies in the hall to be found yet, so that the line is not seen there
 
@@ -2601,7 +2601,7 @@ Feature: Fights that cost
     Test: a potion lies there for one who is whole, and is drunk by one who has been hurt
     Spec: test/hall-run.test.ts
     In: a run in the hall
-    Test: at a level the books have a mage learn a spell, and all stands still until one is chosen
+    Test: at a level a charm is to be had, and then a spell of the books, and all stands still until one is chosen
     Status: closed (1 Jan, hall-27-0101, hall-runs-0101): src/survival/hall-things, hall-self and hall-lessons, drawn by web/arenas/hall/hall-found
 
   @OR-14330 @P1
