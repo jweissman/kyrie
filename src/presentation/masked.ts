@@ -23,6 +23,10 @@ export class Masked {
         .filter(u => u.called !== u.name).sort((a, b) => b.name.length - a.name.length);
     });
   }
+  // What the company calls them, said short, where it is not their name.
+  static called({ world }: { world: World }, id: string): string | undefined {
+    return this.unnamed(world).find(u => u.id === id)?.called.split(/,\s/)[0];
+  }
   private static readonly kept = new WorldMemo<readonly Unnamed[]>(true);
   // A choice's words, each name the company does not know said as it is known; but a name that what the choice is
   // done to or with has come to be called by is left as it is, though another of that name is still unknown (two

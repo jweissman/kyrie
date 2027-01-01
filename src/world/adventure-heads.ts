@@ -33,9 +33,10 @@ export class AdventureHeads {
   // What a head begins from, and what it takes in besides where they name it: what is declared, never what is done.
   private static readonly words =
     /^(Entity|Relation|Measure|Query|Kind|Item|Thing|Species|Place|Passage|Discovery|Person)\s+(\w+)/;
-  // A script's declaration lowered as values (SceneLowering: DeclaredLines.mark), by its field and id.
+  // A script's declaration lowered as values (SceneLowering: DeclaredLines.mark), by its field and id; a flag of its
+  // front matter by its name, which a way of the script's may be open by.
   private static readonly values =
-    /^\{"field":\{"field":"(person|thing|place|passage|item|entity)","value":\{"id":"(\w+)"/;
+    /^\{"field":\{"field":"(person|thing|place|passage|item|entity|relation)","value":\{"(?:id|name)":"(\w+)"/;
   private static value(c: string): string | undefined {
     return c.startsWith(DeclaredLines.mark) ? c.slice(DeclaredLines.mark.length) : undefined;
   }
