@@ -52,8 +52,7 @@ export class MillWalk {
     noon: c => !this.word(c) && !this.holds(c, 'captured', this.id('captain'), 'party') ? 'any hour'
       : this.number(c, 'day') > 1 || this.number(c, 'hour') >= 12 ? 'noon' : 'morning' };
   private static readonly mill: Record<string, Read> = {
-    aled: c => this.holds(c, 'travelsWith', this.id('miller'), 'party') ? 'Aled along'
-      : `Aled at ${this.at(c, this.id('miller'))}${this.holds(c, 'freedBy', this.id('miller'), 'party') ? ', free' : ''}`,
+    aled: c => this.aled(c),
     wenna: c => this.state(c, 'pengrate'), word: c => this.word(c) ? 'on his word' : 'on no word',
     bell: c => this.state(c, 'bellrope') === 'bellrope rung' ? 'bell rung' : 'bell quiet',
     // What he has asked and waits on, there before the company: who holds the light, or whether it is a bargain.
@@ -65,8 +64,17 @@ export class MillWalk {
     // His step on its way down, and the company lying behind the shaft from it.
     heard: c => this.holds(c, 'witnessed', 'party', this.id('tread')) ? 'his step heard'
       : this.holds(c, 'unseen', 'party', this.id('captain')) ? 'hidden' : 'in the open' };
+  // Parted with (an act of its own since OR-13997), he stays where he was left, and the mill reads of it only whether
+  // he is along, or stands in his yard: by each room he was left in, its states had been over four times as many, and
+  // the walk as long (OR-14251; test/mill-parted).
+  private static aled(c: Campaign): string {
+    const at = this.at(c, this.id('miller'));
+    if (this.holds(c, 'travelsWith', this.id('miller'), 'party')) { return 'Aled along'; }
+    if (!this.holds(c, 'freedBy', this.id('miller'), 'party')) { return `Aled at ${at}`; }
+    return at === 'yard' || at === 'nowhere' ? `Aled at ${at}, free` : 'Aled left behind';
+  }
   private static readonly hours = /^(wait_hour\(|oubliette__(sit_in_the_straw|lie_still))/;
-  private static key(c: Campaign): string {
+  static key(c: Campaign): string {
     const loose = this.caged['cage']!(c) === 'loose', gone = this.ways['morrow']!(c) === 'Morrow gone';
     return [this.ways, ...gone ? [] : [this.caged], ...gone || !loose ? [] : [this.mill]]
       .flatMap(of => Object.values(of).map(read => read(c))).join(', ');
