@@ -41,11 +41,11 @@ Module came_after "Somebody came after you" {
     On success { Assert borne(actor). Assert gone(boy). Retract at(boy, home). Retract at(actor, site). Assert at(actor, floor). }
   }
   Topic goes_on with boy "Leave {boy} a light, and go on" answering asks when true {
-    Says "You light the lantern that he brought, and set it where he can see the stone man's face. 'Go on,' he says. 'It is better with the light.'".
+    Says "You light the lantern that he brought, and set it where he can see the stone man's face. 'It is better with the light,' he says.".
     On discuss { Assert lit(actor). Retract at(boy, home). }
   }
   // Nobody is held there: a company that goes by has let him die alone, or with a light, and finds him so.
-  Observe looking at home as fixture when lit(party) and not gone(boy) "{boy} is looking at the light. He does not look round.".
+  Observe looking at home as fixture when lit(party) and not gone(boy) "{boy} is looking at the light, and does not look round.".
   Rule light_out when lit(party) and not gone(boy) and not at(party, home) { Assert gone(boy). }
   Rule left_alone when knows(party, found) and at(boy, home) and not at(party, home) says "Behind you {boy} says something, and you are too far off to hear what it was." { Retract at(boy, home). Assert gone(boy). Assert alone(party). }
   Rule dated when gone(boy) and goneAt(boy) == 0 { Set goneAt(boy) to watch(clock). }
