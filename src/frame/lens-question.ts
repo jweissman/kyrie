@@ -86,7 +86,8 @@ export class LensQuestion {
     }
     // Leave it for now takes a place of the four where it stands (rule 2: everything counted; OR-9020: the census over
     // every page of a lens found a thing focused beside the place's kept rows drawn five).
-    const room = LensDrawn.per - (view.leave && back ? 1 : 0), kept = this.fit(at.kept, room, view.rows.length);
+    const room = LensDrawn.per - (view.leave && back ? 1 : 0);
+    const kept = this.fit(at.kept, room, view.rows.length, !!focused.length);
     const pages = Paging.of(view.rows, room, 0, { lead: kept.length }).pages;
     const thing = focused[0]?.startsWith('thing:') ? focused[0].slice('thing:'.length) : undefined;
     for (let page = 0; page < pages; page++) {
@@ -117,9 +118,11 @@ export class LensQuestion {
   // The kept rows a page of the room has place for beside the turn of its pages (rule 2: everything counted): all where
   // the lens's own rows fit beside them, else one fewer than the room, the last kept (the way out, LensKept) among
   // them. Three kept with Leave it for now and More… had drawn five in the pit (one-menu census, s4's mage; OR-10270).
-  private static fit(kept: Choice[], room: number, rows: number): Choice[] {
-    if (kept.length + rows <= room || kept.length < room) { return kept; }
-    const n = Math.max(0, room - 1);
+  // opened: a thing focused is what was asked for, and is shown: what is kept has the room it leaves, and is on the
+  // page it is left for. Two ways kept beside Leave it and More… had been all there was of three stamps (OR-14236).
+  private static fit(kept: Choice[], room: number, rows: number, opened: boolean): Choice[] {
+    if (kept.length + rows <= room || (!opened && kept.length < room)) { return kept; }
+    const n = Math.max(0, opened ? room - rows : room - 1);
     return n ? [...kept.slice(0, n - 1), kept.at(-1)!] : [];
   }
   // An act of the lens as a row of its question: by its choice, its words and its command.
