@@ -18,12 +18,13 @@ export class ArenaFrames {
     if (this.told.hidden || when - this.since < 500) { return; }
     this.since = when;
     this.gaps = this.gaps.filter(g => when - g.when < ArenaFrames.long);
-    const { late, longest } = ArenaFrames.late(this.gaps.map(g => g.gap));
-    this.told.textContent = `${late} of ${this.gaps.length} frames late, the longest ${longest} ms; ${by()}`;
+    const { late, longest, rate } = ArenaFrames.late(this.gaps.map(g => g.gap));
+    this.told.textContent = `${rate} a second; ${late} of ${this.gaps.length} frames late, the longest ${longest} ms; ${by()}`;
   }
   // Late is more than half as long again as the usual gap between two.
-  static late(gaps: readonly number[]): { late: number; longest: number } {
+  static late(gaps: readonly number[]): { late: number; longest: number; rate: number } {
     const usual = [...gaps].sort((a, b) => a - b)[gaps.length >> 1] ?? 0;
-    return { late: gaps.filter(g => g > usual * 1.5).length, longest: Math.round(gaps.reduce((a, b) => Math.max(a, b), 0)) };
+    const longest = Math.round(gaps.reduce((a, b) => Math.max(a, b), 0));
+    return { late: gaps.filter(g => g > usual * 1.5).length, longest, rate: usual ? Math.round(1000 / usual) : 0 };
   }
 }

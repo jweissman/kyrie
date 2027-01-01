@@ -62,7 +62,8 @@ export class ArenaView {
   }
   // Made ready for the painter there is, and then put in the place of what was shown.
   private async set(play: ArenaPlay): Promise<void> {
-    const { painters: { now: painter }, lens } = this, how = { ceiling: ArenaView.ceiling(), painter, wake: this.wake.bind(this) };
+    const { painters: { now: painter }, lens } = this;
+    const how = { ceiling: ArenaView.ceiling(), painter, wake: this.wake.bind(this) };
     const next = { tiles: new ArenaTiles(play.arena, how), over: new ArenaOver(play.arena, how),
       standing: new ArenaStanding(play, lens, painter, how.wake) };
     await Promise.all([next.tiles.ready(), next.over.ready()]);

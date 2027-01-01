@@ -1,7 +1,7 @@
 import type { ArenaPainter, Frame } from './arena-painter';
 
-// Whoever can draw an arena, the best first, and one of them drawing it. One that cannot be had is passed over, as where
-// there is no WebGL; and one that fails as it draws is done without from then on. The last of them always can.
+// Whoever can draw an arena, the best first, and one of them drawing it. One that cannot be had is passed over, as
+// where there is no WebGL; and one that fails as it draws is done without from then on. The last of them always can.
 export class ArenaPainters {
   now: ArenaPainter;
   // taken: told of each painter as it takes the floor up, and again of the next.

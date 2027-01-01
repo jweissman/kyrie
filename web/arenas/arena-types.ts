@@ -26,8 +26,8 @@ export interface Fire { name: string; kind: string; at: Point; wide: number; hig
 export interface Pool { name: string; at: readonly Point[]; seen: readonly Point[]; deep: number }
 // What a thing holds: whole sentences, in their order; and the books whose spines can be read.
 export interface Held { title: string; says: readonly string[]; books?: readonly { title: string; note?: string }[] }
-// A crystal that makes whoever takes it somebody (DR-691). name: as it is pointed at. of: the class it is for; cut: which
-// of the pictures it is (gem- and this, among the kinds); reach: how far its foot goes from its middle.
+// A crystal that makes whoever takes it somebody (DR-691). name: as it is pointed at. of: the class it is for; cut:
+// which of the pictures it is (gem- and this, among the kinds); reach: how far its foot goes from its middle.
 export interface Crystal { name: string; of: string; cut: string; at: Point; reach: number }
 // What hangs over the floor: the floor that is beneath it, by its line; and its layers, the lowest first, each in the
 // tiles that have anything on them.

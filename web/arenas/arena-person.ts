@@ -1,12 +1,12 @@
 import type { Figures } from './arena-blows';
 import type { Look } from './arena-figure';
 
-// What the rules say of each who may be met or be there, by name: their figures; and of a class, what is held by it, and
-// what it brings, in a line (scripts/arenas/arena-rules.ts). A class that is not among them cannot be played yet.
+// What the rules say of each who may be met or be there, by name: their figures; and of a class, what is held by it,
+// and what it brings, in a line (scripts/arenas/arena-rules.ts). A class that is not among them cannot be played yet.
 export type Rules = Readonly<Record<string, Figures & { holds?: Look['holds']; says?: string }>>;
 
-// Whoever walks about the arenas: nobody in particular at first, and then of the class whose crystal they took (DR-691).
-// They go from one arena to another as they are, hurt or whole.
+// Whoever walks about the arenas: nobody in particular at first, and then of the class whose crystal they took
+// (DR-691). They go from one arena to another as they are, hurt or whole.
 export class ArenaPerson {
   static readonly nobody: Figures = { hp: 4, ac: 10, hit: 0, die: 4, plus: 0 };
   // How each class is dressed, by the colours that differ from a commoner's.
