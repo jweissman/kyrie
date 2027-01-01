@@ -86,17 +86,26 @@ export class ArenaTiles {
   private async fetched({ at }: Tile): Promise<void> {
     this.coming.add(at);
     try {
-      const image = new Image();
-      image.src = `made/${this.path}/${at}.webp`;
-      await image.decode();
-      const made = this.how.painter.bitmaps ? await createImageBitmap(image, { premultiplyAlpha: 'premultiply' }) : image;
-      if (!this.over) { this.come.push({ at, image: made }); }
+      const image = await this.picture(`made/${this.path}/${at}.webp`);
+      if (!this.over) { this.come.push({ at, image }); }
     } catch {
       // One that does not come leaves the size below it in view, and is asked for twice more.
       this.failed.set(at, (this.failed.get(at) ?? 0) + 1);
     }
     this.coming.delete(at);
     if (!this.over) { this.ask(); this.how.wake(); }
+  }
+  // A bitmap is made of the file itself, out of the page's way: made of an image, it is the page that copies it.
+  private async picture(from: string): Promise<HTMLImageElement | ImageBitmap> {
+    if (this.how.painter.bitmaps) {
+      const file = await fetch(from);
+      if (!file.ok) { throw new Error(`There is no ${from}.`); }
+      return createImageBitmap(await file.blob(), { premultiplyAlpha: 'premultiply' });
+    }
+    const image = new Image();
+    image.src = from;
+    await image.decode();
+    return image;
   }
   private took(now: number, most = ArenaTiles.taken): void {
     const { tile, over } = this.arena.picture, long = tile + 2 * over;
