@@ -11,7 +11,7 @@ Each asks for another way to stand and to move; that is the test of it.
 | **Many of oneself** | Mirror Image; fork in the aura, the area and the signature | Through the midst of them, leaving likenesses behind | Doubles that cast | So thick a crowd that the images are gone at once | One changes places with a likeness when one is struck |
 | **Webs, and what is thrown into them** | Web, Grease, Gust of Wind; return, widen | Round and round, drawing them after one over ground laid before | Falls, and throws into webs, walls and one another | The beginning, and foes who throw from far off | No web frays while one keeps moving |
 | **The line** | Lightning Bolt, Shocking Grasp, Chain Lightning; chain, delay | Runs until they are in a file, then turns and stands | One stroke through all of them | Foes from both sides at once | Nothing goes off by itself: all of it is held for the one stroke |
-| **The fallen** | Animate Dead, Chill Touch, Vampiric Touch; a foe fallen as the condition of the reaction | Goes back to where they fell, and holds that ground | Those who have risen | Few have fallen yet; those who leave no body | One's own hit points are what the risen cost |
+| **The fallen** | Animate Dead, Chill Touch; a foe fallen as the condition of the reaction | Goes back to where they fell, and holds that ground | Those who have risen | Few have fallen yet; those who leave no body | One's own hit points are what the risen cost |
 
 ## What a level offers
 
