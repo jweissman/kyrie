@@ -1524,6 +1524,36 @@ Feature: Spellcasting
       against the lance is dead, and who holds is hurt; foes in the wave strike one another by the fight's own rules; the aura takes from
       the mystic and their friends each round; the mindless are untouched and the page says so; told by DR-589
 
+  @OR-14301 @P1 @requirement
+  Scenario: A creature goes a little quicker with each level, and much quicker only by what it wears
+    Wanted: "flat 1% per level and possibly improved by certain items" | the owner, 1 January
+      (asks/2027-01-01-one-in-a-hundred-and-spells-plugged-together.md; DR-712)
+    How: one pace read from the creature: a hundredth more a level, added and not multiplied, and what worn things add by the
+      catalogue's modifiers. Boots of Speed 5 in the hundred, beside their haste; Greater Boots of Speed 10; a Cloak of Swiftness 20,
+      and harder to hit. The page of things says what raised it, and the hall goes by it
+    Status: open (1 Jan)
+    When: M22-beta, Game
+
+  @OR-14302 @P3 @direction
+  Scenario: A kind of thing comes in several versions, each with something the others have not
+    Wanted: "_more interesting and varied versions_ of items with different aspects over time"; "some legendary object that grants
+      permanent-aura of _haste_" | the owner, 1 January (asks/2027-01-01-one-in-a-hundred-and-spells-plugged-together.md; DR-712)
+    How: a greater version is more of one thing and has another besides; a legendary one holds a spell of the catalogue on whoever bears
+      it, by that spell's own rule
+    Status: open (1 Jan)
+    When: M22-gamma, Game
+
+  @OR-14303 @P2 @direction
+  Scenario: Spells are plugged into one another, and the page shows what sets off what
+    Wanted: "a _contingency_ wired up to _blink_ could have a similar evasive effect -- it's almost like we need a modular synth interface to
+      show how spells could be mounted/plugged into one another" | the owner, 1 January
+      (asks/2027-01-01-one-in-a-hundred-and-spells-plugged-together.md; DR-712)
+    How: a slot has a socket for what changes its spell, and a spell that waits has one for the spell it lets go. Acceptance: a contingency
+      with blink in it, set on the page by dragging, takes its bearer out of a blow's way in a fight by turns and in the hall, by one
+      rule; what may not be joined is refused in words; the mathematician's chains (OR-14195) are set out on the same page
+    Status: open (1 Jan)
+    When: M22-gamma, Game
+
   @OR-14195 @P3 @requirement
   Scenario: The mathematician's impossible things are chains of common effects, and each can be read line by line
     Wanted: "using/chaining effects and metamagic in unusual ways (contingency+blink+echo+time step to create ten temporal clones and all of
