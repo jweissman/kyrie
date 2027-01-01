@@ -117,21 +117,35 @@ export class BurningHands {
   // The two who stand nearest the middle of a stream: how far along it, how far aside and how wide each is.
   private static met({ among, far }: Jets, line: readonly Held[], went: readonly number[]):
   (readonly [number, number, number])[] {
-    const part = this.usual / far, all = among.flatMap(({ at: [x, y], round: broad }) => {
-      const round = broad * part;
-      let best = [0, 0, 0] as readonly [number, number, number], least = Infinity;
-      for (let i = 1; i < line.length; i++) {
-        const [a, b] = [line[i - 1]!.at, line[i]!.at], [dx, dy] = [b[0] - a[0], b[1] - a[1]];
-        const off = dx * dx + dy * dy || 1;
-        const u = Math.max(0, Math.min(1, ((x - a[0]) * dx + (y - a[1]) * dy) / off)), from = went[i - 1]!;
-        const aside = ((x - a[0]) * dy - (y - a[1]) * dx) / Math.sqrt(off) * part;
-        const gap = Math.hypot(x - a[0] - dx * u, y - a[1] - dy * u) * part;
-        if (gap < least) { [best, least] = [[from + (went[i]! - from) * u, aside, round], gap]; }
-      }
-      const room = this.wide(best[0]) + round, near = Math.max(0, 1 - least / room);
-      return near && best[0] > 0.3 ? [{ met: [best[0], best[1], round * Math.min(1, near * 3)] as const, least }] : [];
-    });
+    const part = this.usual / far, all: { met: readonly [number, number, number]; least: number }[] = [];
+    const room = this.wide(went.at(-1)!) / part;
+    let [left, top, right, foot] = [Infinity, Infinity, -Infinity, -Infinity];
+    for (const { at: [x, y] } of line) {
+      [left, top, right, foot] = [Math.min(left, x), Math.min(top, y), Math.max(right, x), Math.max(foot, y)];
+    }
+    for (const { at, at: [x, y], round } of among) {
+      const by = room + round;
+      if (x < left - by || x > right + by || y < top - by || y > foot + by) { continue; }
+      const { along, aside, least } = this.nearest(at, line, went), wide = round * part;
+      const near = Math.max(0, 1 - least * part / (this.wide(along) + wide));
+      if (near && along > 0.3) { all.push({ met: [along, aside * part, wide * Math.min(1, near * 3)], least }); }
+    }
     return [...all.sort((a, b) => a.least - b.least).slice(0, 2).map(({ met }) => met), [0, 0, 0], [0, 0, 0]];
+  }
+  // How far along a stream somebody stands, and how far off it and to its side.
+  private static nearest([x, y]: Point, line: readonly Held[], went: readonly number[]):
+  { along: number; aside: number; least: number } {
+    let [along, aside, least] = [0, 0, Infinity];
+    for (let i = 1; i < line.length; i++) {
+      const { at: [ax, ay] } = line[i - 1]!, { at: [bx, by] } = line[i]!, dx = bx - ax, dy = by - ay;
+      const off = dx * dx + dy * dy || 1, u = Math.max(0, Math.min(1, ((x - ax) * dx + (y - ay) * dy) / off));
+      const gap = Math.hypot(x - ax - dx * u, y - ay - dy * u);
+      if (gap >= least) { continue; }
+      least = gap;
+      aside = ((x - ax) * dy - (y - ay) * dx) / Math.sqrt(off);
+      along = went[i - 1]! + (went[i]! - went[i - 1]!) * u;
+    }
+    return { along, aside, least };
   }
   // Soot where they have been, with embers in it for a while, and a few small flames that are left behind.
   private static floor({ key, burnt }: Jets, t: number): Piece[] {
@@ -143,17 +157,17 @@ export class BurningHands {
     });
   }
   private static embers(one: Jets, t: number): Piece[] {
-    const { times: { gathers } } = this, { key, lasts, large } = one, out: Piece[] = [];
+    const { times: { gathers } } = this, { key, lasts, large } = one, out: Piece[] = [], [c, d] = F.own(key);
+    const seed = Math.round(c * 100) * 6400 + Math.round(d * 100);
     for (let i = 0; i < 26 * large ** 2; i++) {
-      const own = `${key}/ember/${i}`, every = 0.5 + 0.4 * F.part(own);
-      const n = Math.floor((t - gathers) / every - F.part(`${own}/of`));
-      const born = gathers + (n + F.part(`${own}/of`)) * every, s = t - born, life = 0.35 + 0.5 * F.part(`${own}/${n}`);
+      const every = 0.5 + 0.4 * F.drawn(seed, i), of = F.drawn(seed, i, 1), n = Math.floor((t - gathers) / every - of);
+      const born = gathers + (n + of) * every, s = t - born, its = (i + 1) * 1000 + n,
+        life = 0.35 + 0.5 * F.drawn(seed, its, 2);
       if (n < 0 || born > lasts || s > life) { continue; }
-      const [a, b] = F.own(`${own}/${n}/go`), age = 0.1 + 0.3 * a / 64, side = b / 32 - 1;
+      const a = F.drawn(seed, its, 3), age = 0.1 + 0.3 * a, side = F.drawn(seed, its, 4) * 2 - 1;
       const from = this.place(one, Math.min(born, t), { age: Math.min(age, born), side: side < 0 ? -1 : 1 });
-      const line: [Point, Point] = [this.blown(side, a, Math.max(0, s - 0.05)), this.blown(side, a, s)];
-      out.push(F.streak({ at: from.at, up: from.up }, line,
-        { wide: 0.04, heat: 1 - 0.8 * s / life, much: Math.min(1, (life - s) * 5) }));
+      const line: [Point, Point] = [this.blown(side, a * 64, Math.max(0, s - 0.05)), this.blown(side, a * 64, s)];
+      out.push(F.streak(from, line, { wide: 0.04, heat: 1 - 0.8 * s / life, much: Math.min(1, (life - s) * 5) }));
     }
     return out;
   }
