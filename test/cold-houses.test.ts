@@ -72,10 +72,12 @@ describe('a house that is cold to what somebody is', () => {
     expect((thief.leaf.exchange?.lines ?? []).map(l => l.text).join(' ')).toContain(`‘Not you,’ says Finnan, and goes on wiping down the counter. ${why.replace('\'', '’')}`);
     const refused = RefusalReading.read(thief.session.campaign);
     expect(refused.length).toBeGreaterThan(0);
-    expect(new Set(refused.map(r => RefusalReading.why(thief.session.campaign, r)))).toEqual(new Set([why]));
+    // That he refuses goes first, for his reason is only what he has against her calling (OR-14240).
+    const said = `Finnan will not serve you. ${why}`;
+    expect(new Set(refused.map(r => RefusalReading.why(thief.session.campaign, r)))).toEqual(new Set([said]));
     expect(Cold.row(mage, 'pay_last(')).toBeUndefined();
     // Said once over his counter too: its rows had stood shut with their prices, as if for sale (25 December).
-    expect([Cold.counter(thief), Cold.counter(mage)]).toEqual([{ refused: why, had: false }, { had: true }]);
+    expect([Cold.counter(thief), Cold.counter(mage)]).toEqual([{ refused: said, had: false }, { had: true }]);
   });
   it('is brought round by coin, by work, or by what the calling notices there, and stays so', async () => {
     for (const act of ['pay_last(', 'carry_water(', 'show_wrong(']) {
