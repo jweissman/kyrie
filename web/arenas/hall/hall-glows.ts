@@ -29,6 +29,8 @@ export class HallGlows {
     }
     return out;
   }
+  // A light on the floor about whoever holds a signature, where no painter of effects throws one.
+  held([x, y]: Point): Thing { return this.thing({ at: [x, y - 0.01], up: 0 }, HallGlows.box(1, 0), 2.6, false); }
   // The picture of an eye is half as much again as the eye, for its glow.
   eyes(all: readonly Eye[]): Thing[] {
     return all.map(eye => ({ ...this.thing(eye, HallGlows.box(4, 0), eye.wide * 1.9, false), glows: true }));

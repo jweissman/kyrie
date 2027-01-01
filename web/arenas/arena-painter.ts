@@ -30,7 +30,8 @@ export interface Thing { key: string; picture: Picture; cut: Box; shade: Box; fo
   mark?: Effect; glows?: true }
 // A ring about a place on the floor, so wide; seen so faintly through whatever hides it, where it is seen so at all.
 // part: of one that fills as something grows ready, how much of it has, from the top of it round by the right.
-export interface Ring { at: Point; wide: number; through?: number; part?: number }
+// thick: how many times as thick as another, and then so much the dimmer where it has yet to fill.
+export interface Ring { at: Point; wide: number; through?: number; part?: number; thick?: number }
 // All there is to draw of an arena in one frame, by plain values. points: the canvas's to one of the page's; canvas:
 // how many it has each way. seconds: since the page began, or the same always for one who asks for less motion
 // (still). tiles: the floor, in the order they are laid; over: what hangs over it, after all the rest. things: whoever

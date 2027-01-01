@@ -16,7 +16,7 @@ const darted = (aside: number): { said: Receipt[]; steps: number[] } => {
     const was = fight.foes[0]!.at, far = HallSpace.far(was, you.at);
     // Kept at arm's length of it, so that it has room to spring; and a step aside once it crouches.
     const at: Place = [was[0] - Math.max(4, Math.min(5, far)), said.some(r => r.kind === 'crouches') ? aside : 0];
-    said.push(...fight.on(at));
+    for (const r of fight.on(at)) { said.push(r); }
     steps.push(HallSpace.far(was, fight.foes[0]!.at));
   }
   return { said, steps };

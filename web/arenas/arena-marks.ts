@@ -45,13 +45,13 @@ export class ArenaMarks {
   }
   // A ring on the floor about a place: as wide as a body there, but never too small to be found from far off, where it
   // is plainest. faint: so much of its strength.
-  ring(at: Point, points: number, { wide = 0.55, faint = 1, part }:
-    { wide?: number; faint?: number; part?: number } = {}): void {
+  ring(at: Point, points: number, { wide = 0.55, faint = 1, part, thick = 1 }:
+    { wide?: number; faint?: number; part?: number; thick?: number } = {}): void {
     const { lens: { scale } } = this, [x, y] = this.lens.view(at);
     const round = Math.max(wide * 22, wide * scale) * points;
-    const full = Math.max(0.28, Math.min(1, 1.25 - scale / 45)) * faint;
-    this.round([x * points, y * points, round], points, { globalAlpha: full, part: 1 });
-    if (part) { this.round([x * points, y * points, round], points, { globalAlpha: faint * 0.85, part }); }
+    const full = Math.max(0.28, Math.min(1, 1.25 - scale / 45)) * faint * (thick > 1 ? 0.7 : 1);
+    this.round([x * points, y * points, round], points * thick, { globalAlpha: full, part: 1 });
+    if (part) { this.round([x * points, y * points, round], points * thick, { globalAlpha: faint * 0.85, part }); }
   }
   private round([x, y, round]: readonly [number, number, number], points: number,
     { globalAlpha, part }: { globalAlpha: number; part: number }): void {

@@ -39,10 +39,8 @@ export class HallPlay {
   over?: Extract<Happening, { kind: 'ends' }>;
   // How long they have been striking, in milliseconds; nothing, where they are not.
   private struck = 0;
-  // Their arm held out at what a spell goes to: which way, and how long since; and how long the signature has yet to
-  // rest.
+  // Their arm held out at what a spell goes to: which way, and how long since.
   private readonly cast = { aim: 0, since: Infinity };
-  private readonly rest = { of: 1, left: 0 };
   private sees: Point = [0, 0];
   private static readonly blow = { long: 270, rests: 1000 } as const;
   // How long the arm is going up, is held out, and is let down.
@@ -60,7 +58,6 @@ export class HallPlay {
     [this.hurts.all, this.hurts.edge] = [[], 0];
     this.done = { met: 0, fell: 0 };
     this.sees = [0, 0];
-    this.rest.left = 0;
     [this.offers, this.taken, this.over] = [undefined, [], undefined];
   }
   private where(id: string): Point | undefined { return HallRats.is(id) ? this.rats.where(id) : undefined; }
@@ -81,7 +78,7 @@ export class HallPlay {
   get still(): boolean { return !!this.over || !!this.offers; }
   // The next frame: the hand first, then all else.
   on(ms: number, { asked, heading }: Hand): void {
-    const { walk, rules, bolts, rats, sparks, cast, rest } = this;
+    const { walk, rules, bolts, rats, sparks, cast } = this;
     if (this.still) { return; }
     for (const one of asked) { this.does(one); }
     walk.full = rules.you?.pace ?? walk.full;
@@ -90,7 +87,6 @@ export class HallPlay {
     this.struck = this.struck && this.struck + ms < HallPlay.blow.long ? this.struck + ms : 0;
     this.rested += ms;
     cast.since += ms;
-    rest.left = Math.max(0, rest.left - ms);
     rules.on(ms, walk.at);
     for (const heard of rules.taken()) { this.hear(heard); }
     rats.on(ms, walk.at);
@@ -110,7 +106,7 @@ export class HallPlay {
   // How far they are through a blow.
   get swing(): number { return this.struck / HallPlay.blow.long; }
   get aim(): number { return this.cast.aim; }
-  get ready(): number { return 1 - this.rest.left / this.rest.of; }
+  get ready(): number { return this.rules.you?.ready ?? 0; }
   get wards(): number { return this.rules.you?.wards ?? 0; }
   // Nothing in the hall can be used yet.
   uses(): boolean { return false; }
@@ -118,7 +114,7 @@ export class HallPlay {
     const { walk } = this;
     if (one.does === 'strike') { this.strike(); }
     if (one.does === 'go') { walk.to(one.at); }
-    if (one.does === 'signature' && !this.rest.left) {
+    if (one.does === 'signature' && this.ready >= 1) {
       this.rules.does({ signs: one.at ?? [walk.at[0] + Math.cos(walk.facing), walk.at[1] + Math.sin(walk.facing)] });
     }
   }
@@ -136,7 +132,8 @@ export class HallPlay {
       if (r.tick !== tick) { [last, tick] = [undefined, r.tick]; }
       if (r.kind === 'lands') { last = this.bolts.ends(r.bolt, { at: r.at, on: r.on, fell: [] }); }
       if (r.kind === 'stopped') { this.bolts.ends(r.bolt, { at: r.at, fell: [] }); }
-      if (r.kind === 'swings' || r.kind === 'touches') { last = undefined; }
+      if (r.kind === 'passes') { this.bolts.passes(r.bolt, r.at); }
+      if (r.kind === 'swings' || r.kind === 'touches' || r.kind === 'passes') { last = undefined; }
       if (!last && r.kind === 'rules' && r.event.type === 'damage') { this.met(r.event.target); }
       if (r.kind === 'falls' && last) { last.fell.push(r.who); } else { this.told(r); }
     }
@@ -144,7 +141,7 @@ export class HallPlay {
   }
   private told(r: Receipt): void {
     if (r.kind === 'looses') { this.looses(r); }
-    if (r.kind === 'signs') { this.learned.fan = true; [this.rest.of, this.rest.left] = [r.rests * 1000, r.rests * 1000]; }
+    if (r.kind === 'signs') { this.learned.fan = true; }
     if (r.kind === 'falls' && r.who !== HallNames.you) { this.rats.falls(r.who); this.done.fell++; }
     if (r.kind === 'level') { this.offers = r.cards; }
     if (r.kind === 'ends') { this.over = r; }

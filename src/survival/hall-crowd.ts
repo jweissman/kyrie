@@ -9,6 +9,8 @@ export class HallCrowd {
   // How near another a body comes, past the width of both; and how near it is before it goes straight, in squares.
   private static readonly close = 0.35;
   private static readonly near = 3;
+  // How much of its way one that is thrown still goes in each tick after.
+  private static readonly lasts = 0.75;
   // How many times in a tick they are put off one another.
   private static readonly times = 6;
   // How far apart two may be and still be put into one another by it, in squares.
@@ -32,6 +34,16 @@ export class HallCrowd {
     return pace * slow * quick / HallClock.ticks;
   }
   private static goes(this: void, { pace, slow = 1 }: Body): boolean { return pace * slow > 0; }
+  // One is thrown so many squares one way, at once and ever more slowly; one that is heavy, less far.
+  static flings(foe: Body, [x, y]: Place, back: number): void {
+    const { lasts, heavy } = this, by = back * (1 - lasts) * (foe.round < heavy ? 1 : 0.3);
+    foe.flung = [x * by, y * by];
+  }
+  private flies(foe: Body, [x, y]: Place): void {
+    const to: Place = [foe.at[0] + x, foe.at[1] + y], { lasts } = HallCrowd;
+    if (this.ground.clear(foe.at, to)) { foe.at = to; }
+    foe.flung = Math.hypot(x, y) < 0.05 ? undefined : [x * lasts, y * lasts];
+  }
   // A tick of all who can go, toward somebody.
   comes(all: readonly Body[], { at, round }: Body): void {
     const going = all.filter(HallCrowd.goes);
@@ -40,6 +52,7 @@ export class HallCrowd {
     this.ways?.off.lead(at);
     const from = going.map(foe => foe.at);
     for (const foe of going) {
+      if (foe.flung) { this.flies(foe, foe.flung); continue; }
       const own = foe.to && foe.to !== 'stays' ? foe.to : undefined;
       const far = own ? HallSpace.far(foe.at, own)
         : HallSpace.far(foe.at, at) - round - foe.round - Math.min(HallCrowd.close, (foe.reach ?? 1) / 2);
@@ -50,7 +63,7 @@ export class HallCrowd {
     this.apart(all, { at, round });
     for (const [i, foe] of going.entries()) {
       foe.at = this.ground.stood(foe.at, foe.round);
-      if (foe.to === 'stays') { continue; }
+      if (foe.to === 'stays' || foe.flung) { continue; }
       const went = HallSpace.far(from[i]!, foe.at) / HallCrowd.pace(foe), was = this.free.get(foe) ?? 1;
       this.free.set(foe, Math.max(HallCrowd.least, Math.min(1, was + (went > was * 0.7 ? 0.15 : -0.15))));
     }

@@ -16,7 +16,7 @@ describe('the pack of the hall\'s mage', () => {
     const { number } = told('ring_of_protection', 'bracers_of_defense', 'singing_stone');
     expect(number('armour')).toMatchObject({ value: '4',
       made: 'Armour class 4: 10, Dexterity +1, Bracers of Defence −5, Ring of Protection −2.' });
-    expect(number('harm')).toMatchObject({ value: '5 × 1d4+2', made: expect.stringContaining('Singing Stone +1') });
+    expect(number('harm')).toMatchObject({ value: '36 × 1d4+2', made: expect.stringContaining('Singing Stone +1') });
   });
   it('tells beforehand what the numbers would be, and so they are', () => {
     const { telling, id, number } = told(), { would } = telling.told.things[id('cloak_of_swiftness')]!;

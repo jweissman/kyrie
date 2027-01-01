@@ -17,7 +17,8 @@ export class HallEyes {
     const out: Eye[] = [];
     for (const rat of all.values()) {
       if (rat.dead !== undefined) { continue; }
-      const at = HallRats.seen(rat), { ahead, aside, up, wide } = HallEyes.is[rat.kind];
+      const at = HallRats.seen(rat), { large = 1 } = rat, is = HallEyes.is[rat.kind];
+      const [ahead, aside, up, wide] = [is.ahead * large, is.aside * large, is.up * large, is.wide * large];
       const [x, y] = [Math.cos(rat.facing), Math.sin(rat.facing)];
       if (at[0] < left || at[0] > right || at[1] < top || at[1] > under + up) { continue; }
       if (rat.kind !== 'rat' && y < -0.3) { continue; }
