@@ -6,11 +6,12 @@ import { HallSpace } from '../../src/survival/hall-space';
 import { HallThings } from '../../src/survival/hall-things';
 import type { Ground, Hand, Offered, Place, SpellId } from '../../src/survival/hall-types';
 import { HallWeb } from '../../src/survival/hall-web';
-import { HallWeaver } from './hall-weaver';
+import { HallWeaver, type Likes } from './hall-weaver';
 
-export type Plays = 'stands' | 'shuns' | 'circles' | 'keeps' | 'minds' | 'weaves';
+export type Plays = 'stands' | 'shuns' | 'circles' | 'keeps' | 'minds' | 'weaves' | 'plants' | 'mingles' | 'shies';
 // A simple hand that plays a run with no page (OR-14055): one that stands where it began, one that runs in a circle
-// whatever comes, one that weaves through them on that same round, one that keeps its distance and goes for what has
+// whatever comes, one that weaves through them on that same round, and three like it that would rather stand, be among them, or take no
+// harm, one that keeps its distance and goes for what has
 // fallen when it safely can, and one that shuns them and goes for nothing. None is clever: it looks five times in a
 // second, and lets its signature go when many are near.
 export class HallHand {
@@ -27,29 +28,31 @@ export class HallHand {
   leaves: readonly SpellId[] = [];
   private at: Place;
   private readonly weaver: HallWeaver;
-  private aim = 0;
+  private aim: number | undefined = 0;
+  private static readonly likes: Readonly<Partial<Record<Plays, Likes>>> = { plants: 'still', mingles: 'near', shies: 'whole' };
   private rests = 0;
   // How much wider than a rat each is of those who are near, which one keeps off by as much more.
   private wide: readonly number[] = [];
   constructor(private readonly plays: Plays, private readonly run: HallRun, private readonly ground: Ground,
-    private readonly start: Place) { this.at = start; this.weaver = new HallWeaver(ground, start); }
+    private readonly start: Place) { this.at = start; 
+    this.weaver = new HallWeaver(ground, start, HallHand.likes[plays]); }
   // Where it has come to by the next tick, and what it does there. chooses: a number from 0 to 1, for a spell.
   next(chooses: () => number): { at: Place; hand: Hand } {
     const { run, run: { fight: { tick, player }, standing: { pace } } } = this;
     if (run.offers) { return { at: this.at, hand: { takes: this.takes(run.offers, chooses()) } }; }
     if (this.plays !== 'stands') {
       if (this.plays === 'circles') { this.round(tick, pace); }
-      else if (this.plays === 'weaves') { if (tick % 3 === 0) { this.aim = this.weaver.aims(run.fight, this.at, pace); } }
+      else if (this.plays === 'weaves' || HallHand.likes[this.plays]) { if (tick % 3 === 0) { this.aim = this.weaver.aims(run.fight, this.at, pace); } }
       else if (tick % HallHand.looks === 0) { this.aim = this.away(); }
       const by = pace / HallClock.ticks;
-      this.at = this.ground.stood([this.at[0] + Math.cos(this.aim) * by, this.at[1] + Math.sin(this.aim) * by],
-        player.round);
+      const { aim, at: [x, y] } = this;
+      if (aim !== undefined) { this.at = this.ground.stood([x + Math.cos(aim) * by, y + Math.sin(aim) * by], player.round); }
     }
     return { at: this.at, hand: this.signs(tick) };
   }
   // One of what is offered, and never a spell that it is told to leave, while there is another.
-  private takes({ spells, slots = [], masteries = [] }: Offered, by: number): number {
-    const all = spells.length ? spells : slots.length ? slots : masteries;
+  private takes({ spells, slots = [], masteries = [], virtues = [] }: Offered, by: number): number {
+    const all = spells.length ? spells : slots.length ? slots : virtues.length ? virtues : masteries;
     const some = all.filter(c => !this.leaves.some(l => l === c));
     const of = some.length ? some : all;
     return (all as readonly unknown[]).indexOf(of[Math.floor(by * of.length)]);
@@ -78,7 +81,7 @@ export class HallHand {
     const [wide, tall] = this.ground.size!, goal = this.plays === 'shuns' ? undefined : this.spark(near);
     const home = this.home ?? [wide / 2, tall / 2];
     const draws = goal || HallSpace.far(home, this.at) > HallHand.about ? 1 : 0.2;
-    let best = this.aim, most = -Infinity;
+    let best = this.aim ?? 0, most = -Infinity;
     for (let i = 0; i < HallHand.ways; i++) {
       const aim = i * 2 * Math.PI / HallHand.ways;
       for (const turn of [0, 1, -1]) {
@@ -127,7 +130,7 @@ export class HallHand {
   private worth([first, then]: readonly [number, number], near: readonly Place[], goal: Place, draws: number): number {
     const { step, steps } = HallHand, foes = near.map(([x, y]): [number, number] => [x, y]);
     const { webs } = this.run.fight.slots;
-    let worth = Math.cos(first - this.aim) * 0.2, at = this.at, least = HallSpace.far(goal, at);
+    let worth = Math.cos(first - (this.aim ?? first)) * 0.2, at = this.at, least = HallSpace.far(goal, at);
     for (let i = 1; i <= steps; i++) {
       const aim = i <= steps / 2 ? first : then;
       const was = at;

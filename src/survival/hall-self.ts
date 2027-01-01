@@ -5,14 +5,16 @@ import type { Creature } from '../creature';
 import { ItemCatalog } from '../item-catalog';
 import { Advancement } from '../rules/advancement';
 import { Burden } from '../rules/burden';
-import { slotNames, type Charmed, type CharmName, type SlotName } from '../rules/charms';
-import type { MasteryName } from '../rules/masteries';
+import { Charms, slotNames, type Charmed, type CharmName, type SlotName } from '../rules/charms';
+import { Masteries, type MasteryName } from '../rules/masteries';
 import type { Family } from '../rules/spell-family';
+import type { VirtueName } from '../rules/virtues';
 import { HallCast } from './hall-cast';
 import { HallLessons } from './hall-lessons';
 import { HallLevels } from './hall-levels';
 import { HallNames } from './hall-names';
 import { HallPack } from './hall-pack';
+import { HallVirtues } from './hall-virtues';
 import type { Body, SpellId, Use } from './hall-types';
 
 // Whoever plays, as the engine has them (DR-710): one Creature for the whole run, with what they wear and carry
@@ -112,6 +114,18 @@ export class HallSelf {
     this.changes(({ state }) => {
       state.charms = { ...state.charms, masteries: [...state.charms?.masteries ?? [], which] };
     });
+  }
+  // They lean by a virtue, for good; and what comes with it, where there is room for that, is theirs.
+  leans(which: VirtueName): void {
+    const { begins: { slot, spell, charm } } = HallVirtues.all[which];
+    this.changes(({ state }) => {
+      state.charms = { ...state.charms, virtues: [...state.charms?.virtues ?? [], which] };
+    });
+    const { charms, charms: { slots = {}, grafts = {} } } = this, here = this.standing.find(s => s.slot === slot);
+    if (!charm) { if (spell && !here && !slots[slot] && this.lessons.includes(spell)) { this.learns(spell); } return; }
+    const room = spell ? here?.spell === spell && (grafts[spell] ?? []).length < Masteries.grafts(charms, Charms.places)
+      : !here && !slots[slot];
+    if (room) { this.charmed(charm, { slot, ...spell && { spell } }); }
   }
   // All of them at once, for a run that is taken up.
   keeps(charms: Charmed): void { this.changes(({ state }) => { state.charms = structuredClone(charms); }); }

@@ -4,12 +4,11 @@ import { HallClock } from '../../src/survival/hall-clock';
 import { HallNames } from '../../src/survival/hall-names';
 import { HallRun } from '../../src/survival/hall-run';
 import { HallSpace } from '../../src/survival/hall-space';
-import type { SpellId } from '../../src/survival/hall-types';
-import { ArenaSheets } from '../../src/topology/arenas/arena-sheets';
+import type { Ground, SpellId } from '../../src/survival/hall-types';
 import { HallRoom, type Floor } from '../../web/arenas/hall/hall-room';
-import { ArenaBook } from '../arenas/arena-book';
 import { HallHand, type Plays } from './hall-hand';
 import { HallNews } from './hall-news';
+import { HallWorkers } from './hall-workers';
 
 // So many runs of the survival game with no page, by a simple hand (OR-14055): how long each lasts, how many fall, what
 // level is come to and what each spell was worth. bun scripts/survival/hall-runs.ts <stands|shuns|circles|keeps> [runs]
@@ -26,11 +25,11 @@ export class HallRuns {
   // A run is stopped here, by the clock of the hall, and is counted as one that was not lost.
   static longest = 15 * 60;
   private static room: Floor = HallRoom.room();
-  private static ground = HallRoom.ground(HallRuns.room);
+  private static ground: Ground = HallRoom.ground(HallRuns.room);
   // The hall they are played in, an arena by its kind: the plain one, where none is told.
   static in(kind?: string): void {
-    this.room = kind ? HallRoom.told(ArenaSheets.sheet(ArenaBook.all.laid(kind, 'one'))) : HallRoom.room();
-    this.ground = HallRoom.ground(this.room);
+    const room = HallRoom.room(), { room: laid, ground } = kind ? HallWorkers.hall(kind) : { room, ground: HallRoom.ground(room) };
+    [this.room, this.ground] = [laid, ground];
   }
   private static readonly spells: readonly SpellId[] = ['burning_hands', 'flaming_sphere', 'web', 'force_shield'];
   // How near somebody is who is near, in squares.
