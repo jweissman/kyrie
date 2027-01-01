@@ -11,11 +11,14 @@ import type { Arena, Errand, Held, Standing, WayTo } from './arena-types';
 import { ArenaUses, type Act } from './arena-uses';
 import { ArenaView } from './arena-view';
 import { ArenaWords } from './arena-words';
+import { FolkLife } from './folk/folk-life';
+import type { Town } from './folk/folk-types';
 
 // What the page is given: the way back; whoever does what its acts name (DR-693); the rules' figures; what is laid
 // over its picture; whoever would draw it before the plain painter does; the arena that is shown first, by its kind;
+// town: who lives there, on which of the arenas;
 // and what else may be gone to from here, a page of its own each, told which arena it was left from.
-export interface Given { leave(): void; acted(act: Act): void; rules?: Rules; first?: string;
+export interface Given { leave(): void; acted(act: Act): void; rules?: Rules; first?: string; town?: Town;
   places?: readonly { name: string; goes(from?: string): void }[];
   painters?: readonly (() => ArenaPainter)[] }
 
@@ -74,7 +77,7 @@ export class ArenaPage {
   private keyed(e: KeyboardEvent): void { if (e.key === 'Escape') { e.preventDefault(); this.given.leave(); } }
   // way: the one they came in by, where they came by one.
   async show(arena: Arena, way?: string): Promise<void> {
-    const play = this.plays[arena.kind] ??= new ArenaPlay(arena, this.person);
+    const play = this.plays[arena.kind] ??= this.played(arena);
     if (way === undefined) { this.turns(play); }
     await this.view.show(play, way === undefined ? undefined : this.passes.bind(this, play, way));
     for (const { to } of arena.spawns ?? []) {
@@ -83,6 +86,13 @@ export class ArenaPage {
     }
     this.words();
   }
+  // The town's people are the same ones on all of its floors, and go on from where they were.
+  private played(arena: Arena): ArenaPlay {
+    const play = new ArenaPlay(arena, this.person), { given: { town }, arenas } = this;
+    if (town?.spots.some(s => s.floor === arena.kind)) { play.lived(this.folk ??= FolkLife.of(town, arenas)); }
+    return play;
+  }
+  private folk?: FolkLife;
   // It is this one that is walked in from now on.
   private turns(play: ArenaPlay, way?: string): void {
     if (way !== undefined || play !== this.play) { play.enters(way); }
@@ -171,7 +181,8 @@ export class ArenaPage {
   private moved(): void {
     const { play } = this;
     if (play?.wakes) { this.given.acted({ does: 'wakes', to: play.wakes }); play.wakes = undefined; }
-    if (play?.leads) { const { id, to } = play.leads; play.leads = undefined; this.given.acted({ does: 'through', thing: id, to: to! }); }
+    if (play?.leads) { const { id,
+      to } = play.leads; play.leads = undefined; this.given.acted({ does: 'through', thing: id, to: to! }); }
     if (this.byKeys) { this.beside(); } else { this.hands.again(); }
   }
   private look(point: Point): void {
@@ -261,7 +272,8 @@ export class ArenaPage {
     this.card.toggleAttribute('data-quiet', quiet);
     const head = document.createElement('h1');
     head.textContent = title;
-    this.card.replaceChildren(head, ...lines.map(l => ArenaPage.line(l)), ...verb ? [ArenaPage.line(verb, 'arena-use')] : [],
+    this.card.replaceChildren(head, ...lines.map(l => ArenaPage.line(l)), ...verb ? [ArenaPage.line(verb, 'arena-use')]
+      : [],
       ...hurt ? [ArenaPage.line(`${person.name}, ${this.life}`, 'arena-life')] : []);
   }
   private static line(text: string, kind = ''): HTMLElement {

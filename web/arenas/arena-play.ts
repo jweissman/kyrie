@@ -14,6 +14,7 @@ import { ArenaRats, type Rat } from './arena-rats';
 import { ArenaThings, type Thing } from './arena-things';
 import type { Arena, Standing, Way, WayTo } from './arena-types';
 import { ArenaWalk } from './arena-walk';
+import type { FolkLife } from './folk/folk-life';
 
 // What goes on in an arena, with nothing drawn (OR-14145): somebody who walks, strikes, is hurt and falls, the rats
 // there, and all that is loose, on ticks of one length and by draws from a key, so that the same presses make the same
@@ -23,6 +24,8 @@ export class ArenaPlay {
   readonly rats: ArenaRats;
   readonly loose: ArenaLoose;
   readonly birds: ArenaBirds;
+  // Whoever lives in the town that this is a floor of (DR-718).
+  folk?: FolkLife | undefined;
   // Where they wake, once they have fallen and lain, if that is elsewhere.
   wakes?: WayTo;
   // A way that they have gone on to, and are not yet through.
@@ -64,11 +67,22 @@ export class ArenaPlay {
     [this.wakes, this.leads, this.swing, this.lain, this.stood] = [undefined, undefined, 0, 0, 0];
     this.ways.from(way);
   }
+  // The town that it is a floor of: nobody who walks here goes through any of its people.
+  lived(folk: FolkLife): void {
+    const { ground, arena: { kind } } = this, stood = ground.else;
+    this.folk = folk;
+    ground.else = (at, wide) => folk.out(kind, stood?.(at, wide) ?? at, wide);
+  }
+  private lives(): void {
+    const { walk: { at, heads: [x, y] } } = this, { ticks } = ArenaWalk;
+    this.folk?.next({ floor: this.arena.kind, at, going: [x * ticks, y * ticks], wide: ArenaGround.round });
+  }
+  get folkAt(): number { return this.part; }
   get figures(): Figures { return this.person.figures; }
   get left(): number { return this.person.left; }
   // Whether anything there moves, or may at any time.
   get moving(): boolean {
-    return this.acting || this.rats.all.length > 0 || this.loose.awake.length > 0 || this.birds.astir;
+    return this.acting || !!this.folk || this.rats.all.length > 0 || this.loose.awake.length > 0 || this.birds.astir;
   }
   // Whether whoever walks there does anything.
   get acting(): boolean { return this.walk.moving || this.swing > 0 || this.lain > 0; }
@@ -102,6 +116,7 @@ export class ArenaPlay {
     this.stood = walk.pace > 0.05 ? 0 : this.stood + 1;
     if (!this.lain) { this.leads ??= this.ways.at(walk.at, this.stood > 2); }
     if (this.swing) { this.swung(); }
+    this.lives();
     this.loose.on(this.flown.bind(this));
     this.birds.on({ at: walk.at, pace: walk.pace, strikes: this.swing === ArenaBlows.lands });
     const harm = this.rats.on({ at: walk.at, runs: walk.pace > 0.4, stood: this.stood, figures: this.figures });

@@ -1,0 +1,20 @@
+{
+  "about": "How each sort of a town's people is clad (DR-718), over what their people wear (beasts/peoples.json); and the beasts that go about there: as which of beasts.json, how large to that, and of what colours.",
+  "people": {
+    "man": { "people": "human", "heads": ["none", "cowl", "none", "hood"], "dyes": ["linen", "madder", "woad", "wool", "green", "weld", "russet", "grey"],
+      "trims": ["walnut", "wool", "gall"], "hoses": ["walnut", "gall", "wool", "russet", "woad"], "hoods": ["weld", "walnut", "madder", "green", "woad"] },
+    "woman": { "people": "townswoman", "heads": ["cowl", "hood", "none"], "dyes": ["woad", "russet", "linen", "green", "madder", "plum", "wool", "weld"],
+      "trims": ["linen"], "hoods": ["linen", "wool", "weld", "linen"] },
+    "child": { "people": "child", "heads": ["none", "none", "cowl"], "dyes": ["weld", "madder", "wool", "woad", "green"], "trims": ["wool"],
+      "hoses": ["walnut", "wool"], "hoods": ["madder", "green"] },
+    "guard": { "people": "human", "arms": "spear", "soldier": true, "body": "leather", "heads": ["iron_helm"],
+      "dyes": ["blue"], "coats": ["blue"], "trims": ["gold"], "hoses": ["gall"], "parts": ["halves"] }
+  },
+  "beasts": {
+    "dog": { "as": "wolf", "size": 0.66, "colours": { "hide": [128, 92, 58], "under": [176, 150, 112], "mane": [104, 74, 48] } },
+    "cat": { "as": "cat", "size": 0.4, "colours": { "hide": [92, 88, 84], "under": [170, 164, 154] } },
+    "horse": { "as": "horse", "size": 1, "colours": {} },
+    "pigeon": { "as": "pigeon", "size": 1, "colours": {} },
+    "gull": { "as": "gull", "size": 1, "colours": {} }
+  }
+}

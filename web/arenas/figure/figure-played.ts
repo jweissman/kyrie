@@ -5,6 +5,7 @@ import { BeastPlayed } from '../beasts/beast-played';
 import { Beasts } from '../beasts/beasts';
 import { PeopleMesh } from '../beasts/people-mesh';
 import { Peoples } from '../beasts/peoples';
+import { FolkLooks } from '../folk/folk-looks';
 import { Callings } from './callings';
 import { FigureCrowd, type Sight, type Somebody } from './figure-crowd';
 import { FigureMesh } from './figure-mesh';
@@ -57,7 +58,8 @@ export class FigurePlayed implements Crowd {
     this.worn.set(of, worn);
   }
   private async follow(others: readonly (readonly [string, Worn])[], wait: () => Promise<unknown>): Promise<void> {
-    try { for (const one of others) { await this.wears(one, wait); } } catch (e) { console.error('Not all are drawn', e); }
+    try { for (const one of others) { await this.wears(one, wait); } } catch (e) { console.error('Not all are drawn',
+      e); }
   }
   // Everybody there may be: a person of each calling, a rat, and the beasts.
   private all(mesh: Mesh): (readonly [string, Worn])[] {
@@ -66,7 +68,8 @@ export class FigurePlayed implements Crowd {
       return [calling, { looks: [look], played: new PersonPlayed(poses, stance) }] as const;
     });
     const all: Record<string, Omit<Worn, 'n'>> = { ...Object.fromEntries(people),
-      rat: { looks: [FigurePlayed.rat], played: new RatPoses(poses) }, ...this.beasts(mesh), ...this.met(mesh) };
+      rat: { looks: [FigurePlayed.rat], played: new RatPoses(poses) }, ...this.beasts(mesh), ...this.met(mesh),
+      ...this.town(mesh) };
     let n = 0;
     return (this.wanted ?? Object.keys(all)).map(of => {
       const own = all[of]!, first = n;
@@ -91,6 +94,11 @@ export class FigurePlayed implements Crowd {
       const all = Peoples.crowd(name);
       return [name, { looks: all.map(({ look }) => look), played: new PersonPlayed(this.poses, all[0]!.stance) }];
     }));
+  }
+  // And whoever goes about a town (web/arenas/folk).
+  private town(mesh: Mesh): Record<string, Omit<Worn, 'n'>> {
+    return !this.wanted || FolkLooks.names.some(name => this.wanted!.includes(name)) ? FolkLooks.all(mesh, this.poses)
+      : {};
   }
   private static readonly rat: Look = { parts: RatMesh.parts, inks: { ...Looks.plain, hair: [92, 74, 62],
     skin: [150, 116, 104], eye: [13, 10, 9] } };

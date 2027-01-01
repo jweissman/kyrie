@@ -1,4 +1,5 @@
 import type { Point, Pointed } from 'kyr-cartographer';
+import type { Load, Work } from './folk/works';
 import type { Effect, View } from '../effects/effect-types';
 import type { ArenaLens } from './arena-lens';
 import type { Arena, Box } from './arena-types';
@@ -24,7 +25,10 @@ export interface Pose { key: string;
 // whirls: for how many seconds a sling has gone round over its head (BeastPlayed). who: which of those of one name it
 // is, by any number, where they are not all alike (Peoples.crowd).
 export interface Body { of: string; facing: number; gone: number; pace: number; swing?: number; hurt?: number;
-  lies?: number; light?: boolean; whirls?: number; who?: number }
+  lies?: number; light?: boolean; whirls?: number; who?: number;
+  // Of somebody of a town (web/arenas/folk): their work, how long they have been at it and will be yet, in seconds;
+  // what they carry; and which way their head is turned, from -1, the left, to 1.
+  work?: { what: Work; since: number; left: number }; bears?: Load; looks?: number }
 // Something loose: where on its picture it is, and its shadow (cut, shade), and where in either of those the middle of
 // its foot is; how many of its points there are to a square; where it stands, and how high off the floor. body: the
 // same in the round, and how tall that is, for a painter that can have it so; mark: the same as an effect, for one that

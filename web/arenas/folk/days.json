@@ -1,0 +1,15 @@
+{
+  "about": "Who lives in a town, and their day's round (DR-718), dealt to any town by its places (FolkDeal). each: one for every so many places of a kind; share: so many in a hundred of the rest. at: what is done where they go, and home: a door that is always their own. for: the least and the most seconds. bears: what they carry there.",
+  "days": [
+    { "id": "seller", "of": ["man", "woman"], "each": ["sells", 1], "day": [{ "at": "sells", "for": [200, 400] }, { "at": "talks", "for": [15, 25] }] },
+    { "id": "guard", "of": ["guard"], "each": ["keeps", 1], "more": 1, "day": [{ "at": "keeps", "for": [45, 80] }, { "at": "talks", "for": [14, 22] }, { "at": "keeps", "for": [45, 80] }, { "at": "stands", "for": [8, 16] }] },
+    { "id": "carter", "of": ["horse"], "each": ["draws up", 2], "cart": true, "led": ["man"], "day": [{ "at": "draws up", "for": [18, 35] }] },
+    { "id": "sweeper", "of": ["man", "woman"], "each": ["sweeps", 3], "day": [{ "at": "sweeps", "for": [14, 26] }, { "at": "sweeps", "for": [14, 26] }, { "at": "talks", "for": [14, 24] }] },
+    { "id": "buyer", "of": ["woman", "man", "woman"], "share": 34, "day": [{ "at": "home", "for": [3, 9] }, { "at": "looks over", "for": [7, 13], "bears": "basket" }, { "at": "looks over", "for": [7, 13], "bears": "basket" }, { "at": "talks", "for": [26, 42], "bears": "basket" }, { "at": "home", "for": [3, 9], "bears": "basket" }, { "at": "talks", "for": [22, 36] }] },
+    { "id": "porter", "of": ["man"], "share": 14, "day": [{ "at": "enters", "for": [2, 4] }, { "at": "enters", "for": [2, 4], "bears": "sack" }, { "at": "enters", "for": [2, 4] }, { "at": "enters", "for": [2, 4], "bears": "sack" }, { "at": "talks", "for": [16, 26] }] },
+    { "id": "water", "of": ["man", "woman"], "share": 6, "day": [{ "at": "stands", "for": [3, 5] }, { "at": "home", "for": [3, 5], "bears": "yoke" }] },
+    { "id": "idler", "of": ["man", "woman", "man"], "share": 22, "day": [{ "at": "sits", "for": [45, 90] }, { "at": "talks", "for": [26, 44] }, { "at": "stands", "for": [12, 25] }, { "at": "looks over", "for": [5, 9] }] },
+    { "id": "child", "of": ["child"], "share": 16, "dog": 3, "day": [{ "at": "stands", "for": [0.3, 1.5] }, { "at": "stands", "for": [0.3, 1.2] }, { "at": "stands", "for": [0.5, 3] }, { "at": "looks over", "for": [2, 4] }] },
+    { "id": "cat", "of": ["cat"], "share": 4, "day": [{ "at": "stands", "for": [20, 50] }, { "at": "sweeps", "for": [12, 30] }] }
+  ]
+}
