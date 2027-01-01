@@ -11,7 +11,7 @@ export class HallFlames implements Stands {
   // The books' fifteen feet, in squares, and a quarter of a turn; and how many seconds to the next.
   static readonly far = 3;
   private static readonly half = Math.PI / 4;
-  private static readonly every = 3.4;
+  private static readonly every = 4;
   // For how many seconds they are held; how long it is before they are out; and how many ticks from one telling of what
   // burns on the floor to the next.
   static readonly lasts = 1.7;

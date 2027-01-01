@@ -20,8 +20,8 @@ export class HallBurnt {
   }
   // How wide each kind is about its middle for a flame, in squares; and for how long one burns, in seconds, of whom the
   // rules say nothing more (Rat.alight).
-  private static readonly wide = { rat: 0.24, slinger: 0.3, ogre: 0.72, goblin: 0.3, wolf: 0.5, zombie: 0.36,
-    gnoll: 0.42 } as const;
+  private static readonly wide = { rat: 0.24, slinger: 0.3, trapper: 0.3, archer: 0.3, ogre: 0.72, goblin: 0.3,
+    wolf: 0.5, zombie: 0.36, gnoll: 0.42 } as const;
   private static readonly lasts = 2.3;
   // How strongly it burns now, from 0 to 1, and for how long it has.
   private static burning({ burns = Infinity, dead }: Rat): [strong: number, since: number] {
