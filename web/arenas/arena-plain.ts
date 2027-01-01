@@ -121,13 +121,13 @@ export class ArenaPlain implements ArenaPainter {
     on.save();
     for (const p of before) { marks.off(p, points); }
     if (ring) { ArenaFigure.shadow(on, put, unit); }
-    if (ring) { marks.ring(at, points, ring); }
+    if (ring) { marks.ring(ring.at, points, ring); }
     this.hand.onto(on, one);
     on.restore();
     for (const p of ring ? before : []) {
       on.save();
       marks.only(p, points);
-      marks.ring(at, points, { ...ring!, faint: ring!.through, part: undefined });
+      marks.ring(ring!.at, points, { ...ring!, faint: ring!.through, part: undefined });
       on.restore();
     }
   }
