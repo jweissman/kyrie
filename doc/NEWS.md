@@ -424,6 +424,9 @@ All of it, batch by batch, is in [the news of r5](architecture/mission-22/beta/n
   the same key and the same hand make the same fight. Each spell has its range (378 of them), which play had never read.
 - **Ruled on tonight:** the mouse alone is enough, and a stair is walked and not pressed (DR-703); what an aim does next is to be found by one
   search (DR-704); one net of light is baked for water, leaves and heat (DR-705); the whole hall is to be drawn in half a frame (OR-14214).
+- **What the three blind plays of batch 67 found is mended:** what was learnt by an act that a band broke in on is told (OR-14176), and a rope is no
+  longer said to stand in for stealth (OR-14179). They read 63, 52 and one failed; three in a row above 60 are wanted. Six of the register's
+  oldest rows are closed.
 
 ## Next to land
 
