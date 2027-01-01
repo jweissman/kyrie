@@ -23,7 +23,7 @@ class Wronged {
   static seal(t: Tiny, is: string): Tiny {
     return this.turned(t, 'deep_deep_gate__deep_landing_wall', ['standing', 'broken'], is);
   }
-  private static turned(t: Tiny, thing: string, states: string[], is: string): Tiny {
+  static turned(t: Tiny, thing: string, states: string[], is: string): Tiny {
     return TinyWrong.set(t, { off: states.filter(s => s !== is).map(s => `state(${thing}, ${s})`),
       on: [`state(${thing}, ${is})`] });
   }
@@ -96,6 +96,15 @@ describe('the wrong under the village', () => {
     expect(able('race_head_gate_shut')).toBe(true);
     TinyWrong.put(t, 'deep_stair_foot');
     expect(able('deep_back')).toBe(true);
+  });
+  it('is known in the great wheel, whether it pumps or stands', async () => {
+    const t = Wronged.gate(await TinyWrong.start(), 'open');
+    const told = async (is: string): Promise<string> => {
+      await TinyWrong.put(Wronged.turned(t, 'deep_pump_chain', ['slack', 'engaged'], is), 'deep_stair_foot').play('To the pump');
+      return t.journey.latest;
+    };
+    expect(await told('engaged')).toContain('There is no water for the well at Ley');
+    expect(await told('slack')).toContain('The springs of Ley pour down the race');
   });
   it('is warned of at the last gate in plain letters, before the plate can be pulled, and once', async () => {
     const t = await TinyWrong.start();

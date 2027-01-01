@@ -69,18 +69,21 @@ export class EngineAside {
   // the first time, and its frame is told so (FirstPlace).
   // Nor what a talk told in its own lines, under the place once it is left (OR-12916): of its last act, only what came
   // of it is said there ("Hawise Tolley joins you."), and what the world said meanwhile, whose answers are rows there.
+  // Nor what a rule had the one they talked with say, but a question still to be answered: "'That was only the door,'
+  // says Elara", the wager paid, had stood on both pages running (OR-14123).
   // keep: the command done (Commanded), held by the host as its last, and the game kept.
   async again(session: PlaySession, command: string, keep: (done: Commanded) => void): Promise<Frame | undefined> {
     // Told nothing of but what is said (Given.quiet): nothing perceived before it, no telling worked out for it.
     const answered = FirstPlace.answered(session), opening = session.focus.kind === 'opening';
-    const talk = session.focus.kind === 'talk' ? session.conversation?.lines : undefined;
+    const talk = session.focus.kind === 'talk' ? session.conversation : undefined;
+    const name = talk && session.campaign.module.entities.find(e => e.id === talk.with)?.name.split(', ')[0];
     const done = await session.command({ key: command, quiet: true });
     const said = done.result.response; keep(done);
     if (this.first.come(session, answered)) { return undefined; }
     const shown = EngineAside.over(this.shown);
     const left = opening && session.focus.kind !== 'opening' && shown
       ? { ...shown, leaf: { ...shown.leaf, exchange: undefined } }
-      : talk && shown && session.focus.kind === 'place' ? EngineAside.heard(shown, talk) : shown;
+      : talk && shown && session.focus.kind === 'place' ? EngineAside.heard(shown, talk.lines, name) : shown;
     const was = left && said && session.focus.kind === 'place' ? EngineAside.spoken(left, said) : left;
     if (!was) { return undefined; }
     return this.tell({ ...QuestionAsked.drawn(session, was), transcript: session.transcript });
@@ -95,10 +98,10 @@ export class EngineAside {
     if (frame.combat?.outcome) { delete rest.combat; }
     return rest;
   }
-  private static heard(frame: Frame, talk: readonly { text: string }[]): Frame {
+  private static heard(frame: Frame, talk: readonly { text: string }[], name?: string): Frame {
     const { exchange } = frame.leaf, told = new Set(talk.map(l => l.text));
-    const lines = exchange?.lines.filter(l => l.kind === 'event' || l.source?.startsWith('rule:') || !told.has(l.text))
-      ?? [];
+    const lines = exchange?.lines.filter(l => !told.has(l.text) || l.kind === 'event'
+      || (l.source?.startsWith('rule:') && (!!l.asks || l.by !== name))) ?? [];
     const left = exchange && lines.length ? { ...exchange, lines } : undefined;
     return { ...frame, leaf: { ...frame.leaf, exchange: left } };
   }

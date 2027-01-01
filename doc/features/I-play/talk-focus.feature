@@ -418,6 +418,17 @@ Feature: Conversation held to its focus
       joining said once more by the page after its talk, and a foe still on its way
     When: M22-beta, Game
 
+  @OR-14123 @P2 @defect
+  Scenario: Words a rule has somebody say in their talk are not told again on the page it is left for
+    Wanted: "'That was only the door,' says Elara …" stood on two pages running, in her talk and then under her house | the
+      blind play wanderer-c, turns 76 and 77, 31 December
+    Spec: test/small/speech-in-talk.test.ts
+    In: what is said to someone
+    Test: is not told again on that page where a rule had them say it
+    Status: closed (31 Dec, telling-1231): of a rule's words told in the talk, the page after it keeps those of anybody else,
+      and a question still to be answered (EngineAside.heard)
+    When: M22-beta, Game
+
   @OR-12958 @P2 @defect
   Scenario: A talk opened by a row that says only whom it is with asks nothing
     Wanted: "Talk to Hadrian" opened on "You ask Hadrian what lies under the fallen stones" | careful-reader-v3-14,
