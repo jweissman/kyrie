@@ -6,8 +6,8 @@ import { noise } from './effect-shader';
 const lit = `precision highp float; varying vec2 at; varying vec4 form, turned, self, stood; uniform sampler2D field;
 vec3 lying(vec2 uv) { vec3 s = min(texture2D(field, uv).rgb, 0.85); return s / (1.0 - s); }`;
 
-// The sky's light and the fires' together, laid over the floor: the canvas has what is there taken twice as many times as
-// this. at: where its light is read. form: how much of it there is.
+// The sky's light and the fires' together, laid over the floor: the canvas has what is there taken twice as many times
+// as this. at: where its light is read. form: how much of it there is.
 export const shine = `${lit} uniform vec4 sky;
 void main() { gl_FragColor = vec4(0.5 * sky.rgb * (1.0 + form.x * lying(at)), 0.5); }`;
 
@@ -36,24 +36,24 @@ void main() {
   gl_FragColor = c * (at.y > form.y ? form.z : 1.0);
 }`;
 
-// Their shadow along the floor: their own outline, dark and sharp at the feet, fainter and softer the further from them.
+// Their shadow along the floor: their own outline, dark and sharp at the feet, fainter and softer the further off.
 // form: how dark it is; how much of the sheet a square is, each way. self: the box of their picture on it.
 export const shade = `precision highp float; varying vec2 at; varying vec4 form, self, stood; uniform sampler2D shown;
 float there(vec2 p) {
   vec2 in_ = step(self.xy, p) * step(p, self.zw); return texture2D(shown, p).a * in_.x * in_.y;
 }
 void main() {
-  float up = stood.x, sum = 0.0; vec2 wide = form.yz * (0.012 + 0.11 * up);
+  float up = stood.x, sum = 0.0, near; vec2 wide = form.yz * (0.012 + 0.11 * up);
   for (int y = -1; y <= 1; y++) { for (int x = -1; x <= 1; x++) {
-    sum += there(at + vec2(x, y) * wide) * (x == 0 ? 2.0 : 1.0) * (y == 0 ? 2.0 : 1.0);
+    near = (x == 0 ? 2.0 : 1.0) * (y == 0 ? 2.0 : 1.0); sum += near * there(at + vec2(x, y) * wide);
   } }
   float dark = up < 0.5 ? mix(0.92, 0.74, up * 2.0) : mix(0.74, 0.2, min(1.0, up * 2.0 - 1.0));
   gl_FragColor = vec4(vec3(0.031, 0.027, 0.055), 1.0) * form.x * dark * sum / 16.0;
 }`;
 
 // Somebody turned over in still water, from the line where they meet it: darker, and trembling more aside the further
-// from it. form: how much of the sheet a square is across; seconds. self: the box of their picture. stood: where this
-// is on the floor, and how far down from the line.
+// from it. form: how much of the sheet a square is across; seconds. self: the box of their picture. stood: where it is
+// on the floor, and how far down from the line.
 export const mirror = `${noise}
 uniform sampler2D shown;
 void main() {

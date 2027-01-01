@@ -65,8 +65,7 @@ export class EffectPlan {
   }
   private static soft({ hides, grain }: Substance): boolean { return hides === 1 && !grain.sharp; }
   private static cell(of: Effect, layers: Layer[], view: View): Cell | undefined {
-    const within = EffectPlan.about(of, layers), points = of.size * view.scale;
-    const [wide, tall] = [(within[2] - within[0]) * points, (within[3] - within[1]) * points];
+    const within = EffectPlan.about(of, layers);
     return EffectPlan.placed({ of, shape: shapes[of.shape]!, layers, within }, view);
   }
   // Where a picture falls on the canvas, if any of it does.

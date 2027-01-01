@@ -8,13 +8,16 @@ import { water } from './water-shader';
 // and each fire, where it is and how bright.
 export interface Beyond { piers: readonly number[][]; fires: readonly number[][] }
 // A pool as it is to be drawn: as much of it as is seen, in triangles; the rings on it; and when.
-export interface Surface { pool: Pool; within: readonly Point[]; beyond: Beyond; rings: readonly Ring[]; seconds: number }
+export interface Surface {
+  pool: Pool; within: readonly Point[]; beyond: Beyond; rings: readonly Ring[]; seconds: number;
+}
 
 // Draws the surface of still water, by the light that lies on the floor.
 export class PoolPainter {
   constructor(private readonly card: GlCard) {}
   // field: the light; deep: how far from the eye it is, which is the floor's.
-  draw({ pool, within, beyond, rings, seconds }: Surface, field: WebGLTexture, { view, deep }: { view: View; deep: number }): void {
+  draw({ pool, within, beyond, rings, seconds }: Surface, field: WebGLTexture,
+    { view, deep }: { view: View; deep: number }): void {
     const { card } = this, { colours, strong, grain } = substances.water!, { rows } = PoolPainter;
     const [left, top, right, foot] = Pools.box(pool), { x, y, scale, wide, tall } = view;
     card.use(water, {

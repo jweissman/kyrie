@@ -10,7 +10,8 @@ type Shown = HTMLCanvasElement | ImageBitmap;
 export class GlCard {
   readonly gl: WebGLRenderingContext;
   private readonly programs = new Map<string, Program>();
-  constructor(readonly canvas: HTMLCanvasElement, private readonly corners: string, private readonly each: readonly string[]) {
+  constructor(readonly canvas: HTMLCanvasElement, private readonly corners: string,
+    private readonly each: readonly string[]) {
     const gl = canvas.getContext('webgl', { alpha: false, antialias: false, depth: true,
       powerPreference: 'high-performance' });
     if (!gl) { throw new Error('There is no WebGL here.'); }
@@ -25,7 +26,8 @@ export class GlCard {
   held(): void { if (this.gl.isContextLost()) { throw new Error('The WebGL context is lost.'); } }
   static part(c: Rgb): number[] { return [...c.map(n => n / 255), 0]; }
   // Takes up a program, and hands it its values, four numbers to each or to each of a row; and its pictures.
-  use(source: string, values: Readonly<Record<string, readonly number[]>>, pictures: Record<string, WebGLTexture> = {}): void {
+  use(source: string, values: Readonly<Record<string, readonly number[]>>,
+    pictures: Readonly<Record<string, WebGLTexture>> = {}): void {
     const { gl } = this, program = this.program(source);
     gl.useProgram(program.made);
     for (const [name, all] of Object.entries(values)) { gl.uniform4fv(this.at(program, name), all); }
@@ -43,7 +45,8 @@ export class GlCard {
     gl.drawArrays(gl.TRIANGLES, 0, corners.length / (4 * each.length));
   }
   // A picture of the page's, or plain numbers, one to a point.
-  picture(of: Shown | Uint8Array, [wide, tall]: readonly [number, number] = [0, 0], into = this.gl.createTexture()!): WebGLTexture {
+  picture(of: Shown | Uint8Array, [wide, tall]: readonly [number, number] = [0, 0],
+    into = this.gl.createTexture()!): WebGLTexture {
     const { gl } = this;
     gl.bindTexture(gl.TEXTURE_2D, into);
     if (of instanceof Uint8Array) {
