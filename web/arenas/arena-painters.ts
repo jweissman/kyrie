@@ -35,8 +35,11 @@ export class ArenaPainters {
     if (!this.plain) { return; }
     try { await this.other()?.ahead?.(...how); } catch (e) { this.without('The arena is drawn by another painter', e); }
   }
+  // What was wrong with the last that could not be had, or that failed as it drew.
+  why = '';
   private without(said: string, e: unknown): void {
     console.error(said, e);
+    this.why = e instanceof Error ? e.message : String(e);
     [this.all, this.best] = [this.all.slice(1), undefined];
   }
   // The best there is in place of the plain one, or the plain one again. Whether there was another to have.

@@ -10,6 +10,7 @@ import { ArenaRests } from '../arena-rests';
 import { ArenaSpared } from '../arena-spared';
 import { HallTiles, type HallFloor } from './hall-floor';
 import { HallHands } from './hall-hands';
+import { HallLights } from './hall-lights';
 import { HallPlay } from './hall-play';
 import type { Room } from './hall-room';
 import { HallRules } from './hall-rules';
@@ -43,8 +44,8 @@ export class HallPage {
   // The floor as each painter has it, by its name: a picture handed to one is no use to another.
   private readonly floors = new Map<string, HallFloor>();
   private readonly small = matchMedia('(pointer: coarse)').matches;
-  // Whether another painter is being made ready.
-  private turning = false;
+  private readonly lights = new HallLights({ ready: this.readies.bind(this), on: this.isLit.bind(this),
+    turns: this.turns.bind(this), why: this.why.bind(this) });
   // others: whoever else can draw it, asked for by X; it begins with the plain painter, always (ArenaPainters).
   constructor(readonly box: HTMLElement, { rules, room, others = [] }: { rules: HallRules; room: Room;
     others?: readonly (() => ArenaPainter)[] }) {
@@ -57,10 +58,12 @@ export class HallPage {
     this.hands = new HallHands({ box, square: this.square.bind(this), stands: this.stands.bind(this),
       uses: this.play.uses.bind(this.play), nearer: this.zoomed.bind(this), other: this.other.bind(this) });
     this.words = new HallWords({ takes: this.play.takes.bind(this.play), begins: this.begins.bind(this) });
-    box.after(this.words.box);
+    box.after(this.words.box, this.lights.line);
     this.page.fit();
     this.sized();
     requestAnimationFrame(this.drawn.bind(this));
+    // A phone is not asked for so much of its own accord.
+    if (!this.small) { void this.lights.set(); }
   }
   private static plain(this: void): ArenaPainter { return new ArenaPlain(); }
   private taken({ canvas }: ArenaPainter): void { this.box.prepend(canvas); }
@@ -71,25 +74,26 @@ export class HallPage {
     floors.set(by.name, had);
     return had;
   }
-  // Every effect on, or off again, once it can be drawn at all, the rest of it coming in as it is made; the play goes
-  // on meanwhile.
-  private async turned(): Promise<void> {
+  // All that is needed before the hall can be drawn with its lights; whether there is anybody to draw them. The rest of
+  // it comes in as it is made, and the play goes on meanwhile.
+  private async readies(): Promise<boolean> {
     const { painters, page, play: { room: { arena } } } = this;
-    if (this.turning) { return; }
-    this.turning = true;
-    try {
-      await painters.ready({ arena, canvas: page.dots }, HallPage.waits, () => false);
-      const by = painters.other();
-      if (by) { await this.floor(by).ready?.(); }
-      painters.turned(by);
-      this.spared.again();
-    } finally { this.turning = false; }
+    await painters.ready({ arena, canvas: page.dots }, HallPage.waits, () => false);
+    const by = painters.other();
+    if (by) { await this.floor(by).ready?.(); }
+    return !!by;
+  }
+  private isLit(): boolean { return !!this.painters.now.ahead; }
+  private why(): string { return this.painters.why; }
+  private turns(): void {
+    this.painters.turned();
+    this.spared.again();
   }
   private square(view: Point): Point { return this.lens.square(view); }
   private stands(): Point { return this.play.walk.at; }
   private other(key: string): void {
     if (key === 'KeyF') { this.frames.turned(); }
-    if (key === 'KeyX') { void this.turned(); }
+    if (key === 'KeyX') { void this.lights.turned(); }
     this.words.key(key);
   }
   // Fewer squares on a phone.
@@ -116,8 +120,8 @@ export class HallPage {
     this.looks(ms);
     const { page: { size, points, dots } } = this;
     this.scene.floor = this.floor(this.painters.now);
-    this.painters.paint(this.scene.frame({ size, points, canvas: dots, seconds: now / 1000,
-      still: this.still, spared: this.spared.gone }));
+    if (this.painters.paint(this.scene.frame({ size, points, canvas: dots, seconds: now / 1000,
+      still: this.still, spared: this.spared.gone })) === undefined) { this.lights.failed(); }
     this.frames.drawn(now, gap, () => `${dots.join(' by ')} points, ${this.painters.now.name}`, this.painters.now);
     this.says();
     this.rests.done(performance.now() - now, true);
