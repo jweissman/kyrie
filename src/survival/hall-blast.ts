@@ -19,7 +19,7 @@ interface Gone { id: number; from: Place; way: Place; since: number; force: numb
 export class HallBlast extends HallRested implements Stands {
   private static readonly ways: Readonly<Partial<Record<SpellId, Way>>> = {
     cone_of_cold: { far: 7, half: 0.56, every: 9, least: 4, near: 6.3, pace: 15, back: 0, chills: 2 },
-    gust_of_wind: { far: 8, half: 0.42, every: 5.5, least: 3, near: 4, pace: 17, back: 6, chills: 0 },
+    gust_of_wind: { far: 8, half: 0.42, every: 5.5, least: 3, near: 4, pace: 17, back: 8, chills: 0 },
   };
   private readonly aim: HallAim;
   private readonly way: Way;
