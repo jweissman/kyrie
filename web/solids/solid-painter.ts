@@ -68,8 +68,11 @@ export class SolidPainter {
       span: [hi[0] - lo[0], hi[1] - lo[1], hi[2] - lo[2], place.foot], lamp: [...lamp, bright * flicker],
       when: [seconds % 6400, 0, 0, 0] };
     gl.disable(gl.BLEND); gl.enable(gl.DEPTH_TEST); gl.depthMask(true); gl.depthFunc(gl.LEQUAL);
-    this.glass = this.sized(this.glass, [Math.ceil(wide / 2), Math.ceil(tall / 2)]);
-    this.onto(this.glass, () => { this.solids(scene, { ...told, flip: [place.water, 1, up, 0] }); });
+    const wet = Number.isFinite(place.edge);
+    if (wet) {
+      this.glass = this.sized(this.glass, [Math.ceil(wide / 2), Math.ceil(tall / 2)]);
+      this.onto(this.glass, () => { this.solids(scene, { ...told, flip: [place.water, 1, up, 0] }); });
+    }
     this.full = this.sized(this.full, [wide, tall]);
     this.onto(this.full, () => {
       // What the first kept is coloured and nothing else, so that what is open about whoever plays stays so.
@@ -77,6 +80,7 @@ export class SolidPainter {
       gl.depthFunc(gl.EQUAL);
       this.solids(scene, told);
       gl.depthFunc(gl.LEQUAL);
+      if (!wet) { return; }
       this.programs!.water.use(told, { ...scene.pictures, glass: [gl.TEXTURE_2D, this.glass!.laid.picture] });
       scene.drawWater();
     });
