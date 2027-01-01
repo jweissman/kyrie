@@ -26,6 +26,8 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('the beasts and peoples by hand', ()
     await rm(site, { recursive: true, force: true }); });
   test('it is reached from the arenas, and any one of them is opened, made to go, and left again', async () => {
     await page.goto(`http://localhost:${server.port}/arenas/index.html`);
+    // The list of places is behind a key since the hall is the way in (OR-14349).
+    await page.locator('.arena-frame').press('l');
     await press('Beasts and peoples');
     await press(/^Wolf/);
     await says('Dire Wolf');
