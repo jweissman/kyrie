@@ -218,3 +218,15 @@ Feature: Journeys over known ways
       whole, under the words of its one row, which is shut (docking-ring-1231, test/map-card-rows: beside them a long
       reason had been dropped)
     When: M22-beta, Game
+
+  @OR-14182 @P1 @requirement
+  Scenario: A way with nothing on it is gone in one press, and stops where there is something to choose
+    Wanted: fewer presses between two things worth deciding | the lead, 31 December, from eight led lives of a hundred moves (run
+      53057615617): 388 of 800 presses went from place to place, 227 of them single steps, and 78 walks went on for two presses or
+      more with nothing between them; a story takes about a quarter of a life's presses
+    How: ten of the 78 are read first, page by page, to say what each step told that was new. Then the lead's row names where it goes
+      and goes the whole way, stopping where there is danger, a find, somebody, a choice, a light going out, or a place first seen.
+      Acceptance: the same eight lives make half as many such walks; they miss no find, meeting or fight that they had; no story is
+      acted in less; each place that is passed first is still told in a line
+    Status: open (31 Dec)
+    When: M22-beta, Game
