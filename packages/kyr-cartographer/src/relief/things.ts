@@ -117,8 +117,8 @@ export class Things {
       default: return false;
     }
   }
-  private lit(kind: StructureThing, { box, cx, cy, facing }: Placed): boolean {
-    const { iron, flame } = Things;
+  private lit(kind: StructureThing, placed: Placed): boolean {
+    const { iron, flame } = Things, { box, cx, cy, facing } = placed;
     if (kind === 'brazier') {
       this.by.round(cx, cy, 0.3, ThingBrush.of3(iron, 0.8), 0.4); this.by.round(cx, cy, 0.34, iron, 0.6);
       this.by.on.round(cx, cy, 0.24, { colour: [214, 92, 38], high: 0.62, glow: true });
@@ -133,6 +133,8 @@ export class Things {
         this.by.round(cx + Math.cos(i * 0.7) * 0.36, cy + Math.sin(i * 0.7) * 0.34, 0.09, [104, 95, 82], 0.14);
       }
     }
+    const long = Math.max(box[2], box[3]);
+    if (kind === 'hearth' && long >= 4) { this.grate(placed, long); return true; }
     for (const [r, colour, high] of [[0.27, [208, 84, 34], 0.22], [0.18, [246, 140, 58], 0.3],
       [0.09, [255, 210, 130], 0.4]] as const) {
       if (this.by.cold && high > 0.25) { break; }
@@ -140,6 +142,23 @@ export class Things {
     }
     this.by.burns([cx, cy], [1.1, 7], { wide: 0.27, high: 0.22, steady: kind === 'hearth' });
     return true;
+  }
+  // A grate of four squares or more: a bed of coals the whole way along it, no two alike, and as many small fires on
+  // that as there is room for.
+  private grate({ cx, cy, across, dice }: Placed, long: number): void {
+    const fires = Math.floor(long - 1), wide = long - 1.1;
+    const coals: Colour[] = [[122, 40, 22], [176, 62, 28], [214, 92, 38]];
+    for (let i = 0, of = Math.round(wide * 14); i < of; i++) {
+      const off = ((i + dice.next()) / of - 0.5) * wide, aside = (dice.next() - 0.5) * 0.44;
+      const at = across ? [cx + off, cy + aside] as const : [cx + aside, cy + off] as const;
+      const high = 0.14 + 0.1 * dice.next(), colour = coals[Math.floor(dice.next() * 3)]!;
+      this.by.on.round(...at, 0.09 + 0.05 * dice.next(), { colour, high, to: high - 0.06, glow: true });
+    }
+    for (let i = 0; i < fires; i++) {
+      const off = ((i + 0.5) / fires - 0.5) * wide;
+      this.by.burns(across ? [cx + off, cy] : [cx, cy + off], [1.5 / fires, 7],
+        { wide: 0.27, high: 0.22, steady: true });
+    }
   }
   // A fireplace open to the room, between its jambs and under the breast of its chimney; one that is told to face along
   // the wall it is in is seen from above alone.
@@ -220,7 +239,7 @@ export class Things {
     for (let i = 0; i < n; i++) {
       const off = 0.15 + step * (i + 0.5), aside = 0.48 + 0.06 * dice.next(), plates = dice.next() < 0.3;
       const at = across ? [x + off, y + aside] as const : [x + aside, y + off] as const;
-      const clay: Colour = plates ? [186, 176, 152] : clays[Math.floor(dice.next() * 4)]!;
+      const clay: Colour = plates ? [142, 133, 114] : clays[Math.floor(dice.next() * 4)]!;
       const r = step * (plates ? 0.48 : 0.4), high = plates ? 0.7 : 0.8 + 0.08 * dice.next();
       this.by.round(...at, r, clay, high);
       this.by.round(...at, r * (plates ? 0.66 : 0.5), ThingBrush.of3(clay, plates ? 0.86 : 0.42), high);

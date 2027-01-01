@@ -32,7 +32,7 @@ export class Errands {
       says: 'The bowl is full of oil, and black at the lip. It has been out for a long time.', verb: 'Light the lamp',
       after: ['It is lit, and the king in the window has somebody\'s light on his hands.'], wakes: 'cleric' },
     'hall-of-the-tree kitchen/hearth': { id: 'kitchen_light', does: 'takes', title: 'The kitchen fire',
-      says: 'It is banked for the night, and has not been out since the house was built.', verb: 'Take a light from it',
+      says: 'It burns low the whole length of the grate, and has not been out since the house was built.', verb: 'Take a light from it',
       after: ['The fire settles. The oven across the way is cold.'], within: ['kitchen'] },
     'hall-of-the-tree kitchen/coldoven': { id: 'kitchen_light', does: 'gives', title: 'The bread oven',
       says: 'It is swept and laid, and the dough beside it has risen. Nobody has lit it.', verb: 'Light the oven',

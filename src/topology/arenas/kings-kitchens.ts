@@ -77,8 +77,14 @@ export class KingsKitchens {
   // No fire, and water down the one side of it, which goes out under the wall to the scullery's drain.
   private static larder(d: ArenaDraft): void {
     const there = { room: 'larder' } as const, { box } = ArenaDraft;
-    d.mark(box(39, 25.4, 16, 0.35), { lies: 'inlay', tone: 2, through: 0.3 });
-    d.mark(box(39, 25.75, 16, 2.25), { lies: 'water' });
+    // A runnel between two kerbs, from a dark mouth under the one wall to another under the other, with boards over it.
+    d.mark(box(39, 25.75, 16, 1), { lies: 'water' });
+    for (const y of [25.5, 26.75]) { d.mark(box(39, y, 16, 0.25), { lies: 'inlay', tone: 2, through: 0.3 }); }
+    for (const [mouth, lintel] of [[39, 39.7], [54.3, 54.1]] as const) {
+      d.mark(box(mouth, 25.75, 0.7, 1), { lies: 'bed' });
+      d.mark(box(lintel, 25.5, 0.2, 1.5), { lies: 'inlay', tone: 2 });
+    }
+    d.mark(box(47, 25.25, 2, 2), { lies: 'planks' });
     d.thing('shelf', [41, 19], { ...there, size: [3, 1], laid: 'crocks' });
     d.thing('shelf', [51, 19], { ...there, size: [3, 1], laid: 'crocks' });
     for (const x of [44, 45, 46, 50, 51]) { d.thing('barrel', [x, 24], there); }
