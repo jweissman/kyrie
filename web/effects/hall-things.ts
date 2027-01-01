@@ -31,7 +31,9 @@ export class HallThings {
     return GlCard.six.flatMap(([a, b]) => {
       const aside = (a - 0.5) * wide, up = (1 - b) * 1.05;
       const [px, py] = [wx * up * long - wy * aside, wy * up * long + wx * aside];
-      return [...this.card.put(x + px * unit, y + py * unit), middle + aside * across, line - up * tall * 1.06 * down, dark, across, down, 0, 0, 0, 0, 0, ...from, up, 0, 0, deep];
+      return [...this.card.put(x + px * unit, y + py * unit),
+        middle + aside * across, line - up * tall * 1.06 * down,
+        dark, across, down, 0, 0, 0, 0, 0, ...from, up, 0, 0, deep];
     });
   }
   // sunk: how far down in water somebody at a place is, in squares; the line where they meet it is at their place.

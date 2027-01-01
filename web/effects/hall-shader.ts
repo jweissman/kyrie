@@ -11,6 +11,15 @@ vec3 lying(vec2 uv) { vec3 s = min(texture2D(field, uv).rgb, 0.85); return s / (
 export const shine = `${lit} uniform vec4 sky;
 void main() { gl_FragColor = vec4(0.5 * sky.rgb * (1.0 + form.x * lying(at)), 0.5); }`;
 
+// What stands, told once in squares of the floor: place, a point of it as it is drawn, the row of the floor where
+// its light is read, and how far off it is; shape, how much of that light it has. onto: how squares go on the canvas.
+export const standing = `attribute vec4 place, shape; varying vec2 at; varying vec4 form, turned, self, stood;
+uniform vec4 onto;
+void main() {
+  vec2 p = place.xy * onto.xy + onto.zw; form = shape; turned = self = stood = vec4(0.0);
+  at = vec2(p.x, place.z * onto.y + onto.w) * 0.5 + 0.5; gl_Position = vec4(p, place.w, 1.0);
+}`;
+
 // A picture of the page's own. form: how much of it there is; whether it is to be lit here; and how much of the fires'
 // light it has. stood: where that is read.
 export const picture = `${lit} uniform sampler2D shown; uniform vec4 sky;
@@ -45,7 +54,8 @@ float there(vec2 p) {
 void main() {
   float up = stood.x, sum = 0.0, near; vec2 wide = form.yz * (0.012 + 0.11 * up);
   for (int y = -1; y <= 1; y++) { for (int x = -1; x <= 1; x++) {
-    near = (x == 0 ? 2.0 : 1.0) * (y == 0 ? 2.0 : 1.0); sum += near * there(at + vec2(x, y) * wide);
+    near = (x == 0 ? 2.0 : 1.0) * (y == 0 ? 2.0 : 1.0);
+    sum += near * there(at + vec2(x, y) * wide);
   } }
   float dark = up < 0.5 ? mix(0.92, 0.74, up * 2.0) : mix(0.74, 0.2, min(1.0, up * 2.0 - 1.0));
   gl_FragColor = vec4(vec3(0.031, 0.027, 0.055), 1.0) * form.x * dark * sum / 16.0;
