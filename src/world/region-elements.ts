@@ -25,7 +25,8 @@ import type { Region, Settlement } from './region-writer';
 // home: of a chain in the reference game's own hex, its town, what the ground is called, and the story at its end.
 export interface Element { id: string; kind: string; option: ElementOption; cell: number; values: Values;
   root: string; door?: string; home?: Home }
-interface Home { town: Settlement; name: string; story?: ElementStory }
+// (past: the places gone through to its story past the first, by which the nearest trouble is told of first: wayOff.)
+interface Home { town: Settlement; name: string; story?: ElementStory; past?: number }
 // A named thing of the land a root may stand on: its cells, and those an element of it could be at.
 interface Ground { cells: readonly number[]; stand: readonly number[]; name: string }
 type Sprung = Omit<Element, 'option'>;
@@ -118,7 +119,8 @@ export class RegionElements {
       if (!element.door && element.option.is === 'place') { element.door = element.id; }
       out.push(element); at = element;
     }
-    out.at(-1)!.home = { ...at.home!, story: end.story };
+    const past = out.filter(e => e.option.is === 'place').length - 1;
+    out.at(-1)!.home = { ...at.home!, story: end.story, past };
     return out;
   }
   // Every way from a kind down to one that has stories.
@@ -235,7 +237,8 @@ export class RegionElements {
   // Or seen from there, by a company that has been below, of a kind that says what is (glimpsed).
   private static track({ id, home, door, option }: Element): string[] {
     if (!home?.story) { return []; }
-    const values = { t: home.town.id, door: door!, track: JSON.stringify(`the track to ${home.name}`), fact: `${id}_told` };
+    const values = { t: home.town.id, door: door!, track: JSON.stringify(`the track to ${home.name}`), fact: `${id}_told`,
+      off: String(home.past) };
     return [...KyrTemplates.group(TownReturn.template, 'returntrack', values, 'elements'),
       ...option.glimpsed ? KyrTemplates.group(TownReturn.template, 'returnglimpse',
         { ...values, id, seen: JSON.stringify(option.glimpsed) }, 'elements') : []];

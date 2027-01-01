@@ -511,6 +511,15 @@ Feature: Countries and regions
     In: what a country's lakes grow
     Test: has one by the reference game's town, of a story nobody else in the country has, by a track from its wild
 
+  @OR-14164 @P1
+  Scenario: Of several with a trouble to tell, whoever has told the company of the fewest speaks first, and of the nearest
+    Spec: test/small/trouble-brought-up.test.ts
+    In: a trouble somebody knows of
+    Test: waits for one that is nearer, and for anybody who has told the company of fewer
+    Sources: OR-14164 (the lead, 31 December); OR-14162; OR-11113
+    Status: closed (1 Jan): bonds.kyr's outOfTurn. A trouble that says nothing of its way is as near as any first place
+      beyond the town, and only troubles are counted against whoever tells them
+
   Scenario: A story the land grew is brought up in the nearest town, unasked, by one of its people, and not where no town is near (OR-8127, OR-11113)
     Spec: test/lake-elements.test.ts
     In: what a country's lakes grow
