@@ -23,6 +23,7 @@ import { ActionFeedbackView } from '../src/presentation/action-feedback';
 import { Campaign } from '../src/campaign/campaign';
 import type { Battle } from '../src/battle';
 import { JourneyReport } from './journey-report';
+import { Called } from '../test/support/called';
 import { Played } from '../test/support/played';
 
 interface Timed { kind: string; ms: number }
@@ -66,7 +67,7 @@ export class SimBench {
     const timed: Timed[] = [];
     for (const [i, line] of lines.entries()) {
       // A line of a record of choices names a choice; one of a profile's steps (=id) is its command.
-      const offered = PlayerView.choices(s.campaign), re = new RegExp(line, 'i');
+      const offered = PlayerView.choices(s.campaign), re = Called.of(s, 'region__').like(new RegExp(line, 'i'));
       const c = line.startsWith('=') ? offered.find(x => x.choice.id === line.slice(1))
         : offered.find(x => re.test(x.choice.name));
       if (!c) { console.log(`layer ${layer}: step ${i + 1} not offered: ${line}`); break; }
