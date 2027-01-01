@@ -23,13 +23,14 @@ export class HallFilm {
   private static readonly sides: readonly Place[] = [[4.2, -0.7], [4.6, 0.5], [5.2, -0.1], [-4.4, 0.6], [-4.8, -0.5],
     [-5.4, 0.2]];
   private static readonly ahead: readonly Place[] = [[5, 0], [6.4, -0.7], [6.6, 0.8], [8, 0.1], [8.4, -1.3], [8.6, 1.3]];
-  private static readonly behind: readonly Place[] = [[-2.4, 0], [-3, 0.8], [-3.2, -0.7], [-4, 0.2], [-4.4, -0.9],
-    [-4.8, 1]];
+  private static readonly behind: readonly Place[] = [[-6, 0], [-6.6, 0.8], [-6.8, -0.7], [-7.6, 0.2], [-8, -0.9],
+    [-8.4, 1]];
   private static readonly crowds: readonly Place[] = [[7.5, -2.6], [8.3, -3.2], [8.4, -2], [9.2, -2.7], [-7.5, 2.4],
     [-8.2, 1.7], [-8.4, 3], [-9.2, 2.3]];
   private static readonly scenes: Readonly<Record<string, Scene>> = {
     missile: { goes: 0, foes: [...this.ahead, [9.6, 0.4], [9.9, -0.7], [10.4, 1]], slow: 0.6, lasts: 2 },
-    servant: { goes: 2.6, foes: [...this.ahead, [11, -0.4], [11.6, 0.9]], slow: 0.5, lasts: 2.6 }, field: { goes: 3, foes: this.behind },
+    servant: { goes: 2.6, foes: [...this.ahead, [11, -0.4], [11.6, 0.9]], slow: 0.5, lasts: 2.6 }, 
+    field: { goes: 1.2, foes: this.behind, across: 17, lasts: 3.4 },
     ball: { goes: 0, foes: this.crowds, slow: 0.3, across: 21 },
     reaction: { goes: 0, foes: this.sides, lasts: 2.6 }, ward: { goes: 0, foes: this.near, lasts: 2.5 },
     area: { goes: 0, foes: this.sides, across: 12, lasts: 2.8 }, cone: { goes: 0, foes: this.sides, lasts: 2.6 },

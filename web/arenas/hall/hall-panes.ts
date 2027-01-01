@@ -36,9 +36,14 @@ export class HallPanes {
   }
   // Its foot goes along the floor, and its head as far above that all the way, highest at its middle.
   private static pane(on: CanvasRenderingContext2D, way: number, lit: boolean): void {
+    // Never turned quite edge on to the eye, or there would be nothing of it to see.
+    const seen = Math.max(0.72, Math.abs(Math.sin(way))) * (Math.sin(way) < -0.1 ? -1 : 1);
+    const faces = Math.atan2(seen, Math.sign(Math.cos(way)) * Math.sqrt(1 - seen * seen));
     const { off, high, half } = this.is, steps = 20, foot: Point[] = [], head: Point[] = [];
     for (let i = 0; i <= steps; i++) {
-      const part = i / steps * 2 - 1, turn = way + part * half, [x, y] = [Math.cos(turn) * off, Math.sin(turn) * off];
+      const part = i / steps * 2 - 1, turn = faces + part * half;
+      const x = Math.cos(way) * off + (Math.cos(turn) - Math.cos(faces)) * off;
+      const y = Math.sin(way) * off + (Math.sin(turn) - Math.sin(faces)) * off;
       foot.push([x, y - 0.06]);
       head.push([x, y - high * (1 - 0.35 * part ** 4)]);
     }
