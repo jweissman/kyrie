@@ -37,7 +37,7 @@ export class HallRun {
   }
   private lie(): readonly Place[] { return this.sparks.lying.map(s => s.at); }
   // How many sparks make the next level, by a table of our own.
-  static needs(level: number): number { return Math.round(4 + 2 * (level - 1) + 0.3 * (level - 1) ** 2); }
+  static needs(level: number): number { return Math.round(12 + 8 * (level - 1) + 1.5 * (level - 1) ** 2); }
   get needs(): number { return HallRun.needs(this.level); }
   get over(): boolean { return this.fight.over; }
   get standing(): Standing {
@@ -98,6 +98,7 @@ export class HallRun {
     fighter.maxHp += more;
     fighter.hp += more;
     this.offers = HallCards.deal(kit, this.draws, this.level);
+    this.sparks.calls(this.fight.player.at, this.sees);
     this.say({ kind: 'level', level: this.level, cards: this.offers });
   }
   private takes(which?: number): void {
