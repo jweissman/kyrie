@@ -7,7 +7,7 @@ import type { HallLevel } from './hall-level';
 // to be had. edge: how red the edge of the page is, for what they have just lost; asks: what of how to go about they
 // have not done yet, and are told.
 export interface Saying { you?: Standing; offers?: Offered; taken: readonly string[]; fell: number;
-  had: readonly string[]; finds?: string; edge: number; asks: { walk: boolean; fan: boolean; things: boolean };
+  had: readonly string[]; finds?: string; edge: number; asks: { walk: boolean; fan: boolean; things?: 'found' | 'has' };
   over?: Extract<Happening, { kind: 'ends' }>; none: boolean }
 // What can be asked of the run by its words: one of the spells, another run, what whoever plays wears and carries, and
 // the way out, where there is somewhere that it leads.
@@ -33,8 +33,8 @@ export class HallWords {
     this.told.hidden = true;
     this.told.setAttribute('role', 'dialog');
     this.box.append(this.edge, this.how, this.sparks, this.line, this.life, this.told);
-    // By a finger, the line is itself the way to them (hall.css).
-    this.how.addEventListener('click', this.asks.opens);
+    // By a finger, the line is itself the way to them, and so is the one over the hall, at any time (hall.css).
+    for (const way of [this.how, this.line]) { way.addEventListener('click', this.asks.opens); }
     this.box.addEventListener('contextmenu', e => { e.preventDefault(); });
   }
   private static made(tag: string, className: string, textContent = ''): HTMLElement {
@@ -73,7 +73,7 @@ export class HallWords {
     if (laid !== this.laid) { this.lays(laid, how); }
     const ways = laid === 'none' ? how.finds ?? HallWords.ways(how.asks) : '';
     if (this.how.textContent !== ways) { this.how.textContent = ways; }
-    this.how.toggleAttribute('data-opens', laid === 'none' && how.asks.things);
+    this.how.toggleAttribute('data-opens', laid === 'none' && !!how.asks.things);
   }
   static get touch(): boolean { return matchMedia('(pointer: coarse)').matches; }
   // How to go about, said at the start: each part of it until it has been done. By touch there is no fan yet.
@@ -81,7 +81,8 @@ export class HallWords {
     const { touch } = this, goes = touch ? 'Touch the floor to walk.' : 'WASD or the right button to walk.';
     return [...walk ? [goes, 'Missiles go off by themselves.'] : [],
       ...fan && !touch ? ['The ring is full. Q or the middle button lets it go.'] : [],
-      ...things ? [`${touch ? 'Touch here' : 'I'} to put on what you have found.`] : []].join(' ');
+      ...things ? [`${touch ? 'Touch here' : 'I'} to ${things === 'found' ? 'put on what you have found' : 'see what you have'}.`] : []]
+      .join(' ');
   }
   private static part(bar: HTMLElement, part: number): void {
     const by = `scaleX(${Math.min(1, part).toFixed(3)})`;

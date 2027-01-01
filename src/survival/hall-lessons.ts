@@ -53,7 +53,7 @@ export class HallLessons {
     third: { name: 'A Third Charm', says: 'Each spell has room for three charms.' },
     twice: { name: 'Held Twice', says: 'Your signature can be held twice.' },
   };
-  private static readonly slots: Readonly<Record<SlotName, string>> = { primary: 'Primary', area: 'Area', aura: 'Aura',
+  static readonly slots: Readonly<Record<SlotName, string>> = { primary: 'Primary', area: 'Area', aura: 'Aura',
     reaction: 'Reaction', signature: 'Signature' };
   // What is offered, in words, each in the order it is taken by.
   static told({ spells, charm, slots = [], masteries }: Offered): Choice[] {

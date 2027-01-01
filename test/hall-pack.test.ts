@@ -51,23 +51,25 @@ describe('the pack of the hall\'s mage', () => {
     const { telling, id } = told(), needle = id('long_needle'), spell = (n: number) => telling.told.spells[n]!;
     telling.does({ wears: 'spell:burning_hands' });
     const { at } = telling.told.things[needle]!;
-    expect(at!['socket-0']).toEqual({ does: 'Magic Missile: 36 bolts at once, each 1d4 + 1 force. '
+    expect(at!['socket-0']).toEqual({ does: 'Magic Missile: 2 at once, each 1d4 + 1 force. '
       + 'Goes on through to the next behind.' });
     expect(at!['socket-1']!.not).toContain('there is no one shot for the Long Needle to send on');
     expect(telling.does({ wears: needle, at: 'socket-1' })).toBe(at!['socket-1']!.not!);
     expect(spell(1).charm).toBeUndefined();
     telling.does({ wears: needle });
-    expect([spell(0).charm, spell(0).does]).toEqual([needle, at!['socket-0']!.does!.slice('Magic Missile: '.length)]);
+    expect([spell(0).charm, spell(0).charms.map(c => c.says)]).toEqual([needle, ['Goes on through to the next behind.']]);
+    // And so does the signature, which is the same missiles.
+    expect(spell(4).charms).toEqual(spell(0).charms);
     telling.does({ doffs: needle });
     expect([spell(0).charm, telling.told.pack.includes(needle)]).toEqual([undefined, true]);
   });
-  it('has the spells a mage of its level can cast, each in one slot, and the signature stays in the first', () => {
-    const { telling } = told(), names = () => telling.told.spells.map(s => s.name);
+  it('has the spells a mage of its level can cast, each in one slot, and the missile stays in the first', () => {
+    const { telling } = told(), names = () => telling.told.spells.slice(0, 4).map(s => s.name);
     for (const spell of ['web', 'flaming_sphere', 'force_shield']) { telling.does({ wears: `spell:${spell}` }); }
     expect(names()).toEqual(['Magic Missile', 'Web', 'Flaming Sphere', 'Shield']);
     telling.does({ wears: 'spell:burning_hands', at: 'spell-1' });
     expect(names()).toEqual(['Magic Missile', 'Burning Hands', 'Flaming Sphere', 'Shield']);
     expect(telling.told.pack).toContain('spell:web');
-    expect(telling.does({ doffs: 'spell:magic_missile' })).toBe('The signature stays where it is');
+    expect(telling.does({ doffs: 'spell:magic_missile' })).toBe('Magic Missile stays where it is');
   });
 });

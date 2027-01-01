@@ -76,7 +76,7 @@ export class HallPack {
   // A spell to a place, and a charm to the socket of one; out again, with no place said. Why not, in words, where not.
   stands(spell: string, at?: number): string | undefined {
     const now = this.sockets.findIndex(s => s.spell === spell);
-    if (now === 0 || at === 0) { return 'The signature stays where it is'; }
+    if (now === 0 || at === 0) { return 'Magic Missile stays where it is'; }
     return this.tries(() => {
       if (at !== undefined) { Sockets.stands(this.store, HallNames.you, spell, at); } else if (now > 0) {
         Sockets.leaves(this.store, HallNames.you, now);
