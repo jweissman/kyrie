@@ -116,7 +116,7 @@ describe('a run in the hall', () => {
     expect(HallCast.pace(11, run.fight.player.fighter)).toBeCloseTo(6.75 * 1.1, 9);
     expect(self.lessons).toEqual(['burning_hands', 'force_shield']);
     self.rises();
-    expect(self.lessons).toEqual(['burning_hands', 'force_shield', 'flaming_sphere', 'web']);
+    expect(self.lessons).toEqual(['burning_hands', 'force_shield', 'flaming_sphere', 'web', 'protection_from_arrows']);
     for (const spell of ['burning_hands', 'web', 'force_shield'] as const) { self.rises(); self.learns(spell); }
     // Every slot is full, and so nothing more is offered but what may take the place of the last (HallLessons.late).
     expect(self.lessons).toEqual(['fireball']);
