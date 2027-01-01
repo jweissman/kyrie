@@ -98,9 +98,9 @@ describe('Character › Two lives of one country', () => {
     // By the row the page leads with, the letter given at one press (29 December). A bare talk, which the mage's page
     // does not offer beside it, had her asking whether he has eaten with the letter still in his pack.
     const [stranger, known] = [await thief.does('give_letter'), await mage.does('give_letter')];
-    // Known a turn later, once the letter is given: with whatever is said next, an answer to her question of the one
-    // she thinks well of already, or a question of his own.
-    const next = [await thief.does('_priest_matter'), await mage.does('_answer_true')];
+    // Known a turn later, once the letter is given: with whatever is asked next. The giving is answered alone, and what
+    // the keeper would ask of the mage waits its turn (OR-14094), where it had been put with the thanks.
+    const next = [await thief.does('_priest_matter'), await mage.does('_priest_matter')];
     expect(next.map(x => x.includes('let you use a library that few were let into'))).toEqual([false, true]);
     expect([stranger, known].map(x => x.includes('So the Prior sent you'))).toEqual([true, true]);
   }, 120000);
