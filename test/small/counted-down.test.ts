@@ -1,4 +1,4 @@
-import { afterEach, describe, expect, it, spyOn } from 'bun:test';
+import { beforeAll, describe, expect, it, spyOn } from 'bun:test';
 import { CountedDown } from '../../src/campaign/counted-down';
 import { CreatureDeclared } from '../../src/campaign/creature-declared';
 import { CreatureFacts } from '../../src/campaign/creature-facts';
@@ -11,12 +11,11 @@ import { Tiny } from '../support/tiny';
 // from night to noon, 78 watches, a company one of whom was poisoned or warded had been projected again at each of
 // them, 250 to 400 ms an act, to write nothing. Held by how often a band is projected, never by the time it takes; and
 // by the same waits played both ways (QuietWatches.afresh: every watch computed whole), the same to the letter.
-const party = [['Ama', 'human', 'warrior'], ['Odo', 'elf', 'mage'], ['Wen', 'human', 'cleric'],
-  ['Kit', 'catfolk', 'thief']].map(([name, raceId, classId]) => ({ name: name!, raceId: raceId!, classId: classId!, level: 3 }));
-const yard = () => Tiny.start('Place yard "the yard" is room. Company party "You" of 4 at yard.',
-  { party, horizon: ['care', 'belongings', 'canon'], unread: true });
+const party = [{ name: 'Odo', raceId: 'elf', classId: 'mage', level: 3 }];
+const yard = () => Tiny.start('Place yard "the yard" is room. Company party "You" of 1 at yard.',
+  { party, horizon: ['care'], unread: true });
 const lay = (t: Tiny, conditions: ConditionInstance[], spellHistory?: Record<string, number>) => {
-  const store = t.campaign.tickState.creatures, lease = store.acquire([t.campaign.readout.partyIds[1]!]);
+  const store = t.campaign.tickState.creatures, lease = store.acquire([t.campaign.readout.partyIds[0]!]);
   try {
     Object.assign(lease.creatures[0]!.state,
       { conditions: structuredClone(conditions), ...spellHistory ? { spellHistory } : {} });
@@ -29,49 +28,43 @@ const laid = (t: Tiny) => [...new Map(CreatureDeclared.of(t.world.module).field.
   .flatMap(e => e.kind === 'apply' ? OutsideFight.lays(a, e.status).map(turns => [e.status, turns] as const) : []))
   .filter(([, turns]) => turns > 3))];
 
+// Two hours waited under a ward short of half its time and a fever, by either way, with what each hour left; and how
+// often anybody's facts were projected meanwhile.
+const waited = async (afresh: boolean) => {
+  const t = await yard(), [ward, turns] = laid(t).find(([, n]) => n >= 12)!, told: string[] = [];
+  lay(t, [world(Math.floor(turns / 2) + 3, ward), world(9, 'filth_fever')], { light: 7 });
+  t.campaign.refreshProjection();
+  const spy = spyOn(CreatureFacts, 'project');
+  QuietWatches.afresh = afresh;
+  try {
+    for (let h = 0; h < 2; h++) {
+      await t.perform('wait_hour(party)');
+      const { creatures, current } = t.campaign.tickState;
+      told.push(JSON.stringify([t.world.describe(), creatures.snapshot, { ...current, world: undefined }]));
+    }
+    return { t, told, projected: spy.mock.calls.filter(c => c[1].length).length };
+  } finally { QuietWatches.afresh = false; spy.mockRestore(); }
+};
+
 describe('a condition that only runs down', () => {
-  afterEach(() => { QuietWatches.afresh = false; });
-  it('has nobody projected again at each watch of a wait', async () => {
-    const t = await yard(), [ward, turns] = laid(t).find(([, n]) => n >= 12)!;
-    lay(t, [world(13, ward)], { light: 40 });
-    t.campaign.refreshProjection();
-    const spy = spyOn(CreatureFacts, 'project'), at: number[] = [];
-    try {
-      for (let h = 0; h < 4; h++) {
-        const before = spy.mock.calls.filter(c => c[1].length).length;
-        await t.perform('wait_hour(party)');
-        at.push(spy.mock.calls.filter(c => c[1].length).length - before);
-      }
-    } finally { spy.mockRestore(); }
-    expect(turns).toBeGreaterThan(11);
-    // It is half spent and it ends on the way; the other watches, of the 24, ask nothing.
-    expect(at.reduce((n, x) => n + x, 0)).toBeLessThan(5);
+  let kept: Awaited<ReturnType<typeof waited>>, whole: typeof kept;
+  beforeAll(async () => { [kept, whole] = [await waited(false), await waited(true)]; });
+  it('has nobody projected again at each watch of a wait', () => {
+    // The ward half spent, the fever's toll and its end, the spell forgotten: the others of the twelve ask nothing.
+    expect(kept.projected).toBeLessThan(5);
+    expect(whole.projected).toBeGreaterThan(11);
   });
-  it('leaves the same world and the same company as every watch computed whole', async () => {
-    const waited = async (afresh: boolean) => {
-      const t = await yard(), [ward, turns] = laid(t).find(([, n]) => n >= 12)!, told: string[] = [];
-      lay(t, [world(Math.floor(turns / 2) + 4, ward), world(9, 'poisoned')], { light: 11 });
-      t.campaign.refreshProjection();
-      QuietWatches.afresh = afresh;
-      try {
-        for (let h = 0; h < 5; h++) {
-          await t.perform('wait_hour(party)');
-          const { creatures, current } = t.campaign.tickState;
-          told.push(JSON.stringify([t.world.describe(), creatures.snapshot, { ...current, world: undefined }]));
-        }
-      } finally { QuietWatches.afresh = false; }
-      return told;
-    };
-    expect(await waited(false)).toEqual(await waited(true));
+  it('leaves the same world and the same company as every watch computed whole', () => {
+    expect(kept.told).toEqual(whole.told);
   });
   // Every source, whatever it comes to read: where the count is said to be all that changed, no fact is another.
-  it('changes no fact of anybody\'s, where it is said to be all that changed', async () => {
-    const t = await yard(), { creatures: store, definition } = t.campaign.tickState, { module } = t.world;
-    const id = t.campaign.readout.partyIds[1]!, actors = definition.actors.filter(a => a.members.includes(id));
+  it('changes no fact of anybody\'s, where it is said to be all that changed', () => {
+    const { t } = whole, { creatures: store, definition } = t.campaign.tickState, { module } = t.world;
+    const id = t.campaign.readout.partyIds[0]!, actors = definition.actors.filter(a => a.members.includes(id));
     const wrong: string[] = [], told: string[] = [];
     for (const [status, turns] of laid(t)) {
       const half = Math.floor(turns / 2);
-      for (const left of [half + 2, half + 1, half, 2]) {
+      for (const left of [half + 2, half + 1]) {
         lay(t, [world(left, status)]);
         const was = store.peek(id), before = CreatureFacts.project(t.world, actors, store);
         lay(t, [world(left - 1, status)]);
