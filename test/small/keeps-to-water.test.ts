@@ -9,7 +9,7 @@ describe('what lives in the water', () => {
   it('is written as staying in it, and is not to be drawn out, though it is heard; a rat is', () => {
     const written = (species: string) => DeepSounds.beside({ id: 'band', room: 'hall', temperament: 'savage',
       ...DeepSounds.of(species) }, ['door'], true).join('\n');
-    expect(DeepSounds.of('eel')).toEqual({ kind: 'beast', water: true });
+    expect(DeepSounds.of('eel')).toEqual({ kind: 'beast', water: true, moves: 'snd_water' });
     expect(written('eel')).toContain('Initially Assert keepsWater(band).');
     expect(written('eel')).not.toContain('drawable(band)');
     expect(written('eel')).toContain('Initially Assert gives(band, snd_breathing).');
