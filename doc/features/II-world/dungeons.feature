@@ -1467,6 +1467,54 @@ Feature: Dungeons and sites
       somebody asked for it, or a story wants it. Opening a card never does
     When: M22-gamma, World
 
+  @OR-14312 @P1 @requirement
+  Scenario: A city is planned from a key, and its quarters differ in their grain
+    Wanted: "dense and rich cities with rivers and bridges, meaningfully different quarters" | the owner, 1 January
+      (asks/2027-01-01-out-through-the-gate.md; DR-713)
+    How: plain values: river, bridges, walls, gates, streets, squares, quarters, plots, and buildings with their heights and roofs, each
+      naming the pattern that made it. Acceptance: of two cities from two keys neither is the other's copy; every door is reached from
+      every gate; six quarters or more, and somebody shown a piece of each with no names tells them apart and says what is done there
+    Status: open (1 Jan)
+    When: M22-beta, World
+
+  @OR-14313 @P1 @requirement
+  Scenario: Buildings stand up: walls, storeys, roofs, towers and spires, from the street and from far over it
+    Wanted: "castles with tall walls and spires" | the owner, 1 January
+      (asks/2027-01-01-out-through-the-gate.md; DR-713)
+    How: drawn on the card from the plan's heights, in the hall's own way of seeing, with their shadows; a roof thins for whoever goes in under
+      it. Acceptance: the castle has its outside, made from the plan of its wings; the palace's quarter with five hundred buildings is
+      drawn at sixty frames a second on the owner's kind of card, from the whole down to one door with no jump
+    Status: open (1 Jan)
+    When: M22-beta, World
+
+  @OR-14314 @P1 @requirement
+  Scenario: The city lies on a table, and shows which patterns made it
+    Wanted: "give me a tool for starting to see how our city-building and architectural patterns are fitting together" | the owner, 1 January
+      (asks/2027-01-01-out-through-the-gate.md; DR-713)
+    How: the whole, zoomed smoothly to a street, and walked in at a press; each layer of the plan shown and hidden; what is pointed at says its
+      pattern, its quarter and what it was made from; another key, another city. Acceptance: it opens from the arenas' own list, and a
+      fault seen there is copied out in one press with the key and the place
+    Status: open (1 Jan)
+    When: M22-beta, World
+
+  @OR-14315 @P1 @requirement
+  Scenario: The gatehouse is two great towers and a bridge over the road, out of doors
+    Wanted: "I imagined that being much larger (and honestly mostly outdoors, ie part of the castle exterior too)" | the owner, 1 January
+      (asks/2027-01-01-out-through-the-gate.md; DR-713)
+    How: the bridge joins the towers over the gate, the wall is walked on from both of them, and the city is seen from its top. Acceptance: under
+      it, over it and along the wall are gone by foot with no page between, and the road goes on out of the gate into the quarter
+    Status: open (1 Jan)
+    When: M22-beta, World
+
+  @OR-14316 @P2 @requirement
+  Scenario: The air of a place is its own: smoke, ash, fog and leaves
+    Wanted: "ash and fog and smoke and leaves etc" | the owner, 1 January
+      (asks/2027-01-01-out-through-the-gate.md; DR-713)
+    How: read from the plan: a hearth smokes, a forge sheds ash, the river breeds fog, a garden its leaves. Acceptance: a quarter is known by its
+      air from far off; it gives way first where frames are short; nothing flashes (test/small/no-flash)
+    Status: open (1 Jan)
+    When: M22-beta, World
+
   @OR-14146 @P2 @requirement
   Scenario: The king's messenger carries letters out from the throne, each further than the last
     Wanted: "a simple messenger game could be fun to let me explore and review the props and layouts/designs -- you start at the
