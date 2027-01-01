@@ -8,7 +8,7 @@ export interface Dealt { id: number; who: string; at: Point; way: Point; with: s
   kills: boolean; last: boolean; since: number }
 
 // The blows of the last moments, each from when it is seen to tell, for whoever draws light and bits of them
-// (OR-14331): they stay a while after whoever was struck has gone.
+// (OR-14333): they stay a while after whoever was struck has gone.
 export class HallBlowsSeen {
   all: Dealt[] = [];
   // How long one is kept, in milliseconds.

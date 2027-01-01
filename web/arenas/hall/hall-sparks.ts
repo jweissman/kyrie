@@ -25,8 +25,10 @@ export class HallSparks {
   }
   static size({ since }: Lit): number { return Math.min(1, since / this.grows); }
   // So many milliseconds on, for whoever plays at a place. where: where a foe is that one goes to, while it is
-  // up, as one lies again once its foe has fallen; had: it has it.
-  on(ms: number, you: Point, { where, had }: { where(id: string): Point | undefined; had(id: string): void }): void {
+  // up, as one lies again once its foe has fallen; had: it has it; yours: one has
+  // come to whoever plays.
+  on(ms: number, you: Point, { where, had, yours }: { where(id: string): Point | undefined;
+    had(id: string): void; yours(): void }): void {
     for (const [id, lit] of this.all) {
       lit.since += ms;
       if (!lit.comes) { continue; }
@@ -37,7 +39,7 @@ export class HallSparks {
       const [dx, dy] = [to[0] - lit.at[0], to[1] - lit.at[1]], far = Math.hypot(dx, dy);
       if (far <= by + 0.2) {
         this.all.delete(id);
-        if (lit.to !== undefined) { had(lit.to); }
+        if (lit.to === undefined) { yours(); } else { had(lit.to); }
         continue;
       }
       lit.at = [lit.at[0] + dx / far * by, lit.at[1] + dy / far * by];

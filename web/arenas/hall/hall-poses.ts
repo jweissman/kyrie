@@ -10,8 +10,11 @@ export class HallPoses {
   // falls, and lifts its club; whirl and lift: how long one part of a sling's way round is, and the whole lift, in
   // milliseconds.
   private static readonly is = { ways: 16, few: 8, steps: 8, falls: 5, lifts: 5, whirl: 48, lift: 320 } as const;
+  // How many of the sparks that one has gathered are drawn.
+  private static readonly few = [0, 2, 5, 9, 14] as const;
   static nearest(rat: Rat): { key: string; rat: Rat } {
-    const { is } = HallPoses, { kind, whirls, raised, smote, has = 0 } = rat, here = HallRats.seen(rat);
+    const { is } = HallPoses, { kind, whirls, raised, smote, has: full = 0 } = rat, here = HallRats.seen(rat);
+    const has = HallPoses.few.findLast(n => n <= full)!;
     const ways = whirls === undefined && !raised && !smote ? is.ways : is.few;
     const way = HallPoses.way(rat.facing, ways), lies = HallRats.down(rat);
     // With its club up, or down, it stays where it is.
@@ -20,7 +23,7 @@ export class HallPoses {
     const whirl = whirls === undefined ? undefined : Math.floor(whirls / is.whirl) * is.whirl;
     const lift = raised && Math.min(is.lifts, Math.round(raised.since / is.lift * is.lifts)) * is.lift / is.lifts;
     const blow = raised ?? smote, at = blow && HallPoses.toward(here, blow.at);
-    const key = [kind, way, step, runs ? 1 : 0, fell, whirl, lift, at?.join(','), smote ? 1 : 0, Math.min(14, has)];
+    const key = [kind, way, step, runs ? 1 : 0, fell, whirl, lift, at?.join(','), smote ? 1 : 0, has];
     return { key: key.join('/'),
       rat: { kind, was: [0, 0], at: [0, 0], since: 0, facing: way, gone: step * stride, stood: runs ? 0 : Infinity, has,
         ...whirl !== undefined && { whirls: whirl }, ...lies && { dead: HallRats.falling(fell) },

@@ -9,7 +9,7 @@ import { HallRoom } from '../web/arenas/hall/hall-room';
 import { HallRules, type Far } from '../web/arenas/hall/hall-rules';
 import type { Said, Told } from '../web/arenas/hall/hall-told';
 
-// The one record of a blow (OR-14331), which whoever draws one needs nothing besides.
+// The one record of a blow (OR-14333), which whoever draws one needs nothing besides.
 const floor = HallRoom.room(), ground = HallRoom.ground(floor);
 const about = (tick: number): Place => [30 + 4 * Math.cos(tick / 25), 20 + 4 * Math.sin(tick / 25)];
 const told = (key: string, ticks: number): Receipt[] => {

@@ -5,6 +5,7 @@ import { ArenaFigure } from '../arena-figure';
 import type { ArenaGround } from '../arena-ground';
 import { HallBlowsSeen } from './hall-blows-seen';
 import { HallBolts, type End } from './hall-bolts';
+import { HallFeel } from './hall-feel';
 import { HallFound } from './hall-found';
 import { HallFlights } from './hall-flights';
 import type { Asked, Hand } from './hall-hands';
@@ -26,9 +27,11 @@ export class HallPlay {
   readonly spells = new HallSpells();
   readonly stones = new HallFlights();
   readonly found = new HallFound();
-  private readonly gathers = { where: this.rats.stands.bind(this.rats), had: this.rats.has.bind(this.rats) };
   readonly hurts = new HallHurts();
   readonly blows = new HallBlowsSeen();
+  readonly feel = new HallFeel();
+  private readonly gathers = { where: this.rats.stands.bind(this.rats), had: this.rats.has.bind(this.rats),
+    yours: this.feel.gold.bind(this.feel) };
   readonly bolts = new HallBolts(this.where.bind(this));
   readonly ground: ArenaGround;
   // How many bolts and blows have met anything, and how many rats have fallen.
@@ -63,7 +66,8 @@ export class HallPlay {
   // Another run, by its key.
   opens(key: string): void {
     this.rules.opens(key);
-    for (const those of [this.rats, this.sparks, this.bolts, this.spells, this.stones, this.found, this.blows]) {
+    for (const those of [this.rats, this.sparks, this.bolts, this.spells, this.stones, this.found, this.blows,
+      this.feel]) {
       those.clear();
     }
     this.walk = new HandWalk(this.ground, this.room.start);
@@ -95,6 +99,7 @@ export class HallPlay {
   // The next frame: the hand first, then all else.
   on(ms: number, { asked, heading }: Hand): void {
     const { walk, rules, bolts, rats, sparks, cast } = this;
+    this.feel.on(ms);
     if (this.still) { return; }
     for (const one of asked) { this.does(one); }
     walk.full = rules.you?.pace ?? walk.full;
@@ -105,7 +110,7 @@ export class HallPlay {
     cast.since += ms;
     rules.on(ms, walk.at);
     for (const heard of rules.taken()) { this.hear(heard); }
-    rats.on(ms, walk.at);
+    rats.on(this.feel.held ? 0 : ms, walk.at);
     this.stones.on(ms);
     this.found.on(ms);
     if (this.finds && (this.finds.since += ms) > HallPlay.told) { this.finds = undefined; }
@@ -173,6 +178,7 @@ export class HallPlay {
     if (r.kind === 'ends') { this.over = r; }
     // They turn to the way the flames go out of their hand.
     if (r.kind === 'fans') { Object.assign(this.cast, { aim: Math.atan2(r.way[1], r.way[0]), since: 0 }); }
+    this.feel.told(r, this.walk.at);
     this.spells.told(r);
     this.stones.told(r);
     this.found.told(r);
@@ -195,7 +201,7 @@ export class HallPlay {
     if (you) { this.hurts.lost(harm.harm, harm.with === HallNames.wound); }
     if (!at) { return; }
     const dealt = this.blows.add(harm, at, last);
-    if (!you) { this.rats.struck(dealt); }
+    if (you) { this.feel.hurt(dealt); } else { this.rats.struck(dealt); }
   }
   // What a bolt did is seen as it comes there; one that did no harm is seen to have come.
   private came({ on, fell, harms = [], last = false }: End, way: Point): void {

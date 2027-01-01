@@ -27,8 +27,10 @@ export class HallPictures {
     });
   }
   // A rat each way it faces, at each part of its step, and dead, its shadow with it: a hundred of them are then laid as
-  // a hundred pictures, and none is drawn. rat: how many ways, how many parts of a step, how many squares one picture
-  // is, and how far a whole step goes, by which its legs are drawn (ArenaRatFigure).
+  // a hundred pictures, and none is drawn. Each has a light edge, by which it is told from the floor, and eyes that
+  // shine; in the last row, where it gathers itself to bite, both are brighter (OR-14332). rat: how many ways, how many
+  // parts of a step, how many squares one picture is, and how far a whole step goes, by which its legs are drawn
+  // (ArenaRatFigure).
   static readonly rat = { ways: 16, steps: 6, across: 1.5, whole: 2 * Math.PI / 5 } as const;
   // Which of its ways is nearest to that which one faces, however often it has turned about, and to whichever side.
   static way(facing: number): number {
@@ -37,11 +39,14 @@ export class HallPictures {
   }
   static rats(unit: number): HTMLCanvasElement {
     const { ways, steps, across, whole } = this.rat, one = Math.ceil(across * unit);
-    return this.canvas(ways * one, (steps + 1) * one, on => {
-      for (let y = 0; y <= steps; y++) {
+    return this.canvas(ways * one, (steps + 2) * one, on => {
+      for (let y = 0; y <= steps + 1; y++) {
         for (let x = 0; x < ways; x++) {
           const how = { facing: x / ways * 2 * Math.PI, gone: y / steps * whole, dead: y === steps };
-          ArenaRatFigure.draw(on, [(x + 0.5) * one, (y + 0.5) * one], unit, how);
+          const at = [(x + 0.5) * one, (y + 0.5) * one] as const, shines = how.dead ? 0 : y > steps ? 1 : 0.5;
+          ArenaRatFigure.edge(on, at, unit, { ...how, shines });
+          ArenaRatFigure.draw(on, at, unit, how);
+          ArenaRatFigure.eyes(on, at, unit, { ...how, shines });
         }
       }
     });

@@ -42,7 +42,7 @@ export class HallFoes {
     const now = rat.dead !== undefined ? lies : rat.raised ? up : rat.smote ? down : wide;
     const near = HallPoses.nearest(rat), draws = HallFoes.by(rat.kind).bind(HallFoes, near.rat);
     return { id, at, put, unit, tall, wide: now, pale, burnt, body: HallBeasts.body(rat, still),
-      draw: HallFoes.kept.lays({ key: near.key, tall: tall * 1.6, wide: Math.max(now, 1.2), draws }),
+      draw: HallFoes.kept.lays({ who: id, key: near.key, tall: tall * 1.6, wide: Math.max(now, 1.2), draws }),
       pose: { key: near.key, draw: draws } };
   }
   private static by(kind: Rat['kind']): typeof HallFoes.person {

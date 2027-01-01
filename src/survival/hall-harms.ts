@@ -7,7 +7,7 @@ import type { Happening, Place } from './hall-types';
 // brought it, if one did.
 export interface Struck { with?: string; way?: Place; bolt?: number }
 
-// The one record of a blow that did harm (OR-14331): whose it was and on whom, with what, which way, how much of what
+// The one record of a blow that did harm (OR-14333): whose it was and on whom, with what, which way, how much of what
 // they had it took, and whether they fell by it. Whoever draws a blow needs nothing else.
 export class HallHarms {
   // Of what the rules have said, in order; on: who was struck, by their name.

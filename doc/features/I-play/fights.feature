@@ -2468,11 +2468,23 @@ Feature: Fights that cost
     Status: closed (1 Jan, hall-runs-0101): src/survival/hall-bands, hall-bites, hall-blows, hall-turns and hall-things; counted without a page
       by scripts/survival/hall-news. Twenty keys by each of four plain players
 
-  @OR-14331 @P2
+  @OR-14332 @P1
+  Scenario: A foe is seen in the dark before it bites, and what whoever plays does and takes is felt
+    Spec: test/small/hall-feel.test.ts
+    Test: a foe is lighter the nearer it is, and lightest as it gathers itself to bite; and its eyes are larger
+    Sources: OR-14332 (the lead, 1 January): rats "hard to see in the dark until hit"; gold, a level, being hurt and the ring let go "felt as
+      well as seen; the ring most"
+    Spec: test/small/hall-feel.test.ts
+    Test: the ring let go pushes the view back from where it went, holds the foes three frames, and goes out over the floor
+    Spec: test/small/hall-feel.test.ts
+    Test: a blow pushes the view the way that it went, the further the harder it was, and a wound does not
+    Status: closed (1 Jan, hall-runs-0101): web/arenas/hall/hall-feel and hall-eyes
+
+  @OR-14333 @P2
   Scenario: Every blow in the hall is told in one record, by which it can be drawn
     Spec: test/hall-harms.test.ts
     Test: each blow that does harm is told once: on whom, with what, how much of what they had, and whether it killed
-    Sources: OR-14331 (the lead, 1 January): "for every blow its direction, its harm against what the foe had, and whether it killed"
+    Sources: OR-14333 (the lead, 1 January): "for every blow its direction, its harm against what the foe had, and whether it killed"
     Spec: test/hall-harms.test.ts
     Test: a blow has the way that it went, a length of one, and a wound has none
     Spec: test/hall-harms.test.ts
