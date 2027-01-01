@@ -92,7 +92,7 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('the plain hall by hand', () => {
   // As many cards as the books have a mage learn of (test/hall-run): two at the second level.
   test('a run is played to its end: a card is taken by its key, what killed is named, and one press begins another',
     async () => {
-    await opened('k94');
+    await opened('k45');
     const told = page.locator('.hall-told'), line = page.locator('.hall-line');
     await page.waitForFunction(() => /^5 of 5 hit points/.test(document.querySelector('.hall-line')!.textContent!));
     const cards: number[] = [];
