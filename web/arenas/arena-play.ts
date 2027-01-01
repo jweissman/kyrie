@@ -1,4 +1,5 @@
 import type { Point } from 'kyr-cartographer';
+import { ArenaBeen } from './arena-been';
 import { ArenaBlows, type Figures } from './arena-blows';
 import { ArenaDraws } from './arena-draws';
 import type { Bearing } from './arena-figure';
@@ -24,6 +25,7 @@ export class ArenaPlay {
   killed = 0;
   private readonly ground: ArenaGround;
   private readonly draws: ArenaDraws;
+  private readonly been: ArenaBeen;
   private spare = 0;
   private stood = 0;
   private ticks = 0;
@@ -36,6 +38,7 @@ export class ArenaPlay {
   constructor(readonly arena: Arena, readonly person = new ArenaPerson()) {
     const { rules: { rat } } = person;
     this.ground = new ArenaGround(arena);
+    this.been = new ArenaBeen(arena, person.been(arena.kind));
     this.draws = new ArenaDraws(`${arena.kind} ${arena.key}`);
     this.rats = new ArenaRats(this.ground, this.draws, rat ?? ArenaPerson.nobody,
       { many: rat ? arena.rats ?? 0 : 0, from: arena.start.at });
@@ -79,6 +82,7 @@ export class ArenaPlay {
     if (this.holds && --this.holds) { return; }
     this.ticks++;
     if (this.lain) { this.lies(); } else { walk.tick(); }
+    this.been.at(walk.at);
     this.loose.shoved(walk.at, walk.heads);
     this.stood = walk.pace > 0.05 ? 0 : this.stood + 1;
     if (this.swing) { this.swung(); }

@@ -1,5 +1,6 @@
 import type { Point, Pointed } from 'kyr-cartographer';
 import { ArenaAside, type Shown } from './arena-aside';
+import { ArenaBelow } from './arena-below';
 import { ArenaCanvas } from './arena-canvas';
 import { ArenaFrames } from './arena-frames';
 import { ArenaLens } from './arena-lens';
@@ -130,8 +131,9 @@ export class ArenaView {
     const { lens } = this, how = { ceiling: this.ceiling, painter, wait, wake: this.wake.bind(this),
       room: this.roomed.bind(this) };
     const next = { by: painter, tiles: new ArenaTiles(play.arena, how), over: new ArenaOver(play.arena, how),
+      below: new ArenaBelow(play.arena, play.person.been(play.arena.below?.arena ?? ''), how),
       standing: new ArenaStanding(play, lens, painter, how.wake) };
-    await Promise.all([next.tiles.ready(), next.over.ready(), painter.ahead?.({ arena: play.arena,
+    await Promise.all([next.tiles.ready(), next.over.ready(), next.below.ready(), painter.ahead?.({ arena: play.arena,
       canvas: this.page.dots }, ArenaView.soon)]);
     return next;
   }
@@ -208,7 +210,7 @@ export class ArenaView {
     this.room = true;
     return this.told(performance.now(), 16, shown);
   }
-  private told(now: number, ms: number, { tiles, over, standing }: Shown): { frame: Frame; more: boolean } {
+  private told(now: number, ms: number, { tiles, below, over, standing }: Shown): { frame: Frame; more: boolean } {
     const { lens, still, page: { points, size, dots }, at: outlined } = this, { play } = standing;
     const { bearing: { facing, swing = 0 } } = play;
     const floor = tiles.laid(lens, size, points), who = standing.who(points, size);
@@ -216,7 +218,7 @@ export class ArenaView {
     const above = over.laid({ lens, size, points }, this.peeked ? [at, this.peeked] : [at], ms);
     return { more: floor.more || above.more, frame: { view: lens, points, size, still, arena, who, holes,
       seconds: still ? ArenaView.still : now / 1000, canvas: dots, outlined,
-      spared: this.spared.gone, tiles: floor.tiles, over: above.tiles,
+      spared: this.spared.gone, tiles: [...floor.tiles, ...below.laid()], over: above.tiles,
       things: [...who, ...standing.loose(size), ...standing.crystals(size)].sort((a, b) => a.at[1] - b.at[1]),
       rings: [{ at, wide: 0.55, through: 0.6 }, ...goal ? [{ at: goal, wide: 0.3 }] : []],
       ...swing && { swing: { at, facing, part: swing } } } };

@@ -35,6 +35,10 @@ export interface Crystal { name: string; of: string; cut: string; at: Point; rea
 export interface Overhead { of: string; beneath: readonly Point[];
   layers?: readonly { path: string; tiles: readonly string[] }[]; piece?: Single }
 export interface Single { box: Box; path: string; units: readonly number[] }
+// The floor at the foot of a stair of it: which arena that is; its picture, bare where this one's floor hides it, and
+// where that lies here; its rooms and ways, as they lie here; and which of them the stair comes down in.
+export interface Below { arena: string; path: string; box: Box;
+  rooms: readonly { name: string; line: readonly Point[] }[]; foot: string }
 // tiles: those there are, where there is nothing on the rest.
 export interface Kept { units: number[]; tile: number; over: number; tiles?: readonly string[] }
 // An arena as scripts/arenas/tiles.ts writes it: its picture's corner and size in squares; the points to a square it is
@@ -46,7 +50,7 @@ export interface Arena {
   box: [number, number, number, number]; picture: Kept; pointed?: Standing[];
   spawns?: readonly Way[]; loose?: readonly Loose[]; kinds?: Readonly<Record<string, LooseKind>>;
   fires?: readonly Fire[]; water?: readonly Pool[];
-  overhead?: readonly Overhead[]; crystals?: readonly Crystal[];
+  overhead?: readonly Overhead[]; below?: Below; crystals?: readonly Crystal[];
   // held: what the shelves, the crates and the tombs hold, by the name of each (src/world/contents.ts).
   held?: Readonly<Record<string, Held>>;
   // rats: how many it has. wakes: where one who falls there wakes, if not where one comes in.

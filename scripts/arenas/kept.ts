@@ -4,6 +4,7 @@ import type { ArenaSheet } from '../../src/topology/arenas/arena-types';
 import { ArenaBook } from './arena-book';
 import { ArenaRules } from './arena-rules';
 import { ArenaTiles } from './arena-tiles';
+import { SeenBelow, type Flat } from './seen-below';
 import { ArenaTellings } from './arena-told';
 
 // The arenas the site has behind the title's sword (OR-14119), drawn as it is built and never checked in: each is drawn
@@ -33,9 +34,13 @@ export class ArenasKept {
     const made = join(site, 'arenas/made'), sheets: string[] = [];
     await mkdir(made, { recursive: true });
     for (const { kind, key } of this.shown) {
-      const at = await this.drawn(kind, key, await this.digest(ArenaBook.all.laid(kind, key)));
+      const laid = ArenaBook.all.laid(kind, key), told = [laid, SeenBelow.under(laid)];
+      const at = await this.drawn(kind, key, await this.digest(told));
       await cp(join(at, kind), join(made, kind), { recursive: true });
-      sheets.push(JSON.stringify(ArenaTellings.of(await Bun.file(join(at, `${kind}.json`)).json() as ArenaSheet)));
+      const { below, ...sheet } = await Bun.file(join(at, `${kind}.json`)).json() as ArenaSheet & { below?: Flat };
+      // A floor that there is no going down to is not seen either.
+      const goes = below && this.shown.some(s => s.kind === below.arena);
+      sheets.push(JSON.stringify({ ...ArenaTellings.of(sheet), ...goes && { below } }));
     }
     await Bun.write(join(made, 'arenas.js'), `self.kyrieArenas=[${sheets.join(',')}];\nself.kyrieRules=${
       JSON.stringify(await ArenaRules.all())};`);
