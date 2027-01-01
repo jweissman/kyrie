@@ -3235,6 +3235,7 @@
     "test/hall-fight.test.ts": 1400,
     "test/floors-loose.test.ts": 1600,
     "test/floors-furnished.test.ts": 3200,
-    "test/stairs-hung.test.ts": 3600
+    "test/stairs-hung.test.ts": 3600,
+    "test/figure-cloak.test.ts": 2300
   }
 }

@@ -1,9 +1,9 @@
 import { describe, expect, test } from 'bun:test';
-import { FigureMesh } from '../../web/arenas/figure/figure-mesh';
-import { Moves } from '../../web/arenas/figure/moves';
-import { Poses } from '../../web/arenas/figure/poses';
-import type { Stance } from '../../web/arenas/figure/stances';
-import { Nested } from './figure-nested';
+import { FigureMesh } from '../web/arenas/figure/figure-mesh';
+import { Moves } from '../web/arenas/figure/moves';
+import { Poses } from '../web/arenas/figure/poses';
+import type { Stance } from '../web/arenas/figure/stances';
+import { Nested } from './support/figure-nested';
 
 // A cloak lies over the coat that is under it, and no more of either is seen than that (OR-14191).
 const mesh = FigureMesh.mesh();
