@@ -1,16 +1,19 @@
 import { cp, mkdir, readdir, rename, rm } from 'node:fs/promises';
 import { join, resolve } from 'node:path';
+import { ArenaBook } from './arena-book';
 import { ArenaTiles } from './arena-tiles';
 
 // The arenas the site has behind the title's sword (OR-14119), drawn as it is built and never checked in: each is drawn
-// from a kind and a key, so it is kept by a digest of all it is drawn from, and one unchanged since costs nothing.
+// from a kind and a key, so it is kept by a digest of all it is drawn from, which is the code that draws and the arena
+// as it is told, in plain values; and one unchanged since costs nothing, whatever becomes of another.
 export class ArenasKept {
   private static readonly root = resolve(import.meta.dir, '../..');
   static readonly dir = join(this.root, 'node_modules/.cache/kyrie-arenas');
   // Those shown, in the order they are offered.
   static readonly shown = [{ kind: 'great-hall', key: 'one' }] as const;
-  private static readonly from = ['packages/kyr-cartographer/src', 'src/topology/arenas', 'scripts/arenas'];
-  static async digest(root = this.root): Promise<string> {
+  private static readonly from = ['packages/kyr-cartographer/src', 'scripts/arenas'];
+  private static readonly sheets = 'src/topology/arenas/arena-sheets.ts';
+  static async digest(told: unknown, root = this.root): Promise<string> {
     const hash = new Bun.CryptoHasher('sha256');
     for (const from of this.from) {
       const files = await readdir(join(root, from), { recursive: true });
@@ -18,14 +21,15 @@ export class ArenasKept {
         hash.update(`${from}/${file}\n`).update(await Bun.file(join(root, from, file)).text());
       }
     }
+    hash.update(await Bun.file(join(root, this.sheets)).text()).update(JSON.stringify(told));
     return hash.digest('hex').slice(0, 16);
   }
   // Put beside a site's arenas' page: the pictures, and every sheet in one script the page reads them from.
   static async put(site: string): Promise<void> {
-    const made = join(site, 'arenas/made'), digest = await this.digest(), sheets: string[] = [];
+    const made = join(site, 'arenas/made'), sheets: string[] = [];
     await mkdir(made, { recursive: true });
     for (const { kind, key } of this.shown) {
-      const at = await this.drawn(kind, key, digest);
+      const at = await this.drawn(kind, key, await this.digest(ArenaBook.all.laid(kind, key)));
       await cp(join(at, kind), join(made, kind), { recursive: true });
       sheets.push(await Bun.file(join(at, `${kind}.json`)).text());
     }

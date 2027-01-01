@@ -29,11 +29,12 @@ jobs:
       - uses: oven-sh/setup-bun@v2
         with: { bun-version: 1.4.3 }
       # The arenas' pictures, drawn as the site is built and kept by a digest of what they are drawn from
-      # (scripts/arenas/kept.ts): the newest kept are fetched, and drawn again only where the digest is not theirs.
+      # (scripts/arenas/kept.ts), each arena by its own: the newest kept are fetched, and one is drawn again only where
+      # the digest is not its own.
       - uses: actions/cache@v4
         with:
           path: kyrie/node_modules/.cache/kyrie-arenas
-          key: "arenas-${{ hashFiles('kyrie/packages/kyr-cartographer/src/**', 'kyrie/src/topology/arenas/**', 'kyrie/scripts/arenas/**') }}"
+          key: "arenas-${{ hashFiles('kyrie/packages/kyr-cartographer/src/**', 'kyrie/src/topology/arenas/**', 'kyrie/scripts/arenas/**', 'kyrie/data/generation/prop-patterns.json') }}"
           restore-keys: arenas-
       # The adventures' heads made before the specs that draw worlds, and kept for the site's build after them.
       - run: bun install --frozen-lockfile && bun scripts/heads-build.ts && bun test test/play-session.test.ts test/save-codec.test.ts test/frontier.test.ts && bun run web:build
