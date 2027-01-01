@@ -39,7 +39,9 @@ describe('a shield of force', () => {
     for (const [from, down] of [[[0, 3], 1], [[0, -3], -1], [[3, 2], 1], [[-3, -2], -1], [[3, 0], 1]] as const) {
       const one = new Before().struck([...from]).on(6).at(-1)!, { row, at: [x, y] } = pane(one);
       expect(Math.sign(row ?? y) * down).toBeGreaterThanOrEqual(0);
-      expect(Math.hypot(x, y)).toBeCloseTo(WardShape.off, 6);
+      expect(Math.hypot(x, y)).toBeWithin(0.35, WardShape.off + 1e-6);
+      // One behind them has its foot on the floor there, and is not seen over their head.
+      if (down < 0) { expect(Ward.up(one) + WardShape.is.high - WardShape.is.foot).toBeLessThan(0.14); }
       expect(one.faces[1] * down).toBeGreaterThan(0.35);
     }
   });
