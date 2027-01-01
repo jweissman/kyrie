@@ -2,6 +2,7 @@ import { StructurePlan, type PlaceBook, type PlanLeaving, type Point, type Struc
 import { ArenaDraft } from '../arenas/arena-draft';
 import type { Laid, Spawn } from '../arenas/arena-types';
 import { CityWards } from './city-wards';
+import { WardSeen } from './ward-seen';
 
 interface Floor { floor: number; name: string; asks: string; start: Point }
 
@@ -22,6 +23,8 @@ export class CanalAndCastle {
     'canal-and-castle-wall': { floor: 3, name: 'The castle wall', asks: 'A wall between two towers, over the gate.',
       start: [96, 7] } };
   static readonly kinds: readonly string[] = Object.keys(this.floors);
+  private static readonly kindsBy: ReadonlyMap<number, string> =
+    new Map(Object.entries(this.floors).map(([kind, { floor }]) => [floor, kind]));
   readonly record: Structure;
   // book: what a city is made of, which whoever asks for one hands in.
   constructor(book: PlaceBook) {
@@ -31,13 +34,14 @@ export class CanalAndCastle {
   laid(key: string, kind: string): Laid {
     const { floor, name, asks, start } = CanalAndCastle.floors[kind]!;
     const plan = StructurePlan.of(this.record, { floor });
-    return { key, kind, name, asks, plan, spawns: plan.leaving.map(l => this.way(floor, l)), start };
+    return { key, kind, name, asks, plan, spawns: plan.leaving.map(l => this.way(floor, l)), start,
+      storeyed: WardSeen.of(this.record, CanalAndCastle.kindsBy, floor) };
   }
   private way(floor: number, { id, at, side, by, mouth: [line] = [] }: PlanLeaving): Spawn {
     if (by === 'stair') {
       const { rooms, ways } = this.record, { a, b } = ways.find(w => w.id === id)!;
       const on = rooms.filter(r => r.id === a || r.id === b).map(r => r.floor ?? 0).find(f => f !== floor);
-      const arena = CanalAndCastle.kinds.find(kind => CanalAndCastle.floors[kind]!.floor === on)!;
+      const arena = CanalAndCastle.kindsBy.get(on!)!;
       return { ...ArenaDraft.end(id, at, side), to: { arena, way: id } };
     }
     // Where these two end the city goes on, and nobody is stopped by a gate.
