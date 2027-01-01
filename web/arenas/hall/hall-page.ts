@@ -61,7 +61,7 @@ export class HallPage implements OnStage {
     this.scene = new HallScene(this.play, this.lens);
     this.hands = new HallHands({ box, square: this.square.bind(this), stands: this.stands.bind(this),
       uses: this.play.uses.bind(this.play), nearer: this.zoomed.bind(this), other: this.other.bind(this),
-      tabs: this.tabs.bind(this), great: () => !!this.play.great });
+      tabs: this.tabs.bind(this), great: this.greatly.bind(this) });
     this.things = new HallCarried(rules, { stops: this.play.stops.bind(this.play), leaves, sound: this.play.sound });
     this.reels = new HallReels(this.play, this.lens);
     const level = new HallLevel(this.reels, which => { this.words.takes(which); });
@@ -97,6 +97,7 @@ export class HallPage implements OnStage {
     this.spared.again();
   }
   private square(view: Point): Point { return this.lens.square(view); }
+  private greatly(): boolean { return !!this.play.great; }
   private stands(): Point { return this.play.walk.at; }
   // The things of whoever plays, from the floor and over a card, which waits; not once the run is at its end.
   private tabs(): boolean { return this.things.open || !this.play.over; }

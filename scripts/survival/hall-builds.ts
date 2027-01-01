@@ -124,9 +124,8 @@ export class HallBuilds {
   }
   // How a hand does with the virtue that it plays to, and with each of the others.
   private static leant(all: readonly Went[]): string[] {
-    const fell = (build: string, whose: string): number => this.middle(this.some(all, build, whose), 'fell');
     return this.names.flatMap(own => this.names.filter(other => other !== own).map(other => {
-      const [with_, without] = [fell(own, own), fell(other, own)];
+      const [with_, without] = [own, other].map(build => this.middle(this.some(all, build, own), 'fell')) as [number, number];
       return `the hand of ${own} fells ${with_} with it and ${without} with ${other}: ${
         without < with_ ? 'better' : 'NOT better'} with its own`;
     }));

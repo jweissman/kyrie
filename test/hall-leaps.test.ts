@@ -35,8 +35,8 @@ test('some of many who have waited come down inside, by a wall, in the sight of 
   const at: Place = [15, 15], { all } = leapt(at);
   expect(all.length).toBeGreaterThan(3);
   for (const { at: to, from, lasts } of all) {
-    expect([ground.clear(at, to), ground.clear(at, from), HallSpace.far(at, to) >= 3, lasts > 0.5])
-      .toEqual([true, false, true, true]);
+    expect([ground.clear(at, to), HallSpace.far(at, from) > HallSpace.far(at, to), HallSpace.far(at, to) >= 3,
+      lasts > 0.5]).toEqual([true, true, true, true]);
   }
   expect(leapt(at, { seconds: 2.5 }).all).toEqual([]);
 });
