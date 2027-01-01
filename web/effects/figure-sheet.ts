@@ -2,13 +2,16 @@ import type { Stood, Thing } from '../arenas/arena-painter';
 import { ArenaShelves, type Laid } from '../arenas/arena-shelves';
 import type { Box, View } from './effect-types';
 import type { GlCard, Target } from './gl-card';
+import { KeptPoses, type Drawing, type Slot } from './kept-poses';
 import { SmoothTarget } from './smooth-target';
 
 // Where somebody's picture is on the sheet, to a part of it; where it goes on the canvas, in points; where in it the
-// middle of their feet is, in points; and how much of the sheet a square of the floor is, each way.
+// middle of their feet is, in points; and how much of the sheet a square of the floor is, each way. glows: it is a
+// light, and nobody: it has no shadow and is not seen in water.
 export interface Placed {
-  one: Stood; from: Box; to: Box; feet: readonly [number, number]; square: readonly [number, number];
+  one: Stand; glows?: true; from: Box; to: Box; feet: readonly [number, number]; square: readonly [number, number];
 }
+type Stand = Pick<Stood, 'id' | 'at' | 'tall' | 'unit' | 'put' | 'body'>;
 // Somebody to be drawn by the card, and where on the sheet their feet are, in points.
 export interface Cast { one: Stood; feet: readonly [number, number] }
 // Whoever can draw bodies in the round on a sheet so large, its first row the uppermost (web/arenas/figure). It takes
@@ -22,14 +25,19 @@ export interface Crowd {
 }
 
 // Whoever stands there, all on one small sheet that is made anew for every frame: those who have a body in the round
-// by the card itself, and the rest by their own hand on a canvas, which the card is sent.
+// by the card itself; those of whom there are a few drawings, and small lights, by what is kept of them there; and the
+// rest by their own hand on a canvas, which the card is sent.
 export class FigureSheet {
   private readonly on = document.createElement('canvas').getContext('2d', { willReadFrequently: true })!;
   // How far from somebody the longest shadow goes, in squares.
   private static readonly far = 5;
   private made?: Target;
   private readonly smooth: SmoothTarget;
-  constructor(private readonly card: GlCard, private readonly crowd?: Crowd) { this.smooth = new SmoothTarget(card); }
+  private readonly kept: KeptPoses;
+  private keeps = false;
+  constructor(private readonly card: GlCard, private readonly crowd?: Crowd) {
+    [this.smooth, this.kept] = [new SmoothTarget(card), new KeptPoses(card)];
+  }
   get picture(): WebGLTexture { return this.made!.picture; }
   get size(): Pick<Target, 'wide' | 'tall'> { return this.made!; }
   // Whoever draws them makes ready, and so does the sheet.
@@ -52,16 +60,62 @@ export class FigureSheet {
     return this.crowd?.draws(stood) ? stood : t;
   }
   private static none(this: void): void { /* The card draws it, or its own picture is drawn. */ }
-  // Those alone who are in view, or whose shadow may be.
-  place(all: readonly Stood[], seconds = 0): Placed[] {
-    const who = all.filter(one => this.near(one));
+  // Those alone who are in view, or whose shadow may be, in the order they are told.
+  place(all: readonly (Stood | Thing)[], view: View, seconds = 0): Placed[] {
+    const who = all.filter(one => !('draw' in one) || this.near(one)), by = new Map<Stood | Thing, Placed>();
     if (!who.length) { return []; }
-    const round = new ArenaShelves(who.filter(one => this.crowd?.draws(one)));
-    const hand = new ArenaShelves(who.filter(one => !this.crowd?.draws(one)));
-    const sheet = this.sheet(Math.max(round.wide, hand.wide), round.tall + hand.tall);
-    const placed = new Map([...this.byCard(round, sheet, seconds), ...this.byHand(hand, sheet, round.tall)]
-      .map(p => [p.one, p]));
-    return who.map(one => placed.get(one)!);
+    const people = who.filter(one => 'draw' in one), round = people.filter(one => this.crowd?.draws(one));
+    const others = people.filter(one => !this.crowd?.draws(one));
+    this.keeps ||= who.length > people.length || others.some(one => one.pose);
+    const shelves = new ArenaShelves(round), least = this.sheet(Math.max(1, shelves.wide), shelves.tall + 1);
+    if (this.keeps) { this.keep(who.filter(one => !('draw' in one) || one.pose && !round.includes(one)), view, by); }
+    const hand = new ArenaShelves(others.filter(one => !by.has(one)));
+    const sheet = hand.all.length ? this.sheet(hand.wide, shelves.tall + hand.tall) : least;
+    // A larger one is empty, and they are kept anew on it.
+    if (sheet.wide !== least.wide || sheet.tall !== least.tall) { return this.place(all, view, seconds); }
+    for (const p of [...this.byCard(shelves, sheet, seconds), ...this.byHand(hand, sheet, shelves.tall)]) {
+      by.set(p.one as Stood, p);
+    }
+    return who.flatMap(one => by.get(one) ?? []);
+  }
+  // Where there is no room for one more, all of them are let go and those who are seen now are drawn again.
+  private keep(all: readonly (Stood | Thing)[], view: View, by: Map<Stood | Thing, Placed>): void {
+    const { kept } = this, unit = kept.unit(view.scale);
+    kept.onto(this.made!);
+    if (all.every(one => this.lays(one, { view, unit, by }))) { return; }
+    kept.clear();
+    by.clear();
+    for (const one of all) { this.lays(one, { view, unit, by }); }
+  }
+  private lays(one: Stood | Thing, { view, unit, by }: { view: View; unit: number;
+    by: Map<Stood | Thing, Placed> }): boolean {
+    const placed = 'draw' in one ? this.posed(one, unit) : this.light(one, view);
+    if (placed) { by.set(one, placed); }
+    return !!placed;
+  }
+  private posed(one: Stood, unit: number): Placed | undefined {
+    const { pose, put: [x, y] } = one, key = `${pose!.key}/${unit}`;
+    const slot = this.kept.slot(key, () => FigureSheet.drawing(one, unit));
+    return slot && this.laid(one, slot, [Math.round(x), Math.round(y)], one.unit / unit);
+  }
+  private static drawing(one: Stood, unit: number): Drawing {
+    const { wide, tall, feet } = ArenaShelves.room({ ...one, unit });
+    return { wide, tall, feet, trim: true, draw: on => { one.pose!.draw(on, feet, unit); } };
+  }
+  // A small light, by its own picture, kept near the size that it is seen in: a large picture read small is not smooth.
+  private light(t: Thing, { x, y, scale }: View): Placed | undefined {
+    const { cut: [l, top, w, h], foot: [fx, fy], at, up, unit, key, picture } = t, by = scale / unit;
+    const size = Math.ceil(2 ** (Math.ceil(Math.log2(Math.max(4, w * by)) * 4) / 4)), much = size / w;
+    const slot = this.kept.slot(`${key}/${l},${top}/${size}`, () => ({ wide: size, tall: Math.ceil(h * much),
+      feet: [fx * much, fy * much], draw: on => { on.drawImage(picture, l, top, w, h, 0, 0, size, h * much); } }));
+    const put: [number, number] = [x + at[0] * scale, y + (at[1] - up) * scale];
+    return slot && { ...this.laid({ id: key, at, put, unit: scale, tall: t.wide }, slot, put, by / much), glows: true };
+  }
+  private laid(one: Stand, { x, y, wide, tall, feet: [fx, fy] }: Slot, [left, top]: readonly [number, number],
+    by: number): Placed {
+    const { wide: w, tall: h } = this.made!, [l, t] = [left - fx * by, top - fy * by];
+    return { one, from: [x / w, y / h, (x + wide) / w, (y + tall) / h], to: [l, t, l + wide * by, t + tall * by],
+      feet: [fx * by, fy * by], square: [one.unit / by / w, one.unit / by / h] };
   }
   private near({ put: [x, y], unit }: Stood): boolean {
     const { width, height } = this.card.canvas, far = FigureSheet.far * unit;
@@ -69,14 +123,17 @@ export class FigureSheet {
   }
   // No smaller than it has been, so that it is seldom made.
   private sheet(wide: number, tall: number): Target {
-    const { made } = this, [w, h] = [[wide, made?.wide ?? 0], [tall, made?.tall ?? 0]]
+    const { made, keeps } = this, { room } = KeptPoses;
+    const [least, high] = keeps ? [room.left + room.wide, room.tall] : [0, 0];
+    const [w, h] = [[Math.max(wide, least), made?.wide ?? 0], [Math.max(tall, high), made?.tall ?? 0]]
       .map(([now, was]) => Math.max(was!, Math.ceil(now! / 128) * 128));
     return this.made = this.card.target(made, w!, h!);
   }
   private byCard({ all, wide, tall }: ArenaShelves, sheet: Target, seconds: number): Placed[] {
     if (!all.length) { return []; }
     const out = all.map(l => FigureSheet.placed(l, sheet));
-    const casts = out.map(({ one, feet: [x, y] }, i): Cast => ({ one, feet: [all[i]!.at[0] + x, all[i]!.at[1] + y] }));
+    const casts = all.map(({ one, at: [x, y] }, i): Cast =>
+      ({ one, feet: [x + out[i]!.feet[0], y + out[i]!.feet[1]] }));
     this.smooth.onto(sheet, [wide, tall], () => { this.crowd!.draw(casts, [wide, tall], seconds); });
     return out;
   }

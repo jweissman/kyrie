@@ -23,7 +23,7 @@ export class ArenaShelves {
     [this.wide, this.tall] = [wide, y + row];
   }
   // As much room as they may take up with what they hold; the more for a body in the round that strikes or lies.
-  private static room({ tall, wide, unit, body }: Stood): Room {
+  static room({ tall, wide, unit, body }: Stood): Room {
     const far = body && (body.swing || body.lies) ? tall * 1.2 : 0;
     const [aside, over, under] = [Math.max(tall * 0.85, wide * 1.2, far), Math.max(tall * 1.35, wide * 1.2, far),
       Math.max(tall * 0.36, wide * 1.15, far)].map(n => Math.ceil(n * unit)) as [number, number, number];
