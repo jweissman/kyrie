@@ -5,13 +5,18 @@ import type { Poses } from './poses';
 
 // What of the floor is seen: the place at the canvas's upper left, in squares; its points to a square, and its size;
 // and the first and last rows of the floor there are, by which depth is told.
-export interface Sight { left: number; top: number; unit: number; canvas: readonly [number, number]; rows: readonly [number, number] }
+export interface Sight { left: number; top: number; unit: number; canvas: readonly [number, number];
+  rows: readonly [number, number] }
 // Somebody: where they stand, how high off the floor, and which way they face; the two poses they are between and how
 // far (Poses.at); and how they look, by number.
-export interface Somebody { at: readonly [number, number]; up?: number; facing: number; pose: readonly [number, number, number]; look: number }
-interface Given { vao: WebGLVertexArrayObject; faces: number; wires: number; off: number }
+export interface Somebody { at: readonly [number, number]; up?: number; facing: number;
+  pose: readonly [number, number, number]; look: number }
+interface Given { vao: WebGLVertexArrayObject; wires: number; parts: Made['parts'] }
+// Those who have a part on, as they lie in the buffer, and the faces that part is of.
+interface Group { from: number; many: number; first: number; faces: number; open: boolean }
 
-// Everybody on a floor, drawn by the card: one mesh, one call, however many they are. It is drawn in whatever surface
+// Everybody on a floor, drawn by the card: one call to each part that a body or its clothes are made in, however many
+// have it on. It is drawn in whatever surface
 // it is given (web/effects, or the figure's own page), by the same depth as the pillars there; and it leaves its
 // context with nothing bound and the depth's mask off.
 export class FigureCrowd {
@@ -22,20 +27,35 @@ export class FigureCrowd {
   private readonly poses: WebGLTexture;
   private readonly looks: WebGLTexture;
   private room = new Float32Array(FigureCrowd.each * 64);
+  private groups: Group[] = [];
+  // Where the card takes somebody's place and pose.
+  private readonly own: readonly number[];
   private readonly where: (name: string) => WebGLUniformLocation | null;
-  constructor(private readonly gl: WebGL2RenderingContext, mesh: Made, poses: Poses, looks: readonly Look[]) {
+  constructor(private readonly gl: WebGL2RenderingContext, mesh: Made, poses: Poses,
+    private readonly looked: Look[]) {
     this.program = this.linked();
     const named: Record<string, WebGLUniformLocation | null> = {};
     this.where = name => named[name] ??= gl.getUniformLocation(this.program, name);
     this.people = gl.createBuffer();
+    this.own = ['place', 'pose'].map(name => gl.getAttribLocation(this.program, name));
     this.given = this.laid(mesh);
     this.poses = this.table(() => {
-      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA32F, poses.rows.length / poses.tall / 4, poses.tall, 0, gl.RGBA, gl.FLOAT, poses.rows);
+      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA32F, poses.rows.length / poses.tall / 4, poses.tall, 0, gl.RGBA,
+        gl.FLOAT, poses.rows);
     });
     this.looks = this.table(() => {
-      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, Looks.wide, looks.length, 0, gl.RGBA, gl.UNSIGNED_BYTE,
-        Uint8Array.from(looks.flatMap(l => Looks.row(l))));
+      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, Looks.wide, looked.length, 0, gl.RGBA, gl.UNSIGNED_BYTE,
+        Uint8Array.from(looked.flatMap(l => Looks.row(l))));
     });
+  }
+  // Has somebody look otherwise from now on.
+  dress(n: number, look: Look): void {
+    const { gl } = this;
+    this.looked[n] = look;
+    gl.bindTexture(gl.TEXTURE_2D, this.looks);
+    gl.texSubImage2D(gl.TEXTURE_2D, 0, 0, n, Looks.wide, 1, gl.RGBA, gl.UNSIGNED_BYTE,
+      Uint8Array.from(Looks.row(look)));
+    gl.bindTexture(gl.TEXTURE_2D, null);
   }
   private linked(): WebGLProgram {
     const { gl } = this, program = gl.createProgram();
@@ -43,31 +63,33 @@ export class FigureCrowd {
       const shader = gl.createShader(kind)!;
       gl.shaderSource(shader, words);
       gl.compileShader(shader);
-      if (!gl.getShaderParameter(shader, gl.COMPILE_STATUS)) { throw new Error(gl.getShaderInfoLog(shader) ?? 'No figure can be drawn'); }
+      if (!gl.getShaderParameter(shader,
+        gl.COMPILE_STATUS)) { throw new Error(gl.getShaderInfoLog(shader) ?? 'No figure can be drawn'); }
       gl.attachShader(program, shader);
     }
     gl.linkProgram(program);
-    if (!gl.getProgramParameter(program, gl.LINK_STATUS)) { throw new Error(gl.getProgramInfoLog(program) ?? 'No figure can be drawn'); }
+    if (!gl.getProgramParameter(program,
+      gl.LINK_STATUS)) { throw new Error(gl.getProgramInfoLog(program) ?? 'No figure can be drawn'); }
     return program;
   }
   private table(fill: () => void): WebGLTexture {
     const { gl } = this, out = gl.createTexture();
     gl.bindTexture(gl.TEXTURE_2D, out);
-    for (const how of [gl.TEXTURE_MIN_FILTER, gl.TEXTURE_MAG_FILTER]) { gl.texParameteri(gl.TEXTURE_2D, how, gl.NEAREST); }
+    for (const how of [gl.TEXTURE_MIN_FILTER, gl.TEXTURE_MAG_FILTER]) { gl.texParameteri(gl.TEXTURE_2D, how,
+      gl.NEAREST); }
     fill();
     gl.bindTexture(gl.TEXTURE_2D, null);
     return out;
   }
-  private laid({ corners, faces, wires }: Made): Given {
+  private laid({ corners, faces, wires, parts }: Made): Given {
     const { gl, program } = this, vao = gl.createVertexArray(), four = Float32Array.BYTES_PER_ELEMENT;
-    const take = (names: readonly (readonly [string, number])[], wide: number, each: number): void => {
+    const take = (names: readonly (readonly [string, number])[]): void => {
       let from = 0;
       for (const [name, many] of names) {
         const at = gl.getAttribLocation(program, name);
         if (at >= 0) {
           gl.enableVertexAttribArray(at);
-          gl.vertexAttribPointer(at, many, gl.FLOAT, false, wide * four, from * four);
-          gl.vertexAttribDivisor(at, each);
+          gl.vertexAttribPointer(at, many, gl.FLOAT, false, Mesh.wide * four, from * four);
         }
         from += many;
       }
@@ -75,27 +97,60 @@ export class FigureCrowd {
     gl.bindVertexArray(vao);
     gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
     gl.bufferData(gl.ARRAY_BUFFER, corners, gl.STATIC_DRAW);
-    take([['corner', 3], ['middle', 3], ['way', 3], ['hung', 4], ['light', 1], ['one', 4], ['two', 4]], Mesh.wide, 0);
+    take([['corner', 3], ['middle', 3], ['way', 3], ['hung', 4], ['light', 1], ['one', 4], ['two', 4]]);
     gl.bindBuffer(gl.ARRAY_BUFFER, this.people);
-    take([['place', 4], ['pose', 4]], FigureCrowd.each, 1);
+    for (const at of this.own) { gl.enableVertexAttribArray(at); gl.vertexAttribDivisor(at, 1); }
     gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, gl.createBuffer());
     const both = new Uint16Array(faces.length + wires.length);
     both.set(faces);
     both.set(wires, faces.length);
     gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, both, gl.STATIC_DRAW);
     gl.bindVertexArray(null);
-    return { vao, faces: faces.length, wires: wires.length, off: faces.length * 2 };
+    return { vao, wires: faces.length, parts };
+  }
+  // Everybody once for each part they have on, those with the same part together. Gives how many that is.
+  private grouped(people: readonly Somebody[]): number {
+    const { looked, given: { parts } } = this, { each } = FigureCrowd;
+    const all = people.reduce((sum, { look }) => sum + looked[look]!.parts.length, 0);
+    if (this.room.length < all * each) { this.room = new Float32Array(all * each * 2); }
+    let n = 0;
+    this.groups = [];
+    for (const [name, [first, faces, open]] of Object.entries(parts)) {
+      const from = n;
+      for (const { at, up = 0, facing, pose, look } of people) {
+        if (!looked[look]!.parts.includes(name)) { continue; }
+        this.room.set([at[0], at[1], up, facing, pose[0], pose[1], pose[2], look], n++ * each);
+      }
+      if (n > from) { this.groups.push({ from, many: n - from, first, faces, open }); }
+    }
+    return n;
+  }
+  // One call to each part: its faces, or the edges of them. What has an inner side to be seen has that drawn first, a
+  // hair behind the outer, so that it never shows through along an edge; of the rest the inner side is left out.
+  private drawn(wires = false, flat = wires): void {
+    const { gl } = this;
+    if (!flat) { gl.enable(gl.CULL_FACE); gl.cullFace(gl.FRONT); this.called(wires, true); gl.cullFace(gl.BACK); }
+    this.called(wires);
+    gl.disable(gl.CULL_FACE);
+  }
+  private called(wires: boolean, inner = false): void {
+    const { gl, groups, given, own } = this, wide = FigureCrowd.each * 4;
+    for (const { from, many, first, faces, open } of groups) {
+      if (inner && !open) { continue; }
+      for (const [i, at] of own.entries()) { gl.vertexAttribPointer(at, 4, gl.FLOAT, false, wide,
+        from * wide + i * 16); }
+      if (wires) { gl.drawElementsInstanced(gl.LINES, faces * 6, gl.UNSIGNED_SHORT, (given.wires + first * 6) * 2,
+        many); }
+      else { gl.drawElementsInstanced(gl.TRIANGLES, faces * 3, gl.UNSIGNED_SHORT, first * 6, many); }
+    }
   }
   private begun({ left, top, unit, canvas, rows }: Sight, people: readonly Somebody[]): void {
     const { gl, where } = this, { each } = FigureCrowd;
-    if (this.room.length < people.length * each) { this.room = new Float32Array(people.length * each * 2); }
-    for (const [n, { at, up = 0, facing, pose, look }] of people.entries()) {
-      this.room.set([at[0], at[1], up, facing, pose[0], pose[1], pose[2], look], n * each);
-    }
+    const many = this.grouped(people);
     gl.useProgram(this.program);
     gl.bindVertexArray(this.given.vao);
     gl.bindBuffer(gl.ARRAY_BUFFER, this.people);
-    gl.bufferData(gl.ARRAY_BUFFER, this.room.subarray(0, people.length * each), gl.DYNAMIC_DRAW);
+    gl.bufferData(gl.ARRAY_BUFFER, this.room.subarray(0, many * each), gl.DYNAMIC_DRAW);
     for (const [n, table] of [this.poses, this.looks].entries()) {
       gl.activeTexture(gl.TEXTURE0 + n);
       gl.bindTexture(gl.TEXTURE_2D, table);
@@ -115,19 +170,19 @@ export class FigureCrowd {
   }
   // wires: with the edges of every face over it; black: their outline alone.
   draw(sight: Sight, people: readonly Somebody[], { wires = false, black = false } = {}): void {
-    const { gl, where, given } = this;
+    const { gl, where } = this;
     this.begun(sight, people);
     gl.depthFunc(gl.LEQUAL);
     gl.uniform3f(where('fall'), 0, 0, 0);
     gl.uniform4f(where('shade'), 0, 0, 0, 0);
     gl.uniform1f(where('black'), black ? 1 : 0);
-    gl.enable(gl.POLYGON_OFFSET_FILL);
-    gl.polygonOffset(1, 1);
-    gl.drawElementsInstanced(gl.TRIANGLES, given.faces, gl.UNSIGNED_SHORT, 0, people.length);
-    gl.disable(gl.POLYGON_OFFSET_FILL);
+    // The faces a little back, so that their edges lie over them.
+    if (wires) { gl.enable(gl.POLYGON_OFFSET_FILL); gl.polygonOffset(1, 1); }
+    this.drawn();
     if (wires) {
+      gl.disable(gl.POLYGON_OFFSET_FILL);
       gl.uniform4f(where('shade'), 0.05, 0.04, 0.03, 0.6);
-      gl.drawElementsInstanced(gl.LINES, given.wires, gl.UNSIGNED_SHORT, given.off, people.length);
+      this.drawn(true);
     }
     this.ended();
   }
@@ -135,12 +190,12 @@ export class FigureCrowd {
   // south; dark, how dark it is; and deep, its own depth just over the floor's.
   shadows(sight: Sight, people: readonly Somebody[], { fall = [0.5, 0.8], dark = 0.42, deep = 0.89 }:
     { fall?: readonly [number, number]; dark?: number; deep?: number } = {}): void {
-    const { gl, where, given } = this;
+    const { gl, where } = this;
     this.begun(sight, people);
     gl.depthFunc(gl.LESS);
     gl.uniform3f(where('fall'), ...fall, deep);
     gl.uniform4f(where('shade'), 0.03, 0.03, 0.05, dark);
-    gl.drawElementsInstanced(gl.TRIANGLES, given.faces, gl.UNSIGNED_SHORT, 0, people.length);
+    this.drawn(false, true);
     this.ended();
   }
 }

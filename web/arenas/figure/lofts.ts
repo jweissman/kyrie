@@ -22,7 +22,8 @@ export class Lofts {
       return inks[`${own.rgb.join()} ${own.of}`] ??= solids.ink(own);
     };
     const about = rings.map(g => Array.from({ length: n }, (_, j) => Lofts.out(g, j / n)));
-    const at = rings.map((g, i) => about[i]!.map((off, j) => solids.corner(g.at, off, this.faces(rings, about, [i, j]))));
+    const at = rings.map((g, i) => about[i]!.map((off, j) => solids.corner(g.at, off,
+      this.faces(rings, about, [i, j]))));
     for (let i = 1; i <= last; i++) {
       for (let j = 0; j < n; j++) {
         const k = (j + 1) % n, [a, b] = [at[i - 1]!, at[i]!], own = of(i - 0.5, j + 0.5);
@@ -47,7 +48,8 @@ export class Lofts {
   private faces(rings: readonly Ring[], about: readonly V[][], [i, j]: readonly [number, number]): V {
     const n = about[i]!.length, lo = Math.max(0, i - 1), hi = Math.min(rings.length - 1, i + 1);
     const along = Space.from(Space.plus(rings[lo]!.at, about[lo]![j]!), Space.plus(rings[hi]!.at, about[hi]![j]!));
-    const round = Space.from(about[i]![(j + n - 1) % n]!, about[i]![(j + 1) % n]!), way = Space.unit(Space.cross(round, along));
+    const round = Space.from(about[i]![(j + n - 1) % n]!, about[i]![(j + 1) % n]!),
+      way = Space.unit(Space.cross(round, along));
     const { f, push = 0 } = rings[i]!, out = Space.dot(way, Space.plus(about[i]![j]!, f, -push));
     return out < 0 ? [-way[0], -way[1], -way[2]] : way;
   }
@@ -64,7 +66,8 @@ export class Lofts {
   limb(ink: Parameters<Lofts['skin']>[1], places: readonly V[], front: V, thick: readonly Thick[], open = false): void {
     const spots = places.map((p, i) => [i / (places.length - 1), ...p] as Four);
     this.skin(this.smooth(thick).map(([part, w, d, push]): Ring => {
-      const at = Lofts.along(spots, part), way = Space.unit(Space.from(Lofts.along(spots, part - 0.04), Lofts.along(spots, part + 0.04)));
+      const at = Lofts.along(spots, part), way = Space.unit(Space.from(Lofts.along(spots, part - 0.04),
+        Lofts.along(spots, part + 0.04)));
       const f = Space.square(front, way);
       return { at, r: Space.cross(f, way), f, w, d, push };
     }), ink, open);
@@ -88,7 +91,8 @@ export class Lofts {
     const all = told.map(([part, w, d = w, push = 0]): Four => [part, w, d, push]), out: Four[] = [];
     for (let i = 0; i + 1 < all.length; i++) {
       const four = [all[Math.max(0, i - 1)]!, all[i]!, all[i + 1]!, all[Math.min(all.length - 1, i + 2)]!];
-      for (let n = 0; n < more; n++) { out.push([0, 1, 2, 3].map(k => this.curve(four.map(f => f[k]!), n / more)) as unknown as Four); }
+      for (let n = 0; n < more; n++) { out.push([0, 1, 2, 3].map(k => this.curve(four.map(f => f[k]!),
+        n / more)) as unknown as Four); }
     }
     return [...out, all.at(-1)!];
   }
