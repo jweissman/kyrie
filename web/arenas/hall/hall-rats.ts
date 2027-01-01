@@ -2,8 +2,10 @@ import type { Point } from 'kyr-cartographer';
 import { HallClock } from '../../../src/survival/hall-clock';
 
 // A rat as it is shown: where it was and is, by the last ticks the rules told of; how long since; which way it faces
-// and how far it has run; and for how long it has lain dead.
-export interface Rat { was: Point; at: Point; since: number; facing: number; gone: number; dead?: number }
+// and how far it has run; for how long it has stood; for how long it has lain dead; and how long since it was last
+// struck, and which way the blow went; all in milliseconds.
+export interface Rat { was: Point; at: Point; since: number; facing: number; gone: number; stood: number;
+  dead?: number; struck?: { since: number; way: Point } }
 
 // The rats that the rules tell of, carried by the frame from each place they are told to be at to the next.
 export class HallRats {
@@ -11,6 +13,9 @@ export class HallRats {
   private static readonly each = 1000 / HallClock.ticks;
   // How long one lies there, in milliseconds.
   private static readonly lies = 6000;
+  // How long it takes to fall; and how long it must have stood before it is seen to, as one in a press starts and
+  // stops by turns.
+  private static readonly takes = { falling: 260, standing: 130 } as const;
   static is(id: string): boolean { return id.startsWith('rat-'); }
   clear(): void { this.all.clear(); }
   // Where each is now: its number, across and down.
@@ -18,12 +23,17 @@ export class HallRats {
     for (let i = 0; i < rats.length; i += 3) {
       const at: Point = [rats[i + 1]!, rats[i + 2]!], rat = this.all.get(rats[i]!);
       if (rat) { Object.assign(rat, { was: HallRats.seen(rat), at, since: 0 }); continue; }
-      this.all.set(rats[i]!, { was: at, at, since: 0, facing: 0, gone: 0 });
+      this.all.set(rats[i]!, { was: at, at, since: 0, facing: 0, gone: 0, stood: 0 });
     }
   }
   where(id: string): Point | undefined {
     const rat = this.all.get(Number(id.slice(4)));
     return rat && HallRats.seen(rat);
+  }
+  // way: which way the blow went, a length of one.
+  struck(id: string, way: Point): void {
+    const rat = this.all.get(Number(id.slice(4)));
+    if (rat) { rat.struck = { since: 0, way }; }
   }
   falls(id: string): void {
     const rat = this.all.get(Number(id.slice(4)));
@@ -34,14 +44,21 @@ export class HallRats {
     const part = Math.min(1, since / this.each);
     return [was[0] + (at[0] - was[0]) * part, was[1] + (at[1] - was[1]) * part];
   }
+  // How far it is down, from 0 to 1; and whether it runs.
+  static down({ dead }: Rat): number {
+    return dead === undefined ? 0 : Math.min(1, (dead + 16) / this.takes.falling);
+  }
+  static runs({ stood }: Rat): boolean { return stood < this.takes.standing; }
   on(ms: number): void {
     for (const [n, rat] of this.all) {
+      if (rat.struck) { rat.struck.since += ms; }
       if (rat.dead !== undefined) {
         rat.dead += ms;
         if (rat.dead > HallRats.lies) { this.all.delete(n); }
         continue;
       }
       const [dx, dy] = [rat.at[0] - rat.was[0], rat.at[1] - rat.was[1]], far = Math.hypot(dx, dy);
+      rat.stood = far > 0.03 ? 0 : rat.stood + ms;
       // One that is only jostled does not turn about for it.
       if (far > 0.03) {
         const turn = Math.atan2(dy, dx) - rat.facing;

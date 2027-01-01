@@ -1,5 +1,6 @@
 import { HallPainter } from '../../effects/hall-painter';
 import type { ArenaPainter } from '../arena-painter';
+import { FigurePlayed } from '../figure/figure-played';
 import { HallPage } from './hall-page';
 import { HallRules, type Far } from './hall-rules';
 
@@ -18,7 +19,7 @@ class HallMain {
     try { return new Worker('hall-rules.js'); } catch { return undefined; }
   }
   // Whoever draws it with every effect, asked for by X (web/effects). The play knows nothing of it.
-  private static full(this: void): ArenaPainter { return new HallPainter(); }
+  private static full(this: void): ArenaPainter { return new HallPainter(gl => new FigurePlayed(gl)); }
   private static leave(this: void): void { location.href = location.protocol === 'file:' ? '../index.html' : '../'; }
 }
 HallMain.start();

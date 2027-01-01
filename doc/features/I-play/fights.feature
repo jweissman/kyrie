@@ -2130,3 +2130,18 @@ Feature: Fights that cost
       Whoever keeps a distance lasts 211 s in the middle of them (139 to 291 for the middle half), one who goes in a circle 115 s, and one
       who stands 51 s, 719 of those inside a minute; one of all three thousand is down before 20 s.
       The page is held to the same run by test/hall-replay
+
+  @OR-14056 @P2
+  Scenario: The mage and the rats of a run are seen in the round where the effects are on
+    Spec: test/hall-hand.test.ts
+    In: a run in the hall as a painter is told of it
+    Test: tells whoever draws it whether a rat runs or stands, and how far down one is that has fallen
+    Sources: OR-14056 (the lead, 31 December, of OR-14150's rats: "Take them as the next commit"): the hall tells each body by plain
+      values, and keeps its plain picture for the bare painter, which X goes back to
+    Spec: test/hall-hand.test.ts
+    In: a run in the hall as a painter is told of it
+    Test: keeps where a bolt broke and how the rat it met was struck, for whoever draws effects
+    Status: closed (1 Jan, hall-round-1231): web/arenas/hall/hall-scene, and hall-marks for how a bolt flies and breaks, and for the dust of
+      a blow (SpellMarks, BlowMarks). With a hundred rats, from a key to the screen is 24 ms in the middle and 32 at nine
+      in ten, where the bare one is 14 and 28, and no frame is late.
+      A number lost stands over the mage's head, as a wall beside them hid it
