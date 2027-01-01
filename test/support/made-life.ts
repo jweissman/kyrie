@@ -13,6 +13,7 @@ export class MadeLife {
     await host.handle({ kind: 'world', seed: 's0' });
     for (const [step, value] of Object.entries(steps)) { await host.handle({ kind: 'creation', step, value } as never); }
     await host.handle({ kind: 'set-out', opening: 'none' } as never);
+    await host.letGo();
     return new MadeLife(host.played!, Glanced.of(host.played!));
   }
   offers(act: string): string[] {

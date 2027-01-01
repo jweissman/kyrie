@@ -81,13 +81,14 @@ export class GoldRounds {
     }
     return found;
   }
-  // A life begun, as creation makes it.
+  // A life begun, as creation makes it, its host let go: whoever asks plays the session itself (FirstHour.made).
   static async begun(given: Life): Promise<{ host: EngineHost; life: string }> {
     const host = new EngineHost(() => undefined), choose = (step: CreationChoice, value: string) =>
       host.handle({ kind: 'creation', step, value });
     if (given.origin) {
       await host.handle({ kind: 'begin', campaign: 'world', seed: given.seed, origin: given.origin, opening: 'none',
         party: [{ name: 'Randal', raceId: 'human', classId: given.calling, ...given.level ? { level: given.level } : {} }] });
+      await host.letGo();
       if (given.unhired) { GeneratedWorld.unhired(host.played!); }
       return { host, life: `${given.seed}: ${given.origin} ${given.calling}, ${host.played!.campaign.module.id}` };
     }
@@ -103,6 +104,7 @@ export class GoldRounds {
     if (calling) { await choose('calling', calling); }
     if (given.reason) { await choose('origin', given.reason); }
     await host.handle({ kind: 'set-out', ...given.opening ? { opening: given.opening } : {} });
+    await host.letGo();
     return { host, life: `${given.seed}: ${standing} ${calling || 'heir'}, ${host.played!.campaign.module.id}` };
   }
   // One life followed for so many moves (of the sample, or one the owner played: OR-8094).

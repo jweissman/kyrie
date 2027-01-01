@@ -44,6 +44,10 @@ export class FirstHour {
     const state = await host.handle({ kind: 'creation', step: 'calling', value: calling }) as CreationState;
     const f = await host.handle({ kind: 'set-out', ...opening ? { opening } : {} }) as Frame;
     if (opening !== 'none') { await this.opened(host, f); }
+    // The session is played from here by whoever asked for it, with no page between: the host lets go of it, or what it
+    // does while a player reads (fights reckoned ahead, countries drawn ahead) runs on beside the whole walk, for
+    // nobody (OR-14283).
+    await host.letGo();
     return { s: host.played!, state: { ...state, steps: first.steps } };
   }
   // A life begun in the oubliette (every reference life's beginning, 6 to 28 December; the condemned's since, OR-10895)
@@ -81,6 +85,8 @@ export class FirstHour {
     let at: number | null = null, deep: number | null = null;
     const places: string[] = [], round: string[] = [], ways = new Set<string>();
     for (let i = 0; i < moves && c.running; i++) {
+      // A turn of the loop, or no limit of a spec's could stop a walk: nothing else here waits on anything.
+      await Bun.sleep(0);
       for (const r of PlayerView.choices(c)) { offered.add(r.choice.name); }
       const here = c.world.one('at', 'party') ?? '', lead = h.glanced.glance.acts[0];
       places.push(here);
