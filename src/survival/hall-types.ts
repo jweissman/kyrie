@@ -21,7 +21,8 @@ export interface Hall { start: Place; doors: readonly Place[]; indoors?: true }
 // of its own would go, or stays: all others come after whoever plays.
 export type FoeKind = 'rat' | 'slinger' | 'ogre';
 export interface Body { fighter: Fighter; at: Place; round: number; pace: number; lane?: Place;
-  wards?: number; reach?: number; slow?: number; quick?: number; kind?: FoeKind; to?: Place | 'stays' }
+  wards?: number; reach?: number; slow?: number; quick?: number; kind?: FoeKind; great?: true;
+  to?: Place | 'stays' }
 // A spell that goes off by itself (DR-683): how many rounds from one casting to the next; how far it reaches, in
 // squares; how far it flies in a second; and at how many foes it goes off at once, if at more than one.
 export interface Slot { ability: string; every: number; reach: number; pace: number; many?: number }

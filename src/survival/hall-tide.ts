@@ -13,6 +13,9 @@ export class HallTide {
   static readonly most = 110;
   // How much quicker whoever comes in is than the first were, for each ten seconds gone by; and the most of it.
   private static readonly haste = { by: 0.03, most: 1.4 } as const;
+  // From when dire rats are among them, in seconds; what part of those who come in they are more of in each ten
+  // seconds; and the most they are.
+  private static readonly worse = { from: 45, by: 0.06, most: 0.9 } as const;
   // Of each other kind: from when, and how many seconds from one to the next; and the most there are at once.
   private static readonly besides = { slinger: { from: 15, every: 6, most: 4 },
     ogre: { from: 40, every: 25, most: 2 } } as const;
@@ -42,6 +45,11 @@ export class HallTide {
     const many = Math.max(0, Math.floor(this.owed));
     this.owed -= many;
     return many;
+  }
+  // Whether the next that comes in is a dire rat.
+  dire(tick: number): boolean {
+    const { from, by, most } = HallTide.worse, past = tick / HallClock.ticks - from;
+    return past > 0 && this.draws.of('dire', this.born) < Math.min(most, by * past / 10);
   }
   // How quick one is that comes in at a tick, as a part of its kind's own pace.
   static quickens(tick: number): number {

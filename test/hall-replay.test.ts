@@ -42,7 +42,7 @@ test('a run of uneven frames, some of them late, goes by even ticks, and is the 
   }
   const { trod, receipts } = near, steps = trod.slice(1).map(({ at }, i) => HallSpace.far(at, trod[i]!.at));
   expect(receipts.length).toBeGreaterThan(200);
-  expect(steps.reduce((a, b) => Math.max(a, b), 0)).toBeLessThan(HallCast.pace(near.receipts.filter(r => r.kind === 'level').length + 1) / HallClock.ticks + 1e-6);
+  expect(steps.reduce((a, b) => Math.max(a, b), 0)).toBeLessThan(HallCast.pace(near.receipts.filter(r => r.kind === 'level').length + 1, HallCast.you([0, 0]).fighter) / HallClock.ticks + 1e-6);
   // A rat bites no more than once in a round, however many frames there are to it.
   const bites = new Map<string, number>();
   for (const r of receipts) {

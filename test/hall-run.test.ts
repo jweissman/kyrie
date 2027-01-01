@@ -74,7 +74,7 @@ describe('a run in the hall', () => {
   test('each level has whoever plays a hundredth of their first pace quicker, and no card does', () => {
     const run = levelled(), { fight: { player }, kit } = run as unknown as { fight: HallFight; kit: Kit };
     expect(player.pace).toBeCloseTo(6.75 * 1.01, 9);
-    expect(HallCast.pace(11)).toBeCloseTo(6.75 * 1.1, 9);
+    expect(HallCast.pace(11, player.fighter)).toBeCloseTo(6.75 * 1.1, 9);
     for (const card of Object.keys(HallCards.all) as CardId[]) { HallCards.takes(card, kit); }
     expect(player.pace).toBeCloseTo(6.75 * 1.01, 9);
   });
