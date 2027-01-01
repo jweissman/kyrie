@@ -19,7 +19,7 @@ import { Outmatched } from './outmatched';
 import { SiteOutsides } from './site-outsides';
 import { SiteRest } from './site-rest';
 import { Undertakings } from './undertakings';
-import { CompanyRecall } from './company-recall';
+import { CampaignReading } from './campaign-reading'; import { CompanyRecall } from './company-recall';
 import { AimWaits } from './aim-waits'; import { CompanySaid } from './company-said';
 import { CompanySenses } from './company-senses';
 import { VisitedPlaces } from './visited-places';
@@ -520,7 +520,9 @@ export class AimAside {
     if (!plan?.legs.length) { return KnownWays.shut(campaign, here, new Set([at ?? to])) ?? `You know of ${name}, and of no way there from here.`; }
     const first = CompanySenses.label(campaign, plan.legs[0]!.to), on = plan.legs.length > 1;
     const far = `${this.time(plan.minutes)} from here${on ? `, by ${first}` : ''}`;
-    return `${this.upper(name)} ${Counted.several(name) ? 'are' : 'is'} ${plan.toward ? `somewhere in ${plan.toward}, ` : ''}${far}.`;
+    // Somebody is one, however their name ends ("Arannis are 10 minutes from here").
+    const many = !CampaignReading.pronoun(campaign, to) && Counted.several(name);
+    return `${this.upper(name)} ${many ? 'are' : 'is'} ${plan.toward ? `somewhere in ${plan.toward}, ` : ''}${far}.`;
   }
   // To the nearest ten minutes, as a walk is reckoned by those who take it.
   private static time(minutes: number): string {

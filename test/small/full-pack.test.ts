@@ -56,6 +56,9 @@ describe('a pack that will hold no more', () => {
     expect(t.campaign.offered().some(o => o.id.startsWith('go(') && o.id.endsWith(',t__deep)'))).toBe(true);
     await Pack.walk(t, x => x.where() === 't__v_shop');
     expect([t.where(), Pack.followed(t)]).toEqual(['t__v_shop', 't__below']);
+    // There the sale is gold, and not the way back to the errand, which was led from to the counter again (OR-14253).
+    expect(t.gold.map(g => [g.command, g.choice === t.glance.acts[0]!.choice])).toEqual([[expect.stringMatching(
+      /^sell_(finds|valuable)\(/), true]]);
     await t.perform(t.campaign.offered().find(o => o.schema === 'sell_finds')!.id);
     expect(t.glance.need ?? []).toEqual([]);
     // Said of the sale that eased them, and not of the next thing bought (careful-reader-v3-16, P100; OR-13466).
