@@ -3,6 +3,11 @@ import { Journey } from '../src/session/journey';
 import { ModuleWriter } from 'kyr-lang';
 import { PlaySession } from '../src/session/play-session';
 import { NodeBundleSource } from '../src/campaign/node-bundle-source';
+import { EngineHost } from '../web/engine/engine-host';
+import type { Frame, Request } from '../src/creation/protocol';
+import type { Choice } from '../src/presentation/choice-list';
+import { TalkQuestion } from '../src/frame/talk-question';
+import { Explored, type Came, type Met } from '../src/frame/explored';
 
 // Gosse and Hepzibah lead somewhere after their first lines (US-06): the week's first step is the book, in a parcel
 // left with Merriman for whoever played the Fool, and the proof is Gosse's old playbill in the property chest. Each
@@ -47,4 +52,86 @@ describe("Gosse's hat at Pentrice", () => {
     expect(bare).toContain('his bare head on his arms');
     expect(bare).not.toContain('his hat');
   }, 30000);
+});
+
+// A life put ashore at the Salt Quay, walked as the explorer walks it: by what is here, a press, and what came of it.
+class Ashore {
+  private constructor(private readonly host: EngineHost, private frame: Frame) {}
+  static async start(): Promise<Ashore> {
+    const host = new EngineHost(() => undefined);
+    return new Ashore(host, await host.handle({ kind: 'begin', campaign: 'data/campaigns/dun-rierdan.campaign.json',
+      seed: 'quay', apart: true, party: [{ name: 'Wren', raceId: 'human', classId: 'bard' }] } as Request) as Frame);
+  }
+  get came(): Came { return Explored.came(this.frame); }
+  get page(): Frame { return this.frame; }
+  get ebba(): Met { return this.came.here.people.find(p => p.name === 'Ebba Garrow')!; }
+  async press(row: Choice | undefined): Promise<Came> {
+    this.frame = await this.host.handle(Explored.press(this.frame, row!)!) as Frame;
+    return this.came;
+  }
+  // A row of the talk by its words, or the way that goes by its name.
+  async say(label: string): Promise<Came> {
+    const { rows = [] } = this.came.talk ?? {}, row = rows.find(r => r.label === label);
+    if (!row) { throw new Error(`no "${label}" among ${rows.map(r => r.label).join('; ')}`); }
+    return this.press(row);
+  }
+  async go(...ways: string[]): Promise<Came> {
+    for (const way of ways) { await this.press(this.came.here.ways.find(w => w.way === way)?.row); }
+    return this.came;
+  }
+  // A row of the page's own, where the explorer has no arena.
+  async read(label: string): Promise<Came> {
+    return this.press(this.frame.question?.place?.rows.find(r => r.label === label));
+  }
+}
+const labels = (rows: readonly Choice[] | undefined) => rows?.map(r => r.label);
+
+describe('a life walked at the Salt Quay', () => {
+  it('has the quay, whoever works there where the arena has her stand, and the ways out by their own names', async () => {
+    const { came, ebba } = await Ashore.start();
+    expect([came.page, came.here.place.name, came.here.arena]).toEqual([false, 'the Salt Quay', 'harbour-bay']);
+    expect([ebba.stand, ebba.talk?.label, ebba.note]).toEqual(['store_mouth', 'Talk to Ebba Garrow',
+      'a herring-wife of the guild of Salt, gutting the morning\'s catch']);
+    expect(came.here.ways.map(w => w.way).sort()).toEqual(['quay_draper', 'row_quay', 'salt_in']);
+  }, 60_000);
+  it('asks nothing of the life until a press, and then has the very rows of the page, and ends where it began', async () => {
+    const life = await Ashore.start(), before = JSON.stringify(life.page);
+    expect([life.came.talk, life.ebba.portrait?.src]).toEqual([undefined, expect.stringMatching(/./)]);
+    expect(JSON.stringify(life.page)).toBe(before);
+    const { talk } = await life.press(life.ebba.talk);
+    expect(talk?.rows).toEqual(TalkQuestion.menu(life.page)!.choices);
+    expect([talk?.name, labels(talk?.rows), talk?.portrait]).toEqual(['Ebba Garrow', ['Ask Ebba about her work',
+      'Ask Ebba what a stranger should see of the city', 'Ask Ebba why she looks at the water',
+      'To Mistress Pardew\'s draper\'s'], life.ebba.portrait]);
+    const over = await life.press(talk!.leave);
+    expect([over.talk, over.page, over.here.arena]).toEqual([undefined, false, 'harbour-bay']);
+  }, 60_000);
+  it('keeps what was said: her boat is looked for from a roof with no arena, which is its page, and told of', async () => {
+    const life = await Ashore.start();
+    await life.press(life.ebba.talk);
+    await life.say('Ask Ebba why she looks at the water');
+    await life.say('I\'ll go up and look for her');
+    await life.press(life.came.talk!.leave);
+    expect(life.page.screen.objectives.join()).toContain('the Lapwing\'s brown sail');
+    const row = await life.go('row_quay');
+    expect([row.page, row.here.place.name, row.here.arena]).toEqual([true, 'Playhouse Row', undefined]);
+    await life.go('to_row', 'to_lamps', 'lamps_roof');
+    await life.read('Look out past the bar for a brown sail');
+    expect(life.came.told.join(' ')).toContain('She is coming home');
+    const back = await life.go('lamps_roof', 'to_lamps', 'to_row', 'row_quay');
+    expect([back.page, back.here.arena]).toEqual([false, 'harbour-bay']);
+    // She is told by the press that opens the talk, as the page has it where an aim is ended so.
+    expect((await life.press(life.ebba.talk)).told.join(' ')).toContain('the knives stop');
+    expect(life.page.screen.objectives.join()).not.toContain('Lapwing');
+  }, 90_000);
+  it('has her at the slabs by daylight, and the world says so when she has gone in', async () => {
+    const j = await Journey.start('data/campaigns/dun-rierdan.campaign.json', 'quay');
+    const ebba = () => j.at('pentrice__herring_wife');
+    expect(ebba()).toBe('pentrice__salt_quay');
+    await j.play('=18:30');
+    expect([ebba(), j.seen()]).toEqual(['pentrice__salt_hall',
+      expect.stringContaining('empty of its wives')]);
+    await j.play('=day 2 06:30');
+    expect(ebba()).toBe('pentrice__salt_quay');
+  }, 60_000);
 });
