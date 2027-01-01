@@ -5,6 +5,7 @@ import { ArenaLens } from './arena-lens';
 import { ArenaMarks } from './arena-marks';
 import { ArenaOver } from './arena-over';
 import type { ArenaPainter, Frame } from './arena-painter';
+import { ArenaPainters } from './arena-painters';
 import type { ArenaPlay } from './arena-play';
 import { ArenaStanding } from './arena-standing';
 import { ArenaTiles } from './arena-tiles';
@@ -19,7 +20,7 @@ export class ArenaView {
   readonly lens = new ArenaLens(this.still);
   private readonly page: ArenaCanvas;
   private readonly marks: ArenaMarks;
-  private painter: ArenaPainter;
+  private readonly painters: ArenaPainters;
   readonly frames: ArenaFrames;
   private shown?: Shown;
   private at?: Pointed;
@@ -36,22 +37,11 @@ export class ArenaView {
   // moved: told on every frame in which the view, or anything there, moves. painters: whoever draws it, and who does if
   // they cannot.
   constructor(readonly box: HTMLElement, private readonly moved: () => void,
-    private painters: readonly (() => ArenaPainter)[]) {
+    painters: readonly (() => ArenaPainter)[]) {
     this.page = new ArenaCanvas(box, () => { this.sharpened(); this.lens.fit(this.page.size); this.wake(); });
     this.marks = new ArenaMarks(this.page.on, this.lens);
     this.frames = new ArenaFrames(box);
-    this.painter = this.next();
-  }
-  // The first painter that can be had.
-  private next(): ArenaPainter {
-    const [first, ...others] = this.painters;
-    if (!first) { throw new Error('Nobody can draw the arena.'); }
-    this.painters = others;
-    try {
-      const painter = first();
-      this.box.prepend(painter.canvas);
-      return painter;
-    } catch (e) { console.error('The arena is drawn by another painter', e); return this.next(); }
+    this.painters = new ArenaPainters(painters, by => { box.prepend(by.canvas); });
   }
   // How near one may come: until a point of the picture is so many times its size on the canvas.
   private sharpened(): void {
@@ -72,7 +62,7 @@ export class ArenaView {
   }
   // Made ready for the painter there is, and then put in the place of what was shown.
   private async set(play: ArenaPlay): Promise<void> {
-    const { painter, lens } = this, how = { ceiling: ArenaView.ceiling(), painter, wake: this.wake.bind(this) };
+    const { painters: { now: painter }, lens } = this, how = { ceiling: ArenaView.ceiling(), painter, wake: this.wake.bind(this) };
     const next = { tiles: new ArenaTiles(play.arena, how), over: new ArenaOver(play.arena, how),
       standing: new ArenaStanding(play, lens, painter, how.wake) };
     await Promise.all([next.tiles.ready(), next.over.ready()]);
@@ -119,16 +109,14 @@ export class ArenaView {
   }
   private drawing(): string {
     const { width, height } = this.page.canvas;
-    return `${width} by ${height} points, ${this.painter.name}`;
+    return `${width} by ${height} points, ${this.painters.now.name}`;
   }
   // Told to the painter; one that fails is done without from then on, and the next has its own pictures made, the arena
   // being seen from where it was. Whether another frame is wanted.
   private painted(now: number, ms: number, shown: Shown): boolean {
     const { frame, more } = this.told(now, ms, shown);
-    try { return this.painter.paint(frame) || more; } catch (e) { console.error('The arena goes on with another painter', e); }
-    this.painter.canvas.remove();
-    this.painter.drop();
-    this.painter = this.next();
+    const wants = this.painters.paint(frame);
+    if (wants !== undefined) { return wants || more; }
     void this.set(shown.standing.play);
     return true;
   }
