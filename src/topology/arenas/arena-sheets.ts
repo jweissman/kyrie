@@ -1,4 +1,4 @@
-import { LooseThings, PlanChecks, PlanRelief, PlanStops, PlanWalked, PointedAt, Reach, Runs, StructurePlan,
+import { Fires, LooseThings, PlanChecks, PlanRelief, PlanStops, PlanWalked, PointedAt, Reach, Runs, StructurePlan,
   StructureWalked, type FloorPlan, type Picture } from 'kyr-cartographer';
 import type { Arena, ArenaSheet, Laid, Spawn } from './arena-types';
 
@@ -11,10 +11,12 @@ export class ArenaSheets {
   static laid({ record, ...arena }: Arena): Laid { return { ...arena, plan: StructurePlan.of(record) }; }
   static of(arena: Arena): ArenaSheet { return this.sheet(this.laid(arena)); }
   static sheet({ plan, start, stops, spawns, ...arena }: Laid): ArenaSheet {
-    const { floor, loose } = LooseThings.apart(plan), { step, bolt, fine } = this.stops({ stops }, floor);
+    const { floor, loose, gems } = LooseThings.apart(plan);
+    const { step, bolt, fine } = this.stops({ stops }, { ...floor, fixtures: [...floor.fixtures, ...gems] });
     // Whoever is so broad comes in there with everything in its place.
     const two = new Reach(this.stops({ stops }, plan), 2), far = two.from(start), { width: wide, height: tall } = plan;
     return { ...arena, start: { at: start }, wide, tall, fine, step: Runs.of(step), bolt: Runs.of(bolt),
+      fires: Fires.of(floor),
       spawns: spawns.map((s): Spawn => ({ ...s, ...far[two.point(s.at)]! >= 0 && { wide: true } })), loose,
       pointed: PointedAt.all(plan), box: PlanRelief.box(plan) };
   }
@@ -45,9 +47,10 @@ export class ArenaSheets {
     return this.painted(this.plan(arena), unit, part);
   }
   static painted(plan: FloorPlan, unit: number, part?: Picture['box']): Picture {
-    return this.relief(plan, unit, part).picture();
+    return this.relief(plan, unit, { ...part && { part } }).picture();
   }
-  static relief(plan: FloorPlan, unit: number, part?: Picture['box']): PlanRelief {
-    return new PlanRelief(plan, unit, { ...part && { part }, close: unit >= this.near });
+  // cold: with no light nor flame of its fires, which are drawn as they burn by whoever shows it.
+  static relief(plan: FloorPlan, unit: number, asked: { part?: Picture['box']; cold?: boolean } = {}): PlanRelief {
+    return new PlanRelief(plan, unit, { ...asked, close: unit >= this.near });
   }
 }

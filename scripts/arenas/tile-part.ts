@@ -35,7 +35,7 @@ export class TilePart {
     // A square more on every side is painted, for what a tile has over its edge.
     const box = [left + x - 1, top + y - 1, by + 2, by + 2] as const;
     const { wide: w, tall: h, rgba } = layer ? Overhead.picture(this.plan, layer, most, box)
-      : ArenaSheets.painted(this.plan, most, box);
+      : ArenaSheets.relief(this.plan, most, { part: box, cold: true }).picture();
     const part = new Mosaic(w, h, rgba);
     const written = await this.cut(part, [layer, most], [x, y, Math.min(by, wide - x), Math.min(by, tall - y)], 1);
     return written ? part.half() : undefined;

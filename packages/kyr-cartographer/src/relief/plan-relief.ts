@@ -26,7 +26,9 @@ export interface Picture { wide: number; tall: number; rgba: Uint8ClampedArray<A
 
 // part: so much of the whole and no more, in whole squares of the plan; it is the same there as the whole is. close: to
 // be looked at from so near that a square is some fifty points, so that its stone has a finer grain.
-export interface Asked { part?: Box; close?: boolean }
+// cold: its fires are down to their coals, and no light of theirs is on it, for whoever lights it themselves
+// (Fires).
+export interface Asked { part?: Box; close?: boolean; cold?: boolean }
 
 // A floor drawn as if it were built small and lit: its stone, what lies on it and stands on it, the walls behind it
 // standing and those before it cut low. It is made once of a plan; the lantern of the company is hung in it after, so
@@ -59,17 +61,17 @@ export class PlanRelief {
   // Of a part, how far about it is painted as well, in squares, and left off again: as far as light comes, or shadow.
   private static readonly about = 14;
   // unit: how many points a square is across, a whole number.
-  constructor(readonly plan: FloorPlan, unit: number, { part, close }: Asked = {}) {
+  constructor(readonly plan: FloorPlan, unit: number, { part, close, cold }: Asked = {}) {
     const all = PlanRelief.box(plan), { about } = PlanRelief, fine = Lamplight.fine;
     const [left, top, across, down] = part
       ? [part[0] - about, part[1] - about, part[2] + 2 * about, part[3] + 2 * about] : all;
     this.sheet = new Sheet(plan, unit, { left, top, across, down },
-      { corner: [all[0], all[1]], ...close && { close } });
+      { corner: [all[0], all[1]], ...close && { close }, ...cold && { cold } });
     if (part) { this.part = part; }
     const { sheet } = this, lies = sheet.brush();
     this.things = sheet.brush();
     const wet = plan.shapes && this.marked(lies);
-    const lamps = Things.of(plan, this.things, lies);
+    const lamps = Things.of(plan, { on: this.things, lies, cold }).filter(lamp => !(cold && lamp.fire));
     DoorsAndStairs.of(sheet, this.things, lies);
     this.walls = new Walls(sheet);
     this.outside = new Outside(sheet, this.walls);
@@ -84,7 +86,7 @@ export class PlanRelief {
     if (glass) { this.glass = glass; }
     this.moon = [...Moonlight.of(sheet, this.small), ...Rooted.dappled(sheet)];
     this.lamplight = new Lamplight(sheet, this.small);
-    this.fires = lamps.filter(lamp => lamp.fire);
+    this.fires = lamps.filter(lamp => lamp.bare);
     this.lamps = this.lamplight.of(lamps);
     if (wet?.lava.at.some(v => v > 0)) { this.lamps.more(wet.lava.blurred(fine * 1.2), 1.1); }
     this.wallLamps = this.beside(this.lamps);

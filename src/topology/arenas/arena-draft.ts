@@ -1,7 +1,7 @@
-import { Chance, type Box, type Point, type Side, type Structure, type StructureFixture, type StructureMark, type StructureRoom,
+import { Chance, type Box, type Point, type Side, type Structure, type StructureFixture, type StructureMark, type StructureCut, type StructureRoom,
   type StructureThing, type StructureWay } from 'kyr-cartographer';
 import { ArenaLinks } from './arena-links';
-import type { Arena, Spawn } from './arena-types';
+import type { Arena, Crystal, Pool, Spawn } from './arena-types';
 
 type Line = readonly Point[];
 type Look = Pick<Structure, 'theme' | 'land'> & Partial<Pick<Structure,
@@ -13,6 +13,8 @@ export class ArenaDraft {
   readonly chance: Chance;
   readonly rooms: StructureRoom[] = [];
   readonly spawns: Spawn[] = [];
+  private readonly crystals: Crystal[] = [];
+  private readonly water: Pool[] = [];
   private readonly piers = new Map<string, Line[]>();
   private readonly ways: StructureWay[] = [];
   private readonly marks: StructureMark[] = [];
@@ -109,6 +111,27 @@ export class ArenaDraft {
     }
     return this;
   }
+  // A stone on its foot for a class, which is come to from a point of the floor.
+  crystal(of: string, cut: StructureCut, at: Point, from: Point): this {
+    const room = this.rooms[0]!.id, id = `crystal_${of}`, [x, y] = ArenaDraft.near(at), [dx, dy] = [x - from[0], y - from[1]];
+    const far = Math.hypot(dx, dy), facing = (Math.abs(dx) >= Math.abs(dy) ? dx > 0 ? 0 : 2 : dy > 0 ? 1 : 3) as Side;
+    this.fixtures.push({ kind: 'gem', id, room, at: [x - 0.5, y - 0.5, 1, 1], facing, cut });
+    this.crystals.push({ name: `${room}/${id}`, of, cut, at: [x, y], reach: 0.44, facing,
+      stand: ArenaDraft.near([x - dx / far * 1.4, y - dy / far * 1.4]) });
+    return this;
+  }
+  // A round pool within a rim, so far across with that; what is marked after it lies on its bed.
+  pool(id: string, [x, y]: Point, across: number): this {
+    const room = this.rooms[0]!.id, r = across / 2 - 0.85, rim = 0.24, up = rim * 1.15, n = 96;
+    const at = ArenaDraft.round([x, y], [r, r], n);
+    this.mark(ArenaDraft.round([x, y], [r + 0.3, r + 0.3], n), { lies: 'bed', through: 0.04 });
+    this.fixtures.push({ kind: 'basin', id, room, at: [x - across / 2, y - across / 2, across, across], facing: 1 });
+    // The near side of the rim stands up before the water's edge.
+    const seen = at.map(([a, b]): Point => ArenaDraft.near([a, b <= y - up / 2 ? b
+      : Math.max(y - up / 2, y - up + Math.sqrt(Math.max(0, r * r - (a - x) ** 2)))]));
+    this.water.push({ name: `${room}/${id}`, at, seen, rim, deep: 0.3 });
+    return this;
+  }
   // What stands about it where nobody goes, to be seen and no more.
   beyond(kind: StructureThing, [x, y]: Point, [w, h]: Point = [1, 1]): this {
     this.fixtures.push({ kind, at: [x, y, w, h], facing: 1 });
@@ -126,7 +149,7 @@ export class ArenaDraft {
     const [t, b] = [Math.min(-dy, dy * deep), Math.max(-dy, dy * deep)];
     const box = dx ? ArenaDraft.box(x + l, y - half, r - l, wide) : ArenaDraft.box(x - half, y + t, wide, b - t);
     const id = `gate_${this.spawns.length + 1}`;
-    this.ways.push({ id, name: 'a way in', a: room, kind: 'passage', mouth: [box] });
+    this.ways.push({ id, name: 'a way in', a: room, kind: 'passage', mouth: [box], dark: true });
     this.spawns.push({ id, at: [x - dx * 1.5, y - dy * 1.5], facing: (side + 2) % 4 as Side,
       through: dx ? [Math.min(x, x + dx * deep), y - half, deep, wide]
         : [x - half, Math.min(y, y + dy * deep), wide, deep] });
@@ -161,8 +184,9 @@ export class ArenaDraft {
     const { key, size, marks, fixtures } = this, spawns = this.spawns.map(s => this.led(kind, s));
     // What leads nowhere has its gate down.
     const barred = new Set(spawns.filter(s => s.shut).map(s => s.id));
-    const ways = this.ways.map((w): StructureWay => barred.has(w.id) ? { ...w, kind: 'gate', state: 'barred' } : w);
+    const ways = this.ways.map((w): StructureWay => barred.has(w.id) ? { ...w, kind: 'gate', state: 'barred', dark: undefined } : w);
     const record = { id: kind, kind, principle: asks, made, size, ...look, rooms, ways, marks, fixtures };
-    return { key, kind, name, asks, start, spawns, record, ...stops && { stops } };
+    return { key, kind, name, asks, start, spawns, record, ...this.crystals.length && { crystals: this.crystals },
+      ...this.water.length && { water: this.water }, ...stops && { stops } };
   }
 }

@@ -80,7 +80,9 @@ export class PlanChecks {
       const own = new Set(room.squares), full = new Set<number>();
       const here = this.plan.fixtures.filter(f => f.room === room.id);
       for (const f of here) {
-        const at = this.squares(f.at);
+        // One told of in parts of a square takes all of each that it is on.
+        const [x, y, w, h] = f.at, [l, t] = [Math.floor(x), Math.floor(y)];
+        const at = this.squares([l, t, Math.ceil(x + w) - l, Math.ceil(y + h) - t]);
         this.say(at.every(s => own.has(s) && !full.has(s)), `A ${f.kind} in ${room.id} stands in something`);
         this.say(!!f.of || !PlanChecks.real.includes(f.kind), `A ${f.kind} in ${room.id} is nothing of the world's`);
         for (const s of at) { full.add(s); }
