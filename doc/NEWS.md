@@ -398,6 +398,10 @@ All of it, batch by batch, is in [the news of r5](architecture/mission-22/beta/n
 - **Ruled on:** a crystal at each point of the great hall's star, to choose a class by (DR-691).
 - **A hex touched on the map stays under the hand** (OR-14088), so that a second touch sets out for it; beside the card it had slid away.
 - **Ruled on:** the hall is one engine, with fires, shadows and water as its layers, and the moon court's floor a pool (DR-692).
+- **Whoever is to be told stays among the aims until told** (OR-14160), and nobody is named for a place that they have left (OR-14161).
+- **A shelf, a crate and a tomb say what they hold** (OR-14121), by the name each has, and the same each time; no page draws it yet.
+- **A speaker's rule is said once** (OR-14123), and the great wheel under a village says what its turning means to those above (OR-14124).
+- **Ruled on:** the explorer is another player of the same world, and goes up and down as well as out (DR-693).
 
 ## Next to land
 
