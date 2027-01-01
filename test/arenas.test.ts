@@ -2,6 +2,8 @@ import { describe, expect, it } from 'bun:test';
 import { LooseThings, PlanGlass, PlanStops, Reach, Runs, type Box, type Point } from 'kyr-cartographer';
 import { ArenaSheets } from '../src/topology/arenas/arena-sheets';
 import { ArenaBook } from '../scripts/arenas/arena-book';
+import { ArenaTellings } from '../scripts/arenas/arena-told';
+import { ArenaLinks } from '../src/topology/arenas/arena-links';
 import { Arenas } from '../src/topology/arenas/arenas';
 import { HallOfTheTree } from '../src/topology/arenas/hall-of-the-tree';
 
@@ -41,9 +43,22 @@ describe('the ways of the arenas', () => {
       for (const { id, to, shut, through } of spawns) {
         expect([kind, id, !!to && !!shut, !to || !!through]).toEqual([kind, id, false, true]);
         const other = to && by.get(to.arena);
-        if (other) { expect([to.way, other.get(to.way)?.to]).toEqual([to.way, { arena: kind, way: id }]); }
+        // One goes out by it alone, and it is barred to whoever would come in there.
+        const back = ArenaLinks.out[`${kind} ${id}`] ? undefined : { arena: kind, way: id };
+        if (other) { expect([to.way, other.get(to.way)?.to]).toEqual([to.way, back]); }
       }
     }
+  });
+  it('are each known by a name that no other of the same arena has', () => {
+    for (const { kind, spawns } of laid) {
+      expect([kind, new Set(spawns.map(s => s.id)).size]).toEqual([kind, spawns.length]);
+    }
+  });
+  it('name the part of the castle behind each door of the hall that is shut, and the great gate says why it is', () => {
+    const told = ArenaTellings.of(laid.find(l => l.kind === 'hall-of-the-tree')!).spawns.filter(s => s.shut);
+    expect(told.filter(s => !s.told).map(s => s.id)).toEqual([]);
+    expect(new Set(told.map(s => s.told!.title)).size).toBe(told.length);
+    expect(told.find(s => s.id === 'great_gate')?.told?.says).toContain('letter');
   });
   it('are come in by clear of the ground that would take one back', () => {
     for (const { kind, spawns } of laid) {

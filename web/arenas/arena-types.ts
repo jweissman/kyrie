@@ -6,7 +6,9 @@ export type Box = readonly [left: number, top: number, wide: number, tall: numbe
 // A way in and out: where whoever comes in by it stands, and the side they face, 0 east, 1 south, 2 west, 3 north; the
 // ground that takes whoever comes onto it (through) to a way of another arena (to); or shut, where it leads nowhere.
 export interface WayTo { arena: string; way: string }
-export interface Way { id: string; at: Point; facing: number; wide?: true; through?: Box; to?: WayTo; shut?: string }
+export interface Way { id: string; at: Point; facing: number; wide?: true; through?: Box; to?: WayTo; shut?: string;
+  // What it is or leads to, and what is said of it (src/world/way-words.ts).
+  told?: { title: string; says?: string } }
 // Something that stands on the floor and is no part of it. turn: in sixteenths, clockwise, from how it is first
 // pictured; foot: how far across and down that is, or how far the edge of a round one is from its middle; of: what it
 // is made of; weight: in pounds.

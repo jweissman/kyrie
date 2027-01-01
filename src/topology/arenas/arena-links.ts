@@ -10,8 +10,12 @@ export class ArenaLinks {
   ];
   private static readonly by: Readonly<Record<string, string>> =
     Object.fromEntries(this.pairs.flatMap(([a, b]) => [[a, b], [b, a]]));
+  // Those gone by one way alone. The porters' goes from the tower by the gate to the hall, and is bolted behind whoever
+  // comes out of it.
+  static readonly out: Readonly<Record<string, string>> = {
+    'hall-of-the-tree porters_way': 'hall-of-the-tree gate_7' };
   static to(kind: string, way: string): WayTo | undefined {
-    const [arena, other] = this.by[`${kind} ${way}`]?.split(' ') ?? [];
+    const at = `${kind} ${way}`, [arena, other] = (this.by[at] ?? this.out[at])?.split(' ') ?? [];
     return arena && other ? { arena, way: other } : undefined;
   }
 }
