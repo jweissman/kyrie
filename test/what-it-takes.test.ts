@@ -13,6 +13,7 @@ import { Narrator } from '../src/presentation/narrator';
 import { ObservationText, ModuleWriter, type Change } from 'kyr-lang';
 import type { CreatureStore } from '../src/creature-store';
 import { Played } from './support/played';
+import { Called } from './support/called';
 
 // What the page tells a company of what it cannot do yet, and what something would do to it: found playing a1's
 // king-barrow with a cleric and a pedlar, who have no brawn, no rope, no pole and no eye for traps. A thing that
@@ -109,10 +110,10 @@ describe('what it takes, as the page tells it', () => {
     const offered = Barrow.every(SceneModel.build(ScreenModel.build(s.campaign)).subjects.flatMap(x => x.choices))
       .find(c => c.label === `Sell ${thing}`);
     const coin = () => s.campaign.world.number(ModuleWriter.call('quantity', 'party', 'gold')), before = coin();
-    const told = await Barrow.take(s, new RegExp(`^Sell ${thing} to Mik$`));
+    const told = await Barrow.take(s, new RegExp(`^Sell ${thing} to ${Called.town(s).name('merchant')}$`));
     expect(offered?.note).toStartWith(`${coin() - before} coin`);
     // And says what it paid (cold play 2, CL-06).
-    expect(told).toContain(`Mik looks ${thing} over and pays you ${coin() - before} coin for it.`);
+    expect(told).toContain(`${Called.town(s).name('merchant')} looks ${thing} over and pays you ${coin() - before} coin for it.`);
     expect(told).not.toContain('set down');
   }, 60000);
   it('lets what waits in the next room be heard before the company is in it', async () => {

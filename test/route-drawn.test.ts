@@ -9,6 +9,7 @@ import { AutoplayRun } from '../src/autoplay/run';
 import { Played } from './support/played';
 import { BoundSite } from './support/bound-site';
 import { Kept } from './support/kept';
+import { Called } from './support/called';
 
 // The way the map draws before setting out is the way the journey goes (the owner, 10 November: the journey had not
 // followed the route shown): the map had drawn its own shortest way over the hexes, and the journey went by the
@@ -17,7 +18,7 @@ describe('a way drawn on the map', () => {
   it('goes by every stop of the journey it would be, in order, from where the company stands', async () => {
     const j = await Kept.begun('kahitude', { origin: 'debt',
       party: [{ name: 'Ralf', raceId: 'human', classId: 'warrior' }] });
-    await j.play('Tell Tuck');
+    await j.play(Called.town(j).say('Tell {merchant}'));
     const screen = Glanced.of(j.session).frame().screen, region = screen.region!, plan = screen.destinations?.find(d =>
       (d.stops?.length ?? 0) > 2) ?? screen.roads?.find(d => (d.stops?.length ?? 0) > 2);
     expect(plan).toBeDefined();
@@ -31,7 +32,7 @@ describe('a way drawn on the map', () => {
     expect(at).toEqual([...at].sort((a, b) => a - b));
     expect(course.at(-1)).toBe(cell(plan!.stops!.at(-1)!));
   }, 120000);
-  // Onto a road from a stretch it crosses, the way is drawn along the road from there: a1's way from Mik's
+  // Onto a road from a stretch it crosses, the way is drawn along the road from there: a1's way from the
   // salt-house (the debt) to the lone tower, onto the Deepwater road at the stretch 129 and off it at 109 by the
   // tower's track, had been drawn down to the road's crossing at 189 and back up it, 169, 149, 129 (the owner, 19
   // November: routes that double back). Through a town where two roads meet, the way still goes in and out by it.

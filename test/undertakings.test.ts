@@ -3,6 +3,7 @@ import { PlayTool } from '../src/cli/play-tool';
 import { Glance } from '../src/presentation/glance';
 import { Undertakings } from '../src/presentation/undertakings';
 import { Pursuit } from '../src/session/pursuit';
+import { Called } from './support/called';
 
 // The aim followed is the engine's, by id (Mission 19, journal and intentions; the handoff's first repair): the
 // player's choice, or the company's own errand, and nothing else (the owner's play of 7 November: the aim followed had
@@ -20,8 +21,8 @@ describe('the aim followed', () => {
     for (const step of ['To the landing at Riverview', 'Read the notice']) { await j.step(step); }
     // Three jobs heard of at once: none of them is followed for the player.
     expect(followed()).toBeUndefined();
-    for (const step of ['To Mik\'s salt-house', 'Talk to Mik', 'Ask Mik about the rats', 'Take your leave']) {
-      await j.step(step);
+    for (const step of ['To {merchant}\'s salt-house', 'Talk to {merchant}', 'Ask {merchant} about the rats', 'Take your leave']) {
+      await j.step(Called.town(j).say(step));
     }
     // Nor the one taken up, until the player follows it.
     expect(followed()).toBeUndefined();

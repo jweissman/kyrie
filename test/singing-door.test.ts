@@ -2,6 +2,7 @@ import { describe, expect, it } from 'bun:test';
 import { DrawnWorld } from '../src/composition/drawn-world';
 import { NodeBundleSource } from '../src/campaign/node-bundle-source';
 import { Journey } from '../src/session/journey';
+import { Called } from './support/called';
 
 // The singing hall's door of notes has two keys (the expedition diagnosis of 30 October, change 2): lore reads the
 // notes cut on it, and the page says where lore is to be had; and a company without it can listen at the door and hum
@@ -13,8 +14,8 @@ describe('the door of notes at Gaudumport', () => {
     const j = Journey.of(s);
     await j.play('^To the bridge-foot', '>w1', 'Piano', '>w1_porch', 'Prod it with the pole', 'risk the (?:hidden switch|carved wall)',
       '^Light a torch');
-    expect(JSON.stringify(j.screen())).toContain('Needs lore: no one in the company can use it now. Carmine, priestess of Lugh, '
-      + 'at the shrine of Lugh, sells a glossary of the old script.');
+    expect(JSON.stringify(j.screen())).toContain(Called.town(j).say('Needs lore: no one in the company can use it now. '
+      + '{priest}, priestess of Lugh, at the shrine of Lugh, sells a glossary of the old script.'));
     expect(j.offers('hum back the note')).toBe(false);
     await j.step('door of notes › Listen at it');
     expect(j.taken.at(-1)!.told).toContain('one long note, very low');

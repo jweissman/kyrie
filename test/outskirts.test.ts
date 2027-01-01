@@ -3,6 +3,7 @@ import { ModuleWriter } from 'kyr-lang';
 import { Scenery } from '../src/ui/scenery';
 import { Glanced } from './support/glanced';
 import { Kept } from './support/kept';
+import { Called } from './support/called';
 
 const debtor = async () => Kept.begun('kahitude', { origin: 'debt',
   party: [{ name: 'Ralf', raceId: 'human', classId: 'warrior' }] });
@@ -13,7 +14,7 @@ const debtor = async () => Kept.begun('kahitude', { origin: 'debt',
 describe('the outskirts of the starting town', () => {
   it('are a walk from the landing, painted as themselves, and not led to', async () => {
     const j = await debtor();
-    await j.play('Tell Tuck', 'To the landing');
+    await j.play(Called.town(j).say('Tell {merchant}'), 'To the landing');
     const g = Glanced.of(j.session);
     // The hill from the landing; the Hall's avenue from the edge of town, its quarter (ways follow topology, OR-8098).
     const ways = g.screen.exits.map(e => e.destination.id);

@@ -2,6 +2,7 @@ import { describe, expect, it } from 'bun:test';
 import { PlayTool } from '../src/cli/play-tool';
 import { ScreenModel } from '../src/ui/screen-model';
 import { GeneratedWorld } from './support/generated';
+import { Called } from './support/called';
 
 // Someone who has heard a good deal is asked once, for news (the owner, 15 November: "I shouldn't open a topic to
 // find 30 rumors beneath it. Just sample one and have a 'Heard any news?' question"). In a1, Mistshaw's innkeeper
@@ -23,6 +24,7 @@ describe('news, asked once', () => {
     }
     expect(Math.max(...asked.values())).toBeLessThan(3);
     expect(news.length).toBeGreaterThan(0);
-    expect(news.some(n => /^Osborn.*: Ask Osborn for news$/.test(n))).toBe(true);
+    const keeper = Called.of(s).like(/^{region__s4_innkeeper}.*: Ask {region__s4_innkeeper} for news$/);
+    expect(news.some(n => keeper.test(n))).toBe(true);
   }, 120000);
 });

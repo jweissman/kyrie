@@ -5,11 +5,12 @@ import { ScreenModel } from '../src/ui/screen-model';
 import { Narrator } from '../src/presentation/narrator';
 import { RunnerFind } from './support/runner-find';
 import { Played } from './support/played';
+import { Called } from './support/called';
 
 // A job whose fight is beyond a company alone, by its own reckoning (OR-64, the owner, 17 November: "way too easy
 // for a starting mage to die … the initial quest-giver could hint 'you need to get some friends'"): the one who
 // gives it says so, and who at the inn would go along. In a1 the quarry's spider is grave for a lone first-level
-// mage and hard for a lone warrior; Eamon warns the mage, and not the warrior.
+// mage and hard for a lone warrior; the innkeeper warns the mage, and not the warrior.
 class Quarry {
   static session?: Awaited<ReturnType<typeof PlayTool.start>>['journey']['session'];
   static async asked(calling: string): Promise<string> {
@@ -21,7 +22,7 @@ class Quarry {
     // The notice on the well-post read on the way in: the quarry's job is asked after only by one who has heard of it
     // (OR-370).
     for (const label of [/^To the landing at/, /^Read the notice on the well-post$/, /^Into the Lucky Phoenix/,
-      /^Ask Eamon about the old quarry$/]) {
+      Called.town(r.session).like(/^Ask {innkeeper} about the old quarry$/)]) {
       s = await RunnerFind.act(r, s, label);
     }
     return s.scene.lines.join(' ');
@@ -38,9 +39,10 @@ describe('a job beyond a company alone', () => {
   it('is said so by whoever gives it, to a lone mage and to a lone warrior whom it could fell', async () => {
     const mage = await Quarry.asked('mage'), warrior = await Quarry.asked('warrior');
     for (const told of [mage, warrior]) { expect(told).toContain('You take the key to the quarry gate.'); }
-    // Said across the taproom from Cyril, who is pointed to and not placed (speak-1228: Finnan, in her own house, had
-    // said "Thea at Finnan's house is looking for work").
-    expect(mage).toContain('‘Don’t go there on your own,’ says Eamon. ‘Cyril there is looking for work.’');
+    // Said across the taproom from the pedlar, who is pointed to and not placed (speak-1228: Finnan, in her own house,
+    // had said "Thea at Finnan's house is looking for work").
+    expect(mage).toContain(Called.town(Quarry.session!)
+      .say('‘Don’t go there on your own,’ says {innkeeper}. ‘{traveller} there is looking for work.’'));
     // And to a lone warrior too, since the reckoning's fights fell her (OR-412: what could end the one who plays is
     // beyond one alone; it had been said only of what she would likely lose).
     expect(warrior).toContain('Don’t go there on your own');

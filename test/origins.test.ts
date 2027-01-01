@@ -14,6 +14,7 @@ import { SettlementWriter } from '../src/world/settlement-writer';
 import type { CombatEvent } from '../src/model';
 import type { CreatureStore } from '../src/creature-store';
 import { Played } from './support/played';
+import { Called } from './support/called';
 
 // One person comes into a generated country with a reason of their own, and the country knows them by it. a1 holds
 // the drover who did not come home, so a protagonist may be his child: his wife is their mother, his son their brother,
@@ -233,7 +234,7 @@ describe('an origin', () => {
     const s = await Opening.start('debt');
     // Whom an aim sends the company to is said with the room they keep (4bcc957a), so the creditor is the salter at
     // the salt-house.
-    expect(ScreenModel.build(s.campaign).objectives.join(' ')).toContain("50 coin by market day, owed to Mik, salter at Riverview");
+    expect(ScreenModel.build(s.campaign).objectives.join(' ')).toContain(Called.town(s).say('50 coin by market day, owed to {merchant}, salter at Riverview'));
     // Waited out by the page's own waits until it is called in, ten days on: a wait until dark or light is cut short by
     // what the town is told (the players' going, WM-09, is said there now), so the waits are counted to the day, not
     // to thirty of them.

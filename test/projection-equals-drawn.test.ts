@@ -3,6 +3,7 @@ import { DrawnWorld } from '../src/composition/drawn-world';
 import { NodeBundleSource } from '../src/campaign/node-bundle-source';
 import { Runner, type Said } from '../src/cli/runner';
 import { Twins } from './support/twins';
+import { Called } from './support/called';
 
 // What is kept from one world to the next agrees with working it out afresh, in a drawn country (OR-91): the heavier
 // rung of test/projection-equals-full, whose small world holds the same in a fraction of a second. Two countries
@@ -15,7 +16,7 @@ describe('what is kept agrees with working it out afresh, in a drawn country', (
     const start = () => DrawnWorld.start('a1', drawn, NodeBundleSource.shared);
     const kept = await start(), fresh = await Twins.afresh(start);
     expect(Twins.everywhere(kept)).toEqual([]);
-    expect(await Twins.play(kept, fresh, 5, /^Give Eogan/)).toBe(5);
+    expect(await Twins.play(kept, fresh, 5, Called.town(kept).like(/^Give {priest}/))).toBe(5);
   }, 120000);
   // The journeys led with go by the aim followed first, which the world does not hold (KeptParts' from).
   it('agrees in a drawn country as one aim and then another is followed, then none', async () => {
@@ -24,11 +25,12 @@ describe('what is kept agrees with working it out afresh, in a drawn country', (
     const start = () => DrawnWorld.start('a1', drawn, NodeBundleSource.shared);
     const kept = await start(), fresh = await Twins.afresh(start);
     const twins = { kept, fresh, k: new Runner(kept), f: await Twins.afresh(() => new Runner(fresh)) };
+    const giving = Called.town(kept).like(/^(Give {priest}|Talk to {priest} — give)/);
     const first = twins.k.said(), letter = [...first.offer.primary, ...first.offer.rest]
-      .find(o => /^(Give Eogan|Talk to Eogan — give)/.test(o.label))!;
+      .find(o => giving.test(o.label))!;
     expect(await Twins.afresh(() => twins.f.said())).toEqual(first);
     let said = await Twins.step(twins, JSON.stringify({ act: letter.id })) as Said, followed = 0;
-    // Between words with Eogan (each telling of somewhere), every aim held followed in turn, then none.
+    // Between words with the priest (each telling of somewhere), every aim held followed in turn, then none.
     for (let round = 0; round < 3; round++) {
       for (const a of said.aims ?? []) { await Twins.step(twins, JSON.stringify({ follow: a.id })); followed++; }
       await Twins.step(twins, JSON.stringify({ follow: null }));
