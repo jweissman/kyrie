@@ -1,0 +1,85 @@
+import { noise } from './effect-shader';
+
+// What draws an arena's floor and all that stands on it on the one canvas (OR-14180), beside the effects' own pictures.
+// Each is told its numbers by the names of effect-shader's corners. field is the light that lies on the floor, over the
+// whole of the view, as a part that is so many times: s is s over one less s.
+const lit = `precision highp float; varying vec2 at; varying vec4 form, turned, self, stood; uniform sampler2D field;
+vec3 lying(vec2 uv) { vec3 s = min(texture2D(field, uv).rgb, 0.85); return s / (1.0 - s); }`;
+
+// The sky's light and the fires' together, laid over the floor: the canvas has what is there taken twice as many times as
+// this. at: where its light is read. form: how much of it there is.
+export const shine = `${lit} uniform vec4 sky;
+void main() { gl_FragColor = vec4(0.5 * sky.rgb * (1.0 + form.x * lying(at)), 0.5); }`;
+
+// A picture of the page's own. form: how much of it there is; whether it is to be lit here; and how much of the fires'
+// light it has. stood: where that is read.
+export const picture = `${lit} uniform sampler2D shown; uniform vec4 sky;
+void main() {
+  vec4 c = texture2D(shown, at);
+  c.rgb *= mix(vec3(1.0), sky.rgb * (1.0 + form.z * lying(stood.xy)), form.y);
+  gl_FragColor = c * form.x;
+}`;
+
+// Somebody. form: how much darker they are; how far down their picture the water comes, and how much of them is seen
+// under it. turned, self: a fire, which way it is, how strong, and nothing. stood: where on them this is, from their
+// breast, in squares.
+export const figure = `precision highp float; varying vec2 at; varying vec4 form, turned, self, stood;
+uniform sampler2D shown; uniform vec4 glow;
+vec3 warmed(vec3 c, float a, vec4 fire) {
+  float side = clamp(0.5 + dot(stood.xy, fire.xy), 0.0, 1.0);
+  return mix(c, glow.rgb * a, fire.z * (side > 0.5 ? mix(0.18, 0.55, side * 2.0 - 1.0) : 0.36 * side));
+}
+void main() {
+  vec4 c = texture2D(shown, at);
+  c.rgb = mix(c.rgb, vec3(0.063, 0.067, 0.118) * c.a, form.x);
+  c.rgb = warmed(warmed(c.rgb, c.a, turned), c.a, self);
+  gl_FragColor = c * (at.y > form.y ? form.z : 1.0);
+}`;
+
+// Their shadow along the floor: their own outline, dark and sharp at the feet, fainter and softer the further from them.
+// form: how dark it is; how much of the sheet a square is, each way. self: the box of their picture on it.
+export const shade = `precision highp float; varying vec2 at; varying vec4 form, self, stood; uniform sampler2D shown;
+float there(vec2 p) {
+  vec2 in_ = step(self.xy, p) * step(p, self.zw); return texture2D(shown, p).a * in_.x * in_.y;
+}
+void main() {
+  float up = stood.x, sum = 0.0; vec2 wide = form.yz * (0.012 + 0.11 * up);
+  for (int y = -1; y <= 1; y++) { for (int x = -1; x <= 1; x++) {
+    sum += there(at + vec2(x, y) * wide) * (x == 0 ? 2.0 : 1.0) * (y == 0 ? 2.0 : 1.0);
+  } }
+  float dark = up < 0.5 ? mix(0.92, 0.74, up * 2.0) : mix(0.74, 0.2, min(1.0, up * 2.0 - 1.0));
+  gl_FragColor = vec4(vec3(0.031, 0.027, 0.055), 1.0) * form.x * dark * sum / 16.0;
+}`;
+
+// Somebody turned over in still water, from the line where they meet it: darker, and trembling more aside the further
+// from it. form: how much of the sheet a square is across; seconds. self: the box of their picture. stood: where this
+// is on the floor, and how far down from the line.
+export const mirror = `${noise}
+uniform sampler2D shown;
+void main() {
+  float t = form.y, down = stood.z; vec2 p = at;
+  p.x += form.x * (0.03 + 0.11 * down) * (noise(vec2(stood.x * 0.7 + t * 0.11, stood.y * 1.7 - t * 0.16))
+    + 0.45 * noise(vec2(stood.x * 2.3 - t * 0.13, stood.y * 4.1 + t * 0.25)));
+  vec2 in_ = step(self.xy, p) * step(p, self.zw); vec4 c = texture2D(shown, p) * in_.x * in_.y;
+  c.rgb = mix(c.rgb, vec3(0.04, 0.055, 0.11) * c.a, 0.45);
+  gl_FragColor = c * (0.66 - 0.24 * down);
+}`;
+
+// A mark on the floor: a ring, a light line between two dark; where a blow has gone round, a band; or the mouth of a
+// hole. at: from its middle, one being its edge. form: which of them it is; how strong; and for a ring how many points
+// its edge is from its middle, and how many its lines are thick to one; for a blow from where it goes, and how far.
+export const mark = `precision highp float; varying vec2 at; varying vec4 form; uniform vec4 line, ground;
+float near(float d, float half_) { return smoothstep(half_ + 0.7, half_ - 0.7, d); }
+void main() {
+  float d = length(at);
+  if (form.x < 0.5) {
+    float off = abs(d - 1.0) * form.z, in_ = near(off, 0.875 * form.w), out_ = near(off, 1.75 * form.w);
+    gl_FragColor = vec4(mix(ground.rgb, line.rgb, in_), 1.0) * out_ * form.y;
+  } else if (form.x < 1.5) {
+    float way = mod(form.z - atan(at.y, at.x), 6.2831853);
+    gl_FragColor = vec4(line.rgb, 1.0) * step(way, form.w) * step(0.72, d) * step(d, 1.0) * form.y;
+  } else {
+    float in_ = smoothstep(1.0, 0.94, length(at / vec2(0.71, 0.77))), out_ = smoothstep(1.0, 0.94, d) * 0.55;
+    gl_FragColor = vec4(mix(vec3(0.047, 0.039, 0.035) * out_, vec3(0.043, 0.035, 0.031), in_), max(out_, in_));
+  }
+}`;

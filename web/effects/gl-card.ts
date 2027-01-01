@@ -1,0 +1,115 @@
+import type { Box, Rgb } from './effect-types';
+
+interface Program { made: WebGLProgram; at: Map<string, WebGLUniformLocation | null> }
+// A picture that is drawn on and then read from: the light of the floor, or mist, at a part of the canvas's size.
+export interface Target { picture: WebGLTexture; frame: WebGLFramebuffer; wide: number; tall: number }
+type Shown = HTMLCanvasElement | ImageBitmap;
+
+// The graphics card, as all that is drawn on a canvas speaks to it: its programs, each made once when it is first asked
+// for; its pictures; and what is told of each corner, four numbers to a name. Without such a card it cannot be made.
+export class GlCard {
+  readonly gl: WebGLRenderingContext;
+  private readonly programs = new Map<string, Program>();
+  constructor(readonly canvas: HTMLCanvasElement, private readonly corners: string, private readonly each: readonly string[]) {
+    const gl = canvas.getContext('webgl', { alpha: false, antialias: false, depth: true,
+      powerPreference: 'high-performance' });
+    if (!gl) { throw new Error('There is no WebGL here.'); }
+    this.gl = gl;
+    gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
+    for (const i of each.keys()) {
+      gl.enableVertexAttribArray(i); gl.vertexAttribPointer(i, 4, gl.FLOAT, false, each.length * 16, i * 16);
+    }
+    gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, true);
+  }
+  // A card that is lost is said to be, so that somebody else may draw.
+  held(): void { if (this.gl.isContextLost()) { throw new Error('The WebGL context is lost.'); } }
+  static part(c: Rgb): number[] { return [...c.map(n => n / 255), 0]; }
+  // Takes up a program, and hands it its values, four numbers to each or to each of a row; and its pictures.
+  use(source: string, values: Readonly<Record<string, readonly number[]>>, pictures: Record<string, WebGLTexture> = {}): void {
+    const { gl } = this, program = this.program(source);
+    gl.useProgram(program.made);
+    for (const [name, all] of Object.entries(values)) { gl.uniform4fv(this.at(program, name), all); }
+    for (const [i, [name, picture]] of Object.entries(pictures).entries()) {
+      gl.activeTexture(gl.TEXTURE0 + i);
+      gl.bindTexture(gl.TEXTURE_2D, picture);
+      gl.uniform1i(this.at(program, name), i);
+    }
+    gl.activeTexture(gl.TEXTURE0);
+  }
+  draw(corners: readonly number[]): void {
+    const { gl, each } = this;
+    if (!corners.length) { return; }
+    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(corners), gl.STREAM_DRAW);
+    gl.drawArrays(gl.TRIANGLES, 0, corners.length / (4 * each.length));
+  }
+  // A picture of the page's, or plain numbers, one to a point.
+  picture(of: Shown | Uint8Array, [wide, tall]: readonly [number, number] = [0, 0], into = this.gl.createTexture()!): WebGLTexture {
+    const { gl } = this;
+    gl.bindTexture(gl.TEXTURE_2D, into);
+    if (of instanceof Uint8Array) {
+      gl.texImage2D(gl.TEXTURE_2D, 0, gl.LUMINANCE, wide, tall, 0, gl.LUMINANCE, gl.UNSIGNED_BYTE, of);
+    } else { gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, of); }
+    this.read(gl.LINEAR, gl.CLAMP_TO_EDGE);
+    return into;
+  }
+  // How the picture last taken up is read: between its points, or the nearest; and past its sides.
+  read(how: number, beside: number): void {
+    const { gl } = this;
+    for (const [k, v] of [[gl.TEXTURE_MIN_FILTER, how], [gl.TEXTURE_MAG_FILTER, how], [gl.TEXTURE_WRAP_S, beside],
+      [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE]] as const) { gl.texParameteri(gl.TEXTURE_2D, k, v); }
+  }
+  // The same one, while it is the size that is wanted.
+  target(was: Target | undefined, wide: number, tall: number): Target {
+    const { gl } = this;
+    if (was?.wide === wide && was.tall === tall) { return was; }
+    if (was) { gl.deleteTexture(was.picture); gl.deleteFramebuffer(was.frame); }
+    const [picture, frame] = [gl.createTexture()!, gl.createFramebuffer()!];
+    gl.bindTexture(gl.TEXTURE_2D, picture);
+    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, wide, tall, 0, gl.RGBA, gl.UNSIGNED_BYTE, null);
+    this.read(gl.LINEAR, gl.CLAMP_TO_EDGE);
+    gl.bindFramebuffer(gl.FRAMEBUFFER, frame);
+    gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, picture, 0);
+    return { picture, frame, wide, tall };
+  }
+  // What is drawn next goes onto that, wiped first to a colour; or onto the canvas.
+  onto(to: Target | undefined, [r, g, b, a]: readonly [number, number, number, number]): void {
+    const { gl, canvas } = this;
+    gl.bindFramebuffer(gl.FRAMEBUFFER, to?.frame ?? null);
+    gl.viewport(0, 0, to?.wide ?? canvas.width, to?.tall ?? canvas.height);
+    gl.depthMask(true);
+    gl.clearColor(r, g, b, a); gl.clearDepth(1);
+    gl.clear(to ? gl.COLOR_BUFFER_BIT : gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
+  }
+  // Where a point of the canvas is for the card; a whole picture drawn on is as the canvas is.
+  put(x: number, y: number): readonly [number, number] {
+    const { width, height } = this.canvas;
+    return [x / width * 2 - 1, 1 - y / height * 2];
+  }
+  // The six corners of a box of the canvas, each told its own eighteen numbers after its place.
+  box([l, t, r, b]: Box, told: (a: number, b: number) => readonly number[]): number[] {
+    return GlCard.six.flatMap(([a, c]) => [...this.put(l + a * (r - l), t + c * (b - t)), ...told(a, c)]);
+  }
+  static readonly six = [[0, 0], [1, 0], [0, 1], [0, 1], [1, 0], [1, 1]] as const;
+  private at({ made, at }: Program, name: string): WebGLUniformLocation | null {
+    if (!at.has(name)) { at.set(name, this.gl.getUniformLocation(made, name)); }
+    return at.get(name)!;
+  }
+  private program(source: string): Program {
+    const has = this.programs.get(source), { gl, each } = this;
+    if (has) { return has; }
+    const made = gl.createProgram();
+    for (const [kind, text] of [[gl.VERTEX_SHADER, this.corners], [gl.FRAGMENT_SHADER, source]] as const) {
+      const shader = gl.createShader(kind)!;
+      gl.shaderSource(shader, text); gl.compileShader(shader); gl.attachShader(made, shader);
+    }
+    for (const [i, name] of each.entries()) { gl.bindAttribLocation(made, i, name); }
+    gl.linkProgram(made);
+    if (!gl.getProgramParameter(made, gl.LINK_STATUS)) {
+      const said = gl.getAttachedShaders(made)!.map(s => gl.getShaderInfoLog(s));
+      throw new Error(`The shader of the floor: ${said.join(' ')}`);
+    }
+    const program = { made, at: new Map() };
+    this.programs.set(source, program);
+    return program;
+  }
+}
