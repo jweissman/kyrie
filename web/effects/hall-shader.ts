@@ -7,9 +7,10 @@ const lit = `precision highp float; varying vec2 at; varying vec4 form, turned, 
 vec3 lying(vec2 uv) { vec3 s = min(texture2D(field, uv).rgb, 0.85); return s / (1.0 - s); }`;
 
 // The sky's light and the fires' together, laid over the floor: the canvas has what is there taken twice as many times
-// as this. at: where its light is read. form: how much of it there is.
+// as this. at: where its light is read. form: how much of it there is. sky: its light; and how much the fires' counts
+// for, which is more the less there is of the sky's.
 export const shine = `${lit} uniform vec4 sky;
-void main() { gl_FragColor = vec4(0.5 * sky.rgb * (1.0 + form.x * lying(at)), 0.5); }`;
+void main() { gl_FragColor = vec4(0.5 * sky.rgb * (1.0 + form.x * sky.a * lying(at)), 0.5); }`;
 
 // What stands, told once in squares of the floor: place, a point of it as it is drawn, the row of the floor where
 // its light is read, and how far off it is; shape, how much of that light it has. onto: how squares go on the canvas.
@@ -33,7 +34,7 @@ const shown = `void main() {
   vec4 c = own();
   if (form.y > 0.0) {
     vec2 read = stood.z > 0.5 ? gl_FragCoord.xy * stood.xy : stood.xy;
-    c.rgb *= sky.rgb * (1.0 + form.z * lying(read));
+    c.rgb *= sky.rgb * (1.0 + form.z * sky.a * lying(read));
   }
   gl_FragColor = c * form.x;
 }`;
@@ -58,7 +59,8 @@ export const lights = 12;
 // Somebody. form: how much darker they are; how far down their picture the water comes, and how much of them is seen
 // under it; and how much of the light that water throws they have. turned, self: a fire, which way it is, how strong,
 // and which of the colours of light (glows) it has. stood: where on them this is, from their breast, in squares; and
-// how far the net has gone by as they walk. how: seconds.
+// how far the net has gone by as they walk. how: seconds; how pale the edge of them is, which the last of the daylight
+// finds from above; and how far on the sheet that edge goes, each way.
 export const figure = `precision highp float; varying vec2 at; varying vec4 form, turned, self, stood;
 uniform sampler2D shown, net; uniform vec4 glows[${lights}], how;
 vec3 warmed(vec3 c, float a, vec4 fire) {
@@ -73,6 +75,12 @@ void main() {
   vec4 c = texture2D(shown, at);
   c.rgb = mix(c.rgb, vec3(0.063, 0.067, 0.118) * c.a, form.x);
   c.rgb = warmed(warmed(c.rgb, c.a, turned), c.a, self);
+  if (how.y > 0.0) {
+    float over = texture2D(shown, at - vec2(0.0, how.w)).a + 0.5 * texture2D(shown, at - how.zw).a
+      + 0.5 * texture2D(shown, at - vec2(-how.z, how.w)).a;
+    c.rgb = mix(c.rgb, vec3(0.6, 0.7, 0.94) * c.a, how.y * clamp(1.0 - 0.5 * over, 0.0, 1.0)
+      * smoothstep(0.55, 0.9, c.a));
+  }
   if (form.w > 0.0) {
     vec2 p = vec2(stood.x + stood.z, stood.y); float t = how.x;
     c.rgb *= 1.0 + 3.2 * form.w * min(texture2D(net, p * 0.21 + t * vec2(0.008, 0.011), 1.0).r,
