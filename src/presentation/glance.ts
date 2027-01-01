@@ -108,8 +108,8 @@ export class Glance {
       ...stood.length ? { stood } : {}, ...still ? { still } : {}, ...after ? { after } : {} };
   }
   // What it says of the company and of the way on: how each stands, what bars it, and why the gold stops.
-  // With none followed, why the one set aside is not gone back to (SetAsideWaits); not over a hand of cards. Once, where
-  // that is already what the page says of the aims it holds (GlanceLeads.offered).
+  // With none followed, why the one set aside is not gone back to (SetAsideWaits); not over a hand of cards. Once,
+  // where that is already what the page says of the aims it holds (GlanceLeads.offered).
   private static wants({ campaign, screen, reading, helped, leads }: GlancePage): Wants {
     const { acts, continuance, past } = leads, offered = GlanceLeads.taking(leads)?.aim;
     const aside = screen.engaged ? undefined : SetAsideWaits.said(campaign, screen, offered);

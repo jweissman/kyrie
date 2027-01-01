@@ -4,6 +4,7 @@ import { Notebook } from '../src/frame/notebook';
 import { SceneTold } from '../src/frame/scene-told';
 import type { Frame } from '../src/creation/protocol';
 import { AimContinuity } from '../src/presentation/aim-continuity';
+import { GoldBreach } from './support/gold-breach';
 import { Tiny } from './support/tiny';
 
 // One aim turned from for another, and that one over at an adventure's door (OR-13722): a job at home, waiting, put by
@@ -72,5 +73,39 @@ describe('that an aim held is there to be taken up', () => {
     expect(without[0]!.drawn).toEqual([AimContinuity.noted]);
     // Which is so.
     expect(Notebook.all(Notebook.of(t.screen)).flatMap(n => n.rows).map(r => r.id)).toContain('notes:follow:t__hear');
+  });
+  // s4's cleric, her work paid for and the smith's hand to hold, was told of her Notes in the engine alone: the page
+  // drew what one set aside waits for in its place, and the gold's contract read a stop without a word.
+  it('gives way to what one set aside waits for, which is then what the page says of them, and drawn', async () => {
+    const t = (await Tiny.start(`
+      Place yard "the yard" is room outdoors.
+      Place barrow "the barrow" is site.
+      Place mouth "the barrow's mouth" is room within barrow outdoors.
+      Place cell "the cell" is room within barrow indoors.
+      Place den "the den" is room within barrow indoors.
+      Passage track "the track" is path between yard and mouth.
+      Passage stair "the stair" is path between mouth and cell.
+      Passage crack "the crack" is path between cell and den.
+      Person dead "the restless dead" at den { Role "bones, and awake". Species wolf. Numbers 6. Level 5. Lair den. }
+      Person marde "Marde" at yard { Peaceable. }
+      Topic ebb with marde "Ask {marde} about the ebb" when true { Says "'It goes out tonight,' says {marde}.". }
+      Relation delved(group). Relation told(group). Relation heard(group).
+      Rule telling when at(party, yard) and been(party, cell) and not told(party) { Assert told(party). }
+      Objective delve when not delved(party) toward barrow "Bring the ring up out of {barrow}.".
+      Objective tell when not told(party) toward yard "Take word of the dead home to {yard}.".
+      Objective hear when not heard(party) toward marde "Hear {marde} out.".
+      Company party "You" of 1 at yard.
+      Goal false.`, { horizon: ['needs', 'inhabitants', 'conflict'] })).follow('delve');
+    for (const go of ['track,t__mouth', 'stair,t__cell']) { await t.perform(`go(t__${go})`); }
+    t.follow('tell');
+    for (const go of ['stair,t__mouth', 'track,t__yard']) { await t.perform(`go(t__${go})`); }
+    const rows: boolean[] = [];
+    for (let i = 0; i < 9; i++) {
+      rows.push(t.glance.acts.some(a => a.command?.startsWith('follow:')));
+      expect(page(t).drawn.filter(l => l.startsWith('An aim you set aside waits: Bring the ring up'))).toHaveLength(1);
+      expect(GoldBreach.of(t.campaign, t.glance, t.screen)).toBeUndefined();
+      await t.perform('wait');
+    }
+    expect([rows[0], rows.at(-1)]).toEqual([true, false]);
   });
 });
