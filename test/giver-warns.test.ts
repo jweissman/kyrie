@@ -44,7 +44,7 @@ describe('whoever gives an aim whose fight is beyond the company', () => {
   it('warns one alone, once', async () => { expect(await asked(['Alma'])).toEqual([alone, undefined]); }, 60000);
   it('warns two of them too, once, and says who is to be had', async () => {
     const two = ['Alma', 'Bo'];
-    expect(await asked(two, { numbers: 6 })).toEqual([`${few}‘Find someone else to go with you.’`, undefined]);
+    expect(await asked(two, { numbers: 6 })).toEqual([`${few}‘Take another along with you.’`, undefined]);
     expect(await asked(two, { numbers: 6, more: hireling }))
       .toEqual([`${few}‘Hob at the mill is looking for work.’`, undefined]);
   }, 60000);

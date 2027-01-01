@@ -6,7 +6,7 @@
  "more": {
   "help": "‘You are too few to go there,’ says {giver}. ‘{helper} at {where} is looking for work.’",
   "here": "‘You are too few to go there,’ says {giver}. ‘{helper} there is looking for work.’",
-  "alone": "‘You are too few to go there,’ says {giver}. ‘Find someone else to go with you.’",
+  "alone": "‘You are too few to go there,’ says {giver}. ‘Take another along with you.’",
   "full": "‘Don’t go there yet,’ says {giver}. ‘It is more than you can take as you are.’"
  }
 }

@@ -106,9 +106,13 @@ export class Outmatched {
   // held before, of which any that somebody gave had its warning then.
   static warning(campaign: CampaignView, event: CampaignEvent, taken: { id: string }[],
     had: readonly { id: string }[] = []): string | undefined {
-    const giver = campaign.operator(event.action)?.speaker;
-    if (!giver || !this.warned(campaign, giver, this.of(campaign, taken), this.of(campaign, had))) { return undefined; }
-    const w = campaign.world, hand = this.hand(campaign), helper = hand?.gone ? undefined : hand;
+    const w = campaign.world, giver = campaign.operator(event.action)?.speaker;
+    const given = this.of(campaign, taken), told = this.of(campaign, had);
+    // Nobody warns the company of their own people, nor of themselves (Morrow, asked for his price at the grate, had
+    // said "Not on your own" of the fight with Kell, whom he had set on it).
+    if (!giver || !this.past(campaign, given, told)
+      .some(b => b !== giver && !w.test(ModuleWriter.call('allied', giver, b)))) { return undefined; }
+    const hand = this.hand(campaign), helper = hand?.gone ? undefined : hand;
     // Someone where the company stands is pointed to, never placed (Finnan, in her own house, had said "Thea at
     // Finnan's house is looking for work").
     const here = helper && helper.at === CompanyRecall.where(campaign, giver);
@@ -121,13 +125,11 @@ export class Outmatched {
     const ids = new Set(aims.map(a => a.id));
     return (campaign.module.objectives ?? []).filter(o => ids.has(o.id));
   }
-  // Nobody warns the company of their own people, nor of themselves (Morrow, asked for his price at the grate, had
-  // said "Not on your own" of the fight with Kell, whom he had set on it).
-  private static warned(campaign: CampaignView, giver: string, given: Objective[], had: Objective[]): boolean {
+  // The bands that these aims go to, and that no aim held before did which somebody gave, beyond the company.
+  private static past(campaign: CampaignView, given: Objective[], had: Objective[]): string[] {
     const alone = Recourses.alone(campaign);
     const said = new Set(had.filter(o => AimGiver.of(campaign, o).length).flatMap(o => Recourses.bands(campaign, o)));
-    return given.flatMap(o => Recourses.bands(campaign, o)).some(b => b !== giver && !said.has(b)
-      && !campaign.world.test(ModuleWriter.call('allied', giver, b))
+    return given.flatMap(o => Recourses.bands(campaign, o)).filter(b => !said.has(b)
       && (DangerSense.beyond(campaign, b) || (alone && DangerSense.fells(campaign, b))));
   }
   private static words(campaign: CampaignView, whom: 'here' | 'help' | 'alone'): string {
