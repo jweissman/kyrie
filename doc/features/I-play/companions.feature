@@ -662,7 +662,9 @@ Feature: Companions and hirelings
       share came on the fourth day, which no life read had come to, and a yes to it cost nothing that could be seen
     Spec: test/small/stay-here-told.test.ts
     In: somebody hired for a week
-    Test: asks for a share of what has come in when the company is home with it
+    Test: asks for a share of what has come in, once they have had a night with the company
+    How: after a first night with the company, once it has 24 coin more than when it hired them, and nobody else is
+      being talked with; and from the fourth day whatever it has
     Status: closed (31 Dec). What it is worth beside plate, over drawn trips, is OR-14027's to say
     When: M22-beta, Game
 
