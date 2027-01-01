@@ -64,7 +64,7 @@ describe('a ball of fire in the hall', () => {
     for (const spell of ['burning_hands', 'force_shield'] as const) { self.learns(spell); }
     expect(self.lessons).toEqual([]);
     self.rises();
-    expect(self.lessons).toEqual(['fireball']);
+    expect(self.lessons).toEqual(['fireball', 'lightning_bolt']);
     self.learns('fireball');
     expect(self.pack.sockets.map(s => s.spell)).toEqual(['magic_missile', 'web', 'burning_hands', 'fireball']);
     expect(self.lessons).toEqual([]);

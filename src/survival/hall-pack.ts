@@ -14,6 +14,7 @@ import { Pace } from '../rules/pace';
 import type { Socket } from '../rules/shots';
 import { Sockets } from '../sockets';
 import { HallCast } from './hall-cast';
+import { HallLessons } from './hall-lessons';
 import { HallNames } from './hall-names';
 
 // What is read of whoever plays, each a number of the rules': their hit points at the most, their armour class, which
@@ -71,7 +72,7 @@ export class HallPack {
   get known(): readonly string[] {
     const { base: { abilities }, state: { learnedAbilities } } = this.creature;
     const all = [...abilities, ...learnedAbilities];
-    return [HallCast.spells().signature.ability, ...HallPack.spells].filter(id => all.includes(id));
+    return [HallCast.spells().signature.ability, ...HallLessons.ids].filter(id => all.includes(id));
   }
   // A spell to a place, and a charm to the socket of one; out again, with no place said. Why not, in words, where not.
   stands(spell: string, at?: number): string | undefined {
