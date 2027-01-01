@@ -120,7 +120,13 @@ export class ArenaHands {
   private keyed(e: KeyboardEvent): void {
     const times = ArenaHands.keys[e.key], { box, lens } = this.view;
     if (e.altKey || e.ctrlKey || e.metaKey) { return; }
-    if (e.code in ArenaHands.ways) { e.preventDefault(); this.held.add(e.code); this.headed(); return; }
+    if (e.code in ArenaHands.ways) {
+      e.preventDefault();
+      if (!e.repeat) { this.view.frames.presses.heard(e.timeStamp); }
+      this.held.add(e.code);
+      this.headed();
+      return;
+    }
     if (e.code === 'Space' && !(e.target instanceof HTMLButtonElement)) { e.preventDefault(); this.told.strike(); return; }
     if (e.code === 'KeyE') { if (!e.repeat) { this.told.use(); } return; }
     if (e.code === 'KeyF') { this.told.frames(); }

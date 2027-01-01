@@ -98,7 +98,8 @@ export class ArenaTiles {
   }
   // A bitmap is made of the file itself, out of the page's way: made of an image, it is the page that copies it.
   private async picture(from: string): Promise<HTMLImageElement | ImageBitmap> {
-    if (this.how.painter.bitmaps) {
+    // A page opened from the disk may not fetch.
+    if (this.how.painter.bitmaps && location.protocol !== 'file:') {
       const file = await fetch(from);
       if (!file.ok) { throw new Error(`There is no ${from}.`); }
       return createImageBitmap(await file.blob(), { premultiplyAlpha: 'premultiply' });
