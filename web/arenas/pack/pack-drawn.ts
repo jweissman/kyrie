@@ -11,7 +11,7 @@ export class PackDrawn {
     return el;
   }
   static page(told: PackTold): HTMLElement[] {
-    return [this.numbers(told), this.body(told), this.pack(told), this.spells(told)];
+    return [this.numbers(told), this.body(told), this.pack(told), ...told.spells.length ? [this.spells(told)] : []];
   }
   private static numbers({ numbers, load }: PackTold): HTMLElement {
     return this.made('section', { class: 'pack-numbers', 'aria-label': 'The numbers' }, [
@@ -19,18 +19,21 @@ export class PackDrawn {
       this.made('div', { class: 'pack-says', role: 'status' })]);
   }
   private static number({ id, label, value, note, made }: PackNumber): HTMLElement {
-    return this.made('button', { type: 'button', class: 'pack-number', 'data-number': id, 'data-nav': '', 'aria-label': made }, [
+    return this.made('button', { type: 'button', class: 'pack-number', 'data-number': id, 'data-nav': '',
+      'aria-label': made }, [
       this.made('span', { class: 'l' }, [label]), this.made('b', {}, [value]), this.made('i', { class: 'would' }),
       this.made('span', { class: 'n' }, [note])]);
   }
   private static picture({ picture, mark }: PackThing): HTMLElement | undefined {
     const src = picture ?? mark;
-    return src ? this.made('img', { src: `../${src}`, alt: '', draggable: 'false', ...!picture && { class: 'mark' } }) : undefined;
+    return src ? this.made('img', { src: `../${src}`, alt: '', draggable: 'false', ...!picture && { class: 'mark' } })
+      : undefined;
   }
   // Of what has no picture, what it is.
   private static kind({ at }: PackThing): string { return at ? 'Spell' : ''; }
   private static body({ cells, things }: PackTold): HTMLElement {
-    return this.made('section', { class: 'pack-body', 'aria-label': 'Worn' }, cells.map(({ cell, slot, label, thing }) => {
+    return this.made('section', { class: 'pack-body', 'aria-label': 'Worn' },
+      cells.map(({ cell, slot, label, thing }) => {
       const of = thing ? things[thing] : undefined;
       return this.made('button', { type: 'button', class: 'pack-cell', style: `grid-area:${cell}`, 'data-cell': cell,
         'data-slot': slot, 'data-thing': thing, 'data-nav': '', 'aria-label': `${label}: ${of?.name ?? 'nothing'}` },
@@ -38,11 +41,13 @@ export class PackDrawn {
     }));
   }
   private static pack({ pack, things }: PackTold): HTMLElement {
-    const empty = Array.from({ length: Math.max(0, 20 - pack.length) }, () => this.made('span', { class: 'pack-none' }));
+    const empty = Array.from({ length: Math.max(0, 20 - pack.length) },
+      () => this.made('span', { class: 'pack-none' }));
     return this.made('section', { class: 'pack-kept', 'aria-label': 'In the pack' }, [...pack.map(id => {
       const of = things[id]!;
       return this.made('button', { type: 'button', class: 'pack-tile', 'data-thing': id, 'data-nav': '',
-        ...of.not && { 'data-not': '' } }, [this.made('span', { class: 'plate' }, [this.picture(of) ?? this.made('em', {}, [PackDrawn.kind(of)])]),
+        ...of.not && { 'data-not': '' } }, [this.made('span', { class: 'plate' },
+          [this.picture(of) ?? this.made('em', {}, [PackDrawn.kind(of)])]),
         this.made('span', { class: 'n' }, [of.name])]);
     }), ...empty]);
   }
@@ -51,17 +56,21 @@ export class PackDrawn {
     return this.made('section', { class: 'pack-spells', 'aria-label': 'Spells' }, spells.map(of => {
       const { cell, socket, name, does, thing, charm, signature } = of, set = charm ? things[charm] : undefined;
       return this.made('div', { class: 'pack-spell', ...!name && { 'data-empty': '' } }, [
-        this.made('button', { type: 'button', class: 'pack-stands', 'data-cell': cell, 'data-thing': thing, 'data-nav': '' }, [
+        this.made('button', { type: 'button', class: 'pack-stands', 'data-cell': cell, 'data-thing': thing,
+          'data-nav': '' }, [
           this.made('b', {}, [name ?? 'No spell']), signature && this.made('small', {}, ['Signature']),
           this.made('span', {}, [does])]),
-        this.made('button', { type: 'button', class: 'pack-socket', 'data-cell': socket, 'data-thing': charm, 'data-nav': '',
-          'aria-label': `The socket of ${name ?? 'an empty slot'}: ${set?.name ?? 'no charm'}` }, [set && this.picture(set)])]);
+        this.made('button', { type: 'button', class: 'pack-socket', 'data-cell': socket, 'data-thing': charm,
+          'data-nav': '',
+          'aria-label': `The socket of ${name ?? 'an empty slot'}: ${set?.name ?? 'no charm'}` },
+            [set && this.picture(set)])]);
     }));
   }
   // What is said of a thing: what it is and does, and what a press of it again would do, or why it does nothing.
   // changes: the numbers as they would be, said here too where the page is too narrow to have both in sight.
   static says(of: PackThing, then: string, changes: readonly string[]): HTMLElement[] {
-    return [this.made('h2', {}, [of.name]), ...changes.map(c => this.made('p', { class: 'changes' }, [c])), ...[of.does, of.says].filter(Boolean).map(p => this.made('p', {}, [p])),
+    return [this.made('h2', {}, [of.name]), ...changes.map(c => this.made('p', { class: 'changes' }, [c])),
+      ...[of.does, of.says].filter(Boolean).map(p => this.made('p', {}, [p])),
       this.made('p', { class: 'then' }, [of.not ?? then])];
   }
   static line(text: string): HTMLElement { return this.made('p', {}, [text]); }

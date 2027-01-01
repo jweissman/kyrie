@@ -2,7 +2,7 @@ import type { Point } from 'kyr-cartographer';
 import { HallFlown } from '../../../src/survival/hall-flown';
 import { Force } from '../../effects/spells/force';
 import type { Body } from '../arena-painter';
-import { HallRats, type Rat } from './hall-rats';
+import { HallRats, type Flies, type Rat } from './hall-rats';
 import { HallTaken } from './hall-taken';
 
 // How a blow is seen to land, and how a foe falls (OR-14296): it is thrown back a little and is pale for a moment; who
@@ -21,17 +21,27 @@ export class HallFalls {
   // Whoever a great fire kills burns longer before it is gone; and nobody does before they have lain a while.
   private static readonly blast = { from: 1700, to: 3300 } as const;
   private static readonly lain = 300;
-  private static blasted(this: void, { struck, dead }: Rat): boolean { return dead !== undefined && struck?.with === 'fireball'; }
+  private static blasted(this: void, { struck, dead }: Rat): boolean {
+    return dead !== undefined && struck?.with === 'fireball';
+  }
   // How high the gallery is that some come down from (HallLeaps), in squares.
   private static readonly gallery = 2.6;
-  // How high off the floor one is that was thrown so, or that leaps.
+  // How high off the floor one is that was thrown so, or that comes down from there.
   static up(rat: Rat, still: boolean): number {
     const { flies } = rat, s = flies ? Math.min(1, flies.since / flies.lasts) : 1;
+    if (rat.lifted) { return HallFalls.lifted(rat.lifted); }
     if (rat.leapt) { return still ? 0 : HallFalls.gallery * (1 - Math.min(1, rat.leapt.since / rat.leapt.lasts) ** 2); }
     if (!flies && rat.dead === undefined) {
       return still ? 0 : (rat.hung ?? 0) ** 2 * (rat.kind === 'ogre' ? 0.05 : 0.24);
     }
-    return still || !flies ? 0 : HallFlown.high(flies.far) * 4 * s * (1 - s);
+    return still || !flies ? 0 : HallFalls.arc(flies) * 4 * s * (1 - s) + (flies.high ?? 0) * (1 - s);
+  }
+  // How high its way rises; whoever is hurled from over somebody's head goes flat, and into the rest.
+  private static arc({ far, high }: Flies): number { return HallFlown.high(far) * (high ? 0.3 : 1); }
+  // The same of one in somebody's hands: dragged, and then swung up over their head.
+  private static lifted({ since, lasts }: NonNullable<Rat['lifted']>): number {
+    const s = Math.min(1, since / lasts), u = Math.max(0, Math.min(1, (s - 0.2) / 0.55));
+    return 0.25 * Math.min(1, s / 0.2) + (HallRats.held - 0.25) * u * u * (3 - 2 * u);
   }
   // How much of it has: 0 while it is whole, and 1 once it is gone.
   static burnt(rat: Rat): number {
@@ -45,15 +55,22 @@ export class HallFalls {
   }
   // How far one is through being thrown, for a painter that has bodies that fall by themselves.
   static thrown(n: number, rat: Rat, still: boolean): Pick<Body, 'thrown'> {
-    const { flies } = rat;
+    const { flies, lifted } = rat;
+    if (lifted && !still) {
+      const [x, y] = HallRats.seen(rat), { from: [a, b], since } = lifted;
+      return { thrown: { id: n, since, way: [1, 0], far: 0, lasts: 1000, on: [x - a, y - b],
+        up: HallFalls.up(rat, still),
+        high: 0, held: true } };
+    }
     if (!flies || still) { return {}; }
-    const { since, way, far, lasts, from, rises } = flies, [x, y] = HallRats.seen(rat);
+    const { since, way, far, lasts, from, rises, high } = flies, [x, y] = HallRats.seen(rat);
     return { thrown: { id: n, since, way, far, lasts, on: [x - from[0], y - from[1]], up: HallFalls.up(rat, still),
-      high: HallFlown.high(far), ...rises !== undefined && { rises } } };
+      high: HallFalls.arc(flies), ...high && { from: high }, ...rises !== undefined && { rises } } };
   }
   // Which way it faces: whoever falls is turned about by the blow.
-  static facing({ facing, dead, struck, flies }: Rat, still: boolean): number {
-    if (flies || dead === undefined || !struck || still) { return facing; }
+  static facing(rat: Rat, still: boolean): number {
+    const { facing, dead, struck, flies } = rat;
+    if (flies || rat.lifted || dead === undefined || !struck || still) { return facing; }
     const { way: [x, y] } = struck, side = Math.sin(facing - Math.atan2(y, x));
     const s = Math.min(1, dead / HallFalls.lasts.dies);
     return facing + (side < 0 ? -2.1 : 2.1) * (1 - (1 - s) ** 2);
@@ -62,7 +79,7 @@ export class HallFalls {
   static at(rat: Rat, still: boolean): Point {
     const at = HallRats.seen(rat), { struck, dead, kind } = rat;
     // Whoever is thrown is where the rules have them.
-    if (!struck || still || rat.flies) { return at; }
+    if (!struck || still || rat.flies || rat.lifted) { return at; }
     const { way, since } = struck, [far, further] = HallFalls.back[kind];
     const strong = HallTaken.strong(rat), lives = dead === undefined;
     const [dx, dy] = HallTaken.thrown(since, strong, way, { far: (lives ? far : further) * (0.5 + 1.5 * strong),

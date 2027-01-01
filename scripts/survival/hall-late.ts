@@ -7,13 +7,16 @@ import { SiteBuild } from '../../src/cli/site-build';
 import { HallDraws } from '../../src/survival/hall-draws';
 import { HallKept, type Kept } from '../../src/survival/hall-kept';
 import { HallRun } from '../../src/survival/hall-run';
+import type { Place } from '../../src/survival/hall-types';
 import { ArenaSheets } from '../../src/topology/arenas/arena-sheets';
+import type { ArenaGround } from '../../web/arenas/arena-ground';
 import { HallRoom } from '../../web/arenas/hall/hall-room';
 import { ArenaBook } from '../arenas/arena-book';
+import { ArmsHand } from './arms-hand';
 import { HallBuilds } from './hall-builds';
 import { HallHand } from './hall-hand';
 import { HallLateNames } from './hall-late-names';
-import type { Late, Took } from './hall-late-page';
+import type { Late, Seen, Took } from './hall-late-page';
 
 // The hall at the sixteenth level, with the crowd, the gold and the spells of that time, from a real run (OR-14344):
 // for whoever judges what is seen or felt there, and for the measure of it. It is built anew from this tree each time,
@@ -21,13 +24,17 @@ import type { Late, Took } from './hall-late-page';
 //   bun scripts/survival/hall-late.ts plays              an address to play it at
 //   bun scripts/survival/hall-late.ts shows <folder>     a hand plays it: a picture each half second, twelve of them
 //   bun scripts/survival/hall-late.ts measures           a hand plays it: how long its frames take, in under a minute
+//   bun scripts/survival/hall-late.ts seen               a hand plays it: whether whoever plays is seen in every frame
 //   bun scripts/survival/hall-late.ts keeps              the run written again (hall-late.json), once the rules change
 //   --names   and which of the page's functions take the most of it
 // --pictures=<a built site that has the arenas drawn>, out/site if none is told; --spells=<by their ids, with commas>;
-// --build=<fire|shield|many>, a mage of the fifteenth level who went that one way (HallBuilds); --whole, so that no
-// blow brings them down; --lights=off; --seconds=<so long>; --size=1622x1138; --port=<number>.
+// --build=<fire|shield|many>, a mage of the fifteenth level who went that one way (HallBuilds); --as=warrior, for one
+// who fights with arms, by a run of their own (hall-late-warrior.json); --whole, so that no blow brings them down;
+// --lights=off; --seconds=<so long>; --size=1622x1138; --port=<number>; --worst=<a png of the frame in which they are
+// seen least>.
 class HallLate {
-  private static readonly kept = join(import.meta.dir, 'hall-late.json');
+  private static readonly as = process.argv.includes('--as=warrior') ? 'warrior' : 'mage';
+  private static readonly kept = join(import.meta.dir, `hall-late${this.as === 'mage' ? '' : `-${this.as}`}.json`);
   private static readonly level = 16;
   // Whether the dearest of its functions are told by name too, in which it is slower.
   private static readonly names = process.argv.includes('--names');
@@ -37,34 +44,43 @@ class HallLate {
   static async start(): Promise<void> {
     const what = process.argv[2];
     if (what === 'keeps') { await this.keeps(); return; }
-    if (what !== 'plays' && what !== 'shows' && what !== 'measures') { throw new Error('plays, shows, measures or keeps'); }
+    if (what !== 'plays' && what !== 'shows' && what !== 'measures' && what !== 'seen') {
+      throw new Error('plays, shows, seen, measures or keeps');
+    }
     const site = await mkdtemp(join(tmpdir(), 'kyrie-late-'));
     try {
       await SiteBuild.hall(site, !this.names);
       const serve = await this.serves(site, what !== 'plays');
-      const at = `http://localhost:${serve.port}/arenas/hall/index.html?key=late`;
+      const at = `http://localhost:${serve.port}/arenas/hall/index.html?key=late&as=${this.as}`;
       if (what === 'plays') { console.log(at); await new Promise(done => { process.once('SIGINT', done); }); }
-      else { await this.browses(at, what === 'shows' ? this.shows.bind(this) : this.measures.bind(this)); }
+      else { await this.browses(at, { shows: this.shows, seen: this.sees, measures: this.measures }[what].bind(this)); }
       await serve.stop(true);
     } finally { await rm(site, { recursive: true, force: true }); }
   }
   // A run by a simple hand to the level, and half a minute on. It is not hurt, or it would hardly come so far.
   private static async keeps(): Promise<void> {
     const room = HallRoom.told(ArenaSheets.sheet(ArenaBook.all.laid('hall-of-the-tree', 'one')));
-    const ground = HallRoom.ground(room), run = new HallRun('late', ground, room), { fighter } = run.fight.player;
-    const hand = new HallHand('keeps', run, ground, room.start), draws = new HallDraws('late:hand');
-    hand.home = room.start;
-    // The spells that there is the most to see of.
-    hand.leaves = ['force_shield', 'web'];
+    const ground = HallRoom.ground(room), run = new HallRun('late', ground, room, this.as),
+      { fighter } = run.fight.player;
+    const hand = this.hand(run, ground, room.start), draws = new HallDraws('late:hand');
     for (let after = 0; after < 900; after += run.level >= this.level ? 1 : 0) {
       const { at, hand: does } = hand.next(() => draws.of('takes', run.level));
-      run.on(at, does);
+      const said = run.on(at, does);
+      if (hand instanceof ArmsHand) { hand.heard(said); }
       fighter.hp = fighter.maxHp;
       if (run.over) { throw new Error('The run ended before it was kept'); }
     }
     const kept = HallKept.of(run);
     await Bun.write(this.kept, `${JSON.stringify(kept).replaceAll('],[', '],\n[')}\n`);
     console.log(`level ${kept.level}, ${kept.foes.length} foes, ${kept.gold.length} gold, ${kept.spells.join(', ')}`);
+  }
+  private static hand(run: HallRun, ground: ArenaGround, start: Place): HallHand | ArmsHand {
+    if (this.as === 'warrior') { return new ArmsHand('scythe', run, { ground, start }); }
+    const hand = new HallHand('keeps', run, ground, start);
+    hand.home = start;
+    // The spells that there is the most to see of.
+    hand.leaves = ['force_shield', 'web'];
+    return hand;
   }
   private static async serves(site: string, hand: boolean): Promise<ReturnType<typeof Bun.serve>> {
     const pictures = resolve(this.told('pictures') ?? 'out/site'), kept = await Bun.file(this.kept).json() as Kept;
@@ -77,20 +93,26 @@ class HallLate {
     const page = await Bun.build({ entrypoints: [join(import.meta.dir, 'hall-late-page.ts')], target: 'browser',
       format: 'iife' });
     const script = `self.kyrieLate=${JSON.stringify(late)};${await page.outputs[0]!.text()}`;
-    return Bun.serve({ port: Number(this.told('port') ?? 0), fetch: this.answers.bind(this, { site, pictures, script }) });
+    return Bun.serve({ port: Number(this.told('port') ?? 0),
+      fetch: this.answers.bind(this, { site, pictures, script }) });
   }
   // What was built, with the page's own part of this after it; and the pictures as they are.
   private static async answers({ site, pictures, script }: Record<'site' | 'pictures' | 'script', string>,
     request: Request): Promise<Response> {
     const { pathname } = new URL(request.url);
     if (pathname === '/late.js') { return new Response(script, { headers: { 'content-type': 'text/javascript' } }); }
+    // The page's own colours, which are not of what is built for the arenas alone: without them its rings are black.
+    if (pathname === '/foundations.css') {
+      return new Response(Bun.file(join(SiteBuild.root, 'web/reader/foundations.css')));
+    }
     const own = await SiteBuild.serve(site, request);
     if (pathname !== '/arenas/hall/index.html') { return own.ok ? own : SiteBuild.serve(pictures, request); }
     return new Response((await own.text()).replace('</body>', '<script src="../late.js"></script></body>'),
       { headers: { 'content-type': 'text/html' } });
   }
   private static async browses(at: string, does: (page: Page) => Promise<void>): Promise<void> {
-    const path = process.env.KYRIE_CHROMIUM, [width, height] = (this.told('size') ?? '1622x1138').split('x').map(Number);
+    const path = process.env.KYRIE_CHROMIUM, [width,
+      height] = (this.told('size') ?? '1622x1138').split('x').map(Number);
     const browser: Browser = await chromium.launch({ ...path && { executablePath: path },
       args: ['--enable-gpu', '--use-angle=gl', '--ignore-gpu-blocklist'] });
     try {
@@ -121,6 +143,23 @@ class HallLate {
       await page.waitForTimeout(500);
     }
     console.log(to);
+  }
+  // Whoever plays is found at every moment, by their own colour if by nothing else (the lead, 1 January): in each frame
+  // so many points of it at the least, for each thousand that there are to a square.
+  private static readonly least = 50;
+  private static async sees(page: Page): Promise<void> {
+    await this.asks(page);
+    await page.waitForTimeout(Number(this.told('seconds') ?? 12) * 1000);
+    const { points, worst } = await this.asks(page), to = this.told('worst');
+    const unit = await page.evaluate(() => (window as unknown as LateWindow).kyrieHall.lens.scale);
+    const least = this.least * unit ** 2 / 1000, lost = points.filter(n => n < least).length;
+    console.log(`${points.length} frames, ${lost} of them with fewer than ${least.toFixed(0)} points`);
+    console.table({ points: this.spread(points.map(n => -n)) });
+    if (to && worst) { await Bun.write(to, Buffer.from(worst.split(',')[1]!, 'base64')); }
+    if (!points.length || lost) { process.exitCode = 1; }
+  }
+  private static async asks(page: Page): Promise<Seen> {
+    return page.evaluate(() => (window as unknown as LateWindow).kyrieLatePage.seen());
   }
   private static async says(page: Page): Promise<Says> {
     return page.evaluate(() => (window as unknown as LateWindow).kyrieLatePage.says());
@@ -174,6 +213,6 @@ class HallLate {
   }
 }
 interface Says { took: Took[]; answers: number[]; lives: number; tick: number; lit: boolean }
-interface LateWindow { kyrieLatePage: { says(): Says;
+interface LateWindow { kyrieHall: { lens: { scale: number } }; kyrieLatePage: { says(): Says; seen(): Seen;
   costs(on?: boolean): { is: string; thread?: number; card?: number }[] } }
 if (import.meta.main) { await HallLate.start(); }

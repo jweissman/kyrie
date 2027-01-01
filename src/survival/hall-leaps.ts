@@ -48,7 +48,7 @@ export class HallLeaps implements Mind {
     this.since.delete(foe);
     foe.at = to.at;
     this.until.set(foe, tick + Math.round((lasts + rests) * HallClock.ticks));
-    this.nerves.say({ kind: 'leaps', who: foe.fighter.id, from: to.from, at: to.at, lasts });
+    this.nerves.say({ kind: 'descends', who: foe.fighter.id, from: to.from, at: to.at, lasts });
   }
   // At the foot of a wall that whoever plays could walk straight to, the first way round from one of its own.
   private place(foe: Body): { at: Place; from: Place } | undefined {

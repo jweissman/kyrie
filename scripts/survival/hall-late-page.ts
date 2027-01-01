@@ -2,7 +2,7 @@
 import type { Kept } from '../../src/survival/hall-kept';
 import type { HallPlay } from '../../web/arenas/hall/hall-play';
 import type { HallRules } from '../../web/arenas/hall/hall-rules';
-import type { ArenaPainter } from '../../web/arenas/arena-painter';
+import type { ArenaPainter, Frame } from '../../web/arenas/arena-painter';
 import type { ArenaPainters } from '../../web/arenas/arena-painters';
 import type { HallScene } from '../../web/arenas/hall/hall-scene';
 
@@ -18,6 +18,9 @@ interface Hall { play: HallPlay; rules: HallRules; scene: HallScene; painters: A
 
 // The hall taken up late in a run, in the page itself (scripts/survival/hall-late.ts): begun there as soon as it can
 // be, and again two seconds after it is over. It reads the page as it finds it, and has nothing of its own in it.
+// Of how many points of their own colour whoever plays was seen, frame by frame; and the frame with the fewest, drawn.
+export interface Seen { points: number[]; worst?: string }
+
 class HallLatePage {
   private readonly took: Took[] = [];
   // How long after it was asked the worker answered, in milliseconds, each time.
@@ -26,6 +29,8 @@ class HallLatePage {
   private readonly held = new Set<string>();
   private readonly spent = { play: 0, scene: 0, paint: 0 };
   private lives = 0;
+  // Of how many points of their own colour whoever plays was seen, frame by frame, once that is asked.
+  private own?: Seen;
   private ended = 0;
   private last = 0;
   constructor(private readonly late: Late) { requestAnimationFrame(this.waits.bind(this)); }
@@ -57,8 +62,42 @@ class HallLatePage {
   }
   private spends(does: Does, as: keyof HallLatePage['spent'], ...told: unknown[]): unknown {
     const began = performance.now();
-    try { return does(...told); } finally { this.spent[as] += performance.now() - began; }
+    try { return does(...told); } finally {
+      this.spent[as] += performance.now() - began;
+      if (as === 'paint' && this.own) { this.counts(this.own, this.points(does, told[0] as Frame)); }
+    }
   }
+  private counts(own: Seen, many: number): void {
+    if (own.points.every(n => n > many)) { own.worst = this.hall!.painters.now.canvas.toDataURL('image/png'); }
+    own.points.push(many);
+  }
+  // How many points about whoever plays are red, and are another colour once the same frame is painted without them:
+  // so much of them is to be seen in it. It is painted as it was at the end.
+  private points(paints: Does, frame: Frame): number {
+    const was = this.about(frame), [{ id }] = frame.who as [Frame['who'][0]];
+    paints({ ...frame, who: [], things: frame.things.filter(t => !('draw' in t) || t.id !== id) });
+    const now = this.about(frame);
+    paints(frame);
+    let many = 0;
+    for (let i = 0; i < was.length; i += 4) {
+      const [r, g, b] = [was[i]!, was[i + 1]!, was[i + 2]!];
+      const off = Math.abs(r - now[i]!) + Math.abs(g - now[i + 1]!) + Math.abs(b - now[i + 2]!);
+      if (off > 36 && r > 1.4 * g && r > 1.25 * b) { many++; }
+    }
+    return many;
+  }
+  private readonly small = Object.assign(document.createElement('canvas'), { width: 160, height: 220 })
+    .getContext('2d', { willReadFrequently: true })!;
+  // The canvas about them, in its own points, as it has just been painted.
+  private about({ who }: Frame): Uint8ClampedArray {
+    const { small, hall } = this, [{ put: [x, y], unit }] = who as [Frame['who'][0]];
+    small.clearRect(0, 0, 160, 220);
+    small.drawImage(hall!.painters.now.canvas, x - 0.6 * unit, y - 1.5 * unit, 1.2 * unit, 1.65 * unit, 0, 0,
+      1.2 * unit, 1.65 * unit);
+    return small.getImageData(0, 0, 160, 220).data;
+  }
+  // From now on it is counted; and what has been since this was last asked.
+  seen(): Seen { const { own = { points: [] } } = this; this.own = { points: [] }; return own; }
   private asks(posts: (told: object) => void, told: object): void {
     if ('trod' in told) { this.asked.push(performance.now()); }
     posts(told);

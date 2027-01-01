@@ -12,5 +12,7 @@ export interface Jointed { trunk: { behind: number; before: number; round: numbe
 // One who is thrown, as it is told to whoever draws them (HallThrown): by a number of their own; for how many
 // milliseconds; along the floor, which way and how many squares, and for how many milliseconds off it; where they have
 // come to, from where they were struck, and how high they are just now, in squares; and since when they get up again.
+// from: how high they were as it began; held: they are in somebody's hands, and hang there.
 export interface Thrown { id: number; since: number; way: readonly [number, number]; far: number; lasts: number;
-  on: readonly [number, number]; up: number; high: number; rises?: number }
+  on: readonly [number, number]; up: number; high: number; rises?: number; from?: number;
+  held?: true }

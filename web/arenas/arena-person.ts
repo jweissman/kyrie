@@ -21,7 +21,7 @@ export class ArenaPerson {
   get name(): string { return `A ${this.of}`; }
   get look(): Look { return { ...ArenaPerson.dressed[this.of], holds: this.rules[this.of]?.holds ?? 'cudgel' }; }
   // The callings there is a run for under the hall (DR-730).
-  static readonly runs: ReadonlySet<string> = new Set(['mage']);
+  static readonly runs: ReadonlySet<string> = new Set(['mage', 'warrior']);
   // Whether a class can be played, by which its crystal is awake.
   can(of: string): boolean { return !!this.rules[of] && ArenaPerson.runs.has(of); }
   // A calling is lent to be tried, and is then kept, or given back: nobody in particular again.

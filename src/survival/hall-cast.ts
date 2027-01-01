@@ -9,7 +9,7 @@ import { SpellRange } from '../rules/spell-range';
 import { HallNames } from './hall-names';
 import { HallShooters } from './hall-shooters';
 import { HallSignature } from './hall-signature';
-import type { Body, FoeKind, Missile, Place, Signature, Slot } from './hall-types';
+import type { Body, Calling, FoeKind, Missile, Place, Signature, Slot } from './hall-types';
 
 // Who is in the hall, by the books (OR-13983): a mage with one spell that goes off by itself and a signature; and the
 // rats.
@@ -39,10 +39,15 @@ export class HallCast {
   static readonly zombie = { round: 0.38, pace: 2.2 } as const;
   static readonly gnoll = { round: 0.45, pace: 4.9 } as const;
   static readonly kind = { classId: 'mage', raceId: 'human' } as const;
+  // The callings that a run can be begun in, by their names in the rules.
+  static readonly callings = ['mage', 'warrior'] as const;
+  static called(classId: Calling): { classId: Calling; raceId: 'human' } { return { ...this.kind, classId }; }
   // A rat as the books have it, made once: each that comes in is that one again, under its own name.
   private static one?: Fighter;
   private static other?: Fighter;
-  static you(at: Place): Body { return { at, ...this.mage, fighter: this.fighter(HallNames.you, this.kind) }; }
+  static you(at: Place, calling: Calling = 'mage'): Body {
+    return { at, ...this.mage, fighter: this.fighter(HallNames.you, this.called(calling)) };
+  }
   static foe(n: number, at: Place, dire = false): Body {
     // By the golden turn, so that the lanes of any few that come in together lie well apart.
     const turn = n * 2.39996, far = 0.4 + (n * 0.618 % 1) * 0.9;
@@ -83,7 +88,9 @@ export class HallCast {
     return new Expressions('hall').number(count.expression, { castingLevel: level });
   }
   // The most hit points that whoever plays has at a level.
-  static hp(level: number): number { return this.fighter(HallNames.you, { ...this.kind, level }).maxHp; }
+  static hp(level: number, classId: Calling = 'mage'): number {
+    return this.fighter(HallNames.you, { ...this.kind, classId, level }).maxHp;
+  }
   static spells(): { slot: Slot; signature: Signature } {
     const slot = { ...this.slot('magic_missile', 1), ...this.missile, many: this.missiles(1) };
     return { slot, signature: HallSignature.of(slot) };

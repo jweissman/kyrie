@@ -4,7 +4,7 @@ import type { HallDraws } from './hall-draws';
 import { HallLessons } from './hall-lessons';
 import { HallLevels } from './hall-levels';
 import type { HallSelf } from './hall-self';
-import type { Offered, SpellId } from './hall-types';
+import type { ArmId, Offered, SpellId } from './hall-types';
 
 // What a level is a choice of (DR-726, DR-727): at some a spell, one of three; and at others a charm, and which slot it
 // goes to, on the spell there or alone.
@@ -15,6 +15,7 @@ export class HallOffers {
   private static readonly most = 3;
   constructor(private readonly draws: HallDraws) {}
   at(level: number, self: HallSelf): Offered | undefined {
+    if (self.calling !== 'mage') { return this.arts(level, self); }
     const had = self.charms.masteries ?? [], all = Object.keys(HallLessons.masteries) as MasteryName[];
     const masteries = HallLevels.past(level) ? this.some(all.filter(m => !had.includes(m)), level) : [];
     return masteries.length ? { spells: [], masteries } : this.lesser(level, self);
@@ -32,7 +33,11 @@ export class HallOffers {
     const charm = this.charm(level), slots = HallOffers.slots(self, charm);
     return slots.length ? { spells: [], charm, slots } : undefined;
   }
-  private some<T extends SpellId | MasteryName>(all: readonly T[], level: number): readonly T[] {
+  private arts(level: number, self: HallSelf): Offered | undefined {
+    const spells = this.some(self.lessons, level);
+    return spells.length ? { spells, again: self.arms.filter(a => spells.includes(a)) } : undefined;
+  }
+  private some<T extends SpellId | ArmId | MasteryName>(all: readonly T[], level: number): readonly T[] {
     const by = new Map(all.map(id => [id, this.draws.of('offer', level, id)]));
     return [...all].sort((a, b) => by.get(a)! - by.get(b)!).slice(0, HallOffers.most);
   }

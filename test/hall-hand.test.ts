@@ -65,7 +65,7 @@ describe('the hand in the plain hall', () => {
     const worker = new Far(), play = new HallPlay(new HallRules(worker, 'one'));
     for (let i = 0; i < 30; i++) { play.on(frame, { asked: [], heading: [0, 1] }); }
     expect(far(play.walk.at, start)).toBeCloseTo(HandWalk.full / 2, 3);
-    expect(worker.told).toEqual([{ key: 'one' }]);
+    expect(worker.told).toEqual([{ key: 'one', calling: 'mage' }]);
     worker.says({ ready: Far.fresh });
     for (let i = 0; i < 60; i++) { play.on(frame, { asked: i === 10 ? [{ does: 'strike' }] : [], heading: [0, -1] }); }
     expect(worker.trod.length).toBeWithin(29, 31);
@@ -137,7 +137,7 @@ describe('the hand in the plain hall', () => {
     expect([play.over?.who, play.rats.all.size]).toEqual(['rat-1', 1]);
     play.opens('two');
     expect([play.over, play.rats.all.size, play.walk.at]).toEqual([undefined, 0, ground.stood(start)]);
-    expect(worker.told.at(-1)).toEqual({ key: 'two' });
+    expect(worker.told.at(-1)).toEqual({ key: 'two', calling: 'mage' });
     // What was still said of the run before is let go.
     worker.tells([{ kind: 'ends', by: 'blow', who: 'rat-1', about: 1, tick: 6 }]);
     play.on(frame, { asked: [] });

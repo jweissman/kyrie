@@ -27,7 +27,8 @@ export class PackSpells {
     const harm = effects.find((e): e is Extract<Effect, { kind: 'damage' }> => e.kind === 'damage');
     if (!harm) { return description.split(/(?<=\.) /)[0] ?? name; }
     const does = `${MechanicsText.amount(harm.amount).replace(/ \(.*$/, '')} ${EffectSummary.damageType(harm)}`;
-    return id === ability ? `${this.many} bolts at once, each ${does}.` : Words.upper(`${does}${area ? ', to all it reaches' : ''}.`);
+    return id === ability ? `${this.many} bolts at once, each ${does}.`
+      : Words.upper(`${does}${area ? ', to all it reaches' : ''}.`);
   }
   // What a charm does to a spell, a line to each of its values.
   static says({ back, through, springs }: Shot): string[] {
@@ -40,8 +41,9 @@ export class PackSpells {
     const item = charm && pack.thing(charm), shot = item ? pack.catalog.get(item.definition).socket : undefined;
     return spell ? [this.does(spell), ...shot ? PackSpells.says(shot) : []].join(' ') : '';
   }
+  // Whoever fights with arms has no spell, nor a place for one.
   get told(): PackSpell[] {
-    return this.pack.sockets.map((at, n) => ({ cell: `spell-${n}`, socket: `socket-${n}`,
+    return this.pack.armed ? [] : this.pack.sockets.map((at, n) => ({ cell: `spell-${n}`, socket: `socket-${n}`,
       does: this.line(at, this.pack), ...at.charm && { charm: at.charm },
       ...at.spell && { name: Content.ability(at.spell)!.name, thing: PackSpells.spell + at.spell },
       ...!n && { signature: true as const } }));

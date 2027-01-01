@@ -20,7 +20,7 @@ import { HallSpace } from './hall-space';
 import { HallSparks } from './hall-sparks';
 import { HallThings, type Lying } from './hall-things';
 import { HallTide } from './hall-tide';
-import type { Body, FoeKind, Ground, Hall, Hand, Happening, Offered, Place, Receipt, Signature, Slot,
+import type { ArmId, Body, Calling, FoeKind, Ground, Hall, Hand, Happening, Offered, Place, Receipt, Signature, Slot,
   SpellId, Standing, Use } from './hall-types';
 
 // A run in the hall (OR-14055), from its beginning to its end, with nothing drawn: a few foes and then more, a spark
@@ -56,11 +56,12 @@ export class HallRun {
   private receipts: Receipt[] = [];
   // Whether each tick finds whoever plays unhurt (Kept).
   private whole = false;
-  constructor(key: string, ground: Ground, hall: Hall) {
-    const you = HallCast.you(hall.start), { slot, signature } = HallCast.spells();
-    this.self = new HallSelf(you);
+  constructor(key: string, ground: Ground, hall: Hall, readonly calling: Calling = 'mage') {
+    const you = HallCast.you(hall.start, calling), armed = calling !== 'mage', { slot, signature } = HallCast.spells();
+    this.self = new HallSelf(you, calling);
     this.jars = new HallJars(key, ground, hall.start);
-    this.fight = new HallFight(key, ground, you, { foes: [], slots: [slot], signature,
+    this.fight = new HallFight(key, ground, you, { foes: [], slots: armed ? [] : [slot],
+      ...armed ? { armed } : { signature },
       sparks: this.lie.bind(this), jars: this.jars });
     this.draws = new HallDraws(key);
     this.chooses = new HallOffers(this.draws);
@@ -72,11 +73,14 @@ export class HallRun {
   // Whoever plays as the engine has them: their Creature, and what they wear and carry, while the run stands still.
   // What is put on or taken off there tells in the fight once it has been read again (dressed).
   get pack(): HallPack { this.self.rests(); return this.self.pack; }
+  // What they have learned of arms.
+  get arms(): readonly ArmId[] { return this.self.arms; }
   // A spell that is put in another of their slots, or out of them all, goes off by itself there or no more.
   dressed(): void {
     this.self.reads();
     this.self.rests();
     this.fight.slots.holds(this.self.pack.sockets.map(s => s.spell), this.self.charms);
+    this.fight.arms?.holds(this.self.arms);
     this.missile.cast = Charms.cast('missile', this.self.charms.grafts?.[this.missile.ability]);
   }
   // What is grafted on each of their spells.
@@ -152,7 +156,7 @@ export class HallRun {
     const { fight, fight: { player } } = this;
     player.at = at;
     while (this.level < level) { this.got = this.needs; this.rises(); }
-    for (const spell of spells) { this.self.learns(spell as SpellId); }
+    for (const spell of spells) { this.self.learns(spell as SpellId | ArmId); }
     for (const [n, of] of found.entries()) { this.self.finds(`found-was-${n}`, of); }
     if (charms) { this.self.keeps(charms); }
     if (primary) { [this.missile.reach, fight.slots.primary] = [0, primary]; }
