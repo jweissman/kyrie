@@ -19,7 +19,13 @@ export class Ward {
   static readonly lasts = { flecks: 0.42, rings: 1.3, breaks: breaks.lasts } as const;
   private static readonly none: Rung = { key: '', at: [0, 0], since: 9, hard: 0 };
   // Where it stands on the floor.
-  static place({ at: [x, y], off: [a, b] }: Warding): Point { return [x + a * WardShape.off, y + b * WardShape.off]; }
+  static place({ at: [x, y], off: [a, b] }: Warding): Point {
+    const far = WardShape.off - Ward.behind.near * Math.max(0, -b);
+    return [x + a * far, y + b * far];
+  }
+  // Behind whoever it is for it is nearer to them, and its foot is on the floor, or it would be seen over their head.
+  private static readonly behind = { near: 0.2, low: 0.14 } as const;
+  static up({ off: [, b] }: Warding): number { return -this.behind.low * Math.max(0, -b); }
   static at(one: Warding): Shown {
     const { broke = -1, clear, rises, strong = 1, rungs: [last = Ward.none], key } = one, at = Ward.place(one);
     if (broke > breaks.lasts || rises <= 0) { return F.nothing; }
@@ -34,7 +40,7 @@ export class Ward {
     const { faces: [x, y], clear, rises, worn, broke = -1, strong = 1, key, rungs } = one;
     const [a = Ward.none, b = Ward.none] = rungs;
     const { half, top, foot, high } = WardShape.is, more = broke < 0 ? 0.06 : 0.75, wide = half + 0.1 + more;
-    return { of: 'wardBody', at, box: [-wide, high - foot - 0.5 - more, wide, high + top + 0.55 + more],
+    return { of: 'wardBody', at, up: this.up(one), box: [-wide, high - foot - 0.5 - more, wide, high + top + 0.55 + more],
       form: [x, y, clear, rises], turned: [...a.at, a.since, a.hard], self: [worn, broke, ...b.at],
       stood: [F.own(key)[0] / 7, b.since, strong] };
   }
@@ -42,8 +48,8 @@ export class Ward {
     return [from[0] + fast[0] * s, from[1] + fast[1] * s - 4.5 * s * s];
   }
   // They go off it the way that it faces, and along it, and fall.
-  private static flecks({ faces }: Warding, { key, at: on, since, hard, thrown }: Rung, at: Point): Piece[] {
-    const { flecks: lasts } = this.lasts, out: Piece[] = [], from = WardShape.put(on, faces);
+  private static flecks(one: Warding, { key, at: on, since, hard, thrown }: Rung, at: Point): Piece[] {
+    const { flecks: lasts } = this.lasts, out: Piece[] = [], { faces } = one, from = WardShape.put(on, faces);
     if (since >= lasts) { return out; }
     for (let i = 0; i < 7; i++) {
       const wood = i === 0 && !!thrown, [a, b] = F.own(`${key}/${i}`), [p, q] = [a / 32 - 1, b / 32 - 1];
@@ -53,7 +59,7 @@ export class Ward {
       const turn = wood ? since * 17 + p : 0;
       const [dx, dy] = wood ? [Math.cos(turn), Math.sin(turn)] : [now[0] - was[0], now[1] - was[1]];
       const far = Math.hypot(dx, dy) || 1, long = wood ? 0.19 : 0.05 + far / 2, wide = wood ? 0.018 : 0.03;
-      out.push({ of: 'wardFleck', at: [at[0] + now[0], at[1]], up: now[1], row: at[1] + 0.01,
+      out.push({ of: 'wardFleck', at: [at[0] + now[0], at[1]], up: now[1] + this.up(one), row: at[1] + 0.01,
         box: [-long, -wide, long, wide], way: [dx / far, dy / far],
         form: [Math.min(1, (lasts - since) / 0.2), wood ? 1 : 0, 0, 0] });
     }
