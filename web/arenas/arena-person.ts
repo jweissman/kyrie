@@ -1,0 +1,27 @@
+import type { Figures } from './arena-blows';
+import type { Look } from './arena-figure';
+
+// What the rules say of each who may be met or be there, by name: their figures; and of a class, what is held by it, and
+// what it brings, in a line (scripts/arenas/arena-rules.ts). A class that is not among them cannot be played yet.
+export type Rules = Readonly<Record<string, Figures & { holds?: Look['holds']; says?: string }>>;
+
+// Whoever walks about the arenas: nobody in particular at first, and then of the class whose crystal they took (DR-691).
+// They go from one arena to another as they are, hurt or whole.
+export class ArenaPerson {
+  static readonly nobody: Figures = { hp: 4, ac: 10, hit: 0, die: 4, plus: 0 };
+  // How each class is dressed, by the colours that differ from a commoner's.
+  private static readonly dressed: Readonly<Record<string, Look>> = {
+    mage: { cloth: '#3f4f86', shade: '#2c3862', dim: '#1f2847', belt: '#b08a3e', hose: '#2c3862', far: '#1f2847' },
+    warrior: { cloth: '#7b8088', shade: '#575c64', dim: '#3d4148', belt: '#5a2620', hose: '#3f3a38' } };
+  of = 'commoner';
+  left: number;
+  constructor(readonly rules: Rules = {}) { this.left = this.figures.hp; }
+  get figures(): Figures { return this.rules[this.of] ?? ArenaPerson.nobody; }
+  get name(): string { return `A ${this.of}`; }
+  get look(): Look { return { ...ArenaPerson.dressed[this.of], holds: this.rules[this.of]?.holds ?? 'cudgel' }; }
+  // Whether a class can be played, by which its crystal is awake.
+  can(of: string): boolean { return !!this.rules[of]; }
+  becomes(of: string): void { if (this.can(of)) { [this.of, this.left] = [of, this.rules[of]!.hp]; } }
+  whole(): void { this.left = this.figures.hp; }
+  hurt(harm: number): void { this.left = Math.max(0, this.left - harm); }
+}
