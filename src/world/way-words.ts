@@ -14,7 +14,9 @@ export class WayWords {
     'over-the-gate west_steps': { title: 'The stair in the west tower', says: 'Down to the road.' },
     'over-the-gate east_steps': { title: 'The stair in the east tower', says: 'Down to the road.' },
     'the-kings-road great_gate': { title: 'The great gate', says: 'Back to the arcade and the hall.' },
-    'the-kings-road city_road': { title: 'The road down the hill', says: 'To the gatehouse, and the city after that.' },
+    'the-kings-road city_road': { title: 'The road down the hill', 
+      says: 'Nobody goes down at night without a letter for the captain over the gate. ' +
+        'One was written under the hall, and never sent.' },
     'gatehouse way_to_the_hall': { title: 'The road up the hill', says: 'To the riders\' stone and the great gate.' },
     'gatehouse road_to_the_city': { title: 'The road to the city', says: 'There is a bar across it until dawn.' },
     'gatehouse court_stair': { title: 'The stair in the court', says: 'Up to the walk on the wall.' },

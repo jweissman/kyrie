@@ -22,7 +22,8 @@ export class ArenaLinks {
   static readonly out: Readonly<Record<string, string>> = {
     'hall-of-the-tree porters_way': 'hall-of-the-tree gate_7' };
   // Those that are barred to everybody but whoever carries a thing, by what that is called (Errands).
-  private static readonly keys: Readonly<Record<string, string>> = { 'hall-of-the-tree great_gate': 'kings_letter' };
+  private static readonly keys: Readonly<Record<string, string>> = { 'hall-of-the-tree great_gate': 'kings_letter',
+    'the-kings-road city_road': 'captains_letter' };
   static key(kind: string, way: string): string | undefined { return this.keys[`${kind} ${way}`]; }
   // Every place that is come to from the king's throne by no such way.
   private static readonly open: ReadonlySet<string> = this.reached('hall-of-the-tree');
