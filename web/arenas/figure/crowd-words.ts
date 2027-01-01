@@ -1,0 +1,68 @@
+// What the card is told of a figure. A corner is moved as its bones are in the two poses they are between, turned the
+// way they face, and put on the page by the floor's own slant: the joints lie as the floor does, and what is round
+// about them is seen as round (Space). Depth is by the row of the floor a part is over, as the pillars' is.
+export const moved = `#version 300 es
+precision highp float;
+precision highp int;
+in vec3 corner, middle, way;
+in vec4 hung, one, two;
+in float light;
+in vec4 place, pose;
+uniform highp sampler2D poses;
+uniform sampler2D looks;
+uniform vec4 lens;
+uniform vec2 canvas, rows;
+uniform vec3 fall;
+uniform float black;
+out vec3 colour, turned;
+mat3x4 bone(int row, int n) {
+  return mat3x4(texelFetch(poses, ivec2(n * 3, row), 0), texelFetch(poses, ivec2(n * 3 + 1, row), 0), texelFetch(poses, ivec2(n * 3 + 2, row), 0));
+}
+mat3x4 at(int row) {
+  mat3x4 first = bone(row, int(hung.x));
+  return hung.z > 0. ? first * (1. - hung.z) + bone(row, int(hung.y)) * hung.z : first;
+}
+// How far a number of this face moves the corner: the numbers are bytes, four to a point, after sixteen colours.
+vec3 trait(vec4 by) {
+  if (by.xyz == vec3(0)) { return vec3(0); }
+  int n = int(by.w);
+  return by.xyz * (texelFetch(looks, ivec2(16 + n / 4, int(pose.w)), 0)[n % 4] * 2. - 1.);
+}
+float flatter(float high) {
+  return high < .06 ? 1. : high < .46 ? 1. - .3 * (high - .06) / .4 : max(.46, .7 - .24 * (high - .46) / .34);
+}
+void main() {
+  mat3x4 to = at(int(pose.x)) * (1. - pose.z) + at(int(pose.y)) * pose.z;
+  float c = cos(place.w), s = sin(place.w);
+  mat3 turn = mat3(c, s, 0, -s, c, 0, 0, 0, 1);
+  vec3 p = turn * (vec4(corner + trait(one) + trait(two), 1) * to) / 100., on = turn * (vec4(middle, 1) * to) / 100.;
+  turned = turn * (vec4(way, 0) * to);
+  colour = texelFetch(looks, ivec2(int(hung.w), int(pose.w)), 0).rgb * light * (1. - black);
+  float high = p.z + place.z, deep;
+  vec2 page;
+  if (fall.z > 0.) {
+    page = place.xy + p.xy + fall.xy * max(0., high);
+    deep = fall.z;
+  } else {
+    vec3 off = p - on;
+    page = place.xy + vec2(p.x, on.y * flatter(on.z) - (on.z + place.z) * 1.15 + off.y * .6562 - off.z * .7546);
+    deep = .8 - 1.6 * clamp((place.y + p.y + high * .06 - rows.x) / rows.y, 0., 1.);
+  }
+  vec2 put = (page - lens.xy) * lens.z / canvas * 2. - 1.;
+  gl_Position = vec4(put.x, -put.y, deep, 1);
+}`;
+// The light is the sum that the floor's own things are lit by; round the edge of a form it is a little darker.
+export const lit = `#version 300 es
+precision mediump float;
+in vec3 colour, turned;
+uniform vec4 shade;
+out vec4 shown;
+void main() {
+  if (shade.a > 0.) { shown = vec4(shade.rgb * shade.a, shade.a); return; }
+  vec3 n = normalize(turned);
+  float toward = dot(n, vec3(0, .7546, .6562));
+  if (toward < 0.) { n = -n; }
+  float faces = dot(n, vec3(-.63, -.1, .97));
+  float by = faces > 0. ? .69 + .43 * min(faces, 1.25) : .69 + .5 * max(-.53, faces);
+  shown = vec4(colour * by * (.7 + .3 * smoothstep(0., .45, abs(toward))) * (toward < -.15 ? .62 : 1.), 1);
+}`;
