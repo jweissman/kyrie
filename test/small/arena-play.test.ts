@@ -104,6 +104,13 @@ describe('what goes on in an arena', () => {
     play.enters('north');
     expect([play.walk.at, play.walk.facing]).toEqual([[15, 3], Math.PI / 2]);
   });
+  test('one who stands has gone on by the first frame after a key is pressed', () => {
+    const play = new ArenaPlay(Hall.of()), [x] = play.bearing.at;
+    play.on(20);
+    play.head([1, 0]);
+    play.on(8);
+    expect(play.bearing.at[0]).toBeGreaterThan(x);
+  });
   test('a crystal awake makes whoever takes it somebody, and one whose class cannot be played yet is dark', () => {
     const crystals = [{ name: 'a', of: 'mage', cut: 'spire', at: [16, 10], reach: 0.4 },
       { name: 'b', of: 'thief', cut: 'fan', at: [3, 3], reach: 0.4 }] as const;

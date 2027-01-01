@@ -1575,15 +1575,16 @@ Feature: Dungeons and sites
     Status: open (31 Dec)
     When: M22-gamma, Game and World, after OR-14145
 
-  @OR-14180 @P1 @requirement
+  @OR-14180 @P1
   Scenario: The fires, the shadows and whoever walks are drawn by the arena's page and by nothing else
-    Wanted: "all this should just be the one engine if we can" | the owner, 31 December
-      (asks/2026-12-31-one-engine-and-a-pool.md; DR-692)
-    How: the effects' modules become a layer of the arena's page (web/arenas), with its view, its clock and its figure; their own
-      show page and second figure go. Acceptance: one canvas loop, one camera and one walker are left in web/; the hall burns, and
-      lights whoever walks, at /arenas/; with the layer failing, as with no WebGL, the hall is still walked
-    Status: open (31 Dec)
-    When: M22-gamma, Game, as soon as OR-14119 is on main
+    Spec: test/small/arena-painters.test.ts
+    In: whoever draws an arena
+    Test: is the plain painter until the other is asked for, and again when it is put off
+    Sources: OR-14180 (the owner, 31 December: "all this should just be the one engine if we can"; asks/2026-12-31-one-engine-and-a-pool.md;
+      DR-692): one canvas, one camera and one walker; the hall burns and lights whoever walks at /arenas/, once X is pressed; and with no
+      WebGL, or the card lost, the hall is still walked
+    Status: closed (31 Dec): web/effects/hall-painter.ts, chosen by web/arenas/arena-painters.ts. An arena begins on the plain
+      canvas, until the hand feels no slower with all of it on
 
   @OR-14181 @P2 @requirement
   Scenario: The moon court's floor is a still pool that holds what stands about it
