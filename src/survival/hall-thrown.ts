@@ -1,6 +1,7 @@
 import type { ArenaAbility } from 'kyr-lang';
 import { HallClock } from './hall-clock';
 import { HallCrowd } from './hall-crowd';
+import { HallFlown } from './hall-flown';
 import { HallRules } from './hall-rules';
 import { HallSpace } from './hall-space';
 import type { Body, Ground, Happening, Harms, Place } from './hall-types';
@@ -32,9 +33,9 @@ export class HallThrown {
   private static readonly least = { lives: 1.5, dies: 0.7 } as const;
   // How wide one is that is heavy, and how much of the way such a one goes.
   private static readonly heavy = { round: 0.7, part: 0.3 } as const;
-  // For how long one is in the air, in seconds: at the least, and for each square; how much of its way it goes there;
-  // and how much of its pace it keeps as it comes down, and in each tick that it slides.
-  private static readonly air = { least: 0.16, each: 0.055, part: 0.8 } as const;
+  // How much of its way one goes in the air (HallFlown); and how much of its pace it keeps as it comes down, and in
+  // each tick that it slides.
+  private static readonly air = { part: 0.8 } as const;
   private static readonly slides = { first: 0.55, keeps: 0.75, least: 0.02 } as const;
   // For how long one lies, in seconds, before it is up.
   private static readonly lies = 0.5;
@@ -45,9 +46,6 @@ export class HallThrown {
   constructor(private readonly fight: Fight) {}
   has(body: Body): boolean { return this.all.some(f => f.body === body); }
   get dead(): readonly Body[] { return this.all.filter(f => f.dead).map(f => f.body); }
-  // How high one goes that is thrown so far, in squares; and for how long it is off the floor, in seconds.
-  static high(far: number): number { return 0.25 + 0.14 * far; }
-  static lasts(far: number): number { return this.air.least + this.air.each * far; }
   // The harm one does who comes to a wall, or to somebody, with so many squares of its way left: the books' die for
   // each ten feet of a fall.
   static harm(rest: number): ArenaAbility {
@@ -68,7 +66,7 @@ export class HallThrown {
     const { least, heavy, air, goes } = HallThrown, dead = !HallRules.up(on.fighter);
     const own = Math.min(goes.far, squares) * (on.round < heavy.round ? 1 : heavy.part);
     if (!dead && own < least.lives) { if (back) { HallCrowd.flings(on, way, back); } return; }
-    const far = Math.max(least.dies, own), lasts = HallThrown.lasts(far), ticks = Math.round(lasts * HallClock.ticks);
+    const far = Math.max(least.dies, own), lasts = HallFlown.lasts(far), ticks = Math.round(lasts * HallClock.ticks);
     const pace = far * air.part / ticks, was = this.all.find(f => f.body === on);
     // One that is in the air already goes on as it does, unless it is struck the harder.
     if (was && !was.dead && dead) { was.dead = true; }

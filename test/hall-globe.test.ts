@@ -63,7 +63,7 @@ describe('a globe of invulnerability', () => {
     }
     expect(at[0]).toBe(11);
     self.learns('invulnerability');
-    expect(self.spells.aura).toBe('invulnerability');
+    expect(self.standing).toContainEqual({ slot: 'aura', spell: 'invulnerability' });
   });
   test('is filmed with adepts casting at it, before it is chosen', () => {
     const film = HallFilm.of({ spells: ['invulnerability'] }, { level: 11, start: [0, 0] }, 0)!;

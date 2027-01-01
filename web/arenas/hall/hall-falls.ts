@@ -1,5 +1,5 @@
 import type { Point } from 'kyr-cartographer';
-import { HallThrown } from '../../../src/survival/hall-thrown';
+import { HallFlown } from '../../../src/survival/hall-flown';
 import { Force } from '../../effects/spells/force';
 import type { Body } from '../arena-painter';
 import { HallRats, type Rat } from './hall-rats';
@@ -28,7 +28,7 @@ export class HallFalls {
     if (!flies && rat.dead === undefined) {
       return still ? 0 : (rat.hung ?? 0) ** 2 * (rat.kind === 'ogre' ? 0.05 : 0.24);
     }
-    return still || !flies ? 0 : HallThrown.high(flies.far) * 4 * s * (1 - s);
+    return still || !flies ? 0 : HallFlown.high(flies.far) * 4 * s * (1 - s);
   }
   // How much of it has: 0 while it is whole, and 1 once it is gone.
   static burnt(rat: Rat): number {
@@ -46,7 +46,7 @@ export class HallFalls {
     if (!flies || still) { return {}; }
     const { since, way, far, lasts, from, rises } = flies, [x, y] = HallRats.seen(rat);
     return { thrown: { id: n, since, way, far, lasts, on: [x - from[0], y - from[1]], up: HallFalls.up(rat, still),
-      high: HallThrown.high(far), ...rises !== undefined && { rises } } };
+      high: HallFlown.high(far), ...rises !== undefined && { rises } } };
   }
   // Which way it faces: whoever falls is turned about by the blow.
   static facing({ facing, dead, struck, flies }: Rat, still: boolean): number {
