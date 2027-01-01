@@ -2,6 +2,7 @@ import type { Point, Pointed } from 'kyr-cartographer';
 import { ArenaGround } from './arena-ground';
 import { ArenaHands } from './arena-hands';
 import { ArenaPicked } from './arena-picked';
+import type { ArenaLayer } from './arena-layer';
 import type { Arena } from './arena-types';
 import { ArenaView } from './arena-view';
 import { ArenaWalk } from './arena-walk';
@@ -18,7 +19,8 @@ export class ArenaPage {
   private walk?: ArenaWalk;
   // Whether what is looked at is what whoever walks there stands by, the keys having walked them last.
   private byKeys = false;
-  constructor(page: HTMLElement, private readonly arenas: readonly Arena[], private readonly leave: () => void) {
+  constructor(page: HTMLElement, private readonly arenas: readonly Arena[], private readonly leave: () => void,
+    layers: readonly ArenaLayer[] = []) {
     const frame = document.createElement('div'), away = this.button('Back', leave);
     away.setAttribute('aria-label', 'Back to the title');
     frame.className = 'arena-frame';
@@ -29,7 +31,7 @@ export class ArenaPage {
     away.classList.add('arena-away');
     this.choice.append(...arenas.map(a => this.button(a.name, () => { this.named(a); })));
     page.append(frame, this.choice, this.card, away);
-    this.view = new ArenaView(frame, this.moved.bind(this));
+    this.view = new ArenaView(frame, this.moved.bind(this), layers);
     this.hands = new ArenaHands(this.view, { look: this.look.bind(this), press: this.press.bind(this),
       walk: this.walked.bind(this), moved: this.fold.bind(this) });
     window.addEventListener('keydown', this.keyed.bind(this));
