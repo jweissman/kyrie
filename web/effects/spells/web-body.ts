@@ -10,16 +10,19 @@ void burns(float age, float fine, inout vec3 c, inout float seen) {
 }`;
 
 // One rope of a web (DR-733): strands of silk drawn together, laid along a ribbon; at.x goes across it, from -1 to 1.
-// It is thick and splayed where it is made fast, and thin between. form: where this length of it begins and ends, in
-// squares along the rope; how strongly it is seen; and a number of its own. turned: for how long it has burnt at either
-// end, in seconds, below nothing where the fire is still to come; how wide the ribbon is; and how long the whole rope.
+// It is thick where it is knotted, thin between, and frays into threads where it is made fast or torn. form: where
+// this length of it begins and ends, in squares along the rope; how strongly it is seen; and a number of its own.
+// turned: for how long it has burnt at either end, in seconds, below nothing where the fire is still to come; whether
+// its far end frays; and how long the whole rope.
 const rope = `
 void rope() {
-  float s = mix(form.x, form.y, at.y), x = at.x, age = mix(turned.x, turned.y, at.y), own = form.w, best = -9.0, side = 0.0, whole = 0.0;
-  float end = min(s, max(0.0, turned.w - s)), splays = exp(-end * 5.0), thick = 0.3 + 0.2 * noise(vec2(s * 2.7, own)) + 0.5 * splays;
+  float s = mix(form.x, form.y, at.y), loops = max(0.0, -turned.z), x = at.x / mix(1.0, 0.35 + 0.65 * sin(3.14 * at.y), loops), age = mix(turned.x, turned.y, at.y), own = form.w, best = -9.0, side = 0.0, whole = 0.0;
+  float rest = max(0.0, turned.w - s), frays = max(0.0, turned.z) * exp(-rest * 2.6), splays = max(exp(-min(s, rest) * 5.0), frays), thick = 0.34 + 0.16 * noise(vec2(s * 2.7, own)) + 0.46 * splays;
   for (int k = 0; k < 5; k++) {
     float n = float(k) * 1.2566 + own, turn = n + s * (1.3 + 0.4 * sin(n * 3.0)) / (0.3 + splays);
-    float d = (x - thick * (sin(turn) + 0.5 * noise(vec2(s * 3.0, n * 7.0)))) / (0.13 + 0.1 * (1.0 - splays));
+    // Frayed, each strand goes its own way, thins, and ends where it will.
+    float ends = rest - 0.5 * fract(n * 7.31) * max(0.0, turned.z), thins = 1.0 - 0.72 * frays; if (ends < 0.0) { continue; }
+    float d = (x - thick * mix(sin(turn) + 0.5 * noise(vec2(s * 3.0, n * 7.0)), float(k) * 0.5 - 1.0 + 0.5 * noise(vec2(s * 5.0, n * 7.0)), frays * frays)) / ((0.13 + 0.12 * (1.0 - splays)) * thins * smoothstep(-0.02, 0.3, ends + 0.3 * (1.0 - max(0.0, turned.z))));
     if (abs(d) > 1.0) { continue; }
     whole = max(whole, smoothstep(1.0, 0.72, abs(d)));
     float high = 0.6 * cos(turn) + sqrt(1.0 - d * d); if (high > best) { best = high; side = d; }
@@ -28,7 +31,7 @@ void rope() {
   for (int k = 0; k < 3; k++) {
     float n = float(k) * 2.3 + own; seen = max(seen, 0.5 * smoothstep(0.09, 0.02, abs(x - 0.95 * noise(vec2(s * 1.9 + n, n * 5.0)))));
   }
-  float shade = clamp(0.42 + 0.26 * max(best, -0.3) - 0.24 * side + 0.16 * fine, 0.0, 1.0);
+  float shade = clamp(0.5 + 0.3 * frays + 0.24 * max(best, -0.1) - 0.24 * side + 0.16 * fine, 0.0, 1.0);
   vec3 c = mix(vec3(0.15, 0.17, 0.25), vec3(0.86, 0.87, 0.9), shade * shade * 1.1);
   c += vec3(0.55, 0.58, 0.62) * smoothstep(0.46, 0.62, noise(vec2(s * 6.0, own * 3.0))) * smoothstep(0.35, 0.0, abs(x + 0.15));
   burns(age, fine, c, seen); seen *= form.z;

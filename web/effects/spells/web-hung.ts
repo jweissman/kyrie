@@ -2,8 +2,8 @@ import type { Point } from '../effect-types';
 import { FireParts as F, type Held } from './fire-parts';
 
 // A rope between two places in the air: how thick, as half of it, in squares; how far it sags; when it is flung, in
-// seconds; and two numbers of its own.
-export interface Rope { from: Held; to: Held; wide: number; sag: number; flung: number; own: Point }
+// seconds; two numbers of its own; and whether its far end is made fast to stone, where it frays, and is no knot.
+export interface Rope { from: Held; to: Held; wide: number; sag: number; flung: number; own: Point; frays: boolean }
 // A web as it is hung: its knots, and the ropes between them, and from them to the walls and the floor.
 // films: the two ropes that each of its films is between, which leave one knot.
 export interface Hung { key: string; at: Point; far: number; knots: readonly Held[]; ropes: readonly Rope[];
@@ -21,7 +21,7 @@ export class WebHung {
       const turn = (i + 0.5 * F.part(`${key}/turn/${i}`)) / many * 2 * Math.PI;
       const way: Point = [Math.cos(turn), Math.sin(turn)], end = this.end(`${key}/end/${i}`, [at, way], far, wall(way));
       for (const knot of this.near(end, knots).slice(0, i % 2 ? 2 : 1)) {
-        ropes.push(this.rope(`${key}/out/${ropes.length}`, knot, end, at));
+        ropes.push({ ...this.rope(`${key}/out/${ropes.length}`, knot, end, at), frays: true });
       }
     }
     for (const [i, knot] of knots.entries()) {
@@ -44,8 +44,9 @@ export class WebHung {
   }
   private static knot([key, i]: readonly [string, number], at: Point, far: number, wall: Wall): Held {
     const [a, b] = F.own(`${key}/knot/${i}`), turn = i * 2.4 + a / 90, way: Point = [Math.cos(turn), Math.sin(turn)];
-    const out = Math.min(far * (0.14 + 0.6 * Math.sqrt(i / 7)), (wall(way) ?? 99) - 0.5);
-    return { at: [at[0] + way[0] * out, at[1] + way[1] * out], up: 0.55 + b / 64 * 0.95 };
+    const near = wall(way), out = Math.min(far * (0.14 + 0.6 * Math.sqrt(i / 7)), (near ?? 99) - 0.5);
+    // Lower where there is no wall to hang it from.
+    return { at: [at[0] + way[0] * out, at[1] + way[1] * out], up: 0.5 + b / 64 * (near === undefined ? 0.7 : 1.1) };
   }
   // Where one is made fast: high upon a wall, or on the floor.
   private static end(key: string, [at, way]: readonly [Point, Point], far: number, off: number | undefined): Held {
@@ -58,7 +59,9 @@ export class WebHung {
   }
   private static rope(key: string, from: Held, to: Held, [x, y]: Point): Rope {
     const own = F.own(key), long = this.off(from, to);
-    return { from, to, own, wide: 0.11 + own[0] / 64 * 0.07, sag: long * (0.07 + own[1] / 64 * 0.12),
+    // Most are thin, and a few are not; and all are longer than the way that they go, and so hang.
+    return { from, to, own, wide: 0.095 + (own[0] / 64) ** 2 * 0.1, sag: long * (0.13 + own[1] / 64 * 0.2),
+      frays: false,
       flung: Math.hypot(from.at[0] - x, from.at[1] - y) / 22 };
   }
 }

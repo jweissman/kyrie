@@ -49,7 +49,7 @@ export class HallWebs {
       const rat = rats.get(n), { round, up } = HallTaken.of[rat?.kind ?? 'rat'];
       const on = rat && rat.dead === undefined && HallFalls.at(rat, still);
       return on && Math.hypot(on[0] - at[0], on[1] - at[1]) <= far + 0.5
-        ? [{ key: `${n}`, at: on, round, tall: up * 1.6, since }] : [];
+        ? [{ key: `${n}`, at: on, round, tall: Math.min(up * 1.6, 1.7), since }] : [];
     });
   }
   // Those that are in sight.

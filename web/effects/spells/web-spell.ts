@@ -27,8 +27,10 @@ export class WebSpell {
       rests = t > this.rests && web.gone === undefined;
     for (const rope of web.ropes) {
       const now = this.taut(rope, moved);
-      if (rests && now === rope) { this.kept(rope, out, to => { this.drawn(web, rope, 9, to); }); } else {
-        this.drawn(web, now, t, out);
+      const stirs = this.stirs(web, rope, t);
+      if (rests && now === rope && stirs < 0.04) { this.kept(rope, out, to => { this.drawn(web, rope, 9, to); });
+      } else {
+        this.drawn(web, { ...now, stirs }, t, out);
       }
     }
     for (const [i, pair] of web.films.entries()) {
@@ -66,6 +68,16 @@ export class WebSpell {
   // How much of the way to them one has pulled a knot.
   private static pull(one: Caught, t: number): number { return F.soft(one.since / 0.3) * (0.22 + 0.2 * this.jerk(one,
     t)); }
+  // How much a rope sways, from 0 to 1: the more, the nearer it is to whoever struggles.
+  private static stirs({ caught, gone }: Webbed, { from, to }: Rope, t: number): number {
+    const x = (from.at[0] + to.at[0]) / 2, y = (from.at[1] + to.at[1]) / 2;
+    let most = 0;
+    for (const { key, at, since } of gone === undefined ? caught : []) {
+      const far = Math.max(0, Math.hypot(at[0] - x, at[1] - y) - 0.4), b = F.own(`pull/${key}`)[1];
+      most = Math.max(most, F.soft(since / 0.3) * (0.5 + 0.5 * Math.sin(t * 2.3 + b)) * Math.exp(-far / 1.1));
+    }
+    return most;
+  }
   // How hard one pulls now, from 0 to 1: in bursts of a few jerks, with rests between.
   private static jerk({ key }: Caught, t: number): number {
     const [a, b] = F.own(`pull/${key}`);
@@ -75,9 +87,9 @@ export class WebSpell {
   private static snaps({ key }: Caught): number { return 1 + 1.4 * F.part(`snap/${key}`); }
   private static taut(rope: Rope, moved: ReadonlyMap<Held, Held>): Rope {
     const from = moved.get(rope.from), to = moved.get(rope.to);
-    return from || to ? { ...rope, from: from ?? rope.from, to: to ?? rope.to, sag: rope.sag * 0.2 } : rope;
+    return from || to ? { ...rope, from: from ?? rope.from, to: to ?? rope.to, sag: rope.sag * 0.55 } : rope;
   }
-  private static drawn(web: Webbed, rope: Rope, t: number, out: Out): void {
+  private static drawn(web: Webbed, rope: Rope & { stirs?: number }, t: number, out: Out): void {
     const { gone = 0, fire } = web, { from: { at: [x, y] }, to: { at: [u, v] }, own: [a, b] } = rope;
     // What is torn, or burnt through, parts in the middle, and its two ends fall.
     const torn = Math.max(0, fire ? this.burnt(web, [(x + u) / 2, (y + v) / 2]) - 0.25 : gone - b / 64 * 0.4);
@@ -88,7 +100,7 @@ export class WebSpell {
       const line = Array.from({ length: this.nodes + 1 }, (_, i) =>
         this.place(rope, from + (to - from) * i / this.nodes, { t, torn, free: i / this.nodes }));
       const ages = line.map(({ at }) => this.burnt(web, at));
-      this.lies(rope, line, { ages, much, out });
+      this.lies({ ...rope, frays: rope.frays || torn > 0 }, line, { ages, much, out });
       if (fire) { this.flames(`${web.key}/${a}/${b}`, line, ages, out.among); }
     }
   }
@@ -112,25 +124,33 @@ export class WebSpell {
       wides: [0.02, wide], form: [0, WebHung.off(knot, end), much, own * 3.7], turned: [from, to, 0, 0] });
   }
   // Where a part of a rope is. free: how near that is to an end that has come loose.
-  private static place({ from, to, sag, flung, own: [a, b] }: Rope, u: number,
+  private static place({ from, to, sag, flung, stirs = 0, own: [a, b] }: Rope & { stirs?: number }, u: number,
     { t, torn, free }: { t: number; torn: number; free: number }): Held {
     const s = Math.max(0, t - flung), hangs = Math.sin(Math.PI * u), tugs = Math.exp(-s * 4.5) * Math.sin(s * 26);
     const up = from.up + (to.up - from.up) * u - hangs * sag * (1 - 1.5 * Math.exp(-s * 5)) + hangs * 0.2 * tugs;
-    const sways = hangs * 0.1 * Math.exp(-s * 2.5) * Math.sin(t * (5 + a / 32) + b);
-    return { at: [from.at[0] + (to.at[0] - from.at[0]) * u + sways, from.at[1] + (to.at[1] - from.at[1]) * u],
-      up: Math.max(0.03, up - free * 5 * torn * torn) };
+    const sways = hangs * (0.1 * Math.exp(-s * 2.5) + 0.17 * stirs) * Math.sin(t * (4 + a / 32) + b - u * 2);
+    // It lies to one side and the other of the straight way, as far as it is slack.
+    const [dx, dy] = [to.at[0] - from.at[0], to.at[1] - from.at[1]],
+      slack = Math.sin(2 * Math.PI * u) * sag * (b / 32 - 1);
+    const long = Math.hypot(dx, dy) || 1, aside = 0.45 * slack / long;
+    return { at: [from.at[0] + dx * u + sways - dy * aside, from.at[1] + dy * u + dx * aside],
+      up: this.above(up + 0.6 * sways - free * 5 * torn * torn) };
   }
+  // So high, but never under the floor, on which it comes to lie with no sharp bend.
+  private static above(up: number): number { return 0.02 + (up + Math.sqrt(up * up + 0.03)) / 2; }
   // Its lengths, by rows of the floor, and the shade beneath.
-  private static lies({ wide, own: [, b], from, to }: Rope, line: readonly Held[], { ages, much, out }:
+  private static lies({ wide, own: [, b], from, to, frays }: Rope, line: readonly Held[], { ages, much, out }:
   { ages: readonly number[]; much: number; out: Out }): void {
     if (ages.every(age => age > 0.55)) { return; }
     const long = WebHung.off(from, to) * 1.05, each = long / this.nodes, box = [0, 0, 0, 0] as const;
     for (let i = 0; i < this.nodes; i += 2) {
       const part = line.slice(i, i + 3), [before, after] = [line[i - 1], line[i + 3]];
-      const form = [i * each, (i + 2) * each, much, b] as const, turned = [ages[i]!, ages[i + 2]!, wide, long] as const;
+      const form = [i * each, (i + 2) * each, much, b] as const, turned = [ages[i]!, ages[i + 2]!, frays ? 1 : 0,
+        long] as const;
+      const [w, x] = [i ? 0.5 * wide : wide, i + 2 < this.nodes ? 0.5 * wide : wide];
       const row = Math.min(part[0]!.at[1], part[2]!.at[1]) - 0.05, { at } = part[1]!;
-      out.among.push({ of: 'webSilk', at, row, box, line: part, wides: [wide, wide], turns: [before, after], form, turned });
-      out.under.push({ of: 'webShade', at, box, line: part.map(this.floored), wides: [wide * 1.3, wide * 1.3], form, turned,
+      out.among.push({ of: 'webSilk', at, row, box, line: part, wides: [w, x], turns: [before, after], form, turned });
+      out.under.push({ of: 'webShade', at, box, line: part.map(this.floored), wides: [w * 1.3, x * 1.3], form, turned,
         turns: [before && this.floored(before), after && this.floored(after)] });
     }
   }
@@ -162,7 +182,7 @@ export class WebSpell {
       // No end of a winding is seen, and so none is splayed.
       const thick = 0.05 + 0.05 * tall;
       out.push({ ...this.bound(line, thick, [99, much, b + i]), row: y + 0.06, form: [9, 9 + wide * 3, much, b + i],
-        turned: [age, age, thick, 99] });
+        turned: [age, age, -1, 99] });
     }
     return out;
   }
@@ -186,7 +206,7 @@ export class WebSpell {
   private static bound(line: readonly Held[], wide: number,
     [long, much, own]: readonly [number, number, number]): Piece {
     return { of: 'webSilk', at: line[0]!.at, box: [0, 0, 0, 0], line, wides: [wide, wide], form: [0, long, much, own],
-      turned: [-9, -9, wide, long] };
+      turned: [-9, -9, 0, long] };
   }
   // The fire's own, which runs out with it.
   private static lights({ key, at, far, gone = 0, fire }: Webbed): Effect[] {
