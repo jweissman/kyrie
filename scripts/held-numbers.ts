@@ -14,7 +14,7 @@ import { PagesUnread } from './pages-unread';
 import { PlayerContract } from './player-contract';
 import { PresenterReads } from './presenter-reads';
 import { Ratchets } from './ratchet-ledger';
-import type { RatchetLedger } from './ratchet-merge';
+import { RatchetMerge, type RatchetLedger } from './ratchet-merge';
 import { RulesApart } from './rules-apart';
 import { SmallLane } from './small-lane';
 import { SpecHorizons } from './spec-horizons';
@@ -43,11 +43,21 @@ export class HeldNumbers {
       'untimed-specs': Ratchets.untimed(), 'suite.minutes': KeptTime.held(), 'small.whole': SmallLane.whole(),
       'world-starters': WorldStarters.list().length, 'pages-unread': PagesUnread.list().length };
   }
-  // Each beside what holds it, a kept one that is counted no more at none.
-  static beside(counted: Record<string, number>, ledger: RatchetLedger, text: string): Held[] {
+  // The names that had a line within the month and have none now, of the families where a count at nothing keeps none
+  // (RatchetMerge.none): given still, at none and held at none, or haystack takes one that came to nothing for lost.
+  static gone(ledger: RatchetLedger): string[] {
+    const log = ['git', 'log', '--since=30.days', '--format=', '-p', '--unified=0', '--', this.file];
+    const lines = Bun.spawnSync(log).stdout.toString().matchAll(/^-\s*("(?:[^"\\]|\\.)*"):/gm);
+    const names = new Set([...lines].map(m => JSON.parse(m[1]!) as string));
+    return [...names].filter(n => !ledger[n] && RatchetMerge.family(n));
+  }
+  // Each beside what holds it, a kept one that is counted no more at none, and one that is gone.
+  static beside(counted: Record<string, number>, ledger: RatchetLedger, text: string,
+    gone: readonly string[] = []): Held[] {
     const lines = new Map(text.split('\n').map((l, i) => [/^\s*("(?:[^"\\]|\\.)*"):/.exec(l)?.[1] ?? '', i + 1]));
     const groups = new Set(Object.keys(counted).map(k => this.group(k)));
-    const names = new Set([...Object.keys(ledger).filter(k => groups.has(this.group(k))), ...Object.keys(counted)]);
+    const kept = [...Object.keys(ledger), ...gone].filter(k => groups.has(this.group(k)));
+    const names = new Set([...kept, ...Object.keys(counted)]);
     return [...names].sort().map(name => ({ name, value: counted[name] ?? 0, held: ledger[name]?.value ?? 0,
       direction: ledger[name]?.direction === 'max' ? 'higher' : 'lower', file: this.file,
       line: lines.get(JSON.stringify(name)) ?? 1 }));

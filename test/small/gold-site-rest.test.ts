@@ -344,3 +344,35 @@ describe('gold back from what is beyond the company', () => {
     expect(golden(await at('bear. Numbers 3', 'To the hall'))).toEqual([expect.stringMatching(/crack|passage/)]);
   });
 });
+
+// From the head of a mine's shaft the gold went to the top of an ore chute, for the foot of it lay on the aim's level,
+// and from the top, a drop, back to the head, three times over, a spring beside them never seen (rehedavi's life, 31
+// December; OR-14172). What is left at the foot is past a fight the company could fall in, and its rest leads here.
+describe('gold between two levels joined by a shaft and by a drop', () => {
+  const mine = `
+  Place pit "the pit" is site. Place upper "the upper workings" is level within pit.
+  Place lower "the deep" is level within pit.
+  Place head "the shaft head" is room within upper indoors. Place lip "the chute's top" is room within upper indoors.
+  Place stope "the stope" is room within upper indoors. Place spring "the spring" is room within upper indoors.
+  Place foot "the chute's foot" is room within lower underground. Place sump "the sump" is room within lower underground.
+  Place den "the den" is room within lower underground. Place vault "the vault" is room within lower underground.
+  Passage shaft "the shaft" is shaft between head and sump taking 30 minutes.
+  Passage drift "the drift" is path between head and lip taking 2 minutes. Passage cut "the cut" is path between head and stope.
+  Passage low "the low way" is path between stope and spring.
+  Passage chute "the chute" is shaft between lip and foot one way taking 2 minutes.
+  Passage haul "the haulage" is path between foot and sump. Passage gap "the gap" is path between sump and den.
+  Place crypt "the crypt" is room within lower underground.
+  Passage crack "the crack" is path between den and crypt. Passage last "the last way" is path between crypt and vault.
+  Person bears "the bears" at den { Role "bears". Species bear. Numbers 3. Temperament territorial. Lair den. }
+  Thing cup "the cup" at vault { State kept "A cup stands here.". }
+  Relation brought(entity).
+  Objective seek when not brought(cup) toward vault "Find {cup}, at the bottom of the pit.".
+  Company party "You" of 1 at head.
+  Goal false.`;
+  it('leads from the head to what is left above, not to the drop and back', async () => {
+    const t = await Tiny.start(mine, { horizon: ['probing', 'inhabitants'] });
+    await t.follow('seek').play('To the stope', 'To the shaft head', 'To the chute\'s top', 'To the chute\'s foot',
+      'To the sump', 'To the shaft head');
+    expect([t.glance.lead?.source, golden(t)]).toEqual(['deeper', ['To the stope']]);
+  });
+});
