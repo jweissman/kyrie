@@ -129,8 +129,8 @@ export class HallRun {
     for (let n = HallRun.worth(foe) + this.sparks.had(foe); n > 0; n--) { this.sparks.leaves(at, n); }
   }
   private static worth({ kind, great }: Body): number { return this.left[kind ?? (great ? 'great' : 'rat')]; }
-  private static readonly left = { rat: 1, great: 2, slinger: 2, ogre: 8, goblin: 2, wolf: 2, zombie: 1,
-    gnoll: 4 } as const;
+  private static readonly left = { rat: 1, great: 2, slinger: 2, trapper: 2, archer: 2, ogre: 8, goblin: 2, wolf: 2,
+    zombie: 1, gnoll: 4 } as const;
   private say(what: Happening): void { this.receipts.push({ ...what, tick: this.fight.tick }); }
   // How near whoever stands about them at the end is, in squares.
   private static readonly about = 1.5;
@@ -156,11 +156,13 @@ export class HallRun {
   // How near, and how many squares back, a level throws whoever stands about them, so that one who chose a spell in
   // the thick of it has a moment to use it (OR-14330).
   private static readonly clears = [2.5, 2.5] as const;
-  // A level: what the books give for it.
+  // A level: what the books give for it; and whoever plays is whole again, which is the hall's own, so that each level
+  // is a breath, and who takes some harm in the first two minutes still comes to whatever is after them.
   private rises(): void {
     this.got -= this.needs;
     this.fight.level = ++this.level;
     this.self.rises();
+    this.fight.player.fighter.hp = this.fight.player.fighter.maxHp;
     this.signature.rises(this.level);
     this.storm.times = HallCast.missiles(this.level);
     this.missile.many = HallCast.missiles(this.level);

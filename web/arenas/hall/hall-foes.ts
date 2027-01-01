@@ -1,9 +1,10 @@
 import type { Point } from 'kyr-cartographer';
-import { HallSlingers } from '../../../src/survival/hall-slingers';
+import { HallShooters } from '../../../src/survival/hall-shooters';
 import { ArenaFigure, type Look } from '../arena-figure';
 import type { Stood } from '../arena-painter';
 import { ArenaRatFigure } from '../arena-rat-figure';
 import { HallBeasts } from './hall-beasts';
+import { HallBow } from './hall-bow';
 import { HallKept } from './hall-kept';
 import { HallPoses } from './hall-poses';
 import { HallRats, type Rat } from './hall-rats';
@@ -15,11 +16,14 @@ type Spot = readonly [number, number];
 // whole, with its club, which is up for as long as the rules have it so. What it shall do is seen by that alone.
 export class HallFoes {
   // How much larger than a man each is, and how much broader than that.
-  static readonly size = { slinger: 0.74, ogre: 1.95, goblin: 0.72, zombie: 1, gnoll: 1.15 } as const;
+  static readonly size = { slinger: 0.74, trapper: 0.74, archer: 0.72, ogre: 1.95, goblin: 0.72, zombie: 1,
+    gnoll: 1.15 } as const;
   private static readonly broad = 1.28;
   // How tall and how wide each is, in squares, and how wide with its club up or down, or as it lies: no more than it
   // needs, as a painter with a sheet for them all is sent the whole of that in every frame.
   private static readonly room = { slinger: { tall: 1.14, wide: 0.6, up: 0.6, down: 0.6, lies: 1.2 },
+    trapper: { tall: 1.14, wide: 0.8, up: 0.8, down: 0.8, lies: 1.2 },
+    archer: { tall: 1.14, wide: 0.8, up: 0.8, down: 0.8, lies: 1.2 },
     ogre: { tall: 2.75, wide: 0.85, up: 3.5, down: 2.2, lies: 3.2 },
     goblin: { tall: 1.14, wide: 0.6, up: 0.6, down: 0.6, lies: 1.2 },
     zombie: { tall: 1.5, wide: 0.8, up: 0.8, down: 0.8, lies: 1.6 },
@@ -32,6 +36,7 @@ export class HallFoes {
   // The rest of them with the lights off, as people of their colours.
   private static readonly looks: Partial<Record<Rat['kind'], Look>> = { zombie: this.dead,
     goblin: { ...this.kobold, skin: '#70703f', hose: '#68683c', far: '#4e4e2e', shoe: '#4a4a2c', hair: '#3a3a22' },
+    archer: { ...this.kobold, skin: '#70703f', hose: '#68683c', far: '#4e4e2e', shoe: '#4a4a2c', hair: '#3a3a22' },
     gnoll: { ...this.kobold, skin: '#8f744c', hose: '#7e684c', far: '#5c4b36', shoe: '#3c2e28', hair: '#5c4a30' } };
   private static readonly kept = new HallKept();
   // How many times a sling goes round in a second.
@@ -46,12 +51,24 @@ export class HallFoes {
       pose: { key: near.key, draw: draws } };
   }
   private static by(kind: Rat['kind']): typeof HallFoes.person {
-    return kind === 'ogre' ? this.ogre : kind === 'slinger' ? this.slinger : kind === 'wolf' ? this.wolf : this.person;
+    return kind === 'ogre' ? this.ogre : kind === 'slinger' || kind === 'trapper' ? this.kobolds
+      : kind === 'wolf' ? this.wolf : this.person;
   }
   private static person(rat: Rat, on: CanvasRenderingContext2D, put: Spot, unit: number): void {
     const size = unit * HallFoes.size[rat.kind as 'goblin'], swing = HallBeasts.swing(rat);
     HallFoes.shadow(on, put, [size * 0.36, size * 0.13]);
-    ArenaFigure.draw(on, put, size, { ...HallFoes.bearing(rat, HallFoes.looks[rat.kind]!), ...swing && { swing } });
+    ArenaFigure.draw(on, put, size, { ...HallFoes.bearing(rat, HallFoes.looks[rat.kind]!), ...swing && { swing },
+      ...HallBeasts.draws(rat) !== undefined && { casts: { aim: rat.facing, up: 1 } } });
+    HallFoes.bow(rat, on, put, size);
+  }
+  // The bow of whoever has one: in the hand that is held out, or at their side.
+  private static bow(rat: Rat, on: CanvasRenderingContext2D, put: Spot, size: number): void {
+    if (HallShooters.shoots(rat.kind)?.what !== 'arrow' || rat.dead !== undefined) { return; }
+    const { facing } = rat, draws = HallBeasts.draws(rat), [x, y] = ArenaFigure.hand(facing, facing);
+    HallFoes.within(on, put, [size, size], () => {
+      HallBow.draw(on, draws === undefined ? [Math.sin(facing) * 0.3, -Math.cos(facing) * 0.1, 0.55] : [x, y, 0],
+        { facing, draws });
+    });
   }
   private static wolf({ facing, gone, dead }: Rat, on: CanvasRenderingContext2D, put: Spot,
     unit: number): void {
@@ -70,11 +87,13 @@ export class HallFoes {
     draw();
     on.restore();
   }
-  private static slinger(rat: Rat, on: CanvasRenderingContext2D, put: Spot, unit: number): void {
+  private static kobolds(rat: Rat, on: CanvasRenderingContext2D, put: Spot, unit: number): void {
     const size = unit * HallFoes.size.slinger, { whirls } = rat, up = whirls === undefined ? 0 : 1;
+    const aims = HallBeasts.draws(rat) !== undefined;
     HallFoes.shadow(on, put, [size * 0.36, size * 0.13]);
     ArenaFigure.draw(on, put, size, { ...HallFoes.bearing(rat, HallFoes.kobold),
-      ...up && { casts: { aim: -Math.PI / 2, up } } });
+      ...up && { casts: { aim: -Math.PI / 2, up } }, ...aims && { casts: { aim: rat.facing, up: 1 } } });
+    HallFoes.bow(rat, on, put, size);
     if (rat.dead !== undefined) { return; }
     HallFoes.within(on, put, [size, size], () => {
       // Its horns, and its snout where it can be seen.
@@ -98,7 +117,8 @@ export class HallFoes {
   }
   // The sling over its head: its whole round, more and more to be seen, and the stone in it.
   private static sling(on: CanvasRenderingContext2D, since: number): void {
-    const part = Math.min(1, since / (HallSlingers.whirls * 1000)), turn = since / 1000 * HallFoes.round * 2 * Math.PI;
+    const part = Math.min(1, since / (HallShooters.of.slinger!.ready * 1000)), 
+      turn = since / 1000 * HallFoes.round * 2 * Math.PI;
     const at: Spot = [Math.cos(turn) * 0.62, -1.62 + Math.sin(turn) * 0.27];
     on.beginPath();
     on.ellipse(0, -1.62, 0.62, 0.27, 0, 0, 7);
@@ -114,7 +134,7 @@ export class HallFoes {
   static stone(on: CanvasRenderingContext2D, [x, y]: Spot, round: number): void {
     on.beginPath();
     on.arc(x, y, round, 0, 7);
-    Object.assign(on, { fillStyle: '#f2ecdd', strokeStyle: '#1b1712', lineWidth: round * 0.5 });
+    Object.assign(on, { fillStyle: '#9a968c', strokeStyle: '#1b1712', lineWidth: round * 0.5 });
     on.stroke();
     on.fill();
   }

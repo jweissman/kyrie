@@ -1,4 +1,5 @@
 import { Rig, type Moved } from './rig';
+import { TwoBow, type Drawn } from './two-bow';
 import { TwoBone as B, type TwoFrame } from './two-frame';
 import { Wings, type Spread } from './wings';
 
@@ -7,12 +8,13 @@ import { Wings, type Spread } from './wings';
 interface Arm { swing: number; out?: number; bend?: number; hand?: number; whirl?: number }
 // How it holds itself at a moment. lean, twist: of its chest; steps: where its feet are from where they rest.
 interface Held { root?: Moved; lean?: number; twist?: number; head?: number; look?: number; jaw?: number; wag?:
-  number; when?: number;
-  arms: readonly [Arm, Arm]; feet: readonly (readonly [ahead: number, up: number, tip?: number])[]; wings?: Spread }
+  number; when?: number; bow?: Drawn; arms: readonly [Arm, Arm];
+  feet: readonly (readonly [ahead: number, up: number, tip?: number])[]; wings?: Spread }
 
 // A beast on two legs as it stands, goes, runs, strikes, shrinks back and falls.
 export class TwoPoses {
-  constructor(private readonly to: TwoFrame) {}
+  private readonly bow?: TwoBow;
+  constructor(private readonly to: TwoFrame) { this.bow = to.m.holds === 'bow' ? new TwoBow(to) : undefined; }
   get strides(): readonly [walk: number, run: number] { const { leg } = this.to.m; return [leg * 0.0155, leg * 0.03]; }
   // How it carries what it holds as it goes: a club over its shoulder, a spear upright, a blade before it.
   private get carried(): Arm {
@@ -23,7 +25,7 @@ export class TwoPoses {
       : holds === 'blade' ? { swing: 0.05, out: 0.14, bend: 1.05 } : { swing: 0.1, bend: 0.35 };
   }
   private row({ root = Rig.still, lean = 0, twist = 0, head = 0, look = 0, jaw = 0, wag = 0.15, when = 0, arms,
-    feet, wings = { up: -0.15 + 0.06 * Math.sin(when), raised: 0.75 } }: Held): Float32Array {
+    feet, bow, wings = { up: -0.15 + 0.06 * Math.sin(when), raised: 0.75 } }: Held): Float32Array {
     const rig = new Rig(), { to } = this;
     rig.hang(B.hips, root, to.hips, { aside: -twist * 0.35 });
     rig.hang(B.chest, B.hips, to.waist, { lift: -lean, aside: twist });
@@ -41,6 +43,7 @@ export class TwoPoses {
       rig.set(first + 2, Rig.turned(wrist, { aside: whirl, lift: 0.1 }, [x - wrist[0], y - wrist[1], z - wrist[2]]));
     }
     Wings.hold(rig, rig.of(B.chest), to.wing, [to.m, wings]);
+    if (bow) { this.bow?.draws(rig, bow); } else { this.bow?.rests(rig); }
     for (const [i, limb] of to.legs.entries()) {
       const [ahead, up, tip = 0] = feet[i]!;
       rig.reach(limb, rig.of(B.hips), { at: [limb.places[3][0] + ahead, up], tip });
@@ -61,7 +64,7 @@ export class TwoPoses {
     const { leg, hips, holds } = this.to.m, t = part * 2 * Math.PI, far = goes * 100 * stands, s = Math.sin(t),
       c = Math.cos(t), big = lean > 0.15;
     const own = this.carried, loose = big ? 0.6 : 0.42, hang = big ? -0.25 : 0, drop = leg * (big ? 0.07 : 0.035);
-    const right: Arm = holds ? { ...own, swing: own.swing + 0.1 * c }
+    const right: Arm = holds && holds !== 'bow' ? { ...own, swing: own.swing + 0.1 * c }
       : { swing: hang + loose * c, out: 0.05, bend: big ? 0.9 : 0.3 };
     return this.row({ root: this.moved(0, [0, -drop + leg * (big ? 0.06 : 0.025) * Math.sin(2 * t - 0.6)],
       0.035 * s * hips / 30), lean: lean + 0.02 * Math.sin(2 * t), twist: 0.14 * c,
@@ -107,6 +110,26 @@ export class TwoPoses {
     return this.row({ root: this.moved(0, [0, -leg * 0.03]), lean: -0.06, twist: 0.2 + 0.06 * Math.sin(t),
       arms: [{ swing: 0.7, out: 0.15, bend: 0.6 },
       { swing: 2.5, out: 0.2, bend: 0.5, whirl: t }], feet: [[leg * 0.16, 0], [-leg * 0.16, 0]] });
+  }
+  // The bow goes up, side on to whoever it is for; the string is drawn to its cheek and held, its arms not quite
+  // still.
+  get draws(): ((part: number) => Float32Array) | undefined { return this.bow && this.drawn.bind(this); }
+  private drawn(part: number): Float32Array {
+    const held = Rig.eased(part, 0.72, 0.8), up = Rig.eased(part, 0, 0.34);
+    return this.aims(up, { up: up + 0.012 * held * Math.sin(part * 60), hand: Rig.eased(part, 0.04, 0.34),
+      pull: Rig.eased(part, 0.34, 0.72), arrow: part > 0.08 });
+  }
+  // The string is let go, the hand that drew it stays back, and the bow comes down.
+  get looses(): ((part: number) => Float32Array) | undefined { return this.bow && this.loosed.bind(this); }
+  private loosed(part: number): Float32Array {
+    const up = 1 - Rig.eased(part, 0.45, 1);
+    return this.aims(up, { up, hand: 1 - Rig.eased(part, 0, 0.5), pull: part ? 0 : 1 });
+  }
+  private aims(up: number, bow: Drawn): Float32Array {
+    const { leg } = this.to.m, twist = 1.15 * up;
+    return this.row({ root: this.moved(0, [0, -leg * 0.05 * up]), lean: -0.05 * up, twist, look: twist * 0.28, bow,
+      arms: [{ swing: 0.08, out: 0.05, bend: 0.3 }, { swing: 0.1, out: 0.1, bend: 0.5 }],
+      feet: [[leg * 0.22 * up, 0], [-leg * 0.24 * up, 0]] });
   }
   hurt(): Float32Array {
     const { leg } = this.to.m;

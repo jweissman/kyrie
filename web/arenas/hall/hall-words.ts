@@ -100,6 +100,7 @@ export class HallWords {
   private static killed({ by, who = '', about }: NonNullable<Saying['over']>): string {
     if (by === 'wound') { return 'You bled to death of a bite.'; }
     const how = { rat: 'The bite of a rat killed you', slinger: 'The stone of a kobold killed you',
+      trapper: 'The arrow of a kobold killed you', archer: 'The arrow of a goblin killed you',
       ogre: 'The club of a dead ogre killed you', goblin: 'The blow of a goblin killed you',
       wolf: 'The bite of a wolf killed you', zombie: 'The hands of a dead man killed you',
       gnoll: 'The axe of a gnoll killed you' }[who.split('-')[0]!] ?? 'A blow killed you';

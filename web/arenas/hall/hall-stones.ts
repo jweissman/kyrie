@@ -1,15 +1,15 @@
 import type { Point } from 'kyr-cartographer';
 import type { Thing, Tile } from '../arena-painter';
-import type { Flying, HallFlights } from './hall-flights';
+import { HallFlights, type Down } from './hall-flights';
 import { HallFoes } from './hall-foes';
 import type { HallRats } from './hall-rats';
+import { HallShafts } from './hall-shafts';
 
-// The pictures of the stones of the slings (OR-14280), and of where a club is about to come down. Both are laid over
-// whatever hangs above the floor too, or nobody could step aside beneath a tree.
+// What is shot at whoever plays (OR-14280, OR-14334), and the pictures of where a club is about to come down, which are
+// laid over whatever hangs above the floor too, or nobody could step aside beneath a tree.
 export class HallStones {
-  // How high one goes, and how high it is where it comes down.
-  private static readonly high = { from: 0.95, to: 0.45 } as const;
-  private readonly stone = HallStones.pictured();
+  private readonly grey = HallStones.pictured();
+  private readonly shafts = new HallShafts();
   private readonly blow = HallStones.blows();
   // In the page's own memory, as the card's sheet is given a copy (HallGlows).
   private static canvas(size: Point, draw: (on: CanvasRenderingContext2D) => void): HTMLCanvasElement {
@@ -17,13 +17,13 @@ export class HallStones {
     draw(canvas.getContext('2d', { willReadFrequently: true })!);
     return canvas;
   }
-  // Pale, with a dark edge, and so seen on any floor; and its shadow.
+  // A plain grey stone, with a dark edge; and its shadow.
   private static pictured(): HTMLCanvasElement {
     return this.canvas([80, 40], on => {
-      HallFoes.stone(on, [20, 20], 10);
+      HallFoes.stone(on, [20, 20], 9);
       on.fillStyle = 'rgba(8, 8, 12, .5)';
       on.beginPath();
-      on.ellipse(60, 20, 11, 7, 0, 0, 7);
+      on.ellipse(60, 20, 10, 6, 0, 0, 7);
       on.fill();
     });
   }
@@ -42,14 +42,25 @@ export class HallStones {
       on.stroke();
     });
   }
-  static up({ gone }: Flying): number {
-    const { from, to } = HallStones.high;
-    return from + (to - from) * Math.min(1, gone / 8);
+  private stone(at: Point, up: number): Thing {
+    return { key: 'hall/stone', picture: this.grey, cut: [0, 0, 40, 40], shade: [40, 0, 40, 40], foot: [20, 20],
+      unit: 84, at, up, wide: 0.2 };
   }
-  things(stones: HallFlights): Thing[] {
-    return [...stones.all.values()].map(stone => ({ key: 'hall/stone', picture: this.stone, cut: [0, 0, 40, 40],
-      shade: [40, 0, 40, 40], foot: [20, 20], unit: 80, at: stone.at, up: HallStones.up(stone), wide: 0.2 }));
+  // All that is in the air, and all that has come down. lit: for a painter with lights, by which what flies is seen as
+  // it is, however dark the floor is.
+  things({ all, down }: HallFlights, you: { at: Point; facing: number }, lit: boolean): Thing[] {
+    const flies = [...all.values()].map(shot => shot.what === 'arrow' ? this.shafts.flies(shot)
+      : this.stone(shot.at, HallFlights.arc(shot).up));
+    return [...lit ? flies.map(t => ({ ...t, glows: true as const })) : flies,
+      ...down.map(d => d.what === 'arrow' ? this.shafts.left(d, you) : this.stone(...HallStones.rolls(d)))];
   }
+  // A stone hops once from where it fell, and rolls to rest; one that met somebody drops at their feet.
+  private static rolls({ at: [x, y], way, up, in: where, since }: Down): [Point, number] {
+    const part = Math.min(1, since / 420), far = where === 'floor' ? 0.7 * (1 - (1 - part) ** 2) : -0.35 * part;
+    const hop = where === 'floor' ? 0.22 * 4 * part * (1 - part) : up * (1 - part * part);
+    return [[x + way[0] * far, y + way[1] * far], hop];
+  }
+  aims(foes: HallRats, you: Point): Thing[] { return this.shafts.aims(foes.all, you); }
   // Where the clubs that are up shall fall, the plainer the sooner.
   tiles(foes: HallRats): Tile[] {
     return [...foes.all.values()].flatMap(({ raised, smote }): Tile[] => {
@@ -60,12 +71,9 @@ export class HallStones {
       return [{ key: 'hall/blow', picture: this.blow, part, at: [x - wide, y - wide, wide * 2, wide * 2] }];
     });
   }
-  // The same again over what hides the floor there.
-  over(flights: HallFlights, foes: HallRats, hides: (at: Point) => boolean): Tile[] {
-    const stones = [...flights.all.values()].filter(s => hides(s.at)).map((stone): Tile => ({ key: 'hall/stone/over',
-      picture: this.alone, part: 1, at: [stone.at[0] - 0.25, stone.at[1] - 0.25 - HallStones.up(stone), 0.5, 0.5] }));
-    return [...this.tiles(foes).filter(({ at: [x, y, wide, tall] }) => hides([x + wide / 2, y + tall / 2]))
-      .map(t => ({ ...t, part: t.part * 0.4 })), ...stones];
+  // The clubs again over what hides the floor there.
+  over(foes: HallRats, hides: (at: Point) => boolean): Tile[] {
+    return this.tiles(foes).filter(({ at: [x, y, wide, tall] }) => hides([x + wide / 2, y + tall / 2]))
+      .map(t => ({ ...t, part: t.part * 0.4 }));
   }
-  private readonly alone = HallStones.canvas([40, 40], on => { HallFoes.stone(on, [20, 20], 10); });
 }

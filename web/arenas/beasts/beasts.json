@@ -132,6 +132,10 @@
         "hide": [104, 82, 58], "under": [150, 128, 98], "bare": [142, 108, 88] } },
     "slinger": {
       "like": "kobold", "holds": "sling" },
+    "trapper": {
+      "like": "kobold", "holds": "bow" },
+    "archer": {
+      "like": "goblin", "holds": "bow", "shield": null },
     "ape": {
       "like": "ogre", "high": 118, "girth": 48, "deep": 38, "wide": 58, "hips": 34, "belly": 3, "arm": 72,
       "leg": 42, "limb": 1.9, "neck": 5, "head": 26, "snout": 0.24, "ear": 0, "stoop": 0.62, "holds": null,

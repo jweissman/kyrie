@@ -61,7 +61,7 @@ export class HallPage {
     this.hands = new HallHands({ box, square: this.square.bind(this), stands: this.stands.bind(this),
       uses: this.play.uses.bind(this.play), nearer: this.zoomed.bind(this), other: this.other.bind(this),
       tabs: this.tabs.bind(this) });
-    this.things = new HallCarried(rules, { stops: this.play.stops.bind(this.play), leaves });
+    this.things = new HallCarried(rules, { stops: this.play.stops.bind(this.play), leaves, sound: this.play.sound });
     this.words = new HallWords({ takes: this.play.takes.bind(this.play), begins: this.begins.bind(this),
       opens: this.opens.bind(this) });
     box.after(this.words.box, this.lights.line);
@@ -105,6 +105,7 @@ export class HallPage {
   escapes(): boolean { return this.things.holds || this.opens(); }
   private other(key: string): void {
     if (key === 'KeyI' || key === 'Tab') { this.opens(); }
+    if (key === 'KeyM') { this.play.sound.turned(); }
     if (this.things.open) { return; }
     if (key === 'KeyF') { this.frames.turned(); }
     if (key === 'KeyX') { void this.lights.turned(); }

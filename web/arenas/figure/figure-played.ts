@@ -66,7 +66,9 @@ export class FigurePlayed implements Crowd {
       return [calling, { looks: [look], played: new PersonPlayed(poses, stance) }] as const;
     });
     const all: Record<string, Omit<Worn, 'n'>> = { ...Object.fromEntries(people),
-      rat: { looks: [FigurePlayed.rat], played: new RatPoses(poses) }, ...this.beasts(mesh), ...this.met(mesh) };
+      // A rat, and a dire one.
+      rat: { looks: [FigurePlayed.rat, { ...FigurePlayed.rat, size: [1.6, 1.6] }], played: new RatPoses(poses) },
+      ...this.beasts(mesh), ...this.met(mesh) };
     let n = 0;
     return (this.wanted ?? Object.keys(all)).map(of => {
       const own = all[of]!, first = n;
@@ -75,7 +77,7 @@ export class FigurePlayed implements Crowd {
     });
   }
   // The beasts of the hall, each made in the same mesh as everybody else, and told of by its own name (Body.of).
-  private static readonly foes = ['ogre', 'kobold', 'slinger', 'goblin', 'skeleton', 'wolf',
+  private static readonly foes = ['ogre', 'kobold', 'slinger', 'trapper', 'archer', 'goblin', 'skeleton', 'wolf',
     'dead', 'gnoll'] as const;
   private beasts(mesh: Mesh): Record<string, Omit<Worn, 'n'>> {
     return Object.fromEntries(FigurePlayed.foes.filter(name => this.wanted?.includes(name) ?? true).map(name => {

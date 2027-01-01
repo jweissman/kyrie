@@ -65,17 +65,6 @@ export class ArenaRatFigure {
     this.round(on, ink, this.at(facing, 0.17, 0, 0.07), [0.1 * long + 0.01 + more, 0.07 + more, lean]);
     on.restore();
   }
-  static eyes(on: CanvasRenderingContext2D, [x, y]: Point, unit: number, { facing, shines }:
-  { facing: number; shines: number }): void {
-    if (!shines) { return; }
-    on.save();
-    on.translate(x, y);
-    on.scale(unit, unit);
-    for (const aside of [0.045, -0.045]) {
-      this.round(on, '#ffd98a', this.at(facing, 0.21, aside, 0.1), [0.014 + 0.02 * shines, 0.014 + 0.02 * shines, 0]);
-    }
-    on.restore();
-  }
   // No more than its line, pale with a dark edge, which is seen over anything.
   static line(on: CanvasRenderingContext2D, [x, y]: Point, unit: number, facing: number): void {
     on.save();
