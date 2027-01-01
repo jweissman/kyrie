@@ -2,7 +2,7 @@ import { mkdirSync } from 'node:fs';
 import { LooseThings, Overhead, PlanRelief, StructurePlan, type FloorPlan, type OverLayer, type Picture,
   type Structure } from 'kyr-cartographer';
 import { ArenaSheets } from '../../src/topology/arenas/arena-sheets';
-import { Arenas } from '../../src/topology/arenas/arenas';
+import { ArenaBook } from './arena-book';
 import { Mosaic } from './mosaic';
 import { Pictures } from './pictures';
 
@@ -26,7 +26,7 @@ export class TilePart {
   }
   static async of({ what, key, to }: Painted): Promise<TilePart> {
     return new TilePart(LooseThings.apart(what.endsWith('.json')
-      ? StructurePlan.of(await Bun.file(what).json() as Structure) : Arenas.laid(what, key).plan).floor, to);
+      ? StructurePlan.of(await Bun.file(what).json() as Structure) : ArenaBook.all.laid(what, key).plan).floor, to);
   }
   // Its tiles at the largest size are written; and itself at half of that, to be put together with the others. Nothing,
   // where there is nothing on it.

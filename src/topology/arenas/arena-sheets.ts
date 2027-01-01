@@ -1,5 +1,5 @@
 import { Fires, LooseThings, PlanChecks, PlanRelief, PlanStops, PlanWalked, PointedAt, Reach, Runs, StructurePlan,
-  StructureWalked, type FloorPlan, type Picture } from 'kyr-cartographer';
+  StructureWalked, type FloorPlan, type Picture, type Point } from 'kyr-cartographer';
 import type { Arena, ArenaSheet, Laid, Spawn } from './arena-types';
 
 // An arena as it is played in and painted: its grids and measures, found with nothing drawn; what is wrong with it as a
@@ -31,7 +31,10 @@ export class ArenaSheets {
     const plan = this.plan(arena), stops = this.stops(arena, plan), { start, spawns, record } = arena;
     const wrong = [...StructureWalked.wrong(record), ...PlanChecks.wrong(plan), ...PlanWalked.wrong(plan)];
     for (const across of [1, 2]) {
-      const reach = new Reach(stops, across), far = reach.from(start), lost = Reach.lost(reach.fits, far);
+      const reach = new Reach(stops, across), far = reach.from(start);
+      // No foe of two squares is looked for behind a door that is too narrow for it.
+      if (across > 1) { this.close(plan, reach.fits, stops); }
+      const lost = Reach.lost(reach.fits, far);
       if (lost) {
         const at = reach.fits.findIndex((fit, s) => fit === 1 && far[s] === -1), { wide, fine } = stops;
         wrong.push(`A body of ${across} cannot come to ${lost} points where it would stand, as at ${
@@ -45,6 +48,24 @@ export class ArenaSheets {
     if (spawns.length < 8) { wrong.push(`Foes have only ${spawns.length} ways in`); }
     if (new Set(spawns.map(s => s.facing)).size < 4) { wrong.push('Foes do not come from every side'); }
     return wrong;
+  }
+  // Takes from where a body of two squares fits every room that has no way to it so broad.
+  private static close({ rooms, ways, width }: FloorPlan, fits: Uint8Array, { wide, fine }: PlanStops): void {
+    for (const { id, squares } of rooms) {
+      const own = ways.filter(w => w.a === id || w.b === id);
+      if (!own.length || own.some(({ mouth = [] }) => mouth.every(leg => this.across(leg) >= 2))) { continue; }
+      for (const s of squares) {
+        for (let j = 0; j < fine; j++) {
+          const from = (Math.floor(s / width) * fine + j) * wide + s % width * fine;
+          fits.fill(0, from, from + fine);
+        }
+      }
+    }
+  }
+  // How broad a stretch of a way is, which is the less of how far it goes along and down.
+  private static across(leg: readonly Point[]): number {
+    const [xs, ys] = [0, 1].map(i => leg.map(p => p[i]!).sort((a, b) => a - b)) as [number[], number[]];
+    return Math.min(xs.at(-1)! - xs[0]!, ys.at(-1)! - ys[0]!);
   }
   // unit: how many points to a square. part: so much of it, in whole squares of the plan.
   static picture(arena: Arena, unit: number, part?: Picture['box']): Picture {

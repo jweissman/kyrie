@@ -1,7 +1,9 @@
 import { describe, expect, it } from 'bun:test';
-import { LooseThings, PlanStops, Reach, Runs, type Point } from 'kyr-cartographer';
+import { LooseThings, PlanGlass, PlanStops, Reach, Runs, type Box, type FloorPlan, type Point } from 'kyr-cartographer';
 import { ArenaSheets } from '../src/topology/arenas/arena-sheets';
+import { ArenaBook } from '../scripts/arenas/arena-book';
 import { Arenas } from '../src/topology/arenas/arenas';
+import { HallOfTheTree } from '../src/topology/arenas/hall-of-the-tree';
 
 // The places the survival game is fought in (OR-14116): nothing is painted here, and all that whoever plays in one is
 // told is asked of the grids it is told by.
@@ -9,7 +11,7 @@ describe.each([...Arenas.kinds])('the arena %s', kind => {
   const keys = ['one', 'two', 'three'];
   it('is some eighty squares or more across, and every ground of it that would hold a body can be come to', () => {
     for (const key of keys) {
-      const arena = Arenas.of(kind, key), sheet = ArenaSheets.of(arena);
+      const arena = ArenaBook.all.of(kind, key), sheet = ArenaSheets.of(arena);
       expect([key, ArenaSheets.wrong(arena)]).toEqual([key, []]);
       expect([sheet.wide >= 80, sheet.spawns.length >= 8]).toEqual([true, true]);
       expect(sheet.spawns.filter(s => s.wide).length * 2).toBeGreaterThanOrEqual(sheet.spawns.length);
@@ -20,19 +22,19 @@ describe.each([...Arenas.kinds])('the arena %s', kind => {
     }
   }, 20000);
   it('is the same for the same key, and is laid out in less than a second for every ten thousand squares', () => {
-    const from = performance.now(), sheet = ArenaSheets.of(Arenas.of(kind, 'one')), took = performance.now() - from;
+    const from = performance.now(), sheet = ArenaSheets.of(ArenaBook.all.of(kind, 'one')), took = performance.now() - from;
     expect(took).toBeLessThan(1000 * Math.max(1, sheet.wide * sheet.tall / 10000));
-    expect(ArenaSheets.of(Arenas.of(kind, 'one'))).toEqual(sheet);
-    expect(new Set(keys.map(key => JSON.stringify(Arenas.of(kind, key).record))).size).toBeGreaterThan(1);
+    expect(ArenaSheets.of(ArenaBook.all.of(kind, 'one'))).toEqual(sheet);
+    expect(new Set(keys.map(key => JSON.stringify(ArenaBook.all.of(kind, key).record))).size).toBeGreaterThan(1);
   });
   it('says in a line what it asks of whoever fights there', () => {
-    const { asks, name } = Arenas.of(kind, 'one');
+    const { asks, name } = ArenaBook.all.of(kind, 'one');
     expect([asks.length > 20 && asks.length < 160, name.length > 0]).toEqual([true, true]);
   });
 });
 // Each way that leads anywhere, and the one it leads to.
 describe('the ways of the arenas', () => {
-  const laid = [...Arenas.kinds, 'under-the-hall'].map(kind => ArenaSheets.sheet(Arenas.laid(kind, 'one')));
+  const laid = [...Arenas.kinds, 'under-the-hall'].map(kind => ArenaSheets.sheet(ArenaBook.all.laid(kind, 'one')));
   const by = new Map(laid.map(({ kind, spawns }) => [kind, new Map(spawns.map(s => [s.id, s]))]));
   it('lead to one another and back, and none that is barred leads anywhere', () => {
     for (const { kind, spawns } of laid) {
@@ -53,8 +55,8 @@ describe('the ways of the arenas', () => {
   });
 });
 describe('the hall of the tree', () => {
-  const sheet = ArenaSheets.of(Arenas.of('hall-of-the-tree', 'one'));
-  const { crystals = [], water = [], start, wide, fine } = sheet;
+  const laid = ArenaBook.all.laid('hall-of-the-tree', 'one'), { plan } = laid, sheet = ArenaSheets.sheet(laid);
+  const { crystals = [], water = [], comes = [], start, wide, fine, from: [ox, oy] = [0, 0] } = sheet;
   const stopped = Runs.laid(sheet.step, wide * sheet.tall * fine ** 2);
   const at = ([x, y]: Point): number => stopped[Math.floor(y * fine) * wide * fine + Math.floor(x * fine)]!;
   it('has a stone for each class about where one starts, solid, and with room to stand before it', () => {
@@ -67,9 +69,11 @@ describe('the hall of the tree', () => {
       expect(sheet.pointed.some(p => p.name === c.name)).toBe(true);
     }
   });
+  // A place of it as the hall itself tells it, whatever has been built on to that since.
+  const own = ([x, y]: Point): Point => [x + ox, y + oy];
   it('has a pool that is gone into over its rim, and tells of its fires', () => {
-    expect(water.map(w => [w.name, at([234, 50]), at([225, 50])])).toEqual([['hall/moon_pool', 0, 0]]);
-    expect(water[0]!.seen.every(([x, y]) => Math.hypot(x - 234, y - 50) < 8.7)).toBe(true);
+    expect(water.map(w => [w.name, at(own([234, 50])), at(own([225, 50]))])).toEqual([['hall/moon_pool', 0, 0]]);
+    expect(water[0]!.seen.every(([x, y]) => Math.hypot(x - 234 - ox, y - 50 - oy) < 8.7)).toBe(true);
     expect(sheet.fires.length).toBe(32);
   });
   it('outlines its great things as they stand, and not by the ground they take', () => {
@@ -85,17 +89,37 @@ describe('the hall of the tree', () => {
     const { phases = [] } = sheet;
     expect(phases.map(p => p.nth)).toEqual(Array.from({ length: 12 }, (_, i) => i));
     expect([phases[0]!.at, phases[3]!.at, phases[6]!.at, phases[9]!.at])
-      .toEqual([[234, 38], [246, 50], [234, 62], [222, 50]]);
+      .toEqual([own([234, 38]), own([246, 50]), own([234, 62]), own([222, 50])]);
     for (const { at: [x, y], reach } of phases) {
       for (const [dx, dy] of [[0, 0], [1, 0], [-1, 0], [0, 1], [0, -1]] as const) {
         expect(at([x + dx * reach * 0.9, y + dy * reach * 0.9])).toBe(0);
       }
     }
   });
+  // One ground, and no page between: the altar is walked to from the star.
+  it('has a chapel behind the throne by a low door, whose altar wakes the cleric and lights a lamp', () => {
+    const grid = PlanStops.of(LooseThings.apart(plan).floor), to = comes.map(c => c.at);
+    const come = [1, 2].map(across => {
+      const reach = new Reach(grid, across);
+      return reach.from(start.at)[reach.point(to[0]!)]! > 0;
+    });
+    expect(comes.map(c => [c.name, c.wakes, c.fire?.name]))
+      .toEqual([['chapel/highaltar', 'cleric', 'chapel/highaltar/lamp']]);
+    expect(come).toEqual([true, false]);
+    expect(PlanGlass.of(plan).map(w => [w.room, w.side, w.openings.length])).toEqual([['chapel', 3, 3]]);
+  });
+  it('is the hall that it was before that was built on to it, to the last point of its stone', () => {
+    const alone = ArenaSheets.plan(HallOfTheTree.alone('one', ArenaBook.props));
+    for (const [x, y] of [[24, 14], [150, 44]] as const) {
+      const [was, is] = [[alone, [x, y, 9, 8]], [plan, [x + ox, y + oy, 9, 8]]].map(([of, part]) =>
+        ArenaSheets.relief(of as FloorPlan, 12, { part: part as Box }).picture().rgba);
+      expect([x, Buffer.compare(was!, is!)]).toEqual([x, 0]);
+    }
+  }, 20000);
 });
 describe('a floor under the hall', () => {
   it('is another at every depth, goes down from each, and has no room that cannot be come to', () => {
-    const floors = [1, 2, 3].map(deep => Arenas.laid(`under-the-hall${deep > 1 ? `-${deep}` : ''}`, 'one'));
+    const floors = [1, 2, 3].map(deep => ArenaBook.all.laid(`under-the-hall${deep > 1 ? `-${deep}` : ''}`, 'one'));
     for (const [i, { plan, start, spawns }] of floors.entries()) {
       const reach = new Reach(PlanStops.of(LooseThings.apart(plan).floor), 1), far = reach.from(start);
       const { width } = plan;

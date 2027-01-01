@@ -1,3 +1,4 @@
+import type { PropPatterns } from 'kyr-cartographer';
 import { ArenaSheets } from './arena-sheets';
 import type { Arena, Laid } from './arena-types';
 import { DrownedWheel } from './drowned-wheel';
@@ -7,18 +8,20 @@ import { StandingStones } from './standing-stones';
 import { UnderTheHall } from './under-the-hall';
 
 // Every place there is to fight in, by its kind: each is laid out from a key, and another key gives another of it.
+// props: the patterns of the great things that stand in them, which whoever asks for one hands in.
 export class Arenas {
-  private static readonly by: Readonly<Record<string, { of(key: string): Arena }>> = { 'great-hall': GreatHall,
+  private static readonly by: Readonly<Record<string, { of(key: string, props: PropPatterns): Arena }>> = { 'great-hall': GreatHall,
     'drowned-wheel': DrownedWheel, 'standing-stones': StandingStones, 'hall-of-the-tree': HallOfTheTree };
   // Those that are arenas from one end to the other; the floors under the hall are besides (UnderTheHall).
   static readonly kinds: readonly string[] = Object.keys(this.by);
-  static of(kind: string, key: string): Arena {
-    const one = Object.hasOwn(this.by, kind) ? this.by[kind] : undefined;
-    if (!one) { throw new Error(`There is no arena called ${kind}: there are ${this.kinds.join(', ')}`); }
-    return one.of(key);
+  constructor(private readonly props: PropPatterns) {}
+  of(kind: string, key: string): Arena {
+    const one = Object.hasOwn(Arenas.by, kind) ? Arenas.by[kind] : undefined;
+    if (!one) { throw new Error(`There is no arena called ${kind}: there are ${Arenas.kinds.join(', ')}`); }
+    return one.of(key, this.props);
   }
   // Any of them with its floor laid, and any floor under the hall, by what that is called (UnderTheHall.named).
-  static laid(kind: string, key: string): Laid {
+  laid(kind: string, key: string): Laid {
     const deep = UnderTheHall.deep(kind);
     return deep ? UnderTheHall.laid(key, deep) : ArenaSheets.laid(this.of(kind, key));
   }

@@ -3,7 +3,7 @@ import { mkdtemp, rm } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { ArenasKept } from '../scripts/arenas/kept';
-import { Arenas } from '../src/topology/arenas/arenas';
+import { ArenaBook } from '../scripts/arenas/arena-book';
 
 // The arenas the title's sword opens are drawn as the site is built (OR-14119), and drawn again only when what they are
 // drawn from changes.
@@ -26,6 +26,6 @@ describe('the arenas kept for the site', () => {
   });
   test('are arenas that there are', () => {
     const { shown } = ArenasKept;
-    expect(shown.map(({ kind, key }) => Arenas.of(kind, key).kind)).toEqual(shown.map(s => s.kind));
+    expect(shown.map(({ kind, key }) => ArenaBook.all.of(kind, key).kind)).toEqual(shown.map(s => s.kind));
   });
 });

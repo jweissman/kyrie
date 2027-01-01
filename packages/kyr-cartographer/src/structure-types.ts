@@ -1,4 +1,5 @@
 import type { Prop } from './prop-patterns';
+import type { StoryName } from './relief/glass/story';
 import type { GreatTree } from './tree/tree-grown';
 import type { Box, FixtureKind, Made, Point, RoomUse, Side, WayKind } from './plan-types';
 
@@ -21,6 +22,9 @@ export interface Structure {
   // How many squares across and down; and, where they are not the drawing's own, how high its walls stand, how thick
   // they are, and how far its foot goes down.
   size: Point; wall?: number; thick?: number; foot?: number;
+  // Where the corner that everything in it was first told from now is, when something is built on to the north or the
+  // west of it: its stone lies as it lay.
+  from?: Point;
   // How high the piers in its rooms stand, where that is not as high as its walls.
   piers?: number;
   // Each of those is one great stone as it was found, and not built up in courses.
@@ -53,6 +57,8 @@ export interface StructureRoom {
   // Where it has no floor, and no wall about that: the land is seen there, lower than it is, and a bolt goes over.
   wells?: readonly (readonly Point[])[];
   finish?: StructureFinish;
+  // Of a room of fair stone that has one window and no more, in the middle of the wall at its head: the story in that.
+  window?: StoryName;
 }
 export interface StructureWay {
   id: string; name: string;
@@ -84,7 +90,7 @@ export interface StructureMark {
 // What only a building kept as a record has standing in it or about it: what grows; what a house has, and what a
 // workshop; and what is a sight in itself.
 export type StructureThing = FixtureKind | 'worktable' | 'inlay' | 'effigy' | 'canopy' | 'instrument' | 'shrinework' | 'find'
-  | 'pew'
+  | 'pew' | 'highaltar' | 'kneeler' | 'graveslab'
   | 'tree' | 'cypress' | 'plant' | 'fir' | 'palm' | 'blossom' | 'willow' | 'oldtree'
   | 'hedge' | 'flowers' | 'lily' | 'koi' | 'rock' | 'fountain'
   | 'piano' | 'billiard' | 'sofa' | 'greatbed' | 'books' | 'candles' | 'lantern' | 'panel' | 'console' | 'tank'

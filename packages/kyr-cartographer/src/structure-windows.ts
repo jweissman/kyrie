@@ -1,5 +1,6 @@
 import { Ground } from './ground';
 import type { PlanWindow, Point, Side } from './plan-types';
+import type { StoryName } from './relief/glass/story';
 import { PlanWalls } from './plan-walls';
 import type { Structure, StructureRoom, StructureThing } from './structure-types';
 
@@ -27,6 +28,7 @@ export class StructureWindows {
     return here.filter(r => house ? !this.dark.includes(r.use ?? r.was) : r.finish === 'fair').flatMap(room => {
       const fair = room.finish === 'fair';
       const { id, outline } = room, tall = fixtures.filter(f => f.room === id && this.tall.includes(f.kind));
+      if (fair && room.window) { return [this.only(room, room.window)]; }
       return outline.flatMap((a, i) => {
         const b = outline[(i + 1) % outline.length]!, long = Math.hypot(b[0] - a[0], b[1] - a[1]);
         const great = fair && long >= 8;
@@ -46,6 +48,11 @@ export class StructureWindows {
             !here.some(r => PlanWalls.holds(r.outline, x, y)))));
       });
     });
+  }
+  private static only({ id, outline }: StructureRoom, shows: StoryName): PlanWindow {
+    const top = outline.reduce((least, [, y]) => Math.min(least, y), Infinity);
+    const xs = outline.filter(([, y]) => y === top).map(([x]) => x).sort((a, b) => a - b);
+    return { room: id, at: [(xs[0]! + xs.at(-1)!) / 2, top], side: 3, wide: 2.55, stained: true, tracery: 'lancets', shows };
   }
   // Which side of a room a straight wall of it is on.
   private static side(outline: readonly Point[], a: Point, b: Point): Side | undefined {

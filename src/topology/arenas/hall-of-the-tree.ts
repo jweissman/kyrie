@@ -1,7 +1,8 @@
-import type { Point } from 'kyr-cartographer';
+import type { Point, PropPatterns } from 'kyr-cartographer';
 import { ArenaDraft } from './arena-draft';
-import { ArenaProps } from './arena-props';
 import type { Arena } from './arena-types';
+import { ArenaWings } from './arena-wings';
+import { KingsChapel } from './kings-chapel';
 import { Walling, type Recess } from './walling';
 
 type Box = readonly [x: number, y: number, w: number, h: number];
@@ -14,7 +15,11 @@ export class HallOfTheTree {
   private static readonly size: Point = [296, 100];
   private static readonly middles = [62, 148, 234] as const;
   private static readonly deep = 50;
-  static of(key: string): Arena {
+  // The hall with all that is built on to it, one ground.
+  static of(key: string, props: PropPatterns): Arena {
+    return ArenaWings.joined(this.alone(key, props), [KingsChapel.behind([148, 1.5], 'hall')]);
+  }
+  static alone(key: string, props: PropPatterns): Arena {
     const d = new ArenaDraft(key, this.size), { round, cut } = ArenaDraft, { deep } = this;
     d.room('hall', this.walls());
     // About each floor a ring of great pillars, parted wide where the floors look on one another.
@@ -29,12 +34,12 @@ export class HallOfTheTree {
     this.ruin(d, [Math.floor(this.along(fx)), fy]);
     for (const x of this.middles) { this.floor(d, x); }
     this.star(d, [62, deep]); this.moon(d, [234, deep]); this.aisles(d);
-    this.fires(d); this.kings(d); this.wonders(d); this.goods(d); this.gates(d); this.crystals(d);
-    return d.done({ kind: 'hall-of-the-tree', name: 'The hall of the tree', start: [62, 50],
+    this.fires(d); this.kings(d); this.wonders(d, props); this.goods(d); this.gates(d); this.crystals(d);
+    return ArenaWings.joined(d.done({ kind: 'hall-of-the-tree', name: 'The hall of the tree', start: [62, 50],
       asks: 'Three floors in a row with a tree between: whoever holds an end sees the whole '
         + 'length, so cross by way of the roots.' },
     { theme: 'dusk', land: 'under', wall: 1.9, thick: 0.6, foot: 1.6,
-      trees: [{ key: `hall ${key}`, at: [148, deep], trunk: 9, crown: [58, 48] }] });
+      trees: [{ key: `hall ${key}`, at: [148, deep], trunk: 9, crown: [58, 48] }] }), []);
   }
   private static along(i: number): number { return 22 + i * 12; }
   // Six across and four down, the two middle ones of each side standing well apart.
@@ -159,20 +164,19 @@ export class HallOfTheTree {
   }
   // The high seat; kings that lie in the small chapels; and those that stand on either hand of each passage.
   private static kings(d: ArenaDraft): void {
-    d.thing('greatthrone', [146, 2], { size: [4, 3] });
+    d.thing('greatthrone', [146, 3], { size: [4, 3] });
     for (const x of [35, 89, 113, 183, 207, 261]) { d.thing('tomb', [x - 1, 91], { size: [2, 1] }); }
     for (const x of [35, 113, 183, 261]) { d.thing('statue', [x - 1, 8]); d.thing('statue', [x, 8]); }
   }
   // One great thing in every recess that is not the high seat's, each in the middle of the floor or of the length that
   // it looks down: a winged victory over the star and the heavens' own engine over the moon, a font and a bell across
   // from them, a king on his seat at the one end and a gate that goes nowhere at the other. Sentinels by the passages.
-  private static wonders(d: ArenaDraft): void {
-    const { of } = ArenaProps;
-    d.prop('effigy', of('winged-victory'), [59, 5.45, 6, 6]).prop('instrument', of('great-orrery'), [231, 5.45, 6, 6]);
-    d.prop('shrinework', of('sun-font'), [61, 91, 2, 2]).prop('shrinework', of('hanging-bell'), [233, 91, 2, 2]);
-    d.prop('effigy', of('seated-colossus'), [3.35, 47, 6, 6]).prop('effigy', of('gate-of-giants'), [286.65, 47, 6, 6]);
+  private static wonders(d: ArenaDraft, props: PropPatterns): void {
+    d.prop('effigy', props.of('winged-victory'), [59, 5.45, 6, 6]).prop('instrument', props.of('great-orrery'), [231, 5.45, 6, 6]);
+    d.prop('shrinework', props.of('sun-font'), [61, 91, 2, 2]).prop('shrinework', props.of('hanging-bell'), [233, 91, 2, 2]);
+    d.prop('effigy', props.of('seated-colossus'), [3.35, 47, 6, 6]).prop('effigy', props.of('gate-of-giants'), [286.65, 47, 6, 6]);
     for (const x of [97, 110, 183, 196]) {
-      for (const y of [37, 60]) { d.prop('effigy', of('sentinel'), [x, y, 3, 3]); }
+      for (const y of [37, 60]) { d.prop('effigy', props.of('sentinel'), [x, y, 3, 3]); }
     }
   }
   // Benches in the aisles; stores by the ways in; tables where some have eaten, at the foot of the sun's floor and of
