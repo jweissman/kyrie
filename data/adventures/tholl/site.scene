@@ -1,0 +1,29 @@
+---
+id: tholl
+title: The Face on the Tholl
+description: Undley is cutting its Warden's face forty feet high in the cliff over the north gate. She is ninety-one and dying, the mason is blind, and the face the town has ordered is not the one she has.
+---
+SITUATION road-scene at road
+*The road comes down off the moor through a gap in a pale cliff. Where it narrows there is a gate, and over the gate the cliff goes up bare and wet-looking and very high. Half-way up it a scaffold of new timber clings to the stone, and on the stone, in red ochre, someone has drawn an oval the size of a barn.*
+---
+SITUATION square-scene at square
+[id square_scene] [unless cutDone] *Undley's square is paved with quarry offcuts, and the dust of the stone is on everything, doors and dogs included. Carts stand loaded with cut blocks and nobody is in a hurry to move them. Every face in the square turns up, sometimes, to the red oval on the cliff.*
+[id square_cut] [if cutDone] *Undley's square is empty. Everyone has gone up to the wall to look.*
+---
+SITUATION chisel-scene at chisel
+*The Chisel is a long low taproom with a bench of pale stone along one wall, polished by four generations of quarrymen. Chalked on the beam over the bar are the names of the dead of the Fall, thirty-one of them, with a tally of days since.*
+---
+SITUATION yard-scene at yard
+*A mason's yard, open to the sky: blocks in the rough, blocks in the smooth, a great bench with its vice, and a wall of whitewash on which someone has been drawing with charcoal. A clay head the size of a loaf sits under a wet cloth on a trestle.*
+---
+SITUATION chamber-scene at chamber
+*A bare whitewashed room with a north window open to let the air in. A narrow bed, a chair drawn up to it, a wash-stand. On the wall a sword that has not been taken down for a long time, and beside the bed a dish of dried plums nobody has eaten.*
+---
+SITUATION wall-scene at gate_wall
+[id wall_scene] *The gate wall runs from the cliff to the cliff, twenty feet of quarried stone with a walk along the top. North of it the road goes out onto the moor, and a long way out on the moor there are fires: a hundred and some, in rows, of the kind that are lit by someone with a great many people to feed.*
+---
+SITUATION stair-scene at stair
+*The Aenean stair goes up the Tholl in zigzags, cut eleven hundred years ago for somebody's legions. At every turning there is a niche, and in every niche a carved head, twelve of them, each twice the size of a man. Every one has been struck off at the face. Only their mouths are left: twelve closed mouths, slightly smiling, under the flat scars of the hammer.*
+---
+SITUATION scaffold-scene at scaffold
+*The scaffold is a timber platform forty feet above the road, and the cliff in front of it is the canvas: a great pale slope of stone, sound and fine-grained, with the ochre oval drawn on it and a few lines of chalk. From here the moor is spread out below to the horizon, fires and all.*

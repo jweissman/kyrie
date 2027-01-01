@@ -1,0 +1,41 @@
+Module tholl "The Face on the Tholl" {
+  Ending e_unfinished "The Oval" when dameGone(party)
+    "The Warden is buried in her boots under the cliff. Nothing is cut on the Tholl but the red oval, which the rain takes down in the first winter. Aldith Fendler goes back to her yard and does not touch a chisel again. The Reeve has the gate painted."
+    also when tamCome(party) "Tam Birkett stands at the grave with his back straight, and nobody notices that he is crying, because nobody is looking."
+    also when orrowSat(party) "On the moor road the Ash's lieutenant asks her clerk to leave a margin in the report, and then has nothing to put in it.".
+  Ending e_speaking "The Warden, About to Speak" when cutSpeaking(party)
+    "When the scaffold comes down the face looks north, and its lips are parted. The whole of Undley stands in the square and cannot decide whether it is being told something or is about to be. The Warden hears the chisel stop from her bed. She asks the time, is told, and says that is a good time. Aldith Fendler goes up to the mouth and puts her hand in it, and finds that it goes back into the rock a yard and a half, where she cut it for the wind. At dusk, when the boy calls the watch from the wall, the whole cliff says it after him, very low."
+    also when reeveYielded(party) "The Reeve stands under it with his hat in his hand until dark. His son, coming off the wall at dawn, finds him there."
+    also when orrowSat(party) "Sabine Orrow writes the price column blank and, in the margin, one word: speaking."
+    also when envoyHere(party) "The Ash does not march on the pass that spring. Its report says the face cannot be priced, and appears to be about to give an order.".
+  Ending e_afraid "The Warden, Afraid" when cutAfraid(party)
+    "It is a listening face, and the town dislikes it for a week. The carters, who have never seen her look like this, take their hats off going under it. It looks at the road as a woman looks at a road she has watched all her life, and knows exactly what might come down it. The Warden dies with the window open and does not say which face she would have had."
+    also when reeveYielded(party) "Tib Lorn stands under it at the night change and calls the hour up to it as to a person. 'All quiet,' he says, and waits, and this time he is not alone."
+    also when orrowSat(party) "Sabine Orrow writes in the margin: she was afraid, and she stood. The Ash's clerk sends the page back for correction. She does not correct it."
+    also when envoyHere(party) "The Ash had expected a number, and is given a face it has no column for.".
+  Ending e_tender "The Warden Who Loved" when cutTender(party)
+    "The face looks down, not at the road but at the town, with an expression nobody in Undley has seen on her and every one of them knows at once. Old men take their caps off in the square. The Warden hears the chisel stop and asks for Tam Birkett, and he is there. She dies before morning, holding his sleeve."
+    also when tamCome(party) "Tam Birkett whistles the Miller's Boy on the way down from the wake, and goes up a tone in the middle."
+    also when orrowSat(party) "Sabine Orrow does not write soft. She writes loved, and the Ash marks nothing for the spring."
+    also when envoyHere(party) "Without one to read it for her, the Ash reads it as soft, and marks the pass for the spring.".
+  Ending e_amused "The Laughing Warden" when cutAmused(party)
+    "Forty feet of the Warden, about to laugh, over the north gate, and a carter's wife laughing up at her from the road. The Reeve is appalled for three days, and then is seen standing under it when he thinks he is not observed. The Warden asks to be told what the face looks like, and Nat Fendler tells her, doing the face."
+    also when natCome(party) "Nat Fendler is never afterwards asked to do anyone's voice, and does everyone's, and the Reeve's best."
+    also when orrowSat(party) "Sabine Orrow laughs aloud on the moor road, alone, and is not reported."
+    also when envoyHere(party) "The Ash has never met a gate that looked as if it had heard a good joke at its expense, and enters it as unreliable.".
+  Ending e_mouthless "The Face With No Mouth" when cutMouthless(party)
+    "The scaffold is hauled down on the Reeve's word, and what is left on the cliff is the Warden to the lip: brow and eyes and cheek, and where the mouth should be, plain pale stone. The Reeve says it is unfinished and will be done in the spring. It is not done in the spring. The town calls her the Warden Holding Her Tongue and grows fond of it. The last thing the Warden asks is whether it was cut."
+    also when orrowSat(party) "Sabine Orrow reads the blank and writes in the margin: she had something to say."
+    also when envoyHere(party) "The Ash reads a woman with nothing to say, and reports that the Gate has gone quiet.".
+  Ending e_stern "The Warden's Face" when cutStern(party)
+    "The face is the Reeve's, and it is very fine. The carters look up at it, take it for the Gate, and argue no toll. Aldith Fendler does not sign it. The Warden dies with the window open, and nobody asks her what she thinks."
+    also when tamCome(party) "Tam Birkett does not look up at it. He holds that it is not her."
+    also when orrowSat(party) "Sabine Orrow is the one person on the road who knows it is a lie. She writes a price anyway, and in the margin: not her."
+    also when envoyHere(party) "It is the fortieth of its kind that the Ash has seen, and the Ash names a price.".
+  Milestone m_nat "had the Warden laughed at the Reeve" worth 40 when amusedGot(party).
+  Milestone m_tam "brought the Warden's old sergeant to her bed" worth 40 when tenderGot(party).
+  Milestone m_wall "stood the Warden on the wall at dusk" worth 60 when afraidGot(party).
+  Milestone m_reeve "turned the Reeve from the rope" worth 50 when reeveYielded(party).
+  Milestone m_orrow "sat the Ash's lieutenant by the Warden" worth 50 when orrowSat(party).
+  Milestone m_clay "had the Warden move the mouth" worth 80 when ownGot(party).
+}

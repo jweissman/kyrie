@@ -1,0 +1,37 @@
+---
+id: tholl
+title: The Face on the Tholl
+---
+SITUATION begin-cut with aldith
+> [id take_scaffold] [unless cutDone] [unless dameAtWall] [if at(aldith, chamber)] [when (day(clock) < 3 or hour(clock) < 15) and not dameGone(party)] Ask Aldith to begin the cut
+*Aldith stands, and takes her stick from the corner, and stops at the bed. The Warden does not open her eyes. 'Go on,' she says. 'I can hear the quarry from here. I shall hear it when you start.' Aldith is led up the Aenean stair by her own wrist on your arm, past the twelve struck faces, one hand trailing the wall. On every landing she stops and touches a mouth.*
+(2 hours) (Retract at(aldith, chamber).) (aldith to scaffold) (party to scaffold)
+---
+SITUATION cut-faces with aldith
+> [id cut_stern] [unless cutDone] [if sternGot] [when at(aldith, scaffold) and not dameGone(party)] Have Aldith cut the Warden's face, as the Reeve wants it
+*Aldith works for six hours without a word, and the face comes out of the cliff as it has been known for sixty years: the brow, the level eyes, the closed mouth. From the road it is very fine. From the scaffold it is a gate with a woman's name on it.*
+(6 hours) (cutDone) (cutStern)
+> [id cut_amused] [unless cutDone] [if amusedGot] [if reeveYielded] [when at(aldith, scaffold) and not dameGone(party)] Have Aldith cut the laughing face
+*Aldith works for six hours, and at the end of the fourth, Nat, who has been carrying water, stops on the ladder to look. The cheek has come up under her chisel, the eyes have gone narrow, and the mouth is on the edge of something. It is a face that has just been told the Reeve's walk.*
+(6 hours) (cutDone) (cutAmused)
+> [id cut_tender] [unless cutDone] [if tenderGot] [if reeveYielded] [when at(aldith, scaffold) and not dameGone(party)] Have Aldith cut the face that loved
+*Aldith works for six hours, and the head comes out of the stone bent a little, the eyes lowered toward the town as if someone were coming up the street whistling. It does not look at the road. It looks at Undley.*
+(6 hours) (cutDone) (cutTender)
+> [id cut_afraid] [unless cutDone] [if afraidGot] [if reeveYielded] [when at(aldith, scaffold) and not dameGone(party)] Have Aldith cut the face that was afraid and stood
+*Aldith works for six hours, and the face that comes out of the cliff is a woman listening. The jaw is set and the eyes are level, exactly as they are in the stern one, and yet nothing else is the same. Under the set of it something has been let in.*
+(6 hours) (cutDone) (cutAfraid)
+> [id cut_speaking] [unless cutDone] [if ownGot] [if reeveYielded] [when at(aldith, scaffold) and not dameGone(party)] Have Aldith cut the face that is about to speak
+*Aldith works for six hours, and then, because the mouth is the thing, for two more. It comes out of the stone slowly: the brow of the stern one, the lines of the laughing one, the tilt of the one that loved, and under all three the listening. Last of all she cuts the lips apart, a hair, on the front of a word. Nat, on the ladder, says nothing at all, and nearly drops the bucket.*
+(8 hours) (cutDone) (cutSpeaking)
+> [id cut_blocked_a] [unless cutDone] [if amusedGot] [unless reeveYielded] [when at(aldith, scaffold) and not dameGone(party)] [grave: The Reeve's men are at the rope. Whatever Aldith cuts that is not the stern face, they will haul the scaffold down before the mouth is done.] Have Aldith cut the laughing face, with the Reeve's men at the rope
+*Aldith works. At the end of the fifth hour the scaffold lurches under them, and a voice below calls up that it is the Reeve's order. Aldith puts her chisel down very carefully in the notch it was made for. She has the cheeks and the eyes. She does not have the mouth.*
+(6 hours) (cutDone) (cutMouthless)
+> [id cut_blocked_b] [unless cutDone] [if tenderGot] [unless reeveYielded] [when at(aldith, scaffold) and not dameGone(party)] [grave: The Reeve's men are at the rope. Whatever Aldith cuts that is not the stern face, they will haul the scaffold down before the mouth is done.] Have Aldith cut the face that loved, with the Reeve's men at the rope
+*Aldith works. At the end of the fifth hour the scaffold lurches under them, and a voice below calls up that it is the Reeve's order. Aldith puts her chisel down very carefully in the notch it was made for. She has the brow and the lowered eyes. She does not have the mouth.*
+(6 hours) (cutDone) (cutMouthless)
+> [id cut_blocked_c] [unless cutDone] [if afraidGot] [unless reeveYielded] [when at(aldith, scaffold) and not dameGone(party)] [grave: The Reeve's men are at the rope. Whatever Aldith cuts that is not the stern face, they will haul the scaffold down before the mouth is done.] Have Aldith cut the face that was afraid, with the Reeve's men at the rope
+*Aldith works. At the end of the fifth hour the scaffold lurches under them, and a voice below calls up that it is the Reeve's order. Aldith puts her chisel down very carefully in the notch it was made for. She has the set jaw and the listening eyes. She does not have the mouth.*
+(6 hours) (cutDone) (cutMouthless)
+> [id cut_blocked_d] [unless cutDone] [if ownGot] [unless reeveYielded] [when at(aldith, scaffold) and not dameGone(party)] [grave: The Reeve's men are at the rope. Whatever Aldith cuts that is not the stern face, they will haul the scaffold down before the mouth is done.] Have Aldith cut the face that is about to speak, with the Reeve's men at the rope
+*Aldith works. At the end of the fifth hour the scaffold lurches under them, and a voice below calls up that it is the Reeve's order. Aldith puts her chisel down very carefully in the notch it was made for. She has everything but the mouth, and the mouth was the thing.*
+(6 hours) (cutDone) (cutMouthless)

@@ -1,0 +1,32 @@
+Module tholl "The Face on the Tholl" {
+  Place moor "the moor road" is room within tholl outdoors.
+  Measure restUntil(group).
+  Relation sternGot(group). Relation amusedGot(group). Relation tenderGot(group). Relation afraidGot(group). Relation ownGot(group).
+  Relation clayMade(group). Relation dameAsksNat(group). Relation natCome(group). Relation dameAsksTam(group). Relation tamCome(group).
+  Relation reeveInvited(group). Relation reeveYielded(group). Relation envoyHere(group).
+  Relation cutDone(group). Relation cutStern(group). Relation cutAmused(group). Relation cutTender(group). Relation cutAfraid(group).
+  Relation cutSpeaking(group). Relation cutMouthless(group). Relation dameGone(group). Relation dameAtWall(group). Relation dameAsksOrrow(group). Relation orrowCome(group). Relation orrowSat(group).
+  Discovery aldith_problem "Aldith Fendler will not begin the cut. The Warden gives her hands the face she gives the Reeve, and she says that is a gate.".
+  Discovery reeve_wants "The Reeve wants the stern face, forty feet of it, as the carters have always known it. He will have his men at the scaffold rope if the cliff shows any other.".
+  Discovery emperors_known "The Aenean emperors on the stair had their faces struck off by Undley, the year the empire fell. They looked at the road and never once at the town. The mouths were left.".
+  Discovery nat_draws "Nat Fendler can draw everyone in Undley. He cannot draw the Warden: every time it comes out the Reeve with a sword.".
+  Discovery nat_voices "Nat Fendler can do any voice in Undley, and does the Reeve best. He has done the Warden once, in the yard, with her window open.".
+  Discovery renny_known "Renny Gatecliff was the last of the thirty-one lost in the Fall, and the Warden's own. Tam Birkett told her, and she went back to the gate and stood the wall all that day.".
+  Discovery tam_sent "Tam Birkett has not been to the Warden's house in years. She told him not to come back until he had stopped crying, and he has not stopped.".
+  Discovery tib_known "Tib Lorn, the Reeve's son, calls 'All quiet' down from the wall every hour of the night. The Warden comes up at dusk and stands there, and never answers him. She does not sleep.".
+  Discovery sleepless_known "The Warden has not slept a night through since the fires were lit on the moor. She walks the gate wall at dusk.".
+  Discovery tib_looks "Tib Lorn looks up at the red oval on the cliff when he is afraid, to see whether anyone has seen him.".
+  Discovery ash_reads "The Ash prices a gate by its face. A stern face is a fixed price; it has bought forty of them. What it cannot price is a face it cannot read.".
+  Discovery orrow_met "Sabine Orrow met the Warden once as a runner of nineteen, and was given water and a question she has not been able to put down.".
+  Objective find_face when true until cutDone(party) or dameGone(party) toward aldith by chamber "Aldith Fendler will not begin the cut until she has a face to cut. The Warden has given her only the one she gives the Reeve, and there is no more than three days.".
+  Objective begin_cut when (amusedGot(party) or tenderGot(party) or afraidGot(party) or ownGot(party)) and not cutDone(party) and not dameGone(party) until cutDone(party) or dameGone(party) toward aldith by chamber "Aldith has a face in her hands. The cut must be begun by the third afternoon, or the Warden will not see it.".
+  Initially Set restUntil(party) to 0.
+  Initially Assert at(orrow, moor).
+  Rule dame_dies when day(clock) >= 3 and hour(clock) >= 22 and not cutDone(party) and not dameGone(party)
+    says "In the small hours of the fourth morning the Warden's window is shut. Undley is told by the bell. Aldith Fendler is sitting in the chair by the bed with her hands in her lap, and she does not get up." {
+    Assert dameGone(party). }
+  Rule reeve_to_wall when dameAtWall(party) and reeveInvited(party) and at(edric, square) {
+    Retract at(edric, square). Assert at(edric, gate_wall). }
+  Rule third_afternoon when day(clock) >= 3 and hour(clock) >= 12 and not cutDone(party) and not dameGone(party) once
+    says "The physician's boy goes down the street at a run, and comes back more slowly. The Warden has asked him the time twice since noon, and has not asked him the day." { }
+}

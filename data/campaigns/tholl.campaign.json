@@ -1,0 +1,22 @@
+{
+  "version": 1,
+  "name": "The Face on the Tholl",
+  "pitch": {
+    "heading": "The Face on the Tholl",
+    "text": "Undley is cutting its Warden's face forty feet high in the cliff over the north gate. She is ninety-one and dying, the mason is blind, and the face the town has ordered is not the one she has. Three days are left, and a lieutenant of the Ash has come to look at the scaffold."
+  },
+  "modules": [
+    {
+      "id": "tholl",
+      "bundle": "../adventures/tholl/module.json"
+    }
+  ],
+  "party": [
+    {
+      "name": "Tester",
+      "raceId": "elf",
+      "classId": "ranger",
+      "backgroundId": "hunter"
+    }
+  ]
+}

@@ -1,0 +1,44 @@
+// The Face on the Tholl, played by the labels a player sees: one walk to each ending that matters (specs/walks.json).
+Module tholl_first "The Face on the Tholl, the way in" {
+  Spec arrives "the road comes into the square" seed tholl {
+    Play arrive.
+    Expect at(party, square).
+  }
+
+  Spec speaking "The Warden, About to Speak: every face found, the Reeve turned, the lieutenant at the bed, the clay corrected" seed tholl from speaking {
+    Expect reached(e_speaking).
+    Expect ownGot(party) and reeveYielded(party) and orrowSat(party).
+    Expect told "Sabine Orrow writes the price column blank".
+  }
+
+  Spec stern "The Warden's Face: the Reeve's face is always to be had" seed tholl from stern {
+    Expect reached(e_stern).
+    Expect not amusedGot(party).
+  }
+
+  Spec mouthless "The Face With No Mouth: a face cut against the Reeve's rope" seed tholl from mouthless {
+    Expect reached(e_mouthless).
+    Expect told "plain pale stone".
+  }
+
+  Spec unfinished "The Oval: the Warden dies with nothing cut" seed tholl from arrive {
+    Play "=day 3 23:00".
+    Expect dameGone(party).
+    Expect reached(e_unfinished).
+  }
+
+  Spec amused "The Laughing Warden: Nat's Reeve, cut with the Reeve turned" seed tholl from amused {
+    Expect reached(e_amused).
+  }
+
+  Spec tender "The Warden Who Loved: Tam at the bed" seed tholl from tender {
+    Expect reached(e_tender).
+    Expect told "Tam Birkett whistles".
+  }
+
+  Spec afraid "The Warden, Afraid: the Reeve hears it on the wall and steps back from the rope" seed tholl from afraid {
+    Expect reached(e_afraid).
+    Expect reeveYielded(party).
+    Expect told "this time he is not alone".
+  }
+}

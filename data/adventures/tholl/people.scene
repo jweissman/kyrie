@@ -1,0 +1,293 @@
+---
+id: tholl
+title: The Face on the Tholl
+---
+PERSON dame: Osyth Harkaway, at chamber
+Role "the Warden of the Gate". Ancestry human. Calling warrior. Level 6. Peaceable. Manner proud. Pronouns she.
+*A very small woman lies propped on three pillows with her boots on. They are good boots, oiled, and she has not been out of the bed in a week. Her eyes are the palest thing in the room.*
+OSYTH. You are the one from the road. Good. Everyone else in this house is someone I know, and I know what they are going to say.
+AGAIN:
+*The Warden turns her head on the pillow and does not smile.*
+OSYTH. Well? Have you found my face? Nobody else has.
+---
+PERSON aldith: Aldith Fendler, at chamber
+Role "the mason". Ancestry human. Peaceable. Manner stoic. Pronouns she.
+*A broad woman sits in the chair at the bedside with her hands in her lap, palms up, like a bowl someone has set down. Her eyes are open and rest a little to the left of whatever speaks.*
+ALDITH. Do not give me your name. I will have it in a minute. You walk like someone still deciding whether to stay. Stand there, by the window, and not in front of it. That is where the light is, and she likes to watch it.
+AGAIN:
+*Aldith turns her face toward you a moment before you speak.*
+---
+PERSON nat: Nat Fendler, at yard
+Role "the mason's grandson". Ancestry human. Peaceable. Manner cheerful. Pronouns he.
+*A boy of fourteen sits on a block with a stick of charcoal, and behind him is a wall of whitewash covered in faces. He has his grandmother's wide shoulders and none of her stillness.*
+NAT. Gran is not here. She is up at the Warden's. Every day for a week, with her hands in her lap. (beat) I am meant to be preparing the block.
+AGAIN:
+*Nat puts his stick behind his back.*
+---
+PERSON edric: Edric Lorn, at square
+Role "the Reeve of Undley". Ancestry human. Peaceable. Manner proud. Pronouns he.
+*A man in a good coat the colour of wet slate stands in the middle of the square with his hands behind him, not looking at the cliff with a great deal of care.*
+EDRIC. The face is to be the Warden's face. The scaffold has been up nine days. I should like to know where the chisel is.
+AGAIN:
+*The Reeve glances at the cliff, and away.*
+---
+PERSON tam: Tam Birkett, at chisel
+Role "the Warden's old sergeant". Ancestry human. Peaceable. Manner grim. Pronouns he.
+*An old man sits very straight on the stone bench with a pot in front of him, wearing a sergeant's knot on a coat that has been turned twice. Each time the door opens his hand goes to where a sword would be.*
+TAM. Sergeant Birkett. Warden's Own, late of. You are the one they have sent about the face. Sit down. It is rude to look at a man standing.
+AGAIN:
+*Tam looks into his pot.*
+---
+PERSON tib: Tib Lorn, at gate_wall
+Role "the night watch". Ancestry human. Peaceable. Manner cheerful. Pronouns he.
+*A boy of sixteen in a quarryman's leather holds a spear as if he had been told to and not why. He is looking north.*
+TIB. Nothing has moved since noon. Nothing ever does, in the day. It is the night I am for.
+AGAIN:
+*Tib does not turn round.*
+---
+PERSON orrow: Sabine Orrow, at moor
+Role "a lieutenant of the Ash". Ancestry human. Peaceable. Manner acerbic. Pronouns she.
+*A woman in grey board-coloured wool stands just outside the gate beside a lance with a white cloth tied to it, taking her time to look up at the cliff. It is not a soldier's stance. It is a buyer's.*
+ORROW. Do not trouble the boy. I have come to look at the scaffold. We like to know what we are buying.
+AGAIN:
+*Orrow looks at the red oval, and makes a small mark on a tablet.*
+---
+// The Warden
+SCENE warden-talk with dame
+> [id d_gate] [once] Ask the Warden about the gate
+OSYTH (CONT'D). Sixty-one years. It is a very good gate. The hinges are mine; I had them cast in the year of the drought, when nobody else would pay for iron.
+*She looks at the ceiling.*
+OSYTH. Nobody has asked me if I liked it.
+> [id d_face] [once] Ask the Warden what face she would like on the cliff
+OSYTH (CONT'D). The one the Reeve is paying for. He has the right. It is his cliff, in a manner of speaking.
+*She turns her hand over on the blanket.*
+OSYTH. They marked the oval when I was seventy. I stood in the square and thought: that is a very large place to put a woman. I have looked at it nearly every day since, and it has never once looked back.
+> [id d_nat] [once] [if you know nat_voices] Ask the Warden whether she has heard the boy in the yard
+*The Warden is quiet long enough that Aldith turns her head.*
+OSYTH. The window is open. It is always open. 'Mind the step, Warden,' he says. 'The Gate does not mind you, Warden, it is afraid of you.' (beat) I have never been so accurately described.
+*She looks at the wall.*
+OSYTH. Tell the boy he may come and do me in front of me. He will need to do the Reeve first, or he will be too frightened to get it right.
+(dameAsksNat)
+> [id d_tam] [once] [if you know tam_sent] Ask the Warden whether she would see Tam Birkett
+*Her face does not change, but the hand on the blanket closes.*
+OSYTH (CONT'D). Tam. Is he still alive? (beat) Fetch him. Tell him the order stands: there is to be no crying. He will not be able to keep it.
+(dameAsksTam)
+> [id d_orrow] [once] [if you know orrow_met] [if envoyHere] Tell the Warden that the runner she once gave water to is at the gate
+*The Warden opens her eyes, and for the first time since you came in she looks at the ceiling as if something were written on it.*
+OSYTH (CONT'D). In grey. With a white cloth. (beat) The drought, and the girl who would not say which of her sisters. They have sent her to look at the face they are to be afraid of.
+*Aldith has turned her head toward the window.*
+OSYTH. Bring her. By the front door, with the cloth. I will not be looked at by anyone from the road.
+(dameAsksOrrow)
+---
+SITUATION sitting-stern with dame
+> [id sit_stern] [unless sternGot] [when at(aldith, site) and watch(clock) >= restUntil(party) and not cutDone(party)] Ask the Warden to sit for Aldith, as she sits for the Reeve
+*The Warden turns her face to the window and arranges it. It is very fine work: the jaw set, the eyes level, the mouth a line with nothing in it. Aldith lays her palms on either side of it, thumbs at the temples, and is still for a long time.*
+ALDITH. Yes. That is the one. (beat) It is the only one I have ever had.
+*She takes her hands away and wipes them, slowly, on her apron.*
+ALDITH. You could hang a door on it.
+(2 hours) (sternGot) (Set restUntil(party) to watch(clock) + 18.)
+---
+SITUATION sitting-amused with dame
+> [id sit_amused] [unless amusedGot] [if natCome] [when at(nat, site) and at(aldith, site) and watch(clock) >= restUntil(party) and not cutDone(party)] Have Nat do the Reeve for the Warden
+*Nat stands at the foot of the bed with his hands behind him and his chin out, and for a moment he is nobody, a boy. Then he draws a breath and lets it out through his nose in a way that is nobody in the world but Edric Lorn. 'The town, Warden,' he says, 'has concerns.' The Warden's eyes open. 'It is a matter of the schedule.' And the walk follows, heel first, hands clasped at the back, weight carefully forward: the Reeve, unmistakable, and thirty years younger than he is. Somebody in the bed makes a noise like a hinge. The Warden laughs. It begins low and climbs, and she is helpless, both hands flat on the blanket, and Aldith, who has her palms on the Warden's face, has stopped breathing to keep them still.*
+ALDITH (very quietly). There. Oh, there you are.
+*Nat has gone red to the ears and does not know whether he is in trouble.*
+OSYTH. Again. From the door.
+(2 hours) (amusedGot) (Set restUntil(party) to watch(clock) + 18.)
+---
+SITUATION sitting-tender with dame
+> [id sit_tender] [unless tenderGot] [if tamCome] [if you know renny_known] [when at(tam, site) and at(aldith, site) and watch(clock) >= restUntil(party) and not cutDone(party)] Ask Tam to tell the Warden what he remembers of Renny
+*Tam has been standing at attention since he came in. The Warden has told him twice to sit. He sits at last on the edge of the chair, and Aldith moves her own a hand's breadth to give him room, and puts her hands to the Warden's face.*
+TAM. He whistled. The Miller's Boy, going up the stair every morning, and he could never get the third verse. You could hear him a quarter-mile off. Thirty years I have listened for the third verse.
+OSYTH (her eyes shut). He went up a tone in the middle. Always the same place.
+TAM. Up a tone. Yes.
+*Nobody speaks. Tam is crying, openly, with his back straight. The Warden does not tell him to stop. Her face has done something Aldith follows with her thumbs down the cheek to the corner of the mouth, and then she is still and her hands are in her lap and her own face is wet.*
+ALDITH (after a long time). That is not the face you give the Reeve.
+OSYTH. No. (beat) Nor the one I gave him.
+(2 hours) (tenderGot) (Set restUntil(party) to watch(clock) + 18.)
+---
+// Taking the Warden to the wall at dusk.
+SITUATION to-the-wall with dame
+> [id take_wall] [unless afraidGot] [unless dameAtWall] [if you know sleepless_known] [when at(aldith, site) and hour(clock) >= 16 and hour(clock) <= 20 and watch(clock) >= restUntil(party) and not cutDone(party)] Take the Warden up to the gate wall at dusk, with Aldith
+*It takes two of you to get her there: you take one arm and Aldith the other. The Warden wears her blanket like a cloak and her helmet under her elbow, and on every landing of the steps she stops to say that she can walk. At the top she stands at the parapet and looks north, and does not say anything at all.*
+(an hour) (dameAtWall) (party to gate_wall) (Retract at(dame, chamber).) (dame to gate_wall) (Retract at(aldith, chamber).) (aldith to gate_wall)
+---
+SITUATION wall-afraid with aldith
+> [id sit_afraid] [unless afraidGot] [if dameAtWall] [unless reeveInvited] [when at(dame, site) and watch(clock) >= restUntil(party)] Ask Aldith to put her hands to the Warden's face, and ask the Warden what she hears
+*A horn goes out on the moor from one of the fires, long and low. Aldith lifts her hands to the Warden's face. 'Tib,' says the Warden, not loudly. 'Call it.' Above them the boy's voice goes out over the dark: 'All quiet.' The Warden does not answer. Her face does something then, very small, that Aldith's thumbs follow and no one else could have seen. It is not grief. It is the face of a woman who has been listening for the end of something for sixty years, and has admitted that she can hear it.*
+OSYTH (to nobody). All quiet. I have been saying it to myself since March.
+ALDITH (low). I have it.
+(2 hours) (afraidGot) (Set restUntil(party) to watch(clock) + 18.)
+> [id sit_afraid_reeve] [unless afraidGot] [if dameAtWall] [if reeveInvited] [when at(dame, site) and watch(clock) >= restUntil(party)] Ask Aldith to put her hands to the Warden's face, with the Reeve on the wall
+*A horn goes out on the moor from one of the fires, long and low. Aldith lifts her hands to the Warden's face. 'Tib,' says the Warden, not loudly. 'Call it.' Above them the boy's voice goes out over the dark: 'All quiet.' The Warden does not answer. Her face does something then, very small, that Aldith's thumbs follow and no one else could have seen. It is not grief. It is the face of a woman who has been listening for the end of something for sixty years, and has admitted that she can hear it.*
+OSYTH (to nobody). All quiet. I have been saying it to myself since March.
+*At the other end of the wall Edric Lorn has taken off his hat. He does not seem to know that he has done it. He is looking at his son's back, and then at the Warden's face, and then at the cliff, where the red oval is only a dark patch on a darker thing.*
+ALDITH (low). I have it.
+(2 hours) (afraidGot) (reeveYielded) (Set restUntil(party) to watch(clock) + 18.)
+---
+SITUATION wall-home with dame
+> [id bring_home] [if dameAtWall] Take the Warden home from the wall
+*Going down is worse than coming up. At the door of her house she says: 'Thank you. I will not do that again,' and goes in on Aldith's arm as straight as a post.*
+(30 minutes) (Retract dameAtWall(party).) (party to chamber) (Retract at(dame, gate_wall).) (dame to chamber) (Retract at(aldith, gate_wall).) (aldith to chamber) (Retract at(edric, gate_wall).) (edric to square)
+---
+SITUATION warden-tired with dame
+> [id d_rest] [when at(aldith, site) and watch(clock) < restUntil(party) and not cutDone(party)] Ask whether the Warden can sit again
+*Aldith does not turn her head. She has a hand on the blanket, lightly, as another woman would feel a pulse.*
+ALDITH. Not yet. She has given all she had, and she is asleep with her eyes open. Give her the afternoon.
+---
+// Aldith
+SCENE aldith-talk with aldith
+> [id a_gate] [once] Ask Aldith why she has not begun
+ALDITH (CONT'D). I have had my hands on her three times. She gives me the face she gives the Reeve. It is a very good face; it has held a pass for sixty-one years. It is a gate. I can cut a gate. The Aeneans cut twelve, on the stair, and you can see what came of those.
+*She folds her hands.*
+ALDITH. There is another face. There always is. It is what the skin does before its owner has told it what to do. A quarter of a breath. But a thing has to happen to her in the room, and I cannot arrange the room. I cannot see it.
+(learn aldith_problem)
+> [id a_reeve] [once] Ask Aldith what the Reeve will do if the face is not the one he wants
+ALDITH (CONT'D). Edric will have his men at the rope. He is not a bad man. He is a frightened one, and he is the kind who thinks a face can be set like a bolt. He will not listen to me. He might to someone who had the boy's night watch explained to them.
+(learn reeve_wants)
+> [id a_emperors] [once] Ask Aldith why the emperors' faces were struck
+ALDITH (CONT'D). My mother's mother's hammer was one of them. They looked at the road. You will see it if you go up: they look at the road, and the road goes by, and they never once looked at us. So Undley took them off.
+*She tilts her head.*
+ALDITH. They left the mouths. Nobody has told me why. I think somebody wanted there to be a little left that was smiling.
+(learn emperors_known)
+> [id a_hands] [once] Ask Aldith how she reads a face
+ALDITH (CONT'D). Not the bones. Anybody can have the bones. The skin moves before the face does, and the move is the truth, and then the face arrives over it like a man putting on his good coat.
+*She opens her hands.*
+ALDITH. Do something that is not for me, in front of her. I will do the rest.
+---
+SITUATION clay-model with aldith
+> [id a_clay] [unless clayMade] [if amusedGot] [if tenderGot] [if afraidGot] Ask Aldith to model the head in clay, from what her hands know
+*She holds out her hands for the wet cloth from the yard, which Nat has sent up, and does not speak. She works the way other people breathe. When she has done, there is a head the size of a loaf on her knee, and it is not one face of three: it is one face that has three things behind it, and that has not decided which to say.*
+ALDITH. It has no mouth yet. She will have to give me the mouth.
+(3 hours) (clayMade)
+> [id a_clay_warden] [unless ownGot] [if clayMade] [when at(dame, site) and at(aldith, site) and watch(clock) >= restUntil(party) and not cutDone(party)] Put the clay head in the Warden's hands
+*The Warden takes it in both hands, as she would a bird. She does not look at it, she can hardly see. Her thumbs go over the brow, the cheek, the jaw, and stop at the mouth, and stay there a long time.*
+OSYTH. Not shut.
+*She presses, and the clay gives. The mouth opens, a little, on the front of a word.*
+OSYTH. Like that. Like I have just thought of something to tell them.
+ALDITH (after a silence). That is not a stern face.
+OSYTH. It is not a face at all. It is what the face is doing. (beat) The emperors kept their mouths shut for eleven hundred years, and nobody asked them what it was they were not saying. I should like, once, to be the one who was about to.
+*Aldith takes the head back and turns it in her hands as if it were warm.*
+ALDITH. Yes. Then I can cut that.
+(an hour) (ownGot) (Set restUntil(party) to watch(clock) + 18.)
+---
+// Nat
+SCENE nat-talk with nat
+> [id n_wall] [once] Ask Nat about the drawings on the wall
+NAT (CONT'D). They are nothing. It is only how they look.
+*He turns half round, and there they all are in charcoal: the Reeve with his chin, the miller with his ears, the baker's wife, the quarry-master with his one eyebrow. They are so exact that they are unkind, and so fond that they are not.*
+NAT. I cannot do the Warden. I have done her forty times. Every time it comes out as the Reeve with a sword.
+(learn nat_draws)
+> [id n_reeve] [once] [if you know nat_draws] Ask Nat to do the Reeve
+*He looks at the gate of the yard, and at you. Then he puts his chin out, and lets a breath go through his nose, and is another man entirely.*
+NAT (as the Reeve). The town, I am afraid, has concerns. (beat) It is a matter of the schedule.
+*He drops it at once and looks at his boots.*
+NAT. I do all of them. I do her, too, only once.
+NAT. Please do not tell Gran.
+(learn nat_voices)
+> [id n_come] [once] [if dameAsksNat] Ask Nat to come and do the Reeve for the Warden
+NAT (CONT'D). For her. In front of her. (beat) She will have me put out of the house.
+*Then he sees your face, and puts the charcoal in his pocket, and wipes his hands on his shirt as if that would help.*
+NAT. What am I to do when I have done him? Go on to her?
+(natCome) (Retract at(nat, yard).) (nat to chamber)
+---
+// The Reeve
+SCENE reeve-talk with edric
+> [id r_face] [once] Ask the Reeve what face he wants on the cliff
+EDRIC (CONT'D). Hers. The one on the Gate when I was a boy. Sixty-one years, and no carter has ever argued a toll with it. Stern, and forty feet of it, facing the road. The Ash will see it from the moor.
+*He does not look at the cliff.*
+EDRIC. You are about to tell me I have no taste. I have a town. The face is not for the Warden. The Warden is nearly done. It is for the next sixty years.
+(learn reeve_wants)
+> [id r_tib] [once] [if you know tib_known] Ask the Reeve about his son on the wall
+*The Reeve is silent for some time.*
+EDRIC (CONT'D). Tib is sixteen, and he has the night watch. He has never told me why he goes up there and does not come down till it is light. I have wondered. (beat) Who told you?
+*He does not wait for an answer.*
+EDRIC. If you can tell me that I am wrong about the face, you had better have something better than an opinion.
+> [id r_come] [once] [unless reeveInvited] [if you know sleepless_known] Ask the Reeve to stand the dusk watch with his son
+EDRIC (CONT'D). Why?
+*You say that you would like him to hear something.*
+EDRIC. At dusk. (beat) I am always at the wall at dusk, if it is a night Tib is on. I stand at the other end. He does not know it.
+(reeveInvited)
+> [id r_yield] [once] [unless reeveYielded] [if you know emperors_known] [if you know tib_looks] Tell the Reeve what Undley did to the emperors, and what Tib looks for
+*You tell him about the stair: twelve faces that looked at the road, and a town that struck them off. You tell him what the boy looks at when he is afraid.*
+EDRIC (CONT'D). You are telling me that a gate is the wrong thing to put over a boy.
+*He turns, at last, and looks up at the cliff, and is a long time looking.*
+EDRIC. I asked for a face that could not be argued with. I never asked whether anybody could look at it. (beat) Aldith may cut what she finds. I will have the men stand down from the rope. But if the Ash comes down that road, and it is on your head.
+(reeveYielded)
+---
+// Tam
+SCENE tam-talk with tam
+> [id tam_fall] [once] Ask Tam about the Fall
+TAM (CONT'D). Thirty-one. The roof of the big gallery, on a wet morning. Renny Gatecliff was the last of them, and the only one I had to tell her of, because I was nearest, and I ran. You run to tell a woman that, or you do not arrive.
+*He turns the pot a quarter-turn.*
+TAM. She was on the wall. She had the Gate thirty-one years then. She heard me out, and she said: 'Is he in the stone or under it?' I said under. She said: 'Then he is on our side of it.' She stood the wall like a post until dark. In the morning she looked like a woman of seventy.
+(learn renny_known)
+> [id tam_why] [once] [if you know renny_known] Ask Tam why he does not go up to see her
+TAM (CONT'D). She sent me out in the spring, with a loaf. She said I was not to come back until I had stopped crying.
+*He puts the pot down very carefully.*
+TAM. I have not stopped.
+(learn tam_sent)
+> [id tam_come] [once] [if dameAsksTam] Tell Tam that the Warden has asked for him
+*He stands up. It takes him a moment, and he does not take the bench to do it. Then he takes his coat from the peg, and shakes it, and puts it on as if for an inspection.*
+TAM. Did she say anything about the crying?
+*You tell him. He nods.*
+TAM. She would. (beat) I will try.
+(tamCome) (Retract at(tam, chisel).) (tam to chamber)
+---
+// Tib
+SCENE tib-talk with tib
+> [id t_watch] [once] Ask Tib what the night watch is like
+TIB (CONT'D). Quiet. I call it at every hour, as I was told to. 'All quiet.' The Warden's window is just there, and her lamp is lit whatever the hour. She comes up at dusk sometimes, before the men change. She stands there. I say: all quiet, Warden. She never answers.
+*He shifts the spear.*
+TIB. I think she is listening for something that is not quiet.
+(learn tib_known) (learn sleepless_known)
+> [id t_look] [once] [if you know tib_known] Ask Tib what he looks at when he is afraid
+*He looks at his feet, and then at the cliff, and then, with an effort, at you.*
+TIB (CONT'D). The oval. (beat) You look up, and there is a place where there will be a face. I look, and I think: when it is there, somebody up there will have seen me. Somebody will know I am on the wall.
+TIB. Do not tell my father.
+(learn tib_looks)
+---
+// Orrow
+SCENE orrow-talk with orrow
+> [id o_count] [once] Ask the lieutenant what the Ash sees when it looks at a gate
+ORROW (CONT'D). A number. Every wall has one. We call it the price of the face. A stern face is a fixed price; we have bought forty of them. A stern face over a gate means that someone has decided to be afraid of nothing, and the number is what it costs to prove him wrong.
+*She lowers the tablet.*
+ORROW. What I cannot price is a face I cannot read.
+(learn ash_reads)
+> [id o_warden] [once] Ask the lieutenant whether she has met the Warden
+*Orrow looks at you properly for the first time.*
+ORROW (CONT'D). Once. I was nineteen, and a runner, and I was taken at the wall in the year of the drought. She gave me water herself, and asked which of my sisters I had left at home. I said none. She said: 'Then you came of your own will, which is worse.'
+*She looks back at the cliff.*
+ORROW. I have wondered since what she saw.
+(learn orrow_met)
+> [id o_bring] [once] [if dameAsksOrrow] Tell the lieutenant that the Warden has asked for her
+*For a moment Orrow does not seem to have heard. Then she shuts the tablet and puts it inside her coat.*
+ORROW (CONT'D). Asked for me.
+*She looks along the wall at the boy, who is looking north as hard as he can.*
+ORROW. I am not able to say that I am going. I am able to say that I went to look for the privy, and lost the road.
+(orrowCome) (Retract at(orrow, gate_wall).) (orrow to chamber)
+---
+SITUATION orrow-sits with orrow
+> [id orrow_sits] [unless orrowSat] [if orrowCome] [when at(orrow, site) and at(dame, site)] Let the lieutenant sit by the Warden
+*Orrow takes off her grey coat and folds it, as if she would need it again in a hurry. She does not sit until the Warden has told her twice. Aldith, who hears everything, turns her face to the window.*
+OSYTH. Which of your sisters, then?
+ORROW. Two. (beat) There were two more. One is in the count. The other I have not been told about.
+OSYTH. And you came of your own will.
+ORROW. I came because I was asked for a number. I have brought one every spring. I have not got one for you.
+*The Warden puts out a hand. After a moment Orrow takes it, as she would take a rope.*
+OSYTH. There is to be a face on the cliff. You will see it, and write what you see. I should like you to write what it is, and not what it costs.
+ORROW. The tablet has a column for cost.
+OSYTH. Then write in the margin.
+(an hour) (orrowSat)
+---
+EVENT orrow_goes at chamber when hour(clock) >= 22 and at(orrow, chamber)
+*Orrow puts on her coat at the door and does not look back at the bed. In the square she takes up her white cloth from where she left it, and walks out of the gate alone.*
+(Retract at(orrow, chamber).) (orrow to gate_wall)
+---
+EVENT envoy_comes when hour(clock) >= 15 and not envoyHere(party)
+*Word goes down the street of Undley that the Ash has sent a woman in grey to the gate, under a white cloth, to look at the scaffold. Nobody has shot at her. Tib Lorn has been told not to.*
+(envoyHere) (Retract at(orrow, moor).) (orrow to gate_wall)
+---
+EVENT wall_clears at gate_wall when hour(clock) >= 22 and at(dame, gate_wall)
+*The Warden has said nothing for a long time, and Aldith says, gently, that it is night. They go down the steps together, very slowly, and the Reeve is not seen to follow.*
+(Retract dameAtWall(party).) (Retract at(dame, gate_wall).) (dame to chamber) (Retract at(aldith, gate_wall).) (aldith to chamber) (Retract at(edric, gate_wall).) (edric to square)

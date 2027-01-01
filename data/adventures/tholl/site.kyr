@@ -1,0 +1,22 @@
+Module tholl "The Face on the Tholl" {
+  Description "Undley is cutting the Warden's face in the cliff over its gate. The Warden is dying, the mason is blind, and nobody has yet seen the face she will not give the Reeve.".
+  Place country "the Tholl country" is region within imbar.
+  Place undley "Undley" is settlement within country.
+  Place tholl "the Tholl" is wilderness within country.
+  Place house "the Warden's house" is building within undley.
+  Place road "the road into Undley" is room within undley outdoors.
+  Place square "Undley square" is room within undley outdoors.
+  Place chisel "the taproom of the Chisel" is room within undley.
+  Place yard "Fendler's yard" is room within undley outdoors.
+  Place chamber "the Warden's chamber" is room within house.
+  Place gate_wall "the gate wall" is room within undley outdoors.
+  Place stair "the Aenean stair" is room within tholl outdoors.
+  Place scaffold "the scaffold on the Tholl" is room within tholl outdoors.
+  Passage road_to_square "the quarry street" is road between road and square taking 5 minutes.
+  Passage chisel_door "the Chisel's door" is door between square and chisel.
+  Passage yard_gate "the mason's gate" is path between square and yard taking 5 minutes.
+  Passage house_door "the Warden's door" is door between square and chamber.
+  Passage wall_steps "the steps to the gate wall" is steps between square and gate_wall taking 10 minutes.
+  Passage stair_foot "the foot of the Aenean stair" is path between square and stair taking 15 minutes.
+  Passage ladders "the scaffold ladders" is steps between stair and scaffold taking 30 minutes.
+}
