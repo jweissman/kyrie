@@ -18,7 +18,7 @@ describe('a makers\' work\'s dwellers', () => {
   it('are heard from every room beside theirs, and drawn out, where they keep their ground', () => {
     const lines = told('territorial');
     expect(lines).toContain('Assert drawable(wyvern).');
-    expect(lines).toContain('Initially Assert gives(wyvern, snd_moving).');
+    expect(lines).toContain('Initially Assert gives(wyvern, snd_wings).');
     expect(lines).not.toContain(' at foot ');
   });
   it('show a sign anyone sees where they lie in wait, and are not drawn out', () => {

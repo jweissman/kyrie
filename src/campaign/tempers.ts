@@ -5,13 +5,13 @@ import { BandSounds } from './band-sounds';
 // its temperament; and how it is spoken of, as one, as many or as someone (the Temper source);
 // and what kind of thing it is heard as (BandSounds).
 export interface Tempered { group: string; kind?: string; number: 'one' | 'many' | 'person';
-  type?: string | undefined; folk?: boolean }
+  type?: string | undefined; folk?: boolean; moves?: string | undefined }
 // How a band meets the company, and in what words, as its creatures' projection says it (CreatureFacts).
 export class Tempers {
   // A group of one species takes its species' temperament, unless the place has given it one; and a group the place
   // has given no words of its own (and whose meeting with the company it has not scripted in states) speaks in the
   // shared words of its temperament. words: those (Tempers.words).
-  static of(world: World, { group, kind: bred, number, type, folk = false }: Tempered,
+  static of(world: World, { group, kind: bred, number, type, folk = false, moves }: Tempered,
     words: ReadonlyMap<string, string>): Change[] {
     const kind = bred && `temper_${bred}`, given = world.one('temperament', group);
     // One the place has made peaceable keeps the peace, whatever its kind would do; a tame kind is peaceable anyway.
@@ -26,7 +26,7 @@ export class Tempers {
       return this.spoken(world, { name, group }, { is: { one, many, person }[number] ?? one, of: [one, many, person] });
     });
     return [...given ? [] : [{ kind: 'assert' as const, call: ModuleWriter.call('temperament', group, temper) }], ...said,
-      ...BandSounds.told(world, { group, temper, type, folk })];
+      ...BandSounds.told(world, { group, temper, type, folk, moves })];
   }
   // The shared words a band has (is) where the place gives it none of its own. of: the same for one, many and someone;
   // a band that had another of them takes what fits it now: one that others had since joined went on in the words of
