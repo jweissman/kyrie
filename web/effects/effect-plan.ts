@@ -5,18 +5,15 @@ import { substances } from './substances';
 // A substance of an effect, as it is at a time: two numbers of its own, how far up its grain has gone, and its size to
 // that of the effect.
 export interface Layer { name: string; what: Substance; own: Point; up: number; broad: number }
-// One picture to be made: what of, where it goes, and at how many points. within is in the effect's sizes about its
+// One picture to be made: what of, and where it goes. within is in the effect's sizes about its
 // middle, up being more; on is in the canvas's points.
-export interface Cell { of: Effect; shape: Shape; layers: Layer[]; within: Box; on: Box; made: Point; lights?: true }
+export interface Cell { of: Effect; shape: Shape; layers: Layer[]; within: Box; on: Box; lights?: true }
 
 // What is to be drawn of so many effects in a view at a time: a function of these alone, with nothing kept between.
 export class EffectPlan {
   // A grain's whole way round (the shader's grid of 64, times the hundred that its smallest steps are counted in).
   private static readonly round = 6400;
-  // A picture is made at no more points than this, each way, and at more than the canvas has where it is very small.
-  private static readonly most = 512;
-  private static readonly small = 80;
-  // The pictures of what is in view: for each effect its smoke, or whatever else has no edge to lose, made at half; and
+  // The pictures of what is in view: for each effect its smoke, or whatever else has no edge, behind the rest; and
   // the rest of it, in one.
   static cells(effects: readonly Effect[], view: View, seconds: number): Cell[] {
     return effects.flatMap(of => {
@@ -34,7 +31,7 @@ export class EffectPlan {
       return lit.flatMap(l => {
         const r = EffectPlan.reaches(of) / of.size, within: Box = [-r, -r, r, r];
         const layers = [{ ...l, broad: r }], cell = { of, shape: shapes[of.shape]!, layers, within };
-        return EffectPlan.placed({ ...cell, made: [1, 1], lights: true }, view) ?? [];
+        return EffectPlan.placed({ ...cell, lights: true }, view) ?? [];
       });
     });
   }
@@ -48,6 +45,7 @@ export class EffectPlan {
     const y = floor - high;
     return [x + size * l, y - size * u, x + size * r, y - size * d];
   }
+  static lies({ substance }: Effect): boolean { return !!substances[substance]!.lies; }
   // Two numbers of a key's own, from 0 to 64.
   static own(key: string): Point {
     let n = 2166136261;
@@ -69,11 +67,7 @@ export class EffectPlan {
   private static cell(of: Effect, layers: Layer[], view: View): Cell | undefined {
     const within = EffectPlan.about(of, layers), points = of.size * view.scale;
     const [wide, tall] = [(within[2] - within[0]) * points, (within[3] - within[1]) * points];
-    const long = Math.max(wide, tall);
-    const fine = EffectPlan.soft(layers[0]!.what) ? 0.5 : long < EffectPlan.small ? 2 : 1;
-    const by = Math.min(fine, EffectPlan.most / long);
-    const made: Point = [Math.max(2, Math.ceil(wide * by)), Math.max(2, Math.ceil(tall * by))];
-    return EffectPlan.placed({ of, shape: shapes[of.shape]!, layers, within, made }, view);
+    return EffectPlan.placed({ of, shape: shapes[of.shape]!, layers, within }, view);
   }
   // Where a picture falls on the canvas, if any of it does.
   private static placed(cell: Omit<Cell, 'on'>, view: View): Cell | undefined {

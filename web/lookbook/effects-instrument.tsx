@@ -1,6 +1,7 @@
 import { useEffect, useRef } from 'react';
 import { EffectSheet } from '../effects/effect-sheet';
-import { Effects } from '../effects/effects';
+import { EffectStage } from '../effects/effect-stage';
+import type { View } from '../effects/effect-types';
 import { Instruments } from './instruments';
 import type { Specimen, Variant } from './specimen';
 
@@ -30,28 +31,24 @@ export class EffectsInstrument {
   }
   // Drawn until the page puts it away; once only, where less motion is asked for.
   private static run(canvas: HTMLCanvasElement, moving: boolean): () => void {
-    const still = matchMedia('(prefers-reduced-motion: reduce)').matches, effects = new Effects({ still });
+    const still = matchMedia('(prefers-reduced-motion: reduce)').matches, stage = new EffectStage(canvas);
     let frame = 0;
     const draw = (now: number) => {
-      EffectsInstrument.drawn(canvas, effects, { seconds: now / 1000, moving: moving && !still });
+      const seconds = still ? EffectsInstrument.moment : now / 1000, view = EffectsInstrument.view(canvas);
+      stage.draw(view, seconds, { effects: EffectSheet.at(seconds, moving && !still), ink: [0.38, 0.39, 0.44, 1] });
       frame = still ? 0 : requestAnimationFrame(draw);
     };
     const sized = new ResizeObserver(() => { cancelAnimationFrame(frame); frame = requestAnimationFrame(draw); });
     sized.observe(canvas.parentElement!);
     return () => { sized.disconnect(); cancelAnimationFrame(frame); };
   }
-  static drawn(canvas: HTMLCanvasElement, effects: Effects, { seconds, moving }: { seconds: number; moving: boolean }): void {
+  private static readonly moment = 7.3;
+  // The whole sheet in the stage, as large as it goes.
+  private static view(canvas: HTMLCanvasElement): View {
     const { clientWidth, clientHeight } = canvas.parentElement!, points = Math.min(2, window.devicePixelRatio || 1);
-    const [wide, tall] = [Math.round(clientWidth * points), Math.round(clientHeight * points)];
+    const [wide, tall] = [Math.round(clientWidth * points), Math.round(clientHeight * points)], [w, h] = EffectSheet.place;
     if (canvas.width !== wide || canvas.height !== tall) { [canvas.width, canvas.height] = [wide, tall]; }
-    const on = canvas.getContext('2d', { alpha: false })!, [w, h] = EffectSheet.place;
-    const [across, down] = [w * EffectSheet.columns.length, h * EffectSheet.rows.length];
-    const scale = Math.min(wide / across, tall / down), view = { x: (wide - across * scale) / 2, y: 0, scale, wide, tall };
-    on.fillStyle = '#62636f'; on.fillRect(0, 0, wide, tall);
-    on.fillStyle = '#565762';
-    for (let x = 0; x <= across; x += w) { on.fillRect(view.x + x * scale, 0, points, tall); }
-    for (let y = h; y <= down; y += h) { on.fillRect(0, y * scale, wide, points); }
-    effects.see(view, seconds, EffectSheet.at(seconds, moving));
-    effects.light(on); effects.draw(on);
+    const across = w * EffectSheet.columns.length, scale = Math.min(wide / across, tall / (h * EffectSheet.rows.length));
+    return { x: (wide - across * scale) / 2, y: 0, scale, wide, tall };
   }
 }
