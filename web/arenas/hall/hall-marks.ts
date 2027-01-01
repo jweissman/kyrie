@@ -1,3 +1,4 @@
+import type { Point } from 'kyr-cartographer';
 import type { Effect } from '../../effects/effect-types';
 import { BlowMarks } from '../../effects/blow-marks';
 import { SpellMarks } from '../../effects/spell-marks';
@@ -17,6 +18,14 @@ export class HallMarks {
   private static readonly rests = 0.12;
   static bolt({ id, at, up, way, flown }: Shown): Effect {
     return SpellMarks.bolt({ key: `bolt/${id}`, of: 'arcane', at, up, way, flown });
+  }
+  // What their staff throws about them, so that they are found at once.
+  static staff(at: Point): Effect {
+    return { key: 'staff', at, substance: 'radiance', shape: 'none', size: 1, reach: 7, bright: 0.42 };
+  }
+  // Gold is seen by its own light, where it lies and as it comes.
+  static gold(id: number, at: Point, size: number): Effect {
+    return { key: `gold/${id}`, at, high: 0.18, substance: 'gold', shape: 'ball', size: 0.105 * size };
   }
   // The lights behind it, each a length of the way that it has come.
   static trail({ id, arc, flown }: Shown): Effect[] {

@@ -3,6 +3,7 @@ import type { Box } from '../arena-types';
 import type { Thing } from '../arena-painter';
 import { HallArc } from './hall-arc';
 import type { HallBolts, Shown } from './hall-bolts';
+import { HallEyes, type Eye } from './hall-eyes';
 import { HallMarks } from './hall-marks';
 
 // The mage's missiles as things upon one sheet (OR-14296): a head, a trail of lights that bends as its path does, what
@@ -24,6 +25,11 @@ export class HallGlows {
       if (step < steps) { out.push({ ...this.thing(b, HallGlows.box(step, 1), 1), ...HallGlows.unseen(b) }); }
     }
     return out;
+  }
+  // The picture of an eye is half as much again as the eye, for its glow.
+  eyes(all: readonly Eye[]): Thing[] {
+    return all.map(eye => ({ ...this.thing(eye, HallGlows.box(4, 0), eye.wide * 1.9, false),
+      mark: HallEyes.mark(eye) }));
   }
   // For a painter of effects the picture stands for nothing at all.
   private static unseen({ id, at }: Pick<Shown, 'id' | 'at'>): Pick<Thing, 'mark'> {
@@ -53,6 +59,8 @@ export class HallGlows {
       [1, 'rgba(140, 70, 240, 0)']]); });
     this.at(on, [2, 0], () => { this.glow(on, 22, [[0, 'rgba(250, 226, 255, .95)'], [0.35, 'rgba(200, 120, 255, .7)'],
       [1, 'rgba(130, 50, 230, 0)']]); });
+    this.at(on, [4, 0], () => { this.glow(on, 60, [[0, '#fff6de'], [0.3, '#ffd08a'], [0.46, 'rgba(255, 130, 40, .7)'],
+      [1, 'rgba(230, 70, 10, 0)']]); });
     for (let n = 0; n < steps; n++) { this.at(on, [n, 1], () => { this.breaks(on, n / steps); }); }
     return canvas;
   }
