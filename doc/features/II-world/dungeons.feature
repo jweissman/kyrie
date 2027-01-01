@@ -2080,7 +2080,9 @@ Feature: Dungeons and sites
     How: the explorer asks a life what is here and presses its rows. Acceptance: at the Salt Quay one walks up to one of its people, nothing
       happens until interact, the portrait and the talk's own rows lie over the quay, and what was said is kept by the life; the page and the
       explorer offer the same rows there
-    Status: open (1 Jan)
+    Status: open (1 Jan). Built: the three calls (src/frame/explored.ts), a life put ashore at the quay
+      (data/campaigns/dun-rierdan.campaign.json) and a herring-wife there, met by the page and the explorer alike
+      (test/explored-quay.test.ts). To come: her portrait and rows laid over the quay that is drawn, and a door to it
     When: M22-beta, Game
 
   @OR-14353 @P1 @requirement

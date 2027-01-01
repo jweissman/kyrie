@@ -3279,6 +3279,7 @@
     "test/hall-harms.test.ts": 1500,
     "test/hall-fireball.test.ts": 3500,
     "test/figure-borne.test.ts": 600,
+    "test/explored-quay.test.ts": 9000,
     "test/slabs.test.ts": 300
   }
 }
