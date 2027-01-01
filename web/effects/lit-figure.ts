@@ -48,17 +48,8 @@ export class LitFigure {
     }
     this.outline(stood.unit, draw);
     on.save();
-    this.spared(on, stood);
     for (const s of all) { this.shadow(on, stood, s); }
     on.restore();
-  }
-  // A shadow on the floor goes behind what stands there, and not up over it.
-  private spared(on: CanvasRenderingContext2D, { at: [ax, ay], put: [x, y], unit }: Stood): void {
-    const { reach } = LitFigure, [w, h] = [on.canvas.width, on.canvas.height];
-    on.beginPath(); on.rect(0, 0, w, h);
-    const within = [ax - reach, ay - reach, ax + reach, ay + reach] as const;
-    this.blocks.traced(on, [x - ax * unit, y - ay * unit, unit], within);
-    on.clip('evenodd');
   }
   figure(on: CanvasRenderingContext2D, stood: Stood, { draw, fires }: By): void {
     const { wide, feet } = LitFigure, { put: [x, y], unit, at } = stood;
