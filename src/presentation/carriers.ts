@@ -86,15 +86,21 @@ export class Carriers {
   // and the one who carried least had been the other, so that a thing was offered to no one and was not at hand at
   // all: a rope, a wand and an elixir in a barrow's hall of bones came and went as either brother picked something
   // up, and a casket's gift and the king's crown were never there (the fresh playtest of 7 November).
-  static hands(rows: readonly Row[], carrier: (item: string) => string | undefined): Map<string, string> {
+  // What is bought to be worn or held is another matter: whom it is for is the choice itself (OR-13999), and so it is
+  // offered to each of them, and the counter asks (TradeQuestion.whom).
+  static hands(rows: readonly Row[], carrier: (item: string) => string | undefined,
+    catalog?: ItemCatalog): Map<string, string> {
     const hands = new Map<string, string>();
     for (const { action } of rows) {
-      const { find, recipient } = action.bindings ?? {}, key = `${action.schema ?? action.id}|${find}`;
+      const { find, recipient, form } = action.bindings ?? {}, key = `${action.schema ?? action.id}|${find}`;
+      if (action.schema === 'buy_item' && Carriers.fitted(catalog?.find(form ?? '')?.slot)) { continue; }
       const to = find && recipient ? carrier(find) : undefined;
       if (to && (!hands.has(key) || recipient === to)) { hands.set(key, recipient!); }
     }
     return hands;
   }
+  // Whether a slot is one that a thing is worn or held in: a light is carried for all of them.
+  private static fitted(slot: string | undefined): boolean { return !!slot && slot !== 'light'; }
   // Who takes what is picked up, by the last of its rule's path and its rule and thing: the one hand it is offered to
   // (see hands), said beside it, not in it; none said where one has come alone. False where this is another hand's.
   static handed(last: string | undefined, key: string, { b, context }: Filling,

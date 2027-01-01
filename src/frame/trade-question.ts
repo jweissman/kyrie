@@ -165,7 +165,9 @@ export class TradeQuestion {
         ...w.use ? { use: w.use } : {}, ...versus ? { versus } : {},
         ...!k.command && w.price > purse ? { dear: true as const } : {} };
       // Its price said once, beside it (OR-9897: a ware that could not be had now read "A torch — 1 coin — 1 coin").
-      const label = ChoicePrice.unsaid(each ? `${w.buy!.label} ${k.label}` : k.label, `${w.price} coin`);
+      const own = ChoicePrice.unsaid(w.buy!.label, `${w.price} coin`), said = each ? `${own} ${k.label}` : own;
+      // How it compares is said beside it too, by every client (ChoicePrice.beside), and so not in its words.
+      const label = versus ? said.replace(` · ${versus}`, '') : said;
       return { ...k, label, priced };
     });
   }

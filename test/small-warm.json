@@ -1625,6 +1625,7 @@
     "test/small/arena-walk.test.ts": 12,
     "test/small/cold-play-counts.test.ts": 17,
     "test/small/bought-to-wear.test.ts": 158,
-    "test/small/spell-range.test.ts": 4
+    "test/small/spell-range.test.ts": 4,
+    "test/small/bought-for-whom.test.ts": 108
   }
 }
