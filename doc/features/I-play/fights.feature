@@ -2436,6 +2436,30 @@ Feature: Fights that cost
     Status: open (1 Jan)
     When: M22-beta, Game
 
+  @OR-14358 @P1 @requirement
+  Scenario: Fire goes up a ladder from an ember to a field that burns, and one sees how far somebody has come
+    Wanted: "embrace this opportunity to establish an entire progression of fiery techniques" | the owner, 1 January (asks/2027-01-01-overdoing-the-juice.md; DR-733)
+    How: each step has its own shape and its own weight, and the first is small. Acceptance: the steps in one picture are put in order by whoever has
+      not seen them; three builds at the fifteenth level are told apart in thirty seconds of film
+    Status: open (1 Jan)
+    When: M22-beta, Game
+
+  @OR-14359 @P1 @requirement
+  Scenario: A web in the hall is ropes with height, which hold, sag, tear and burn
+    Wanted: "the effects (for _flame hands_ and _web_ especially) don't seem right" | the owner, 1 January (asks/2027-01-01-overdoing-the-juice.md; DR-733)
+    How: strung between walls, things and bodies, in front of some and behind others. Acceptance: who is held is seen to be held and pulls at
+      it; fire runs along it; no flat picture lies on the floor
+    Status: open (1 Jan)
+    When: M22-beta, Game
+
+  @OR-14360 @P1 @requirement
+  Scenario: A heavy blow in the hall is felt: time stops for a moment, the view shakes by its weight, and pieces fly
+    Wanted: "hit flashes and brief hit-stop … camera shake proportional to impact" | the owner, 1 January (asks/2027-01-01-overdoing-the-juice.md; DR-733)
+    How: from the one record of a blow, so that a fight by turns has it too. Acceptance: a small blow does nothing of it, a crowd struck at once
+      stops time once and not forty times, and who asks for less motion has none
+    Status: open (1 Jan)
+    When: M22-beta, Game
+
   @OR-14280 @P1
   Scenario: Two foes of a run ask for other feet than a rat does: one keeps off, and one is slow and goes to the sparks
     Spec: test/hall-foes.test.ts

@@ -6757,3 +6757,24 @@ effects"; "use continuous combat time properly there unless you've opted out". T
 Trade-off: three large rows leave less room for the foes, who are the picture of a fight; the rows give way first on a small screen.
 
 [The ask](architecture/mission-22/beta/asks/2027-01-01-the-explorer-joined-to-kyrie.md). Adds to: DR-225, DR-378, DR-720. Rows: OR-14355, OR-14356, OR-14357.
+
+### DR-733 · A fight overshoots for a while: it has a register of its own, and a range that is kept for what one becomes · 2027-01-01 · active
+The owner, 1 January: the effects of flame hands and web "don't seem right"; and the thoughts sent with it: "deliberately overshooting for a while";
+"preserving a meaningful dynamic range"; "increasing power should be _visibly intelligible_". The lead's calls, which can be taken back:
+
+- **The restraint of the page stays the page's.** In a fight a blow may stop time for a moment, shake the view by its weight, whiten whoever it
+  strikes, and throw pieces. This changes "nothing flashes" for whoever is struck in a fight, and for nothing else: never the whole screen, never a mark
+  or a word, never more than three times in a second on one spot, and not at all for whoever asks for less motion.
+- **The range is kept.** A first spell is small and quick. Fire has a ladder: an ember, a ray, a ball, a column, a falling star, and a field that burns.
+  Fireball begins lower than it does now, and grows. The names are the SRD's wherever it has one.
+- **Thirty seconds are enough to see what somebody has become,** by its colours, its shapes and how the ground is left.
+- **A web is a thing with height:** thick ropes from wall to floor and from one body to another, which sag, hold, tear and burn. It is no
+  drawing laid on the floor.
+- **Whoever plays is found at once,** however much goes on.
+- **It is tried by contrast:** three builds at the fifteenth level beside one another, one spell at several strengths, two that feed each other.
+  Balance and polish come after.
+
+Trade-off: it will be too much at times, and is cut back from there.
+
+[The ask](architecture/mission-22/beta/asks/2027-01-01-overdoing-the-juice.md). Adds to: DR-720, DR-728, DR-729, DR-732. Changes: DR-035 (for whoever is struck in a fight).
+Rows: OR-14358, OR-14359, OR-14360.
