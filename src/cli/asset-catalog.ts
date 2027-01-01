@@ -1,6 +1,6 @@
 import { readdir, readFile } from 'node:fs/promises';
 import { join } from 'node:path';
-import { HeadsFile } from '../campaign/heads-file';
+import { HeadsFile } from '../boot/heads-file';
 import { PackedLines } from '../../web/engine/packed-lines';
 import { AtomicFile } from './atomic-file';
 

@@ -2,7 +2,7 @@ import { describe, expect, it } from 'bun:test';
 import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { HeadsFile } from '../../src/campaign/heads-file';
+import { HeadsFile } from '../../src/boot/heads-file';
 
 // The adventures' heads kept for a tree (HeadsFile), as one start asks for them: once as its world is drawn, and again
 // as they are installed (OR-10932).

@@ -112,7 +112,7 @@ ignore = ["**/*.d.ts"]
 allow = { lang = [], runtime = ["lang"], player = ["lang", "runtime"], setting = ["lang", "runtime"], client = ["lang", "runtime", "player", "setting"] }
 
 [boundary.layers.modules]
-client = ["src/Kyrie.ts", "src/{boot,handbook,composition,cli,autoplay}/**", "web/**"]
+client = ["src/Kyrie.ts", "src/campaign/node-bundle-source.ts", "src/{boot,handbook,composition,cli,autoplay}/**", "web/**"]
 lang = "packages/kyr-lang/src/**"
 setting = ["src/{world,canon,paintings,registry}/**", "data/**"]
 player = "src/{session,presentation,ui,frame,narrative,creation}/**"

@@ -4,7 +4,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { KeptLowerings, MercyPhrases, ParseCache, SceneLowering, SceneScript, type Module, type ParseStorage }
   from 'kyr-lang';
-import { ParseStore } from '../../src/campaign/parse-store';
+import { ParseStore } from '../../src/boot/parse-store';
 
 // A scene's lowering is kept by its words, its phrases and the edition of the language that lowered it (OR-8097: the
 // dialect changes what a script lowers to; a lowering kept by an older edition must never be handed back). On disk

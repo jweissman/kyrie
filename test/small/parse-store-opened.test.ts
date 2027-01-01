@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'bun:test';
 import { ParseCache } from 'kyr-lang';
-import { ParseStore } from '../../src/campaign/parse-store';
+import { ParseStore } from '../../src/boot/parse-store';
 import { EngineHost } from '../../web/engine/engine-host';
 
 // A process that hosts the engine keeps its parses on disk (src/boot/node-boot.ts, booted): the specs

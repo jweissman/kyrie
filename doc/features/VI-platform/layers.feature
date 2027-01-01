@@ -2109,8 +2109,12 @@ Feature: Architecture and layers
       about those, which a package that stands alone may not (packages/kyr-lang/test/language-alone); two walk every
       chance of a floor for five to eight seconds and are the night's (plan-built and walked are their quick halves in
       the package); and discovery-scale measures a time, outside every gating lane. The cartographer
-      has its page (1 January, packages/kyr-cartographer/README.md, its example run by the package's readme spec). Left:
-      the runtime read for what looks back
+      has its page (1 January, packages/kyr-cartographer/README.md, its example run by the package's readme spec). The
+      runtime read for what looks back, the same day: 514 files, 45,202 lines, reach the language, the cartographer,
+      Deem and ohm-js, and no other layer. Four of them read a disk: the parses' store, the adventures' heads and the
+      tree they are of are in src/boot now, the bundles' source counts with the boots, and the runtime, the player and the
+      setting import none of them (test/small/layers; OwnBundles is the disk where nobody names a source). Left: nine
+      files that say a path in data/ for themselves, which the setting is to give; and the surface named, by DR-247
     When: M22-beta, Instruments
 
   @OR-14140 @P2 @requirement

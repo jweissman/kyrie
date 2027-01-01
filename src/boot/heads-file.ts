@@ -1,6 +1,6 @@
 import { existsSync, mkdirSync, readFileSync, renameSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
-import type { HeadsBuilt } from './head-drafts';
+import type { HeadsBuilt } from '../campaign/head-drafts';
 import { TreeContent } from './tree-content';
 
 // The adventures' heads as made for a tree (HeadDrafts), one file beside its other caches, under the content hash of

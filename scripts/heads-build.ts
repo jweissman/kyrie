@@ -5,7 +5,7 @@
 //   bun scripts/heads-build.ts
 import '../src/boot/preload';
 import { HeadDrafts } from '../src/campaign/head-drafts';
-import { HeadsFile } from '../src/campaign/heads-file';
+import { HeadsFile } from '../src/boot/heads-file';
 import { PlayTool } from '../src/cli/play-tool';
 import { Countries } from '../src/world/countries';
 import { Provinces } from '../src/world/provinces';

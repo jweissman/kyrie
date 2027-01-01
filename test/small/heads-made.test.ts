@@ -7,7 +7,7 @@ import { Quality } from '../../scripts/quality/quality';
 import { SiteSnapshots } from '../../scripts/site-snapshots';
 import { type Module, ModuleSource, ParseCache } from 'kyr-lang';
 import { HeadDrafts } from '../../src/campaign/head-drafts';
-import { HeadsFile } from '../../src/campaign/heads-file';
+import { HeadsFile } from '../../src/boot/heads-file';
 import { NodeBundleSource } from '../../src/campaign/node-bundle-source';
 import { HeadsMade } from '../../src/cli/heads-made';
 import { AdventureHeads } from '../../src/world/adventure-heads';

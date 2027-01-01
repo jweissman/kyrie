@@ -16,5 +16,9 @@ export class NodeBundleSource implements BundleSource {
     const id = relative(NodeBundleSource.root, path);
     return id && id !== '..' && !id.startsWith(`..${sep}`) && !isAbsolute(id) ? id.split(sep).join('/') : undefined;
   }
+  told(path: string): string {
+    const here = `${process.cwd()}/`;
+    return path.startsWith(here) ? path.slice(here.length) : path;
+  }
   read(path: string): Promise<string> { return readFile(path, 'utf8'); }
 }

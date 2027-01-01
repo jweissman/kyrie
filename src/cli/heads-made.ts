@@ -1,5 +1,5 @@
 import { join } from 'node:path';
-import { HeadsFile } from '../campaign/heads-file';
+import { HeadsFile } from '../boot/heads-file';
 
 // The adventures' heads made for a tree, if they are not (scripts/heads-build.ts), asked by whatever has a world drawn
 // by the page's own engine or takes its start's time: the engine's build (SiteBuild), the worlds made ahead for the

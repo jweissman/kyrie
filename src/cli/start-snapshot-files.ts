@@ -2,7 +2,7 @@ import { existsSync, mkdirSync, readFileSync, renameSync } from 'node:fs';
 import { readFile, writeFile } from 'node:fs/promises';
 import { gunzipSync, gzipSync } from 'node:zlib';
 import { join, resolve } from 'node:path';
-import { TreeContent } from '../campaign/tree-content';
+import { TreeContent } from '../boot/tree-content';
 import type { SnapshotStore } from '../session/start-snapshots';
 
 // Snapshot starts kept on disk (StartSnapshots, OR-2710): one gzipped file a start, under the engine's and the data's
