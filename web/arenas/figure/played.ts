@@ -37,7 +37,7 @@ export class PersonPlayed implements Played {
   pose(body: Body, seconds: number, by?: Carriage): Between {
     const { lies = 0, hurt = 0, light } = body, stance = light ? this.lit : this.stance;
     const now = lies ? this.poses.once('fall', lies, stance)
-      : this.shrunk(stance, by && !body.swing ? this.borne(by, stance, seconds) : this.does(body, stance, seconds),
+      : this.shrunk(stance, by ? this.borne(by, stance, [body, seconds]) : this.does(body, stance, seconds),
         hurt);
     if (by) { by.row = PersonPlayed.nearest(now); }
     return now;
@@ -45,8 +45,10 @@ export class PersonPlayed implements Played {
   private static nearest([a, b, t]: Between): number { return t < 0.5 ? a : b; }
   // With a weight of their own: as they stop, as they turn about, or as they go, and so far into it from what they were
   // at before.
-  private borne(by: Carriage, stance: Stance, seconds: number): Between {
+  private borne(by: Carriage, stance: Stance, [body, seconds]: readonly [Body, number]): Between {
     const { poses } = this, { stops, turns, mixes, from, gone, pace } = by, { nearest } = PersonPlayed;
+    // A blow goes on over the same steps.
+    if (body.swing) { return this.does({ ...body, gone, pace }, stance, seconds); }
     const now = stops ? poses.slowly(`${stance} stops ${stops.from}`, [Halts.moments, stops.part],
       Halts.bones.bind(Halts, stance, stops.from / Halts.steps)) : this.does({ gone, pace }, stance, seconds);
     if (from !== undefined && mixes < 1) { return [from, nearest(now), Halts.eased(mixes)]; }
