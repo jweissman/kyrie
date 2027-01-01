@@ -6412,3 +6412,25 @@ Trade-off: the whole is drawn before anybody lives in it. What the city's people
 
 [The ask](architecture/mission-22/beta/asks/2027-01-01-out-through-the-gate.md). Adds to: DR-685, DR-686. Replaces the end of DR-689. Rows: OR-14312 to
 OR-14316, OR-14118, OR-14146.
+
+### DR-714 · A spell is drawn from what it is by the books, and a beast is made from its kind of body · 2027-01-01 · active
+The owner, 1 January: "I'd rather we developed a coherent visual grammar for effects so that we can model almost all spells quickly (and then refine)
+rather than just add juice to random things"; "simple 3-space models for most beasts and enemy types". The lead's calls, which can be taken back:
+
+- **Four parts make every effect.** Its shape (a bolt, a ray, a burst, a cone, a line, a spread on the ground, a wall, an aura, a touch, a calling);
+  what it is of (fire, cold, force, lightning, acid, light, shadow, mind, death, earth, air, water, growth); its moments (gathered, gone, struck,
+  left behind, over); and its measure, which is the spell's own range, width, length of time and harm.
+- **The parts are read from the spell,** from its school, descriptors, range, targets and harm. Nothing is drawn by a spell's name until the rule has
+  drawn it, and then a hand entry changes only what it names.
+- **The parts say what they mean,** and say it everywhere alike: what a foe is about to do is told by the same shapes, in danger's red; harm,
+  help and hindrance are told apart; how strong a thing is shows by its size and its light, and not by more of everything.
+- **No effect is made by itself any more.** What the hall has now is put into the grammar or goes.
+- **A beast is a kind of body with its measures:** on two legs, on four, a bird, a bat, a serpent, a swimmer, an insect or spider, a many-armed thing,
+  a shapeless one, a dragon. Each has its bones, its ways of standing, going, striking and falling, and a dozen numbers; the kind and the
+  measures are read from the creature's type and size, with a line of its own where that is not enough.
+- **A page for each:** every spell in a book, played at a press, and every beast, turned about; each with the count of how many the rule draws and how
+  many want a hand.
+
+Trade-off: a rule draws many things passably before it draws one finely. The refining is by what is met most.
+
+[The ask](architecture/mission-22/beta/asks/2027-01-01-a-grammar-of-effects-and-beasts-in-the-round.md). Adds to: DR-692, DR-697. Rows: OR-14319, OR-14320.
