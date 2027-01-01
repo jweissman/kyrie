@@ -1,6 +1,7 @@
 import type { PluginBuilder } from 'bun';
 import { readFile } from 'node:fs/promises';
 import { join, relative, resolve } from 'node:path';
+import type { PaintingLook } from '../ports/presentation-resources';
 
 // How a script is written so that a browser is soonest done reading it (OR-13480): it is read whole before anything in
 // it is run, the engine's before its worker answers anything, and a new life's first press waits on what is left
@@ -14,10 +15,19 @@ export class ScriptText {
   // For the bundler: data of any size is a string the script parses as it is run, where it is read at all.
   static parsed(this: void, build: PluginBuilder) {
     build.onLoad({ filter: /\.json$/ }, async ({ path }) => {
-      const value = JSON.parse(await readFile(path, 'utf8')) as unknown, json = JSON.stringify(value);
+      const value = ScriptText.played(path, JSON.parse(await readFile(path, 'utf8'))), json = JSON.stringify(value);
       return typeof value === 'object' && json.length > ScriptText.least
         ? { contents: `export default /* @__PURE__ */ JSON.parse(${JSON.stringify(json)});`, loader: 'js' } : undefined;
     });
+  }
+  // What play reads of each painting's record (PaintingLook). What else was written of it, who it could sit for and
+  // when it was painted, is for the tool that files the paintings, and had been a third of it in both scripts.
+  static readonly looked = ['form', 'shows', 'light', 'season', 'weather'] as const satisfies (keyof PaintingLook)[];
+  private static played(path: string, value: unknown): unknown {
+    if (ScriptText.at(path) !== 'data/paintings/seen.json') { return value; }
+    const { paintings } = value as { paintings: Record<string, PaintingLook> };
+    return { paintings: Object.fromEntries(Object.entries(paintings).map(([id, look]) =>
+      [id, Object.fromEntries(ScriptText.looked.flatMap(k => look[k] === undefined ? [] : [[k, look[k]]]))])) };
   }
   // For the bundler: the authored files are no part of the engine's script (web/bundled-files.ts), which has none
   // (Scenarios.texts) until their own is read in.

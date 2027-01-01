@@ -599,6 +599,10 @@ All of it, batch by batch, is in [the news of r5](architecture/mission-22/beta/n
 - The opening's telling is read whole to its last line (OR-14390). A measure of time can have the machine to itself: `scripts/machine/alone.sh`.
 - In the hall the view no longer lurches after a level's films, by which everybody could turn into black boxes for the rest of a run; and a dead ogre stoops through a narrow door, where it stood for good.
 - Two people who are heard in two places are told of as two (OR-14391).
+- **Rooms and streets have far more to be made of.** Six traditions of building, each with its hall, door and chair; recesses in the thickness of a wall; stalls, barges, hearths,
+  shrines and ironwork; and ground for six kinds of country. Books and candles fall singly when a shelf is struck. They can be looked through in one page
+  (`bun scripts/props.ts html`).
+- **The page and its engine are a little lighter,** each by about a tenth of a megabyte: they carried notes on 1,600 paintings that only the tool which files them reads.
 
 ## Next to land
 

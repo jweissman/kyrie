@@ -2,6 +2,7 @@ import { describe, expect, it, spyOn } from 'bun:test';
 import { resolve } from 'node:path';
 import { Grammars } from 'kyr-lang';
 import * as ohm from 'ohm-js';
+import seen from '../../data/paintings/seen.json';
 import { ImportGraph } from '../../scripts/import-graph';
 import { ScriptText } from '../../src/cli/script-text';
 import type { Message } from '../../src/creation/protocol';
@@ -24,6 +25,20 @@ describe("the page's script", () => {
     expect(files.length).toBeGreaterThan(500);
     const engines = /^(?:src\/(?:Kyrie\.ts|canon\/|world\/|cli\/|boot\/)|web\/engine\/)/;
     expect(files.filter(f => engines.test(f)).sort()).toEqual(shows);
+  });
+  // The record of the paintings holds more of each than play reads, and is in the page's script and the engine's.
+  it('holds of a painting\'s record what play reads of it, and no more', async () => {
+    const built = await Bun.build({ entrypoints: [resolve(import.meta.dir, '../../data/paintings/seen.json')],
+      format: 'esm', plugins: [{ name: 'data-parsed', setup: ScriptText.parsed }] });
+    const script = await built.outputs[0]!.text();
+    const held = (0, eval)(script.slice(script.indexOf('JSON.parse('), script.lastIndexOf(')') + 1)) as {
+      paintings: Record<string, object> };
+    expect(Object.keys(held)).toEqual(['paintings']);
+    expect(Object.keys(held.paintings)).toEqual(Object.keys(seen.paintings));
+    for (const [id, look] of Object.entries(seen.paintings as Record<string, Record<string, unknown>>)) {
+      const read = ScriptText.looked.filter(k => k in look).map(k => [k, look[k]]);
+      expect(held.paintings[id]).toEqual(Object.fromEntries(read));
+    }
   });
   // The paintings, the voices, the sky, the buildings and the Atlas are what is shown; of the rest, these and no other.
   it('holds no table of the engine but the few it draws from', () => {
