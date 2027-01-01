@@ -76,7 +76,7 @@ export class Terrain {
   // Where feet have worn it bare, four points to a square.
   private trodden(): Field {
     const { sheet, sheet: { from, plan: { shapes } } } = this, out = sheet.coarse();
-    if (!sheet.ground) { return new Field(from.across * 4, from.down * 4); }
+    if (!sheet.ground && !shapes?.sky) { return new Field(from.across * 4, from.down * 4); }
     for (const { at, lies, line, wide = 1 } of shapes?.marks ?? []) {
       if (lies === 'earth') { out.with(...line ? Terrain.stretches(at, wide) : [at]); }
     }
@@ -114,16 +114,28 @@ export class Terrain {
     const few = Math.min(1, unit / 30), large = Math.min(1.7, Math.max(1, 20 / unit));
     for (let y = top - 1; y <= top + down; y++) {
       for (let x = left - 1; x <= left + across; x++) {
-        const dice = new Dice(x * 7919 + y * 104729 + 13), thick = 0.4 + 1.2 * dice.next();
+        const dice = new Dice(x * 7919 + y * 104729 + 13), long = this.long(x + 0.5, y + 0.5);
+        const thick = (0.4 + 1.2 * dice.next()) * long;
         for (let n = look.tufts * thick * few + dice.next(); n >= 1; n--) {
-          Terrain.tuft(on, [x + dice.next(), y + dice.next(), large], look.grass, dice);
+          Terrain.tuft(on, [x + dice.next(), y + dice.next(), large * long ** 0.5], look.grass, dice);
         }
-        if (dice.next() < look.stones * Math.max(0.4, few)) {
+        if (dice.next() < look.stones * Math.max(0.4, few) * (sheet.plan.shapes?.sky ? 0.3 : 1)) {
           this.stone(on, [x + dice.next(), y + dice.next(), large], dice);
         }
       }
     }
     return on;
+  }
+  // How long the grass is there, and how thick: three times as thick by the wall of a court, where nobody walks.
+  private long(x: number, y: number): number {
+    const { sky } = this.sheet.plan.shapes!;
+    if (!sky) { return 1; }
+    const off = sky.flatMap(line => line.map(([bx, by], i) => {
+      const [ax, ay] = line.at(i - 1)!, [dx, dy] = [bx - ax, by - ay];
+      const t = Math.min(1, Math.max(0, ((x - ax) * dx + (y - ay) * dy) / (dx * dx + dy * dy || 1)));
+      return Math.hypot(x - ax - t * dx, y - ay - t * dy);
+    })).reduce((a, b) => Math.min(a, b), 9);
+    return 0.8 + 2.2 * Math.max(0, 1 - Math.max(0, off - 1.5) / 3.5);
   }
   private static tuft(on: Brush, [x, y, large]: readonly [number, number, number],
     [dark, light]: readonly [Colour, Colour], dice: Dice): void {

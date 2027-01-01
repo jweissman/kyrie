@@ -6,6 +6,7 @@ import type { Brush, Colour, Paint } from './brush';
 import { HouseWalls } from './house-walls';
 import type { Mask } from './mask';
 import type { Sheet } from './sheet';
+import { Turf } from './turf';
 
 // What is wet: water, or what stands where water would.
 export type Wet = 'water' | 'lava' | 'ice';
@@ -23,7 +24,7 @@ export class Marks {
     if (sheet.plan.shapes?.theme === 'manor') { marks.boarded(); }
     for (const mark of sheet.plan.shapes?.marks ?? []) {
       if (mark.lies === 'ground' || mark.lies === 'slabs' || mark.lies === 'setts'
-        || (mark.lies === 'earth' && sheet.ground)) { continue; }
+        || (mark.lies === 'earth' && sheet.ground) || Turf.is(sheet, mark)) { continue; }
       if (mark.lies === 'water' || mark.lies === 'lava' || mark.lies === 'ice') {
         // Nothing told of before it is seen under it.
         on.clear(mark.at); wet[mark.lies].with(mark.at);

@@ -38,6 +38,5 @@ export { StructureJoined, type StructureWing } from './structure-joined';
 export { StructureStood } from './stand/structure-stood';
 export type { AskedStandOut, AskedStandRoom, AskedStandWay, Laid, StandAsked } from './stand/stood-asked';
 export { StructureWalked, type WalkedStructure } from './structure-walked';
-export type { Structure, StructureCut, StructureFixture, StructureLand, StructureMark, StructureRoom, StructureTheme,
-  StructureThing,
-  StructureFinish, StructureUse, StructureWay } from './structure-types';
+export type { Structure, StructureCut, StructureFixture, StructureLand, StructureMark, StructureRoom,
+  StructureSpan, StructureTheme, StructureThing, StructureFinish, StructureUse, StructureWay } from './structure-types';

@@ -7,11 +7,13 @@ import { Limbs } from './tree/limbs';
 import { TreeGrown, type GreatTree } from './tree/tree-grown';
 
 // One layer of what is over a floor, the lowest first.
-export type OverLayer = 'boughs' | 'leaves' | 'arches';
+export type OverLayer = 'boughs' | 'leaves';
 // What is over a floor and hides it, as the crown of a great tree does: of, the name of it among all that can be
 // pointed at (Pointed); beneath, where whoever stands is under it, in squares of the floor; crown, the outline of it as
-// it is seen in the picture.
-export interface Over { of: string; beneath: readonly Point[]; crown: readonly Point[]; layers: readonly OverLayer[] }
+// it is seen in the picture. layers: of what is as large as a crown, and is painted as the floor is; piece: of what is
+// small enough to be one picture, the box of that in squares of the plan.
+export interface Over { of: string; beneath: readonly Point[]; crown: readonly Point[]; layers?: readonly OverLayer[];
+  piece?: Box }
 
 // All that is over a floor, which is no part of the floor's own picture: whoever shows the two lays the one over the
 // other, and lets it go faint for somebody who is beneath. A great tree is grown for this and for nothing else of a
@@ -19,7 +21,21 @@ export interface Over { of: string; beneath: readonly Point[]; crown: readonly P
 export class Overhead {
   static readonly layers: readonly OverLayer[] = ['boughs', 'leaves'];
   static name({ at: [x, y] }: GreatTree): string { return `greattree@${x},${y}`; }
-  static of(plan: FloorPlan): Over[] {
+  // In the order that they are laid over the floor.
+  static of(plan: FloorPlan): Over[] { return [...this.arches(plan), ...this.trees(plan)]; }
+  private static arches(plan: FloorPlan): Over[] {
+    return Spanned.all(plan).map(span => {
+      const { box: piece, ...lines } = Spanned.outlined(plan, span);
+      return { of: Spanned.name(span), ...lines, piece };
+    });
+  }
+  // One arch by itself, by its name.
+  static piece(plan: FloorPlan, of: string, unit: number): Picture {
+    const span = Spanned.all(plan).find(s => Spanned.name(s) === of);
+    if (!span) { throw new Error(`Nothing over this floor is called ${of}`); }
+    return Spanned.picture(plan, span, unit);
+  }
+  static trees(plan: FloorPlan): (Over & { layers: readonly OverLayer[] })[] {
     return (plan.shapes?.trees ?? []).map(tree => ({ of: this.name(tree), layers: this.layers,
       beneath: this.outline(tree, 0, 0.45), crown: this.outline(tree, Limbs.lift, 0.8) }));
   }
@@ -41,7 +57,6 @@ export class Overhead {
   static picture(plan: FloorPlan, layer: OverLayer, unit: number, box: Box): Picture {
     const [left, top, across, down] = box, wide = across * unit, tall = down * unit;
     const rgba = new Uint8ClampedArray(wide * tall * 4);
-    if (layer === 'arches') { Spanned.over(rgba, plan, { wide, tall, unit, left, top }); return { wide, tall, rgba, box }; }
     for (const tree of plan.shapes?.trees ?? []) {
       const [x, y] = tree.at, [w, h] = tree.crown;
       if (x + w < left || y + h < top || x - w > left + across || y - h > top + down) { continue; }

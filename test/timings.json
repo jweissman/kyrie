@@ -3241,6 +3241,7 @@
     "test/hall-hand.test.ts": 900,
     "test/hall-browser.test.ts": 340,
     "test/hall-run.test.ts": 4200,
-    "test/hall-replay.test.ts": 900
+    "test/hall-replay.test.ts": 900,
+    "test/great-arcade.test.ts": 3400
   }
 }

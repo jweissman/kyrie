@@ -5,7 +5,7 @@ import type { Arena, ComeTo, Crystal, Phase, Pool, Spawn } from './arena-types';
 
 type Line = readonly Point[];
 type Look = Pick<Structure, 'theme' | 'land'> & Partial<Pick<Structure,
-  'wall' | 'thick' | 'foot' | 'piers' | 'monoliths' | 'worn' | 'made' | 'trees'>>;
+  'wall' | 'thick' | 'foot' | 'piers' | 'monoliths' | 'worn' | 'made' | 'trees' | 'views'>>;
 type Span = Omit<StructureSpan, 'from' | 'to'>;
 type Mark = Pick<StructureMark, 'lies' | 'tone' | 'line' | 'wide' | 'through'>;
 

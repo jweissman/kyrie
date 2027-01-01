@@ -34,6 +34,9 @@ export interface Structure {
   trees?: readonly GreatTree[];
   // Stone that is carried over its floors from pier to pier, painted apart as a crown is.
   spans?: readonly StructureSpan[];
+  // Where the land falls away to the south of a gate that is shut, and a town is seen far below: the middle of the
+  // gate, and how wide the road is.
+  views?: readonly { at: Point; wide: number }[];
   // Raised ground, each stretch of it lifted so far.
   tiers?: readonly { outline: readonly Point[]; lift: number }[];
   rooms: readonly StructureRoom[]; ways: readonly StructureWay[];
@@ -44,10 +47,11 @@ export interface Structure {
   // Open ground among its rooms that is no room: nobody goes there, and it is seen from those that stand by it.
   yards?: readonly StructureYard[];
 }
-// An arch between the middles of two piers, as wide as they are, or the walk over a gate. foot: how high it begins; rise:
-// how much higher its crown is; over: the stone on that; parapet: how high a low wall is along either edge of it.
+// An arch between the middles of two piers, as wide as they are, or the walk over a gate. foot: how high it begins;
+// rise: how much higher its crown is; over: the stone on that; parapet: how high a low wall is along either edge of
+// it; lit: there is a window in that stone, with a light behind it.
 export interface StructureSpan { from: Point; to: Point; wide: number; foot: number; rise: number; over: number;
-  parapet?: number }
+  parapet?: number; lit?: true }
 export interface StructureYard { outline: readonly Point[]; by: readonly string[] }
 export interface StructureRoom {
   // The author's word for it (drawing_room), and what it is called ("the drawing-room").

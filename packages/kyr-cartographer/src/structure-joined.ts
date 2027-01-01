@@ -22,6 +22,7 @@ export class StructureJoined {
         ways: [...all.ways, ...wing.ways, ...this.moved({ ...record, ways }, from).ways],
         marks: [...all.marks, ...wing.marks], fixtures: [...all.fixtures, ...wing.fixtures],
         ...(all.spans ?? wing.spans) && { spans: [...all.spans ?? [], ...wing.spans ?? []] },
+        ...(all.views ?? wing.views) && { views: [...all.views ?? [], ...wing.views ?? []] },
         ...(all.trees ?? wing.trees) && { trees: [...all.trees ?? [], ...wing.trees ?? []] } };
     }, { ...whole, from, size: [-right - left, -foot - top] });
   }
@@ -35,7 +36,7 @@ export class StructureJoined {
   private static lines(lines: readonly Line[], by: Point): Point[][] { return lines.map(l => this.line(l, by)); }
   // The same building, all of it so far along and so far down.
   private static moved(record: Structure, by: Point): Structure {
-    const { rooms, ways, marks, fixtures, trees, spans, tiers, breaches, yards } = record;
+    const { rooms, ways, marks, fixtures, trees, spans, views, tiers, breaches, yards } = record;
     return { ...record,
       rooms: rooms.map(r => ({ ...r, outline: this.line(r.outline, by), ...r.hole && { hole: this.line(r.hole, by) },
         ...r.piers && { piers: this.lines(r.piers, by) }, ...r.wells && { wells: this.lines(r.wells, by) } })),
@@ -44,6 +45,7 @@ export class StructureJoined {
       fixtures: fixtures.map(f => ({ ...f, at: this.box(f.at, by) })),
       ...trees && { trees: trees.map(t => ({ ...t, at: this.point(t.at, by) })) },
       ...spans && { spans: spans.map(s => ({ ...s, from: this.point(s.from, by), to: this.point(s.to, by) })) },
+      ...views && { views: views.map(v => ({ ...v, at: this.point(v.at, by) })) },
       ...tiers && { tiers: tiers.map(t => ({ ...t, outline: this.line(t.outline, by) })) },
       ...breaches && { breaches: this.lines(breaches, by) },
       ...yards && { yards: yards.map(y => ({ ...y, outline: this.line(y.outline, by) })) } };

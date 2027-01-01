@@ -19,6 +19,7 @@ import { Sheet } from './sheet';
 import { Things } from './things';
 import type { Lamp } from './thing-brush';
 import { Tiers } from './tiers';
+import { Vista } from './vista';
 import { Walls } from './walls';
 import { DoorsAndStairs } from './ways';
 
@@ -126,7 +127,9 @@ export class PlanRelief {
     const [x, y, w, h] = PlanBounds.of(plan), { shapes } = plan;
     // Of a place in the open as much is drawn as is seen of the land about it.
     const far = !shapes || shapes.land === 'under' ? 3 : shapes.marks.some(m => m.lies === 'ground') ? 9 : 5;
-    return [x - far, y - far, w + 2 * far, h + 2 * far];
+    const [right, foot] = (shapes?.views ?? []).reduce(([a, b], { at }) => [a, Math.max(b, at[1] + Vista.deep)],
+      [x + w + far, y + h + far]);
+    return [x - far, y - far, right - x + far, Math.ceil(foot) - y + far];
   }
   // So much of the plan as its picture is of.
   get seen(): Box {
@@ -140,6 +143,7 @@ export class PlanRelief {
     const { sheet: { wide, tall, unit, from }, part } = this;
     const { rgba } = new Raised(this, this.lamplight.lantern(this.plan, here), sun);
     Rooted.over(rgba, this);
+    Vista.over(rgba, this.sheet);
 
     if (!part) { return { wide, tall, rgba, box: [from.left, from.top, from.across, from.down] }; }
     const [w, h] = [part[2] * unit, part[3] * unit], off = PlanRelief.about * unit;

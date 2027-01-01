@@ -41,7 +41,8 @@ export class StructurePlan {
   }
   private plan(): FloorPlan {
     const { record, ground: { width, height } } = this,
-      { theme, land, wall, thick, foot, piers, monoliths, trees, spans, tiers, worn, marks, breaches, yards } = record;
+      { theme, land, wall, thick, foot, piers, monoliths, trees, spans, tiers, worn, marks, breaches, yards,
+        views } = record;
     const joined = record.ways.filter(w => this.rooms.has(w.a) && w.b !== undefined && this.rooms.has(w.b));
     const windows = StructureWindows.of(record, this.floor).map(w => ({ ...w, room: this.called(w.room) }));
     const ways = joined.map(w => this.way(w)), rooms = [...this.rooms.values()];
@@ -49,11 +50,11 @@ export class StructurePlan {
       leaving: record.ways.filter(w => !joined.includes(w)).flatMap(w => this.leaving(w)),
       fixtures: record.fixtures.flatMap(f => this.fixture(f)), floor: this.lying(rooms, ways),
       from: record.from ?? [0, 0],
-      shapes: { ...record.from && { framed: true as const }, theme, land: this.floor < 0 ? 'under' : land, marks: this.floor ? [] : marks, ...wall !== undefined
-        && { wall }, ...thick !== undefined
-        && { thick },
+      shapes: { ...record.from && { framed: true as const }, theme, land: this.floor < 0 ? 'under' : land,
+        marks: this.floor ? [] : marks, ...wall !== undefined && { wall }, ...thick !== undefined && { thick },
         ...foot !== undefined && { foot }, ...piers !== undefined && { piers }, ...monoliths && { monoliths },
-        ...trees && !this.floor && { trees }, ...spans && !this.floor && { spans }, ...this.skies(), ...worn !== undefined && { worn },
+        ...!this.floor && { ...trees && { trees }, ...spans && { spans }, ...views && { views } }, ...this.skies(),
+        ...worn !== undefined && { worn },
         ...windows.length && { windows },
         ...!this.floor && { ...tiers && { tiers }, ...breaches && { breaches },
           ...yards && { yards: yards.map(y => ({ ...y, by: y.by.map(id => this.called(id)) })) } } } };
