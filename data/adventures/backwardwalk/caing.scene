@@ -1,0 +1,43 @@
+---
+id: backwardwalk
+title: The Backward Walk
+---
+PERSON caing: Mother Caing, at cloister
+Role "the prioress of the Hours". Ancestry human. Pronouns she. Manner grim. Peaceable. Uses go.
+Plans 14 steps.
+*A small upright woman is setting the nine sundials right with a penknife and a very steady hand. She does not look round.*
+CAING (she says). The bucket carries cheese on Thursdays. Today is not Thursday. Nobody here has been given to wonder why that is a rule.
+AGAIN:
+CAING. Yes?
+Greets again "Mother Caing stands by the sundial in the middle of the court, with her back to the gate, and does not turn round." when rigged(party).
+FAREWELL:
+CAING. The gate is on the left. It does not stick.
+---
+SCENE caing-talk with caing
+> [id hild_rope] [once] Ask Mother Caing to lend the Hours' windlass
+CAING. A rope across the Sunder is a door. The Hours do not have doors. They have a gate and a wall, and a post outside the wall, three paces out, where a sister may stand. No.
+(learn hild_no)
+> [id hild_why] [once] [if you know hild_no] Ask Mother Caing what she is afraid of
+*The penknife stops.*
+CAING. The windlass wants twelve sisters. Twelve sisters will stand at a wall and watch a woman on a rope. Then nine of us will be looking at supper, and at each other, and at the gorge.
+CAING. For forty years nobody in this house has looked across. They have turned the wheel, in the spring, for the cheese. They will not turn it again if they have looked.
+(learn hild_fear)
+> [id hild_backs] [once] [if you know hild_fear] [when not hildAgrees(party)] Promise that the sisters will turn the wheel with their backs to the gorge
+*She turns round for the first time.*
+CAING. Backs.
+*She looks at you for some while.*
+CAING. It is the first idea anybody has had in this house since Lady Day. Twelve on the wheel, with their faces to the wall. I shall count the turns. Nobody will be asked to look.
+CAING. The rope comes down at first light. A door may be open for an evening.
+(hildAgrees)
+> [id hild_stay] [once] [if you know ide_wants] [when hildAgrees(party) and not ropeStays(party) and not hildCool(party)] Ask Mother Caing to let the rope stay a season
+*She is quiet for a moment.*
+CAING. Sister Ide has said something to you.
+YOU. She said she would sooner watch her walk than watch her stop.
+(check persuasion hard)
+*Mother Caing looks at the sundial in the middle of the court, which is nine minutes out.*
+CAING. A season. Then it is not a door. It is a window, and a window is a thing we have a rule for. I know you will say that was a clever word.
+CAING. It is. I shall not be able to say it twice.
+(ropeStays)
+OTHERWISE:
+CAING (not unkindly). It comes down at first light. I have said I would open the door for an evening, and I have.
+(hildCool)

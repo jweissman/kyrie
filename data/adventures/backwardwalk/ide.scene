@@ -1,0 +1,51 @@
+---
+id: backwardwalk
+title: The Backward Walk
+---
+PERSON ide: Sister Ide, at farpost
+Role "a sister of the Hours, seventy-four". Ancestry human. Pronouns she. Manner compassionate. Peaceable. Uses go.
+Plans 14 steps.
+*A woman in grey stands at a post three paces outside a wall, with a brass key on a string round her neck. She has the look of somebody who has been listening for a very long way off.*
+IDE (she says). You have come across the gap in a bucket. You are the first person who has done it for any reason but cheese.
+AGAIN:
+IDE. Is she well? No. You needn't. Ask me something else.
+Greets again "Sister Ide is at the post, with both her hands in her sleeves, and she is looking at the Undley post as if she were reading it." when rigged(party).
+Greets again "Sister Ide stands at the end of the rope with both hands out, and is not yet touching it." when crossed(party) and not hungUp(party) and not fellFar(party).
+FAREWELL:
+IDE. Mind the bucket. It has opinions.
+---
+SCENE ide-talk with ide
+> [id ide_who] [once] Ask Sister Ide what she keeps here
+IDE. The hours. Nine dials, none of them agree. Mother Caing says the valley's hour is the mean of them. I say it's the disagreement, and somebody ought to write it down. I have been writing it down for forty years.
+*She touches the key on its string.*
+IDE. It has never once come out to the same number.
+(time 1)
+> [id ide_hand] [once] [if you know wave] Ask Sister Ide about the hand at dusk
+*She does not pretend not to know what you mean.*
+IDE. Every evening. I have a very poor memory for most things, and I have never missed it. Is she thin? Does she sit up? She was a great one for sitting very straight.
+YOU. She sits at the very edge. She has a flask.
+IDE. Of course she has.
+> [id ide_sight] [once] [if you know sabine_sight] Tell Sister Ide that Sabine is losing her sight
+*She sits down on the footstone of the post, and it takes her some time.*
+IDE. I knew. Her hand has been coming up earlier each evening, before I have got here. That is a person practising so as not to miss.
+IDE. How long?
+YOU. The evening after tomorrow.
+IDE. Then it is tomorrow.
+*She says it quite evenly.*
+> [id ide_why] [once] [if you know axe] Ask Sister Ide why the rope was cut
+IDE. He told you that?
+YOU. He did not tell me anything.
+IDE. No. He would not.
+*She winds the key's string round a finger, and unwinds it.*
+IDE. She fell in the August. Forty feet, onto the shelf, and got up, and walked the rope back with one arm hanging, and was on it again on the next dry evening. I stood at this post and counted her steps.
+IDE. I could not ask her to stop. She would have stopped if I had asked, which was the whole of the difficulty. So I asked the one man in Undley who would take an axe to a rope without asking me why.
+YOU. He never said.
+IDE. I asked him not to. I did not think he would keep it so well.
+(learn ide_asked)
+> [id ide_wish] [once] [if you know ide_asked] Ask Sister Ide what she wants now
+IDE. I have had forty-four years to think of something better than an axe, and I have not.
+IDE. I would sooner watch her walk than watch her stop. Tell her yes.
+(learn ide_wants)
+> [id ide_hild] [once] [if you know hild_fear] Ask Sister Ide about Mother Caing
+IDE. Hild is afraid of a thing she is right to be afraid of. Do not tell her it is safe. She will know you are lying, and she has a very good memory for it.
+IDE. Tell her nobody need look.

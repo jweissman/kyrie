@@ -1,0 +1,33 @@
+{
+  "version": 1,
+  "source": [
+    "facts.kyr",
+    "site.kyr",
+    "rope.kyr",
+    "sabine.scene",
+    "corin.scene",
+    "mab.scene",
+    "fendler.scene",
+    "ide.scene",
+    "caing.scene",
+    "lay.scene",
+    "aims.scene",
+    "endings.kyr",
+    "endings.scene",
+    "company.kyr"
+  ],
+  "rules": [
+    "world"
+  ],
+  "globals": [
+    "party"
+  ],
+  "canon": [
+    "imbar"
+  ],
+  "exports": {
+    "party": "party",
+    "region": "country",
+    "road": "road"
+  }
+}

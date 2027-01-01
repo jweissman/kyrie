@@ -1,0 +1,22 @@
+{
+  "version": 1,
+  "name": "The Backward Walk",
+  "pitch": {
+    "heading": "The Backward Walk",
+    "text": "Sabine Tholl, rope-dancer, has a hand to raise at dusk across a gorge and three evenings of sight left to do it. Her brother cut the rope forty-four years ago. The wind in the Sunder drops for one hour tomorrow, at six."
+  },
+  "modules": [
+    {
+      "id": "backwardwalk",
+      "bundle": "../adventures/backwardwalk/module.json"
+    }
+  ],
+  "party": [
+    {
+      "name": "Tester",
+      "raceId": "elf",
+      "classId": "ranger",
+      "backgroundId": "hunter"
+    }
+  ]
+}

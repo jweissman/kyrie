@@ -1,0 +1,31 @@
+---
+id: backwardwalk
+title: The Backward Walk
+---
+PERSON fendler: Widow Fendler, at counter
+Role "the chandler". Ancestry human. Pronouns she. Manner jovial. Peaceable. Uses go.
+Plans 14 steps.
+*A wide woman behind a counter of pitch and twine is putting a price on a rat-trap, and saying it aloud as she writes.*
+FENDLER (she says). Fourpence and a promise. Mind the hemp in the window. It is spoken for.
+AGAIN:
+FENDLER. Still spoken for.
+Greets again "Widow Fendler is not in the shop. Her window is empty of hemp, and there is a note on the counter: GONE TO THE LIP." when crossed(party).
+FAREWELL:
+FENDLER. Mind the twine. It bites.
+---
+SCENE fendler-talk with fendler
+> [id fen_hemp] [once] Ask Widow Fendler about the good hemp in the window
+FENDLER. The Rì's Factor has had it promised since Michaelmas, for a hawser he will never order. Twenty gold, and I'll say the damp got it.
+*She looks at you over her spectacles.*
+FENDLER. Or I could let it go for a reason. If it is a better reason than the Factor's. I have not yet met one.
+> [id fen_reason] [once] [if you know sabine_sight] [when hempQ(party) < 2] Tell Widow Fendler who the rope is for
+*She takes off her spectacles.*
+FENDLER. I was eleven. She did the wheelbarrow on the rope, with my brother in it, and a hen on her head for the look of the thing. My brother still says it was the best day of his life, and he has had the navy since.
+FENDLER. The window. Take it. I shall tell the Factor it was the damp.
+(learn slack_told)
+(Set hempQ(party) to 2.)
+> [id fen_dob] [once] Ask the Widow whether Dob could walk a strand
+FENDLER. Dob!
+*A boy of twenty with a pie in one hand comes out of the back, and is told.*
+FENDLER. He can walk backward for an hour if there is a pie at the end of it. Five hours, if you sit behind him and describe the pie. He'll do it. He will not think about it. About the fourth hour he will start to.
+(dobWalks)

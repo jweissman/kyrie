@@ -1,0 +1,46 @@
+Module backwardwalk "The Backward Walk" {
+  // Undley lies along the near lip of the Sunder. The House of the Hours stands on the far one, two hundred fathoms off.
+  Description "Undley's ropewalk has four hundred yards of shed and one rope-dancer, and the rope-dancer has not stood on a rope in forty-four years. Tomorrow at dusk the wind in the Sunder drops for an hour.".
+  Place country "the Sunder country" is region within imbar.
+  Place approach "the road to Undley" is wilderness within country.
+  Place town "Undley" is settlement within country.
+  Place hours "the House of the Hours" is site within country.
+  Place ropewalk "the ropewalk" is building within town.
+  Place shop "Fendler's chandlery" is building within town.
+  Place road "the Undley road" is room within approach.
+  Place green "the green" is room within town outdoors.
+  Place lip "the lip of the Sunder" is room within town outdoors.
+  Place walk "the walk" is room within ropewalk.
+  Place tarhouse "the tar house" is room within ropewalk.
+  Place loft "the hemp loft" is room within ropewalk.
+  Place counter "the chandlery" is room within shop.
+  Place farpost "the post of the Hours" is room within hours outdoors.
+  Place cloister "the cloister of the Hours" is room within hours.
+  Passage lane "the Undley road" is road between road and green taking 10 minutes.
+  Passage cliffpath "the path along the lip" is path between green and lip taking 5 minutes.
+  Passage ropewalk_door "the ropewalk door" is door between green and walk taking 2 minutes.
+  Passage tar_door "the tar house door" is door between walk and tarhouse.
+  Passage loft_ladder "the loft ladder" is ladder between tarhouse and loft
+    opening when loftOpen(party).
+  Passage shop_door "the chandlery door" is door between green and counter taking 2 minutes.
+  Passage bucket "the cheese bucket" is ferry between lip and farpost taking 20 minutes.
+  Passage wall_gate "the gate in the Hours wall" is gate between farpost and cloister taking 2 minutes.
+
+  // The story's days are the company's: the first is the one it comes on. The wind in the Sunder drops for an hour on
+  // the second evening, at six.
+  Relation came(group). Measure cameOn(group).
+  Rule days_begin when within(party, country) and not came(party) { Assert came(party). Set cameOn(party) to day(clock). }
+  Query nextDay() means came(party) and day(clock) - cameOn(party) == 1.
+  Query slackHour() means came(party) and ((nextDay() and hour(clock) >= 18) or day(clock) - cameOn(party) >= 2).
+  Query slackOver() means came(party) and ((nextDay() and hour(clock) >= 19) or day(clock) - cameOn(party) >= 2).
+  Query dusk() means hour(clock) >= 17 and hour(clock) < 19.
+
+  Observe road_scene at road when true "The road comes along the edge of a drop and ends at a green. A tower of hemp-smoke stands over the roofs, and under it, low and very long, a shed with no windows.".
+  Observe green_scene at green when true "Undley is one street, all of it facing the gorge and none of it looking. The ropewalk runs off to the east, a shed a furlong long.".
+  Observe lip_scene at lip when true "The ground stops. Two hundred fathoms off, across air the colour of milk, a wall and a post stand on the other lip. A wind comes up out of the Sunder and goes past you steadily, like a river with somewhere to be.".
+  Observe walk_scene at walk when true "The shed is four hundred yards long and twelve feet wide, and the far end is dark. Along it run iron hooks on posts. The floor is worn into a path down the middle by people walking it backward.".
+  Observe tar_scene at tarhouse when true "A brick copper, cold, and a wall of nails with coils on them. One nail has a ring of black iron and a leather strap, and nothing else near it.".
+  Observe loft_scene at loft when true "The loft runs the length of the tar house under the roof. Down one side, in rows, in clean paper, hang forty-four years of hemp. The newest is a little greener than the rest.".
+  Observe shop_scene at counter when true "Pitch, twine, lamp-oil, rat-traps and one very good hemp, stacked by the window where it is not to be touched.".
+  Observe cloister_scene at cloister when true "A square court with a sundial in the middle and nine sundials on the walls, each a few minutes out from the next. Nobody is looking at the gorge.".
+}

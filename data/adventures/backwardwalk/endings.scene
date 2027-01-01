@@ -1,0 +1,47 @@
+---
+id: backwardwalk
+title: The Backward Walk
+---
+ENDING hands_across: Hands Across when over() and crossed(party) and sound()
+*She steps off the rope onto the lip of the Hours in her bare feet, and sits down on the grass because her knees have decided it. Sister Ide comes to the post. Nobody in either place has a word ready. They hold one another's hands, at arm's length, as people do who have practised the distance for forty-four years and find it has closed.*
+[when at(party, lip)] *From the Undley side you can see the two of them at the post, one sitting, one standing, and the whole street on the lip behind you with its hats in its hands. Somebody says, 'Well,' and nobody answers.*
+[when at(party, farpost)] *From the post you can hear what they say to one another, and you do not listen. You look at the gorge instead, as Mother Caing is looking at the wall, and for the same reason.*
+[when sabineTold(party)] *'I know,' Sabine says at last. 'He never told me. I had it from a stranger.' 'Good,' says Ide, 'I'd been hoping it would be somebody I did not have to look at.'*
+[when hempQ(party) >= 3] *Corin Tholl stands at the Undley post with his hand on the rope, and it does not shake. He has been standing so since six, and will not take it off until she has reached the wall.*
+[when ropeStays(party)] *The rope stays a season. Mother Caing has given it a name in the house rules that is not door.*
+[when hildAgrees(party) and not ropeStays(party)] *At first light twelve sisters with their faces to the wall let the rope down into the Sunder, and Corin Tholl, at the other end, helps.*
+---
+ENDING on_the_traveller: The Parcel Ring when over() and crossed(party) and hungUp(party)
+*Forty people on the lip of the Sunder watch Sabine Tholl swing at the end of a strap, forty fathoms from anywhere, saying what she thinks of the hemp. The twelve sisters at the windlass do not turn round. Mother Caing does. She says, 'Haul,' and they haul, and Sabine Tholl comes the last fifty fathoms to the far lip in a cheese bucket on a line the thickness of a thumb, with her boots in her lap and her face like thunder, and is tipped out at the post at Sister Ide's feet.*
+*Ide is laughing. The Hours have not heard it in forty years, and nine sundials strike.*
+[when sabineTold(party)] *'You knew,' says Sabine, from the grass. 'I was told,' says Ide. 'By a stranger. I asked him not to, and he did.' 'Good,' says Sabine, and takes her hand.*
+[when ropeStays(party)] *The rope stays a season, in two parts, and nobody in either place complains.*
+---
+ENDING the_drop: The Drop when over() and crossed(party) and fellFar(party)
+*She goes without a cry. A woman in grey at the far post has both hands out, and keeps them out. The Hours' nine sundials stand a few minutes apart in the afternoon sun, and nobody in that house looks at the gorge for a long time.*
+*They find her on the shelf, at ninety fathoms, with her boots beside her. Corin Tholl brings her up himself, with Mab and a rope he does not look at, and it is the only one he has ever laid that he cuts up afterward, with the axe.*
+[when sabineTold(party)] *'Ide asked,' you had told her. She went out on the rope the more lightly for it.*
+---
+ENDING the_hand: The Hand when over() and not crossed(party)
+*The slack goes by. The wind comes up out of the Sunder again at seven like a tide coming in, and Sabine Tholl is still on her stool at the lip with her boots off and her hand in the air. At the far post a small grey figure raises one back.*
+[when not laid(party)] *There is no rope. There has not been one in forty-four years, and now there is nothing to say for it but hemp in a loft, or not.*
+[when laid(party) and not rigged(party)] *The rope lies coiled in the walk, a furlong of good work. The Hours did not have a gate open for it.*
+[when stopped(party)] *The rope hangs in the air between the posts, humming in the wind, and she has not set foot on it. 'You were right,' says Sabine, 'and I shall never forgive you.' A week later she will bring you a flask.*
+[when hempQ(party) >= 3] *Corin Tholl comes out of the tar house at dusk, for the first time in forty-four years, and stands at the lip beside his sister. He does not say a word. He puts up his right hand, and it is quite steady.*
+[when sabineTold(party) and not stopped(party)] *She knows why. It is in her face as she waves. It has made the waving a different thing.*
+---
+EVENT fo_corin when over() and not fatedCorin(party)
+*Corin Tholl has hung the navy's hawsers in the walk and put the ropewalk's one hook out into the road, with a board on it: THIRD STRAND WANTED. APPLY TO MAB.*
+(fatedCorin)
+---
+EVENT fo_mab when over() and not fatedMab(party)
+*Mab Duer has begun to walk forward. It has not gone well. She says she will go back to backward, when her knees have stopped being surprised.*
+(fatedMab)
+---
+EVENT fo_fendler when over() and not fatedFendler(party)
+*Widow Fendler has put a very little hemp back in her window, and a card in front of it: SPOKEN FOR, and under that, in a different hand, by whom.*
+(fatedFendler)
+---
+EVENT fo_hild when over() and crossed(party) and not fellFar(party) and not fatedHild(party)
+*Mother Caing, when the last light has gone, is found at the post of the Hours with her back to the gorge. She says she was setting the dial. The dial is at the other end of the court.*
+(fatedHild)

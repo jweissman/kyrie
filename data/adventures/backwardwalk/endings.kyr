@@ -1,0 +1,11 @@
+Module backwardwalk "The Backward Walk" {
+  // Told when the slack is over: at once if she crossed, and at seven if she did not.
+  Query over() means crossed(party) or slackOver().
+  Relation fatedCorin(group). Relation fatedMab(group). Relation fatedFendler(group). Relation fatedHild(group).
+  Milestone ms_wave "The hand at dusk" worth 10 when knows(party, wave).
+  Milestone ms_truth "Why the rope was cut" worth 30 when knows(party, ide_asked).
+  Milestone ms_loft "Forty-four years of hemp" worth 20 when hempQ(party) >= 3.
+  Milestone ms_laid "The rope is laid" worth 40 when laid(party).
+  Milestone ms_rigged "The rope stands across the Sunder" worth 40 when rigged(party).
+  Milestone ms_crossed "Sabine Tholl walks the Sunder" worth 60 when crossed(party) and not fellFar(party).
+}

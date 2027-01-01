@@ -1,0 +1,64 @@
+---
+id: backwardwalk
+title: The Backward Walk
+---
+PERSON corin: Corin Tholl, at tarhouse
+Role "the master ropewalker". Ancestry human. Pronouns he. Manner stoic. Peaceable. Uses go.
+Plans 14 steps.
+*A big man in a leather apron is looking into a cold copper. His right hand is tucked into his left armpit, and he has the manner of somebody who has put it there so as not to be asked.*
+CORIN (he says). The walk is shut. The hemp is bad. Come back when it is not.
+AGAIN:
+CORIN. Still bad.
+Greets again "Corin Tholl is at the bench in the walk with the loft's hemp in front of him. He has not touched it." when hempQ(party) >= 3 and not laid(party).
+Greets again "Corin Tholl stands at the top of the lay with his hand flat on the wooden cone, and it is steady." when laid(party) and not crossed(party).
+Greets again "Corin Tholl looks at the cold copper. It is not the same look." when sabineTold(party) and not laid(party).
+FAREWELL:
+CORIN. Mind the tar.
+---
+SCENE corin-talk with corin
+> [id cor_rope] [once] Ask Corin for a rope across the Sunder
+CORIN. I have the navy's hawsers at the front of the shed and nothing at the back. What there is, is bad. It has been bad since the Rì was a boy.
+*He looks at the copper.*
+CORIN. It is known who wants it. It is known in Undley. Nobody says.
+> [id cor_hand] [once] Ask Corin about his hand
+*He takes it out of his armpit and holds it out. It is quite steady, until he looks at it.*
+CORIN. It keeps its own time now. Four days in seven. A lay wants the top held level for five hours, and there are days I cannot hold a spoon in a gale.
+CORIN. You will not say that to Mab.
+(learn corin_hand)
+> [id cor_axe] [once] [if you know axe] Ask Corin about the axe
+*He does not look up from the copper.*
+CORIN. Yes.
+YOU. Why?
+CORIN. I gave my word, once. It is the only thing I ever gave that I was not paid for. I have kept it very well.
+> [id cor_hire] [once] [if you know sabine_hires] [when not corinWilling(party)] Tell Corin that Sabine is hiring him
+*He sets down the poker. It takes him some time.*
+CORIN. Hiring.
+CORIN. Forty-four years, and she says it as she would to a stranger with a fair to get to.
+*Something in his shoulders gives, very slightly.*
+CORIN. Very well. I am hired. Hemp that is not bad, three walkers, and one at the top who can hold still. Mab. One of you. And a third who can walk backward for five hours without a word.
+(corinWilling)
+> [id cor_ide] [once] [if you know ide_asked] [when not corinKnows(party)] Tell Corin that Ide has told you
+*He sits down, heavily, on the lip of the copper.*
+CORIN. She said I would never say. I have not.
+*He turns the bad hand over, and looks at the palm.*
+CORIN. She did not say you would not. Is she well?
+YOU. She raises her hand every evening. She has a key on a string. She asked me to say yes.
+CORIN. Yes to what?
+YOU. To her coming.
+*He puts the hand under his arm, and then takes it out again, and leaves it on his knee.*
+CORIN. Then I shall lay it. Not for the navy. Not for hire.
+(corinWilling) (corinKnows)
+> [id cor_loft] [once] [if you know loft_told] [when corinWilling(party) and not loftOpen(party)] Ask Corin about the loft
+*He is quiet long enough that Mab's count can be heard from the walk.*
+CORIN. I thought, when she asks, I shall have something by me. It is the wrong thing to do with an autumn. I have done it forty-four times.
+CORIN. I said the hemp was bad because it is the only lie I can tell that is not a lie. It is bad for anything but this.
+*He takes a key off his apron and puts it on the bench.*
+CORIN. The ladder is in the tar house. Mind the last nine. They are this year's.
+(loftOpen)
+> [id cor_told] [once] [when sabineTold(party) and not laid(party)] Tell Corin that Sabine knows
+*He is a long time answering.*
+CORIN. What did she say?
+YOU. That she is angry with you for not telling her.
+CORIN. Good.
+*He says it so softly you nearly miss it.*
+CORIN. I would sooner she was angry for the right thing.

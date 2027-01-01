@@ -1,0 +1,7 @@
+// The Backward Walk, played by the labels a player sees: the way in.
+Module backwardwalk_first "The Backward Walk, the way in" {
+  Spec arrives "the road comes to the green, and the lip is a walk away" seed backwardwalk {
+    Play arrive, "To the lip".
+    Expect at(party, lip).
+  }
+}

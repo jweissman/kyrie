@@ -1,0 +1,38 @@
+---
+id: backwardwalk
+title: The Backward Walk
+---
+PERSON mab: Mab Duer, at walk
+Role "a ropewalker's apprentice, a girl of fourteen". Ancestry human. Pronouns she. Manner cheerful. Peaceable. Uses go.
+Plans 14 steps.
+*It is a shed four hundred yards long, and a girl is walking backward down the middle of it with hemp wound round her middle, and does not turn round when the door opens.*
+MAB (she says). Hundred and six, hundred and seven. He is in the tar house. Hundred and eight. Can you walk backward?
+AGAIN:
+MAB. Hundred and forty. Don't stand in the path, it's the only one.
+Greets again "Mab Duer is at the hooks with a fistful of hemp, counting to herself with her eyes shut." when laid(party) and not rigged(party).
+Greets again "Mab Duer is walking the shed backward, with nothing in her hands, for the pleasure of it." when rigged(party).
+FAREWELL:
+MAB. Hundred and ninety. Mind the tar.
+---
+SCENE mab-talk with mab
+> [id mab_how] [once] Ask Mab how a rope is laid
+MAB. Three strands. Three walkers, one each, going backward, paying out off their waist as they go. Then a man at the other end with the top, which is a wooden cone with three grooves, and he walks forward and the strands twist into one. It is all twist, that's the secret. Everything holds because it is trying to come undone in three directions at once.
+*She goes another six paces before she says it.*
+MAB. Hundred and forty-four. You go backward so you can see it go wrong coming. Forward, you only see it go wrong after.
+> [id mab_corin] [once] Ask Mab about Corin
+MAB. He does not come out for Sabine, and he does not come out for the tax, but that's different, he's only rude. Hundred and fifty-one. His hand's been bad since the spring. He says it is the damp. It is not the damp. It has been dry since March.
+> [id mab_loft] [once] [if you know corin_hand] Ask Mab what the loft is for
+MAB. The navy. He says. The navy has never been up.
+*She turns her head a little, as though the shed might be listening.*
+MAB. Every Midsummer he goes up with a lantern and comes down with the old stuff on his back and burns it in the copper. And every autumn he goes up with new. It doesn't smell of anything bad. It smells like. I don't know. A field in the first week of September.
+(learn loft_told)
+> [id mab_ring] [once] Ask Mab about the black ring on the tar-house nail
+MAB. Traveller. It rides the rope, and a harness hangs off it. For parcels. For Sabine, once, they say. He oils it on Tuesdays.
+MAB. Nobody has ever asked him why Tuesdays.
+*She stops counting, which you have not seen her do.*
+MAB. Take it. He will say nothing, and that is yes.
+(+1 traveller) (learn traveller_told)
+> [id mab_back] [once] Ask Mab to show you how to walk backward
+MAB. Don't look. Everyone looks. Hundred and sixty, and don't feel for the floor with your heel, that's how you sit down. Think of where you have been, and step away from it.
+*She demonstrates. You try. On the fourth step you have an opinion of the floor.*
+MAB. Once I walked backward to Fendler's and came home with the wrong shoes. It is a great responsibility.

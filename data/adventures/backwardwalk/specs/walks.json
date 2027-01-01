@@ -1,0 +1,132 @@
+{
+  "arrive": [
+    "To the green"
+  ],
+  "sabineAsks": [
+    "To the lip",
+    "Ask Sabine what she is looking",
+    "Ask Sabine how well",
+    "Ask Sabine what became",
+    "Ask Sabine when a rope",
+    "Ask Sabine to ask"
+  ],
+  "hired": [
+    "To the green",
+    "Into the ropewalk",
+    "To the tar house",
+    "Ask Corin about his hand",
+    "Tell Corin that Sabine is hiring"
+  ],
+  "loft": [
+    "To the walk",
+    "Ask Mab what the loft",
+    "To the tar house",
+    "Ask Corin about the loft",
+    "To the hemp loft",
+    "Carry the loft",
+    "To the tar house",
+    "To the walk",
+    "Out to the green"
+  ],
+  "sabineWalksLoft": [
+    "To the lip",
+    "Tell Sabine whose hemp",
+    "Ask Sabine to walk the third strand",
+    "To the green",
+    "Into the ropewalk"
+  ],
+  "lay": [
+    "Lay the rope"
+  ],
+  "ring": [
+    "Ask Mab about the black ring"
+  ],
+  "toHours": [
+    "Out to the green",
+    "To the lip",
+    "To the post of the Hours"
+  ],
+  "ide": [
+    "Ask Sister Ide about the hand",
+    "Ask Sister Ide why the rope",
+    "Ask Sister Ide what she wants"
+  ],
+  "caing": [
+    "To the cloister",
+    "Ask Mother Caing to lend",
+    "Ask Mother Caing what she is afraid",
+    "Promise that the sisters",
+    "To the post"
+  ],
+  "haul": [
+    "Have the sisters haul",
+    "To the lip of the Sunder"
+  ],
+  "fendlerReason": [
+    "To the green",
+    "Into Fendler's",
+    "Tell Widow Fendler who",
+    "Ask the Widow whether Dob"
+  ],
+  "fendlerDob": [
+    "To the green",
+    "Into Fendler's",
+    "Ask the Widow whether Dob"
+  ],
+  "junk": [
+    "To the walk",
+    "Pick old rope to fibre"
+  ],
+  "slack": [
+    "=day 2 17:50",
+    "?Wait a while",
+    "?Wait a while",
+    "?Wait a while"
+  ],
+  "dusk": [
+    "=day 2 17:50",
+    "Wait a while",
+    "Wait a while",
+    "Wait a while"
+  ],
+  "tarToHours": [
+    "?To the walk",
+    "Out to the green",
+    "To the lip",
+    "To the post of the Hours"
+  ],
+  "strandAsk": [
+    "Out to the green",
+    "To the lip",
+    "Ask Sabine to walk the third strand",
+    "To the green",
+    "Into the ropewalk"
+  ],
+  "dobFromWalk": [
+    "Out to the green",
+    "Into Fendler",
+    "Ask the Widow whether Dob",
+    "Out to the green",
+    "Into the ropewalk"
+  ],
+  "caingBare": [
+    "To the cloister",
+    "Ask Mother Caing to lend",
+    "Ask Mother Caing what she is afraid",
+    "Promise that the sisters",
+    "To the post"
+  ],
+  "fit": [
+    "Fit the traveller"
+  ],
+  "listen": [
+    "Listen at it"
+  ],
+  "stopHer": [
+    "Ask Sabine to wait"
+  ],
+  "late": [
+    "=day 2 19:05",
+    "?Wait a while"
+  ]
+}

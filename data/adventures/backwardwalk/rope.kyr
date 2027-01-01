@@ -1,0 +1,74 @@
+Module backwardwalk "The Backward Walk" {
+  // The hemp, the lay, the haul and the crossing. A rope's strength is its hemp (junk 1, the chandler's 2, Corin's
+  // loft 3) and one more if Sabine walks the third strand: three holds her, less parts at the middle.
+  Kind traveller "the traveller" is treasure worth 0 weighing 1 described "A ring of black iron on a leather strap, oiled. It rides a rope, and a harness hangs from it. It is meant for parcels.".
+  Thing post "the Undley post" at lip {
+    Tries listening.
+    State standing "An oak post sunk in the lip, with an iron ring a hand above the ground. The ring is worn bright on one side.".
+  }
+  Observe post_bare near post when tried(post, listening) and not rigged(party) "There is no sound in the post. The wind in the Sunder goes by it with a long note of its own.".
+  Observe post_true near post when tried(post, listening) and rigged(party) and sound() "You put your hand on the rope and pluck it once. A single clean note goes out over the gorge, reaches the wall, and comes back." teaches rope_true.
+  Observe post_wrong near post when tried(post, listening) and rigged(party) and not sound() "You put your hand on the rope and pluck it once. The note goes out clean, and at the middle it goes flat, and the flat note comes back alone." teaches rope_wrong.
+
+  Action pick_junk "Pick old rope to fibre, with Mab" once at walk {
+    Requires hempQ(actor) < 1.
+    Time 3 hours.
+    On success { Set hempQ(actor) to 1. }
+    Result "Three hours at a bench, unlaying a hawser the navy sent back and Corin kept. It comes apart into short, grey, tired fibre. Mab counts it by the handful and says it will hold a parcel.".
+  }
+  Action buy_hemp "Buy the good hemp in the window for twenty gold" once at counter with fendler for 20 gold {
+    Requires hempQ(actor) < 2.
+    On success { Set hempQ(actor) to 2. }
+    Result "Widow Fendler counts the coin twice and the hemp once, and has it out of the window before the Rì's Factor can walk in and be angry about it. 'That's a sound fibre,' she says. 'It is not a kind one. Whoever lays it wants to know what they're doing.'".
+  }
+  Action bring_loft "Carry the loft's hemp down to the walk" once at loft {
+    Requires loftOpen(actor) and hempQ(actor) < 3.
+    Time 1 hour.
+    On success { Set hempQ(actor) to 3. }
+    Result "Forty-four papers of hemp, each with its year in pencil on the fold. You take the last nine down, in your arms, and lay them along the bench. The fibre is the colour of butter and as long as your forearm. Mab does not count. Corin stands in the door of the tar house with his bad hand in his armpit, and watches you handle it like a man watching a child crossing a road.".
+  }
+  Action lay_with_sabine "Lay the rope: Corin at the top, Mab and you and Sabine on the strands" once at walk {
+    Requires readyToLay() and sabineWalks(actor).
+    Time 5 hours.
+    Grave "A lay cannot be stopped once it is begun, and the hemp on the bench is all there is.".
+    On success { Assert laid(actor). Set strength(actor) to hempQ(actor) + 1. }
+    Result "Three hooks, three walkers, and at the far end in the dark a man with a wooden top in his bad hand. You turn the wheel, and the hemp comes off your waist in a long fine line, and you walk backward down the shed, and Sabine Tholl is three feet to your left, walking backward too, as she once walked most things. Mab counts. Nobody else speaks for the first hour. Then, at about the second hundred fathoms, Sabine says, to the dark and not to you, 'Lay it tighter, Corin, you always were a nervous man,' and a long way off the top, which has been shaking, steadies.".
+  }
+  Action lay_with_dob "Lay the rope: Corin at the top, Mab and you and Dob Fendler on the strands" once at walk {
+    Requires readyToLay() and dobWalks(actor) and not sabineWalks(actor).
+    Time 5 hours.
+    Grave "A lay cannot be stopped once it is begun, and the hemp on the bench is all there is.".
+    On success { Assert laid(actor). Set strength(actor) to hempQ(actor). }
+    Result "Three hooks, three walkers, and at the far end in the dark a man with a wooden top in his bad hand. Dob Fendler goes backward down the shed with his eyes shut and a look of great contentment, and for three hours the strand is very nearly even. In the fourth he begins to think about what he is doing, and it lurches. Mab counts louder. Corin, at the top, says nothing at all, and the twist goes on down the shed in the dark like a held breath.".
+  }
+  Action haul_rope "Have the sisters haul the rope across" once at farpost {
+    Requires laid(actor) and hildAgrees(actor).
+    Time 2 hours.
+    On success { Assert rigged(actor). }
+    Result "The thumb-line you brought over in the bucket goes out over the Sunder on a stone, and comes back with the cable a hand at a time. Twelve sisters turn the windlass in a row with their faces to the wall. Not one of them looks round. Mother Caing counts the turns aloud, in the voice of somebody saying a psalm. On the far lip a small figure makes the cable fast to the Undley post, and then the cable stands in the air from one side to the other, thin as a drawn line, and humming.".
+  }
+  Action fit_traveller "Fit the traveller to the rope" once at lip {
+    Requires rigged(actor) and holding(actor, traveller).
+    Time 20 minutes.
+    On success { Spend traveller from actor. Assert harnessed(actor). }
+    Result "You seat the ring on the rope and hang the harness from it. It rides clean, with a small clicking, out to where the rope sags and back. Sabine watches from her stool. 'That is a parcel ring,' she says. 'I am not a parcel.' She lets it stay.".
+  }
+
+  // The crossing. Sabine goes at the slack if there is a rope, and nobody has asked her to wait.
+  Rule sabine_crosses heard within country when slackHour() and rigged(party) and not stopped(party) and not crossed(party) and sound()
+    says "At six the wind in the Sunder falls away, all at once, as if it had been lifted. Sabine Tholl is on the rope in her bare feet. She goes out over the gap with her arms a little open and her face turned up, and she does not look down, and there is not a sound in Undley. At the middle the rope sings one clear note under her. Then she is a small figure against the wall, and a small grey one is on the near side of the post with both hands out." {
+    Assert crossed(party).
+  }
+  Rule sabine_hangs heard within country when slackHour() and rigged(party) and not stopped(party) and not crossed(party) and not sound() and harnessed(party)
+    says "The wind drops at six, and Sabine Tholl steps out with the parcel ring clicking over her head. At ninety fathoms the rope gives a flat cry and parts. It goes slack in two long curls, and she drops a body's length, and stops, swinging, on the strap of the traveller, which is holding on the one strand left. There is a silence in which forty people in Undley all hold their breath. Then Sabine Tholl says something to the whole gorge that carries very well." {
+    Assert crossed(party).
+    Assert hungUp(party).
+  }
+  Rule sabine_falls heard within country when slackHour() and rigged(party) and not stopped(party) and not crossed(party) and not sound() and not harnessed(party)
+    says "The wind drops at six, and Sabine Tholl steps out. At ninety fathoms the rope gives a flat cry and parts, and the gorge takes her without a sound, and the sound comes afterward, from the shelf." {
+    Assert crossed(party).
+    Assert fellFar(party).
+  }
+  Route sabine_walks for sabine priority 6 when sabineWalks(party) and not laid(party) { walks "walking the shed" at walk from watch 0. }
+  Route sabine_far for sabine priority 7 when crossed(party) and not fellFar(party) { across "at the post of the Hours" at farpost from watch 0. }
+}

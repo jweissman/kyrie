@@ -1,0 +1,30 @@
+Module backwardwalk "The Backward Walk" {
+  // What the company can know, and what it has done. The rope's strength is its hemp and its third walker, laid
+  // together: a rope of three or better holds a woman's weight over the whole span.
+  Discovery wave "Every dusk Sabine Tholl goes to the lip and raises a hand, and somebody at the post of the Hours raises one back. She has done it for forty-four years.".
+  Discovery sabine_sight "Sabine Tholl is seventy-one, and her sight is closing from the edges. She can find a hand at two hundred fathoms for three more evenings, and a rope not at all.".
+  Discovery slack_told "The wind in the Sunder drops for one hour, the slack, at six on the second evening. No rope-dancer has ever walked it at any other time.".
+  Discovery axe "Forty-four years ago Sabine's brother Corin cut the Sunder rope at the Undley post, in daylight, with an axe. He has never said why.".
+  Discovery corin_hand "Corin Tholl's right hand has begun to keep its own time. He cannot hold the top of a lay.".
+  Discovery sabine_hires "Sabine says she is hiring her brother, and not asking him. He will know the difference.".
+  Discovery loft_told "Corin Tholl has retted a season of hemp every autumn for forty-four years, and burns the old on Midsummer. It hangs in his loft.".
+  Discovery traveller_told "The leather-and-iron traveller on the tar-house nail is Sabine's, from before. It rides the rope, and a harness hung from it holds whoever wears it.".
+  Discovery hild_no "Mother Caing will not lend the Hours' windlass. A rope across the Sunder is a door, she says, and the Hours do not have doors.".
+  Discovery hild_fear "Mother Caing is afraid that nine sisters will stand at the wall and look at a woman on a rope, and that the house will never be the same.".
+  Discovery ide_wants "Ide says: let her come. She would rather watch Sabine walk than watch her stop.".
+  Discovery ide_asked "Ide asked Corin Tholl to cut the rope, and never to say so. Sabine had fallen once, and got up, and Ide could not ask her to stop.".
+  Discovery rope_true "The rope hums when it is plucked, one clean note to the far post and back.".
+  Discovery rope_wrong "The rope has a flat note in it at the middle, where the strands were laid unevenly. It will carry a parcel. It will not carry Sabine Tholl.".
+
+  Relation corinWilling(group). Relation corinKnows(group). Relation loftOpen(group).
+  Relation sabineYields(group). Relation sabineTold(group). Relation sabineWalks(group). Relation dobWalks(group).
+  Relation hildAgrees(group). Relation ropeStays(group). Relation hildCool(group).
+  Relation laid(group). Relation rigged(group). Relation harnessed(group). Relation stopped(group). Relation crossed(group).
+  Relation fellFar(group). Relation hungUp(group).
+  Measure hempQ(group). Measure strength(group).
+  Initially Set hempQ(party) to 0. Initially Set strength(party) to 0.
+
+  Query sound() means strength(party) >= 3.
+  Query hasHemp() means hempQ(party) >= 1.
+  Query readyToLay() means corinWilling(party) and hasHemp() and (sabineWalks(party) or dobWalks(party)) and not laid(party).
+}

@@ -1,0 +1,93 @@
+---
+id: backwardwalk
+title: The Backward Walk
+---
+PERSON sabine: Sabine Tholl, at lip
+Role "a rope-dancer, seventy-one". Ancestry human. Pronouns she. Manner proud. Peaceable. Uses go.
+Plans 14 steps.
+*A woman in a man's coat sits on a camp-stool at the very edge of the lip, with a flask, facing the far cliff. She does not turn round.*
+SABINE (she says). Forty yards of lip, and you have walked to the one place I am sitting. Either you are lost, or you have been told.
+AGAIN:
+SABINE. Still here. The view has not improved.
+Greets again "Sabine Tholl is in the walk in her stockinged feet, with a hemp-belt round her waist and a face like a shut gate." when at(sabine, walk) and not laid(party).
+Greets again "Sabine Tholl sits on her stool with her boots beside her, side by side, toes to the gorge." when rigged(party) and not crossed(party).
+Greets again "Sabine Tholl is at the post of the Hours, and is not speaking to anyone." when at(sabine, farpost).
+FAREWELL:
+SABINE. Go on, then. You are standing in my light.
+---
+SCENE sabine-talk with sabine
+> [id sab_who] [once] Ask Sabine what she is looking at
+SABINE. A wall. Nine sundials, none of which agree, and a post. Every evening there is somebody at the post, and I put my hand up, and she puts hers up. That is all it is.
+*She raises the flask a little, as if to toast it.*
+SABINE. Undley finds it restful. Undley has never asked.
+(learn wave)
+> [id sab_eyes] [once] [if you know wave] Ask Sabine how well she sees the post
+SABINE. Last week I could see her fingers. Yesterday, her hand. The day after tomorrow I shall wave at a smudge, and she will wave at me, and we shall both have to take it on trust.
+*She turns the flask a quarter turn.*
+SABINE. Rope-dancers go at the edges, before anything. It's the only part of the job you can't do by feel.
+(learn sabine_sight) (time 1)
+> [id sab_rope] [once] [if you know wave] Ask Sabine what became of the rope
+SABINE. My brother cut it. Forty-four summers ago, at that post, with a felling axe, in front of the whole street. He has laid the navy's hawsers ever since, and never one yard of it for me.
+*She looks at the post behind you, and then at the wall again.*
+SABINE. He did not say why. I did not ask. You will think that odd. I think it now, most evenings.
+(learn axe)
+> [id sab_slack] [once] [if you know axe] Ask Sabine when a rope could be walked
+SABINE. The Draw drops for an hour before dark, twice in a good week. It drops tomorrow at six, and then the week will be bad. I do not dance in a wind. That is not pride, it is arithmetic.
+SABINE. And the hour after, I shall not see the rope. So. Tomorrow at six, or not at all.
+(learn slack_told)
+> [id sab_hire] [once] [if you know slack_told] Ask Sabine to ask her brother for a rope
+SABINE. I will not ask. If I ask, he says no, and then we both have to live with it.
+*She thinks about it, and something in her face goes dry and amused.*
+SABINE. Tell him I am hiring him. Hiring is a different word. He has been paid by the navy for thirty years, and he knows what it costs to be hired.
+(learn sabine_hires)
+> [id sab_loft] [once] [when hempQ(party) >= 3 and not sabineYields(party)] Tell Sabine whose hemp it is
+YOU. It is his. From the loft. He rets a season every autumn, and burns the old at Midsummer.
+*Sabine does not say anything for a moment.*
+SABINE. Every autumn.
+YOU. Forty-four of them.
+SABINE (to the gorge). The stupid, stupid man.
+*She takes her boots off the grass and turns them the right way up.*
+(sabineYields)
+> [id sab_truth] [once] [if you know ide_asked] Tell Sabine that Ide asked for the cut
+*The flask stops halfway.*
+SABINE. Say it again.
+YOU. She asked him. The week after your fall. She asked him never to say.
+*Sabine puts the flask down in the grass, carefully, the way one puts down something that is full.*
+SABINE. Forty-four years I have been angry with the wrong person. It is a very good anger. It kept me warm in three countries.
+*She is quiet for some time.*
+SABINE. He let me put my hand up at that post every dusk and hate him across a gorge. And he has never said a word.
+SABINE. I shall be angry with him for that, I think. It is a smaller thing. I can carry it on a rope.
+(sabineTold) (sabineYields)
+> [id sab_strand_yes] [once] [when corinWilling(party) and sabineYields(party) and not sabineWalks(party) and not laid(party)] Ask Sabine to walk the third strand
+SABINE. Backward. Four hundred yards, five hours, at my age, in his shed.
+*She gets up, one hand on the small of her back, and puts the stool under her arm.*
+SABINE. I have always walked backward better than I walked forward. It is how I know where I have been. Go and tell him.
+(sabineWalks)
+> [id sab_strand_ask] [once] [when corinWilling(party) and not sabineYields(party) and not sabineWalks(party) and not laid(party)] Ask Sabine to walk the third strand
+SABINE. In his shed. On his hemp. No.
+*She waits to see if you will go away.*
+(check persuasion hard)
+YOU. It will be stronger if you do. Nobody lays as even as you.
+*She looks at you for a long time.*
+SABINE. Flattery. Badly done, and it has worked, which is worse.
+*She gets up, one hand on the small of her back.*
+SABINE. I shall want a chair at the far end.
+(sabineWalks)
+OTHERWISE:
+SABINE. Send the chandler's boy. He can walk. He cannot think, which is what the job is.
+> [id sab_wait] [once] [if you know rope_wrong] [when rigged(party) and not crossed(party) and not stopped(party) and harnessed(party)] Tell Sabine that the rope does not ring true
+SABINE. I heard it. I have been hearing that note since before you were born.
+*She glances at the ring on the rope.*
+SABINE. Then the parcel ring will earn its keep. I am going.
+> [id sab_stop] [once] [if you know rope_wrong] [when rigged(party) and not crossed(party) and not stopped(party) and not harnessed(party)] Ask Sabine to wait for a better rope
+SABINE. There is no better rope. There is no other evening.
+*She does not look round.*
+(check persuasion hard)
+YOU. There is a woman at that post who would rather you were late than dead.
+*The silence is a long one.*
+SABINE. She would not say that. She would say it more neatly.
+*She takes her hands out of her coat pockets and puts them on her knees.*
+SABINE. I shall sit. I shall put my hand up. And I shall not forgive you, for perhaps a week.
+(stopped)
+OTHERWISE:
+SABINE. I have listened to a great many people tell me what would happen on a rope. I have an opinion of all of them.

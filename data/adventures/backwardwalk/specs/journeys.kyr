@@ -1,0 +1,46 @@
+// The Backward Walk, played by the labels a player sees: the four endings, and the turns that tell them apart.
+Module backwardwalk_journeys "The Backward Walk, the endings" {
+  Spec hands_across "Corin's loft hemp and Sabine's strand make a rope that holds" seed backwardwalk
+    from arrive, sabineAsks, hired, loft, sabineWalksLoft, lay, ring, toHours, caing, haul, slack {
+    Expect laid(party) and rigged(party) and hempQ(party) == 3 and sound().
+    Expect reached(hands_across).
+  }
+
+  Spec truth_told "Ide's answer, carried to Sabine, is told at the lay and at the post" seed backwardwalk
+    from arrive, sabineAsks, hired, tarToHours, ide {
+    Play "To the lip of the Sunder", "Tell Sabine that Ide asked".
+    Expect sabineTold(party) and sabineYields(party).
+  }
+
+  Spec traveller "a weak rope, a parcel ring, and a woman hauled across in a cheese bucket" seed backwardwalk
+    from arrive, sabineAsks, hired, junk {
+    Roll pass.
+    Play strandAsk, lay, ring, tarToHours.
+    Expect laid(party) and sabineWalks(party) and hempQ(party) == 1.
+    Play caingBare, haul, fit, slack.
+    Expect not sound() and harnessed(party).
+    Expect reached(on_the_traveller).
+  }
+
+  Spec drop "junk hemp, the chandler's boy and no ring: the rope parts" seed backwardwalk
+    from arrive, sabineAsks, hired, junk, dobFromWalk {
+    Play lay, ring, tarToHours, caingBare, haul, slack.
+    Expect not sound() and not harnessed(party) and dobWalks(party).
+    Expect reached(the_drop).
+  }
+
+  Spec stopped "the rope rings flat and the company asks her to wait" seed backwardwalk
+    from arrive, sabineAsks, hired, junk, dobFromWalk {
+    Roll pass.
+    Play lay, tarToHours, caingBare, haul, listen.
+    Expect knows(party, rope_wrong).
+    Play stopHer, late.
+    Expect stopped(party).
+    Expect reached(the_hand).
+  }
+
+  Spec nothing "nobody does anything, and the wind drops on a bare post" seed backwardwalk from arrive, late {
+    Expect not laid(party) and not crossed(party).
+    Expect reached(the_hand).
+  }
+}

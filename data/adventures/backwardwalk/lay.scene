@@ -1,0 +1,20 @@
+---
+id: backwardwalk
+title: The Backward Walk
+---
+EVENT lay_truth once when laid(party) and sabineWalks(party) and sabineTold(party)
+*At the three-hundredth fathom the strands are on the last of the hemp, and the top is so close that Sabine can see the man holding it. She has been looking at the floor for an hour.*
+SABINE. You cut it on a Thursday. The rope. I have never been able to think why a Thursday.
+CORIN (from the dark, not loud). The navy sent the axes on a Thursday.
+SABINE. Corin.
+*The twist goes on. Nobody at the hooks breathes.*
+SABINE. I have had it from a stranger. You might have told me in the first year.
+CORIN. I was asked not to.
+SABINE. Yes. You were very good at it.
+*It is the longest speech either has made in forty-four years, and it is done at the length of a shed, with a rope between them. Mab, who has not stopped counting, does not start again until it is over.*
+---
+EVENT lay_cold once when laid(party) and sabineWalks(party) and not sabineTold(party)
+*Sabine and Corin conduct the whole lay about the hemp. Too quick. Too slow. Not like that. Not that either. It is a conversation of forty-four years, and every word of it is about twist, and at the last fathom he says, 'There,' and she says, 'I know,' and neither of them has said anything else at all.*
+---
+EVENT lay_dob once when laid(party) and dobWalks(party) and not sabineWalks(party)
+*In the fifth hour Dob Fendler opens his eyes, sees how far he has come, and asks what happens if he gets it wrong. Nobody answers. He goes on walking, with his mouth a little open, thinking, and the strand behind him goes thin in one place for a fathom and a half.*

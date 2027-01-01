@@ -1,0 +1,22 @@
+---
+id: backwardwalk
+title: The Backward Walk
+---
+## Glossary
+the hand is known: knows(party, wave)
+the rope is asked for: corinWilling(party)
+there is hemp: hasHemp()
+the rope is laid: laid(party)
+the door is opened: hildAgrees(party)
+the rope stands: rigged(party)
+the hour is past: crossed(party) or slackOver()
+---
+## Aims
+note_sabine: Find out what the old woman at the lip is looking at.; when not the hand is known; until the hand is known; toward sabine
+note_hire: Ask Sabine about her brother's axe, and for a way to ask him.; after note_sabine; when the hand is known and not the rope is asked for; until knows(party, sabine_hires) or the rope is asked for; toward sabine
+note_corin: Tell Corin Tholl that his sister is hiring him. He is in the tar house.; after note_hire; when not the rope is asked for; until the rope is asked for; toward corin
+note_hemp: Find hemp that will carry a woman. The chandler has some; the loft may have better.; after note_corin; when the rope is asked for and not there is hemp; until there is hemp; toward fendler
+note_lay: Lay the rope in the walk, with a third strand found.; after note_hemp; when there is hemp and not the rope is laid; until the rope is laid; toward walk
+note_door: Cross by the cheese bucket, and ask the Hours for their windlass.; after note_lay; when the rope is laid and not the door is opened; until the door is opened; toward caing
+note_haul: Have the rope hauled across.; after note_door; when the door is opened and not the rope stands; until the rope stands; toward farpost
+note_slack: Be at the lip at six tomorrow, when the wind drops.; after note_haul; when the rope stands and not the hour is past; until the hour is past; toward lip
