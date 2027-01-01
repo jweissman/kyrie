@@ -67,11 +67,11 @@ describe('the king\'s letter', () => {
     expect([person.carries('kings_letter'), person.had('kings_letter')]).toEqual([false, true]);
     expect(Letter.through(person)).toEqual({ arena: KingsRoad.kind, way: 'great_gate' });
   });
-  it('goes by a road that is whole, all of which can be walked, with a bar where it goes on', () => {
+  it('goes by a road that is whole, all of which can be walked, and goes on down the hill to the gatehouse', () => {
     const [, { plan, start, spawns }] = Letter.laid as [unknown, typeof Letter.laid[number]];
     const reach = new Reach(PlanStops.of(plan), 1), far = reach.from(start);
     expect([...StructureWalked.wrong(KingsRoad.of('one').record), ...PlanChecks.wrong(plan), ...PlanWalked.wrong(plan)]).toEqual([]);
     expect([Reach.lost(reach.fits, far), spawns.map(s => far[reach.point(s.at)]! >= 0)]).toEqual([0, [true, true]]);
-    expect(spawns.map(s => [s.id, !!s.to, s.shut])).toEqual([['great_gate', true, undefined], ['city_road', false, 'barred']]);
+    expect(spawns.map(s => [s.id, !!s.to, s.shut])).toEqual([['great_gate', true, undefined], ['city_road', true, undefined]]);
   });
 });

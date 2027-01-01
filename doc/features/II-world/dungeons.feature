@@ -1724,6 +1724,12 @@ Feature: Dungeons and sites
     In: the king's letter
     Test: is left at the riders' stone, which says then that it is on its way, and the gate is open still
 
+  Scenario: The gatehouse down the hill is a bridge over its road, gone up into and down under by its own stairs
+    Spec: test/gatehouse.test.ts
+    In: the gatehouse
+    Test: has its road gone along under the bridge, and the bridge gone over, round all the court and back
+    Test: is three places come to past the first letter, and everywhere in them can be stood and gone to
+
   Scenario: Birds asleep in the forecourt shift for one who walks by, and go up over the arches before one who runs
     Spec: test/arena-birds.test.ts
     In: the birds of an arena
