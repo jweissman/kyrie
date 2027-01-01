@@ -167,8 +167,8 @@ export class ClientParity {
     const opening = new Set(Doable.flat(rows).filter(r => r.opens?.length).map(r => r.id));
     for (const [act, at] of acts) {
       // (A talk with no greeting is turned to by the session's command, focus:talk, no act of the world's: OR-1451; and
-      // a talk's own turns, its pages, Trade and Back, the session's, no act: OR-1455. So are its two asks of whoever it is
-      // with, what they can do and what is their own: OR-13996; any other ask is an act.)
+      // a talk's own turns, its pages, Trade and Back, the session's, no act: OR-1455. So are its two asks of whoever
+      // it is with, what they can do and what is their own: OR-13996; any other ask is an act.)
       if (act.startsWith('focus:talk:') && at.every(d => d.id.endsWith('#talk'))) { continue; }
       if (/^focus:(page|trade|place|ask:talk:(brings|own)$)/.test(act) && at.every(d => d.where === 'talk')) { continue; }
       if (!engine.has(act) && !at.every(d => d.id === act && opening.has(d.id))) {

@@ -35,8 +35,8 @@ describe('the capstone map', () => {
     // scene still took 3.4 s on a runner after that, 20 November); and a runner's own budget, as test/act-budget's.
     await start('Place hall "the hall" is room indoors.\n  Company party "You" of 1 at hall.\n  Goal false.');
     await Probes.by.scene!();
-    // Nor is the first reading of creation's catalog, which a process does once (31 December: 2097 ms of 2000 in a gate,
-    // at a load of ten; under 300 the second time).
+    // Nor is the first reading of creation's catalog, which a process does once (31 December: 2097 ms of 2000 in a
+    // gate, at a load of ten; under 300 the second time).
     await Probes.by.creation!();
     const off: string[] = [];
     let total = 0;

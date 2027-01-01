@@ -165,7 +165,8 @@ describe('remote play transport', () => {
       expect(await (await Table.request(base, token, 'character_sheet', { ...Table.room, memberId })).json())
         .toEqual({ ok: true, result: sheet });
       // A player is not told of the tool at all, so to call it is to call nothing.
-      await expect(guest.callTool({ name: 'share_sheet', arguments: { ...Table.room, memberId } })).rejects.toThrow('not found');
+      await expect(guest.callTool({ name: 'share_sheet', arguments: { ...Table.room, memberId } }))
+        .rejects.toThrow('not found');
       const shared = await (await Table.request(base, host, 'share_sheet', { ...Table.room, memberId })).json() as
         { result: { url: string } };
       const path = new URL(shared.result.url).pathname, page = await fetch(base + path);
@@ -185,7 +186,8 @@ describe('remote play transport', () => {
       const command = { ...Table.inspect, requestId: 't1', suggestionId: 's1' };
       expect((await Table.request(base, token, 'command', command)).status).toBe(403);
       expect((await Table.request(base, token, 'observe', { sessionId: 'other' })).status).toBe(403);
-      await expect(guest.callTool({ name: 'inspect', arguments: { ...input, ...Table.room } })).rejects.toThrow('not found');
+      await expect(guest.callTool({ name: 'inspect', arguments: { ...input, ...Table.room } }))
+        .rejects.toThrow('not found');
       const [a, b] = await Promise.all([Table.request(base, host, 'command', command),
         Table.request(base, host, 'command', command)]);
       const result = await a.json() as { result: { receipt: object } };
