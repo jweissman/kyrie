@@ -15,6 +15,10 @@ type Patterned = 'chair' | 'armour' | 'wayside' | 'worktable' | 'inlay' | 'effig
   | 'shrinework' | 'find';
 
 export const fittings = {
+  bookstall: 'trade', potstall: 'trade', flowerstall: 'trade', cheesestall: 'trade', breadstall: 'trade',
+  rosebower: 'seating', topiary: 'garden', birdbath: 'garden', slates: 'study', quadrant: 'instruments',
+  carrel: 'study', handpump: 'machinery', washboard: 'bathing', cobbler: 'workshop',
+  smithforge: 'workshop', bellframe: 'instruments', wheelbench: 'production', toolrail: 'workshop',
   counter: 'trade', pilgrimcot: 'rest', reliquary: 'ritual', foldingscreen: 'heraldry', audiencechair: 'seating',
   emptybarge: 'transport', ladenbarge: 'transport', mooringpost: 'transport', fishstall: 'trade', fishbasket: 'food',
   bracketlamp: 'light', fishsign: 'trade', anchorsign: 'trade', innsign: 'trade', washingline: 'workshop',

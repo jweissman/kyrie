@@ -482,8 +482,7 @@ describe('furnishing a room', () => {
 describe('a builder choosing a map prop', () => {
   const items = Inventory.all();
   it('gives each selection a subject, a source and a usable recipe', () => {
-    const picks = items.filter(i => 'pick' in i.value);
-    const book = new PropBook(patterns as unknown as PropTable);
+    const picks = items.filter(i => 'pick' in i.value), book = new PropBook(patterns as unknown as PropTable);
     expect(new Set(items.map(i => i.group + '/' + i.id)).size).toBe(items.length);
     expect(items.filter(i => !i.subject || !i.source || !i.use || !i.id)).toEqual([]);
     expect(picks.filter(i => book.patterns.of(i.id).parts.length === 0)).toEqual([]);
@@ -499,7 +498,8 @@ describe('a builder choosing a map prop', () => {
   });
   it('counts one kind for repeated placements and keeps the variants off the floor tally', () => {
     const samples = Places.of(items);
-    expect(samples.map(s => s.name)).toEqual(['Stately home', 'Temples', 'Palace', 'City quarter']);
+    expect(samples.map(s => s.name)).toEqual(['Stately home', 'Temples', 'Palace', 'City quarter',
+      'The morning market', 'The rose walk', 'The college quadrangle', 'The pump yard', 'Bell and wheel yard']);
     const home = samples[0]!, { fixtures } = Structures.all().find(s => s.id === 'manor')!;
     const cells = Object.values(home.cells), ids = cells.flatMap(c => Object.keys(c.kinds));
     expect(ids.sort()).toEqual([...new Set(fixtures.map(f => f.kind))].sort());

@@ -1,4 +1,5 @@
-import type { PlaceBook, StructureFixture } from 'kyr-cartographer';
+import { courts, TownCourts } from '../../src/topology/city/town-courts';
+import type { PlaceBook, Quarter, StructureFixture } from 'kyr-cartographer';
 import { readFileSync } from 'node:fs';
 import places from '../../data/generation/places.json';
 import { CityWards } from '../../src/topology/city/city-wards';
@@ -18,6 +19,8 @@ export class Places {
       this.count('Temples', 'Forge, grove, nave and tide', this.read(['forge', 'grove', 'nave', 'tide']), base),
       this.count('Palace', 'Cartographer reference layout', this.read(['palace'], true), base),
       this.count('City quarter', 'Market and gatehouse · city 180', this.market(), base),
+      ...(Object.keys(courts) as Quarter[]).map(id => this.count(courts[id].name,
+        'Court study · ' + id, this.tally(TownCourts.record(id).fixtures), base)),
     ];
   }
   private static market(): Tally {

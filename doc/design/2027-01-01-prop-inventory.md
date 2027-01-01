@@ -2,6 +2,27 @@
 
 1 January 2027 · [DR-687](../DECISIONS.md#dr-687--the-tools-on-a-plan-tell-the-work-of-the-room--2026-12-31--active)
 
+## Five courts for the town
+
+The generated market and gatehouse now use 30 kinds in 59 placements. Eight dry stalls used to
+repeat three trades. Bread, cheese, flowers, pottery and books take the five duplicate pitches.
+The two fish sellers still share their own balance. The cart still fits.
+
+These [small courts](../dev/authoring.md#furnishing-a-town-court) are studies for the city designer.
+Count each on its own. Each cell gives distinct kinds / placements from `bun scripts/props.ts report`.
+
+| Court | Functional | Comfort | Mechanical | Decoration | Total |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Morning market | 10 / 10 | 0 / 0 | 2 / 2 | 0 / 0 | 12 |
+| Rose walk | 0 / 0 | 2 / 3 | 0 / 0 | 6 / 17 | 20 |
+| College quadrangle | 7 / 12 | 2 / 5 | 2 / 2 | 2 / 8 | 27 |
+| Pump yard | 10 / 11 | 3 / 3 | 1 / 1 | 3 / 4 | 19 |
+| Bell and wheel yard | 11 / 14 | 0 / 0 | 5 / 5 | 0 / 0 | 19 |
+
+The clear space has a different use in each. A buyer can cross between the stalls, a visitor can
+see the bower from the birdbath and the meridian runs beneath the quadrant. The cobbler works on dry boards
+beside the wet yard. A smith can take a wheel away without crossing the forge.
+
 ## The market basin after the quay was fitted
 
 The [harbour fittings](../dev/authoring.md#furnishing-a-quay) bring the market and gatehouse to

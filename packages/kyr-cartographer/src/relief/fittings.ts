@@ -1,3 +1,7 @@
+import { Forge } from './forge';
+import { College } from './college';
+import { Courtyards } from './courtyards';
+import { Workyards } from './workyards';
 import type { StructureThing } from '../structure-types';
 import { Drying } from './drying';
 import { Fishery } from './fishery';
@@ -43,7 +47,19 @@ export class Fittings extends Workshop {
     if (kind === 'mooringpost' || kind === 'waterbutt' || kind === 'capstan') {
       new Quayside(it, by).paint(kind); return true;
     }
-    if (kind === 'fishstall' || kind === 'fruitstall' || kind === 'silkstall' || kind === 'spicestall') {
+    if (kind === 'rosebower' || kind === 'topiary' || kind === 'birdbath') {
+      new Courtyards(it, by).paint(kind); return true;
+    }
+    if (kind === 'slates' || kind === 'carrel' || kind === 'quadrant') {
+      new College(it, by).paint(kind); return true;
+    }
+    if (kind === 'smithforge') { new Forge(it, by).paint(); return true; }
+    if (kind === 'handpump' || kind === 'washboard' || kind === 'cobbler' || kind === 'bellframe'
+      || kind === 'wheelbench' || kind === 'toolrail') {
+      new Workyards(it, by).paint(kind); return true;
+    }
+    if (kind === 'breadstall' || kind === 'potstall' || kind === 'bookstall' || kind === 'flowerstall'
+      || kind === 'cheesestall' || kind === 'fishstall' || kind === 'fruitstall' || kind === 'silkstall' || kind === 'spicestall') {
       new Market(it, by).paint(kind); return true;
     }
     if (kind === 'balance' || kind === 'spinningwheel' || kind === 'windlass') {

@@ -5800,6 +5800,10 @@ In the [gardens](architecture/mission-22/beta/asks/2026-12-31-vegetation.md), th
 The ground shows between the limbs. A crown casts its own shadow along the same ray as the walls. The finer
 sprays cost more faces at close range, so they fall away on a small map while the limbs keep their places.
 
+In the [town courts](architecture/mission-22/beta/asks/2027-01-01-town-courts.md), keep the crossing clear.
+A mark of wealth is the length of the walk to a private seat. A mark of want is the sharing of a pump,
+a drying line and a bench. The wares, even at a distance, distinguish one seller from the next.
+
 At the [harbour](architecture/mission-22/beta/asks/2027-01-01-harbour-fittings.md), the empty and laden barge
 have the same hull. A line joins the bow to a post within reach. The auction has a scale between the sellers.
 The lamp and the sign on a wall leave the paving open. The two feet of a drying line stand clear of the way.

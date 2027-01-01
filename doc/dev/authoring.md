@@ -1193,6 +1193,26 @@ For a single specimen, search the inventory for `landforms` or `wild plants` and
 An outcrop takes two squares each way, a tuft one. The high rocks give cover. A tide pool,
 prickly pear and bamboo stop feet but let shots through. The other plants in the table let both through.
 
+### Furnishing a town court
+
+Search the prop inventory for `town` or one of the quarter names below. Use the sample filter
+to find the other pieces beside them. `bun scripts/props.ts courts` gives five complete structure
+records. Each can be drawn with `StructurePlan.of` and turned with `PlanTurn.of`.
+
+| Quarter | Court | Ground in squares | Keep clear |
+| --- | --- | --- | --- |
+| `market` | Morning market | 23 × 13 | The crossing between the counting board and scales |
+| `gardens` | Rose walk | 19 × 14 | The approach to the arbour between the two clipped bays |
+| `schools` | College quadrangle | 20 × 15 | The view from the benches to the slate |
+| `poor` | Pump yard | 14 × 12 | The wet side of the pump and the way to the clothesline |
+| `forges` | Bell and wheel yard | 18 × 13 | The cart route between the two shops |
+
+For a room already built, `TownCourts.fixtures('poor', [4, 6], 'lane')` returns the fittings alone.
+The point is the upper left of the court floor. The full record has an extra square on each side
+for the walls. Allow for the recesses and the street in `src/topology/city/town-courts.ts`.
+A court is a group of pieces for a designer to place. The market basin also uses all eight dry
+stalls in its own layout. Smaller rooms can ask for one piece through `stands.json`.
+
 ### Furnishing a quay
 
 Search the inventory for `harbour`. Each quay card gives a fixture to place in a structure.
@@ -1216,7 +1236,7 @@ The mooring is a detail of the drawing. A barge has no sailing action.
 
 Run `bun scripts/props.ts mechanical forge` to see fittings with both terms, or search for `forest`,
 `seating`, `library`, `profession/smith` or a drawing such as `hammer`. Use `json` for the whole inventory
-and `report` for a comparison of [four places](../design/2027-01-01-prop-inventory.md).
+and `report` for a comparison of [places and courts](../design/2027-01-01-prop-inventory.md).
 
 For a visual picker, run `scripts/machine/heavy.sh bun scripts/props.ts html > /tmp/kyrie-prop-inventory.html`.
 Open the file locally. Choose a card to copy its JSON or keep several on a shortlist until the page closes.

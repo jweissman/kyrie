@@ -19,6 +19,9 @@ export class PlanSolids {
     statue: 0.8, brazier: 0.4, bench: 0.15, pew: 0.4, table: 0.3, stool: 0.2, bed: 0.175, shelf: 0.7, crate: 0.4,
     emptybarge: 1.1, ladenbarge: 1.1, fishstall: 1.8, fishbasket: 0.58, mooringpost: 0.79, waterbutt: 1,
     capstan: 0.83, washingline: 1.79, netrack: 1.79, bracketlamp: 1.84, fishsign: 1.84, anchorsign: 1.84, innsign: 1.84,
+    breadstall: 1.8, potstall: 1.8, bookstall: 1.8, flowerstall: 1.8, cheesestall: 1.8,
+    rosebower: 2.1, topiary: 1.6, birdbath: 1.04, carrel: 1.2, slates: 1.72, quadrant: 1.44,
+    smithforge: 2.01, handpump: 1.5, washboard: 1, cobbler: 0.83, bellframe: 1.56, toolrail: 1.44, wheelbench: 0.81,
     fruitstall: 1.7, silkstall: 1.7, spicestall: 1.7, balance: 1.34, spinningwheel: 1.3, windlass: 0.97,
     counter: 0.77, pilgrimcot: 0.61, reliquary: 1.33, foldingscreen: 1.52, audiencechair: 1.06,
     settle: 1, daybed: 0.78, foldingbench: 0.44, cedartub: 0.68, laver: 0.96, ewer: 1.28,
@@ -37,6 +40,9 @@ export class PlanSolids {
   private static readonly apart: Partial<Record<StructureThing, readonly [number, number, number, number]>> = {
     tomb: [0.15, 0.125, 0.15, 0.125], bier: [0.1, 0.1, 0.1, 0.1], altar: [0.1, 0.15, 0.1, 0.15],
     bench: [0.1, 0.33, 0.1, 0.33], pew: [0.06, 0.24, 0.06, 0.24], table: [0.15, 0.1, 0.15, 0.1],
+    rosebower: [0.15, 0.26, 0.15, 0.65], carrel: [0.07, 0.08, 0.07, 0.08],
+    quadrant: [0.17, 0.48, 0.17, 0.48], wheelbench: [0.1, 0.22, 0.1, 0.22],
+    slates: [0.1, 0.12, 0.1, 0.12], toolrail: [0.1, 0.14, 0.1, 0.14],
     counter: [0.06, 0.1, 0.06, 0.1], pilgrimcot: [0.1, 0.13, 0.1, 0.08], reliquary: [0.1, 0.11, 0.1, 0.1],
     foldingscreen: [0.09, 0.18, 0.09, 0.18], audiencechair: [0.13, 0.18, 0.13, 0.18],
     emptybarge: [0.2, 0.13, 0.09, 0.13], ladenbarge: [0.2, 0.13, 0.09, 0.13],
@@ -55,7 +61,7 @@ export class PlanSolids {
   // Of what is round, how far it reaches from its middle, its plinth with it.
   private static readonly round: Partial<Record<StructureThing, number>> = { pillar: 0.38, statue: 0.38, barrel: 0.3,
     brazier: 0.28, stool: 0.19, urn: 0.23, plant: 0.3, cypress: 0.3, tree: 0.3, fir: 0.3, palm: 0.3,
-    jar: 0.34, waterbutt: 0.4, fishbasket: 0.41, capstan: 0.51,
+    jar: 0.34, birdbath: 0.44, topiary: 0.39, waterbutt: 0.4, fishbasket: 0.41, capstan: 0.51,
     cedartub: 0.82, font: 0.37, sundial: 0.39, skep: 0.38, gem: 0.44, candlestand: 0.22, oillamp: 0.26, litlamp: 0.26 };
   static is(kind: StructureThing): boolean { return this.round[kind] !== undefined || kind === 'greatfire' || kind === 'basin'; }
   // What is not told of leaves a little all round it.

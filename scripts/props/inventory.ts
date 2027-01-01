@@ -1,4 +1,4 @@
-import { harbour, Harbour, landscapes } from 'kyr-cartographer';
+import { harbour, Harbour, landscapes, town, Town } from 'kyr-cartographer';
 import type { Glazing, Hanging, Point, StructureLand, StructureCut, StructureLaid, StructureThing } from 'kyr-cartographer';
 import { motifs } from '../../packages/kyr-cartographer/src/relief/motifs';
 import patterns from '../../data/generation/prop-patterns.json';
@@ -9,7 +9,7 @@ import { cycles, drawings, fittings, subjects, wayside, type Subject, type Use }
 
 type Group = 'fixture' | 'pattern' | 'setting' | 'cut' | 'profession' | 'ancestry' | 'window' | 'hanging' | 'part' | 'motif';
 export interface Item {
-  id: string; group: Group; kind?: StructureThing; use: Use; subject: Subject; cycle?: string;
+  id: string; label?: string; group: Group; kind?: StructureThing; use: Use; subject: Subject; cycle?: string;
   tags: readonly string[]; rooms: string[]; source: string; value: object; size: Point;
 }
 
@@ -102,6 +102,14 @@ export class Inventory {
     }
     const tags = kind === 'balance' ? ['harbour', 'harbor', 'quay', 'fish market'] : [];
     if (tags.length) { rooms.push('market basin'); }
+    if (Town.has(kind)) {
+      const [w, h, quarter, label] = town[kind];
+      const terms = { schools: 'academic campus', gardens: 'upscale residential', poor: 'shared lane',
+        forges: 'craft district', market: 'market district' };
+      return { ...this.entry(kind, 'fixture', subject), label, kind, size: [w, h], cycle: cycle ?? quarter,
+        tags: ['town', quarter, terms[quarter]], rooms: [...new Set([...rooms, quarter])],
+        value: { kind, at: [0, 0, w, h], facing: 1 }, source: 'Town · StructureFixture' };
+    }
     const piece = asks[0]?.piece;
     const size: Point = laid ? kind === 'shelf' ? [2, 1] : [5, 2] :
       set ? [set.across, set.along] : sizes[kind] ?? [piece?.across ?? 1, piece?.along ?? 1];

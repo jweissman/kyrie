@@ -18,7 +18,8 @@ export class StructureWindows {
   private static readonly air = 3;
   // What a window would be behind.
   private static readonly tall: readonly StructureThing[] = ['armour', 'shelf', 'hearth', 'rack', 'greatbed', 'nestboxes',
-    'fishstall', 'washingline', 'netrack', 'fruitstall', 'silkstall', 'spicestall', 'spinningwheel', 'balance',
+    'breadstall', 'potstall', 'flowerstall', 'bookstall', 'cheesestall', 'rosebower', 'topiary', 'slates',
+    'smithforge', 'bellframe', 'toolrail', 'fishstall', 'washingline', 'netrack', 'fruitstall', 'silkstall', 'spicestall', 'spinningwheel', 'balance',
     'foldingscreen', 'reliquary', 'breadoven', 'coldoven', 'dryingrack', 'phials', 'scrollrack', 'printingpress', 'vestments'];
   private static readonly dark: readonly StructureRoom['was'][] = ['store', 'gallery'];
   static of({ rooms, ways, fixtures, theme, breaches = [] }: Structure, floor: number): PlanWindow[] {

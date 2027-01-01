@@ -694,7 +694,7 @@
   "pedestal": [["dais"]]
  },
  "fixtureCycles": {
-  "stalls": {"kinds": ["fruitstall", "silkstall", "spicestall"], "across": 3, "along": 2},
+  "stalls": {"kinds": ["fruitstall", "silkstall", "spicestall", "potstall", "breadstall", "bookstall", "flowerstall", "cheesestall"], "across": 3, "along": 2},
   "machines": {"kinds": ["balance", "spinningwheel", "windlass"], "across": 2, "along": 1},
   "seats": {"kinds": ["settle", "daybed", "foldingbench"], "across": 2, "along": 1},
   "baths": {"kinds": ["cedartub", "laver", "ewer"], "across": 2, "along": 2}

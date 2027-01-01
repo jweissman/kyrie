@@ -1947,6 +1947,16 @@ Feature: Dungeons and sites
     In: furnishing a room
     Test: keeps a reading table among the shelves with the chairs facing its edges
 
+  Scenario: A two-square street runs through the town courts
+    Spec: test/city-ward.test.ts
+    In: the five town courts
+    Test: keeps a two-square street through each court and all its ground in reach through every turn
+
+  Scenario: A designer can move a whole row of fittings
+    Spec: test/city-ward.test.ts
+    In: the five town courts
+    Test: fits the same group to another room, keeping the pitch of every turned object
+
   Scenario: The fish auction stands above a landing stage and two berths
     Spec: test/city-ward.test.ts
     In: two wards side by side

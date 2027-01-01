@@ -75,8 +75,8 @@ export class MarketBasin {
   }
   private static south(site: WardSite): void {
     // A lane of three squares between the facing counters. The cart comes in from the north.
-    for (const [y, west, east] of [[50, 'fruitstall', 'spicestall'], [55, 'silkstall', 'fruitstall'],
-      [60, 'spicestall', 'silkstall']] as const) {
+    for (const [y, west, east] of [[50, 'fruitstall', 'breadstall'], [55, 'potstall', 'bookstall'],
+      [60, 'flowerstall', 'cheesestall']] as const) {
       site.thing(west, 0, [18, y, 2, 3], 0).thing(east, 0, [23, y, 2, 3], 2);
     }
     Houses.row(site, [55, 31, 9, 9], { to: 1, front: 1, flat: true });

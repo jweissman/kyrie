@@ -1,10 +1,12 @@
 import { describe, expect, it } from 'bun:test';
-import { harbour, Harbour, LooseThings, PlanChecks, PlanStops, Reach, StoreysStand, StructurePlan, StructureWalked,
+import { harbour, Harbour, LooseThings, PlanChecks, PlanStops, PlanTurn, Reach, StoreysStand,
+  StructurePlan, StructureWalked, Town, town, type Quarter,
   type PlaceBook, type Point } from 'kyr-cartographer';
 import places from '../data/generation/places.json';
 import { ArenaSheets } from '../src/topology/arenas/arena-sheets';
 import { BridgeWard } from '../src/topology/city/bridge-ward';
 import { CanalAndCastle } from '../src/topology/city/canal-and-castle';
+import { courts, TownCourts } from '../src/topology/city/town-courts';
 import { CityWards } from '../src/topology/city/city-wards';
 
 // The city built upward on the grid (OR-14312): five floors over the same squares.
@@ -52,7 +54,9 @@ describe('two wards side by side', () => {
     const city = CityWards.city(places.city as unknown as PlaceBook, 'city 180');
     const record = city.record('two', [17, 11], [2, 1]);
     const kinds = record.fixtures.map(f => f.kind);
-    expect(record.fixtures.filter(f => f.kind.endsWith('stall') && f.kind !== 'fishstall')).toHaveLength(8);
+    const sellers = record.fixtures.filter(f => f.kind.endsWith('stall') && f.kind !== 'fishstall');
+    expect(sellers).toHaveLength(8);
+    expect(new Set(sellers.map(f => f.kind)).size).toBe(8);
     expect(kinds).toContain('balance');
     expect(kinds).toContain('counter');
     const [fx, fy] = record.fixtures.find(f => f.kind === 'fountain')!.at;
@@ -110,5 +114,50 @@ describe('two wards side by side', () => {
     const seen = new Set(['canal-and-castle']);
     for (const kind of seen) { for (const s of stairs) { if (s.kind === kind) { seen.add(s.to.arena); } } }
     expect([...seen].sort()).toEqual([...CanalAndCastle.kinds].sort());
+  });
+});
+
+describe('the five town courts', () => {
+  it('keeps a two-square street through each court and all its ground in reach through every turn', () => {
+    const seen = new Set<string>();
+    for (const id of Object.keys(courts) as Quarter[]) {
+      const record = TownCourts.record(id), court = courts[id];
+      expect(StructureWalked.wrong(record)).toEqual([]);
+      let plan = StructurePlan.of(record);
+      expect(PlanChecks.wrong(plan)).toEqual([]);
+      const { at: [x, y] } = plan.rooms[0]!;
+      const street: Point[] = Array.from({ length: court.size[0] * 2 }, (_, i) =>
+        [x + Math.floor(i / 2) + 0.5, y + court.street + i % 2 + 0.5]);
+      for (const f of plan.fixtures) { seen.add(f.kind); }
+      for (let i = 0; i < 4; i++) {
+        const reach = new Reach(PlanStops.of(plan), 1), far = reach.from(street[1]!);
+        expect([id, i, Reach.lost(reach.fits, far), street.filter(p => far[reach.point(p)]! < 0)])
+          .toEqual([id, i, 0, []]);
+        street.forEach(([u, v], j) => { street[j] = [plan.height - v, u]; });
+        plan = PlanTurn.of(plan);
+      }
+    }
+    expect(Object.keys(town).filter(kind => !seen.has(kind))).toEqual([]);
+  });
+  it('fits the same group to another room, keeping the pitch of every turned object', () => {
+    for (const id of Object.keys(courts) as Quarter[]) {
+      const plan = TownCourts.record(id);
+      const moved = TownCourts.fixtures(id, [4, 6], 'lane');
+      const cells = new Set<string>();
+      for (const [i, { kind, facing, at: [x, y, w, h] }] of plan.fixtures.entries()) {
+        expect(moved[i]).toEqual({ room: 'lane', kind, facing, at: [x + 3, y + 5, w, h] });
+        if (Town.has(kind)) {
+          const [a, b] = town[kind];
+          expect([w, h]).toEqual(facing % 2 ? [a, b] : [b, a]);
+        }
+        for (let u = x; u < x + w; u++) {
+          for (let v = y; v < y + h; v++) {
+            const key = [u, v].join(' ');
+            expect(cells.has(key)).toBe(false);
+            cells.add(key);
+          }
+        }
+      }
+    }
   });
 });
