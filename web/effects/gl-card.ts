@@ -62,7 +62,8 @@ export class GlCard {
   draw(corners: readonly number[] | Float32Array): void {
     const { gl, each } = this;
     if (!corners.length) { return; }
-    gl.bufferData(gl.ARRAY_BUFFER, corners instanceof Float32Array ? corners : new Float32Array(corners), gl.STREAM_DRAW);
+    const told = corners instanceof Float32Array ? corners : new Float32Array(corners);
+    gl.bufferData(gl.ARRAY_BUFFER, told, gl.STREAM_DRAW);
     gl.drawArrays(gl.TRIANGLES, 0, corners.length / (4 * each.length));
   }
   // A picture of the page's, or plain numbers, one to a point.

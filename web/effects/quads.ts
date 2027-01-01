@@ -1,5 +1,5 @@
 import type { Box } from './effect-types';
-import type { GlCard } from './gl-card';
+import { GlCard } from './gl-card';
 
 // Boxes of the canvas told to the card all together: written straight into one long row of numbers, which is kept from
 // frame to frame, since there are hundreds of them to a frame.
@@ -17,14 +17,13 @@ export class Quads {
     this.room();
     const { width, height } = this.card.canvas, [x, x2] = [l / width * 2 - 1, r / width * 2 - 1];
     const [y, y2] = [1 - t / height * 2, 1 - b / height * 2];
-    this.corner(x, y, u, v, told); this.corner(x2, y, u2, v, told); this.corner(x, y2, u, v2, told);
-    this.corner(x, y2, u, v2, told); this.corner(x2, y, u2, v, told); this.corner(x2, y2, u2, v2, told);
-  }
-  private corner(x: number, y: number, u: number, v: number, told: readonly number[]): void {
-    const { all, long } = this;
-    all[long] = x; all[long + 1] = y; all[long + 2] = u; all[long + 3] = v;
-    for (let i = 0; i < 16; i++) { all[long + 4 + i] = told[i]!; }
-    this.long += Quads.corner;
+    const { all } = this;
+    for (const [a, b] of GlCard.six) {
+      const at = this.long;
+      all[at] = a ? x2 : x; all[at + 1] = b ? y2 : y; all[at + 2] = a ? u2 : u; all[at + 3] = b ? v2 : v;
+      for (let i = 0; i < 16; i++) { all[at + 4 + i] = told[i]!; }
+      this.long += Quads.corner;
+    }
   }
   private room(): void {
     if (this.long + Quads.most <= this.all.length) { return; }

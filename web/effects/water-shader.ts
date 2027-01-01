@@ -5,10 +5,11 @@ import { noise } from './effect-shader';
 // toward whoever looks; and the rings that steps send out. Its ripple has no shape of its own, and is only a slow
 // tremble aside of all these. It is laid over the bed, which is seen through it, and least where something is in it.
 // about: the middle of the pool and half its size. how: seconds, how strong. piers: the middle, half the width and the
-// foot of each. fires: where, and how bright. rings: where, how old and how strong. All of it is in squares of the
-// floor. field: the light on all the floor in view, whatever throws it; seen: how a square of the floor is found there.
+// foot of each. eye: who looks at it, as a place on the floor. fires: where, and how bright.
+// rings: where, how old and how strong. All of it is in squares of the floor. field: the light on all the floor in
+// view, whatever throws it; seen: how a square of the floor is found there.
 export const water = `${noise}
-uniform vec4 colours[4], about, how, glow, piers[6], fires[6], rings[8], seen; uniform sampler2D field;
+uniform vec4 colours[4], about, how, glow, eye, piers[6], fires[6], rings[8], seen; uniform sampler2D field;
 // How much light lies at a place, as the light's own shader wrote it.
 vec3 lying(vec2 p) {
   vec3 s = min(texture2D(field, p * seen.xy + seen.zw).rgb, 0.8); return s / (1.0 - s);
@@ -38,16 +39,16 @@ void main() {
   }
   colour *= much;
   vec3 more = vec3(0.0);
-  // The eye is over the near rim. What lies between it and a fire throws the fire to it, the more the nearer the fire.
-  vec2 eye = about.xy + vec2(0.0, about.w * 1.15);
+  // What lies between a fire and the eye throws the fire to it, in level strokes, the more the nearer the fire.
   for (int i = 0; i < 6; i++) {
     vec4 fire = fires[i]; if (fire.w <= 0.0) { continue; }
-    vec2 way = eye - fire.xy, off = at - fire.xy; float long_ = length(way); way /= long_;
+    vec2 way = eye.xy - fire.xy, off = at - fire.xy; float long_ = length(way); way /= long_;
     float on = dot(off, way), aside = off.x * way.y - off.y * way.x + 0.6 * lean, s = on / long_;
-    float wide = 0.16 + 0.5 * s, across = aside / wide;
-    float broken = smoothstep(-0.25, 0.4, noise(vec2(aside * 0.7 + float(i) * 9.0, on * 2.6 - t * 0.3))
-      + 0.5 * noise(vec2(aside * 1.6 - t * 0.12, on * 6.1 + t * 0.35)));
-    more += glow.rgb * fire.w * 1.1 * broken * exp(-across * across) * smoothstep(1.02, 0.55, s);
+    float wide = 0.45 + 1.1 * s, across = aside / wide;
+    float broken = smoothstep(-0.25, 0.4, noise(vec2(at.x * 0.75 + float(i) * 9.0, at.y * 3.1 - t * 0.3))
+      + 0.5 * noise(vec2(at.x * 1.7 - t * 0.12, at.y * 7.3 + t * 0.35)));
+    more += glow.rgb * fire.w * 0.8 * broken * exp(-across * across) * smoothstep(1.0, 0.3, s)
+      * smoothstep(1.0, 0.86, length(out_));
   }
   // The day over it, along the rim and on the rings.
   float edge = length(out_);
