@@ -11,7 +11,7 @@ import { SmoothTarget } from './smooth-target';
 export interface Placed {
   one: Stand; glows?: true; from: Box; to: Box; feet: readonly [number, number]; square: readonly [number, number];
 }
-type Stand = Pick<Stood, 'id' | 'at' | 'tall' | 'unit' | 'put' | 'body'>;
+type Stand = Pick<Stood, 'id' | 'at' | 'tall' | 'unit' | 'put' | 'body' | 'pale' | 'burnt'>;
 // Somebody to be drawn by the card, and where on the sheet their feet are, in points.
 export interface Cast { one: Stood; feet: readonly [number, number] }
 // Whoever can draw bodies in the round on a sheet so large, its first row the uppermost (web/arenas/figure). It takes
@@ -53,10 +53,10 @@ export class FigureSheet {
   }
   // Whatever lies loose there and has a body that can be drawn here, as somebody who stands.
   raised(t: Stood | Thing, { x, y, scale }: View): Stood | Thing {
-    const { body, at, key, wide } = t as Thing;
+    const { body, at, key, wide, pale, burnt } = t as Thing;
     if ('draw' in t || !body) { return t; }
     const stood = { id: key, at, put: [x + at[0] * scale, y + at[1] * scale] as [number, number], unit: scale,
-      tall: body.tall, wide, body, draw: FigureSheet.none };
+      tall: body.tall, wide, body, pale, burnt, draw: FigureSheet.none };
     return this.crowd?.draws(stood) ? stood : t;
   }
   private static none(this: void): void { /* The card draws it, or its own picture is drawn. */ }

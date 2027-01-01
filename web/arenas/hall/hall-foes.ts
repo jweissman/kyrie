@@ -24,11 +24,12 @@ export class HallFoes {
     hose: '#77826f', far: '#4d5549', shoe: '#5d675a', skin: '#8f9a86', hair: '#6b7566' };
   // How many times a sling goes round in a second.
   private static readonly round = 2.6;
-  static stood(rat: Rat, id: string, [put, unit]: readonly [[number, number], number]): Stood {
+  static stood(rat: Rat, { id, at, put, unit, pale, burnt }: Pick<Stood,
+    'id' | 'at' | 'put' | 'unit' | 'pale' | 'burnt'>): Stood {
     const ogre = rat.kind === 'ogre', { tall, wide, up, down, lies } = HallFoes.room[ogre ? 'ogre' : 'slinger'];
     const now = rat.dead !== undefined ? lies : rat.raised ? up : rat.smote ? down : wide;
     const by = ogre ? HallFoes.ogre : HallFoes.slinger, near = HallPoses.nearest(rat);
-    return { id, at: HallRats.seen(rat), put, unit, tall, wide: now, draw: by.bind(HallFoes, rat),
+    return { id, at, put, unit, tall, wide: now, pale, burnt, draw: by.bind(HallFoes, rat),
       pose: { key: near.key, draw: by.bind(HallFoes, near.rat) } };
   }
   private static bearing(rat: Rat, look: Look): { facing: number; gone: number; pace: number; lies: number;

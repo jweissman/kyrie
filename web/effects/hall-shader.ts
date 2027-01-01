@@ -56,11 +56,12 @@ ${shown}`;
 // How many colours of light the card is told of together.
 export const lights = 12;
 
-// Somebody. form: how much darker they are; how far down their picture the water comes, and how much of them is seen
-// under it; and how much of the light that water throws they have. turned, self: a fire, which way it is, how strong,
-// and which of the colours of light (glows) it has. stood: where on them this is, from their breast, in squares; and
-// how far the net has gone by as they walk. how: seconds; how pale the edge of them is, which the last of the daylight
-// finds from above; and how far on the sheet that edge goes, each way.
+// Somebody. form: how much darker they are, or paler, if it is under 0, or past 1 how much of them has burnt away; how
+// far down their picture the water comes, and how much of them is seen under it; and how much of the light that water
+// throws they have. turned, self: a fire, which way it is, how strong, and which of the colours of light (glows) it
+// has. stood: where on them this is, from their breast, in squares; and how far the net has gone by as they walk. how:
+// seconds; how pale the edge of them is, which the last of the daylight finds from above; and how far on the sheet that
+// edge goes, each way.
 export const figure = `precision highp float; varying vec2 at; varying vec4 form, turned, self, stood;
 uniform sampler2D shown, net; uniform vec4 glows[${lights}], how;
 vec3 warmed(vec3 c, float a, vec4 fire) {
@@ -73,7 +74,8 @@ vec3 warmed(vec3 c, float a, vec4 fire) {
 }
 void main() {
   vec4 c = texture2D(shown, at);
-  c.rgb = mix(c.rgb, vec3(0.063, 0.067, 0.118) * c.a, form.x);
+  c.rgb = form.x < 0.0 ? mix(c.rgb, vec3(0.97, 0.92, 1.0) * c.a, -form.x)
+    : mix(c.rgb, vec3(0.063, 0.067, 0.118) * c.a, form.x > 1.0 ? 0.3 : form.x);
   c.rgb = warmed(warmed(c.rgb, c.a, turned), c.a, self);
   if (how.y > 0.0) {
     float over = texture2D(shown, at - vec2(0.0, how.w)).a + 0.5 * texture2D(shown, at - how.zw).a
@@ -85,6 +87,11 @@ void main() {
     vec2 p = vec2(stood.x + stood.z, stood.y); float t = how.x;
     c.rgb *= 1.0 + 3.2 * form.w * min(texture2D(net, p * 0.21 + t * vec2(0.008, 0.011), 1.0).r,
       texture2D(net, p * 0.15 + 0.37 + t * vec2(-0.006, 0.008), 1.0).r);
+  }
+  if (form.x > 1.0) {
+    vec2 bit = floor(stood.xy * 26.0);
+    float left = fract(sin(dot(bit, vec2(12.9898, 78.233))) * 43758.5453) - (form.x - 1.0) * 1.25 + 0.25;
+    c = left < 0.0 ? vec4(0.0) : left < 0.2 ? vec4(vec3(1.0, 0.56, 0.2) * c.a, c.a) : c;
   }
   gl_FragColor = c * (at.y > form.y ? form.z : 1.0);
 }`;
