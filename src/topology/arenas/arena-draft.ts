@@ -1,8 +1,8 @@
-import { Chance, type Box, type Point, type Side, type Structure, type StructureFixture, type StructureMark,
+import { Chance, type Box, type Point, type Prop, type Side, type Structure, type StructureFixture, type StructureMark,
   type StructureCut, type StructureRoom,
   type StructureThing, type StructureWay } from 'kyr-cartographer';
 import { ArenaLinks } from './arena-links';
-import type { Arena, Crystal, Pool, Spawn } from './arena-types';
+import type { Arena, Crystal, Phase, Pool, Spawn } from './arena-types';
 
 type Line = readonly Point[];
 type Look = Pick<Structure, 'theme' | 'land'> & Partial<Pick<Structure,
@@ -15,6 +15,7 @@ export class ArenaDraft {
   readonly rooms: StructureRoom[] = [];
   readonly spawns: Spawn[] = [];
   private readonly crystals: Crystal[] = [];
+  private readonly phases: Phase[] = [];
   private readonly water: Pool[] = [];
   private readonly piers = new Map<string, Line[]>();
   private readonly ways: StructureWay[] = [];
@@ -78,10 +79,27 @@ export class ArenaDraft {
     }
     return this;
   }
+  // The star of the kings: eight plain points, a ring at its heart and a circle about it, its points so far out.
+  star(middle: Point, far: number): this {
+    const { on } = ArenaDraft, by = far / 11.6;
+    this.rings(middle, 0.4, ([[13.4, 0.9, 1], [12.4, 0.2, 2], [4.6, 0.5, 1]] as const)
+      .map(([out, wide, tone]) => [out * by, wide * by, tone]));
+    for (let i = 0; i < 8; i++) {
+      const [a, b] = [i / 8 * 2 * Math.PI, (i + 0.5) / 8 * 2 * Math.PI];
+      const star = [[11.6, a], [5.4, b], [4.9, a], [5.4, 2 * a - b]] as const;
+      this.mark(star.map(([out, turn]) => on(middle, out * by, turn)), { lies: 'inlay', tone: 1, through: 0.55 });
+    }
+    return this;
+  }
   mark(at: Line, mark: Mark): this { this.marks.push({ at, ...mark }); return this; }
   thing(kind: StructureThing, [x, y]: Point, { size: [w, h] = [1, 1], facing = 1, room = this.rooms[0]!.id }: {
     size?: Point; facing?: Side; room?: string } = {}): this {
     this.fixtures.push({ kind, room, at: [x, y, w, h], facing });
+    return this;
+  }
+  // Something of a pattern of its own (PropPatterns), which its maker brings.
+  prop(kind: StructureThing, prop: Prop, [x, y, w, h]: Box, facing: Side = 1): this {
+    this.fixtures.push({ kind, room: this.rooms[0]!.id, at: [x, y, w, h], facing, prop });
     return this;
   }
   // Goods stood against a wall on that side of them, as many squares along it as are told, and up to three deep out
@@ -122,6 +140,11 @@ export class ArenaDraft {
     this.crystals.push({ name: `${room}/${id}`, of, cut, at: [x, y], reach: 0.44, facing,
       stand: ArenaDraft.near([x - dx / far * 1.4, y - dy / far * 1.4]) });
     return this;
+  }
+  // A phase of the moon in its ring, which whoever is about may walk over.
+  phase(nth: number, at: Point, reach: number): this {
+    this.phases.push({ name: `${this.rooms[0]!.id}/phase_${nth}`, nth, at: ArenaDraft.near(at), reach });
+    return this.rings(at, 0.35, [[reach, 0.12, 2]]);
   }
   // A round pool within a rim, so far across with that; what is marked after it lies on its bed.
   pool(id: string, [x, y]: Point, across: number): this {
@@ -192,7 +215,9 @@ export class ArenaDraft {
     const ways = this.ways.map((w): StructureWay => barred.has(w.id)
       ? { ...w, kind: 'gate', state: 'barred', dark: undefined } : w);
     const record = { id: kind, kind, principle: asks, made, size, ...look, rooms, ways, marks, fixtures };
-    return { key, kind, name, asks, start, spawns, record, ...this.crystals.length && { crystals: this.crystals },
+    return { key, kind, name, asks, start, spawns, record,
+      ...this.crystals.length && { crystals: this.crystals },
+      ...this.phases.length && { phases: this.phases },
       ...this.water.length && { water: this.water }, ...stops && { stops } };
   }
 }

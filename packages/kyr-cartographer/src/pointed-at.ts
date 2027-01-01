@@ -4,6 +4,7 @@ import type { Box, FloorPlan, PlanFixture, PlanLeaving, PlanRoom, PlanWay, Point
 import { PlanWalls } from './plan-walls';
 import type { Pointed } from './pointing';
 import { Brush } from './relief/brush';
+import { Grown } from './relief/grown';
 import { Raised } from './relief/raised';
 import { Stones } from './relief/stones';
 import { Things } from './relief/things';
@@ -21,6 +22,8 @@ export class PointedAt {
   // How many points a square is across, where a thing is painted to be outlined; and how far the line may be off it.
   private static readonly unit = 16;
   private static readonly near = 1.2;
+  // The same for a tree, whose edge is ragged, and of which there may be hundreds.
+  private static readonly leafy = 7;
   private readonly rooms: ReadonlyMap<string, PlanRoom>;
   private constructor(private readonly plan: FloorPlan) { this.rooms = new Map(plan.rooms.map(r => [r.id, r])); }
   static all(plan: FloorPlan): Pointed[] {
@@ -45,7 +48,7 @@ export class PointedAt {
   private thing(f: PlanFixture): Pointed {
     const { kind, room, at, of, why } = f, [x, y, w, h] = at, own = room === undefined ? {} : { room };
     const { outline, high } = this.painted([x - 2, y - 3, w + 4, h + 5],
-      (on, lies) => { Things.one(this.plan, f, { on, lies }); });
+      (on, lies) => { Things.one(this.plan, f, { on, lies }); }, Grown.isTree(kind) ? PointedAt.leafy : undefined);
     return { name: this.called(f),
       what: 'thing', kind, ...own, ...of !== undefined && { of }, at,
       outline: outline.length > 2 ? outline : PlanWalls.box([x, y], [x + w, y + h]), ...high && { high },
@@ -104,20 +107,33 @@ export class PointedAt {
     return [l, t, r - l, f - t];
   }
   // The outline of what is painted within a box of the plan: as high as it stands, or, where nothing of it does, as it
-  // lies.
-  private painted([x, y, w, h]: Box, paint: (on: Brush, lies: Brush) => void): { outline: Point[]; high: number } {
-    const { unit } = PointedAt, from = { unit, left: x, top: y }, wide = Math.ceil(w * unit);
+  // lies. unit: how many points to a square of it.
+  private painted([x, y, w, h]: Box, paint: (on: Brush, lies: Brush) => void, unit = PointedAt.unit):
+  { outline: Point[]; high: number } {
+    const from = { unit, left: x, top: y }, wide = Math.ceil(w * unit);
     const tall = Math.ceil(h * unit), on = new Brush(wide, tall, from), lies = new Brush(wide, tall, from);
     const out = new Uint8Array(wide * tall);
     paint(on, lies);
-    let most = 0;
+    let most = PointedAt.faced(out, on);
     for (let s = 0; s < out.length; s++) {
       if (on.paint[s * 4 + 3]! <= 0.5) { continue; }
       const high = on.high[s]! * Raised.over;
       most = Math.max(most, high); PointedAt.up(out, s, [wide, high]);
     }
     if (!out.includes(1)) { for (let s = 0; s < out.length; s++) { out[s] = lies.paint[s * 4 + 3]! > 0.1 ? 1 : 0; } }
-    return { outline: PointedAt.traced(out, wide, [x, y]), high: PointedAt.short(most / unit) };
+    return { outline: PointedAt.traced(out, wide, [x, y], unit), high: PointedAt.short(most / unit) };
+  }
+  // Every point that is seen of what is made of faces (Surface), each told by the row that its foot is on; and how high
+  // the highest stands over that.
+  private static faced(out: Uint8Array, { surfaces, wide }: Brush): number {
+    let most = 0;
+    for (const [foot, row] of surfaces ?? []) {
+      for (let i = 0; i < row.length; i += 6) {
+        const x = row[i]!, y = row[i + 1]!;
+        if (y >= 0) { out[y * wide + x] = 1; most = Math.max(most, foot - y); }
+      }
+    }
+    return most;
   }
   // The outline of some shapes together, all of them standing as high.
   private static shaped(lines: readonly Line[], high: number): Point[] {
@@ -135,8 +151,8 @@ export class PointedAt {
   private static up(out: Uint8Array, s: number, [wide, high]: readonly [number, number]): void {
     for (let k = Math.round(high), at = s; k >= 0 && at >= 0; k--, at -= wide) { out[at] = 1; }
   }
-  private static traced(on: Uint8Array, wide: number, [left, top]: Point): Point[] {
-    const { unit, near } = this;
-    return Outline.of(on, wide, near).map(([x, y]): Point => [this.short(left + x / unit), this.short(top + y / unit)]);
+  private static traced(on: Uint8Array, wide: number, [left, top]: Point, unit = this.unit): Point[] {
+    return Outline.of(on, wide, this.near).map(([x, y]): Point =>
+      [this.short(left + x / unit), this.short(top + y / unit)]);
   }
 }

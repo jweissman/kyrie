@@ -63,7 +63,7 @@ describe('the hall of the tree', () => {
     expect(new Set(crystals.map(c => c.cut)).size).toBe(8);
     for (const c of crystals) {
       const far = Math.hypot(c.at[0] - start.at[0], c.at[1] - start.at[1]);
-      expect([c.of, Math.round(far * 10), at(c.at), at(c.stand)]).toEqual([c.of, 142, 1, 0]);
+      expect([c.of, Math.round(far * 10), at(c.at), at(c.stand)]).toEqual([c.of, 129, 1, 0]);
       expect(sheet.pointed.some(p => p.name === c.name)).toBe(true);
     }
   });
@@ -71,6 +71,26 @@ describe('the hall of the tree', () => {
     expect(water.map(w => [w.name, at([234, 50]), at([225, 50])])).toEqual([['hall/moon_pool', 0, 0]]);
     expect(water[0]!.seen.every(([x, y]) => Math.hypot(x - 234, y - 50) < 8.7)).toBe(true);
     expect(sheet.fires.length).toBe(32);
+  });
+  it('outlines its great things as they stand, and not by the ground they take', () => {
+    for (const kind of ['effigy', 'instrument', 'shrinework']) {
+      const { at: [x, y, w, h], outline, high = 0 } = sheet.pointed.find(p => p.kind === kind)!;
+      const ups = outline.map(p => p[1]), corners = outline.filter(([a, b]) => (a === x || a === x + w)
+        && (b === y || b === y + h));
+      expect([kind, high > 0.5, Math.max(...ups) - Math.min(...ups) > h / 2, corners]).toEqual([kind, true, true, []]);
+    }
+  });
+  // The new moon at the top, the full one at the foot, and the month between them as a clock goes.
+  it('tells where each phase of the moon lies, clear of anything that would stop a step', () => {
+    const { phases = [] } = sheet;
+    expect(phases.map(p => p.nth)).toEqual(Array.from({ length: 12 }, (_, i) => i));
+    expect([phases[0]!.at, phases[3]!.at, phases[6]!.at, phases[9]!.at])
+      .toEqual([[234, 38], [246, 50], [234, 62], [222, 50]]);
+    for (const { at: [x, y], reach } of phases) {
+      for (const [dx, dy] of [[0, 0], [1, 0], [-1, 0], [0, 1], [0, -1]] as const) {
+        expect(at([x + dx * reach * 0.9, y + dy * reach * 0.9])).toBe(0);
+      }
+    }
   });
 });
 describe('a floor under the hall', () => {
