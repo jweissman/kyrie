@@ -123,13 +123,15 @@ export class Carriage {
     stops.part += past / Halts.lasts;
     if (stops.part >= 1) { this.stops = undefined; }
   }
-  // As their place faces, and no later than they can be brought round to it; a blow is where it is, at once.
-  private faces({ facing, swing, lies }: Body, past: number): void {
+  // As their place faces, and no later than they can be brought round to it; a blow is where it is, at
+  // once, and so is a casting, which has its fire in the hand (HallBalls).
+  private faces({ facing, swing, cast, lies }: Body, past: number): void {
     const { turned } = this, whole = 2 * Math.PI, off = Math.atan2(Math.sin(facing - this.facing), Math.cos(facing
       - this.facing));
     const far = turned.side && Math.abs(off) > 0.5 ? ((off * turned.side) % whole + whole) % whole * turned.side : off;
     if (Math.abs(off) <= 0.5) { turned.side = 0; }
-    const least = swing || lies ? 60 : 9, by = Math.min(Carriage.quick, Math.max(least, Math.abs(far) * 20)) * past;
+    const least = swing || cast || lies ? 60 : 9;
+    const by = Math.min(Carriage.quick, Math.max(least, Math.abs(far) * 20)) * past;
     this.facing = Math.abs(far) <= by ? facing : this.facing + Math.sign(far) * by;
   }
 }
