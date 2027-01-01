@@ -83,12 +83,12 @@ ${Array.from({ length: most }, (_, i) => `  if (turned.x < ${i}.5) { return text
 ${shown}`;
 
 // Somebody. form: how much darker they are, or paler, if it is under 0, or lighter than the dusk and as warm as they
-// are, with all the shading of their form, if it is under -1, or past 1 how much of them has burnt away; how
-// far down their picture the water comes, and how much of them is seen under it; and how much of the light that water
-// throws they have. turned, self: a fire, which way it is, how strong, and the colour of its light, as one number
-// (GlCard.packed). stood: where on them this is, from their breast, in squares; and how far the net has gone by as they
-// walk. how: seconds; how pale the edge of them is, which the last of the daylight finds from above; and how far on the
-// sheet that edge goes, each way.
+// are, with all the shading of their form, if it is under -1, and under -2 in all their own colour, or past 1 how much
+// of them has burnt away; how far down their picture the water comes, and how much of them is seen under it; and how
+// much of the light that water throws they have. turned, self: a fire, which way it is, how strong, and the colour of
+// its light, as one number (GlCard.packed). stood: where on them this is, from their breast, in squares; and how far
+// the net has gone by as they walk. how: seconds; how pale the edge of them is, which the last of the daylight finds
+// from above; and how far on the sheet that edge goes, each way.
 export const figure = `precision highp float; varying vec2 at; varying vec4 form, turned, self, stood;
 uniform sampler2D shown, net; uniform vec4 how;
 float any(vec2 p) { return fract(sin(dot(p, vec2(12.9898, 78.233))) * 43758.5453); }
@@ -101,7 +101,8 @@ vec3 warmed(vec3 c, float a, vec4 fire) {
 void main() {
   vec4 c = texture2D(shown, at);
   c.rgb = form.x < -1.0 ? min(vec3(c.a),
-    mix(vec3(dot(c.rgb, vec3(0.34, 0.5, 0.16))), c.rgb, 0.62) * vec3(1.02, 1.0, 0.95) * (1.0 - 1.45 * (form.x + 1.0)))
+    mix(vec3(dot(c.rgb, vec3(0.34, 0.5, 0.16))), c.rgb, form.x < -1.99 ? 1.0 : 0.62)
+      * vec3(1.02, 1.0, 0.95) * (form.x < -1.99 ? 1.6 : 1.0 - 1.45 * (form.x + 1.0)))
     : form.x < 0.0 ? mix(c.rgb, vec3(0.97, 0.92, 1.0) * c.a, -form.x)
     : mix(c.rgb, vec3(0.063, 0.067, 0.118) * c.a, form.x > 1.0 ? 0.3 : form.x);
   // Whoever is black with soot gives little of a fire's light back.

@@ -75,7 +75,7 @@ export class HallScene {
     return [{ id: 'walker', at: walk.at, put: this.put(walk.at, points), unit, tall: ArenaFigure.tall,
       wide: ArenaFigure.wide, draw: ArenaFigure.as.bind(ArenaFigure, bearing), body: { of: 'mage', ...how, cast,
         looses: this.play.flings, spreads: jets.held, aims: jets.aim - walk.facing },
-      pale: 0.6 * this.play.feel.part('hurt'), seen: 0.75 }];
+      pale: 0.6 * this.play.feel.part('hurt'), seen: 1 }];
   }
   private sparks({ size: [wide, tall], lit: glows, still }: Page): Thing[] {
     const { size: [w, h], unit, foot } = HallPictures.spark, { lens, play: { sparks: { all } } } = this;
