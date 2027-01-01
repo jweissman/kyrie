@@ -20,7 +20,8 @@ export class ArenaTellings {
   // Where whoever falls wakes: before the throne of the last king.
   static readonly wakes: WayTo = { arena: 'great-hall', way: 'throne' };
   // The rats are of the floor under the hall first of all, and a few have come up.
-  private static readonly rats: Readonly<Record<string, number>> = { 'under-the-hall': 8, 'great-hall': 6 };
+  private static readonly rats: Readonly<Record<string, number>> = { 'under-the-hall': 8, 'great-hall': 6,
+    'gatehouse-under': 5 };
   static of({ bolt: _, ...sheet }: ArenaSheet): ArenaTold {
     const { kind, pointed, spawns } = sheet, errands = this.errands(sheet);
     const told = spawns.map(s => {

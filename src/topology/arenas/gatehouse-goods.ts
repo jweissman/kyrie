@@ -32,6 +32,12 @@ export class GatehouseGoods {
     this.put('court', 'crate', [left + 0.5, top + 0.5]); this.put('court', 'barrel', [left + 1.5, top + 0.5]);
     this.put('court', 'crate', [left + 0.5, top + 1.5]); this.put('court', 'urn', [right - 5, foot - 1.5]);
     this.put('court', 'bench', [left + 5, foot - 1.5], { size: [4, 1], facing: 3 });
+    // What is done there by day: water drawn on the one side of the road, and carts unladen on the other.
+    const row = y + h / 2;
+    this.put('court', 'well', [m - 9, row - 2], { size: [2, 2] }); this.put('court', 'trough', [m - 6, row + 1], { size: [1, 2] });
+    this.put('court', 'brazier', [m - 6, top + 1]); this.put('court', 'logs', [left + 0.5, row + 2], { size: [1, 2] });
+    this.put('court', 'handcart', [m + 6, row - 1], { size: [1, 2] }); this.put('court', 'hay', [m + 8, row - 1], { size: [2, 1] });
+    this.put('court', 'sacks', [m + 8, row + 1]); this.put('court', 'crate', [right - 2, row - 2]);
   }
   private towers(): void {
     const { middle: m, tower: { r, y: at, aside } } = this.laid, [west, east] = [m - aside, m + aside];
@@ -54,10 +60,12 @@ export class GatehouseGoods {
     }
     this.put('winch_room', 'brazier', [m - 4, at - r + 1]); this.put('winch_room', 'rack', [m + 1, at - r], { size: [2, 1] });
     this.put('winch_room', 'table', [m + 1, at - 3], { size: [2, 1] }); this.put('winch_room', 'stool', [m + 2, at - 2]);
-    this.put('lock_up', 'bones', [east - 2, at + 1]); this.put('lock_up', 'brazier', [east - 3, at - 2]);
+    this.put('lock_up', 'bones', [east - 1, at - 3]); this.put('lock_up', 'brazier', [east - 3, at - 2]);
   }
   private cellar(): void {
     const [x, y, , h] = this.laid.side(1, 0), left = Math.ceil(x - 4), top = Math.ceil(y);
+    this.all.push({ kind: 'basin', id: 'rain_pool', room: 'cistern', facing: 1,
+      at: [this.laid.middle - 3, Math.round(y + h / 2) - 3, 6, 6] });
     for (const i of [0, 1, 2, 3]) { this.put('undercroft', 'barrel', [left + i, top]); }
     this.put('undercroft', 'crate', [left, top + 1]);
     this.put('undercroft', 'brazier', [left + 5, Math.floor(y + h) - 1]);
@@ -73,6 +81,7 @@ export class GatehouseGoods {
       this.put('stable', 'crate', [left + i, top]); this.put('stable', 'barrel', [left + i, foot]);
       this.put('hay_loft', 'crate', [left + 2 * i, top]);
     }
+    this.put('stable', 'hay', [left + 3, top], { size: [2, 1] }); this.put('stable', 'trough', [left + 3, foot], { size: [2, 1] });
     this.put('hay_loft', 'barrel', [left, foot]); this.put('hay_loft', 'crate', [left + 1, foot]);
   }
   private chapel(at: Box): void {

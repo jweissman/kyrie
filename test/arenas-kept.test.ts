@@ -4,9 +4,6 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { ArenasKept } from '../scripts/arenas/kept';
 import { Arenas } from '../src/topology/arenas/arenas';
-import { KingsRoad } from '../src/topology/arenas/kings-road';
-import { OverTheGate } from '../src/topology/arenas/over-the-gate';
-import { UnderTheHall } from '../src/topology/arenas/under-the-hall';
 
 // The arenas the title's sword opens are drawn as the site is built (OR-14119), and drawn again only when what they are
 // drawn from changes.
@@ -31,7 +28,6 @@ describe('the arenas kept for the site', () => {
   });
   test('are arenas that there are', () => {
     const shown = ArenasKept.shown.map(s => s.kind as string);
-    expect(shown.filter(kind => !Arenas.kinds.includes(kind) && !UnderTheHall.deep(kind)
-      && ![OverTheGate.kind, KingsRoad.kind].includes(kind))).toEqual([]);
+    expect(shown.filter(kind => ![...Arenas.kinds, ...Arenas.others].includes(kind))).toEqual([]);
   });
 });
