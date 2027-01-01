@@ -536,6 +536,12 @@ Feature: Wayfinding and bearings
     Status: closed (30 Dec): src/topology/floor-plans gives packages/kyr-cartographer a floor's places, ways and cells,
       and is given back one plan on squares, the same always for the same floor
 
+  @OR-14174
+  Scenario: Every room of a floor written by hand is one that a player can come to
+    Spec: test/written-floors-walked.test.ts
+    In: the rooms of the floors written by hand
+    Test: are each joined to the rest by a way, but for those told here
+
   Scenario: A floor written by hand is laid out so too, its ways to rooms that are not neighbours led round the others (OR-13870)
     Spec: test/floor-plans.test.ts
     In: a floor of a dungeon laid out flat
