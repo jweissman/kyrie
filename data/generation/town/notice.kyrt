@@ -478,6 +478,7 @@
 --- returntrack
   Passage {door}_track {!track} is path between {t}_wood_edge and {door} taking 30 minutes hidden until {fact}.
   Initially Set wayOff({fact}) to {off}.
+  Rule {door}_shown when wayNamed(party, ?g) and at(?g, {door}) and not knows(party, {fact}) says {!goes} teaches {fact} { }
 // And what of it is seen from the edge of the wild, by a company that has been below, without anybody's telling.
 --- returnglimpse
   Rule {id}_glimpse at {t}_wood_edge when {t}_deepest(party) >= 1 and dark() and not knows(party, {fact}) says {!seen} teaches {fact} { }

@@ -47,12 +47,8 @@ class Wild {
     tokens: { tell: 'the market\'s man found nobody', acts: ['Ask {who} what the market\'s man wants',
       'Talk to the market\'s man', 'Show the market\'s man the scarf'],
       after: /Lead tokens hang by the door/, left: /market's man still sits at/ },
-    dish: { tell: 'the second rim is off', acts: ['Ask {who} why the yard is empty', 'Look over the toll-dish', 'Show {who} the second rim'],
-      after: /a cart has come into the yard/, left: /wheel still stands idle/ },
     peat: { tell: 'the man in the peat is a stranger', acts: ['Ask {who} about the lamp in the window', 'Lift the sack', 'Tell {who} this man died'],
-      after: /trench behind the hut is filled in/, left: /does not know who lies in the peat/ },
-    heifer: { tell: 'the heifer is out', acts: ['Ask the girl about the heifer', 'Pay the heifer'], after: /The gate is tied back/,
-      left: /waits by the pound/ } };
+      after: /trench behind the hut is filled in/, left: /does not know who lies in the peat/ } };
   // The first of the seeds whose country has the story, near enough to a town to be heard of there, and who has it.
   static first(story: string): { seed: string; keeper: string; home: string } {
     for (const seed of this.seeds) {
@@ -244,17 +240,11 @@ describe('somebody living by a lake', () => {
   it('is come to, asked, and helped: the false tokens', () => Wild.helped('tokens', hut), 30000);
 });
 
-// The land's second chain, written as data alone (OR-10482): a mill on a river, come to the same way.
-describe('somebody living at a mill', () => {
-  it('is come to, asked, and helped: the toll-dish', () => Wild.helped('dish', ['the mill on the'], 'the mill'), 30000);
-});
-
-// The third, on a fen, and a fourth for a kind of place the library had not had.
-describe('somebody living at a turf-hut, or keeping a pinfold', () => {
+// Its second and fourth chains, a mill and a pinfold, are beside the first village (with the great house, below).
+// The third, on a fen.
+describe('somebody living at a turf-hut', () => {
   it('is come to, asked, and answered: the man in the peat',
     () => Wild.helped('peat', ['the turf-hut on'], 'cutting turf'), 30000);
-  // (The heifer's country is the furthest on in the pool: 21 seconds of CI's, every country before it drawn.)
-  it('is come to, asked, and helped: the heifer', () => Wild.helped('heifer', ['the pinfold on'], 'the pinfold'), 60000);
 });
 
 describe('a great house near the first town', () => {
@@ -291,5 +281,31 @@ describe('a great house near the first town', () => {
     Park.below(s, town);
     await t.play('Wait a while', '==day 3 12:00');
     expect(Park.knows(s, `${keeper}_told`)).toBe(true);
+  }, 60000);
+  // The mill, the pinfold and the gates, which stand in the village's hex in every country with a village, and are one
+  // another's (OR-14162): what is asked at one is answered at the next, and what was done is there to be seen after.
+  it('has a mill and a pinfold for neighbours, each with a part in the others\' stories', async () => {
+    const { s, t, town, keeper } = await Park.start(), name = (id: string) => Park.name(s, id).split(',')[0]!;
+    const [porter, miller, pinder] = [name(keeper), name('home_mill_miller'), name('home_pinfold_pinder')];
+    const told = ['home_mill_miller', 'home_pinfold_pinder'].map(x => `${x}_told`);
+    Park.below(s, town);
+    for (let day = 1; day < 9 && !told.every(f => Park.knows(s, f)); day++) {
+      for (const who of ['merchant', 'priest']) {
+        GeneratedWorld.put(s, s.campaign.world.one('at', `region__${town}_${who}`)!.replace(/^region__/, ''));
+        await t.play(`==day ${day} 12:${who === 'priest' ? 30 : 10}`);
+      }
+    }
+    expect(told.map(f => Park.knows(s, f))).toEqual([true, true]);
+    const edge = () => { GeneratedWorld.put(s, `${town}_wood_edge`); return t.play('Wait a while'); };
+    await edge(); await t.play('To the pinfold');
+    await t.play('Ask the girl about the heifer', 'Ask the girl whose oats');
+    await edge(); await t.play('To the gates of Undley House', `Talk to ${porter}`, `Ask ${porter} how a heifer came in`);
+    expect(t.latest).toContain('A red heifer, at evening.');
+    await edge(); await t.play('To the pinfold', 'Say that the gates were left open');
+    expect(t.latest).toContain(`‘She was let in.’ ${pinder} rules a line`);
+    await edge(); await t.play('To the mill');
+    expect(t.seen()).toContain('A red heifer stands up to her knees in the race');
+    await t.play(`Talk to ${miller}`, `Tell ${miller} the heifer is out`);
+    expect(t.latest).toContain('I had nothing to put in my hand');
   }, 60000);
 });

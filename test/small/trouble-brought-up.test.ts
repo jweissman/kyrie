@@ -110,6 +110,21 @@ describe('a trouble somebody knows of', () => {
     await t.play('==day 3 12:00');
     expect(told()).toEqual(['mill', 'hut', 'pit']);
   });
+  it('is heard of whoever it comes in on, though another has called to it that day, and of each once a day', async () => {
+    const t = await Troubled.start(`${Troubled.both} Place forge "the forge" is room within ley.
+      Passage forge_door "the forge door" is path between green and forge taking 1 minutes.
+      Person ivo "Ivo" at forge { Role "a smith". Peaceable. Pronouns he. }
+      Place pit "the pit" is room outdoors. Passage cut "the cut" is path between road and pit taking 5 minutes.
+      Entity pit_told: fact "Somebody digs at the pit.". Initially Assert leadsTo(pit_told, pit).
+      Initially Assert bringsUp(ivo, pit_told).
+      Rule pit_said when bringingUp(?who, pit_told) says "'Somebody digs at the pit,' says {?who}." teaches pit_told { Assert toldBy(party, ?who, pit_told). Retract bringingUp(?who, pit_told). }`);
+    await t.play('To the green', 'To the shrine');
+    expect(Troubled.knows(t)).toEqual(['mill']);
+    await t.play('To the green', 'To the forge');
+    expect(t.journey.latest).toContain('Ivo calls you over.');
+    await t.play('Wait a while');
+    expect(Troubled.knows(t)).toEqual(['mill']);
+  });
   it('is said where they are too, and once', async () => {
     const t = await Troubled.start('', 'shrine');
     await t.play('Wait a while');

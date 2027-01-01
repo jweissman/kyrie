@@ -68,7 +68,8 @@ describe('a chain of elements read as data', () => {
   });
   it('refuses a hole of no such name, or where its type cannot go', () => {
     const holes = '{e}, {lake}, {hut}, {water}, {within}, {name}, {folk}, {he}, '
-      + '{innkeeper}, {merchant}, {priest}, {town}';
+      + '{innkeeper}, {merchant}, {priest}, {town}, '
+      + '{homemiller}, {homemill}, {homepinder}, {homeporter}';
     expect(Chain.said('the {water}', 'the {watr}')).toBe(Chain.at(9, `{watr} is no hole of a hut: it has ${holes}`));
     expect(Chain.said('within {within}', 'within {water}')).toBe(Chain.at(9, '{water} is words, which go in a string'));
     expect(Chain.said('the {water}', 'the {e}')).toBe(Chain.at(9, '{e} is an id, which nobody is told: a string has words'));
@@ -101,7 +102,7 @@ describe('a chain of elements read as data', () => {
     const own = { e: 'f', hut: 'h', water: 'the Mere', name: 'Abel' },
       near = { innkeeper: 's2_innkeeper', merchant: 's2_merchant', priest: 's2_priest', town: 'Riverkeep' };
     const said = (values: Record<string, string>) => ElementDeclarations
-      .heard([], declares, values, RegionElements.near)
+      .heard([], declares, values, { near: RegionElements.near })
       .flatMap(d => ElementLowering.line('fisher', d, values)).map(l => ModuleSource.read(l).kyr).join('\n');
     expect(said({ ...own, ...near })).toContain('bringsUp(s2_priest, f_told)');
     expect(said({ ...own, ...near })).toContain('near bound to s2_priest.');
@@ -210,7 +211,8 @@ describe('the land\'s own chains', () => {
     expect(all.length).toBeGreaterThan(12);
     for (const { k, d } of all) {
       const values = { ...ids, e: ids[k]!, ...Object.fromEntries(t.roots().map(r => [r.stands.named, 'the "Long" Mere'])), x: 12, y: 0, within: 'z3', name: 'Wat Scully',
-        folk: 'elf', he: 'she', innkeeper: 's2_innkeeper', merchant: 's2_merchant', priest: 's2_priest', town: 'Riverkeep' };
+        folk: 'elf', he: 'she', innkeeper: 's2_innkeeper', merchant: 's2_merchant', priest: 's2_priest', town: 'Riverkeep',
+        homemiller: 'home_miller', homemill: 'home_mill', homepinder: 'home_pinder', homeporter: 'home_porter' };
       const [line] = ElementLowering.line(k, d, values), made = ModuleSource.read(line!);
       const match = ModuleParser.grammar.match(`Module t "t" {\n${made.kyr}\n}`);
       expect([made.kyr, match.succeeded()]).toEqual([made.kyr, true]);

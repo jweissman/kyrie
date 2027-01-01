@@ -1,18 +1,20 @@
 {
   "version": 1,
-  "about": "The room not ready (OR-13978's first building, DR-665): a great house whose front rooms stand door behind door, each with a way for the servants behind it, and a guest who walks the front ones every night to a last door that was locked in his face. Its rooms and ways are read from data/structures/manor.json, which its plan is drawn from too, and which has each room's name here. Come to by the front, he is met; by the back, nobody meets anybody. The last door is opened by its key (in the piano), by a lock picked or forced, or from inside, by the way the warming-pans went. Told that his room is ready, he goes in, and the candles are not lit again. It is staged at the gates of the house (gates), with whoever keeps them (porter), and what is left to be told is told to somebody of the nearest town (near).",
+  "about": "The room not ready (OR-13978's first building, DR-665): a great house whose front rooms stand door behind door, each with a way for the servants behind it, and a guest who walks the front ones every night to a last door that was locked in his face. Its rooms and ways are read from data/structures/manor.json, which its plan is drawn from too, and which has each room's name here. Come to by the front, he is met; by the back, nobody meets anybody. The last door is opened by its key (in the piano), by a lock picked or forced, or from inside, by the way the warming-pans went. Told that his room is ready, he goes in, and the candles are not lit again. It is staged at the gates of the house (gates), with whoever keeps them (porter), and what is left to be told is told to somebody of the nearest town (near), and by the first village to whoever has the mill and the pinfold (miller, pinder).",
   "source": ["house.kyr", "guest.kyr", "../../structures/manor.json"],
   "rules": ["world", "bonds"],
   "globals": ["party"],
-  "imports": ["party", "land", "gates", "porter", "near"],
-  "optional": ["near"],
+  "imports": ["party", "land", "gates", "porter", "near", "miller", "pinder"],
+  "optional": ["near", "miller", "pinder"],
   "at": "gates",
   "roles": {
     "party": { "type": "group" },
     "land": { "type": "place" },
     "gates": { "type": "place" },
     "porter": { "type": "group" },
-    "near": { "type": "group" }
+    "near": { "type": "group" },
+    "miller": { "type": "group" },
+    "pinder": { "type": "group" }
   },
   "generation": { "type": "stately_home", "tables": "tables.json", "templates": "templates.json" },
   "exports": { "house": "house", "guest": "guest", "housekeeper": "housekeeper" },

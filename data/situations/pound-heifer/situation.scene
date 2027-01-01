@@ -3,11 +3,14 @@ id: pound-heifer
 title: The heifer in the pound
 order: situation
 stakes: possession
-rules: core, belief
+rules: core, belief, bonds
 bound:
   home: the pound, a place
   keeper: the keeper
   near: somebody in the town, or nobody
+  miller: whoever the heifer belongs to, or nobody
+  mill: where they grind, a place, or nobody
+  porter: whoever keeps the gates that she came in at, or nobody
 cast: girl (the girl on the wall)
 flags: unsettled
 facts:
@@ -16,24 +19,38 @@ facts:
   heifer out: The girl has her heifer out of the pound.
   fine paid: A stranger paid a farm girl's fine, and she has told everyone.
   fine forgiven: {keeper} let a beast out for nothing. Nobody believes it.
+  house oats: The girl's heifer got into the oats at Undley House. The gates stood open.
+  gates open: {porter} left the gates of Undley House open of an evening, and a heifer came in.
+  mill good: {keeper} let the mill's heifer out on the mill's word. The wheel is turning again.
   beast taken: Somebody had a beast out of the pound by night. The fine is six coins now.
 ---
 // A picayune (the owner, 28 December; OR-10482), written with the pinfold: a farm's one heifer is in it, and the farm
 // cannot pay. The fine is paid; or the pinder is talked round; or the gate is lifted off its pins while the pinder
 // sleeps, and there is a chain on it afterwards and the fine is dearer. How it ended is what is said of it at the inns,
 // and is kept so and by no mark of its own (OR-8158).
+// By the first village she is the mill's, and it was the oats at Undley House that she got into (OR-14162): a mill that
+// has corn again can pay for her, and whoever left those gates open can say so. Anywhere else she is a farm's.
 ## Glossary
 you have heard of the fine: knows(you, fine_told)
 you know {keeper} will not forgive it: knows(you, no_mercy)
 the fine is paid: noised(fine_paid, home, inn_talk)
 the fine is forgiven: noised(fine_forgiven, home, inn_talk)
 the gate is lifted: noised(beast_taken, home, inn_talk)
-she is out: noised(fine_paid, home, inn_talk) or noised(fine_forgiven, home, inn_talk) or noised(beast_taken, home, inn_talk)
+the mill is good for it: noised(mill_good, home, inn_talk)
+she is out: noised(fine_paid, home, inn_talk) or noised(fine_forgiven, home, inn_talk) or noised(beast_taken, home, inn_talk) or noised(mill_good, home, inn_talk)
+she is the mill's: able(miller)
+{miller} has corn again: grateful(miller, you)
+you know whose oats they were: knows(you, house_oats)
+you know that the gates were open: knows(you, gates_open)
+you are shown the way to {porter}: wayNamed(you, porter)
+there is a great house: able(porter)
+you have met {keeper}: acquainted(keeper, you)
 {keeper} is asleep: asleep(keeper)
 {keeper} is awake: not asleep(keeper)
 it is night: hour(clock) >= 21 or hour(clock) < 5
 it is day: hour(clock) >= 5 and hour(clock) < 21
 you have gone: knows(you, fine_told) and not at(you, home)
+you are at the pound: at(you, home)
 it is left open: unsettled(keeper)
 ---
 ## Stakes
@@ -44,6 +61,11 @@ THE POUNDED: The heifer in the pound (at home)
     done when she is out or it is left open
     left: The girl still waits by the pound for her heifer.; toward home
 ---
+## Aims
+hear: Ask the girl about her heifer.; when you are at the pound and you have met {keeper} and not you have heard of the fine; until you have heard of the fine; toward girl
+out: Get the girl's heifer out of the pound.; when you are at the pound and you have heard of the fine and not she is out; until she is out; toward home
+gates: Ask at Undley House how a heifer came in at the gates.; when you know whose oats they were and not she is out and not you know that the gates were open; until you know that the gates were open; toward porter
+---
 ## Cast
 THE GIRL: the girl on the wall, a farm girl sitting on the wall with a halter in her lap (at home)
     a human; she; peaceable; stoic
@@ -53,12 +75,18 @@ SCENE THE POUND at home
 [as feature] [when she is out and not the gate is lifted] *The gate is tied back, and there is nothing inside.*
 [as feature] [when the gate is lifted] *There is nothing inside. The gate has a new chain on it.*
 [as sign] [when {keeper} is asleep] *{keeper} is asleep against the wall.*
-* Pay the heifer's fine [speaker keeper; when you have heard of the fine and not she is out and {keeper} is awake]
+* Pay the heifer's fine [speaker keeper; when you have heard of the fine and not she is out and not you know that the gates were open and not {miller} has corn again and {keeper} is awake]
     *{keeper} writes it in the book and opens the gate. The girl has the halter on before the ink is dry.*
     (pay {keeper} 4 gold) (the fine is paid)
-* Ask {keeper} to forgive the fine [speaker keeper; persuasion against the pinder's book 13; when you have heard of the fine and not she is out and not you know {keeper} will not forgive it and {keeper} is awake]
+* Ask {keeper} to forgive the fine [speaker keeper; persuasion against the pinder's book 13; when you have heard of the fine and not she is out and not you know {keeper} will not forgive it and not you know that the gates were open and {keeper} is awake]
     success: *'I never saw her,' says {keeper}, and opens the gate, and looks at the sky until the girl has led her out.* (the fine is forgiven)
     failure: *'Then what is the wall for?' says {keeper}.* (you know {keeper} will not forgive it)
+* Say that the gates were left open [speaker keeper; when you know that the gates were open and not she is out and {keeper} is awake]
+    *'Then she never strayed,' says {keeper}. 'She was let in.' {keeper} rules a line through the four coins. There is no other line like it in the book.*
+    (the fine is forgiven)
+* Say that the mill can pay [speaker keeper; when {miller} has corn again and you have heard of the fine and not she is out and {keeper} is awake]
+    *{keeper} holds up a hand, and you both listen. A long way off the wheel is going round. 'I had wondered what that was,' says {keeper}, and opens the gate.*
+    (the mill is good for it)
 // Begged for and refused, she is had out by night or not at all: and the night is waited for here, so that there is a
 // next step by day.
 * Sit up with the girl until {keeper} sleeps [when you know {keeper} will not forgive it and {keeper} is awake and not she is out]
@@ -72,6 +100,25 @@ SCENE ON THE WALL with girl
 > [once] [unless you have heard of the fine] Ask the girl about the heifer
 GIRL (says the girl). She got into somebody's oats. It is four coins to let her out. She is the only one we have, and we have no coins.
 (you have heard of the fine)
+> [once] [when you have heard of the fine and she is the mill's and not she is out] Ask the girl where she lives
+GIRL (says the girl). At the mill. The wheel has not gone round since harvest. Nobody brings us corn.
+> [once] [when you have heard of the fine and she is the mill's and not she is out] Ask the girl whose oats they were
+GIRL (says the girl). The great house's, up the track from the wood. The gates were open, and she walked in as if she had been asked.
+(you know whose oats they were) (you are shown the way to {porter})
+---
+SCENE AT THE GATES with porter
+> [once] [when you know whose oats they were and not she is out] Ask {porter} how a heifer came in at the gates
+*{porter} holds the lantern over the long book for you. There is one line on the page. It says: A red heifer, at evening.*
+PORTER. I had left them open. I do, some nights. I wanted to see who would come.
+(you know that the gates were open)
+---
+SCENE THE MILL YARD at mill
+[as feature] [when she is out] *A red heifer stands up to her knees in the race, drinking. There is a halter on the nail by the door.*
+---
+SCENE AT THE MILL with miller
+> [when she is out] [if you have yet to tell miller of heifer out] Tell {miller} the heifer is out
+MILLER. I heard her before I saw her. I would have gone for her myself, but I had nothing to put in my hand.
+(you tell miller of heifer out) ({miller} likes you)
 ---
 SCENE AT THE GATE with keeper
 > [once] [when the gate is lifted] Ask {keeper} about the chain
@@ -92,8 +139,12 @@ EVENT wakes when {keeper} is asleep and it is day
 EVENT roused when {keeper} is asleep and she is out
 ({keeper} is awake)
 ---
-EVENT goes at home when she is out
+EVENT goes at home when she is out and not there is a great house
 (the girl leaves) (you part from the girl)
+---
+EVENT goes_round at home when she is out and there is a great house
+*'We will go home the long way,' the girl tells the heifer. 'Not past Undley House. They will have left those gates open again.'*
+(you are shown the way to {porter}) (the girl leaves) (you part from the girl)
 ---
 EVENT gone when you have gone and not she is out
 (it is left open)
