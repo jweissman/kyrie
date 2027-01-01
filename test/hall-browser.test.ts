@@ -19,9 +19,9 @@ const says = async (page: Page, what: object): Promise<void> => page.evaluate(mo
   Object.defineProperty(rules, 'you', { get: () => you && { ...you, ...more }, set: (to: object) => { you = to; } });
 }, what);
 
-// Three bare floors as the arenas' page has them, the second of them the cellars, whose stair leads up to the first.
+// Three bare floors as the arenas' page has them, the second of them the undercroft, whose stair leads up to the first.
 const arenas = (): string => {
-  const [over, under, last] = ['over', 'under-the-hall', 'last']
+  const [over, under, last] = ['over', 'the-undercroft', 'last']
     .map(kind => ({ ...HallRoom.arena(), kind, name: `Arena ${kind}` }));
   const way = { at: HallRoom.start, facing: 0 }, all = [{ ...over, spawns: [{ ...way, id: 'stair' }] },
     { ...under, spawns: [{ ...way, id: 'up', to: { arena: 'over', way: 'stair' } }] }, last];
@@ -177,6 +177,8 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('the plain hall by hand', () => {
     page = await browser.newPage({ viewport: { width: 1120, height: 800 } });
     await page.goto(`http://localhost:${server.port}/title.html`);
     const frame = page.frameLocator('iframe'), chosen = frame.locator('.arena-choice [aria-pressed="true"]');
+    // The list of them is behind a key.
+    await frame.locator('.arena-frame').press('l');
     await frame.getByRole('button', { name: 'Arena last' }).click();
     // By Escape their things are opened, and the way out is pressed for there.
     const escapes = async (): Promise<void> => {
@@ -184,7 +186,7 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('the plain hall by hand', () => {
       await frame.getByRole('button', { name: 'Leave the run' }).click();
     };
     for (const back of [escapes, async () => frame.locator('.arena-away').click()]) {
-      await frame.getByRole('button', { name: 'A run as a mage' }).click();
+      await frame.getByRole('button', { name: 'Arena the-undercroft' }).click();
       await frame.locator('.hall-line').filter({ hasText: /^5 of 5 hit points/ }).waitFor();
       await back();
       await chosen.filter({ hasText: 'Arena over' }).waitFor();

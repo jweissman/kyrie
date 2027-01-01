@@ -144,7 +144,7 @@ export class HallPage implements OnStage {
   // Over and done with, and nothing of it is left on the page; what it came to, in a line.
   ends(): string {
     const { stage, hands, things, rules, words, lights, floors, play: { done: { fell }, over } } = this;
-    for (const one of [stage, things, rules, lights]) { one.ends(); }
+    for (const one of [stage, things, rules, lights, this.play.sound]) { one.ends(); }
     hands.lets();
     words.box.remove();
     for (const floor of floors.values()) { floor.drop?.(); }

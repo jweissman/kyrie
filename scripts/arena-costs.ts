@@ -74,7 +74,7 @@ class ArenaCosting {
   }
   // The whole of the arena, by its name.
   private static async whole(page: Page): Promise<void> {
-    await page.locator('.arena-choice button').first().click();
+    await page.locator('.arena-choice button').first().evaluate(b => { (b as HTMLElement).click(); });
     await page.waitForTimeout(1000);
   }
   // Its great tree or its water drawn near, with the wheel over it, from the whole of it.

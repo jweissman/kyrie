@@ -9,6 +9,8 @@ export class WayWords {
       says: 'It is barred for the night, and opens to whoever carries the king\'s letter.' },
     'hall-of-the-tree porters_way': { title: 'The porters\' way',
       says: 'It runs under the court to the guardroom, and is the quickest way back to the hall.' },
+    'hall-of-the-tree near_stair': { title: 'The stair to the undercroft',
+      says: 'Down under the hall, where the rats are. Whoever goes as nobody in particular goes as a mage.' },
     'hall-of-the-tree west_steps': { title: 'The stair in the west tower', says: 'Up to the walk over the gate.' },
     'hall-of-the-tree east_steps': { title: 'The stair in the east tower', says: 'Up to the walk over the gate.' },
     'over-the-gate west_steps': { title: 'The stair in the west tower', says: 'Down to the road.' },

@@ -117,15 +117,16 @@ export class ArenaView {
     this.wake();
     setTimeout(() => void this.inTurn(async () => this.readied(play)), ArenaView.coming);
   }
-  // Whether the effects are asked for. A town is drawn by the card with them or without, and is as still as a picture
-  // without: five floors and all that stands between them are too much for a plain canvas, and cost a card little.
-  private effects = false;
+  // Whether the effects are asked for, as they are from the first but on a phone: whoever walks in the hall is the same
+  // lit person who fights under it (OR-14349). A town is drawn by the card with them or without, and is as still as a
+  // picture without: five floors and all that stands between them are too much for a plain canvas, and cost a card little.
+  private effects = !this.small;
   private static town({ storeyed }: Arena): boolean { return !!storeyed?.masses?.length; }
-  // One that is come into, made ready for whoever is to draw it: the card, where it is a town and there is a card; and
-  // the plain one again after that, where no effects are asked for.
+  // One that is come into, made ready for whoever is to draw it: the card, where there is one and effects are asked for
+  // or it is a town; and the plain one otherwise.
   private async drawnBy(play: ArenaPlay): Promise<Shown> {
-    const { painters, effects } = this, { now } = painters, town = ArenaView.town(play.arena);
-    const other = town === !now.ahead && !(effects && now.ahead) ? painters.other() : undefined;
+    const { painters, effects } = this, { now } = painters, best = effects || ArenaView.town(play.arena);
+    const other = best !== !!now.ahead ? painters.other() : undefined;
     const next = other && await this.made(play, other).catch(() => undefined);
     if (!next) { return this.made(play, now); }
     painters.turned(other);

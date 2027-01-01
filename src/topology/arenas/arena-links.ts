@@ -5,7 +5,7 @@ export interface WayTo { arena: string; way: string }
 export class ArenaLinks {
   private static readonly pairs: readonly (readonly [from: string, to: string])[] = [
     ['hall-of-the-tree gate_2', 'great-hall gate_1'], ['hall-of-the-tree gate_16', 'standing-stones landing_3'],
-    ['hall-of-the-tree stair', 'under-the-hall up'],
+    ['hall-of-the-tree near_stair', 'the-undercroft up'], ['hall-of-the-tree stair', 'under-the-hall up'],
     ['hall-of-the-tree west_steps', 'over-the-gate west_steps'],
     ['hall-of-the-tree east_steps', 'over-the-gate east_steps'],
     ['hall-of-the-tree great_gate', 'the-kings-road great_gate'],

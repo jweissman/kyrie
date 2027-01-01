@@ -22,6 +22,10 @@ export class HallRules {
   private was?: Place;
   // The key of a run nobody has asked for by name. A page that is not served in a secure way has no randomUUID.
   static key(): string { return crypto.getRandomValues(new Uint32Array(1))[0]!.toString(36); }
+  // A page opened from a file may begin no worker. It can still be walked about in.
+  static worker(): Far | undefined {
+    try { return new Worker('hall/hall-rules.js'); } catch { return undefined; }
+  }
   // floor: the hall of every run there is here.
   constructor(private readonly far: Far | undefined, key: string, floor?: Floor) {
     if (!far) { this.none = true; return; }

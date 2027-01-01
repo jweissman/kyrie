@@ -27,6 +27,8 @@ export class HallSound {
     try { localStorage.setItem(HallSound.kept, this.isOn ? '1' : '0'); } catch { /* Then it is not remembered. */ }
     this.shown?.();
   }
+  // A browser has only so many of these to give, and each run has one.
+  ends(): void { void this.on?.close(); }
   // A page may not sound before whoever reads it has pressed anything in it.
   private context(): AudioContext | undefined {
     if (!this.isOn || typeof AudioContext === 'undefined' || !navigator.userActivation.hasBeenActive) {

@@ -21,8 +21,8 @@ class Joined {
       outline: [[31, 19], [32, 19], [32, 20.5], [31, 20.5]] } as const;
     return [Joined.floor('hall-of-the-tree', { pointed: [...pointed, gem],
       crystals: [{ name: 'gem', of: 'mage', cut: 'spire', at: [31.5, 20], reach: 0.4 }],
-      spawns: [{ id: 'stair', at: [26, 20], facing: 0, through: [20, 19, 5, 2], to: { arena: 'under-the-hall', way: 'up' } }] }),
-    Joined.floor('under-the-hall', { start: { at: [10, 16] },
+      spawns: [{ id: 'stair', at: [26, 20], facing: 0, through: [20, 19, 5, 2], to: { arena: 'the-undercroft', way: 'up' } }] }),
+    Joined.floor('the-undercroft', { start: { at: [10, 16] },
       spawns: [{ id: 'up', at: [10, 16], facing: 0, through: [4, 15, 5, 2], to: { arena: 'hall-of-the-tree', way: 'stair' } }] })];
   }
   static async held(page: Page, key: string, ms: number): Promise<void> {

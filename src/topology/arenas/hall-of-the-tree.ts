@@ -17,6 +17,9 @@ export class HallOfTheTree {
   // The stair down, told from the hall's own corner, and the side that it goes down to. What is under the hall hangs by
   // it (UnderTheHall).
   static readonly stair: { at: Box; side: Side } = { at: [264, 83, 5, 2], side: 0 };
+  // And the one that is in sight of whoever takes a calling at the crystals, to the floor where a run is fought
+  // (TheUndercroft).
+  static readonly near: { at: Box; side: Side } = { at: [84, 54, 5, 2], side: 0 };
   private static readonly size: Point = [296, 100];
   private static readonly middles = [62, 148, 234] as const;
   private static readonly deep = 50;
@@ -204,6 +207,8 @@ export class HallOfTheTree {
     for (const x of [33, 111, 181, 259]) { d.thing('urn', [x, 90]).thing('urn', [x + 3, 90]); }
   }
   private static gates(d: ArenaDraft): void {
+    // The first of its stairs is that whose foot is seen from over it (SeenBelow).
+    d.stair(this.near.at, this.near.side, { id: 'near_stair' });
     // The first on the south side is the way to the kitchens (KingsKitchens).
     for (const [i, x] of [22, 48, 76, 101, 195, 220, 248, 274].entries()) {
       if (i) { d.gate([x, 88], 1, { id: `gate_${2 * i + 1}` }); }

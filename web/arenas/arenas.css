@@ -23,6 +23,8 @@ html, body { margin: 0; height: 100%; background: var(--ground); color: var(--iv
 .arena-card button { display: block; margin: 8px 0 -8px -14px; pointer-events: auto; counter-increment: way; color: var(--ivory); }
 .arena-card button::before { content: counter(way); display: inline-block; min-width: 20px; margin-right: 8px; text-align: center;
   border: 1px solid var(--accent-line); border-radius: 3px; }
+/* The list of places is behind a key (L). */
+.arena-choice:not([data-listed]) { display: none; }
 /* While a run is played on the page's stage, the words there are its own. */
 .arenas[data-below] :is(.arena-choice, .arena-card) { display: none; }
 .arenas[data-below] .arena-frame { cursor: default; }

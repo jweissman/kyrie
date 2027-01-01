@@ -49,7 +49,6 @@ export class ArenaPage {
     this.choice.setAttribute('aria-label', 'The arenas');
     away.classList.add('arena-away');
     this.choice.append(...arenas.map(a => this.button(a.name, () => { this.named(a); frame.focus(); })),
-      ...this.find(given.runs?.within ?? '') ? [this.button('A run as a mage', () => { void this.runs(); })] : [],
       ...(given.places ?? []).map(p => this.button(p.name, () => { p.goes(this.shown?.kind); })));
     page.append(frame, this.choice, this.card, away);
     const find = this.find.bind(this);
@@ -74,11 +73,13 @@ export class ArenaPage {
     b.addEventListener('click', press);
     return b;
   }
+  // L has the list of places seen, which is for whoever builds them and not for whoever plays (OR-14349).
   // What Escape is to a run is its own, where it has a use for it.
   private keyed(e: KeyboardEvent): void {
     if (e.key === 'Escape' && !e.repeat) {
       e.preventDefault();
       if (!this.below?.escapes()) { this.away(); }
+    } else if (e.code === 'KeyL' && !e.repeat) { this.choice.toggleAttribute('data-listed');
     } else if (this.person.tried && !this.below && !e.repeat) {
       if (e.code === 'Digit1') { this.keeps(); } else if (e.code === 'Digit2') { this.gives(); }
     }
@@ -165,12 +166,11 @@ export class ArenaPage {
     this.beside();
     this.view.wake();
   }
-  // The run that is played here now. Whoever goes down as somebody is in it at the foot of the stair; nobody in
-  // particular finds the cellars as they are.
+  // The run that is played here now. Whoever comes there by any way is in it, and nobody in particular is a mage
+  // from then on, until there are other runs than a mage's.
   private below?: Run | undefined;
   private async runs(): Promise<void> {
     if (this.passing || this.below) { return; }
-    this.person.becomes('mage');
     const { within: arena, by: way } = this.given.runs!;
     await this.comes({ arena, way });
   }
@@ -178,6 +178,7 @@ export class ArenaPage {
     const { person, page, view, hands, given: { runs } } = this, near = view.lens.scale;
     this.passing = true;
     // Gone down with a calling, it is taken.
+    if (person.of === 'commoner') { person.becomes('mage'); }
     person.keeps();
     await this.dims();
     hands.lets();
@@ -213,7 +214,7 @@ export class ArenaPage {
   async comes({ arena, way }: WayTo): Promise<void> {
     const there = this.arenas.find(a => a.kind === arena);
     if (!there || this.passing) { return; }
-    if (arena === this.given.runs?.within && this.person.of !== 'commoner') { await this.down(there, way); return; }
+    if (arena === this.given.runs?.within) { await this.down(there, way); return; }
     this.passing = true;
     if (there === this.shown) {
       await this.dims();
@@ -228,6 +229,7 @@ export class ArenaPage {
   // Its name pressed: what it asks said again, and the whole of it seen, or whoever walks there again.
   private named(arena: Arena): void {
     if (this.passing) { return; }
+    if (arena.kind === this.given.runs?.within) { void this.runs(); return; }
     if (arena !== this.shown) { void this.show(arena); return; }
     this.words();
     this.view.whole();
