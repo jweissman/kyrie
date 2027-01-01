@@ -110,12 +110,15 @@ export class PageRunner {
     // player has, the page's automation, said so that the gap is counted (GR-24).
     let by: string | undefined;
     try {
-      if (act === (await this.away())?.id) { await this.d.click(PageRunner.corner); }
+      if (PageRunner.leaves(act, await this.away())) { await this.d.click(PageRunner.corner); }
       else if (act) { await this.refuse(act); by = act === 'fight:auto' ? void await this.d.key('t') : await this.d.act(act); }
     } catch (e) { return { turn: this.turn, error: String(e).split('\n')[0]!.slice(0, 600) }; }
     this.turn++;
     return { ...await this.said(), ...by && by !== 'page' ? { by } : {} };
   }
+  // Whether what is asked for is the mark in the corner, where the page has one. Looked at again, a page with none had
+  // been pressed there all the same, nothing asked for being the same as nothing drawn (the plays of batch 58).
+  static leaves(act: string | undefined, away: Row | undefined): boolean { return !!away && act === away.id; }
   // At a fight's threshold only its own rows can be pressed: a move asked for there had engaged the fight, unasked.
   private async refuse(act: string): Promise<void> {
     const shown = await this.shown(), rows = shown.rows.map(r => r.id);

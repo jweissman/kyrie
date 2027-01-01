@@ -374,7 +374,8 @@ export class MonoDriver {
       const command = MonoDriver.command(state, id);
       // Never in a fight, whose turn waits on a choice of its own: the act was done to nobody, and nothing was said.
       if (!command || state.combat) { throw e; }
-      await this.page.keyboard.press('Escape').catch(MonoDriver.none);
+      // A talk left by Escape is waited for: the page drops what is asked while it is (an aim taken up from a talk).
+      await this.page.keyboard.press('Escape').catch(MonoDriver.none); await this.settle();
       await this.page.evaluate(([c, said]) => (window as unknown as { kyrieMono: { act(c: string, s: string): void } })
         .kyrieMono.act(c!, said!), [command, MonoDriver.label(state, id)]);
       await this.settle();

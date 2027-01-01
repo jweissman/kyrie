@@ -99,7 +99,7 @@ press where it was met:
 A softlock, lost state or act that lies caps the round's **total at 50**. Two or more different kinds of failure cap it
 at **70**.
 
-**3. Counts beside judgments.** A script reads the log (scripts/cold-play/counts.ts, wanted: OR-8134) and records,
+**3. Counts beside judgments.** A script reads the log (scripts/cold-play/counts.ts, OR-14173) and records,
 beside the scores:
 - presses per meaningful outcome (a place first reached, a person met, a fight ended, a thing gained, a fact learned);
 - wasted presses (paging, back, a control that did nothing, the same row pressed again for nothing);
