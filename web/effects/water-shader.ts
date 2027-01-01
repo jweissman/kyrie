@@ -63,10 +63,10 @@ void main() {
   vec3 colour = mix(colours[0].rgb * 2.3, colours[0].rgb * 0.8, smoothstep(0.0, 0.75, near));
   float much = mix(0.52, 0.34, smoothstep(0.0, 0.6, near));
   // What stands beyond is broken by level strokes, the more the further from its foot, as a fire is.
-  float level = noise(vec2(at.x * 0.5 + 7.0, at.y * 2.9 - t * 0.22)) + 0.6 * noise(vec2(at.x * 1.1, at.y * 6.7 + t * 0.3));
+  float level = noise(vec2(at.x * 0.3 + 7.0, at.y * 1.1 - t * 0.14)) + 0.4 * noise(vec2(at.x * 0.6, at.y * 2.3 + t * 0.2));
   for (int i = 0; i < ${most}; i++) {
     vec4 pier = piers[i]; if (pier.y <= 0.0) { continue; }
-    float up = at.y - pier.z, soft = 0.05 + 0.009 * up, aside = (x - pier.x + level * (0.12 + 0.03 * up)) / pier.y;
+    float up = at.y - pier.z, soft = 0.13 + 0.016 * up, aside = (x - pier.x + level * (0.12 + 0.03 * up)) / pier.y;
     float in_ = smoothstep(1.0 + 2.0 * soft, 1.0 - 2.0 * soft, abs(aside)) * (1.0 - 0.9 * smoothstep(0.02, 0.72, near));
     vec3 stone = mix(colours[1].rgb, colours[2].rgb, 0.5 - 0.42 * aside);
     stone *= 0.6 + 0.9 * lying(vec2(pier.x, pier.z + 0.6)) * (1.0 - smoothstep(5.0, 20.0, up));
