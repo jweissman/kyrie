@@ -439,6 +439,9 @@ All of it, batch by batch, is in [the news of r5](architecture/mission-22/beta/n
 - **The hall makes a third of the waste it made at each frame** (OR-14214), and its page's own time by the pool is 2.1 ms in the middle where it was 3.5.
   The pictures are the same but for the pool: the card now places its corners in its own shorter numbers, so that one point on the rim falls
   inside the edge and some eighty values round by one.
+- **A practice hall for the survival game** (OR-14203): a mage walked by the hand about one hall, spells that go off by themselves at what is near,
+  a fan of five on Q or the middle button, a man of straw that can't be killed, and thirty rats or a hundred. It is at arenas/hall/ on the site,
+  with no door to it from the title yet; a run with an end to it comes next.
 
 ## Next to land
 
