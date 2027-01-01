@@ -1,16 +1,19 @@
+import type { Charmed } from '../rules/charms';
 import { HallNames } from './hall-names';
 import type { HallRun } from './hall-run';
-import type { FoeKind, Place } from './hall-types';
+import type { FoeKind, Place, SpellId } from './hall-types';
 
 // A foe as it stood: its kind, whether it is a great one, its number, where it was, and its hit points.
 export type KeptFoe = readonly [kind: FoeKind, great: boolean, n: number, x: number, y: number, hp: number];
 // How a run stood at a moment of it, in plain values: when it was, and where whoever played was; what they had come to,
 // learned and found; who was there; and what lay on the floor. Another run is taken up from it (HallRun.resumes), by
 // whoever looks at the hall late in a run or measures it there (scripts/survival/hall-late.ts).
+// charms: what was grafted on each spell, and what stands alone in a slot.
+// primary: the spell that has taken the missile's place, and goes off as often as that slot has it.
 // whole: no blow brings whoever plays down, for a run that is to be looked at for long.
 export interface Kept { tick: number; at: Place; level: number; got: number; spells: readonly string[];
   found: readonly string[]; foes: readonly KeptFoe[]; gold: readonly Place[];
-  things: readonly (readonly [of: string, x: number, y: number])[]; whole?: true }
+  things: readonly (readonly [of: string, x: number, y: number])[]; whole?: true; charms?: Charmed; primary?: SpellId }
 
 export class HallKept {
   private static round(n: number): number { return Math.round(n * 100) / 100; }
@@ -18,6 +21,7 @@ export class HallKept {
   static of({ fight, fight: { tick, player, foes }, level, got, pack, sparks, things }: HallRun): Kept {
     return { tick, at: this.place(player.at), level, got,
       spells: pack.sockets.slice(1).flatMap(s => s.spell ?? []),
+      charms: pack.creature.state.charms,
       found: pack.things.filter(i => i.id.startsWith('found-')).map(i => i.definition),
       foes: foes.filter(f => f.fighter.hp > 0 && !fight.over).map(({ kind = 'rat', great = false, at, fighter }) =>
         [kind, great, this.number(fighter.id), ...this.place(at), fighter.hp]),

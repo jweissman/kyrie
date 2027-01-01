@@ -10,6 +10,7 @@ import { HallRun } from '../../src/survival/hall-run';
 import { ArenaSheets } from '../../src/topology/arenas/arena-sheets';
 import { HallRoom } from '../../web/arenas/hall/hall-room';
 import { ArenaBook } from '../arenas/arena-book';
+import { HallBuilds } from './hall-builds';
 import { HallHand } from './hall-hand';
 import { HallLateNames } from './hall-late-names';
 import type { Late, Took } from './hall-late-page';
@@ -23,7 +24,8 @@ import type { Late, Took } from './hall-late-page';
 //   bun scripts/survival/hall-late.ts keeps              the run written again (hall-late.json), once the rules change
 //   --names   and which of the page's functions take the most of it
 // --pictures=<a built site that has the arenas drawn>, out/site if none is told; --spells=<by their ids, with commas>;
-// --whole, so that no blow brings them down; --lights=off; --seconds=<so long>; --size=1622x1138; --port=<number>.
+// --build=<fire|shield|many>, a mage of the fifteenth level who went that one way (HallBuilds); --whole, so that no
+// blow brings them down; --lights=off; --seconds=<so long>; --size=1622x1138; --port=<number>.
 class HallLate {
   private static readonly kept = join(import.meta.dir, 'hall-late.json');
   private static readonly level = 16;
@@ -69,8 +71,9 @@ class HallLate {
     if (!await Bun.file(join(pictures, 'arenas/made/arenas.js')).exists()) {
       throw new Error(`No arena is drawn in ${pictures}: name a built site by --pictures`);
     }
+    const build = this.told('build'), from = build ? HallBuilds.of(build, kept) : kept;
     const spells = this.told('spells')?.split(','), whole = process.argv.includes('--whole');
-    const late: Late = { kept: { ...kept, ...spells && { spells }, ...whole && { whole } }, hand };
+    const late: Late = { kept: { ...from, ...spells && { spells }, ...whole && { whole } }, hand };
     const page = await Bun.build({ entrypoints: [join(import.meta.dir, 'hall-late-page.ts')], target: 'browser',
       format: 'iife' });
     const script = `self.kyrieLate=${JSON.stringify(late)};${await page.outputs[0]!.text()}`;

@@ -4,9 +4,11 @@ import { HallSignature } from './hall-signature';
 import { HallSpace } from './hall-space';
 import type { Body, Bolt, Ground, Happening, Place, Signature, Slot } from './hall-types';
 
-// What the shots ask of the fight: whoever plays, and whether they can do anything; the foes there are now; to be told;
-// and to have the rules settle a bolt that has come to somebody.
-interface Fight { player: Body; able(): boolean; casters(): readonly Place[]; foes(): readonly Body[];
+// What the shots ask of the fight: whoever plays, and whether they can do anything; from where a spell goes off, and
+// from where only one bolt of it does (lesser); the foes there are now; to be told; and to have the rules settle a
+// bolt that has come to somebody.
+interface Fight { player: Body; able(): boolean; casters(): readonly Place[]; lesser(): readonly Place[];
+  foes(): readonly Body[];
   say(what: Happening): void;
   lands(bolt: Bolt, foe: Body): void; flings(near: number, back: number): void }
 
@@ -29,7 +31,8 @@ export class HallShots {
     if (!this.fight.able()) { return; }
     for (const [n, slot] of this.slots.entries()) {
       if (tick < this.ready[n]!) { continue; }
-      const all = this.fight.casters().map(at => ({ at, foes: this.aimed(at, slot) }));
+      const all = [...this.fight.casters().map(at => ({ at, foes: this.aimed(at, slot) })),
+        ...this.fight.lesser().map(at => ({ at, foes: this.aimed(at, { ...slot, many: 1 }) }))];
       if (!all.some(a => a.foes.length)) { continue; }
       this.ready[n] = tick + Math.round(slot.every * HallClock.ticks);
       for (const { at, foes } of all) {
