@@ -5,13 +5,16 @@ import { GlCard } from './gl-card';
 import { HallPictures } from './hall-pictures';
 import { figure, lights, mirror, shade } from './hall-shader';
 import type { LitFigure, Shadow } from './lit-figure';
+import type { Pools } from './pools';
 import { Quads } from './quads';
 import { substances } from './substances';
 
 type Sunk = (at: Point) => number;
 // What they are drawn by: the view; the light on the floor; the fires; how far from the eye a place is; and when.
 export interface Hall { view: View; field: WebGLTexture; sky: readonly number[]; fires: readonly Effect[];
-  deep: (y: number) => number; seconds: number }
+  deep: (y: number) => number; seconds: number;
+  // The net of light that water throws (DR-705), where there is one.
+  net?: WebGLTexture }
 
 // Whoever stands on the floor and whatever lies there, with their shadows, and turned over in the water (OR-14180).
 export class HallThings {
@@ -31,9 +34,10 @@ export class HallThings {
     this.people(shade);
   }
   // All of them that were told, by their sheet.
-  private people(by: string, values: Parameters<GlCard['use']>[1] = {}): void {
+  private people(by: string, values: Parameters<GlCard['use']>[1] = {},
+    more: Parameters<GlCard['use']>[2] = {}): void {
     if (this.quads.none) { return; }
-    this.card.use(by, values, { shown: this.sheet.picture });
+    this.card.use(by, values, { shown: this.sheet.picture, ...more });
     this.quads.sent();
   }
   private shadow({ one: { tall, unit, put: [x, y] }, from, feet, square: [across, down] }: Placed,
@@ -57,24 +61,26 @@ export class HallThings {
     }
     this.people(mirror);
   }
-  figures(all: readonly Placed[], hall: Hall, sunk: Sunk): void {
-    for (const p of all) { this.figure(p, hall, sunk(p.one.at)); }
-    this.people(figure, { glows: HallThings.glows });
+  figures(all: readonly Placed[], hall: Hall, water: Pools): void {
+    const { net, seconds } = hall;
+    for (const p of all) { this.figure(p, hall, { sunk: water.sunk(p.one.at), near: net ? water.near(p.one.at) : 0 }); }
+    this.people(figure, { glows: HallThings.glows, how: [seconds % 6400, 0, 0, 0] }, net && { net });
   }
   // The colours that the light of a substance may have.
   private static readonly colours = Object.values(substances).flatMap(s => s.light ? [s.light.colour] : []);
   private static readonly glows = Array.from({ length: lights },
     (_, i) => GlCard.part(HallThings.colours[i] ?? [0, 0, 0])).flat();
   private figure({ one: { at, tall, unit }, from, to, feet, square }: Placed, { fires, seconds, deep }: Hall,
-    sunk: number): void {
+    { sunk, near }: { sunk: number; near: number }): void {
     const { dim, warm } = this.light.lit({ at, seconds, tall }, fires), by = tall / 1.42;
     const line = sunk ? from[1] + (feet[1] / unit - sunk) * square[1] : 2;
     const fire = [0, 1].flatMap(i => warm[i] ? [...warm[i].from, warm[i].strong,
       HallThings.colours.indexOf(warm[i].colour)] : [0, 0, 0, 0]);
-    const told = [dim, line, 0.3, 0, ...fire];
+    const told = [dim, line, 0.3, near, ...fire];
     this.quads.box([to[0], to[1] + sunk * unit, to[2], to[3] + sunk * unit], (a, b) => [
       from[0] + a * (from[2] - from[0]), from[1] + b * (from[3] - from[1]), ...told,
-      (a * (to[2] - to[0]) - feet[0]) / unit / by, (b * (to[3] - to[1]) - feet[1]) / unit / by + 0.75, 0, deep(at[1])]);
+      (a * (to[2] - to[0]) - feet[0]) / unit / by, (b * (to[3] - to[1]) - feet[1]) / unit / by + 0.75,
+      at[0] * 0.3, deep(at[1])]);
   }
   // lies: only their shadows, so far off.
   things(all: readonly Thing[], hall: Hall, lies?: number): void {

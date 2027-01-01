@@ -100,7 +100,7 @@ export class HallStanding {
     { things, pools }: With): void {
     for (const go of Mingled.goes(loose, people, hall.view)) {
       things.things(go.loose, hall);
-      things.figures(go.people, hall, at => pools.pools.sunk(at));
+      things.figures(go.people, hall, pools.pools);
     }
   }
 }

@@ -15,10 +15,13 @@ export class Pools {
   static readonly rings = { seconds: 5, most: 8 };
   // How far from its edge it has its whole depth, in squares.
   private static readonly shelves = 0.6;
+  // How far from it its light is thrown on somebody, in squares.
+  private static readonly throws = 3.5;
   // The box of each one's edge: nearly everybody is out of all of them.
   private readonly boxes: readonly Box[];
   constructor(readonly all: readonly Pool[]) { this.boxes = all.map(p => Spans.box(p.at)); }
   private static readonly boxes = new WeakMap<Pool, Box>();
+  static edges(line: readonly Point[]): Box { return Spans.box(line); }
   static box(pool: Pool): Box {
     const box = Pools.boxes.get(pool) ?? Spans.box(pool.seen);
     Pools.boxes.set(pool, box);
@@ -35,9 +38,23 @@ export class Pools {
     }
     return sunk;
   }
-  // How far within a line a place is from it, and none for one outside it. It is asked of everybody, several times in a
-  // frame, and makes nothing.
-  private static inward([x, y]: Point, line: readonly Point[]): number {
+  // How much of the light that the water throws comes to somebody at a place: all of it in the water and at its edge,
+  // and none a few steps off.
+  near(at: Point): number {
+    const { throws } = Pools;
+    let most = 0;
+    for (const [i, { at: edge }] of this.all.entries()) {
+      const [left, top, right, under] = this.boxes[i]!;
+      const [x, y] = at;
+      if (x < left - throws || x > right + throws || y < top - throws || y > under + throws) { continue; }
+      most = Math.max(most, Math.min(1, 1 + Pools.within(at, edge) / throws));
+    }
+    return most;
+  }
+  // How far within a line a place is from it, and none for one outside it.
+  private static inward(at: Point, line: readonly Point[]): number { return Math.max(0, Pools.within(at, line)); }
+  // The same, and less than nothing outside it. It is asked of everybody, several times in a frame, and makes nothing.
+  static within([x, y]: Point, line: readonly Point[]): number {
     let least = Infinity, within = false, from = line.at(-1)!;
     for (const to of line) {
       const ax = from[0], ay = from[1], dx = to[0] - ax, dy = to[1] - ay;
@@ -46,7 +63,7 @@ export class Pools {
       least = Math.min(least, Math.hypot(ax + part * dx - x, ay + part * dy - y));
       from = to;
     }
-    return within ? least : 0;
+    return within ? least : -least;
   }
   // Which of what stands beyond a pool is seen in it: the middle of each, half its width and the foot of its near side.
   // The floors are drawn with the pillars cut low, and the water has the whole of them, up into the dark.

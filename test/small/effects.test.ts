@@ -139,6 +139,14 @@ describe('Still water', () => {
       expect(Math.abs(pools.sunk([x + 0.02, 15]) - pools.sunk([x, 15]))).toBeLessThan(0.02);
     }
   });
+  it('throws all its light on whoever stands in it or at its edge, and none on those a few steps off', () => {
+    const at: Point[] = [[15, 15], [20, 15], [21.5, 15], [23, 15], [24, 15], [22.9, 22.9]];
+    const near = at.map(p => pools.near(p));
+    expect(near.slice(0, 2)).toEqual([1, 1]);
+    expect(near[2]).toBeGreaterThan(near[3]!);
+    expect(near[3]).toBeGreaterThan(0);
+    expect(near.slice(4)).toEqual([0, 0]);
+  });
   it('holds the pillars that stand beyond it, and not those beside it or before it', () => {
     const stands = (x: number, y: number) =>
       Blocks.of([{ ...pier, high: 2, outline: pier.outline.map(([a, b]) => [a! + x, b! + y]) }]);
