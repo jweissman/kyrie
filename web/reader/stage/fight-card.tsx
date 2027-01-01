@@ -1,6 +1,6 @@
 import type { CSSProperties } from 'react';
 import type { Choice } from '../../../src/presentation/choice-list';
-import type { CombatantRow } from '../../../src/presentation/screen-types';
+import type { CombatantRow, CombatScreen } from '../../../src/presentation/screen-types';
 import type { Beat } from '../../../src/ui/round-beats';
 import type { ReaderApp } from '../reader-app';
 import type { Aiming } from './fight-moves';
@@ -25,16 +25,18 @@ import { FightWorn } from './fight-worn';
 // by its own box (fight-card.css), never by whose it is.
 // next: the foe whose blow falls next, said on its card (FightTold.threat). place: one of the company's in it (Together.composed).
 export interface CardParts { fighter: CombatantRow; foe?: boolean; dark?: boolean; beat?: Beat | undefined;
-  app?: ReaderApp; target?: Choice | undefined; next?: string | undefined; place?: CSSProperties | undefined }
+  app?: ReaderApp; target?: Choice | undefined; next?: string | undefined; place?: CSSProperties | undefined;
+  // The fight, where each of the company says when their turn comes, in a row of their own.
+  order?: Pick<CombatScreen, 'order' | 'you' | 'outcome'> | undefined }
 export class FightCard {
-  // A side of the fight, each of it a card, over its name to a reader. The company stands together, one picture with
-  // each of them in their place in it, their words at their feet (DR-487, together.css). The foes are cards, as tall
-  // as they are many, but for a great one (CombatantRow.great, DR-547), who has what height the rest leave: led, by
-  // the one of them who is.
-  static Side({ fighters, foe, aiming, ...with_ }: Pick<CardParts, 'foe' | 'dark' | 'beat' | 'app' | 'next'> & {
-    fighters: readonly CombatantRow[]; aiming?: Aiming | undefined }) {
-    const great = foe ? fighters.filter(f => f.great).length : 0, stand = foe ? undefined : Together.composed(fighters);
-    return <ul className={foe ? `side foes${great ? ' greats' : ''}${great === 1 ? ' led' : ''}` : 'side ours together'}
+  // A side of the fight, each of it a card, over its name to a reader. Each of the company has a row of their own, one
+  // under another (DR-732, OR-14355, company-rows.css); before the fight they stand together, one picture with each of
+  // them in their place in it (together; DR-487, together.css). The foes are cards, as tall as they are many, but for a
+  // great one (CombatantRow.great, DR-547), who has what height the rest leave: led, by the one of them who is.
+  static Side({ fighters, foe, aiming, together, ...with_ }: Pick<CardParts, 'foe' | 'dark' | 'beat' | 'app' | 'next' | 'order'> & {
+    fighters: readonly CombatantRow[]; aiming?: Aiming | undefined; together?: boolean }) {
+    const great = foe ? fighters.filter(f => f.great).length : 0, stand = together ? Together.composed(fighters) : undefined;
+    return <ul className={foe ? `side foes${great ? ' greats' : ''}${great === 1 ? ' led' : ''}` : `side ours ${together ? 'together' : 'rows'}`}
       style={stand?.ground}
       aria-label={foe ? 'Against you' : 'The company'} data-region={foe ? undefined : 'company'}>
       {fighters.map((f, i) => <FightCard.View key={f.id} fighter={f} foe={!!foe} {...with_} place={stand?.places[i]}
@@ -42,7 +44,7 @@ export class FightCard {
     </ul>;
   }
   // Aimed at, the card is the choice: lit, with how likely it is, chosen by clicking it (see FightMoves).
-  static View({ fighter: f, foe, dark, beat, app, target, next, place }: CardParts) {
+  static View({ fighter: f, foe, dark, beat, app, target, next, place, order }: CardParts) {
     const out = FightCard.out(f), hurt = FightCard.hurt(f, foe && dark);
     const marks = [out ? ' down' : '', f.acting ? ' acting' : '', FightPlay.marks(beat, f.id),
       target ? ' target' : '', f.great ? ' great' : ''];
@@ -56,6 +58,7 @@ export class FightCard {
             goes (CN-06; OR-7360: never over the likeness nor the card's words). */}
         {foe && <FightCard.Intent fighter={f} next={next === f.id} />}
         <p className="who">{target ? <FightCard.Chance target={target} /> : Typography.curl(Words.upper(f.line)) || '\u00a0'}</p>
+        {order && <p className="turns">{Typography.curl(FightTold.turn(f, order) ?? '\u00a0')}</p>}
         <FightWorn.View of={f.id} worn={f.statuses} />
         <div className="state">
           <FightCard.Bars fighter={f} left={FightCard.left(f, { foe: !!foe, dark: !!dark })} />

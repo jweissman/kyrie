@@ -80,6 +80,15 @@ export class FightTold {
     return names.length < 2 ? undefined : { kind: 'order', label: combat.time ? 'Coming up' : 'This round',
       text: this.next(names.slice(0, 4)), names };
   }
+  // When the turn of one still in the fight comes, in words: now, next, or after whom; or that they have had it this
+  // round. Said on their own row (DR-732, OR-14355).
+  static turn(f: Pick<CombatantRow, 'id' | 'name' | 'acting' | 'down' | 'hp' | 'yielded'>,
+    { order, you, outcome }: Pick<CombatScreen, 'order' | 'you' | 'outcome'>): string | undefined {
+    if (outcome || this.out(f)) { return undefined; }
+    if (f.acting) { return 'Acts now'; }
+    const at = order.indexOf(f.id === you ? 'You' : f.name), before = order[at - 1];
+    return at < 0 ? 'Has acted' : at < 2 ? 'Next' : `After ${before!.replace(/^(?:The|You)\b/, w => w.toLowerCase())}`;
+  }
   // In a line of words: "Coming up: you twice, the dead cat, Giles Hale", which had read "You, You, The dead cat of the
   // bone-house, Giles Hale" (OR-13462).
   private static next(names: readonly string[]): string {

@@ -1,0 +1,53 @@
+/* ---- The company in a fight (DR-732, OR-14355; the owner, 1 January: "separate your party into three big rows, not have
+   them clustered together"): each has a row of their own, one under another, as broad as the column and as high as the
+   page gives it (--ours). It is the card a foe has (fight-card.css): their likeness from its head to its foot at its
+   left, held at the face; their name, large, and when their turn comes; what they are, and what they are under; along
+   its foot how hurt they are. Whose turn it is has the row lit, and the page's ink down its left edge. Nothing moves as
+   a turn passes. Four or more stand two abreast. ---- */
+.fight .side.rows { --ours: clamp(50px, calc((100vh - 588px) / 3), 104px); --gap: 4px; grid-auto-rows: var(--ours); gap: var(--gap); }
+.fight .side.rows:has(> .fighter:nth-child(4)) { --side-cols: repeat(2, minmax(0, 1fr)); }
+.fight .side.rows > .fighter { --plate: calc(var(--ours) * 1.72); background: linear-gradient(90deg, var(--ground) 20%, var(--raised)); }
+.fight .side.rows .face { mask-image: linear-gradient(90deg, #000 78%, transparent); }
+/* A sitter's figure is 480 by 520, the crown 72 down and the face 150: the face fills the row. */
+.fight .side.rows .face.figure img { position: absolute; left: 50%; top: calc(var(--ours) * -.3); width: calc(var(--ours) * 2.3);
+  height: auto; max-width: none; margin-left: calc(var(--ours) * -1.28); }
+.fight .side.rows .shield { --wide: 26px; left: calc(var(--plate) - var(--wide) - 4px); bottom: 5px; }
+.fight .side.rows .about { box-sizing: border-box; padding: 5px 12px 7px 10px; gap: 0 12px; align-content: stretch;
+  grid-template: "name turns" auto "who worn" auto ". ." minmax(0, 1fr) "state state" 14px / minmax(0, 1fr) auto; }
+.fight .side.rows .n { grid-area: name; font: 400 clamp(18px, 29cqh, 28px)/1.2 var(--told); }
+.fight .side.rows .n b { display: block; font-weight: 400; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.fight .side.rows .who { grid-area: who; font: 400 13px/17px var(--do); min-height: 17px; white-space: nowrap; overflow: hidden;
+  text-overflow: ellipsis; }
+.fight .side.rows .turns { grid-area: turns; align-self: center; justify-self: end; margin: 0; font: 400 13px/18px var(--do); color: var(--dim);
+  white-space: nowrap; }
+.fight .side.rows .worn { --disc: 18px; grid-area: worn; position: static; align-self: center; justify-content: flex-end; width: auto;
+  height: 18px; margin: 0; max-width: none; }
+.fight .side.rows .state > .hp { height: 7px; }
+.fight .side.rows .state > .hurt { min-width: 62px; }
+.fight .side.rows > .acting { box-shadow: inset 4px 0 0 var(--ivory); background: linear-gradient(90deg, var(--ground) 12%, var(--lift)); }
+.fight .side.rows > .acting .turns { color: var(--ivory); font-weight: 600; }
+.fight .side.rows > .acting .face { left: 4px; }
+.fight.active-time .side.rows .readiness { height: 3px; left: calc(var(--ours) * 1.72); }
+/* Two abreast, when their turn comes is said in the place of what they are. */
+.fight .side.rows:has(> .fighter:nth-child(4)) .who:not(:has(> .chance)) { display: none; }
+.fight .side.rows:has(> .fighter:nth-child(4)) > .fighter { --plate: calc(var(--ours) * 1.15); }
+.fight .side.rows:has(> .fighter:nth-child(4)) .about { grid-template: "name worn" auto "turns turns" auto ". ." minmax(0, 1fr) "state state" 14px
+  / minmax(0, 1fr) auto; }
+/* A tablet's, held upright: the hand's rows keep their whole height. */
+@media (min-width: 601px) and (max-width: 899px), (min-width: 601px) and (orientation: portrait) {
+  .fight .side.rows.rows { --ours: clamp(54px, 5.8vh, 84px); }
+}
+/* A phone's: what they are and how hurt in one line, and the bar along the foot. */
+@media (max-width: 600px) {
+  .fight .side.rows.rows { --ours: clamp(48px, 6.3vh, 60px); --gap: 3px; }
+  .fight .side.rows > .fighter { --plate: calc(var(--ours) * 1.5); }
+  .fight .side.rows .about { padding: 3px 8px 9px 8px; gap: 0 8px; align-content: center;
+    grid-template: "name turns" auto "who hurt" auto / minmax(0, 1fr) auto; }
+  .fight .side.rows .n { font-size: 18px; line-height: 22px; }
+  .fight .side.rows .who { font-size: 12.5px; line-height: 16px; min-height: 16px; }
+  .fight .side.rows .turns { font-size: 12.5px; }
+  .fight .side.rows .state > .hp { position: absolute; left: var(--plate); right: 0; bottom: 3px; height: 5px; }
+  .fight .side.rows .state > .hurt { grid-area: hurt; min-width: 0; line-height: 16px; }
+  .fight .side.rows .worn { position: absolute; left: 4px; bottom: 5px; }
+  .fight.active-time .side.rows .readiness { left: calc(var(--ours) * 1.5); height: 2px; }
+}

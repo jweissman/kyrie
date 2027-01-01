@@ -50,7 +50,7 @@ export class FightAtThreshold {
         {of('began', 'blow', 'latest').map((l, i) => <p key={`o${i}`} className="began">{l}</p>)}
         {of('known').map((l, i) => <p key={`k${i}`} className="known">{l}</p>)}
       </div>
-      <FightCard.Side fighters={combat.allies} />
+      <FightCard.Side fighters={combat.allies} together />
       {combat.allies.some(a => a.statuses.length) && <div className="worn-room"><FightWorn.Said fighters={combat.allies} /></div>}</>}
       menu={<div className="moves"><FightMoves.View app={app} path={[]} go={engage} /></div>} />;
   }

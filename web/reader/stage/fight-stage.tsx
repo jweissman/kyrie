@@ -105,7 +105,7 @@ export class FightStage {
             <FightCard.Side fighters={combat.foes} foe dark={!!frame.screen.dark} next={FightTold.threat(asked)} {...{ beat, app, aiming }} />
           </div>
         </div>
-        <FightCard.Side fighters={combat.allies} {...{ beat, app, aiming }} />
+        <FightCard.Side fighters={combat.allies} order={combat} {...{ beat, app, aiming }} />
         {/* The telling under its own heading, which turns it to the whole fight and back: the toggle on what it toggles
             (it had stood at the head's far end, over nothing it opened). On a wide screen it stands over the rows, cause
             over answer; on a phone its heading stands over the newest lines (Fresh), the log before it a scroll away. */}
