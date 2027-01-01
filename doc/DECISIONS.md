@@ -5924,38 +5924,6 @@ Trade-off: a coarse wind has no eddies, and a leaf goes round a pillar only by b
 [The ask](architecture/mission-22/beta/asks/2026-12-31-shadows-and-fog.md). Adds to: DR-688, DR-690, DR-692. Rows: OR-14189, OR-14148,
 OR-14145.
 
-### DR-687 · The tools on a plan tell the work of the room · 2026-12-31 · active
-
-The owner, 31 December, asked for more depth in the library of map props. The mill has a runner stone with its furrows,
-the press a sheet under the screw, the observatory a telescope. A room asks for its own equipment first and then for
-the stores it has space for. These are furnishings. A find, a way or a person still needs a witness in the world.
-
-The trade is fewer places for common stores. The order and the choice are the room's in `data/generation/stands.json`
-and can be changed there.
-
-[The ask](architecture/mission-22/beta/asks/2026-12-31-map-props.md). Adds to DR-632 and DR-665.
-
-The owner also asked for [cycles and composition](architecture/mission-22/beta/asks/2026-12-31-prop-cycles.md).
-In a great place each profession has its bench and each ancestry a piece of carving. They are examples of work.
-They tell nothing of the people in the room. The great instruments, trees, shrines and statues are built up of parts,
-as the moon wheel of the orrery can stand alone. The whole takes one place on the floor. A loose thing needs its
-own row in sight and the world must still have it there. In a full room the row alone tells of it.
-
-Following the owner's [review of the profiles](architecture/mission-22/beta/asks/2026-12-31-prop-outlines.md),
-a solid fitting is built to the scale of a floor square. The same faces give its outline from the room and the
-heights that cast its shadow. The floor shows between the legs of a press. A book keeps its size even on a
-larger table. Only the monuments grow with their plinths. This costs a depth buffer for one fitting at a time
-and a record of its visible points for the room to light again as the company moves.
-
-The owner asked for [the great instruments and cathedral glass](architecture/mission-22/beta/asks/2026-12-31-prop-windows.md).
-The wheels, rings and planets of one instrument are seen through one another where the construction leaves
-air. On a long outer wall of a fair chapel, the rose or the lancets and the light on the floor are drawn
-from one pattern. Only a wall behind the room rises to the full height of the glass, to keep the floor in sight.
-The light through the windows takes the direction that casts the shadows. The glass on the shaded sides
-remains visible and throws no light across the room.
-The glass is judged in the room. The twelve petals and the three lights of moon, sun and star are the
-drawing on its wall. Only the fine seams fall away on a small plan.
-
 ### DR-696 · The hall keeps secrets, and each is found by doing what its calling would do · 2026-12-31 · active
 
 The owner, 31 December: "you unlock Mathematician prestige class by walking the circle of moon phases in counter-clockwise order (ie
