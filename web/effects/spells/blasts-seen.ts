@@ -77,11 +77,11 @@ export class BlastsSeen {
   static shatter(one: Went): Shown {
     const { key, at: [x, y], since: t, far } = one, among: Piece[] = [], over: Piece[] = [], run = F.nears(t, 9);
     for (let i = 0; i < 24; i++) {
-      const own = `${key}/wall/${i}`, go = (i + F.part(own)) / 24 * 2 * Math.PI, R = far * (0.15 + 0.75 * run + 0.25 * F.part(`${own}/out`)), old = t / 0.75;
+      const own = `${key}/wall/${i}`, go = (i + F.part(own)) / 24 * 2 * Math.PI, R = far * (0.1 + 0.9 * run) * (0.55 + 0.5 * F.part(`${own}/out`)), old = t / 0.75;
       if (old > 1) { break; }
       among.push(M.breath(own, { at: [x + Math.cos(go) * R, y + Math.sin(go) * R], up: 0.2 + 0.5 * run * (1 - old) },
-        { R: 0.34 + 0.42 * run,
-        thick: 0.42, old, tint: [0.5, 0.54, 0.62], hides: 0.7, long: 1.1 }));
+        { R: 0.5 + 0.55 * run,
+        thick: 0.3, old, tint: [0.5, 0.54, 0.62], hides: 0.7, long: 1.1 }));
     }
     for (let i = 0; i < 30; i++) {
       for (const p of M.thrown(`${key}/chip/${i}`, { at: [x, y], up: 0.1 }, t, { tint: i % 3 ? 'stone' : 'ice', turn: 0, spread: Math.PI,
