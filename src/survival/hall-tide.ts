@@ -1,5 +1,8 @@
 import { HallClock } from './hall-clock';
+import type { Fighter } from '../model';
 import type { HallDraws } from './hall-draws';
+import { HallGoing } from './hall-going';
+import { HallNames } from './hall-names';
 import { HallSpace } from './hall-space';
 import type { Body, Ground, Hall, Place } from './hall-types';
 
@@ -11,8 +14,11 @@ export class HallTide {
   private static readonly first = 5;
   private static readonly more = { at: 22, by: 15, faster: 0.9 } as const;
   static readonly most = 110;
-  // How much quicker whoever comes in is than the first were, for each ten seconds gone by; and the most of it.
-  private static readonly haste = { by: 0.03, most: 1.4 } as const;
+  // How much quicker all of them go than the first did, for each ten seconds gone by; how much more for each ten past
+  // the kind first minute; and the most of it, which is a little more than whoever plays gains by the sixteenth level
+  // (DR-729). And of how many rats one is quicker than the rest from then on, and by how much.
+  private static readonly haste = { by: 0.03, later: 0.035, most: 1.5 } as const;
+  private static readonly few = { one: 5, by: 1.15 } as const;
   // From when dire rats are among them, in seconds; what part of those who come in they are more of in each ten
   // seconds; and the most they are.
   private static readonly worse = { from: 90, by: 0.03, most: 0.7 } as const;
@@ -50,10 +56,22 @@ export class HallTide {
     const { from, by, most } = HallTide.worse, past = tick / HallClock.ticks - from;
     return past > 0 && this.draws.of('dire', this.born) < Math.min(most, by * past / 10);
   }
-  // How quick one is that comes in at a tick, as a part of its kind's own pace.
+  // How quick they are at a tick, as a part of each kind's own pace.
   static quickens(tick: number): number {
-    const { by, most } = HallTide.haste;
-    return Math.min(most, 1 + by * tick / (10 * HallClock.ticks));
+    const { by, later, most } = HallTide.haste, tens = tick / (10 * HallClock.ticks);
+    return Math.min(most, 1 + by * tens + later * Math.max(0, tens - HallGoing.from / 10));
+  }
+  // All who are there go by that, whenever they came in. own: the pace that each came with.
+  private readonly own = new WeakMap<Fighter, number>();
+  hastens(tick: number, foes: readonly Body[]): void {
+    if (tick % HallClock.ticks) { return; }
+    const { one, by } = HallTide.few, late = tick > HallGoing.from * HallClock.ticks;
+    for (const foe of foes) {
+      const own = this.own.get(foe.fighter) ?? foe.pace;
+      this.own.set(foe.fighter, own);
+      const few = late && (foe.kind ?? 'rat') === 'rat' && HallNames.number(foe.fighter.id) % one === 0 ? by : 1;
+      foe.pace = own * HallTide.quickens(tick) * few;
+    }
   }
   // Where the next comes in: beyond what is seen, where it can stand; or by a door, where all the hall is seen.
   // about: from any side, doors or none.
