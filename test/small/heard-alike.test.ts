@@ -40,7 +40,7 @@ const terminal = (t: Tiny) => {
 // The terminal's lines and the scene every other client draws, on coming into the hall.
 const come = async (sounds: string[]) => {
   const t = await Tiny.start(world(sounds), { horizon: ['inhabitants', 'canon'],
-    party: [{ name: 'Edwy', raceId: 'human', classId: 'monk' }] });
+    party: [{ name: 'Edwy', raceId: 'human', classId: 'monk' }], unread: true });
   await t.perform('go(t__way_in,t__hall)');
   const scene = SceneTold.of({ screen: t.screen, leaf: t.leaf, subjects: [] });
   const page = scene.flatMap(p => p.kind === 'setting' ? [...p.lines, ...p.held] : p.kind === 'life' ? [p.text] : []);

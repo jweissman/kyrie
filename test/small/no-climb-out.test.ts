@@ -36,7 +36,7 @@ const down = ['To the old pit', 'Into the mound', 'To the hall of bones', 'To th
 
 describe('the walk out of a site', () => {
   it('is reckoned by the rooms it came by, not up a climb there is nothing to climb by', async () => {
-    const t = await Tiny.start(mound(), { horizon });
+    const t = await Tiny.start(mound(), { horizon, unread: true });
     await t.play(...down);
     const out = t.screen.around?.find(d => d.out);
     expect(out?.stops).toEqual(['t__hall', 't__mouth', 't__pit']);
@@ -46,7 +46,7 @@ describe('the walk out of a site', () => {
 
   it('is not offered where the climb is the only way left, and the page says what it wants and who sells it',
     async () => {
-      const t = await Tiny.start(mound(band), { horizon });
+      const t = await Tiny.start(mound(band), { horizon, unread: true });
       await t.play(...down, 'Wait a while');
       expect(t.glance.offer!.primary.map(o => o.label).filter(l => l.startsWith('Out to'))).toEqual([]);
       expect(t.glance.need).toContain(
@@ -59,14 +59,14 @@ describe('the walk out of a site', () => {
   it('says what the climb wants beside what bars the stair there', async () => {
     const slab = `Relation raised(group). Passage stair "the stair" is stair between chamber and mouth
       opening when raised(party) "A slab stands down across the stair.".`;
-    const t = await Tiny.start(mound(`${band} ${slab}`), { horizon });
+    const t = await Tiny.start(mound(`${band} ${slab}`), { horizon, unread: true });
     await t.play(...down, 'Wait a while');
     expect(t.glance.need).toContain('The stair: a slab stands down across the stair; or by the chimney: needs climbing '
       + 'or a coil of rope; Mik, a storekeeper, sells a coil of rope');
   });
 
   it('goes up the climb with a rope to climb by', async () => {
-    const t = await Tiny.start(mound(band), { horizon });
+    const t = await Tiny.start(mound(band), { horizon, unread: true });
     await t.play("To Mik's store", 'Talk to Mik', 'Buy a coil of rope', 'To the green', ...down, 'Wait a while');
     expect(t.screen.around?.find(d => d.out)?.stops).toEqual(['t__mouth', 't__pit']);
     await t.perform('travel:t__pit');

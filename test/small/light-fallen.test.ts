@@ -23,7 +23,7 @@ class Fallen {
 
 describe('a light whose bearer falls', () => {
   it('is out while they are down, and the dark says whose it was', async () => {
-    const t = await Tiny.start(adit, { party, horizon: ['belongings'] });
+    const t = await Tiny.start(adit, { party, horizon: ['belongings'], unread: true });
     await t.perform('light_item(t__party_1__torch)');
     expect(t.screen.expedition.light).toMatch(/^your torch, .* left/);
     Fallen.hp(t, 0, 0);

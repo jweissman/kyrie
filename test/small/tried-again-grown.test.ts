@@ -34,8 +34,7 @@ const led = (t: Tiny) => !!heave(t);
 const gold = (t: Tiny) => t.gold.some(a => a.continues && heaving(a.command ?? a.for));
 describe('a try failed', () => {
   it('at the aim\'s step, stays led and gold, at once and after a wait', async () => {
-    const t = await Tiny.start(yard, { horizon: [], seed: 'f5', party });
-    t.follow('cart');
+    const t = await Tiny.start(yard, { horizon: [], seed: 'f5', party, follow: 'cart' });
     expect([led(t), gold(t)]).toEqual([true, true]);
     await t.perform('t__heave(party,t__yard)');
     expect(t.campaign.history.at(-1)!.result).toBe('failure');

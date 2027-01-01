@@ -52,7 +52,7 @@ const gold = (t: Tiny): number => t.screen.purse.coin;
 
 describe('a bed and a place to rest', () => {
   it('is led to at night from the green, and had for its coin', async () => {
-    const t = await Tiny.start(town, { party, horizon: packs });
+    const t = await Tiny.start(town, { party, horizon: packs, unread: true });
     await t.play('=22:00');
     expect(rows(t)[0]).toBe('To the hostel');
     expect(led(t, 'To the hostel, for a bed and supper')?.note).toBe('for the night');
@@ -76,7 +76,7 @@ describe('a bed and a place to rest', () => {
     expect(camp()?.roused).toBeUndefined();
   });
   it('is a loft of its own: said to be let, its keeper led to for it, and led home to at night', async () => {
-    const t = await Tiny.start(town, { party, horizon: packs });
+    const t = await Tiny.start(town, { party, horizon: packs, unread: true });
     await t.play('>t__n_ud', '>t__n_taproom');
     expect(t.journey.taken.at(-1)?.told).toContain('the loft is to let, eight coin the week');
     expect(rows(t)).toContain('Talk to Finnan');

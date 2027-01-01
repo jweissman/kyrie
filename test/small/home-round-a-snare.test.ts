@@ -33,7 +33,7 @@ class Halls {
   static async carrying(glyph: boolean): Promise<Tiny> {
     const party = ['Wenna', 'Thea'].map(name => ({ name, raceId: 'human' as const, classId: 'warrior' as const }));
     const t = await Tiny.start(halls(glyph), { party, seed: 'shock0',
-      horizon: ['care', 'needs', 'services', 'belongings', 'conflict', 'probing'] });
+      horizon: ['care', 'needs', 'services', 'belongings', 'conflict', 'probing'], unread: true });
     await t.play('To the foot of the stair', 'To the long gallery', 'To the hall of the bones', 'To the long gallery');
     Wounded.company(t.campaign, c => c.name === 'Thea' ? 0 : c.state.hp);
     t.follow('onward');

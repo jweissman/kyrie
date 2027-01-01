@@ -59,9 +59,9 @@ const springs = `
 
 describe('the way home from two rooms down', () => {
   it('has its first step, the walk out whole beside it', async () => {
-    const t = await Tiny.start(springs, { horizon: [] });
-    for (const go of ['door,t__inn,t__green', 'road,t__green,t__lake', 'stair,t__lake,t__hall',
-      'arch,t__hall,t__spring']) { await t.perform(`go(party,t__${go})`); }
+    const t = await Tiny.start(springs, { horizon: [], unread: true });
+    await t.through(...['door,t__inn,t__green', 'road,t__green,t__lake', 'stair,t__lake,t__hall',
+      'arch,t__hall,t__spring'].map(go => `go(party,t__${go})`));
     expect(t.screen.around?.filter(d => d.out).map(d => d.id)).toEqual(['t__lake']);
     // What the aim names, and the shore, the first place outside on the way there.
     expect(AimRoute.door(t.campaign, t.screen, new Set(['t__inn', 't__lake']))).toBe('exit:t__hall');

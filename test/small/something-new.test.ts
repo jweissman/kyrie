@@ -38,8 +38,7 @@ const green = `
   Objective grind when not ground(mill) toward mill "Get to the mill.".
   Goal false.`;
 const start = async () => {
-  const t = await Tiny.start(green, { horizon: ['inhabitants', 'services', 'needs'] });
-  t.follow('grind');
+  const t = await Tiny.start(green, { horizon: ['inhabitants', 'services', 'needs'], follow: 'grind', unread: true });
   await t.play('^Talk to Wat', '^Ask Wat about the wolf game', '^Talk to Nan');
   return t;
 };

@@ -38,8 +38,7 @@ const road = `
   Goal false.`;
 describe('a talk opened', () => {
   it('answers nothing for the player: a word that rules out another is chosen inside it', async () => {
-    const t = await Tiny.start(road, { horizon: ['probing', 'inhabitants'] });
-    t.follow('settle');
+    const t = await Tiny.start(road, { horizon: ['probing', 'inhabitants'], follow: 'settle' });
     const framed = MenuTree.framed({ screen: t.screen, leaf: t.leaf } as unknown as Frame);
     const q = MenuTree.question(framed, { kind: 'place', page: 0 })!.place!;
     const talk = q.rows.find(r => r.command === 'talk_to(t__boy)')!;
@@ -53,7 +52,7 @@ describe('a talk opened', () => {
     expect(words).toEqual(expect.arrayContaining(['t__hold', 't__leave']));
   });
   it('pays nothing: the payment is its own row in the talk, said with its price', async () => {
-    const t = await Tiny.start(store, { horizon: ['probing', 'inhabitants'] });
+    const t = await Tiny.start(store, { horizon: ['probing', 'inhabitants'], unread: true });
     await t.perform('wait');
     const framed = MenuTree.framed({ screen: t.screen, leaf: t.leaf } as unknown as Frame);
     const q = MenuTree.question(framed, { kind: 'place', page: 0 })!.place!;

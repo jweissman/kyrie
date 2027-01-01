@@ -20,7 +20,7 @@ const cellar = `
   Company party "You" of 1 at yard.
   Goal false.`;
 const inside = async () => {
-  const t = (await Tiny.start(cellar, { horizon: ['belongings', 'services', 'inhabitants'] })).follow('bottom');
+  const t = await Tiny.start(cellar, { horizon: ['belongings', 'services', 'inhabitants'], follow: 'bottom', unread: true });
   await t.perform('go(t__steps,t__stair)');
   const torch = t.screen.items.find(i => i.kind === 'torch')!;
   await t.perform(`light_item(${torch.id})`);
@@ -72,8 +72,8 @@ describe('a light in its last minutes', () => {
   // Nor is so short a light in its last minutes as soon as it is cast: a company with no other was led to cast it again
   // over each of its four, twice each, and again a room on (OR-13333).
   it('goes out in no breath it is cast in, and is no reason to cast another no longer', async () => {
-    const t = (await Tiny.start(cellar, { party: [{ name: 'Ivo', raceId: 'human', classId: 'mage' }],
-      horizon: ['belongings', 'services', 'inhabitants', 'care'] })).follow('bottom');
+    const t = await Tiny.start(cellar, { party: [{ name: 'Ivo', raceId: 'human', classId: 'mage' }],
+      horizon: ['belongings', 'services', 'inhabitants', 'care'], follow: 'bottom', unread: true });
     await t.perform('put_item(t__party_1__candle)');
     await t.perform('go(t__steps,t__stair)');
     // It is cast in two minutes, the first time three minutes into the ten: the fourth runs over into the next.
@@ -97,7 +97,7 @@ describe('a light in its last minutes', () => {
     const party = [['Wat', 'warrior'], ['Ivo', 'mage']].map(([name, classId]) => ({ name: name!, raceId: 'human',
       classId: classId! }));
     const t = await Tiny.start(cellar.replace('of 1 at yard', 'of 2 at yard'), { party,
-      horizon: ['belongings', 'services', 'inhabitants', 'care'] });
+      horizon: ['belongings', 'services', 'inhabitants', 'care'], unread: true });
     await t.perform('go(t__steps,t__stair)');
     expect(t.screen.party[1]!.acts.filter(a => a.light)).toHaveLength(2);
     expect(Kindling.choices(t.screen).filter(c => c.does === 'field_spell').map(c => c.label))

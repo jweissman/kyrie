@@ -21,7 +21,7 @@ const own = (t: Tiny) => {
 describe('the person lens', () => {
   it('has what mends the one who plays before anything else, while they are hurt and carry it', async () => {
     const t = await Tiny.start(cave, { horizon: ['services', 'needs', 'belongings', 'probing', 'care'],
-      party: ['Agnes', 'Goda', 'Giles'].map(name => ({ name, raceId: 'human' as const, classId: 'warrior' as const })) });
+      party: ['Agnes', 'Goda', 'Giles'].map(name => ({ name, raceId: 'human' as const, classId: 'warrior' as const })), unread: true });
     await t.perform('take_item(t__pad,t__member_party_1)');
     const store = (t.campaign as unknown as { creatures: CreatureStore }).creatures;
     const lease = store.acquire([t.campaign.readout.partyIds[0]!]);

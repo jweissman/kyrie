@@ -25,8 +25,8 @@ const town = `
   Goal false.`;
 const party = [{ name: 'Thora', raceId: 'human' as const, classId: 'warrior' as const, outfit: 'own' as const }];
 const under = async (world = town) => {
-  const t = await Tiny.start(world, { party, horizon: ['belongings'] });
-  for (const way of ['go(t__mouth,t__adit)', 'go(t__cut,t__drain)', 'go(t__gap,t__runs)']) { await t.perform(way); }
+  const t = await Tiny.start(world, { party, horizon: ['belongings'], unread: true });
+  await t.through('go(t__mouth,t__adit)', 'go(t__cut,t__drain)', 'go(t__gap,t__runs)');
   return t;
 };
 // The page's lead followed until the company is on the green, or six steps.
@@ -79,8 +79,7 @@ describe('in the dark with nothing to light', () => {
   Initially Assert unlit(hall). Initially Assert unlit(stope). Initially Assert unlit(store).
   Company party "You" of 1 at hall.
   Objective ore when not been(party, stope) toward mine "See the end of {mine}.".
-  Goal false.`, { party, horizon: ['belongings', 'exploring'] });
-    t.follow('ore');
+  Goal false.`, { party, horizon: ['belongings', 'exploring'], follow: 'ore' });
     expect(t.glance.continuance?.said).toContain('nothing to see by');
   });
 });

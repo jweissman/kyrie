@@ -51,8 +51,7 @@ const drawn = (t: Tiny, state: Record<string, unknown>, lens: Lens) => {
 };
 describe('a lens opened', () => {
   it('keeps what will not wait and the aim\'s step in sight above it', async () => {
-    const t = await Tiny.start(adit, { horizon: ['conflict', 'probing'], party: [{ name: 'Wynn', raceId: 'human', classId: 'warrior' }] });
-    t.follow('out');
+    const t = await Tiny.start(adit, { horizon: ['conflict', 'probing'], party: [{ name: 'Wynn', raceId: 'human', classId: 'warrior' }], follow: 'out' });
     const four = t.glance.offer!.primary;
     expect(four.find(o => o.continues)?.choice).toBe('t__prop#look');
     expect(four.map(o => o.choice)).toContain('t__badger/0:Attack');
@@ -80,8 +79,7 @@ describe('a lens opened', () => {
     Requires state(prop, fallen). On success { Retract state(prop, fallen). Assert state(prop, lifted). }
     Result "The prop goes, and the drift is open.". }
   Objective`);
-    const t = await Tiny.start(grave, { horizon: ['conflict', 'probing'], party: [{ name: 'Wynn', raceId: 'human', classId: 'warrior' }] });
-    t.follow('out');
+    const t = await Tiny.start(grave, { horizon: ['conflict', 'probing'], party: [{ name: 'Wynn', raceId: 'human', classId: 'warrior' }], follow: 'out' });
     const step = t.glance.offer!.primary.find(o => o.continues)!;
     expect([step.choice, step.command, step.for]).toEqual(['t__prop#look', undefined, 't__cut(party,t__adit)']);
     expect(drawn(t, { exploring: 'look' }, 'things').rows).toContain('t__prop/0:Cut the prop away');
@@ -105,8 +103,7 @@ describe('a lens opened', () => {
         Time 8. On success { Increase wages(actor) by 3. } Result "You stack sacks.".
       }
       Objective living when wages(party) < 20 toward shop "Earn your living at the store.".
-      Goal false.`, { horizon: ['services', 'needs'] });
-    t.follow('living');
+      Goal false.`, { horizon: ['services', 'needs'], follow: 'living' });
     const step = t.gold[0]!, lens = t.glance.lenses!.people!;
     expect(step.label).toBe('Take a pallet by the fire · 1 coin');
     expect(lens.promoted.map(a => a.command)).toEqual(['talk_to(t__keeper)']);

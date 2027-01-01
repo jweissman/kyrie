@@ -19,7 +19,7 @@ const inn = (comes: boolean) => `
     Assert at(thief, taproom). Assert assails(thief, party). }` : ''}
   Goal false.`;
 const night = async (comes: boolean) => {
-  const t = await Tiny.start(inn(comes), { horizon: ['services', 'inhabitants'] });
+  const t = await Tiny.start(inn(comes), { horizon: ['services', 'inhabitants'], unread: true });
   await t.play('?^Turn to Branwen', '^Take a pallet by the fire');
   const event = t.campaign.history.find(e => e.action.includes('take_lodging'))!;
   return { event, broken: ToldContract.rested(t.campaign, event, [{ text: event.response ?? '' }] as never) };
@@ -59,7 +59,7 @@ const green = (told: string) => `
   Rule told near hob when watch(clock) >= 12 once says ${told}
   Goal false.`;
 const slept = async (told: string) => {
-  const t = await Tiny.start(green(told), { horizon: ['care', 'inhabitants', 'bonds'] });
+  const t = await Tiny.start(green(told), { horizon: ['care', 'inhabitants', 'bonds'], unread: true });
   await t.perform('rest(party,t__green)');
   const event = t.campaign.history.at(-1)!;
   return { cut: !!event.cut, watches: event.elapsed, told: (t.leaf.exchange?.lines ?? []).map(l => l.text).join(' ') };
@@ -87,7 +87,7 @@ it('one who will wait no longer says so an hour before, breaks a rest with it, a
   Initially Assert travelsWith(hob, party).
   Stage favour "a favour" of hares-in-the-wall at ?here when at(party, ?here) and at(party, bones)
     and travelsWith(?who, party) { asker bound to ?who. }
-  Goal false.`, { horizon: ['bonds', 'conflict', 'inhabitants', 'belongings', 'care', 'probing'] });
+  Goal false.`, { horizon: ['bonds', 'conflict', 'inhabitants', 'belongings', 'care', 'probing'], unread: true });
   await t.play('To the bone-house', 'To the green');
   const led = () => t.glance.acts.map(a => a.label);
   expect(led()).not.toContain('Talk to Hob Ware');

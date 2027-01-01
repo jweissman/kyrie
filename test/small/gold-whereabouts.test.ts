@@ -40,8 +40,7 @@ const gold = (t: Tiny) => t.gold.map(a => a.label);
 
 describe('an aim written toward someone', () => {
   it('leads to where the company last saw them: never seen, nowhere; moved unseen, where they were', async () => {
-    const t = await Tiny.start(hamlet('Objective seek when true toward osric "Find {osric}.".'), { horizon: ['belongings'] });
-    t.follow('seek');
+    const t = await Tiny.start(hamlet('Objective seek when true toward osric "Find {osric}.".'), { horizon: ['belongings'], follow: 'seek' });
     const seek = t.campaign.module.objectives!.find(o => o.id === 't__seek')!;
     const known = (id: string) => CompanyRecall.whereabouts(t.campaign, t.screen, id);
     // Never seen: his address is nowhere the company knows, and nothing is gold (before: the lane, where he stood).
@@ -68,8 +67,7 @@ describe('an aim that names a stranger of this town', () => {
   const to = (who: string) => `Objective pay when true toward ${who} "Take the bell to {${who}}, who holds the money.".`;
   const led = async (who: string, more = '') => {
     const t = await Tiny.start(hamlet(to(who) + more).replace('of 1 at green', 'of 1 at lane').replace('at lane { Role "an eel',
-      'at cellar { Role "an eel'), { horizon: ['inhabitants', 'belongings', 'services'] });
-    t.follow('pay');
+      'at cellar { Role "an eel'), { horizon: ['inhabitants', 'belongings', 'services'], follow: 'pay' });
     return gold(t);
   };
   it('leads to the shop their sign hangs over', async () => {
@@ -101,8 +99,7 @@ describe('who sells what the company wants', () => {
   it('sells it at the shop the company knows they keep, never where they stand unseen', async () => {
     // Mabel gone out to the lane unseen, as the company comes to Hythe: her shop is known by its sign, she is not.
     const t = await Tiny.start(hamlet(`Objective rats when true toward cellar "Clear the rats out of {cellar}.".
-      Initially Set quantity(party, gold) to 5.`), { horizon: ['belongings'], party: [{ name: 'Ilse', raceId: 'elf', classId: 'thief', outfit: 'own' }] });
-    t.follow('rats');
+      Initially Set quantity(party, gold) to 5.`), { horizon: ['belongings'], party: [{ name: 'Ilse', raceId: 'elf', classId: 'thief', outfit: 'own' }], follow: 'rats' });
     t.campaign.commitWorld(t.world.apply([{ kind: 'retract', call: ModuleWriter.call('at', 't__mabel', 't__shop') },
       { kind: 'assert', call: ModuleWriter.call('at', 't__mabel', 't__lane') }]));
     t.look();

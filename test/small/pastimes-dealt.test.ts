@@ -54,7 +54,7 @@ describe('small pleasures dealt about a country', () => {
       'Place mill "the mill" is room outdoors.', 'Passage out "the road" is path between inn and r_way taking 1 hours.',
       'Passage on "the road" is path between r_way and mill taking 1 hours.', 'Company party "You" of 1 at inn.',
       ...RegionPastimes.written({ at: 'r_way', brick: 'nine-ducklings', ground: 'lane', hour: 'day' })].join('\n'),
-    { horizon: ['bonds', 'belongings', 'inhabitants', 'care', 'probing', 'needs'], seed: 'road' });
+    { horizon: ['bonds', 'belongings', 'inhabitants', 'care', 'probing', 'needs'], seed: 'road', unread: true });
     await t.play('To the road', 'To the mill');
     expect(t.where()).toBe('t__mill');
     await t.play('To the road');

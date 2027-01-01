@@ -20,7 +20,7 @@ const store = (more = '') => `
   ${more}
   Goal false.`;
 const start = async (kyr: string, asked: { weighty?: string[]; paying?: string[] } = {}) => {
-  const t = await Tiny.start(kyr, { horizon: ['inhabitants', 'belongings', 'services'] });
+  const t = await Tiny.start(kyr, { horizon: ['inhabitants', 'belongings', 'services'], unread: true });
   await t.perform('talk_to(party,t__ziven,t__shop)');
   const talk = () => QuestionAsked.drawn(t.session, { screen: { ...ScreenModel.build(t.campaign), ...asked },
     leaf: t.leaf })

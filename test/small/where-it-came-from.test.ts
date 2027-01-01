@@ -80,7 +80,7 @@ const ground = (t: Tiny, topic: string) => TopicGrounds.said(PlayerView.observe(
   'party', t.campaign.module.actions.find(a => a.id === topic)!);
 describe('where what is known came from', () => {
   it('is whoever said it on the first page, not the light struck after', async () => {
-    const t = await Tiny.start(pit, { pages: true, horizon: [] });
+    const t = await Tiny.start(pit, { pages: true, horizon: [], unread: true });
     await t.play('Strike a match');
     expect(ground(t, 't__silver')).toBe('Wenna Hale told you');
   });
@@ -95,7 +95,7 @@ describe('where what is known came from', () => {
   // OR-8009: read, never seen: nothing under the churchyard had been, nor the churchyard come to.
   it('is the notice, where a notice was read', async () => {
     const asked = async (edit?: (kyr: string) => string) => {
-      const t = await Tiny.start(green(edit), { pages: true, horizon: ['probing'] });
+      const t = await Tiny.start(green(edit), { pages: true, horizon: ['probing'], unread: true });
       await t.play('Read the notice on the well-post');
       return [ground(t, 't__noises'), t.screen.knowledge.find(k => k.text.includes('Noises'))?.how.split(',')[0]];
     };
@@ -114,14 +114,14 @@ describe('where what is known came from', () => {
       Item paper "the miller's letter" is bill at yard.
       Person ida "Ida" at yard { Role "a widow". Ancestry human. Peaceable. Pronouns she. }
       Topic owed with ida "Ask Ida what she owes" when knows(actor, debt) { Says "Nine.". }
-      Goal false.`, { pages: true, horizon: ['belongings'] });
+      Goal false.`, { pages: true, horizon: ['belongings'], unread: true });
     await t.play('^Take', "the miller's letter: Read");
     expect(ground(t, 't__owed')).toBe("you read it in the miller's letter");
   });
   // Each note's source is so, by every way a thing is come to be known (OR-12952; the careful reader's P64, P69: "you
   // saw it yourself", of a wolf killed twenty winters ago, which the children's play in the lane had told).
   it('is what is so, by each way it was learnt', async () => {
-    const t = await Tiny.start(ways, { pages: true, horizon: ['inhabitants', 'probing'] });
+    const t = await Tiny.start(ways, { pages: true, horizon: ['inhabitants', 'probing'], unread: true });
     await t.play('To the lane', 'To the taproom');
     expect(['wolf', 'geese', 'toll', 'mill'].map(x => ground(t, `t__of_${x}`))).toEqual([
       'you know it from what you saw at the lane', 'you heard it at the lane', 'you heard it at the taproom',

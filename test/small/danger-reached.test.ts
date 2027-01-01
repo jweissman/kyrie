@@ -30,7 +30,7 @@ const ossuary = `
   }
   Goal false.`;
 const met = async (light: boolean, more = ''): Promise<Frame> => {
-  const t = await Tiny.start(ossuary.replace('Goal false.', `${more} Goal false.`), { horizon: ['conflict', 'belongings', 'inhabitants', 'discovery'] });
+  const t = await Tiny.start(ossuary.replace('Goal false.', `${more} Goal false.`), { horizon: ['conflict', 'belongings', 'inhabitants', 'discovery'], unread: true });
   await t.perform('go(t__door,t__crypt)');
   await t.perform('go(t__arch,t__bones)');
   if (light) { await t.perform('light_item(t__party_1__torch)'); }
@@ -63,7 +63,7 @@ describe('someone who means the company harm', () => {
     const t = await Tiny.start(ossuary.replace('Place town "Valerun" is settlement.', 'Place town "the halls" is site.')
       .replace('Goal false.', `Place gallery "the long gallery" is room within town underground 1 down.
         Passage along "a passage" is path between bones and gallery. Goal false.`),
-    { horizon: ['conflict', 'belongings', 'inhabitants', 'discovery'] });
+    { horizon: ['conflict', 'belongings', 'inhabitants', 'discovery'], unread: true });
     await t.perform('go(t__door,t__crypt)');
   await t.perform('go(t__arch,t__bones)');
     await t.perform('light_item(t__party_1__torch)');
@@ -119,8 +119,7 @@ describe('the aim\'s step beside a danger', () => {
     Objective head when true toward ${toward} "Find {${toward}}.". Goal false.`;
   for (const [toward, place, row] of [['well', 'the way back', 'place:came'], ['shaft', 'a way on', 'exit:t__shaft']] as const) {
     it(`is said on its one row, ${place}`, async () => {
-      const t = await Tiny.start(halls(toward), { horizon: ['conflict', 'belongings', 'inhabitants', 'discovery', 'probing'] });
-      t.follow('head');
+      const t = await Tiny.start(halls(toward), { horizon: ['conflict', 'belongings', 'inhabitants', 'discovery', 'probing'], follow: 'head', unread: true });
       await t.perform('go(t__arch,t__hall)');
       const html = MenuCensus.html(await Glanced.of(t.session).frame());
       const said = html.split('<li ').filter(li => li.slice(0, li.indexOf('>')).includes('data-continues'));

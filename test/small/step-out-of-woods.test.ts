@@ -24,8 +24,7 @@ const woods = `
   Goal false.`;
 
 it('leads down the stair its aim names, whatever stands elsewhere in the woods', async () => {
-  const t = await Tiny.start(woods, { horizon: ['conflict', 'inhabitants'], party: [{ name: 'Alma', raceId: 'human', classId: 'warrior' }] });
-  t.follow('down');
+  const t = await Tiny.start(woods, { horizon: ['conflict', 'inhabitants'], party: [{ name: 'Alma', raceId: 'human', classId: 'warrior' }], follow: 'down', unread: true });
   await t.perform('go(t__lane,t__stones)');
   expect(t.gold.map(a => a.exit)).toEqual(['exit:t__stair']);
   expect(t.glance.continuance?.said ?? '').not.toContain('What is left of');

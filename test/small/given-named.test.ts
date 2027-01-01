@@ -16,7 +16,7 @@ const adit = `
 
 describe('a thing given', () => {
   it('is named as a kit\'s own, and its use told once', async () => {
-    const t = await Tiny.start(adit, { horizon: ['belongings', 'canon'] });
+    const t = await Tiny.start(adit, { horizon: ['belongings', 'canon'], unread: true });
     await t.play('^Ask Bask for the lantern');
     const fill = t.look().journey.choices().find(c => /^light_lamp\(/.test(c.command))!;
     expect(fill.label).toBe('Fill a lantern and light it');
@@ -26,7 +26,7 @@ describe('a thing given', () => {
   it('keeps the oil ready in daylight and burns it when the company enters the dark', async () => {
     const t = await Tiny.start(adit + `
       Place green "the green" is room outdoors.
-      Passage path "the adit path" is path between adit and green.`, { horizon: ['belongings', 'canon'] });
+      Passage path "the adit path" is path between adit and green.`, { horizon: ['belongings', 'canon'], unread: true });
     await t.play('^Ask Bask for the lantern', '>green');
     const fill = t.journey.choices().find(c => c.command.startsWith('light_lamp('))!;
     expect(fill.label).toBe('Fill a lantern from a flask of lamp oil and light it');

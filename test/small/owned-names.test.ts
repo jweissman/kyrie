@@ -30,7 +30,7 @@ describe('a thing named for its owner', () => {
       .toEqual(["a healer's kit of mercy", "an old miner's lamp"]);
   });
   it('is carried in the pack by that name', async () => {
-    const t = await Tiny.start(weir, { horizon: ['belongings'] });
+    const t = await Tiny.start(weir, { horizon: ['belongings'], unread: true });
     await t.play("Tegwen's lease: Take");
     expect(JSON.stringify(ScreenModel.build(t.campaign).items.map(i => i.name))).toContain("Tegwen's lease");
     expect(JSON.stringify(ScreenModel.build(t.campaign).items.map(i => i.name))).not.toMatch(/a tegwen/i);

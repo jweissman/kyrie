@@ -30,8 +30,8 @@ const country = (fen: boolean, more = '') => `
 // From Stonekeep to the common and back, by the fen where there is one, then onto the heath, where the beast warns the
 // company off, and back a stretch: the way it would go to Holm from there, and what its page leads with.
 const turned = async (fen: boolean, more = '') => {
-  const t = (await Tiny.start(country(fen, more), { party: [{ name: 'Tam', raceId: 'human', classId: 'warrior' }],
-    horizon: ['services', 'needs', 'inhabitants', 'care'] })).follow('ask');
+  const t = await Tiny.start(country(fen, more), { party: [{ name: 'Tam', raceId: 'human', classId: 'warrior' }],
+    horizon: ['services', 'needs', 'inhabitants', 'care'], follow: 'ask' });
   const out = fen ? ['the fen', 'the common', 'the fen', 'the keep.s field'] : ['the heath', 'the common'];
   await t.play(...['the keep.s field', ...out, 'the heath', 'the keep.s field'].map(p => `^To ${p}`));
   return { t, by: Itineraries.plan(t.campaign, 't__green')?.legs.map(l => l.to), gold: t.gold.map(a => a.label) };

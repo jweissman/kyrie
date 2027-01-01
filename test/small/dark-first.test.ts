@@ -18,7 +18,7 @@ const face = `
 
 describe('in the dark, beside a danger', () => {
   it('leads with the light, then the danger', async () => {
-    const t = await Tiny.start(face, { horizon: ['inhabitants', 'belongings'] });
+    const t = await Tiny.start(face, { horizon: ['inhabitants', 'belongings'], unread: true });
     await t.perform('go(t__cut,t__face)');
     expect(t.glance.acts[0]?.why).toBe('dark');
     expect(t.glance.offer?.primary[0]?.type).toBe('light');
@@ -29,8 +29,7 @@ describe('in the dark, beside a danger', () => {
   it('gilds the light, with an aim followed', async () => {
     const t = await Tiny.start(`${face.replace('Goal false.', '')}
       Objective spoil when true toward face "Clear the beetles out of {face}.".
-      Goal false.`, { horizon: ['inhabitants', 'belongings'] });
-    t.follow('spoil');
+      Goal false.`, { horizon: ['inhabitants', 'belongings'], follow: 'spoil', unread: true });
     await t.perform('go(t__cut,t__face)');
     expect(t.gold.map(a => a.why)).toEqual(['dark']);
   });
@@ -49,8 +48,7 @@ describe('in the dark, beside a danger', () => {
       Objective sister when not been(party, gate) toward gate "Find your sister in {old}.".
       Company party "You" of 1 at church.
       Goal false.`, { horizon: ['inhabitants', 'belongings', 'probing'],
-      party: [{ name: 'Isot', raceId: 'human', classId: 'ranger', gear: ['candle', 'torch'] }] as never });
-    t.follow('sister');
+      party: [{ name: 'Isot', raceId: 'human', classId: 'ranger', gear: ['candle', 'torch'] }] as never, follow: 'sister' });
     const gold = () => t.gold.map(a => a.label), led: string[][] = [];
     await t.play('Down to the crypt'); led.push(gold());
     await t.play('Light a torch', 'To the bone-house', 'To the crypt', 'Up to the church');

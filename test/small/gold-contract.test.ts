@@ -17,7 +17,7 @@ const country = `
   Objective tower when not knows(party, hoard_found) toward far "Find what is hidden in the far tower.".`;
 describe('the gold\'s contract', () => {
   it('holds on a glance with an aim followed, and is broken by each way out of it', async () => {
-    const t = (await Tiny.start(country, { horizon: ['inhabitants'] })).follow('tower'), g = t.glance;
+    const t = await Tiny.start(country, { horizon: ['inhabitants'], follow: 'tower' }), g = t.glance;
     const breach = (x: Glance) => GoldWatch.breach(t.campaign, x, t.screen);
     expect(g.continuance?.kind).toBeDefined();
     expect(breach(g)).toBeUndefined();
@@ -58,7 +58,7 @@ describe('the gold\'s contract', () => {
   // own words say it risks the one who goes, never a journey on past one who warns the company off, and never a stop
   // the page does not draw.
   it('is broken by gold on a risk, a journey past a warning, or a frontier undrawn', async () => {
-    const t = (await Tiny.start(country, { horizon: ['inhabitants'] })).follow('tower'), seen = t.glance;
+    const t = await Tiny.start(country, { horizon: ['inhabitants'], follow: 'tower' }), seen = t.glance;
     const breach = (x: Glance, screen = t.screen) => GoldWatch.breach(t.campaign, x, screen);
     // Its first row gilded by hand, a witnessed gold step: whole.
     const g: Glance = { ...seen, acts: seen.acts.map((a, i) => ({ ...a, continues: i ? undefined : true as const })),

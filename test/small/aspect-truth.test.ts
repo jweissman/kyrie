@@ -132,12 +132,12 @@ describe('an aspect\'s mark is true of the world', () => {
       Person dead "the restless dead" at crypt { Role "the dead, up out of their graves". Species zombie. }
       Objective crypt when true toward dead by yard "Lay the dead under {yard}.".
       Goal false.`;
-    const t = (await Tiny.start(world, { horizon: ['conflict', 'services'] })).follow('crypt'), gold = t.glance.acts.filter(a => a.continues);
+    const t = await Tiny.start(world, { horizon: ['conflict', 'services'], follow: 'crypt' }), gold = t.glance.acts.filter(a => a.continues);
     expect(gold).toHaveLength(1);
     await t.perform(gold[0]!.command ?? gold[0]!.choice);
     expect(t.where()).toBe('t__yard');
     // Moved where the company has not seen (the back lane): the gold is not led there by where they truly are.
-    const moved = (await Tiny.start(world, { horizon: ['conflict', 'services'] })).follow('crypt');
+    const moved = await Tiny.start(world, { horizon: ['conflict', 'services'], follow: 'crypt' });
     moved.journey.put('t__dead', 't__lane');
     const now = moved.look().glance.acts.filter(a => a.continues);
     expect(now.map(a => a.exit ?? a.choice).join(' ')).not.toContain('back');

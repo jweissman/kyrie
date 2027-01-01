@@ -28,8 +28,8 @@ const attack = (t: Tiny) => t.journey.choices().find(c => /^attack\(/.test(c.com
 
 describe('a weary company\'s fights, in two galleries', () => {
   it('fights in one, walks on into the next, and fights again, kept and replayed alike', async () => {
-    const t = await Tiny.start(galleries, { horizon: ['conflict', 'services'] });
-    for (const wait of ['wait_for_dark', 'wait_watch']) { await t.perform(wait); }
+    const t = await Tiny.start(galleries, { horizon: ['conflict', 'services'], unread: true });
+    await t.through('wait_for_dark', 'wait_watch');
     expect(t.world.test(ModuleWriter.call('weary', 'party'))).toBe(true);
     await t.perform('go(t__mouth,t__first)');
     await t.perform(attack(t));

@@ -41,7 +41,7 @@ const world = (ground: string) => `
   }
   Goal false.`;
 const start = async (ground = '') => (await Tiny.start(world(ground), { horizon: ['canon'],
-  party: [{ name: 'Oswy', raceId: 'human', classId: 'warrior' }] })).play('Talk to Eamon');
+  party: [{ name: 'Oswy', raceId: 'human', classId: 'warrior' }], unread: true })).play('Talk to Eamon');
 const grounds = (t: Tiny, id: string) => t.glance.grounds?.[id] ?? [];
 
 describe('a coloured claim\'s grounds', () => {

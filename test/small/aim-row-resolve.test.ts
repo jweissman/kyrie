@@ -62,7 +62,7 @@ describe('the row that takes up an aim worded as a question', () => {
   // The words the page answers by the aside, the aim lit in it (EncyclopediaOverlay.caught; the owner, 28 December:
   // "it could deep-link the text 'your aim' into the aside"); a plain client says the words alone.
   it('links "your aim" in the telling to the aside, at the aim', async () => {
-    const t = await Tiny.start(world('Ask Owain how many head came down.'), { horizon: ['probing', 'inhabitants'] });
+    const t = await Tiny.start(world('Ask Owain how many head came down.'), { horizon: ['probing', 'inhabitants'], unread: true });
     await t.perform('follow:t__head');
     const [told] = (t.leaf.exchange?.lines ?? []).map(l => l.text);
     expect(renderToStaticMarkup(createElement(Told.Said, { text: told! })))

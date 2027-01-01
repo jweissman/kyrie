@@ -100,7 +100,7 @@ const herbs = `
 describe('hit points moved outside a fight', () => {
   it('are a health consequence, covered by the heal that told them, the contract held', async () => {
     const t = await Tiny.start(herbs, { horizon: ['belongings'], party: [{ name: 'Sibyl', raceId: 'human',
-      classId: 'warrior' }] });
+      classId: 'warrior' }], unread: true });
     await t.play('^Ask Ysolde for herbs');
     const c = t.campaign, me = c.readout.partyIds[0]!, lease = storeOf(c).acquire([me]);
     try { lease.creatures[0]!.state.hp = 1; lease.commit(lease.creatures); } finally { lease.release(); }

@@ -30,8 +30,8 @@ const country = `
   Goal false.`;
 describe('someone to ask along, past a hill that is deadly by night', () => {
   it('is led to by day, and by night a camp is, the page still saying who and where', async () => {
-    const t = (await Tiny.start(country, { party: [{ name: 'Tam', raceId: 'human', classId: 'warrior' }],
-      horizon: ['belongings', 'services', 'inhabitants', 'bonds'] })).follow('delve');
+    const t = await Tiny.start(country, { party: [{ name: 'Tam', raceId: 'human', classId: 'warrior' }],
+      horizon: ['belongings', 'services', 'inhabitants', 'bonds'], follow: 'delve', unread: true });
     await t.play('To the top of the pass', 'To the moor', 'To the barrow\'s mouth', 'To the moor');
     const page = () => [t.gold.map(a => a.label), t.glance.continuance?.said];
     const said = expect.stringMatching(`${AimGrown.more} Nell, at the old stones, is looking for work.`);

@@ -32,7 +32,7 @@ const chart = { width: 2, height: 1, cover: '..', rivers: [], roads: {}, parts: 
   places: { t0: 0, t1: 1, hythe: 1, keep: 0 } };
 // The page's rows once the host has told of it, in the order they stand.
 const told = async (aim: string) => {
-  const t = await Tiny.start(fen(aim), { chart, horizon: ['belongings', 'care'], earned: true });
+  const t = await Tiny.start(fen(aim), { chart, horizon: ['belongings', 'care'], earned: true, unread: true });
   await t.perform('t__country');
   return { t, rows: () => t.glance.acts.map(a => a.choice) };
 };

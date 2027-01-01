@@ -33,7 +33,7 @@ describe('a journey on which one of the company asks something of it', () => {
       Company party "You" of 1 at porch. Initially Assert travelsWith(hob, party).
       Stage favour "a favour" of hares-in-the-wall at ?here when at(party, ?here) and been(party, vault)
         and at(party, bones) and travelsWith(?who, party) { asker bound to ?who. }`,
-    { horizon: ['bonds', 'conflict', 'inhabitants', 'belongings', 'care', 'probing'] });
+    { horizon: ['bonds', 'conflict', 'inhabitants', 'belongings', 'care', 'probing'], unread: true });
     await t.play('To the bone-house', 'To the vault');
     const out = () => Travel.go({ campaign: t.campaign, perform: (c: string) => Played.leg(t.session, c) }, 't__porch');
     const [first, second] = [await out(), await out()];

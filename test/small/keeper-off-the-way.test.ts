@@ -24,7 +24,7 @@ const deep = (ways: string) => `
   Goal false.`;
 // The aim offered on the green, the whole of it walked and the keeper come in behind the company.
 const offered = async (ways: string, ...walk: string[]) => {
-  const t = await Tiny.start(deep(ways), { horizon: ['inhabitants', 'conflict'] });
+  const t = await Tiny.start(deep(ways), { horizon: ['inhabitants', 'conflict'], unread: true });
   await t.play(...walk.map(place => `>t__${place}`));
   t.campaign.commitWorld(t.world.apply([{ kind: 'retract', call: ModuleWriter.call('at', 't__mud', 't__den') },
     { kind: 'assert', call: ModuleWriter.call('at', 't__mud', 't__pipes') }]));

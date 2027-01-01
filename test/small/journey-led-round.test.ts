@@ -32,7 +32,7 @@ describe('a journey led', () => {
     }
   });
   it('keeps the step the engine committed even when the recorded command is misleading', async () => {
-    const t = await Tiny.start(row, { horizon: ['inhabitants'] });
+    const t = await Tiny.start(row, { horizon: ['inhabitants'], unread: true });
     await t.perform('go(t__slope,t__ride)');
     const step = t.campaign.history.at(-1)!;
     expect(step.act?.declaration).toBe('go');
@@ -84,7 +84,7 @@ describe('a journey led', () => {
   it('is not led, for an aim only held, back to a place the page has just led the company out of', async () => {
     const again = async (why: 'held' | 'toward') => {
       const t = await Tiny.start(row, { horizon: ['inhabitants'] }), out = 'go(t__slope,t__ride)';
-      for (const step of [out, 'go(t__slope,t__stones)']) { await t.perform(step); }
+      await t.through(out, 'go(t__slope,t__stones)');
       LedPages.keep(t.campaign, { again: LedAgain.page(t.page, [lead(out, 'out')], []) });
       await t.perform(out);
       const way = { choice: 'back', command: 'travel:t__stones', label: 'back', kind: 'travel', whys: [why] };
@@ -115,12 +115,12 @@ describe('a journey led', () => {
     const t = await Tiny.start(row.replace('Goal false.', 'Initially Set quantity(party, rations) to 5.\n  Goal false.'),
       { horizon: ['needs'] });
     const walk = ['go(t__slope,t__ride)', 'go(t__slope,t__stones)'];
-    for (const step of walk) { await t.perform(step); }
+    await t.through(...walk);
     const { mark } = LedAgain.of(t.campaign), watch = t.world.number(ModuleWriter.call('watch', 'clock'));
     t.campaign.commitWorld(t.world.apply([{ kind: 'set', call: ModuleWriter.call('nextMeal', 'party'),
       value: ModuleWriter.number(watch) }]));
     t.campaign.refreshProjection();
-    for (const step of walk) { await t.perform(step); }
+    await t.through(...walk);
     expect(t.world.number(ModuleWriter.call('quantity', 'party', 'rations'))).toBe(4);
     expect(LedAgain.of(t.campaign).mark).toBe(mark);
   });

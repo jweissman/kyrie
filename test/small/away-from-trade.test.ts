@@ -15,7 +15,7 @@ const town = (folk: string) => `
   ${folk}
   Goal false.`;
 const seen = async (folk: string) => {
-  const t = await Tiny.start(town(folk), { horizon: ['inhabitants'], pages: true });
+  const t = await Tiny.start(town(folk), { horizon: ['inhabitants'], pages: true, unread: true });
   await t.perform('go(t__walk,t__green)');
   return JSON.stringify(t.leaf.glance);
 };

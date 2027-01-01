@@ -57,7 +57,7 @@ const springs = `
   Goal been(party, head).`;
 describe('a bar on the aim\'s way', () => {
   it('is said again from the green as the gap in the bridge, and is led back to once it is mended, not before', async () => {
-    const t = (await Tiny.start(town, { horizon: [...horizon] })).follow('day');
+    const t = await Tiny.start(town, { horizon: [...horizon], follow: 'day', unread: true });
     await t.play('To the bridge end');
     expect(t.glance.continuance).toMatchObject({ kind: 'frontier', said: 'The gap in the bridge bars the way, and nothing here opens it yet.' });
     await t.play('To the Green');
@@ -70,7 +70,7 @@ describe('a bar on the aim\'s way', () => {
     expect(t.gold.map(a => a.label)).toEqual(['To the bridge end']);
   });
   it('is said again up the stair and at the door as the water in the hall, and led back to once it has run down', async () => {
-    const t = (await Tiny.start(springs, { horizon: [...horizon] })).follow('sought');
+    const t = await Tiny.start(springs, { horizon: [...horizon], follow: 'sought', unread: true });
     // The wheel seen, and nothing to turn it with: no other room of it is still to be seen.
     await t.play('Into Palelake', 'To the pillared hall', 'To the wheel-room', 'To the pillared hall');
     expect(t.glance.continuance?.said).toBe('Black water bars the way, and nothing here opens it yet.');
@@ -98,7 +98,7 @@ describe('a bar on the aim\'s way', () => {
   const fall = town.replace('State broken blocking', 'Change dig "Fill it" from broken to mended needing shovel.\n    $&')
     .replace('Role "a pedlar".', '$& Sells shovel for 3 coin from 3.');
   it('says what it wants and who sells it, stood before, where the company has none', async () => {
-    const t = (await Tiny.start(fall, { horizon: [...horizon] })).follow('day');
+    const t = await Tiny.start(fall, { horizon: [...horizon], follow: 'day', unread: true });
     await t.play('To the bridge end');
     expect(t.glance.continuance?.said)
       .toBe('The gap in the bridge bars the way: it wants a shovel, and the company has none; Nan, a pedlar, sells a shovel.');
@@ -151,7 +151,7 @@ $&`);
   Topic tick with nan "Ask {nan} for credit" when true once { Says "'Not to you,' says {nan}.". On discuss { Assert refusesService(nan, actor). } }
 $&`);
   it('is led from so from anywhere off, to whoever will serve the company, and no further while they are out', async () => {
-    const t = (await Tiny.start(off, { horizon: [...horizon] })).follow('day');
+    const t = await Tiny.start(off, { horizon: [...horizon], follow: 'day' });
     const led = () => [t.glance.lead?.source, ...t.gold.map(a => a.label)];
     await t.play('To the bridge end', 'To the Green', 'To the lane');
     expect(led()).toEqual(['means', 'To the Green, for a shovel']);
@@ -168,7 +168,7 @@ $&`);
     const toll = `Relation tolled(group).
   Objective toll when not tolled(party) toward green "Ask on the green what the bell was rung for.".
   Company party`;
-    const t = (await Tiny.start(town.replace('Company party', toll), { horizon: [...horizon] })).follow('day');
+    const t = await Tiny.start(town.replace('Company party', toll), { horizon: [...horizon], follow: 'day', unread: true });
     await t.play('To the bridge end');
     expect(t.glance.continuance).toMatchObject({ kind: 'gilded', witness: 'follow:t__toll',
       said: 'The gap in the bridge bars the way, and nothing here opens it yet. There is other work in hand meanwhile.' });
@@ -179,7 +179,7 @@ $&`);
   // the portcullis of Blackgate the gold went straight back in, twice, and then the page led nowhere (OR-11708).
   it('stands when what was listened at is gone from, and is not led straight back to', async () => {
     const ear = springs.replace('Thing water "black water" on arch is scenery {', '$& Tries listening.');
-    const t = (await Tiny.start(ear, { horizon: [...horizon] })).follow('sought');
+    const t = await Tiny.start(ear, { horizon: [...horizon], follow: 'sought', unread: true });
     await t.play('Into Palelake', 'To the pillared hall', 'To the wheel-room', 'To the pillared hall', 'Listen at it');
     await t.play('To the long stair');
     expect([t.gold.map(a => a.label), t.glance.continuance?.said]).toEqual([[],
@@ -211,7 +211,7 @@ describe('a bar on the way to the rest of a site', () => {
   // So from the other rooms of a site, with nothing else of it left to see (OR-12181: s1's ranger, led by the gold from
   // a stair behind a pivot-door out toward a crowbar, and told in the next room that nothing there would further it).
   it('is led from so from the other rooms of its site, once they have all been seen', async () => {
-    const t = (await Tiny.start(works, { horizon: [...horizon, 'services'] })).follow('vein');
+    const t = await Tiny.start(works, { horizon: [...horizon, 'services'], follow: 'vein', unread: true });
     await t.play('Into the old workings', 'To the gallery', 'To the stair head');
     const bar = { thing: 't__door', at: 't__head' };
     for (const to of ['To the gallery', 'To the mouth', 'To the yard']) {
@@ -228,7 +228,7 @@ describe('a bar on the way to the rest of a site', () => {
   // of Swallet's old road out to the portal it is gone into by, on the way to whoever sells the oil it wants, and told
   // there that nothing that would further the aim could be done), and back in by it once there is what opens it.
   it('is led from so from the way in to its site, where that is what the aim names, and back in to with what opens it', async () => {
-    const t = (await Tiny.start(lane, { horizon: [...horizon, 'services'] })).follow('vein');
+    const t = await Tiny.start(lane, { horizon: [...horizon, 'services'], follow: 'vein', unread: true });
     await t.play('To the yard', 'Into the old workings', 'To the gallery', 'To the stair head', 'To the gallery', 'To the mouth',
       'To the yard');
     expect([t.glance.lead?.source, t.glance.lead?.bar, t.gold.map(a => a.label)])
@@ -248,7 +248,7 @@ describe('a bar on the way to the rest of a site', () => {
   it('is not, where what the aim wants there is a day to come', async () => {
     const day = lane.replace('  Relation ended(group).',
       '$&\n  Rule comes when watch(clock) >= 576 and not ended(party) { Assert ended(party). }');
-    const t = (await Tiny.start(day, { horizon: [...horizon, 'services'] })).follow('vein');
+    const t = await Tiny.start(day, { horizon: [...horizon, 'services'], follow: 'vein', unread: true });
     await t.play('To the yard', 'Into the old workings', 'To the gallery', 'To the stair head', 'To the gallery', 'To the mouth',
       'To the yard');
     expect([t.glance.lead?.source, t.gold.map(a => a.label), t.glance.need])
@@ -267,8 +267,8 @@ describe('a wheel held by what is beyond the company', () => {
   Company party`);
   const warrior = { raceId: 'human', classId: 'warrior' } as const;
   it('is said to be, from the hall, the stair and the door, and is led back to once the company can take them', async () => {
-    const t = (await Tiny.start(held.replace('party "You" of 1', 'party "You" of 2'), { horizon: [...horizon],
-      party: [{ name: 'Tam', ...warrior }, { name: 'Wyn', ...warrior }] })).follow('sought');
+    const t = await Tiny.start(held.replace('party "You" of 1', 'party "You" of 2'), { horizon: [...horizon],
+      party: [{ name: 'Tam', ...warrior }, { name: 'Wyn', ...warrior }], follow: 'sought', unread: true });
     await t.play('To the fell');
     Wounded.company(t.campaign, () => 1);
     const said: (string | undefined)[] = [];

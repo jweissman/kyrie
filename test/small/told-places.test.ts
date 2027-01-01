@@ -46,7 +46,7 @@ describe('a place told of', () => {
       Relation pointed(place).
       Action ask(actor: group) "Call out" { Requires true. On success { Assert pointed(lane). } }
       Event reply at yard when pointed(?road) "Listen.", "Work in {?road}." said by tam.
-    `, { horizon: [], party });
+    `, { horizon: [], party, unread: true });
     await t.play('Call out');
     const c = t.campaign, said = c.history.at(-1)!;
     expect(said.perceptions?.find(p => p.id.startsWith('t__reply@'))?.text).toContain("tanners' lane");

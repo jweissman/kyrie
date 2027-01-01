@@ -68,8 +68,8 @@ describe('a band that warns the company', () => {
       Passage track "the mill track" is path between lane and mill.
       Company party "You" of 1 at mill.
       Person toll "the goblins" at lane { Role "what holds the lane". Species goblin. Numbers 2. Level 1. Temperament territorial. }
-      Goal false.`, { horizon: ['inhabitants'] });
-    for (const way of ['t__track,t__lane', 't__door,t__hut']) { await t.perform(`go(${way})`); }
+      Goal false.`, { horizon: ['inhabitants'], unread: true });
+    await t.through(...['t__track,t__lane', 't__door,t__hut'].map(way => `go(${way})`));
     const done = await Travel.go({ campaign: t.campaign, perform: async command => {
       await t.perform(command);
       return t.campaign.history.at(-1)!;

@@ -17,7 +17,7 @@ const crossing = `
 const said = (t: Tiny) => (t.leaf.exchange?.lines ?? []).map(l => l.text).join(' ');
 describe("a device's told time", () => {
   it("is said as the company's to stay out, and kept: stood against, it goes off at once", async () => {
-    const t = await Tiny.start(crossing, { horizon: ['inhabitants'] });
+    const t = await Tiny.start(crossing, { horizon: ['inhabitants'], unread: true });
     await t.perform('go(t__arch,t__yard)');
     expect(said(t)).toContain('Stay, and in 10 minutes the blasting charge will go off.');
     // The way out is no wait to it: gone, the warning is let go.
@@ -43,7 +43,7 @@ describe("a device's told time", () => {
   // Gone off, it is no bar and said to be none, there or come back to (OR-10564, read once in the deep and not again).
   it('gone off, is said to stand across no way', async () => {
     const t = await Tiny.start(crossing, { horizon: ['inhabitants'],
-      party: [{ name: 'Tam', raceId: 'human', classId: 'warrior', level: 14 }] });
+      party: [{ name: 'Tam', raceId: 'human', classId: 'warrior', level: 14 }], unread: true });
     await t.perform('go(t__arch,t__yard)');
     await t.play('Stand your ground');
     expect(t.world.test({ kind: 'call', name: 'dead', args: ['t__charge'] })).toBe(true);

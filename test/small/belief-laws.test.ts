@@ -39,14 +39,14 @@ describe('belief moved by the world', () => {
   }, 30000);
 
   it('holds a claim the firmer for evidence heard of, to the third degree', async () => {
-    const t = await Tiny.start(green, { horizon: ['belief'] });
+    const t = await Tiny.start(green, { horizon: ['belief'], unread: true });
     await t.perform('t__show_pelts(party)');
     expect(held(t)).toEqual({ believes: true, doubts: false, conviction: 3 });
   }, 30000);
 
   it('lets a claim go once its conviction is spent, and evidence does not bring back one who let it go for a reason', async () => {
     const t = await Tiny.start(green.replace('conviction(kids, legend) to 2', 'conviction(kids, legend) to 1'),
-      { horizon: ['belief'] });
+      { horizon: ['belief'], unread: true });
     await t.perform('t__tell_kids(party)');
     expect(held(t)).toEqual({ believes: false, doubts: true, conviction: 0 });
     await t.perform('t__show_pelts(party)');

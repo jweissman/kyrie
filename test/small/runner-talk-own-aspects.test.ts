@@ -29,7 +29,7 @@ const house = `
 const sorted = (xs: readonly string[]) => [...new Set(xs)].sort();
 describe("a talk's rows in the runner", () => {
   it('carry their own leaves, as the page draws them, never the opener\'s whole set', async () => {
-    const t = (await Tiny.start(house, { horizon: ['probing', 'inhabitants'] })).follow('aim');
+    const t = await Tiny.start(house, { horizon: ['probing', 'inhabitants'], follow: 'aim' });
     const framed = MenuTree.framed({ screen: t.screen, leaf: t.leaf } as unknown as Frame);
     const place = MenuTree.question(framed, { kind: 'place', page: 0 })!.place!;
     // The page's leaves of each thing to say inside Finn's talk, by its words.

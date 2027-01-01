@@ -23,7 +23,7 @@ const world = `
   Goal false.`;
 describe('an aim to meet somebody, where a rule brings somebody else to a sleeper', () => {
   it('leads out to them, and never to a bed', async () => {
-    const t = await (await Tiny.start(world, { horizon: ['services', 'needs'] })).follow('heifer');
+    const t = await await Tiny.start(world, { horizon: ['services', 'needs'], follow: 'heifer' });
     expect(t.gold.map(a => a.label)).toEqual(['To the yard']);
   }, 30000);
 });

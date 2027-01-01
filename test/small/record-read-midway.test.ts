@@ -102,7 +102,7 @@ describe('a journey\'s legs in the record', () => {
       Passage bank "the bank" is path between lane and ford.
       Company party "You" of 1 at yard.
       Goal false.`, { horizon: [] }), s = t.session;
-    for (const id of ['go(t__gate,t__lane)', 'go(t__bank,t__ford)']) { await t.perform(id); }
+    await t.through('go(t__gate,t__lane)', 'go(t__bank,t__ford)');
     await s.command({ key: 'travel:t__yard' });
     const kept = t.campaign.history;
     expect(kept.map(e => JourneyLeg.is(e))).toEqual([false, false, false, true]);

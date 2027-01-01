@@ -27,8 +27,7 @@ const lenses: Lens[] = ['things', 'people', 'places', 'time'];
 
 describe('the attention lenses', () => {
   it('give each lens its acts from the scene\'s own, the promoted at most four, gold only on the aim\'s next step', async () => {
-    const t = await Tiny.start(inn);
-    t.follow('work');
+    const t = await Tiny.start(inn, { follow: 'work' });
     const g = t.glance, scene = Attending.place(SceneModel.build(t.screen));
     // The authoritative acts: every choice the scene draws (openers and what is in them), and every legal command.
     const ids = new Set([...scene.subjects.flatMap(x => Attending.all(x.choices)), ...Attending.all([...scene.near,

@@ -26,7 +26,7 @@ const gatehouse = `
   Goal false.`;
 describe('an act whose own work the world has undone', () => {
   it('is the aim\'s step once more, and no third time', async () => {
-    const t = (await Tiny.start(gatehouse, { horizon: ['services', 'needs', 'probing'] })).follow('bury');
+    const t = await Tiny.start(gatehouse, { horizon: ['services', 'needs', 'probing'], follow: 'bury' });
     const gold = () => t.gold.map(a => a.label);
     await t.play('To the leads');
     expect(gold()).toEqual(['Look at the river rail']);

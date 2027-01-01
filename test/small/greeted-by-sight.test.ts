@@ -37,7 +37,7 @@ describe('a line that supposes work', () => {
     Person naivara "Naivara" at green { Role "a charcoal-burner". Ancestry human. Peaceable. }
     Initially Set hire(naivara) to 6.`;
   it('is said of nobody below ground or looking for work, but of whoever keeps a house there, or works above', async () => {
-    const t = await Tiny.start(world(below), { horizon: ['station', 'dominion', 'bonds', 'people'] });
+    const t = await Tiny.start(world(below), { horizon: ['station', 'dominion', 'bonds', 'people'], unread: true });
     await t.play('>t__hole');
     const idle = (who: string) => VoiceContext.of(t.campaign, { kind: 'address', actor: `t__${who}` } as never, new Set()).idle;
     expect(['edwy', 'cook'].map(idle)).toEqual(['yes', undefined]);

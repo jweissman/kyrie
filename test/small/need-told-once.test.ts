@@ -26,7 +26,7 @@ const barrow = `
   Goal false.`;
 describe('why the gold stops', () => {
   it('is told once in a site, however many of its rooms are gone through, and again on coming in to it', async () => {
-    const t = (await Tiny.start(barrow, { horizon: ['needs', 'inhabitants', 'conflict'] })).follow('delve');
+    const t = await Tiny.start(barrow, { horizon: ['needs', 'inhabitants', 'conflict'], follow: 'delve' });
     const told: number[] = [], led: number[] = [], past = /What is left of the barrow lies past more/;
     for (const to of ['track,t__mouth', 'stair,t__hall', 'arch,t__cell', 'arch,t__hall', 'arch,t__cell', 'arch,t__hall',
       'stair,t__mouth', 'track,t__yard', 'track,t__mouth', 'stair,t__hall']) {

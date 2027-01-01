@@ -30,7 +30,7 @@ const works = `
   Goal carries(party, pin).`;
 const rooms = ['level', 'bottom', 'hall', 'long'];
 const inside = async (to: string) => {
-  const t = (await Tiny.start(works, { horizon: ['probing', 'belongings'] })).follow('gone');
+  const t = await Tiny.start(works, { horizon: ['probing', 'belongings'], follow: 'gone' });
   for (const go of ['rungs,t__level', 'round,t__bottom', 'round2,t__hall', 'on,t__long'].slice(0, rooms.indexOf(to) + 1)) {
     await t.perform(`go(t__${go})`);
   }

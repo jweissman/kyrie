@@ -26,7 +26,7 @@ describe('a script\'s friction at Fendley', () => {
     const kyr = lowered(event, '*The stone is gone.* (learn stone_gone)');
     expect(kyr).toContain('teaches stone_gone {');
     expect(kyr).not.toContain('Assert knows(party');
-    const t = await Tiny.start(kyr, { horizon: ['inhabitants', 'probing'] });
+    const t = await Tiny.start(kyr, { horizon: ['inhabitants', 'probing'], unread: true });
     await t.play('Wait a while');
     expect(t.world.test(ModuleWriter.call('knows', 'party', 'fendley__stone_gone'))).toBe(true);
     expect(refused(event, '*Gone.* (learn stone_gone) (learn mara_gone)')).toContain('an EVENT teaches one fact');

@@ -71,7 +71,7 @@ describe('the ways on from a room of a site', () => {
   // the four (WaysRow, OR-13284), and turns to no page.
   it('are named by a row that asks which way, among those already taken', async () => {
     const t = await Page.in(4, mine(4).replace(/^ *Thing rope.*$/m, ''));
-    for (const way of [0, 1]) { for (const to of [`way${way}`, 'hall']) { await t.perform(`go(t__to${way},t__${to})`); } }
+    for (const way of [0, 1]) { await t.through(...[`way${way}`, 'hall'].map(to => `go(t__to${way},t__${to})`)); }
     const more = Page.of(t).rows.find(r => r.id === OnwardRows.id)!;
     expect([t.glance.onward, more.command]).toEqual([['exit:t__way2', 'exit:t__way3'], `focus:ask:${OnwardRows.id}`]);
     expect(more.note).toContain('ore bin');
@@ -118,9 +118,9 @@ describe('the ways on from a room of a site', () => {
     const t = await Page.in(1, walled.replace('Thing pail',
       `Observe hall_scene at hall when true "The hall runs back into the hill. Pit props lean along one side.".
   Thing pail`));
-    for (const c of ['change_thing(t__wall_break)', 'go(t__to0,t__way0)', 'go(t__to0,t__hall)']) { await t.perform(c); }
+    await t.through('change_thing(t__wall_break)', 'go(t__to0,t__way0)', 'go(t__to0,t__hall)');
     expect(t.glance.changed).toEqual(['The wall lies in pieces, and the stair is open.']);
-    for (const c of ['go(t__to0,t__way0)', 'go(t__to0,t__hall)']) { await t.perform(c); }
+    await t.through('go(t__to0,t__way0)', 'go(t__to0,t__hall)');
     expect(t.glance.changed).toEqual([]);
   });
   // A way into an adventure only heard of is none of them: it comes after the place's own, and fills none of the four

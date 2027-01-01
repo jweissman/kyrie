@@ -62,7 +62,7 @@ describe('an aim wholly past the edge of the hex', () => {
   Objective tell when looked(green) toward osk "Tell Osk, out at the mound, that it shuts.".
   Goal false.`);
   const wound = async (earned: boolean) => {
-    const t = (await Tiny.start(story, { chart, horizon: ['belongings', 'care'], earned })).follow('shut');
+    const t = await Tiny.start(story, { chart, horizon: ['belongings', 'care'], earned, follow: 'shut', unread: true });
     await t.play('Wind the gate shut');
     return Undertakings.followed(t.campaign)?.id;
   };

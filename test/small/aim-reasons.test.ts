@@ -37,7 +37,7 @@ const town = `
     On success { Increase wages(actor) by 2. } }
   Objective living when wages(party) < 20 toward shop "Earn your living: hire on at the store, or split wood at the inn.".
   Goal false.`;
-const living = async () => (await Tiny.start(town, { horizon: ['services', 'needs'] })).follow('living');
+const living = async () => await Tiny.start(town, { horizon: ['services', 'needs'], follow: 'living' });
 describe('work to be had at certain hours', () => {
   it('leads to the store by day, and after dark to the wood at the house, from the green and from the store', async () => {
     const t = await living();
@@ -82,7 +82,7 @@ describe('an aim whose place is known, and nothing here leads there', () => {
   const walked = async (more?: string, last: string[] = [], place = 'the sea-bank') => {
     const t = await Tiny.start(bank(more).replace('the sea-bank', place), { horizon: ['services', 'probing'] });
     const steps = ['go(t__out,t__lane)', 'go(t__down,t__bank)', 'go(t__down,t__lane)', ...last, 'go(t__out,t__green)'];
-    for (const step of steps) { await t.perform(step); }
+    await t.through(...steps);
     return t;
   };
   const said = (t: Tiny) => AimAside.frontier(t.campaign, 't__green', { aim: 't__see', source: 'toward', next: ['t__bank'] }, false);
@@ -125,7 +125,7 @@ const woods = (hidden = '', aim = 'Objective aim when not been(party, back) towa
   ${aim}
   Goal false.`;
 const goes = async (kyr: string, most = 8) => {
-  const t = (await Tiny.start(kyr, { horizon: ['probing'] })).follow('aim'), out: string[] = [];
+  const t = await Tiny.start(kyr, { horizon: ['probing'], follow: 'aim' }), out: string[] = [];
   while (out.length < most && t.gold[0]?.command && /^go\(/.test(t.gold[0].command)) {
     expect(breach(t)).toBeUndefined();
     await t.perform(t.gold[0].command);
@@ -152,7 +152,7 @@ describe('an aim in a place no known way comes to', () => {
     Passage round "the lane" is path between lane and green. ${more}
     Company party`);
   const dropped = async (more?: string) => {
-    const t = await Tiny.start(cellar(more), { horizon: ['probing'] });
+    const t = await Tiny.start(cellar(more), { horizon: ['probing'], unread: true });
     await t.perform('go(t__chute,t__cellar)');
     return gold(t.follow('aim'));
   };
@@ -181,7 +181,7 @@ describe('an aim that ends on a day', () => {
     Objective aim when not called(party) "Keep 100 coin for your house's creditor.".
     Goal false.`;
   it('says the day, and the coin it wants then', async () => {
-    const said = async (coin: number) => (await Tiny.start(debt(coin), { horizon: ['belongings'] })).follow('aim').glance.need;
+    const said = async (coin: number) => (await Tiny.start(debt(coin), { horizon: ['belongings'], follow: 'aim' })).glance.need;
     expect(await said(100)).toContain('Your aim waits for its day, in 4 days. You have the 100 coin it wants.');
     expect(await said(40)).toContain('Your aim wants 100 coin in 4 days. You have 40.');
   }, 30000);
@@ -189,13 +189,13 @@ describe('an aim that ends on a day', () => {
 
 // A thing to be mended before a day is no wait for that day: the sea-gate of Iscoed, before the spring tide.
 it('says no day to wait for where something else would end the aim', async () => {
-  const t = (await Tiny.start(`Place yard "the yard" is room outdoors. Place gate "the sea-gate" is room outdoors.
+  const t = await Tiny.start(`Place yard "the yard" is room outdoors. Place gate "the sea-gate" is room outdoors.
     Company party "You" of 1 at yard. Relation mended(group). Relation flooded(group).
     Action mend(actor: group, site: place) "Mend the gate" {
       Requires able(actor) and at(actor, site) and at(actor, gate). On success { Assert mended(actor). } }
     Rule floods when watch(clock) >= 864 and not flooded(party) { Assert flooded(party). }
     Objective aim when not mended(party) and not flooded(party) "Mend the sea-gate before the spring tide.".
-    Goal false.`, { horizon: ['belongings'] })).follow('aim');
+    Goal false.`, { horizon: ['belongings'], follow: 'aim' });
   expect(t.glance.need ?? []).not.toContainEqual(expect.stringMatching(/its day/));
 }, 30000);
 
@@ -217,8 +217,8 @@ describe('an aim in a site whose way on is held', () => {
     Relation found(group). Objective aim when not found(party) "Find what is lost in {hold}.".
     Goal false.`;
   it('says so, in the room before them and in a dead end', async () => {
-    const t = (await Tiny.start(hold, { horizon: ['inhabitants', 'canon'],
-      party: [{ name: 'Odile', raceId: 'human', classId: 'warrior' }] })).follow('aim');
+    const t = await Tiny.start(hold, { horizon: ['inhabitants', 'canon'],
+      party: [{ name: 'Odile', raceId: 'human', classId: 'warrior' }], follow: 'aim', unread: true });
     await t.play('>t__hall', '>t__recess');
     expect(t.glance.need).toContain(SiteRest.past('the old hold', { alone: true }));
     await t.play('>t__hall');
@@ -230,7 +230,7 @@ describe('an aim in a site whose way on is held', () => {
 // The contract that holds each class wherever it is walked (GoldRounds: the twenty lives).
 describe('the gold\'s contract, of reasons', () => {
   it('is broken by the generic line where the aim names a place, and by gold into a place that denies the aim', async () => {
-    const t = (await Tiny.start(woods(), { horizon: ['probing'] })).follow('aim'), g = t.glance;
+    const t = await Tiny.start(woods(), { horizon: ['probing'], follow: 'aim' }), g = t.glance;
     const plain = g.acts.map(a => ({ ...a, continues: undefined }));
     const said = (x: string) => ({ ...g, acts: plain, need: [x], continuance: { kind: 'frontier' as const, said: x } });
     expect(GoldBreach.of(t.campaign, said(AimAside.unfound), t.screen)).toMatch(/names t__back/);

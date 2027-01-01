@@ -58,7 +58,7 @@ const race = `
 describe('undoing what was just done', () => {
   const frame = (t: Tiny) => MenuTree.framed({ screen: t.screen, leaf: t.leaf } as unknown as Frame, t.session.focus);
   it('is drawn spent, and neither led nor lit', async () => {
-    const t = await Tiny.start(race, { horizon: ['probing'] });
+    const t = await Tiny.start(race, { horizon: ['probing'], unread: true });
     await t.play('Swing the sluice-gate up');
     expect(t.glance.acts.map(a => a.label)).toEqual(['To the bank']);
     expect(t.glance.spent).toContain('change_thing(t__gate_lower)');

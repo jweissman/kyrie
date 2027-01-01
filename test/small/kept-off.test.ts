@@ -34,9 +34,9 @@ const other = `Person jory "Jory" at inn { Role "an old miner". Ancestry human. 
     On discuss { Assert asked(actor). } }
   Objective ask when not asked(party) toward jory "Ask Jory about the mill.".`;
 const turned = async (more?: string) => {
-  const t = (await Tiny.start(upland(more), { party: [{ name: 'Moll', raceId: 'human', classId: 'cleric' }],
-    horizon: ['services', 'needs', 'inhabitants', 'care', 'probing', 'belongings'] })).follow('find');
-  for (const s of ['climb,t__track', 'scrub_path,t__scrub', 'scrub_path,t__track']) { await t.perform(`go(t__${s})`); }
+  const t = await Tiny.start(upland(more), { party: [{ name: 'Moll', raceId: 'human', classId: 'cleric' }],
+    horizon: ['services', 'needs', 'inhabitants', 'care', 'probing', 'belongings'], follow: 'find', unread: true });
+  await t.through(...['climb,t__track', 'scrub_path,t__scrub', 'scrub_path,t__track'].map(s => `go(t__${s})`));
   return t;
 };
 const kept = 'The heather scrub: the owlbear is there, and beyond you as you are; more hands, or more seasoning, first.';
@@ -79,7 +79,7 @@ describe('warned off the one way on it knows', () => {
     const t = await turned(other);
     t.campaign.commitWorld(t.world.apply([{ kind: 'assert', call: ModuleWriter.call('tolerates', 't__owlbear', 'party') }]));
     t.campaign.refreshProjection(); t.look();
-    for (const s of ['climb,t__green', 'climb,t__track']) { await t.perform(`go(t__${s})`); }
+    await t.through(...['climb,t__green', 'climb,t__track'].map(s => `go(t__${s})`));
     expect(t.gold.map(a => a.label)).toEqual(['To the heather scrub']);
     await t.play('To the heather scrub');
     expect(t.gold.map(a => a.label)).toEqual(['To the rim of the Swallow']);

@@ -118,9 +118,9 @@ describe('gold on through a site\'s rooms been to', () => {
   // (OR-11714).
   it('leads back in to none of it past what could end the company, the pages on the way looked at or not', async () => {
     const out = async (looked: boolean) => {
-      const t = (await Tiny.start(hold().replace('  Company party', `
+      const t = await Tiny.start(hold().replace('  Company party', `
   Person bears "the bears" at hall { Role "bears". Species bear. Numbers 3. Temperament territorial. Lair hall. }
-  Company party`), { horizon: ['probing', 'inhabitants'] })).follow('jar');
+  Company party`), { horizon: ['probing', 'inhabitants'], follow: 'jar' });
       const steps = ['To the hall', 'To the door of the hold', 'Out to the moor'];
       if (!looked) { return golden(await t.play(...steps)); }
       for (const step of steps) { await t.play(step); }
@@ -183,7 +183,7 @@ describe('gold on through a site\'s rooms been to', () => {
       { name: 'Car', raceId: 'human', classId: 'warrior' }] });
     await t.follow('jar').play('To the hall', 'To the passage', 'To the store', 'To the passage', 'To the hall', 'To a spy-crack', 'To the hall');
     const round = beyond ? ['cleft,t__crack', 'chute,t__pit', 'chute,t__crack', 'cleft,t__hall'] : [];
-    for (const to of [...round, 'way_in,t__door', 'way_in,t__hall']) { await t.perform(`go(t__${to})`); }
+    await t.through(...[...round, 'way_in,t__door', 'way_in,t__hall'].map(to => `go(t__${to})`));
     expect(t.where()).toBe('t__hall');
     expect(golden(t)).toEqual([]);
     expect(t.glance.continuance?.said).toBe('Your aim\'s way on is down to the den, at a risk.');
@@ -329,7 +329,7 @@ describe('gold back from what is beyond the company', () => {
   Person bears "the bears" at hall { Role "bears". Species ${who}. Temperament wary. Lair hall. }
   Person hob "Hob" at moor { Role "a hired hand". Ancestry human. Calling warrior. Peaceable. Pronouns he. }
   Initially Assert willing(hob, party). Initially Set hire(hob) to 0. ${peace}
-  Company party`), { horizon: ['probing', 'inhabitants', 'services'] })).follow('jar')
+  Company party`), { horizon: ['probing', 'inhabitants', 'services'], follow: 'jar', unread: true }))
       .play('Into the hold', ...ways);
     const asked = 'Your aim\'s fight is beyond you alone: ask Hob, at the moor, to go with you.';
     for (const ways of [[], ['To the hall']]) {

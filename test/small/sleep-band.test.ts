@@ -99,7 +99,7 @@ describe('Sleep cast over a band outside a fight', () => {
     expect(t.campaign.events.at(-1)!.combat.filter(e => e.type === 'save').length).toBe(3);
   });
   it('wears off as the world\'s clock runs, and those who wake come at the company', async () => {
-    const t = await Tiny.start(run('rats'), { party: [enchanter], seed: 'lull' });
+    const t = await Tiny.start(run('rats'), { party: [enchanter], seed: 'lull', unread: true });
     await t.play('Cast Sleep over the rats');
     expect(fell(t)).toBe(false);
     // At Ysabel's fifth level, the SRD's minute a level is fifty rounds and therefore fifty watches outside a fight
@@ -111,7 +111,7 @@ describe('Sleep cast over a band outside a fight', () => {
     expect(fell(t)).toBe(true);
   });
   it('lays none of the dead asleep, and they come at the company at once', async () => {
-    const t = await Tiny.start(run('dead'), { party: [enchanter] });
+    const t = await Tiny.start(run('dead'), { party: [enchanter], unread: true });
     await t.play('Cast Sleep over the barrow dead');
     const told = t.campaign.events.flatMap(e => e.combat), cast = told.findIndex(e => e.type === 'action');
     expect(told.slice(cast, cast + 4).filter(e => e.type === 'save' && e.immune).length).toBe(3);

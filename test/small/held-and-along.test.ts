@@ -24,7 +24,7 @@ const said = (table: string, when: string) => Voice.table(table)!.lines.filter(l
 const oneOf = (page: string, lines: string[]) => lines.some(l => new RegExp(l.replace(/\?/g, '\\?')).test(page));
 describe('who is held, and who goes along', () => {
   it('has the lame spoken to where they lie, and one going with you say no goodbye', async () => {
-    const t = await Tiny.start(world, { pages: true, horizon: ['inhabitants'] });
+    const t = await Tiny.start(world, { pages: true, horizon: ['inhabitants'], unread: true });
     await t.play('Talk to Gilbert');
     expect(oneOf(t.journey.page, said('address', 'lame'))).toBe(true);
     // The words his author gave him for a goodbye are said where he is left (OR-13285), and not as he comes along.

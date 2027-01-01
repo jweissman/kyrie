@@ -27,7 +27,7 @@ const winze = `
   Goal false.`;
 const at = async (place = winze) => {
   const t = await Tiny.start(place, { party: [{ name: 'Hild', raceId: 'human', classId: 'warrior' }], pages: true,
-    horizon: ['belongings', 'probing'] });
+    horizon: ['belongings', 'probing'], unread: true });
   await t.play('To the winze head');
   const framed = MenuTree.framed({ screen: t.screen, leaf: t.leaf } as unknown as Frame);
   const page = (n: number) => MenuTree.question(framed, { kind: 'place', page: n }).place!;

@@ -30,7 +30,7 @@ const town = (leads: string) => `
   Company party "You" of 1 at green.
   Goal paid(party).`;
 const start = async (leads: string) =>
-  (await Tiny.start(town(leads), { horizon: ['inhabitants', 'probing', 'belongings'] })).follow('levy');
+  await Tiny.start(town(leads), { horizon: ['inhabitants', 'probing', 'belongings'], follow: 'levy' });
 const gold = (t: Tiny) => t.gold.map(a => a.exit ?? a.command);
 describe('an aim toward someone who is to be handed a thing', () => {
   it('leads to where the thing is said to lie, and back with it in hand', async () => {

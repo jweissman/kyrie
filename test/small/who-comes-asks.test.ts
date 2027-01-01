@@ -47,7 +47,7 @@ describe('whoever comes with a question', () => {
     expect(t.journey.holds('asks', 't__hob', 'party')).toBe(false);
   });
   it('says nothing first to a company that comes to them', async () => {
-    const t = await Tiny.start(mill, { horizon: ['people'] });
+    const t = await Tiny.start(mill, { horizon: ['people'], unread: true });
     await t.play('To the yard');
     expect(t.session.focus.kind).toBe('place');
     expect(t.journey.holds('asks', 't__hob', 'party')).toBe(false);
@@ -90,7 +90,7 @@ const wall = `
   Goal false.`;
 describe('one of the company who waits for an answer', () => {
   it('says again what they asked, as they are turned to', async () => {
-    const t = await Tiny.start(wall, { horizon: ['bonds', 'conflict', 'inhabitants', 'belongings', 'care', 'probing'] });
+    const t = await Tiny.start(wall, { horizon: ['bonds', 'conflict', 'inhabitants', 'belongings', 'care', 'probing'], unread: true });
     await t.play('To the bone-house', 'To the porch', 'Wait an hour');
     await Played.perform(t.session, 'focus:talk:t__hob');
     asked(t);

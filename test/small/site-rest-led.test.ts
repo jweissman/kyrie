@@ -25,8 +25,8 @@ const works = `
   Goal at(party, pit).`;
 const down = ['steps,t__stair', 'gallery,t__hall', 'arch,t__store', 'door,t__cell'];
 const led = async (world: string) => {
-  const t = await Tiny.start(world, { horizon: ['inhabitants', 'probing', 'belongings'] });
-  for (const s of down) { await t.perform(`go(t__${s})`); }
+  const t = await Tiny.start(world, { horizon: ['inhabitants', 'probing', 'belongings'], unread: true });
+  await t.through(...down.map(s => `go(t__${s})`));
   return t.follow('bottom');
 };
 describe('the rest of a site', () => {
@@ -86,8 +86,8 @@ describe('the rest of a site', () => {
   Company party "You" of 1 at yard.
   Goal found(party).`;
   const at = async (steps: string[], kyr = rods) => {
-    const t = (await Tiny.start(kyr, { horizon: ['inhabitants', 'probing', 'belongings'] })).follow('bring');
-    for (const s of steps) { await t.perform(`go(t__${s})`); }
+    const t = await Tiny.start(kyr, { horizon: ['inhabitants', 'probing', 'belongings'], follow: 'bring', unread: true });
+    await t.through(...steps.map(s => `go(t__${s})`));
     return t;
   };
   const below = ['way_in,t__ring', 'steps,t__stair', 'arch,t__gallery', 'crack,t__lobby'];
@@ -106,7 +106,7 @@ describe('the rest of a site', () => {
   });
   it('is told to be past that lock, from every room of it, once nothing else of it is left', async () => {
     const t = await at(all);
-    for (const act of ['push(t__lock)', 'listen(t__lock)']) { await t.perform(act); }
+    await t.through('push(t__lock)', 'listen(t__lock)');
     const said = [[t.gold.map(a => a.label), t.glance.continuance?.said]];
     for (const s of ['crack,t__gallery', 'arch,t__stair', 'steps,t__ring']) {
       await t.perform(`go(t__${s})`);
@@ -121,7 +121,7 @@ describe('the rest of a site', () => {
     const t = await at(all, rods.replace('Company party', `Observe song at stair when been(party, lobby)
     "Someone has scratched a counting rhyme here: twelve names in a ring." teaches names.
   Company party`));
-    for (const act of ['push(t__lock)', 'listen(t__lock)', 'go(t__crack,t__gallery)']) { await t.perform(act); }
+    await t.through('push(t__lock)', 'listen(t__lock)', 'go(t__crack,t__gallery)');
     expect(t.gold).toEqual([]);
     await t.perform('go(t__arch,t__stair)');
     expect(t.gold.map(a => a.label)).toEqual(['To the lobby']);
@@ -200,8 +200,7 @@ describe('a site no company like this one has business in', () => {
       Passage lane "the lane" is path between green and rise. Passage path "the path" is path between rise and court.
       Passage stone "the great stone" is path between court and gallery.
       Relation crowned(group). Objective king when not crowned(party) toward howe "Find the king.".
-      Company party "You" of 1 at green. Goal false.`, { horizon: ['conflict', 'inhabitants', 'probing', 'belongings'] });
-    t.follow('king');
+      Company party "You" of 1 at green. Goal false.`, { horizon: ['conflict', 'inhabitants', 'probing', 'belongings'], follow: 'king' });
     const read: unknown[] = [];
     for (const s of ['lane,t__rise', 'path,t__court', 'path,t__rise']) {
       await t.perform(`go(t__${s})`);
@@ -239,8 +238,8 @@ describe('the rest of a site past what bars it', () => {
   Company party "You" of 1 at yard.
   Goal at(party, sump).`;
   it('is led to by what bars the way on to it, where the company can work that', async () => {
-    const t = (await Tiny.start(cage, { horizon: ['inhabitants', 'probing', 'belongings'] })).follow('bottom');
-    for (const s of ['steps,t__head', 'arch,t__top', 'arch,t__head']) { await t.perform(`go(t__${s})`); }
+    const t = await Tiny.start(cage, { horizon: ['inhabitants', 'probing', 'belongings'], follow: 'bottom', unread: true });
+    await t.through(...['steps,t__head', 'arch,t__top', 'arch,t__head'].map(s => `go(t__${s})`));
     expect([t.glance.lead?.source, t.glance.lead?.next, t.gold.map(a => a.label)])
       .toEqual(['barred', ['t__wheel'], ['Work the seized wheel free']]);
   });

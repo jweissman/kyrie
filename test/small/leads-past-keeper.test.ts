@@ -27,11 +27,11 @@ const party = [{ name: 'Ilse', raceId: 'elf' as const, classId: 'mage' as const 
 const leads = (t: Tiny) => t.glance.acts.filter(a => a.why === 'leads').map(a => a.label);
 describe('a lead on to the unseen', () => {
   it('leads on toward the chamber past an empty well', async () => {
-    const t = await (await (await Tiny.start(gate(''), { party, horizon: ['inhabitants'] })).perform('go(t__rungs,t__gatehouse)')).perform('go(t__gatedoor,t__bank)');
+    const t = await (await (await Tiny.start(gate(''), { party, horizon: ['inhabitants'], unread: true })).perform('go(t__rungs,t__gatehouse)')).perform('go(t__gatedoor,t__bank)');
     expect(leads(t)).toEqual(['To the gate-well']);
   });
   it('never past the well whose conger the company reckons beyond it', async () => {
-    const t = await (await (await Tiny.start(gate(conger), { party, horizon: ['inhabitants'] })).perform('go(t__rungs,t__gatehouse)')).perform('go(t__gatedoor,t__bank)');
+    const t = await (await (await Tiny.start(gate(conger), { party, horizon: ['inhabitants'], unread: true })).perform('go(t__rungs,t__gatehouse)')).perform('go(t__gatedoor,t__bank)');
     expect(leads(t)).toEqual([]);
   });
 });

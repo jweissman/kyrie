@@ -19,7 +19,7 @@ const porch = `
   Goal false.`;
 describe('who says the words after an act, carried by its transition', () => {
   it('credits a price to its speaker in the exchange and the remembered answer', async () => {
-    const t = await Tiny.start(porch, { horizon: [] });
+    const t = await Tiny.start(porch, { horizon: [], unread: true });
     await t.perform('t__fee(party,t__porch)');
     t.session.owe(t.leaf.exchange);
     for (const lines of [t.leaf.exchange!.lines, t.session.said(t.campaign.history.length - 1)!]) {
@@ -27,7 +27,7 @@ describe('who says the words after an act, carried by its transition', () => {
     }
   });
   it('keeps a silent gesture separate and credits the next answer without a name in its prose', async () => {
-    const t = await Tiny.start(porch, { horizon: [] });
+    const t = await Tiny.start(porch, { horizon: [], unread: true });
     await t.perform('t__nod(party,t__porch)');
     expect(t.leaf.exchange?.lines.find(l => l.text.includes('with a nod'))?.kind).toBe('telling');
     await t.perform('t__gate(party,t__porch)');

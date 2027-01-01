@@ -71,7 +71,7 @@ describe('reworded, the game the same', () => {
       Goal false.`;
     const waited = async (rules: string) => {
       const base = new OverlayBundleSource(NodeBundleSource.shared, { 'data/rules/core.kyr': rules });
-      const t = await Tiny.start(kyr, { horizon: [], base });
+      const t = await Tiny.start(kyr, { horizon: [], base, unread: true });
       await t.play('==+24');
       return t.journey.taken.map(x => [x.command, !!x.untold]);
     };
@@ -187,7 +187,7 @@ describe('installed, the game the same whatever it is called', () => {
       Action shout(actor: group) "Shout" { Requires able(actor) and company(actor). Time 0.
         On success { Assert shouted(actor). Assert assails(king, actor). } }
       Rule echo when shouted(?c) and not echoed(?c) says "The king comes at you!" { Assert echoed(?c). }
-      Goal false.`, { horizon: ['inhabitants'], party: [{ name: 'Ama', raceId: 'human', classId: 'warrior' }] });
+      Goal false.`, { horizon: ['inhabitants'], party: [{ name: 'Ama', raceId: 'human', classId: 'warrior' }], unread: true });
     await t.perform('t__shout(party)');
     const event = t.campaign.history.at(-1)!;
     expect(event.prelude?.response).toContain('The king comes at you!');

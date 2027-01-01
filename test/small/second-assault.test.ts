@@ -33,7 +33,7 @@ const king = 'The fight is won without a wound: the barrow-king has fallen.';
 const dead = 'The fight is won without a wound: the barrow-thane has fallen.';
 const warned = async (thane?: number) => {
   const t = await Tiny.start(howe(thane), { horizon: ['inhabitants', 'belongings'],
-    party: [{ name: 'Ama', raceId: 'human', classId: 'warrior' }] });
+    party: [{ name: 'Ama', raceId: 'human', classId: 'warrior' }], unread: true });
   await t.perform('light_item(t__party_1__torch)');
   await t.perform('go(t__high,t__throne)');
   expect(t.world.related('warned').map(r => r.args[0])).toEqual(['t__king', 't__thane']);

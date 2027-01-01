@@ -32,7 +32,7 @@ describe('an errand for what opens the way', () => {
   Company party "You" of 1 at store.
   Goal been(party, heart).`;
   const begun = async (kyr: string) =>
-    (await Tiny.start(kyr, { horizon: ['inhabitants', 'probing', 'belongings', 'services'] })).follow('her');
+    await Tiny.start(kyr, { horizon: ['inhabitants', 'probing', 'belongings', 'services'], follow: 'her' });
   const inside = ['Into the old halls', 'To the gallery', 'To the stair head'];
   const gold = (t: Tiny) => t.gold.map(a => a.label);
 

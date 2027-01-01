@@ -94,8 +94,8 @@ const howe = `
   Goal false.`;
 describe('a site gone into only out of another', () => {
   it('is in that one\'s hex, and no journey is offered to it that goes nowhere', async () => {
-    const t = (await Tiny.start(howe, { horizon: ['belongings', 'care'], earned: true, chart: { ...chart,
-      places: { t0: 0, t1: 1, wild: 0, crag: 1 } } })).follow('king');
+    const t = await Tiny.start(howe, { horizon: ['belongings', 'care'], earned: true, chart: { ...chart,
+      places: { t0: 0, t1: 1, wild: 0, crag: 1 } }, follow: 'king' });
     expect(t.screen.destinations).toEqual([]);
     expect(t.gold.map(a => a.command)).toEqual(['go(t__steep,t__lookout)']);
   });

@@ -19,7 +19,7 @@ const yard = `Place yard "the yard" is room outdoors. Company party "You" of 1 a
 
 describe('the same act twice by a hand, back to back', () => {
   it('is refused within the window, unless meant; another act, or after the window, is taken', async () => {
-    const t = await Tiny.start(yard, { horizon: [] });
+    const t = await Tiny.start(yard, { horizon: [], unread: true });
     await t.play('Pat the dog');
     const pat = t.session.transcript.steps.at(-1)!.command;
     await t.play('Whistle for the dog');
@@ -36,7 +36,7 @@ describe('the same act twice by a hand, back to back', () => {
   // rest pressed again had only armed its hold, the page left standing as it was, read as the rest told again. A
   // command of the focus between is a command between: the act before it is no longer held to repeat, nor refused.
   it('holds no act to repeat across a command of the focus between', async () => {
-    const t = await Tiny.start(yard, { horizon: [] });
+    const t = await Tiny.start(yard, { horizon: [], unread: true });
     await t.play('Pat the dog');
     const pat = t.session.transcript.steps.at(-1)!.command;
     expect(t.session.repeats.again(c => c === pat)).toBe(pat);

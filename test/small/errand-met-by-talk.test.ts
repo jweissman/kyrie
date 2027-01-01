@@ -25,8 +25,7 @@ describe('an errand to somebody in the country round', () => {
       Person magot "Magot" at pound { Role "a pinder with a book of fines". Ancestry human. Peaceable. Pronouns she. }
       Topic magot_life with magot "Ask Magot about the pinfold" when true once { Says "'Whatever strays comes to me,' says Magot.". }
       ${said('pinder', 0, { e: 'magot', pinfold: 'pound', heath: 'the Heath', name: 'Magot' })}
-      Initially Assert established(magot_told). Initially Assert knows(party, magot_told).`, { horizon: ['bonds', 'inhabitants'] });
-    t.follow('magot_go');
+      Initially Assert established(magot_told). Initially Assert knows(party, magot_told).`, { horizon: ['bonds', 'inhabitants'], follow: 'magot_go', unread: true });
     await t.play('To the pinfold');
     expect(t.screen.aims?.find(a => a.followed)?.id).toBe('t__magot_go');
     expect(t.gold.map(a => a.label)).toEqual(['Talk to Magot']);

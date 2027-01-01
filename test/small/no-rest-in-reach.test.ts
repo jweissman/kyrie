@@ -32,8 +32,8 @@ const barrow = `
   Objective delve when not delved(party) toward hall "Go down into the barrow.".
   Goal false.`;
 const at = async (kyr: string) => {
-  const t = (await Tiny.start(kyr, { horizon: ['services', 'needs', 'inhabitants', 'conflict'],
-    party: [{ name: 'Tam', raceId: 'human', classId: 'warrior' }] })).follow('delve');
+  const t = await Tiny.start(kyr, { horizon: ['services', 'needs', 'inhabitants', 'conflict'],
+    party: [{ name: 'Tam', raceId: 'human', classId: 'warrior' }], follow: 'delve' });
   LevelEarned.by(t.campaign, 0);
   return t.look(true);
 };

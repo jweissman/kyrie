@@ -30,8 +30,7 @@ describe('the page made in passes', () => {
     expect(page.through([add('first'), add('second')], ['start'])).toEqual(['start', 'first', 'second']);
   });
   it('reads each part of the page once, whoever asks', async () => {
-    const t = await Tiny.start(green, { horizon: [] });
-    t.follow('on');
+    const t = await Tiny.start(green, { horizon: [], follow: 'on' });
     const page = new GlancePage(t.campaign, ScreenModel.build(t.campaign), undefined,
       { kept: [], known: false, changed: [] });
     expect(page.reading).toBe(page.reading);

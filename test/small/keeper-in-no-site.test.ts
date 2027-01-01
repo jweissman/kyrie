@@ -27,8 +27,7 @@ const gate = (keeper: string, toward: string) => `
 const party = [{ name: 'Ilse', raceId: 'elf' as const, classId: 'mage' as const }];
 describe('an aim whose room in no site a keeper met bars', () => {
   it('is set aside from anywhere, and the need says why', async () => {
-    const t = await Tiny.start(gate('conger', 'well'), { horizon: ['inhabitants'], party });
-    t.follow('pawl');
+    const t = await Tiny.start(gate('conger', 'well'), { horizon: ['inhabitants'], party, follow: 'pawl' });
     expect(t.gold).toEqual([]);
     expect(t.glance.continuance).toMatchObject({ kind: 'frontier', need: true,
       said: expect.stringMatching(/^Your aim waits: The gate-well: the conger in the gate-well is there/) });
@@ -48,8 +47,7 @@ describe('an aim whose room in no site a keeper met bars', () => {
     expect(t.gold.map(a => a.label)).toEqual(['To the gatehouse']);
   });
   it('is not set aside for a keeper it is itself about', async () => {
-    const t = await Tiny.start(gate('conger', 'conger'), { horizon: ['inhabitants'], party });
-    t.follow('pawl');
+    const t = await Tiny.start(gate('conger', 'conger'), { horizon: ['inhabitants'], party, follow: 'pawl' });
     expect(String((t.glance.continuance as { said?: string } | undefined)?.said ?? '')).not.toMatch(/^Your aim waits/);
   });
 });
@@ -70,7 +68,7 @@ const letter = `
   Company party "You" of 1 at road. Goal delivered(party).`;
 describe('an aim done in the room the company stands in', () => {
   it('waits on no band beside it there', async () => {
-    const t = (await Tiny.start(letter, { horizon: ['bonds', 'conflict', 'inhabitants', 'care'], party })).follow('carry');
+    const t = await Tiny.start(letter, { horizon: ['bonds', 'conflict', 'inhabitants', 'care'], party, follow: 'carry', unread: true });
     await t.play('To the old stones');
     expect(t.gold.map(a => a.label)).toEqual(['Talk to Levan']);
     expect(t.glance.continuance?.said ?? '').not.toMatch(/waits/);
@@ -86,8 +84,7 @@ const beside = gate('conger', 'well').replace('  Relation found(group).', `  Rel
 const taken = (t: Tiny) => t.glance.acts.filter(a => a.command?.startsWith('follow:')).map(a => a.command);
 describe('an aim that waits on what is beyond the company', () => {
   it('has another held that has a step now led to meanwhile, in gold, and is gone back to for none', async () => {
-    const t = await Tiny.start(beside, { horizon: ['inhabitants'], party });
-    t.follow('pawl');
+    const t = await Tiny.start(beside, { horizon: ['inhabitants'], party, follow: 'pawl' });
     // Why it waits is said still; the other is taken up by a decision, first, and the gold is on that (OR-11106: it had
     // stood there in no gold, and a led life went by it for forty moves), then on that one's own way.
     expect(t.glance.continuance).toMatchObject({ kind: 'gilded', witness: 'follow:t__nets',
@@ -111,8 +108,7 @@ describe('an aim that waits on what is beyond the company', () => {
     expect(t.glance.acts.filter(a => a.takes).map(a => [a.aim, a.choice])).toEqual([['t__nets', 'exit:t__weir']]);
   });
   it('is beside no other while its own step is to be taken', async () => {
-    const t = await Tiny.start(beside, { horizon: ['inhabitants'], party });
-    t.follow('nets');
+    const t = await Tiny.start(beside, { horizon: ['inhabitants'], party, follow: 'nets' });
     expect(taken(t)).toEqual([]);
   });
 });

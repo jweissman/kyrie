@@ -82,7 +82,7 @@ describe('a beast that holds its ground in the open', () => {
       Passage slope "the slope" is path between stones and lea.
       Company party "You" of 1 at stones.
       ${beast.join('\n')}
-      Goal false.`, { horizon: ['inhabitants'] });
+      Goal false.`, { horizon: ['inhabitants'], unread: true });
     await t.perform('go(t__slope,t__lea)');
     expect(t.world.one('temperament', 't__beast')).toBe('temper_territorial');
     expect(t.screen.warned?.id).toBe('t__beast');

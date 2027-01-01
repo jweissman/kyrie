@@ -30,7 +30,7 @@ const plant = shrine.replace(/ {4}Answer shut[^]*?otherwise "Nothing comes."\./,
     when true once { Says "'It is what it is,' says Anwen.". }`).join('\n') + '\n  Goal false.');
 describe('a question with more answers than a page has rows', () => {
   it('is four answers to a page, and none past them', async () => {
-    const t = await Tiny.start(shrine, { horizon: ['inhabitants', 'services'] });
+    const t = await Tiny.start(shrine, { horizon: ['inhabitants', 'services'], unread: true });
     await t.play('Ask Anwen what lies under the stones');
     const frame = MenuTree.framed({ screen: t.screen, leaf: t.leaf } as unknown as Frame);
     const page = (n: number) => MenuTree.question(frame, { kind: 'talk', with: 't__priest', page: n, trading: false })
@@ -39,7 +39,7 @@ describe('a question with more answers than a page has rows', () => {
       .toEqual(['Say a door, drawn shut', 'Say a sun, rising', 'Say an open hand', 'Think back to the carvings']);
   });
   it('leads the page, and the rest of what was said before it, with a row left for what else can be asked', async () => {
-    const t = await Tiny.start(plant, { horizon: ['inhabitants', 'services'] });
+    const t = await Tiny.start(plant, { horizon: ['inhabitants', 'services'], unread: true });
     await t.play('Ask Anwen what lies under the stones');
     const frame = MenuTree.framed({ screen: t.screen, leaf: t.leaf } as unknown as Frame);
     const page = (more: object) => MenuTree.question(frame, { kind: 'talk', with: 't__priest', page: 0, trading: false,
@@ -55,7 +55,7 @@ describe('a question with more answers than a page has rows', () => {
   it('puts no aim\'s gold out: the way on is beside them, in it, and the place\'s row for her bears her own alone', async () => {
     const aim = 'Place lane "the lane" is room outdoors. Passage door "the door" is door between shrine and lane.\n'
       + '  Objective out when not been(party, lane) toward lane "Go out to the lane.".\n  Goal false.';
-    const t = (await Tiny.start(plant.replace('Goal false.', aim), { horizon: ['inhabitants', 'services'] })).follow('out');
+    const t = await Tiny.start(plant.replace('Goal false.', aim), { horizon: ['inhabitants', 'services'], follow: 'out', unread: true });
     await t.play('Ask Anwen what lies under the stones');
     const frame = MenuTree.framed({ screen: t.screen, leaf: t.leaf } as unknown as Frame);
     const { rows, marks } = MenuTree.question(frame, { kind: 'talk', with: 't__priest', page: 0, trading: false }).talk!;

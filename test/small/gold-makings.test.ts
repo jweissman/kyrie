@@ -42,7 +42,7 @@ const pot = ({ aim = 'not served(party)', cook = 'grainIn(actor) > 0 and fishIn(
   Goal false.`;
 const sack = 'Item sack "a sack of barley" is barley at weir. ', fish = 'Item fish "a fresh trout" is trout at weir. ';
 const start = async (told: Told = {}) =>
-  (await Tiny.start(pot(told), { horizon: ['services', 'needs', 'probing', 'belongings'] })).follow('supper');
+  await Tiny.start(pot(told), { horizon: ['services', 'needs', 'probing', 'belongings'], follow: 'supper' });
 const take = (id: string) => `take_item(t__${id},t__member_party_1)`;
 const gold = (t: Tiny) => t.gold.map(a => a.label);
 const chain = (t: Tiny) => Processes.find(t.campaign, 't__supper')!.waitsOn.chain;
@@ -67,7 +67,7 @@ describe('an aim whose end is several acts away', () => {
   }, 30000);
   it('sends nobody for what is in hand already', async () => {
     const t = await start({ more: sack + fish });
-    for (const id of ['sack', 'fish']) { await t.perform(take(id)); }
+    await t.through(...['sack', 'fish'].map(id => take(id)));
     expect(await walked(t)).toEqual(whole.slice(2));
   }, 30000);
   it('goes back for what is wanted still, where the company saw it', async () => {

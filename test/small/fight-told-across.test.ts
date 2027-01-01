@@ -31,7 +31,7 @@ const howe = `
   Goal false.`;
 const fought = async () => {
   const t = await Tiny.start(howe, { horizon: ['inhabitants', 'belongings'],
-    party: [{ name: 'Ama', raceId: 'human', classId: 'warrior' }] });
+    party: [{ name: 'Ama', raceId: 'human', classId: 'warrior' }], unread: true });
   await t.perform('light_item(t__party_1__torch)');
   await t.perform('go(t__high,t__throne)');
   t.campaign.commitWorld(t.world.apply([{ kind: 'set', call: ModuleWriter.call('patience', 't__king'),

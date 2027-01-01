@@ -52,7 +52,7 @@ const party = `
 describe('a party of several kinds drawn out of a room', () => {
   it('comes whole, whoever stands beside it with it, and is met ready', async () => {
     const t = await Tiny.start(party, { horizon: ['inhabitants', 'canon'],
-      party: [{ name: 'Odile', raceId: 'human', classId: 'warrior' }] });
+      party: [{ name: 'Odile', raceId: 'human', classId: 'warrior' }], unread: true });
     await t.play('To the back-stone — draw out what is in there');
     expect(['man', 'rats', 'moths', 'eels', 'bats'].map(g => t.where(`t__${g}`)))
       .toEqual(['t__chamber', 't__chamber', 't__chamber', 't__back', 't__back']);

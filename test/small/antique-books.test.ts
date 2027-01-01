@@ -65,7 +65,7 @@ describe('antique books', () => {
   });
   it('requires familiarity before an untrained attempt, which keeps its readable route even on failure', async () => {
     const t = await Tiny.start(`${start}\n${book()}`, { horizon: ['fantasy', 'canon'], party: [
-      { name: 'Bran', raceId: 'human', classId: 'warrior', level: 1 }] });
+      { name: 'Bran', raceId: 'human', classId: 'warrior', level: 1 }], unread: true });
     await t.play('^Ask to borrow ', 'Take');
     expect(t.journey.matches('^Resolve the mathematical appendix')).toHaveLength(0);
     await t.play('^Read the itinerary ', '^Resolve the mathematical appendix ');

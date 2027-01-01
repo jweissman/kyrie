@@ -30,7 +30,7 @@ describe('the pack in the dark', () => {
     expect(pack(t)).toContain('A flask of lamp oil');
   });
   it('shows a torch lit, though lighting it spent it from the pack', async () => {
-    const t = await Tiny.start(cellar, { horizon: ['belongings', 'services'] });
+    const t = await Tiny.start(cellar, { horizon: ['belongings', 'services'], unread: true });
     await t.perform('go(t__stair,t__cellar)');
     const torch = t.screen.items.find(i => i.kind === 'torch')!;
     await t.perform(`light_item(${torch.id})`);

@@ -72,7 +72,7 @@ describe('an aim whose place opens only at its hour', () => {
       said: 'The way toward the isle is shut now. The sea is over the causeway.' });
   }, 30000);
   it('goes straight over while it is open', async () => {
-    const t = (await (await Tiny.start(shore.replace('TOWARD', 'isle'), { horizon: [] })).play('=5:00')).follow('cross');
+    const t = (await (await Tiny.start(shore.replace('TOWARD', 'isle'), { horizon: [], unread: true })).play('=5:00')).follow('cross');
     expect(await followed(t)).toEqual(['To the sands\' edge', 'To the isle']);
   }, 30000);
 });
@@ -97,7 +97,7 @@ const hearing = `
   Goal false.`;
 describe('an aim that waits for its day', () => {
   it('says how long, and leads to its place on the day and not before', async () => {
-    const t = (await Tiny.start(hearing, { horizon: [] })).follow('plead');
+    const t = await Tiny.start(hearing, { horizon: [], follow: 'plead' });
     expect(t.gold).toEqual([]);
     expect(t.glance.continuance).toEqual({ kind: 'frontier', said: 'Your aim waits for its day, in 2 days.', need: true });
     await t.play('=+300');
@@ -109,7 +109,7 @@ describe('an aim that waits for its day', () => {
   // aim's, and was dropped with it (OR-12375). It is a way like any other till it is taken, and then the time is waited
   // out.
   it('leads by its own place while that is new, plain, and with nothing else to do waits the time out', async () => {
-    const t = (await Tiny.start(hearing, { horizon: ['needs'] })).follow('plead');
+    const t = await Tiny.start(hearing, { horizon: ['needs'], follow: 'plead' });
     const rows = () => t.glance.acts.map(a => [a.label, a.why, !!a.continues]);
     expect(rows()).toEqual([['To the hall', 'unvisited', false]]);
     await t.play('To the hall', 'To the yard');
@@ -127,7 +127,7 @@ describe('an aim that waits for its day', () => {
     Objective fetch when not carries(party, comb) toward comb "Bring the comb.".
     Goal false.`;
     for (const [more, row] of [[bell, 'Ring the handbell'], [other, 'Resolve to bring the comb']] as const) {
-      const t = (await Tiny.start(hearing.replace('Goal false.', more), { horizon: ['needs'] })).follow('plead');
+      const t = await Tiny.start(hearing.replace('Goal false.', more), { horizon: ['needs'], follow: 'plead' });
       const rows = () => t.glance.offer!.primary.map(o => o.label);
       for (let n = 0; n < 8 && (t.where() !== 't__yard' || rows()[0]!.startsWith('To ')); n++) {
         await t.play(t.where() === 't__yard' ? rows()[0]! : 'To the yard');
@@ -139,7 +139,7 @@ describe('an aim that waits for its day', () => {
   // Each wait brings the day nearer, though nothing else comes of it, and is no round (OR-417): the same row led at the
   // same place again is led with more of the story gone by (LedAgain.mark).
   it('is waited out by the page alone, day by day, till its place leads', async () => {
-    const t = (await Tiny.start(hearing.replace('to 336', 'to 1008'), { horizon: [] })).follow('plead');
+    const t = await Tiny.start(hearing.replace('to 336', 'to 1008'), { horizon: [], follow: 'plead' });
     const led: string[] = [], marks = new Set<string>();
     for (let n = 0; n < 40 && !(n > 4 && t.where() === 't__hall'); n++) {
       const [act] = t.glance.acts;
@@ -158,7 +158,7 @@ describe('an aim that waits for its day', () => {
     const far = hearing.replace('  Company party', `  Place lane "the lane" is room within town outdoors.
   Passage out "the long way" is path between yard and lane taking 2 hours.
   Company party`);
-    const t = (await Tiny.start(far, { horizon: [] })).follow('plead'), golds: string[][] = [];
+    const t = await Tiny.start(far, { horizon: [], follow: 'plead' }), golds: string[][] = [];
     await t.play('=+300');
     for (const way of ['To the hall', 'To the yard', 'To the lane', 'To the yard', 'To the lane', 'To the yard']) {
       golds.push(t.gold.map(a => a.label));
@@ -169,11 +169,11 @@ describe('an aim that waits for its day', () => {
   }, 30000);
   // Where someone can open it sooner, its place is gone to as ever.
   it('leads there from the first where an act opens it too', async () => {
-    const t = (await Tiny.start(hearing.replace('Objective plead', `Action call_it(actor: group) "Call them to sit" {
+    const t = await Tiny.start(hearing.replace('Objective plead', `Action call_it(actor: group) "Call them to sit" {
       Requires able(actor) and at(actor, hall) and not sitting(hall).
       Time 1. On success { Assert sitting(hall). } Result "They sit.".
     }
-    Objective plead`), { horizon: [] })).follow('plead');
+    Objective plead`), { horizon: [], follow: 'plead' });
     expect(t.gold.map(a => a.label)).toEqual(['To the hall']);
   }, 30000);
 });

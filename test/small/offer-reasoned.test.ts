@@ -54,8 +54,7 @@ describe('the four, by reason', () => {
     expect(offer.rest.map(o => o.choice).sort()).toEqual(['door', 'nap', 'torch']);
   });
   it('holds no reasonless row in the study\'s square, the aim followed: fewer, none made up', async () => {
-    const t = await Tiny.start(square, { horizon: ['services'], party });
-    t.follow('boy');
+    const t = await Tiny.start(square, { horizon: ['services'], party, follow: 'boy' });
     // Each led for a reason (an act the glance leads with), or the glance's own leading way.
     const acts = new Set([...t.glance.acts.map(a => a.choice), ...t.glance.ways]), four = t.glance.offer!.primary;
     expect(four.length).toBeGreaterThan(0);

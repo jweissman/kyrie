@@ -29,7 +29,7 @@ const party = ['Alma', 'Bertil'].map(name => ({ name, raceId: 'human' as const, 
 
 describe('one the world threw down, and then a fight', () => {
   it('loses the first turn of it, told to what, and has the next', async () => {
-    const t = await Tiny.start(pit('1 hour'), { party, horizon: ['conflict', 'probing', 'inhabitants'] });
+    const t = await Tiny.start(pit('1 hour'), { party, horizon: ['conflict', 'probing', 'inhabitants'], unread: true });
     await t.perform('risk(t__boards,t__member_party_1)');
     expect(t.campaign.fighters[0]!.statuses.map(s => s.id)).toEqual(['prone']);
     const turns: string[] = [];
@@ -45,7 +45,7 @@ describe('one the world threw down, and then a fight', () => {
   });
   it('is up again ten minutes after a snare\'s fall', async () => {
     expect(world.traps.pit_opening.effect).toMatch(/Apply prone to ally for 1 turn/);
-    const t = await Tiny.start(pit('1 turn'), { party, horizon: ['conflict', 'probing', 'inhabitants'] });
+    const t = await Tiny.start(pit('1 turn'), { party, horizon: ['conflict', 'probing', 'inhabitants'], unread: true });
     await t.perform('risk(t__boards,t__member_party_1)');
     await t.play('=1');
     expect(t.campaign.fighters[0]!.statuses).toEqual([]);
@@ -53,7 +53,7 @@ describe('one the world threw down, and then a fight', () => {
   // P30, "It is pitch dark" with the torch lit at the mouth still burning in his hand an hour later (OR-11588).
   it('has their light with them where they lie', async () => {
     const t = await Tiny.start(`${pit('1 hour')}
-      Initially Assert unlit(shaft).`, { party, horizon: ['conflict', 'probing', 'inhabitants', 'services'] });
+      Initially Assert unlit(shaft).`, { party, horizon: ['conflict', 'probing', 'inhabitants', 'services'], unread: true });
     await t.play('Pack › A torch › Light');
     await t.perform('risk(t__boards,t__member_party_1)');
     const [alma] = t.campaign.fighters;

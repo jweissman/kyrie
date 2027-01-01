@@ -29,8 +29,7 @@ const store = (by: string) => `Place store "the store" is room within lake under
 const freed = async (kyr: string, ...callings: string[]) => {
   const party = callings.map((classId, i) => ({ name: ['Ilse', 'Wat', 'Osric'][i]!, raceId: 'human', classId }));
   const t = await Tiny.start(kyr.replace('of 1 at head', `of ${callings.length} at read`), { party,
-    horizon: ['probing', 'belongings', 'inhabitants', 'canon'] });
-  t.follow('oath');
+    horizon: ['probing', 'belongings', 'inhabitants', 'canon'], follow: 'oath', unread: true });
   await t.perform('go(t__arch,t__head)');
   expect(t.gold.map(a => a.label)).toContain(kyr.includes('head and store') ? 'To the store' : 'Work the seized gate-wheel free');
   await t.perform(t.journey.choices().find(c => /gate-wheel free/.test(c.label))!.command!);

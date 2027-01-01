@@ -25,7 +25,7 @@ const country = `
 const party = [{ name: 'Wenna', raceId: 'human' as const, classId: 'ranger' as const }];
 describe('a known way toward a site', () => {
   it('is gold leg by leg from where the frontier would say it is known, never said known with nothing going on', async () => {
-    const t = await Tiny.start(country, { party, horizon: ['inhabitants'] });
+    const t = await Tiny.start(country, { party, horizon: ['inhabitants'], unread: true });
     // The woods walked once, the barrow's mouth seen from the ride, never gone into.
     await t.play('>t__edge', '>t__ride', '>t__edge', '>t__green');
     const led: string[] = [];
@@ -67,7 +67,7 @@ const woods = (told: boolean, church = '') => `
   Goal false.`;
 describe('an aim at a place nobody has found the way down to', () => {
   const gold = async (told: boolean | string, ...way: string[]) => {
-    const t = await Tiny.start(woods(!!told, typeof told === 'string' ? told : ''), { party, horizon: ['inhabitants'] });
+    const t = await Tiny.start(woods(!!told, typeof told === 'string' ? told : ''), { party, horizon: ['inhabitants'], unread: true });
     await t.play(...way);
     return t.follow('lamp').gold.map(a => a.label);
   };
@@ -132,7 +132,7 @@ describe('an aim at a place in the woods that the company was told the way to', 
     expect(await presses('>t__edge', '>t__ride', '>t__clearing', '>t__ride', '>t__edge', '>t__green')).toEqual(told.slice(1));
   });
   it('tells no way through rooms not yet seen under a roof', async () => {
-    const t = await Tiny.start(track('indoors'), { party, horizon: ['inhabitants'] });
+    const t = await Tiny.start(track('indoors'), { party, horizon: ['inhabitants'], unread: true });
     await t.play('>t__edge');
     expect(t.follow('corrow').glance.lead).toEqual({ aim: 't__corrow', source: 'beyond', next: ['t__west'] });
   });
@@ -157,7 +157,7 @@ const keep = `
   Goal false.`;
 describe('an aim told by the road before a site', () => {
   it('leads on through the site from inside it, never out to a place up that road', async () => {
-    const t = await Tiny.start(keep, { party, horizon: ['inhabitants'] });
+    const t = await Tiny.start(keep, { party, horizon: ['inhabitants'], unread: true });
     await t.play('>t__gate');
     expect(t.follow('debt').glance.lead).toMatchObject({ source: 'deeper', next: ['t__yard'] });
   });

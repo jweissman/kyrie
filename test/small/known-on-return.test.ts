@@ -28,7 +28,7 @@ const world = `
   Goal false.`;
 describe('what a company knows, come back to', () => {
   it('is not said again: a trap it made safe, nor how a creature it has met looks', async () => {
-    const t = await Tiny.start(world, { horizon: ['probing', 'inhabitants'], party: [{ name: 'Tam', raceId: 'human', classId: 'thief' }] });
+    const t = await Tiny.start(world, { horizon: ['probing', 'inhabitants'], party: [{ name: 'Tam', raceId: 'human', classId: 'thief' }], unread: true });
     await t.perform('change_thing(t__gate_snare_cut)');
     expect((t.leaf.exchange?.lines ?? []).map(l => l.text).join(' ')).toContain('The tripwire is made safe.');
     await t.perform('go(t__gate,t__shed)');
@@ -89,7 +89,7 @@ describe('what a company knows, come back to', () => {
       Observe lane_stir at lane as sound when established(stir) "${sound}".
       Observe yard_stir at yard as sound when established(stir) "${sound}".
       Observe loft_stir at loft as sound when established(stir) "${sound}".
-      Goal false.`, { horizon: ['inhabitants'], party: [{ name: 'Tam', raceId: 'human', classId: 'thief' }] });
+      Goal false.`, { horizon: ['inhabitants'], party: [{ name: 'Tam', raceId: 'human', classId: 'thief' }], unread: true });
     await t.perform('go(t__gate,t__yard)'); await t.perform('go(t__gate,t__lane)');
     t.campaign.commitWorld(t.world.apply([{ kind: 'assert', call: ModuleWriter.call('established', 't__stir') }]));
     const told = async (to: string, by = 'gate') => {
@@ -114,7 +114,7 @@ describe('what a company knows, come back to', () => {
       Observe inn_scene at inn when true "A fire in the middle of the floor.".
       Observe news near keeper as hearsay when established(later) and not knows(party, mirror) "Finnan has news for you: 'A mirror is going over the pass. That is north of here.'" teaches mirror.
       Observe card at inn when established(later) "A card on the ladder says the loft is to let.".
-      Goal false.`, { horizon: ['inhabitants'], party: [{ name: 'Tam', raceId: 'human', classId: 'thief' }] });
+      Goal false.`, { horizon: ['inhabitants'], party: [{ name: 'Tam', raceId: 'human', classId: 'thief' }], unread: true });
     await t.perform('go(t__door,t__inn)');
     await t.perform('go(t__door,t__lane)');
     t.campaign.commitWorld(t.world.apply([{ kind: 'assert', call: ModuleWriter.call('established', 't__later') }]));

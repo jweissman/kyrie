@@ -31,7 +31,7 @@ describe('a kind of the module\'s own, used', () => {
   });
 
   it('is used on one who is hurt, mends them by its dice, and is used up', async () => {
-    const t = await Tiny.start(yard(), { horizon: ['services'] });
+    const t = await Tiny.start(yard(), { horizon: ['services'], unread: true });
     await t.play('Take');
     expect(carried(t)).toBe(1);
     // Whole, it does nothing for anyone, and is not offered.

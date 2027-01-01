@@ -21,7 +21,7 @@ const house = `
   Goal false.`;
 describe('the way on to a room known to lie further in, by no way the company knows', () => {
   it('goes into what is not yet seen, and never back to the place the aim is told by, once been to', async () => {
-    const t = await (await (await Tiny.start(house, { horizon: [] })).play('>t__near')).follow('tiers');
+    const t = await (await (await Tiny.start(house, { horizon: [], unread: true })).play('>t__near')).follow('tiers');
     expect(t.gold.map(a => a.label)).toEqual(['To the middle of the bridge']);
     await t.play('>t__mid');
     expect(t.gold.map(a => a.label)).toEqual(['To the far landing']);

@@ -26,7 +26,7 @@ const town = `
   }
   Objective living when wages(party) < 20 toward shop "Earn your living at the store.".
   Goal false.`;
-const living = async () => (await Tiny.start(town, { horizon: ['services', 'needs'] })).follow('living');
+const living = async () => await Tiny.start(town, { horizon: ['services', 'needs'], follow: 'living' });
 const assert = (t: Tiny, name: string, ...args: string[]) => {
   t.campaign.commitWorld(t.campaign.world.apply([{ kind: 'assert', call: ModuleWriter.call(name, ...args) }]));
   return t.look();
@@ -60,7 +60,7 @@ describe('an aim whose every act is refused now', () => {
       Action split(actor: group, site: place) "Split wood" {
         Requires able(actor) and at(actor, site) and at(actor, house). Time 2. On success { Increase wages(actor) by 1. } Result "It is stacked.". }
       Goal false.`);
-    const t = assert((await Tiny.start(wood, { horizon: ['services', 'needs'] })).follow('living'), 'dark');
+    const t = assert(await Tiny.start(wood, { horizon: ['services', 'needs'], follow: 'living' }), 'dark');
     expect(t.gold.map(a => a.label)).toEqual(['To the house']);
     await t.play('To the house');
     expect(t.gold.map(a => a.label)).toEqual(['Split wood']);
@@ -91,7 +91,7 @@ const leads = town.replace('Objective living when wages(party) < 20 toward shop 
   Objective bury when not down(party) toward gate "Bury the dead.".`);
 describe('an aim done only where somebody brings the company', () => {
   it('leads to them by day, and in the dark waits for the light, a bed led to and never the ways round about', async () => {
-    const t = await (await Tiny.start(leads, { horizon: ['services', 'needs'] })).follow('bury');
+    const t = await await Tiny.start(leads, { horizon: ['services', 'needs'], follow: 'bury' });
     await t.play('To the arch');
     expect(t.gold.map(a => a.label)).toEqual(['Ask Gault to let you up on the leads']);
     assert(t, 'dark');
@@ -109,7 +109,7 @@ const rail = leads.replace('Relation down(group).', `Entity rail: entity "the ra
   .replace('when not down(party)', 'when state(rail, hanging)');
 describe('an aim on the state of a thing, done only where somebody brings the company', () => {
   it('waits for the light in the dark, though a rule opens any lock by art', async () => {
-    const t = await (await Tiny.start(rail, { horizon: ['services', 'needs', 'probing'] })).follow('bury');
+    const t = await await Tiny.start(rail, { horizon: ['services', 'needs', 'probing'], follow: 'bury' });
     await t.play('To the arch');
     expect(t.gold.map(a => a.label)).toEqual(['Ask Gault to let you up on the leads']);
     assert(t, 'dark');
@@ -126,7 +126,7 @@ const barrow = town.replace('Objective living when wages(party) < 20 toward shop
   Passage track "the track to the barrow" is path between yard and mound.
   Relation delved(group).
   Objective delve when not delved(party) toward mound "Go down into the barrow.".`);
-const delving = async () => (await Tiny.start(barrow, { horizon: ['services', 'needs'] })).follow('delve');
+const delving = async () => await Tiny.start(barrow, { horizon: ['services', 'needs'], follow: 'delve' });
 describe('an aim weariness does not bar', () => {
   it('leads to the barrow while the company is rested', async () => {
     const t = await delving();
@@ -139,12 +139,12 @@ describe('an aim weariness does not bar', () => {
   }, 30000);
   // For the bed itself: the repetition census's gold-follower had put eight questions to the priest first (OR-10347).
   it('leads to the bed let, never to what else there is to ask its keeper', async () => {
-    const t = assert(await (await Tiny.start(barrow.replace('  Goal false.', `
+    const t = assert(await await Tiny.start(barrow.replace('  Goal false.', `
       Entity news: fact "The ford is up.".
       Topic asked with keeper "Ask Branwen for news" when true once {
         Says "'The ford is up,' says Branwen.". On discuss { Assert knows(actor, news). }
       }
-      Goal false.`), { horizon: ['services', 'needs'] })).follow('delve'), 'weary', 'party');
+      Goal false.`), { horizon: ['services', 'needs'], follow: 'delve' }), 'weary', 'party');
     await t.play('To the inn');
     expect(t.gold.map(a => a.command)).toEqual([expect.stringMatching(/^take_lodging\(/)]);
   }, 30000);

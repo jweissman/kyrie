@@ -36,7 +36,7 @@ const world = (rite: string) => `Place shrine "the shrine" is room. Company part
   ${filled(rite)}`;
 const lowered = (rite: string) => SemanticRecords.unwritten(ModuleParser.parse(`Module r "r" {\n${world(rite)}\n  Goal true.\n}`));
 const walk = async (rite: string, ...steps: string[]) => {
-  const t = await Tiny.start(world(rite), { horizon: [] });
+  const t = await Tiny.start(world(rite), { horizon: [], unread: true });
   await t.play('Talk to Mother Ash', ...steps);
   return t;
 };

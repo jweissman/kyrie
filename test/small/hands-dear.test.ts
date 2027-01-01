@@ -24,8 +24,8 @@ const row = (hire: number, more = '') => `
   ${more}
   Goal false.`;
 const grist = 'Relation milled(group). Objective grist when not milled(party) toward mill "Go up to {mill}.".';
-const start = async (kyr: string) => (await Tiny.start(kyr, { horizon: ['conflict', 'belongings'],
-  party: [{ name: 'Alma', raceId: 'human', classId: 'warrior' }] })).follow('slay');
+const start = async (kyr: string) => await Tiny.start(kyr, { horizon: ['conflict', 'belongings'],
+  party: [{ name: 'Alma', raceId: 'human', classId: 'warrior' }], follow: 'slay' });
 const page = (t: Tiny) => [t.gold.map(a => a.label), t.glance.continuance?.said];
 const dear = 'Your aim\'s fight is beyond you alone. Hob, at the green, would go with you for 12 coin: more than you have.';
 
@@ -42,7 +42,7 @@ describe('a fight beyond one alone, and nobody to be had for it', () => {
     expect(page(t)).toEqual(work);
   }, 60000);
   const walked = async (t: Tiny) => {
-    for (const step of ['lane,t__mouth', 'way_in,t__adit', 'way_in,t__mouth', 'lane,t__green']) { await t.perform(`go(t__${step})`); }
+    await t.through(...['lane,t__mouth', 'way_in,t__adit', 'way_in,t__mouth', 'lane,t__green'].map(step => `go(t__${step})`));
     return t;
   };
   it('leads to whoever would go once there is the coin', async () => {
@@ -83,7 +83,7 @@ describe('a fight beyond one alone, and nobody to be had for it', () => {
       .replace('Passage way_in', `Place ford "the ford" is room outdoors.
   Passage track "the track" is path between ford and mouth.
   Passage way_in`)), help = 'Your aim\'s fight is beyond you alone: ask Hob, at the green, to go with you.';
-    for (const step of ['lane,t__ford', 'track,t__mouth']) { await t.perform(`go(t__${step})`); }
+    await t.through(...['lane,t__ford', 'track,t__mouth'].map(step => `go(t__${step})`));
     t.journey.coin(12); t.look();
     const read = [page(t)];
     for (const step of ['track,t__ford', 'lane,t__green']) { await t.perform(`go(t__${step})`); read.push(page(t)); }

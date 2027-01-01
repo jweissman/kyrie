@@ -35,7 +35,7 @@ const drawn = (t: Tiny, turned: 'arrive' | 'act' = 'arrive') => {
 };
 const start = async (classId: string, more?: string) => {
   const t = await Tiny.start(world(more), { horizon: ['conflict', 'probing', 'inhabitants', 'belongings', 'canon'],
-    party: [{ name: 'Edwy', raceId: 'human', classId, gear: ['torch'] }] as never });
+    party: [{ name: 'Edwy', raceId: 'human', classId, gear: ['torch'] }] as never, unread: true });
   await t.perform('go(t__way_in,t__passage)');
   return t;
 };

@@ -72,7 +72,7 @@ describe('If in an act\'s consequences', () => {
   });
   it('is bound as the act is: a guard on the act\'s own parameters reads what they are bound to', async () => {
     const own = conditional.replace('If lit(lamp), Assert knows', 'If at(actor, yard), Assert knows');
-    const t = await Tiny.start(yard(false, own), { horizon: [] });
+    const t = await Tiny.start(yard(false, own), { horizon: [], unread: true });
     await t.play('Peer into the hedge');
     expect(state(t)).toEqual(['knows t__door_seen', 'knows t__owl_heard', 'owls 1', 'peered party']);
   });
