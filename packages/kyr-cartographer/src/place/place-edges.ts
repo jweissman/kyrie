@@ -54,6 +54,7 @@ export class PlaceEdges {
     return both.some(w => w.narrow) && !side ? { level: 0, kind: 'water', at: 35.5, wide: 9 }
       : { level: 0, kind: 'water', at: 33, wide };
   }
+  private static at(side: 0 | 1, i: number): number { return side ? this.across[i % 2]! : this.down[i]!; }
   private static deep({ water }: PlaceCell): boolean { return !!water && !water.narrow; }
   private street(low: PlaceCell, side: 0 | 1, wide: number, kind: PlaceThrough['kind']): PlaceThrough {
     return { level: PlaceEdges.deep(low) ? 1 : low.ground, kind, at: side ? PlaceEdges.across[0] : PlaceEdges.down[0],
@@ -76,15 +77,16 @@ export class PlaceEdges {
     const kinds = [uses[a.use]!.streets, uses[b.use]!.streets], own = road !== undefined ? 'road' as const
       : kinds.includes('none') ? undefined
       : kinds.includes('lane') ? 'lane' as const : 'street' as const;
-    const at = (i: number): number => side ? PlaceEdges.across[i % 2]! : PlaceEdges.down[i]!, out: PlaceThrough[] = [];
+    const out: PlaceThrough[] = [];
     if (own) {
-      out.push({ level, kind: own, at: at(level - low), wide: road ?? (own === 'lane' ? 3 : 5) });
-      if (side && own !== 'road') { out.push({ level, kind: own, at: at(1), wide: own === 'lane' ? 2 : 5 }); }
+      out.push({ level, kind: own, at: PlaceEdges.at(side, level - low), wide: road ?? (own === 'lane' ? 3 : 5) });
+      if (side && own !== 'road') { out.push({ level, kind: own, at: PlaceEdges.at(side, 1), wide: own === 'lane' ? 2
+        : 5 }); }
     }
     // A walk goes on from ward to ward across the page; down it, it would hide what is under it. Fields have none.
     for (const over of side || kinds.includes('none') ? [] : a.levels.filter(l => l > level && b.levels.includes(l)
       && l - low < 4)) {
-      out.push({ level: over, kind: 'walk', at: at(over - low), wide: over - low === 2 ? 6 : 3 });
+      out.push({ level: over, kind: 'walk', at: PlaceEdges.at(side, over - low), wide: over - low === 2 ? 6 : 3 });
     }
     return out;
   }

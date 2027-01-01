@@ -15,7 +15,7 @@
         "size": [6, 4],
         "high": 120,
         "front": 1,
-        "likes": {"hill": 1.2, "water": 0.5},
+        "likes": {"canal": 1.6, "hill": 1.2, "water": 0.5},
         "within": true,
         "plan": "hall-of-the-tree",
         "level": 4,

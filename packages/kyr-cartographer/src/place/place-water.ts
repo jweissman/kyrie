@@ -24,10 +24,12 @@ export class PlaceWaters {
     return waters.courses;
   }
   // Whether water goes over a side of a cell: of a wide one over each that is wet; of a narrow one where it was led.
-  static flows(ground: PlaceGround, { of, narrow }: Courses, n: number, side: Side): boolean {
-    const m = ground.next(n, side), led = (k: number, s: Side): boolean => of.has(k)
-      || !!narrow.get(k)?.sides.includes(s);
-    return led(n, side) && (m < 0 || led(m, (side + 2) % 4 as Side));
+  static flows(ground: PlaceGround, courses: Courses, n: number, side: Side): boolean {
+    const m = ground.next(n, side);
+    return this.out(courses, n, side) && (m < 0 || this.out(courses, m, (side + 2) % 4 as Side));
+  }
+  private static out({ of, narrow }: Courses, n: number, side: Side): boolean {
+    return of.has(n) || !!narrow.get(n)?.sides.includes(side);
   }
   // What is narrow is told with the cell that it comes from and the one that it goes to.
   private led(id: string, kind: PlaceWater['kind'], way: readonly number[], wide: number): void {
@@ -57,10 +59,10 @@ export class PlaceWaters {
   }
   private river(): void {
     const { ground, ground: { chance, size: [wide, tall] }, book: { water } } = this, across = chance.of('comes') < 0.5;
-    const back = chance.of('turned') < 0.5, mid = (many: number, of: string): number =>
-      Math.floor(many * (0.28 + 0.44 * chance.of(of)));
-    const ends = across ? [ground.n([0, mid(tall, 'in')]), ground.n([wide - 1, mid(tall, 'out')])]
-      : [ground.n([mid(wide, 'in'), 0]), ground.n([mid(wide, 'out'), tall - 1])];
+    const back = chance.of('turned') < 0.5;
+    const [a, b] = ['in', 'out'].map(of => Math.floor((across ? tall : wide) * (0.28 + 0.44 * chance.of(of)))) as
+      [number, number];
+    const ends = across ? [ground.n([0, a]), ground.n([wide - 1, b])] : [ground.n([a, 0]), ground.n([b, tall - 1])];
     const run = ground.way(ends[back ? 1 : 0]!, new Set([ends[back ? 0 : 1]!]), (n, was) => this.cost(n, was));
     Object.assign(this.courses, { run });
     this.add('river', water.kind, run, water.wide);

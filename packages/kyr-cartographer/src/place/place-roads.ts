@@ -31,21 +31,23 @@ export class PlaceRoads {
       && sites.over(n) !== undefined && [0, 2].every(s => sites.inside.has(ground.next(n,
         (sites.over(n)! + s) as Side)))),
       had: number[] = [];
-    const put = (n: number, housed = false): void => { this.bridge(n, housed); had.push(n); };
     const first = can.length ? can.reduce((a, b) => ground.far(b, sites.heart) < ground.far(a, sites.heart) ? b : a)
       : undefined;
-    if (first !== undefined) { put(first, book.housed); }
+    if (first !== undefined) { this.bridge(first, book.housed); had.push(first); }
     for (const { id } of water.all) {
       const own = can.filter(n => water.of.get(n) === id && !had.includes(n));
-      if (own.length && !had.some(n => water.of.get(n) === id)) { put(own[Math.floor(own.length / 2)]!); }
+      if (own.length && !had.some(n => water.of.get(n) === id)) {
+        const n = own[Math.floor(own.length / 2)]!;
+        this.bridge(n, false); had.push(n);
+      }
     }
     while (bridges.length < book.bridges) {
-      const left = can.filter(n => !had.includes(n)), far = (n: number): number => PlaceGround.least(had.map(m =>
-        ground.far(n, m)));
+      const left = can.filter(n => !had.includes(n)).map(n => ({ n, far: PlaceGround.least(had.map(m =>
+        ground.far(n, m))) }));
       if (!left.length) { break; }
-      const next = left.reduce((a, b) => far(b) > far(a) ? b : a);
-      if (far(next) < 2) { break; }
-      put(next);
+      const next = left.reduce((a, b) => b.far > a.far ? b : a);
+      if (next.far < 2) { break; }
+      this.bridge(next.n, false); had.push(next.n);
     }
     this.joined(can);
   }
@@ -71,17 +73,18 @@ export class PlaceRoads {
     });
     if (next !== undefined) { this.bridge(next, false); this.joined(can); }
   }
+  private open(n: number): boolean { return this.sites.free(n) && !this.water.narrow.has(n); }
   private gated(): void {
     const { ground, sites, book: { wall } } = this, { inside, heart } = sites, [x, y] = ground.at(heart);
-    const open = (n: number): boolean => sites.free(n) && !this.water.narrow.has(n);
-    const can = [...inside].filter(n => open(n) && ground.about(n).some(m => !inside.has(m) && open(m)));
-    const turn = (n: number): number => { const [u, v] = ground.at(n); return Math.atan2(v - y, u - x); };
+    const can = [...inside].filter(n => this.open(n) && ground.about(n).some(m => !inside.has(m) && this.open(m)));
     const from = ground.chance.of('gates') * 2 * Math.PI;
     for (let i = 0; i < wall.gates; i++) {
-      const at = from + i * 2 * Math.PI / wall.gates, off = (n: number): number =>
-        Math.abs(Math.atan2(Math.sin(turn(n) - at), Math.cos(turn(n) - at)));
-      const [n] = can.filter(m => sites.gates.every(([g]) => ground.far(g, m) > 3)).sort((a, b) => off(a) - off(b));
-      const out = n === undefined ? undefined : ground.about(n).find(m => !inside.has(m) && open(m));
+      const at = from + i * 2 * Math.PI / wall.gates;
+      const [{ n } = { n: undefined }] = can.filter(m => sites.gates.every(([g]) => ground.far(g, m) > 3)).map(m => {
+        const [u, v] = ground.at(m), turn = Math.atan2(v - y, u - x) - at;
+        return { n: m, off: Math.abs(Math.atan2(Math.sin(turn), Math.cos(turn))) };
+      }).sort((a, b) => a.off - b.off);
+      const out = n === undefined ? undefined : ground.about(n).find(m => !inside.has(m) && this.open(m));
       if (n !== undefined && out !== undefined) { sites.gates.push([n, out]); }
     }
   }
@@ -144,20 +147,24 @@ export class PlaceRoads {
   }
   // A lane to each piece that has lanes of its own and that no road or street goes to, as a farm among its fields.
   lanes(own: (n: number) => boolean): this {
-    const { ground, sites, on, begin } = this, seen = new Set([begin]);
-    const flood = (): void => {
-      for (const n of seen) {
-        for (const m of ground.about(n)) {
-          const open = own(n) && own(m) && sites.inside.has(n) === sites.inside.has(m);
-          if (open || on.has(PlaceRoads.pair(n, m))) { seen.add(m); }
-        }
-      }
-    };
-    flood();
+    const { ground, sites, begin } = this;
+    let seen = this.reached(own);
     for (const n of sites.inside) {
-      if (own(n) && !seen.has(n)) { this.take(`lane to ${ground.id(n)}`, [begin, new Set([n])], 3, 'lane'); flood(); }
+      if (!own(n) || seen.has(n)) { continue; }
+      this.take(`lane to ${ground.id(n)}`, [begin, new Set([n])], 3, 'lane');
+      seen = this.reached(own);
     }
     return this;
+  }
+  private reached(own: (n: number) => boolean): Set<number> {
+    const { ground, sites, on } = this, seen = new Set([this.begin]);
+    for (const n of seen) {
+      for (const m of ground.about(n)) {
+        const open = own(n) && own(m) && sites.inside.has(n) === sites.inside.has(m);
+        if (open || on.has(PlaceRoads.pair(n, m))) { seen.add(m); }
+      }
+    }
+    return seen;
   }
   // And a bridge in each ward that water goes through, where a street or a road goes over that.
   narrowed(uses: ReadonlyMap<number, string>): this {

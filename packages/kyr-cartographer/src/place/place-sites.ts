@@ -14,6 +14,7 @@ export class PlaceSites {
   private readonly reach = new Map<string, number[]>();
   constructor(private readonly ground: PlaceGround, private readonly book: PlaceBook, private readonly water: Courses) {
     this.reach.set('water', ground.from([...water.of.keys(), ...water.narrow.keys()]));
+    this.reach.set('canal', ground.from(water.narrow.keys()));
     this.reach.set('bank', ground.from(water.of.keys()));
     this.heart = this.crossing();
     // The thing that it is all about is seated first, and the rest about that.
@@ -58,14 +59,14 @@ export class PlaceSites {
     return one && this.before(one.cells, one.front)[0];
   }
   // A great thing on the cells that suit it best, all dry and nobody else's, with open ground before its front.
-  seat(id: string, by: GreatPattern, may: (n: number) => boolean = () => true): boolean {
+  seat(id: string, by: GreatPattern, may?: (n: number) => boolean): boolean {
     const { ground, ground: { size: [wide, tall], chance } } = this, [w, h] = by.size;
     const can: { at: PlaceGreat['cells']; is: number }[] = [];
     for (let y = 1; y < tall - h; y++) {
       for (let x = 1; x < wide - w; x++) {
         const at = [x, y, w, h] as const, own = this.cells(at), [front] = this.before(at, by.front);
         // Its front is on the same side of the wall as it is itself.
-        if (!own.every(n => this.free(n) && !this.water.narrow.has(n) && may(n)) || !this.free(front!)
+        if (!own.every(n => this.free(n) && !this.water.narrow.has(n) && (!may || may(n))) || !this.free(front!)
           || this.water.narrow.has(front!)
           || (this.inside.size && this.inside.has(front!) !== this.inside.has(own[0]!))) { continue; }
         const mid = ground.n([x + Math.floor(w / 2), y + Math.floor(h / 2)]), off = ground.far(mid, this.heart);
@@ -87,22 +88,22 @@ export class PlaceSites {
   }
   // Whether something on those cells would shut others up between it and the wall.
   private cuts(own: readonly number[]): boolean {
-    const { ground, inside } = this, open = new Set([...inside].filter(n => this.free(n)));
-    const pieces = (): number => {
-      const seen = new Set<number>();
-      let many = 0;
-      for (const n of open) {
-        if (seen.has(n)) { continue; }
-        many++;
-        const piece = [n];
-        for (const at of piece) { if (open.has(at)
-          && !seen.has(at)) { seen.add(at); for (const m of ground.about(at)) { piece.push(m); } } }
-      }
-      return many;
-    };
-    const was = pieces();
+    const open = new Set([...this.inside].filter(n => this.free(n))), was = this.pieces(open);
     for (const n of own) { open.delete(n); }
-    return pieces() > was;
+    return this.pieces(open) > was;
+  }
+  private pieces(open: ReadonlySet<number>): number {
+    const seen = new Set<number>();
+    let many = 0;
+    for (const n of open) {
+      if (seen.has(n)) { continue; }
+      many++; seen.add(n);
+      const piece = [n];
+      for (const at of piece) {
+        for (const m of this.ground.about(at)) { if (open.has(m) && !seen.has(m)) { seen.add(m); piece.push(m); } }
+      }
+    }
+    return many;
   }
   liked(likes: Likes, n: number): number {
     return Object.entries(likes).reduce((sum, [what, by]) => sum + by * this.near(what, n), 0);
