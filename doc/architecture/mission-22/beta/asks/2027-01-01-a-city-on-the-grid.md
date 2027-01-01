@@ -58,4 +58,8 @@ And of the first rough harbour quay, with a ship, a crane, a balance and galleri
 
 > Ulgh the ship geometry is too much of a mess to process that image. And layering looks a bit chaotic now somehow (I feel like I'm seeing objects that "should" be behind others in front?) But yes the ship needs a lot more thinkings, it's very gross-looking and chaotic right now
 
+And after walking in it:
+
+> I didn't see the z-ordering object issue in actual play but things still looks _very_ rough overall here to me
+
 Ruled on in DR-724.

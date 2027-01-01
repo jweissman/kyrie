@@ -6616,6 +6616,9 @@ in front". It had been filled with work, and the filling hid it. The lead's call
 - **A large thing is made alone before it is put in a place,** as Fireball was: thought out in plan and from the side, few parts, one clear outline,
   shown by itself. The ship is out of the quay until then.
 
-Trade-off: the quay is plainer for a while, and has no ship.
+- **One bay is finished before the quay is made of it.** After walking there: "things still looks _very_ rough overall". Fourteen squares by twelve, with
+  water, paving, a store's mouth, a gallery, a stair and a lamp, go through rounds of stills until they are no longer rough.
+
+Trade-off: there is no harbour to walk in until then, and no ship.
 
 [The ask](architecture/mission-22/beta/asks/2027-01-01-a-city-on-the-grid.md). Adds to: DR-720, DR-722, DR-723. Rows: OR-14329, OR-14331.
