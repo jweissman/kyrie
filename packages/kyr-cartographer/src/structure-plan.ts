@@ -56,11 +56,16 @@ export class StructurePlan {
         marks: marks.filter(m => (m.floor ?? 0) === this.floor), ...wall !== undefined && { wall },
         ...thick !== undefined && { thick },
         ...foot !== undefined && { foot }, ...piers !== undefined && { piers }, ...monoliths && { monoliths },
-        ...!this.floor && { ...trees && { trees }, ...spans && { spans }, ...views && { views } }, ...this.skies(),
+        ...!this.floor && { ...trees && { trees }, ...views && { views } }, ...this.carried(spans), ...this.skies(),
         ...worn !== undefined && { worn },
         ...windows.length && { windows },
         ...!this.floor && { ...tiers && { tiers }, ...breaches && { breaches },
           ...yards && { yards: yards.map(y => ({ ...y, by: y.by.map(id => this.called(id)) })) } } } };
+  }
+  // The stone over a floor is that which carries the next.
+  private carried(spans: Structure['spans'] = []): Pick<Structure, 'spans'> {
+    const own = spans.filter(({ floor = 1 }) => floor === this.floor + 1);
+    return own.length ? { spans: own } : {};
   }
   private skies(): { sky?: readonly (readonly Point[])[] } {
     const sky = this.record.rooms.filter(r => r.sky && this.rooms.has(r.id)).map(r => r.outline);

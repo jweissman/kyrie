@@ -57,10 +57,11 @@ export interface Structure {
 // it; lit: there is a window in that stone, with a light behind it; ends: how far along it the stone goes that it rests
 // on, where that is not as far as it is wide; roof: of a room that stands on it, from corner to corner: how high its
 // walls are, under a flat roof with a low wall about it; grate: how high the teeth of a gate hang over the road that is
-// drawn up into it. One with either goes from left to right.
+// drawn up into it. One with either goes from left to right. floor: the floor that it carries, where that is not the
+// first over the ground: what is walked there is that floor's own room.
 export interface StructureSpan { from: Point; to: Point; wide: number; foot: number; rise: number; over: number;
   parapet?: number; lit?: true; ends?: number;
-  roof?: { from: Point; to: Point; high: number }; grate?: number }
+  roof?: { from: Point; to: Point; high: number }; grate?: number; floor?: number }
 // A building that is only seen from without. outline: its foot, every corner of it square, with no floor of a room
 // inside it on any storey that it passes. from, to: how high it begins and where its eaves are, in squares over the
 // ground. along: which way its ridge goes, 0 across the page and 1 down it: by its longer side, where it is not said.

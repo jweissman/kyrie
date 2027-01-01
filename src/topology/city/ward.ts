@@ -1,0 +1,119 @@
+import type { Point, Side, Structure, StructureFixture, StructureMark, StructureMass, StructureRoom, StructureSpan,
+  StructureThing, StructureWay } from 'kyr-cartographer';
+import { Squares, type Rect } from './squares';
+
+type Look = Partial<Omit<StructureMass, 'id' | 'outline' | 'from' | 'to'>>;
+interface Level { name: string; id: string; floored: Rect[]; open: Rect[] }
+
+// A piece of a town on the grid, built upward (OR-14312): floors one over another, all on the same squares, each of
+// them streets or walks or water; what is built between those and is gone into by nobody; and the stone that carries a
+// walk over what is under it. Each floor is a room for every piece of it that hangs together.
+export class Ward {
+  // How many squares there are from one floor to the next.
+  static readonly storey = 4;
+  // How high the wall is that is looked over from a walk, a roof or a quay. A street has none: the houses are its
+  // walls, and where there are none it goes to the edge of the water's drop.
+  private static readonly parapet = 0.9;
+  private readonly levels = new Map<number, Level>();
+  private readonly masses: StructureMass[] = [];
+  private readonly spans: StructureSpan[] = [];
+  private readonly marks: StructureMark[] = [];
+  private readonly stairs: { id: string; upper: number; at: Rect; down: Side }[] = [];
+  private readonly ends: { floor: number; at: Rect }[] = [];
+  private readonly things: { kind: StructureThing; floor: number; at: Rect; facing: Side }[] = [];
+  constructor(private readonly size: Point) {}
+  // A floor: what it is called, where it is gone on, and where it is open to what is under it.
+  level(floor: number, [id, name]: readonly [string, string], floored: readonly Rect[],
+    open: readonly Rect[] = []): this {
+    this.levels.set(floor, { id, name, floored: [...floored], open: [...open] });
+    return this;
+  }
+  // What is built, from the floor that it stands on to that which its roof is level with.
+  mass([x, y, w, h]: Rect, [from, to]: readonly [number, number], look: Look = {}): this {
+    this.masses.push({ id: `mass_${this.masses.length + 1}`, outline: Ward.box([x, y, w, h]), from: from * Ward.storey,
+      to: to * Ward.storey, roof: 'flat', stuff: 'stone', ...look });
+    return this;
+  }
+  span(floor: number, [from, to]: readonly [Point, Point], wide: number): this {
+    this.spans.push({ from, to, wide, floor, foot: Ward.storey - 2.2, rise: 1.3, over: 0.9,
+      parapet: Ward.parapet, ends: 0.6 });
+    return this;
+  }
+  mark(floor: number, at: Rect, mark: Omit<StructureMark, 'at' | 'floor'>): this {
+    this.marks.push({ at: Ward.box(at), ...mark, ...floor && { floor } });
+    return this;
+  }
+  // A stair from a floor to that under it, on the same squares of both, and the side that it goes down to.
+  stair(id: string, upper: number, at: Rect, down: Side): this { this.stairs.push({ id, upper, at,
+    down }); return this; }
+  // Where a street or a walk goes on out of it, at its edge.
+  end(floor: number, at: Rect): this { this.ends.push({ floor, at }); return this; }
+  thing(kind: StructureThing, floor: number, [x, y, w = 1, h = 1]: readonly [number, number, number?, number?],
+    facing: Side = 1): this {
+    this.things.push({ kind, floor, at: [x, y, w, h], facing });
+    return this;
+  }
+  static box([x, y, w, h]: Rect): Point[] { return [[x, y], [x + w, y], [x + w, y + h], [x, y + h]]; }
+  // As one record. look: what the whole of it is made in.
+  record({ id, principle, theme, land }: Pick<Structure, 'id' | 'principle' | 'theme' | 'land'>): Structure {
+    const { size, masses, spans, marks } = this, rooms = [...this.levels].flatMap(([floor, level]) => this.rooms(floor,
+      level));
+    return { id, kind: 'ward', principle, land, theme, made: 'built', size, wall: 1.6, thick: 0.6, foot: 1,
+      storeys: [...this.levels.keys()].sort((a, b) => a - b).map(floor => ({ floor, up: floor * Ward.storey })),
+      rooms: rooms.map(r => r.room), ways: this.ways(rooms), masses, spans, marks, fixtures: this.fixtures(rooms) };
+  }
+  private rooms(floor: number, { id, name, floored, open }: Level): { room: StructureRoom; on: Squares }[] {
+    // What is built and goes up past a floor is not walked on there.
+    const up = floor * Ward.storey, through = this.masses.filter(m => m.from <= up
+      && m.to > up).map(({ outline }): Rect => {
+      const [[x, y], , [r, b]] = outline as [Point, Point, Point];
+      return [x, y, r - x, b - y];
+    });
+    const { size } = this, walked = new Squares(size, floored).less(through);
+    const drops = new Squares(size, open).less(floored), all = new Squares(size, [...floored, ...open]).less(through);
+    return all.pieces().map((on, i) => {
+      const { outline, within } = on.lines();
+      const wells = drops.pieces().map(d => d.lines().outline).filter(([at]) => on.has(...Ward.near(at!)));
+      const piers = within.filter(([at]) => through.some(r => Ward.in(r, Ward.near(at!))));
+      const voids = within.filter(line => !piers.includes(line));
+      return { on: walked, room: { id: i ? `${id}_${i + 1}` : id, name, was: 'plain', ...floor && { floor }, outline,
+        sky: true,
+        ...piers.length && { piers }, ...wells.length + voids.length && { wells: [...wells, ...voids] },
+        wall: floor ? Ward.parapet : 0, finish: 'setts' } };
+    });
+  }
+  private static near([x, y]: Point): [number, number] { return [Math.floor(x), Math.floor(y)]; }
+  private static in([x, y, w, h]: Rect, [u, v]: Point): boolean { return u >= x && v >= y && u < x + w && v < y + h; }
+  // Which room of a floor a square is in.
+  private room(rooms: readonly { room: StructureRoom }[], floor: number, [x, y]: Point): string {
+    const all = rooms.filter(({ room }) => (room.floor ?? 0) === floor);
+    const own = all.find(({ room: { outline } }) => Ward.holds(outline, [x + 0.5, y + 0.5]));
+    if (!own) { throw new Error(`nothing is walked on floor ${floor} at ${x} ${y}`); }
+    return own.room.id;
+  }
+  private static holds(line: readonly Point[], [x, y]: Point): boolean {
+    return line.reduce((inside, [ax, ay], i) => {
+      const [bx, by] = line[(i + 1) % line.length]!;
+      return ay > y !== by > y && x < (bx - ax) * (y - ay) / (by - ay) + ax ? !inside : inside;
+    }, false);
+  }
+  private ways(rooms: readonly { room: StructureRoom }[]): StructureWay[] {
+    const { stairs, ends, size: [wide, tall] } = this;
+    return [...stairs.map(({ id, upper, at, down }): StructureWay => {
+      const mouth = Ward.box(at);
+      return { id, name: 'the stair', a: this.room(rooms, upper, [at[0], at[1]]), b: this.room(rooms, upper - 1,
+        [at[0], at[1]]), kind: 'steps', down,
+        mouth: [mouth, mouth] };
+    }), ...ends.map(({ floor, at: [x, y, w, h] }, i): StructureWay => {
+      // It goes out through the wall about the floor, from a little within.
+      const at: Rect = [x <= 1 ? 0 : x, y <= 1 ? 0 : y, x <= 1 ? w + 1 : x + w >= wide - 1 ? wide - x : w, y <= 1
+        ? h + 1 : y + h >= tall - 1 ? tall - y : h];
+      return { id: `end_${i + 1}`, name: 'the way on', a: this.room(rooms, floor, [x, y]), kind: 'passage',
+        mouth: [Ward.box(at)], dark: true };
+    })];
+  }
+  private fixtures(rooms: readonly { room: StructureRoom }[]): StructureFixture[] {
+    return this.things.map(({ kind, floor, at, facing }) =>
+      ({ kind, room: this.room(rooms, floor, Ward.near([at[0], at[1]])), at, facing }));
+  }
+}
