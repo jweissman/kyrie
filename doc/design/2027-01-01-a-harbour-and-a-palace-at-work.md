@@ -27,6 +27,18 @@ court, a shed with no front, an arcade, a loft with its doors wide. Streets and 
 | The people | Paid, fed, prayed for | A tavern with its tables out, a changer, a shrine hung with small ships | Lights, last of all |
 | The cart road | The tenth goes up to the palace, the rest to the market | A paved way up by turns, wide enough for two carts | Carts, going up laden and down empty |
 
+## The harbour by its layers
+
+DR-723: each is a plan of its own, and no two have one shape.
+
+| Layer | Its ground | What is done there | Ways on and off |
+| --- | --- | --- | --- |
+| Under: the water's edge | Steps, a landing, a drain's mouth, the ship's side | Fish landed, hulls scraped, things hidden | Fish steps, a ladder, a boat |
+| 0: the quay | Wet stone, worn by carts | Crane foot, weigh floor, store mouths, cooper | The cart road, the steps |
+| 1: the galleries | Timber, out over the quay on posts, along all the stores | Loft doors and hoists, the crane's wheel, the clerks' room, a gangway to the deck | Two open stairs, the gangway, the hoists |
+| 2: the roofs | Terraces set back behind the galleries, bridges over the gaps | Sails cut and sewn, rope walked, nets and washing dried, the tavern's balcony | A stair, two bridges, the cart road's upper turn |
+| 3: the lookout | One small platform, and the crane's arm | The harbour master watches for sails, a lamp is lit | A ladder |
+
 ## The palace: from the cart to the ration
 
 It gathers, keeps, makes and gives out. The throne is at the end of that line, and whoever walks to it has passed everything it stands on.
@@ -56,6 +68,7 @@ cart road. All the rest is wall, roof or water. It is right when
 
 - a still at play scale, from anywhere on the quay, shows **three kinds of work** that somebody who was told nothing can name;
 - no such still is more than a quarter bare paving;
+- at least three of the layers are in it, each with somebody at something, and no wall in it goes up two storeys unbroken;
 - each building can be told from the others with its people gone;
 - the ship or the crane is in view from every part of it;
 - whoever stands still for a minute sees something arrive and something leave.

@@ -41,3 +41,9 @@ And after seeing the town at the gate drawn in our own walls and roofs, which th
 > Yeah, this isn't reading as a rich city area to me at all yet, much less a real harbor or palace economy?
 
 Ruled on in DR-722, which names the row.
+
+And then, what was wrong with its heights:
+
+> I guess more generally -- the higher z-levels don't feel like a designed _layer_ but just a vertical extension, there's no interesting structure just repeating black windows without balconies or walkways etc. The idea was to _construct_ the vertical space using layers not just draw big vertical planes and call them tall buildings
+
+Ruled on in DR-723, which names the row.

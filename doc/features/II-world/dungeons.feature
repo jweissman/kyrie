@@ -1535,6 +1535,15 @@ Feature: Dungeons and sites
     Status: open (1 Jan)
     When: M22-beta, World
 
+  @OR-14331 @P1 @requirement
+  Scenario: The upper floors of a city are places laid out for themselves, and no wall is pulled up from a footprint
+    Wanted: "_construct_ the vertical space using layers" | the owner, 1 January (asks/2027-01-01-a-city-on-the-grid.md; DR-723)
+    How: the record of a place refuses a building higher than a storey over ground that can be walked, unless a terrace, gallery, balcony, bridge or
+      court breaks it there. Acceptance: on the quay every level has its own shape, use and through way, with two ways on to it or more; one can
+      cross the quay from end to end without touching the ground; shown one level alone, somebody can say what is done there
+    Status: open (1 Jan)
+    When: M22-beta, World
+
   @OR-14329 @P1 @requirement
   Scenario: A length of harbour quay is laid out by its work, and is told for a harbour at a glance
     Wanted: "a real harbor or palace economy" | the owner, 1 January (asks/2027-01-01-a-city-on-the-grid.md; DR-722)

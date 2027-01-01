@@ -6585,3 +6585,22 @@ Trade-off: the second plan in a day is set aside, and with it the work on its fr
 
 [The design](design/2027-01-01-a-harbour-and-a-palace-at-work.md). [The ask](architecture/mission-22/beta/asks/2027-01-01-a-city-on-the-grid.md).
 Changes DR-718 and DR-719, where the gate came first. Adds to: DR-671, DR-721. Rows: OR-14329.
+
+### DR-723 · Height is constructed from layers, each a place laid out for itself, and never pulled up from a footprint · 2027-01-01 · active
+The owner, 1 January: "the higher z-levels don't feel like a designed _layer_ but just a vertical extension"; "the idea was to _construct_ the
+vertical space using layers not just draw big vertical planes and call them tall buildings". The lead's calls, which can be taken back:
+
+- **Every level is a plan,** drawn with the ground's care before any wall is: its own floor, use, people, things, and a way through it that goes
+  somewhere.
+- **No two levels have one shape.** What is above is set back and leaves a terrace, or comes out as a gallery or a balcony, or goes across as a
+  bridge, or is cut open by a court or a hoist. No wall goes up more than one storey without one of these.
+- **Each has its own character:** the water's edge wet and loud, the galleries timber and work, the roofs washing, gardens and sleep, the top few
+  and quiet. One knows by looking which level one is on.
+- **They meet where one can see it:** a stair in the open, a hoist, a plank, a voice from a balcony, something let down on a rope.
+- **The far side steps back as it rises** and the near side is low, so that from above all the floors are seen together.
+- **A window belongs to a room,** and is not a pattern for filling a wall.
+
+Trade-off: a building costs as many plans as it has floors, so there are fewer of them, and each is one to go into or on to.
+
+[The design](design/2027-01-01-a-harbour-and-a-palace-at-work.md). [The ask](architecture/mission-22/beta/asks/2027-01-01-a-city-on-the-grid.md).
+Adds to: DR-715, DR-718, DR-722. Rows: OR-14331.
