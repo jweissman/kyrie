@@ -12,7 +12,8 @@ export class PlaceTrue {
     return [...place.edges.flatMap(e => this.edge(e, cells)),
       ...[...gates, ...streets.map(c => c.id), ...place.bridges.map(b => b.cell)].filter(id => !seen.has(id)).map(id =>
         `${id} is not come to`),
-      ...place.bridges.filter(b => (met.get(b.cell)?.size ?? 0) < 2).map(b => `${b.id} goes nowhere`),
+      ...place.bridges.filter(b => !cells.get(b.cell)!.water!.narrow && (met.get(b.cell)?.size ?? 0) < 2).map(b =>
+        `${b.id} goes nowhere`),
       ...place.greats.filter(g => !place.cells.some(c => c.great === g.id && seen.has(c.id))).map(g =>
         `${g.id} is not come to`)];
   }

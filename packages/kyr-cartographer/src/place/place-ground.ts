@@ -13,6 +13,7 @@ export class PlaceGround {
     this.rise = Array.from({ length: this.many }, (_, n) => hills * chance.field(...this.at(n), { across: 5,
       which: 1 }));
   }
+  static least(of: readonly number[]): number { return of.reduce((a, b) => b < a ? b : a, Infinity); }
   at(n: number): CellAt { return [n % this.size[0], Math.floor(n / this.size[0])]; }
   n([x, y]: CellAt): number { return x < 0 || y < 0 || x >= this.size[0] || y >= this.size[1] ? -1
     : y * this.size[0] + x; }
