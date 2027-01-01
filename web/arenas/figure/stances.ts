@@ -5,7 +5,7 @@ import type { V } from './space';
 // How somebody stands by what they are; what the legs have about them; and what is in either hand.
 export type Manner = 'easy' | 'learned' | 'square' | 'still';
 export type Right = 'empty' | 'staff' | 'blade';
-export type Left = 'empty' | 'shield';
+export type Left = 'empty' | 'shield' | 'light';
 export type Stance = `${Manner} ${'free' | 'skirt'} ${Right} ${Left}`;
 // What a manner does to the way a body is at rest.
 interface Rest { down: number; lean: number; nod: number; breath: number; sway?: number; twist?: number;
@@ -34,7 +34,7 @@ export class Stances {
     let own = move === 'stand' ? this.rested(this.rests[manner], pose) : pose;
     if (legs === 'skirt') { own = this.skirted(own); }
     if (right !== 'empty') { own = this.holding(right, move, own); }
-    return left === 'shield' ? this.shielded(move, own) : own;
+    return left === 'shield' ? this.shielded(move, own) : left === 'light' ? this.raised(move, own) : own;
   }
   private static rested({ breath, arms, ...rest }: Rest, pose: Pose): Pose {
     const [left, right] = pose.arms, full = (pose.breath ?? 0) * breath;
@@ -59,6 +59,11 @@ export class Stances {
   private static holding(right: 'staff' | 'blade', move: Move, pose: Pose): Pose {
     const [left, own] = pose.arms, [to, by, way] = this.held[right][move];
     return { ...pose, arms: [left, { ...own, to, by }], right: way };
+  }
+  // A light held up before them on their left, clear of their face, which gives a little with the arm's swing.
+  private static raised(move: Move, pose: Pose): Pose {
+    const [left, right] = pose.arms;
+    return { ...pose, arms: [{ ...left, to: [-21, 15, 66], by: move === 'stand' ? 1 : 0.8 }, right] };
   }
   // The fore-arm across them, with the shield on its outer side.
   private static shielded(move: Move, pose: Pose): Pose {

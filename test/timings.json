@@ -3255,6 +3255,7 @@
     "test/silent-door.test.ts": 3000,
     "test/kings-library.test.ts": 5000,
     "test/one-voice.test.ts": 2300,
-    "test/mill-parted.test.ts": 3488
+    "test/mill-parted.test.ts": 3488,
+    "test/light-held.test.ts": 1100
   }
 }

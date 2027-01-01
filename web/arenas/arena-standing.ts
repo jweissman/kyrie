@@ -34,7 +34,7 @@ export class ArenaStanding {
     const { play, lens } = this, { bearing } = play, unit = lens.scale * points, { at } = bearing;
     const out: Stood[] = [{ id: 'walker', at, put: this.put(at, points), unit, tall: ArenaFigure.tall, wide: ArenaFigure.wide,
       draw: ArenaFigure.as.bind(ArenaFigure, bearing), body: { of: play.person.of, facing: bearing.facing,
-        gone: bearing.gone, pace: bearing.pace, swing: bearing.swing, lies: bearing.lies } }];
+        gone: bearing.gone, pace: bearing.pace, swing: bearing.swing, lies: bearing.lies, light: bearing.light } }];
     for (const r of play.rats.about) {
       const { at: now, gone } = play.ratAt(r), how = { facing: r.facing, gone, dead: r.doing === 'fallen' };
       if (!this.sees(now, size)) { continue; }
@@ -89,12 +89,12 @@ export class ArenaStanding {
   }
   // The flame that whoever walks there has in their hand.
   flame(): Thing[] {
-    const { bearing: { at, facing }, flames, arena: { kinds: { flame } = {} } } = this.play;
-    const picture = flames.lit && flame && this.strips.of(flame.file);
+    const { bearing, arena: { kinds: { flame } = {} } } = this.play;
+    const picture = bearing.light && flame && this.strips.of(flame.file);
     if (!picture) { return []; }
     const { size: [wide, tall], foot, unit, file } = flame;
     return [{ key: file, picture, cut: [0, 0, wide, tall], shade: [0, tall, wide, tall], foot, unit,
-      at: ArenaFlames.hand(at, facing), up: ArenaFlames.high, wide: 0.1 }];
+      ...ArenaFlames.held(bearing), wide: 0.1 }];
   }
   // The crystals in view, each on its stand with its shadow; and over it its light alone, where it is awake and whoever
   // walks there has not taken it.
