@@ -2,10 +2,11 @@ import { type Cell, EffectPlan, type Layer } from './effect-plan';
 import { effect, light } from './effect-shader';
 import { FireLight } from './fire-light';
 import { GlCard } from './gl-card';
+import { Quads } from './quads';
 import type { Box, Point, Substance } from './effect-types';
 
-// A substance to be drawn wherever it is, all at once: six corners to each place.
-interface Batch { what: Substance; lights: boolean; corners: number[] }
+// A substance to be drawn wherever it is, all at once.
+interface Batch { what: Substance; lights: boolean; of: (readonly [Cell, Layer])[] }
 
 // Draws effects, and the light they throw, on whatever the card is drawing on. A substance is drawn once for all that
 // burns of it, since it is the number of times that the card is spoken to that costs.
@@ -15,7 +16,8 @@ export class EffectPainter {
   private holes: number[] = [];
   private known?: string;
   private round?: WebGLTexture;
-  constructor(private readonly card: GlCard, private readonly light: FireLight) {}
+  private readonly quads: Quads;
+  constructor(private readonly card: GlCard, private readonly light: FireLight) { this.quads = new Quads(card); }
   // The light on the floor: where there is none, black; and two lights together are more than either.
   lights(cells: readonly Cell[]): void {
     const { gl } = this.card;
@@ -58,22 +60,25 @@ export class EffectPainter {
       for (const cell of cells) {
         const layer = cell.layers[i];
         if (!layer) { continue; }
-        const batch = batches.get(layer.name) ?? { what: layer.what, lights: !!cell.lights, corners: [] };
+        const batch = batches.get(layer.name) ?? { what: layer.what, lights: !!cell.lights, of: [] };
         batches.set(layer.name, batch);
-        batch.corners.push(...this.corners(cell, layer, deep(cell)));
+        batch.of.push([cell, layer]);
       }
-      for (const b of batches.values()) { this.batch(b); }
+      for (const b of batches.values()) {
+        for (const [cell, layer] of b.of) { this.told(cell, layer, deep(cell)); }
+        this.batch(b);
+      }
     }
   }
-  private corners(cell: Cell, layer: Layer, deep: number): number[] {
+  private told(cell: Cell, layer: Layer, deep: number): void {
     const { of, on, shape, lights, within: [l, d, r, u] } = cell, { broad, own, up, what } = layer;
     const form = lights ? [of.bright ?? what.light!.bright, what.light!.wavers, 0, 0]
       : [shape.long, shape.from, shape.to, shape.hollow ?? 0];
-    const told = [...form, Math.cos(of.toward ?? 0), Math.sin(of.toward ?? 0), shape.flat, of.strong ?? 1,
-      ...own, up, this.rows.get(of.key) ?? 0, of.at[0], of.at[1] - (of.high ?? 0), of.size * broad, deep];
-    return this.card.box(on as Box, (a, b) => [(l + a * (r - l)) / broad, (u + b * (d - u)) / broad, ...told]);
+    this.quads.add(on as Box, [l / broad, u / broad, r / broad, d / broad], [...form,
+      Math.cos(of.toward ?? 0), Math.sin(of.toward ?? 0), shape.flat, of.strong ?? 1,
+      ...own, up, this.rows.get(of.key) ?? 0, of.at[0], of.at[1] - (of.high ?? 0), of.size * broad, deep]);
   }
-  private batch({ what, lights, corners }: Batch): void {
+  private batch({ what, lights }: Batch): void {
     const { rises, widens, sways, starts = 0, grain, strong, hides, shy = 0 } = what, { card } = this;
     if (lights) { card.use(light, { light: GlCard.part(what.light!.colour) }, { rounds: this.round! }); } else {
       card.use(effect, {
@@ -85,7 +90,7 @@ export class EffectPainter {
         ...shy ? { holes: this.holes } : {},
       });
     }
-    card.draw(corners);
+    this.quads.sent();
   }
   // Whether it lies on the floor, under whoever walks there.
   static lies({ of }: Cell): boolean { return EffectPlan.lies(of); }
