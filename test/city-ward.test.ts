@@ -1,7 +1,9 @@
 import { describe, expect, it } from 'bun:test';
-import { LooseThings, PlanChecks, PlanStops, Reach, StoreysStand, StructureWalked, type Point } from 'kyr-cartographer';
+import { LooseThings, PlanChecks, PlanStops, Reach, StoreysStand, StructurePlan, StructureWalked, type Point } from 'kyr-cartographer';
 import { ArenaSheets } from '../src/topology/arenas/arena-sheets';
 import { BridgeWard } from '../src/topology/city/bridge-ward';
+import { CanalAndCastle } from '../src/topology/city/canal-and-castle';
+import { CityWards } from '../src/topology/city/city-wards';
 
 // The city built upward on the grid (OR-14312): five floors over the same squares.
 describe('a ward of the city', () => {
@@ -31,5 +33,37 @@ describe('a ward of the city', () => {
       expect([at, over(at) >= 2]).toEqual([at, true]);
     }
     expect(ArenaSheets.sheet(floors[0]!).spawns.length).toBe(10);
+  });
+});
+
+// Made by rule, each from its own cell of the grid and its four edges (DR-715).
+describe('two wards side by side', () => {
+  it('stand, in three cities, with every floor true and no ground forgotten', () => {
+    for (const [city, at] of [['city 180', [17, 11]], ['city 89', [15, 6]], ['city 156', [18, 13]]] as const) {
+      const wards = CityWards.city(city), record = wards.record('two', at, [2, 1]);
+      const plans = record.storeys!.flatMap(({ floor }) => PlanChecks.wrong(StructurePlan.of(record, { floor })));
+      expect([city, wards.forgotten, StructureWalked.wrong(record), StoreysStand.wrong(record), plans])
+        .toEqual([city, [], [], [], []]);
+    }
+  });
+  const floors = CanalAndCastle.kinds.map(kind => CanalAndCastle.laid('one', kind));
+  it('are gone between on foot on two floors, with nothing between them', () => {
+    const over = floors.filter(({ plan, start }) => {
+      const reach = new Reach(PlanStops.of(LooseThings.apart(plan).floor), 1), far = reach.from(start);
+      const on = (x: number): boolean => Array.from({ length: plan.height }, (_, y) => far[reach.point([x, y + 0.5])]!)
+        .some(steps => steps >= 0);
+      return on(56) && on(72);
+    });
+    expect(over.map(f => f.kind)).toEqual(['canal-and-castle', 'canal-and-castle-high']);
+  });
+  it('have every stair come to, and the other end of each on the floor that it goes to', () => {
+    const stairs = floors.flatMap(({ kind, spawns }) => spawns.flatMap(s => s.to ? [{ kind, id: s.id, to: s.to }] : []));
+    for (const { kind, id, to } of stairs) {
+      expect(stairs.find(s => s.kind === to.arena && s.id === id)?.to.arena).toBe(kind);
+    }
+    // The wall, the forecourt and the quays are all gone to from wherever one begins.
+    const seen = new Set(['canal-and-castle']);
+    for (const kind of seen) { for (const s of stairs) { if (s.kind === kind) { seen.add(s.to.arena); } } }
+    expect([...seen].sort()).toEqual([...CanalAndCastle.kinds].sort());
   });
 });
