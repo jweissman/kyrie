@@ -412,6 +412,10 @@ All of it, batch by batch, is in [the news of r5](architecture/mission-22/beta/n
 - **A fight nobody chose for goes alike on the page and the terminal** (OR-14105).
 - **Ruled on:** a figure is a jointed body of under five hundred triangles (DR-697); the mystic's stones (DR-698); the mathematician's chains
   (DR-699); taking hold of a thing (DR-700).
+- **What stopped the last blind plays is mended:** what is paid for is counted as it was bought (OR-14046), a room cleared of rats says so
+  rightly (OR-14047), and a ring or a coat bought or found is put on from the page (OR-14048). A walk's pages are read for a name left
+  unfilled (OR-14045), and the gold goes no more round between a shaft and its chute (OR-14172).
+- **Ruled on:** a calling is tried on three harmless shades before it is taken (DR-691, amended); what stands in water is cut by it (DR-701).
 
 ## Next to land
 
