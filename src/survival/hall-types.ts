@@ -76,7 +76,9 @@ export interface Bolt { id: number; ability: string; to?: string; toward?: Place
 // quenched: a foe has begun to burn, and of whom it caught it, if not of a spell; and burns no more, or is down. harms:
 // a blow has told on somebody (HallHarms): whose, with what, which way, a length of one, and nowhere for a wound; how
 // many points it took, of how many they had, and at the most have; whether they fell by it; and the bolt that
-// brought it.
+// brought it. flies: one is thrown by a blow (HallThrown), for so many seconds off the floor; knocks, slams: it has
+// come against another, or a wall; drops: it has come to rest; rises: it is up again. jars, shatters: where the jars
+// stand (HallJars), and one is broken, by what came so.
 export type Happening =
   | { kind: 'looses'; bolt: number; ability: string; by: string; to?: string; toward?: Place; at: Place;
     from?: string }
@@ -105,6 +107,13 @@ export type Happening =
   | { kind: 'harms'; who: string; by: string; with: string; way?: Place; harm: number; had: number; most: number;
     kills: boolean; bolt?: number }
   | { kind: 'falls'; who: string; at: Place }
+  | { kind: 'flies'; who: string; at: Place; way: Place; far: number; lasts: number }
+  | { kind: 'knocks'; who: string; on: string; at: Place }
+  | { kind: 'slams'; who: string; at: Place; way: Place; hard: number }
+  | { kind: 'drops'; who: string; at: Place }
+  | { kind: 'rises'; who: string }
+  | { kind: 'jars'; all: readonly { jar: number; at: Place }[] }
+  | { kind: 'shatters'; jar: number; at: Place; way: Place }
   | { kind: 'wards'; who: string; left: number }
   | { kind: 'turned'; who: string; from: Place; pane: number; way: number; until: number }
   | { kind: 'shared'; who: string; at: Place }

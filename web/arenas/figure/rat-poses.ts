@@ -1,8 +1,11 @@
 import type { Body } from '../arena-painter';
 import type { Played } from './played';
+import type { Chain, Jointed } from './jointed';
 import type { Between, Poses } from './poses';
 import { RatDeeds, type RatDeed } from './rat-deeds';
+import { RatBone, RatMesh } from './rat-mesh';
 import { RatRig, type Feet, type Held } from './rat-rig';
+import type { V } from './space';
 
 // A rat as it goes (OR-14320). It runs in bounds: its hind feet come down where its forefeet have been, its back bent
 // like a bow, and throw it forward at its full length; its head is carried level and its tail streams after it. It
@@ -14,6 +17,16 @@ export class RatPoses implements Played {
   // How many squares it covers in a bound, and in how many seconds it has smelt about.
   static readonly bound = 1.25;
   private static readonly smells = 2.6;
+  readonly joints = RatPoses.jointed;
+  private static get jointed(): Jointed {
+    const { leg, rump, fore, head, tail } = RatBone;
+    return { trunk: { behind: rump, before: fore, round: 4.2 },
+      limbs: RatMesh.legs.map((places, i): Chain =>
+        ({ places, bones: [leg + i * 2, leg + i * 2 + 1], round: 1 })) as unknown as Jointed['limbs'],
+      head: { places: [[13, 0, 8], [27, 0, 6.2]], bones: [head], round: 2 },
+      tail: { places: [...RatMesh.tail.map(([x, z]): V => [x, 0, z]), [-52, 0, 2]],
+        bones: [tail, tail + 1, tail + 2, tail + 3], round: 1 } };
+  }
   constructor(private readonly poses: Poses) {}
   async ready(wait: () => Promise<unknown>): Promise<void> {
     const how = { of: 'rat', facing: 0, gone: 0, pace: 0 };

@@ -1,5 +1,5 @@
 import type { Cast, Crowd } from '../../effects/figure-sheet';
-import type { Stood } from '../arena-painter';
+import type { Body, Stood } from '../arena-painter';
 import { BeastMade } from '../beasts/beast-made';
 import { BeastPlayed } from '../beasts/beast-played';
 import { Beasts } from '../beasts/beasts';
@@ -13,7 +13,8 @@ import { Looks, type Look } from './inks';
 import { PersonPlayed, type Played } from './played';
 import type { Mesh } from './mesh';
 import { Tailor } from './tailor';
-import { Poses } from './poses';
+import { Loose } from './loose';
+import { Poses, type Between } from './poses';
 import { RatMesh } from './rat-mesh';
 import { RatPoses } from './rat-poses';
 
@@ -27,6 +28,8 @@ export class FigurePlayed implements Crowd {
   private readonly worn = new Map<string, Worn>();
   // Of whoever is played, where whoever sends them keeps none.
   private readonly carriage = new Carriage();
+  // Those of them who are thrown.
+  private readonly loose = new Loose(this.poses);
   private crowd?: FigureCrowd;
   private making?: Promise<void>;
   // wanted: who there may be there, the first of them whoever plays; and all there are, where it is not told.
@@ -104,14 +107,21 @@ export class FigurePlayed implements Crowd {
   draws({ body }: Pick<Stood, 'body'>): boolean { return !!this.crowd && !!body && this.worn.has(body.of); }
   draw(all: readonly Cast[], [wide, tall]: readonly [number, number], seconds: number): void {
     const { unit } = all[0]!.one;
+    this.loose.begins();
     const people = all.map(({ one: { id, at, body }, feet: [x, y] }): Somebody => {
       const { n, looks, played } = this.worn.get(body!.of)!, by = id === 'walker' ? body!.borne ?? this.carriage
-        : undefined;
+        : undefined, who = (body!.who ?? 0) % looks.length;
       by?.on(body!, at, seconds);
-      return { at: [x / unit, y / unit], facing: by?.facing ?? body!.facing, pose: played.pose(body!, seconds, by),
-        look: n + (body!.who ?? 0) % looks.length, leans: by?.leans };
+      return { at: [x / unit, y / unit], facing: by?.facing ?? body!.facing, pose: by ? played.pose(body!, seconds, by)
+        : this.posed(body!, played, [seconds, looks[who]!.size?.[0] ?? 1]),
+        look: n + who, leans: by?.leans };
     });
     this.crowd!.draw(FigurePlayed.sight(unit, [wide, tall], seconds), people);
+  }
+  private posed(body: Body, played: Played, [seconds, size]: readonly [number, number]): Between {
+    const { thrown } = body, { joints } = played;
+    return thrown && joints && this.loose.pose(body, thrown, { joints, size, played, seconds })
+      || played.pose(body, seconds);
   }
   // Its rows go past the sheet's: a beast is as near as its floor and its height together (crowd-words).
   private static sight(unit: number, [wide, tall]: readonly [number, number], time: number): Sight {

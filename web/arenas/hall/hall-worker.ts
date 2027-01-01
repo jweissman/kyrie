@@ -68,8 +68,9 @@ class HallWorker {
     run.dressed();
     this.say({ pack: telling!.told, you: run.standing, ...not && { not } });
   }
-  private static rats({ foes }: { foes: readonly Body[] }): Float32Array<ArrayBuffer> {
-    return Float32Array.from(foes.flatMap(foe => HallRats.telling(foe)));
+  // The living, and those of the dead who are still on their way.
+  private static rats({ foes, corpses }: Record<'foes' | 'corpses', readonly Body[]>): Float32Array<ArrayBuffer> {
+    return Float32Array.from([...foes, ...corpses].flatMap(foe => HallRats.telling(foe)));
   }
   // Another is begun first for a few seconds and thrown away, so that the first bolt of this one is not the slowest.
   private static open({ key, floor, from }: Extract<Told, { key: string }>): void {

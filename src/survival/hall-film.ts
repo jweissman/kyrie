@@ -77,6 +77,7 @@ export class HallFilm {
   get lasts(): number { return (this.scene.lasts ?? 3.6) * HallClock.ticks; }
   get across(): number { return this.scene.across ?? 9; }
   get foes(): readonly Body[] { return this.fight.foes; }
+  get corpses(): readonly Body[] { return this.fight.corpses; }
   get at(): Place { return this.fight.player.at; }
   get standing(): Standing {
     const { fight: { tick, slots: { balls, panes, likenesses, images }, player: { fighter, pace } } } = this;

@@ -132,7 +132,7 @@ export class HallScene {
   private rats({ size: [wide, tall], still, lit }: Page, { unit, rats: picture }: Made): Thing[] {
     const { lens, play: { rats: { all } } } = this, { ways, steps, whole } = HallPictures.rat, out: Thing[] = [];
     const one = picture.width / ways, [l, t] = lens.square([0, 0]), [r, b] = lens.square([wide, tall]);
-    for (const rat of all.values()) {
+    for (const [n, rat] of all) {
       const burnt = lit ? HallFalls.burnt(rat) : 0, { large = 1 } = rat;
       if (burnt === 1) { continue; }
       const at = HallFalls.at(rat, still), x = HallPictures.way(rat.facing);
@@ -142,7 +142,8 @@ export class HallScene {
       out.push({ key: `hall/rats/${unit}`, picture, cut: [x * one, y * one, one, one], shade: [0, 0, 1, 1],
         foot: [one / 2, one / 2], unit: unit / large * (rat.crouches ? 1.15 : 1), at, up: HallFalls.up(rat, still),
         wide: 0.5 * large,
-        body: { ...HallBeasts.rat(rat, still), tall: 0.25 * large }, burnt: HallFalls.ash(rat, burnt),
+        body: { ...HallBeasts.rat(rat, still), ...HallFalls.thrown(n, rat, still), tall: 0.25 * large },
+        burnt: HallFalls.ash(rat, burnt),
         pale: HallPale.struck(rat, still, lit), seen: HallPale.of(rat, this.play.walk.at) });
       if (rat.held && rat.dead === undefined) { out.push(this.holds(at)); }
     }
@@ -160,6 +161,7 @@ export class HallScene {
         const one = HallFoes.stood(rat, { id: `${rat.kind}-${n}`, at, put: [x, y - HallFalls.up(rat, still) * unit],
           unit, pale: HallPale.struck(rat, still, lit), seen: HallPale.of(rat, this.play.walk.at),
           burnt: lit ? HallFalls.ash(rat, HallFalls.burnt(rat)) : 0 }, still);
+        if (one.body) { Object.assign(one.body, HallFalls.thrown(n, rat, still)); }
         return [one, ...held ? [this.holds(at, rat.kind === 'ogre' ? 2.6 : 1.3)] : [],
           ...lit && rat.dead === undefined
             ? HallBeasts.gathered(rat, at).map(g => this.glows.gold(g.at, 0.6, g.up)) : []];
@@ -198,7 +200,8 @@ export class HallScene {
     const stones = [...this.stones.aims(rats, at), ...this.stones.things(play.stones, walk, lit)];
     const things = [...this.rats(page, made), ...this.sparks(page), ...who,
       ...lit ? [] : this.glows.things(play.bolts, still), ...this.foes(page), ...stones,
-      ...play.found.things(), ...lit ? [] : play.found.places.map(p => this.glows.gold(p, 4, 0)),
+      ...play.found.things(), ...play.pieces.things([...lens.square([0, 0]), ...lens.square(size)]),
+      ...lit ? [] : play.found.places.map(p => this.glows.gold(p, 4, 0)),
       ...this.panes.things(play.selves.panes, at), ...this.alike(points),
       ...this.glows.shares(at, play.selves),
       ...this.fires.things(play.spells, at, lit), ...floor.things]
