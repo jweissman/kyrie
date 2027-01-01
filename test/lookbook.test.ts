@@ -16,6 +16,7 @@ import { Instruments } from '../web/lookbook/instruments';
 import { RowsSheet } from '../web/lookbook/rows-sheet';
 import { ClassicalPage, type ClassicalScene } from '../web/lookbook/classical-page';
 import { ClassicalSheet } from '../web/lookbook/classical-sheet';
+import { ClassicalTelling } from '../web/lookbook/classical-telling';
 import type { LookbookRowSet } from '../web/lookbook/lookbook-app';
 
 // The lookbook (OR-543; the owner, 29 November: "nail the lookbook and some kind of way to inspect what it is we're
@@ -244,6 +245,9 @@ describe('the classical look, a trial', () => {
   });
   it('goes round its lines by the arrows, and keeps a finger\'s height but by a mouse; the game has no switch for it', () => {
     expect([ClassicalPage.next(0, -1, 4), ClassicalPage.next(3, 1, 4), ClassicalPage.next(1, 1, 4)]).toEqual([3, 0, 2]);
+    // A long telling is broken between two sentences, and never inside one.
+    expect(ClassicalTelling.split('‘Is it far?’ he says. You ask Mr. Pryce!  The cart is 2.5 m long')).toEqual(
+      ['‘Is it far?’ he says. ', 'You ask Mr. Pryce!  ', 'The cart is 2.5 m long']);
     const sheet = read('web/lookbook/lookbook.css'), dress = sheet.slice(sheet.indexOf('A classical look, a trial'));
     const [touched, mouse] = dress.split('@media (min-width: 601px) and (pointer: fine) and (not (any-pointer: coarse)) {');
     expect([/--choice-h: ([^;]+)/.exec(touched!)![1], /--choice-h: ([^;]+)/.exec(mouse!)![1]]).toEqual(['44px', '1lh']);

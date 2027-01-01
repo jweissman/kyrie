@@ -5581,14 +5581,16 @@ The most compact was drawn over real pages and looked at hard, and this is what 
 **The classical look is drawn** (OR-14112; the lookbook's classical.html), and the owner has not chosen yet. In it:
 
 - **A place's band** stands along the foot of a desk's screen, the telling at its left and the choices at its right, line beside
-  line. The painting stands on it. On a phone the band has one column, the choices under the telling.
+  line. The painting stands on it. On a phone the band has one column, the choices under the telling; on a phone on its side
+  the words and the choices are beside the painting, as a talk's are beside the likeness.
 - **A talk's panel** is upright at the right, from the head down; what may be said back goes on from what was said. A phone has no
   room for a side, so there it is under the likeness.
 - **With no marks the first line is lit as the page opens,** so that it is seen to be a choice. With marks nothing is lit until a
   key or the hand lights it, so that no light is taken for the page's lead: a lead is a gold mark, a light is a ground.
-- **A long telling grows the band** to two fifths of a desk's window at the most, and settles to three lines once the reader turns
-  to the choices, which stand still at the band's foot. The other way drawn holds three lines and goes on at a press: the drove's
-  opening takes three presses there, and is read at once here. The builder would have it grow.
+- **A long telling grows the band,** and the painting keeps a third of the window at the least, at every size (the lead, the
+  same day). What is more is told after it at a press, and is broken between two sentences, never inside one. Once the
+  reader turns to the choices, which stand still at the band's foot, the telling settles to three lines. A band held at three
+  was drawn too and is let go: the drove's opening took three presses there, and is read at once here.
 - **A choice whose words wrap goes on further in;** one that is shut is dimmer, its reason after it.
 - **In a talk what was said goes by in its own lines,** and what may be said back stays in view.
 - **The lead's builder would keep the mark:** in a talk without it, only the light tells what was said from what may be said.

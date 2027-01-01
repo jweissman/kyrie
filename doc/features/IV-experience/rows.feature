@@ -2344,5 +2344,6 @@ Feature: Rows, lenses and the frame
       their small mark and with none until lit. Acceptance: the owner has seen both and said which; a choice is reached by
       key, by thumb and by a reader that reads aloud in either; the rows are the engine's, four at most
     Note: both are drawn (31 Dec): the lookbook's classical.html, held by test/lookbook. What waits is the owner's choice.
+      Left, should it become a dress: in a talk on a phone on its side a long answer is cut at a line with no sign of more
     Status: open (31 Dec)
     When: M22-gamma, Game
