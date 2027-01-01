@@ -24,6 +24,11 @@ describe('the page runner', () => {
     const offer = PageRunner.offer({ choices: [] }, { rows: [{ id: 'topic:ask', label: 'Ask' }], away, threshold: false });
     expect(offer.rest).toEqual([away]);
   });
+  it('presses the corner only for the mark drawn there, and for none where it is only looked at', () => {
+    const away = { id: 'place:back', label: 'Back (the × in the corner, or Escape)' };
+    expect([PageRunner.leaves('place:back', away), PageRunner.leaves('place:back', undefined)]).toEqual([true, false]);
+    expect([PageRunner.leaves(undefined, away), PageRunner.leaves(undefined, undefined)]).toEqual([false, false]);
+  });
   it('lists no choice of a place that none of its pages holds', () => {
     const [bell, wand, road, cook, stone] = ['bell#look', 'wand#look', 'travel:mill', 'cook#talk', 'stone#look']
       .map(id => ({ id, label: id }));

@@ -5,6 +5,8 @@
 #   scripts/cold-play/judge.sh <round dir>        (CLAUDE_BIN, COLD_MODEL as cold-play.sh)
 set -uo pipefail
 W="$(cd "$(dirname "$0")/../.." && pwd)"; dir="${1:?usage: judge.sh <round dir>}"
+# The round counted from its own log, for the judge to read beside its scores (counts.json).
+bun --config=/dev/null "$W/scripts/cold-play/counts.ts" "$dir" || echo "not counted: $dir" >&2
 { cat "$W/doc/architecture/mission-22/beta/cold/briefs/judge.md"; echo; echo "## The rubric (doc/cold-play/rubric.md, given here: you need read nothing else)"; sed -n '39,123p' "$W/doc/cold-play/rubric.md"
 cat <<EOT
 

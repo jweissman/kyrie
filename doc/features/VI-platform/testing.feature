@@ -972,10 +972,16 @@ Feature: Testing instruments
     When: M22-beta, Instruments
 
   @OR-8134 @P2 @requirement
-  Scenario: A cold round's failures are counted from its log, and its judge is calibrated on the owner's play
-    Wanted: The cold-play rubric read too kindly. The owner, 9 December: "How are our cold play scores so decent while the experience is so poor? I think our rubric needs work." The last scored round read 84 (5 December) while the owner's play of 9 December found seven P1s: the player scored itself on impressions, failures met capped nothing, nothing was counted. Version 2 of the reference loop is written (doc/cold-play/rubric.md: a judge scores, failures cap, anchored levels, the owner's plays as calibration; the reader accepts it, test/small/cold-play-health). Acceptance still open: scripts/cold-play/counts.ts writing counts.json from a round's log (presses per outcome, wasted presses, untold outcomes, repeats, the pacing targets), and the judge's calibration on the owner's play of 9 December under 50 before a version-2 round counts | the owner, 9 December (asks/2026-12-09-rubric.md)
+  Scenario: A cold round's judge is calibrated on the owner's play
+    Wanted: The cold-play rubric read too kindly. The owner, 9 December: "How are our cold play scores so decent while the experience is so poor? I think our rubric needs work." The last scored round read 84 (5 December) while the owner's play of 9 December found seven P1s: the player scored itself on impressions, failures met capped nothing, nothing was counted. Version 2 of the reference loop is written (doc/cold-play/rubric.md: a judge scores, failures cap, anchored levels, the owner's plays as calibration; the reader accepts it, test/small/cold-play-health). A round's presses are counted from its log (OR-14173). Acceptance: the judge's calibration on the owner's play of 9 December under 50 before a version-2 round counts | the owner, 9 December (asks/2026-12-09-rubric.md)
     Status: open (9 Dec)
     When: M22-beta, Instruments
+
+  @OR-14173
+  Scenario: A cold round's presses are counted from its log
+    Spec: test/small/cold-play-counts.test.ts
+    In: the counts of a cold round
+    Test: finds the outcomes, each the first time alone, and the presses that came to nothing
 
   @OR-8147 @P2 @requirement
   Scenario: A landing of documents alone runs the registers' specs alone, once a day
