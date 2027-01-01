@@ -503,6 +503,8 @@ All of it, batch by batch, is in [the news of r5](architecture/mission-22/beta/n
 - **An aim that counts says its count** (OR-8040): "Earn your living · 3 of 20", on the resting scene, by the party and in the Notes.
 - **The gatehouse has its portcullis** (OR-14183), drawn up in the outer arch under the winch room; and a walk of flags round its court.
 - The cartographer has a page of its own with an example that a spec runs, and no file of the runtime reads a disk (OR-14097).
+- **Every rat is seen under the great tree** (OR-14059): the leaves go thin over it and its line is drawn through them. Whoever walks meets the first within
+  eight seconds, and the help goes once it has been used. A run without a page takes a third of the time it did.
 
 ## Next to land
 
