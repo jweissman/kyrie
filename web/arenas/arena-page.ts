@@ -1,6 +1,8 @@
 import type { Point } from 'kyr-cartographer';
 import { ArenaHands } from './arena-hands';
+import type { ArenaPainter } from './arena-painter';
 import { ArenaPicked } from './arena-picked';
+import { ArenaPlain } from './arena-plain';
 import type { ArenaLayer } from './arena-layer';
 import { ArenaPlay, type Rules } from './arena-play';
 import { ArenaTiles } from './arena-tiles';
@@ -9,9 +11,10 @@ import { ArenaUses, type Act } from './arena-uses';
 import { ArenaView } from './arena-view';
 import { ArenaWords } from './arena-words';
 
-// What the page is given: the way back; whoever does what its acts name (DR-693); the rules' figures; and what is laid
-// over its picture.
-export interface Given { leave(): void; acted(act: Act): void; rules?: Rules; layers?: readonly ArenaLayer[] }
+// What the page is given: the way back; whoever does what its acts name (DR-693); the rules' figures; what is laid
+// over its picture; and whoever would draw it before the plain painter does.
+export interface Given { leave(): void; acted(act: Act): void; rules?: Rules; layers?: readonly ArenaLayer[];
+  painters?: readonly (() => ArenaPainter)[] }
 
 // The page behind the title's sword (DR-686, OR-14119): the arenas there are, one of them drawn large, somebody who
 // walks about in it, and a card for whatever of it is pointed at. It knows of no life and touches none.
@@ -40,7 +43,8 @@ export class ArenaPage {
     away.classList.add('arena-away');
     this.choice.append(...arenas.map(a => this.button(a.name, () => { this.named(a); frame.focus(); })));
     page.append(frame, this.choice, this.card, away);
-    this.view = new ArenaView(frame, this.moved.bind(this), given.layers);
+    this.view = new ArenaView(frame, this.moved.bind(this),
+      [...given.painters ?? [], () => new ArenaPlain(given.layers)]);
     this.hands = new ArenaHands(this.view, { look: this.look.bind(this), press: this.press.bind(this),
       walk: this.walked.bind(this), moved: this.fold.bind(this), strike: this.strike.bind(this), use: this.use.bind(this) });
     window.addEventListener('keydown', this.keyed.bind(this));
@@ -121,6 +125,7 @@ export class ArenaPage {
   }
   private look(point: Point): void {
     this.byKeys = false;
+    this.view.peek(this.view.lens.square(point));
     this.told(this.under(point));
   }
   private under(point: Point): Standing | undefined {
@@ -151,7 +156,7 @@ export class ArenaPage {
   }
   private walked(to: Point): void {
     this.play?.head(this.passing ? [0, 0] : to);
-    if (to[0] || to[1]) { this.byKeys = true; this.go(); }
+    if (to[0] || to[1]) { this.byKeys = true; this.view.peek(); this.go(); }
   }
   private go(): void { this.view.lens.follow = this.play?.walk.at; this.view.wake(); }
   // By the keys, what they stand by is what is looked at.
