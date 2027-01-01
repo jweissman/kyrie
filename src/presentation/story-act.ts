@@ -1,4 +1,5 @@
 import type { Operator } from 'kyr-lang';
+import { InstalledBy } from '../installed-by';
 import { Anew } from './anew';
 import { AimAdvances } from './aim-advances';
 import { HeldActs, type Herein } from './held-acts';
@@ -34,11 +35,15 @@ export class StoryAct {
     return aims.filter(a => a.followed || !(HeldActs.herein(at, a)
       || (a.near === 'here' && this.here(frame, a.id).acts > 0) || !!this.asks(frame, a.id)));
   }
+  // A town's own job is none of them: it is the town's, and no story staged in it. The rats under the corn-store fought
+  // for the salter, who had asked it, had taken his job up, and the company was led on from that to the old ways below
+  // for the rest of the day; the innkeeper's row no longer said what there was to ask him (OR-14254).
   // How many acts here would further it, and the one that leads: its next step, where no end of the story is offered
   // beside it; of the ends, which are the player's to choose among (OR-11112), the only one, or the one that has come
   // of what the company did since it last spoke with whoever it is said to (Anew): the answer it went for.
   private static here(frame: PlayerFrame, id: string): { lead?: string; acts: number } {
     const { campaign, rows } = frame, def = Undertakings.held(campaign).find(o => o.id === id);
+    if (InstalledBy.of(def) === InstalledBy.country) { return { acts: 0 }; }
     const moving = AimAdvances.of(campaign, rows, def), ends = AimAdvances.endings(campaign, rows, def);
     const steps = rows.filter(r => moving.has(r.choice.id) && !this.goes(r.action));
     const news = Anew.of(frame);
