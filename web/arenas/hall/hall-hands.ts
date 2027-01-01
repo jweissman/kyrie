@@ -29,21 +29,24 @@ export class HallHands {
   private static readonly ways: Readonly<Record<string, Point>> = { ArrowLeft: [-1, 0], ArrowRight: [1, 0],
     ArrowUp: [0, -1], ArrowDown: [0, 1], KeyA: [-1, 0], KeyD: [1, 0], KeyW: [0, -1], KeyS: [0, 1] };
   private static readonly sizes: Readonly<Record<string, number>> = { '+': 1.25, '=': 1.25, '-': 0.8, _: 0.8 };
+  // Told once that they are done with: nothing is heard of any more.
+  private readonly ends = new AbortController();
   constructor(private readonly on: On) {
-    const { box } = on;
+    const { box } = on, { signal } = this.ends;
     // By the mouse's own events and not the pointer's, which say nothing of a second button pressed while one is held.
-    box.addEventListener('mousedown', this.pressed.bind(this));
-    window.addEventListener('mousemove', e => { this.over = this.at(e); });
-    window.addEventListener('mouseup', e => { if (e.button === 2) { this.let(); } });
-    box.addEventListener('contextmenu', e => { e.preventDefault(); });
-    box.addEventListener('auxclick', e => { e.preventDefault(); });
-    box.addEventListener('wheel', this.wheeled.bind(this), { passive: false });
+    box.addEventListener('mousedown', this.pressed.bind(this), { signal });
+    window.addEventListener('mousemove', e => { this.over = this.at(e); }, { signal });
+    window.addEventListener('mouseup', e => { if (e.button === 2) { this.let(); } }, { signal });
+    box.addEventListener('contextmenu', e => { e.preventDefault(); }, { signal });
+    box.addEventListener('auxclick', e => { e.preventDefault(); }, { signal });
+    box.addEventListener('wheel', this.wheeled.bind(this), { passive: false, signal });
     for (const [name, does] of [['touchstart', this.touched], ['touchmove', this.touched], ['touchend', this.let],
-      ['touchcancel', this.let]] as const) { box.addEventListener(name, does.bind(this), { passive: false }); }
-    window.addEventListener('keydown', this.keyed.bind(this));
-    window.addEventListener('keyup', e => { this.held.delete(e.code); });
-    window.addEventListener('blur', () => { this.held.clear(); this.leads = undefined; });
+      ['touchcancel', this.let]] as const) { box.addEventListener(name, does.bind(this), { passive: false, signal }); }
+    window.addEventListener('keydown', this.keyed.bind(this), { signal });
+    window.addEventListener('keyup', e => { this.held.delete(e.code); }, { signal });
+    window.addEventListener('blur', () => { this.held.clear(); this.leads = undefined; }, { signal });
   }
+  lets(): void { this.ends.abort(); }
   private at({ clientX, clientY }: { clientX: number; clientY: number }): Point {
     const { left, top } = this.on.box.getBoundingClientRect();
     return [clientX - left, clientY - top];

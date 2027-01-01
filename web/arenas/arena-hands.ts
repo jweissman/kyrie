@@ -31,16 +31,28 @@ export class ArenaHands {
   private static readonly walks = 0.34;
   private slow = false;
   private static readonly keys: Readonly<Record<string, number>> = { '+': 1.35, '=': 1.35, '-': 1 / 1.35, _: 1 / 1.35 };
-  constructor(private readonly view: ArenaView, private readonly told: Told) {
-    const { box } = view;
-    box.addEventListener('pointerdown', this.pressed.bind(this));
-    box.addEventListener('pointermove', this.moved.bind(this));
-    for (const ends of ['pointerup', 'pointercancel'] as const) { box.addEventListener(ends, this.let.bind(this)); }
-    box.addEventListener('pointerleave', () => { this.over = undefined; });
-    box.addEventListener('wheel', this.wheeled.bind(this), { passive: false });
-    window.addEventListener('keydown', this.keyed.bind(this));
-    window.addEventListener('keyup', e => { if (this.held.delete(e.code) || this.paced(e)) { this.headed(); } });
-    window.addEventListener('blur', () => { this.held.clear(); this.headed(); });
+  constructor(private readonly view: ArenaView, private readonly told: Told) { this.takes(); }
+  // Whether anything of the hands is heard here: not while the page is lent to a run, whose own hands are heard then.
+  private heard = new AbortController();
+  lets(): void {
+    this.heard.abort();
+    this.held.clear();
+    this.down.splice(0);
+    [this.over, this.slow] = [undefined, false];
+  }
+  takes(): void {
+    const { view: { box } } = this, { signal } = this.heard = new AbortController();
+    box.addEventListener('pointerdown', this.pressed.bind(this), { signal });
+    box.addEventListener('pointermove', this.moved.bind(this), { signal });
+    for (const ends of ['pointerup', 'pointercancel'] as const) {
+      box.addEventListener(ends, this.let.bind(this), { signal });
+    }
+    box.addEventListener('pointerleave', () => { this.over = undefined; }, { signal });
+    box.addEventListener('wheel', this.wheeled.bind(this), { passive: false, signal });
+    window.addEventListener('keydown', this.keyed.bind(this), { signal });
+    window.addEventListener('keyup', e => { if (this.held.delete(e.code) || this.paced(e)) { this.headed(); } },
+      { signal });
+    window.addEventListener('blur', () => { this.held.clear(); this.headed(); }, { signal });
   }
   // What the hand is over is looked at again, the view having moved under it.
   again(): void { if (this.over && !this.down.length) { this.told.look(this.over); } }

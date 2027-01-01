@@ -172,7 +172,7 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('the plain hall by hand', () => {
     // By Escape their things are opened, and the way out is pressed for there.
     const escapes = async (): Promise<void> => {
       await page.keyboard.press('Escape');
-      await frame.getByRole('button', { name: 'Leave the hall' }).click();
+      await frame.getByRole('button', { name: 'Leave the run' }).click();
     };
     for (const back of [escapes, async () => frame.locator('#hall-away').click()]) {
       await frame.getByRole('button', { name: 'Rats in the hall' }).click();

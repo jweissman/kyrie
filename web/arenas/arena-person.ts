@@ -20,9 +20,17 @@ export class ArenaPerson {
   get figures(): Figures { return this.rules[this.of] ?? ArenaPerson.nobody; }
   get name(): string { return `A ${this.of}`; }
   get look(): Look { return { ...ArenaPerson.dressed[this.of], holds: this.rules[this.of]?.holds ?? 'cudgel' }; }
+  // The callings there is a run for under the hall (DR-730).
+  static readonly runs: ReadonlySet<string> = new Set(['mage']);
   // Whether a class can be played, by which its crystal is awake.
-  can(of: string): boolean { return !!this.rules[of]; }
-  becomes(of: string): void { if (this.can(of)) { [this.of, this.left] = [of, this.rules[of]!.hp]; } }
+  can(of: string): boolean { return !!this.rules[of] && ArenaPerson.runs.has(of); }
+  // A calling is lent to be tried, and is then kept, or given back: nobody in particular again.
+  tried = false;
+  becomes(of: string): void {
+    if (this.can(of)) { [this.of, this.left, this.tried] = [of, this.rules[of]!.hp, true]; }
+  }
+  keeps(): void { this.tried = false; }
+  gives(): void { [this.of, this.tried] = ['commoner', false]; this.whole(); }
   // The rooms and the ways they have stood in, of each arena by its kind.
   private readonly rooms = new Map<string, Set<string>>();
   been(kind: string): Set<string> {

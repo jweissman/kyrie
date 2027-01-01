@@ -5,6 +5,7 @@ import type { Act } from './arena-uses';
 import { HallPainter } from '../effects/hall-painter';
 import { ArenaPage } from './arena-page';
 import { FigurePlayed } from './figure/figure-played';
+import { HallBelow } from './hall/hall-below';
 
 // The arenas' own script, loaded with their page when the title's sword is pressed. The arenas themselves are drawn as
 // the site is built (scripts/arenas/kept.ts) and come beside it, in made/arenas.js. Left for the title it was opened
@@ -21,20 +22,23 @@ class ArenasMain {
   private static does(this: void, act: Act): void { 
     const { page } = ArenasMain;
     if (act.does === 'become') { page?.becomes(act.of); }
+    else if (act.does === 'keeps') { page?.keeps(); }
+    else if (act.does === 'gives back') { page?.gives(); }
     else if (act.does === 'errand') { page?.errand(act.errand); }
     else if (act.does === 'read') { page?.reads(act.thing, act.held); }
     else { void page?.comes(act.to); }
   }
-  // What is played on a page of its own: a run in the practice hall (OR-14057). It leads back to the arena it was left
-  // from, by its kind (HallMain.leave).
-  private static rats(this: void, from = ''): void { location.href = `hall/index.html?from=${from}`; }
-  // And every beast and people there is, to be turned about one by one (OR-14320).
+  // On a page of its own, which leads back to the arena it was left from: every beast and people there is, to be turned
+  // about one by one (OR-14320).
   private static beasts(this: void, from = ''): void { location.href = `beasts/index.html?from=${from}`; }
   static start(): void {
     const { kyrieArenas = [], kyrieRules } = window as { kyrieArenas?: Arena[]; kyrieRules?: Rules };
     ArenasMain.page = new ArenaPage(document.getElementById('arenas')!, kyrieArenas, { leave: ArenasMain.leave, rules: kyrieRules,
       painters: ArenasMain.painters(), acted: ArenasMain.does, first: location.hash.slice(1),
-      places: [{ name: 'Rats in the hall', goes: ArenasMain.rats }, { name: 'Beasts and peoples', goes: ArenasMain.beasts }] });
+      runs: new HallBelow(),
+      places: [{ name: 'Beasts and peoples', goes: ArenasMain.beasts }] });
+    // For whoever measures the page or walks it by script.
+    Object.assign(window, { kyrieArenasPage: ArenasMain.page });
     window.focus();
   }
 }

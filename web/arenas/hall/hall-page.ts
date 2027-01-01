@@ -1,4 +1,5 @@
 import type { Point } from 'kyr-cartographer';
+import type { ArenaLeads } from '../arena-leads';
 import type { ArenaPainter } from '../arena-painter';
 import { HallCarried } from './hall-carried';
 import { HallFalls } from './hall-falls';
@@ -15,6 +16,9 @@ import { HallWords } from './hall-words';
 // The plain hall on the page (OR-13983). In every frame the hand is read first, whoever it walks is moved, and the view
 // with them, and only then is anything else thought of (OR-14205): they stand always at the middle of it, and the floor
 // goes by. What it is drawn on is its stage's (HallStage).
+// leaves: how it is left. near: how many points of the page there are to a square at first, where that is known. leads:
+// the ways out of it that are walked on to, each of which leaves it too.
+interface Given { rules: HallRules; room: Room; leaves(): void; near?: number; leads?: ArenaLeads }
 export class HallPage implements OnStage {
   private readonly still: boolean;
   readonly lens: HallStage['lens'];
@@ -41,9 +45,11 @@ export class HallPage implements OnStage {
   private readonly small = matchMedia('(pointer: coarse)').matches;
   private readonly lights = new HallLights({ ready: this.readies.bind(this), on: this.isLit.bind(this),
     turns: this.turns.bind(this), why: this.why.bind(this) });
-  // leaves: how the page is left.
-  constructor(stage: HallStage, { rules, room, leaves }: { rules: HallRules; room: Room; leaves(): void }) {
-    const { box } = stage;
+  // When all there is to see of it at first can be drawn.
+  readonly ready: Promise<unknown>;
+  constructor(private readonly stage: HallStage, private readonly given: Given) {
+    const { box } = stage, { rules, room, leaves, near = 0 } = given;
+    this.nearer = near;
     this.rules = rules;
     [this.still, this.lens, this.page] = [stage.still, stage.lens, stage.page];
     [this.painters, this.frames, this.spared] = [stage.painters, stage.frames, stage.spared];
@@ -55,12 +61,12 @@ export class HallPage implements OnStage {
       tabs: this.tabs.bind(this) });
     this.things = new HallCarried(rules, { stops: this.play.stops.bind(this.play), leaves, sound: this.play.sound });
     this.words = new HallWords({ takes: this.play.takes.bind(this.play), begins: this.begins.bind(this),
-      opens: this.opens.bind(this) });
+      opens: this.opens.bind(this), ...given.leads && { leaves } });
     box.after(this.words.box, this.lights.line);
     this.words.box.hidden = true;
     stage.shows(this);
     // A phone is not asked for so much of its own accord.
-    if (!this.small) { void this.lights.set(); }
+    this.ready = this.small || this.isLit() ? this.readies() : this.lights.set();
   }
   private static async waits(this: void): Promise<void> { await new Promise(done => { setTimeout(done, 4); }); }
   private floor(by: ArenaPainter): HallFloor {
@@ -73,7 +79,7 @@ export class HallPage implements OnStage {
   // whether there is anybody to draw them. The rest of it comes in as it is made, and the play goes on meanwhile.
   private async readies(): Promise<boolean> {
     const { painters, page, play: { room: { arena } } } = this;
-    const by = painters.other();
+    const by = this.small || painters.now.ahead ? painters.now : painters.other();
     await Promise.all([painters.ready({ arena, canvas: page.dots }, HallPage.waits, () => false),
       by && this.floor(by).ready?.()]);
     return !!painters.other();
@@ -132,6 +138,17 @@ export class HallPage implements OnStage {
     if (this.painters.paint(this.scene.frame({ size, points, canvas: dots, seconds: now / 1000,
       still: this.still, spared: this.spared.gone, lit: this.isLit() })) === undefined) { this.lights.failed(); }
     this.says();
+    const { given: { leads, leaves }, play: { walk } } = this;
+    if (!this.play.still && leads?.at(walk.at, walk.pace < 0.05)) { leaves(); }
+  }
+  // Over and done with, and nothing of it is left on the page; what it came to, in a line.
+  ends(): string {
+    const { stage, hands, things, rules, words, lights, floors, play: { done: { fell }, over } } = this;
+    for (const one of [stage, things, rules, lights]) { one.ends(); }
+    hands.lets();
+    words.box.remove();
+    for (const floor of floors.values()) { floor.drop?.(); }
+    return rules.you ? HallWords.came(rules.you, fell, !!over) : '';
   }
   // Over whoever walks, to the whole point of the screen, so that neither they nor the floor tremble.
   private looks(ms: number): void {

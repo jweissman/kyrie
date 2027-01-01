@@ -14,7 +14,7 @@ class HallMain {
     const room = HallMain.room(), key = HallMain.asked('key') ?? HallRules.key();
     const rules = new HallRules(HallMain.worker(), key, HallRoom.floor(room));
     document.getElementById('hall-away')!.addEventListener('click', HallMain.leave);
-    const stage = new HallStage(document.getElementById('hall')!, [HallMain.full]);
+    const stage = HallStage.own(document.getElementById('hall')!, [HallMain.full]);
     const page = new HallPage(stage, { rules, room, leaves: HallMain.leave });
     // Before the things of whoever plays hear of it themselves, and let go of what is in the hand.
     window.addEventListener('keydown', e => {

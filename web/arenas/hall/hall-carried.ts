@@ -20,7 +20,7 @@ export class HallCarried {
     this.box.setAttribute('aria-label', 'What you wear and carry');
     root.className = 'pack-page';
     ways.className = 'hall-ways';
-    ways.append(HallCarried.way('Back to the hall', this.shut.bind(this)), HallCarried.way('Leave the hall', on.leaves),
+    ways.append(HallCarried.way('Back to the run', this.shut.bind(this)), HallCarried.way('Leave the run', on.leaves),
       this.sounds(on.sound));
     this.box.append(root, ways);
     document.body.append(this.box);
@@ -60,6 +60,8 @@ export class HallCarried {
   }
   // Whether something of them is in the hand, which Escape lets go of first.
   get holds(): boolean { return this.open && !!this.box.querySelector('[data-holds]'); }
+  // The run is over, and all of this with it.
+  ends(): void { this.page.ends(); this.box.remove(); }
   private shut(): void {
     this.open = false;
     this.page.lets();
