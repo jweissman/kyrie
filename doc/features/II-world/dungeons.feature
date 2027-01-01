@@ -1460,6 +1460,12 @@ Feature: Dungeons and sites
       different ages hold different books; one book taken up is carried off and is gone from its shelf, with nothing else on the
       floor moved; a card promises no find
     Status: open (31 Dec): the described card is OR-14121's; left are the card on the page (OR-14119), and told and taken up
+    Next: 1. Measure what a module brought in by Campaign.install costs in the middle of a life; all below waits on that.
+      2. Told: what somebody says of a shelf is kept with the life, by the shelf's name, and the card says it from then on.
+      3. Taken up: a small module of the book's kind, the book, its room and the act of reading it, as antique-books.kyrt
+      writes them, brought in by that door, with a step of its own in the life's record, so that a replay has it at the same
+      place. The card leaves out a spine whose book is in the world. Only the world takes a thing up, and for a reason:
+      somebody asked for it, or a story wants it. Opening a card never does
     When: M22-gamma, World
 
   @OR-14146 @P2 @requirement
@@ -1529,8 +1535,10 @@ Feature: Dungeons and sites
     Test: is the same for the same thing whenever it is asked, and another for the shelf beside it
     Test: is fitted to its age: two libraries of different ages hold different books
     Test: is whole sentences with every name set in, no title twice on a shelf, and no find promised
+    Test: has words of its own on every tomb of a floor, the same whatever order the tombs are named in
     Test: is nothing for a kind that the world has no answer for yet
-    Status: closed (31 Dec, shelf-1231)
+    Status: closed (31 Dec, shelf-1231 and shelf-stones-1231): whoever asks of a tomb names the tombs of its floor with it
+      (Asked.tombs), and no two have the same words while there are words left
 
   @OR-14116 @P2 @requirement
   Scenario: A dozen great arenas, each playing unlike the others
