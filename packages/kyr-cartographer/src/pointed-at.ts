@@ -77,7 +77,8 @@ export class PointedAt {
     return [...doors.map(d => this.door(d.way, d.kind, [[d.square % width, Math.floor(d.square / width)]],
       on => { DoorsAndStairs.door(plan, d, stone, on); })),
     ...leaving.flatMap(l => l.door && l.mouth
-      ? [this.door(l.id, l.door, [[l.at[0], l.at[1]], ...l.mouth.flat()], on => { DoorsAndStairs.leaf(l, stone, on); })] : [])];
+      ? [this.door(l.id, l.door, [[l.at[0], l.at[1]], ...l.mouth.flat()],
+        on => { DoorsAndStairs.leaf(l, stone, on); })] : [])];
   }
   // at: where it hangs, and of one as wide as a gate all that it is hung in.
   private door(way: string, kind: string, [[x, y], ...mouth]: readonly [Point, ...Point[]],
