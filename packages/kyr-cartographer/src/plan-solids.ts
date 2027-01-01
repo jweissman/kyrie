@@ -1,3 +1,4 @@
+import { Traditions } from './traditions';
 import { Candles } from './candles';
 import { Ground } from './ground';
 import type { Box, FloorPlan, PlanFixture, Point, Side } from './plan-types';
@@ -13,6 +14,8 @@ export class PlanSolids {
   // How far a foot is kept from any wall.
   static readonly margin = 0.08;
   static readonly high: Partial<Record<StructureThing, number>> = { pillar: 0.75, tomb: 0.35, bier: 0.2, altar: 0.45,
+    gabledchair: 1.11, pegchair: 0.94, latticechair: 1.09, bentchair: 1.09, bronzechair: 1.10, sailchair: 0.96,
+    quaygate: 1.90, fellgate: 1.68, courtarch: 1.88, boughgate: 1.88, statearch: 1.94, sailgate: 1.66,
     tor: 1.18, hoodoo: 1.64, serac: 1.51, basalt: 1.55, tidepool: 0.4, flowstone: 1.32,
     handrail: 0.81, bracken: 0.56, pricklypear: 1.1, heather: 0.45, fireweed: 1.05, iris: 0.92,
     bulrush: 0.99, glowcaps: 0.92, bamboo: 1.42,
@@ -85,6 +88,7 @@ export class PlanSolids {
       : kind === 'font' ? this.round.font! * this.fontScale(w, h) : this.round[kind];
     if (r) { return [x + w / 2 - r, y + h / 2 - r, r * 2, r * 2]; }
     // A seat is as wide on one square as on two.
+    if (Traditions.of(kind) && !Traditions.portal(kind)) { return [x + 0.13, y + 0.13, w - 0.26, h - 0.26]; }
     const narrow = kind === 'throne' && (facing % 2 ? w : h) < 2 ? 0.5 : 0;
     const [left, back, right, front] = (this.apart[kind] ?? this.little).map((n, i) => i % 2 ? n : n - narrow);
     const [l, t, e, f] = [[back, left, front, right], [left, back, right, front], [front, left, back, right],
@@ -121,7 +125,9 @@ export class PlanSolids {
   }
   // Everything that stands or lies in the rooms, the farther back before the nearer.
   static of(plan: Pick<FloorPlan, 'fixtures'>): Solid[] {
-    return plan.fixtures.map(f => ({ ...f, foot: this.foot(f), high: this.high[f.kind] ?? 0,
+    const parts = plan.fixtures.flatMap(f => Traditions.portal(f.kind)
+      ? Traditions.posts(f.at).map(at => ({ ...f, at })) : f);
+    return parts.map(f => ({ ...f, foot: this.foot(f), high: this.high[f.kind] ?? 0,
       ...this.is(f.kind) ? { round: true as const } : {} }))
       .sort((a, b) => a.foot[1] + a.foot[3] - b.foot[1] - b.foot[3]);
   }

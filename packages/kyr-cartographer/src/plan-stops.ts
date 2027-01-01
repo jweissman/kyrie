@@ -26,6 +26,7 @@ export class PlanStops {
     bracken: 'nothing', heather: 'nothing', fireweed: 'nothing', iris: 'nothing', bulrush: 'nothing',
     glowcaps: 'nothing', pricklypear: 'step', bamboo: 'step',
     roots: 'nothing', bones: 'nothing', rubble: 'nothing', mushroom: 'nothing', flowers: 'nothing', lily: 'nothing',
+    quaygate: 'both', fellgate: 'both', courtarch: 'both', boughgate: 'both', statearch: 'both', sailgate: 'both',
     bracketlamp: 'nothing', fishsign: 'nothing', anchorsign: 'nothing', innsign: 'nothing',
     smithforge: 'both', slates: 'both', carrel: 'both', bellframe: 'both', topiary: 'both',
     foldingscreen: 'both', reliquary: 'both',

@@ -38,6 +38,13 @@ p{color:#c7d0cb}#filters{padding-bottom:6px}#filters button{font-size:14px}
 #line button{margin-top:12px}#related{margin:8px 0 14px}#related button,#study button{font-size:14px}
 #browse{display:flex;align-items:center;flex-wrap:wrap;gap:12px;margin-top:18px}
 #browse label{flex:0 1 290px}#browse p{margin:12px 0 0;font-size:14px}
+#dialects{display:grid;gap:16px;margin:18px 0;grid-template-columns:repeat(auto-fit,minmax(min(100%,338px),1fr))}
+#dialects article{border-top:1px solid #526367;padding:15px 0}
+#dialects h2{margin-bottom:6px}#dialects nav{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+#dialects button{padding:0 0 8px;overflow:hidden}
+#dialects img{width:100%;display:block;margin-bottom:8px}
+#dialects button:first-child{grid-column:span 2}
+#dialects p{margin-top:10px}
 #reading{font-size:14px;max-width:82ch}#reading:empty{display:none}
 @media(max-width:1060px){#tools{grid-template-columns:repeat(4,minmax(0,1fr))}#tools label:first-child{grid-column:span 2}}
 @media(max-width:790px){body{padding:14px}#study{grid-template-columns:1fr;gap:12px}#browse label{flex:auto}#browse p{margin:0}h1{font-size:32px}#tools{grid-template-columns:1fr 1fr}#tools label:first-child{grid-column:1/-1}
@@ -55,7 +62,8 @@ Use the sample filter to look for alternatives. A zero opens the unused fittings
 </details>
 <section id="browse">
 <label>Room study<select id="scene"></select></label>
-<button id="showTraces">Traces of life</button><p>Explore a 12 × 8 room or a detail underfoot.</p></section>
+<button id="showTraditions">Regional traditions</button><button id="showTraces">Traces of life</button><p>Explore a 12 × 8 room or a detail underfoot.</p></section>
+<section id="dialects" hidden aria-label="Regional building traditions"></section>
 <section id="study" hidden>
 <img id="roomView" alt="">
 <div><small id="measure"></small><h2 id="title"></h2><p id="principle"></p><p id="line"></p>
@@ -139,9 +147,29 @@ function showRoom(id){
  el('keep').onclick=()=>{ids.forEach(i=>saved.add(i));refresh()};
  el('copyRoom').onclick=()=>copy(el('copyRoom'),JSON.stringify(r,null,2))
 }
+const regional='regional traditions';
+function compare(){
+ const panel=el('dialects');
+ panel.hidden=el('q').value!==regional||pinned||use||fields.some(k=>k!=='q'&&el(k).value);
+ if(panel.hidden||panel.children.length)return;
+ for(const {record:r,picture} of studies){
+   const pair=roomItems(r.id).filter(i=>items[i].cycle===regional);
+   if(!pair.length)continue;
+   const row=node('article',''),nav=node('nav','');
+   row.append(node('h2',items[pair[0]].tags[0]),nav,node('p',r.principle));
+   const tile=(name,src,visit)=>{
+     const b=node('button',''),img=node('img','');img.src='data:image/png;base64,'+src;img.alt='';
+     b.append(img,node('span',name));b.onclick=visit;nav.append(b)
+   };
+   tile(r.rooms[0].name,picture,()=>{study(r.id);el('browse').scrollIntoView()});
+   for(const i of pair)tile(items[i].subject==='seating'?'Chair':'Doorway',pictures[i],()=>inspect(i));
+   panel.append(row)
+ }
+}
 function init(){
  option('scene','','Browse the full collection');
  for(const s of studies)option('scene',s.record.id,s.record.rooms[0].name);
+ el('showTraditions').onclick=()=>{clear();el('q').value=regional;refresh()};
  el('showTraces').onclick=()=>{clear();el('group').value='trace';refresh()};
  el('scene').onchange=()=>study(el('scene').value);el('leave').onclick=()=>study('');
  for(const [field,all] of [['role','All roles'],['material','All surfaces']]){
@@ -175,7 +203,7 @@ function remember(){
  for(const k of fields)if(el(k).value)query.set(k,el(k).value);
  if(use)query.set('use',use);
  const key=query.size===1&&query.has('scene')?query.get('scene'):query.toString();
- const hash=key==='group=trace'?'traces':key==='group=cycles'?'cycles':key;
+ const hash=key==='q=regional+traditions'?'traditions':key==='group=trace'?'traces':key==='group=cycles'?'cycles':key;
  if(location.hash.slice(1)!==hash)history.replaceState(null,'',hash?'#'+hash:location.href.split('#')[0])
 }
 function matches(r,i,terms){
@@ -193,7 +221,7 @@ function matches(r,i,terms){
  return terms.every(t=>words.includes(t))
 }
 function refresh(){
- remember();showRoom(el('scene').value);
+ remember();compare();showRoom(el('scene').value);
  el('reading').textContent=advice[el('role').value]||'';
  const terms=el('q').value.toLowerCase().trim().split(/\s+/);
  results=items.map((_,i)=>i).filter(i=>matches(items[i],i,terms));
@@ -253,6 +281,7 @@ function restore(){
  if(uses.includes(query.get('use')))use=query.get('use');
  const selected=studies.find(s=>'#'+s.record.id===location.hash);
  if(selected)el('scene').value=selected.record.id;
+ if(location.hash==='#traditions')el('q').value=regional;
  if(location.hash==='#studies')el('scene').value=studies[0].record.id;
  if(location.hash==='#traces')el('group').value='trace';
  if(location.hash==='#cycles')el('group').value='cycles';

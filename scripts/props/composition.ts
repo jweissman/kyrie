@@ -5,6 +5,7 @@ import type { Item } from './inventory';
 // Use the most visible surface for matching pieces, even where a frame uses several materials.
 const roles = {
   focus: [
+    'quaygate fellgate courtarch boughgate statearch sailgate',
     'streetshrine wellhouse',
     'rosebower audiencechair throne greatthrone sunthrone fountain oldtree willow quadrant bellframe telescope orrery',
     'equator great-orrery eclipse-engine tidal-clock celestial-reckoner meridian harmonic-array turbine machine',
@@ -19,6 +20,7 @@ const roles = {
     'shelf barrel tree fir palm spike nestboxes cedar ladder-back blue-fan folding-seat cane-chair brazier',
   ],
   support: [
+    'gabledchair pegchair latticechair bentchair bronzechair sailchair',
     'noticeboard rainbarrel oakdoor windowseat dropcounter',
     'counter settle foldingbench stool sofa herbbed slates lectern writingdesk scrollrack handpump capstan windlass',
     'console tank washboard cedartub laver washstand cobbler washingline netrack table anvil sawbench dryingrack',
@@ -43,6 +45,7 @@ const roles = {
 
 const materials = {
   timber: [
+    'gabledchair latticechair bentchair quaygate boughgate',
     'hitchrail noticeboard wicket shutterbox cellarhatch oakdoor rainbarrel',
     'dropcounter counter rope-bollard rosebower settle foldingbench bench stool pew ladder-back folding-seat cane-chair',
     'carrel lectern writingdesk scrollrack capstan windlass washboard cedartub washstand cobbler netrack table',
@@ -53,9 +56,11 @@ const materials = {
   ],
   textile: [
     'bookstall potstall flowerstall cheesestall breadstall fishstall fruitstall silkstall spicestall audiencechair',
+    'pegchair sailchair sailgate',
     'windowseat sofa blue-fan washingline pilgrimcot daybed bed greatbed vestments foldingscreen sacks',
   ],
   metal: [
+    'bronzechair',
     'bootscraper',
     'throne greatthrone sunthrone quadrant bellframe balance telescope orrery equator moon-wheel great-orrery',
     'eclipse-engine tidal-clock celestial-reckoner meridian harmonic-array handpump panel console tank turbine machine',
@@ -64,6 +69,7 @@ const materials = {
     'gull-helm grey-mail sentinel',
   ],
   stone: [
+    'fellgate courtarch statearch',
     'streetshrine mountingblock wellhouse milestone vinewall runnel',
     'birdbath fountain slates sundial laver millstone grindstone charcoal-kiln altar highaltar font idol sun-font',
     'coldoven breadoven well basin pillar tomb graveslab obelisk snow-cairn statue figure figurine poet-bust',

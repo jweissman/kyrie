@@ -1,5 +1,6 @@
 import type { Point } from '../plan-types';
 import type { StructureThing } from '../structure-types';
+import { Traditions, traditions } from '../traditions';
 import { Candles } from '../candles';
 import type { Binding } from './thing-brush';
 import type { Brush, Colour } from './brush';
@@ -45,7 +46,8 @@ export class Broken {
     return { how, foot, high, colour };
   }
   static of(kind: StructureThing, shed: readonly Binding[]): readonly Piece[] {
-    return [...this.by[kind] ?? [], ...shed.map(({ colour, from }, i): Piece => ({
+    const id = Traditions.of(kind), form = id && traditions[id].chair === kind ? 'chair' : kind;
+    return [...this.by[form] ?? [], ...shed.map(({ colour, from }, i): Piece => ({
       how: i % 3 ? 'cover' : 'book', foot: [i % 3 ? 0.2 : 0.39, 0.26], high: 0.07, colour, from, spill: true,
     }))];
   }

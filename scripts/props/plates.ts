@@ -10,10 +10,13 @@ import { Inventory, type Item } from './inventory';
 export class Plates {
   private static readonly side = 196;
   static room(record: Structure): string {
-    const plan = StructurePlan.of(record), [x, y, w, h] = plan.rooms[0]!.at;
+    const plan = StructurePlan.of(record);
     const top = Math.min(...plan.rooms.map(room => room.at[1]));
-    const from = top - (top < y ? 4 : 3);
-    const view = new PlanRelief(plan, 40, { part: [x - 1, from, w + 2, y + h - from + 1], close: true });
+    const from = top - (plan.rooms.length > 1 ? 4 : 3);
+    const left = Math.min(...plan.rooms.map(r => r.at[0]));
+    const right = Math.max(...plan.rooms.map(r => r.at[0] + r.at[2]));
+    const bottom = Math.max(...plan.rooms.map(r => r.at[1] + r.at[3]));
+    const view = new PlanRelief(plan, 40, { part: [left - 1, from, right - left + 2, bottom - from + 1], close: true });
     return Pictures.png(view.picture(record.id)).toString('base64');
   }
   static of(items: readonly Item[]): string[] {

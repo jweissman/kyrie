@@ -2,6 +2,48 @@
 
 1 January 2027 · [DR-687](../DECISIONS.md#dr-687--the-tools-on-a-plan-tell-the-work-of-the-room--2026-12-31--active)
 
+## Integrator handover
+
+Start with the [visual picker](../dev/authoring.md#choosing-a-map-prop). Rebuild it from the branch.
+
+```sh
+scripts/machine/heavy.sh bun scripts/props.ts html > /tmp/kyrie-prop-inventory.html
+```
+
+- **In play.** Walk the palace library and the market basin. Check the aisles between shelves,
+  the approaches to the stalls and the route past the fountain. The counts in
+  `bun scripts/props.ts report` keep the sample places separate from the room studies.
+- **For the city builder.** Compare `#lane`, `#shop` and `#traditions` in the picker. These are
+  reusable plans. Choosing a regional chair alone leaves the rest of a district unchanged.
+  Keep openings with their posts and turn the whole plan together. Check the garden gate and
+  the shop delivery route after turning. See `test/city-ward.test.ts`.
+- **On impact.** Strike the candle group and the bookcase. Look for separate candles and books
+  leaving the shelves. In `web/arenas/arena-play.ts`, keep both sources of change to
+  `ArenaPlay.pointed`. People can arrive or leave while props stand still. A moving prop can
+  change position between ticks even with the same people present. Check that a bystander
+  remains selectable when a prop breaks and that fragments drop out of the targets.
+  See `test/arena-people.test.ts`, `test/small/arena-play.test.ts` and `test/floors-loose.test.ts`.
+
+## Regional building traditions
+
+Choose **Regional traditions** in the picker, or open `#traditions`. Each hall opens its own
+study. The two smaller pictures give the records for the chair and doorway.
+
+| Tradition | Hall | Detail to carry into another building |
+| --- | --- | --- |
+| River merchant | Weigh house | A peak over green slats, picked out in oak |
+| Highland | Winter moot | A broad peg through red wool, beneath a low stone lintel |
+| Southern court | Water court | Blue diamonds cut through the back and the sides of the arcade |
+| Woodland | Foresters’ lodge | A fork that carries a leaf or a light |
+| Imperial | Hall of petitions | Bronze shoes and a diamond inside a diamond |
+| Coastal poor | Net menders’ hall | Rope round the timbers and a red patch on old canvas |
+
+Use `CivicHalls.of('southern')` from `src/topology/city/civic-halls.ts` for a whole plan.
+For a single door, `CivicHalls.entrance('southern', [5, 7], 'square', 'hall')` returns a
+`fixture` for the square and a `way` through the wall. Allow four squares along the north
+edge of the square, one for each post and two for passage. The hall floor ends one square
+north of the posts. Turn the assembled plan together. The chairs can move independently.
+
 ## A room in the thickness of a wall
 
 In the picker try `#oriel`, `#inglenook`, `#reader` and `#shop`. Copy a plan for the whole
@@ -72,12 +114,12 @@ surface. The room studies also connect related objects across different uses.
 
 | Suggested role | Fixture kinds | Absent from nine samples | Newly shown in studies |
 | --- | ---: | ---: | ---: |
-| Focus | 45 | 22 | 6 |
-| Support | 54 | 17 | 7 |
+| Focus | 51 | 28 | 12 |
+| Support | 60 | 23 | 13 |
 | Rhythm | 38 | 12 | 9 |
 | Accent | 34 | 14 | 9 |
 | Ground | 19 | 13 | 5 |
-| Total | 190 | 78 | 36 |
+| Total | 202 | 90 | 48 |
 
 The nine samples are the first four places and the five town courts. Count a fixture once across their
 union. Keep the studies separate so a demonstration cannot improve the result for the places being

@@ -1952,6 +1952,11 @@ Feature: Dungeons and sites
     In: the five town courts
     Test: keeps a two-square street through each court and all its ground in reach through every turn
 
+  Scenario: A civic hall has the chair and the open portal of its region
+    Spec: test/city-ward.test.ts
+    In: regional traditions
+    Test: pairs a movable chair with a doorway that stops a shot only at its posts
+
   Scenario: A wall recess opens to the room and the shop counter leaves a way to the stock
     Spec: test/city-ward.test.ts
     In: a builder choosing a group of fittings

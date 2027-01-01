@@ -1,4 +1,5 @@
 export { Traces, traces, type Trace } from './traces';
+export { Traditions, traditions, type Tradition, type RegionalPiece } from './traditions';
 export { Street, street, type StreetPiece } from './street';
 export { Town, town, type TownPiece, type Quarter } from './town';
 export { harbour, Harbour, type HarbourPiece } from './harbour';

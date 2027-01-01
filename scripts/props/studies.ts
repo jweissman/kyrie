@@ -1,9 +1,10 @@
+import { CivicHalls } from '../../src/topology/city/civic-halls';
 import { Recesses, type Recess } from '../../src/topology/city/recesses';
 import { Frontages } from '../../src/topology/city/frontages';
 import type { Item } from './inventory';
 import { CourtStone } from '../../src/topology/city/court-stone';
-import { Traces, type Trace, type Box, type Glazing, type Structure, type StructureFinish, type StructureFixture,
-  type StructureLaid, type StructureMark, type StructureTheme, type StructureThing } from 'kyr-cartographer';
+import { traditions, Traditions, Traces, type Trace, type Box, type Glazing, type Structure, type StructureFinish,
+  type StructureFixture, type StructureLaid, type StructureMark, type StructureTheme, type StructureThing } from 'kyr-cartographer';
 
 // Every study takes the same twelve by eight bay with a two-square opening at the south.
 // Its first piece sets the subject. Leave space for the activity described in the principle.
@@ -176,7 +177,7 @@ const studies: Study[] = [
 ];
 
 export class Studies {
-  private static readonly records = studies.map(Studies.build);
+  private static readonly records = [...studies.map(Studies.build), ...Traditions.all.map(id => CivicHalls.of(id))];
   static arrangements(): Structure[] { return structuredClone(this.records); }
 
   private static build({ id, name, principle, theme, finish, sky, glazing, pieces, floor, medallion,
@@ -206,6 +207,7 @@ export class Studies {
   }
 
   static terms(ids: readonly string[]): string[] {
-    return studies.filter(s => ids.includes(s.id)).flatMap(s => [s.name, ...s.terms]);
+    return [...studies.filter(s => ids.includes(s.id)).flatMap(s => [s.name, ...s.terms]),
+      ...Traditions.all.filter(id => ids.includes(id)).map(id => traditions[id].name)];
   }
 }

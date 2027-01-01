@@ -1,4 +1,7 @@
 import { PlanSolids } from '../plan-solids';
+import { Traditions } from '../traditions';
+import { Portals } from './portals';
+import { RegionalChairs } from './regional-chairs';
 import { Street } from '../street';
 import { Streetside } from './streetside';
 import { Farmstead } from './farmstead';
@@ -38,7 +41,15 @@ export class Fittings extends Workshop {
     'telescope', 'sawbench', 'bellows', 'grindstone',
     'quintain', 'shields', 'kneadingboard', 'washstand', 'herbbed', 'dryingrack', 'alembic', 'phials',
     'pew', 'lectern', 'writingdesk', 'sundial', 'font', 'vestments', 'anvil'] as const;
+  private static regional(kind: StructureThing, it: Placed, by: ThingBrush): boolean {
+    const tradition = Traditions.of(kind);
+    if (!tradition) { return false; }
+    const form = Traditions.portal(kind) ? new Portals(it, by) : new RegionalChairs(it, by);
+    form.paint(tradition);
+    return true;
+  }
   static paint(kind: StructureThing, it: Placed, by: ThingBrush): boolean {
+    if (this.regional(kind, it, by)) { return true; }
     if (kind === 'rainbarrel') { new Quayside(it, by).paint(kind); return true; }
     if (Street.has(kind) && kind !== 'wellhouse') { new Streetside(it, by).paint(kind); return true; }
     if (kind === 'skep' || kind === 'well' || kind === 'wellhouse' || kind === 'hay' || kind === 'sacks' || kind === 'manger'

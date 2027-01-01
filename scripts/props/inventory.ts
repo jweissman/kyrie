@@ -1,5 +1,5 @@
 import { harbour, Harbour, landscapes, PropPatterns, Street, street, town, Town, Traces, traces,
-  type Trace } from 'kyr-cartographer';
+  traditions, Traditions, type Trace } from 'kyr-cartographer';
 import type { Glazing, Hanging, Point, StructureLand, StructureCut, StructureLaid, StructureThing } from 'kyr-cartographer';
 import { motifs } from '../../packages/kyr-cartographer/src/relief/motifs';
 import patterns from '../../data/generation/prop-patterns.json';
@@ -144,6 +144,13 @@ export class Inventory {
       value: { kind, how: 'walls', across: size, along: size } };
   }
   private static basic(kind: StructureThing, subject: Subject, laid?: StructureLaid): Item {
+    const id = Traditions.of(kind);
+    if (id) {
+      const { name, chair, terms } = traditions[id], seat = chair === kind, w = seat ? 1 : 4;
+      return { ...this.entry(kind, 'fixture', subject), kind, size: [w, 1], cycle: 'regional traditions',
+        label: name + (seat ? ' chair' : ' doorway'), tags: [name, ...terms, seat ? 'chair' : 'portal'],
+        source: 'CivicHalls · StructureFixture', value: { kind, at: [0, 0, w, 1], facing: 1 } };
+    }
     const outside = this.outdoors(kind, subject);
     if (outside) { return outside; }
     const asks = Object.entries(this.roles).flatMap(([room, role]) =>

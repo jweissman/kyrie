@@ -19,7 +19,8 @@ export class LooseThings {
   static readonly turns = 16;
   // Of each kind that is loose: what it is made of, and how heavy a square of it is.
   static readonly made: Partial<Record<StructureThing, readonly [Stuff, number]>> = { chair: ['wood', 15],
-    stool: ['wood', 8],
+    gabledchair: ['wood', 18], pegchair: ['wood', 27], latticechair: ['wood', 14],
+    bentchair: ['wood', 11], bronzechair: ['wood', 36], sailchair: ['wood', 9], stool: ['wood', 8],
     crate: ['wood', 40], barrel: ['wood', 70], urn: ['clay', 15], candles: ['wax', 6], bench: ['wood', 25],
     shelf: ['wood', 110], bier: ['stone', 500], chest: ['wood', 60], table: ['wood', 40], books: ['cloth', 9] };
   // The floor with none of it there, and all that was; and the gems, which are fast in their places and are pictured by

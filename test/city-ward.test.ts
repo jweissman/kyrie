@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'bun:test';
 import { harbour, Harbour, LooseThings, PlanChecks, PlanRelief, PlanStops, PlanTurn, Reach, StoreysStand,
-  StructurePlan, StructureWalked, Town, town, Traces, traces, type Trace, type Quarter,
-  type PlaceBook, type Point } from 'kyr-cartographer';
+  StructurePlan, StructureWalked, Town, town, Traces, traces, traditions, Traditions, type Trace,
+  type Quarter, type PlaceBook, type Point } from 'kyr-cartographer';
 import { Inventory } from '../scripts/props/inventory';
 import { Plates } from '../scripts/props/plates';
 import { Studies } from '../scripts/props/studies';
@@ -10,6 +10,7 @@ import { ArenaSheets } from '../src/topology/arenas/arena-sheets';
 import { BridgeWard } from '../src/topology/city/bridge-ward';
 import { CanalAndCastle } from '../src/topology/city/canal-and-castle';
 import { courts, TownCourts } from '../src/topology/city/town-courts';
+import { CivicHalls } from '../src/topology/city/civic-halls';
 import { Frontages } from '../src/topology/city/frontages';
 import { CityWards } from '../src/topology/city/city-wards';
 
@@ -161,6 +162,37 @@ describe('the five town courts', () => {
             cells.add(key);
           }
         }
+      }
+    }
+  });
+});
+
+describe('regional traditions', () => {
+  const items = Inventory.all();
+  it('pairs a movable chair with a doorway that stops a shot only at its posts', () => {
+    for (const id of Traditions.all) {
+      const { chair, portal } = traditions[id], record = CivicHalls.of(id);
+      const pair = items.filter(i => i.cycle === 'regional traditions' && i.studies.includes(id));
+      expect(pair.map(i => i.id).sort()).toEqual([chair, portal].sort());
+      let plan = StructurePlan.of(record);
+      const { floor, loose } = LooseThings.apart(plan);
+      expect(loose.some(f => f.kind === chair)).toBe(true);
+      expect(floor.fixtures.some(f => f.kind === portal)).toBe(true);
+      let start: Point = [7.5, 8.5];
+      for (let turn = 0; turn < 4; turn++) {
+        const stops = PlanStops.of(plan), { wide, fine } = stops;
+        const reach = new Reach(stops, 1), far = reach.from(start);
+        expect([id, turn, Reach.lost(reach.fits, far)]).toEqual([id, turn, 0]);
+        for (const { at: [x, y, w] } of plan.fixtures.filter(f => f.kind === portal)) {
+          for (let i = 0; i < 4; i++) {
+            const u = x + 0.5 + (w === 4 ? i : 0), v = y + 0.5 + (w === 4 ? 0 : i);
+            const index = (v * wide + u) * fine, solid = i === 0 || i === 3 ? 1 : 0;
+            expect([stops.step[index], stops.bolt[index]]).toEqual([solid, solid]);
+            if (!solid) { expect(far[reach.point([u, v])]!).toBeGreaterThanOrEqual(0); }
+          }
+        }
+        start = [plan.height - start[1], start[0]];
+        plan = PlanTurn.of(plan);
       }
     }
   });

@@ -5816,6 +5816,10 @@ to pass behind a rider or a worshipper. Each fitting can still be placed on its 
 In the [back lane](architecture/mission-22/beta/asks/2027-01-01-street-fabric.md) the wicket on its hinges
 stands clear of a real passage. A rain barrel and its channel meet at the edge of their squares.
 
+Carry the [regional building tradition](architecture/mission-22/beta/asks/2027-01-01-traditions.md)
+from the chair to the door and into a civic hall. Repeat a joint or a cut in the work at both sizes.
+Only the posts of a portal stand on the ground. Leave the two squares between them open.
+
 Join a [recess](architecture/mission-22/beta/asks/2027-01-01-recesses.md) to a room by a socket.
 The opening goes through the wall and a square into each floor. A shop needs room beside its
 counter to bring stock in. Test the approach in each orientation.

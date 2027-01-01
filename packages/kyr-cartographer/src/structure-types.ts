@@ -1,4 +1,5 @@
 import type { Trace } from './traces';
+import type { RegionalPiece } from './traditions';
 import type { StreetPiece } from './street';
 import type { TownPiece } from './town';
 import type { HarbourPiece } from './harbour';
@@ -138,7 +139,7 @@ export interface StructureMark {
 }
 // What only a building kept as a record has standing in it or about it: what grows; what a house has, and what a
 // workshop; and what is a sight in itself.
-export type StructureThing = FixtureKind | StreetPiece | TownPiece | HarbourPiece | Landform | WildPlant
+export type StructureThing = FixtureKind | RegionalPiece | StreetPiece | TownPiece | HarbourPiece | Landform | WildPlant
   | 'chair' | 'armour' | 'wayside'
   | 'worktable' | 'inlay' | 'effigy' | 'canopy' | 'instrument' | 'shrinework' | 'find'
   | 'pew' | 'highaltar' | 'kneeler' | 'graveslab' | 'candlestand' | 'oillamp' | 'litlamp'

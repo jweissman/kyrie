@@ -15,6 +15,9 @@ type Patterned = 'chair' | 'armour' | 'wayside' | 'worktable' | 'inlay' | 'effig
   | 'shrinework' | 'find';
 
 export const fittings = {
+  gabledchair: 'seating', pegchair: 'seating', latticechair: 'seating', bentchair: 'seating',
+  bronzechair: 'seating', sailchair: 'seating', quaygate: 'architecture', fellgate: 'architecture',
+  courtarch: 'architecture', boughgate: 'architecture', statearch: 'architecture', sailgate: 'architecture',
   oakdoor: 'architecture', rainbarrel: 'water', runnel: 'water', cellarhatch: 'storage',
   shutterbox: 'architecture', vinewall: 'garden', wicket: 'garden', milestone: 'transport',
   noticeboard: 'architecture', hitchrail: 'transport', mountingblock: 'transport', flowerbox: 'garden',

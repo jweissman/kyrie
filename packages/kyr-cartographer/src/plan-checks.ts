@@ -1,3 +1,4 @@
+import { Traditions } from './traditions';
 import { Furnisher } from './furnisher';
 import { Ground } from './ground';
 import type { Box, FloorPlan, PlanWay } from './plan-types';
@@ -84,7 +85,8 @@ export class PlanChecks {
       const here = this.plan.fixtures.filter(f => f.room === room.id);
       for (const f of here) {
         // One told of in parts of a square takes all of each that it is on.
-        const at = this.squares(f.at);
+        const at = Traditions.portal(f.kind) ? Traditions.posts(f.at).flatMap(box => this.squares(box))
+          : this.squares(f.at);
         this.say(at.every(s => own.has(s) && !full.has(s)), `A ${f.kind} in ${room.id} stands in something`);
         this.say(!!f.of || !PlanChecks.real.includes(f.kind), `A ${f.kind} in ${room.id} is nothing of the world's`);
         for (const s of at) { full.add(s); }
