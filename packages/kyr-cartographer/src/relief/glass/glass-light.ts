@@ -2,6 +2,7 @@ import type { PlanWindow, Point } from '../../plan-types';
 import type { Brush } from '../brush';
 import { Coarse } from '../coarse';
 import { Field } from '../field';
+import { Power } from '../power';
 import { Shade } from '../shade';
 import type { Sheet } from '../sheet';
 import { Bay } from './bay';
@@ -21,7 +22,6 @@ export class GlassLight {
   static readonly still = 0.16;
   // How much of the company's lantern is seen by day, so that the room stays dark about whoever walks in it.
   readonly shaded = 0.36;
-  private static readonly fine = 16;
   private static readonly reach = [0.02, 0.06, 0.13, 0.25, 0.42];
   // For each window the glass of it as it is seen, by its place among the plan's.
   readonly seen = new Map<number, { bay: Bay; panel: Panel }>();
@@ -29,21 +29,31 @@ export class GlassLight {
   readonly mask: Float32Array;
   readonly pool: readonly Float32Array[];
   readonly round: readonly Float32Array[];
+  // The light of the sky in it, red, green and blue, as light is.
+  readonly air: readonly number[];
+  // The first row of the picture that is in such a room, and the one after the last.
+  private readonly span: Point;
+  // How many points of glass were drawn for it, and how many points of the floor its rays were followed to.
+  readonly work = { cuts: 0, rays: 0 };
   private readonly rows: readonly Coarse[];
   private readonly lit: Lit[] = [];
   // How high over the floor the rays pass that were stopped by what stands before a point, in squares.
   private readonly over: Field;
   private constructor(private readonly sheet: Sheet, things: Brush, windows: readonly PlanWindow[]) {
-    const { unit, wide, from: { across, down } } = sheet, fine = Math.min(unit, GlassLight.fine);
-    this.hang(windows);
+    const { unit, wide, from: { across, down } } = sheet;
+    // Its light on the floor is worked out at a quarter of the points, or fewer, and read smoothly between them.
+    const fine = Math.min(16, Math.max(8, unit / 2.4));
+    this.hang(windows); this.air = sheet.stone.air.map((a, k) => Power.up.of(a) * GlassLight.dim[k]!);
     this.over = this.passed(things);
     const own = this.rooms(windows), pool = [0, 1, 2].map(() => new Field(across * fine, down * fine));
     this.fill(pool, fine);
+    const first = own.at.findIndex(v => v > 0.001), last = own.at.findLastIndex(v => v > 0.001);
+    this.span = [(Math.floor(first / own.wide) - 2) * unit / 4, (Math.floor(last / own.wide) + 3) * unit / 4];
     const round = pool.map(f => f.small(fine / 4, across * 4, down * 4).blurred(5.2));
     this.rows = [...pool.map(f => new Coarse(f, unit / fine, wide)),
       ...[...round, own].map(f => new Coarse(f, unit / 4, wide))];
-    const rows = this.rows.map(r => r.row);
-    this.pool = rows.slice(0, 3); this.round = rows.slice(3, 6); this.mask = rows[6]!;
+    const row = this.rows.map(r => r.row);
+    this.pool = row.slice(0, 3); this.round = row.slice(3, 6); this.mask = row[6]!;
   }
   // Each window of coloured glass, drawn once: as it is seen, and as its light goes.
   private hang(windows: readonly PlanWindow[]): void {
@@ -54,8 +64,10 @@ export class GlassLight {
       // A window that the sun does not come by is not drawn, but counted: none is the same as another.
       const bay = Bay.of(window, counts[tracery === 'rose' ? 'rose' : tracery ? 'great' : 'low']++);
       if (side < 2) { continue; }
-      const fine = Math.min(170, 90 + 1.6 * unit);
-      const drawn = bay.openings.map(o => new Drawn(o, Math.round(o.round ? fine * 2.2 : fine)));
+      // As finely as it is seen, and no more; and what only lights the floor, and is not seen, but roughly.
+      const fine = Math.min(236, Math.max(48, side === 3 ? 2.6 * unit : 0));
+      const drawn = bay.openings.map(o => new Drawn(o, Math.round(fine * o.wide)));
+      this.work.cuts += drawn.reduce((sum, d) => sum + d.rows * d.wide, 0);
       const size = [wide / 2, tracery ? 2.7 : 1.1] as const;
       if (side === 3) { this.seen.set(i, { bay, panel: new Panel(drawn, size, unit, [0.014, 0.16]) }); }
       this.lit.push({ panel: new Panel(drawn, size, 20, GlassLight.reach), window, x: at[0] - left, y: at[1] - top });
@@ -104,7 +116,7 @@ export class GlassLight {
         for (let i = Math.max(0, Math.floor(left * fine)); i < right * fine; i++) {
           const s = j * wide + i;
           if (pool[0]!.at[s]! + pool[1]!.at[s]! + pool[2]!.at[s]! > 0) { continue; }
-          rgb.fill(0); this.fallen([(i + 0.5) / fine, (j + 0.5) / fine], 0, rgb);
+          rgb.fill(0); this.work.rays++; this.fallen([(i + 0.5) / fine, (j + 0.5) / fine], 0, rgb);
           GlassLight.fuller(rgb);
           for (let k = 0; k < 3; k++) { pool[k]!.at[s] = rgb[k]!; }
         }
@@ -136,12 +148,17 @@ export class GlassLight {
     const least = Math.min(rgb[0], rgb[1], rgb[2]) * 0.6;
     rgb[0] = (rgb[0] - least) * 1.1; rgb[1] -= least; rgb[2] = (rgb[2] - least) * 1.45;
   }
-  read(y: number): void { for (const row of this.rows) { row.read(y); } }
+  // The row in hand; and whether any of it is in such a room.
+  read(y: number): boolean {
+    const within = y >= this.span[0] && y < this.span[1];
+    if (within) { for (const row of this.rows) { row.read(y); } } else { this.mask.fill(0); }
+    return within;
+  }
   // As a screen shows it: strong light is held back.
   static screen(light: number): number { return Math.max(0, 1 - Math.exp(-light * 1.35)) ** (1 / 2.2); }
-  // The light on a point, red, green or blue, of the row in hand: air, what is everywhere; fire, that of its flames;
-  // and how much of the glass's. Light is added to light as it is, and made a screen's again.
-  static sum(k: number, air: number, fire: number, glass: number): number {
-    return (Math.max(0, air) ** 2.2 * this.dim[k]! + Math.max(0, fire) ** 1.75 * 0.8 + Math.max(0, glass)) ** (1 / 2.2);
+  // The light on a point, red, green or blue: what comes of the sky and the sun, as light is; and the fire on it, as a
+  // screen says it, in which the whole comes back.
+  static sum(day: number, fire: number): number {
+    return Power.down.of(Math.max(0, day) + (fire > 0 ? Power.flame.of(fire) * 0.8 : 0));
   }
 }

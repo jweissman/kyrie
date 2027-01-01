@@ -10,6 +10,7 @@ import type { Rgb } from './glass/drawn';
 import { Grain } from './grain';
 import type { Land } from './land';
 import type { PlanRelief } from './plan-relief';
+import { Power } from './power';
 import { RoomRow } from './room-row';
 import { Surface } from './surface';
 import { Walls } from './walls';
@@ -120,14 +121,16 @@ export class Raised {
   // Whether the sun of a window may come there, and that sun on a thing of some colour, turned so much to it, so many
   // points over the floor. more: how much softer it is there than on a floor.
   private sunned(x: number): boolean { return this.sun > 0 && (this.of.glass?.mask[x] ?? 0) > 0.5; }
-  private shone(q: number, colour: Colour, much: number, [x, y, high, more]: readonly number[]): void {
+  // held: how much of the strongest light it takes no more of, as wood does, so that it stays wood.
+  private shone(q: number, colour: Colour, much: number, [x, y, high, more, held = 0]: readonly number[]): void {
     const { rgba, beam, of: { glass, sheet: { unit } } } = this;
     beam.fill(0); glass!.fallen([(x! + 0.5) / unit, (y! + 0.5) / unit], high! / unit / Raised.over, beam, more);
     if (beam[0] + beam[1] + beam[2] < 0.002) { return; }
     GlassLight.fuller(beam);
-    for (let k = 0, by = much * this.sun; k < 3; k++) {
-      const light = beam[k]! * by * (0.04 + (colour[k]! / 255) ** 2.2);
-      rgba[q + k] = 255 * ((rgba[q + k]! / 255) ** 2.2 + light) ** (1 / 2.2);
+    const most = Math.max(beam[0], beam[1], beam[2]) * much;
+    for (let k = 0, by = much * this.sun / (1 + held * most); k < 3; k++) {
+      const light = beam[k]! * by * ((held ? 0.01 : 0.04) + Power.up.of(colour[k]! / 255));
+      rgba[q + k] = 255 * Power.down.of(Power.up.of(rgba[q + k]! / 255) + light);
     }
   }
   private faces(row: number[], at: number): void {
@@ -142,7 +145,7 @@ export class Raised {
       }
       rgba[q + 3] = 255;
       if (sun <= 0 || !this.sunned(x)) { continue; }
-      this.shone(q, [row[i + 2]!, row[i + 3]!, row[i + 4]!], sun, [x, at, at - y, 0.9]);
+      this.shone(q, [row[i + 2]!, row[i + 3]!, row[i + 4]!], sun, [x, at, at - y, 0.9, 5]);
     }
   }
   private lighten(y: number): void {
@@ -173,21 +176,25 @@ export class Raised {
   }
   // The same in a room that its windows light.
   private glazed(y: number, glass: GlassLight): void {
-    const { light, lit, wallLit, rooms, sun: day, of: { sheet, things, shade: { cast } } } = this;
-    const { lantern } = Raised, { mask, pool, round, shaded } = glass, { wide, unit, stone: { air, lamp } } = sheet;
-    glass.read(y);
+    const { light, lit, wallLit, rooms, sun: day, of: { sheet, things, walls, shade: { cast } } } = this;
+    const { lantern } = Raised, { mask, pool, round, shaded } = glass, { wide, unit, stone: { lamp } } = sheet;
+    const { lamps, here, wallLamps, wallHere } = light, { air: dim } = glass;
+    if (!glass.read(y)) { return; }
     for (let x = 0, s = y * wide; x < wide; x++, s++) {
-      const much = mask[x]!, high = things.paint[s * 4 + 3]! > 0.5 ? things.high[s]! / unit : 0;
+      const much = mask[x]!;
       if (much < 0.004) { continue; }
-      const dark = (1 - 0.6 * cast.at[s]!) * rooms.floor[x]!;
+      const tall = things.high[s]!, bare = !walls.high[s] && !tall;
+      const dark = Power.up.of((1 - 0.6 * cast.at[s]!) * rooms.floor[x]!);
+      const wall = bare ? 0 : Power.up.of(rooms.wall[x]!);
+      const fire = lamps.row[x]!, carried = here.row[x]! * shaded;
+      const by = tall > unit / 10 && things.paint[s * 4 + 3]! > 0.5 ? 0 : day;
       for (let k = 0, p = x * 3; k < 3; k++, p++) {
-        const fire = light.lamps.row[x]! * lamp[k]! + light.here.row[x]! * lantern[k]! * shaded;
-        const about = day * round[k]![x]!;
-        const sun = about * 0.3 + (high > 0.1 ? 0 : day * pool[k]![x]!);
-        lit[p] = lit[p]! * (1 - much) + much * GlassLight.sum(k, air[k]! * dark, fire, sun);
-        const near = light.wallLamps.row[x]! * lamp[k]! + light.wallHere.row[x]! * lantern[k]! * shaded;
-        wallLit[p] = wallLit[p]! * (1 - much)
-          + much * GlassLight.sum(k, air[k]! * rooms.wall[x]!, near, about * 0.5);
+        const about = day * round[k]![x]!, sun = about * 0.3 + by * pool[k]![x]!;
+        const own = GlassLight.sum(dim[k]! * dark + sun, fire * lamp[k]! + carried * lantern[k]!);
+        lit[p] = lit[p]! * (1 - much) + much * own;
+        if (bare) { continue; }
+        const near = wallLamps.row[x]! * lamp[k]! + wallHere.row[x]! * lantern[k]! * shaded;
+        wallLit[p] = wallLit[p]! * (1 - much) + much * GlassLight.sum(dim[k]! * wall + about * 0.5, near);
       }
     }
   }
@@ -211,7 +218,8 @@ export class Raised {
       rgba[p + 3] = all * 255 < Raised.outer - 0.5 ? all * 255 : 255;
       // Whatever lies there, a little of the sun goes up from the face of it, and not out of its own colour.
       for (let i = 0, by = 0.035 * open * this.sun; lying && i < 3; i++) {
-        rgba[p + i] = 255 * ((rgba[p + i]! / 255) ** 2.2 + lying[i]![x]! * by) ** (1 / 2.2);
+        if (lying[i]![x]! * by < 0.0004) { continue; }
+        rgba[p + i] = 255 * Power.down.of(Power.up.of(rgba[p + i]! / 255) + lying[i]![x]! * by);
       }
     }
     if (seen) { this.seen(s, seen, land!); }
