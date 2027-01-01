@@ -17,9 +17,10 @@ export class Moves {
   private static readonly walks: readonly Step[] = [[0, 19, 0, 0.3], [0.07, 16, 0, 0], [0.3, 0, 0, 0],
     [0.5, -16, 0.5, -0.2],
     [0.6, -22, 4, -0.7], [0.72, -14, 9, -0.7], [0.84, 4, 7, -0.1], [0.94, 18, 3, 0.25]];
-  private static readonly runs: readonly Step[] = [[0, 20, 1, 0.12], [0.08, 0, 0, 0], [0.16, -25, 2, -0.6],
-    [0.28, -36, 16, -1.2],
-    [0.43, -26, 29, -1.2], [0.58, 4, 27, -0.5], [0.72, 23, 20, 0], [0.86, 29, 9, 0.2]];
+  // Both are off it between, and then the lower of them is never far from it: this is a run, and no leap.
+  private static readonly runs: readonly Step[] = [[0, 21, 0, 0.12], [0.09, -2, 0, 0], [0.18, -27, 3, -0.6],
+    [0.28, -37, 15, -1.2],
+    [0.43, -26, 28, -1.2], [0.57, 4, 24, -0.5], [0.7, 24, 10, 0], [0.79, 30, 4, 0.15], [0.9, 28, 2, 0.2]];
   static of(move: Move, part: number): Pose {
     return move === 'stand' ? this.stands(part) : this.going(part, move === 'run');
   }
@@ -37,7 +38,7 @@ export class Moves {
     const apart = (feet[1].ahead - feet[0].ahead) / (runs ? 50 : 40),
       bob = Math.cos((part - (runs ? 0.09 : 0.02)) * 4 * Math.PI);
     
-    return { down: runs ? 3.2 + 2.3 * bob : 2 + bob, lean: runs ? 0.24 : 0.03, twist: -apart * (runs ? 0.3 : 0.16),
+    return { down: runs ? 5.6 + 1.8 * bob : 2 + bob, lean: runs ? 0.24 : 0.03, twist: -apart * (runs ? 0.3 : 0.16),
       nod: runs ? -0.06 : 0.02, breath: 0.5, wind: runs ? 1 : 0.25,
         arms: [this.arm(apart, runs), this.arm(-apart, runs)],
       feet };

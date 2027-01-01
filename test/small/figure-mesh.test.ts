@@ -8,11 +8,13 @@ import { Joints } from '../../web/arenas/figure/joints';
 import { Mesh } from '../../web/arenas/figure/mesh';
 import { Moves } from '../../web/arenas/figure/moves';
 import { Poses } from '../../web/arenas/figure/poses';
+import { RatMesh } from '../../web/arenas/figure/rat-mesh';
+import { RatPoses } from '../../web/arenas/figure/rat-poses';
 import { Stances } from '../../web/arenas/figure/stances';
 import { Wardrobe } from '../../web/arenas/figure/wardrobe';
 
 // The figure as a mesh (DR-697, OR-14197): few enough faces for a hundred to stand together, and on its joints.
-const made = FigureMesh.made();
+const mesh = FigureMesh.mesh(), made = mesh.made();
 const stances = Object.entries(Callings.drawn).map(([calling, { wears }]) => Callings.dressed(calling, wears).stance);
 const moments = [Stances.plain, ...stances].flatMap(stance => Moves.all.flatMap(move =>
   Array.from({ length: Moves.moments[move] }, (_, i) => ({ stance, move,
@@ -80,6 +82,26 @@ describe('the joints as they go', () => {
       }
     }
   });
+  test('whoever runs has one foot near the floor at every moment, in any stance', () => {
+    const leg = Joints.long.thigh + Joints.long.shin + Joints.long.ankle;
+    for (const { stance, move, pose } of moments.filter(m => m.move === 'run')) {
+      // The sole, by its heel and by its toe, which is turned down as the foot leaves.
+      const low = new Joints(0, pose).legs.map(({ ankle, toe }) =>
+        Math.min(ankle[2] - Joints.long.ankle, ankle[2] - 5 + 11 * toe[2]));
+      expect(Math.min(...low), `${stance} ${move}`).toBeLessThan(leg / 10);
+    }
+  });
+  test('a step goes on under a blow, and the blow is the same as it is for one who stands', () => {
+    const poses = new Poses(), { arms: [, { hand }], legs: [{ ankle }] } = new Joints(0, Bones.rest);
+    const at = (row: number, bone: number, place: readonly [number, number, number]): number[] =>
+      [...Bones.moved(poses.rows.subarray(row * Bones.wide, (row + 1) * Bones.wide), bone, [...place])];
+    const feet = [0.1, 0.35, 0.6].map(step => at(poses.going(Stances.plain, 'run', [0.5, step], 0)[0], Bone.foot, ankle));
+    expect(Math.abs(feet[0]![0]! - feet[1]![0]!)).toBeGreaterThan(15);
+    expect(Math.abs(feet[1]![0]! - feet[2]![0]!)).toBeGreaterThan(15);
+    const [still] = poses.once('strike', 0.5), [going] = poses.going(Stances.plain, 'run', [0.5, 0.3], 0);
+    const [one, other] = [still, going].map(row => at(row, Bone.right, hand));
+    for (const i of [0, 1, 2]) { expect(Math.abs(one![i]! - other![i]!)).toBeLessThan(9); }
+  });
   test('a staff stands on the floor while whoever holds it does', () => {
     for (let i = 0; i < 8; i++) {
       const rows = Bones.of(Poses.of('learned skirt staff empty', 'stand', i / 8)),
@@ -112,5 +134,18 @@ describe('the joints as they go', () => {
     });
     for (const n of high[0]!) { expect(n).toBeGreaterThan(40); }
     for (const n of high[1]!) { expect(n).toBeWithin(2, 20); }
+  });
+  test('a rat has fewer than two hundred and fifty faces, and is on the floor as it runs, smells about and lies dead', () => {
+    expect(FigureMesh.many(made, RatMesh.parts)).toBeLessThan(250);
+    const poses = new Poses(), rat = new RatPoses(poses), how = { of: 'rat', facing: 0, gone: 0, pace: 0 };
+    const all = [0, 0.3, 0.6, 0.9].flatMap(gone => [{ ...how, gone, pace: 1 }, { ...how, gone, lies: 1 }, how]);
+    for (const body of all) {
+      const [row] = rat.pose(body, body.gone), rows = poses.rows.subarray(row * Bones.wide, (row + 1) * Bones.wide);
+      const high = RatMesh.parts.flatMap(part => [...new Set(mesh.faced(part).flat())])
+        .map(n => mesh.told(n)).map(({ at, bones: [one, two = one, by = 0] }) =>
+          Bones.moved(rows, one, at)[2] * (1 - by) + Bones.moved(rows, two, at)[2] * by);
+      expect(Math.min(...high)).toBeWithin(-3, 4);
+      expect(Math.max(...high)).toBeLessThan(26);
+    }
   });
 });

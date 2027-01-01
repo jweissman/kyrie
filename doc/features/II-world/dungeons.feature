@@ -1594,8 +1594,8 @@ Feature: Dungeons and sites
     Sources: OR-14150 (the owner, 31 December: "what it's like with 100 characters onscreen"; DR-697): with X pressed, the figure of
       /arenas/figure/ stands, runs, strikes and falls in the hall, in its firelight and its water, dressed as its calling is
     Status: closed (31 Dec): web/arenas/figure/figure-played.ts, on the sheet of web/effects/figure-sheet.ts. On the owner's kind of
-      card a frame with a hundred of them is 1.6 ms of script, where one drawn by hand was 1.4; a key is seen no later. Not yet in
-      the round: the rats, and whoever is seen with effects off
+      card a frame with a hundred of them is 1.6 ms of script, where one drawn by hand was 1.4; a key is seen no later. The rats are
+      bodies too (rat-mesh.ts), two hundred and forty at 2.6 ms. Whoever is seen with effects off is still drawn by hand
 
   @OR-14181 @P2 @requirement
   Scenario: The moon court's floor is a still pool that holds what stands about it

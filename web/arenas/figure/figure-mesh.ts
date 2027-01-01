@@ -4,6 +4,7 @@ import { CloaksMesh } from './cloaks-mesh';
 import { ClothesMesh } from './clothes-mesh';
 import { HeadsMesh } from './heads-mesh';
 import { Mesh, type Made } from './mesh';
+import { RatMesh } from './rat-mesh';
 import { Tailor } from './tailor';
 
 // Everything a figure may be made of, in one mesh: the body, and what is worn on it, each part under its name.
@@ -15,6 +16,7 @@ export class FigureMesh {
     new CloaksMesh(mesh, to);
     new HeadsMesh(mesh, to);
     new ArmsMesh(mesh, to);
+    new RatMesh(mesh);
     return mesh;
   }
   static made(): Made { return this.mesh().made(); }

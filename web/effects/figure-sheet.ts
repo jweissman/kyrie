@@ -1,5 +1,5 @@
-import type { Stood } from '../arenas/arena-painter';
-import type { Box } from './effect-types';
+import type { Stood, Thing } from '../arenas/arena-painter';
+import type { Box, View } from './effect-types';
 import type { GlCard, Target } from './gl-card';
 import { SmoothTarget } from './smooth-target';
 
@@ -16,7 +16,7 @@ export interface Crowd {
   // All that it must make first, while the page goes on: wait is until the page has had its turn; onto has something
   // drawn on a sheet such as they will have, which nobody sees.
   ahead(wait: () => Promise<unknown>, onto: (drawn: () => void) => void): Promise<void>;
-  draws(one: Stood): boolean;
+  draws(one: Pick<Stood, 'body'>): boolean;
   draw(all: readonly Cast[], sheet: readonly [number, number], seconds: number): void;
 }
 // How much room somebody takes up on the sheet, and where their feet are in it; all in whole points.
@@ -40,6 +40,15 @@ export class FigureSheet {
     await this.crowd?.ahead(wait, drawn => { this.smooth.onto(this.sheet(512, 384), [512, 384], drawn); });
     this.card.back();
   }
+  // Whatever lies loose there and has a body that can be drawn here, as somebody who stands.
+  raised(t: Stood | Thing, { x, y, scale }: View): Stood | Thing {
+    const { body, at, key, wide } = t as Thing;
+    if ('draw' in t || !body) { return t; }
+    const stood = { id: key, at, put: [x + at[0] * scale, y + at[1] * scale] as [number, number], unit: scale,
+      tall: body.tall, wide, body, draw: FigureSheet.none };
+    return this.crowd?.draws(stood) ? stood : t;
+  }
+  private static none(this: void): void { /* The card draws it, or its own picture is drawn. */ }
   // Those alone who are in view, or whose shadow may be.
   place(all: readonly Stood[], seconds = 0): Placed[] {
     const who = all.filter(one => this.near(one));
@@ -101,8 +110,8 @@ export class FigureSheet {
   // As much room as they may take up with what they hold; the more for a body in the round that strikes or lies.
   private static room({ tall, wide, unit, body }: Stood): Room {
     const far = body && (body.swing || body.lies) ? tall * 1.2 : 0;
-    const [aside, over, under] = [Math.max(tall * 0.85, wide * 1.2, far), Math.max(tall * 1.35, far),
-      Math.max(tall * 0.36, wide * 0.7, far)].map(n => Math.ceil(n * unit)) as [number, number, number];
+    const [aside, over, under] = [Math.max(tall * 0.85, wide * 1.2, far), Math.max(tall * 1.35, wide * 1.2, far),
+      Math.max(tall * 0.36, wide * 1.15, far)].map(n => Math.ceil(n * unit)) as [number, number, number];
     return { wide: aside * 2 + 2, tall: over + under + 2, feet: [aside + 1, over + 1] };
   }
   // So that they are as sharp as if drawn on the canvas itself, their corner is on a whole point of both.

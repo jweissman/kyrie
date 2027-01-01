@@ -37,7 +37,8 @@ export class ArenaStanding {
       const { at: now, gone } = play.ratAt(r), how = { facing: r.facing, gone, dead: r.doing === 'fallen' };
       if (!this.sees(now, size)) { continue; }
       out.push({ id: `rat-${r.id}`, at: now, put: this.put(now, points), unit, tall: ArenaRatFigure.tall,
-        wide: ArenaRatFigure.wide, draw: ArenaRatFigure.as.bind(ArenaRatFigure, how) });
+        wide: ArenaRatFigure.wide, draw: ArenaRatFigure.as.bind(ArenaRatFigure, how),
+        body: { of: 'rat', facing: r.facing, gone, pace: r.pace > 0 ? 1 : 0, lies: how.dead ? 1 : 0 } });
     }
     return out;
   }

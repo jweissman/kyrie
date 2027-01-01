@@ -1,6 +1,6 @@
 import { afterAll, beforeAll, describe, expect, test } from 'bun:test';
 import { ArenaLens } from '../../web/arenas/arena-lens';
-import type { Frame, Stood } from '../../web/arenas/arena-painter';
+import type { Frame, Stood, Thing } from '../../web/arenas/arena-painter';
 import { ArenaPlain } from '../../web/arenas/arena-plain';
 import { FigureSheet } from '../../web/effects/figure-sheet';
 import type { GlCard } from '../../web/effects/gl-card';
@@ -48,6 +48,11 @@ describe('what stands loose in an arena', () => {
     const somebody = (id: string, x: number, body?: Stood['body']): Stood => ({ id, at: [x, 5], put: [x * 20, 100],
       unit: 20, tall: 1.4, wide: 0.4, draw: () => { by.push(`${id} by hand`); }, ...(body && { body }) });
     const body = { of: 'mage', facing: 0, gone: 0, pace: 0 };
+    // What lies loose and has a body is somebody too, where the card has that, and else the picture it was.
+    const thing = { key: 'rats', at: [4, 5], wide: 0.5, body: { ...body, tall: 0.25 } } as unknown as Thing;
+    const view = { x: 10, y: 0, scale: 20, wide: 300, tall: 200 };
+    expect(sheet.raised(thing, view)).toMatchObject({ id: 'rats', put: [90, 100], unit: 20, tall: 0.25 });
+    expect(new FigureSheet(card).raised(thing, view)).toBe(thing);
     const all = sheet.place([somebody('one', 3, body), somebody('rat', 5), somebody('two', 7, body),
       somebody('far', 40, body)]);
     expect(by).toEqual(['one in the round', 'two in the round', 'rat by hand']);

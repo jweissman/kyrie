@@ -16,9 +16,10 @@ export interface Stood { id: string; at: Point; put: [number, number]; unit: num
 // faces; how many double steps it has gone, and at how much of its full pace; and how far through a blow, or down.
 export interface Body { of: string; facing: number; gone: number; pace: number; swing?: number; lies?: number }
 // Something loose: where on its picture it is, and its shadow (cut, shade), and where in either of those the middle of
-// its foot is; how many of its points there are to a square; where it stands, and how high off the floor.
+// its foot is; how many of its points there are to a square; where it stands, and how high off the floor. body: the
+// same in the round, and how tall that is, for a painter that can have it so: its picture is then not drawn.
 export interface Thing { key: string; picture: Picture; cut: Box; shade: Box; foot: readonly [number, number];
-  unit: number; at: Point; up: number; wide: number }
+  unit: number; at: Point; up: number; wide: number; body?: Body & { tall: number } }
 // A ring about a place on the floor, so wide; seen so faintly through whatever hides it, where it is seen so at all.
 // part: of one that fills as something grows ready, how much of it has, from the top of it round by the right.
 export interface Ring { at: Point; wide: number; through?: number; part?: number }

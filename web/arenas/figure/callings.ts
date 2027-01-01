@@ -11,7 +11,7 @@ export interface Dressed { look: Look; stance: Stance }
 // The callings that have a drawing. The rest are named by the catalogue, and wait for theirs (OR-14191).
 export class Callings {
   static readonly drawn: Readonly<Record<string, Calling>> = {
-    commoner: { wears: { body: 'cloth', feet: 'boots' }, manner: 'easy',
+    commoner: { wears: { body: 'cloth', weapon: 'club', feet: 'boots' }, manner: 'easy',
       clothing: Wardrobe.tunic('wool', 'walnut', 'gall'),
       face: { slope: -0.9, brow: 0.3, eyes: 0.3 } },
     mage: { wears: { head: 'cowl', body: 'cloth', weapon: 'staff', feet: 'boots' }, manner: 'learned',

@@ -1,6 +1,6 @@
 import { Bones } from './bones';
 import type { Pose } from './joints';
-import { Moves } from './moves';
+import { Moves, type Move } from './moves';
 import { Stances, type Stance } from './stances';
 import type { V } from './space';
 
@@ -18,20 +18,30 @@ export class Deeds {
   static bones(stance: Stance, deed: Deed, part: number): Float32Array {
     return deed === 'strike' ? Bones.of(this.strikes(stance, part)) : this.falls(stance, part);
   }
-  private static strikes(stance: Stance, part: number): Pose {
-    const { blow } = this, pose = Stances.of(stance, 'stand', Moves.of('stand', 0)), [left, right] = pose.arms;
+  // A blow as they go: the step goes on under it, and the trunk is turned by the blow alone.
+  static going(stance: Stance, move: Move, [blow, step]: readonly [number, number]): Float32Array {
+    const pose = this.strikes(stance, blow, [move, step]);
+    return Bones.of(pose, [this.strikes(stance, blow, [move, step - 0.05]), this.strikes(stance, blow,
+      [move, step - 0.09])]);
+  }
+  private static strikes(stance: Stance, part: number, [move, step]: readonly [Move, number] = ['stand', 0]): Pose {
+    const { blow } = this, pose = Stances.of(stance, move, Moves.of(move, step)), [left, right] = pose.arms;
     const i = Math.max(1, blow.findIndex(([when]) => when >= part)), [a, b] = [blow[i - 1]!, blow[i]!];
     const t = (part - a[0]) / (b[0] - a[0]), ease = t * t * (3 - 2 * t);
     const [round, high, out, given] = [1, 2, 3, 4].map(k => a[k]! + (b[k]! - a[k]!) * ease) as
       [number, number, number, number];
     const to: V = [10 + Math.sin(round) * out, Math.cos(round) * out, high], own: V = pose.right ?? [0, 0.6, -0.6];
-    const way: V = [Math.sin(round), Math.cos(round), 0.25];
-    return { ...pose, down: (pose.down ?? 0) + 3 * given, lean: (pose.lean ?? 0) + 0.16 * given,
-      twist: (pose.twist ?? 0) + 0.34 * (round - 0.3) * given,
+    const way: V = [Math.sin(round), Math.cos(round), 0.25], still = move === 'stand';
+    return { ...pose, down: (pose.down ?? 0) + (still ? 3 * given : 0), lean: (pose.lean ?? 0) + 0.16 * given,
+      twist: (pose.twist ?? 0) * (still ? 1 : 1 - given) + 0.34 * (round - 0.3) * given,
       arms: [left, { ...right, to, by: Math.max(given, right.by ?? 0) }],
-      feet: [{ ahead: 12 * given + pose.feet[0].ahead * (1 - given), up: 0, wide: 2 },
-        { ahead: -10 * given + pose.feet[1].ahead * (1 - given), up: 0, wide: 3 }],
+      feet: still ? this.set(pose.feet, given) : pose.feet,
       right: own.map((n, k) => n + (way[k]! - n) * given) as unknown as V };
+  }
+  // The left foot before them and the right behind, for whoever strikes where they stand.
+  private static set([one, other]: Pose['feet'], given: number): Pose['feet'] {
+    return [{ ahead: 12 * given + one.ahead * (1 - given), up: 0, wide: 2 },
+      { ahead: -10 * given + other.ahead * (1 - given), up: 0, wide: 3 }];
   }
   // The body as it stands, gone over backward about its heels, and its back come to lie on the floor.
   private static falls(stance: Stance, part: number): Float32Array {

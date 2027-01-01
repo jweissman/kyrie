@@ -42,6 +42,7 @@ export class Wardrobe {
     boots_of_elvenkind: Wardrobe.boots([118, 120, 112]), boots_of_striding_and_springing: Wardrobe.boots([92, 78, 50]),
     staff: Wardrobe.staff([118, 84, 54]), quarterstaff: Wardrobe.staff([142, 112, 74]),
       arcane_conduit: Wardrobe.staff([84, 76, 98]),
+    club: { parts: ['club'], inks: { wood: [128, 96, 62] }, right: 'blade' },
     longsword: { parts: ['sword'], right: 'blade' }, broadsword: { parts: ['sword'], right: 'blade' },
     round_shield: { parts: ['shield'], left: 'shield' },
     crown_of_insight: { parts: ['crown'] }, dragonhelm: Wardrobe.helm([92, 54, 44], [150, 112, 64]),

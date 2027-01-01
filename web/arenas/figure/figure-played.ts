@@ -1,14 +1,15 @@
 import type { Cast, Crowd } from '../../effects/figure-sheet';
-import type { Body, Stood } from '../arena-painter';
+import type { Stood } from '../arena-painter';
 import { Callings } from './callings';
 import { FigureCrowd, type Sight, type Somebody } from './figure-crowd';
 import { FigureMesh } from './figure-mesh';
-import type { Look } from './inks';
-import { Moves } from './moves';
+import { Looks, type Look } from './inks';
+import { PersonPlayed, type Played } from './played';
 import { Poses } from './poses';
-import type { Stance } from './stances';
+import { RatMesh } from './rat-mesh';
+import { RatPoses } from './rat-poses';
 
-interface Worn { n: number; stance: Stance; look: Look }
+interface Worn { n: number; look: Look; played: Played }
 
 // Everybody who is played, drawn by the card in the round wherever a painter has a sheet for them (Crowd): how they go
 // is told by plain values (Body), and is here made the moments of a movement, and the clothes of a calling.
@@ -27,13 +28,9 @@ export class FigurePlayed implements Crowd {
     const { gl } = this, program = FigureCrowd.asked(gl);
     await wait();
     const made = FigureMesh.made();
-    for (const calling of Object.keys(Callings.drawn)) {
-      const { look, stance } = Callings.dressed(calling, Callings.drawn[calling]!.wears);
-      this.worn.set(calling, { n: this.worn.size, look, stance });
-      for (const move of Moves.all) { await wait(); this.poses.at(move, 0, stance); }
-      await wait();
-      this.poses.once('strike', 0, stance);
-      this.poses.once('fall', 0, stance);
+    for (const [n, [of, { look, played }]] of Object.entries(this.all()).entries()) {
+      await played.ready(wait);
+      this.worn.set(of, { n, look, played });
     }
     do { await wait(); } while (!FigureCrowd.made(gl, program));
     if (gl.isContextLost()) { return; }
@@ -45,34 +42,26 @@ export class FigurePlayed implements Crowd {
       ({ at: [4, 4], facing: 0, pose: [0, 0, 0], look: n }))); });
     this.crowd = crowd;
   }
-  draws({ body }: Stood): boolean { return !!this.crowd && !!body && this.worn.has(body.of); }
+  // Everybody there may be: a person of each calling, and a rat.
+  private all(): Record<string, Omit<Worn, 'n'>> {
+    const { poses } = this, people = Object.entries(Callings.drawn).map(([calling, { wears }]) => {
+      const { look, stance } = Callings.dressed(calling, wears);
+      return [calling, { look, played: new PersonPlayed(poses, stance) }] as const;
+    });
+    return { ...Object.fromEntries(people), rat: { look: FigurePlayed.rat, played: new RatPoses(poses) } };
+  }
+  private static readonly rat: Look = { parts: RatMesh.parts, inks: { ...Looks.plain, hair: [92, 74, 62],
+    skin: [150, 116, 104], eye: [13, 10, 9] } };
+  draws({ body }: Pick<Stood, 'body'>): boolean { return !!this.crowd && !!body && this.worn.has(body.of); }
   draw(all: readonly Cast[], [wide, tall]: readonly [number, number], seconds: number): void {
     const { unit } = all[0]!.one;
     const people = all.map(({ one: { body }, feet: [x, y] }): Somebody => {
-      const { n, stance } = this.worn.get(body!.of)!;
-      return { at: [x / unit, y / unit], facing: body!.facing, pose: this.pose(body!, stance, seconds), look: n };
+      const { n, played } = this.worn.get(body!.of)!;
+      return { at: [x / unit, y / unit], facing: body!.facing, pose: played.pose(body!, seconds), look: n };
     });
     this.crowd!.draw(FigurePlayed.sight(unit, [wide, tall], seconds), people);
   }
   private static sight(unit: number, [wide, tall]: readonly [number, number], time: number): Sight {
     return { left: 0, top: 0, unit, canvas: [wide, tall], rows: [0, tall / unit], time, over: true };
-  }
-  // From how much of their full pace they walk, and run.
-  private static readonly paces = { walk: 0.3, run: 0.97 } as const;
-  // At their full pace, or at none, they are between two moments of one movement; and else so much in the one and so
-  // much in the other, by the nearest moment of each.
-  private pose({ gone, pace, swing = 0, lies = 0 }: Body, stance: Stance, seconds: number): Somebody['pose'] {
-    const { poses } = this, { run, walk } = FigurePlayed.paces;
-    if (lies) { return poses.once('fall', lies, stance); }
-    if (swing) { return poses.once('strike', swing, stance); }
-    if (pace > run) { return poses.at('run', gone, stance); }
-    const stands = poses.at('stand', seconds / Moves.lasts.stand, stance);
-    if (pace < 0.02) { return stands; }
-    const walks = poses.at('walk', gone, stance);
-    return pace < walk ? FigurePlayed.between(stands, walks, pace / walk)
-      : FigurePlayed.between(walks, poses.at('run', gone, stance), (pace - walk) / (run - walk));
-  }
-  private static between([a, b, s]: Somebody['pose'], [c, d, t]: Somebody['pose'], part: number): Somebody['pose'] {
-    return [s < 0.5 ? a : b, t < 0.5 ? c : d, part];
   }
 }

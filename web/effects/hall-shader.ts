@@ -101,13 +101,16 @@ void main() {
 // A mark on the floor: a ring, a light line between two dark; where a blow has gone round, a band; or the mouth of a
 // hole. at: from its middle, one being its edge. form: which of them it is; how strong; and for a ring how many points
 // its edge is from its middle, and how many its lines are thick to one; for a blow from where it goes, and how far.
-export const mark = `precision highp float; varying vec2 at; varying vec4 form; uniform vec4 line, ground;
+export const mark = `precision highp float; varying vec2 at; varying vec4 form, self;
+uniform vec4 line, ground;
 float near(float d, float half_) { return smoothstep(half_ + 0.7, half_ - 0.7, d); }
 void main() {
   float d = length(at);
   if (form.x < 0.5) {
     float off = abs(d - 1.0) * form.z, in_ = near(off, 0.875 * form.w), out_ = near(off, 1.75 * form.w);
-    gl_FragColor = vec4(mix(ground.rgb, line.rgb, in_), 1.0) * out_ * form.y;
+    // Of one that fills, as much as has: from the top of it round by the right.
+    float way = mod(atan(at.x, -at.y), 6.2831853) / 6.2831853;
+    gl_FragColor = vec4(mix(ground.rgb, line.rgb, in_), 1.0) * out_ * form.y * step(way, self.x);
   } else if (form.x < 1.5) {
     float way = mod(form.z - atan(at.y, at.x), 6.2831853);
     gl_FragColor = vec4(line.rgb, 1.0) * step(way, form.w) * step(0.72, d) * step(d, 1.0) * form.y;

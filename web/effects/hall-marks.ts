@@ -8,6 +8,7 @@ import { Quads } from './quads';
 // shader is told of it; how far off it is; and whether only its upper half is there.
 interface Mark {
   at: Point; wide: number; tall: number; more: number; told: readonly number[]; deep: number; half?: boolean;
+  part?: number;
 }
 // How rings are laid: how many of the canvas's points there are to one of the page's; how far off; and
 // whether each is only as plain as it is through whatever hides it.
@@ -38,11 +39,13 @@ export class HallMarks {
   }
   rings(all: readonly Ring[], view: View, { points, hidden = false, deep }: Laid): void {
     const scale = view.scale / points, plain = Math.max(0.28, Math.min(1, 1.25 - scale / 45));
-    this.drawn(view, all.map(r => {
+    this.drawn(view, all.flatMap(r => {
+      const faint = hidden ? r.through ?? 1 : 1, by = typeof deep === 'number' ? deep : deep(r.at[1]);
       const wide = Math.max(r.wide * 22, r.wide * scale) * points;
-      return { at: r.at, wide, tall: wide * 0.62, more: 1 + 5 * points / wide, 
-        deep: typeof deep === 'number' ? deep : deep(r.at[1]),
-        told: [0, plain * (hidden ? r.through ?? 1 : 1), wide * 0.8, points] };
+      // The whole of it, and over that as much of one that fills as has.
+      const own = { at: r.at, wide, tall: wide * 0.62, more: 1 + 5 * points / wide, deep: by };
+      return [[plain, 1], ...r.part ? [[0.85, r.part]] : []].map(([strong, part]) =>
+        ({ ...own, part, told: [0, strong! * faint, wide * 0.8, points] }));
     }));
   }
   // round: how far a blow reaches, and how wide it goes.
@@ -59,10 +62,10 @@ export class HallMarks {
   private drawn(view: View, all: readonly Mark[]): void {
     if (!all.length) { return; }
     const { told, quads } = this;
-    for (const { at: [x, y], wide, tall, more, told: own, deep, half } of all) {
+    for (const { at: [x, y], wide, tall, more, told: own, deep, half, part = 1 } of all) {
       const [cx, cy] = [view.x + x * view.scale, view.y + y * view.scale], [w, h] = [wide * more, tall * more];
       for (let i = 0; i < 4; i++) { told[i] = own[i]!; }
-      told[15] = deep;
+      told[8] = part; told[15] = deep;
       quads.add([cx - w, cy - h, cx + w, half ? cy : cy + h], [-more, half ? -1 : -more, more, half ? 0 : more], told);
     }
     this.card.use(mark, this.ink);

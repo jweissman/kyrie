@@ -12,6 +12,7 @@ export class ArmsMesh {
     const { hand, end } = to.j.arms[1];
     this.hand = Space.between(hand, end, 0.55);
     by.part('staff', () => { this.staff(); });
+    by.part('club', () => { this.club(); });
     by.part('sword', () => { this.sword(); });
     by.part('shield', () => { this.shield(); });
   }
@@ -28,6 +29,13 @@ export class ArmsMesh {
       Ink.wood, 5));
     to.limbs(rings);
     by.shut(rings[3]!);
+  }
+  // A length of ash, thicker to its end.
+  private club(): void {
+    const rings = ([[-6, 1.2], [6, 1.3], [24, 2.7], [31, 2.3]] as const).map(r => this.ring(r, Ink.wood, 5));
+    this.to.limbs(rings);
+    this.by.shut(rings[3]!);
+    this.by.shut(rings[0]!);
   }
   // A straight blade with two edges, its guard across, and a round end to the hilt.
   private sword(): void {
