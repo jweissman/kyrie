@@ -6531,3 +6531,19 @@ landforms". The lead's calls, which can be taken back:
 Trade-off: the language grows slowly, and the rules that build whole cities wait for it.
 
 [The ask](architecture/mission-22/beta/asks/2027-01-01-a-city-on-the-grid.md). Adds to: DR-670, DR-715, DR-718. Rows: OR-14326, OR-14313.
+
+### DR-720 · Most of what is seen is made with the care Fireball had, one thing at a time, the most seen first · 2027-01-01 · active
+The owner, 1 January, of Fireball made again alone: "does seem _okay_"; "we should have a similarly careful treatment of _most_ elements". The
+lead's calls, which can be taken back:
+
+- **The way of working.** One thing alone, on the stage it is played on and in its light, filmed beside the last one. Its maker names its faults
+  before anybody else does, and mends them; the lead looks; the owner sees it. Okay is where a thing may land, and is not where it is finished.
+- **The order is by how long a thing is looked at.** In the hall: the magic missile; a foe struck and a foe's death; the rat; the walk and the
+  blow; the floor and its dark; what is picked up; then the other spells. In the town: a wall and its windows, a roof, paving, water, a stair,
+  a lamp, and a person going by.
+- **What two things share is kept** as a shape or a substance, and both are drawn by it. So care given to one is given to the next.
+- **Fewer things at once.** No element is added in the rough while one that is looked at more is still rough.
+
+Trade-off: fewer new things in a day, and the count of things made says nothing of how near we are.
+
+[The ask](architecture/mission-22/beta/asks/2027-01-01-the-book-of-spells-is-rough.md). Adds to: DR-717, DR-718, DR-719. Rows: OR-14327.

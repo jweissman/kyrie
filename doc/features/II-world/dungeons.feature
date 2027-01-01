@@ -1533,6 +1533,16 @@ Feature: Dungeons and sites
     Status: open (1 Jan)
     When: M22-beta, World
 
+  @OR-14327 @P1 @requirement
+  Scenario: What is looked at most in the hall and the town has each been made with care, alone, and liked
+    Wanted: "a similarly careful treatment of _most_ elements" | the owner, 1 January
+      (asks/2027-01-01-the-book-of-spells-is-rough.md; DR-720)
+    How: in DR-720's order, each on the stage it is played on, filmed beside the last one, its faults named and mended. Acceptance: for the
+      missile, a foe struck, a foe's death, the rat, the walk, the floor, and a wall, a roof, paving and water of the town, a film or a still
+      that the owner has seen and found at least okay, and its cost on the card beside it
+    Status: open (1 Jan)
+    When: M22-beta, World
+
   @OR-14326 @P2 @requirement
   Scenario: A city is made from patterns of every scale, each of them first built by hand and liked
     Wanted: "slowly start building up a _pattern language_ of forms at different scales" | the owner, 1 January
