@@ -41,7 +41,7 @@ export class HallDarts implements Mind {
       return;
     }
     if (tick < does.until || !this.turns.free(tick)) { return; }
-    const { player: { at }, ground, say } = this.nerves, far = HallSpace.far(foe.at, at);
+    const { ground, say, whom } = this.nerves, { at } = whom(foe), far = HallSpace.far(foe.at, at);
     if (far < off.least || far > off.most || !ground.clear(foe.at, at)) { return; }
     this.turns.takes(tick);
     does.to = HallSpace.toward(foe.at, at, far + past);

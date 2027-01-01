@@ -1,7 +1,7 @@
 import { HallClock } from './hall-clock';
 import { HallNames } from './hall-names';
 import { HallSpace } from './hall-space';
-import type { Mind, Nerves } from './hall-standing';
+import type { Mind, Nerves, Target } from './hall-standing';
 import type { Body, FoeKind, Missile, Place } from './hall-types';
 
 // How a kind shoots. least, most: how near they let anybody come, and how far off they shoot from, in squares; ready:
@@ -42,7 +42,7 @@ export class HallShooters implements Mind {
     this.flies();
   }
   private minds(foe: Body, how: Shoots, tick: number): void {
-    const { nerves: { player: { at }, ground, say } } = this, { least, most } = how;
+    const { nerves: { ground, say, whom } } = this, { least, most } = how, { at } = whom(foe);
     const far = HallSpace.far(foe.at, at), sees = far < most + 1 && this.seen(foe.at) && ground.clear(foe.at, at);
     const ready = this.ready.get(foe) ?? { from: 0 };
     this.ready.set(foe, ready);
@@ -69,8 +69,8 @@ export class HallShooters implements Mind {
   }
   // Every second one is let go at where they will be.
   private shoots(by: Body, { what, past, pace, spells = [] }: Shoots): void {
-    const { nerves: { player, soon } } = this, id = ++this.many;
-    const at = soon(id % 2 ? 0 : Math.min(HallShooters.ahead, HallSpace.far(by.at, player.at) / pace));
+    const { nerves: { soon } } = this, whom = this.nerves.whom(by), id = ++this.many;
+    const at = soon(id % 2 ? 0 : Math.min(HallShooters.ahead, HallSpace.far(by.at, whom.at) / pace), whom);
     const off = HallSpace.far(by.at, at), far = off + past;
     const way: Place = [(at[0] - by.at[0]) / (off || 1), (at[1] - by.at[1]) / (off || 1)];
     const ability = spells[HallNames.number(by.fighter.id) % spells.length], spell = ability ? { ability } : {};
@@ -78,7 +78,7 @@ export class HallShooters implements Mind {
     this.nerves.say({ kind: 'throws', stone: id, who: by.fighter.id, at: by.at, way, what, far, ...spell });
   }
   private flies(): void {
-    const { nerves: { player, ground, say, strikes, casts, stops: kept, hangs } } = this;
+    const { nerves: { those, ground, say, stops: kept, hangs } } = this;
     for (const shot of this.shots) {
       const { ability, by: whose } = shot, from = shot.at;
       const by = Math.min(shot.left, HallShooters.of[shot.by.kind!]!.pace / HallClock.ticks);
@@ -95,15 +95,20 @@ export class HallShooters implements Mind {
         say({ kind: 'hangs', stone: shot.id, at: hung });
         continue;
       }
-      const met = HallSpace.past(from, at, player.at) <= player.round + HallShooters.round;
-      const stops = met || !ground.clear(from, at);
+      const met = those().find(one => HallSpace.past(from, at, one.at) <= one.round + HallShooters.round);
+      const stops = !!met || !ground.clear(from, at);
       [shot.at, shot.left] = [at, stops ? 0 : shot.left - by];
       if (shot.left > 1e-6) { continue; }
       // What does no harm to whoever it comes to falls at their feet.
-      say({ kind: 'breaks', stone: shot.id, at: met ? player.at : stops ? from : at,
-        in: met ? (ability ? casts(whose, ability) : strikes(whose, player)) ? 'body' : 'floor' : stops ? 'wall' : 'floor' });
+      say({ kind: 'breaks', stone: shot.id, at: met ? met.at : stops ? from : at,
+        in: met ? this.meets(shot, met) ? 'body' : 'floor' : stops ? 'wall' : 'floor' });
     }
     this.shots = this.shots.filter(s => s.left > 1e-6);
+  }
+  // What has come to somebody, who is no more by it if they are an image. Whether it did any harm.
+  private meets({ by, ability }: Shot, met: Target): boolean {
+    const { casts, strikes } = this.nerves;
+    return ability && !met.image ? casts(by, ability) : strikes(by, met);
   }
   // All that is in the air, for whoever would be out of its way.
   get flying(): readonly Pick<Shot, 'at' | 'way'>[] { return this.shots; }

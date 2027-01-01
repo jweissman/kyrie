@@ -30,9 +30,10 @@ export class HallBlows implements Mind {
   }
   // Whether one is at a blow in this tick, and so stays where it is.
   strikes(foe: Body, tick: number): boolean {
-    const { nerves: { player, ground, say, soon } } = this, is = foe.kind && HallBlows.of[foe.kind];
+    const { nerves: { ground, say, soon } } = this, is = foe.kind && HallBlows.of[foe.kind];
     if (!is) { return false; }
-    const does = this.does.get(foe) ?? { from: 0 }, on = soon(is.up), far = HallSpace.far(foe.at, on);
+    const whom = this.nerves.whom(foe), does = this.does.get(foe) ?? { from: 0 };
+    const on = soon(is.up, whom), far = HallSpace.far(foe.at, on);
     this.does.set(foe, does);
     if (does.raised) {
       foe.to = 'stays';
@@ -42,7 +43,8 @@ export class HallBlows implements Mind {
       }
       return true;
     }
-    if (tick < does.from || far - foe.round - player.round > is.reach || !ground.clear(foe.at, player.at)) {
+    if (tick < does.from
+      || far - foe.round - whom.round > is.reach || !ground.clear(foe.at, whom.at)) {
       return false;
     }
     const at = HallSpace.toward(foe.at, on, Math.min(far, foe.round + is.reach));
@@ -51,9 +53,10 @@ export class HallBlows implements Mind {
     say({ kind: 'raises', who: foe.fighter.id, at, wide: is.wide });
     return true;
   }
+  // On all who are where it comes down, and not on the one alone that it was meant for.
   private falls(foe: Body, { at, wide }: Raised): void {
-    const { nerves: { player, say, strikes } } = this;
+    const { nerves: { those, say, strikes } } = this;
     say({ kind: 'smites', who: foe.fighter.id, at });
-    if (HallSpace.far(at, player.at) <= wide + player.round / 2) { strikes(foe, player); }
+    for (const one of those()) { if (HallSpace.far(at, one.at) <= wide + one.round / 2) { strikes(foe, one); } }
   }
 }
