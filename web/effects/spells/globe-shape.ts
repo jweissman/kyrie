@@ -45,7 +45,9 @@ export class GlobeShape {
     const out = Math.cos(high) * R;
     return [out * Math.cos(way), Math.sin(high) * R * GlobeShape.high - out * Math.sin(way)];
   }
-  static near([way, high]: OnGlobe): boolean { return Math.sin(high) / GlobeShape.high + Math.cos(high) * Math.sin(way) > 0; }
+  static near([way, high]: OnGlobe): boolean {
+    return Math.sin(high) / GlobeShape.high + Math.cos(high) * Math.sin(way) > 0;
+  }
   // The rows and the joints, as a program of the card has them: of a row, its foot and its top; how many; and how far
   // on it begins.
   static get told(): string {

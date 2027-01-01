@@ -5,9 +5,9 @@ import { HallSpace } from './hall-space';
 import type { Around, Passing, Stands } from './hall-standing';
 import type { Place } from './hall-types';
 
-// A globe about whoever plays, which spells die on and everybody else walks through (DR-735, OR-14363). The rules lay it
-// on them, for as many rounds as they have levels, and say which spells it stops (stopsSpell); the hall says only how
-// far off them that is. Once it is gone it is a while before there is another.
+// A globe about whoever plays, which spells die on and everybody else walks through (DR-735, OR-14363). The rules lay
+// it on them, for as many rounds as they have levels, and say which spells it stops (stopsSpell); the hall says only
+// how far off them that is. Once it is gone it is a while before there is another.
 export class HallGlobe implements Stands {
   // How far about them it stands, as the books have it, in squares; and how many seconds are between two.
   static readonly is = { far: 2, rests: 8 } as const;
