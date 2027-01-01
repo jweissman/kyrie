@@ -1,7 +1,6 @@
 import { ArenaDraft } from '../arenas/arena-draft';
 import { Houses } from './houses';
 import type { Point } from 'kyr-cartographer';
-import type { Rect } from './squares';
 import type { WardSite } from './ward-site';
 
 // The great gatehouse of a castle (OR-14315), out of doors: two towers, and between them over the road a bridge; from
@@ -10,6 +9,9 @@ import type { WardSite } from './ward-site';
 export class GreatGatehouse {
   static readonly principle = 'two towers and a bridge over the road, and the wall walked from both';
   private static readonly middle: Point = [32, 31];
+  static suits({ edges: [, , , north], cell }: WardSite): number {
+    return north!.great && north!.through.length && cell.levels.length > 2 ? 3 : 0;
+  }
   static lay(site: WardSite): void {
     this.court(site); this.terraces(site); this.wall(site); this.towers(site); this.about(site);
   }

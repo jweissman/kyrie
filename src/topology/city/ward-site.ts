@@ -18,8 +18,13 @@ export class WardSite {
   private readonly walks = new Map<number, Rect[]>();
   private readonly built: { rect: Rect; to: number }[] = [];
   private readonly arches: { level: number; rect: Rect }[] = [];
-  constructor(private readonly ward: Ward, readonly cell: PlaceCell, readonly edges: readonly SiteEdge[],
-    private readonly corner: Point, readonly chance: Chance) {
+  readonly cell: PlaceCell;
+  readonly edges: readonly SiteEdge[];
+  readonly chance: Chance;
+  private readonly corner: Point;
+  constructor(private readonly ward: Ward, { cell, edges, corner, chance }: { cell: PlaceCell;
+    edges: readonly SiteEdge[]; corner: Point; chance: Chance }) {
+    this.cell = cell; this.edges = edges; this.corner = corner; this.chance = chance;
     // A street that is above the lowest stands on the hill's own stone.
     if (cell.ground > 1) { ward.mass(this.at([0, 0, 64, 64]), [0, cell.ground - 1]); }
   }

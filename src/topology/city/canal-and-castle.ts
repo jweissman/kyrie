@@ -1,4 +1,4 @@
-import { StructurePlan, type PlanLeaving, type Point, type Structure } from 'kyr-cartographer';
+import { StructurePlan, type PlaceBook, type PlanLeaving, type Point, type Structure } from 'kyr-cartographer';
 import { ArenaDraft } from '../arenas/arena-draft';
 import type { Laid, Spawn } from '../arenas/arena-types';
 import { CityWards } from './city-wards';
@@ -22,19 +22,22 @@ export class CanalAndCastle {
     'canal-and-castle-wall': { floor: 3, name: 'The castle wall', asks: 'A wall between two towers, over the gate.',
       start: [96, 7] } };
   static readonly kinds: readonly string[] = Object.keys(this.floors);
-  private static kept: Structure | undefined;
-  static record(): Structure {
-    return this.kept ??= CityWards.city(this.of.city).record('canal-and-castle', this.of.at, this.of.size);
+  readonly record: Structure;
+  // book: what a city is made of, which whoever asks for one hands in.
+  constructor(book: PlaceBook) {
+    const { city, at, size } = CanalAndCastle.of;
+    this.record = CityWards.city(book, city).record('canal-and-castle', at, size);
   }
-  static laid(key: string, kind: string): Laid {
-    const { floor, name, asks, start } = this.floors[kind]!, plan = StructurePlan.of(this.record(), { floor });
+  laid(key: string, kind: string): Laid {
+    const { floor, name, asks, start } = CanalAndCastle.floors[kind]!;
+    const plan = StructurePlan.of(this.record, { floor });
     return { key, kind, name, asks, plan, spawns: plan.leaving.map(l => this.way(floor, l)), start };
   }
-  private static way(floor: number, { id, at, side, by, mouth: [line] = [] }: PlanLeaving): Spawn {
+  private way(floor: number, { id, at, side, by, mouth: [line] = [] }: PlanLeaving): Spawn {
     if (by === 'stair') {
-      const { rooms, ways } = this.record(), { a, b } = ways.find(w => w.id === id)!;
+      const { rooms, ways } = this.record, { a, b } = ways.find(w => w.id === id)!;
       const on = rooms.filter(r => r.id === a || r.id === b).map(r => r.floor ?? 0).find(f => f !== floor);
-      const arena = this.kinds.find(kind => this.floors[kind]!.floor === on)!;
+      const arena = CanalAndCastle.kinds.find(kind => CanalAndCastle.floors[kind]!.floor === on)!;
       return { ...ArenaDraft.end(id, at, side), to: { arena, way: id } };
     }
     // Where these two end the city goes on, and nobody is stopped by a gate.

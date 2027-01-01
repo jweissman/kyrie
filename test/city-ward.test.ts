@@ -1,5 +1,7 @@
 import { describe, expect, it } from 'bun:test';
-import { LooseThings, PlanChecks, PlanStops, Reach, StoreysStand, StructurePlan, StructureWalked, type Point } from 'kyr-cartographer';
+import { LooseThings, PlanChecks, PlanStops, Reach, StoreysStand, StructurePlan, StructureWalked, type PlaceBook,
+  type Point } from 'kyr-cartographer';
+import places from '../data/generation/places.json';
 import { ArenaSheets } from '../src/topology/arenas/arena-sheets';
 import { BridgeWard } from '../src/topology/city/bridge-ward';
 import { CanalAndCastle } from '../src/topology/city/canal-and-castle';
@@ -40,13 +42,14 @@ describe('a ward of the city', () => {
 describe('two wards side by side', () => {
   it('stand, in three cities, with every floor true and no ground forgotten', () => {
     for (const [city, at] of [['city 180', [17, 11]], ['city 89', [15, 6]], ['city 156', [18, 13]]] as const) {
-      const wards = CityWards.city(city), record = wards.record('two', at, [2, 1]);
+      const wards = CityWards.city(places.city as unknown as PlaceBook, city), record = wards.record('two', at, [2, 1]);
       const plans = record.storeys!.flatMap(({ floor }) => PlanChecks.wrong(StructurePlan.of(record, { floor })));
       expect([city, wards.forgotten, StructureWalked.wrong(record), StoreysStand.wrong(record), plans])
         .toEqual([city, [], [], [], []]);
     }
   });
-  const floors = CanalAndCastle.kinds.map(kind => CanalAndCastle.laid('one', kind));
+  const made = new CanalAndCastle(places.city as unknown as PlaceBook);
+  const floors = CanalAndCastle.kinds.map(kind => made.laid('one', kind));
   it('are gone between on foot on two floors, with nothing between them', () => {
     const over = floors.filter(({ plan, start }) => {
       const reach = new Reach(PlanStops.of(LooseThings.apart(plan).floor), 1), far = reach.from(start);
@@ -57,7 +60,8 @@ describe('two wards side by side', () => {
     expect(over.map(f => f.kind)).toEqual(['canal-and-castle', 'canal-and-castle-high']);
   });
   it('have every stair come to, and the other end of each on the floor that it goes to', () => {
-    const stairs = floors.flatMap(({ kind, spawns }) => spawns.flatMap(s => s.to ? [{ kind, id: s.id, to: s.to }] : []));
+    const stairs = floors.flatMap(({ kind, spawns }) => spawns.flatMap(s => s.to ? [{ kind, id: s.id, to: s.to }]
+      : []));
     for (const { kind, id, to } of stairs) {
       expect(stairs.find(s => s.kind === to.arena && s.id === id)?.to.arena).toBe(kind);
     }
