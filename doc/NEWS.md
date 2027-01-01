@@ -597,7 +597,8 @@ All of it, batch by batch, is in [the news of r5](architecture/mission-22/beta/n
   walls, and break. **A heavy blow is felt** (OR-14360): time stops for less than a tenth of a second, the view shakes by its weight and side, and
   chips fly; none of it for whoever asks for less motion.
 - The opening's telling is read whole to its last line (OR-14390). A measure of time can have the machine to itself: `scripts/machine/alone.sh`.
-- In the hall the view no longer lurches after a level's films, by which everybody could turn into black boxes for the rest of a run; and a dead ogre stoops through a narrow door, so that no wing is a safe place.
+- In the hall the view no longer lurches after a level's films, by which everybody could turn into black boxes for the rest of a run; and a dead ogre stoops through a narrow door, where it stood for good.
+- Two people who are heard in two places are told of as two (OR-14391).
 
 ## Next to land
 

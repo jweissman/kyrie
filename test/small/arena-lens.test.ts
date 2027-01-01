@@ -74,5 +74,5 @@ test('a view that says how near it is stays so near, whatever was seen by its le
   const lens = new ArenaLens();
   lens.given([300, 200], 20);
   lens.given([1622, 1138], 57);
-  expect([lens.scale, lens.size]).toEqual([57, [1622, 1138]]);
+  expect([lens.scale, lens.square([811, 569])]).toEqual([57, lens.at]);
 });
