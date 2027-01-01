@@ -73,7 +73,7 @@ export class HallScene {
     for (const lit of all.values()) {
       const [x, y] = lit.at;
       if (x < l || x > r || y < t || y > b) { continue; }
-      if (glows) { out.push(...this.glows.gold(lit.at, HallSparks.size(lit))); continue; }
+      if (glows) { out.push(this.glows.gold(lit.at, HallSparks.size(lit))); continue; }
       // Small as it comes, and so more points to a square.
       out.push({ key: 'hall/spark', picture: this.spark, cut: [0, 0, w, h], shade: [w, 0, w, h], foot,
         unit: unit / Math.max(0.1, HallSparks.size(lit)), at: lit.at, up: 0.18, wide: 0.15 });
@@ -127,7 +127,7 @@ export class HallScene {
   private lights({ size, spared }: Page): { eyes: Thing[]; marks: Effect[] } {
     const { play: { walk: { at }, rats, sparks }, lens } = this;
     return { eyes: this.glows.eyes(HallEyes.of(rats.all, lens.square([0, 0]), lens.square(size))),
-      marks: [HallMarks.staff(at), ...spared ? [] : HallMarks.golds(sparks, at)] };
+      marks: [HallMarks.staff(at), ...HallMarks.golds(sparks, at, spared)] };
   }
   frame(page: Page): Frame {
     const { size, canvas, points, seconds, still, spared, lit } = page, { at } = this.play.walk;
