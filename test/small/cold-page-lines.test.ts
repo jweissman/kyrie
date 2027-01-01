@@ -29,6 +29,11 @@ describe('the page runner', () => {
     expect([PageRunner.leaves('place:back', away), PageRunner.leaves('place:back', undefined)]).toEqual([true, false]);
     expect([PageRunner.leaves(undefined, away), PageRunner.leaves(undefined, undefined)]).toEqual([false, false]);
   });
+  it('waits out a fight shown at its own pace, whose one row is to pause it (OR-14178)', () => {
+    const [pause, flee] = ['hold_time', 'ability:flee'].map(id => ({ id, label: id }));
+    expect([[pause!], [pause!, flee!], [flee!], []].map(rows => PageRunner.showing(rows)))
+      .toEqual([true, false, false, false]);
+  });
   it('lists no choice of a place that none of its pages holds', () => {
     const [bell, wand, road, cook, stone] = ['bell#look', 'wand#look', 'travel:mill', 'cook#talk', 'stone#look']
       .map(id => ({ id, label: id }));

@@ -83,7 +83,7 @@ export class SkillReading {
       const one = world.apply([{ kind: 'assert', call: ModuleWriter.call('capable', actor, skill.id) }]);
       const opened = asking.filter(op => one.test(op.requires) && one.admits(op.success));
       for (const row of ActionPresentation.choices(opened, campaign.schemaList)) {
-        const or = this.instead(campaign, row.action, needs).filter(n => n !== skill.name);
+        const or = this.instead(campaign, row.action, needs, skill.id).filter(n => n !== skill.name);
         const had = 'thing' in skill ? undefined : SkillSources.where(campaign, skill.id);
         const knower = 'thing' in skill ? undefined : Spells.unready(campaign, creatures, skill.id);
         wanting.push({ ...row, skill: skill.id, name: skill.name, or, ...'thing' in skill ? { thing: true } : {},
@@ -111,10 +111,14 @@ export class SkillReading {
     return ItemNames.called(campaign.catalog.find(k)?.name ?? EntityIndex.of(campaign.module.entities).byId.get(k)?.name
       ?? k.replace(/_/g, ' '));
   }
-  // What else a choice's thing or way would take, besides a skill: the kinds of thing that would do.
+  // What else a choice's thing or way would take in place of a skill: the kinds of thing that would do. Of what wants
+  // the skill alone: to slip past a keeper wants stealth, and a rope that the way behind it asks for does not stand in
+  // for it ("needs stealth or a coil of rope, and the company has neither", to one with the rope in hand: OR-14179).
   private static instead(campaign: CampaignView, action: Operator,
-    needs: readonly { args: readonly string[] }[]): string[] {
-    const bound = Object.values(action.bindings ?? {}), skills = new Set(this.capabilities(campaign).map(e => e.id));
+    needs: readonly { args: readonly string[] }[], skill: string): string[] {
+    const wants = new Set(needs.filter(r => r.args[1] === skill).map(r => r.args[0]!));
+    const bound = Object.values(action.bindings ?? {}).filter(x => wants.has(x));
+    const skills = new Set(this.capabilities(campaign).map(e => e.id));
     return [...new Set(needs.filter(r => bound.includes(r.args[0]!) && !skills.has(r.args[1]!)).map(r => r.args[1]!))]
       .map(k => this.called(campaign, k));
   }

@@ -1,4 +1,6 @@
 import type { CampaignView } from '../campaign-view'; import type { CampaignEvent } from '../record';
+import { EventDelta } from '../record/event-delta';
+import { Delta } from 'kyr-lang';
 import type { BattleState, CombatEvent } from '../model';
 import { Conditions } from '../ports/conditions';
 import { Fought } from './fought';
@@ -24,7 +26,7 @@ export class FightBegun {
     // has no right · likely" had opened on his laugh and his axe, no roll said (careful-reader-v3-3, OR-10120).
     // And a light that ran out in it, before a blow: the page had opened with everyone in the dark and no word why, and
     // the candle's end was told ten presses later, the fight won (impatient-presser-v3-7, P125 and P135; OR-11888).
-    const seen = [...last ? [...this.rolls(campaign, last), ...this.lapsed(campaign, last)] : [],
+    const seen = [...last ? [this.rolls, this.lapsed, this.learnt].flatMap(f => f.call(this, campaign, last)) : [],
       ...(last?.perceptions ?? []).filter(p => p.kind === 'event').map(p => p.text),
       ...(last?.response ? [last.response] : [])];
     const set = last?.perceptions?.flatMap(p => p.assailants ?? []) ?? [];
@@ -64,6 +66,13 @@ export class FightBegun {
   private static lapsed(campaign: CampaignView, event: CampaignEvent): string[] {
     return this.worded(campaign, this.before(event).filter(e => e.type === 'expire'
       && Conditions.of(e.detail)?.lifetime === 'persistent'));
+  }
+  // What the company learnt by the act that it was set upon in, where it stood: a notebook read as the eels came had
+  // been read, and no page ever said what was in it (careful of batch 67's plays, press 53; OR-14176). What a place
+  // come into has to teach is the place's to tell, once the fight is done.
+  private static learnt(campaign: CampaignView, event: CampaignEvent): string[] {
+    const moved = Delta.facts(EventDelta.of(event), 'at', '+').some(([who]) => who === campaign.playerActor);
+    return moved ? [] : (event.perceptions ?? []).filter(p => p.kind === 'discovery').map(p => p.text);
   }
   private static before(event: CampaignEvent): CombatEvent[] {
     const combat = event.combat ?? [], fought = combat.findIndex(e => e.type === 'initiative');
