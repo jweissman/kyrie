@@ -3,6 +3,7 @@ import { ArenaFigure, type Look } from '../arena-figure';
 import type { ArenaLens } from '../arena-lens';
 import type { Frame, Stood, Thing } from '../arena-painter';
 import { ArenaPerson } from '../arena-person';
+import { HallEyes } from './hall-eyes';
 import { HallFires } from './hall-fires';
 import { HallFoes } from './hall-foes';
 import type { HallFloor } from './hall-floor';
@@ -27,6 +28,8 @@ interface Made { unit: number; rats: HTMLCanvasElement; lines: readonly HTMLCanv
 export class HallScene {
   // The floor it is all on, as whoever draws it now has it.
   floor?: HallFloor;
+  // It is late in the hall, so that whatever gives light is seen (Frame.dusk).
+  private static readonly dusk = 0.85;
   private last = 0;
   private readonly look: Look;
   private readonly glows = new HallGlows();
@@ -63,12 +66,13 @@ export class HallScene {
   private sparks([wide, tall]: readonly [number, number]): Thing[] {
     const { size: [w, h], unit, foot } = HallPictures.spark, { lens, play: { sparks: { all } } } = this;
     const out: Thing[] = [], [l, t] = lens.square([0, 0]), [r, b] = lens.square([wide, tall]);
-    for (const lit of all.values()) {
+    for (const [id, lit] of all) {
       const [x, y] = lit.at;
       if (x < l || x > r || y < t || y > b) { continue; }
       // Small as it comes, and so more points to a square.
       out.push({ key: 'hall/spark', picture: this.spark, cut: [0, 0, w, h], shade: [w, 0, w, h], foot,
-        unit: unit / Math.max(0.1, HallSparks.size(lit)), at: lit.at, up: 0.18, wide: 0.15 });
+        unit: unit / Math.max(0.1, HallSparks.size(lit)), at: lit.at, up: 0.18, wide: 0.15,
+        mark: HallMarks.gold(id, lit.at, HallSparks.size(lit)) });
     }
     return out;
   }
@@ -123,16 +127,17 @@ export class HallScene {
     const { play: { walk, swing, ready, wards }, lens } = this, made = this.pictures(points);
     const who = this.stood(points);
     const things = [...this.rats({ size, still }, made), ...this.sparks(size), ...who,
+      ...this.glows.eyes(HallEyes.of(rats.all, lens.square([0, 0]), lens.square(size))),
       ...this.glows.things(play.bolts, still), ...this.foes(points, size), ...this.stones.things(play.stones),
       ...this.fires.things(play.spells, at), ...floor.things]
       .sort((a, b) => a.at[1] - b.at[1]);
     for (const lost of this.hurts()) { things.push(lost); }
-    return { view: lens, points, seconds, still, spared, size, arena: play.room.arena, who,
-      canvas,
+    return { view: lens, points, seconds, still, spared, size, dusk: HallScene.dusk, who, canvas,
+      arena: play.room.arena,
       tiles: [...floor.tiles, ...this.fires.tiles(play.spells, at), ...this.stones.tiles(rats)],
       over: [...floor.over, ...HallUnder.lines(rats, this.floor, made, [lens.square([0, 0]), lens.square(size)]),
         ...this.stones.over(play.stones, rats, at => this.floor?.hides?.(at) ?? false)],
-      things, marks: [...HallMarks.all(play, still), ...HallFires.marks(play.spells, at)],
+      things, marks: [HallMarks.staff(walk.at), ...HallMarks.all(play, still), ...HallFires.marks(play.spells, at)],
       rings: [{ at: walk.at, wide: 0.55, through: 0.6, part: ready },
         // The blows that a shield has yet to stop, as so much of a wider ring.
         ...wards ? [{ at: walk.at, wide: 0.78, part: Math.min(1, wards / 6) }] : [],

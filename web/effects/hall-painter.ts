@@ -34,7 +34,9 @@ export class HallPainter implements ArenaPainter {
   readonly bitmaps = true;
   readonly spares = HallLedger.gives.length;
   // How much of the sky's light is left: the floors are painted by the whole of it, and within walls there is less.
-  private static readonly sky = [0.745, 0.753, 0.796, 1];
+  private static readonly sky = [0.745, 0.753, 0.796] as const;
+  // The same once it has grown dark.
+  private static readonly night = [0.16, 0.19, 0.34] as const;
   // How many of the canvas's points there are to one of the light's, and of the mist's.
   private static readonly coarse = 4;
   private readonly card = new GlCard(this.canvas, corners, ['place', 'shape', 'turn', 'own', 'stands']);
@@ -84,7 +86,7 @@ export class HallPainter implements ArenaPainter {
   paint(frame: Frame): boolean {
     const { card, card: { gl, clock } } = this, view = this.seen(frame), { seconds, spared = 0 } = frame;
     const { mists, floor, pools, things, effects, thrown, wants, fires: kept } = this.of(frame.arena);
-    const has = this.making.ready(wants), { sky } = HallPainter;
+    const has = this.making.ready(wants), sky = HallPainter.left(frame.dusk);
     const fires = HallPainter.burning(kept, frame);
     this.spared = spared;
     clock.at('light');
@@ -114,6 +116,12 @@ export class HallPainter implements ArenaPainter {
     if (frame.aloft?.length) { things.things(frame.aloft, hall); }
     clock.done();
     return !wants.ready || !frame.still && (fires.length > 0 || !!low || pools.pools.all.length > 0);
+  }
+  // The sky's light, and how much that of the fires counts for: they are as bright as ever, whatever it is that they
+  // are laid over is darker, and so they are taken so many times more of it.
+  private static left(dusk = 0): number[] {
+    const { sky, night } = HallPainter, left = sky.map((n, i) => n + (night[i]! - n) * dusk);
+    return [...left, sky[1] / left[1]!];
   }
   // The fires of the place, and whatever spells are seen there: they light it alike.
   private static burning(fires: readonly Effect[], { things, marks = [] }: Frame): readonly Effect[] {

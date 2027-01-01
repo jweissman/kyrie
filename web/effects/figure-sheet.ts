@@ -31,6 +31,7 @@ export class FigureSheet {
   private readonly smooth: SmoothTarget;
   constructor(private readonly card: GlCard, private readonly crowd?: Crowd) { this.smooth = new SmoothTarget(card); }
   get picture(): WebGLTexture { return this.made!.picture; }
+  get size(): Pick<Target, 'wide' | 'tall'> { return this.made!; }
   // Whoever draws them makes ready, and so does the sheet.
   async ahead(wait: () => Promise<unknown>): Promise<void> {
     await this.crowd?.ahead(this.between.bind(this, wait),
