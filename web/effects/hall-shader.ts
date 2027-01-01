@@ -1,16 +1,21 @@
 import { noise } from './effect-shader';
+import { summed } from './summed-light';
 
 // What draws an arena's floor and all that stands on it on the one canvas (OR-14180), beside the effects' own pictures.
 // Each is told its numbers by the names of effect-shader's corners. field is the light that lies on the floor, over the
-// whole of the view, as a part that is so many times: s is s over one less s.
+// whole of the view (summed-light.ts). under: that and the sky's together, in the colour they come to, and no more of
+// them than twice what is lit, which is the most that the canvas can lay.
 const lit = `precision highp float; varying vec2 at; varying vec4 form, turned, self, stood; uniform sampler2D field;
-vec3 lying(vec2 uv) { vec3 s = min(texture2D(field, uv).rgb, 0.85); return s / (1.0 - s); }`;
+${summed}
+vec3 under(vec4 sky, float much, vec2 uv) {
+  return held(sky.rgb * (1.0 + much * sky.a * summed(texture2D(field, uv).rgb)), 1.5, 2.0);
+}`;
 
 // The sky's light and the fires' together, laid over the floor: the canvas has what is there taken twice as many times
 // as this. at: where its light is read. form: how much of it there is. sky: its light; and how much the fires' counts
 // for, which is more the less there is of the sky's.
 export const shine = `${lit} uniform vec4 sky;
-void main() { gl_FragColor = vec4(0.5 * sky.rgb * (1.0 + form.x * sky.a * lying(at)), 0.5); }`;
+void main() { gl_FragColor = vec4(0.5 * under(sky, form.x, at), 0.5); }`;
 
 // What stands, told once in squares of the floor: place, a point of it as it is drawn, the row of the floor where
 // its light is read, and how far off it is; shape, how much of that light it has. onto: how squares go on the canvas.
@@ -34,7 +39,7 @@ const shown = `void main() {
   vec4 c = own();
   if (form.y > 0.0) {
     vec2 read = stood.z > 0.5 ? gl_FragCoord.xy * stood.xy : stood.xy;
-    c.rgb *= sky.rgb * (1.0 + form.z * sky.a * lying(read));
+    c.rgb *= under(sky, form.z, read);
   }
   gl_FragColor = c * form.x;
 }`;
