@@ -389,6 +389,7 @@ export interface Screen {
   // story: the adventure it is part of (see Stories); none, one of the miscellaneous aims beside the stories.
   // near: a trouble's that somebody has just told of, here at their door or in the town the company is in (Troubles).
   // parts: what it is made of, each done or not (see ProcessView.parts).
+  // tally: what is counted toward the number it ends at, and that number (ProcessView.tally).
   // linked, names: of the aim followed, its words with whom and where they name linked, and who and where those are, by
   // the names the company has for them (AimNamed, OR-11378).
   // unasked: of something of the country only told the company unasked, and not chosen since (Undertakings).
@@ -396,6 +397,7 @@ export interface Screen {
     near?: 'here' | 'told'; places?: string[];
     who?: string[]; story?: { id: string; title: string };
     about?: string[]; folds?: string[]; parts?: { text: string; done: boolean }[];
+    tally?: { done: number; of: number };
     linked?: string; names?: Named[] }[];
   // What the company asked after and has not been to see (Undertakings), the last asked first: the aim it is once
   // chosen, by its id and words; who told it, and what they said; and the action that chooses it, where it can be yet.

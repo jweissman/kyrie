@@ -20,26 +20,32 @@ export class AimSaid {
     return glanced ? { text: glanced, followed: false } : undefined;
   }
   // The aim followed, as the resting scene keeps it in view (OR-8140): its title, and how far along it is where its
-  // parts are counted ("Free the miller · 1 of 3 done"), from the aim's own parts (ProcessView.parts), never its words.
+  // parts are counted ("Free the miller · 1 of 3 done") or it ends at a number ("Earn your living · 5 of 20", OR-8040),
+  // from the aim's own parts and count (ProcessView.parts, tally), never its words.
   static resting(screen: Screen): string | undefined {
     const followed = screen.aims?.find(a => a.followed);
     if (!followed) { return undefined; }
-    const parts = followed.parts ?? [], done = parts.filter(p => p.done).length;
-    return `${this.short(followed.text)}${parts.length > 1 ? ` · ${done} of ${parts.length} done` : ''}`;
+    const along = this.along(followed);
+    return `${this.short(followed.text)}${along ? ` · ${along}` : ''}`;
+  }
+  // How far along an aim is, in short: its parts done, or what it counts; none where it has neither.
+  static along({ parts = [], tally }: Pick<NonNullable<Screen['aims']>[number], 'parts' | 'tally'>): string | undefined {
+    return parts.length > 1 ? `${parts.filter(p => p.done).length} of ${parts.length} done`
+      : tally && `${tally.done} of ${tally.of}`;
   }
   // The aim followed where there is room for its words (the party's aside, DR-382): its first sentences, as many as
   // room holds, the same with whom and where they name linked (linked: AimNamed), and how far along it is, where its
-  // parts are counted.
+  // parts are counted or it ends at a number.
   static roomy(screen: Screen, room = 130): { text: string; linked?: string; parts?: string } | undefined {
     const followed = screen.aims?.find(a => a.followed);
     if (!followed) { return undefined; }
-    const parts = followed.parts ?? [], [first = '', ...rest] = this.sentences(followed.text);
+    const parts = this.along(followed), [first = '', ...rest] = this.sentences(followed.text);
     let text = first, n = 1;
     for (const s of rest) { if (`${text} ${s}`.length > room) { break; } text = `${text} ${s}`; n++; }
     const linked = followed.linked && this.sentences(followed.linked).slice(0, n).join(' ');
     const same = !!linked && linked !== text && Typography.plain(linked) === Typography.plain(text);
     return { text, ...same ? { linked } : {},
-      ...parts.length > 1 ? { parts: `${parts.filter(p => p.done).length} of ${parts.length} done` } : {} };
+      ...parts ? { parts } : {} };
   }
   // What pulls next, once an aim has ended (Succession): an aim held and never taken up is said as one held, for bare
   // under "Your aim is met." it had read as the company's own (OR-13016).

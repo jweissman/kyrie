@@ -39,6 +39,8 @@ export interface ProcessStep {
 export interface ProcessWait { readonly act: string; readonly at: string }
 // A milestone it is made of, by its id, and whether it is achieved.
 export interface ProcessPart { readonly id: string; readonly done: boolean }
+// What is counted toward the number an aim ends at, and that number.
+export interface ProcessTally { readonly done: number; readonly of: number }
 // What it waits on someone keeping: the kinds of thing they want; each place one grows, with the places round it; and
 // each on a shelf for sale, with who sells it, while the company has none of any of them.
 export interface ProcessSupply {
@@ -124,6 +126,7 @@ export interface ProcessView {
   // as it is now (or by day).
   readonly placed: boolean; standing(place: string, day?: boolean): boolean;
   readonly parts: readonly ProcessPart[];
+  readonly tally: ProcessTally | undefined;
   // What is open in the situations of the story it was written in (a situation's own, for a situation).
   readonly openIncidents: readonly ProcessIncident[];
   readonly history: readonly ProcessEntry[];

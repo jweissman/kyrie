@@ -101,7 +101,8 @@ export class Notebook {
       ? [{ id: `notes:chart:${place.id}`, label: `${Words.upper(place.name)}, on the map`, act: { kind: 'chart', place: place.id } }]
       : [];
     return { id: a.id, kind: 'matter', title, kicker: a.followed ? 'Followed' : a.story?.title ?? 'An aim',
-      ...rest ? { say: rest } : {}, facts: [{ text: a.text }, ...(a.about ?? []).map(t => ({ text: t }))],
+      ...rest ? { say: rest } : {}, facts: [{ text: a.text }, ...a.tally
+        ? [{ text: `So far, ${AimSaid.along({ tally: a.tally })}.` }] : [], ...(a.about ?? []).map(t => ({ text: t }))],
       ...a.parts?.length ? { parts: a.parts } : {}, rows: [...follow, ...map, this.back],
       ...a.followed ? { followed: true as const } : {} };
   }
