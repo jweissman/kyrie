@@ -55,7 +55,7 @@ export class FigureCrowd {
   // Has the card told of the poses that were reckoned since it last was.
   private posed(): void {
     const { kept } = this, living = kept.again();
-    for (const [from, many] of [kept.fresh(), [living ?? 0, living === undefined ? 0 : 1]] as const) {
+    for (const [from, many] of [kept.fresh(), [living ?? 0, living === undefined ? 0 : 1], kept.rewritten()] as const) {
       if (many) { this.rows(from, many); }
     }
   }

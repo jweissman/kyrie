@@ -1,5 +1,7 @@
 import type { Point } from 'kyr-cartographer';
+import { HallThrown } from '../../../src/survival/hall-thrown';
 import { Force } from '../../effects/spells/force';
+import type { Body } from '../arena-painter';
 import { HallRats, type Rat } from './hall-rats';
 import { HallTaken } from './hall-taken';
 
@@ -8,40 +10,47 @@ import { HallTaken } from './hall-taken';
 // a function of how long since alone, and the rules know of none of it.
 export class HallFalls {
   // How far each kind is thrown, in squares: struck, and killed.
-  private static readonly thrown = { rat: [0.32, 0.6], slinger: [0.24, 0.5], trapper: [0.24, 0.5], archer: [0.26, 0.5],
+  private static readonly back = { rat: [0.32, 0.6], slinger: [0.24, 0.5], trapper: [0.24, 0.5], archer: [0.26, 0.5],
     ogre: [0.06, 0.2], goblin: [0.26, 0.5], wolf: [0.24, 0.5], zombie: [0.2, 0.4], gnoll: [0.14, 0.35],
     adept: [0.26, 0.5] } as const;
-  // How long it takes to come to rest as it dies, for how long it is pale, and how long a club shakes the floor; all in
+  // How long it takes to turn about as it dies, for how long it is pale, and how long a club shakes the floor; all in
   // milliseconds.
   private static readonly lasts = { dies: 300, pale: 170, shake: 380 } as const;
   // When one that lies begins to turn to ash, and when nothing of it is left, in milliseconds.
   private static readonly burns = { from: 420, to: 3000 } as const;
-  // How high the strongest blow throws whoever falls by it, in squares, and for how long.
-  private static readonly hop = { up: 0.5, lasts: 300 } as const;
-  // Whoever a great fire kills is thrown so many times as far, and up, so many squares; it is longer on its way, and
-  // burns longer before it is gone.
-  private static readonly blast = { far: 3.4, up: 1.1, dies: 460, from: 1700, to: 3300 } as const;
+  // Whoever a great fire kills burns longer before it is gone; and nobody does before they have lain a while.
+  private static readonly blast = { from: 1700, to: 3300 } as const;
+  private static readonly lain = 300;
   private static blasted(this: void, { struck, dead }: Rat): boolean { return dead !== undefined && struck?.with === 'fireball'; }
   // How high off the floor one is that was thrown so.
   static up(rat: Rat, still: boolean): number {
-    const { blast, hop, blasted } = HallFalls, by = blasted(rat), heavy = rat.kind === 'ogre' ? 0.15 : 1;
-    const strong = HallTaken.strong(rat), since = (rat.dead ?? 0) - (by ? 0 : Force.holds(strong) * 1000);
-    const s = Math.max(0, Math.min(1, since / (by ? blast.dies : hop.lasts)));
-    if (rat.dead === undefined) { return still ? 0 : (rat.hung ?? 0) ** 2 * (rat.kind === 'ogre' ? 0.05 : 0.24); }
-    return still ? 0 : (by ? blast.up : hop.up * strong) * heavy * 4 * s * (1 - s);
+    const { flies } = rat, s = flies ? Math.min(1, flies.since / flies.lasts) : 1;
+    if (!flies && rat.dead === undefined) {
+      return still ? 0 : (rat.hung ?? 0) ** 2 * (rat.kind === 'ogre' ? 0.05 : 0.24);
+    }
+    return still || !flies ? 0 : HallThrown.high(flies.far) * 4 * s * (1 - s);
   }
   // How much of it has: 0 while it is whole, and 1 once it is gone.
   static burnt(rat: Rat): number {
-    const { dead = 0 } = rat, { from, to } = HallFalls.blasted(rat) ? HallFalls.blast : HallFalls.burns;
+    const { flies } = rat, dead = (rat.dead ?? 0) - (flies ? flies.lasts + HallFalls.lain : 0);
+    const { from, to } = HallFalls.blasted(rat) ? HallFalls.blast : HallFalls.burns;
     return Math.max(0, Math.min(1, (dead - from) / (to - from)));
   }
   // The same for the card, to which more than 1 is a fire's (Stood.burnt).
   static ash({ struck, alight }: Rat, burnt: number): number {
     return burnt && (alight !== undefined || Force.tint(struck?.with ?? '').light === 'light of fire') ? 1 + burnt : burnt;
   }
+  // How far one is through being thrown, for a painter that has bodies that fall by themselves.
+  static thrown(n: number, rat: Rat, still: boolean): Pick<Body, 'thrown'> {
+    const { flies } = rat;
+    if (!flies || still) { return {}; }
+    const { since, way, far, lasts, from, rises } = flies, [x, y] = HallRats.seen(rat);
+    return { thrown: { id: n, since, way, far, lasts, on: [x - from[0], y - from[1]], up: HallFalls.up(rat, still),
+      high: HallThrown.high(far), ...rises !== undefined && { rises } } };
+  }
   // Which way it faces: whoever falls is turned about by the blow.
-  static facing({ facing, dead, struck }: Rat, still: boolean): number {
-    if (dead === undefined || !struck || still) { return facing; }
+  static facing({ facing, dead, struck, flies }: Rat, still: boolean): number {
+    if (flies || dead === undefined || !struck || still) { return facing; }
     const { way: [x, y] } = struck, side = Math.sin(facing - Math.atan2(y, x));
     const s = Math.min(1, dead / HallFalls.lasts.dies);
     return facing + (side < 0 ? -2.1 : 2.1) * (1 - (1 - s) ** 2);
@@ -49,12 +58,9 @@ export class HallFalls {
   // Where one is seen, thrown as it is.
   static at(rat: Rat, still: boolean): Point {
     const at = HallRats.seen(rat), { struck, dead, kind } = rat;
-    if (!struck || still) { return at; }
-    const { way, way: [x, y], since } = struck, [far, further] = HallFalls.thrown[kind], { blast } = HallFalls;
-    if (HallFalls.blasted(rat)) {
-      const on = further * blast.far * (1 - (1 - Math.min(1, since / blast.dies)) ** 3);
-      return [at[0] + x * on, at[1] + y * on];
-    }
+    // Whoever is thrown is where the rules have them.
+    if (!struck || still || rat.flies) { return at; }
+    const { way, since } = struck, [far, further] = HallFalls.back[kind];
     const strong = HallTaken.strong(rat), lives = dead === undefined;
     const [dx, dy] = HallTaken.thrown(since, strong, way, { far: (lives ? far : further) * (0.5 + 1.5 * strong),
       lives });

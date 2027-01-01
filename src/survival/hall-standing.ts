@@ -1,7 +1,8 @@
 import type { Body, Ground, Happening, Place } from './hall-types';
 
-// When a spell comes to somebody: a word of its own for this casting, with how much of its force, and from where.
-export interface Falls { when: string; force?: number; from?: Place }
+// When a spell comes to somebody: a word of its own for this casting, with how much of its force, from where, and
+// how many squares it throws them back, besides what the blow itself does.
+export interface Falls { when: string; force?: number; from?: Place; back?: number }
 // What a spell that stands in a slot asks of the fight (HallSlots): its ground; whoever plays, which way they go, or
 // face while they stand, as a length of one; the foes there are now; to be told; and to have the rules settle the spell
 // on one of them. back: the way behind them as they go, and toward the nearest foe while they stand. ignites: by

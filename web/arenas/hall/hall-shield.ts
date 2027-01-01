@@ -42,7 +42,7 @@ export class HallShield {
   told(r: Happening, at: Point, throws?: (who: string) => Missile | undefined): void {
     if (r.kind === 'returns') { this.back = r; }
     if (r.kind === 'turned') { this.turned(r, at, throws?.(r.who)); }
-    const pane = r.kind === 'shatters' ? this.panes.get(r.pane) : undefined;
+    const pane = r.kind === 'cracks' ? this.panes.get(r.pane) : undefined;
     if (pane) { Object.assign(pane, { went: 0, breaks: true, inward: true, up: 1 }); }
     if (r.kind === 'gives') {
       this.given.bursts(r.at, r.far, [...this.panes.values()][0]?.way ?? 0);

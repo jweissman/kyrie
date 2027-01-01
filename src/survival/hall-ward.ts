@@ -68,7 +68,7 @@ export class HallWard implements Stands {
     this.around.say({ kind: 'turned', who, from, pane, way: this.panes[pane]!, covers: this.covers(pane),
       until: heavy ? this.tick : this.until });
     if (heavy) {
-      this.around.say({ kind: 'shatters', who, pane, way: this.panes[pane]! });
+      this.around.say({ kind: 'cracks', who, pane, way: this.panes[pane]! });
       this.falls(2 * HallWard.is.rests);
     }
     return true;

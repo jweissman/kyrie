@@ -592,6 +592,10 @@ All of it, batch by batch, is in [the news of r5](architecture/mission-22/beta/n
   (scripts/survival/hall-late.ts plays --build=fire, shield or many).
 - The algebra of combat is mapped (doc/design/2027-01-01-the-algebra-mapped.md): one sentence of seven parts, in which a thing set down can act by itself;
   the ranger comes next after the warrior; and whatever makes a difference is shown.
+- **A hard blow in the hall throws whoever it strikes** (OR-14347): they fly the way it went, limbs trailing, strike the first in their way, are
+  stopped and hurt by walls, slide, and lie as they fell; those who live get up. Fire throws all it reaches out past its edge. Jars stand by the
+  walls, and break. **A heavy blow is felt** (OR-14360): time stops for less than a tenth of a second, the view shakes by its weight and side, and
+  chips fly; none of it for whoever asks for less motion.
 
 ## Next to land
 

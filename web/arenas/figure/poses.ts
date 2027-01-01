@@ -16,6 +16,17 @@ export class Poses {
   // How many rows there is room for: some thirty stances in all of their movements, and a few of them striking as they
   // go.
   static readonly tall = 4096;
+  // Those of them, at the end, that are written again and again, for whoever is thrown (Loose).
+  readonly loose = { first: Poses.tall - 96, many: 96 } as const;
+  private written: [number, number] = [Poses.tall, 0];
+  wrote(row: number): void { this.written = [Math.min(this.written[0], row), Math.max(this.written[1], row + 1)]; }
+  row(n: number): Float32Array { return this.rows.subarray(n * Bones.wide, (n + 1) * Bones.wide); }
+  // Those of them that were written since this was last asked, as fresh has them.
+  rewritten(): readonly [from: number, many: number] {
+    const [from, to] = this.written;
+    this.written = [Poses.tall, 0];
+    return [from, Math.max(0, to - from)];
+  }
   readonly rows = new Float32Array(Poses.tall * Bones.wide);
   private readonly first: Record<string, number> = {};
   // The rows that are reckoned, and those of them that the card has been told.
@@ -31,7 +42,7 @@ export class Poses {
     const first = this.first[name];
     if (first !== undefined) { return first; }
     const { made } = this;
-    if (made + many > Poses.tall) { throw new Error('There is no room for another stance'); }
+    if (made + many > this.loose.first) { throw new Error('There is no room for another stance'); }
     for (let i = 0; i < many; i++) { this.rows.set(bones(i / last), (made + i) * Bones.wide); }
     this.made += many;
     return this.first[name] = made;
