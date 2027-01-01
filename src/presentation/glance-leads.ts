@@ -12,6 +12,7 @@ import { FindsFirst } from './finds-first';
 import type { GlancePage, GlancePass } from './glance-page';
 import { GlanceSituation } from './glance-situation';
 import type { Promoted } from './glance-types';
+import { GoldKept } from './gold-kept';
 import { HeardFirst } from './heard-first';
 import { HeldActs, type Held } from './held-acts';
 import { HeldLead } from './held-lead';
@@ -128,23 +129,24 @@ export class GlanceLeads {
   static pulled(leads: Leads, { screen, rows }: GlancePage): Leads {
     return { ...leads, acts: HeldActs.marked(HeldActs.with(leads, screen), leads, rows.led) };
   }
+  // (Whatever one of these puts another row in the place of, the aim's step is drawn: GoldKept.)
   static laden(leads: Leads, page: GlancePage): Leads {
-    return { ...leads, acts: Laden.led(leads.acts, page.rows.led, page.reading.needs.sale, page) };
+    return GoldKept.over(leads, Laden.led(leads.acts, page.rows.led, page.reading.needs.sale, page));
   }
   static heard(leads: Leads, page: GlancePage): Leads {
     return { ...leads, acts: HeardFirst.led(leads.acts, page) };
   }
   static finds(leads: Leads, page: GlancePage): Leads {
-    return { ...leads, acts: FindsFirst.led(leads.acts, page.rows.led, page, leads.continuance) };
+    return GoldKept.over(leads, FindsFirst.led(leads.acts, page.rows.led, page, leads.continuance));
   }
   static served(leads: Leads, page: GlancePage): Leads {
     return { ...leads, ...Served.led(leads, page) };
   }
   static town(leads: Leads, page: GlancePage): Leads {
-    return { ...leads, acts: TownFirst.led(leads.acts, page) };
+    return GoldKept.over(leads, TownFirst.led(leads.acts, page));
   }
   static piled(leads: Leads, { rows, campaign }: GlancePage): Leads {
-    return { ...leads, acts: PileLead.led(leads.acts, rows.led, campaign) };
+    return GoldKept.over(leads, PileLead.led(leads.acts, rows.led, campaign));
   }
   static worded(leads: Leads, page: GlancePage): Leads {
     const { campaign, screen } = page, aside = SetAsideWaits.of(campaign, screen);

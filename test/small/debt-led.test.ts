@@ -1,5 +1,7 @@
 import { describe, expect, it } from 'bun:test';
 import { RowDepth } from '../../src/frame/row-depth';
+import { GoldKept } from '../../src/presentation/gold-kept';
+import type { Promoted } from '../../src/presentation/glance-types';
 import { Tiny } from '../support/tiny';
 
 // The way to whoever owes the company coin says so (Debts, OR-12256): home from under the stones with its work for the
@@ -57,6 +59,25 @@ describe('coin owed to the company', () => {
     const doing = t.glance.acts.flatMap(a => [a.command, a.inside?.[0]?.command]).filter(c => c?.includes('claim'));
     expect(t.glance.acts[0]!.label).toBe('Tell Ada the lamp is lit');
     expect(doing).toHaveLength(1);
+  });
+  // And where that act is the aim's own, it is the gold: the talk gone, the page had named as its step a row it did
+  // not draw (OR-14275: kite's warrior, home and weary, told to talk to whoever let the beds and was owed the news).
+  it('is the aim\'s step itself, where the aim is to have it, of whoever lets a bed besides', async () => {
+    const t = await Tiny.start(town().replace('at house { Profession priest. Peaceable.',
+      'at green { Profession priest. Peaceable. Offers lodging "a pallet" for 1 coin.')
+      .replace('  Company party', '  Initially Set quantity(party, gold) to 5. Initially Assert weary(party).\n  Company party'),
+    { horizon: ['services', 'needs', 'inhabitants', 'probing', 'belongings'], follow: 'owed' });
+    const { acts, continuance } = t.glance;
+    expect(acts.filter(a => a.continues).map(a => [a.label, a.choice]))
+      .toEqual([['Tell Ada the lamp is lit', (continuance as { witness: string }).witness]]);
+  });
+  // Whichever pass puts one row in another's place, a step that none of them does is drawn still.
+  it('never puts the aim\'s step off the page', () => {
+    const row = (choice: string) => ({ choice, command: choice, aspects: [] }) as unknown as Promoted;
+    const step = { ...row('step'), continues: true as const }, four = ['a', 'b', 'c', 'd'].map(row);
+    const on = { kind: 'step' as const, witness: 'step' };
+    const kept = GoldKept.over({ acts: [step, ...four.slice(1)], continuance: on }, four);
+    expect([kept.acts.map(a => a.choice), kept.continuance]).toEqual([['a', 'b', 'c', 'step'], on]);
   });
   // What the company holds no aim of is nothing it knows: thanks are not told before they are given.
   it('is said of nothing the company does not know', async () => {
