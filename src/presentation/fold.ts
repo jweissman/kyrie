@@ -30,6 +30,11 @@ export class Fold {
     }
     return { id: c.id, witnesses: witnesses.filter((w): w is Witness => !!w) } as unknown as Leaf;
   }
+  // A leaf less what other leaves bear for themselves, by the same witness.
+  static apart(l: Leaf, others: readonly Leaf[]): Leaf {
+    const theirs = new Set(others.flatMap(o => o.witnesses.map(w => w.id)));
+    return { id: l.id, witnesses: l.witnesses.filter(w => w.id === l.id || !theirs.has(w.id)) } as unknown as Leaf;
+  }
   // A step of a way (a way gone by, a journey set out on): the first step of a route toward something, marked by its
   // own witness and by what is kept toward somewhere along it (the followed aim's way, someone perceived off), and by
   // nothing done elsewhere (AT-07 §4 I7: a remote opportunity reaches a container only through a leaf that goes

@@ -25,6 +25,12 @@ export class TalkHire {
   static rows(all: Choice[], { subject }: Talk): Choice[] {
     return subject.recruit ? this.taking.flatMap(does => all.find(c => c.does === does) ?? []) : [];
   }
+  // The one of them that gives its place to nothing: the first that can be done. Where the aim's step has a row of the
+  // page too, both had stood before the one question that bears a colour, a page on (OR-14163).
+  // (others: what else there keeps its place.)
+  static kept(taking: Choice[], ...others: Choice[][]): Choice[] {
+    return [...taking.filter(c => !c.disabled).slice(0, 1), ...others.flat()];
+  }
   static owed(owed: Owed | undefined, who: string, taking: Choice[]): { on?: Choice; past: Choice[] } {
     const { on, past } = SpeechOwed.rows(owed, who);
     return on && !taking.length ? { on, past } : { past: [...on ? [on] : [], ...past] };
