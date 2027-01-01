@@ -2460,6 +2460,14 @@ Feature: Fights that cost
     Status: open (1 Jan)
     When: M22-beta, Game
 
+  @OR-14363 @P1 @requirement
+  Scenario: What protects in a fight is known for one family, and each of it by its shape
+    Wanted: "retain that pattern for other protective effects … wards, invulnerability globes" | the owner, 1 January (asks/2027-01-01-radiant-gardens-and-wards-of-glass.md; DR-735)
+    How: the shield's panes, ringing and breaking, in the shapes of DR-735. Acceptance: a globe lets people through and stops a spell of the levels the
+      SRD says, and is seen to; arrows hang and drop; three of the family at once are told apart in a picture
+    Status: open (1 Jan)
+    When: M22-beta, Game
+
   @OR-14280 @P1
   Scenario: Two foes of a run ask for other feet than a rat does: one keeps off, and one is slow and goes to the sparks
     Spec: test/hall-foes.test.ts

@@ -2118,6 +2118,22 @@ Feature: Dungeons and sites
     Status: open (1 Jan)
     When: M22-beta, World
 
+  @OR-14364 @P1 @requirement
+  Scenario: In the king's grove the light comes down through the leaves, mist stands over the falls, and all of it answers one wind
+    Wanted: "atmospheric fog/steam/clouds from the waterfalls and fountains; leaves dancing and rustling in the outdoor breeze, enormous trees and light filtering through leaves" | the owner, 1 January (asks/2027-01-01-radiant-gardens-and-wards-of-glass.md; DR-736)
+    How: one corner first, judged as film. Acceptance: a gust is seen to cross it from leaf to grass to mist; whoever walks there is lit and shaded in turn;
+      99 frames in 100 under 16.7 ms with thirty people
+    Status: open (1 Jan)
+    When: M22-beta, World
+
+  @OR-14365 @P1 @requirement
+  Scenario: The king's five gardens lie in a ring about his fountain, and the maze has the city's water at its heart
+    Wanted: "flower gardens and hedge mazes; statuary gardens. Let's try to build a palace properly here" | the owner, 1 January (asks/2027-01-01-radiant-gardens-and-wards-of-glass.md; DR-736)
+    How: flowers, maze, statues, grove and court, each a room with its own weather. Acceptance: walked round with no turning back; each known from a picture;
+      the wheel in the maze gives the Concourse its water, and the world keeps it
+    Status: open (1 Jan)
+    When: M22-beta, World
+
   @OR-14216 @P2 @requirement
   Scenario: A hall shows by its stones where people have gone, what has burned and what is wet
     Wanted: "try to think about other ways to give character/verisimilitude" | the owner, 31 December

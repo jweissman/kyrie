@@ -6794,3 +6794,32 @@ the wharf"; "think a little more structurally/topologically about urbanism and t
 Trade-off: the plan binds what is drawn after it, and is changed when a place that has been walked shows it wrong.
 
 [The ask](architecture/mission-22/beta/asks/2027-01-01-the-form-of-the-city-asked-for.md). Adds to: DR-718, DR-719, DR-722, DR-730, DR-731. Rows: OR-14361, OR-14362.
+
+### DR-735 · What protects is one family, known by how it stands in the way; each of it has a shape of its own · 2027-01-01 · active
+The owner, 1 January, of the shield: "looks great, we should try to retain that pattern for other protective effects". The lead's calls, which can be taken back:
+
+- **What they share:** clear panes with a bright edge, seen when something is kept out and hardly seen between. A blow rings in them where it lands. Cracks tell how much is left, and an
+  end is a breaking.
+- **What sets each apart is its shape, which says what it keeps out.** Shield, one pane toward the blow. Mage Armor, small plates close to the body, of which the one that is struck
+  lights. Protection from Arrows, shafts that stop in the air, hang and drop. Globe of Invulnerability, a great ball of leaded panes that people walk through and spells die on, each
+  leaving its colour in the pane it struck. Resilient Sphere, a whole ball that nothing passes. Wall of Force, a row of panes that is not seen until it is struck. A ward on a place, a
+  ring on the floor whose panes rise when it is crossed.
+- **The rules are the SRD's** for what each stops. The colour says who set it up and never an Atlas mark.
+
+Trade-off: many clear things at once are hard to tell apart, so only the last two struck are bright.
+
+[The ask](architecture/mission-22/beta/asks/2027-01-01-radiant-gardens-and-wards-of-glass.md). Adds to: DR-717, DR-727, DR-733. Row: OR-14363.
+
+### DR-736 · The palace is built properly: five gardens on one water, one wind and light through leaves, and a house with a back to it · 2027-01-01 · active
+The owner, 1 January: "make the king's gardens radiant"; "fog/steam/clouds from the waterfalls and fountains; leaves dancing and rustling"; "enormous trees and light filtering through
+leaves; flower gardens and hedge mazes; statuary gardens"; "build a palace properly". The lead's calls, which can be taken back:
+
+- **The plan is** [the palace and its gardens](design/2027-01-01-the-palace-and-its-gardens.md): the falls and the grove, the statues, the flowers and the maze, in a ring round the court of the
+  fountain; the house of state at the front and the house of work behind.
+- **Mist, wind and light have causes.** Mist comes from falling water, all that moves answers one wind, and patches of light are those of the crown above.
+- **One corner first:** a great tree, a fall, mist, light through leaves and one gust, judged as film.
+- **The sluice that dries the city's fountain is at the heart of the maze.**
+
+Trade-off: it is the largest place so far. The Great Market waits until the corner and the court are right.
+
+[The ask](architecture/mission-22/beta/asks/2027-01-01-radiant-gardens-and-wards-of-glass.md). Adds to: DR-721, DR-723, DR-734. Rows: OR-14362, OR-14364, OR-14365.
