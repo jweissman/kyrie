@@ -31,6 +31,11 @@ export class HallPictures {
   // a hundred pictures, and none is drawn. rat: how many ways, how many parts of a step, how many squares one picture
   // is, and how far a whole step goes, by which its legs are drawn (ArenaRatFigure).
   static readonly rat = { ways: 16, steps: 6, across: 1.5, whole: 2 * Math.PI / 5 } as const;
+  // Which of its ways is nearest to that which one faces, however often it has turned about, and to whichever side.
+  static way(facing: number): number {
+    const { ways } = this.rat;
+    return (Math.round(facing / (2 * Math.PI) * ways) % ways + ways) % ways;
+  }
   static rats(unit: number): HTMLCanvasElement {
     const { ways, steps, across, whole } = this.rat, one = Math.ceil(across * unit);
     return this.canvas(ways * one, (steps + 1) * one, on => {
@@ -41,6 +46,13 @@ export class HallPictures {
         }
       }
     });
+  }
+  // The line of a rat each way it faces, and no more of it, to be seen through whatever hangs over it.
+  static lines(unit: number): HTMLCanvasElement[] {
+    const { ways, across } = this.rat, one = Math.ceil(across * unit);
+    return Array.from({ length: ways }, (_, way) => this.canvas(one, one, on => {
+      ArenaRatFigure.line(on, [one / 2, one / 2], unit, way / ways * 2 * Math.PI);
+    }));
   }
   static flat(ink: string): HTMLCanvasElement {
     return this.canvas(8, 8, on => { on.fillStyle = ink; on.fillRect(0, 0, 8, 8); });

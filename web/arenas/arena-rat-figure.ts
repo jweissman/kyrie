@@ -51,6 +51,31 @@ export class ArenaRatFigure {
     }
     on.restore();
   }
+  // No more than its line, pale with a dark edge, which is seen over anything.
+  static line(on: CanvasRenderingContext2D, [x, y]: Point, unit: number, facing: number): void {
+    on.save();
+    on.translate(x, y);
+    on.scale(unit, unit);
+    on.beginPath();
+    for (const { from, bends } of ArenaRatFigure.about) {
+      on.moveTo(...this.bent(facing, from));
+      for (const [c, d, e] of bends) {
+        on.bezierCurveTo(...this.bent(facing, c), ...this.bent(facing, d), ...this.bent(facing, e));
+      }
+    }
+    for (const [strokeStyle, lineWidth] of [['rgba(10, 8, 8, .7)', 0.08], ['#f2dcc0', 0.04]] as const) {
+      Object.assign(on, { strokeStyle, lineWidth, lineJoin: 'round' });
+      on.stroke();
+    }
+    on.restore();
+  }
+  private static bent(facing: number, [ahead, aside]: Point): Point { return this.at(facing, ahead, aside, 0.08); }
+  // Its line, about its body and along its tail: how far ahead of its middle, and aside, each bend of it is.
+  private static readonly about = [
+    { from: [0.37, 0], bends: [[[0.26, 0.09], [0.1, 0.13], [-0.08, 0.13]],
+      [[-0.27, 0.13], [-0.27, -0.13], [-0.08, -0.13]], [[0.1, -0.13], [0.26, -0.09], [0.37, 0]]] },
+    { from: [-0.22, 0], bends: [[[-0.34, 0.06], [-0.42, -0.06], [-0.54, 0]]] },
+  ] as const;
   // Its feet: how far ahead, and aside, and which of them go together.
   private static readonly feet = [[0.12, 0.09, 1], [0.12, -0.09, -1], [-0.12, 0.1, -1], [-0.12, -0.1, 1]] as const;
   // So far ahead of its middle, and aside, and off the floor: what runs up and down the page is seen shortened.

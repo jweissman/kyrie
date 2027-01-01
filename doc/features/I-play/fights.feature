@@ -2168,3 +2168,28 @@ Feature: Fights that cost
       runs to a hand (scripts/survival/hall-runs.ts), whoever keeps a distance lasts 194 s in the middle of them (137 to 266 for the middle
       half), one who goes in a circle 112 s, and one who stands 68 s; none is down before 20 s. With a hundred rats, from a key to the
       screen is 19 ms in the middle and 30 at nine in ten with the effects off, and 20 and 29 with them on
+
+  @OR-14059 @P1
+  Scenario: Whoever plays in the hall sees each rat that comes for them, meets one soon, and is told no more than they need
+    Spec: test/hall-hand.test.ts
+    In: a run in the hall as a painter is told of it
+    Test: has the leaves thinned for each living rat that is near, and its line drawn over them (OR-14059)
+    Sources: OR-14059 (the lead, 1 January): "rats under the tree are hard to see, which is unfair in a game of not being touched"; "A player who
+      walks should meet the first within eight seconds"; the help "stands over the floor all the while; let it go after the first step and the
+      first fan"
+    Calls: each can be taken back. The leaves go thin for a rat within ten squares of the mage as they do for the mage, and each rat beneath them
+      has a pale line over them: thin leaves alone left a brown rat on brown boughs, and the line alone stood in the air over full ones. Where
+      none has been near for two and a half seconds, the rat that is furthest off comes in from just out of sight, on the side that whoever
+      plays goes to; indoors alone. None comes in nearer than eight squares, as on a phone it did. How to walk is told until one square has been
+      walked, and the fan until it is used, or for twenty seconds of a run, at the foot of the page
+    Spec: test/hall-floor.test.ts
+    In: an arena played in as a hall
+    Test: has whoever walks any way from the start meet a rat within eight seconds (OR-14059)
+    Spec: test/hall-browser.test.ts
+    In: the plain hall by hand
+    Test: how to walk is told until the first step, and the fan until it is used (OR-14059)
+    Status: closed (1 Jan, hall-seen-0101): HallUnder, HallTide.meets and HallWords.ways. Of 128 walks from the start, sixteen ways each, in the
+      hall of the tree, each met its first rat within 6.1 s. Of a hundred runs to a hand, whoever keeps a distance lasts 216 s in the middle
+      (224 before), one who goes in a circle 139 s (136), and one who stands 72 s (68); none is down before 20 s. Under the tree with a
+      hundred rats, from a key to the screen is 14 ms in the middle and 21 at nine in ten with the effects off, and 15 and 27 with them on.
+      A run with no page takes a third of the time it did: the ways about the hall are found no further out than somebody asks

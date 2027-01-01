@@ -61,6 +61,18 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('the plain hall by hand', () => {
     expect(kept).toEqual([false, false, false]);
     await page.close();
   }, 30000);
+  test('how to walk is told until the first step, and the fan until it is used (OR-14059)', async () => {
+    await opened();
+    const how = async (): Promise<string> => page.locator('.hall-how').innerText();
+    await page.waitForFunction(() => /walk.*fan/.test(document.querySelector('.hall-how')!.textContent!));
+    await page.keyboard.down('KeyD');
+    await page.waitForTimeout(400);
+    await page.keyboard.up('KeyD');
+    expect(await how()).toBe('Q or the middle button for the fan.');
+    await page.keyboard.press('KeyQ');
+    await page.waitForFunction(() => !document.querySelector('.hall-how')!.textContent);
+    await page.close();
+  }, 30000);
   test('a run is played to its end: a card is taken by its key, what killed is named, and one press begins another',
     async () => {
     await opened('k94');

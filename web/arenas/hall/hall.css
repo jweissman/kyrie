@@ -2,10 +2,10 @@
    laid over it lies below whoever plays, who stands at the middle. */
 .hall-words { position: absolute; inset: 0; pointer-events: none; }
 .hall-edge { position: absolute; inset: 0; opacity: 0; box-shadow: inset 0 0 44px 3px rgba(190, 36, 26, .7); }
-.hall-how { position: absolute; left: 50%; top: 56%; transform: translateX(-50%); margin: 0; width: max-content;
-  max-width: min(440px, calc(100vw - 32px)); text-align: center; color: var(--ivory); font: 400 16px/1.45 var(--told);
+.hall-how { position: absolute; left: 50%; bottom: max(28px, env(safe-area-inset-bottom)); transform: translateX(-50%);
+  margin: 0; width: max-content; max-width: min(440px, calc(100vw - 32px)); text-align: center; text-wrap: balance;
+  color: var(--ivory); font: 400 16px/1.45 var(--told);
   text-shadow: 0 1px 3px #000, 0 0 8px #000; }
-.hall-how[hidden] { display: none; }
 .hall-line { position: absolute; left: 50%; top: max(14px, env(safe-area-inset-top)); transform: translateX(-50%); margin: 0;
   color: var(--ivory); font: 500 16px/1.4 var(--told); font-variant-numeric: tabular-nums; white-space: pre;
   text-shadow: 0 1px 3px #000; }

@@ -11,13 +11,21 @@ export class HallTide {
   private static readonly first = 5;
   private static readonly more = { at: 9, by: 1, faster: 0.06 } as const;
   static readonly most = 240;
-  // How far out of sight one comes in, in squares; and how many places are tried for it.
+  // How far out of sight one comes in, in squares, and how far off at the least, where little is seen, as on a phone;
+  // and how many places are tried for it.
   private static readonly past = 1.5;
+  private static readonly least = 8;
   private static readonly tries = 24;
   // How many doors there are to choose from, the nearest of those out of sight; and how far off one is left behind, in
   // squares, and comes in again by one of them.
   private static readonly near = 3;
   private static readonly behind = 60;
+  // For how long none has been met, in ticks, which is in view and so many squares off at the most; for how long that
+  // may be; and where whoever plays was, by which it is known which way they go.
+  private static readonly met = 10;
+  private static readonly quiet = 2.5 * HallClock.ticks;
+  private alone = 0;
+  private was?: Place;
   private owed = 0;
   private born = 0;
   constructor(private readonly draws: HallDraws, private readonly ground: Ground, private readonly hall: Hall) {}
@@ -36,9 +44,9 @@ export class HallTide {
     if (indoors && n >= HallTide.first) { return { n, at: this.door(from, sees, n) }; }
     return { n, at: this.beyond(from, sees, { n, round }) ?? doors[n % doors.length]! };
   }
-  private door(from: Place, [wide, tall]: Place, n: number): Place {
+  private door(from: Place, sees: Place, n: number): Place {
     const { near, past } = HallTide, { hall: { doors }, draws } = this;
-    const out = doors.filter(([x, y]) => Math.abs(x - from[0]) > wide + past || Math.abs(y - from[1]) > tall + past);
+    const out = doors.filter(at => HallTide.hidden(at, from, sees, past));
     const some = (out.length ? out : [...doors])
       .sort((a, b) => HallSpace.far(a, from) - HallSpace.far(b, from)).slice(0, near);
     return some[Math.floor(draws.of('door', n) * some.length)]!;
@@ -50,14 +58,31 @@ export class HallTide {
       if (HallSpace.far(foe.at, from) > HallTide.behind) { foe.at = this.door(from, sees, tick + i); }
     }
   }
-  private beyond([x, y]: Place, [wide, tall]: Place, { n, round }: { n: number; round: number }): Place | undefined {
+  // Whoever goes about and has met none for a while meets one: whichever is furthest off comes from just out of sight,
+  // on the side they go to. Whoever stands, or only keeps their distance, has somebody near them as it is.
+  meets(tick: number, foes: readonly { at: Place; round: number }[], from: Place, sees: Place): void {
+    const { was = from } = this, ahead: Place = [from[0] - was[0], from[1] - was[1]];
+    this.was = from;
+    this.alone = foes.some(({ at }) => HallSpace.far(at, from) < HallTide.met && !HallTide.hidden(at, from, sees)) ? 0
+      : this.alone + 1;
+    if (!this.hall.indoors || !foes.length || this.alone < HallTide.quiet) { return; }
+    const last = foes.reduce((a, b) => HallSpace.far(a.at, from) < HallSpace.far(b.at, from) ? b : a);
+    const at = this.beyond(from, sees, { n: tick, round: last.round, ahead });
+    if (at) { [last.at, this.alone] = [at, 0]; }
+  }
+  private static hidden([x, y]: Place, from: Place, [wide, tall]: Place, past = 0): boolean {
+    return Math.abs(x - from[0]) > wide + past || Math.abs(y - from[1]) > tall + past;
+  }
+  private beyond([x, y]: Place, [wide, tall]: Place, { n, round, ahead: [dx, dy] = [0, 0] }:
+  { n: number; round: number; ahead?: Place }): Place | undefined {
     const { draws, ground: { size = [0, 0] }, ground } = this;
-    const [w, h] = [wide + HallTide.past, tall + HallTide.past];
+    const { past, least } = HallTide, [w, h] = [Math.max(wide, least) + past, Math.max(tall, least) + past];
     for (let i = 0; i < HallTide.tries; i++) {
       // Round the edge of what is seen, each part of it as likely as another.
       const along = draws.of('place', n, i) * 2 * (w + h), side = draws.of('side', n, i) < 0.5 ? 1 : -1;
       const at: Place = along < 2 * w ? [x - w + along, y + side * h] : [x + side * w, y - h + along - 2 * w];
       const stood = ground.stood(at, round);
+      if ((at[0] - x) * dx + (at[1] - y) * dy < 0.7 * HallSpace.far(at, [x, y]) * Math.hypot(dx, dy)) { continue; }
       if (at[0] > 1 && at[1] > 1 && at[0] < size[0] - 1 && at[1] < size[1] - 1
         && Math.hypot(stood[0] - at[0], stood[1] - at[1]) < 0.01) { return at; }
     }

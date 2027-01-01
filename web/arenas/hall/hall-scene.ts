@@ -10,12 +10,13 @@ import { HallPictures } from './hall-pictures';
 import type { HallPlay } from './hall-play';
 import { HallRats } from './hall-rats';
 import { HallSparks } from './hall-sparks';
+import { HallUnder } from './hall-under';
 
 // How the page is just now: its size, its canvas's, and how many points of that there are to one of the page's.
 export interface Page { size: [number, number]; canvas: readonly [number, number]; points: number; seconds: number;
   still: boolean; spared?: number }
 // The pictures made for one size of square.
-interface Made { unit: number; rats: HTMLCanvasElement }
+interface Made { unit: number; rats: HTMLCanvasElement; lines: readonly HTMLCanvasElement[] }
 
 // The plain hall as it is told to a painter of arenas, in the same plain values as any other (Frame), so that the bare
 // painter and the full one can each draw it, and neither is known to the play.
@@ -37,7 +38,7 @@ export class HallScene {
   private pictures(points: number): Made {
     const { lens } = this, unit = Math.round(lens.scale * points);
     if (!this.made || (this.made.unit !== unit && lens.resting)) {
-      this.made = { unit, rats: HallPictures.rats(unit) };
+      this.made = { unit, rats: HallPictures.rats(unit), lines: HallPictures.lines(unit) };
     }
     return this.made;
   }
@@ -86,7 +87,7 @@ export class HallScene {
     const { lens, play: { rats: { all } } } = this, { ways, steps, whole } = HallPictures.rat, out: Thing[] = [];
     const one = picture.width / ways, [l, t] = lens.square([0, 0]), [r, b] = lens.square([wide, tall]);
     for (const rat of all.values()) {
-      const at = HallRats.seen(rat), x = Math.round(rat.facing / (2 * Math.PI) * ways + 4 * ways) % ways;
+      const at = HallRats.seen(rat), x = HallPictures.way(rat.facing);
       if (at[0] < l - 1 || at[0] > r + 1 || at[1] < t - 1 || at[1] > b + 1) { continue; }
       const y = rat.dead === undefined ? Math.floor(rat.gone / whole * steps) % steps : steps;
       out.push({ key: `hall/rats/${unit}`, picture, cut: [x * one, y * one, one, one], shade: [0, 0, 1, 1],
@@ -99,15 +100,16 @@ export class HallScene {
   frame({ size, canvas, points, seconds, still, spared }: Page): Frame {
     const { at } = this.play.walk, ms = (seconds - this.last) * 1000;
     this.last = seconds;
-    const floor = this.floor?.laid({ size, points, at, ms }) ?? { tiles: [], over: [], things: [] };
-    const { play, play: { walk, swing, ready, wards }, lens } = this, made = this.pictures(points);
+    const { play, play: { rats } } = this, by = [at, ...HallUnder.near(rats, at)];
+    const floor = this.floor?.laid({ size, points, by, ms }) ?? { tiles: [], over: [], things: [] };
+    const { play: { walk, swing, ready, wards }, lens } = this, made = this.pictures(points);
     const who = this.stood(points);
     const things = [...this.rats({ size, still }, made), ...this.sparks(size), ...who, ...this.bolts(),
       ...floor.things]
       .sort((a, b) => a.at[1] - b.at[1]);
     for (const lost of this.hurts()) { things.push(lost); }
     return { view: lens, points, seconds, still, spared, size, arena: play.room.arena, who, canvas, tiles: floor.tiles,
-      over: floor.over,
+      over: [...floor.over, ...HallUnder.lines(rats, this.floor, made, [lens.square([0, 0]), lens.square(size)])],
       things, marks: HallMarks.all(play, still), rings: [{ at: walk.at, wide: 0.55, through: 0.6, part: ready },
         // The blows that a shield has yet to stop, as so much of a wider ring.
         ...wards ? [{ at: walk.at, wide: 0.78, part: Math.min(1, wards / 6) }] : [],

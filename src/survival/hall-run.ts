@@ -55,6 +55,7 @@ export class HallRun {
       fight.enters(HallCast.foe(born, door));
     }
     tide.strays(fight.tick, fight.foes, at, this.sees);
+    tide.meets(fight.tick, fight.foes, at, this.sees);
     for (const said of fight.on(at, hand)) { this.receipts.push(said); }
     for (const r of [...this.receipts]) {
       if (r.kind === 'falls' && r.who !== HallNames.you) { this.fell++; this.sparks.leaves(r.at); }

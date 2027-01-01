@@ -6,6 +6,7 @@ import { HallRats } from '../web/arenas/hall/hall-rats';
 import { HallRoom } from '../web/arenas/hall/hall-room';
 import { HallRules } from '../web/arenas/hall/hall-rules';
 import type { Said, Told, Trod } from '../web/arenas/hall/hall-told';
+import { HallUnder } from '../web/arenas/hall/hall-under';
 import { HandWalk } from '../web/arenas/hall/hand-walk';
 import { ArenaGround } from '../web/arenas/arena-ground';
 
@@ -198,5 +199,20 @@ describe('a run in the hall as a painter is told of it', () => {
     expect(HallMarks.hurt(rat)).toBeWithin(0.1, 0.9);
     for (let i = 0; i < 40; i++) { play.on(frame, { asked: [] }); }
     expect([HallMarks.all(play, false).length, HallMarks.hurt(rat)]).toEqual([0, 1]);
+  });
+  // There are leaves over all that is past the ninth square; the mage stands at the fifth.
+  test('has the leaves thinned for each living rat that is near, and its line drawn over them (OR-14059)', () => {
+    const rats = new HallRats(), lines = Array.from({ length: 16 }, () => ({}) as HTMLCanvasElement);
+    rats.told(new Float32Array([1, 8, 6, 2, 10, 6, 3, 10, 6, 4, 30, 6]));
+    rats.falls('rat-3');
+    rats.all.get(4)!.facing = -5.25 * 2 * Math.PI;
+    const leaves = { laid: () => ({ tiles: [], over: [], things: [] }),
+      hides: ([x]: readonly [number, number]) => x > 9 };
+    expect(HallUnder.near(rats, [5, 6])).toEqual([[8, 6], [10, 6]]);
+    const all = [[0, 0], [40, 40]] as const;
+    expect(HallUnder.lines(rats, leaves, { unit: 40, lines }, [[0, 0], [20, 40]])).toHaveLength(1);
+    expect(HallUnder.lines(rats, leaves, { unit: 40, lines }, all).map(({ at, key }) => [at[0] + at[2] / 2, key]))
+      .toEqual([[10, 'hall/line/0/40'], [30, 'hall/line/12/40']]);
+    expect(HallUnder.lines(rats, { laid: leaves.laid }, { unit: 40, lines }, all)).toEqual([]);
   });
 });
