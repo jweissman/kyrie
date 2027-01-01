@@ -137,10 +137,12 @@ export class HallScene {
       tiles: [...floor.tiles, ...this.fires.tiles(play.spells, at), ...this.stones.tiles(rats)],
       over: [...floor.over, ...HallUnder.lines(rats, this.floor, made, [lens.square([0, 0]), lens.square(size)]),
         ...this.stones.over(play.stones, rats, at => this.floor?.hides?.(at) ?? false)],
-      things, marks: [HallMarks.staff(walk.at), ...HallMarks.all(play, still), ...HallFires.marks(play.spells, at)],
+      things, marks: [HallMarks.staff(walk.at, ready >= 1), ...HallMarks.all(play, still), ...HallFires.marks(play.spells, at)],
       rings: [{ at: walk.at, wide: 0.55, through: 0.6, part: ready },
+        // Held, it is a second ring about the first, until it is let go.
+        ...ready >= 1 ? [0.68, 0.74].map(wide => ({ at: walk.at, wide, part: 1 })) : [],
         // The blows that a shield has yet to stop, as so much of a wider ring.
-        ...wards ? [{ at: walk.at, wide: 0.78, part: Math.min(1, wards / 6) }] : [],
+        ...wards ? [{ at: walk.at, wide: 0.86, part: Math.min(1, wards / 6) }] : [],
         ...walk.goal ? [{ at: walk.goal, wide: 0.3 }] : []], holes: [],
       ...swing && { swing: { at: walk.at, facing: walk.facing, part: swing } } };
   }

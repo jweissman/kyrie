@@ -19,9 +19,10 @@ export class HallMarks {
   static bolt({ id, at, up, way, flown }: Shown): Effect {
     return SpellMarks.bolt({ key: `bolt/${id}`, of: 'arcane', at, up, way, flown });
   }
-  // What their staff throws about them, so that they are found at once.
-  static staff(at: Point): Effect {
-    return { key: 'staff', at, substance: 'radiance', shape: 'none', size: 1, reach: 7, bright: 0.42 };
+  // What their staff throws about them, so that they are found at once; and more, for as long as the signature is held.
+  static staff(at: Point, held: boolean): Effect {
+    return { key: 'staff', at, substance: 'radiance', shape: 'none', size: 1, reach: held ? 9 : 7,
+      bright: held ? 1 : 0.42 };
   }
   // Gold is seen by its own light, where it lies and as it comes.
   static gold(id: number, at: Point, size: number): Effect {

@@ -41,7 +41,8 @@ export class HallFight {
     this.crowd = new HallCrowd(ground);
     this.rules = new HallRules(key, [player, ...foes].map(b => b.fighter));
     this.shots = new HallShots({ player, able: this.able.bind(this), foes: this.all.bind(this),
-      say: this.say.bind(this), lands: this.lands.bind(this) }, ground, slots, signature);
+      say: this.say.bind(this), lands: this.lands.bind(this),
+      flings: this.flings.bind(this) }, ground, slots, signature);
     const nerves = { ground, player, say: this.say.bind(this), strikes: this.strikes.bind(this),
       sees: this.seen.bind(this) };
     this.darts = new HallDarts(nerves);
@@ -69,7 +70,7 @@ export class HallFight {
     if (this.tick % HallFight.ticks === 0) { this.rules.passes(); this.told(); }
     this.shots.casts(this.tick);
     if (this.able()) { this.slots.on(this.tick); }
-    if (signs) { this.shots.signed(this.tick, signs); }
+    if (signs) { this.shots.signed(signs); }
     if (strikes) { this.struck(); }
     this.shots.flies();
     const able = this.foes.filter(f => HallRules.able(f.fighter));
@@ -102,9 +103,21 @@ export class HallFight {
     this.told();
   }
   private say(what: Happening): void { this.receipts.push({ ...what, tick: this.tick }); }
-  private lands(bolt: Bolt, foe: Body): void {
-    this.rules.does(this.player.fighter, bolt.ability, foe.fighter.id, bolt.id);
-    this.told();
+  private lands({ id, ability, times = 1, back, at, toward }: Bolt, foe: Body): void {
+    const { player } = this, [x, y] = toward ?? HallSpace.toward([0, 0], [foe.at[0] - player.at[0], foe.at[1] - player.at[1]], 1);
+    for (let i = 0; i < times && HallRules.up(foe.fighter); i++) {
+      this.rules.does(player.fighter, ability, foe.fighter.id, id + i * 1e6);
+      this.told();
+    }
+    if (back && at) { HallCrowd.flings(foe, [x, y], back); }
+  }
+  // All who are so near to whoever plays are thrown back.
+  private flings(near: number, back: number): void {
+    const { player: { at } } = this;
+    for (const foe of this.foes) {
+      const far = HallSpace.far(at, foe.at);
+      if (far && far - foe.round < near) { HallCrowd.flings(foe, [(foe.at[0] - at[0]) / far, (foe.at[1] - at[1]) / far], back); }
+    }
   }
   // Whether one body is near enough to another to strike it, and has rested a round since its last blow.
   private near(by: Body, on: Body): boolean {
@@ -119,7 +132,7 @@ export class HallFight {
   }
   private bites(foe: Body): void {
     const { player } = this;
-    if (foe.kind || !foe.pace || this.over || !HallRules.able(foe.fighter)) { return; }
+    if (foe.kind || foe.flung || !foe.pace || this.over || !HallRules.able(foe.fighter)) { return; }
     if (this.near(foe, player)) { this.strikes(foe, player); }
   }
   private strikes(by: Body, on: Body): void {

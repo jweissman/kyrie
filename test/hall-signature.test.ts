@@ -1,0 +1,40 @@
+import { expect, test } from 'bun:test';
+import { HallClock } from '../src/survival/hall-clock';
+import { HallRun } from '../src/survival/hall-run';
+import { HallSignature } from '../src/survival/hall-signature';
+import type { Receipt } from '../src/survival/hall-types';
+import { ArenaGround } from '../web/arenas/arena-ground';
+import { HallRoom } from '../web/arenas/hall/hall-room';
+
+// What is let go by the hand, and is worth waiting for (OR-14293).
+const ground = Object.assign(new ArenaGround(HallRoom.arena()), { size: HallRoom.size });
+test('it fills by what falls and what is gathered, is held when it is full, and no second one is', () => {
+  const sign = new HallSignature(), needs = HallSignature.needs(1);
+  sign.fills(needs / 2, 1);
+  expect(sign.part(1)).toBe(0.5);
+  sign.fills(needs * 5, 1);
+  expect(sign.part(1)).toBe(1);
+  sign.rises(2);
+  expect(sign.part(2)).toBe(1);
+  sign.spends();
+  expect(sign.part(2)).toBe(0);
+});
+test('nothing fills it while nobody falls, and it does not go off before it is full', () => {
+  const run = new HallRun('one', ground, HallRoom), all: Receipt[] = [];
+  run.fight.player.wards = 1e6;
+  run.fight.player.fighter.statuses.push({ id: 'paralyzed', remaining: 1e6 });
+  for (let i = 0; i < 20 * HallClock.ticks; i++) { all.push(...run.on(HallRoom.start, { signs: [0, 0] })); }
+  expect([run.standing.ready, all.filter(r => r.kind === 'signs')]).toEqual([0, []]);
+});
+test('let go, it empties, fells what is about, and is not filled by that', () => {
+  const run = new HallRun('one', ground, HallRoom);
+  run.fight.player.wards = 1e6;
+  let ticks = 0;
+  while (run.standing.ready < 1 && ticks++ < 60 * HallClock.ticks) {
+    run.on(HallRoom.start, run.offers && { takes: 0 });
+  }
+  const before = run.fell, said = run.on(HallRoom.start, { signs: [0, 0] });
+  expect([said.filter(r => r.kind === 'signs').length, run.standing.ready]).toEqual([1, 0]);
+  for (let i = 0; i < 10; i++) { run.on(HallRoom.start); }
+  expect(run.fell).toBeGreaterThan(before);
+});
