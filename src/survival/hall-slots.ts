@@ -17,6 +17,9 @@ import { HallWeb } from './hall-web';
 export class HallSlots {
   readonly standing = new Map<string, Stands>();
   private readonly double = new HallDouble();
+  // The one that stands in the place of the missile, if any does.
+  primary?: SpellId;
+  private static readonly often = 0.4;
   private held: Charmed = {};
   // What each that stands there was made with, so that it is made again when that has changed.
   private readonly made = new Map<string, string>();
@@ -35,7 +38,9 @@ export class HallSlots {
     for (const [id, how] of wanted) {
       const one = this.standing.has(id) ? undefined : HallLessons.is(id) ? this.spell(id) : this.alone(id);
       this.made.set(id, how);
-      if (one) { this.standing.set(id, one); }
+      if (!one) { continue; }
+      if (id === this.primary) { one.pace = HallSlots.often; }
+      this.standing.set(id, one);
     }
   }
   private spell(id: SpellId): Stands {
@@ -62,14 +67,37 @@ export class HallSlots {
   on(tick: number): void {
     this.double.on(tick);
     for (const one of this.standing.values()) { one.on(tick); }
+    this.feeds(tick);
+  }
+  // Images about one, and likenesses that run out from one, are good for each other (DR-733): an image that is struck
+  // steps out as a likeness, which casts as whoever plays does; and one that nobody has caught comes home as an image.
+  private get feed(): [HallImages, HallDecoys] | undefined {
+    const images = this.of(HallImages), decoys = this.of(HallDecoys);
+    return images && decoys ? [images, decoys] : undefined;
+  }
+  private feeds(tick: number): void {
+    const [images, decoys] = this.feed ?? [];
+    if (!images || !decoys) { return; }
+    for (let n = images.lost(); n > 0; n--) { decoys.steps(tick); }
+    for (const at of decoys.homes()) { images.joins(tick); this.around.say({ kind: 'joins', who: images.ability, at }); }
   }
   // The signature has been let go, from a place.
-  signed(at: Place, tick: number): void { if (this.has('signature', 'fork')) { this.double.signed(at, tick); } }
+  // What an echo alone makes of it is that everything one has goes off again with it.
+  signed(at: Place, tick: number): void {
+    if (this.has('signature', 'fork')) { this.double.signed(at, tick); }
+    if (this.has('signature', 'echo')) { for (const one of this.standing.values()) { one.again?.(tick); } }
+  }
   // Whether a ward takes a blow that somebody strikes.
   turns(by: Body): boolean { return !!this.of(HallWard)?.turns(by); }
+  // The images that are put aside for a blow on whoever plays, where whoever strikes it is not deceived by them.
+  apart(by: Body): Body['fighter']['statuses'] {
+    return by.kind === 'wolf' ? this.of(HallImages)?.apart() ?? [] : [];
+  }
   leads(all: readonly Body[], tick: number): void { this.of(HallDecoys)?.leads(all, tick); }
   // Whoever casts besides whoever plays, and all who look like them.
   get doubles(): readonly Likeness[] { return this.double.all; }
+  // And those who cast a missile at a time and nothing else.
+  get lesser(): readonly Place[] { return (this.feed?.[1].all ?? []).map(l => l.at); }
   get likenesses(): readonly Likeness[] {
     return [...this.double.all, ...this.of(HallDecoys)?.all ?? []].map(({ id, as, at }) => ({ id, as, at }));
   }

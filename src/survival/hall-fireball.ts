@@ -45,6 +45,7 @@ export class HallFireball implements Stands {
     }
     if (tick >= this.held) { this.throws(tick); }
   }
+  again(tick: number): void { this.ready = tick; }
   private seen({ at }: Body): boolean {
     const { around: { player: { at: [x, y] }, ground, sees } } = this, [wide, tall] = sees();
     return Math.abs(at[0] - x) <= wide && Math.abs(at[1] - y) <= tall && HallSpace.far([x, y], at) <= HallFireball.reach

@@ -60,7 +60,7 @@ export class HallFight {
     this.crowd = new HallCrowd(ground);
     this.rules = new HallRules(key, [player, ...foes].map(b => b.fighter));
     this.shots = new HallShots({ player, able: this.able.bind(this), casters: this.casters.bind(this),
-      foes: this.all.bind(this), say: this.say.bind(this), lands: this.lands.bind(this),
+      lesser: this.lesser.bind(this), foes: this.all.bind(this), say: this.say.bind(this), lands: this.lands.bind(this),
       flings: this.flings.bind(this) }, ground, slots, signature);
     const nerves = { ground, player, say: this.say.bind(this), strikes: this.strikes.bind(this),
       sees: this.seen.bind(this), soon: this.going.soon.bind(this.going) };
@@ -75,7 +75,8 @@ export class HallFight {
     this.slots = new HallSlots({ ground, player, way: this.way.bind(this), back: this.back.bind(this),
       foes: this.all.bind(this), say: this.say.bind(this), falls: this.falls.bind(this),
       ignites: this.ignites.bind(this), fire: this.burns.bind(this), casters: this.casters.bind(this),
-      self: this.self.bind(this), sees: this.seen.bind(this), level: this.at.bind(this) });
+      self: this.self.bind(this), sees: this.seen.bind(this), level: this.at.bind(this),
+      gives: this.gives.bind(this) });
     this.burning = new HallBurning({ ground, foes: this.all.bind(this), say: this.say.bind(this),
       kindles: this.kindles.bind(this), fire: this.burns.bind(this) }, new HallDraws(`${key}:fire`));
   }
@@ -85,6 +86,7 @@ export class HallFight {
   private able(): boolean { return HallRules.able(this.player.fighter); }
   private all(): readonly Body[] { return this.foes; }
   private casters(): readonly Place[] { return [this.player.at, ...this.slots.doubles.map(d => d.at)]; }
+  private lesser(): readonly Place[] { return this.slots.lesser; }
   private burns(at: Place, far: number): void { this.slots.burns(at, far); }
   get bolts(): readonly Bolt[] { return this.shots.bolts; }
   // Whether whoever plays is down.
@@ -150,6 +152,11 @@ export class HallFight {
     this.rules.falls(this.player.fighter, ability, on.fighter, { when, level: this.level, force });
     const more = this.player.fighter.shots?.[ability]?.back ?? 0;
     this.told({ with: ability, way: HallSpace.way(from, on.at), back: back + more });
+  }
+  // A foe's own blow, as the rules have that, on whoever it is turned against.
+  private gives(by: Body, on: Body, { when, force, from = this.player.at }: Falls): void {
+    this.rules.falls(by.fighter, 'melee', on.fighter, { when, level: 1, force });
+    this.told({ with: 'given', way: HallSpace.way(from, on.at) });
   }
   private self(ability: string, when: string): void {
     const { player: { fighter }, level } = this;
@@ -222,7 +229,9 @@ export class HallFight {
     if (on === this.player && this.slots.turns(by)) { return false; }
     const other = on === this.player ? this.shares(by) : undefined, blow = this.rules.weaker('melee', other ? 0.5 : 1);
     const { hp } = on.fighter;
+    const away = on === this.player ? this.slots.apart(by) : [];
     this.rules.does(by.fighter, blow, on.fighter.id, this.tick);
+    on.fighter.statuses.push(...away);
     this.told({ with: 'melee', way: HallSpace.way(by.at, on.at) });
     const harmed = on.fighter.hp < hp;
     if (!other) { return harmed; }

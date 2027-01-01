@@ -101,6 +101,8 @@ export class HallSelf {
       state.charms = { ...state.charms, masteries: [...state.charms?.masteries ?? [], which] };
     });
   }
+  // All of them at once, for a run that is taken up.
+  keeps(charms: Charmed): void { this.changes(({ state }) => { state.charms = structuredClone(charms); }); }
   has(of: string): boolean { return this.pack.things.some(i => i.definition === of); }
   // A thing that was found, into the pack by the game's own acts; and put to use, where it is the better of two or the
   // only one: on the body, or in the first socket that has room for it.
