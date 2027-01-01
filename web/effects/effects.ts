@@ -40,7 +40,8 @@ export class Effects {
   draw(on: CanvasRenderingContext2D, which: (effect: Effect) => boolean = () => true): void {
     this.laid(on, 'source-over', () => {
       for (const [{ of, on: [l, t, r, b] }, from] of this.places) {
-        if (which(of) && !substances[of.substance]!.lies) { on.drawImage(this.painter!.taken, ...from, l, t, r - l, b - t); }
+        if (!which(of) || substances[of.substance]!.lies) { continue; }
+        on.drawImage(this.painter!.taken, ...from, l, t, r - l, b - t);
       }
     });
   }
