@@ -5788,3 +5788,26 @@ Whoever has played before may be dressed already as they last were.
 
 [The ask](architecture/mission-22/beta/asks/2026-12-31-a-crystal-for-each-class.md). Adds to: DR-683, DR-686, DR-690. Rows: OR-14149,
 OR-13983.
+
+### DR-692 · The hall is one engine, and whatever is tried is tried in it · 2026-12-31 · active
+
+The owner, 31 December: "Let's try to make sure we're not doing too many separate MWEs also; all this should just be the one engine
+if we can". The lead's calls, which can be taken back:
+
+- **One page, one eye, one walker, one clock.** The arena's page (OR-14119) holds the view, its zoom, whoever walks, what is pointed
+  at and the loop that draws. Fires, shadows, mist and water are layers handed to it, each told the view, the time, what stands
+  there and who walks. None has a page, a camera or a figure of its own.
+- **A thing is tried in the hall,** by a choice in the page's own list of arenas, or a key in its address while it is being made. A
+  page built to show one thing is not kept past the day, and is never what the owner is asked to look at.
+- **The lookbook draws with the same modules,** in a frame, and has none of its own.
+- **The game's own floors come to it, not it to them.** A dungeon's floor is given in the arena's form (OR-14147), so that what burns
+  and reflects in the hall does so below. When the hall is good, the game's own maps are drawn by it, and the older drawing goes.
+- **The first pool is the moon's.** The sun court has its crystals, the middle has its tree, and the moon court's round floor is still
+  water: it holds the pillars, the fires and whoever stands at the edge, upside down and a little darker, and rings go out from
+  a step in it. It is water by the words of DR-688.
+
+Trade-off: a trial in the one engine waits on it when it is broken, and a small page would not. So its main branch is kept working,
+and a layer that fails is left out and not the page.
+
+[The ask](architecture/mission-22/beta/asks/2026-12-31-one-engine-and-a-pool.md). Adds to: DR-686, DR-688, DR-690. Rows: OR-14180,
+OR-14181, OR-14142, OR-14147, OR-14148.

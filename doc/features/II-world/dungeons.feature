@@ -1555,3 +1555,23 @@ Feature: Dungeons and sites
       played is lit; the figure is told for its class at the furthest zoom that is played at; the mage's opens the wizard of OR-13983
     Status: open (31 Dec)
     When: M22-gamma, Game and World, after OR-14145
+
+  @OR-14180 @P1 @requirement
+  Scenario: The fires, the shadows and whoever walks are drawn by the arena's page and by nothing else
+    Wanted: "all this should just be the one engine if we can" | the owner, 31 December
+      (asks/2026-12-31-one-engine-and-a-pool.md; DR-692)
+    How: the effects' modules become a layer of the arena's page (web/arenas), with its view, its clock and its figure; their own
+      show page and second figure go. Acceptance: one canvas loop, one camera and one walker are left in web/; the hall burns, and
+      lights whoever walks, at /arenas/; with the layer failing, as with no WebGL, the hall is still walked
+    Status: open (31 Dec)
+    When: M22-gamma, Game, as soon as OR-14119 is on main
+
+  @OR-14181 @P2 @requirement
+  Scenario: The moon court's floor is a still pool that holds what stands about it
+    Wanted: "Now maybe just a reflecting pool" | the owner, 31 December (asks/2026-12-31-one-engine-and-a-pool.md; DR-692)
+    How: a round basin with a rim from the plan; water as a substance of the effects' language, that draws the pillars, fires and
+      whoever is near again, turned over, darker and wavering a little; a step in it sends out rings, slowly. Acceptance: the
+      walker's own reflection meets their feet at the rim; a fire's wavers with it; the hall keeps sixty frames a second; at less
+      motion the water is still
+    Status: open (31 Dec)
+    When: M22-gamma, Game and World, after OR-14180
