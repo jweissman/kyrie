@@ -28,6 +28,8 @@ export interface Structure {
   // Of one with a storey over another, where each of them has its floor, in squares over the ground. What is under a
   // storey is no part of its picture, and is seen past its edges.
   storeys?: readonly { floor: number; up: number }[];
+  // The buildings of it that nobody goes into, each told once for every storey that it passes.
+  masses?: readonly StructureMass[];
   // How high the piers in its rooms stand, where that is not as high as its walls.
   piers?: number;
   // Each of those is one great stone as it was found, and not built up in courses.
@@ -59,6 +61,13 @@ export interface Structure {
 export interface StructureSpan { from: Point; to: Point; wide: number; foot: number; rise: number; over: number;
   parapet?: number; lit?: true; ends?: number;
   roof?: { from: Point; to: Point; high: number }; grate?: number }
+// A building that is only seen from without. outline: its foot, every corner of it square, with no floor of a room
+// inside it on any storey that it passes. from, to: how high it begins and where its eaves are, in squares over the
+// ground. along: which way its ridge goes, 0 across the page and 1 down it: by its longer side, where it is not said.
+// stuff: what its walls are made of; cover: and its roof. doors: where each is in its wall, and on which floor.
+export interface StructureMass { id: string; outline: readonly Point[]; from: number; to: number;
+  roof: 'gable' | 'hip' | 'flat' | 'spire'; along?: 0 | 1; stuff: 'stone' | 'timber' | 'plaster' | 'brick';
+  cover?: 'tile' | 'slate' | 'lead'; doors?: readonly { at: Point; floor: number }[] }
 export interface StructureYard { outline: readonly Point[]; by: readonly string[] }
 export interface StructureRoom {
   // The author's word for it (drawing_room), and what it is called ("the drawing-room").

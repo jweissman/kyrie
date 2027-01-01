@@ -42,4 +42,4 @@ export type { AskedStandOut, AskedStandRoom, AskedStandWay, Laid, StandAsked } f
 export { StructureWalked, type WalkedStructure } from './structure-walked';
 export { StoreysStand } from './storeys-stand';
 export type { Structure, StructureCut, StructureFixture, StructureLaid, StructureLand, StructureMark, StructureRoom,
-  StructureSpan, StructureTheme, StructureThing, StructureFinish, StructureUse, StructureWay } from './structure-types';
+  StructureMass, StructureSpan, StructureTheme, StructureThing, StructureFinish, StructureUse, StructureWay } from './structure-types';
