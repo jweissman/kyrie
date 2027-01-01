@@ -18,6 +18,7 @@ import type { Screen } from '../../src/presentation/screen-types';
 import { Horizon } from './horizon';
 import { KyrOracle } from './kyr-oracle';
 import { Played } from './played';
+import { Unfilled } from './unfilled';
 
 // The smallest world a rule can be proved in (Mission 21, Phase 0): one Kyr module written in the spec (see
 // SingleModule), on the shared rules, started in a tenth of a second in a process that has started one (0.22 s warm
@@ -120,6 +121,7 @@ export class Tiny {
     this.screen = Itineraries.charted(c, ScreenModel.build(c));
     this.leaf = Narrator.shown(c, this.screen, { event, feedback: ActionFeedbackView.read(c, event, before),
       said: command, moved });
+    Unfilled.none(this);
     return this;
   }
   // drawn: the screen the journey has just drawn for where the company stands, after its steps (Journey.screen,
@@ -128,6 +130,7 @@ export class Tiny {
   look(drawn = false): this {
     this.screen = drawn ? this.journey.screen() : Itineraries.charted(this.campaign, ScreenModel.build(this.campaign));
     this.leaf = Narrator.shown(this.campaign, this.screen);
+    Unfilled.none(this);
     return this;
   }
 }
