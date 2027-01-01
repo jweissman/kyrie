@@ -51,7 +51,8 @@ export class AimNeeds {
     const care = this.interim(c, AimCare.of(c.campaign, c.screen, { cands: c.open, ...c.at.s.down ? c.care() : {} }));
     return care && AimAnswer.needed(care);
   }
-  private static interim(c: AimCase, at: { step?: Candidate; said: string } | undefined, acts = c.acts): Said | undefined {
+  private static interim(c: AimCase, at: { step?: Candidate; said: string } | undefined, acts = c.acts):
+    Said | undefined {
     return at && (at.step ? AimAnswer.interim(acts, at.step, at.said)
       : AimAnswer.stands(AimAnswer.plain(acts), at.said));
   }
