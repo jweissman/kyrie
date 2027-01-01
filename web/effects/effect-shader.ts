@@ -1,12 +1,13 @@
 // The one picture of every effect, for the graphics card: how much of a substance there is at a point of its shape at a
 // time, and its colour there. A substance and a shape are the values handed to it; nothing in it knows their names.
 // place: where on the sheet, and where in the shape. turn: which way it goes, how flat it is, how strong. own: two
-// numbers of its own, and how far up its grain has gone.
-export const corners = `attribute vec4 place, shape, turn, own; varying vec2 at; varying vec4 form, turned, self;
-void main() { at = place.zw; form = shape; turned = turn; self = own; gl_Position = vec4(place.xy, 0.0, 1.0); }`;
+// numbers of its own, and how far up its grain has gone. stands: its middle and its size, in squares of the floor.
+export const corners = `attribute vec4 place, shape, turn, own, stands; varying vec2 at; varying vec4 form, turned, self, stood;
+void main() { at = place.zw; form = shape; turned = turn; self = own; stood = stands;
+  gl_Position = vec4(place.xy, 0.0, 1.0); }`;
 
 // Noise on a grid of 64, so that a time may be wound back by it and nothing is seen; and three sizes of it together.
-const noise = `precision highp float; varying vec2 at; varying vec4 form, turned, self;
+const noise = `precision highp float; varying vec2 at; varying vec4 form, turned, self, stood;
 vec2 pick(vec2 i) {
   i = mod(i, 64.0); vec3 q = fract(vec3(i.xyx) * vec3(0.1031, 0.1030, 0.0973)); q += dot(q, q.yzx + 33.33);
   return fract((q.xx + q.yz) * q.zy);
@@ -29,9 +30,9 @@ float shards(vec2 p) {
 }`;
 
 // form: long, from, to, hollow. body: rises, widens, sways, starts. grain: size, long, ragged. more: loose, sharp,
-// strong, hides.
+// strong, hides. last: aside, gaps, shy. holes: where somebody stands or something burns, and how far about it.
 export const effect = `${noise}
-uniform vec3 colours[4]; uniform vec4 body, grain, more;
+uniform vec3 colours[4]; uniform vec4 body, grain, more, last, holes[8];
 void main() {
   float up = self.z, flat_ = turned.z, starts = body.w; vec2 p = at, way = turned.xy, own = self.xy; vec4 shape = form;
   // The nearest place of the shape's spine, and how far above it this is.
@@ -46,6 +47,7 @@ void main() {
   vec2 v = p - a; v.y = (v.y - k * high) / flat_;
   float wide = r * mix(1.0, body.y, body.y < 1.0 ? k * k : k), far = length(v) / max(wide, 0.02);
   vec2 g = vec2(p.x / grain.x, p.y / (grain.x * grain.y) - up) + own;
+  g.x -= up * last.x;
   float much, heat;
   if (more.x > 0.5) {
     // Loose pieces: at most one to a cell of the grain, small, each its own size, and fewer the higher.
@@ -62,6 +64,17 @@ void main() {
     heat = d * (1.15 - 0.62 * k) + 0.12 * rough;
     // What widens as it goes up thins; and some of it is not seen until it has gone up so far.
     much *= mix(1.0, pow(1.0 - k, 1.3), clamp(body.y - 1.0, 0.0, 1.0)) * smoothstep(starts * 0.35 - 0.001, starts, k);
+  }
+  if (last.y > 0.0) {
+    // Another of its clouds goes the other way through the first, so that it turns over and does not only slide.
+    much *= mix(1.0, smoothstep(-0.35, 0.75, cloud(g * 0.8 + vec2(up * 0.9, up * 1.7) + 23.0) + 0.3), last.y);
+  }
+  if (last.z > 0.0) {
+    vec2 floor_ = stood.xy + vec2(at.x, -at.y) * stood.z;
+    for (int i = 0; i < 8; i++) {
+      float near = length(floor_ - holes[i].xy) + 0.35 * noise(floor_ * 0.8 + up * 3.0);
+      if (holes[i].z > 0.0) { much *= mix(1.0, smoothstep(0.35, 1.3, near / holes[i].z), last.z * holes[i].w); }
+    }
   }
   vec3 colour = mix(colours[0], colours[1], smoothstep(0.0, 0.3, heat));
   colour = mix(mix(colour, colours[2], smoothstep(0.25, 0.62, heat)), colours[3], smoothstep(0.6, 1.05, heat));
