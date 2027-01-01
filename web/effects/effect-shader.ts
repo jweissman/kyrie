@@ -82,33 +82,34 @@ void main() {
   gl_FragColor = vec4(colour * much, much * more.w);
 }`;
 
-// The light on the floor, to be laid over it in overlay: a middle grey leaves the floor as it is, and above it is lit.
-// light: its colour. how: bright, wavers.
+// The light on the floor: how many times brighter it makes each colour there, as a part that the canvas's dodge turns
+// into that many times (one, less one over it). form: how strong it is, and how much of it comes and goes.
 export const light = `${noise}
-uniform vec4 light, how; uniform sampler2D rounds;
-// How much of it goes past whatever stands about: how far it goes each way is a row of its own (own's last), and the
-// edges are softened by looking to either side.
+uniform vec4 light; uniform sampler2D rounds;
+// How much of it goes past whatever stands about: how far it goes each way is a row of its own (own's last). First how
+// near what stands there is, and then how soft its edge: sharp by the thing itself, and softer the further off.
 float past(vec2 p) {
-  float way = atan(-p.y, p.x) / 6.2831853, far = length(p), all = 0.0;
+  float way = atan(-p.y, p.x) / 6.2831853, far = length(p), stands = 0.0, met = 0.0, all = 0.0;
+  for (int i = -3; i <= 3; i++) {
+    float r = texture2D(rounds, vec2(way + float(i) * 0.005, self.w)).r;
+    if (r < far - 0.01) { stands += r; met += 1.0; }
+  }
+  if (met < 0.5) { return 1.0; }
+  float wide = 0.0006 + 0.0075 * clamp((far * met / stands - 1.0) * 0.8, 0.0, 1.0);
   for (int i = -4; i <= 4; i++) {
-    all += smoothstep(-0.02, 0.01, texture2D(rounds, vec2(way + float(i) * 0.0045, self.w)).r - far + 0.004);
+    all += step(far - 0.01, texture2D(rounds, vec2(way + float(i) * wide, self.w)).r);
   }
   return all / 9.0;
 }
 void main() {
   float up = self.z; vec2 own = self.xy;
   // Its middle leans about as the flames do, and slow patches of more and less light cross it.
-  vec2 lean = 0.13 * vec2(noise(vec2(up * 0.5, own.x)), noise(vec2(own.y, up * 0.44)));
-  float far = length(at), fall = pow(max(0.0, 1.0 - length(at - lean * smoothstep(0.0, 0.3, far))), 1.4);
-  fall *= smoothstep(0.1, 0.19, far) * smoothstep(1.0, 0.8, far);
-  float lobe = noise(at * 1.7 + own + vec2(up * 0.27, -up * 0.19)) + 0.4 * noise(at * 3.6 - own + up * 0.38);
-  float whole = noise(vec2(up * 0.4, own.x));
-  float lit = 0.5 + how.x * turned.w * (0.35 + how.y * (0.9 * lobe + 0.8 * whole));
-  // In something's shadow the floor is darker than it is painted, whose light knows of nothing in its way.
-  float seen = self.w > 0.0 ? past(at - 0.5 * lean) : 1.0;
-  // It holds further out than the light does, as the painted light it takes away reaches further.
-  float dark = (1.0 - seen) * smoothstep(1.0, 0.45, far);
-  vec3 colour = mix(vec3(0.5 - 0.3 * turned.w), mix(vec3(lit), light.rgb * lit * 1.35, 0.55), seen);
-  fall = max(fall * seen, dark);
-  gl_FragColor = vec4(colour * fall, fall);
+  vec2 lean = 0.1 * vec2(noise(vec2(up * 0.5, own.x)), noise(vec2(own.y, up * 0.44)));
+  float far = length(at), fall = pow(max(0.0, 1.0 - length(at - lean * smoothstep(0.0, 0.3, far))), 1.6);
+  fall *= smoothstep(1.0, 0.8, far);
+  float lobe = noise(at * 1.9 + own + vec2(up * 0.27, -up * 0.19)) + 0.4 * noise(at * 4.2 - own + up * 0.38);
+  float much = form.x * turned.w * fall * (1.0 + form.y * (0.5 * lobe + 0.45 * noise(vec2(up * 0.4, own.x))));
+  if (self.w > 0.0) { much *= past(at - 0.5 * lean); }
+  vec3 more = max(0.0, much) * light.rgb;
+  gl_FragColor = vec4(more / (1.0 + more), 1.0);
 }`;

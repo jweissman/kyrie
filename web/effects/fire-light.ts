@@ -16,13 +16,9 @@ export class FireLight {
   static readonly most = 64;
   private readonly rounds = new Map<string, Float32Array>();
   constructor(readonly blocks?: Blocks) {}
-  // How far the light of an effect goes, in squares.
-  static reach({ substance, size }: Effect): number {
-    return (substances[substance]!.light?.reach ?? 0) * Math.sqrt(size);
-  }
   // How far one sees each way from it, to a part of its light's reach.
   round(of: Effect): Float32Array | undefined {
-    const at = `${of.key}@${of.at.join()}`, far = FireLight.reach(of);
+    const at = `${of.key}@${of.at.join()}`, far = EffectPlan.reaches(of);
     if (!this.blocks?.all.length || !far) { return undefined; }
     if (!this.rounds.has(at)) {
       if (this.rounds.size > FireLight.most * 4) { this.rounds.clear(); }
@@ -32,17 +28,17 @@ export class FireLight {
   }
   // Where the middle of a fire's light has leant to, to a part of its reach, as the shader has it.
   static lean([a, b]: Point, up: number): Point {
-    return [0.13 * Noise.at(up * 0.5, a), -0.13 * Noise.at(b, up * 0.44)];
+    return [0.1 * Noise.at(up * 0.5, a), -0.1 * Noise.at(b, up * 0.44)];
   }
   at([x, y]: Point, fires: readonly Effect[], seconds: number): Lit[] {
     return fires.flatMap(of => {
-      const { light, grain } = substances[of.substance]!, reach = FireLight.reach(of);
+      const { light, grain } = substances[of.substance]!, reach = EffectPlan.reaches(of);
       const [dx, dy] = [(x - of.at[0]) / reach, (y - of.at[1]) / reach], far = Math.hypot(dx, dy);
       if (!light || far >= 1) { return []; }
       const own = EffectPlan.own(`${of.key}/${of.substance}`), up = EffectPlan.up(seconds, grain.speed);
-      const [lx, ly] = FireLight.lean(own, up), whole = 1 + light.wavers * 0.5 * Noise.at(up * 0.4, own[0]);
+      const [lx, ly] = FireLight.lean(own, up), whole = 1 + light.wavers * 0.45 * Noise.at(up * 0.4, own[0]);
       const past = this.past(of, [dx - lx * 0.5, dy - ly * 0.5]);
-      const strong = (1 - far) ** 1.4 * whole * past * (of.strong ?? 1);
+      const strong = (1 - far) ** 1.6 * whole * past * (of.strong ?? 1);
       return strong > 0.02 ? [{ by: of.key, strong: Math.min(1, strong), far: far * reach, colour: light.colour,
         from: FireLight.one([lx * 0.5 - dx, ly * 0.5 - dy]) }] : [];
     });
