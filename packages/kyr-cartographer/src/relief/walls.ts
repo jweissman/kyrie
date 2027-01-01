@@ -21,6 +21,8 @@ export class Walls {
   readonly pier?: Uint16Array;
   // And how near its edge that is, of one: where the top of it is worn pale.
   readonly rim?: Field;
+  // One so broad both ways is a stretch of thick wall, and is painted as any other wall is.
+  private static readonly broad = 2.3;
   // How far each point is from the floor, in points, as far as rock is seen.
   readonly far: Field;
   constructor(sheet: Sheet) {
@@ -43,6 +45,9 @@ export class Walls {
     this.sides(within, Math.floor(thick * 2.2) + 1, Math.floor(thick) + 1);
     const low = LowWalls.of(sheet);
     this.banded(thick, top, [band.at, set.at], this.laid(sheet, 'wells'));
+    for (const line of piers.filter(l => Walls.across(l) >= Walls.broad * unit)) {
+      Scan.each(line, [wide, tall], (a, b) => { this.pier!.fill(0, a, b); });
+    }
     if (low) { this.lowered(low, unit, [band.at, set.at]); }
     const share = Walls.eased(band, unit, from), sum = Walls.eased(set, unit, from);
     for (let y = 0; y < tall; y++) { this.stood(y * wide, top, [share.read(y), sum.read(y)], [band.at, open.at]); }
@@ -52,6 +57,12 @@ export class Walls {
       const high = Math.round(unit * wall.pier);
       for (let s = 0; s < this.pier.length; s++) { if (this.pier[s] && open.at[s]! <= 0.5) { this.high[s] = high; } }
     }
+  }
+  private static across(line: readonly Point[]): number {
+    const [l, t, r, d] = line.reduce<[number, number, number, number]>(([left, top, right, foot], [x, y]) =>
+      [Math.min(left, x), Math.min(top, y), Math.max(right, x), Math.max(foot, y)],
+    [Infinity, Infinity, -Infinity, -Infinity]);
+    return Math.min(r - l, d - t);
   }
   // What its rooms have of a kind, in points of the picture; told no finer than can be held alike wherever the picture
   // begins, so that an edge down the middle of a row of points falls to the same side of it in every part.

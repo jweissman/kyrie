@@ -205,18 +205,21 @@ export class Arches {
       surface.triangle(stone, at[0]!, at[1]!, at[2]!); surface.triangle(stone, at[2]!, at[3]!, at[0]!);
     }
     for (const x of [l, r]) {
-      surface.triangle(stone, surface.point(x, t, eaves), surface.point(x, f, eaves),
-        surface.point(x, middle, eaves + rise));
+      // A little under the slates, so that no line of it shows between two rows.
+      surface.triangle(stone, surface.point(x, t, eaves - 0.15), surface.point(x, f, eaves - 0.15),
+        surface.point(x, middle, eaves + rise - 0.15));
     }
     const rows = Math.round(Math.hypot(middle - t, rise) / 0.34), n = Math.round((r - l + 0.6) / 0.46);
     for (const edge of [t - 0.25, f + 0.25]) {
       for (let j = 0; j < rows; j++) {
-        // Each row lies a little over the one below it, so that its foot is seen.
-        const [a, b] = [j, j + 1].map((k): Point =>
+        // Each row lies a little over the one below it, so that its foot is seen, and goes on up under the next.
+        const [a, b] = [j, Math.min(rows, j + 1.4)].map((k): Point =>
           [edge + (middle - edge) * k / rows, eaves + rise * k / rows]) as [Point, Point];
         for (let i = -1; i < n; i++) {
           const at = [i, i + 1].map(k =>
             Math.min(r + 0.3, Math.max(l - 0.3, l - 0.3 + (k + j % 2 / 2) * (r - l + 0.6) / n)));
+          // At either end every other row of them begins with a half.
+          if (at[1]! - at[0]! < 0.05) { continue; }
           const own = ThingBrush.of3(Arches.slate,
             1 + 2 * (this.tone(i * 3 + j, j + edge)[0] / this.stone[0] - 1));
           const [p, q, u, v] = ([[at[0]! + 0.02, a[0], a[1] + 0.05], [at[1]!, a[0], a[1] + 0.05], [at[1]!, b[0], b[1]],
