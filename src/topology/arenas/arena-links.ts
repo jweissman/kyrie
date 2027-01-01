@@ -13,6 +13,13 @@ export class ArenaLinks {
     ['gatehouse court_stair', 'gatehouse-over court_stair'], ['gatehouse tower_stair', 'gatehouse-over tower_stair'],
     ['gatehouse cellar_stair', 'gatehouse-under cellar_stair'],
     ['gatehouse lock_up_stair', 'gatehouse-under lock_up_stair'],
+    ['ward-street quay_stair', 'ward-canal quay_stair'], ['ward-street basin_stair', 'ward-canal basin_stair'],
+    ['ward-walk west_walk_stair', 'ward-street west_walk_stair'],
+    ['ward-walk east_walk_stair', 'ward-street east_walk_stair'],
+    ['ward-high west_high_stair', 'ward-walk west_high_stair'],
+    ['ward-high east_high_stair', 'ward-walk east_high_stair'],
+    ['ward-roofs west_roof_stair', 'ward-high west_roof_stair'],
+    ['ward-roofs east_roof_stair', 'ward-high east_roof_stair'],
     ['great-hall gate_8', 'drowned-wheel landing_4'], ['great-hall gate_3', 'standing-stones landing_9'],
   ];
   private static readonly by: Readonly<Record<string, string>> =
