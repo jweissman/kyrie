@@ -6182,3 +6182,27 @@ Trade-off: the floors about it take some of the eye and some of the card. They a
 same measure as any other effect (OR-14205); what fails it is left to the stair and the gaps alone.
 
 [The ask](architecture/mission-22/beta/asks/2026-12-31-by-the-mouse-alone.md). Adds to: DR-692, DR-693, DR-700. Rows: OR-14206, OR-14207.
+
+### DR-704 · What leads on is worked out from what the world allows, and a page's parts are handed to it · 2026-12-31 · active
+
+The owner, 31 December: "massively refactoring whatever is going in these logic centers that change all the time and are defect magnets ...
+Ideally each of them becomes a simple integration point with whatever components are being composed there injected". What was measured is in
+the ask. DR-429 made Glance half its size, and the changing went next door: the fifty files that say how an aim goes on have more than
+doubled in a fortnight. AimLeading.step is some fifteen cases in an order, and a new shape of story has meant a new case. The lead's calls,
+which can be taken back:
+
+- **The aim first, and by another shape, not by more files.** One search back from what the aim wants, through the acts that the company knows
+  of, to one that can be done now. What is dark, dear, guarded, shut, far or already walked is a fact of an act or its price, and never a
+  case of its own. AimChain does this already, for a part of it; the cases beside it are taken in by it one at a time.
+- **It runs beside the old one first, and leads nobody.** Both answer on every page that the specs and the led lives come to, and every
+  difference is read and sorted: the old one right, the new one right, or either would do. A case is handed over when its differences
+  are gone or are better, and its old code goes out in the same landing. The specs of the 324 commits are what holds it.
+- **Then the page's parts are handed in.** A part says what it reads and what it gives, and Glance goes down the list: a new one is a file and a
+  line of the list. The rows that affordances.ts makes come by kinds in the same way.
+- **Campaign last.** It is small and 184 files read it. Each is to ask for the view it needs and not for the whole, as CampaignView begins.
+- **No case is added meanwhile without saying why the search could not have had it.** That reason is what the search learns next.
+
+It is done when a new shape of story needs no change to the files of the aim. Trade-off: some weeks with two answers kept, and a search that can
+be wrong everywhere at once where a case was wrong in one place; so the old one is not taken away until the led lives are as good.
+
+[The ask](architecture/mission-22/beta/asks/2026-12-31-logic-centres.md). Adds to: DR-387, DR-429. Rows: OR-14208, OR-14209, OR-14210.

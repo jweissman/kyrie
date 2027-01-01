@@ -2198,3 +2198,33 @@ Feature: Incremental computation
     Status: closed (30 Dec, r6-1230): the outings clear the crypt first (OR-12263), and what is done there is counted as
       done below (QuantityPlaces.side)
     When: M22-gamma, Instruments
+
+  @OR-14208 @P1 @requirement
+  Scenario: The next step of an aim is found by one search back from what it wants, and no shape of story needs a case of its own
+    Wanted: "massively refactoring whatever is going in these logic centers that change all the time and are defect magnets" | the owner,
+      31 December (asks/2026-12-31-logic-centres.md; DR-704)
+    How: AimChain's search over the acts the company knows of, each with what it needs, what it makes and its price; run beside AimLeading and
+      leading nobody, every difference kept by page and sorted. Acceptance: the causes of the 324 commits sorted, with how many the search
+      would have had; then on the pages of ninety led lives no difference that is worse; the led lives as good; the aim's files under 2500
+      lines from 5698; and three stories never seen before led to their ends with no change to those files
+    Status: open (31 Dec)
+    When: M22-beta for the sorting and the two side by side; the handing over case by case after
+
+  @OR-14209 @P2 @requirement
+  Scenario: A page's parts are handed to it, and a new one is a file and a line of a list
+    Wanted: "a simple integration point with whatever components are being composed there injected" | the owner, 31 December
+      (asks/2026-12-31-logic-centres.md; DR-704)
+    How: a part says what it reads and what it gives; Glance goes down the list, and the rows of affordances.ts come by kinds in the same way.
+      Acceptance: every page of the kept traces the same to the byte; two parts that give one thing are refused as the list is made; and the
+      last ten changes of each file, tried again on the new shape, touch neither
+    Status: open (31 Dec)
+    When: M22-gamma, Instruments, after OR-14208's first cases are handed over
+
+  @OR-14210 @P3 @requirement
+  Scenario: Whoever reads a campaign asks for the view it needs and not for the whole
+    Wanted: "a simple integration point with whatever components are being composed there injected" | the owner, 31 December
+      (asks/2026-12-31-logic-centres.md; DR-704)
+    How: the 184 files that import campaign.ts take CampaignView or a narrower one, and the stages of an act are handed in. Acceptance: fewer
+      than thirty import the class, and the layers' check holds it there
+    Status: open (31 Dec)
+    When: M22-gamma, Instruments, after OR-14209

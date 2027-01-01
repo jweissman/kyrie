@@ -36,6 +36,6 @@ describe('a band painted half clear', () => {
       expect(Band.at(box, corner)).toBeCloseTo(0.6, 5);
     }
     const open = Band.of([[2, 6], [8, 6]], 1);
-    expect([[1.8, 6], [5, 6], [8.2, 6]].map(at => Band.at(open, at as Point) > 0)).toEqual([false, true, false]);
+    expect([1.8, 5, 8.2].map(x => Band.at(open, [x, 6]) > 0)).toEqual([false, true, false]);
   });
 });
