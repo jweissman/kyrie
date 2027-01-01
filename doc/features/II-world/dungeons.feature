@@ -1825,6 +1825,28 @@ Feature: Dungeons and sites
     Status: open (31 Dec)
     When: M22-gamma, Instruments, now; before a new effect is added
 
+  @OR-14215 @P2 @requirement
+  Scenario: A net of light moves on the pool's bed and on the pillars beside it, and is made once
+    Wanted: "use procedural voronoi to add caustics to the water", "maybe we could bake it" | the owner, 31 December
+      (asks/2026-12-31-light-through-water.md; DR-705)
+    How: one tile of a voronoi's edges, joining at its sides and in time, made by the build, read twice a frame. Acceptance: no seam and no
+      pulse is found in a minute's looking at full size; the moon's pool and a pool by a fire are told apart by its colour; a wader breaks
+      it and it comes together again; it is seen faint on the pillars near the water; the same tile is the light under the tree; less
+      than a fifth of a millisecond a frame on the card, and under 200 KB; at less motion it stands still
+    Status: open (31 Dec)
+    When: M22-gamma, Instruments, after the table of OR-14214; the water's own sheet is OR-14198's
+
+  @OR-14216 @P2 @requirement
+  Scenario: A hall shows by its stones where people have gone, what has burned and what is wet
+    Wanted: "try to think about other ways to give character/verisimilitude" | the owner, 31 December
+      (asks/2026-12-31-light-through-water.md; DR-705)
+    How: laid into the floor as it is painted, by what stands there and by the ways between doors: wear, soot, wax, moss and damp; and in the
+      frame, prints that are wet or in dust, one small kept list of them. Acceptance: of ten people shown two halls, one a throne room and one
+      a kitchen, with their furniture taken out, eight tell them apart; the floor costs no more to draw; the prints of a hundred people
+      under a tenth of a millisecond
+    Status: open (31 Dec)
+    When: M22-gamma, World and Instruments, after OR-14215
+
   @OR-14207 @P2 @requirement
   Scenario: A stair is walked down with no press, and the floors over and under are always in the picture
     Wanted: "you should just autowalk to the next level ... you should always see the other z-layers anyway" | the owner, 31 December

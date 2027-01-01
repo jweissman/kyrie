@@ -6221,3 +6221,28 @@ It is done when a new shape of story needs no change to the files of the aim. Tr
 be wrong everywhere at once where a case was wrong in one place; so the old one is not taken away until the led lives are as good.
 
 [The ask](architecture/mission-22/beta/asks/2026-12-31-logic-centres.md). Adds to: DR-387, DR-429. Rows: OR-14208 to OR-14213.
+
+### DR-705 · One net of light is baked, and water, leaves and heat all read it · 2026-12-31 · active
+
+The owner, 31 December: "use procedural voronoi to add caustics to the water", "maybe we could bake it (and possibly more things ...)", "and try
+to think about other ways to give character/verisimilitude". The lead's calls, which can be taken back:
+
+- **One small picture, made once.** The edges between the cells of a voronoi, bent a little, joining at its sides and coming round again in time. It
+  is made by the site's build and kept. A frame reads it twice, at two sizes going two ways, and keeps the darker of the two, which is a net
+  that never seems to repeat. Nothing is worked out cell by cell as it is drawn.
+- **On the bed of the water** it is bright where the water is shallow and soft where it is deep, of the colour of what lights it: silver under
+  the moon, amber by a fire. **In still water it hardly stirs.** Somebody wading breaks it, by the one sheet of ripples (DR-701).
+- **Thrown back up as well.** Near water the same net goes faint and slow over the pillar, the wall and whoever stands at the edge. It is this that
+  says there is water there before it is seen.
+- **The same net is the light through leaves,** larger and softer, moved by the one wind (DR-695), under the great tree by day or moon. And it is
+  the shiver of the air over a fire.
+- **What can be baked is baked:** the dark where a wall meets the floor and under whatever stands; each fire's light on the floor with its
+  shadows, as long as nothing there has moved; grain and damp. What is left to the frame is what moves.
+- **A place is made true by what has been done in it,** more than by light. The stones are worn from the door to the throne; there is soot over a
+  brazier and wax under a candle; moss goes along the joints toward the roots and the pool; stone by the water is dark and shines. Whoever comes
+  out of the water leaves wet prints that dry, and whoever runs through dust leaves theirs.
+- **Each has its price in the ledger** (OR-14214), and comes in by it. None is in the survival game's first cuts.
+
+Trade-off: baked light is wrong as soon as a thing it was baked with is moved. So what can be moved is never baked in, and keeps its own shadow.
+
+[The ask](architecture/mission-22/beta/asks/2026-12-31-light-through-water.md). Adds to: DR-688, DR-695, DR-701. Rows: OR-14215, OR-14216, OR-14214.
