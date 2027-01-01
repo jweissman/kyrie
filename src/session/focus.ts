@@ -51,12 +51,12 @@ export interface Conversation {
 // that a replay reaches the same focus (as follow: is).
 export type FocusCommand = { kind: 'place'; page?: number } | { kind: 'talk'; with: string } | { kind: 'page'; page: number }
   | { kind: 'trade'; open: boolean; page?: number; asks?: true } | { kind: 'on' } | { kind: 'arm'; command: string }
-  | { kind: 'opening'; page: number } | { kind: 'ask'; id: string };
+  | { kind: 'opening'; page: number } | { kind: 'ask'; id: string; whom?: string };
 
 export class Focusing {
   static readonly place: Focus = { kind: 'place' };
   static readonly prefix = 'focus:';
-  static readonly buying = 'trade:';
+  static readonly buying = 'trade';
   // Ten-minute turns: past six hours, whatever was being said is over (as the page's conversation had held it).
   static readonly night = 36;
   static is(command: string): boolean { return command.startsWith(this.prefix); }
@@ -90,7 +90,10 @@ export class Focusing {
     if (kind === 'trade' && arg && this.trades[arg]) { return { kind: 'trade', ...this.trades[arg] }; }
     if (kind === 'arm' && arg && !this.is(arg)) { return { kind: 'arm', command: arg }; }
     if (kind === 'opening' && /^\d+$/.test(arg ?? '')) { return { kind: 'opening', page: Number(arg) }; }
-    if (kind === 'ask' && arg) { return { kind: 'ask', id: arg }; }
+    if (kind === 'ask' && arg) {
+      const [on, whom] = arg.split(/:(.*)/s);
+      return { kind: 'ask', id: arg, ...on === this.buying && whom ? { whom } : {} };
+    }
     return undefined;
   }
   // The first place, gone on to from the opening: what it told.
@@ -237,8 +240,8 @@ export class Focusing {
       return { focus: { ...this.answered(focus), trading: false, ...c.id === 'talk:own' ? { own: true } : { brings: true } },
         ...at.conversation ? { conversation: at.conversation } : {} };
     }
-    if (focus.kind === 'talk' && c.kind === 'ask' && c.id.startsWith(this.buying)) {
-      return { focus: { ...this.answered(focus), trading: true, whom: c.id.slice(this.buying.length) },
+    if (focus.kind === 'talk' && c.kind === 'ask' && c.whom) {
+      return { focus: { ...this.answered(focus), trading: true, whom: c.whom },
         ...at.conversation ? { conversation: at.conversation } : {} };
     }
     if (c.kind === 'ask') { throw new Error('A focus is asked only at the place'); }

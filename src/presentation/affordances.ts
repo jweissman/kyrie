@@ -568,6 +568,7 @@ export class Affordances {
   }
   // What the company does by itself: light a light in the dark, tend whoever is hurt, eat when hungry, camp at night
   // in the open or weary, rest when hurt, search for a sign or where the aim is, and the place's own acts.
+  // A ring come by is put on first, but where one of the company waits on what is done with it (OR-14041).
   // (A healer's hour is offered and not led to, till a company it mends below is led on from there: OR-11190.)
   private static yours(c: Choice, screen: Screen,
     at: { r: Reading; threat: boolean; lightless: boolean; threats?: Set<string> }): Candidate[] {
@@ -576,7 +577,7 @@ export class Affordances {
       ? (c.children ?? []).find(k => r.schema.get(k.command ?? '') === 'wait_for_light') : undefined;
     const mended = kind === 'tend' && [...n.hurt].some(id => c.id === `mend:${id}`);
     const whys: Why[] = [...kind === 'light' && screen.dark ? ['dark' as const] : [], ...lit ? ['dark' as const] : [],
-      ...mended ? ['hurt' as const] : [], ...c.id.startsWith('ward:') ? ['ward' as const] : [], ...r.wear?.has(c.id) ? ['opened' as const] : [], ...n.hungry && CompanyLodging.feeds(c.command, r) ? ['hungry' as const] : [],
+      ...mended ? ['hurt' as const] : [], ...c.id.startsWith('ward:') ? ['ward' as const] : [], ...r.wear?.has(c.id) && ![...r.asks?.values() ?? []].some(x => x.here) ? ['opened' as const] : [], ...n.hungry && CompanyLodging.feeds(c.command, r) ? ['hungry' as const] : [],
       ...Home.abed(c, r) || n.emptied === 'dusk' && r.schema.get(c.command ?? '') === 'wait_for_dark' ? ['night' as const] : [], ...kind === 'camp' && !late && ((n.night && !n.settled) || n.weary) ? ['exposed' as const] : [],
       // Not a rest with nothing to eat, which mends nothing ("you would get up no better"): a hungry company had been
       // led to lie down and get up again, over and over (the laboratory's lost turns).

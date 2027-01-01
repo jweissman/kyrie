@@ -19,8 +19,7 @@ export class ScreenPrices {
       ...EntityIndex.of(campaign.module.entities).typed('service').map(e => [e.id, world.number(ModuleWriter.call('fee', e.id))] as const),
       ...world.measured('goodsPrice').map(m => [`${m.call.args[0]}:${m.call.args[1]}`, m.value] as const),
       ...world.measured('pays').map(m => [`pays:${m.call.args[0]}:${m.call.args[1]}`, m.value] as const),
-      ...world.measured('hire').map(m => [`hire:${m.call.args[0]}`, m.value] as const),
-      ...world.measured('weekShare').map(m => [`share:${m.call.args[0]}`, m.value] as const),
+      ...['hire', 'weekShare'].flatMap(of => world.measured(of).map(m => [`${of}:${m.call.args[0]}`, m.value] as const)),
       // What a dealer pays for a treasure, as the sale is labelled: the dealer's price, not its worth.
       ...world.measured(world.module.measures.some(m => m.name === 'dealerPays') ? 'dealerPays' : 'worth')
         .map(m => [`worth:${m.call.args[0]}`, m.value] as const)]));
