@@ -1,4 +1,5 @@
 import type { V } from '../figure/space';
+import type { Chain, Jointed } from '../figure/jointed';
 import type { Two } from './kinds';
 import type { Limb } from './rig';
 import { Wings, type Pair } from './wings';
@@ -41,6 +42,29 @@ export class TwoFrame {
     this.wing = { root: [this.ribs[0] - m.deep * 0.44, wide * 0.1, this.ribs[2] + (this.neck[2] - this.ribs[2]) * 0.6],
       first: Wings.bone, tilt: 1.25 - stoop * 0.5 };
     this.legs = [-1, 1].map(s => this.leg(s));
+  }
+  // How it is put together, for one that is thrown. What a hand has hold of goes with the fore-arm.
+  get joints(): Jointed {
+    const { m, m: { deep, head, tail, limb, wide }, legs, arms, neck, skull } = this, round = 2 * limb;
+    const limbs = [...legs.map(({ places, first }): Chain =>
+      ({ places, bones: [first, first + 1, first + 2], round })),
+      ...arms.map((places, i): Chain => {
+        const first = TwoBone.arm + i * 3, held = i && m.holds && TwoFrame.held[m.holds];
+        return held ? { places: [...places, this.end(held)], bones: [first, first + 1, first + 2], round }
+          : { places, bones: [first, first + 1], round };
+      })];
+    return { trunk: { behind: TwoBone.hips, before: TwoBone.chest, round: Math.min(deep, wide) * 0.42 },
+      limbs: limbs as unknown as Jointed['limbs'],
+      head: { places: [neck, TwoFrame.up(skull, 0, head * 0.6)], bones: [TwoBone.neck, TwoBone.head],
+        round: head * 0.42 },
+      ...tail && { tail: { places: this.tail, bones: [TwoBone.tail, TwoBone.tail + 1, TwoBone.tail + 2], round } },
+      with: [[TwoBone.jaw, TwoBone.head], [TwoBone.arm + 2, TwoBone.arm + 1], [TwoBone.arm + 5, TwoBone.arm + 4]] };
+  }
+  // How far from its hand the end is of what it holds (TwoHeld), in parts of its height; a bow goes with the arm.
+  private static readonly held = { club: 0.46, spear: 0.76, blade: 0.44, sling: 0, bow: 0 } as const;
+  private end(far: number): V {
+    const { m: { high, limb }, arms } = this, [x, y, z] = arms[1]![2];
+    return [x + limb * 2 + far * high, y + 0.5, z - limb * 3.6];
   }
   // So far from a place, forward by an angle from straight up.
   private static up(at: V, by: number, far: number): V {

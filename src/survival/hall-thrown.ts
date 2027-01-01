@@ -6,9 +6,11 @@ import { HallSpace } from './hall-space';
 import type { Body, Ground, Happening, Harms, Place } from './hall-types';
 
 // What the thrown ask of the fight: its ground; the foes there are; to be told; and to have the rules settle how hard
-// one is struck by another, who has come so far with so much of its way left. touched: two have come together.
+// one is struck by another, who has come so far with so much of its way left. touched: two have come together; passes:
+// one is so near to a place, on its way.
 interface Fight { ground: Ground; foes(): readonly Body[]; say(what: Happening): void;
   touched(by: Body, on: Body): void;
+  passes(at: Place, round: number, way: Place): void;
   strikes(on: Body, by: string, how: { way: Place; rest: number }): void }
 // One on its way: how far it goes in a tick; for how many more it is off the floor; whether it is dead; whom it has
 // met; and, once it lies, at which tick it is up again.
@@ -91,6 +93,10 @@ export class HallThrown {
     this.fight.say({ kind: 'drops', who: body.fighter.id, at: body.at });
     if (flight.dead) { this.ends(flight); } else { flight.until = tick + HallThrown.lies * HallClock.ticks; }
   }
+  private static way([x, y]: Place): Place {
+    const pace = Math.hypot(x, y) || 1;
+    return [x / pace, y / pace];
+  }
   // How many squares of its way are left.
   private static rest({ by, air }: Flight): number {
     const { first, keeps } = this.slides, slid = 1 / (1 - keeps);
@@ -100,9 +106,12 @@ export class HallThrown {
   private stops(flight: Flight, [x, y]: Place): boolean {
     const { body } = flight, { ground } = this.fight, to: Place = [body.at[0] + x, body.at[1] + y];
     const stood = ground.stood(to, body.round);
-    if (ground.clear(body.at, to) && HallSpace.far(stood, to) < 0.05) { body.at = to; return false; }
-    const rest = HallThrown.rest(flight), pace = Math.hypot(...flight.by), way: Place = [flight.by[0] / pace,
-      flight.by[1] / pace];
+    if (ground.clear(body.at, to) && HallSpace.far(stood, to) < 0.05) {
+      body.at = to;
+      this.fight.passes(to, body.round, HallThrown.way(flight.by));
+      return false;
+    }
+    const rest = HallThrown.rest(flight), way = HallThrown.way(flight.by);
     flight.by = [0, 0];
     this.fight.say({ kind: 'slams', who: body.fighter.id, at: body.at, way, hard: rest });
     if (!flight.dead && rest > HallThrown.gives.least) { this.fight.strikes(body, body.fighter.id, { way, rest }); }

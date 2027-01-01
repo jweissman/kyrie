@@ -65,6 +65,7 @@ export interface Bolt { id: number; ability: string; to?: string; toward?: Place
 // of one, and nowhere for a wound; how many points it took, of how many they had, and at the most have; whether they
 // fell by it; and the bolt that brought it. flies: one is thrown by a blow (HallThrown), for so many seconds off the
 // floor; knocks, slams: it has come against another, or a wall; drops: it has come to rest; rises: it is up again.
+// jars, shatters: where the jars stand (HallJars), and one is broken, by what came so.
 export type Happening =
   | { kind: 'looses'; bolt: number; ability: string; by: string; to?: string; toward?: Place; at: Place;
     from?: string }
@@ -95,6 +96,8 @@ export type Happening =
   | { kind: 'slams'; who: string; at: Place; way: Place; hard: number }
   | { kind: 'drops'; who: string; at: Place }
   | { kind: 'rises'; who: string }
+  | { kind: 'jars'; all: readonly { jar: number; at: Place }[] }
+  | { kind: 'shatters'; jar: number; at: Place; way: Place }
   | { kind: 'wards'; who: string; left: number }
   | { kind: 'leaves'; spark: number; at: Place }
   | { kind: 'comes'; spark: number; to?: string }

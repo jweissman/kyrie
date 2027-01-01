@@ -48,7 +48,7 @@ export class HallPage implements OnStage {
     [this.still, this.lens, this.page] = [stage.still, stage.lens, stage.page];
     [this.painters, this.frames, this.spared] = [stage.painters, stage.frames, stage.spared];
     this.box = box;
-    this.play = new HallPlay(rules, room);
+    this.play = new HallPlay(rules, room, this.still);
     this.scene = new HallScene(this.play, this.lens);
     this.hands = new HallHands({ box, square: this.square.bind(this), stands: this.stands.bind(this),
       uses: this.play.uses.bind(this.play), nearer: this.zoomed.bind(this), other: this.other.bind(this),

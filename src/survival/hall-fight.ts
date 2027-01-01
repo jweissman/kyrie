@@ -5,6 +5,7 @@ import { HallClock } from './hall-clock';
 import { HallCrowd } from './hall-crowd';
 import { HallDarts } from './hall-darts';
 import { HallHarms, type Struck } from './hall-harms';
+import type { HallJars } from './hall-jars';
 import { HallOgres } from './hall-ogres';
 import { HallRules } from './hall-rules';
 import { HallShooters } from './hall-shooters';
@@ -36,6 +37,7 @@ export class HallFight {
   private readonly darts: HallDarts;
   private readonly bites: HallBites;
   private readonly thrown: HallThrown;
+  private readonly jars: HallJars | undefined;
   private went: Place = [0, 1];
   private goes = false;
   // The tick at which each can strike again.
@@ -43,8 +45,9 @@ export class HallFight {
   private receipts: Receipt[] = [];
   // sparks: where each lies, for those who gather them.
   constructor(key: string, private readonly ground: Ground, readonly player: Body, { foes, slots, signature,
-    sparks = HallFight.none }: { foes: readonly Body[]; slots: readonly Slot[]; signature?: Signature;
-    sparks?: () => readonly Place[] }) {
+    sparks = HallFight.none, jars }: { foes: readonly Body[]; slots: readonly Slot[]; signature?: Signature;
+    sparks?: () => readonly Place[]; jars?: HallJars }) {
+    this.jars = jars;
     this.foes = [...foes];
     this.crowd = new HallCrowd(ground);
     this.rules = new HallRules(key, [player, ...foes].map(b => b.fighter));
@@ -59,7 +62,7 @@ export class HallFight {
     this.ogres = new HallOgres(nerves, this.blows, sparks);
     this.bites = new HallBites(nerves, this.ready.bind(this));
     this.thrown = new HallThrown({ ground, foes: this.all.bind(this), say: this.say.bind(this),
-      strikes: this.knocked.bind(this), touched: this.touched.bind(this) });
+      strikes: this.knocked.bind(this), touched: this.touched.bind(this), passes: this.breaks.bind(this) });
     this.slots = new HallSlots({ ground, player, way: this.way.bind(this), back: this.back.bind(this),
       foes: this.all.bind(this), say: this.say.bind(this), falls: this.falls.bind(this), fire: this.fire.bind(this),
       self: this.self.bind(this), sees: this.seen.bind(this) });
@@ -143,7 +146,12 @@ export class HallFight {
     this.rules.burns(this.player.fighter, 'web', on.fighter, { when, level: this.level });
     this.told({ with: 'web' });
   }
-  private say(what: Happening): void { this.receipts.push({ ...what, tick: this.tick }); }
+  private say(what: Happening): void {
+    this.receipts.push({ ...what, tick: this.tick });
+    if (what.kind === 'bursts') { this.breaks(what.at, what.far); }
+    if (what.kind === 'smites') { this.breaks(what.at, 1); }
+  }
+  private breaks(at: Place, far: number, way?: Place): void { this.jars?.breaks(at, far, this.say.bind(this), way); }
   private lands({ id, ability, times = 1, back, toward, half }: Bolt, foe: Body): void {
     const { player } = this, way = toward ?? HallFight.way(player.at, foe.at);
     for (let i = 0; i < times && HallRules.up(foe.fighter); i++) {
@@ -159,6 +167,7 @@ export class HallFight {
   // All who are so near to whoever plays are thrown back, by a level as by the signature.
   flings(near: number, back: number): void {
     const { player: { at } } = this;
+    this.breaks(at, near);
     for (const foe of this.foes) {
       if (HallSpace.far(at, foe.at) - foe.round < near) { this.thrown.throws(foe, HallFight.way(at, foe.at), back); }
     }

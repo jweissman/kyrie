@@ -4,6 +4,7 @@ import { ArenaWalk } from '../arena-walk';
 import type { Carriage } from './carriage';
 import { Deeds } from './deeds';
 import { Halts } from './halts';
+import type { Jointed } from './jointed';
 import { Moves, type Move } from './moves';
 import type { Between, Poses } from './poses';
 import type { Stance } from './stances';
@@ -14,6 +15,8 @@ export interface Played {
   ready(wait: () => Promise<unknown>): Promise<void>;
   // by: how the body comes after whoever is played, where that is told (Carriage).
   pose(body: Body, seconds: number, by?: Carriage): Between;
+  // How it is put together, if it can be thrown.
+  readonly joints?: Jointed;
 }
 
 // A person, in the stance of their calling: who stands, walks, runs, strikes and falls.

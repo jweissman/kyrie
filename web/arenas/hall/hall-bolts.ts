@@ -4,8 +4,9 @@ import { HallArc, type Aloft, type Arc } from './hall-arc';
 
 type Loosed = Extract<Happening, { kind: 'looses' }> & { tick?: number };
 // How a bolt ends, once the rules have said so: where; on whom, and what harm it did; and who
-// fell by it. last: it is the last still to land of those that were loosed together.
-export interface End { at: Point; on?: string; fell: string[]; harms?: Harms[]; last?: boolean }
+// fell by it, and who is thrown by it. last: it is the last still to land of those that were loosed together.
+export interface End { at: Point; on?: string; fell: string[]; harms?: Harms[]; last?: boolean;
+  flies?: Extract<Happening, { kind: 'flies' }>[] }
 // A bolt as the page shows it: the way it goes, and how many squares it has come along that; where that is, and how
 // high; which way it is seen to go there, a length of one; and after whom it goes.
 export interface Shown extends Aloft { id: number; arc: Arc; flown: number; way: Point; to?: string; ends?: End;

@@ -54,7 +54,10 @@ export class FigureCrowd {
   private plainly(): void { this.gl.pixelStorei(this.gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, false); }
   // Has the card told of the poses that were reckoned since it last was.
   private posed(): void {
-    const { gl, kept } = this, [from, many] = kept.fresh(), wide = Bones.wide / 4;
+    for (const [from, many] of [this.kept.fresh(), this.kept.rewritten()]) { this.rowed(from, many); }
+  }
+  private rowed(from: number, many: number): void {
+    const { gl, kept } = this, wide = Bones.wide / 4;
     if (!many) { return; }
     this.plainly();
     gl.texSubImage2D(gl.TEXTURE_2D, 0, 0, from, wide, many, gl.RGBA, gl.FLOAT,

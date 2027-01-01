@@ -40,7 +40,9 @@ describe('a ball of fire in the hall', () => {
       const one = near.find(b => b.fighter.id === who)!, [x, y] = bursts[0]!.at;
       expect([what, (one.at[0] - x) * way![0] + (one.at[1] - y) * way![1] >= 0]).toEqual(['fireball', true]);
     }
-    expect(of(played(begun(crowd()), 10), 'hurls').length).toBe(2);
+    // They are thrown apart by the first, and there must be many for the next to find three together.
+    const more = Array.from({ length: 24 }, (_, i) => straw([6 + i % 4 * 0.8, (i >> 2) - 2.5]));
+    expect(of(played(begun(more), 10), 'hurls').length).toBe(2);
   });
   test('waits for three, and stays in the hand rather than burst where it would reach whoever holds it', () => {
     expect(played(begun([straw([7, 0]), straw([8, 0])]), 3).some(r => r.kind === 'gathers')).toBe(false);

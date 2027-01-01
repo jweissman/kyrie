@@ -136,7 +136,8 @@ describe('a run in the hall', () => {
     expect(long.filter(s => s < 75).length).toBeGreaterThan(6);
     expect(long.filter(s => s < 15)).toEqual([]);
     for (const { run, all: receipts } of all) {
-      expect(receipts.filter(r => r.kind === 'ends')).toMatchObject([{ by: 'blow',
+      // By a blow, or by the wound that one of them gave.
+      expect(receipts.filter(r => r.kind === 'ends')).toMatchObject([{ by: expect.stringMatching(/^(blow|wound)$/),
         who: expect.stringMatching(/^(rat|slinger|trapper|ogre|goblin)-/) }]);
       expect(run.standing).toMatchObject({ hp: 0, tick: run.fight.tick });
       expect(run.on([1, 1])).toEqual([]);

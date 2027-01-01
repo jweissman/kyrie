@@ -1,4 +1,5 @@
 import { HallClock } from './hall-clock';
+import { HallNames } from './hall-names';
 import { HallSpace } from './hall-space';
 import type { Around, Stands } from './hall-standing';
 import type { Body, Place } from './hall-types';
@@ -12,8 +13,8 @@ interface Thrown { id: number; to: Place; at: number }
 export class HallFireball implements Stands {
   readonly ability = 'fireball';
   // The books' twenty feet about its middle, in squares; from how far off it is thrown; for how many it waits; how many
-  // seconds from one to the next, and to gather it; how many squares it flies in one; and how far it throws whoever is
-  // at the middle of it.
+  // seconds from one to the next, and to gather it; how many squares it flies in one; and how far past
+  // its edge it throws whoever is in it, and how much less of the whole way some of them go.
   static readonly far = 4;
   private static readonly reach = 11;
   // How much further off it is thrown than it would reach whoever plays.
@@ -22,7 +23,7 @@ export class HallFireball implements Stands {
   private static readonly every = 9;
   static readonly gathers = 0.62;
   static readonly pace = 21;
-  private static readonly back = 2.4;
+  private static readonly back = { past: 1.5, less: 0.7 } as const;
   // Where it burst last, which is where it strikes from.
   from?: Place;
   private ready = 0;
@@ -77,7 +78,9 @@ export class HallFireball implements Stands {
     for (const foe of around.foes()) {
       const off = HallSpace.far(foe.at, to);
       if (off - foe.round > far || !around.ground.clear(to, foe.at)) { continue; }
-      around.falls(this.ability, foe, String(tick), back * (1 - 0.6 * Math.min(1, off / far)));
+      // Out past the edge of it, from wherever they were, each a little nearer or further.
+      const own = back.less + (1 - back.less) * (HallNames.number(foe.fighter.id) * 0.618 % 1);
+      around.falls(this.ability, foe, String(tick), (Math.max(0, far - off) + back.past) * own);
     }
     this.fire(to, far);
   }
