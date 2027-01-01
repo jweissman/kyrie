@@ -188,17 +188,20 @@ export class ArenaDraft {
     this.ways.push({ id, name: `the way to the ${b.replaceAll('_', ' ')}`, a, b, kind: 'passage', mouth });
     return this;
   }
-  // A way in for foes, through the wall at a point of it, on that side of the room: they stand just within it.
+  // A way in for foes, through the wall at a point of it, on that side of the room: they stand just within it. deep:
+  // how far it goes from there; one that goes no further than the wall is thick takes whoever comes as far into the
+  // room.
   gate([x, y]: Point, side: Side, { wide = 3, room = this.rooms[0]!.id, deep = 2, id = `gate_${this.spawns.length + 1}` }:
   { wide?: number; room?: string; deep?: number; id?: string } = {}): this {
     const [dx, dy] = ArenaDraft.toward[side], half = wide / 2;
     const [l, r] = [Math.min(-dx, dx * deep), Math.max(-dx, dx * deep)];
     const [t, b] = [Math.min(-dy, dy * deep), Math.max(-dy, dy * deep)];
+    const back = deep < 1 ? deep : 0, long = deep + back;
     const box = dx ? ArenaDraft.box(x + l, y - half, r - l, wide) : ArenaDraft.box(x - half, y + t, wide, b - t);
     this.ways.push({ id, name: 'a way in', a: room, kind: 'passage', mouth: [box], dark: true });
     this.spawns.push({ id, at: [x - dx * 1.5, y - dy * 1.5], facing: (side + 2) % 4 as Side,
-      through: dx ? [Math.min(x, x + dx * deep), y - half, deep, wide]
-        : [x - half, Math.min(y, y + dy * deep), wide, deep] });
+      through: dx ? [Math.min(x - dx * back, x + dx * deep), y - half, long, wide]
+        : [x - half, Math.min(y - dy * back, y + dy * deep), wide, long] });
     return this;
   }
   // A stair down through the floor, gone onto from its one end toward the side told: whoever comes up by it stands
@@ -242,6 +245,13 @@ export class ArenaDraft {
     const [dx, dy] = this.toward[facing];
     return dx ? [dx > 0 ? x + w : x - 1, y, 1, h] : [x, dy > 0 ? y + h : y - 1, w, 1];
   }
+  // Where a shut gate is in a wall that goes up and down the page, whose far side is seen as well: in the wall alone,
+  // with its middle, where the bars hang, in the middle of that.
+  private static within(line: Line, facing: Side): Line {
+    if (facing % 2) { return line; }
+    const [[l, t], , [r, b]] = line as [Point, Point, Point], out = facing ? 1 : -1, wall = out > 0 ? l + 1 : r - 1;
+    return this.box(Math.min(wall - out * 0.05, wall + out * 0.6), t, 0.65, b - t);
+  }
   // of: the arena whose ways its own are told among, where it is a part of another.
   done({ kind, name, asks, start, stops, of = kind }: Pick<Arena, 'kind' | 'name' | 'asks' | 'start' | 'stops'> & { of?: string },
     { made = 'built', ...look }: Look): Arena {
@@ -249,9 +259,9 @@ export class ArenaDraft {
       ({ ...r, ...this.piers.has(r.id) && { piers: this.piers.get(r.id)! } }));
     const { key, size, marks, fixtures } = this, spawns = this.spawns.map(s => this.led(of, s));
     // What leads nowhere has its gate down, and so has what is opened.
-    const barred = new Set(spawns.filter(s => s.shut ?? s.key).map(s => s.id));
-    const ways = this.ways.map((w): StructureWay => barred.has(w.id)
-      ? { ...w, kind: 'gate', state: 'barred', dark: undefined } : w);
+    const barred = new Map(spawns.filter(s => s.shut ?? s.key).map(s => [s.id, s.facing]));
+    const ways = this.ways.map((w): StructureWay => barred.has(w.id) ? { ...w, kind: 'gate', state: 'barred',
+      dark: undefined, mouth: w.mouth.map(line => ArenaDraft.within(line, barred.get(w.id)!)) } : w);
     const record = { id: kind, kind, principle: asks, made, size, ...look, rooms, ways, marks, fixtures,
       ...this.spans.length && { spans: this.spans } };
     return { key, kind, name, asks, start, spawns, record,

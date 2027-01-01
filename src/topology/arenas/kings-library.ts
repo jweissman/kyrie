@@ -29,7 +29,7 @@ export class KingsLibrary {
     d.way('round_arch', ['reading_room', 'round_room'], box(42.5, row - 1.5, 5, 3));
     d.way('stacks_arch', ['reading_room', 'stacks'], box(down - 1.5, 30.5, 3, 5));
     d.way('old_way', ['stacks', 'old_library'], box(down - 0.9, 48.5, 1.8, 13));
-    d.gate([west, 68], 2, { wide: 1.8, id: 'old_door', room: 'old_library' });
+    d.gate([west, 68], 2, { wide: 1.8, deep: 0.6, id: 'old_door', room: 'old_library' });
     this.reading(d); this.rotunda(d); this.stacks(d); this.oldest(d);
     const part = d.done({ kind: 'kings-library', of: 'hall-of-the-tree', name: 'The library', start: [4, row],
       asks: 'Bays on either hand and one line between: whoever reads here has their back to the wall.' },
