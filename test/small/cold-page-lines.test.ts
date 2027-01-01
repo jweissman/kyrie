@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'bun:test';
+import { FightPace } from '../../src/presentation/fight-pace';
 import { PageRunner } from '../../scripts/cold-play/page-runner';
 import { SpectrumRunner } from '../../scripts/cold-play/spectrum-runner';
 
@@ -30,7 +31,7 @@ describe('the page runner', () => {
     expect([PageRunner.leaves(undefined, away), PageRunner.leaves(undefined, undefined)]).toEqual([false, false]);
   });
   it('waits out a fight shown at its own pace, whose one row is to pause it (OR-14178)', () => {
-    const [pause, flee] = ['hold_time', 'ability:flee'].map(id => ({ id, label: id }));
+    const [pause, flee] = [FightPace.hold, 'ability:flee'].map(id => ({ id, label: id }));
     expect([[pause!], [pause!, flee!], [flee!], []].map(rows => PageRunner.showing(rows)))
       .toEqual([true, false, false, false]);
   });
