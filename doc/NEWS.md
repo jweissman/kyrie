@@ -487,6 +487,9 @@ All of it, batch by batch, is in [the news of r5](architecture/mission-22/beta/n
   the other two, and the village tells of them once the company has been in the deep.
 - **What the world may ask of a creature is a list of twenty-three sources** (OR-14211), each in a file of its own; it had been one file of 438
   lines that every other landing changed. Ninety-six lives read the same by both. A skill withheld and a station changed are read at once (OR-14225).
+- **Stairs in the arenas are walked, with no press** (OR-14207), and the next floor is ready before the dark between them is over. Stairs in the gate's two
+  towers go up to a walk over it, with the court and the city seen pale below; the porters' way goes back to the hall; and the great gate says
+  why it is barred.
 
 ## Next to land
 
