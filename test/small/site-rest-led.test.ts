@@ -163,7 +163,10 @@ describe('the rest of a site', () => {
     const first = 'beyond you as you are; more hands, or more seasoning, first.';
     const from = `Your aim waits: The wolf hollow: the wolf of the hollow is there, and ${first}`;
     const more = 'There is more of the old woods to be seen first.';
-    expect(read).toEqual([[['To the wolf hollow'], undefined],
+    // Heard from the edge, the wolf is known to be there before anybody has gone in (BandSounds).
+    const held = 'The way on, to the wolf hollow, is held by more than you can take as you stand: more hands, or more '
+      + 'seasoning, first.';
+    expect(read).toEqual([[['To the old ride'], `${held} ${more}`],
       [['To the wood\'s edge'], `The wolf of the hollow here is ${first} ${more}`], [['To the old ride'], `${from} ${more}`],
       [[], from], [[], from]]);
   });

@@ -21,6 +21,7 @@ describe('a band that falls on whoever comes in', () => {
       (await Tiny.start(kyr, { horizon: ['inhabitants', 'canon'] })).campaign, { entry: 't__court' } as Dungeon);
     expect(await read(world)).toEqual({ bands: ['t__dead'], unsigned: [] });
     expect((await read(world.replace(/^.*Observe dead_spoor.*$/m, ''))).unsigned).toEqual(['t__dead']);
-    expect((await read(world.replace(/Initially Assert gives.*$/m, ''))).unsigned).toEqual(['t__dead']);
+    // With no sound written for it, it gives off its own (BandSounds).
+    expect((await read(world.replace(/Initially Assert gives.*$/m, ''))).unsigned).toEqual([]);
   });
 });

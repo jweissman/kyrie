@@ -103,4 +103,9 @@ Module probing "Trying things: looking closely, prodding, prying, burning, pushi
     // Heard and felt, never seen: told in the dark as in the light (OR-4920).
     Perceived by sound and touch.
   }
+  // And a band behind what shuts a way is heard there, whose sound does not carry through it (gives, strongAt: passages.kyr;
+  // DR-707): in the dark, where its tracks are not seen, nothing else tells of it. What lies in wait makes none.
+  Query heardThrough(w: passage, q: place) means tried(?d, listening) and on(?d, w) and company(?c) and at(?c, ?p)
+    and connects(w, ?p, q) and at(?g, q) and able(?g) and temperament(?g, ?t) and gives(?g, ?e) and strongAt(?g, ?e, ?p) < 1.
+  Observe heard_through beside ?w as sound when heardThrough(?w, ?q) "Behind it, in {?q}, something moves.".
 }

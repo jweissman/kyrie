@@ -81,11 +81,15 @@ export class ChoiceFight {
     const met = reckon(band, true);
     return met && { ...met, band, text: who ? `${who} in there. ${met.text}` : ChoiceFight.hear(met) };
   }
-  // The same of the place a way goes to, where anybody is known there.
+  // The same of the place a way goes to, where anybody is known there. heard: what is heard there, said as it is, but
+  // one seen there is named: Captain Rook, met in the yard, had been "what is in there" again once he was heard.
   static known(to: string | undefined, { past, reckon }: { past?: (place: string) => { band: string; who?: string }
-    | undefined; reckon?: (group: string, assault?: boolean) => Reckoned | undefined }): Reckoned | undefined {
-    const met = to && reckon && past?.(to);
-    return met ? this.past(met, reckon) : undefined;
+    | undefined; reckon?: (group: string, assault?: boolean) => Reckoned | undefined }, heard?: Reckoned):
+    Reckoned | undefined {
+    const met = to && reckon && (!heard || heard.band) ? past?.(to) : undefined;
+    const named = met && reckon && (!heard || (heard.band === met.band && met.who)) ? this.past(met, reckon)
+      : undefined;
+    return named ? { ...heard, ...named } : heard;
   }
   // Whether the row is a risk, as an attack is, and so never the danger's lead (Affordances.gentle): a fight it begins,
   // and words whose failure could end a life unless the page says they are likely or sure to come off (odds: the

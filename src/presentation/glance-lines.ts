@@ -2,6 +2,7 @@ import { Words } from './words';
 import { Sentences } from './sentences';
 import { SpeechTurns } from './speech-turns';
 import type { CampaignView } from '../campaign-view';
+import { ScreenEconomy } from './screen-economy';
 import { type Module, type Observation, type Predicate, ModuleWriter, EntityIndex, ObservationText, Senses, Delta,
   type WorldDelta } from 'kyr-lang';
 import { FictionalTime } from '../time';
@@ -82,7 +83,8 @@ export class GlanceLines {
     const contents = ['first', 'opening'].includes(at.arrival) && !screen.dark && !at.apart?.met
       ? this.contents(campaign, screen, { defs, told: [sight?.id, life?.id, life?.subject], charge }) : undefined;
     const lines = { ...sight ? { sight } : {}, ...said ? { life: said } : {}, ...contents ? { contents } : {} };
-    const told = at.spent === undefined ? lines : this.within(screen, lines, at.spent, this.def(defs, life?.id ?? ''));
+    const told = this.eased(at.spent === undefined ? lines
+      : this.within(screen, lines, at.spent, this.def(defs, life?.id ?? '')));
     // Beside a danger that has just turned on the company, a trap waits for a look (the mill's yard, its captain's axe
     // out: test/mill-page-words).
     const armed = told.sight && !back && !life?.danger
@@ -96,17 +98,26 @@ export class GlanceLines {
   // had told its fire, its herbs, whom the keeper points out and then what the keeper says, seventeen clauses. Told
   // whatever the room: a danger, whoever warns, a sound that marks a way, what someone the company has a stake in is
   // about (no id: life), someone there is something to ask of (a feature: who is looking for work), and what lies here
-  // to be taken (contents: CL-42).
+  // to be taken (contents: CL-42). The faint ones of these sounds (least) wait for a look where there is no room:
+  // the barrow's mouth had told its ash, its roof, a mark and the steps of its wary (DR-707).
   private static within(screen: Screen, { sight, life, contents }: Pick<Lines, 'sight' | 'life' | 'contents'>,
     spent: number, def?: Observation): Pick<Lines, 'sight' | 'life' | 'contents'> {
     const own = life?.subject ? screen.people.find(p => p.id === life.subject) : undefined;
-    const pressing = !!life && (!!life.danger || !!life.sounds || def?.aspect === 'feature'
+    const pressing = !!life && (!!life.danger || (!!life.sounds && !this.faint(life.id)) || def?.aspect === 'feature'
       || !!own && (!!own.stake && !life.id || !!own.gives || own.id === screen.warned?.id));
     let room = SceneBudget.sentences - spent - (sight ? 1 : 0);
     const alive = life && (pressing || room > 0) ? life : undefined;
     room -= (alive ? 1 : 0) + (contents ? 1 : 0);
     const seen = sight && room <= 0 ? { ...sight, text: SpeechTurns.part(sight.text, 0) } : sight;
     return { ...seen ? { sight: seen } : {}, ...alive ? { life: alive } : {}, ...contents ? { contents } : {} };
+  }
+  // A sound told takes the place of the least of a full page: what lies here to be taken, which its rows name, waits
+  // for a look where the three together are past so many clauses (a page bears ten, ScreenCensus, what came of coming
+  // with them).
+  private static readonly most = 8;
+  private static eased(told: Pick<Lines, 'sight' | 'life' | 'contents'>): Pick<Lines, 'sight' | 'life' | 'contents'> {
+    const { contents, ...rest } = told, all = [rest.sight, rest.life, contents].flatMap(l => (l ? [l.text] : []));
+    return rest.life?.sounds && contents && ScreenEconomy.clausesOf(all) > this.most ? rest : told;
   }
   // Come back to, where the place, its life and what was heard on coming have had their three sentences (SceneBudget),
   // a further word of the place's own that has come to hold since (the card saying the loft is to let, over the
@@ -358,8 +369,13 @@ export class GlanceLines {
   }
   // What is heard here, and come back to (recall), of it what was not heard before.
   private static sounds(kept: Line[], defs: Map<string, Observation>, recall?: CompanyRecall): Line[] {
-    return kept.filter(l => this.def(defs, l.id)?.aspect === 'sound' && !recall?.read(l.text));
+    return kept.filter(l => this.def(defs, l.id)?.aspect === 'sound' && !recall?.read(l.text))
+      .toSorted((a, b) => Number(this.faint(a.id)) - Number(this.faint(b.id)));
   }
+  // The faint are told last: the steps of a band that begins nothing, and that somebody is there, of which their way's
+  // own row says more (the lines of BandSounds' sounds).
+  private static readonly least: ReadonlySet<string> = new Set(['heard_soft', 'heard_someone']);
+  private static faint(id = ''): boolean { return this.least.has(id.split('@')[0]!); }
   // New since the company was last here: anything, the first time.
   private static fresh(first: boolean, recall: CompanyRecall, text: string): boolean {
     return first || !recall.read(text);

@@ -9,7 +9,8 @@ const start: typeof Tiny.start = (kyr, options = {}) => Tiny.start(kyr, { horizo
 
 // A fight met on a journey is the player's to fight: a journey (travel:) had handed each leg to the automatic
 // controller, so Wynn struck at Tenebraetumulo's door and the fight was won with no choice put (M21's playability
-// list, PL-02). A verge, and rats on the green that go for whoever comes there.
+// list, PL-02). A verge, and rats on the green that go for whoever comes there: savage, for a journey stops short of
+// where something lies in wait (Ways.lurking).
 const byre = `
   Place vale "the vale" is settlement.
   Place verge "the verge" is room within vale outdoors.
@@ -17,7 +18,7 @@ const byre = `
   Passage lane "the lane" is path between verge and green.
   Company party "You" of 1 at verge.
   Person rats "the rats" at green {
-    Role "rats in the long grass". Species rat. Numbers 2. Level 1. Temperament ambush. Lair green.
+    Role "rats in the long grass". Species rat. Numbers 2. Level 1. Temperament savage. Lair green.
   }
   Goal false.`;
 class Player {

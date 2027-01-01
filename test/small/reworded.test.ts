@@ -97,11 +97,14 @@ describe('reworded, the game the same', () => {
       party: [{ name: 'Odile', raceId: 'human', classId: 'warrior' }] });
     const met = (w: Tiny) => Provocation.arrival(
       w.campaign.offered().find(a => a.bindings?.destination === 't__haulage')!, w.world);
-    // Told as a sound or a sign; what only names it, told as neither, is no hearing of it.
+    // Told as a sound or a sign; what only names it, told as neither, is no hearing of it, where the way is too long
+    // for the sound that it gives off of its own (BandSounds).
     const t = await start(mine), { module } = t.campaign;
     expect(met(t)).toBe('t__pumpers');
     expect(met(await start(mine.replace('as sound', 'as sign')))).toBe('t__pumpers');
-    expect(met(await start(mine.replace('as sound', '')))).toBeUndefined();
+    const far = mine.replace('Goal false', 'Initially Set travelTime(run) to 6. Goal false');
+    expect(met(await start(far))).toBe('t__pumpers');
+    expect(met(await start(far.replace('as sound', '')))).toBeUndefined();
     const rung = t.world.apply([{ kind: 'assert', call: { kind: 'call', name: 't__rung', args: ['t__yard'] } }]);
     const renamed = { ...module, rules: module.rules!.map((x, i) => ({ ...x, id: `r${i}` })) };
     for (const m of [module, renamed]) {
