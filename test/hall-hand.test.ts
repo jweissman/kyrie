@@ -114,7 +114,7 @@ describe('the hand in the plain hall', () => {
     () => {
     const worker = new Far(), play = new HallPlay(new HallRules(worker, 'one'));
     worker.says({ ready: Far.fresh });
-    worker.tells([{ kind: 'level', level: 2, cards: ['legs', 'reach', 'whole'], tick: 1 }]);
+    worker.tells([{ kind: 'level', level: 2, cards: ['fan', 'reach', 'whole'], tick: 1 }]);
     play.on(frame, { asked: [] });
     const { at } = play.walk, told = worker.trod.length;
     for (let i = 0; i < 30; i++) { play.on(frame, { asked: [{ does: 'strike' }], heading: [1, 0] }); }
@@ -122,10 +122,10 @@ describe('the hand in the plain hall', () => {
     play.takes(3);
     expect(play.still).toBe(true);
     play.takes(0);
-    worker.tells([{ kind: 'takes', card: 'legs', tick: 1 }], [], { pace: 9 });
+    worker.tells([{ kind: 'takes', card: 'fan', tick: 1 }], [], { pace: 9 });
     for (let i = 0; i < 31; i++) { play.on(frame, { asked: [], heading: [1, 0] }); }
     expect(worker.trod.filter(t => t.takes === 0)).toHaveLength(1);
-    expect([play.taken, far(play.walk.at, at) > HandWalk.full / 2 + 0.5]).toEqual([['legs'], true]);
+    expect([play.taken, far(play.walk.at, at) > HandWalk.full / 2 + 0.5]).toEqual([['fan'], true]);
   });
   test('ends with the run, and begins another from the same place', () => {
     const worker = new Far(), play = new HallPlay(new HallRules(worker, 'one'));

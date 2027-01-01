@@ -124,7 +124,7 @@ export class HallHand {
       for (const [n, foe] of foes.entries()) {
         const wide = this.wide[n]!;
         const [dx, dy] = [at[0] - foe[0], at[1] - foe[1]], far = Math.max(0.1, Math.hypot(dx, dy) - wide);
-        const by = Math.min(wide ? step / 4 : step / 2, Math.max(0, far - 0.8)) / far;
+        const by = Math.min(wide ? step * 0.45 : step * 0.8, Math.max(0, far - 0.8)) / far;
         foe[0] += dx * by;
         foe[1] += dy * by;
         const off = far * (1 - by);

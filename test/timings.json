@@ -3264,6 +3264,7 @@
     "test/hall-foes.test.ts": 900,
     "test/fight-hand-open.test.ts": 900,
     "test/kings-kitchens.test.ts": 6000,
-    "test/fight-goes-on.test.ts": 300
+    "test/fight-goes-on.test.ts": 300,
+    "test/hall-darts.test.ts": 300
   }
 }

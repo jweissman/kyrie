@@ -7,7 +7,7 @@ export interface Flying { at: Point; way: Point; gone: number; ends?: Point }
 // The stones of the slings, flown by the frame from what the rules say of each (OR-14280).
 export class HallFlights {
   readonly all = new Map<number, Flying>();
-  private static readonly pace = 10;
+  private static readonly pace = 13;
   clear(): void { this.all.clear(); }
   told(r: Happening): void {
     if (r.kind === 'throws') { this.all.set(r.stone, { at: r.at, way: r.way, gone: 0 }); }
