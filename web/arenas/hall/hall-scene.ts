@@ -200,7 +200,7 @@ export class HallScene {
     const { play: { globe, hexes, walk: { at } }, lens } = this, unit = lens.scale * points;
     return [...globe.shown(at, still).flatMap(one => [-1, 1].map((side): Stood => ({ id: `${one.key}/${side}`,
       at: [at[0], at[1] + side * one.far], put: this.put(at, points), unit, tall: one.far * 2.4, wide: one.far * 2.2,
-      draw: GlobePlain.draw.bind(undefined, one, side) }))),
+      draw: GlobePlain.draw.bind(undefined, [one, side]) }))),
     ...[...hexes.all.values()].filter(h => h.over === undefined).map((h): Stood => ({ id: h.key, at: h.at,
       put: this.put(h.at, points), unit, tall: 1, wide: 0.5,
       draw: HallHex.plain.bind(undefined, HallHex.colour(h.ability)) }))];

@@ -39,7 +39,9 @@ export class PiecePainter {
   private static readonly finely: ReadonlySet<Piece['of']> = new Set(['wardBody', 'globeBody', 'globePane']);
   // What a program is told besides the pieces themselves.
   private values(of: Piece['of'], view: View, thins?: Pieces['thins']): Record<string, Four> {
-    if (PiecePainter.finely.has(of)) { return { fine: [0.75 * view.wide / view.scale / this.card.canvas.width, 0, 0, 0] }; }
+    if (PiecePainter.finely.has(of)) {
+      return { fine: [0.75 * view.wide / view.scale / this.card.canvas.width, 0, 0, 0] };
+    }
     return of === 'fireBody' ? { thins: this.thin(view, thins) } : {};
   }
   // Where on the canvas that is, and how far about it, in its points, up the canvas being more.

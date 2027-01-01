@@ -6,8 +6,8 @@ import type { Body, FoeKind, Missile, Place } from './hall-types';
 
 // How a kind shoots. least, most: how near they let anybody come, and how far off they shoot from, in squares; ready:
 // for how long it is seen that they are about to, and waits, how long they rest after it, in seconds; pace: how far
-// what they shoot goes in a second; past: how far beyond whoever it is meant for it comes down. spells: of one that casts, what it has, of
-// which each has one.
+// what they shoot goes in a second; past: how far beyond whoever it is meant for it comes down. spells: of one that
+// casts, what it has, of which each has one.
 interface Shoots { what: Missile; least: number; most: number; ready: number; waits: number; pace: number;
   past: number; spells?: readonly string[] }
 // A stone or an arrow in the air: whose; where; which way it goes, a length of one; and how far it has yet to go.
@@ -15,9 +15,9 @@ interface Shot { id: number; by: Body; at: Place; way: Place; left: number;
   ability?: string }
 
 // Whoever shoots from afar (OR-14280, OR-14334): a kobold that whirls a sling, and kobolds and goblins that draw a
-// short bow, and a goblin adept with a staff (OR-14363). One keeps off, stands and makes ready for a while that can be seen, and lets go at where whoever plays is
-// then. What it shoots goes straight, and so misses one who goes aside; and since whoever shoots goes back slowly and
-// waits between shots, they can be gone to.
+// short bow, and a goblin adept with a staff (OR-14363). One keeps off, stands and makes ready for a while that can be
+// seen, and lets go at where whoever plays is then. What it shoots goes straight, and so misses one who goes aside;
+// and since whoever shoots goes back slowly and waits between shots, they can be gone to.
 export class HallShooters implements Mind {
   static readonly of: Readonly<Partial<Record<FoeKind, Shoots>>> = {
     slinger: { what: 'stone', least: 5, most: 8.5, ready: 0.7, waits: 1.8, pace: 13, past: 3 },
@@ -75,7 +75,8 @@ export class HallShooters implements Mind {
   private flies(): void {
     const { nerves: { player, ground, say, strikes, casts, stops: kept } } = this;
     for (const shot of this.shots) {
-      const { ability, by: whose } = shot, from = shot.at, by = Math.min(shot.left, HallShooters.of[shot.by.kind!]!.pace / HallClock.ticks);
+      const { ability, by: whose } = shot, from = shot.at;
+      const by = Math.min(shot.left, HallShooters.of[shot.by.kind!]!.pace / HallClock.ticks);
       const at: Place = [from[0] + shot.way[0] * by, from[1] + shot.way[1] * by];
       const dies = ability && kept({ ability, by: whose.at, from, to: at });
       if (dies) {

@@ -4,14 +4,14 @@ import { HallClock } from './hall-clock';
 import { HallFight } from './hall-fight';
 import { HallLessons } from './hall-lessons';
 import { HallSelf } from './hall-self';
-import type { Body, Ground, Hand, Offered, Place, Receipt, SpellId, Standing } from './hall-types';
+import type { Body, FoeKind, Ground, Hand, Offered, Place, Receipt, SpellId, Standing } from './hall-types';
 
 // What a film is of: a spell with what is grafted on it, or a charm alone in a slot.
 interface Subject { slot: SlotName; spell?: SpellId; grafts: CharmName[]; alone?: CharmName }
 // How whoever plays goes, in squares a second, across; where the foes stand, from them, and how much of their pace they
 // go at; when the signature is let go, in seconds; how many squares are
-// seen across it; and how long it lasts.
-interface Scene { goes: number; foes: readonly Place[]; slow?: number; signs?: number; across?: number;
+// seen across it; how long it lasts; and what they are, if they are not rats.
+interface Scene { goes: number; foes: readonly Place[]; kind?: FoeKind; slow?: number; signs?: number; across?: number;
   lasts?: number }
 
 // A few seconds of a fight with one thing that can be chosen and nothing else (DR-725), by the same rules as the run it
@@ -38,6 +38,7 @@ export class HallFilm {
     ball: { goes: 0, foes: this.crowds, slow: 0.3, across: 21 },
     reaction: { goes: 0, foes: this.sides, lasts: 2.6 }, ward: { goes: 0, foes: this.near, lasts: 2.5 },
     area: { goes: 0, foes: this.sides, across: 12, lasts: 2.8 }, cone: { goes: 0, foes: this.sides, lasts: 2.6 },
+    invulnerability: { goes: 0, foes: [[7, -1.6], [7.6, 1.4], [-7, 0.4]], kind: 'adept', across: 17, lasts: 3.6 },
     signature: { goes: 2.4, foes: [...this.ahead, ...this.crowds], slow: 0.5, signs: 0.3, across: 12 },
   };
   private readonly fight: HallFight;
@@ -48,12 +49,12 @@ export class HallFilm {
     const first = HallCast.spells(), missile = spell === 'magic_missile' || (!spell && slot === 'signature');
     for (let n = 1; n < level; n++) { self.rises(); }
     if (spell && spell !== 'magic_missile') { self.learns(spell); }
-    const shows = spell ? HallLessons.family(spell) : slot;
-    const scene = HallFilm.scenes[shows] ?? { goes: 0, foes: HallFilm.sides };
+    const scene = HallFilm.scenes[spell ?? slot]
+      ?? HallFilm.scenes[spell ? HallLessons.family(spell) : slot] ?? { goes: 0, foes: HallFilm.sides };
     // What is done to a ward is seen where there are some on either side.
     this.scene = scene.foes === HallFilm.near && grafts.length ? { ...scene, foes: HallFilm.sides } : scene;
-    const { foes: all, slow = 1 } = this.scene, foes = all.map(([x, y], n): Body => {
-      const foe = HallCast.foe(n, [start[0] + x, start[1] + y]);
+    const { foes: all, kind = 'rat', slow = 1 } = this.scene, foes = all.map(([x, y], n): Body => {
+      const foe = HallCast.comes(kind, n, [start[0] + x, start[1] + y]);
       return { ...foe, pace: foe.pace * slow };
     });
     const many = HallCast.missiles(level), cast = Charms.cast('missile', spell === 'magic_missile' ? grafts : []);

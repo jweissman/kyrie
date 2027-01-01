@@ -2,6 +2,7 @@ import { describe, expect, test } from 'bun:test';
 import { HallCast } from '../src/survival/hall-cast';
 import { HallClock } from '../src/survival/hall-clock';
 import { HallFight } from '../src/survival/hall-fight';
+import { HallFilm } from '../src/survival/hall-film';
 import { HallGlobe } from '../src/survival/hall-globe';
 import { HallSelf } from '../src/survival/hall-self';
 import type { Body, FoeKind, Ground, Place, Receipt } from '../src/survival/hall-types';
@@ -63,5 +64,10 @@ describe('a globe of invulnerability', () => {
     expect(at[0]).toBe(11);
     self.learns('invulnerability');
     expect(self.spells.aura).toBe('invulnerability');
+  });
+  test('is filmed with adepts casting at it, before it is chosen', () => {
+    const film = HallFilm.of({ spells: ['invulnerability'] }, { level: 11, start: [0, 0] }, 0)!;
+    const all = Array.from({ length: film.lasts }, () => film.on()).flat();
+    expect([Globed.of(all, 'globes').length, Globed.of(all, 'dies').length >= 3]).toEqual([1, true]);
   });
 });

@@ -74,12 +74,14 @@ export class HallHex {
   private static flies({ key, ability, at, way, gone }: Hex, still: boolean): Shown {
     const held = { at, up: this.up }, colour = this.colour(ability), on: Point = [way[0], -way[1]];
     if (ability === 'scorching_ray') {
-      return { ...F.nothing, over: [F.ball(key, held, { R: 0.13, long: 0.7, way: on, flow: still ? 0 : gone, heat: 0.8 })],
+      return { ...F.nothing, over: [F.ball(key, held, { R: 0.13, long: 0.7, way: on, flow: still ? 0 : gone,
+          heat: 0.8 })],
         lights: [this.light(key, at, ability, 0.9)] };
     }
     const beats = still ? 1 : 1 + 0.15 * Math.sin(gone * 9), long = 0.42;
     return { ...F.nothing, lights: [this.light(key, at, ability, 0.7)], over: [
-      this.bit({ at: [at[0] - way[0] * 0.3, at[1] - way[1] * 0.3], up: this.up }, colour, { long: long * 1.5, wide: 0.09,
+      this.bit({ at: [at[0] - way[0] * 0.3, at[1] - way[1] * 0.3], up: this.up }, colour, { long: long * 1.5,
+          wide: 0.09,
         way: on, much: 0.6 }), this.bit(held, colour, { long, wide: 0.15 * beats, way: on })] };
   }
   // It breaks on whatever it met: bits of its colour go off every way, slower the farther.
@@ -96,10 +98,12 @@ export class HallHex {
   private static held(key: string, held: Held, ability: string, part: number): Shown {
     const r = 0.05 + 0.13 * part, colour = this.colour(ability);
     return { ...F.nothing, over: [0, 1, 2].map(i => this.bit(held, colour, { long: r * (1.5 - 0.2 * i), wide: r,
-      way: [Math.cos(i * 1.05), Math.sin(i * 1.05)], much: 0.6 })), lights: [this.light(key, held.at, ability, part * 0.6)] };
+      way: [Math.cos(i * 1.05), Math.sin(i * 1.05)], much: 0.6 })),
+        lights: [this.light(key, held.at, ability, part * 0.6)] };
   }
   // The same by even rounds of its colour, for a painter without effects.
-  static plain(this: void, colour: Rgb, on: CanvasRenderingContext2D, [x, y]: readonly [number, number], unit: number): void {
+  static plain(this: void, colour: Rgb, on: CanvasRenderingContext2D, [x, y]: readonly [number, number],
+    unit: number): void {
     for (const [wide, much] of [[0.2, 0.35], [0.11, 1]] as const) {
       on.beginPath();
       on.arc(x, y - HallHex.up * unit, wide * unit, 0, 7);
