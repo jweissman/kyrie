@@ -27,6 +27,8 @@ export class PackDrawn {
     const src = picture ?? mark;
     return src ? this.made('img', { src: `../${src}`, alt: '', draggable: 'false', ...!picture && { class: 'mark' } }) : undefined;
   }
+  // Of what has no picture, what it is.
+  private static kind({ at }: PackThing): string { return at ? 'Spell' : ''; }
   private static body({ cells, things }: PackTold): HTMLElement {
     return this.made('section', { class: 'pack-body', 'aria-label': 'Worn' }, cells.map(({ cell, slot, label, thing }) => {
       const of = thing ? things[thing] : undefined;
@@ -40,16 +42,21 @@ export class PackDrawn {
     return this.made('section', { class: 'pack-kept', 'aria-label': 'In the pack' }, [...pack.map(id => {
       const of = things[id]!;
       return this.made('button', { type: 'button', class: 'pack-tile', 'data-thing': id, 'data-nav': '',
-        ...of.not && { 'data-not': '' } }, [this.made('span', { class: 'plate' }, [this.picture(of)]),
+        ...of.not && { 'data-not': '' } }, [this.made('span', { class: 'plate' }, [this.picture(of) ?? this.made('em', {}, [PackDrawn.kind(of)])]),
         this.made('span', { class: 'n' }, [of.name])]);
     }), ...empty]);
   }
-  private static spells({ spells }: PackTold): HTMLElement {
-    return this.made('section', { class: 'pack-spells', 'aria-label': 'Spells' }, spells.map(({ name, does, signature }) =>
-      this.made('div', { class: 'pack-spell', ...!name && { 'data-empty': '' } }, [
-        this.made('b', {}, [name ?? 'No spell']), this.made('span', {}, [does ?? '']),
-        this.made('small', {}, [signature ? 'Signature' : '']),
-        this.made('i', { class: 'socket', role: 'img', 'aria-label': 'A place for a charm, empty' })])));
+  // A spell's slot is two places: the whole of it for the spell, and the socket at its corner for the charm.
+  private static spells({ spells, things }: PackTold): HTMLElement {
+    return this.made('section', { class: 'pack-spells', 'aria-label': 'Spells' }, spells.map(of => {
+      const { cell, socket, name, does, thing, charm, signature } = of, set = charm ? things[charm] : undefined;
+      return this.made('div', { class: 'pack-spell', ...!name && { 'data-empty': '' } }, [
+        this.made('button', { type: 'button', class: 'pack-stands', 'data-cell': cell, 'data-thing': thing, 'data-nav': '' }, [
+          this.made('b', {}, [name ?? 'No spell']), signature && this.made('small', {}, ['Signature']),
+          this.made('span', {}, [does])]),
+        this.made('button', { type: 'button', class: 'pack-socket', 'data-cell': socket, 'data-thing': charm, 'data-nav': '',
+          'aria-label': `The socket of ${name ?? 'an empty slot'}: ${set?.name ?? 'no charm'}` }, [set && this.picture(set)])]);
+    }));
   }
   // What is said of a thing: what it is and does, and what a press of it again would do, or why it does nothing.
   // changes: the numbers as they would be, said here too where the page is too narrow to have both in sight.

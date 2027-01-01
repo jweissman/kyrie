@@ -3240,7 +3240,7 @@
     "test/figure-cloak.test.ts": 2300,
     "test/hall-hand.test.ts": 900,
     "test/hall-browser.test.ts": 340,
-    "test/hall-pack.test.ts": 1700,
+    "test/hall-pack.test.ts": 2400,
     "test/pack-browser.test.ts": 340,
     "test/hall-run.test.ts": 4200,
     "test/hall-self.test.ts": 1100,
@@ -3266,6 +3266,7 @@
     "test/kings-kitchens.test.ts": 6000,
     "test/fight-goes-on.test.ts": 300,
     "test/hall-darts.test.ts": 300,
-    "test/hall-signature.test.ts": 1300
+    "test/hall-signature.test.ts": 1300,
+    "test/shots.test.ts": 1500
   }
 }

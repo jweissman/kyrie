@@ -88,6 +88,15 @@ export class Positions {
     }
     return standing.filter(f => struck.has(f.id));
   }
+  // Who stands behind one that a shot strikes, as it goes on from its source: the first of their side in each place
+  // beyond theirs.
+  static behind(actor: Fighter, struck: Fighter, fighters: readonly Fighter[]): Fighter[] {
+    const from = this.line.indexOf(this.zone(actor, fighters)), at = this.line.indexOf(this.zone(struck, fighters));
+    const step = Math.sign(at - from) || (actor.team === 'fighters' ? 1 : -1);
+    const beyond = step > 0 ? this.line.slice(at + 1) : this.line.slice(0, at).toReversed();
+    return beyond.flatMap(zone => fighters.find(f => f.hp > 0 && f.team === struck.team
+      && this.zone(f, fighters) === zone && Targeting.reaches(actor, f)) ?? []);
+  }
   // A protective cloud can cover an allied rank. Aim a line at each visible foe (its course depends on whom it is
   // aimed at); any other area at each place a foe it can see stands in, by the first foe there; anything else at its
   // user.
