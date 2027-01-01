@@ -117,8 +117,9 @@ export class MenuTree {
     return armed ? { ...asked, armed, ...asked.told ? { told: SceneTold.asking(asked.told, armed) } : {} } : asked;
   }
   // The way on from a talk, in the words its row has at the place, on one line.
-  private static onward(frame: Told, kept: MenuNode | undefined, who: string): Onward | undefined {
-    const menu = kept ?? this.kept(frame), on = TalkOnward.of(frame, menu, who);
+  private static onward(frame: Told, { kept, campaign }: { kept?: MenuNode | undefined;
+    campaign?: CampaignView | undefined }, who: string): Onward | undefined {
+    const menu = kept ?? this.kept(frame), on = TalkOnward.of(frame, menu, who, campaign);
     if (!on) { return undefined; }
     const { rows, depths } = RowDepths.placed(frame, on.place, this.opened(menu, []));
     const row = rows.find(r => r.id === on.row)!, depth = depths?.[row.id];
@@ -135,7 +136,7 @@ export class MenuTree {
     Question {
     if (focus.kind === 'opening') { return { focus, opening: OpeningQuestion.of(focus) }; }
     const asked = TalkQuestion.of(frame, focus, { conversation, campaign,
-      onward: this.onward.bind(this, frame, menu) });
+      onward: this.onward.bind(this, frame, { kept: menu, campaign }) });
     // Each row with its three depths (OR-2223: RowDepths), for every client alike; at the place, what a speaker still
     // owes (OR-2103) asked after the four.
     if (asked.focus.kind !== 'place') { return asked.talk ? { ...asked, talk: RowDepths.talked(asked.talk, frame) } : asked; }

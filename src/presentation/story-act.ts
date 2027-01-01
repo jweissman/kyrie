@@ -2,6 +2,7 @@ import type { Operator } from 'kyr-lang';
 import { Anew } from './anew';
 import { AimAdvances } from './aim-advances';
 import { HeldActs, type Herein } from './held-acts';
+import { Knowing } from './knowing';
 import type { PlayerFrame } from './player-frame';
 import { Undertakings } from './undertakings';
 
@@ -21,13 +22,17 @@ export class StoryAct {
       const { lead } = this.here(frame, id);
       if (lead) { return { aim: id, lead }; }
     }
+    for (const { id } of aims) {
+      const asks = this.asks(frame, id);
+      if (asks) { return { aim: id, lead: asks }; }
+    }
     return undefined;
   }
   // The aims there is a row to take up for: none whose row would bid the company see about the place it stands in, nor
   // one of a story here that has its acts here already, which are the page's own, to be chosen among.
   static others<A extends AnAim>(frame: PlayerFrame, at: Herein, aims: readonly A[]): A[] {
     return aims.filter(a => a.followed || !(HeldActs.herein(at, a)
-      || (a.near === 'here' && this.here(frame, a.id).acts > 0)));
+      || (a.near === 'here' && this.here(frame, a.id).acts > 0) || !!this.asks(frame, a.id)));
   }
   // How many acts here would further it, and the one that leads: its next step, where no end of the story is offered
   // beside it; of the ends, which are the player's to choose among (OR-11112), the only one, or the one that has come
@@ -41,6 +46,13 @@ export class StoryAct {
     const only = ends.length ? ends.length === 1 && !steps.length : true;
     const lead = come.length === 1 ? come[0] : only ? ends[0] ?? steps[0] : undefined;
     return { ...lead ? { lead: lead.choice.id } : {}, acts: steps.length + ends.length };
+  }
+  // The talk with whoever an aim leads to, where they have a question to put: they put it as they are spoken to, and no
+  // row of its own says so ("Hear what Marian Brook has to ask", OR-14234).
+  private static asks({ campaign, rows }: PlayerFrame, id: string): string | undefined {
+    const { toward = [] } = Undertakings.held(campaign).find(o => o.id === id) ?? {};
+    return rows.find(({ action: { schema, bindings: { person } = {} } }) => schema === 'talk_to' && !!person
+      && toward.includes(person) && Knowing.greeted(campaign, person))?.choice.id;
   }
   // Whether it takes the company off somewhere: it is set out on as a way is (HeldWay), and is nothing to do here.
   private static goes({ success }: Operator): boolean {

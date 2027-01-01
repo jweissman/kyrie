@@ -93,6 +93,20 @@ describe('somebody who came after the company', () => {
     await t.play('Sit down by', 'a light, and go on', 'ledge', 'vault', 'Light a torch');
     expect([dead(t), t.journey.seen().includes('The lantern by him has burned dry')]).toEqual([true, true]);
   });
+  // Marian Brook had put the hammer down with something to ask, and it was never put (OR-14234): her talk of him over,
+  // she is there to be talked to, and asks it.
+  it('leaves whoever kept his supper to ask what else they had to, with the row for it first', async () => {
+    const t = await GraveTable.start(`${stage}
+      Stage k "the word" of unkept-word at v_smithy { home bound to v_smithy. green bound to v_green. far bound to v_crypt.
+        out bound to v_crypt_bones. giver bound to v_smith. owed bound to v_innkeeper. hearer bound to v_priest.
+        word bound to v_word. answered bound to v_answered. }`, { more: `Entity v_answered: fact "A light was answered.".
+      Topic spare with v_smith "Ask about iron" when true { Says "'Dear,' says Nan Pell.". }` });
+    await t.play(...GraveTable.down, 'Sit down by', 'Carry', 'church', 'To the green', ...asked, 'Say that he went down to see');
+    expect(t.screen.aims?.map(a => a.text)).toEqual(['Hear what Nan Pell has to ask.']);
+    expect(GraveTable.rows(t)[0]).toBe('Talk to Nan Pell');
+    await t.play('Talk to Nan Pell');
+    expect(t.journey.latest).toContain('Will you set it down there for me?');
+  });
   it('gone by, dies alone; and where nobody is told, whoever kept his supper goes down and finds him', async () => {
     const t = await down();
     await t.play('ledge');

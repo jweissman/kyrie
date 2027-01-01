@@ -17,12 +17,16 @@ import { RowLit } from './row-lit';
 // for: the talk is then left for the place's own rows alone (TalkQuestion.away). None, too, where that row is with
 // somebody else: among what is said to one person it had read as one more thing to say, and the next page was another's
 // (the owner, 29 December: "I can select an option and suddenly I'm talking to someone else"; OR-13617). They are met
-// on the place's page, a press of the × away.
+// on the place's page, a press of the × away. And where whoever it was with has kept back a question of their own (one
+// breath holds one turn: OR-14094), it is to talk to them, which has them put it (OR-14234).
 export interface Onward { row: Choice; leaves: Leaf[] }
 export class TalkOnward {
-  static of(frame: Pick<Frame, 'screen' | 'leaf'>, menu: MenuNode, who: string): { place: PlaceAsked; row: string } | undefined {
+  static of(frame: Pick<Frame, 'screen' | 'leaf'>, menu: MenuNode, who: string,
+    campaign?: CampaignView): { place: PlaceAsked; row: string } | undefined {
     const place = PlaceQuestion.of({ ...frame, menu }, 0);
     if (!place) { return undefined; }
+    const asks = campaign && Knowing.greeted(campaign, who) && place.rows.find(r => r.command === `talk_to(${who})`);
+    if (asks) { return { place, row: asks.id }; }
     const theirs = new Set(Attending.all(menu.scene.subjects.find(s => s.id === who)?.choices ?? [])
       .flatMap(c => [c.id, ...c.command ? [c.command] : []]));
     const rows = place.rows.filter(r => !!r.command && (!/^(?:view|focus:(?!talk:))/.test(r.command)

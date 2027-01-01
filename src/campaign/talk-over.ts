@@ -1,8 +1,9 @@
-import { LineIndex, type Change, ModuleWriter, ObservationText, type Operator, type World } from 'kyr-lang';
+import { LineIndex, type Change, ModuleWriter, ObservationText, type Operator, PutQuestions, type World } from 'kyr-lang';
 import type { CampaignEvent } from '../record/command-event';
 import { Services } from '../record/services';
 import { AwaitedWord } from './awaited-word';
 import type { Campaign } from './campaign';
+import { OneStory } from './one-story';
 
 type Said = NonNullable<CampaignEvent['perceptions']>;
 // Whose talk an act was the end of, by no leave taken of them, and what the company was told as it went.
@@ -24,12 +25,14 @@ export class TalkOver {
   // for the talk's own end is out of their reach (OR-13285: a storekeeper's had been heard by taking leave alone).
   static let(campaign: Campaign, action: Operator, { before, broken }: { before: World; broken: boolean }): Parting {
     const { world, playerActor: player } = campaign;
-    if (!player || broken || action.resolve?.name === 'combat' || !before.relates('addressed')) {
+    if (!player || broken || action.resolve?.name === 'combat' || !world.relates('addressed')) {
       return { over: [], said: [] };
     }
     const was = before.relatedTo('addressed', player).map(a => a.args[0]!);
     const held = new Set(world.relatedTo('addressed', player).map(a => a.args[0]!));
-    const along = this.along(world, action, player), over = [...new Set([...was, ...along])]
+    const along = this.along(world, action, player);
+    const begun = [...held].filter(who => this.theirs(action, who) && this.keeps(world, who, player));
+    const over = [...new Set([...was, ...along, ...begun])]
       .filter(who => !(action.schema === 'take_leave' && this.theirs(action, who)) && (!held.has(who) && !along.includes(who)
         || !this.goesOn(campaign, action, { who, player })));
     const ended = over.filter(who => held.has(who)).map(who => this.ended(who, player));
@@ -67,10 +70,19 @@ export class TalkOver {
   private static goesOn(campaign: Campaign, action: Operator, { who, player }: { who: string; player: string }):
     boolean {
     const { world, history } = campaign;
-    if (!this.theirs(action, who)) { return false; }
+    if (!this.theirs(action, who) || this.keeps(world, who, player)) { return false; }
     if (this.waits(world, action, { who, player, had: history })) { return true; }
     const only = new Set(campaign.module.actions.filter(a => this.within(a, who)).map(a => a.id));
     return this.more(campaign.operators.legalOf(world, player, only), action, { who, had: history });
+  }
+  // Whether they have kept back a question of their own, for one breath holds one turn (OneStory.second): their talk is
+  // over, whatever else could be had of them, so that they are there to be talked to and put it then. Left open for a
+  // counter they keep, a smith's talk had been turned from with no act, and nothing on her page or behind it would have
+  // her ask: the aim to hear her had no row (OR-14234).
+  private static keeps(world: World, who: string, player: string): boolean {
+    const site = world.one('at', player) ?? '';
+    return !!PutQuestions.by(world.module.rules).get(who)?.some(r => world.test(r.when, { '?c': player, '?s': site }))
+      && !OneStory.owed(world, who, { actor: player, site });
   }
   // Whether an act of theirs keeps the talk open whatever is left to say: turned to, or asked again what they had said
   // before (had: the commands before it), for whoever comes back to them has a reason to; or they wait on an answer.
