@@ -1,4 +1,4 @@
-import { Tactics } from '../tactics';
+import { SparedUses } from '../spared-uses';
 import type { Campaign } from '../campaign/campaign';
 import type { CampaignEvent } from '../record';
 import type { Battle } from '../battle';
@@ -30,7 +30,7 @@ export interface Carrying {
 // where it goes); and anything else as an act of the scene, which crosses into no other hex.
 export class CommandCarrier {
   static auto(this: void, battle: Battle): Promise<Command> {
-    return Promise.resolve(Tactics.choose(battle.state, battle.plain(battle.legalCommands())));
+    return Promise.resolve(SparedUses.turn(battle));
   }
   static async carried(s: Carrying, given: Given, controller: CombatController): Promise<CampaignEvent> {
     const { key: command, movement = 'local' } = given;

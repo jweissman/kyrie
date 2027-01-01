@@ -3,6 +3,7 @@ import type { Battle } from './battle';
 import { CarriedUses } from './carried-uses';
 import { Content } from './content';
 import type { Command, Fighter } from './model';
+import { Tactics } from './tactics';
 
 // What a turn fought for the company leaves to the player's own call (OR-14105). "Company, strike" had the player's own
 // character spend The Bride's Due on a bat: a power had once a day, which wounded them and tore their armour, and which
@@ -33,6 +34,12 @@ export class SparedUses {
   static by({ view, company, rehearsed }: Pick<Battle, 'view' | 'company' | 'rehearsed'>, legal: readonly Command[]):
     readonly Command[] {
     return this.of(legal, view.combatants, company ? company.direct : !rehearsed);
+  }
+  // A turn nobody chose for: the one answer of every client, the page's, the terminal's and the runner's, so that the
+  // same fight left to itself comes to the same world (DR-005). The terminal's own had gone on spending a once-a-day
+  // second wind, which the page's spared (test/client-parity-fight).
+  static turn(battle: Battle): Command {
+    return Tactics.choose(battle.view, this.by(battle, battle.legalCommands()));
   }
   // What a move costs whoever makes it by a row of their own, by what it is; nothing carried, nor what costs nothing.
   static spends(actor: Fighter, id: string): 'spells' | 'powers' | undefined {
