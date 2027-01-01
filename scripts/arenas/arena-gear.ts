@@ -1,3 +1,4 @@
+import '../../src/boot/preload';
 import { join, resolve } from 'node:path';
 import { ItemCatalog } from '../../src/item-catalog';
 

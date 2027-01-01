@@ -22,7 +22,7 @@ export class ArenaThings {
   static of({ name, kind, at, turn, foot, high, of, weight }: Loose): Thing {
     const { hard, each, thick } = stuffs[of] ?? stuffs.wood!;
     const across = typeof foot === 'number' ? [foot * 2, foot * 2] as const : foot, now = turn * Math.PI / 8;
-    const hp = Math.max(1, Math.round(each * thick)), size = Math.max(...across);
+    const hp = Math.max(1, Math.round(each * thick)), size = Math.max(across[0], across[1]);
     return { ...this.made(name, kind, at), turn: now, before: now, high, ...this.rounds(across), foot: across,
       weight, hp, left: hp, hard, ac: size > 2 ? 5 : size > 0.5 ? 6 : 7 };
   }
@@ -42,7 +42,7 @@ export class ArenaThings {
   // The pieces a thing comes to, where it stood and going as it went.
   static pieces(of: Thing, pieces: readonly Piece[]): Thing[] {
     return pieces.map(({ lies, high, weight }, i) => ({ ...this.made(`${of.name}/${i}`, of.kind, of.at), piece: i,
-      turn: of.turn, before: of.turn, high, rounds: [[0, 0]], round: Math.max(0.05, Math.min(...lies) / 2),
+      turn: of.turn, before: of.turn, high, rounds: [[0, 0]], round: Math.max(0.05, Math.min(lies[0], lies[1]) / 2),
       foot: lies, weight, hp: 0, left: 0, hard: 0, ac: 5, awake: true, going: [...of.going], moved: true }));
   }
   // Where its circles are now.

@@ -1,4 +1,5 @@
 import type { Box, Point } from './effect-types';
+import { Spans } from './spans';
 
 // Something that stands: its foot upon the floor, going round; how high it is; and its outline as it is drawn, foot and
 // top together. All in squares.
@@ -16,11 +17,11 @@ export class Blocks {
   // the same again so much higher up the picture as it is high.
   static of(pointed: readonly Pointed[]): Blocks {
     return new Blocks(pointed.filter(p => p.what === 'pier' || (p.high ?? 0) >= Blocks.least).flatMap(p => {
-      const ys = p.outline.map(q => q[1]!), high = p.high ?? p.at[1]! - Math.min(...ys);
-      const middle = (Math.min(...ys) + Math.max(...ys)) / 2;
+      const ys = p.outline.map(q => q[1]!), high = p.high ?? p.at[1]! - Spans.least(ys);
+      const middle = (Spans.least(ys) + Spans.most(ys)) / 2;
       const foot = p.outline.map(([x, y]) => [x!, y! < middle ? y! + high : y!] as const);
       const drawn = p.outline.map(([x, y]) => [x!, y!] as const);
-      return high >= Blocks.least ? [{ foot, high, box: Blocks.about(foot), drawn }] : [];
+      return high >= Blocks.least ? [{ foot, high, box: Spans.box(foot), drawn }] : [];
     }));
   }
   // The outlines, as they are drawn, of whatever stands at all within a box: a way about them on a canvas, by where
@@ -43,10 +44,6 @@ export class Blocks {
     [x, y, scale]: readonly [number, number, number]): void {
     for (const [i, [px, py]] of line.entries()) { on[i ? 'lineTo' : 'moveTo'](x + px * scale, y + py * scale); }
     on.closePath();
-  }
-  private static about(foot: readonly Point[]): Box {
-    const [xs, ys] = [foot.map(p => p[0]), foot.map(p => p[1])];
-    return [Math.min(...xs), Math.min(...ys), Math.max(...xs), Math.max(...ys)];
   }
   // How far one sees from a point, so many ways round it (from east, by south) and so far at the most.
   around([x, y]: Point, ways: number, far: number): Float32Array {

@@ -1,6 +1,7 @@
 import type { Block } from './blocks';
 import type { Box, Effect, Point } from './effect-types';
 import { Noise } from './noise';
+import { Spans } from './spans';
 
 // Still water, as an arena's sheet tells of it (scripts/arenas): its edge, on the floor; as much of it as the near side
 // of its rim does not hide, as it is drawn; and how deep it is, in squares. Its surface is level with the floor.
@@ -15,16 +16,13 @@ export class Pools {
   // How far from its edge it has its whole depth, in squares.
   private static readonly shelves = 0.6;
   constructor(readonly all: readonly Pool[]) {}
-  static box({ seen }: Pool): Box {
-    const [xs, ys] = [seen.map(p => p[0]), seen.map(p => p[1])];
-    return [Math.min(...xs), Math.min(...ys), Math.max(...xs), Math.max(...ys)];
-  }
+  static box({ seen }: Pool): Box { return Spans.box(seen); }
   // How far somebody at a place is down in the water, in squares: none on the floor, and the whole depth a step in.
   sunk(at: Point): number {
-    return Math.max(0, ...this.all.map(({ at: edge, deep }) => {
+    return Math.max(0, Spans.most(this.all.map(({ at: edge, deep }) => {
       const far = Pools.within(at, edge) ? Pools.far(at, edge) : 0, part = Math.min(1, far / Pools.shelves);
       return deep * part * part * (3 - 2 * part);
-    }));
+    })));
   }
   private static within([x, y]: Point, line: readonly Point[]): boolean {
     return line.filter(([ax, ay], i) => {
@@ -33,7 +31,7 @@ export class Pools {
     }).length % 2 === 1;
   }
   private static far([x, y]: Point, line: readonly Point[]): number {
-    return Math.min(...line.map(([ax, ay], i) => {
+    return Spans.least(line.map(([ax, ay], i) => {
       const [bx, by] = line[(i + 1) % line.length]!, [dx, dy] = [bx - ax, by - ay];
       const part = Math.max(0, Math.min(1, ((x - ax) * dx + (y - ay) * dy) / (dx * dx + dy * dy || 1)));
       return Math.hypot(ax + part * dx - x, ay + part * dy - y);

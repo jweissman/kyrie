@@ -49,7 +49,7 @@ export class ArenaStanding {
       if (!picture || !this.sees(at, size, 4)) { continue; }
       const { size: [wide, tall], foot, unit, file } = look, left = ArenaStanding.turned(turn, look) * wide;
       out.push({ key: file, picture, cut: [left, 0, wide, tall], shade: [left, tall, wide, tall], foot, unit, at,
-        up: t.up, wide: Math.max(...t.foot) / 2 });
+        up: t.up, wide: Math.max(t.foot[0], t.foot[1]) / 2 });
     }
     return out;
   }
