@@ -223,12 +223,12 @@ Module world_bonds "Standing with people, and what each of them values" {
   Rule week_is_out when byTheWeek(?r) and hiredUntil(?r) > 0 and not weekOut(?r) and watch(clock) >= hiredUntil(?r) { Assert weekOut(?r). }
   Query goesNow(who: group, c: group) means hiredUntil(who) > 0 and not onShare(who, c) and at(c, ?p) and settled(?p) and not threatened(c)
     and not asleep(c) and joinedAs(?m, who) and awake(?m).
-  Rule week_out when weekOut(?r) and travelsWith(?r, ?c) and goesNow(?r, ?c) and hiredAt(?r, ?h) and not at(?c, ?h)
+  Rule week_out when weekOut(?r) and travelsWith(?r, ?c) and company(?c) and goesNow(?r, ?c) and hiredAt(?r, ?h) and not at(?c, ?h)
     says "'That is the week,' says {?r}, and leaves the company. 'If you want me for another, I shall be at {?h}.'" {
     Retract travelsWith(?r, ?c). Retract asks(?r, ?c). Retract asksShare(?r, ?c). Assert partedFrom(?r, ?c).
     Set partedAt(?r) to watch(clock). Assert goesBack(?r). Assert willing(?r, ?c). If hire(?r) == 0, Set hire(?r) to 6.
   }
-  Rule week_out_here when weekOut(?r) and travelsWith(?r, ?c) and goesNow(?r, ?c)
+  Rule week_out_here when weekOut(?r) and travelsWith(?r, ?c) and company(?c) and goesNow(?r, ?c)
     says "'That is the week,' says {?r}, and leaves the company. 'If you want me for another, you have only to say.'" {
     Retract travelsWith(?r, ?c). Retract asks(?r, ?c). Retract asksShare(?r, ?c). Assert partedFrom(?r, ?c).
     Set partedAt(?r) to watch(clock). Assert goesBack(?r). Assert willing(?r, ?c). If hire(?r) == 0, Set hire(?r) to 6.
