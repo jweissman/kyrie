@@ -1,4 +1,5 @@
 import type { Point, Pointed } from 'kyr-cartographer';
+import { ArenaByHand } from './arena-by-hand';
 import { ArenaCanvas } from './arena-canvas';
 import { ArenaFigure } from './arena-figure';
 import { ArenaMarks } from './arena-marks';
@@ -17,6 +18,7 @@ export class ArenaPlain implements ArenaPainter {
   readonly outlines = true;
   readonly canvas = document.createElement('canvas');
   private readonly on = this.canvas.getContext('2d', { alpha: false })!;
+  private readonly hand = new ArenaByHand();
   private marks?: ArenaMarks;
   // What stands tall enough to hide somebody, and what each lies within, reckoned once for an arena.
   private tall: { thing: Pointed; within: Within }[] = [];
@@ -42,6 +44,7 @@ export class ArenaPlain implements ArenaPainter {
     for (const t of laid) { this.thing(frame, t, t.shade); }
     for (const r of rings) { if (!r.through) { marks.ring(r.at, points, r); } }
     if (swing) { marks.swept(swing.at, points, { facing: swing.facing, swing: swing.part }); }
+    this.hand.drawn(frame.who);
     for (const one of things) {
       if (!('draw' in one)) { this.lies(frame, one); continue; }
       this.figure(one, points, rings.find(r => r.through && r.at === one.at));
@@ -89,13 +92,13 @@ export class ArenaPlain implements ArenaPainter {
   // Somebody, and their ring if they have one, hidden by whatever tall thing stands between them and the eye, through
   // which the ring is seen faintly.
   private figure(one: Stood, points: number, ring?: Ring): void {
-    const { at, put, unit, draw, tall, wide } = one, { on } = this, marks = this.marks!;
+    const { at, put, unit, tall, wide } = one, { on } = this, marks = this.marks!;
     const before = this.before(at, [wide + 0.3, tall, wide + 0.4, 0.5]);
     on.save();
     for (const p of before) { marks.off(p, points); }
     if (ring) { ArenaFigure.shadow(on, put, unit); }
     if (ring) { marks.ring(at, points, { part: ring.part }); }
-    draw(on, put, unit);
+    this.hand.onto(on, one);
     on.restore();
     for (const p of ring ? before : []) {
       on.save();

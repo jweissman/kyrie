@@ -1866,6 +1866,16 @@ Feature: Dungeons and sites
       95th of a hundred; no frame in a hundred is late on a walk from end to end; with a hundred people and thirty bolts it is still
       under the whole; nothing is made or thrown away in a frame that a pause would come of; and the pictures are the same, or are
       shown side by side and chosen
+    Note: a hundred people who walk and thirty bolts, measured at both sizes on 1 January, on a quiet machine (load 1 to 2) and its own
+      browser and card, not the owner's: unmet. One frame to each refresh, the thread's middle is 2.5 to 3.0 ms and its 95th 3.5 to
+      13.5, over the 6.94 of a 144 Hz frame in most runs; the card's 95th is under .7. Painted four in a row, so that the processor
+      is never idle, the middle is 2.3 to 2.8 and the 95th 3.6 to 4.3, and later 2.4 to 3.7. Every part slows alike in the slow
+      frames, so it is likely the machine idling between them; that is not proved
+    Note: a walk with effects off and then X stood the page for .5 to 1.7 s, by what the browser had kept of each step's shapes. Up to
+      four figures are now drawn in the page's own memory (ArenaByHand), and it is some 25 ms. With five or more all are drawn as
+      before, and the stop is .1 to .3 s. So the way of drawing changes between four and five: at once to the crowd's, and back after
+      sixty frames with few, lest somebody at the edge of the view change it every frame. Shown in this machine's browser alone,
+      where the wait is in the channel by which Linux asks Windows for the card; the owner's may not have it
     Status: open (31 Dec)
     When: M22-gamma, Instruments, now; before a new effect is added
 
