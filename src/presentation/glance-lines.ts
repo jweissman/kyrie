@@ -350,15 +350,14 @@ export class GlanceLines {
     // what moves in Redkeep's bailey had been told in the same words from each of four places beside it (OR-13669).
     const sounds = this.sounds(at.kept, at.defs, first ? undefined : at.recall)
       .filter(l => !at.recall.toldToday(l.text, screen.elapsed));
-    if (sounds.length) { return { id: sounds[0]!.id, sounds: true,
-      text: HeardAlike.joined(sounds, at.defs).map(l => this.curl(l.text)).join(' ') }; }
-    const stake = people.find(p => p.stake && p.says?.some(fresh));
-    if (stake) { return { text: this.curl(stake.says!.find(fresh)!), subject: stake.id }; }
+    const heard = sounds.length ? { id: sounds[0]!.id, sounds: true as const,
+      text: HeardAlike.joined(sounds, at.defs).map(l => this.curl(l.text)).join(' ') } : undefined;
+    const spoken = this.spoken(people, at, fresh);
+    if (heard) { return spoken ? this.saidAndHeard(spoken, heard) : heard; }
+    if (spoken && !spoken.id) { return spoken; }
     const busy = first ? people.find(p => p.kind === 'person' && p.activity) : undefined;
     if (busy) { return { text: this.curl(`${busy.name.split(', ')[0]} is ${busy.activity}.`), subject: busy.id }; }
-    const theirs = at.kept.map(l => ({ l, who: this.whose(this.def(at.defs, l.id), l.id, at.present) }))
-      .find(x => x.who && !at.own.includes(x.l) && fresh(x.l.text));
-    if (theirs) { return { id: theirs.l.id, text: this.curl(theirs.l.text), subject: theirs.who! }; }
+    if (spoken) { return spoken; }
     const asked = people.find(p => p.asked && p.says?.some(fresh));
     if (asked) { return { text: this.curl(asked.says!.find(fresh)!), subject: asked.id }; }
     if (!first) { return undefined; }
@@ -366,6 +365,23 @@ export class GlanceLines {
     if (passing) { return { id: passing.id, text: this.curl(FictionalTime.prose(passing.text)) }; }
     const animal = people.find(p => p.kind === 'animal' && p.says?.length);
     return animal ? { text: this.curl(animal.says![0]!), subject: animal.id } : undefined;
+  }
+  // What somebody here says to the company or does before it: whoever it has a stake in, and then a line that is
+  // someone's.
+  private static spoken(people: TargetRow[], at: { defs: Map<string, Observation>; present: Set<string>; kept: Line[];
+    own: Line[] }, fresh: (text: string) => boolean): Glance['life'] {
+    const stake = people.find(p => p.stake && p.says?.some(fresh));
+    if (stake) { return { text: this.curl(stake.says!.find(fresh)!), subject: stake.id }; }
+    const theirs = at.kept.map(l => ({ l, who: this.whose(this.def(at.defs, l.id), l.id, at.present) }))
+      .find(x => x.who && !at.own.includes(x.l) && fresh(x.l.text));
+    return theirs && { id: theirs.l.id, text: this.curl(theirs.l.text), subject: theirs.who! };
+  }
+  // A sound never puts out what somebody here says: theirs is told, and the sound after it where theirs is one
+  // sentence; else it waits for a look, its way's row marked by it all the same. Feet in the old drain had been told
+  // in the place of the child at the corn-store, who was about to go down the hole (OR-14271).
+  private static saidAndHeard(spoken: NonNullable<Glance['life']>, heard: NonNullable<Glance['life']>): Glance['life'] {
+    return SceneBudget.count(spoken.text) > 1 ? spoken
+      : { ...spoken, sounds: true, text: `${spoken.text} ${heard.text}` };
   }
   // What is heard here, and come back to (recall), of it what was not heard before.
   private static sounds(kept: Line[], defs: Map<string, Observation>, recall?: CompanyRecall): Line[] {

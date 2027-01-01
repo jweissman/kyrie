@@ -37,4 +37,19 @@ describe('what is heard from the next rooms', () => {
     expect(lines).toContain('Something is moving in the ossuary. It stops when you stop.');
     expect(lines).toContain('From the embalmers’ room comes the sound of a large body moving');
   });
+  // Nor does a sound put out what somebody here does before the company: feet in the old drain had been told in the
+  // place of the child at the corn-store, who was about to go down the hole (OR-14271). Its ways are marked still.
+  it('is told after whoever is here, and where theirs is long waits for a look', async () => {
+    const child = (line: string) => world.replace('  Company party',
+      `  Person child "the child" at gallery { Role "a child of ten". Peaceable. }
+  Observe wary at gallery when at(child, gallery) "${line}".\n  Company party`);
+    const told = async (line: string) => (await Tiny.start(child(line), { horizon: ['inhabitants', 'canon'],
+      party: [{ name: 'Devlin', raceId: 'human', classId: 'warrior' }] })).glance;
+    const long = await told('The child holds up a stone. She will run if you come a step nearer.');
+    expect(long.life!.text).toBe('The child holds up a stone. She will run if you come a step nearer.');
+    const short = (await told('The child holds up a stone.')).life!.text;
+    expect(short).toStartWith('The child holds up a stone. ');
+    expect(short).toContain('From the embalmers’ room comes the sound of a large body moving');
+    expect(long.acts.some(a => a.marks.some(m => m.kind === 'heard'))).toBe(true);
+  });
 });
