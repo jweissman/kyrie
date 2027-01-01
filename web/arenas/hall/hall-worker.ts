@@ -1,5 +1,6 @@
 /// <reference lib="webworker" />
 import { Kyrie } from '../../../src/Kyrie';
+import { PackTelling, type PackAsked } from '../../../src/presentation/pack-told';
 import { HallRun } from '../../../src/survival/hall-run';
 import { WorkerAbilities } from '../../engine/worker-abilities';
 import { HallRats } from './hall-rats';
@@ -11,6 +12,7 @@ import type { Said, Told } from './hall-told';
 class HallWorker {
   private static readonly scope = self as unknown as DedicatedWorkerGlobalScope;
   private static run?: HallRun;
+  private static telling?: PackTelling;
   // The hall, and its ground, kept for the next run there.
   private static floor: Floor = HallRoom.room();
   private static ground = HallRoom.ground(HallWorker.floor);
@@ -22,8 +24,15 @@ class HallWorker {
     if ('key' in data) { HallWorker.open(data.key, data.floor); return; }
     const { run } = HallWorker;
     if (!run) { return; }
+    if ('pack' in data) { HallWorker.packed(run, data.pack); return; }
     const receipts = data.trod.flatMap(({ at, ...hand }) => run.on(at, hand)), rats = HallWorker.rats(run);
     HallWorker.say({ receipts, you: run.standing, rats }, [rats.buffer]);
+  }
+  // The things of whoever plays, by the game's own acts; and the fight has whatever that has changed.
+  private static packed(run: HallRun, asked: PackAsked | 'shown'): void {
+    const { telling } = this, not = asked === 'shown' ? undefined : telling!.does(asked);
+    run.dressed();
+    this.say({ pack: telling!.told, you: run.standing, ...not && { not } });
   }
   private static rats({ fight: { foes } }: HallRun): Float32Array<ArrayBuffer> {
     return Float32Array.from(foes.flatMap(foe => HallRats.telling(foe)));
@@ -37,6 +46,7 @@ class HallWorker {
       for (let i = 0; i < 120; i++) { first.on(start, i === 60 ? { strikes: true, signs: [start[0], 0] } : {}); }
     }
     this.run = this.opened(key);
+    this.telling = new PackTelling(this.run.pack);
     this.say({ ready: this.run.standing });
   }
   static start(): void {
