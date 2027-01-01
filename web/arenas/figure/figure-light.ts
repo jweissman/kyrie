@@ -47,7 +47,7 @@ export class FigureLight {
   }
   // The shadow on the floor: where of a sheet there is any, its place at (left, top), so many points to a square.
   static shadow(solids: Solids, [wide, tall]: readonly [number, number], [left, top]: readonly [number, number],
-    unit: number): Uint8ClampedArray {
+    unit: number): Uint8ClampedArray<ArrayBuffer> {
     const dark = new Float32Array(wide * tall), { corners, faces, made } = solids, by = unit / 100;
     for (let n = 0; n < made; n++) {
       for (let k = 0; k < 3; k++) {
