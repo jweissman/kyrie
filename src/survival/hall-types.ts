@@ -21,8 +21,9 @@ export interface Hall { start: Place; doors: readonly Place[]; indoors?: true }
 // something has a hold on it; quick: how many times that it goes, as it darts. kind: of a foe; great: a dire rat.
 // flung: how far it is thrown in the next tick. to: where one that has a mind of its own would go, or stays: all others
 // come after whoever plays.
-export type FoeKind = 'rat' | 'slinger' | 'trapper' | 'archer' | 'ogre' | 'goblin' | 'wolf' | 'zombie' | 'gnoll';
-export type Missile = 'stone' | 'arrow';
+export type FoeKind = 'rat' | 'slinger' | 'trapper' | 'archer' | 'ogre' | 'goblin' | 'wolf' | 'zombie' | 'gnoll'
+  | 'adept';
+export type Missile = 'stone' | 'arrow' | 'spell';
 export interface Body { fighter: Fighter; at: Place; round: number; pace: number; lane?: Place;
   wards?: number; reach?: number; slow?: number; quick?: number; kind?: FoeKind; great?: true; flung?: Place;
   to?: Place | 'stays' }
@@ -46,7 +47,8 @@ export interface Rolling { id: number; at: Place }
 // One who looks like whoever plays: a likeness that runs and draws foes off, or a double that casts.
 export interface Likeness { id: string; as: 'likeness' | 'double'; at: Place }
 // A spell that stands in a slot (HallSlots), by its name in the rules; the missile stands in the first.
-export type SpellId = 'magic_missile' | 'burning_hands' | 'force_shield' | 'flaming_sphere' | 'web' | 'fireball';
+export type SpellId = 'magic_missile' | 'burning_hands' | 'force_shield' | 'flaming_sphere' | 'web' | 'fireball'
+  | 'invulnerability';
 // What a level is a choice of: one of these spells; or, of a charm, which of these slots it goes to: on the spell that
 // stands there, for good, or alone where none does.
 export interface Offered { spells: readonly SpellId[]; charm?: CharmName;
@@ -65,22 +67,23 @@ export interface Bolt { id: number; ability: string; to?: string; toward?: Place
 // What happened in a tick, for whoever draws it. touches: a spell that stands in a slot has come to somebody, and what
 // the rules say next is of that. fans: flames the way one goes. spins and frays: a web is laid, and is gone. gathers,
 // hurls, bursts: a ball of fire is gathered in the hand, is thrown, for so many seconds, and has come down. whirls,
-// draws, throws, breaks: a sling or a bow, and its stone or its arrow (what), which comes down so far off, if nothing
-// stops it, and is then in the floor, in what it met, or in whoever it harmed. raises, smites: a club is up, and has
-// come down. signs: the signature let go. passes: a bolt has come to somebody, and goes on. ends: by a blow or a
-// wound, and whose, and how many stood about them. rules: what the rules say of it, as in any fight of the game. from:
-// of whom a bolt has gone on, or leapt. learns: a spell. charmed: a charm has gone to a slot, and on the spell there.
-// turned: a pane of force has taken a blow from a place; way: where it stands, as an angle; covers: how far to either
-// side of that; until: the tick at which it is gone. returns: the blow goes back to whoever struck it, and falls on
-// them. shatters: a pane is broken by a blow too heavy for it, which it has taken. gives: as it goes, all that it took
-// goes out at once, all round and so far, so many blows of them. steps, joins: a likeness steps out of whoever plays
-// as an image of theirs is struck, and comes home as one. shared: a blow has told on another too, who is not whoever
-// plays. lies, finds: a thing of the catalogue (of) is left, and what it is worth in gold; and is picked up. ebbs: the
-// flames that were to be held for so long are let go now. crouches: a rat is about to spring, or to bite. catches,
-// quenched: a foe has begun to burn, and of whom it caught it, if not of a spell; and burns no more, or is down.
-// harms: a blow has told on somebody (HallHarms): whose, with what, which way, a length of one, and nowhere for a
-// wound; how many points it took, of how many they had, and at the most have; whether they fell by it; and the bolt
-// that brought it.
+// draws, throws, breaks: a sling, a bow or a staff, and its stone, its arrow or its spell (what, ability), which comes
+// down so far off, if nothing stops it, and is then in the floor, in what it met, or in whoever it harmed. globes: a
+// globe stands about whoever plays, so far off them, until a tick; dies: a spell has come to it at a place, from
+// another, and is no more. raises, smites: a club is up, and has come down. signs: the signature let go. passes: a
+// bolt has come to somebody, and goes on. ends: by a blow or a wound, and whose, and how many stood about them. rules:
+// what the rules say of it, as in any fight of the game. from: of whom a bolt has gone on, or leapt. learns: a spell.
+// charmed: a charm has gone to a slot, and on the spell there. turned: a pane of force has taken a blow from a place;
+// way: where it stands, as an angle; covers: how far to either side of that; until: the tick at which it is gone.
+// returns: the blow goes back to whoever struck it, and falls on them. shatters: a pane is broken by a blow too heavy
+// for it, which it has taken. gives: as it goes, all that it took goes out at once, all round and so far, so many
+// blows of them. steps, joins: a likeness steps out of whoever plays as an image of theirs is struck, and comes home
+// as one. shared: a blow has told on another too, who is not whoever plays. lies, finds: a thing of the catalogue (of)
+// is left, and what it is worth in gold; and is picked up. ebbs: the flames that were to be held for so long are let
+// go now. crouches: a rat is about to spring, or to bite. catches, quenched: a foe has begun to burn, and of whom it
+// caught it, if not of a spell; and burns no more, or is down. harms: a blow has told on somebody (HallHarms): whose,
+// with what, which way, a length of one, and nowhere for a wound; how many points it took, of how many they had, and
+// at the most have; whether they fell by it; and the bolt that brought it.
 export type Happening =
   | { kind: 'looses'; bolt: number; ability: string; by: string; to?: string; toward?: Place; at: Place;
     from?: string }
@@ -103,7 +106,10 @@ export type Happening =
   | { kind: 'quenched'; who: string }
   | { kind: 'whirls'; who: string }
   | { kind: 'draws'; who: string }
-  | { kind: 'throws'; stone: number; who: string; at: Place; way: Place; what: Missile; far: number }
+  | { kind: 'throws'; stone: number; who: string; at: Place; way: Place; what: Missile; far: number;
+    ability?: string }
+  | { kind: 'globes'; far: number; until: number }
+  | { kind: 'dies'; stone: number; ability: string; from: Place; at: Place }
   | { kind: 'breaks'; stone: number; at: Place; in: 'floor' | 'wall' | 'body' }
   | { kind: 'raises'; who: string; at: Place; wide: number }
   | { kind: 'smites'; who: string; at: Place }

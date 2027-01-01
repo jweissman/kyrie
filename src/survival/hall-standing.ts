@@ -19,10 +19,14 @@ export interface Around { ground: Ground; player: Body; way(): Place; back(): Pl
 // ends: it stands there no more. again: it goes off now, however lately it did.
 export interface Stands { readonly ability: string; pace?: number; on(tick: number): void;
   burns?(at: Place, far: number): void; ends?(): void; again?(tick: number): void }
+// A spell that goes from one place to another in a tick, and where whoever cast it stands.
+export interface Passing { ability: string; by: Place; from: Place; to: Place }
 // What a foe with a mind of its own asks of the fight; and such a mind, which says by the body where each would go
 // (Body.to), and does the rest by itself. strikes: a blow that has met somebody, for the rules to settle,
-// and whether it did harm. sees: how far
+// and whether it did harm. casts: the same of a spell of theirs, by its name in the rules; stops: where such a spell
+// dies on its way, if anything stops it. sees: how far
 // whoever plays sees, across and down.
 export interface Nerves { ground: Ground; player: Body; say(what: Happening): void;
-  strikes(by: Body, on: Body): boolean; sees(): Place }
+  strikes(by: Body, on: Body): boolean; casts(by: Body, ability: string): boolean;
+  stops(spell: Passing): Place | undefined; sees(): Place }
 export interface Mind { on(all: readonly Body[], tick: number): void }

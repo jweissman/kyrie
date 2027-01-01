@@ -34,6 +34,7 @@ export class HallCast {
   static readonly ogre = { round: 0.9, pace: 3.2 } as const;
   // Goblins keep up with nobody who runs, a wolf with anybody; the dead walk; and a gnoll comes on as a man does.
   static readonly goblin = { round: 0.32, pace: 4.9 } as const;
+  static readonly adept = { round: 0.32, pace: 4.4 } as const;
   static readonly wolf = { round: 0.36, pace: 5.8 } as const;
   static readonly zombie = { round: 0.38, pace: 2.2 } as const;
   static readonly gnoll = { round: 0.45, pace: 4.9 } as const;
@@ -59,10 +60,11 @@ export class HallCast {
     return { at, ...this[kind], kind, fighter: { ...fighter, id: `${kind}-${n}` } };
   }
   private static readonly books = { slinger: 'kobold_guard', trapper: 'kobold_guard', archer: 'goblin',
-    ogre: 'ogre_zombie', goblin: 'goblin', wolf: 'wolf', zombie: 'zombie', gnoll: 'gnoll_guard' } as const;
+    ogre: 'ogre_zombie', goblin: 'goblin', wolf: 'wolf', zombie: 'zombie', gnoll: 'gnoll_guard',
+    adept: 'goblin' } as const;
   private static readonly ones: Partial<Record<FoeKind, Fighter>> = {};
   private static shoots(one: Fighter, what?: Missile): Fighter {
-    if (!what) { return one; }
+    if (!what || what === 'spell') { return one; }
     const [id, name] = what === 'stone' ? ['sling/small', 'small sling'] : ['shortbow/small', 'small shortbow'];
     const { weapon } = ItemCatalog.canon.get(id);
     Object.assign(one.equipment!, { weapon: { id, name, ...weapon, attackBonus: 3 } });

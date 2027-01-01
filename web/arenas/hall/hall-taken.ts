@@ -19,6 +19,7 @@ export class HallTaken {
     rat: { large: 0.45, up: 0.16, round: 0.25 }, slinger: { large: 0.74, up: 0.62, round: 0.24 },
     trapper: { large: 0.74, up: 0.62, round: 0.24 }, archer: { large: 0.72, up: 0.62, round: 0.24 },
     goblin: { large: 0.72, up: 0.62, round: 0.24 }, wolf: { large: 0.8, up: 0.46, round: 0.36 },
+    adept: { large: 0.76, up: 0.64, round: 0.24 },
     zombie: { large: 1, up: 0.86, round: 0.3 }, gnoll: { large: 1.15, up: 0.98, round: 0.34 },
     ogre: { large: 1.95, up: 1.5, round: 0.62 } };
   static kind(who: string): FoeKind { return who.slice(0, who.lastIndexOf('-')) as FoeKind; }

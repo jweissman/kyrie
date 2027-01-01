@@ -6,6 +6,7 @@ import { ItemCatalog } from '../item-catalog';
 import { Advancement } from '../rules/advancement';
 import { Burden } from '../rules/burden';
 import { slotNames, type Charmed, type CharmName, type SlotName } from '../rules/charms';
+import type { Family } from '../rules/spell-family';
 import { HallCast } from './hall-cast';
 import { HallLessons } from './hall-lessons';
 import { HallNames } from './hall-names';
@@ -70,6 +71,9 @@ export class HallSelf {
   }
   private static slot(spell: SpellId): SlotName {
     const family = HallLessons.family(spell);
+    return HallLessons.all[spell].slot ?? HallSelf.of(family);
+  }
+  private static of(family: Family): SlotName {
     return family === 'ward' ? 'reaction' : family === 'servant' || family === 'change' ? 'aura' : 'area';
   }
   // The spell that stands in each slot; the signature is the missile's, all at once, and none stands there.

@@ -134,6 +134,8 @@
       "like": "kobold", "holds": "sling" },
     "trapper": {
       "like": "kobold", "holds": "bow" },
+    "adept": {"like": "goblin", "high": 76, "holds": "staff", "shield": null, "wears": "cloth",
+      "colours": {"hide": [112, 106, 68], "under": [104, 98, 62], "bare": [92, 84, 54], "wear": [74, 56, 104], "eye": [226, 190, 90]}},
     "archer": {
       "like": "goblin", "holds": "bow", "shield": null },
     "ape": {

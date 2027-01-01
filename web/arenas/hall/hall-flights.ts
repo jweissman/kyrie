@@ -2,16 +2,18 @@ import type { Point } from 'kyr-cartographer';
 import { HallShooters } from '../../../src/survival/hall-shooters';
 import type { FoeKind, Happening, Missile } from '../../../src/survival/hall-types';
 
+// What is shot and lies there afterwards: a spell does not, and is flown by HallHex.
+type Thing = Exclude<Missile, 'spell'>;
 type Breaks = Extract<Happening, { kind: 'breaks' }>;
 // A stone or an arrow in the air: where, which way it goes, how far it has come, and how far it goes if nothing stops
 // it; how far that is in a second; and where it ends, once the rules have said so. off: which way it goes from there,
 // turned aside by a shield.
-export interface Flying { by: string; what: Missile; at: Point; way: Point; gone: number; far: number; pace: number;
+export interface Flying { by: string; what: Thing; at: Point; way: Point; gone: number; far: number; pace: number;
   ends?: Breaks; off?: Point }
 // What has come down: where it is, over the floor and so high, and for how many milliseconds, which is less than
 // nothing until it is there. turned: of what is in whoever plays, which way it went, as they face: it goes about with
 // them.
-export interface Down { what: Missile; at: Point; way: Point; up: number; in: Breaks['in']; since: number;
+export interface Down { what: Thing; at: Point; way: Point; up: number; in: Breaks['in']; since: number;
   turned?: number }
 
 // What is shot from slings and bows, flown by the frame from what the rules say of each (OR-14280), on an arc, and left
@@ -28,7 +30,7 @@ export class HallFlights {
   private static readonly most = 48;
   clear(): void { this.all.clear(); this.down = []; }
   told(r: Happening, facing = 0): void {
-    if (r.kind === 'throws') {
+    if (r.kind === 'throws' && r.what !== 'spell') {
       const kind = r.who.split('-')[0] as FoeKind, { pace = 13 } = HallShooters.shoots(kind) ?? {};
       this.all.set(r.stone, { by: r.who, what: r.what, at: r.at, way: r.way, gone: 0, far: r.far, pace });
     }

@@ -16,6 +16,7 @@ export class HallBands {
       archer: { from: 100, every: 20, band: 2, most: 4 },
       wolf: { from: 135, every: 15, band: 5, most: 10, about: true },
       zombie: { from: 195, every: 30, band: 22, most: 30, about: true },
+      adept: { from: 225, every: 16, band: 2, most: 5 },
       gnoll: { from: 255, every: 10, band: 3, most: 9 },
     };
   // Those who come in at a tick, with so many of each kind here; each of a band by itself.
