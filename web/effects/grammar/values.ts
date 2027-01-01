@@ -37,7 +37,7 @@ export interface SubstanceLook { figure: string; colours: readonly [Rgb, Rgb, Rg
   strikes: Strike; solid?: true }
 export const substanceLooks: Readonly<Record<SubstanceName, SubstanceLook>> = {
   fire: { figure: 'tongues', colours: [[110, 18, 6], [214, 66, 14], [250, 146, 46], [255, 230, 166]], hides: 0.8,
-    flows: 1.5, rises: 0.6, wades: 0.45, light: [255, 150, 44], bright: 1.1, stays: 1.6, strikes: 'cinders' },
+    flows: 1.5, rises: 0.6, wades: 0.45, light: [255, 106, 14], bright: 1.1, stays: 1.6, strikes: 'cinders' },
   cold: { figure: 'shards', colours: [[44, 92, 146], [104, 168, 212], [180, 224, 242], [248, 254, 255]], hides: 0.8,
     flows: 0, rises: 0, wades: 0.25, light: [140, 200, 255], bright: 0.5, stays: 3, strikes: 'shards', solid: true },
   lightning: { figure: 'forks', colours: [[38, 62, 190], [92, 140, 255], [186, 214, 255], [255, 255, 255]], hides: 0.1,

@@ -13,6 +13,8 @@ import type { Hall, HallThings } from './hall-things';
 import { Mingled } from './mingled';
 import type { PoolPainter } from './pool-painter';
 import { PoolView } from './pool-view';
+import type { Piece } from './spells/piece';
+import { PiecePainter } from './spells/piece-painter';
 
 // What there is besides the frame: who draws things, the water and the flames; the flames in view; and the mist, drawn
 // small, where there is any.
@@ -26,7 +28,10 @@ export class HallStanding {
   // How far off a thing is for the card: what stands, by how far down the floor its foot is, from 0.8 to -0.8; and past
   // all of that whatever lies.
   static readonly deeps = { floor: 0.9, water: 0.85, marks: 0.82 } as const;
-  constructor(private readonly card: GlCard, private readonly marks: HallMarks, private readonly water: PoolPainter) {}
+  private readonly pieces: PiecePainter;
+  constructor(private readonly card: GlCard, private readonly marks: HallMarks, private readonly water: PoolPainter) {
+    this.pieces = new PiecePainter(card);
+  }
   get ground(): HallMarks['ground'] { return this.marks.ground; }
   draw(frame: Frame, hall: Hall, by: With): void {
     const { marks, card: { gl } } = this, { view, deep } = hall, { points } = frame, { deeps } = HallStanding;
@@ -40,6 +45,7 @@ export class HallStanding {
     marks.holes(frame.holes, view, deeps.floor);
     clock.at('things');
     by.things.things(lit, hall, deeps.floor);
+    if (frame.spells) { this.pieces.draw(frame.spells.under, view, () => deeps.marks); }
     clock.at('people');
     by.things.shadows(people, hall, deeps.floor);
     clock.at('water');
@@ -53,7 +59,8 @@ export class HallStanding {
     // A ring that is seen through whatever hides it is drawn again there, and there alone.
     const through = frame.rings.filter(r => r.through);
     marks.rings(through, view, { points, deep });
-    this.stood(hall, { loose, people }, by);
+    this.stood(hall, { loose, people }, by, frame.spells?.among);
+    if (frame.spells) { this.pieces.draw(frame.spells.over, view, deep); }
     clock.at('marks');
     gl.depthFunc(gl.GREATER);
     marks.rings(through, view, { points, hidden: true, deep });
@@ -83,7 +90,9 @@ export class HallStanding {
     card.again(this.whole);
   }
   // Whatever is just behind a flame, before it; then the flames, all at once; and then the rest, the nearest last.
-  private stood(hall: Hall, { loose, people }: { loose: readonly Thing[]; people: readonly Placed[] }, by: With): void {
+  private stood(hall: Hall, { loose, people }: { loose: readonly Thing[]; people: readonly Placed[] }, by: With,
+    among: readonly Piece[] = []): void {
+    if (among.length) { this.amid(hall, { loose, people }, by, among); return; }
     const far = { loose: [] as Thing[], people: [] as Placed[] };
     const near = { loose: [] as Thing[], people: [] as Placed[] };
     for (const t of loose) { (HallStanding.behind(by.flames, t.at) ? far : near).loose.push(t); }
@@ -94,6 +103,18 @@ export class HallStanding {
     by.effects.cells(by.flames, c => hall.deep(c.of.at[1]));
     clock.at('things');
     this.mingled(hall, near, by);
+  }
+  // Where there is a spell among them: each piece of it in its turn, as far off as its own row.
+  private amid(hall: Hall, { loose, people }: { loose: readonly Thing[]; people: readonly Placed[] }, by: With,
+    among: readonly Piece[]): void {
+    let row = -Infinity;
+    by.effects.cells(by.flames, c => hall.deep(c.of.at[1]));
+    for (const to of [...among.map(p => p.at[1]), Infinity]) {
+      const mine = [...loose.filter(t => t.at[1] > row && t.at[1] <= to)];
+      this.mingled(hall, { loose: mine, people: people.filter(({ one: { at: [, y] } }) => y > row && y <= to) }, by);
+      this.pieces.draw(among.filter(p => p.at[1] === to), hall.view, hall.deep);
+      row = to;
+    }
   }
   // Asked of every loose thing in view at every fire: so nothing is made here, a point taken apart being thrown away.
   private static behind(flames: readonly Cell[], at: Point): boolean {

@@ -1,5 +1,6 @@
 import type { Point, Pointed } from 'kyr-cartographer';
 import type { Effect, View } from '../effects/effect-types';
+import type { Pieces } from '../effects/spells/piece';
 import type { ArenaLens } from './arena-lens';
 import type { Arena, Box } from './arena-types';
 
@@ -57,7 +58,9 @@ export interface Frame { view: ArenaLens; points: number; seconds: number; still
   arena: Arena; who: readonly Stood[]; canvas: readonly [number, number]; tiles: readonly Tile[];
   over: readonly Tile[]; storeys?: Storeys;
   things: readonly (Stood | Thing)[]; aloft?: readonly Thing[]; rings: readonly Ring[]; holes: readonly Point[];
-  swing?: { at: Point; facing: number; part: number }; marks?: readonly Effect[]; outlined?: Pointed;
+  swing?: { at: Point; facing: number; part: number }; marks?: readonly Effect[];
+  // What is seen of the spells there, in the round, for a painter that can have it.
+  spells?: Pieces; outlined?: Pointed;
   // How far it has grown dark, from 0, the light that its floor is painted by, to 1, where hardly any is left but what
   // the fires and the spells there give. Bodies are seen through it all.
   dusk?: number;
