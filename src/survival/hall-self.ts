@@ -1,3 +1,4 @@
+import { CombatProjection } from '../combat-projection';
 import { Content } from '../content';
 import type { Creature } from '../creature';
 import { ItemCatalog } from '../item-catalog';
@@ -55,8 +56,11 @@ export class HallSelf {
         ...was[n]?.charm && { charm: was[n].charm } }));
     });
   }
+  // Whatever else is changed, their things are first as the fight has left them: a shield as it is worn down, and a suit
+  // of wood gone once it has taken its blow (CombatProjection.things).
   private changes(how: (creature: Creature) => void): void {
-    const lease = this.pack.store.acquire([HallNames.you]);
+    const lease = this.pack.store.acquire([HallNames.you]), { state } = lease.creatures[0]!;
+    state.inventory = CombatProjection.things(this.body.fighter, state.inventory ?? []);
     try { how(lease.creatures[0]!); lease.commit(lease.creatures, { advancement: true }); } finally { lease.release(); }
   }
 }
