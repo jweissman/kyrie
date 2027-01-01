@@ -41,12 +41,12 @@ describe('what stands in the slots', () => {
     const all = played(fight, 1.9, tick => [(tick + 1) * 0.02, 0]);
     // Held over somebody for all that while, they burn them once.
     expect(touched(all, 'burning_hands')).toEqual([id(ahead)]);
-    expect(all.filter(r => r.kind === 'fans')).toMatchObject([{ way: [1, 0], far: 3 }]);
+    expect(all.filter(r => r.kind === 'fans')).toMatchObject([{ way: [1, 0], far: 3.2 }]);
     expect(all.some(r => r.kind === 'rules' && r.event.type === 'damage' && r.event.damageType === 'fire')).toBe(true);
-    // To one who turns they go out the other way, and not before three seconds and two fifths have gone by.
-    const back = played(fight, 4, tick => [1.1 - tick * 0.01, 0]).filter(r => r.kind === 'fans');
+    // To one who turns they go out the other way, and not before four seconds and a half have gone by.
+    const back = played(fight, 4.5, tick => [1.1 - tick * 0.01, 0]).filter(r => r.kind === 'fans');
     expect(back[0]).toMatchObject({ way: [-1, 0] });
-    expect(back[0]!.tick - all.find(r => r.kind === 'fans')!.tick).toBe(3.4 * HallClock.ticks);
+    expect(back[0]!.tick - all.find(r => r.kind === 'fans')!.tick).toBe(4.5 * HallClock.ticks);
     expect(touched(played(begun(['burning_hands'], [straw([5, 0])]), 5), 'burning_hands')).toEqual([]);
   });
   test('the sphere rolls about one at its distance, burns whoever it comes to once in a round, and none nearer', () => {
@@ -141,7 +141,10 @@ describe('the spells on the page', () => {
     expect(spells.fans).toHaveLength(1);
     spells.on(300);
     expect(spells.fans).toEqual([]);
-    for (let i = 0; i < 60; i++) { jets.on(1000 / 60, [5 + i / 60, 5], i / 60); }
+    for (let i = 0; i < 60; i++) {
+      jets.told({ kind: 'sweeps', way: [Math.cos(i / 60), Math.sin(i / 60)] });
+      jets.on(1000 / 60, [5 + i / 60, 5]);
+    }
     const streams = jets.shown(new Map(), false).among.filter(p => p.of === 'fireJet'), ends = streams.at(-1)!.line!;
     const turn = ([a, b]: readonly { at: Place }[]): number => Math.atan2(b!.at[1] - a!.at[1], b!.at[0] - a!.at[0]);
     expect(Math.min(...streams.flatMap(p => p.line!.map(q => q.at[0])))).toBeGreaterThan(5.9);

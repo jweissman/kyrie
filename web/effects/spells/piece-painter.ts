@@ -53,7 +53,8 @@ export class PiecePainter {
   private static put({ left, top, scale, across, down }: On, { at: [x, y], up }: Air): Point {
     return [(left + x * scale) * across, (top + (y - up) * scale) * down];
   }
-  // The two edges of a ribbon at each of its places: to either side of the way from the one before to the one after.
+  // The two edges of a ribbon at each of its places: to either side of the way from the one before to the one after;
+  // and never wider than it is bent there, or it would be folded over itself.
   private static sides({ wide = 0.1, wides, turns }: Piece, seen: readonly Point[],
     on: On): (readonly [Point, Point])[] {
     const before = turns?.[0], after = turns?.[1];
@@ -62,7 +63,9 @@ export class PiecePainter {
       const b = seen[i + 1] ?? (after ? this.put(on, after) : seen[i]!), [dx, dy] = [b[0] - a[0], b[1] - a[1]];
       const part = i / (seen.length - 1);
       const half = wides ? wides[0] + (wides[1] - wides[0]) * part : wide * (0.3 + 0.7 * part);
-      const thin = half * on.scale * on.across / (Math.hypot(dx, dy) || 1);
+      const long = Math.hypot(dx, dy) || 1, bent = Math.abs((x - a[0]) * (b[1] - y) - (y - a[1]) * (b[0] - x))
+        / (Math.hypot(x - a[0], y - a[1]) * Math.hypot(b[0] - x, b[1] - y) || 1);
+      const thin = Math.min(half * on.scale * on.across, 0.55 * long / Math.max(0.05, bent)) / long;
       return [[x - dy * thin, y + dx * thin], [x + dy * thin, y - dx * thin]];
     });
   }

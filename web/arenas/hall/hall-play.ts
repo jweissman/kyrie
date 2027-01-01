@@ -131,7 +131,7 @@ export class HallPlay {
     this.hurts.on(ms, !!rules.you?.bleeds);
     this.blows.on(ms);
     this.balls.on(ms);
-    this.jets.on(ms, walk.at, walk.facing);
+    this.jets.on(ms, walk.at);
     for (const { ends, way, met } of bolts.on(ms, this.hand)) { this.came(ends, way, met); }
     // Standing, they turn to what they shoot at.
     if (!went && this.arm > 0) { walk.turn(cast.aim, ms); }

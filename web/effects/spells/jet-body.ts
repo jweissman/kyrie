@@ -17,7 +17,8 @@ float lobes(vec3 p) { return 1.0 - 1.5 * abs(solid(p)) - 0.75 * abs(solid(p * 2.
 vec3 shines(float h) {
   vec3 c = mix(vec3(0.16, 0.012, 0.003), vec3(0.82, 0.13, 0.02), smoothstep(0.08, 0.36, h));
   c = mix(c, vec3(1.0, 0.43, 0.07), smoothstep(0.3, 0.6, h));
-  return mix(c, vec3(1.0, 0.86, 0.5), smoothstep(0.58, 1.0, h));
+  c = mix(c, vec3(1.0, 0.86, 0.5), smoothstep(0.58, 0.9, h));
+  return mix(c, vec3(1.25, 1.2, 1.05), smoothstep(0.9, 1.5, h));
 }
 // What somebody who stands in it does to it: it is heaped up before them, parts round them, and leaves a hollow behind.
 float breaks(vec3 who, float s, float y) {
@@ -31,13 +32,13 @@ void main() {
   float along = 4.17 * log(1.0 + 2.4 * s), left = 1.0; vec3 c = vec3(0.0);
   float met = breaks(turned.xyz, s, at.x * wide) + breaks(stood.xyz, s, at.x * wide);
   float from = 0.36 + 0.28 * fract(52.98 * fract(dot(gl_FragCoord.xy, vec2(0.0671, 0.00584))));
-  float ends = 1.25 * smoothstep(0.66, 1.0, u) + 0.9 * smoothstep(0.35, 0.0, s - self.z) * step(0.01, self.z);
+  float tears = smoothstep(0.45, 1.0, u), ends = 0.62 * tears + 1.1 * smoothstep(0.88, 1.0, u) + 0.9 * smoothstep(0.35, 0.0, s - self.z) * step(0.01, self.z);
   for (int i = 0; i < 9; i++) {
     float w = 1.0 - (float(i) + from) / 4.5; float r = length(vec2(at.x, w)); if (r > 1.0) { continue; }
     vec3 q = vec3(along - form.w, at.x * 1.25, w * 1.25) + vec3(self.xy, 0.0);
-    float body = 0.62 - r - ends + met + 0.1 * smoothstep(0.3, 0.0, u); if (body < -0.36) { continue; }
-    float d = body + 0.46 * (lobes(q) - 0.28) + 0.06 * solid(q * 6.0); if (d <= 0.0) { continue; }
-    float a = 1.0 - exp(-smoothstep(0.0, 0.14, d) * 1.15), h = clamp(form.z * (0.3 + 1.3 * d) * mix(1.35, 0.62, smoothstep(0.0, 0.95, u)), 0.0, 1.0);
+    float body = 0.62 - r - ends + met + 0.1 * smoothstep(0.3, 0.0, u); if (body < -0.36 - 0.25 * tears) { continue; }
+    float d = body + (0.46 + 0.42 * tears) * (lobes(q) - 0.28 - 0.16 * tears) + 0.06 * solid(q * 6.0); if (d <= 0.0) { continue; }
+    float a = 1.0 - exp(-smoothstep(0.0, 0.14, d) * 1.15), h = clamp(form.z * (0.3 + 1.3 * d) * mix(1.9, 0.8, smoothstep(0.0, 0.8, u)), 0.0, 1.6);
     float shade = h > 0.34 ? 1.0 : smoothstep(-0.1, 0.55, d - body + 0.3 * (w - at.x));
     vec3 smoke = vec3(0.05, 0.042, 0.045) + vec3(0.2, 0.17, 0.17) * shade * shade + vec3(0.5, 0.14, 0.03) * (1.0 - 0.5 * shade);
     c += mix(smoke, shines(h) * (0.75 + 0.75 * h), smoothstep(0.1, 0.34, h)) * a * left; left *= 1.0 - a; if (left < 0.03) { break; }
