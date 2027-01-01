@@ -4,6 +4,7 @@ import { MenuTree } from '../../src/frame/menu-tree';
 import type { Frame } from '../../src/creation/protocol';
 import { AimSaid } from '../../src/presentation/aim-said';
 import { Undertakings } from '../../src/presentation/undertakings';
+import { GoldBreach } from '../support/gold-breach';
 import { Tiny } from '../support/tiny';
 
 // An aim met while the one set aside for it still waits: the page says which waits, and for what, where nothing is
@@ -37,9 +38,17 @@ describe('an aim set aside, the other met', () => {
     expect(lines()).toHaveLength(1);
     expect(lines()[0]).toMatch(/^An aim you set aside waits: Bring the ring up out of the barrow\. /);
     expect(lines()[0]).toMatch(/more hands, or more seasoning, first\.$/);
+    // And that is what the page says of the gold's stopping, with the row that would take it up again or without
+    // (s4's cleric, her work paid for and a hand's errand before her, was told of her Notes in the engine alone).
+    const row = () => t.glance.acts.some(a => a.command?.startsWith('follow:'));
     // Told whole once; then which it is, for as long as nothing is followed.
     await t.perform('wait');
     expect(lines()).toEqual(['An aim you set aside waits: Bring the ring up out of the barrow.']);
+    const broken: (string | undefined)[] = [];
+    for (let i = 0; i < 9; i++) { await t.perform('wait'); broken.push(GoldBreach.of(t.campaign, t.glance, t.screen)); }
+    expect(row()).toBe(false);
+    expect(lines()).toHaveLength(1);
+    expect(broken.filter(Boolean)).toEqual([]);
     t.follow('delve');
     expect(lines()).toEqual([]);
   });
