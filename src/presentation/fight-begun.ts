@@ -1,5 +1,4 @@
 import type { CampaignView } from '../campaign-view'; import type { CampaignEvent } from '../record';
-import { EventDelta } from '../record/event-delta';
 import { Delta } from 'kyr-lang';
 import type { BattleState, CombatEvent } from '../model';
 import { Conditions } from '../ports/conditions';
@@ -71,8 +70,10 @@ export class FightBegun {
   // been read, and no page ever said what was in it (careful of batch 67's plays, press 53; OR-14176). What a place
   // come into has to teach is the place's to tell, once the fight is done.
   private static learnt(campaign: CampaignView, event: CampaignEvent): string[] {
-    const moved = Delta.facts(EventDelta.of(event), 'at', '+').some(([who]) => who === campaign.playerActor);
-    return moved ? [] : (event.perceptions ?? []).filter(p => p.kind === 'discovery').map(p => p.text);
+    const found = (event.perceptions ?? []).filter(p => p.kind === 'discovery').map(p => p.text);
+    const moved = found.length > 0
+      && Delta.facts(campaign.changed(event), 'at', '+').some(([who]) => who === campaign.playerActor);
+    return moved ? [] : found;
   }
   private static before(event: CampaignEvent): CombatEvent[] {
     const combat = event.combat ?? [], fought = combat.findIndex(e => e.type === 'initiative');
