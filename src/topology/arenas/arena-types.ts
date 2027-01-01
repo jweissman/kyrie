@@ -23,10 +23,14 @@ export interface Phase { name: string; nth: number; at: Point; reach: number }
 export interface Pool { name: string; at: readonly Point[]; seen: readonly Point[]; rim: number; deep: number }
 // Where birds come down: its middle, how far about that they are, and how many sleep there at first.
 export interface Roost { at: Point; reach: number; many: number }
+// A stair from one storey to the next: the squares it stands on, the same on both; which side it goes up to (0 is the
+// east, and on by the south); and from how high to how high. id: the way that it is, on both.
+export interface Flight { id: string; at: Box; up: Side; from: number; to: number }
 // The building that it is one storey of, where the others are seen from it, each at its own height (OR-14312): how high
-// its own floor is; every storey, the lowest first, by the kind of arena that it is; and what is built there.
+// its own floor is; every storey, the lowest first, by the kind of arena that it is; what is built there; and the
+// stairs.
 export interface Storeyed { up: number; all: readonly { arena: string; floor: number; up: number }[];
-  masses?: Structure['masses'] }
+  masses?: Structure['masses']; stairs?: readonly Flight[] }
 // A place to fight in (OR-14116). asks: what it asks of whoever fights there, in a line.
 export interface Arena { key: string; kind: string; name: string; asks: string; record: Structure; start: Point;
   spawns: readonly Spawn[];

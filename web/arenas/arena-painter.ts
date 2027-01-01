@@ -2,6 +2,7 @@ import type { Point, Pointed } from 'kyr-cartographer';
 import type { Effect, View } from '../effects/effect-types';
 import type { ArenaLens } from './arena-lens';
 import type { Arena, Box } from './arena-types';
+import type { Opened } from './arena-well';
 
 // A picture that is ready to be drawn, and stays the same one for as long as its key stands.
 export type Picture = HTMLCanvasElement | ImageBitmap;
@@ -10,7 +11,10 @@ export interface Tile { key: string; picture: Picture; at: Box; part: number }
 // Somebody on the floor: where, in squares; where that is on the canvas, already on a whole point of it at rest; how
 // many of its points there are to a square; and their own drawing, for any canvas. tall, wide: how high they stand, and
 // how far to either side, in squares.
-export interface Stood { id: string; at: Point; put: [number, number]; unit: number; tall: number; wide: number;
+// row: how far down the floor they are for what may hide them, where that is not by where they stand: on a stair, whose
+// next step down is under their feet. short: how much of their shadow has room there.
+export interface Stood { id: string; at: Point; row?: number; short?: number; put: [number, number];
+  unit: number; tall: number; wide: number;
   body?: Body; pose?: Pose; pale?: number; burnt?: number;
   draw(this: void, on: CanvasRenderingContext2D, put: readonly [number, number], unit: number): void }
 // pale, burnt: how pale somebody is for a blow, and how much of them has burnt away to dust, from 0 to 1, for a painter
@@ -34,26 +38,25 @@ export interface Thing { key: string; picture: Picture; cut: Box; shade: Box; fo
   mark?: Effect; glows?: true; pale?: number; burnt?: number }
 // A ring about a place on the floor, so wide; seen so faintly through whatever hides it, where it is seen so at all.
 // part: of one that fills as something grows ready, how much of it has, from the top of it round by the right.
-// thick: how many times as thick as another, and then so much the dimmer where it has yet to fill.
-export interface Ring { at: Point; wide: number; through?: number; part?: number; thick?: number }
-// Another storey of the same building: which arena that is; its place among them all; where it is on the canvas, in the
-// canvas's points; its tiles; and where somebody goes beneath it: where they are on the canvas, how far about them it
-// thins, and how much; and where on the canvas there is solid ground under it, over which it stays as it is.
-export interface Storey { arena: Arena; at: number; view: View; tiles: readonly Tile[];
-  hole?: readonly [x: number, y: number, wide: number, part: number]; solid?: readonly Box[] }
-// All the storeys about the one that is stood on, the lowest first: those under it and those over it; its own place
-// among them; how far off the eye is, in the canvas's points; and of each building that stands before somebody, by its
-// place among them, how much is left. about: where whoever plays there is on the canvas, and how far about them what
-// hides them is open.
-export interface Storeys { under: readonly Storey[]; over: readonly Storey[]; own: number; focal: number;
-  left: ReadonlyMap<number, number>; about: readonly [x: number, y: number, wide: number] }
-// All there is to draw of an arena in one frame, by plain values. points: the canvas's to one of the page's; canvas:
-// how many it has each way. seconds: since the page began, or the same always for one who asks for less motion
-// (still). tiles: the floor, in the order they are laid; over: what hangs over it, after all the rest. things: whoever
-// stands there and whatever lies there, the nearest the eye last. aloft: what is higher than all that hangs over the
-// floor. swing: a blow, and how far through it is. outlined:
-// what is pointed at. marks: of spells, for a painter that draws effects (SpellMarks).
-export interface Frame { view: ArenaLens; points: number; seconds: number; still: boolean; size: [number, number];
+// thick: how many times as thick as another, and then so much the dimmer where it has yet to fill. row: as Stood's.
+export interface Ring { at: Point; row?: number; wide: number; through?: number; part?: number; thick?: number }
+// A storey of a building: which arena that is; its place among them all; how high it is; where it is on the canvas, in
+// the canvas's points; its tiles; where on the canvas there is solid ground under it; and the stone that is carried
+// over it, which is the next one's, and as high as that is (carried).
+export interface Storey { arena: Arena; at: number; up: number; view: View; tiles: readonly Tile[];
+  solid: readonly Box[]; stone: readonly Tile[]; carried: number }
+// All the storeys of it, the lowest first: that which is stood on, those under it, and those over it. view: how a floor
+// would be seen that is as high as whoever plays is (up), which on a stair is none of them; focal: how far off the eye
+// is, in the canvas's points; and well: the opening about them, in those too (ArenaWell).
+export interface Storeys { own: Storey; under: readonly Storey[]; over: readonly Storey[]; view: View; up: number;
+  focal: number; well: Opened }
+// All there is to draw of an arena in one frame, by plain values. view: how its floor is seen. points: the canvas's to
+// one of the page's; canvas: how many it has each way. seconds: since the page began, or the same always for one who
+// asks for less motion (still). tiles: the floor, in the order they are laid, none where it is a storey (storeys);
+// over: what hangs over it, after all the rest. things: whoever stands there and whatever lies there, the nearest the
+// eye last. aloft: what is higher than all that hangs over the floor. swing: a blow, and how far through it is.
+// outlined: what is pointed at. marks: of spells, for a painter that draws effects (SpellMarks).
+export interface Frame { view: Pick<ArenaLens, 'scale' | 'view' | 'put'>; points: number; seconds: number; still: boolean; size: [number, number];
   arena: Arena; who: readonly Stood[]; canvas: readonly [number, number]; tiles: readonly Tile[];
   over: readonly Tile[]; storeys?: Storeys;
   things: readonly (Stood | Thing)[]; aloft?: readonly Thing[]; rings: readonly Ring[]; holes: readonly Point[];

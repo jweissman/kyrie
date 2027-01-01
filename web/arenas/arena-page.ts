@@ -86,21 +86,49 @@ export class ArenaPage {
   // It is this one that is walked in from now on.
   private turns(play: ArenaPlay, way?: string): void {
     if (way !== undefined || play !== this.play) { play.enters(way); }
+    this.takes(play);
+    this.marked();
+  }
+  private takes(play: ArenaPlay): void {
     // Whoever is left there stands, though a key that walked them was still down.
     if (play !== this.play) { this.play?.head([0, 0]); }
     [this.shown, this.play] = [play.arena, play];
+  }
+  // The names there are, and which of them it is that is shown.
+  private at?: Arena;
+  private marked(): void {
+    const play = this.play!;
+    this.at = play.arena;
     for (const [i, a] of this.arenas.entries()) {
       const named = this.choice.children[i] as HTMLElement;
       named.hidden = !!a.later && !this.plays[a.kind];
       named.setAttribute('aria-pressed', String(a === play.arena));
     }
   }
+  // On a stair of a town they are on the one storey and then on the other, and nothing on the page is changed by that
+  // (OR-14325): it is said where they are once they have come off it. What the other will want is made ready on the
+  // way, and until it is they are where they were.
+  private climbs(): void {
+    const { play, view } = this, stair = play?.stairs.on(play.walk.at);
+    if (!play || this.passing) { return; }
+    if (!stair) {
+      if (this.at !== this.shown) { this.marked(); this.words(); }
+      return;
+    }
+    const up = play.stairs.other(stair), kind = play.arena.storeyed!.all.find(s => s.up === up)?.arena;
+    const arena = kind === undefined ? undefined : this.find(kind);
+    if (!arena) { return; }
+    const next = this.plays[arena.kind] ??= new ArenaPlay(arena, this.person);
+    if (!view.nears(next) || !play.past) { return; }
+    next.steps(play);
+    this.takes(next);
+    view.onto();
+    this.onward();
+  }
   private async passes(play: ArenaPlay, way: string): Promise<void> {
-    // One storey of a building is seen from the next, and nothing goes dark between them.
-    if (!this.near(play.arena)) { await this.dims(); }
+    await this.dims();
     this.turns(play, way);
   }
-  private near({ kind }: Arena): boolean { return !!this.shown?.storeyed?.all.some(s => s.arena === kind); }
   // What a thing holds, told whole for as long as it is stood by or pointed at.
   private reading?: { thing: string; held: Held };
   reads(thing: string, held: Held): void { this.reading = { thing, held }; this.beside(); }
@@ -169,6 +197,7 @@ export class ArenaPage {
   }
   private get life(): string { const { left, figures: { hp } } = this.person; return ArenaWords.left(left, hp); }
   private moved(): void {
+    this.climbs();
     const { play } = this;
     if (play?.wakes) { this.given.acted({ does: 'wakes', to: play.wakes }); play.wakes = undefined; }
     if (play?.leads) { const { id, to } = play.leads; play.leads = undefined; this.given.acted({ does: 'through', thing: id, to: to! }); }
@@ -176,16 +205,16 @@ export class ArenaPage {
   }
   private look(point: Point): void {
     this.byKeys = false;
-    this.view.peek(this.view.lens.square(point));
+    this.view.peek(this.view.level.square(point));
     this.told(this.under(point));
   }
   private under(point: Point): Standing | undefined {
-    return ArenaPicked.at(this.play?.pointed ?? [], this.view.lens.square(point), this.view.lens.scale);
+    return ArenaPicked.at(this.play?.pointed ?? [], this.view.level.square(point), this.view.level.scale);
   }
   // The floor pressed is walked to. A thing pressed is only looked at from far off; by it, it is put to its use, or
   // struck if it is loose, as a rat is that is near enough.
   private press(point: Point): void {
-    const { play } = this, at = this.view.lens.square(point), thing = this.under(point);
+    const { play } = this, at = this.view.level.square(point), thing = this.under(point);
     if (!play || this.passing) { return; }
     this.look(point);
     this.fold(!thing);

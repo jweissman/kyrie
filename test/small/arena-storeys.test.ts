@@ -1,11 +1,11 @@
 import { describe, expect, test } from 'bun:test';
 import type { Point, StructureMass } from 'kyr-cartographer';
 import { ArenaEye } from '../../web/arenas/arena-eye';
-import { ArenaHidden } from '../../web/arenas/arena-hidden';
 import { ArenaLens } from '../../web/arenas/arena-lens';
 import { ArenaRoute } from '../../web/arenas/arena-route';
 import { ArenaStoreys } from '../../web/arenas/arena-storeys';
 import type { ArenaFloors } from '../../web/arenas/arena-floors';
+import { ArenaWell } from '../../web/arenas/arena-well';
 import type { Arena, Way } from '../../web/arenas/arena-types';
 import { BuiltMesh } from '../../web/built/built-mesh';
 import { PlainFaces } from '../../web/built/plain-faces';
@@ -43,13 +43,12 @@ class Storeyed {
   static seen(kind: string): ArenaStoreys {
     const none = { laid: () => ({ tiles: [], more: false }) };
     const all = this.all.map(({ arena, up }) => ({ arena: this.arenas.get(arena)!, up, tiles: none, pieces: [] }));
-    return ArenaStoreys.of(this.arenas.get(kind)!, { all } as unknown as ArenaFloors)!;
+    return ArenaStoreys.of(this.arenas.get(kind)!, { all, well: new ArenaWell() } as unknown as ArenaFloors)!;
   }
   static press(kind: string, by: Point, on: { arena: string; at: Point }): ReturnType<ArenaStoreys['pressed']> {
     const lens = this.lens(by);
     const up = this.all.find(s => s.arena === on.arena)!.up - this.all.find(s => s.arena === kind)!.up;
-    return this.seen(kind).pressed({ lens, size: [...this.size] },
-      ArenaEye.storey(lens, this.size, up).view(on.at), by);
+    return this.seen(kind).pressed({ lens, size: [...this.size] }, ArenaEye.storey(lens, this.size, up).view(on.at));
   }
 }
 
@@ -66,44 +65,6 @@ describe('a place of several storeys', () => {
     const on = Storeyed.lens([21, 20]), went = [-4, 0, 4].map(up =>
       ArenaEye.storey(lens, size, up).view([20, 20])[0] - ArenaEye.storey(on, size, up).view([20, 20])[0]);
     expect(went).toEqual([...went].sort((a, b) => a - b));
-  });
-  test('is where it was as somebody goes from one to the next, every floor of it', () => {
-    const lens = Storeyed.lens([20, 20]), was = [-4, 0, 4].map(up => ArenaEye.storey(lens, size, up).view([13, 17]));
-    lens.climbs(4, [0, 0, 40, 40], [20, 20]);
-    const now = [-8, -4, 0].map(up => ArenaEye.storey(lens, size, up).view([13, 17]));
-    for (const [i, [x, y]] of now.entries()) {
-      expect([x - was[i]![0], y - was[i]![1]].map(n => Math.abs(n) < 1e-6)).toEqual([true, true]);
-    }
-  });
-  test('thins what stands before somebody, and that alone, and it comes back in a while and by even steps', () => {
-    const hidden = new ArenaHidden([Storeyed.house], 0);
-    const left = (at: Point): number => hidden.left([at], 16).get(0) ?? 1;
-    // South of it nobody is hidden, nor far to the north.
-    expect([left([23, 27]), left([23, 10])]).toEqual([1, 1]);
-    const parts = Array.from({ length: 30 }, () => left([23, 18]));
-    expect([parts[0]! > 0.8, parts.at(-1)]).toEqual([true, 0]);
-    // For a third of a second nothing changes, whatever they step over.
-    expect(Array.from({ length: 20 }, () => left([30, 18]))).toEqual(Array<number>(20).fill(0));
-    const back = Array.from({ length: 90 }, () => left([30, 18]));
-    expect(back.at(-1)).toBe(1);
-    expect(Math.max(...back.slice(1).map((n, i) => Math.abs(n - back[i]!)))).toBeLessThan(0.03);
-  });
-  // Nothing flashes (test/small/no-flash): in and out of its cover ten times in two seconds,
-  // a house is thin throughout.
-  test('does not flicker by somebody who goes in and out of it', () => {
-    const hidden = new ArenaHidden([Storeyed.house], 0), all = Array.from({ length: 150 }, (_, i) =>
-      hidden.left([i % 12 < 6 ? [23, 18] : [30, 18]], 16).get(0) ?? 1);
-    expect(all.slice(40).every(n => n === 0)).toBe(true);
-  });
-  test('thins what is over somebody about them, and not where there is only sky', () => {
-    const over = (at: Point): number => {
-      const seen = Storeyed.seen('yard'), lens = Storeyed.lens(at);
-      let hole: readonly number[] | undefined;
-      for (let i = 0; i < 40; i++) { ({ hole } = seen.laid({ lens, size, points: 1 }, [at], 16).storeys.over[0]!); }
-      return hole?.[3] ?? 0;
-    };
-    // The bridge is drawn four squares and a half up the page.
-    expect([over([5, 10]) > 0.8, over([5, 30])]).toEqual([true, 0]);
   });
   test('takes a press for the floor that is seen there, one storey down or any up, and never for a house or the fog', () => {
     const press = Storeyed.press.bind(Storeyed);
@@ -127,10 +88,11 @@ describe('a place of several storeys', () => {
   test('has the same buildings for the card and for a plain canvas, each between the storeys it goes through', () => {
     const tall: StructureMass = { ...Storeyed.house, id: 'tower', from: -4, to: 9, roof: 'spire' };
     const storeys = [-4, 0, 4].map((up, floor) => ({ up, floor })), masses = [Storeyed.house, tall];
-    const card = new WardBuilt(masses, storeys, new BuiltMesh());
-    const plain = new WardBuilt(masses, storeys, new PlainFaces());
+    const stair = { id: 'up', at: [4, 10, 2, 5], up: 3, from: 0, to: 4 } as const;
+    const card = new WardBuilt(masses, [stair], storeys, new BuiltMesh());
+    const plain = new WardBuilt(masses, [stair], storeys, new PlainFaces());
     const told = ({ parts }: Pick<typeof card, 'parts'>): unknown => parts.map(p => [p.storey, p.mass]);
-    expect(told(card)).toEqual([[0, 1], [1, 0], [1, 1], [2, 1]]);
+    expect(told(card)).toEqual([[0, 1], [1, 2], [1, 0], [1, 1], [2, 1]]);
     expect(told(plain)).toEqual(told(card));
   });
 });

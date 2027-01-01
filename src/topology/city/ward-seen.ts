@@ -1,19 +1,29 @@
-import type { Point, Structure } from 'kyr-cartographer';
-import type { Laid } from '../arenas/arena-types';
+import type { Box, Point, Side, Structure } from 'kyr-cartographer';
+import type { Flight, Laid } from '../arenas/arena-types';
 import { Squares, type Rect } from './squares';
 
 // A ward as it is seen from one of its floors: all its floors, and what is built there; and the ground itself, which is
 // cut down to the lowest of them, and is a wall about that.
 export class WardSeen {
   // kinds: the arena that each of its floors is. own: the one that it is seen from.
-  static of({ size, rooms, storeys = [], masses = [] }: Structure, kinds: ReadonlyMap<number, string>,
+  static of({ size, rooms, ways, storeys = [], masses = [] }: Structure, kinds: ReadonlyMap<number, string>,
     own: number): NonNullable<Laid['storeyed']> {
     const [low, next] = storeys, under = rooms.filter(r => (r.floor ?? 0) === low!.floor).map(r => r.outline);
     const ground = this.rects(size, under).map(([x, y, w, h], i) => ({ id: `ground_${i + 1}`, from: low!.up, to: next!.up,
       outline: [[x, y], [x + w, y], [x + w, y + h], [x, y + h]] as const, roof: 'flat' as const, stuff: 'stone' as const,
       ground: true as const }));
-    return { up: storeys.find(s => s.floor === own)!.up, masses: [...ground, ...masses],
+    const ups = new Map(storeys.map(s => [s.floor, s.up]));
+    return { up: ups.get(own)!, masses: [...ground, ...masses], stairs: this.stairs({ rooms, ways }, ups),
       all: storeys.map(({ floor, up }) => ({ arena: kinds.get(floor)!, floor, up })) };
+  }
+  // Each is a way down from the one floor, on the same squares of the other.
+  private static stairs({ rooms, ways }: Pick<Structure, 'rooms' | 'ways'>, ups: ReadonlyMap<number, number>): Flight[] {
+    const on = new Map(rooms.map(r => [r.id, ups.get(r.floor ?? 0)!]));
+    return ways.flatMap(({ id, a, b, down, mouth: [line] }) => {
+      if (down === undefined || !b) { return []; }
+      const [[x, y], , [right, foot]] = line as unknown as [Point, Point, Point], at: Box = [x, y, right - x, foot - y];
+      return [{ id, at, up: (down + 2) % 4 as Side, from: on.get(b)!, to: on.get(a)! }];
+    });
   }
   // All that is in none of some outlines, in oblongs: each as wide as it goes, and then as deep.
   private static rects([wide, tall]: Point, without: readonly (readonly Point[])[]): Rect[] {

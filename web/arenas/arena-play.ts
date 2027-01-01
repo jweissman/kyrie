@@ -11,8 +11,9 @@ import { ArenaLoose } from './arena-loose';
 import { ArenaPerson } from './arena-person';
 import { ArenaPicked } from './arena-picked';
 import { ArenaRats, type Rat } from './arena-rats';
+import { ArenaStairs } from './arena-stairs';
 import { ArenaThings, type Thing } from './arena-things';
-import type { Arena, Standing, Way, WayTo } from './arena-types';
+import type { Arena, Flight, Standing, Way, WayTo } from './arena-types';
 import { ArenaWalk } from './arena-walk';
 
 // What goes on in an arena, with nothing drawn (OR-14145): somebody who walks, strikes, is hurt and falls, the rats
@@ -23,6 +24,7 @@ export class ArenaPlay {
   readonly rats: ArenaRats;
   readonly loose: ArenaLoose;
   readonly birds: ArenaBirds;
+  readonly stairs: ArenaStairs;
   // Where they wake, once they have fallen and lain, if that is elsewhere.
   wakes?: WayTo;
   // A way that they have gone on to, and are not yet through.
@@ -46,7 +48,9 @@ export class ArenaPlay {
   constructor(readonly arena: Arena, readonly person = new ArenaPerson()) {
     const { rules: { rat } } = person;
     this.ground = new ArenaGround(arena);
-    this.ways = new ArenaLeads(arena, person.had.bind(person));
+    this.stairs = new ArenaStairs(arena);
+    this.ways = new ArenaLeads({ ...arena, spawns: arena.spawns?.filter(w => !this.stairs.leads(w.id)) ?? [] },
+      person.had.bind(person));
     this.been = new ArenaBeen(arena, person.been(arena.kind));
     this.flames = new ArenaFlames(arena, person);
     this.draws = new ArenaDraws(`${arena.kind} ${arena.key}`);
@@ -54,7 +58,7 @@ export class ArenaPlay {
       { many: rat ? arena.rats ?? 0 : 0, from: arena.start.at });
     this.loose = new ArenaLoose(arena, this.ground, this.draws);
     this.birds = new ArenaBirds(arena.roosts ?? [], this.ground, this.draws);
-    this.walk = new ArenaWalk(this.ground, arena.start.at);
+    this.walk = new ArenaWalk(this.ground, arena.start.at, this.stairs.pace.bind(this.stairs));
   }
   // Come in by a way of it, facing in; or where one comes in first.
   enters(way?: string): void {
@@ -64,6 +68,15 @@ export class ArenaPlay {
     [this.wakes, this.leads, this.swing, this.lain, this.stood] = [undefined, undefined, 0, 0, 0];
     this.ways.from(way);
   }
+  // Come on to by a stair from another storey, half way: nothing of whoever does is changed by it.
+  steps({ walk, spare, stood, swing, holds }: ArenaPlay): void {
+    this.walk.goes(walk);
+    [this.wakes, this.leads, this.lain] = [undefined, undefined, 0];
+    Object.assign(this, { spare, stood, swing, holds });
+    this.ways.from();
+  }
+  // The stair on which they have gone so far that they are on the other storey.
+  get past(): Flight | undefined { return this.stairs.past(this.walk.at); }
   get figures(): Figures { return this.person.figures; }
   get left(): number { return this.person.left; }
   // Whether anything there moves, or may at any time.
@@ -159,13 +172,8 @@ export class ArenaPlay {
     return this.rats.about.some(({ at: r, doing }) => doing !== 'fallen' && ArenaRats.far(r, at) < 0.7
       && ArenaRats.far(r, this.walk.at) < ArenaBlows.reach + 0.4);
   }
-  // The rats about them that are near enough to matter, none of which is to be hidden.
-  get foes(): Point[] {
-    return this.rats.about.filter(r => r.doing !== 'fallen' && ArenaRats.far(r.at, this.walk.at) < ArenaPlay.matters)
-      .map(r => r.at);
-  }
-  private static readonly matters = 9;
-  // All that can be pointed at, as it is now: what is loose where it lies, and nothing of what is broken.
+  // All that can be pointed at, as it is now: what is loose where it lies, and nothing of what is broken. A stair of a
+  // town is no thing: it is walked on.
   get pointed(): readonly Standing[] {
     const { stirred } = this.loose;
     if (this.all?.stirred !== stirred) { this.all = { stirred, pointed: this.pointable() }; }
@@ -177,6 +185,7 @@ export class ArenaPlay {
     const { pointed = [], loose = [] } = this.arena, was = new Set(loose.map(l => l.name));
     const now = new Map(this.loose.all.map(t => [t.name, t]));
     return pointed.flatMap(p => {
+      if (p.of !== undefined && this.stairs.leads(p.of)) { return []; }
       const t = now.get(p.name);
       return t ? [ArenaThings.outline(t, p)] : was.has(p.name) ? [] : [p];
     });

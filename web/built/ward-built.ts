@@ -1,14 +1,16 @@
 import { Extent } from './extent';
 import type { StructureMass } from 'kyr-cartographer';
+import type { Flight } from '../arenas/arena-types';
 import type { Faces } from './built-mesh';
 import { BuiltRoofs } from './built-roofs';
+import { BuiltStairs } from './built-stairs';
 import type { BuiltMass } from './built-types';
 import { BuiltWalls } from './built-walls';
 import { Flat } from './flat';
 
 interface Storey { floor: number; up: number }
-// So much of one building as stands between one storey and the next: which building, by its place among them all; which
-// storey it stands on; and where its faces are in the mesh.
+// So much of one building as stands between one storey and the next: which building, by its place among them all, the
+// stairs after the rest; which storey it stands on; and where its faces are in the mesh.
 export interface WardPart { mass: number; storey: number; first: number; many: number }
 
 // The buildings of a ward that nobody goes into, made into faces once, storey by storey from the lowest, and on each
@@ -17,13 +19,18 @@ export class WardBuilt<Mesh extends Faces> {
   readonly parts: readonly WardPart[];
   readonly masses: readonly BuiltMass[];
   // storeys: which floor each is, and how high that lies, the lowest first. mesh: who takes its faces.
-  constructor(all: readonly StructureMass[], storeys: readonly Storey[], readonly mesh: Mesh) {
+  constructor(all: readonly StructureMass[], stairs: readonly Flight[], storeys: readonly Storey[],
+    readonly mesh: Mesh) {
     this.masses = all.map(m => WardBuilt.built(m));
-    const order = all.map((m, i) => ({ i, last: Extent.of(m.outline.map(p => p[1]))[1] }))
-      .sort((a, b) => a.last - b.last);
+    const order = [...all.map((m, i) => ({ i, last: Extent.of(m.outline.map(p => p[1]))[1] })),
+      ...stairs.map(({ at: [, y, , h] }, i) => ({ i: all.length + i, last: y + h }))].sort((a, b) => a.last - b.last);
     this.parts = storeys.flatMap(({ up, floor }, storey) => order.flatMap(({ i }) => {
       const first = this.mesh.faces, from = storey ? up : -Infinity;
-      this.storey(all[i]!, { i, from, to: storeys[storey + 1]?.up ?? Infinity, up, floor });
+      const flight = stairs[i - all.length];
+      if (!flight) { this.storey(all[i]!, { i, from, to: storeys[storey + 1]?.up ?? Infinity, up, floor }); }
+      else if (flight.from === up) {
+        new BuiltStairs(mesh).of(flight, { thing: i + 1, own: WardBuilt.own(flight.id) });
+      }
       return this.mesh.faces > first ? [{ mass: i, storey, first, many: this.mesh.faces - first }] : [];
     }));
   }

@@ -33,11 +33,13 @@ describe('the floors of a place of storeys', () => {
     const view = new ArenaLens(true);
     view.of([0, 0, 30, 20], [300, 200]);
     const tile = (of: string): Frame['tiles'][number] => ({ key: of, picture: { of } as never, at: [0, 0, 10, 10], part: 1 });
-    const storey = (at: number): Storey => ({ arena: arena((at - 1) * 4) as never, at, tiles: [tile(all[at]!.arena)],
-      view: { x: 0, y: 0, scale: 10, wide: 300, tall: 200 } });
+    const seen = { x: 0, y: 0, scale: 10, wide: 300, tall: 200 };
+    const storey = (at: number): Storey => ({ arena: arena((at - 1) * 4) as never, at, up: all[at]!.up, view: seen,
+      tiles: [tile(all[at]!.arena)], solid: [], stone: [], carried: (at - 1) * 4 + 4 });
     return { view, points: 1, size: [300, 200], canvas: [300, 200], seconds: 0, still: false, arena: arena(0),
-      tiles: [tile('yard')], over: [], rings: [], holes: [], things: [], who: [],
-      storeys: { under: [storey(0)], over: [storey(2)], own: 1, focal: 660, left: new Map(), about: [150, 100, 60] },
+      tiles: [], over: [], rings: [], holes: [], things: [], who: [],
+      storeys: { under: [storey(0)], own: storey(1), over: [storey(2)], view: seen, up: 0, focal: 660,
+        well: { at: [150, 100], wide: 60, open: 0, row: 10, up: 0 } },
       ...more } as unknown as Frame;
   };
   test('are all there on a plain canvas, from the lowest up', () => {

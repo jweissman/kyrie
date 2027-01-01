@@ -1,4 +1,4 @@
-import type { ArenaLens } from './arena-lens';
+import type { Seeing } from './arena-eye';
 import type { ArenaPainter, Tile } from './arena-painter';
 import { ArenaPiece } from './arena-piece';
 import type { ArenaPlay } from './arena-play';
@@ -14,7 +14,7 @@ export class ArenaOpened {
   }
   async ready(): Promise<void> { await Promise.all(this.all.map(async o => o.piece.ready())); }
   drop(): void { for (const { piece } of this.all) { piece.drop(); } }
-  laid(lens: ArenaLens, size: readonly [number, number], points: number): { tiles: Tile[]; more: boolean } {
+  laid(lens: Seeing, size: readonly [number, number], points: number): { tiles: Tile[]; more: boolean } {
     const { person } = this.play;
     const laid = this.all.filter(o => o.lit ? person.gave(o.key) : person.had(o.key))
       .map(o => o.piece.laid(lens, size, points));

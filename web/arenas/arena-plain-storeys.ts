@@ -1,49 +1,56 @@
 import type { V } from '../built/built-mesh';
 import { PlainFaces, type PlainFace } from '../built/plain-faces';
-import { WardBuilt } from '../built/ward-built';
+import { Extent } from '../built/extent';
+import { WardBuilt, type WardPart } from '../built/ward-built';
 import { ArenaCanvas } from './arena-canvas';
 import type { Frame, Storey, Tile } from './arena-painter';
 import type { Storeyed } from './arena-types';
+import { ArenaWell } from './arena-well';
 import { type On, PlainEye } from './plain-eye';
 
-interface Made { built: WardBuilt<PlainFaces>; of: Storeyed }
+interface Made { built: WardBuilt<PlainFaces>; of: Storeyed; last: readonly number[] }
+// Where something is open, on the canvas: its middle, how far about that, and how much of it is gone there.
+interface Hole { at: On; wide: number; open: number }
 
-// The storeys about the one that is stood on, for a plain canvas: still pictures at their heights, the buildings
-// between them in flat colours, and over each storey a thin even veil, so that what lies deep is dim. Nothing of it
-// moves by itself.
+// The storeys of a building for a plain canvas: still pictures at their heights, the buildings between them in flat
+// colours, over each a thin even veil, so that what lies deep is dim, and the one well through all that is over whoever
+// plays (ArenaWell). Nothing of it moves by itself. As for the card, nothing goes by which storey is theirs.
 export class ArenaPlainStoreys {
-  // How much of a storey is gone under the veil of the next one over it.
-  private static readonly veil = 'rgba(43, 51, 74, 0.27)';
-  // How much of a building that stands before somebody is left.
-  private static readonly thin = 0.14;
+  // The veil's colour, and through how many squares of it most of a thing is gone.
+  private static readonly veil = 'rgb(43, 51, 74)';
+  private static readonly deep = 12;
   private made?: Made;
   private readonly spare = document.createElement('canvas');
   constructor(private readonly on: CanvasRenderingContext2D) {}
-  private of(of: Storeyed): WardBuilt<PlainFaces> {
+  // last: the nearest row to the eye that each building, and each stair after them, comes to.
+  private of(of: Storeyed): Made {
     if (this.made?.of.masses !== of.masses || this.made?.of.all.length !== of.all.length) {
-      this.made = { of, built: new WardBuilt(of.masses ?? [], of.all, new PlainFaces()) };
+      const { masses = [], stairs = [], all } = of;
+      this.made = { of, built: new WardBuilt(masses, stairs, all, new PlainFaces()),
+        last: [...masses.map(m => Extent.of(m.outline.map(p => p[1]))[1]), ...stairs.map(s => s.at[1] + s.at[3])] };
     }
-    return this.made!.built;
+    return this.made!;
   }
-  under(frame: Frame): void {
-    const { on } = this, [wide, tall] = frame.canvas;
-    for (const s of frame.storeys!.under) {
-      ArenaPlainStoreys.tiles(on, s);
-      this.between(frame, s.at);
-      on.fillStyle = ArenaPlainStoreys.veil;
-      on.fillRect(0, 0, wide, tall);
-    }
+  under(frame: Frame): void { for (const s of frame.storeys!.under) { this.storey(frame, s); } }
+  own(frame: Frame): void { this.storey(frame, frame.storeys!.own); }
+  over(frame: Frame): void { for (const s of frame.storeys!.over) { this.storey(frame, s); } }
+  private storey(frame: Frame, s: Storey): void {
+    const { up, well } = frame.storeys!, [wide, open] = ArenaWell.through(well, s.up), { on } = this;
+    const hole = { at: well.at, wide, open };
+    this.opened(frame, hole, to => { ArenaPlainStoreys.tiles(to, s, s.tiles); });
+    if (open) { this.solid(frame, s, { ...hole, wide: ArenaWell.through(well, s.up, true)[0] }); }
+    const [far, part] = ArenaWell.through(well, s.carried);
+    this.opened(frame, { at: well.at, wide: far, open: part }, to => { ArenaPlainStoreys.tiles(to, s, s.stone); });
+    this.between(frame, s.at);
+    const next = frame.arena.storeyed!.all[s.at + 1]?.up ?? Infinity, deep = Math.min(up, next) - s.up;
+    if (deep <= 0) { return; }
+    on.globalAlpha = 1 - Math.exp(-deep / ArenaPlainStoreys.deep);
+    on.fillStyle = ArenaPlainStoreys.veil;
+    on.fillRect(0, 0, ...frame.canvas);
+    on.globalAlpha = 1;
   }
-  // thinned: what stands before somebody, once they are drawn; before that, all the rest of its own storey.
-  own(frame: Frame, thinned: boolean): void { this.between(frame, frame.storeys!.own, thinned); }
-  over(frame: Frame): void {
-    for (const s of frame.storeys!.over) {
-      if (s.hole?.[3]) { this.holed(frame, s, s.hole); } else { ArenaPlainStoreys.tiles(this.on, s); }
-      this.between(frame, s.at);
-    }
-  }
-  private static tiles(on: CanvasRenderingContext2D, s: Storey): void {
-    for (const t of s.tiles) { this.tile(on, s, t); }
+  private static tiles(on: CanvasRenderingContext2D, s: Storey, all: readonly Tile[]): void {
+    for (const t of all) { this.tile(on, s, t); }
   }
   private static tile(on: CanvasRenderingContext2D, { view: { x, y, scale, wide, tall } }: Storey,
     { picture, at: [l, t, w, h], part }: Tile): void {
@@ -53,74 +60,80 @@ export class ArenaPlainStoreys {
     on.drawImage(picture, left, top, w * scale, h * scale);
     on.globalAlpha = 1;
   }
-  // Laid by itself, opened about whoever is beneath it, and then laid on the rest.
-  private holed({ canvas }: Frame, s: Storey, [x, y, wide, part]: NonNullable<Storey['hole']>): void {
-    const { spare } = this, on = spare.getContext('2d')!;
+  // Drawn as it is, but for a box about the hole: that is drawn by itself, opened, and then laid on the rest.
+  private opened({ canvas }: Frame, { at: [x, y], wide, open }: Hole, drawn: (on: CanvasRenderingContext2D) => void):
+  void {
+    const { on, spare } = this, [l, t] = [x, y].map(n => Math.max(0, Math.floor(n - wide))) as [number, number];
+    const [r, b] = [x, y].map((n, i) => Math.min(canvas[i]!, Math.ceil(n + wide))) as [number, number];
+    if (!open || r <= l || b <= t) { drawn(on); return; }
+    const to = spare.getContext('2d')!, hole = to.createRadialGradient(x, y, wide * ArenaWell.whole, x, y, wide);
     ArenaCanvas.sized(spare, canvas);
-    on.clearRect(0, 0, ...canvas);
-    ArenaPlainStoreys.tiles(on, s);
-    const open = on.createRadialGradient(x, y, wide * 0.6, x, y, wide);
-    open.addColorStop(0, `rgba(0, 0, 0, ${part})`);
-    open.addColorStop(1, 'rgba(0, 0, 0, 0)');
-    on.globalCompositeOperation = 'destination-out';
-    on.fillStyle = open;
-    on.fillRect(0, 0, ...canvas);
-    on.globalCompositeOperation = 'source-over';
-    this.on.drawImage(spare, 0, 0);
-    this.solid(s, [x, y, wide]);
+    on.save();
+    on.beginPath(); on.rect(0, 0, ...canvas); on.rect(l, t, r - l, b - t); on.clip('evenodd');
+    drawn(on);
+    on.restore();
+    to.save();
+    to.beginPath(); to.rect(l, t, r - l, b - t); to.clip();
+    to.clearRect(l, t, r - l, b - t);
+    drawn(to);
+    hole.addColorStop(0, `rgba(0, 0, 0, ${open})`);
+    hole.addColorStop(1, 'rgba(0, 0, 0, 0)');
+    to.globalCompositeOperation = 'destination-out';
+    to.fillStyle = hole;
+    to.fillRect(l, t, r - l, b - t);
+    to.restore();
+    on.drawImage(spare, l, t, r - l, b - t, l, t, r - l, b - t);
   }
-  // What of it lies on the ground is not opened.
-  private solid(s: Storey, [x, y, wide]: readonly number[]): void {
-    const { on } = this, near = (s.solid ?? []).filter(([l, t, w, h]) =>
-      l < x! + wide! && l + w > x! - wide! && t < y! + wide! && t + h > y! - wide!);
-    if (!near.length) { return; }
+  // What of it lies on solid ground is open less far about them.
+  private solid(frame: Frame, s: Storey, hole: Hole): void {
+    const { on } = this;
+    if (!s.solid.length) { return; }
     on.save();
     on.beginPath();
-    for (const box of near) { on.rect(...box); }
+    for (const box of s.solid) { on.rect(...box); }
     on.clip();
-    ArenaPlainStoreys.tiles(on, s);
+    this.opened(frame, hole, to => { ArenaPlainStoreys.tiles(to, s, s.tiles); });
     on.restore();
   }
-  private between(frame: Frame, at: number, thinned?: boolean): void {
-    const { storeyed: of } = frame.arena, { storeys } = frame;
+  // The buildings that are behind whoever plays, or not over them, and then the rest, open about them.
+  private between(frame: Frame, at: number): void {
+    const { arena: { storeyed: of }, storeys } = frame;
     if (!of?.masses?.length || !storeys) { return; }
-    const { parts, mesh } = this.of(of), { on } = this, eye = new PlainEye(frame, storeys.focal, of.up);
-    for (const { mass, storey, first, many } of parts) {
-      const part = storeys.left.get(mass);
-      if (storey !== at || thinned !== undefined && (part !== undefined) !== thinned) { continue; }
-      on.save();
-      if (part !== undefined) { this.thins(frame, part, !!of.masses[mass]!.ground); }
-      for (let i = first; i < first + many; i++) { this.face(mesh.all[i]!, eye, frame, part); }
-      on.restore();
+    const { built: { parts, mesh }, last } = this.of(of), { well, up, view, focal } = storeys, { stub } = ArenaWell;
+    const top = of.all[at + 1]?.up ?? Infinity, eye = new PlainEye(view, focal, up);
+    const before = [[], [], []] as [WardPart[], WardPart[], WardPart[]];
+    for (const p of parts) {
+      if (p.storey !== at) { continue; }
+      const { ground, to } = of.masses[p.mass] ?? {}, stair = of.stairs?.[p.mass - of.masses.length];
+      const opens = Math.min(to ?? stair!.to, top) > up && last[p.mass]! > well.row
+        && (!stair || ArenaWell.behind(stair, well.row) > 0.5);
+      before[!opens ? 0 : ground ? 1 : 2].push(p);
+    }
+    for (const [i, all] of before.entries()) {
+      if (!all.length) { continue; }
+      const high = Math.min(top, up + stub), open = i ? well.open * Math.min(1, Math.max(0, (high - up) / stub)) : 0;
+      this.opened(frame, { at: well.at, wide: ArenaWell.through(well, high, i === 1)[0], open }, to => {
+        for (const { first, many } of all) {
+          for (let f = first; f < first + many; f++) { ArenaPlainStoreys.face(to, mesh.all[f]!, eye, frame); }
+        }
+      });
     }
   }
-  // The ground is opened about them, and a building is thinned as it is.
-  private thins({ canvas, storeys }: Frame, part: number, ground: boolean): void {
-    const { on } = this, [x, y, wide] = storeys!.about;
-    if (!ground) { on.globalAlpha = part + (1 - part) * ArenaPlainStoreys.thin; return; }
-    on.beginPath();
-    on.rect(0, 0, ...canvas);
-    on.arc(x, y, wide * 0.4 * (1 - part), 0, Math.PI * 2);
-    on.clip('evenodd');
-  }
-  private face({ line, way, ink, panes, beams }: PlainFace, eye: PlainEye, { canvas }: Frame, part = 1): void {
-    const { on } = this, at = eye.all(line), off = [0, 1].some(i =>
+  private static face(on: CanvasRenderingContext2D, { line, way, ink, panes, beams }: PlainFace, eye: PlainEye,
+    { canvas }: Frame): void {
+    const at = eye.all(line), off = [0, 1].some(i =>
       at.every(p => p[i]! < 0) || at.every(p => p[i]! > canvas[i]!));
-    if (off || !ArenaPlainStoreys.seen(line, way, at)) { return; }
+    if (off || !this.seen(line, way, at)) { return; }
     on.fillStyle = on.strokeStyle = ink;
     on.lineWidth = 1;
     on.beginPath();
-    this.round(at);
+    this.round(on, at);
     on.fill();
-    // Its edges stay, whatever is left of it.
-    const was = on.globalAlpha;
-    if (part < 1) { on.globalAlpha = Math.max(was, 0.5); }
     on.stroke();
-    on.globalAlpha = was;
     for (const p of panes) {
       on.fillStyle = p.ink;
       on.beginPath();
-      for (const l of p.lines) { this.round(eye.all(l)); }
+      for (const l of p.lines) { this.round(on, eye.all(l)); }
       on.fill();
     }
     if (!beams.length) { return; }
@@ -131,8 +144,7 @@ export class ArenaPlainStoreys {
     for (const [a, b] of beams) { on.moveTo(...eye.put(a)); on.lineTo(...eye.put(b)); }
     on.stroke();
   }
-  private round(at: readonly On[]): void {
-    const { on } = this;
+  private static round(on: CanvasRenderingContext2D, at: readonly On[]): void {
     for (const [i, p] of at.entries()) { if (i) { on.lineTo(...p); } else { on.moveTo(...p); } }
     on.closePath();
   }

@@ -152,8 +152,8 @@
     "test/small/arena-rests.test.ts": 20,
     "test/small/arena-shown.test.ts": 18,
     "test/small/arena-spared.test.ts": 6,
-    "test/small/arena-storeys-drawn.test.ts": 63,
-    "test/small/arena-storeys.test.ts": 8,
+    "test/small/arena-storeys-drawn.test.ts": 16,
+    "test/small/arena-storeys.test.ts": 2,
     "test/small/arena-walk.test.ts": 12,
     "test/small/armed-once.test.ts": 205,
     "test/small/armed-sign-told.test.ts": 220,
@@ -1654,6 +1654,8 @@
     "test/small/writers.test.ts": 101,
     "test/small/yard.test.ts": 719,
     "test/small/zx-depth-said.test.ts": 9,
-    "test/small/zx-light.test.ts": 98
+    "test/small/zx-light.test.ts": 98,
+    "test/small/arena-stairs.test.ts": 43,
+    "test/small/arena-well.test.ts": 20
   }
 }

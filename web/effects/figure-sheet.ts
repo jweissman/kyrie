@@ -11,7 +11,7 @@ import { SmoothTarget } from './smooth-target';
 export interface Placed {
   one: Stand; glows?: true; from: Box; to: Box; feet: readonly [number, number]; square: readonly [number, number];
 }
-type Stand = Pick<Stood, 'id' | 'at' | 'tall' | 'unit' | 'put' | 'body' | 'pale' | 'burnt'>;
+type Stand = Pick<Stood, 'id' | 'at' | 'row' | 'short' | 'tall' | 'unit' | 'put' | 'body' | 'pale' | 'burnt'>;
 // Somebody to be drawn by the card, and where on the sheet their feet are, in points.
 export interface Cast { one: Stood; feet: readonly [number, number] }
 // Whoever can draw bodies in the round on a sheet so large, its first row the uppermost (web/arenas/figure). It takes

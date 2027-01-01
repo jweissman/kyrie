@@ -6,7 +6,7 @@ import type { ArenaLens } from './arena-lens';
 // whoever walks there, and another where they are going. Each keeps its own thickness however near one comes.
 export class ArenaMarks {
   private readonly ink = { line: '', glow: '', ground: '' };
-  constructor(private readonly on: CanvasRenderingContext2D, private readonly lens: ArenaLens) {
+  constructor(private readonly on: CanvasRenderingContext2D, private readonly lens: Pick<ArenaLens, 'scale' | 'view'>) {
     const css = getComputedStyle(document.documentElement);
     const [line, glow, ground] = ['--accent', '--accent-glow', '--ground'].map(name => css.getPropertyValue(name).trim());
     this.ink = { line: line!, glow: glow!, ground: ground! };

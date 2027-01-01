@@ -14,23 +14,28 @@ type Sunk = (at: Point) => number;
 export interface Hall { view: View; field: WebGLTexture; sky: readonly number[]; fires: readonly Effect[];
   deep: (y: number) => number; seconds: number;
   // The net of light that water throws (DR-705), where there is one.
-  net?: WebGLTexture }
+  net?: WebGLTexture;
+  // How those who are between two storeys are lit, where somebody is.
+  light?: Pick<LitFigure, 'shadows' | 'lit'> }
 
 // Whoever stands on the floor and whatever lies there, with their shadows, and turned over in the water (OR-14180).
 export class HallThings {
   private readonly quads: Quads;
   private readonly pictures: HallPictures;
-  constructor(private readonly card: GlCard, readonly sheet: FigureSheet, private readonly light: LitFigure,
+  constructor(private readonly card: GlCard, readonly sheet: FigureSheet, readonly light: LitFigure,
     shown: (key: string) => WebGLTexture) {
     [this.quads, this.pictures] = [new Quads(card), new HallPictures(card, shown)];
   }
   // The shadow of each lies along the floor, from their feet the way it goes.
-  shadows(all: readonly Placed[], { fires, seconds }: Hall, deep: number): void {
+  shadows(all: readonly Placed[], { fires, seconds, deep: by, light = this.light }: Hall, deep: number): void {
     for (const p of all) {
       if (p.glows || p.one.burnt) { continue; }
       // Whoever lies on the floor is not so high off it.
-      const { at, tall, body } = p.one, high = tall * (1 - 0.75 * (body?.lies ?? 0));
-      for (const s of this.light.shadows({ at, seconds, tall: high }, fires)) { this.shadow(p, s, deep); }
+      const { at, row, short = 1, tall, body } = p.one, high = tall * (1 - 0.75 * (body?.lies ?? 0));
+      for (const s of light.shadows({ at, seconds, tall: high }, fires)) {
+        // On a stair it falls on the steps about them, and none of those hides it.
+        this.shadow(p, { ...s, long: s.long * short }, row === undefined ? deep : by(row + 3));
+      }
     }
     this.people(shade);
   }
@@ -91,15 +96,15 @@ export class HallThings {
   private static readonly colours = Object.values(substances).flatMap(s => s.light ? [s.light.colour] : []);
   private static readonly glows = Array.from({ length: lights },
     (_, i) => GlCard.part(HallThings.colours[i] ?? [0, 0, 0])).flat();
-  private figure({ one: { at, tall, unit, pale, burnt }, from, to, feet, square }: Placed,
-    { fires, seconds, deep }: Hall,
+  private figure({ one: { at, row = at[1], tall, unit, pale, burnt }, from, to, feet, square }: Placed,
+    { fires, seconds, deep, light = this.light }: Hall,
     { sunk, near }: { sunk: number; near: number }): void {
-    const { dim, warm } = this.light.lit({ at, seconds, tall }, fires), by = tall / 1.42;
+    const { dim, warm } = light.lit({ at, seconds, tall }, fires), by = tall / 1.42;
     const line = sunk ? from[1] + (feet[1] / unit - sunk) * square[1] : 2;
     const { told } = this, [wide, high] = [to[2] - to[0], to[3] - to[1]];
     told.fill(0);
     told[2] = burnt ? 1 + burnt : pale ? -pale : dim;
-    told[3] = line; told[4] = 0.3; told[5] = near; told[16] = at[0] * 0.3; told[17] = deep(at[1]);
+    told[3] = line; told[4] = 0.3; told[5] = near; told[16] = at[0] * 0.3; told[17] = deep(row);
     for (const [i, { from: [fx, fy], strong, colour }] of warm.entries()) {
       const n = 6 + i * 4;
       told[n] = fx; told[n + 1] = fy; told[n + 2] = strong; told[n + 3] = HallThings.colours.indexOf(colour);
