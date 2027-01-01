@@ -201,7 +201,12 @@ export class HallPlay {
   get aim(): number { return this.cast.aim; }
   get ready(): number { return this.rules.you?.ready ?? 0; }
   // The great spell that can be let go now, if there is one.
-  get great(): GreatName | undefined { return this.ready >= 2 ? this.rules.you?.great : undefined; }
+  get great(): GreatName | undefined { 
+    const { spell, part } = this.rules.you?.great ?? { part: 0 };
+    return part >= 1 ? spell : undefined;
+  }
+  // How full the ring of it is, from 0 to 1.
+  get second(): number { return this.rules.you?.great?.part ?? 0; }
   // What their virtues have gathered.
   get leant(): readonly Leant[] { return this.rules.you?.leant ?? []; }
   // Nothing in the hall can be used yet.

@@ -87,9 +87,9 @@ export class HallRun {
     Object.assign(this.storm, HallVirtues.signs(virtues));
     this.missile.cast = Charms.cast('missile', this.self.charms.grafts?.[this.missile.ability]);
   }
-  // How many times over what they let go can fill: once more where there is a great spell to let go.
+  // How many of their signature they can hold, and whether there is a great spell to come after it.
   private rings(): void {
-    this.signature.holds = Masteries.signatures(this.self.charms) + (Signatures.great(this.level) ? 1 : 0);
+    Object.assign(this.signature, { holds: Masteries.signatures(this.self.charms), great: !!Signatures.great(this.level) });
   }
   // What is grafted on each of their spells.
   get grafts(): Charmed['grafts'] { return this.self.charms.grafts; }
@@ -102,9 +102,9 @@ export class HallRun {
   get over(): boolean { return this.fight.over || this.won; }
   get standing(): Standing {
     const { level, got, needs, fight: { tick, slots: { balls, panes, likenesses, images }, player } } = this;
-    const { fighter, pace, slow = 1 } = player;
+    const { fighter, pace, slow = 1 } = player, spell = Signatures.great(level);
     return { tick, hp: Math.max(0, fighter.hp), of: fighter.maxHp, level, got, needs, pace: pace * slow,
-      ready: this.signature.part(level), great: Signatures.great(level), bleeds: HallRules.bleeds(fighter),
+      ready: this.signature.part(level), ...spell && { great: { spell, part: this.signature.second(level) } }, bleeds: HallRules.bleeds(fighter),
       balls, panes, likenesses, images,
       ...this.self.charms.virtues && { leant: this.fight.virtues.leant },
       ...this.self.found && { things: this.self.found } };
@@ -184,12 +184,12 @@ export class HallRun {
     return this.receipts;
   }
   private enters(foe: Body): void { this.fight.enters({ ...foe }); }
-  // The signature goes off if it is full, and is then empty; or the great spell, for two of it.
+  // The signature goes off if it is full, and is then empty; or the great spell, for all there is.
   private signs({ signs, great, ...hand }: Hand): Hand {
     const { level, signature, fight, self: { charms } } = this, full = signature.part(level);
     if (!signs || full < 1) { return hand; }
-    const greatest = great && full >= 2 ? Signatures.great(level) : undefined, what = greatest ?? charms.signature;
-    for (let n = greatest ? 2 : 1; n > 0; n--) { signature.spends(level); }
+    const greatest = great && signature.second(level) >= 1 ? Signatures.great(level) : undefined, what = greatest ?? charms.signature;
+    if (greatest) { signature.empties(); } else { signature.spends(level); }
     this.signed = fight.tick + (what ? HallCalled.lasts(what) * HallClock.ticks : 0);
     return { ...hand, ...what ? { lets: { what, to: signs } } : { signs } };
   }

@@ -262,9 +262,9 @@ export class HallScene {
   // The one about whoever plays is the signature's alone, and fills as it does; and the second, without it, as what comes after that does.
   // It swells a little as gold comes to them.
   private rings(ready: number, still: boolean): Ring[] {
-    const { walk: { at, goal }, feel, leant } = this.play, swells = still ? 0 : feel.part('gold');
-    return [{ at, wide: 0.66 + 0.07 * swells, through: 0.6, part: Math.min(1, ready), thick: 2.4 + swells },
-      ...ready > 1 ? [{ at, wide: 0.84 + 0.07 * swells, through: 0.5, part: Math.min(1, ready - 1), thick: 1.8 }] : [],
+    const { walk: { at, goal }, feel, leant, second } = this.play, swells = still ? 0 : feel.part('gold');
+    return [{ at, wide: 0.66 + 0.07 * swells, through: 0.6, part: ready, thick: 2.4 + swells },
+      ...second > 0 ? [{ at, wide: 0.84 + 0.07 * swells, through: 0.5, part: second, thick: 1.8 }] : [],
       ...HallMarks.rings(at, leant), ...feel.rings(at, still), ...goal ? [{ at: goal, wide: 0.3 }] : []];
   }
 }

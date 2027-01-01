@@ -14,16 +14,26 @@ export class HallSignature {
   private static readonly first = 45;
   private static readonly more = 32;
   private got = 0;
-  // How many can be held at once (Masteries).
+  // How many can be held at once (Masteries); and whether what comes after that fills a second ring, for a great spell,
+  // which needs as much as so many signatures: so one comes once or twice in five minutes, and a signature that is let
+  // go meanwhile costs it little.
   holds = 1;
+  great = false;
+  private static readonly greatly = 5;
   static of(slot: Slot): Signature { return { ...slot, ...this.is }; }
   static needs(level: number): number { return this.first + this.more * (level - 1); }
   fills(by: number, level: number): void {
-    this.got = Math.min(HallSignature.needs(level) * this.holds, this.got + by);
+    this.got = Math.min(HallSignature.needs(level) * (this.holds + (this.great ? HallSignature.greatly : 0)), this.got + by);
   }
   // How full it is, from 0 to 1, and to 2 where two can be held; a level has it fill more slowly, and takes nothing
   // from one that is held.
   part(level: number): number { return Math.min(this.holds, this.got / HallSignature.needs(level)); }
+  // How full the second ring is, from 0 to 1.
+  second(level: number): number {
+    return this.great ? Math.max(0, this.got / HallSignature.needs(level) - this.holds) / HallSignature.greatly : 0;
+  }
+  // A great spell takes all there is.
+  empties(): void { this.got = 0; }
   spends(level: number): void { this.got = Math.max(0, this.got - HallSignature.needs(level)); }
   rises(level: number): void {
     const held = Math.floor(this.got / HallSignature.needs(level - 1));

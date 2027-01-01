@@ -48,12 +48,13 @@ export interface Signature extends Slot { many: number; spread: number; near?: n
 // A virtue of whoever plays, and how far what it gathers has come, from 0 to 1 (HallVirtues).
 export interface Leant { virtue: VirtueName; part: number }
 // How whoever plays stands at a tick: their hit points, of how many; their level, with how many sparks they have toward
-// the next and how many it needs; how fast they go; how full their signature is, from 0 to 1; whether they
+// the next and how many it needs; how fast they go; how full their signature is, from 0 to 1; the
+// great spell that they have, and how full the second ring is, which lets it go; whether they
 // bleed; which way from them each pane of force stands that is up; the balls of fire that roll; the likenesses of them
 // there are, and how many mirror images stand about them; how many things they have found and not put on; and what
 // their virtues have gathered.
 export interface Standing { tick: number; hp: number; of: number; level: number; got: number; needs: number;
-  pace: number; ready: number; great?: GreatName; bleeds: boolean; panes: readonly number[]; balls: readonly Rolling[];
+  pace: number; ready: number; great?: { spell: GreatName; part: number }; bleeds: boolean; panes: readonly number[]; balls: readonly Rolling[];
   likenesses: readonly Likeness[]; images: number; things?: number; leant?: readonly Leant[] }
 export interface Rolling { id: number; at: Place }
 // One who looks like whoever plays: a likeness that runs and draws foes off, or a double that casts.

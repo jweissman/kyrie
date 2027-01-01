@@ -110,7 +110,7 @@ export class HallLessons {
   // of them then.
   static readonly signatures: Readonly<Record<SignatureName, { name: string; says: string }>> = {
     vast: { name: 'Fireball, vast', says: 'One, as wide as a room.' },
-    string: { name: 'Fireball, in a string', says: 'Seven small ones, each beyond the last.' },
+    string: { name: 'Fireball, in a string', says: 'Nine small ones, from crowd to crowd.' },
     stays: { name: 'Fireball, lasting', says: 'It stays where it fell, and burns.' },
   };
   static readonly greats: Readonly<Record<GreatName, string>> = { wall_of_fire: 'Wall of Fire', meteor_swarm: 'Meteor Swarm' };

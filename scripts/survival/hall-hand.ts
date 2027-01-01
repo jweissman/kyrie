@@ -67,11 +67,10 @@ export class HallHand {
   private signs(tick: number): Hand {
     if (tick < this.rests) { return {}; }
     const near = this.run.fight.foes.filter(f => HallSpace.far(f.at, this.at) < 6);
-    const { ready, great, hp, of } = this.run.standing;
-    // Whoever has a great spell waits for it, while they are not hurt.
-    if (near.length < 8 || ready < (great && hp > of / 2 ? 2 : 1)) { return {}; }
+    const { ready, great } = this.run.standing;
+    if (near.length < 8 || ready < 1) { return {}; }
     this.rests = tick + 4 * HallClock.ticks;
-    return { signs: this.nearest(near.map(f => f.at)), ...great && ready >= 2 && { great: true } };
+    return { signs: this.nearest(near.map(f => f.at)), ...great && great.part >= 1 && { great: true } };
   }
   private nearest(all: readonly Place[]): Place {
     return all.reduce((a, b) => HallSpace.far(a, this.at) < HallSpace.far(b, this.at) ? a : b);

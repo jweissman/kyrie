@@ -32,22 +32,21 @@ const told = (all: readonly Receipt[], ability: string): Map<string, number> => 
   for (const r of all) { if (r.kind === 'touches' && r.ability === ability) { by.set(r.who, (by.get(r.who) ?? 0) + 1); } }
   return by;
 };
-test('the three Fireballs are three: one is wide, one is a line of small ones, and one tells again and again', () => {
+test('the three Fireballs are three: one is wide, one is a string of small ones, and one tells again and again', () => {
   const near: Place[] = [[6, 0], [6, 1]], all = (s: SignatureName): Receipt[] => goes(run(9, near, s), { signs: to }, 3);
   const [vast, string, stays] = signatureNames.map(all) as [Receipt[], Receipt[], Receipt[]];
-  expect([bursts(vast), bursts(string), bursts(stays)].map(b => b.length)).toEqual([1, 7, 1]);
+  expect([bursts(vast), bursts(string), bursts(stays)].map(b => b.length)).toEqual([1, 9, 1]);
   expect(bursts(vast)[0]!.far).toBeGreaterThan(2 * bursts(string)[0]!.far);
-  const along = bursts(string).map(b => b.at[0] - start[0]);
-  expect(along).toEqual([...along].sort((a, b) => a - b));
+  expect(new Set(bursts(string).map(b => b.tick)).size).toBe(9);
   expect([Math.max(...told(vast, 'fireball').values()), Math.max(...told(stays, 'fireball').values()) >= 4]).toEqual([1, true]);
 });
 test('no missile of the first signature goes with the one that was chosen, and it costs one ring', () => {
   const one = run(9, [[6, 0]], 'vast'), all = one.on(start, { signs: to });
   expect(all.filter(r => r.kind === 'looses' && r.toward)).toEqual([]);
   expect(all.find(r => r.kind === 'signs')).toMatchObject({ what: 'vast' });
-  expect(one.standing.ready).toBeCloseTo(1, 1);
+  expect([one.standing.ready, one.standing.great!.part > 0.7, one.standing.great!.part < 1]).toEqual([1, true, true]);
 });
-test('the key held lets go the greatest spell there is at that level, for two rings, and the signature where only one is full', () => {
+test('the key held lets go the greatest spell there is at that level, for all that there is, and the signature where the second ring is not full', () => {
   const what = (level: number): unknown => {
     const all = run(level, [[6, 0]], 'vast').on(start, { signs: to, great: true });
     return all.flatMap(r => r.kind === 'signs' ? [r.what] : [])[0];
