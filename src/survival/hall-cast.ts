@@ -17,7 +17,7 @@ export class HallCast {
   private static readonly flies = 18;
   // How many seconds from one missile to the next, and from how near: the hall's own rule, as
   // by the books one flies further than is seen, and nobody would come near at all.
-  private static readonly missile = { every: 0.3, reach: 8 } as const;
+  private static readonly missile = { every: 0.3, reach: 7 } as const;
   private static readonly fan = { many: 5, spread: 0.7, every: 10 } as const;
   // The books have a human go thirty feet in a round and a rat fifteen. The hall's round is played at a run, and both
   // go further in it than that, the rats by more (OR-14292): nobody walks away from them. A rat has no reach by them,

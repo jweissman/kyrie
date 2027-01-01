@@ -28,10 +28,10 @@ const played = (plays: Plays, key: string, until: (run: HallRun) => boolean): { 
 const levelled = (): HallRun => played('keeps', 'two', r => !!r.offers).run;
 
 describe('a run in the hall', () => {
-  test('begins with ten, each out of sight, and more come in each half minute than in the last', () => {
+  test('begins with six, each out of sight, and more come in each half minute than in the last', () => {
     const run = begun(), { start } = HallRoom, came: number[] = [];
     run.on(start, { sees: [14, 10] });
-    expect(run.fight.foes).toHaveLength(10);
+    expect(run.fight.foes).toHaveLength(6);
     for (const { at: [x, y] } of run.fight.foes) {
       expect(Math.abs(x - start[0]) > 14 || Math.abs(y - start[1]) > 10).toBe(true);
       expect(HallSpace.far(ground.stood([x, y], HallCast.rat.round), [x, y])).toBeLessThan(0.15);

@@ -8,8 +8,8 @@ import type { Body, FoeKind, Ground, Hall, Place } from './hall-types';
 export class HallTide {
   // How many there are at first; how many more come in the first ten seconds, and in each ten after, than in those
   // before; and the most there are at once.
-  private static readonly first = 10;
-  private static readonly more = { at: 30, by: 14, faster: 0.8 } as const;
+  private static readonly first = 6;
+  private static readonly more = { at: 28, by: 14, faster: 0.8 } as const;
   static readonly most = 110;
   // How much quicker whoever comes in is than the first were, for each ten seconds gone by; and the most of it.
   private static readonly haste = { by: 0.03, most: 1.4 } as const;
