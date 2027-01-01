@@ -3,7 +3,6 @@ import { ArenaHands } from './arena-hands';
 import type { ArenaPainter } from './arena-painter';
 import { ArenaPicked } from './arena-picked';
 import { ArenaPlain } from './arena-plain';
-import type { ArenaLayer } from './arena-layer';
 import { ArenaPerson, type Rules } from './arena-person';
 import { ArenaPlay } from './arena-play';
 import { ArenaTiles } from './arena-tiles';
@@ -14,7 +13,7 @@ import { ArenaWords } from './arena-words';
 
 // What the page is given: the way back; whoever does what its acts name (DR-693); the rules' figures; what is laid
 // over its picture; and whoever would draw it before the plain painter does.
-export interface Given { leave(): void; acted(act: Act): void; rules?: Rules; layers?: readonly ArenaLayer[];
+export interface Given { leave(): void; acted(act: Act): void; rules?: Rules;
   painters?: readonly (() => ArenaPainter)[] }
 
 // The page behind the title's sword (DR-686, OR-14119): the arenas there are, one of them drawn large, somebody who
@@ -47,7 +46,7 @@ export class ArenaPage {
     this.choice.append(...arenas.map(a => this.button(a.name, () => { this.named(a); frame.focus(); })));
     page.append(frame, this.choice, this.card, away);
     this.view = new ArenaView(frame, this.moved.bind(this),
-      [...given.painters ?? [], ArenaPlain.of.bind(ArenaPlain, given.layers)]);
+      [...given.painters ?? [], () => new ArenaPlain()]);
     this.hands = new ArenaHands(this.view, { look: this.look.bind(this), press: this.press.bind(this),
       walk: this.walked.bind(this), moved: this.fold.bind(this), strike: this.strike.bind(this),
       use: this.use.bind(this), frames: () => { this.view.frames.turned(); this.view.wake(); } });

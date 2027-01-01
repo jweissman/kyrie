@@ -1,27 +1,24 @@
 import type { Point, Pointed } from 'kyr-cartographer';
 import { ArenaFigure } from './arena-figure';
-import { ArenaLayers, type ArenaLayer, type LayerSight, type Stood } from './arena-layer';
 import { ArenaMarks } from './arena-marks';
-import type { ArenaPainter, Frame, Thing, Tile } from './arena-painter';
+import type { ArenaPainter, Frame, Stood, Thing, Tile } from './arena-painter';
 import { ArenaPicked } from './arena-picked';
 import { ArenaRatFigure } from './arena-rat-figure';
 import type { Arena } from './arena-types';
 
 type Within = readonly [left: number, top: number, right: number, bottom: number];
 
-// The floor of an arena drawn on a plain canvas, as it is where there is no other painter: its tiles; what lies and
-// whoever stands there, each hidden by what stands before it; and the layers laid under, among and over them.
+// The floor of an arena drawn on a plain canvas, as it is where there is no other painter: its tiles, and what lies
+// and whoever stands there, each hidden by what stands before it. It has no fires, and the light its tiles are painted
+// by.
 export class ArenaPlain implements ArenaPainter {
   readonly name = 'plain';
   readonly canvas = document.createElement('canvas');
   private readonly on = this.canvas.getContext('2d', { alpha: false })!;
-  private readonly layers: ArenaLayers;
   private marks?: ArenaMarks;
   // What stands tall enough to hide somebody, and what each lies within, reckoned once for an arena.
   private tall: { thing: Pointed; within: Within }[] = [];
   private arena?: Arena;
-  constructor(layers: readonly ArenaLayer[] = []) { this.layers = new ArenaLayers(layers); }
-  static of(layers?: readonly ArenaLayer[]): ArenaPlain { return new ArenaPlain(layers); }
   drop(): void { this.canvas.width = 0; }
   private ready({ arena, view, canvas: [wide, tall] }: Frame): void {
     const { canvas } = this;
@@ -35,26 +32,21 @@ export class ArenaPlain implements ArenaPainter {
   }
   paint(frame: Frame): boolean {
     this.ready(frame);
-    const { view, points, tiles, over, things, rings, holes, swing } = frame, { layers, on } = this;
-    const marks = this.marks!;
-    const sight: LayerSight = { ...frame, clear: this.clear.bind(this, points) }, unit = view.scale * points;
+    const { view, points, tiles, over, things, rings, holes, swing } = frame, { on } = this;
+    const marks = this.marks!, unit = view.scale * points;
     const laid = things.filter((t): t is Thing => !('draw' in t));
     marks.cleared(...frame.canvas);
     for (const t of tiles) { this.lay(frame, t); }
-    layers.each(on, l => l.see?.(sight));
     for (const hole of holes) { ArenaRatFigure.hole(on, this.put(frame, hole), unit); }
     for (const t of laid) { this.thing(frame, t, t.shade); }
-    layers.each(on, l => l.under?.(on, sight));
     for (const r of rings) { if (!r.through) { marks.ring(r.at, points, r); } }
     if (swing) { marks.swept(swing.at, points, { facing: swing.facing, swing: swing.part }); }
     for (const one of things) {
       if (!('draw' in one)) { this.lies(frame, one); continue; }
-      layers.each(on, l => l.behind?.(on, sight, one));
-      this.figure(one, sight, rings.find(r => r.through && r.at === one.at)?.through);
+      this.figure(one, points, rings.find(r => r.through && r.at === one.at)?.through);
     }
     for (const t of over) { this.lay(frame, t); }
-    layers.each(on, l => l.over?.(on, sight));
-    return layers.moving;
+    return false;
   }
   private put({ view, points }: Frame, at: Point): [number, number] {
     const [x, y] = view.view(at);
@@ -81,12 +73,6 @@ export class ArenaPlain implements ArenaPainter {
     this.thing(frame, t, t.cut);
     this.on.restore();
   }
-  private clear(points: number, on: CanvasRenderingContext2D, [x, y]: Point, reach: number): void {
-    const box = [x - reach, y - reach, x + reach, y + reach] as const;
-    for (const { thing, within } of this.tall) {
-      if (ArenaPlain.meets(within, box)) { this.marks!.off(thing, points); }
-    }
-  }
   // What stands tall between something and the eye.
   private before([x, y]: Point, [l, t, r, b]: Within): Pointed[] {
     const box = [x - l, y - t, x + r, y + b] as const;
@@ -95,14 +81,14 @@ export class ArenaPlain implements ArenaPainter {
   }
   // Somebody, and their ring if they have one, hidden by whatever tall thing stands between them and the eye, through
   // which the ring is seen faintly.
-  private figure(one: Stood, sight: LayerSight, ring?: number): void {
-    const { at, put, unit, draw, tall, wide } = one, { points } = sight, { on, layers } = this, marks = this.marks!;
+  private figure(one: Stood, points: number, ring?: number): void {
+    const { at, put, unit, draw, tall, wide } = one, { on } = this, marks = this.marks!;
     const before = this.before(at, [wide + 0.3, tall, wide + 0.4, 0.5]);
     on.save();
     for (const p of before) { marks.off(p, points); }
-    if (ring && !layers.shades) { ArenaFigure.shadow(on, put, unit); }
+    if (ring) { ArenaFigure.shadow(on, put, unit); }
     if (ring) { marks.ring(at, points); }
-    if (!layers.each(on, l => l.figure?.(on, sight, one))) { draw(on, put, unit); }
+    draw(on, put, unit);
     on.restore();
     for (const p of ring ? before : []) {
       on.save();
