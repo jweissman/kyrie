@@ -577,7 +577,7 @@
      "A man lies carved on the lid, with a dog at his feet.",
      "A knight lies on the lid in his armour, with his helmet beside him, and his face is young.",
      "An old man is carved on the lid, sitting up, with a book open on his knees.",
-     "A crowned figure lies on the lid. The crown has been gilded, and the gold is still in the folds."
+     "A crowned figure lies on the lid. The crown was gilded once, and hands have worn it back to the stone."
     ],
     "she": [
      "A woman lies carved on the lid. Her hands are open.",
@@ -896,30 +896,9 @@
      "thirty"
     ]
    }
-  },
-  "figures": {
-   "discriminator": "of",
-   "groups": {
-    "any": [
-     "he",
-     "he",
-     "he",
-     "she",
-     "she",
-     "she",
-     "none",
-     "none",
-     "two",
-     "child"
-    ]
-   }
   }
  },
  "templates": {
-  "figure": {
-   "__no_id": true,
-   "of": "=lookup(figures, any)"
-  },
   "shelfOfBooks": {
    "__no_id": true,
    "state": "=lookup(shelfStates, #age)"
@@ -963,7 +942,6 @@
   "tomb": {
    "__no_id": true,
    "state": "=lookup(tombLids, #figure)",
-   "words": "=lookup(tombWords, #figure)",
    "wear": "=lookup(tombAges, #age)",
    "person": "=lookup(people, #figure)",
    "place": "=lookup(places, any)",

@@ -47,6 +47,14 @@ describe('what a thing holds that the map drew for itself', () => {
     }
   });
 
+  it('has words of its own on every tomb of a floor, the same whatever order the tombs are named in', () => {
+    const tombs = Array.from({ length: 20 }, (_, n) => `crypt/tomb/${n}`);
+    const cut = (named: string[]) => tombs.map(name =>
+      Contents.of({ name, kind: 'tomb', room: 'crypt', age: 2, tombs: named })!.says.find(s => s.startsWith('Cut in the stone'))!);
+    expect(new Set(cut(tombs)).size).toBe(tombs.length);
+    expect(cut([...tombs].reverse())).toEqual(cut(tombs));
+  });
+
   it('is nothing for a kind that the world has no answer for yet', () => {
     expect(Contents.of({ name: 'hall/pillar/1', kind: 'pillar', room: 'hall' })).toBeUndefined();
   });

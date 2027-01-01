@@ -13,6 +13,8 @@ export interface Asked {
   // The room's name, or its id; what the room is for (RoomUse); how old it is, 0 to 3; and what it is built in
   // (StructureTheme). Any of them may be left out.
   room?: string; use?: string; age?: number; theme?: string;
+  // The names of the tombs on its floor, so that no two of them have the same words cut in them.
+  tombs?: readonly string[];
 }
 export interface Book { title: string; note?: string }
 // says: whole sentences, in order. books: the spines that can be read, where it holds books.
@@ -32,7 +34,7 @@ export class Contents {
     // What has stood there for an age is told as what is left of it.
     const left = age === 'old' || age === 'ancient' ? `${keeps}_left` : keeps;
     const draw = new ContentsDrawn(asked.name, { age, keeps: left, theme: asked.theme ?? '' });
-    const held = asked.kind === 'tomb' ? this.tomb(draw) : asked.kind === 'crate' ? this.crate(draw)
+    const held = asked.kind === 'tomb' ? this.tomb(draw, asked) : asked.kind === 'crate' ? this.crate(draw)
       : keeps === 'books' ? this.books(draw, asked.use === 'books') : this.shelf(draw, age);
     const land = asked.theme && asked.theme in data.tables.lands.groups ? [this.filled(draw.of('land'))] : [];
     return { ...held, says: [...held.says, ...land] };
@@ -47,10 +49,14 @@ export class Contents {
     return { title: 'A crate', says: /one dark cake/.test(String(v.wear)) ? [String(v.wear)]
       : [this.filled(v), String(v.wear)] };
   }
-  private static tomb(draw: ContentsDrawn): Held {
-    // Whom it is carved for, and then the lid, the words and the name that go with them.
-    const v = draw.of('tomb', { figure: String(draw.of('figure').of) });
-    return { title: 'A tomb', says: [this.filled(v), `Cut in the stone is: ${this.filled(v, 'words')}`, String(v.wear)] };
+  // The words cut in it, and then the figure and the name that go with them. They are dealt among the tombs of its
+  // floor, so that none says another's until all the words there are have been said.
+  private static tomb(draw: ContentsDrawn, { name, tombs = [] }: Asked): Held {
+    const all = Object.entries(data.tables.tombWords.groups as Record<string, string[]>)
+      .flatMap(([of, words]) => words.map(cut => ({ of, cut })));
+    const dealt = Draw.deal('tombs', all.map(w => w.cut), [...new Set([...tombs, name])]).get(name);
+    const { of: figure, cut } = all.find(w => w.cut === dealt)!, v = draw.of('tomb', { figure });
+    return { title: 'A tomb', says: [this.filled(v), `Cut in the stone is: ${this.put(cut, v)}`, String(v.wear)] };
   }
   // No title twice on a shelf; a note in some of the books, and never the same number on every shelf.
   private static books(draw: ContentsDrawn, library: boolean): Held {
