@@ -32,9 +32,9 @@ interface Went { build: string; by: Plays; lasted: number; near: number; goes: n
 // lines say which do.
 export class HallBuilds {
   static readonly all: Readonly<Record<'fire' | 'shield' | 'many', Build>> = {
-    fire: { spells: ['burning_hands', 'grease', 'flaming_sphere', 'fireball'], plays: 'minds', weak: 'archer',
+    fire: { spells: ['burning_hands', 'grease', 'fireball'], plays: 'minds', weak: 'archer',
       primary: 'burning_hands',
-      charms: { grafts: { burning_hands: ['widen', 'fork'], flaming_sphere: ['chain'], fireball: ['chain'],
+      charms: { grafts: { burning_hands: ['widen', 'fork'], fireball: ['chain'],
         grease: ['fork'] } } },
     shield: { spells: ['force_shield', 'cone_of_cold'], plays: 'stands', weak: 'ogre', primary: 'force_shield',
       charms: { slots: { signature: 'echo' }, grafts: { force_shield: ['return', 'echo'], cone_of_cold: ['fork'] } } },
