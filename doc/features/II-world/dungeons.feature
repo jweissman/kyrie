@@ -1702,3 +1702,15 @@ Feature: Dungeons and sites
     Spec: test/structures-drawn.test.ts
     In: the fittings of a great place
     Test: leaves the space between the tripod legs open even in a bay wider than the telescope
+
+  @OR-14190 @P3 @requirement
+  Scenario: The moon's floor walked backward through its phases wakes the mathematician's stone
+    Wanted: "you unlock Mathematician prestige class by walking the circle of moon phases in counter-clockwise order" | the owner, 31
+      December (asks/2026-12-31-secrets-of-the-throne-room.md; DR-696)
+    How: the phases are things with a place and an order in the arena's data, laid clockwise as a month goes; a secret is a few plain
+      values: what is trodden, in which order, what answers. A lit phase is a light of the hall's own field. Acceptance: twelve in
+      their order back from the full moon raise the stone, from any way in to the ring; a wrong one puts out all, and may be the first of
+      the next; clockwise does nothing; the page says no word of it; it is told once, on a shelf or a tomb of the castle; then a
+      second secret is added with no new code but its values
+    Status: open (31 Dec)
+    When: M22-gamma, Game and World, after OR-14149

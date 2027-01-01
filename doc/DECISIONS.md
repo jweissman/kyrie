@@ -5955,3 +5955,31 @@ The light through the windows takes the direction that casts the shadows. The gl
 remains visible and throws no light across the room.
 The glass is judged in the room. The twelve petals and the three lights of moon, sun and star are the
 drawing on its wall. Only the fine seams fall away on a small plan.
+
+### DR-696 · The hall keeps secrets, and each is found by doing what its calling would do · 2026-12-31 · active
+
+The owner, 31 December: "you unlock Mathematician prestige class by walking the circle of moon phases in counter-clockwise order (ie
+'going back in time')"; "we could hide other prestige classes in the throne room in different ways". The lead's calls, which can be
+taken back:
+
+- **The act is the calling in small.** Who walks the moon backward round its floor has begun to think as a mathematician does. No
+  secret is a wall pressed by chance or a number typed.
+- **The place answers as one goes right.** Each phase trodden in its turn is lit a little under the foot, and all go dark at a wrong one.
+  So whoever stumbles on two in a row knows that there is something there, and may find the rest by thought.
+- **Somewhere it is told,** slantwise: in the margin of a book on a shelf, in the words on a tomb, by somebody old. Nothing counts the
+  secrets, or says that one is near.
+- **It opens a door that has another.** A ninth stone rises by the pool, and is the calling's from then on. In a life the same calling is
+  taught by somebody (DR-538), so nobody is shut out who never looked.
+- **Each leans on what the hall already does,** and none on a rule of its own. The first six to try:
+  - the mathematician: the moon's floor walked backward, from the full moon round to the full;
+  - the shadow-walker: from the door to the throne, and never once in the light of a fire;
+  - the dancer: the star's eight points trodden, no step like the last, without standing still;
+  - the seer: to stand at the pool till the water is quite still, and then not to move when what is in it does;
+  - the keeper of the grove: to be under the tree when a leaf falls, and let it light on them;
+  - the keeper of the flame: every brazier tended in one visit, the coldest first.
+- **The mathematician's is made first,** for it needs only the floor and the feet.
+
+Trade-off: most who play will never find them, and that is their worth. They are few and cheap, and no great work hangs on one.
+
+[The ask](architecture/mission-22/beta/asks/2026-12-31-secrets-of-the-throne-room.md). Adds to: DR-234, DR-538, DR-691, DR-693. Rows:
+OR-14190, OR-14149, OR-14181.
