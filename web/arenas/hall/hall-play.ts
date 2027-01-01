@@ -172,7 +172,7 @@ export class HallPlay {
     this.shield.on(ms, rules.you?.panes);
     this.globe.on(ms);
     this.hexes.on(ms);
-    this.casts.on(held);
+    this.casts.on(held, walk.at);
     for (const { ends, way, met } of bolts.on(held, this.hand)) { this.came(ends, way, met); }
     // Standing, they turn to what they shoot at.
     if (!went && this.arm > 0) { walk.turn(cast.aim, ms); }
