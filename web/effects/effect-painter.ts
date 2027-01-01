@@ -1,8 +1,9 @@
 import type { Cell, Layer } from './effect-plan';
 import { corners, effect, light } from './effect-shader';
 import { FireLight } from './fire-light';
-import type { Box, Rgb, Substance, View } from './effect-types';
+import type { Box, Point, Rgb, Substance, View } from './effect-types';
 
+export interface Seen { view: View; walkers: readonly Point[] }
 interface Program { made: WebGLProgram; at: Map<string, WebGLUniformLocation | null> }
 // A substance to be drawn wherever it is on the sheet, all at once: six corners to each place.
 interface Batch { what: Substance; lights: boolean; corners: number[] }
@@ -23,7 +24,7 @@ export class EffectPainter {
   // How many of the canvas's points there are to one of the light's.
   private static readonly coarse = 8;
   // What each corner is told (effect-shader's attributes), four numbers each.
-  private static readonly each = ['place', 'shape', 'turn', 'own'];
+  private static readonly each = ['place', 'shape', 'turn', 'own', 'stands'];
   constructor(private readonly light: FireLight) {
     this.sheet.addEventListener('webglcontextlost', e => {
       e.preventDefault(); this.programs.clear(); this.round = undefined;
@@ -31,11 +32,15 @@ export class EffectPainter {
   }
   // How far each light goes every way about it, a row to each; the first is no light's.
   private readonly rows = new Map<string, number>();
+  private holes: number[] = [];
   private known = '';
   private round?: WebGLTexture;
   get able(): boolean { return !!this.gl && !this.gl.isContextLost(); }
   // Where on the sheet each cell's picture is, and where the light of all of them is, for the whole of the view.
-  paint(cells: readonly Cell[], lights: readonly Cell[], view: View): { places: Map<Cell, Box>; lit: Box } {
+  // walkers: where those who walk there stand, about whom a mist parts.
+  paint(cells: readonly Cell[], lights: readonly Cell[], seen: Seen): { places: Map<Cell, Box>; lit: Box } {
+    const { view, walkers } = seen;
+    this.holes = EffectPainter.parted(lights, walkers);
     const { gl } = this, { coarse, wide } = EffectPainter, by = Math.max(coarse, view.wide / wide);
     const lit: Box = [0, 0, Math.ceil(view.wide / by), Math.ceil(view.tall / by)];
     const { places, tall } = EffectPainter.places(cells, lit[3] + 2);
@@ -62,10 +67,7 @@ export class EffectPainter {
     on.beginPath(); on.rect(0, 0, wide, tall); on.clip();
     on.globalCompositeOperation = 'destination-out';
     on.beginPath();
-    for (const { drawn } of this.light.blocks?.all ?? []) {
-      for (const [i, [px, py]] of drawn.entries()) { on[i ? 'lineTo' : 'moveTo'](x / by + px * at, y / by + py * at); }
-      on.closePath();
-    }
+    this.light.blocks?.traced(on, [x / by, y / by, at]);
     on.fill();
     on.restore();
   }
@@ -103,6 +105,13 @@ export class EffectPainter {
     }
     gl.viewport(0, 0, wide, sheet.height);
   }
+  // Eight places at the most that a mist gives way at, and how far: about whoever walks, all the way; about a fire, by
+  // its warmth, less and further.
+  private static parted(lights: readonly Cell[], walkers: readonly Point[]): number[] {
+    const about = walkers.map(([x, y]) => [x, y, 1.25, 0.85]);
+    const fires = lights.map(({ of }) => [...of.at, FireLight.reach(of) * 0.4, 0.8]);
+    return Array.from({ length: 8 }, (_, i) => [...about, ...fires][i] ?? [0, 0, 0, 0]).flat();
+  }
   // In rows, the tallest first, each picture with a clear point about it.
   private static places(cells: readonly Cell[], top: number): { places: Map<Cell, Box>; tall: number } {
     const places = new Map<Cell, Box>();
@@ -137,6 +146,7 @@ export class EffectPainter {
       to.push((l + a * (r - l)) / broad, (u + b * (d - u)) / broad);
       to.push(shape.long, shape.from, shape.to, shape.hollow ?? 0);
       to.push(wx, wy, shape.flat, of.strong ?? 1, own[0], own[1], up, row);
+      to.push(of.at[0], of.at[1] - (of.high ?? 0), of.size * broad, 0);
     }
   }
   private static part(c: Rgb): number[] { return c.map(n => n / 255); }
@@ -151,6 +161,8 @@ export class EffectPainter {
       gl.uniform3fv(this.at(program, 'colours'), what.colours.flatMap(c => EffectPainter.part(c)));
       gl.uniform4fv(this.at(program, 'body'), [rises, widens, sways, starts]);
       gl.uniform4fv(this.at(program, 'grain'), [grain.size, grain.long, grain.ragged, 0]);
+      gl.uniform4fv(this.at(program, 'last'), [grain.aside ?? 0, grain.gaps ?? 0, what.shy ?? 0, 0]);
+      if (what.shy) { gl.uniform4fv(this.at(program, 'holes'), this.holes); }
       gl.uniform4fv(this.at(program, 'more'), [grain.loose ?? 0, grain.sharp ?? 0, strong, hides]);
     }
     gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(all), gl.STREAM_DRAW);
