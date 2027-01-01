@@ -852,8 +852,8 @@ Feature: Aims and the gold thread
   Scenario: What answers the danger here comes before a step that risks the same fight
     Spec: test/small/keeper-roused-by-delay.test.ts
     In: an act that outlasts a keeper's patience
-    Test: comes after what would send them off, and before the way back alone
-    Sources: OR-11709
+    Test: comes after the way back, and after what would send them off
+    Sources: OR-11709; OR-14120
 
   Scenario: The gold leads back in to none of a site past what could end the company, the pages looked at or not
     Spec: test/small/gold-site-rest.test.ts

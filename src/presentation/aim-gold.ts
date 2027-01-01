@@ -38,7 +38,7 @@ export class AimGold {
   // Gold on what is no step of the aim's: taken off, with what its way comes to said (AimStops).
   static misplaced(c: AimCase): Answer | undefined { return c.gold ? this.off(c, c.stops.of(c.gold)) : undefined; }
   private static off(c: AimCase, ended?: Ended): Answer {
-    const acts = this.risks(c, c.gold) ? this.answered(c, c.gold!) : c.acts;
+    const acts = this.answering(c);
     return { again: { ...c.at, acts: AimAnswer.ungilded(acts, c.gold), ...ended ? { ended } : {} } };
   }
   // First of the four as the gold, a step that risks a fight goes back after what answers the danger here, where that
@@ -46,7 +46,9 @@ export class AimGold {
   // driving off of them she was led to unsay the glyph past them, at which they fell on her and she died (OR-11709).
   // Never after a worse risk (a charge pelted from afar in the haulers' hall, a snare besides, talirawe's warrior dead
   // of it), nor for the way back alone.
-  private static answered(c: AimCase, gold: Promoted): Promoted[] {
+  static answering(c: AimCase): Promoted[] {
+    const { gold } = c;
+    if (!gold || !this.risks(c, gold)) { return c.acts; }
     const own = this.graver(gold), first = c.acts.filter(a => a !== gold && a.tier < gold.tier && a.why !== 'retreat'
       && this.graver(a).every(kind => own.includes(kind)));
     return [...first, ...c.acts.filter(a => !first.includes(a))];

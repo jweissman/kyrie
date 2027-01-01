@@ -73,8 +73,9 @@ ${DeepSounds.beside({ id: 'singers', room: 'last', temperament: 'territorial', h
       .toEqual([true, false]);
     // Something else worth doing is gold, and the page says why.
     expect(gold(t)).toEqual(['Out to the green']);
+    // Four are as many as may go, so that they are told of no hands to look for (OR-13989).
     expect(said).toBe('What is left of the choir lies past more than the company can take as it stands: '
-      + 'more hands, or more seasoning, first. Look for either at Hythe.');
+      + 'more seasoning, first. Look for paid work at Hythe.');
   });
   it('is gone in to in gold by a company it is no match for, the row saying so', async () => {
     const { t, row } = await at(1);

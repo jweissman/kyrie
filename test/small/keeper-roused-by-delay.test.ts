@@ -8,7 +8,9 @@ import type { Frame } from '../../src/creation/protocol';
 // What spends the last of a keeper's patience begins their fight (Marks.rouses; OR-10913, a life walked by the gold on
 // the page): at a walled stair the dead set to keep it had given their warning, the gold was "break the wall down", and
 // they came on and felled the one who followed it. An act that takes the time they will not give says so on its row;
-// and where their fight could end the one who plays, it is as beginning it is: asked first, and never gold.
+// and where their fight could end the one who plays, it is as beginning it is: asked first, and never gold. Since 31
+// December the way back is gold there, as from any other foe beyond the company (OR-14120): with the step no gold and
+// still the first row, two thieves had gone on by it, and the life ended.
 const stair = (keepers: string): string => `
   Place road "the old workings" is site.
   Place mouth "the mouth" is room within road indoors.
@@ -42,9 +44,9 @@ describe('an act that outlasts a keeper\'s patience', () => {
     expect(act.marks).toEqual([expect.objectContaining({ kind: 'fight', ask: true,
       said: 'The spiders will not wait for it, and it means a fight: '
         + 'You may well lose to them.' })]);
-    expect(t.gold).toEqual([]);
-    const said = 'Your aim\'s way on is to break the wall down, at a risk.';
-    expect(t.glance.continuance).toMatchObject({ kind: 'led', said });
+    expect([act.continues, t.gold.map(a => a.label)]).toEqual([undefined, ['To the mouth']]);
+    const said = 'The spiders warn you off, and are beyond you as you are: go back while you can.';
+    expect(t.glance.continuance).toMatchObject({ kind: 'gilded', said });
   });
   it('is gold still where the fight is no danger, its row saying who will not wait', async () => {
     const { act, row } = await come('"the rat" at head { Role "a rat". Species rat. Numbers 1. Level 1.', 6);
@@ -72,11 +74,13 @@ describe('an act that outlasts a keeper\'s patience', () => {
   });
   // Beside what answers them and risks no more than their fight does, the step is not first of the four: a mage of k7,
   // led to unsay the glyph before the driving off of the little dragons that had warned her off, died of it (OR-11709).
-  it('comes after what would send them off, and before the way back alone', async () => {
+  // The way back is before both (it was last): driving them off is likely and not sure, and failing it is the same fight
+  // (OR-14122).
+  it('comes after the way back, and after what would send them off', async () => {
     const led = async (more = '') => (await come('"the spiders" at head { Role "spiders". Species spider. Numbers 2. Level 1.',
-      1, { more })).t.glance.acts.map(a => a.why === 'retreat' ? 'back' : a.label.split(' · ')[0]);
+      1, { more })).t.glance.acts.map(a => a.whys.includes('retreat') ? 'back' : a.label.split(' · ')[0]);
     expect(await led('Initially Assert bandSort(keepers, sort_beast).'))
-      .toEqual(['Drive off the spiders', 'Break the wall down', 'back']);
-    expect(await led()).toEqual(['Break the wall down', 'back']);
+      .toEqual(['back', 'Drive off the spiders', 'Break the wall down']);
+    expect(await led()).toEqual(['back', 'Break the wall down']);
   });
 });
