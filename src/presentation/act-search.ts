@@ -136,7 +136,11 @@ export class ActSearch {
   }
   // Or, with nothing but hope of what brings it, a place so named and not tried yet, where a way known goes to it.
   private sure(known: ReadonlyMap<string, Plan>): Plan | undefined {
-    const plan = this.least(this.go(this.untried), known);
+    const { untried } = this, { byId } = EntityIndex.of(this.campaign.module.entities);
+    // A house or a town so named is come to where the nearest place known in it is.
+    const about = untried.filter(id => !this.ways.to(id)).flatMap(id => this.near(id, !!AimSought.site(byId, id)) ?? [])
+      .map((way): Plan => ({ price: way.reach.price, ways: [way] }));
+    const plan = ActPrice.least([...about, this.least(this.go(untried), known)].flatMap(p => p ?? []), p => p.price);
     return plan && !plan.price[1] ? plan : undefined;
   }
   private get names(): string[] {

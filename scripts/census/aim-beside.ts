@@ -5,6 +5,7 @@ import { ActSearch, type ActFound } from '../../src/presentation/act-search';
 import { type AimLead, AimLeading } from '../../src/presentation/aim-lead';
 import { AimSought } from '../../src/presentation/aim-sought';
 import { CompanyRecall } from '../../src/presentation/company-recall';
+import { DangerSense } from '../../src/presentation/danger-sense';
 import { Outmatched } from '../../src/presentation/outmatched';
 import { Undertakings } from '../../src/presentation/undertakings';
 import { Processes } from '../../src/process';
@@ -30,10 +31,11 @@ export interface Beside {
   ahead?: true;
   // Which life it is of, and whether the aim is the one followed.
   life: string; followed?: true;
-  ms: number; was: number;
+  // How long each took; and how many fights the search played out for it that were not kept already.
+  ms: number; was: number; fights: number;
 }
 interface Led { lead: AimLead; was: number }
-type Found = Pick<Beside, 'found' | 'threw' | 'ms'>;
+type Found = Pick<Beside, 'found' | 'threw' | 'ms' | 'fights'>;
 export class AimBeside {
   static readonly here = 'here';
   static readonly none = 'nowhere';
@@ -111,11 +113,14 @@ export class AimBeside {
         acts: waitsOn.every?.ends.map(l => l.act ?? l.at ?? '') ?? [] } };
   }
   private static asked(campaign: CampaignView, here: string, def: Objective): Found {
-    const from = performance.now();
-    try {
-      const found = ActSearch.of(campaign, here, def);
-      return { found, ms: performance.now() - from };
-    } catch (e) { return { threw: String((e as Error).stack).slice(0, 400), ms: performance.now() - from }; }
+    const from = performance.now(), before = DangerSense.played;
+    const said = this.answer(campaign, here, def);
+    return { ...said, ms: performance.now() - from, fights: DangerSense.played - before };
+  }
+  private static answer(campaign: CampaignView, here: string, def: Objective): Pick<Found, 'found' | 'threw'> {
+    try { return { found: ActSearch.of(campaign, here, def) }; } catch (e) {
+      return { threw: String((e as Error).stack).slice(0, 400) };
+    }
   }
   // Where the old lead first goes from here.
   private static led(campaign: CampaignView, here: string, lead: AimLead): string {

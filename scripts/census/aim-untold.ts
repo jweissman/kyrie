@@ -1,5 +1,6 @@
 import { EntityIndex, ObservationText } from 'kyr-lang';
 import type { CampaignView } from '../../src/campaign-view';
+import { Processes } from '../../src/process';
 import type { ActFound, ActStop } from '../../src/presentation/act-search';
 
 // What a life has been told so far, by the words of its pages and of what came of each act, for whether the reason of
@@ -35,9 +36,12 @@ export class AimUntold {
   }
   // What the search's step turns on that no text has named: where it goes, whom it asks, what it is to have, and the
   // fight that it goes round or asks a hand for.
+  // The place that the aim's author says it is at is the aim's own word.
   untold(campaign: CampaignView, aim: string, { step, stopped }: ActFound): string[] {
     const ids = [step?.at, step?.whom, step?.thing, step?.seller].flatMap(id => id ?? []);
-    return [...new Set(ids)].filter(id => !this.told(campaign, id))
+    const def = campaign.module.objectives?.find(o => o.id === aim);
+    const { actionAt, routeTo } = def ? Processes.of(campaign, def).target : {};
+    return [...new Set(ids)].filter(id => id !== actionAt && id !== routeTo && !this.told(campaign, id))
       .concat(stopped.flatMap(s => this.fight(campaign, aim, s)));
   }
   private fight(campaign: CampaignView, aim: string, stop: ActStop): string[] {

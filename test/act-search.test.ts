@@ -45,7 +45,7 @@ describe('the search back from an aim', () => {
     await t.perform('go(t__track,t__hall)');
     expect(said(t)).toMatchObject({ to: undefined, at: 't__hall', act: 't__ring', stopped: [] });
   });
-  // DR-706: of a fight that nobody has told of it says nothing; heard, or warned of by whoever gave the aim, it does.
+  // DR-707: of a fight that nobody has told of it says nothing; heard, or warned of by whoever gave the aim, it does.
   it('says the step that would end the company, and that it would, only by what the company knows of it', async () => {
     const fear = async (aim: string, known = '') => {
       const t = (await Tiny.start(barrow(aim, `${wolves('far')} ${known}`), { horizon: rules })).follow('hear');
@@ -73,6 +73,27 @@ describe('the search back from an aim', () => {
     const t = (await Tiny.start(past, { horizon: rules })).follow('hear');
     await t.perform('go(t__track,t__hall)');
     expect(said(t)).toMatchObject({ to: 't__near', hope: true });
+  });
+  it('goes to the place its author says before any room that may hold what is wanted', async () => {
+    const t = (await Tiny.start(barrow(`Relation told(group). Objective back when not told(party) toward yard "Say so in {yard}.".`),
+      { horizon: rules })).follow('back');
+    await t.perform('go(t__track,t__hall)');
+    expect(said(t)).toMatchObject({ to: 't__yard', act: 'go', price: [0, 0, 0, 60] });
+  });
+  // DR-707: what a shop keeps is known to whoever has stood in it, or at the foot of the way that wants it.
+  it('buys what a way wants only once it is told who sells it', async () => {
+    const t = (await Tiny.start(`Place town "Holm" is settlement. Place green "the green" is room within town outdoors.
+      Place shop "the chandlery" is room within town indoors. Passage shop_door "the chandlery door" is door between green and shop.
+      Place spire "the tower" is site. Place floor "the floor of the tower" is room within spire indoors.
+      Place foot "the foot of the tower" is wilderness. Passage track "the track" is path between green and foot taking 30 minutes.
+      Passage up "the broken stair" is steps between foot and floor needing climbing or rope.
+      Person nest "Nest" at shop { Role "a chandler". Peaceable. Pronouns she. Sells rope for 2 coin from 3. }
+      Initially Set quantity(party, gold) to 5. Company party "You" of 1 at green. Goal false.
+      Objective climb when not been(party, floor) toward floor "Climb the tower.".`,
+    { party: [{ name: 'Wenna', raceId: 'human', classId: 'fighter' }], horizon: ['belongings', 'services'] })).follow('climb');
+    expect(said(t).thing).toBeUndefined();
+    await t.perform('go(t__track,t__foot)');
+    expect(said(t)).toMatchObject({ to: 't__green', at: 't__shop', thing: 'rope', seller: 't__nest' });
   });
   it('says what nothing known brings, and why', async () => {
     const t = (await Tiny.start(barrow(bell('far')).replace('Passage two "the long way" is path between hall and far taking 30 minutes.',

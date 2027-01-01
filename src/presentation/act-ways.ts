@@ -6,6 +6,7 @@ import { AimMeans } from './aim-means';
 import { type BandBy, BandKnown } from './band-known';
 import { CompanyRecall } from './company-recall';
 import { CompanySenses } from './company-senses';
+import { FightBudget } from './fight-budget';
 import { Guarded } from './guarded';
 import { Knowing } from './knowing';
 import { KnownWays } from './known-ways';
@@ -26,7 +27,8 @@ export interface ActShut { from: string; to: string; bar?: string; needs?: reado
 type Tree = ReadonlyMap<string, ActReach>;
 type Asked = Pick<ActReach, 'price' | 'opens'>;
 // What a way asks: something worked where it is, an hour waited for, or what would open it, by any of these kinds.
-interface Bar { bar?: string; worked?: ActOpener; hour?: true; needs: readonly string[] }
+// said: the way itself asks for them, and so the page says at its foot who sells them (Threshold).
+interface Bar { bar?: string; worked?: ActOpener; hour?: true; needs: readonly string[]; said?: boolean }
 
 // The ways the company knows, each with its price (ActPrice), for the search back from an aim (ActSearch): nothing here
 // is a case of its own. A way shut is one that asks for its opener, where that is known; a way through dwellers costs
@@ -64,7 +66,7 @@ export class ActWays {
     for (const { from, to } of ActWays.legs(reach)) {
       const key = ActWays.key(from, to);
       if (this.weights.has(key)) { continue; }
-      const price = this.danger(from, to);
+      const price = this.weigh(() => this.danger(from, to));
       this.weights.set(key, price);
       more ||= price !== ActPrice.none;
     }
@@ -75,7 +77,7 @@ export class ActWays {
   dread(place: string): Price { return this.weights.get(place) ?? ActPrice.none; }
   reckoned(place: string): boolean {
     if (this.weights.has(place)) { return false; }
-    this.weights.set(place, this.dreaded(place) ? ActPrice.deadly : ActPrice.none);
+    this.weights.set(place, this.weigh(() => (this.dreaded(place) ? ActPrice.deadly : ActPrice.none)));
     return this.dread(place) !== ActPrice.none;
   }
   // By whom a place could end the company, and how it knows of them: the first that a fight of it would be so with.
@@ -87,6 +89,11 @@ export class ActWays {
     }
     return undefined;
   }
+  // So many fights are played out for a page and no more, a fight near the line of its odds taking up to 192 of them:
+  // one they leave open may go hard, and goes on being weighed at the next page, each fight played being kept.
+  private static readonly fights = 24;
+  private readonly budget = new FightBudget(ActWays.fights, Infinity);
+  private weigh(price: () => Price): Price { return FightBudget.within(this.budget, price) ?? ActPrice.risky; }
   private dreaded(place: string): boolean {
     return Guarded.dread(this.campaign, place, b => !!this.known.of(b)).answer();
   }
@@ -141,11 +148,11 @@ export class ActWays {
   // What a way asks before it is gone by, and what that costs; none where nothing the company knows would open it.
   private asked(way: WayInfo, had: Tree): Asked | undefined {
     if (way.status !== 'blocked' && way.status !== 'needs') { return ActWays.free; }
-    const { bar, worked, hour, needs } = this.bar(way);
+    const { bar, worked, hour, needs, said } = this.bar(way);
     if (worked) { return this.worked(worked, way, had); }
     // Open of itself when the hour comes round.
     if (hour) { return { price: ActPrice.minutes(ActWays.night), opens: [] }; }
-    const source = this.source(needs, had);
+    const source = this.source(needs, had, said);
     if (source) { return { price: had.get(source.at)!.price, opens: [source] }; }
     this.shut.push({ from: way.from, to: way.to, ...bar ? { bar } : {}, ...needs.length ? { needs } : {} });
     return undefined;
@@ -159,14 +166,15 @@ export class ActWays {
   }
   private barred(way: WayInfo): Bar {
     const { campaign: c } = this, party = c.playerActor ?? 'party', bar = WayBars.at(c, way.from, way.to);
-    const own = bar ? WayBars.opening(c, party, bar) : undefined, gear = bar ? WayBars.gear(c, party, bar) : undefined;
+    const own = bar ? WayBars.opening(c, party, bar) : undefined, far = bar ? WayBars.gear(c, party, bar) : undefined;
     if (bar && own?.able) { return { bar, worked: { at: own.at ?? way.from, thing: bar }, needs: [] }; }
-    if (gear?.able && VisitedPlaces.of(c, party).has(gear.at)) {
-      return { worked: { at: gear.at, thing: gear.gear }, needs: [] };
-    }
+    // What stands elsewhere and opens it, and what that asks, are known once the company has been where it stands.
+    const gear = far && VisitedPlaces.of(c, party).has(far.at) ? far : undefined;
+    if (gear?.able) { return { worked: { at: gear.at, thing: gear.gear }, needs: [] }; }
     if (WayBars.hour(c, way.passage)) { return { hour: true, needs: [] }; }
-    return { ...bar ? { bar } : {}, needs: [...own?.needs ?? gear?.needs ?? [],
-      ...AimMeans.needs(c, way.passage)] };
+    const asked = AimMeans.needs(c, way.passage);
+    return { ...bar ? { bar } : {}, needs: [...own?.needs ?? gear?.needs ?? [], ...asked],
+      said: asked.length > 0 && this.known.stood(way.from) };
   }
   private worked(opener: ActOpener, way: WayInfo, had: Tree): Asked | undefined {
     if (opener.at === way.from) { return { price: ActPrice.minutes(10), opens: [opener] }; }
@@ -174,20 +182,22 @@ export class ActWays {
     return reach && { price: reach.price, opens: [...reach.opens, opener] };
   }
   // The nearest place where a thing of these kinds is to be had, as far as the company knows: lying where it saw it, or
-  // sold for what it has in its purse.
-  source(kinds: readonly string[], had = this.tree): ActOpener | undefined {
-    const known = kinds.length ? this.sources(kinds).filter(s => had.has(s.at)) : [];
+  // sold, where it has stood and seen what is kept there, for what it has in its purse. A shop known by its sign alone
+  // has told nobody what it sells (DR-707), but where a way's foot says so (said).
+  source(kinds: readonly string[], had = this.tree, said = false): ActOpener | undefined {
+    const known = kinds.length ? this.sources(kinds, said).filter(s => had.has(s.at)) : [];
     return ActPrice.least(known, s => had.get(s.at)!.price);
   }
-  private sources(kinds: readonly string[]): readonly ActOpener[] {
-    const key = kinds.join(), was = this.had.get(key);
+  private sources(kinds: readonly string[], said: boolean): readonly ActOpener[] {
+    const key = `${kinds.join()}|${said}`, was = this.had.get(key);
     if (was) { return was; }
     const c = this.campaign, party = c.playerActor ?? 'party', purse = Knowing.coin(c, party) ?? 0;
     const lying = WayFinds.of(c, party, kinds).flatMap(({ item, teller }): ActOpener[] => {
       const at = teller ? undefined : CompanyRecall.where(c, item);
       return at ? [{ at, thing: item }] : [];
     });
-    const sold = Means.sources(c, [...kinds]).filter(s => s.at && CompanySenses.asks(c, s) <= purse)
+    const sold = Means.sources(c, [...kinds]).filter(s => s.at && (said || this.known.stood(s.at))
+      && CompanySenses.asks(c, s) <= purse)
       .map((s): ActOpener => ({ at: s.at!, thing: s.kind, seller: s.seller }));
     this.had.set(key, [...lying, ...sold]);
     return [...lying, ...sold];
