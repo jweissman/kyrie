@@ -36,13 +36,14 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('the Spectrum\'s first hour', () => 
       const traded = await hour.town();
       const rounds = await hour.fight();
       const census = hour.pages;
-      if (process.env.KYRIE_ZX_SHOTS) { console.log(census.map(p => `${p.at} [${p.template}] ${p.where} ${p.rows}`).join('\n'), traded); }
+      if (process.env.KYRIE_ZX_SHOTS) { console.log(census.map(p => `${p.at} [${p.template}] ${p.where} ${p.rows}`).join('\n'), traded, hour.ended, hour.moved); }
       expect(census.filter(p => p.fallback || p.blank).map(p => p.at)).toEqual([]);
       expect(census.flatMap(p => p.overflow.map(o => `${p.at}: ${o}`))).toEqual([]);
       expect(new Set(census.map(p => p.template))).toEqual(new Set(['page', 'scene', 'talk', 'trade', 'book', 'fight']));
       expect(traded).toEqual({ bought: true, sold: true });
       expect(rounds).toBeGreaterThan(0);
-      // The fight's three regions fixed by the grid: no box moved as a row was lit or the log grew (ZxField).
+      // The fight's three regions fixed by the grid: no box moved as a row was lit or the log grew, while it went on
+      // (ZxField), and the page of a fight that is over held to its own (ZxHour.held).
       expect(hour.moved).toEqual([]);
       // A likeness's face held in the cells the box of words leaves (talk, trade, the character), measured.
       expect(census.filter(p => p.face && p.face !== 'held').map(p => `${p.at}: ${p.face}`)).toEqual([]);
