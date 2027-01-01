@@ -10,8 +10,10 @@ import { HallFires } from '../web/arenas/hall/hall-fires';
 import { HallJets } from '../web/arenas/hall/hall-jets';
 import { HallRats } from '../web/arenas/hall/hall-rats';
 import { HallSpells } from '../web/arenas/hall/hall-spells';
+import { HallWebs } from '../web/arenas/hall/hall-webs';
 import { Blocks } from '../web/effects/blocks';
 import { LitFigure } from '../web/effects/lit-figure';
+import type { Shown } from '../web/effects/spells/fire-parts';
 
 // What stands in the slots of whoever plays, with no page: three spells that differ in where one has to stand.
 const open: Ground = { stood: at => at, clear: () => true };
@@ -112,17 +114,22 @@ describe('the spells on the page', () => {
     spells.on(17);
     expect(spells.balls.size).toBe(0);
   });
-  test('a web comes, and goes when it is told to, and one that burns has flames for a painter of effects', () => {
-    const spells = new HallSpells();
-    spells.told({ kind: 'spins', web: 1, at: [5, 5], far: 4, lasts: 24 });
-    spells.on(1000);
-    expect([HallSpells.part(spells.webs.get(1)!), HallFires.marks(spells)]).toEqual([1, []]);
-    spells.told({ kind: 'frays', web: 1, burnt: true });
-    spells.on(100);
-    expect(HallFires.marks(spells).every(m => m.substance === 'fire')).toBe(true);
-    expect(HallFires.marks(spells).length).toBeGreaterThan(5);
-    for (let i = 0; i < 200; i++) { spells.on(17); }
-    expect(spells.webs.size).toBe(0);
+  test('a web hangs in the air from what stands near it, burns from where the fire came, and is gone', () => {
+    const webs = new HallWebs((_, [x]) => x < 7), rats = new Map();
+    webs.told({ kind: 'spins', web: 1, at: [5, 5], far: 4, lasts: 24 });
+    webs.on(1000, rats);
+    const shown = (): Shown => webs.shown(rats, false, [0, 0, 20, 20]), { among } = shown();
+    const ends = among.flatMap(p => p.line!), walled = ends.filter(e => e.at[0] > 6.9);
+    expect(Math.max(...ends.map(e => e.up))).toBeGreaterThan(1);
+    expect(walled.length).toBeGreaterThan(1);
+    expect(walled.every(e => e.up > 0.5)).toBe(true);
+    webs.told({ kind: 'frays', web: 1, burnt: true, from: [2, 5] });
+    webs.on(150, rats);
+    const flames = shown().among.filter(p => p.of === 'fireClings').map(p => p.at[0]);
+    expect(flames.length).toBeGreaterThan(0);
+    expect(Math.max(...flames)).toBeLessThan(5);
+    for (let i = 0; i < 200; i++) { webs.on(17, rats); }
+    expect(webs.any).toBe(false);
   });
   test('whoever lets flames go straight across or down the floor is lit by them, and never black', () => {
     for (const way of [[1, 0], [0, 1], [-1, 0], [0, -1]] as const) {

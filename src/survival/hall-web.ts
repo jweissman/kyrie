@@ -29,7 +29,7 @@ export class HallWeb implements Stands {
   }
   on(tick: number): void {
     const { around, around: { player } } = this;
-    for (const web of this.all) { if (tick >= web.until) { this.goes(web, false); } }
+    for (const web of this.all) { if (tick >= web.until) { this.goes(web); } }
     if (tick >= this.ready) { this.spins(tick); }
     player.slow = this.all.some(web => this.in(web, player)) ? HallWeb.slow : undefined;
     for (const foe of around.foes()) { foe.slow = undefined; }
@@ -57,10 +57,10 @@ export class HallWeb implements Stands {
     this.all.push(web);
     around.say({ kind: 'spins', web: web.id, at, far, lasts });
   }
-  private goes(web: Spun, burnt: boolean): void {
+  private goes(web: Spun, from?: Place): void {
     for (const foe of this.around.foes()) { if (web.held.has(foe.fighter.id)) { HallWeb.free(foe); } }
     this.all = this.all.filter(w => w !== web);
-    this.around.say({ kind: 'frays', web: web.id, burnt });
+    this.around.say({ kind: 'frays', web: web.id, burnt: !!from, ...from && { from } });
   }
   // Whether a web has a hold on one.
   static has({ fighter: { statuses } }: Body): boolean { return statuses.some(s => s.id === 'entangled'); }
@@ -69,14 +69,14 @@ export class HallWeb implements Stands {
     foe.fighter.statuses = foe.fighter.statuses.filter(s => s.id !== 'entangled');
   }
   ends(): void {
-    for (const web of this.all) { this.goes(web, false); }
+    for (const web of this.all) { this.goes(web); }
     this.around.player.slow = undefined;
   }
   burns(at: Place, far: number): void {
     for (const web of this.all) {
       if (HallSpace.far(at, web.at) > HallWeb.far + far) { continue; }
       const caught = this.around.foes().filter(this.in.bind(this, web));
-      this.goes(web, true);
+      this.goes(web, at);
       for (const foe of caught) { this.around.ignites(foe, String(web.id)); }
     }
   }

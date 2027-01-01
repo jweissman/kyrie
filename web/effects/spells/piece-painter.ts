@@ -4,6 +4,7 @@ import { Quads } from '../quads';
 import { fireBody, fireFloor, fireSpark } from './fire-body';
 import { fireClings, fireJet } from './jet-body';
 import { bit, forceDart, forceSplash, forceTrail } from './force-body';
+import { webSilk, webShade } from './web-body';
 import type { Air, Four, Piece, Pieces } from './piece';
 
 // Where the picture lies on the card: its left and top, in squares; the points of a square; and the card's own to one.
@@ -12,7 +13,7 @@ interface On { left: number; top: number; scale: number; across: number; down: n
 // Draws the pieces of spells (DR-717), those of one program that follow each other in one go.
 export class PiecePainter {
   static readonly sources = { fireBody, fireFloor, fireSpark, forceDart, forceTrail, forceSplash,
-    bit, fireJet, fireClings } as const;
+    bit, fireJet, fireClings, webSilk, webShade } as const;
   // What the card must make before any of them is drawn (HallMaking).
   static readonly wants: readonly Shaders[] = Object.values(PiecePainter.sources).map(source => ({ source }));
   private static readonly none: Four = [0, 0, 0, 1];

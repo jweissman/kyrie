@@ -144,7 +144,7 @@ export class HallScene {
         wide: 0.5 * large,
         body: { ...HallBeasts.rat(rat, still), tall: 0.25 * large }, burnt: HallFalls.ash(rat, burnt),
         pale: HallPale.struck(rat, still, lit), seen: HallPale.of(rat, this.play.walk.at) });
-      if (rat.held && rat.dead === undefined) { out.push(this.holds(at)); }
+      if (rat.held && !lit && rat.dead === undefined) { out.push(this.holds(at)); }
     }
     return out;
   }
@@ -155,7 +155,7 @@ export class HallScene {
       .filter(([, rat]) => !(lit && HallFalls.burnt(rat) === 1))
       .filter(([, { kind, at: [x, y] }]) => kind !== 'rat' && x > l - 2 && x < r + 2 && y > t - 1 && y < b + 4)
       .flatMap(([n, rat]) => {
-        const at = HallFalls.at(rat, still), held = rat.held && rat.dead === undefined;
+        const at = HallFalls.at(rat, still), held = rat.held && !lit && rat.dead === undefined;
         const unit = lens.scale * points, [x, y] = this.put(at, points);
         const one = HallFoes.stood(rat, { id: `${rat.kind}-${n}`, at, put: [x, y - HallFalls.up(rat, still) * unit],
           unit, pale: HallPale.struck(rat, still, lit), seen: HallPale.of(rat, this.play.walk.at),
@@ -179,12 +179,14 @@ export class HallScene {
   // The missiles and the blows, the fire that is thrown, and what it has come upon; for a painter of effects alone, and
   // only while there is any.
   private burns({ size, still }: Page): Shown | undefined {
-    const { lens, play, play: { balls, rats, walk: { at, facing } } } = this, [l, t] = lens.square([0, 0]);
-    const seen = balls.shown(at, facing, still), on = HallBurnt.pieces(rats.all, still, [l, t, ...lens.square(size)]);
+    const { lens, play, play: { balls, rats, walk: { at, facing } } } = this;
+    const view = [...lens.square([0, 0]), ...lens.square(size)] as const;
+    const seen = balls.shown(at, facing, still), on = HallBurnt.pieces(rats.all, still, view);
     const jets = FireParts.both(HallTaken.shown(play, still), play.jets.shown(rats.all, still));
     const shown = FireParts.both(jets, balls.all.length || on.length
       ? FireParts.both(seen, { ...FireParts.nothing, among: on }) : FireParts.nothing);
-    return shown.among.length || shown.over.length || shown.lights.length ? shown : undefined;
+    const all = play.webs.any ? FireParts.both(shown, play.webs.shown(rats.all, still, view)) : shown;
+    return all.under.length || all.among.length || all.over.length || all.lights.length ? all : undefined;
   }
   frame(page: Page): Frame {
     const { size, canvas, points, seconds, still, spared, lit } = page, { at } = this.play.walk;
@@ -207,7 +209,7 @@ export class HallScene {
     for (const lost of this.hurts()) { things.push(lost); }
     return { view: lens, points, seconds, still, spared, size, who, canvas, ...lights && { dusk: HallScene.dusk },
       arena: play.room.arena, opens: { at, reach: HallScene.open },
-      tiles: [...floor.tiles, ...this.fires.tiles(play.spells), ...this.stones.tiles(rats)],
+      tiles: [...floor.tiles, ...this.fires.tiles(play.spells, lit), ...this.stones.tiles(rats)],
       over: [...floor.over, ...HallUnder.lines(rats, this.floor, made, [lens.square([0, 0]), lens.square(size)]),
         ...this.stones.over(rats, at => this.floor?.hides?.(at) ?? false)],
       things, marks: lights && [...play.found.marks(), ...lights.marks,

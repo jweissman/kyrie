@@ -25,6 +25,7 @@ import { HallSparks } from './hall-sparks';
 import { HallSound } from './hall-sound';
 import { HallSpells } from './hall-spells';
 import { HallTaken } from './hall-taken';
+import { HallWebs } from './hall-webs';
 import { HandWalk } from './hand-walk';
 
 // What goes on in the plain hall, with nothing drawn and nothing known of who draws it (OR-13983): a mage whom the hand
@@ -46,6 +47,7 @@ export class HallPlay {
     yours: this.feel.gold.bind(this.feel) };
   readonly balls = new HallBalls();
   readonly jets = new HallJets();
+  webs: HallWebs;
   readonly bolts = new HallBolts(this.where.bind(this), HallTaken.meets);
   readonly ground: ArenaGround;
   // How many bolts and blows have met anything, and how many rats have fallen.
@@ -76,6 +78,7 @@ export class HallPlay {
   // hall: another play in the same room, whose ground is this one's too: it is half a tenth of a second to make.
   constructor(private readonly rules: Runs, readonly room: Room = HallRoom.room(), hall?: HallPlay) {
     this.ground = hall?.ground ?? HallRoom.ground(room);
+    this.webs = new HallWebs(this.ground.clear.bind(this.ground));
     this.walk = new HandWalk(this.ground, room.start);
   }
   // Another run, by its key; from: taken up where one stood, for whoever looks at the hall late in a run
@@ -86,6 +89,7 @@ export class HallPlay {
       this.feel, this.balls, this.selves, this.jets]) {
       those.clear();
     }
+    this.webs = new HallWebs(this.ground.clear.bind(this.ground));
     this.walk = new HandWalk(this.ground, from?.at ?? this.room.start);
     [this.hurts.all, this.hurts.edge] = [[], 0];
     this.done = { met: 0, fell: 0 };
@@ -137,6 +141,7 @@ export class HallPlay {
     this.blows.on(ms);
     this.balls.on(ms);
     this.jets.on(ms, walk.at);
+    this.webs.on(ms, rats.all);
     for (const { ends, way, met } of bolts.on(ms, this.hand)) { this.came(ends, way, met); }
     // Standing, they turn to what they shoot at.
     if (!went && this.arm > 0) { walk.turn(cast.aim, ms); }
@@ -216,6 +221,7 @@ export class HallPlay {
     }
     this.balls.told(r);
     this.jets.told(r, this.rules.you?.level, this.walk.at);
+    this.webs.told(r);
     this.spells.told(r, this.walk.at);
     this.selves.told(r);
     this.stones.told(r, this.walk.facing);

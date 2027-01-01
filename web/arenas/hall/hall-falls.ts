@@ -26,7 +26,8 @@ export class HallFalls {
     const { blast, hop, blasted } = HallFalls, by = blasted(rat), heavy = rat.kind === 'ogre' ? 0.15 : 1;
     const strong = HallTaken.strong(rat), since = (rat.dead ?? 0) - (by ? 0 : Force.holds(strong) * 1000);
     const s = Math.max(0, Math.min(1, since / (by ? blast.dies : hop.lasts)));
-    return still || rat.dead === undefined ? 0 : (by ? blast.up : hop.up * strong) * heavy * 4 * s * (1 - s);
+    if (rat.dead === undefined) { return still ? 0 : (rat.hung ?? 0) ** 2 * (rat.kind === 'ogre' ? 0.05 : 0.24); }
+    return still ? 0 : (by ? blast.up : hop.up * strong) * heavy * 4 * s * (1 - s);
   }
   // How much of it has: 0 while it is whole, and 1 once it is gone.
   static burnt(rat: Rat): number {

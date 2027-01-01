@@ -12,16 +12,16 @@ export interface Blow { at: Point; wide: number; since: number; up: number }
 // A rat as it is shown: where it was and is, by the last ticks the rules told of; how long since; which way it faces
 // and how far it has run; for how long it has stood; for how long it has lain dead; and how long since it was last
 // struck, and which way the blow went; all in milliseconds.
-// held: whether a web has a hold on it. large: how large it is, as a part of a common rat.
-// crouches: for how many milliseconds more it is low on the floor, before it bites or darts; snaps: for how many it has
-// been at that.
-// kind: what it is, as the other foes go and stand and fall as a rat does (HallFoes): one that whirls a sling, for so
-// long; one that draws a bow, and one that has let it go; one whose club is up, over a place, or has come down there;
-// a wolf that springs or bites, for so long; and how many sparks it has.
+// held: whether a web has a hold on it; hung: how far off its feet it is for that, from 0 to 1. large: how large it
+// is, as a part of a common rat. crouches: for how many milliseconds more it is low on the floor, before it bites or
+// darts; snaps: for how many it has been at that. kind: what it is, as the other foes go and stand and fall as a rat
+// does (HallFoes): one that whirls a sling, for so long; one that draws a bow, and one that has let it go; one whose
+// club is up, over a place, or has come down there; a wolf that springs or bites, for so long; and how many sparks it
+// has.
 export interface Rat { was: Point; at: Point; since: number; facing: number; gone: number; stood: number;
   kind: FoeKind; bites?: number; whirls?: number; draws?: number; looses?: number; raised?: Blow;
   smote?: Blow; has?: number;
-  large?: number; crouches?: number; snaps?: number; held?: boolean; dead?: number; struck?: Hit;
+  large?: number; crouches?: number; snaps?: number; held?: boolean; hung?: number; dead?: number; struck?: Hit;
   burns?: number }
 // burns: how long since a great fire came upon it.
 // How one was struck last, and how long since (Dealt).
@@ -100,6 +100,7 @@ export class HallRats {
   }
   // So much longer at what it does; and one that stands looks at whoever plays.
   private passes(rat: Rat, ms: number, you?: Point): void {
+    HallRats.hangs(rat, ms);
     if (rat.crouches && (rat.crouches -= ms) <= 0) { HallRats.snap(rat); }
     if (rat.snaps !== undefined && (rat.snaps += ms) > HallRats.snaps) { delete rat.snaps; }
     if (rat.bites !== undefined && (rat.bites += ms) > HallRats.bites) { delete rat.bites; }
@@ -110,6 +111,12 @@ export class HallRats {
     if (rat.smote && (rat.smote.since += ms) > HallRats.smites) { delete rat.smote; }
     if (you && !HallRats.runs(rat)) {
       HallRats.turns(rat, [you[0] - rat.at[0], you[1] - rat.at[1]], ms);
+    }
+  }
+  // A web has whoever it holds off their feet in a third of a second, and lets them drop in half of that.
+  private static hangs(rat: Rat, ms: number): void {
+    if (rat.held && rat.dead === undefined) { rat.hung = Math.min(1, (rat.hung ?? 0) + ms / 330); } else if (rat.hung) {
+      rat.hung = Math.max(0, rat.hung - ms / 150);
     }
   }
   private static snap(rat: Rat): void {
