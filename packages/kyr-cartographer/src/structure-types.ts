@@ -53,11 +53,12 @@ export interface Structure {
 // An arch between the middles of two piers, as wide as they are, or the walk over a gate. foot: how high it begins;
 // rise: how much higher its crown is; over: the stone on that; parapet: how high a low wall is along either edge of
 // it; lit: there is a window in that stone, with a light behind it; ends: how far along it the stone goes that it rests
-// on, where that is not as far as it is wide; roof: a room that stands on it, from corner to corner, under slates: how
-// high its walls are, and how much higher its ridge.
+// on, where that is not as far as it is wide; roof: of a room that stands on it, from corner to corner: how high its
+// walls are, under a flat roof with a low wall about it; grate: how high the teeth of a gate hang over the road that is
+// drawn up into it. One with either goes from left to right.
 export interface StructureSpan { from: Point; to: Point; wide: number; foot: number; rise: number; over: number;
   parapet?: number; lit?: true; ends?: number;
-  roof?: { from: Point; to: Point; high: number; rise: number } }
+  roof?: { from: Point; to: Point; high: number }; grate?: number }
 export interface StructureYard { outline: readonly Point[]; by: readonly string[] }
 export interface StructureRoom {
   // The author's word for it (drawing_room), and what it is called ("the drawing-room").
@@ -102,12 +103,12 @@ export interface StructureWay {
 // What lies on the ground: what it is, and not its colour. Each lies over those told before it. tone: which of its
 // kind; of steps, the side they go up to. ground: the land the building stands in, with no floor laid on it; slabs,
 // setts: its own stone, cut larger than the rest or smaller. line: along its points, not over what they enclose; wide:
-// how wide a line, in squares.
+// how wide a line, in squares. floor: which floor it lies on, where that is not the one at the ground.
 export interface StructureMark {
   at: readonly Point[]; lies: 'inlay' | 'carpet' | 'tile' | 'water' | 'lava' | 'ice' | 'grass' | 'planks' | 'steps'
     | 'path' | 'earth' | 'ground' | 'slabs' | 'setts' | 'bed';
   // through: how much of the floor under it is seen, of one, where that is more than a little.
-  tone?: number; line?: true; wide?: number; through?: number;
+  tone?: number; line?: true; wide?: number; through?: number; floor?: number;
 }
 // What only a building kept as a record has standing in it or about it: what grows; what a house has, and what a
 // workshop; and what is a sight in itself.

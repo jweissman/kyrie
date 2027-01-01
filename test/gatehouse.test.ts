@@ -39,7 +39,7 @@ describe('the gatehouse', () => {
   it('has its road gone along under the bridge, and the bridge gone over, round all the court and back', () => {
     for (const record of records.slice(0, 12)) {
       const [ground, upper] = [0, 1].map(floor => new Reach(PlanStops.of(plan(record, floor)), 2)) as [Reach, Reach];
-      const [road, court, bridge, walk] = ['road', 'court', 'bridge', 'wall_walk'].map(id => middle(record, id)) as
+      const [road, court, bridge, walk] = ['road', 'court', 'winch_room', 'wall_walk'].map(id => middle(record, id)) as
         [Point, Point, Point, Point];
       expect(ground.from(court)[ground.point(road)]).toBeGreaterThan(0);
       // The middle of the court is open to whoever looks down from the walk, and nobody steps off into it.

@@ -21,7 +21,10 @@ export class Walls {
   readonly pier?: Uint16Array;
   // And how near its edge that is, of one: where the top of it is worn pale.
   readonly rim?: Field;
-  // One so broad both ways is a stretch of thick wall, and is painted as any other wall is.
+  // One so broad both ways is a stretch of thick wall that is walked on: how far each point of its top is from the
+  // edge of that, in points, and no farther than a low wall about it goes.
+  readonly walk?: Field;
+  static readonly edge = 0.45;
   private static readonly broad = 2.3;
   // How far each point is from the floor, in points, as far as rock is seen.
   readonly far: Field;
@@ -45,9 +48,12 @@ export class Walls {
     this.sides(within, Math.floor(thick * 2.2) + 1, Math.floor(thick) + 1);
     const low = LowWalls.of(sheet);
     this.banded(thick, top, [band.at, set.at], this.laid(sheet, 'wells'));
-    for (const line of piers.filter(l => Walls.across(l) >= Walls.broad * unit)) {
-      Scan.each(line, [wide, tall], (a, b) => { this.pier!.fill(0, a, b); });
+    const broad = piers.filter(l => Walls.across(l) >= Walls.broad * unit);
+    const off = new Field(wide, tall, broad.length ? 1 : 0);
+    for (const line of broad) {
+      Scan.each(line, [wide, tall], (a, b) => { this.pier!.fill(0, a, b); off.at.fill(0, a, b); });
     }
+    if (broad.length) { this.walk = off.far(unit * Walls.edge + 2); }
     if (low) { this.lowered(low, unit, [band.at, set.at]); }
     const share = Walls.eased(band, unit, from), sum = Walls.eased(set, unit, from);
     for (let y = 0; y < tall; y++) { this.stood(y * wide, top, [share.read(y), sum.read(y)], [band.at, open.at]); }

@@ -48,8 +48,12 @@ export class GatehouseGoods {
       for (const j of [-2, 2]) { this.put('barracks', 'bed', [east + i, at + j], { size: [1, 2] }); }
     }
     this.put('barracks', 'brazier', [east - 2, at - 1]);
-    this.put('winch_room', 'machine', [m - 4, at - 1], { size: [1, 2], facing: 0 });
-    this.put('winch_room', 'machine', [m + 3, at - 1], { size: [1, 2], facing: 2 });
+    // The two winches, either side of the slot, and what those at them sit on and have to hand.
+    for (const i of [-1, 1]) {
+      this.put('winch_room', 'machine', [m + i * 3.5 - 0.5, Math.floor(at + r - 1.1) - 3], { size: [1, 2], facing: i < 0 ? 0 : 2 });
+    }
+    this.put('winch_room', 'brazier', [m - 4, at - r + 1]); this.put('winch_room', 'rack', [m + 1, at - r], { size: [2, 1] });
+    this.put('winch_room', 'table', [m + 1, at - 3], { size: [2, 1] }); this.put('winch_room', 'stool', [m + 2, at - 2]);
     this.put('lock_up', 'bones', [east - 2, at + 1]); this.put('lock_up', 'brazier', [east - 3, at - 2]);
   }
   private cellar(): void {
