@@ -58,7 +58,7 @@ it('says on which side of an or a thing is asked, whether it is counted, and eac
   const either = Cycles.asks('lit(?a) and (lit(?b) or (lit(?c) and (lit(?d) or not lit(?e))))');
   expect(either.map(a => a.either.map(s => s.right))).toEqual([[], [false], [true], [true, false], [true, true]]);
   expect(ExpressionWalk.ways(either).map(w => w.map(a => a.call.args[0]).join(' ')).sort()).toEqual(['?a ?b', '?a ?c ?d', '?a ?c ?e']);
-  expect(ExpressionWalk.ways(either, 2)).toEqual([]);
+  expect(ExpressionWalk.ways(either, 2).map(w => w.map(a => a.call.args[0]))).toEqual([['?a']]);
   expect(ExpressionWalk.ways([])).toEqual([[]]);
   const [one, some, number] = Cycles.asks('not lit(?a) and count(lit(?l)) > 2 and oil(?a) > 1');
   expect([one, some, number].map(a => [a!.as, a!.within.length, a!.counted])).toEqual([['fact', 1, undefined],

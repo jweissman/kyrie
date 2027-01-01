@@ -19,13 +19,14 @@ export class ExpressionWalk {
     this.part(p, { as: 'fact', within: [], either: [] }, out);
     return out;
   }
-  // What must hold at once in each way a condition can, one side taken of every `or`; nothing where the ways are more
-  // than `most`.
+  // What must hold at once in each way a condition can, one side taken of every `or`. Where the ways are more than
+  // `most` they are not told apart: one way, of what holds in every one of them, which says less and is never wrong
+  // (OR-14298: no way at all had read as a condition that cannot hold).
   static ways<T extends Pick<AskedOf, 'either'>>(asks: readonly T[], most = 64): T[][] {
     const ways: T[][] = [];
     let left: T[][] = [[...asks]];
     while (left.length) {
-      if (ways.length + left.length > most) { return []; }
+      if (ways.length + left.length > most) { return [asks.filter(a => !a.either.length)]; }
       left = left.flatMap(w => {
         const of = w.find(a => a.either.length)?.either[0]!.of;
         if (!of) { ways.push(w); return []; }

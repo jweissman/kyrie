@@ -79,7 +79,7 @@ describe('cold-play evidence', () => {
       const kept: [string, string, string][] = [
         ['2026-12-19-reader-hole', '2026-12-19T01:00:00Z\non the reference loop\'s version 2', 'TOTAL: 39 / 100'],
         ['2026-12-29-reader-v3-2', '2026-12-29T09:00:00Z', '# PASSED RUN: reader\nTOTAL: 66 / 100'],
-        ['2026-12-28-reader-v3-1', '2026-12-28T09:00:00Z', '# FAILED RUN\n## Failures of the basic elements\n'
+        ['2026-12-28-reader-v3-1', '2026-12-28T09:00:00Z', '# Judge: reader\n\n## FAILED RUN\n## Failures of the basic elements\n'
           + '1. **The gold went round between two rooms.**\n2. **P9: false state: a freed man still roped.**\n'
           + '## Lesser faults\n1. **A line told twice.**']];
       for (const [session, begun, judge] of kept) {

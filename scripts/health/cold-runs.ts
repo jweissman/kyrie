@@ -42,7 +42,9 @@ export class ColdRuns {
   }
   // The failures a judge lists, each by its heading: the numbered ones of the part that is of failures, with the bold
   // line of a kind they stand under, if any; nothing of the parts after it (lesser faults, what was not upheld).
-  static faults(judge: string): Fault[] {
+  // A judge may head its verdict one step lower, under a title of its own (OR-14299).
+  static faults(judged: string): Fault[] {
+    const judge = judged.replace(/^## (?=FAILED RUN)/m, '# ');
     const lines = judge.split('\n'), out: Fault[] = [];
     let inside = !/^## .*fail/im.test(judge), under = '';
     for (const l of lines.slice(lines.findIndex(x => /^# FAILED RUN/.test(x)) + 1)) {
@@ -60,9 +62,9 @@ export class ColdRuns {
     return !existsSync(dir) ? [] : readdirSync(dir).flatMap(session => {
       const [judge, about] = ['judge.md', 'about.txt'].map(f => existsSync(join(dir, session, f))
         ? readFileSync(join(dir, session, f), 'utf8') : '');
-      const ended = /^# (FAILED|PASSED) RUN\b/m.test(judge!);
+      const ended = /^##? (FAILED|PASSED) RUN\b/m.test(judge!);
       if (!ended || ColdPlay.version(session, about!) !== this.version) { return []; }
-      const passed = !/^# FAILED RUN\b/m.test(judge!), total = passed ? ColdPlay.total(judge!) : undefined;
+      const passed = !/^##? FAILED RUN\b/m.test(judge!), total = passed ? ColdPlay.total(judge!) : undefined;
       return [{ session, begun: /^begun: (\S+)/m.exec(about!)?.[1] ?? session, passed,
         ...total === undefined ? {} : { total }, faults: passed ? [] : this.faults(judge!) }];
     }).sort((a, b) => a.begun.localeCompare(b.begun));

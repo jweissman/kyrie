@@ -57,8 +57,7 @@ export class Questions {
     const beside = all.filter(b => b !== a && b.as === 'fact' && this.outer(b, a)
       && !a.either.some(x => b.either.some(y => x.of === y.of && !this.same(x, y))))
       .map(b => ({ ...b, either: b.either.filter(x => !a.either.some(y => this.same(x, y))) }));
-    const sure = beside.filter(b => !b.either.length), ways = ExpressionWalk.ways(beside, 32);
-    return (ways.length ? ways : [sure]).map(w => {
+    return ExpressionWalk.ways(beside, 32).map(w => {
       const inside = new Set(w.filter(b => a.as !== 'number' && b.within.length === a.within.length));
       return { beside: [...inside].map(b => b.call), around: w.filter(b => !inside.has(b)).map(b => b.call) };
     });
