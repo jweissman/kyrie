@@ -728,3 +728,8 @@ Feature: Belongings with a history
     Status: closed (29 Dec, gear-1229). Every kind's entry says its use and its limits, or why it has none; the audit is
       doc/design/2026-12-29-gear-audit.md, written by scripts/census/gear-audit.ts. The uses still wanted are OR-9862's.
     When: M22-gamma, Game
+
+  Scenario: are said to keep off whoever has met the company and sees it there, and nobody else
+    Spec: test/features/character/aphrodite-and-winter.pin.test.ts
+    In: Character › Aphrodite and Winter
+    Test: are said to keep off whoever has met the company and sees it there, and nobody else
