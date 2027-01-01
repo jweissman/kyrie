@@ -73,8 +73,9 @@ describe('What stands in the way of a light, or of an eye', () => {
     expect(least).toBeGreaterThan(0.2);
   });
   it('burns where an arena says that a fire stands', () => {
-    const [great, ...more] = EffectPlaces.of([{ name: 'g', kind: 'greatfire', at: [38, 63, 3, 3] }, { kind: 'pier', at: [0, 0, 2, 2] }]);
-    expect(more).toEqual([]);
-    expect(great).toMatchObject({ key: 'g', at: [39.5, 64.5], substance: 'fire' });
+    const at: Point = [39.5, 64.5];
+    const [great] = EffectPlaces.of([{ name: 'g', kind: 'greatfire', at, wide: 0.98, high: 0.8, bright: 1.25, reach: 13.5 }]);
+    expect(great).toMatchObject({ key: 'g', at, size: 0.98, substance: 'fire' });
+    expect(EffectPlan.reaches(great!)).toBe(13.5);
   });
 });

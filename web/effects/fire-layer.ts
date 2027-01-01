@@ -1,11 +1,12 @@
 import type { Arena } from '../arenas/arena-types';
 import type { ArenaLayer, LayerSight, Stood } from '../arenas/arena-layer';
 import { Blocks } from './blocks';
-import { EffectPlaces } from './effect-places';
+import { EffectPlaces, type Fire } from './effect-places';
 import type { Effect, View } from './effect-types';
 import { Effects } from './effects';
 import { LitFigure } from './lit-figure';
 
+type Burning = Arena & { fires?: readonly Fire[] };
 // What a layer knows of the arena it is over: what burns there, and what stands in the way of its light.
 interface Known { arena: Arena; fires: readonly Effect[]; effects: Effects; figure: LitFigure }
 
@@ -50,7 +51,7 @@ export class FireLayer implements ArenaLayer {
   }
   private of(arena: Arena): Known {
     if (this.known?.arena !== arena) {
-      const blocks = Blocks.of(arena.pointed ?? []), fires = EffectPlaces.of(arena.pointed ?? []);
+      const blocks = Blocks.of(arena.pointed ?? []), fires = EffectPlaces.of((arena as Burning).fires);
       this.known = { arena, fires, effects: new Effects({ blocks }), figure: new LitFigure(blocks) };
     }
     return this.known!;
