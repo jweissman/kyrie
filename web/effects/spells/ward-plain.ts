@@ -12,7 +12,7 @@ export class WardPlain {
     const { broke, strong = 1, rises } = one;
     if (rises <= 0 || (broke ?? 0) > Ward.lasts.breaks) { return; }
     on.save();
-    on.translate(...put);
+    on.translate(put[0], put[1] - Ward.up(one) * unit);
     on.scale(unit, -unit);
     on.lineJoin = 'round';
     on.globalAlpha = strong;
