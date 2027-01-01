@@ -5138,22 +5138,24 @@ new company will see for some while, and it can be taken back in one phrase (`{a
 
 Adds to: DR-397, DR-673. Rows: OR-14041, OR-13999.
 
-### DR-657 · A share is asked over the first coin brought home, and of that coin too · 2026-12-31 · active
+### DR-657 · A share is asked after a night together, once coin has come in, and of that coin too · 2026-12-31 · active
 
 The owner, 30 December: "After a few days they should ask for a share or say they're going to walk" (DR-673), which had them
 raise it after a night's rest from the fourth day. **This comes sooner than that,** for a company that does well. Why: a life
 read for 160 presses had come to its third day and no further, a week is some five hundred presses, and few would ever be
 asked. And a yes cost nothing that could be seen: it was a part of coin not yet found. Nothing was at stake (OR-13999, OR-13781).
 
-- **The first time the company is home with 24 coin or more come in since the hiring,** they ask then, as it lies counted out:
-  "'73 coin of that would be an equal share.'" The fourth day stands for a company that has brought home less.
+- **After a first night with the company, once it has 24 coin or more over what it had at the hiring,** they ask for an equal
+  share, of what has come in since and of what is still to be found. From the fourth day they ask whatever it has.
+- **Never while somebody else is talked with.** Asked as the coin was paid, a hand spoke across whoever paid it: on the golden walk Holgar's
+  offer of work went unsaid, and the sea-gate was led with no more.
 - **A yes is paid there and then,** and its row says how much. So the coin that would buy plate goes to a hand, or the
   hand goes when the week is out.
 - **The coin spent first, a yes may be past paying,** and is not offered until it can be paid. The question is still put once.
 - **One who has said they go on for nothing asks for none of it** (DR-656).
 
-Trade-off: a hand may ask within the first hour. It can be taken back in one rule (`raises_share_home`), and the fourth day is
-then as it was.
+Trade-off: a company that spends its coin the first day is asked only from the fourth day. It can be taken back in one part of
+one rule (`raisesShare`, data/rules/bonds.kyr: the purse), and the fourth day is then as it was.
 
 Adds to: DR-673. Rows: OR-14043, OR-13781, OR-13996.
 
