@@ -85,6 +85,7 @@ export class ArenaPlain implements ArenaPainter {
   // Something loose, or its shadow, which falls further off the higher it is.
   private thing(frame: Frame, t: Thing, cut: Thing['cut']): void {
     const unit = frame.view.scale * frame.points, by = unit / t.unit, [x, y] = this.put(frame, t.at);
+    if (!cut[2]) { return; }
     const [left, top, wide, tall] = cut, [dx, dy] = cut === t.shade ? [t.up * 0.35, t.up * 0.25] : [0, -t.up];
     this.on.drawImage(t.picture, left, top, wide, tall, x + dx * unit - t.foot[0] * by, y + dy * unit - t.foot[1] * by,
       wide * by, tall * by);
