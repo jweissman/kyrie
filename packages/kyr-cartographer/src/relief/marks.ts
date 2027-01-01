@@ -66,6 +66,8 @@ export class Marks {
       case 'carpet': return Marks.carpets[tone % Marks.carpets.length]!;
       case 'grass': return tone ? [70, 78, 48] : [70, 104, 52];
       case 'earth': return tone ? [152, 118, 78] : [84, 66, 46];
+      // What is under water is dark, so that it shows what stands over it.
+      case 'bed': return [26 + 6 * tone, 30 + 7 * tone, 40 + 8 * tone];
       case 'path': return [198, 187, 160];
       case 'planks': return [138, 96, 62];
       case 'inlay': return tone ? Marks.toned(floor, tone === 1 ? 0.6 : 1.3) : inlay ?? Marks.gold;

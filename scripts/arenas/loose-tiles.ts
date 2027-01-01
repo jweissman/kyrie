@@ -1,5 +1,5 @@
 import { mkdirSync } from 'node:fs';
-import { FloorLight, LooseLook, LooseThings, type FloorPlan, type Point, type Strip } from 'kyr-cartographer';
+import { CutStone, FloorLight, LooseLook, LooseThings, type FloorPlan, type Point, type Strip } from 'kyr-cartographer';
 import { ArenaSheets } from '../../src/topology/arenas/arena-sheets';
 import { Pictures } from './pictures';
 
@@ -12,17 +12,23 @@ interface Shown { file: string; size: Point; unit: number; foot: Point; turns: n
 export class LooseTiles {
   // It says what to add to the sheet.
   static async write(plan: FloorPlan, folder: string, name: string): Promise<object> {
-    const { floor, looks } = LooseThings.apart(plan), kinds: Record<string, object> = {};
+    const { floor, looks, gems } = LooseThings.apart(plan), kinds: Record<string, object> = {};
     mkdirSync(`${folder}/${name}/loose`, { recursive: true });
     for (const [kind, first] of looks) {
-      const { strip, light, broken } = LooseLook.of(plan, first), pieces: object[] = [];
+      const { strip, light, broken } = LooseLook.of(plan, first, { cold: true }), pieces: object[] = [];
       for (const [i, { strip: piece, ...told }] of broken.entries()) {
         pieces.push({ ...await this.kept(piece, folder, `${name}/loose/${kind}-broken-${i + 1}.webp`), ...told });
       }
       kinds[kind] = { ...await this.kept(strip, folder, `${name}/loose/${kind}.webp`), ...light && { light },
         broken: pieces };
     }
-    const light = FloorLight.of(ArenaSheets.relief(floor, FloorLight.unit));
+    // A gem is dark, and what lights it is laid over it as strongly as it is lit; no light of the floor's falls on that.
+    for (const { cut = 'spire' } of gems) {
+      const { dark, lit } = CutStone.drawn({ cut, unit: 48, face: CutStone.face(plan) });
+      kinds[`gem-${cut}`] = { ...await this.kept(dark, folder, `${name}/loose/gem-${cut}.webp`),
+        lit: await this.kept(lit, folder, `${name}/loose/gem-${cut}-lit.webp`) };
+    }
+    const light = FloorLight.of(ArenaSheets.relief(floor, FloorLight.unit, { cold: true }));
     await Pictures.write(light, `${folder}/${name}/light.webp`, 90);
     return { kinds, light: { file: `${name}/light.webp`, unit: FloorLight.unit } };
   }

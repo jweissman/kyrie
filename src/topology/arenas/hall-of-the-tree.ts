@@ -27,8 +27,8 @@ export class HallOfTheTree {
     this.ruin(d, [Math.floor(this.along(fx)), fy]);
     for (const x of this.middles) { this.floor(d, x); }
     this.sun(d, [62, deep]); this.moon(d, [234, deep]); this.aisles(d);
-    this.fires(d); this.kings(d); this.goods(d); this.gates(d);
-    return d.done({ kind: 'hall-of-the-tree', name: 'The hall of the tree', start: [148, 66],
+    this.fires(d); this.kings(d); this.goods(d); this.gates(d); this.crystals(d);
+    return d.done({ kind: 'hall-of-the-tree', name: 'The hall of the tree', start: [62, 50],
       asks: 'Three floors in a row with a tree between: whoever holds an end sees the whole '
         + 'length, so cross by way of the roots.' },
     { theme: 'dusk', land: 'under', wall: 1.9, thick: 0.6, foot: 1.6,
@@ -84,12 +84,23 @@ export class HallOfTheTree {
     d.mark(ArenaDraft.round([x, y], [4.7, 4.7], 48), { lies: 'inlay', tone: 0, through: 0.25 });
     d.rings([x, y], 0.35, [[5.2, 0.25, 2], [3.6, 0.2, 1]]);
   }
+  // At the tip of each of its gold rays a stone for a class, the first of them where whoever looks to the tree looks.
+  private static readonly classes = [['mage', 'spire'], ['thief', 'blades'], ['cleric', 'lozenge'], ['bard', 'fan'],
+    ['ranger', 'thicket'], ['monk', 'round'], ['mystic', 'hourglass'], ['warrior', 'block']] as const;
+  private static crystals(d: ArenaDraft): void {
+    const middle: Point = [62, this.deep];
+    for (const [i, [of, cut]] of this.classes.entries()) {
+      d.crystal(of, cut, ArenaDraft.on(middle, 14.2, i / 8 * 2 * Math.PI), middle);
+    }
+  }
   // The moon: a crescent on a dark ground with stars about it, and round that its whole month.
   private static moon(d: ArenaDraft, [x, y]: Point): void {
     const { round, on } = ArenaDraft;
     d.mark(round([x, y], [15.2, 15.2], 64), { lies: 'inlay', tone: 1, through: 0.3 });
-    d.rings([x, y], 0.35, [[15.2, 0.5, 2], [8.8, 0.25, 2]]);
-    d.mark(this.phase([x, y], 6.6, 0.24), { lies: 'inlay', tone: 2, through: 0.1 });
+    d.rings([x, y], 0.35, [[15.2, 0.5, 2]]);
+    // The moon itself is let into the bed of a pool, where it is hardly seen.
+    d.pool('moon_pool', [x, y], 19);
+    d.mark(this.phase([x, y], 6.6, 0.24), { lies: 'inlay', tone: 2, through: 0.8 });
     for (let i = 0; i < 12; i++) {
       const at = on([x, y], 12, (i / 12 - 0.25) * 2 * Math.PI), full = i / 6;
       d.rings(at, 0.35, [[1.75, 0.12, 2]]);
@@ -100,7 +111,7 @@ export class HallOfTheTree {
       const r = 0.35 + 0.3 * d.chance.of(`star size ${i}`);
       d.mark(Array.from({ length: 8 }, (_, k): Point => {
         return on([a, b], k % 2 ? r * 0.3 : r, k * Math.PI / 4);
-      }), { lies: 'inlay', tone: 2, through: 0.1 });
+      }), { lies: 'inlay', tone: 2, through: 0.76 });
     }
   }
   // So much of a moon as is lit, from none to all, on the left of it; or, where it is less than nothing, on the right.

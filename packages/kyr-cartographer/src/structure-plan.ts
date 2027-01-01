@@ -149,7 +149,7 @@ export class StructurePlan {
   }
   // A way out of the building, or to another floor of it, from the room of this floor that it is in.
   private leaving(way: StructureWay): PlanLeaving[] {
-    const { id, a, b, kind, mouth, state, down } = way, { ground, on, record } = this;
+    const { id, a, b, kind, mouth, state, down, dark } = way, { ground, on, record } = this;
     const here = this.rooms.has(a) ? a : b, room = here === undefined ? undefined : this.rooms.get(here);
     if (!room) { return []; }
     const own = here === a ? mouth[0]! : mouth.at(-1)!, open = this.over(own), there = here === a ? b : a;
@@ -159,7 +159,7 @@ export class StructurePlan {
       .flatMap(side => { const n = ground.next(s, side); return open.has(n) && !on.has(n) ? [{ n, side }] : []; }))[0];
     if (!out) { throw new Error(`${record.id}: ${id} does not open out of ${here}`); }
     return [{ id: this.known(id), room: room.id, at: [ground.x(out.n), ground.y(out.n), 1, 1], side: out.side as Side,
-      mouth: [own], ...StructurePlan.hangs(kind) && { door: kind },
+      mouth: [own], ...dark && { dark }, ...StructurePlan.hangs(kind) && { door: kind },
       ...state && state !== 'hidden' && { shut: state === 'locked' ? state : 'barred' },
       ...level === this.floor ? { goes: 'out', by: 'passage' }
         : { goes: level > this.floor ? 'up' : 'down', by: 'stair' } }];
@@ -171,9 +171,9 @@ export class StructurePlan {
       goes: up ? 'up' : 'down', by: 'stair', mouth: [line],
       ...state && state !== 'hidden' && { shut: state === 'locked' ? state : 'barred' } };
   }
-  private fixture({ id, kind, room, at, facing }: StructureFixture): PlanFixture[] {
+  private fixture({ id, kind, room, at, facing, cut }: StructureFixture): PlanFixture[] {
     const of = room === undefined ? undefined : this.rooms.get(room);
     if (!of && (room !== undefined || this.floor)) { return []; }
-    return [{ kind, at, facing, ...of && { room: of.id }, ...id !== undefined && { of: id } }];
+    return [{ kind, at, facing, ...of && { room: of.id }, ...id !== undefined && { of: id }, ...cut && { cut } }];
   }
 }

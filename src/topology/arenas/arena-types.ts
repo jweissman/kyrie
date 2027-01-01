@@ -1,4 +1,4 @@
-import type { Box, FloorPlan, Loose, Point, Pointed, Side, StopsAsked, Structure } from 'kyr-cartographer';
+import type { Box, Fire, FloorPlan, Loose, Point, Pointed, Side, StructureCut, StopsAsked, Structure } from 'kyr-cartographer';
 import type { WayTo } from './arena-links';
 
 // A way in and out: the middle of whoever comes in by it as they stand there, in squares, and the side they face, 0
@@ -6,9 +6,18 @@ import type { WayTo } from './arena-links';
 // whoever comes onto it to where the way leads. to: where that is. shut: it leads nowhere, and is drawn barred. One with
 // neither is open country, where foes come from and nobody goes.
 export interface Spawn { id: string; at: Point; facing: Side; wide?: true; through?: Box; to?: WayTo; shut?: 'barred' }
+// A stone set up in it that makes whoever touches it somebody (DR-691). name: as it is pointed at. of: the class it is for,
+// by its id. at: its middle; reach: how far its foot goes from that, which stops a step as a wall does. stand: where
+// whoever would touch it stands, and the side they face there, as near as one of four is.
+export interface Crystal { name: string; of: string; cut: StructureCut; at: Point; reach: number; stand: Point; facing: Side }
+// Still water that is gone into: its line on the floor; so much of that as is not hidden by its rim, which is where it is
+// drawn; how high its rim is; and how deep it is under the floor, where it lies level with that.
+export interface Pool { name: string; at: readonly Point[]; seen: readonly Point[]; rim: number; deep: number }
 // A place to fight in (OR-14116). asks: what it asks of whoever fights there, in a line.
 export interface Arena { key: string; kind: string; name: string; asks: string; record: Structure; start: Point;
   spawns: readonly Spawn[];
+  crystals?: readonly Crystal[];
+  water?: readonly Pool[];
   // What a thing in it stops, where that is not as elsewhere (PlanStops).
   stops?: StopsAsked['stops'] }
 // The same with its floor laid, which may be any floor at all.
@@ -22,6 +31,8 @@ export interface ArenaSheet extends Omit<Laid, 'plan' | 'start' | 'stops'> {
   // loose is not in either, and is told by itself.
   step: readonly number[]; bolt: readonly number[];
   loose: readonly Loose[];
+  // What burns on it, but for what is loose: no flame nor light of theirs is in its painting.
+  fires: readonly Fire[];
   // All of it that can be pointed at, what is loose too, the nearest first.
   pointed: readonly Pointed[];
   // What of the plan its picture is of: the left, the top, and how many squares across and down.

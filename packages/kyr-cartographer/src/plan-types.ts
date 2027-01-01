@@ -1,5 +1,5 @@
 import type { Why } from './pointing';
-import type { Structure, StructureFinish, StructureThing } from './structure-types';
+import type { Structure, StructureCut, StructureFinish, StructureThing } from './structure-types';
 
 // What a plan is asked for by, and what comes back. Plain values, both ways: whoever asks says what rooms there are,
 // what each is for and what joins them; the plan says where every wall, corridor, door and stair of them lies, by the
@@ -77,13 +77,15 @@ export interface PlanLeaving {
   id: string; room: string; goes: AskedLeaving['goes']; by: AskedLeaving['by']; at: Box; side: Side; inside?: true;
   // Why nobody can go by it now.
   shut?: Shut;
+  dark?: true;
   // Of a building told as a record: where it goes through the wall, and what hangs there.
   door?: PlanDoor['kind']; mouth?: readonly (readonly Point[])[];
 }
 // facing: the side it is turned to, away from what it stands against. of: what of the world's it is; nothing else is.
 // room: none, where it stands outside.
 // why: what it was set there for, where the floor was laid here and not told as a record.
-export interface PlanFixture { kind: StructureThing; room?: string; at: Box; facing: Side; of?: string; why?: Why }
+export interface PlanFixture { kind: StructureThing; room?: string; at: Box; facing: Side; of?: string; why?: Why;
+  cut?: StructureCut }
 // A window of a room, in the middle of so much of its wall, on a side of it.
 // stained: of many colours.
 export interface PlanWindow { room: string; at: Point; side: Side; wide: number; stained?: true }

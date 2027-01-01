@@ -8,9 +8,10 @@ export class ArenaLinks {
     ['hall-of-the-tree stair', 'under-the-hall up'],
     ['great-hall gate_8', 'drowned-wheel landing_4'], ['great-hall gate_3', 'standing-stones landing_9'],
   ];
-  private static readonly by = new Map(this.pairs.flatMap(([a, b]) => [[a, b], [b, a]] as const));
+  private static readonly by: Readonly<Record<string, string>> =
+    Object.fromEntries(this.pairs.flatMap(([a, b]) => [[a, b], [b, a]]));
   static to(kind: string, way: string): WayTo | undefined {
-    const [arena, other] = this.by.get(`${kind} ${way}`)?.split(' ') ?? [];
+    const [arena, other] = this.by[`${kind} ${way}`]?.split(' ') ?? [];
     return arena && other ? { arena, way: other } : undefined;
   }
 }

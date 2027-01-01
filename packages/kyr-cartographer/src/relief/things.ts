@@ -1,12 +1,13 @@
 import type { FloorPlan, PlanFixture, Point } from '../plan-types';
 import type { StructureThing } from '../structure-types';
-import type { Brush, Colour } from './brush';
+import type { Colour } from './brush';
+import { CutStone } from './cut-stone';
 import { Dice } from './dice';
 import { Grown } from './grown';
 import { Housed } from './housed';
 import { Sights } from './sights';
 import { Stones } from './stones';
-import { ThingBrush, type Lamp, type Placed } from './thing-brush';
+import { ThingBrush, type Lamp, type Placed, type ThingPaint } from './thing-brush';
 
 type Box = Placed['box'];
 
@@ -20,24 +21,24 @@ export class Things {
   private static readonly cloth: Colour = [112, 46, 40];
   private static readonly flame: Colour = [255, 178, 96];
   private readonly by: ThingBrush;
-  private constructor(on: Brush, lies: Brush, private readonly face: Colour, private readonly own: boolean) {
-    this.by = new ThingBrush(on, lies);
+  private constructor(to: ThingPaint, private readonly face: Colour, private readonly own: boolean) {
+    this.by = new ThingBrush(to);
   }
-  // on: what stands; lies: what is flat on the floor.
-  static of(plan: FloorPlan, on: Brush, lies: Brush): Lamp[] {
-    const things = new Things(on, lies, Stones.of(plan).face, !!plan.shapes);
+  static of(plan: FloorPlan, to: ThingPaint): Lamp[] {
+    const things = new Things(to, Stones.of(plan).face, !!plan.shapes);
     for (const f of plan.fixtures) { things.thing(f, plan); }
     return things.by.lamps;
   }
   // One of them by itself.
-  static one(plan: FloorPlan, thing: PlanFixture, on: Brush, lies: Brush): Lamp[] {
-    const things = new Things(on, lies, Stones.of(plan).face, !!plan.shapes);
+  static one(plan: FloorPlan, thing: PlanFixture, to: ThingPaint): Lamp[] {
+    const things = new Things(to, Stones.of(plan).face, !!plan.shapes);
     things.thing(thing, plan);
     return things.by.lamps;
   }
-  private thing({ kind, at, facing }: PlanFixture, { from: [ox, oy] }: FloorPlan): void {
+  private thing({ kind, at, facing, cut }: PlanFixture, { from: [ox, oy] }: FloorPlan): void {
     const [x, y, w, h] = at, dice = new Dice((x - ox) * 977 + (y - oy) * 31 + kind.length);
     const placed: Placed = { box: at, cx: x + w / 2, cy: y + h / 2, across: w >= h, facing, dice, face: this.face };
+    if (kind === 'gem') { CutStone.paint(cut ?? 'spire', [placed.cx, placed.cy], this.face, this.by.on); return; }
     if (Grown.paint(kind, placed, this.by) || Housed.paint(kind, placed, this.by)
       || Sights.paint(kind, placed, this.by)) { return; }
     if (!this.stony(kind, placed) && !this.lit(kind, placed) && !this.wooden(kind, placed)
@@ -92,8 +93,8 @@ export class Things {
     if (kind === 'brazier') {
       this.by.round(cx, cy, 0.3, ThingBrush.of3(iron, 0.8), 0.4); this.by.round(cx, cy, 0.34, iron, 0.6);
       this.by.on.round(cx, cy, 0.24, { colour: [214, 92, 38], high: 0.62, glow: true });
-      this.by.on.round(cx, cy, 0.14, { colour: flame, high: 0.74, to: 0.62, glow: true });
-      this.by.lamps.push({ x: cx, y: cy, bright: 0.95, reach: 6 });
+      if (!this.by.cold) { this.by.on.round(cx, cy, 0.14, { colour: flame, high: 0.74, to: 0.62, glow: true }); }
+      this.by.burns([cx, cy], [0.95, 6], { wide: 0.27, high: 0.6 });
       return true;
     }
     if (kind !== 'hearth' && kind !== 'fire') { return false; }
@@ -105,9 +106,10 @@ export class Things {
     }
     for (const [r, colour, high] of [[0.27, [208, 84, 34], 0.22], [0.18, [246, 140, 58], 0.3],
       [0.09, [255, 210, 130], 0.4]] as const) {
+      if (this.by.cold && high > 0.25) { break; }
       this.by.on.round(cx, cy, r, { colour, high, to: high - 0.08, glow: true });
     }
-    this.by.lamps.push({ x: cx, y: cy, bright: 1.1, reach: 7 });
+    this.by.burns([cx, cy], [1.1, 7], { wide: 0.27, high: 0.22 });
     return true;
   }
   // A fireplace open to the room, between its jambs and under the breast of its chimney; one that is told to face along

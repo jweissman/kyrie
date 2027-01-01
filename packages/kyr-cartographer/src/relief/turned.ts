@@ -36,11 +36,11 @@ export class Turned {
     this.frame = [side, top, side + right, top + foot];
   }
   // As it was painted and no more.
-  static one(asked: TurnedAsked): Pick<Strip, 'wide' | 'tall' | 'rgba' | 'foot'> {
+  static one(asked: TurnedAsked): Pick<Strip, 'wide' | 'size' | 'rgba' | 'foot'> {
     const of = new Turned(asked), { fine } = this, [left, top, w, h] = of.frame, wide = w / fine;
     const rgba = new Uint8ClampedArray(wide * h / fine * 4);
     this.small(of.stood(of.turned(0)), w, (x, y, p) => { rgba.set(p, (y * wide + x) * 4); });
-    return { wide, tall: h / fine, rgba, foot: [left / fine, top / fine] };
+    return { wide, size: [wide, h / fine], rgba, foot: [left / fine, top / fine] };
   }
   static strip(asked: TurnedAsked): Strip {
     const of = new Turned(asked), { fine } = this, { turns = 1, unit } = asked, [left, top, w, h] = of.frame;

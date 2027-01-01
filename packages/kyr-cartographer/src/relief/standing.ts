@@ -1,7 +1,9 @@
 import type { Box, FloorPlan, PlanFixture } from '../plan-types';
 import type { StructureThing } from '../structure-types';
 import { Brush, type Colour } from './brush';
+import { CutStone } from './cut-stone';
 import type { Sheet } from './sheet';
+import { Stones } from './stones';
 import { Things } from './things';
 import { Turned } from './turned';
 
@@ -14,7 +16,7 @@ interface Stood { thing: PlanFixture; row: number }
 export class Standing {
   private static readonly kinds: ReadonlySet<StructureThing> = new Set<StructureThing>(['greatfire', 'brazier',
     'statue', 'idol', 'greatthrone', 'throne', 'fallen', 'obelisk', 'altar', 'anvil', 'tomb', 'pillar', 'stool',
-    'crate', 'barrel', 'urn', 'candles', 'bench', 'shelf', 'bier', 'chest', 'table', 'books']);
+    'crate', 'barrel', 'urn', 'candles', 'bench', 'shelf', 'bier', 'chest', 'table', 'books', 'gem', 'basin']);
   // The points of the floor that are under them.
   readonly under: Uint8Array;
   private readonly by = new Map<number, Stood[]>();
@@ -37,7 +39,7 @@ export class Standing {
   private laid(plan: FloorPlan, thing: PlanFixture): number {
     const { under, sheet: { wide, tall, unit, from } } = this, [x, y, w, h] = thing.at;
     const on = new Brush(w * unit, h * unit, { unit, left: x, top: y }), lies = new Brush(1, 1, { unit, left: 0, top: 0 });
-    Things.one(plan, thing, on, lies);
+    Things.one(plan, thing, { on, lies });
     const [left, top] = [Math.round((x - from.left) * unit), Math.round((y - from.top) * unit)];
     let row = 0;
     for (let s = 0; s < on.high.length; s++) {
@@ -51,14 +53,15 @@ export class Standing {
   // Those that come down to a row are drawn when the picture has come up to it. top: the highest row painted so far in
   // each column; light: that which is on a place of that row.
   draw(row: number, top: Int32Array, light: (x: number) => Colour): void {
-    const { sheet: { plan, wide, tall, unit, from } } = this;
+    const { sheet, sheet: { plan, wide, tall, unit, from } } = this;
     for (const { thing } of this.by.get(row) ?? []) {
       const [x, y, w, h] = thing.at, [cx, cy] = [x + w / 2, y + h / 2];
       const middle = Math.round((cx - from.left) * unit), own: Box = [-w / 2, -h / 2, w, h];
       const lit = light(Math.min(wide - 1, Math.max(0, middle)));
       const about = { ...plan, from: [plan.from[0] - cx, plan.from[1] - cy] as const };
-      const { rgba, foot, wide: across, tall: down } = Turned.one({ unit, reach: Math.hypot(w, h) / 2, high: 2, light: lit,
-        paint: (on, lies) => { Things.one(about, { ...thing, at: own }, on, lies); } });
+      const { cut } = thing, { rgba, foot, wide: across, size: [, down] } = cut
+        ? CutStone.drawn({ cut, unit, face: Stones.of(plan).face, light: lit }).dark : Turned.one({ unit, reach: Math.hypot(w, h) / 2, high: 2, light: lit,
+        paint: (on, lies) => { Things.one(about, { ...thing, at: own }, { on, lies, cold: sheet.how.cold }); } });
       const [left, up] = [middle - foot[0], Math.round((cy - from.top) * unit) - foot[1]];
       for (let j = 0, p = 0; j < down; j++) {
         for (let i = 0; i < across; i++, p += 4) {

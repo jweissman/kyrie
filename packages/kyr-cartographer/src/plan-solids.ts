@@ -26,12 +26,12 @@ export class PlanSolids {
     mushroom: [0.1, 0.1, 0.1, 0.1] };
   // Of what is round, how far it reaches from its middle, its plinth with it.
   private static readonly round: Partial<Record<StructureThing, number>> = { pillar: 0.38, statue: 0.38, barrel: 0.3,
-    brazier: 0.28, stool: 0.19, urn: 0.23, plant: 0.3, cypress: 0.3, tree: 0.3, fir: 0.3, palm: 0.3, candles: 0.2 };
-  static is(kind: StructureThing): boolean { return this.round[kind] !== undefined || kind === 'greatfire'; }
+    brazier: 0.28, stool: 0.19, urn: 0.23, plant: 0.3, cypress: 0.3, tree: 0.3, fir: 0.3, palm: 0.3, candles: 0.2, gem: 0.44 };
+  static is(kind: StructureThing): boolean { return this.round[kind] !== undefined || kind === 'greatfire' || kind === 'basin'; }
   // What is not told of leaves a little all round it.
   private static readonly little = [0.1, 0.1, 0.1, 0.1] as const;
   static foot({ kind, at: [x, y, w, h], facing }: Pick<PlanFixture, 'kind' | 'at' | 'facing'>): Box {
-    const r = kind === 'greatfire' ? Math.min(w, h) / 2 - 0.1 : this.round[kind];
+    const r = kind === 'greatfire' || kind === 'basin' ? Math.min(w, h) / 2 - 0.1 : this.round[kind];
     if (r) { return [x + w / 2 - r, y + h / 2 - r, r * 2, r * 2]; }
     // A seat is as wide on one square as on two.
     const narrow = kind === 'throne' && (facing % 2 ? w : h) < 2 ? 0.5 : 0;
