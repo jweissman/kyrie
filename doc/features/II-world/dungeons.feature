@@ -1467,6 +1467,28 @@ Feature: Dungeons and sites
       somebody asked for it, or a story wants it. Opening a card never does
     When: M22-gamma, World
 
+  @OR-14319 @P1 @requirement
+  Scenario: Nearly every spell is drawn by one grammar, read from what the spell is
+    Wanted: "a coherent visual grammar for effects so that we can model almost all spells quickly (and then refine)" | the owner, 1 January
+      (asks/2027-01-01-a-grammar-of-effects-and-beasts-in-the-round.md; DR-714)
+    How: shape, substance, moments and measure, from the spell's school, descriptors, range, targets and harm. Acceptance: of the spells of the
+      catalogue, nine in ten are drawn by the rule alone, and a book plays any of them at a press and counts the rest; of twenty shown with
+      no names, somebody who has not seen them says of most what they are made of, where they go and whether they harm; the hall's own
+      spells and its foes' blows are drawn by it, and by nothing else
+    Status: open (1 Jan)
+    When: M22-beta, Game
+
+  @OR-14320 @P1 @requirement
+  Scenario: Most beasts are made in the round from their kind of body and its measures
+    Wanted: "simple 3-space models for most beasts and enemy types" | the owner, 1 January
+      (asks/2027-01-01-a-grammar-of-effects-and-beasts-in-the-round.md; DR-714)
+    How: a dozen kinds of body, each with its bones, its gait, a blow and a fall, and measures read from the creature's type and size, as the
+      figure's and the rat's are (web/arenas/figure). Acceptance: of the books' creatures, eight in ten are made with no line of their own, and a
+      page turns any of them about; thirty are told apart by their outline alone; the hall's rat, kobold and ogre are of them, and a
+      hundred cost what a hundred rats do
+    Status: open (1 Jan)
+    When: M22-beta, Game
+
   @OR-14312 @P1 @requirement
   Scenario: A city is planned from a key, and its quarters differ in their grain
     Wanted: "dense and rich cities with rivers and bridges, meaningfully different quarters" | the owner, 1 January
