@@ -34,9 +34,10 @@ export interface Slot { ability: string; every: number; reach: number; pace: num
 export interface Signature extends Slot { many: number; spread: number }
 // How whoever plays stands at a tick: their hit points, of how many; their level, with how many sparks they have toward
 // the next and how many it needs; how fast they go; how full their signature is, from 0 to 1; how many blows yet do
-// nothing to them; whether they bleed; and where the ball of fire is that rolls about them, from where they are.
+// nothing to them; whether they bleed; where the ball of fire is that rolls about them, from where they are; and how
+// many things they have found and not put on.
 export interface Standing { tick: number; hp: number; of: number; level: number; got: number; needs: number;
-  pace: number; wards: number; ready: number; bleeds: boolean; ball?: Place }
+  pace: number; wards: number; ready: number; bleeds: boolean; ball?: Place; things?: number }
 // A spell that stands in a slot (HallSlots); and what a level is a choice of (HallCards).
 export type SpellId = 'hands' | 'sphere' | 'web';
 export type CardId = SpellId | 'reach' | 'shield' | 'fan' | 'whole';

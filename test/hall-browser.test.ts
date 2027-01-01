@@ -20,6 +20,12 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('the plain hall by hand', () => {
     await page.goto(`http://localhost:${server.port}/arenas/hall/index.html?key=${key}`);
     await page.waitForFunction(() => 'kyrieHall' in window);
   };
+  // Put in the mouth of the rules, of how whoever plays stands, from now on.
+  const says = async (what: object): Promise<void> => page.evaluate(more => {
+    const { rules } = (window as unknown as { kyrieHall: { rules: { you: object } } }).kyrieHall;
+    let you = rules.you;
+    Object.defineProperty(rules, 'you', { get: () => you && { ...you, ...more }, set: (to: object) => { you = to; } });
+  }, what);
   beforeAll(async () => {
     site = await mkdtemp(join(tmpdir(), 'kyrie-hall-'));
     await SiteBuild.arenas(site);
@@ -61,16 +67,16 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('the plain hall by hand', () => {
     expect(kept).toEqual([false, false, false]);
     await page.close();
   }, 30000);
-  test('how to walk is told until the first step, and the fan until it is used (OR-14059)', async () => {
+  test('how to walk is told until the first step, and of the ring once it is full (OR-14059)', async () => {
     await opened();
     const how = async (): Promise<string> => page.locator('.hall-how').innerText();
-    await page.waitForFunction(() => /walk.*fan/.test(document.querySelector('.hall-how')!.textContent!));
+    await page.waitForFunction(() => /walk/.test(document.querySelector('.hall-how')!.textContent!));
     await page.keyboard.down('KeyD');
     await page.waitForTimeout(400);
     await page.keyboard.up('KeyD');
-    expect(await how()).toBe('Q or the middle button for the fan.');
-    await page.keyboard.press('KeyQ');
-    await page.waitForFunction(() => !document.querySelector('.hall-how')!.textContent);
+    expect(await how()).toBe('');
+    await says({ ready: 1 });
+    await page.waitForFunction(() => /^The ring is full/.test(document.querySelector('.hall-how')!.textContent!));
     await page.close();
   }, 30000);
   test('a run is played to its end: a card is taken by its key, what killed is named, and one press begins another',
@@ -95,6 +101,50 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('the plain hall by hand', () => {
     expect(await told.isVisible()).toBe(false);
     await page.close();
   }, 120000);
+  test('I opens what they wear and carry over the hall, which stands still, and goes on from there (OR-14294)', async () => {
+    await opened();
+    const line = page.locator('.hall-line'), things = page.locator('.hall-things'), how = page.locator('.hall-how');
+    await line.filter({ hasText: /0:01$/ }).waitFor();
+    // Nothing is found in the hall yet: the rules' word for it is put in their mouth.
+    await says({ things: 1 });
+    await how.filter({ hasText: 'I to put on what you have found.' }).waitFor();
+    await page.keyboard.press('KeyI');
+    await things.waitFor();
+    const at = await line.textContent(), stood = await page.evaluate(() => document.title);
+    await page.waitForTimeout(1300);
+    expect(await line.textContent()).toBe(at);
+    await page.locator('[data-cell="weapon"]').dblclick();
+    await page.locator('.pack-tile', { hasText: 'Staff' }).waitFor();
+    await page.keyboard.press('Escape');
+    await things.waitFor({ state: 'hidden' });
+    expect([await page.evaluate(() => document.title), await how.innerText()]).toEqual([stood,
+      expect.not.stringContaining('found')]);
+    await page.waitForFunction(was => document.querySelector('.hall-line')!.textContent !== was, at);
+    await page.keyboard.press('Tab');
+    await things.waitFor();
+    await page.keyboard.press('Tab');
+    await things.waitFor({ state: 'hidden' });
+    await page.close();
+  }, 30000);
+  test('their things open over a card, which waits, and no number of Escapes leaves the run', async () => {
+    await opened('k94');
+    const things = page.locator('.hall-things'), cards = page.locator('.hall-told[data-laid="cards"]');
+    await cards.waitFor({ timeout: 60000 });
+    const at = await page.locator('.hall-line').textContent(), said = await cards.innerText();
+    for (const [opens, shuts] of [['Tab', 'Escape'], ['Escape', 'Escape'], ['KeyI', 'KeyI']] as const) {
+      await page.keyboard.press(opens);
+      await things.waitFor();
+      // No card is taken by its key while it is not seen.
+      await page.keyboard.press('1');
+      await page.keyboard.press(shuts);
+      await things.waitFor({ state: 'hidden' });
+      expect(await cards.innerText()).toBe(said);
+    }
+    expect(await page.locator('.hall-line').textContent()).toBe(at);
+    await page.keyboard.press('1');
+    await cards.waitFor({ state: 'hidden' });
+    await page.close();
+  }, 90000);
   // As the title has them: the arenas in a frame over it, which say to it when they are left (EncyclopediaOverlay).
   test('the hall is among the places of the arenas behind the sword, and the way back leads to the one it was left from',
     async () => {
@@ -106,7 +156,12 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('the plain hall by hand', () => {
     await page.goto(`http://localhost:${server.port}/title.html`);
     const frame = page.frameLocator('iframe'), chosen = frame.locator('.arena-choice [aria-pressed="true"]');
     await frame.getByRole('button', { name: 'Arena two' }).click();
-    for (const back of [async () => page.keyboard.press('Escape'), async () => frame.locator('#hall-away').click()]) {
+    // By Escape their things are opened, and the way out is pressed for there.
+    const escapes = async (): Promise<void> => {
+      await page.keyboard.press('Escape');
+      await frame.getByRole('button', { name: 'Leave the hall' }).click();
+    };
+    for (const back of [escapes, async () => frame.locator('#hall-away').click()]) {
       await frame.getByRole('button', { name: 'Rats in the hall' }).click();
       await frame.locator('.hall-line').filter({ hasText: /^5 of 5 hit points/ }).waitFor();
       await back();

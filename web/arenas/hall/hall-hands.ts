@@ -9,7 +9,7 @@ export interface Hand { asked: readonly Asked[]; heading?: Point }
 // What the hands are laid on: the element, where a point of it is on the floor, where whoever is walked stands, and
 // whether something at a place can be used; and told of how many times nearer is asked for.
 interface On { box: HTMLElement; square(view: Point): Point; stands(): Point; uses(at: Point): boolean;
-  nearer(times: number): void; other(key: string): void }
+  nearer(times: number): void; other(key: string): void; tabs(): boolean }
 
 // The mouse alone is enough, and so are the keys: the primary button uses, the secondary goes, or leads while it is
 // held, the tertiary or Q is the signature, and the wheel brings the floor nearer; W, A, S, D or the arrows walk, E
@@ -84,7 +84,10 @@ export class HallHands {
   private keyed(e: KeyboardEvent): void {
     if (e.altKey || e.ctrlKey || e.metaKey) { return; }
     const { ways, sizes } = HallHands, size = sizes[e.key], button = e.target instanceof HTMLButtonElement;
-    if (e.code in ways || size || (e.code === 'Space' && !button)) { e.preventDefault(); }
+    // Tab is a key of the hall's while there is nothing in it to be gone through.
+    if (e.code in ways || size || (e.code === 'Space' && !button) || (e.code === 'Tab' && this.on.tabs())) {
+      e.preventDefault();
+    }
     if (e.code in ways) { this.held.add(e.code); return; }
     if (size) { this.on.nearer(size); return; }
     if (e.repeat) { return; }

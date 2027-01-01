@@ -61,3 +61,21 @@ test('the pack shows the hit points of the fight, and the slots what is cast fro
   expect(run.spells).toEqual(['magic_missile', 'flaming_sphere', undefined, undefined]);
   for (let i = 0; i < HallClock.ticks; i++) { run.on(HallRoom.start); }
 });
+test('what is found and not put on is counted for the page, and nothing that they came with', () => {
+  const run = begun(), things = (): number | undefined => { run.dressed(); return run.standing.things; };
+  expect(things()).toBeUndefined();
+  given(run, 'boots_of_speed');
+  expect(things()).toBe(1);
+  run.pack.wears('boots_of_speed');
+  expect(things()).toBeUndefined();
+});
+test('the spells of the hall stand in the creature\'s own places, and a charm stays in its socket', () => {
+  const run = begun();
+  given(run, 'long_needle');
+  run.dressed();
+  expect(run.pack.sets('long_needle', 0)).toBeUndefined();
+  run.fight.slots.takes('sphere');
+  run.dressed();
+  expect(run.pack.sockets).toEqual([{ spell: 'magic_missile', charm: 'long_needle' }, { spell: 'flaming_sphere' }, {}, {}]);
+  expect(run.pack.stands('flaming_sphere', 2)).toBe('In the hall the spells stay where they are');
+});
