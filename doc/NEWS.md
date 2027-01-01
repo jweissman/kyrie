@@ -505,6 +505,9 @@ All of it, batch by batch, is in [the news of r5](architecture/mission-22/beta/n
 - The cartographer has a page of its own with an example that a spec runs, and no file of the runtime reads a disk (OR-14097).
 - **Every rat is seen under the great tree** (OR-14059): the leaves go thin over it and its line is drawn through them. Whoever walks meets the first within
   eight seconds, and the help goes once it has been used. A run without a page takes a third of the time it did.
+- **Whoever is owed an answer hears it first** (OR-14233): come back to with what they wanted, they speak of that before any other news, and the leading row
+  is the saying of it. **Whoever has something to ask puts it** (OR-14234), and the company's own words are told as it said them, with a row for
+  the truth of somebody's death (OR-14235). Two of these had stopped a blind play or spoiled it.
 
 ## Next to land
 
