@@ -76,7 +76,8 @@ export class HallThings {
   }
   private sent(own: Map<string, number>, { field, sky }: Hall): void {
     const keys = [...own.keys()];
-    const shown = Object.fromEntries(Array.from({ length: most }, (_, i) => [`s${i}`, this.shown(keys[i] ?? keys[0]!)]));
+    const shown = Object.fromEntries(Array.from({ length: most },
+      (_, i) => [`s${i}`, this.shown(keys[i] ?? keys[0]!)]));
     this.card.use(pictures, { sky }, { field, ...shown });
     this.quads.sent();
     own.clear();
