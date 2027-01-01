@@ -7,6 +7,7 @@ export class PersonaWords implements BandSource {
   readonly where = 'persona';
   readonly writes = ['persona'];
   readonly revised = this.writes;
+  readonly world = ['stationOf'];
   readonly creature = ['persona', 'gold', 'qualities', 'strength', 'dexterity', 'constitution', 'intelligence',
     'wisdom', 'charisma'];
   of({ actor, members, scope }: Band): Change[] {

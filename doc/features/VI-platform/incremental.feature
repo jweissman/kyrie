@@ -2240,9 +2240,10 @@ Feature: Incremental computation
       the same to the byte; the reading no slower; the last ten changes, tried again on the new shape, leave creature-facts.ts alone
     Status: closed (1 Jan): twenty-three sources in src/campaign/creature-sources, each a file that says what it writes, what of a creature
       and of the world it reads, and when it is asked again; creature-facts.ts goes down their list, 95 lines of 438 (test/small/creature-sources
-      watches each at work). Before it, forty-nine mends were counted: 14 held by a quick spec, 8 by a slower one, 27 by none; those 27 are
-      in test/small/creatures-mended, each seen to fail with its mend taken out. The old reading run beside the new over 96 led lives, 13,891 readings: the same 2,234,485
-      changes in the same order, and no slower. Of the last ten commits that had touched creature-facts.ts, none would now
+      watches each at work). Before it, forty-nine mends were counted: 14 held by a quick spec, 8 by a slower one, 27 by none. Of those, 26
+      are in test/small/creatures-mended, each seen to fail with its mend taken out, and one was done already by the store and is let go. The
+      old reading beside the new over 96 led lives, 13,891 readings: the same 2,234,485 changes in the same order, and no slower. Of the last
+      ten commits that had touched creature-facts.ts, none would now
     When: M22-gamma, Instruments; the first of them, as the smallest proof of the shape
 
   @OR-14212 @P2 @requirement
