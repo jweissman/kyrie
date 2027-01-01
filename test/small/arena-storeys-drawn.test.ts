@@ -10,6 +10,7 @@ import { Both } from '../support/arena-both';
 // nothing there moves by itself, so that no more frames are asked for (OR-14321).
 describe('the floors of a place of storeys', () => {
   const was = { document: globalThis.document, css: globalThis.getComputedStyle }, drawn: string[] = [];
+  const rings: number[][] = [];
   const gl = { isContextLost: () => false, getProgramParameter: () => true, createProgram: () => ({}),
     createShader: () => ({}), getUniformLocation: () => ({}), getExtension: () => null,
     getParameter: () => [0, 0, 1, 1], createTexture: () => ({}),
@@ -17,7 +18,7 @@ describe('the floors of a place of storeys', () => {
   beforeAll(() => {
     const canvas: object = { width: 300, height: 200, isConnected: true, getContext: (kind: string) => kind === 'webgl2'
       ? Both.any({ canvas, ...gl }) : Both.any({ canvas, getImageData: () => ({ data: [255, 255, 255, 255] }),
-        createRadialGradient: () => Both.any(),
+        createRadialGradient: () => Both.any(), ellipse: (x: number, y: number) => { rings.push([x, y]); },
         drawImage: (p: { of?: string }) => { if (p.of) { drawn.push(p.of); } } }) };
     Object.assign(globalThis, { document: { createElement: () => canvas },
       getComputedStyle: () => ({ getPropertyValue: () => '#ffffff' }) });
@@ -46,6 +47,17 @@ describe('the floors of a place of storeys', () => {
     drawn.length = 0;
     new ArenaPlain().paint(frame());
     expect(drawn).toEqual(['deep', 'yard', 'high']);
+  });
+  // On a stair the ring is at their feet, and not where their square is on the floor under them.
+  test('have the ring of whoever is on a stair at their feet', () => {
+    const view = new ArenaLens(true), at = [5, 9] as const, draw = (): void => undefined;
+    view.of([0, 0, 30, 20], [300, 200]);
+    rings.length = 0;
+    const one = { id: 'walker', at, row: 9.6, put: view.view([5, 6]), unit: 10, tall: 1.8, wide: 0.5, draw };
+    const ring = { at: [5, 6] as const, row: 9.6, wide: 0.5, through: 0.6 };
+    new ArenaPlain().paint(frame({ who: [one], things: [one], rings: [ring] }));
+    expect(rings).toContainEqual(view.view([5, 6]));
+    expect(rings).not.toContainEqual(view.view([5, 9]));
   });
   test('are all there by the card, and rest where the effects are put off', () => {
     const by = new HallPainter(), sent: string[] = [];
