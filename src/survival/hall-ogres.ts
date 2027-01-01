@@ -12,7 +12,7 @@ interface Raised { at: Place; until: number }
 export class HallOgres implements Mind {
   // How far it reaches, past the width of both, and how wide the blow falls, in squares; how long the club is up, and
   // how long it rests after it, in seconds, as one that can do but one thing in a round.
-  static readonly blow = { reach: 1.5, wide: 1.25, up: 1, rests: 1.2 } as const;
+  static readonly blow = { reach: 1.5, wide: 1.25, up: 0.6, rests: 1 } as const;
   // From how near it goes for whoever plays, in squares; how near one another sparks lie that are one heap; and how
   // many make one.
   private static readonly near = 5;
