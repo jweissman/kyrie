@@ -28,7 +28,7 @@ import { Fighting, type Combatant } from './rules/fighting';
 import type { HookKey } from './rules/catalog-schema';
 import { Perks } from './rules/perks';
 import { PerkTriggers } from './rules/perk-triggers';
-import { Shields } from './shields';
+import { Shields } from './rules/shields';
 
 // A blow as an ability strikes it: with which of the body's weapons (the one in hand, unsaid), what it adds to the
 // roll, and whether the one struck is denied their Dexterity against it.

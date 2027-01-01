@@ -1594,7 +1594,7 @@ Feature: Fights that cost
     Spec: test/shields-wear.test.ts
     In: a shield in a fight by turns
     Test: wears no more than it did
-    Status: closed (1 Jan, wear-0101): src/shields.ts and src/rules/breaking.ts. Against the hall's own foes a rat's bite and a kobold's stone
+    Status: closed (1 Jan, wear-0101): src/rules/shields.ts and src/rules/breaking.ts. Against the hall's own foes a rat's bite and a kobold's stone
       never get past a round shield. The dead ogre breaks it in two blows or so that it turns, some thirty at a mage who wears bracers of
       defence too, in the middle of forty tries. At a mage with the shield and nothing else the ogre misses only by a natural 1, so the
       shield turns nothing and never wears
