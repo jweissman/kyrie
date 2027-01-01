@@ -1,4 +1,5 @@
-import { type Module, type Operator, ModuleWriter } from 'kyr-lang';
+import { type Module, type Operator, type Value, ModuleWriter } from 'kyr-lang';
+import { InstalledBy } from '../installed-by';
 import { ProcessEnds } from './process-ends';
 import { ProcessMemo } from './process-memo';
 import type { ProcessSource } from './process-view';
@@ -37,11 +38,24 @@ export class ProcessAsks {
     if (put) { return { here: false, by: put, again: true }; }
     const { world, playerActor: company } = at, asks = this.cores(at.module).filter(c =>
       c.story === action.identity!.installation);
-    const by = !world.relates('askedFavour') ? undefined : asks.flatMap(c => c.of).find(who =>
-      world.test(ModuleWriter.call('askedFavour', who)));
+    const [by, wanted] = !world.relates('askedFavour') ? [] : asks.flatMap(c => c.of).flatMap(who => {
+      const end = world.test(ModuleWriter.call('askedFavour', who)) ? ModuleWriter.call('favourBy', who)
+        : this.wanted(at, action.identity!.installation!, who);
+      return end ? [[who, world.number(end)] as const] : [];
+    })[0] ?? [];
     return { here: asks.some(c => c.place && world.one('at', company!) === c.place), ...by ? { by, left:
-      10 * (world.number(ModuleWriter.call('favourBy', by)) - world.number(ModuleWriter.call('watch', 'clock'))) } : {},
+      10 * (wanted! - world.number(ModuleWriter.call('watch', 'clock'))) } : {},
     ...by && world.test(ModuleWriter.call('insists', by, company!)) ? { again: true as const } : {} };
+  }
+  // The hour something only now asked is wanted by, which its story writes at the company's next act: read of what it
+  // is to write (`{asker} wants it within 4 hours`, scene.mercy). Asked as the company came in hurt to the shrine, a
+  // letter to be read in four hours had no hour on that page, which led to a bed for the night over it, and a carter
+  // had read it by the morning.
+  private static wanted({ module }: ProcessSource, story: string, who: string): Value | undefined {
+    const rule = module.rules?.find(r => InstalledBy.of(r) === story && r.effects.some(e =>
+      e.kind === 'assert' && e.call.name === 'askedFavour' && e.call.args[0] === who));
+    const set = rule?.effects.find(e => e.kind === 'set' && e.call.name === 'favourBy');
+    return set?.kind === 'set' ? set.value : undefined;
   }
   // Who has asked something of the company so far, of those who go with it, answered or not: known from their story as
   // it comes in, on the leg it is asked on, where the rules write that it was asked (askedFavour) only at the next.

@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'bun:test';
 import { RegionFellows } from '../src/world/region-fellows';
 import { KyrTemplates } from '../src/world/kyr-template';
+import { ProcessAsks } from '../src/process/process-asks';
 import { AimAsked } from '../src/presentation/aim-asked';
 import { Promotion, type Candidate } from '../src/presentation/promotion';
 import { QuestionMenu } from '../src/frame/question-menu';
@@ -229,6 +230,14 @@ describe('a favour asked, and its answers', () => {
   }, 30_000);
   // A brick's place is its `home`, which is a word of the shared rules too (home(group, place)): bound to a place, it
   // had renamed theirs, and a second module at that place was refused, the life with it (OR-11164).
+  // Asked as a company came in hurt where there was a bed, a letter wanted read in four hours had no hour on the page,
+  // which led to the bed, and a carter had read it by morning.
+  it('is wanted by its hour from the page it is asked on, before its story has written that it was asked', async () => {
+    const t = await Country.asked('unread-letter'), c = t.campaign;
+    const read = c.offered().find(a => /^Read .* the letter as it stands/.test(a.name))!;
+    expect(t.journey.holds('askedFavour', 'hob')).toBe(false);
+    expect(ProcessAsks.stands(c, read)).toEqual({ here: true, by: 't__hob', left: 240 });
+  });
   it('leaves the shared rules their words, whatever its sockets are called', async () => {
     const t = await Country.asked('tin-bird'), { relations, entities } = t.campaign.world.module;
     const named = new Set(entities.map(e => e.id));
