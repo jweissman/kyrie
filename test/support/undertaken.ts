@@ -134,11 +134,13 @@ export class Undertaken {
   // itself why it does: a bar, by the row that leads.
   given(g: Glanced): Given {
     const given = this.read(g), said = g.glance.continuance?.said ?? '';
-    const passed = /^Your aim\b/.test(said) ? this.passed(g) : undefined;
+    const passed = /^Your aim\b/.test(said) ? this.passed(g, g.screen.aims?.find(a => a.followed)?.id) : undefined;
     return { ...given, ...passed ? { passed } : {} };
   }
-  private passed({ campaign: c, glance }: Glanced): string | undefined {
-    const def = Undertakings.held(c).find(o => this.own(o.id)), { rows } = PlayerFrame.of(c);
+  // The page's words are of the aim followed, so they are held against that aim's own acts alone: said of a vault
+  // beyond the company, they had been written untrue for a drain to search, held beside it and set aside (OR-14292).
+  private passed({ campaign: c, glance }: Glanced, followed: string | undefined): string | undefined {
+    const def = Undertakings.held(c).find(o => o.id === followed && this.own(o.id)), { rows } = PlayerFrame.of(c);
     if (!def) { return undefined; }
     const moving = AimAdvances.of(c, rows, def), gold = glance.acts.find(a => a.continues);
     const led = new Set([gold?.command, gold?.for, ...gold?.inside?.map(i => i.command) ?? []]);
