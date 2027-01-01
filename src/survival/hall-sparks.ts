@@ -3,13 +3,28 @@ import { HallSpace } from './hall-space';
 import type { Body, Ground, Happening, Place } from './hall-types';
 
 // A spark that lies where somebody fell, or is on its way to whoever plays, or to a foe that gathers them.
-export interface Spark { id: number; at: Place; comes?: true; to?: Body }
+// since: for how many ticks it has come.
+export interface Spark { id: number; at: Place; comes?: true; since?: number; to?: Body }
 
 // What the fallen leave (OR-14055): each lies where it is until whoever plays is near, and then comes to them.
 export class HallSparks {
-  // From how far off one comes, in squares; and how far it goes in a second, which no legs outrun.
-  reach = 2;
-  private static readonly pace = 16;
+  // From how far off one comes, in squares; and how far it goes in a second: slowly at first, and then quicker than any
+  // legs.
+  reach = 5;
+  private static readonly pace = { from: 4, more: 36, most: 26 } as const;
+  // How fast one goes that has come for so many seconds.
+  static goes(seconds: number): number {
+    const { from, more, most } = HallSparks.pace;
+    return Math.min(most, from + more * seconds);
+  }
+  // All that lie no further off than that come, as they do at a level.
+  calls([x, y]: Place, [wide, tall]: Place): void {
+    for (const s of this.lying) {
+      if (s.comes || Math.abs(s.at[0] - x) > wide || Math.abs(s.at[1] - y) > tall) { continue; }
+      s.comes = true;
+      this.say({ kind: 'comes', spark: s.id });
+    }
+  }
   private static readonly aside = 0.65;
   private static readonly round = 0.2;
   // From how far off a foe that gathers them has one come, past its own width; and how fast it comes.
@@ -47,11 +62,12 @@ export class HallSparks {
   }
   // A tick of them all: how many have come to whoever plays.
   on(you: Place): number {
-    const before = this.lying.length, by = HallSparks.pace / HallClock.ticks;
+    const before = this.lying.length;
     this.lying = this.lying.filter(s => {
       const far = HallSpace.far(s.at, you);
       if (!s.comes && far <= this.reach) { s.comes = true; this.say({ kind: 'comes', spark: s.id }); }
-      if (s.comes) { s.at = HallSpace.toward(s.at, you, Math.min(by, far)); }
+      const by = HallSparks.goes((s.since ?? 0) / HallClock.ticks) / HallClock.ticks;
+      if (s.comes) { [s.since, s.at] = [(s.since ?? 0) + 1, HallSpace.toward(s.at, you, Math.min(by, far))]; }
       return !s.comes || far > by;
     });
     return before - this.lying.length;

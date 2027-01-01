@@ -1,5 +1,6 @@
 import { HallClock } from './hall-clock';
 import { HallCrowd } from './hall-crowd';
+import { HallDarts } from './hall-darts';
 import { HallOgres } from './hall-ogres';
 import { HallRules } from './hall-rules';
 import { HallShots } from './hall-shots';
@@ -26,6 +27,7 @@ export class HallFight {
   // The foes that have a mind of their own.
   readonly slingers: HallSlingers;
   readonly ogres: HallOgres;
+  private readonly darts: HallDarts;
   private went: Place = [0, 1];
   private goes = false;
   // The tick at which each can strike again.
@@ -42,6 +44,7 @@ export class HallFight {
       say: this.say.bind(this), lands: this.lands.bind(this) }, ground, slots, signature);
     const nerves = { ground, player, say: this.say.bind(this), strikes: this.strikes.bind(this),
       sees: this.seen.bind(this) };
+    this.darts = new HallDarts(nerves);
     this.slingers = new HallSlingers(nerves);
     this.ogres = new HallOgres(nerves, sparks);
     this.slots = new HallSlots({ ground, player, way: this.way.bind(this), back: this.back.bind(this),
@@ -70,7 +73,7 @@ export class HallFight {
     if (strikes) { this.struck(); }
     this.shots.flies();
     const able = this.foes.filter(f => HallRules.able(f.fighter));
-    for (const mind of [this.slingers, this.ogres]) { if (!this.over) { mind.on(able, this.tick); } }
+    for (const mind of [this.darts, this.slingers, this.ogres]) { if (!this.over) { mind.on(able, this.tick); } }
     this.crowd.comes(able, this.player);
     for (const foe of this.foes) { this.bites(foe); }
     return this.receipts;

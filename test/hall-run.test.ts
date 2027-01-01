@@ -1,6 +1,6 @@
 import { describe, expect, test } from 'bun:test';
 import { HallHand, type Plays } from '../scripts/survival/hall-hand';
-import { HallCards } from '../src/survival/hall-cards';
+import { HallCards, type Kit } from '../src/survival/hall-cards';
 import { HallCast } from '../src/survival/hall-cast';
 import type { CombatEvent, Fighter } from '../src/model';
 import { HallFight } from '../src/survival/hall-fight';
@@ -71,19 +71,26 @@ describe('a run in the hall', () => {
     run.on([5, 5]);
     expect(fight.tick).toBe(tick + 1);
   });
+  test('each level has whoever plays a hundredth of their first pace quicker, and no card does', () => {
+    const run = levelled(), { fight: { player }, kit } = run as unknown as { fight: HallFight; kit: Kit };
+    expect(player.pace).toBeCloseTo(6.75 * 1.01, 9);
+    expect(HallCast.pace(11)).toBeCloseTo(6.75 * 1.1, 9);
+    for (const card of Object.keys(HallCards.all) as CardId[]) { HallCards.takes(card, kit); }
+    expect(player.pace).toBeCloseTo(6.75 * 1.01, 9);
+  });
   test('each card does what it says, and one that has gone as far as it goes is not offered', () => {
     const you = HallCast.you([0, 0]), { signature, slot } = HallCast.spells();
     const { slots } = new HallFight('one', ground, you, { foes: [], slots: [slot] });
-    const kit = { signature, you, sparks: { reach: 2 }, slots }, first = signature.many;
+    const kit = { missile: slot, signature, you, sparks: { reach: 5 }, slots }, first = signature.many;
     you.fighter.hp = 1;
     for (const card of Object.keys(HallCards.all) as CardId[]) {
       expect(HallCards.open(card, kit, 3)).toBe(true);
       HallCards.takes(card, kit);
     }
     expect([[...slots.standing.keys()], signature.many - first]).toEqual([['hands', 'sphere', 'web'], 2]);
-    expect([you.pace, you.wards, kit.sparks.reach, you.fighter.hp]).toEqual([6.75 * 1.1, 3, 4, you.fighter.maxHp]);
+    expect([slot.many, you.wards, kit.sparks.reach, you.fighter.hp]).toEqual([3, 3, 7, you.fighter.maxHp]);
     for (const id of ['hands', 'sphere', 'web', 'whole'] as const) { expect(HallCards.open(id, kit, 9)).toBe(false); }
-    for (const id of ['reach', 'legs', 'fan'] as const) {
+    for (const id of ['reach', 'fan'] as const) {
       for (let i = 0; i < 12 && HallCards.open(id, kit, 3); i++) { HallCards.takes(id, kit); }
       expect(HallCards.open(id, kit, 3), id).toBe(false);
     }

@@ -17,11 +17,11 @@ export interface Hall { start: Place; doors: readonly Place[]; indoors?: true }
 // how far they go in a second. lane: how far to a side of the common way it keeps, across and down, so that many do not
 // go in file. wards: how many blows yet do nothing to it. reach:
 // how far off its own blow lands, past the width of both, where that is less than most have (HallSpace.blow). slow: how
-// much of its pace is left it, from 0, where something has a hold on it. kind: of a foe; and where one that has a mind
+// much of its pace is left it, from 0, where something has a hold on it; quick: how many times that it goes, as it darts. kind: of a foe; and where one that has a mind
 // of its own would go, or stays: all others come after whoever plays.
 export type FoeKind = 'rat' | 'slinger' | 'ogre';
 export interface Body { fighter: Fighter; at: Place; round: number; pace: number; lane?: Place;
-  wards?: number; reach?: number; slow?: number; kind?: FoeKind; to?: Place | 'stays' }
+  wards?: number; reach?: number; slow?: number; quick?: number; kind?: FoeKind; to?: Place | 'stays' }
 // A spell that goes off by itself (DR-683): how many rounds from one casting to the next; how far it reaches, in
 // squares; how far it flies in a second; and at how many foes it goes off at once, if at more than one.
 export interface Slot { ability: string; every: number; reach: number; pace: number; many?: number }
@@ -34,7 +34,7 @@ export interface Standing { tick: number; hp: number; of: number; level: number;
   pace: number; wards: number; bleeds: boolean; ball?: Place }
 // A spell that stands in a slot (HallSlots); and what a level is a choice of (HallCards).
 export type SpellId = 'hands' | 'sphere' | 'web';
-export type CardId = SpellId | 'reach' | 'shield' | 'legs' | 'fan' | 'whole';
+export type CardId = SpellId | 'reach' | 'shield' | 'fan' | 'whole';
 // What a hand does in a tick besides walking. strikes: a blow. signs: the signature, toward a place. sees: how far is
 // seen each way from whoever plays, in squares, when that has changed; no spell goes off by itself at what is not seen.
 // takes: which of the cards that are offered.
@@ -46,7 +46,7 @@ export interface Bolt { id: number; ability: string; to?: string; toward?: Place
 // the rules say next is of that. fans: flames the way one goes. spins and frays: a web is laid, and is gone. whirls,
 // throws, breaks: a sling, and its stone. raises, smites: a club is up, and has come down. signs: the
 // signature let go, and how many seconds until the next. ends: by a blow or a wound, and whose. rules: what the rules
-// say of it, as in any fight of the game.
+// say of it, as in any fight of the game. crouches: a rat is about to spring.
 export type Happening =
   | { kind: 'looses'; bolt: number; ability: string; by: string; to?: string; toward?: Place; at: Place }
   | { kind: 'signs'; rests: number }
@@ -57,6 +57,7 @@ export type Happening =
   | { kind: 'fans'; at: Place; way: Place; far: number }
   | { kind: 'spins'; web: number; at: Place; far: number; lasts: number }
   | { kind: 'frays'; web: number; burnt: boolean }
+  | { kind: 'crouches'; who: string }
   | { kind: 'whirls'; who: string }
   | { kind: 'throws'; stone: number; who: string; at: Place; way: Place }
   | { kind: 'breaks'; stone: number; at: Place }
