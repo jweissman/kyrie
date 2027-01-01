@@ -18,8 +18,8 @@ export class BeastList {
     ['snake', 'Serpents and worms']] as const;
   // Those who are met by their trade, and are of no people of their own.
   private static readonly trades = ['villager', 'guard', 'bandit'];
-  // Those who are in the hall, though no creature is made as they are.
-  private static readonly hall = ['slinger'];
+  // Those who are in the hall, or about a town, though no creature is made as they are.
+  private static readonly hall = ['slinger', 'pigeon', 'gull'];
   readonly kinds: readonly Kind[];
   readonly made: readonly Made[];
   constructor(all: readonly Listed[]) {
