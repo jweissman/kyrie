@@ -7011,3 +7011,17 @@ don't see those in inventory". The lead's calls, which can be taken back:
 Trade-off: a nova with nobody near is only a ring. That is right, as it is let go by hand.
 
 [The ask](architecture/mission-22/beta/asks/2027-01-01-images-that-deceive-and-a-nova-that-hits.md). Adds to: DR-727, DR-733, DR-740. Rows: OR-14387, OR-14388, OR-14389.
+
+### DR-744 · From the hand to the eye, and each frame, has a budget of which half is kept free · 2027-01-01 · active
+The owner, 1 January: "We should really put the whole turn under a budget so we have headroom to do the expressive things we care about"; the castle "feels very soupy" beside the basement. The lead's calls, which can be taken back:
+
+- **From the hand to the eye.** What a key does is seen in the next frame that is drawn, and in no case later than 50 ms: one walks, turns, strikes. The view goes with whoever walks, and is never behind them. Whatever is asked with `e`, or chosen
+  on a card, is answered within 100 ms, if only by a first sign of it. An ease is for what the page does by itself, never for what a hand does.
+- **Each frame,** at 1622 by 1138, in the worst minute there is (level 16 or later, the crowd at its most): on the page's thread 8 ms in the middle and 12 at nine in ten; on the card 8 ms; the rules' tick half of the time between two.
+- **Half is for what is new.** An effect comes in with its price in the ledger. Where the sum is over, something is made cheaper first, and nothing that costs next to nothing is taken from the player instead.
+- **One command measures all of it,** with the machine to itself, and says which part is over. Its numbers go down by ratchet.
+- The story's turn keeps the targets that it has (DR-286).
+
+Trade-off: today the late hall is over it, at 14 to 16 ms on the page's thread, of which the painter has ten. Until that is mended, new effects wait on it, and the ones that are made already come in.
+
+[The ask](architecture/mission-22/beta/asks/2027-01-01-the-whole-turn-under-a-budget.md). Adds to: DR-015, DR-286. Rows: OR-14392, OR-14393.

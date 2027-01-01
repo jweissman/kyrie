@@ -604,6 +604,7 @@ All of it, batch by batch, is in [the news of r5](architecture/mission-22/beta/n
   (`bun scripts/props.ts html`).
 - **The page and its engine are a little lighter,** each by about a tenth of a megabyte: they carried notes on 1,600 paintings that only the tool which files them reads.
 - The net of light in the hall's pools no longer goes first when a screen falls behind: it costs next to nothing, and was missed.
+- In the castle the view goes with whoever walks from the first frame; it was up to four tenths of a second behind at a turn. From the hand to the eye, and every frame, now has a budget (DR-744).
 
 ## Next to land
 
