@@ -4,7 +4,7 @@ import type { Substance } from './effect-types';
 export const substances: Readonly<Record<string, Substance>> = {
   fire: { colours: [[92, 14, 6], [200, 56, 12], [244, 132, 40], [255, 212, 132]], strong: 1, hides: 0.88,
     rises: 3.1, widens: 0.35, sways: 0.4, grain: { size: 0.6, long: 2.6, ragged: 1.05, speed: 1.05 },
-    light: { colour: [255, 176, 96], reach: 12, bright: 1.25, wavers: 0.7 },
+    light: { colour: [255, 160, 34], reach: 12, bright: 1.25, wavers: 0.7 },
     behind: ['smoke', 'coals'], before: ['embers'] },
   coals: { colours: [[44, 12, 8], [120, 26, 8], [214, 82, 22], [250, 156, 66]], strong: 0.9, hides: 0.9, broad: 1.22,
     least: 12, rises: 0.05, widens: 1, sways: 0, grain: { size: 0.5, long: 1, ragged: 0.6, speed: 0.16 } },
@@ -19,4 +19,6 @@ export const substances: Readonly<Record<string, Substance>> = {
   frost: { colours: [[70, 110, 160], [126, 176, 214], [190, 224, 240], [244, 252, 255]], strong: 0.85, hides: 0.7,
     rises: 0.25, widens: 1.1, sways: 0.05, grain: { size: 0.42, long: 1, ragged: 0.7, speed: 0.06, sharp: 1 },
     light: { colour: [150, 200, 255], reach: 5, bright: 0.4, wavers: 0.15 } },
+  water: { colours: [[9, 13, 27], [52, 53, 66], [112, 108, 112], [196, 214, 236]], strong: 1, hides: 0.6,
+    rises: 0.1, widens: 1.05, sways: 0.1, grain: { size: 0.7, long: 1, ragged: 0.3, speed: 1 } },
 };

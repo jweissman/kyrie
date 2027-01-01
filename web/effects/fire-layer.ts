@@ -5,10 +5,11 @@ import { EffectPlaces, type Fire } from './effect-places';
 import type { Effect, View } from './effect-types';
 import { Effects } from './effects';
 import { LitFigure } from './lit-figure';
+import { type Pool, Pools } from './pools';
 
-type Burning = Arena & { fires?: readonly Fire[] };
+type Burning = Arena & { fires?: readonly Fire[]; water?: readonly Pool[] };
 // What a layer knows of the arena it is over: what burns there, and what stands in the way of its light.
-interface Known { arena: Arena; fires: readonly Effect[]; effects: Effects; figure: LitFigure }
+interface Known { arena: Arena; fires: readonly Effect[]; effects: Effects; figure: LitFigure; pools: Pools }
 
 // The fires of an arena as a layer of its page (DR-688, DR-690, DR-692): their light upon the floor, the shadows of
 // whoever walks there, the light upon them, and the flames, each behind or before them as it stands.
@@ -42,8 +43,8 @@ export class FireLayer implements ArenaLayer {
     this.of(arena).effects.draw(on, e => e.at[1] > drawn && e.at[1] <= y);
   }
   figure(on: CanvasRenderingContext2D, { arena, seconds }: LayerSight, one: Stood): boolean {
-    const { figure, fires } = this.of(arena);
-    figure.figure(on, { ...one, seconds }, { draw: one.draw, fires });
+    const { figure, fires, pools } = this.of(arena);
+    figure.figure(on, { ...one, seconds, sunk: pools.sunk(one.at) }, { draw: one.draw, fires });
     return true;
   }
   over(on: CanvasRenderingContext2D, { arena }: LayerSight): void {
@@ -51,8 +52,9 @@ export class FireLayer implements ArenaLayer {
   }
   private of(arena: Arena): Known {
     if (this.known?.arena !== arena) {
-      const blocks = Blocks.of(arena.pointed ?? []), fires = EffectPlaces.of((arena as Burning).fires);
-      this.known = { arena, fires, effects: new Effects({ blocks }), figure: new LitFigure(blocks) };
+      const { fires: burn, water = [], pointed } = arena as Burning, blocks = Blocks.of(pointed ?? []);
+      this.known = { arena, fires: EffectPlaces.of(burn), effects: new Effects({ blocks }),
+        figure: new LitFigure(blocks), pools: new Pools(water) };
     }
     return this.known!;
   }

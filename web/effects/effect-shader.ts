@@ -7,7 +7,7 @@ void main() { at = place.zw; form = shape; turned = turn; self = own; stood = st
   gl_Position = vec4(place.xy, 0.0, 1.0); }`;
 
 // Noise on a grid of 64, so that a time may be wound back by it and nothing is seen; and three sizes of it together.
-const noise = `precision highp float; varying vec2 at; varying vec4 form, turned, self, stood;
+export const noise = `precision highp float; varying vec2 at; varying vec4 form, turned, self, stood;
 vec2 pick(vec2 i) {
   i = mod(i, 64.0); vec3 q = fract(vec3(i.xyx) * vec3(0.1031, 0.1030, 0.0973)); q += dot(q, q.yzx + 33.33);
   return fract((q.xx + q.yz) * q.zy);
@@ -32,7 +32,7 @@ float shards(vec2 p) {
 // form: long, from, to, hollow. body: rises, widens, sways, starts. grain: size, long, ragged. more: loose, sharp,
 // strong, hides. last: aside, gaps, shy. holes: where somebody stands or something burns, and how far about it.
 export const effect = `${noise}
-uniform vec3 colours[4]; uniform vec4 body, grain, more, last, holes[8];
+uniform vec4 colours[4], body, grain, more, last, holes[8];
 void main() {
   float up = self.z, flat_ = turned.z, starts = body.w; vec2 p = at, way = turned.xy, own = self.xy; vec4 shape = form;
   // The nearest place of the shape's spine, and how far above it this is.
@@ -76,8 +76,8 @@ void main() {
       if (holes[i].z > 0.0) { much *= mix(1.0, smoothstep(0.35, 1.3, near / holes[i].z), last.z * holes[i].w); }
     }
   }
-  vec3 colour = mix(colours[0], colours[1], smoothstep(0.0, 0.3, heat));
-  colour = mix(mix(colour, colours[2], smoothstep(0.25, 0.62, heat)), colours[3], smoothstep(0.6, 1.05, heat));
+  vec3 colour = mix(colours[0].rgb, colours[1].rgb, smoothstep(0.0, 0.3, heat));
+  colour = mix(mix(colour, colours[2].rgb, smoothstep(0.25, 0.62, heat)), colours[3].rgb, smoothstep(0.6, 1.05, heat));
   much = clamp(much * more.z * turned.w, 0.0, 1.0);
   gl_FragColor = vec4(colour * much, much * more.w);
 }`;
@@ -104,11 +104,11 @@ float past(vec2 p) {
 void main() {
   float up = self.z; vec2 own = self.xy;
   // Its middle leans about as the flames do, and slow patches of more and less light cross it.
-  vec2 lean = 0.1 * vec2(noise(vec2(up * 0.5, own.x)), noise(vec2(own.y, up * 0.44)));
-  float far = length(at), fall = pow(max(0.0, 1.0 - length(at - lean * smoothstep(0.0, 0.3, far))), 1.6);
-  fall *= smoothstep(1.0, 0.8, far);
+  vec2 lean = 0.065 * vec2(noise(vec2(up * 0.5, own.x)), noise(vec2(own.y, up * 0.44)));
+  float far = length(at), from = length(at - lean * smoothstep(0.0, 0.3, far));
+  float fall = pow(max(0.0, 1.0 - from * from), 2.0) / (1.0 + 4.0 * from * from) * smoothstep(1.0, 0.8, far);
   float lobe = noise(at * 1.9 + own + vec2(up * 0.27, -up * 0.19)) + 0.4 * noise(at * 4.2 - own + up * 0.38);
-  float much = form.x * turned.w * fall * (1.0 + form.y * (0.5 * lobe + 0.45 * noise(vec2(up * 0.4, own.x))));
+  float much = form.x * turned.w * fall * (1.0 + form.y * (0.32 * lobe + 0.45 * noise(vec2(up * 0.4, own.x))));
   if (self.w > 0.0) { much *= past(at - 0.5 * lean); }
   vec3 more = max(0.0, much) * light.rgb;
   gl_FragColor = vec4(more / (1.0 + more), 1.0);

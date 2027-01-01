@@ -3,6 +3,7 @@ import type { Specimen } from './specimen';
 import { Frames } from './frames';
 import { Elements } from './elements';
 import { EmberWay, type WayId } from '../reader/ember-way';
+import { EffectsInstrument } from './effects-instrument';
 import { EmbersInstrument } from './embers-instrument';
 import { Instruments } from './instruments';
 
@@ -13,7 +14,7 @@ import { Instruments } from './instruments';
 // (Hands), and the page with its sides exchanged (SidesPage).
 export class Specimens {
   static readonly all: Specimen[] = [...Frames.all, ...Elements.all, ...Instruments.all,
-    EmbersInstrument.specimen];
+    EmbersInstrument.specimen, EffectsInstrument.specimen];
   static readonly dresses: Dress[] = ['mono', 'spec'];
   static find(id: string): Specimen | undefined { return Specimens.all.find(s => s.id === id); }
   static href(s: Specimen, dress: Dress, variant?: string, outline = false): string {
