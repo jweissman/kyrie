@@ -3,9 +3,9 @@ import { Space, type V } from './space';
 // How a part is coloured, and the number of the solid it is of: what has one number is joined without a seam.
 export interface Ink { rgb: V; of: number }
 
-// The faces of a figure, as plain numbers, so that one is drawn in a few thousandths of a second. For each corner: where
-// it is on the page and how near the eye, in hundredths of a square from the figure's place; which way it is turned;
-// and where it is in space.
+// The faces of a figure, as plain numbers, so that one is drawn in a few thousandths of a second. For each corner:
+// where it is on the page and how near the eye, in hundredths of a square from the figure's place; which way it is
+// turned; and where it is in space.
 export class Solids {
   static readonly wide = 9;
   corners = new Float32Array(Solids.wide * 4096);

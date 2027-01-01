@@ -10,13 +10,12 @@ import { Tailor } from './tailor';
 // worn takes the place of what it hides.
 export class BodyMesh {
   static readonly sides = [0, 1] as const;
-  private readonly to: Tailor;
-  constructor(private readonly by: Mesh) {
-    const to = this.to = new Tailor(by), { sides } = BodyMesh, cut = { off: 0, ink: Ink.skin };
+  constructor(private readonly by: Mesh, private readonly to: Tailor) {
+    const { sides } = BodyMesh, cut = { off: 0, ink: Ink.skin };
     by.part('trunk', () => {
-      const { foot, sockets } = to.trunk(cut, 0, Ink.cloth);
+      const { foot, sockets } = to.trunk(cut, 'trunk', 0, Ink.cloth);
       by.shut(foot);
-      for (const side of sides) { to.arm(side, sockets[side]!, ...Tailor.sleeve(side, cut)); }
+      for (const side of sides) { to.arm(side, { socket: sockets[side]!, ...Tailor.sleeve(side, cut), of: 'trunk' }); }
     });
     by.part('hands', () => { for (const side of sides) { this.hand(side); } });
     by.part('legs', () => { for (const side of sides) { to.leg(side, 0, [Ink.cloth, Ink.skin]); } });
@@ -31,11 +30,11 @@ export class BodyMesh {
       [Tailor.inner(side), 0]) as [number[]];
     const way = Space.unit(Space.from(hand, end)), f = Space.square(front, way), r = Space.cross(way, f);
     const on = Space.plus(hand, way, 4), { skin: ink } = Ink, bones = [palm] as const;
-    const put = (ahead: number, before: number): number =>
-      by.corner({ at: Space.plus(Space.plus(on, way, ahead), f, before), on, bones, ink });
-    const knuckles = by.hoop({ on, r, f, w: 2.4, d: 3.8, push: 0.4, bones, ink }, 6), thumb = put(0.8, 6);
+    const [thumb, tip] = [[6, 0.8], [0.6, 4.4]].map(([before, ahead]) =>
+      by.corner({ at: Space.off(on, { r, f, u: way }, [0, before!, ahead!]), on, bones, ink })) as [number, number];
+    const knuckles = by.hoop({ on, r, f, w: 2.4, d: 3.8, push: 0.4, bones, ink }, 6);
     by.tube(wrist, knuckles);
-    by.shut(knuckles, put(4.4, 0.6));
+    by.shut(knuckles, tip);
     by.face(wrist[1]!, knuckles[1]!, thumb);
     by.face(wrist[2]!, knuckles[2]!, thumb);
     by.face(wrist[1]!, wrist[2]!, thumb);
