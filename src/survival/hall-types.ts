@@ -100,18 +100,18 @@ export interface Bolt { id: number; ability: string; to?: string; toward?: Place
 // wound; how many points it took, of how many they had, and at the most have; whether they fell by it; and the bolt
 // that brought it. flies: one is thrown by a blow (HallThrown), for so many seconds off the floor; knocks, slams: it
 // has come against another, or a wall; drops: it has come to rest; rises: it is up again.
-// descends: one comes down from a gallery, over a wall to its foot, in so many seconds (HallLeaps). jars, shatters: where the
-// jars stand (HallJars), and one is broken, by what came so. winds, strokes: a weapon is drawn back, and lands so many
-// seconds after (up), and has gone through its arc, from the right of whoever strikes or from their left (side); beat:
-// which of three in a row it is; lasts: how long until the next can come. seizes, heaves: somebody is taken hold of,
-// for so long, and is thrown by hand. hard: how much of a charge was behind a stroke, to 1 (HallStance); braces,
-// charges: whoever plays is planted, or has run far enough for a charge, or is so no more; circles, circled: a blade is
-// drawn back to go all round, so many times, and has gone; parries: one has turned a blow, or a shot; leaps, treads:
-// one leaps, and has come down among them.
-// casts: a spell has gone off by the way of its family, and is seen for so long: from a place, or upon one; the way it
-// goes, or the places that its line goes by; at whom, if at one; and how far about. ceases: one that lay there is gone,
-// and where the fire came from, if it burnt. chills: how deep the cold in somebody is now, three being frozen; and
-// splits: one that was frozen has been broken.
+// descends: one comes down from a gallery, over a wall to its foot, in so many seconds (HallLeaps). jars, shatters:
+// where the jars stand (HallJars), and one is broken, by what came so. winds, strokes: a weapon is drawn back, and
+// lands so many seconds after (up), and has gone through its arc, from the right of whoever strikes or from their left
+// (side); beat: which of three in a row it is; lasts: how long until the next can come. seizes, heaves: somebody is
+// taken hold of, for so long, and is thrown by hand. hard: how much of a charge was behind a stroke, to 1
+// (HallStance); braces, charges: whoever plays is planted, or has run far enough for a charge, or is so no more;
+// circles, circled: a blade is drawn back to go all round, so many times, and has gone; parries: one has turned a
+// blow, or a shot; leaps, treads: one leaps, and has come down among them. casts: a spell has gone off by the way of
+// its family, and is seen for so long: from a place, or upon one; the way it goes, or the places that its line goes
+// by; at whom, if at one; and how far about. ceases: one that lay there is gone, and where the fire came from, if it
+// burnt. chills: how deep the cold in somebody is now, three being frozen; and splits: one that was frozen has been
+// broken.
 export type Happening =
   | { kind: 'looses'; bolt: number; ability: string; by: string; to?: string; toward?: Place; at: Place;
     from?: string }
