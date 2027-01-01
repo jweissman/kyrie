@@ -1,5 +1,5 @@
 import { Chance } from '../chance';
-import type { Lying } from '../plan-types';
+import type { Lying, Point } from '../plan-types';
 import type { Brush, Colour } from './brush';
 import { Field } from './field';
 import type { Finish } from './finishes';
@@ -55,6 +55,15 @@ export class FloorStone {
   private static slab(x: number, y: number): string {
     const j = Math.floor(y / 3);
     return `${Math.floor((x + (j & 1) * 2) / 4)} ${j} s`;
+  }
+  // How light a place is of a paving of those, told in squares: each a little of its own, and dark at the joints, which
+  // are so wide.
+  static paved([x, y]: Point, wide: number): number {
+    const [i, j] = [Math.floor(x), Math.floor(y)], own = this.piece(i, j);
+    if ((x - i < wide && own !== this.piece(i - 1, j))
+      || (y - j < wide && own !== this.piece(i, j - 1))) { return 0.66; }
+    const [a, b] = own.split(' ').map(Number);
+    return 0.88 + 0.22 * this.hand.at(a! * 7 + own.length, b! * 5 + own.charCodeAt(own.length - 1), 3);
   }
   private flag(i: number, j: number): Flag {
     const { sheet } = this, { plan, from } = sheet, s = sheet.square(i, j);

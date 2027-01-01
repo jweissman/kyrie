@@ -1,9 +1,10 @@
 import { Ground } from '../ground';
-import type { Side } from '../plan-types';
+import type { Point, Side } from '../plan-types';
 import { Blaze } from './blaze';
 import type { Colour } from './brush';
 import { Coarse } from './coarse';
 import { Field } from './field';
+import { FloorStone } from './floor';
 import { Bay } from './glass/bay';
 import { GlassLight } from './glass/glass-light';
 import type { Rgb } from './glass/drawn';
@@ -319,7 +320,7 @@ export class Raised {
       * (1 - 0.48 * (this.of.sky?.row[x] ?? 0));
     const above = s >= wide ? open.at[s - wide]! : 0, lip = 1 + 0.35 * Math.max(0, above - open.at[s]!);
     const own = this.rooms.faces[Math.floor(x / unit)], face = own?.face ?? stone.face, { rock } = stone;
-    const rim = walls.pier?.[s] ? walls.rim!.at : undefined;
+    const rim = walls.pier?.[s] ? walls.rim!.at : undefined, { walk } = walls;
     const grain = rows.mid[x]! * 0.5 + rows.great[x]! * 0.5, rough = 0.84 + 0.3 * rows.fine[x]!;
     for (let k = Math.min(last, top[x]! - 1); k >= from; k--) {
       if (k < y && this.rgba[(k * wide + x) * 4 + 3]) { continue; }
@@ -330,6 +331,7 @@ export class Raised {
           this.put(q, panes!.rgb[0]!, panes!.rgb[1]!, panes!.rgb[2]!);
           continue;
         }
+        if (walk?.at[s]) { this.paving(q, [x, y], walk.at[s]!); continue; }
         const pale = rim ? 0.5 + 0.42 * rim[s]! * (0.55 + 0.9 * rows.mid[x]!) : 1;
         const tone = (1.18 + 0.28 * grain) * lip * shut * pale;
         this.put(q, rock[0] * tone * (0.72 + 0.28 * wallLit[l]!), rock[1] * tone * (0.72 + 0.28 * wallLit[l + 1]!),
@@ -357,6 +359,14 @@ export class Raised {
       this.put(q, face[0] * tone * wallLit[l]!, face[1] * tone * wallLit[l + 1]!, face[2] * tone * wallLit[l + 2]!);
     }
     top[x] = Math.min(top[x]!, from);
+  }
+  // The top of a wall that is walked on, under the moon as an arch is: flags, and about them the top of a low wall,
+  // which is paler and throws a line of shadow in.
+  private paving(q: number, [x, y]: Point, near: number): void {
+    const { rows, of: { sheet: { unit, from, stone: { rock: [r, g, b] } } } } = this, edge = Walls.edge * unit;
+    const tone = (0.84 + 0.24 * rows.fine[x]! + 0.12 * rows.great[x]!) * (near < edge - 1 ? 1.12
+      : near < edge + 1 ? 0.5 : 0.8 * FloorStone.paved([x / unit + from.left, y / unit + from.top], 1.2 / unit));
+    this.put(q, r * OpenSky.night[0] * tone, g * OpenSky.night[1] * tone, b * OpenSky.night[2] * tone);
   }
   // The side of one great stone, pitted and streaked.
   private boulder(x: number, y: number): number {

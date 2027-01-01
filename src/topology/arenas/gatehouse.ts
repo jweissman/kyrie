@@ -1,4 +1,4 @@
-import { Chance, type Point, type Side, type Structure, type StructureRoom, type StructureSpan,
+import { Chance, type Point, type Side, type Structure, type StructureMark, type StructureRoom, type StructureSpan,
   type StructureWay } from 'kyr-cartographer';
 import { ArenaDraft } from './arena-draft';
 import { GatehouseGoods } from './gatehouse-goods';
@@ -8,22 +8,23 @@ type Box = readonly [x: number, y: number, w: number, h: number];
 type Line = readonly Point[];
 
 // The castle's own gatehouse (OR-14183), which is a bridge: a broad road goes between two towers into a court, and over
-// it, from the one tower to the other, goes a bridge of stone, with an open walk along either face and the winch of the
-// gate in a room between them. The court has a wall about it that is as thick as the walk on it is broad, which goes
-// from tower to tower, and there is a cellar under the one side. Whoever goes from the king's hall to the city goes
-// under the bridge. It is laid out from a key; and is told with its cellar on the right hand, and turned over where it
-// is on the left.
+// it, from the one tower to the other, goes a bridge of stone. On that is the room that the portcullis is wound up
+// into, with a slot in its floor over the outer arch; and along its inner face the walk goes that is about all the
+// court, on a wall as thick as the walk is broad. There is a cellar under the one side. Whoever goes from the king's
+// hall to the city goes under the bridge. It is laid out from a key; and is told with its cellar on the right hand, and
+// turned over where it is on the left.
 export class Gatehouse {
-  // The line down the middle of the road; where the court begins; half the road; how broad the walk round the court is,
-  // and each walk along the bridge; how thick a wall is between two rooms; and how far the court's own goes out to
-  // that of a range that stands against it.
-  private static readonly is = { middle: 36, top: 9, road: 4, walk: 3.6, along: 2.6, wall: 1.4, out: 0.6 } as const;
+  // The line down the middle of the road; where the court begins; half the road; how broad the walk round the court
+  // is; how thick a wall is between two rooms; and how far the court's own goes out to that of a range that stands
+  // against it.
+  private static readonly is = { middle: 36, top: 9, road: 4, walk: 3.6, wall: 1.4, out: 0.6 } as const;
   // How high a wall is that is looked over, and how high each floor of it lies.
   private static readonly parapet = 0.7;
   private static readonly high = [{ floor: -1, up: -2 }, { floor: 0, up: 0 }, { floor: 1, up: 2 }] as const;
   private readonly rooms: StructureRoom[] = [];
   private readonly ways: StructureWay[] = [];
   private readonly spans: StructureSpan[] = [];
+  private readonly marks: StructureMark[] = [];
   private readonly court: Box;
   // How far a tower reaches from its middle, and with how many corners; and how far down its middle is.
   private readonly tower: { r: number; n: number; y: number; aside: number };
@@ -46,7 +47,7 @@ export class Gatehouse {
     const from = tower.y + tower.r - 1, road = ArenaDraft.box(this.is.middle - 3.4, from, 6.8, size[1] - from);
     const told: Structure = { id: 'gatehouse', kind: 'gatehouse', principle: 'a bridge over the way in', land: 'forest',
       theme: 'dusk', made: 'built', size, wall: 1.6, thick: 0.8, foot: 1.2, storeys: this.high, rooms, ways,
-      marks: [{ at: road, lies: 'earth', tone: 1 }], spans,
+      marks: [{ at: road, lies: 'earth', tone: 1 }, ...at.marks], spans,
       fixtures: GatehouseGoods.of({ ...this.is, court, tower, side: at.side.bind(at) }) };
     return c.of('turned') < 0.5 ? StructureTurned.of(told) : told;
   }
@@ -138,7 +139,7 @@ export class Gatehouse {
   }
   // What is over that: the walk, the bridge, and a room over every room.
   private over(): void {
-    const { is: { middle: m, road, wall, walk, along }, parapet } = Gatehouse, [x, y, w, h] = this.court;
+    const { is: { middle: m, road, wall, walk }, parapet } = Gatehouse, [x, y, w, h] = this.court;
     const { r, y: at, aside } = this.tower, open = { sky: true, wall: parapet } as const;
     const boards = { finish: 'boards' } as const;
     this.room([1, 'wall_walk'], 'gallery', ArenaDraft.box(x, y, w, h), { ...open,
@@ -149,23 +150,21 @@ export class Gatehouse {
       this.way(hand < 0 ? 'west_wall' : 'east_wall', [id], 'gate',
         [m + hand * (aside + r + 0.6) - 1.1, at - 0.8, 2.2, 1.6]);
     }
-    // The walk along its outer face, from tower to tower; and between that and the walk about the court, the winch.
-    const off = r - 0.3 - along / 2, ends = aside - this.half(off - along / 2) - 0.9;
-    const deep = aside - Math.min(this.half(off - 0.7), this.half(off + 0.7)) + 0.5, face = at + off - along / 2;
-    this.room([1, 'bridge'], 'gallery', ArenaDraft.box(m - ends, face, 2 * ends, along), open);
-    for (const [hand, to] of [[-1, 'captains_room'], [1, 'barracks']] as const) {
-      this.way(`bridge_${hand < 0 ? 'west' : 'east'}`, ['bridge', to], 'passage',
-        [hand < 0 ? m - deep : m + ends - 0.5, at + off - 0.7, deep - ends + 0.5, 1.4]);
-    }
-    const top = y + h + wall, foot = face - 0.9, span = [at + r - 0.2, y + h - walk] as const;
-    this.room([1, 'winch_room'], 'work', ArenaDraft.box(m - road, top, 2 * road, foot - top), { ...boards,
-      wells: [-1, 0, 1].map(i => ArenaDraft.box(m + i * 2 - 0.4, (top + foot) / 2 - 0.4, 0.8, 0.8)) });
+    // The bridge: a room from tower to tower over the whole depth of the gateway, its front wall a little out over the
+    // arch, and under that wall a slot in its floor that the portcullis is drawn up by.
+    const top = y + h + wall, front = at + r - 1.1, span = [front + 0.1, y + h - walk] as const;
+    this.room([1, 'winch_room'], 'work', ArenaDraft.box(m - road, top, 2 * road, front - top), boards);
+    this.marks.push({ at: ArenaDraft.box(m - road + 0.3, front - 0.85, 2 * road - 0.6, 0.6), lies: 'inlay', tone: 1, floor: 1 },
+      { at: ArenaDraft.box(m - road + 0.4, front - 0.75, 2 * road - 0.8, 0.4), lies: 'bed', floor: 1 });
     this.way('winch_door', ['wall_walk', 'winch_room'], 'door', [m - 0.6, y + h - 0.5, 1.2, wall + 1]);
-    this.way('bridge_door', ['bridge', 'winch_room'], 'door', [m + 2, foot - 0.5, 1.2, face - foot + 1]);
+    for (const [hand, to] of [[-1, 'captains_room'], [1, 'barracks']] as const) {
+      this.way(`${to}_door`, ['winch_room', to], 'door',
+        [hand < 0 ? m - road - wall - 0.6 : m + road - 0.5, at - 0.6, wall + 1.1, 1.2]);
+    }
     const mid = (span[0] + span[1]) / 2;
-    this.spans.push({ from: [m - road, mid], to: [m + road, mid], wide: span[0] - span[1], foot: 1.2, rise: 0.8,
-      over: 0.5, parapet, ends: 0.9,
-      roof: { from: [m - road - 0.7, y + h + 0.5], to: [m + road + 0.7, face - 0.2], high: 1.1, rise: 1 } });
+    this.spans.push({ from: [m - road, mid], to: [m + road, mid], wide: span[0] - span[1], foot: 1.2, rise: 1,
+      over: 0.45, parapet, ends: 0.9, lit: true, grate: 1.3,
+      roof: { from: [m - road - 0.7, y + h + 0.5], to: [m + road + 0.7, front], high: 1.1 } });
     for (const [hand, part, id, was] of [[-1, 0, 'hay_loft', 'store'], [-1, 1, 'lodging', 'cell'], [1, 0, 'chapel', 'chapel'],
       [1, 1, 'armoury', 'guard']] as const) {
       this.room([1, id], was, ArenaDraft.box(...this.side(hand, part)), id === 'chapel' ? { finish: 'fair' } : boards);

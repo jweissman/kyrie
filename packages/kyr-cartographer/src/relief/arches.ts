@@ -14,7 +14,6 @@ type At = readonly [along: number, aside: number, high: number];
 // with a low wall along either edge of one that is walked on. It is over whoever goes under it, so that it is painted
 // apart (Overhead); and its shadow is the floor's.
 export class Arches {
-  private static readonly slate: Colour = [84, 92, 112];
   private readonly surface: Surface;
   private readonly long: number;
   private readonly way: Point;
@@ -28,7 +27,7 @@ export class Arches {
     this.foot = foot; this.top = foot + rise + over; this.end = ends / 2;
     const [l, t, half] = [Math.min(x, u), Math.min(y, v), wide / 2 + 0.3];
     this.surface = new Surface(on, [l - half, t - half, Math.abs(u - x) + 2 * half, Math.abs(v - y) + 2 * half],
-      this.top + Math.max(parapet, roof ? roof.high + roof.rise : 0) + 0.2);
+      this.top + Math.max(parapet, roof ? roof.high + (parapet || 0.6) : 0) + 0.2);
   }
   // One of them by itself, as so many faces on a brush of its own; and of all the others what would hide it, which is
   // what they rest on.
@@ -121,9 +120,11 @@ export class Arches {
       const at = [0, 1, 0.05, 0.95].map(by => -turn + 2 * turn * (i + by) / n) as [number, number, number, number];
       this.cut(at, [great, deep], i * 2 + 1 === n ? 1.5 : 0);
     }
-    if (this.of.lit) { this.window(foot + rise + deep + 0.12); }
+    const low = foot + rise + deep + 0.12, { lit, roof, grate } = this.of;
+    if (lit && !roof) { this.window([low, Math.max(0.5, top - low - 0.2)], wide / 2); }
+    if (grate !== undefined) { this.drawn(grate); }
     this.topped();
-    if (this.of.roof) { this.roofed(this.of.roof); }
+    if (roof) { this.roomed(roof); }
     if (!this.of.parapet) { for (const at of [this.of.from, this.of.to]) { this.capped(at); } }
   }
   // One stone of the ring, its edges at such turns of it, and what is over that. key: how much paler it is than the
@@ -137,10 +138,10 @@ export class Arches {
     for (const s of [-half, half]) { this.face(own, [e, s, f], [g, s, h], [k, s, l], [m, s, n]); }
     this.length(ThingBrush.of3(this.tone(at[0] * 9, 1), 0.86), [a, b, top], [c, d, top]);
   }
-  // Three lights side by side over the crown, somebody being awake behind them: on the side that is seen.
-  private window(low: number): void {
-    const { of: { wide }, long, top, surface } = this, high = Math.max(0.5, top - low - 0.2);
-    const side = this.way[0] >= 0 ? wide / 2 : -wide / 2, out = Math.sign(side) * 0.05;
+  // Three lights side by side over the crown, from so low and so high, somebody being awake behind them: on the side
+  // that is seen, so far from its middle line.
+  private window([low, high]: Point, far: number): void {
+    const { long, surface } = this, side = this.way[0] >= 0 ? far : -far, out = Math.sign(side) * 0.05;
     for (const [i, wider] of [-0.62, 0, 0.62].entries()) {
       const [a, b, c] = [long / 2 + wider - 0.22, long / 2 + wider + 0.22, long / 2 + wider];
       const up = high * (i === 1 ? 1 : 0.82), near = side + out;
@@ -168,64 +169,79 @@ export class Arches {
     }
     surface.triangle(c, b[0]!, b[1]!, b[2]!); surface.triangle(c, b[2]!, b[3]!, b[0]!);
   }
-  // Flat slabs along the top of it, each a hair apart from the next; or a walk, with a low wall at either edge.
+  // The top of it: flat slabs, or a walk with a low wall at either edge.
   private topped(): void {
-    const { of: { wide, parapet = 0 }, long, top, end } = this, half = wide / 2;
-    const n = Math.round((long + 2 * end) / 0.95), step = (long + 2 * end) / n;
+    const { of: { wide, parapet = 0, roof }, long, top, end } = this, half = wide / 2;
+    this.paved([-end, long + end], [-half, half], [top, parapet], roof ? [-1] : [-1, 1]);
+  }
+  // Flat slabs from one place along it to another and from side to side, each a hair apart from the next; and along
+  // the edges a low wall, if that has any height: that on the one side of it, -1, and on the other, 1.
+  private paved([from, to]: Point, [left, right]: Point, [top, parapet]: Point, edges: readonly (-1 | 1)[]): void {
+    const n = Math.round((to - from) / 0.95), step = (to - from) / n, wide = right - left;
     for (let i = 0; i < n; i++) {
-      const [a, b] = [-end + i * step + 0.03, -end + (i + 1) * step - 0.03];
+      const [a, b] = [from + i * step + 0.03, from + (i + 1) * step - 0.03];
       const z = top + 0.02, rows = Math.max(1, Math.round(wide / 1.5)), deep = wide / rows;
       for (let j = 0; j < rows; j++) {
-        const [near, off] = [-half + j * deep, j % 2 * step / 2];
+        const [near, off] = [left + j * deep, j % 2 * step / 2];
         const own = ThingBrush.of3(this.tone(i, 2 + j), parapet ? 0.8 : 1);
-        const [c, d] = [Math.min(a + off, long + end - 0.1), Math.min(b + off, long + end)];
+        const [c, d] = [Math.min(a + off, to - 0.1), Math.min(b + off, to)];
         this.face(own, [c, near, z], [d, near, z], [d, near + deep - 0.05, z], [c, near + deep - 0.05, z]);
       }
       if (!parapet) { continue; }
       // Every other length of it stands higher.
       const high = top + parapet * (i % 2 ? 1 : 0.62);
-      for (const s of [-1, 1]) {
-        const [near, far] = [s * (half - 0.5), s * (half + 0.05)], c = this.tone(i, 3 + s);
-        for (const at of [near, far]) {
-          this.face(c, [a, at, top - 0.2], [b, at, top - 0.2], [b, at, high], [a, at, high]);
-        }
-        this.face(ThingBrush.of3(c, 1.1), [a, near, high], [b, near, high], [b, far, high], [a, far, high]);
-        for (const at of [a, b]) { this.face(c, [at, near, top], [at, far, top], [at, far, high], [at, near, high]); }
+      for (const s of edges) {
+        const at = s < 0 ? left : right;
+        this.block(this.tone(i, 3 + s), [a, b], [at - s * 0.5, at + s * 0.05], [top, high]);
       }
     }
   }
-  // A room on the top of it: its four walls, and two slopes of slates up to a ridge from left to right, each row
-  // of them laid over the joints of that under it.
-  private roofed({ from: [l, t], to: [r, f], high, rise }: NonNullable<StructureSpan['roof']>): void {
-    const { surface, top } = this, eaves = top + high, middle = (t + f) / 2, stone = ThingBrush.of3(this.stone, 1.05);
-    const walls: readonly (readonly [Point, Point])[] = [[[l, t], [r, t]], [[l, f], [r, f]],
-      [[l, t], [l, f]], [[r, t], [r, f]]];
-    for (const [[a, b], [c, d]] of walls) {
-      const at = ([[a, b, top], [c, d, top], [c, d, eaves], [a, b, eaves]] as const).map(p => surface.point(...p));
-      surface.triangle(stone, at[0]!, at[1]!, at[2]!); surface.triangle(stone, at[2]!, at[3]!, at[0]!);
+  // A block of a low wall: its two sides, its top, and its ends.
+  private block(c: Colour, [a, b]: Point, [near, far]: Point, [top, high]: Point): void {
+    for (const at of [near, far]) {
+      this.face(c, [a, at, top - 0.2], [b, at, top - 0.2], [b, at, high], [a, at, high]);
     }
-    for (const x of [l, r]) {
-      // A little under the slates, so that no line of it shows between two rows.
-      surface.triangle(stone, surface.point(x, t, eaves - 0.15), surface.point(x, f, eaves - 0.15),
-        surface.point(x, middle, eaves + rise - 0.15));
+    this.face(ThingBrush.of3(c, 1.1), [a, near, high], [b, near, high], [b, far, high], [a, far, high]);
+    for (const at of [a, b]) { this.face(c, [at, near, top], [at, far, top], [at, far, high], [at, near, high]); }
+  }
+  // A room on the top of it: its four walls in their courses, and over them a flat roof with a low wall about it.
+  private roomed({ from, to, high }: NonNullable<StructureSpan['roof']>): void {
+    const { top, stone, of: { from: [x, y], parapet = 0.6, lit } } = this, roof = top + high;
+    const [l, t, r, f] = [from[0] - x, from[1] - y, to[0] - x, to[1] - y], n = Math.round(r - l);
+    for (let i = 0; i < n; i++) {
+      const [a, b] = [l + (r - l) * i / n, l + (r - l) * (i + 1) / n];
+      for (const s of [t, f]) { this.side(stone, s, [a, top, roof], [b, top, roof]); }
     }
-    const rows = Math.round(Math.hypot(middle - t, rise) / 0.34), n = Math.round((r - l + 0.6) / 0.46);
-    for (const edge of [t - 0.25, f + 0.25]) {
-      for (let j = 0; j < rows; j++) {
-        // Each row lies a little over the one below it, so that its foot is seen, and goes on up under the next.
-        const [a, b] = [j, Math.min(rows, j + 1.4)].map((k): Point =>
-          [edge + (middle - edge) * k / rows, eaves + rise * k / rows]) as [Point, Point];
-        for (let i = -1; i < n; i++) {
-          const at = [i, i + 1].map(k =>
-            Math.min(r + 0.3, Math.max(l - 0.3, l - 0.3 + (k + j % 2 / 2) * (r - l + 0.6) / n)));
-          // At either end every other row of them begins with a half.
-          if (at[1]! - at[0]! < 0.05) { continue; }
-          const own = ThingBrush.of3(Arches.slate,
-            1 + 2 * (this.tone(i * 3 + j, j + edge)[0] / this.stone[0] - 1));
-          const [p, q, u, v] = ([[at[0]! + 0.02, a[0], a[1] + 0.05], [at[1]!, a[0], a[1] + 0.05], [at[1]!, b[0], b[1]],
-            [at[0]! + 0.02, b[0], b[1]]] as const).map(c => surface.point(...c)) as [Vertex, Vertex, Vertex, Vertex];
-          surface.triangle(own, p, q, u); surface.triangle(own, u, v, p);
-        }
+    for (const a of [l, r]) { this.face(this.tone(a), [a, t, top], [a, f, top], [a, f, roof], [a, t, roof]); }
+    // Nothing is seen through its joints.
+    this.face(ThingBrush.of3(stone, 0.75), [l, t, roof], [r, t, roof], [r, f, roof], [l, f, roof]);
+    this.paved([l, r], [t, f], [roof, parapet], [-1, 1]);
+    const m = Math.round((f - t) / 0.95);
+    for (let i = 1; i < m - 1; i++) {
+      const [a, b] = [i, i + 1].map(k => t + (f - t) * k / m) as [number, number];
+      const up = roof + parapet * (i % 2 ? 1 : 0.62);
+      this.block(this.tone(i, 5), [l - 0.05, l + 0.5], [a + 0.03, b - 0.03], [roof, up]);
+      this.block(this.tone(i, 6), [r - 0.5, r + 0.05], [a + 0.03, b - 0.03], [roof, up]);
+    }
+    if (lit) { this.window([top + 0.28, high - 0.45], f); }
+  }
+  // A gate of iron bars drawn up into it, just within the side that is seen: its teeth hang so low over the road.
+  private drawn(low: number): void {
+    const { of: { wide, foot, rise }, long, end } = this, aside = wide / 2 - 0.45, [from, to] = [end, long - end];
+    const open = (to - from) / 2, great = (open * open + rise * rise) / (2 * rise), n = Math.round((to - from) / 0.42);
+    const iron: Colour = [206, 212, 226], dark = ThingBrush.of3(iron, 0.6);
+    for (let i = 1; i < n; i++) {
+      const at = from + (to - from) * i / n, off = at - long / 2, half = 0.07;
+      const up = foot + rise - great + Math.sqrt(great * great - off * off) + 0.1;
+      if (up < low + 0.1) { continue; }
+      this.face(i % 2 ? iron : ThingBrush.of3(iron, 0.9), [at - half, aside, low], [at + half, aside, low],
+        [at + half, aside, up], [at - half, aside, up]);
+      this.surface.triangle(iron, this.point([at - half * 1.6, aside, low]), this.point([at + half * 1.6, aside, low]),
+        this.point([at, aside, low - 0.2]));
+      for (const z of [0.12, 0.5].map(k => low + k).filter(k => k < up)) {
+        const each = (to - from) / n;
+        this.face(dark, [at - each / 2, aside - 0.03, z], [at + each / 2, aside - 0.03, z],
+          [at + each / 2, aside - 0.03, z + 0.07], [at - each / 2, aside - 0.03, z + 0.07]);
       }
     }
   }
