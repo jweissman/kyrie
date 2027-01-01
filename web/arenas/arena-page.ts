@@ -196,11 +196,13 @@ export class ArenaPage {
     const { title, lines } = ArenaWords.of(at, shown?.pointed?.find(p => p.what === 'room' && p.name === at.room));
     const use = shown && ArenaUses.of(at, shown, this), { play } = this, thing = play?.thing(at.name);
     const hurt = thing && thing.left < thing.hp ? [ArenaWords.left(thing.left, thing.hp)] : [];
-    this.say(use?.title ?? title, [...use?.lines ?? lines, ...hurt], { verb: play?.beside(at.name) ? use?.verb : undefined });
+    this.say(use?.title ?? title, [...use?.lines ?? lines, ...hurt],
+      { verb: play?.beside(at.name) ? use?.verb : undefined });
   }
   private said = '';
   // verb: what E does there. Whoever is hurt has that said under anything else.
-  private say(title: string, lines: readonly string[], { verb, quiet = false }: { verb?: string; quiet?: boolean } = {}): void {
+  private say(title: string, lines: readonly string[],
+    { verb, quiet = false }: { verb?: string; quiet?: boolean } = {}): void {
     const { person } = this, hurt = !quiet && person.left < person.figures.hp;
     const said = [title, ...lines, verb, hurt && this.life].join('\n');
     if (said === this.said) { return; }

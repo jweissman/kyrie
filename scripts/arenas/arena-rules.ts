@@ -8,8 +8,9 @@ interface Beast { statistics: { hitDice: string; weapon: string; armor: string; 
 // As the page reads them (web/arenas/arena-person.ts).
 interface Told { hp: number; ac: number; hit: number; die: number; plus: number; holds?: string; says?: string }
 
-// The figures that an arena is played by, read from the rules' own tables as the site is built: a rat's, a commoner's with
-// a club, and those of each class that can be played there, at the first level and with all else as it is for anybody.
+// The figures that an arena is played by, read from the rules' own tables as the site is built: a rat's, a commoner's
+// with a club, and those of each class that can be played there, at the first level and with all else as it is for
+// anybody.
 export class ArenaRules {
   private static readonly data = resolve(import.meta.dir, '../../data');
   private static async read(file: string): Promise<unknown> { return Bun.file(join(this.data, file)).json(); }
@@ -35,9 +36,11 @@ export class ArenaRules {
   }
   private static beast({ statistics: { hitDice, weapon, armor, attributes, strikes: [bite] } }: Beast, natural: unknown,
     armour: unknown): Told {
-    const held = this.found<{ weapon: Held }>(natural, weapon), fur = this.found<{ armor: { ac: number } }>(armour, armor);
+    const held = this.found<{ weapon: Held }>(natural, weapon);
+    const fur = this.found<{ armor: { ac: number } }>(armour, armor);
     // A part of one die, by its middle, and never under one.
-    const [, many, sides, part] = /^(\d+)d(\d+)(?:\/(\d+))?$/.exec(hitDice) ?? [], { die } = this.dice(held.weapon.damage);
+    const [, many, sides, part] = /^(\d+)d(\d+)(?:\/(\d+))?$/.exec(hitDice) ?? [];
+    const { die } = this.dice(held.weapon.damage);
     const hp = Math.max(1, Math.floor(Number(many) * (Number(sides) + 1) / 2 / Number(part ?? 1)));
     return { hp, ac: 10 + fur.armor.ac + Math.floor((attributes.dexterity - 10) / 2), hit: bite!.attackBonus, die,
       plus: bite!.damageBonus };
