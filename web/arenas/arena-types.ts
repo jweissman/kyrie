@@ -24,6 +24,8 @@ export interface LooseKind extends Strip { broken?: readonly Piece[]; lit?: Stri
 export interface Fire { name: string; kind: string; at: Point; wide: number; high: number; bright: number;
   reach: number }
 export interface Pool { name: string; at: readonly Point[]; seen: readonly Point[]; deep: number }
+// What a thing holds: whole sentences, in their order; and the books whose spines can be read.
+export interface Held { title: string; says: readonly string[]; books?: readonly { title: string; note?: string }[] }
 // A crystal that makes whoever takes it somebody (DR-691). name: as it is pointed at. of: the class it is for; cut: which
 // of the pictures it is (gem- and this, among the kinds); reach: how far its foot goes from its middle.
 export interface Crystal { name: string; of: string; cut: string; at: Point; reach: number }
@@ -41,6 +43,8 @@ export interface Arena {
   spawns?: readonly Way[]; loose?: readonly Loose[]; kinds?: Readonly<Record<string, LooseKind>>;
   fires?: readonly Fire[]; water?: readonly Pool[];
   overhead?: readonly Overhead[]; crystals?: readonly Crystal[];
+  // held: what the shelves, the crates and the tombs hold, by the name of each (src/world/contents.ts).
+  held?: Readonly<Record<string, Held>>;
   // rats: how many it has. wakes: where one who falls there wakes, if not where one comes in.
   rats?: number; wakes?: WayTo;
   start: { at: Point }; wide: number; tall: number; fine: number; step: number[];

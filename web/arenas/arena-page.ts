@@ -7,7 +7,7 @@ import type { ArenaLayer } from './arena-layer';
 import { ArenaPerson, type Rules } from './arena-person';
 import { ArenaPlay } from './arena-play';
 import { ArenaTiles } from './arena-tiles';
-import type { Arena, Standing, WayTo } from './arena-types';
+import type { Arena, Held, Standing, WayTo } from './arena-types';
 import { ArenaUses, type Act } from './arena-uses';
 import { ArenaView } from './arena-view';
 import { ArenaWords } from './arena-words';
@@ -50,7 +50,7 @@ export class ArenaPage {
       [...given.painters ?? [], ArenaPlain.of.bind(ArenaPlain, given.layers)]);
     this.hands = new ArenaHands(this.view, { look: this.look.bind(this), press: this.press.bind(this),
       walk: this.walked.bind(this), moved: this.fold.bind(this), strike: this.strike.bind(this),
-      use: this.use.bind(this) });
+      use: this.use.bind(this), frames: () => { this.view.frames.turned(); this.view.wake(); } });
     window.addEventListener('keydown', this.keyed.bind(this));
     // A site built without its pictures has none to show, and says so.
     if (arenas[0]) { void this.show(arenas[0]); } else { this.say('No arena has been drawn here.', []); }
@@ -78,6 +78,9 @@ export class ArenaPage {
     }
     this.words();
   }
+  // What a thing holds, told whole for as long as it is stood by or pointed at.
+  private reading?: { thing: string; held: Held };
+  reads(thing: string, held: Held): void { this.reading = { thing, held }; this.beside(); }
   // Made somebody of a class.
   becomes(of: string): void {
     this.person.becomes(of);
@@ -185,6 +188,12 @@ export class ArenaPage {
     if (!at) { if (!this.until) { this.rest(); } return; }
     clearTimeout(this.until);
     this.until = 0;
+    if (this.reading?.thing === at.name) {
+      const { held: { title, says, books = [] } } = this.reading;
+      this.say(title, [...says, ...books.map(b => ArenaWords.spine(b))]);
+      return;
+    }
+    this.reading = undefined;
     const { title, lines } = ArenaWords.of(at, shown?.pointed?.find(p => p.what === 'room' && p.name === at.room));
     const use = shown && ArenaUses.of(at, shown, this), { play } = this, thing = play?.thing(at.name);
     const hurt = thing && thing.left < thing.hp ? [ArenaWords.left(thing.left, thing.hp)] : [];

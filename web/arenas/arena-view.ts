@@ -1,5 +1,6 @@
 import type { Point, Pointed } from 'kyr-cartographer';
 import { ArenaCanvas } from './arena-canvas';
+import { ArenaFrames } from './arena-frames';
 import { ArenaLayers } from './arena-layer';
 import { ArenaLens } from './arena-lens';
 import { ArenaMarks } from './arena-marks';
@@ -20,6 +21,7 @@ export class ArenaView {
   private readonly page: ArenaCanvas;
   private readonly marks: ArenaMarks;
   private painter: ArenaPainter;
+  readonly frames: ArenaFrames;
   private shown?: Shown;
   private at?: Pointed;
   // Where it is pointed, in squares, beneath whatever hangs over it.
@@ -38,6 +40,7 @@ export class ArenaView {
     private painters: readonly (() => ArenaPainter)[]) {
     this.page = new ArenaCanvas(box, () => { this.sharpened(); this.lens.fit(this.page.size); this.wake(); });
     this.marks = new ArenaMarks(this.page.on, this.lens);
+    this.frames = new ArenaFrames(box);
     this.painter = this.next();
   }
   // The first painter that can be had.
@@ -98,6 +101,7 @@ export class ArenaView {
     const { shown, lens } = this, ms = Math.min(50, this.last ? now - this.last : 16);
     this.frame = 0;
     if (!shown) { return; }
+    this.frames.drawn(now, this.last && now - this.last, this.drawing.bind(this));
     const { play } = shown.standing, lives = play.moving;
     if (lives) { play.on(ms); }
     const { acting } = play;
@@ -111,6 +115,10 @@ export class ArenaView {
     if (lens.follow && !acting && !moved) { lens.follow = undefined; }
     this.last = more || moved || lives || lens.moving || lens.follow ? now : 0;
     if (this.last) { this.wake(); }
+  }
+  private drawing(): string {
+    const { width, height } = this.page.canvas;
+    return `${width} by ${height} points, ${this.painter.name}`;
   }
   // Told to the painter; one that fails is done without from then on, and the next has its own pictures made, the arena
   // being seen from where it was. Whether another frame is wanted.
