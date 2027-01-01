@@ -1,22 +1,21 @@
 import type { Signature, Slot } from './hall-types';
 
 // What whoever plays lets go by their own hand (OR-14293): it fills as foes fall and as gold comes in, and never by
-// waiting; one is held when it is full, and not two, but by whoever has mastered it. Then it is every missile at once,
-// all round, each through whatever it meets, and the crowd thrown back.
+// waiting; one is held when it is full, and not two, but by whoever has mastered it. Then a ring of force throws the
+// crowd back, and a missile comes down on each of them (HallNova).
 export class HallSignature {
-  // How many go off, over how much of a turn, how far, through how many more than the first, and how many squares it
-  // throws back whoever it meets (DR-710: the names of a shot's own values). So wide, no two leave anybody between them
-  // near by: with a narrower one, a scattered crowd lost a single rat to all of it.
-  private static readonly is = { many: 36, spread: 2 * Math.PI, reach: 11, through: 99, back: 3, wide: 0.6 } as const;
-  // How near one is thrown back who is met by none of them, in squares.
-  static readonly near = 3.5;
+  // How far off one is that a missile comes down on, and how many squares the ring throws whoever it meets.
+  private static readonly is = { reach: 11, back: 3 } as const;
+  // How many missiles go up at the most, at a level: one on each foe, and no more than there are of them.
+  private static readonly least = 6;
+  static many(level: number): number { return this.least + level; }
   // What a level needs, in sparks; and how much one who falls is worth to it, by what they are.
   private static readonly first = 45;
   private static readonly more = 32;
   private got = 0;
   // How many can be held at once (Masteries).
   holds = 1;
-  static of(slot: Slot): Signature { return { ...slot, ...this.is }; }
+  static of(slot: Slot): Signature { return { ...slot, ...this.is, many: this.many(1) }; }
   static needs(level: number): number { return this.first + this.more * (level - 1); }
   fills(by: number, level: number): void {
     this.got = Math.min(HallSignature.needs(level) * this.holds, this.got + by);

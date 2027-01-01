@@ -6,6 +6,7 @@ import { HallClock } from './hall-clock';
 import { HallFight } from './hall-fight';
 import { HallLessons } from './hall-lessons';
 import { HallSelf } from './hall-self';
+import { HallSignature } from './hall-signature';
 import type { ArmId, Body, FoeKind, Ground, Hand, Offered, Place, Receipt, SpellId, Standing } from './hall-types';
 
 // What a film is of: a spell with what is grafted on it, and another beside it, or a charm alone in a slot, or an art
@@ -83,7 +84,8 @@ export class HallFilm {
       return { ...foe, pace: foe.pace * slow };
     });
     const many = HallCast.missiles(level), cast = Charms.cast('missile', spell === 'magic_missile' ? grafts : []);
-    this.fight = new HallFight('film', HallFilm.open, you, { foes, signature: { ...first.signature, times: many },
+    this.fight = new HallFight('film', HallFilm.open, you, { foes, signature: { ...first.signature, times: many,
+      many: HallSignature.many(level) },
       slots: missile ? [{ ...first.slot, many, cast }] : [], armed: !!arm });
     this.fight.arms?.holds(arms);
     this.fight.level = level;

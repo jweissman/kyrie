@@ -16,7 +16,8 @@ describe('the pack of the hall\'s mage', () => {
     const { number } = told('ring_of_protection', 'bracers_of_defense', 'singing_stone');
     expect(number('armour')).toMatchObject({ value: '4',
       made: 'Armour class 4: 10, Dexterity +1, Bracers of Defence −5, Ring of Protection −2.' });
-    expect(number('harm')).toMatchObject({ value: '36 × 1d4+2', made: expect.stringContaining('Singing Stone +1') });
+    expect(number('harm')).toMatchObject({ value: '2 × 1d4+2', note: 'Magic Missile, force, on each of up to 9',
+      made: expect.stringContaining('Singing Stone +1') });
   });
   it('tells beforehand what the numbers would be, and so they are', () => {
     const { telling, id, number } = told(), { would } = telling.told.things[id('cloak_of_swiftness')]!;
@@ -51,8 +52,8 @@ describe('the pack of the hall\'s mage', () => {
     const { telling, id } = told(), needle = id('long_needle'), spell = (n: number) => telling.told.spells[n]!;
     telling.does({ wears: 'spell:burning_hands' });
     const { at } = telling.told.things[needle]!;
-    expect(at!['socket-0']).toEqual({ does: 'Magic Missile: 36 bolts at once, each 1d4 + 1 force. '
-      + 'Goes on through to the next behind.' });
+    expect(at!['socket-0']).toEqual({ does: 'Magic Missile: Throws them back, and a missile comes down on each, up to 9: '
+      + '2 times 1d4 + 1 force. Goes on through to the next behind.' });
     expect(at!['socket-1']!.not).toContain('there is no one shot for the Long Needle to send on');
     expect(telling.does({ wears: needle, at: 'socket-1' })).toBe(at!['socket-1']!.not!);
     expect(spell(1).charm).toBeUndefined();

@@ -36,8 +36,8 @@ export interface Body { fighter: Fighter; at: Place; round: number; pace: number
 // goes off with what is grafted on it.
 export interface Slot { ability: string; every: number; reach: number; pace: number; many?: number; through?: number;
   back?: number; times?: number; wide?: number; cast?: Cast }
-// A spell let go by the hand and not by itself: so many bolts of it at once, over so much of a turn.
-export interface Signature extends Slot { many: number; spread: number }
+// A spell let go by the hand and not by itself: so many bolts of it at the most, each on somebody.
+export interface Signature extends Slot { many: number }
 // How whoever plays stands at a tick: their hit points, of how many; their level, with how many sparks they have toward
 // the next and how many it needs; how fast they go; how full their signature is, from 0 to 1; whether they
 // bleed; which way from them each pane of force stands that is up; the balls of fire that roll; all who look like them;
@@ -81,7 +81,9 @@ export interface Bolt { id: number; ability: string; to?: string; toward?: Place
 // down so far off, if nothing stops it, and is then in the floor, in what it met, or in whoever it harmed. hangs: it
 // stops in the air at a place instead, and drops there. globes: a globe stands about whoever plays, so far off them,
 // until a tick; dies: a spell has come to it at a place, from another, and is no more. raises, smites: a club is up,
-// and has come down. signs: the signature let go. passes: a bolt has come to somebody, and goes on. ends: by a blow or
+// and has come down. signs: the signature let go. soars, dives: its missiles go up, each to come down on somebody,
+// and one turns down, or to another, and is there in so many seconds.
+// passes: a bolt has come to somebody, and goes on. ends: by a blow or
 // a wound, and whose, and how many stood about them. rules: what the rules say of it, as in any fight of the game.
 // from: of whom a bolt has gone on, or leapt. learns: a spell. charmed: a charm has gone to a slot, and on the spell
 // there. turned: a pane of force has taken a blow from a place; way: where it stands, as an angle; covers: how far to
@@ -114,6 +116,8 @@ export type Happening =
   | { kind: 'looses'; bolt: number; ability: string; by: string; to?: string; toward?: Place; at: Place;
     from?: string }
   | { kind: 'signs'; at: Place }
+  | { kind: 'soars'; at: Place; lasts: number; bolts: readonly { bolt: number; on: string }[] }
+  | { kind: 'dives'; bolt: number; on: string; lasts: number }
   | { kind: 'passes'; bolt: number; on: string; at: Place }
   | { kind: 'lands'; bolt: number; on: string; at: Place }
   | { kind: 'stopped'; bolt: number; by: 'wall' | 'reach' | 'nobody'; at: Place }
