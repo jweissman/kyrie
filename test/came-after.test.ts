@@ -111,7 +111,10 @@ describe('somebody who came after the company', () => {
       const t = await down(), rows = () => t.journey.choices().map(c => c.label).filter(l => l.startsWith('Say that'));
       await t.play(...did);
       if (t.where() !== 't__v_shrine') { await t.play(...t.where() === 't__v_crypt_vault' ? ['bone-house'] : [], 'To the crypt', 'church'); }
-      await t.play('To the green', ...asked);
+      await t.play('To the green', asked[0]!);
+      // Whatever it did below, and whether he said anything or not, it is led to tell (OR-14245).
+      expect(t.glance.acts.find(x => x.continues)?.label).toBe('Talk to Nan Pell');
+      await t.play(asked[1]!);
       expect(rows()).toEqual([`Say that he died ${truth}`, 'Say that he died looking for you', 'Say that you have not seen him']);
       await t.play('Say that he died looking for you');
       expect(t.journey.latest).not.toMatch(/\byou (?:say|have no good answer)/);
