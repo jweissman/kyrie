@@ -490,6 +490,11 @@ All of it, batch by batch, is in [the news of r5](architecture/mission-22/beta/n
 - **Stairs in the arenas are walked, with no press** (OR-14207), and the next floor is ready before the dark between them is over. Stairs in the gate's two
   towers go up to a walk over it, with the court and the city seen pale below; the porters' way goes back to the hall; and the great gate says
   why it is barred.
+- **A hundred people in the hall cost less than half of the page's own time that they did** with the whole of it in view (OR-14214): whether a pillar stands
+  between somebody and the sun is asked of the walls near them alone. Half of a fast screen's frame is not shown to be kept yet.
+- **The gatehouse is a bridge** (OR-14183): two towers, a winch room over the road between them, and the walk of the court behind; as plans and pictures, in no
+  arena yet.
+- Four specs that had been red on main are as the game was meant to be since.
 
 ## Next to land
 
