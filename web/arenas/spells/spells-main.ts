@@ -43,8 +43,8 @@ class SpellsMain {
     for (const name of names) {
       const button = Object.assign(document.createElement('button'), { type: 'button', textContent: name });
       if (what === 'of') {
-        const [, , light] = substanceLooks[name as typeof substanceNames[number]].colours;
-        button.style.setProperty('--own', `rgb(${light.join(' ')})`);
+        const { colours: [edge, , light] } = substanceLooks[name as typeof substanceNames[number]];
+        button.style.setProperty('--own', `rgb(${(name === 'shadow' ? edge : light).join(' ')})`);
       }
       button.addEventListener('click', () => {
         if (this.by[what] === name) { delete this.by[what]; } else { this.by[what] = name; }

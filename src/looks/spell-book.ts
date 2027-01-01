@@ -26,8 +26,11 @@ export class SpellBook {
     return Object.keys(Canon.abilities).map(id =>
       this.played(SpellFactsOf.all(this.named[id] ?? id, this.books[this.named[id] ?? ''], this.own(id))));
   }
-  // The two together, each spell once.
-  static all(): Played[] { return [...new Map([...this.abilities(), ...this.book()].map(p => [p.key, p])).values()]; }
+  // The two together, each spell once, by name.
+  static all(): Played[] {
+    return [...new Map([...this.abilities(), ...this.book()].map(p => [p.key, p])).values()]
+      .sort((a, b) => a.name.localeCompare(b.name));
+  }
   private static played(facts: SpellFacts): Played {
     const { key, name, level, school } = facts, { parts, how, why } = SpellParts.read(facts), hand = spellHands[key];
     const told = { key, name, level, school, how, why };

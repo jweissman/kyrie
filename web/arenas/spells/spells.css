@@ -22,5 +22,6 @@ body { margin: 0; background: #0A0B0E; color: #D9D6CF; font: 16px/1.4 var(--sans
 #list button:hover { background: #1B1E27; }
 #list [aria-current] { background: #2B3040; color: #FFF; }
 #list .none { color: #8A8780; }
-@media (max-width: 760px) { .spells { grid-template-columns: 1fr; grid-template-rows: 62dvh 1fr; }
+@media (max-width: 760px) { .spells { grid-template-columns: 1fr; grid-template-rows: 62dvh auto; height: auto; }
+  #list { max-height: 60dvh; }
   .seen footer { grid-template-columns: 1fr; } .seen nav { grid-area: auto; margin-top: 0.6rem; } }
