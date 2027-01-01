@@ -16,7 +16,7 @@ export class DiveMover {
   fell?: number;
   private way: readonly Point[] = [];
   // Squares in a second; and how long a blow and a spell are seen.
-  static readonly speed = { walk: 3.4, fight: 7 } as const;
+  static readonly speed = { walk: 4.2, fight: 7 } as const;
   static readonly lasts = { swing: 380, cast: 420, falls: 260 } as const;
   readonly id: string;
   readonly of: string;

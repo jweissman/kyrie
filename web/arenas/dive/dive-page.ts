@@ -133,6 +133,9 @@ export class DivePage {
         this.names.set(id, el);
         this.box.append(el);
       }
+      // And which stone it is, while it moves them.
+      const { moved } = this.play, says = moved?.id === id ? `${name}: the ${moved.of}` : name;
+      if (el.textContent !== says) { el.textContent = says; }
       const [x, y] = this.lens.view([p.at[0], p.at[1] + 0.28]);
       el.style.transform = `translate(${Math.round(x)}px, ${Math.round(y)}px) translateX(-50%)`;
     }

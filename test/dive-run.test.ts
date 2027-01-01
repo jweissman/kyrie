@@ -14,7 +14,7 @@ class Dives {
       run.begins();
       for (let last = said.at(-1)!; 'asked' in last; last = said.at(-1)!) {
         const { rows } = last.asked;
-        run.takes((rows.find(r => r.id === bearer) ?? rows[0]!).id);
+        run.takes((rows.find(r => r.id === bearer || r.id === 'tree') ?? rows[0]!).id);
       }
       return said;
     });

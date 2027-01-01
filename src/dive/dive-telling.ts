@@ -7,17 +7,24 @@ import type { Came, Stands, Turn } from './dive-told';
 
 // A fight of the dive, told to the page a turn at a time: who stands how, and what each turn did, in one line.
 export class DiveTelling {
-  // one: what each of the foes is called; bears: what each of the four bears, by who they are.
-  constructor(private readonly one: string, private readonly bears: ReadonlyMap<string, readonly string[]>) {}
+  // ones: what each of the foes is called; bears: what each of the four bears, by who they are; fell:
+  // those of them who fell in a room before, and are told of still.
+  constructor(private readonly ones: ReadonlyMap<string, string>, private readonly bears: ReadonlyMap<string, readonly string[]>,
+    private readonly fell: readonly Stands[]) {}
   stands(battle: Battle): Stands[] {
     const all = battle.view.combatants as readonly Fighter[];
-    return all.map(f => {
+    return [...this.fell, ...all.map((f): Stands => {
       const before = all.find(o => o.id !== f.id && o.hp > 0 && f.hp > 0
         && o.statuses.some(s => s.by === f.id && Effects.status(s.id).guard))?.id;
       const ours = f.team === 'fighters';
-      return { id: f.id, name: f.name, of: ours ? f.classId! : this.one, ours, hp: Math.max(0, f.hp), most: f.maxHp,
+      return { id: f.id, name: f.name, of: ours ? f.classId! : this.ones.get(f.id)!, ours, hp: Math.max(0, f.hp), most: f.maxHp,
         front: Positions.zone(f, all) === 'press', bears: this.bears.get(f.id) ?? [], ...before ? { before } : {} };
-    });
+    })].sort((a, b) => DiveTelling.place(a) - DiveTelling.place(b));
+  }
+  // The four come first, and always in the one order.
+  static readonly four = ['warrior', 'cleric', 'thief', 'mage'] as const;
+  private static place({ ours, of }: Stands): number {
+    return ours ? DiveTelling.four.findIndex(c => c === of) : DiveTelling.four.length;
   }
   // Some names, as they are said one after another.
   static list(all: readonly string[]): string {
@@ -34,6 +41,7 @@ export class DiveTelling {
     const how = act?.spell ? 'casts' : came.some(c => c.lost !== undefined || c.missed) ? 'strikes'
       : came.length ? 'casts' : 'guards';
     return { by: actor, ...to ? { at: to } : {}, ...stood ? { meant: target } : {}, how, came,
+      ...DiveTelling.tells(battle, came) || stood ? { tells: true } : {},
       says: stood ? this.stood(battle, [actor, target, stood], came)
         : this.says(battle, { actor, ability, target }, came),
       stands: this.stands(battle) };
@@ -48,6 +56,11 @@ export class DiveTelling {
     }
     return [...out.values()];
   }
+  // Whether what came of a turn is worth a line: somebody is down or mended, or has lost a third of all their life.
+  private static tells(battle: Battle, came: readonly Came[]): boolean {
+    return came.some(({ id, falls, mended, lost = 0 }) => !!falls || !!mended
+      || lost * 3 >= battle.view.combatants.find(f => f.id === id)!.maxHp);
+  }
   // What one thing told adds to what has come to somebody already.
   private static more(e: CombatEvent, { lost = 0, mended = 0, missed }: Came, actor: string):
     Partial<Came> | undefined {
@@ -58,7 +71,8 @@ export class DiveTelling {
   }
   private name(battle: Battle, id: string): string {
     const f = battle.view.combatants.find(f => f.id === id)!;
-    return f.team === 'fighters' ? f.name : `a ${this.one}`;
+    const one = this.ones.get(id) ?? '';
+    return f.team === 'fighters' ? f.name : `${/^[aeiou]/.test(one) ? 'an' : 'a'} ${one}`;
   }
   // A blow that another took, standing before whoever it was meant for.
   private stood(battle: Battle, who: readonly [string, string, string], came: readonly Came[]): string {

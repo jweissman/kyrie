@@ -35,8 +35,7 @@ export class DiveTwice {
         DiveTwice.times(dice.came[0])} ${low[0]}, and ${DiveTwice.times(dice.came[1])} ${low[1]}.`] };
   }
   get title(): string {
-    const { find, to } = this.runs[1].found[this.find]!;
-    return `The ${find.virtue}, ${to ? 'borne by another' : 'left lying'}`;
+    return `The ${this.runs[0].found[this.find]!.find!.virtue}, ${this.runs[1].found[this.find]!.to ? 'borne by another' : 'left lying'}`;
   }
   private head(run: DiveRun): string {
     const { to } = run.found[this.find]!;
@@ -73,9 +72,9 @@ export class DiveTwice {
   }
   // What came of a room: who fell in it, and how near they were to an end of it where all of them did.
   private end(at: number, n: 0 | 1): string {
-    const { all, rooms, deeds } = this.runs[n], fell = this.fell(at, n), { one, who } = rooms[at]!;
+    const { all, deeds } = this.runs[n], fell = this.fell(at, n);
     if (all.every(c => this.deeds(at, n, c.id).left <= 0)) {
-      return `They all fell, ${who.length > 1 ? `the ${one}s` : `the ${one}`} with ${deeds.rooms[at]!.foes} left.`;
+      return `They all fell, and what stood against them had ${deeds.rooms[at]!.foes} left.`;
     }
     return fell.length ? `${DiveTelling.list(fell.map(this.name.bind(this)))} fell.`
       : this.fell(at, n ? 0 : 1).length ? 'Nobody fell.' : '';

@@ -50,20 +50,20 @@ export class DiveTale {
     if (all.length === 1) { this.bearers(all[0]!); return; }
     for (const [n, found] of all) { this.answers.set(`stone-${n}`, this.bearers.bind(this, [n, found])); }
     this.say({ asked: { of: 'again', title: 'Which stone?', says: ['All else will be as it was: the rooms, the dice, and what you had them do.'],
-      rows: all.map(([n, { find, to }]) => ({ id: `stone-${n}`, label: find.name, aside: `borne by ${this.name(to!)}` })) } });
+      rows: all.map(([n, { find, to }]) => ({ id: `stone-${n}`, label: find!.name, aside: `borne by ${this.name(to!)}` })) } });
   }
   // And whose it is now: of those who were up as it was found, and bore nothing then or after.
-  private bearers([find, { find: { name }, people, stands, bears, to }]: readonly [number, Found]): void {
-    const later = this.run.found.slice(find).map(f => f.to);
+  private bearers([n, { find, people, stands, bears, to }]: readonly [number, Found]): void {
+    const later = this.run.found.slice(n).map(f => f.to);
     const free = people.filter(c => c.state.hp > 0 && !bears.has(c.id) && !later.includes(c.id));
-    for (const c of free) { this.answers.set(c.id, this.again.bind(this, find, c.id)); }
-    this.answers.set('nobody', this.again.bind(this, find, undefined));
-    this.say({ asked: { of: 'again', title: name, says: [`${this.name(to!)} bore it. Who bears it now?`], stands,
+    for (const c of free) { this.answers.set(c.id, this.again.bind(this, n, c.id)); }
+    this.answers.set('nobody', this.again.bind(this, n, undefined));
+    this.say({ asked: { of: 'again', title: find!.name, says: [`${this.name(to!)} bore it. Who bears it now?`], stands,
       rows: [...free.map(c => ({ id: c.id, label: c.name, aside: c.id })),
         { id: 'nobody', label: 'Nobody', aside: 'it is left lying' }] } });
   }
   private again(find: number, to?: string): void {
-    this.say({ asked: { of: 'again', title: this.run.found[find]!.find.name,
+    this.say({ asked: { of: 'again', title: this.run.found[find]!.find!.name,
       says: [`${to ? `${this.name(to)} bears it` : 'It is left lying'}, and they go down again ...`], rows: [] } });
     const seen: Said[] = [], { run } = this, now = this.other({ run, find, to }, said => { seen.push(said); });
     this.seen = seen.filter(s => !('ended' in s));

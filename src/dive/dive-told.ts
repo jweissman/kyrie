@@ -5,9 +5,11 @@ export interface Stands { id: string; name: string; of: string; ours: boolean; h
 // What one turn did to somebody: what it took from them or gave them back, and whether they are down for it.
 export interface Came { id: string; lost?: number; mended?: number; missed?: true; falls?: true }
 // One turn of a fight: whose, at whom, how, what came of it, and how everybody stands after it. meant: whom a blow was
-// meant for, where another stood before them and took it.
+// meant for, where another stood before them and took it. stone: which stone it was that moved them to it, and why.
+// tells: that it is worth a line, and not only to be seen.
 export interface Turn { by: string; at?: string; meant?: string; how: 'strikes' | 'casts' | 'guards';
-  came: readonly Came[]; says: string; stands: readonly Stands[] }
+  came: readonly Came[]; stone?: { of: string; says: string }; tells?: true;
+  says: string; stands: readonly Stands[] }
 // What is asked of whoever plays: in a fight, where one of the four could fall; and of a thing that is found. At most
 // four answers; and none where it is only said what is being done meanwhile.
 export interface Row { id: string; label: string; aside: string }

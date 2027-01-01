@@ -1,7 +1,7 @@
 import type { Point } from 'kyr-cartographer';
 import { ArenaFigure, type Look } from '../arena-figure';
 import type { ArenaLens } from '../arena-lens';
-import type { Frame, Stood, Thing } from '../arena-painter';
+import type { Body, Frame, Stood, Thing } from '../arena-painter';
 import type { Arena } from '../arena-types';
 import { HallFoes } from '../hall/hall-foes';
 import type { HallFloor } from '../hall/hall-floor';
@@ -14,8 +14,8 @@ import { DiveMover } from './dive-mover';
 import type { DivePlay } from './dive-play';
 
 type Marked = Parameters<typeof HallMarks.all>[0];
-// The dive as it is told to a painter of arenas: the same values as the hall's, by the same pictures of rats, kobolds
-// and the dead ogre, so that whoever draws the one draws the other.
+// The dive as it is told to a painter of arenas: the same values as the hall's, by the same pictures of kobolds and
+// ogres, so that whoever draws the one draws the other.
 export class DiveScene {
   floor?: HallFloor;
   private static readonly dusk = 0.72;
@@ -29,10 +29,13 @@ export class DiveScene {
     mage: { cloth: '#3f4f86', shade: '#2c3862', dim: '#1f2847', belt: '#b08a3e', hose: '#2c3862', far: '#1f2847',
       holds: 'staff' } };
   // Everybody there is a body for, whoever is drawn first told first (FigurePlayed).
-  static readonly who: readonly string[] = [...Object.keys(DiveScene.four), 'rat', 'kobold', 'ogre'];
+  static readonly who: readonly string[] = [...Object.keys(DiveScene.four), 'kobold', 'ogre', 'wolf', 'dire wolf'];
   private readonly digits = HallPictures.digits();
   private readonly glows = new HallGlows();
-  private rats?: { unit: number; picture: HTMLCanvasElement };
+  private readonly pictures = new Map<string, { unit: number; picture: HTMLCanvasElement }>();
+  // How much larger than a rat each is by the plain hand, and how tall it is, in squares.
+  private static readonly beasts: Readonly<Record<string, { large: number; tall: number }>> = {
+    wolf: { large: 2.2, tall: 0.75 }, 'dire wolf': { large: 3.1, tall: 1.1 } };
   private last = 0;
   constructor(private readonly play: DivePlay, private readonly lens: ArenaLens, private readonly arena: Arena) {}
   frame({ size, canvas, points, seconds, still, spared, lit }: Page): Frame {
@@ -63,8 +66,8 @@ export class DiveScene {
       draw: ArenaFigure.as.bind(ArenaFigure, { ...how, look, ...up && { casts: { aim: casts.aim, up } } }) };
   }
   private foe(p: DiveMover, points: number, still: boolean): Stood | Thing {
-    if (p.of === 'rat') { return this.rat(p, points, still); }
-    const ogre = p.of === 'dead ogre', { at, facing, gone, pace, swings, fell } = p, lands = DiveMover.lasts.swing / 2;
+    if (p.of in DiveScene.beasts) { return this.beast(p, points, still); }
+    const ogre = p.of.endsWith('ogre'), { at, facing, gone, pace, swings, fell } = p, lands = DiveMover.lasts.swing / 2;
     const ahead: Point = [at[0] + Math.cos(facing) * 1.4, at[1] + Math.sin(facing) * 1.4];
     const rat: Rat = { kind: ogre ? 'ogre' : 'slinger', was: at, at, since: 0, facing, gone: gone * 2,
       stood: pace ? 0 : 1e6,
@@ -73,20 +76,34 @@ export class DiveScene {
       ...ogre && swings !== undefined ? swings < lands ? { raised: { at: ahead, wide: 1, since: 320 } }
         : { smote: { at: ahead, wide: 1, since: swings - lands } } : {} };
     return { ...HallFoes.stood(rat, { id: p.id, at, put: this.put(at, points), unit: this.lens.scale * points }),
-      body: { of: ogre ? 'ogre' : 'kobold', facing, gone: gone * 2, pace, lies: p.down, ...swings !== undefined && { swing: p.swing },
-        ...!still && p.struck && { hurt: Math.min(1, p.struck.since / 300) } } };
+      body: this.body(p, ogre ? 'ogre' : 'kobold', still) };
   }
-  private rat(p: DiveMover, points: number, still: boolean): Thing {
-    const unit = Math.round(this.lens.scale * points), { ways, steps, whole } = HallPictures.rat, large = 1.6;
-    if (!this.rats || (this.rats.unit !== unit && this.lens.resting)) {
-      this.rats = { unit, picture: HallPictures.rats(unit) };
+  private body(p: DiveMover, of: string, still: boolean): Body {
+    return { of, facing: p.facing, gone: p.gone * 2, pace: p.pace, lies: p.down,
+      ...p.swings !== undefined && { swing: p.swing },
+      ...!still && p.struck && { hurt: Math.min(1, p.struck.since / 300) } };
+  }
+  // Those on four feet. By the plain hand a wolf is a large grey beast, drawn as a rat is.
+  private beast(p: DiveMover, points: number, still: boolean): Thing {
+    const unit = Math.round(this.lens.scale * points), { ways, steps, whole } = HallPictures.rat;
+    const { large, tall } = DiveScene.beasts[p.of]!;
+    let had = this.pictures.get(p.of);
+    if (!had || (had.unit !== unit && this.lens.resting)) {
+      had = { unit, picture: DiveScene.grey(HallPictures.rats(Math.round(unit * large))) };
+      this.pictures.set(p.of, had);
     }
-    const { picture } = this.rats, one = picture.width / ways, x = HallPictures.way(p.facing), gone = p.gone * 2;
+    const { picture } = had, one = picture.width / ways, x = HallPictures.way(p.facing), gone = p.gone * 2;
     const y = p.fell === undefined ? Math.floor(gone / whole * steps) % steps : steps;
-    return { key: `dive/rats/${this.rats.unit}`, picture, cut: [x * one, y * one, one, one], shade: [0, 0, 1, 1],
-      foot: [one / 2, one / 2], unit: this.rats.unit / large, at: p.at, up: 0, wide: 0.5 * large,
-      body: { of: 'rat', facing: p.facing, gone, pace: p.pace ? 1 : 0, lies: p.down,
-        ...!still && p.struck && { hurt: Math.min(1, p.struck.since / 300) }, tall: 0.25 * large } };
+    return { key: `dive/${p.of}/${had.unit}`, picture, cut: [x * one, y * one, one, one], shade: [0, 0, 1, 1],
+      foot: [one / 2, one / 2], unit: had.unit, at: p.at, up: 0, wide: 0.5 * large,
+      body: { ...this.body(p, p.of, still), tall } };
+  }
+  private static grey(picture: HTMLCanvasElement): HTMLCanvasElement {
+    const on = picture.getContext('2d')!;
+    on.globalCompositeOperation = 'source-atop';
+    on.fillStyle = 'rgb(112 114 118 / 0.72)';
+    on.fillRect(0, 0, picture.width, picture.height);
+    return picture;
   }
   private lost(): Thing[] {
     const { size: [w, h], unit, foot: [middle, line], none } = HallPictures.digit;

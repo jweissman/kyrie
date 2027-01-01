@@ -75,12 +75,16 @@ export class FigurePlayed implements Crowd {
     });
   }
   // The beasts of the hall, each made in the same mesh as everybody else, and told of by its own name (Body.of).
-  private static readonly foes = ['ogre', 'kobold', 'slinger', 'goblin', 'skeleton', 'wolf'] as const;
+  // as: whose measures it has, and how large it is to one of those, where it is only another's larger kin.
+  private static readonly foes: readonly { name: string; as?: 'wolf'; size?: number }[] = [{ name: 'ogre' },
+    { name: 'kobold' }, { name: 'slinger' }, { name: 'goblin' }, { name: 'skeleton' }, { name: 'wolf' },
+    { name: 'dire wolf', as: 'wolf', size: 1.45 }];
   private beasts(mesh: Mesh): Record<string, Omit<Worn, 'n'>> {
-    return Object.fromEntries(FigurePlayed.foes.filter(name => this.wanted?.includes(name) ?? true).map(name => {
-      const beast = Beasts.all[name], played = new BeastPlayed(this.poses, name, BeastMade.into(mesh, name, beast));
-      return [name, { looks: [BeastMade.look(name, beast.colours)], played }];
-    }));
+    return Object.fromEntries(FigurePlayed.foes.filter(({ name }) => this.wanted?.includes(name) ?? true)
+      .map(({ name, as = name as keyof typeof Beasts.all, size = 1 }) => {
+        const beast = Beasts.all[as], played = new BeastPlayed(this.poses, name, BeastMade.into(mesh, name, beast));
+        return [name, { looks: [{ ...BeastMade.look(name, beast.colours), size: [size, size] as const }], played }];
+      }));
   }
   // The people who may be met there, on the body that everybody has; what they alone wear and hold is made only where
   // one of them is wanted.
