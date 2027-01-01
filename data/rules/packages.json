@@ -9,7 +9,7 @@
     "needs": {},
     "station": {},
     "services": {
-      "needs": "hungry, nextMeal, lastSlept, weary: a bed and a supper",
+      "needs": "hungry, nextMeal, lastSlept: a bed and a supper",
       "care": "fallen, levelDrained, sorelyHurt, companion: raising the dead and restoring, a healer asked after, and a night told by whose wounds it mends",
       "belongings": "forSale, soldBy, price: haggling over goods for sale",
       "station": "genteel: work for one's keep is beneath a house"
@@ -20,7 +20,7 @@
     },
     "discovery": {},
     "care": {
-      "needs": "lastSlept, weary, nextMeal, hungry: a rest eats and sleeps"
+      "needs": "lastSlept, nextMeal, hungry: a rest eats and sleeps"
     },
     "belongings": {
       "care": "ability: a lesson bought (canTrain, teaches, learned)",
@@ -72,7 +72,7 @@
     },
     "arcana": {
       "conflict": "assails, spares, yields: a vow not to strike first, until one falls on the company",
-      "needs": "eats, nextMeal, sleeps, weary, lastSlept: a black card's hunger, fever and watch",
+      "needs": "eats, nextMeal, sleeps, lastSlept: a black card's hunger, fever and watch",
       "care": "quality, by_one, companion: what a card teaches, kept (endow); the Hermit's companions counted",
       "belongings": "wearing: the card worn is a table's leader"
     },
