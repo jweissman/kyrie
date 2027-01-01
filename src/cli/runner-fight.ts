@@ -4,7 +4,6 @@ import type { CampaignView } from '../campaign-view';
 import type { Screen } from '../presentation/screen-types';
 import type { Command } from '../model';
 import { SparedUses } from '../spared-uses';
-import { Tactics } from '../tactics';
 import { Pressing } from '../pressing';
 import { Foregone } from '../ui/foregone';
 import { Figures } from '../figures';
@@ -195,7 +194,7 @@ export class RunnerFight {
     const legal = p.battle.legalCommands();
     const [, ability, target] = /^fight:([^:]+):(.+)$/.exec(id) ?? [];
     const command = id === RunnerFight.auto || id === RunnerFight.through
-      ? Tactics.choose(p.battle.state, SparedUses.by(p.battle, legal))
+      ? SparedUses.turn(p.battle)
       : legal.find(c => c.ability === ability && c.target === target);
     if (!command) { return false; }
     if (id === RunnerFight.through) { this.rest = true; }
