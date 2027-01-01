@@ -1,5 +1,5 @@
 import { ArenaBlows } from '../arenas/arena-blows';
-import type { Frame, Stood, Thing } from '../arenas/arena-painter';
+import type { Frame, Thing } from '../arenas/arena-painter';
 import type { EffectPainter } from './effect-painter';
 import type { Cell } from './effect-plan';
 import type { Point } from './effect-types';
@@ -33,12 +33,13 @@ export class HallStanding {
     const { things: { sheet } } = by, all = frame.things.map(t => sheet.raised(t, view)), { clock } = this.card;
     clock.at('people');
     // Until the card can draw flames, whatever has a picture besides is seen by that, or it would not be seen at all.
-    const loose = all.filter((t): t is Thing => !('draw' in t) && !(t.mark && by.has.flames));
-    const people = sheet.place(all.filter((t): t is Stood => 'draw' in t), frame.seconds);
+    const seen = all.filter(t => 'draw' in t || !(t.mark && by.has.flames));
+    const lit = seen.filter((t): t is Thing => !('draw' in t)), loose = lit.filter(t => !t.glows);
+    const people = sheet.place(seen.filter(t => 'draw' in t || t.glows), view, frame.seconds);
     clock.at('marks');
     marks.holes(frame.holes, view, deeps.floor);
     clock.at('things');
-    by.things.things(loose, hall, deeps.floor);
+    by.things.things(lit, hall, deeps.floor);
     clock.at('people');
     by.things.shadows(people, hall, deeps.floor);
     clock.at('water');
@@ -68,7 +69,7 @@ export class HallStanding {
     if (!has.mirror) { return; }
     // Whoever is near is seen in the water, and nowhere but there.
     gl.depthFunc(gl.EQUAL);
-    things.mirrors(people.filter(p => all.some(s => PoolView.near(s.pool, p.one.at))), hall,
+    things.mirrors(people.filter(p => !p.glows && all.some(s => PoolView.near(s.pool, p.one.at))), hall,
       { deep, sunk: pools.pools.sunk.bind(pools.pools) });
     gl.depthFunc(gl.LEQUAL);
   }

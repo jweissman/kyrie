@@ -3,7 +3,7 @@ import type { Box } from '../arena-types';
 import type { Thing } from '../arena-painter';
 import { HallArc } from './hall-arc';
 import type { HallBolts, Shown } from './hall-bolts';
-import { HallEyes, type Eye } from './hall-eyes';
+import type { Eye } from './hall-eyes';
 import { HallMarks } from './hall-marks';
 
 // The mage's missiles as things upon one sheet (OR-14296): a head, a trail of lights that bends as its path does, what
@@ -16,9 +16,12 @@ export class HallGlows {
   // How many lights trail behind a head, how far apart, in squares, and how large each is to the one before.
   static readonly trail = { many: 4, apart: 0.24, less: 0.8 } as const;
   private readonly sheet = HallGlows.drawn();
+  private readonly darts = HallGlows.pointed();
+  private static readonly none: Box = [0, 0, 0, 0];
   private static box(x: number, y: number): Box { const { one } = this.is; return [x * one, y * one, one, one]; }
-  things({ all, broken }: HallBolts, still: boolean): Thing[] {
-    const { steps, lasts } = HallGlows.is, out = all.flatMap(this.flying.bind(this));
+  // lit: for a painter with lights. The bare one has a head and its trail in one picture, as each costs it time.
+  things({ all, broken }: HallBolts, still: boolean, lit: boolean): Thing[] {
+    const { steps, lasts } = HallGlows.is, out = all.flatMap(bolt => this.flying(bolt, lit));
     for (const b of broken) {
       const step = Math.floor((still ? 0.25 : b.since / lasts) * steps);
       // As an effect it is told among the frame's own marks (HallMarks).
@@ -28,8 +31,14 @@ export class HallGlows {
   }
   // The picture of an eye is half as much again as the eye, for its glow.
   eyes(all: readonly Eye[]): Thing[] {
-    return all.map(eye => ({ ...this.thing(eye, HallGlows.box(4, 0), eye.wide * 1.9, false),
-      mark: HallEyes.mark(eye) }));
+    return all.map(eye => ({ ...this.thing(eye, HallGlows.box(4, 0), eye.wide * 1.9, false), glows: true }));
+  }
+  // Gold, by its own light, and what it throws on the floor about it. There is a great deal of it at times, and so both
+  // are pictures, and only the nearest are fires to whoever draws them (HallMarks.golds).
+  gold(at: Point, size: number): Thing[] {
+    const wide = Math.max(0.1, size), on = { at, up: 0.18 };
+    return [{ ...this.thing(on, HallGlows.box(5, 0), 0.66 * wide, false), glows: true },
+      { ...this.thing({ at, up: 0 }, HallGlows.none, 2.2 * wide), shade: HallGlows.box(6, 0) }];
   }
   // For a painter of effects the picture stands for nothing at all.
   private static unseen({ id, at }: Pick<Shown, 'id' | 'at'>): Pick<Thing, 'mark'> {
@@ -37,30 +46,63 @@ export class HallGlows {
   }
   private thing({ at, up }: Pick<Shown, 'at' | 'up'>, cut: Box, size: number, lights = true): Thing {
     const { one, unit } = HallGlows.is;
-    return { key: 'hall/glows', picture: this.sheet, cut, shade: HallGlows.box(lights ? 1 : 3, 0), foot: [one / 2, one / 2],
-      unit: unit / size, at, up, wide: 0.2 };
+    return { key: 'hall/glows', picture: this.sheet, cut, shade: lights ? HallGlows.box(1, 0) : HallGlows.none,
+      foot: [one / 2, one / 2], unit: unit / size, at, up, wide: 0.2 };
   }
-  private flying(bolt: Shown): Thing[] {
-    const { arc, flown } = bolt, { many, apart, less } = HallGlows.trail, long = HallArc.long(arc) || 1;
-    const out = [{ ...this.thing(bolt, HallGlows.box(0, 0), 1), mark: HallMarks.bolt(bolt) }];
+  private flying(bolt: Shown, lit: boolean): Thing[] {
+    const { arc, flown } = bolt, { apart, less } = HallGlows.trail, long = HallArc.long(arc) || 1;
+    if (!lit) { return [this.dart(bolt, HallArc.way(arc, flown / long))]; }
+    const out: Thing[] = [{ ...this.thing(bolt, HallGlows.box(0, 0), 1), mark: HallMarks.bolt(bolt) }];
     for (const [i, mark] of HallMarks.trail(bolt).entries()) {
       const part = (flown - (i + 0.7) * apart) / long;
-      if (part <= 0 || i >= many) { break; }
+      if (part <= 0) { break; }
       out.push({ ...this.thing(HallArc.place(arc, part), HallGlows.box(2, 0), less ** (i + 1), false), mark });
     }
     return out;
   }
+  // The whole of one, the nearest of so many ways that it may fly.
+  private dart(bolt: Shown, [x, y]: Point): Thing {
+    const { ways, row } = HallGlows.dart, n = (Math.round(Math.atan2(y, x) / 2 / Math.PI * ways) + ways) % ways;
+    return { ...this.thing(bolt, HallGlows.box(n % row, Math.floor(n / row)), 1), key: 'hall/darts',
+      picture: this.darts, shade: HallGlows.box(0, ways / row) };
+  }
+  private static readonly dart = { ways: 32, row: 8 } as const;
+  private static pointed(): HTMLCanvasElement {
+    const { is: { one }, dart: { ways, row } } = this, canvas = Object.assign(document.createElement('canvas'),
+      { width: one * row, height: one * (ways / row + 1) }), on = canvas.getContext('2d')!;
+    for (let n = 0; n < ways; n++) {
+      this.at(on, [n % row, Math.floor(n / row)], () => {
+        on.rotate(n / ways * 2 * Math.PI);
+        for (const [far, size] of [[44, 0.5], [32, 0.64], [18, 0.8]] as const) {
+          on.save();
+          on.translate(-far, 0);
+          on.scale(size, size);
+          this.glow(on, 22, HallGlows.inks.trail);
+          on.restore();
+        }
+        this.glow(on, 30, HallGlows.inks.head);
+      });
+    }
+    this.at(on, [0, ways / row], () => { this.glow(on, 62, HallGlows.inks.floor); });
+    return canvas;
+  }
+  private static readonly inks = {
+    head: [[0, '#ffffff'], [0.24, '#fdf0ff'], [0.4, 'rgba(206, 130, 255, .85)'], [1, 'rgba(140, 60, 240, 0)']],
+    floor: [[0, 'rgba(190, 120, 255, .42)'], [0.4, 'rgba(160, 90, 250, .2)'], [1, 'rgba(140, 70, 240, 0)']],
+    trail: [[0, 'rgba(250, 226, 255, .95)'], [0.35, 'rgba(200, 120, 255, .7)'], [1, 'rgba(130, 50, 230, 0)']],
+  } as const;
   private static drawn(): HTMLCanvasElement {
     const { one, steps } = this.is, canvas = Object.assign(document.createElement('canvas'),
       { width: one * steps, height: one * 2 }), on = canvas.getContext('2d')!;
-    this.at(on, [0, 0], () => { this.glow(on, 30, [[0, '#ffffff'], [0.24, '#fdf0ff'], [0.4, 'rgba(206, 130, 255, .85)'],
-      [1, 'rgba(140, 60, 240, 0)']]); });
-    this.at(on, [1, 0], () => { this.glow(on, 62, [[0, 'rgba(190, 120, 255, .42)'], [0.4, 'rgba(160, 90, 250, .2)'],
-      [1, 'rgba(140, 70, 240, 0)']]); });
-    this.at(on, [2, 0], () => { this.glow(on, 22, [[0, 'rgba(250, 226, 255, .95)'], [0.35, 'rgba(200, 120, 255, .7)'],
-      [1, 'rgba(130, 50, 230, 0)']]); });
+    this.at(on, [0, 0], () => { this.glow(on, 30, HallGlows.inks.head); });
+    this.at(on, [1, 0], () => { this.glow(on, 62, HallGlows.inks.floor); });
+    this.at(on, [2, 0], () => { this.glow(on, 22, HallGlows.inks.trail); });
     this.at(on, [4, 0], () => { this.glow(on, 60, [[0, '#fff6de'], [0.3, '#ffd08a'], [0.46, 'rgba(255, 130, 40, .7)'],
       [1, 'rgba(230, 70, 10, 0)']]); });
+    this.at(on, [5, 0], () => { this.glow(on, 60, [[0, '#fffbe6'], [0.2, '#ffe08a'], [0.34, 'rgba(250, 184, 66, .85)'],
+      [0.5, 'rgba(232, 146, 36, .28)'], [1, 'rgba(220, 120, 20, 0)']]); });
+    this.at(on, [6, 0], () => { this.glow(on, 62, [[0, 'rgba(255, 190, 80, .4)'], [0.35, 'rgba(250, 170, 60, .2)'],
+      [1, 'rgba(230, 130, 30, 0)']]); });
     for (let n = 0; n < steps; n++) { this.at(on, [n, 1], () => { this.breaks(on, n / steps); }); }
     return canvas;
   }

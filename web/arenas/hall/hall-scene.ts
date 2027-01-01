@@ -1,7 +1,8 @@
 import type { Point } from 'kyr-cartographer';
+import type { Effect } from '../../effects/effect-types';
 import { ArenaFigure, type Look } from '../arena-figure';
 import type { ArenaLens } from '../arena-lens';
-import type { Frame, Stood, Thing } from '../arena-painter';
+import type { Frame, Ring, Stood, Thing } from '../arena-painter';
 import { ArenaPerson } from '../arena-person';
 import { HallEyes } from './hall-eyes';
 import { HallFires } from './hall-fires';
@@ -19,7 +20,10 @@ import { HallUnder } from './hall-under';
 
 // How the page is just now: its size, its canvas's, and how many points of that there are to one of the page's.
 export interface Page { size: [number, number]; canvas: readonly [number, number]; points: number; seconds: number;
-  still: boolean; spared?: number }
+  still: boolean; spared?: number;
+  // Whether whoever draws it has lights. Nobody else is told of the dusk, nor of any light there is in it, and for them
+  // none of that is worked out (OR-14296): theirs is the way out for a slow machine.
+  lit: boolean }
 // The pictures made for one size of square.
 interface Made { unit: number; rats: HTMLCanvasElement; lines: readonly HTMLCanvasElement[] }
 
@@ -63,16 +67,16 @@ export class HallScene {
     return [{ id: 'walker', at: walk.at, put: this.put(walk.at, points), unit, tall: ArenaFigure.tall,
       wide: ArenaFigure.wide, draw: ArenaFigure.as.bind(ArenaFigure, bearing), body: { of: 'mage', ...how } }];
   }
-  private sparks([wide, tall]: readonly [number, number]): Thing[] {
+  private sparks({ size: [wide, tall], lit: glows }: Page): Thing[] {
     const { size: [w, h], unit, foot } = HallPictures.spark, { lens, play: { sparks: { all } } } = this;
     const out: Thing[] = [], [l, t] = lens.square([0, 0]), [r, b] = lens.square([wide, tall]);
-    for (const [id, lit] of all) {
+    for (const lit of all.values()) {
       const [x, y] = lit.at;
       if (x < l || x > r || y < t || y > b) { continue; }
+      if (glows) { out.push(...this.glows.gold(lit.at, HallSparks.size(lit))); continue; }
       // Small as it comes, and so more points to a square.
       out.push({ key: 'hall/spark', picture: this.spark, cut: [0, 0, w, h], shade: [w, 0, w, h], foot,
-        unit: unit / Math.max(0.1, HallSparks.size(lit)), at: lit.at, up: 0.18, wide: 0.15,
-        mark: HallMarks.gold(id, lit.at, HallSparks.size(lit)) });
+        unit: unit / Math.max(0.1, HallSparks.size(lit)), at: lit.at, up: 0.18, wide: 0.15 });
     }
     return out;
   }
@@ -119,29 +123,38 @@ export class HallScene {
     return { key: 'hall/hold', picture: this.hold, cut: [0, 0, w, h], shade: [...none], foot, unit: unit / size,
       at: [x, y + 0.01], up: 0.08 * size ** 3, wide: 0.4 };
   }
-  frame({ size, canvas, points, seconds, still, spared }: Page): Frame {
-    const { at } = this.play.walk, ms = (seconds - this.last) * 1000;
+  // What is seen by its own light in the dusk: the eyes of the foes, and what the staff and the nearest gold throw.
+  private lights({ size, spared }: Page): { eyes: Thing[]; marks: Effect[] } {
+    const { play: { walk: { at }, rats, sparks }, lens } = this;
+    return { eyes: this.glows.eyes(HallEyes.of(rats.all, lens.square([0, 0]), lens.square(size))),
+      marks: [HallMarks.staff(at), ...spared ? [] : HallMarks.golds(sparks, at)] };
+  }
+  frame(page: Page): Frame {
+    const { size, canvas, points, seconds, still, spared, lit } = page, { at } = this.play.walk;
+    const ms = (seconds - this.last) * 1000;
     this.last = seconds;
     const { play, play: { rats } } = this, by = [at, ...HallUnder.near(rats, at)];
     const floor = this.floor?.laid({ size, points, by, ms }) ?? { tiles: [], over: [], things: [] };
     const { play: { walk, swing, ready, wards }, lens } = this, made = this.pictures(points);
-    const who = this.stood(points);
-    const things = [...this.rats({ size, still }, made), ...this.sparks(size), ...who,
-      ...this.glows.eyes(HallEyes.of(rats.all, lens.square([0, 0]), lens.square(size))),
-      ...this.glows.things(play.bolts, still), ...this.foes(points, size), ...this.stones.things(play.stones),
+    const who = this.stood(points), lights = lit ? this.lights(page) : undefined;
+    const things = [...this.rats({ size, still }, made), ...this.sparks(page), ...who, ...lights?.eyes ?? [],
+      ...this.glows.things(play.bolts, still, lit), ...this.foes(points, size), ...this.stones.things(play.stones),
       ...this.fires.things(play.spells, at), ...floor.things]
       .sort((a, b) => a.at[1] - b.at[1]);
     for (const lost of this.hurts()) { things.push(lost); }
-    return { view: lens, points, seconds, still, spared, size, dusk: HallScene.dusk, who, canvas,
+    return { view: lens, points, seconds, still, spared, size, who, canvas, ...lights && { dusk: HallScene.dusk },
       arena: play.room.arena,
       tiles: [...floor.tiles, ...this.fires.tiles(play.spells, at), ...this.stones.tiles(rats)],
       over: [...floor.over, ...HallUnder.lines(rats, this.floor, made, [lens.square([0, 0]), lens.square(size)]),
         ...this.stones.over(play.stones, rats, at => this.floor?.hides?.(at) ?? false)],
-      things, marks: [HallMarks.staff(walk.at), ...HallMarks.all(play, still), ...HallFires.marks(play.spells, at)],
-      rings: [{ at: walk.at, wide: 0.55, through: 0.6, part: ready },
-        // The blows that a shield has yet to stop, as so much of a wider ring.
-        ...wards ? [{ at: walk.at, wide: 0.78, part: Math.min(1, wards / 6) }] : [],
-        ...walk.goal ? [{ at: walk.goal, wide: 0.3 }] : []], holes: [],
+      things, marks: lights && [...lights.marks, ...HallMarks.all(play, still), ...HallFires.marks(play.spells, at)],
+      rings: this.rings(ready, wards), holes: [],
       ...swing && { swing: { at: walk.at, facing: walk.facing, part: swing } } };
+  }
+  // ready: how much of the fan is; wards: how many blows a shield has yet to stop, as so much of a wider ring.
+  private rings(ready: number | undefined, wards: number): Ring[] {
+    const { at, goal } = this.play.walk;
+    return [{ at, wide: 0.55, through: 0.6, part: ready },
+      ...wards ? [{ at, wide: 0.78, part: Math.min(1, wards / 6) }] : [], ...goal ? [{ at: goal, wide: 0.3 }] : []];
   }
 }
