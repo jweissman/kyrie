@@ -109,16 +109,17 @@ export class HallFires {
       at: [web.at[0] - web.far, web.at[1] - web.far, web.far * 2, web.far * 2] }))];
   }
   // What stands on it, about whoever plays.
-  things(spells: HallSpells, you: Point): Thing[] {
+  // lit: for a painter of effects, which has the flames of their hands otherwise (HallJets).
+  things(spells: HallSpells, you: Point, lit: boolean): Thing[] {
     const at = spells.seen(you), { ball } = spells;
     for (const id of this.fans.keys()) { if (!spells.fans.some(f => f.id === id)) { this.fans.delete(id); } }
-    return [...spells.fans.map(this.flaming.bind(this, you)), ...at && ball ? [this.rolling(at, ball.gone)] : []];
+    return [...lit ? [] : spells.fans.map(this.flaming.bind(this, you)), ...at && ball ? [this.rolling(at, ball.gone)] : []];
   }
   // They go with whoever they go out from, and rats that they come upon stand before them, dark on the light.
   private flaming([x, y]: Point, fan: Fan): Thing {
-    const { id, way, far, since } = fan;
+    const { id, way, far } = fan;
     const { one, is: { steps, unit, wide } } = HallFlare, turn = Math.atan2(way[1], way[0]);
-    const n = Math.min(steps - 1, Math.floor(since / HallSpells.lasts.fan * steps));
+    const n = Math.min(steps - 1, Math.floor(HallSpells.fanned(fan) * steps));
     // How far up the floor they come at the most.
     const up = Math.cos(turn + Math.PI / 2) > Math.cos(wide / 2) ? 1
       : Math.max(Math.sin(wide / 2 - turn), Math.sin(-wide / 2 - turn));
@@ -126,15 +127,7 @@ export class HallFires {
     let picture = this.fans.get(id);
     if (!picture) { this.fans.set(id, picture = HallFlare.drawn(turn, far)); }
     return { key: `hall/fan/${id}`, picture, cut: [n * one, 0, one, one], shade: [n * one, one, one, one],
-      foot: [one / 2, one / 2 - back * unit], unit, at: [x, y - back], up: 0, wide: 0,
-      mark: HallFires.cone([x, y], fan, 0) };
-  }
-  // One of the three tongues that a fan is for a painter of effects, so much to a side of its middle.
-  private static cone([x, y]: Point, { id, way, far, since }: Fan, aside: number): Effect {
-    const part = since / HallSpells.lasts.fan, strong = Math.min(1, 0.3 + part * 5, (1 - part) * 2.5), up = 0.5;
-    return { key: `fan/${id}/${aside}`, at: [x + way[0] * 0.3, y + way[1] * 0.3], high: up, substance: 'fire',
-      shape: 'cone', toward: -Math.atan2(way[1], way[0]) + aside, strong,
-      size: far / 7 * (0.4 + 0.6 * Math.min(1, part * 3)), ...aside && { reach: 0 } };
+      foot: [one / 2, one / 2 - back * unit], unit, at: [x, y - back], up: 0, wide: 0 };
   }
   private rolling(at: Point, gone: number): Thing {
     const { steps, unit, across } = HallFires.ball, one = across * unit, { round } = HallFires;
@@ -142,10 +135,10 @@ export class HallFires {
     return { key: 'hall/sphere', picture: this.sphere, cut: [n * one, 0, one, one], shade: [n * one, one, one, one],
       foot: [one / 2, one / 2], unit, at, up: round, wide: round };
   }
-  // What there is besides for a painter of effects: a wider fan, flames upon the ball, and a web as it burns.
+  // What there is besides for a painter of effects: flames upon the ball, and a web as it burns.
   static marks(spells: HallSpells, you: Point): Effect[] {
     const at = spells.seen(you);
-    const out = spells.fans.flatMap(fan => [0.45, -0.45].map(by => HallFires.cone(you, fan, by)));
+    const out: Effect[] = [];
     if (at) {
       out.push({ key: 'sphere', at: [at[0], at[1] - 0.02], high: 0.3, substance: 'fire', shape: 'ball', size: 0.4 });
     }

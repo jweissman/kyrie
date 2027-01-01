@@ -15,6 +15,7 @@ import { HallFound } from './hall-found';
 import { HallFlights } from './hall-flights';
 import type { Asked, Hand } from './hall-hands';
 import { HallHurts } from './hall-hurts';
+import { HallJets } from './hall-jets';
 import { HallRats } from './hall-rats';
 import { HallRoom, type Room } from './hall-room';
 import type { HallRules, Heard } from './hall-rules';
@@ -41,6 +42,7 @@ export class HallPlay {
   private readonly gathers = { where: this.rats.stands.bind(this.rats), had: this.rats.has.bind(this.rats),
     yours: this.feel.gold.bind(this.feel) };
   readonly balls = new HallBalls();
+  readonly jets = new HallJets();
   readonly bolts = new HallBolts(this.where.bind(this), HallTaken.meets);
   readonly ground: ArenaGround;
   // How many bolts and blows have met anything, and how many rats have fallen.
@@ -77,7 +79,7 @@ export class HallPlay {
   opens(key: string, from?: Kept): void {
     this.rules.opens(key, undefined, from);
     for (const those of [this.rats, this.sparks, this.bolts, this.spells, this.stones, this.found, this.blows,
-      this.feel, this.balls]) {
+      this.feel, this.balls, this.jets]) {
       those.clear();
     }
     this.walk = new HandWalk(this.ground, from?.at ?? this.room.start);
@@ -129,6 +131,7 @@ export class HallPlay {
     this.hurts.on(ms, !!rules.you?.bleeds);
     this.blows.on(ms);
     this.balls.on(ms);
+    this.jets.on(ms, walk.at, walk.facing);
     for (const { ends, way, met } of bolts.on(ms, this.hand)) { this.came(ends, way, met); }
     // Standing, they turn to what they shoot at.
     if (!went && this.arm > 0) { walk.turn(cast.aim, ms); }
@@ -139,7 +142,7 @@ export class HallPlay {
     return Math.max(0, Math.min(1, since / up, (up + out + down - since) / down));
   }
   // The same arm, by seconds, for whoever draws it in the round.
-  get looses(): Loosing | undefined {
+  get flings(): Loosing | undefined {
     const { cast: { aim, since, was } } = this;
     return since / 1000 < Deeds.flung ? { aim, since: since / 1000, was } : undefined;
   }
@@ -208,6 +211,7 @@ export class HallPlay {
       Object.assign(this.cast, { aim: Math.atan2(r.to[1] - r.at[1], r.to[0] - r.at[0]), since: 0 });
     }
     this.balls.told(r);
+    this.jets.told(r, this.rules.you?.level);
     this.spells.told(r);
     this.stones.told(r, this.walk.facing);
     this.found.told(r);

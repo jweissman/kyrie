@@ -45,7 +45,7 @@ export class FireParts {
   private static less(p: Piece, strong: number): Piece {
     const { form: [heat, much, c, d], self: [a, b, flow, was] = [0, 0, 0, 1] as Four } = p;
     return p.of === 'fireSpark' ? { ...p, form: [heat, much * strong, c, d] }
-      : { ...p, self: [a, b, flow, was * strong] };
+      : p.of === 'fireJet' ? { ...p, form: [heat, much, c * strong, d] } : { ...p, self: [a, b, flow, was * strong] };
   }
   static both(a: Shown, b: Shown): Shown {
     return { under: [...a.under, ...b.under], among: [...a.among, ...b.among].sort(FireParts.rows),

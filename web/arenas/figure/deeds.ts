@@ -58,6 +58,15 @@ export class Deeds {
     const [, out, high] = this.fling(how) as [number, number, number], turn = this.round(aim), { tall } = this;
     return [(Math.sin(turn) * out - 4) / tall, Math.cos(turn) * out / tall, high / tall];
   }
+  // Where a hand is as both are held out before them, side by side, and the chest leans into it. side: -1 for the left.
+  static spread(side: number): V { const { tall } = this; return [side * 9 / tall, 38 / tall, 80 / tall]; }
+  static spreads(pose: Pose, given: number): Pose {
+    const [left, right] = pose.arms, { tall } = this, [x, y, z] = this.spread(1);
+    const to = (side: number): V => [side * x * tall, y * tall, z * tall], more = 1 - given;
+    return { ...pose, lean: (pose.lean ?? 0) + 0.2 * given, twist: (pose.twist ?? 0) * more, down: (pose.down ?? 0) + 2 * given,
+      arms: [{ ...left, to: to(-1), by: Math.max(given, left.to ? left.by ?? 1 : 0) },
+        { ...right, to: to(1), by: Math.max(given, right.to ? right.by ?? 1 : 0) }] };
+  }
   static looses(pose: Pose, aim: number, how: Pick<Loosing, 'since' | 'was'>): Pose {
     const [, , , twist, lean, given] = this.fling(how) as [number, number, number, number, number, number];
     const [left, right] = pose.arms, turn = this.round(aim), [x, y, z] = this.flinging(aim, how), { tall } = this;
