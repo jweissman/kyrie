@@ -111,6 +111,24 @@ describe('what goes on in an arena', () => {
     play.on(8);
     expect(play.bearing.at[0]).toBeGreaterThan(x);
   });
+  test('one who turns or stops does so from the very next frame, and is seen to leap nowhere', () => {
+    for (const to of [[0, 1], [0, 0]] as Point[]) {
+      const play = new ArenaPlay(Hall.of()), steps: Point[] = [];
+      let [was, pace] = [play.bearing.at, 0];
+      play.head([1, 0]);
+      for (let i = 0; i < 80; i++) {
+        if (i === 41) { pace = steps[40]![0]; play.head(to); }
+        play.on(8);
+        const { at } = play.bearing;
+        steps.push([at[0] - was[0], at[1] - was[1]]);
+        was = at;
+      }
+      const after = steps[41]!;
+      if (to[1]) { expect(after[1]).toBeGreaterThan(0); } else { expect(after[0]).toBeLessThan(pace * 0.8); }
+      for (const [x, y] of steps) { expect(Math.hypot(x, y)).toBeLessThan(pace * 1.5); }
+      for (const [x] of steps.slice(41)) { expect(x).toBeGreaterThan(to[1] ? -pace / 4 : -1e-9); }
+    }
+  });
   test('a crystal awake makes whoever takes it somebody, and one whose class cannot be played yet is dark', () => {
     const crystals = [{ name: 'a', of: 'mage', cut: 'spire', at: [16, 10], reach: 0.4 },
       { name: 'b', of: 'thief', cut: 'fan', at: [3, 3], reach: 0.4 }] as const;

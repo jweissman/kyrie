@@ -28,7 +28,7 @@ export class Blocks {
   // the floor's corner is on it and its points to a square. lap: how much of their foot is left out.
   traced(on: CanvasRenderingContext2D, [x, y, scale]: readonly [number, number, number], within?: Box, lap = 0): void {
     for (const { drawn, box: [, , , b] } of within ? this.near(within) : this.all) {
-      const middle = (Math.min(...drawn.map(p => p[1])) + b) / 2;
+      const middle = (Spans.least(drawn.map(p => p[1])) + b) / 2;
       Blocks.line(on, drawn.map(([px, py]) => [px, py > middle ? py - lap : py] as const), [x, y, scale]);
     }
   }

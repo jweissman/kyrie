@@ -1,9 +1,13 @@
+import { ArenaPresses } from './arena-presses';
+
 // How evenly an arena is drawn on the screen it is on, for whoever asks by a key: of the frames of the last ten seconds
-// that were asked for one after another, how many came late, and how late the latest was.
+// that were asked for one after another, how many came late, and how late the latest was; and how long the last
+// presses of a key were in being shown.
 export class ArenaFrames {
   private static readonly long = 10_000;
   private gaps: { when: number; gap: number }[] = [];
   private since = 0;
+  readonly presses = new ArenaPresses();
   private readonly told = document.createElement('p');
   constructor(box: HTMLElement) {
     this.told.className = 'arena-frames';
@@ -19,7 +23,8 @@ export class ArenaFrames {
     this.since = when;
     this.gaps = this.gaps.filter(g => when - g.when < ArenaFrames.long);
     const { late, longest, rate } = ArenaFrames.late(this.gaps.map(g => g.gap));
-    this.told.textContent = `${rate} a second; ${late} of ${this.gaps.length} frames late, the longest ${longest} ms; ${by()}`;
+    this.told.textContent = `${rate} a second; ${late} of ${this.gaps.length} frames late, the longest ${longest} ms`
+      + `${this.presses.told(when)}; ${by()}`;
   }
   // Late is more than half as long again as the usual gap between two.
   static late(gaps: readonly number[]): { late: number; longest: number; rate: number } {

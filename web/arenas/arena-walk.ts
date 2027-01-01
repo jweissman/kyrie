@@ -19,8 +19,10 @@ export class ArenaWalk {
   facing = Math.PI / 2;
   // How many double steps they have taken in all, by which their limbs are drawn: longer ones the faster they go.
   gone = 0;
-  // How far they are shown from where they are, and how soon that is made good, in milliseconds.
+  // How far they are shown from where they are; the furthest that may be, in squares; and how soon it is made good as
+  // they go, in milliseconds. One who stands is left where the eye has them, and slides nowhere.
   private off: [number, number] = [0, 0];
+  private static readonly furthest = 0.25;
   private static readonly soft = 50;
   private going: [number, number] = [0, 0];
   private heading: Point = [0, 0];
@@ -34,9 +36,9 @@ export class ArenaWalk {
   to(place: Point): Point | undefined { this.way = this.ground.way(this.at, place); return this.way.at(-1); }
   get goal(): Point | undefined { return this.way.at(-1); }
   get moving(): boolean {
-    return this.way.length > 0 || this.heading[0] !== 0 || this.heading[1] !== 0 || Math.hypot(...this.going) > 0.01
-      || Math.hypot(...this.off) > 0.002;
+    return this.asked || Math.hypot(...this.going) > 0.01;
   }
+  private get asked(): boolean { return this.way.length > 0 || this.heading[0] !== 0 || this.heading[1] !== 0; }
   tick(): void {
     const { at, going, gone, facing, side, way } = this.next();
     [this.at, this.going, this.gone, this.facing, this.side, this.way] = [at, going, gone, facing, side, way];
@@ -89,9 +91,12 @@ export class ArenaWalk {
     const { at: was } = this.ahead(part);
     asked();
     const { at } = this.ahead(part);
-    this.off = [this.off[0] + was[0] - at[0], this.off[1] + was[1] - at[1]];
+    const x = this.off[0] + was[0] - at[0], y = this.off[1] + was[1] - at[1];
+    const less = Math.min(1, ArenaWalk.furthest / (Math.hypot(x, y) || 1));
+    this.off = [x * less, y * less];
   }
   settled(ms: number): void {
+    if (!this.asked) { return; }
     const part = Math.exp(-ms / ArenaWalk.soft);
     this.off = [this.off[0] * part, this.off[1] * part];
   }

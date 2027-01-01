@@ -2,7 +2,7 @@ import type { Point, Pointed } from 'kyr-cartographer';
 import { ArenaCanvas } from './arena-canvas';
 import { ArenaFrames } from './arena-frames';
 import { ArenaLens } from './arena-lens';
-import { ArenaMarks } from './arena-marks';
+import { ArenaOutline } from './arena-outline';
 import { ArenaOver } from './arena-over';
 import type { ArenaPainter, Frame } from './arena-painter';
 import { ArenaPainters } from './arena-painters';
@@ -13,13 +13,13 @@ import { ArenaTiles } from './arena-tiles';
 // An arena as it is shown: its tiles, what hangs over them, and all that stands there.
 interface Shown { tiles: ArenaTiles; over: ArenaOver; standing: ArenaStanding }
 
-// An arena on the page. What is to be seen of it in each frame is told to its painter in plain values; and over that,
-// on a canvas of its own, whatever is pointed at is outlined. It is drawn only while something of it changes.
+// An arena on the page. What is to be seen of it in each frame is told to its painter in plain values. It is drawn only
+// while something of it changes.
 export class ArenaView {
   private readonly still = matchMedia('(prefers-reduced-motion: reduce)').matches;
   readonly lens = new ArenaLens(this.still);
   private readonly page: ArenaCanvas;
-  private readonly marks: ArenaMarks;
+  private readonly outline: ArenaOutline;
   private readonly painters: ArenaPainters;
   readonly frames: ArenaFrames;
   private shown?: Shown;
@@ -38,10 +38,17 @@ export class ArenaView {
   // they cannot.
   constructor(readonly box: HTMLElement, private readonly moved: () => void,
     painters: readonly (() => ArenaPainter)[]) {
-    this.page = new ArenaCanvas(box, () => { this.sharpened(); this.lens.fit(this.page.size); this.wake(); });
-    this.marks = new ArenaMarks(this.page.on, this.lens);
+    this.page = new ArenaCanvas(box, this.sized.bind(this));
+    this.outline = new ArenaOutline(box, this.lens);
     this.frames = new ArenaFrames(box);
     this.painters = new ArenaPainters(painters, by => { box.prepend(by.canvas); });
+  }
+  private sized(): void {
+    this.sharpened();
+    this.lens.fit(this.page.size);
+    // With nothing to show there is no frame to size it in.
+    if (!this.shown) { ArenaCanvas.sized(this.painters.now.canvas, this.page.dots); }
+    this.wake();
   }
   // How near one may come: until a point of the picture is so many times its size on the canvas.
   private sharpened(): void {
@@ -106,43 +113,35 @@ export class ArenaView {
     if (moved || lives) { this.moved(); }
     lens.resting = !moved && !acting && !lens.moving;
     const more = this.painted(now, ms, shown);
-    this.outlined();
     // Once they stand and the view has come to them, it is the hand's again.
     if (lens.follow && !acting && !moved) { lens.follow = undefined; }
     this.last = more || moved || lives || lens.moving || lens.follow ? now : 0;
     if (this.last) { this.wake(); }
   }
   private drawing(): string {
-    const { width, height } = this.page.canvas;
-    return `${width} by ${height} points, ${this.painters.now.name}`;
+    const { dots: [wide, tall] } = this.page;
+    return `${wide} by ${tall} points, ${this.painters.now.name}`;
   }
   // Told to the painter; one that fails is done without from then on, and the next has its own pictures made, the arena
   // being seen from where it was. Whether another frame is wanted.
   private painted(now: number, ms: number, shown: Shown): boolean {
     const { frame, more } = this.told(now, ms, shown);
-    const wants = this.painters.paint(frame);
+    const { painters } = this, wants = painters.paint(frame);
+    this.outline.drawn(painters.now.outlines ? undefined : frame.outlined, frame.canvas, frame.points);
     if (wants !== undefined) { return wants || more; }
     void this.set(shown.standing.play);
     return true;
   }
   private told(now: number, ms: number, { tiles, over, standing }: Shown): { frame: Frame; more: boolean } {
-    const { lens, still, page: { points, size, canvas: { width, height } } } = this, { play } = standing;
+    const { lens, still, page: { points, size, dots }, at: outlined } = this, { play } = standing;
     const { bearing: { facing, swing = 0 } } = play;
     const floor = tiles.laid(lens, size, points), who = standing.who(points, size);
     const [{ at }] = who as [typeof who[number]], { walk: { goal }, arena, rats: { holes } } = play;
     const above = over.laid({ lens, size, points }, this.peeked ? [at, this.peeked] : [at], ms);
     return { more: floor.more || above.more, frame: { view: lens, points, size, still, arena, who, holes,
-      seconds: still ? ArenaView.still : now / 1000, canvas: [width, height], tiles: floor.tiles, over: above.tiles,
+      seconds: still ? ArenaView.still : now / 1000, canvas: dots, outlined, tiles: floor.tiles, over: above.tiles,
       things: [...who, ...standing.loose(size), ...standing.crystals(size)].sort((a, b) => a.at[1] - b.at[1]),
       rings: [{ at, wide: 0.55, through: 0.6 }, ...goal ? [{ at: goal, wide: 0.3 }] : []],
       ...swing && { swing: { at, facing, part: swing } } } };
-  }
-  // Wiped only of something that was drawn there, since a canvas as large as the page is dear to wipe on every frame.
-  private marked = false;
-  private outlined(): void {
-    const { at, marked, page: { on, points, canvas: { width, height } } } = this;
-    if (marked) { on.clearRect(0, 0, width, height); }
-    if (at) { this.marks.outlined(at, points); }
-    this.marked = !!at;
   }
 }
