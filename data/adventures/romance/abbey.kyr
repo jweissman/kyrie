@@ -42,6 +42,6 @@ Module romance "The Rose of Orlane" {
     Result "The last page smells of rain on stone. Water answers {reader}'s lifted hand, and the letters fade, leaving room for another hand in another age.".
   }
   Discovery book_above "Saint Arda's book of embers is real: blue leather and silver corners, up in the dragon's hoard in the bell-tower, with the bell.".
-  Objective book_in_tower when knows(party, book_above) and not holding(party, spellbook_kind) toward tower "The prisoners say Saint Arda's book of embers lies in the dragon's hoard in the bell-tower.".
+  Objective book_in_tower when knows(party, book_above) until holding(party, spellbook_kind) toward tower "The prisoners say Saint Arda's book of embers lies in the dragon's hoard in the bell-tower.".
   Objective prisoners_wait when prisonersFound(party) and not prisonersFreed(party) toward undercroft "Three treasure-seekers are imprisoned beneath Saint Arda's. The screen bears the saint's open hand.".
 }

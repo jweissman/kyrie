@@ -213,6 +213,27 @@ describe('a site no company like this one has business in', () => {
         `What is left of the king's howe lies past more than you can take as you stand: ${first}`],
       ['t__rise', ['Enter Holm'], `What is left of the king's howe lies past more than you can take as you stand: ${first}`]]);
   });
+  // Nor does a dead end beside the way there say otherwise: at an old sheepfold by the king-howe, turned from, nothing
+  // there was said to bear on the aim, and a walk off that the howe is past the company (OR-12563).
+  it('is said to be so from a dead end beside the way there', async () => {
+    const t = await Tiny.start(`Place ridge "the ridge" is site. Place road "the road" is room within ridge outdoors.
+      Place fold "the old sheepfold" is room within ridge outdoors. Place howe "the king-howe" is site.
+      Place mouth "the howe's mouth" is room within howe outdoors. Place hall "the hall" is room within howe indoors.
+      Passage up "the way up" is path between road and mouth. Passage side "the side path" is path between road and fold.
+      Passage door "the way in" is door between mouth and hall.
+      Person bears "the bears" at hall { Role "bears". Species bear. Numbers 3. Temperament territorial. Lair hall. }
+      Thing jar "the jar" at hall { State kept "A jar stands here.". } Relation brought(entity).
+      Objective find when not brought(jar) toward howe "Find {jar} in {howe}.".
+      Company party "You" of 1 at road. Goal false.`, { horizon: ['inhabitants', 'probing', 'belongings'] });
+    t.follow('find');
+    const said: unknown[] = [];
+    for (const s of ['up,t__mouth', 'up,t__road', 'side,t__fold']) {
+      await t.perform(`go(t__${s})`);
+      said.push(t.glance.continuance?.said);
+    }
+    expect(said).toEqual(Array(3).fill('What is left of the king-howe lies past more than you can take as you stand: '
+      + 'more hands, or more seasoning, first.'));
+  });
 });
 
 describe('the rest of a site past what bars it', () => {
