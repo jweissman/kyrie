@@ -22,9 +22,12 @@ export class HallFalls {
   private static readonly blast = { from: 1700, to: 3300 } as const;
   private static readonly lain = 300;
   private static blasted(this: void, { struck, dead }: Rat): boolean { return dead !== undefined && struck?.with === 'fireball'; }
-  // How high off the floor one is that was thrown so.
+  // How high the gallery is that some come down from (HallLeaps), in squares.
+  private static readonly gallery = 2.6;
+  // How high off the floor one is that was thrown so, or that leaps.
   static up(rat: Rat, still: boolean): number {
     const { flies } = rat, s = flies ? Math.min(1, flies.since / flies.lasts) : 1;
+    if (rat.leapt) { return still ? 0 : HallFalls.gallery * (1 - Math.min(1, rat.leapt.since / rat.leapt.lasts) ** 2); }
     if (!flies && rat.dead === undefined) {
       return still ? 0 : (rat.hung ?? 0) ** 2 * (rat.kind === 'ogre' ? 0.05 : 0.24);
     }

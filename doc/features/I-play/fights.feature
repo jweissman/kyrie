@@ -2496,7 +2496,10 @@ Feature: Fights that cost
       Acceptance: seeded runs reach thirty and a few are won; no offer past twenty is a bare number; no one thing alone reaches it
     Status: open (1 Jan). In the hall (hall-thirty-0101; test/hall-levels.test.ts, test/small/masteries.test.ts): the thirty levels, foes past the twentieth
       that answer what is leant on, a last crowd that wins the run, and three masteries. Not done: a mastery for each of the ten levels, which now have a
-      charm or nothing once those are had; and that no one thing alone reaches the thirtieth is not measured
+      charm or nothing once those are had; and that no one thing alone reaches the thirtieth is not measured.
+      Who aims, with what is offered and no plan (21 seeds, 1 January): 7 won, at 702 to 713 s, with the first last crowd; 5 of the 12 that were played to
+      the end with that crowd doubled. Who circles falls at 128 to 327 s, the middle at 206, and none wins.
+WINGROW
     When: M22-beta, Game
 
   @OR-14367 @P1 @requirement
@@ -2540,7 +2543,12 @@ Feature: Fights that cost
     Wanted: "make multiple magical and martial strategies materially different" | the owner, 1 January (asks/2027-01-01-two-goals-and-thirty-levels.md; DR-737)
     How: a hand for each on the same twenty seeds: nearness, ground covered, standing still, harm by slot, and the end of it; then the hands exchanged.
       Acceptance: one command tells it of all there are in a minute or so; a hand with another's things does clearly worse
-    Status: open (1 Jan)
+    Status: open (1 Jan). The command is there: `bun scripts/survival/hall-builds.ts`, every hand with every build's things, and with `virtues` one mage with
+      one virtue changed (OR-14370). Of the builds it says that they are not yet three strategies (20 seeds, 20 s, how many fell, by the middle):
+      with fire's things its own hand fells 241 and the circling one 335; with shield's 139 and 160; with many's 294, and 231 by one who stands.
+      What each lacks: the flames turn to whoever is near by themselves, so nothing asks fire's hand to choose a place; the shield gives back as much
+      (32 to 38 parts in a hundred of its harm) whatever the feet do; and 85 to 88 parts of many's harm are missiles that find their own way.
+      A coat that is laid and then lit (OR-14368) and the virtues are what each of them lacks
     When: M22-beta, Instruments
 
   @OR-14375 @P1 @requirement

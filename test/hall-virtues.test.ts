@@ -32,6 +32,20 @@ test('each gathers by what it rewards and by nothing else, and the last of its c
   expect([gathered('sword', { many: 5 }), gathered('sword')]).toEqual([[1, 'white_hot'], [0, undefined]]);
   expect([gathered('eye'), gathered('eye', { hurt: true })[0] < 0.6]).toEqual([[1, 'seeing_through'], true]);
 });
+test('who goes unharmed by the eye foresees the next blow, which does nothing, and begins again after it', () => {
+  const player = HallCast.you([0, 0]), all = new HallVirtues({ player, foes: () => [], stands: () => { /* As it is. */ } });
+  all.holds(['eye']);
+  const goes = (from: number, to: number): void => { for (let tick = from; tick < to; tick++) { all.on(tick, true); } };
+  goes(1, 120);
+  expect(player.wards).toBeUndefined();
+  goes(120, 180);
+  expect(player.wards).toBe(1);
+  player.wards = 0;
+  goes(180, 181);
+  expect([player.wards, all.leant[0]!.part]).toEqual([0, 0.25]);
+  goes(181, 320);
+  expect(player.wards).toBe(1);
+});
 test('what it is worth is the rules\' own, and each step is worth more than the one before', () => {
   const worth = (id: string): number => {
     const { bonusSpellDamage: harm = 0, extraAttacksPerTurn: often = 0, concealment: veil = 0, reduces } =
