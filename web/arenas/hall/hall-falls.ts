@@ -11,7 +11,8 @@ export interface Left { at: Point; part: number; bits: readonly { at: Point; up:
 // a function of how long since alone, and the rules know of none of it.
 export class HallFalls {
   // How far each kind is thrown, in squares: struck, and killed.
-  private static readonly thrown = { rat: [0.32, 0.6], slinger: [0.24, 0.5], ogre: [0.06, 0.2] } as const;
+  private static readonly thrown = { rat: [0.32, 0.6], slinger: [0.24, 0.5], ogre: [0.06, 0.2],
+    goblin: [0.26, 0.5], wolf: [0.24, 0.5], zombie: [0.2, 0.4], gnoll: [0.14, 0.35] } as const;
   // How long it is on its way back and forth, how long it takes to come to rest as it dies, for how long it is pale,
   // what is left of it seen, its light, and its sparks; all in milliseconds.
   private static readonly lasts = { back: 260, dies: 300, pale: 190, left: 1900, light: 620, bits: 560,

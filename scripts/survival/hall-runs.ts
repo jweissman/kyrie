@@ -9,16 +9,19 @@ import { ArenaSheets } from '../../src/topology/arenas/arena-sheets';
 import { HallRoom, type Floor } from '../../web/arenas/hall/hall-room';
 import { ArenaBook } from '../arenas/arena-book';
 import { HallHand, type Plays } from './hall-hand';
+import { HallNews } from './hall-news';
 
 // So many runs of the survival game with no page, by a simple hand (OR-14055): how long each lasts, how many fall, what
-// level is come to and what each spell was worth. bun scripts/survival/hall-runs.ts <stands|circles|keeps> [runs]
+// level is come to and what each spell was worth. bun scripts/survival/hall-runs.ts <stands|shuns|circles|keeps> [runs]
 // [from] [kind of arena] [spell]. spell: by its name in the rules, to begin with that and to take no other; none, to
 // take none.
 interface Ended { seconds: number; fell: number; level: number; most: number; hundred?: number;
   taken: readonly string[]; by?: string; hurts: Readonly<Record<string, number>>;
   // How many fell in each minute; the longest that nobody was near, once the first had come, and when that was; all in
   // seconds (OR-14292).
-  minutes: readonly number[]; alone: number; first: number }
+  minutes: readonly number[]; alone: number; first: number;
+  // What came that was new, and when; and the longest that nothing did, and from when.
+  news: HallNews['all']; dull: { long: number; from: number } }
 export class HallRuns {
   // A run is stopped here, by the clock of the hall, and is counted as one that was not lost.
   static longest = 15 * 60;
@@ -36,19 +39,21 @@ export class HallRuns {
     const { foes, player: { at } } = run.fight;
     return foes.some(f => HallSpace.far(f.at, at) < this.near);
   }
-  static played(key: string, plays: Plays, spell?: string): Ended {
+  static played(key: string, plays: Plays, spell?: string, longest = this.longest): Ended {
     const { room, ground } = this, run = new HallRun(key, ground, room);
     const hand = new HallHand(plays, run, ground, room.start);
     if (room.indoors) { hand.home = room.start; }
     if (spell) { hand.leaves = this.spells; }
     if (spell) { run.fight.slots.holds([spell]); }
-    const draws = new HallDraws(`${key}:hand`);
+    const draws = new HallDraws(`${key}:hand`), news = new HallNews();
     const hurts: Record<string, number> = {};
     const minutes: number[] = [];
     let most = 0, hundred: number | undefined, by: string | undefined, first = 0, alone = 0, last = 0;
-    while (!run.over && run.fight.tick < this.longest * HallClock.ticks) {
+    while (!run.over && run.fight.tick < longest * HallClock.ticks) {
       const { at, hand: does } = hand.next(() => draws.of('takes', run.level));
-      for (const r of run.on(at, does)) {
+      const receipts = run.on(at, does);
+      news.on(run, receipts);
+      for (const r of receipts) {
         if (r.kind === 'ends') { by = r.who; }
         if (r.kind !== 'rules' || r.event.type !== 'damage' || r.event.target !== HallNames.you) { continue; }
         const of = (r.event.actor ?? '').split('-')[0]!;
@@ -61,7 +66,8 @@ export class HallRuns {
       if (most >= 100) { hundred ??= run.fight.tick / HallClock.ticks; }
     }
     return { seconds: run.fight.tick / HallClock.ticks, fell: run.fell, level: run.level, most, hundred,
-      taken: run.pack.things.flatMap(i => i.id.startsWith('found') ? [i.definition] : []), by, hurts, minutes, alone, first };
+      taken: run.pack.things.flatMap(i => i.id.startsWith('found') ? [i.definition] : []), by, hurts, minutes, alone, first,
+      news: news.all, dull: news.longest(run.fight.tick / HallClock.ticks) };
   }
   private static part(of: readonly number[], part: number): number {
     return [...of].sort((a, b) => a - b)[Math.min(of.length - 1, Math.floor(of.length * part))]!;

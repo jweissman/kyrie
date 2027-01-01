@@ -3244,7 +3244,7 @@
     "test/hall-pack.test.ts": 2400,
     "test/pack-browser.test.ts": 340,
     "test/hall-run.test.ts": 4200,
-    "test/hall-replay.test.ts": 900,
+    "test/hall-replay.test.ts": 2900,
     "test/great-arcade.test.ts": 3400,
     "test/arena-over.test.ts": 300,
     "test/arena-below.test.ts": 900,
@@ -3273,6 +3273,7 @@
     "test/hall-things.test.ts": 1700,
     "test/beasts.test.ts": 1900,
     "test/city-ward.test.ts": 1700,
-    "test/places.test.ts": 2900
+    "test/places.test.ts": 2900,
+    "test/hall-news.test.ts": 2000
   }
 }

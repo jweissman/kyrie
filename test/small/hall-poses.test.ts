@@ -28,7 +28,7 @@ describe('the few ways that a foe is drawn in', () => {
     expect(HallPoses.nearest(one({ stood: 900, gone: 0.4 })).key).toBe(HallPoses.nearest(one({ stood: 900 })).key);
   });
   test('show what it is about to do, and where', () => {
-    const ogre = (x: number, since: number): Rat => one({ kind: 'ogre', raised: { at: [x, 4], wide: 1, since } });
+    const ogre = (x: number, since: number): Rat => one({ kind: 'ogre', raised: { at: [x, 4], wide: 1, since, up: 600 } });
     const [right, left] = [HallPoses.nearest(ogre(9, 400)), HallPoses.nearest(ogre(-9, 400))];
     expect(right.key).not.toBe(left.key);
     expect([right.rat.raised!.at[0], left.rat.raised!.at[0]]).toEqual([1, -1]);
@@ -65,13 +65,13 @@ describe('the few ways that a foe is drawn in', () => {
     expect(burnt).toEqual([0, 0, 4, 10]);
     // For whoever asks for less motion it is where it stood, no paler, and nothing shakes.
     expect([HallFalls.at(struck(90), true), HallFalls.pale(struck(20), true)]).toEqual([[3, 4], 0]);
-    const ogre = one({ kind: 'ogre', smote: { at: [3, 4], wide: 1, since: 40 } }), all = new Map([[1, ogre]]);
+    const ogre = one({ kind: 'ogre', smote: { at: [3, 4], wide: 1, since: 40, up: 600 } }), all = new Map([[1, ogre]]);
     expect([HallFalls.shakes(all, [3, 4], true), HallFalls.shakes(all, [30, 4], false)]).toEqual([[0, 0], [0, 0]]);
     expect(Math.hypot(...HallFalls.shakes(all, [3, 4], false))).toBeGreaterThan(1);
   });
   test('tell where a club shall fall, and when: a ring is as wide as the blow as it comes', () => {
     const ring = (since: number): number => {
-      const all = new Map([[1, one({ kind: 'ogre', raised: { at: [9, 9], wide: 1.25, since } })]]);
+      const all = new Map([[1, one({ kind: 'ogre', raised: { at: [9, 9], wide: 1.25, since, up: 600 } })]]);
       const { long, size } = HallDangers.marks(all, new HallFlights(), false).find(m => m.shape === 'hoop')!;
       return long! * size;
     };

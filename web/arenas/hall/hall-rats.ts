@@ -1,20 +1,23 @@
 import type { Point } from 'kyr-cartographer';
+import { HallBlows } from '../../../src/survival/hall-blows';
 import { HallClock } from '../../../src/survival/hall-clock';
 import { HallNames } from '../../../src/survival/hall-names';
 import type { Body, FoeKind, Happening } from '../../../src/survival/hall-types';
 import { HallWeb } from '../../../src/survival/hall-web';
 
-// A blow of a club: where it falls, how far about that, and how many milliseconds since.
-export interface Blow { at: Point; wide: number; since: number }
+// A blow that can be seen coming: where it falls, how far about that, how many milliseconds since, and for how many it
+// is up before it does.
+export interface Blow { at: Point; wide: number; since: number; up: number }
 // A rat as it is shown: where it was and is, by the last ticks the rules told of; how long since; which way it faces
 // and how far it has run; for how long it has stood; for how long it has lain dead; and how long since it was last
 // struck, and which way the blow went; all in milliseconds.
 // held: whether a web has a hold on it. large: how large it is, as a part of a common rat.
 // crouches: for how many milliseconds more it is low on the floor, before it darts.
 // kind: what it is, as the other foes go and stand and fall as a rat does (HallFoes): one that whirls a sling, for so
-// long; one whose club is up, over a place, or has come down there; and how many sparks it has.
+// long; one whose club is up, over a place, or has come down there; a wolf that springs or bites, for so long; and how
+// many sparks it has.
 export interface Rat { was: Point; at: Point; since: number; facing: number; gone: number; stood: number;
-  kind: FoeKind; whirls?: number; raised?: Blow; smote?: Blow; has?: number;
+  kind: FoeKind; bites?: number; whirls?: number; raised?: Blow; smote?: Blow; has?: number;
   large?: number; crouches?: number; held?: boolean; dead?: number; struck?: { since: number; way: Point } }
 
 // The rats that the rules tell of, carried by the frame from each place they are told to be at to the next.
@@ -27,7 +30,7 @@ export class HallRats {
   // stops by turns.
   private static readonly takes = { falling: 260, standing: 130 } as const;
   static is(id: string): boolean { return id !== HallNames.you; }
-  private static readonly kinds: readonly FoeKind[] = ['rat', 'slinger', 'ogre'];
+  private static readonly kinds: readonly FoeKind[] = ['rat', 'slinger', 'ogre', 'goblin', 'wolf', 'zombie', 'gnoll'];
   clear(): void { this.all.clear(); }
   // What is told of one to the page: its number, across and down, whether a web holds it and whether it is a dire rat,
   // and its kind.
@@ -67,14 +70,16 @@ export class HallRats {
   does(r: Happening): void {
     const rat = 'who' in r && r.who !== undefined ? this.all.get(HallNames.number(r.who)) : undefined;
     if (!rat) { return; }
-    if (r.kind === 'crouches') { rat.crouches = HallRats.crouches; }
+    if (r.kind === 'crouches') { if (rat.kind === 'wolf') { rat.bites = 0; } else { rat.crouches = HallRats.crouches; } }
     if (r.kind === 'whirls') { rat.whirls = 0; }
     if (r.kind === 'throws') { delete rat.whirls; }
-    if (r.kind === 'raises') { rat.raised = { at: r.at, wide: r.wide, since: 0 }; }
+    if (r.kind === 'raises') { rat.raised = { at: r.at, wide: r.wide, since: 0, up: HallRats.up(rat.kind) }; }
     if (r.kind === 'smites') {
-      [rat.smote, rat.raised] = [{ at: r.at, wide: rat.raised?.wide ?? 1, since: 0 }, undefined];
+      [rat.smote, rat.raised] = [{ at: r.at, wide: rat.raised?.wide ?? 1, since: 0, up: 0 }, undefined];
     }
   }
+  // For how long the blow of a kind is up, as the rules have it, in milliseconds.
+  static up(kind: FoeKind): number { return (HallBlows.of[kind]?.up ?? 1) * 1000; }
   // One more spark that it has.
   has(id: string): void {
     const rat = this.all.get(HallNames.number(id));
@@ -83,6 +88,7 @@ export class HallRats {
   // So much longer at what it does; and one that stands looks at whoever plays.
   private passes(rat: Rat, ms: number, you?: Point): void {
     if (rat.crouches && (rat.crouches -= ms) <= 0) { delete rat.crouches; }
+    if (rat.bites !== undefined && (rat.bites += ms) > HallRats.bites) { delete rat.bites; }
     if (rat.whirls !== undefined) { rat.whirls += ms; }
     if (rat.raised) { rat.raised.since += ms; }
     if (rat.smote && (rat.smote.since += ms) > HallRats.smites) { delete rat.smote; }
@@ -92,6 +98,8 @@ export class HallRats {
   }
   static readonly smites = 420;
   private static readonly crouches = 300;
+  // For how long a wolf is at its spring, or its bite.
+  static readonly bites = 520;
   private static readonly dire = 1.6;
   private static turns(rat: Rat, [dx, dy]: Point, ms: number): void {
     const turn = Math.atan2(dy, dx) - rat.facing;

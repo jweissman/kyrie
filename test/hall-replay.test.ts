@@ -36,7 +36,7 @@ class Near implements Far {
 test('a run of uneven frames, some of them late, goes by even ticks, and is the same when it is played back', () => {
   const near = new Near(), play = new HallPlay(new HallRules(near, 'run-5')), frames = [17, 16, 50, 7, 33, 17, 50, 50];
   for (let i = 0; i < 2400 && !play.over; i++) {
-    const turn = i / 40;
+    const turn = i < 1200 ? i / 40 : 1;
     play.on(frames[i % frames.length]!, { asked: i % 200 ? [] : [{ does: 'signature' }],
       heading: [Math.cos(turn), Math.sin(turn)] });
     if (play.offers && i % 9 === 0) { play.takes(0); }

@@ -55,8 +55,8 @@ export class HallStones {
     return [...foes.all.values()].flatMap(({ raised, smote }): Tile[] => {
       const blow = raised ?? smote;
       if (!blow) { return []; }
-      const { at: [x, y], wide, since } = blow;
-      const part = raised ? 0.35 + 0.65 * Math.min(1, since / 700) : Math.max(0, 1 - since / 420);
+      const { at: [x, y], wide, since, up } = blow;
+      const part = raised ? 0.35 + 0.65 * Math.min(1, since / up) : Math.max(0, 1 - since / 420);
       return [{ key: 'hall/blow', picture: this.blow, part, at: [x - wide, y - wide, wide * 2, wide * 2] }];
     });
   }

@@ -36,7 +36,9 @@ test('let go, it empties, fells what is about, and is not filled by that', () =>
     run.on(HallRoom.start, run.offers && { takes: 0 });
   }
   const before = run.fell, said = run.on(HallRoom.start, { signs: [0, 0] });
-  expect([said.filter(r => r.kind === 'signs').length, run.standing.ready]).toEqual([1, 0]);
+  expect(said.filter(r => r.kind === 'signs')).toHaveLength(1);
+  // A spark may have come in the same tick.
+  expect(run.standing.ready).toBeLessThan(0.1);
   for (let i = 0; i < 10; i++) { run.on(HallRoom.start); }
   expect(run.fell).toBeGreaterThan(before);
 });

@@ -9,10 +9,14 @@ export interface Eye { at: Point; up: number; wide: number }
 // looks (OR-14296). Of one on two legs they are seen from before alone.
 export class HallEyes {
   // How far ahead of its middle they are, how far to each side, how high, and how large, as each kind is drawn
-  // (ArenaRatFigure, HallFoes).
+  // (RatMesh, Beasts).
   private static readonly is = { rat: { ahead: 0.21, aside: 0.05, up: 0.1, wide: 0.032 },
-    slinger: { ahead: 0.05, aside: 0.06, up: 0.86, wide: 0.034 },
-    ogre: { ahead: 0.1, aside: 0.13, up: 2.42, wide: 0.06 } } as const;
+    slinger: { ahead: 0.14, aside: 0.045, up: 0.5, wide: 0.03 },
+    ogre: { ahead: 0.34, aside: 0.06, up: 1.5, wide: 0.05 },
+    goblin: { ahead: 0.13, aside: 0.05, up: 0.58, wide: 0.03 },
+    wolf: { ahead: 0.5, aside: 0.05, up: 0.58, wide: 0.032 },
+    zombie: { ahead: 0.16, aside: 0.04, up: 0.98, wide: 0.03 },
+    gnoll: { ahead: 0.2, aside: 0.05, up: 1.1, wide: 0.034 } } as const;
   // Of those within a part of the floor, by its two corners.
   static of(all: ReadonlyMap<number, Rat>, [[left, top], [right, under]]: readonly [Point, Point],
     still: boolean): Eye[] {
