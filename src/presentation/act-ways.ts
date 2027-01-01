@@ -1,6 +1,9 @@
-import { WayBars, WayFinds, type WayInfo, Ways } from '../process';
+import type { Objective } from 'kyr-lang';
+import { Keepers, WayBars, WayFinds, type WayInfo } from '../process';
 import type { CampaignView } from '../campaign-view';
 import { ActPrice, type Price } from './act-price';
+import { AimMeans } from './aim-means';
+import { type BandBy, BandKnown } from './band-known';
 import { CompanyRecall } from './company-recall';
 import { CompanySenses } from './company-senses';
 import { Guarded } from './guarded';
@@ -36,7 +39,9 @@ export class ActWays {
   private readonly had = new Map<string, readonly ActOpener[]>();
   private readonly graph: Map<string, WayInfo[]>;
   private tree: Tree;
-  constructor(private readonly campaign: CampaignView, readonly here: string) {
+  private readonly known: BandKnown;
+  constructor(private readonly campaign: CampaignView, readonly here: string, aim?: Objective) {
+    this.known = new BandKnown(campaign, aim);
     this.graph = KnownWays.graph(campaign, false, true, true);
     // Twice, what would open a way being somewhere that the first search comes to.
     this.tree = this.searched(new Map());
@@ -70,17 +75,34 @@ export class ActWays {
   dread(place: string): Price { return this.weights.get(place) ?? ActPrice.none; }
   reckoned(place: string): boolean {
     if (this.weights.has(place)) { return false; }
-    this.weights.set(place, Guarded.dreaded(this.campaign, place) ? ActPrice.deadly : ActPrice.none);
+    this.weights.set(place, this.dreaded(place) ? ActPrice.deadly : ActPrice.none);
     return this.dread(place) !== ActPrice.none;
   }
+  // By whom a place could end the company, and how it knows of them: the first that a fight of it would be so with.
+  feared(place: string): { band: string; by: BandBy } | undefined {
+    const c = this.campaign;
+    for (const band of Keepers.bands(c, place)) {
+      const by = this.known.of(band);
+      if (by && Guarded.dread(c, place, b => b === band).answer()) { return { band, by }; }
+    }
+    return undefined;
+  }
+  private dreaded(place: string): boolean {
+    return Guarded.dread(this.campaign, place, b => !!this.known.of(b)).answer();
+  }
   private static key(from: string, to: string): string { return `${from}\u0000${to}`; }
+  // Only by what the company knows of (BandKnown): a giver's warning says of a band that it is beyond one alone, and
+  // nothing of a fight less than that; and what a way's row says of its snare or of its site is said where it starts.
   private danger(from: string, to: string): Price {
-    const c = this.campaign, way = [from, to];
+    const c = this.campaign, way = [from, to], stood = this.known.stood(from);
     // Asked of a way with a snare on it, or no way back, alone: each such reading groups every way the company knows.
-    const snared = (this.graph.get(from) ?? []).some(w => w.to === to && (w.oneWay || !!w.snare || !!w.harm));
-    if (snared ? Stranded.shuns(c, way) : Stranded.among(c, way).answer()) { return ActPrice.deadly; }
-    return (snared && (Stranded.risked(c, way) || Stranded.on(c, way))) || Guarded.dreading(c, to) !== undefined
-      || Ways.lurking(c.world, c.playerActor ?? 'party', from, to) ? ActPrice.risky : ActPrice.none;
+    const snared = stood && (this.graph.get(from) ?? []).some(w => w.to === to && (w.oneWay || !!w.snare || !!w.harm));
+    if ((snared && Stranded.fells(c, way)) || this.dreaded(to) || (stood && Guarded.ward(c, to, from).answer())) {
+      return ActPrice.deadly;
+    }
+    return (snared && (Stranded.risked(c, way) || Stranded.on(c, way))) || this.known.lurks(from, to)
+      || Guarded.dreading(c, to, b => ![undefined, 'giver'].includes(this.known.of(b))) !== undefined
+      ? ActPrice.risky : ActPrice.none;
   }
   // The cheapest way to every place from here (Dijkstra's, by the order of prices). had: an earlier search, for where
   // an opener can be come to.
@@ -144,7 +166,7 @@ export class ActWays {
     }
     if (WayBars.hour(c, way.passage)) { return { hour: true, needs: [] }; }
     return { ...bar ? { bar } : {}, needs: [...own?.needs ?? gear?.needs ?? [],
-      ...c.world.related('needs', way.passage).map(r => r.args[1]!)] };
+      ...AimMeans.needs(c, way.passage)] };
   }
   private worked(opener: ActOpener, way: WayInfo, had: Tree): Asked | undefined {
     if (opener.at === way.from) { return { price: ActPrice.minutes(10), opens: [opener] }; }

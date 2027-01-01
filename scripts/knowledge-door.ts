@@ -55,6 +55,7 @@ export class KnowledgeDoor {
       'src/presentation/outcome.ts': 'what an action foretells',
       'src/presentation/bonds-shown.ts': 'bonds derived by the projector',
       'src/presentation/campaign-reading.ts': 'the revision cache identity',
+      'src/presentation/band-known.ts': 'which dwellers the company knows of, and how',
       'src/presentation/company-lodging.ts': 'lodging projection',
       'src/presentation/company-senses.ts': 'perceived company senses',
       'src/presentation/known-country.ts': 'projected country knowledge',

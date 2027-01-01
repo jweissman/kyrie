@@ -28,7 +28,9 @@ const wolves = (room: string) => `Person pack "the pack" at ${room} { Role "wolv
 const bell = (room: string) => `Action ring(actor: group, site: place) "Ring the bell" {
     Requires able(actor) and at(actor, site) and at(actor, ${room}) and not rung(actor). On success { Assert rung(actor). } }
   Objective hear when not rung(party) toward ${room} "Ring the bell in {${room}}.".`;
-const horizon = ['needs', 'inhabitants', 'conflict'];
+// Told of by the sound that they make, in the next room.
+const heard = 'Initially Assert gives(pack, snd_breathing).';
+const rules = ['needs', 'inhabitants', 'conflict'];
 describe('the search back from an aim', () => {
   it('holds its prices in an order, and never weighs one against another', () => {
     const all: Price[] = [[0, 0, 0, 900], [0, 0, 1, 1], [0, 1, 0, 1], [1, 0, 0, 1]];
@@ -38,33 +40,44 @@ describe('the search back from an aim', () => {
     expect(ActPrice.least(all.toReversed(), p => p)).toEqual([0, 0, 0, 900]);
   });
   it('goes to where the act is done by the way known, and there does it', async () => {
-    const t = (await Tiny.start(barrow(bell('hall')), { horizon })).follow('hear');
+    const t = (await Tiny.start(barrow(bell('hall')), { horizon: rules })).follow('hear');
     expect(said(t)).toMatchObject({ to: 't__hall', at: 't__hall', act: 't__ring', stopped: [] });
     await t.perform('go(t__track,t__hall)');
     expect(said(t)).toMatchObject({ to: undefined, at: 't__hall', act: 't__ring', stopped: [] });
   });
-  it('says the step that would end the company, and that it would', async () => {
-    const t = (await Tiny.start(barrow(bell('far'), wolves('far')), { horizon })).follow('hear');
-    await t.perform('go(t__track,t__hall)');
-    const { price, stopped } = said(t);
-    expect([price![0], stopped.at(-1)]).toEqual([1, 'deadly']);
+  // DR-706: of a fight that nobody has told of it says nothing; heard, or warned of by whoever gave the aim, it does.
+  it('says the step that would end the company, and that it would, only by what the company knows of it', async () => {
+    const fear = async (aim: string, known = '') => {
+      const t = (await Tiny.start(barrow(aim, `${wolves('far')} ${known}`), { horizon: rules })).follow('hear');
+      await t.perform('go(t__track,t__hall)');
+      const c = t.campaign, { price, stopped } = ActSearch.of(c, 't__hall', Undertakings.followed(c)!);
+      return [price![0], stopped.at(-1)];
+    };
+    const deadly = { kind: 'deadly' as const, at: 't__far', band: 't__pack' };
+    expect(await fear(bell('far'))).toEqual([0, undefined]);
+    expect(await fear(bell('far'), heard)).toEqual([1, { ...deadly, by: 'heard' }]);
+    const asked = bell('far').replace('when not rung', 'when asked(party) and not rung');
+    const given = `Relation asked(group). Person reeve "the reeve" at yard { Role "the reeve". Ancestry human. } Initially Assert asked(party).
+      Action ask(actor: group) "Ask the reeve of the bell" { Speaker reeve. Requires able(actor) and at(actor, yard).
+        On success { Assert asked(party). } }`;
+    expect(await fear(asked, given)).toEqual([1, { ...deadly, by: 'giver' }]);
   });
   it('goes the long way known before a nearer room that only may hold it, and round a fight by a room unseen', async () => {
-    const known = (await Tiny.start(barrow(bell('far')), { horizon })).follow('hear');
+    const known = (await Tiny.start(barrow(bell('far')), { horizon: rules })).follow('hear');
     await known.perform('go(t__track,t__hall)');
     expect(said(known)).toMatchObject({ to: 't__far', act: 't__ring', price: [0, 0, 0, 30] });
-    const past = barrow(bell('far'), wolves('mid')).replace('path between hall and far', 'path between mid and far')
+    const past = barrow(bell('far'), `${wolves('mid')} ${heard}`).replace('path between hall and far', 'path between mid and far')
       .replace('  Relation rung', `  Place mid "the long gallery" is room within barrow indoors.
   Passage three "the gallery door" is path between hall and mid.
   Relation rung`);
-    const t = (await Tiny.start(past, { horizon })).follow('hear');
+    const t = (await Tiny.start(past, { horizon: rules })).follow('hear');
     await t.perform('go(t__track,t__hall)');
     expect(said(t)).toMatchObject({ to: 't__near', hope: true });
   });
   it('says what nothing known brings, and why', async () => {
     const t = (await Tiny.start(barrow(bell('far')).replace('Passage two "the long way" is path between hall and far taking 30 minutes.',
       'Entity slot: fact "There is a slot.". Passage two "the slot" is path between hall and far hidden until slot.'),
-    { horizon })).follow('hear');
+    { horizon: rules })).follow('hear');
     for (const go of ['track,t__hall', 'one,t__near', 'one,t__hall']) { await t.perform(`go(t__${go})`); }
     expect(said(t)).toMatchObject({ to: undefined, stopped: ['no way'] });
   });

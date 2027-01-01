@@ -42,7 +42,7 @@ describe('the allotment and its one process', () => {
     expect(Processes.find(t.campaign, 't__keep')?.phase).toBe('closed');
     // A process is of the world it was read of, and stays as it was.
     expect(keep!.phase).toBe('open');
-    expect(Object.keys(facts).every(f => f in keep!) && Object.keys(waits).length === 18).toBe(true);
+    expect(Object.keys(facts).every(f => f in keep!) && Object.keys(waits).length === 19).toBe(true);
   });
 });
 

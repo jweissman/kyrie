@@ -3,6 +3,7 @@ import { type ChainLink, Processes, type ProcessView } from '../process';
 import type { CampaignView } from '../campaign-view';
 import { ActPrice, type Price } from './act-price';
 import { type ActReach, type ActShut, ActWays } from './act-ways';
+import type { BandBy } from './band-known';
 import { AimLeading } from './aim-lead';
 import { AimPlaced } from './aim-placed';
 import { AimSought } from './aim-sought';
@@ -24,7 +25,7 @@ export interface ActStep {
 // done here as things stand; a fight that could
 // end it on the only way; or nothing that brings it at all.
 export type ActStop = { kind: 'no way'; at: string } | { kind: 'unknown'; what: string } | ({ kind: 'shut' } & ActShut)
-  | { kind: 'unplaced'; act: string } | { kind: 'not now'; act: string } | { kind: 'deadly'; at: string }
+  | { kind: 'unplaced'; act: string } | { kind: 'not now'; act: string } | ({ kind: 'deadly'; at: string } & Partial<{ band: string; by: BandBy }>)
   | { kind: 'no act' };
 // What the search says: the step to take now and the first place on the way to it (none where it is taken here), with
 // what the whole costs; or what stopped it, and the step it would have been where that is a fight that could end the
@@ -45,7 +46,7 @@ export class ActSearch {
   private readonly stops = new Map<string, ActStop>();
   private constructor(private readonly campaign: CampaignView, private readonly here: string,
     private readonly def: Objective) {
-    this.ways = new ActWays(campaign, here);
+    this.ways = new ActWays(campaign, here, def);
     this.process = Processes.of(campaign, def);
   }
   static of(campaign: CampaignView, here: string, def: Objective): ActFound {
@@ -60,7 +61,7 @@ export class ActSearch {
     for (let n = 0; plan && n < ActSearch.plans && this.weighed(plan); n++) { plan = this.plan(); }
     const way = plan && ActPrice.least(plan.ways, w => w.reach.price);
     if (!plan || !way) { return { stopped: this.stopped() }; }
-    return (plan.price[0] ? this.manned(way.step.at, plan.price) : undefined) ?? this.going(way, plan.price);
+    return (plan.price[0] ? this.manned(way, plan.price) : undefined) ?? this.going(way, plan.price);
   }
   private weighed({ ways }: Plan): boolean {
     return ways.map(w => this.ways.weighed(w.reach) || (!!w.beyond && this.ways.reckoned(w.beyond))).includes(true);
@@ -69,17 +70,23 @@ export class ActSearch {
     const [opener] = way.reach.opens, step: ActStep = opener ?? way.step;
     const first = ActWays.legs(opener ? this.ways.to(opener.at)! : way.reach)[0]?.to;
     const idle = way.step.act === ActSearch.stood;
-    const stopped: ActStop[] = price[0] ? [...this.stopped(), { kind: 'deadly', at: way.step.at }]
+    const stopped: ActStop[] = price[0] ? [...this.stopped(), this.deadly(way)]
       : idle ? this.stopped() : [];
     return { step, ...first ? { first } : {}, price, ...idle ? { idle } : {}, stopped };
   }
   // A fight that could end the company asks for hands, as a way shut asks for its opener: whoever it knows of who would
   // come for the coin it has, where a way goes to them.
-  private manned(at: string, price: Price): ActFound | undefined {
+  private manned(to: Way, price: Price): ActFound | undefined {
     const hand = Outmatched.hand(this.campaign), reach = hand && this.ways.to(hand.at);
     if (!reach || reach.price[0]) { return undefined; }
     const step: ActStep = { at: hand.at, act: ActSearch.asked, whom: hand.who };
-    return { ...this.going({ step, reach }, price), stopped: [{ kind: 'deadly', at }] };
+    return { ...this.going({ step, reach }, price), stopped: [this.deadly(to)] };
+  }
+  // Where on the way that is, with whom, and how the company knows of them.
+  private deadly({ reach, beyond }: Way): ActStop {
+    const on = [...ActWays.legs(reach).map(l => l.to), ...beyond ? [beyond] : []];
+    const [at, by] = on.map(id => [id, this.ways.feared(id)] as const).find(([, f]) => f) ?? [beyond ?? reach.at];
+    return { kind: 'deadly', at, ...by };
   }
   private static readonly asked = 'hire';
   private stopped(): ActStop[] {

@@ -71,9 +71,10 @@ export class Guarded {
   static dreaded(campaign: CampaignView, place: string): boolean {
     return this.dread(campaign, place).answer();
   }
-  // The same as a question asked beside those of other rooms: a way's, of all it goes through.
-  static dread(campaign: CampaignView, place: string): OpenQuestion {
-    return this.shunned(campaign, Keepers.bands(campaign, place));
+  // The same as a question asked beside those of other rooms: a way's, of all it goes through. of: which bands of them.
+  static dread(campaign: CampaignView, place: string, of?: (band: string) => boolean): OpenQuestion {
+    const bands = Keepers.bands(campaign, place);
+    return this.shunned(campaign, of ? bands.filter(of) : bands);
   }
   // As dreaded, of those there who would fall on the company: not a band that lets it be (tolerates it: the hobs
   // parleyed with at the hold's mouth, whose cavern is the way on to the bell and the captives).
@@ -191,8 +192,9 @@ export class Guarded {
   // Struck at first, or, heard and one that falls on whoever comes in, as it would fall on them (Provocation.comes),
   // which is how the row of the way in is reckoned: the dead at the stair's foot, a fair fight begun by the company and
   // a hard one begun by them, had held the way on, marked a danger, under "still to be explored" (OR-12837).
-  static dreading(campaign: CampaignView, place: string): string | undefined {
-    return this.falling(campaign, place).find(g => this.asks(campaign, g).answer());
+  static dreading(campaign: CampaignView, place: string, of?: (band: string) => boolean):
+    string | undefined {
+    return this.falling(campaign, place).find(g => (!of || of(g)) && this.asks(campaign, g).answer());
   }
   // Whether there is any, as a question asked beside those of other rooms.
   static asking(campaign: CampaignView, place: string): OpenQuestion {
