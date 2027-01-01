@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'bun:test';
+import { BlowMarks } from '../../web/effects/blow-marks';
 import { Blocks } from '../../web/effects/blocks';
 import { EffectPlan } from '../../web/effects/effect-plan';
 import { EffectPlaces } from '../../web/effects/effect-places';
@@ -64,12 +65,16 @@ describe('A bolt of a spell', () => {
     expect(Math.cos(bolt(3).toward!)).toBeCloseTo(-1);
     expect(bolt(0).strong).toBeWithin(0.2, 0.6);
   });
-  it('breaks where it lands, and is gone in under half a second; and nothing of it flashes', () => {
-    const at = (since: number): Effect | undefined =>
-      SpellMarks.burst({ key: 'one', of: 'force', at: [13, 10], up: 0.2, since });
-    expect(at(0.5)).toBeUndefined();
-    const strong = Array.from({ length: 21 }, (_, i) => at(i / 60)!.strong!);
-    for (let i = 1; i < strong.length; i++) { expect(strong[i - 1]! - strong[i]!).toBeWithin(0, 0.1); }
+  // The dust of a blow goes by the same rule as what a bolt breaks into.
+  it('breaks where it lands, and is gone in half a second; and nothing of it flashes', () => {
+    const one = { key: 'one', at: [13, 10] as const, up: 0.2 };
+    for (const at of [(since: number) => SpellMarks.burst({ ...one, of: 'force', since }),
+      (since: number) => BlowMarks.puff({ ...one, way: [1, 0], wide: 0.5, since })]) {
+      expect(at(0.51)).toBeUndefined();
+      const strong = Array.from({ length: 21 }, (_, i) => at(i / 60)!.strong!);
+      for (let i = 1; i < strong.length; i++) { expect(strong[i - 1]! - strong[i]!).toBeWithin(0, 0.1); }
+    }
+    expect(substances.dust!.light).toBeUndefined();
   });
   it('lights whoever is near in its own colour, which the card has room to be told of', () => {
     const light = new FireLight(), [lit] = light.at([13.5, 10], [bolt(3)], 0);

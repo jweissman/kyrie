@@ -135,12 +135,14 @@ describe('the joints as they go', () => {
     for (const n of high[0]!) { expect(n).toBeGreaterThan(40); }
     for (const n of high[1]!) { expect(n).toBeWithin(2, 20); }
   });
-  test('a rat has fewer than two hundred and fifty faces, and is on the floor as it runs, smells about and lies dead', () => {
+  test('a rat has fewer than two hundred and fifty faces, and is on the floor as it runs, smells about, is hurt and lies dead', () => {
     expect(FigureMesh.many(made, RatMesh.parts)).toBeLessThan(250);
     const poses = new Poses(), rat = new RatPoses(poses), how = { of: 'rat', facing: 0, gone: 0, pace: 0 };
-    const all = [0, 0.3, 0.6, 0.9].flatMap(gone => [{ ...how, gone, pace: 1 }, { ...how, gone, lies: 1 }, how]);
+    const all = [0, 0.3, 0.6, 0.9].flatMap(gone => [{ ...how, gone, pace: 1 }, { ...how, gone, lies: 1 }, how,
+      { ...how, gone, hurt: 0.22 }]);
     for (const body of all) {
-      const [row] = rat.pose(body, body.gone), rows = poses.rows.subarray(row * Bones.wide, (row + 1) * Bones.wide);
+      const [one, two, by] = rat.pose(body, body.gone), row = by < 0.5 ? one : two;
+      const rows = poses.rows.subarray(row * Bones.wide, (row + 1) * Bones.wide);
       const high = RatMesh.parts.flatMap(part => [...new Set(mesh.faced(part).flat())])
         .map(n => mesh.told(n)).map(({ at, bones: [one, two = one, by = 0] }) =>
           Bones.moved(rows, one, at)[2] * (1 - by) + Bones.moved(rows, two, at)[2] * by);
