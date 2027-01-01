@@ -40,8 +40,10 @@ export class ArenaTellings {
   }
   private static errands({ kind, pointed }: Pick<ArenaSheet, 'kind' | 'pointed'>): ErrandTold[] {
     return pointed.filter(p => p.what === 'thing').flatMap(p => {
-      const errand = Errands.of(kind, p.kind), [x, y, , tall] = p.at;
-      return errand ? [{ ...errand, thing: p.name, at: [x + 0.85, y + tall / 2 - (p.high ?? 0)] as const }] : [];
+      const errand = Errands.of(kind, p.kind, p.room?.split('/').at(-1)), [x, y, wide, tall] = p.at;
+      return errand ? [{ ...errand, thing: p.name, at: errand.lies
+        ? [x + wide / 2 + errand.lies[0], y + tall / 2 + errand.lies[1]] as const
+        : [x + 0.85, y + tall / 2 - (p.high ?? 0)] as const }] : [];
     });
   }
   private static throne(pointed: readonly Pointed[]): Spawn[] {

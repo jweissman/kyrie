@@ -1730,6 +1730,11 @@ Feature: Dungeons and sites
     Test: has its road gone along under the bridge, and the bridge gone over, round all the court and back
     Test: is three places come to past the first letter, and everywhere in them can be stood and gone to
 
+  Scenario: The king's second letter lies under his hall, opens the road down the hill, and is for the captain over the lower gate
+    Spec: test/kings-letter.test.ts
+    In: the king's letter
+    Test: is followed by one that was never sent, which opens the road down the hill and is left on the captain's table
+
   Scenario: Birds asleep in the forecourt shift for one who walks by, and go up over the arches before one who runs
     Spec: test/arena-birds.test.ts
     In: the birds of an arena
