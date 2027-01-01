@@ -60,7 +60,7 @@ export class HallBeasts {
     const { crouches, snaps, struck, gone, large = 1 } = rat;
     return { of: 'rat', who: large > 1 ? 1 : 0, facing: HallFalls.facing(rat, still), gone,
       pace: HallRats.runs(rat) ? 1 : 0, lies: HallRats.down(rat),
-      ...!still && { hurt: crouches ? 0.5 : HallMarks.hurt(rat) }, 
+      ...!still && { hurt: HallMarks.hurt(rat) },
       ...crouches && { gathers: 1 - crouches / HallRats.crouches },
       ...snaps !== undefined && { bites: snaps / HallRats.snaps },
       ...struck && { from: Math.atan2(-struck.way[1], -struck.way[0]) } };

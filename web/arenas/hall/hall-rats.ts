@@ -108,7 +108,7 @@ export class HallRats {
     if (rat.looses !== undefined && (rat.looses += ms) > HallRats.looses) { delete rat.looses; }
     if (rat.raised) { rat.raised.since += ms; }
     if (rat.smote && (rat.smote.since += ms) > HallRats.smites) { delete rat.smote; }
-    if (rat.kind !== 'rat' && you && !HallRats.runs(rat)) {
+    if (you && !HallRats.runs(rat)) {
       HallRats.turns(rat, [you[0] - rat.at[0], you[1] - rat.at[1]], ms);
     }
   }

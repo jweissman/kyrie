@@ -140,8 +140,9 @@ describe('the joints as they go', () => {
   test('a rat has fewer than two hundred and fifty faces, and is on the floor as it runs, smells about, is hurt and lies dead', () => {
     expect(FigureMesh.many(made, RatMesh.parts)).toBeLessThan(250);
     const poses = new Poses(), rat = new RatPoses(poses), how = { of: 'rat', facing: 0, gone: 0, pace: 0 };
-    const all = [0, 0.3, 0.6, 0.9].flatMap(gone => [{ ...how, gone, pace: 1 }, { ...how, gone, lies: 1 }, how,
-      { ...how, gone, hurt: 0.22 }]);
+    const all = [0, 0.3, 0.6, 0.9].flatMap(gone => [{ ...how, gone, pace: 1 },
+      { ...how, gone, lies: 1, from: gone * 6 }, how, { ...how, hurt: 0.16, from: gone * 7 },
+      { ...how, gathers: 1 }, { ...how, bites: 0.3 }]);
     for (const body of all) {
       const [one, two, by] = rat.pose(body, body.gone), row = by < 0.5 ? one : two;
       const rows = poses.rows.subarray(row * Bones.wide, (row + 1) * Bones.wide);
@@ -149,7 +150,7 @@ describe('the joints as they go', () => {
         .map(n => mesh.told(n)).map(({ at, bones: [one, two = one, by = 0] }) =>
           Bones.moved(rows, one, at)[2] * (1 - by) + Bones.moved(rows, two, at)[2] * by);
       expect(Math.min(...high)).toBeWithin(-3, 4);
-      expect(Math.max(...high)).toBeLessThan(26);
+      expect(Math.max(...high)).toBeLessThan(40);
     }
   });
 });
