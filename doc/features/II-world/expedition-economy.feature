@@ -939,3 +939,8 @@ Feature: Preparation, light, supplies, wounds and retreat in how exploring goes
       the deep's fights, and armour at 70 to 100 a seventh; one slice is proposed there
     Status: open (30 Dec)
     When: M22-beta, Game
+
+  Scenario: tells a prince what was paid or got, and never what is left of a purse that is not counted
+    Spec: test/features/world/the-purse-by-standing.pin.test.ts
+    In: World › The purse by standing
+    Test: tells a prince what was paid or got, and never what is left of a purse that is not counted
