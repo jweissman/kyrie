@@ -83,7 +83,7 @@ const cases: Case[] = [
       'Pay the cask-haulers with Alfie’s bucket',
       'Keep Captain Hedd off the Mary’s water casks']],
   ['what-tessary-owes', 'what-tessary-owes', 'tessary', 'cistern', 'causeway_end', 'holding(actor, tide_table)',
-    '85baef57e4c5a18d', [
+    '7078585e763f8118', [
       'Search the rush-filled hollow in the causeway stone',
       'Offer the old coin as surety for the causeway',
       'Show the company’s place on the Ash board',
@@ -99,7 +99,7 @@ const cases: Case[] = [
       'Set Tamsin’s sack down as the orchard tithe',
       'Keep Warden Venn from closing the windfall road']],
   ['winter-in-carth', 'a-winter-in-carth', 'gaunt', 'deadfall', 'cross_road', 'following(hern, actor)',
-    '92afe923c7455b25', [
+    '5f27ac7aa3625104', [
       'Search the yew roots below the white thread',
       'Offer the worn coin as the penitent’s old due',
       'Show the company’s place on the Ash board',
@@ -253,6 +253,9 @@ async function digest(c: Case): Promise<string> {
 // the commit before: skerrow's, the-dorothea's and the-long-man's moved by their lost fight's blows alone, Dori's Heat
 // Drain and venomous bite and Tam's second wind now kept for the player to call, as the page has kept them; each fight
 // lost as before.
+// Re-pinned 1 January (OR-14238, a band whose place gives it no sign gives its own), compared path by path against the
+// commit before: what-tessary-owes' and winter-in-carth's moved by one line alone, told at each page of the room beside
+// the folk who bar the road: "Someone is in …, and has stopped to listen."; every row, blow and outcome as before.
 describe('the Ash\'s count, staged in thirteen ways in, plays as it did', () => {
   for (const c of cases) {
     it(`${c[0]}: every way through its count, as the player has it, as before`, async () => {
