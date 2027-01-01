@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'bun:test';
-import { Sockets } from '../src/campaign/sockets';
+import { Sockets } from '../src/sockets';
 import { CombatProjection } from '../src/combat-projection';
 import { CreatureStore } from '../src/creature-store';
 import { ItemCatalog } from '../src/item-catalog';

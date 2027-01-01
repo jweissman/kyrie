@@ -47,12 +47,12 @@ export class PackTelling {
   constructor(readonly pack: HallPack) {}
   // What it asked done, by the game's own acts: why not, where it could not be.
   does(asked: PackAsked): string | undefined {
-    const { pack } = this, id = 'doffs' in asked ? asked.doffs : asked.wears, spell = id.startsWith(PackSpells.spell);
+    const { pack } = this, id = 'doffs' in asked ? asked.doffs : asked.wears, spell = PackSpells.of(pack, id);
     if (spell || this.charm(id)) {
       const cell = 'doffs' in asked ? undefined : asked.at ?? this.told.things[id]?.first;
       if (!cell && 'wears' in asked) { return this.told.things[id]?.not; }
       const at = cell === undefined ? undefined : Number(cell.slice(-1));
-      return spell ? pack.stands(id.slice(PackSpells.spell.length), at) : pack.sets(id, at);
+      return spell ? pack.stands(spell, at) : pack.sets(id, at);
     }
     if ('doffs' in asked) { pack.doffs(id); return undefined; }
     return pack.wears(id, asked.off);

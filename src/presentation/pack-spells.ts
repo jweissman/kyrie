@@ -15,6 +15,8 @@ type Goes = Pick<PackThing, 'at' | 'first' | 'not'>;
 export class PackSpells {
   constructor(private readonly pack: HallPack, private readonly many: number) {}
   static readonly spell = 'spell:';
+  // The spell that a thing of the page is, if it is one.
+  static of({ known }: HallPack, id: string): string | undefined { return known.find(k => this.spell + k === id); }
   // No spell has a picture of its own: what is drawn already that is the likest to each (a flame, a ball of fire).
   private static readonly pictures: Readonly<Record<string, string>> = { burning_hands: 'paintings/gear/torch.webp',
     flaming_sphere: 'paintings/gems/fire_opal.webp' };

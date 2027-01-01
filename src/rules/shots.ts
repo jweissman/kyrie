@@ -86,15 +86,9 @@ export class Shots {
     return [...fighters.slice(at + 1), ...fighters.slice(0, Math.max(0, at))]
       .filter(f => f.hp > 0 && foes.has(f) && Targeting.reaches(actor, f));
   }
-  private static readonly halves = new WeakMap<Effect, Effect>();
   private static half(effect: Effect): Effect {
     if (effect.kind !== 'damage' && effect.kind !== 'drain') { return effect; }
-    let half = this.halves.get(effect);
-    if (!half) {
-      half = { ...effect, amount: Amounts.of(`floor((${Amounts.text(effect.amount)}) / 2)`) };
-      this.halves.set(effect, half);
-    }
-    return half;
+    return { ...effect, amount: { kind: 'deem', expression: `floor((${Amounts.text(effect.amount)}) / 2)` } };
   }
   private static readonly thrown = { kind: 'shift', destination: 'rear', target: 'creature', group: { limit: 1 } } as const;
   private static throws(actor: Fighter, target: Fighter, context: EffectContext): void {

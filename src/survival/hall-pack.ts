@@ -1,5 +1,4 @@
 import { Items } from '../campaign/items';
-import { Sockets } from '../campaign/sockets';
 import { CombatProjection } from '../combat-projection';
 import { Content } from '../content';
 import type { Creature, ItemInstance } from '../creature';
@@ -13,6 +12,7 @@ import { Burden } from '../rules/burden';
 import { Fighting } from '../rules/fighting';
 import { Pace } from '../rules/pace';
 import type { Socket } from '../rules/shots';
+import { Sockets } from '../sockets';
 import { HallCast } from './hall-cast';
 import { HallNames } from './hall-names';
 

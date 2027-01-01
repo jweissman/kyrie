@@ -1,8 +1,8 @@
-import { Content } from '../content';
-import type { Creature } from '../creature';
-import type { CreatureStore } from '../creature-store';
-import { Shots, type Socket } from '../rules/shots';
-import { Spellcasting } from '../rules/spellcasting';
+import { Content } from './content';
+import type { Creature } from './creature';
+import type { CreatureStore } from './creature-store';
+import { Shots, type Socket } from './rules/shots';
+import { Spellcasting } from './rules/spellcasting';
 
 // The places a creature's spells stand in, and the charm in the socket of each (DR-710, OR-14297): what is put there
 // and taken out, as Items has what is worn. What may not be is thrown, in words, and then nothing has changed.
