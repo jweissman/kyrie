@@ -6434,3 +6434,24 @@ rather than just add juice to random things"; "simple 3-space models for most be
 Trade-off: a rule draws many things passably before it draws one finely. The refining is by what is met most.
 
 [The ask](architecture/mission-22/beta/asks/2027-01-01-a-grammar-of-effects-and-beasts-in-the-round.md). Adds to: DR-692, DR-697. Rows: OR-14319, OR-14320.
+
+### DR-715 · The city is a theme of the one grid, built upward in levels, and the large grid makes its wards · 2027-01-01 · active
+The owner, 1 January, of the free-form city: "I was expecting a city theme for the existing grid"; "we need to iterate/evolve/improve the single
+engine"; "very clear architectural structure of multiple overlapping z-levels of bridges and overpasses, rectilinear grid space but occupying volume
+vertically". The lead's calls now, which can be taken back:
+
+- **One engine.** A city's ward is a building's record like any other, walked by the same walker and drawn by the same hand as the hall. The
+  free-form city's own drawing program does not land.
+- **What it found is kept,** and goes into the theme: its roofs, timbered fronts, lamps, quays, water, spires and lit windows by night.
+- **A ward is rectilinear and stands in levels:** water, quay, street, raised walk, high bridge, roof. Ways cross over one another and each is
+  walked. Whatever is overhead is held up by something, and every level is reached on foot from every other.
+- **All the levels are seen.** What is below is smaller, dimmer and deeper in fog, and shifts as one walks; what is above thins for whoever
+  goes in beneath it.
+- **The large grid makes the neighbourhoods.** Each of its cells has plain properties (what it is for, wealth, height, water, age), read from its
+  place and its neighbours, and the ward's blocks, levels and air follow from them. Two cells that meet agree on their shared edge first.
+- **The table is the same page seen from far off:** the large grid, its cells and their properties, zoomed down into a street.
+
+Trade-off: streets that wind with the land are given up for levels that are plainly read.
+
+[The ask](architecture/mission-22/beta/asks/2027-01-01-a-city-on-the-grid.md). Adds to: DR-685, DR-703. Changes DR-713: its city plan and its table;
+the open gate, the gatehouse and the air stand. Rows: OR-14312 to OR-14316, OR-14321.

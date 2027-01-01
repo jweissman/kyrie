@@ -1493,9 +1493,19 @@ Feature: Dungeons and sites
   Scenario: A city is planned from a key, and its quarters differ in their grain
     Wanted: "dense and rich cities with rivers and bridges, meaningfully different quarters" | the owner, 1 January
       (asks/2027-01-01-out-through-the-gate.md; DR-713)
-    How: plain values: river, bridges, walls, gates, streets, squares, quarters, plots, and buildings with their heights and roofs, each
-      naming the pattern that made it. Acceptance: of two cities from two keys neither is the other's copy; every door is reached from
-      every gate; six quarters or more, and somebody shown a piece of each with no names tells them apart and says what is done there
+    How: a large grid of wards (DR-715): each cell's use, wealth, height, water and age are read from its place and its neighbours, and its
+      blocks and levels follow; two cells agree on their shared edge first. Acceptance: of two cities from two keys neither is the
+      other's copy; every door is reached from every gate; somebody shown a piece of each of six wards with no names tells them apart
+    Status: open (1 Jan)
+    When: M22-beta, World
+
+  @OR-14321 @P1 @requirement
+  Scenario: A ward stands in levels, whose ways cross over one another and are all walked
+    Wanted: "very clear architectural structure of multiple overlapping z-levels of bridges and overpasses" | the owner, 1 January
+      (asks/2027-01-01-a-city-on-the-grid.md; DR-715)
+    How: water, quay, street, raised walk, high bridge and roof, in the grid's own record of a building. Acceptance: each level is reached
+      on foot from each other with no page between; from a high bridge three levels under it are seen, each deeper in the fog and
+      shifting as one walks; what is overhead is held up by something, and thins for whoever goes beneath it
     Status: open (1 Jan)
     When: M22-beta, World
 
@@ -1503,9 +1513,9 @@ Feature: Dungeons and sites
   Scenario: Buildings stand up: walls, storeys, roofs, towers and spires, from the street and from far over it
     Wanted: "castles with tall walls and spires" | the owner, 1 January
       (asks/2027-01-01-out-through-the-gate.md; DR-713)
-    How: drawn on the card from the plan's heights, in the hall's own way of seeing, with their shadows; a roof thins for whoever goes in under
-      it. Acceptance: the castle has its outside, made from the plan of its wings; the palace's quarter with five hundred buildings is
-      drawn at sixty frames a second on the owner's kind of card, from the whole down to one door with no jump
+    How: a theme of the one grid (DR-715), in the hall's own way of seeing, with their shadows; a roof thins for whoever goes in under it.
+      Acceptance: the castle has its outside, made from the plan of its wings; the palace's ward is drawn at sixty frames a second
+      on the owner's kind of card, from the whole down to one door with no jump
     Status: open (1 Jan)
     When: M22-beta, World
 
