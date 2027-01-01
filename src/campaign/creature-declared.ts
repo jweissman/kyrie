@@ -1,5 +1,5 @@
 import { Content } from '../content';
-import { SpellModes } from '../rules/spell-modes';
+import { SpellModes } from './creature-rules';
 import type { ArenaAbility, Module } from 'kyr-lang';
 import { DeclaredJoined } from './declared-joined';
 

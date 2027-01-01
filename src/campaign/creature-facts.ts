@@ -1,4 +1,4 @@
-import type { CreatureStore } from '../creature-store';
+import type { CreatureStore } from './creature-rules';
 import type { CampaignActor } from './definition';
 import { World, type Change } from 'kyr-lang';
 import { CreatureDeclared } from './creature-declared';

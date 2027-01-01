@@ -1644,7 +1644,7 @@
     "test/small/arena-spared.test.ts": 6,
     "test/small/light-net.test.ts": 24,
     "test/small/hall-making.test.ts": 13,
-    "test/small/creature-sources.test.ts": 259,
-    "test/small/creatures-mended.test.ts": 672
+    "test/small/creature-sources.test.ts": 498,
+    "test/small/creatures-mended.test.ts": 897
   }
 }

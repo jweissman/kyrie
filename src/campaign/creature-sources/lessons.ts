@@ -1,4 +1,4 @@
-import { Advancement } from '../../rules/advancement';
+import { Advancement } from '../creature-rules';
 import type { Band, BandSource } from './source';
 import { Written } from './written';
 import type { Change } from 'kyr-lang';

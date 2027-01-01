@@ -1,6 +1,4 @@
-import { Advancement } from '../../rules/advancement';
-import type { Creature } from '../../creature';
-import type { ItemCatalog } from '../../item-catalog';
+import { Advancement, type Creature, type ItemCatalog } from '../creature-rules';
 import type { Band, BandSource } from './source';
 import { Written } from './written';
 import type { Change } from 'kyr-lang';

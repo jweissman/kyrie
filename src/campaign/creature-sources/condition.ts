@@ -1,5 +1,4 @@
-import { LevelDrain } from '../../rules/level-drain';
-import { Conditions as ConditionSense } from '../../ports/conditions';
+import { ConditionSense, LevelDrain } from '../creature-rules';
 import type { Body } from './body';
 import type { BodySource } from './source';
 import { Written } from './written';

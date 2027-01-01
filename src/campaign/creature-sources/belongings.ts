@@ -1,4 +1,4 @@
-import { Creation } from '../../rules/creation';
+import { Creation } from '../creature-rules';
 import type { Body } from './body';
 import type { BodySource } from './source';
 import { Written } from './written';

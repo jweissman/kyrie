@@ -1,5 +1,4 @@
-import { Advancement } from '../../rules/advancement';
-import { SpellModes } from '../../rules/spell-modes';
+import { Advancement, SpellModes } from '../creature-rules';
 import type { Body } from './body';
 import type { BodySource } from './source';
 import { Written } from './written';

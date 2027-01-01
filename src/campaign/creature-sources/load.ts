@@ -1,4 +1,4 @@
-import { Burden } from '../../rules/burden';
+import { Burden } from '../creature-rules';
 import type { Body } from './body';
 import type { BodySource } from './source';
 import { Written } from './written';
