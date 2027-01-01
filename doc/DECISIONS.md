@@ -6387,3 +6387,28 @@ level and possibly improved by certain items". The lead's calls, which can be ta
 
 [The ask](architecture/mission-22/beta/asks/2027-01-01-one-in-a-hundred-and-spells-plugged-together.md). Adds to: DR-699, DR-709, DR-710. Rows: OR-14301
 to OR-14303, and OR-14305.
+
+### DR-713 · The castle stands in its city, seen from outside and from above, and the messenger goes out into it · 2027-01-01 · active
+The owner, 1 January, after a messenger's round that ended at a barred gate: "The point was to send you out into the world, really just to open up
+the system entirely"; "We should shoot for 'astonishing'". The lead had read the game of letters as an errand indoors, and read it wrongly.
+The lead's calls now, which can be taken back:
+
+- **The gate stands open.** The king's first letter is for somebody in the city. Nothing is barred that is drawn, and where the drawing ends
+  the country goes on in fog, and no door says so. This replaces the barred door of DR-689.
+- **A building is its outside first.** Walls, storeys, roofs, towers and spires have their heights, and are seen standing from the street and
+  from far over it; a roof thins as somebody goes in beneath it, as the tree's crown does. The castle that is drawn already is given its
+  outside from its own plan.
+- **The city is a plan of plain values,** made from a key: its river and bridges, walls and gates, streets and squares, quarters, plots and
+  buildings. Each thing in it names the pattern that made it. What draws it makes up nothing, and the same plan can be drawn otherwise.
+- **A quarter differs in its grain,** and not by a colour or a sign: how wide its streets are, how its plots are cut, how high and of what its
+  houses are, how it is roofed, what smokes and what grows there. The palace's quarter comes first.
+- **The gatehouse is a great work out of doors:** two towers and a bridge between them over the road, a wall walked on both ways from it, a
+  ditch or the river before it, and the city seen from its top.
+- **There is a table to see the city on.** The whole of it, zoomed smoothly down to one street and walked in at a press. What the plan is made
+  of is shown and hidden a layer at a time; whatever is pointed at says which pattern made it, and from what; another key makes another city.
+- **The air belongs to the place:** smoke from hearths and forges, ash by the forges, fog on the river, leaves in the gardens.
+
+Trade-off: the whole is drawn before anybody lives in it. What the city's people want and do is the world's, and comes after (DR-685).
+
+[The ask](architecture/mission-22/beta/asks/2027-01-01-out-through-the-gate.md). Adds to: DR-685, DR-686. Replaces the end of DR-689. Rows: OR-14312 to
+OR-14316, OR-14118, OR-14146.

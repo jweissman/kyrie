@@ -43,3 +43,5 @@ export { StructureWalked, type WalkedStructure } from './structure-walked';
 export { StoreysStand } from './storeys-stand';
 export type { Structure, StructureCut, StructureFixture, StructureLaid, StructureLand, StructureMark, StructureRoom,
   StructureSpan, StructureTheme, StructureThing, StructureFinish, StructureUse, StructureWay } from './structure-types';
+export type { City, CityBridge, CityBuilding, CityGround, CityGrown, CityMass, CityOpen, CityQuarter, CityRoof,
+  CityStood, CityStuff, CityThing, CityWall, CityWater, CityWay, Line, MadeBy } from './city/city-types';
