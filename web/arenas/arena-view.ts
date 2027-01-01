@@ -7,6 +7,7 @@ import { ArenaOver } from './arena-over';
 import type { ArenaPainter, Frame } from './arena-painter';
 import { ArenaPainters } from './arena-painters';
 import type { ArenaPlay } from './arena-play';
+import { ArenaRests } from './arena-rests';
 import { ArenaStanding } from './arena-standing';
 import { ArenaTiles } from './arena-tiles';
 
@@ -29,6 +30,7 @@ export class ArenaView {
   // The sizes its picture is kept at.
   private units: readonly number[] = [Infinity];
   private frame = 0;
+  private readonly rests = new ArenaRests();
   private last = 0;
   // How many times its own size the picture is drawn at the nearest, and does not yet look soft.
   private static readonly enlarged = 1.6;
@@ -104,6 +106,7 @@ export class ArenaView {
     const { shown, lens } = this, ms = Math.min(50, this.last ? now - this.last : 16);
     this.frame = 0;
     if (!shown) { return; }
+    if (this.rests.due(now, performance.now() - now)) { this.wake(); return; }
     this.frames.drawn(now, this.last && now - this.last, this.drawing.bind(this));
     const { play } = shown.standing, lives = play.moving;
     if (lives) { play.on(ms); }
@@ -116,6 +119,7 @@ export class ArenaView {
     // Once they stand and the view has come to them, it is the hand's again.
     if (lens.follow && !acting && !moved) { lens.follow = undefined; }
     this.last = more || moved || lives || lens.moving || lens.follow ? now : 0;
+    this.rests.done(performance.now() - now, !!this.last);
     if (this.last) { this.wake(); }
   }
   private drawing(): string {
