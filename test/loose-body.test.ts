@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'bun:test';
-import { HallThrown } from '../src/survival/hall-thrown';
+import { HallFlown } from '../src/survival/hall-flown';
 import { BeastMade } from '../web/arenas/beasts/beast-made';
 import { Beasts } from '../web/arenas/beasts/beasts';
 import { Rig } from '../web/arenas/beasts/rig';
@@ -13,7 +13,7 @@ const poses = new Poses(), rat = new RatPoses(poses), goblin = BeastMade.into(ne
 const ran = poses.row(rat.pose({ of: 'rat', facing: 0, gone: 0.3, pace: 1 }, 0)[0]);
 // One thrown three squares to the east, and seen each so many milliseconds: a row of its bones for each time.
 const thrown = (joints: Jointed, row: Float32Array, each: number, id = 3): Float32Array[] => {
-  const far = 3, lasts = HallThrown.lasts(far) * 1000, high = HallThrown.high(far), out: Float32Array[] = [];
+  const far = 3, lasts = HallFlown.lasts(far) * 1000, high = HallFlown.high(far), out: Float32Array[] = [];
   const now = (since: number): Thrown => {
     const s = Math.min(1, since / lasts);
     return { id, since, way: [1, 0], far, lasts, on: [far * s, 0], up: high * 4 * s * (1 - s), high };
