@@ -1947,6 +1947,11 @@ Feature: Dungeons and sites
     In: furnishing a room
     Test: keeps a reading table among the shelves with the chairs facing its edges
 
+  Scenario: A loaded cart has a way between the awnings of the market
+    Spec: test/city-ward.test.ts
+    In: two wards side by side
+    Test: keeps a clear lane between the awnings and a seat at each side of the fountain
+
   Scenario: A market, a household, a sanctuary and a court are known by their furnishings
     Spec: test/stately-home.test.ts
     In: fittings in their rooms

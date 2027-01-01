@@ -46,10 +46,13 @@ export class MarketBasin {
     site.stair('market_stair', 1, [50, 33, 3, 5], 1);
     site.stair('west_stair', 2, [16, 18, 2, 5], 1).stair('east_stair', 2, [46, 18, 2, 5], 1);
     site.mark(2, [20, 18, 24, 7], { lies: 'slabs' }).mark(1, [20, 25, 24, 6], { lies: 'slabs' });
-    for (const x of [21, 26, 35, 40]) { this.stall(site, [x, 20, 3, 2], 2); }
+    // The merchants face the basin. Leave the middle of the terrace clear between the two flights.
+    site.thing('silkstall', 2, [21, 20, 3, 2]).thing('spicestall', 2, [40, 20, 3, 2]);
+    site.thing('counter', 2, [26, 21, 2, 1]).thing('balance', 2, [36, 21, 2, 1]);
+    site.thing('foldingbench', 2, [30, 17, 2, 1]);
     for (const x of [22, 30, 38]) { site.thing('handcart', 1, [x, 26]); }
-    for (const x of [3, 14, 31, 50, 60]) { site.thing('brazier', 2, [x, 17]); }
-    for (const x of [18, 32, 45]) { site.thing('brazier', 1, [x, 30]); }
+    for (const x of [14, 50]) { site.thing('brazier', 2, [x, 17]); }
+    for (const x of [18, 45]) { site.thing('brazier', 1, [x, 30]); }
   }
   // What is tall is all behind the highest of them: under a castle's wall where there is one, or else against the next
   // ward's.
@@ -68,17 +71,18 @@ export class MarketBasin {
     }
     site.mass([19, 18, 1, 7], [0, 2]).mass([44, 18, 1, 7], [0, 2]);
   }
-  private static stall(site: WardSite, rect: Rect, level: number): void {
-    site.mass(rect, [level, level + 0.5], { roof: 'hip', stuff: 'timber', cover: 'tile' });
-  }
   private static south(site: WardSite): void {
-    for (const y of [50, 55, 60]) { for (const x of [17, 23]) { this.stall(site, [x, y, 3, 2], 0); } }
+    // A lane of three squares between the facing counters. The cart comes in from the north.
+    for (const [y, west, east] of [[50, 'fruitstall', 'spicestall'], [55, 'silkstall', 'fruitstall'],
+      [60, 'spicestall', 'silkstall']] as const) {
+      site.thing(west, 0, [18, y, 2, 3], 0).thing(east, 0, [23, y, 2, 3], 2);
+    }
     Houses.row(site, [55, 31, 9, 9], { to: 1, front: 1, flat: true });
     Houses.row(site, [38, 48, 12, 16], { to: 1, front: 3 });
     Houses.row(site, [55, 46, 9, 18], { to: 1, front: 2 });
     Houses.row(site, [0, 46, 10, 18], { to: 1, front: 0 });
     if (!site.over(0, 0)) { Houses.row(site, [55, 40, 9, 6], { to: 1, front: 2, flat: true }); }
-    for (const x of [3, 18, 27, 38, 47]) { site.thing('brazier', 0, [x, 45]); }
+    for (const x of [18, 47]) { site.thing('brazier', 0, [x, 45]); }
     site.thing('sacks', 0, [48, 32]).thing('handcart', 0, [51, 41]).thing('handcart', 0, [20, 47]);
   }
 }

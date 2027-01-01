@@ -2,11 +2,37 @@
 
 1 January 2027 · [DR-687](../DECISIONS.md#dr-687--the-tools-on-a-plan-tell-the-work-of-the-room--2026-12-31--active)
 
+## A second walk through the four places
+
+The market and gatehouse now have twelve kinds of fitting. The eight awnings face a common lane or the
+basin. The high street keeps its lights at the stairs. A counting board and a balance stand between the two
+upper stalls, and the seats at the fountain stand on grass, leaving the paving free. Braziers account for
+13 of 37 fittings. The ten roofed blocks that preceded the stalls counted as architecture.
+
+Each cell gives **distinct fixture kinds / placements**. The same four samples appear in both tables.
+
+| Place | Functional | Comfort | Mechanical | Decoration | Total |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Stately home | 13 / 66 | 11 / 37 | 3 / 3 | 5 / 44 | 150 |
+| Four temples | 16 / 74 | 7 / 12 | 3 / 3 | 19 / 379 | 468 |
+| Palace | 5 / 29 | 6 / 36 | 1 / 1 | 7 / 132 | 198 |
+| City quarter | 6 / 23 | 2 / 3 | 2 / 6 | 2 / 5 | 37 |
+
+- In the house the kneading board moves beside the hearth. Crockery and bread stand on opposite
+  sides of the kitchen. The stillroom has phials between the herbs and the still, and a table for cutting roots.
+- A lectern and a reliquary flank the ice altar, with a kneeler on each side of the approach.
+  In the tide temple, follow the causeway down from the island of names to find a dry bed and a washstand.
+  The grove keeps its clearings.
+- In the palace, folding screens frame the throne. The game has its own end of the library and a seat
+  on either side. The north-west garden tells the hour. The other three keep their fountains.
+
+## The first review
+
 **Start in the market.** A handcart is the only sign of a mechanism in the whole comparison.
 Twenty of the market and gatehouse pair's 31 fittings are braziers. A balance on a merchant's counter,
 a cloth stall and somewhere to sit would make a trading street legible without a label.
 
-## A count at the time of the review
+### A count at the time of the review
 
 Each cell gives **distinct fixture kinds / placements**. The grounds count, including trees, rock and pillars.
 A rank of twelve benches gives one kind and twelve placements. Several uses are possible for many objects.
@@ -27,7 +53,7 @@ in the generated room book, including the millstone, bellows and alembic. Changi
 would leave the authored rooms below untouched. Trade benches, panels, settings, patterns, wall treatments
 and component drawings can all be chosen in the inventory. They stay outside the denominator above.
 
-## First passes, in order
+### First passes, in order
 
 1. **City quarter.** Build a small family of open stalls with visible counter legs, a balance with two pans,
    and awnings held up by the stall posts. Use existing sacks and handcarts at the back and put a bench by the
@@ -54,9 +80,8 @@ The [authoring guide](../dev/authoring.md#choosing-a-map-prop) describes the vis
   directory at review time, namely `forge`, `grove`, `nave` and `tide`. Their combined diversity spans four
   different layouts. The sample excludes procedurally furnished abbeys.
 - The palace is the reference in `packages/kyr-cartographer/test/structures/palace.json`.
-- The city sample is pinned to commit `8f9bf6335e` on the separate city branch. To refresh it, follow
-  `test/city-ward.test.ts` there. Use `CityWards.city(places.city, city).record('two', at, [2, 1])`
-  for `city 180` at [17, 11], `city 89` at [15, 6] and `city 156` at [18, 13]. Count each fixture by kind.
-  The three pairs gave identical totals, so `scripts/props/places.ts` keeps one pair. Other wards may differ.
+- The first city sample came from `8f9bf6335e`. The picker now calls the city builder at [17, 11]
+  in `city 180` for the same pair. The other two pairs in `test/city-ward.test.ts` have the same layout.
+  Other wards may differ.
 - The records count explicit fixtures. Scenery in the architecture, light from windows, cloth on walls,
   tabletop details and objects placed during play are separate. No frequency of player encounters is inferred.

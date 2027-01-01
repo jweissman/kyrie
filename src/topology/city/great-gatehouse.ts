@@ -28,6 +28,7 @@ export class GreatGatehouse {
       site.mark(0, at, { lies: 'grass' }).thing('flowers', 0, [at[0] + 5, at[1] + 2, 2, 2]);
     }
     site.thing('fountain', 0, [31, 54, 2, 2]);
+    for (const x of [27, 35]) { site.thing('bench', 0, [x, 53, 2, 1]); }
   }
   // A storey up, before the wall.
   private static terraces(site: WardSite): void {

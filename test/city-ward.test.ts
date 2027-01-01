@@ -48,6 +48,25 @@ describe('two wards side by side', () => {
         .toEqual([city, [], [], [], []]);
     }
   });
+  it('keeps a clear lane between the awnings and a seat at each side of the fountain', () => {
+    const city = CityWards.city(places.city as unknown as PlaceBook, 'city 180');
+    const record = city.record('two', [17, 11], [2, 1]);
+    const kinds = record.fixtures.map(f => f.kind);
+    expect(kinds.filter(k => k.endsWith('stall'))).toHaveLength(8);
+    expect(kinds).toContain('balance');
+    expect(kinds).toContain('counter');
+    const [fx, fy] = record.fixtures.find(f => f.kind === 'fountain')!.at;
+    const seats = record.fixtures.filter(f => f.kind === 'bench').map(f => f.at);
+    expect(seats).toEqual([[fx - 4, fy - 1, 2, 1], [fx + 4, fy - 1, 2, 1]]);
+    const plan = StructurePlan.of(record, { floor: 0 });
+    const { step, wide, fine } = PlanStops.of(plan);
+    const stall = plan.fixtures.find(f => f.kind === 'fruitstall' && f.facing === 0)!;
+    const [x, y] = stall.at;
+    for (let row = 0; row < 13; row++) {
+      const left = ((y + row + 0.5) * wide + x + 2.5) * fine;
+      expect(step.slice(left, left + 2 * fine + 1).some(Boolean)).toBe(false);
+    }
+  });
   const made = new CanalAndCastle(places.city as unknown as PlaceBook);
   const floors = CanalAndCastle.kinds.map(kind => made.laid('one', kind));
   it('are gone between on foot on two floors, with nothing between them', () => {

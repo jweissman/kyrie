@@ -1,15 +1,13 @@
-import type { StructureFixture } from 'kyr-cartographer';
+import type { PlaceBook, StructureFixture } from 'kyr-cartographer';
 import { readFileSync } from 'node:fs';
+import places from '../../data/generation/places.json';
+import { CityWards } from '../../src/topology/city/city-wards';
 import { subjects, type Use } from './tags';
 import type { Item } from './inventory';
 
 interface Cell { copies: number; kinds: Record<string, number> }
 interface Sample { name: string; source: string; cells: Record<Use, Cell> }
 type Tally = Record<string, number>;
-
-// The city builder lives on a separate line of work. The three pairs used in city-ward.test.ts
-// each gave the same tally. Keep one observation, so repeated seeds do not multiply a market.
-const wards = { handcart: 5, brazier: 20, sacks: 1, flowers: 4, fountain: 1 };
 
 export class Places {
   static readonly uses = Object.keys(subjects) as Use[];
@@ -19,8 +17,16 @@ export class Places {
       this.count('Stately home', 'Manor', this.read(['manor']), base),
       this.count('Temples', 'Forge, grove, nave and tide', this.read(['forge', 'grove', 'nave', 'tide']), base),
       this.count('Palace', 'Cartographer reference layout', this.read(['palace'], true), base),
-      this.count('City quarter', 'Market and gatehouse · 8f9bf6335e', wards, base),
+      this.count('City quarter', 'Market and gatehouse · city 180', this.market(), base),
     ];
+  }
+  private static market(): Tally {
+    const city = CityWards.city(places.city as unknown as PlaceBook, 'city 180');
+    return this.tally(city.record('two', [17, 11], [2, 1]).fixtures);
+  }
+  private static tally(fixtures: readonly StructureFixture[], counts: Tally = {}): Tally {
+    for (const { kind } of fixtures) { counts[kind] = (counts[kind] ?? 0) + 1; }
+    return counts;
   }
   private static read(ids: string[], reference = false): Tally {
     const root = reference ? 'packages/kyr-cartographer/test/structures' : 'data/structures';
@@ -28,7 +34,7 @@ export class Places {
     for (const id of ids) {
       const url = new URL(`../../${root}/${id}.json`, import.meta.url);
       const { fixtures } = JSON.parse(readFileSync(url, 'utf8')) as { fixtures: StructureFixture[] };
-      for (const { kind } of fixtures) { counts[kind] = (counts[kind] ?? 0) + 1; }
+      this.tally(fixtures, counts);
     }
     return counts;
   }
