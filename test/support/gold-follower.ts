@@ -97,11 +97,12 @@ export class GoldFollower {
     return waits && place ? this.flat(place.rows).find(r => r.id === place.lit && r.command) : undefined;
   }
   // No fight is gold (AimAnswer.grave). Where the page says that the one here stands in the aim's way or warns the
-  // company off, and the fight is one it is told it wins, it is the player's to take, and a walk (walk) takes it.
+  // company off, and the fight is one it is told it likely wins, a hard one too (LedFight leads into it, and its words
+  // say so of one alone since OR-14025), it is the player's to take, and a walk (walk) takes it.
   static fight(f: Frame): Choice | undefined {
     const at = f.leaf.glance?.continuance;
     return at?.kind !== 'frontier' ? undefined : this.rows(f).find(x => x.row.command?.startsWith('attack(')
-      && /^(easily won|should be won)/.test(x.row.note ?? ''))?.row;
+      && /^(easily won|should be won|a hard fight)/.test(x.row.note ?? ''))?.row;
   }
   private static drawn(f: Frame): string {
     return this.rows(f).map(x => `${x.row.label}${x.tone ? ` (${x.tone})` : ''}`).join(' | ');
