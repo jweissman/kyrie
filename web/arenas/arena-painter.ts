@@ -53,9 +53,10 @@ export interface ArenaPainter {
   readonly bitmaps?: boolean;
   // Whether it outlines what is pointed at itself, and needs no other canvas for it (ArenaOutline).
   readonly outlines?: boolean;
-  // Whatever it must make before it can draw an arena on a canvas so large is made, a little at a time; wait: until the
-  // page has had its turn. One that has this is kept while it is put off.
-  ahead?(what: Pick<Frame, 'arena' | 'canvas'>, wait: () => Promise<unknown>): Promise<void>;
+  // Whatever it must make before it can draw an arena on a canvas so large is made, a little at a time. wait: until the
+  // page has had its turn. idle: whether nobody waits for it yet; else only what it cannot draw without is made, and
+  // the rest as it draws. One that has this is kept while it is put off.
+  ahead?(what: Pick<Frame, 'arena' | 'canvas'>, wait: () => Promise<unknown>, idle: () => boolean): Promise<void>;
   // Whether another frame is wanted, nothing else having changed. One that throws is done without from then on.
   paint(frame: Frame): boolean;
   // A picture that will be wanted, handed over before it is, one to a frame: sent as it is first drawn, a whole row of

@@ -37,8 +37,14 @@ export class FigureSheet {
   get picture(): WebGLTexture { return this.made!.picture; }
   // Whoever draws them makes ready, and so does the sheet.
   async ahead(wait: () => Promise<unknown>): Promise<void> {
-    await this.crowd?.ahead(wait, drawn => { this.smooth.onto(this.sheet(512, 384), [512, 384], drawn); });
+    await this.crowd?.ahead(this.between.bind(this, wait),
+      drawn => { this.smooth.onto(this.sheet(512, 384), [512, 384], drawn); });
     this.card.back();
+  }
+  // Somebody else may draw with the card between one step of theirs and the next.
+  private async between(wait: () => Promise<unknown>): Promise<void> {
+    this.card.back();
+    await wait();
   }
   // Whatever lies loose there and has a body that can be drawn here, as somebody who stands.
   raised(t: Stood | Thing, { x, y, scale }: View): Stood | Thing {

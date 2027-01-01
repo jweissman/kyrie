@@ -5,6 +5,7 @@ import type { Cell } from './effect-plan';
 import type { Point } from './effect-types';
 import type { Placed } from './figure-sheet';
 import { GlCard, type Kept } from './gl-card';
+import type { Ready } from './hall-making';
 import type { HallMarks } from './hall-marks';
 import { picture } from './hall-shader';
 import type { Hall, HallThings } from './hall-things';
@@ -16,6 +17,7 @@ import { PoolView } from './pool-view';
 // small, where there is any.
 interface With {
   things: HallThings; pools: PoolView; effects: EffectPainter; flames: readonly Cell[]; mist?: WebGLTexture;
+  has: Ready;
 }
 
 // All that is on an arena's floor, once that is drawn and lit, in the order that the eye has it (OR-14180).
@@ -53,13 +55,14 @@ export class HallStanding {
     marks.rings(through, view, { points, hidden: true, deep });
     gl.depthFunc(gl.LEQUAL);
   }
-  private pools(frame: Frame, hall: Hall, people: readonly Placed[], { pools, things }: With): void {
+  private pools(frame: Frame, hall: Hall, people: readonly Placed[], { pools, things, has }: With): void {
     const { card: { gl } } = this, { view, field } = hall, deep = HallStanding.deeps.water;
     const all = pools.see(frame, view);
-    if (!all.length) { return; }
+    if (!all.length || !has.water) { return; }
     gl.depthMask(true);
     for (const s of all) { this.water.draw(s, field, { view, deep }); }
     gl.depthMask(false);
+    if (!has.mirror) { return; }
     // Whoever is near is seen in the water, and nowhere but there.
     gl.depthFunc(gl.EQUAL);
     things.mirrors(people.filter(p => all.some(s => PoolView.near(s.pool, p.one.at))), hall,

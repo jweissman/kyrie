@@ -1,0 +1,64 @@
+import type { Arena } from '../arenas/arena-types';
+import { effect, light } from './effect-shader';
+import type { FigureSheet } from './figure-sheet';
+import type { GlCard, Shaders } from './gl-card';
+import { figure, mark, mirror, picture, pictures, shade, shine, standing } from './hall-shader';
+import { type Beyond, PoolPainter } from './pool-painter';
+import { thrown } from './thrown-shader';
+
+// What a hall has ready of all that it can be drawn without.
+export interface Ready { flames: boolean; water: boolean; net: boolean; thrown: boolean; mirror: boolean }
+// All of that which an arena wants: by what it is for, and in the order it is made in. ready: once there is all of it.
+export interface Wants {
+  of: Readonly<Record<keyof Ready, readonly Shaders[]>>; rest: readonly Shaders[]; ready?: Ready;
+}
+type Wait = () => Promise<unknown>;
+
+// All that the card must make before it can draw a hall, in the order it is missed in (OR-14214). The floor, its light
+// and whoever stands there are first, and nothing is drawn until the card has those. Each of the rest is drawn once it
+// is there: where nobody waits it is made ahead, and else one of them in every few frames of the hall itself.
+export class HallMaking {
+  private static readonly first: readonly Shaders[] = [{ source: shine, corners: standing },
+    ...[pictures, shine, picture, figure, shade, mark, light].map(source => ({ source }))];
+  // How many frames go by from one to the next, so that the hand is not held for all of them together.
+  private static readonly breath = 4;
+  private frames = 0;
+  private begun = false;
+  constructor(private readonly card: GlCard, private readonly sheet: FigureSheet) {}
+  static wants({ overhead }: Arena, beyond: readonly Beyond[]): Wants {
+    const wet = beyond.length > 0, of = { flames: [{ source: effect }], water: PoolPainter.surfaces(beyond),
+      net: wet ? [PoolPainter.bed] : [], mirror: wet ? [{ source: mirror }] : [],
+      thrown: wet || overhead?.length ? [{ source: thrown, corners: standing }] : [] };
+    return { of, rest: Object.values(of).flat() };
+  }
+  // idle: whether there is still time that nobody waits for.
+  async ahead({ rest }: Wants, wait: Wait, idle: () => boolean): Promise<void> {
+    await this.all(HallMaking.first, wait, () => true);
+    await this.all(rest, wait, idle);
+    if (!idle()) { return; }
+    let made = false;
+    void this.crowd(wait).finally(() => { made = true; });
+    while (!made && idle()) { await wait(); }
+  }
+  private async all(all: readonly Shaders[], wait: Wait, go: () => boolean): Promise<void> {
+    for (const one of all) { while (go() && !this.card.made(one)) { await wait(); } }
+  }
+  // Until they have a body in the round, they are drawn as by hand.
+  private async crowd(wait: Wait): Promise<void> {
+    this.begun = true;
+    try { await this.sheet.ahead(wait); } catch (e) { console.error('Nobody is drawn in the round', e); }
+  }
+  // What there is of it, and one more thing made as the hall is drawn.
+  ready(wants: Wants): Ready {
+    if (wants.ready) { return wants.ready; }
+    const { card } = this, { of, rest } = wants, left = rest.find(s => !card.has(s));
+    if (left && ++this.frames % HallMaking.breath === 0) { card.made(left); }
+    const [flames, water, net, mirrors, throws] = [of.flames, of.water, of.net, of.mirror, of.thrown]
+      .map(all => all.every(s => card.has(s))) as [boolean, boolean, boolean, boolean, boolean];
+    const now = { flames, water, net, mirror: mirrors, thrown: throws };
+    if (left) { return now; }
+    if (!this.begun) { void this.crowd(HallMaking.soon); }
+    return wants.ready = now;
+  }
+  private static async soon(this: void): Promise<void> { await new Promise(done => { setTimeout(done, 30); }); }
+}

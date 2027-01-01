@@ -5,27 +5,25 @@ import { Blocks } from './blocks';
 import { EffectPainter } from './effect-painter';
 import { type Cell, EffectPlan } from './effect-plan';
 import { EffectPlaces } from './effect-places';
-import { corners, effect, light } from './effect-shader';
+import { corners } from './effect-shader';
 import type { Effect, View } from './effect-types';
 import { type Crowd, FigureSheet } from './figure-sheet';
 import { FireLight } from './fire-light';
 import { GlCard, type Target } from './gl-card';
 import { HallFloor } from './hall-floor';
 import { HallLedger } from './hall-ledger';
+import { HallMaking, type Wants } from './hall-making';
 import { HallMarks } from './hall-marks';
-import { figure, lying, mark, mirror, picture, pictures, shade, shine, standing } from './hall-shader';
 import { HallStanding } from './hall-standing';
 import { HallThings } from './hall-things';
 import { LitFigure } from './lit-figure';
 import { PoolPainter } from './pool-painter';
 import { PoolView } from './pool-view';
 import { ThrownLight } from './thrown-light';
-import { thrown as thrownBy } from './thrown-shader';
-import { bed, water } from './water-shader';
 
 // All that is worked out once for an arena.
 interface Known { fires: readonly Effect[]; mists: readonly Effect[]; pools: PoolView; floor: HallFloor;
-  things: HallThings; effects: EffectPainter; thrown: ThrownLight }
+  things: HallThings; effects: EffectPainter; thrown: ThrownLight; wants: Wants }
 
 // An arena drawn whole by the graphics card on one canvas (OR-14180, DR-692): its tiles; the sky's light and the
 // fires', cut by what stands; shadows, still water and mist on the floor; whoever stands there among the flames; and
@@ -44,32 +42,31 @@ export class HallPainter implements ArenaPainter {
   private readonly standing = new HallStanding(this.card, new HallMarks(this.card), this.water);
   // The net of light, as the site's build made it (scripts/light-net.ts); a page without it goes on without.
   private net?: WebGLTexture;
+  private asked = false;
+  private readonly making: HallMaking;
   private readonly pictures = new Map<string, WebGLTexture>();
   private readonly known = new Map<Arena, Known>();
   private readonly sheet: FigureSheet;
   private field?: Target;
   private low?: Target;
-  // All that it ever draws by, the floor's first.
-  private static readonly shaders = [{ source: pictures }, { source: shine }, { source: shine, corners: standing },
-    { source: water, corners: lying }, { source: bed, corners: lying },
-    { source: thrownBy, corners: standing },
-    ...[light, effect, picture, figure, shade, mirror, mark].map(source => ({ source }))];
   // crowd: whoever draws bodies in the round with the card, where anybody does.
   constructor(crowd?: (gl: WebGL2RenderingContext) => Crowd) {
     this.sheet = new FigureSheet(this.card, crowd?.(this.card.gl));
+    this.making = new HallMaking(this.card, this.sheet);
   }
   // The canvas is sized too: a card stands an eighth of a second over that, if it was another size before.
-  async ahead({ arena, canvas }: Pick<Frame, 'arena' | 'canvas'>, wait: () => Promise<unknown>): Promise<void> {
+  async ahead({ arena, canvas }: Pick<Frame, 'arena' | 'canvas'>, wait: () => Promise<unknown>,
+    idle: () => boolean): Promise<void> {
     await wait();
     if (!this.canvas.isConnected) { ArenaCanvas.sized(this.canvas, canvas); }
     await wait();
-    this.of(arena);
-    await this.card.ahead(HallPainter.shaders, wait);
-    await this.sheet.ahead(wait);
-    if (arena.water?.length || arena.overhead?.length) { await this.netted(); }
+    const { wants } = this.of(arena);
+    if (wants.rest.length > 1) { void this.netted(); }
+    await this.making.ahead(wants, wait, idle);
   }
   private async netted(): Promise<void> {
-    if (this.net || location.protocol === 'file:') { return; }
+    if (this.asked || location.protocol === 'file:') { return; }
+    this.asked = true;
     try {
       const file = await fetch('made/net.webp');
       if (file.ok) { this.net = this.card.tile(await createImageBitmap(await file.blob())); }
@@ -86,7 +83,8 @@ export class HallPainter implements ArenaPainter {
   }
   paint(frame: Frame): boolean {
     const { card, card: { gl, clock } } = this, view = this.seen(frame), { seconds, spared = 0 } = frame;
-    const { mists, floor, pools, things, effects, thrown, fires: kept } = this.of(frame.arena), { sky } = HallPainter;
+    const { mists, floor, pools, things, effects, thrown, wants, fires: kept } = this.of(frame.arena);
+    const has = this.making.ready(wants), { sky } = HallPainter;
     const fires = HallPainter.burning(kept, frame);
     this.spared = spared;
     clock.at('light');
@@ -94,7 +92,7 @@ export class HallPainter implements ArenaPainter {
     this.field = this.coarse(this.field, view, [0, 0, 0, 1]);
     effects.lights(EffectPlan.lights(fires, view, seconds));
     clock.at('mist');
-    const low = HallLedger.gone('mist', spared) ? undefined
+    const low = HallLedger.gone('mist', spared) || !has.flames ? undefined
       : this.misted(EffectPlan.cells(mists, view, seconds), frame, view);
     const net = HallLedger.gone('net', spared) ? undefined : this.net;
     const hall = { view, field: this.field.picture, sky, fires, seconds, net, deep: HallPainter.deep(frame.arena) };
@@ -104,16 +102,16 @@ export class HallPainter implements ArenaPainter {
     clock.at('sky');
     floor.light(hall);
     clock.at('net');
-    if (net) { thrown.draw(hall, net); }
+    if (net && has.thrown) { thrown.draw(hall, net); }
     clock.at('flames');
-    this.water.net = net;
-    this.standing.draw(frame, hall, { things, pools, effects, mist: low?.picture,
-      flames: EffectPlan.cells(fires, view, seconds, HallLedger.gone('smoke', spared)) });
+    this.water.net = has.net ? net : undefined;
+    this.standing.draw(frame, hall, { things, pools, effects, has, mist: low?.picture,
+      flames: has.flames ? EffectPlan.cells(fires, view, seconds, HallLedger.gone('smoke', spared)) : [] });
     clock.at('crown');
     gl.disable(gl.DEPTH_TEST);
     floor.tiles(frame.over, hall, 0.35);
     clock.done();
-    return !frame.still && (fires.length > 0 || !!low || pools.pools.all.length > 0);
+    return !wants.ready || !frame.still && (fires.length > 0 || !!low || pools.pools.all.length > 0);
   }
   // The fires of the place, and whatever spells are seen there: they light it alike.
   private static burning(fires: readonly Effect[], { things, marks = [] }: Frame): readonly Effect[] {
@@ -161,8 +159,9 @@ export class HallPainter implements ArenaPainter {
     const known = this.known.get(arena);
     if (known) { return known; }
     const blocks = Blocks.of(arena.pointed ?? []), fires = EffectPlaces.of(arena.fires), { card } = this;
-    const shown = this.shown.bind(this), made = { fires, mists: EffectPlaces.mists(arena.pointed),
-      pools: new PoolView(arena.water ?? [], blocks, fires),
+    const pools = new PoolView(arena.water ?? [], blocks, fires);
+    const shown = this.shown.bind(this), made = { fires, pools,
+      wants: HallMaking.wants(arena, pools.beyond), mists: EffectPlaces.mists(arena.pointed),
       floor: new HallFloor(card, blocks, { shown, deep: HallPainter.deep(arena), far: HallStanding.deeps.floor }),
       things: new HallThings(card, this.sheet, new LitFigure(blocks), shown),
       effects: new EffectPainter(card, new FireLight(blocks)),

@@ -19,6 +19,7 @@ export class PoolView {
     this.kept = new Map(water.map(pool => [pool, { within: Triangles.of(pool.seen),
       beyond: { piers: Pools.mirrored(pool, blocks.all), fires: Pools.burning(pool, fires) } }]));
   }
+  get beyond(): Beyond[] { return [...this.kept.values()].map(k => k.beyond); }
   // What is to be drawn of them now.
   see({ who, seconds, still }: Pick<Frame, 'who' | 'seconds' | 'still'>, view: View): Surface[] {
     for (const one of who) { this.stepped(one, seconds, still); }

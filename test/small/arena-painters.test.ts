@@ -34,7 +34,7 @@ describe('whoever draws an arena', () => {
     const card = (): ArenaPainter => ({ ...by('card', () => true), ahead: async (_, wait) => { await wait(); said.push('ready'); } });
     let made = 0;
     const all = new ArenaPainters([() => { made++; return card(); }, plain], () => undefined);
-    await all.ready(frame, async () => { said.push('the page goes on'); });
+    await all.ready(frame, async () => { said.push('the page goes on'); }, () => true);
     expect([all.now.name, said.splice(0)]).toEqual(['plain', ['the page goes on', 'ready']]);
     for (let i = 0; i < 3; i++) { all.turned(); }
     expect([all.now.name, made, said]).toEqual(['card', 1, ['plain is taken away', 'plain is dropped',

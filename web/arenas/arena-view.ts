@@ -84,9 +84,10 @@ export class ArenaView {
     const { painters, page, aside } = this;
     this.spare = true;
     try {
-      await painters.ready({ arena: play.arena, canvas: page.dots }, this.resting.bind(this));
+      await painters.ready({ arena: play.arena, canvas: page.dots }, this.resting.bind(this),
+        () => this.unhurried);
       const best = this.small || painters.now.ahead ? undefined : painters.other();
-      if (best && this.shown?.standing.play === play) { await aside.make(play, best); }
+      if (best && this.unhurried && this.shown?.standing.play === play) { await aside.make(play, best); }
     } finally { this.spare = false; }
   }
   // The page's next frame, whether or not it has anything to draw in it.
@@ -97,7 +98,7 @@ export class ArenaView {
   // finishes a program, and the page stands with it for a tenth of a second up to a whole one: nobody feels it who has
   // their hand still, and nobody should who has not (OR-14214).
   private async resting(): Promise<void> {
-    do { await new Promise(done => { setTimeout(done, this.unhurried ? 100 : 20); }); }
+    do { await new Promise(done => { setTimeout(done, this.unhurried ? 50 : 20); }); }
     while (this.unhurried && performance.now() - this.stirred < 500);
   }
   private get unhurried(): boolean { return this.spare && this.waiting < 2; }
@@ -134,7 +135,7 @@ export class ArenaView {
       below: new ArenaBelow(play.arena, play.person.been(play.arena.below?.arena ?? ''), how),
       standing: new ArenaStanding(play, lens, painter, how.wake) };
     await Promise.all([next.tiles.ready(), next.over.ready(), next.below.ready(), painter.ahead?.({ arena: play.arena,
-      canvas: this.page.dots }, ArenaView.soon)]);
+      canvas: this.page.dots }, ArenaView.soon, () => false)]);
     return next;
   }
   private static async soon(this: void): Promise<void> { await new Promise(done => { setTimeout(done, 4); }); }

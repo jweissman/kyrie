@@ -1642,6 +1642,7 @@
     "test/small/arena-aside.test.ts": 21,
     "test/small/near-lane.test.ts": 23,
     "test/small/arena-spared.test.ts": 6,
-    "test/small/light-net.test.ts": 24
+    "test/small/light-net.test.ts": 24,
+    "test/small/hall-making.test.ts": 13
   }
 }

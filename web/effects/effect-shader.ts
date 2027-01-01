@@ -1,3 +1,5 @@
+import { pick } from './grain';
+
 // The one picture of every effect, for the graphics card: how much of a substance there is at a point of its shape at a
 // time, and its colour there. A substance and a shape are the values handed to it; nothing in it knows their names.
 // place: where on the sheet, and where in the shape. turn: which way it goes, how flat it is, how strong. own: two
@@ -8,18 +10,11 @@ varying vec2 at; varying vec4 form, turned, self, stood;
 void main() { at = place.zw; form = shape; turned = turn; self = own; stood = stands;
   gl_Position = vec4(place.xy, stands.w, 1.0); }`;
 
-// Noise on a grid of 64, so that a time may be wound back by it and nothing is seen; and three sizes of it together.
+// Noise on a grid of 64, so that a time may be wound back by it and nothing is seen; and three sizes of it together. It
+// is read from a picture of it (grain.ts), which every program that has it is given by the card.
 export const noise = `precision highp float; varying vec2 at; varying vec4 form, turned, self, stood;
-vec2 pick(vec2 i) {
-  i = mod(i, 64.0); vec3 q = fract(vec3(i.xyx) * vec3(0.1031, 0.1030, 0.0973)); q += dot(q, q.yzx + 33.33);
-  return fract((q.xx + q.yz) * q.zy);
-}
-float noise(vec2 p) {
-  vec2 i = floor(p), f = fract(p), u = f * f * f * (f * (f * 6.0 - 15.0) + 10.0);
-  float a = dot(pick(i) - 0.5, f), b = dot(pick(i + vec2(1, 0)) - 0.5, f - vec2(1, 0));
-  float c = dot(pick(i + vec2(0, 1)) - 0.5, f - vec2(0, 1)), d = dot(pick(i + 1.0) - 0.5, f - 1.0);
-  return 2.2 * mix(mix(a, b, u.x), mix(c, d, u.x), u.y);
-}
+uniform highp sampler2D noises;
+${pick}float noise(vec2 p) { return 4.0 * texture2D(noises, p / 64.0).r - 2.0; }
 float cloud(vec2 p) { return noise(p) + 0.5 * noise(p * 2.0 + 7.0) + 0.25 * noise(p * 4.0 + 19.0); }
 // The edges between cells: an angular grain.
 float shards(vec2 p) {
