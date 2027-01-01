@@ -33,8 +33,8 @@ import { Training } from './creature-sources/training';
 // Those read again for a few of their sources alone, and for which (Projection): the rest of their facts stand.
 export type Reread = ReadonlyMap<CampaignActor, ReadonlySet<Turn>>;
 // A materialized planning view: what the world may ask of the creatures, written from their records, which remain the
-// authority (CreatureStore). What is written is the sources' alone, and this goes down the list of them: of a band, then
-// of each of it in turn, then of the band again, in the order of the list, which is the order that the facts stand in.
+// authority (CreatureStore). What is written is the sources' alone, and this goes down the list of them: of a band,
+// then of each of it in turn, then of the band again, in the order of the list, which is the order that the facts stand in.
 export class CreatureFacts {
   private static readonly before: readonly BandSource[] = [new Capabilities(), new Qualities(), new Company(),
     new Crafts(), new Surfaces(), new Life(), new Coin()];
@@ -76,7 +76,8 @@ export class CreatureFacts {
       ...each.length ? band.members.flatMap(c => this.body(new Body(c, band), each)) : [],
       ...this.asked(this.after, band.scope, turns).flatMap(s => s.of(band))];
   }
-  private static asked<T extends Source>(sources: readonly T[], { has, measures }: Scope, turns?: ReadonlySet<Turn>): T[] {
+  private static asked<T extends Source>(sources: readonly T[], { has, measures }: Scope,
+    turns?: ReadonlySet<Turn>): T[] {
     return sources.filter(s => (!s.where || has.has(s.where) || measures.has(s.where))
       && (!turns || (!!s.again && turns.has(s.again))));
   }
