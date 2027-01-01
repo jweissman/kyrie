@@ -1,10 +1,10 @@
 import type { V } from './space';
 
 // The colours of a figure by number, so that a mesh is drawn for many people, each in their own. cloth: what is worn on
-// the body, and trim its edges; the rest are as they are named.
+// the body, and trim its edges; hem the foot of a cloak; the rest are as they are named.
 export const Ink = { skin: 0, hair: 1, eye: 2, white: 3, lip: 4, cloth: 5, trim: 6, hose: 7, shoe: 8, cloak: 9,
   hood: 10,
-  belt: 11, wood: 12, steel: 13, gold: 14, mail: 15, leather: 16, helm: 17, shield: 18, stone: 19 } as const;
+  belt: 11, wood: 12, steel: 13, gold: 14, mail: 15, leather: 16, helm: 17, shield: 18, stone: 19, hem: 20 } as const;
 export type Inks = Readonly<Record<keyof typeof Ink, V>>;
 // The numbers a face is told by, each from -1 to 1 with 0 in the middle: how high the brow is, and how far its outer
 // end is over the inner; how broad the jaw; how long the nose; how far the chin comes forward; how open the eyes; how
@@ -27,7 +27,7 @@ export class Looks {
     lip: [182, 122, 98], cloth: [122, 112, 98], trim: [92, 82, 70], hose: [84, 74, 64], shoe: [74, 54, 40],
     cloak: [88, 62, 46], hood: [96, 88, 78], belt: [70, 48, 32], wood: [112, 80, 52], steel: [158, 163, 168],
     gold: [204, 162, 84], mail: [112, 114, 118], leather: [98, 68, 44], helm: [134, 138, 142], shield: [120, 56, 42],
-    stone: [150, 168, 196] };
+    stone: [150, 168, 196], hem: [88, 62, 46] };
   static row({ inks, face = {}, beast = false, size = [1, 1] }: Look): number[] {
     const out = new Array<number>(this.wide * 4).fill(0);
     for (const [name, n] of Object.entries(Ink)) {
