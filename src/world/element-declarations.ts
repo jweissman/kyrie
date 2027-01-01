@@ -54,7 +54,8 @@ export interface Written { line: number; says: ElementDeclaration; lines: readon
 // hundred, and what the ground's name is called in the chain that grows from it; and what such a ground is called after
 // the reference game's town, where one of them may stand in the town's own hex (home: Mere, for the Brookland Mere).
 // always: one does in every such country, beside the one drawn, and none elsewhere in it.
-export interface Stands { on: string; odds: number; named: string; line: number; home?: string; always?: true }
+export interface Stands { on: string; odds: number; named: string; line: number; home?: string; always?: true;
+  only?: true }
 export interface Root { kind: string; stands: Stands }
 // The situations of the library an element's story may stage: each one's roles by their types, and its place's role.
 // (optional: the roles it may go without.)
@@ -78,10 +79,15 @@ export class ElementDeclarations {
   }
   // An element's declarations and its story's, as they stand where a town is near enough to know of it, or none is
   // (near: the holes of the town's people): with none, nothing of the story is heard, and nobody of a town is named.
-  static heard(own: readonly Written[], story: readonly Written[], values: Values, near: Holes): Written[] {
-    const gone = new Set(Object.keys(near).filter(h => !(h in values)));
-    return gone.size ? [...own, ...story.filter(d => d.says.is === 'staging')].flatMap(d => this.without(d, gone))
-      : [...own, ...story];
+  // Nor is a neighbour by the first town (beside), anywhere else.
+  static heard(own: readonly Written[], story: readonly Written[], values: Values,
+    { near, beside = [] }: { near: Holes; beside?: readonly string[] }): Written[] {
+    const alone = this.ungiven(Object.keys(near), values), gone = new Set([...alone, ...this.ungiven(beside, values)]);
+    const told = alone.length ? story.filter(d => d.says.is === 'staging') : story;
+    return gone.size ? [...own, ...told].flatMap(d => this.without(d, gone)) : [...own, ...told];
+  }
+  private static ungiven(holes: readonly string[], values: Values): string[] {
+    return holes.filter(h => !(h in values));
   }
   // A declaration without some holes: a staging without the roles given to them, and nothing else that names them.
   private static without(w: Written, gone: ReadonlySet<string>): Written[] {

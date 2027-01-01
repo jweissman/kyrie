@@ -101,7 +101,7 @@ const silent = ['canTrain', 'relieves', 'untilTurn', 'dice', 'watch', 'untilDark
   'haggled', 'haggledItem', 'eased', 'easedItem',
   // Who brings up a trouble as the company comes in, and when the next may be (bonds.kyr, OR-11113): the trouble's own
   // rule answers it in their words, which are its telling.
-  'bringingUp', 'broughtUpNext',
+  'bringingUp', 'broughtUpNext', 'broughtUpOn',
   // The same brought up once more, that it was put off, and whether the company is at leisure (OR-14075).
   'remindingOf', 'remindedOf', 'askAgain',
   // Since when somebody has gone along, that they have asked their favour, and when the next may be (bonds.kyr,

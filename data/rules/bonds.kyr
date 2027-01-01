@@ -133,8 +133,11 @@ Module world_bonds "Standing with people, and what each of them values" {
   // Of several who would, whose turn it is: whoever has told the company of the fewest troubles, and then whoever knows
   // of the nearest (wayOff: the places gone through to it, past the first beyond the town's edge; none said is none).
   // As they had been written, the last trouble added to a teller's put off the one before it (OR-14164).
+  // A company that comes in where somebody is hears theirs whoever else has called to it that day (broughtUpOn: the day
+  // each last did), one of a room: three troubles of three people near home had else been three days' telling, and led
+  // lives went below again with one of them (OR-14162).
   Relation bringsUp(group, fact). Relation bringingUp(group, fact).
-  Measure broughtUpNext(clock). Measure wayOff(fact).
+  Measure broughtUpNext(clock). Measure broughtUpOn(group). Measure wayOff(fact).
   Query inCall(g: group, q: place) means at(g, q)
     or (settled(q) and not indoors(q) and at(g, ?p) and connects(?way, q, ?p)).
   Query wouldBringUp(g: group, f: fact, c: group) means alert(g) and not holdsTongue(g) and not hostile(g, c)
@@ -146,10 +149,11 @@ Module world_bonds "Standing with people, and what each of them values" {
   Query outOfTurn(g: group, f: fact, q: place, c: group) means bringsUp(?h, ?e) and inCall(?h, q)
     and wouldBringUp(?h, ?e, c) and sooner(?h, ?e, g, f, c).
   Query troubleNear() means company(?c) and at(?c, ?q) and bringsUp(?g, ?f) and inCall(?g, ?q).
-  Rule brings_up when day(clock) >= broughtUpNext(clock) and troubleNear() and company(?c) and at(?c, ?q)
-    and bringsUp(?g, ?f) and at(?g, ?q) and wouldBringUp(?g, ?f, ?c) and not outOfTurn(?g, ?f, ?q, ?c)
+  Rule brings_up when troubleNear() and company(?c) and at(?c, ?q) and bringsUp(?g, ?f) and at(?g, ?q)
+    and not (bringsUp(?o, ?any) and at(?o, ?q) and broughtUpOn(?o) >= day(clock))
+    and wouldBringUp(?g, ?f, ?c) and not outOfTurn(?g, ?f, ?q, ?c)
     says "{?g} calls you over." {
-    Assert bringingUp(?g, ?f). Set broughtUpNext(clock) to day(clock) + 1.
+    Assert bringingUp(?g, ?f). Set broughtUpNext(clock) to day(clock) + 1. Set broughtUpOn(?g) to day(clock).
   }
   // Somebody not here to be seen says where they call from: Aiden had spoken on the landing, and stood nowhere on the
   // page (impatient-presser-v3-10, P112; OR-13157).
@@ -157,7 +161,7 @@ Module world_bonds "Standing with people, and what each of them values" {
     and bringsUp(?g, ?f) and inCall(?g, ?q) and not at(?g, ?q) and wouldBringUp(?g, ?f, ?c)
     and not outOfTurn(?g, ?f, ?q, ?c)
     says "{?g} calls you over from the door." {
-    Assert bringingUp(?g, ?f). Set broughtUpNext(clock) to day(clock) + 1.
+    Assert bringingUp(?g, ?f). Set broughtUpNext(clock) to day(clock) + 1. Set broughtUpOn(?g) to day(clock).
   }
   // Told of one, and gone from the town with it not taken up, the company is asked once more by whoever told it, and
   // never again (DR-541, OR-14075): on the first visit home after the errand it was put off for has ended, whatever is

@@ -191,28 +191,27 @@ describe('the man under the sack at the workings beside the village', () => {
 });
 // Of the stories past the town's hex, one line each, told by the people of the hex outside the town (OR-14079).
 describe('the country past the town, as the people outside it tell of it', () => {
-  it('is told a story at a time by whoever keeps a gate or a mill, with no aim and no place on the map', async () => {
-    const m = await met, porter = 'region__home_parkgate_porter', at = m.world.one('at', 'party')!;
+  it('is told a story at a time by whoever lives there, with no aim and no place on the map', async () => {
+    // In a life of its own, for the hours it takes.
+    const m = await Met.life('s0'), live = ['parkgate_porter', 'mill_miller', 'pinfold_pinder'].map(x => `region__home_${x}`);
     const told = () => m.s.campaign.module.entities.filter(e => /^hearsay__afar_\w+_told$/.test(e.id)
       && m.world.test(call('knows', 'party', e.id)));
-    const aims = () => m.s.campaign.module.objectives!.filter(o => /afar_/.test(o.id)).length;
-    expect(m.s.campaign.module.entities.filter(e => /^hearsay__afar_\w+_told$/.test(e.id)).length).toBeGreaterThan(2);
-    const stand = (from: string, to: string) => m.commit([{ kind: 'retract', call: call('at', 'party', from) },
-      { kind: 'assert', call: call('at', 'party', to) }]);
-    const wait = async () => Met.told(await m.act((await m.turned(m.r.said('look'), /^Wait a while/)).id));
-    stand(at, 'region__home_parkgate');
-    expect(told()).toEqual([]);
-    const first = Met.told(await m.act((await m.turned(await m.talk(porter), /keeping the gates/)).id));
-    const [one, ...none] = told();
-    expect([none, aims()]).toEqual([[], 0]);
-    expect(first).toContain(one!.name.replaceAll("'", '’').split('. ')[0]!);
-    // The next waits for the company to have been away and come again.
-    await m.act((await m.turned(m.r.said('look'), /^Leave it there/)).id); await wait();
-    expect(told().length).toBe(1);
-    const off = Met.rows(m.r.said('look')).find(r => r.does?.endsWith(`,${t}_wood_edge)`))!;
-    await m.act(off.id);
-    const again = Met.told(await m.act('exit:region__home_parkgate'));
-    expect([told().length, again.includes('has news for you: ')]).toEqual([2, true]);
+    const aims = m.s.campaign.module.objectives!.filter(o => /afar_/.test(o.id));
+    expect([told(), aims]).toEqual([[], []]);
+    // The stories are dealt round all who live there: whoever has one tells it to a company that has spoken with them,
+    // and no more of them at one visit, and some have none.
+    const visits: number[] = [];
+    for (const who of live) {
+      const before = told().length, at = m.world.one('at', 'party')!;
+      m.commit([{ kind: 'retract', call: call('at', 'party', at) },
+        { kind: 'assert', call: call('at', 'party', m.world.one('at', who)!) }]);
+      await m.talk(who);
+      let said = Met.told(await m.act((await m.turned(m.r.said('look'), /^(Leave it there|Take your leave)/)).id));
+      for (let i = 0; i < 2; i++) { said += Met.told(await m.act((await m.turned(m.r.said('look'), /^Wait a while/)).id)); }
+      visits.push(told().length - before);
+      expect(said.includes('has news for you: ')).toBe(visits.at(-1)! > 0);
+    }
+    expect([Math.max(...visits), told().length > 1]).toEqual([1, true]);
   }, 60000);
 });
 // The old cat came home without her bell, and whoever followed her did not come home (OR-14078).
@@ -224,6 +223,9 @@ describe('the bell that the trader\'s old cat came home without', () => {
     m.to('green');
     const came = Met.told(await m.act(`exit:${t}_shop`));
     expect(came).toContain('There is a band of worn fur round the old cat’s neck.');
+    // What the trader asks of a company that has been below is answered first.
+    const light = Met.rows(await m.talk(`${t}_merchant`)).find(r => r.label === 'Say you wanted more light');
+    if (light) { await m.act(light.id); }
     expect(await said(`${t}_merchant`, /about the cat's bare neck/)).toContain('she came home without it.');
     m.to('wood_wallow');
     const row = Met.rows(m.r.said('look')).find(r => /^Search quietly for the cat's bell/.test(r.label));

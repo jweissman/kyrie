@@ -50,7 +50,7 @@ export class RegionElements {
   static read(written: string, file = this.file): ElementTemplate {
     return ElementTemplate.read(written, { file, grounds: ['lake', 'river', ...Object.keys(Zones.kinds)],
       holes: { within: 'id' }, person: { name: 'text', folk: 'word', he: 'word' },
-      near: this.near, stages: picayunes.stages as Stages });
+      near: this.near, beside: this.beside, stages: picayunes.stages as Stages });
   }
   // The town that knows of an element, its people, each of whom may bring it up, and its name: the nearest within a
   // long day's walk of it, where there is one. Never the reference game's, which hears of nothing out in the country
@@ -66,6 +66,13 @@ export class RegionElements {
     return town ? Object.fromEntries(Object.entries(this.near).map(([who, type]) =>
       [who, type === 'text' ? town.name : `${town.id}_${who}`])) : {};
   }
+  // Who lives beside one of the first town's own, and where: the mill, the pinfold and the gates of the great house all
+  // stand in that town's hex (home … always), and each one's story has the others in it (OR-14162).
+  static readonly beside = { homemiller: 'person', homemill: 'place', homepinder: 'person', homeporter: 'person' } as const;
+  private static livesBeside(elements: readonly Element[], { home }: Element): Values {
+    return Object.fromEntries(home ? elements.flatMap(e => e.home && `home${e.kind}` in this.beside
+      ? [[`home${e.kind}`, e.id]] : []) : []);
+  }
   // The most stories a country's elements have at once: each is a module installed at the start (17 to 25 ms, 43 KB).
   static readonly most = 12;
   // Every element of a country, chain by chain, each after what it grew from: each on one stretch of its ground that
@@ -75,7 +82,7 @@ export class RegionElements {
     const roots = by.roots();
     if (!roots.length) { return []; }
     const open = this.open(region), town = ReferenceSettlement.of(region);
-    const grounds = roots.filter(r => !town || !r.stands.always)
+    const grounds = roots.filter(r => !town || !r.stands.only)
       .flatMap(root => this.grounds(region, root.stands.on).map(ground => ({ root, ground })));
     const grown = grounds.flatMap(({ root, ground }) => {
       const id = this.root(root, ground), { odds, named } = root.stands;
@@ -100,15 +107,20 @@ export class RegionElements {
     return [may, ...always.map(r => [r])].flatMap(roots => {
       const ends = roots.flatMap(root => this.storied(by, [root.kind]).flatMap(path => by.stories(path.at(-1)!)
         .filter(s => !told.has(s)).map(story => ({ root, path, story }))));
-      const [end] = this.ranked(key, ends, e => `${e.story.kind}:${e.story.name}`);
-      return end ? this.beside(region, by, town, end) : [];
+      const shared = ends.filter(e => this.shared(e.story));
+      const [end] = this.ranked(key, shared.length ? shared : ends, e => `${e.story.kind}:${e.story.name}`);
+      return end ? this.standsBy(region, by, town, end) : [];
     });
+  }
+  // Whether a story has the first town's neighbours in it: it is theirs, and nobody else's of a country that has them.
+  private static shared(story: ElementStory): boolean {
+    return story.declares.some(d => d.holes.some(h => h.name in this.beside));
   }
   // Whoever lives there, by the ids the country gives them: they tell of the stories past the hex (AfarWord).
   static neighbours(region: Region): string[] {
     return this.of(region).filter(e => e.home && e.option.is === 'person').map(e => e.id);
   }
-  private static beside(region: Region, by: ElementTemplate, town: Settlement,
+  private static standsBy(region: Region, by: ElementTemplate, town: Settlement,
     end: { root: Root; path: string[]; story: ElementStory }): Element[] {
     const { on, named, home } = end.root.stands, water = on === 'lake' || on === 'river', out: Element[] = [];
     let at: Omit<Sprung, 'id' | 'kind'> = { root: end.root.kind, cell: town.cell!,
@@ -192,12 +204,13 @@ export class RegionElements {
   static stories(region: Region, elements = this.of(region), by = this.template): Map<string, ElementStory> {
     const key = `${RegionKey.of(region)}:picayune`, out = new Map<string, ElementStory>(), roots = by.roots();
     const always = new Set(roots.filter(r => r.stands.always).map(r => r.kind));
+    const kept = !!ReferenceSettlement.of(region);
     const most = this.most - elements.filter(e => e.home?.story && always.has(e.root)).length;
     for (const { kind: root } of roots) {
       const storied = this.ranked(`${key}:kept`, elements.filter(e => e.root === root && !e.home
         && Draw.index(`${key}:${e.id}:storied`, 100) < e.option.storied), e => e.id);
       for (const kind of new Set(storied.map(e => e.kind))) {
-        const rows = by.stories(kind), told = [...out.values()];
+        const rows = by.stories(kind).filter(r => !kept || !this.shared(r)), told = [...out.values()];
         const left = rows.filter(r => !told.includes(r)).map(r => r.name);
         const dealt = Draw.deal(`${key}:${kind}`, left, storied.filter(e => e.kind === kind).map(e => e.id));
         for (const [id, option] of [...dealt].slice(0, Math.min(left.length, most - out.size))) {
@@ -227,8 +240,9 @@ export class RegionElements {
     const elements = this.of(region, by), stories = this.stories(region, elements, by);
     const people = this.people(region, elements);
     return elements.flatMap(e => {
-      const values = { ...e.values, ...this.town(region, e), ...people.get(e.id) };
-      return [...ElementDeclarations.heard(e.option.declares, stories.get(e.id)?.declares ?? [], values, this.near)
+      const values = { ...e.values, ...this.town(region, e), ...this.livesBeside(elements, e), ...people.get(e.id) };
+      return [...ElementDeclarations.heard(e.option.declares, stories.get(e.id)?.declares ?? [], values,
+        { near: this.near, beside: Object.keys(this.beside) })
         .flatMap(d => ElementLowering.line(e.kind, d, values)), ...this.track(e)];
     });
   }
@@ -238,7 +252,7 @@ export class RegionElements {
   private static track({ id, home, door, option }: Element): string[] {
     if (!home?.story) { return []; }
     const values = { t: home.town.id, door: door!, track: JSON.stringify(`the track to ${home.name}`), fact: `${id}_told`,
-      off: String(home.past) };
+      off: String(home.past), goes: JSON.stringify(`A track goes off from the edge of the wild to ${home.name}.`) };
     return [...KyrTemplates.group(TownReturn.template, 'returntrack', values, 'elements'),
       ...option.glimpsed ? KyrTemplates.group(TownReturn.template, 'returnglimpse',
         { ...values, id, seen: JSON.stringify(option.glimpsed) }, 'elements') : []];

@@ -4,9 +4,10 @@ import { ElementLowering } from './element-lowering';
 
 // What the land gives a chain: where on it a root may stand (grounds), the holes every element has and those a person
 // among them has, and the situations its stories may stage.
-// (near: the holes an element has where a town is near enough to know of it: its people, by their ids, and its name.)
+// (near: the holes an element has where a town is near enough to know of it: its people, by their ids, and its name;
+// beside: those it has by the first town alone, its neighbours there, each a place or a person.)
 export interface ElementGround { file: string; grounds: readonly string[]; holes: Holes; person: Holes; near: Holes;
-  stages: Stages }
+  beside?: Readonly<Record<string, Being>>; stages: Stages }
 interface Section { kind: string; name: string; weight?: number; story: boolean; line: number;
   kyr: { line: number; text: string }[]; said: { line: number; word: string; rest: string }[] }
 
@@ -86,7 +87,7 @@ export class ElementTemplate {
     const o: ElementOption = { kind, name, weight, line, declares: [], spawns: [], storied: 0 };
     if (!weight) { throw this.fault(line, `a ${kind} of no weight is never drawn`); }
     const words = new Set<string>();
-    let home: { line: number; name: string; always: boolean } | undefined;
+    let home: { line: number; name: string; how: string } | undefined;
     for (const { line: at, word, rest } of s.said) {
       const [grown = '', odds] = word === 'spawns' ? rest.split(/\s+/) : ['', rest], said = `${word} ${grown}`.trim();
       if (words.has(said)) { throw this.fault(at, `${said} is said twice`); }
@@ -94,8 +95,8 @@ export class ElementTemplate {
       switch (word) {
         case 'spawns': o.spawns.push({ kind: grown, odds: this.odds(at, odds), line: at }); break;
         case 'stands': o.stands = this.stands(at, rest); break;
-        case 'home': home = { line: at, name: this.worded(at, word, rest, /^[A-Z][a-z]+( always)?$/).split(' ')[0]!,
-          always: rest.endsWith(' always') }; break;
+        case 'home': home = { line: at, name: this.worded(at, word, rest, /^[A-Z][a-z]+( always| only)?$/).split(' ')[0]!,
+          how: rest.split(' ')[1] ?? '' }; break;
         case 'storied': o.storied = this.odds(at, odds); break;
         case 'sign': o.sign = this.worded(at, word, rest, /^\w+$/); break;
         case 'afar': case 'glimpsed': o[word] = this.worded(at, word, rest, /^[^{}]+$/); break;
@@ -104,7 +105,7 @@ export class ElementTemplate {
       }
     }
     if (home && !o.stands) { throw this.fault(home.line, `a ${kind} stands on no ground, to be called ${home.name}`); }
-    if (home) { Object.assign(o.stands!, { home: home.name }, home.always ? { always: true } : {}); }
+    if (home) { Object.assign(o.stands!, { home: home.name }, home.how ? { always: true } : {}, home.how === 'only' ? { only: true } : {}); }
     return o;
   }
   // Where a root stands, how often of a hundred, and what the name of the ground it stands on is called in its chain.
@@ -165,7 +166,10 @@ export class ElementTemplate {
   private holes(kind: string): Holes {
     const given = Object.entries(this.given.get(kind)!), ids = given.filter(([, t]) => t === 'id');
     return { e: 'id', ...Object.fromEntries([...ids, ...given]), ...this.ground.holes, ...this.ground.person,
-      ...this.ground.near };
+      ...this.ground.near, ...this.neighbours };
+  }
+  private get neighbours(): Holes {
+    return Object.fromEntries(Object.keys(this.ground.beside ?? {}).map(h => [h, 'id' as const]));
   }
   // What an option's element is, where it declares one by its own id.
   private itself(declares: readonly Written[]): Being | undefined {
@@ -213,7 +217,7 @@ export class ElementTemplate {
     if (d?.says.is !== 'staging' || more) {
       throw this.fault(more?.line ?? d?.line ?? story.line, `a ${story.kind}'s story is one Stage`);
     }
-    const { situation, roles } = d.says, { near, holes } = this.ground;
+    const { situation, roles } = d.says, { near, holes, beside = {} } = this.ground;
     const known = new Map<string, Being>();
     for (const [hole, kind] of [['e', story.kind], ...Object.keys(this.given.get(story.kind)!).map(k => [k, k])]) {
       const is = this.is(kind!);
@@ -222,7 +226,8 @@ export class ElementTemplate {
     // The country an element stands in is a place to bind to, as what it grew from is.
     for (const id of Object.keys(holes).filter(h => holes[h] === 'id')) { known.set(`{${id}}`, 'place'); }
     for (const id of Object.keys(near).filter(h => near[h] === 'id')) { known.set(`{${id}}`, 'person'); }
-    const needed = Object.keys(roles).find(r => roles[r]!.replace(/[{}]/g, '') in near
+    for (const [id, is] of Object.entries(beside)) { known.set(`{${id}}`, is); }
+    const needed = Object.keys(roles).find(r => roles[r]!.replace(/[{}]/g, '') in { ...near, ...beside }
       && !this.ground.stages[situation]?.optional?.includes(r));
     const wrong = ElementLowering.wrong(d.says, known, this.ground.stages) ?? (needed ? { role: needed,
       said: `Stage ${d.says.id} gives ${needed} to somebody of the town, and there may be none near: ${

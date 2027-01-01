@@ -115,6 +115,15 @@ Module stately_home "The room not ready" {
   Topic near_after with near "Tell {near} about the marshal's list" when knows(actor, struck) once {
     Says "'There were fourteen names,' says {near}. 'My grandfather's was the eighth. He came home, and he would tell you about any man on that list but the ninth. He said to ask at Undley.'".
   }
+  // And to those who have lived beside it (OR-14162): one ground the flour for that dinner, one goes home by its lights.
+  Topic miller_after with miller "Tell {miller} about the candles" when guestIn() once {
+    Says "'We ground the flour for his dinner,' says {miller}. 'My mother carried it up herself, through the snow. Nobody ever told her that he did not stay.'".
+    On discuss { Increase standingWith(miller, actor) by 1. }
+  }
+  Topic pinder_after with pinder "Tell {pinder} about the dark windows" when guestIn() once {
+    Says "'I have brought strays home by those windows for twenty years,' says {pinder}. 'Last night I walked into my own wall.' {pinder} thinks about it. 'No. Let him sleep.'".
+    On discuss { Increase standingWith(pinder, actor) by 1. }
+  }
   // Heard of in the next town, as it ended.
   Entity marshal_in: fact "The windows of Undley House are dark at nine o'clock now. After forty years the King's marshal has been shown to his room.".
   Entity marshal_down: fact "Somebody struck down the guest who came every night to Undley House. He never had his room.".

@@ -8,22 +8,32 @@ bound:
   home: the house, a place
   keeper: the keeper
   near: somebody in the town, or nobody
-flags: rimFound, rimCut, dishPraised, dishLeft
+  porter: whoever keeps the gates of Undley House, or nobody
+flags: rimFound, rimCut, dishPraised, dishLeft, levyOver
 facts:
   dish told: {keeper} keeps one dish from every sack ground. The farms say it is too much.
+  levy mark: The second rim on {keeper}'s dish has Undley House's mark on it. It was put there for the King's levy, forty years ago.
   rim off: {keeper}'s dish had a second rim on it. It is off, and the carts are going back.
   dish fair: Strangers looked over {keeper}'s dish and called it fair. No cart has gone there since.
 ---
 // The farms bring no corn to a mill whose toll-dish takes too much, and the one who keeps it does not know that a
 // second rim was soldered on (OR-10482). Shown it, they cut it off; told the dish is fair, they pay for the lie.
+// By the first village the rim is Undley House's, put on in the winter of the King's levy for one year (OR-14162), like
+// the candles there: an order that nobody ever took back. Whoever keeps the gates has it in the long book.
 ## Glossary
 you know of the dish: knows(you, dish_told)
 the rim is hidden: not rimFound(keeper)
 the rim is found: rimFound(keeper)
 the rim is off: rimCut(keeper)
 the dish is praised: dishPraised(keeper)
+{keeper} is beholden to you: grateful(keeper, you)
 it is settled: rimCut(keeper) or dishPraised(keeper)
 it is open: not rimCut(keeper) and not dishPraised(keeper)
+there is a great house: able(porter)
+you know of the levy: knows(you, levy_mark)
+you are shown the way to {porter}: wayNamed(you, porter)
+the levy is over: levyOver(keeper)
+you are at the mill: at(you, home)
 you have gone: knows(you, dish_told) and not at(you, home)
 it is left open: dishLeft(keeper)
 ---
@@ -34,6 +44,11 @@ THE DISH: The toll-dish (at home)
     turn: the rim is found; when the rim is found
     done when it is settled or it is left open
     left: {keeper}'s wheel still stands idle.; toward home
+---
+## Aims
+look: Look over {keeper}'s toll-dish.; when you are at the mill and you know of the dish and the rim is hidden and it is open; until the rim is found; toward home
+settle: Tell {keeper} of the second rim.; when you are at the mill and the rim is found and it is open; until it is settled; toward keeper
+levy: Ask at the gates of Undley House about the mark on the dish.; when you know of the levy and not the levy is over; until the levy is over; toward porter
 ---
 SCENE THE YARD at home
 [as feature] [when it is open] *The wheel stands still, and grass has come up in the yard.*
@@ -47,12 +62,26 @@ SCENE THE DISH with keeper at home
 > [once] [when it is open] Ask {keeper} why the yard is empty
 KEEPER. They say my toll-dish is greedy. One dish from each sack, as my grandfather took. Look at it yourself.
 (you know of the dish)
-> [when the rim is found and it is open] Show {keeper} the second rim
+> [once] [when the rim is found and it is open and there is a great house] Ask {keeper} whose mark is on the rim
+*{keeper} rubs the flour off it. There is a U, with a crown over it.*
+KEEPER. That is Undley House, up the track from the wood. It was put on for the King's levy, the year of the deep snow. It was only to be for the one winter.
+(you know of the levy) (you are shown the way to {porter})
+> [when the levy is over and it is open] Tell {keeper} that the levy is over
+*{keeper} files the rim off, very slowly, and hangs it on a nail. 'My mother used to ask,' says {keeper}. 'Every spring.'*
+(the rim is off) (+2 rations) ({keeper} is beholden to you) (the shops hear of rim off) (near will hear of rim off from you)
+> [when the rim is found and it is open and not the levy is over] Show {keeper} the second rim
 *'My grandfather said the farms were mean,' says {keeper}, and files the rim off, then gives you two loaves.*
-(the rim is off) (+2 rations) (the shops hear of rim off) (near will hear of rim off from you)
+(the rim is off) (+2 rations) ({keeper} is beholden to you) (the shops hear of rim off) (near will hear of rim off from you)
 > [when the rim is found and it is open] Tell {keeper} the dish is fair
 *'I knew it,' says {keeper}, and counts four coins into your hand. 'Let them grind elsewhere.'*
 (the dish is praised) (+4 gold) (the shops hear of dish fair) (near will hear of dish fair from you)
+---
+SCENE AT THE GATES with porter
+> [once] [when you know of the levy] Ask {porter} about the mark on the dish
+*{porter} turns back the long book, forty years of it, and runs a finger down the page.*
+PORTER. One smith sent down to the mill, with a rim. There should be a line under that, for when he went to take it off.
+*There is no line under it. {porter} writes one.*
+(the levy is over)
 ---
 SCENE IN TOWN with near
 > [when the rim is off] [if you have yet to tell near of rim off] Tell {near} the second rim is off
@@ -61,6 +90,11 @@ SCENE IN TOWN with near
 > [when the dish is praised] [if you have yet to tell near of dish fair] Tell {near} the dish is fair
 *'I weigh for a living,' says {near}. 'What did {keeper} pay you to say so?'*
 (you tell near of dish fair)
+---
+// Filed off with nothing asked, its mark is seen then, and the gates are heard of all the same.
+EVENT marked at home when the rim is off and there is a great house and not you know of the levy
+*{keeper} turns the rim over. There is a U on it, with a crown. 'That is Undley House's mark,' says {keeper}. 'What did they want with my dish?'*
+(you know of the levy) (you are shown the way to {porter})
 ---
 EVENT gone when you have gone and it is open
 (it is left open)

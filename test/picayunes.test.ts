@@ -186,6 +186,39 @@ describe('a picayune', () => {
   });
 });
 
+// The mill, the pinfold and the gates of the great house by the first village (OR-14162): one story's end is read in
+// the next, by people who know one another.
+describe('the stories beside the first village', () => {
+  it('have a heifer let out on the word of whoever left the gates open, and seen at the mill from then on', async () => {
+    const t = await Picayune.start('pound-heifer', 'keeper bound to fisher. porter bound to seller. miller bound to seller. mill bound to road.');
+    await t.play('Talk to the girl', 'Ask the girl about the heifer', 'Ask the girl whose oats', 'To the lakeside');
+    expect(t.screen.aims?.map(a => a.text)).toContain('Ask at Undley House how a heifer came in at the gates.');
+    await t.play('To the road', 'Talk to Nell', 'Ask Nell how a heifer came in');
+    expect(t.journey.latest).toContain('I wanted to see who would come');
+    await t.play('To the lakeside', 'To the hut', 'Say that the gates were left open');
+    expect(t.journey.latest).toContain('She was let in');
+    await t.play('To the lakeside', 'To the road');
+    expect(t.journey.seen()).toContain('A red heifer stands up to her knees in the race');
+  });
+  it('have a mill\'s dish put right by a line written at the gates, and the mill good for the heifer after', async () => {
+    const t = await Picayune.start('toll-dish', 'keeper bound to fisher. porter bound to seller.');
+    await t.play('Talk to Abel', 'Ask Abel why the yard is empty', 'Look over the toll-dish', 'Ask Abel whose mark',
+      'To the lakeside', 'To the road', 'Talk to Nell', 'Ask Nell about the mark');
+    expect(t.journey.latest).toContain('There is no line under it');
+    await t.play('To the lakeside', 'To the hut', 'Tell Abel that the levy is over');
+    expect(t.journey.latest).toContain('Every spring');
+    expect(t.journey.holds('grateful', 'fisher', 'party')).toBe(true);
+  });
+  // Come to for the girl, a led life had met the pinder, and been led away with her unspoken to.
+  it('lead whoever has met the pinder on to the girl, and then to her heifer', async () => {
+    const t = await Picayune.start('pound-heifer', 'keeper bound to fisher.');
+    await t.play('Talk to Abel');
+    expect(t.screen.aims?.map(a => a.text)).toEqual(['Ask the girl about her heifer.']);
+    await t.play('Ask the girl about the heifer');
+    expect(t.screen.aims?.map(a => a.text)).toEqual(['Get the girl\'s heifer out of the pound.']);
+  });
+});
+
 // OR-11113: told of it, the page has what is wanted next as an aim, before anything of elsewhere, and whoever keeps to
 // the page brings it to an end: down to the water and back again, where a life had been led off to the town.
 describe('a picayune kept to by the page alone', () => {

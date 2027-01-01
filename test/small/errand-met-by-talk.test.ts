@@ -12,7 +12,8 @@ import chains from '../../data/generation/wild/chains.kyrt' with { type: 'text' 
 const said = (kind: string, n: number, own: Record<string, string>) => {
   const { declares } = RegionElements.read(chains).stories(kind)[n]!;
   const near = { innkeeper: 'nell', merchant: 'nell', priest: 'nell', town: 'Holm' };
-  return ElementDeclarations.heard([], declares, { ...own, ...near }, RegionElements.near)
+  return ElementDeclarations.heard([], declares, { ...own, ...near },
+    { near: RegionElements.near, beside: Object.keys(RegionElements.beside) })
     .flatMap(d => ElementLowering.line(kind, d, { ...own, ...near })).map(l => ModuleSource.read(l).kyr).join('\n');
 };
 describe('an errand to somebody in the country round', () => {

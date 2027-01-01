@@ -5,6 +5,8 @@ Module stately_home "The room not ready" {
   Place gates "The gates" is room outdoors.
   Entity porter: group "Whoever keeps the gates".
   Entity near: group "Somebody of the nearest town".
+  Entity miller: group "Whoever keeps the mill below the house".
+  Entity pinder: group "Whoever keeps the strays of the country round".
 
   // The house: its rooms and the ways between them are its record's (data/structures/manor.json), which its plan is
   // drawn from. The front rooms stand in one line on either side of the hall, door behind door. The passages behind

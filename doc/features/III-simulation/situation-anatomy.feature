@@ -483,7 +483,7 @@ Feature: Situations of participants, circumstances, interests, tensions and ways
       and no place on the map
     Spec: test/village-folk.test.ts
     In: the country past the town, as the people outside it tell of it
-    Test: is told a story at a time by whoever keeps a gate or a mill, with no aim and no place on the map
+    Test: is told a story at a time by whoever lives there, with no aim and no place on the map
     Status: closed (31 Dec, near-home2-1231): the keeper of the park gates tells of one as they are talked with, and of the
       next when the company has been away and come again
     When: M22-beta, World

@@ -473,18 +473,30 @@ Feature: Countries and regions
 
   Scenario: A mill on a river grows a miller, and the miller a story, written in data alone (OR-10482)
     Spec: test/wild-meetings.test.ts
-    In: somebody living at a mill
-    Test: is come to, asked, and helped: the toll-dish
+    In: a great house near the first town
+    Test: has a mill and a pinfold for neighbours, each with a part in the others' stories
+
+  @OR-14162 @P1
+  Scenario: The mill, the pinfold and the gates of the great house by the first village are one another's neighbours
+    Spec: test/picayunes.test.ts
+    In: the stories beside the first village
+    Test: have a heifer let out on the word of whoever left the gates open, and seen at the mill from then on
+    Sources: OR-14162 (the lead, 31 December; split from OR-14083)
+    Status: closed (1 Jan): data/generation/wild/chains.kyrt gives each of the three the others for its story. The heifer
+      is the mill's, and it was the great house's oats that she got into. The second rim on the toll-dish was put there
+      for the King's levy, as the candles at the house were lit, and no order had ever taken either back. A mill that has
+      corn again is good for the heifer's fine, and she stands in its race after. Each is brought up in the village by
+      whoever there has it to tell, once the company has been below, the three in one round of its houses (1 Jan).
 
   Scenario: A turf-hut on a fen grows its cutter, and the cutter a story with three ends, written from the guide alone (OR-10482)
     Spec: test/wild-meetings.test.ts
-    In: somebody living at a turf-hut, or keeping a pinfold
+    In: somebody living at a turf-hut
     Test: is come to, asked, and answered: the man in the peat
 
   Scenario: A pinfold, a kind of place the library had not had, is kept by a pinder, who lets a stray out for its fine (OR-10482)
     Spec: test/wild-meetings.test.ts
-    In: somebody living at a turf-hut, or keeping a pinfold
-    Test: is come to, asked, and helped: the heifer
+    In: a great house near the first town
+    Test: has a mill and a pinfold for neighbours, each with a part in the others' stories
 
   Scenario: The pinder sleeps by night, and the gate can be lifted: a chain is on it afterwards, and the fine dearer (OR-10482)
     Spec: test/picayunes.test.ts
