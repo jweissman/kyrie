@@ -579,6 +579,9 @@ All of it, batch by batch, is in [the news of r5](architecture/mission-22/beta/n
   behind it, and nobody beside it.
 - **The rat of the hall has its own ways of going** (OR-14320): it bounds, each foot staying where it is set; draws back before it bites, darts and
   comes back; is flung by the side a blow comes from; and is tossed over as it dies, to lie on its side.
+- The hall is smoother late in a run: at the sixteenth level the middle of the page's work in a frame is about half of what it was. Its rats
+  bound, draw back to bite and are flung by a blow. Two places of Dun Rierdan are drawn and can be walked, the Salt Quay and a
+  court of the king's house, and the city has a plan (doc/design/2027-01-01-the-form-of-the-city.md).
 
 ## Next to land
 
