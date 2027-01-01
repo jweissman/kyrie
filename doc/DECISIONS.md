@@ -5841,11 +5841,25 @@ class?" The lead's calls, which can be taken back:
 - **Its colour is its own,** and is a lit stone's: it glows on the floor about it and is told by shape and word as well, for whoever
   does not see the difference. It is none of the menu's marks (DR-031).
 
+**Amended the same evening: a calling is tried before it is taken.** The owner: "it lights up, levitates a bit, and then the circle is
+illuminated and you can't leave and a small group of enemies is summoned … you can try out your signature … and then it asks 'Be a
+[profession]?'"
+
+- **The crystal touched** lights, lifts a hand's breadth and turns. Whoever touched it is dressed and armed as that calling. The ring of
+  the floor lights round them, and its edge turns back a step as a wall does.
+- **Three shades rise within it,** of dust and the crystal's own light, and not people: they wander, run into one another, and hurt nobody.
+  For a cleric they are of the dead, and for each calling they stand as its signature likes them best, in a knot, in a line, or about one.
+- **Only the signature is given,** with its key beside it, full from the start and full again at once. It makes an end of all three when it
+  lands, with its whole weight of light and sound. Missed, it is pressed again, and the shades do not tire.
+- **Then it is asked: "Be a mage?"** *Yes* puts the other crystals low and opens the ring; *Not yet* lets the crystal down and gives back
+  the commoner's coat. To touch the crystal again at any time, or Esc, is *Not yet*. So nobody is kept who wants to go.
+- **All of it is under half a minute,** and every one may be tried in turn. Whoever has played before is asked at once, and may try it still.
+
 Trade-off: a class is chosen by walking, which is slower than a list, and is the better way in for a first time than for a fiftieth.
 Whoever has played before may be dressed already as they last were.
 
 [The ask](architecture/mission-22/beta/asks/2026-12-31-a-crystal-for-each-class.md). Adds to: DR-683, DR-686, DR-690. Rows: OR-14149,
-OR-13983.
+OR-14199, OR-13983.
 
 ### DR-692 · The hall is one engine, and whatever is tried is tried in it · 2026-12-31 · active
 

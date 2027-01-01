@@ -1761,3 +1761,14 @@ Feature: Dungeons and sites
       a pillar are each cut at the water's line; rings go out from a walker, cross, turn back from the rim and go round a pillar; a still
       pool is not worked out at all; a light crate floats and a heavy one sinks; the stars of the moon's pool go out when anybody moves
       in it; half a millisecond a frame on the owner's kind of card, and measured with a hundred people wading
+
+  @OR-14199 @P2 @requirement
+  Scenario: A crystal touched lets its calling be tried on three harmless shades, and then asks
+    Wanted: "a small group of enemies is summoned; all they do is kind of wander … you can try out your signature (it should insta-kill a
+      group of three low level enemies easily) and then it asks 'Be a [profession]?'" | the owner, 31 December
+      (asks/2026-12-31-a-crystal-for-each-class.md; DR-691)
+    How: after the crystals stand (OR-14149) and the hall has its blow (OR-14145): a ring that holds, three shades that wander by the
+      hall's own walking, and the signature of the survival game's fourth slot (DR-683), resolved by the rules on the least of foes.
+      Acceptance: the mage's first; the signature makes an end of all three from where the shades are; a shade never harms; missed, it
+      is full again at once; yes, not yet, Esc and the crystal touched again each end it, and not yet leaves nothing behind; from touch
+      to question in under thirty seconds by a player who was told nothing but the key
