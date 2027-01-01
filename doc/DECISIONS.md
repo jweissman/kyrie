@@ -5141,9 +5141,10 @@ Adds to: DR-397, DR-673. Rows: OR-14041, OR-13999.
 ### DR-657 · A share is asked after a night together, once coin has come in, and of that coin too · 2026-12-31 · active
 
 The owner, 30 December: "After a few days they should ask for a share or say they're going to walk" (DR-673), which had them
-raise it after a night's rest from the fourth day. **This comes sooner than that,** for a company that does well. Why: a life
-read for 160 presses had come to its third day and no further, a week is some five hundred presses, and few would ever be
-asked. And a yes cost nothing that could be seen: it was a part of coin not yet found. Nothing was at stake (OR-13999, OR-13781).
+raise it after a night's rest from the fourth day. **This comes sooner than that,** for a company that does well. Why: a week
+is long in presses, and few would ever be asked. Of two lives led by the page to the end of their hands' week, one came to it at its
+180th press and the other at its 377th. Of sixteen led a hundred presses by this rule, seven had been asked, eleven times in all.
+And a yes cost nothing that could be seen: it was a part of coin not yet found. Nothing was at stake (OR-13999, OR-13781).
 
 - **After a first night with the company, once it has 24 coin or more over what it had at the hiring,** they ask for an equal
   share, of what has come in since and of what is still to be found. From the fourth day they ask whatever it has.
