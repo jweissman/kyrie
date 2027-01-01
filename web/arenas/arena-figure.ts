@@ -125,10 +125,28 @@ export class ArenaFigure {
       ({ hand } = held);
       elbow = [(from[0] + hand[0]) / 2 + out[0] * 0.05, Math.max(from[1], hand[1]) + 0.07];
     }
+    if (holds === 'staff') {
+      hand = this.staff(on, [side, front], jog, back);
+      elbow = [(from[0] + hand[0]) / 2 - 0.05 * side, (from[1] + hand[1]) / 2 + 0.03];
+    }
     // What is held hangs from the hand, a little before them.
-    if (holds) { this.held(on, hand, [side * 0.16, 0.27 + front * 0.06]); }
+    if (holds && holds !== 'staff') { this.held(on, hand, [side * 0.16, 0.27 + front * 0.06]); }
     this.limb(on, [from, elbow, hand], [0.115, 'round'], far || out[1] < 0 ? ink.dim : ink.shade);
     this.shape(on, ink.skin, () => { on.arc(...hand, 0.05, 0, 7); });
+  }
+  // A staff, as the figure in the round has it (Stances.staff): at the trail as they run, all but level by the hip; and
+  // upright else, its foot set down with the left foot, by: so far before them. Gives the hand that holds it.
+  private static staff(on: CanvasRenderingContext2D, [side, front]: Spot, jog: number, by: number): Spot {
+    // Each told before them and up, as they stand or walk and as they run.
+    const [foot, hand, head] = ([[[0.15 + by, 0], [-0.5 + by * 0.3, 0.42]],
+      [[0.13 + by * 0.4, 0.62], [0.03 + by * 0.3, 0.52]],
+      [[0.12 - by * 0.2, 1.25], [0.6 + by * 0.3, 0.63]]] as const).map(([still, runs]): Spot => {
+      const [before, up] = this.part(still, runs, jog);
+      return [before * side - 0.24 * front, before * front * 0.6 + 0.24 * side * 0.4 - up];
+    }) as [Spot, Spot, Spot];
+    this.limb(on, [foot, hand, head], [0.05, 'round'], '#5d4229');
+    this.limb(on, [this.part(head, hand, 0.1), head, head], [0.085, 'round'], '#4b3420');
+    return hand;
   }
   // The hand that holds a light up, where that is seen (LightHeld), told for a body that leans so and has risen so far.
   private static raised(bearing: Bearing, [lean, tall]: Spot, rise: number): Raised {
