@@ -2292,7 +2292,7 @@ Feature: Fights that cost
   Scenario: Whoever sees a spell of a run knows at once whom it burns or holds
     Spec: test/hall-slots.test.ts
     In: the spells on the page
-    Test: flames are over in a third of a second, and go with whoever they go out from
+    Test: flames are held as long as the rules have it, go with whoever they go out from, and bend as they turn
     Sources: OR-14261 (the lead, 1 January): "Burning Hands does not read"; "a fan in front, bright at the hands and ragged at the edge, as
       wide as what it burns, so that somebody sees at once who will be caught; over in a third of a second"; of the ball, "does it throw
       light on the floor?", and of the web, "can one tell which rats are held?"
