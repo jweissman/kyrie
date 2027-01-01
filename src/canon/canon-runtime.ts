@@ -151,7 +151,7 @@ export class CanonRuntime {
       ...i.charts ? { charts: true } : {},
       ...i.charges ? { charges: i.charges } : {}, ...i.tool ? { tool: i.tool } : {},
       ...i.aids ? { aids: i.aids } : {}, ...i.serves ? { serves: i.serves } : {},
-      ...i.charm ? { charm: i.charm } : {},
+      ...i.charm ? { charm: i.charm } : {}, ...i.socket ? { socket: i.socket } : {},
       ...i.material ? { material: i.material } : {} } as RuntimeItem;
   }
   // The permanent modifiers and hooks of the traits a creature holds, with the perks that hold only somewhere (in a

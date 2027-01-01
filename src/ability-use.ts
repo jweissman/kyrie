@@ -1,7 +1,7 @@
 import { FormAttacks } from './form-attacks'; import { SpellModes } from './rules/spell-modes';
 import { AttackRoutine } from './attack-routine'; import { SaveOutcome } from './rules/save-outcome';
 import { Metamagic } from './rules/metamagic'; import { StrikeMagic } from './rules/strike-magic';
-import { SpellTargets } from './rules/spell-targets';
+import { Shots } from './rules/shots'; import { SpellTargets } from './rules/spell-targets';
 import { ApparentTime } from './apparent-time'; import { SpellSaves } from './spell-saves';
 import { SpellTurning } from './spell-wards';
 import { Reactions } from './reactions';
@@ -15,8 +15,7 @@ import { Positions } from './rules/positions';
 import { HitDicePool } from './rules/hit-dice-pool';
 import { Lasting } from './rules/lasting';
 import { Chain } from './rules/chain';
-import { Touch } from './rules/touch';
-import { SpellResistance } from './rules/spell-resistance';
+import { Touch } from './rules/touch'; import { SpellResistance } from './rules/spell-resistance';
 import { Images } from './rules/images';
 import { ShakingOff } from './rules/shaking-off';
 import { Volley } from './rules/volley'; import { Wounds } from './rules/wounds';
@@ -159,7 +158,8 @@ export class AbilityUse {
     const resisted = AbilityUse.resisted({ ability, effects: landed, targetId, expressions, context,
       area: !!area || !whole }); let applied = 0, failed = 0;
     const touched = new Set<string>(), blocked = new Set<string>(), alive = context.fighters.filter(f => f.hp > 0);
-    this.resolve({ landed, first, whole, targetId, expressions, context, actor, split }, (effect, target) => {
+    this.resolve({ landed, first, whole, targetId, expressions, context, actor, split },
+      Shots.striking(ability, context, (effect, target) => {
       if (!SpellTurning.admitted(ability, target, context, blocked)) { return false; }
       touched.add(target.id);
       const took = !Wounds.none(effect, target, context.events) && AbilityUse.effectOn(effect, target, {
@@ -167,7 +167,7 @@ export class AbilityUse {
       if (took) { applied++; }
       if (took !== 'full') { failed++; }
       return !!took;
-    });
+    }));
     context.spellSaves = prior;
     Spellcasting.channel(ability, context);
     if (applied) { PerkTriggers.after(ability, actor, alive, context); }

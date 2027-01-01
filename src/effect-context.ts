@@ -51,6 +51,8 @@ export interface EffectContext {
   bout?: boolean;
   // A heavy blow landing, gathered the turn before: whoever is braced for it turns it (HeavyBlow).
   gathered?: boolean;
+  // Whoever asks says who stands where, and moves the shots and the struck by itself (a hall): no charm does (Shots).
+  placed?: boolean;
   // Outside a fight (a hazard met, a shrine's touch, a thing used in the field): what lasts a fight does not begin.
   field?: boolean;
   // Runs a lapsing condition's effects (set by the battle, which knows how to resolve them).

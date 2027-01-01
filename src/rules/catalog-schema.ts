@@ -449,6 +449,9 @@ export interface ItemKind {
   // beside what it gives worn in the charm slot (modifiers, the larger); what it would add to a weapon it is grafted
   // onto; and whether it is a black card. What it teaches, kept, is the world's (data/rules/arcana.kyr).
   charm?: Charm;
+  // Another kind of charm, set in the socket of a spell's place and not worn (DR-710): what it does to the spell that
+  // stands there.
+  socket?: import('./shots').Shot;
 }
 // gives: the capabilities it lends whoever has it about them, carried or worn (the Bonfire's light: it burns in the
 // dark, OR-7987), projected with what they carry, as a lit candle's light is, never latched by a rule.

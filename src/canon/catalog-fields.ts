@@ -25,7 +25,7 @@ const fields = {
     'tongue', 'perk'],
   item: ['name', 'category', 'description', 'value', 'slot', 'use', 'casterLevel', 'modifiers', 'weapon', 'armor',
     'hooks', 'fuel', 'food', 'charts', 'charges', 'grants', 'unsupported', 'source', 'tool', 'aids', 'serves', 'omits', 'rank', 'portrait',
-    'points', 'tier', 'drops', 'idle', 'charm',
+    'points', 'tier', 'drops', 'idle', 'charm', 'socket',
     'mass', 'carries'],
   weapon: ['damage', 'type', 'kind', 'weight', 'missile', 'intercept', 'natural', 'tags', 'triggers'],
   armor: ['ac', 'weight', 'type'],
