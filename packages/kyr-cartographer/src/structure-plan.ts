@@ -41,7 +41,7 @@ export class StructurePlan {
   }
   private plan(): FloorPlan {
     const { record, ground: { width, height } } = this,
-      { theme, land, wall, thick, foot, piers, monoliths, trees, tiers, worn, marks, breaches, yards } = record;
+      { theme, land, wall, thick, foot, piers, monoliths, trees, spans, tiers, worn, marks, breaches, yards } = record;
     const joined = record.ways.filter(w => this.rooms.has(w.a) && w.b !== undefined && this.rooms.has(w.b));
     const windows = StructureWindows.of(record, this.floor).map(w => ({ ...w, room: this.called(w.room) }));
     const ways = joined.map(w => this.way(w)), rooms = [...this.rooms.values()];
@@ -53,10 +53,14 @@ export class StructurePlan {
         && { wall }, ...thick !== undefined
         && { thick },
         ...foot !== undefined && { foot }, ...piers !== undefined && { piers }, ...monoliths && { monoliths },
-        ...trees && !this.floor && { trees }, ...worn !== undefined && { worn },
+        ...trees && !this.floor && { trees }, ...spans && !this.floor && { spans }, ...this.skies(), ...worn !== undefined && { worn },
         ...windows.length && { windows },
         ...!this.floor && { ...tiers && { tiers }, ...breaches && { breaches },
           ...yards && { yards: yards.map(y => ({ ...y, by: y.by.map(id => this.called(id)) })) } } } };
+  }
+  private skies(): { sky?: readonly (readonly Point[])[] } {
+    const sky = this.record.rooms.filter(r => r.sky && this.rooms.has(r.id)).map(r => r.outline);
+    return sky.length ? { sky } : {};
   }
   private called(id: string): string { return this.names.rooms?.get(id) ?? id; }
   private known(id: string): string { return this.names.ways?.get(id) ?? id; }

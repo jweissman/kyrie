@@ -2,6 +2,7 @@ import type { Box, Point, PropPatterns, Side } from 'kyr-cartographer';
 import { ArenaDraft } from './arena-draft';
 import type { Arena } from './arena-types';
 import { ArenaWings } from './arena-wings';
+import { GreatArcade } from './great-arcade';
 import { KingsChapel } from './kings-chapel';
 import { Walling, type Recess } from './walling';
 
@@ -19,7 +20,8 @@ export class HallOfTheTree {
   private static readonly deep = 50;
   // The hall with all that is built on to it, one ground.
   static of(key: string, props: PropPatterns): Arena {
-    return ArenaWings.joined(this.alone(key, props), [KingsChapel.behind([148, 1.5], 'hall')]);
+    return ArenaWings.joined(this.alone(key, props), [KingsChapel.behind([148, 1.5], 'hall'),
+      GreatArcade.south([148, 95], 'hall')]);
   }
   static alone(key: string, props: PropPatterns): Arena {
     const d = new ArenaDraft(key, this.size), { round, cut } = ArenaDraft, { deep } = this;

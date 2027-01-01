@@ -1,3 +1,4 @@
+import { Arches } from './arches';
 import type { Brush } from './brush';
 import { Coarse } from './coarse';
 import { Field } from './field';
@@ -25,6 +26,7 @@ export class Shade {
       near.at[s] = Math.max(0,
         1 - 0.62 * Math.min(1, (1 - near.at[s]!) * 1.25) - 0.38 * Math.min(1, (1 - far.at[s]!) * 1.1));
     }
+    const arches = Arches.shadow(sheet), spans = arches && new Coarse(arches, unit / Shade.samples, wide);
     const leaves = on.canopy && new Coarse(on.canopy, unit / Shade.samples, wide);
     const corners = new Coarse(near, unit / 4, wide);
     const foot = new Field(wide, tall);
@@ -36,15 +38,19 @@ export class Shade {
     this.feet = feet;
     this.soft = new Field(wide, tall);
     for (let y = 0, s = 0; y < tall; y++) {
-      const light = corners.read(y), crown = leaves?.read(y);
+      const light = corners.read(y), crown = leaves?.read(y), span = spans?.read(y);
       for (let x = 0; x < wide; x++, s++) {
-        const sun = crown ? 1 - 0.32 * crown[x]! : 1;
+        const sun = (crown ? 1 - 0.32 * crown[x]! : 1) * (span ? 1 - 0.55 * span[x]! : 1);
         if (!open.at[s]) { this.soft.at[s] = sun; continue; }
         const thing = Math.min(1, Math.max(0, feet.at[s]! - on.paint[s * 4 + 3]! * 0.6));
         this.soft.at[s] = light[x]! * (1 - 0.5 * thing) * sun;
       }
     }
     this.cast = this.shadows(sheet, on, walls);
+    // What lies in the shadow of an arch is no darker for that of its pier.
+    for (let y = 0, s = 0; spans && y < tall; y++) {
+      for (let x = 0, span = spans.read(y); x < wide; x++, s++) { this.cast.at[s]! *= 1 - span[x]!; }
+    }
   }
   // Row after row, the height the light goes over the floor at: as high as what it has just passed, and a point lower
   // for every row since.
