@@ -24,7 +24,7 @@ interface Went { lasted: number; near: number; goes: number; fell: number; harm:
 //   bun scripts/survival/hall-builds.ts [runs] [seconds]                   how each goes by its own hand, and others'
 export class HallBuilds {
   static readonly all: Readonly<Record<'fire' | 'shield' | 'many', Build>> = {
-    fire: { spells: ['burning_hands', 'flaming_sphere', 'fireball'], plays: 'keeps', weak: 'archer', primary: 'burning_hands',
+    fire: { spells: ['burning_hands', 'flaming_sphere', 'fireball'], plays: 'minds', weak: 'archer', primary: 'burning_hands',
       charms: { grafts: { burning_hands: ['widen', 'fork'], flaming_sphere: ['chain'], fireball: ['chain'] } } },
     shield: { spells: ['force_shield'], plays: 'stands', weak: 'ogre', primary: 'force_shield',
       charms: { slots: { signature: 'echo' }, grafts: { force_shield: ['return', 'echo'] } } },
