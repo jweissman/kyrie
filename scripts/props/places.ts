@@ -4,7 +4,7 @@ import { readFileSync } from 'node:fs';
 import places from '../../data/generation/places.json';
 import { CityWards } from '../../src/topology/city/city-wards';
 import { subjects, type Use } from './tags';
-import type { Item } from './inventory';
+import type { Item, Selection } from './inventory';
 
 interface Cell { copies: number; kinds: Record<string, number> }
 interface Sample { name: string; source: string; cells: Record<Use, Cell> }
@@ -51,7 +51,7 @@ export class Places {
     }
     return { name, source, cells };
   }
-  static report(items: readonly Item[]): string {
+  static report(items: readonly Selection[]): string {
     const lines = ['Distinct fixture kinds / placements, including grounds', 'Place | ' + this.uses.join(' | ') + ' | Sample'];
     const samples = this.of(items);
     for (const sample of samples) {
@@ -62,6 +62,13 @@ export class Places {
       const spare = items.filter(i => i.group === 'fixture' && i.use === use &&
         samples.every(s => !s.cells[use].kinds[i.id]));
       lines.push(`\n${use} · absent from these samples\n${spare.map(i => i.id).join(' ')}`);
+    }
+    const fixtures = items.filter(i => i.group === 'fixture');
+    lines.push('\nVisual role | Kinds | Absent from samples | Of those, shown in studies');
+    for (const role of new Set(fixtures.map(i => i.role))) {
+      const kinds = fixtures.filter(i => i.role === role);
+      const missing = kinds.filter(i => samples.every(s => !s.cells[i.use].kinds[i.id]));
+      lines.push([role, kinds.length, missing.length, missing.filter(i => i.studies.length).length].join(' | '));
     }
     return lines.join('\n');
   }

@@ -1,11 +1,16 @@
 import { PlanRelief, StructurePlan, type FloorPlan, type Glazing, type Hanging, type Motif, type Picture,
-  type PlanFixture, type StructureCut, type StructureLaid } from 'kyr-cartographer';
+  type Structure, type PlanFixture, type StructureCut, type StructureLaid } from 'kyr-cartographer';
 import { Pictures } from '../arenas/pictures';
 import { Inventory, type Item } from './inventory';
 
 // Render a tray at a time. Each tile keeps the floor, light and contact shadows of the game.
 export class Plates {
   private static readonly side = 112;
+  static room(record: Structure): string {
+    const plan = StructurePlan.of(record), [x, y, w, h] = plan.rooms[0]!.at;
+    const view = new PlanRelief(plan, 40, { part: [x - 1, y - 3, w + 2, h + 4], close: true });
+    return Pictures.png(view.picture(record.id)).toString('base64');
+  }
   static of(items: readonly Item[]): string[] {
     const pictures = items.map(() => '');
     const trays = new Map<number, number[]>();

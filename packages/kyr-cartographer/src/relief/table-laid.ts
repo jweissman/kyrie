@@ -180,6 +180,49 @@ export class TableLaid extends Tables {
     this.put([78, -36], 0.5).line(clay, [8, 18], [-10, 0], [8, 0]).disc(wine, [9, 7], [12, 0]);
     this.put([-60, 42], 0.1).slab([196, 186, 164], 1, [-34, -14, 68, 28]);
   }
+  // A relief block and the first impression, with the same branch reversed on the paper.
+  private proofs(): void {
+    for (const [i, x] of [-130, 10].entries()) {
+      const z = i ? 2 : 10, colour = i ? dark : pale, sign = i ? -1 : 1;
+      this.put([x, 0], i ? 0.12 : -0.04).slab(i ? page : dark, z, [-54, -68, 108, 136]);
+      this.line(colour, [z + 1, 5], [-16 * sign, 36], [12 * sign, -40]);
+      for (let k = 0; k < 5; k++) {
+        const a = (k * 5 - 12) * sign, b = 24 - k * 13, d = (k % 2 ? -1 : 1) * sign;
+        this.flat(colour, z + 2, [a, b], [a + d * 12, b - 18], [a + d * 27, b - 20], [a + d * 18, b - 4]);
+      }
+      this.slab(i ? red : pale, z + 1, [-36, 47, 72, 5], z);
+    }
+    this.put([136, -22]).disc(lead, [9, 38]).disc([28, 28, 36], [10, 32]);
+    this.put([137, 38], -0.14).slab(clay, 9, [-60, -5, 115, 10]).slab(dark, 16, [-52, -15, 54, 30]);
+  }
+  // The thread leads from a half-finished flower to the reel.
+  private stitching(): void {
+    const blue: Colour = [40, 94, 117], silk: Colour = [226, 149, 61];
+    this.put([-148, 0], -0.05).slab(blue, 8, [-58, -52, 116, 104]).slab(page, 16, [-54, -44, 114, 92], 8)
+      .slab(red, 24, [-50, -38, 108, 80], 16).slab(silk, 25, [-40, -38, 8, 80], 24);
+    this.put([0, 0]).disc(brass, [9, 69]).disc(blue, [10, 61]).disc(silk, [11, 10]);
+    for (let i = 0; i < 6; i++) {
+      this.put([0, 0], i * Math.PI / 4).flat(page, 12, [11, 0], [31, -11], [48, 0], [31, 11]);
+    }
+    this.put([0, 0]).line(silk, [13, 4], [32, -27], [66, -8], [104, -20], [136, -18]);
+    this.put([146, -26]).disc(clay, [5, 28]).disc(silk, [32, 22]).slab(clay, 36, [-24, -24, 48, 48], 32);
+    this.put([150, 42], -0.28).line(lead, [5, 7], [-54, 0], [44, 0]).disc(page, [6, 6], [44, 0]);
+  }
+  private remedies(): void {
+    const sage: Colour = [69, 111, 67], glaze: Colour = [58, 111, 110];
+    this.put([-140, 0]).disc(paper, [34, 50]).disc(ink, [35, 41]).disc(sage, [36, 32]);
+    this.rod(pale, 10, this.local([0, 0], 38), this.local([44, -46], 72));
+    this.put([6, 0], -0.08).slab(page, 2, [-64, -57, 128, 114]);
+    for (const [i, y] of [-36, 0, 35].entries()) {
+      this.line(sage, [4, 4], [-48, y + 6], [32, y - 6])
+        .flat(sage, 5, [-16, y], [8, y - 21], [26, y - 18], [16, y - 6])
+        .disc(i === 1 ? red : brass, [7, 12], [32, y - 4]);
+    }
+    for (const [x, y] of [[130, -31], [179, 16], [119, 31]] as const) {
+      this.turn(glaze, x, y, 49, 19, 52, 23, 77, 23, 85, 12, 94, 12, 94, 0);
+      this.put([x, y]).disc(pale, [50, 9]);
+    }
+  }
   private man(at: Point, z: number, light: boolean): void {
     const c: Colour = light ? [216, 204, 174] : [40, 26, 28];
     this.disc(ThingBrush.of3(c, 0.8), [z + 5, 8], at).disc(c, [z + 20, 5, z + 14], at);

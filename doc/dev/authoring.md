@@ -1245,7 +1245,18 @@ choices of a cycle, even ones that might be crowded out. The sample filter count
 For a named pattern use the room list in `prop-patterns.json`. A small drawing or a pattern part is a layer
 inside a recipe. A cut needs a fixture with a position and facing. A hanging needs a clear wall.
 
-For new kinds, give the fitting a subject in `scripts/props/tags.ts`. This is a builder's search aid.
+Try `bun scripts/props.ts focus metal fixture` or `bun scripts/props.ts embroidery`. In the picker, choose
+a **Room study** to see the pieces in place. Choose **Copy room JSON** for the complete structure,
+including the floor, opening and repeated pieces. **Shortlist room** keeps one of each design. Open a card
+for links back to its studies. Append `#studies` or a study id such as `#silk` to open a room directly.
+
+A visual role suggests a first use in a composition. A focus draws the eye, support explains the activity,
+rhythm invites repetition, an accent breaks it and ground softens an edge. Components belong inside a
+recipe. Surface names the characteristic visible material. A search includes the vocabulary of the studies
+using a piece. The room request filter continues to read the generation tables.
+
+For new kinds, give the fitting a subject in `scripts/props/tags.ts` and a role and surface in
+`scripts/props/composition.ts`. These are search aids for builders.
 The world determines the actions available to the player.
 
 To choose a whole fitting, use a list in `fixtureCycles` in `prop-patterns.json`. The list gives

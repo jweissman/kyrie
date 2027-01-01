@@ -5804,6 +5804,11 @@ In the [town courts](architecture/mission-22/beta/asks/2027-01-01-town-courts.md
 A mark of wealth is the length of the walk to a private seat. A mark of want is the sharing of a pump,
 a drying line and a bench. The wares, even at a distance, distinguish one seller from the next.
 
+For [choosing a group](architecture/mission-22/beta/asks/2027-01-01-composition.md), a fitting has a suggested
+visual role and a surface in the builder’s inventory. Keep these apart from its primary use. Count the
+[room studies](design/2027-01-01-prop-inventory.md#choosing-a-composition) separately so an example never
+fills a gap in the places under review.
+
 The [smith’s hood](architecture/mission-22/beta/asks/2027-01-01-forge-hood.md) rests on four iron beams.
 Each corner sits on a capped post and the front has two diagonal braces. Leave the ends open so that the
 supports can be seen from the side as well as across the fire.

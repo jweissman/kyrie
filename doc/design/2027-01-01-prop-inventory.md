@@ -2,6 +2,57 @@
 
 1 January 2027 · [DR-687](../DECISIONS.md#dr-687--the-tools-on-a-plan-tell-the-work-of-the-room--2026-12-31--active)
 
+## Choosing a composition
+
+The first inventory had 1,053 entries. Of these, 598 described a trade bench by a pair of drawings.
+Only eight described the contents of an ordinary table or shelf. Of 172 fixture kinds, 126 had no extra
+search tags beyond the classification, source and room information. A search for a metal focal piece
+or a repeating seat had no direct answer. The picker now carries a visual role and a characteristic
+surface. The room studies also connect related objects across different uses.
+
+| Suggested role | Fixture kinds | Absent from nine samples | Newly shown in studies |
+| --- | ---: | ---: | ---: |
+| Focus | 43 | 20 | 4 |
+| Support | 49 | 12 | 2 |
+| Rhythm | 33 | 7 | 3 |
+| Accent | 30 | 10 | 3 |
+| Ground | 17 | 11 | 1 |
+| Total | 172 | 60 | 13 |
+
+The nine samples are the first four places and the five town courts. Count a fixture once across their
+union. Keep the studies separate so a demonstration cannot improve the result for the places being
+reviewed. Run `bun scripts/props.ts report` to repeat the comparison.
+
+**Begin with an action and its empty space.** A family gathers at the font. Someone has to turn from the
+press with a wet sheet. A smith needs clearance at the anvil. Furnish the edges of that space first.
+Repeat one shape along a useful line, then stop it at a crossing. Try a single change of surface or light
+near the work. In the sewing room the round wheel recurs in the hoop and the flower in the lattice.
+The lamp picks out the thread. A second tall screen would hide the work.
+
+**Let a small piece lead.** Twenty potential focal pieces already sat outside the samples. The new
+table settings put the evidence of a particular task on an existing surface. The block and its reversed
+print, the unfinished stitch and the ground herbs all use the same trestle. In another room a table
+with a setting can support a larger piece. The role is a starting suggestion, never a placement rule.
+
+**Try each in the same bay.** Each study has a twelve by eight floor and a two-square entrance at the
+south. Copy the whole room for the spacing, or use its cards to change the selection.
+
+| Study | Start with | Leave clear |
+| --- | --- | --- |
+| The first impression | Screw press and proof | The turn with a wet sheet |
+| The unfinished flower | Embroidery beside the wheel | The seat beside the screen |
+| The apothecary | Mortar and cut herbs | The way from washstand to bed |
+| The transit | Telescope and chart | The middle of the roof |
+| The naming chapel | Font between two lights | The gathering inside the pews |
+| The pigeon post | Letter facing three sets of boxes | The crossing to the birds |
+| The bee court | Well across from paired hives | The path outside the flower beds |
+| The smith’s reach | Fire, anvil and tools | The swing of a hammer |
+
+**Where to look next.** Eleven of the seventeen ground pieces were missing, largely because the samples
+favour interiors and paved courts. Try a wet bank, a dry verge and a cave mouth before making more plants.
+There is also just one pottery fixture in the surface index, the urn. The crocks on a shelf suggest a
+small family of open, lidded and pouring vessels for a kitchen or a potter’s yard.
+
 ## Five courts for the town
 
 The generated market and gatehouse now use 30 kinds in 59 placements. Eight dry stalls used to

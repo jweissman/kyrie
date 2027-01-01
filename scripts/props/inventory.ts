@@ -5,6 +5,8 @@ import patterns from '../../data/generation/prop-patterns.json';
 import stands from '../../data/generation/stands.json';
 import { PropBook, type PropTable } from '../../src/topology/prop-book';
 import type { StandTable } from '../../src/topology/stood-places';
+import { Studies } from './studies';
+import { CompositionTags, type Composition } from './composition';
 import { cycles, drawings, fittings, subjects, wayside, type Subject, type Use } from './tags';
 
 type Group = 'fixture' | 'pattern' | 'setting' | 'cut' | 'profession' | 'ancestry' | 'window' | 'hanging' | 'part' | 'motif';
@@ -13,7 +15,10 @@ export interface Item {
   tags: readonly string[]; rooms: string[]; source: string; value: object; size: Point;
 }
 
+export type Selection = Item & Composition & { studies: string[]; contexts: string[] };
+
 const settings = { chart: 'study', letter: 'study', volumes: 'study', game: 'leisure', loaves: 'food',
+  proofs: 'study', stitching: 'workshop', remedies: 'workshop',
   roots: 'food', cups: 'food', crocks: 'storage' } satisfies Record<StructureLaid, Subject>;
 const sizes: Partial<Record<StructureThing, Point>> = {
   foldingscreen: [3, 1], counter: [2, 1], pilgrimcot: [2, 1], reliquary: [2, 1],
@@ -30,7 +35,7 @@ export class Inventory {
   private static readonly roles = (stands as unknown as StandTable).roles;
   private static readonly patterns = 'prop-patterns.json · rooms';
   private static readonly plain = 'stands.json · pieces';
-  static all(): Item[] {
+  static all(): Selection[] {
     const base = (Object.keys(fittings) as (keyof typeof fittings)[]).map(id => this.basic(id, fittings[id]));
     const laid = (Object.keys(settings) as StructureLaid[]).map(id =>
       this.basic(id === 'crocks' ? 'shelf' : 'table', settings[id], id));
@@ -39,7 +44,10 @@ export class Inventory {
       source: 'StructureFixture', value: { kind: 'gem', cut: id } }));
     const named = Object.keys(this.table.patterns).map(id => this.named(id));
     return [...base, ...named, ...laid, ...gems, ...this.walls(), ...this.pairs('ancestry'), ...this.pairs('profession'),
-      ...this.drawings()];
+      ...this.drawings()].map(item => {
+      const studies = Studies.forItem(item);
+      return { ...item, ...CompositionTags.of(item), studies, contexts: Studies.terms(studies) };
+    });
   }
   // Small drawings can be used on a bench, panel or hanging. They are not loose treasure in a room.
   private static drawings(): Item[] {

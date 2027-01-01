@@ -8,6 +8,13 @@ export class CourtStone {
     if (id !== 'market') { stone[id](); }
     return stone.marks;
   }
+  static medallion(x: number, y: number, radius: number, points: number): StructureMark[] {
+    const stone = new CourtStone();
+    stone.round(x, y, radius, 1);
+    stone.round(x, y, radius - 0.19);
+    stone.star(x, y, radius - 0.34, points);
+    return stone.marks;
+  }
   private band(at: Point[], tone = 0, wide = 0.08): void {
     this.marks.push({ lies: 'inlay', line: true, at, tone, wide });
   }

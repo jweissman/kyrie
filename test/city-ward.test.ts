@@ -2,6 +2,8 @@ import { describe, expect, it } from 'bun:test';
 import { harbour, Harbour, LooseThings, PlanChecks, PlanStops, PlanTurn, Reach, StoreysStand,
   StructurePlan, StructureWalked, Town, town, type Quarter,
   type PlaceBook, type Point } from 'kyr-cartographer';
+import { Inventory } from '../scripts/props/inventory';
+import { Studies } from '../scripts/props/studies';
 import places from '../data/generation/places.json';
 import { ArenaSheets } from '../src/topology/arenas/arena-sheets';
 import { BridgeWard } from '../src/topology/city/bridge-ward';
@@ -159,5 +161,36 @@ describe('the five town courts', () => {
         }
       }
     }
+  });
+});
+
+describe('a builder choosing a group of fittings', () => {
+  const items = Inventory.all();
+  it('distinguishes the job in a composition from the use and the name of a component', () => {
+    const find = (group: string, id: string) => items.find(i => i.group === group && i.id === id)!;
+    expect(find('fixture', 'smithforge')).toMatchObject({ role: 'focus', material: 'metal', use: 'functional' });
+    expect(find('fixture', 'pew').role).toBe('rhythm');
+    expect(find('fixture', 'roots').role).toBe('ground');
+    expect(find('setting', 'roots').role).toBe('support');
+    expect(find('motif', 'letter').studies).toEqual([]);
+    expect(find('setting', 'letter').studies).toEqual(['post']);
+    expect(find('setting', 'stitching').contexts).toContain('embroidery');
+    expect(items.filter(i => i.role !== 'component' && !i.material)).toEqual([]);
+  });
+  it('keeps each room study walkable from its entrance and every study choice in the picker', () => {
+    const rooms = Studies.arrangements(), settings = new Set<string>();
+    expect(new Set(rooms.map(s => s.id)).size).toBe(rooms.length);
+    for (const record of rooms) {
+      const plan = StructurePlan.of(record);
+      expect([...StructureWalked.wrong(record), ...PlanChecks.wrong(plan)]).toEqual([]);
+      const reach = new Reach(PlanStops.of(plan), 1), far = reach.from([7.5, 8.5]);
+      expect([record.id, Reach.lost(reach.fits, far)]).toEqual([record.id, 0]);
+      const keys = new Set(record.fixtures.map(f => f.laid ? 'setting/' + f.laid : 'fixture/' + f.kind));
+      for (const f of record.fixtures) { if (f.laid) { settings.add(f.laid); } }
+      for (const w of plan.shapes?.windows ?? []) { if (w.glazing) { keys.add('window/' + w.glazing); } }
+      const choices = items.filter(i => i.studies.includes(record.id)).map(i => i.group + '/' + i.id);
+      expect(choices.sort()).toEqual([...keys].sort());
+    }
+    for (const id of ['proofs', 'stitching', 'remedies']) { expect(settings.has(id)).toBe(true); }
   });
 });

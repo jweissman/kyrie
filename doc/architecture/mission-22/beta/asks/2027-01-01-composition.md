@@ -1,0 +1,1 @@
+Let's try to analyze the design library a little more and think about the tags you built, whether they can be deepened at all; and what overall would help improve selection and "tastefulness" of compositions? It would also be good just to try to fill in negative space and things that seem to be missing
