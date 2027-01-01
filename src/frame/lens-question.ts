@@ -87,11 +87,12 @@ export class LensQuestion {
     // Leave it for now takes a place of the four where it stands (rule 2: everything counted; OR-9020: the census over
     // every page of a lens found a thing focused beside the place's kept rows drawn five).
     const room = LensDrawn.per - (view.leave && back ? 1 : 0);
-    const kept = this.fit(at.kept, room, view.rows.length, !!focused.length);
-    const pages = Paging.of(view.rows, room, 0, { lead: kept.length }).pages;
+    const kept = this.fit(at, room, view.rows.length, !!focused.length);
+    const own = this.led(view.rows, Math.max(1, room - 1 - kept.length));
+    const pages = Paging.of(own, room, 0, { lead: kept.length }).pages;
     const thing = focused[0]?.startsWith('thing:') ? focused[0].slice('thing:'.length) : undefined;
     for (let page = 0; page < pages; page++) {
-      const paged = Paging.of(view.rows, room, page, { lead: kept.length }), to: Record<string, string> = {};
+      const paged = Paging.of(own, room, page, { lead: kept.length }), to: Record<string, string> = {};
       const rows = paged.shown.map(r => {
         if (!LensFocus.unit(r)) { return this.act(r, lens); }
         const id = this.unitId(lens, r.key);
@@ -108,22 +109,29 @@ export class LensQuestion {
             note: `${paged.at + 1} of ${paged.pages}` }] : []] };
     }
     // Each thing gathered, focused from the page it stands on, and back to that page.
-    for (const r of view.rows) {
+    for (const r of own) {
       if (!LensFocus.unit(r)) { continue; }
       const on = Array.from({ length: pages }, (_, n) => n)
-        .find(n => Paging.of(view.rows, room, n, { lead: kept.length }).shown.includes(r)) ?? 0;
+        .find(n => Paging.of(own, room, n, { lead: kept.length }).shown.includes(r)) ?? 0;
       this.walk(at, [...focused, r.key], this.key(focused, on));
     }
   }
-  // The kept rows a page of the room has place for beside the turn of its pages (rule 2: everything counted): all where
-  // the lens's own rows fit beside them, else one fewer than the room, the last kept (the way out, LensKept) among
-  // them. Three kept with Leave it for now and More… had drawn five in the pit (one-menu census, s4's mage; OR-10270).
-  // opened: a thing focused is what was asked for, and is shown: what is kept has the room it leaves, and is on the
-  // page it is left for. Two ways kept beside Leave it and More… had been all there was of three stamps (OR-14236).
-  private static fit(kept: Choice[], room: number, rows: number, opened: boolean): Choice[] {
-    if (kept.length + rows <= room || (!opened && kept.length < room)) { return kept; }
-    const n = Math.max(0, opened ? room - rows : room - 1);
-    return n ? [...kept.slice(0, n - 1), kept.at(-1)!] : [];
+  // The kept rows a page of the room has place for beside the lens's own (rule 2: everything counted): all where those
+  // fit beside them, else what they leave. What was turned to is shown: a thing focused whole, where there is room
+  // for it, and of a lens one row at least beside the turn of its pages, which two or three kept had filled, with
+  // nothing of what was pressed for (the stamps of a strong-box, OR-14236). Of those kept the aim's gold stays first
+  // of all, then the way out, the last of them (LensKept).
+  private static fit({ kept, drawn }: { kept: Choice[]; drawn: Drawn }, room: number, rows: number, opened: boolean):
+    Choice[] {
+    const n = kept.length + rows <= room ? kept.length : Math.max(0, opened ? room - rows : room - 2);
+    const gold = drawn.kept.findIndex(p => !!p.continues);
+    const first = [...new Set([...gold < 0 ? [] : [gold], kept.length - 1, ...kept.keys()])].slice(0, n);
+    return kept.filter((_, i) => first.includes(i));
+  }
+  // The lens's own rows, the one that bears the aim's gold first where the first page (first: its places) left it off.
+  private static led(rows: Row[], first: number): Row[] {
+    const gold = rows.findIndex(r => (LensFocus.unit(r) ? r.acts : [r]).some(a => 'continues' in a && !!a.continues));
+    return gold < first ? rows : [rows[gold]!, ...rows.toSpliced(gold, 1)];
   }
   // An act of the lens as a row of its question: by its choice, its words and its command.
   private static act(a: LensAct | Promoted, lens: Lens): Choice {

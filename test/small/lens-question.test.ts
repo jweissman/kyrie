@@ -96,6 +96,18 @@ describe('a lens focused beside the rows it keeps', () => {
     const focused = levels.find(l => l.focused.length && l.page?.at === 0)!;
     expect(focused.rows.map(r => r.id)).toEqual(['coins/1', 'coins/2', 'coins/3', LensQuestion.leaveId('things')]);
   });
+  // And so a lens just turned on: three kept and the turn had been all its first page (OR-9020), a press that showed
+  // nothing of what was pressed for. The gold is on it, the lens's own or what is kept; then the way out.
+  it('shows a row of its own on its first page, and the aim\'s gold, whatever is kept', () => {
+    const gold = <T extends LensAct>(a: T): T => ({ ...a, continues: true });
+    const first = (rest: LensAct[], kept: LensAct[]) => LensQuestion.of(at({ promoted: [], rest, aspects: [], kept } as
+      unknown as Lensed), 'things')!.levels[LensQuestion.first]!.rows.map(r => r.id.replace('lens:things:', ''));
+    const own = [1, 2, 3, 4, 5].map(n => act(`stone${n}`, 1)), [dark, aim, out] = ['dark', 'aim', 'out'].map(k => act(k, 1));
+    expect(first(own, [dark!, aim!, out!])).toEqual(['dark/1', 'out/1', 'stone1/1', 'more']);
+    expect(first(own, [dark!, gold(aim!), out!])).toEqual(['aim/1', 'out/1', 'stone1/1', 'more']);
+    expect(first([...own.slice(0, 4), gold(own[4]!)], [dark!, aim!, out!])).toEqual(['dark/1', 'out/1', 'stone5/1', 'more']);
+    expect(first(own.slice(0, 1), [dark!, aim!, out!])).toEqual(['dark/1', 'aim/1', 'out/1', 'stone1/1']);
+  });
 });
 const move = (id: string, label = id): Choice => ({ id, label, tone: 'ability', command: id });
 const section = (id: string, choices: Choice[]): Section => ({ id, title: id, tone: 'ability', glyph: '', choices });
