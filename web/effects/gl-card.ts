@@ -1,4 +1,5 @@
 import type { Box, Rgb } from './effect-types';
+import { HallClock } from './hall-clock';
 
 // Corners told once and kept by the card, to be drawn as often as is wanted.
 export interface Kept { buffer: WebGLBuffer; long: number }
@@ -17,6 +18,7 @@ export interface Shaders { source: string; corners?: string }
 // for; its pictures; and what is told of each corner, four numbers to a name. Without such a card it cannot be made.
 export class GlCard {
   readonly gl: WebGL2RenderingContext;
+  readonly clock: HallClock;
   private readonly programs = new Map<string, Map<string, Program>>();
   private readonly told: WebGLBuffer;
   constructor(readonly canvas: HTMLCanvasElement, private readonly corners: string,
@@ -24,7 +26,7 @@ export class GlCard {
     const gl = canvas.getContext('webgl2', { alpha: false, antialias: false, depth: true,
       powerPreference: 'high-performance' });
     if (!gl) { throw new Error('There is no WebGL here.'); }
-    this.gl = gl;
+    [this.gl, this.clock] = [gl, new HallClock(gl)];
     this.told = gl.createBuffer()!;
     for (const i of each.keys()) { gl.enableVertexAttribArray(i); }
     this.from(this.told);

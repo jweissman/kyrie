@@ -14,12 +14,12 @@ export class EffectPlan {
   // A grain's whole way round (the shader's grid of 64, times the hundred that its smallest steps are counted in).
   private static readonly round = 6400;
   // The pictures of what is in view: for each effect its smoke, or whatever else has no edge, behind the rest; and
-  // the rest of it, in one.
-  static cells(effects: readonly Effect[], view: View, seconds: number): Cell[] {
+  // the rest of it, in one. clear: with nothing behind it.
+  static cells(effects: readonly Effect[], view: View, seconds: number, clear = false): Cell[] {
     return effects.flatMap(of => {
       if (!EffectPlan.sees(view, of.at, EffectPlan.far(of))) { return []; }
       const layers = EffectPlan.layers(of, seconds).filter(l => of.size * view.scale >= (l.what.least ?? 0));
-      return [true, false].flatMap(soft => {
+      return (clear ? [false] : [true, false]).flatMap(soft => {
         const those = layers.filter(l => EffectPlan.soft(l.what) === soft);
         return those.length ? EffectPlan.cell(of, those, view) ?? [] : [];
       });
@@ -90,7 +90,7 @@ export class EffectPlan {
       return { name, what, up, own: EffectPlan.own(`${key}/${name}`), broad: name === substance ? 1 : what.broad ?? 1 };
     });
   }
-  private static soft({ hides, grain }: Substance): boolean { return hides === 1 && !grain.sharp; }
+  static soft({ hides, grain }: Substance): boolean { return hides === 1 && !grain.sharp; }
   private static cell(of: Effect, layers: Layer[], view: View): Cell | undefined {
     const within = EffectPlan.about(of, layers);
     return EffectPlan.placed({ of, shape: shapes[of.shape]!, layers, within }, view);

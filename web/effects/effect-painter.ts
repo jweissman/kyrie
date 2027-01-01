@@ -69,10 +69,15 @@ export class EffectPainter {
         batch.of.push([cell, layer]);
       }
       for (const b of batches.values()) {
+        this.timed(b);
         for (const [cell, layer] of b.of) { this.told(cell, layer, deep(cell)); }
         this.batch(b);
       }
     }
+  }
+  // What burns costs what it does, and its smoke apart from it; a light or a mist is named by whoever asks for it.
+  private timed({ what, lights }: Batch): void {
+    if (!lights && !what.lies) { this.card.clock.at(EffectPlan.soft(what) ? 'smoke' : 'flames'); }
   }
   private told(cell: Cell, layer: Layer, deep: number): void {
     const { of, on, shape, lights, within: [l, d, r, u] } = cell, { broad, own, up, what } = layer;
