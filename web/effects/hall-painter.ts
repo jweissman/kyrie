@@ -66,7 +66,7 @@ export class HallPainter implements ArenaPainter {
     this.of(arena);
     await this.card.ahead(HallPainter.shaders, wait);
     await this.sheet.ahead(wait);
-    if (arena.water?.length) { await this.netted(); }
+    if (arena.water?.length || arena.overhead?.length) { await this.netted(); }
   }
   private async netted(): Promise<void> {
     if (this.net || location.protocol === 'file:') { return; }
@@ -166,8 +166,8 @@ export class HallPainter implements ArenaPainter {
       floor: new HallFloor(card, blocks, { shown, deep: HallPainter.deep(arena), far: HallStanding.deeps.floor }),
       things: new HallThings(card, this.sheet, new LitFigure(blocks), shown),
       effects: new EffectPainter(card, new FireLight(blocks)),
-      thrown: new ThrownLight(card, { water: arena.water ?? [], blocks, deep: HallPainter.deep(arena),
-        far: HallStanding.deeps.floor }) };
+      thrown: new ThrownLight(card, { water: arena.water ?? [], overhead: arena.overhead ?? [], blocks,
+        deep: HallPainter.deep(arena), far: HallStanding.deeps.floor }) };
     this.known.set(arena, made);
     return made;
   }
