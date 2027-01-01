@@ -44,12 +44,12 @@ export class HallRules {
   private said({ data }: MessageEvent<Said>): void {
     if ('ready' in data) { this.you = data.ready; return; }
     if (!this.you) { return; }
-    if ('films' in data) { this.filmed?.(data.films); return; }
+    if ('film' in data) { this.filmed?.(data.film, data.n); return; }
     if ('pack' in data) { this.you = data.you; this.packed?.(data); return; }
     this.heard.push(data);
   }
-  // Who shows the films of what a level offers.
-  filmed?: (films: readonly Film[]) => void;
+  // Who shows the film of one of the things that a level offers.
+  filmed?: (film: Film, n: number) => void;
   // What is asked of the things of whoever plays, or only to be shown them, while nobody goes anywhere; and who hears
   // how they are after it.
   packed?: (said: Extract<Said, { pack: unknown }>) => void;

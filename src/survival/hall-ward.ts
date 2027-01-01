@@ -2,7 +2,7 @@ import { Charms, type Cast } from '../rules/charms';
 import { HallClock } from './hall-clock';
 import { HallSpace } from './hall-space';
 import type { Around, Stands } from './hall-standing';
-import type { Place } from './hall-types';
+import type { Body } from './hall-types';
 
 // A ward in the slot of reactions, as Shield is (DR-727): at a blow that would have landed a pane stands up on the side
 // it comes from, and takes it. It stands for a moment and takes whatever else comes from there, and not from behind;
@@ -34,7 +34,7 @@ export class HallWard implements Stands {
     for (const { id } of fighter.statuses) { if (!had.has(id)) { this.lays.add(id); } }
   }
   // Whether it takes a blow that comes from a place. A spell that lays something on whoever casts it lays that too.
-  turns(from: Place): boolean {
+  turns({ at: from, fighter: { id: who } }: Body): boolean {
     const { around: { player: { at } }, cast, tick } = this, { stands, covers } = HallWard.is;
     const [x, y] = HallSpace.way(at, from), way = Math.atan2(y, x);
     if (!this.panes.length) {
@@ -44,7 +44,7 @@ export class HallWard implements Stands {
       this.laid();
     }
     const pane = this.panes.findIndex(p => Math.abs(Math.atan2(Math.sin(way - p), Math.cos(way - p))) <= covers);
-    if (pane >= 0) { this.around.say({ kind: 'turned', from, pane }); }
+    if (pane >= 0) { this.around.say({ kind: 'turned', who, from, pane, way: this.panes[pane]!, until: this.until }); }
     return pane >= 0;
   }
   get shown(): readonly number[] { return this.panes; }

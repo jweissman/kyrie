@@ -2,8 +2,8 @@ import type { Point } from 'kyr-cartographer';
 import type { Happening, Rolling } from '../../../src/survival/hall-types';
 
 // Flames that have gone out of the hand: from where, which way, a length of one, and how far; and how many milliseconds
-// since; and whether it is not whoever plays that let them go. A web upon the floor: where, and how far about; how long since it was spun; and since it went, if it has, and
-// whether by fire.
+// since; and whether it is not whoever plays that let them go. A web upon the floor: where, and how far about; how long
+// since it was spun; and since it went, if it has, and whether by fire.
 export interface Fan { id: number; at: Point; way: Point; far: number; since: number; other?: boolean }
 export interface Spun { at: Point; far: number; since: number; gone?: number; burnt?: boolean }
 
@@ -45,20 +45,20 @@ export class HallSpells {
     }
     this.rolls(ms, balls);
   }
-  // Each goes on by itself between two words of the rules, as it went between the last two, and is brought to where they
-  // have it by little and little.
+  // Each goes on by itself between two words of the rules, as it went between the last two, and is brought to where
+  // they have it by little and little.
   private rolls(ms: number, balls: readonly Rolling[]): void {
     const { balls: all } = this, near = 1 - Math.exp(-ms / 70);
     for (const id of all.keys()) { if (!balls.some(b => b.id === id)) { all.delete(id); } }
     for (const { id, at: [x, y] } of balls) {
-      const ball = all.get(id) ?? { at: [x, y] as Point, told: [x, y] as Point, goes: [0, 0] as Point, gone: 0, since: 0 };
+      const at: Point = [x, y], ball = all.get(id) ?? { at, told: at, goes: [0, 0] as Point, gone: 0, since: 0 };
       const { told: [a, b] } = ball;
       ball.since += ms;
       if (a !== x || b !== y) {
         [ball.goes, ball.told] = [[(x - a) / ball.since * 1000, (y - b) / ball.since * 1000], [x, y]];
         ball.since = 0;
       }
-      const [dx, dy] = ball.goes.map(g => g * ms / 1000) as [number, number], [u, v] = [ball.at[0] + dx, ball.at[1] + dy];
+      const [u, v] = [0, 1].map(i => ball.at[i]! + ball.goes[i]! * ms / 1000) as [number, number];
       const ahead = [0, 1].map(i => ball.told[i]! + ball.goes[i]! * ball.since / 1000) as [number, number];
       const to: Point = [u + (ahead[0] - u) * near, v + (ahead[1] - v) * near];
       ball.gone += Math.hypot(to[0] - ball.at[0], to[1] - ball.at[1]);

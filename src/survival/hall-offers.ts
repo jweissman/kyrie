@@ -8,8 +8,9 @@ import type { Offered, SpellId } from './hall-types';
 // What a level is a choice of (DR-726, DR-727): at some a spell, one of three; and at others a charm, and which slot it
 // goes to, on the spell there or alone.
 export class HallOffers {
-  // At which levels a charm is offered; at all others a spell, while there is one to be had.
-  private static readonly charms: readonly number[] = [3, 5, 6, 8, 9, 11];
+  // At which levels a charm is offered, the second among them, as whoever is new to it comes that far; at all others a
+  // spell, while there is one to be had.
+  private static readonly charms: readonly number[] = [2, 4, 5, 7, 8, 10];
   private static readonly most = 3;
   // For how long one plays with what was chosen before the next choice comes, in seconds.
   static readonly apart = 25 * HallClock.ticks;

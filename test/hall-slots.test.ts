@@ -81,12 +81,12 @@ describe('what stands in the slots', () => {
     const fight = begun(['force_shield'], []), { slots } = fight;
     played(fight, 1);
     expect(slots.panes).toEqual([]);
-    expect([slots.turns([2, 0]), slots.panes.length, slots.turns([2, 0.5]), slots.turns([-2, 0])])
+    expect([slots.turns(straw([2, 0])), slots.panes.length, slots.turns(straw([2, 0.5])), slots.turns(straw([-2, 0]))])
       .toEqual([true, 1, true, false]);
     played(fight, 2);
-    expect([slots.panes, slots.turns([2, 0])]).toEqual([[], false]);
+    expect([slots.panes, slots.turns(straw([2, 0]))]).toEqual([[], false]);
     played(fight, 6);
-    expect(slots.turns([-2, 0])).toBe(true);
+    expect(slots.turns(straw([-2, 0]))).toBe(true);
     slots.holds([]);
     expect(slots.standing.size).toBe(0);
   });

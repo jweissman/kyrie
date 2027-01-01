@@ -5,8 +5,8 @@ import type { Offered, SpellId } from './hall-types';
 export interface Choice { slot?: string; name: string; says: string; short: string }
 
 // The spells of the books that a hall has a way for (OR-14318), each in a slot: what a level is a choice of, where the
-// books have a mage learn one (HallSelf.lessons). What each is called, and what it does, in eight words at the most. They
-// differ in where one has to stand for them, and not by how much they do.
+// books have a mage learn one (HallSelf.lessons). What each is called, and what it does, in eight words at the most.
+// They differ in where one has to stand for them, and not by how much they do.
 export class HallLessons {
   static readonly all: Readonly<Record<SpellId, { name: string; says: string }>> = {
     magic_missile: { name: 'Magic Missile', says: 'Goes after the nearest.' },

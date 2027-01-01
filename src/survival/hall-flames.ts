@@ -14,7 +14,8 @@ export class HallFlames extends HallCasting {
   protected wants(): boolean { return !!this.nearest(this.around.player.at); }
   private nearest(from: Place): Body | undefined {
     const all = this.around.foes().filter(f => this.reaches(from, f));
-    return all.length ? all.reduce((a, b) => HallSpace.far(a.at, from) <= HallSpace.far(b.at, from) ? a : b) : undefined;
+    if (!all.length) { return undefined; }
+    return all.reduce((a, b) => HallSpace.far(a.at, from) <= HallSpace.far(b.at, from) ? a : b);
   }
   private reaches(from: Place, { at, round }: Body): boolean {
     return HallSpace.far(from, at) - round <= this.far && this.around.ground.clear(from, at);

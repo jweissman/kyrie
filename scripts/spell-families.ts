@@ -7,9 +7,9 @@ import { familyHands, SpellFamilies, type Familiar } from '../src/looks/spell-fa
 import { SpellFactsOf, type BookSpell } from '../src/looks/spell-facts';
 
 // Every wizard's spell of the books by its family (OR-14336), from its own entry (SpellFamilies), kept in
-// data/catalog/spell-families.json so that a run need read no book: under the name that the rules know it by, where they
-// know it (ruled), and else by the book's (unruled); and those whose entry does not say enough, with what is missing.
-// bun scripts/spell-families.ts [--check]
+// data/catalog/spell-families.json so that a run need read no book: under the name that the rules know it by, where
+// they know it (ruled), and else by the book's (unruled); and those whose entry does not say enough, with what is
+// missing. bun scripts/spell-families.ts [--check]
 interface Listed { ruled: Record<string, Familiar>; unruled: Record<string, Familiar>; missing: Record<string, string> }
 export class FamilyList {
   static readonly file = new URL('../data/catalog/spell-families.json', import.meta.url).pathname;

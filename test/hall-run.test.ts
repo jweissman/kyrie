@@ -36,12 +36,13 @@ describe('a run in the hall', () => {
       expect(Math.abs(x - start[0]) > 14 || Math.abs(y - start[1]) > 10).toBe(true);
       expect(HallSpace.far(ground.stood([x, y], HallCast.rat.round), [x, y])).toBeLessThan(0.15);
     }
-    run.fight.player.wards = 1e6;
+    // Each is let go as soon as it is counted: a hundred that bite for a minute and a half are no part of it.
     const rats = new Set(run.fight.foes.map(f => f.fighter.id));
     for (let i = 1; i < 2700; i += run.offers ? 0 : 1) {
       const were = rats.size;
       run.on(start, run.offers && { takes: 0 });
       for (const { kind, fighter: { id } } of run.fight.foes) { if ((kind ?? 'rat') === 'rat') { rats.add(id); } }
+      run.fight.foes = [];
       came[Math.floor(i / 900)] = (came[Math.floor(i / 900)] ?? 0) + rats.size - were;
     }
     const [first, second, third] = came as [number, number, number];
@@ -85,18 +86,26 @@ describe('a run in the hall', () => {
     expect(all.some(r => r.kind === 'comes' && r.spark === spark.id)).toBe(true);
     expect(run.got).toBeGreaterThan(got);
   });
-  test('at a level the books have a mage learn a spell, and all stands still until one is chosen', () => {
+  test('at a level a charm is to be had, and then a spell of the books, and all stands still until one is chosen', () => {
     const run = levelled(), { fight, offers } = run, { tick, foes } = fight, were = foes.map(f => f.at);
     expect([run.level, fight.player.fighter.maxHp]).toEqual([2, run.pack.creature.base.maxHp]);
-    expect([...offers!.spells].sort()).toEqual(['burning_hands', 'force_shield']);
+    expect([offers!.charm, offers!.spells]).toEqual(['fork', []]);
     for (let i = 0; i < 60; i++) { expect(run.on([5, 5])).toEqual([]); }
     expect([fight.tick, fight.foes.map(f => f.at)]).toEqual([tick, were]);
-    expect(run.on([5, 5], { takes: 3 })).toEqual([]);
-    expect(run.on([5, 5], { takes: offers!.spells.indexOf('force_shield') })).toEqual([{ kind: 'learns', spell: 'force_shield', tick }]);
-    expect([run.offers, run.pack.sockets[3], run.pack.creature.state.learnedAbilities.includes('force_shield')])
-      .toEqual([undefined, { spell: 'force_shield' }, true]);
+    expect(run.on([5, 5], { takes: 9 })).toEqual([]);
+    const aura = offers!.slots!.findIndex(s => s.slot === 'aura');
+    expect(run.on([5, 5], { takes: aura })).toEqual([{ kind: 'charmed', charm: 'fork', slot: 'aura', tick }]);
+    const own = run as unknown as { got: number; rises(): void };
+    own.got = run.needs;
+    own.rises();
+    const { spells } = run.offers!;
+    expect(spells.length).toBe(3);
+    const spell = spells[0]!;
+    expect(run.on([5, 5], { takes: 0 })).toEqual([{ kind: 'learns', spell, tick }]);
+    expect([run.offers, run.pack.sockets.some(k => k.spell === spell)]).toEqual([undefined, true]);
+    expect(run.pack.creature.state.learnedAbilities).toContain(spell);
     run.on([5, 5]);
-    expect([fight.tick, [...fight.slots.standing.keys()]]).toEqual([tick + 1, ['force_shield']]);
+    expect([fight.tick, [...fight.slots.standing.keys()]]).toEqual([tick + 1, ['aura:fork', spell]]);
   });
   test('a level has whoever plays a hundredth of their first pace quicker, and no spell of the second circle before the third', () => {
     const { self, run } = ((): { self: HallSelf; run: HallRun } => {

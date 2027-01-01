@@ -80,7 +80,7 @@ describe('fork on a spell', () => {
     const before = straw([2, 0]), behind = straw([-2, 0]), fire = begun([before, behind], on('burning_hands'), 'burning_hands');
     expect(touched(played(fire, 1), 'burning_hands').size).toBe(2);
     const { slots } = begun([], on('force_shield'), 'force_shield');
-    expect([slots.turns([2, 0]), slots.turns([-2, 0]), slots.panes.length]).toEqual([true, true, 2]);
+    expect([slots.turns(straw([2, 0])), slots.turns(straw([-2, 0])), slots.panes.length]).toEqual([true, true, 2]);
   });
   test('has a ball of fire part where it strikes, and a fireball go to two crowds', () => {
     const roll = begun([straw([3, 0]), straw([5, 2]), straw([5, -2])], on('flaming_sphere'), 'flaming_sphere');
@@ -105,8 +105,6 @@ describe('a level of charms', () => {
     const floor = HallRoom.room(), run = new HallRun('one', HallRoom.ground(floor), floor);
     const own = run as unknown as { got: number; rises(): void; next: number };
     const levels = (): void => { own.got = run.needs; own.rises(); };
-    levels();
-    run.on(floor.start, { takes: run.offers!.spells.indexOf('burning_hands') });
     levels();
     const offers = run.offers!, told = HallLessons.told(offers), at = offers.slots!.findIndex(s => s.slot === 'aura');
     expect(offers).toMatchObject({ spells: [], charm: 'fork' });

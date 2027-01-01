@@ -15,14 +15,18 @@ interface Scene { goes: number; foes: readonly Place[]; slow?: number; signs?: n
   lasts?: number }
 
 // A few seconds of a fight with one thing that can be chosen and nothing else (DR-725), by the same rules as the run it
-// is chosen in, so that what it does is seen before it is taken. Whoever plays has all they have there, but is not hurt.
+// is chosen in, so that what it does is seen before it is taken. Whoever plays has all they have there, but is not
+// hurt.
 export class HallFilm {
   private static readonly near: readonly Place[] = [[3.4, -0.5], [3.7, 0.6], [4.4, 0]];
-  private static readonly open: Ground = { stood: at => at, clear: () => true };
+  private static readonly open: Ground = { stood: HallFilm.stood, clear: HallFilm.clear };
+  private static stood(this: void, at: Place): Place { return at; }
+  private static clear(this: void): boolean { return true; }
   // Two little crowds, one to either side.
   private static readonly sides: readonly Place[] = [[4.2, -0.7], [4.6, 0.5], [5.2, -0.1], [-4.4, 0.6], [-4.8, -0.5],
     [-5.4, 0.2]];
-  private static readonly ahead: readonly Place[] = [[5, 0], [6.4, -0.7], [6.6, 0.8], [8, 0.1], [8.4, -1.3], [8.6, 1.3]];
+  private static readonly ahead: readonly Place[] = [[5, 0], [6.4, -0.7], [6.6, 0.8], [8, 0.1],
+    [8.4, -1.3], [8.6, 1.3]];
   private static readonly behind: readonly Place[] = [[-6, 0], [-6.6, 0.8], [-6.8, -0.7], [-7.6, 0.2], [-8, -0.9],
     [-8.4, 1]];
   private static readonly crowds: readonly Place[] = [[7.5, -2.6], [8.3, -3.2], [8.4, -2], [9.2, -2.7], [-7.5, 2.4],
@@ -58,13 +62,15 @@ export class HallFilm {
     this.fight.slots.holds(spell ? [spell] : [], { ...spell && { grafts: { [spell]: grafts } },
       ...of.alone && { slots: { [slot]: of.alone } } });
   }
-  // All that is offered, each as a film of itself. start: a place in the hall with nothing near.
+  // One of the things that are offered, as a film of itself. start: a place in the hall with nothing near.
   static of({ spells, charm, slots = [] }: Offered, { level, grafts = {}, start }: { level: number;
-    grafts?: Record<string, CharmName[]>; start: Place }): HallFilm[] {
+    grafts?: Record<string, CharmName[]>; start: Place },
+    n: number): HallFilm | undefined {
     const subjects: Subject[] = charm ? slots.map(({ slot, spell }) => spell
       ? { slot, spell, grafts: [...grafts[spell] ?? [], charm] } : { slot, grafts: [], alone: charm })
       : spells.map(spell => ({ slot: 'area', spell, grafts: [] }));
-    return subjects.map(subject => new HallFilm(start, level, subject));
+    const subject = subjects[n];
+    return subject && new HallFilm(start, level, subject);
   }
   // How many ticks there are of it.
   get lasts(): number { return (this.scene.lasts ?? 3.6) * HallClock.ticks; }
@@ -79,8 +85,8 @@ export class HallFilm {
   // The next tick of it.
   on(): readonly Receipt[] {
     const { scene: { goes, signs }, fight, fight: { player: { fighter } } } = this;
-    const { start: [x, y] } = this, gone = ++this.tick / HallClock.ticks, hand: Hand = signs !== undefined && this.tick === signs * HallClock.ticks
-      ? { signs: [x + 3, y] } : {};
+    const { start: [x, y] } = this, gone = ++this.tick / HallClock.ticks;
+    const hand: Hand = gone === signs ? { signs: [x + 3, y] } : {};
     fighter.hp = fighter.maxHp;
     return fight.on([x + gone * goes, y], hand);
   }

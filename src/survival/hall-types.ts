@@ -57,8 +57,8 @@ export type Use = 'worn' | 'set' | 'drunk' | 'kept';
 // seen each way from whoever plays, in squares, when that has changed; no spell goes off by itself at what is not seen.
 // takes: which of what is offered.
 export interface Hand { strikes?: true; signs?: Place; sees?: Place; takes?: number }
-// A bolt goes after somebody (to), or straight on (toward). on: what it does when it has come to somebody (Charms.next);
-// force: with how much of its spell's.
+// A bolt goes after somebody (to), or straight on (toward). on: what it does when it has come to somebody
+// (Charms.next); force: with how much of its spell's.
 export interface Bolt { id: number; ability: string; to?: string; toward?: Place; at: Place; left: number;
   pace: number; through?: number; back?: number; times?: number; wide?: number;
   met?: string[]; on?: readonly Step[]; force?: number }
@@ -70,7 +70,8 @@ export interface Bolt { id: number; ability: string; to?: string; toward?: Place
 // come down. signs: the signature let go. passes: a bolt has come to somebody, and goes on. ends: by a blow or a wound,
 // and whose, and how many stood about them. rules: what the rules say of it, as in any fight of the game. from: of
 // whom a bolt has gone on, or leapt. learns: a spell. charmed: a charm has gone to a slot, and on the
-// spell there. turned: a pane of force has taken a blow from a place. shared: a blow has told on another too, who is
+// spell there. turned: a pane of force has taken a blow from a place; way: where it
+// stands, as an angle; until: the tick at which it is gone. shared: a blow has told on another too, who is
 // not whoever plays.
 // lies, finds: a thing of the catalogue (of) is left, and what it is worth in gold; and is picked up. crouches: a rat
 // is about to spring, or to bite. harms: a blow has told on somebody (HallHarms): whose, with what, which way, a length
@@ -102,7 +103,7 @@ export type Happening =
     kills: boolean; bolt?: number }
   | { kind: 'falls'; who: string; at: Place }
   | { kind: 'wards'; who: string; left: number }
-  | { kind: 'turned'; from: Place; pane: number }
+  | { kind: 'turned'; who: string; from: Place; pane: number; way: number; until: number }
   | { kind: 'shared'; who: string; at: Place }
   | { kind: 'leaves'; spark: number; at: Place }
   | { kind: 'comes'; spark: number; to?: string }

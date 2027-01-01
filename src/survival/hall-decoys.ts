@@ -3,8 +3,8 @@ import { HallSpace } from './hall-space';
 import type { Around, Stands } from './hall-standing';
 import type { Body, Likeness, Place } from './hall-types';
 
-// Fork alone in the slots that are one's own, and not a spell's (DR-727). By a timer two likenesses of whoever plays run
-// out to either side, and draw off the foes who are near, until one is struck or a few seconds have gone by.
+// Fork alone in the slots that are one's own, and not a spell's (DR-727). By a timer two likenesses of whoever plays
+// run out to either side, and draw off the foes who are near, until one is struck or a few seconds have gone by.
 export class HallDecoys implements Stands {
   readonly ability = 'fork';
   // How many seconds from one pair to the next, and how long each lasts; how far they go in a second, and for how long
@@ -16,10 +16,10 @@ export class HallDecoys implements Stands {
   private led = new Set<Body>();
   constructor(private readonly around: Around) {}
   on(tick: number): void {
-    const { around, around: { ground, player: { at, round } } } = this, { every, lasts, pace, near, least } = HallDecoys.is;
+    const { around, around: { ground, player: { at, round } } } = this;
+    const { every, lasts, pace, near, least } = HallDecoys.is, by = pace / HallClock.ticks;
     for (const one of this.all) {
-      one.at = ground.stood([one.at[0] + one.way[0] * pace / HallClock.ticks, one.at[1] + one.way[1] * pace / HallClock.ticks],
-        round);
+      one.at = ground.stood([one.at[0] + one.way[0] * by, one.at[1] + one.way[1] * by], round);
     }
     this.all = this.all.filter(o => tick < o.until && !(o.met !== undefined && tick >= o.met));
     if (tick < this.ready || around.foes().filter(f => HallSpace.far(f.at, at) < near).length < least) { return; }
@@ -29,8 +29,8 @@ export class HallDecoys implements Stands {
       this.all.push({ id: `likeness-${++this.many}`, as: 'likeness', at, way, until: tick + lasts * HallClock.ticks });
     }
   }
-  // Whoever is nearer to one of them than to whoever plays goes after it. One that stands to a blow, or to throw, is not
-  // moved from it.
+  // Whoever is nearer to one of them than to whoever plays goes after it. One that stands to a blow, or to throw, is
+  // not moved from it.
   leads(all: readonly Body[], tick: number): void {
     const { player: { at } } = this.around, { near, reach, struck } = HallDecoys.is, led = new Set<Body>();
     for (const foe of this.all.length ? all : []) {

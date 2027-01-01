@@ -13,14 +13,15 @@ interface Ball extends Rolling { way: Place; left: number; on: readonly Step[]; 
 // stands, over whoever is in its way, and is gone.
 export class HallSphere extends HallCasting {
   static readonly round = 0.5;
-  // How far each rolls, and how far in a second; how far ahead somebody has to be for it to go off, and how far aside of
-  // the way, as part of a turn; how far one goes that has parted; and how many there can be.
+  // How far each rolls, and how far in a second; how far ahead somebody has to be for it to go off, and how far aside
+  // of the way, as part of a turn; how far one goes that has parted; and how many there can be.
   private static readonly goes = { far: 8, pace: 9, ahead: 7, aside: 0.5, parted: 5, most: 12 } as const;
   protected readonly every = 2.6;
   all: Ball[] = [];
   private many = 0;
   protected wants(): boolean {
-    const { around: { player: { at } , ground }, around } = this, way = around.way(), { ahead, aside } = HallSphere.goes;
+    const { around: { player: { at }, ground }, around } = this, way = around.way();
+    const { ahead, aside } = HallSphere.goes;
     return around.foes().some(foe => {
       const far = HallSpace.far(at, foe.at), [x, y] = HallSpace.way(at, foe.at);
       return far < ahead && x * way[0] + y * way[1] > Math.cos(aside) && ground.clear(at, foe.at);
@@ -41,7 +42,8 @@ export class HallSphere extends HallCasting {
     this.all = this.all.filter(b => b.left > 0);
   }
   private rolls(ball: Ball, tick: number): void {
-    const { around, around: { ground, player } } = this, { round, goes: { pace } } = HallSphere, by = pace / HallClock.ticks;
+    const { around, around: { ground, player } } = this, { round, goes: { pace } } = HallSphere;
+    const by = pace / HallClock.ticks;
     if (ball.back) { ball.way = HallSpace.way(ball.at, player.at); }
     const to: Place = [ball.at[0] + ball.way[0] * by, ball.at[1] + ball.way[1] * by];
     const at = ground.stood(to, round), held = HallSpace.far(at, to) > by / 2;
@@ -77,8 +79,9 @@ export class HallSphere extends HallCasting {
     return true;
   }
   private next({ at, met }: Ball): Body | undefined {
-    const all = this.around.foes().filter(f => !met.has(f.fighter.id) && HallSpace.far(f.at, at) < HallSphere.goes.parted
-      && this.around.ground.clear(at, f.at));
+    const { around: { foes, ground } } = this, { parted } = HallSphere.goes;
+    const all = foes().filter(f => !met.has(f.fighter.id) && HallSpace.far(f.at, at) < parted
+      && ground.clear(at, f.at));
     return all.length ? all.reduce((a, b) => HallSpace.far(a.at, at) <= HallSpace.far(b.at, at) ? a : b) : undefined;
   }
 }

@@ -159,12 +159,12 @@ export class HallFight {
     const { player } = this, foe = HallRules.able(player.fighter) && this.shots.nearest(player.at, Infinity);
     if (foe && this.near(player, foe)) { this.strikes(player, foe); }
   }
-  // Who takes half of a blow that is struck at whoever plays, where a fork stands in the slot of their reactions: the foe
-  // who is nearest, and whoever struck it if there is nobody else.
+  // Who takes half of a blow that is struck at whoever plays, where a fork stands in the slot of their reactions: the
+  // foe who is nearest, and whoever struck it if there is nobody else.
   private shares(by: Body): Body | undefined {
-    const { player: { at }, foes } = this, near = (foe: Body): boolean => HallSpace.far(foe.at, at) < HallFight.shared;
+    const { player: { at }, foes } = this;
     if (!this.slots.has('reaction', 'fork')) { return undefined; }
-    const all = foes.filter(f => f !== by && near(f) && HallRules.up(f.fighter));
+    const all = foes.filter(f => f !== by && HallSpace.far(f.at, at) < HallFight.shared && HallRules.up(f.fighter));
     return all.length ? all.reduce((a, b) => HallSpace.far(a.at, at) <= HallSpace.far(b.at, at) ? a : b) : by;
   }
   private static readonly shared = 4;
@@ -174,7 +174,7 @@ export class HallFight {
     this.rested[by.fighter.id] = this.tick + HallFight.ticks;
     this.say({ kind: 'swings', who: by.fighter.id });
     if (on.wards) { this.say({ kind: 'wards', who: on.fighter.id, left: --on.wards }); return false; }
-    if (on === this.player && this.slots.turns(by.at)) { return false; }
+    if (on === this.player && this.slots.turns(by)) { return false; }
     const other = on === this.player ? this.shares(by) : undefined, blow = this.rules.weaker('melee', other ? 0.5 : 1);
     const { hp } = on.fighter;
     this.rules.does(by.fighter, blow, on.fighter.id, this.tick);

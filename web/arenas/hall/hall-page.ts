@@ -1,5 +1,5 @@
 import type { Point } from 'kyr-cartographer';
-import type { ArenaPainter } from '../arena-painter';
+import type { ArenaPainter, Frame } from '../arena-painter';
 import { HallCarried } from './hall-carried';
 import { HallFalls } from './hall-falls';
 import { HallTiles, type HallFloor } from './hall-floor';
@@ -149,7 +149,10 @@ export class HallPage implements OnStage {
     const { reels, painters, page: { points }, still } = this;
     if (!reels.held.isConnected) { this.hall(ms, now); reels.holds(painters.now.canvas); }
     reels.draws(ms, { points, seconds: now / 1000, lit: this.isLit(), still, floor: this.floor(painters.now),
-      paints: frame => painters.paint(frame) === undefined ? undefined : painters.now.canvas });
+      paints: this.paints.bind(this) });
+  }
+  private paints(frame: Frame): HTMLCanvasElement | undefined {
+    return this.painters.paint(frame) === undefined ? undefined : this.painters.now.canvas;
   }
   // Over whoever walks, to the whole point of the screen, so that neither they nor the floor tremble.
   private looks(ms: number): void {

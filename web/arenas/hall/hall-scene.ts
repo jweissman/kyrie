@@ -77,18 +77,21 @@ export class HallScene {
       wide: ArenaFigure.wide, draw: ArenaFigure.as.bind(ArenaFigure, bearing), body: { of: 'mage', ...how, cast },
       pale: 0.6 * this.play.feel.part('hurt') }];
   }
+  // part: how much of them is seen.
+  private static faintly(this: void, { part, ...bearing }: Parameters<typeof ArenaFigure.as>[0] & { part: number },
+    ...[on, put, size]: Parameters<Stood['draw']>): void {
+    on.save();
+    on.globalAlpha = part;
+    ArenaFigure.as(bearing, on, put, size);
+    on.restore();
+  }
   // All who look like them, paler than they are (HallSelves).
   private alike(points: number): Stood[] {
     const { play: { walk, selves }, lens, look } = this, unit = lens.scale * points;
     return [...selves.all, ...selves.around(walk.at, walk)].map(({ id, at, facing, gone, pace, as }) => {
-      const how = { facing, gone, pace }, faint = as === 'double' ? 0.8 : 0.5;
+      const how = { facing, gone, pace }, part = as === 'double' ? 0.8 : 0.5;
       return { id, at, put: this.put(at, points), unit, tall: ArenaFigure.tall, wide: ArenaFigure.wide,
-        draw: (on, put, size) => {
-          on.save();
-          on.globalAlpha = faint;
-          ArenaFigure.as({ ...how, look }, on, put, size);
-          on.restore();
-        }, body: { of: 'mage', ...how }, pale: 0.18 };
+        draw: HallScene.faintly.bind(undefined, { ...how, look, part }), body: { of: 'mage', ...how }, pale: 0.18 };
     });
   }
   private sparks({ size: [wide, tall], lit: glows, still }: Page): Thing[] {

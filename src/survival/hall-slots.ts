@@ -66,8 +66,8 @@ export class HallSlots {
   }
   // The signature has been let go, from a place.
   signed(at: Place, tick: number): void { if (this.has('signature', 'fork')) { this.double.signed(at, tick); } }
-  // Whether a ward takes a blow that comes from a place.
-  turns(from: Place): boolean { return !!this.of(HallWard)?.turns(from); }
+  // Whether a ward takes a blow that somebody strikes.
+  turns(by: Body): boolean { return !!this.of(HallWard)?.turns(by); }
   leads(all: readonly Body[], tick: number): void { this.of(HallDecoys)?.leads(all, tick); }
   // Whoever casts besides whoever plays, and all who look like them.
   get doubles(): readonly Likeness[] { return this.double.all; }

@@ -16,7 +16,8 @@ export class HallFlare {
   // One picture for all that go about the same way and as far, and its name. far: in squares.
   private static readonly all = new Map<string, HTMLCanvasElement>();
   static of([x, y]: Point, far: number): { key: string; picture: HTMLCanvasElement; turn: number } {
-    const { all, is: { ways } } = HallFlare, turn = Math.round(Math.atan2(y, x) / 2 / Math.PI * ways) / ways * 2 * Math.PI;
+    const { all, is: { ways } } = HallFlare, each = 2 * Math.PI / ways;
+    const turn = Math.round(Math.atan2(y, x) / each) * each;
     const key = `hall/fan/${turn.toFixed(2)}/${far}`, picture = all.get(key) ?? HallFlare.drawn(turn, far);
     all.set(key, picture);
     return { key, picture, turn };

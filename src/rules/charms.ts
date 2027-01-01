@@ -34,41 +34,43 @@ export class Charms {
   private static readonly most = { many: 4, again: 2, stays: 8, large: 2.25, when: 3, steps: 4 } as const;
   static readonly plain: Cast = { many: 1, spread: 0, on: [], path: 'plain', when: 0, again: 0, stays: 0, large: 1,
     force: 1 };
-  private static readonly all: Readonly<Record<CharmName, Change>> = {
-    fork: c => Charms.forks(c, 0.9),
-    echo: c => ({ ...c, again: c.again + 1 }),
-    chain: c => Charms.steps(c, 'springs', 3),
-    return: c => ({ ...c, path: 'returns' }),
-    linger: c => ({ ...c, stays: c.stays + 4 }),
-    mirror: c => Charms.forks(c, Math.PI),
-    widen: c => ({ ...c, large: c.large * 1.5 }),
-    delay: c => ({ ...c, when: c.when + 1.5 }),
-  };
+  // What each does to any casting at all.
+  private static plainly(charm: CharmName, c: Cast): Cast {
+    switch (charm) {
+      case 'fork': return Charms.forks(c, 0.9);
+      case 'echo': return { ...c, again: c.again + 1 };
+      case 'chain': return Charms.steps(c, 'springs', 3);
+      case 'return': return { ...c, path: 'returns' };
+      case 'linger': return { ...c, stays: c.stays + 4 };
+      case 'mirror': return Charms.forks(c, Math.PI);
+      case 'widen': return { ...c, large: c.large * 1.5 };
+      case 'delay': return { ...c, when: c.when + 1.5 };
+    }
+  }
   // The cells by hand: whatever goes at somebody parts when it has come to them; and what has a side has others too,
   // as far from one another as they can be.
   private static readonly cells: Readonly<Partial<Record<Family, Partial<Record<CharmName, Change>>>>> = {
-    missile: { fork: c => Charms.steps(c, 'parts', 2) },
-    servant: { fork: c => Charms.steps(c, 'parts', 2) },
-    touch: { fork: c => Charms.steps(c, 'parts', 2) },
-    cone: { fork: c => Charms.about(c) },
-    // A second pane stops as much as the first, since each has only its own side.
-    ward: { fork: c => ({ ...Charms.about(c), force: c.force }) },
+    missile: { fork: Charms.parts }, servant: { fork: Charms.parts }, touch: { fork: Charms.parts },
+    cone: { fork: Charms.about }, ward: { fork: Charms.beside },
   };
+  private static parts(this: void, c: Cast): Cast { return Charms.steps(c, 'parts', 2); }
+  // A second pane stops as much as the first, since each has only its own side.
+  private static beside(this: void, c: Cast): Cast { return { ...Charms.about(c), force: c.force }; }
   private static forks(c: Cast, spread: number): Cast {
     return { ...c, many: c.many * 2, spread: Math.max(c.spread, spread), force: c.force / 2 };
   }
-  private static about(c: Cast): Cast { return Charms.forks(c, 2 * Math.PI * (1 - 1 / (c.many * 2))); }
+  private static about(this: void, c: Cast): Cast { return Charms.forks(c, 2 * Math.PI * (1 - 1 / (c.many * 2))); }
   private static steps(c: Cast, does: Step['does'], many: number): Cast { return { ...c, on: [...c.on, { does, many }] }; }
   // A spell of a family as it goes off with charms grafted on it.
   static cast(family: Family, grafted: readonly CharmName[] = []): Cast {
     const { most } = this, c = grafted.reduce<Cast>((cast, charm) =>
-      (this.cells[family]?.[charm] ?? this.all[charm])(cast), this.plain);
+      this.cells[family]?.[charm]?.(cast) ?? this.plainly(charm, cast), this.plain);
     return { ...c, many: Math.min(most.many, c.many), again: Math.min(most.again, c.again),
       stays: Math.min(most.stays, c.stays), large: Math.min(most.large, c.large), when: Math.min(most.when, c.when),
       on: c.on.slice(0, most.steps) };
   }
-  // What goes on from somebody it has come to, if anything does: how many, what is left for each of them to do, and with
-  // what force.
+  // What goes on from somebody it has come to, if anything does: how many, what is left for each of them to do, and
+  // with what force.
   static next(on: readonly Step[], force: number): { does: Step['does']; many: number; on: readonly Step[];
     force: number } | undefined {
     const [step, ...rest] = on;

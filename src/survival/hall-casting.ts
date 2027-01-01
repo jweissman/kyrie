@@ -3,8 +3,8 @@ import { HallClock } from './hall-clock';
 import type { Around, Stands } from './hall-standing';
 import type { Place } from './hall-types';
 
-// A spell that goes off by itself from a slot, whatever its family (OR-14338): when it does, and from where, is the same
-// for all of them, as the charms grafted on it have it (Cast). What each does as it goes off is the family's own.
+// A spell that goes off by itself from a slot, whatever its family (OR-14338): when it does, and from where, is the
+// same for all of them, as the charms grafted on it have it (Cast). What each does as it goes off is the family's own.
 export abstract class HallCasting implements Stands {
   // How many seconds from one casting to the next; and from a casting to its echo.
   protected abstract readonly every: number;

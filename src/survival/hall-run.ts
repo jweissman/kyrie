@@ -182,7 +182,8 @@ export class HallRun {
   }
   private takes(which = -1): void {
     const { spells, charm, slots } = this.offers!, spell = spells[which], to = slots?.[which];
-    if (spell) { this.self.learns(spell); } else if (charm && to) { this.self.charmed(charm, to.slot); } else { return; }
+    if (!spell && !(charm && to)) { return; }
+    if (spell) { this.self.learns(spell); } else { this.self.charmed(charm!, to!.slot); }
     this.dressed();
     this.offers = undefined;
     this.say(charm && to ? { kind: 'charmed', charm, ...to } : { kind: 'learns', spell: spell! });

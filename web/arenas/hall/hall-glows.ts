@@ -42,7 +42,8 @@ export class HallGlows {
     return [{ ...scorch, shade: HallGlows.box(step, 2) },
       ...bits.map(bit => ({ ...this.thing(bit, HallGlows.box(2, 0), bit.wide * 2, false), glows: true as const }))];
   }
-  // A blow that goes on from whoever it was struck at to another: a crooked line of lights, which dies from its first end.
+  // A blow that goes on from whoever it was struck at to another: a crooked line of lights, which dies from its first
+  // end.
   shares([x, y]: Point, { shares }: HallSelves): Thing[] {
     return shares.flatMap(({ to: [a, b], since }) => Array.from({ length: 9 }, (_, i): Thing => {
       const along = i / 8, off = Math.sin(i * 2.4) * 0.16 * Math.sin(along * Math.PI);

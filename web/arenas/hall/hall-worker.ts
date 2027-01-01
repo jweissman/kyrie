@@ -32,15 +32,23 @@ class HallWorker {
     const receipts = data.trod.flatMap(({ at, ...hand }) => run.on(at, hand)), rats = HallWorker.rats(run.fight);
     const found = receipts.flatMap(r => HallWorker.says(r) ?? []);
     HallWorker.say({ receipts, you: run.standing, rats, ...found.length && { found } }, [rats.buffer]);
-    if (run.offers && receipts.some(r => r.kind === 'level')) { HallWorker.say({ films: HallWorker.films(run) }); }
+    if (run.offers && receipts.some(r => r.kind === 'level')) { HallWorker.films(run); }
   }
-  // What each thing that is offered would do, acted while the run stands still for the choice.
-  private static films({ offers, level, grafts }: HallRun): Film[] {
-    return HallFilm.of(offers!, { level, grafts, start: this.floor.start }).map(film => ({ across: film.across,
-      all: Array.from({ length: film.lasts }, () => {
-        const receipts = film.on();
-        return { receipts, you: film.standing, rats: this.rats(film), at: film.at };
-      }) }));
+  // What each thing that is offered would do, acted while the run stands still for the choice: one after another, and
+  // no more of them once one has been taken, so that the run never waits for what nobody will see.
+  private static films(run: HallRun, { offers, level, grafts }: Pick<HallRun, 'offers' | 'level' | 'grafts'> = run,
+    n = 0): void {
+    const film = offers && run === this.run && run.offers === offers
+      ? HallFilm.of(offers, { level, grafts, start: this.floor.start }, n) : undefined;
+    if (!film) { return; }
+    this.say({ film: this.filmed(film), n });
+    setTimeout(() => { this.films(run, { offers, level, grafts }, n + 1); });
+  }
+  private static filmed(film: HallFilm): Film {
+    return { across: film.across, all: Array.from({ length: film.lasts }, () => {
+      const receipts = film.on();
+      return { receipts, you: film.standing, rats: this.rats(film), at: film.at };
+    }) };
   }
   // What there is to say of a thing: of one that is found, and of one that is broken by a blow.
   private static says(r: Receipt): string | undefined {
