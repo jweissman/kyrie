@@ -68,6 +68,10 @@ export class HallWeb implements Stands {
     foe.slow = undefined;
     foe.fighter.statuses = foe.fighter.statuses.filter(s => s.id !== 'entangled');
   }
+  ends(): void {
+    for (const web of this.all) { this.goes(web, false); }
+    this.around.player.slow = undefined;
+  }
   burns(at: Place, far: number): void {
     for (const web of this.all) {
       if (HallSpace.far(at, web.at) > HallWeb.far + far) { continue; }

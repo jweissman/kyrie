@@ -1,17 +1,20 @@
-import { HallCards } from '../../../src/survival/hall-cards';
 import { HallClock } from '../../../src/survival/hall-clock';
-import type { CardId, Happening, Standing } from '../../../src/survival/hall-types';
+import { HallLessons } from '../../../src/survival/hall-lessons';
+import type { Happening, SpellId, Standing } from '../../../src/survival/hall-types';
 
-// What there is to say of a run: how whoever plays stands, what is offered and was taken, how many have fallen, and
-// whether it is over, or there are no rules to be had. edge: how red the edge of the page is, for what they have just
-// lost; asks: what of how to go about they have not done yet, and are told.
-export interface Saying { you?: Standing; offers?: readonly CardId[]; taken: readonly CardId[]; fell: number;
-  edge: number; asks: { walk: boolean; fan: boolean; things: boolean }; over?: Extract<Happening, { kind: 'ends' }>; none: boolean }
-// What can be asked of the run by its words: one of the cards, another run, and what whoever plays wears and carries.
+// What there is to say of a run: how whoever plays stands, which spells are offered and were learned, what was found
+// (had) and what the last thing found does (finds), how many have fallen, and whether it is over, or there are no rules
+// to be had. edge: how red the edge of the page is, for what they have just lost; asks: what of how to go about they
+// have not done yet, and are told.
+export interface Saying { you?: Standing; offers?: readonly SpellId[]; taken: readonly SpellId[]; fell: number;
+  had: readonly string[]; finds?: string; edge: number; asks: { walk: boolean; fan: boolean; things: boolean };
+  over?: Extract<Happening, { kind: 'ends' }>; none: boolean }
+// What can be asked of the run by its words: one of the spells, another run, and what whoever plays wears and carries.
 interface Asks { takes(which: number): void; begins(): void; opens(): unknown }
 
 // The words over the hall (OR-14055). While it is played they are hit points, level and time and nothing else; at a
-// level, three cards; and at the end, how it went, and another run.
+// level at which one is learned, the spells to choose from; what a thing does, for a moment, once it has been picked
+// up; and at the end, how it went, and another run.
 export class HallWords {
   readonly box = document.createElement('div');
   private readonly line = HallWords.made('p', 'hall-line');
@@ -36,7 +39,7 @@ export class HallWords {
   private static made(tag: string, className: string, textContent = ''): HTMLElement {
     return Object.assign(document.createElement(tag), { className, textContent });
   }
-  // By keys as by the mouse: 1, 2 or 3 for a card, and Enter for another run.
+  // By keys as by the mouse: 1, 2 or 3 for a spell, and Enter for another run.
   key(code: string): void {
     const which = ['1', '2', '3'].indexOf(code.replace(/^(Digit|Numpad)/, ''));
     if (this.laid === 'cards' && which >= 0) { this.takes(which); }
@@ -61,7 +64,7 @@ export class HallWords {
     if (this.edge.style.opacity !== edge) { this.edge.style.opacity = edge; }
     const laid = how.none ? 'away' : how.over ? 'end' : how.offers ? 'cards' : 'none';
     if (laid !== this.laid) { this.lays(laid, how); }
-    const ways = laid === 'none' ? HallWords.ways(how.asks) : '';
+    const ways = laid === 'none' ? how.finds ?? HallWords.ways(how.asks) : '';
     if (this.how.textContent !== ways) { this.how.textContent = ways; }
     this.how.toggleAttribute('data-opens', laid === 'none' && how.asks.things);
   }
@@ -87,10 +90,9 @@ export class HallWords {
       this.told.replaceChildren(HallWords.made('p', '', 'The rules are not to be had here. You can walk about.'));
     }
   }
-  private card(id: CardId, n: number): HTMLElement {
-    const { name, says, key } = HallCards.all[id], card = HallWords.made('button', 'hall-card');
+  private card(id: SpellId, n: number): HTMLElement {
+    const { name, says } = HallLessons.all[id], card = HallWords.made('button', 'hall-card');
     card.append(HallWords.made('kbd', '', String(n + 1)), HallWords.made('b', '', name), HallWords.made('span', '', says));
-    if (key) { card.append(HallWords.made('kbd', 'hall-key', key)); }
     card.addEventListener('click', this.takes.bind(this, n));
     return card;
   }
@@ -100,14 +102,16 @@ export class HallWords {
     return { rat: 'The bite of a rat killed you.', slinger: 'The stone of a kobold killed you.',
       ogre: 'The club of a dead ogre killed you.' }[who.split('-')[0]!] ?? 'A blow killed you.';
   }
-  private end({ you, fell, taken, over }: Saying): HTMLElement[] {
+  private end({ you, fell, taken, had, over }: Saying): HTMLElement[] {
     const many = new Map<string, number>(), again = HallWords.made('button', 'hall-again', 'Again');
-    for (const id of taken) { const { name } = HallCards.all[id]; many.set(name, (many.get(name) ?? 0) + 1); }
-    const chosen = [...many].map(([name, n]) => n > 1 ? `${name}, ${n} times` : name).join('. ');
+    for (const name of had) { many.set(name, (many.get(name) ?? 0) + 1); }
+    const learned = taken.map(id => HallLessons.all[id].name).join('. ');
+    const found = [...many].map(([name, n]) => n > 1 ? `${name}, ${n} times` : name).join('. ');
     again.addEventListener('click', this.begins.bind(this));
     return [HallWords.made('h1', '', 'You are down'), HallWords.made('p', '', HallWords.killed(over!)),
       HallWords.made('p', '', `You lasted ${HallWords.time(you!.tick)}, and came to level ${you!.level}.`),
       HallWords.made('p', '', `${fell} of them fell.`),
-      ...chosen ? [HallWords.made('p', '', `Chosen: ${chosen}.`)] : [], again];
+      ...learned ? [HallWords.made('p', '', `Learned: ${learned}.`)] : [],
+      ...found ? [HallWords.made('p', '', `Found: ${found}.`)] : [], again];
   }
 }

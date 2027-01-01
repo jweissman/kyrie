@@ -9,6 +9,7 @@ import type { CombatEvent, Fighter } from '../model';
 import { Muster } from '../muster';
 import { Expressions } from '../rules/expressions';
 import { Nonlethal } from '../rules/nonlethal';
+import { Shots } from '../rules/shots';
 import { ShakingOff } from '../rules/shaking-off';
 import { SpellAreas } from '../spell-areas';
 
@@ -46,20 +47,35 @@ export class HallRules {
   static able(f: Fighter): boolean { return this.up(f) && !f.statuses.some(s => Effects.skips(s.id)); }
   // A spell cast, or a blow struck, at one who is in its reach. when: told apart from another of the same round. In a
   // slot a spell is cast again without being spent, which is the one rule that is bent (DR-683).
-  does(actor: Fighter, ability: string, target: string, when: number): void {
-    const act = this.kit.get(ability), dice = this.dice.keyed(`${actor.id}:${ability}:${when}`);
-    if (!act) { throw new Error(`There is no ${ability} in the rules`); }
+  does(actor: Fighter, what: string | ArenaAbility, target: string, when: number): void {
+    const act = typeof what === 'string' ? this.act(what) : what, { id: ability } = act;
+    const dice = this.dice.keyed(`${actor.id}:${ability}:${when}`);
     const context = this.context(`${actor.id}:${ability}:${when}`, actor);
     const whom = this.fighters.find(f => f.id === target), wound = whom?.statuses.find(s => s.id === HallRules.wound);
     const was = wound && { ...wound }, from = this.events.length;
     AbilityUse.perform(act, target, dice, act.spell ? { ...context, free: true } : context);
     if (whom) { this.heals(whom, from, was); }
   }
+  private act(ability: string): ArenaAbility {
+    const act = this.kit.get(ability);
+    if (!act) { throw new Error(`There is no ${ability} in the rules`); }
+    return act;
+  }
+  // The same with half the harm, as it is once it has leapt (Shots.half).
+  halved(ability: string): ArenaAbility {
+    const act = this.act(ability);
+    return this.halves[ability] ??= { ...act, effects: act.effects.map(e => Shots.half(e)) };
+  }
+  private readonly halves: Record<string, ArenaAbility> = {};
+  // Something drunk, or used in any other way, by whoever has it.
+  drinks(actor: Fighter, what: ArenaAbility, when: number): void {
+    const key = `${actor.id}:drinks:${when}`;
+    AbilityUse.perform(what, actor.id, this.dice.keyed(key), { ...this.context(key, actor), free: true });
+  }
   // What a spell does to one whom the hall has found in it, cast at a level: each of its effects in turn, as the rules
   // have it of whoever is in a cloud (SpellAreas).
   falls(actor: Fighter, ability: string, on: Fighter, { when, level }: { when: string; level: number }): void {
-    const act = this.kit.get(ability);
-    if (!act) { throw new Error(`There is no ${ability} in the rules`); }
+    const act = this.act(ability);
     for (const effect of act.effects) { this.effect(actor, effect, on, { when: `${ability}:${when}`, level, of: act }); }
   }
   // What a web does to whoever is in it as it burns.

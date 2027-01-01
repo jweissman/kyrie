@@ -3,7 +3,8 @@ import type { HallRun } from '../../src/survival/hall-run';
 import { HallEyes } from './hall-eyes';
 import { HallFlames } from '../../src/survival/hall-flames';
 import { HallSpace } from '../../src/survival/hall-space';
-import type { CardId, Ground, Hand, Place } from '../../src/survival/hall-types';
+import { HallThings } from '../../src/survival/hall-things';
+import type { SpellId, Ground, Hand, Place } from '../../src/survival/hall-types';
 import { HallWeb } from '../../src/survival/hall-web';
 
 export type Plays = 'stands' | 'circles' | 'keeps' | 'minds';
@@ -18,8 +19,8 @@ export class HallHand {
   private static readonly step = 1.6;
   // Where it goes with nothing else to go for, if not the middle of the floor.
   home?: Place;
-  // The cards that it does not take, to learn what one is worth without them.
-  leaves: readonly CardId[] = [];
+  // The spells that it does not take, to learn what one is worth without them.
+  leaves: readonly SpellId[] = [];
   private at: Place;
   private aim = 0;
   private rests = 0;
@@ -27,7 +28,7 @@ export class HallHand {
   private wide: readonly number[] = [];
   constructor(private readonly plays: Plays, private readonly run: HallRun, private readonly ground: Ground,
     private readonly start: Place) { this.at = start; }
-  // Where it has come to by the next tick, and what it does there. chooses: a number from 0 to 1, for a card.
+  // Where it has come to by the next tick, and what it does there. chooses: a number from 0 to 1, for a spell.
   next(chooses: () => number): { at: Place; hand: Hand } {
     const { run, run: { fight: { tick, player }, standing: { pace } } } = this;
     if (run.offers) { return { at: this.at, hand: { takes: this.takes(run.offers, chooses()) } }; }
@@ -40,8 +41,8 @@ export class HallHand {
     }
     return { at: this.at, hand: this.signs(tick) };
   }
-  // One of the cards, and never one of those it is told to leave, while there is another.
-  private takes(offers: readonly CardId[], by: number): number {
+  // One of the spells, and never one of those it is told to leave, while there is another.
+  private takes(offers: readonly SpellId[], by: number): number {
     const some = offers.filter(c => !this.leaves.includes(c)), of = some.length ? some : offers;
     return offers.indexOf(of[Math.floor(by * of.length)]!);
   }
@@ -79,8 +80,12 @@ export class HallHand {
   }
   private spark(near: readonly Place[]): Place | undefined {
     let best: Place | undefined, least = 10;
-    for (const { at } of this.run.sparks.lying) {
-      const far = HallSpace.far(at, this.at);
+    const { run: { sparks, things, standing: { hp, of: most } } } = this;
+    // A thing is worth going six squares further for; and a potion, only to one who has been hurt.
+    const found = things.lying.filter(({ of }) => of !== HallThings.potion || hp < most)
+      .map(({ at }) => ({ at, less: 6 }));
+    for (const { at, less } of [...found, ...sparks.lying.map(l => ({ at: l.at, less: 0 }))]) {
+      const far = HallSpace.far(at, this.at) - less;
       if (far >= least || near.some(n => HallSpace.far(n, at) < 2) || !this.ground.clear(this.at, at)) { continue; }
       [best, least] = [at, far];
     }
@@ -98,7 +103,7 @@ export class HallHand {
       const [dx, dy] = [fx - x, fy - y], far = Math.hypot(dx, dy) || 1;
       if (ball && far > 2.2 && far < 3.8) { worth += 0.12; }
       const ahead = (dx * Math.cos(aim) + dy * Math.sin(aim)) / far > 0.75;
-      if (standing.has('hands') && i <= 2 && far < 3 && far > 1.3 && ahead) {
+      if (standing.has('burning_hands') && i <= 2 && far < 3 && far > 1.3 && ahead) {
         worth += this.flames() ? 0.9 : 0;
       }
       if (webs.some(w => HallSpace.past([x, y], [fx, fy], w) < HallWeb.far * 0.7)) { worth += 0.08; }
@@ -106,7 +111,7 @@ export class HallHand {
     return worth;
   }
   private flames(): boolean {
-    const hands = this.run.fight.slots.standing.get('hands');
+    const hands = this.run.fight.slots.standing.get('burning_hands');
     return hands instanceof HallFlames && hands.rests(this.run.fight.tick) < 8;
   }
   private worth([first, then]: readonly [number, number], near: readonly Place[], goal: Place, draws: number): number {

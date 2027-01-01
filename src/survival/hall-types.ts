@@ -33,29 +33,33 @@ export interface Slot { ability: string; every: number; reach: number; pace: num
 // A spell let go by the hand and not by itself: so many bolts of it at once, over so much of a turn.
 export interface Signature extends Slot { many: number; spread: number }
 // How whoever plays stands at a tick: their hit points, of how many; their level, with how many sparks they have toward
-// the next and how many it needs; how fast they go; how full their signature is, from 0 to 1; how many blows yet do
-// nothing to them; whether they bleed; where the ball of fire is that rolls about them, from where they are; and how
-// many things they have found and not put on.
+// the next and how many it needs; how fast they go; how full their signature is, from 0 to 1; whether they
+// bleed; whether a shield of force is about them; where the ball of fire is that rolls about them, from where they are;
+// and how many things they have found and not put on.
 export interface Standing { tick: number; hp: number; of: number; level: number; got: number; needs: number;
-  pace: number; wards: number; ready: number; bleeds: boolean; ball?: Place; things?: number }
-// A spell that stands in a slot (HallSlots); and what a level is a choice of (HallCards).
-export type SpellId = 'hands' | 'sphere' | 'web';
-export type CardId = SpellId | 'reach' | 'shield' | 'fan' | 'whole';
+  pace: number; ready: number; bleeds: boolean; warded: boolean; ball?: Place; things?: number }
+// A spell that stands in a slot (HallSlots), by its name in the rules.
+export type SpellId = 'burning_hands' | 'force_shield' | 'flaming_sphere' | 'web';
+// What came of a thing that was picked up: it was put on, set in the socket of a spell, drunk, or kept in the pack.
+export type Use = 'worn' | 'set' | 'drunk' | 'kept';
 // What a hand does in a tick besides walking. strikes: a blow. signs: the signature, toward a place. sees: how far is
 // seen each way from whoever plays, in squares, when that has changed; no spell goes off by itself at what is not seen.
-// takes: which of the cards that are offered.
+// takes: which of the spells that are offered.
 export interface Hand { strikes?: true; signs?: Place; sees?: Place; takes?: number }
-// A bolt goes after somebody (to), or straight on (toward).
+// A bolt goes after somebody (to), or straight on (toward). springs: to how many others it leaps from the first it
+// harms; half: that it does half the harm, having leapt.
 export interface Bolt { id: number; ability: string; to?: string; toward?: Place; at: Place; left: number;
   pace: number; through?: number; back?: number; times?: number; wide?: number;
-  met?: string[] }
+  met?: string[]; springs?: number; half?: true }
 // What happened in a tick, for whoever draws it. touches: a spell that stands in a slot has come to somebody, and what
 // the rules say next is of that. fans: flames the way one goes. spins and frays: a web is laid, and is gone. whirls,
 // throws, breaks: a sling, and its stone. raises, smites: a club is up, and has come down. signs: the
 // signature let go. passes: a bolt has come to somebody, and goes on. ends: by a blow or a wound, and whose. rules:
-// what the rules say of it, as in any fight of the game. crouches: a rat is about to spring.
+// what the rules say of it, as in any fight of the game. from: of whom a bolt has gone on, or leapt. learns: a spell.
+// lies, finds: a thing of the catalogue (of) is left, and is picked up. crouches: a rat is about to spring.
 export type Happening =
-  | { kind: 'looses'; bolt: number; ability: string; by: string; to?: string; toward?: Place; at: Place }
+  | { kind: 'looses'; bolt: number; ability: string; by: string; to?: string; toward?: Place; at: Place;
+    from?: string }
   | { kind: 'signs'; at: Place }
   | { kind: 'passes'; bolt: number; on: string; at: Place }
   | { kind: 'lands'; bolt: number; on: string; at: Place }
@@ -75,8 +79,10 @@ export type Happening =
   | { kind: 'wards'; who: string; left: number }
   | { kind: 'leaves'; spark: number; at: Place }
   | { kind: 'comes'; spark: number; to?: string }
-  | { kind: 'level'; level: number; cards: readonly CardId[] }
-  | { kind: 'takes'; card: CardId }
+  | { kind: 'level'; level: number; spells: readonly SpellId[] }
+  | { kind: 'learns'; spell: SpellId }
+  | { kind: 'lies'; thing: number; of: string; at: Place }
+  | { kind: 'finds'; thing: number; of: string; name: string; use: Use }
   | { kind: 'ends'; by: 'wound' | 'blow'; who?: string }
   | { kind: 'rules'; event: CombatEvent };
 export type Receipt = Happening & { tick: number };

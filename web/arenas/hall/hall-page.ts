@@ -126,7 +126,7 @@ export class HallPage {
   // Whether it has been light yet, as it softly comes to be (HallLights.isDark).
   private readonly since = performance.now();
   private seen = false;
-  private opens(): boolean {
+  private isOpen(): boolean {
     if (this.seen || this.lights.isDark(performance.now() - this.since)) { return this.seen; }
     this.words.box.hidden = false;
     if (!this.still) { this.box.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 400, easing: 'ease-out' }); }
@@ -134,7 +134,7 @@ export class HallPage {
   }
   private drawn(now: number): void {
     requestAnimationFrame(this.drawn.bind(this));
-    if (!this.opens()) { return; }
+    if (!this.isOpen()) { return; }
     if (this.rests.due(now, performance.now() - now)) { return; }
     const gap = this.last && now - this.last, ms = Math.min(50, gap || 16);
     this.last = now;
@@ -162,8 +162,9 @@ export class HallPage {
   }
   private begins(): void { this.play.opens(HallRules.key()); }
   private says(): void {
-    const { rules: { none, you }, play: { offers, taken, over, done: { fell }, learned, hurts: { edge } } } = this;
-    this.words.says({ none, you, offers, taken, over, fell, edge,
+    const { rules: { none, you }, play } = this, { offers, taken, had, finds, over, learned } = play;
+    const { done: { fell }, hurts: { edge } } = play;
+    this.words.says({ none, you, offers, taken, had, finds: finds?.says, over, fell, edge,
       asks: { walk: learned.walked < 1, fan: !learned.fan && (you?.ready ?? 0) >= 1,
         things: !this.things.known && !!you?.things } });
   }

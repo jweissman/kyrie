@@ -29,8 +29,7 @@ export interface Made { by: number; item?: string; own?: 'base' | 'dexterity' | 
 // again from the creature as a fight has it.
 export class HallPack {
   readonly store: CreatureStore;
-  // stay: that the spells are where a run has put them (HallRun.spells), and are not moved from here.
-  constructor(creature: Creature, readonly catalog: ItemCatalog = ItemCatalog.canon, private readonly stay = false) {
+  constructor(creature: Creature, readonly catalog: ItemCatalog = ItemCatalog.canon) {
     this.store = new CreatureStore(catalog, [creature]);
   }
   // A mage of the third level, from which the books have one cast Web, with a dozen things out of the catalogue in the
@@ -78,7 +77,6 @@ export class HallPack {
   stands(spell: string, at?: number): string | undefined {
     const now = this.sockets.findIndex(s => s.spell === spell);
     if (now === 0 || at === 0) { return 'The signature stays where it is'; }
-    if (this.stay) { return 'In the hall the spells stay where they are'; }
     return this.tries(() => {
       if (at !== undefined) { Sockets.stands(this.store, HallNames.you, spell, at); } else if (now > 0) {
         Sockets.leaves(this.store, HallNames.you, now);
@@ -93,7 +91,7 @@ export class HallPack {
     try { act(); return undefined; } catch (e) { return (e as Error).message; }
   }
   // Another as they stand, to try a thing on, of whom nothing is kept.
-  another(): HallPack { return new HallPack(structuredClone(this.creature), this.catalog, this.stay); }
+  another(): HallPack { return new HallPack(structuredClone(this.creature), this.catalog); }
   // What is in the same place as a thing where that holds no more, one of which comes off for it.
   instead(id: string): readonly ItemInstance[] {
     const of = this.thing(id), slot = of && this.catalog.get(of.definition).slot;

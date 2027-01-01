@@ -61,10 +61,44 @@ export class HallShots {
   }
   private looses({ ability, pace, through, back, times, wide }: Slot,
     where: Pick<Bolt, 'to' | 'toward' | 'left'>): void {
-    const id = ++this.many, { player: { at, fighter } } = this.fight, { left, ...to } = where;
-    this.bolts.push({ id, ability, at, left, pace: pace / HallClock.ticks, ...to, through, back, times, wide });
-    this.fight.say({ kind: 'looses', bolt: id, ability, by: fighter.id, at, ...to });
+    const { player: { at, fighter: { shots } } } = this.fight, charm = shots?.[ability];
+    this.sends({ ability, at, pace: pace / HallClock.ticks, ...where, times, wide,
+      back: HallShots.sum(back, charm?.back), through: HallShots.sum(through, charm?.through),
+      springs: charm?.springs });
   }
+  private static sum(a = 0, b = 0): number | undefined { return a + b || undefined; }
+  private sends(bolt: Omit<Bolt, 'id'>, from?: Body): void {
+    const id = ++this.many, { ability, at, to, toward } = bolt;
+    this.bolts.push({ ...bolt, id });
+    this.fight.say({ kind: 'looses', bolt: id, ability, by: this.fight.player.fighter.id, at,
+      ...to === undefined ? { toward } : { to }, ...from && { from: from.fighter.id } });
+  }
+  // What a charm has one do that has harmed somebody (Shots): it leaps to so many of the nearest others, each leap with
+  // half the harm; and one that went after somebody goes on, straight, through as many more as it can.
+  private goesOn({ id: _, met = [], ...bolt }: Bolt, foe: Body, way: Place): void {
+    const { beyond, leaps, wide } = HallShots.on, met_ = [...met, foe.fighter.id];
+    const on = { ...bolt, at: foe.at, met: met_, springs: undefined };
+    for (const next of this.others(foe, met_, bolt.springs ?? 0)) {
+      this.sends({ ...on, through: undefined, half: true, toward: undefined, to: next.fighter.id, left: leaps * 1.5 },
+        foe);
+    }
+    if (bolt.through && bolt.to) {
+      this.sends({ ...on, to: undefined, toward: way, left: beyond, wide, through: bolt.through - 1 || undefined },
+        foe);
+    }
+  }
+  private others({ at, fighter: { id } }: Body, met: readonly string[], many: number): readonly Body[] {
+    const out: Body[] = [];
+    while (out.length < many) {
+      const next = this.nearest(at, HallShots.on.leaps, f => f.fighter.id !== id && !met.includes(f.fighter.id)
+        && !out.includes(f));
+      if (!next) { break; }
+      out.push(next);
+    }
+    return out;
+  }
+  // How far on past somebody one goes, and how far aside of its way it meets the next; and how far off one leaps to.
+  private static readonly on = { beyond: 6, wide: 0.5, leaps: 5 } as const;
   private seen([x, y]: Place): boolean {
     const { sees: [wide, tall], fight: { player: { at } } } = this;
     return Math.abs(x - at[0]) <= wide && Math.abs(y - at[1]) <= tall;
@@ -91,8 +125,12 @@ export class HallShots {
     const foe = this.fight.foes().find(f => f.fighter.id === bolt.to);
     if (!foe) { this.stops(bolt, 'nobody'); return; }
     const far = HallSpace.far(bolt.at, foe.at), by = Math.min(bolt.pace, far);
+    const way: Place = far ? [(foe.at[0] - bolt.at[0]) / far, (foe.at[1] - bolt.at[1]) / far] : [1, 0];
     if (!this.goes(bolt, HallSpace.toward(bolt.at, foe.at, by), by)) { return; }
-    if (far - by <= foe.round) { this.lands(bolt, foe); } else if (bolt.left <= 0) { this.stops(bolt, 'reach'); }
+    if (far - by <= foe.round) {
+      this.lands(bolt, foe);
+      this.goesOn(bolt, foe, way);
+    } else if (bolt.left <= 0) { this.stops(bolt, 'reach'); }
   }
   // It goes straight on, to the first who is in its way, or through as many more as it goes through.
   private straight(bolt: Bolt, [x, y]: Place): void {
@@ -102,8 +140,10 @@ export class HallShots {
       && HallSpace.past(from, bolt.at, foe.at) <= foe.round + (bolt.wide ?? HallShots.round))
       .sort((a, b) => HallSpace.far(from, a.at) - HallSpace.far(from, b.at));
     for (const foe of met) {
-      if (!bolt.through) { this.lands(bolt, foe); return; }
+      if (!bolt.through) { this.lands(bolt, foe); this.goesOn(bolt, foe, [x, y]); return; }
       bolt.through--;
+      this.goesOn({ ...bolt, through: undefined }, foe, [x, y]);
+      bolt.springs = undefined;
       (bolt.met ??= []).push(foe.fighter.id);
       this.fight.say({ kind: 'passes', bolt: bolt.id, on: foe.fighter.id, at: foe.at });
       this.fight.lands(bolt, foe);

@@ -31,6 +31,10 @@ export class HallGlows {
   }
   // A light on the floor about whoever holds a signature, where no painter of effects throws one.
   held([x, y]: Point): Thing { return this.thing({ at: [x, y - 0.01], up: 0 }, HallGlows.box(1, 0), 2.6, false); }
+  // The disk of a Shield, a pale hoop about the breast of whoever has one.
+  ward([x, y]: Point): Thing {
+    return { ...this.thing({ at: [x, y + 0.02], up: 0.62 }, HallGlows.box(3, 0), 1, false), glows: true };
+  }
   // The picture of an eye is half as much again as the eye, for its glow.
   eyes(all: readonly Eye[]): Thing[] {
     return all.map(eye => ({ ...this.thing(eye, HallGlows.box(4, 0), eye.wide * 1.9, false), glows: true }));
@@ -98,6 +102,14 @@ export class HallGlows {
     this.at(on, [0, 0], () => { this.glow(on, 30, HallGlows.inks.head); });
     this.at(on, [1, 0], () => { this.glow(on, 62, HallGlows.inks.floor); });
     this.at(on, [2, 0], () => { this.glow(on, 22, HallGlows.inks.trail); });
+    this.at(on, [3, 0], () => {
+      for (const [wide, ink] of [[9, 'rgba(120, 170, 255, .22)'], [4, 'rgba(190, 220, 255, .6)'], [1.5, '#f2f8ff']] as const) {
+        Object.assign(on, { strokeStyle: ink, lineWidth: wide });
+        on.beginPath();
+        on.ellipse(0, 0, 44, 17, 0, 0, 7);
+        on.stroke();
+      }
+    });
     this.at(on, [4, 0], () => { this.glow(on, 60, [[0, '#fff6de'], [0.3, '#ffd08a'], [0.46, 'rgba(255, 130, 40, .7)'],
       [1, 'rgba(230, 70, 10, 0)']]); });
     this.at(on, [5, 0], () => { this.glow(on, 60, [[0, '#fffbe6'], [0.2, '#ffe08a'], [0.34, 'rgba(250, 184, 66, .85)'],

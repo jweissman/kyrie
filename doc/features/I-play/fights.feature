@@ -2357,16 +2357,40 @@ Feature: Fights that cost
     Spec: test/hall-self.test.ts
     Test: what is found and not put on is counted for the page, and nothing that they came with
     Spec: test/hall-self.test.ts
-    Test: the spells of the hall stand in the creature's own places, and a charm stays in its socket
+    Test: a spell that is learned stands in the first place that is free, goes off there, and is over once it is put out
     Status: closed (1 Jan, hall-pack-25-0101): src/survival/hall-pack, web/arenas/pack, web/arenas/hall/hall-carried; played by hand in
       test/hall-browser and test/pack-browser. Nothing lies in the hall to be found yet, so that the line is not seen there
 
   @OR-14297 @P1
   Scenario: What changes a shot changes it wherever it is loosed from, in the hall as in a fight by turns
-    Wanted: Whatever adds to a shot is seen at once in the missile that goes by itself and in the signature. One missile more is, and is the
-      one card of the kind that is left. Going on through, throwing back and springing to another are charms of the engine's, set in a
-      spell's slot, and the hall has still to read them from the creature | the owner, 1 January ("some of the advancements don't seem to
-      compose well with the abilities"; DR-709, DR-710)
-    How: the values of a shot are in place (src/survival/hall-shots); they are read from the fighter's shots once the charms are in
-    Status: open (1 Jan). By turns it is so: three charms are in the catalogue, neither sold nor found, and a spell with one in its socket
-      does as it says (src/rules/shots, src/sockets; test/shots.test.ts). The hall sets them, and does not read them yet
+    Spec: test/hall-things.test.ts
+    Test: the long needle sends a missile on through one more who stands behind, whole
+    Sources: OR-14297 (the owner, 1 January; DR-709, DR-710): "some of the advancements don't seem to compose well with the abilities"
+    Calls: each can be taken back. Three charms are in the catalogue, and a spell with one in its socket does as it says, by turns and in the
+      hall, where the missile that goes by itself and the signature are one spell and have the same charm
+    Spec: test/hall-things.test.ts
+    Test: the looking-glass has it leap to the nearest other, wherever they stand, with half the harm
+    Spec: test/hall-things.test.ts
+    Test: the ram's horn throws back whoever it strikes
+    Status: closed (1 Jan, hall-things-0101): src/rules/shots and src/campaign/sockets by turns (test/shots.test.ts); in the hall
+      src/survival/hall-shots, which reads them from the creature
+
+  @OR-14318 @P1
+  Scenario: What the hall gives is a thing that lies on its floor, or what the books give at a level
+    Spec: test/hall-things.test.ts
+    Test: things are left more and more seldom, each but the potion once, and all are in the catalogue
+    Sources: OR-14318 (the owner, 1 January; DR-710): "we really shouldn't be choosing abstract 'upgrades' but specific things"
+    Calls: each can be taken back. The eight cards are gone. The boots come first and then a charm, the first at the twelfth who falls, and
+      each after that waits for thirty more than the last; an ogre always leaves something. A thing is picked up by walking to it, put on
+      where it is the better and nothing is the worse, and else kept in the pack. At the second, third and fourth level a spell is
+      chosen of those the books have a mage learn then. Boots of Striding are left out, since they do nothing for a pace
+    Spec: test/hall-things.test.ts
+    Test: what is found is worn where it is the better, and else is kept
+    Spec: test/hall-things.test.ts
+    Test: a charm goes into the first socket that has room, and the next is kept
+    Spec: test/hall-things.test.ts
+    Test: a potion lies there for one who is whole, and is drunk by one who has been hurt
+    Spec: test/hall-run.test.ts
+    In: a run in the hall
+    Test: at a level the books have a mage learn a spell, and all stands still until one is chosen
+    Status: closed (1 Jan, hall-things-0101): src/survival/hall-things, hall-self and hall-lessons, drawn by web/arenas/hall/hall-found

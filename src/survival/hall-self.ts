@@ -1,18 +1,20 @@
+import { Items } from '../campaign/items';
 import { Content } from '../content';
 import type { Creature } from '../creature';
 import { ItemCatalog } from '../item-catalog';
 import { Advancement } from '../rules/advancement';
 import { Burden } from '../rules/burden';
 import { HallCast } from './hall-cast';
+import { HallLessons } from './hall-lessons';
 import { HallNames } from './hall-names';
 import { HallPack } from './hall-pack';
-import type { Body } from './hall-types';
+import type { Body, SpellId, Use } from './hall-types';
 
 // Whoever plays, as the engine has them (DR-710): one Creature for the whole run, with what they wear and carry
 // (pack), and the body of them that fights, which is read again from it at a level and whenever what they wear has
 // changed. The hall adds no number of its own to either, but how far an ordinary pace takes one in a second.
 export class HallSelf {
-  readonly pack = new HallPack(HallSelf.made(), ItemCatalog.canon, true);
+  readonly pack = new HallPack(HallSelf.made());
   private level = 1;
   // What they came with; and how many things they have found since that could be put on, and are not.
   private readonly came = new Set(this.pack.things.map(i => i.id));
@@ -20,16 +22,20 @@ export class HallSelf {
   // body: whose hit points, in a fight, are the ones that count.
   constructor(readonly body: Body) { this.reads(); }
   private static made(): Creature {
-    return new Content(`hall:${HallNames.you}`).createCreature(ItemCatalog.canon, HallNames.you, HallCast.kind);
+    const you = new Content(`hall:${HallNames.you}`).createCreature(ItemCatalog.canon, HallNames.you, HallCast.kind);
+    const { signature: { ability } } = HallCast.spells();
+    Advancement.teach(you, ability);
+    you.state.sockets = [{ spell: ability }, {}, {}, {}];
+    return you;
   }
   // Whether a level is the last there is.
   static last(level: number): boolean { return !Number.isFinite(Advancement.threshold(level + 1)); }
   // What the creature is now, to the body that fights. Its level there stays the first: each missile is cast by
   // itself, and would else be as many again.
   reads(): void {
-    const { body: { fighter }, pack, pack: { creature, catalog } } = this, { maxHp, equipment } = pack.fighter;
+    const { body: { fighter }, pack, pack: { creature, catalog } } = this, { maxHp, equipment, shots } = pack.fighter;
     fighter.hp = Math.min(maxHp, fighter.hp + Math.max(0, maxHp - fighter.maxHp));
-    Object.assign(fighter, { maxHp, equipment: structuredClone(equipment) });
+    Object.assign(fighter, { maxHp, shots, equipment: structuredClone(equipment) });
     const set = pack.sockets.map(s => s.charm);
     this.found = pack.things.filter(i => !i.equipped && !this.came.has(i.id) && !set.includes(i.id)
       && (catalog.get(i.definition).slot ?? catalog.get(i.definition).socket)).length;
@@ -44,17 +50,43 @@ export class HallSelf {
     });
     this.reads();
   }
+  // The spells that a level is a choice of: what the books would have them learn now, of those that the hall has a way
+  // for, while there is a slot for one more.
+  get lessons(): readonly SpellId[] {
+    const { pack: { creature, sockets } } = this;
+    if (sockets.every(s => s.spell)) { return []; }
+    const all = Advancement.learnable(creature);
+    return HallLessons.ids.filter(id => all.includes(id));
+  }
+  learns(spell: SpellId): void {
+    this.changes(creature => { Advancement.learn(creature, spell); });
+    const not = this.pack.stands(spell, this.pack.sockets.findIndex(s => !s.spell));
+    if (not) { throw new Error(not); }
+    this.reads();
+  }
+  has(of: string): boolean { return this.pack.things.some(i => i.definition === of); }
+  // A thing that was found, into the pack by the game's own acts; and put to use, where it is the better of two or the
+  // only one: on the body, or in the first socket that has room for it.
+  finds(id: string, of: string): Use {
+    const { pack, pack: { store, catalog } } = this, { slot, socket } = catalog.get(of);
+    Items.take(store, HallNames.you, { id, definition: of });
+    const use = slot && this.betters(id) ? 'worn' : socket && this.sets(id) ? 'set' : 'kept';
+    if (use === 'worn') { pack.wears(id); }
+    this.reads();
+    return use;
+  }
+  // Whether anything is the better for wearing it, and nothing the worse.
+  private betters(id: string): boolean {
+    const other = this.pack.another(), { armour, pace, hits, harm } = other.readings;
+    if (other.wears(id)) { return false; }
+    const now = other.readings, by = [armour - now.armour, now.pace - pace, now.hits - hits, now.harm - harm];
+    return by.every(n => n >= 0) && by.some(n => n > 0);
+  }
+  private sets(id: string): boolean {
+    return this.pack.sockets.some((s, n) => s.spell && !s.charm && this.pack.sets(id, n) === undefined);
+  }
   // The hit points of the fight, to the creature, for whoever reads it while the fight stands still.
   rests(): void { this.changes(({ state }) => { state.hp = Math.max(1, this.body.fighter.hp); }); }
-  // The spells of the hall's slots, to the creature's own places for them, each with the charm that is in its socket.
-  stands(spells: readonly (string | undefined)[]): void {
-    this.changes(creature => {
-      for (const spell of spells) { if (spell) { Advancement.teach(creature, spell); } }
-      const was = creature.state.sockets ?? [];
-      creature.state.sockets = spells.map((spell, n) => ({ ...spell && { spell },
-        ...was[n]?.charm && { charm: was[n].charm } }));
-    });
-  }
   private changes(how: (creature: Creature) => void): void {
     const lease = this.pack.store.acquire([HallNames.you]);
     try { how(lease.creatures[0]!); lease.commit(lease.creatures, { advancement: true }); } finally { lease.release(); }

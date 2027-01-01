@@ -86,7 +86,7 @@ export class Shots {
     return [...fighters.slice(at + 1), ...fighters.slice(0, Math.max(0, at))]
       .filter(f => f.hp > 0 && foes.has(f) && Targeting.reaches(actor, f));
   }
-  private static half(effect: Effect): Effect {
+  static half(effect: Effect): Effect {
     if (effect.kind !== 'damage' && effect.kind !== 'drain') { return effect; }
     return { ...effect, amount: { kind: 'deem', expression: `floor((${Amounts.text(effect.amount)}) / 2)` } };
   }

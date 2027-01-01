@@ -1,3 +1,4 @@
+import type { ArenaAbility } from 'kyr-lang';
 import { HallClock } from './hall-clock';
 import { HallCrowd } from './hall-crowd';
 import { HallDarts } from './hall-darts';
@@ -49,7 +50,8 @@ export class HallFight {
     this.slingers = new HallSlingers(nerves);
     this.ogres = new HallOgres(nerves, sparks);
     this.slots = new HallSlots({ ground, player, way: this.way.bind(this), back: this.back.bind(this),
-      foes: this.all.bind(this), say: this.say.bind(this), falls: this.falls.bind(this), fire: this.fire.bind(this) });
+      foes: this.all.bind(this), say: this.say.bind(this), falls: this.falls.bind(this), fire: this.fire.bind(this),
+      self: this.self.bind(this) });
   }
   private static none(this: void): readonly Place[] { return []; }
   private seen(): Place { return this.shots.sees; }
@@ -96,6 +98,18 @@ export class HallFight {
     this.say({ kind: 'touches', ability, who: on.fighter.id });
     this.rules.falls(this.player.fighter, ability, on.fighter, { when, level: this.level });
     this.told();
+    const back = this.player.fighter.shots?.[ability]?.back;
+    if (back) { HallCrowd.flings(on, HallFight.way(this.player.at, on.at), back); }
+  }
+  private self(ability: string, when: string): void {
+    const { player: { fighter }, level } = this;
+    this.rules.falls(fighter, ability, fighter, { when, level });
+    this.told();
+  }
+  // Whoever plays drinks something, as the rules have it of anybody who does in a fight.
+  drinks(what: ArenaAbility): void {
+    this.rules.drinks(this.player.fighter, what, this.tick);
+    this.told();
   }
   private fire(on: Body, when: string): void {
     this.say({ kind: 'touches', ability: 'web', who: on.fighter.id });
@@ -103,10 +117,10 @@ export class HallFight {
     this.told();
   }
   private say(what: Happening): void { this.receipts.push({ ...what, tick: this.tick }); }
-  private lands({ id, ability, times = 1, back, toward }: Bolt, foe: Body): void {
+  private lands({ id, ability, times = 1, back, toward, half }: Bolt, foe: Body): void {
     const { player } = this, way = toward ?? HallFight.way(player.at, foe.at);
     for (let i = 0; i < times && HallRules.up(foe.fighter); i++) {
-      this.rules.does(player.fighter, ability, foe.fighter.id, id + i * 1e6);
+      this.rules.does(player.fighter, half ? this.rules.halved(ability) : ability, foe.fighter.id, id + i * 1e6);
       this.told();
     }
     if (back) { HallCrowd.flings(foe, way, back); }

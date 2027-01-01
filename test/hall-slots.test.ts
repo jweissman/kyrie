@@ -1,9 +1,9 @@
 import { describe, expect, test } from 'bun:test';
-import { HallCards } from '../src/survival/hall-cards';
+import { Effects } from '../src/effects';
+import { Fighting } from '../src/rules/fighting';
 import { HallCast } from '../src/survival/hall-cast';
 import { HallClock } from '../src/survival/hall-clock';
 import { HallFight } from '../src/survival/hall-fight';
-import { HallSlots } from '../src/survival/hall-slots';
 import { HallSpace } from '../src/survival/hall-space';
 import type { Body, Ground, Place, Receipt, SpellId } from '../src/survival/hall-types';
 import { HallFires } from '../web/arenas/hall/hall-fires';
@@ -23,7 +23,7 @@ const straw = (at: Place, more: Partial<Body> = {}): Body => {
 const begun = (spells: readonly SpellId[], foes: readonly Body[], ground = open): HallFight => {
   const fight = new HallFight('one', ground, HallCast.you([0, 0]), { foes, slots: [] });
   fight.level = 3;
-  for (const spell of spells) { fight.slots.takes(spell); }
+  fight.slots.holds(spells);
   return fight;
 };
 const played = (fight: HallFight, seconds: number, hand: (tick: number) => Place = () => [0, 0]): Receipt[] =>
@@ -36,7 +36,7 @@ const held = (body: Body): boolean => body.fighter.statuses.some(s => s.id === '
 describe('what stands in the slots', () => {
   test('flames go out the way one goes, on all within three squares there, and wait until there is somebody', () => {
     const ahead = straw([2, 0.5]), behind = straw([-2, 0]), far = straw([5, 0]), aside = straw([0, 2]);
-    const fight = begun(['hands'], [ahead, behind, far, aside]);
+    const fight = begun(['burning_hands'], [ahead, behind, far, aside]);
     const all = played(fight, 1, tick => [(tick + 1) * 0.02, 0]);
     expect(touched(all, 'burning_hands')).toEqual([id(ahead)]);
     expect(all.filter(r => r.kind === 'fans')).toMatchObject([{ way: [1, 0], far: 3 }]);
@@ -45,10 +45,10 @@ describe('what stands in the slots', () => {
     const back = played(fight, 4, tick => [0.6 - tick * 0.01, 0]).filter(r => r.kind === 'fans');
     expect(back[0]).toMatchObject({ way: [-1, 0] });
     expect(back[0]!.tick - all.find(r => r.kind === 'fans')!.tick).toBe(3 * HallClock.ticks);
-    expect(touched(played(begun(['hands'], [straw([5, 0])]), 5), 'burning_hands')).toEqual([]);
+    expect(touched(played(begun(['burning_hands'], [straw([5, 0])]), 5), 'burning_hands')).toEqual([]);
   });
   test('the sphere rolls about one at its distance, burns whoever it comes to once in a round, and none nearer', () => {
-    const out = straw([3, 0]), near = straw([1.2, 0]), fight = begun(['sphere'], [out, near]);
+    const out = straw([3, 0]), near = straw([1.2, 0]), fight = begun(['flaming_sphere'], [out, near]);
     const all = played(fight, 8), ticks = all.flatMap(r => r.kind === 'touches' ? [r.tick] : []);
     expect(HallSpace.far([0, 0], fight.slots.ball!)).toBeCloseTo(3);
     expect(new Set(touched(all, 'flaming_sphere'))).toEqual(new Set([id(out)]));
@@ -78,7 +78,7 @@ describe('what stands in the slots', () => {
     const caught = Array.from({ length: 5 }, (_, i) => straw([7, i - 2])), fight = begun(['web'], caught);
     played(fight, 1);
     expect(fight.slots.webs).toHaveLength(1);
-    fight.slots.takes('sphere');
+    fight.slots.holds(['web', 'flaming_sphere']);
     const all = played(fight, 8, () => [3.5, 0]), frayed = all.find(r => r.kind === 'frays');
     expect(frayed).toMatchObject({ burnt: true });
     const then = all.filter(r => r.tick === frayed!.tick);
@@ -86,14 +86,14 @@ describe('what stands in the slots', () => {
     expect(then.filter(r => r.kind === 'rules' && r.event.type === 'damage' && r.event.damageType === 'fire').length)
       .toBeGreaterThanOrEqual(5);
   });
-  test('each is offered from the level at which the books let a mage cast it, and no more than there are slots for', () => {
-    const { slots, player: you } = begun([], []), { slot: missile, signature } = HallCast.spells();
-    const kit = { missile, signature, you, sparks: { reach: 2 }, slots };
-    const offered = (level: number): SpellId[] =>
-      (['hands', 'sphere', 'web'] as const).filter(s => HallCards.open(s, kit, level));
-    expect([offered(1), offered(2), offered(3)]).toEqual([['hands'], ['hands'], ['hands', 'sphere', 'web']]);
-    for (const spell of offered(3)) { HallCards.takes(spell, kit); }
-    expect([offered(9), slots.standing.size + 1]).toEqual([[], HallSlots.most]);
+  test('a shield of force is cast on whoever plays, and again once it is over, and is gone with its slot', () => {
+    const fight = begun(['force_shield'], []), { player: { fighter } } = fight;
+    const shielded = (): number => fighter.statuses.filter(s => s.id === 'shield_disk').length;
+    const bare = Fighting.armorClass(Effects.combatant(HallCast.you([0, 0]).fighter));
+    for (let i = 0; i < 40; i++) { played(fight, 1); expect(shielded()).toBe(1); }
+    expect(Fighting.armorClass(Effects.combatant(fighter))).toBe(bare - 4);
+    fight.slots.holds([]);
+    expect([shielded(), fight.slots.standing.size]).toEqual([0, 0]);
   });
 });
 
