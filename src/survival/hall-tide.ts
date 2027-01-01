@@ -9,7 +9,7 @@ export class HallTide {
   // How many there are at first; how many more come in the first ten seconds, and in each ten after, than in those
   // before; and the most there are at once.
   private static readonly first = 5;
-  private static readonly more = { at: 10, by: 0.6, faster: 0.02 } as const;
+  private static readonly more = { at: 9, by: 0.5, faster: 0.01 } as const;
   static readonly most = 240;
   // Of each other kind: from when, and how many seconds from one to the next; and the most there are at once.
   private static readonly besides = { slinger: { from: 25, every: 12, most: 6 },

@@ -118,6 +118,8 @@ export class HallFight {
     if (this.near(foe, player)) { this.strikes(foe, player); }
   }
   private strikes(by: Body, on: Body): void {
+    // Of two stones that come in the same tick the first may be the end of them.
+    if (!HallRules.up(on.fighter)) { return; }
     this.rested[by.fighter.id] = this.tick + HallFight.ticks;
     this.say({ kind: 'swings', who: by.fighter.id });
     if (on.wards) { this.say({ kind: 'wards', who: on.fighter.id, left: --on.wards }); return; }

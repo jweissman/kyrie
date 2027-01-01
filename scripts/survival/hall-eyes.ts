@@ -24,7 +24,7 @@ export class HallEyes {
     for (const { kind, at: to } of foes) {
       const far = HallSpace.far(at, to);
       if (kind === 'slinger' && far < 12) { worth += 0.5 * (1 - far / 12); }
-      if (kind === 'ogre' && far < 12) { worth += 0.5 * (1 - Math.abs(far - 4) / 12); }
+      if (kind === 'ogre' && far < 12) { worth += 0.5 * (1 - Math.abs(far - 6) / 12); }
     }
     return worth;
   }
