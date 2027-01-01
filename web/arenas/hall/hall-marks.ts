@@ -44,7 +44,7 @@ export class HallMarks {
     const out: (Effect | undefined)[] = [], { rests, seen } = this;
     for (const { id, at, up, since } of bolts.broken) {
       const broke = { key: `bolt/${id}`, of: 'arcane', at, up, since: still ? rests : since / 1000 };
-      out.push(SpellMarks.burst(broke), ...SpellMarks.pieces(broke, 7));
+      for (const mark of [SpellMarks.burst(broke), ...SpellMarks.pieces(broke, 7)]) { out.push(mark); }
     }
     for (const [n, rat] of rats.all) {
       if (!rat.struck || rat.struck.since > seen) { continue; }

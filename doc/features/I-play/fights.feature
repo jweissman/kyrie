@@ -2136,7 +2136,7 @@ Feature: Fights that cost
       In the hall alone, a bite of a single point leaves no wound that bleeds; the rules of the game are as they were
     Spec: test/hall-run.test.ts
     In: a run in the hall
-    Test: most who stand are dead inside a minute and a half and none at once; none is made whole, and the run is then over
+    Test: most who stand are dead inside three quarters of a minute and few at once; none is made whole, and the run is then over
     Status: closed (31 Dec, loop-1231): src/survival/hall-run; the numbers are scripts/survival/hall-runs.ts's, a thousand to a hand.
       Whoever keeps a distance lasts 211 s in the middle of them (139 to 291 for the middle half), one who goes in a circle 115 s, and one
       who stands 51 s, 719 of those inside a minute; one of all three thousand is down before 20 s.

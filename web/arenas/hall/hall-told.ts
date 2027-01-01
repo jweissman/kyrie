@@ -10,7 +10,8 @@ export interface Trod extends Hand { at: Place }
 export type Told = { key: string; floor?: Floor } | { trod: readonly Trod[] }
   | { pack: PackAsked | 'shown' };
 // The worker: that the run is ready, and how whoever plays stands; and what has happened, how they stand after it, and
-// where each rat is, as HallRats tells it. And their things, as they are after what was asked; not: why it was not done.
+// where each rat is, as HallRats tells it. And their things, as they are after what was asked; not: why it was not
+// done.
 export type Said = { ready: Standing }
   | { receipts: readonly Receipt[]; you: Standing; rats: Float32Array<ArrayBuffer> }
   | { pack: PackTold; you: Standing; not?: string };
