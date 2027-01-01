@@ -14,7 +14,8 @@ interface Asking { arenas: readonly Arena[]; person: ArenaPerson }
 
 // What is to be done with what stands in an arena, read from the arena's own record.
 export class ArenaUses {
-  static of(at: Standing, { spawns = [], crystals = [], held = {} }: Arena, { arenas, person }: Asking): Use | undefined {
+  static of(at: Standing, { spawns = [], crystals = [], held = {} }: Arena,
+    { arenas, person }: Asking): Use | undefined {
     const crystal = crystals.find(c => c.name === at.name);
     if (crystal) { return this.crystal(crystal, person); }
     const holds = held[at.name];
