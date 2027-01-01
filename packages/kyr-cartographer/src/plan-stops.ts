@@ -24,7 +24,7 @@ export class PlanStops {
     tree: 'both', cypress: 'both', fir: 'both', palm: 'both', blossom: 'both', willow: 'both', oldtree: 'both',
     obelisk: 'both', idol: 'both', crystal: 'both', gem: 'both', basin: 'nothing', bed: 'nothing', iceform: 'both',
       bell: 'both', orrery: 'both', tank: 'both', turbine: 'both', machine: 'both', panel: 'both',
-    greatthrone: 'both', cage: 'both' };
+    greatthrone: 'both', sunthrone: 'both', cage: 'both' };
   readonly wide: number;
   readonly tall: number;
   readonly step: Uint8Array;
