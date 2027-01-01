@@ -22,7 +22,7 @@ describe('the laboratory', () => {
     const t = await Tiny.start('Place low_u_undercroft "the undercroft" is room outdoors. '
       + 'Place gallery "the gallery" is room outdoors. Passage arch "an arch" is arch between low_u_undercroft and gallery. '
       + 'Company party "You" of 1 at low_u_undercroft.' + glass, { horizon: ['discovery', 'conflict', 'probing'] });
-    const c = t.campaign, face = () => c.offered().find(o => o.name.includes('face your doubles'));
+    const c = t.campaign, face = () => c.offered().find(o => o.name.includes('Fight your doubles'));
     const save = c.save(), kept = await RunnerFidelity.of(t.glance, () => PlaySession.fromSave(structuredClone(save)));
     expect(kept.broken.filter(row => row.includes('standing glass'))).toEqual([]);
     expect(face()).toBeUndefined();
