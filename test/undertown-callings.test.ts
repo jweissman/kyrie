@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'bun:test';
 import { Kept } from './support/kept';
+import { Called } from './support/called';
 
 // A calling makes a difference in the first town (Mission 19, Priority Three; journey 2): at Lowmouth in a1 a thief
 // picks the corn-store padlock without asking anyone, a warrior wrenches its hasp out of the old door, and of the
@@ -13,7 +14,7 @@ describe('a calling\'s own way in the first town', () => {
   const spiders = (calling: string) => Kept.asked(['--world', 'kahitude', '--as',
     `human/${calling}/Wat`]);
   // The notice on the well-post read first: a job is asked after only by one who has heard of it (OR-370).
-  const crypt = ['To the landing at Riverview', 'Read the notice on the well-post', 'To the shrine of Nodens', 'Ask Eogan about the noises',
+  const crypt = ['To the landing at Riverview', 'Read the notice on the well-post', 'To the shrine of Nodens', 'Ask {priest} about the noises',
     'To the landing at Riverview', 'To the churchyard', 'Down to the crypt', 'a candle: Light', 'To the ossuary'];
   it('lets a thief pick the corn-store, and a warrior wrench it, unasked', async () => {
     const thief = await start('thief');
@@ -37,11 +38,11 @@ describe('a calling\'s own way in the first town', () => {
   }, 120000);
   it('lets a cleric lay the dead by the rite, and a mage end it by what the ring says', async () => {
     const cleric = await start('cleric');
-    for (const step of crypt) { await cleric.step(step); }
+    for (const step of crypt) { await cleric.step(Called.town(cleric).say(step)); }
     expect(cleric.offers('Say the rite of rest')).toBe(true);
     expect(cleric.offers('his ring lacks its warding line')).toBe(false);
     const mage = await start('mage');
-    for (const step of crypt.slice(0, -1)) { await mage.step(step); }
+    for (const step of crypt.slice(0, -1)) { await mage.step(Called.town(mage).say(step)); }
     expect(mage.latest).toMatch(/[Tt]he warding line/);
     await mage.step('To the ossuary');
     expect(mage.offers('Say the rite of rest')).toBe(false);
@@ -61,19 +62,19 @@ describe('a calling\'s own way in the first town', () => {
   // was reckoned "deadly" against both).
   it('lets a lone mage do the rats and the spiders by what the chandler sells', async () => {
     const mage = await start('mage'), j = mage;
-    for (const step of ['To the landing at Riverview', 'Read the notice on the well-post', 'To Ulf\'s chandlery', 'Buy › A twist of ratsbane', 'Buy › An oil firebomb',
-      'To the landing at Riverview', 'To Mik\'s salt-house', 'Ask Mik about the rats', 'To the landing at Riverview',
+    for (const step of ['To the landing at Riverview', 'Read the notice on the well-post', 'To {chandler}\'s chandlery', 'Buy › A twist of ratsbane', 'Buy › An oil firebomb',
+      'To the landing at Riverview', 'To {merchant}\'s salt-house', 'Ask {merchant} about the rats', 'To the landing at Riverview',
       'To the old corn-store', 'Down to the corn-store cellar', 'a candle: Light', 'Lay ratsbane',
       'Up to the old corn-store', 'Wait until dark', 'Wait an hour', 'Wait an hour', 'Wait an hour']) {
-      await j.step(step);
+      await j.step(Called.town(j).say(step));
     }
     expect([j.holds('able', 'region__s1_u_rats'), j.holds('region__s1_u_done', 'region__s1_u_rats_job')]).toEqual([false, true]);
     // And the spiders, in a quarry that has them.
     const k = await spiders('mage');
-    for (const step of ['To the landing at Brookwatch', 'Read the notice on the well-post', 'To Annis\'s chandlery', 'Buy › An oil firebomb',
+    for (const step of ['To the landing at Brookwatch', 'Read the notice on the well-post', 'To {chandler}\'s chandlery', 'Buy › An oil firebomb',
       'To the landing at Brookwatch', 'Into the Stormy Horn', 'Ask .* about the old quarry', 'To the landing at Brookwatch',
       'To the old quarry pit', '^Down to the quarry adit$', '?a candle: Light', 'Throw an oil firebomb', 'Wait a while']) {
-      await k.step(step);
+      await k.step(Called.town(k).say(step));
     }
     expect(k.holds('region__s1_u_done', 'region__s1_u_spiders_job')).toBe(true);
   }, 180000);

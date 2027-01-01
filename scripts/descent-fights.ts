@@ -53,7 +53,7 @@ export class DescentFights {
     '~To the old corn-store', '?~Light a torch', '~Down to the corn-store cellar', '~To the rat-runs', '~Attack the rats',
     'through', '~Down to the nest', '~Attack the old buck rat', 'through', '?~Light a candle', '~Search here',
     '~Out to the landing at Porthalen', "~To {merchant}'s salt-house", '~Tell {merchant} the rats under the corn-store are dead',
-    '~To the taproom of the Stone Horn', '~{innkeeper} about the old quarry|{innkeeper}: the old quarry', '~Take a bed and supper', '~Out to the landing at Porthalen',
+    '~To the taproom of the Stone Horn', '~Talk to {innkeeper}', '~Take a bed and supper', '~Out to the landing at Porthalen',
     "~To {merchant}'s salt-house", '~Fill a lantern', '~To the landing at Porthalen'];
   static readonly careful = ['~To the old quarry pit', '~quarry adit', '~cut gallery', '~Attack the spider',
     'through', '~To the brood-chamber', "~Attack the spiders' mother", 'through', '~Search here', '~To the cut gallery',

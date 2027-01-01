@@ -8,6 +8,7 @@ import { ScreenModel } from '../src/ui/screen-model';
 import { ModuleWriter } from 'kyr-lang';
 import { Played } from './support/played';
 import { Wounded } from './support/wounded';
+import { Called } from './support/called';
 
 // Under the town the company begins in, an adventure a step from its door: three ways down, each with a trouble and
 // someone in the town who pays to be rid of it, the three joined below in an undercroft, and under that a vault found
@@ -37,21 +38,22 @@ describe('under the town the company begins in', () => {
   // as the trouble; and what is said on coming back names what was done, and is paid for in what a company going down
   // needs (the owner, 3 November: done without a word to anyone, "it is done", one fight, coin).
   // The buck is a fight a lone novice can lose (reckoned fair, and lost on this seed's dice): a company of two goes.
-  // The rats are mere's first town's (Broadholm, Xyn's salt-house): since keyed draws (MT-14) kite's corn-store holds
+  // The rats are mere's first town's (Broadholm's salt-house): since keyed draws (MT-14) kite's corn-store holds
   // the runaway, and its other troubles stay kite's.
   it('is posted on the green; the rats are the merchant\'s, behind a locked door, and come up from a nest to be cleared', async () => {
-    const s = await Town.start(true, 'mere'), c = s.campaign;
+    const s = await Town.start(true, 'mere'), c = s.campaign, called = Called.town(s);
     await Town.take(s, /^Read the notice on the well-post/);
     const aims = () => ScreenModel.build(c).objectives.join(' ');
     // The notice read makes one aim, whom to ask and where (OR-12910); what the job is waits on whoever gives it.
-    expect(aims()).toBe('Ask Xyn about the rats, at Xyn\'s salt-house: it is on the notice.');
+    expect(aims()).toBe(called.say('Ask {merchant} about the rats, at {merchant}\'s salt-house: it is on the notice.'));
     expect(ScreenModel.build(c).knowledge.map(k => k.text).join(' '))
-      .toContain('Ask Xyn at Xyn\'s salt-house for the key');
+      .toContain(called.say('Ask {merchant} at {merchant}\'s salt-house for the key'));
     // Locked until asked.
     expect(PlayerView.choices(c).some(x => /^Take the corn-store door/.test(x.choice.name))).toBe(false);
-    await Town.take(s, /^Take the market street/, /^Take Xyn's door/, /^Ask .* about the rats/);
+    const shop = called.like(/^Take {merchant}'s door/);
+    await Town.take(s, /^Take the market street/, shop, /^Ask .* about the rats/);
     expect(aims()).toContain('Clear the rats out of the corn-store cellar');
-    await Town.take(s, /^Take Xyn's door/, /^Take the corn-store door/, /^Take the trapdoor/, /^Light a torch/,
+    await Town.take(s, shop, /^Take the corn-store door/, /^Take the trapdoor/, /^Light a torch/,
       /^Take a hole gnawed/, /^Attack the rats/);
     expect(c.world.test(ModuleWriter.call('able', 'region__s1_u_rats'))).toBe(false);
     // Their run goes down to their nest, and the old buck rat that keeps it (Mission 19: two rats had been the job).
@@ -64,8 +66,8 @@ describe('under the town the company begins in', () => {
     expect(c.world.one('at', 'region__s1_u_nest_ring')).toBe('region__s1_u_nest');
     const before = ScreenModel.build(c).purse.coin;
     await Town.take(s, /^Take the rats' run down/, /^Take a hole gnawed/, /^Take the trapdoor/,
-      /^Take the corn-store door/, /^Take Xyn's door/);
-    expect(await Town.take(s, /^Tell Xyn the rats under the corn-store are dead, nest and all/))
+      /^Take the corn-store door/, shop);
+    expect(await Town.take(s, called.like(/^Tell {merchant} the rats under the corn-store are dead, nest and all/)))
       .toContain('a lantern and two flasks of oil');
     expect(ScreenModel.build(c).purse.coin).toBe(before + 10);
     const kit = c.readout.creatures[0]!.state.inventory!.map(i => i.definition);
@@ -114,7 +116,7 @@ describe('under the town the company begins in', () => {
       .toEqual(['region__s1_u_brood', 'region__s1_u_brood']);
     // And the boy says so to whoever has the job, before the quarry is gone into (R11-08).
     await Town.take(s, /^Read the notice on the well-post/, /^Take the door of the Ancient Lantern/,
-      /^Ask Sable about the old quarry/);
+      Called.town(s).like(/^Ask {innkeeper} about the old quarry/));
     expect(await Town.take(s, /^Ask Dannel Hobb what he saw in the old quarry/)).toContain('There\'s a big one at the back');
     const k = c as unknown as { world: { apply(c: unknown[]): unknown }; commit(w: unknown): void };
     k.commit(k.world.apply([{ kind: 'assert', call: ModuleWriter.call('at', 'party', 'region__s1_u_brood') }]));
