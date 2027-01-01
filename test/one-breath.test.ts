@@ -36,7 +36,6 @@ describe('one breath of a talk', () => {
     await t.perform('t__about');
     expect(Breath.told(t)).not.toContain('rats');
     expect(Breath.asked(t)).toBe(false);
-    await t.play('Take your leave');
     expect(t.glance.acts[0]?.label).toBe('Talk to Gek');
     await t.play('Talk to Gek');
     expect(Breath.told(t)).toContain('Will you see to the rats?');
@@ -61,5 +60,19 @@ describe('one breath of a talk', () => {
       Topic takes with gek "Say that you did" answering asks when true { Says "'Good,' says Gek.". }`);
     await t.perform('t__about');
     expect(Breath.told(t)).toContain('Who saw it?');
+  });
+  // Marian Brook had something to ask, and was first answered about a dead man; with ground to sell, her talk was only
+  // turned from, and for seventy presses nothing on her page or behind it would have her ask (OR-14234).
+  it('leaves no aim to hear somebody without its row where they are, whatever they were told first or have besides', async () => {
+    const aim = 'Objective hear when not knows(party, word) toward gek "Hear what Gek has to ask.".';
+    const truly = `Topic truly with gek "Say that he is dead" answering about when true { Says "'Dead,' says Gek.". }`;
+    const spare = 'Topic spare with gek "Ask Gek about iron" when true { Says "\'Dear,\' says Gek.". }';
+    for (const said of [['t__about'], ['t__spare'], ['t__about', 't__truly'], ['t__about', 't__spare', 't__truly']]) {
+      const t = await Breath.yard([Breath.hal, Breath.rats, aim, spare, ...said.includes('t__truly') ? [truly] : []].join('\n'));
+      for (const act of said) { await t.perform(act); }
+      expect([said, Breath.asked(t), t.glance.offer!.primary[0]?.label]).toEqual([said, false, 'Talk to Gek']);
+      await t.play('Talk to Gek');
+      expect(Breath.told(t)).toContain('Will you see to the rats?');
+    }
   });
 });

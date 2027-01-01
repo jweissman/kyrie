@@ -201,9 +201,9 @@ describe('a row of the four titled by a question', () => {
     await t.perform('follow:t__water');
     const place = asked(t).question.place!, row = place.rows[0]!;
     expect(place.depths?.[row.id]?.title).toBe('Ask Nell about the road');
-    // Asked of the road from her row, she answers that; and spoken with again puts hers (OR-14094).
+    // Asked of the road from her row, she answers that; and spoken with again puts hers (OR-14094), with no leave to
+    // take first: her talk is over while she keeps a question back (OR-14234).
     await t.perform(row.command!);
-    await t.perform('take_leave(t__nell)');
     await t.perform('talk_to(t__nell)');
     const { rows, marks } = asked(t).question.talk!;
     const gold = rows.slice(0, 4).filter(r => marks[r.id]?.some(l => l.witnesses.some(w => w.aspects.includes('undertaking'))));
@@ -279,7 +279,9 @@ describe('a row titled by a question, of one with a question of her own', () => 
     // And the Story keeps it as it was told.
     const kept = telling.entry({ id: 1, said: 'Ask Nell about the weather', move: false }).lines.join(' ');
     expect(kept).toMatch(/Rain by dark.*boots/);
-    await t.perform(t.campaign.offered().find(a => a.name.startsWith('Take your leave'))!.id);
+    // Her page's first row is to talk to her, who has something to ask (OR-14234); and the place's, left for it.
+    expect(talk.rows[0]).toMatchObject({ label: 'Talk to your aunt', command: 'talk_to(t__nell)' });
+    await t.perform('focus:place');
     expect(titled()).toBe('Talk to your aunt');
     await t.perform('talk_to(t__nell)');
     expect(t.leaf.exchange!.lines.at(-1)!.text).toBe('‘What brings you up here?’ Nell asks.');

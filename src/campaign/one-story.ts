@@ -62,7 +62,11 @@ export class OneStory {
     if (!who || !actor) { return false; }
     const is = { actor, site: site ?? world.one('at', actor) ?? '' }, { act } = this;
     return !!act && act.speaker === who && !!(act.topic || act.answers) && !this.opened(world, { rule, binding }, act)
-      || world.module.actions.some(a => a.topic && a.answers && a.speaker === who && world.test(a.requires, is));
+      || OneStory.owed(world, who, is);
+  }
+  // Whether the company has the answers still before it to something it has asked them, or they it.
+  static owed(world: World, who: string, is: { actor: string; site: string }): boolean {
+    return world.module.actions.some(a => a.topic && a.answers && a.speaker === who && world.test(a.requires, is));
   }
   // What the act itself made theirs to ask, in its own story: the next of theirs, where it answered one of theirs (the
   // captain at the mill asks what the company is, and then for its word); or one not theirs before it, had they been
