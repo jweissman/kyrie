@@ -8,9 +8,12 @@ import { ArenaTiles } from './arena-tiles';
 export class ArenaStrips {
   private readonly held = new Map<string, Picture>();
   private over = false;
-  constructor({ arena: { kinds = {}, loose = [], crystals = [] } }: ArenaPlay, private readonly painter: ArenaPainter,
+  constructor({ arena: { kinds = {}, loose = [], crystals = [], errands = [] } }: ArenaPlay,
+    private readonly painter: ArenaPainter,
     private readonly wake: () => void) {
-    const used = [...new Set([...loose.map(l => l.kind), ...crystals.map(c => `gem-${c.cut}`)])].flatMap(k => kinds[k] ? [kinds[k]] : []);
+    const letters = errands.some(e => e.does === 'takes') ? ['letter'] : [];
+    const used = [...new Set([...letters, ...loose.map(l => l.kind), ...crystals.map(c => `gem-${c.cut}`)])]
+      .flatMap(k => kinds[k] ? [kinds[k]] : []);
     // The whole things first, and their pieces after.
     void this.fetched([...used, ...used.flatMap(k => [...k.broken ?? [], ...k.lit ? [k.lit] : []])].map(k => k.file));
   }

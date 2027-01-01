@@ -42,7 +42,7 @@ export class ArenaPlay {
   constructor(readonly arena: Arena, readonly person = new ArenaPerson()) {
     const { rules: { rat } } = person;
     this.ground = new ArenaGround(arena);
-    this.ways = new ArenaLeads(arena);
+    this.ways = new ArenaLeads(arena, person.had.bind(person));
     this.been = new ArenaBeen(arena, person.been(arena.kind));
     this.draws = new ArenaDraws(`${arena.kind} ${arena.key}`);
     this.rats = new ArenaRats(this.ground, this.draws, rat ?? ArenaPerson.nobody,

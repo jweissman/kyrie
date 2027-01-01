@@ -7,6 +7,8 @@ import type { WayTo } from './arena-links';
 // takes whoever comes onto it to where the way leads. to: where that is. shut: it leads nowhere, and is drawn barred.
 // One with neither is open country, where foes come from and nobody goes.
 export interface Spawn { id: string; at: Point; facing: Side; wide?: true; through?: Box; to?: WayTo; shut?: 'barred';
+  // What whoever goes by it carries: its gate is down to everybody else, and in its picture.
+  key?: string;
   // It is a stair up.
   up?: true }
 // A stone set up in it that makes whoever touches it somebody (DR-691). name: as it is pointed at. of: the class it is

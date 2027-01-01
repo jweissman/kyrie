@@ -6,7 +6,7 @@ import { ArenaPlain } from './arena-plain';
 import { ArenaPerson, type Rules } from './arena-person';
 import { ArenaPlay } from './arena-play';
 import { ArenaTiles } from './arena-tiles';
-import type { Arena, Held, Standing, WayTo } from './arena-types';
+import type { Arena, Errand, Held, Standing, WayTo } from './arena-types';
 import { ArenaUses, type Act } from './arena-uses';
 import { ArenaView } from './arena-view';
 import { ArenaWords } from './arena-words';
@@ -84,7 +84,9 @@ export class ArenaPage {
     if (way !== undefined || play !== this.play) { play.enters(way); }
     [this.shown, this.play] = [play.arena, play];
     for (const [i, a] of this.arenas.entries()) {
-      this.choice.children[i]!.setAttribute('aria-pressed', String(a === play.arena));
+      const named = this.choice.children[i] as HTMLElement;
+      named.hidden = !!a.later && !this.plays[a.kind];
+      named.setAttribute('aria-pressed', String(a === play.arena));
     }
   }
   private async passes(play: ArenaPlay, way: string): Promise<void> {
@@ -94,6 +96,12 @@ export class ArenaPage {
   // What a thing holds, told whole for as long as it is stood by or pointed at.
   private reading?: { thing: string; held: Held };
   reads(thing: string, held: Held): void { this.reading = { thing, held }; this.beside(); }
+  // Something taken or given: what is said of it then is read as a thing's words are.
+  errand(errand: Errand): void {
+    this.person.does(errand);
+    this.reads(errand.thing, { title: errand.title, says: errand.after });
+    this.view.wake();
+  }
   // Made somebody of a class.
   becomes(of: string): void {
     this.person.becomes(of);

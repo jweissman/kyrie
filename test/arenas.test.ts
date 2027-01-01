@@ -36,7 +36,8 @@ describe.each([...Arenas.kinds])('the arena %s', kind => {
 });
 // Each way that leads anywhere, and the one it leads to.
 describe('the ways of the arenas', () => {
-  const laid = [...Arenas.kinds, 'under-the-hall', 'over-the-gate'].map(kind => ArenaSheets.sheet(ArenaBook.all.laid(kind, 'one')));
+  const laid = [...Arenas.kinds, 'under-the-hall', 'over-the-gate', 'the-kings-road'].map(kind =>
+    ArenaSheets.sheet(ArenaBook.all.laid(kind, 'one')));
   const by = new Map(laid.map(({ kind, spawns }) => [kind, new Map(spawns.map(s => [s.id, s]))]));
   it('lead to one another and back, and none that is barred leads anywhere', () => {
     for (const { kind, spawns } of laid) {
@@ -55,7 +56,7 @@ describe('the ways of the arenas', () => {
     }
   });
   it('name the part of the castle behind each door of the hall that is shut, and the great gate says why it is', () => {
-    const told = ArenaTellings.of(laid.find(l => l.kind === 'hall-of-the-tree')!).spawns.filter(s => s.shut);
+    const told = ArenaTellings.of(laid.find(l => l.kind === 'hall-of-the-tree')!).spawns.filter(s => s.shut ?? s.key);
     expect(told.filter(s => !s.told).map(s => s.id)).toEqual([]);
     expect(new Set(told.map(s => s.told!.title)).size).toBe(told.length);
     expect(told.find(s => s.id === 'great_gate')?.told?.says).toContain('letter');

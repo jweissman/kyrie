@@ -21,6 +21,7 @@ class ArenasMain {
   private static does(this: void, act: Act): void { 
     const { page } = ArenasMain;
     if (act.does === 'become') { page?.becomes(act.of); }
+    else if (act.does === 'errand') { page?.errand(act.errand); }
     else if (act.does === 'read') { page?.reads(act.thing, act.held); }
     else { void page?.comes(act.to); }
   }

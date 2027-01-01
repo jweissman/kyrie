@@ -1,5 +1,6 @@
 import type { Figures } from './arena-blows';
 import type { Look } from './arena-figure';
+import type { Errand } from './arena-types';
 
 // What the rules say of each who may be met or be there, by name: their figures; and of a class, what is held by it,
 // and what it brings, in a line (scripts/arenas/arena-rules.ts). A class that is not among them cannot be played yet.
@@ -29,6 +30,13 @@ export class ArenaPerson {
     this.rooms.set(kind, been);
     return been;
   }
+  // What they have been given to carry, by what it is called: theirs still, or given where it was to go. Nothing is
+  // lost by falling.
+  private readonly bag = new Map<string, 'carried' | 'given'>();
+  carries(id: string): boolean { return this.bag.get(id) === 'carried'; }
+  had(id: string): boolean { return this.bag.has(id); }
+  did({ id, does }: Errand): boolean { return does === 'takes' ? this.had(id) : this.bag.get(id) === 'given'; }
+  does({ id, does }: Errand): void { this.bag.set(id, does === 'takes' ? 'carried' : 'given'); }
   whole(): void { this.left = this.figures.hp; }
   hurt(harm: number): void { this.left = Math.max(0, this.left - harm); }
 }

@@ -10,7 +10,9 @@ export interface Way { id: string; at: Point; facing: number; wide?: true; throu
   // It is a stair up.
   up?: true;
   // What it is or leads to, and what is said of it (src/world/way-words.ts).
-  told?: { title: string; says?: string } }
+  told?: { title: string; says?: string };
+  // Of one that opens to whoever carries a thing: what that is called, and what it says to them.
+  key?: string; opens?: { title: string; says?: string } }
 // Something that stands on the floor and is no part of it. turn: in sixteenths, clockwise, from how it is first
 // pictured; foot: how far across and down that is, or how far the edge of a round one is from its middle; of: what it
 // is made of; weight: in pounds.
@@ -30,6 +32,12 @@ export interface Fire { name: string; kind: string; at: Point; wide: number; hig
 export interface Pool { name: string; at: readonly Point[]; seen: readonly Point[]; deep: number }
 // What a thing holds: whole sentences, in their order; and the books whose spines can be read.
 export interface Held { title: string; says: readonly string[]; books?: readonly { title: string; note?: string }[] }
+// Something that is taken by hand from one thing and given at another (DR-689): which thing, by its name; where on that
+// it lies, in squares; what it is called; and what is said of it there before and after, and the word for doing it.
+export interface Errand { id: string; does: 'takes' | 'gives'; thing: string; at: Point; title: string; says: string;
+  verb: string; after: readonly string[] }
+// A gate as it stands open, laid over its picture for whoever has what opens it (key).
+export interface Open { way: string; key: string; piece: Single }
 // A crystal that makes whoever takes it somebody (DR-691). name: as it is pointed at. of: the class it is for; cut:
 // which of the pictures it is (gem- and this, among the kinds); reach: how far its foot goes from its middle.
 export interface Crystal { name: string; of: string; cut: string; at: Point; reach: number }
@@ -57,6 +65,9 @@ export interface Arena {
   overhead?: readonly Overhead[]; below?: Below; crystals?: readonly Crystal[];
   // held: what the shelves, the crates and the tombs hold, by the name of each (src/world/contents.ts).
   held?: Readonly<Record<string, Held>>;
+  errands?: readonly Errand[]; opened?: readonly Open[];
+  // It is not among those offered by name until it has been come to.
+  later?: true;
   // rats: how many it has. wakes: where one who falls there wakes, if not where one comes in.
   rats?: number; wakes?: WayTo;
   start: { at: Point }; wide: number; tall: number; fine: number; step: number[];

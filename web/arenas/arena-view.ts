@@ -4,6 +4,7 @@ import { ArenaBelow } from './arena-below';
 import { ArenaCanvas } from './arena-canvas';
 import { ArenaFrames } from './arena-frames';
 import { ArenaLens } from './arena-lens';
+import { ArenaOpened } from './arena-opened';
 import { ArenaOutline } from './arena-outline';
 import { ArenaOver } from './arena-over';
 import type { ArenaPainter, Frame } from './arena-painter';
@@ -143,9 +144,9 @@ export class ArenaView {
       room: this.roomed.bind(this) };
     const next = { by: painter, tiles: new ArenaTiles(play.arena, how), over: new ArenaOver(play.arena, how),
       below: new ArenaBelow(play.arena, play.person.been(play.arena.below?.arena ?? ''), how),
-      standing: new ArenaStanding(play, lens, painter, how.wake) };
-    await Promise.all([next.tiles.ready(), next.over.ready(), next.below.ready(), painter.ahead?.({ arena: play.arena,
-      canvas: this.page.dots }, ArenaView.soon)]);
+      standing: new ArenaStanding(play, lens, painter, how.wake), opened: new ArenaOpened(play, how) };
+    await Promise.all([next.tiles.ready(), next.over.ready(), next.below.ready(), next.opened.ready(),
+      painter.ahead?.({ arena: play.arena, canvas: this.page.dots }, ArenaView.soon)]);
     return next;
   }
   private static async soon(this: void): Promise<void> { await new Promise(done => { setTimeout(done, 4); }); }
@@ -221,16 +222,19 @@ export class ArenaView {
     this.room = true;
     return this.told(performance.now(), 16, shown);
   }
-  private told(now: number, ms: number, { tiles, below, over, standing }: Shown): { frame: Frame; more: boolean } {
+  private told(now: number, ms: number, { tiles, below, over, standing, opened }: Shown): { frame: Frame;
+    more: boolean } {
     const { lens, still, page: { points, size, dots }, at: outlined } = this, { play } = standing;
     const { bearing: { facing, swing = 0 } } = play;
     const floor = tiles.laid(lens, size, points), who = standing.who(points, size);
+    const open = opened.laid(lens, size, points);
     const [{ at }] = who as [typeof who[number]], { walk: { goal }, arena, rats: { holes } } = play;
     const above = over.laid({ lens, size, points }, this.peeked ? [at, this.peeked] : [at], ms);
-    return { more: floor.more || above.more, frame: { view: lens, points, size, still, arena, who, holes,
+    return { more: floor.more || open.more || above.more, frame: { view: lens, points, size, still, arena, who, holes,
       seconds: still ? ArenaView.still : now / 1000, canvas: dots, outlined,
-      spared: this.spared.gone, tiles: [...floor.tiles, ...below.laid()], over: above.tiles,
-      things: [...who, ...standing.loose(size), ...standing.crystals(size)].sort((a, b) => a.at[1] - b.at[1]),
+      spared: this.spared.gone, tiles: [...floor.tiles, ...open.tiles, ...below.laid()], over: above.tiles,
+      things: [...who, ...standing.loose(size), ...standing.crystals(size), ...standing.letters(size)]
+        .sort((a, b) => a.at[1] - b.at[1]),
       rings: [{ at, wide: 0.55, through: 0.6 }, ...goal ? [{ at: goal, wide: 0.3 }] : []],
       ...swing && { swing: { at, facing, part: swing } } } };
   }

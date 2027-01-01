@@ -13,6 +13,8 @@ export class WayWords {
     'hall-of-the-tree east_steps': { title: 'The stair in the east tower', says: 'Up to the walk over the gate.' },
     'over-the-gate west_steps': { title: 'The stair in the west tower', says: 'Down to the road.' },
     'over-the-gate east_steps': { title: 'The stair in the east tower', says: 'Down to the road.' },
+    'the-kings-road great_gate': { title: 'The great gate', says: 'Back to the arcade and the hall.' },
+    'the-kings-road city_road': { title: 'The road to the city', says: 'There is a bar across it until dawn.' },
     // Of its north wall, from the west.
     'hall-of-the-tree gate_4': { title: 'The king\'s lodging' },
     'hall-of-the-tree gate_6': { title: 'The queen\'s garden' },

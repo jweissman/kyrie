@@ -55,6 +55,16 @@ export class ArenaStanding {
     }
     return out;
   }
+  // The letters in view that are not taken yet.
+  letters(size: Both): Thing[] {
+    const { arena: { kinds: { letter } = {}, errands = [] }, person } = this.play;
+    const picture = letter && this.strips.of(letter.file);
+    if (!picture) { return []; }
+    const { size: [wide, tall], foot, unit, file } = letter;
+    return errands.filter(e => e.does === 'takes' && !person.did(e) && this.sees(e.at, size, 4)).map(({ at }): Thing =>
+      ({ key: file, picture, cut: [0, 0, wide, tall], shade: [0, tall, wide, tall], foot, unit, at, up: 0,
+        wide: 0.3 }));
+  }
   // The crystals in view, each on its stand with its shadow; and over it its light alone, where it is awake and whoever
   // walks there has not taken it.
   crystals(size: Both): Thing[] {

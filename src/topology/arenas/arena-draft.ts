@@ -222,7 +222,14 @@ export class ArenaDraft {
     const to = ArenaLinks.to(kind, spawn.id), { at: [x, y], through, ...own } = spawn;
     if (!to) { return { ...own, at: [x, y], ...through && { shut: 'barred' as const } }; }
     const [dx, dy] = ArenaDraft.toward[own.facing], w = dx ? 1 : 3, h = dx ? 3 : 1;
+    const key = ArenaLinks.key(kind, spawn.id);
+    if (key && through) { return { ...own, at: [x, y], through: ArenaDraft.before(through, own.facing), to, key }; }
     return { ...own, at: [x, y], through: through ?? [x - dx * 1.6 - w / 2, y - dy * 1.6 - h / 2, w, h], to };
+  }
+  // The last of the floor before a gate that is down, which is as near as one comes to going through it.
+  private static before([x, y, w, h]: Box, facing: Side): Box {
+    const [dx, dy] = this.toward[facing];
+    return dx ? [dx > 0 ? x + w : x - 1, y, 1, h] : [x, dy > 0 ? y + h : y - 1, w, 1];
   }
   // of: the arena whose ways its own are told among, where it is a part of another.
   done({ kind, name, asks, start, stops, of = kind }: Pick<Arena, 'kind' | 'name' | 'asks' | 'start' | 'stops'> & { of?: string },
@@ -230,8 +237,8 @@ export class ArenaDraft {
     const rooms = this.rooms.map((r): StructureRoom =>
       ({ ...r, ...this.piers.has(r.id) && { piers: this.piers.get(r.id)! } }));
     const { key, size, marks, fixtures } = this, spawns = this.spawns.map(s => this.led(of, s));
-    // What leads nowhere has its gate down.
-    const barred = new Set(spawns.filter(s => s.shut).map(s => s.id));
+    // What leads nowhere has its gate down, and so has what is opened.
+    const barred = new Set(spawns.filter(s => s.shut ?? s.key).map(s => s.id));
     const ways = this.ways.map((w): StructureWay => barred.has(w.id)
       ? { ...w, kind: 'gate', state: 'barred', dark: undefined } : w);
     const record = { id: kind, kind, principle: asks, made, size, ...look, rooms, ways, marks, fixtures,
