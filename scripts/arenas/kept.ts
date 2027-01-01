@@ -20,7 +20,8 @@ export class ArenasKept {
   // Those shown, in the order they are offered.
   static readonly shown = [{ kind: 'hall-of-the-tree', key: 'one' }, { kind: 'great-hall', key: 'one' },
     { kind: 'the-undercroft', key: 'one' }, { kind: 'under-the-hall', key: 'one' }, { kind: 'over-the-gate', key: 'one' },
-    { kind: 'the-kings-road', key: 'one' }, { kind: 'gatehouse', key: 'one' },
+    { kind: 'the-kings-road', key: 'one' }, { kind: 'palace-court', key: 'one' },
+    { kind: 'palace-court-terrace', key: 'one' }, { kind: 'gatehouse', key: 'one' },
     { kind: 'gatehouse-over', key: 'one' }, { kind: 'gatehouse-under', key: 'one' }] as const;
   private static readonly from = ['packages/kyr-cartographer/src', 'scripts/arenas'];
   private static readonly sheets = 'src/topology/arenas/arena-sheets.ts';
