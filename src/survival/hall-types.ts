@@ -21,14 +21,17 @@ export interface Hall { start: Place; doors: readonly Place[]; indoors?: true }
 // both, where that is less than most have (HallSpace.blow). slow: how much of its pace is left it, from 0, where
 // something has a hold on it; quick: how many times that it goes, as it darts. kind: of a foe; great: a dire rat.
 // flung: how far it is thrown in the next tick. to: where one that has a mind of its own would go, or stays: all others
-// come after whoever plays. heads: where one goes that would cut them off (HallHunts). cold, slips: how much of its
-// pace the cold that is in it leaves it (HallCold), and grease that it stands in (HallGrounds).
+// come after whoever plays. heads: where one goes that would cut them off (HallHunts). cold, slips, lame: how
+// much of its pace the cold that is in it leaves it (HallCold), and grease that it stands in (HallGrounds), and what an
+// arrow did to it (HallTips). dim: how many of its next blows miss. side: it is not with the other foes now, for it is
+// turned on them, or was woken to go for them (HallStrays).
 export type FoeKind = 'rat' | 'slinger' | 'trapper' | 'archer' | 'ogre' | 'goblin' | 'wolf' | 'zombie' | 'gnoll'
   | 'adept';
 export type Missile = 'stone' | 'arrow' | 'spell';
 export interface Body { fighter: Fighter; at: Place; round: number; pace: number; lane?: Place;
   wards?: number; reach?: number; slow?: number; quick?: number; kind?: FoeKind; great?: true; flung?: Place;
-  to?: Place | 'stays'; heads?: Place; cold?: number | undefined; slips?: number | undefined }
+  to?: Place | 'stays'; heads?: Place; cold?: number | undefined; slips?: number | undefined;
+  lame?: number | undefined; dim?: number; side?: 'turned' | 'woken' | undefined }
 // A spell that goes off by itself (DR-683): how many rounds from one casting to the next; how far it reaches, in
 // squares; how far it flies in a second; and at how many foes it goes off at once, if at more than one.
 // through: to how many more each goes on, past the first it meets. back: how many squares whoever it meets is thrown.
@@ -56,7 +59,7 @@ export type SpellId = 'magic_missile' | 'burning_hands' | 'force_shield' | 'flam
 // What whoever plays is, by the name of their class in the rules.
 export type Calling = 'mage' | 'warrior' | 'ranger';
 // What one who fights with arms can learn (HallArts).
-export type ArmId = 'sweep' | 'seize' | 'planted' | 'headlong' | 'parry' | 'volley' | 'bodkin';
+export type ArmId = 'sweep' | 'seize' | 'planted' | 'headlong' | 'parry' | 'volley' | FletchId;
 // What a level is a choice of: one of these spells, or of these arts of arms, some of them learned again; or, of a
 // charm, which of these slots it goes to: on the spell that stands there, for good, or alone where none does; or, past
 // the books' last level, one of these masteries.
@@ -100,8 +103,8 @@ export interface Bolt { id: number; ability: string; to?: string; toward?: Place
 // wound; how many points it took, of how many they had, and at the most have; whether they fell by it; and the bolt
 // that brought it. flies: one is thrown by a blow (HallThrown), for so many seconds off the floor; knocks, slams: it
 // has come against another, or a wall; drops: it has come to rest; rises: it is up again.
-// descends: one comes down from a gallery, over a wall to its foot, in so many seconds (HallLeaps). jars, shatters: where the
-// jars stand (HallJars), and one is broken, by what came so. winds, strokes: a weapon is drawn back, and lands so many
+// descends: one comes down from a gallery, over a wall to its foot, in so many seconds (HallLeaps). jars, shatters: where
+// the jars stand (HallJars), and one is broken, by what came so. winds, strokes: a weapon is drawn back, and lands so many
 // seconds after (up), and has gone through its arc, from the right of whoever strikes or from their left (side); beat:
 // which of three in a row it is; lasts: how long until the next can come. seizes, heaves: somebody is taken hold of,
 // for so long, and is thrown by hand. hard: how much of a charge was behind a stroke, to 1 (HallStance); braces,
@@ -110,7 +113,9 @@ export interface Bolt { id: number; ability: string; to?: string; toward?: Place
 // one leaps, and has come down among them. nocks: an arrow is laid on the string, or as many as go up at once (many,
 // high), and is let go so many seconds after (up); shoots: one is on its way to somebody who is so far off, and is in
 // the floor so far on if it meets nobody; arcs: some are in the air, and come down each at a place, after so many
-// seconds; sticks: one is in the floor, a wall, or in somebody.
+// seconds; sticks: one is in the floor, a wall, or in somebody. arrow: what it is made of; from: whom it parted from.
+// bends: one goes another way from here, and so far on; homes: it is in the hand again. tells: what the head of one, or
+// what was in its shaft, has done at a place, to whom, so far about, and for how many seconds if it stands there.
 // casts: a spell has gone off by the way of its family, and is seen for so long: from a place, or upon one; the way it
 // goes, or the places that its line goes by; at whom, if at one; and how far about. ceases: one that lay there is gone,
 // and where the fire came from, if it burnt. chills: how deep the cold in somebody is now, three being frozen; and
@@ -136,8 +141,14 @@ export type Happening =
   | { kind: 'circled'; at: Place; far: number; met: number }
   | { kind: 'parries'; who: string; at: Place; way: Place; shot: boolean }
   | { kind: 'nocks'; way: Place; up: number; many: number; high?: true; who?: string }
-  | { kind: 'shoots'; shaft: number; at: Place; way: Place; far: number; to?: string; off?: number }
-  | { kind: 'arcs'; at: Place; all: readonly { shaft: number; to: Place; lasts: number }[] }
+  | { kind: 'shoots'; shaft: number; at: Place; way: Place; far: number; to?: string; off?: number;
+    arrow: Arrow; from?: string }
+  | { kind: 'arcs'; at: Place; all: readonly { shaft: number; to: Place; lasts: number }[];
+    arrow: Arrow }
+  | { kind: 'bends'; shaft: number; at: Place; way: Place; far: number }
+  | { kind: 'homes'; shaft: number }
+  | { kind: 'tells'; shaft: number; of: HeadName | Substance; at: Place; on: readonly string[]; far?: number;
+    lasts?: number }
   | { kind: 'sticks'; shaft: number; at: Place; in: 'floor' | 'wall' | 'body'; who?: string }
   | { kind: 'leaps'; at: Place; to: Place; lasts: number }
   | { kind: 'treads'; at: Place; far: number; met: number }

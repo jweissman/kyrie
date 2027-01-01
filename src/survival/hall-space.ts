@@ -10,6 +10,15 @@ export class HallSpace {
     const far = Math.hypot(a - x, b - y);
     return far ? [(a - x) / far, (b - y) / far] : [1, 0];
   }
+  // Which of all these is the nearest to a place, and nearer than so far.
+  static nearest<T extends { at: Place }>(at: Place, all: readonly T[], far: number): T | undefined {
+    let best: T | undefined, least = far;
+    for (const one of all) {
+      const off = this.far(one.at, at);
+      if (off < least) { [best, least] = [one, off]; }
+    }
+    return best;
+  }
   // So far from one place toward another.
   static toward(from: Place, to: Place, by: number): Place {
     const part = by / (this.far(from, to) || 1);

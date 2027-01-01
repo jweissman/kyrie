@@ -43,6 +43,7 @@ export class HallArcher implements Arms {
     this.was = around.player.at;
   }
   holds(arms: readonly ArmId[]): void {
+    this.arrows.tips.holds(arms);
     this.volley = arms.filter(a => a === 'volley').length;
     this.through = arms.filter(a => a === 'bodkin').length;
   }

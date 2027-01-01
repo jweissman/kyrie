@@ -118,8 +118,10 @@ export class HallRun {
     for (const said of fight.on(at, does)) { this.receipts.push(said); }
     for (const r of [...this.receipts]) {
       if (r.kind !== 'falls' || r.who === HallNames.you) { continue; }
+      const foe = here.find(f => f.fighter.id === r.who);
+      // One that was woken has been paid for once.
+      if (!foe || foe.side === 'woken') { continue; }
       this.fell++;
-      const foe = here.find(f => f.fighter.id === r.who)!;
       this.leaves(foe, r.at);
       if (fight.tick > this.signed + HallRun.after) { this.signature.fills(HallRun.worth(foe), this.level); }
     }

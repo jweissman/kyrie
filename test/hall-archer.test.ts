@@ -78,7 +78,8 @@ describe('a ranger in the hall', () => {
     expect(Math.hypot(arcs!.all[0]!.to[0] - 4, arcs!.all[0]!.to[1] - 4)).toBeLessThan(0.5);
   });
   test('each art of the bow can be learned for as long as it then does something more', () => {
-    expect(HallArts.lessons([], 'ranger')).toEqual(['volley', 'bodkin']);
-    expect(HallArts.lessons(['volley', 'volley', 'volley', 'volley'], 'ranger')).toEqual(['bodkin']);
+    expect(HallArts.lessons([], 'ranger')).toEqual(expect.arrayContaining(['volley', 'bodkin']));
+    const next = HallArts.lessons(['volley', 'volley', 'volley', 'volley'], 'ranger');
+    expect([next.includes('volley'), next.includes('bodkin')]).toEqual([false, true]);
   });
 });

@@ -62,8 +62,8 @@ export class HallRules {
     return act;
   }
   // The same with so much of its force (Cast.force), and a point of harm at the least.
-  weaker(ability: string, force: number): ArenaAbility {
-    const act = this.act(ability), less = Math.round(1 / force);
+  weaker(what: string | ArenaAbility, force: number): ArenaAbility {
+    const act = typeof what === 'string' ? this.act(what) : what, { id: ability } = act, less = Math.round(1 / force);
     if (less <= 1) { return act; }
     return this.parts[`${ability}/${less}`] ??= { ...act, effects: act.effects.map(e => Shots.part(e, less, 1)) };
   }
@@ -105,6 +105,13 @@ export class HallRules {
     const { triggerSave: difficulty, triggerTurns: duration } = RuleConstants.combat, context = this.context(`${when}:${on.id}`, actor);
     if (Effects.save(on, Effects.status('burning').saveKind!, difficulty, context)) { return; }
     Effects.condition({ kind: 'apply', status: 'burning', duration, target: 'enemy' }, on, context);
+  }
+  // Something that lasts is laid on one, for so many rounds; but not on whoever is proof against it.
+  lays(actor: Fighter, on: Fighter, { status, rounds: duration, when }: { status: string; rounds: number;
+    when: string }): void {
+    if (!HallRules.up(on) || KindDefenses.told(on).immune.includes(Effects.status(status).saveKind ?? '')) { return; }
+    Effects.condition({ kind: 'apply', status, duration, target: 'enemy' }, on,
+      this.context(`${when}:${status}:${on.id}`, actor));
   }
   private effect(actor: Fighter, effect: Effect, on: Fighter, { when, level, of }: { when: string; level: number;
     of: ArenaAbility }): void {

@@ -14,6 +14,7 @@ import { HallLessons } from './hall-lessons';
 import { HallLevels } from './hall-levels';
 import { HallNames } from './hall-names';
 import { HallPack } from './hall-pack';
+import { HallQuiver } from './hall-quiver';
 import type { ArmId, Body, Calling, SpellId, Use } from './hall-types';
 
 // Whoever plays, as the engine has them (DR-710): one Creature for the whole run, with what they wear and carry
@@ -51,6 +52,9 @@ export class HallSelf {
     const { body: { fighter }, pack, pack: { creature, catalog } } = this, { maxHp, equipment, shots } = pack.fighter;
     fighter.hp = Math.min(maxHp, fighter.hp + Math.max(0, maxHp - fighter.maxHp));
     Object.assign(fighter, { maxHp, shots, equipment: structuredClone(equipment) });
+    // Steel, gold and star-iron are as the books' +1 and the next, and magic is no less so for having been forged.
+    const plus = HallQuiver.plus(this.arms), { weapon } = fighter.equipment;
+    if (plus) { Object.assign(weapon, { enhancement: plus, tags: [...weapon.tags ?? [], 'magic'] }); }
     if (this.calling !== 'mage') { fighter.level = this.level; }
     const set = pack.sockets.map(s => s.charm);
     this.found = pack.things.filter(i => !i.equipped && !this.came.has(i.id) && !set.includes(i.id)
@@ -80,7 +84,7 @@ export class HallSelf {
   }
   // Into the slot that its family is for, or else the next that has neither a spell nor a charm (DR-727).
   learns(spell: SpellId | ArmId): void {
-    if (HallArts.is(spell)) { this.arms = [...this.arms, spell]; return; }
+    if (HallArts.is(spell)) { this.arms = [...this.arms, spell]; this.reads(); return; }
     const { spells, charms: { slots = {} } } = this, own = HallSelf.slot(spell);
     const free = [own, 'area', 'aura', 'reaction'] as const, at = free.find(s => !spells[s] && !slots[s]);
     const second = this.pack.sockets.findIndex((s, n) => n >= HallSelf.second && !s.spell);

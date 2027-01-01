@@ -1,3 +1,4 @@
+import type { ArenaAbility } from 'kyr-lang';
 import type { Thrust } from './hall-thrown';
 import type { ArmId, Body, Ground, Happening, Place, SpellId } from './hall-types';
 
@@ -32,12 +33,18 @@ export interface Stands { readonly ability: string; pace?: number; on(tick: numb
 // A spell that goes from one place to another in a tick, and where whoever cast it stands.
 export interface Passing { ability: string; by: Place; from: Place; to: Place }
 // What arms ask of it besides (HallArms): a blow with what is in the hand, which the rules settle, as another act of
-// theirs than a plain one (act), or with so much of its force; to have somebody
-// thrown; and whether one is thrown already, or lies for it.
+// theirs than a plain one (act), or with so much of its force; to have somebody thrown; and whether one is thrown
+// already, or lies for it. lays: something of the rules is on one, for so many of their rounds; lights: one saves, or
+// burns. strays, sides: for so many seconds one runs anywhere, or is turned upon the rest; wakes: whoever fell rises
+// for so long, and goes for them, if there are not so many already (HallStrays). Whoever is on their side is not of
+// foes.
 export interface Armed extends Around {
-  strikes(on: Body, how: { when: string; way: Place; back: number; act?: string; force?: number;
+  strikes(on: Body, how: { when: string; way: Place; back: number; act?: string | ArenaAbility; force?: number;
     with?: string }): void;
-  heaves(on: Body, way: Place, how: Thrust): void; flies(one: Body): boolean }
+  heaves(on: Body, way: Place, how: Thrust): void; flies(one: Body): boolean;
+  lays(on: Body, status: string, rounds: number): void; lights(on: Body, when: string): void;
+  strays(on: Body, seconds: number): void; sides(on: Body, seconds: number): void;
+  wakes(fallen: Body, how: { seconds: number; most: number }): boolean }
 // Those who fight with what is in their hand, and not with spells, as the fight has them: what they have learned
 // (holds); whom they have hold of; how much of a blow tells on them, and whether one comes to nothing (turns); their
 // signature let go, toward a place; and one of the foes down.

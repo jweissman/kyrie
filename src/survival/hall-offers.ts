@@ -3,6 +3,7 @@ import { Masteries, type MasteryName } from '../rules/masteries';
 import type { HallDraws } from './hall-draws';
 import { HallLessons } from './hall-lessons';
 import { HallLevels } from './hall-levels';
+import { HallQuiver } from './hall-quiver';
 import type { HallSelf } from './hall-self';
 import type { ArmId, Offered, SpellId } from './hall-types';
 
@@ -34,12 +35,21 @@ export class HallOffers {
     return slots.length ? { spells: [], charm, slots } : undefined;
   }
   private arts(level: number, self: HallSelf): Offered | undefined {
-    const spells = this.some(self.lessons, level);
+    const spells = this.apart(self.lessons, level);
     return spells.length ? { spells, again: self.arms.filter(a => spells.includes(a)) } : undefined;
   }
+  // Of what goes on an arrow one for each place is offered, before there is a second of any.
+  private apart(all: readonly (SpellId | ArmId)[], level: number): readonly (SpellId | ArmId)[] {
+    const by = this.sorts(all, level), parts = by.map(id => HallQuiver.is(id) ? HallQuiver.part(id) : id);
+    const firsts = by.filter((_, i) => parts.indexOf(parts[i]!) === i);
+    return [...firsts, ...by.filter(id => !firsts.includes(id))].slice(0, HallOffers.most);
+  }
   private some<T extends SpellId | ArmId | MasteryName>(all: readonly T[], level: number): readonly T[] {
+    return this.sorts(all, level).slice(0, HallOffers.most);
+  }
+  private sorts<T extends SpellId | ArmId | MasteryName>(all: readonly T[], level: number): readonly T[] {
     const by = new Map(all.map(id => [id, this.draws.of('offer', level, id)]));
-    return [...all].sort((a, b) => by.get(a)! - by.get(b)!).slice(0, HallOffers.most);
+    return [...all].sort((a, b) => by.get(a)! - by.get(b)!);
   }
   private charm(level: number): CharmName {
     const all = Object.keys(HallLessons.charms) as CharmName[];
