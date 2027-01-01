@@ -14,8 +14,11 @@ export class Callings {
     commoner: { wears: { body: 'cloth', weapon: 'club', feet: 'boots' }, manner: 'easy',
       clothing: Wardrobe.tunic('wool', 'walnut', 'gall'),
       face: { slope: -0.9, brow: 0.3, eyes: 0.3 } },
+    // The deep blue of the crystal that is their calling's in the hall of the tree, robe and hood: no cloth that people
+    // dye comes near it, and no foe wears it, so that whoever plays is found among a hundred (DR-733).
     mage: { wears: { head: 'cowl', body: 'cloth', weapon: 'staff', feet: 'boots' }, manner: 'learned',
-      clothing: Wardrobe.robe('woad', 'linen'), inks: { hood: [72, 84, 98] },
+      clothing: { ...Wardrobe.robe('blue', 'gold'), inks: { cloth: [30, 62, 158], trim: [150, 126, 72], hose: [24, 46, 118] } },
+      inks: { hood: [34, 72, 176] },
       face: { slope: -0.3, nose: 0.5, chin: 0.4, jaw: -0.5 } },
     warrior: { wears: { head: 'iron_helm', body: 'ring', weapon: 'longsword', shield: 'round_shield', feet: 'boots' },
       manner: 'square',

@@ -12,7 +12,7 @@ export class ArenaPerson {
   static readonly nobody: Figures = { hp: 4, ac: 10, hit: 0, die: 4, plus: 0 };
   // How each class is dressed, by the colours that differ from a commoner's.
   private static readonly dressed: Readonly<Record<string, Look>> = {
-    mage: { cloth: '#3f4f86', shade: '#2c3862', dim: '#1f2847', belt: '#b08a3e', hose: '#2c3862', far: '#1f2847' },
+    mage: { cloth: '#2f56c4', shade: '#213e92', dim: '#172c68', belt: '#b08a3e', hose: '#213e92', far: '#172c68' },
     warrior: { cloth: '#7b8088', shade: '#575c64', dim: '#3d4148', belt: '#5a2620', hose: '#3f3a38' } };
   of = 'commoner';
   left: number;
