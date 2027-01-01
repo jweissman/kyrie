@@ -531,6 +531,10 @@ All of it, batch by batch, is in [the news of r5](architecture/mission-22/beta/n
   and a barred side gate hangs inside its wall.
 - **What somebody says turns on what it asks of whom** (OR-14244), and a trader who refuses the company no longer offers to buy "the 0
   things you found" (OR-14270).
+- **Kobolds with slings and a dead ogre come into the hall** (OR-14280): keeping away from everything is no longer the best hand.
+- **A town's own job takes up nothing unchosen** (OR-14254): the blow that ended the rats had set the company on the old ways below.
+- **Aled, cut loose, is not hanged on the open road** (OR-14268); left in the mill he is, and he says so first.
+- **A light that is carried is held in the free hand**, whichever way one faces.
 
 ## Next to land
 
