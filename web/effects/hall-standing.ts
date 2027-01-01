@@ -1,6 +1,5 @@
 import { ArenaBlows } from '../arenas/arena-blows';
-import type { Stood } from '../arenas/arena-layer';
-import type { Frame, Thing } from '../arenas/arena-painter';
+import type { Frame, Stood, Thing } from '../arenas/arena-painter';
 import type { EffectPainter } from './effect-painter';
 import type { Cell } from './effect-plan';
 import type { Point } from './effect-types';

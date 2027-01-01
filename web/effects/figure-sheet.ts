@@ -1,4 +1,4 @@
-import type { Stood } from '../arenas/arena-layer';
+import type { Stood } from '../arenas/arena-painter';
 import type { Box } from './effect-types';
 import type { GlCard } from './gl-card';
 
