@@ -3,6 +3,7 @@ import type { Effect } from 'kyr-lang';
 import type { Shot, Socket } from '../rules/shots';
 import type { HallPack } from '../survival/hall-pack';
 import { HallCast } from '../survival/hall-cast';
+import { DrawnEmblems } from './drawn-emblems';
 import { EffectSummary } from './effect-summary';
 import { MechanicsText } from './mechanics-text';
 import type { PackPlace, PackSpell, PackThing } from './pack-told';
@@ -14,6 +15,9 @@ type Goes = Pick<PackThing, 'at' | 'first' | 'not'>;
 export class PackSpells {
   constructor(private readonly pack: HallPack) {}
   static readonly spell = 'spell:';
+  // No spell has a picture of its own: what is drawn already that is the likest to each (a flame, a ball of fire).
+  private static readonly pictures: Readonly<Record<string, string>> = { burning_hands: 'paintings/gear/torch.webp',
+    flaming_sphere: 'paintings/gems/fire_opal.webp' };
   // Of the signature, the bolts it lets go at once in the hall; of any other, its harm, or else the first thing the
   // book says of it.
   private static does(id: string): string {
@@ -49,15 +53,16 @@ export class PackSpells {
       const { name, description = '' } = Content.ability(id)!, at = this.pack.sockets.findIndex(s => s.spell === id);
       const of = PackSpells.spell + id, goes = this.goes('spell', n => this.tried(p => p.stands(id, n), n));
       const not = at === 0 ? this.pack.stands(id) : undefined;
-      return [of, { id: of, name, says: description, does: '', off: [], would: {}, ...goes, ...not && { not } }];
+      const picture = PackSpells.pictures[id], mark = id === 'force_shield' && DrawnEmblems.of('items:shield')?.src;
+      return [of, { id: of, name, says: description, does: '', off: [], would: {}, ...goes, ...not && { not },
+        ...picture && { picture }, ...mark && { mark } }];
     });
   }
   charm(id: string): Goes { return this.goes('socket', n => this.tried(p => p.sets(id, n), n)); }
   // Tried by another as they stand: what the spell there would do then, or why it may not be.
   private tried(act: (pack: HallPack) => string | undefined, n: number): PackPlace {
     const other = this.pack.another(), not = act(other), at = other.sockets[n]!;
-    return not ? { not } : { does: at.spell ? `${Content.ability(at.spell)!.name}: ${PackSpells.line(at, other)}`
-      : 'No spell stands there yet.' };
+    return not ? { not } : { does: `${Content.ability(at.spell!)!.name}: ${PackSpells.line(at, other)}` };
   }
   // first: where it goes when it is only pressed twice: to an empty place, and a charm to a spell before none.
   private goes(kind: 'spell' | 'socket', tried: (n: number) => PackPlace): Goes {

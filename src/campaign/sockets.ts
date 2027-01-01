@@ -30,6 +30,7 @@ export class Sockets {
       const item = of.state.inventory?.find(i => i.id === charm), kind = item && store.catalog.get(item.definition);
       if (!kind) { throw new Error('Item is not owned'); }
       if (!kind.socket) { throw new Error(`${kind.name} goes into no socket`); }
+      if (!places[at]!.spell) { throw new Error(`No spell stands there for the ${kind.name} to change`); }
       for (const place of places) { if (place.charm === charm) { delete place.charm; } }
       places[at]!.charm = charm;
       this.fits(store, of, places[at]!);
