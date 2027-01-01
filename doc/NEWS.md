@@ -525,6 +525,12 @@ All of it, batch by batch, is in [the news of r5](architecture/mission-22/beta/n
 - **A walk no longer ends in a stop** (OR-14214): half a second here after X, now under a tenth, with up to four figures in view.
 - **A way to a fight beyond the company tells of it** (OR-14238): feet, claws, wings or mail behind the door, and tracks by a light.
 - **A row is called by the act that it does** (OR-14263): "Look at a blasting charge" had set it off.
+- **The chapel behind the throne has a lamp to wake** (OR-14143): take a light from the candle by its door, carry it to the lamp by the
+  altar, and the chapel turns gold. Walk off with the light and it goes out. A vestry stands beside the altar.
+- **The library is in use**: a letter half written, books brought out, a game left standing, a chart; the old library has its two lights,
+  and a barred side gate hangs inside its wall.
+- **What somebody says turns on what it asks of whom** (OR-14244), and a trader who refuses the company no longer offers to buy "the 0
+  things you found" (OR-14270).
 
 ## Next to land
 
