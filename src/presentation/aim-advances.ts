@@ -26,9 +26,14 @@ export class AimAdvances {
     for (const r of this.ends(campaign, rows, led)) { led.delete(r.choice.id); }
     return this.possible(campaign, rows, led);
   }
+  // The ends of its story offered now that would bring an aim held about.
+  static endings<R extends { choice: { id: string }; action: Operator }>(campaign: CampaignView, rows: readonly R[],
+    def: Objective | undefined): R[] {
+    return this.ends(campaign, rows, this.advancing(campaign, rows, def));
+  }
   // One of the ends a story may come to is for the player to choose, and never the aim's step (OR-11112).
-  private static ends(campaign: CampaignView, rows: readonly { choice: { id: string }; action: Operator }[],
-    led: ReadonlySet<string>) {
+  private static ends<R extends { choice: { id: string }; action: Operator }>(campaign: CampaignView,
+    rows: readonly R[], led: ReadonlySet<string>): R[] {
     return rows.filter(r => led.has(r.choice.id) && Processes.ending(campaign, r.action));
   }
   // Whether all there is to do here for the aim followed is to end it, one way or another: the ends offered are of its

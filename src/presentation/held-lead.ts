@@ -20,7 +20,8 @@ import { SiteRest } from './site-rest';
 import { Stories } from './stories';
 import { VisitedPlaces } from './visited-places'; import { WaysOfAim } from './ways-of-aim';
 import { Passages } from './passages'; import { PlayerView } from './player-view'; import { PlayerFrame } from './player-frame';
-import { RegionIds } from '../region-ids'; import { Undertakings } from './undertakings';
+import { RegionIds } from '../region-ids'; import { StoryAct } from './story-act';
+import { Undertakings } from './undertakings';
 
 // How the aim followed goes on from here, and whether one of the company is down.
 type Waiting = { s: { down?: boolean }; continuance?: Continuance | undefined };
@@ -56,8 +57,9 @@ export class HeldLead {
   // comes after any that can be gone on with. S0's warrior, the heifer's fine paid and Finnan's work not yet asked for,
   // was offered his sister first of all, resolved on her, and was told of the king's hall again (28 December, DR-510).
   static pull(campaign: CampaignView, screen: Screen): Promoted | undefined {
-    const aim = this.first(campaign, screen.place.id, screen.aims ?? [],
-      left => HeldActs.follow({ ...screen, aims: left })?.aim);
+    const aims = screen.aims ?? [], act = StoryAct.of(campaign, aims);
+    const aim = aims.find(a => a.id === act?.aim) ?? this.first(campaign, screen.place.id,
+      StoryAct.others(campaign, screen, aims), left => HeldActs.follow({ ...screen, aims: left })?.aim);
     return aim && HeldActs.follow({ ...screen, aims: [aim] });
   }
   // The first to be offered (foremost); but one of elsewhere, in an adventure come to with others set aside for it,
@@ -374,8 +376,11 @@ export class HeldLead {
     if (!held.some(o => AimAdvances.of(campaign, this.own(campaign, command), o).has(command))) { return undefined; }
     const view = PlayerView.observe(campaign);
     const here = view.location?.id ?? '', aims = Undertakings.shown(campaign, view.objectives ?? [], here).aims ?? [];
-    const pull = this.first(campaign, here, aims, left => HeldActs.pull(left)?.id);
-    const said = pull && (HeldActs.said({ map: view.map.places }, pull) ?? HeldActs.taking);
+    const act = StoryAct.of(campaign, aims), map = view.map.places;
+    if (act) { return act.lead === command ? act.aim : undefined; }
+    const pull = this.first(campaign, here, StoryAct.others(campaign, { map, place: { id: here } }, aims),
+      left => HeldActs.pull(left)?.id);
+    const said = pull && (HeldActs.said({ map }, pull) ?? HeldActs.taking);
     return pull && said && this.of(campaign, pull.id, said) === command ? pull.id : undefined;
   }
   // The command's own row, where its schema says which (a journey's leg, its way: PlayerView.only), else every row:
@@ -418,14 +423,16 @@ export class HeldLead {
   }
   private static folded(campaign: CampaignView, at: { acts: Promoted[]; cands: Candidate[] }, screen: Screen,
     pull?: Promoted): Held {
-    const said = HeldActs.saidOf(screen, pull?.aim);
-    const lead = pull?.aim && said && HeldLead.of(campaign, pull.aim, said);
+    const said = HeldActs.saidOf(screen, pull?.aim), its = pull && StoryAct.of(campaign, screen.aims ?? []);
+    const lead = its && its.aim === pull?.aim ? its.lead
+      : pull?.aim && said && HeldLead.of(campaign, pull.aim, said);
     if (!pull || !lead) { return { acts: at.acts, ...pull ? { pull } : {} }; }
     const speaker = PlayerFrame.of(campaign).row(lead)?.action.speaker;
-    const i = at.acts.findIndex(a => this.steps(a, lead, speaker));
-    const act = at.acts[i] ?? at.cands.find(c => !c.barred && this.steps(c, lead, speaker));
+    // A talk led already may not say that it is one (Promoted), and is known by its choice.
+    const act = at.acts.find(a => this.steps(a, lead, speaker))
+      ?? at.cands.find(c => !c.barred && this.steps(c, lead, speaker));
     if (!act) { return { acts: at.acts, pull }; }
-    return { acts: i < 0 ? at.acts : [...at.acts.slice(0, i), ...at.acts.slice(i + 1)],
+    return { acts: at.acts.filter(a => a.choice !== act.choice),
       pull: this.into(campaign, pull, { act, lead }, screen) };
   }
   // The row to take an aim up, as the act that is its step.

@@ -8,8 +8,12 @@ import { HonestPlayer } from './support/honest-player';
 class Picayune {
   // What a story gives that is not food or coin is of the belongings' rules (the oil of the lamp in the peat's hut).
   static readonly horizon: Record<string, string[]> = { 'peat-man': ['belongings'] };
-  static start(situation: string, roles = 'keeper bound to fisher. water bound to shore.', seed = 'picayune'):
-    Promise<Tiny> {
+  private static readonly news = `Entity howe: fact "A king's howe is opened.".
+  Observe howe_heard near fisher as hearsay when been(party, road) and not knows(party, howe)
+    "'They have opened a king's howe,' says Abel." teaches howe.`;
+  // news: something else its keeper would tell whoever they have met, unasked (word.kyrt's volunteered).
+  static start(situation: string, roles = 'keeper bound to fisher. water bound to shore.', seed = 'picayune',
+    news = false): Promise<Tiny> {
     return Tiny.start(`Place shore "the lakeside" is room outdoors.
   Place hut "the hut" is room outdoors.
   Passage shore_way "the shore path" is path between shore and hut taking 5 minutes.
@@ -19,6 +23,7 @@ class Picayune {
   Person seller "Nell" at road { Role "a fishwife". Peaceable. }
   Passage shore_road "the road" is path between shore and road taking 5 minutes.
   Company party "You" of 1 at hut.
+  ${news ? this.news : ''}
   Initially Set quantity(party, gold) to 5.`, { horizon: this.horizon[situation] ?? [], seed });
   }
 }
@@ -216,6 +221,42 @@ describe('the stories beside the first village', () => {
     expect(t.screen.aims?.map(a => a.text)).toEqual(['Ask the girl about her heifer.']);
     await t.play('Ask the girl about the heifer');
     expect(t.screen.aims?.map(a => a.text)).toEqual(['Get the girl\'s heifer out of the pound.']);
+  });
+});
+
+// OR-14233: the company back at a story's own place has the act it waits on for its first row, never a resolve to see
+// about where it stands; and whoever waits on the last word of it tells no other news till that is said.
+describe('a picayune come back to', () => {
+  const k = 'keeper bound to fisher.', both = `${k} water bound to shore.`;
+  const gates = `${k} porter bound to seller.`, mill = `${gates} miller bound to seller. mill bound to road.`;
+  const back = ['To the lakeside', 'To the hut'];
+  // Each: the story, its roles, what is asked, what is done out of its place, the first row back, and what answers it.
+  const all: [string, string, string[], string[], string, string?][] = [
+    ['lent-lamp', both, ['Ask Abel about the empty ring'], ['Dive for the lamp'], 'Hang the lamp in the ring over the door'],
+    ['cats-bell', both, ['Ask Abel about the cat'], ['Feel along the shallows'], 'Give Abel the bell'],
+    ['crossed-lines', both, ['Ask Abel about the fishing'], ['Cut the other boat'], 'Talk to Abel', 'Tell Abel the lines are cut'],
+    ['toll-dish', k, ['Ask Abel why the yard is empty'], [], 'Look over the toll-dish'],
+    ['toll-dish', gates, ['Ask Abel why the yard is empty', 'Look over the toll-dish', 'Ask Abel whose mark'],
+      ['To the road', 'Talk to Nell', 'Ask Nell about the mark'], 'Talk to Abel', 'Tell Abel that the levy is over'],
+    ['peat-man', k, ['Ask Abel about the lamp'], [], 'Lift the sack off the trench'],
+    ['peat-man', k, ['Ask Abel about the lamp', 'Lift the sack'], [], 'Talk to Abel', 'Tell Abel it is their father'],
+    ['pound-heifer', mill, ['Ask the girl about the heifer', 'Ask the girl whose oats'],
+      ['To the road', 'Talk to Nell', 'Ask Nell how a heifer came in'], 'Say that the gates were left open'],
+    ['false-tokens', k, ['Ask Abel what the market'], [], 'Rake ash over the tokens while the market\'s man looks at the road']];
+  it('has the act it waits on for its first row, and no other news before it', async () => {
+    for (const [of, roles, asked, done, first, says] of all) {
+      const t = await Picayune.start(of, roles, 'picayune', true), rows = () => t.glance.acts.map(a => a.label);
+      await t.play(of === 'pound-heifer' ? 'Talk to the girl' : 'Talk to Abel', ...asked, 'To the lakeside', 'To the road');
+      t.follow();
+      await t.play('To the lakeside', ...done, ...done[0]?.startsWith('To the road') ? back : ['To the hut']);
+      t.follow();
+      expect([of, rows()[0]]).toEqual([of, expect.stringContaining(first)]);
+      expect([of, rows().filter(r => r.includes('see about the hut'))]).toEqual([of, []]);
+      const waits = says ?? (/^(Hang|Give|Say)/.test(first) ? first : undefined);
+      expect([of, first, t.journey.latest.includes('king\'s howe')]).toEqual([of, first, !waits]);
+      if (waits) { await t.play(...says ? ['Talk to Abel'] : [], waits, 'To the lakeside', 'To the hut'); }
+      expect([of, t.journey.holds('knows', 'party', 'howe')]).toEqual([of, true]);
+    }
   });
 });
 

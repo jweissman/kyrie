@@ -15,6 +15,8 @@ type Way = { choice: string; command?: string; exit?: string; aim?: string };
 interface About { places: ReadonlySet<string>; aims: ReadonlySet<string> }
 // Where the company is shut in: here (the place, who and what is in it), and where its barred ways go.
 interface Confined { here: ReadonlySet<string>; beyond: ReadonlySet<string> }
+// Where the company stands, and the places it has a map of.
+export interface Herein { map?: readonly { id: string; name: string }[]; place: { id: string } }
 // The journey held by the host (see EngineHost.bound), and whether the game was just taken up again.
 export interface Host { bound?: { id: string; name: string; minutes: number }; resumed?: boolean; elapsed?: number }
 
@@ -280,11 +282,18 @@ export class HeldActs {
     : string | undefined {
     return AimSaid.act(aim.text, this.there(screen, aim));
   }
+  // Whether its row could say no more than to see about the place the company stands in, which is never offered
+  // (OR-14233).
+  static herein(screen: Herein, aim: { text: string; who?: string[]; places?: string[] }): boolean {
+    const here = screen.map?.find(p => p.id === screen.place.id)?.name;
+    return !!here && this.there(screen, aim) === here && !this.said(screen, aim)
+      && this.subject(screen, aim) === here.split(', ')[0];
+  }
   private static there(screen: { map?: readonly { id: string; name: string }[] }, aim: { places?: string[] }) {
     return aim.places?.map(id => screen.map?.find(p => p.id === id)?.name).find(n => !!n);
   }
   // Whom or what an aim is about: of whoever it turns on and the place it leads to, the first its words name.
-  private static subject(screen: Pick<Screen, 'map'>, aim: { text: string; who?: string[]; places?: string[] }) {
+  private static subject(screen: Pick<Herein, 'map'>, aim: { text: string; who?: string[]; places?: string[] }) {
     const there = this.there(screen, aim), all = [...there ? [there] : [], ...aim.who ?? []]
       .map(name => ({ name, at: (aim.text.indexOf(name) + 1) || Infinity }));
     return all.toSorted((a, b) => a.at - b.at)[0]?.name.split(', ')[0];
