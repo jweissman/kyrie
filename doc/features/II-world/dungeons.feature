@@ -1781,3 +1781,13 @@ Feature: Dungeons and sites
       by a commoner's own blow wakes the warrior's, which answers at once by its light over the floor; it is lit on the next visit; a
       socket is bare where the calling cannot be played; of five players who are told nothing, four wake the warrior's in two minutes;
       the thief's, the cleric's and the noble's are then added with no new code
+
+  @OR-14201 @P2 @requirement
+  Scenario: A long arcade leads south from the great hall to the main gate, under the sky
+    Wanted: "a long arcade leading south from the arena towards the main gate out into the fortress/city/world? The existing doors can lead
+      into parts of the castle" | the owner, 31 December (asks/2026-12-31-a-long-arcade-south.md; DR-702)
+    How: the hall's floor goes on through its south apse: a road of carpet and then of stone, two rows of arches, a court on either hand, a
+      round forecourt with the old star, and the gatehouse of OR-14183 across the end. Acceptance: walked from the throne to the gate with
+      no page between and no late frame as the floor is fetched; the tree is seen from the gate at the widest zoom; every arch told from
+      the next by one thing in it; arches hide and shelter as the hall's pillars do; the gate shut, and what is beyond it seen; the hall's
+      other doors each name the part of the castle behind them

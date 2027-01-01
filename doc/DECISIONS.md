@@ -6123,3 +6123,28 @@ Trade-off: a coarse sheet has broad rings and no spray. A splash is a substance 
 
 [The ask](architecture/mission-22/beta/asks/2026-12-31-things-in-water.md). Adds to: DR-692, DR-695, DR-696, DR-700. Rows: OR-14198,
 OR-14181.
+
+### DR-702 · One way leads out of the hall, and every other door leads further in · 2026-12-31 · active
+
+The owner, 31 December: "a long arcade leading south from the arena towards the main gate out into the fortress/city/world? The existing
+doors can lead into parts of the castle". The lead's calls, which can be taken back:
+
+- **South is out.** The carpet goes on through the south apse, which opens as a great arch, and becomes the arcade's road. Whoever is lost in
+  the castle has only to find the tree and go down the carpet. The doors on the other sides are the castle's own: the library, the chapel,
+  the kitchens, the lodgings, the way under.
+- **The arcade is long,** some sixty squares, a quarter of a minute at a run, with two rows of arches open to a court on either hand. It is the
+  first place under the sky: wind, leaves, rain or a moon on the stones, and the hall's firelight falling away behind.
+- **It is one straight sight.** From the gate the tree is seen at the far end through every arch, small and lit; from the tree, the gate. Half
+  way the road widens into a round forecourt, and the old plain star is its floor (DR-691).
+- **The gatehouse stands across its end,** and is the bridge that is asked for already (DR-693): the road goes under it, and a stair in either
+  tower goes up and over. From the top the city is seen on one side and the arcade on the other.
+- **The gate is shut at first,** and knows why. Beyond it lie the fortress's yard, the city and the world, each when it is built; until then
+  what is seen through its bars is painted, and says that it is far.
+- **It is a place to fight in as well,** and unlike the hall: one long line for a bolt, and a pillar every few steps to stand behind.
+- **No page comes between.** The floor is fetched piece by piece ahead of whoever walks, so that hall, arcade and gate are one place.
+
+Trade-off: a long straight walk is dull the tenth time. So each arch has something of its own in it, a bench, a name cut, a bird's nest, and
+whoever has reached the gatehouse once finds a quicker way back along the wall.
+
+[The ask](architecture/mission-22/beta/asks/2026-12-31-a-long-arcade-south.md). Adds to: DR-686, DR-691, DR-693. Rows: OR-14201, OR-14183,
+OR-14143.
