@@ -19,6 +19,16 @@ const says = async (page: Page, what: object): Promise<void> => page.evaluate(mo
   Object.defineProperty(rules, 'you', { get: () => you && { ...you, ...more }, set: (to: object) => { you = to; } });
 }, what);
 
+// Three bare floors as the arenas' page has them, the second of them the cellars, whose stair leads up to the first.
+const arenas = (): string => {
+  const [over, under, last] = ['over', 'under-the-hall', 'last']
+    .map(kind => ({ ...HallRoom.arena(), kind, name: `Arena ${kind}` }));
+  const way = { at: HallRoom.start, facing: 0 }, all = [{ ...over, spawns: [{ ...way, id: 'stair' }] },
+    { ...under, spawns: [{ ...way, id: 'up', to: { arena: 'over', way: 'stair' } }] }, last];
+  return `window.kyrieArenas = ${JSON.stringify(all)};
+    window.kyrieRules = ${JSON.stringify({ mage: { hp: 4, ac: 10, hit: 0, die: 4, plus: 0 } })};`;
+};
+
 // The plain hall played by the mouse alone, and by the keys alone (OR-14206, DR-703).
 describe.skipIf(!process.env.KYRIE_BROWSER)('the plain hall by hand', () => {
   let site = '', browser: Awaited<ReturnType<typeof MonoBrowser.launch>>, page: Page;
@@ -159,29 +169,27 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('the plain hall by hand', () => {
     await page.close();
   }, 90000);
   // As the title has them: the arenas in a frame over it, which say to it when they are left (EncyclopediaOverlay).
-  test('the hall is among the places of the arenas behind the sword, and the way back leads to the one it was left from',
+  test('a run is among the places of the arenas behind the sword, and every way out of it leads up to the hall',
     async () => {
-    const two = ['one', 'two'].map(kind => ({ ...HallRoom.arena(), kind, name: `Arena ${kind}` }));
-    await Bun.write(join(site, 'arenas/made/arenas.js'), `window.kyrieArenas = ${JSON.stringify(two)};`);
+    await Bun.write(join(site, 'arenas/made/arenas.js'), arenas());
     await Bun.write(join(site, 'title.html'), '<iframe src="arenas/index.html" width="1000" height="700"></iframe>'
       + '<script>addEventListener("message", e => { document.title = e.data.kyrie; });</script>');
     page = await browser.newPage({ viewport: { width: 1120, height: 800 } });
     await page.goto(`http://localhost:${server.port}/title.html`);
     const frame = page.frameLocator('iframe'), chosen = frame.locator('.arena-choice [aria-pressed="true"]');
-    await frame.getByRole('button', { name: 'Arena two' }).click();
+    await frame.getByRole('button', { name: 'Arena last' }).click();
     // By Escape their things are opened, and the way out is pressed for there.
     const escapes = async (): Promise<void> => {
       await page.keyboard.press('Escape');
       await frame.getByRole('button', { name: 'Leave the run' }).click();
     };
-    for (const back of [escapes, async () => frame.locator('#hall-away').click()]) {
-      await frame.getByRole('button', { name: 'Rats in the hall' }).click();
+    for (const back of [escapes, async () => frame.locator('.arena-away').click()]) {
+      await frame.getByRole('button', { name: 'A run as a mage' }).click();
       await frame.locator('.hall-line').filter({ hasText: /^5 of 5 hit points/ }).waitFor();
       await back();
-      await chosen.waitFor();
-      expect(await chosen.textContent()).toBe('Arena two');
+      await chosen.filter({ hasText: 'Arena over' }).waitFor();
     }
-    await frame.getByRole('button', { name: 'Back to the title' }).click();
+    await frame.getByRole('button', { name: 'Back' }).click();
     await page.waitForFunction(() => document.title === 'arenas-away');
     await page.close();
   }, 60000);
