@@ -26,7 +26,7 @@ export class StoodFurnished {
         stage.hold(ground.squares(StoodRooms.kept(s)));
       }
       for (const piece of pieces) { stage.set(entered ? this.aside(piece) : piece); }
-      return stage.fixtures.map((f): StructureFixture => ({ ...f, room: room.id }));
+      return stage.opened().map((f): StructureFixture => ({ ...f, room: room.id }));
     });
   }
   // What goes at the head of a room goes by another wall where one comes in there.

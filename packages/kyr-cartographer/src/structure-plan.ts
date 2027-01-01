@@ -185,6 +185,7 @@ export class StructurePlan {
   private fixture({ id, kind, room, at, facing, cut, prop }: StructureFixture): PlanFixture[] {
     const of = room === undefined ? undefined : this.rooms.get(room);
     if (!of && (room !== undefined || this.floor)) { return []; }
-    return [{ kind, at, facing, ...of && { room: of.id }, ...id !== undefined && { of: id }, ...cut && { cut }, ...prop && { prop } }];
+    return [{ kind, at, facing, ...prop && { prop }, ...of && { room: of.id }, ...id !== undefined && { of: id },
+      ...cut && { cut } }];
   }
 }

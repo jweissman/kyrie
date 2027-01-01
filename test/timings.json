@@ -3232,6 +3232,7 @@
     "test/floors-pointed.test.ts": 2600,
     "test/arena-canvas-browser.test.ts": 340,
     "test/arenas-kept.test.ts": 300,
-    "test/floors-loose.test.ts": 1600
+    "test/floors-loose.test.ts": 1600,
+    "test/floors-furnished.test.ts": 3200
   }
 }
