@@ -13,15 +13,16 @@ interface Part { is: string; gives?: number }
 export class HallLedger {
   static readonly parts: Readonly<Record<string, Part>> = {
     light: { is: 'the fires’ light' },
-    mist: { is: 'mist', gives: 0 },
+    mist: { is: 'mist', gives: 1 },
     floor: { is: 'the floor’s tiles' },
     sky: { is: 'light laid on the floor' },
     people: { is: 'people and their shadows' },
+    net: { is: 'light on the water’s bed', gives: 0 },
     water: { is: 'water' },
     marks: { is: 'rings and blows' },
     things: { is: 'all that stands' },
-    flames: { is: 'flames' },
-    smoke: { is: 'smoke', gives: 1 },
+    flames: { is: 'flames and spells' },
+    smoke: { is: 'smoke', gives: 2 },
     crown: { is: 'what hangs over' },
   };
   // Those that give way where a screen does not keep up, the first to go first: what is missed the least for what it

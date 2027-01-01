@@ -19,7 +19,7 @@ import { HallThings } from './hall-things';
 import { LitFigure } from './lit-figure';
 import { PoolPainter } from './pool-painter';
 import { PoolView } from './pool-view';
-import { water } from './water-shader';
+import { bed, water } from './water-shader';
 
 // All that is worked out once for an arena.
 interface Known { fires: readonly Effect[]; mists: readonly Effect[]; pools: PoolView; floor: HallFloor;
@@ -38,7 +38,10 @@ export class HallPainter implements ArenaPainter {
   // How many of the canvas's points there are to one of the light's, and of the mist's.
   private static readonly coarse = 4;
   private readonly card = new GlCard(this.canvas, corners, ['place', 'shape', 'turn', 'own', 'stands']);
-  private readonly standing = new HallStanding(this.card, new HallMarks(this.card), new PoolPainter(this.card));
+  private readonly water = new PoolPainter(this.card);
+  private readonly standing = new HallStanding(this.card, new HallMarks(this.card), this.water);
+  // The net of light, as the site's build made it (scripts/light-net.ts); a page without it goes on without.
+  private net?: WebGLTexture;
   private readonly pictures = new Map<string, WebGLTexture>();
   private readonly known = new Map<Arena, Known>();
   private readonly sheet: FigureSheet;
@@ -46,7 +49,7 @@ export class HallPainter implements ArenaPainter {
   private low?: Target;
   // All that it ever draws by, the floor's first.
   private static readonly shaders = [{ source: pictures }, { source: shine }, { source: shine, corners: standing },
-    { source: water, corners: lying },
+    { source: water, corners: lying }, { source: bed, corners: lying },
     ...[light, effect, picture, figure, shade, mirror, mark].map(source => ({ source }))];
   // crowd: whoever draws bodies in the round with the card, where anybody does.
   constructor(crowd?: (gl: WebGL2RenderingContext) => Crowd) {
@@ -60,6 +63,14 @@ export class HallPainter implements ArenaPainter {
     this.of(arena);
     await this.card.ahead(HallPainter.shaders, wait);
     await this.sheet.ahead(wait);
+    if (arena.water?.length) { await this.netted(); }
+  }
+  private async netted(): Promise<void> {
+    if (this.net || location.protocol === 'file:') { return; }
+    try {
+      const file = await fetch('made/net.webp');
+      if (file.ok) { this.net = this.card.tile(await createImageBitmap(await file.blob())); }
+    } catch (e) { console.error('There is no net of light', e); }
   }
   timed(on: boolean): void { this.card.clock.turned(on); }
   // How many effects were done without in the last frame.
@@ -89,6 +100,7 @@ export class HallPainter implements ArenaPainter {
     clock.at('sky');
     floor.light(hall);
     clock.at('flames');
+    this.water.net = HallLedger.gone('net', spared) ? undefined : this.net;
     this.standing.draw(frame, hall, { things, pools, effects, mist: low?.picture,
       flames: EffectPlan.cells(fires, view, seconds, HallLedger.gone('smoke', spared)) });
     clock.at('crown');

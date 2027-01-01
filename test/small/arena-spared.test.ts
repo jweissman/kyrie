@@ -34,7 +34,7 @@ describe('what an arena does without', () => {
     expect(second(spared, 60, slow)).toBe(0);
   });
   test('is named in the ledger, in its order, and is never the floor, its light or anybody there', () => {
-    expect(HallLedger.gives).toEqual(['mist', 'smoke']);
-    expect(Object.keys(HallLedger.parts).filter(p => HallLedger.gone(p, 1))).toEqual(['mist']);
+    expect(HallLedger.gives).toEqual(['net', 'mist', 'smoke']);
+    expect(Object.keys(HallLedger.parts).filter(p => HallLedger.gone(p, 1))).toEqual(['net']);
   });
 });

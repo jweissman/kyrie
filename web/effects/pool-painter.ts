@@ -3,7 +3,7 @@ import { GlCard, type Kept } from './gl-card';
 import { lying } from './hall-shader';
 import { type Pool, Pools, type Ring } from './pools';
 import { substances } from './substances';
-import { water } from './water-shader';
+import { bed, water } from './water-shader';
 
 // What stands beyond a pool and is seen in it: the middle of each pillar, half its width and the foot of its near side;
 // and each fire, where it is and how bright.
@@ -23,19 +23,32 @@ export class PoolPainter {
   private static readonly glow = GlCard.part(substances.fire!.light!.colour);
   private static readonly unmoved = Array<number>(4 * Pools.rings.most).fill(0);
   private readonly told = new Map<Pool, Told>();
+  // The baked net of light, where there is one to lay on its bed in this frame.
+  net?: WebGLTexture;
+  // How strong the net is: the sky's part of it, and that of whatever fire lights it; and the sky's colour.
+  private static readonly lit = [0.85, 1.4] as const;
+  private static readonly sky = PoolPainter.colours.slice(12);
   constructor(private readonly card: GlCard) {}
   // field: the light; deep: how far from the eye it is, which is the floor's.
   draw(surface: Surface, field: WebGLTexture, { view, deep }: { view: View; deep: number }): void {
-    const { card } = this, { strong, grain } = substances.water!, { rows, colours, glow } = PoolPainter;
-    const { rings, seconds } = surface, { within, box, about, piers, fires } = this.known(surface, deep);
-    const { x, y, scale, wide, tall } = view;
-    card.use(water, { colours, about, glow, piers, fires, eye: PoolPainter.eye(view, box),
-      how: [seconds * grain.speed % 6400, strong, 0, 0],
-      rings: rings.length ? rows(rings.map(ring => PoolPainter.ring(ring, seconds)), Pools.rings.most)
-        : PoolPainter.unmoved,
+    const { card, net } = this, { strong, grain } = substances.water!, { colours, glow, sky, lit } = PoolPainter;
+    const { within, box, about, piers, fires } = this.known(surface, deep), when = surface.seconds * grain.speed % 6400;
+    const { x, y, scale, wide, tall } = view, same = { about, rings: PoolPainter.round(surface),
       seen: [scale / wide, -scale / tall, x / wide, 1 - y / tall],
-      onto: [2 * scale / wide, -2 * scale / tall, 2 * x / wide - 1, 1 - 2 * y / tall] }, { field }, lying);
+      onto: [2 * scale / wide, -2 * scale / tall, 2 * x / wide - 1, 1 - 2 * y / tall] };
+    if (net) {
+      card.clock.at('net');
+      card.use(bed, { ...same, sky, how: [when, ...lit, 0] }, { field, net }, lying);
+      card.again(within);
+      card.clock.at('water');
+    }
+    card.use(water, { ...same, colours, glow, piers, fires, eye: PoolPainter.eye(view, box),
+      how: [when, strong, 0, 0] }, { field }, lying);
     card.again(within);
+  }
+  private static round({ rings, seconds }: Surface): readonly number[] {
+    const { rows, unmoved } = PoolPainter;
+    return rings.length ? rows(rings.map(ring => PoolPainter.ring(ring, seconds)), Pools.rings.most) : unmoved;
   }
   private known({ pool, within, beyond }: Surface, deep: number): Told {
     const known = this.told.get(pool);
