@@ -15,7 +15,7 @@ export class BeastSheet {
     for (const { name, forms } of list.kinds) {
       const grid = Object.assign(document.createElement('div'), { className: 'beasts-grid' });
       grid.append(...forms.map(f => this.cell(f)));
-      cells.push(...[...grid.children] as HTMLElement[]);
+      for (const cell of grid.children) { cells.push(cell as HTMLElement); }
       this.panel.append(BeastSheet.told('h2', name), grid);
     }
     this.cells = cells;
