@@ -123,7 +123,8 @@ export class HallFight {
       if (!this.over) { mind.on(sane, this.tick); }
     }
     // Whoever can do nothing is put back all the same.
-    this.crowd.comes(this.foes.filter(f => f.flung !== undefined || able.includes(f)), this.player, this.whom.bind(this));
+    this.crowd.comes(this.foes.filter(f => f.flung !== undefined || able.includes(f)), this.player,
+      this.whom.bind(this));
     if (!this.over) { this.bites.on(sane, this.tick); }
     return this.receipts;
   }
