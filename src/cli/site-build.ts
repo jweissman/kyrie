@@ -209,14 +209,14 @@ export class SiteBuild {
     for (const file of ['index.html', 'arenas.css']) { await cp(join(from, file), join(to, file)); }
   }
   // The plain hall beside them (web/arenas/hall, OR-13983): its page, which has none of the rules in it, and the rules
-  // in a worker of their own, with no paintings and no world.
-  static async hall(out: string) {
+  // in a worker of their own, with no paintings and no world. minify: not where its parts are to be known by name.
+  static async hall(out: string, minify = true) {
     const from = join(this.root, 'web/arenas/hall'), to = join(out, 'arenas/hall');
     BattleRoll.whole();
     const page = await Bun.build({ entrypoints: [join(from, 'hall-main.ts')], target: 'browser', format: 'iife',
-      outdir: to, naming: 'hall.js', minify: true });
+      outdir: to, naming: 'hall.js', minify });
     const rules = await Bun.build({ entrypoints: [join(from, 'hall-worker.ts')], target: 'browser', format: 'iife',
-      outdir: to, naming: 'hall-rules.js', minify: true, plugins: SiteBuild.engines,
+      outdir: to, naming: 'hall-rules.js', minify, plugins: SiteBuild.engines,
       define: SiteBuild.ruled() });
     if (!page.success || !rules.success) { throw new AggregateError([...page.logs, ...rules.logs], 'Hall build failed'); }
     for (const file of ['index.html', 'hall.css']) { await cp(join(from, file), join(to, file)); }

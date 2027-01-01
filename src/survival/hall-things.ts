@@ -54,12 +54,15 @@ export class HallThings {
     if (fresh || this.lying.filter(l => l.of === potion).length < lies) { this.leaves(at, fresh ?? potion); }
   }
   private leaves(at: Place, of: string): void {
+    const turn = (this.many + 1) * 2.39996, { aside } = HallThings;
+    this.lays(this.ground.stood([at[0] + Math.cos(turn) * aside, at[1] + Math.sin(turn) * aside], 0.3), of);
+  }
+  lays(at: Place, of: string): void {
+    const id = ++this.many;
     this.shown.add(of);
-    const id = ++this.many, turn = id * 2.39996, { aside } = HallThings;
-    const lies = this.ground.stood([at[0] + Math.cos(turn) * aside, at[1] + Math.sin(turn) * aside], 0.3);
-    this.lying.push({ id, of, at: lies });
+    this.lying.push({ id, of, at });
     const { name, value = 0 } = ItemCatalog.canon.get(of);
-    this.say({ kind: 'lies', thing: id, of, name, value, at: lies });
+    this.say({ kind: 'lies', thing: id, of, name, value, at });
   }
   // One that is neither had nor lies there; and none, where there is none left.
   private which(id: number, has: (of: string) => boolean): string | undefined {

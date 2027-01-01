@@ -3280,6 +3280,7 @@
     "test/hall-fireball.test.ts": 3500,
     "test/figure-borne.test.ts": 600,
     "test/slabs.test.ts": 300,
-    "test/rat-goes.test.ts": 400
+    "test/rat-goes.test.ts": 400,
+    "test/hall-late.test.ts": 1200
   }
 }
