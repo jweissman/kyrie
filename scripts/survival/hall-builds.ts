@@ -21,7 +21,10 @@ interface Build { spells: Kept['spells']; charms: Kept['charms'] & object; plays
 interface Went { build: string; by: Plays; lasted: number; near: number; goes: number; still: number; fell: number;
   harm: Record<string, number>; hurts: Record<string, number> }
 
-// Three builds as unlike as the hall can make them yet, to be played by hand and measured with no page.
+// Three builds as unlike as the hall can make them yet, to be played by hand and measured with no page. Each is made of
+// things of which one makes what another uses (OR-14368): grease under them, and any fire; cold that deepens in all who
+// crowd about, and blows given back that throw them and so break it; a wind that draws them in, and one stroke through
+// them all.
 //   bun scripts/survival/hall-late.ts plays --build=<fire|shield|many>     an address to play one at
 //   bun scripts/survival/hall-builds.ts [runs] [seconds]                   how each goes by its own hand, and others'
 // Two of them are two strategies, and not one in two coats, where the hand of each does clearly worse with the things
@@ -29,12 +32,15 @@ interface Went { build: string; by: Plays; lasted: number; near: number; goes: n
 // lines say which do.
 export class HallBuilds {
   static readonly all: Readonly<Record<'fire' | 'shield' | 'many', Build>> = {
-    fire: { spells: ['burning_hands', 'flaming_sphere', 'fireball'], plays: 'minds', weak: 'archer', primary: 'burning_hands',
-      charms: { grafts: { burning_hands: ['widen', 'fork'], flaming_sphere: ['chain'], fireball: ['chain'] } } },
-    shield: { spells: ['force_shield'], plays: 'stands', weak: 'ogre', primary: 'force_shield',
-      charms: { slots: { signature: 'echo' }, grafts: { force_shield: ['return', 'echo'] } } },
-    many: { spells: [], plays: 'circles', weak: 'wolf',
-      charms: { slots: { area: 'fork', aura: 'fork', signature: 'fork' }, grafts: { magic_missile: ['fork'] } } },
+    fire: { spells: ['burning_hands', 'grease', 'flaming_sphere', 'fireball'], plays: 'minds', weak: 'archer',
+      primary: 'burning_hands',
+      charms: { grafts: { burning_hands: ['widen', 'fork'], flaming_sphere: ['chain'], fireball: ['chain'],
+        grease: ['fork'] } } },
+    shield: { spells: ['force_shield', 'cone_of_cold'], plays: 'stands', weak: 'ogre', primary: 'force_shield',
+      charms: { slots: { signature: 'echo' }, grafts: { force_shield: ['return', 'echo'], cone_of_cold: ['fork'] } } },
+    many: { spells: ['lightning_bolt', 'gust_of_wind'], plays: 'circles', weak: 'wolf',
+      charms: { slots: { aura: 'fork', signature: 'fork' }, grafts: { magic_missile: ['fork'], lightning_bolt: ['fork'],
+        gust_of_wind: ['return'] } } },
   };
   private static readonly level = 15;
   // The run that is kept, taken up by one of them.
@@ -89,7 +95,7 @@ export class HallBuilds {
       this.plays(key, this.of(one.build, late), one, seconds));
   }
   private static async every(runs: string, seconds: string): Promise<Went[]> {
-    const of = Math.max(1, Math.min(12, availableParallelism() - 3));
+    const of = Math.max(1, Math.min(5, availableParallelism() - 3));
     const parts = Array.from({ length: of }, (_, n) => Bun.spawn(['bun', import.meta.path, runs, seconds, `${n}`, `${of}`],
       { stdout: 'pipe', stderr: 'inherit' }));
     return (await Promise.all(parts.map(p => new Response(p.stdout).json() as Promise<Went[]>))).flat();
