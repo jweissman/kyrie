@@ -6,7 +6,7 @@ import type { CampaignDefinition, CampaignInstance } from './definition';
 import { CreatureStore } from '../creature-store';
 import type { ItemCatalog } from '../item-catalog';
 import { Membership } from './membership';
-import { CreatureFacts } from './creature-facts';
+import { CreaturePurse } from './creature-purse';
 import { Content } from '../content';
 import { InstalledInstance } from './installed-instance';
 import type { Creature } from '../creature';
@@ -51,7 +51,7 @@ export class ModuleInstallations {
     // (an Initially the head did not hold): taken in as a newcomer's is.
     const whole = draft?.whole ? ModuleExtension.purses(draft) : undefined;
     const purses = whole ? next.campaign!.actors.filter(a => had.has(a.id) && whole.has(a.id)) : [];
-    CreatureFacts.initialize(world, [...actors, ...purses], store);
+    CreaturePurse.taken(world, [...actors, ...purses], store);
     const outcomes = new Set(prior?.outcomes ?? []), goals = new Set(prior?.actors.flatMap(a => a.goals) ?? []);
     for (const o of next.campaign!.outcomes) { if (!outcomes.has(o)) { world.test(o.predicate); } }
     for (const actor of next.campaign!.actors) {

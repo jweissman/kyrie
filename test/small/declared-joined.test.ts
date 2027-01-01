@@ -4,7 +4,8 @@ import { NodeBundleSource } from '../../src/campaign/node-bundle-source';
 import { ModuleBundle } from '../../src/campaign/module-bundle';
 import { PlaySession } from '../../src/session/play-session';
 import { Content } from '../../src/content';
-import { CreatureFacts } from '../../src/campaign/creature-facts';
+import { CreatureDeclared } from '../../src/campaign/creature-declared';
+import { Tempers } from '../../src/campaign/tempers';
 import { DeclaredJoined } from '../../src/campaign/declared-joined';
 import { Redeclared } from '../../src/campaign/redeclared';
 
@@ -17,7 +18,7 @@ async function joined(begun: () => void) {
   const outlaws = await ModuleBundle.campaign('test/fixtures/fells/outlaws.campaign.json', NodeBundleSource.shared,
     Content.vocabulary(), 'declared-joined');
   const c = fells.campaign, modules = [c.module];
-  CreatureFacts.declared(c.module); CreatureFacts.words(c.module); begun();
+  CreatureDeclared.of(c.module); Tempers.words(c.module); begun();
   for (const id of ['fellHold', 'fellFolk']) {
     await c.install(outlaws.modules.find(m => m.id === id)!, NodeBundleSource.shared, false, true);
     modules.push(c.module);
@@ -34,7 +35,7 @@ describe('what a projection reads of a module joined', () => {
       expect(made.mock.calls.length).toBe(0);
       made.mockClear();
       for (const m of modules) {
-        const carried = CreatureFacts.declared(m), whole = DeclaredJoined.made(m.entities, m.relations, m.measures);
+        const carried = CreatureDeclared.of(m), whole = DeclaredJoined.made(m.entities, m.relations, m.measures);
         expect(carried).toEqual(whole);
         expect([...carried.references]).toEqual([...whole.references]);
         expect([...carried.callings]).toEqual([...whole.callings]);
@@ -42,12 +43,12 @@ describe('what a projection reads of a module joined', () => {
       }
       // Each carried, none read whole but the oracle's own.
       expect(made.mock.calls.length).toBe(modules.length);
-      CreatureFacts.afresh = true;
+      CreatureDeclared.afresh = true;
       try {
-        expect(CreatureFacts.words(last)).toEqual(CreatureFacts.words({ ...last }));
+        expect(Tempers.words(last, true)).toEqual(Tempers.words({ ...last }, true));
         expect(Redeclared.between(modules[0]!, last, catalog))
           .toEqual(Redeclared.between({ ...modules[0]! }, { ...last }, catalog));
-      } finally { CreatureFacts.afresh = false; }
+      } finally { CreatureDeclared.afresh = false; }
     } finally { made.mockRestore(); }
   }, 20000);
 });

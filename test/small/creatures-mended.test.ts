@@ -178,7 +178,7 @@ describe('what was mended in the creatures\' facts', () => {
   it('takes coin from one purse after another, and never more than there is', async () => {
     const { campaign } = await Tiny.start('Place gate "the gate" is room. Company party "You" of 2 at gate.',
       { horizon: [], party: party.slice(0, 2) });
-    const { creatures } = campaign, ids = ['t__party_1', 't__party_2'], lease = creatures.acquire(ids);
+    const { creatures } = campaign.tickState, ids = ['t__party_1', 't__party_2'], lease = creatures.acquire(ids);
     lease.creatures.forEach((c, i) => { c.state.gold = [2, 3][i]!; });
     lease.commit(lease.creatures); lease.release(); campaign.refreshProjection();
     const purse = ModuleWriter.call('quantity', 'party', 'gold'), coin = () => ids.map(id => creatures.peek(id).state.gold);
