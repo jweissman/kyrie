@@ -94,6 +94,12 @@ export class GlCard {
     this.read(gl.LINEAR, gl.CLAMP_TO_EDGE);
     return into;
   }
+  // One row of a picture of plain numbers, written again.
+  row(into: WebGLTexture, at: number, of: Uint8Array): void {
+    const { gl } = this;
+    gl.bindTexture(gl.TEXTURE_2D, into);
+    gl.texSubImage2D(gl.TEXTURE_2D, 0, 0, at, of.length, 1, gl.LUMINANCE, gl.UNSIGNED_BYTE, of);
+  }
   // How the picture last taken up is read: between its points, or the nearest; and past its sides.
   read(how: number, beside: number): void {
     const { gl } = this;
