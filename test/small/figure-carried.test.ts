@@ -1,4 +1,5 @@
 import { describe, expect, test } from 'bun:test';
+import { ArenaFigure } from '../../web/arenas/arena-figure';
 import { ArenaGait } from '../../web/arenas/arena-gait';
 import { ArenaWalk } from '../../web/arenas/arena-walk';
 import { Bone, Bones } from '../../web/arenas/figure/bones';
@@ -57,6 +58,34 @@ describe('the feet of whoever runs', () => {
     for (const stance of [mage, 'easy free empty empty', 'square free blade shield'] as const) {
       const [from, to] = [0, 0.12].map(part => Poses.of(stance, 'run', part).feet[0].ahead) as [number, number];
       expect((from - to) / 12, stance).toBeWithin(whole * 0.85, whole * 1.15);
+    }
+  });
+});
+describe('the figure drawn by hand, for who has no lights', () => {
+  // The ends of the staff as it is drawn, in squares from their feet.
+  const drawn = (facing: number, gone: number, pace: number): [[number, number], [number, number]] => {
+    const lines: { ink: string; way: [number, number][] }[] = [], way: [number, number][] = [];
+    const does: Record<string, unknown> = { beginPath: () => { way.length = 0; },
+      moveTo: (x: number, y: number) => { way.push([x, y]); }, lineTo: (x: number, y: number) => { way.push([x, y]); },
+      stroke: () => { lines.push({ ink: String(does['strokeStyle']), way: [...way] }); } };
+    const on = new Proxy(does, { get: (all, name: string) => all[name] ?? ((): void => undefined) });
+    ArenaFigure.draw(on as unknown as CanvasRenderingContext2D, [0, 0], 1,
+      { facing, gone, pace, look: { holds: 'staff' } });
+    const [line] = lines.filter(l => l.ink === '#5d4229');
+    return [line!.way[0]!, line!.way.at(-1)!];
+  };
+  test('has its staff at the trail as it runs, and upright on the floor as it walks or stands', () => {
+    for (const gone of [0, 0.25, 0.5, 0.75]) {
+      for (const [facing, way] of [[0, 1], [Math.PI, -1]] as const) {
+        const [foot, head] = drawn(facing, gone, 1);
+        expect((head[0] - foot[0]) * way).toBeGreaterThan(0.9);
+        expect(foot[1] - head[1]).toBeWithin(0.05, 0.4);
+      }
+      for (const pace of [0, 0.3]) {
+        const [foot, head] = drawn(0, gone, pace);
+        expect(foot[1]).toBeWithin(-0.15, 0.2);
+        expect(foot[1] - head[1]).toBeGreaterThan(1.1);
+      }
     }
   });
 });
