@@ -14,8 +14,9 @@ export class Fires {
   private static readonly flickers = 0.35;
   static of(plan: FloorPlan): Fire[] {
     const from = { unit: 1, left: 0, top: 0 }, to = { on: new Brush(1, 1, from), lies: new Brush(1, 1, from) };
-    return plan.fixtures.flatMap(f => Things.one(plan, f, to).flatMap(({ x, y, bright, reach, fire, steady }): Fire[] =>
-      fire ? [{ name: PointedAt.named(plan, f), kind: f.kind, at: [x, y], ...fire,
-        bright: steady ? bright * this.flickers : bright, reach }] : []));
+    return plan.fixtures.flatMap(f => Things.one(plan, f, to).filter(lamp => lamp.fire)
+      .map(({ x, y, bright, reach, fire, steady }, i): Fire => ({ ...fire!, kind: f.kind, at: [x, y], reach,
+        // One with several is told apart by which of them it is.
+        name: `${PointedAt.named(plan, f)}${i ? `/${i}` : ''}`, bright: steady ? bright * this.flickers : bright })));
   }
 }
