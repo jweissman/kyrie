@@ -627,7 +627,7 @@
     "test/golden-promises.test.ts": 54346,
     "test/golden-road-home.test.ts": 61623,
     "test/golden-told.test.ts": 89784,
-    "test/gosses-company-leads.test.ts": 4920,
+    "test/gosses-company-leads.test.ts": 9900,
     "test/gosses-company-voices.test.ts": 19557,
     "test/gosses-company-wander.test.ts": 43456,
     "test/gosses-company.test.ts": 287201,
@@ -3279,7 +3279,6 @@
     "test/hall-harms.test.ts": 1500,
     "test/hall-fireball.test.ts": 3500,
     "test/figure-borne.test.ts": 600,
-    "test/explored-quay.test.ts": 9000,
     "test/slabs.test.ts": 300
   }
 }
