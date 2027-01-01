@@ -35,19 +35,25 @@ export class LitFigure {
   private static readonly spots: readonly Point[] = [[0, 0], [0.25, 0], [-0.25, 0], [0, 0.18], [0, -0.18]];
   // The sun's, and those of the nearest three fires: more than that are none.
   shadows(there: There, fires: readonly Effect[]): Shadow[] {
-    const { sun: [sx, sy], dark, fall } = LitFigure, long = Math.hypot(sx, sy), light = 1 - this.shaded(there.at);
+    return LitFigure.shadows(there, this.shaded(there.at), this.near(there, fires));
+  }
+  static shadows(there: There, shaded: number, near: readonly Lit[]): Shadow[] {
+    const { sun: [sx, sy], dark, fall } = LitFigure, long = Math.hypot(sx, sy), light = 1 - shaded;
     const by = there.tall / fall.tall;
     return [{ way: [sx / long, sy / long], long: there.tall * long, dark: dark * (0.15 + 0.85 * light) },
-      ...this.near(there, fires).slice(0, 3).map(({ from: [x, y], far, strong }): Shadow => ({ way: [-x, -y],
+      ...near.slice(0, 3).map(({ from: [x, y], far, strong }): Shadow => ({ way: [-x, -y],
         long: Math.min(fall.most, fall.least + fall.each * far) * by, dark: 0.55 * Math.min(1, 1.4 * strong) }))];
   }
   // How much darker they are than they are drawn, and the two fires that light them most.
   lit(there: There, fires: readonly Effect[]): { dim: number; warm: readonly Warm[] } {
-    const near = this.near(there, fires), whole = Math.min(1, near.reduce((n, l) => n + l.strong, 0));
-    return { dim: Math.max(0, 0.2 + 0.24 * this.shaded(there.at) - 0.34 * whole), warm: near.slice(0, 2) };
+    return LitFigure.lit(this.shaded(there.at), this.near(there, fires));
+  }
+  static lit(shaded: number, near: readonly Lit[]): { dim: number; warm: readonly Warm[] } {
+    const whole = Math.min(1, near.reduce((n, l) => n + l.strong, 0));
+    return { dim: Math.max(0, 0.2 + 0.24 * shaded - 0.34 * whole), warm: near.slice(0, 2) };
   }
   // The fires at a place, the strongest first: asked twice in a frame as the shade is, and kept for that frame.
-  private near({ at, seconds }: There, fires: readonly Effect[]): readonly Lit[] {
+  near({ at, seconds }: There, fires: readonly Effect[]): readonly Lit[] {
     const known = this.lights.get(at);
     if (known?.seconds === seconds && known.fires === fires) { return known.all; }
     const all = this.light.at(at, fires, seconds).sort((a, b) => b.strong - a.strong);

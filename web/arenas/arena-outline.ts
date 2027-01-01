@@ -9,7 +9,7 @@ import { ArenaMarks } from './arena-marks';
 export class ArenaOutline {
   private readonly canvas = document.createElement('canvas');
   private marks?: ArenaMarks;
-  constructor(private readonly box: HTMLElement, private readonly lens: ArenaLens) { }
+  constructor(private readonly box: HTMLElement, private readonly lens: Pick<ArenaLens, 'scale' | 'view'>) { }
   drawn(at: Pointed | undefined, dots: readonly [number, number], points: number): void {
     const { box, canvas, lens } = this;
     if (!at) { canvas.remove(); return; }

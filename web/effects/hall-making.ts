@@ -2,15 +2,18 @@ import type { Arena } from '../arenas/arena-types';
 import { effect, light } from './effect-shader';
 import type { FigureSheet } from './figure-sheet';
 import type { GlCard, Shaders } from './gl-card';
-import { figure, mark, mirror, picture, pictures, shade, shine, standing } from './hall-shader';
+import { figure, mark, mirror, picture, pictures, shade, shine, standing, storeyed } from './hall-shader';
 import { type Beyond, PoolPainter } from './pool-painter';
 import { thrown } from './thrown-shader';
+import { WardPainter } from './ward-painter';
 
 // What a hall has ready of all that it can be drawn without.
 export interface Ready { flames: boolean; water: boolean; net: boolean; thrown: boolean; mirror: boolean }
 // All of that which an arena wants: by what it is for, and in the order it is made in. ready: once there is all of it.
 export interface Wants {
   of: Readonly<Record<keyof Ready, readonly Shaders[]>>; rest: readonly Shaders[]; ready?: Ready;
+  // What nothing of it can be drawn without, besides what every hall wants.
+  first: readonly Shaders[];
 }
 type Wait = () => Promise<unknown>;
 
@@ -27,15 +30,16 @@ export class HallMaking {
   private frames = 0;
   private begun = false;
   constructor(private readonly card: GlCard, private readonly sheet: FigureSheet) {}
-  static wants({ overhead }: Arena, beyond: readonly Beyond[]): Wants {
+  static wants({ overhead, storeyed: town }: Arena, beyond: readonly Beyond[]): Wants {
     const wet = beyond.length > 0, of = { flames: [{ source: effect }], water: PoolPainter.surfaces(beyond),
       net: wet ? [PoolPainter.bed] : [], mirror: wet ? [{ source: mirror }] : [],
       thrown: wet || overhead?.length ? [{ source: thrown, corners: standing }] : [] };
-    return { of, rest: Object.values(of).flat() };
+    return { of, first: town ? [{ source: storeyed }, WardPainter.shaders] : [], rest: Object.values(of).flat() };
   }
   // idle: whether there is still time that nobody waits for.
-  async ahead({ rest }: Wants, wait: Wait, idle: () => boolean): Promise<void> {
-    await Promise.all([this.all(HallMaking.first, wait, () => true), this.begun ? undefined : this.crowd(wait)]);
+  async ahead({ first, rest }: Wants, wait: Wait, idle: () => boolean): Promise<void> {
+    await Promise.all([this.all([...HallMaking.first, ...first], wait, () => true),
+      this.begun ? undefined : this.crowd(wait)]);
     await this.all(rest, wait, idle);
   }
   private async all(all: readonly Shaders[], wait: Wait, go: () => boolean): Promise<void> {

@@ -40,7 +40,7 @@ export class HallMarks {
   rings(all: readonly Ring[], view: View, { points, hidden = false, deep }: Laid): void {
     const scale = view.scale / points, plain = Math.max(0.28, Math.min(1, 1.25 - scale / 45));
     this.drawn(view, all.flatMap(r => {
-      const faint = hidden ? r.through ?? 1 : 1, by = typeof deep === 'number' ? deep : deep(r.at[1]);
+      const faint = hidden ? r.through ?? 1 : 1, by = typeof deep === 'number' ? deep : deep(r.row ?? r.at[1]);
       const wide = Math.max(r.wide * 22, r.wide * scale) * points;
       // The whole of it, and over that as much of one that fills as has.
       const own = { at: r.at, wide, tall: wide * 0.62, more: 1 + 5 * points * (r.thick ?? 1) / wide, deep: by };

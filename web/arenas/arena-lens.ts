@@ -37,9 +37,10 @@ export class ArenaLens {
   // Somebody the view keeps near its middle while they walk, in squares.
   follow?: Point;
   constructor(private readonly still = false) {}
-  of(box: Box, size: Both): void {
+  // up: how high the squares are that it is told in from the first.
+  of(box: Box, size: Both, up = 0): void {
     this.stop();
-    [this.box, this.size, this.follow] = [box, size, undefined];
+    [this.box, this.size, this.follow, this.up] = [box, size, undefined, up];
     this.at = [box[0] + box[2] / 2, box[1] + box[3] / 2];
     this.scale = this.least;
   }
@@ -129,15 +130,16 @@ export class ArenaLens {
     this.scale = this.most(scale);
     this.at = this.kept(at, this.scale);
   }
-  // Onto another storey so many squares up, or down, where nothing of what is seen moves for it: and from there to the
-  // size there was, over whoever went.
-  climbs(up: number, box: Box, who: Point): void {
-    const { scale, size } = this, focal = ArenaEye.focal(size);
-    this.stop();
-    [this.box, this.follow] = [box, who];
-    this.at = [this.at[0], this.at[1] + ArenaEye.rise * up];
-    this.scale = focal / (focal / scale - up);
-    this.aim = { at: this.at, scale, slow: ArenaLens.slow.coast };
+  // How high the squares are that it is told in: as high as whoever plays there is, who goes up and down with the
+  // floors of a building. Whatever is in the middle of the view stays there, and what is about that is a little nearer.
+  private up = 0;
+  lifts(up: number): void {
+    const by = ArenaEye.rise * (up - this.up), { aim, way } = this;
+    this.up = up;
+    if (!by) { return; }
+    this.at = [this.at[0], this.at[1] + by];
+    if (aim) { aim.at = [aim.at[0], aim.at[1] + by]; }
+    for (const end of way ? [way.from, way.to] : []) { end.at = [end.at[0], end.at[1] + by]; }
   }
   // The place it goes to comes nearer in the view at an even pace, as its size does.
   private glided(ms: number): boolean {

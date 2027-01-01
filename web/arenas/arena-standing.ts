@@ -2,7 +2,7 @@ import type { Point } from 'kyr-cartographer';
 import type { Bird } from './arena-birds';
 import { ArenaFigure } from './arena-figure';
 import { ArenaFlames } from './arena-flames';
-import type { ArenaLens } from './arena-lens';
+import type { ArenaLevel } from './arena-level';
 import type { ArenaPainter, Stood, Thing } from './arena-painter';
 import type { ArenaPlay } from './arena-play';
 import { ArenaRatFigure } from './arena-rat-figure';
@@ -16,7 +16,7 @@ type Both = readonly [number, number];
 // and the rats, and whatever is loose.
 export class ArenaStanding {
   private readonly strips: ArenaStrips;
-  constructor(readonly play: ArenaPlay, private readonly lens: ArenaLens, painter: ArenaPainter, wake: () => void) {
+  constructor(readonly play: ArenaPlay, private readonly lens: ArenaLevel, painter: ArenaPainter, wake: () => void) {
     this.strips = new ArenaStrips(play, painter, wake);
   }
   drop(): void { this.strips.drop(); }
@@ -29,10 +29,15 @@ export class ArenaStanding {
     const [x, y] = this.lens.view(at);
     return [this.lens.put(x) * points, this.lens.put(y) * points];
   }
-  // points: the canvas's to one of the page's.
+  // How far before somebody on a stair the steps go under their feet.
+  private static readonly step = 0.6;
+  private static readonly steep = 0.7;
+  // Whoever plays is as high as they stand, and all the rest on the floor. points: the canvas's to one of the page's.
   who(points: number, size: Both): Stood[] {
-    const { play, lens } = this, { bearing } = play, unit = lens.scale * points, { at } = bearing;
-    const out: Stood[] = [{ id: 'walker', at, put: this.put(at, points), unit, tall: ArenaFigure.tall, wide: ArenaFigure.wide,
+    const { play, lens, lens: { lens: eye } } = this, { bearing } = play, unit = lens.scale * points, { at } = bearing;
+    const [x, y] = eye.view(at), row = play.stairs.on(at)
+      && { row: at[1] + ArenaStanding.step, short: 1 - ArenaStanding.steep * play.stairs.off(at) };
+    const out: Stood[] = [{ id: 'walker', at, ...row, put: [eye.put(x) * points, eye.put(y) * points], unit: eye.scale * points, tall: ArenaFigure.tall, wide: ArenaFigure.wide,
       draw: ArenaFigure.as.bind(ArenaFigure, bearing), body: { of: play.person.of, facing: bearing.facing,
         gone: bearing.gone, pace: bearing.pace, swing: bearing.swing, lies: bearing.lies, light: bearing.light } }];
     for (const r of play.rats.about) {
@@ -94,7 +99,7 @@ export class ArenaStanding {
     if (!picture) { return []; }
     const { size: [wide, tall], foot, unit, file } = flame;
     return [{ key: file, picture, cut: [0, 0, wide, tall], shade: [0, tall, wide, tall], foot, unit,
-      ...ArenaFlames.held(bearing), wide: 0.1 }];
+      ...ArenaFlames.held({ ...bearing, at: this.lens.on(bearing.at) }), wide: 0.1 }];
   }
   // The crystals in view, each on its stand with its shadow; and over it its light alone, where it is awake and whoever
   // walks there has not taken it.

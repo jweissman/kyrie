@@ -1,5 +1,5 @@
 import type { Point } from 'kyr-cartographer';
-import type { ArenaLens } from './arena-lens';
+import type { Seeing } from './arena-eye';
 import type { ArenaPainter, Tile } from './arena-painter';
 import { ArenaPiece } from './arena-piece';
 import { ArenaTiles } from './arena-tiles';
@@ -9,7 +9,7 @@ import type { Arena } from './arena-types';
 interface Hung { beneath: readonly Point[]; box: readonly [Point, Point]; part: number; under: boolean;
   layers: readonly { tiles: ArenaTiles | ArenaPiece; least: number }[] }
 // How an arena is seen: its lens, the view's size, and the canvas's points to one of the page's.
-interface Seen { lens: ArenaLens; size: readonly [number, number]; points: number }
+interface Seen { lens: Seeing; size: readonly [number, number]; points: number }
 
 // What hangs over the floor of an arena, as a great tree's crown does: drawn after all that is under it, and thinned
 // while somebody walks beneath it or it is pointed beneath. The nearer the eye a layer is, the less of it is left.

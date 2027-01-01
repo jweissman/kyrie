@@ -43,10 +43,9 @@ export class ArenaPlain implements ArenaPainter {
     const laid = things.filter((t): t is Thing => !('draw' in t));
     marks.cleared(...frame.canvas);
     if (this.fresh) { this.first(frame.who); }
-    if (frame.storeys) { this.storeys.under(frame); }
+    if (frame.storeys) { this.storeys.under(frame); this.storeys.own(frame); }
     for (const t of tiles) { this.lay(frame, t); }
     if (frame.dusk) { this.darkened(frame, frame.dusk); }
-    if (frame.storeys) { this.storeys.own(frame, false); }
     for (const hole of holes) { ArenaRatFigure.hole(on, this.put(frame, hole), unit); }
     for (const t of laid) { this.thing(frame, t, t.shade); }
     for (const r of rings) { if (!r.through) { marks.ring(r.at, points, r); } }
@@ -54,9 +53,9 @@ export class ArenaPlain implements ArenaPainter {
     this.hand.drawn(frame.who);
     for (const one of things) {
       if (!('draw' in one)) { this.lies(frame, one); continue; }
-      this.figure(one, points, rings.find(r => r.through && r.at === one.at));
+      this.figure(one, points, rings.find(r => r.through
+        && (r.at === one.at || r.row !== undefined && r.row === one.row)));
     }
-    if (frame.storeys) { this.storeys.own(frame, true); }
     for (const t of over) { this.lay(frame, t); }
     if (frame.storeys) { this.storeys.over(frame); }
     for (const t of frame.aloft ?? []) { this.thing(frame, t, t.cut); }

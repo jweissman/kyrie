@@ -58,10 +58,13 @@ export interface Single { box: Box; path: string; units: readonly number[] }
 // where that lies here; its rooms and ways, as they lie here; and which of them the stair comes down in.
 export interface Below { arena: string; path: string; box: Box;
   rooms: readonly { name: string; line: readonly Point[] }[]; foot: string }
+// A stair from one storey to the next: the squares it stands on, the same on both; which side it goes up to (0 is the
+// east, and on by the south); and from how high to how high. id: the way that it is, on both.
+export interface Flight { id: string; at: Box; up: 0 | 1 | 2 | 3; from: number; to: number }
 // The building of several storeys that a place is one of: how high its own floor is, and all of them, the lowest first,
-// with the arena that each is; and what stands there that nobody goes into.
+// with the arena that each is; what stands there that nobody goes into; and the stairs between them.
 export interface Storeyed { up: number; all: readonly { arena: string; floor: number; up: number }[];
-  masses?: readonly StructureMass[] }
+  masses?: readonly StructureMass[]; stairs?: readonly Flight[] }
 // tiles: those there are, where there is nothing on the rest.
 export interface Kept { units: number[]; tile: number; over: number; tiles?: readonly string[] }
 // An arena as scripts/arenas/tiles.ts writes it: its picture's corner and size in squares; the points to a square it is

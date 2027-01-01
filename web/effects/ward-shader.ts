@@ -1,6 +1,7 @@
 import { BuiltStuffs } from '../built/built-stuffs';
 import { chance, stuffs } from '../built/built-surface';
 import { summed } from './summed-light';
+import { wells } from './well-shader';
 
 // The buildings of a ward (BuiltMesh), seen as the storeys are: a square of height is so much up the page, and what is
 // nearer the eye is larger about the middle of the view. eye: where the first square of the storey that is stood on is
@@ -30,16 +31,19 @@ void main() {
   gl_Position = turned(place, way.xyz) ? vec4(2, 2, 2, 1) : vec4(to.x, -to.y, .8 - 1.6 * clamp((place.y + .004 * place.z - lies.y) / lies.z, 0., 1.), 1);
 }`;
 // sky: as the floor has it. fog: its colour, and how many squares down it is before most of a thing is gone in it.
-// thin: how much of the building is left, of one; and how far over the storey that is stood on its foot stays, and all
-// its edges with it, so that it is known for a building still. hole: as the storeys have it (storeyed), for the ground.
+// well: the opening about whoever plays (well-shader.ts); who: the row they are in, whether this is solid ground,
+// how much darker it is, and how much of it is not opened at all.
 export const ward = `#version 300 es
 precision highp float; precision highp int;
 in vec3 at, faces; in vec2 uv, lamp; flat in vec2 whole; flat in ivec4 made; in float near;
-uniform sampler2D field; uniform vec4 sky, fog, thin, lies, sun, hole;
+uniform sampler2D field; uniform vec4 sky, fog, lies, sun, well, who;
 out vec4 colour;
 ${chance}${stuffs}${summed}
+${wells}
 void main() {
+  float keeps = mix(left(well, vec3(at.z - lies.x, at.y - who.x, who.y), gl_FragCoord.xy), 1., who.w);
   float px = max(1. / near, .7 * max(length(dFdx(uv)), length(dFdy(uv)))), own = float(made.w) / 255.; vec3 n = normalize(faces);
+  if (keeps < .04) { discard; }
   Made m = stuff(made.x, uv, n, own, px);
   float gives = 0.; vec3 glow = vec3(0);
   if (made.y == 5) {
@@ -59,11 +63,5 @@ void main() {
   c *= held(1. + sky.a * s, 1.5, 2.);
   c += glow;
   c = mix(c, fog.rgb, 1. - exp(-max(0., lies.x - at.z) / fog.w));
-  float keeps = 1.;
-  if (thin.x < 1.) {
-    vec2 e = min(uv, whole - uv); float edge = whole.x > 0. ? min(e.x, abs(n.z) < .5 ? e.y : 9.) : 9., up = at.z - lies.x;
-    float stays = max(.62 * clamp((.07 - edge) / px + .5, 0., 1.), abs(n.z) < .5 ? .75 * smoothstep(thin.y, thin.y * .4, up) : 0.);
-    keeps = mix(max(.07, stays), 1., thin.x);
-  }
-  colour = vec4(c, 1) * keeps * (1. - hole.w * smoothstep(1., .6, length(gl_FragCoord.xy - hole.xy) / hole.z));
+  colour = vec4(c * (1. - who.z), 1) * keeps;
 }`;

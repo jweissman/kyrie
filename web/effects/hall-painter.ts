@@ -107,29 +107,34 @@ export class HallPainter implements ArenaPainter {
     const low = HallLedger.gone('mist', spared) || !has.flames ? undefined
       : this.misted(EffectPlan.cells(mists, view, seconds), frame, view);
     const net = HallLedger.gone('net', spared) ? undefined : this.net;
-    const hall = { view, field: this.field.picture, sky, fires, seconds, net, deep: HallPainter.deep(frame.arena) };
+    const light = frame.storeys && this.storeys.light(frame, fires);
+    const hall = { view, field: this.field.picture, sky, fires, seconds, net, deep: HallPainter.deep(frame.arena),
+      ...light && { light } };
     clock.at('under');
     card.onto(undefined, this.standing.ground);
     if (frame.storeys) { this.storeys.under(frame, hall); }
     clock.at('floor');
-    // What is seen past its edges has its own light already.
-    floor.tiles(frame.tiles, hall, frame.storeys && 1);
-    clock.at('sky');
     if (frame.storeys) {
+      this.storeys.floor(frame, hall);
+      clock.at('sky');
       floor.stand(hall);
       clock.at('built');
-      this.storeys.own(frame, hall, false);
+      this.storeys.own(frame, hall);
       gl.depthMask(false);
-    } else { floor.light(hall); }
+    } else {
+      floor.tiles(frame.tiles, hall);
+      clock.at('sky');
+      floor.light(hall);
+    }
     clock.at('net');
     if (net && has.thrown) { thrown.draw(hall, net); }
     clock.at('flames');
     this.water.net = has.net ? net : undefined;
     this.standing.draw(frame, hall, { floor, things, pools, effects, has, mist: low?.picture,
-      flames: has.flames ? EffectPlan.cells(fires, view, seconds, HallLedger.gone('smoke', spared)) : [] });
+      flames: has.flames ? EffectPlan.cells(frame.storeys
+        ? StoreyPainter.seen(fires, frame.storeys.own, frame.storeys) : fires, view, seconds, HallLedger.gone('smoke', spared)) : [] });
     clock.at('crown');
     gl.disable(gl.DEPTH_TEST);
-    if (frame.storeys) { this.storeys.own(frame, hall, true); }
     floor.tiles(frame.over, hall, 0.35);
     if (frame.storeys) {
       clock.at('over');
@@ -163,7 +168,7 @@ export class HallPainter implements ArenaPainter {
     const { canvas, card } = this, { view, points, canvas: [wide, tall] } = frame;
     card.held();
     ArenaCanvas.sized(canvas, [wide, tall]);
-    const { under = [], over = [] } = frame.storeys ?? {}, storeys = [...under, ...over].map(s => s.tiles);
+    const { storeys: of } = frame, storeys = of ? [...of.under, of.own, ...of.over].map(s => s.tiles) : [];
     for (const all of [frame.tiles, frame.over, frame.things, frame.aloft ?? [], ...storeys]) {
       for (const t of all) { if ('key' in t) { this.takes(t.key, t.picture); } }
     }

@@ -37,11 +37,23 @@ export class TilePart {
     // A square more on every side is painted, for what a tile has over its edge.
     const box = [left + x - 1, top + y - 1, by + 2, by + 2] as const;
     const { wide: w, tall: h, rgba } = layer ? Overhead.picture(this.plan, layer, most, box) : this.floor(box);
-    const part = new Mosaic(w, h, rgba), own = [x, y, Math.min(by, wide - x), Math.min(by, tall - y)] as const;
+    const part = new Mosaic(w, h, rgba);
+    if (!layer) { this.opened(part, box); }
+    const own = [x, y, Math.min(by, wide - x), Math.min(by, tall - y)] as const;
     if (!await this.cut(part, [layer, most], own, 1)) { return undefined; }
     const half = part.half();
     await this.cut(half, [layer, most / 2], own, 1);
     return half.half();
+  }
+  // Of a town nothing is painted in a stair that goes down: it is built there, and seen through the floor.
+  private opened(part: Mosaic, [left, top]: Picture['box']): void {
+    if (!this.plan.shapes?.town) { return; }
+    for (const { at: [x, y, w, h], by, goes, inside } of this.plan.leaving) {
+      if (by === 'stair' && inside && goes === 'down') {
+        const at = [x - left, y - top, w, h].map(n => Math.round(n * TilePart.most));
+        part.clear(at as [number, number, number, number]);
+      }
+    }
   }
   // What it was laid out with is given back before it is painted, and not when the room for it has run out.
   private floor(part: Picture['box']): Picture {

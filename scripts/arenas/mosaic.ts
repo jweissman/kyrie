@@ -13,6 +13,14 @@ export class Mosaic {
       this.rgba.set(rgba.subarray(at, at + across * 4), ((y + j) * this.wide + x) * 4);
     }
   }
+  // Nothing is left in a part of it, as far as it is in it.
+  clear([x, y, w, h]: readonly [number, number, number, number]): void {
+    const [left, right] = [Math.max(0, x), Math.min(this.wide, x + w)];
+    if (right <= left) { return; }
+    for (let j = Math.max(0, y); j < Math.min(this.tall, y + h); j++) {
+      this.rgba.fill(0, (j * this.wide + left) * 4, (j * this.wide + right) * 4);
+    }
+  }
   // So many points of it square, from a corner that may be past its edge; nothing, where there is nothing in all of it.
   tile([x, y]: readonly [number, number], size: number): Picture | undefined {
     const out = new Uint8ClampedArray(size * size * 4), from = Math.max(0, -x), to = Math.min(size, this.wide - x);
