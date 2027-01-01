@@ -1,0 +1,86 @@
+import type { Point } from 'kyr-cartographer';
+import type { Box } from '../arena-types';
+import type { Thing } from '../arena-painter';
+import { HallArc } from './hall-arc';
+import type { HallBolts, Shown } from './hall-bolts';
+import { HallMarks } from './hall-marks';
+
+// The mage's missiles as things upon one sheet (OR-14296): a head, a trail of lights that bends as its path does, what
+// it throws on the floor beneath it, and how it breaks. A painter of effects has the same as effects (Thing.mark), and
+// draws none of these pictures. Every picture is on the one sheet, made once, since there are sixty in the air.
+export class HallGlows {
+  // How many points a picture is across, and how many there are to a square; how many steps one breaks in, and how long
+  // that is, in milliseconds.
+  private static readonly is = { one: 128, unit: 64, steps: 7, lasts: 340 } as const;
+  // How many lights trail behind a head, how far apart, in squares, and how large each is to the one before.
+  static readonly trail = { many: 4, apart: 0.24, less: 0.8 } as const;
+  private readonly sheet = HallGlows.drawn();
+  private static box(x: number, y: number): Box { const { one } = this.is; return [x * one, y * one, one, one]; }
+  things({ all, broken }: HallBolts, still: boolean): Thing[] {
+    const { steps, lasts } = HallGlows.is, out = all.flatMap(this.flying.bind(this));
+    for (const b of broken) {
+      const step = Math.floor((still ? 0.25 : b.since / lasts) * steps);
+      // As an effect it is told among the frame's own marks (HallMarks).
+      if (step < steps) { out.push({ ...this.thing(b, HallGlows.box(step, 1), 1), ...HallGlows.unseen(b) }); }
+    }
+    return out;
+  }
+  // For a painter of effects the picture stands for nothing at all.
+  private static unseen({ id, at }: Pick<Shown, 'id' | 'at'>): Pick<Thing, 'mark'> {
+    return { mark: { key: `bolt/${id}/picture`, at, substance: 'arcane', shape: 'none', size: 1, reach: 0 } };
+  }
+  private thing({ at, up }: Pick<Shown, 'at' | 'up'>, cut: Box, size: number, lights = true): Thing {
+    const { one, unit } = HallGlows.is;
+    return { key: 'hall/glows', picture: this.sheet, cut, shade: HallGlows.box(lights ? 1 : 3, 0), foot: [one / 2, one / 2],
+      unit: unit / size, at, up, wide: 0.2 };
+  }
+  private flying(bolt: Shown): Thing[] {
+    const { arc, flown } = bolt, { many, apart, less } = HallGlows.trail, long = HallArc.long(arc) || 1;
+    const out = [{ ...this.thing(bolt, HallGlows.box(0, 0), 1), mark: HallMarks.bolt(bolt) }];
+    for (const [i, mark] of HallMarks.trail(bolt).entries()) {
+      const part = (flown - (i + 0.7) * apart) / long;
+      if (part <= 0 || i >= many) { break; }
+      out.push({ ...this.thing(HallArc.place(arc, part), HallGlows.box(2, 0), less ** (i + 1), false), mark });
+    }
+    return out;
+  }
+  private static drawn(): HTMLCanvasElement {
+    const { one, steps } = this.is, canvas = Object.assign(document.createElement('canvas'),
+      { width: one * steps, height: one * 2 }), on = canvas.getContext('2d')!;
+    this.at(on, [0, 0], () => { this.glow(on, 30, [[0, '#ffffff'], [0.24, '#fdf0ff'], [0.4, 'rgba(206, 130, 255, .85)'],
+      [1, 'rgba(140, 60, 240, 0)']]); });
+    this.at(on, [1, 0], () => { this.glow(on, 62, [[0, 'rgba(190, 120, 255, .42)'], [0.4, 'rgba(160, 90, 250, .2)'],
+      [1, 'rgba(140, 70, 240, 0)']]); });
+    this.at(on, [2, 0], () => { this.glow(on, 22, [[0, 'rgba(250, 226, 255, .95)'], [0.35, 'rgba(200, 120, 255, .7)'],
+      [1, 'rgba(130, 50, 230, 0)']]); });
+    for (let n = 0; n < steps; n++) { this.at(on, [n, 1], () => { this.breaks(on, n / steps); }); }
+    return canvas;
+  }
+  private static at(on: CanvasRenderingContext2D, [x, y]: Point, draw: () => void): void {
+    on.save();
+    on.translate((x + 0.5) * this.is.one, (y + 0.5) * this.is.one);
+    draw();
+    on.restore();
+  }
+  // A light that goes out from where it struck, and eight points of it that fly.
+  private static breaks(on: CanvasRenderingContext2D, part: number): void {
+    const out = 1 - (1 - part) ** 2;
+    on.globalAlpha = 1 - part;
+    this.glow(on, 16 + 26 * out, [[0, part < 0.5 ? '#fff6ff' : 'rgba(226, 170, 255, .5)'], [0.4, 'rgba(206, 130, 255, .8)'],
+      [1, 'rgba(140, 60, 240, 0)']]);
+    Object.assign(on, { strokeStyle: '#f6dcff', lineCap: 'round', lineWidth: 4 * (1 - part) + 1 });
+    for (let i = 0; i < 8; i++) {
+      const turn = i / 8 * 2 * Math.PI + (i % 3) * 0.2, far = 12 + (38 + 10 * (i % 2)) * out, long = 15 * (1 - part);
+      on.beginPath();
+      on.moveTo(Math.cos(turn) * far, Math.sin(turn) * far);
+      on.lineTo(Math.cos(turn) * (far + long), Math.sin(turn) * (far + long));
+      on.stroke();
+    }
+  }
+  private static glow(on: CanvasRenderingContext2D, far: number, inks: readonly (readonly [number, string])[]): void {
+    const light = on.createRadialGradient(0, 0, 0, 0, 0, far);
+    for (const [at, ink] of inks) { light.addColorStop(at, ink); }
+    on.fillStyle = light;
+    on.fillRect(-far, -far, far * 2, far * 2);
+  }
+}

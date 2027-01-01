@@ -2,11 +2,10 @@ import { ArenaRatFigure } from '../arena-rat-figure';
 import type { Strip } from '../arena-types';
 
 // The few pictures of the plain hall, made in the page: a piece of floor that is laid again and again, a colour for
-// each side of a wall, and a bolt with its shadow.
+// each side of a wall, and the like.
 export class HallPictures {
   // How many squares across the piece of floor is.
   static readonly across = 8;
-  static readonly bolt = { size: [32, 32], unit: 64, foot: [16, 16] } satisfies Partial<Strip>;
   private static canvas(wide: number, tall: number, draw: (on: CanvasRenderingContext2D) => void): HTMLCanvasElement {
     const canvas = Object.assign(document.createElement('canvas'), { width: wide, height: tall });
     draw(canvas.getContext('2d')!);
@@ -122,19 +121,6 @@ export class HallPictures {
       on.fillStyle = 'rgba(8, 8, 12, .4)';
       on.beginPath();
       on.ellipse(24, 8, 4, 2.2, 0, 0, 7);
-      on.fill();
-    });
-  }
-  static bolts(): HTMLCanvasElement {
-    return this.canvas(64, 32, on => {
-      const light = on.createRadialGradient(16, 16, 0, 16, 16, 15);
-      for (const [at, ink] of [[0, '#ffffff'], [0.28, '#e4ecff'], [0.42, 'rgba(127, 156, 255, .75)'],
-        [1, 'rgba(127, 156, 255, 0)']] as const) { light.addColorStop(at, ink); }
-      on.fillStyle = light;
-      on.fillRect(0, 0, 32, 32);
-      on.fillStyle = 'rgba(8, 8, 12, .4)';
-      on.beginPath();
-      on.ellipse(48, 16, 9, 5, 0, 0, 7);
       on.fill();
     });
   }
