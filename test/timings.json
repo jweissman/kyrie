@@ -3268,6 +3268,7 @@
     "test/hall-darts.test.ts": 300,
     "test/hall-self.test.ts": 1100,
     "test/hall-signature.test.ts": 1300,
-    "test/shots.test.ts": 1500
+    "test/shots.test.ts": 1500,
+    "test/shields-wear.test.ts": 3500
   }
 }

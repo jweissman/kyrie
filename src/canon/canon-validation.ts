@@ -12,7 +12,7 @@ import geology from '../../data/catalog/geology.json';
 import weather from '../../data/generation/tables/weather.json';
 import { Canon } from './canon'; import { ConditionValidation } from './condition-validation'; import { CastingLevel } from '../rules/casting-level'; import { GearWork } from '../rules/gear-work';
 import type { Modifiers, Species } from '../rules/catalog-schema';
-import { Amounts } from '../rules/amounts';
+import { Amounts } from '../rules/amounts'; import { Breaking } from '../rules/breaking';
 import { StatExpressions } from '../rules/stat-expressions';
 import { StatBlockCheck } from './stat-block-check'; import { CatalogFields } from './catalog-fields';
 import { Subschools } from './subschools'; import { CanonRuntime } from './canon-runtime';
@@ -312,7 +312,7 @@ export class CanonValidation {
         this.fail(where, `unknown attack tag ${t}`);
       }
       if (i.weapon && !/^\d+d\d+([+-]\d+)?$/.test(i.weapon.damage.replace(/\s/g, ''))) { this.fail(where, `damage ${i.weapon.damage} is not a die`); }
-      if (i.armor && !Number.isInteger(i.armor.ac)) { this.fail(where, 'armour needs an integer ac'); }
+      for (const said of Breaking.unfit(i)) { this.fail(where, said); }
       this.modifiers(where, i.modifiers);
     }
   }

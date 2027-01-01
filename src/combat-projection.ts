@@ -3,7 +3,7 @@ import { CreatureVariants } from './creature-variants';
 import type { ItemCatalog } from './item-catalog';
 import { PartyCapabilities } from './rules/party-capabilities';
 import { LevelDrain } from './rules/level-drain';
-import type { Creature } from './creature';
+import type { Creature, ItemInstance } from './creature';
 import { Shots } from './rules/shots';
 import { Roles } from './ports/roles';
 import type { BattleState, EncounterParticipant, Fighter, Team } from './model';
@@ -59,7 +59,7 @@ export class CombatProjection {
         conditions: structuredClone(fighter.statuses),
         // What it used up in the fight is gone from its pack; a wand used and not spent keeps the charges it has left.
         ...(original?.state.inventory ? { inventory: structuredClone(original.state.inventory
-          .flatMap(i => !fighter.spent?.includes(i.id) ? [i] : fighter.charges?.[i.id]
+          .flatMap(i => !fighter.spent?.includes(i.id) ? [CombatProjection.worn(fighter, i)] : fighter.charges?.[i.id]
             ? [{ ...i, charges: fighter.charges[i.id]! }] : [])) } : {}),
         ...original?.state.sockets ? { sockets: structuredClone(original.state.sockets) } : {},
         // Only learned skills persist. Equipment, class and background grants are projected again next fight.
@@ -67,6 +67,13 @@ export class CombatProjection {
         ...(original?.state.skills ? { skills: [...original.state.skills] } : {}),
         ...fighter.daily ? { daily: structuredClone(fighter.daily) } : {},
         ...companion ? { companion: { ...companion } } : {} } };
+  }
+  // A thing as the fight leaves it: its shield with the hit points it has left, where it has lost any, and off the arm
+  // where it is broken.
+  static worn(fighter: Fighter, item: ItemInstance): ItemInstance {
+    const bearing = (fighter.stowed ?? fighter.equipment).bearing;
+    if (bearing?.id !== item.id || bearing.hits === bearing.had) { return item; }
+    return { ...item, hits: bearing.hits, ...bearing.hits ? {} : { equipped: false } };
   }
   // Every creature as a fight told after it names them, each on its own side: the company's as fighters, and the rest
   // as what they were fought as. Each creature had been drawn as of the company, and a foe's hit points told as it fell

@@ -14,7 +14,7 @@ export interface PerkAt {
 export interface RuntimeItem {
   name: string; description: string; value?: number; mass?: number; carries?: number; category?: ItemKind['category'];
   slot?: string; capability?: string; ability?: string; use?: string; casterLevel?: number;
-  modifiers?: Modifiers; hooks?: Hooks; weapon?: WeaponStats; armorAc?: number; armor?: ItemKind['armor']; fuel?: string;
+  modifiers?: Modifiers; hooks?: Hooks; weapon?: WeaponStats; armorAc?: number; armor?: ItemKind['armor']; breaks?: ItemKind['breaks']; fuel?: string;
   // Eaten, not used (bread and cheese): food, by belongings.kyr's eat_item.
   food?: true;
   // A map of the country about whoever carries it (HexView).

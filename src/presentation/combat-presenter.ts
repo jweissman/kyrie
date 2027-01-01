@@ -275,6 +275,8 @@ export class CombatPresenter {
       case 'defend': return `${actor} guards.`;
       case 'intercept': return event.ward ? `${event.ward} protects ${actor}.` : event.turned ? `${actor} turns the spell back on ${target}.`
         : `${actor} steps in front of ${target}.`;
+      case 'wear': return event.left ? `The blow bites into ${target}'s ${event.detail.toLowerCase()}.`
+        : `${target}'s ${event.detail.toLowerCase()} breaks under the blow.`;
       case 'resist': return this.resisted(event, actor, target, dice);
       case 'windup': return `${actor} ${event.detail}${this.poised(event, target)}.`;
       case 'interrupt': return this.lost(event.detail.toLowerCase(), actor, event.by && this.called(state, event.by));

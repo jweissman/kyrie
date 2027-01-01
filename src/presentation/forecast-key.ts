@@ -38,7 +38,8 @@ export class ForecastKeys {
   private static kit(catalog: ItemCatalog, c: Creature): unknown[] {
     const stock = catalog.stock(c);
     return [c.id, c.raceId, c.classId, c.base, c.traits ?? null, c.state.learnedAbilities ?? [], c.state.ready ?? [],
-      (c.state.inventory ?? []).filter(i => i.equipped).map(i => [i.definition, i.charges ?? null, i.material ?? null]),
+      (c.state.inventory ?? []).filter(i => i.equipped).map(i => [i.definition, i.charges ?? null, i.material ?? null,
+        ...i.hits === undefined ? [] : [i.hits]]),
       Object.entries(stock).map(([use, ids]) => [use, ids.length]), ForecastKinds.borne(catalog, c),
       ForecastKinds.of(catalog, c, stock)];
   }

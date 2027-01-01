@@ -42,6 +42,8 @@ export interface ItemInstance {
   // What it is made of, where that is not its kind's own (a longsword of silver: data/catalog/materials.json): a weapon
   // of a material carries what the material passes (engine-pressure.md, section 3).
   material?: string;
+  // The hit points it has left, where it has lost any (Breaking); at none it is broken, and gives nothing.
+  hits?: number;
 }
 // raceId is what the creature is: an ancestry (a person, who has a class) or a species (which has none).
 export interface Creature {
