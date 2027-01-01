@@ -42,9 +42,9 @@ export class OutsideFight {
         : !held.some(s => s.id === e.status && s.remaining * 2 > OutsideFight.turns(e.duration)))));
   }
   private static turns(duration: Duration): number { return Lasting.at(duration, Lasting.nominal); }
-  // What an ability lays, and for how many turns: that of which half must be spent before it helps again (see helps).
-  static lays(a: ArenaAbility): { status: string; turns: number }[] {
-    return a.effects.flatMap(e => e.kind === 'apply' ? [{ status: e.status, turns: this.turns(e.duration) }] : []);
+  // How many turns an ability lays a condition for: half of them must be spent before it helps again (see helps).
+  static lays(a: ArenaAbility, status: string): number[] {
+    return a.effects.flatMap(e => e.kind === 'apply' && e.status === status ? [this.turns(e.duration)] : []);
   }
   // A wand's spell must leave something behind. An encounter-only ward vanishes as the field act ends.
   static relief(item?: ArenaAbility): ArenaAbility | undefined {

@@ -9,27 +9,25 @@ import { Relief } from './creature-sources/relief';
 // condition run out is gone from the record, and that is a change. test/small/counted-down holds every source to it.
 export class CountedDown {
   static alone(was: Creature, is: Creature, declared: Declared, catalog: ItemCatalog): boolean {
-    if (was.id !== is.id || was.state.conditions.length !== is.state.conditions.length) { return false; }
-    const halves = this.halves(declared, catalog);
-    return this.uncounted(was, halves) === this.uncounted(is, halves);
+    return was.state.conditions.length === is.state.conditions.length && this.uncounted(was) === this.uncounted(is)
+      && !this.halved(was, is).some(([id, before, now]) => this.lasting(id, declared, catalog)
+        .some(turns => before * 2 > turns !== now * 2 > turns));
   }
-  private static uncounted({ state, ...record }: Creature, halves: ReadonlyMap<string, readonly number[]>): string {
+  private static uncounted({ state, ...record }: Creature): string {
     const { conditions, spellHistory, ...rest } = state;
-    const held = conditions.map(c => c.clock !== 'world-time' ? c : { ...c, remaining: Math.sign(c.remaining),
-      unspent: (halves.get(c.id) ?? []).filter(turns => c.remaining * 2 > turns).length });
+    const held = conditions.map(c => c.clock === 'world-time' ? { ...c, remaining: Math.sign(c.remaining) } : c);
     return JSON.stringify([record, rest, held, Object.keys(spellHistory ?? {})]);
   }
-  // How long each condition lasts as anything the world declares lays it: a spell of the field's, or a thing used up.
-  // Found once for what a module declares.
-  private static readonly lasting = new WeakMap<Declared, ReadonlyMap<string, readonly number[]>>();
-  private static halves(declared: Declared, catalog: ItemCatalog): ReadonlyMap<string, readonly number[]> {
-    const kept = this.lasting.get(declared);
-    if (kept) { return kept; }
-    const found = new Map<string, number[]>();
-    for (const a of [...declared.field, ...declared.kinds.flatMap(k => Relief.of(catalog, k.id) ?? [])]) {
-      for (const { status, turns } of OutsideFight.lays(a)) { found.set(status, [...found.get(status) ?? [], turns]); }
-    }
-    this.lasting.set(declared, found);
-    return found;
+  // Each condition whose time has run, with what was left of it and what is: the same conditions, in their order.
+  private static halved(was: Creature, is: Creature): [string, number, number][] {
+    return is.state.conditions.flatMap((c, i) => {
+      const before = was.state.conditions[i]!.remaining;
+      return c.remaining === before ? [] : [[c.id, before, c.remaining] as [string, number, number]];
+    });
+  }
+  // How long a condition lasts as anything the world declares lays it: a spell of the field's, or a thing used up.
+  private static lasting(status: string, declared: Declared, catalog: ItemCatalog): number[] {
+    return [...declared.field, ...declared.kinds.flatMap(k => Relief.of(catalog, k.id) ?? [])]
+      .flatMap(a => OutsideFight.lays(a, status));
   }
 }

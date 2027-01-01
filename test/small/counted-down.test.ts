@@ -24,9 +24,10 @@ const lay = (t: Tiny, conditions: ConditionInstance[], spellHistory?: Record<str
   } finally { lease.release(); }
 };
 const world = (remaining: number, id: string): ConditionInstance => ({ id, remaining, clock: 'world-time' });
-// What the field's abilities lay that world declares, each once, with the turns of its half.
-const laid = (t: Tiny) => [...new Map(CreatureDeclared.of(t.world.module).field.flatMap(a => OutsideFight.lays(a))
-  .filter(l => l.turns > 3).map(l => [l.status, l.turns]))];
+// What the field's abilities lay that world declares, each once, with the turns of one that lays it.
+const laid = (t: Tiny) => [...new Map(CreatureDeclared.of(t.world.module).field.flatMap(a => a.effects
+  .flatMap(e => e.kind === 'apply' ? OutsideFight.lays(a, e.status).map(turns => [e.status, turns] as const) : []))
+  .filter(([, turns]) => turns > 3))];
 
 describe('a condition that only runs down', () => {
   afterEach(() => { QuietWatches.afresh = false; });
