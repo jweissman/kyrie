@@ -1,4 +1,4 @@
-import type { PropPatterns } from 'kyr-cartographer';
+import type { PlaceBook, PropPatterns } from 'kyr-cartographer';
 import { ArenaSheets } from './arena-sheets';
 import type { Arena, Laid } from './arena-types';
 import { BridgeWard } from '../city/bridge-ward';
@@ -22,7 +22,9 @@ export class Arenas {
   // And the places between, or over or under another, which are not such.
   static readonly others: readonly string[] = [UnderTheHall.kind, OverTheGate.kind, KingsRoad.kind,
     ...GatehouseFloors.kinds, ...BridgeWard.kinds, ...CanalAndCastle.kinds];
-  constructor(private readonly props: PropPatterns) {}
+  private wards: CanalAndCastle | undefined;
+  // city: what one is made of, for the wards that are made by rule.
+  constructor(private readonly props: PropPatterns, private readonly city: PlaceBook) {}
   of(kind: string, key: string): Arena {
     const one = Object.hasOwn(Arenas.by, kind) ? Arenas.by[kind] : undefined;
     if (!one) { throw new Error(`There is no arena called ${kind}: there are ${Arenas.kinds.join(', ')}`); }
@@ -34,7 +36,9 @@ export class Arenas {
     if (kind === OverTheGate.kind) { return OverTheGate.laid(key, this.props); }
     if (GatehouseFloors.kinds.includes(kind)) { return GatehouseFloors.laid(key, kind); }
     if (BridgeWard.kinds.includes(kind)) { return BridgeWard.laid(key, kind); }
-    if (CanalAndCastle.kinds.includes(kind)) { return CanalAndCastle.laid(key, kind); }
+    if (CanalAndCastle.kinds.includes(kind)) {
+      return (this.wards ??= new CanalAndCastle(this.city)).laid(key, kind);
+    }
     if (kind === KingsRoad.kind) { return ArenaSheets.laid(KingsRoad.of(key)); }
     return deep ? UnderTheHall.laid(key, deep) : ArenaSheets.laid(this.of(kind, key));
   }

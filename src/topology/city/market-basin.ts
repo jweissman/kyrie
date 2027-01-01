@@ -7,6 +7,10 @@ import type { WardSite } from './ward-site';
 // basin's far side on three arches. South of it all is low.
 export class MarketBasin {
   static readonly principle = 'a market on three floors, stepped down to a basin';
+  static suits({ cell: { water, levels, use } }: WardSite): number {
+    return !water?.narrow || water.sides.includes(3) || levels.length < 4 ? 0
+      : ['market', 'quays'].includes(use) ? 2 : 1;
+  }
   static lay(site: WardSite): void {
     this.water(site); this.street(site); this.floors(site); this.behind(site); this.south(site);
   }

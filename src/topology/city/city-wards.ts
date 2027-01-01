@@ -1,8 +1,5 @@
-import { Chance, PlacePlanner, StructurePlan, type Place, type PlaceBook, type PlanLeaving, type Point, type Side,
+import { Chance, PlacePlanner, type Place, type PlaceBook, type Point, type Side,
   type Structure } from 'kyr-cartographer';
-import places from '../../../data/generation/places.json';
-import { ArenaDraft } from '../arenas/arena-draft';
-import type { Laid, Spawn } from '../arenas/arena-types';
 import { Ideas } from './ideas';
 import { Ward } from './ward';
 import { WardSite, type SiteEdge } from './ward-site';
@@ -14,25 +11,24 @@ export class CityWards {
   readonly forgotten: string[] = [];
   private readonly cells: ReadonlyMap<string, Place['cells'][number]>;
   constructor(private readonly place: Place) { this.cells = new Map(place.cells.map(c => [c.id, c])); }
-  static city(key: string): CityWards {
-    return new CityWards(new PlacePlanner((places as unknown as { city: PlaceBook }).city).plan(key, 'city'));
+  static city(book: PlaceBook, key: string): CityWards {
+    return new CityWards(new PlacePlanner(book).plan(key, 'city'));
   }
   // So many cells across and down, from one of them.
   record(id: string, [x, y]: Point, [across, down]: Point): Structure {
-    const { wide } = WardSite, ward = new Ward([across * wide, down * wide]), ideas: string[] = [];
-    for (let j = 0; j < down; j++) {
-      for (let i = 0; i < across; i++) {
-        const cell = this.cells.get(`cell ${x + i} ${y + j}`)!, { key } = this.place;
-        const near = (side: Side): boolean => {
-          const [dx, dy] = CityWards.toward[side], [u, v] = [i + dx, j + dy];
-          return u >= 0 && v >= 0 && u < across && v < down;
-        };
-        const edges = ([0, 1, 2, 3] as const).map(side => this.edge(cell.id, side, near(side)));
-        const site = new WardSite(ward, cell, edges, [i * wide, j * wide], new Chance(`${key} ${cell.id}`));
-        const idea = Ideas.of(site);
-        idea.lay(site); site.done(); ideas.push(idea.principle);
-        this.forgotten.push(...site.forgotten().map(r => `${cell.id}: ${r.join(' ')}`));
-      }
+    const { wide } = WardSite, ward = new Ward([across * wide, down * wide]), ideas: string[] = [],
+      { key } = this.place;
+    for (let n = 0; n < across * down; n++) {
+      const [i, j] = [n % across, Math.floor(n / across)], cell = this.cells.get(`cell ${x + i} ${y + j}`)!;
+      const edges = ([0, 1, 2, 3] as const).map(side => {
+        const [u, v] = [i + CityWards.toward[side][0], j + CityWards.toward[side][1]];
+        return this.edge(cell.id, side, u >= 0 && v >= 0 && u < across && v < down);
+      });
+      const site = new WardSite(ward, { cell, edges, corner: [i * wide, j * wide],
+        chance: new Chance(`${key} ${cell.id}`) });
+      const idea = Ideas.of(site);
+      idea.lay(site); site.done(); ideas.push(idea.principle);
+      for (const r of site.forgotten()) { this.forgotten.push(`${cell.id}: ${r.join(' ')}`); }
     }
     return ward.record({ id, principle: ideas.join('; '), land: 'under', theme: 'dusk' });
   }
