@@ -7,7 +7,7 @@ import type { Body, FoeKind, Place, Receipt } from './hall-types';
 
 // What whoever plays leans on, as the crowd sees it.
 type Leans = 'fire' | 'guard' | 'many' | 'runs' | 'stands';
-type Answer = { kind: FoeKind; about: boolean };
+interface Answer { kind: FoeKind; about: boolean }
 
 // Past the books' last level the crowd answers how whoever plays fights (DR-737): more and more come of the one kind
 // that is hard for it. Whoever does one thing alone has soon nobody but those about them; whoever changes has them gone
@@ -18,8 +18,8 @@ export class HallAnswers {
   private static readonly hard: Readonly<Record<Leans, FoeKind>> = { fire: 'archer', guard: 'ogre', many: 'wolf',
     runs: 'wolf', stands: 'gnoll' };
   // How many seconds from one band to the next, from which share of all they do a thing is leant on, and for about how
-  // many seconds what was done is thought of; how many are in a band at first, and for how many levels one more; and the
-  // most of a kind there are at once.
+  // many seconds what was done is thought of; how many are in a band at first, and for how many levels one more; and
+  // the most of a kind there are at once.
   private static readonly every = 7 * HallClock.ticks;
   private static readonly lately = 1 - 1 / (20 * HallClock.ticks);
   private static readonly bands: Readonly<Partial<Record<FoeKind, { band: number; each: number; most: number }>>> = {
@@ -54,9 +54,9 @@ export class HallAnswers {
   }
   // What they lean on most now: each as a share of what there was to do so with.
   get leans(): Leans {
-    const { harm, fire, blows, turned, went, ticks, many } = this.did, part = (a: number, b: number): number => b ? a / b : 0;
-    const all: readonly [Leans, number][] = [['fire', part(fire, harm)], ['guard', part(turned, blows)],
-      ['many', part(many, ticks) * 0.6], ['runs', part(went, ticks) * 0.55], ['stands', part(ticks - went, ticks) * 0.5]];
+    const { harm, fire, blows, turned, went, ticks, many } = this.did, all: readonly [Leans, number][] = [
+      ['fire', fire / (harm || 1)], ['guard', turned / (blows || 1)], ['many', many / (ticks || 1) * 0.6],
+      ['runs', went / (ticks || 1) * 0.55], ['stands', (ticks - went) / (ticks || 1) * 0.5]];
     return all.reduce((a, b) => b[1] > a[1] ? b : a)[0];
   }
   // Who comes for it in this tick, from all sides.

@@ -1,8 +1,8 @@
 import type { Signature, Slot } from './hall-types';
 
 // What whoever plays lets go by their own hand (OR-14293): it fills as foes fall and as gold comes in, and never by
-// waiting; one is held when it is full, and not two. Then it is every missile at once, all round, each through whatever
-// it meets, and the crowd thrown back.
+// waiting; one is held when it is full, and not two, but by whoever has mastered it. Then it is every missile at once,
+// all round, each through whatever it meets, and the crowd thrown back.
 export class HallSignature {
   // How many go off, over how much of a turn, how far, through how many more than the first, and how many squares it
   // throws back whoever it meets (DR-710: the names of a shot's own values). So wide, no two leave anybody between them
@@ -14,13 +14,19 @@ export class HallSignature {
   private static readonly first = 45;
   private static readonly more = 32;
   private got = 0;
+  // How many can be held at once (Masteries).
+  holds = 1;
   static of(slot: Slot): Signature { return { ...slot, ...this.is }; }
   static needs(level: number): number { return this.first + this.more * (level - 1); }
-  fills(by: number, level: number): void { this.got = Math.min(HallSignature.needs(level), this.got + by); }
-  // How full it is, from 0 to 1; a level has it fill more slowly, and takes nothing from one that is held.
-  part(level: number): number { return Math.min(1, this.got / HallSignature.needs(level)); }
-  spends(): void { this.got = 0; }
+  fills(by: number, level: number): void {
+    this.got = Math.min(HallSignature.needs(level) * this.holds, this.got + by);
+  }
+  // How full it is, from 0 to 1, and to 2 where two can be held; a level has it fill more slowly, and takes nothing
+  // from one that is held.
+  part(level: number): number { return Math.min(this.holds, this.got / HallSignature.needs(level)); }
+  spends(level: number): void { this.got = Math.max(0, this.got - HallSignature.needs(level)); }
   rises(level: number): void {
-    if (this.got >= HallSignature.needs(level - 1)) { this.got = HallSignature.needs(level); }
+    const held = Math.floor(this.got / HallSignature.needs(level - 1));
+    this.got = Math.max(this.got, held * HallSignature.needs(level));
   }
 }

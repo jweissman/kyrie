@@ -17,8 +17,17 @@ test('it fills by what falls and what is gathered, is held when it is full, and 
   expect(sign.part(1)).toBe(1);
   sign.rises(2);
   expect(sign.part(2)).toBe(1);
-  sign.spends();
+  sign.spends(2);
   expect(sign.part(2)).toBe(0);
+});
+test('whoever has mastered it holds two, and has one left when the first is let go', () => {
+  const sign = new HallSignature(), needs = HallSignature.needs(21);
+  sign.holds = 2;
+  sign.fills(needs * 5, 21);
+  sign.rises(22);
+  expect(sign.part(22)).toBe(2);
+  sign.spends(22);
+  expect(sign.part(22)).toBe(1);
 });
 test('nothing fills it while nobody falls, and it does not go off before it is full', () => {
   const run = new HallRun('one', ground, HallRoom), all: Receipt[] = [];

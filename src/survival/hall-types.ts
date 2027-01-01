@@ -1,5 +1,6 @@
 import type { CombatEvent, Fighter } from '../model';
 import type { Cast, CharmName, SlotName, Step } from '../rules/charms';
+import type { MasteryName } from '../rules/masteries';
 
 // A place on the floor of a hall, in squares across and down.
 export type Place = readonly [x: number, y: number];
@@ -48,8 +49,8 @@ export interface Likeness { id: string; as: 'likeness' | 'double'; at: Place }
 // A spell that stands in a slot (HallSlots), by its name in the rules; the missile stands in the first.
 export type SpellId = 'magic_missile' | 'burning_hands' | 'force_shield' | 'flaming_sphere' | 'web' | 'fireball';
 // What a level is a choice of: one of these spells; or, of a charm, which of these slots it goes to: on the spell that
-// stands there, for good, or alone where none does.
-export interface Offered { spells: readonly SpellId[]; charm?: CharmName;
+// stands there, for good, or alone where none does; or, past the books' last level, one of these masteries.
+export interface Offered { spells: readonly SpellId[]; charm?: CharmName; masteries?: readonly MasteryName[];
   slots?: readonly { slot: SlotName; spell?: SpellId }[] }
 // What came of a thing that was picked up: it was put on, set in the socket of a spell, drunk, or kept in the pack.
 export type Use = 'worn' | 'set' | 'drunk' | 'kept';
@@ -73,7 +74,8 @@ export interface Bolt { id: number; ability: string; to?: string; toward?: Place
 // turned: a pane of force has taken a blow from a place; way: where it stands, as an angle; covers: how far to either
 // side of that; until: the tick at which it is gone. returns: the blow goes back to whoever struck it, and falls on
 // them. cracks: a pane is broken by a blow too heavy for it, which it has taken. gives: as it goes, all that it took
-// goes out at once, all round and so far, so many blows of them. steps, joins: a likeness steps out of whoever plays
+// goes out at once, all round and so far, so many blows of them. masters: a mastery, and what it gives a choice of at
+// once. steps, joins: a likeness steps out of whoever plays
 // as an image of theirs is struck, and comes home as one. shared: a blow has told on another too, who is not whoever
 // plays. lies, finds: a thing of the catalogue (of) is left, and what it is worth in gold; and is picked up. ebbs: the
 // flames that were to be held for so long are let go now. crouches: a rat is about to spring, or to bite. catches,
@@ -131,6 +133,7 @@ export type Happening =
   | { kind: 'comes'; spark: number; to?: string }
   | { kind: 'level'; level: number; offers?: Offered }
   | { kind: 'learns'; spell: SpellId }
+  | { kind: 'masters'; mastery: MasteryName; offers?: Offered }
   | { kind: 'charmed'; charm: CharmName; slot: SlotName; spell?: SpellId }
   | { kind: 'lies'; thing: number; of: string; name: string; value: number; at: Place }
   | { kind: 'finds'; thing: number; of: string; name: string; use: Use }
