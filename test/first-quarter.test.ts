@@ -17,18 +17,20 @@ describe('the first quarter hour, by the gold', () => {
     expect(places).toContain('the undercroft');
     expect(places).toContain('the sealed vault');
     // The rats and their buck fought, and the rats come up into the drain behind them (OR-413). The vault's keeper is
-    // beyond one alone and is not led into (OR-412): the page says who at the landing would go with her, and the gold
-    // goes up to him, and he comes along (OR-11544, 25 December). It had only named him, and the walk went on by the
+    // beyond one alone and is not led into (OR-412), and is heard from the undercroft since 1 January (OR-14238): the
+    // page says so there, and leads to all who would go, by one way (OR-14273): paid at the salt-house, she takes on
+    // the two there for hire, and then the one at the landing. It had only named him, and the walk went on by the
     // charnel passage to the ossuary, and talked round the man with the black candle; that he is asked who he is once,
-    // and not again, is test/small/no-question-again's. The nearest who would go are asked first (OR-12901): paid at
-    // the salt-house, she takes on the two there for hire, and then him.
+    // and not again, is test/small/no-question-again's. The nearest who would go are asked first (OR-12901).
     expect(q.fights).toBeGreaterThanOrEqual(2);
     const commands = q.steps.map(x => x.command);
-    expect(commands.indexOf('recruit(region__s1_u_hand)')).toBeGreaterThan(places.indexOf('the sealed vault'));
+    const hired = commands.indexOf('recruit(region__s1_u_hand)');
+    expect(hired).toBeGreaterThan(commands.indexOf('region__s1_u_rats_job_paid'));
+    expect(places.indexOf('the sealed vault')).toBeGreaterThan(hired);
+    expect(commands.filter(x => x === 'travel:region__s1_u_undercroft')).toHaveLength(1);
     // Back down by one walk (29 December, OR-13449), the four of them come to him within these steps, where the walk
     // had ended on the way: a hard fight, says the page, that they would likely win.
     expect(commands.filter(x => /^attack\(region__s1_u_(raiser|dead)/.test(x))).toEqual([]);
-    expect(commands.indexOf('attack(region__s1_u_keeper)'))
-      .toBeGreaterThan(commands.indexOf('recruit(region__s1_u_hand)'));
+    expect(commands.indexOf('attack(region__s1_u_keeper)')).toBeGreaterThan(hired);
   }, 300000);
 });

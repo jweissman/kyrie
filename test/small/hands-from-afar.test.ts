@@ -78,4 +78,21 @@ describe('more hands wanted before a fight that whoever plays may well fall in',
     const read = (within: readonly string[]) => [at(within).said({ choice: 'x', exit: 'exit:toll' }), at(within).behind()?.said];
     expect([read(['hall', 'counting', 'strong']), read([])]).toEqual([[wants, wants], [undefined, undefined]]);
   });
+  // Under a town, in no site: let go on to at each who joined, the vault's stair was gone down to and up from again for
+  // the next, who stood at the same counter (OR-14273; test/first-quarter walks it).
+  it('are wanted still of a fight under a town, heard past the next way, until it is one to go into', async () => {
+    const held = async (band: string) => {
+      const t = await Tiny.start(`Place holm "Holm" is settlement. Place green "the green" is room within holm outdoors.
+  Place croft "the undercroft" is room within holm underground. Place vault "the vault" is room within holm underground.
+  Passage steps "the steps" is stair between green and croft. Passage stair "the stair" is stair between croft and vault.
+  Person band "the band" at vault { Role "a band". Species ${band}. Temperament territorial. Lair vault. }
+  Initially Assert drawable(band).
+${DeepSounds.beside({ id: 'band', room: 'vault', temperament: 'territorial' }, ['croft']).join('\n')}
+  Company party "You" of 2 at green. Goal false.`, { horizon: ['conflict', 'inhabitants', 'probing', 'services'],
+        party: party as never });
+      await t.perform('go(t__steps,t__croft)');
+      return AimAside.held(t.campaign, { aim: 'find', source: 'toward', next: ['t__vault'] } as never, 't__croft');
+    };
+    expect([await held('bear. Numbers 3'), await held('rat. Numbers 1')]).toEqual(['t__vault', undefined]);
+  });
 });
