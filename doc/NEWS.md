@@ -481,6 +481,8 @@ All of it, batch by batch, is in [the news of r5](architecture/mission-22/beta/n
 - **A dry lantern is said to be dry** (OR-14229), and oil or a light is sent for only to a shop that the company knows. **A guard that has been fed no
   longer refuses the way** (OR-14230). **A list emptied by the last thing done closes, and whoever has just spoken can be answered from any page**
   (OR-14231). The blind plays of this morning had stopped on the first and the last of these.
+- **The survival game is played in the hall of the great tree** (OR-14058): its pillars, its tree and its water stand in the way of the mage and the
+  rats alike, and the rats come by its gates and its stairs.
 
 ## Next to land
 
