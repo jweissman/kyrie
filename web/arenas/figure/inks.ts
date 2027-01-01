@@ -26,7 +26,9 @@ export class Looks {
     stone: [150, 168, 196] };
   static row({ inks, face = {} }: Look): number[] {
     const out = new Array<number>(this.wide * 4).fill(0);
-    for (const [name, n] of Object.entries(Ink)) { out.splice(n * 4, 4, ...inks[name as keyof Inks], 255); }
+    for (const [name, n] of Object.entries(Ink)) {
+      for (const [i, v] of [...inks[name as keyof Inks], 255].entries()) { out[n * 4 + i] = v; }
+    }
     for (const [name, n] of Object.entries(Trait)) {
       out[this.colours * 4 + n] = Math.round(128 + 127 * (face[name as keyof Face] ?? 0));
     }
