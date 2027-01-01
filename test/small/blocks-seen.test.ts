@@ -27,3 +27,14 @@ test('what is known of a light that lies still is kept, however many others come
   for (let i = 0; i < 1500; i++) { light.round(one(`goes/${i}`, 4 + i % 40 / 10)); light.round(still); }
   expect(light.round(still)).toBe(first);
 });
+
+test('a light is stopped by the trunk of a tree, and goes over its roots (DR-733)', () => {
+  // A star of eight roots, each ten squares long, round a trunk of three.
+  const outline = Array.from({ length: 256 }, (_, i) => {
+    const way = i / 128 * Math.PI, far = i % 32 < 16 ? 10 : 3;
+    return [Math.cos(way) * far, Math.sin(way) * far] as const;
+  });
+  const tree = Blocks.of([{ kind: 'greattree', at: [-10, -10, 20, 20], outline, high: 4 }]);
+  expect(tree.clear([-9, -6], [-6, -9])).toBe(true);
+  expect(tree.clear([-9, 0], [9, 0.1])).toBe(false);
+});

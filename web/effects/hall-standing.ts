@@ -52,7 +52,8 @@ export class HallStanding {
     this.pools(frame, hall, people, by);
     clock.at('mist');
     if (by.mist) { this.misted(hall, by.mist); }
-    by.floor.hides(hall);
+    // Where the floor is opened about somebody, roots lie lower than any body or spell, and hide none (DR-733).
+    if (!frame.opens) { by.floor.hides(hall); }
     clock.at('marks');
     marks.rings(frame.rings.filter(r => !r.through), view, { points, deep: deeps.marks });
     if (frame.swing) { marks.swept(frame.swing, view, { round: ArenaBlows, deep: deeps.marks }); }
@@ -64,6 +65,7 @@ export class HallStanding {
     clock.at('marks');
     gl.depthFunc(gl.GREATER);
     marks.rings(through, view, { points, hidden: true, deep });
+    if (frame.opens) { by.things.through(people.filter(p => frame.who.some(w => w.id === p.one.id)), hall); }
     gl.depthFunc(gl.LEQUAL);
   }
   private pools(frame: Frame, hall: Hall, people: readonly Placed[], { pools, things, has }: With): void {

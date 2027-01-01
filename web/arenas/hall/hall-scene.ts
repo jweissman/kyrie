@@ -38,6 +38,8 @@ export class HallScene {
   floor?: HallFloor;
   // It is late in the hall, so that whatever gives light is seen (Frame.dusk).
   private static readonly dusk = 0.85;
+  // How far about whoever plays the crown is open and the roots are pale, in squares.
+  private static readonly open = 7;
   private last = 0;
   private readonly look: Look;
   private readonly glows = new HallGlows();
@@ -71,7 +73,7 @@ export class HallScene {
     const bearing = { ...how, look, ...arm && { casts: { aim, up: arm } } };
     return [{ id: 'walker', at: walk.at, put: this.put(walk.at, points), unit, tall: ArenaFigure.tall,
       wide: ArenaFigure.wide, draw: ArenaFigure.as.bind(ArenaFigure, bearing), body: { of: 'mage', ...how, cast },
-      pale: 0.6 * this.play.feel.part('hurt') }];
+      pale: 0.6 * this.play.feel.part('hurt'), seen: 0.75 }];
   }
   private sparks({ size: [wide, tall], lit: glows, still }: Page): Thing[] {
     const { size: [w, h], unit, foot } = HallPictures.spark, { lens, play: { sparks: { all } } } = this;
@@ -175,7 +177,7 @@ export class HallScene {
     if (ready >= 1 && !lit) { things.unshift(this.glows.held(walk.at)); }
     for (const lost of this.hurts()) { things.push(lost); }
     return { view: lens, points, seconds, still, spared, size, who, canvas, ...lights && { dusk: HallScene.dusk },
-      arena: play.room.arena,
+      arena: play.room.arena, opens: { at, reach: HallScene.open },
       tiles: [...floor.tiles, ...this.fires.tiles(play.spells, at), ...this.stones.tiles(rats)],
       over: [...floor.over, ...HallUnder.lines(rats, this.floor, made, [lens.square([0, 0]), lens.square(size)]),
         ...this.stones.over(rats, at => this.floor?.hides?.(at) ?? false)],

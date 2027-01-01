@@ -9,7 +9,7 @@ export class HallPale {
   // How much lighter than the dusk one is drawn, the staff's light being on it: most who are near, and everybody a
   // little; a rat more than the rest, being small and grey; and more and more as it gathers itself to bite, so that it
   // is seen before it does (OR-14332).
-  private static readonly lit = { near: [0.38, 3], far: [0.18, 11], rest: 0.5, gathers: 0.34 } as const;
+  private static readonly lit = { near: [0.38, 3], far: [0.18, 11], rest: 0.85, gathers: 0.34 } as const;
   static of(rat: Rat, [x, y]: Point): number {
     if (rat.dead !== undefined) { return 0; }
     const { near: [most, from], far: [least, to], rest, gathers } = HallPale.lit, [ax, ay] = HallRats.seen(rat);

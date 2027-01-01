@@ -2,13 +2,15 @@ import type { Tile } from '../arenas/arena-painter';
 import type { Block, Blocks } from './blocks';
 import type { Point, View } from './effect-types';
 import { GlCard, type Kept } from './gl-card';
-import { picture, shine, standing } from './hall-shader';
+import { opened, picture, shine, standing } from './hall-shader';
 import { Quads } from './quads';
 import { Slabs, type Slab } from './slabs';
 import { Triangles } from './triangles';
 
 // What the floor is seen by: the view, the light that lies on it, and how much there is of the sky's.
-interface Seen { view: View; field: WebGLTexture; sky: readonly number[] }
+interface Seen { view: View; field: WebGLTexture; sky: readonly number[];
+  // About whom it is open, so far on the floor (Frame.opens).
+  opens?: { at: Point; reach: number } }
 
 // The floor of an arena by its tiles, and the light upon it (OR-14180). What stands on it is in the same tiles, and is
 // no floor: its top is over the flames and has none of their light, and its near side has what falls on the floor
@@ -46,18 +48,22 @@ export class HallFloor {
       }));
   }
   // lit: how much of the fires' light each has here; where it is not said, the floor is lit afterwards.
-  tiles(all: readonly Tile[], { view, field, sky }: Seen, lit?: number): void {
+  tiles(all: readonly Tile[], { view, field, sky, opens }: Seen, lit?: number): void {
     const { card, told, quads } = this, { x, y, scale, wide, tall } = view;
     told[1] = lit === undefined ? 0 : 1; told[2] = lit ?? 0;
     told[12] = 1 / wide; told[13] = 1 / tall; told[14] = 1;
+    const open = opens && this.open(opens, view, lit === undefined ? -0.55 : 0.85);
     for (const { key, at: [l, t, w, h], part } of all) {
       const [left, over] = [x + l * scale, y + t * scale], [right, under] = [left + w * scale, over + h * scale];
       if (right < 0 || under < 0 || left > wide || over > tall) { continue; }
       told[0] = part;
       quads.add([left, over, right, under], HallFloor.all, told);
-      card.use(picture, { sky }, { shown: this.shown(key), field });
+      card.use(open ? opened : picture, { sky, ...open && { open } }, { shown: this.shown(key), field });
       quads.sent();
     }
+  }
+  private open({ at, reach }: NonNullable<Seen['opens']>, { x, y, scale }: View, how: number): number[] {
+    return [x + at[0] * scale, this.card.canvas.height - (y + (at[1] - 0.5) * scale), reach * scale, how];
   }
   private static readonly all = [0, 0, 1, 1] as const;
   private readonly shown: (key: string) => WebGLTexture;
