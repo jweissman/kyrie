@@ -41,6 +41,8 @@ export class Raised {
   private readonly lit: Row;
   private readonly wallLit: Row;
   private readonly beam: Rgb = [0, 0, 0];
+  // Whether what is past its edges is no part of it (PlanShapes).
+  private readonly aloft: boolean;
   // The place on the floor in hand, in squares.
   private readonly spot: [number, number] = [0, 0];
   // The highest row of each column that is solid all the way down. A suspended part occupies only the
@@ -65,6 +67,7 @@ export class Raised {
     const { sheet: { wide, tall, unit, wall }, lamps, wallLamps, small } = of, by = unit / 4;
     const [a, b, c, d, e] = [lamps, here, wallLamps, of.beside(here), small.blurred(12.8)]
       .map(field => new Coarse(field, by, wide));
+    this.aloft = of.plan.shapes?.aloft ?? false;
     this.light = { lamps: a!, here: b!, wallLamps: c!, wallHere: d!, close: e! };
     this.moon = of.moon.map(({ field, colour }) => ({ light: new Coarse(field, by, wide), colour }));
     this.rooms = new RoomRow(of.sheet);
@@ -228,7 +231,7 @@ export class Raised {
     if (land?.whole && open < 1) { this.about(s, x, open, land); return; }
     const { glass } = this.of, lying = glass && glass.mask[x]! > 0.5 ? glass.pool : undefined;
     const far = walls.far.at[s]! / unit, soft = shade.soft.at[s]!;
-    const fall = open >= 1 ? 1 : Math.max(Raised.falls(1 - far / 2.6),
+    const fall = open >= 1 ? 1 : this.aloft ? 0 : Math.max(Raised.falls(1 - far / 2.6),
       Math.min(1, close * 3.2) * 0.34 * Math.max(0, 1 - far / Walls.seen));
     const deep = fall * (0.8 + 0.2 * (rows.mid[x]! + rows.great[x]!)) * (1 - open), all = Math.min(1, open + deep);
     const dim = 0.5 - 0.31 * outside.cast.row[x]!, seen = land ? land.solid[s]! * (1 - open) : 0;
@@ -277,7 +280,8 @@ export class Raised {
     const tone = (land?.whole ? 1.06 - 0.3 * down : 1.06 - 0.8 * down ** 1.3) * (lip ? 1.25 : 1) * (0.86
       + 0.28 * rows.fine[x]!)
       * (cave ? 0.85 + 0.3 * rows.mid[x]! : this.brick(x, below + course * 8, course, 0.72));
-    const without = land?.whole ? Raised.open : Raised.without, shut = 1 - 0.42 * (this.of.glass?.mask[x] ?? 0);
+    const without = land?.whole || this.aloft ? Raised.open : Raised.without;
+    const shut = 1 - 0.42 * (this.of.glass?.mask[x] ?? 0);
     for (let i = 0; i < 3; i++) { rgba[q + i] = face[i]! * tone * without[i]! * shut; }
     rgba[q + 3] = Raised.outer;
   }

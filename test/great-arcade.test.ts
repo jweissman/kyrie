@@ -22,6 +22,15 @@ describe('the long arcade', () => {
     }
     expect(comes?.map(c => c.wakes)).toEqual(['cleric']);
   });
+  it('has a walk over its gate from tower to tower, with a wall about it that stops a step and lets a bolt over', () => {
+    const { plan: over, spawns } = ArenaBook.all.laid('over-the-gate', 'one'), grid = PlanStops.of(over), { fine } = grid;
+    const at = ([x, y]: Point): number => Math.floor(y * fine) * grid.wide + Math.floor(x * fine);
+    const [west, east] = spawns.map(s => s.at) as [Point, Point], reach = new Reach(grid, 1);
+    expect(reach.from(west)[reach.point(east)]).toBeGreaterThan(0);
+    // The low wall on either side of the walk's middle; and it lies over the road that is gone along under it.
+    for (const down of [84, 89]) { expect([grid.step[at(road(down))], grid.bolt[at(road(down))]]).toEqual([1, 0]); }
+    expect([over, plan].map(p => PlanStops.of(p).step[at(road(86.5))])).toEqual([0, 0]);
+  });
   it('has five arches and more on either side of its forecourt, and a pier of each stops a step and a bolt', () => {
     const grid = PlanStops.of(plan), { fine, wide } = grid;
     const at = (grid_: Uint8Array, [x, y]: Point): number => grid_[Math.floor(y * fine) * wide + Math.floor(x * fine)]!;

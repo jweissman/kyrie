@@ -65,15 +65,21 @@ export class ArenaView {
     lens.points = page.points;
     lens.sharpest = Math.floor(units.at(-1)! * ArenaView.enlarged) / page.points;
   }
-  // once: at once and from as near as they were, with no drawing in from the whole of it, for one who came by a way.
-  async show(play: ArenaPlay, once = false): Promise<void> {
-    const { arena } = play, near = this.lens.scale;
-    await this.inTurn(async () => this.set(play));
+  // by: of one who comes by a way, what is done once all of it is ready and before any of it is seen, the last place
+  // going on till then. It is then seen at once and from as near as they were, and not drawn in from the whole of it.
+  async show(play: ArenaPlay, by?: () => Promise<void>): Promise<void> {
+    const { arena } = play;
+    await this.inTurn(async () => {
+      const next = await this.made(play, this.painters.now);
+      await by?.();
+      this.put(next);
+    });
+    const near = this.lens.scale;
     [this.at, this.units] = [undefined, arena.picture.units];
     this.page.fit();
     this.sharpened();
     this.lens.of(arena.box, this.page.size);
-    if (once) { this.stands(near); } else { this.lens.glide(play.walk.at, this.near, ArenaView.coming); }
+    if (by) { this.stands(near); } else { this.lens.glide(play.walk.at, this.near, ArenaView.coming); }
     this.wake();
     setTimeout(() => void this.inTurn(async () => this.readied(play)), ArenaView.coming);
   }

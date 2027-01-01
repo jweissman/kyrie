@@ -3,6 +3,7 @@ import { Field } from './field';
 import { Grain } from './grain';
 import type { Point } from '../plan-types';
 import { Scan } from '../scan';
+import { LowWalls } from './low-walls';
 import type { Sheet } from './sheet';
 
 // How high the walls stand over the floor, in points: those behind a room and beside it whole, those before it cut low
@@ -40,7 +41,9 @@ export class Walls {
     const thick = Math.max(2, unit * wall.thick), top = unit * wall.tall, band = new Field(wide, tall),
       set = new Field(wide, tall);
     this.sides(within, Math.floor(thick * 2.2) + 1, Math.floor(thick) + 1);
+    const low = LowWalls.of(sheet);
     this.banded(thick, top, [band.at, set.at], this.laid(sheet, 'wells'));
+    if (low) { this.lowered(low, unit, [band.at, set.at]); }
     const share = Walls.eased(band, unit, from), sum = Walls.eased(set, unit, from);
     for (let y = 0; y < tall; y++) { this.stood(y * wide, top, [share.read(y), sum.read(y)], [band.at, open.at]); }
     this.clerestory(sheet);
@@ -96,6 +99,18 @@ export class Walls {
     }
     for (let s = 0; s < deep.length; s++) {
       if (far[s]! > 0 && !deep[s]) { band[s] = 1; set[s] = before[s] ? top * Walls.cut : top; }
+    }
+  }
+  // Where a room's own walls are lower than the rest they stand so on every side of it; and one of no height is none.
+  private lowered(low: LowWalls, unit: number, [band, set]: readonly [Float32Array, Float32Array]): void {
+    const { far: { wide, tall } } = this, row = new Float32Array(wide);
+    for (let y = 0, s = 0; y < tall; y++) {
+      low.read(y, row);
+      for (let x = 0; x < wide; x++, s++) {
+        if (!band[s] || row[x] === Infinity) { continue; }
+        set[s] = row[x]! * unit;
+        if (!row[x]) { band[s] = 0; }
+      }
     }
   }
   // One row of it as it stands.

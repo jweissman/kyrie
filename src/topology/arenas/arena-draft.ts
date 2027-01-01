@@ -5,7 +5,7 @@ import type { Arena, ComeTo, Crystal, Phase, Pool, Spawn } from './arena-types';
 
 type Line = readonly Point[];
 type Look = Pick<Structure, 'theme' | 'land'> & Partial<Pick<Structure,
-  'wall' | 'thick' | 'foot' | 'piers' | 'monoliths' | 'worn' | 'made' | 'trees' | 'views'>>;
+  'wall' | 'thick' | 'foot' | 'piers' | 'monoliths' | 'worn' | 'made' | 'trees' | 'views' | 'storeys'>>;
 type Span = Omit<StructureSpan, 'from' | 'to'>;
 type Mark = Pick<StructureMark, 'lies' | 'tone' | 'line' | 'wide' | 'through'>;
 
@@ -193,14 +193,24 @@ export class ArenaDraft {
   // A stair down through the floor, gone onto from its one end toward the side told: whoever comes up by it stands
   // before it, with their back to it.
   stair([x, y, w, h]: Box, side: Side, room = this.rooms[0]!.id): this {
-    const [dx, dy] = ArenaDraft.toward[side], [cx, cy] = [x + w / 2, y + h / 2];
     this.ways.push({ id: 'stair', name: 'the stair down', a: room, kind: 'steps', down: side, lit: true,
       mouth: [ArenaDraft.box(x, y, w, h)] });
-    this.spawns.push({ id: 'stair', at: [cx - dx * (w / 2 + 1.2), cy - dy * (h / 2 + 1.2)],
-      facing: (side + 2) % 4 as Side,
-      through: [x + Math.max(0, dx) * 0.8, y + Math.max(0, dy) * 0.8, w - Math.abs(dx) * 0.8, h - Math.abs(dy)
-        * 0.8] });
+    this.spawns.push(ArenaDraft.end('stair', [x, y, w, h], side));
     return this;
+  }
+  // A stair from a room of the storey over this to one of this, on the same squares of both: down: the side it goes
+  // down to. Who comes in by it here comes off its foot.
+  steps(id: string, [over, under]: readonly [string, string], at: Box, down: Side): this {
+    const mouth = ArenaDraft.box(...at);
+    this.ways.push({ id, name: 'the stair up', a: over, b: under, kind: 'steps', down, mouth: [mouth, mouth] });
+    this.spawns.push(ArenaDraft.end(id, at, (down + 2) % 4 as Side));
+    return this;
+  }
+  // An end of a stair that goes off to a side, up or down: whoever comes by it stands clear of it, their back to it.
+  static end(id: string, [x, y, w, h]: Box, side: Side): Spawn {
+    const [dx, dy] = this.toward[side], [cx, cy] = [x + w / 2, y + h / 2], off = 0.8;
+    return { id, at: this.near([cx - dx * (w / 2 + 1.2), cy - dy * (h / 2 + 1.2)]), facing: (side + 2) % 4 as Side,
+      through: [x + Math.max(0, dx) * off, y + Math.max(0, dy) * off, w - Math.abs(dx) * off, h - Math.abs(dy) * off] };
   }
   // Where foes come up onto it out of what is about it, with no wall there: over its edge, going that way.
   landing([x, y]: Point, facing: Side): this {

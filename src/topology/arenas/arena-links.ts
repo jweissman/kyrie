@@ -6,6 +6,8 @@ export class ArenaLinks {
   private static readonly pairs: readonly (readonly [from: string, to: string])[] = [
     ['hall-of-the-tree gate_2', 'great-hall gate_1'], ['hall-of-the-tree gate_16', 'standing-stones landing_3'],
     ['hall-of-the-tree stair', 'under-the-hall up'],
+    ['hall-of-the-tree west_steps', 'over-the-gate west_steps'],
+    ['hall-of-the-tree east_steps', 'over-the-gate east_steps'],
     ['great-hall gate_8', 'drowned-wheel landing_4'], ['great-hall gate_3', 'standing-stones landing_9'],
   ];
   private static readonly by: Readonly<Record<string, string>> =
