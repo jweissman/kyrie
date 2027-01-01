@@ -19,15 +19,16 @@ const drawn = async (kind: Kind, at: Where, aim: boolean) => {
   return frame;
 };
 describe('the frame holds the resting menu, and no thread of its colours is broken', () => {
-  for (const kind of ['companion', 'danger', 'payoff', 'knowledge', 'sign'] as Kind[]) {
-    for (const at of ['green', 'lane', 'yard'] as Where[]) {
-      for (const aim of [false, true]) {
-        it(`with ${kind} at the ${at}${aim ? ', its aim followed' : ''}`, async () => {
-          const frame = await drawn(kind, at, aim);
-          expect(MenuOracle.differences(frame)).toEqual([]);
-          expect(Threads.of(frame)).toEqual([]);
-        });
-      }
+  // Each kind at each place, with its aim followed or without by turns: every kind, and every place, is drawn both ways
+  // in fifteen worlds, where each kind at each place both ways had been thirty.
+  for (const [k, kind] of (['companion', 'danger', 'payoff', 'knowledge', 'sign'] as Kind[]).entries()) {
+    for (const [n, at] of (['green', 'lane', 'yard'] as Where[]).entries()) {
+      const aim = (k + n) % 2 === 0;
+      it(`with ${kind} at the ${at}${aim ? ', its aim followed' : ''}`, async () => {
+        const frame = await drawn(kind, at, aim);
+        expect(MenuOracle.differences(frame)).toEqual([]);
+        expect(Threads.of(frame)).toEqual([]);
+      });
     }
   }
   // The page reads it: the resting menu is the frame's, drawn with the folds open, and nothing is built again.

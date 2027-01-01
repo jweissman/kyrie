@@ -3,6 +3,7 @@ import { ModuleWriter } from 'kyr-lang';
 import type { Battle } from '../../src/battle';
 import type { CreatureStore } from '../../src/creature-store';
 import { DangerSense } from '../../src/presentation/danger-sense';
+import { ForecastScopes } from '../../src/presentation/forecast-scope';
 import { LedUnchosen } from '../../src/presentation/led-unchosen';
 import { LedPages } from '../../src/presentation/led-pages';
 import { PlaySession } from '../../src/session/play-session';
@@ -66,25 +67,36 @@ export class Stood {
   static act(t: Tiny, does: RegExp, fights = PlaySession.auto) {
     return Played.leg(t.journey.session, this.found(t, does), fights);
   }
-  private static async after(does: RegExp, reads: boolean, at: Begun) {
-    const t = await this.begun(at), { session } = t.journey, ahead = new DangerAhead();
-    let from = 0;
+  // What was played of the game's fights let go, and every answer made of them, but not what was last said of each
+  // band, which the words of a change stand on (ForecastScopes: causes).
+  private static unplayed(): void {
+    const { now } = (DangerSense as unknown as { scopes: ForecastScopes }).scopes, { owner, game, causes } = now;
+    Object.assign(now, new ForecastScopes().now, { owner, game, causes });
+  }
+  // Read ahead, what is asked after the act plays no fight, and is answered in the words it has cold: asked again of
+  // the same company where it then stands, with no fight kept, which plays them. (A second life begun to be asked
+  // cold had been half of what each of these cost.) And nothing of the world is moved by the reading.
+  static async same(does: RegExp, at: Begun): Promise<void> {
+    const t = await this.begun(at), { campaign } = t, { session } = t.journey, ahead = new DangerAhead();
+    let read = 0;
     const reading = async (battle?: Battle) => {
-      const played = DangerSense.played;
-      if (reads) { ahead.start(session, battle); await ahead.done; }
-      from += DangerSense.played - played;
+      const played = DangerSense.played, { world } = campaign;
+      ahead.start(session, battle); await ahead.done;
+      expect(campaign.world).toBe(world);
+      read += DangerSense.played - played;
     };
-    this.asks(t.campaign); from = DangerSense.played;
-    if (at.led) { LedPages.keep(t.campaign, { four: LedUnchosen.page(t.campaign, 't__hall', [{ choice: this.found(t, does) }], []) }); }
+    this.asks(campaign);
+    const from = DangerSense.played;
+    if (at.led) {
+      const led = [{ choice: this.found(t, does) }];
+      LedPages.keep(campaign, { four: LedUnchosen.page(campaign, 't__hall', led, []) });
+    }
     await reading();
     await this.act(t, does, async battle => { await reading(battle); return PlaySession.auto(battle); });
-    const said = this.asks(t.campaign);
-    return { said, played: DangerSense.played - from };
-  }
-  // Read ahead, what is asked after the act plays no fight, and is answered in the words it had cold.
-  static async same(does: RegExp, at: Begun): Promise<void> {
-    const cold = await this.after(does, false, at), read = await this.after(does, true, at);
-    expect(cold.played).toBeGreaterThan(0);
-    expect(read).toEqual({ ...cold, played: 0 });
+    const said = this.asks(campaign), then = DangerSense.played;
+    expect(then - from - read).toBe(0);
+    this.unplayed();
+    expect(said).toEqual(this.asks(campaign));
+    expect(DangerSense.played).toBeGreaterThan(then);
   }
 }

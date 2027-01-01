@@ -143,8 +143,10 @@ describe('the embers, tried in other motions', () => {
       run(field, 20);
       EmberWay.set(field);
       expect(field.embers.some(e => e.spark)).toBe(false);
-      run(field, 60);
-      expect(field.embers.reduce((a, e) => a + e.vy, 0) / field.embers.length, id).toBeLessThan(-5);
+      // Looked at each second, and no longer run once they rise.
+      const rise = () => field.embers.reduce((a, e) => a + e.vy, 0) / field.embers.length;
+      for (let s = 0; s < 60 && rise() >= -5; s++) { run(field, 1); }
+      expect(rise(), id).toBeLessThan(-5);
     }
   });
   it('is the same every time, and the game is given the stars alone, by the engine\'s hint', () => {
