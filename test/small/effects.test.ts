@@ -91,6 +91,11 @@ describe('What stands in the way of a light, or of an eye', () => {
     // A short line is held against what stands near it alone.
     expect([[12.5, 13.5, 10], [12.5, 13.5, 8], [15.5, 16.5, 10], [11, 16, 10]].map(([from, to, y]) =>
       blocks.clear([from!, y!], [to!, y!]))).toEqual([false, true, true, false]);
+    // Nor does one that goes into a notch of it and no further.
+    const notched = Blocks.of([{ what: 'pier', at: [2, 4], high: 1.3,
+      outline: [[10, 0], [14, 0], [14, 4], [12, 3], [10, 4]] }]), [low] = notched.all;
+    const [, , , dip] = low!.foot, mouth = low!.box[3] + 1;
+    expect([dip![1] + 0.2, dip![1] - 0.2].map(y => notched.clear([12.1, mouth], [12.1, y]))).toEqual([true, false]);
     const round = blocks.around([10, 10], 8, 20);
     expect([...round].map(n => Math.round(n * 10) / 10)).toEqual([3, 20, 20, 20, 20, 20, 20, 20]);
   });

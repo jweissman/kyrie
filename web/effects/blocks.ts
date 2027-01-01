@@ -15,7 +15,7 @@ export class Blocks {
   static readonly least = 1.2;
   // Squares to a side of each part of the floor that it is known for what stands there.
   private static readonly part = 4;
-  private readonly parts = new Map<number, readonly Block[]>();
+  private readonly parts = new Map<number, Float64Array>();
   constructor(readonly all: readonly Block[]) {}
   // From what can be pointed at in an arena, whose outline is of the thing as it is drawn: its foot below, and its top
   // the same again so much higher up the picture as it is high.
@@ -72,33 +72,41 @@ export class Blocks {
       if (long > 0 && long < out[k]!) { out[k] = long; }
     }
   }
-  // Whether nothing stands between two points.
-  clear(a: Point, b: Point): boolean {
-    const [left, right] = [Math.min(a[0], b[0]), Math.max(a[0], b[0])];
-    const [top, under] = [Math.min(a[1], b[1]), Math.max(a[1], b[1])];
-    for (const { foot, box } of this.along(left, top, right, under)) {
-      if (right < box[0] || left > box[2] || under < box[1] || top > box[3]) { continue; }
-      if (foot.some((p, i) => Blocks.cross([a, b], [p, foot[(i + 1) % foot.length]!]))) { return false; }
+  // Whether nothing stands between two points. Asked five times of each of a hundred who walk, among outlines of
+  // hundreds of edges: nothing is made for it, and an edge wholly to one side of the line is passed by first.
+  clear([ax, ay]: Point, [bx, by]: Point): boolean {
+    const left = Math.min(ax, bx), right = Math.max(ax, bx), top = Math.min(ay, by), under = Math.max(ay, by);
+    const edges = this.along(left, top, right, under);
+    for (let i = 0; i < edges.length; i += 4) {
+      const cx = edges[i]!, cy = edges[i + 1]!, dx = edges[i + 2]!, dy = edges[i + 3]!;
+      if (cx < left && dx < left || cx > right && dx > right || cy < top && dy < top || cy > under && dy > under) {
+        continue;
+      }
+      const one = (bx - ax) * (cy - ay) - (by - ay) * (cx - ax), two = (bx - ax) * (dy - ay) - (by - ay) * (dx - ax);
+      const three = (dx - cx) * (ay - cy) - (dy - cy) * (ax - cx), four = (dx - cx) * (by - cy) - (dy - cy) * (bx - cx);
+      if (one * two < 0 && three * four < 0) { return false; }
     }
     return true;
   }
-  // Whatever stands in the parts of the floor that a line goes through, if it is a short one; else all there is. There
-  // may be hundreds of such lines to a frame, and dozens of pillars.
-  private along(left: number, top: number, right: number, under: number): readonly Block[] {
+  // The edges of whatever stands in the parts of the floor that a line goes through, if it is a short one; else all
+  // there are. There may be hundreds of such lines to a frame, and dozens of pillars.
+  private along(left: number, top: number, right: number, under: number): Float64Array {
     const { part } = Blocks, x = Math.floor(left / part), y = Math.floor(top / part);
     const wide = Math.floor(right / part) - x, tall = Math.floor(under / part) - y;
-    if (wide > 1 || tall > 1) { return this.all; }
+    if (wide > 1 || tall > 1) { return this.whole ??= this.edges([-Infinity, -Infinity, Infinity, Infinity]); }
     const key = ((x + 4096) * 8192 + y + 4096) * 4 + wide * 2 + tall, had = this.parts.get(key);
     if (had) { return had; }
-    const [l, t, r, d] = [x * part, y * part, (x + wide + 1) * part, (y + tall + 1) * part];
-    const made = this.all.filter(({ box }) => box[0] <= r && box[2] >= l && box[1] <= d && box[3] >= t);
+    const made = this.edges([x * part, y * part, (x + wide + 1) * part, (y + tall + 1) * part]);
     this.parts.set(key, made);
     return made;
   }
-  private static cross([a, b]: readonly [Point, Point], [c, d]: readonly [Point, Point]): boolean {
-    return Blocks.side(a, b, c) * Blocks.side(a, b, d) < 0 && Blocks.side(c, d, a) * Blocks.side(c, d, b) < 0;
-  }
-  private static side(p: Point, q: Point, r: Point): number {
-    return (q[0] - p[0]) * (r[1] - p[1]) - (q[1] - p[1]) * (r[0] - p[0]);
+  private whole?: Float64Array;
+  // Those any of which may be within a box, each by its two ends.
+  private edges([l, t, r, d]: Box): Float64Array {
+    return Float64Array.from(this.all.flatMap(({ foot }) => foot.flatMap(([ax, ay], i) => {
+      const [bx, by] = foot[(i + 1) % foot.length]!;
+      return Math.min(ax, bx) <= r && Math.max(ax, bx) >= l && Math.min(ay, by) <= d && Math.max(ay, by) >= t
+        ? [ax, ay, bx, by] : [];
+    })));
   }
 }
