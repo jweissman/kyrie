@@ -32,7 +32,7 @@ export class MillWalk {
   // (folded, above), gear shifted from hand to hand, a word with someone who may let the company by (the fight had else
   // is walked), and a blow at a friend.
   private static readonly idle = new RegExp(`^(${['wait\\(', 'wait_for_dark', 'wait_watch', 'search\\(', 'rest_',
-    'talk_to', 'take_leave', 'hold_here', '(un)?equip_item', 'light_item', 'douse_item', 'transfer_item', 'put_item', 'bind_wounds',
+    'talk_to', 'take_leave', 'hold_here', '(un)?equip_item', 'light_item', 'douse_item', 'transfer_item', 'put_item', 'bind_wounds', 'bind_again',
     'jest', 'praise', 'hearten', 'talk_round', 'face_down', 'pass_off', 'look_down', 'take_(from|pile)', `take_item\\(party,${MillWalk.own}held`,
     `attack\\(party,${MillWalk.own}(wenna|miller)`, `${MillWalk.own}(draw_the_gate_bolt|feel_through|why_|aled_|kell_|clear_the_weed|look_in|read_the_tallies)`,
     `${MillWalk.own}captain_(silence|clerk|loft)\\(party,${MillWalk.own}(yard|cellar)`,

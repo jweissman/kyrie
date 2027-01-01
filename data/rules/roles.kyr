@@ -235,7 +235,7 @@ Module world_roles "What people are at heart" {
     On success { Retract hushed(fellowTraveler). }
     Result "{fellowTraveler} moves closer to the fire.".
   }
-  Action pay_last(actor: group, townkeeper: group, site: place) "Pay {townkeeper} three coin for the last one" {
+  Action pay_last(actor: group, townkeeper: group, site: place) "Pay {townkeeper} three coin to be served" {
     Speaker townkeeper.
     Called "Pay {townkeeper} for the damage" when knowsForced(townkeeper, actor, ?t).
     Called "Pay {townkeeper} for the trouble" when witnessedAttack(townkeeper, actor, ?v).

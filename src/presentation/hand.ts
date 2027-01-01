@@ -1,6 +1,7 @@
 import { SecondPerson, type Operator } from 'kyr-lang';
 import { Acting } from '../narrative/acting';
 import { ChoiceKind } from './choice-kind';
+import { Tending } from './tending';
 import type { Choice } from './choice-list';
 import { Words } from './words';
 
@@ -20,7 +21,7 @@ export class Hand {
   // the binding of wounds does ("Let Odile bind your wounds": Tending).
   static led(row: Row, words: string, by: string | undefined): string {
     return !by || !row.command || row.tone === 'way' || row.moves || ChoiceKind.time.has(row.does ?? '')
-      || row.does === 'bind_wounds' || /^focus:(?!talk:|ask:)|^view:/.test(row.command) || words.includes(by) || words.includes(': ') ? words
+      || Tending.bindings.has(row.does ?? '') || /^focus:(?!talk:|ask:)|^view:/.test(row.command) || words.includes(by) || words.includes(': ') ? words
       : `${Words.upper(by)}: ${words.charAt(0).toLowerCase()}${words.slice(1)}`;
   }
   // An act as it is told, of whoever did it: "Aelric asks Colin Brook to come with you."; the company's own as it is.

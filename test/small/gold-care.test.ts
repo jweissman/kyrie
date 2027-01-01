@@ -71,7 +71,8 @@ describe('the gold with one of the company down', () => {
     await t.play(t.gold[0]!.label);
     t.campaign.forced = undefined;
     t.look();
-    expect(row(t, /Thea/)?.choice.name ?? '').not.toMatch(/Bind/);
+    // An hour beside her would do it too, and is offered without the gold: the healer's road is open.
+    expect(row(t, /^Sit by Thea until/)).toBeDefined();
     expect(gold(t)).toEqual(['To the green']);
     expect(t.glance.continuance).toMatchObject({ kind: 'gilded',
       said: 'Thea is down, and nothing here mends them: carried to a healer, first.' });
@@ -104,9 +105,15 @@ describe('the gold with one of the company down', () => {
     await t.play(t.gold[0]!.label);
     t.campaign.forced = undefined;
     t.look();
-    expect(gold(t)).toEqual([]);
-    expect(t.glance.continuance).toEqual({ kind: 'frontier', need: true,
-      said: 'Thea is down, and no way to a bed or a healer is known from here.' });
+    expect(t.glance.continuance).toMatchObject({ kind: 'gilded',
+      said: 'Thea is down, and no healer is in reach: an hour beside them, and the bleeding stops.' });
+    expect(t.gold.map(a => a.command)).toEqual([expect.stringMatching(/^bind_again/)]);
+    // An hour, whatever a check would have said, and then a rest that she wakes from (OR-14239).
+    const before = t.campaign.elapsed;
+    await t.play(t.gold[0]!.label);
+    expect(t.campaign.elapsed - before).toBe(6);
+    expect(t.world.related('woundsBound')).toHaveLength(1);
+    expect(gold(t)).toEqual([expect.stringMatching(/^(Rest|Make camp)/)]);
   });
   // The thief of s0, Hob dead of his bite at the shrine: "Hob is down, and Samwise here can tend them", nine dressings
   // bought for him, and then out by every way and back to the healer, two hundred moves and no adventure entered.

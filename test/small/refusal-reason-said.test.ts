@@ -30,6 +30,12 @@ describe('a refusal', () => {
     expect(wanting(t, /loaf/)).toBe('Myriil will not deal with you until the loss of Morrow\'s ride is made good.');
     expect(wanting(t, /nails/)).toBe('Hob will not serve you.');
   });
+  it('says that they refuse before what they have against the company, where the reason does not (OR-14240)', async () => {
+    const t = await Tiny.start(store.replace('Myriil will not deal with you until the loss of Morrow\'s ride is made good.',
+      'Myriil keeps a drawer of unpaid notes, and every one has a crest on it.'), { horizon: [], unread: true });
+    await t.play('Wait a while');
+    expect(wanting(t, /loaf/)).toBe('Myriil will not serve you. Myriil keeps a drawer of unpaid notes, and every one has a crest on it.');
+  });
   // Sent with the founder's things to Myriil, a mage had read at her counter that what her aim waited on was still to
   // be found, and been led off to a mill (OR-13665).
   it('is the aim\'s next step to lift, its reason beside it, where the one refusing is whom the aim goes to', async () => {

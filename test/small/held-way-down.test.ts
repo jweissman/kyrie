@@ -74,6 +74,8 @@ describe('a way on opened, and held still', () => {
       Initially Assert bandSort(snake, sort_beast). ${snake.join('\n')} Goal false.`, { horizon: ['inhabitants'] });
     const said = () => t.leaf.presence.join(' ');
     expect(said()).toContain('The great snake will not have you go down.');
+    // What keeps it there has no words, and is not said by its name ("s1 ud porch … dwellers holding"; OR-14242).
+    expect(t.screen.people.map(p => p.condition)).toEqual([undefined]);
     await t.play('Feed the great snake');
     expect(said()).not.toContain('will not have you');
   });

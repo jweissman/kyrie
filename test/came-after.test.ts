@@ -42,6 +42,10 @@ describe('somebody who came after the company', () => {
     for (const calling of ['warrior', 'cleric']) {
       const t = await down(calling), told = t.journey.latest;
       expect(told).toContain('No hand could mend it now, and no prayer.');
+      // The voice is his, so that the row that answers him stays in sight under any lens (TalkingWith.spoke): a player
+      // come by the list of ways had six pages with no row for him (OR-14241).
+      const spoke = t.campaign.history.at(-1)!.perceptions ?? [];
+      expect(spoke.flatMap(p => p.lines ?? []).flatMap(l => l.by ?? [])).toContain('tu__boy');
       const his = () => t.campaign.offered().map(o => o.id).filter(id => id.includes('tu__')).map(id => id.split('(')[0]).sort();
       expect(his()).toEqual(['talk_to', 'tu__asks']);
       expect(GraveTable.rows(t)).toEqual(expect.arrayContaining(['To the ledge', 'Out to the church']));

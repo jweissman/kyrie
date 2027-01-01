@@ -55,20 +55,35 @@ Module care "Rest, mending and lessons" {
   }
   // One of the company fallen and not dead has their wounds bound where they lie: the SRD's stabilizing, a Wisdom
   // (Medicine) check against ten, no cure (Standing.senseless). Bound, they come round at the next rest and do not die of
-  // it (FieldUse.shock); a try that does not come off is not made again while they lie there, and they need a bed or a
-  // healer (OR-6020: Thea down after the boar, and nothing on the page to do for her).
+  // it (FieldUse.shock); a try that does not come off is not made again in a minute, and costs an hour beside them, a bed
+  // or a healer (OR-6020: Thea down after the boar, and nothing on the page to do for her).
   Relation woundsBound(member). Relation bindingTried(member).
+  // triedToBind: a company that has failed at it once; its own fact, and so read first: no walk asks after bind_again
+  // until then (test/reads-census).
+  Relation triedToBind(group).
   Action bind_wounds(actor: group, fallen_one: member) "Bind {fallen_one}'s wounds" {
     Time 1.
     Description "Binding saves their life. Healing must wait until they wake at rest.".
-    Requires able(actor) and memberOf(fallen_one, actor) and fallen(fallen_one) and not slain(fallen_one)
+    Requires fallen(fallen_one) and able(actor) and memberOf(fallen_one, actor) and not slain(fallen_one)
       and memberOf(?binder, actor) and canHandle(?binder)
       and not woundsBound(fallen_one) and not bindingTried(fallen_one) and not benighted(actor).
     Resolve check(actor, mending, dc_easy).
     On success { Assert woundsBound(fallen_one). }
-    On failure { Assert bindingTried(fallen_one). }
+    On failure { Assert bindingTried(fallen_one). Assert triedToBind(actor). }
     Result "Wounds bound, {fallen_one} will wake at the next rest.".
-    Otherwise "Still bleeding, {fallen_one} needs a bed or healer.".
+    Otherwise "Still bleeding, {fallen_one} needs a bed or healer, or an hour's care.".
+  }
+  // Whoever is beside them for an hour stops the bleeding, with no check. Until it could be done, one try that had not
+  // come off left a company with the healer's road held by a band, no rest that was safe to take, and nothing at all to
+  // press (OR-14239: kite's warrior, led nowhere at the Landing).
+  Action bind_again(actor: group, fallen_one: member) "Sit by {fallen_one} until the bleeding stops" {
+    Time 6.
+    Description "An hour stops the bleeding. Healing must wait until they wake at rest.".
+    Requires triedToBind(actor) and bindingTried(fallen_one) and able(actor) and memberOf(fallen_one, actor) and fallen(fallen_one)
+      and not slain(fallen_one) and not woundsBound(fallen_one) and not benighted(actor) and not threatened(actor).
+    Interrupted when threatened(actor).
+    On success { Assert woundsBound(fallen_one). }
+    Result "An hour, and the bleeding stops. {fallen_one} will wake at the next rest.".
   }
   Action prepare_spell(actor: group, caster: member, tier: circle, outgoing: ability, incoming: ability) "Have {caster} prepare {incoming} in place of {outgoing}, in a {tier}" {
     Description "Study or pray for an hour. Cast immediately unless the slot is spent. Rest restores it.".
