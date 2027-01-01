@@ -9,8 +9,8 @@ import { HallSelf } from '../src/survival/hall-self';
 import { ArenaGround } from '../web/arenas/arena-ground';
 import { HallRoom } from '../web/arenas/hall/hall-room';
 
-// Whoever plays in the hall is one Creature of the engine's (OR-14294): what they wear is put on by the game's own acts,
-// and the fight reads it.
+// Whoever plays in the hall is one Creature of the engine's (OR-14294): what they wear is put on by the game's own
+// acts, and the fight reads it.
 const ground = Object.assign(new ArenaGround(HallRoom.arena()), { size: HallRoom.size });
 const begun = (): HallRun => new HallRun('one', ground, HallRoom);
 const given = ({ pack: { store } }: HallRun, definition: string): void => {

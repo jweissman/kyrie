@@ -21,7 +21,7 @@ class Far {
     this.says({ receipts, rats: Float32Array.from(rats), you: { ...Far.fresh, ...how } });
   }
   static readonly fresh: Standing = { tick: 0, hp: 5, of: 5, level: 1, got: 0, needs: 4, pace: HandWalk.full,
-    wards: 0, bleeds: false };
+    wards: 0, ready: 0, bleeds: false };
   says(said: Said): void { this.onmessage!({ data: said } as MessageEvent<Said>); }
   get trod(): Trod[] { return this.told.flatMap(t => 'trod' in t ? t.trod : []); }
 }
@@ -142,17 +142,15 @@ describe('the hand in the plain hall', () => {
     play.on(frame, { asked: [] });
     expect(play.over).toBeUndefined();
   });
-  test('asks for the signature once it is rested, and not before', () => {
+  test('asks for the signature once its ring is full, and not before', () => {
     const worker = new Far(), play = new HallPlay(new HallRules(worker, 'one')),
       asked = [{ does: 'signature' }] as const;
     worker.says({ ready: Far.fresh });
-    worker.tells([{ kind: 'signs', rests: 10, tick: 1 }]);
-    play.on(frame, { asked: [] });
-    expect(play.ready).toBeLessThan(0.01);
-    for (let i = 0; i < 300; i++) { play.on(frame, { asked }); }
-    expect(play.ready).toBeCloseTo(0.5, 1);
-    expect(worker.trod.filter(t => t.signs)).toEqual([]);
-    for (let i = 0; i < 310; i++) { play.on(frame, { asked }); }
+    worker.tells([], [], { ready: 0.9 });
+    for (let i = 0; i < 600; i++) { play.on(frame, { asked }); }
+    expect([play.ready, worker.trod.filter(t => t.signs)]).toEqual([0.9, []]);
+    worker.tells([], [], { ready: 1 });
+    for (let i = 0; i < 4; i++) { play.on(frame, { asked }); }
     expect(worker.trod.filter(t => t.signs).length).toBeGreaterThan(0);
   });
   test('carries a rat by the frame from each place it is told at to the next, and lays it dead where it was seen',
