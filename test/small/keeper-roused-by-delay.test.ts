@@ -74,11 +74,11 @@ describe('an act that outlasts a keeper\'s patience', () => {
   });
   // Beside what answers them and risks no more than their fight does, the step is not first of the four: a mage of k7,
   // led to unsay the glyph before the driving off of the little dragons that had warned her off, died of it (OR-11709).
-  // The way back is before both (it was last): driving them off is likely and not sure, and failing it is the same fight
-  // (OR-14122).
+  // The way back is before both (it was last): driving them off is likely and not sure, and failing it is the same
+  // fight (OR-14122).
   it('comes after the way back, and after what would send them off', async () => {
     const led = async (more = '') => (await come('"the spiders" at head { Role "spiders". Species spider. Numbers 2. Level 1.',
-      1, { more })).t.glance.acts.map(a => a.whys.includes('retreat') ? 'back' : a.label.split(' · ')[0]);
+      1, { more })).t.glance.acts.map(a => a.whys?.includes('retreat') ? 'back' : a.label.split(' · ')[0]);
     expect(await led('Initially Assert bandSort(keepers, sort_beast).'))
       .toEqual(['back', 'Drive off the spiders', 'Break the wall down']);
     expect(await led()).toEqual(['back', 'Break the wall down']);
