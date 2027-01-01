@@ -256,6 +256,16 @@ export class CombatPresenter {
   private static answered(who: string, caller: string, foe: boolean): string {
     return foe ? `${who} comes at ${SecondPerson.whose(caller)} call.` : `${caller} calls ${who}.`;
   }
+  // What a condition's end is told as, in its own words where it has them.
+  private static ended(id: string, target: string): string {
+    const ends = this.told(id, 'ends');
+    return ends ? this.of(ends, target) : `${target}'s ${id} expires.`;
+  }
+  // A thing worn that took a blow for its wearer (Shields).
+  private static struck(event: { type: 'wear'; left: number } | { type: 'spared' }, thing: string): string {
+    return event.type === 'spared' ? `${thing} takes the blow whole, and flies apart.`
+      : event.left ? `The blow bites into ${thing}.` : `${thing} breaks under the blow.`;
+  }
   private static formatted(event: CombatEvent, state: BattleState, dice: boolean, rolls: boolean): string {
     const actor = 'actor' in event ? this.called(state, event.actor) : '';
     const target = 'target' in event ? this.called(state, event.target) : '';
@@ -275,9 +285,7 @@ export class CombatPresenter {
       case 'defend': return `${actor} guards.`;
       case 'intercept': return event.ward ? `${event.ward} protects ${actor}.` : event.turned ? `${actor} turns the spell back on ${target}.`
         : `${actor} steps in front of ${target}.`;
-      case 'wear': return event.left ? `The blow bites into ${target}'s ${event.detail.toLowerCase()}.`
-        : `${target}'s ${event.detail.toLowerCase()} breaks under the blow.`;
-      case 'spared': return `${target}'s ${event.detail.toLowerCase()} takes the blow whole, and flies apart.`;
+      case 'wear': case 'spared': return this.struck(event, `${target}'s ${event.detail.toLowerCase()}`);
       case 'resist': return this.resisted(event, actor, target, dice);
       case 'windup': return `${actor} ${event.detail}${this.poised(event, target)}.`;
       case 'interrupt': return this.lost(event.detail.toLowerCase(), actor, event.by && this.called(state, event.by));
@@ -297,10 +305,7 @@ export class CombatPresenter {
         + (event.clock === 'until-removed' ? 'until removed.' : event.clock === 'world-time'
           ? `for ${FictionalTime.duration(event.amount ?? 0)}.` : `for ${event.amount ?? 0} turns.`);
       case 'remove': return `${target} loses ${event.detail}.`;
-      case 'expire': {
-        const ends = this.told(event.detail, 'ends');
-        return ends ? this.of(ends, target) : `${target}'s ${event.detail} expires.`;
-      }
+      case 'expire': return this.ended(event.detail, target);
       // One beaten in a bout to yielding gets up again, beaten (see Morale).
       case 'revive': return this.revived(event.detail, target, event.amount ?? 0);
       case 'gain': return this.gained(event, target);

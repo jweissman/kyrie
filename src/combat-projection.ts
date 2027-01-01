@@ -67,7 +67,7 @@ export class CombatProjection {
         ...fighter.daily ? { daily: structuredClone(fighter.daily) } : {},
         ...companion ? { companion: { ...companion } } : {} } };
   }
-  // What one has of their things as the fight leaves them: a thing used up is gone, and a wand keeps what is left in it.
+  // What one has of their things as the fight leaves them: one used up is gone, and a wand keeps what is left in it.
   static things(fighter: Fighter, inventory: readonly ItemInstance[]): ItemInstance[] {
     return inventory.flatMap(i => !fighter.spent?.includes(i.id) ? [CombatProjection.worn(fighter, i)]
       : fighter.charges?.[i.id] ? [{ ...i, charges: fighter.charges[i.id]! }] : []);

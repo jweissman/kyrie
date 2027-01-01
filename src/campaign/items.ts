@@ -35,7 +35,8 @@ export class Items {
       const free = !!slot && !inventory.some(i => i.equipped && store.catalog.get(i.definition).slot === slot);
       const kept = store.loose.get(id);
       if (kept && kept.item.definition !== definition) { throw new Error('Cannot replace instantiated item identity'); }
-      inventory.push({ ...kept?.item, id, definition, ...free && !Breaking.broken(kept?.item ?? {}) ? { equipped: true } : {} });
+      inventory.push({ ...kept?.item, id, definition,
+        ...free && !Breaking.broken(kept?.item ?? {}) ? { equipped: true } : {} });
       if (kept) { creature.state.conditions = creature.state.conditions.concat(kept.spells); }
       store.loose.collect(id, () => lease.commit(lease.creatures));
       return [{ type: 'gain', turn: 0, actor: owner, target: owner, detail: label ?? store.catalog.get(definition).name, amount: 1,
