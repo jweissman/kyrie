@@ -1,5 +1,6 @@
 import type { PlanWindow } from '../plan-types';
 import type { Colour } from './brush';
+import { Bay } from './glass/bay';
 import { Tracery } from './tracery';
 import type { Sheet } from './sheet';
 
@@ -9,6 +10,10 @@ export class Panes {
   private static readonly pale: Colour = [208, 196, 172];
   private static readonly night: Colour = [84, 112, 158];
   private static readonly lit: Colour = [246, 188, 104];
+  // Coloured glass that no light comes through, and its leads.
+  private static readonly still: Colour = [44, 54, 70];
+  private static readonly came: Colour = [22, 24, 30];
+  private readonly bays: Bay[] = [];
   // The glass of a stained window: the ground of one light and of the other, and what is set in the middle of each.
   static readonly glass: readonly Colour[] = [[46, 74, 150], [142, 36, 42], [40, 104, 96]];
   private static readonly gold: Colour = [222, 172, 82];
@@ -20,22 +25,59 @@ export class Panes {
   glows = false;
   // Which window each point of a wall is in, one more than its place among them.
   private readonly on: Uint16Array;
+  // And of those of coloured glass, so far about it as its light goes over the wall.
+  private readonly near: Uint16Array;
   private readonly windows: readonly PlanWindow[];
   constructor(private readonly sheet: Sheet) {
     const { plan, wide, tall, unit, from, wall } = sheet;
     this.windows = plan.shapes?.windows ?? []; this.on = new Uint16Array(wide * tall);
-    if (this.windows.some(w => w.tracery)) { this.tracery = new Tracery(sheet); }
-    for (const [i, { at: [x, y], side, wide: across }] of this.windows.entries()) {
+    this.near = new Uint16Array(wide * tall);
+    for (const [i, { at: [x, y], side, wide: across, stained }] of this.windows.entries()) {
       const deep = wall.thick + 0.12, half = across / 2, near = side < 2 ? -0.02 : -deep;
       const [l, t, w, h] = side % 2 ? [x - half, y + near, across, deep] : [x + near, y - half, deep, across];
       const start = Math.max(0, Math.round((l - from.left) * unit));
       const end = Math.min(wide, Math.round((l + w - from.left) * unit));
       if (start >= end) { continue; }
-      const foot = Math.min(tall, Math.round((t + h - from.top) * unit));
+      const foot = Math.min(tall, Math.round((t + h - from.top) * unit)), by = Math.round(0.85 * unit);
       for (let j = Math.max(0, Math.round((t - from.top) * unit)); j < foot; j++) {
-        this.on.fill(i + 1, j * wide + start, j * wide + end);
+        if (!stained) { this.on.fill(i + 1, j * wide + start, j * wide + end); continue; }
+        // Where two are near each other, each has its half of what is between them.
+        if (!(side % 2)) { this.near.fill(i + 1, j * wide + start, j * wide + end); continue; }
+        for (let q = j * wide + Math.max(0, start - by), to = j * wide + Math.min(wide, end + by); q < to; q++) {
+          const was = this.near[q]!, gone = Math.abs(((q - j * wide) + 0.5) / unit + from.left - x);
+          if (!was || Math.abs(((q - j * wide) + 0.5) / unit + from.left - this.windows[was - 1]!.at[0]) > gone) { this.near[q] = i + 1; }
+        }
       }
     }
+  }
+  // Whether the wall at a point has coloured glass in it, or beside it.
+  jewelled(s: number): boolean { return this.near[s]! > 0; }
+  // Which window that is, and how far along from the middle of it, in squares.
+  place(s: number, x: number): { on: number; along: number } {
+    const on = this.near[s]! - 1, { unit, from } = this.sheet;
+    return { on, along: (x + 0.5) / unit + from.left - this.windows[on]!.at[0] };
+  }
+  // Dark glass: by day no light comes out by it, and the sky lies on it a little. Whether a point of a wall's outer
+  // face is in such a window, and its colour; z: how high up that face, of so many squares.
+  dark(s: number, x: number, [z, high]: readonly [number, number]): boolean {
+    const { on, along } = this.place(s, x), { unit } = this.sheet, bay = this.bays[on] ??= Bay.of(this.windows[on]!, on);
+    const into = Math.max(...bay.openings.map(o => Bay.low(o, along, [z, high])));
+    if (into < -0.07) { return false; }
+    if (into < 0) { this.set(Panes.pale, 0.2 + 0.16 * Math.min(1, Math.max(0, z / high))); return true; }
+    const line = Math.max(0.02, 0.5 / unit), lead = [along + z, along - z].some(d => Math.abs(((d + 9) * 5) % 1 - 0.5) / 5 < line / 2) || into < line;
+    const sky = Math.max(0, 0.25 + 0.75 * z / high - 0.5 * Math.abs(along - bay.by(along).at + 0.1));
+    this.set(lead ? Panes.came : Panes.still, 0.4 + 0.9 * sky);
+    return true;
+  }
+  // The same glass where the wall is cut: a thin line of it at the foot of its opening. Whether a point is in that.
+  cut(s: number): boolean {
+    const { on } = this.place(s, 0), { unit, wide, from, wall: { thick } } = this.sheet, { at, side } = this.windows[on]!;
+    const [x, y] = [(s % wide + 0.5) / unit + from.left - at[0], (Math.floor(s / wide) + 0.5) / unit + from.top - at[1]];
+    const [off, along] = side % 2 ? [y, x] : [x, y], bay = this.bays[on] ??= Bay.of(this.windows[on]!, on), far = Math.abs(Math.abs(off) / thick - 0.5);
+    const into = Math.max(...bay.openings.map(o => o.wide / 2 - Math.abs(along - o.at))) + 0.35 * (far - 0.1);
+    if (into < 0 || side === 3) { return false; }
+    this.set(far < 0.08 ? Panes.still : Panes.pale, far < 0.08 ? 1 : 0.24 + 0.1 * far);
+    return true;
   }
   // Which side a point's window is on, if it is in one.
   side(s: number): number | undefined { return this.on[s] ? this.windows[this.on[s]! - 1]!.side : undefined; }

@@ -16,6 +16,10 @@ export class Surface {
   private readonly height: number;
   private readonly near: Float32Array;
   private readonly rgb: Uint8ClampedArray;
+  // How a face stands to the sun of a window, the floor being one; and less than nothing where it shines of itself.
+  private readonly sun: Float32Array;
+  private facing = 0;
+  glows = false;
   private readonly scale: number;
   constructor(private readonly on: Brush, [x, y, w, h]: Box, high: number) {
     const { unit, left, top } = on.from;
@@ -25,7 +29,7 @@ export class Surface {
     this.height = Math.ceil((y + h - top) * unit) - this.top;
     this.scale = unit < 80 ? 2 : 1;
     this.near = new Float32Array(this.width * this.height * this.scale ** 2).fill(-1);
-    this.rgb = new Uint8ClampedArray(this.near.length * 3);
+    this.rgb = new Uint8ClampedArray(this.near.length * 3); this.sun = new Float32Array(this.near.length);
   }
   private shadow?: Field;
   // Project the branches along the light ray. Only the foot of the trunk touches the floor.
@@ -48,7 +52,9 @@ export class Surface {
     const length = Math.sqrt(x * x + y * y + z * z);
     if (length < 0.00001) { return; }
     const sign = y * Surface.rise + z >= 0 ? 1 : -1;
-    const light = Math.min(1.23, 0.69 + 0.43 * Math.max(-0.53, (0.97 * z - 0.63 * x - 0.1 * y) * sign / length));
+    const { glows } = this;
+    this.facing = glows ? -1 : Math.min(1.5, Math.max(0, (z * Shade.falls - x * Shade.aside - y) * sign / length / Shade.falls));
+    const light = glows ? 1 : Math.min(1.23, 0.69 + 0.43 * Math.max(-0.53, (0.97 * z - 0.63 * x - 0.1 * y) * sign / length));
     if (this.shadow) { this.scan(this.fallen(a), this.fallen(b), this.fallen(d)); }
     else if (Math.abs(z) > 0.00001) { this.scan(a, b, d); }
     this.scan(a, b, d, [c[0] * light, c[1] * light, c[2] * light]);
@@ -77,7 +83,7 @@ export class Surface {
         } else {
           const s = j * w + i;
           if (z < this.near[s]!) { continue; }
-          this.near[s] = z;
+          this.near[s] = z; this.sun[s] = this.facing;
           this.rgb[3 * s] = colour[0]; this.rgb[3 * s + 1] = colour[1]; this.rgb[3 * s + 2] = colour[2];
         }
       }
@@ -88,13 +94,13 @@ export class Surface {
     for (let j = 0; j < height; j++) {
       if (j + top < 0 || j + top >= on.tall) { continue; }
       for (let i = Math.max(0, -left); i < Math.min(width, on.wide - left); i++) {
-        let z = -1, r = 0, g = 0, b = 0, count = 0;
+        let z = -1, r = 0, g = 0, b = 0, count = 0, sun = 0;
         for (let v = 0; v < scale; v++) {
           for (let u = 0; u < scale; u++) {
             const s = (j * scale + v) * width * scale + i * scale + u;
             if (near[s]! < 0) { continue; }
             z = Math.max(z, near[s]!);
-            r += rgb[3 * s]!; g += rgb[3 * s + 1]!; b += rgb[3 * s + 2]!; count++;
+            r += rgb[3 * s]!; g += rgb[3 * s + 1]!; b += rgb[3 * s + 2]!; sun += this.sun[s]!; count++;
           }
         }
         if (!count || (count === 1 && scale === 2 && on.unit >= 14)) { continue; }
@@ -108,7 +114,7 @@ export class Surface {
         const rows = on.surfaces ??= new Map<number, number[]>();
         let row = rows.get(foot);
         if (!row) { row = []; rows.set(foot, row); }
-        row.push(left + i, top + j, r / count, g / count, b / count);
+        row.push(left + i, top + j, r / count, g / count, b / count, sun / count);
       }
     }
   }

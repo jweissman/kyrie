@@ -20,12 +20,12 @@ export class Fittings extends Workshop {
   private static readonly pieces = ['millstone', 'sacks', 'skep', 'well', 'printingpress', 'orrery', 'breadoven',
     'telescope', 'hay', 'manger', 'trough', 'nestboxes', 'handcart', 'sawbench', 'bellows', 'grindstone',
     'quintain', 'shields', 'kneadingboard', 'washstand', 'herbbed', 'dryingrack', 'alembic', 'phials',
-    'lectern', 'writingdesk', 'scrollrack', 'sundial', 'font', 'vestments', 'anvil'] as const;
+    'pew', 'lectern', 'writingdesk', 'scrollrack', 'sundial', 'font', 'vestments', 'anvil'] as const;
   static paint(kind: StructureThing, it: Placed, by: ThingBrush): boolean {
     const piece = this.pieces.find(p => p === kind);
     if (!piece) { return false; }
     const f = new Fittings(it, by);
-    f.angle = it.across || Math.max(it.box[2], it.box[3]) < 2 ? 0 : Math.PI / 2;
+    f.angle = piece === 'pew' ? it.facing * Math.PI / 2 : it.across || Math.max(it.box[2], it.box[3]) < 2 ? 0 : Math.PI / 2;
     f[piece]();
     f.finish();
     return true;
@@ -39,6 +39,15 @@ export class Fittings extends Workshop {
     this.rod(dark, 5, [-45, -4, 91], [46, -4, 91]);
     this.rod(pine, 8, [-13, -4, 91], [13, -4, 91]); this.rod(straw, 1.5, [0, 1, 90], [0, 1, 23]);
     this.rod(oak, 3, [45, -4, 91], [45, 9, 79]);
+  }
+  // A long seat with a back to it and its ends closed. It looks to where it is turned.
+  private pew(): void {
+    const long = Math.max(this.it.box[2], this.it.box[3]) * 100 - 34, light: Colour = [166, 110, 64];
+    this.block(oak, 1, 0, 23, 36, long, 5); this.block(dark, -3, 0, 0, 5, long - 8, 23);
+    this.block(oak, -20, 0, 20, 5, long, 34); this.block(light, -21, 0, 54, 9, long + 4, 4);
+    for (const y of [-long / 2, long / 2]) {
+      this.block(oak, -1, y, 0, 42, 7, 44); this.block(light, -1, y, 44, 45, 9, 4);
+    }
   }
   private hay(): void {
     for (let i = 0; i < 5; i++) {

@@ -89,6 +89,11 @@ export class Land {
     }
     return most;
   }
+  // How much light there is on what stands on it: as little as on the ground itself.
+  light(s: number): number {
+    const { rgb } = this;
+    return Math.min(1, 0.36 + (rgb[s * 3]! + rgb[s * 3 + 1]! + rgb[s * 3 + 2]!) / 340);
+  }
   private point(p: number, x: number, y: number): void {
     const { rows: [great, mid, fine, clump, broad], name, rgb, sheet: { unit, off } } = this;
     const { low, high } = Land.of[name];

@@ -1,8 +1,12 @@
 import { Ground } from '../ground';
 import type { Side } from '../plan-types';
+import { Blaze } from './blaze';
 import type { Colour } from './brush';
 import { Coarse } from './coarse';
 import { Field } from './field';
+import { Bay } from './glass/bay';
+import { GlassLight } from './glass/glass-light';
+import type { Rgb } from './glass/drawn';
 import { Grain } from './grain';
 import type { Land } from './land';
 import type { PlanRelief } from './plan-relief';
@@ -33,6 +37,7 @@ export class Raised {
   // The light on the row in hand, and that which comes to a wall on it; red, green and blue.
   private readonly lit: Row;
   private readonly wallLit: Row;
+  private readonly beam: Rgb = [0, 0, 0];
   // The highest row of each column that is solid all the way down. A suspended part occupies only the
   // pixels it has painted. Their alpha is already set when the floor or wall behind them comes to be drawn.
   private readonly top: Int32Array;
@@ -62,6 +67,7 @@ export class Raised {
     this.turned = of.shade.feet; this.dark = Math.floor(Walls.seen * unit) - 1;
     this.band = Math.ceil(unit * Math.max(0.5, wall.thick)) + 1;
     for (let y = tall - 1; y >= 0; y--) { this.row(y); }
+    Blaze.over(this.rgba, of.sheet, of.fires);
     for (const { open, mouth, stopped, squares } of of.plan.ways) {
       if (open !== undefined && !mouth && !stopped) { this.fade(squares.at(-1)!, open); }
     }
@@ -94,7 +100,7 @@ export class Raised {
     for (const kind of ['mid', 'great', 'fine'] as const) { this.of.sheet.grain(grains[kind], y, rows[kind]); }
     this.lighten(y);
     const faces = things.surfaces?.get(y);
-    if (faces) { this.faces(faces); }
+    if (faces) { this.faces(faces, y); }
     const close = this.light.close.read(y);
     cast.read(y);
     for (let x = 0, s = y * wide; x < wide; x++, s++) {
@@ -111,16 +117,30 @@ export class Raised {
       } else if (wall) { this.wall(s, [x, y], wall, last); }
     }
   }
-  private faces(row: number[]): void {
+  // Whether the sun of a window may come there, and that sun on a thing of some colour, turned so much to it, so many
+  // points over the floor.
+  private sunned(x: number): boolean { return (this.of.glass?.mask[x] ?? 0) > 0.5; }
+  private sun(q: number, colour: Colour, much: number, [x, y, high]: readonly [number, number, number]): void {
+    const { rgba, beam, of: { glass, sheet: { unit } } } = this;
+    beam.fill(0); glass!.fallen([(x + 0.5) / unit, (y + 0.5) / unit], high / unit / Raised.over, beam, 0.9);
+    if (beam[0] + beam[1] + beam[2] < 0.002) { return; }
+    GlassLight.fuller(beam);
+    for (let k = 0; k < 3; k++) {
+      rgba[q + k] = 255 * ((rgba[q + k]! / 255) ** 2.2 + beam[k]! * much * (0.04 + (colour[k]! / 255) ** 2.2)) ** (1 / 2.2);
+    }
+  }
+  private faces(row: number[], at: number): void {
     const { rgba, lit, wallLit, of: { sheet: { wide } } } = this;
-    for (let i = 0; i < row.length; i += 5) {
+    for (let i = 0; i < row.length; i += 6) {
       const x = row[i]!, y = row[i + 1]!, q = (y * wide + x) * 4;
       if (rgba[q + 3]) { continue; }
+      const sun = row[i + 5]!;
       for (let j = 0; j < 3; j++) {
         const l = x * 3 + j;
-        rgba[q + j] = row[i + j + 2]! * Math.max(lit[l]!, wallLit[l]! * 0.8);
+        rgba[q + j] = row[i + j + 2]! * (sun < 0 ? 1 : Math.max(lit[l]!, wallLit[l]! * 0.8));
       }
       rgba[q + 3] = 255;
+      if (sun > 0 && this.sunned(x)) { this.sun(q, [row[i + 2]!, row[i + 3]!, row[i + 4]!], sun, [x, at, at - y]); }
     }
   }
   private lighten(y: number): void {
@@ -142,7 +162,7 @@ export class Raised {
           for (const { light: { row }, colour, over } of this.moon) {
             lit[p] = lit[p]! * (1 - over * row[x]!) + row[x]! * colour[i]!;
           }
-          lit[p] = Raised.eased(lit[p]!);
+          lit[p] = Raised.eased(lit[p]!) * (under || !land ? 1 : land.light(s));
         }
       }
       if (under && !thing && !high[s]) { continue; }
@@ -150,7 +170,24 @@ export class Raised {
         wallLit[p] = Raised.eased(air[i]! * rooms.wall[x]! + c[x]! * lamp[i]! + d[x]! * lantern[i]!);
       }
     }
-    this.of.panes?.tracery?.cast(y, lit);
+    if (this.of.glass) { this.glazed(y, this.of.glass); }
+  }
+  // The same in a room that its windows light.
+  private glazed(y: number, glass: GlassLight): void {
+    const { light, lit, wallLit, rooms, of: { sheet: { wide, unit, stone: { air, lamp } }, things, shade: { cast } } } = this;
+    const { lantern } = Raised, { mask, pool, round } = glass;
+    glass.read(y);
+    for (let x = 0, s = y * wide; x < wide; x++, s++) {
+      const much = mask[x]!, high = things.paint[s * 4 + 3]! > 0.5 ? things.high[s]! / unit : 0;
+      if (much < 0.004) { continue; }
+      const dark = (1 - 0.6 * cast.at[s]!) * rooms.floor[x]!;
+      for (let k = 0, p = x * 3; k < 3; k++, p++) {
+        const fire = light.lamps.row[x]! * lamp[k]! + light.here.row[x]! * lantern[k]!, sun = high > 0.1 ? 0 : pool[k]![x]!;
+        lit[p] = lit[p]! * (1 - much) + much * GlassLight.sum(k, air[k]! * dark, fire, sun + round[k]![x]! * 0.3);
+        const near = light.wallLamps.row[x]! * lamp[k]! + light.wallHere.row[x]! * lantern[k]!;
+        wallLit[p] = wallLit[p]! * (1 - much) + much * GlassLight.sum(k, air[k]! * rooms.wall[x]!, near, round[k]![x]! * 0.5);
+      }
+    }
   }
   // Strong light is held back, so that nothing pale goes white in it.
   private static eased(light: number): number { return light <= 1 ? light : 1 + 0.75 * (light - 1) / (light - 0.1); }
@@ -159,6 +196,7 @@ export class Raised {
     const { rgba, rows, lit, of: { stone, shade, walls, outside, land, sheet: { unit, stone: { rock } } } } = this,
       p = s * 4;
     if (land?.whole && open < 1) { this.about(s, x, open, land); return; }
+    const { glass } = this.of, lying = glass && glass.mask[x]! > 0.5 ? glass.pool : undefined;
     const far = walls.far.at[s]! / unit, soft = shade.soft.at[s]!;
     const fall = open >= 1 ? 1 : Math.max(Raised.falls(1 - far / 2.6),
       Math.min(1, close * 3.2) * 0.34 * Math.max(0, 1 - far / Walls.seen));
@@ -169,6 +207,8 @@ export class Raised {
         rgba[p + i] = (stone[s * 3 + i]! * lit[x * 3 + i]! * soft * open + rock[i]! * dim * (all - open)) / all;
       }
       rgba[p + 3] = all * 255 < Raised.outer - 0.5 ? all * 255 : 255;
+      // Whatever lies there, a little of the sun goes up from the face of it, and not out of its own colour.
+      for (let i = 0; lying && i < 3; i++) { rgba[p + i] = 255 * ((rgba[p + i]! / 255) ** 2.2 + lying[i]![x]! * 0.035 * open) ** (1 / 2.2); }
     }
     if (seen) { this.seen(s, seen, land!); }
   }
@@ -204,8 +244,8 @@ export class Raised {
     const tone = (land?.whole ? 1.06 - 0.3 * down : 1.06 - 0.8 * down ** 1.3) * (lip ? 1.25 : 1) * (0.86
       + 0.28 * rows.fine[x]!)
       * (cave ? 0.85 + 0.3 * rows.mid[x]! : this.brick(x, below + course * 8, course, 0.72));
-    const without = land?.whole ? Raised.open : Raised.without;
-    for (let i = 0; i < 3; i++) { rgba[q + i] = face[i]! * tone * without[i]!; }
+    const without = land?.whole ? Raised.open : Raised.without, shut = 1 - 0.42 * (this.of.glass?.mask[x] ?? 0);
+    for (let i = 0; i < 3; i++) { rgba[q + i] = face[i]! * tone * without[i]! * shut; }
     rgba[q + 3] = Raised.outer;
   }
   // The joints between the stones of a wall: at the foot of each course, and between one stone and the next in it.
@@ -222,7 +262,11 @@ export class Raised {
   }
   // The windows that are seen from without.
   private pane(q: number, wall: number, x: number, below: number): void {
-    const { cut, rgba, of: { panes, outside: { deep } } } = this;
+    const { cut, rgba, of: { panes, sheet: { unit }, outside: { deep } } } = this;
+    if (panes?.jewelled(wall)) {
+      if (panes.dark(wall, x, [(deep - below) / unit, (deep + cut) / unit])) { for (let k = 0; k < 3; k++) { rgba[q + k] = panes.rgb[k]!; } }
+      return;
+    }
     if (!panes?.outside(wall, x, (below + cut) / (deep + cut))) { return; }
     rgba[q] = panes.rgb[0]!; rgba[q + 1] = panes.rgb[1]!; rgba[q + 2] = panes.rgb[2]!;
   }
@@ -235,7 +279,8 @@ export class Raised {
       course = Math.max(3, Math.floor(unit * tall / 3));
     // It is seen from without where no floor is before it.
     const without = !walls.pier?.[s] && (walls.before[s] || (!under && (open.at[s + wide] ?? 0) <= 0.5));
-    const glass = panes !== undefined && (panes.side(s) ?? 3) !== 3;
+    const glass = panes !== undefined && !panes.jewelled(s) && (panes.side(s) ?? 3) !== 3;
+    const shut = 1 - 0.62 * (this.of.glass?.mask[x] ?? 0);
     const above = s >= wide ? open.at[s - wide]! : 0, lip = 1 + 0.35 * Math.max(0, above - open.at[s]!);
     const own = this.rooms.faces[Math.floor(x / unit)], face = own?.face ?? stone.face, { rock } = stone;
     const rim = walls.pier?.[s] ? walls.rim!.at : undefined;
@@ -244,8 +289,13 @@ export class Raised {
       if (k < y && this.rgba[(k * wide + x) * 4 + 3]) { continue; }
       const z = y - k, q = (k * wide + x) * 4, l = x * 3;
       if (high - z <= slope) {
-        if (glass) { panes!.above(s); this.put(q, panes!.rgb[0]!, panes!.rgb[1]!, panes!.rgb[2]!); continue; }
-        const tone = (1.18 + 0.28 * grain) * lip * (rim ? 0.5 + 0.42 * rim[s]! * (0.55 + 0.9 * rows.mid[x]!) : 1);
+        if (glass || panes?.jewelled(s) && panes.cut(s)) {
+          if (glass) { panes!.above(s); }
+          this.put(q, panes!.rgb[0]!, panes!.rgb[1]!, panes!.rgb[2]!);
+          continue;
+        }
+        const pale = rim ? 0.5 + 0.42 * rim[s]! * (0.55 + 0.9 * rows.mid[x]!) : 1;
+        const tone = (1.18 + 0.28 * grain) * lip * shut * pale;
         this.put(q, rock[0] * tone * (0.72 + 0.28 * wallLit[l]!), rock[1] * tone * (0.72 + 0.28 * wallLit[l + 1]!),
           rock[2] * tone * (0.72 + 0.28 * wallLit[l + 2]!));
         continue;
@@ -266,6 +316,7 @@ export class Raised {
       const boulder = rim && shapes?.monoliths ? this.boulder(x, k) : 0;
       const brick = cave || boulder ? 1 : own?.plain ? RoomRow.plaster(z / high) : this.brick(x, z, course, 0.74);
       const tone = 0.86 * (boulder || rough) * brick * (0.46 + 0.54 * Math.min(1, z * 1.25 / (unit * tall)));
+      if (panes?.jewelled(s)) { this.glass(q, [s, x, z], tone, face); continue; }
       this.put(q, face[0] * tone * wallLit[l]!, face[1] * tone * wallLit[l + 1]!, face[2] * tone * wallLit[l + 2]!);
     }
     top[x] = Math.min(top[x]!, from);
@@ -274,6 +325,23 @@ export class Raised {
   private boulder(x: number, y: number): number {
     const { grains: { fine }, pits, of: { sheet: { off: [ox, oy] } } } = this;
     return 0.66 + 0.5 * pits.point(x + ox, y + oy) + 0.16 * fine.point(x + ox, y + oy);
+  }
+  // A wall with coloured glass in it: the glass, the stone cut back to it, which takes its colour, and its light on the
+  // wall beside it and below.
+  private glass(q: number, [s, x, z]: readonly [number, number, number], tone: number, face: Colour): void {
+    const { wallLit, of: { glass, panes, sheet: { unit } } } = this, { on, along } = panes!.place(s, x);
+    const { bay, panel } = glass!.seen.get(on)!, up = (z - 0.5) / unit, clear = panel.clear(along, up), rgb: Rgb = [0, 0, 0];
+    panel.read([along, up], -1, rgb); panel.read([along, up], 0, rgb, 0.34);
+    const by = bay.by(along), foot = up < by.sill && Math.abs(along - by.at) < by.wide / 2 + Bay.splay, right = along > by.at;
+    const cut = Math.max(0, 1 + Math.min(0, panel.near(along, up)) / Bay.splay / (foot ? 1.5 : 1)), spill: Rgb = [0, 0, 0];
+    if (clear < 1) { panel.read([along, up + 0.1], 1, spill); panel.read([along, up + 0.34], 1, spill, 0.5); }
+    for (let k = 0; k < 3; k++) {
+      // The stone is cut slanting: dark on the left, where no light comes to it, and light on the right and at its foot.
+      const stone = (face[k]! / 255 * tone * (1 - (right ? 0.3 : 0.62) * cut) * wallLit[x * 3 + k]!) ** 2.2
+        + spill[k]! * (0.2 + (foot ? 2.6 : right ? 1.9 : 0.5) * cut ** 1.5);
+      this.rgba[q + k] = 255 * GlassLight.screen(rgb[k]! * 1.25 * clear + stone * (1 - clear));
+    }
+    this.rgba[q + 3] = 255;
   }
   private thing(s: number, [x, y]: readonly [number, number], high: number, last: number): void {
     const { top, rows, lit, wallLit, turned, of: { things: { paint, glow, high: tall },
@@ -285,8 +353,9 @@ export class Raised {
     const under = paint[p + wide * 4 + 3]! > 0.5 ? tall[s + wide]! * Raised.over : high,
       slope = Math.min(unit / 4, Math.ceil(Math.max(0, high - under)));
     const [r, g, b] = [paint[p]!, paint[p + 1]!, paint[p + 2]!], fire = glow[s];
-    const [lr, lg, lb] = fire ? [1, 1, 1] : [Math.max(lit[l]!, wallLit[l]! * 0.8),
-      Math.max(lit[l + 1]!, wallLit[l + 1]! * 0.8), Math.max(lit[l + 2]!, wallLit[l + 2]! * 0.8)];
+    const of = (row: Row): Colour => fire ? [1, 1, 1] : [Math.max(row[l]!, wallLit[l]! * 0.8),
+      Math.max(row[l + 1]!, wallLit[l + 1]! * 0.8), Math.max(row[l + 2]!, wallLit[l + 2]! * 0.8)];
+    const [lr, lg, lb] = of(lit), sunned = this.sunned(x) && !fire;
     const depth = this.of.things.thickness?.[s] ?? 0;
     const bottom = depth ? Math.min(y, from + depth - 1) : y;
     for (let k = Math.min(bottom, last, top[x]! - 1); k >= from; k--) {
@@ -296,6 +365,9 @@ export class Raised {
         ? rough * (slope > 1 ? 1 + 0.3 * side : 1.08)
         : up <= slope ? rough * (0.92 + 0.42 * side) : (0.8 + 0.36 * side) * (1 - 0.4 * up / high);
       this.put(q, r * tone * lr, g * tone * lg, b * tone * lb);
+      if (sunned) {
+        this.sun(q, [r * tone, g * tone, b * tone], up <= slope ? 1 : Math.max(0.05, 0.1 + 0.8 * side), [x, y, high - up]);
+      }
     }
     if (bottom === y) { top[x] = Math.min(top[x]!, from); }
   }
