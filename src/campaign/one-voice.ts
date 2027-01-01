@@ -9,9 +9,10 @@ import { Happenings, type Happening } from './happening';
 import type { Hears, Host, Telling } from './one-story';
 
 // One person says one thing unasked as the company comes in (OR-14244): what is nearest to what it has just done, and
-// what they have of another story waits for its next act there, or the next time it comes. Up from the crypt with the
-// founder's tub, a company had been told by the shrine-keeper, in the one breath, of a party gone in for a king's horn,
-// of the bed there was for it, since it had left the founder his bracers, and of the seed he lent every farm.
+// what they have of another story waits for its next act there, a talk with them included, or the next time it comes.
+// Up from the crypt with the founder's tub, a company had been told by the shrine-keeper, in the one breath, of a party
+// gone in for a king's horn, of the bed there was for it, since it had left the founder his bracers, and of the seed he
+// lent every farm.
 // What answers an act done where they are is that act's own; nor does a question put wait here (OneStory), nor what the
 // clock has a part in, nor a warning of who lies in wait, nor anything done to the company; and what one story has them
 // say is one thing, as its author wrote it.
@@ -26,8 +27,6 @@ export class OneVoice {
     if (!hears(rule, binding)) {
       return rule.anchor === 'near' && Anchoring.perceives(this.before, player, by, 'near');
     }
-    // The company has just had their answer to something: that is their word for now.
-    if (this.act?.speaker === by && !this.came(world, player)) { return true; }
     const others = (world.module.rules ?? []).filter(r => OneVoice.speaker(r) === by && OneVoice.apart(r, rule));
     if (!others.length) { return false; }
     const ids = new Set(others.map(r => r.id));

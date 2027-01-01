@@ -47,12 +47,12 @@ describe('one person says one thing unasked as the company comes in', () => {
     expect(Church.told(t)).toEqual([Church.coat]);
     expect(Church.told(await Church.start('Take the bell', 'Leave the coat'))).toEqual([Church.coat]);
   });
-  it('keeps it past their answer to what the company asks them', async () => {
+  // A talk with them is an act there as any is: whoever had known the company, and had said so only as it talked with
+  // them, had never said it at all (old-ties.test.ts).
+  it('has it said at a talk with them, where that is the next act there', async () => {
     const t = await Church.start();
     await t.play('Ask about the door');
-    expect([t.journey.latest, Church.told(t)]).toEqual([expect.stringContaining('Oak'), []]);
-    await t.play('Look at the door');
-    expect(Church.told(t)).toEqual([Church.coat]);
+    expect([t.journey.latest, Church.told(t)]).toEqual([expect.stringContaining('Oak'), [Church.coat]]);
   });
   it('keeps the other for the next time, where the company goes first', async () => {
     const t = await Church.start();
@@ -62,10 +62,10 @@ describe('one person says one thing unasked as the company comes in', () => {
     expect(Church.told(t)).toEqual([Church.coat]);
   });
   it('stops a journey for their word, and not for what they kept back of it the last time', async () => {
-    const fresh = await Church.start('Leave the coat'), kept = await Church.start();
-    // His question is there to be answered whenever they come, so that whatever he says stops them; and what they learn
-    // of the steps on the way down is nothing to what he kept back.
-    for (const t of [fresh, kept]) { await t.play('Ask about the door', 'To the crypt'); }
+    // His question is there to be answered whenever they come, so that whatever he says stops them.
+    const asked = ['To the church', 'Ask about the door', 'To the crypt', 'Leave the coat'];
+    const fresh = await Church.start(...asked), kept = await Church.start(...asked, 'Take the bell');
+    for (const t of [fresh, kept]) { await t.play('To the crypt'); }
     await fresh.play('Take the bell');
     const [stopped, past] = [await Church.out(fresh), await Church.out(kept)];
     expect([stopped.arrived, stopped.stopped, stopped.legs.length]).toEqual([false, 'The old bell', 1]);
