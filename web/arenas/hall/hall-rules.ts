@@ -1,3 +1,4 @@
+import type { PackAsked } from '../../../src/presentation/pack-told';
 import { HallClock } from '../../../src/survival/hall-clock';
 import type { Hand, Place, Standing } from '../../../src/survival/hall-types';
 import type { Floor } from './hall-room';
@@ -38,8 +39,15 @@ export class HallRules {
   }
   // What is still said of a run that another has taken the place of is let go.
   private said({ data }: MessageEvent<Said>): void {
-    if ('ready' in data) { this.you = data.ready; } else if (this.you) { this.heard.push(data); }
+    if ('ready' in data) { this.you = data.ready; return; }
+    if (!this.you) { return; }
+    if ('pack' in data) { this.you = data.you; this.packed?.(data); return; }
+    this.heard.push(data);
   }
+  // What is asked of the things of whoever plays, or only to be shown them, while nobody goes anywhere; and who hears
+  // how they are after it.
+  packed?: (said: Extract<Said, { pack: unknown }>) => void;
+  packs(asked: PackAsked | 'shown'): void { this.far?.postMessage({ pack: asked }); }
   // Done at the next tick there is.
   does(hand: Hand): void { this.hand = { ...this.hand, ...hand }; }
   // So many milliseconds gone by, in which they came to a place.
