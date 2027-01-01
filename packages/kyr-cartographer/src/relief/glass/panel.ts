@@ -57,7 +57,8 @@ export class Panel {
     const i = Math.floor(x), j = Math.floor(y), u = x - i, v = y - j, w = this.wide, s = j * w + i;
     for (let k = 0; k < 3; k++) {
       const { at } = this.soft[n]![k]!;
-      out[k]! += much * ((at[s]! * (1 - u) + at[s + 1]! * u) * (1 - v) + (at[s + w]! * (1 - u) + at[s + w + 1]! * u) * v);
+      const low = at[s]! * (1 - u) + at[s + 1]! * u, high = at[s + w]! * (1 - u) + at[s + w + 1]! * u;
+      out[k]! += much * (low * (1 - v) + high * v);
     }
   }
   // How far within its glass a point is, in squares, and less than nothing without.

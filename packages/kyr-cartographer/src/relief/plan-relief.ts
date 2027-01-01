@@ -96,6 +96,17 @@ export class PlanRelief {
     for (let s = 0; s < out.at.length; s++) { out.at[s]! /= share.at[s]! + 0.01; }
     return out;
   }
+  // The same in two: the floor with no sun, and the light of the sun through its coloured glass, black where there is
+  // none.
+  // The one added to the other is the whole to the last bit, and so much of the light is as much of the sun: whoever
+  // shows the floor lays the light on as it is kept, and dims it as a cloud goes by, and works out nothing of it.
+  sunlight(here?: string): { still: Picture; sun: Picture } {
+    const still = this.picture(here, 0), sun = this.picture(here);
+    for (let s = 0; s < sun.rgba.length; s++) {
+      sun.rgba[s] = s % 4 === 3 ? 255 : still.rgba[s - s % 4 + 3] ? sun.rgba[s]! - still.rgba[s]! : 0;
+    }
+    return { still, sun };
+  }
   // What a building has lying on its floors, laid on lies; and where of that there is water, or what is as wet.
   private marked(lies: Brush): Record<Wet, Field> {
     const { sheet } = this, [water, lava, ice] = [sheet.coarse(), sheet.coarse(), sheet.coarse()];
@@ -109,10 +120,11 @@ export class PlanRelief {
     const far = !shapes || shapes.land === 'under' ? 3 : shapes.marks.some(m => m.lies === 'ground') ? 9 : 5;
     return [x - far, y - far, w + 2 * far, h + 2 * far];
   }
-  // here: the room the company is in, lit by its lantern.
-  picture(here?: string): Picture {
+  // here: the room the company is in, lit by its lantern. sun: how much of it there is outside, where coloured glass
+  // lights a room.
+  picture(here?: string, sun = 1): Picture {
     const { sheet: { wide, tall, unit, from }, part } = this;
-    const { rgba } = new Raised(this, this.lamplight.lantern(this.plan, here));
+    const { rgba } = new Raised(this, this.lamplight.lantern(this.plan, here), sun);
     if (!part) { return { wide, tall, rgba, box: [from.left, from.top, from.across, from.down] }; }
     const [w, h] = [part[2] * unit, part[3] * unit], off = PlanRelief.about * unit;
     const out = new Uint8ClampedArray(w * h * 4);
