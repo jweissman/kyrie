@@ -9,9 +9,9 @@ import type { Rat } from './hall-rats';
 import { HallTaken } from './hall-taken';
 
 // One burning of both hands: since when, in seconds; how long it is held, and how far it goes; the moments of it, and
-// where it has been on the floor.
-interface Burning { id: number; since: number; lasts: number; far: number; large: number; aimed: Aimed[];
-  burnt: { at: Point; t: number }[] }
+// where it has been on the floor. aim: which way it is held, by the compass, and to: which way the rules last said.
+interface Burning { id: number; aim: number; to: number; since: number; lasts: number; far: number; large: number;
+  aimed: Aimed[]; burnt: { at: Point; t: number }[] }
 
 // The flames out of the hands of whoever plays (HallFlames), as the page carries them by the frame: where the hands
 // were, and which way they were held, at every frame of late, which all that is seen of them is a function of.
@@ -24,18 +24,24 @@ export class HallJets {
   clear(): void { this.all = []; }
   // level: of whoever plays; their flames are the greater for it.
   told(r: Happening, level = 1): void {
+    const last = this.all.at(-1), aim = 'way' in r && r.way ? Math.atan2(r.way[1], r.way[0]) : 0;
+    if (r.kind === 'sweeps' && last) { last.to = aim; }
     if (r.kind === 'fans') {
-      this.all.push({ id: ++this.many, since: 0, lasts: r.lasts ?? 0.4, far: r.far, large: HallTaken.grown(level),
-        aimed: [], burnt: [] });
+      this.all.push({ id: ++this.many, aim, to: aim, since: 0, lasts: r.lasts ?? 0.4, far: r.far,
+        large: HallTaken.grown(level), aimed: [], burnt: [] });
     }
   }
-  on(ms: number, at: Point, facing: number): void {
+  // Which way the hands are held, by the compass.
+  get aim(): number { return this.all.at(-1)?.aim ?? 0; }
+  on(ms: number, at: Point): void {
     for (const one of this.all) {
       one.since += ms / 1000;
       const { since, lasts, aimed, burnt, far } = one, { runs } = BurningHands.times, { kept, marks } = HallJets;
       if (since > lasts + runs) { continue; }
-      const way: Point = [Math.cos(facing), Math.sin(facing)];
-      aimed.push({ t: since, hands: [HallJets.hand(at, facing, -1), HallJets.hand(at, facing, 1)], way });
+      // The rules say it thirty times a second, and it goes to that evenly.
+      one.aim += HallJets.turn(one.to - one.aim) * (1 - Math.exp(-ms / 45));
+      const { aim } = one, way: Point = [Math.cos(aim), Math.sin(aim)];
+      aimed.push({ t: since, hands: [HallJets.hand(at, aim, -1), HallJets.hand(at, aim, 1)], way });
       while (aimed[1] && aimed[1].t < since - kept) { aimed.shift(); }
       if (since > 0.4 && since < lasts + 0.2 && since - (burnt.at(-1)?.t ?? 0) > marks) {
         const off = far * (0.55 + 0.42 * (burnt.length * 0.618 % 1));
@@ -44,6 +50,7 @@ export class HallJets {
     }
     this.all = this.all.filter(one => one.since < BurningHands.over(one));
   }
+  private static turn(by: number): number { return Math.atan2(Math.sin(by), Math.cos(by)); }
   // Where a hand is that is held out, of somebody who stands at a place and faces one way. side: -1 for the left.
   private static hand([x, y]: Point, facing: number, side: number): Held {
     const [right, before, up] = Deeds.spread(side), { tall } = ArenaFigure;

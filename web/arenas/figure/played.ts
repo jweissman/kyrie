@@ -83,12 +83,13 @@ export class PersonPlayed implements Played {
       : PersonPlayed.between(walks, poses.at('run', gone, stance), (pace - walk) / (run - walk));
   }
   // An arm flung toward a place, or both held out, while the rest of them stands or goes as it did.
-  private lives({ facing, gone, pace, looses, spreads = 0 }: Body, stance: Stance, seconds: number): Between {
+  private lives({ facing, gone, pace, looses, spreads = 0, aims }: Body, stance: Stance, seconds: number): Between {
     const { paces: { walk } } = PersonPlayed, move = pace < 0.15 ? 'stand' : pace < (walk + 1) / 2 ? 'walk' : 'run';
     const still = move === 'stand', part = still ? seconds / Moves.lasts.stand : gone;
     const [now, one, two] = [0, 0.05, 0.09].map(late => {
       const pose = Poses.of(stance, move, part - (still ? 0 : late));
-      return spreads ? Deeds.spreads(pose, spreads) : looses ? Deeds.looses(pose, looses.aim - facing, looses) : pose;
+      return spreads ? Deeds.spreads(pose, spreads, aims)
+        : looses ? Deeds.looses(pose, looses.aim - facing, looses) : pose;
     });
     return this.poses.lives(Bones.of(now!, [one!, two!]));
   }
