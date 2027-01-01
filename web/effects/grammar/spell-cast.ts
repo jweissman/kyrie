@@ -4,8 +4,10 @@ import { type Drawn, DrawnPlaces } from './spell-drawn';
 import { meaningLooks, momentLooks, momentTimes, shapeLooks, strengths, strikes, substanceLooks } from './values';
 
 // A spell as it is being cast: a name of its own; its four parts; whose hand it is from, and how high that is; where it
-// is sent, or whom it finds; and how long since, in seconds.
-export interface Cast { key: string; parts: Parts; from: Point; up: number; to: Point; since: number }
+// is sent, or whom it finds; and how long since, in seconds. finds: everybody it falls on, where that is not one at the
+// place it is sent to.
+export interface Cast { key: string; parts: Parts; from: Point; up: number; to: Point; since: number;
+  finds?: readonly Point[] }
 // What is drawn of it, and what it lights.
 export interface Seen { drawn: Drawn[]; lights: Effect[] }
 type Much = Pick<Drawn, 'of' | 'strong' | 'heart' | 'come'> & { worn: number };
@@ -113,8 +115,12 @@ export class SpellCast {
     return [{ ...one!, figure: 'warning', lies: true, up: 0, ...line && { kind: shapeLooks.line.kind, at: from, wide: 0.16,
       long: Math.hypot(to[0] - from[0], to[1] - from[1]) } }];
   }
-  // What it means, at the feet of whoever it falls on.
+  // What it means, at the feet of everybody it falls on.
   static means(cast: Cast, name: MomentName, part: number): Drawn[] {
+    const { finds = [cast.to] } = cast;
+    return finds.flatMap((to, i) => SpellCast.meant({ ...cast, key: `${cast.key}/${i}`, to }, name, part));
+  }
+  private static meant(cast: Cast, name: MomentName, part: number): Drawn[] {
     const { key, parts: { means, of }, to } = cast, { left } = SpellCast.times(cast);
     const { kind, far: [a, b], lasts: stays } = meaningLooks[means], began = name === 'struck', u = 1 - (1 - part) ** 2;
     if (kind < 0) { return []; }

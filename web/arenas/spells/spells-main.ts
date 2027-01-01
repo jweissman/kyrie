@@ -77,9 +77,11 @@ class SpellsMain {
     if (!of) { delete this.scene; return; }
     this.scene = { of, began: performance.now(), ...of.parts && { plays: new SpellScene(of.key, of.parts) } };
     for (const row of document.querySelectorAll('#list [aria-current]')) { row.removeAttribute('aria-current'); }
-    const row = SpellsMain.at('list').children[this.now]!;
+    const list = SpellsMain.at('list'), row = list.children[this.now] as HTMLElement;
     row.setAttribute('aria-current', 'true');
-    row.scrollIntoView({ block: 'nearest' });
+    // The list alone goes to it: on a narrow page the stage stays where it is.
+    const up = row.offsetTop - list.offsetTop, { scrollTop, clientHeight } = list;
+    if (up < scrollTop || up + row.offsetHeight > scrollTop + clientHeight) { list.scrollTop = up - clientHeight / 2; }
     const { parts, name, level, school, how, why, hand } = of;
     SpellsMain.at('name').textContent = this.hides ? `Spell ${this.now + 1}` : name;
     SpellsMain.at('told').textContent = this.hides ? 'What does it do, and of what is it made?' : [

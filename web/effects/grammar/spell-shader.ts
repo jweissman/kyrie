@@ -47,7 +47,8 @@ float deep(vec2 p) {
     float u = clamp(p.x, 0.0, max(0.01, L * come));
     return W * (k < 1.5 ? 0.75 + 0.25 * u / L : 1.0) - length(p - vec2(u, 0.0));
   }
-  if (k < 3.5) { return min((p.x * 0.5 - abs(p.y)) * 0.894 + 0.06, L * come - r); }
+  // A quarter of a circle.
+  if (k < 3.5) { return min((p.x - abs(p.y)) * 0.707 + 0.06, L * come - r); }
   // It has a height: half a ball of it, which from where it is seen goes up past what it covers; and its middle clears.
   if (k < 4.5) {
     r = length(p / vec2(1.0, p.y > 0.0 ? 1.41 : 1.0));

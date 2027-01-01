@@ -35,7 +35,7 @@ export class DrawnPlaces {
     const m = 0.08, far = long + wide + m, { bolt, line, cone, spread, wall, touch } = shapeLooks;
     if (kind === bolt.kind) { return [-far, -wide * 1.5 - m, wide * 1.5 + m, wide * 1.5 + m]; }
     if (kind <= line.kind) { return [-wide - m, -wide * 1.5 - m, long * come + wide + m, wide * 1.5 + m]; }
-    if (kind === cone.kind) { const on = long * come + m; return [-m, -on / 2 - m, on, on / 2 + m]; }
+    if (kind === cone.kind) { const on = long * come + m; return [-m, -on * 0.72 - m, on, on * 0.72 + m]; }
     if (kind <= spread.kind) { const on = long * come * 1.1 + m; return [-on, -on, on, on * 1.42]; }
     if (kind === wall.kind) { return [-0.2, -0.15, long * come + 0.2, high * 1.1]; }
     if (kind === touch.kind) { const on = long * 1.9 + wide + m; return [-on, -on * 1.75, on, on * 1.75]; }
