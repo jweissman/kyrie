@@ -47,7 +47,12 @@ export class SeenBelow {
     // What is seen from a gate of it is known from the first, and is no room.
     const far = (plan.shapes?.views ?? []).map(({ at: [x, y] }) => ({ name: foot, outline: this.about([x, y]) }));
     return { arena: kind, path, box, foot, rooms: [...own, ...far].map(({ name, outline }) =>
-      ({ name, line: outline.map(([x, y]): Point => [x + dx, y + dy]) })) };
+      ({ name, line: outline.map(([x, y]): Point => [x + dx, y + dy]) })).filter(r => this.reaches(r.line, box)) };
+  }
+  // Whether any of a room is in the picture.
+  private static reaches(line: readonly Point[], [x, y, w, h]: Box): boolean {
+    const [across, down] = [0, 1].map(i => line.map(p => p[i]!)) as [number[], number[]];
+    return Math.max(...across) > x && Math.min(...across) < x + w && Math.max(...down) > y && Math.min(...down) < y + h;
   }
   private static about([x, y]: Point): Point[] {
     const { deep } = Vista;
