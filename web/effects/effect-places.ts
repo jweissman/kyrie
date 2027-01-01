@@ -6,10 +6,10 @@ export interface Fire {
   name: string; kind: string; at: Point; wide: number; high: number; bright: number; reach: number;
 }
 
-// What burns in an arena.
+// What burns in an arena. A sheet's reach is as far as a fire lights plainly; its last light goes some way past that.
 export class EffectPlaces {
   static of(fires: readonly Fire[] = []): Effect[] {
     return fires.map(({ name: key, at, wide: size, high, bright, reach }) =>
-      ({ key, at, size, high, bright, reach, substance: 'fire', shape: 'ball' }));
+      ({ key, at, size, high, bright, reach: reach * 1.6, substance: 'fire', shape: 'ball' }));
   }
 }
