@@ -247,6 +247,27 @@ describe('the patterns of a great place', () => {
     });
     expect(new Set(silhouettes).size).toBe(names.length);
   });
+  it('gives each shrine fitting a distinct silhouette in the sanctuary', () => {
+    const roles = StoodPlaces.roles(stands as unknown as StandTable, 'abbey');
+    const as = { id: 'test', kind: 'abbey', principle: 'one', seed: 4, land: 'under', theme: 'manor' } as const;
+    const places = [{ id: 'one', depth: 0, role: 'shrine' }];
+    const asked = StoodPlaces.asked({ entry: 'one', places, ways: [] }, roles, as, book);
+    const plan = StructurePlan.of(StructureStood.of(asked)!);
+    expect(plan.fixtures.some(f => f.kind === 'tree' || f.kind === 'cypress')).toBe(false);
+    const shrine = plan.fixtures.find(f => f.kind === 'shrinework')!;
+    expect(table.cycles.shrine).toContain(shrine.prop!.name);
+    const shapes = table.cycles.shrine!.map(name => {
+      const fixtures = [{ ...shrine, prop: book.patterns.of(name) }];
+      const { things } = new PlanRelief({ ...plan, fixtures }, 14);
+      const pixels = new Set<number>();
+      for (const row of things.surfaces!.values()) {
+        for (let i = 0; i < row.length; i += 5) { pixels.add(row[i + 1]! * things.wide + row[i]!); }
+      }
+      expect(pixels.size, name).toBeGreaterThan(40);
+      return [...pixels].sort((a, b) => a - b).join();
+    });
+    expect(new Set(shapes).size).toBe(shapes.length);
+  });
   it('fits a great instrument into the commons and keeps its parts together when the map turns', () => {
     const roles = StoodPlaces.roles(stands as unknown as StandTable, 'academy');
     const places = [{ id: 'one', depth: 0, role: 'commons' }];

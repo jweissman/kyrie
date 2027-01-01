@@ -29,6 +29,7 @@ export class StoodGreen {
   // About a building: trees that stand near it and clear of it, and none in its ditch or before the way in.
   static land(plan: FloorPlan, seed: string, [gx, gy]: Point): StructureFixture[] {
     const green = new StoodGreen(new Chance(`${seed} land`)), { width, height, floor, shapes } = plan;
+    if (shapes!.land === 'under') { return []; }
     const water = shapes!.marks.filter(m => m.lies === 'water');
     for (let i = 0; i < 260; i++) {
       const x = green.chance.whole(`x ${i}`, 0, width - 3), y = green.chance.whole(`y ${i}`, 0, height - 3);

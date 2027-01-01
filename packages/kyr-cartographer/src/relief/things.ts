@@ -52,7 +52,7 @@ export class Things {
     }
     if (Fittings.paint(kind, placed, this.by)) { return; }
     if (prop) {
-      new PropPainter(this.by, placed).paint(prop, kind === 'inlay' || kind === 'worktable');
+      new PropPainter(this.by, placed).paint(prop, kind);
       this.by.on.profile(at, Fittings.depth(kind));
       return;
     }

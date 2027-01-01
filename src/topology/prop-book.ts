@@ -15,9 +15,9 @@ export class PropBook {
   private readonly cycles: PropTable['cycles'];
   constructor(private readonly table: PropTable) {
     const tools = Object.entries(table.professions).map(([id, [a, b]]): [string, Part[]] =>
-      [`profession/${id}`, [['bench', 0, 0, 100, 100, 31], [a, 9, 12, 39, 62, 42], [b, 49, 12, 36, 62, 42]]]);
+      [`profession/${id}`, [['bench'], [a, 11, 14, 35, 72, 42], [b, 53, 14, 35, 72, 42]]]);
     const panels = Object.entries(table.ancestries).map(([id, [a, b]]): [string, Part[]] =>
-      [`ancestry/${id}`, [['pedestal'], [a, 32, 12, 32, 67, 39], [b, 11, 24, 22, 46, 39], [b, 64, 24, 22, 46, 39, 2]]]);
+      [`ancestry/${id}`, [['pedestal'], [a, 33, 16, 34, 68, 39], [b, 8, 25, 24, 50, 39], [b, 68, 25, 24, 50, 39, 2]]]);
     this.cycles = { ...table.cycles, professions: tools.map(([id]) => id), ancestries: panels.map(([id]) => id) };
     this.patterns = new PropPatterns({ ...table.patterns, ...Object.fromEntries([...tools, ...panels]) });
   }

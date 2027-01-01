@@ -1,3 +1,4 @@
+import type { Sacred } from './sanctuary';
 import type { Species } from './trees';
 import type { Mechanism } from './instrument';
 import type { Colour } from './brush';
@@ -35,6 +36,10 @@ const planks = [b(dark, 11, 88), b(wood, 11, 87), l(gold, 12, 82)];
 const beads = [d(red, 25, 1.3), d(light, 55, 1.3), d(jade, 85, 1.3)];
 
 export const motifs = {
+  feet: { shrine: 'tripod' }, embers: { shrine: 'fireBowl' }, solarBasin: { shrine: 'sunPool' },
+  bellFrame: { shrine: 'belfry' }, taperStand: { shrine: 'lights' }, incense: { shrine: 'censer' },
+  vessels: { shrine: 'ewers' }, prayerWheel: { shrine: 'wheel' }, twinBase: { shrine: 'steps' },
+  lintel: { shrine: 'gateway' },
   bronzeDais: 'foundation', lunarTrain: 'lunar', planetTrain: 'sunEngine', eclipseArm: 'eclipse',
   tideBasin: 'tide', beadFrame: 'reckoner', armillary: 'meridian', pipeBank: 'pipes',
   crook: [l(gold, 39, 32, 51, 72, 74, 64)],
@@ -68,7 +73,7 @@ export const motifs = {
   rope: [rim, d(wood, 55, 3), d(ink, 55, 1.7), l(light, 55, 89)],
   paw: [d(bone, 56, 2.6), d(gold, 23, 1.2), d(gold, 52, 1.2), d(gold, 83, 1.2)],
   puppet: [d(bone, 52, 1.8), l(red, 24, 55, 84), l(gold, 38, 55, 78)],
-  hourglass: [p(bone, 21, 81, 29, 89), l(wood, 11, 91), l(wood, 19, 99), p(gold, 56, 38, 78)],
+  hourglass: [p(bone, 21, 81, 55), p(bone, 55, 29, 89), l(wood, 11, 91), l(wood, 19, 99), p(gold, 56, 38, 78)],
   horn: [p(bone, 11, 25, 57, 94, 88, 49, 16), l(gold, 73, 98)],
   knot: [l(gold, 19, 82, 84, 28, 22, 89)],
   sandals: [l(wood, 23, 28), l(gold, 14, 26, 44), l(wood, 72, 77), l(gold, 53, 75, 93)],
@@ -225,5 +230,5 @@ export const motifs = {
   sapphire: [p(blue, 51, 95, 59, 15), p(steel, 51, 55, 15)],
   ruby: [p(red, 51, 95, 59, 15), p(bone, 51, 55, 15)],
   chart: [page, l(blue, 11, 35, 78), l(red, 26, 53, 83), l(red, 62, 84)],
-} satisfies Record<string, Stroke[] | { tree: Species } | Mechanism | 'bound' | 'spread' | 'fountain'
+} satisfies Record<string, Stroke[] | { tree: Species } | { shrine: Sacred } | Mechanism | 'bound' | 'spread' | 'fountain'
   | 'guard' | 'victory' | 'bust' | 'enthroned'>;

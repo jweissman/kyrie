@@ -89,7 +89,22 @@ export class Instrument extends Solid {
   }
   private tide(): void {
     this.turn(brass, 0, 0, 50, 115, 78, 132, 82, 132, 82, 119, 59, 119);
-    this.turn([54, 143, 154], 0, 0, 75, 121, 75, 0);
+    this.turn([31, 106, 132], 0, 0, 75, 121, 75, 0);
+    this.turn([53, 151, 157], 0, 0, 76, 92, 76, 0);
+    for (let i = 0; i < 24; i++) {
+      const a = i * tau / 24, x = Math.cos(a), y = Math.sin(a), r = i % 3 ? 105 : 92;
+      this.rod(pale, i % 3 ? 1.6 : 3, [x * r, y * r, 77], [x * 117, y * 117, 77]);
+    }
+    // A pair of crests, opposite one another along the moon's arm.
+    for (const r of [62, 76]) {
+      let last: Vertex = [r, 0, 77];
+      for (let i = 1; i <= 48; i++) {
+        const a = i * tau / 48, d = r + 11 * Math.sin(2 * a);
+        const next: Vertex = [d * Math.cos(a), d * Math.sin(a), 77];
+        this.rod([157, 218, 203], 2, last, next);
+        last = next;
+      }
+    }
     this.spindle(126); this.planet(blue, 33, 0, 0, 145);
     for (const x of [-115, 115]) {
       for (const y of [-115, 115]) {
@@ -128,7 +143,7 @@ export class Instrument extends Solid {
     this.ring(brass, 128, 150, 1.3, 1.13, 7);
     this.ring(gold, 95, 150, 0.24, 0.31, 5);
     this.rod(bronze, 6, [-134, -19, 66], [134, 19, 234]);
-    this.globe(blue, 0, 0, 150, 46); this.globe(pale, 134, 19, 234, 17);
+    this.planet(blue, 46, 0, 0, 150); this.globe(pale, 134, 19, 234, 17);
   }
   private pipes(): void {
     this.frame();

@@ -1683,6 +1683,11 @@ Feature: Dungeons and sites
     In: the patterns of a great place
     Test: roots the willow on the bank and keeps the ground open under each crown
 
+  Scenario: The seven fittings of a shrine are distinct in outline
+    Spec: test/structures-drawn.test.ts
+    In: the patterns of a great place
+    Test: gives each shrine fitting a distinct silhouette in the sanctuary
+
   Scenario: The parts of the great instrument turn with the floor
     Spec: test/structures-drawn.test.ts
     In: the patterns of a great place
