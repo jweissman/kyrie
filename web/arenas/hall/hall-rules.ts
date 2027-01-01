@@ -1,5 +1,6 @@
 import { HallClock } from '../../../src/survival/hall-clock';
 import type { Hand, Place, Standing } from '../../../src/survival/hall-types';
+import type { Floor } from './hall-room';
 import type { Said, Told, Trod } from './hall-told';
 
 // The worker as the page needs it: what is told to one, and what is heard of it.
@@ -19,16 +20,17 @@ export class HallRules {
   private was?: Place;
   // The key of a run nobody has asked for by name. A page that is not served in a secure way has no randomUUID.
   static key(): string { return crypto.getRandomValues(new Uint32Array(1))[0]!.toString(36); }
-  constructor(private readonly far: Far | undefined, key: string) {
+  // floor: the hall of every run there is here.
+  constructor(private readonly far: Far | undefined, key: string, floor?: Floor) {
     if (!far) { this.none = true; return; }
     far.onerror = this.stopped.bind(this);
     far.onmessage = this.said.bind(this);
-    this.opens(key);
+    this.opens(key, floor);
   }
   // A run begun, by its key.
-  opens(key: string): void {
+  opens(key: string, floor?: Floor): void {
     [this.you, this.heard, this.hand, this.was] = [undefined, [], {}, undefined];
-    this.far?.postMessage({ key });
+    this.far?.postMessage({ key, ...floor && { floor } });
   }
   private stopped({ message }: { message: string }): void {
     console.error('The rules of the hall have stopped', message);

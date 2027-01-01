@@ -13,6 +13,8 @@ export class HallHand {
   // How many steps on it thinks of, and how long each is, in squares.
   private static readonly steps = 8;
   private static readonly step = 1.6;
+  // Where it goes with nothing else to go for, if not the middle of the floor.
+  home?: Place;
   private at: Place;
   private aim = 0;
   private rests = 0;
@@ -56,7 +58,7 @@ export class HallHand {
     for (let i = 0; i < HallHand.ways; i++) {
       const aim = i * 2 * Math.PI / HallHand.ways;
       for (const turn of [0, 1, -1]) {
-        const worth = this.worth([aim, aim + turn], near, goal ?? [wide / 2, tall / 2], goal ? 1 : 0.2);
+        const worth = this.worth([aim, aim + turn], near, goal ?? this.home ?? [wide / 2, tall / 2], goal ? 1 : 0.2);
         if (worth > most) { [best, most] = [aim, worth]; }
       }
     }

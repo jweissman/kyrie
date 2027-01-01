@@ -1,5 +1,13 @@
 import { Runs, type Point, type Pointed } from 'kyr-cartographer';
+import type { Ground, Hall } from '../../../src/survival/hall-types';
+import { ArenaGround } from '../arena-ground';
 import type { Arena, Box } from '../arena-types';
+
+// A hall as the rules are told of it: its ground, where whoever plays begins, and its doors. And the same with all that
+// is seen of it. flies: where a bolt is stopped, in runs, if not where a body is: it goes over water.
+type Measured = Pick<Arena, 'wide' | 'tall' | 'fine'> & { step: readonly number[] };
+export type Floor = Hall & Measured & { flies?: readonly number[] };
+export type Room = Floor & { arena: Arena };
 
 // The plainest hall there is (OR-13983): a floor, a wall about it, and a few more to go behind. It is told as any other
 // arena is, so that whoever draws one can draw it; the play asks nothing else of it.
@@ -14,6 +22,45 @@ export class HallRoom {
   // The walls: those about it, and those within.
   static readonly walls: readonly Box[] = [[1, 0, 62, 1], [1, 39, 62, 1], [0, 0, 1, 40], [63, 0, 1, 40],
     [14, 10, 9, 1], [38, 8, 1, 10], [22, 26, 1, 6], [33, 27, 10, 1]];
+  static room(): Room {
+    const { start, doors } = this, arena = this.arena();
+    return { ...this.measured(arena), start, doors, arena };
+  }
+  // Any arena, as a hall to play in: whoever comes, comes by its gates and its stairs, and its water is gone round.
+  static of(arena: Arena): Room { return { ...this.told(arena), arena }; }
+  static told(arena: Pick<Arena, 'start' | 'spawns' | 'water'> & Measured): Floor {
+    const step = Runs.laid(arena.step, arena.wide * arena.tall * arena.fine ** 2);
+    for (const { at } of arena.water ?? []) { this.stops(step, arena, at); }
+    return { ...this.measured(arena), step: Runs.of(step), ...arena.water && { flies: arena.step },
+      start: arena.start.at, doors: (arena.spawns ?? []).map(s => s.at), indoors: true };
+  }
+  // What the rules are told of one, and no more.
+  static floor({ start, doors, indoors, flies, ...room }: Room): Floor {
+    return { ...this.measured(room), start, doors, ...indoors && { indoors }, ...flies && { flies } };
+  }
+  private static measured({ wide, tall, fine, step }: Measured): Measured {
+    return { wide, tall, fine, step };
+  }
+  static ground(floor: Floor): ArenaGround & Ground {
+    const { wide, tall, flies } = floor, ground = new ArenaGround(floor), size = [wide, tall] as const;
+    if (!flies) { return Object.assign(ground, { size }); }
+    const dry = new ArenaGround({ ...floor, step: flies });
+    return Object.assign(ground, { size, clear: dry.clear.bind(dry) });
+  }
+  // All within a line stops whoever would step there.
+  private static stops(step: Uint8Array, { wide, tall, fine }: Measured, line: readonly Point[]): void {
+    for (let j = 0; j < tall * fine; j++) {
+      const y = (j + 0.5) / fine, cuts: number[] = [];
+      for (const [i, [ax, ay]] of line.entries()) {
+        const [bx, by] = line.at(i - 1)!;
+        if (ay > y !== by > y) { cuts.push((bx - ax) * (y - ay) / (by - ay) + ax); }
+      }
+      cuts.sort((a, b) => a - b);
+      for (let n = 0; n + 1 < cuts.length; n += 2) {
+        step.fill(1, j * wide * fine + Math.round(cuts[n]! * fine), j * wide * fine + Math.round(cuts[n + 1]! * fine));
+      }
+    }
+  }
   static arena(): Arena {
     const { fine, size: [wide, tall], start, high } = this;
     return { key: 'one', kind: 'plain-hall', name: 'The practice hall', asks: 'Walk, and shoot.',

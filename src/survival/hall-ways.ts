@@ -1,4 +1,4 @@
-import type { Ground, Place } from './hall-types';
+import type { Ground, Parts, Place } from './hall-types';
 
 // The ways about a hall to whoever plays, for all who come after them at once (OR-14203): how far it is to them from
 // every part of the floor, found once whenever they have gone from one part to another, and read by every foe. No foe
@@ -12,6 +12,8 @@ export class HallWays {
   // How many ticks go by, at the least, before they are found again.
   private static readonly often = 3;
   private static readonly lost = 0x3fffffff;
+  // How far the ways go, in squares: nobody comes from further off.
+  private static readonly reach = 100;
   private readonly wide: number;
   private readonly fits: Uint8Array;
   private readonly far: Int32Array;
@@ -22,21 +24,27 @@ export class HallWays {
   // How many times it has been asked since it was last found again.
   private asked = 0;
   constructor(ground: Ground, [across, down]: Place) {
-    const { fine, round } = HallWays, wide = across * fine, tall = down * fine;
+    const { fine } = HallWays, wide = across * fine, tall = down * fine;
     this.wide = wide;
-    this.fits = new Uint8Array(wide * tall);
     this.far = new Int32Array(wide * tall);
-    for (let s = 0; s < this.fits.length; s++) {
-      const [x, y] = this.middle(s), at = ground.stood([x, y], round);
+    ({ fits: this.fits, out: this.out } = ground.parts ??= this.parts(ground, wide, tall));
+  }
+  private parts(ground: Ground, wide: number, tall: number): Parts {
+    const fits = new Uint8Array(wide * tall), { round } = HallWays;
+    for (let s = 0; s < fits.length; s++) {
+      const [x, y] = this.middle(s);
+      // Most of what is round a hall is wall, and is soon told by its middle.
+      if (!ground.clear([x - 0.25, y], [x + 0.25, y])) { continue; }
+      const at = ground.stood([x, y], round);
       // The edge of the floor is never stood on, so that no part is next to one that is not there.
       const edge = s < wide || s >= wide * (tall - 1) || s % wide === 0 || s % wide === wide - 1;
-      if (!edge && Math.hypot(at[0] - x, at[1] - y) < 0.05) { this.fits[s] = 1; }
+      if (!edge && Math.hypot(at[0] - x, at[1] - y) < 0.05) { fits[s] = 1; }
     }
-    this.out = this.ways([1, -1, wide, -wide, 1 + wide, 1 - wide, wide - 1, -1 - wide]);
+    return { fits, out: HallWays.ways(fits, wide, [1, -1, wide, -wide, 1 + wide, 1 - wide, wide - 1, -1 - wide]) };
   }
   // across a corner only where both parts beside it are open.
-  private ways(steps: readonly number[]): Int32Array {
-    const { fits, wide } = this, out = new Int32Array(fits.length * 8).fill(-1);
+  private static ways(fits: Uint8Array, wide: number, steps: readonly number[]): Int32Array {
+    const out = new Int32Array(fits.length * 8).fill(-1);
     for (let s = 0; s < fits.length; s++) {
       if (!fits[s]) { continue; }
       for (const [i, by] of steps.entries()) {
@@ -71,7 +79,7 @@ export class HallWays {
     // By rings: all that are so far off, and then those next further, since no way out of a part is longer than seven.
     const rings: number[][] = Array.from({ length: 8 }, () => []);
     rings[0]!.push(to);
-    for (let n = 0, idle = 0; idle < 8; n++) {
+    for (let n = 0, idle = 0; idle < 8 && n < HallWays.reach * HallWays.fine * 5; n++) {
       const ring = rings[n % 8]!, beside = rings[(n + 5) % 8]!, across = rings[(n + 7) % 8]!;
       idle = ring.length ? 0 : idle + 1;
       for (const s of ring) {

@@ -1,72 +1,45 @@
 import type { Point } from 'kyr-cartographer';
 import { ArenaFigure, type Look } from '../arena-figure';
 import type { ArenaLens } from '../arena-lens';
-import type { Frame, Picture, Stood, Thing, Tile } from '../arena-painter';
+import type { Frame, Stood, Thing } from '../arena-painter';
 import { ArenaPerson } from '../arena-person';
-import type { Box } from '../arena-types';
+import type { HallFloor } from './hall-floor';
 import { HallHurts } from './hall-hurts';
 import { HallMarks } from './hall-marks';
 import { HallPictures } from './hall-pictures';
 import type { HallPlay } from './hall-play';
 import { HallRats } from './hall-rats';
-import { HallRoom } from './hall-room';
 import { HallSparks } from './hall-sparks';
 
 // How the page is just now: its size, its canvas's, and how many points of that there are to one of the page's.
 export interface Page { size: [number, number]; canvas: readonly [number, number]; points: number; seconds: number;
-  still: boolean }
+  still: boolean; spared?: number }
 // The pictures made for one size of square.
-interface Made { unit: number; floor: Picture; rats: HTMLCanvasElement }
+interface Made { unit: number; rats: HTMLCanvasElement }
 
 // The plain hall as it is told to a painter of arenas, in the same plain values as any other (Frame), so that the bare
 // painter and the full one can each draw it, and neither is known to the play.
 export class HallScene {
-  readonly arena = HallRoom.arena();
+  // The floor it is all on, as whoever draws it now has it.
+  floor?: HallFloor;
+  private last = 0;
   private readonly look: Look;
   private readonly bolt = HallPictures.bolts();
   private readonly spark = HallPictures.sparks();
   private readonly digits = HallPictures.digits();
-  private readonly walls: readonly Tile[];
   private made?: Made;
   constructor(private readonly play: HallPlay, private readonly lens: ArenaLens) {
     const mage = new ArenaPerson({ mage: { ...ArenaPerson.nobody, holds: 'staff' } });
     mage.becomes('mage');
     this.look = mage.look;
-    this.walls = HallScene.walls();
-  }
-  // Each wall by its foot's shadow, its face, its top and the edge of that; and a dark way in for the rats.
-  private static walls(): Tile[] {
-    const { high, walls, doors, size: [, down] } = HallRoom, inks = { shade: 'rgba(10, 9, 12, .38)', face: '#3b3835',
-      top: '#57534d',
-      edge: '#6d685f', door: '#0e0d10' };
-    const all = Object.fromEntries(Object.entries(inks).map(([name, ink]) => [name, HallPictures.flat(ink)]));
-    const laid: [of: keyof typeof inks, at: Box][] = [];
-    for (const [x, y, w, h] of walls) {
-      if (y + h < down) { laid.push(['shade', [x, y + h, w + 0.3, 0.45]]); }
-      laid.push(['face', [x, y + h - high, w, high]], ['top', [x, y - high, w, h]],
-        ['edge', [x, y + h - high - 0.05, w, 0.05]]);
-    }
-    for (const [x, y] of doors) { laid.push(['door', [x - 0.6, y - 1, 1.2, 1]]); }
-    return laid.map(([of, at]) => ({ key: `hall/${of}`, picture: all[of]!, at, part: 1 }));
   }
   // The pictures for the size that is seen, made again once the view has come to another.
   private pictures(points: number): Made {
     const { lens } = this, unit = Math.round(lens.scale * points);
     if (!this.made || (this.made.unit !== unit && lens.resting)) {
-      this.made = { unit, floor: HallPictures.floor(unit), rats: HallPictures.rats(unit) };
+      this.made = { unit, rats: HallPictures.rats(unit) };
     }
     return this.made;
-  }
-  // The floor, in pieces, as much of it as is in view.
-  private tiles([wide, tall]: readonly [number, number], { unit, floor: picture }: Made): Tile[] {
-    const { lens } = this, { across } = HallPictures, [W, H] = HallRoom.size, out: Tile[] = [];
-    const [l, t] = lens.square([0, 0]), [r, b] = lens.square([wide, tall]);
-    for (let y = Math.max(0, Math.floor(t / across)) * across; y < Math.min(b, H); y += across) {
-      for (let x = Math.max(0, Math.floor(l / across)) * across; x < Math.min(r, W); x += across) {
-        out.push({ key: `hall/floor/${unit}`, picture, at: [x, y, across, across], part: 1 });
-      }
-    }
-    return [...out, ...this.walls];
   }
   private put(at: Point, points: number): [number, number] {
     const [x, y] = this.lens.view(at);
@@ -123,13 +96,18 @@ export class HallScene {
     }
     return out;
   }
-  frame({ size, canvas, points, seconds, still }: Page): Frame {
-    const { play, play: { walk, swing, ready, wards }, lens, arena } = this, made = this.pictures(points);
+  frame({ size, canvas, points, seconds, still, spared }: Page): Frame {
+    const { at } = this.play.walk, ms = (seconds - this.last) * 1000;
+    this.last = seconds;
+    const floor = this.floor?.laid({ size, points, at, ms }) ?? { tiles: [], over: [], things: [] };
+    const { play, play: { walk, swing, ready, wards }, lens } = this, made = this.pictures(points);
     const who = this.stood(points);
-    const things = [...this.rats({ size, still }, made), ...this.sparks(size), ...who, ...this.bolts()]
+    const things = [...this.rats({ size, still }, made), ...this.sparks(size), ...who, ...this.bolts(),
+      ...floor.things]
       .sort((a, b) => a.at[1] - b.at[1]);
     for (const lost of this.hurts()) { things.push(lost); }
-    return { view: lens, points, seconds, still, size, arena, who, canvas, tiles: this.tiles(size, made), over: [],
+    return { view: lens, points, seconds, still, spared, size, arena: play.room.arena, who, canvas, tiles: floor.tiles,
+      over: floor.over,
       things, marks: HallMarks.all(play, still), rings: [{ at: walk.at, wide: 0.55, through: 0.6, part: ready },
         // The blows that a shield has yet to stop, as so much of a wider ring.
         ...wards ? [{ at: walk.at, wide: 0.78, part: Math.min(1, wards / 6) }] : [],
