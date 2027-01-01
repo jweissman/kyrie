@@ -1,5 +1,5 @@
 import type { Block } from './blocks';
-import type { Box, Point } from './effect-types';
+import type { Box, Effect, Point } from './effect-types';
 import { Noise } from './noise';
 
 // Still water, as an arena's sheet tells of it (scripts/arenas): its edge, on the floor; as much of it as the near side
@@ -45,6 +45,14 @@ export class Pools {
     const [l, t, r] = Pools.box(pool);
     return all.filter(({ box: [a, , b, foot] }) => a < r + 1 && b > l - 1 && foot < t && foot > t - 16)
       .map(({ box: [a, , b, foot] }) => [(a + b) / 2, (b - a) / 2, foot, 0]);
+  }
+  // Which fires beyond a pool, and not far from it, are thrown back to whoever looks over its near rim: where each is,
+  // and how bright.
+  static burning(pool: Pool, fires: readonly Effect[]): number[][] {
+    const [l, t, r, b] = Pools.box(pool), [x, y] = [(l + r) / 2, (t + b) / 2], far = (e: Effect) =>
+      Math.hypot(e.at[0] - x, e.at[1] - y);
+    return fires.filter(e => e.at[1] < y && far(e) < (r - l) / 2 + 22).sort((a, c) => far(a) - far(c))
+      .map(e => [...e.at, 0, e.bright ?? 1]);
   }
   // How far the surface leans aside at a place and a time, as the shader has it (water-shader's leans).
   static leans([x, y]: Point, seconds: number): number {
