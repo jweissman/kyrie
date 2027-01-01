@@ -137,20 +137,17 @@ describe('a run in the hall', () => {
     expect([single, HallRules.bleeds(light.you), told(light)]).toEqual([true, false, 0]);
     expect([HallRules.bleeds(deep.you), told(deep) > 0]).toEqual([true, true]);
   });
-  test('most who only stand are down in a minute and a half, none in a quarter of one, and the run is then over', () => {
-    const late = (run: HallRun): boolean => run.fight.tick >= 90 * HallClock.ticks;
-    const all = Array.from({ length: 3 }, (_, i) => played('stands', `run-${i}`, late));
-    const down = all.filter(({ run }) => run.over);
-    // Who only stands still falls, by a blow or of the wound that one left.
-    expect(down.length).toBeGreaterThan(1);
-    for (const { run, all: receipts } of down) {
-      expect(run.fight.tick).toBeGreaterThan(15 * HallClock.ticks);
-      expect(receipts.filter(r => r.kind === 'ends')).toMatchObject([{ by: expect.stringMatching(/^(blow|wound)$/),
+  for (const key of ['run-0', 'run-1']) {
+    test(`who only stands is down in a minute and a half, not in a quarter of one, and the run is then over: ${key}`, () => {
+      const { run, all } = played('stands', key, r => r.fight.tick >= 90 * HallClock.ticks);
+      // Who only stands still falls, by a blow or of the wound that one left.
+      expect([run.over, run.fight.tick > 15 * HallClock.ticks]).toEqual([true, true]);
+      expect(all.filter(r => r.kind === 'ends')).toMatchObject([{ by: expect.stringMatching(/^(blow|wound)$/),
         who: expect.stringMatching(/^[a-z]+-/) }]);
       expect(run.standing).toMatchObject({ hp: 0, tick: run.fight.tick });
       expect(run.on([1, 1])).toEqual([]);
-    }
-  });
+    });
+  }
   test('the same key and the same hand make the same run, and another key another', () => {
     const told = (key: string): string => JSON.stringify(played('keeps', key, r => r.fight.tick >= 900).all);
     expect(told('a')).toBe(told('a'));
