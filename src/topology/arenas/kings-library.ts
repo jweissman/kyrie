@@ -1,6 +1,6 @@
 import type { Box, Point, Side } from 'kyr-cartographer';
 import { ArenaDraft } from './arena-draft';
-import type { ArenaWing } from './arena-wings';
+import { ArenaSpace } from './arena-space';
 
 // The library behind the hall's east wall (OR-14143): a low gallery to a warm room of bays, with a round room at its
 // end and the stacks to the south of it; and past those, down a step and set askew, the library that was there before
@@ -14,8 +14,7 @@ export class KingsLibrary {
   private static readonly old: Point = [25, 67];
   // How far the old room is turned from the rest, as a part of a whole turn.
   private static readonly turned = -0.022;
-  // mouth: the middle of the hall's east wall where the way to it is, told in the hall's frame.
-  static east([x, y]: Point, room: string): ArenaWing {
+  static space(): ArenaSpace {
     const { box } = ArenaDraft, d = new ArenaDraft('library', this.size), { row, down, round } = this, west = 16.6;
     d.room('gallery', box(2, row - 2, 13, 4), { was: 'gallery' });
     d.room('reading_room', box(17, 9, 26, 22), { was: 'books', finish: 'boards' });
@@ -34,8 +33,9 @@ export class KingsLibrary {
     const part = d.done({ kind: 'kings-library', of: 'hall-of-the-tree', name: 'The library', start: [4, row],
       asks: 'Bays on either hand and one line between: whoever reads here has their back to the wall.' },
     { theme: 'dusk', land: 'under', wall: 1.9, thick: 0.6 });
-    return { part, at: [x + 2, y - row], ways: [{ id: 'library_way', name: 'the way to the library', a: room,
-      b: 'gallery', kind: 'passage', mouth: [box(x - 0.8, y - 1.5, 5.3, 3)] }] };
+    return ArenaSpace.of(part, {
+      entrance: { room: 'gallery', at: [2, row], side: 2, wide: 3, seat: 0.5 }
+    });
   }
   private static askew([w, h]: Point, [dx, dy]: Point = [0, 0]): Point[] {
     const [cos, sin] = [Math.cos(this.turned * 2 * Math.PI), Math.sin(this.turned * 2 * Math.PI)], [x, y] = this.old;

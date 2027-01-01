@@ -1,3 +1,4 @@
+import { Sockets } from '../sockets';
 import type { Side } from '../plan-types';
 import { PlanSolids } from '../plan-solids';
 import type { StructureThing } from '../structure-types';
@@ -51,13 +52,18 @@ export class Joinery extends Solid {
         this.block(dark, x, y, 0, 8, 8, 6);
       }
       if (i === columns) { break; }
+      // House the board halfway into each upright. Its lip and contents stop at the inner faces.
+      const a = Sockets.edge([x - 3, -depth / 2, 6, depth], 0, depth - 2, 3);
+      const b = Sockets.edge([x + pitch - 3, -depth / 2, 6, depth], 2, depth - 2, 3);
+      const [start, , span, deep] = Sockets.between(a, b), middle = start + span / 2;
+      const left = a.at[0], clear = b.at[0] - left;
       for (let j = 0; j < rows; j++) {
         const floor = 9 + j * rise;
-        this.block(dark, x + pitch / 2, 0, floor - 4, pitch, depth - 2, 4);
+        this.block(dark, middle, 0, floor - 4, span, deep, 4);
         for (const side of [-1, 1]) {
-          this.block(edge, x + pitch / 2, side * depth / 2, floor - 2, pitch - 6, 2, 2);
+          this.block(edge, middle, side * depth / 2, floor - 2, clear, 2, 2);
         }
-        fill({ outside: i === 0 || i === columns - 1, left: x + 3, width: pitch - 6, floor, height, depth });
+        fill({ outside: i === 0 || i === columns - 1, left, width: clear, floor, height, depth });
       }
     }
     this.block(dark, 0, 0, top - 4, width - 2, depth + 1, 4);

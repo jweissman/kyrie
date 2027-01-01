@@ -12,7 +12,8 @@ export class ArenaWings {
   static joined(main: Arena, wings: readonly ArenaWing[]): Arena {
     const record = StructureJoined.of(main.record, wings.map(({ part, at, ways }) =>
       ({ record: part.record, at, ways }))), from = record.from!;
-    const parts = [this.moved(main, from), ...wings.map(({ part, at }) =>
+    const [x, y] = main.record.from ?? [0, 0];
+    const parts = [this.moved(main, [from[0] - x, from[1] - y]), ...wings.map(({ part, at }) =>
       this.moved(part, StructureJoined.point(at, from)))];
     return { ...parts[0]!, record, from, spawns: parts.flatMap(p => p.spawns),
       crystals: parts.flatMap(p => p.crystals ?? []), phases: parts.flatMap(p => p.phases ?? []),

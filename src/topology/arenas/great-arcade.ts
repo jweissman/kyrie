@@ -1,6 +1,6 @@
 import type { Point, StructureThing } from 'kyr-cartographer';
 import { ArenaDraft } from './arena-draft';
-import type { ArenaWing } from './arena-wings';
+import { ArenaSpace } from './arena-space';
 
 type Goods = readonly (readonly [kind: StructureThing, w?: number, h?: number])[];
 
@@ -17,8 +17,7 @@ export class GreatArcade {
   private static readonly arch = { wide: 1.5, foot: 1.9, rise: 1.05, over: 0.5 };
   // Down each side of the road, from the hall to the forecourt and from that to the gate.
   private static readonly rows = [1.4, 51.6].map(from => [0, 1, 2, 3, 4, 5].map(i => from + i * 5.2));
-  // mouth: the middle of the wall that it is behind, told in the frame of what it is built on to.
-  static south([x, y]: Point, room: string): ArenaWing {
+  static space(): ArenaSpace {
     const { box } = ArenaDraft, d = new ArenaDraft('arcade', this.size), { mid } = this;
     d.room('arcade', [[2, 0], [62, 0], [62, 80], [38, 80], [38, 92], [26, 92], [26, 80], [2, 80]], { sky: true });
     for (const [id, left] of [['west_tower', 11.5], ['east_tower', 40.5]] as const) {
@@ -32,8 +31,9 @@ export class GreatArcade {
       asks: 'One long line with a pillar every few steps: whoever holds the middle of the road is seen from both ends.' },
     { theme: 'dusk', land: 'under', wall: 1.9, thick: 0.6, views: [{ at: [mid, 92], wide: 8 }],
       storeys: [{ floor: 0, up: 0 }, { floor: 1, up: 5 }] });
-    return { part, at: [x - mid, y + 2], ways: [{ id: 'great_arch', name: 'the great arch', a: room, b: 'arcade',
-      kind: 'passage', mouth: [box(x - 5, y - 0.8, 10, 3.6)] }] };
+    return ArenaSpace.of(part, {
+      arch: { room: 'arcade', at: [mid, 0], side: 3, wide: 10, seat: 0.8 }
+    });
   }
   // The storey over the gate, all of it under the sky and with a wall to look over: the top of either tower, the walk
   // from the one to the other, and a stair down in each.

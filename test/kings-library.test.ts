@@ -1,8 +1,11 @@
 import { describe, expect, it } from 'bun:test';
-import { LooseThings, PlanStops, Reach, type Box, type Point } from 'kyr-cartographer';
+import { LooseThings, PlanChecks, PlanStops, PlanTurn, Reach, StructurePlan,
+  type Box, type Point } from 'kyr-cartographer';
 import { ArenaTellings } from '../scripts/arenas/arena-told';
+import { BooksellersRow } from '../scripts/arenas/booksellers-row';
 import { ArenaBook } from '../scripts/arenas/arena-book';
 import { ArenaSheets } from '../src/topology/arenas/arena-sheets';
+import { ArenaSpace } from '../src/topology/arenas/arena-space';
 import { HallOfTheTree } from '../src/topology/arenas/hall-of-the-tree';
 import { ArenaPerson } from '../web/arenas/arena-person';
 import { ArenaPlay } from '../web/arenas/arena-play';
@@ -62,5 +65,42 @@ describe('the library behind the hall', () => {
       const [a, b] = alone.outline[i]!;
       expect(Math.hypot(x - ox - a, y - oy - b)).toBeLessThan(0.001);
     }
+  });
+});
+
+describe('the bookseller and the binder', () => {
+  it('takes the garden through the shop or the bindery without moving the street', () => {
+    for (const door of ['customers', 'staff'] as const) {
+      const { record, start } = BooksellersRow.of(door).done();
+      expect(record.ways.find(w => w.id === 'gate')!.a).toBe(door === 'staff' ? 'bindery' : 'shop');
+      expect(record.rooms.map(r => r.id)).toEqual(['walk', 'shop', 'bindery', 'court']);
+      expect(start).toEqual([6, 24]);
+      let plan = StructurePlan.of(record);
+      // Walk from the street to the counter, the press and the paving beside the pear tree.
+      let stops: Point[] = [start, [6, 15], [6, 5], [15, door === 'staff' ? 5 : 15]];
+      for (let i = 0; i < 4; i++) {
+        expect(PlanChecks.wrong(plan)).toEqual([]);
+        const reach = new Reach(PlanStops.of(plan), 1), from = reach.from(stops[0]!);
+        expect(stops.map(p => from[reach.point(p)]! >= 0)).toEqual([true, true, true, true]);
+        stops = stops.map(([x, y]) => [plan.height - y, x]);
+        plan = PlanTurn.of(plan);
+      }
+    }
+  });
+  it('can use a free door on the added rooms once and leaves the original pattern reusable', () => {
+    const street = BooksellersRow.street(), shop = BooksellersRow.shop(), garden = BooksellersRow.court();
+    const way = { id: 'sale', name: 'the shop door', gap: 2 };
+    const group = street.join('shopfront', shop, 'front', way);
+    expect(() => group.join('shopfront', shop, 'front', way)).toThrow('No open door');
+    expect(() => street.join('shopfront', shop, 'rear', way)).toThrow('face each other');
+    const path = { id: 'gate', name: 'the garden gate', gap: 4 };
+    const next = group.join('customers', garden, 'garden', path).done();
+    expect(next.record.rooms).toHaveLength(3);
+    const restood = ArenaSpace.of(group.done(), {
+      side: { room: 'shop', at: [11, 5], side: 0, wide: 2, seat: 0.5 }
+    });
+    expect(restood.join('side', garden, 'garden', path).done()).toEqual(next);
+    expect(group.done().record.rooms).toHaveLength(2);
+    expect(street.done().record.rooms).toHaveLength(1);
   });
 });

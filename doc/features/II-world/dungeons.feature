@@ -2003,6 +2003,18 @@ Feature: Dungeons and sites
     In: the king's letter
     Test: is followed by one that was never sent, which opens the road down the hill and is left on the captain's table
 
+  Scenario: A bookseller brings the bindery to the street and either can lead to the garden
+    Spec: test/kings-library.test.ts
+    In: the bookseller and the binder
+    Test: takes the garden through the shop or the bindery without moving the street
+    Test: can use a free door on the added rooms once and leaves the original pattern reusable
+
+  Scenario: The length of a board includes the part the upright hides
+    Spec: packages/kyr-cartographer/test/structure-plan.test.ts
+    In: sockets from the scale of a shelf to the scale of a street
+    Test: takes the clear width from the uprights and houses a shelf three units into each
+    Test: seats both ends of a span and lands the second opening on it from every side
+
   Scenario: The library is the first wing behind the hall, and every shelf of it is walked to and holds books
     Spec: test/kings-library.test.ts
     In: the library behind the hall

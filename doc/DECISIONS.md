@@ -5398,6 +5398,11 @@ OR-13993.
 them together before it sets the furniture. Each pair must leave a way through. The plan that goes to the players
 has the same marks and fixtures as a plan laid out by hand.
 
+[A joint at three scales](architecture/mission-22/beta/asks/2027-01-01-sockets.md) has two sockets, each with a
+middle, an outward direction, a width and the distance it takes into the part. Where both parts stand, measure
+the span between. Where one stands, offer up the other by its named opening. A group of rooms keeps the doors
+left free for the next group. The joints belong to the drawing. The ways between places remain the template's.
+
 ### DR-671 · What a room gives and wants is written down, and a place can be read by it · 2026-12-30 · active
 
 The owner's paste, 30 December: "the player has learned something about the generative architectural logic of the world". The

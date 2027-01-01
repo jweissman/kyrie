@@ -1100,6 +1100,40 @@ An adventure branch writes what its author needed and the engine lacked in `doc/
 ([extending.md](../../packages/kyr-lang/doc/user-guide/introduction/extending.md)), which integration carries into the
 registers ([doc/adventures/README.md](../adventures/README.md)).
 
+### Joining groups of rooms
+
+A bookseller wants a garden. Is it for the customers or for the people at the press? In
+`scripts/arenas/booksellers-row.ts` the shop and bindery stand together. Join the whole pair to the street
+by the shop front. The pair offers two side doors. Choose one and the garden follows it.
+
+```ts
+const home = shop.join('rear', bindery, 'delivery', { id: 'work', name: 'to the bindery', gap: 2 });
+const row = street.join('shopfront', home, 'front', { id: 'sale', name: 'to the bookseller', gap: 2 });
+const plan = row.join('staff', court, 'garden', { id: 'gate', name: 'to the garden', gap: 2 }).done();
+```
+
+Give each `ArenaSpace.of` a drawing and its named sockets. For example, the bindery offers
+`staff: { room: 'bindery', at: [11, 5], side: 0, wide: 2, seat: 0.5 }` on its east wall.
+Measure from the drawing's own corner. Sides run east, south, west, north from 0 to 3. The openings must face
+each other and agree in width. Each join spends two names in a new group. Its other names must be distinct,
+as must room ids and way ids. The original group can be used again. Finish once, after joining, to get the
+ordinary arena. The hall of the tree uses this for the chapel, arcade, library and kitchens.
+
+The author still chooses the site, direction and gap. Check that the openings are on the walls, the parts
+clear each other and a body can reach the far rooms. Use `PlanChecks` and `Reach` as in
+`test/kings-library.test.ts`. A named opening alone confers no way through a barred gate.
+
+### Fitting a piece between two others
+
+`Sockets.join` moves a part to fit. `Sockets.between` measures a span when both ends already stand.
+The gap is the distance in the clear. Each end adds its own `seat` to the length, so a passage cuts into
+both walls. Use the same units throughout one joint.
+
+- On a room floor the last tread and the foot of the room receive the runner. Neither end overlaps.
+- In a bookcase the shelf enters each upright by three hundredths of a square. Measure the space for books
+  between the inner faces. The extra length hidden in the uprights belongs to the board alone.
+- Under a parlour table the rails meet the turned legs. Where two bays meet they share a cross rail.
+
 ### Giving a room a form
 
 Decide where people walk and where they stop. On a rectangular room in `data/generation/stands.json`, give

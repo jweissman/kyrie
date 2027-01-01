@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'bun:test';
-import { PlanChecks, PlanKnown, PlanRelief, PlanTurn, PlanWalked, StructurePlan, type Box, type FloorPlan, type Known,
+import { Ground, Sockets, type Socket,
+  PlanChecks, PlanKnown, PlanRelief, PlanTurn, PlanWalked, StructurePlan, type Box, type FloorPlan, type Known,
   type Picture,
   type Point, type Side, type Structure } from '../src/index';
 
@@ -110,5 +111,28 @@ describe('the painting of such a floor', () => {
       rooms: [{ id: 'hall', name: 'the hall', was: 'hall', outline: Lodge.box(2, 2, 60, 44) }], fixtures: fires });
     const all = Lodge.painted(long);
     for (const x of [12, 24, 36]) { expect(Lodge.off(all, Lodge.part(long, [x, 18, 8, 6]))).toBeLessThan(3); }
+  });
+});
+
+describe('sockets from the scale of a shelf to the scale of a street', () => {
+  it('seats both ends of a span and lands the second opening on it from every side', () => {
+    for (const side of [0, 1, 2, 3] as const) {
+      const a: Socket = { at: [0, 0], side, wide: 2, seat: 0.75 };
+      const b: Socket = { at: [7, 3], side: Ground.back(side), wide: 2, seat: 0.25 };
+      const { by: [x, y], span } = Sockets.join(a, b, 4);
+      expect([x + 7, y + 3]).toEqual([4 * Ground.dx[side], 4 * Ground.dy[side]]);
+      const spans: readonly Box[] = [[-0.75, -1, 5, 2], [-1, -0.75, 2, 5], [-4.25, -1, 5, 2], [-1, -4.25, 2, 5]];
+      expect(span).toEqual(spans[side]!);
+      expect(Sockets.between({ ...b, at: [x + 7, y + 3] }, a)).toEqual(span);
+    }
+  });
+  it('takes the clear width from the uprights and houses a shelf three units into each', () => {
+    const a = Sockets.edge([0, 0, 6, 25], 0, 23, 3), b = Sockets.edge([70, 0, 6, 25], 2, 23, 3);
+    expect(b.at[0] - a.at[0]).toBe(64);
+    expect(Sockets.between(a, b)).toEqual([3, 1, 70, 23]);
+    expect(() => Sockets.between(a, { ...b, at: [70, 13] })).toThrow();
+    expect(() => Sockets.join(a, b, -1)).toThrow();
+    expect(() => Sockets.join(a, a, 2)).toThrow();
+    expect(() => Sockets.join(a, { ...b, wide: 24 }, 2)).toThrow();
   });
 });

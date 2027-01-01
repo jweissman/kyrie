@@ -1,6 +1,6 @@
 import type { Point } from 'kyr-cartographer';
 import { ArenaDraft } from './arena-draft';
-import type { ArenaWing } from './arena-wings';
+import { ArenaSpace } from './arena-space';
 
 // The kitchens and stores under the hall's south wall (OR-14143), two steps lower than it: a broad warm kitchen with a
 // fire that is never let out; the grain store and the scullery south of it, by which the hall's rats come and go; the
@@ -9,8 +9,7 @@ export class KingsKitchens {
   private static readonly size: Point = [60, 42];
   // The line of the way down from the hall.
   private static readonly down = 22;
-  // mouth: where in the hall's south wall the way to it is, told in the hall's frame.
-  static under([x, y]: Point, room: string): ArenaWing {
+  static space(): ArenaSpace {
     const { box } = ArenaDraft, d = new ArenaDraft('kitchens', this.size), { down } = this;
     d.room('kitchen', box(8, 9, 26, 14), { was: 'kitchen', finish: 'tiles' });
     d.room('grain_store', box(8, 28, 13, 10), { was: 'store', finish: 'boards' });
@@ -29,8 +28,9 @@ export class KingsKitchens {
     const part = d.done({ kind: 'kings-kitchens', of: 'hall-of-the-tree', name: 'The kitchens', start: [down, 11],
       asks: 'One broad room with a fire, and small cold ones behind it: whoever is chased here has a way round.' },
     { theme: 'dusk', land: 'under', wall: 1.9, thick: 0.6 });
-    return { part, at: [x - down, y], ways: [{ id: 'kitchens_way', name: 'the way to the kitchens', a: room,
-      b: 'kitchen', kind: 'passage', mouth: [box(x - 1.5, y - 0.8, 3, 10.3)] }] };
+    return ArenaSpace.of(part, {
+      service: { room: 'kitchen', at: [down, 9], side: 3, wide: 3, seat: 0.5 }
+    });
   }
   // The fire on the one hand of the way in and the oven on the other; two long tables down the middle; and the well.
   private static kitchen(d: ArenaDraft): void {

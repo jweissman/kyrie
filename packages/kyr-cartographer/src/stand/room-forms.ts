@@ -1,4 +1,5 @@
 import type { Box, PlanRoom, Point } from '../plan-types';
+import { Sockets } from '../sockets';
 import type { Stage } from '../stage';
 import type { StructureMark } from '../structure-types';
 import type { RoomForm } from './stood-asked';
@@ -16,7 +17,8 @@ export class RoomForms {
     const walk = forms.includes('peristyle') && Math.min(wide, long) >= 7;
     const dais = forms.includes('dais') && !entered && wide >= 5 && long >= 6;
     const inset = walk ? 2.25 : 1.25;
-    const radius = forms.includes('roundel') ? Math.min(3, wide / 2 - inset, long / 2 - (dais ? 3.6 : inset)) : 0;
+    const [, start, , deep] = design.treads(), head = dais ? start + deep + 0.14 : inset;
+    const radius = forms.includes('roundel') ? Math.min(3, wide / 2 - inset, long / 2 - head) : 0;
     if (walk) { design.peristyle(dais || forms.includes('aisle')); }
     if (forms.includes('aisle')) { design.aisle(walk, dais, radius); }
     if (dais) { design.dais(); }
@@ -35,9 +37,11 @@ export class RoomForms {
     const { wide, long } = this.stage;
     if (wide < 5 || long < 7) { return; }
     const width = wide % 2 ? 1 : 2, start = (wide - width) / 2, edge = Math.floor((wide - 4) / 2);
-    const from = dais ? 3.46 : 0.45;
+    const strip = width + 0.46;
+    const head: Box = dais ? this.treads() : [0, 0, wide, 0.45];
     this.stage.keep([start, 2, width, long - 2]);
-    const path: Box = [start - 0.23, from, width + 0.46, long - from - 0.45];
+    const path = Sockets.between(Sockets.edge(head, 1, strip),
+      Sockets.edge([0, long - 0.45, wide, 0.45], 3, strip));
     this.slab(path, this.room.finish === 'rough' ? 'slabs' : 'carpet');
     if (walk) { return; } // The colonnade already frames the approach.
     const count = Math.max(2, Math.round((long - 3) / 3));
@@ -47,13 +51,17 @@ export class RoomForms {
       this.stage.bay('pillar', [edge, down], [wide - 1 - edge, down]);
     }
   }
+  private treads(): Box {
+    const { wide } = this.stage, breadth = Math.min(wide - 0.8, 6) - 0.7;
+    return [(wide - breadth) / 2, 2.1, breadth, 1.36];
+  }
   // Three shallow treads, a border of brass and lights by the upper landing.
   private dais(): void {
     const { wide } = this.stage;
     const breadth = Math.min(wide - 0.8, 6), edge = (wide - breadth) / 2;
     this.slab([edge, 0.1, breadth, 2], 'tile');
     this.rim(StoodLines.box(this.stage.local([edge + 0.12, 0.22, breadth - 0.24, 1.75])), 0.08);
-    this.slab([edge + 0.35, 2.1, breadth - 0.7, 1.36], 'steps', this.room.head);
+    this.slab(this.treads(), 'steps', this.room.head);
     const left = Math.floor(edge + 0.5);
     this.stage.bay('candlestand', [left, 1], [wide - 1 - left, 1]);
     this.stage.keep([left, 2, wide - left * 2, 1]);

@@ -1,3 +1,5 @@
+import type { Box } from '../plan-types';
+import { Sockets } from '../sockets';
 import type { Colour } from './brush';
 import { Solid } from './solid';
 
@@ -14,15 +16,20 @@ export class Tables extends Solid {
     this.angle = (aligned ? facing - 1 : across ? 0 : 1) * Math.PI / 2;
     const width = Math.max(w, h) * 100 - 28, depth = Math.min(w, h) * 100 - 24;
     if (form === 'pedestal') { this.round(width, depth); return; }
-    const run = width - 28, spans = Math.max(1, Math.ceil(run / 185));
+    const run = Math.max(0, width - 28), spans = Math.max(1, Math.ceil(run / 185));
     for (let i = 0; i <= spans; i++) {
       const x = run * (i / spans - 0.5);
       if (form === 'trestle') { this.crossed(x, depth); }
       else if (form === 'refectory') { this.slabEnd(x, depth); }
-      else { this.turned(x, depth); }
+      else {
+        this.turned(x, depth);
+        if (i && run / spans > 10 && depth > 36) { this.apron(x - run / spans, x, depth, i === 1); }
+      }
     }
     if (form === 'trestle' || form === 'refectory') {
-      this.block(walnut, 0, 0, 14, run + 18, 6, 6);
+      const [left, , length, wide] = Sockets.between(
+        { at: [-run / 2, 0], side: 0, wide: 6, seat: 9 }, { at: [run / 2, 0], side: 2, wide: 6, seat: 9 });
+      this.block(walnut, left + length / 2, 0, 14, length, wide, 6);
       for (const x of [-run / 2 - 6, run / 2 + 6]) { this.block(oak, x, 0, 11, 3, 4, 13); }
     }
     this.boards(form, width, depth);
@@ -44,6 +51,23 @@ export class Tables extends Solid {
       this.rod(walnut, 4, [x, side * 5, 17], [x, side * (d / 2 - 14), 40]);
     }
     this.block(walnut, x, 0, 37, 14, d - 14, 6);
+  }
+  // Each pair of turned legs receives two long rails. The cross rail is shared by adjacent bays.
+  private apron(left: number, right: number, d: number, first: boolean): void {
+    const top = 13 - d / 2;
+    for (const y of [top, -top]) {
+      this.rail(Sockets.between(Sockets.edge([left - 5, y - 5, 10, 10], 0, 4, 3),
+        Sockets.edge([right - 5, y - 5, 10, 10], 2, 4, 3)));
+    }
+    for (const x of first ? [left, right] : [right]) {
+      this.rail(Sockets.between(Sockets.edge([x - 5, top - 5, 10, 10], 1, 4, 3),
+        Sockets.edge([x - 5, -top - 5, 10, 10], 3, 4, 3)));
+    }
+  }
+  private rail([left, top, w, d]: Box): void {
+    const x = left + w / 2, y = top + d / 2;
+    this.block(walnut, x, y, 31, w, d, 11);
+    this.block(brass, x, y, 32, w + 0.7, d + 0.7, 1);
   }
   private turned(x: number, d: number): void {
     for (const y of [13 - d / 2, d / 2 - 13]) {
@@ -73,7 +97,7 @@ export class Tables extends Solid {
   }
   private boards(form: TableForm, w: number, d: number): void {
     const fine = form === 'parlour';
-    this.block(shadow, 0, 0, fine ? 34 : 41, w - 12, d - 12, fine ? 9 : 2);
+    this.block(shadow, 0, 0, 41, w - 12, d - 12, 2);
     const n = Math.round(d / 23);
     for (let j = 0; j < n; j++) {
       const c = fine ? walnut : j % 2 ? oak : [164, 101, 57] as const;

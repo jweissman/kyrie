@@ -1,6 +1,7 @@
 import type { Box, Point, PropPatterns, Side } from 'kyr-cartographer';
 import { ArenaDraft } from './arena-draft';
 import type { Arena } from './arena-types';
+import { ArenaSpace } from './arena-space';
 import { ArenaWings } from './arena-wings';
 import { GreatArcade } from './great-arcade';
 import { KingsChapel } from './kings-chapel';
@@ -25,9 +26,17 @@ export class HallOfTheTree {
   private static readonly deep = 50;
   // The hall with all that is built on to it, one ground.
   static of(key: string, props: PropPatterns): Arena {
-    return ArenaWings.joined(this.alone(key, props), [KingsChapel.behind([148, 1.5], 'hall'),
-      GreatArcade.south([148, 95], 'hall'), KingsLibrary.east([284, 26], 'hall'),
-      KingsKitchens.under([22, 88], 'hall')]);
+    return ArenaSpace.of(this.alone(key, props), {
+      throne: { room: 'hall', at: [148, 1.5], side: 3, wide: 1.5, seat: 0.8 },
+      south: { room: 'hall', at: [148, 95], side: 1, wide: 10, seat: 0.8 },
+      east: { room: 'hall', at: [284, 26], side: 0, wide: 3, seat: 0.8 },
+      buttery: { room: 'hall', at: [22, 88], side: 1, wide: 3, seat: 0.8 }
+    }).join('throne', KingsChapel.space(), 'nave', { id: 'chapel_door', name: 'the low door', gap: 3.5 })
+      .join('south', GreatArcade.space(), 'arch', { id: 'great_arch', name: 'the great arch', gap: 2 })
+      .join('east', KingsLibrary.space(), 'entrance', { id: 'library_way', name: 'the way to the library', gap: 4 })
+      .join('buttery', KingsKitchens.space(), 'service', {
+        id: 'kitchens_way', name: 'the way to the kitchens', gap: 9
+      }).done();
   }
   static alone(key: string, props: PropPatterns): Arena {
     const d = new ArenaDraft(key, this.size), { round, cut } = ArenaDraft, { deep } = this;

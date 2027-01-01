@@ -36,6 +36,7 @@ export type { Brush, Colour } from './relief/brush';
 export { Reach } from './reach';
 export { Runs } from './runs';
 export { StructurePlan, type StructureAsked } from './structure-plan';
+export { Sockets, type Socket } from './sockets';
 export { StructureJoined, type StructureWing } from './structure-joined';
 export { StructureStood } from './stand/structure-stood';
 export type { AskedStandOut, AskedStandRoom, AskedStandWay, Laid, RoomForm, StandAsked } from './stand/stood-asked';
