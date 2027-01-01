@@ -39,7 +39,7 @@ export class ActWays {
   private readonly had = new Map<string, readonly ActOpener[]>();
   private readonly graph: Map<string, WayInfo[]>;
   private tree: Tree;
-  private readonly known: BandKnown;
+  readonly known: BandKnown;
   constructor(private readonly campaign: CampaignView, readonly here: string, aim?: Objective) {
     this.known = new BandKnown(campaign, aim);
     this.graph = KnownWays.graph(campaign, false, true, true);

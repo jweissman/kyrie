@@ -25,6 +25,8 @@ export interface Beside {
   waits?: readonly string[]; acts?: readonly string[];
   // told: of a life whose pages are read; untold: what the search's reason names that none of them has told.
   told?: true; untold?: readonly string[];
+  // Asked of a place the company does not stand in, for what would be led to there.
+  ahead?: true;
   ms: number; was: number;
 }
 interface Led { lead: AimLead; was: number }
@@ -91,6 +93,7 @@ export class AimBeside {
     const kind = this.same(campaign, lead, found) ? 'same' : this.kind(old, now);
     const { waitsOn } = Processes.of(campaign, def);
     return { aim: def.id, here: stand.here, turn: campaign.history.length, kind, source: lead.source, next: lead.next,
+      ...campaign.world.one('at', campaign.playerActor ?? 'party') === stand.here ? {} : { ahead: true as const },
       old, now, ...found?.price?.[0] ? { dread: true as const } : {}, ...asked, was,
       ...kind === 'same' ? {} : { waits: waitsOn.calls.map(c => World.key(c)),
         acts: waitsOn.every?.ends.map(l => l.act ?? l.at ?? '') ?? [] } };
