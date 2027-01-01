@@ -43,9 +43,11 @@ export class HallMarks {
       const faint = hidden ? r.through ?? 1 : 1, by = typeof deep === 'number' ? deep : deep(r.at[1]);
       const wide = Math.max(r.wide * 22, r.wide * scale) * points;
       // The whole of it, and over that as much of one that fills as has.
-      const own = { at: r.at, wide, tall: wide * 0.62, more: 1 + 5 * points / wide, deep: by };
-      return [[plain, 1], ...r.part ? [[0.85, r.part]] : []].map(([strong, part]) =>
-        ({ ...own, part, told: [0, strong! * faint, wide * 0.8, points] }));
+      const own = { at: r.at, wide, tall: wide * 0.62, more: 1 + 5 * points * (r.thick ?? 1) / wide, deep: by };
+      const { thick = 1 } = r;
+      const empty = thick > 1 ? 0.7 * plain : plain, full = thick > 1 ? 1 : 0.85;
+      return [[empty, 1], ...r.part ? [[full, r.part]] : []].map(([strong, part]) =>
+        ({ ...own, part, told: [0, strong! * faint, wide * 0.8, points * thick] }));
     }));
   }
   // round: how far a blow reaches, and how wide it goes.

@@ -2150,7 +2150,7 @@ Feature: Fights that cost
       In the hall alone, a bite of a single point leaves no wound that bleeds; the rules of the game are as they were
     Spec: test/hall-run.test.ts
     In: a run in the hall
-    Test: most who stand are dead inside three quarters of a minute and none in the first ten seconds; none is made whole, and the run is then over
+    Test: most who stand are down in three quarters of a minute, none in ten seconds, and the run is then over
     Status: closed (31 Dec, loop-1231): src/survival/hall-run; the numbers are scripts/survival/hall-runs.ts's, a thousand to a hand.
       Whoever keeps a distance lasts 211 s in the middle of them (139 to 291 for the middle half), one who goes in a circle 115 s, and one
       who stands 51 s, 719 of those inside a minute; one of all three thousand is down before 20 s.
@@ -2307,10 +2307,10 @@ Feature: Fights that cost
       squares, and all in view at a level. No card makes anybody quicker
     Spec: test/hall-run.test.ts
     In: a run in the hall
-    Test: whoever stands has a rat at their heels within five seconds, and is down inside three quarters of a minute
+    Test: whoever stands has a rat at their heels in five seconds, and is down in three quarters of a minute
     Spec: test/hall-run.test.ts
     In: a run in the hall
-    Test: dire rats come only after a while, a missile does not always fell one, and they are more of them by and by
+    Test: dire rats come only after a while, each with five hit points, and are more of them by and by
     Spec: test/hall-darts.test.ts
     Test: a rat crouches still for a moment before it darts, and then goes quicker than whoever plays
     Spec: test/hall-darts.test.ts
@@ -2319,3 +2319,36 @@ Feature: Fights that cost
       who runs in a circle fells 351 in the first minute, where it was 52, and lasts 223 s; one who stands is down at 30 s, and none in the
       first ten, in either hall. Not met: one who stands there has a rat within four squares at 10 s in the middle, where five were asked;
       one who moves has it at 2. The two hands that only keep away last half a minute, where they had three minutes and more
+
+  @OR-14293 @P1
+  Scenario: The signature in the hall is waited for, seen to fill, and then lets everything go at once
+    Spec: test/hall-signature.test.ts
+    Test: it fills by what falls and what is gathered, is held when it is full, and no second one is
+    Sources: OR-14293 (the owner, 1 January; DR-709): "You will need some meter for your special; the actual effects are kind of
+      disappointing". The lead, of the first cut: one ring, twice as thick, plainly dim where it is empty, and full seen from the corner
+      of the eye
+    Calls: each can be taken back. It fills by felling and by gold, never by waiting, needs more at each level, and is not filled by what
+      it fells itself. Full, the floor about the mage is lit violet. Let go, 36 missiles go out all round, eleven squares far, through
+      whoever is in their way and whoever is near it, and throw them back three squares
+    Spec: test/hall-signature.test.ts
+    Test: nothing fills it while nobody falls, and it does not go off before it is full
+    Spec: test/hall-signature.test.ts
+    Test: let go, it empties, fells what is about, and is not filled by that
+    Spec: test/hall-fight.test.ts
+    In: a fight in a hall with no page
+    Test: the signature goes off all round, through whoever is in its way, and throws them back
+    Spec: test/hall-hand.test.ts
+    In: the hand in the plain hall
+    Test: asks for the signature once its ring is full, and not before
+    Status: closed (1 Jan, hall-25-0101): src/survival/hall-signature, and the ring in web/arenas/hall/hall-marks. In one run played by a hand
+      in the browser it was full at 23 s and each 13 to 15 s from then on, and the four let go had felled 15, 14, 23 and 2 two tenths of a
+      second later
+
+  @OR-14297 @P1
+  Scenario: What changes a shot changes it wherever it is loosed from, in the hall as in a fight by turns
+    Wanted: Whatever adds to a shot is seen at once in the missile that goes by itself and in the signature. One missile more is, and is the
+      one card of the kind that is left. Going on through, throwing back and springing to another are charms of the engine's, set in a
+      spell's slot, and the hall has still to read them from the creature | the owner, 1 January ("some of the advancements don't seem to
+      compose well with the abilities"; DR-709, DR-710)
+    How: the values of a shot are in place (src/survival/hall-shots); they are read from the fighter's shots once the charms are in
+    Status: open (1 Jan)

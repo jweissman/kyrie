@@ -1,5 +1,4 @@
 import type { Point } from 'kyr-cartographer';
-import { HallClock } from '../../../src/survival/hall-clock';
 import { ArenaCanvas } from '../arena-canvas';
 import { ArenaFrames } from '../arena-frames';
 import { ArenaLens } from '../arena-lens';
@@ -138,11 +137,9 @@ export class HallPage {
     if (lens.resting) { this.play.shows([Math.floor(wide / 2 / nearer), Math.floor(tall / 2 / nearer)]); }
   }
   private begins(): void { this.play.opens(HallRules.key()); }
-  // For how many seconds of a run its fan is told of, where it is never used.
-  private static readonly told = 20;
   private says(): void {
     const { rules: { none, you }, play: { offers, taken, over, done: { fell }, learned, hurts: { edge } } } = this;
     this.words.says({ none, you, offers, taken, over, fell, edge,
-      asks: { walk: learned.walked < 1, fan: !learned.fan && (you?.tick ?? 0) < HallPage.told * HallClock.ticks } });
+      asks: { walk: learned.walked < 1, fan: !learned.fan && (you?.ready ?? 0) >= 1 } });
   }
 }

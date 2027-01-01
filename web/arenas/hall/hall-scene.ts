@@ -100,7 +100,8 @@ export class HallScene {
       if (rat.kind !== 'rat' || at[0] < l - 1 || at[0] > r + 1 || at[1] < t - 1 || at[1] > b + 1) { continue; }
       const y = rat.dead === undefined ? Math.floor(rat.gone / whole * steps) % steps : steps;
       out.push({ key: `hall/rats/${unit}`, picture, cut: [x * one, y * one, one, one], shade: [0, 0, 1, 1],
-        foot: [one / 2, one / 2], unit: unit / large * (rat.crouches ? 1.15 : 1), at, up: 0, wide: 0.5 * large, body: { of: 'rat', facing: rat.facing,
+        foot: [one / 2, one / 2], unit: unit / large * (rat.crouches ? 1.15 : 1), at, up: 0,
+        wide: 0.5 * large, body: { of: 'rat', facing: rat.facing,
           gone: rat.gone, pace: HallRats.runs(rat) ? 1 : 0, lies: HallRats.down(rat),
           ...!still && { hurt: rat.crouches ? 0.5 : HallMarks.hurt(rat) }, tall: 0.25 * large } });
       if (rat.held && rat.dead === undefined) { out.push(this.holds(at)); }
@@ -125,9 +126,9 @@ export class HallScene {
   }
   // What is seen by its own light in the dusk: the eyes of the foes, and what the staff and the nearest gold throw.
   private lights({ size, spared }: Page): { eyes: Thing[]; marks: Effect[] } {
-    const { play: { walk: { at }, rats, sparks }, lens } = this;
+    const { play: { walk: { at }, rats, sparks, ready }, lens } = this;
     return { eyes: this.glows.eyes(HallEyes.of(rats.all, lens.square([0, 0]), lens.square(size))),
-      marks: [HallMarks.staff(at), ...HallMarks.golds(sparks, at, spared)] };
+      marks: [HallMarks.staff(at), ...ready >= 1 ? [HallMarks.held(at)] : [], ...HallMarks.golds(sparks, at, spared)] };
   }
   frame(page: Page): Frame {
     const { size, canvas, points, seconds, still, spared, lit } = page, { at } = this.play.walk;
@@ -135,12 +136,13 @@ export class HallScene {
     this.last = seconds;
     const { play, play: { rats } } = this, by = [at, ...HallUnder.near(rats, at)];
     const floor = this.floor?.laid({ size, points, by, ms }) ?? { tiles: [], over: [], things: [] };
-    const { play: { walk, swing, ready, wards }, lens } = this, made = this.pictures(points);
+    const { play: { walk, swing, ready }, lens } = this, made = this.pictures(points);
     const who = this.stood(points), lights = lit ? this.lights(page) : undefined;
     const things = [...this.rats({ size, still }, made), ...this.sparks(page), ...who, ...lights?.eyes ?? [],
       ...this.glows.things(play.bolts, still, lit), ...this.foes(points, size), ...this.stones.things(play.stones),
       ...this.fires.things(play.spells, at), ...floor.things]
       .sort((a, b) => a.at[1] - b.at[1]);
+    if (ready >= 1 && !lit) { things.unshift(this.glows.held(walk.at)); }
     for (const lost of this.hurts()) { things.push(lost); }
     return { view: lens, points, seconds, still, spared, size, who, canvas, ...lights && { dusk: HallScene.dusk },
       arena: play.room.arena,
@@ -148,13 +150,12 @@ export class HallScene {
       over: [...floor.over, ...HallUnder.lines(rats, this.floor, made, [lens.square([0, 0]), lens.square(size)]),
         ...this.stones.over(play.stones, rats, at => this.floor?.hides?.(at) ?? false)],
       things, marks: lights && [...lights.marks, ...HallMarks.all(play, still), ...HallFires.marks(play.spells, at)],
-      rings: this.rings(ready, wards), holes: [],
+      rings: this.rings(ready), holes: [],
       ...swing && { swing: { at: walk.at, facing: walk.facing, part: swing } } };
   }
-  // ready: how much of the fan is; wards: how many blows a shield has yet to stop, as so much of a wider ring.
-  private rings(ready: number | undefined, wards: number): Ring[] {
+  // The one about whoever plays is the signature's alone, and fills as it does.
+  private rings(ready: number): Ring[] {
     const { at, goal } = this.play.walk;
-    return [{ at, wide: 0.55, through: 0.6, part: ready },
-      ...wards ? [{ at, wide: 0.78, part: Math.min(1, wards / 6) }] : [], ...goal ? [{ at: goal, wide: 0.3 }] : []];
+    return [{ at, wide: 0.66, through: 0.6, part: ready, thick: 2.4 }, ...goal ? [{ at: goal, wide: 0.3 }] : []];
   }
 }

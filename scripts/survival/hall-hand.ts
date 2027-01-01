@@ -54,7 +54,7 @@ export class HallHand {
   private signs(tick: number): Hand {
     if (tick < this.rests) { return {}; }
     const near = this.run.fight.foes.filter(f => HallSpace.far(f.at, this.at) < 6);
-    if (near.length < 3) { return {}; }
+    if (near.length < 8 || this.run.standing.ready < 1) { return {}; }
     this.rests = tick + 4 * HallClock.ticks;
     return { signs: this.nearest(near.map(f => f.at)) };
   }

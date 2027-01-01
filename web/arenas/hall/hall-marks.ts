@@ -24,6 +24,10 @@ export class HallMarks {
   static staff(at: Point): Effect {
     return { key: 'staff', at, substance: 'radiance', shape: 'none', size: 1, reach: 7, bright: 0.42 };
   }
+  // The light about their feet for as long as the signature is held, to be seen from the corner of an eye.
+  static held(at: Point): Effect {
+    return { key: 'held', at, substance: 'arcane', shape: 'none', size: 1, reach: 4.5, bright: 1.1 };
+  }
   // What gold throws on the floor about it, and on nobody: with a hundred foes about, to ask it of each of them took
   // longer than all the rest. Where frames fall behind, only the nearest few do.
   static golds({ all }: HallSparks, [x, y]: Point, spared = 0): Effect[] {
