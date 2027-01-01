@@ -31,25 +31,33 @@ describe('the capstone map', () => {
   it('is observed by a probe that agrees with each claim, cheaply', async () => {
     // The process's first world parses the shared rules once (main's CI, 19 November: the first probe, scene, at
     // 2044 ms on a runner); that is no probe's own cost, so it is paid before the probes are timed.
+    const yard = () => start('Place hall "the hall" is room indoors.\n  Company party "You" of 1 at hall.\n  Goal false.');
+    await yard();
     // The first probe once untimed (its world reads a thing, a discovery and a search, which the barest world does not:
-    // scene still took 3.4 s on a runner after that, 20 November); and a runner's own budget, as test/act-budget's.
-    await start('Place hall "the hall" is room indoors.\n  Company party "You" of 1 at hall.\n  Goal false.');
+    // scene still took 3.4 s on a runner after that, 20 November). Nor is the first reading of creation's catalog a
+    // probe's, which a process does once.
     await Probes.by.scene!();
-    // Nor is the first reading of creation's catalog, which a process does once (31 December: 2097 ms of 2000 in a
-    // gate, at a load of ten; under 300 the second time).
     await Probes.by.creation!();
-    const off: string[] = [];
-    let total = 0;
-    for (const f of Features.all) {
+    // They are held to the barest world's start, timed among them, and not to seconds: at a load of fifteen they took
+    // 8.8 and 11.2 s of the 8 that were allowed, and failed two gates with nothing slower (31 December). In such starts
+    // they come to some sixty together and eight at the most, whatever the load.
+    const off: string[] = [], took: { id: string; ms: number }[] = [], yards: number[] = [];
+    const timed = async <T>(of: () => T | Promise<T>): Promise<[T, number]> => {
+      const began = performance.now(), got = await of();
+      return [got, performance.now() - began];
+    };
+    for (const [i, f] of Features.all.entries()) {
       const probe = Probes.by[f.id];
       if (!probe) { continue; }
-      const began = performance.now(), seen = await probe(), ms = performance.now() - began;
-      total += ms;
+      if (i % 5 === 0) { yards.push((await timed(yard))[1]); }
+      const [seen, ms] = await timed(probe);
+      took.push({ id: f.id, ms });
       if (seen.status !== f.claim) { off.push(`${f.id}: claimed ${f.claim}, observed ${seen.status} (${seen.evidence})`); }
-      expect(ms, f.id).toBeLessThan(process.env.CI ? 4000 : 2000);
     }
+    const one = yards.sort((a, b) => a - b)[yards.length >> 1]!;
+    expect(took.filter(t => t.ms > 25 * one).map(t => `${t.id}: ${Math.round(t.ms / one)} starts`)).toEqual([]);
+    expect(took.reduce((sum, t) => sum + t.ms, 0) / one).toBeLessThan(150);
     expect(off).toEqual([]);
-    expect(total).toBeLessThan(8000);
   });
   it('has a probe for every feature (a static fact of the data and the page where a world is not needed)', () => {
     expect(Features.all.filter(f => !Probes.by[f.id]).map(f => f.id)).toEqual([]);
