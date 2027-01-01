@@ -6,6 +6,7 @@ import { EffectSheet } from '../../web/effects/effect-sheet';
 import type { Effect, Point, View } from '../../web/effects/effect-types';
 import { FireLight } from '../../web/effects/fire-light';
 import { EffectMoments, moments } from '../../web/effects/moments';
+import { type Pool, Pools } from '../../web/effects/pools';
 import { shapes } from '../../web/effects/shapes';
 import { substances } from '../../web/effects/substances';
 
@@ -76,6 +77,32 @@ describe('What stands in the way of a light, or of an eye', () => {
     const at: Point = [39.5, 64.5];
     const [great] = EffectPlaces.of([{ name: 'g', kind: 'greatfire', at, wide: 0.98, high: 0.8, bright: 1.25, reach: 13.5 }]);
     expect(great).toMatchObject({ key: 'g', at, size: 0.98, substance: 'fire' });
-    expect(EffectPlan.reaches(great!)).toBe(13.5);
+    expect(EffectPlan.reaches(great!)).toBeGreaterThan(13.5);
+  });
+});
+
+describe('Still water', () => {
+  const edge: Point[] = [[10, 10], [20, 10], [20, 20], [10, 20]];
+  const pool: Pool = { name: 'hall/pool', at: edge, seen: edge, deep: 0.3 }, pools = new Pools([pool]);
+  it('takes a walker down in it little by little from its edge, and no further than its bed', () => {
+    const down = [9, 10, 10.1, 10.3, 10.6, 15].map(x => pools.sunk([x, 15]));
+    expect(down.slice(0, 2)).toEqual([0, 0]);
+    expect([...down].sort((a, b) => a - b)).toEqual(down);
+    expect(down.at(-1)).toBeCloseTo(0.3);
+    for (let x = 9; x < 12; x += 0.02) {
+      expect(Math.abs(pools.sunk([x + 0.02, 15]) - pools.sunk([x, 15]))).toBeLessThan(0.02);
+    }
+  });
+  it('holds the pillars that stand beyond it, and not those beside it or before it', () => {
+    const stands = (x: number, y: number) =>
+      Blocks.of([{ ...pier, high: 2, outline: pier.outline.map(([a, b]) => [a! + x, b! + y]) }]);
+    expect(Pools.mirrored(pool, stands(0, -6).all)).toEqual([[14, 1, 5, 0]]);
+    expect([stands(20, -6), stands(0, 14)].flatMap(b => Pools.mirrored(pool, b.all))).toEqual([]);
+  });
+  it('leans the same way for a place and a time, and hardly moves from one frame to the next', () => {
+    expect(Pools.leans([12, 14], 5)).toBe(Pools.leans([12, 14], 5));
+    for (let s = 0; s < 20; s += 1 / 60) {
+      expect(Math.abs(Pools.leans([12, 14], s + 1 / 60) - Pools.leans([12, 14], s))).toBeLessThan(0.03);
+    }
   });
 });

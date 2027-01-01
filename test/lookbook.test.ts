@@ -10,6 +10,7 @@ import { Spread } from '../src/paintings/spread';
 import { CompanyPage } from '../web/lookbook/company-page';
 import { Specimens } from '../web/lookbook/specimens';
 import { Elements } from '../web/lookbook/elements';
+import { EffectsInstrument } from '../web/lookbook/effects-instrument';
 import { EmbersInstrument } from '../web/lookbook/embers-instrument';
 import { EmberWay } from '../web/reader/ember-way';
 import { Instruments } from '../web/lookbook/instruments';
@@ -45,14 +46,14 @@ describe('the lookbook', () => {
   // No parallel drawing (AGENTS.md: one projection): every component a specimen draws is the game's, imported from the
   // clients' own files; and the only markup of the lookbook's own is the containers the components' stylesheets read.
   it('draws every element by the game\'s own component, by import', () => {
-    const context = [...Elements.context, ...Instruments.context, ...EmbersInstrument.context];
+    const context = [Elements, Instruments, EmbersInstrument, EffectsInstrument].flatMap(i => i.context);
     for (const file of ['web/lookbook/frames.tsx', 'web/lookbook/elements.tsx', 'web/lookbook/instruments.tsx',
-      'web/lookbook/embers-instrument.tsx']) {
+      'web/lookbook/embers-instrument.tsx', 'web/lookbook/effects-instrument.tsx']) {
       const text = read(file), drawn = [...text.matchAll(/<([A-Z]\w*)\.\w+/g)].map(m => m[1]!);
       const imported = new Map([...text.matchAll(/import \{([^}]+)\} from '([^']+)'/g)]
         .flatMap(m => m[1]!.split(',').map(n => [n.replace(/type /, '').trim(), m[2]!] as const)));
       // An instrument is held live by a component of the lookbook's (Instruments.Wheel), which draws the game's.
-      const mine = ['Elements', 'Instruments', 'EmbersInstrument'];
+      const mine = ['Elements', 'Instruments', 'EmbersInstrument', 'EffectsInstrument'];
       const own = drawn.filter(c => !mine.includes(c) && !/^\.\.\/reader\//.test(imported.get(c) ?? ''));
       expect(own, `${file} draws a component not of the clients'`).toEqual([]);
       const classes = [...text.matchAll(/className="([^"]+)"/g)].flatMap(m => m[1]!.split(/\s+/));
@@ -209,7 +210,8 @@ describe('the lookbook', () => {
       + 'PageFrame.View (or both clients), or say why and hold it with bin/kyrie lookbook --census').toBeLessThanOrEqual(kept.count);
     expect(found.length, 'the census has fallen: write it with bin/kyrie lookbook').toBe(kept.count);
     // An instrument a client may leave is no divergence: listed apart, and none of the count.
-    expect(FrameCensus.instruments().map(d => d.at)).toEqual(['lookbook:wheel', 'lookbook:sky', 'lookbook:night']);
+    expect(FrameCensus.instruments().map(d => d.at)).toEqual(['lookbook:wheel', 'lookbook:sky', 'lookbook:night',
+      'lookbook:effects']);
     expect(found.filter(d => FrameCensus.instruments().some(i => i.at === d.at))).toEqual([]);
     // The resting scene is drawn outside the frame today: the census sees it.
     expect(found.some(d => d.at === 'web/reader/stage/world-stage.tsx')).toBe(true);

@@ -5,7 +5,8 @@ import { FireLight, type Lit } from './fire-light';
 // Whoever stands there, drawn at a point of a canvas, so many of its points to a square.
 export type Drawn = (on: CanvasRenderingContext2D, at: Point, unit: number) => void;
 // Where they stand: at, in squares of the floor; put, on the canvas; unit, the canvas's points to a square; and when.
-export interface Stood { at: Point; put: Point; unit: number; seconds: number }
+// sunk: how far down in water they are, in squares.
+export interface Stood { at: Point; put: Point; unit: number; seconds: number; sunk?: number }
 // How they are drawn, and what burns about them.
 interface By { draw: Drawn; fires: readonly Effect[] }
 interface Shadow { way: Point; long: number; dark: number }
@@ -64,7 +65,17 @@ export class LitFigure {
     p.fillStyle = `rgba(16, 17, 30, ${Math.max(0, 0.16 + 0.24 * this.shaded(at) - 0.3 * lit)})`;
     p.fillRect(0, 0, side, side);
     for (const l of near) { LitFigure.warmed(p, l, unit); }
-    on.drawImage(p.canvas, left - fx, top - fy);
+    this.stood(on, [left - fx, top - fy], { line: fy, down: Math.round((stood.sunk ?? 0) * unit) });
+  }
+  // Their picture on the floor; or so far down in water, where what is under it is seen but dimly. line: their feet's.
+  private stood(on: CanvasRenderingContext2D, [x, y]: Point, { line, down }: { line: number; down: number }): void {
+    const { canvas } = this.picture, { width } = canvas, over = line - down;
+    if (!down) { on.drawImage(canvas, x, y); return; }
+    on.drawImage(canvas, 0, 0, width, over, x, y + down, width, over);
+    on.save();
+    on.globalAlpha = 0.3;
+    on.drawImage(canvas, 0, over, width, canvas.height - over, x, y + down + over, width, canvas.height - over);
+    on.restore();
   }
   private near({ at, seconds }: Stood, fires: readonly Effect[]): Lit[] {
     return this.light.at(at, fires, seconds).sort((a, b) => b.strong - a.strong);
