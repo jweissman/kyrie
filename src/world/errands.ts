@@ -56,6 +56,6 @@ export class Errands {
   private static readonly opens: Readonly<Record<string, WayTold>> = {
     'hall-of-the-tree great_gate': { title: 'The great gate', says: 'The bar is drawn back for the king\'s letter.' },
     'the-kings-road city_road': { title: 'The road down the hill',
-      says: 'The bar is up for the captain\'s letter. The gatehouse is at the foot of the hill.' } };
+      says: 'The bar is up for the captain\'s letter. The King\'s Court is at the foot of the hill.' } };
   static opened(place: string, way: string): WayTold | undefined { return this.opens[`${place} ${way}`]; }
 }

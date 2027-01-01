@@ -84,7 +84,7 @@ describe('the king\'s letter', () => {
     const use = Letter.use(under, person, 'throne');
     expect([use.verb, use.lines.join(' ')]).toEqual(['Take the letter', expect.stringContaining('captain over the lower gate')]);
     Letter.does(use, person);
-    expect(Letter.through(person, road, 'city_road', [-1, 0])).toEqual({ arena: 'gatehouse', way: 'way_to_the_hall' });
+    expect(Letter.through(person, road, 'city_road', [-1, 0])).toEqual({ arena: 'palace-court', way: 'court_tower' });
     // It is the captain's table alone that it is left on: there is another in the winch's room.
     const { thing } = over.errands![0]!, tables = over.pointed!.filter(p => p.kind === 'table');
     expect([over.errands!.length, thing.split('/')[0], tables.length]).toEqual([1, 'captains_room', 2]);
@@ -92,6 +92,6 @@ describe('the king\'s letter', () => {
     expect(gives.verb).toBe('Leave the letter');
     Letter.does(gives, person);
     expect([person.carries('captains_letter'), person.had('captains_letter'), person.had('kings_letter')]).toEqual([false, true, false]);
-    expect(Letter.through(person, road, 'city_road', [-1, 0])).toEqual({ arena: 'gatehouse', way: 'way_to_the_hall' });
+    expect(Letter.through(person, road, 'city_road', [-1, 0])).toEqual({ arena: 'palace-court', way: 'court_tower' });
   });
 });
