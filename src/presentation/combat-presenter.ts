@@ -262,7 +262,7 @@ export class CombatPresenter {
     return ends ? this.of(ends, target) : `${target}'s ${id} expires.`;
   }
   // A thing worn that took a blow for its wearer (Shields).
-  private static struck(event: { type: 'wear'; left: number } | { type: 'spared' }, thing: string): string {
+  static struck(event: { type: 'wear'; left: number } | { type: 'spared' }, thing: string): string {
     return event.type === 'spared' ? `${thing} takes the blow whole, and flies apart.`
       : event.left ? `The blow bites into ${thing}.` : `${thing} breaks under the blow.`;
   }

@@ -2418,7 +2418,7 @@ Feature: Fights that cost
     Test: the looking-glass has it leap to the nearest other, wherever they stand, with half the harm
     Spec: test/hall-things.test.ts
     Test: the ram's horn throws back whoever it strikes
-    Status: closed (1 Jan, hall-things-0101): src/rules/shots and src/campaign/sockets by turns (test/shots.test.ts); in the hall
+    Status: closed (1 Jan, hall-27-0101): src/rules/shots and src/campaign/sockets by turns (test/shots.test.ts); in the hall
       src/survival/hall-shots, which reads them from the creature
 
   @OR-14318 @P1
@@ -2439,4 +2439,4 @@ Feature: Fights that cost
     Spec: test/hall-run.test.ts
     In: a run in the hall
     Test: at a level the books have a mage learn a spell, and all stands still until one is chosen
-    Status: closed (1 Jan, hall-things-0101): src/survival/hall-things, hall-self and hall-lessons, drawn by web/arenas/hall/hall-found
+    Status: closed (1 Jan, hall-27-0101): src/survival/hall-things, hall-self and hall-lessons, drawn by web/arenas/hall/hall-found

@@ -164,7 +164,7 @@ export class HallScene {
       tiles: [...floor.tiles, ...this.fires.tiles(play.spells, at), ...this.stones.tiles(rats)],
       over: [...floor.over, ...HallUnder.lines(rats, this.floor, made, [lens.square([0, 0]), lens.square(size)]),
         ...this.stones.over(play.stones, rats, at => this.floor?.hides?.(at) ?? false)],
-      things, marks: lights && [...lights.marks, ...play.found.marks(), ...HallMarks.all(play, still),
+      things, marks: lights && [...play.found.marks(), ...lights.marks, ...HallMarks.all(play, still),
         ...HallFires.marks(play.spells, at)],
       rings: this.rings(ready), holes: [],
       ...swing && { swing: { at: walk.at, facing: walk.facing, part: swing } } };

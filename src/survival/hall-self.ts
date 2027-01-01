@@ -79,11 +79,14 @@ export class HallSelf {
   }
   // Whether anything is the better for wearing it, and nothing the worse.
   private betters(id: string): boolean {
-    const other = this.pack.another(), { armour, pace, hits, harm } = other.readings;
+    const other = this.pack.another(), { armour, pace, hits, harm } = other.readings, spares = HallSelf.spares(other);
     if (other.wears(id)) { return false; }
-    const now = other.readings, by = [armour - now.armour, now.pace - pace, now.hits - hits, now.harm - harm];
+    const now = other.readings, by = [armour - now.armour, now.pace - pace, now.hits - hits, now.harm - harm,
+      HallSelf.spares(other) - spares];
     return by.every(n => n >= 0) && by.some(n => n > 0);
   }
+  // How many blows what they wear would take whole.
+  private static spares({ fighter: { equipment } }: HallPack): number { return equipment?.spares ? 1 : 0; }
   private sets(id: string): boolean {
     return this.pack.sockets.some((s, n) => s.spell && !s.charm && this.pack.sets(id, n) === undefined);
   }

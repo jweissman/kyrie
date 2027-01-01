@@ -11,7 +11,8 @@ export type Told = { key: string; floor?: Floor } | { trod: readonly Trod[] }
   | { pack: PackAsked | 'shown' };
 // The worker: that the run is ready, and how whoever plays stands; and what has happened, how they stand after it, and
 // where each rat is, as HallRats tells it. And their things, as they are after what was asked; not: why it was
-// not done. found: what each thing that was picked up does, in words.
+// not done. found: what each thing
+// that was picked up does, in words, and what has been broken.
 export type Said = { ready: Standing }
   | { receipts: readonly Receipt[]; you: Standing; rats: Float32Array<ArrayBuffer>;
     found?: readonly string[] }

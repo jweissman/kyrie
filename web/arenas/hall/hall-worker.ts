@@ -1,8 +1,10 @@
 /// <reference lib="webworker" />
 import { Kyrie } from '../../../src/Kyrie';
+import { CombatPresenter } from '../../../src/presentation/combat-presenter';
 import { PackTelling, type PackAsked } from '../../../src/presentation/pack-told';
 import { HallRun } from '../../../src/survival/hall-run';
-import type { Happening } from '../../../src/survival/hall-types';
+import { HallNames } from '../../../src/survival/hall-names';
+import type { Happening, Receipt } from '../../../src/survival/hall-types';
 import { WorkerAbilities } from '../../engine/worker-abilities';
 import { HallRats } from './hall-rats';
 import { HallRoom, type Floor } from './hall-room';
@@ -27,8 +29,16 @@ class HallWorker {
     if (!run) { return; }
     if ('pack' in data) { HallWorker.packed(run, data.pack); return; }
     const receipts = data.trod.flatMap(({ at, ...hand }) => run.on(at, hand)), rats = HallWorker.rats(run);
-    const found = receipts.flatMap(r => r.kind === 'finds' ? [HallWorker.found(r)] : []);
+    const found = receipts.flatMap(r => HallWorker.says(r) ?? []);
     HallWorker.say({ receipts, you: run.standing, rats, ...found.length && { found } }, [rats.buffer]);
+  }
+  // What there is to say of a thing: of one that is found, and of one that is broken by a blow.
+  private static says(r: Receipt): string | undefined {
+    if (r.kind === 'finds') { return this.found(r); }
+    const event = r.kind === 'rules' ? r.event : undefined;
+    if ((event?.type !== 'wear' && event?.type !== 'spared') || event.target !== HallNames.you) { return undefined; }
+    return event.type === 'spared' || !event.left
+      ? CombatPresenter.struck(event, `Your ${event.detail.toLowerCase()}`) : undefined;
   }
   // What was found, and what it does, in the words its card has for it.
   private static found({ name, of, use }: Extract<Happening, { kind: 'finds' }>): string {
