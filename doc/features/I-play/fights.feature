@@ -2616,6 +2616,22 @@ Feature: Fights that cost
     Status: open (1 Jan)
     When: M22-beta, Game
 
+  @OR-14392 @P1 @requirement
+  Scenario: What a hand asks is seen in the next frame, in the castle as in the basement
+    Wanted: "feels very soupy to me/perceptually unresponsive"; "just compared to the basement" | the owner, 1 January (asks/2027-01-01-the-whole-turn-under-a-budget.md; DR-744)
+    How: the view goes with whoever walks; no ease lies between a key and what it does; whatever is asked with e is answered at once.
+      Acceptance: walking, turning, striking, a stair, a door, a word and a card each timed from the key to the picture, by one command: 50 ms for the hand, 100 for an answer
+    Status: open (1 Jan)
+    When: M22-beta, Instruments
+
+  @OR-14393 @P1 @requirement
+  Scenario: The hall at its fullest takes half a frame
+    Wanted: "put the whole turn under a budget so we have headroom to do the expressive things we care about" | the owner, 1 January (asks/2027-01-01-the-whole-turn-under-a-budget.md; DR-744)
+    How: the painter first, which has ten of the fourteen milliseconds: what is seen is drawn by the card in few draws, and nothing is made anew that has not changed.
+      Acceptance: with the machine to itself, at level 16 and at 30, 8 ms on the page's thread in the middle and 12 at nine in ten, 8 on the card, the rules' tick under half of the time between two; held by a ratchet
+    Status: open (1 Jan)
+    When: M22-beta, Instruments
+
   @OR-14280 @P1
   Scenario: Two foes of a run ask for other feet than a rat does: one keeps off, and one is slow and goes to the sparks
     Spec: test/hall-foes.test.ts
