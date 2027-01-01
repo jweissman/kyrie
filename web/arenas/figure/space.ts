@@ -14,6 +14,11 @@ export class Space {
   static readonly lamp: V = [-0.63, -0.1, 0.97];
   static readonly up: V = [0, 0, 1];
   static plus(a: V, b: V, by = 1): V { return [a[0] + b[0] * by, a[1] + b[1] * by, a[2] + b[2] * by]; }
+  // A place told from another by somebody's own turning: so far to their right, before them, and up along them.
+  static off(on: V, { r, f, u }: Turned, [right, before, high]: V): V {
+    return this.plus(this.plus(this.plus(on, r, right), f, before), u, high);
+  }
+  
   static from(a: V, b: V): V { return [b[0] - a[0], b[1] - a[1], b[2] - a[2]]; }
   static between(a: V, b: V, part: number): V { return this.plus(a, this.from(a, b), part); }
   static dot(a: V, b: V): number { return a[0] * b[0] + a[1] * b[1] + a[2] * b[2]; }

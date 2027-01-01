@@ -7,9 +7,9 @@ export interface ArmPose { swing: number; out: number; bend: number; turn?: numb
 // A foot: how far before the hips, how high, and how far its toe is up, by an angle; wide: how far out of its own line.
 export interface FootPose { ahead: number; up: number; toe?: number; wide?: number }
 // How somebody holds themselves at one moment. Angles in radians, lengths in hundredths of a square. down: how far the
-// hips are let down; lean, twist, nod, look: bent forward, the shoulders turned, the head bent and turned; sway: the hips
-// to the right; breath: how full the chest is, from 0 to 1; lies: how far they have gone down, to their back.
-// The left is told first.
+// hips are let down; lean, twist, nod, look: bent forward, the shoulders turned, the head bent and turned; sway: the
+// hips to the right; breath: how full the chest is, from 0 to 1; lies: how far they have gone down, to their back. The
+// left is told first.
 export interface Pose { down?: number; lean?: number; twist?: number; sway?: number; nod?: number; look?: number;
   breath?: number; lies?: number; wind?: number;
   right?: V; left?: V; arms: readonly [ArmPose, ArmPose];
@@ -50,11 +50,14 @@ export class Joints {
     this.arms = [this.arm(left, -1), this.arm(right, 1)];
     this.legs = [this.leg(one, -1, sway), this.leg(other, 1, sway)];
   }
+    // A place on the chest: so far to one side of a place there, and so far up.
+  private on(from: V, by: number, up: number): V {
+    return Space.plus(Space.plus(from, this.high.r, by), this.high.u, up);
+  }
   // side: -1 the left, 1 the right.
   private arm({ swing, out, bend, turn = 0, to, by = 1 }: ArmPose, side: number): Arm {
-    const { high, chest, breath } = this, { long } = Joints, part = (from: V, by: number, up: number): V =>
-      Space.plus(Space.plus(from, high.r, side * by), high.u, up);
-    const shoulder = part(chest, long.wide, 6 + breath * 0.7), root = part(chest, 5, 7.5),
+    const { high, chest, breath } = this, { long } = Joints;
+    const shoulder = this.on(chest, side * long.wide, 6 + breath * 0.7), root = this.on(chest, side * 5, 7.5),
       back: V = [-high.u[0], -high.u[1], -high.u[2]];
     const fore = Space.turn(high.f, high.r, -swing), hangs = Space.turn(Space.turn(back, high.r, -swing), fore,
       side * out);

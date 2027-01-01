@@ -22,6 +22,7 @@ export class FigureGround {
   private readonly program: WebGLProgram;
   private readonly vao: WebGLVertexArrayObject;
   private readonly stone: WebGLTexture;
+  private seed = 7;
   constructor(private readonly gl: WebGL2RenderingContext) {
     const program = this.program = gl.createProgram();
     for (const [n, kind] of [gl.VERTEX_SHADER, gl.FRAGMENT_SHADER].entries()) {
@@ -45,18 +46,21 @@ export class FigureGround {
     gl.generateMipmap(gl.TEXTURE_2D);
     gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR);
   }
+  private chance(): number {
+    this.seed = (this.seed * 16807) % 2147483647;
+    return this.seed / 2147483647;
+  }
   private flags(): HTMLCanvasElement {
     const { flags } = FigureGround, one = 128, out = document.createElement('canvas'), on = out.getContext('2d')!;
     out.width = out.height = flags * one;
-    let seed = 7;
-    const chance = (): number => { seed = (seed * 16807) % 2147483647; return seed / 2147483647; };
+    this.seed = 7;
     for (let n = 0; n < flags * flags; n++) {
-      const x = n % flags * one, y = Math.floor(n / flags) * one, v = chance() * 10 - 5;
+      const x = n % flags * one, y = Math.floor(n / flags) * one, v = this.chance() * 10 - 5;
       on.fillStyle = `rgb(${96 + v}, ${91 + v}, ${86 + v})`;
       on.fillRect(x, y, one, one);
       for (let k = 0; k < 160; k++) {
-        on.fillStyle = chance() > 0.5 ? 'rgba(255, 248, 235, .035)' : 'rgba(0, 0, 0, .05)';
-        on.fillRect(x + chance() * one, y + chance() * one, 1 + chance() * 9, 1 + chance() * 4);
+        on.fillStyle = this.chance() > 0.5 ? 'rgba(255, 248, 235, .035)' : 'rgba(0, 0, 0, .05)';
+        on.fillRect(x + this.chance() * one, y + this.chance() * one, 1 + this.chance() * 9, 1 + this.chance() * 4);
       }
       on.fillStyle = 'rgba(255, 246, 228, .08)';
       on.fillRect(x + 1, y + 1, one - 2, 2); on.fillRect(x + 1, y + 1, 2, one - 2);
