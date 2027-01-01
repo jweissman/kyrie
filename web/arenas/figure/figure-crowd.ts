@@ -1,12 +1,14 @@
 import { lit, moved } from './crowd-words';
 import { Looks, type Look } from './inks';
 import { Mesh, type Made } from './mesh';
-import type { Poses } from './poses';
+import { Bones } from './bones';
+import { Poses } from './poses';
 
 // What of the floor is seen: the place at the canvas's upper left, in squares; its points to a square, and its size;
-// and the first and last rows of the floor there are, by which depth is told.
+// and the first and last rows of the floor there are, by which depth is told; and the seconds gone, by which what goes
+// round somebody does.
 export interface Sight { left: number; top: number; unit: number; canvas: readonly [number, number];
-  rows: readonly [number, number] }
+    rows: readonly [number, number]; time?: number }
 // Somebody: where they stand, how high off the floor, and which way they face; the two poses they are between and how
 // far (Poses.at); and how they look, by number.
 export interface Somebody { at: readonly [number, number]; up?: number; facing: number;
@@ -30,23 +32,28 @@ export class FigureCrowd {
   private groups: Group[] = [];
   // Where the card takes somebody's place and pose.
   private readonly own: readonly number[];
-  private readonly where: (name: string) => WebGLUniformLocation | null;
-  constructor(private readonly gl: WebGL2RenderingContext, mesh: Made, poses: Poses,
+    private readonly named: Record<string, WebGLUniformLocation | null> = {};
+  constructor(private readonly gl: WebGL2RenderingContext, mesh: Made, private readonly kept: Poses,
     private readonly looked: Look[]) {
     this.program = this.linked();
-    const named: Record<string, WebGLUniformLocation | null> = {};
-    this.where = name => named[name] ??= gl.getUniformLocation(this.program, name);
+    
     this.people = gl.createBuffer();
     this.own = ['place', 'pose'].map(name => gl.getAttribLocation(this.program, name));
     this.given = this.laid(mesh);
     this.poses = this.table(() => {
-      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA32F, poses.rows.length / poses.tall / 4, poses.tall, 0, gl.RGBA,
-        gl.FLOAT, poses.rows);
+      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA32F, Bones.wide / 4, Poses.tall, 0, gl.RGBA, gl.FLOAT, null);
     });
     this.looks = this.table(() => {
       gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, Looks.wide, looked.length, 0, gl.RGBA, gl.UNSIGNED_BYTE,
         Uint8Array.from(looked.flatMap(l => Looks.row(l))));
     });
+  }
+    // Has the card told of the poses that were reckoned since it last was.
+  private posed(): void {
+    const { gl, kept } = this, [from, many] = kept.fresh(), wide = Bones.wide / 4;
+    if (!many) { return; }
+    gl.texSubImage2D(gl.TEXTURE_2D, 0, 0, from, wide, many, gl.RGBA, gl.FLOAT,
+      kept.rows.subarray(from * Bones.wide, (from + many) * Bones.wide));
   }
   // Has somebody look otherwise from now on.
   dress(n: number, look: Look): void {
@@ -56,6 +63,9 @@ export class FigureCrowd {
     gl.texSubImage2D(gl.TEXTURE_2D, 0, 0, n, Looks.wide, 1, gl.RGBA, gl.UNSIGNED_BYTE,
       Uint8Array.from(Looks.row(look)));
     gl.bindTexture(gl.TEXTURE_2D, null);
+  }
+    private where(name: string): WebGLUniformLocation | null {
+    return this.named[name] ??= this.gl.getUniformLocation(this.program, name);
   }
   private linked(): WebGLProgram {
     const { gl } = this, program = gl.createProgram();
@@ -83,21 +93,18 @@ export class FigureCrowd {
   }
   private laid({ corners, faces, wires, parts }: Made): Given {
     const { gl, program } = this, vao = gl.createVertexArray(), four = Float32Array.BYTES_PER_ELEMENT;
-    const take = (names: readonly (readonly [string, number])[]): void => {
-      let from = 0;
-      for (const [name, many] of names) {
-        const at = gl.getAttribLocation(program, name);
-        if (at >= 0) {
-          gl.enableVertexAttribArray(at);
-          gl.vertexAttribPointer(at, many, gl.FLOAT, false, Mesh.wide * four, from * four);
-        }
-        from += many;
-      }
-    };
+    
     gl.bindVertexArray(vao);
     gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
     gl.bufferData(gl.ARRAY_BUFFER, corners, gl.STATIC_DRAW);
-    take([['corner', 3], ['middle', 3], ['way', 3], ['hung', 4], ['light', 1], ['one', 4], ['two', 4]]);
+        let from = 0;
+    for (const [name, many] of [['corner', 3], ['middle', 3], ['way', 3], ['hung', 4], ['light', 1], ['one', 4],
+      ['two', 4]] as const) {
+      const at = gl.getAttribLocation(program, name);
+      gl.enableVertexAttribArray(at);
+      gl.vertexAttribPointer(at, many, gl.FLOAT, false, Mesh.wide * four, from * four);
+      from += many;
+    }
     gl.bindBuffer(gl.ARRAY_BUFFER, this.people);
     for (const at of this.own) { gl.enableVertexAttribArray(at); gl.vertexAttribDivisor(at, 1); }
     gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, gl.createBuffer());
@@ -144,8 +151,8 @@ export class FigureCrowd {
       else { gl.drawElementsInstanced(gl.TRIANGLES, faces * 3, gl.UNSIGNED_SHORT, first * 6, many); }
     }
   }
-  private begun({ left, top, unit, canvas, rows }: Sight, people: readonly Somebody[]): void {
-    const { gl, where } = this, { each } = FigureCrowd;
+  private begun({ left, top, unit, canvas, rows, time = 0 }: Sight, people: readonly Somebody[]): void {
+    const { gl } = this, { each } = FigureCrowd;
     const many = this.grouped(people);
     gl.useProgram(this.program);
     gl.bindVertexArray(this.given.vao);
@@ -154,11 +161,13 @@ export class FigureCrowd {
     for (const [n, table] of [this.poses, this.looks].entries()) {
       gl.activeTexture(gl.TEXTURE0 + n);
       gl.bindTexture(gl.TEXTURE_2D, table);
-      gl.uniform1i(where(n ? 'looks' : 'poses'), n);
+            if (!n) { this.posed(); }
+      gl.uniform1i(this.where(n ? 'looks' : 'poses'), n);
     }
-    gl.uniform4f(where('lens'), left, top, unit, 0);
-    gl.uniform2f(where('canvas'), ...canvas);
-    gl.uniform2f(where('rows'), rows[0], rows[1] - rows[0]);
+        gl.uniform1f(this.where('time'), time);
+    gl.uniform4f(this.where('lens'), left, top, unit, 0);
+    gl.uniform2f(this.where('canvas'), ...canvas);
+    gl.uniform2f(this.where('rows'), rows[0], rows[1] - rows[0]);
     gl.enable(gl.DEPTH_TEST);
     gl.depthMask(true);
   }
@@ -170,18 +179,18 @@ export class FigureCrowd {
   }
   // wires: with the edges of every face over it; black: their outline alone.
   draw(sight: Sight, people: readonly Somebody[], { wires = false, black = false } = {}): void {
-    const { gl, where } = this;
+    const { gl } = this;
     this.begun(sight, people);
     gl.depthFunc(gl.LEQUAL);
-    gl.uniform3f(where('fall'), 0, 0, 0);
-    gl.uniform4f(where('shade'), 0, 0, 0, 0);
-    gl.uniform1f(where('black'), black ? 1 : 0);
+    gl.uniform3f(this.where('fall'), 0, 0, 0);
+    gl.uniform4f(this.where('shade'), 0, 0, 0, 0);
+    gl.uniform1f(this.where('black'), black ? 1 : 0);
     // The faces a little back, so that their edges lie over them.
     if (wires) { gl.enable(gl.POLYGON_OFFSET_FILL); gl.polygonOffset(1, 1); }
     this.drawn();
     if (wires) {
       gl.disable(gl.POLYGON_OFFSET_FILL);
-      gl.uniform4f(where('shade'), 0.05, 0.04, 0.03, 0.6);
+      gl.uniform4f(this.where('shade'), 0.05, 0.04, 0.03, 0.6);
       this.drawn(true);
     }
     this.ended();
@@ -190,11 +199,11 @@ export class FigureCrowd {
   // south; dark, how dark it is; and deep, its own depth just over the floor's.
   shadows(sight: Sight, people: readonly Somebody[], { fall = [0.5, 0.8], dark = 0.42, deep = 0.89 }:
     { fall?: readonly [number, number]; dark?: number; deep?: number } = {}): void {
-    const { gl, where } = this;
+    const { gl } = this;
     this.begun(sight, people);
     gl.depthFunc(gl.LESS);
-    gl.uniform3f(where('fall'), ...fall, deep);
-    gl.uniform4f(where('shade'), 0.03, 0.03, 0.05, dark);
+    gl.uniform3f(this.where('fall'), ...fall, deep);
+    gl.uniform4f(this.where('shade'), 0.03, 0.03, 0.05, dark);
     this.drawn(false, true);
     this.ended();
   }

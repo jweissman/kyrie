@@ -13,7 +13,8 @@ import { Wardrobe } from '../../web/arenas/figure/wardrobe';
 
 // The figure as a mesh (DR-697, OR-14197): few enough faces for a hundred to stand together, and on its joints.
 const made = FigureMesh.made();
-const moments = Stances.all.flatMap(stance => Moves.all.flatMap(move =>
+const stances = Object.entries(Callings.drawn).map(([calling, { wears }]) => Callings.dressed(calling, wears).stance);
+const moments = [Stances.plain, ...stances].flatMap(stance => Moves.all.flatMap(move =>
   Array.from({ length: Moves.moments[move] }, (_, i) => ({ stance, move,
     pose: Poses.of(stance, move, i / Moves.moments[move]) }))));
 
@@ -32,14 +33,15 @@ describe('the figure as a mesh', () => {
   });
   test('whatever is drawn is a thing of the catalogue, and worn where the catalogue has it', async () => {
     const { callings, places } = await ArenaGear.all(), all = places.flatMap(p => p.things.map(t => t.id));
-    for (const [thing, { parts }] of Object.entries(Wardrobe.things)) {
-      expect(all).toContain(thing);
+    for (const [thing, { parts }] of Object.entries({ ...Wardrobe.things, ...Wardrobe.own })) {
+      expect(all.includes(thing), thing).toBe(!(thing in Wardrobe.own));
       for (const part of parts) { expect(Object.keys(made.parts), thing).toContain(part); }
     }
     for (const [calling, { wears }] of Object.entries(Callings.drawn)) {
       expect(callings.map(c => c.id)).toContain(calling);
       for (const [place, thing] of Object.entries(wears)) {
-        expect(places.find(p => p.id === place)?.things.map(t => t.id), calling).toContain(thing);
+                expect([...places.find(p => p.id === place)?.things.map(t => t.id) ?? [],
+                  ...Object.keys(Wardrobe.own)], calling).toContain(thing);
       }
     }
   });
@@ -53,13 +55,13 @@ describe('the figure as a mesh', () => {
     for (let n = 0; n < made.corners.length; n += Mesh.wide) {
       const [x, y, z, one, two, part] = made.corners.subarray(n + 6, n + 12);
       expect(Math.hypot(x!, y!, z!)).toBeCloseTo(1, 3);
-      expect(Math.max(one!, two!)).toBeLessThan(Bones.many);
+      expect(Math.max(one!, two!)).toBeLessThanOrEqual(Bone.round);
       expect(part).toBeWithin(0, 1.0001);
     }
   });
   test('at rest no bone has moved', () => {
     const rows = Bones.of(Bones.rest);
-    for (let bone = 0; bone < Bone.cloak + 2; bone++) {
+    for (let bone = 0; bone < Bones.many; bone++) {
       const at = Bones.moved(rows, bone, [3, 5, 40]);
       for (const [i, n] of [3, 5, 40].entries()) { expect(at[i]).toBeCloseTo(n, 2); }
     }
@@ -80,7 +82,8 @@ describe('the joints as they go', () => {
   });
   test('a staff stands on the floor while whoever holds it does', () => {
     for (let i = 0; i < 8; i++) {
-      const rows = Bones.of(Poses.of('free staff', 'stand', i / 8)), held = new Joints(0, Bones.rest).arms[1];
+      const rows = Bones.of(Poses.of('learned skirt staff empty', 'stand', i / 8)),
+        held = new Joints(0, Bones.rest).arms[1];
       const foot = Bones.moved(rows, Bone.right, [held.hand[0], held.hand[1], held.hand[2] - 58]);
       expect(foot[2]).toBeWithin(-3, 6);
     }

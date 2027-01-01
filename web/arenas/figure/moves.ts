@@ -36,19 +36,22 @@ export class Moves {
     // The arms go against the feet, and the shoulders against the hips.
     const apart = (feet[1].ahead - feet[0].ahead) / (runs ? 50 : 40),
       bob = Math.cos((part - (runs ? 0.09 : 0.02)) * 4 * Math.PI);
-    const arm = (by: number): ArmPose => runs ? { swing: by * 0.85 - 0.08, out: 0.18, bend: 1.45 + 0.25 * by }
-      : { swing: by * 0.42 - 0.02, out: 0.12, bend: 0.22 + 0.22 * Math.max(0, by) };
+    
     return { down: runs ? 3.2 + 2.3 * bob : 2 + bob, lean: runs ? 0.24 : 0.03, twist: -apart * (runs ? 0.3 : 0.16),
-      nod: runs ? -0.06 : 0.02, breath: 0.5, wind: runs ? 1 : 0.25, arms: [arm(apart), arm(-apart)],
+      nod: runs ? -0.06 : 0.02, breath: 0.5, wind: runs ? 1 : 0.25,
+        arms: [this.arm(apart, runs), this.arm(-apart, runs)],
       feet };
   }
+    private static arm(by: number, runs: boolean): ArmPose {
+    return runs ? { swing: by * 0.85 - 0.08, out: 0.18, bend: 1.45 + 0.25 * by }
+      : { swing: by * 0.42 - 0.02, out: 0.12, bend: 0.22 + 0.22 * Math.max(0, by) };
+  }
   private static foot(steps: readonly Step[], part: number): FootPose {
-    const at = (part % 1 + 1) % 1, n = steps.length, i = steps.findLastIndex(s => s[0] <= at),
-      step = (k: number): Step => {
-      const s = steps[(i + k + n) % n]!, [when, ...own] = s;
+    const at = (part % 1 + 1) % 1, n = steps.length, i = steps.findLastIndex(s => s[0] <= at);
+    const four = [-1, 0, 1, 2].map((k): Step => {
+      const [when, ...own] = steps[(i + k + n) % n]!;
       return [when + Math.floor((i + k) / n), ...own];
-    };
-    const four = [-1, 0, 1, 2].map(step), t = (at - four[1]![0]) / (four[2]![0] - four[1]![0]);
+    }), t = (at - four[1]![0]) / (four[2]![0] - four[1]![0]);
     const [ahead, up, toe] = [1, 2, 3].map(k => Lofts.curve(four.map(s => s[k]!), t));
     return { ahead: ahead!, up: Math.max(0, up!), toe };
   }

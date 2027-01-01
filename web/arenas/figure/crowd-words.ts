@@ -1,3 +1,6 @@
+import { Bone, Bones } from './bones';
+import { Looks } from './inks';
+
 // What the card is told of a figure. A corner is moved as its bones are in the two poses they are between, turned the
 // way they face, and put on the page by the floor's own slant: the joints lie as the floor does, and what is round
 // about them is seen as round (Space). Depth is by the row of the floor a part is over, as the pillars' is.
@@ -13,21 +16,28 @@ uniform sampler2D looks;
 uniform vec4 lens;
 uniform vec2 canvas, rows;
 uniform vec3 fall;
-uniform float black;
+uniform float black, time;
 out vec3 colour, turned;
 mat3x4 bone(int row, int n) {
   return mat3x4(texelFetch(poses, ivec2(n * 3, row), 0), texelFetch(poses, ivec2(n * 3 + 1, row), 0),
     texelFetch(poses, ivec2(n * 3 + 2, row), 0));
 }
+// What goes round the head by itself is turned about it before it is moved as the head is.
 mat3x4 at(int row) {
+  if (int(hung.x) == ${Bone.round}) { return bone(row, ${Bone.head}); }
   mat3x4 first = bone(row, int(hung.x));
   return hung.z > 0. ? first * (1. - hung.z) + bone(row, int(hung.y)) * hung.z : first;
 }
-// How far a number of this face moves the corner: the numbers are bytes, four to a point, after sixteen colours.
+// How far a number of this face moves the corner: the numbers are bytes, four to a point, after the colours.
 vec3 trait(vec4 by) {
   if (by.xyz == vec3(0)) { return vec3(0); }
   int n = int(by.w);
-  return by.xyz * (texelFetch(looks, ivec2(16 + n / 4, int(pose.w)), 0)[n % 4] * 2. - 1.);
+  return by.xyz * (texelFetch(looks, ivec2(${Looks.colours} + n / 4, int(pose.w)), 0)[n % 4] * 2. - 1.);
+}
+const vec2 head = vec2(${Bones.still.head.slice(0, 2).map(n => n.toFixed(2)).join()});
+vec3 about(vec3 p) {
+  float c = cos(time * .7), s = sin(time * .7);
+  return vec3(head + mat2(c, s, -s, c) * (p.xy - head), p.z);
 }
 float flatter(float high) {
   return high < .06 ? 1. : high < .46 ? 1. - .3 * (high - .06) / .4 : max(.46, .7 - .24 * (high - .46) / .34);
@@ -36,7 +46,9 @@ void main() {
   mat3x4 to = at(int(pose.x)) * (1. - pose.z) + at(int(pose.y)) * pose.z;
   float c = cos(place.w), s = sin(place.w);
   mat3 turn = mat3(c, s, 0, -s, c, 0, 0, 0, 1);
-  vec3 p = turn * (vec4(corner + trait(one) + trait(two), 1) * to) / 100., on = turn * (vec4(middle, 1) * to) / 100.;
+  vec3 whole = corner + trait(one) + trait(two), centre = middle;
+  if (int(hung.x) == ${Bone.round}) { whole = about(whole); centre = about(centre); }
+  vec3 p = turn * (vec4(whole, 1) * to) / 100., on = turn * (vec4(centre, 1) * to) / 100.;
   turned = turn * (vec4(way, 0) * to);
   colour = texelFetch(looks, ivec2(int(hung.w), int(pose.w)), 0).rgb * light * (1. - black);
   float high = p.z + place.z, deep;
@@ -47,7 +59,9 @@ void main() {
   } else {
     vec3 off = p - on;
     page = place.xy + vec2(p.x, on.y * flatter(on.z) - (on.z + place.z) * 1.15 + off.y * .6562 - off.z * .7546);
-    deep = .8 - 1.6 * clamp((place.y + p.y + high * .06 - rows.x) / rows.y, 0., 1.);
+    // A skirt counts as a little nearer than it is, so that no knee shows through it.
+    float skirt = hung.x >= ${Bone.skirt}. && hung.x < ${Bone.cloak}. ? .05 : 0.;
+    deep = .8 - 1.6 * clamp((place.y + p.y + skirt + high * .06 - rows.x) / rows.y, 0., 1.);
   }
   vec2 put = (page - lens.xy) * lens.z / canvas * 2. - 1.;
   gl_Position = vec4(put.x, -put.y, deep, 1);

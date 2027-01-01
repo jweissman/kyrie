@@ -12,28 +12,30 @@ type Four = readonly [number, number, number, number];
 export class Lofts {
   // fine: how many sides a round thing has, against the 28 of one looked at closely.
   constructor(readonly solids: Solids, readonly fine = 1) {}
+    // The number of a colour, told once for each.
+  private inked(told: Record<string, number>, ink: Ink): number {
+    return told[`${ink.rgb.join()} ${ink.of}`] ??= this.solids.ink(ink);
+  }
   // ink: one, or one for each part of the way along and about. open: whether its ends are left open, as a sleeve's.
   skin(rings: readonly Ring[], ink: Ink | ((along: number, about: number) => Ink), open = false): void {
     const { solids } = this, n = Math.max(8, Math.round(28 * this.fine)), last = rings.length - 1;
-    const inks: Record<string, number> = {}, one = typeof ink === 'function' ? undefined : solids.ink(ink);
-    const of = (i: number, j: number): number => {
-      if (typeof ink !== 'function') { return one!; }
-      const own = ink(i / last, j / n);
-      return inks[`${own.rgb.join()} ${own.of}`] ??= solids.ink(own);
-    };
+        const inks: Record<string, number> = {};
+    
     const about = rings.map(g => Array.from({ length: n }, (_, j) => Lofts.out(g, j / n)));
     const at = rings.map((g, i) => about[i]!.map((off, j) => solids.corner(g.at, off,
       this.faces(rings, about, [i, j]))));
     for (let i = 1; i <= last; i++) {
       for (let j = 0; j < n; j++) {
-        const k = (j + 1) % n, [a, b] = [at[i - 1]!, at[i]!], own = of(i - 0.5, j + 0.5);
+        const k = (j + 1) % n, [a, b] = [at[i - 1]!, at[i]!],
+          own = this.inked(inks, typeof ink === 'function' ? ink((i - 0.5) / last, (j + 0.5) / n) : ink);
         solids.face(own, a[j]!, b[j]!, a[k]!);
         solids.face(own, b[k]!, b[j]!, a[k]!);
       }
     }
     if (open) { return; }
     for (const [end, by] of [[0, 1], [last, last - 1]] as const) {
-      const g = rings[end]!, way = Space.unit(Space.from(rings[by]!.at, g.at)), own = of(end, 0);
+      const g = rings[end]!, way = Space.unit(Space.from(rings[by]!.at, g.at));
+      const own = this.inked(inks, typeof ink === 'function' ? ink(end / last, 0) : ink);
       const edge = about[end]!.map(off => solids.corner(g.at, off, way));
       const middle = solids.corner(g.at, Space.plus([0, 0, 0], g.f, g.push ?? 0), way);
       for (let j = 0; j < n; j++) { solids.face(own, edge[j]!, edge[(j + 1) % n]!, middle); }
@@ -63,14 +65,14 @@ export class Lofts {
   // A limb along some places, the first and last of them its ends, rounded where it turns.
   // The places told of a limb with others between them: fewer of one that is seen small.
   smooth(told: readonly Thick[]): Four[] { return Lofts.smooth(told, this.fine < 0.7 ? 2 : 3); }
-  limb(ink: Parameters<Lofts['skin']>[1], places: readonly V[], front: V, thick: readonly Thick[], open = false): void {
+  limb(ink: Parameters<Lofts['skin']>[1], places: readonly V[], front: V, thick: readonly Thick[]): void {
     const spots = places.map((p, i) => [i / (places.length - 1), ...p] as Four);
     this.skin(this.smooth(thick).map(([part, w, d, push]): Ring => {
       const at = Lofts.along(spots, part), way = Space.unit(Space.from(Lofts.along(spots, part - 0.04),
         Lofts.along(spots, part + 0.04)));
       const f = Space.square(front, way);
       return { at, r: Space.cross(f, way), f, w, d, push };
-    }), ink, open);
+        }), ink);
   }
   // A place so far along a smooth way through some.
   private static along(spots: readonly Four[], part: number): V {

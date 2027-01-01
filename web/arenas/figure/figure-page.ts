@@ -124,25 +124,30 @@ export class FigurePage {
   private nearer(by: number): void { this.near = Math.max(0.3, Math.min(3, this.near * by)); }
   // How the one who stands so far along in a crowd looks, which is never as the one on the page does.
   private static looks(n: number): number { return 1 + n % (FigureStage.looks - 1); }
-  private act(key: string): (() => void) | undefined {
-    const one = Moves.moments[this.move], turn = FigurePage.turns.find(t => t[2] === key)?.[0];
-    if (turn) { return () => { this.turned(turn); }; }
-    const does: Record<string, () => void> = { Escape: this.leave, ArrowLeft: () => { this.facing += Math.PI / 8; },
-      ArrowRight: () => { this.facing -= Math.PI / 8; }, ArrowUp: () => { this.nearer(1.15); },
-      ArrowDown: () => { this.nearer(1 / 1.15); },
-      ' ': () => { this.holds(!this.still); }, ',': () => { this.holds(true); this.to(this.part - 1 / one); },
-      '.': () => { this.holds(true); this.to(this.part + 1 / one); }, 1: () => { this.does('stand'); },
-      2: () => { this.does('walk'); },
-      3: () => { this.does('run'); }, c: () => { this.gear.next(); } };
-    return does[key];
+  // What a key does; gives whether it is one of the page's.
+  private act(key: string): boolean {
+    const one = Moves.moments[this.move], turn = FigurePage.turns.find(t => t[2] === key)?.[0],
+      move = Moves.all[Number(key) - 1];
+    if (turn) { this.turned(turn); return true; }
+    if (move) { this.does(move); return true; }
+    switch (key) {
+      case 'Escape': this.leave(); return true;
+      case 'ArrowLeft': this.facing += Math.PI / 8; return true;
+      case 'ArrowRight': this.facing -= Math.PI / 8; return true;
+      case 'ArrowUp': this.nearer(1.15); return true;
+      case 'ArrowDown': this.nearer(1 / 1.15); return true;
+      case ' ': this.holds(!this.still); return true;
+      case ',': this.holds(true); this.to(this.part - 1 / one); return true;
+      case '.': this.holds(true); this.to(this.part + 1 / one); return true;
+      case 'c': this.gear.next(); return true;
+      default: return false;
+    }
   }
   private keyed(e: KeyboardEvent): void {
-    const act = this.act(e.key);
     // A key pressed on a button is the button's own.
-    if (!act || e.ctrlKey || e.metaKey || e.altKey || (e.key === ' ' && e.target instanceof HTMLButtonElement)
+    if (e.ctrlKey || e.metaKey || e.altKey || (e.key === ' ' && e.target instanceof HTMLButtonElement)
       || e.target === this.moment || (e.target instanceof HTMLSelectElement && e.key !== 'Escape')) { return; }
-    e.preventDefault();
-    act();
+    if (this.act(e.key)) { e.preventDefault(); }
   }
   private frame(now: number): void {
     const gap = now - this.last;

@@ -8,9 +8,12 @@ export class FigureMeasure {
     this.gaps.push(gap);
     if (this.gaps.length > FigureMeasure.most) { this.gaps.shift(); }
   }
+    private at(all: readonly number[], part: number): number {
+    return Math.round((all[Math.floor(all.length * part)] ?? 0) * 10) / 10;
+  }
   get told(): { middle: number; slow: number; late: number; of: number } {
-    const all = [...this.gaps].sort((a, b) => a - b), at = (part: number): number =>
-      Math.round((all[Math.floor(all.length * part)] ?? 0) * 10) / 10;
-    return { middle: at(0.5), slow: at(0.95), late: all.filter(g => g > 20).length, of: all.length };
+    const all = [...this.gaps].sort((a, b) => a - b);
+    return { middle: this.at(all, 0.5), slow: this.at(all, 0.95), late: all.filter(g => g > 20).length,
+      of: all.length };
   }
 }

@@ -2,8 +2,8 @@ import { Callings, type Dressed } from './callings';
 import { Wardrobe } from './wardrobe';
 
 interface Named { id: string; name: string }
-// What the catalogue has, as the site is built (scripts/arenas/arena-gear.ts): the callings, and the sheet's places with
-// whatever is worn in each.
+// What the catalogue has, as the site is built (scripts/arenas/arena-gear.ts): the callings, and the sheet's places
+// with whatever is worn in each.
 interface Listed { callings: readonly Named[]; places: readonly (Named & { things: readonly Named[] })[] }
 
 // Who the figure is and what they have on, chosen from short lists: the calling, and a thing for each of the sheet's
@@ -23,9 +23,15 @@ export class FigureGear {
   get calling(): string { return this.who.value; }
   private async read(): Promise<void> {
     const got = await fetch('gear.json').catch(() => undefined);
-    if (got?.ok) { this.listed = await got.json() as Listed; }
+        if (got?.ok) { this.listed = FigureGear.with(await got.json() as Listed); }
     this.filled(this.who, this.listed.callings, id => id in Callings.drawn);
     this.become('commoner');
+  }
+    // The catalogue's things, and in their places those that a calling has and it does not.
+  private static with({ callings, places }: Listed): Listed {
+    const own = Object.entries(Wardrobe.own);
+    return { callings, places: places.map(p => ({ ...p, things: [...p.things, ...own.filter(([, t]) => t.place === p.id)
+      .map(([id, t]) => ({ id, name: t.own }))] })) };
   }
   // The next of those there is a drawing for.
   next(): void {
@@ -46,9 +52,9 @@ export class FigureGear {
     this.told();
   }
   private told(): void { this.changed(Callings.dressed(this.calling, this.on)); }
-  private static drawn(thing: string): boolean { return thing === 'cloth' || thing in Wardrobe.things; }
+  private static drawn(thing: string): boolean { return thing === 'cloth' || !!Wardrobe.of(thing); }
   private place({ id, name, things }: Listed['places'][number]): HTMLElement {
-        const select = document.createElement('select');
+            const select = document.createElement('select');
     this.filled(select, things, id => FigureGear.drawn(id), 'Nothing');
     select.value = this.on[id] ?? '';
     select.addEventListener('change', () => { this.on[id] = select.value || undefined; this.told(); });
@@ -57,10 +63,11 @@ export class FigureGear {
   // Those there is a drawing for, and the rest under them, which cannot be chosen.
   private filled(select: HTMLSelectElement, all: readonly Named[], drawn: (id: string) => boolean,
     none?: string): void {
-    const of = ({ id, name }: Named): HTMLOptionElement => new Option(name, id), rest = all.filter(a => !drawn(a.id));
+        const rest = all.filter(a => !drawn(a.id));
     const waiting = Object.assign(document.createElement('optgroup'), { label: 'No drawing yet', disabled: true });
-    waiting.append(...rest.map(of));
-    select.replaceChildren(...none ? [new Option(none, '')] : [], ...all.filter(a => drawn(a.id)).map(of),
+    waiting.append(...rest.map(({ id, name }) => new Option(name, id)));
+    select.replaceChildren(...none ? [new Option(none, '')] : [],
+      ...all.filter(a => drawn(a.id)).map(({ id, name }) => new Option(name, id)),
       ...rest.length ? [waiting] : []);
   }
   private line(name: string, of: HTMLElement): HTMLElement {
