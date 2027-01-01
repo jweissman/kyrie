@@ -13,6 +13,7 @@ import { HallOfTheTree } from './hall-of-the-tree';
 import { KingsRoad } from './kings-road';
 import { OverTheGate } from './over-the-gate';
 import { StandingStones } from './standing-stones';
+import { TheUndercroft } from './the-undercroft';
 import { UnderTheHall } from './under-the-hall';
 
 // Every place there is to fight in, by its kind: each is laid out from a key, and another key gives another of it.
@@ -23,7 +24,7 @@ export class Arenas {
   // Those that are arenas from one end to the other; the floors under the hall are besides (UnderTheHall).
   static readonly kinds: readonly string[] = Object.keys(this.by);
   // And the places between, or over or under another, which are not such.
-  static readonly others: readonly string[] = [UnderTheHall.kind, OverTheGate.kind, KingsRoad.kind,
+  static readonly others: readonly string[] = [TheUndercroft.kind, UnderTheHall.kind, OverTheGate.kind, KingsRoad.kind,
     ...GatehouseFloors.kinds, ...BridgeWard.kinds, ...CanalAndCastle.kinds,
     ...GateTown.kinds, ...HarbourBay.kinds,
     ...PalaceCourt.kinds];
@@ -48,6 +49,7 @@ export class Arenas {
       return (this.wards ??= new CanalAndCastle(this.city)).laid(key, kind);
     }
     if (kind === KingsRoad.kind) { return ArenaSheets.laid(KingsRoad.of(key)); }
+    if (kind === TheUndercroft.kind) { return ArenaSheets.laid(TheUndercroft.of(key)); }
     return deep ? UnderTheHall.laid(key, deep) : ArenaSheets.laid(this.of(kind, key));
   }
 }

@@ -26,7 +26,7 @@ export class UnderTheHall {
     const [x, y] = plan.leaving.find(l => l.id === 'up')!.at, [left, top] = over.at;
     const leaving = plan.leaving.map(l => l.goes === 'down' ? { ...l, lit: true as const } : l);
     return FloorGround.of({ ...plan, leaving }, { key, kind: this.named(deep), from: [x - left, y - top],
-      name: deep > 1 ? `Under the hall, floor ${deep}` : 'Under the hall',
+      name: deep > 1 ? `The old cellars, floor ${deep}` : 'The old cellars',
       asks: 'Small rooms and narrow ways between: whoever stands in a door has nobody behind them, and nowhere to run.' }, {
       up: deep > 1 ? { arena: this.named(deep - 1), way: 'down' } : { arena: HallOfTheTree.kind, way: 'stair' },
       down: { arena: this.named(deep + 1), way: 'up' } });

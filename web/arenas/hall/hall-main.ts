@@ -5,14 +5,14 @@ import { HallBeasts } from './hall-beasts';
 import { FigurePlayed } from '../figure/figure-played';
 import { HallPage } from './hall-page';
 import { HallRoom, type Room } from './hall-room';
-import { HallRules, type Far } from './hall-rules';
+import { HallRules } from './hall-rules';
 import { HallStage } from './hall-stage';
 
 // The plain hall's own script (OR-13983). The rules are begun before anything else is, and nothing waits for them.
 class HallMain {
   static start(): void {
     const room = HallMain.room(), key = HallMain.asked('key') ?? HallRules.key();
-    const rules = new HallRules(HallMain.worker(), key, HallRoom.floor(room));
+    const rules = new HallRules(HallRules.worker(), key, HallRoom.floor(room));
     document.getElementById('hall-away')!.addEventListener('click', HallMain.leave);
     const stage = HallStage.own(document.getElementById('hall')!, [HallMain.full]);
     const page = new HallPage(stage, { rules, room, leaves: HallMain.leave });
@@ -30,10 +30,6 @@ class HallMain {
     const { kyrieArenas = [] } = window as { kyrieArenas?: Arena[] }, of = HallMain.asked('in') ?? 'hall-of-the-tree';
     const arena = kyrieArenas.find(a => a.kind === of);
     return arena ? HallRoom.of(arena) : HallRoom.room();
-  }
-  // A page opened from a file may begin no worker. It can still be walked about in.
-  private static worker(): Far | undefined {
-    try { return new Worker('hall/hall-rules.js'); } catch { return undefined; }
   }
   // Whoever draws it with every effect, asked for by X (web/effects). The play knows nothing of it.
   private static full(this: void): ArenaPainter {

@@ -10,7 +10,7 @@ describe('the floor below', () => {
   const laid = (kind: string) => ArenaBook.all.laid(kind, 'one');
   it('is that which the stair goes down to, come into by its foot, and there is none where none goes down', () => {
     const under = SeenBelow.under(laid('hall-of-the-tree'));
-    expect([under?.laid.kind, under?.way.id]).toEqual(['under-the-hall', 'up']);
+    expect([under?.laid.kind, under?.way.id]).toEqual(['the-undercroft', 'up']);
     expect(SeenBelow.under(laid('great-hall'))).toBeUndefined();
   });
   it('is as strong as it is shown where the floor over it is bare, and less the more that hides it', () => {

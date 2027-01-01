@@ -201,12 +201,24 @@ export class ArenaDraft {
         : [x - half, Math.min(y - dy * back, y + dy * deep), wide, long] });
     return this;
   }
+  // An open way into the dark, so wide, which foes pour from in a row and nobody goes out by.
+  mouth([x, y]: Point, side: Side, wide: number, room = this.rooms[0]!.id): this {
+    const [dx, dy] = ArenaDraft.toward[side], half = wide / 2, id = `mouth_${this.ways.length + 1}`;
+    this.ways.push({ id, name: 'a way into the dark', a: room, kind: 'passage', dark: true, mouth: [dx
+      ? ArenaDraft.box(Math.min(x - dx, x + dx * 2), y - half, 3, wide)
+      : ArenaDraft.box(x - half, Math.min(y - dy, y + dy * 2), wide, 3)] });
+    for (const off of [-half + 1.2, 0, half - 1.2]) {
+      this.spawns.push({ id: `${id}_${this.spawns.length + 1}`, facing: (side + 2) % 4 as Side,
+        at: [x - dx * 1.5 + Math.abs(dy) * off, y - dy * 1.5 + Math.abs(dx) * off] });
+    }
+    return this;
+  }
   // A stair down through the floor, gone onto from its one end toward the side told: whoever comes up by it stands
   // before it, with their back to it.
-  stair([x, y, w, h]: Box, side: Side, room = this.rooms[0]!.id): this {
-    this.ways.push({ id: 'stair', name: 'the stair down', a: room, kind: 'steps', down: side, lit: true,
+  stair([x, y, w, h]: Box, side: Side, { id = 'stair', room = this.rooms[0]!.id }: { id?: string; room?: string } = {}): this {
+    this.ways.push({ id, name: 'the stair down', a: room, kind: 'steps', down: side, lit: true,
       mouth: [ArenaDraft.box(x, y, w, h)] });
-    this.spawns.push(ArenaDraft.end('stair', [x, y, w, h], side));
+    this.spawns.push(ArenaDraft.end(id, [x, y, w, h], side));
     return this;
   }
   // A stair from a room of the storey over this to one of this, on the same squares of both: down: the side it goes
