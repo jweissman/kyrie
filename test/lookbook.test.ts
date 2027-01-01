@@ -224,11 +224,11 @@ describe('the lookbook', () => {
 // a dress of the lookbook's sheet alone. What a reader is told is as in play: the rows are buttons of the one labelled
 // menu, after what is told, four at the most.
 describe('the classical look, a trial', () => {
-  const rows = JSON.parse(read('web/lookbook/rows.generated.json')) as LookbookRowSet;
-  const drawn = (scene: ClassicalScene) => LookbookSite.drawn(rows,
-    r => createElement(ClassicalPage.Drawn, { rows: r, scene }));
   it('draws a place, a talk and a hall, each with its choices marked and bare, from the engine\'s rows', () => {
-    const page = LookbookSite.classical();
+    // Read here, and not as the file is loaded, before the first spec has made it (OR-14222's job has nothing built).
+    const rows = JSON.parse(read('web/lookbook/rows.generated.json')) as LookbookRowSet;
+    const page = LookbookSite.classical(), drawn = (scene: ClassicalScene) => LookbookSite.drawn(rows,
+      r => createElement(ClassicalPage.Drawn, { rows: r, scene }));
     for (const scene of ClassicalPage.scenes) {
       for (const choices of ['marked', 'bare'] as const) {
         const at = ClassicalPage.href(scene, choices);

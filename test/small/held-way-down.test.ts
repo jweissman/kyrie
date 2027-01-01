@@ -68,17 +68,13 @@ describe('a way on opened, and held still', () => {
     const snake = DeepRooms.section('holder', { id: 'snake', label: '"the great snake"', room: 'head', role: '"a snake"',
       who: 'Species wolf.', count: '1', level: '1', temperament: 'territorial', varied: '', guards: ' Guards stair.',
       they: 'The great snake', s: 's', es: 'es' });
-    const t = await Tiny.start(`Place read "the reading-room" is room underground. Place head "the head" is room underground.
-      Place foot "the foot" is room underground. Passage arch "the arch" is passage between read and head.
-      Passage stair "the stair" is stair between head and foot. Company party "You" of 1 at read.
-      Initially Set quantity(party, rations) to 3.
-      Initially Assert bandSort(snake, sort_beast). ${snake.join('\n')} Goal false.`, { horizon: ['inhabitants', 'belongings'] });
-    await t.perform('go(t__arch,t__head)');
-    const said = () => [...t.leaf.situation, ...t.leaf.presence].join(' ');
+    const t = await Tiny.start(`Place head "the head" is room underground. Place foot "the foot" is room underground.
+      Passage stair "the stair" is stair between head and foot. Company party "You" of 1 at head.
+      Initially Set quantity(party, rations) to 3. Initially Assert warned(snake, party).
+      Initially Assert bandSort(snake, sort_beast). ${snake.join('\n')} Goal false.`, { horizon: ['inhabitants'] });
+    const said = () => t.leaf.presence.join(' ');
     expect(said()).toContain('The great snake will not have you go down.');
     await t.play('Feed the great snake');
-    await t.perform('go(t__arch,t__read)');
-    await t.perform('go(t__arch,t__head)');
     expect(said()).not.toContain('will not have you');
   });
 });

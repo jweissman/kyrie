@@ -1,5 +1,7 @@
 import { describe, expect, it } from 'bun:test';
-import { readFileSync } from 'node:fs';
+import { mkdtempSync, readFileSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
 import { ChangedNames } from '../../scripts/changed-names';
 import { NearLane, type Near } from '../../scripts/near-lane';
 
@@ -39,6 +41,14 @@ describe('a landing\'s own job', () => {
   });
   it('believes of a report the files that failed, and where there is none, all it was given', () => {
     expect(NearLane.reds('no-such-report.xml', ['a', 'b'])).toEqual(['a', 'b']);
+  });
+  // test/lookbook.test.ts read a file that nothing had made: seventy specs beside it were run again for nothing.
+  it('believes of a file that threw as it was loaded what the process said of it, which its report leaves out', () => {
+    const report = join(mkdtempSync(join(tmpdir(), 'kyrie-near-')), 'r.xml');
+    writeFileSync(report, '<testsuite name="a" file="a" tests="1" failures="0" />');
+    const said = (head: string) => `a:\n(pass) a\n\n${head}b:\n\n# Unhandled error between tests\n-----\n`;
+    for (const head of ['', '::group::']) { expect(NearLane.reds(report, ['a', 'b'], said(head))).toEqual(['b']); }
+    expect(NearLane.reds(report, ['a', 'b'])).toEqual(['a', 'b']);
   });
   it('is asked after what its push came upon, beside the push\'s three', () => {
     const job = readFileSync('.github/workflows/ci.yml', 'utf8').split('\n  near:\n')[1]!.split(/\n {2}[a-z]+:\n/)[0]!;
