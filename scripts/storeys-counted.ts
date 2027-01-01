@@ -22,7 +22,8 @@ export class StoreysTold {
     return [...all].map(([name, laid]) => ({ name, laid }));
   }
   static faults(): (StoreyFault & { place: string })[] {
-    return this.places().flatMap(({ name, laid }) => new StoreysCounted(laid).faults().map(f => ({ place: name, ...f })));
+    return this.places().flatMap(
+      ({ name, laid }) => new StoreysCounted(laid).faults().map(fault => ({ place: name, ...fault })));
   }
   static told({ place, rule, layer }: StoreyFault & { place: string }): string { return `${place} ${layer} ${rule}`; }
   // Those that fail and are not named, and those that are named and do not.

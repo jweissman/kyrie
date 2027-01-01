@@ -76,7 +76,7 @@ export class SolidPainter {
       span: [hi[0] - lo[0], hi[1] - lo[1], hi[2] - lo[2], place.foot], lamp: [...lamp, bright * flicker],
       when: [seconds % 6400, 0, 0, 0], ...place.day && { sun: scene.sun, crown: place.crown ?? [0, 0, 1, 0],
         falls: place.falls ?? [0, 0, 0, 0] } };
-    this.last = { kept, told };
+    this.last = { kept, told: { ...told, when: [seconds % 6400, 1, 0, 0] } };
     gl.disable(gl.BLEND); gl.enable(gl.DEPTH_TEST); gl.depthMask(true); gl.depthFunc(gl.LEQUAL);
     const wet = Number.isFinite(place.edge);
     if (wet) {
@@ -104,7 +104,7 @@ export class SolidPainter {
     if (!last?.kept.scene.place.airy) { return; }
     const { kept: { scene: { place: { airy }, pictures } }, told } = last;
     gl.disable(gl.DEPTH_TEST);
-    this.airy!.mist(airy, { ...told, when: [told['when']![0]!, 1, 0, 0] }, pictures);
+    this.airy!.mist(airy, told, pictures);
     gl.enable(gl.BLEND);
   }
   private nearest({ scene, by }: Kept, told: Told): void {

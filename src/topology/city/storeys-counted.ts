@@ -82,11 +82,9 @@ export class StoreysCounted {
   private hangs({ on, wide, laid: { plan, storeyed } }: Layer, high: Layer): number {
     const posts = new Set(plan.fixtures.filter(f => ['pillar', 'column'].includes(f.kind)).map(
       ({ at: [x, y] }) => Math.floor(x + 0.5) + Math.floor(y + 0.5) * wide));
-    const built = (at: number): boolean => (storeyed!.masses ?? []).some(({ outline, to, from }) =>
-      from <= high.up - 1 && to >= high.up - 1.5 && StoreysCounted.within(outline, at % wide + 0.5,
-        Math.floor(at / wide)
-        + 0.5));
-    const bears = on.map((here, at) => !here || posts.has(at) || built(at));
+    const built = (storeyed!.masses ?? []).filter(({ to, from }) => from <= high.up - 1 && to >= high.up - 1.5);
+    const bears = on.map((here, at) => !here || posts.has(at) || built.some(
+      ({ outline }) => StoreysCounted.within(outline, at % wide + 0.5, Math.floor(at / wide) + 0.5)));
     return high.on.filter((here, at) => here && on[at] && !bears[at] && !StoreysCounted.near(at, wide,
       StoreysCounted.carried).some(n => bears[n])).length;
   }
