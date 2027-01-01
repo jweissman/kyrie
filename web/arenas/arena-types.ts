@@ -1,7 +1,27 @@
 import type { Point, Pointed } from 'kyr-cartographer';
 
-// high: how many squares high it stands, where it does.
-export type Standing = Pointed & { high?: number };
+// high: how many squares high it stands, where it does. of: the way it is, where it is one.
+export type Standing = Pointed & { high?: number; of?: string };
+export type Box = readonly [left: number, top: number, wide: number, tall: number];
+// A way in and out: where whoever comes in by it stands, and the side they face, 0 east, 1 south, 2 west, 3 north; the
+// ground that takes whoever comes onto it (through) to a way of another arena (to); or shut, where it leads nowhere.
+export interface WayTo { arena: string; way: string }
+export interface Way { id: string; at: Point; facing: number; wide?: true; through?: Box; to?: WayTo; shut?: string }
+// Something that stands on the floor and is no part of it. turn: in sixteenths, clockwise, from how it is first
+// pictured; foot: how far across and down that is, or how far the edge of a round one is from its middle; of: what it is
+// made of; weight: in pounds.
+export interface Loose { name: string; kind: string; at: Point; turn: number; foot: Point | number; high: number; of: string;
+  weight: number }
+// A strip of pictures, one to a turn and its shadow under each: the size of one, where the middle of its foot is in it,
+// and how many of its points there are to a square.
+export interface Strip { file: string; size: readonly [number, number]; unit: number; foot: readonly [number, number];
+  turns: number }
+export interface Piece extends Strip { lies: Point; high: number; weight: number }
+export interface LooseKind extends Strip { broken?: readonly Piece[] }
+// What burns: how far its coals go from their middle and how high they are, and how strong its light is and how far it
+// goes. Still water: its edge; what of it the near side of its rim does not hide; and how deep it is.
+export interface Fire { name: string; kind: string; at: Point; wide: number; high: number; bright: number; reach: number }
+export interface Pool { name: string; at: readonly Point[]; seen: readonly Point[]; deep: number }
 // An arena as scripts/arenas/tiles.ts writes it: its picture's corner and size in squares; the points to a square it is
 // kept at, the fewest first, each half the next; how many points of it a tile is, each way, and how many more it has
 // on every side, by which it lies over the next; and all that can be pointed at in it, the nearest first.
@@ -9,5 +29,9 @@ export type Standing = Pointed & { high?: number };
 export interface Arena {
   key: string; kind: string; name: string; asks: string;
   box: [number, number, number, number]; picture: { units: number[]; tile: number; over: number }; pointed?: Standing[];
+  spawns?: readonly Way[]; loose?: readonly Loose[]; kinds?: Readonly<Record<string, LooseKind>>;
+  fires?: readonly Fire[]; water?: readonly Pool[];
+  // rats: how many it has. wakes: where one who falls there wakes, if not where one comes in.
+  rats?: number; wakes?: WayTo;
   start: { at: Point }; wide: number; tall: number; fine: number; step: number[];
 }

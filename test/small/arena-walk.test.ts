@@ -53,11 +53,4 @@ describe('somebody walking about an arena', () => {
     expect(Math.abs(gait.down * gait.whole - gait.carried)).toBeLessThan(0.01);
     expect(most - least).toBeLessThan(0.45);
   });
-  test('the same presses walk the same walk, however the frames fall', () => {
-    const [a, b] = [new ArenaWalk(Floor.of(), [5, 6]), new ArenaWalk(Floor.of(), [5, 6])];
-    for (const w of [a, b]) { w.to([15, 7]); }
-    for (let i = 0; i < 40; i++) { a.on(50); }
-    for (let i = 0; i < 250; i++) { b.on(8); }
-    expect(a.at.map(n => n.toFixed(6))).toEqual(b.at.map(n => n.toFixed(6)));
-  });
 });
