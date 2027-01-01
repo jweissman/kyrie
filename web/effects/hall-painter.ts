@@ -20,9 +20,9 @@ import { PoolView } from './pool-view';
 interface Known { arena: Arena; fires: readonly Effect[]; mists: readonly Effect[]; pools: PoolView; floor: HallFloor;
   things: HallThings; effects: EffectPainter }
 
-// An arena drawn whole by the graphics card on one canvas (OR-14180, DR-692): its tiles; the sky's light and the fires',
-// cut by what stands; shadows, still water and mist on the floor; whoever stands there among the flames; and the crown
-// of a tree over them. Nothing is copied from one canvas to another but the small sheet that the figures are drawn on.
+// An arena drawn whole by the graphics card on one canvas (OR-14180, DR-692): its tiles; the sky's light and the
+// fires', cut by what stands; shadows, still water and mist on the floor; whoever stands there among the flames; and the
+// crown of a tree over them. Nothing is copied from canvas to canvas but the small sheet that figures are drawn on.
 export class HallPainter implements ArenaPainter {
   readonly name = 'hall';
   readonly canvas = document.createElement('canvas');
@@ -74,7 +74,8 @@ export class HallPainter implements ArenaPainter {
   private keep(key: string, of: Picture): void {
     if (!this.pictures.has(key)) { this.pictures.set(key, this.card.picture(of)); }
   }
-  private coarse(was: Target | undefined, { wide, tall }: View, ink: readonly [number, number, number, number]): Target {
+  private coarse(was: Target | undefined, { wide, tall }: View,
+    ink: readonly [number, number, number, number]): Target {
     const { card } = this, { coarse } = HallPainter;
     const to = card.target(was, Math.ceil(wide / coarse), Math.ceil(tall / coarse));
     card.onto(to, ink);
@@ -93,7 +94,8 @@ export class HallPainter implements ArenaPainter {
       const shown = (key: string) => this.pictures.get(key)!;
       this.known = { arena, fires, mists: EffectPlaces.mists(arena.pointed),
         pools: new PoolView(arena.water ?? [], blocks, fires), floor: new HallFloor(card, blocks, shown),
-        things: new HallThings(card, new LitFigure(blocks), shown), effects: new EffectPainter(card, new FireLight(blocks)) };
+        things: new HallThings(card, new LitFigure(blocks), shown),
+        effects: new EffectPainter(card, new FireLight(blocks)) };
     }
     return this.known!;
   }

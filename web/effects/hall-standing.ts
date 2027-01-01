@@ -14,7 +14,9 @@ import { PoolView } from './pool-view';
 
 // What there is besides the frame: who draws things, the water and the flames; the flames in view; and the mist, drawn
 // small, where there is any.
-interface With { things: HallThings; pools: PoolView; effects: EffectPainter; flames: readonly Cell[]; mist?: WebGLTexture }
+interface With {
+  things: HallThings; pools: PoolView; effects: EffectPainter; flames: readonly Cell[]; mist?: WebGLTexture;
+}
 
 // All that is on an arena's floor, once that is drawn and lit, in the order that the eye has it (OR-14180).
 export class HallStanding {

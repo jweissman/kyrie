@@ -10,13 +10,14 @@ interface Stands { block: Block; drawn: readonly Point[]; top: readonly Point[] 
 // What the floor is seen by: the view, the light that lies on it, and how much there is of the sky's.
 interface Seen { view: View; field: WebGLTexture; sky: readonly number[] }
 
-// The floor of an arena by its tiles, and the light upon it (OR-14180). What stands on it is in the same tiles, and is no
-// floor: its top is over the flames and has none of their light, and its near side has what falls on the floor before
-// it, less the higher it is. Its place is kept by the card, which then hides behind it whatever is further from the eye.
+// The floor of an arena by its tiles, and the light upon it (OR-14180). What stands on it is in the same tiles, and is
+// no floor: its top is over the flames and has none of their light, and its near side has what falls on the floor
+// before it, less the higher it is. Its place is kept by the card, which then hides behind it whatever is further off.
 export class HallFloor {
   private static readonly nothing = Array<number>(14).fill(0);
   private readonly stands: readonly Stands[];
-  constructor(private readonly card: GlCard, blocks: Blocks, private readonly shown: (key: string) => WebGLTexture) {
+  constructor(private readonly card: GlCard, blocks: Blocks,
+    private readonly shown: (key: string) => WebGLTexture) {
     this.stands = blocks.all.map(block => ({ block, drawn: Triangles.of(block.drawn),
       top: Triangles.of(block.foot.map(([x, y]) => [x, y - block.high] as const)) }))
       .sort((a, b) => b.block.box[3] - a.block.box[3]);

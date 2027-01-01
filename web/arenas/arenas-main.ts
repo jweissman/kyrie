@@ -1,8 +1,8 @@
-import type { ArenaLayer } from './arena-layer';
+import type { ArenaPainter } from './arena-painter';
 import type { Rules } from './arena-person';
 import type { Arena } from './arena-types';
 import type { Act } from './arena-uses';
-import { FireLayer } from '../effects/fire-layer';
+import { HallPainter } from '../effects/hall-painter';
 import { ArenaPage } from './arena-page';
 
 // The arenas' own script, loaded with their page when the title's sword is pressed. The arenas themselves are drawn as
@@ -12,8 +12,8 @@ class ArenasMain {
   static leave(this: void): void {
     if (parent === window) { location.href = '../mono.html'; } else { parent.postMessage({ kyrie: 'arenas-away' }, '*'); }
   }
-  // What is laid over an arena's picture, in this order (web/effects).
-  private static layers(): ArenaLayer[] { return [new FireLayer()]; }
+  // Whoever draws an arena before the plain floor does: the next is tried where one cannot (web/effects).
+  private static painters(): (() => ArenaPainter)[] { return [() => new HallPainter()]; }
   // What a pressed thing comes to. Here each way is only gone through; a life would be told of it first (OR-14184).
   private static page?: ArenaPage;
   private static does(this: void, act: Act): void { 
@@ -25,7 +25,7 @@ class ArenasMain {
   static start(): void {
     const { kyrieArenas = [], kyrieRules } = window as { kyrieArenas?: Arena[]; kyrieRules?: Rules };
     ArenasMain.page = new ArenaPage(document.getElementById('arenas')!, kyrieArenas, { leave: ArenasMain.leave, rules: kyrieRules,
-      layers: ArenasMain.layers(), acted: ArenasMain.does });
+      painters: ArenasMain.painters(), acted: ArenasMain.does });
     window.focus();
   }
 }
