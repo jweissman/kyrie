@@ -23,8 +23,14 @@ export class Troubles {
     return new Troubles(here, situations, campaign);
   }
   // Whether a story is open here: come to and not over, and about this place. Its phase, a look at the world, first.
+  // One walked away from is open again at its own place: come back to the mill with the answer, a company had been led
+  // to the town's other work (OR-14233).
   private open(story: ProcessView): boolean {
-    return !['left', 'done', 'before'].includes(story.phase) && story.places.includes(this.here);
+    return !['done', 'before'].includes(story.phase) && story.places.includes(this.here);
+  }
+  // Whether an aim leads to where the company stands, or to somebody there: the gates, for the mill's story.
+  private come(aim: Objective): boolean {
+    return !!aim.toward?.some(to => to === this.here || this.campaign?.world.one('at', to) === this.here);
   }
   // The places each story open here is about.
   get places(): ReadonlySet<string> {
@@ -37,7 +43,7 @@ export class Troubles {
     if (!aim) { return undefined; }
     const by = InstalledBy.of(aim);
     if (this.campaign) { this.told ??= Troubles.broughtUp(this.campaign, this.here); }
-    return by && this.situations.some(s => s.installation === by && this.open(s)) ? 'here'
+    return by && this.situations.some(s => s.installation === by && (this.open(s) || this.come(aim))) ? 'here'
       : aim.toward?.map(p => this.told?.get(p)).find(t => !!t) ?? (this.doored(aim) ? 'here' : undefined);
   }
   // Whether it is of what somebody standing here has told the company, and a way from here goes straight into where it

@@ -1,4 +1,5 @@
 import { type World, KyrObservations, type KyrSeen, ModuleWriter, QueryIndex, WorldMemo, WorldReads } from 'kyr-lang';
+import { AwaitedWord } from './awaited-word';
 
 interface Near { near: Set<string>; beside: Set<string> }
 // What stands at a place, and what is inside an open container there (see Nearby.there).
@@ -20,7 +21,8 @@ export class Nearby {
   // is written (OR-13452).
   private static readonly lines = new WorldMemo<readonly KyrSeen[]>(true);
   static seen(world: World, actor: string, dark: boolean): readonly KyrSeen[] {
-    return this.lines.of(world, `${actor}|${dark}`, () => KyrObservations.read(world, actor, dark, Nearby));
+    return this.lines.of(world, `${actor}|${dark}`, () => AwaitedWord.kept(world,
+      KyrObservations.read(world, actor, dark, Nearby)));
   }
   // What it read is noted again where it is used again inside a reading under way (see WorldReads).
   private static readonly kept = new WeakMap<World, Map<string, ReturnType<typeof WorldReads.of<Near>>>>();
