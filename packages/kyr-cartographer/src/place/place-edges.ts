@@ -1,9 +1,11 @@
-import type { PlaceGround } from './place-ground';
+import { PlaceGround } from './place-ground';
 import { PlaceRoads } from './place-roads';
 import type { PlaceSites } from './place-sites';
+import { PlaceWaters, type Courses } from './place-water';
 import type { Place, PlaceBook, PlaceCell, PlaceEdge, PlaceThrough } from './place-types';
 
-interface EdgesOf { sites: PlaceSites; roads: PlaceRoads; cells: readonly PlaceCell[]; book: PlaceBook }
+interface EdgesOf { sites: PlaceSites; roads: PlaceRoads; cells: readonly PlaceCell[]; book: PlaceBook;
+  water: Courses }
 
 // What goes over the edge between each two cells, agreed here once for both of them; and the wall, which goes along
 // edges and has its gates in them.
@@ -29,40 +31,46 @@ export class PlaceEdges {
       by: { pattern: wall.kind, from: [] } }] : [] };
   }
   private edge(n: number, side: 0 | 1): void {
-    const { ground, of: { cells, sites: { inside, gates }, roads, book } } = this, m = ground.next(n, side),
-      a = cells[n]!, b = cells[m];
-    const walled = book.wall.gates > 0 && m >= 0 && inside.has(n) !== inside.has(m), road = m < 0 ? undefined
-      : roads.on.get(PlaceRoads.pair(n, m));
-    const wet = !!a.water && (!b || !!b.water), gate = walled && road !== undefined && !wet ? gates.findIndex(([g,
-      o]) => (g === n && o === m) || (g === m && o === n)) : -1;
-    const through = wet ? [this.stream(a, b)] : !b ? road === undefined && !this.ends(n) ? [] : [this.street(a, side,
-      6, 'road')]
-      : walled ? gate < 0 ? [] : [this.street(a.ground > b.ground ? a : b, side, road!, 'road')] : this.passes(a, b,
-        side, road);
+    const { ground, of: { cells, water, sites: { inside }, roads, book } } = this, m = ground.next(n, side);
+    const a = cells[n]!, b = cells[m], road = m < 0 ? undefined : roads.on.get(PlaceRoads.pair(n, m));
+    const walled = book.wall.gates > 0 && m >= 0 && inside.has(n) !== inside.has(m);
+    const gate = walled && road !== undefined ? this.gate(n, m) : -1, over = walled ? gate < 0 ? []
+      : [this.street(a.ground > b!.ground ? a : b!, side, road!, 'road')] : b ? this.passes(a, b, side, road)
+      : this.ends(n) ? [this.street(a, side, 6, 'road')] : [];
+    const through = [...PlaceWaters.flows(ground, water, n, side) ? [this.stream(a, b, side)] : [], ...over];
     this.edges.push({ id: `edge ${n} ${side}`, between: b ? [a.id, b.id] : [a.id], side, through,
       ...walled && { wall: { of: 'wall', ...gate >= 0 && { gate: `gate ${gate + 1}` } } } });
   }
-  // Whether a road comes to the land's end there.
-  private ends(n: number): boolean { return this.of.roads.roads.some(r => r.id.startsWith('road from')
-    && r.cells.at(-1) === this.ground.id(n)); }
-  private stream({ water }: PlaceCell, other: PlaceCell | undefined): PlaceThrough {
-    const wide = Math.min(...[water, other?.water].map(w => w ? this.wide(w.course) : 64));
-    return { level: 0, kind: 'water', at: 33, wide };
+  private gate(n: number, m: number): number {
+    return this.of.sites.gates.findIndex(([g, o]) => (g === n && o === m) || (g === m && o === n));
   }
-  private wide(course: string): number { return course === 'lake' ? 64 : course === 'canal' ? 10 : course === 'river'
-    ? this.of.book.water.wide
-    : this.of.book.water.wide * (course === 'arm' ? 0.6 : 0.4); }
+  // Whether a road comes to the land's end there.
+  private ends(n: number): boolean { return this.of.roads.roads.some(r => r.id.startsWith('way out of')
+    && r.cells.at(-1) === this.ground.id(n)); }
+  // Narrow water is told with the quays on both its hands; where it goes across the page, it is under the raised walk.
+  private stream({ water: a }: PlaceCell, other: PlaceCell | undefined, side: 0 | 1): PlaceThrough {
+    const { of: { water: { all } } } = this, both = [a, other?.water].filter(w => w !== undefined);
+    const wide = PlaceGround.least(both.map(w => all.find(({ id }) => id === w.course)!.wide));
+    return both.some(w => w.narrow) && !side ? { level: 0, kind: 'water', at: 35.5, wide: 9 }
+      : { level: 0, kind: 'water', at: 33, wide };
+  }
+  private static deep({ water }: PlaceCell): boolean { return !!water && !water.narrow; }
   private street(low: PlaceCell, side: 0 | 1, wide: number, kind: PlaceThrough['kind']): PlaceThrough {
-    return { level: low.water ? 1 : low.ground, kind, at: side ? PlaceEdges.across[0] : PlaceEdges.down[0], wide };
+    return { level: PlaceEdges.deep(low) ? 1 : low.ground, kind, at: side ? PlaceEdges.across[0] : PlaceEdges.down[0],
+      wide };
   }
   // Every level that both of them have; at the land's own, the street and its lanes.
   private passes(a: PlaceCell, b: PlaceCell, side: 0 | 1, road: number | undefined): PlaceThrough[] {
     const { book: { uses } } = this.of;
-    if (a.water ?? b.water) { return road === undefined ? [] : [this.street(a.water ? b : a, side, road, 'road')]; }
+    const deep = PlaceEdges.deep(a);
+    if (deep || PlaceEdges.deep(b)) { return road === undefined ? [] : [this.street(deep ? b : a, side, road,
+      'road')]; }
     if (a.great !== undefined && a.great === b.great) { return [this.street(a, side, 8, 'road')]; }
-    // A great thing is come to by its road alone.
-    if ((a.great ?? b.great) !== undefined) { return road === undefined ? [] : [this.street(a.ground > b.ground ? a
-      : b, side, road, 'road')]; }
+    // A great thing is come to by its road alone, through the middle of its front.
+    if ((a.great ?? b.great) !== undefined) {
+      return road === undefined ? [] : [{ ...this.street(a.ground > b.ground ? a : b, side, road, 'road'), at: side
+        ? 32 : 43 }];
+    }
     const level = Math.max(a.ground, b.ground), low = Math.min(a.ground, b.ground);
     if (level - low > 1) { return []; }
     const kinds = [uses[a.use]!.streets, uses[b.use]!.streets], own = road !== undefined ? 'road' as const

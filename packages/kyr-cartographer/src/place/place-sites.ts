@@ -13,7 +13,8 @@ export class PlaceSites {
   gates: (readonly [within: number, without: number])[] = [];
   private readonly reach = new Map<string, number[]>();
   constructor(private readonly ground: PlaceGround, private readonly book: PlaceBook, private readonly water: Courses) {
-    this.reach.set('water', ground.from(water.of.keys()));
+    this.reach.set('water', ground.from([...water.of.keys(), ...water.narrow.keys()]));
+    this.reach.set('bank', ground.from(water.of.keys()));
     this.heart = this.crossing();
     // The thing that it is all about is seated first, and the rest about that.
     const all = Object.entries(book.greats), first = all.filter(([id]) => id === book.heart);
@@ -64,7 +65,8 @@ export class PlaceSites {
       for (let x = 1; x < wide - w; x++) {
         const at = [x, y, w, h] as const, own = this.cells(at), [front] = this.before(at, by.front);
         // Its front is on the same side of the wall as it is itself.
-        if (!own.every(n => this.free(n) && may(n)) || !this.free(front!)
+        if (!own.every(n => this.free(n) && !this.water.narrow.has(n) && may(n)) || !this.free(front!)
+          || this.water.narrow.has(front!)
           || (this.inside.size && this.inside.has(front!) !== this.inside.has(own[0]!))) { continue; }
         const mid = ground.n([x + Math.floor(w / 2), y + Math.floor(h / 2)]), off = ground.far(mid, this.heart);
         if (by.apart !== undefined && (off < by.apart || off > by.apart * 2.2)) { continue; }
@@ -94,7 +96,7 @@ export class PlaceSites {
         many++;
         const piece = [n];
         for (const at of piece) { if (open.has(at)
-          && !seen.has(at)) { seen.add(at); piece.push(...ground.about(at)); } }
+          && !seen.has(at)) { seen.add(at); for (const m of ground.about(at)) { piece.push(m); } } }
       }
       return many;
     };

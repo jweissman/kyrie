@@ -1,5 +1,5 @@
 import type { Side } from '../plan-types';
-import type { PlaceGround } from './place-ground';
+import { PlaceGround } from './place-ground';
 import type { PlaceSites } from './place-sites';
 import type { PlaceBook, PlaceBridge, PlaceRoad } from './place-types';
 import type { Courses } from './place-water';
@@ -40,7 +40,7 @@ export class PlaceRoads {
       if (own.length && !had.some(n => water.of.get(n) === id)) { put(own[Math.floor(own.length / 2)]!); }
     }
     while (bridges.length < book.bridges) {
-      const left = can.filter(n => !had.includes(n)), far = (n: number): number => Math.min(...had.map(m =>
+      const left = can.filter(n => !had.includes(n)), far = (n: number): number => PlaceGround.least(had.map(m =>
         ground.far(n, m)));
       if (!left.length) { break; }
       const next = left.reduce((a, b) => far(b) > far(a) ? b : a);
@@ -73,14 +73,15 @@ export class PlaceRoads {
   }
   private gated(): void {
     const { ground, sites, book: { wall } } = this, { inside, heart } = sites, [x, y] = ground.at(heart);
-    const can = [...inside].filter(n => sites.free(n) && ground.about(n).some(m => !inside.has(m) && sites.free(m)));
+    const open = (n: number): boolean => sites.free(n) && !this.water.narrow.has(n);
+    const can = [...inside].filter(n => open(n) && ground.about(n).some(m => !inside.has(m) && open(m)));
     const turn = (n: number): number => { const [u, v] = ground.at(n); return Math.atan2(v - y, u - x); };
     const from = ground.chance.of('gates') * 2 * Math.PI;
     for (let i = 0; i < wall.gates; i++) {
       const at = from + i * 2 * Math.PI / wall.gates, off = (n: number): number =>
         Math.abs(Math.atan2(Math.sin(turn(n) - at), Math.cos(turn(n) - at)));
       const [n] = can.filter(m => sites.gates.every(([g]) => ground.far(g, m) > 3)).sort((a, b) => off(a) - off(b));
-      const out = n === undefined ? undefined : ground.about(n).find(m => !inside.has(m) && sites.free(m));
+      const out = n === undefined ? undefined : ground.about(n).find(m => !inside.has(m) && open(m));
       if (n !== undefined && out !== undefined) { sites.gates.push([n, out]); }
     }
   }
@@ -129,7 +130,7 @@ export class PlaceRoads {
     }
     for (const [i, [gate]] of gates.entries()) {
       this.take(`road to gate ${i + 1}`, [begin, new Set([gate])], 8);
-      this.take(`road from gate ${i + 1}`, [gate, outer], 6);
+      this.take(`way out of gate ${i + 1}`, [gate, outer], 6);
     }
     // Every bridge is on a road.
     for (const { id, cell, along } of [...bridges]) {
@@ -155,6 +156,18 @@ export class PlaceRoads {
     flood();
     for (const n of sites.inside) {
       if (own(n) && !seen.has(n)) { this.take(`lane to ${ground.id(n)}`, [begin, new Set([n])], 3, 'lane'); flood(); }
+    }
+    return this;
+  }
+  // And a bridge in each ward that water goes through, where a street or a road goes over that.
+  narrowed(uses: ReadonlyMap<number, string>): this {
+    const { ground, book, bridges, water: { narrow }, on } = this;
+    for (const [n, { course, sides }] of narrow) {
+      const along = sides.every(s => s % 2 === 0) ? 1 as const : 0 as const;
+      if (book.uses[uses.get(n)!]!.streets === 'none' && !([along, along + 2] as Side[])
+        .every(s => on.has(PlaceRoads.pair(n, ground.next(n, s))))) { continue; }
+      bridges.push({ id: `bridge ${bridges.length + 1}`, by: { pattern: 'bridge', from: [course] }, cell: ground.id(n),
+        along, level: 1, housed: false });
     }
     return this;
   }

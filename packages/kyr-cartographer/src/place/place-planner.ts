@@ -23,10 +23,10 @@ export class PlacePlanner {
         && !sites.front(id))) { continue; }
       const roads = new PlaceRoads(ground, sites, water, book), uses = PlaceUses.of(ground, sites, book);
       this.lesser(sites, uses);
-      roads.laid().lanes(n => sites.free(n) && book.uses[uses.get(n)!]!.streets !== 'none');
+      roads.laid().lanes(n => sites.free(n) && book.uses[uses.get(n)!]!.streets !== 'none').narrowed(uses);
       const cells = this.cells(ground, { sites, water, uses, roads });
       if (!cells) { continue; }
-      const { edges, walls, gates } = PlaceEdges.of(ground, { sites, roads, cells, book });
+      const { edges, walls, gates } = PlaceEdges.of(ground, { sites, roads, cells, book, water });
       const place = { key, kind, cell, storey, size, cells, edges, water: water.all, roads: roads.roads,
         bridges: roads.bridges,
         walls, gates, greats: sites.greats };
@@ -45,24 +45,26 @@ export class PlacePlanner {
   // The level that each cell's ground lies at: as the land rises, a step at the most from one to the next that a road
   // joins, and each great thing level.
   private levels(ground: PlaceGround, sites: PlaceSites, water: Courses): number[] {
-    // A bank is level with the bridges.
-    const out = ground.rise.map((r, n) => { const off = sites.steps('water', n); return off < 2 ? 1
+    // A bank is level with the bridges, and a ward that water goes through is too.
+    const { narrow } = water, out = ground.rise.map((r, n) => { const off = sites.steps('bank', n); return off < 2
+      || narrow.has(n) ? 1
       : 1 + Math.round(r * Math.min(1, off / 3)); });
+    const held = new Set([...out.keys()].filter(n => sites.steps('bank', n) < 2 || narrow.has(n)));
     for (const { id, cells: [x, y, w, h] } of sites.greats) {
       const own = Array.from({ length: w * h }, (_, i) => ground.n([x + i % w, y + Math.floor(i / w)]));
       const like = this.book.greats[id]!.level ?? Math.round(own.reduce((s, n) => s + out[n]!, 0) / own.length);
-      // No higher than its road can go up to from the bank, a level to a cell.
-      const level = Math.min(like, sites.steps('water', sites.front(id)!) + 1);
-      for (const n of own) { out[n] = level; }
+      // Level with the ground before its front, and that no higher than its road can go up to from a bank, a level to a
+      // cell.
+      const front = sites.front(id)!, level = Math.min(like, sites.steps('bank', front), sites.steps('water',
+        front) + 1);
+      for (const n of [...own, front]) { out[n] = level; held.add(n); }
     }
-    const held = new Set([...sites.of.keys(), ...out.keys()].filter(n => sites.of.has(n) || sites.steps('water',
-      n) < 2));
     for (let again = true, k = 0; again && k < 30; k++) {
       again = false;
       for (const n of out.keys()) {
         if (held.has(n)) { continue; }
-        const near = ground.about(n).filter(m => !water.of.has(m)).map(m => out[m]!), low = Math.min(...near),
-          high = Math.max(...near);
+        const near = ground.about(n).filter(m => !water.of.has(m)).map(m => out[m]!), low = PlaceGround.least(near),
+          high = -PlaceGround.least(near.map(m => -m));
         const to = Math.min(low + 1, Math.max(out[n]!, high - 1));
         if (to !== out[n]) { out[n] = to; again = true; }
       }
@@ -82,7 +84,8 @@ export class PlacePlanner {
       && (roads.on.has(PlaceRoads.pair(n, m)) || (!sites.of.has(m) && !sites.of.has(n)
         && sites.inside.has(n) === sites.inside.has(m)))) ? 1 : 0;
     return Array.from({ length: ground.many }, (_, n): PlaceCell => {
-      const great = sites.of.get(n), course = water.of.get(n), use = great ?? course ?? uses.get(n)!,
+      const great = sites.of.get(n), course = water.of.get(n), led = water.narrow.get(n),
+        use = great ?? course ?? uses.get(n)!,
         by = this.book.uses[use];
       const age = Math.max(0, 1 - sites.steps('heart', n) / 9), rise = Math.min(1, ground.rise[n]! / Math.max(1,
         this.book.hills));
@@ -98,8 +101,10 @@ export class PlacePlanner {
       return { id: ground.id(n), at: ground.at(n), use, within: sites.inside.has(n), ground: course ? 0 : at,
         by: { pattern: use, from: [] },
         storeys: by?.storeys ?? [0, 0], wealth, age: Math.round(age * 100) / 100, dense,
-        levels: course ? [0, ...bridge ? [1] : []] : Array.from({ length: Math.max(walks, step(n)) + 1 }, (__, i) =>
-          at + i),
+        levels: course ? [0, ...bridge ? [1] : []] : [...led ? [0] : [], ...Array.from({ length: Math.max(walks,
+          step(n)) + 1 }, (__, i) =>
+          at + i)],
+        ...led && { water: { ...led, narrow: true } },
         ...course !== undefined && { water: { course, sides } }, ...great !== undefined && { great } };
     });
   }

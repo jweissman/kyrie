@@ -17,8 +17,9 @@ export interface PlaceCell extends PlaceMade {
   ground: number; storeys: readonly [least: number, most: number]; levels: readonly number[];
   // How rich and how old it is, and how closely built, each from none to 1.
   wealth: number; age: number; dense: number;
-  // The course that its water is of, and the sides that it goes out by.
-  water?: { course: string; sides: readonly Side[] };
+  // The course that its water is of, and the sides that it goes out by. narrow: it goes through the ward between quays,
+  // and all the rest of that is dry; else there is nothing there but the water, and a bridge it may be.
+  water?: { course: string; sides: readonly Side[]; narrow?: true };
   // The great thing that it is ground of.
   great?: string;
 }
