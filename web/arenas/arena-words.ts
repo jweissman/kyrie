@@ -6,17 +6,22 @@ export interface Card { title: string; lines: string[] }
 // answer by the same door when it has something to say (OR-14141). Until then, what it is, and the room it stands in.
 export class ArenaWords {
   static of(at: Pointed, room?: Pointed): Card {
-    const title = this.named(at.kind);
+    const title = this.named(this.wall(at) ? 'wall' : at.kind);
     return { title, lines: room && room !== at && room.kind !== 'plain' ? [`In the ${this.plain(room.kind)}`] : [] };
   }
   // The plain word for a kind whose own name is not one.
   private static readonly words: Readonly<Record<string, string>> = { pier: 'pillar', plain: 'room',
+    guard: 'guardroom', work: 'workroom',
     greatfire: 'great fire', greatthrone: 'great throne', sunthrone: 'great throne',
     greattree: 'great tree', greatbed: 'great bed', highaltar: 'high altar',
     oldtree: 'old tree', iceform: 'ice', gem: 'crystal',
     fallen: 'fallen pillar' };
   // Those of which a hall has one, and which are called so.
   private static readonly sole: readonly string[] = ['greatthrone', 'sunthrone', 'greattree'];
+  // What is left standing in a court, where it is broader than any pillar, is a wall.
+  private static wall({ kind, at: [, , w, h] }: Pointed): boolean {
+    return kind === 'pier' && Math.max(w, h) > 4;
+  }
   private static plain(kind: string): string { return this.words[kind] ?? kind.replace(/[-_]+/g, ' '); }
   private static named(kind: string): string {
     const words = `${this.sole.includes(kind) ? 'the ' : ''}${this.plain(kind)}`;
