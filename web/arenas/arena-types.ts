@@ -37,6 +37,9 @@ export interface Held { title: string; says: readonly string[]; books?: readonly
 // within: of a flame, the rooms that it lives in; wakes: the calling whose crystal wakes at it (src/world/errands.ts).
 export interface Errand { id: string; does: 'takes' | 'gives'; thing: string; at: Point; title: string; says: string;
   verb: string; after: readonly string[]; within?: readonly string[]; wakes?: string }
+// A hole in a wall, by its name, and where its mouth is: what is said of it open, and stopped by something loose that
+// stands before it, and then of that (src/world/holes.ts).
+export interface Hole { thing: string; at: Point; title: string; says: string; stopped: string; by: string }
 // A gate as it stands open, laid over its picture for whoever has what opens it (key); or what has been lit, once that
 // has been given there (fire), with the light it throws.
 export interface Open { key: string; piece: Single; fire?: Fire }
@@ -69,7 +72,7 @@ export interface Arena {
   overhead?: readonly Overhead[]; below?: Below; crystals?: readonly Crystal[];
   // held: what the shelves, the crates and the tombs hold, by the name of each (src/world/contents.ts).
   held?: Readonly<Record<string, Held>>;
-  errands?: readonly Errand[]; opened?: readonly Open[]; roosts?: readonly Roost[];
+  errands?: readonly Errand[]; holes?: readonly Hole[]; opened?: readonly Open[]; roosts?: readonly Roost[];
   // It is not among those offered by name until it has been come to.
   later?: true;
   // rats: how many it has. wakes: where one who falls there wakes, if not where one comes in.

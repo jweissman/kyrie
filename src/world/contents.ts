@@ -71,7 +71,7 @@ export class Contents {
   }
   // What a room keeps on its shelves and in its crates: by its name where that says so, else by what it is for.
   private static readonly named: [RegExp, Keeps][] = [[/librar|study|archive|scriptor|book|muniment/, 'books'],
-    [/larder|kitchen|pantry|butter|dining|refector|frater|bake/, 'food'], [/plate|silver/, 'plate'],
+    [/larder|kitchen|pantry|butter|dining|refector|frater|bake|sculler/, 'food'], [/plate|silver/, 'plate'],
     [/armou?r|guard|barrack|watch/, 'arms'], [/chapel|vestry|sacrist|shrine|nave/, 'rite'], [/crypt|tomb|grave|mortuar/, 'grave'],
     [/forge|smith|work|loom|mason/, 'work'], [/store|cellar|barn/, 'store']];
   private static readonly used: Partial<Record<string, Keeps>> = { books: 'books', chapel: 'rite', tomb: 'grave',

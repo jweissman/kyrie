@@ -17,7 +17,7 @@ export class Fittings extends Workshop {
     effigy: [0.12, 0.18, 0.28, 0.44], shrinework: [0.12, 0.08, 0.23, 0.5], find: [0.02, 0, undefined, 0.45],
   };
   static depth(kind: StructureThing): ProfileDepth { return this.depths[kind] ?? [0.1, 0.3, 0.12]; }
-  private static readonly pieces = ['millstone', 'sacks', 'skep', 'well', 'printingpress', 'orrery', 'breadoven',
+  private static readonly pieces = ['millstone', 'sacks', 'skep', 'well', 'printingpress', 'orrery', 'breadoven', 'coldoven',
     'telescope', 'hay', 'manger', 'trough', 'nestboxes', 'handcart', 'sawbench', 'bellows', 'grindstone',
     'quintain', 'shields', 'kneadingboard', 'washstand', 'herbbed', 'dryingrack', 'alembic', 'phials',
     'pew', 'lectern', 'writingdesk', 'scrollrack', 'sundial', 'font', 'vestments', 'anvil'] as const;

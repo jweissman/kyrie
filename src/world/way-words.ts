@@ -37,8 +37,7 @@ export class WayWords {
     'hall-of-the-tree gate_12': { title: 'The scholars\' rooms' },
     'hall-of-the-tree gate_14': { title: 'The map room' },
     // Of its south wall, from the west.
-    'hall-of-the-tree gate_1': { title: 'The kitchens' },
-    'hall-of-the-tree gate_3': { title: 'The buttery' },
+    'hall-of-the-tree gate_3': { title: 'The buttery', says: 'It is bolted on the other side.' },
     'hall-of-the-tree gate_5': { title: 'The servants\' hall' },
     'hall-of-the-tree gate_7': { title: 'The guardroom', says: 'It is bolted on the other side.' },
     'hall-of-the-tree gate_9': { title: 'The armoury' },
@@ -49,6 +48,7 @@ export class WayWords {
     'hall-of-the-tree gate_17': { title: 'The stables' },
     'hall-of-the-tree gate_19': { title: 'The bakehouse' },
     'hall-of-the-tree gate_20': { title: 'The old library', says: 'It is bolted on the other side.' },
+    'hall-of-the-tree buttery_door': { title: 'The buttery\'s own door', says: 'It is bolted on this side, and comes out in the hall.' },
     'hall-of-the-tree old_door': { title: 'The old library\'s own door', says: 'It is bolted on this side, and comes out in the hall.' },
   };
   static of(kind: string, way: string): { told?: WayTold } {

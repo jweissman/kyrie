@@ -76,6 +76,10 @@ export class ArenaLoose {
   private gap(t: Thing, [x, y]: Point): number {
     return ArenaThings.feet(t).reduce((n, [fx, fy]) => Math.min(n, Math.hypot(fx - x, fy - y)), 99) - t.round;
   }
+  // What stands hard against a place, if anything does that is whole and on the floor.
+  against(at: Point): Thing | undefined {
+    return this.all.find(t => t.piece === undefined && t.up <= 0 && this.gap(t, at) < 0.3);
+  }
   private sent(t: Thing, [dx, dy]: Point, spin: number): void {
     const x = t.going[0] + dx, y = t.going[1] + dy, part = Math.min(1, ArenaLoose.most / (Math.hypot(x, y) || 1));
     [t.going, t.spin, t.awake, t.moved] = [[x * part, y * part], t.spin + spin, true, true];

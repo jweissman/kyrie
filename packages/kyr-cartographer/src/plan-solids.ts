@@ -21,7 +21,7 @@ export class PlanSolids {
     alembic: 0.88, phials: 0.8, lectern: 0.66, writingdesk: 0.5, scrollrack: 0.72, printingpress: 0.96,
     telescope: 0.65, sundial: 0.54, font: 0.64, vestments: 0.74, worktable: 0.42, inlay: 0.4,
     effigy: 0.92, canopy: 1.2, instrument: 0.8, shrinework: 0.58, find: 0.08, highaltar: 0.52, kneeler: 0.6,
-    candlestand: 0.9, oillamp: 1, litlamp: 1 };
+    coldoven: 0.8, rathole: 0.3, spilt: 0.25, drain: 0.06, candlestand: 0.9, oillamp: 1, litlamp: 1 };
   // What a thing leaves clear of its squares, seen from its back: on its left, behind it, on its right, before it.
   private static readonly apart: Partial<Record<StructureThing, readonly [number, number, number, number]>> = {
     tomb: [0.15, 0.125, 0.15, 0.125], bier: [0.1, 0.1, 0.1, 0.1], altar: [0.1, 0.15, 0.1, 0.15],

@@ -4,6 +4,7 @@ import type { Arena } from './arena-types';
 import { ArenaWings } from './arena-wings';
 import { GreatArcade } from './great-arcade';
 import { KingsChapel } from './kings-chapel';
+import { KingsKitchens } from './kings-kitchens';
 import { KingsLibrary } from './kings-library';
 import { Walling, type Recess } from './walling';
 
@@ -22,7 +23,8 @@ export class HallOfTheTree {
   // The hall with all that is built on to it, one ground.
   static of(key: string, props: PropPatterns): Arena {
     return ArenaWings.joined(this.alone(key, props), [KingsChapel.behind([148, 1.5], 'hall'),
-      GreatArcade.south([148, 95], 'hall'), KingsLibrary.east([284, 26], 'hall')]);
+      GreatArcade.south([148, 95], 'hall'), KingsLibrary.east([284, 26], 'hall'),
+      KingsKitchens.under([22, 88], 'hall')]);
   }
   static alone(key: string, props: PropPatterns): Arena {
     const d = new ArenaDraft(key, this.size), { round, cut } = ArenaDraft, { deep } = this;
@@ -202,9 +204,13 @@ export class HallOfTheTree {
     for (const x of [33, 111, 181, 259]) { d.thing('urn', [x, 90]).thing('urn', [x + 3, 90]); }
   }
   private static gates(d: ArenaDraft): void {
-    for (const x of [22, 48, 76, 101, 195, 220, 248, 274]) { d.gate([x, 88], 1); d.gate([x, 12], 3); }
+    // The first on the south side is the way to the kitchens (KingsKitchens).
+    for (const [i, x] of [22, 48, 76, 101, 195, 220, 248, 274].entries()) {
+      if (i) { d.gate([x, 88], 1, { id: `gate_${2 * i + 1}` }); }
+      d.gate([x, 12], 3, { id: `gate_${2 * i + 2}` });
+    }
     // The eighteenth is the way to the library (KingsLibrary).
-    d.gate([12, 26], 2).gate([12, 74], 2, { id: 'gate_19' }).gate([284, 74], 0, { id: 'gate_20' });
+    d.gate([12, 26], 2, { id: 'gate_17' }).gate([12, 74], 2, { id: 'gate_19' }).gate([284, 74], 0, { id: 'gate_20' });
     // In the corner that is farthest from the high seat, a stair goes down to what is under the hall.
     d.stair(this.stair.at, this.stair.side);
   }

@@ -1937,3 +1937,11 @@ Feature: Dungeons and sites
       and the great hall, each bare and with its effects; then the cause in each step between. Acceptance: with everything on, the middle
       and the worst of twenty presses are within one frame of the measure's; a key puts every effect off and on, to compare by hand, and
       the page opens with them off until the owner cannot tell the two apart with their eyes on the figure
+
+  Scenario: The kitchens lie under the hall's south wall, and a crate shoved up to the rats' hole there stops it
+    Spec: test/kings-kitchens.test.ts
+    In: the kitchens under the hall
+    Test: are walked to from the throne, and everything in them, by two ways round
+    Test: have an oven that is lit by hand from the fire that never goes out, and the light lives nowhere else
+    Test: have a hole that the rats come by, which is stopped by a crate shoved up to it, and says so
+    Test: keep food and no books

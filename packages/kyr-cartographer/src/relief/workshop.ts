@@ -87,6 +87,12 @@ export class Workshop extends Solid {
     this.angle = 0;
   }
   breadoven(): void {
+    this.coldoven();
+    for (const x of [-14, 0, 14]) { this.orb([220, 94, 37], x, 71, 54, 7, 3, x ? 6 : 11); }
+    this.by.light(this.it.cx, this.it.cy + 0.65, 0.37, 2.4);
+  }
+  // With nothing burning in it.
+  coldoven(): void {
     this.angle = -0.22;
     this.block([112, 94, 78], 0, 0, 0, 151, 138, 38);
     this.block(stone, 0, 4, 38, 158, 155, 10);
@@ -104,8 +110,6 @@ export class Workshop extends Solid {
         [32 * Math.cos(t), 73, 65 + 32 * Math.sin(t)]);
     }
     for (const x of [-32, 32]) { this.block(stone, x, 61, 48, 10, 25, 17); }
-    for (const x of [-14, 0, 14]) { this.orb([220, 94, 37], x, 71, 54, 7, 3, x ? 6 : 11); }
-    this.by.light(this.it.cx, this.it.cy + 0.65, 0.37, 2.4);
   }
   skep(): void {
     this.block(dark, 0, 0, 0, 71, 71, 9);

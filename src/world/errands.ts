@@ -14,8 +14,8 @@ export interface Errand { id: string; does: 'takes' | 'gives';
   // The calling whose crystal wakes at it.
   wakes?: string }
 
-// Each letter that the king has sent, the first from his own altar to the riders who wait beyond the great gate; and
-// the light in his chapel.
+// Each letter that the king has sent, the first from his own altar to the riders who wait beyond the great gate; the
+// light in his chapel; and that for the oven in his kitchen.
 export class Errands {
   // By the place and the kind of thing in it that is gone to, which there is one of; with its room, where there is not.
   private static readonly all: Readonly<Record<string, Errand>> = {
@@ -31,6 +31,12 @@ export class Errands {
     'hall-of-the-tree oillamp': { id: 'chapel_light', does: 'gives', title: 'The lamp by the altar',
       says: 'The bowl is full of oil, and black at the lip. It has been out for a long time.', verb: 'Light the lamp',
       after: ['It is lit, and the king in the window has somebody\'s light on his hands.'], wakes: 'cleric' },
+    'hall-of-the-tree kitchen/hearth': { id: 'kitchen_light', does: 'takes', title: 'The kitchen fire',
+      says: 'It is banked for the night, and has not been out since the house was built.', verb: 'Take a light from it',
+      after: ['The fire settles. The oven across the way is cold.'], within: ['kitchen'] },
+    'hall-of-the-tree kitchen/coldoven': { id: 'kitchen_light', does: 'gives', title: 'The bread oven',
+      says: 'It is swept and laid, and the dough beside it has risen. Nobody has lit it.', verb: 'Light the oven',
+      after: ['The old meal on its floor flares and is gone. Before long the kitchen smells of bread.'] },
     'the-kings-road obelisk': { id: 'kings_letter', does: 'gives', title: 'The riders\' stone',
       says: 'A letter left in the hollow of it is in the city before dawn.', verb: 'Leave the letter',
       after: ['The hollow is empty: a rider has the king\'s letter, and it is on its way.'] },
