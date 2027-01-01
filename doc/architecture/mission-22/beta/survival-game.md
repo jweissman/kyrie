@@ -34,6 +34,12 @@ counted, and what is felt is the time from a key to a figure that has moved. So 
 - **The hand comes first in every frame.** Keys are read, the figure moved and the view with it, before anything else is thought of. Nothing is
   eased that the player did by their own hand.
 
+## What the hands do
+
+Ruled in DR-703, and in from the first cut (OR-14206): primary uses a thing, secondary goes there, and held it is followed; the third button or Q
+is the signature. The keys do all of it too. The first cut's bolt goes off by itself, so secondary held is the whole of the game at first, and
+the signature is the one thing that is thrown on purpose.
+
 ## What can go wrong, and where it is found out
 
 - **The rules on a clock.** They know rounds and squares, and the hall has ticks and distances. So step 1 is first, and is small: one bolt, one foe.

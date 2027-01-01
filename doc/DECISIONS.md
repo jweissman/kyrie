@@ -6153,3 +6153,32 @@ whoever has reached the gatehouse once finds a quicker way back along the wall.
 
 [The ask](architecture/mission-22/beta/asks/2026-12-31-a-long-arcade-south.md). Adds to: DR-686, DR-691, DR-693. Rows: OR-14201, OR-14183,
 OR-14143.
+
+### DR-703 · The mouse alone is enough, and a stair is walked and not pressed · 2026-12-31 · active
+
+The owner, 31 December: "primary click = interact with an object; secondary click = move; tertiary click = signature", and "you shouldn't have
+to click to descend a stairwell, you should just autowalk to the next level". The buttons are the owner's; the rest is the lead's, and can be
+taken back:
+
+- **Primary: use it.** A door, a chest, a crystal, a person, a foe to be struck. Out of reach, they walk up to it and then do it. On bare floor
+  it does nothing, so that a press that misses never sends anybody walking.
+- **Primary held on a thing that moves takes hold of it** (DR-700), and it is let go as the button is.
+- **Secondary: go there.** Pressed once, they walk to the spot, round whatever is between. Held, they go toward the pointer wherever it is led,
+  which is how a fight is moved about in. The browser's own menu does not open over the hall.
+- **Tertiary: the signature, toward the pointer.** Many a hand has no third button, a trackpad's among them, so Q does the same.
+- **The wheel is nearer and further,** as now. The view follows whoever walks, so nothing has to be dragged in a game.
+- **The keys stay, whole.** W, A, S and D walk, E uses, Space strikes, Q is the signature. A key and a button of one meaning are one act, and
+  either hand can take over from the other in the middle of a step.
+- **On glass** a touch on a thing uses it, a touch on the floor goes there, and the signature has a button of its own.
+- **Whatever is walked through is walked.** A stair, a ramp, an arch or a door standing open is never pressed. Whoever steps on to a stair goes
+  on down it, and comes off it a pace clear at the foot, at the same spot of the plan, the clock and the fight not stopped. Turned back half
+  way, they come up again. What is shut is an object, and is opened first.
+- **The floors over and under are always part of the picture.** What is under is seen down the stair and through every gap, and beyond the edge of
+  the floor, where there is black now: smaller in contrast, darker, and only so much of it as has been seen. What is over fades above
+  whoever goes under it.
+- **Nothing is waited for on a stair.** The floor over and the floor under are laid out as soon as somebody comes on to this one.
+
+Trade-off: the floors about it take some of the eye and some of the card. They are flat and still, one picture to a floor, and are held to the
+same measure as any other effect (OR-14205); what fails it is left to the stair and the gaps alone.
+
+[The ask](architecture/mission-22/beta/asks/2026-12-31-by-the-mouse-alone.md). Adds to: DR-692, DR-693, DR-700. Rows: OR-14206, OR-14207.

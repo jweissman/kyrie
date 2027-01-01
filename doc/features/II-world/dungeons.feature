@@ -1801,6 +1801,28 @@ Feature: Dungeons and sites
       the star; the altar reached lights its lamp and wakes the crystal; no foe follows through the door; the light of the window falls
       on whoever kneels; the hall's fires are heard and seen no further than the threshold
 
+  @OR-14206 @P1 @requirement
+  Scenario: The hall is played from end to end with the mouse alone
+    Wanted: "driveable mouse-only ... primary click = interact with an object; secondary click = move; tertiary click = signature" | the
+      owner, 31 December (asks/2026-12-31-by-the-mouse-alone.md; DR-703)
+    How: the hands say what is meant, use, go or signature, and never which button or key it was. Acceptance: in a browser, with no key, a door
+      is opened from across the room, a rat struck, a crate pulled and let go, a pillar walked round, and the signature thrown where the
+      pointer is; the same again with no mouse; a press on bare floor does nothing; the browser's menu and its scrolling by the third
+      button never come; and a way pressed is begun in the next frame (OR-14205)
+    Status: open (31 Dec)
+    When: M22-gamma, Game, in the first cut of the survival game
+
+  @OR-14207 @P2 @requirement
+  Scenario: A stair is walked down with no press, and the floors over and under are always in the picture
+    Wanted: "you should just autowalk to the next level ... you should always see the other z-layers anyway" | the owner, 31 December
+      (asks/2026-12-31-by-the-mouse-alone.md; DR-703)
+    How: a way knows where it leads already (OR-14140); the floors next to this one are laid out as it is come on to, and drawn flat and dim in
+      the stair, the gaps and past the edge, so much of them as has been seen. Acceptance: of a hundred stairs each is gone down and up
+      by one way held, and comes out at the same spot, a pace clear, with no frame over twice the usual; turned back half way, it comes
+      up; nobody is sent down who only walks by; and the frames of OR-14205 hold with both floors drawn
+    Status: open (31 Dec)
+    When: M22-gamma, Game and World, after OR-14206; with the gatehouse (OR-14183)
+
   @OR-14205 @P1 @requirement
   Scenario: A key pressed moves the figure as soon in the full hall as it does in the bare room
     Wanted: "the bare client without effects and the simpler room is _so_ much more perceptually responsive" | the owner, 31 December
