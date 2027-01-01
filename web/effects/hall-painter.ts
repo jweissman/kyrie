@@ -139,9 +139,8 @@ export class HallPainter implements ArenaPainter {
       mist: low?.picture, flames: has.flames ? EffectPlan.cells(frame.storeys
         ? StoreyPainter.seen(fires, frame.storeys.own, frame.storeys) : fires, view, seconds, HallLedger.gone('smoke', spared)) : [] });
     clock.at('crown');
-    gl.disable(gl.DEPTH_TEST);
-    floor.tiles(frame.over, hall, 0.35);
-    if (frame.storeys && !solid) {
+    gl.disable(gl.DEPTH_TEST); floor.tiles(frame.over, hall, 0.35);
+    if (solid) { this.solids.before(); } else if (frame.storeys) {
       clock.at('over');
       this.storeys.over(frame, hall);
     }

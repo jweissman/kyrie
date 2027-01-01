@@ -2,9 +2,10 @@ import type { Laid } from '../arenas/arena-types';
 import { Ward } from './ward';
 import { WardFloors, type WardFloor } from './ward-floors';
 
-// The King's Court of Dun Rierdan (king_court), before the front of his house, where the Law Steps come up: the fountain
-// in the middle, his gardens on three sides over it, and three stairs to those, so that one goes about it and not only
-// through. One straight line goes up the middle of it, from the Steps to the door (DR-734). Of solids (web/solids).
+// The King's Court of Dun Rierdan (king_court), before the front of his house, where the Law Steps come up: the
+// fountain in the middle, his gardens on three sides over it, and three stairs to those, so that one goes about it and
+// not only through. One straight line goes up the middle of it, from the Steps to the door (DR-734). Of solids
+// (web/solids).
 export class KingsCourt {
   private static readonly floors: Readonly<Record<string, WardFloor>> = {
     'kings-court': { floor: 0, name: 'The King\'s Court', asks: 'North, the house of the king; south, the Law Steps.',

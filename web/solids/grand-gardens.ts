@@ -1,5 +1,5 @@
 import { grand } from './grand-measures';
-import type { Line, U } from './solid-types';
+import type { Line, U, V } from './solid-types';
 import type { Solids } from './solids';
 
 // The king's gardens on their terraces: hedges cut low, so that nobody is hidden by one, in figures about a clipped
@@ -26,7 +26,7 @@ export class GrandGardens {
       for (let y = -3; y < 30; y += 2.9) {
         const size = r.of(1.5, 2.1);
         of.turned([x + s * r.of(2.4, 4.6), y, up - 0.4], GrandGardens.tree.map(([a, b]) => [a * size, b * size * 0.8]),
-          'leaf', { sides: 14, shade: r.of(0.6, 0.9) });
+          'leaf', { sides: 12, shade: r.of(0.6, 0.9) });
       }
     }
   }
@@ -46,7 +46,10 @@ export class GrandGardens {
     of.piece({ at: [x, y, grand.up + 0.02], half: [1.18, 1.18, 0.03], stuff: 'dirt', round: 0, shade: 0.8 });
   }
   private grown([x, y]: U): void {
-    this.of.turned([x, y, grand.up], GrandGardens.tree, 'leaf', { sides: 14, shade: this.of.chance.of(0.85, 1.15) });
+    this.of.turned([x, y, grand.up], GrandGardens.tree, 'leaf', { sides: 12, shade: this.of.chance.of(0.85, 1.15) });
+  }
+  private static pours(this: void, x: number, a: number, b: number): V {
+    return [x + (a - 0.5) * 1.1, grand.wall + 0.5 + 0.1 * b, 1.72 - 1.35 * b];
   }
   // Out of a mouth in the wall, over a lip, into a trough at its foot.
   private cascade(x: number): void {
@@ -57,9 +60,7 @@ export class GrandGardens {
     }
     of.piece({ at: [x, wall + 0.2, 2.5], half: [1.25, 0.34, 0.12], stuff: 'wall', shade: 1.6, round: 0.04 });
     of.piece({ at: [x, wall + 0.34, 1.7], half: [0.62, 0.16, 0.05], stuff: 'wall', shade: 1.6, round: 0.03 });
-    of.hung({ many: [10, 6], out: [0, 1, 0], stuff: 'fall', at(a, b) {
-      return [x + (a - 0.5) * 1.1, wall + 0.5 + 0.1 * b, 1.72 - 1.35 * b];
-    } });
+    of.hung({ many: [10, 6], out: [0, 1, 0], stuff: 'fall', at: GrandGardens.pours.bind(undefined, x) });
     of.piece({ at: [x, wall + 0.72, 0.36], half: [1.05, 0.5, 0.01], stuff: 'pool', round: 0, cast: false });
     for (const [a, b, c, d] of [[0, 1.24, 1.2, 0.12], [-1.1, 0.72, 0.12, 0.5], [1.1, 0.72, 0.12, 0.5]] as const) {
       of.piece({ at: [x + a, wall + b, 0.24], half: [c, d, 0.24], stuff: 'wall', shade: 1.55, round: 0.04 });

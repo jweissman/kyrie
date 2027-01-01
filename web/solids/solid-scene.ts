@@ -1,11 +1,12 @@
 import type { GlCard } from '../effects/gl-card';
+import { Dapple } from './dapple';
 import { SoftLight } from './soft-light';
 import { SolidGrain } from './solid-grain';
 import type { SolidProgram } from './solid-program';
 import type { SolidPlace, U, V } from './solid-types';
 import { Ways } from './solid-ways';
 
-type Pictures = Readonly<Record<'open' | 'back' | 'dark' | 'grain', readonly [number, WebGLTexture]>>;
+type Pictures = Readonly<Record<'open' | 'back' | 'dark' | 'grain' | 'spots', readonly [number, WebGLTexture]>>;
 
 // All of one place of solids that the card keeps, since nothing of it moves: its faces; its water; its light about
 // corners; and how far off the first thing is that the lamp sees, every way about it.
@@ -25,6 +26,7 @@ export class SolidScene {
     this.pictures = { open: [gl.TEXTURE_3D, this.box(light.subarray(0, whole), size, [gl.RGBA8, gl.RGBA])],
       back: [gl.TEXTURE_3D, this.box(light.subarray(whole), size, [gl.RG8, gl.RG])],
       grain: [gl.TEXTURE_3D, this.box(SolidGrain.made(), cube, [gl.R8, gl.RED], true)],
+      spots: [gl.TEXTURE_2D, this.spots()],
       dark: place.day ? [gl.TEXTURE_2D, this.sunned(lamp)] : [gl.TEXTURE_CUBE_MAP, this.seen(lamp)] };
     gl.pixelStorei(gl.UNPACK_ALIGNMENT, 4);
     this.back();
@@ -66,6 +68,15 @@ export class SolidScene {
     for (const way of [gl.TEXTURE_WRAP_S, gl.TEXTURE_WRAP_T, gl.TEXTURE_WRAP_R]) {
       gl.texParameteri(of3, way, gl.CLAMP_TO_EDGE);
     }
+    return made;
+  }
+  // The light that comes through a crown (Dapple), which joins at its sides.
+  private spots(): WebGLTexture {
+    const { gl } = this.card, made = gl.createTexture(), { wide } = Dapple;
+    gl.bindTexture(gl.TEXTURE_2D, made);
+    gl.texImage2D(gl.TEXTURE_2D, 0, gl.R8, wide, wide, 0, gl.RED, gl.UNSIGNED_BYTE, Dapple.spots());
+    gl.generateMipmap(gl.TEXTURE_2D);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR);
     return made;
   }
   // Every way that the sun goes, by where that is on a picture of what it sees.

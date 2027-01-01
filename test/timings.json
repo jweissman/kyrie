@@ -3284,7 +3284,8 @@
     "test/rat-goes.test.ts": 400,
     "test/hall-late.test.ts": 1200,
     "test/gate-town.test.ts": 2800,
-    "test/places-of-solids.test.ts": 2600,
+    "test/places-of-solids.test.ts": 4200,
+    "test/storeys-counted.test.ts": 4000,
     "test/hall-joined-browser.test.ts": 340,
     "test/hall-fork.test.ts": 1500
   }

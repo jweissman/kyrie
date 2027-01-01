@@ -1,7 +1,9 @@
 import { SolidChance } from './solid-chance';
-import { type Body, type Finish, type Hung, type Line, type Piece, stuffs, type Turned, type U,
+import { type Body, type Finish, type Hung, type Line, type Piece, stuffs, type Tube, type Turned, type U,
   type V } from './solid-types';
+import { BallBody } from './ball-body';
 import { SquaredBody } from './solid-body';
+import { SolidTube } from './solid-tube';
 import { Ways } from './solid-ways';
 import { TurnedBody } from './turned-body';
 
@@ -136,16 +138,24 @@ export class Solids {
     if (cast) { this.bodies.push(new TurnedBody([x, y, z], line)); }
   }
   // What hangs, as so many places across and down.
-  hung({ many: [wide, tall], at, out, stuff, shade = 1 }: Hung): void {
-    const told = [stuffs.indexOf(stuff), this.chance.next(), 0, shade], ids: number[] = [];
+  hung({ many: [wide, tall], at, out = [0, 1, 0], about, worn, stuff, shade = 1, whole }: Hung): void {
+    const own = this.chance.next() + (whole ? 1 : 0), ids: number[] = [];
     for (let i = 0; i <= tall; i++) {
       for (let k = 0; k <= wide; k++) {
         const [a, b] = [k / wide, i / tall], here = at(a, b);
         const [x, y] = [Ways.less(at(a + 0.02, b), at(a - 0.02, b)), Ways.less(at(a, b + 0.02), at(a, b - 0.02))];
-        const n = Ways.unit(Ways.cross(x, y)), way = Ways.dot(n, out) < 0 ? [-n[0], -n[1], -n[2]] as const : n;
-        ids.push(this.corner([here, way, [a, b, 0]], told));
+        const n = Ways.unit(Ways.cross(x, y)), from = about ? Ways.less(here, about(b)) : out;
+        const way = Ways.dot(n, from) < 0 ? [-n[0], -n[1], -n[2]] as const : n;
+        ids.push(this.corner([here, way, [a, b, 0]],
+          [stuffs.indexOf(stuff), own, worn?.(here[0], here[1]) ?? 0, shade]));
       }
     }
-    this.nets.push({ cast: false, net: { ids, wide: wide + 1, out: [0, 0, 0] } });
+    this.nets.push({ cast: !!about, net: { ids, wide: wide + 1, out: [0, 0, 0] } });
+  }
+  // What is long and round. It is known by balls along it, for the light about it.
+  tube(tube: Tube): void {
+    const made = new SolidTube(tube, this.chance.next() * 50);
+    this.hung(made.hung);
+    for (const { at, wide } of made.balls) { this.bodies.push(new BallBody(at, wide)); }
   }
 }

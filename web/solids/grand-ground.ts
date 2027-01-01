@@ -14,11 +14,11 @@ export class GrandGround {
     this.of.piece({ at: [wide / 2, 24, -0.35], half: [wide / 2 - 1, 11, 0.2], stuff: 'dirt', round: 0, fine: 4 });
     for (let y = wall - 0.5; y < tall + 1; y += 1.5) {
       for (const [a, b] of y < near - 1 ? [[west, axis - 2], [axis + 2, east]] as const : [[1, axis - 2],
-        [axis + 2, wide - 1]] as const) { this.flags([a, b], [y, y + 1.5], [1.8, 2.3], 1.05, 0); }
-      for (const a of [y, y + 0.75]) { this.flags([axis - 2, axis + 2], [a, a + 0.75], [0.95, 1.05], 1.5, 0); }
+        [axis + 2, wide - 1]] as const) { this.flags([a, b], [y, y + 1.5], [1.8, 2.3], [1.05, 0]); }
+      for (const a of [y, y + 0.75]) { this.flags([axis - 2, axis + 2], [a, a + 0.75], [0.95, 1.05], [1.5, 0]); }
     }
   }
-  private flags([from, to]: U, [a, b]: U, long: U, shade: number, up: number): void {
+  private flags([from, to]: U, [a, b]: U, long: U, [shade, up]: U): void {
     const { of, of: { chance: r } } = this;
     this.masonry.row(from, to, long, (c, d) => {
       of.piece({ at: [(c + d) / 2, (a + b) / 2, up - 0.1 + r.of(-0.01, 0.006)], half: [(d - c) / 2 - r.of(0.008, 0.016),
@@ -38,12 +38,12 @@ export class GrandGround {
         round: 0, fine: 4 });
     }
     for (let y: number = house.row; y < stair.from; y += 1.333) {
-      this.flags([1, axis - 2], [y, y + 1.333], [1.7, 2.2], 1.2, up);
-      this.flags([axis - 2, axis + 2], [y, y + 1.333], [0.95, 1.05], 1.5, up);
-      this.flags([axis + 2, 35], [y, y + 1.333], [1.7, 2.2], 1.2, up);
+      this.flags([1, axis - 2], [y, y + 1.333], [1.7, 2.2], [1.2, up]);
+      this.flags([axis - 2, axis + 2], [y, y + 1.333], [0.95, 1.05], [1.5, up]);
+      this.flags([axis + 2, 35], [y, y + 1.333], [1.7, 2.2], [1.2, up]);
     }
     for (const [a, b] of [[west, axis - stair.half], [axis + stair.half, east]] as const) {
-      for (const y of [10, 11.5]) { this.flags([a, b], [y, y + 1.5], [1.2, 1.5], 1.2, up); }
+      for (const y of [10, 11.5]) { this.flags([a, b], [y, y + 1.5], [1.2, 1.5], [1.2, up]); }
     }
     for (const [a, b] of [[1, west], [east, 35]] as const) {
       for (let y = 10; y < near - 0.5; y += 1.333) { this.sides([a, b], y); }
@@ -53,9 +53,10 @@ export class GrandGround {
   private sides([a, b]: U, y: number): void {
     const { up, sides: { at, half, from, to } } = grand, x = at.find(s => s > a && s < b)!;
     if (y + 1 > from && y < to) {
-      this.flags([a, x - half], [y, y + 1.333], [1, 1.3], 1.2, up); this.flags([x + half, b], [y, y + 1.333], [1, 1.3],
-        1.2, up);
-    } else { this.flags([a, b], [y, y + 1.333], [1.5, 1.9], 1.2, up); }
+      this.flags([a, x - half], [y, y + 1.333], [1, 1.3], [1.2, up]);
+      this.flags([x + half, b], [y, y + 1.333], [1, 1.3],
+        [1.2, up]);
+    } else { this.flags([a, b], [y, y + 1.333], [1.5, 1.9], [1.2, up]); }
   }
   // What holds the gardens up, seen from the court: courses of pale stone under a coping.
   private walls(): void {

@@ -102,7 +102,8 @@ export class GrandHouse {
     this.tower([axis, -3.4], 3.2, 20);
   }
   private tower([x, y]: U, out: number, top: number): void {
-    const { of } = this, line = Array.from({ length: 12 }, (_, i) => [out * (1.06 - 0.005 * i), (top - 5) * i / 11] as const);
+    const { of } = this, line = Array.from({ length: 12 }, (_, i) => [out * (1.06 - 0.005 * i),
+      (top - 5) * i / 11] as const);
     of.turned([x, y, 5], line, 'wall', { sides: 28, shade: 0.8 });
     of.turned([x, y, top], [[out, -0.2], [out + 0.3, 0.1], [out + 0.3, 0.9], [0, 0.9]], 'wall', { sides: 28, shade: 0.85 });
     of.turned([x, y, top + 0.8], GrandHouse.roofed.map(([a, b]) => [a * out / 2.6, b * out / 2.6]), 'slate', { sides: 28 });
