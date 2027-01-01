@@ -17,11 +17,12 @@ export class ArenaSheets {
     // Whoever is so broad comes in there with everything in its place.
     const moved = plan.fixtures.filter(f => LooseThings.made[f.kind]);
     const two = new Reach(grid.stand({ fixtures: moved }), 2), far = two.from(start);
+    // Of a place made of solids nothing is named that cannot be used, and nothing that stands in one can be as yet.
     return { ...arena, start: { at: start }, wide, tall, fine, step, bolt,
       fires: Fires.of(floor),
       spawns: spawns.map((s): Spawn => ({ ...s, ...far[two.point(s.at)]! >= 0 && { wide: true },
         ...plan.leaving.some(l => l.id === s.id && l.goes === 'up') && { up: true } })), loose,
-      pointed: PointedAt.all(plan), box: PlanRelief.box(plan) };
+      pointed: PointedAt.all(plan).filter(p => p.what !== 'thing' || !arena.storeyed?.solids), box: PlanRelief.box(plan) };
   }
   private static stops({ stops }: { stops?: Arena['stops'] | undefined }, plan: FloorPlan): PlanStops {
     return PlanStops.of(plan, stops ? { stops } : {});

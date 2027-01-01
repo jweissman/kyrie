@@ -16,11 +16,11 @@ export class HarbourBay {
   private static made: WardFloors | undefined;
   private static ward(): WardFloors {
     const [x, y] = this.at, ward = new Ward([26, 20], { laid: { 0: 'setts', 1: 'boards' }, from: 2 });
-    ward.level(0, ['quay', 'the quay'], [[4, 8, 16, 5], [9, 6, 1, 2]])
-      .level(1, ['gallery', 'the gallery'], [[4, 6, 16, 3], [13, 9, 5, 2]])
-      .stair('stair', 1, [14, 9, 4, 2], 0);
+    ward.level(0, ['quay', 'the quay'], [[4, 8, 17, 5], [9, 6, 1, 2]])
+      .level(1, ['gallery', 'the gallery'], [[4, 6, 17, 3], [13, 9, 6, 2]])
+      .stair('stair', 1, [15, 9, 4, 2], 0);
     // The posts of the gallery, and the jars before the store.
-    for (const [a, b] of [[1.9, 5], [7.35, 5], [13.3, 5], [7.95, 7.15]] as const) {
+    for (const [a, b] of [[1.9, 5], [7.35, 5], [14.3, 5], [7.95, 7.15]] as const) {
       ward.thing('pillar', 0, [x + a - 0.5, y + b - 0.5]);
     }
     for (const [a, b] of [[6.5, 4.92], [2.6, 4.92], [1.15, 4.9]] as const) {

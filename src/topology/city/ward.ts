@@ -20,7 +20,7 @@ export class Ward {
   private readonly spans: StructureSpan[] = [];
   private readonly marks: StructureMark[] = [];
   private readonly stairs: { id: string; upper: number; at: Rect; down: Side }[] = [];
-  private readonly ends: { floor: number; at: Rect }[] = [];
+  private readonly ends: { floor: number; at: Rect; id?: string }[] = [];
   private readonly things: { kind: StructureThing; floor: number; at: Rect; facing: Side }[] = [];
   // laid: what its floors are laid in, each by its number, of a ward whose low walls stand only where there is a drop
   // (WardEdges); one of them that is not told is of its own stone's flags. With none, every floor is of setts, and has
@@ -58,8 +58,8 @@ export class Ward {
   // A stair from a floor to that under it, on the same squares of both, and the side that it goes down to.
   stair(id: string, upper: number, at: Rect, down: Side): this { this.stairs.push({ id, upper, at,
     down }); return this; }
-  // Where a street or a walk goes on out of it, at its edge.
-  end(floor: number, at: Rect): this { this.ends.push({ floor, at }); return this; }
+  // Where a street or a walk goes on out of it, at its edge; id: what the way is called, where a place is joined to it.
+  end(floor: number, at: Rect, id?: string): this { this.ends.push({ floor, at, id }); return this; }
   thing(kind: StructureThing, floor: number, [x, y, w = 1, h = 1]: readonly [number, number, number?, number?],
     facing: Side = 1): this {
     this.things.push({ kind, floor, at: [x, y, w, h], facing });
@@ -127,11 +127,11 @@ export class Ward {
       return { id, name: 'the stair', a: this.room(rooms, upper, [at[0], at[1]]), b: this.room(rooms, upper - 1,
         [at[0], at[1]]), kind: 'steps', down,
         mouth: [mouth, mouth] };
-    }), ...ends.map(({ floor, at: [x, y, w, h] }, i): StructureWay => {
+    }), ...ends.map(({ floor, at: [x, y, w, h], id }, i): StructureWay => {
       // It goes out through the wall about the floor, from a little within.
       const at: Rect = [x <= 1 ? 0 : x, y <= 1 ? 0 : y, x <= 1 ? w + 1 : x + w >= wide - 1 ? wide - x : w, y <= 1
         ? h + 1 : y + h >= tall - 1 ? tall - y : h];
-      return { id: `end_${i + 1}`, name: 'the way on', a: this.room(rooms, floor, [x, y]), kind: 'passage',
+      return { id: id ?? `end_${i + 1}`, name: 'the way on', a: this.room(rooms, floor, [x, y]), kind: 'passage',
         mouth: [Ward.box(at)], dark: true };
     })];
   }

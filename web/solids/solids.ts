@@ -22,8 +22,9 @@ export class Solids {
   // All faces but those that lie against something, where nobody can see them: first those that throw a shadow.
   get faces(): { order: Uint32Array; casting: number } {
     const [cast, late] = [[] as number[], [] as number[]];
+    const near = this.near();
     for (const { net, cast: casts } of this.nets) {
-      if (this.hidden(net)) { continue; }
+      if (this.hidden(net, near)) { continue; }
       const { ids, wide } = net, to = casts ? cast : late;
       for (let i = 0; i + wide < ids.length; i++) {
         if (i % wide === wide - 1) { continue; }
@@ -33,15 +34,30 @@ export class Solids {
     }
     return { order: new Uint32Array(cast.concat(late)), casting: cast.length };
   }
+  // Which bodies there are over each square of the ground.
+  private near(): ReadonlyMap<number, readonly Body[]> {
+    const near = new Map<number, Body[]>();
+    for (const body of this.bodies) {
+      const { lo, hi } = body;
+      for (let x = Math.floor(lo[0]); x <= hi[0]; x++) {
+        for (let y = Math.floor(lo[1]); y <= hi[1]; y++) {
+          const cell = Solids.cell(x, y), had = near.get(cell);
+          if (had) { had.push(body); } else { near.set(cell, [body]); }
+        }
+      }
+    }
+    return near;
+  }
+  private static cell(x: number, y: number): number { return Math.floor(x) * 1000 + Math.floor(y); }
   // Whether every part of a face has something else close before it.
-  private hidden({ ids, wide, out }: Net): boolean {
+  private hidden({ ids, wide, out }: Net, near: ReadonlyMap<number, readonly Body[]>): boolean {
     if (!out[0] && !out[1] && !out[2]) { return false; }
     const rows = ids.length / wide, parts = [0, 0.5, 1];
     return parts.every(a => parts.every(b => {
       const id = ids[Math.round(a * (rows - 1)) * wide + Math.round(b * (wide - 1))]! * Solids.wide;
       const [x, y, z] = [0, 1, 2].map(i => this.corners[id + i]! + out[i]! * 0.06) as unknown as V;
-      return this.bodies.some(n => x > n.lo[0] && x < n.hi[0] && y > n.lo[1] && y < n.hi[1]
-        && z > n.lo[2] && z < n.hi[2] && n.has(x, y, z));
+      return near.get(Solids.cell(x, y))?.some(n => x > n.lo[0] && x < n.hi[0] && y > n.lo[1] && y < n.hi[1]
+        && z > n.lo[2] && z < n.hi[2] && n.has(x, y, z)) ?? false;
     }));
   }
   private corner(all: readonly V[], told: readonly number[]): number {

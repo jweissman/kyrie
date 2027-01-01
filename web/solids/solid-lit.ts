@@ -38,7 +38,7 @@ export class SolidLit implements Pick<LitFigure, 'shadows' | 'lit'> {
   }
   lit(there: There): { dim: number; warm: readonly Warm[] } {
     const { strong, open, way } = this.near(there);
-    return { dim: Math.max(0.08, 0.74 - 0.3 * open - 0.55 * strong),
+    return { dim: Math.max(0.05, 0.42 - 0.26 * open - 0.4 * strong),
       warm: strong > 0.03 ? [{ from: SolidLit.flat(way), strong: Math.min(0.9, strong * 1.3),
         colour: substances.fire!.light!.colour }] : [] };
   }

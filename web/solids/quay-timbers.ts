@@ -1,5 +1,6 @@
+import { Masonry } from './masonry';
 import { quay } from './quay-measures';
-import { QuayStones } from './quay-stones';
+import { SolidLamp } from './solid-lamp';
 import type { Finish, U, V } from './solid-types';
 import type { Solids } from './solids';
 
@@ -11,17 +12,19 @@ export class QuayTimbers {
   private wood(from: V, to: V, size: U, look: Partial<Finish> = {}): void {
     this.of.beam(from, to, size, { stuff: 'wood', ...look });
   }
+  // Laid along the gallery on its beams, no two that lie side by side ending together; thick, as their edge shows.
   private boards(): void {
-    const { of, of: { chance: r } } = this, { from, to, lip, up, loft } = quay, back = loft - 0.1;
-    let wide = 0;
-    for (let x = from; x < to; x += wide) {
-      wide = r.of(0.33, 0.5);
-      of.piece({ at: [x + wide / 2, (back + lip) / 2 + r.of(-0.05, 0.05), up - 0.05 + r.of(-0.007, 0.007)],
-        half: [wide / 2 - r.of(0.004, 0.012), (lip - back) / 2, 0.045], round: 0.018, rough: 0.01, fine: 0.9,
-        stuff: 'wood', shade: r.of(0.88, 1.12) });
+    const { of, of: { chance: r } } = this, { from, to, lip, up, loft } = quay, back = loft - 0.1, many = 9;
+    const wide = (lip - back) / many, masonry = new Masonry(of);
+    for (let k = 0; k < many; k++) {
+      masonry.row(from - r.of(0, 2.6), to, [2.6, 4.2], (a, b) => {
+        of.piece({ at: [(a + b) / 2, back + wide * (k + 0.5), up - 0.07 + r.of(-0.008, 0.008)],
+          half: [(b - a) / 2 - 0.006, wide / 2 - r.of(0.003, 0.008), 0.07], round: 0.02, rough: 0.01, fine: 1.4,
+          stuff: 'wood', shade: (k === many - 1 ? 1.2 : 1) * r.of(0.94, 1.08) });
+      });
     }
-    for (const y of [lip - 0.28, 3.6, loft + 0.2]) {
-      this.wood([from, y, up - 0.24], [to, y, up - 0.24], [0.2, 0.28], { shade: 0.8, fine: 2 });
+    for (const y of [lip - 0.34, 3.6, loft + 0.2]) {
+      this.wood([from, y, up - 0.26], [to, y, up - 0.26], [0.2, 0.28], { shade: 0.8, fine: 2 });
     }
   }
   private posts(): void {
@@ -78,14 +81,15 @@ export class QuayTimbers {
       const x = foot - run * (i + 0.5), z = rise * (i + 1);
       of.piece({ at: [x + 0.03, middle + r.of(-0.012, 0.012), z + r.of(-0.006, 0.006)],
         half: [run * 0.5 + 0.035, half, 0.055], round: 0.028, rough: 0.012, fine: 0.6, stuff: 'wood', fades: 0.62,
-        shade: r.of(1.2, 1.45), ways: QuayStones.tilted(of, 0.01) });
+        shade: r.of(1.2, 1.45), ways: Masonry.tilted(of, 0.01) });
       of.piece({ at: [x + run * 0.5 - 0.02, middle, z - rise / 2], half: [0.016, half - 0.06, rise / 2], round: 0,
         stuff: 'wood', shade: 0.5 });
     }
     of.piece({ at: [foot + 0.28, (near + far) / 2, 0.04], half: [0.36, 0.78, 0.1], stuff: 'paving', round: 0.05,
       rough: 0.02, shade: 1.1 });
+    // A post at its foot and no other, so that whoever climbs is seen.
     const { on } = QuayTimbers;
-    for (const i of [0, 1, 2]) { this.wood(on(i / 3, -0.05), on(i / 3, 1.05), [0.1, 0.1], { shade: 1.05 }); }
+    this.wood(on(0, -0.05), on(0, 1.05), [0.1, 0.1], { shade: 1.05 });
     this.wood(on(-0.03, 1.05), on(1.02, 1.05), [0.13, 0.08], { round: 0.03, shade: 1.15 });
   }
   // So far up the stair's open side, and so high over its slope.
@@ -93,22 +97,10 @@ export class QuayTimbers {
     const { stair: { foot, top, far }, up } = quay, from = foot + 0.05;
     return [from - (from - top) * part, far - 0.06, 0.1 + (up - 0.1) * part + over];
   }
-  private iron(from: V, to: V, wide: number): void {
-    this.of.beam(from, to, [wide, wide], { stuff: 'iron', round: 0, cast: false });
-  }
   private lamp(): void {
-    const { of } = this, { lamp: [x, y, z], lip } = quay, post = lip - 0.15, look = { sides: 12, cast: false };
-    this.iron([x, post, z + 0.62], [x, y + 0.08, z + 0.62], 0.05);
-    this.iron([x, post, z + 0.15], [x, y - 0.1, z + 0.6], 0.035);
-    this.iron([x, y, z + 0.62], [x, y, z + 0.42], 0.025);
-    of.turned([x, y, z + 0.2], [[0.2, 0], [0.19, 0.03], [0.12, 0.12], [0.05, 0.17], [0.03, 0.24], [0, 0.24]], 'iron',
-      look);
-    of.turned([x, y, z - 0.26], [[0, 0], [0.13, 0], [0.16, 0.02], [0.16, 0.05], [0.05, 0.06]], 'iron', look);
-    for (let i = 0; i < 4; i++) {
-      const turn = (i + 0.5) * Math.PI / 2, [c, s] = [Math.cos(turn) * 0.15, Math.sin(turn) * 0.15];
-      this.iron([x + c, y + s, z - 0.22], [x + c * 1.15, y + s * 1.15, z + 0.22], 0.022);
-    }
-    of.turned([x, y, z - 0.2], [[0.035, 0], [0.1, 0.08], [0.115, 0.17], [0.08, 0.28], [0.03, 0.37], [0, 0.4]], 'flame',
-      look);
+    const { lamp: [x, y, z], lip } = quay, post = lip - 0.15, lamp = new SolidLamp(this.of);
+    lamp.iron([x, post, z + 0.62], [x, y + 0.08, z + 0.62], 0.05);
+    lamp.iron([x, post, z + 0.15], [x, y - 0.1, z + 0.6], 0.035);
+    lamp.put([x, y, z]);
   }
 }
