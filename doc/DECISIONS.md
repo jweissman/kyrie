@@ -6679,3 +6679,18 @@ Trade-off: thirty cells to be made dull or good, and some that read well will pl
 [The design](design/2027-01-01-slots-charms-and-what-they-do.md). [The
 ask](architecture/mission-22/beta/asks/2027-01-01-five-slots-and-an-algebra-of-combat.md). Adds to: DR-438, DR-710, DR-726. Changes DR-683, where there were
 four slots. Rows: OR-14338, OR-14340, OR-14341, OR-14342.
+
+### DR-728 · Fire is held, catches and spreads; what runs over the floor has height; and a late run is as smooth as an early one · 2027-01-01 · active
+The owner, 1 January: "The fireball is fun; most of the other effects need work"; "very laggy" by level 16; flame hands "doesn't read as continuous
+jets"; "a chance to catch enemies on fire, for fire to spread"; the nova "had a very flat perspective". The lead's calls, which can be taken back:
+
+- **Burning Hands is two jets, held** for a second and a half or more, which sweep as one turns.
+- **Fire is a state of whoever it catches.** They burn, run wild, and may set light to whoever they touch. It is bounded and goes out by itself. It is
+  the first substance of DR-727, and the same in a fight by turns.
+- **One tilt for all.** Whatever lies or runs on the floor is drawn as the eye sees the floor, and what has height shows a near side and a far one.
+- **Lag is measured late,** at the sixteenth level with all that lies about by then, and held there as a measure.
+- **A rat's eyes do not glow.** Its pale body is what makes it seen.
+
+Trade-off: fire that spreads makes big crowds easier, and the foes are weighed again after it.
+
+[The ask](architecture/mission-22/beta/asks/2027-01-01-the-hall-played-on-friday.md). Adds to: DR-720, DR-725, DR-727. Rows: OR-14327, OR-14343, OR-14344.

@@ -2376,6 +2376,15 @@ Feature: Fights that cost
     Status: open (1 Jan)
     When: M22-beta, Game
 
+  @OR-14343 @P1 @requirement
+  Scenario: A foe struck by fire may burn, and fire goes from one to another
+    Wanted: "a chance to catch enemies on fire, for fire to spread" | the owner, 1 January (asks/2027-01-01-the-hall-played-on-friday.md; DR-728)
+    How: a state of whoever burns, by how long they were in the fire. Acceptance: it is seen on them, costs them hit points, and passes to one they
+      touch or a web they cross; it goes out by itself and one spark never clears the hall; stone and wet things do not take; a fight by turns
+      has the same rule
+    Status: open (1 Jan)
+    When: M22-beta, Game
+
   @OR-14280 @P1
   Scenario: Two foes of a run ask for other feet than a rat does: one keeps off, and one is slow and goes to the sparks
     Spec: test/hall-foes.test.ts
