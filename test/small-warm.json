@@ -147,6 +147,7 @@
     "test/small/arena-aside.test.ts": 21,
     "test/small/arena-boxes.test.ts": 623,
     "test/small/arena-lens.test.ts": 5,
+    "test/small/arena-marks.test.ts": 2,
     "test/small/arena-named.test.ts": 1,
     "test/small/arena-painters.test.ts": 1,
     "test/small/arena-play.test.ts": 51,
@@ -954,6 +955,7 @@
     "test/small/made-of.test.ts": 313,
     "test/small/made-out.test.ts": 288,
     "test/small/mage-casts.test.ts": 300,
+    "test/small/mage-found.test.ts": 21,
     "test/small/making-last-page.test.ts": 1415,
     "test/small/map-draws-knowledge.test.ts": 658,
     "test/small/map-earned.test.ts": 382,
@@ -976,6 +978,7 @@
     "test/small/mill-stays.test.ts": 762,
     "test/small/mill-told.test.ts": 12,
     "test/small/mill-why.test.ts": 63,
+    "test/small/missile.test.ts": 7,
     "test/small/mission-exit.test.ts": 631,
     "test/small/mission-gates.test.ts": 786,
     "test/small/module-extension.test.ts": 771,
@@ -1417,6 +1420,7 @@
     "test/small/spell-forms.test.ts": 8,
     "test/small/spell-levels.test.ts": 21,
     "test/small/spell-pipeline.test.ts": 1352,
+    "test/small/spell-programs.test.ts": 20,
     "test/small/spell-range.test.ts": 4,
     "test/small/spell-school-glyphs.test.ts": 266,
     "test/small/spells-promise-no-hour.test.ts": 1,
@@ -1659,9 +1663,6 @@
     "test/small/writers.test.ts": 101,
     "test/small/yard.test.ts": 719,
     "test/small/zx-depth-said.test.ts": 9,
-    "test/small/zx-light.test.ts": 98,
-    "test/small/missile.test.ts": 7,
-    "test/small/spell-programs.test.ts": 20,
-    "test/small/arena-marks.test.ts": 2
+    "test/small/zx-light.test.ts": 98
   }
 }

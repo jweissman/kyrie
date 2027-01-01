@@ -1,11 +1,13 @@
 import { Looks, type Face, type Inks, type Look } from './inks';
 import type { Manner, Stance } from './stances';
+import type { V } from './space';
 import { Wardrobe, type Worn } from './wardrobe';
 
 // How those of a calling are drawn before anything is changed: what they wear in each place, by the catalogue's names;
-// how their plain clothing is cut; how they stand; and their colours.
+// how their plain clothing is cut; how they stand; and their colours. own: the one that they are known by, which is
+// that of their crystal in the hall of the tree.
 interface Calling { wears: Readonly<Record<string, string>>; clothing: Worn; manner: Manner; inks?: Partial<Inks>;
-  face?: Face }
+  face?: Face; own?: V }
 export interface Dressed { look: Look; stance: Stance }
 
 // The callings that have a drawing. The rest are named by the catalogue, and wait for theirs (OR-14191).
@@ -14,11 +16,11 @@ export class Callings {
     commoner: { wears: { body: 'cloth', weapon: 'club', feet: 'boots' }, manner: 'easy',
       clothing: Wardrobe.tunic('wool', 'walnut', 'gall'),
       face: { slope: -0.9, brow: 0.3, eyes: 0.3 } },
-    // The deep blue of the crystal that is their calling's in the hall of the tree, robe and hood: no cloth that people
-    // dye comes near it, and no foe wears it, so that whoever plays is found among a hundred (DR-733).
+    // Robe and hood are of their own deep blue: no cloth that people dye comes near it, and no foe wears it, so that
+    // whoever plays is found among a hundred (DR-733).
     mage: { wears: { head: 'cowl', body: 'cloth', weapon: 'staff', feet: 'boots' }, manner: 'learned',
       clothing: { ...Wardrobe.robe('blue', 'gold'), inks: { cloth: [30, 62, 158], trim: [150, 126, 72], hose: [24, 46, 118] } },
-      inks: { hood: [34, 72, 176] },
+      inks: { hood: [34, 72, 176] }, own: [30, 62, 158],
       face: { slope: -0.3, nose: 0.5, chin: 0.4, jaw: -0.5 } },
     warrior: { wears: { head: 'iron_helm', body: 'ring', weapon: 'longsword', shield: 'round_shield', feet: 'boots' },
       manner: 'square',
@@ -33,11 +35,16 @@ export class Callings {
       : thing && Wardrobe.of(thing)) || []);
     // A coat that is worn over a tunic has the calling's own under it.
     const own = all.some(w => w.parts.includes('tunic')) ? of?.clothing.inks : {};
-    const look = { parts: this.parts(all), face: of?.face, inks: { ...Looks.plain, ...of?.inks, ...own,
-      ...Object.assign({}, ...all.map(w => w.inks ?? {})) as Partial<Inks>, ...inks } };
+    const dyed = { ...of?.inks, ...own, ...Object.assign({}, ...all.map(w => w.inks ?? {})) as Partial<Inks> };
+    const ink: Inks = { ...Looks.plain, ...dyed, ...inks }, known = of?.own && !inks.cloth ? of.own : undefined;
+    const look = { parts: this.parts(all), face: of?.face, inks: { ...ink,
+      hem: known ?? ink.cloak, ...known && this.faint(ink.cloth) && { trim: known } } };
     return { look, stance: `${of?.manner ?? 'easy'} ${all.some(w => w.skirt) ? 'skirt' : 'free'} ${
       all.find(w => w.right)?.right ?? 'empty'} ${all.find(w => w.left)?.left ?? 'empty'}` };
   }
+  // Whether cloth is of no strong colour, as most is that anybody wears: whoever is known by a colour has it then at
+  // its edges, as at the hem of every cloak, so that what they have found does not hide them (DR-733).
+  private static faint([r, g, b]: V): boolean { return Math.max(r, g, b) - Math.min(r, g, b) < 70; }
   // The shoulders of a coat are drawn with it, but where a cloak or a hood lies over them; and a cloak is the wider
   // over mail.
   private static parts(all: readonly Worn[]): string[] {
