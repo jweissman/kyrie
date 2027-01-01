@@ -32,11 +32,15 @@ export class EffectPlan {
     return effects.flatMap(of => {
       const lit = EffectPlan.layers(of, seconds).filter(l => l.what.light);
       return lit.flatMap(l => {
-        const r = l.what.light!.reach / Math.sqrt(of.size), within: Box = [-r, -r, r, r];
+        const r = EffectPlan.reaches(of) / of.size, within: Box = [-r, -r, r, r];
         const layers = [{ ...l, broad: r }], cell = { of, shape: shapes[of.shape]!, layers, within };
         return EffectPlan.placed({ ...cell, made: [1, 1], lights: true }, view) ?? [];
       });
     });
+  }
+  // How far the light of an effect goes, in squares.
+  static reaches({ substance, size, reach }: Effect): number {
+    return reach ?? (substances[substance]!.light?.reach ?? 0) * Math.sqrt(size);
   }
   // How far an effect reaches, in squares of the floor, all that is seen with it.
   static reach(of: Effect): Box {

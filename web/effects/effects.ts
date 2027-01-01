@@ -35,7 +35,7 @@ export class Effects {
   light(on: CanvasRenderingContext2D): void {
     const { lit, view } = this;
     if (!lit || !view) { return; }
-    this.laid(on, 'overlay', () => { on.drawImage(this.painter!.taken, ...lit, 0, 0, view.wide, view.tall); });
+    this.laid(on, 'color-dodge', () => { on.drawImage(this.painter!.taken, ...lit, 0, 0, view.wide, view.tall); });
   }
   draw(on: CanvasRenderingContext2D, which: (effect: Effect) => boolean = () => true): void {
     this.laid(on, 'source-over', () => {
