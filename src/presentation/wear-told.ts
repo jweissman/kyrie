@@ -10,7 +10,8 @@ export class WearTold {
     const left = Breaking.left(kind, item), { breaks } = kind;
     if (kind.slot !== 'shield' || left === undefined) { return undefined; }
     if (!left) { return 'Broken: it guards nothing until it is mended.'; }
-    const turns = `It takes ${breaks!.hardness} off the harm of each blow it turns`;
-    return left === breaks!.hits ? `${turns}, and breaks after ${left}.` : `${turns}, and breaks after ${left} more, of ${breaks!.hits}.`;
+    const worn = left === breaks!.hits ? `It breaks after ${left} points of harm.`
+      : `It breaks after ${left} more, of ${breaks!.hits} points of harm.`;
+    return `${worn} A blow it turns does it ${breaks!.hardness} less harm than it would do you, but never less than 1.`;
   }
 }

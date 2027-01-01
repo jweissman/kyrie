@@ -27,8 +27,7 @@ import type { Fighter } from './model';
 import { Fighting, type Combatant } from './rules/fighting';
 import type { HookKey } from './rules/catalog-schema';
 import { Perks } from './rules/perks';
-import { PerkTriggers } from './rules/perk-triggers';
-import { Shields } from './rules/shields';
+import { PerkTriggers } from './rules/perk-triggers'; import { Shields } from './rules/shields';
 
 // A blow as an ability strikes it: with which of the body's weapons (the one in hand, unsaid), what it adds to the
 // roll, and whether the one struck is denied their Dexterity against it.
@@ -320,9 +319,9 @@ export class AbilityUse {
       success: roll.success, critical: roll.critical, ...roll.evasion?.evaded ? { evaded: true } : {},
       ...roll.concealment?.missed ? { concealed: true,
         ...roll.concealment.rangedWard ? { deflected: true } : {} } : {} });
-    if (!roll.success) {
+    if (!roll.success || Shields.spares(actor, target, context)) {
       Shields.struck(actor, target, { attacker, roll }, context);
-      AbilityUse.hooks(target, 'onMissReceived', actor, context);
+      if (!roll.success) { AbilityUse.hooks(target, 'onMissReceived', actor, context); }
       AbilityUse.hooks(actor, 'onAttackResolved', target, context);
       return false;
     }

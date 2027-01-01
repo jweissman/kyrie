@@ -14,7 +14,8 @@ import { Fighting } from '../src/rules/fighting';
 import { HallRules } from '../src/survival/hall-rules';
 
 // A shield is a thing that wears out as the books have things break, by its hardness and hit points (OR-14307, DR-710):
-// in the hall, and nowhere else yet.
+// in the hall, and nowhere else yet. A suit of wood takes one blow and is gone; and Shield, the spell, is a ward of so
+// many rounds, and of no count of blows.
 type Of<T extends CombatEvent['type']> = Extract<CombatEvent, { type: T }>;
 const catalog = ItemCatalog.canon;
 const bearer = (shield = 'round_shield', hp = 5000): Creature => {
@@ -31,6 +32,11 @@ const struck = (by: string, of = bearer(), rounds = 400): { hero: Fighter; said:
   for (let n = 0; n < rounds; n++) { rules.does(other, 'melee', 'hero', n); said.push(rules.taken()); }
   return { hero, said };
 };
+const wooden = (): Creature => {
+  const of = bearer('suit_of_wood'), inventory = of.state.inventory!;
+  return { ...of, state: { ...of.state, inventory: inventory.filter(i => i.id === 'shield'
+    || catalog.get(i.definition).slot !== 'body') } };
+};
 const wears = (said: CombatEvent[][]): Of<'wear'>[] => said.flat().filter((e): e is Of<'wear'> => e.type === 'wear');
 const armour = (f: Fighter): number => Fighting.armorClass(Effects.combatant(f));
 const bare = (c: Creature): Creature => ({ ...c, state: { ...c.state,
@@ -42,7 +48,7 @@ describe('a shield in the hall', () => {
       .map(id => catalog.get(id).breaks)).toEqual([{ hardness: 5, hits: 15 }, { hardness: 9, hits: 35 }, undefined,
       { hardness: 10, hits: 35 }, { hardness: 2, hits: 15 }, undefined]);
   });
-  it('is harmed only by a blow that it turned by its own bonus, and by what of it gets past its hardness', () => {
+  it('is harmed only by a blow that it turned by its own bonus, and by what of it gets past its hardness, one at the least', () => {
     const { said } = struck('ogre_zombie'), worn = said.filter(r => r.some(e => e.type === 'wear'));
     expect(worn.length).toBeGreaterThan(0);
     for (const round of worn) {
@@ -57,10 +63,9 @@ describe('a shield in the hall', () => {
     expect(armour(hero)).toBe(armour(CombatProjection.fighter(catalog, bare(of), 'fighters')));
     expect(armour(hero)).toBe(armour(CombatProjection.fighter(catalog, of, 'fighters')) + 1);
   });
-  it('is not harmed by a rat, whose bite gets past no wood', () => {
-    const { said } = struck('rat', undefined, 1000);
-    expect(said.flat().some(e => e.type === 'attack' && !e.success)).toBe(true);
-    expect(wears(said)).toEqual([]);
+  it('loses a point to each bite that it turns, though a rat\'s gets past no wood', () => {
+    const { said } = struck('rat', undefined, 1000), worn = wears(said);
+    expect(worn.map(e => e.left)).toEqual(Array.from({ length: 15 }, (_, n) => 14 - n));
   });
 });
 
@@ -91,10 +96,48 @@ describe('a shield that was struck', () => {
       'Your round shield breaks under the blow.']);
     const kind = catalog.get('round_shield');
     expect([{}, { hits: 9 }, { hits: 0 }].map(item => WearTold.says(kind, item))).toEqual([
-      'It takes 5 off the harm of each blow it turns, and breaks after 15.',
-      'It takes 5 off the harm of each blow it turns, and breaks after 9 more, of 15.',
+      'It breaks after 15 points of harm. A blow it turns does it 5 less harm than it would do you, but never less than 1.',
+      'It breaks after 9 more, of 15 points of harm. A blow it turns does it 5 less harm than it would do you, but never less than 1.',
       'Broken: it guards nothing until it is mended.']);
     expect(WearTold.says(catalog.get('plate'))).toBeUndefined();
+  });
+});
+
+describe('a suit of wood', () => {
+  it('takes the whole of the first blow that lands, and of no other, and is gone from what its wearer has', () => {
+    const of = wooden(), { hero, said } = struck('ogre_zombie', of, 40), landed = said.filter(r =>
+      r.some(e => e.type === 'attack' && e.success));
+    expect(landed[0]!.some(e => e.type === 'spared')).toBe(true);
+    expect(landed.map(r => r.some(e => e.type === 'damage'))).toEqual(landed.map((_, n) => n > 0));
+    expect(landed.length).toBeGreaterThan(2);
+    expect(CombatProjection.creature(hero, of).state.inventory!.some(i => i.definition === 'suit_of_wood')).toBe(false);
+  });
+  it('does the same in a fight by turns, and is told as it flies apart', () => {
+    const store = new CreatureStore(catalog, [wooden(), foe('ogre_zombie')]);
+    const battle = Battle.encounter(store, [{ creatureId: 'hero', team: 'fighters' },
+      { creatureId: 'foe', team: 'goblins' }], { seed: 'wood' });
+    while (!battle.state.outcome) { battle.step(battle.chosen()); }
+    const spared = battle.events.filter(e => e.type === 'spared');
+    expect(spared).toHaveLength(1);
+    expect(CombatPresenter.format(spared[0]!, { ...battle.state, you: 'hero' }))
+      .toBe('Your suit of wood takes the blow whole, and flies apart.');
+    expect(store.get('hero').state.inventory!.some(i => i.definition === 'suit_of_wood')).toBe(false);
+  });
+});
+
+describe('Shield, the spell, in the hall', () => {
+  it('is four points of armour for ten rounds of a first level, whatever strikes its caster, and then is gone', () => {
+    const mage = CombatProjection.fighter(catalog, new Content('shields').createCreature(catalog, 'hero',
+      { raceId: 'human', classId: 'mage' }), 'fighters'), other = CombatProjection.fighter(catalog, foe('rat'), 'goblins');
+    Object.assign(mage, { hp: 5000, maxHp: 5000 });
+    const rules = new HallRules('ward', [mage, other]), was = armour(mage), is: number[] = [];
+    rules.does(mage, 'force_shield', 'hero', 0);
+    for (let n = 0; n < 12; n++) {
+      is.push(was - armour(mage));
+      for (let k = 0; k < 5; k++) { rules.does(other, 'melee', 'hero', k); }
+      rules.passes();
+    }
+    expect(is).toEqual([...Array<number>(10).fill(4), 0, 0]);
   });
 });
 

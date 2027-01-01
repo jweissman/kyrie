@@ -163,9 +163,11 @@ export type CombatEvent = (
   // to whoever goaded it onto themselves).
   | { type: 'intercept'; ward?: string; turned?: true; turn: number; actor: string; target: string }
   // A shield harmed by a blow it turned (Shields): whose (target), what it is called (detail) and which it is, how much
-  // harm got past its hardness, and the hit points it has left: at none it is broken.
+  // harm it took, one at the least, and the hit points it has left: at none it is broken.
   | { type: 'wear'; turn: number; actor: string; target: string; detail: string; item: string; amount: number;
     left: number }
+  // A thing worn that took the whole of a blow, and is gone.
+  | { type: 'spared'; turn: number; actor: string; target: string; detail: string; item: string }
   // A caster's check against a creature's spell resistance: d20 and casting level against it (see SpellResistance).
   | { type: 'resist'; turn: number; actor: string; target: string; die: number; level: number; rolled: number;
     difficulty: number; success: boolean }

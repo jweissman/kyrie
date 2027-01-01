@@ -408,6 +408,8 @@ export interface ItemKind {
   weapon?: WeaponStats; armor?: ArmorStats; hooks?: Hooks;
   // How it breaks, where a blow can break it (Breaking): an indestructible thing says nothing.
   breaks?: import('./breaking').Breaks;
+  // Worn, it takes the whole of the first blow that lands, and is gone (Shields.spares).
+  spares?: true;
   // What it burns, lit (a lantern burns lamp oil): an item kind whose use is the light it gives.
   fuel?: string;
   // Eaten, not used (bread and cheese carried from home): the company's meal, by belongings.kyr's eat_item (food).

@@ -1577,12 +1577,13 @@ Feature: Fights that cost
   Scenario: A shield is worn on the arm, turns blows by its armour class, and wears out as the books have things break
     Spec: test/shields-wear.test.ts
     In: a shield in the hall
-    Test: is harmed only by a blow that it turned by its own bonus, and by what of it gets past its hardness
+    Test: is harmed only by a blow that it turned by its own bonus, and by what of it gets past its hardness, one at the least
     Sources: OR-14307; "A 'shield' should be an actual shield you equip with specific durability, not a three-hit damage-prevention boon" |
       the owner, 1 January (asks/2027-01-01-the-hall-played-on-friday.md; DR-710)
     Calls: each can be taken back. A shield is harmed by a blow that it alone turned, which would have landed without it: the SRD harms a
       shield only by a blow aimed at it, and nobody in Kyrie has that act, while the older books have this one. What the blow does to it is
-      the SRD's: the weapon's harm less the shield's hardness, and half of it first from a thing shot or thrown. Hardness and hit points are
+      the SRD's: the weapon's harm less the shield's hardness, and half of it first from a thing shot or thrown. That it is never less than
+      one is ours and not the books' (the lead, 1 January): a durability is to be seen to go, before rats too. Hardness and hit points are
       on the kind in the catalogue (a round shield's 5 and 15; 2 and 10 more to each point of enchantment), and what is left of them on the
       thing itself. Suits of armour have theirs too, and nothing harms them, for the SRD lets nobody strike at armour on a body
     Spec: test/shields-wear.test.ts
@@ -1594,19 +1595,27 @@ Feature: Fights that cost
     Spec: test/shields-wear.test.ts
     In: a shield in a fight by turns
     Test: wears no more than it did
-    Status: closed (1 Jan, wear-0101): src/rules/shields.ts and src/rules/breaking.ts. Against the hall's own foes a rat's bite and a kobold's stone
-      never get past a round shield. The dead ogre breaks it in two blows or so that it turns, some thirty at a mage who wears bracers of
-      defence too, in the middle of forty tries. At a mage with the shield and nothing else the ogre misses only by a natural 1, so the
-      shield turns nothing and never wears
+    Spec: test/shields-wear.test.ts
+    In: a suit of wood
+    Test: takes the whole of the first blow that lands, and of no other, and is gone from what its wearer has
+    Spec: test/shields-wear.test.ts
+    In: Shield, the spell, in the hall
+    Test: is four points of armour for ten rounds of a first level, whatever strikes its caster, and then is gone
+    Status: closed (1 Jan, wear-0101): src/rules/shields.ts and src/rules/breaking.ts. A suit of wood is a thing of the catalogue, neither
+      sold nor found, and does the same in a fight by turns. Shield the spell was in the catalogue as the books have it, and nothing was
+      changed in it. Of forty shields each, on a mage with no other armour, the middle one breaks at the 300th bite of a rat or so, and the
+      285th stone of a kobold, fifteen of them turned by it. At a mage in bracers of defence too the dead ogre breaks one in some thirty
+      blows, two of them turned; at a mage with the shield alone it misses only by a natural 1, so the shield turns nothing and never wears
 
-  @OR-14315 @P3 @direction
+  @OR-14317 @P3 @direction
   Scenario: Shields wear in the fights of the main game too, and can be mended
     Wanted: A shield there wears by the same rule as in the hall, by Breaking.inFights alone | DR-710 (the lead, 1 January: "shields there
       do not wear until I say so")
     How: what would change if they did: a blow turned by a shield throws the weapon's dice once more, so every kept trace with a shield in
       it plays otherwise from that blow on; shields are lost in fights, foes' among them, and are looted harmed; a forecast of a fight is
       kept by what the shield has left. Needed before it: a smith or a spell that mends (the SRD's Mending and Craft), a price that falls
-      with the harm, the card's line on every page of things (WearTold), and no row that offers to put on a broken one
+      with the harm, the card's line on every page of things (WearTold), and no row that offers to put on a broken one.
+      Shield the spell and a shield on the arm add up here, where the SRD takes the better of the two
     Status: open (1 Jan)
     When: M22-gamma, Game
 
