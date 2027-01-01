@@ -17,8 +17,8 @@ it('says what was learnt by the act that a fight broke in on', async () => {
     }
     Observe book_read at lane when opened(lane) and not knows(party, journal)
       "We left the rope at the third stair." teaches journal.
-    Goal false.`, { horizon: ['conflict', 'inhabitants', 'probing', 'belongings'] });
-  await t.play('To the lane');
+    Goal false.`, { horizon: ['inhabitants'], unread: true });
+  await t.perform('go(t__door,t__lane)');
   expect(t.campaign.fighting).toBeFalsy();
   const since = t.campaign.history.length, read = 'Unstrap the notebook and read it';
   await t.perform('t__unstrap(party,t__lane)');

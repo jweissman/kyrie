@@ -20,8 +20,7 @@ const stair = `Place lake "Whitelake" is site.
 
 it('does not say that a rope would do for going by unseen', async () => {
   const t = await Tiny.start(stair, { party: [{ name: 'Fenn', raceId: 'human', classId: 'warrior' }],
-    horizon: ['probing', 'belongings', 'inhabitants', 'canon'] });
-  await t.play('Take');
-  await t.play('To the head of the stair');
+    horizon: ['probing', 'belongings', 'inhabitants', 'canon'], unread: true });
+  await t.through('take_item(t__coil,t__member_party_1)', 'go(t__arch,t__head)');
   expect(SkillReading.read(t.campaign).wanting.map(w => [w.name, w.or])).toEqual([['Stealth', []]]);
 });
