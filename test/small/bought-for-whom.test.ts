@@ -36,4 +36,12 @@ describe('a thing on a counter', () => {
     await t.perform(whom[1]!.command!);
     expect(t.screen.items.filter(i => i.kind === 'dagger').map(i => i.ownerName)).toEqual(['Bran']);
   });
+  // One alone is asked nothing and told nothing of whom it is for, and the price is said once, beside it.
+  it('is named alone to one who goes alone', async () => {
+    const t = await Tiny.start(shop.replace('of 2 at', 'of 1 at'), { horizon: ['belongings', 'services'] });
+    t.journey.coin(20);
+    t.look();
+    expect((await rows(t, ...open)).filter(r => r.priced).map(r => [r.label, r.priced!.coin]))
+      .toEqual([['A dagger', 2], ['A torch', 1], ['A longsword', 90]]);
+  });
 });
