@@ -1,5 +1,5 @@
 import type { Point } from '../effect-types';
-import { Ward, type Warding } from './ward';
+import { Ward, type Rung, type Warding } from './ward';
 import { type OnPane, WardShape } from './ward-shape';
 
 type On = CanvasRenderingContext2D;
@@ -27,9 +27,18 @@ export class WardPlain {
   private static risen(this: void, faces: Point, over: number, [x, up]: OnPane): Point {
     return WardShape.put([x, Math.min(up, over)], faces);
   }
+  // Put where it is as it swells toward a blow that it throws back.
+  private static swollen(this: void, put: (on: OnPane) => Point, [a, b]: Point, last: Rung | undefined,
+    on: OnPane): Point {
+    const [x, y] = put(on);
+    if (!last?.back) { return [x, y]; }
+    const [hx, hy] = put(last.at), swell = Ward.swells(last.since) * Math.exp(-((x - hx) ** 2 + (y - hy) ** 2) * 3.2);
+    return [x + (a + (x - hx) * 0.55) * swell, y + (-b + (y - hy) * 0.55) * swell];
+  }
   private static whole({ faces, clear, rises, rungs, worn }: Warding, on: On): void {
     const { is: { top, foot, thick }, edge } = WardShape, over = -foot + (top + foot + 0.1) * rises;
-    const put = WardPlain.risen.bind(undefined, faces, over), rim = edge.map(p => put(p));
+    const put = WardPlain.swollen.bind(undefined, WardPlain.risen.bind(undefined, faces, over), faces, rungs[0]);
+    const rim = edge.map(p => put(p));
     WardPlain.line(on, edge.map(([x, up]) => WardShape.put([x, Math.min(up, over)], faces, thick)));
     Object.assign(on, { lineWidth: 0.035, strokeStyle: `rgba(84, 118, 196, ${0.16 + 0.5 * clear})` });
     on.stroke();
@@ -68,15 +77,16 @@ export class WardPlain {
   // Its pieces, each from one corner of its edge to another.
   private static readonly parts = Array.from({ length: 8 }, (_, i) =>
     [0, 1].map(more => Math.round((i + more) * WardShape.edge.length / 8) % WardShape.edge.length) as [number, number]);
-  private static broken({ faces, rungs: [last] }: Warding, on: On, since: number): void {
+  private static broken({ faces, rungs: [last], inward }: Warding, on: On, since: number): void {
     const from = last?.at ?? [0, 0], left = 1 - since / Ward.lasts.breaks, heart = WardShape.put(from, faces);
     for (const [i, [a, b]] of WardPlain.parts.entries()) {
       const edge = WardShape.edge.slice(a, b > a ? b + 1 : undefined), all = [heart, ...edge.map(p =>
         WardShape.put(p, faces)), ...b > a ? [] : [WardShape.put(WardShape.edge[0]!, faces)]];
       const [x, y] = [0, 1].map(k => all.reduce((n, p) => n + p[k]!, 0) / all.length) as [number, number];
-      const out = (1 - Math.exp(-since * 5)) * 1.1, turn = (i % 3 - 1) * 2.4 * since;
+      const out = (1 - Math.exp(-since * 5)) * 1.1, in_ = inward ? out * 0.7 : 0, turn = (i % 3 - 1) * 2.4 * since;
       on.save();
-      on.translate(x + (x - heart[0]) * out, y + (y - heart[1]) * out + 0.25 * out - 2.3 * since * since);
+      on.translate(x + (x - heart[0]) * out - faces[0] * in_,
+        y + (y - heart[1]) * out + 0.25 * out + faces[1] * in_ - 2.3 * since * since);
       on.rotate(turn);
       WardPlain.line(on, all.map(p => [(p[0] - x) * 0.94, (p[1] - y) * 0.94]));
       Object.assign(on, { lineWidth: 0.03, fillStyle: `rgba(170, 200, 255, ${0.35 * left})`,

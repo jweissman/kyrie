@@ -5,6 +5,7 @@ import { Globe } from '../../effects/spells/globe';
 import { GlobePlain } from '../../effects/spells/globe-plain';
 import { Ward } from '../../effects/spells/ward';
 import { WardPlain } from '../../effects/spells/ward-plain';
+import { WardThrown } from '../../effects/spells/ward-thrown';
 import { ArenaFigure, type Look } from '../arena-figure';
 import type { ArenaLens } from '../arena-lens';
 import type { Frame, Ring, Stood, Thing } from '../arena-painter';
@@ -190,7 +191,8 @@ export class HallScene {
     const burning = { ...FireParts.nothing, under: play.scorched.pieces(view), among: on,
       lights: HallBurnt.lights(rats.all, still) };
     const shown = [jets, seen, burning, play.hexes.shown(rats.all, still),
-      ...play.globe.shown(at, still).map(g => Globe.at(g)), ...play.shield.shown(at, still).map(w => Ward.at(w))]
+      ...play.globe.shown(at, still).map(g => Globe.at(g)), ...play.shield.shown(at, still).map(w => Ward.at(w)),
+      ...play.shield.given.thrown(still).map(t => WardThrown.at(t))]
       .reduce((all, one) => FireParts.both(all, one));
     const all = play.webs.any ? FireParts.both(shown, play.webs.shown(rats.all, still, view)) : shown;
     return all.under.length || all.among.length || all.over.length || all.lights.length ? all : undefined;
@@ -205,13 +207,19 @@ export class HallScene {
       put: this.put(h.at, points), unit, tall: 1, wide: 0.5,
       draw: HallHex.plain.bind(undefined, HallHex.colour(h.ability)) }))];
   }
-  // The panes of a shield of force, for a painter without effects, each in its own place among those who stand there.
+  // The panes of a shield of force, and what they throw back, for a painter without effects, each in its own place
+  // among those who stand there.
   private shields({ points, still }: Page): Stood[] {
-    return this.play.shield.shown(this.play.walk.at, still).map(ward => {
+    const { play: { shield, walk }, lens } = this, unit = lens.scale * points;
+    return [...shield.shown(walk.at, still).map((ward): Stood => {
       const at = Ward.place(ward);
-      return { id: ward.key, at, put: this.put(at, points), unit: this.lens.scale * points, tall: 1.8, wide: 0.9,
+      return { id: ward.key, at, put: this.put(at, points), unit, tall: 1.8, wide: 0.9,
         draw: WardPlain.draw.bind(undefined, ward) };
-    });
+    }), ...shield.given.thrown(still).flatMap((one): Stood[] => {
+      const at = WardThrown.where(one)?.at;
+      return at ? [{ id: one.key, at, put: this.put(at, points), unit, tall: 1.6, wide: 1.6,
+        draw: WardThrown.plain.bind(undefined, one) }] : [];
+    })];
   }
   frame(page: Page): Frame {
     const { size, canvas, points, seconds, still, spared, lit } = page, { at } = this.play.walk;
