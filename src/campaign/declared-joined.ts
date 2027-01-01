@@ -1,16 +1,17 @@
 import { ModuleLine } from 'kyr-lang';
 import type { ArenaAbility, Module } from 'kyr-lang';
 import { FieldUse } from './field-use';
-import type { Declared } from './creature-facts';
+import type { Declared } from './creature-declared';
 
 type Entity = Module['entities'][number];
-// What a module declares that a creature's projection reads (CreatureFacts.declared), made of its lists; and, for a
+// What a module declares that a creature's projection reads (CreatureDeclared), made of its lists; and, for a
 // module joined from one already read (ModuleLine), that one's with what the join appended, read alone (OR-127: each
 // module a placement joined had read the world's every entity again; three times on a1's way to the tower, some 13 ms
 // of the act). The same as made whole: each list in the order made whole has it, each map and set with the same
-// entries, a later entry over an earlier as made whole (test/small/declared-joined, CreatureFacts.afresh the oracle).
+// entries, a later entry over an earlier as made whole (test/small/declared-joined; CreatureDeclared.afresh is the
+// oracle).
 export class DeclaredJoined {
-  // The abilities of the catalog, in its order, that are among these (Content.abilities: given by CreatureFacts, so
+  // The abilities of the catalog, in its order, that are among these (Content.abilities: given by CreatureDeclared, so
   // that this reads nothing of the content itself).
   static abilities: (ids: ReadonlySet<string>) => ArenaAbility[] = DeclaredJoined.none;
   private static none(this: void): ArenaAbility[] { return []; }

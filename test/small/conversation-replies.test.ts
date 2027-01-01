@@ -30,7 +30,7 @@ describe('consequential answers in Hessel and Gosse’s Company', () => {
       Relation pyneReady(group). Relation bannsDone(place). Relation bannsWithdrawn(place).
       ${topic(path, 'pyne_dream')}
       ${topic(path, 'pyne_warned')}
-      Goal false.`);
+      Goal false.`, { unread: true });
     expect(offered(t, 'pyne_warned')).toBe(false);
     await t.perform('t__pyne_dream');
     expect(offered(t, 'pyne_warned')).toBe(false);
@@ -72,7 +72,7 @@ describe('consequential answers in Hessel and Gosse’s Company', () => {
       Initially Assert fallowOffered(dorcas). Initially Assert knows(party, fallow_wardrobe).
       ${topic(path, 'dorcas_fallow')}
       ${topic(path, 'dorcas_truth')}
-      Goal false.`);
+      Goal false.`, { unread: true });
     expect(offered(t, 'dorcas_truth')).toBe(false);
     await t.perform('t__dorcas_fallow');
     expect(offered(t, 'dorcas_truth')).toBe(true);
