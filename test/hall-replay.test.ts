@@ -5,6 +5,7 @@ import { HallSpace } from '../src/survival/hall-space';
 import type { Place, Receipt } from '../src/survival/hall-types';
 import { ArenaGround } from '../web/arenas/arena-ground';
 import { HallPlay } from '../web/arenas/hall/hall-play';
+import { HallRats } from '../web/arenas/hall/hall-rats';
 import { HallRoom } from '../web/arenas/hall/hall-room';
 import { HallRules, type Far } from '../web/arenas/hall/hall-rules';
 import type { Said, Told, Trod } from '../web/arenas/hall/hall-told';
@@ -25,7 +26,7 @@ class Near implements Far {
     this.trod.push(...told.trod);
     this.receipts.push(...receipts);
     this.says({ receipts, you: run.standing,
-      rats: Float32Array.from(run.fight.foes.flatMap(({ fighter: { id }, at }) => [Number(id.slice(4)), ...at])) });
+      rats: Float32Array.from(run.fight.foes.flatMap(HallRats.telling)) });
   }
   private says(data: Said): void { this.onmessage!({ data } as MessageEvent<Said>); }
 }
