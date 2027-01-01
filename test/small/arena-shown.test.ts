@@ -48,10 +48,12 @@ describe('what stands loose in an arena', () => {
     view.of([0, 0, 30, 20], [300, 200]);
     const step = (x: number): Stood => ({ id: 'one', at: [5, 5], put: [x, 60.5], unit: 10, tall: 1.4, wide: 0.4,
       draw: (by, put) => { on.push([(by as unknown as { kept: boolean }).kept, ...put]); } });
-    const paint = (who: Stood[]) => plain.paint({ view, points: 1, arena: { pointed: [] }, canvas: [300, 200],
+    const arena = { pointed: [] }, paint = (who: Stood[]) => plain.paint({ view, points: 1, arena, canvas: [300, 200],
       tiles: [], over: [], rings: [], holes: [], things: who, who } as unknown as Frame);
     [drawn.length, made.length] = [0, 0];
     for (const x of [50.25, 51.5, 52.75]) { paint([step(x)]); }
+    // Once on the floor itself, as the arena is come into: the card stands over the first of such shapes.
+    expect(on.shift()).toEqual([false, 50.25, 60.5]);
     // As far past a whole point there as on the floor, and so as sharp.
     expect(on).toEqual([0.25, 0.5, 0.75].map(part => [true, 13 + part, 20.5]));
     expect([drawn.length, made.length]).toEqual([3, 0]);

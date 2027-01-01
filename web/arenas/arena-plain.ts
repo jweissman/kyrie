@@ -23,13 +23,14 @@ export class ArenaPlain implements ArenaPainter {
   // What stands tall enough to hide somebody, and what each lies within, reckoned once for an arena.
   private tall: { thing: Pointed; within: Within }[] = [];
   private arena?: Arena;
+  private fresh = false;
   drop(): void { this.canvas.width = 0; }
   private ready({ arena, view, canvas }: Frame): void {
     ArenaCanvas.sized(this.canvas, canvas);
     this.marks ??= new ArenaMarks(this.on, view);
     if (arena === this.arena) { return; }
     const loose = new Set((arena.loose ?? []).map(l => l.name));
-    this.arena = arena;
+    [this.arena, this.fresh] = [arena, true];
     this.tall = (arena.pointed ?? []).filter(p => !loose.has(p.name) && (p.high ?? (p.what === 'pier' ? 1.7 : 0)) >= 1)
       .map(thing => ({ thing, within: ArenaPicked.within(thing.outline) }));
   }
@@ -39,6 +40,7 @@ export class ArenaPlain implements ArenaPainter {
     const marks = this.marks!, unit = view.scale * points;
     const laid = things.filter((t): t is Thing => !('draw' in t));
     marks.cleared(...frame.canvas);
+    if (this.fresh) { this.first(frame.who); }
     for (const t of tiles) { this.lay(frame, t); }
     for (const hole of holes) { ArenaRatFigure.hole(on, this.put(frame, hole), unit); }
     for (const t of laid) { this.thing(frame, t, t.shade); }
@@ -53,6 +55,12 @@ export class ArenaPlain implements ArenaPainter {
     for (const t of frame.aloft ?? []) { this.thing(frame, t, t.cut); }
     if (outlined) { marks.outlined(outlined, points); }
     return false;
+  }
+  // Somebody is drawn once as a crowd is, on the canvas itself and beneath the floor, as an arena is come into: a card
+  // stands a tenth of a second over the first of such shapes, and else would as somebody walks.
+  private first([one]: Frame['who']): void {
+    this.fresh = false;
+    one?.draw(this.on, one.put, one.unit);
   }
   private put({ view, points }: Frame, at: Point): [number, number] {
     const [x, y] = view.view(at);
