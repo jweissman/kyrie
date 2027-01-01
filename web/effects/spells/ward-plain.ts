@@ -9,11 +9,11 @@ type On = CanvasRenderingContext2D;
 export class WardPlain {
   // put: where on the canvas it stands on the floor; unit: how many of its points there are to a square.
   static draw(this: void, one: Warding, on: On, put: readonly [number, number], unit: number): void {
-    const { broke, strong = 1, rises } = one;
+    const { broke, strong = 1, rises, large = 1 } = one;
     if (rises <= 0 || (broke ?? 0) > Ward.lasts.breaks) { return; }
     on.save();
     on.translate(put[0], put[1] - Ward.up(one) * unit);
-    on.scale(unit, -unit);
+    on.scale(unit * large, -unit * large);
     on.lineJoin = 'round';
     on.globalAlpha = strong;
     if (broke === undefined) { WardPlain.whole(one, on); } else { WardPlain.broken(one, on, broke); }

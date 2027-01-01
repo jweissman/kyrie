@@ -27,19 +27,20 @@ export class Globe {
   private static row({ at: [, y], far }: Globed, side: number): number { return y + side * far; }
   private static half(one: Globed, side: number): Piece {
     const { at, far, clear, rises, strong = 1, key, stains: [a, b] } = one, wide = far + 0.1;
-    const blow = (s?: Stain): Four => s ? [...s.at, s.since, 1] : [0, 0, 9, 0];
-    return { of: 'globeBody', at, row: this.row(one, side), box: [-wide, -wide, wide, far * 1.13 + 0.1], stood: [F.own(key)[0], 0, strong],
-      form: [far, side, clear, rises], turned: blow(a), self: blow(b) };
+    return { of: 'globeBody', at, row: this.row(one, side), box: [-wide, -wide, wide, far * 1.13 + 0.1],
+      stood: [F.own(key)[0], 0, strong],
+      form: [far, side, clear, rises], turned: this.blow(a), self: this.blow(b) };
   }
+  private static blow(s?: Stain): Four { return s ? [...s.at, s.since, 1] : [0, 0, 9, 0]; }
   // A pane by itself, wherever it is now.
   private static pane(one: Globed, of: PaneOf, more: Pick<Piece, 'turned' | 'self'> & { off?: Point }): Piece[] {
     const { at: [x, y], far } = one, { off: [aside, up] = [0, 0], ...rest } = more, edge = GlobeShape.edge(of);
     const all = edge.map(p => GlobeShape.put(p, far));
-    const [xs, ys] = [0, 1].map(k => all.map(p => p[k]!)) as [number[], number[]];
-    const box = [Math.min(...xs) - 0.1, Math.min(...ys) - 0.1, Math.max(...xs) + 0.1, Math.max(...ys) + 0.1] as const;
+    const box = all.reduce<[number, number, number, number]>(([l, d, r, u], [px, py]) =>
+      [Math.min(l, px - 0.1), Math.min(d, py - 0.1), Math.max(r, px + 0.1), Math.max(u, py + 0.1)], [9, 9, -9, -9]);
     return [-1, 1].filter(side => [...edge, GlobeShape.middle(of)].some(p => GlobeShape.near(p) === side > 0))
-      .map(side => ({
-      of: 'globePane', at: [x + aside, y], up, row: this.row(one, side) + 0.001, box, form: [far, side, ...of], ...rest }));
+      .map(side => ({ of: 'globePane', at: [x + aside, y], up, row: this.row(one, side) + 0.001, box,
+        form: [far, side, ...of], ...rest }));
   }
   private static stained(one: Globed, { at, colour, since }: Stain): Piece[] {
     const { lasts: { stains, pales } } = this, left = F.soft((stains - since) / pales);

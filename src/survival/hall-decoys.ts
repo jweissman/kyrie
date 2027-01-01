@@ -39,7 +39,7 @@ export class HallDecoys implements Stands {
     for (const one of this.all) {
       one.at = ground.stood([one.at[0] + one.way[0] * by, one.at[1] + one.way[1] * by], round);
     }
-    this.home.push(...this.all.filter(o => tick >= o.until && o.met === undefined).map(o => o.at));
+    for (const o of this.all) { if (tick >= o.until && o.met === undefined) { this.home.push(o.at); } }
     this.all = this.all.filter(o => tick < o.until && !(o.met !== undefined && tick >= o.met));
     if (tick < this.ready || around.foes().filter(f => HallSpace.far(f.at, at) < near).length < least) { return; }
     this.ready = tick + every * HallClock.ticks;

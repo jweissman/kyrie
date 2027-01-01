@@ -6,13 +6,12 @@ export const breaks = { into: 13, lasts: 0.85 } as const;
 
 // A shield of force (OR-14335): a bowed pane of pale light with a rim, in the shape that WardShape has. Each point of
 // the screen is a line from the eye, which meets the round that it is a piece of before it and behind it; where it
-// meets it within the outline there is shield.
-// form: which way it faces across and down the floor, how clear it is, and how much of it has risen.
-// turned: where it was struck last, how long since, and how hard, or 10 and how far it swells there toward a blow that
-// it throws back. self: how worn it is; how long since it broke, or less than nothing, and 10 more if that was inward;
-// and where it was struck before that. stood: a number of its own, how long since that other blow,
-// and how strongly it is seen. fine: how much of a square
-// three quarters of a point of the canvas are.
+// meets it within the outline there is shield. form: which way it faces across and down the floor, how clear it is,
+// and how much of it has risen. turned: where it was struck last, how long since, and how hard, or 10 and how far it
+// swells there toward a blow that it throws back. self: how worn it is; how long since it broke, or less than nothing,
+// and 10 more if that was inward; and where it was struck before that. stood: a number of its own, how long since that
+// other blow, and how strongly it is seen, halved, and a whole number more for each hundredth that it is larger than
+// it is made. fine: how much of a square three quarters of a point of the canvas are.
 export const wardBody = `precision highp float; uniform vec4 fine; varying vec2 at; varying vec4 form, turned, self, stood;
 const float HALF = ${half}, TOP = ${top}, FOOT = ${foot}, HIGH = ${high}, BOW = ${bow}, THICK = ${thick};
 const float ROUND = ${round};
@@ -80,10 +79,11 @@ vec4 face(vec3 m, float px, bool back) {
 }
 vec4 over(vec4 a, vec4 b) { return b + a * (1.0 - b.a); }
 void main() {
-  float px = fine.x; vec4 c = vec4(0.0); vec2 seen = at;
+  // How many times its size it is.
+  float big = 1.0 + floor(stood.z) * 0.01, px = fine.x / big; vec4 c = vec4(0.0); vec2 here = at / big, seen = here;
   if (turned.w > 5.0 && self.y < 0.0) {
-    vec2 heart = put(turned.xy), off = at - heart; float swell = (turned.w - 10.0) * exp(-dot(off, off) * 3.2);
-    seen = at - vec2(form.x, -form.y) * swell - off * swell * 0.55;
+    vec2 heart = put(turned.xy), off = here - heart; float swell = (turned.w - 10.0) * exp(-dot(off, off) * 3.2);
+    seen = here - vec2(form.x, -form.y) * swell - off * swell * 0.55;
   }
   if (self.y < 0.0) {
     for (int s = -1; s <= 1; s += 2) {
@@ -103,7 +103,7 @@ void main() {
       float k = float(i); vec2 own = any(k + 20.0), o = seed(k), from = put(o), out_ = from - put(turned.xy);
       vec2 fly = out_ * (2.2 + 2.0 * own.x) + vec2(own.y - 0.5, 0.5 + own.x) * 0.9 + vec2(form.x, -form.y) * (inward ? -2.6 : -0.35);
       float held = 1.0 - exp(-t * 5.0), turn = (own.x - 0.5) * 9.0 * t, a = cos(turn), b = sin(turn);
-      vec2 p = at - from - fly * held * 0.32 + vec2(0.0, 2.3 * t * t); p = vec2(p.x * a + p.y * b, p.y * a - p.x * b) + from;
+      vec2 p = here - from - fly * held * 0.32 + vec2(0.0, 2.3 * t * t); p = vec2(p.x * a + p.y * b, p.y * a - p.x * b) + from;
       if (length(p - from) > 0.5) { continue; }
       vec3 m = meets(p, BOW, near); if (abs(m.x) > 0.6) { continue; }
       vec2 cell = piece(m.xy); if (cell.x != k) { continue; }
@@ -113,7 +113,7 @@ void main() {
       c = over(c, vec4(mix(vec3(0.4, 0.58, 1.0), vec3(0.95, 0.98, 1.0), edge) * much, much * 0.75));
     }
   }
-  gl_FragColor = c * stood.z;
+  gl_FragColor = c * fract(stood.z) * 2.0;
 }`;
 
 // What glances off it: a fleck of light, or a splinter of whatever it was that struck. form: how much there is of it,

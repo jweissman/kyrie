@@ -40,12 +40,14 @@ export class HallGlobe implements Stands {
   // Where it comes to the round of it; or where it is, if they have gone toward it and it is within that already.
   private static met(from: Place, to: Place, at: Place): Place {
     let [out, in_] = [0, 1];
-    const on = (part: number): Place => [from[0] + (to[0] - from[0]) * part, from[1] + (to[1] - from[1]) * part];
     for (let i = 0; i < 12; i++) {
       const half = (out + in_) / 2;
-      if (HallSpace.far(on(half), at) > this.is.far) { out = half; } else { in_ = half; }
+      if (HallSpace.far(this.on(from, to, half), at) > this.is.far) { out = half; } else { in_ = half; }
     }
-    return on(in_);
+    return this.on(from, to, in_);
+  }
+  private static on(from: Place, to: Place, part: number): Place {
+    return [from[0] + (to[0] - from[0]) * part, from[1] + (to[1] - from[1]) * part];
   }
   ends(): void {
     const { fighter } = this.around.player;
