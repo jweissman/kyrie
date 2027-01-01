@@ -60,7 +60,7 @@ describe('an arena played in as a hall', () => {
     const rats = Array.from({ length: 10 }, (_, n) => HallCast.foe(n, [41 + n % 3, 19 + n / 3]));
     const you = HallCast.you([20, 20.5]), first = new Set<Body>();
     for (let tick = 0; tick < 8 * HallClock.ticks; tick++) {
-      crowd.comes([ogre, ...rats], you);
+      crowd.comes([ogre, ...rats], you, () => you);
       for (const rat of rats) { if (rat.at[0] < 29 && ogre.at[0] > 30) { first.add(rat); } }
     }
     expect([ogre.at[0] < 29, first.size > 3]).toEqual([true, true]);
