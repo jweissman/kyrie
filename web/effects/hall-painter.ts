@@ -21,8 +21,8 @@ interface Known { arena: Arena; fires: readonly Effect[]; mists: readonly Effect
   things: HallThings; effects: EffectPainter }
 
 // An arena drawn whole by the graphics card on one canvas (OR-14180, DR-692): its tiles; the sky's light and the
-// fires', cut by what stands; shadows, still water and mist on the floor; whoever stands there among the flames; and the
-// crown of a tree over them. Nothing is copied from canvas to canvas but the small sheet that figures are drawn on.
+// fires', cut by what stands; shadows, still water and mist on the floor; whoever stands there among the flames; and
+// the crown of a tree over them. Nothing is copied from canvas to canvas but the small one that figures are drawn on.
 export class HallPainter implements ArenaPainter {
   readonly name = 'hall';
   readonly canvas = document.createElement('canvas');
@@ -43,22 +43,25 @@ export class HallPainter implements ArenaPainter {
     if (was) { this.card.gl.deleteTexture(was); this.pictures.delete(key); }
   }
   paint(frame: Frame): boolean {
-    const { card, card: { gl } } = this, view = this.ready(frame), { seconds, arena: { box: [, top, , high] } } = frame;
+    const { card, card: { gl } } = this, view = this.ready(frame), { seconds } = frame;
     const { fires, mists, floor, pools, things, effects } = this.of(frame.arena), { sky } = HallPainter;
     gl.enable(gl.BLEND); gl.disable(gl.DEPTH_TEST);
     this.field = this.coarse(this.field, view, [0, 0, 0, 1]);
     effects.lights(EffectPlan.lights(fires, view, seconds));
     const low = this.misted(EffectPlan.cells(mists, view, seconds), frame, view);
-    const hall = { view, field: this.field.picture, sky, fires, seconds,
-      deep: (y: number) => 0.8 - 1.6 * Math.min(1, Math.max(0, (y - top) / high)) };
+    const hall = { view, field: this.field.picture, sky, fires, seconds, deep: HallPainter.deep(frame.arena) };
     card.onto(undefined, this.standing.ground);
     floor.tiles(frame.tiles, hall);
-    floor.light(hall, { deep: hall.deep, floor: HallStanding.deeps.floor });
+    floor.light(hall, HallStanding.deeps.floor);
     this.standing.draw(frame, hall, { things, pools, effects, mist: low?.picture,
       flames: EffectPlan.cells(fires, view, seconds) });
     gl.disable(gl.DEPTH_TEST);
     floor.tiles(frame.over, hall, 0.35);
     return !frame.still && (fires.length > 0 || !!low || pools.pools.all.length > 0);
+  }
+  // How far off what stands on the floor is, by how far down it: 0.8 at its head, and -0.8 at its foot.
+  private static deep({ box: [, top, , high] }: Arena): (y: number) => number {
+    return y => 0.8 - 1.6 * Math.min(1, Math.max(0, (y - top) / high));
   }
   // The canvas and every picture of the frame made ready; and how the arena is seen on it.
   private ready(frame: Frame): View {
@@ -93,7 +96,8 @@ export class HallPainter implements ArenaPainter {
       const blocks = Blocks.of(arena.pointed ?? []), fires = EffectPlaces.of(arena.fires), { card } = this;
       const shown = (key: string) => this.pictures.get(key)!;
       this.known = { arena, fires, mists: EffectPlaces.mists(arena.pointed),
-        pools: new PoolView(arena.water ?? [], blocks, fires), floor: new HallFloor(card, blocks, shown),
+        pools: new PoolView(arena.water ?? [], blocks, fires), 
+        floor: new HallFloor(card, blocks, { shown, deep: HallPainter.deep(arena) }),
         things: new HallThings(card, new LitFigure(blocks), shown),
         effects: new EffectPainter(card, new FireLight(blocks)) };
     }

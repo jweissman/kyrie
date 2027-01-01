@@ -1,5 +1,7 @@
 import type { Box, Rgb } from './effect-types';
 
+// Corners told once and kept by the card, to be drawn as often as is wanted.
+export interface Kept { buffer: WebGLBuffer; long: number }
 interface Program { made: WebGLProgram; at: Map<string, WebGLUniformLocation | null> }
 // A picture that is drawn on and then read from: the light of the floor, or mist, at a part of the canvas's size.
 export interface Target { picture: WebGLTexture; frame: WebGLFramebuffer; wide: number; tall: number }
@@ -10,25 +12,26 @@ type Shown = HTMLCanvasElement | ImageBitmap;
 export class GlCard {
   readonly gl: WebGLRenderingContext;
   private readonly programs = new Map<string, Program>();
+  private readonly told: WebGLBuffer;
   constructor(readonly canvas: HTMLCanvasElement, private readonly corners: string,
     private readonly each: readonly string[]) {
     const gl = canvas.getContext('webgl', { alpha: false, antialias: false, depth: true,
       powerPreference: 'high-performance' });
     if (!gl) { throw new Error('There is no WebGL here.'); }
     this.gl = gl;
-    gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
-    for (const i of each.keys()) {
-      gl.enableVertexAttribArray(i); gl.vertexAttribPointer(i, 4, gl.FLOAT, false, each.length * 16, i * 16);
-    }
+    this.told = gl.createBuffer()!;
+    for (const i of each.keys()) { gl.enableVertexAttribArray(i); }
+    this.from(this.told);
     gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, true);
   }
   // A card that is lost is said to be, so that somebody else may draw.
   held(): void { if (this.gl.isContextLost()) { throw new Error('The WebGL context is lost.'); } }
   static part(c: Rgb): number[] { return [...c.map(n => n / 255), 0]; }
   // Takes up a program, and hands it its values, four numbers to each or to each of a row; and its pictures.
+  // corners: how its corners are placed, where not as the card's others are.
   use(source: string, values: Readonly<Record<string, readonly number[]>>,
-    pictures: Readonly<Record<string, WebGLTexture>> = {}): void {
-    const { gl } = this, program = this.program(source);
+    pictures: Readonly<Record<string, WebGLTexture>> = {}, corners = this.corners): void {
+    const { gl } = this, program = this.program(source, corners);
     gl.useProgram(program.made);
     for (const [name, all] of Object.entries(values)) { gl.uniform4fv(this.at(program, name), all); }
     for (const [i, [name, picture]] of Object.entries(pictures).entries()) {
@@ -37,6 +40,24 @@ export class GlCard {
       gl.uniform1i(this.at(program, name), i);
     }
     gl.activeTexture(gl.TEXTURE0);
+  }
+  private from(buffer: WebGLBuffer): void {
+    const { gl, each } = this;
+    gl.bindBuffer(gl.ARRAY_BUFFER, buffer);
+    for (const i of each.keys()) { gl.vertexAttribPointer(i, 4, gl.FLOAT, false, each.length * 16, i * 16); }
+  }
+  keep(corners: readonly number[]): Kept {
+    const { gl, each, told } = this, buffer = gl.createBuffer()!;
+    gl.bindBuffer(gl.ARRAY_BUFFER, buffer);
+    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(corners), gl.STATIC_DRAW);
+    gl.bindBuffer(gl.ARRAY_BUFFER, told);
+    return { buffer, long: corners.length / (4 * each.length) };
+  }
+  again({ buffer, long }: Kept): void {
+    if (!long) { return; }
+    this.from(buffer);
+    this.gl.drawArrays(this.gl.TRIANGLES, 0, long);
+    this.from(this.told);
   }
   draw(corners: readonly number[]): void {
     const { gl, each } = this;
@@ -97,11 +118,11 @@ export class GlCard {
     if (!at.has(name)) { at.set(name, this.gl.getUniformLocation(made, name)); }
     return at.get(name)!;
   }
-  private program(source: string): Program {
-    const has = this.programs.get(source), { gl, each } = this;
+  private program(source: string, corners: string): Program {
+    const key = corners + source, has = this.programs.get(key), { gl, each } = this;
     if (has) { return has; }
     const made = gl.createProgram();
-    for (const [kind, text] of [[gl.VERTEX_SHADER, this.corners], [gl.FRAGMENT_SHADER, source]] as const) {
+    for (const [kind, text] of [[gl.VERTEX_SHADER, corners], [gl.FRAGMENT_SHADER, source]] as const) {
       const shader = gl.createShader(kind)!;
       gl.shaderSource(shader, text); gl.compileShader(shader); gl.attachShader(made, shader);
     }
@@ -112,7 +133,7 @@ export class GlCard {
       throw new Error(`The shader of the floor: ${said.join(' ')}`);
     }
     const program = { made, at: new Map() };
-    this.programs.set(source, program);
+    this.programs.set(key, program);
     return program;
   }
 }
