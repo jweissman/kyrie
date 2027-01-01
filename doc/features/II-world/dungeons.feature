@@ -2074,6 +2074,31 @@ Feature: Dungeons and sites
     Status: open (1 Jan)
     When: M22-beta, Game
 
+  @OR-14352 @P1 @requirement
+  Scenario: A life begun in Dun Rierdan is walked, and whoever is met there is spoken with at a press
+    Wanted: "starting a conversation … should just overlay the portrait and launch and only once the user presses interact" | the owner, 1 January (asks/2027-01-01-the-explorer-joined-to-kyrie.md; DR-731)
+    How: the explorer asks a life what is here and presses its rows. Acceptance: at the Salt Quay one walks up to one of its people, nothing
+      happens until interact, the portrait and the talk's own rows lie over the quay, and what was said is kept by the life; the page and the
+      explorer offer the same rows there
+    Status: open (1 Jan)
+    When: M22-beta, Game
+
+  @OR-14353 @P1 @requirement
+  Scenario: A fight met while walking in a life is fought there, by the same rules, and what is left is the life's
+    Wanted: "Combat can be resolved using the survivor/siege engine but ofc should be compatible (ideally identical/same engine evaluation)" | the owner, 1 January (asks/2027-01-01-the-explorer-joined-to-kyrie.md; DR-731)
+    How: the life's creatures go into the hall's fight and come out of it. Acceptance: hit points, spells spent, things worn, the fallen and what
+      they leave are the life's own afterward; a blow with the same draw does the same in both
+    Status: open (1 Jan)
+    When: M22-beta, Game
+
+  @OR-14354 @P2 @requirement
+  Scenario: A life begins anywhere in the explorer, which is what opens, and the storybook is a mode without the map
+    Wanted: "using the explorer as the primary instrument and flip things around" | the owner, 1 January (asks/2027-01-01-the-explorer-joined-to-kyrie.md; DR-731)
+    How: after the city can be wandered. Acceptance: every place of a life can be stood in or is passed through by its page; the default is
+      turned over in one setting, and the storybook loses nothing
+    Status: open (1 Jan)
+    When: M22-beta, Game
+
   @OR-14216 @P2 @requirement
   Scenario: A hall shows by its stones where people have gone, what has burned and what is wet
     Wanted: "try to think about other ways to give character/verisimilitude" | the owner, 31 December

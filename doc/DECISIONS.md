@@ -6726,3 +6726,34 @@ calls, which can be taken back:
 Trade-off: places will be seen before they are finished.
 
 [The ask](architecture/mission-22/beta/asks/2027-01-01-more-frantic-and-joined-up.md). Adds to: DR-719, DR-722, DR-724. Rows: OR-14349, OR-14351; also OR-14199, OR-14201.
+
+### DR-731 · One wanders in Dun Rierdan: the explorer plays a life by small calls, and is to become the first way in · 2027-01-01 · active
+The owner, 1 January: "a _simple_ integration with Kyrie, even if lightweight"; "relatively simple callbacks"; "start you in Dun Rierdan and just let
+you wander"; in time "the explorer as the primary instrument". The lead's calls, which can be taken back:
+
+- **Three calls are enough to begin with:** what is here, by its name and its place on the floor; press this row; what came of it. The explorer keeps
+  nothing of a life but where somebody stands (DR-693).
+- **A talk waits for a press.** To come near somebody shows that they can be spoken with. Interact lays their portrait over the place, with the rows
+  the game has for that talk; at its end one stands where one stood.
+- **Dun Rierdan is first.** It is written already, with its people, and what is being drawn is found in it: the bay is at the Salt Quay, the court
+  is the King's Court, the gate town lies inside the River Gate. A place not drawn yet is the storybook's page, and its way out leads on.
+- **A fight met there is fought where one stands,** in the hall's fight, by the one set of rules: the same creatures, things, hit points and spells go
+  in, and what is left of them comes out into the life.
+- **The default turns over later.** When a life can begin anywhere in it, the explorer is what opens, and the storybook is a mode without the map.
+  Until then the page stays as it is.
+
+Trade-off: for a while one goes between a place walked in and a page read, in one city.
+
+[The ask](architecture/mission-22/beta/asks/2027-01-01-the-explorer-joined-to-kyrie.md). Adds to: DR-686, DR-693, DR-730. Rows: OR-14352, OR-14353, OR-14354.
+
+### DR-732 · The fight by turns takes back what the hall has learned · 2027-01-01 · active
+The owner, 1 January: "separate your party into three big rows, not have them clustered together"; "use some of the animations we've designed to express
+effects"; "use continuous combat time properly there unless you've opted out". The lead's calls, which can be taken back:
+
+- **Each of the company has a row of their own,** large, one under another: who they are, how they fare, and when their turn comes.
+- **An effect is seen where it happens,** drawn by what draws it in the hall, from the one record of a blow. Nothing flashes, and words take no hue.
+- **Time runs by default,** and waits while whoever plays is choosing. A setting turns it off for good, and a fight by rounds is then as it was.
+
+Trade-off: three large rows leave less room for the foes, who are the picture of a fight; the rows give way first on a small screen.
+
+[The ask](architecture/mission-22/beta/asks/2027-01-01-the-explorer-joined-to-kyrie.md). Adds to: DR-225, DR-378, DR-720. Rows: OR-14355, OR-14356, OR-14357.

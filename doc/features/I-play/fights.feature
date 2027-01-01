@@ -2412,6 +2412,30 @@ Feature: Fights that cost
     Status: open (1 Jan)
     When: M22-beta, Game
 
+  @OR-14355 @P1 @requirement
+  Scenario: Each of the company has a large row of their own in a fight by turns
+    Wanted: "separate your party into three big rows, not have them clustered together" | the owner, 1 January (asks/2027-01-01-the-explorer-joined-to-kyrie.md; DR-732)
+    How: one under another, each with its portrait, how it fares and when its turn comes. Acceptance: looked at on 1280 and 390, the three are
+      told apart at a glance, and the foes are still the picture
+    Status: open (1 Jan)
+    When: M22-beta, Game
+
+  @OR-14356 @P1 @requirement
+  Scenario: A fight by turns shows its effects by what draws them in the hall
+    Wanted: "use some of the animations we've designed to express effects" | the owner, 1 January (asks/2027-01-01-the-explorer-joined-to-kyrie.md; DR-732)
+    How: from the one record of a blow. Acceptance: fire, force and a shield are seen where they happen; a turn is no longer for it; whoever asks
+      for less motion has a still
+    Status: open (1 Jan)
+    When: M22-beta, Game
+
+  @OR-14357 @P1 @requirement
+  Scenario: Time runs in a fight by turns unless whoever plays has turned it off
+    Wanted: "use continuous combat time properly there unless you've opted out" | the owner, 1 January (asks/2027-01-01-the-explorer-joined-to-kyrie.md; DR-732)
+    How: the readiness clock from the first beat. Acceptance: a quick one acts more often and is seen to; time waits while one chooses; off is
+      kept from fight to fight
+    Status: open (1 Jan)
+    When: M22-beta, Game
+
   @OR-14280 @P1
   Scenario: Two foes of a run ask for other feet than a rat does: one keeps off, and one is slow and goes to the sparks
     Spec: test/hall-foes.test.ts
