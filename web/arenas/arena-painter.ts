@@ -17,10 +17,10 @@ export interface Tile { key: string; picture: Picture; at: Box; part: number }
 // next step down is under their feet. short: how much of their shadow has room there.
 export interface Stood { id: string; at: Point; row?: number; short?: number; put: [number, number];
   unit: number; tall: number; wide: number;
-  body?: Body; pose?: Pose; pale?: number; burnt?: number;
+  body?: Body; pose?: Pose; pale?: number; seen?: number; burnt?: number;
   draw(this: void, on: CanvasRenderingContext2D, put: readonly [number, number], unit: number): void }
-// pale, burnt: how pale somebody is for a blow, and how much of them has burnt away to dust, from 0 to 1, for a painter
-// that can have it so.
+// pale, seen, burnt: how pale somebody is for a blow; how much lighter than the dusk about them, with all the shading
+// of their form; and how much of them has burnt away to dust, each from 0 to 1, for a painter that can have it so.
 // The nearest of a few drawings of somebody, for a painter that keeps them: by its key it is always the same one.
 export interface Pose { key: string;
   draw(this: void, on: CanvasRenderingContext2D, put: readonly [number, number], unit: number): void }
@@ -41,7 +41,7 @@ export interface Body { of: string; facing: number; gone: number; pace: number; 
 // can have that: its picture is then not drawn. glows: it is seen by its own light, and no darker where the place is.
 export interface Thing { key: string; picture: Picture; cut: Box; shade: Box; foot: readonly [number, number];
   unit: number; at: Point; up: number; wide: number; body?: Body & { tall: number };
-  mark?: Effect; glows?: true; pale?: number; burnt?: number }
+  mark?: Effect; glows?: true; pale?: number; seen?: number; burnt?: number }
 // A ring about a place on the floor, so wide; seen so faintly through whatever hides it, where it is seen so at all.
 // part: of one that fills as something grows ready, how much of it has, from the top of it round by the right.
 // thick: how many times as thick as another, and then so much the dimmer where it has yet to fill. row: as Stood's.

@@ -18,7 +18,6 @@ import { HallMarks } from './hall-marks';
 import { HallPale } from './hall-pale';
 import { HallPictures } from './hall-pictures';
 import type { HallPlay } from './hall-play';
-import type { Rat } from './hall-rats';
 import { HallSparks } from './hall-sparks';
 import { HallStones } from './hall-stones';
 import { HallUnder } from './hall-under';
@@ -115,16 +114,11 @@ export class HallScene {
       out.push({ key: `hall/rats/${unit}`, picture, cut: [x * one, y * one, one, one], shade: [0, 0, 1, 1],
         foot: [one / 2, one / 2], unit: unit / large * (rat.crouches ? 1.15 : 1), at, up: HallFalls.up(rat, still),
         wide: 0.5 * large,
-        body: { ...HallBeasts.rat(rat, still), tall: 0.25 * large }, burnt, pale: this.pale(rat, still, lit) });
+        body: { ...HallBeasts.rat(rat, still), tall: 0.25 * large }, burnt, pale: HallPale.struck(rat, still, lit),
+        seen: HallPale.of(rat, this.play.walk.at) });
       if (rat.held && rat.dead === undefined) { out.push(this.holds(at)); }
     }
     return out;
-  }
-  // For a blow; or else as black as fire has left them, for a painter that has that; or else by the light that there is
-  // on it.
-  private pale(rat: Rat, still: boolean, lit: boolean): number {
-    const soot = lit ? HallBurnt.sooty(rat) : 0;
-    return Math.max(HallFalls.pale(rat, still), soot > 0.05 ? 0 : HallPale.of(rat, this.play.walk.at)) || -soot;
   }
   // The other foes in view, and the threads about those that a web holds.
   private foes({ points, size: [wide, tall], still, lit }: Page): (Stood | Thing)[] {
@@ -136,7 +130,8 @@ export class HallScene {
         const at = HallFalls.at(rat, still), held = rat.held && rat.dead === undefined;
         const unit = lens.scale * points, [x, y] = this.put(at, points);
         const one = HallFoes.stood(rat, { id: `${rat.kind}-${n}`, at, put: [x, y - HallFalls.up(rat, still) * unit],
-          unit, pale: this.pale(rat, still, lit), burnt: lit ? HallFalls.burnt(rat) : 0 }, still);
+          unit, pale: HallPale.struck(rat, still, lit), seen: HallPale.of(rat, this.play.walk.at),
+          burnt: lit ? HallFalls.burnt(rat) : 0 }, still);
         return [one, ...held ? [this.holds(at, rat.kind === 'ogre' ? 2.6 : 1.3)] : [],
           ...lit && rat.dead === undefined
             ? HallBeasts.gathered(rat, at).map(g => this.glows.gold(g.at, 0.6, g.up)) : []];

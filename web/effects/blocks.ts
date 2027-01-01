@@ -51,28 +51,62 @@ export class Blocks {
     for (const [i, [px, py]] of line.entries()) { on[i ? 'lineTo' : 'moveTo'](x + px * scale, y + py * scale); }
     on.closePath();
   }
-  // How far one sees from a point, so many ways round it (from east, by south) and so far at the most.
+  // How far one sees from a point, so many ways round it (from east, by south) and so far at the most. Asked anew in
+  // every frame of each light that moves, of which there may be twenty: nothing is made for an edge, and one that is
+  // wholly too far off is passed by first.
   around([x, y]: Point, ways: number, far: number): Float32Array {
-    const out = new Float32Array(ways).fill(far);
-    const near = this.all.filter(({ box: [l, t, r, b] }) => l < x + far && r > x - far && t < y + far && b > y - far);
-    for (const { foot } of near) {
-      for (const [i, a] of foot.entries()) { Blocks.edge(out, [x, y], [a, foot[(i + 1) % foot.length]!]); }
+    const out = new Float32Array(ways).fill(far), edges = this.beside(x, y, far);
+    for (let i = 0; i < edges.length; i += 4) {
+      const ax = edges[i]! - x, ay = edges[i + 1]! - y, bx = edges[i + 2]! - x, by = edges[i + 3]! - y;
+      const off = ax > far && bx > far || ax < -far && bx < -far || ay > far && by > far || ay < -far && by < -far;
+      if (!off) { Blocks.edge(out, [ax, ay], [bx, by]); }
     }
     return out;
   }
-  // One edge of an outline: only the ways that go through it are looked along.
-  private static edge(out: Float32Array, [x, y]: Point, [a, b]: readonly [Point, Point]): void {
-    const ways = out.length, turn = 2 * Math.PI, [dx, dy] = [b[0] - a[0], b[1] - a[1]];
-    const from = Math.atan2(a[1] - y, a[0] - x), across = Math.atan2(b[1] - y, b[0] - x) - from;
-    const wide = across > Math.PI ? across - turn : across < -Math.PI ? across + turn : across;
-    const [first, last] = [Math.min(from, from + wide), Math.max(from, from + wide)].map(n => n / turn * ways);
-    for (let i = Math.ceil(first!); i <= last!; i++) {
-      const at = i / ways * turn, [cx, cy] = [Math.cos(at), Math.sin(at)], over = cx * dy - cy * dx;
-      const long = Math.abs(over) < 1e-9 ? 0 : ((a[0] - x) * dy - (a[1] - y) * dx) / over;
-      const k = (i % ways + ways) % ways;
-      if (long > 0 && long < out[k]!) { out[k] = long; }
+  // The edges that there may be so far about a place, by the large part of the floor that it is in: one that moves is
+  // in the same for a while.
+  private beside(x: number, y: number, far: number): Float64Array {
+    const wide = Blocks.part * 2, i = Math.floor(x / wide), j = Math.floor(y / wide), by = Math.ceil(far / wide);
+    const key = ((i + 4096) * 8192 + j + 4096) * 32 + Math.min(31, by), had = this.rounds.get(key);
+    if (had) { return had; }
+    if (by > 31) { return this.every; }
+    const made = Blocks.some(this.every, [(i - by) * wide, (j - by) * wide, (i + 1 + by) * wide, (j + 1 + by) * wide]);
+    this.rounds.set(key, made);
+    return made;
+  }
+  // Those any of which may be within a box, each by its two ends.
+  private static some(all: Float64Array, [l, t, r, d]: Box): Float64Array {
+    const out: number[] = [];
+    for (let i = 0; i < all.length; i += 4) {
+      const ax = all[i]!, ay = all[i + 1]!, bx = all[i + 2]!, by = all[i + 3]!;
+      if (Math.min(ax, bx) <= r && Math.max(ax, bx) >= l && Math.min(ay, by) <= d && Math.max(ay, by) >= t) {
+        out.push(ax, ay, bx, by);
+      }
+    }
+    return Float64Array.from(out);
+  }
+  private readonly rounds = new Map<number, Float64Array>();
+  // One edge of an outline, by its ends from where one looks: only the ways that go through it are looked along.
+  private static edge(out: Float32Array, [ax, ay]: Point, [bx, by]: Point): void {
+    const ways = out.length, turn = 2 * Math.PI, dx = bx - ax, dy = by - ay, round = Blocks.round(ways);
+    const from = Math.atan2(ay, ax), across = Math.atan2(by, bx) - from, long = ax * dy - ay * dx;
+    const to = from + (across > Math.PI ? across - turn : across < -Math.PI ? across + turn : across);
+    const last = Math.max(from, to) / turn * ways;
+    for (let i = Math.ceil(Math.min(from, to) / turn * ways); i <= last; i++) {
+      const k = (i % ways + ways) % ways, over = round[k * 2]! * dy - round[k * 2 + 1]! * dx;
+      const off = Math.abs(over) < 1e-9 ? 0 : long / over;
+      if (off > 0 && off < out[k]!) { out[k] = off; }
     }
   }
+  // Each of so many ways, a length of one, across and down.
+  private static round(ways: number): Float64Array {
+    if (this.ways.length !== ways * 2) {
+      this.ways = Float64Array.from({ length: ways * 2 }, (_, i) =>
+        (i % 2 ? Math.sin : Math.cos)(Math.floor(i / 2) / ways * 2 * Math.PI));
+    }
+    return this.ways;
+  }
+  private static ways = new Float64Array();
   // Whether nothing stands between two points. Asked five times of each of a hundred who walk, among outlines of
   // hundreds of edges: nothing is made for it, and an edge wholly to one side of the line is passed by first.
   clear([ax, ay]: Point, [bx, by]: Point): boolean {
@@ -94,20 +128,16 @@ export class Blocks {
   private along(left: number, top: number, right: number, under: number): Float64Array {
     const { part } = Blocks, x = Math.floor(left / part), y = Math.floor(top / part);
     const wide = Math.floor(right / part) - x, tall = Math.floor(under / part) - y;
-    if (wide > 1 || tall > 1) { return this.whole ??= this.edges([-Infinity, -Infinity, Infinity, Infinity]); }
+    if (wide > 1 || tall > 1) { return this.every; }
     const key = ((x + 4096) * 8192 + y + 4096) * 4 + wide * 2 + tall, had = this.parts.get(key);
     if (had) { return had; }
-    const made = this.edges([x * part, y * part, (x + wide + 1) * part, (y + tall + 1) * part]);
+    const made = Blocks.some(this.every, [x * part, y * part, (x + wide + 1) * part, (y + tall + 1) * part]);
     this.parts.set(key, made);
     return made;
   }
-  private whole?: Float64Array;
-  // Those any of which may be within a box, each by its two ends.
-  private edges([l, t, r, d]: Box): Float64Array {
-    return Float64Array.from(this.all.flatMap(({ foot }) => foot.flatMap(([ax, ay], i) => {
-      const [bx, by] = foot[(i + 1) % foot.length]!;
-      return Math.min(ax, bx) <= r && Math.max(ax, bx) >= l && Math.min(ay, by) <= d && Math.max(ay, by) >= t
-        ? [ax, ay, bx, by] : [];
-    })));
+  private get every(): Float64Array {
+    return this.whole ??= Float64Array.from(this.all.flatMap(({ foot }) =>
+      foot.flatMap(([ax, ay], i) => [ax, ay, ...foot[(i + 1) % foot.length]!])));
   }
+  private whole?: Float64Array;
 }

@@ -91,14 +91,14 @@ export class HallThings {
       this.quads.corner(to[0] + a * (to[2] - to[0]), to[1] + b * (to[3] - to[1]), told);
     }
   }
-  private figure({ one: { at, row = at[1], tall, unit, pale, burnt }, from, to, feet, square }: Placed,
+  private figure({ one: { at, row = at[1], tall, unit, pale, seen, burnt }, from, to, feet, square }: Placed,
     { fires, seconds, deep, light = this.light }: Hall,
     { sunk, near }: { sunk: number; near: number }): void {
     const { dim, warm } = light.lit({ at, seconds, tall }, fires), by = tall / 1.42;
     const line = sunk ? from[1] + (feet[1] / unit - sunk) * square[1] : 2;
     const { told } = this, [wide, high] = [to[2] - to[0], to[3] - to[1]];
     told.fill(0);
-    told[2] = burnt ? 1 + burnt : pale ? -pale : dim;
+    told[2] = burnt ? 1 + burnt : pale ? -pale : seen ? -1 - seen : dim;
     told[3] = line; told[4] = 0.3; told[5] = near; told[16] = at[0] * 0.3; told[17] = deep(row);
     for (const [i, { from: [fx, fy], strong, colour }] of warm.entries()) {
       const n = 6 + i * 4;

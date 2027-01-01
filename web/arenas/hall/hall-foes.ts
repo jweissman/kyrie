@@ -41,12 +41,12 @@ export class HallFoes {
   private static readonly kept = new HallKept();
   // How many times a sling goes round in a second.
   private static readonly round = 2.6;
-  static stood(rat: Rat, { id, at, put, unit, pale, burnt }: Pick<Stood,
-    'id' | 'at' | 'put' | 'unit' | 'pale' | 'burnt'>, still = false): Stood {
+  static stood(rat: Rat, { id, at, put, unit, pale, seen, burnt }: Pick<Stood,
+    'id' | 'at' | 'put' | 'unit' | 'pale' | 'seen' | 'burnt'>, still = false): Stood {
     const { tall, wide, up, down, lies } = HallFoes.room[rat.kind === 'rat' ? 'wolf' : rat.kind];
     const now = rat.dead !== undefined ? lies : rat.raised ? up : rat.smote ? down : wide;
     const near = HallPoses.nearest(rat), draws = HallFoes.by(rat.kind).bind(HallFoes, near.rat);
-    return { id, at, put, unit, tall, wide: now, pale, burnt, body: HallBeasts.body(rat, still),
+    return { id, at, put, unit, tall, wide: now, pale, seen, burnt, body: HallBeasts.body(rat, still),
       draw: HallFoes.kept.lays({ who: id, key: near.key, tall: tall * 1.6, wide: Math.max(now, 1.2), draws }),
       pose: { key: near.key, draw: draws } };
   }
