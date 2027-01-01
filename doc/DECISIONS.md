@@ -6660,3 +6660,22 @@ Trade-off: many spells will look alike for a while, and some pairs of charm and 
 
 [The ask](architecture/mission-22/beta/asks/2027-01-01-the-hall-played-on-friday.md). Changes DR-683, where a charm belonged to the slot; DR-717, where
 the rule that draws was held back; and DR-725, where no spell was to come in. Rows: OR-14336, OR-14338, OR-14339.
+
+### DR-727 · Five slots say when, a charm fills any of them or is grafted on any thing, and nothing it starts goes on for ever · 2027-01-01 · active
+The owner, 1 January: "there should be five slots: primary (frequent effect)/area (timered effect)/aura (continuous effect)/reaction (when certain
+conditions hit)/signature (deliberate)"; charms "could fit into _any_ of them, _or_ graft onto an ability/item/equipment"; "These five slots are
+orthogonal to the colors". The lead's calls, which can be taken back:
+
+- **A slot says when, and nothing else.** Reaction is the fifth, with a condition, and the Shield spell goes there.
+- **A charm is an operation on a subject.** Grafted, on the spell or thing that it is grafted on. Alone in a slot, on that slot's own: one's plain shot,
+  the ground about one, oneself, what is coming at one, all that one has going. So fork in the aura is mirror images.
+- **Copies share the force of what they copy,** every effect knows its parent, and nothing answers its own descendants.
+- **The same in a fight by turns,** where a spell is spent as the books have it. The hall alone casts again without spending.
+- **First, of the owner's catalogue:** slots and charms; then a substance that is laid, stirred, spread and set off; three crossings of effects; and
+  something given back that has an answer. The rest is named in the design and waits.
+
+Trade-off: thirty cells to be made dull or good, and some that read well will play badly.
+
+[The design](design/2027-01-01-slots-charms-and-what-they-do.md). [The
+ask](architecture/mission-22/beta/asks/2027-01-01-five-slots-and-an-algebra-of-combat.md). Adds to: DR-438, DR-710, DR-726. Changes DR-683, where there were
+four slots. Rows: OR-14338, OR-14340, OR-14341, OR-14342.

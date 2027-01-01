@@ -2351,6 +2351,31 @@ Feature: Fights that cost
     Status: open (1 Jan)
     When: M22-beta, Game
 
+  @OR-14340 @P1 @requirement
+  Scenario: Five slots say when, and each takes a spell, a thing's power or a charm alone
+    Wanted: "there should be five slots" | the owner, 1 January (asks/2027-01-01-five-slots-and-an-algebra-of-combat.md; DR-727)
+    How: primary, area, aura, reaction and signature; a charm alone works on the slot's own subject. Acceptance: fork in the aura gives mirror
+      images to whoever has it, mage or not; each of the first charms does something one can see and use in each slot; a reaction goes off on
+      its condition and at no other time; no colour is tied to a slot
+    Status: open (1 Jan)
+    When: M22-beta, Game
+
+  @OR-14341 @P2 @requirement
+  Scenario: A weak effect coats them, blows stir it, it spreads, and something sets it off
+    Wanted: "combine coating, agitation, propagation and detonation" | the owner, 1 January (asks/2027-01-01-five-slots-and-an-algebra-of-combat.md; DR-727)
+    How: one substance on a foe, counted and bounded, had from several spells. Acceptance: the four steps are seen on the foes themselves; the
+      burst goes by how much was laid; a build of it is played unlike one of plain blows, and neither is best in most runs
+    Status: open (1 Jan)
+    When: M22-beta, Game
+
+  @OR-14342 @P2 @requirement
+  Scenario: Two effects that cross make a third, by a rule over what they are made of
+    Wanted: "active effects participate in the world and interact with other effects" | the owner, 1 January (asks/2027-01-01-five-slots-and-an-algebra-of-combat.md; DR-727)
+    How: fire on web, frost through fire, a missile through the shield of force. Acceptance: each is found in play without being told and named
+      once; the rule says what is kept of owner, path, force and time, and is not in the drawing; no crossing goes on without end
+    Status: open (1 Jan)
+    When: M22-beta, Game
+
   @OR-14280 @P1
   Scenario: Two foes of a run ask for other feet than a rat does: one keeps off, and one is slow and goes to the sparks
     Spec: test/hall-foes.test.ts
