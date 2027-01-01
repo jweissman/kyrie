@@ -17,7 +17,7 @@ export class StructureWindows {
   private static readonly air = 3;
   // What a window would be behind.
   private static readonly tall: readonly StructureThing[] = ['shelf', 'hearth', 'rack', 'greatbed', 'nestboxes',
-    'breadoven', 'dryingrack', 'phials', 'scrollrack', 'printingpress', 'vestments'];
+    'breadoven', 'coldoven', 'dryingrack', 'phials', 'scrollrack', 'printingpress', 'vestments'];
   private static readonly dark: readonly StructureRoom['was'][] = ['store', 'gallery'];
   static of({ rooms, ways, fixtures, theme, breaches = [] }: Structure, floor: number): PlanWindow[] {
     const house = theme === 'manor';

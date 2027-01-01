@@ -1,3 +1,4 @@
+import type { Point } from 'kyr-cartographer';
 import type { ArenaPerson } from './arena-person';
 import type { Arena, Crystal, Errand, Held, Standing, Way, WayTo } from './arena-types';
 
@@ -11,12 +12,19 @@ export type Act = { does: 'through'; thing: string; to: WayTo } | { does: 'wakes
 export interface Use { title?: string; verb?: string; lines: readonly string[]; act?: Act }
 
 // Who asks, and what arenas there are to go to.
-interface Asking { arenas: readonly Arena[]; person: ArenaPerson }
+// stops: what stands hard against a place, by its name.
+interface Asking { arenas: readonly Arena[]; person: ArenaPerson; stops?(at: Point): string | undefined }
 
 // What is to be done with what stands in an arena, read from the arena's own record.
 export class ArenaUses {
-  static of(at: Standing, { spawns = [], crystals = [], held = {}, errands = [] }: Arena,
-    { arenas, person }: Asking): Use | undefined {
+  static of(at: Standing, { spawns = [], crystals = [], held = {}, errands = [], holes = [] }: Arena,
+    asking: Asking): Use | undefined {
+    const { arenas, person } = asking;
+    for (const { thing, at: mouth, title, says, stopped, by } of holes) {
+      const before = asking.stops?.(mouth);
+      if (thing === at.name) { return { title, lines: [before ? stopped : says] }; }
+      if (before === at.name) { return { lines: [by] }; }
+    }
     const errand = errands.find(e => e.thing === at.name);
     if (errand && (errand.within || !(errand.does === 'takes' && person.did(errand)))) { return this.errand(errand, person); }
     const crystal = crystals.find(c => c.name === at.name);

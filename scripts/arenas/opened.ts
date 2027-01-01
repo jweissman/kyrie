@@ -27,21 +27,32 @@ export class Opened {
     }
     return [...out, ...await this.lamps(floor, kind, to)];
   }
+  // What may be lit, as it is when it is; and, of one that lights no more than what is about it, how far that is.
+  private static readonly lights = [['oillamp', 'litlamp', Infinity], ['coldoven', 'breadoven', 3]] as const;
   // How far beyond its room a lamp is seen to light the walls.
   private static readonly walls = [3, 4, 3, 2] as const;
   private static async lamps(floor: FloorPlan, kind: string, to: string): Promise<Open[]> {
-    const out: Open[] = [], [west, north, east, south] = this.walls;
-    for (const { id, at: [x, y, w, h] } of floor.rooms) {
-      const errand = Errands.of(kind, 'oillamp', id);
-      if (!errand || !floor.fixtures.some(f => f.kind === 'oillamp' && f.room === id)) { continue; }
-      const lit: FloorPlan = { ...floor, fixtures: floor.fixtures.map(f =>
-        f.kind === 'oillamp' && f.room === id ? { ...f, kind: 'litlamp' } : f) };
-      const path = `/lit-${id}`, box = [x - west, y - north, w + west + east, h + north + south] as const;
-      await this.painted(lit, box, `${to}${path}`);
-      const fire = Fires.of(lit).find(f => f.kind === 'litlamp')!;
-      out.push({ key: errand.id, piece: { box, path, units: TilePart.how.units }, fire });
+    const out: Open[] = [];
+    for (const { id, at } of floor.rooms) {
+      for (const [dark, lights, far] of this.lights) {
+        const errand = Errands.of(kind, dark, id);
+        const thing = floor.fixtures.find(f => f.kind === dark && f.room === id);
+        if (!errand || !thing) { continue; }
+        const fixtures = floor.fixtures.map(f => f === thing ? { ...f, kind: lights } : f);
+        const lit: FloorPlan = { ...floor, fixtures };
+        const path = `/lit-${id}`, box = this.lighted(at, thing.at, far);
+        await this.painted(lit, box, `${to}${path}`);
+        const fire = Fires.of(lit).find(f => f.kind === lights);
+        out.push({ key: errand.id, piece: { box, path, units: TilePart.how.units }, ...fire && { fire } });
+      }
     }
     return out;
+  }
+  // So much of a room, in whole squares, as is otherwise when a thing in it is lit.
+  private static lighted([x, y, w, h]: Box, [a, b, c, d]: Box, far: number): Box {
+    const [west, north, east, south] = this.walls, { floor, ceil, max, min } = Math;
+    const [left, top] = [max(x - west, floor(a - far)), max(y - north, floor(b - far))];
+    return [left, top, min(x + w + east, ceil(a + c + far)) - left, min(y + h + south, ceil(b + d + far)) - top];
   }
   // As any way is that is gone by: into the dark, with nothing across it.
   private static unbarred({ id, room, goes, by, at, side, mouth }: PlanLeaving): PlanLeaving {

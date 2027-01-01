@@ -13,6 +13,8 @@ export class ArenaWords {
   private static readonly words: Readonly<Record<string, string>> = { pier: 'pillar', plain: 'room',
     guard: 'guardroom', work: 'workroom', books: 'library', scrollrack: 'rack of scrolls', highaltar: 'high altar',
     shrine: 'chapel', graveslab: 'grave slab', candlestand: 'candle', oillamp: 'lamp',
+    worktable: 'table', coldoven: 'bread oven', breadoven: 'bread oven', rathole: 'hole in the wall', spilt: 'torn sack',
+    kneadingboard: 'kneading board', dryingrack: 'rack of herbs', store: 'grain store',
     greatfire: 'great fire', greatthrone: 'great throne', sunthrone: 'great throne',
     greattree: 'great tree', greatbed: 'great bed',
     oldtree: 'old tree', iceform: 'ice', gem: 'crystal',

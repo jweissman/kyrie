@@ -1,5 +1,6 @@
 import { Ground } from '../ground';
 import type { FloorPlan } from '../plan-types';
+import { Scan } from '../scan';
 import type { StructureFinish } from '../structure-types';
 import type { Colour } from './brush';
 import type { Stone } from './stones';
@@ -30,10 +31,14 @@ export class Finishes {
       of.set(id, own);
       for (const s of squares) { this.on.set(s, own); }
     }
-    // A way through a wall is laid as the one of its rooms that has no boards is.
-    for (const { a, b, squares } of plan.ways) {
+    // A way through a wall is laid as the one of its rooms that has no boards is, as broad as it is.
+    for (const { a, b, squares, mouth = [] } of plan.ways) {
       const [p, q] = [of.get(a), of.get(b)], own = p?.laid === 'boards' ? q : p;
-      for (const s of squares) { if (own && !this.on.has(s)) { this.on.set(s, own); } }
+      if (!own) { continue; }
+      for (const s of squares) { this.lay(own, s, s + 1); }
+      for (const line of mouth) {
+        Scan.each(line, [plan.width, plan.height], (from, to) => { this.lay(own, from, to); });
+      }
     }
     // A round wall leans into squares that are no room's.
     for (const { id, squares } of plan.rooms) {
@@ -42,6 +47,10 @@ export class Finishes {
         for (const n of ground.round(s)) { if (!this.on.has(n)) { this.on.set(n, own!); } }
       }
     }
+  }
+  // A run of squares, where nothing is laid yet.
+  private lay(own: Finish, from: number, to: number): void {
+    for (let s = from; s < to; s++) { if (!this.on.has(s)) { this.on.set(s, own); } }
   }
   static in(plan: FloorPlan, stone: Stone): Finishes | undefined {
     return plan.rooms.some(r => r.finish) ? new Finishes(plan, stone) : undefined;
