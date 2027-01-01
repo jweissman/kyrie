@@ -7061,6 +7061,21 @@ The owner, 1 January: "a menagerie off the palace garden where we can show off a
 
 [The ask](architecture/mission-22/beta/asks/2027-01-01-a-menagerie-off-the-garden.md); [the design](design/2027-01-01-the-kings-menagerie.md). Adds to: DR-736, DR-742. Row: OR-14398.
 
+### DR-748 · Study each figure in the round and count every face · 2027-01-01 · active
+
+The owner, 1 January, asked for a female human, a review of the animals and a place to compare poses and details.
+The builder's calls, open to revision under DR-359.
+
+- The two human builds use the same bones, movements and garments. The cut of a garment follows the body.
+  Both stay under 500 triangles with head and hair, including the shoulders a cloak can hide.
+- Look at the actual mesh, its silhouette through a movement and the face and hands close up.
+  The workshop uses its own orthographic camera so joints can be inspected from any angle.
+  The arena remains the place to judge the game light, perspective and frame cost.
+- Give triangles to the outline first. An elephant has a curling trunk, for example, and pays for it
+  with a simpler cross section through the body. Its trunk moves with its head.
+
+[The ask](architecture/mission-22/beta/asks/2027-01-01-figure-studies.md). Adds to DR-697 and DR-714. Row OR-14320.
+
 ### DR-749 · Few things finished: each spell has a beginning, a crossing and an end that is seen, and is judged by what it does in play · 2027-01-01 · active
 The owner, 1 January, after playing: "in general it still feels underbaked somehow"; the flaming sphere "doesn't seem to catch enemies on fire ... or even deal damage, it just kind of disappears". The lead's calls,
 which can be taken back:

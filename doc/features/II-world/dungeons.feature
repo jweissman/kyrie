@@ -1491,7 +1491,9 @@ Feature: Dungeons and sites
       (peoples.json); which of them a creature is made as is read from its name, type, size and blows (rule.ts, kin.json), and it is
       drawn well only if it has what it is known by (test/beasts.test.ts). Of the books' 445, 172 well and 97 passably; of the game's
       own 142, 62 and 42. A page from the arenas' own list (/arenas/beasts) has all of them on one sheet, whole or in outline,
-      and turns any one about, with the creatures made as it is (test/beasts-browser.test.ts)
+      and turns any one about, with the creatures made as it is (test/beasts-browser.test.ts).
+      The workshop (bun scripts/models/build.ts) draws every model in six poses. Both human builds share their clothes,
+      grips and stance (DR-748, test/beasts.test.ts). The body count includes the shoulders (test/small/figure-mesh.test.ts)
     Status: open (1 Jan)
     When: M22-beta, Game
 

@@ -17,7 +17,8 @@ export type Arms = NonNullable<Two['holds']> | 'axe' | 'hammer';
 // One of them: what they hold; whether they are a soldier, in leather or in rings, with a shield beside all but a
 // spear; and which of them it is, by any number. What their trade says of their dress is heard before their people.
 // robe: they go in a long one.
-export interface Member extends Partial<Dress> { arms?: Arms; soldier?: boolean; n?: number; robe?: true }
+export interface Member extends Partial<Dress> { build?: 'woman' | 'man';
+  arms?: Arms; soldier?: boolean; n?: number; robe?: true }
 
 // The peoples, on the body of the figure in the round, in its clothes and its hair (DR-714): a dwarf and a giant are
 // made by its measures, and no two who stand side by side need be alike.
@@ -47,7 +48,8 @@ export class Peoples {
     return { ...like && this.of(like), ...own } as People;
   }
   private static one<T>(all: readonly T[], n: number): T { return all[n % all.length]!; }
-  static dressed(name: string, { arms, soldier = false, n = 0, parts: also = [], ...trade }: Member = {}): Dressed {
+  static dressed(name: string, { build, arms, soldier = false, n = 0,
+    parts: also = [], ...trade }: Member = {}): Dressed {
     const people: People = { ...this.of(name), ...trade }, { face, size, robe, parts, some, body, heads } = people;
     const [as, drawn, part] = this.held[arms ?? 'sling'], clad = soldier || trade.body;
     const on = { body: clad ? body ?? (n % 3 === 2 ? 'ring' : 'leather') : 'cloth', weapon: as, feet: 'boots',
@@ -55,9 +57,11 @@ export class Peoples {
     const calling = robe ? 'mage' : soldier ? 'warrior' : 'commoner';
     const { look, stance } = Callings.dressed(calling, on, this.inks(people, n));
     const worn = look.parts.filter(p => p !== drawn);
-    const more = some.filter(([, one]) => n % one === one - 1).map(([p]) => p);
+    const woman = build === 'woman' || (!build && name === 'human' && (n % 6 === 2 || n % 6 === 4));
+    const more = woman ? [] : some.filter(([, one]) => n % one === one - 1).map(([p]) => p);
     const all = [...new Set([...worn, ...parts, ...also, ...more, part])].filter(Boolean);
-    return { stance, look: { ...look, face, size, parts: all } };
+    const features = woman ? { jaw: -0.7, cheeks: 0.55, nose: -0.32, brow: 0.4, eyes: 0.2, ...face } : face;
+    return { stance, look: { ...look, face: features, size, parts: all, build: woman ? 'woman' : 'man' } };
   }
   private static vat(all: readonly DyeName[], n: number): V { return Dyes.vat(this.one(all, n), n % 5 / 4); }
   // The colours of one of them. A bald head has the shape of one with hair, in the colour of its skin.

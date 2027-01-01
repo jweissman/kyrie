@@ -3,7 +3,6 @@ import { ArenaGear } from '../../scripts/arenas/arena-gear';
 import { Bones, Bone } from '../../web/arenas/figure/bones';
 import { Callings } from '../../web/arenas/figure/callings';
 import { FigureMesh } from '../../web/arenas/figure/figure-mesh';
-import { Looks } from '../../web/arenas/figure/inks';
 import { Joints } from '../../web/arenas/figure/joints';
 import { Mesh } from '../../web/arenas/figure/mesh';
 import { Moves } from '../../web/arenas/figure/moves';
@@ -23,7 +22,9 @@ const moments = [Stances.plain, ...stances].flatMap(stance => Moves.all.flatMap(
 describe('the figure as a mesh', () => {
   test('a bare body with its head and hair has fewer than five hundred faces, about a third of them the head and hair',
     () => {
-    const all = FigureMesh.many(made, Looks.bare), head = FigureMesh.many(made, ['head', 'hair']);
+    const { look } = Callings.dressed('commoner', {});
+    expect(look.parts).toContain('trunk.under');
+    const all = FigureMesh.many(made, look.parts), head = FigureMesh.many(made, ['head', 'hair']);
     expect(all).toBeLessThan(500);
     expect(head / all).toBeWithin(0.25, 0.4);
   });

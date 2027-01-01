@@ -16,12 +16,12 @@ export interface Measures extends Winged { high: number; girth: number; deep: nu
 // deep it is before them, in parts of its shoulder; rise: how steep its neck goes up; droop: how far its head hangs
 // down from that, both by an angle; mane: how long its hair stands along its neck; brush: how thick its tail is.
 export interface Four extends Measures { kind: 'four'; long: number; hump: number; broad: number; croup: number; waist: number; rise: number; droop: number;
-  mane: number; brush: number; foot: 'paw' | 'hoof'; beak?: true; horns?: 'antlers' | 'bull' | 'ram' | 'tusks'; ears: 'up' | 'round' | 'side';
+  mane: number; brush: number; foot: 'paw' | 'hoof' | 'pad'; trunk?: number; beak?: true; horns?: 'antlers' | 'bull' | 'ram' | 'tusks'; ears: 'up' | 'round' | 'side';
   blow: Blow; colours: Colours }
 // On two legs. wide: across its shoulders; hips, belly: across those, and how far that stands out; arm, leg: how
 // long; bare: nothing but bones. holds: what it has in its right hand, or a bow in its left. wears: how it is clad.
 export interface Two extends Measures { kind: 'two'; wide: number; hips: number; belly: number; arm: number; leg: number;
-  bare?: true; holds?: 'club' | 'spear' | 'blade' | 'sling' | 'staff' | 'bow'; wears?: 'cloth' | 'coat'; shield?: true; ears: 'up' | 'side';
+  primate?: true; bare?: true; holds?: 'club' | 'spear' | 'blade' | 'sling' | 'staff' | 'bow'; wears?: 'cloth' | 'coat'; shield?: true; ears: 'up' | 'side';
   blow: Blow; colours: Colours }
 // On two legs with its back level, as a bird goes, or a great lizard that runs. long: from its vent to its breast,
 // and stoop how steep that goes up; leg: how high its hips are; beak: it has one; tails: a fan of feathers, or a

@@ -31,7 +31,8 @@ export class FourFrame {
     this.skull = up(this.nape, rise * 1.15, neck * 0.45);
     this.face = up(this.skull, rise - droop, head);
     this.wing = { root: [half - deep * 0.3, girth * 0.4, high - deep * 0.16], first: Wings.bone };
-    const root: V = [-half - deep * 0.3, 0, hips - deep * 0.14], hangs = m.foot === 'hoof' ? -1.25 : -0.8;
+    const root: V = [-half - deep * 0.21, 0, hips - deep * 0.19], hangs = m.foot === 'paw'
+      ? -Math.min(0.82, hips * 0.76 / Math.max(1, tail)) : -1.25;
     const one = up(root, Math.PI - hangs * 0.75, tail * 0.34), two = up(one, Math.PI - hangs, tail * 0.33);
     this.tail = [root, one, two, up(two, Math.PI - hangs * 0.8, tail * 0.33)];
     this.limbs = [-1, 1].flatMap(s => [this.hind(s)]).concat([-1, 1].map(s => this.fore(s)));

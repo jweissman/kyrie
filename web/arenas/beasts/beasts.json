@@ -3,8 +3,8 @@
   "beasts": {
     "wolf": {
       "kind": "four", "high": 56, "hump": 1.5, "long": 46, "girth": 18, "deep": 25, "croup": 0.97, "waist": 0.66,
-      "limb": 0.95, "neck": 17, "rise": 0.4, "droop": 0.56, "head": 25, "broad": 0.235, "snout": 0.5, "jaw": 0.45,
-      "ear": 8, "ears": "up", "horn": 0, "mane": 4, "tail": 34, "brush": 4.2, "foot": "paw", "stoop": 0,
+      "limb": 1.1, "neck": 17, "rise": 0.4, "droop": 0.56, "head": 25, "broad": 0.235, "snout": 0.5, "jaw": 0.45,
+      "ear": 7, "ears": "up", "horn": 0, "mane": 4, "tail": 34, "brush": 4.2, "foot": "paw", "stoop": 0,
       "blow": "bite",
       "colours": {
         "hide": [104, 102, 100], "under": [158, 150, 138], "bare": [38, 34, 34], "mane": [66, 64, 66],
@@ -77,7 +77,7 @@
     "cat": {
       "like": "wolf", "high": 66, "hump": 1, "long": 64, "girth": 22, "deep": 27, "croup": 0.96, "waist": 0.76,
       "limb": 1.15, "neck": 14, "rise": 0.42, "droop": 0.7, "head": 24, "broad": 0.34, "snout": 0.34, "jaw": 0.9,
-      "ear": 5, "ears": "round", "mane": 0, "tail": 56, "brush": 2.2, "blow": "claw",
+      "ear": 6, "ears": "round", "mane": 0, "tail": 56, "brush": 2.2, "blow": "claw",
       "colours": {
         "hide": [158, 128, 84], "under": [196, 178, 146], "bare": [64, 44, 38], "eye": [206, 172, 72] } },
     "ox": {
@@ -88,8 +88,8 @@
         "hide": [70, 52, 42], "under": [60, 46, 38], "bare": [40, 34, 32], "mane": [44, 34, 30] } },
     "elephant": {
       "like": "boar", "high": 200, "hump": 4, "long": 118, "girth": 84, "deep": 104, "croup": 0.94, "waist": 0.96,
-      "limb": 2.5, "neck": 22, "rise": 0.25, "droop": 1.25, "head": 92, "broad": 0.26, "snout": 0.62, "jaw": 0.4,
-      "ear": 46, "ears": "side", "horn": 40, "mane": 0, "tail": 50, "brush": 3,
+      "limb": 3.4, "neck": 22, "rise": 0.25, "droop": 0.82, "head": 70, "broad": 0.46, "snout": 0.5, "jaw": 0.4,
+      "ear": 53, "ears": "side", "trunk": 106, "foot": "pad", "horn": 54, "mane": 0, "tail": 50, "brush": 3,
       "colours": {
         "hide": [110, 106, 102], "under": [100, 96, 92], "bare": [96, 92, 90], "mane": [70, 66, 64] } },
     "goat": {
@@ -102,7 +102,7 @@
     "rat": {
       "like": "wolf", "high": 24, "hump": 2, "long": 30, "girth": 15, "deep": 18, "croup": 1.05, "waist": 0.98,
       "limb": 0.66, "neck": 6, "rise": 0.05, "droop": 0.3, "head": 18, "broad": 0.25, "snout": 0.52, "jaw": 0.25,
-      "ear": 5, "ears": "round", "mane": 0, "tail": 42, "brush": 1.2,
+      "ear": 6, "ears": "round", "mane": 0, "tail": 42, "brush": 1.2,
       "colours": {
         "hide": [92, 78, 66], "under": [128, 112, 96], "bare": [150, 108, 98], "mane": [150, 108, 98],
         "eye": [18, 12, 12] } },
@@ -125,6 +125,7 @@
       "colours": {
         "hide": [92, 96, 70], "under": [136, 132, 100], "bare": [70, 72, 54], "eye": [190, 158, 60] } },
     "monkey": {
+      "primate": true,
       "like": "goblin", "high": 58, "girth": 16, "deep": 14, "wide": 19, "hips": 14, "belly": 1, "arm": 32,
       "leg": 25, "limb": 0.66, "neck": 4, "head": 17, "snout": 0.2, "jaw": 0.5, "ear": 4, "tail": 52, "stoop": 0.62,
       "holds": null, "wears": null, "shield": null, "blow": "claw",
@@ -139,6 +140,7 @@
     "archer": {
       "like": "goblin", "holds": "bow", "shield": null },
     "ape": {
+      "primate": true, "jaw": 0.8,
       "like": "ogre", "high": 118, "girth": 48, "deep": 38, "wide": 58, "hips": 34, "belly": 3, "arm": 72,
       "leg": 42, "limb": 1.9, "neck": 5, "head": 26, "snout": 0.24, "ear": 0, "stoop": 0.62, "holds": null,
       "wears": null,

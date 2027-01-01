@@ -1,6 +1,6 @@
 import { Bare } from './bare';
 import { Bone } from './bones';
-import { Ink, Trait } from './inks';
+import { Ink, Looks, Trait } from './inks';
 import type { Joints } from './joints';
 import type { Corner, Mesh } from './mesh';
 import { Space, type V } from './space';
@@ -34,20 +34,22 @@ export class HeadMesh {
     'chin1 jaw throat', 'ear1 nape jaw', 'ear0 behind ear1', 'ear1 behind nape'] };
   private static readonly eyes: Half = { corners: HeadMesh.face.corners, faces: ['in over under', 'over out under'] };
   // What the eye looks with, a hair before the white of it.
-  private static readonly irises: Half = { corners: { over: [2.7, 8.95, 1.85], out: [4.2, 8.55, 1.75],
-    under: [3.45, 8.65, 0.15] }, faces: ['over out under'] };
+  private static readonly irises: Half = { corners: { over: [3.0, 8.85, 1.93], rim: [3.95, 8.6, 1.78],
+    out: [4.1, 8.28, 0.83],
+    under: [3.4, 8.55, 0.35], in: [2.6, 8.76, 0.87] }, faces: ['in over under', 'over rim under', 'rim out under'] };
+  private static readonly brows: Half = { corners: { brow0: [1.25, 9.94, 3.04], brow1: [3.55, 9.55, 4.12],
+    brow2: [6.2, 7.02, 2.85] }, faces: ['brow0 brow1 brow2'] };
   private static readonly lips: Half = { corners: HeadMesh.face.corners, faces: ['lip0 corner lip1'] };
   private static readonly ears: Half = { corners: { root: [7.9, 0.9, 1.5], ear: [8.7, 0, 2.5], back: [9.2, -1.6, 1.4],
-    low: [8.8, -1.1, -1.2], lobe: [7.7, 0.6, -2.6] }, faces: ['root ear back', 'root back low', 'root low lobe'] };
+    lobe: [7.7, 0.6, -2.6] }, faces: ['root ear back', 'root back lobe'] };
   // Short hair: the crown, and round it from the brow to the nape.
   private static readonly hair: Half = { corners: {
-    top: [0, -1, 13.5], t0: [0, 3.2, 12.9], t1: [3.5, 1.2, 12.7], t2: [3.7, -3.8, 12.3], a0: [0, 6.4, 11.4],
+    top: [0, -1, 12.35], a0: [0, 6.4, 11.4],
       a1: [4.9, 3.9, 11.1], a2: [6.3, -1.6, 10.7], a3: [4.4, -6.7, 10], a4: [0, -8.6, 9.8],
     b0: [0, 8.6, 8], b1: [5.5, 6.4, 7.2], b2: [8.1, 2.6, 4.5], b3: [9, -3.8, 4], b4: [5.8, -9.2, 3.2],
       b5: [0, -10.8, 3],
     c2: [8, 1.3, 1], c3: [8, -3.6, -2.2], c4: [5.2, -7.6, -5.8], c5: [0, -8.9, -6.2] },
-  faces: ['top t0 t1', 'top t1 t2', 'top t2 a3', 't0 a0 a1', 't0 a1 t1', 't1 a1 a2', 't1 a2 t2',
-    't2 a2 a3', 'top a3 a4', 'a0 b0 b1', 'a0 b1 a1', 'a1 b1 b2', 'a1 b2 a2', 'a2 b2 b3', 'a2 b3 a3', 'a3 b3 b4',
+  faces: ['top a0 a1', 'top a1 a2', 'top a2 a3', 'top a3 a4', 'a0 b0 b1', 'a0 b1 a1', 'a1 b1 b2', 'a1 b2 a2', 'a2 b2 b3', 'a2 b3 a3', 'a3 b3 b4',
     'a3 b4 a4', 'a4 b4 b5', 'b2 c2 c3', 'b2 c3 b3', 'b3 c3 c4', 'b3 c4 b4', 'b4 c4 c5', 'b4 c5 b5'] };
   // What is darker for lying in or under something.
   private static readonly shade: Readonly<Record<string, number>> = { in: 0.72, over: 0.7, under: 0.86, throat: 0.6,
@@ -73,6 +75,7 @@ export class HeadMesh {
     by.part('head', () => {
       this.neck();
       this.half(face, Ink.skin); this.half(eyes, Ink.white); this.half(irises, Ink.eye); this.half(lips, Ink.lip);
+      by.apart(); this.half(HeadMesh.brows, Ink.hair);
       by.apart(); this.half(ears, Ink.skin);
     });
     by.part('hair', () => { this.half(hair, Ink.hair); }, true);
@@ -86,8 +89,15 @@ export class HeadMesh {
       bones: [Bone.neck, Bone.head, 0.7],
         dark: 0.62 }, 8));
   }
+  // A swept fringe, fuller at the temples and cut just below the jaw.
+  private static readonly bob: Readonly<Record<string, V>> = {
+    b0: [0.5, -1.8, -0.5], b1: [0.9, 0.4, -1.6], b2: [1, 1.1, -0.7], b3: [-0.8, 1.3, 0],
+    c2: [1.8, 1.2, -9.6], c3: [-1.1, 1.6, -8.5], c4: [-2.1, 1.2, -5.3], c5: [-2, 0, -6],
+  };
   private traits(name: string, ink: number, side: number): Corner['traits'] {
-    const { face: { r, f, u } } = this.j, own = ink === Ink.hair ? undefined : HeadMesh.traits[name];
+    const { face: { r, f, u } } = this.j, bob = HeadMesh.bob[name];
+    if (ink === Ink.hair && bob) { return [[Looks.build, [bob[0], bob[1] * side, bob[2]]]]; }
+    const own = HeadMesh.traits[name];
     return own?.map(([n, [right, before, up]]) => [n, Space.plus(Space.plus(Space.plus([0, 0, 0], r, right * side), f,
       before), u, up)]);
   }
