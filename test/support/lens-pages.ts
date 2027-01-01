@@ -44,6 +44,16 @@ export class LensPages {
       throw new Error(`No way to ${place} in the places lens: ${await LensPages.said(page)}`);
     }
     await click(row);
+    // One that asks again before it is gone (into a band that could fell whoever plays) is chosen again, as a player
+    // who has read what it risks, and as MonoDriver.pick does: pressed once, it had left three walks standing before
+    // the nest they said they were in.
+    if (await LensPages.armed(page, place) && await LensPages.seek(page, row)) { await click(row); }
+  }
+  private static armed(page: Page, place: string): Promise<boolean> {
+    return page.evaluate(ways => {
+      const { armed } = (window as unknown as { kyrieMono: { inspect(): { armed?: string } } }).kyrieMono.inspect();
+      return !!armed && ways.some(way => armed.startsWith(way));
+    }, [`travel:${place}`, `exit:${place}`]);
   }
   // Out of every focus of the lens on show, to its first level.
   static async top(page: Page): Promise<void> {
