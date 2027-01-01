@@ -35,7 +35,9 @@ export class HallBeasts {
     const { raised, smote, bites } = rat, { blow: { back, home } } = BeastPlayed, { up } = HallBeasts;
     // An adept has its staff up while a spell gathers at the head of it, and brings it down to let that go.
     const casts = rat.kind === 'adept' ? HallBeasts.draws(rat) : undefined;
-    if (casts !== undefined) { return casts < 1 ? back * Math.max(0.01, Math.min(1, casts * 3)) : back + (1 - back) * (casts - 1); }
+    if (casts !== undefined) { 
+      return casts < 1 ? back * Math.max(0.01, Math.min(1, casts * 3)) : back + (1 - back) * (casts - 1);
+    }
     const since = raised ? raised.since / raised.up : bites === undefined ? undefined : bites / HallRats.bites;
     if (since !== undefined) {
       return since < up.back ? back * Math.max(0.01, since / up.back)

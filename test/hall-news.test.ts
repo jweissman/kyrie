@@ -22,7 +22,7 @@ describe('what a run has to show', () => {
       for (const { kind } of HallBands.come(tick, () => 0)) { if (!first.has(kind)) { first.set(kind, tick / 30); } }
     }
     expect([...first.keys()]).toEqual(['slinger', 'ogre', 'trapper', 'goblin', 'archer', 'wolf',
-      'zombie', 'gnoll']);
+      'zombie', 'adept', 'gnoll']);
     const at = [...first.values()];
     expect(at.slice(1).every((s, i) => s - at[i]! <= 60)).toBe(true);
     expect(HallBands.come(75 * HallClock.ticks, kind => kind === 'goblin' ? 12 : 99)).toEqual([]);

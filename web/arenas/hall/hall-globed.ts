@@ -9,7 +9,8 @@ type Globes = Extract<Receipt, { kind: 'globes' }>;
 type Dies = Extract<Receipt, { kind: 'dies' }>;
 // A globe as it is seen: how far about them; for how many milliseconds it has yet to stand; how long it has; how clear
 // it is, from 0 to 1; what has died on it, the last first; and how long since it broke.
-interface Stood { key: string; far: number; left: number; since: number; clear: number; stains: Stain[]; broke?: number }
+interface Stood { key: string; far: number; left: number; since: number; clear: number; stains: Stain[];
+  broke?: number }
 
 // The Globe of Invulnerability about whoever plays (DR-735, OR-14363), as it is seen: set row by row from the floor up,
 // then hardly there; clear again as a spell dies on it, which leaves its colour in that pane; and at its end it falls
@@ -30,7 +31,8 @@ export class HallGlobed {
   dies({ at, ability }: Dies, you: Point): void {
     const one = this.all.at(-1);
     if (!one || one.broke !== undefined) { return; }
-    const high = 0.42 + 0.3 * (++this.many * 0.618 % 1), on: OnGlobe = [Math.atan2(at[1] - you[1], at[0] - you[0]), high];
+    const high = 0.42 + 0.3 * (++this.many * 0.618 % 1);
+      const on: OnGlobe = [Math.atan2(at[1] - you[1], at[0] - you[0]), high];
     one.stains = [{ key: `stain/${this.many}`, at: on, colour: HallHex.colour(ability), since: 0 }, ...one.stains]
       .slice(0, HallGlobed.is.most);
     one.clear = 1;

@@ -1663,6 +1663,7 @@
     "test/small/missile.test.ts": 7,
     "test/small/spell-programs.test.ts": 20,
     "test/small/arena-marks.test.ts": 2,
-    "test/small/shield.test.ts": 29
+    "test/small/shield.test.ts": 29,
+    "test/small/globe.test.ts": 30
   }
 }

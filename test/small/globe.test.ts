@@ -24,7 +24,8 @@ describe('a globe of invulnerability', () => {
     const at = [0.1, 3, Globe.lasts.stains + 0.1].map(since => Ball.panes(Ball.of({ stains: [Ball.stain(since)] })));
     expect(at).toEqual([1, 1, 0]);
     const [stained] = Globe.at(Ball.of({ stains: [Ball.stain(3)] })).among.filter(p => p.of === 'globePane');
-    expect([stained!.form.slice(2), stained!.turned!.slice(0, 3)]).toEqual([[...GlobeShape.of([1, 0.5])], [1, 0.4, 0.1]]);
+    expect(stained!.form.slice(2)).toEqual([...GlobeShape.of([1, 0.5])]);
+    expect(stained!.turned!.slice(0, 3)).toEqual([1, 0.4, 0.1]);
   });
   test('breaks into its panes, those with a colour keeping it, and is then gone', () => {
     const stains = [Ball.stain(3)], all = Globe.at(Ball.of({ stains, broke: 0.1 })).among;

@@ -9,7 +9,8 @@ type On = CanvasRenderingContext2D;
 export class GlobePlain {
   // side: 1 for the one toward the eye. put: where on the canvas its middle is on the floor; unit: how many of its
   // points there are to a square.
-  static draw(this: void, one: Globed, side: number, on: On, put: readonly [number, number], unit: number): void {
+  static draw(this: void, [one, side]: readonly [Globed, number], on: On,
+    put: readonly [number, number], unit: number): void {
     const { rises, clear, strong = 1, broke = 0, stains } = one, { lasts } = Globe;
     const left = strong * (1 - F.soft(broke / lasts.breaks));
     if (rises <= 0 || left <= 0) { return; }
@@ -25,7 +26,8 @@ export class GlobePlain {
       GlobePlain.pane(on, of, one.far);
       const stain = stains.find(s => s.since < lasts.stains && GlobeShape.of(s.at).join() === of.join());
       if (!stain) { continue; }
-      const [r, g, b] = stain.colour.map(x => Math.round(x * 255)), much = F.soft((lasts.stains - stain.since) / lasts.pales);
+      const [r, g, b] = stain.colour.map(x => Math.round(x * 255));
+      const much = F.soft((lasts.stains - stain.since) / lasts.pales);
       on.save();
       on.fillStyle = `rgba(${r}, ${g}, ${b}, ${much * (0.5 + 0.35 * Math.exp(-stain.since * 2))})`;
       on.fill();

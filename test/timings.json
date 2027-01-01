@@ -3287,6 +3287,7 @@
     "test/gate-town.test.ts": 2800,
     "test/places-of-solids.test.ts": 2600,
     "test/hall-joined-browser.test.ts": 340,
-    "test/hall-fork.test.ts": 1500
+    "test/hall-fork.test.ts": 1500,
+    "test/hall-globe.test.ts": 900
   }
 }
