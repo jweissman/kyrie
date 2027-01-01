@@ -3258,6 +3258,7 @@
     "test/mill-parted.test.ts": 3488,
     "test/light-held.test.ts": 1100,
     "test/mill-noon.test.ts": 11460,
-    "test/hall-foes.test.ts": 900
+    "test/hall-foes.test.ts": 900,
+    "test/hall-pack.test.ts": 1700
   }
 }
