@@ -89,9 +89,10 @@ export class FightMoves {
     }
     // The fight's pace (FightPace.of): the fight fought on, a row beside the blow that says what stops it; one turn left
     // to its fighter's tactics, quieter. And a rehearsal's own.
+    // What a row of its comes to is said on it (a fight that goes on by itself, asking of a danger: OR-14114).
     const pace = app.menu.sections.some(s => ['pace', 'clock'].includes(s.id) && s.choices.includes(c));
     if (pace || RehearsalRows.move(c.command) !== undefined) {
-      const quiet = pace && c.command !== 'fight:through';
+      const quiet = pace && c.command !== 'fight:through' && !c.stakeBrief;
       return <ChoiceRow.Act choice={c} draw={Act.draw(app)} className={`move${quiet ? ' quiet-row' : ''}`}
         label={Typography.curl(quiet ? Words.shown(c.label) : c.label)} {...c.note && !quiet ? { aside: Typography.curl(c.note), brief: c.stakeBrief } : {}}
         {...c.id === 'fight:auto' ? { extra: <kbd className="row-key">T</kbd> } : {}} />;

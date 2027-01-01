@@ -60,7 +60,7 @@ it opens in.
 **All ten have this in common:**
 
 1. All ten are won by taking the lit row from first to last. Nobody who did that fell, fled, or lost more than 2 health.
-2. Nothing that the player chose mattered: on none of 75 turns did another act change how the fight ended.
+2. Nothing that the player chose mattered: on none of 77 turns did another act change how the fight ended.
 3. Pressing more bought nothing. The careful player pressed most, 67 times to 35, and lost most, 12 health to 4.
 4. The blow that decides is mostly a friend's or a foe's, and it is read in a block of lines, after all of it is over.
 5. The wait is the reading: 115 seconds of the page's for 40 fights played, and some 44 minutes of words.
@@ -108,7 +108,7 @@ reads them all, so the minutes are the most it could take.
 | Expected | Found | |
 |---|---|---|
 | most fights come out alike | nine of ten | held |
-| most turns are idle | 75 of 75 | held |
+| most turns are idle | 77 of 77 | held |
 | no act but the first press is needed to win | the quick player won all ten | held |
 | most blows are words alone, several at once | 58 numbers drawn for 162 blows; 106 of the 162 came in one press with others | held |
 | the wait is reading | still 44 seconds, of 115 shown; words for 44 minutes at the most | held |
@@ -133,6 +133,37 @@ No more choices: these fights have too many already that come to nothing. The fi
 would show one blow at a time, slow at a moment such as the six above, and stop only where somebody could fall. What
 it asks there should be about that one danger. A fight with no such moment should be over as soon as the yrthak's was,
 but seen.
+
+### A first cut of it
+
+`lookbook/fight-goes-on.html`, of the bats and the centipede: the game's own fight page, played from a record that
+`scripts/fight-goes-on.ts` writes with the game's own rules, tactics and dice. It is in no game (DR-234).
+
+- It tells a turn at a time, each for the 0.9 seconds that active time already waits (DR-378). A turn in which somebody
+  falls, or one of the company is struck hard, has twice as long. "Hold" stops it, and "Go on" lets it go.
+- It stops on a turn of the player's when one of the company could fall before the next, and only if the acts of the
+  hand differ in how often that one falls. Each act is tried over 48 throws of the dice from that moment. At most three
+  answers are offered, a tenth or more apart, and each says its chance.
+- In this throw it stops twice, both times for Giles, who has 3 health left. At the second, standing between him and
+  the bats saves him in all 48; ensnaring a bat loses him in one of three. Played on, he falls after some of the
+  answers and not after others.
+
+**The reading above had asked another question.** It asks whether the fight is won, and on that all 77 turns are idle.
+Whether a friend falls is changed by what the player does, on a few turns. The bats were also read at first without
+their centipede, which is why there were 75 turns; with it, the reading is the same.
+
+**How seldom it would stop.** Of 30 throws of the four bats alone, two stopped. Of the first two throws with the
+centipede, one did. The throw on the page was chosen because its answers end differently, and is not a usual one.
+
+**What would show it to be worse than today's fight**, written before anyone is measured on it:
+
+- a reader cannot say afterwards who struck Giles down, or holds the fight more than once to keep up;
+- the two questions, one straight after the other, are felt as one asked twice;
+- the chance beside each answer is the whole of the choice, so that the lowest is pressed without a thought of Giles;
+- a fight that never stops is felt as something that happened to somebody else.
+
+**Left:** the rat, as the fight that never stops; the presses, seconds and words of both against the ten above; the
+bears or the render, where a strong foe asks more. Nothing of it is in play.
 
 ### Seen beside
 

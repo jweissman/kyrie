@@ -47,7 +47,7 @@ export class TrialReader extends ReaderApp {
   }
   // The fight as it now stands: what came since the frame before is played blow by blow (FightPlay), another showing
   // is a fight of its own, and one shown to its end is shown there at once. The keys rest where they were.
-  private stand(frame: Frame) {
+  protected stand(frame: Frame) {
     const { combat } = frame;
     if (!combat) { return; }
     this.setState(({ frame: before, fight, cursor }) => {

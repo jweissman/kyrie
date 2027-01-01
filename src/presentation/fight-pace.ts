@@ -5,6 +5,8 @@ import { FightThreshold } from './fight-threshold';
 
 export class FightPace {
   static readonly hold = 'hold_time';
+  // How long a ready combatant waits for an order before it acts by its own tactics, in active time (ms; DR-378).
+  static readonly wait = 900;
   static interrupt(rows: Choice[]): Section[] {
     const cast = rows.find(r => r.id === 'ability:celerity')!, pass = rows.find(r => r.id === 'ability:wait')!;
     return [{ id: 'answer', title: 'Before the blow lands', tone: 'spell', glyph: '✦', choices: [

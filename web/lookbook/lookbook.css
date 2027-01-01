@@ -361,3 +361,8 @@ html[data-embers] .title-page[data-mode="title"] .motes { mask-image: none; }
 @media (max-width: 699px), (orientation: portrait) { .lb-hall { inset: 0 0 45dvh; }
   [data-specimen="classical-hall"] .world-page.scale-scene .world-body > .surface { bottom: 45dvh; } }
 @media (max-width: 960px) and (max-height: 480px) and (orientation: landscape) { .lb-hall { inset: 0 26rem 0 0; } }
+
+/* ---- A fight that goes on by itself, a trial (OR-14114): the danger it stops at is told over the rows, whole. No row
+   of this page has more to say than stands on it, so the room kept under the rows for that is the danger's. */
+#fight-goes-on .zx-text { flex: none; }
+#fight-goes-on .zx-said { display: none; }

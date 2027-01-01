@@ -244,6 +244,7 @@ describe('the classical look, a trial', () => {
     }
     expect(drawn('hall')).toContain('<div aria-hidden="true"><div class="lb-hall lb-foes">');
     expect(LookbookSite.page(LookbookSite.facts())).toContain('href="lookbook/classical.html"');
+    expect(LookbookSite.page(LookbookSite.facts())).toContain('href="lookbook/fight-goes-on.html"');
   });
   it('goes round its lines by the arrows, and keeps a finger\'s height but by a mouse; the game has no switch for it', () => {
     expect([ClassicalPage.next(0, -1, 4), ClassicalPage.next(3, 1, 4), ClassicalPage.next(1, 1, 4)]).toEqual([3, 0, 2]);

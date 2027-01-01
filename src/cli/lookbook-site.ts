@@ -136,6 +136,8 @@ export class LookbookSite {
     await writeFile(join(out, 'classical.html'), LookbookSite.classical());
     await writeFile(join(out, 'classical-page.html'), LookbookSite.document('<div id="classical"></div>',
       { title: 'A classical page', base: '../', script: '<script src="lookbook/lookbook.js"></script>' }));
+    await writeFile(join(out, 'fight-goes-on.html'), LookbookSite.document('<div id="fight-goes-on"></div>',
+      { title: 'A fight that goes on', base: '../', script: '<script src="lookbook/lookbook.js"></script>' }));
     await writeFile(join(out, 'company.html'), LookbookSite.company());
     await writeFile(join(out, 'template.html'), LookbookSite.template());
     await writeFile(join(out, 'rows.html'), LookbookSite.rows());

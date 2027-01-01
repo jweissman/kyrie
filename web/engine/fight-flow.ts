@@ -5,7 +5,7 @@ import { SparedUses } from '../../src/spared-uses';
 
 // How long the reader may watch a ready combatant before releasing its order. No rule reads elapsed wall time.
 export class FightFlow {
-  constructor(private readonly delay = 900) {}
+  constructor(private readonly delay = FightPace.wait) {}
   private timer?: ReturnType<typeof setTimeout>;
   get running(): boolean { return this.timer !== undefined; }
   next(battle: Battle, move: Command | undefined, resume: (c: Command) => void): boolean {

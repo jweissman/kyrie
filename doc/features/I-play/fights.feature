@@ -2081,7 +2081,10 @@ Feature: Fights that cost
     How: ten fights as four kinds of player meet them, on the page: presses, seconds in which nothing happened, choices that
       differed in what came of them, and what was seen of each blow. One page of findings with pictures; then one fight that
       goes on unless it is held, for the owner to play beside today's. Before OR-10930 and OR-8489, which it orders
-    Status: open (31 Dec)
+    Status: open (31 Dec). Done (1 Jan): the ten watched and the page of findings (doc/design/2027-01-01-ten-fights-watched.md),
+      and a first cut of the one that goes on, of four bats and a centipede, on a page of the lookbook
+      (web/lookbook/fight-goes-on-page.tsx). Left: a fight that never stops, the rat; both measured against the ten; and the
+      owner's judgment of it, before anything of it is in play
     When: M22-beta, Game
 
   @OR-14115 @P3 @direction
