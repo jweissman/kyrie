@@ -209,7 +209,9 @@ export class Scrolled {
   }
   // Opened at the start of a paragraph: the tail of an older one, cut at the column's head ("nothing down here gives
   // it.", over what came of a fight), is let go, and the column stands so much less tall (--told-fit, which place.css
-  // holds it to), what is at its foot where it was. Not where that would leave nothing whole.
+  // holds it to), what is at its foot where it was: scrolled by as much as its height lost in whole pixels, for the
+  // part of one left over had stood its last line a pixel and a half under its foot (OR-14390). Not where that would
+  // leave nothing whole.
   private static readonly fitted = '--told-fit';
   private static fit(el: HTMLElement) {
     if (el.scrollTop < 1) { return; }
@@ -220,7 +222,7 @@ export class Scrolled {
     if (!next || over < 1 || tall < Scrolled.signed(el) + next.height / zoom) { return; }
     const own = getComputedStyle(el), edges = own.boxSizing === 'border-box' ? el.offsetHeight - el.clientHeight : 0;
     Scrolled.write(el, Scrolled.fitted, Math.floor(tall + edges));
-    el.scrollTop += over;
+    el.scrollTop += Math.ceil(over);
   }
   // How tall the column must stand to show the last paragraph told whole, written on it (--newest) and returned.
   static newest(el: HTMLElement): number {
