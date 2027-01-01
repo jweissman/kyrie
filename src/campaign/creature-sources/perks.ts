@@ -9,6 +9,7 @@ import type { Change } from 'kyr-lang';
 export class PerksTaken implements BandSource {
   readonly writes = ['perkOpen', 'holdsPerk'];
   readonly revised = ['holdsPerk'];
+  readonly world = ['stationOf'];
   readonly creature = ['advances', 'traits', 'role', 'gold', 'hp', 'level', 'strength', 'dexterity', 'intelligence',
     'wisdom', 'backgroundId', 'professionId', 'skills', 'classId', 'charisma', 'persona', 'constitution',
     'abilities', 'learnedAbilities', 'terrain', 'maxSlots'];

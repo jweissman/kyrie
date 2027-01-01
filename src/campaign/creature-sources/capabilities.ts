@@ -12,7 +12,7 @@ export class Capabilities implements BandSource {
   readonly creature = ['inventory', 'conditions', 'hp', 'level', 'classId', 'raceId', 'backgroundId', 'traits',
     'qualities', 'training', 'specialistId', 'role', 'abilities', 'learnedAbilities', 'professionId', 'skills',
     'wisdom'];
-  readonly world = ['granted'];
+  readonly world = ['granted', 'renounced'];
   // Its skills, and who of it brings each: what it carries and is, on the ground it stands on.
   of({ actor, members, scope, ground }: Band): Change[] {
     const changes: Change[] = [], { has, capabilities, references, catalog } = scope;
