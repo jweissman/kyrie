@@ -2,8 +2,9 @@ import type { Box, Point } from './effect-types';
 import { Spans } from './spans';
 
 // Something that stands: its foot upon the floor, going round; how high it is; and its outline as it is drawn, foot and
-// top together. All in squares.
-export interface Block { foot: readonly Point[]; high: number; box: Box; drawn: readonly Point[] }
+// top together. sprawls: whether it goes along the floor much further than it goes up, as the roots of a tree do, and
+// has no one top. All in squares.
+export interface Block { foot: readonly Point[]; high: number; box: Box; drawn: readonly Point[]; sprawls?: boolean }
 interface Pointed { what?: string; at: readonly number[]; outline: readonly (readonly number[])[]; high?: number }
 
 // What stops a line across a floor, whether of light or of sight: the outlines of whatever stands on it as high as
@@ -24,7 +25,8 @@ export class Blocks {
       const middle = (Spans.least(ys) + Spans.most(ys)) / 2;
       const foot = p.outline.map(([x, y]) => [x!, y! < middle ? y! + high : y!] as const);
       const drawn = p.outline.map(([x, y]) => [x!, y!] as const);
-      return high >= Blocks.least ? [{ foot, high, box: Spans.box(foot), drawn }] : [];
+      const sprawls = Spans.most(ys) - Spans.least(ys) > 4 * high;
+      return high < Blocks.least ? [] : [{ foot, high, box: Spans.box(foot), drawn, ...sprawls && { sprawls } }];
     }));
   }
   // The outlines, as they are drawn, of whatever stands at all within a box: a way about them on a canvas, by where

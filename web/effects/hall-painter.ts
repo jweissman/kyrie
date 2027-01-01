@@ -105,7 +105,7 @@ export class HallPainter implements ArenaPainter {
     if (net && has.thrown) { thrown.draw(hall, net); }
     clock.at('flames');
     this.water.net = has.net ? net : undefined;
-    this.standing.draw(frame, hall, { things, pools, effects, has, mist: low?.picture,
+    this.standing.draw(frame, hall, { floor, things, pools, effects, has, mist: low?.picture,
       flames: has.flames ? EffectPlan.cells(fires, view, seconds, HallLedger.gone('smoke', spared)) : [] });
     clock.at('crown');
     gl.disable(gl.DEPTH_TEST);

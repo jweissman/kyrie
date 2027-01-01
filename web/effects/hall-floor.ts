@@ -15,6 +15,7 @@ interface Seen { view: View; field: WebGLTexture; sky: readonly number[] }
 export class HallFloor {
   private static readonly nothing = Array<number>(14).fill(0);
   private readonly stands: Kept;
+  private readonly sprawls: Kept;
   // The whole of the view.
   private readonly whole: Kept;
   private readonly quads: Quads;
@@ -24,8 +25,10 @@ export class HallFloor {
     { shown, deep, far }: { shown: (key: string) => WebGLTexture; deep: (y: number) => number; far: number }) {
     [this.shown, this.quads] = [shown, new Quads(card)];
     // The nearest first, and of each its top: what is drawn is not drawn on again.
-    this.stands = card.keep([...blocks.all].sort((a, b) => b.box[3] - a.box[3])
+    this.stands = card.keep(blocks.all.filter(b => !b.sprawls).sort((a, b) => b.box[3] - a.box[3])
       .flatMap(b => HallFloor.side(b, deep(b.box[3]))));
+    this.sprawls = card.keep(blocks.all.filter(b => b.sprawls).flatMap(({ drawn, box: [, , , last] }) =>
+      Triangles.of(drawn).flatMap(([x, y]) => [x, y, y, deep(last), 0, 0, ...HallFloor.nothing])));
     this.whole = card.keep(GlCard.six.flatMap(([a, b]) => [a * 2 - 1, b * 2 - 1, a, b, 1, ...HallFloor.nothing, far]));
   }
   // Its top has no light, and its side that of the floor before it, less the higher.
@@ -57,12 +60,24 @@ export class HallFloor {
     const { card, card: { gl } } = this;
     gl.blendFunc(gl.DST_COLOR, gl.SRC_COLOR);
     gl.enable(gl.DEPTH_TEST); gl.depthFunc(gl.LESS); gl.depthMask(true);
-    const onto = [2 * scale / wide, -2 * scale / tall, 2 * x / wide - 1, 1 - 2 * y / tall];
-    card.use(shine, { sky, onto }, { field }, standing);
+    card.use(shine, { sky, onto: HallFloor.onto({ x, y, scale, wide, tall }) }, { field }, standing);
     card.again(this.stands);
     card.use(shine, { sky }, { field });
     card.again(this.whole);
     gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
     gl.depthFunc(gl.LEQUAL); gl.depthMask(false);
+  }
+  private static onto({ x, y, scale, wide, tall }: View): number[] {
+    return [2 * scale / wide, -2 * scale / tall, 2 * x / wide - 1, 1 - 2 * y / tall];
+  }
+  // What sprawls has the light, the shadows and the mist of the floor it lies on, and only then hides whatever is
+  // further off: else all of its outline would be seen, which is cut in small straight lines.
+  hides({ view, field, sky }: Seen): void {
+    const { card, card: { gl }, sprawls } = this;
+    if (!sprawls.long) { return; }
+    gl.colorMask(false, false, false, false); gl.depthMask(true);
+    card.use(shine, { sky, onto: HallFloor.onto(view) }, { field }, standing);
+    card.again(sprawls);
+    gl.colorMask(true, true, true, true); gl.depthMask(false);
   }
 }
