@@ -1,6 +1,6 @@
 import { Charms, type Cast, type Step } from '../rules/charms';
 import { HallClock } from './hall-clock';
-import { HallCrowd } from './hall-crowd';
+import { HallNames } from './hall-names';
 import { HallSpace } from './hall-space';
 import type { Around, Stands } from './hall-standing';
 import type { Body, Place } from './hall-types';
@@ -15,8 +15,8 @@ type Sent = Pick<Thrown, 'to' | 'far' | 'force' | 'on'>;
 // wants them at a distance, and together.
 export class HallFireball implements Stands {
   // The books' twenty feet about its middle, in squares; from how far off it is thrown; for how many it waits; how many
-  // seconds from one to the next, and to gather it; how many squares it flies in one; and how far it throws whoever is
-  // at the middle of it.
+  // seconds from one to the next, and to gather it; how many squares it flies in one; and how far past
+  // its edge it throws whoever is in it, and how much less of the whole way some of them go.
   static readonly far = 4;
   private static readonly reach = 11;
   // How much further off it is thrown than it would reach whoever plays.
@@ -25,7 +25,7 @@ export class HallFireball implements Stands {
   private static readonly every = 9;
   static readonly gathers = 0.62;
   static readonly pace = 21;
-  private static readonly back = 2.4;
+  private static readonly back = { past: 1.5, less: 0.7 } as const;
   // How large each is of two that are thrown at once; and one that goes on from where another burst.
   private static readonly lesser = 0.72;
   // One that goes off again: after how many ticks, upon how many at the most, and how far about.
@@ -111,12 +111,16 @@ export class HallFireball implements Stands {
     for (const foe of around.foes()) {
       const off = HallSpace.far(foe.at, to);
       if (off - foe.round > far || !around.ground.clear(to, foe.at)) { continue; }
-      const [x, y] = HallSpace.way(to, foe.at);
-      around.falls(this.ability, foe, { when: `${id}:${tick}`, force, from: to });
+      const how = { when: `${id}:${tick}`, force };
       // One that comes back draws them in to the middle of it.
-      if (path === 'returns') { HallCrowd.flings(foe, [-x, -y], Math.max(0, off - 0.5)); } else {
-        HallCrowd.flings(foe, [x, y], back * (1 - 0.6 * Math.min(1, off / far)));
+      if (path === 'returns') {
+        const [x, y] = foe.at;
+        around.falls(this.ability, foe, { ...how, from: [2 * x - to[0], 2 * y - to[1]], back: Math.max(0, off - 0.5) });
+        continue;
       }
+      // Out past the edge of it, from wherever they were, each a little nearer or further.
+      const own = back.less + (1 - back.less) * (HallNames.number(foe.fighter.id) * 0.618 % 1);
+      around.falls(this.ability, foe, { ...how, from: to, back: (Math.max(0, far - off) + back.past) * own });
     }
     around.fire(to, far);
     this.goesOn(ball, tick);

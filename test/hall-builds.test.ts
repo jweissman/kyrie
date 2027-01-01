@@ -59,7 +59,7 @@ describe('a shield that gives back', () => {
   });
   test('is broken by a club, and is long in coming again', () => {
     const all = played(begun([lasts(HallCast.comes('ogre', many++, [1.5, 0]))], ['force_shield'], { grafts }), 8);
-    const [broken] = of(all, 'shatters'), then = of(all, 'turned').filter(t => t.tick > broken!.tick);
+    const [broken] = of(all, 'cracks'), then = of(all, 'turned').filter(t => t.tick > broken!.tick);
     expect(then).toEqual([]);
   });
 });

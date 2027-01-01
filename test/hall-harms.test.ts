@@ -78,7 +78,7 @@ test('a blow is kept for a while and then no more', () => {
   const blows = new HallBlowsSeen();
   blows.add({ kind: 'harms', who: 'ogre-3', by: 'you', with: 'web', harm: 4, had: 8, most: 40, kills: false }, [3, 4]);
   blows.on(100);
-  expect(blows.all).toEqual([{ id: 1, who: 'ogre-3', at: [3, 4], way: [0, 0], with: 'web', hard: 0.5, share: 0.1,
+  expect(blows.all).toEqual([{ id: 1, who: 'ogre-3', at: [3, 4], way: [0, 0], with: 'web', harm: 4, hard: 0.5, share: 0.1,
     kills: false, last: false, since: 100 }]);
   blows.on(1500);
   expect(blows.all).toEqual([]);

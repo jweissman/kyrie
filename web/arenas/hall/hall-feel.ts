@@ -1,6 +1,7 @@
 import type { Point } from 'kyr-cartographer';
 import type { Happening } from '../../../src/survival/hall-types';
 import type { Effect } from '../../effects/effect-types';
+import { BlowFelt } from '../blow-felt';
 import type { Ring } from '../arena-painter';
 import type { Dealt } from './hall-blows-seen';
 
@@ -23,8 +24,11 @@ export class HallFeel {
   // How wide the rings that go out are at the last, in squares, and how thick at first.
   private static readonly rings = { signed: { far: 7.5, thick: 7 }, level: { far: 5, thick: 5 },
     found: { far: 1.9, thick: 3 } } as const;
-  clear(): void { this.all.clear(); }
+  // How heavy the blows are that are struck there, by whomever.
+  readonly blows = new BlowFelt();
+  clear(): void { this.all.clear(); this.blows.clear(); }
   on(ms: number): void {
+    this.blows.on(ms);
     for (const [what, one] of this.all) { if ((one.since += ms) > HallFeel.lasts[what]) { this.all.delete(what); } }
   }
   told(r: Happening, [x, y]: Point): void {
@@ -32,9 +36,12 @@ export class HallFeel {
       const [dx, dy] = [x - r.at[0], y - r.at[1]], far = Math.hypot(dx, dy) || 1;
       this.feels('signed', [dx / far, dy / far]);
     }
+    if (r.kind === 'smites') { this.clubbed([r.at[0] - x, r.at[1] - y]); }
     if (r.kind === 'level') { this.feels('level'); }
     if (r.kind === 'finds') { this.feels('found'); }
   }
+  // A club comes down: the nearer, the heavier.
+  private clubbed([x, y]: Point): void { this.blows.feels(0.75 - Math.hypot(x, y) / 14, [0, 1]); }
   // A piece of gold has come to them. Many that come together hold the ring wide, and it never beats.
   gold(): void {
     const had = this.all.get('gold');
@@ -42,7 +49,7 @@ export class HallFeel {
   }
   hurt({ way, share }: Dealt): void { if (Math.hypot(...way)) { this.feels('hurt', way, share); } }
   private feels(what: Felt, way: Point = [0, 0], hard = 1): void { this.all.set(what, { since: 0, way, hard }); }
-  get held(): boolean { return (this.all.get('signed')?.since ?? Infinity) < HallFeel.holds; }
+  get held(): boolean { return this.blows.held || (this.all.get('signed')?.since ?? Infinity) < HallFeel.holds; }
   // How much of one is still felt, from 0 to 1: up within two frames, and then away, quickly and then slowly.
   part(what: Felt): number {
     const one = this.all.get(what), s = one ? one.since / HallFeel.lasts[what] : 1;
@@ -57,7 +64,8 @@ export class HallFeel {
       const far = (what === 'signed' ? signed : least + (most - least) * one.hard) * this.part(what);
       out[0] += one.way[0] * far; out[1] += one.way[1] * far;
     }
-    return out;
+    const [x, y] = still ? [0, 0] : this.blows.shaken();
+    return [out[0] + x, out[1] + y];
   }
   // The light of it about them: how far it reaches, and how bright it is at the most.
   private static readonly lights = { signed: { substance: 'arcane', reach: 10, bright: 3 },

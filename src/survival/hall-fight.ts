@@ -7,6 +7,7 @@ import { HallCrowd } from './hall-crowd';
 import { HallDarts } from './hall-darts';
 import { HallDraws } from './hall-draws';
 import { HallHarms, type Struck } from './hall-harms';
+import type { HallJars } from './hall-jars';
 import { HallOgres } from './hall-ogres';
 import { HallRules } from './hall-rules';
 import { HallShooters } from './hall-shooters';
@@ -14,6 +15,7 @@ import { HallShots } from './hall-shots';
 import { HallSlots } from './hall-slots';
 import { HallSpace } from './hall-space';
 import type { Falls, Passing } from './hall-standing';
+import { HallThrown } from './hall-thrown';
 import type { Body, Bolt, Ground, Hand, Happening, Place, Receipt, Signature, Slot } from './hall-types';
 
 // A fight in a hall with nothing drawn (OR-14202; DR-683): somebody who goes where they are taken, spells that go off
@@ -38,6 +40,8 @@ export class HallFight {
   private readonly darts: HallDarts;
   private readonly bites: HallBites;
   readonly burning: HallBurning;
+  private readonly thrown: HallThrown;
+  private readonly jars: HallJars | undefined;
   private went: Place = [0, 1];
   private goes = false;
   // The tick at which each can strike again.
@@ -45,8 +49,9 @@ export class HallFight {
   private receipts: Receipt[] = [];
   // sparks: where each lies, for those who gather them.
   constructor(key: string, private readonly ground: Ground, readonly player: Body, { foes, slots, signature,
-    sparks = HallFight.none }: { foes: readonly Body[]; slots: readonly Slot[]; signature?: Signature;
-    sparks?: () => readonly Place[] }) {
+    sparks = HallFight.none, jars }: { foes: readonly Body[]; slots: readonly Slot[]; signature?: Signature;
+    sparks?: () => readonly Place[]; jars?: HallJars }) {
+    this.jars = jars;
     this.foes = [...foes];
     this.crowd = new HallCrowd(ground);
     this.rules = new HallRules(key, [player, ...foes].map(b => b.fighter));
@@ -61,6 +66,8 @@ export class HallFight {
     this.blows = new HallBlows(nerves);
     this.ogres = new HallOgres(nerves, this.blows, sparks);
     this.bites = new HallBites(nerves, this.ready.bind(this));
+    this.thrown = new HallThrown({ ground, foes: this.all.bind(this), say: this.say.bind(this),
+      strikes: this.knocked.bind(this), touched: this.touched.bind(this), passes: this.breaks.bind(this) });
     this.slots = new HallSlots({ ground, player, way: this.way.bind(this), back: this.back.bind(this),
       foes: this.all.bind(this), say: this.say.bind(this), falls: this.falls.bind(this),
       ignites: this.ignites.bind(this), fire: this.burns.bind(this), casters: this.casters.bind(this),
@@ -96,7 +103,8 @@ export class HallFight {
     if (strikes) { this.struck(); }
     this.shots.flies();
     this.burning.on(this.tick);
-    const able = this.foes.filter(f => HallRules.able(f.fighter)), sane = able.filter(f => !this.burning.wild(f));
+    this.thrown.on(this.tick);
+    const able = this.standing(), sane = able.filter(f => !this.burning.wild(f));
     for (const mind of [this.darts, this.shooters, this.blows, this.ogres]) {
       if (!this.over) { mind.on(sane, this.tick); }
     }
@@ -104,6 +112,19 @@ export class HallFight {
     this.crowd.comes(able, this.player);
     if (!this.over) { this.bites.on(sane, this.tick); }
     return this.receipts;
+  }
+  // Those who can do anything now, and are not thrown or down.
+  private standing(): Body[] { return this.foes.filter(f => HallRules.able(f.fighter) && !this.thrown.has(f)); }
+  // The dead who are on their way yet.
+  get corpses(): readonly Body[] { return this.thrown.dead; }
+  // One who was thrown has come against another.
+  private touched({ fighter: { id } }: Body, { fighter: { id: on }, at }: Body): void {
+    this.say({ kind: 'knocks', who: id, on, at });
+  }
+  // Struck by one who was thrown, or by the wall they were thrown at.
+  private knocked(on: Body, by: string, { way, rest }: { way: Place; rest: number }): void {
+    this.rules.does(this.player.fighter, HallThrown.harm(rest), on.fighter.id, `${this.tick}:${by}`);
+    this.told({ with: 'thrown', way, ...by !== on.fighter.id && { back: rest } });
   }
   private walked(at: Place): void {
     const { player, player: { at: was } } = this, far = HallSpace.far(was, at);
@@ -119,13 +140,11 @@ export class HallFight {
     return this.went;
   }
   private back(): Place { const { goes, went: [x, y] } = this; return goes ? [-x, -y] : this.way(); }
-  private falls(ability: string, on: Body, { when, force, from = this.player.at }: Falls): void {
-    const way = HallSpace.way(from, on.at);
+  private falls(ability: string, on: Body, { when, force, from = this.player.at, back = 0 }: Falls): void {
     this.say({ kind: 'touches', ability, who: on.fighter.id });
     this.rules.falls(this.player.fighter, ability, on.fighter, { when, level: this.level, force });
-    this.told({ with: ability, way });
-    const back = this.player.fighter.shots?.[ability]?.back;
-    if (back) { HallCrowd.flings(on, way, back); }
+    const more = this.player.fighter.shots?.[ability]?.back ?? 0;
+    this.told({ with: ability, way: HallSpace.way(from, on.at), back: back + more });
   }
   // A foe's own blow, as the rules have that, on whoever it is turned against.
   private gives(by: Body, on: Body, { when, force, from = this.player.at }: Falls): void {
@@ -152,20 +171,26 @@ export class HallFight {
     this.rules.burns(this.player.fighter, 'web', on.fighter, { when, level: this.level });
     this.told({ with: 'web' });
   }
-  private say(what: Happening): void { this.receipts.push({ ...what, tick: this.tick }); }
+  private say(what: Happening): void {
+    this.receipts.push({ ...what, tick: this.tick });
+    if (what.kind === 'bursts') { this.breaks(what.at, what.far); }
+    if (what.kind === 'smites') { this.breaks(what.at, 1); }
+  }
+  private breaks(at: Place, far: number, way?: Place): void { this.jars?.breaks(at, far, this.say.bind(this), way); }
   private lands({ id, ability, times = 1, back, toward, force = 1 }: Bolt, foe: Body): void {
     const { player } = this, way = toward ?? HallSpace.way(player.at, foe.at), act = this.rules.weaker(ability, force);
     for (let i = 0; i < times && HallRules.up(foe.fighter); i++) {
       this.rules.does(player.fighter, act, foe.fighter.id, id + i * 1e6);
-      this.told({ with: ability, way, bolt: id });
+      this.told({ with: ability, way, bolt: id, back });
     }
-    if (back) { HallCrowd.flings(foe, way, back); }
   }
   // All who are so near to whoever plays are thrown back, by a level as by the signature.
   flings(near: number, back: number): void {
     const { player: { at } } = this;
+    this.breaks(at, near);
     for (const foe of this.foes) {
-      if (HallSpace.far(at, foe.at) - foe.round < near) { HallCrowd.flings(foe, HallSpace.way(at, foe.at), back); }
+      if (HallSpace.far(at, foe.at) - foe.round >= near) { continue; }
+      this.thrown.throws(foe, HallSpace.way(at, foe.at), { squares: back });
     }
   }
   // Whether one has rested a round since its last blow.
@@ -234,13 +259,19 @@ export class HallFight {
   private told(how: Struck = {}): void {
     const { player } = this, events = this.rules.taken();
     for (const event of events) { this.say({ kind: 'rules', event }); }
-    for (const harm of HallHarms.of(events, id => this.rules.fighters.find(f => f.id === id), how)) { this.say(harm); }
+    const harms = HallHarms.of(events, id => this.rules.fighters.find(f => f.id === id), how), here = this.foes;
+    for (const harm of harms) { this.say(harm); }
     for (const { fighter, at } of [player, ...this.foes].filter(b => !HallRules.up(b.fighter))) {
       if (fighter !== player.fighter) {
         this.foes = this.foes.filter(b => b.fighter !== fighter);
         this.rules.leaves(fighter);
       }
       this.say({ kind: 'falls', who: fighter.id, at });
+    }
+    // And whoever was struck hard goes with the blow.
+    for (const harm of harms) {
+      const foe = harm.kind === 'harms' && here.find(f => f.fighter.id === harm.who);
+      if (foe) { this.thrown.struck(foe, harm, how.back); }
     }
   }
 }

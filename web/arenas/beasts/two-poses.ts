@@ -1,3 +1,4 @@
+import type { Jointed } from '../figure/jointed';
 import { Rig, type Moved } from './rig';
 import { TwoBow, type Drawn } from './two-bow';
 import { TwoBone as B, type TwoFrame } from './two-frame';
@@ -14,6 +15,7 @@ interface Held { root?: Moved; lean?: number; twist?: number; head?: number; loo
 // A beast on two legs as it stands, goes, runs, strikes, shrinks back and falls.
 export class TwoPoses {
   private readonly bow?: TwoBow;
+  get joints(): Jointed { return this.to.joints; }
   constructor(private readonly to: TwoFrame) { this.bow = to.m.holds === 'bow' ? new TwoBow(to) : undefined; }
   get strides(): readonly [walk: number, run: number] { const { leg } = this.to.m; return [leg * 0.0155, leg * 0.03]; }
   // How it carries what it holds as it goes: a club over its shoulder, a spear upright, a blade before it.

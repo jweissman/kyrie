@@ -57,7 +57,8 @@ describe('fork alone in a slot', () => {
     expect(played(both, 6).filter(r => r.kind === 'shared').length).toBeGreaterThan(0);
   });
   test('in the signature has two cast for a while, and then one', () => {
-    const fight = begun([straw([5, 0]), straw([-5, 0])], { slots: { signature: 'fork' } }, 'magic_missile');
+    // Near enough that it throws neither out of their reach.
+    const fight = begun([straw([3.8, 0]), straw([-3.8, 0])], { slots: { signature: 'fork' } }, 'magic_missile');
     fight.on([0, 0], { signs: [5, 0] });
     for (let i = 0; i < 30; i++) { fight.on([0.1 * i, 0]); }
     expect(fight.slots.doubles.map(d => d.at)).toEqual([[0, 0]]);
