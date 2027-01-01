@@ -64,6 +64,7 @@ html, body { margin: 0; min-height: 100%; background: var(--ground); color: var(
   .pack-page { padding-bottom: 190px; }
   .pack-body { justify-content: center; }
   .pack-kept { grid-template-columns: repeat(auto-fill, var(--cell)); justify-content: center; }
+  .pack-tile .n { height: 50px; }
   .pack-none { display: none; }
   .pack-spells { grid-template-columns: 1fr 1fr; }
 }
