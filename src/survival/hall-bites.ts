@@ -12,30 +12,36 @@ export class HallBites implements Mind {
   // much further its teeth go than it stood when it began, in squares.
   private static readonly takes = { gathers: 0.25, misses: 0.4, past: 0.1 } as const;
   private readonly turns = new HallTurns(0.68, 0.8);
-  private readonly does = new WeakMap<Body, { from: number; until?: number }>();
+  // bit: when it last had its turn.
+  private readonly does = new WeakMap<Body, { from: number; until?: number; bit: number }>();
   constructor(private readonly nerves: Nerves, private readonly rested: (foe: Body) => boolean) {}
   static has(kind?: FoeKind): boolean { return !kind || kind === 'rat' || kind === 'wolf'; }
   on(all: readonly Body[], tick: number): void {
-    for (const foe of all) { if (HallBites.has(foe.kind) && !foe.flung && foe.pace) { this.bites(foe, tick); } }
+    const would = all.filter(f => HallBites.has(f.kind) && !f.flung && f.pace && this.bites(f, tick));
+    if (!would.length || !this.turns.free(tick)) { return; }
+    // Whoever has waited the longest, or the same few would bite for all, and nobody else who stands by them.
+    const foe = would.reduce((a, b) => this.does.get(b)!.bit < this.does.get(a)!.bit ? b : a);
+    const does = this.does.get(foe)!;
+    this.turns.takes(tick);
+    [does.until, does.bit] = [tick + Math.round(HallBites.takes.gathers * HallClock.ticks), tick];
+    this.nerves.say({ kind: 'crouches', who: foe.fighter.id });
   }
-  private bites(foe: Body, tick: number): void {
-    const { nerves: { say, strikes, soon } } = this, whom = this.nerves.whom(foe);
+  // Whether one would begin to, if it had its turn.
+  private bites(foe: Body, tick: number): boolean {
+    const { nerves: { strikes, soon } } = this, whom = this.nerves.whom(foe);
     const { gathers, misses, past } = HallBites.takes;
-    const does = this.does.get(foe) ?? { from: 0 };
+    const does = this.does.get(foe) ?? { from: 0, bit: -Infinity };
     this.does.set(foe, does);
     if (does.until === undefined) {
       if (tick < does.from || !this.rested(foe)
-        || !this.near(foe, whom) && !this.near(foe, { ...whom, at: soon(gathers, whom) })) { return; }
-      if (foe.quick) { strikes(foe, whom); return; }
-      if (!this.turns.free(tick)) { return; }
-      this.turns.takes(tick);
-      does.until = tick + Math.round(gathers * HallClock.ticks);
-      say({ kind: 'crouches', who: foe.fighter.id });
-      return;
+        || !this.near(foe, whom) && !this.near(foe, { ...whom, at: soon(gathers, whom) })) { return false; }
+      if (foe.quick) { strikes(foe, whom); return false; }
+      return true;
     }
-    if (tick < does.until) { return; }
+    if (tick < does.until) { return false; }
     [does.until, does.from] = [undefined, tick + misses * HallClock.ticks];
     if (this.near(foe, whom, past)) { strikes(foe, whom); }
+    return false;
   }
   // Whether one could bite somebody where they are, or will be.
   private near(foe: Body, { at, round }: Target, past = 0): boolean {
