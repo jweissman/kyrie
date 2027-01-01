@@ -5,7 +5,7 @@ import { HallRats, type Rat } from './hall-rats';
 // parts of a step and parts of whatever else it does. Two that do alike are the same drawing, which a painter may keep.
 export class HallPoses {
   // How many squares a step of each kind goes, to that of a man.
-  static readonly strides = { rat: 1, slinger: 1, ogre: 2.6 } as const;
+  static readonly strides = { rat: 1, slinger: 1, ogre: 2.6, goblin: 1, wolf: 1, zombie: 1, gnoll: 1.2 } as const;
   // ways: how many ways one faces, and few, a slinger as it whirls; steps, falls and lifts: in how many parts it steps,
   // falls, and lifts its club; whirl and lift: how long one part of a sling's way round is, and the whole lift, in
   // milliseconds.

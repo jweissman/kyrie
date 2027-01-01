@@ -44,7 +44,7 @@ describe('a run in the hall', () => {
       came[Math.floor(i / 900)] = (came[Math.floor(i / 900)] ?? 0) + rats.size - were;
     }
     const [first, second, third] = came as [number, number, number];
-    expect([first > 120, second > first, third > second]).toEqual([true, true, true]);
+    expect([first > 90, second > first, third > second]).toEqual([true, true, true]);
   });
   test('the first rats are nearly as quick as whoever plays, and those who come later are quicker', () => {
     const part = HallCast.rat.pace / HallCast.mage.pace, later = HallTide.quickens(180 * HallClock.ticks);

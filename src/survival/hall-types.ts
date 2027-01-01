@@ -20,7 +20,7 @@ export interface Hall { start: Place; doors: readonly Place[]; indoors?: true }
 // something has a hold on it; quick: how many times that it goes, as it darts. kind: of a foe; great: a dire rat.
 // flung: how far it is thrown in the next tick. to: where one that has a mind of its own would go, or stays: all others
 // come after whoever plays.
-export type FoeKind = 'rat' | 'slinger' | 'ogre';
+export type FoeKind = 'rat' | 'slinger' | 'ogre' | 'goblin' | 'wolf' | 'zombie' | 'gnoll';
 export interface Body { fighter: Fighter; at: Place; round: number; pace: number; lane?: Place;
   wards?: number; reach?: number; slow?: number; quick?: number; kind?: FoeKind; great?: true; flung?: Place;
   to?: Place | 'stays' }
@@ -54,10 +54,11 @@ export interface Bolt { id: number; ability: string; to?: string; toward?: Place
 // What happened in a tick, for whoever draws it. touches: a spell that stands in a slot has come to somebody, and what
 // the rules say next is of that. fans: flames the way one goes. spins and frays: a web is laid, and is gone. whirls,
 // throws, breaks: a sling, and its stone. raises, smites: a club is up, and has come down. signs: the
-// signature let go. passes: a bolt has come to somebody, and goes on. ends: by a blow or a wound, and whose. rules:
+// signature let go. passes: a bolt has come to somebody, and goes on. ends: by a blow or a wound, and whose, and how
+// many stood about them. rules:
 // what the rules say of it, as in any fight of the game. from: of whom a bolt has gone on, or leapt. learns: a spell.
 // lies, finds: a thing of the catalogue (of) is left, and what it is worth in gold; and is picked up. crouches: a rat
-// is about to spring.
+// is about to spring, or to bite.
 export type Happening =
   | { kind: 'looses'; bolt: number; ability: string; by: string; to?: string; toward?: Place; at: Place;
     from?: string }
@@ -84,6 +85,6 @@ export type Happening =
   | { kind: 'learns'; spell: SpellId }
   | { kind: 'lies'; thing: number; of: string; name: string; value: number; at: Place }
   | { kind: 'finds'; thing: number; of: string; name: string; use: Use }
-  | { kind: 'ends'; by: 'wound' | 'blow'; who?: string }
+  | { kind: 'ends'; by: 'wound' | 'blow'; who?: string; about: number }
   | { kind: 'rules'; event: CombatEvent };
 export type Receipt = Happening & { tick: number };

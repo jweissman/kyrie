@@ -97,10 +97,13 @@ export class HallWords {
     return card;
   }
   // What brought them down. Whoever is in the hall is known by the first word of their name.
-  private static killed({ by, who = '' }: NonNullable<Saying['over']>): string {
+  private static killed({ by, who = '', about }: NonNullable<Saying['over']>): string {
     if (by === 'wound') { return 'You bled to death of a bite.'; }
-    return { rat: 'The bite of a rat killed you.', slinger: 'The stone of a kobold killed you.',
-      ogre: 'The club of a dead ogre killed you.' }[who.split('-')[0]!] ?? 'A blow killed you.';
+    const how = { rat: 'The bite of a rat killed you', slinger: 'The stone of a kobold killed you',
+      ogre: 'The club of a dead ogre killed you', goblin: 'The blow of a goblin killed you',
+      wolf: 'The bite of a wolf killed you', zombie: 'The hands of a dead man killed you',
+      gnoll: 'The axe of a gnoll killed you' }[who.split('-')[0]!] ?? 'A blow killed you';
+    return `${how}${about > 2 ? `, with ${about} of them about you` : ''}.`;
   }
   private end({ you, fell, taken, had, over }: Saying): HTMLElement[] {
     const many = new Map<string, number>(), again = HallWords.made('button', 'hall-again', 'Again');

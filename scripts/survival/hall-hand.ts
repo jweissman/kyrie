@@ -7,10 +7,11 @@ import { HallThings } from '../../src/survival/hall-things';
 import type { SpellId, Ground, Hand, Place } from '../../src/survival/hall-types';
 import { HallWeb } from '../../src/survival/hall-web';
 
-export type Plays = 'stands' | 'circles' | 'keeps' | 'minds';
+export type Plays = 'stands' | 'shuns' | 'circles' | 'keeps' | 'minds';
 // A simple hand that plays a run with no page (OR-14055): one that stands where it began, one that runs in a circle
-// whatever comes, and one that keeps its distance and goes for what has fallen when it safely can. None is clever: it
-// looks five times in a second, and lets its signature go when three are near.
+// whatever comes, one that keeps its distance and goes for what has fallen when it safely can, and one that shuns
+// them and goes for nothing. None is clever: it looks five times in a second, and lets its
+// signature go when many are near.
 export class HallHand {
   private static readonly looks = HallClock.ticks / 5;
   private static readonly ways = 16;
@@ -19,6 +20,8 @@ export class HallHand {
   private static readonly step = 1.6;
   // Where it goes with nothing else to go for, if not the middle of the floor.
   home?: Place;
+  // How far it goes from there of itself, as whoever plays stays in the one room.
+  private static readonly about = 12;
   // The spells that it does not take, to learn what one is worth without them.
   leaves: readonly SpellId[] = [];
   private at: Place;
@@ -67,12 +70,14 @@ export class HallHand {
   private away(): number {
     const all = this.run.fight.foes.filter(f => HallSpace.far(f.at, this.at) < 14), near = all.map(f => f.at);
     this.wide = all.map(f => Math.max(0, f.round - 0.3) * 1.8);
-    const [wide, tall] = this.ground.size!, goal = this.spark(near);
+    const [wide, tall] = this.ground.size!, goal = this.plays === 'shuns' ? undefined : this.spark(near);
+    const home = this.home ?? [wide / 2, tall / 2];
+    const draws = goal || HallSpace.far(home, this.at) > HallHand.about ? 1 : 0.2;
     let best = this.aim, most = -Infinity;
     for (let i = 0; i < HallHand.ways; i++) {
       const aim = i * 2 * Math.PI / HallHand.ways;
       for (const turn of [0, 1, -1]) {
-        const worth = this.worth([aim, aim + turn], near, goal ?? this.home ?? [wide / 2, tall / 2], goal ? 1 : 0.2);
+        const worth = this.worth([aim, aim + turn], near, goal ?? home, draws);
         if (worth > most) { [best, most] = [aim, worth]; }
       }
     }
@@ -120,7 +125,10 @@ export class HallHand {
     let worth = Math.cos(first - this.aim) * 0.2, at = this.at, least = HallSpace.far(goal, at);
     for (let i = 1; i <= steps; i++) {
       const aim = i <= steps / 2 ? first : then;
+      const was = at;
       at = this.ground.stood([at[0] + Math.cos(aim) * step, at[1] + Math.sin(aim) * step], 0.42);
+      // Not against a wall, where it would stand.
+      if (HallSpace.far(was, at) < step / 2) { worth -= 1.5; }
       least = Math.min(least, HallSpace.far(goal, at));
       if (webs.some(w => HallSpace.far(w, at) < HallWeb.far)) { worth -= 1; }
       worth += this.minds(at, aim, { foes, webs, i });

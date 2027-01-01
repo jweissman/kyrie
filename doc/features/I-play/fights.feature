@@ -2449,10 +2449,10 @@ Feature: Fights that cost
   @OR-14318 @P1
   Scenario: What the hall gives is a thing that lies on its floor, or what the books give at a level
     Spec: test/hall-things.test.ts
-    Test: things are left more and more seldom, each but the potion once, and all are in the catalogue
+    Test: each but the potion is left once, and all are in the catalogue
     Sources: OR-14318 (the owner, 1 January; DR-710): "we really shouldn't be choosing abstract 'upgrades' but specific things"
     Calls: each can be taken back. The eight cards are gone. The boots come first and then a charm, the first at the twelfth who falls, and
-      each after that waits for thirty more than the last; an ogre always leaves something. A thing is picked up by walking to it, put on
+      each other twenty-seven seconds after the last; an ogre always leaves something. A thing is picked up by walking to it, put on
       where it is the better and nothing is the worse, and else kept in the pack. At the second, third and fourth level a spell is
       chosen of those the books have a mage learn then. Boots of Striding are left out, since they do nothing for a pace
     Spec: test/hall-things.test.ts
@@ -2464,4 +2464,31 @@ Feature: Fights that cost
     Spec: test/hall-run.test.ts
     In: a run in the hall
     Test: at a level the books have a mage learn a spell, and all stands still until one is chosen
-    Status: closed (1 Jan, hall-27-0101): src/survival/hall-things, hall-self and hall-lessons, drawn by web/arenas/hall/hall-found
+    Status: closed (1 Jan, hall-27-0101, hall-runs-0101): src/survival/hall-things, hall-self and hall-lessons, drawn by web/arenas/hall/hall-found
+
+  @OR-14330 @P1
+  Scenario: A run in the hall always has something that it has not shown yet, and nothing hurts in it that was not seen coming
+    Spec: test/hall-news.test.ts
+    In: what a run has to show
+    Test: who runs about for a minute is never half a minute without a foe, a thing or a choice that is new
+    Sources: OR-14330 (the lead, 1 January): every half minute should bring a foe, a thing or a choice not yet seen in that run, for the first
+      five minutes, and a run should end because of something that the player can see they did
+    Calls: each can be taken back. Goblins come from a minute and a quarter on, wolves from two and a quarter, the dead from three and a
+      quarter, twenty-two at once from all sides, and gnolls from four and a quarter, each as the books have them. What is new is left on the
+      floor by the clock, and potions by how many have fallen. The second spell comes later than it did. A rat gathers itself before it
+      bites; those who are about somebody begin one after another and not together; and whoever strikes with their hands lifts them first. At
+      the end it is said how many were about them
+    Spec: test/hall-news.test.ts
+    In: what a run has to show
+    Test: a kind of foe that is new comes at least once in each minute, and a band is not made up past its most
+    Spec: test/hall-news.test.ts
+    In: what hurts
+    Test: a rat is seen to gather itself before it bites, and whoever has gone by then is not bitten
+    Spec: test/hall-news.test.ts
+    In: what hurts
+    Test: of many who are about somebody, no two begin at once
+    Spec: test/hall-news.test.ts
+    In: what hurts
+    Test: whoever strikes with their hands lifts them first, and they come down where whoever plays was
+    Status: closed (1 Jan, hall-runs-0101): src/survival/hall-bands, hall-bites, hall-blows, hall-turns and hall-things; counted without a page
+      by scripts/survival/hall-news. Twenty keys by each of four plain players

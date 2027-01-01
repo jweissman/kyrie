@@ -1,4 +1,6 @@
 import type { ArenaAbility } from 'kyr-lang';
+import { HallBites } from './hall-bites';
+import { HallBlows } from './hall-blows';
 import { HallClock } from './hall-clock';
 import { HallCrowd } from './hall-crowd';
 import { HallDarts } from './hall-darts';
@@ -27,8 +29,10 @@ export class HallFight {
   level = 1;
   // The foes that have a mind of their own.
   readonly slingers: HallSlingers;
-  readonly ogres: HallOgres;
+  readonly blows: HallBlows;
+  private readonly ogres: HallOgres;
   private readonly darts: HallDarts;
+  private readonly bites: HallBites;
   private went: Place = [0, 1];
   private goes = false;
   // The tick at which each can strike again.
@@ -48,7 +52,9 @@ export class HallFight {
       sees: this.seen.bind(this) };
     this.darts = new HallDarts(nerves);
     this.slingers = new HallSlingers(nerves);
-    this.ogres = new HallOgres(nerves, sparks);
+    this.blows = new HallBlows(nerves);
+    this.ogres = new HallOgres(nerves, this.blows, sparks);
+    this.bites = new HallBites(nerves, this.ready.bind(this));
     this.slots = new HallSlots({ ground, player, way: this.way.bind(this), back: this.back.bind(this),
       foes: this.all.bind(this), say: this.say.bind(this), falls: this.falls.bind(this), fire: this.fire.bind(this),
       self: this.self.bind(this) });
@@ -76,9 +82,11 @@ export class HallFight {
     if (strikes) { this.struck(); }
     this.shots.flies();
     const able = this.foes.filter(f => HallRules.able(f.fighter));
-    for (const mind of [this.darts, this.slingers, this.ogres]) { if (!this.over) { mind.on(able, this.tick); } }
+    for (const mind of [this.darts, this.slingers, this.blows, this.ogres]) {
+      if (!this.over) { mind.on(able, this.tick); }
+    }
     this.crowd.comes(able, this.player);
-    for (const foe of this.foes) { this.bites(foe); }
+    if (!this.over) { this.bites.on(this.foes.filter(f => HallRules.able(f.fighter)), this.tick); }
     return this.receipts;
   }
   private walked(at: Place): void {
@@ -137,9 +145,10 @@ export class HallFight {
       if (HallSpace.far(at, foe.at) - foe.round < near) { HallCrowd.flings(foe, HallFight.way(at, foe.at), back); }
     }
   }
-  // Whether one body is near enough to another to strike it, and has rested a round since its last blow.
+  // Whether one has rested a round since its last blow.
+  private ready(by: Body): boolean { return this.tick >= (this.rested[by.fighter.id] ?? 0); }
   private near(by: Body, on: Body): boolean {
-    return this.tick >= (this.rested[by.fighter.id] ?? 0)
+    return this.ready(by)
       && HallSpace.far(by.at, on.at) - by.round - on.round <= (by.reach ?? HallSpace.blow)
       && this.ground.clear(by.at, on.at);
   }
@@ -147,11 +156,6 @@ export class HallFight {
   private struck(): void {
     const { player } = this, foe = HallRules.able(player.fighter) && this.shots.nearest(player.at, Infinity);
     if (foe && this.near(player, foe)) { this.strikes(player, foe); }
-  }
-  private bites(foe: Body): void {
-    const { player } = this;
-    if (foe.kind || foe.flung || !foe.pace || this.over || !HallRules.able(foe.fighter)) { return; }
-    if (this.near(foe, player)) { this.strikes(foe, player); }
   }
   private strikes(by: Body, on: Body): void {
     // Of two stones that come in the same tick the first may be the end of them.

@@ -2,6 +2,8 @@ import type { Point } from 'kyr-cartographer';
 import { HallSlingers } from '../../../src/survival/hall-slingers';
 import { ArenaFigure, type Look } from '../arena-figure';
 import type { Stood } from '../arena-painter';
+import { ArenaRatFigure } from '../arena-rat-figure';
+import { HallBeasts } from './hall-beasts';
 import { HallPoses } from './hall-poses';
 import { HallRats, type Rat } from './hall-rats';
 
@@ -12,25 +14,45 @@ type Spot = readonly [number, number];
 // whole, with its club, which is up for as long as the rules have it so. What it shall do is seen by that alone.
 export class HallFoes {
   // How much larger than a man each is, and how much broader than that.
-  static readonly size = { slinger: 0.74, ogre: 1.95 } as const;
+  static readonly size = { slinger: 0.74, ogre: 1.95, goblin: 0.72, zombie: 1, gnoll: 1.15 } as const;
   private static readonly broad = 1.28;
   // How tall and how wide each is, in squares, and how wide with its club up or down, or as it lies: no more than it
   // needs, as a painter with a sheet for them all is sent the whole of that in every frame.
   private static readonly room = { slinger: { tall: 1.14, wide: 0.6, up: 0.6, down: 0.6, lies: 1.2 },
-    ogre: { tall: 2.75, wide: 0.85, up: 3.5, down: 2.2, lies: 3.2 } } as const;
+    ogre: { tall: 2.75, wide: 0.85, up: 3.5, down: 2.2, lies: 3.2 },
+    goblin: { tall: 1.14, wide: 0.6, up: 0.6, down: 0.6, lies: 1.2 },
+    zombie: { tall: 1.5, wide: 0.8, up: 0.8, down: 0.8, lies: 1.6 },
+    gnoll: { tall: 1.7, wide: 0.9, up: 0.9, down: 0.9, lies: 1.8 },
+    wolf: { tall: 0.9, wide: 1.1, up: 1.1, down: 1.1, lies: 1.1 } } as const;
   private static readonly kobold: Look = { cloth: '#7a5c35', shade: '#584125', dim: '#3f2e1a', belt: '#2c2013',
     hose: '#93402c', far: '#63291c', shoe: '#7a3324', skin: '#b5523a', hair: '#98432e' };
   private static readonly dead: Look = { cloth: '#5b5a52', shade: '#43433d', dim: '#32322e', belt: '#26241f',
     hose: '#77826f', far: '#4d5549', shoe: '#5d675a', skin: '#8f9a86', hair: '#6b7566' };
+  // The rest of them with the lights off, as people of their colours.
+  private static readonly looks: Partial<Record<Rat['kind'], Look>> = { zombie: this.dead,
+    goblin: { ...this.kobold, skin: '#70703f', hose: '#68683c', far: '#4e4e2e', shoe: '#4a4a2c', hair: '#3a3a22' },
+    gnoll: { ...this.kobold, skin: '#8f744c', hose: '#7e684c', far: '#5c4b36', shoe: '#3c2e28', hair: '#5c4a30' } };
   // How many times a sling goes round in a second.
   private static readonly round = 2.6;
   static stood(rat: Rat, { id, at, put, unit, pale, burnt }: Pick<Stood,
-    'id' | 'at' | 'put' | 'unit' | 'pale' | 'burnt'>): Stood {
-    const ogre = rat.kind === 'ogre', { tall, wide, up, down, lies } = HallFoes.room[ogre ? 'ogre' : 'slinger'];
+    'id' | 'at' | 'put' | 'unit' | 'pale' | 'burnt'>, still = false): Stood {
+    const { tall, wide, up, down, lies } = HallFoes.room[rat.kind === 'rat' ? 'wolf' : rat.kind];
     const now = rat.dead !== undefined ? lies : rat.raised ? up : rat.smote ? down : wide;
-    const by = ogre ? HallFoes.ogre : HallFoes.slinger, near = HallPoses.nearest(rat);
-    return { id, at, put, unit, tall, wide: now, pale, burnt, draw: by.bind(HallFoes, rat),
-      pose: { key: near.key, draw: by.bind(HallFoes, near.rat) } };
+    const by = HallFoes.by(rat.kind), near = HallPoses.nearest(rat);
+    return { id, at, put, unit, tall, wide: now, pale, burnt, body: HallBeasts.body(rat, still),
+      draw: by.bind(HallFoes, rat), pose: { key: near.key, draw: by.bind(HallFoes, near.rat) } };
+  }
+  private static by(kind: Rat['kind']): typeof HallFoes.person {
+    return kind === 'ogre' ? this.ogre : kind === 'slinger' ? this.slinger : kind === 'wolf' ? this.wolf : this.person;
+  }
+  private static person(rat: Rat, on: CanvasRenderingContext2D, put: Spot, unit: number): void {
+    const size = unit * HallFoes.size[rat.kind as 'goblin'], swing = HallBeasts.swing(rat);
+    HallFoes.shadow(on, put, [size * 0.36, size * 0.13]);
+    ArenaFigure.draw(on, put, size, { ...HallFoes.bearing(rat, HallFoes.looks[rat.kind]!), ...swing && { swing } });
+  }
+  private static wolf({ facing, gone, dead }: Rat, on: CanvasRenderingContext2D, put: Spot,
+    unit: number): void {
+    ArenaRatFigure.draw(on, put, unit * 2.1, { facing, gone: gone / 2.1, dead: dead !== undefined });
   }
   private static bearing(rat: Rat, look: Look): { facing: number; gone: number; pace: number; lies: number;
     look: Look } {

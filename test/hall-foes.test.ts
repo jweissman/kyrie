@@ -2,7 +2,7 @@ import { describe, expect, test } from 'bun:test';
 import { HallCast } from '../src/survival/hall-cast';
 import { HallClock } from '../src/survival/hall-clock';
 import { HallFight } from '../src/survival/hall-fight';
-import { HallOgres } from '../src/survival/hall-ogres';
+import { HallBlows } from '../src/survival/hall-blows';
 import { HallSlingers } from '../src/survival/hall-slingers';
 import { HallSpace } from '../src/survival/hall-space';
 import { HallSparks } from '../src/survival/hall-sparks';
@@ -86,7 +86,7 @@ describe('a dead ogre', () => {
     expect(HallSpace.far(ogre.at, [20.4, 9.4])).toBeLessThan(1.5);
   });
   test('has its club up for a moment, and whoever has gone aside by then is not struck', () => {
-    const { up, wide } = HallOgres.blow, stays = played(begun([comes('ogre', [2.4, 0])]), 1.5);
+    const { up, wide } = HallBlows.of.ogre!, stays = played(begun([comes('ogre', [2.4, 0])]), 1.5);
     const [raised] = of(stays, 'raises'), [fallen] = of(stays, 'smites');
     expect(fallen!.tick - raised!.tick).toBe(up * HallClock.ticks);
     expect([raised!.at, raised!.wide, met(stays)]).toEqual([fallen!.at, wide, 1]);
@@ -125,7 +125,8 @@ describe('the other foes on the page', () => {
     rats.does({ kind: 'whirls', who: 'slinger-8' });
     rats.does({ kind: 'raises', who: 'ogre-7', at: [1, 0], wide: 1.25 });
     rats.on(200, [0, 0]);
-    expect([rats.all.get(8)!.whirls, rats.all.get(7)!.raised]).toEqual([200, { at: [1, 0], wide: 1.25, since: 200 }]);
+    expect([rats.all.get(8)!.whirls, rats.all.get(7)!.raised]).toEqual([200,
+      { at: [1, 0], wide: 1.25, since: 200, up: 600 }]);
     rats.does({ kind: 'throws', stone: 1, who: 'slinger-8', at: [8, 0], way: [-1, 0] });
     rats.does({ kind: 'smites', who: 'ogre-7', at: [1, 0] });
     expect([rats.all.get(8)!.whirls, rats.all.get(7)!.raised]).toEqual([undefined, undefined]);

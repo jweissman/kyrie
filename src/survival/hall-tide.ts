@@ -1,7 +1,7 @@
 import { HallClock } from './hall-clock';
 import type { HallDraws } from './hall-draws';
 import { HallSpace } from './hall-space';
-import type { Body, FoeKind, Ground, Hall, Place } from './hall-types';
+import type { Body, Ground, Hall, Place } from './hall-types';
 
 // How they come (OR-14055): a few at first, and a few more in each ten seconds than in the last, one by one, from just
 // out of sight of whoever plays, or by the doors of a hall that has its own.
@@ -9,16 +9,13 @@ export class HallTide {
   // How many there are at first; how many more come in the first ten seconds, and in each ten after, than in those
   // before; and the most there are at once.
   private static readonly first = 5;
-  private static readonly more = { at: 28, by: 14, faster: 0.8 } as const;
+  private static readonly more = { at: 22, by: 15, faster: 0.9 } as const;
   static readonly most = 110;
   // How much quicker whoever comes in is than the first were, for each ten seconds gone by; and the most of it.
   private static readonly haste = { by: 0.03, most: 1.4 } as const;
   // From when dire rats are among them, in seconds; what part of those who come in they are more of in each ten
   // seconds; and the most they are.
   private static readonly worse = { from: 90, by: 0.03, most: 0.7 } as const;
-  // Of each other kind: from when, and how many seconds from one to the next; and the most there are at once.
-  private static readonly besides = { slinger: { from: 15, every: 6, most: 4 },
-    ogre: { from: 40, every: 25, most: 2 } } as const;
   // How far out of sight one comes in, in squares, and how far off at the least, where little is seen, as on a phone;
   // and how many places are tried for it.
   private static readonly past = 1.5;
@@ -57,9 +54,10 @@ export class HallTide {
     return Math.min(most, 1 + by * tick / (10 * HallClock.ticks));
   }
   // Where the next comes in: beyond what is seen, where it can stand; or by a door, where all the hall is seen.
-  place(from: Place, sees: Place, round: number): { n: number; at: Place } {
+  // about: from any side, doors or none.
+  place(from: Place, sees: Place, round: number, about = false): { n: number; at: Place } {
     const n = this.born++, { hall: { doors, indoors } } = this;
-    if (indoors && n >= HallTide.first) { return { n, at: this.door(from, sees, n) }; }
+    if (indoors && !about && n >= HallTide.first) { return { n, at: this.door(from, sees, n) }; }
     return { n, at: this.beyond(from, sees, { n, round }) ?? doors[n % doors.length]! };
   }
   private door(from: Place, sees: Place, n: number): Place {
@@ -89,13 +87,6 @@ export class HallTide {
     const last = free.reduce((a, b) => HallSpace.far(a.at, from) < HallSpace.far(b.at, from) ? b : a);
     const at = this.beyond(from, sees, { n: tick, round: last.round, ahead });
     if (at) { [last.at, this.alone] = [at, 0]; }
-  }
-  // Who else comes at a tick, besides the rats, with so many of each kind here: kobolds and the dead ogres, each from a
-  // time on, one by one, and no more than a few at once.
-  others(tick: number, here: (kind: FoeKind) => number): FoeKind[] {
-    return Object.entries(HallTide.besides).filter(([kind, { from, every, most }]) => tick >= from * HallClock.ticks
-      && (tick - from * HallClock.ticks) % (every * HallClock.ticks) === 0 && here(kind as FoeKind) < most)
-      .map(([kind]) => kind as FoeKind);
   }
   private static hidden([x, y]: Place, from: Place, [wide, tall]: Place, past = 0): boolean {
     return Math.abs(x - from[0]) > wide + past || Math.abs(y - from[1]) > tall + past;

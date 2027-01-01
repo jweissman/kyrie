@@ -8,6 +8,7 @@ import { HallDangers } from './hall-dangers';
 import { HallEyes } from './hall-eyes';
 import { HallFalls } from './hall-falls';
 import { HallFires } from './hall-fires';
+import { HallBeasts } from './hall-beasts';
 import { HallFoes } from './hall-foes';
 import type { HallFloor } from './hall-floor';
 import { HallGlows } from './hall-glows';
@@ -124,8 +125,10 @@ export class HallScene {
       .flatMap(([n, rat]) => {
         const at = HallFalls.at(rat, still), held = rat.held && rat.dead === undefined;
         const one = HallFoes.stood(rat, { id: `${rat.kind}-${n}`, at, put: this.put(at, points),
-          unit: lens.scale * points, pale: HallFalls.pale(rat, still), burnt: lit ? HallFalls.burnt(rat) : 0 });
-        return [one, ...held ? [this.holds(at, rat.kind === 'ogre' ? 2.6 : 1.3)] : []];
+          unit: lens.scale * points, pale: HallFalls.pale(rat, still), burnt: lit ? HallFalls.burnt(rat) : 0 }, still);
+        return [one, ...held ? [this.holds(at, rat.kind === 'ogre' ? 2.6 : 1.3)] : [],
+          ...lit && rat.dead === undefined
+            ? HallBeasts.gathered(rat, at).map(g => this.glows.gold(g.at, 0.6, g.up)) : []];
       });
   }
   private holds([x, y]: Point, size = 1): Thing {

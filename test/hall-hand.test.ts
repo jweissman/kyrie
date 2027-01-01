@@ -131,14 +131,14 @@ describe('the hand in the plain hall', () => {
     const worker = new Far(), play = new HallPlay(new HallRules(worker, 'one'));
     worker.says({ ready: Far.fresh });
     for (let i = 0; i < 9; i++) { play.on(frame, { asked: [], heading: [1, 0] }); }
-    worker.tells([{ kind: 'ends', by: 'blow', who: 'rat-1', tick: 5 }], [1, 9, 9]);
+    worker.tells([{ kind: 'ends', by: 'blow', who: 'rat-1', about: 1, tick: 5 }], [1, 9, 9]);
     play.on(frame, { asked: [] });
     expect([play.over?.who, play.rats.all.size]).toEqual(['rat-1', 1]);
     play.opens('two');
     expect([play.over, play.rats.all.size, play.walk.at]).toEqual([undefined, 0, ground.stood(start)]);
     expect(worker.told.at(-1)).toEqual({ key: 'two' });
     // What was still said of the run before is let go.
-    worker.tells([{ kind: 'ends', by: 'blow', who: 'rat-1', tick: 6 }]);
+    worker.tells([{ kind: 'ends', by: 'blow', who: 'rat-1', about: 1, tick: 6 }]);
     play.on(frame, { asked: [] });
     expect(play.over).toBeUndefined();
   });

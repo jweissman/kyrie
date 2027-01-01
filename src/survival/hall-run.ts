@@ -1,3 +1,4 @@
+import { HallBands } from './hall-bands';
 import { HallCast } from './hall-cast';
 import { HallDraws } from './hall-draws';
 import { HallFight } from './hall-fight';
@@ -6,6 +7,7 @@ import type { HallPack } from './hall-pack';
 import { HallRules } from './hall-rules';
 import { HallSelf } from './hall-self';
 import { HallSignature } from './hall-signature';
+import { HallSpace } from './hall-space';
 import { HallSparks } from './hall-sparks';
 import { HallThings, type Lying } from './hall-things';
 import { HallTide } from './hall-tide';
@@ -62,7 +64,7 @@ export class HallRun {
   private lie(): readonly Place[] { return this.sparks.lying.map(s => s.at); }
   // How many sparks make the next level, by a table of our own; and no number does past the books' last.
   static needs(level: number): number {
-    return HallSelf.last(level) ? Infinity : Math.round(12 + 8 * (level - 1) + 1.5 * (level - 1) ** 2);
+    return HallSelf.last(level) ? Infinity : Math.round(12 + 14 * (level - 1) + 2 * (level - 1) ** 2);
   }
   get needs(): number { return HallRun.needs(this.level); }
   get over(): boolean { return this.fight.over; }
@@ -86,8 +88,8 @@ export class HallRun {
       const dire = tide.dire(fight.tick), { n: born, at: door } = tide.place(at, this.sees, HallCast.rat.round);
       this.enters(HallCast.foe(born, door, dire));
     }
-    for (const kind of tide.others(fight.tick, k => fight.foes.filter(f => f.kind === k).length)) {
-      const { n: born, at: door } = tide.place(at, this.sees, HallCast[kind].round);
+    for (const { kind, about } of HallBands.come(fight.tick, k => fight.foes.filter(f => f.kind === k).length)) {
+      const { n: born, at: door } = tide.place(at, this.sees, HallCast[kind].round, about);
       this.enters(HallCast.comes(kind, born, door));
     }
     tide.strays(fight.tick, fight.foes, at, this.sees);
@@ -122,18 +124,24 @@ export class HallRun {
   }
   // The stronger leave more, and whatever they had gathered.
   private leaves(foe: Body, at: Place): void {
-    this.things.falls(at, HallRun.worth(foe), { always: foe.kind === 'ogre', has: this.self.has.bind(this.self) });
+    this.things.falls(at, HallRun.worth(foe), { tick: this.fight.tick, always: foe.kind === 'ogre',
+      has: this.self.has.bind(this.self) });
     for (let n = HallRun.worth(foe) + this.sparks.had(foe); n > 0; n--) { this.sparks.leaves(at, n); }
   }
   private static worth({ kind, great }: Body): number { return this.left[kind ?? (great ? 'great' : 'rat')]; }
-  private static readonly left = { rat: 1, great: 2, slinger: 2, ogre: 8 } as const;
+  private static readonly left = { rat: 1, great: 2, slinger: 2, ogre: 8, goblin: 2, wolf: 2, zombie: 1,
+    gnoll: 4 } as const;
   private say(what: Happening): void { this.receipts.push({ ...what, tick: this.fight.tick }); }
+  // How near whoever stands about them at the end is, in squares.
+  private static readonly about = 1.5;
   // What brought whoever plays down: the last harm that was done to them, and whose it was.
-  private ended(): { by: 'wound' | 'blow'; who?: string } {
-    const { player: { fighter: { id, statuses } } } = this.fight;
+  private ended(): { by: 'wound' | 'blow'; who?: string; about: number } {
+    const { player: { at, fighter: { id, statuses } }, foes } = this.fight;
+    const about = foes.filter(f => HallSpace.far(f.at, at) - f.round < HallRun.about).length;
     const last = this.receipts.findLast(r => r.kind === 'rules' && r.event.type === 'damage' && r.event.target === id);
     const who = last?.kind === 'rules' && last.event.type === 'damage' ? last.event.actor : undefined;
-    return who === HallRules.wound ? { by: 'wound', who: statuses.find(s => s.id === who)?.by } : { by: 'blow', who };
+    return who === HallRules.wound ? { by: 'wound', who: statuses.find(s => s.id === who)?.by, about }
+      : { by: 'blow', who, about };
   }
   // A thing is put to use as it is picked up. A potion is for one who has been hurt, and lies on until then.
   private picks({ id, of }: Lying): boolean {

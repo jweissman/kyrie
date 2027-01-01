@@ -29,6 +29,11 @@ export class HallCast {
   // either, which is the hall's own rule: by the books it does but one thing in a round, and goes far in it.
   static readonly slinger = { round: 0.3, pace: 5 } as const;
   static readonly ogre = { round: 0.9, pace: 3.2 } as const;
+  // Goblins keep up with nobody who runs, a wolf with anybody; the dead walk; and a gnoll comes on as a man does.
+  static readonly goblin = { round: 0.32, pace: 4.9 } as const;
+  static readonly wolf = { round: 0.36, pace: 5.8 } as const;
+  static readonly zombie = { round: 0.38, pace: 2.2 } as const;
+  static readonly gnoll = { round: 0.45, pace: 4.9 } as const;
   static readonly kind = { classId: 'mage', raceId: 'human' } as const;
   // A rat as the books have it, made once: each that comes in is that one again, under its own name.
   private static one?: Fighter;
@@ -42,13 +47,16 @@ export class HallCast {
     return { at, ...this.rat, ...dire && this.dire, lane: [Math.cos(turn) * far, Math.sin(turn) * far],
       fighter: { ...structuredClone(one), id: `rat-${n}` } };
   }
-  // Any other by its kind: a kobold of the books with a sling of its size for its spear; and an ogre's body that walks.
+  // Any other by its kind, as the books have it; but a kobold with a sling of its size for its spear, and an ogre's
+  // body that walks.
   static comes(kind: FoeKind, n: number, at: Place): Body {
     if (kind === 'rat') { return this.foe(n, at); }
-    const fighter = structuredClone(this.ones[kind] ??= kind === 'ogre' ? this.fighter(kind, { raceId: 'ogre_zombie' })
-      : this.slings(this.fighter(kind, { raceId: 'kobold_guard' })));
+    const made = this.ones[kind] ?? this.fighter(kind, { raceId: this.books[kind] });
+    const fighter = structuredClone(this.ones[kind] ??= kind === 'slinger' ? this.slings(made) : made);
     return { at, ...this[kind], kind, fighter: { ...fighter, id: `${kind}-${n}` } };
   }
+  private static readonly books = { slinger: 'kobold_guard', ogre: 'ogre_zombie', goblin: 'goblin', wolf: 'wolf',
+    zombie: 'zombie', gnoll: 'gnoll_guard' } as const;
   private static readonly ones: Partial<Record<FoeKind, Fighter>> = {};
   private static slings(one: Fighter): Fighter {
     const { weapon } = ItemCatalog.canon.get('sling/small');

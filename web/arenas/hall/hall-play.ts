@@ -40,6 +40,7 @@ export class HallPlay {
   offers?: readonly SpellId[];
   taken: SpellId[] = [];
   had: string[] = [];
+  private readonly seen = new Set<string>();
   finds?: { says: string; since: number };
   over?: Extract<Happening, { kind: 'ends' }>;
   // How long they have been striking, in milliseconds; nothing, where they are not.
@@ -65,6 +66,7 @@ export class HallPlay {
     [this.hurts.all, this.hurts.edge] = [[], 0];
     this.done = { met: 0, fell: 0 };
     this.sees = [0, 0];
+    this.seen.clear();
     [this.offers, this.taken, this.over, this.had, this.finds] = [undefined, [], undefined, [], undefined];
   }
   private where(id: string): Point | undefined { return HallRats.is(id) ? this.rats.where(id) : undefined; }
@@ -158,7 +160,11 @@ export class HallPlay {
     if (r.kind === 'falls' && r.who !== HallNames.you) { this.rats.falls(r.who); this.done.fell++; }
     if (r.kind === 'level' && r.spells.length) { this.offers = r.spells; }
     if (r.kind === 'finds') { this.had.push(r.name); }
-    if (r.kind === 'lies') { this.finds = { says: `On the floor: ${r.name}.`, since: 0 }; }
+    // Of a thing that they have seen before, as a potion, no more is said.
+    if (r.kind === 'lies' && !this.seen.has(r.name)) {
+      this.seen.add(r.name);
+      this.finds = { says: `On the floor: ${r.name}.`, since: 0 };
+    }
     if (r.kind === 'ends') { this.over = r; }
     if (r.kind === 'rules' && r.event.type === 'damage' && r.event.target === HallNames.you) {
       this.hurts.lost(r.event.amount, r.event.damageType === 'bleed');

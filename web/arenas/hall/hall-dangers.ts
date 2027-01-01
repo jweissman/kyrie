@@ -1,6 +1,7 @@
 import type { Point } from 'kyr-cartographer';
 import { BlowMarks } from '../../effects/blow-marks';
 import type { Effect } from '../../effects/effect-types';
+import { HallBeasts } from './hall-beasts';
 import type { Flying, HallFlights } from './hall-flights';
 import type { Blow, Rat } from './hall-rats';
 
@@ -8,15 +9,14 @@ import type { Blow, Rat } from './hall-rats';
 // foes are, and nothing of the mage's own is. A sling is hotter the longer it whirls, a stone leaves a hot line behind
 // it, and where a club shall fall a ring closes until it does.
 export class HallDangers {
-  // For how long a sling whirls, a club is up, and the dust of it is seen, in milliseconds, as the rules have the first
-  // two (HallSlingers, HallOgres); and how many clouds of dust go out from it.
-  private static readonly lasts = { whirls: 900, up: 1000, dust: 480, clouds: 8 } as const;
+  // For how long the dust of a blow is seen, in milliseconds; and how many clouds of it go out.
+  private static readonly lasts = { dust: 480, clouds: 8 } as const;
   static marks(foes: ReadonlyMap<number, Rat>, { all }: HallFlights, still: boolean): Effect[] {
     const out: Effect[] = [];
     for (const [n, rat] of foes) {
       if (rat.dead !== undefined) { continue; }
       if (rat.whirls !== undefined) {
-        const part = Math.min(1, rat.whirls / HallDangers.lasts.whirls);
+        const part = Math.min(1, rat.whirls / HallBeasts.whirls);
         out.push(HallDangers.light(`whirl/${n}`, rat.at, { reach: 1.7, strong: 0.15 + 0.6 * part }));
       }
       if (rat.raised) { HallDangers.raised(n, rat.raised, out); }
@@ -29,8 +29,8 @@ export class HallDangers {
     return { key, at, substance: 'dread', shape: 'none', size: 1, reach, strong, floor: true };
   }
   // The ring is as wide as the blow when it falls, and so says both where and when.
-  private static raised(n: number, { at, wide, since }: Blow, out: Effect[]): void {
-    const part = Math.min(1, since / HallDangers.lasts.up), size = 0.07, far = wide * (1 + 0.9 * (1 - part));
+  private static raised(n: number, { at, wide, since, up }: Blow, out: Effect[]): void {
+    const part = Math.min(1, since / up), size = 0.07, far = wide * (1 + 0.9 * (1 - part));
     out.push(HallDangers.light(`club/${n}`, at, { reach: wide * 1.7, strong: 0.2 + 0.7 * part }),
       { key: `club/${n}/ring`, at, substance: 'dread', shape: 'hoop', size, long: far / size, reach: 0,
         strong: Math.min(1, 0.25 + part) });

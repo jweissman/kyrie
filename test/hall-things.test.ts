@@ -15,13 +15,18 @@ import { HallRoom } from '../web/arenas/hall/hall-room';
 // What lies on the floor of the hall is a thing of the catalogue, and does what that says (DR-710, OR-14318).
 const ground = Object.assign(new ArenaGround(HallRoom.arena()), { size: HallRoom.size });
 const open: Ground = { stood: at => at, clear: () => true };
-const left = (many: number, has: readonly string[] = []): HallThings => {
+const left = (many: number, each = 1, has: readonly string[] = []): HallThings => {
   const things = new HallThings(open, new HallDraws('one'), () => undefined);
-  for (let i = 0; i < many; i++) { things.falls([i, 0], 1, { has: of => has.includes(of) }); }
+  for (let i = 0; i < many; i++) { things.falls([i, 0], 1, { tick: i * each, has: of => has.includes(of) }); }
   return things;
 };
-test('things are left more and more seldom, each but the potion once, and all are in the catalogue', () => {
-  expect([left(11), left(12), left(53), left(54)].map(t => t.lying.length)).toEqual([0, 1, 1, 2]);
+test('a new thing is left after twelve have fallen, and then one each twenty-seven seconds, in which a potion may be', () => {
+  const second = HallClock.ticks, all = left(300, second).lying;
+  expect([left(11), left(12)].map(t => t.lying.length)).toEqual([0, 1]);
+  const fresh = all.filter(l => l.of !== HallThings.potion);
+  expect([fresh.length, all.length > fresh.length]).toEqual([11, true]);
+});
+test('each but the potion is left once, and all are in the catalogue', () => {
   const all = left(20000).lying.map(l => l.of), once = all.filter(of => of !== HallThings.potion);
   expect(new Set(once).size).toBe(once.length);
   expect(once).toHaveLength(11);
