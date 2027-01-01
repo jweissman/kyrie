@@ -9,7 +9,8 @@ const shop = `
   Place yard "the yard" is room outdoors.
   Passage door "the door" is passage between shop and yard.
   Person mabel "Mabel" at shop { Role "a chandler". Ancestry human. Peaceable. Pronouns she.
-    Sells ring_of_protection for 7 coin from 2. Sells lantern for 2 coin from 2. Sells banded for 9 coin from 1. }
+    Sells ring_of_protection for 7 coin from 2. Sells lantern for 2 coin from 2. Sells banded for 9 coin from 1.
+    Sells dagger for 1 coin from 2. }
   Company party "You" of 1 at shop.
   Goal false.`;
 const start = async () => {
@@ -42,5 +43,18 @@ describe('a ring bought', () => {
     expect(leading(t)[0]).toMatch(/^Put on banded mail in place of ring mail$/);
     await t.play('the yard');
     expect([...rows(t), ...t.glance.offer!.rest.map(o => o.label)].join()).not.toContain('Put on banded mail');
+  });
+});
+// S4's mage had bought two, and was led to take each in hand in place of the other without end (OR-14248).
+describe('two daggers bought', () => {
+  it('are each led into the hand once', async () => {
+    const t = await start(), arming = () => t.glance.acts.filter(a => /^Take .* in hand/.test(a.label));
+    await t.play('Buy › A dagger', 'Buy › A dagger');
+    const taken: string[] = [];
+    for (let i = 0; i < 4 && arming().length; i++) {
+      taken.push(arming()[0]!.command!);
+      await t.perform(arming()[0]!.command!);
+    }
+    expect([taken.length, new Set(taken).size]).toEqual([2, 2]);
   });
 });

@@ -138,6 +138,11 @@ export class HonestPlayer {
       const out = lead.why === 'keeper' && !want && (!pick || /^Buy /.test(pick.label))
         ? PlayerView.choices(this.s.campaign).find(r => r.choice.id.startsWith('go(')) : undefined;
       if (out) { this.log.push(`  leaves: ${out.choice.name}`); await this.perform(out.choice.id); return true; }
+      // Turned to, and nothing of theirs to say yet but what they sell: the press itself is made, as the page makes it,
+      // and what they have to ask is asked then (a smith with a lantern to be carried had been bought out instead).
+      if (!want && lead.why === 'held' && lead.command && pick && /^Buy /.test(pick.label)) {
+        this.log.push(`  turns to: ${person.name}`); await this.perform(lead.command); return true;
+      }
       if (!pick?.command) { this.log.push('  nothing to say'); return false; }
       // A blow struck at a creature that stands in the way is no talk, though it is among what is done with them.
       this.log.push(`  ${pick.does === 'attack' ? 'strikes' : 'says'}: ${pick.label}`);

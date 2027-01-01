@@ -75,12 +75,17 @@ export class TownFirst {
   private static under(campaign: Town['campaign'], place: string): boolean {
     return PlaceShelter.of(campaign, place) === 'underground';
   }
+  // And whoever owes it something here, beside it, is spoken to before the aim's walk across the town: kite's cleric
+  // had gone by the surveyor's son into the inn, out by another way, and never come past him again (OR-14247).
   static led(acts: Promoted[], page: GlancePage): Promoted[] {
     const at = acts.findIndex(a => a.continues), gold = acts[at], bed = !!gold?.whys?.includes('night');
     const before = gold ? acts.slice(0, at + 1) : acts;
     if (!this.stands(page) || page.s.down || before.some(a => Laden.first.has(a.why)) || Laden.stopped(page)
-      || Laden.presses(page) || (gold && !bed && !(this.goes(gold) && this.leaving(page)))) { return acts; }
-    const rows = this.rows(page, gold, bed).filter(a => !LedUnchosen.stood(page.campaign, page.here, a));
+      || Laden.presses(page) || (gold && !bed && !this.goes(gold))) { return acts; }
+    const leaves = !gold || bed || this.leaving(page);
+    const rows = this.rows(page, gold, bed).filter(a => !LedUnchosen.stood(page.campaign, page.here, a)
+      && (leaves || (a.why === 'owed' && !this.goes(a))));
+    if (!rows.length) { return acts; }
     const had = new Set(rows.flatMap(a => [a.choice, a.command]));
     // The aim's gold among the four still, whatever else gives way.
     const rest = acts.filter(a => !had.has(a.choice) && !had.has(a.command)), room = Promotion.all - rows.length;

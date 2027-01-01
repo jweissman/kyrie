@@ -41,6 +41,14 @@ describe('coin owed to the company', () => {
     await t.perform('go(t__door,t__green)');
     expect(rows(t).map(r => r.label).join()).not.toContain('claim');
   });
+  // Nor is whoever pays gone by, as the company stands beside them with its aim a walk across the town: kite's cleric
+  // had gone into the inn past the surveyor's son, out by another way, and never come by him again (OR-14247).
+  it('is had of whoever stands here before the aim goes across the town', async () => {
+    const t = await come(town().replace('at house { Profession', 'at green { Profession')
+      .replace('when not been(party, hall) toward hall', 'when not been(party, smithy) toward smithy'));
+    expect(t.glance.acts.slice(0, 2).map(a => a.label)).toEqual(['Tell Ada the lamp is lit', 'To the smithy']);
+    expect(t.gold.map(a => a.label)).toEqual(['To the smithy']);
+  });
   // What the company holds no aim of is nothing it knows: thanks are not told before they are given.
   it('is said of nothing the company does not know', async () => {
     expect(rows(await come(town(''))).map(r => r.label).join()).not.toContain('claim');
