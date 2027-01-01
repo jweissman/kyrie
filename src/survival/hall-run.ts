@@ -15,7 +15,7 @@ import { HallSparks } from './hall-sparks';
 import { HallThings, type Lying } from './hall-things';
 import { HallTide } from './hall-tide';
 import type { Body, Ground, Hall, Hand, Happening, Offered, Place, Receipt, Signature, Slot,
-  Standing, Use } from './hall-types';
+  SpellId, Standing, Use } from './hall-types';
 
 // A run in the hall (OR-14055), from its beginning to its end, with nothing drawn: a few foes and then more, a spark
 // from each that falls, and now and then a thing; a level of the books for enough of them, with a spell to choose where

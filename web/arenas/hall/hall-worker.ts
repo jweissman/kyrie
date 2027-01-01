@@ -78,12 +78,13 @@ class HallWorker {
     if (!this.run) {
       const first = this.opened('first');
       for (let i = 0; i < 120; i++) { first.on(start, i === 60 ? { strikes: true, signs: [start[0], 0] } : {}); }
+      HallFilm.of({ spells: ['burning_hands'] }, { level: 2, start }, 0)!.on();
     }
     this.run = this.opened(key);
     this.telling = new PackTelling(this.run.pack);
     const receipts = from && this.run.resumes(from);
     this.say({ ready: this.run.standing });
-    if (receipts) { this.say({ receipts, you: this.run.standing, rats: this.rats(this.run) }); }
+    if (receipts) { this.say({ receipts, you: this.run.standing, rats: this.rats(this.run.fight) }); }
   }
   static start(): void {
     WorkerAbilities.given();

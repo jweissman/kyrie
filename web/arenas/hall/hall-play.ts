@@ -67,8 +67,9 @@ export class HallPlay {
   // How long the arm is going up, is held out, and is let down.
   private static readonly arm = { up: 50, out: 170, down: 160 } as const;
   private rested = Infinity;
-  constructor(private readonly rules: Runs, readonly room: Room = HallRoom.room()) {
-    this.ground = HallRoom.ground(room);
+  // hall: another play in the same room, whose ground is this one's too: it is half a tenth of a second to make.
+  constructor(private readonly rules: Runs, readonly room: Room = HallRoom.room(), hall?: HallPlay) {
+    this.ground = hall?.ground ?? HallRoom.ground(room);
     this.walk = new HandWalk(this.ground, room.start);
   }
   // Another run, by its key; from: taken up where one stood, for whoever looks at the hall late in a run

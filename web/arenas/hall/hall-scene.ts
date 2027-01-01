@@ -50,19 +50,23 @@ export class HallScene {
   private readonly stones = new HallStones();
   private readonly panes = new HallPanes();
   private made?: Made;
+  private readonly mades = new Map<number, Made>();
+  private static readonly sizes = 6;
   // play: what goes on in it; it can be given another (HallReels).
   constructor(private play: HallPlay, private readonly lens: ArenaLens) {
     const mage = new ArenaPerson({ mage: { ...ArenaPerson.nobody, holds: 'staff' } });
     mage.becomes('mage');
     this.look = mage.look;
   }
-  // The pictures for the size that is seen, made again once the view has come to another.
+  // The pictures for the size that is seen, once the view has come to it, and for the last few that were: the films of a
+  // level are each of another (HallReels).
   private pictures(points: number): Made {
-    const { lens } = this, unit = Math.round(lens.scale * points);
-    if (!this.made || (this.made.unit !== unit && lens.resting)) {
-      this.made = { unit, rats: HallPictures.rats(unit), lines: HallPictures.lines(unit) };
-    }
-    return this.made;
+    const { lens, mades } = this, unit = Math.round(lens.scale * points), had = mades.get(unit);
+    if (!had && this.made && !lens.resting) { return this.made; }
+    const made = had ?? { unit, rats: HallPictures.rats(unit), lines: HallPictures.lines(unit) };
+    mades.set(unit, made);
+    if (mades.size > HallScene.sizes) { mades.delete(mades.keys().next().value!); }
+    return this.made = made;
   }
   private put(at: Point, points: number): [number, number] {
     const [x, y] = this.lens.view(at);

@@ -1,8 +1,8 @@
 import type { ArenaLens } from '../arena-lens';
 import type { Frame } from '../arena-painter';
 import type { HallFloor } from './hall-floor';
+import type { HallPlay } from './hall-play';
 import { HallReel } from './hall-reel';
-import type { Room } from './hall-room';
 import { HallScene } from './hall-scene';
 import type { Film } from './hall-told';
 
@@ -24,11 +24,11 @@ export class HallReels {
   private scene?: HallScene;
   private turn = 0;
   readonly held = document.createElement('canvas');
-  constructor(private readonly room: Room, private readonly lens: ArenaLens) {}
+  constructor(private readonly hall: HallPlay, private readonly lens: ArenaLens) {}
   get on(): boolean { return this.shown.length > 0; }
   // The canvas that a film is seen on, which is the one for its place among them.
   shows(film: Film, n: number, still: boolean): HTMLCanvasElement {
-    const reel = this.reels[n] ??= new HallReel(this.room, still);
+    const reel = this.reels[n] ??= new HallReel(this.hall, still);
     reel.shows(film);
     if (!this.shown.includes(reel)) { this.shown.push(reel); }
     return reel.canvas;

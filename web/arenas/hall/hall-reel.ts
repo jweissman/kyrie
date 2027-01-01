@@ -3,7 +3,6 @@ import { HallClock } from '../../../src/survival/hall-clock';
 import { ArenaCanvas } from '../arena-canvas';
 import { HallFilmed } from './hall-filmed';
 import { HallPlay } from './hall-play';
-import type { Room } from './hall-room';
 import type { Film } from './hall-told';
 
 // One moving picture of something that can be chosen (DR-725), in small: the hall's own play of a film in place of a
@@ -19,7 +18,9 @@ export class HallReel {
   // How many milliseconds have gone by since it was last drawn; and whether it has been.
   private due = 0;
   private drawn = false;
-  constructor(room: Room, private readonly still: boolean) { this.play = new HallPlay(this.filmed, room); }
+  constructor(hall: HallPlay, private readonly still: boolean) {
+    this.play = new HallPlay(this.filmed, hall.room, hall);
+  }
   shows({ across, all }: Film): void {
     [this.across, this.filmed.all, this.drawn, this.due] = [across, all, false, 0];
     this.play.opens('');

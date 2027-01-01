@@ -57,7 +57,7 @@ export class HallPage implements OnStage {
       uses: this.play.uses.bind(this.play), nearer: this.zoomed.bind(this), other: this.other.bind(this),
       tabs: this.tabs.bind(this) });
     this.things = new HallCarried(rules, { stops: this.play.stops.bind(this.play), leaves, sound: this.play.sound });
-    this.reels = new HallReels(room, this.lens);
+    this.reels = new HallReels(this.play, this.lens);
     const level = new HallLevel(this.reels, which => { this.words.takes(which); });
     this.words = new HallWords({ level, takes: this.play.takes.bind(this.play), begins: this.begins.bind(this),
       opens: this.opens.bind(this) });
