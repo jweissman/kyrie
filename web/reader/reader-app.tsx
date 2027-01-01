@@ -9,6 +9,7 @@ import { News, type Item } from './news';
 import { MapView } from './map-view';
 import { Component, type ReactNode } from 'react';
 import type { Choice } from '../../src/presentation/choice-list';
+import type { Glance } from '../../src/presentation/glance-types';
 import type { Catalog, CompanyView, Entry, Frame, Member, Message, Setting } from '../../src/creation/protocol';
 import { EngineClient } from './engine-client';
 import { ZxAttention } from './spectrum/zx-attention';
@@ -673,11 +674,15 @@ export class ReaderApp extends Component<{ query: URLSearchParams }, AppState> {
     await this.told(this.engine.request<Frame | null>({ kind: 'earn' }), { cursor: 0, open: [], hovered: undefined });
   };
   // What the glance says stands where nothing is led (the aim's frontier), for the inspection a gold walk reads.
-  // risked: the row the page says is the aim's way at a risk, which is never drawn gold (GoldSaid.stops).
-  static frontier(glance: { continuance?: { kind: string; said?: string; witness?: string; risk?: true } }):
+  // risked: the row the page says is the aim's way at a risk, or leads with plain and says why (the least danger ahead,
+  // for a company penned in: AimPenned, OR-14089), neither ever drawn gold (GoldSaid.drawn). As the page draws it: the
+  // way it came by is a row of its own there (place:came), by the same command.
+  static frontier({ continuance: k, acts }: Pick<Glance, 'acts' | 'continuance'>, rows: readonly Choice[] = []):
     { frontier?: string; risked?: string } {
-    const k = glance.continuance;
-    return k?.kind === 'frontier' && k.said ? { frontier: k.said } : k?.risk && k.witness ? { risked: k.witness } : {};
+    if (k?.kind === 'frontier' && k.said) { return { frontier: k.said }; }
+    if (k?.kind !== 'led' || !k.said || !(k.risk || k.need)) { return {}; }
+    const command = acts.find(a => a.choice === k.witness)?.command;
+    return { risked: rows.find(r => r.id === k.witness || (!!command && r.command === command))?.id ?? k.witness };
   }
   static earned(view: View, screen?: Screen): View | undefined {
     if (view === 'map') { return Surfaces.has(screen, 'the_map') || (screen && PlanTold.inside(screen)) ? view : undefined; }
@@ -739,7 +744,7 @@ export class ReaderApp extends Component<{ query: URLSearchParams }, AppState> {
         ? { glance: { arrival: frame.leaf.glance.arrival, sight: frame.leaf.glance.sight?.id,
           acts: frame.leaf.glance.acts.map(a => ({ choice: a.choice, why: a.why, marks: a.marks.map(m => m.kind),
             ...a.continues ? { continues: true } : {}, ...a.takes ? { takes: true } : {} })),
-          ways: frame.leaf.glance.ways, ...ReaderApp.frontier(frame.leaf.glance) }, sheets: menu.sheets } : {},
+          ways: frame.leaf.glance.ways, ...ReaderApp.frontier(frame.leaf.glance, frame.question?.place?.rows) }, sheets: menu.sheets } : {},
       ...armed ? { armed: armed.id } : {}, lensing: Explorer.lensing(this),
       // The aims as the journal draws them, which is followed and by what (GR-24: a page cold play wrote none down).
       aims: (frame?.screen.aims ?? []).map(a => ({ id: a.id, text: a.text, ...a.followed ? { followed: true } : {},
