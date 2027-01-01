@@ -1,7 +1,9 @@
 import { describe, expect, it } from 'bun:test';
-import { Overhead, PlanChecks, PlanStops, PlanWalked, Reach, StoreysStand, StructurePlan, StructureWalked,
+import { LooseThings, Overhead, PlanChecks, PlanStops, PlanWalked, Reach, StoreysStand, StructurePlan, StructureWalked,
   type FloorPlan, type Point, type Structure } from 'kyr-cartographer';
+import { ArenaLinks } from '../src/topology/arenas/arena-links';
 import { Gatehouse } from '../src/topology/arenas/gatehouse';
+import { GatehouseFloors } from '../src/topology/arenas/gatehouse-floors';
 
 // The castle's gatehouse, which is a bridge over the way in (DR-693, OR-14183).
 describe('the gatehouse', () => {
@@ -49,5 +51,17 @@ describe('the gatehouse', () => {
       // The bridge, and the arch at the way to the hall.
       expect(Overhead.of(plan(record, 0)).length).toBe(2);
     }
+  }, 30000);
+  it('is three places come to past the first letter, and everywhere in them can be stood and gone to', () => {
+    for (const key of ['one', 'two', 'three', 'five']) {
+      for (const kind of GatehouseFloors.kinds) {
+        const { plan: floor, start, spawns } = GatehouseFloors.laid(key, kind);
+        const reach = new Reach(PlanStops.of(LooseThings.apart(floor).floor), 1), far = reach.from(start);
+        expect([kind, Reach.lost(reach.fits, far), spawns.filter(s => !(far[reach.point(s.at)]! >= 0))])
+          .toEqual([kind, 0, []]);
+      }
+    }
+    expect(GatehouseFloors.kinds.filter(kind => !ArenaLinks.beyond(kind))).toEqual([]);
+    expect(['hall-of-the-tree', 'over-the-gate', 'under-the-hall', 'great-hall'].filter(k => ArenaLinks.beyond(k))).toEqual([]);
   }, 30000);
 });

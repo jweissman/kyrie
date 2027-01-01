@@ -4,6 +4,7 @@ import { ArenaBook } from '../scripts/arenas/arena-book';
 import { SeenBelow } from '../scripts/arenas/seen-below';
 import { ArenaSheets } from '../src/topology/arenas/arena-sheets';
 import { Arenas } from '../src/topology/arenas/arenas';
+import { GatehouseFloors } from '../src/topology/arenas/gatehouse-floors';
 import type { Laid, Spawn } from '../src/topology/arenas/arena-types';
 
 // Whoever steps on to a stair walks on down it and is at the same spot of the floor under it (DR-703): so a stair that
@@ -30,7 +31,8 @@ const goes = ({ laid: { plan, start }, spawn }: End): boolean => {
 describe('a stair from one place to another', () => {
   for (const key of ['one', 'two', 'three']) {
     it(`lies on the same squares of both and goes the same way, with a clear pace at either end: ${key}`, () => {
-      const kinds = [...Arenas.kinds, 'under-the-hall', 'under-the-hall-2', 'under-the-hall-3', 'over-the-gate'];
+      const kinds = [...Arenas.kinds, 'under-the-hall', 'under-the-hall-2', 'under-the-hall-3', 'over-the-gate',
+        ...GatehouseFloors.kinds];
       const stairs = kinds.flatMap(kind => {
         const laid = ArenaBook.all.laid(kind, key);
         return laid.plan.leaving.filter(l => l.by === 'stair' && l.goes === 'down')

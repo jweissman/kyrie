@@ -24,7 +24,7 @@ export class ArenaDraft {
   private readonly marks: StructureMark[] = [];
   private readonly fixtures: StructureFixture[] = [];
   private readonly spans: StructureSpan[] = [];
-  private static readonly toward = [[1, 0], [0, 1], [-1, 0], [0, -1]] as const;
+  static readonly toward = [[1, 0], [0, 1], [-1, 0], [0, -1]] as const;
   constructor(private readonly key: string, private readonly size: Point) { this.chance = new Chance(key); }
   static box(x: number, y: number, w: number, h: number): Point[] {
     return [[x, y], [x + w, y], [x + w, y + h], [x, y + h]];
@@ -161,15 +161,23 @@ export class ArenaDraft {
   }
   // A round pool within a rim, so far across with that; what is marked after it lies on its bed.
   pool(id: string, [x, y]: Point, across: number): this {
-    const room = this.rooms[0]!.id, r = across / 2 - 0.85, rim = 0.24, up = rim * 1.15, n = 96;
-    const at = ArenaDraft.round([x, y], [r, r], n);
-    this.mark(ArenaDraft.round([x, y], [r + 0.3, r + 0.3], n), { lies: 'bed', through: 0.04 });
+    const room = this.rooms[0]!.id;
+    this.mark(ArenaDraft.bed([x, y], across), { lies: 'bed', through: 0.04 });
     this.fixtures.push({ kind: 'basin', id, room, at: [x - across / 2, y - across / 2, across, across], facing: 1 });
+    this.water.push(ArenaDraft.still(`${room}/${id}`, [x, y], across));
+    return this;
+  }
+  // The bed of such a pool, and the water in it.
+  static bed(middle: Point, across: number): Point[] {
+    const r = across / 2 - 0.55;
+    return this.round(middle, [r, r], 96);
+  }
+  static still(name: string, [x, y]: Point, across: number): Pool {
+    const r = across / 2 - 0.85, rim = 0.24, up = rim * 1.15, at = this.round([x, y], [r, r], 96);
     // The near side of the rim stands up before the water's edge.
     const seen = at.map(([a, b]): Point => ArenaDraft.near([a, b <= y - up / 2 ? b
       : Math.max(y - up / 2, y - up + Math.sqrt(Math.max(0, r * r - (a - x) ** 2)))]));
-    this.water.push({ name: `${room}/${id}`, at, seen, rim, deep: 0.3 });
-    return this;
+    return { name, at, seen, rim, deep: 0.3 };
   }
   // What stands about it where nobody goes, to be seen and no more.
   beyond(kind: StructureThing, [x, y]: Point, [w, h]: Point = [1, 1]): this {
