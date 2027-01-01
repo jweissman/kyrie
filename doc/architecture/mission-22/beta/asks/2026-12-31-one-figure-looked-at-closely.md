@@ -13,6 +13,11 @@
 > using/chaining effects and metamagic in unusual ways (contingency+blink+echo+time step to create ten temporal clones and all of them
 > fire an energy weapon for 10x radiant damage etc)
 
+Later the same evening:
+
+> Right, it might not literally be that formula -- it's some kind of _time step_ like effect into a contingencied _living echo_
+> (something like _mirror image_ but it copies your spelling) with other metamagic
+
 ## The lead's reading
 
 - The page and the body: DR-697, OR-14191 and OR-14192.

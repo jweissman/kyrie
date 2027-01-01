@@ -1528,6 +1528,8 @@ Feature: Spellcasting
   Scenario: The mathematician's impossible things are chains of common effects, and each can be read line by line
     Wanted: "using/chaining effects and metamagic in unusual ways (contingency+blink+echo+time step to create ten temporal clones and all of
       them fire an energy weapon for 10x radiant damage etc)" | the owner, 31 December (asks/2026-12-31-one-figure-looked-at-closely.md; DR-699)
-    How: effects that take effects: one that waits, one that repeats, one that is done in uncounted time. Acceptance: the ten selves come of
-      four common effects with no code of their own, and ten shots are resolved as ten; the chain is written out with a line to a step;
-      a step taken away makes the lesser thing that is left and no error; a mage given the same four can do it
+    How: effects that take effects: one that waits, one that is done in uncounted time, and a living echo, "something like mirror image but
+      it copies your spelling". Acceptance: the echo is a spell of the catalogue that a mage may learn; laid in a time step and held by a
+      contingency, it repeats one shot with its metamagic, and nine shots are resolved as nine, each with its own mark; what breaks a
+      mirror image breaks an echo; no step has code for the chain; the chain is written out with a line to a step; a step taken away
+      makes the lesser thing that is left and no error

@@ -6005,7 +6005,11 @@ using/chaining effects and metamagic in unusual ways (contingency+blink+echo+tim
 an energy weapon for 10x radiant damage etc)". The lead's calls, which can be taken back:
 
 - **There is no spell named for a trick.** A trick is a chain of effects that others have, each by the rules, and the rules do the rest.
-  If the chain of the ten selves is not worth ten shots, the fault is in the rules and is mended there.
+  If a chain is not worth what it should be, the fault is in the rules and is mended there.
+- **The first chain is the living echo.** It is a spell any mage may learn: Mirror Image, but the images cast what their maker casts. It is
+  laid in a time step, held by a contingency till the first shot, and the metamagic goes on that one shot and so on all of them.
+- **An echo copies the casting and not the harm.** Each shot has its own mark and is resolved by itself. Whatever breaks a mirror image
+  breaks an echo, and that is a foe's answer to it. Mirror Image stops at eight; to have more is a thing for a player to find.
 - **So effects must compose.** One waits on another, one is done again by an echo, one is done in time that is not counted. They are values
   that go into one another, and no list of permitted pairs is kept.
 - **It is set out beforehand.** The mathematician's work is in the quiet before, when a chain is laid and its condition named. In the fight
