@@ -477,6 +477,7 @@
 // The way to the one small trouble of the town's own hex (RegionElements.home): there once somebody has told of it.
 --- returntrack
   Passage {door}_track {!track} is path between {t}_wood_edge and {door} taking 30 minutes hidden until {fact}.
+  Initially Set wayOff({fact}) to {off}.
 // And what of it is seen from the edge of the wild, by a company that has been below, without anybody's telling.
 --- returnglimpse
   Rule {id}_glimpse at {t}_wood_edge when {t}_deepest(party) >= 1 and dark() and not knows(party, {fact}) says {!seen} teaches {fact} { }

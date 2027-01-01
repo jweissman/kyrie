@@ -89,6 +89,27 @@ describe('a trouble somebody knows of', () => {
     expect(after[0]).toContain('Set out to carry the bread to Gil');
     expect(after.flat().filter(r => r.includes('the grinding'))).toEqual([]);
   });
+  // Whose turn it is. The innkeeper's word of a great house had waited behind one of a room in the barley, whose way
+  // nobody had measured and which passed for the nearest; and every saying had been counted, where troubles are meant.
+  it('waits for one that is nearer, and for anybody who has told the company of fewer', async () => {
+    const t = await Troubled.start(`${Troubled.both} Place forge "the forge" is room within ley.
+      Passage forge_door "the forge door" is path between green and forge taking 1 minutes.
+      Person ivo "Ivo" at forge { Role "a smith". Peaceable. Pronouns he. }
+      Place pit "the pit" is room outdoors. Passage cut "the cut" is path between road and pit taking 5 minutes.
+      Entity pit_told: fact "Somebody digs at the pit.". Initially Assert leadsTo(pit_told, pit).
+      Entity saying: fact "It will rain.". Initially Assert toldBy(party, ivo, saying).
+      Initially Assert bringsUp(ivo, pit_told).
+      Initially Set wayOff(mill_told) to 1. Initially Set wayOff(pit_told) to 2.
+      Rule pit_said when bringingUp(?who, pit_told) says "'Somebody digs at the pit,' says {?who}." teaches pit_told { Assert toldBy(party, ?who, pit_told). Retract bringingUp(?who, pit_told). }`);
+    const told = () => ['mill', 'hut', 'pit'].filter(x =>
+      t.campaign.world.related('toldBy', 'party').some(r => r.args[2] === `t__${x}_told`));
+    await t.play('To the green');
+    expect(told()).toEqual(['hut']);
+    await t.play('==day 2 12:00');
+    expect(told()).toEqual(['hut', 'pit']);
+    await t.play('==day 3 12:00');
+    expect(told()).toEqual(['mill', 'hut', 'pit']);
+  });
   it('is said where they are too, and once', async () => {
     const t = await Troubled.start('', 'shrine');
     await t.play('Wait a while');
