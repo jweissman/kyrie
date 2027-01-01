@@ -37,7 +37,8 @@ export class FigureSheet {
       const s = a * Solids.wide, t = b * Solids.wide, u = c * Solids.wide;
       for (let k = 0; k < 3; k++) {
         const at = k === 0 ? s : k === 1 ? t : u;
-        Scan.at[k * 2] = foot[0] * fine + corners[at]! * by; Scan.at[k * 2 + 1] = foot[1] * fine + corners[at + 1]! * by;
+        Scan.at[k * 2] = foot[0] * fine + corners[at]! * by; Scan.at[k * 2 + 1] = foot[1] * fine + corners[at + 1]!
+          * by;
       }
       Scan.over(this.wide, this.tall, (at, q, r) => {
         const p = 1 - q - r, deep = p * corners[s + 2]! + q * corners[t + 2]! + r * corners[u + 2]!;
@@ -76,17 +77,21 @@ export class FigureSheet {
     const x = ways[s * 3]!, y = ways[s * 3 + 1]!, z = ways[s * 3 + 2]!, long = Math.sqrt(x * x + y * y + z * z) || 1;
     const faces = (x * lx + y * ly + z * lz) / long;
     const lit = faces > 0 ? light.reaches(seen[s * 3]!, seen[s * 3 + 1]!, seen[s * 3 + 2]!) : 0;
-    const own = faces > 0 ? 0.69 * (0.8 + 0.2 * lit) + lit * Math.min(0.54, 0.43 * faces) : 0.56 + 0.43 * Math.max(-0.53, faces);
-    return own * (0.9 + 0.1 * Math.sqrt(Math.max(0, (y * Space.eye[1] + z * Space.eye[2]) / long))) * (1 - 0.5 * this.edge(s));
+    const own = faces > 0 ? 0.69 * (0.8 + 0.2 * lit) + lit * Math.min(0.54, 0.43 * faces) : 0.56 + 0.43
+      * Math.max(-0.53, faces);
+    return own * (0.9 + 0.1 * Math.sqrt(Math.max(0, (y * Space.eye[1] + z * Space.eye[2]) / long)))
+      * (1 - 0.5 * this.edge(s));
   }
   private edge(s: number): number {
     const { near, wide, cell: { unit, fine } } = this, off = Math.max(1, Math.round(unit * fine / 130));
     let most = 0;
-    for (const at of [s - off, s + off, s - off * wide, s + off * wide]) { most = Math.max(most, (near[at] ?? -1e9) - near[s]!); }
+    for (const at of [s - off, s + off, s - off * wide, s + off * wide]) { most = Math.max(most,
+      (near[at] ?? -1e9) - near[s]!); }
     return Math.max(0, Math.min(1, (most - 2.4) / 5));
   }
   picture(): Uint8ClampedArray<ArrayBuffer> {
-    const { size: [wide, tall], fine } = this.cell, out = new Uint8ClampedArray(wide * tall * 4), { inks } = this.solids;
+    const { size: [wide, tall], fine } = this.cell, out = new Uint8ClampedArray(wide * tall * 4),
+      { inks } = this.solids;
     for (let n = 0; n < wide * tall; n++) {
       const from = Math.floor(n / wide) * fine * this.wide + n % wide * fine;
       let r = 0, g = 0, b = 0, many = 0;
