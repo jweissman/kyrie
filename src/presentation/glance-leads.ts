@@ -166,12 +166,14 @@ export class GlanceLeads {
   // That one held is the company's to take up is said of a page with the row that takes it up, and of no other: the row
   // gives its place after six decisions unchosen, and waits for a danger here (folded), and the page had said it was
   // there for all that, or said nothing (OR-13722). Without it, where they are to be followed; and nothing, where the
-  // company was only told of what there is, which is no page of its Notes (Undertakings.unasked).
-  static offered(leads: Leads, { screen }: GlancePage): Leads {
+  // company was only told of what there is, which is no page of its Notes (Undertakings.unasked). Where one was set
+  // aside, that it waits, and for what (SetAsideWaits), names what is held and stands for both.
+  static offered(leads: Leads, { campaign, screen }: GlancePage): Leads {
     const { continuance, ...rest } = leads;
     if (continuance?.said !== AimContinuity.unfollowed || this.taking(leads)) { return leads; }
-    return screen.aims?.some(a => !a.unasked)
-      ? { ...rest, continuance: { ...continuance, said: AimContinuity.noted } } : rest;
+    const said = (screen.engaged ? undefined : SetAsideWaits.said(campaign, screen))
+      ?? (screen.aims?.some(a => !a.unasked) ? AimContinuity.noted : undefined);
+    return said ? { ...rest, continuance: { ...continuance, said } } : rest;
   }
   // The row of the page that takes an aim up, where there is one.
   static taking({ acts, pull }: Pick<Leads, 'acts' | 'pull'>): Promoted | undefined {

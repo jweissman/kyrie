@@ -1,7 +1,6 @@
 import type { CampaignView } from '../campaign-view';
 import { Costs } from '../costs';
 import { AimBesides } from './aim-besides';
-import { AimContinuity } from './aim-continuity';
 import { ArrivalAttention } from './arrival-attention';
 import { Compass } from './compass';
 import { DecisionFrame } from './decision-frame';
@@ -109,13 +108,12 @@ export class Glance {
       ...stood.length ? { stood } : {}, ...still ? { still } : {}, ...after ? { after } : {} };
   }
   // What it says of the company and of the way on: how each stands, what bars it, and why the gold stops.
-  // With none followed, why the one set aside is not gone back to (SetAsideWaits); not over a hand of cards. That line
-  // names what is held, and stands for the page's word that there are aims in the Notes (GlanceLeads.offered).
+  // With none followed, why the one set aside is not gone back to (SetAsideWaits); not over a hand of cards. Once, where
+  // that is already what the page says of the aims it holds (GlanceLeads.offered).
   private static wants({ campaign, screen, reading, helped, leads }: GlancePage): Wants {
     const { acts, continuance, past } = leads, offered = GlanceLeads.taking(leads)?.aim;
     const aside = screen.engaged ? undefined : SetAsideWaits.said(campaign, screen, offered);
-    const gold = [...GoldSaid.drawn(continuance, helped, acts, past)
-      .filter(said => !aside || said !== AimContinuity.noted), ...aside ? [aside] : []];
+    const gold = [...new Set([...GoldSaid.drawn(continuance, helped, acts, past), ...aside ? [aside] : []])];
     return { state: this.state(screen, gold), gold,
       bars: [...ThreatBearing.beyond(screen, gold), ...Threshold.barred(screen, reading.named, campaign)] };
   }
