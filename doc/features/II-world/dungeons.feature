@@ -1535,7 +1535,7 @@ Feature: Dungeons and sites
     Status: open (1 Jan)
     When: M22-beta, World
 
-  @OR-14332 @P3 @requirement
+  @OR-14337 @P3 @requirement
   Scenario: A place can be looked at from the eyes of whoever stands in it
     Wanted: "what the world would look like from the character's perspective" | the owner, 1 January (asks/2027-01-01-a-city-on-the-grid.md)
     How: a tiny experiment, when the finished bay of the quay stands (DR-724): the same record, solids and lights of the one engine, with the eye
