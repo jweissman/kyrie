@@ -8,10 +8,12 @@ import { WardFloors, type WardFloor } from './ward-floors';
 // (web/solids).
 export class KingsCourt {
   private static readonly floors: Readonly<Record<string, WardFloor>> = {
-    'kings-court': { floor: 0, name: 'The King\'s Court', asks: 'North, the house of the king; south, the Law Steps.',
+    'kings-court': { floor: 0,
+      own: { thing: 'the petitioners\' benches', who: 'Lord Warden Cassian Verrall' }, name: 'The King\'s Court', asks: 'North, the house of the king; south, the Law Steps.',
       start: [18, 26], theme: 'palace', stands: [{ id: 'by_the_fountain', at: [13.4, 20.5], facing: 0 },
         { id: 'stair_foot', at: [14, 14.4], facing: 1 }, { id: 'law_steps', at: [15.4, 26], facing: 0 }] },
-    'kings-court-gardens': { floor: 1, name: 'The king\'s gardens', asks: 'About the court, and over it.',
+    'kings-court-gardens': { floor: 1,
+      own: { thing: 'the sunniest spot of it', who: 'the small dog that belongs to nobody' }, name: 'The king\'s gardens', asks: 'About the court, and over it.',
       start: [18, 9], theme: 'palace', stands: [{ id: 'house_door', at: [15.6, 8.4], facing: 1 },
         { id: 'west_garden', at: [7.2, 15], facing: 0 }, { id: 'east_garden', at: [28.8, 15], facing: 2 }] } };
   static readonly kinds: readonly string[] = Object.keys(this.floors);

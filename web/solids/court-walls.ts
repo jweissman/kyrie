@@ -26,7 +26,7 @@ export class CourtWalls {
     masonry.cores([from, to], arch, 3.6, wall);
     masonry.arch(arch, wall, 15, 1.16);
     masonry.wall([from, to], [loft, up], [0.6, 0.5, 0.5, 0.5, 0.5], dressed);
-    masonry.core([from, to], [up, up + 2.6], loft);
+    masonry.core([from, to], [up, up + 2.54], loft);
   }
   private columns(): void {
     const { of } = this, { column } = CourtWalls, { wall, loft, up, columns } = court;

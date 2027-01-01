@@ -1,5 +1,9 @@
 import { grove } from './grove-measures';
 import type { Leafage } from './leafage';
+import { SquaredBody } from './solid-body';
+import { SolidChance } from './solid-chance';
+import type { U, V } from './solid-types';
+import { Ways } from './solid-ways';
 import type { Solids } from './solids';
 
 // What the grove ends in at its two sides, so that it is a room of the gardens: a clipped hedge, open where a way goes
@@ -19,20 +23,33 @@ export class GroveEdges {
     for (const [from, to] of [[-10.6, -5.4], [26.4, 31.6]] as const) { this.wood(from, to); }
   }
   private hedge(x: number, up: number, from: number, to: number): void {
-    const { of, leaves, leaves: { chance: r } } = this, tall = 1.45, half = 0.5;
-    of.piece({ at: [x, (from + to) / 2, up + tall / 2 - 0.1], half: [half - 0.08, (to - from) / 2 - 0.08, tall / 2], stuff: 'grass', shade: 0.45, round: 0.1, whole: true });
-    for (let y = from + 0.2; y < to; y += 0.3) {
-      for (let k = 0; k < 4; k++) {
-        const across = -half + (k + 0.5) / 4 * half * 2;
-        leaves.put({ kind: k % 2 ? 'mass' : 'ragged', at: [x + across + r.of(-0.06, 0.06), y + r.of(-0.1, 0.1), up + tall + r.of(-0.06, 0.06)], size: r.of(0.26, 0.36),
-          turn: r.of(0, 6.28), hue: r.of(0.2, 0.42), free: 0.25, shade: r.of(0.7, 0.95) });
-      }
+    const { of, leaves, leaves: { chance: r } } = this, long = to - from, look = GroveEdges.round.bind(undefined,
+      [x, up],
+      [from, to]);
+    of.hung({ many: [9, Math.ceil(long * 2.2)], stuff: 'leaf', shade: 0.5, whole: true, at: look,
+      about: GroveEdges.stem.bind(undefined, [x, up + 0.5], [from, to]) });
+    for (let y = from + 0.3; y < to; y += 0.6) {
+      of.bodies.push(new SquaredBody([x, y, up + 0.62], [0.36, 0.31, 0.5], Ways.plain));
     }
-    // The end that the eye looks at, and the side to the grove.
-    for (let i = 0; i < 16; i++) {
-      leaves.put({ kind: 'ragged', at: [x + r.of(-half, half), to, up + r.of(0.1, tall)], size: r.of(0.24, 0.34), turn: r.of(0, 6.28), hue: r.of(0.15, 0.35), free: 0.25,
-        shade: r.of(0.45, 0.7) });
+    // Clipped once, and grown since: leaf by leaf over all of it, thick on its top.
+    for (let i = 0; i < long * 34 + 30; i++) {
+      const across = 0.5 + 0.5 * r.of(-1, 1) * r.next() ** 0.4, [a, b, c] = look(across, i < 30 ? 1 - r.of(0,
+        0.5) / long : r.next());
+      leaves.put({ kind: i % 2 ? 'mass' : 'ragged', at: [a, b + 0.04, c + r.of(-0.02, 0.07)], size: r.of(0.2, 0.33),
+        turn: r.of(0, 6.28), hue: r.of(0.2, 0.46), free: 0.3,
+        shade: 0.5 + 0.42 * Math.max(0, c - up) / 1.4 + r.of(0, 0.12) });
     }
+  }
+  private static stem(this: void, [x, up]: U, [from, to]: U, down: number): V { return [x, from + (to - from) * down,
+    up]; }
+  // A long low loaf, no two places of which are quite as high or as wide, and which closes at its ends.
+  private static round(this: void, [x, up]: U, [from, to]: U, across: number, down: number): V {
+    const { noise } = SolidChance, y = from + (to - from) * down, end = Math.min(1, Math.min(y - from, to - y) / 0.5);
+    const shut = Math.sqrt(Math.max(0, 1 - (1 - end) ** 2)), turn = (1 - across) * Math.PI, [c, s] = [Math.cos(turn),
+      Math.sin(turn)];
+    const tall = (1.3 + 0.36 * noise(y * 0.8, x, 3) + 0.14 * noise(y * 2.3, x, 5)) * (0.3 + 0.7 * shut);
+    const wide = (0.5 + 0.2 * noise(y * 0.9, x, 9)) * (0.3 + 0.7 * shut);
+    return [x + Math.sign(c) * Math.abs(c) ** 0.6 * wide, y, up - 0.05 + Math.abs(s) ** 0.6 * tall];
   }
   // Past that the old wood goes on, of which only the tops are seen.
   private wood(from: number, to: number): void {

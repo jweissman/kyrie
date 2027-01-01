@@ -12,6 +12,7 @@ import { GroveGrown } from './grove-grown';
 import { grove } from './grove-measures';
 import { GroveRock } from './grove-rock';
 import { GroveTree } from './grove-tree';
+import { GroveWater } from './grove-water';
 import { Leafage } from './leafage';
 import { QuayJars } from './quay-jars';
 import { quay } from './quay-measures';
@@ -55,11 +56,12 @@ export class SolidPlaces {
   private static corner(): SolidPlace {
     const of = new Solids(), leaves = new Leafage(), lamp = Ways.unit([-0.72, 0.04, 0.58]);
     new GroveRock(of).put(); new GroveTree(of, leaves).put(); new GroveGround(of).put(); new GroveGrown(leaves).put();
-    new GroveEdges(of, leaves).put();
+    new GroveEdges(of, leaves).put(); new GroveWater(of).put();
     const { floats, faces, bodies } = of;
     return { solids: { floats, ...faces, bodies }, lamp, bright: 5, water: -9, edge: Infinity, foot: -50, lo: [-10, -3,
       -1.2],
       hi: [32, 33, 17], day: true, each: 0.5, crown: [9, 25, 20, 1], falls: [grove.fall, 0.9, 15.4, 3.4],
+      pools: GroveWater.pools, course: GroveWater.way, sounds: GroveWater.stones,
       airy: { leaves: leaves.cards, sheets: GroveGrown.sheets(lamp) } };
   }
   private static bay(): SolidPlace {

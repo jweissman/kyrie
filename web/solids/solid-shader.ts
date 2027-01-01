@@ -1,5 +1,6 @@
 import { Breeze } from './breeze';
 import { Dapple } from './dapple';
+import { gardenPool } from './garden-pool';
 import { wells } from '../effects/well-shader';
 import { Kinds } from './solid-kinds';
 
@@ -61,7 +62,7 @@ float seen(float px, float size) { return 1. - smoothstep(size * .25, size * .7,
 // light comes back to it. dark: what the lamp sees first, every way. lo, span: the box of the place. lamp: where, and
 // how bright; by day, which way the sun is. fallen: how much of it comes to a place, and from where (L).
 const spread = `float turn = 6.283 * fract(52.9829189 * fract(dot(gl_FragCoord.xy, vec2(.06711056, .00583715))));`;
-const lampLit = `uniform highp samplerCubeShadow dark; uniform vec4 falls; const vec4 crown = vec4(0.); float blown(vec2 p) { return 0.; } float gust(vec2 p) { return 0.; } float dappled(vec3 p) { return 1.; }
+const lampLit = `uniform highp samplerCubeShadow dark; uniform vec4 falls; float thrown(vec3 p, vec3 n) { return 0.; } float netted(vec2 p, vec2 go, float soft) { return 0.; } const vec4 crown = vec4(0.); float blown(vec2 p) { return 0.; } float gust(vec2 p) { return 0.; } float dappled(vec3 p) { return 1.; }
 const vec3 lampInk = vec3(1., .5, .19), skyInk = vec3(.25, .33, .5), none = vec3(.0016, .0022, .004);
 float shaded(vec3 p, vec3 n) {
   vec3 d = p + n * .035 - lamp.xyz; float far = length(d);
@@ -77,10 +78,24 @@ float fallen(vec3 p, vec3 n, out vec3 L) {
   L = lamp.xyz - p; float off = length(L); L /= off;
   return lamp.w / (.25 + off * off) * smoothstep(11., 2., off) * shaded(p, n);
 }`;
-// A low sun, and the whole sky.
+// A low sun, and the whole sky; and the net of light that water throws (DR-705, scripts/light-net.ts), the darker of
+// two readings of it, which go two ways and both with the stream. pools: the middle of each, how high it lies, and
+// half its width: what stands by one, or over it, has a little of that.
 export const sunLit = `uniform highp sampler2DShadow dark; uniform mat4 sun; ${Breeze.words}${Dapple.words}
 const vec3 lampInk = vec3(1., .74, .46), skyInk = vec3(.52, .66, .95), none = vec3(.0016, .0022, .004);
-uniform vec4 falls;
+uniform vec4 falls, pools[3]; uniform sampler2D tile;
+float netted(vec2 p, vec2 go, float soft) {
+  float t = when.x; float a = texture(tile, p * .27 + t * (vec2(.0092, .0051) - go * .27), soft).r, b = texture(tile, p.yx * .185 + .37 + t * (vec2(-.0047, .0073) - go.yx * .17), soft).r;
+  return min(a, b) * 1.25 + .2 * texture(tile, p * .11 + .61 - t * .0019, 1.6).r;
+}
+float thrown(vec3 p, vec3 n) {
+  float much = 0.;
+  for (int i = 0; i < 3; i++) {
+    vec2 d = p.xy - pools[i].xy; float up = p.z - pools[i].z, out_ = length(d * vec2(1., 1.4)) - pools[i].w;
+    much += step(0., up) * smoothstep(2.3, .1, up) * smoothstep(3.3, .2, out_) * (.35 + .65 * max(0., max(-n.z, -dot(n.xy, normalize(d)))));
+  }
+  return much < .01 ? 0. : much * netted(vec2(p.x + p.y * .3, p.z * 1.2 - p.y * .8), vec2(0.), 0.) * dappled(vec3(p.xy, p.z));
+}
 float shaded(vec3 p, vec3 n) {
   vec3 at = (sun * vec4(p + n * .07, 1.)).xyz * .5 + .5; float s = 0.; ${spread}
   for (int i = 0; i < 5; i++) {
@@ -106,14 +121,17 @@ const roughness = `float rough(vec3 p) {
   }
   if (${Kinds.is('clay')}) { return .5 * noise(vec3(1., 1., 26.) * p) * seen(px, .04) + .6 * noise(p * 4.); }
   if (${Kinds.is('iron', 'flame', 'gold', 'cloth', 'net', 'pool', 'fall', 'pane')}) { return 0.; }
-  if (${Kinds.is('bark')}) { return noise(vec3(q.x * 30., q.y * 2.6, own * 9.)) * .9 + noise(vec3(q.x * 74., q.y * 9., 2.)) * .3; }
-  if (${Kinds.is('grass')}) { return noise(at * vec3(6.5, 4.2, 1.)) * 1.2; }
-  if (${Kinds.is('rock')}) { return noise(at * vec3(1.6, 1.6, 4.)) * 1.3 + noise(at * 5.3) * .7 + noise(at * 15.) * .35 * seen(px, .07); }
+  if (${Kinds.is('bark')}) { return noise(vec3(q.x * 30., q.y * 2.6, own * 9.)) * .9 + noise(vec3(q.x * 74., q.y * 9., 2.)) * .3 + noise(at * 46.) * .1 * seen(px, .045); }
+  if (${Kinds.is('grass')}) { return noise(at * vec3(6.5, 4.2, 1.)) * 1.2 + noise(at * vec3(44., 15., 9.)) * .5 * seen(px, .05); }
+  if (${Kinds.is('rock')}) { return noise(at * vec3(1.6, 1.6, 4.)) * 1.3 + noise(at * 5.3) * .7 + noise(at * 15.) * .35 * seen(px, .07) + noise(at * 41.) * .16 * seen(px, .045); }
   return noise(p * 2.7) * 1.2 + noise(p * 7.1 + 3.) * .55 * seen(px, .14) + noise(p * 19. + 7.) * .3 * seen(px, .05)
-    - .35 * smoothstep(.72, .95, noise(p * 6.3 + 31.)) * seen(px, .12);
+    + noise(p * 47.) * .15 * seen(px, .045) - .35 * smoothstep(.72, .95, noise(p * 6.3 + 31.)) * seen(px, .12);
 }`;
 // What colour a stuff is, how wet, and how it shines: of stone, wood, clay and the rest.
-const stone = `void paved() {
+const stone = `// The finest that is seen, which is one or two points wide at the nearest; and a dark line that wanders.
+float finest(float much) { return 1. + much * ((noise(at * 43.) - .5) * 1.5 * seen(px, .05) + (noise(at * 87.) - .5) * seen(px, .026)); }
+float crack(vec3 p, float wide) { float d = abs(noise(p) - .5); return smoothstep(wide + px * 1.5, wide * .3, d); }
+void paved() {
   ink = mix(vec3(.175, .165, .15), vec3(.115, .122, .13), smoothstep(.15, .85, own * .75 + broad * .4));
   ink *= .72 + .42 * broad + .26 * (h - .6);
   ink = mix(ink, ink * 1.55, worn * .6 * step(.2, N.z));
@@ -129,6 +147,7 @@ const stone = `void paved() {
     ink = mix(ink, vec3(.06, .075, .04), .5 * smoothstep(.1, .6, edge) * smoothstep(.45, .7, damp) * step(at.z, -.3));
   }
   float pool = smoothstep(.53, .62, damp + .05 * (own - .5) - .03 * (h - .7)) * smoothstep(.3, 0., edge);
+  ink *= finest(.55) * (1. - .34 * crack(at * vec3(1.1, 1.1, .7) + own * 40., .005) * smoothstep(.55, .6, own) * smoothstep(.45, .6, mid));
   if (!${Kinds.is('wet')}) { wet = max(wet, pool * smoothstep(.8, .97, N.z) * .9); }
 }
 void walled() {
@@ -138,14 +157,14 @@ void walled() {
   float foot = smoothstep(1.05, .05, at.z - .9 * (damp - .35)) * step(-.1, at.z) * step(at.z, 3.5);
   ink = mix(ink, ink * vec3(.3, .33, .25), foot * .9); wet = foot * .35;
   float run = smoothstep(.55, .8, noise(vec3(at.x * 2.6, 3., at.z * .35))) * smoothstep(.4, .7, broad);
-  ink *= 1. - .35 * run;
+  ink *= (1. - .35 * run) * finest(.5);
 }`;
 const others = `void wooden(vec3 p) {
   float along = noise(p * vec3(.9, 13., 13.));
   float line = smoothstep(.56, .74, noise(p * vec3(.5, 21., 21.) + 5.)) * seen(px, .05);
   ink = mix(vec3(.225, .17, .118), vec3(.18, .158, .132), own) * (.7 + .44 * along) * (1. - .4 * line);
   ink *= .8 + .36 * broad; ink = mix(ink, vec3(.32, .26, .19), worn * .45);
-  ink *= 1. - .35 * smoothstep(.5, 0., at.z) * step(0., at.z); gloss = .16;
+  ink *= (1. - .35 * smoothstep(.5, 0., at.z) * step(0., at.z)) * (1. + .5 * (noise(p * vec3(2., 60., 60.)) - .5) * seen(px, .04)); gloss = .16;
 }
 void fired() {
   float pot = fract(own * 7.);
@@ -172,7 +191,13 @@ void grassed() {
   ink = mix(vec3(.022, .05, .014), vec3(.07, .105, .026), tuft * .7 + blade * .5 + .25 * (broad - .5));
   ink = mix(ink, vec3(.075, .055, .032) * (.6 + .8 * tuft), bare * .6);
   float trod = smoothstep(.3, .62, edge + .5 * (tuft - .5) + .25 * (mid - .5)); ink = mix(ink, vec3(.088, .066, .04) * (.65 + .6 * tuft), trod * .85); bare = max(bare, trod);
-  float bank = smoothstep(-.03, -.13, at.z); ink = mix(ink, vec3(.05, .042, .03) * (.5 + tuft), bank); wet = bank * .7;
+  // Blade by blade, and a daisy here and there where nobody walks.
+  float thin = (noise(at * vec3(58., 19., 9.)) - .5) * seen(px, .04) + (noise(at * vec3(31., 10., 9.) + 7.) - .5) * seen(px, .07);
+  ink *= 1. + thin * mix(1.5, .8, trod);
+  vec2 g = at.xy * 3.1, cell = floor(g); float odd = fract(sin(dot(cell, vec2(12.99, 78.23))) * 43758.5), other = fract(odd * 91.7);
+  float daisy = length(g - cell - .25 - .5 * vec2(other, fract(other * 53.))) * step(.9, odd + .3 * (mid - .5)) + step(odd + .3 * (mid - .5), .9);
+  ink = mix(ink, mix(vec3(.5, .5, .46), vec3(.5, .33, .03), smoothstep(.055, .03, daisy)), smoothstep(.13, .09, daisy) * (1. - trod) * seen(px, .08) * step(.5, N.z));
+  float bank = smoothstep(-.03, -.13, at.z); bank = max(bank, smoothstep(-.1, -.4, edge)); ink = mix(ink, vec3(.05, .042, .03) * (.5 + tuft), bank); wet = bank * .25;
   ink *= 1. + (1. - bare) * max(0., k - .2) * (.35 + .5 * sin(blown(at.xy) * 5. + tuft * 5.)) * .8; gloss = .05;
 }
 // Living rock: in beds, dark where it is wet, and with moss on whatever looks up.
@@ -182,13 +207,14 @@ void rocky() {
   ink *= .55 + .45 * smoothstep(.2, .42, noise(at * vec3(1.1, 1.1, 2.4) + 9.)) ; ink *= .75 + .5 * noise(at * 16.);
   float by = smoothstep(4.2, 1., abs(at.x - falls.x)) * step(.01, falls.y), moss = smoothstep(.25, .8, N.z + .5 * (mid - .5) + .25 * by);
   ink = mix(ink, vec3(.05, .085, .018) * (.5 + 1.1 * noise(at * 11.)), moss * smoothstep(.28, .55, damp + .25 * by) * .92);
+  ink *= finest(.8) * (1. - .42 * crack(at * vec3(.8, .8, 1.7) + 5., .007) * smoothstep(.35, .6, mid)) * (1. - .3 * crack(at * vec3(3.4, 3.4, 1.3), .008) * smoothstep(.5, .7, noise(at * .8 + 3.)));
   ink = mix(ink, ink * .42, max(by * .8, smoothstep(.6, .8, run) * .6)); wet = by * .5 * (1. - moss); gloss = .2;
 }
 void barked() {
   float ridge = noise(vec3(q.x * 30., q.y * 2.6, own * 9.)), fine = noise(vec3(q.x * 74., q.y * 9., 2.)) * seen(px, .06);
   ink = mix(vec3(.05, .038, .028), vec3(.2, .155, .11), smoothstep(.3, .75, ridge * .8 + fine * .35)) * (.7 + .6 * mid);
   float moss = smoothstep(.5, .75, noise(at * 1.3) + .3 * N.z + .28 * smoothstep(3., 0., at.z));
-  ink = mix(ink, vec3(.055, .09, .02) * (.5 + noise(at * 13.)), moss * .85); gloss = .05;
+  ink = mix(ink, vec3(.055, .09, .02) * (.5 + noise(at * 13.)), moss * .85) * finest(.7); gloss = .05;
 }
 void coloured(vec3 p) {
   if (${Kinds.is('paving', 'wet')}) { paved(); } else if (${Kinds.is('wall')}) { walled(); } else if (${Kinds.is('wood')}) { wooden(p); }
@@ -220,7 +246,7 @@ ${grain}${inPlace}`,
   `
 uniform vec4 rows;
 float px, h, broad, mid, worn, wet = 0., gloss = .12, damp; vec3 N, ink;
-${roughness}${stone}${others}
+${roughness}${stone}${others}${gardenPool}
 vec3 turned(vec3 p) {
   vec3 on = ${Kinds.is('clay')} ? at : q, dx = dFdx(on), dy = dFdy(on), X = dFdx(at), Y = dFdy(at);
   float amp = ${Kinds.is('wood')} ? .012 : ${Kinds.is('rock')} ? .09 : ${Kinds.is('bark')} ? .11 : ${Kinds.is('clay')} ? .014 : ${Kinds.is('wall')} ? .034 : .024;
@@ -251,19 +277,12 @@ void main() {
   float air = max(0., o.a * .75 + 3. * dot(o.rgb - .502, bent)); air = mix(air, air * air, .25);
   float fall = fallen(at, N, L);
   air = max(air * (1. - .62 * crown.w), .2 * crown.w);
-  vec3 c = ink * (skyInk * air * .9 + lampInk * (fall * max(0., dot(bent, L) * .92 + .08) + k * k * lamp.w * 1.5));
+  float flung = ${Kinds.is('rock', 'bark')} ? thrown(at, N) : 0.;
+  vec3 c = ink * (lampInk * flung * lamp.w * 1.5 + skyInk * air * .9 + lampInk * (fall * max(0., dot(bent, L) * .92 + .08) + k * k * lamp.w * 1.5));
   float sharp = mix(gloss * 60. + 6., 130., wet);
   float spec = pow(max(0., dot(mix(bent, N, min(1., wet * 1.1)), normalize(L + V))), sharp) * (sharp + 8.) / 25.;
   c += lampInk * spec * mix(gloss * .1, .28, wet) * fall + skyInk * air * wet * .07 * (1. - .5 * N.z);
-  // Small water by day has in it whatever is behind it: the fall, the rock, and the sky past that.
-  if (${Kinds.is('pool')} && falls.y > 0.) {
-    vec3 R = reflect(-V, N); float to = (at.y - shade) / max(.05, -R.y); vec2 hit = vec2(at.x + R.x * to * 2., at.z + R.z * to);
-    float white = smoothstep(falls.y * 1.5, falls.y * .5, abs(hit.x - falls.x)) * (.7 + .5 * noise(vec3(hit.x * 4., hit.y * .8 + when.x * 2., 1.)));
-    float stone = noise(vec3(hit * .9, 4.)), froth = smoothstep(1.35, .2, length((at.xy - vec2(falls.x, shade + .9)) * vec2(.72, 1.25)) + .7 * (noise(vec3(at.xy * 3.2, when.x * 1.3)) - .5));
-    c = vec3(.004, .013, .012) + skyInk * air * .03 + mix(vec3(.02, .028, .022) * (.5 + stone), vec3(.2, .25, .27), white) * .6;
-    c += lampInk * fall * (.035 + .05 * smoothstep(.55, .8, noise(vec3(at.xy * 5., when.x * .8))));
-    c = mix(c, skyInk * .32 + lampInk * (.06 + fall * .3), pow(clamp(froth, 0., 1.), 1.4) * (.35 + .45 * noise(vec3(at.xy * 7., when.x * 2.))));
-  }
+  if (${Kinds.is('pool')} && falls.y > 0.) { c = pooled(L, air, fall); }
   if (${Kinds.is('flame')}) { float core = clamp(dot(N, V), 0., 1.);
     c = mix(vec3(2.6, .95, .2), vec3(7., 4.4, 1.9), core * core); }
   colour = vec4(mix(none, c, faded(at) * smoothstep(-.6, -2.6, at.z - lo.z - span.z)

@@ -86,6 +86,13 @@ export class HallSound {
     }
     this.hiss(on, to, { from: 5200, to: 2400, narrow: 1.2, loud: 0.2, long: 0.05 });
   }
+  // A stone that is set to ring, and dies away slowly; and its own overtone with it, for as long as a blow lasts.
+  rings(pitch: number): void {
+    const on = this.context();
+    if (!on) { return; }
+    HallSound.note(on, on.destination, { from: pitch, to: pitch * 0.998, loud: 0.16, long: 1.9 });
+    HallSound.note(on, on.destination, { from: pitch * 2.76, to: pitch * 2.75, loud: 0.05, long: 0.5 });
+  }
   // Fainter with its distance, and on its own side.
   private static from(on: AudioContext, [x, y]: Point, [ax, ay]: Point): AudioNode {
     const loud = on.createGain(), side = on.createStereoPanner(), far = Math.hypot(x - ax, y - ay);
