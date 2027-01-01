@@ -1,4 +1,7 @@
 import { expect, test } from 'bun:test';
+import { CreaturesTold } from '../src/cli/creatures-told';
+import { SiteBuild } from '../src/cli/site-build';
+import { BeastList } from '../web/arenas/beasts/beast-list';
 import { BeastMade } from '../web/arenas/beasts/beast-made';
 import { BeastPlayed } from '../web/arenas/beasts/beast-played';
 import { Beasts } from '../web/arenas/beasts/beasts';
@@ -134,4 +137,19 @@ test('a crowd of one name stand alike and are not dressed alike', () => {
     expect([name, new Set(all.map(d => d.stance)).size]).toEqual([name, 1]);
     expect([name, new Set(all.map(d => JSON.stringify(d.look))).size]).toEqual([name, Peoples.many]);
   }
+});
+test('the page has every creature once, under the body it is made as or with those that have none yet', async () => {
+  const told = await CreaturesTold.all(SiteBuild.root), list = new BeastList(told);
+  const shown = list.forms.flatMap(f => f.made), wanting = list.wanting.flatMap(([, names]) => names);
+  expect(shown.length + wanting.length).toBe(told.length);
+  expect(list.count(false)[0] + list.count(true)[0]).toBe(shown.length);
+  expect(list.count(false)[1]).toBe(creatures.length);
+  expect(new Set(list.forms.map(f => f.id)).size).toBe(list.forms.length);
+  // All of them stand in one mesh there, whose corners are told by a short number.
+  const mesh = FigureMesh.mesh();
+  new PeopleMesh(mesh, new Tailor(mesh));
+  for (const { id, beast } of list.forms) { if (beast) { BeastMade.into(mesh, id, beast); } }
+  const whole = mesh.made();
+  expect(whole.corners.length / Mesh.wide).toBeLessThan(65536);
+  expect(shown.map(m => BeastList.model(m)).every(m => m.beast ?? m.people)).toBe(true);
 });

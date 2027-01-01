@@ -10,6 +10,7 @@ import { BuildStamp } from '../session/build-stamp';
 import { HeadsMade } from './heads-made';
 import { PackTelling } from '../presentation/pack-told';
 import { HallPack } from '../survival/hall-pack';
+import { CreaturesTold } from './creatures-told';
 import { ScriptText } from './script-text';
 import { StartSnapshotFiles } from './start-snapshot-files';
 import { createElement } from 'react';
@@ -179,6 +180,7 @@ export class SiteBuild {
     await this.arenas(out);
     await this.hall(out);
     await this.pack(out);
+    await this.beasts(out);
     await writeFile(join(out, '.nojekyll'), '');
     await writeFile(join(out, 'version.json'), `${JSON.stringify({ commit: this.commit(), built: new Date().toISOString() })}\n`);
     const handbooks = new Handbooks(this.root, CanonVocabulary.context(), CatalogContext.canon);
@@ -230,6 +232,15 @@ export class SiteBuild {
       outdir: to, naming: 'pack-rules.js', minify: true, plugins: SiteBuild.engines, define: SiteBuild.ruled() });
     if (!page.success || !rules.success) { throw new AggregateError([...page.logs, ...rules.logs], 'Pack build failed'); }
     for (const file of ['index.html', 'pack.css']) { await cp(join(from, file), join(to, file)); }
+  }
+  // And every beast and people in the round, to be looked through (web/arenas/beasts, OR-14320).
+  static async beasts(out: string) {
+    const from = join(this.root, 'web/arenas/beasts'), to = join(out, 'arenas/beasts');
+    const page = await Bun.build({ entrypoints: [join(from, 'beasts-main.ts')], target: 'browser', format: 'iife',
+      outdir: to, naming: 'beasts.js', minify: true,
+      define: { KYRIE_CREATURES: JSON.stringify(await CreaturesTold.all(this.root)) } });
+    if (!page.success) { throw new AggregateError(page.logs, 'Beasts build failed'); }
+    for (const file of ['index.html', 'beasts.css']) { await cp(join(from, file), join(to, file)); }
   }
   // What a worker of the rules alone is built with.
   private static ruled(): Record<string, string> {

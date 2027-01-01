@@ -1490,7 +1490,8 @@ Feature: Dungeons and sites
       for whatever has them (wings.ts), and people, who are the figure in the round by their people's measures, hair and arms
       (peoples.json); which of them a creature is made as is read from its name, type, size and blows (rule.ts, kin.json), and it is
       drawn well only if it has what it is known by (test/beasts.test.ts). Of the books' 445, 172 well and 97 passably; of the game's
-      own 142, 62 and 42
+      own 142, 62 and 42. A page from the arenas' own list (/arenas/beasts) has all of them on one sheet, whole or in outline,
+      and turns any one about, with the creatures made as it is (test/beasts-browser.test.ts)
     Status: open (1 Jan)
     When: M22-beta, Game
 
