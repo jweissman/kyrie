@@ -1,0 +1,69 @@
+/* What the mage wears and carries (OR-14294): the numbers, the body and the pack, left to right, and the spells under
+   them. Its faces and inks are the foundations'. */
+html, body { margin: 0; min-height: 100%; background: var(--ground); color: var(--ivory); }
+.pack-page { box-sizing: border-box; min-height: 100vh; min-height: 100dvh; display: grid; justify-content: center; align-content: center;
+  gap: 24px 40px; padding: 24px; grid-template: "numbers body pack" auto "numbers spells spells" auto / 290px calc(3 * var(--cell) + 12px) calc(5 * var(--cell) + 40px);
+  font: 400 16px/1.45 var(--told); user-select: none; -webkit-user-select: none; --cell: 78px; }
+.pack-page button { font: inherit; color: inherit; background: none; border: 0; padding: 0; text-align: left; cursor: pointer; }
+.pack-page :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.pack-numbers { grid-area: numbers; display: flex; flex-direction: column; gap: 4px; }
+.pack-page .pack-number { display: grid; grid-template-columns: auto 1fr; gap: 0 10px; align-items: baseline; padding: 8px 12px;
+  border-radius: var(--radius-control); }
+.pack-number:hover { background: var(--surface); }
+.pack-number .l, .pack-number .n { grid-column: 1 / -1; color: var(--dim); font: 400 14px/1.3 var(--do); }
+.pack-number b { font: 400 26px/1.2 var(--do); font-variant-numeric: tabular-nums; }
+.pack-number .would { font: 600 22px/1.2 var(--do); font-variant-numeric: tabular-nums; }
+.pack-number[data-would] b { color: var(--faint); }
+.pack-load { margin: 8px 12px; color: var(--dim); font: 400 14px/1.3 var(--do); }
+.pack-says { min-height: 190px; padding: 12px; border-top: 1px solid var(--edge); }
+.pack-says h2 { margin: 0 0 4px; font: 500 18px/1.3 var(--told); }
+.pack-says p { margin: 0 0 6px; color: var(--dim); }
+.pack-says .then { color: var(--ivory); }
+.pack-says .changes { display: none; }
+.pack-body { grid-area: body; display: grid; gap: 6px; align-content: start; grid-template-areas: "light head neck" "cloak body arms"
+  "weapon hands shield" "ring waist ring-2" "charm feet focus" "tool . book"; grid-template-columns: repeat(3, var(--cell)); }
+.pack-page .pack-cell { height: var(--cell); display: grid; place-items: center; overflow: hidden; border-radius: var(--radius-control);
+  background: var(--surface); box-shadow: inset 0 0 0 1px var(--edge); text-align: center; color: var(--faint); font: 400 14px/1.2 var(--do); }
+.pack-cell img, .plate img { width: 100%; height: 100%; object-fit: cover; pointer-events: none; }
+.pack-page img.mark { object-fit: contain; box-sizing: border-box; padding: 12px; filter: invert(.86) sepia(.15); }
+.pack-kept { grid-area: pack; display: grid; gap: 6px 10px; align-content: start; grid-template-columns: repeat(5, var(--cell));
+  border-radius: var(--radius-row); }
+.pack-tile .plate, .pack-none { display: grid; place-items: center; height: var(--cell); overflow: hidden; border-radius: var(--radius-control);
+  background: var(--surface); box-shadow: inset 0 0 0 1px var(--edge); }
+.pack-none { background: none; }
+.pack-tile .n { display: block; height: 34px; margin-top: 3px; color: var(--dim); font: 400 13px/1.25 var(--do); overflow: hidden; }
+.pack-tile[data-not] .plate img { opacity: .55; }
+.pack-tile:hover .n { color: var(--ivory); }
+.pack-page [data-held] { opacity: .35; }
+.pack-page .pack-cell[data-fits] { box-shadow: inset 0 0 0 2px var(--accent-line); background: var(--lift); color: var(--ivory); }
+.pack-page .pack-cell[data-aimed] { box-shadow: inset 0 0 0 3px var(--accent); }
+.pack-kept[data-fits] { box-shadow: 0 0 0 8px var(--ground), 0 0 0 10px var(--accent-line); }
+.pack-ghost { position: fixed; z-index: 2; left: -39px; top: -39px; width: 78px; height: 78px; pointer-events: none; overflow: hidden;
+  border-radius: var(--radius-control); background: var(--raised); color: var(--ivory); box-shadow: var(--shadow-lift); will-change: transform; }
+.pack-ghost img { width: 100%; height: 100%; object-fit: cover; }
+.pack-ghost img.mark { object-fit: contain; box-sizing: border-box; padding: 12px; filter: invert(.86) sepia(.15); }
+.pack-spells { grid-area: spells; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+.pack-spell { position: relative; min-height: 84px; box-sizing: border-box; padding: 10px 44px 10px 14px; background: var(--surface);
+  border-radius: var(--radius-control); box-shadow: inset 0 0 0 1px var(--edge); display: flex; flex-direction: column; }
+.pack-spell b { font: 500 16px/1.3 var(--told); }
+.pack-spell span, .pack-spell small { color: var(--dim); font: 400 13px/1.3 var(--do); }
+.pack-spell[data-empty] { background: none; }
+.pack-spell[data-empty] b { color: var(--faint); font-weight: 400; }
+.socket { position: absolute; right: 12px; top: 12px; width: 20px; height: 20px; border-radius: 50%; box-shadow: inset 0 0 0 1.5px var(--faint); }
+@media (max-width: 1099px) { .pack-page { --cell: 70px; gap: 20px 24px; grid-template-columns: 240px calc(3 * var(--cell) + 12px) calc(4 * var(--cell) + 30px); } .pack-kept { grid-template-columns: repeat(4, var(--cell)); } }
+@media (max-width: 899px) {
+  .pack-page { --cell: 62px; grid-template: "numbers" "body" "pack" "spells" / minmax(0, 1fr); padding: 12px 16px 24px; align-content: start; }
+  .pack-numbers { display: grid; grid-template-columns: 1fr 1fr; }
+  .pack-page .pack-number { padding: 6px 4px; }
+  .pack-number .would { font-size: 19px; }
+  .pack-load { margin: 4px; grid-column: 1 / -1; }
+  .pack-says { position: fixed; z-index: 1; left: 0; right: 0; bottom: 0; min-height: 0; padding: 12px 16px calc(12px + env(safe-area-inset-bottom));
+    background: var(--raised); }
+  .pack-says:empty { display: none; }
+  .pack-says .changes { display: block; color: var(--ivory); font: 500 16px/1.3 var(--do); }
+  .pack-page { padding-bottom: 190px; }
+  .pack-body { justify-content: center; }
+  .pack-kept { grid-template-columns: repeat(auto-fill, var(--cell)); justify-content: center; }
+  .pack-none { display: none; }
+  .pack-spells { grid-template-columns: 1fr 1fr; }
+}

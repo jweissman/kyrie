@@ -8,6 +8,8 @@ import { Handbooks } from '../handbook/handbooks';
 import { HandbookPublisher } from '../handbook/publish';
 import { BuildStamp } from '../session/build-stamp';
 import { HeadsMade } from './heads-made';
+import { PackTelling } from '../presentation/pack-told';
+import { HallPack } from '../survival/hall-pack';
 import { ScriptText } from './script-text';
 import { StartSnapshotFiles } from './start-snapshot-files';
 import { createElement } from 'react';
@@ -176,6 +178,7 @@ export class SiteBuild {
     await this.health(out);
     await this.arenas(out);
     await this.hall(out);
+    await this.pack(out);
     await writeFile(join(out, '.nojekyll'), '');
     await writeFile(join(out, 'version.json'), `${JSON.stringify({ commit: this.commit(), built: new Date().toISOString() })}\n`);
     const handbooks = new Handbooks(this.root, CanonVocabulary.context(), CatalogContext.canon);
@@ -212,11 +215,25 @@ export class SiteBuild {
       outdir: to, naming: 'hall.js', minify: true });
     const rules = await Bun.build({ entrypoints: [join(from, 'hall-worker.ts')], target: 'browser', format: 'iife',
       outdir: to, naming: 'hall-rules.js', minify: true, plugins: SiteBuild.engines,
-      define: { 'process.env.NODE_ENV': '"production"',
-        KYRIE_ABILITIES: JSON.stringify(JSON.stringify(CanonRuntime.arena())),
-        KYRIE_ATLAS: JSON.stringify(BuiltAtlas.written()) } });
+      define: SiteBuild.ruled() });
     if (!page.success || !rules.success) { throw new AggregateError([...page.logs, ...rules.logs], 'Hall build failed'); }
     for (const file of ['index.html', 'hall.css']) { await cp(join(from, file), join(to, file)); }
+  }
+  // And what whoever plays there wears and carries (web/arenas/pack, OR-14294): a page, and the engine in a worker.
+  static async pack(out: string) {
+    const from = join(this.root, 'web/arenas/pack'), to = join(out, 'arenas/pack');
+    BattleRoll.whole();
+    const page = await Bun.build({ entrypoints: [join(from, 'pack-main.ts')], target: 'browser', format: 'iife',
+      outdir: to, naming: 'pack.js', minify: true, define: { KYRIE_PACK: JSON.stringify(new PackTelling(HallPack.mage()).told) } });
+    const rules = await Bun.build({ entrypoints: [join(from, 'pack-worker.ts')], target: 'browser', format: 'iife',
+      outdir: to, naming: 'pack-rules.js', minify: true, plugins: SiteBuild.engines, define: SiteBuild.ruled() });
+    if (!page.success || !rules.success) { throw new AggregateError([...page.logs, ...rules.logs], 'Pack build failed'); }
+    for (const file of ['index.html', 'pack.css']) { await cp(join(from, file), join(to, file)); }
+  }
+  // What a worker of the rules alone is built with.
+  private static ruled(): Record<string, string> {
+    return { 'process.env.NODE_ENV': '"production"', KYRIE_ABILITIES: JSON.stringify(JSON.stringify(CanonRuntime.arena())),
+      KYRIE_ATLAS: JSON.stringify(BuiltAtlas.written()) };
   }
   // An author's preview: the reader unminified, with the campaign's directories, and a page that reloads itself when
   // the preview server says it has built again.

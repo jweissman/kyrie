@@ -21,7 +21,7 @@ export class HallCast {
   // either, which is the hall's own rule: by the books it does but one thing in a round, and goes far in it.
   static readonly slinger = { round: 0.3, pace: 3.4 } as const;
   static readonly ogre = { round: 0.9, pace: 2.2 } as const;
-  private static readonly kind = { classId: 'mage', raceId: 'human' } as const;
+  static readonly kind = { classId: 'mage', raceId: 'human' } as const;
   // A rat as the books have it, made once: each that comes in is that one again, under its own name.
   private static one?: Fighter;
   static you(at: Place): Body { return { at, ...this.mage, fighter: this.fighter(HallNames.you, this.kind) }; }
