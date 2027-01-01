@@ -3,7 +3,10 @@ import { HallCast } from './hall-cast';
 import { HallDraws } from './hall-draws';
 import { HallFight } from './hall-fight';
 import { HallNames } from './hall-names';
+import type { HallPack } from './hall-pack';
 import { HallRules } from './hall-rules';
+import { HallSelf } from './hall-self';
+import { HallSlots } from './hall-slots';
 import { HallSparks } from './hall-sparks';
 import { HallTide } from './hall-tide';
 import type { Body, CardId, Ground, Hall, Hand, Happening, Place, Receipt, Standing } from './hall-types';
@@ -22,12 +25,14 @@ export class HallRun {
   offers?: readonly CardId[];
   readonly taken: CardId[] = [];
   private readonly kit: Kit;
+  private readonly self: HallSelf;
   private readonly draws: HallDraws;
   private readonly tide: HallTide;
   private sees: Place = [14, 10];
   private receipts: Receipt[] = [];
   constructor(key: string, ground: Ground, hall: Hall) {
     const you = HallCast.you(hall.start), { slot, signature } = HallCast.spells();
+    this.self = new HallSelf(you);
     this.fight = new HallFight(key, ground, you, { foes: [], slots: [slot], signature,
       sparks: this.lie.bind(this) });
     this.draws = new HallDraws(key);
@@ -35,9 +40,21 @@ export class HallRun {
     this.sparks = new HallSparks(ground, this.say.bind(this));
     this.kit = { missile: slot, signature, you, sparks: this.sparks, slots: this.fight.slots };
   }
+  // Whoever plays as the engine has them: their Creature, and what they wear and carry, while the run stands still. What
+  // is put on or taken off there tells in the fight once it has been read again (dressed).
+  get pack(): HallPack { this.self.rests(); return this.self.pack; }
+  dressed(): void { this.self.reads(); this.self.rests(); }
+  // Their four spell slots: what is cast from each, the missile's first, and nothing from one that is empty.
+  get spells(): readonly (string | undefined)[] {
+    const { kit: { missile, slots: { standing } } } = this;
+    const all = [missile.ability, ...[...standing.values()].map(s => s.ability)];
+    return Array.from({ length: HallSlots.most }, (_, n) => all[n]);
+  }
   private lie(): readonly Place[] { return this.sparks.lying.map(s => s.at); }
-  // How many sparks make the next level, by a table of our own.
-  static needs(level: number): number { return Math.round(12 + 8 * (level - 1) + 1.5 * (level - 1) ** 2); }
+  // How many sparks make the next level, by a table of our own; and no number does past the books' last.
+  static needs(level: number): number {
+    return HallSelf.last(level) ? Infinity : Math.round(12 + 8 * (level - 1) + 1.5 * (level - 1) ** 2);
+  }
   get needs(): number { return HallRun.needs(this.level); }
   get over(): boolean { return this.fight.over; }
   get standing(): Standing {
@@ -94,13 +111,10 @@ export class HallRun {
   }
   // A level: the books' hit points for it, and three cards.
   private rises(): void {
-    const { kit, kit: { you: { fighter } } } = this;
+    const { kit } = this;
     this.got -= this.needs;
     this.fight.level = ++this.level;
-    const more = HallCast.hp(this.level) - fighter.maxHp;
-    fighter.maxHp += more;
-    fighter.hp += more;
-    kit.you.pace = HallCast.pace(this.level, fighter);
+    this.self.rises();
     kit.missile.many! += HallCast.missiles(this.level) - HallCast.missiles(this.level - 1);
     this.offers = HallCards.deal(kit, this.draws, this.level);
     this.sparks.calls(this.fight.player.at, this.sees);

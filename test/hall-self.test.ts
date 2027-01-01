@@ -1,0 +1,63 @@
+import { expect, test } from 'bun:test';
+import { Items } from '../src/campaign/items';
+import { ItemCatalog } from '../src/item-catalog';
+import { HallCast } from '../src/survival/hall-cast';
+import { HallClock } from '../src/survival/hall-clock';
+import { HallNames } from '../src/survival/hall-names';
+import { HallRun } from '../src/survival/hall-run';
+import { HallSelf } from '../src/survival/hall-self';
+import { ArenaGround } from '../web/arenas/arena-ground';
+import { HallRoom } from '../web/arenas/hall/hall-room';
+
+// Whoever plays in the hall is one Creature of the engine's (OR-14294): what they wear is put on by the game's own acts,
+// and the fight reads it.
+const ground = Object.assign(new ArenaGround(HallRoom.arena()), { size: HallRoom.size });
+const begun = (): HallRun => new HallRun('one', ground, HallRoom);
+const given = ({ pack: { store } }: HallRun, definition: string): void => {
+  Items.take(store, HallNames.you, { id: definition, definition });
+};
+test('boots that are found do nothing in the pack, and quicken whoever wears them by what the catalogue says', () => {
+  const run = begun(), { fight: { player } } = run;
+  given(run, 'boots_of_speed');
+  run.dressed();
+  expect(player.pace).toBeCloseTo(HallCast.mage.pace, 9);
+  expect(run.pack.wears('boots_of_speed')).toBeUndefined();
+  run.dressed();
+  expect(player.pace).toBeCloseTo(HallCast.mage.pace * 1.05, 9);
+  run.pack.doffs('boots_of_speed');
+  run.dressed();
+  expect(player.pace).toBeCloseTo(HallCast.mage.pace, 9);
+});
+test('bracers that are worn are the armour of the one who fights', () => {
+  const run = begun(), armour = (): number => run.fight.player.fighter.equipment!.armorAc, bare = armour();
+  given(run, 'bracers_of_defense');
+  run.pack.wears('bracers_of_defense');
+  run.dressed();
+  expect([bare === armour(), armour()]).toEqual([false, ItemCatalog.canon.equipment(run.pack.creature).armorAc]);
+});
+test('a level is the books\' to the creature and to the one who fights, and takes off nothing that is worn', () => {
+  const you = HallCast.you([0, 0]), self = new HallSelf(you);
+  Items.take(self.pack.store, HallNames.you, { id: 'boots', definition: 'boots_of_speed' });
+  self.pack.wears('boots');
+  you.fighter.hp = 2;
+  for (let level = 2; level <= 3; level++) { self.rises(); }
+  const { maxHp, hp, level } = you.fighter, { creature } = self.pack;
+  expect([maxHp > HallCast.hp(1), hp, creature.base.maxHp, creature.base.level]).toEqual([true,
+    2 + maxHp - HallCast.hp(1), maxHp, 3]);
+  expect([level, creature.state.inventory!.find(i => i.id === 'boots')!.equipped]).toEqual([1, true]);
+  expect(you.pace).toBeCloseTo(HallCast.mage.pace * 1.07, 9);
+});
+test('there is no level past the last of the books, however many sparks come', () => {
+  const levels = Array.from({ length: 40 }, (_, i) => i + 1), last = levels.find(l => HallSelf.last(l))!;
+  expect(last).toBe(20);
+  expect([HallRun.needs(last - 1) < Infinity, HallRun.needs(last)]).toEqual([true, Infinity]);
+});
+test('the pack shows the hit points of the fight, and the slots what is cast from each, the missile\'s first', () => {
+  const run = begun();
+  run.fight.player.fighter.hp = 3;
+  expect(run.pack.creature.state.hp).toBe(3);
+  expect(run.spells).toEqual(['magic_missile', undefined, undefined, undefined]);
+  run.fight.slots.takes('sphere');
+  expect(run.spells).toEqual(['magic_missile', 'flaming_sphere', undefined, undefined]);
+  for (let i = 0; i < HallClock.ticks; i++) { run.on(HallRoom.start); }
+});
