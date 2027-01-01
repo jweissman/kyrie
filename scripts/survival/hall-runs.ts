@@ -2,7 +2,7 @@ import '../../src/boot/preload';
 import { HallDraws } from '../../src/survival/hall-draws';
 import { HallClock } from '../../src/survival/hall-clock';
 import { HallRun } from '../../src/survival/hall-run';
-import type { CardId } from '../../src/survival/hall-types';
+import type { CardId, SpellId } from '../../src/survival/hall-types';
 import { ArenaSheets } from '../../src/topology/arenas/arena-sheets';
 import { HallRoom, type Floor } from '../../web/arenas/hall/hall-room';
 import { ArenaBook } from '../arenas/arena-book';
@@ -10,7 +10,7 @@ import { HallHand, type Plays } from './hall-hand';
 
 // So many runs of the survival game with no page, by a simple hand (OR-14055): how long each lasts, how many fall, what
 // level is come to and what each card was worth. bun scripts/survival/hall-runs.ts <stands|circles|keeps> [runs] [from]
-// [kind of arena]
+// [kind of arena] [spell]. spell: hands, sphere or web, to begin with that and to take no other; none, to take none.
 interface Ended { seconds: number; fell: number; level: number; most: number; hundred?: number;
   taken: readonly CardId[] }
 export class HallRuns {
@@ -23,10 +23,13 @@ export class HallRuns {
     this.room = kind ? HallRoom.told(ArenaSheets.sheet(ArenaBook.all.laid(kind, 'one'))) : HallRoom.room();
     this.ground = HallRoom.ground(this.room);
   }
-  static played(key: string, plays: Plays): Ended {
+  private static readonly spells: readonly SpellId[] = ['hands', 'sphere', 'web'];
+  static played(key: string, plays: Plays, spell?: string): Ended {
     const { room, ground } = this, run = new HallRun(key, ground, room);
     const hand = new HallHand(plays, run, ground, room.start);
     if (room.indoors) { hand.home = room.start; }
+    if (spell) { hand.leaves = this.spells; }
+    for (const one of this.spells) { if (one === spell) { run.fight.slots.takes(one); } }
     const draws = new HallDraws(`${key}:hand`);
     let most = 0, hundred: number | undefined;
     while (!run.over && run.fight.tick < this.longest * HallClock.ticks) {
@@ -41,10 +44,10 @@ export class HallRuns {
   private static part(of: readonly number[], part: number): number {
     return [...of].sort((a, b) => a - b)[Math.min(of.length - 1, Math.floor(of.length * part))]!;
   }
-  static start([plays = 'keeps', runs = '100', from = '0', kind]: readonly string[]): void {
+  static start([plays = 'keeps', runs = '100', from = '0', kind, spell]: readonly string[]): void {
     this.in(kind);
     const all: Ended[] = [], began = performance.now();
-    for (let i = 0; i < Number(runs); i++) { all.push(this.played(`run-${Number(from) + i}`, plays as Plays)); }
+    for (let i = 0; i < Number(runs); i++) { all.push(this.played(`run-${Number(from) + i}`, plays as Plays, spell)); }
     for (const what of ['seconds', 'fell', 'level', 'most'] as const) {
       const of = all.map(r => r[what]);
       console.log(plays, what, [0.1, 0.25, 0.5, 0.75, 0.9].map(p => this.part(of, p).toFixed(0)).join(' '));

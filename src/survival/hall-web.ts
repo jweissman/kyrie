@@ -1,0 +1,79 @@
+import { HallClock } from './hall-clock';
+import { HallSpace } from './hall-space';
+import type { Around, Stands } from './hall-standing';
+import type { Body, Place } from './hall-types';
+
+// One web: its number; where the middle of it is; until which tick it stays; and whoever is in it, and whether it has a
+// hold on them.
+interface Spun { id: number; at: Place; until: number; held: Map<string, boolean> }
+
+// Web in a slot: spun behind whoever plays as they go, or toward the nearest while they stand, and it stays there. It
+// holds whoever fails to spring clear of it, and slows all others, whoever plays among them; and fire burns it, and
+// them in it.
+export class HallWeb implements Stands {
+  readonly ability = 'web';
+  // The books' twenty feet about its middle, in squares; how far off its edge is from whoever spins it; for how many it
+  // waits; how many seconds one stays; and how many to the next.
+  static readonly far = 4;
+  private static readonly off = 3.2;
+  private static readonly least = 3;
+  private static readonly lasts = 24;
+  private static readonly every = 8;
+  // How much of its pace one keeps who has sprung clear, and is in it still.
+  private static readonly slow = 0.5;
+  all: Spun[] = [];
+  private ready = 0;
+  private many = 0;
+  constructor(private readonly around: Around) {}
+  private in({ at }: Spun, body: Body): boolean {
+    return HallSpace.far(body.at, at) <= HallWeb.far && this.around.ground.clear(at, body.at);
+  }
+  on(tick: number): void {
+    const { around, around: { player } } = this;
+    for (const web of this.all) { if (tick >= web.until) { this.goes(web, false); } }
+    if (tick >= this.ready) { this.spins(tick); }
+    player.slow = this.all.some(web => this.in(web, player)) ? HallWeb.slow : undefined;
+    for (const foe of around.foes()) { foe.slow = undefined; }
+    for (const web of this.all) { this.holds(web); }
+  }
+  private holds(web: Spun): void {
+    const { around } = this, { id, held } = web;
+    for (const foe of around.foes()) {
+      const { fighter: { id: who, statuses } } = foe, inside = this.in(web, foe);
+      if (!inside) { if (held.delete(who)) { HallWeb.free(foe); } continue; }
+      if (!held.has(who)) {
+        const had = statuses.some(s => s.id === 'entangled');
+        around.falls(this.ability, foe, String(id));
+        held.set(who, had || foe.fighter.statuses.some(s => s.id === 'entangled'));
+      }
+      foe.slow = held.get(who) ? 0 : foe.slow ?? HallWeb.slow;
+    }
+  }
+  private spins(tick: number): void {
+    const { around, around: { player: { at: [x, y] }, ground } } = this, [dx, dy] = around.back();
+    const { far, off, least, lasts, every } = HallWeb, out = far + off;
+    const at = ground.stood([x + dx * out, y + dy * out], 0.3);
+    if (around.foes().filter(f => f.slow === undefined && HallSpace.far(f.at, at) <= far).length < least) { return; }
+    const web = { id: ++this.many, at, until: tick + lasts * HallClock.ticks, held: new Map<string, boolean>() };
+    this.ready = tick + every * HallClock.ticks;
+    this.all.push(web);
+    around.say({ kind: 'spins', web: web.id, at, far, lasts });
+  }
+  private goes(web: Spun, burnt: boolean): void {
+    for (const foe of this.around.foes()) { if (web.held.has(foe.fighter.id)) { HallWeb.free(foe); } }
+    this.all = this.all.filter(w => w !== web);
+    this.around.say({ kind: 'frays', web: web.id, burnt });
+  }
+  private static free(foe: Body): void {
+    foe.slow = undefined;
+    foe.fighter.statuses = foe.fighter.statuses.filter(s => s.id !== 'entangled');
+  }
+  burns(at: Place, far: number): void {
+    for (const web of this.all) {
+      if (HallSpace.far(at, web.at) > HallWeb.far + far) { continue; }
+      const caught = this.around.foes().filter(this.in.bind(this, web));
+      this.goes(web, true);
+      for (const foe of caught) { this.around.fire(foe, String(web.id)); }
+    }
+  }
+}

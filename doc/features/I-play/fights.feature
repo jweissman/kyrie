@@ -2125,7 +2125,7 @@ Feature: Fights that cost
       In the hall alone, a bite of a single point leaves no wound that bleeds; the rules of the game are as they were
     Spec: test/hall-run.test.ts
     In: a run in the hall
-    Test: most who stand are dead inside a minute and none at once; none is made whole, and the run is then over
+    Test: most who stand are dead inside a minute and a half and none at once; none is made whole, and the run is then over
     Status: closed (31 Dec, loop-1231): src/survival/hall-run; the numbers are scripts/survival/hall-runs.ts's, a thousand to a hand.
       Whoever keeps a distance lasts 211 s in the middle of them (139 to 291 for the middle half), one who goes in a circle 115 s, and one
       who stands 51 s, 719 of those inside a minute; one of all three thousand is down before 20 s.
@@ -2193,3 +2193,26 @@ Feature: Fights that cost
       (224 before), one who goes in a circle 139 s (136), and one who stands 72 s (68); none is down before 20 s. Under the tree with a
       hundred rats, from a key to the screen is 14 ms in the middle and 21 at nine in ten with the effects off, and 15 and 27 with them on.
       A run with no page takes a third of the time it did: the ways about the hall are found no further out than somebody asks
+
+  @OR-14260 @P1
+  Scenario: Three spells stand in the slots of a run, and differ in where one must stand for them
+    Spec: test/hall-slots.test.ts
+    In: what stands in the slots
+    Test: flames go out the way one goes, on all within three squares there, and wait until there is somebody
+    Sources: OR-14260 (the lead, 1 January; DR-683): "three spells that differ in where one must stand for them, and not in numbers: one that
+      goes ahead, one round the mage, one that stays where it is laid", by the books and their Orsino facts; "the choice at a level changes
+      how one walks for the next minute; judge every card by that, and drop any that fails it"
+    Calls: each can be taken back. Burning Hands goes ahead, Flaming Sphere rolls about the mage three squares off, and Web is laid behind them
+      and stays. Each is offered from the level at which a mage of the books can cast it, and one of three cards is a spell while a slot is
+      free. The missile keeps the first slot and is one each second all the run: as it grew by the books, no other spell was worth taking.
+      Another missile, a shorter wait and a shorter rest are no longer cards, as nobody walked otherwise for them. Fire burns a web, and all in
+      it, by the books' two four-sided dice. To make up for the missile fewer rats come later on, and a few more at first; one who stands now
+      outlasts a minute, where OR-14055 asked for less
+    Spec: test/hall-slots.test.ts
+    In: what stands in the slots
+    Test: fire burns a web, and whoever is in it
+    Status: closed (1 Jan, hall-slots-0101): src/survival/hall-slots and the three beside it, drawn by web/arenas/hall/hall-fires. No spell is the
+      best for every hand. Of a hundred runs to each in the hall of the tree, each with one spell from the start, the middle one lasts,
+      with none, the hands, the sphere and the web: 145, 152, 150 and 164 s for whoever keeps a distance; 114, 148, 120 and 123 s for one
+      who goes in a circle; and 79, 108, 84 and 124 s for one who stands. Of forty by a hand that walks for the spell it has: 145, 148, 199
+      and 176 s. None is down before 20 s. With the three as they are offered whoever keeps a distance lasts 182 s
