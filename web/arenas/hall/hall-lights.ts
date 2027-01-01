@@ -13,6 +13,11 @@ export class HallLights {
   // How long a line is left that says how it went, in milliseconds.
   private static readonly told = { off: 2600, never: 12_000 } as const;
   constructor(private readonly lit: Lit) { this.line.setAttribute('role', 'status'); }
+  // Whether the hall is still dark, so long after it was come into. Nothing goes on in it till its lights come on, so
+  // that whoever plays is in it from the first that is seen of it, and no foe before them (OR-14311). Where the lights
+  // take longer than it may be dark, or there are none to be had, it is drawn without them.
+  private static readonly dark = 4000;
+  isDark(since: number): boolean { return this.coming && this.wanted && since < HallLights.dark; }
   // Put the other way, as X asks; while they come, they are called off, or called again.
   async turned(): Promise<void> {
     this.wanted = this.coming ? !this.wanted : !this.lit.on();

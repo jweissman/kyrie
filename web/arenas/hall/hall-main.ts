@@ -29,7 +29,7 @@ class HallMain {
     try { return new Worker('hall/hall-rules.js'); } catch { return undefined; }
   }
   // Whoever draws it with every effect, asked for by X (web/effects). The play knows nothing of it.
-  private static full(this: void): ArenaPainter { return new HallPainter(gl => new FigurePlayed(gl)); }
+  private static full(this: void): ArenaPainter { return new HallPainter(gl => new FigurePlayed(gl, ['mage', 'rat'])); }
   private static asked(what: string): string | null { return new URLSearchParams(location.search).get(what); }
   // To the arenas, and the one of them that it was come from.
   private static leave(this: void): void { location.href = `index.html#${HallMain.asked('from') ?? ''}`; }
