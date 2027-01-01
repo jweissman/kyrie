@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'bun:test';
+import { readFileSync } from 'fs';
 import { DeepSites } from '../../src/world/deep/deep-sites';
 import { KyrTemplates } from '../../src/world/kyr-template';
 import { Tiny } from '../support/tiny';
@@ -40,4 +41,26 @@ describe('what a keeper cannot bear, known of', () => {
     const t = (await at(...taken, 'go(t__arch,t__gallery)', 'put_item(t__bane_item)')).follow('bane_aim');
     expect(t.gold.map(a => a.label)).toEqual(['Look at a jar of noonlight']);
   });
+});
+
+// The same form as an author writes it: held while the thing was not carried, an aim had no step where the thing lay,
+// though the row was gold. The lines are the adventures' own, over a yard with the thing in it (OR-12560).
+describe('a thing an aim is for having', () => {
+  const aimed = (file: string, id: string) => readFileSync(`data/${file}.kyr`, 'utf8').split('\n')
+    .find(l => l.trim().startsWith(`Objective ${id} `))!.replace('{ruin}', 'the yard');
+  for (const [id, known, kind, file] of [['tithe', 'tithe_told', 'old_tithe', 'goings-on/oldcoin/situation'],
+    ['book_in_tower', 'book_above', 'spellbook_kind', 'adventures/romance/abbey']] as const) {
+    it(`is the step where it lies, and the aim is done with once it is carried (${id})`, async () => {
+      const t = (await Tiny.start(`Place tower "the yard" is room. Place lane "the lane" is room.
+        Passage gap "a gap" is path between tower and lane.
+        Entity ${known}: fact "It lies in the yard.". Kind ${kind} "a thing of worth" is treasure worth 30 weighing 2.
+        Item prize is ${kind} at tower. Company party "You" of 1 at tower. Initially Assert established(${known}).
+        Initially Assert knows(party, ${known}).
+        ${aimed(file, id)}
+        Goal false.`, { horizon: ['inhabitants', 'probing', 'belongings'] })).follow(id);
+      expect([t.gold.map(a => a.label), t.glance.continuance?.kind]).toEqual([['Look at a thing of worth'], 'step']);
+      await t.perform('take_item(t__prize,t__member_party_1)');
+      expect(t.screen.aims ?? []).toEqual([]);
+    });
+  }
 });
