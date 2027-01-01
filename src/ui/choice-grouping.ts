@@ -145,7 +145,8 @@ export class ChoiceGrouping {
       if (to && way) { ways.set(to, (ways.get(to) ?? new Set()).add(way)); }
     }
     const several = new Set([...ways].filter(([, w]) => w.size > 1).map(([d]) => d));
-    const struck = this.struck(rows), hands = context.carrier ? Carriers.hands(rows, context.carrier) : undefined;
+    const struck = this.struck(rows), hands = context.carrier
+      ? Carriers.hands(rows, context.carrier, context.catalog) : undefined;
     const each = { ...context, several, struck, ...hands ? { hands } : {} };
     for (const row of HeroWord.most(Leaders.only(rows, context), context)) { this.place(out, row, each); }
     NewsFold.of(out.targets, context.names, context.news);
