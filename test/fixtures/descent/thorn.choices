@@ -1,20 +1,20 @@
 ^Take the causeway to the landing
 ^Take the door of the Laughing Flame
-^Ask Cyril how things are
-^Ask Cyril about the old cisterns
-^Ask Arlen whether
+^Ask {s1_innkeeper} how things are
+^Ask {s1_innkeeper} about the old cisterns
+^Ask {s1_traveller} whether
 ^Ask \w+ for news
 ^Take the door of the Laughing Flame to the landing
-^Take Hallon's door
-^Ask Hallon how things are
-^Ask Hallon what is down in the cisterns
+^Take {s1_merchant}'s door
+^Ask {s1_merchant} how things are
+^Ask {s1_merchant} what is down in the cisterns
 ^Buy a torch(?! for)
 ^Buy a torch(?! for)
 ^Buy a coil of rope(?! for)
-^Buy one ration from Hallon
-^Take Hallon's door
+^Buy one ration from {s1_merchant}
+^Take {s1_merchant}'s door
 ^Take the door of the Laughing Flame to the taproom
-^Ask Arlen to join
+^Ask {s1_traveller} to join
 ^Take the door of the Laughing Flame to the landing
 ^Take the path into Ashgrove
 ^Take a holloway between banks of root to the old bank
@@ -36,15 +36,15 @@
 ^Take the track to the old bank
 ^Take a holloway between banks of root to the edge
 ^Take the path into Ashgrove to the landing
-^Take Hallon's door
-^Sell a brothers' ewer to Hallon
+^Take {s1_merchant}'s door
+^Sell a brothers' ewer to {s1_merchant}
 ^Sell a hand mirror
-^Take Hallon's door
+^Take {s1_merchant}'s door
 ^Take the door of the Laughing Flame to the taproom
-^Take a bed and supper from Cyril
-^Buy one ration from Cyril
-^Buy one ration from Cyril
-^Buy one ration from Cyril
+^Take a bed and supper from {s1_innkeeper}
+^Buy one ration from {s1_innkeeper}
+^Buy one ration from {s1_innkeeper}
+^Buy one ration from {s1_innkeeper}
 ^Take the door of the Laughing Flame to the landing
 ^Take the road to the east-west road over the woods$
 ^Take the road to the old stones at Fenstead
@@ -54,9 +54,9 @@
 ^Buy a flask of lamp oil(?! for)
 ^Take the road to the east-west road over the woods$
 ^Take the road to the reed-yard at Brooktown
-^Ask Yoriel whether
-^Ask Yoriel to join
-^Take a place in the hayloft from Adrian
+^Ask {s4_traveller} whether
+^Ask {s4_traveller} to join
+^Take a place in the hayloft from {s4_innkeeper}
 ^Buy a prepared yarrow poultice(?! for)
 ^Buy a prepared yarrow poultice(?! for)
 ^Take the road to the road between Fenstead and Brooktown
@@ -73,7 +73,7 @@
 ^Attack the bats
 ^Take the passage to the head of the stair
 ^Gather up the coins
-^Bind Arlen's wounds
+^Bind {s1_traveller}'s wounds
 ^Work the seized gate-wheel free
 ^Take the passage to the reading-room
 ^Take the passage to the gate-hall
@@ -83,7 +83,7 @@
 ^Take a holloway between banks of root to the edge
 ^Take the path into Ashgrove to the landing
 ^Take the door of the Laughing Flame to the taproom
-^Take a bed and supper from Cyril
+^Take a bed and supper from {s1_innkeeper}
 ^Take the door of the Laughing Flame to the landing
 ^Take the path into Ashgrove to the edge
 ^Take a holloway between banks of root to the old bank
@@ -96,7 +96,7 @@
 ^Take the stair behind the bronze gate
 ^Collect a bronze sluice-key(?! for)
 ^Collect a small pear-cut carnelian(?! for)
-^Use a prepared yarrow poultice on Yoriel
+^Use a prepared yarrow poultice on {s4_traveller}
 ^Take the conduit to the colonnade
 ^Gather up the coins
 ^Rest and recover at the colonnade

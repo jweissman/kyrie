@@ -19,6 +19,7 @@ import type { Frame, Message } from '../src/creation/protocol';
 import type { PlaySession } from '../src/session/play-session';
 import { Wanderer, type Offered } from './journey-wanderer';
 import { JourneyReport, type JourneyStep } from './journey-report';
+import { Called } from '../test/support/called';
 
 export type { JourneyStep } from './journey-report';
 type Inner = { session: PlaySession; saving: () => void; keep: () => Promise<void>; preparing?: Promise<void> };
@@ -98,7 +99,7 @@ export class JourneyProfile {
     const offered = PlayerView.choices(this.inner.session.campaign);
     if (this.wanderer) { return this.wanderer.pick(offered); }
     if (this.ids) { return offered.find(c => c.choice.id === this.ids![n - 1]); }
-    const re = new RegExp(this.lines[n - 1] ?? '^$', 'i');
+    const re = Called.of(this.inner.session, 'region__').like(new RegExp(this.lines[n - 1] ?? '^$', 'i'));
     return offered.find(c => re.test(c.choice.name));
   }
   async run(limit: number): Promise<JourneyStep[]> {

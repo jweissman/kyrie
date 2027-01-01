@@ -1,26 +1,26 @@
 ^Take the causeway to the landing
 ^Take the door of the Lucky Phoenix
-^Ask Eamon how things are
-^Ask Eamon about the king-barrow
-^Ask Cyril whether
-^Ask Cyril to join
+^Ask {s1_innkeeper} how things are
+^Ask {s1_innkeeper} about the king-barrow
+^Ask {s1_traveller} whether
+^Ask {s1_traveller} to join
 ^Take the door of the Lucky Phoenix to the landing
-^Take Mik's door
-^Ask Mik how things are
-^Ask Mik what is buried
+^Take {s1_merchant}'s door
+^Ask {s1_merchant} how things are
+^Ask {s1_merchant} what is buried
 ^Buy a torch(?! for)
-^Buy a torch for Cyril
+^Buy a torch for {s1_traveller}
 ^Buy a coil of rope(?! for)
-^Buy one ration from Mik
-^Buy one ration from Mik
-^Take Mik's door
+^Buy one ration from {s1_merchant}
+^Buy one ration from {s1_merchant}
+^Take {s1_merchant}'s door
 ^Take the shrine porch
 ^Buy a glossary of the old script(?! for)
 ^Take the shrine porch in Riverview to the landing
 ^Take the door of the Lucky Phoenix to the taproom
 ^Equip a glossary of the old script(?! on)
-^Buy one ration from Eamon
-^Buy one ration from Eamon
+^Buy one ration from {s1_innkeeper}
+^Buy one ration from {s1_innkeeper}
 ^Take the door of the Lucky Phoenix to the landing
 ^Take the road to the east-west road over the woods$
 ^Take the road to Valerun green
@@ -30,17 +30,17 @@
 ^Pay the lord's toll
 ^Take the bridge over the Deepwater to Swampborough green
 ^Buy a ten-foot pole(?! for)
-^Buy a lantern for Cyril
-^Buy a flask of lamp oil for Cyril
-^Buy a flask of lamp oil for Cyril
-^Buy a flask of lamp oil for Cyril
-^Buy bandages for Cyril
+^Buy a lantern for {s1_traveller}
+^Buy a flask of lamp oil for {s1_traveller}
+^Buy a flask of lamp oil for {s1_traveller}
+^Buy a flask of lamp oil for {s1_traveller}
+^Buy bandages for {s1_traveller}
 ^Buy bandages(?! for)
-^Take Tazala's door
-^Ask Aghavan whether
-^Ask Aghavan to join
-^Take a bench by the fire from Tazala
-^Take Tazala's door
+^Take {s3_innkeeper}'s door
+^Ask {s3_traveller} whether
+^Ask {s3_traveller} to join
+^Take a bench by the fire from {s3_innkeeper}
+^Take {s3_innkeeper}'s door
 ^Take the bridge over the Deepwater$
 ^Take the path into Oakwood to the old bank
 ^Take a carters' track, soft with leaf to the charcoal-burners' clearing
@@ -56,7 +56,7 @@
 ^Collect a string of amber beads(?! for)
 ^Take the passage to a side recess
 ^Gather up the coins
-^Collect a string of amber beads for Cyril
+^Collect a string of amber beads for {s1_traveller}
 ^Take the passage to the cross-chamber
 ^Take the passage to the back-stone
 ^Gather up the coins

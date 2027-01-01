@@ -1,17 +1,17 @@
 bailey
 Wooden.Wolf
-^Ask Fargrim how things are
+^Ask {s1_innkeeper} how things are
 old.workings
-Ask.Thoradin.whether
-Ask.Thoradin.to.join
+Ask.{s1_traveller}.whether
+Ask.{s1_traveller}.to.join
 Buy.one.ration
 door.of.the.Wooden
-Ulfgar's.door
-^Ask Ulfgar how things are
+{s1_merchant}'s.door
+^Ask {s1_merchant} how things are
 what.the.old.workings
 Buy.a.torch(?! for)
 Buy.a.crowbar(?! for)
-Ulfgar's.door
+{s1_merchant}'s.door
 path.up.onto.Ironedge.to.the.foot
 to.the.foot.of.Ironedge$
 track.to.Goldhold$
@@ -52,22 +52,22 @@ iron rungs
 track to the foot
 to the foot of Ironedge by Brookvillage$
 path up onto Ironedge to the bailey
-Ulfgar's door
+{s1_merchant}'s door
 Sell a lump of star-iron
 Sell a lump of star-iron
 Sell a lump of star-iron
 Sell a string of star-iron beads
 Sell a rough zircon blue
 Sell a huge cushion-cut garnet
-Ulfgar's door
+{s1_merchant}'s door
 door of the Wooden Wolf
 Take a bed and supper
 door of the Wooden Wolf
-Ulfgar's door
+{s1_merchant}'s door
 Buy a torch(?! for)
 Buy a lantern(?! for)
 Buy a flask of lamp oil(?! for)
-Ulfgar's door
+{s1_merchant}'s door
 path up onto Ironedge to the foot
 to the foot of Ironedge( by Grassview)?$
 track to Goldhold$
