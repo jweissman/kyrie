@@ -1,3 +1,4 @@
+import { ArenaLevel } from '../../web/arenas/arena-level';
 import { ArenaLens } from '../../web/arenas/arena-lens';
 import type { ArenaPainter, Thing } from '../../web/arenas/arena-painter';
 import { ArenaPerson } from '../../web/arenas/arena-person';
@@ -25,7 +26,7 @@ export class Both {
     const mage = { hp: 4, ac: 10, hit: 0, die: 6, plus: 0, holds: 'staff', says: '' } as const;
     const rules = { rat: mage, commoner: mage, mage } as never, lens = new ArenaLens(true);
     lens.of([0, 0, 30, 20], [300, 200]);
-    const standing = new ArenaStanding(new ArenaPlay(arena, new ArenaPerson(rules)), lens,
+    const standing = new ArenaStanding(new ArenaPlay(arena, new ArenaPerson(rules)), new ArenaLevel(lens),
       { bitmaps: true } as ArenaPainter, () => undefined);
     await new Promise(done => { setTimeout(done, 0); });
     return [...standing.loose([300, 200]), ...standing.crystals([300, 200])];
