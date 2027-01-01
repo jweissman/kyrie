@@ -1,6 +1,8 @@
 import type { Point } from 'kyr-cartographer';
 import type { Effect } from '../../effects/effect-types';
 import { FireParts, type Shown } from '../../effects/spells/fire-parts';
+import { Ward } from '../../effects/spells/ward';
+import { WardPlain } from '../../effects/spells/ward-plain';
 import { ArenaFigure, type Look } from '../arena-figure';
 import type { ArenaLens } from '../arena-lens';
 import type { Frame, Ring, Stood, Thing } from '../arena-painter';
@@ -16,7 +18,6 @@ import { HallGlows } from './hall-glows';
 import { HallHurts } from './hall-hurts';
 import { HallMarks } from './hall-marks';
 import { HallPale } from './hall-pale';
-import { HallPanes } from './hall-panes';
 import { HallPictures } from './hall-pictures';
 import type { HallPlay } from './hall-play';
 import { HallSparks } from './hall-sparks';
@@ -50,7 +51,6 @@ export class HallScene {
   private readonly hold = HallPictures.holds();
   private readonly fires = new HallFires();
   private readonly stones = new HallStones();
-  private readonly panes = new HallPanes();
   private made?: Made;
   private readonly mades = new Map<number, Made>();
   private static readonly sizes = 6;
@@ -76,10 +76,11 @@ export class HallScene {
   }
   private stood(points: number): Stood[] {
     const { play: { walk, swing, arm, aim }, lens, look } = this, unit = lens.scale * points;
+    const [a, b] = this.play.shield.pushed, at: Point = [walk.at[0] + a, walk.at[1] + b];
     const how = { facing: walk.facing, gone: walk.gone, pace: walk.pace, swing };
     const { balls: { casts: cast }, jets } = this.play;
     const bearing = { ...how, look, ...arm && { casts: { aim, up: arm } } };
-    return [{ id: 'walker', at: walk.at, put: this.put(walk.at, points), unit, tall: ArenaFigure.tall,
+    return [{ id: 'walker', at, put: this.put(at, points), unit, tall: ArenaFigure.tall,
       wide: ArenaFigure.wide, draw: ArenaFigure.as.bind(ArenaFigure, bearing), body: { of: 'mage', ...how, cast,
         looses: this.play.flings, spreads: jets.held, aims: jets.aim - walk.facing },
       pale: 0.6 * this.play.feel.part('hurt'), seen: 1 }];
@@ -185,9 +186,18 @@ export class HallScene {
     const jets = FireParts.both(HallTaken.shown(play, still), play.jets.shown(rats.all, still));
     const burning = { ...FireParts.nothing, under: play.scorched.pieces(view), among: on,
       lights: HallBurnt.lights(rats.all, still) };
-    const shown = FireParts.both(jets, FireParts.both(seen, burning));
+    const shown = [jets, seen, burning, ...play.shield.shown(at, still).map(w => Ward.at(w))]
+      .reduce((all, one) => FireParts.both(all, one));
     const all = play.webs.any ? FireParts.both(shown, play.webs.shown(rats.all, still, view)) : shown;
     return all.under.length || all.among.length || all.over.length || all.lights.length ? all : undefined;
+  }
+  // The panes of a shield of force, for a painter without effects, each in its own place among those who stand there.
+  private shields({ points, still }: Page): Stood[] {
+    return this.play.shield.shown(this.play.walk.at, still).map(ward => {
+      const at = Ward.place(ward);
+      return { id: ward.key, at, put: this.put(at, points), unit: this.lens.scale * points, tall: 1.8, wide: 0.9,
+        draw: WardPlain.draw.bind(undefined, ward) };
+    });
   }
   frame(page: Page): Frame {
     const { size, canvas, points, seconds, still, spared, lit } = page, { at } = this.play.walk;
@@ -202,7 +212,7 @@ export class HallScene {
     const things = [...this.rats(page, made), ...this.sparks(page), ...who,
       ...lit ? [] : this.glows.things(play.bolts, still), ...this.foes(page), ...stones,
       ...play.found.things(), ...lit ? [] : play.found.places.map(p => this.glows.gold(p, 4, 0)),
-      ...this.panes.things(play.selves.panes, at), ...this.alike(points),
+      ...lit ? [] : this.shields(page), ...this.alike(points),
       ...this.glows.shares(at, play.selves),
       ...this.fires.things(play.spells, at, lit), ...floor.things]
       .sort((a, b) => a.at[1] - b.at[1]);
