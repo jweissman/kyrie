@@ -62,7 +62,10 @@ export class HallPainter implements ArenaPainter {
   }
   // How far off what stands on the floor is, by how far down it: 0.8 at its head, and -0.8 at its foot.
   private static deep({ box: [, top, , high] }: Arena): (y: number) => number {
-    return y => 0.8 - 1.6 * Math.min(1, Math.max(0, (y - top) / high));
+    return HallPainter.far.bind(undefined, top, high);
+  }
+  private static far(this: void, top: number, high: number, y: number): number {
+    return 0.8 - 1.6 * Math.min(1, Math.max(0, (y - top) / high));
   }
   // The canvas and every picture of the frame made ready; and how the arena is seen on it.
   private ready(frame: Frame): View {
@@ -92,10 +95,11 @@ export class HallPainter implements ArenaPainter {
     this.known!.effects.cells(cells, () => 0, who.map(w => w.at));
     return this.low;
   }
+  private shown(key: string): WebGLTexture { return this.pictures.get(key)!; }
   private of(arena: Arena): Known {
     if (this.known?.arena !== arena) {
       const blocks = Blocks.of(arena.pointed ?? []), fires = EffectPlaces.of(arena.fires), { card } = this;
-      const shown = (key: string) => this.pictures.get(key)!;
+      const shown = this.shown.bind(this);
       this.known = { arena, fires, mists: EffectPlaces.mists(arena.pointed),
         pools: new PoolView(arena.water ?? [], blocks, fires), 
         floor: new HallFloor(card, blocks, { shown, deep: HallPainter.deep(arena) }),
