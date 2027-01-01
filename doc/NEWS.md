@@ -405,6 +405,13 @@ All of it, batch by batch, is in [the news of r5](architecture/mission-22/beta/n
 - **Ruled on:** a church is dark and lit by its windows (DR-694); there is one wind in a place, and all light things go with it (DR-695).
 - **A room on a plan has the tools of its work** (DR-687): benches, presses, great instruments, shrines, carvings and trees built solid, each
   throwing its own shadow, and glass in the walls of a chapel whose colours fall on the floor.
+- **A church is dark, and its windows are what it is lit by** (OR-14188, DR-694): each great window has a story in its glass, and the colours
+  fall over pews, carpet and pillars. From without the glass is dark.
+- **A classical look is in the lookbook** (OR-14112), for choosing by; and on every painted page two sentences stand apart as they should
+  (OR-14068).
+- **A fight nobody chose for goes alike on the page and the terminal** (OR-14105).
+- **Ruled on:** a figure is a jointed body of under five hundred triangles (DR-697); the mystic's stones (DR-698); the mathematician's chains
+  (DR-699); taking hold of a thing (DR-700).
 
 ## Next to land
 
