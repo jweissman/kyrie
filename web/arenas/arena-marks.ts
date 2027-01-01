@@ -26,6 +26,13 @@ export class ArenaMarks {
       on.closePath();
     }
   }
+  // What is drawn next kept within an outline, or off it, until the canvas is restored.
+  only(at: Pointed, points: number): void { this.path(at, points); this.on.clip('evenodd'); }
+  off(at: Pointed, points: number): void {
+    this.path(at, points);
+    this.on.rect(0, 0, this.on.canvas.width, this.on.canvas.height);
+    this.on.clip('evenodd');
+  }
   // A room by its line alone: a tint over so much of the floor only dulls it.
   outlined(at: Pointed, points: number): void {
     this.path(at, points);

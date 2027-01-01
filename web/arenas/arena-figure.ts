@@ -27,6 +27,10 @@ export class ArenaFigure {
     this.shape(on, this.ink.shadow, () => { on.ellipse(0.3, 0.15, 0.5, 0.16, 0.5, 0, 7); });
     on.restore();
   }
+  // The same with how they stand or go told first, to be handed on with that in it (Stood.draw).
+  static as(bearing: Bearing, on: CanvasRenderingContext2D, put: Spot, unit: number): void {
+    this.draw(on, put, unit, bearing);
+  }
   // At a point of the canvas, so many of its points to a square.
   static draw(on: CanvasRenderingContext2D, [x, y]: Spot, unit: number, { facing, gone, pace }: Bearing): void {
     const gait = ArenaGait.of(pace), ahead: Spot = [Math.cos(facing), Math.sin(facing)], going = Math.min(1, pace * 4);

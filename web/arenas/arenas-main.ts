@@ -1,3 +1,4 @@
+import type { ArenaLayer } from './arena-layer';
 import type { Arena } from './arena-types';
 import { ArenaPage } from './arena-page';
 
@@ -8,9 +9,11 @@ class ArenasMain {
   static leave(this: void): void {
     if (parent === window) { location.href = '../mono.html'; } else { parent.postMessage({ kyrie: 'arenas-away' }, '*'); }
   }
+  // What is laid over an arena's picture, in this order (web/effects).
+  private static layers(): ArenaLayer[] { return []; }
   static start(): void {
     const { kyrieArenas = [] } = window as { kyrieArenas?: Arena[] };
-    new ArenaPage(document.getElementById('arenas')!, kyrieArenas, ArenasMain.leave);
+    new ArenaPage(document.getElementById('arenas')!, kyrieArenas, ArenasMain.leave, ArenasMain.layers());
     window.focus();
   }
 }
