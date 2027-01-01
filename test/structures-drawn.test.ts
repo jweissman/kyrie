@@ -173,7 +173,7 @@ describe('the fittings of a great place', () => {
     for (const { at, side, tracery } of plan.shapes!.windows!) {
       if (!tracery || side !== 3) { continue; }
       const x = Math.floor(at[0]) - 2, y = at[1] - 3;
-      const part = new PlanRelief(plan, unit, [x, y, 6, 9]).picture('shrine');
+      const part = new PlanRelief(plan, unit, { part: [x, y, 6, 9] }).picture('shrine');
       let most = 0;
       for (let j = 0; j < part.tall; j++) {
         const start = ((j + (y - all.box[1]) * unit) * all.wide + (x - all.box[0]) * unit) * 4;
