@@ -12,9 +12,9 @@ import type { PackCharm, PackPlace, PackSpell, PackThing } from './pack-told';
 import { Words } from './words';
 
 type Goes = Pick<PackThing, 'at' | 'first' | 'not'>;
-// The slots and the sockets of their charms, told for the pack's page (OR-14297, OR-14389): what stands in each, how many
-// of it go off at once and every charm on it, by the rules' own numbers (HallHeld) and in the words of a level's card;
-// and of each spell and charm, what it would do in every place, or why it cannot go there.
+// The slots and the sockets of their charms, told for the pack's page (OR-14297, OR-14389): what stands in each, how
+// many of it go off at once and every charm on it, by the rules' own numbers (HallHeld) and in the words of a level's
+// card; and of each spell and charm, what it would do in every place, or why it cannot go there.
 export class PackSpells {
   constructor(private readonly pack: HallPack) {}
   static readonly spell = 'spell:';

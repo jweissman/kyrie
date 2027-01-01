@@ -1,4 +1,5 @@
-// The small pictures of what is cast (OR-14389): one for each spell that the hall has a way for, and one for each charm.
+// The small pictures of what is cast (OR-14389): one for each spell that the hall has a way for, and one for each
+// charm.
 // In all of them a ring is whoever plays, a dot is a foe, and a line is the way that something goes.
 export class PackMarks {
   private static readonly space = 'http://www.w3.org/2000/svg';

@@ -47,11 +47,12 @@ export class PackDrawn {
         this.made('span', { class: 'n' }, [of.name])]);
     }), ...empty]);
   }
-  // A row for each slot (OR-14389): the spell, how many of it go off at once, and every charm on it. It is two places for
-  // the hand: the spell's, and the socket for a charm that was found.
+  // A row for each slot (OR-14389): the spell, how many of it go off at once, and every charm on it. It is two places
+  // for the hand: the spell's, and the socket for a charm that was found.
   private static spells({ spells, things }: PackTold): HTMLElement {
     return this.made('section', { class: 'pack-spells', 'aria-label': 'What you cast' }, spells.map(of => {
-      const { slot, label, cell, socket, name, thing, charm, charms, room } = of, set = charm ? things[charm] : undefined;
+      const { slot, label, cell, socket, name, thing, charm, charms, room } = of;
+      const set = charm ? things[charm] : undefined;
       return this.made('div', { class: 'pack-spell', 'data-in': slot, ...!name && !charms.length && { 'data-empty': '' } }, [
         this.made('span', { class: 'pack-slot' }, [label]),
         cell ? this.made('button', { type: 'button', class: 'pack-stands', 'data-cell': cell, 'data-thing': thing, 'data-nav': '',

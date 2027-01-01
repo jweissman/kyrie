@@ -26,7 +26,8 @@ const loosed = (all: readonly Receipt[]): number => all.filter(r => r.kind === '
 describe('what stands in the five slots', () => {
   test('so many go off at once as the page says, at any level, and by the signature too', () => {
     for (const level of [1, 3, 5, 9, 16]) {
-      const run = at(level), all = Array.from({ length: 12 }, (_, i): Place => [3 * Math.cos(i / 2), 3 * Math.sin(i / 2)]);
+      const run = at(level);
+      const all = Array.from({ length: 12 }, (_, i): Place => [3 * Math.cos(i / 2), 3 * Math.sin(i / 2)]);
       for (const [n, to] of all.entries()) { run.fight.enters(straw(n, to)); }
       const first = Array.from({ length: HallClock.ticks }, () => loosed(run.fight.on([0, 0]))).find(n => n > 0);
       const [missile] = HallHeld.of(run.pack), signature = HallHeld.of(run.pack).at(-1)!;
@@ -62,7 +63,7 @@ describe('what stands in the five slots', () => {
       if (!run.offers) { Object.assign(run, { got: run.standing.needs }); run.on([0, 0]); continue; }
       const { offers } = run, { slot, name } = HallLessons.told(offers)[0]!, { spells, charm, slots } = offers;
       run.on([0, 0], { takes: 0 });
-      const rows = told(run), row = charm ? rows.find(r => r.slot === slots![0]!.slot)! : rows.find(r => r.of === spells[0])!;
+      const row = told(run).find(r => charm ? r.slot === slots![0]!.slot : r.of === spells[0])!;
       expect(charm ? [row.label, row.charms.at(-1)!.of] : row.name).toEqual(charm ? [slot!, charm] : name);
       names.push(charm ?? spells[0]!);
     }

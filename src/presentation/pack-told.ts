@@ -30,8 +30,8 @@ export interface PackThing { id: string; name: string; picture?: string; mark?: 
 export interface PackPlace { does?: string; not?: string }
 // A place of the body: the catalogue's slot, the cell it is drawn in, and the thing there.
 export interface PackCell { slot: string; cell: string; label: string; thing?: string }
-// A slot of theirs, in the words of a level's card (HallLessons): which it is (slot, label); the spell there, by its own
-// name (of) and how it is called, or what a charm alone is called; what it does; how many of it go off at once, in
+// A slot of theirs, in the words of a level's card (HallLessons): which it is (slot, label); the spell there, by its
+// own name (of) and how it is called, or what a charm alone is called; what it does; how many of it go off at once, in
 // words; every charm on it; and for how many more there is room. Where things can be put in it, the cells of it and of
 // its socket, and the thing in each: the signature is the missiles', and has none.
 export interface PackSpell { slot: SlotName; label: string; of?: string; name?: string; says: string; many?: string;
