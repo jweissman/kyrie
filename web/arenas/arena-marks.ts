@@ -6,6 +6,8 @@ import type { ArenaLens } from './arena-lens';
 // whoever walks there, and another where they are going. Each keeps its own thickness however near one comes.
 export class ArenaMarks {
   private readonly ink = { line: '', glow: '', ground: '' };
+  // All but each thing that hides somebody, in the arena's squares.
+  private readonly rounds = new WeakMap<Pointed, Path2D>();
   constructor(private readonly on: CanvasRenderingContext2D, private readonly lens: Pick<ArenaLens, 'scale' | 'view'>) {
     const css = getComputedStyle(document.documentElement);
     const [line, glow, ground] = ['--accent', '--accent-glow', '--ground'].map(name => css.getPropertyValue(name).trim());
@@ -29,10 +31,26 @@ export class ArenaMarks {
   }
   // What is drawn next kept within an outline, or off it, until the canvas is restored.
   only(at: Pointed, points: number): void { this.path(at, points); this.on.clip('evenodd'); }
+  // Asked for everybody that stands behind something in every frame: so its path is made once, in the arena's squares.
   off(at: Pointed, points: number): void {
-    this.path(at, points);
-    this.on.rect(0, 0, this.on.canvas.width, this.on.canvas.height);
-    this.on.clip('evenodd');
+    const { on, lens } = this, [x, y] = lens.view([0, 0]), by = lens.scale * points, was = on.getTransform();
+    on.transform(by, 0, 0, by, x * points, y * points);
+    on.clip(this.around(at), 'evenodd');
+    on.setTransform(was);
+  }
+  // All but that, as a path.
+  private around(at: Pointed): Path2D {
+    let made = this.rounds.get(at);
+    if (!made) {
+      made = new Path2D();
+      made.rect(-1e4, -1e4, 2e4, 2e4);
+      for (const line of [at.outline, ...at.holes ?? []]) {
+        for (const [i, [x, y]] of line.entries()) { if (i) { made.lineTo(x, y); } else { made.moveTo(x, y); } }
+        made.closePath();
+      }
+      this.rounds.set(at, made);
+    }
+    return made;
   }
   // A room by its line alone: a tint over so much of the floor only dulls it. The line is the thinner the further off
   // it is seen, or a great thing's is louder than all else.

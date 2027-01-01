@@ -133,15 +133,21 @@ export class FigureCrowd {
   // Everybody once for each part they have on, those with the same part together. Gives how many that is.
   private grouped(people: readonly Somebody[]): number {
     const { looked, given: { parts } } = this, { each } = FigureCrowd;
-    const all = people.reduce((sum, { look }) => sum + looked[look]!.parts.length, 0);
+    let all = 0, n = 0;
+    for (const { look } of people) { all += looked[look]!.parts.length; }
     if (this.room.length < all * each) { this.room = new Float32Array(all * each * 2); }
-    let n = 0;
+    const { room } = this;
     this.groups = [];
     for (const [name, [first, faces, open]] of Object.entries(parts)) {
       const from = n;
-      for (const { at, up = 0, facing, pose, look, leans: [x, y] = [0, 0] } of people) {
+      // There are some thousands of these to a frame, and nothing is made for one.
+      for (const one of people) {
+        const { at, pose, look, leans } = one;
         if (!looked[look]!.parts.includes(name)) { continue; }
-        this.room.set([at[0], at[1], up, facing, pose[0], pose[1], pose[2], look, x, y], n++ * each);
+        const i = n++ * each;
+        room[i] = at[0]; room[i + 1] = at[1]; room[i + 2] = one.up ?? 0; room[i + 3] = one.facing;
+        room[i + 4] = pose[0]; room[i + 5] = pose[1]; room[i + 6] = pose[2]; room[i + 7] = look;
+        room[i + 8] = leans?.[0] ?? 0; room[i + 9] = leans?.[1] ?? 0;
       }
       if (n > from) { this.groups.push({ from, many: n - from, first, faces, open }); }
     }

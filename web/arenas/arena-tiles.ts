@@ -89,20 +89,28 @@ export class ArenaTiles {
     const { units } = this.arena.picture;
     return units.find(u => u >= points * 0.99) ?? units.at(-1)!;
   }
-  // The tiles of a size that so much of the floor is on, those about its middle first.
-  private within(unit: number, [l, t, r, b]: readonly [number, number, number, number]): Tile[] {
+  // The tiles of a size that so much of the floor is on, those about its middle first. The same ones are asked for in
+  // every frame until the view has gone on by a tile, and are kept till then.
+  private within(unit: number, [l, t, r, b]: readonly [number, number, number, number]): readonly Tile[] {
     const { box: [left, top, wide, tall], picture: { tile } } = this.arena, across = tile / unit, out: Tile[] = [];
     const lastly = Math.min(Math.ceil(tall / across) - 1, Math.floor((b - top) / across));
     const last = Math.min(Math.ceil(wide / across) - 1, Math.floor((r - left) / across));
+    const first = Math.max(0, Math.floor((l - left) / across)), highest = Math.max(0, Math.floor((t - top) / across));
+    const key = `${unit}/${first}-${highest}-${last}-${lastly}`, had = this.parts.get(key);
+    if (had) { return had; }
     const [mx, my] = [((l + r) / 2 - left) / across - 0.5, ((t + b) / 2 - top) / across - 0.5];
-    for (let y = Math.max(0, Math.floor((t - top) / across)); y <= lastly; y++) {
-      for (let x = Math.max(0, Math.floor((l - left) / across)); x <= last; x++) {
+    for (let y = highest; y <= lastly; y++) {
+      for (let x = first; x <= last; x++) {
         const at = `${unit}/${x}-${y}`;
         if (!this.only || this.only.has(at)) { out.push({ unit, x, y, at, far: Math.hypot(x - mx, y - my) }); }
       }
     }
-    return out.sort((a, b) => a.far - b.far);
+    if (this.parts.size > ArenaTiles.parts) { this.parts.clear(); }
+    this.parts.set(key, out.sort((a, b) => a.far - b.far));
+    return out;
   }
+  private static readonly parts = 32;
+  private readonly parts = new Map<string, readonly Tile[]>();
   private async fetched({ at }: Tile): Promise<void> {
     this.coming.add(at);
     try {
@@ -194,7 +202,7 @@ export class ArenaTiles {
     return { tiles, more: this.come.length > 0 || laid.some(one => this.held.has(one.at) && !this.full(one, now)) };
   }
   // The tiles of a size that lie so many tiles past the view: those next to be seen by going about it, or further off.
-  private about(unit: number, [l, t, r, b]: readonly [number, number, number, number], tiles: number): Tile[] {
+  private about(unit: number, [l, t, r, b]: readonly [number, number, number, number], tiles: number): readonly Tile[] {
     const more = this.arena.picture.tile / unit * tiles;
     return this.within(unit, [l - more, t - more, r + more, b + more]);
   }

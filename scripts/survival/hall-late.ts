@@ -135,10 +135,19 @@ class HallLate {
       .map(name => [name, this.spread(took.map(t => t[name]))]));
     console.table({ ...rows, rules: this.spread(answers) });
     this.grows(took);
+    this.longest(took);
     console.table(costs.filter(c => (c.thread ?? 0) + (c.card ?? 0) > 0.05)
       .map(c => ({ part: c.is, thread: c.thread?.toFixed(2), card: c.card?.toFixed(2) })));
     const thread = costs.reduce((n, c) => n + (c.thread ?? 0), 0), card = costs.reduce((n, c) => n + (c.card ?? 0), 0);
     console.log(`painter: thread ${thread.toFixed(1)} ms, card ${card.toFixed(1)} ms`);
+  }
+  // When the longest waits came, and how long the script of the frame before each took: a wait that no script explains
+  // is the browser's, the card's or the machine's.
+  private static longest(took: readonly Took[]): void {
+    let at = 0;
+    const all = took.map(({ gap }, i) => ({ seconds: ((at += gap) / 1000).toFixed(1), gap: gap.toFixed(0),
+      before: took[i - 1]?.script.toFixed(1) }));
+    console.table(all.sort((a, b) => Number(b.gap) - Number(a.gap)).slice(0, 5));
   }
   private static get long(): number { return Number(this.told('seconds') ?? 30) * 1000; }
   private static spread(all: readonly number[]): Record<string, number> {

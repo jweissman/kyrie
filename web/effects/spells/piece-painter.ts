@@ -1,4 +1,4 @@
-import type { Point, View } from '../effect-types';
+import type { View } from '../effect-types';
 import { GlCard, type Shaders } from '../gl-card';
 import { Quads } from '../quads';
 import { fireBody, fireFloor, fireSpark } from './fire-body';
@@ -10,6 +10,7 @@ export class PiecePainter {
   // What the card must make before any of them is drawn (HallMaking).
   static readonly wants: readonly Shaders[] = Object.values(PiecePainter.sources).map(source => ({ source }));
   private static readonly none: Four = [0, 0, 0, 1];
+  private static readonly stood = [0, 1, 0] as const;
   private readonly quads: Quads;
   constructor(private readonly card: GlCard) { this.quads = new Quads(card); }
   // deep: how far from the eye a row of the floor is, or whatever lies on it.
@@ -32,19 +33,29 @@ export class PiecePainter {
     return [(x + at[0] * scale) * by, canvas.height - (y + (at[1] - up) * scale) * high, 1.5 * scale * by, 0];
   }
   private static readonly away: Four = [-1e5, -1e5, 1, 0];
-  private told({ at: [x, y], up = 0, box: [l, d, r, u], way, form, turned = PiecePainter.none, self = PiecePainter.none,
-    stood = [0, 1, 0] }: Piece, { x: left, y: top, scale, wide, tall }: View, far: number): void {
-    const { canvas } = this.card, [c, s]: Point = way ?? [1, 0], on: number[][] = [];
-    for (const [a, b] of GlCard.six) {
-      const [px, py] = [a ? r : l, b ? u : d], sx = px * c - py * s, sy = px * s + py * c;
-      on.push([(left + (x + sx) * scale) / wide * canvas.width, (top + (y - up - sy) * scale) / tall * canvas.height]);
-    }
-    if (on.every(p => p[0]! < 0) || on.every(p => p[1]! < 0) || on.every(p => p[0]! > canvas.width)
-      || on.every(p => p[1]! > canvas.height)) { return; }
-    for (const [i, [a, b]] of GlCard.six.entries()) {
+  // The eighteen numbers of a corner after its place, written again for each: there are hundreds of pieces to a frame.
+  private readonly numbers = Array<number>(18).fill(0);
+  private told(one: Piece, { x: left, y: top, scale, wide, tall }: View, far: number): void {
+    const { canvas: { width, height } } = this.card, { at, up = 0, box: [l, d, r, u], way } = one, { numbers } = this;
+    const c = way ? way[0] : 1, s = way ? way[1] : 0, x = left + at[0] * scale, y = top + (at[1] - up) * scale;
+    // Where its middle is, and how far it goes about that at the most, whichever way it is turned.
+    const mx = (l + r) / 2, my = (d + u) / 2, half = Math.hypot(r - l, u - d) / 2 * scale;
+    const px = x + (mx * c - my * s) * scale, py = y - (mx * s + my * c) * scale;
+    if (px + half < 0 || py + half < 0 || px - half > wide || py - half > tall) { return; }
+    PiecePainter.put(numbers, 2, one.form, 4);
+    PiecePainter.put(numbers, 6, one.turned ?? PiecePainter.none, 4);
+    PiecePainter.put(numbers, 10, one.self ?? PiecePainter.none, 4);
+    PiecePainter.put(numbers, 14, one.stood ?? PiecePainter.stood, 3);
+    numbers[17] = far;
+    for (const corner of GlCard.six) {
+      const a = corner[0], b = corner[1], ax = a ? r : l, ay = b ? u : d;
       // What flies is told in parts of its own box, and everything else in squares.
-      const [px, py] = way ? [a * 2 - 1, b * 2 - 1] : [a ? r : l, b ? u : d];
-      this.quads.corner(on[i]![0]!, on[i]![1]!, [px, py, ...form, ...turned, ...self, ...stood, far]);
+      numbers[0] = way ? a * 2 - 1 : ax; numbers[1] = way ? b * 2 - 1 : ay;
+      this.quads.corner((x + (ax * c - ay * s) * scale) / wide * width, (y - (ax * s + ay * c) * scale) / tall * height,
+        numbers);
     }
+  }
+  private static put(into: number[], from: number, these: readonly number[], many: number): void {
+    for (let i = 0; i < many; i++) { into[from + i] = these[i]!; }
   }
 }
