@@ -1,7 +1,7 @@
 import type { StoryName } from './relief/glass/story';
 import type { Why } from './pointing';
 import type { Prop } from './prop-patterns';
-import type { Structure, StructureCut, StructureFinish, StructureThing } from './structure-types';
+import type { Structure, StructureCut, StructureFinish, StructureLaid, StructureThing } from './structure-types';
 
 // What a plan is asked for by, and what comes back. Plain values, both ways: whoever asks says what rooms there are,
 // what each is for and what joins them; the plan says where every wall, corridor, door and stair of them lies, by the
@@ -93,7 +93,7 @@ export interface PlanLeaving {
 // room: none, where it stands outside.
 // why: what it was set there for, where the floor was laid here and not told as a record.
 export interface PlanFixture { kind: StructureThing; room?: string; at: Box; facing: Side; of?: string; prop?: Prop;
-  why?: Why; cut?: StructureCut }
+  why?: Why; cut?: StructureCut; laid?: StructureLaid }
 // A window of a room, in the middle of so much of its wall, on a side of it.
 // stained: of many colours.
 export interface PlanWindow { room: string; at: Point; side: Side; wide: number; stained?: true;

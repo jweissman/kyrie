@@ -125,6 +125,8 @@ export type StructureThing = FixtureKind | 'worktable' | 'inlay' | 'effigy' | 'c
   | 'greatthrone' | 'sunthrone' | 'idol' | 'figure' | 'obelisk' | 'crystal' | 'iceform' | 'fallen' | 'bell' | 'orrery' | 'greatfire' | 'gem' | 'basin';
 // How a great stone set up on a foot is cut (Cuts).
 export type StructureCut = 'spire' | 'block' | 'blades' | 'lozenge' | 'fan' | 'thicket' | 'round' | 'hourglass';
-// room: none, where it stands outside on the land. cut: of a gem.
+// What a long table is in use for (TableLaid).
+export type StructureLaid = 'chart' | 'letter' | 'volumes' | 'game';
+// room: none, where it stands outside on the land. cut: of a gem. laid: of a table.
 export interface StructureFixture { id?: string; kind: StructureThing; room?: string; at: Box; facing: Side;
-  cut?: StructureCut; prop?: Prop }
+  cut?: StructureCut; prop?: Prop; laid?: StructureLaid }

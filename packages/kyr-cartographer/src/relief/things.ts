@@ -12,6 +12,7 @@ import { Sights } from './sights';
 import { Statues } from './statues';
 import { StillLife } from './still-life';
 import { Stones } from './stones';
+import { TableLaid } from './table-laid';
 import { Throne } from './throne';
 import { ThingBrush, type Lamp, type Placed, type ThingPaint } from './thing-brush';
 
@@ -51,7 +52,7 @@ export class Things {
     things.thing(thing, plan);
     return things.by.lamps;
   }
-  private thing({ kind, at, facing, prop, cut }: PlanFixture, { from: [ox, oy] }: FloorPlan): void {
+  private thing({ kind, at, facing, prop, cut, laid }: PlanFixture, { from: [ox, oy] }: FloorPlan): void {
     const [x, y, w, h] = at, dice = new Dice((x - ox) * 977 + (y - oy) * 31 + kind.length);
     const placed: Placed = { box: at, cx: x + w / 2, cy: y + h / 2, across: w >= h, facing, dice, face: this.face };
     if (kind === 'gem') { CutStone.paint(cut ?? 'spire', [placed.cx, placed.cy], this.face, this.by.on); return; }
@@ -70,6 +71,7 @@ export class Things {
     }
     if (Grown.paint(kind, placed, this.by) || Housed.paint(kind, placed, this.by)
       || Sights.paint(kind, placed, this.by)) { return; }
+    if (laid) { this.board(placed); new TableLaid(placed, this.by).lay(laid); return; }
     if (!this.stony(kind, placed) && !this.lit(kind, placed) && !this.wooden(kind, placed)
       && !this.kept(kind, placed)) { this.left(kind, placed); }
   }
@@ -157,17 +159,19 @@ export class Things {
       this.by.box(at, [stone[0] * tone, stone[1] * tone, stone[2] * tone], high, 0, 0.04);
     }
   }
-  private wooden(kind: StructureThing, { box, cx, cy, across, dice }: Placed): boolean {
+  // A table with nothing on it.
+  private board({ box, across }: Placed): void {
     const { wood, dark } = Things, [x, y, w, h] = box;
+    this.by.box(box, dark, 0.3, 0.2); this.by.box(box, wood, 0.48, 0.12);
+    for (const q of [1, 2]) {
+      this.by.on.line(across ? [[x + 0.16, y + h * q / 3], [x + w - 0.16, y + h * q / 3]]
+        : [[x + w * q / 3, y + 0.16], [x + w * q / 3, y + h - 0.16]], 0.03, { colour: dark, dark: 0.6 });
+    }
+  }
+  private wooden(kind: StructureThing, placed: Placed): boolean {
+    const { wood, dark } = Things, { box, cx, cy, across, dice } = placed, [x, y, w, h] = box;
     switch (kind) {
-      case 'table':
-        this.by.box(box, dark, 0.3, 0.2); this.by.box(box, wood, 0.48, 0.12);
-        for (const q of [1, 2]) {
-          this.by.on.line(across ? [[x + 0.16, y + h * q / 3], [x + w - 0.16, y + h * q / 3]]
-            : [[x + w * q / 3, y + 0.16], [x + w * q / 3, y + h - 0.16]], 0.03, { colour: dark, dark: 0.6 });
-        }
-        this.set(box, dice);
-        return true;
+      case 'table': this.board(placed); this.set(box, dice); return true;
       case 'bench': this.by.box(box, wood, 0.26, across ? [0.1, 0.32, 0.1, 0.32] : [0.32, 0.1, 0.32, 0.1]); return true;
       case 'stool': this.by.round(cx, cy, 0.2, wood, 0.3); return true;
       case 'crate':

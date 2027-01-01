@@ -45,15 +45,15 @@ export class LooseThings {
   }
   private static near(n: number): number { return Math.round(n * 1000) / 1000; }
   private static long({ at: [, , w, h] }: PlanFixture): Point { return [Math.max(w, h), Math.min(w, h)]; }
-  // Those of a kind that are of one size are pictured once.
+  // Those of a kind that are of one size are pictured once, and a table once for each use it is in.
   static kind(f: PlanFixture): string {
     const [long, deep] = this.long(f);
-    return `${f.kind}${long > 1 || deep > 1 ? `-${long}x${deep}` : ''}`;
+    return `${f.kind}${long > 1 || deep > 1 ? `-${long}x${deep}` : ''}${f.laid ? `-${f.laid}` : ''}`;
   }
   // The same thing lying across the page, facing the foot of it.
   private static first(f: PlanFixture): PlanFixture {
     const [long, deep] = this.long(f);
-    return { kind: f.kind, at: [0, 0, long, deep], facing: 1 };
+    return { kind: f.kind, at: [0, 0, long, deep], facing: 1, ...f.laid && { laid: f.laid } };
   }
   // One that lies the other way than it faces is turned as it lies.
   private static turn({ at: [, , w, h], facing }: PlanFixture): number {

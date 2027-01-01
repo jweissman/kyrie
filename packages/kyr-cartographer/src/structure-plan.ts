@@ -192,10 +192,10 @@ export class StructurePlan {
       goes: up ? 'up' : 'down', by: 'stair', mouth: [line], ...lit && !up && { lit },
       ...state && state !== 'hidden' && { shut: state === 'locked' ? state : 'barred' } };
   }
-  private fixture({ id, kind, room, at, facing, cut, prop }: StructureFixture): PlanFixture[] {
+  private fixture({ id, kind, room, at, facing, cut, prop, laid }: StructureFixture): PlanFixture[] {
     const of = room === undefined ? undefined : this.rooms.get(room);
     if (!of && (room !== undefined || this.floor)) { return []; }
     return [{ kind, at, facing, ...prop && { prop }, ...of && { room: of.id }, ...id !== undefined && { of: id },
-      ...cut && { cut } }];
+      ...cut && { cut }, ...laid && { laid } }];
   }
 }

@@ -71,6 +71,19 @@ describe('a hearth', () => {
     expect(Fires.of(plan).map(f => [f.kind, f.bright < 0.5])).toEqual([['hearth', true]]);
   });
 });
+describe('a table that is in use', () => {
+  const uses = ['chart', 'letter', 'volumes', 'game'] as const;
+  const plan = StructurePlan.of({ ...Cellar.record, fixtures: [...uses, undefined].map((laid, i) =>
+    ({ kind: 'table', room: 'room', at: [3 + i % 3 * 6, 3 + Math.floor(i / 3) * 4, 5, 2], facing: 1, ...laid && { laid } })) });
+  it('is pictured once for each use, and no two of them are alike', () => {
+    const { looks, loose } = LooseThings.apart(plan), kinds = [...uses.map(u => `table-5x2-${u}`), 'table-5x2'];
+    expect([[...looks.keys()], loose.map(l => l.kind)]).toEqual([kinds, kinds]);
+    // Whatever is so high hides what is behind it, and on the page would hide itself.
+    expect(loose.every(l => l.high < 1.15)).toBe(true);
+    const seen = [...looks.values()].map(look => Bun.hash(LooseLook.of(plan, look, { unit: 12 }).strip.rgba));
+    expect(new Set(seen).size).toBe(5);
+  });
+});
 describe('a stone on its foot, and a pool', () => {
   const cuts = ['spire', 'block', 'blades', 'lozenge', 'fan', 'thicket', 'round', 'hourglass'] as const;
   it('has a light of its own, no larger than the stone; and each cut has its own outline', () => {

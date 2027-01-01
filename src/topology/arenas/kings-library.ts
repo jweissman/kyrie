@@ -54,8 +54,13 @@ export class KingsLibrary {
     }
     for (const x of [21, 35]) {
       d.thing('shelf', [x, 9], { ...there, size: [4, 1] });
-      d.thing('table', [x - 1, 16], { ...there, size: [5, 2] }).thing('table', [x - 1, 22], { ...there, size: [5, 2] });
-      for (const i of [0, 2]) { d.thing('stool', [x + i, 18], there).thing('stool', [x + i, 21], there); }
+    }
+    // Each table is in use for one thing. The writer's one stool is pushed back and a little aside; the board
+    // has a stool on either hand of it.
+    for (const [x, y, laid, stools] of [[20, 16, 'letter', [[2.9, 2.4]]], [34, 16, 'volumes', [[1, 2], [3, 2]]],
+      [20, 22, 'game', [[2, -1], [2, 2]]], [34, 22, 'chart', [[1, -1], [3, -1]]]] as const) {
+      d.thing('table', [x, y], { ...there, size: [5, 2], laid });
+      for (const [a, b] of stools) { d.thing('stool', [x + a, y + b], there); }
     }
     d.thing('hearth', [28.5, 9], { ...there, size: [3, 1] }).thing('sofa', [28.5, 13], { ...there, size: [3, 1], facing: 3 });
     for (const y of [9, 30]) { for (const x of [17, 42]) { d.thing('lantern', [x, y], there); } }

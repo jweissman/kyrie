@@ -1,5 +1,5 @@
 import { Chance, type Box, type Fire, type Point, type Prop, type Side, type Structure, type StructureFixture,
-  type StructureMark, type StructureCut, type StructureRoom, type StructureSpan, type StructureThing, type StructureWay } from 'kyr-cartographer';
+  type StructureMark, type StructureCut, type StructureLaid, type StructureRoom, type StructureSpan, type StructureThing, type StructureWay } from 'kyr-cartographer';
 import { ArenaLinks } from './arena-links';
 import type { Arena, ComeTo, Crystal, Phase, Pool, Roost, Spawn } from './arena-types';
 
@@ -95,9 +95,9 @@ export class ArenaDraft {
     return this;
   }
   mark(at: Line, mark: Mark): this { this.marks.push({ at, ...mark }); return this; }
-  thing(kind: StructureThing, [x, y]: Point, { size: [w, h] = [1, 1], facing = 1, room = this.rooms[0]!.id }: {
-    size?: Point; facing?: Side; room?: string } = {}): this {
-    this.fixtures.push({ kind, room, at: [x, y, w, h], facing });
+  thing(kind: StructureThing, [x, y]: Point, { size: [w, h] = [1, 1], facing = 1, room = this.rooms[0]!.id, laid }: {
+    size?: Point; facing?: Side; room?: string; laid?: StructureLaid } = {}): this {
+    this.fixtures.push({ kind, room, at: [x, y, w, h], facing, ...laid && { laid } });
     return this;
   }
   // Something of a pattern of its own (PropPatterns), which its maker brings.
