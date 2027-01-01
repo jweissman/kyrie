@@ -1533,6 +1533,16 @@ Feature: Dungeons and sites
     Status: open (1 Jan)
     When: M22-beta, World
 
+  @OR-14326 @P2 @requirement
+  Scenario: A city is made from patterns of every scale, each of them first built by hand and liked
+    Wanted: "slowly start building up a _pattern language_ of forms at different scales" | the owner, 1 January
+      (asks/2027-01-01-a-city-on-the-grid.md; DR-719)
+    How: each pattern says its scale, what it needs beside it and what it gives, in the shape of DR-670. Acceptance: three patterns or more read
+      out of the town at the gate make a second ward that is another place and is liked when walked; the palace and the water each have a
+      ward that suits them; a temple precinct or a palace is laid out by the work done in it
+    Status: open (1 Jan)
+    When: M22-beta, World
+
   @OR-14322 @P2 @requirement
   Scenario: A great place has a map from far over it, by which one finds the way
     Wanted: "the freeform map as a city overview" | the owner, 1 January (asks/2027-01-01-a-city-on-the-grid.md; DR-716)

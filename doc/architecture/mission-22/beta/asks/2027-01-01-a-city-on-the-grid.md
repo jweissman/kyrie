@@ -19,3 +19,13 @@ And at midday, after walking the first ward of five levels:
 > The five-level ward is also pretty disappointing, I was expecting a much more structured and interesting city-space. Revealing the player needs to be a bit more careful (when there's 2+ layers above them it's broken); climbing stairs feels very 'jumpy' and in general it doesn't feel rich or city-like in depth or design
 
 Ruled on in DR-718, which names the rows.
+
+And at noon, of the plan of the great gate and the town under it:
+
+> I mean the plan is _okay_ -- it depends on how it renders out. But this is a stub/seed of a cityscape -- the idea is eventually it would have different wards/quarters so that the king's house is not _right_ on the harbor etc (some of this doesn't make sense conceptually) but in any case I welcome the idea of trying to intentionally design a richer space and seeing if it works. However the idea would be to slowly start building up a _pattern language_ of forms at different scales, systems for generating temple complexes and palace economies, wards and quarters, road systems, landforms etc. It's hard to judge without seeing a potential render with our actual elements ofc
+
+And of the things the city wants in it:
+
+> I've got another system entirely working on props, so hopefully things in that doc are already being first-drafted (you can review soon ofc!)
+
+Ruled on in DR-719, which names the rows.

@@ -6511,3 +6511,23 @@ Trade-off: a day for one place. The large grid's record, which is done, waits fo
 
 [The ask](architecture/mission-22/beta/asks/2027-01-01-a-city-on-the-grid.md). Changes the order of DR-715 and DR-716. Rows: OR-14312, OR-14313,
 OR-14315, OR-14321, OR-14324, OR-14325.
+
+### DR-719 · The town at the gate is a seed: what works in it is read out as patterns, at every scale from land to lamp · 2027-01-01 · active
+The owner, 1 January, of its plan: "okay -- it depends on how it renders out"; "a stub/seed of a cityscape"; "slowly start building up a
+_pattern language_ of forms at different scales, systems for generating temple complexes and palace economies, wards and quarters, road systems,
+landforms". The lead's calls, which can be taken back:
+
+- **A place is judged as it is drawn in play.** After the heights stand, one view is dressed whole in the real walls, roofs, lamps and people and
+  shown, before the rest is built. A plan or grey shapes are never what the owner is asked to like.
+- **The city makes sense as a whole.** The town at the gate is a lower ward, and its water a basin for barges, far from any harbour. Its gate opens
+  on the upper town; the palace stands beyond that, with wards between.
+- **Six scales:** the land (river, hill, shore); the city (walls, gates, roads, which ward lies by which); the ward; the street and the square;
+  the building; the thing in the street. A pattern of one scale asks for some of the scale below and has its place in one above.
+- **A great house is a working whole.** A temple precinct or a palace is its stores, kitchens, workshops, lodgings and those who bring and carry
+  between them, and its plan follows from that work.
+- **Patterns are found before they are written.** A form goes in when it has been built by hand and liked, with its needs and its gifts, in the
+  one shape DR-670 gives a pattern. A few at a time, and none made up ahead to fill a scale.
+
+Trade-off: the language grows slowly, and the rules that build whole cities wait for it.
+
+[The ask](architecture/mission-22/beta/asks/2027-01-01-a-city-on-the-grid.md). Adds to: DR-670, DR-715, DR-718. Rows: OR-14326, OR-14313.
