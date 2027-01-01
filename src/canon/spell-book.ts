@@ -29,7 +29,7 @@ export class SpellBook {
   // The two together, each spell once, by name.
   static all(): Played[] {
     return [...new Map([...this.abilities(), ...this.book()].map(p => [p.key, p])).values()]
-      .sort((a, b) => a.name.localeCompare(b.name));
+      .sort((a, b) => a.name < b.name ? -1 : a.name > b.name ? 1 : 0);
   }
   private static played(facts: SpellFacts): Played {
     const { key, name, level, school } = facts, { parts, how, why } = SpellParts.read(facts), hand = spellHands[key];

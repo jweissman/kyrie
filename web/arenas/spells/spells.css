@@ -8,8 +8,10 @@ body { margin: 0; background: #0A0B0E; color: #D9D6CF; font: 16px/1.4 var(--sans
 .seen p { margin: 0; color: #A8A59E; }
 .seen nav { grid-area: 1 / 2 / 3 / 3; display: flex; gap: 0.5rem; align-items: center; }
 .spells button { font: inherit; color: inherit; background: #1B1E27; border: 0; border-radius: 4px; padding: 0.5rem 0.8rem; cursor: pointer; }
+.seen nav a { color: #C9B98E; text-decoration: none; padding: 0.5rem 0.4rem; }
+.seen nav a:hover { color: #F1EDE4; }
 .spells button:hover { background: #262A36; }
-.spells button:focus-visible, .spells input:focus-visible { outline: 2px solid #C9B98E; outline-offset: 1px; }
+.spells button:focus-visible, .spells a:focus-visible, .spells input:focus-visible { outline: 2px solid #C9B98E; outline-offset: 1px; }
 .spells aside { display: grid; grid-template-rows: auto auto auto auto auto 1fr; gap: 0.7rem; padding: 1rem; background: #0E1015; min-height: 0; }
 .by { display: flex; flex-wrap: wrap; gap: 0.3rem; }
 .by button { padding: 0.25rem 0.55rem; font-size: 0.9rem; }
