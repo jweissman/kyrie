@@ -3,7 +3,7 @@ import { LevelDrain } from './level-drain';
 import { CharacterFacts } from './character-facts';
 import { SpellModes } from './spell-modes';
 import { WeaponMagic } from './weapon-magic';
-import { Lasting } from './lasting';
+import { Lasting, type Duration } from './lasting';
 import { RuleConstants } from '../ports/rule-constants';
 import type { Creature } from '../creature';
 import type { ItemCatalog } from '../item-catalog';
@@ -39,7 +39,12 @@ export class OutsideFight {
     return a.effects.some(e => (e.kind === 'heal' && c.state.hp < c.base.maxHp)
       || (e.kind === 'remove' && held.some(s => s.id === e.status))
       || (e.kind === 'apply' && (catalog && WeaponMagic.binds(e) ? WeaponMagic.useful(c, catalog, e.status)
-        : !held.some(s => s.id === e.status && s.remaining * 2 > Lasting.at(e.duration, Lasting.nominal)))));
+        : !held.some(s => s.id === e.status && s.remaining * 2 > OutsideFight.turns(e.duration)))));
+  }
+  private static turns(duration: Duration): number { return Lasting.at(duration, Lasting.nominal); }
+  // What an ability lays, and for how many turns: that of which half must be spent before it helps again (see helps).
+  static lays(a: ArenaAbility): { status: string; turns: number }[] {
+    return a.effects.flatMap(e => e.kind === 'apply' ? [{ status: e.status, turns: this.turns(e.duration) }] : []);
   }
   // A wand's spell must leave something behind. An encounter-only ward vanishes as the field act ends.
   static relief(item?: ArenaAbility): ArenaAbility | undefined {
