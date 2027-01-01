@@ -38,6 +38,8 @@ export class HallFoes {
     goblin: { ...this.kobold, skin: '#70703f', hose: '#68683c', far: '#4e4e2e', shoe: '#4a4a2c', hair: '#3a3a22' },
     archer: { ...this.kobold, skin: '#70703f', hose: '#68683c', far: '#4e4e2e', shoe: '#4a4a2c', hair: '#3a3a22' },
     gnoll: { ...this.kobold, skin: '#8f744c', hose: '#7e684c', far: '#5c4b36', shoe: '#3c2e28', hair: '#5c4a30' } };
+  // All of those colours, for whoever asks that nobody else is taken for one of them.
+  static readonly worn: Readonly<Record<string, Look>> = { kobold: this.kobold, dead: this.dead, ...this.looks };
   private static readonly kept = new HallKept();
   // How many times a sling goes round in a second.
   private static readonly round = 2.6;

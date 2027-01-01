@@ -2390,7 +2390,9 @@ Feature: Fights that cost
     Test: a web is burnt by whoever crosses it alight
     Spec: test/hall-burning.test.ts
     Test: whoever fire does nothing to does not burn
-    Status: closed (1 Jan, hall-burning-0101): src/survival/hall-burning; that one burns, and for how long, is the catalogue's own condition, as in a fight by turns
+    Status: closed (1 Jan, hall-burning-0101): src/survival/hall-burning; that one burns, and for how long, is the catalogue's own condition, as in a fight by turns. Not
+      done: in a fight by turns nobody who burns sets light to another, since nobody there stands at a place to touch from; and whoever plays
+      in the hall never catches, neither from a foe alight nor from their own fire
 
   @OR-14346 @P1 @requirement
   Scenario: A run in the hall rises from a kind first minute to a frenzy by the sixteenth level
