@@ -29,12 +29,13 @@ export class HallRun {
   constructor(key: string, ground: Ground, hall: Hall) {
     const you = HallCast.you(hall.start), { slot, signature } = HallCast.spells();
     this.fight = new HallFight(key, ground, you, { foes: [], slots: [slot], signature,
-      sparks: () => this.sparks.lying.map(s => s.at) });
+      sparks: this.lie.bind(this) });
     this.draws = new HallDraws(key);
     this.tide = new HallTide(this.draws, ground, hall);
     this.sparks = new HallSparks(ground, this.say.bind(this));
     this.kit = { signature, you, sparks: this.sparks, slots: this.fight.slots };
   }
+  private lie(): readonly Place[] { return this.sparks.lying.map(s => s.at); }
   // How many sparks make the next level, by a table of our own.
   static needs(level: number): number { return Math.round(4 + 2 * (level - 1) + 0.3 * (level - 1) ** 2); }
   get needs(): number { return HallRun.needs(this.level); }
