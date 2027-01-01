@@ -1,7 +1,8 @@
-// The canvas laid over an arena for its marks, by which the one it is drawn on is sized too, with a point of its own for every point of the screen it covers. Where the display
-// is scaled by a part, as at 125 or 150 in a hundred, a box of the page covers no whole number of them, and one rounded
-// from its size is drawn over again by the browser a hair wider or narrower, and smeared. So the browser is asked how
-// many the canvas has; one that cannot say (Safari) has its size rounded.
+// The canvas laid over an arena for its marks, by which the one it is drawn on is sized too, with a point of its own
+// for every point of the screen it covers. Where the display is scaled by a part, as at 125 or 150 in a hundred, a box
+// of the page covers no whole number of them, and one rounded from its size is drawn over again by the browser a hair
+// wider or narrower, and smeared. So the browser is asked how many the canvas has; one that cannot say (Safari) has its
+// size rounded.
 export class ArenaCanvas {
   readonly canvas = document.createElement('canvas');
   readonly on = this.canvas.getContext('2d')!;

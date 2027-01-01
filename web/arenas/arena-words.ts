@@ -13,10 +13,13 @@ export class ArenaWords {
   }
   // The plain word for a kind whose own name is not one.
   private static readonly words: Readonly<Record<string, string>> = { pier: 'pillar', plain: 'room',
-    greatfire: 'great fire', greatthrone: 'great throne', sunthrone: 'great throne', fallen: 'fallen pillar' };
+    greatfire: 'great fire', greatthrone: 'great throne', sunthrone: 'great throne',
+    greattree: 'great tree', greatbed: 'great bed', oldtree: 'old tree', iceform: 'ice', gem: 'crystal', fallen: 'fallen pillar' };
+  // Those of which a hall has one, and which are called so.
+  private static readonly sole: readonly string[] = ['greatthrone', 'sunthrone', 'greattree'];
   private static plain(kind: string): string { return this.words[kind] ?? kind.replace(/[-_]+/g, ' '); }
   private static named(kind: string): string {
-    const words = this.plain(kind);
+    const words = `${this.sole.includes(kind) ? 'the ' : ''}${this.plain(kind)}`;
     return words.charAt(0).toUpperCase() + words.slice(1);
   }
   // How whole somebody or something is.
