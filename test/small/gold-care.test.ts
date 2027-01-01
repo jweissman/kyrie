@@ -82,7 +82,7 @@ describe('the gold with one of the company down', () => {
     const t = await down();
     expect(t.glance.following).toBeUndefined();
     expect(t.glance.need).toContain('Thea is down: the wounds bound before anything else.');
-    const well = (await Tiny.start(wood(true), { party, horizon: ['care', 'needs', 'services', 'belongings'] })).follow('onward');
+    const well = await Tiny.start(wood(true), { party, horizon: ['care', 'needs', 'services', 'belongings'], follow: 'onward' });
     expect(well.glance.following).toEqual([expect.stringMatching(/far/)]);
   });
   it('leads to a healer there, whose dressing binds the wounds, so that she comes round', async () => {

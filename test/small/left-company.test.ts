@@ -20,7 +20,7 @@ const world = (stays: boolean) => `
   Goal false.`;
 const night = async (stays: boolean) => {
   const t = await Tiny.start(world(stays),
-    { horizon: ['bonds', 'belongings', 'care', 'needs', 'services', 'inhabitants'] });
+    { horizon: ['bonds', 'belongings', 'care', 'needs', 'services', 'inhabitants'], unread: true });
   await t.play('Take Hob Ware on');
   const { creatures } = t.campaign as unknown as { creatures: CreatureStore };
   const lease = creatures.acquire([...t.campaign.readout.partyIds]);

@@ -29,7 +29,7 @@ describe('a thing broken or cleared', () => {
   it('is said to be so by the page of the act, and no way or room is called clear for it', async () => {
     const device = DeepRooms.placed({ kind: 'barricade', label: 'a wall of hymn-boards', seen: 'Hymn-boards are piled here.' }, 'hall', 1);
     const t = await Tiny.start(['Place hall "the hall" is room.', 'Company party "You" of 1 at hall.', ...device, 'Goal false.'].join('\n'),
-      { horizon: ['passages', 'probing'] });
+      { horizon: ['passages', 'probing'], unread: true });
     await t.play('Pull the wall of hymn-boards down');
     expect(t.journey.latest).toContain('The wall of hymn-boards lies in splinters across the floor.');
   }, 20_000);

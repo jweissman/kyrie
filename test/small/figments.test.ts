@@ -35,7 +35,7 @@ describe('a figment, by the senses it fools', () => {
   });
   it('fooling every sense, is not seen through by trying it', async () => {
     const t = await start(['sight', 'hearing', 'feeling']);
-    for (const way of ['look_closely', 'listen', 'prod', 'push']) { await t.perform(`${way}(t__wall)`); }
+    await t.through(...['look_closely', 'listen', 'prod', 'push'].map(way => `${way}(t__wall)`));
     expect([t.journey.holds('seenThrough', 'wall'), offered(t)]).toEqual([false, []]);
   });
 });

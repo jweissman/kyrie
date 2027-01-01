@@ -32,7 +32,7 @@ const kept: Record<string, [text: string, taken: RegExp]> = {
   'deep/powers.json': ['deep/rivals.kyrt', /Set pays\(\{head\}, \{kind\}\)/] };
 describe('one who asks for a thing to be brought', () => {
   it('takes it from a company that has it in its pack already, once, and after that picked fresh', async () => {
-    const t = await Tiny.start(woods, { horizon: ['probing', 'inhabitants', 'belongings'] });
+    const t = await Tiny.start(woods, { horizon: ['probing', 'inhabitants', 'belongings'], unread: true });
     await t.play('gatherer', 'Talk to Sable', '^Say you have come for herbs');
     expect(t.journey.latest).toContain('Bring me a bunch of woundwort');
     await t.play('?^Say you do not know');

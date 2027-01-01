@@ -29,7 +29,7 @@ const unread = (t: Tiny) => t.glance.recourses?.find(r => r.why === 'unread');
 const said = 'The road-grant: it wants lore, and the company has none of it.';
 const begun = async () => {
   const t = await Tiny.start(row, { party: [{ name: 'Brann', raceId: 'dwarf', classId: 'warrior' }],
-    horizon: ['inhabitants', 'probing'] });
+    horizon: ['inhabitants', 'probing'], unread: true });
   await t.play('>t__muniments');
   return t.follow('find');
 };

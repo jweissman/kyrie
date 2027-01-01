@@ -30,8 +30,7 @@ const press = (t: Tiny, name: string) =>
 describe('an aim for somebody\'s being in a place', () => {
   for (const end of ['at(dova, quay)', 'aboard()']) {
     it(`is led by the act that waits, then by the one that takes them there, and is met (until ${end})`, async () => {
-      const t = await Tiny.start(dock(end), { horizon: ['services', 'needs', 'probing'] });
-      t.follow('berth');
+      const t = await Tiny.start(dock(end), { horizon: ['services', 'needs', 'probing'], follow: 'berth', unread: true });
       await t.perform('go(party,t__step,t__square,t__office)');
       expect(led(t)).toEqual(['Read the berth book']);
       await press(t, 'Read the berth book');

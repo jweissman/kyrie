@@ -23,7 +23,7 @@ const barrow = (...facts: string[]) => `
 const torc = 'Item torc is aquamarine at cist.';
 const start = async (...facts: string[]) => {
   const t = await Tiny.start(barrow(...facts), { horizon: ['services', 'inhabitants', 'people'],
-    party: ['Wenna', 'Thea'].map(name => ({ name, raceId: 'human', classId: 'warrior' })) });
+    party: ['Wenna', 'Thea'].map(name => ({ name, raceId: 'human', classId: 'warrior' })), unread: true });
   await t.play('^To the cist');
   expect(t.where()).toBe('t__cist');
   return t.follow('far');

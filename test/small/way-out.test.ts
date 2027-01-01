@@ -40,7 +40,7 @@ describe('the way out of a page', () => {
     expect(WayOut.of(undefined)).toBeUndefined();
   });
   it('is drawn by every client apart from the four things there are to do', async () => {
-    const t = await Tiny.start(desk, { horizon: ['probing'] });
+    const t = await Tiny.start(desk, { horizon: ['probing'], unread: true });
     await t.perform('focus:ask:t__desk#look');
     const framed = MenuTree.framed({ entries: [], screen: t.screen, leaf: t.leaf } as unknown as Frame);
     const question = MenuTree.question(framed, { kind: 'place', asking: 't__desk#look' })!;

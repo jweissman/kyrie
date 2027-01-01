@@ -38,7 +38,7 @@ const vault = `
   Goal false.`;
 describe('a room first seen by a light lit in it', () => {
   it('is told as one come to is, and whole on a look', async () => {
-    const t = await Tiny.start(vault, { horizon: ['belongings'], party: [{ name: 'Hild', raceId: 'human', classId: 'warrior' }] });
+    const t = await Tiny.start(vault, { horizon: ['belongings'], party: [{ name: 'Hild', raceId: 'human', classId: 'warrior' }], unread: true });
     await t.perform('go(t__door,t__vault)');
     await t.perform('light_item(t__party_1__torch)');
     expect(told(t)).toEqual(['You light a torch.', 'The steps come out over a hall. Its pillars go down past your light.',
@@ -53,7 +53,7 @@ describe('someone first seen by a light', () => {
   it('is said to be there, the first time', async () => {
     const t = await Tiny.start(vault.replace('  Goal false.', `  Person laucian "Laucian" at vault {
       Role "a digger's child". Level 1. Species human. }
-      Goal false.`), { horizon: ['belongings', 'inhabitants'], party: [{ name: 'Hild', raceId: 'human', classId: 'warrior' }] });
+      Goal false.`), { horizon: ['belongings', 'inhabitants'], party: [{ name: 'Hild', raceId: 'human', classId: 'warrior' }], unread: true });
     await t.perform('go(t__door,t__vault)');
     expect(told(t).join(' ')).not.toContain('Laucian');
     await t.perform('light_item(t__party_1__torch)');
@@ -93,7 +93,7 @@ describe('somebody first heard as a light is lit', () => {
       Person tolman "Tolman" at yard { Role "a digger". Level 1. Species human. }
       Observe asking at vault as sound when bitten(tolman) "Tolman pulls off a glove. The hand is black.".
       Rule bites when at(party, vault) and not holding(party, torch) and not bitten(tolman) { Assert bitten(tolman). }
-      Goal false.`), { horizon: ['belongings', 'inhabitants'], party: [{ name: 'Hild', raceId: 'human', classId: 'warrior' }] });
+      Goal false.`), { horizon: ['belongings', 'inhabitants'], party: [{ name: 'Hild', raceId: 'human', classId: 'warrior' }], unread: true });
     await t.perform('go(t__door,t__vault)');
     await t.perform('light_item(t__party_1__torch)');
     expect(told(t)).toContain('Tolman pulls off a glove. The hand is black.');
@@ -102,7 +102,7 @@ describe('somebody first heard as a light is lit', () => {
 });
 describe('a room seen again by a light lit again', () => {
   it('is recalled by its first sentence, what is new told whole, and the room whole on a look', async () => {
-    const t = await Tiny.start(hall, { horizon: ['belongings'], party: [{ name: 'Hild', raceId: 'human', classId: 'warrior' }] });
+    const t = await Tiny.start(hall, { horizon: ['belongings'], party: [{ name: 'Hild', raceId: 'human', classId: 'warrior' }], unread: true });
     await t.perform('go(t__door,t__hall)');
     await t.perform('light_item(t__party_1__torch)');
     expect(told(t)).toEqual(['You light a torch.', 'A long hall of niches, each with its dead laid on their side. The '

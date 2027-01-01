@@ -55,7 +55,7 @@ describe('a watch\'s rules, to a fixed point', () => {
       Action wait(actor: group) "Wait a while" { Time 1. }
       Rule goes when not gone(party) { Assert gone(party). Set left(party) to watch(clock). }
       Rule returns when gone(party) and watch(clock) >= left(party) + 2 and not back(party) { Assert back(party). }
-      Goal false.`, { horizon: [] });
+      Goal false.`, { horizon: [], unread: true });
     await t.play('Wait a while');
     expect(t.journey.holds('back', 'party')).toBe(false);
     await t.play('Wait a while', 'Wait a while');
@@ -67,7 +67,7 @@ describe('a watch\'s rules, to a fixed point', () => {
       Action wait(actor: group) "Wait a while" { Time 1. }
       Rule on when not lit(party) { Assert lit(party). Increase turns(party) by 1. }
       Rule off when lit(party) { Retract lit(party). }
-      Goal false.`, { horizon: [] });
+      Goal false.`, { horizon: [], unread: true });
     await t.play('Wait a while');
     expect(t.journey.holds('lit', 'party')).toBe(false);
   });
@@ -81,7 +81,7 @@ describe('a watch\'s rules, to a fixed point', () => {
       Action buy(actor: group) "Buy a loaf" { Time 1. On success { Increase food(actor) by 1. } }
       Rule supper when hungers(?g) and watch(clock) >= due(?g) and food(?g) >= 1 {
         Decrease food(?g) by 1. Increase due(?g) by 100. }
-      Goal false.`, { horizon: [] });
+      Goal false.`, { horizon: [], unread: true });
     await t.play('Wait a while', 'Buy a loaf', 'Wait a while', 'Wait a while', 'Wait a while');
     expect(t.journey.measure('food', 'party')).toBe(0);
   });

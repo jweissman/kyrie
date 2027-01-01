@@ -32,7 +32,7 @@ describe('a one-way drop', () => {
     expect(Drop.offered(t, look)).toBe(false);
   });
   it('says nothing moves where nothing does', async () => {
-    const t = await Tiny.start(pit(''), { horizon: ['conflict', 'probing'] });
+    const t = await Tiny.start(pit(''), { horizon: ['conflict', 'probing'], unread: true });
     await t.play('Look down the chute first');
     expect(t.journey.latest).toContain('the bottom of the shaft below, and nothing moving');
   });

@@ -17,7 +17,7 @@ const ride = (to: string) => `
   Objective aim when not been(party, ${to}) toward ${to} "Go to {${to}}.".
   Goal false.`;
 const gold = async (to: string) => {
-  const t = (await Tiny.start(ride(to), { horizon: ['probing'] })).follow('aim');
+  const t = await Tiny.start(ride(to), { horizon: ['probing'], follow: 'aim' });
   const out = [t.gold.map(g => g.label)];
   if (t.gold[0]) { await t.perform(t.gold[0].command!); out.push(t.gold.map(g => g.label)); }
   return out;

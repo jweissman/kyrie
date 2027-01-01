@@ -38,8 +38,7 @@ const gold = (t: Tiny) => t.gold.map(a => a.label);
 describe('the gold toward someone the aim names', () => {
   it('leads to where the company last saw them, not to where they went unseen', async () => {
     // Been to the mill first, so that a plan to it is the company's to make; then Glen seen at his forge.
-    const t = await Tiny.start(towns('mill'), { horizon: ['conflict'] });
-    t.follow('find');
+    const t = await Tiny.start(towns('mill'), { horizon: ['conflict'], follow: 'find', unread: true });
     await t.play('To Millholm market', 'Into the Plough', 'Out to the Plough\'s yard', 'To Brightford green',
       'To Glen\'s forge');
     await t.play('To Brightford green', 'To the Plough', 'Into the Plough by the back');
@@ -50,8 +49,7 @@ describe('the gold toward someone the aim names', () => {
   // Come back to where it last saw them, it sees that they are gone, and is led there no more: the gold had led a
   // warrior on from where Garret was last seen, back there, and on again (gold-rounds-c, talirawe).
   it('leads no more to where they were last seen once the company has come there and found them gone', async () => {
-    const t = await Tiny.start(towns('mill'), { horizon: ['conflict'] });
-    t.follow('find');
+    const t = await Tiny.start(towns('mill'), { horizon: ['conflict'], follow: 'find', unread: true });
     await t.play('To Millholm market', 'Into the Plough', 'Out to the Plough\'s yard', 'To Brightford green',
       'To Glen\'s forge', 'To Brightford green', 'To the Plough', 'Into the Plough by the back');
     expect(CompanyRecall.where(t.campaign, 't__glen')).toBe('t__forge');
@@ -63,8 +61,7 @@ describe('the gold toward someone the aim names', () => {
   }, 60000);
   it('leads out toward no town where the company has never seen them', async () => {
     // Brightford been to, Glen never seen: his forge there is not where the company knows him to be.
-    const t = await Tiny.start(towns('bf_green'), { horizon: ['conflict'] });
-    t.follow('find');
+    const t = await Tiny.start(towns('bf_green'), { horizon: ['conflict'], follow: 'find', unread: true });
     await t.play('To the Plough', 'Into the Plough');
     expect(t.where('glen')).toBe('t__forge');
     expect(gold(t)).toEqual([]);

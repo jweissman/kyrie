@@ -28,7 +28,7 @@ const third = 'Topic mill with mabel "Ask Mabel about the mill" when true once {
 const more = (what: string) => `Topic ${what} with mabel "Ask Mabel about the ${what}" when true once { Says "'No,' says Mabel.". }`;
 class Talk {
   static async with(more = '', horizon: string[] = []) {
-    const t = await Tiny.start(shop(more), { horizon });
+    const t = await Tiny.start(shop(more), { horizon, unread: true });
     await t.perform('talk_to(party,t__mabel,t__shop)');
     return t;
   }
@@ -106,8 +106,7 @@ describe('the rows of a talk', () => {
     const t = await Tiny.start(shop(`${road} Person osric "Osric" at shop { Role "a carter". Peaceable. Pronouns he. }
       Topic sold with osric "Ask Osric about the cart" when true once { Says "'Sold,' says Osric.". }
       Topic horse with osric "Ask Osric about the horse" when true once { Says "'Lame,' says Osric.". }
-      Relation asked(group). Objective cart when not asked(party) toward osric "Ask Osric about the cart.".`));
-    t.follow('cart');
+      Relation asked(group). Objective cart when not asked(party) toward osric "Ask Osric about the cart.".`), { follow: 'cart', unread: true });
     await t.perform('talk_to(party,t__mabel,t__shop)');
     const { onward, rows } = Talk.question(t).talk!;
     expect([onward, rows.filter(r => /Osric/.test(r.label))]).toEqual([undefined, []]);

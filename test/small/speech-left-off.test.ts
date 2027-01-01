@@ -17,7 +17,7 @@ const inn = `
   Topic rain with rudd "Ask Rudd about the rain" when true { Says "'Rain by dark,' says Rudd.". }
   Goal false.`;
 const start = async () => {
-  const t = await Tiny.start(inn, { horizon: ['inhabitants'] });
+  const t = await Tiny.start(inn, { horizon: ['inhabitants'], unread: true });
   await t.perform('talk_to(party,t__rudd,t__taproom)');
   const asked = () => QuestionAsked.drawn(t.session, { screen: ScreenModel.build(t.campaign), leaf: t.leaf });
   const talk = () => asked().question.talk!;

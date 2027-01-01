@@ -26,7 +26,7 @@ const town = (owed = 'Objective owed when lit(lamp) and not paid(lamp) toward ad
   }
   Company party "You" of 1 at green. Goal false.`;
 const come = async (kyr: string) =>
-  (await Tiny.start(kyr, { horizon: ['services', 'needs', 'inhabitants', 'probing', 'belongings'] })).follow('deep');
+  await Tiny.start(kyr, { horizon: ['services', 'needs', 'inhabitants', 'probing', 'belongings'], follow: 'deep' });
 const rows = (t: Tiny) => t.glance.acts.map(a => ({ label: a.label, aspects: [...a.aspects].join() }));
 
 describe('coin owed to the company', () => {

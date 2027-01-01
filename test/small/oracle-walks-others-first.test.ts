@@ -20,7 +20,7 @@ describe('the reference beside the host', () => {
     const dir = mkdtempSync(join(tmpdir(), 'oracle-')), kept = process.env.KYR_ORACLE, out = join(dir, 'oracle.jsonl');
     try {
       process.env.KYR_ORACLE = out;
-      const t = await Tiny.start(cellars, { horizon: [] });
+      const t = await Tiny.start(cellars, { horizon: [], unread: true });
       await t.perform('go(t__steps,t__cellar)');
       expect(t.where('rook')).toBe('t__yard');
       expect(KyrOracleCensus.read(out).map(v => [v.verdict, v.steps, v.why])).toEqual([['agree', 1, undefined]]);

@@ -12,7 +12,7 @@ describe('the act an exchange tells', () => {
       Place adit "the old adit" is room underground.
       Company party "You" of 1 at adit.
       Initially Assert unlit(adit).
-      Goal false.`, { horizon: ['belongings'] });
+      Goal false.`, { horizon: ['belongings'], unread: true });
     await t.perform('light_item(t__party_1__torch)');
     expect(t.leaf.exchange?.act).toBe('light_item');
     const care = readFileSync('data/rules/care.kyr', 'utf8');

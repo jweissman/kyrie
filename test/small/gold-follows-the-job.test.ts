@@ -81,7 +81,7 @@ describe('a job taken up', () => {
     const done = async (hatch: string) => {
       const kyr = town.replace('Goal false.', `Objective rats_job_floor when heard(party) toward shop "See to the floor.".
         Objective ${hatch} when heard(party) toward shop "See to the hatch.".\n  Goal false.`);
-      const t = await Tiny.start(kyr, { horizon: [], seed: 'job', party: [{ name: 'Edith', raceId: 'human', classId: 'warrior' }] });
+      const t = await Tiny.start(kyr, { horizon: [], seed: 'job', party: [{ name: 'Edith', raceId: 'human', classId: 'warrior' }], unread: true });
       await t.play('Talk to Holgar', 'about the rats in the corn-store', 'for news', 'Take your leave');
       Pursuit.follow(t.campaign, 't__rats_job_aim'); t.look();
       await t.play('To the corn-store', 'Clear the rats out');

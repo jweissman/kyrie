@@ -39,7 +39,7 @@ describe('a check as hard as the world says', () => {
     expect([rolled(small).difficulty, rolled(great).difficulty]).toEqual([3, 32]);
   });
   it('is refused where nothing has set it', async () => {
-    const t = await Tiny.start(yard(1, false), { party, horizon: [] });
+    const t = await Tiny.start(yard(1, false), { party, horizon: [], unread: true });
     await t.play('Tally what is owed');
     expect(plea(t)).toBe('Plead with Wat to forgive the debt');
     await expect(t.play('Plead with Wat')).rejects.toThrow(/no toBeat set/);

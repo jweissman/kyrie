@@ -26,8 +26,7 @@ const fever = `
   Objective fever when not dosed(mother) toward green "A child on {green} has a fever; it needs herbs.".
   Goal false.`;
 it('leads to a seller it knows from every place of the town, been to before and left with nothing bought', async () => {
-  const t = await Tiny.start(fever, { horizon: ['belongings', 'services'] });
-  t.follow('fever');
+  const t = await Tiny.start(fever, { horizon: ['belongings', 'services'], follow: 'fever' });
   const gold: Record<string, string[]> = {};
   const ways = [['shop_door', 'shop'], ['shop_door', 'green'], ['barracks_door', 'barracks'], ['steps', 'cellar'],
     ['steps', 'barracks'], ['barracks_door', 'green']];

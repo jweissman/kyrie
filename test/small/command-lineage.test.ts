@@ -83,7 +83,7 @@ describe('a command\'s lineage', () => {
       .toEqual([['east_given'], ['west_given']]);
   });
   it('keeps the same incident and phase history across successive portable saves', async () => {
-    const t = await Tiny.start(yard, { horizon: [] });
+    const t = await Tiny.start(yard, { horizon: [], unread: true });
     await t.play('Hush the dog');
     let session = t.session;
     for (const step of ['Lift the latch', 'To the lane']) {
@@ -99,7 +99,7 @@ describe('a command\'s lineage', () => {
     }
   });
   it('names the incident it served and resolved, who it bound, and no phase where it moved none', async () => {
-    const t = await Tiny.start(yard, { horizon: [] });
+    const t = await Tiny.start(yard, { horizon: [], unread: true });
     await t.play('Hush the dog');
     const l = last(t).lineage!;
     expect(l.served?.map(s => s.incident)).toEqual(['dog']);
@@ -108,7 +108,7 @@ describe('a command\'s lineage', () => {
     expect(l.advanced).toBeUndefined();
   });
   it('names the phase it moved, from and to, by the authored ids', async () => {
-    const t = await Tiny.start(yard, { horizon: [] });
+    const t = await Tiny.start(yard, { horizon: [], unread: true });
     await t.play('Lift the latch');
     expect(last(t).lineage?.advanced?.map(a => [a.from, a.to])).toEqual([['gate', 'turned']]);
     expect(last(t).lineage?.resolved?.map(s => s.incident)).toEqual(['gate']);
@@ -117,13 +117,13 @@ describe('a command\'s lineage', () => {
     expect(last(t).lineage?.served).toBeUndefined();
   });
   it('serves nothing where the act writes nothing an incident reads', async () => {
-    const t = await Tiny.start(yard, { horizon: [] });
+    const t = await Tiny.start(yard, { horizon: [], unread: true });
     await t.play('Whistle');
     expect([last(t).lineage?.served, last(t).lineage?.resolved, last(t).lineage?.advanced])
       .toEqual([undefined, undefined, undefined]);
   });
   it('is kept with the history as values, its record named by its id', async () => {
-    const t = await Tiny.start(yard, { horizon: [] });
+    const t = await Tiny.start(yard, { horizon: [], unread: true });
     await t.play('Lift the latch');
     const kept = JSON.parse(JSON.stringify(last(t))) as ReturnType<typeof last>;
     expect(kept.lineage?.advanced?.[0]?.record).toMatch(/^situation:(\w+\/)?leaving$/);

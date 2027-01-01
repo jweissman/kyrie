@@ -95,7 +95,7 @@ describe('a command\'s delta of its creatures', () => {
     expect(EventDelta.of({ changes: [...done.result.changes] })).toEqual(done.delta);
   });
   it('is what the told contract holds a blow\'s line to', async () => {
-    const t = await Tiny.start(den, { horizon: ['inhabitants'] });
+    const t = await Tiny.start(den, { horizon: ['inhabitants'], unread: true });
     await t.play('the den');
     const done = await t.session.command({ key: 'attack(t__rats)', quiet: true, unsealed: true }, melee);
     expect(ToldContract.wounds(done.result)).toEqual([]);
@@ -110,7 +110,7 @@ describe('a command\'s delta of its creatures', () => {
       `a blow told left ${id} at ${hp!.after + 1} hp; the command left them at ${hp!.after}`]]);
   });
   it('holds nothing of a creature a command did not write', async () => {
-    const t = await Tiny.start(den, { horizon: ['inhabitants'] });
+    const t = await Tiny.start(den, { horizon: ['inhabitants'], unread: true });
     await t.play('the den');
     expect(EventDelta.of(t.campaign.history.at(-1)!).changes.filter(CreatureDelta.is)).toEqual([]);
   });

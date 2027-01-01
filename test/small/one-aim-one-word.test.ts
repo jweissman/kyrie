@@ -39,7 +39,7 @@ const none = [undefined, undefined, undefined];
 const lamp = ['t__light', 'find the lamp', 'exit:t__hut'], stone = ['t__stone', 'find the tuning-stone', 'exit:t__choir'];
 describe('what the company means to do', () => {
   it('is one thing to its journal, to whoever it tells and to the row led, at each step of an aim', async () => {
-    const t = await Tiny.start(inn, { horizon: ['people', 'probing', 'inhabitants'] });
+    const t = await Tiny.start(inn, { horizon: ['people', 'probing', 'inhabitants'], unread: true });
     await t.perform('wait');
     expect(t.screen.aims?.map(a => a.id)).toContain('t__light');
     expect(await Meant.at(t)).toEqual(none);

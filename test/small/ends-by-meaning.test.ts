@@ -24,7 +24,7 @@ class Yard {
     Core matter "what is to be done" of keeper resolved when ${when}.
     Done when ${when}.
   }
-  Goal false.`, { horizon: ['belongings'] });
+  Goal false.`, { horizon: ['belongings'], unread: true });
     await t.perform('wait');
     const core = t.campaign.module.semantic!.find(r => r.input.kind === 'situation')!.requires[0]!;
     const rows = PlayerFrame.of(t.campaign).rows.filter(r => /^(Do [abcd]|Open it)$/.test(r.choice.name));

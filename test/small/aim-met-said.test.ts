@@ -88,7 +88,7 @@ describe('an aim met', () => {
   // A debt's aim was to ask the village's healer about the old woods: told of the stones in them, the life was led by
   // nothing, and the page said that no aim was followed (the gold walks of the village, 28 December).
   it('is followed on into what the answer told of, where it was to ask, another aim arising beside it', async () => {
-    const t = (await Tiny.start(`
+    const t = await Tiny.start(`
       Place house "the healer's house" is room indoors.
       Place stones "the fallen stones" is room outdoors.
       Passage ride "the ride" is path between house and stones.
@@ -101,7 +101,7 @@ describe('an aim met', () => {
       Objective work when not knows(party, known) toward keeper "Ask Finnan about the woods.".
       Objective herbs when asked(party) and not at(party, stones) toward house "Fetch herbs for Finnan.".
       Objective go when knows(party, known) and not at(party, stones) toward stones "Go up to the fallen stones.".
-      Goal false.`, { horizon: [] })).follow('work');
+      Goal false.`, { horizon: [], follow: 'work' });
     for (const name of ['Talk to Finnan', 'Ask Finnan about the woods']) {
       const row = PlayerView.choices(t.campaign).find(c => c.choice.name.startsWith(name));
       if (row) { await t.perform(row.choice.id); }

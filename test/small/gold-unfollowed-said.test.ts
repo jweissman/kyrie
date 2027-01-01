@@ -33,7 +33,7 @@ describe('the gold with an aim held and none followed', () => {
     expect(t.glance.acts.filter(a => a.aim).map(a => a.label)).toEqual(['Set out on to the far end of the path']);
   });
   it('says what stands once the aim followed is seen through, nothing gold', async () => {
-    const t = (await Tiny.start(path(true), { horizon: [] })).follow('onward');
+    const t = await Tiny.start(path(true), { horizon: [], follow: 'onward' });
     expect(t.gold.map(a => a.label)).toEqual(['To the far end of the path']);
     await t.play('To the far end of the path');
     expect(t.where()).toBe('t__far');
@@ -42,7 +42,7 @@ describe('the gold with an aim held and none followed', () => {
     expect(t.glance.acts.filter(a => a.aim === 't__stones_go').map(a => a.label)).toEqual(['To the old stones']);
   });
   it('says nothing where nothing is held', async () => {
-    const t = (await Tiny.start(path(false), { horizon: [] })).follow('onward');
+    const t = await Tiny.start(path(false), { horizon: [], follow: 'onward', unread: true });
     await t.play('To the far end of the path');
     expect(unled(t)).toEqual({ followed: undefined, gold: [], going: undefined, breach: undefined });
   });

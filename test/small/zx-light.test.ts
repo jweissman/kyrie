@@ -31,7 +31,7 @@ describe('the row the Spectrum lights as a screen comes', () => {
         Offers lodging "a bed in their houses" for 0 coin. }
       Topic wells with elders "Ask the elders about the well" when true { Says "'It is deep,' say the elders.". }
       Initially Assert refusesService(elders, party).
-      Goal false.`, { horizon: ['inhabitants', 'belongings', 'services'] });
+      Goal false.`, { horizon: ['inhabitants', 'belongings', 'services'], unread: true });
     await t.perform('talk_to(party,t__elders,t__town)');
     await t.session.command({ key: 'focus:trade:on' });
     const frame = QuestionAsked.drawn(t.session, { screen: ScreenModel.build(t.campaign), leaf: t.leaf });

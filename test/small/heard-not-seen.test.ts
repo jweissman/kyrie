@@ -20,7 +20,7 @@ const world = `Place pit "the pit" is room. Company party "You" of 1 at pit.
     On success { Assert struck(actor). } Result "The straw takes.". }`;
 describe('what was heard', () => {
   it('is heard, never witnessed: a sound from no one, a speech from its speaker, and a sight seen', async () => {
-    const t = await Tiny.start(world, { pages: true, horizon: [] });
+    const t = await Tiny.start(world, { pages: true, horizon: [], unread: true });
     await t.play('Strike a match');
     const known = (id: string) => CompanyKnowledge.of(t.campaign, 'party', new Map([['t__morrow', 'Morrow']]))
       .find(k => k.id === `t__${id}`);

@@ -52,7 +52,7 @@ const past = (first: PlaceAsked, at: (n: number) => PlaceAsked): Choice[] => {
 };
 const at = async () => {
   const t = await Tiny.start(room, { party: [{ name: 'Hild', raceId: 'human', classId: 'warrior' }], pages: true,
-    horizon: ['belongings', 'probing'] });
+    horizon: ['belongings', 'probing'], unread: true });
   await t.play('To the long room');
   const f = framed(t), first = f.question!.place!;
   return { f, first, rows: past(first, n => MenuTree.question(f, { kind: 'place', page: n }).place!) };

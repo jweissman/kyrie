@@ -42,7 +42,7 @@ const stair = `
   Objective dust when not swept() until swept() toward hall "Sweep the hall.".
   Goal false.`;
 const after = async (act: string, kyr = two) => {
-  const t = (await Tiny.start(kyr, { horizon: ['services', 'needs', 'probing'] })).follow('signal');
+  const t = await Tiny.start(kyr, { horizon: ['services', 'needs', 'probing'], follow: 'signal' });
   return t.perform(PlayerView.choices(t.campaign).find(c => c.choice.name === act)!.choice.id);
 };
 // The page of what the company means to do, of its first member's sheet.
@@ -84,7 +84,7 @@ describe('an aim held and not followed', () => {
   });
   // The candle's foot had read "Your aim: Kill the hollow's wolf", under the very town, of a wolf in the woods.
   it('is the ground of a row that serves it, as one held, the one about this place first', async () => {
-    const t = (await Tiny.start(stair, { horizon: ['services', 'needs', 'probing', 'belongings'] })).follow('deed');
+    const t = await Tiny.start(stair, { horizon: ['services', 'needs', 'probing', 'belongings'], follow: 'deed', unread: true });
     await t.perform('go(t__steps,t__den)');
     const ground = (mine: object) => GroundRules.of({ ...GroundRules.at(t.campaign, t.screen), screen: { ...t.screen,
       aims: t.screen.aims!.map(a => ({ ...a, own: undefined, ...mine })) } as never }, { why: 'dark' } as never, 'undertaking')!;
@@ -107,8 +107,8 @@ describe('a prince\'s seat', () => {
   const rats = `Person rats "the dog" at ledge { Role "a dog". Species dog. Numbers 1. Level 1. Temperament territorial. }
     Initially Assert lair(rats, ledge). Goal false.`;
   const below = async (deed: string, kyr = seat) => {
-    const t = (await Tiny.start(kyr, { horizon: ['services', 'needs', 'probing', 'conflict', 'inhabitants', 'bonds'],
-      party: [{ name: 'Hild', raceId: 'human', classId: 'warrior', level: 12 } as never] })).follow('succession');
+    const t = await Tiny.start(kyr, { horizon: ['services', 'needs', 'probing', 'conflict', 'inhabitants', 'bonds'],
+      party: [{ name: 'Hild', raceId: 'human', classId: 'warrior', level: 12 } as never], follow: 'succession' });
     const said: string[][] = [];
     for (const act of ['go(t__stair,t__ledge)', deed]) {
       await t.perform(act);

@@ -52,9 +52,9 @@ const shaft = `
 
 describe('an aim that waits, on the page', () => {
   it('is led back to where its way is kept by day, says why it is shut, and waits there for the night', async () => {
-    const t = await (await Tiny.start(ford, { horizon: ['needs'] })).play('=2:00');
+    const t = await (await Tiny.start(ford, { horizon: ['needs'], unread: true })).play('=2:00');
     await t.perform('go(t__gate,t__road)');
-    for (const go of ['lane,t__green', 'door,t__store']) { await t.perform(`go(t__${go})`); }
+    await t.through(...['lane,t__green', 'door,t__store'].map(go => `go(t__${go})`));
     await t.play('=9:00'); t.follow('back');
     const led: string[] = [];
     for (let n = 0; n < 6 && t.where() !== 't__mill'; n++) {
@@ -69,13 +69,13 @@ describe('an aim that waits, on the page', () => {
     expect(led).toEqual(['To the ford road', 'Wait until dark', 'To the mill yard']);
   });
   it('that nothing but the time ends has the act that passes it for its step', async () => {
-    const t = (await Tiny.start(pit, { horizon: [] })).follow('bolted');
+    const t = await Tiny.start(pit, { horizon: [], follow: 'bolted' });
     expect(t.gold.map(a => a.label)).toEqual(['Sit in the straw and wait']);
     for (let n = 0; n < 3 && t.gold.length; n++) { await t.perform(t.gold[0]!.command!); }
     expect(t.world.test(ModuleWriter.call('t__caged', 'party'))).toBe(false);
   });
   it('is not said to be past furthering for the dark the company stands in, with its place in the daylight', async () => {
-    const t = (await Tiny.start(shaft, { horizon: ['probing', 'belongings'] })).follow('gone');
+    const t = await Tiny.start(shaft, { horizon: ['probing', 'belongings'], follow: 'gone', unread: true });
     await t.perform('go(t__rungs,t__foot)');
     expect((t.glance.need ?? []).join(' ')).not.toContain('nothing that would further it can be done now');
     expect(t.gold.map(a => a.command)).toEqual(['go(t__rungs,t__top)']);

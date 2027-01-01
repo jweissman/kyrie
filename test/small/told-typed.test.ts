@@ -85,7 +85,7 @@ describe('what came of an act, typed', () => {
       Relation rang(group).
       Action ring(actor: group) "Ring" { Requires true. On success { Assert rang(actor). } }
       Event echo at gate when rang(party) "Wait." said by nell, "'Hold!' is cut in the gate.", "Wait." said by robin.
-    `, { horizon: [] });
+    `, { horizon: [], unread: true });
     await t.perform('t__ring');
     const heard = RuleWords.said(t.campaign.history.at(-1)!).filter(p => p.id === 't__echo');
     expect(heard.map(p => p.text)).toEqual(["Wait. 'Hold!' is cut in the gate. Wait."]);

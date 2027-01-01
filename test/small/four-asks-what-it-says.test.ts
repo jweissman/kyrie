@@ -25,7 +25,7 @@ const house = `
   Goal false.`;
 describe('one of the four, pressed', () => {
   it('asks the question its label says, and only that', async () => {
-    const t = await Tiny.start(house, { horizon: ['probing', 'inhabitants'] });
+    const t = await Tiny.start(house, { horizon: ['probing', 'inhabitants'], unread: true });
     await t.perform('wait');
     const framed = MenuTree.framed({ screen: t.screen, leaf: t.leaf } as unknown as Frame);
     const q = MenuTree.question(framed, { kind: 'place', page: 0 })!.place!;
@@ -66,7 +66,7 @@ describe('one of the four, pressed', () => {
   // OR-13385, the impatient presser's v3-11: "Ask Godwin Sallow to come with you", under the ground, and "Sell a silver
   // sanctus-bell", at the gate, had each opened a page whose first row was the same words, lit.
   it('is done at its press wherever the page puts it, a site\'s own page among them', async () => {
-    const t = await Tiny.start(house, { horizon: ['probing', 'inhabitants'] });
+    const t = await Tiny.start(house, { horizon: ['probing', 'inhabitants'], unread: true });
     await t.perform('wait');
     const q = MenuTree.question(MenuTree.framed({ screen: t.screen, leaf: t.leaf } as unknown as Frame), { kind: 'place', page: 0 })!.place!;
     // The page of a site stands none of its rows where the offer had them (promoted), and titles them as the four.
@@ -84,7 +84,7 @@ describe('one of the four, pressed', () => {
       Kind crown_kind "a silver sanctus-bell" is gear worth 30 weighing 1 described "A small bell, for a hand.".
       Item crown "a silver sanctus-bell" is crown_kind at gate.
       Person trader "Ziven" at gate { Role "a trader". Ancestry human. Peaceable. Buys crown_kind for 20 coin. }
-      Goal false.`, { horizon: ['services', 'belongings', 'inhabitants'] });
+      Goal false.`, { horizon: ['services', 'belongings', 'inhabitants'], unread: true });
     await t.play('^Take$');
     // The talk led for the sale, as an aim held that waits on it leads there: led for itself, the sale is its own row
     // (OR-12946).

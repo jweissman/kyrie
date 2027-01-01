@@ -37,8 +37,7 @@ const hall = `
 
 describe('something given to who wants it', () => {
   it('is the aim\'s step where the aim waits on it, a creature\'s as a person\'s', async () => {
-    const t = await Tiny.start(hall, { horizon: ['belongings', 'inhabitants', 'needs', 'services'] });
-    t.follow('light');
+    const t = await Tiny.start(hall, { horizon: ['belongings', 'inhabitants', 'needs', 'services'], follow: 'light' });
     expect(t.look().gold.map(a => a.label)).toEqual(['Give a candle to the old giantess']);
     await t.perform('give(t__party_1__candle,t__mother)');
     expect((t.campaign.history.at(-1)!.consequences ?? []).flatMap(c => c.kind === 'aim' ? [[c.aim, c.ended]] : []))

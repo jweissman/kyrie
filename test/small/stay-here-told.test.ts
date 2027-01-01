@@ -19,7 +19,7 @@ Initially Assert travelsWith(thea, party).`;
 const told = (t: Tiny) => t.journey.taken.at(-1)?.told ?? '';
 describe('a companion asked to stay, and to come on', () => {
   it('answers each in their own name', async () => {
-    const t = await Tiny.start(yard, { horizon: [] });
+    const t = await Tiny.start(yard, { horizon: [], unread: true });
     await t.play('Ask Thea to wait here');
     expect(told(t)).toContain('Thea stays here, to wait for you.');
     await t.play('Ask Thea to come on again');

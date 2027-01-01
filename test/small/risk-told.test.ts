@@ -21,7 +21,7 @@ const site = `
   Goal false.`;
 describe('the aim\'s way on, where it is at a risk', () => {
   it('is said on the page that offers it, and on every page while no row is gold', async () => {
-    const t = (await Tiny.start(site, { horizon: ['probing', 'needs'] })).follow('ore');
+    const t = await Tiny.start(site, { horizon: ['probing', 'needs'], follow: 'ore' });
     // First what is no risk, gold: a prod with a pole from well back.
     await t.perform(t.gold[0]!.command!);
     const said = 'Your aim\'s way on is to the ore pass — risk the pressure plate, at a risk.', told: string[][] = [];

@@ -40,8 +40,7 @@ const work = `
 
 describe('the way out to whoever would go along', () => {
   it('leads from a site before its ways on to the unseen', async () => {
-    const t = await Tiny.start(row(), { horizon: ['conflict'], party: [{ name: 'Alma', raceId: 'human', classId: 'warrior' }] });
-    t.follow('slay');
+    const t = await Tiny.start(row(), { horizon: ['conflict'], party: [{ name: 'Alma', raceId: 'human', classId: 'warrior' }], follow: 'slay' });
     for (const step of ['go(t__lane,t__ford)', 'go(t__track,t__mouth)', 'go(t__way_in,t__adit)', 'go(t__way_in,t__mouth)']) {
       await t.perform(step);
     }
@@ -67,10 +66,9 @@ describe('the way out to whoever would go along', () => {
   // Nor does an hour's work there keep them, that the light would give out in the middle of.
   it('leads before a long work the light will not last through', async () => {
     const t = await Tiny.start(row(work), { horizon: ['conflict', 'belongings'],
-      party: [{ name: 'Alma', raceId: 'human', classId: 'warrior' }] });
-    t.follow('slay');
-    for (const step of ['go(t__lane,t__ford)', 'go(t__track,t__mouth)', 'go(t__way_in,t__adit)',
-      'light_item(t__party_1__torch)', 'go(t__drift,t__stope)', 'go(t__drift,t__adit)', 'wait']) { await t.perform(step); }
+      party: [{ name: 'Alma', raceId: 'human', classId: 'warrior' }], follow: 'slay', unread: true });
+    await t.through('go(t__lane,t__ford)', 'go(t__track,t__mouth)', 'go(t__way_in,t__adit)',
+      'light_item(t__party_1__torch)', 'go(t__drift,t__stope)', 'go(t__drift,t__adit)', 'wait');
     expect(t.glance.continuance?.said).toContain('ask Hob, at the green, to go with you');
     expect(t.glance.acts.map(a => a.label)).toEqual(['Out to the ford']);
     expect(t.gold.map(a => a.label)).toEqual(['Out to the ford']);
@@ -81,8 +79,8 @@ describe('the way out to whoever would go along', () => {
     .replace('"Hob" at green', `"Hob" at ${hob}`).replace('Person troll "the troll" at hall { Role "a troll". Species troll. Level 6. }', '')
     .replace('Objective slay when not dead(troll) toward troll "Put down {troll}."', 'Thing cup "a cup" at hall { State kept "A cup.". }\n  '
       + 'Objective cup when at(cup, hall) toward workings "Find the cup, in the workings."');
-  const seeking = async (kyr: string) => (await Tiny.start(kyr, { horizon: ['conflict', 'probing', 'belongings'],
-    party: [{ name: 'Alma', raceId: 'human', classId: 'warrior' }] })).follow('cup');
+  const seeking = async (kyr: string) => await Tiny.start(kyr, { horizon: ['conflict', 'probing', 'belongings'],
+    party: [{ name: 'Alma', raceId: 'human', classId: 'warrior' }], follow: 'cup' });
   it('is not gone past: one alone is led to ask whoever waits at the way in, before going in', async () => {
     const led = async (hob: string) => (await seeking(at(hob))).perform('go(t__lane,t__ford)');
     const met = await led('ford');

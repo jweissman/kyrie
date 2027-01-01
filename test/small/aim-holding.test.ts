@@ -40,7 +40,7 @@ describe('an aim that ends on having a thing', () => {
   it('is led to give the thing up, where carrying it is what holds the aim', async () => {
     const t = await Tiny.start(world('carries(party, spare)', `Item spare "a spare wand" is wand at yard.
       Topic back with mabyn "Give Mabyn the spare wand" when holding(actor, wand) once { Says "'That is my wand,' says Mabyn.".
-        On discuss { Spend spare from actor. } }`), { horizon: ['inhabitants', 'belongings', 'probing'] });
+        On discuss { Spend spare from actor. } }`), { horizon: ['inhabitants', 'belongings', 'probing'], unread: true });
     await t.play('^Take$');
     t.follow('child');
     // And back to her, from anywhere else.

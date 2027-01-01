@@ -18,7 +18,7 @@ const town = `
 const said = (t: Tiny) => t.glance.continuance;
 describe('an aim that names two places', () => {
   it('says of the first that the way to the other is not known, and leads there once it is', async () => {
-    const t = (await Tiny.start(town, { horizon: [] })).follow('tell');
+    const t = await Tiny.start(town, { horizon: [], follow: 'tell' });
     expect([t.gold, said(t)]).toEqual([[], { kind: 'frontier', said: 'You do not know the way to the mill yet.' }]);
     await t.perform('go(t__door,t__quay)');
     expect(t.gold.map(a => a.label)).toEqual(['To the mill']);
@@ -27,7 +27,7 @@ describe('an aim that names two places', () => {
     expect(t.gold.map(a => a.label)).toEqual(['To the mill']);
   });
   it('says that nothing here will do where the aim is here alone', async () => {
-    const t = (await Tiny.start(town.replace('toward inn, mill', 'toward inn'), { horizon: [] })).follow('tell');
+    const t = await Tiny.start(town.replace('toward inn, mill', 'toward inn'), { horizon: [], follow: 'tell' });
     expect(said(t)).toEqual({ kind: 'frontier',
       said: 'This is where your aim is, but nothing that would further it can be done here now.' });
   });
@@ -57,7 +57,7 @@ const ridge = `
   Goal false.`;
 describe('an aim toward a place no known way comes to', () => {
   it('says what bars the one way on not yet gone by, and leads what is done about it', async () => {
-    const t = (await Tiny.start(ridge, { horizon: ['probing'] })).follow('torc');
+    const t = await Tiny.start(ridge, { horizon: ['probing'], follow: 'torc', unread: true });
     await t.perform('go(t__sheepway,t__fold)');
     const unknown = 'You do not know the way to the king-howe yet';
     expect(said(t)?.said).toBe(`${unknown}, and the line of tins bars the way on from here.`);

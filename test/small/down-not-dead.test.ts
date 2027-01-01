@@ -29,7 +29,7 @@ const dead = (t: Tiny) => t.world.related('dead', 't__hob').length > 0;
 
 describe('one of the company down', () => {
   it('is held down and not dead, and no observation tells their death until they are slain', async () => {
-    const t = await Tiny.start(yard, { horizon: [] });
+    const t = await Tiny.start(yard, { horizon: [], unread: true });
     await t.play('Ask (Hob|him) to join the company');
     fall(t, false);
     expect(dead(t)).toBe(false);

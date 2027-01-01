@@ -189,8 +189,7 @@ describe('how the aim followed goes on', () => {
       Kind pawl_kind "the sea-gate's pawl" is gear worth 6 weighing 6 described "A tooth of iron.".
       Item pawl "the sea-gate's pawl" is pawl_kind at well.
       Objective bring when not holding(party, pawl_kind) toward well "Bring the sea-gate's pawl up out of the gate-well.".
-      Goal false.`, { horizon: ['belongings', 'inhabitants'] });
-    t.follow('bring');
+      Goal false.`, { horizon: ['belongings', 'inhabitants'], follow: 'bring' });
     expect(t.gold.map(a => a.command)).toEqual([expect.stringMatching(/^take_item\(t__pawl,/)]);
     expect(t.glance.continuance?.kind).toMatch(/^(step|gilded)$/);
   });
@@ -209,8 +208,7 @@ describe('how the aim followed goes on', () => {
       Topic loss with gideon "Ask Sir Gideon about his library" when true once {
         Says "'Gone.'". On discuss { Assert knows(party, gone). } }
       Objective find when not knows(party, walked) and not told(gideon) "Find out how Sir Gideon's library went.".
-      Goal false.`, { horizon: [] });
-    t.follow('find');
+      Goal false.`, { horizon: [], follow: 'find' });
     expect(t.gold.map(a => a.subject)).toEqual(['t__gideon']);
     await t.play('Ask Sir Gideon about his library');
     expect(t.gold).toEqual([]);

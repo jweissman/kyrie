@@ -44,7 +44,7 @@ const state = (t: Tiny) => [...t.world.related('t__heard').map(r => `heard ${r.a
   ...t.world.related('t__lit').map(r => `lit ${r.args[0]}`),
   `owls ${t.world.number({ kind: 'call', name: 't__owls', args: ['party'] })}`].sort();
 const played = async (lit: boolean, rest: string) => {
-  const t = await Tiny.start(yard(lit, rest), { horizon: [] });
+  const t = await Tiny.start(yard(lit, rest), { horizon: [], unread: true });
   await t.play('Peer into the hedge');
   return state(t);
 };
@@ -85,7 +85,7 @@ describe('If in a rule\'s changes, an event\'s, a promise\'s and a topic\'s', ()
       }`;
     for (const lit of [true, false]) {
       const t = await Tiny.start(yard(lit, topic), { horizon: [],
-        party: [{ name: 'Aud', raceId: 'human', classId: 'warrior' }] });
+        party: [{ name: 'Aud', raceId: 'human', classId: 'warrior' }], unread: true });
       await t.perform('talk_to(party,t__hon,t__yard)');
       await t.perform(t.campaign.offered().find(a => /^Ask Honoria about the hedge/.test(a.name))!.id);
       const knows = t.world.test({ kind: 'call', name: 'knows', args: ['party', 't__owl_seen'] });

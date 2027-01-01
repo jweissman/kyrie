@@ -36,7 +36,7 @@ describe('Empathy, a telepath\'s power', () => {
     expect(labels(t)).toContain(ask);
   });
   it('is not a seer\'s, nor had with no point left to pay with', async () => {
-    const seer = await Tiny.start(taproom, { party: as('seer'), horizon: ['minds'] });
+    const seer = await Tiny.start(taproom, { party: as('seer'), horizon: ['minds'], unread: true });
     await seer.play('Talk to Tilda');
     expect(labels(seer)).not.toContain(read);
     const spent = await Tiny.start(taproom, { party: as('telepath'), horizon: ['minds'] });

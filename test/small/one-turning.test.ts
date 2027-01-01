@@ -45,8 +45,8 @@ class Below {
       party: ['Tam', 'Hob'].map(name => ({ name, raceId: 'human' as const, classId: 'warrior' as const })) });
     const take = t.campaign.offered().find(o => o.id.startsWith('take_item(party,t__tonic'))!;
     if (tonic) { await t.perform(take.id); }
-    for (const way of ['inn_door,t__inn', 'inn_door,t__yard', 'steps,t__stair', 'adit,t__mouth', 'drift,t__shed',
-      'drift,t__mouth', 'arch,t__hall', 'arch,t__mouth']) { await t.perform(`go(t__${way})`); }
+    await t.through(...['inn_door,t__inn', 'inn_door,t__yard', 'steps,t__stair', 'adit,t__mouth', 'drift,t__shed',
+      'drift,t__mouth', 'arch,t__hall', 'arch,t__mouth'].map(way => `go(t__${way})`));
     return t.follow('come');
   }
   static to(t: Tiny, who: number, hp: number): Tiny {

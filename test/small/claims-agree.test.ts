@@ -54,7 +54,7 @@ class Said {
     Resolve enlist(who, actor). On success { Assert travelsWith(who, actor). Retract at(who, green). } }
   Stage favour "a favour" of ${brick} at ?here when travelsWith(?who, party) and at(party, ?here)
     and hasStopped(party) and mayAsk(?who) { asker bound to ?who.${town ? ' green bound to green.' : ''} }`,
-    { horizon: ['bonds', 'conflict', 'inhabitants', 'belongings', 'care', 'probing'] });
+    { horizon: ['bonds', 'conflict', 'inhabitants', 'belongings', 'care', 'probing'], unread: true });
     await t.play(...callings.map((c, i) => `Take ${c} ${i} on`), 'To the inn', 'Wait an hour', 'Wait an hour');
     return /[a-z]+ \d/i.exec(t.journey.latest.replace(/\[[^\]]*\]/g, ''))?.[0].toLowerCase() ?? 'nobody';
   }

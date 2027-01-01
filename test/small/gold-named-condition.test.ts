@@ -26,7 +26,7 @@ const gatehouse = (asked: string) => `
   Objective bury when ${asked} "Bring the three down from the rail.".
   Goal false.`;
 const led = async (asked: string) =>
-  (await Tiny.start(gatehouse(asked), { horizon: ['services', 'needs', 'probing'] })).follow('bury').gold.map(a => a.label);
+  (await Tiny.start(gatehouse(asked), { horizon: ['services', 'needs', 'probing'], follow: 'bury' })).gold.map(a => a.label);
 describe('an aim asked through a named condition', () => {
   it('leads to the act that ends it, as the same condition written out does', async () => {
     const written = await led('state(rail, hanging)');

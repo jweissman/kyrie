@@ -49,7 +49,7 @@ describe('a warning on arriving', () => {
   Company party "You" of 1 at yard.
   Person dog "the grey dog" at hall { Role "a dog, and hungry". Species wolf. Level 3. Temperament territorial.
     Lair hall. Warns "The grey dog gets up off the stones. Its hackles rise. It waits.". }
-  Goal false.`, { horizon: ['inhabitants'] });
+  Goal false.`, { horizon: ['inhabitants'], unread: true });
     await t.perform('go(t__gate,t__hall)');
     const lines = t.leaf.exchange!.lines, warning = lines.filter(l => l.halts).map(l => l.text);
     // Its wait with it, as one thing said (WarningWait).

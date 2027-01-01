@@ -89,7 +89,7 @@ describe('someone with nothing for the aim', () => {
   Initially Set quantity(party, gold) to 20.
   Goal false.`;
   const start = async (way: string, more = '') => {
-    const t = await Tiny.start(places + more, { horizon: ['inhabitants', 'services', 'discovery'], earned: true, chart });
+    const t = await Tiny.start(places + more, { horizon: ['inhabitants', 'services', 'discovery'], earned: true, chart, unread: true });
     await t.perform(`go(${way})`);
     return t;
   };

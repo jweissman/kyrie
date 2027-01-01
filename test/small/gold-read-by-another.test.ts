@@ -44,7 +44,7 @@ async function followed(t: Tiny, moves: number): Promise<string[]> {
 }
 describe('a fact seen only in what the company cannot read', () => {
   it('leads to the one who would read it, not a frontier at the press', async () => {
-    const t = await Tiny.start(hall, { party, horizon: on });
+    const t = await Tiny.start(hall, { party, horizon: on, unread: true });
     // Gone into the muniment room by hand, as the dwarf warrior had.
     await t.play('>t__muniments');
     expect(await followed(t, 6)).toEqual(['exit:t__hall', 't__steward#talk']);

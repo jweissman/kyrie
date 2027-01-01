@@ -20,10 +20,10 @@ const country = `
 const lead = (t: Tiny) => t.glance.acts.map(a => a.exit);
 describe('with no aim, out in the country', () => {
   it('leads on to what has not been seen, and then toward the town', async () => {
-    const t = await Tiny.start(country, { horizon: [] });
-    for (const go of ['out,t__lane', 'up,t__fell']) { await t.perform(`go(t__${go})`); }
+    const t = await Tiny.start(country, { horizon: [], unread: true });
+    await t.through(...['out,t__lane', 'up,t__fell'].map(go => `go(t__${go})`));
     expect(lead(t).toSorted()).toEqual(['exit:t__den', 'exit:t__hut']);
-    for (const go of ['on,t__hut', 'on,t__fell', 'side,t__den', 'side,t__fell']) { await t.perform(`go(t__${go})`); }
+    await t.through(...['on,t__hut', 'on,t__fell', 'side,t__den', 'side,t__fell'].map(go => `go(t__${go})`));
     expect(lead(t)).toEqual(['exit:t__lane']);
     await t.perform('go(t__up,t__lane)');
     expect(lead(t)).toEqual(['exit:t__green']);
@@ -60,9 +60,9 @@ const hill = `
   Goal false.`;
 describe('an aim that waits', () => {
   it('waits a road away too: the page leads home, never back to its door', async () => {
-    const t = (await Tiny.start(hill, { horizon: ['inhabitants'] })).follow('sought');
-    for (const go of ['out,t__road', 'up,t__gate', 'hole,t__mouth', 'hole,t__gate', 'in,t__porch', 'arch,t__round',
-      'arch,t__porch', 'in,t__gate', 'up,t__road']) { await t.perform(`go(t__${go})`); }
+    const t = await Tiny.start(hill, { horizon: ['inhabitants'], follow: 'sought', unread: true });
+    await t.through(...['out,t__road', 'up,t__gate', 'hole,t__mouth', 'hole,t__gate', 'in,t__porch', 'arch,t__round',
+      'arch,t__porch', 'in,t__gate', 'up,t__road'].map(go => `go(t__${go})`));
     // Something done that makes it no stronger, and leaves the stone where it is.
     await t.play('Cover the dead carter with his sheet');
     // In gold since it is told where hands or seasoning are to be had (OR-11106, test/gold-meanwhile).

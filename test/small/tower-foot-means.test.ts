@@ -32,7 +32,7 @@ const party = [{ name: 'Wenna', raceId: 'human' as const, classId: 'fighter' as 
 
 describe('a tower whose way in wants climbing or a rope', () => {
   it('keeps the blocked stair across a wait and opens it as soon as the rope is bought', async () => {
-    const t = await Tiny.start(tower, { party, horizon: ['belongings', 'services'] });
+    const t = await Tiny.start(tower, { party, horizon: ['belongings', 'services'], unread: true });
     await t.perform('go(t__shop_door,t__shop)');
     const { oracle, told } = PresenterNode;
     const stair = () => KnownWays.stand(t.campaign, 't__foot').ways.find(w => w.to === 't__floor');
@@ -51,7 +51,7 @@ describe('a tower whose way in wants climbing or a rope', () => {
     } finally { PresenterNode.oracle = oracle; PresenterNode.told = told; }
   });
   it('says the need at its foot and leads to whoever sells a rope, then in and up', async () => {
-    const t = (await Tiny.start(tower, { party, horizon: ['belongings', 'services'] })).follow('climb');
+    const t = await Tiny.start(tower, { party, horizon: ['belongings', 'services'], follow: 'climb', unread: true });
     await t.perform('go(t__track,t__foot)');
     // The need said at the foot, with who sells what meets it; the seller the step, never "nothing bears on it".
     expect(t.glance.need).toContain('The broken stair to the door: needs climbing or a coil of rope; Nest, a chandler, sells a coil of rope');
@@ -82,7 +82,7 @@ describe('a tower whose way in wants climbing or a rope', () => {
   Topic wage with nest "Ask Nest for a day's wage" when not paid(actor) once { Says "'There,' says Nest.".
     On discuss { Assert paid(actor). Increase quantity(actor, gold) by 2. } }
 $&`);
-    const t = (await Tiny.start(poor, { party, horizon: ['belongings', 'services', 'inhabitants'] })).follow('climb');
+    const t = await Tiny.start(poor, { party, horizon: ['belongings', 'services', 'inhabitants'], follow: 'climb' });
     // Her shelf's price is known once she has been met, and not before.
     for (const [way, gold] of [['track,t__foot', 'Set out for Holm'], ['track,t__green', 'To the chandlery']] as const) {
       await t.perform(`go(t__${way})`);
@@ -107,8 +107,8 @@ $&`);
       Topic nest_wind with nest "Ask Nest about the weather" when true once { Says "'Wind,' says Nest.".
         On discuss { Assert knows(actor, wind). } }
       Goal false.`;
-    const t = (await Tiny.start(tower.replace('Goal false.', asks), { party,
-      horizon: ['belongings', 'services', 'inhabitants'] })).follow('climb');
+    const t = await Tiny.start(tower.replace('Goal false.', asks), { party,
+      horizon: ['belongings', 'services', 'inhabitants'], follow: 'climb' });
     for (const id of ['go(t__track,t__foot)', 'go(t__track,t__green)', 'go(t__shop_door,t__shop)', 't__nest_wind']) {
       await t.perform(id);
     }

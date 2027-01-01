@@ -12,7 +12,7 @@ const crossing = (who: string) => `
   ${who}
   Goal false.`;
 const told = async (who: string) => {
-  const t = await Tiny.start(crossing(who), { horizon: ['inhabitants'] });
+  const t = await Tiny.start(crossing(who), { horizon: ['inhabitants'], unread: true });
   await t.perform('go(t__arch,t__yard)');
   return (t.leaf.exchange?.lines ?? []).map(l => l.text).join(' ');
 };

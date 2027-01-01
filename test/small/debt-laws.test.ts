@@ -38,7 +38,7 @@ const taproom = `
 const refused = (t: Tiny) => t.world.test(ModuleWriter.call('refusesService', 't__merchant', 'party'));
 describe('a debt, owed by a day, called in, and paid', () => {
   it('calls a debt in once its day is past and still owed, and lifts it once paid', async () => {
-    const t = await Tiny.start(shop, { horizon: ['dominion'] });
+    const t = await Tiny.start(shop, { horizon: ['dominion'], unread: true });
     await t.perform('t__loiter(party)');
     expect(refused(t)).toBe(false);
     await t.perform('t__loiter(party)');

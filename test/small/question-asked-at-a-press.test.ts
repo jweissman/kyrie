@@ -197,7 +197,7 @@ describe('a row of the four titled by a question', () => {
       Topic nell_stones with nell "Say you are going up to the stones" answering nell_asks when true {
         Says "'Then keep to the ride,' says Nell.". }
       Objective water when not (knows(party, well) and knows(party, road)) "Find out about the well and the road.".
-      Goal gone(party).`), { horizon: [] });
+      Goal gone(party).`), { horizon: [], unread: true });
     await t.perform('follow:t__water');
     const place = asked(t).question.place!, row = place.rows[0]!;
     expect(place.depths?.[row.id]?.title).toBe('Ask Nell about the road');

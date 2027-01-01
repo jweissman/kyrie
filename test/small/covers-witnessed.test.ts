@@ -249,7 +249,7 @@ describe('a journey', () => {
       Passage track "the track" is path between lane and mill taking 1 hour.
       Company party "You" of 1 at yard.
       Initially Set quantity(party, rations) to 2.
-      Goal false.`, { horizon: ['needs'], party });
+      Goal false.`, { horizon: ['needs'], party, unread: true });
     await t.play('the lane', 'the mill', 'the lane', 'the yard');
     set(t, 'nextMeal', t.world.number(ModuleWriter.call('watch', 'clock')) + 2, 'party');
     const perform = (command: string) => Played.leg(t.session, command);

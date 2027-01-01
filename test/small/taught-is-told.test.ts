@@ -77,7 +77,7 @@ describe('a line of a place that an aim comes of', () => {
     ${aim}
     Goal false.`;
   const come = async (aim: string) => {
-    const t = await Tiny.start(crypt(aim), { horizon: [] });
+    const t = await Tiny.start(crypt(aim), { horizon: [], unread: true });
     await t.perform('go(t__steps,t__crypt)');
     return t.leaf.glanced!.situation.join(' ');
   };

@@ -23,7 +23,7 @@ const rations = (t: Tiny) => t.world.number(ModuleWriter.call('quantity', 'party
 
 describe('below, out of the day', () => {
   it('eats a ration within the hour of each descent', async () => {
-    const t = await Tiny.start(deep(3), { horizon: ['needs'] });
+    const t = await Tiny.start(deep(3), { horizon: ['needs'], unread: true });
     await t.perform('go(t__steps,t__hole)');
     expect(rations(t)).toBe(3);
     await t.perform('wait_hour(party)');
@@ -46,7 +46,7 @@ describe('below, out of the day', () => {
     expect(food()).toMatch(/^next at /);
   });
   it('goes hungry down there with nothing to eat', async () => {
-    const t = await Tiny.start(deep(0), { horizon: ['needs'] });
+    const t = await Tiny.start(deep(0), { horizon: ['needs'], unread: true });
     await t.perform('go(t__steps,t__hole)');
     await t.perform('wait_hour(party)');
     expect(t.world.test(ModuleWriter.call('hungry', 'party'))).toBe(true);

@@ -61,7 +61,7 @@ describe('world-backed Venturing Guild surveys', () => {
   });
 
   it('queries new installations after exhaustion and preserves issued leads through save and resume', async () => {
-    const t = await Tiny.start(halls, { horizon: ['venturing', 'canon'] });
+    const t = await Tiny.start(halls, { horizon: ['venturing', 'canon'], unread: true });
     await t.play('Ask Westkeeper for a lead to the silver cup');
     expect(surveyRows(t)).toEqual([]);
     const source = new OverlayBundleSource(NodeBundleSource.shared, {

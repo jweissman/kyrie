@@ -51,7 +51,7 @@ describe('an aim ended, written out and by its names', () => {
 describe('an aim that denies one thing, and says no more', () => {
   const one = (aim: string, rule = '') => beacon(aim).replace('Goal false.', `Relation smoke(place). ${rule} Goal false.`);
   const by = async (kyr: string, act: string) => {
-    const t = (await Tiny.start(kyr, { horizon: ['services', 'needs', 'probing'] })).follow('signal');
+    const t = await Tiny.start(kyr, { horizon: ['services', 'needs', 'probing'], follow: 'signal' });
     await t.perform(PlayerView.choices(t.campaign).find(c => c.choice.name.startsWith(act))!.choice.id);
     return { ended: ended(t), said: (t.leaf.exchange?.lines ?? []).map(l => l.text).filter(l => /aim/i.test(l)) };
   };
@@ -80,8 +80,8 @@ describe('an aim that denies one thing, and says no more', () => {
 describe('an aim set aside for another, and taken up again', () => {
   for (const [how, aim] of Object.entries(spelt)) {
     it(`is as it was, and is met (${how})`, async () => {
-      const t = (await Tiny.start(beacon(aim).replace('Goal false.', `Objective rest when not rested() toward gate
-        "Rest at the gate.". Relation rested(). Goal false.`), { horizon: ['services', 'needs', 'probing'] })).follow('signal');
+      const t = await Tiny.start(beacon(aim).replace('Goal false.', `Objective rest when not rested() toward gate
+        "Rest at the gate.". Relation rested(). Goal false.`), { horizon: ['services', 'needs', 'probing'], follow: 'signal' });
       const led = () => t.look().glance.acts.filter(a => a.continues).map(a => a.label);
       const first = led();
       expect(first).toEqual(['Light the beacon']);
@@ -116,7 +116,7 @@ describe('an aim led on to the next step of its errand', () => {
   for (const [first, second] of [['lit(leads)', 'lit(leads)'], ['beaconLit()', 'lit(leads)'],
     ['beaconLit()', 'beaconLit()']] as const) {
     it(`is not lost, and the next is followed: ${first}, ${second}`, async () => {
-      const t = (await Tiny.start(errand(first, second), { horizon: ['services', 'needs', 'probing'] })).follow('key');
+      const t = await Tiny.start(errand(first, second), { horizon: ['services', 'needs', 'probing'], follow: 'key' });
       const press = (name: string) => t.perform(PlayerView.choices(t.campaign)
         .find(c => c.choice.name === name)!.choice.id);
       const said = () => (t.leaf.exchange?.lines ?? []).map(l => l.text).filter(l => /aim/i.test(l));
@@ -141,7 +141,7 @@ describe('an aim put off by what is taken up', () => {
     Objective on when not laden() and not been(party, deep) until been(party, deep) toward deep "Go through the broken wall.".
     Objective sell when laden() until sold(cup) toward top "Sell the cup.". Goal false.`;
   it('waits, where another aim is held for that thing', async () => {
-    const t = (await Tiny.start(vault, { horizon: ['belongings'] })).follow('on');
+    const t = await Tiny.start(vault, { horizon: ['belongings'], follow: 'on', unread: true });
     await t.perform('take_item(t__cup,t__member_party_1)');
     expect(ended(t).map(e => e.slice(0, 2))).toEqual([['t__on', 'put-off']]);
     expect(t.leaf.exchange?.lines.map(l => l.text))
@@ -162,7 +162,7 @@ describe('an aim met by a milestone', () => {
   for (const [aim, milestone] of [['carries(party, pin)', 'carries(party, pin)'], ['found()', 'carries(party, pin)'],
     ['carries(party, pin)', 'found()'], ['found()', 'found()']] as const) {
     it(`is said to be met: the aim until ${aim}, the milestone when ${milestone}`, async () => {
-      const t = (await Tiny.start(pin(aim, milestone), { horizon: ['belongings'] })).follow('gone');
+      const t = await Tiny.start(pin(aim, milestone), { horizon: ['belongings'], follow: 'gone', unread: true });
       await t.perform('take_item(t__pin,t__member_party_1)');
       expect(ended(t)).toEqual([['t__gone', 'met', 't__m_pin']]);
       expect((t.leaf.exchange?.lines ?? []).map(l => l.text)).toContain('Your aim is met.');
@@ -173,7 +173,7 @@ describe('an aim met by a milestone', () => {
 // their good day, in three of eight led lives, with the trouble not yet spoken of (OR-12972).
 describe('an aim to go to somebody about their trouble', () => {
   it('is met when they tell it, and not by their greeting', async () => {
-    const t = (await Tiny.start(`
+    const t = await Tiny.start(`
       Place hut "the hut" is room indoors.
       Company party "You" of 1 at hut.
       Person fisher "Ivel" at hut { Role "a fisher". Ancestry human. Peaceable. Pronouns he. }
@@ -181,7 +181,7 @@ describe('an aim to go to somebody about their trouble', () => {
       Topic fisher_lamp with fisher "Ask Ivel about the lamp" when true once { Says "'It is gone,' says Ivel.".
         On discuss { Assert knows(party, trouble). Assert toldBy(party, fisher, trouble). } }
       Objective out when not heardFrom(party, fisher) toward hut "Go out to Ivel about the green lamp.".
-      Goal false.`, { horizon: [] })).follow('out');
+      Goal false.`, { horizon: [], follow: 'out' });
     const said = () => (t.leaf.exchange?.lines ?? []).map(l => l.text).filter(l => /aim/i.test(l));
     const press = (name: string) => t.perform(PlayerView.choices(t.campaign)
       .find(c => c.choice.name.startsWith(name))!.choice.id);

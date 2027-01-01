@@ -37,7 +37,7 @@ describe('a trader in their own shop', () => {
     Initially Set quantity(party, gold) to 10.
     Goal false.`;
   const again = async (wares: string) => {
-    const t = await Tiny.start(back(wares), { horizon: ['belongings', 'services'] });
+    const t = await Tiny.start(back(wares), { horizon: ['belongings', 'services'], unread: true });
     await t.perform('talk_to(t__aldred)');
     await t.play('>lane', '>shop');
     const row = t.glance.offer!.primary.find(o => /aldred/.test(o.command ?? o.choice));

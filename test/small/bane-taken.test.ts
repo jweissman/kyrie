@@ -22,8 +22,8 @@ const halls = `
   Goal false.`;
 describe('what a keeper cannot bear, known of', () => {
   const at = async (...ways: string[]) => {
-    const t = (await Tiny.start(halls, { horizon: ['inhabitants', 'probing', 'belongings'],
-      party: [{ name: 'Moll', raceId: 'human', classId: 'cleric' }] })).follow('bane_aim');
+    const t = await Tiny.start(halls, { horizon: ['inhabitants', 'probing', 'belongings'],
+      party: [{ name: 'Moll', raceId: 'human', classId: 'cleric' }], follow: 'bane_aim' });
     for (const way of ways) { await t.perform(way); }
     return t;
   };

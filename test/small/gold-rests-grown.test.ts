@@ -32,8 +32,8 @@ const town = `
 class Grown {
   static async at(aim: string, world = town, ...who: string[]): Promise<Tiny> {
     const company = world.replace('of 1 at yard', `of ${1 + who.length} at yard`);
-    return (await Tiny.start(company, { horizon: ['services', 'needs', 'inhabitants'], party: ['Tam', ...who].map(name =>
-      ({ name, raceId: 'human' as const, classId: 'warrior' as const })) })).follow(aim);
+    return await Tiny.start(company, { horizon: ['services', 'needs', 'inhabitants'], party: ['Tam', ...who].map(name =>
+      ({ name, raceId: 'human' as const, classId: 'warrior' as const })), follow: aim });
   }
   // who: which of the company has the second level's experience, the one who plays first.
   static earned(t: Tiny, who = 0): Tiny {
@@ -187,8 +187,8 @@ describe('a level earned and not yet taken', () => {
     const world = town.replace('Goal false.', `Person dead "the restless dead" at hall { Role "bones, and awake".
       Species wolf. Numbers 4. Level 4. Temperament savage. Lair hall. } Goal false.`)
       .replace('toward mouth', 'toward hall');
-    const t = Grown.earned((await Tiny.start(world, { horizon: ['services', 'needs', 'inhabitants', 'roles', 'conflict'],
-      party: [{ name: 'Tam', raceId: 'human', classId: 'warrior', role: 'fieldmarshal' }] })).follow('delve'));
+    const t = Grown.earned(await Tiny.start(world, { horizon: ['services', 'needs', 'inhabitants', 'roles', 'conflict'],
+      party: [{ name: 'Tam', raceId: 'human', classId: 'warrior', role: 'fieldmarshal' }], follow: 'delve' }));
     await t.play('>t__mouth');
     expect(t.journey.choices().map(c => c.command?.split('(')[0])).toContain('rouse');
     expect(t.gold.map(a => a.label)).toEqual(['Enter Holm, toward a bed']);
@@ -199,8 +199,8 @@ describe('a level earned and not yet taken', () => {
     const world = town.replace('Goal false.', `Person dead "the restless dead" at hall { Role "bones, and awake".
       Species wolf. Numbers 4. Level 4. Lair hall. } Goal false.`).replace('toward mouth', 'toward hall')
       .replace('"the stair" is path between mouth and hall', '"the great pipe" is shaft between mouth and hall one way');
-    const t = Grown.earned((await Tiny.start(world, { horizon: ['services', 'needs', 'inhabitants', 'probing'],
-      party: [{ name: 'Tam', raceId: 'human', classId: 'warrior' }] })).follow('delve'));
+    const t = Grown.earned(await Tiny.start(world, { horizon: ['services', 'needs', 'inhabitants', 'probing'],
+      party: [{ name: 'Tam', raceId: 'human', classId: 'warrior' }], follow: 'delve' }));
     await t.play('>t__mouth');
     expect(t.journey.choices().map(c => c.command?.split('(')[0])).toContain('look_down');
     expect(t.gold.map(a => a.label)).toEqual(['Enter Holm, toward a bed']);

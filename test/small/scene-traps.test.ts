@@ -194,7 +194,7 @@ describe('the scene dialect\'s traps, at the author\'s line', () => {
       Observe notice at yard as sign when true "A notice is nailed to the well-post: the water is bad." teaches poisoned.
       Observe bell at yard as sign when rang(party) "A boy runs off toward the reeve's house." teaches warned.
       Topic ring with moll "Ask Moll to ring the bell" when true once { Says "'There,' says Moll.". On discuss { Assert rang(actor). } }`,
-    { pages: true, horizon: ['canon'] });
+    { pages: true, horizon: ['canon'], unread: true });
     await t.play('Talk to Moll', 'Ask Moll to ring the bell', 'Take your leave');
     const page = t.journey.latest;
     expect(page).toContain('A boy runs off toward the reeve');

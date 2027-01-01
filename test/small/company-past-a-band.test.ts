@@ -35,7 +35,7 @@ const who = [{ name: 'Moll', raceId: 'human' as const, classId: 'thief' as const
   { name: 'Thea', raceId: 'human' as const, classId: 'warrior' as const }];
 const back = async (n: number, count: number, hurt: number): Promise<Tiny> => {
   const t = await Tiny.start(`${mound.replace('COUNT', String(count))}\n  Company party "You" of ${n} at green.`,
-    { party: who.slice(0, n), seed: 'shock0', horizon: ['conflict', 'inhabitants', 'needs', 'services', 'belongings'] });
+    { party: who.slice(0, n), seed: 'shock0', horizon: ['conflict', 'inhabitants', 'needs', 'services', 'belongings'], unread: true });
   await t.perform('go(t__lane,t__heath)');
   await t.perform('go(t__track,t__mouth)');
   await t.perform('go(t__way_in,t__chamber)');

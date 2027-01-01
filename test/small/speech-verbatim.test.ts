@@ -57,7 +57,7 @@ describe('speech, verbatim in every client', () => {
     for (const client of [spectrum, terminal]) { expect(plain(client)).toContain(plain(extra)); }
   });
   it('says a talk\'s answer in the same words in each, as its author wrote them', async () => {
-    const t = await Tiny.start(kyr, { horizon: [] });
+    const t = await Tiny.start(kyr, { horizon: [], unread: true });
     await t.play('Talk to Hale');
     await t.perform(t.journey.find('about the ford')!.command);
     const said = "'It runs fast after rain,' says Hale. 'Cross at noon, never at dusk. The stones roll.'";

@@ -22,7 +22,7 @@ const hut = `
   Goal false.`;
 describe('a deed about somebody that the aim waits on', () => {
   it('is led for itself, once, and done when it is pressed', async () => {
-    const t = await Tiny.start(hut, { horizon: [] });
+    const t = await Tiny.start(hut, { horizon: [], unread: true });
     await t.play('Talk to Ivel', 'about the empty ring', 'Take your leave');
     Pursuit.follow(t.campaign, 't__lamp'); t.look();
     const rows = t.leaf.glance!.acts;

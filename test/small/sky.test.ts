@@ -23,7 +23,7 @@ describe('the weather', () => {
     expect(t.look().screen.weather).toBeUndefined();
   });
   it('shows a clear sky after midnight on the same screen that gives the hour', async () => {
-    const t = await Tiny.start(fen, { horizon: [] });
+    const t = await Tiny.start(fen, { horizon: [], unread: true });
     await t.play('=99');
     expect(t.screen.clock).toContain('12:30 a.m.');
     expect(t.screen.expedition.daylight).toBe('night');

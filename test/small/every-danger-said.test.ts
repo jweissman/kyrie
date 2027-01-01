@@ -14,7 +14,7 @@ const sluice = `
   Goal false.`;
 it('says every danger here, not the first alone', async () => {
   const t = await Tiny.start(sluice, { horizon: ['conflict', 'inhabitants'],
-    party: [{ name: 'Tam', raceId: 'human', classId: 'warrior' }] });
+    party: [{ name: 'Tam', raceId: 'human', classId: 'warrior' }], unread: true });
   await t.perform('go(t__race,t__basin)');
   const fought = t.screen.people.filter(p => p.reckoning).map(p => p.name.split(', ')[0]!);
   expect(fought).toEqual(['the eels', 'the frogs', 'the restless dead']);

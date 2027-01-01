@@ -24,7 +24,7 @@ const wanting = (t: Tiny, label: RegExp) => Withheld.rows(t.campaign, []).find(r
 
 describe('a refusal', () => {
   it('says its reason in the world\'s terms where the company knows it, and who refuses where none was given', async () => {
-    const t = await Tiny.start(store, { horizon: [] });
+    const t = await Tiny.start(store, { horizon: [], unread: true });
     await t.play('Wait a while');
     expect(t.world.related('knows').some(f => f.args[1] === 't__shut')).toBe(true);
     expect(wanting(t, /loaf/)).toBe('Myriil will not deal with you until the loss of Morrow\'s ride is made good.');
@@ -38,7 +38,7 @@ describe('a refusal', () => {
         Requires refusesService(keeper, actor). Time 1. On success { Retract refusesService(keeper, actor). } }
       Objective sell when not cleared(party) toward keeper "Sell the ring to {keeper}.".
       Relation cleared(group).
-      Goal false.`), { horizon: [] });
+      Goal false.`), { horizon: [], unread: true });
     await t.play('Wait a while');
     t.follow('sell');
     expect(t.gold.map(a => a.label)).toEqual([expect.stringMatching(/^Make good the loss of the ride/)]);

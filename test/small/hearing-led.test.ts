@@ -36,8 +36,7 @@ const world = `
     "Give your Finding to the Council at the Hearing in {hall}.".
   Goal false.`;
 it('leads through every act of a Hearing that sits, and never says to wait for its end', async () => {
-  const t = await Tiny.start(world, { horizon: ['belongings', 'services'] });
-  t.follow('give_finding');
+  const t = await Tiny.start(world, { horizon: ['belongings', 'services'], follow: 'give_finding', unread: true });
   await t.play('To the Moot Hall');
   const led: string[] = [];
   for (let step = t.gold[0]; step && led.length < 6; step = t.gold[0]) {

@@ -34,7 +34,7 @@ const country = `
 describe('an aim that waits on what is on the way out', () => {
   it('gives place to no errand to someone known by name alone, though one that waits within the site does as before', async () => {
     const t = await Tiny.start(country, { party: [{ name: 'Tam', raceId: 'human', classId: 'warrior' }],
-      horizon: ['services', 'needs', 'inhabitants', 'bonds'] });
+      horizon: ['services', 'needs', 'inhabitants', 'bonds'], unread: true });
     await t.play('To the barrow\'s mouth', 'To the hall of bones', 'To the crypt');
     const instead = (aim: string) => {
       t.follow(aim);

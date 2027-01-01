@@ -23,7 +23,7 @@ const howe = `
 describe('who comes at the company as something is done', () => {
   it('is told once, between what was done and the fight', async () => {
     const t = await Tiny.start(howe, { horizon: ['inhabitants', 'belongings'],
-      party: [{ name: 'Ama', raceId: 'human', classId: 'warrior' }] });
+      party: [{ name: 'Ama', raceId: 'human', classId: 'warrior' }], unread: true });
     await t.perform('light_item(t__party_1__torch)');
     await t.perform('go(t__high,t__throne)');
     // The time he gave is up.
@@ -42,7 +42,7 @@ describe('who comes at the company as something is done', () => {
   // bone hall's wall levered out had told "The corpse-lights stand their ground and watch you." under it, and again).
   it('a warning that stops something done is told once, after it', async () => {
     const t = await Tiny.start(howe, { horizon: ['inhabitants', 'belongings'],
-      party: [{ name: 'Ama', raceId: 'human', classId: 'warrior' }] });
+      party: [{ name: 'Ama', raceId: 'human', classId: 'warrior' }], unread: true });
     await t.perform('light_item(t__party_1__torch)');
     await t.perform('go(t__high,t__throne)');
     // As if he had lost sight of the company: he warns it again as it works, in other words than at first (OR-11699).

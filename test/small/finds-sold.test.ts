@@ -26,7 +26,7 @@ const market = (...facts: string[]) => `
   ${facts.join('\n  ')}
   Goal false.`;
 const home = async (...facts: string[]) => {
-  const t = await Tiny.start(market(...facts), { horizon: ['services', 'inhabitants', 'people'] });
+  const t = await Tiny.start(market(...facts), { horizon: ['services', 'inhabitants', 'people'], unread: true });
   await t.play('^Gather up', '^To the gate|^To Hythe|^Enter Hythe');
   expect(t.where()).toBe('t__gate');
   return t;

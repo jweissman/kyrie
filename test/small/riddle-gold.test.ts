@@ -27,8 +27,7 @@ const asked = `Relation marked(group).${['Piano', 'Lute'].map((w, n) => `
     On success { ${n ? 'Assert marked(actor).' : 'Retract state(door, sealed). Assert state(door, open).'} }
     Result "The word sinks into the stone.". }`).join('')}`;
 const under = async (kyr: string) => {
-  const t = await Tiny.start(kyr, { horizon: ['inhabitants', 'probing'] });
-  t.follow('seek');
+  const t = await Tiny.start(kyr, { horizon: ['inhabitants', 'probing'], follow: 'seek' });
   const r = new Runner(t.session), said = r.said(), look = said.offer.primary.find(o => /speaking door/.test(o.label))!;
   const gold = look.aspects.includes('undertaking'), page = await r.ask(JSON.stringify({ act: RunnerOffer.act(look) }));
   if ('error' in page) { throw new Error(page.error); }

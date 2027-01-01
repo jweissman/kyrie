@@ -34,7 +34,7 @@ describe('a thing and a sign with the same words', () => {
 });
 describe('the stair in the dark', () => {
   it('tells each of its sentences once', async () => {
-    const t = await Tiny.start(stair, { horizon: ['belongings'] });
+    const t = await Tiny.start(stair, { horizon: ['belongings'], unread: true });
     await t.perform('go(t__slot,t__stair)');
     const told = MenuTree.question(t, { kind: 'place' }).told ?? [];
     const said = told.flatMap(p => p.kind === 'setting' ? p.lines : p.kind === 'life' ? [p.text] : []).flatMap(sentences);

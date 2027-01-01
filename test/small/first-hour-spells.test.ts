@@ -39,7 +39,7 @@ const as = async (classId: string, way?: string, beside?: string, world = hour) 
   const spells = way ? FirstSpells.picks(way, FirstSpells.own(classId)) : undefined;
   const party = [{ name: 'Aud', raceId: 'human', classId, traits: way ? [way] : [], ...spells ? { spells } : {} },
     ...beside ? [{ name: 'Edric', raceId: 'human', classId: beside }] : []] as never[];
-  const t = await Tiny.start(world(party.length), { horizon: ['care', 'elements', 'probing'], party });
+  const t = await Tiny.start(world(party.length), { horizon: ['care', 'elements', 'probing'], party, unread: true });
   await t.perform('wait');
   return t;
 };

@@ -21,7 +21,7 @@ describe('a place of streets', () => {
   // As the offer is where the place is led with things to do and no way has a reason of its own (Offers.scene): so many
   // things among the four, and every way in the rest.
   const page = async (n: number) => {
-    const t = await Tiny.start(square(n), { pages: true, horizon: ['probing'] });
+    const t = await Tiny.start(square(n), { pages: true, horizon: ['probing'], unread: true });
     await t.perform('go(t__up,t__cross)');
     const { primary, rest } = t.glance.offer!, all = [...primary, ...rest];
     const acts = all.filter(o => o.does === 'change_thing'), empty = { promoted: [], rest: [] };

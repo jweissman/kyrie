@@ -19,7 +19,7 @@ const house = (rules = '', people = '') => `
   ${rules}
   Goal false.`;
 const come = async (kyr: string, horizon: string[] = ['belongings']) => {
-  const t = await Tiny.start(kyr, { horizon });
+  const t = await Tiny.start(kyr, { horizon, unread: true });
   await t.perform('go(t__door,t__inn)');
   const scene = new TerminalScene(), leaf: ReturnType<typeof Narrator.leaf> = t.leaf;
   scene.lines(t.screen, leaf, 'arrive');

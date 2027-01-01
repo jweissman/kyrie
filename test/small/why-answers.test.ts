@@ -51,8 +51,7 @@ class Page {
 }
 describe('the key that asks why', () => {
   it('changes what the page says at every row it is offered at, and is offered at no other', async () => {
-    const t = await Tiny.start(road, { horizon: [], pages: true });
-    t.follow('home');
+    const t = await Tiny.start(road, { horizon: [], pages: true, follow: 'home' });
     const parts = Page.scene(t), marked = parts.rows.filter(r => r.tone);
     expect(marked.length).toBeGreaterThan(1);
     parts.rows.forEach((r, i) => {

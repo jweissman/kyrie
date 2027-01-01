@@ -24,7 +24,7 @@ const party = ['Ama', 'Bryn', 'Cato'].map(name => ({ name, raceId: 'human', clas
 // One life, its torch lit, and a copy of it for each spec.
 let life: Promise<PlaySession> | undefined;
 const lit = async () => {
-  const t = await Tiny.start(barn, { party, horizon: ['inhabitants', 'services'] });
+  const t = await Tiny.start(barn, { party, horizon: ['inhabitants', 'services'], unread: true });
   await t.perform('light_item(t__party_1__torch)');
   return t.session;
 };

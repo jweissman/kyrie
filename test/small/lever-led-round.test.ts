@@ -23,7 +23,7 @@ const hall = `
   Goal false.`;
 describe('a lever that goes to and fro', () => {
   it('is led to while each of its settings is new, and then left be', async () => {
-    const t = await Tiny.start(hall, { horizon: ['probing'] });
+    const t = await Tiny.start(hall, { horizon: ['probing'], unread: true });
     await t.perform('go(t__arch,t__hall)');
     const green = () => t.journey.campaign.world.number({ kind: 'call', name: 't__green', args: ['t__porch'] });
     let cranked = 0;

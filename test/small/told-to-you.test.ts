@@ -34,7 +34,7 @@ describe('the one who plays, told in company', () => {
   it('picks up what is of her own story herself, whoever else would have been handed it', async () => {
     const taking = async (more: string) => {
       const t = await Tiny.start(yard.replace('Goal false.', `${more} Goal false.`),
-        { horizon: ['belongings'], party: ['Sibyl', 'Bran'].map(name => ({ name, raceId: 'human', classId: 'warrior' })) });
+        { horizon: ['belongings'], party: ['Sibyl', 'Bran'].map(name => ({ name, raceId: 'human', classId: 'warrior' })), unread: true });
       await t.perform(`take_item(party,t__cup,pin_kind,${bran},t__yard)`);
       await t.perform(t.screen.things.find(x => x.id === 't__pin')!.acts.find(a => a.command)!.command!);
       return t.leaf.exchange?.lines.map(l => l.text);

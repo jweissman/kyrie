@@ -25,8 +25,8 @@ const mill = `
   Company party "You" of 1 at yard.
   Goal rung(party).`;
 const inside = async (kyr: string) => {
-  const t = (await Tiny.start(kyr, { horizon: ['inhabitants', 'probing', 'belongings'] })).follow('bell');
-  for (const s of ['mouth,t__culvert', 'duct,t__hall']) { await t.perform(`go(t__${s})`); }
+  const t = await Tiny.start(kyr, { horizon: ['inhabitants', 'probing', 'belongings'], follow: 'bell', unread: true });
+  await t.through(...['mouth,t__culvert', 'duct,t__hall'].map(s => `go(t__${s})`));
   return t;
 };
 describe('a door of the site seen from within', () => {
@@ -72,7 +72,7 @@ const heard = (recess = '') => `
 const recess = (from: string) => `Place recess "the south recess" is room within hold indoors.
   Passage turn "a turn in the wall" is path between ${from} and recess taking 30 minutes.`;
 const down = async (kyr: string) => {
-  const t = (await Tiny.start(kyr, { horizon: ['probing', 'inhabitants', 'belongings', 'conflict'] })).follow('bottom');
+  const t = await Tiny.start(kyr, { horizon: ['probing', 'inhabitants', 'belongings', 'conflict'], follow: 'bottom', unread: true });
   await t.play('Into the hold', 'To the hall');
   // A fight that is asked of again as they fall on the company, and not as it would fall on them: five rats, engaged in
   // active time (OR-13041), where a wolf had been such a one fought by rounds.

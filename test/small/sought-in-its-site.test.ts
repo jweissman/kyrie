@@ -24,7 +24,7 @@ const country = `
   Objective fetch when not freed(garth) toward garth by head "Garth is held in the Deep.".
   Objective wait when freed(garth) and not awake(garth) toward party "Garth comes round slowly.".
   Goal false.`;
-const start = async () => (await Tiny.start(country, { horizon: ['inhabitants'] })).follow('fetch');
+const start = async () => await Tiny.start(country, { horizon: ['inhabitants'], follow: 'fetch' });
 const gold = (t: Tiny) => t.gold.map(a => a.label);
 describe('someone sought in the site they are in', () => {
   it('is gone after by the way in, through the rooms not yet seen, to where they are', async () => {
@@ -70,7 +70,7 @@ describe('someone sought under a town', () => {
     Objective pick when true toward picker by yard "Find what comes up out of {crypt} under {yard}.".
     Goal false.`;
   it('is gone after down through the rooms not yet seen, from wherever they were come away from', async () => {
-    const t = (await Tiny.start(town, { horizon: ['inhabitants'] })).follow('pick'), walked: string[][] = [];
+    const t = await Tiny.start(town, { horizon: ['inhabitants'], follow: 'pick' }), walked: string[][] = [];
     const down = ['churchyard', 'crypt', 'churchyard', 'crypt', 'ossuary', 'crypt', 'ossuary', 'charnel'];
     for (const way of down) { walked.push(gold(t)); await t.play(way); }
     expect(walked).toEqual([['To the churchyard'], ['Down to the crypt'], ['To the ossuary'], ['Down to the crypt'],
@@ -97,7 +97,7 @@ describe('someone nobody has placed', () => {
   Company party "You" of 1 at yard.
   Goal done(party).`;
   const read = async (kyr: string) => {
-    const t = (await Tiny.start(kyr, { horizon: ['inhabitants', 'probing', 'belongings'] })).follow('lay');
+    const t = await Tiny.start(kyr, { horizon: ['inhabitants', 'probing', 'belongings'], follow: 'lay' });
     return [gold(t), t.glance.continuance?.said];
   };
   it('is said to be so by name, and other work in hand is led to', async () => {

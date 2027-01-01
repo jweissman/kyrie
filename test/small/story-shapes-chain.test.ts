@@ -62,7 +62,7 @@ describe('a generative chain with picayunes attached by element kind', () => {
   it('is found and played to its end, bound to this fisherman at this lake, its lineage his history', async () => {
     const seed = seeds.find(lamped)!, grown = chain.grow(seed, 'lake');
     const lake = grown[0]!.values.name!, man = grown.find(e => e.kind === 'fisherman')!.values.name!;
-    const t = await Tiny.start(chain.kyr(seed, grown), { horizon: [], base, seed });
+    const t = await Tiny.start(chain.kyr(seed, grown), { horizon: [], base, seed, unread: true });
     // Found: the hut is a way from the lake, and the ring is seen there. The two stand beside each other on the map,
     // though neither says where it is (OR-9202).
     await t.play(`To the fishing hut on ${lake}`);

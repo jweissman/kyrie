@@ -34,8 +34,7 @@ const works = (beset?: Temper) => `
   Goal false.`;
 const party = [{ name: 'Alma', raceId: 'human' as const, classId: 'warrior' as const }];
 const come = async (beset?: Temper): Promise<Tiny> => {
-  const t = await Tiny.start(works(beset), { party, horizon: ['conflict', 'probing', 'inhabitants'] });
-  t.follow('find');
+  const t = await Tiny.start(works(beset), { party, horizon: ['conflict', 'probing', 'inhabitants'], follow: 'find', unread: true });
   await t.perform('go(t__way_in,t__shaft)');
   return beset ? out(t, 't__shaft') : t.look();
 };

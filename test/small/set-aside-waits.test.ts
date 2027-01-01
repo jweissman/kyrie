@@ -27,12 +27,12 @@ const barrow = `
   Goal false.`;
 describe('an aim set aside, the other met', () => {
   it('is said to wait, and for what, on each page until something is followed', async () => {
-    const t = (await Tiny.start(barrow, { horizon: ['needs', 'inhabitants', 'conflict'] })).follow('delve');
-    for (const go of ['track,t__mouth', 'stair,t__cell']) { await t.perform(`go(t__${go})`); }
+    const t = await Tiny.start(barrow, { horizon: ['needs', 'inhabitants', 'conflict'], follow: 'delve', unread: true });
+    await t.through(...['track,t__mouth', 'stair,t__cell'].map(go => `go(t__${go})`));
     t.follow('tell');
     const lines = () => SceneTold.wanted(t.glance).filter(l => l.startsWith('An aim you set aside'));
     expect(lines()).toEqual([]);
-    for (const go of ['stair,t__mouth', 'track,t__yard']) { await t.perform(`go(t__${go})`); }
+    await t.through(...['stair,t__mouth', 'track,t__yard'].map(go => `go(t__${go})`));
     expect(Undertakings.followed(t.campaign)).toBeUndefined();
     expect(lines()).toHaveLength(1);
     expect(lines()[0]).toMatch(/^An aim you set aside waits: Bring the ring up out of the barrow\. /);

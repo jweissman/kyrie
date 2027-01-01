@@ -38,8 +38,7 @@ const drawn = (t: Tiny): string[] => {
 };
 describe('a question raised as the company comes in', () => {
   it('is a row of the page, another aim followed, while the company stays and has not asked', async () => {
-    const t = await Tiny.start(inn, { horizon: ['people'] });
-    t.follow('grind');
+    const t = await Tiny.start(inn, { horizon: ['people'], follow: 'grind', unread: true });
     await t.play('>t__inn');
     // The followed aim's step leads still, and it is this question and not whose boots those are, which gives no aim.
     expect(drawn(t).slice(0, 2)).toEqual(['To the yard', asks]);
@@ -54,8 +53,7 @@ describe('a question raised as the company comes in', () => {
   it('is what their talk opens on, whatever else there is to ask of them', async () => {
     const more = ['bell', 'well', 'mill_race', 'toll'].map(x => `Topic ${x} with alarion "Ask {alarion} about the ${x}" when true once {
     Says "'Old as the inn.'". }`).join('\n  ');
-    const t = await Tiny.start(inn.replace('Topic whose with', `${more}\n  Topic whose with`), { horizon: ['people'] });
-    t.follow('grind');
+    const t = await Tiny.start(inn.replace('Topic whose with', `${more}\n  Topic whose with`), { horizon: ['people'], follow: 'grind', unread: true });
     await t.play('>t__inn');
     expect(t.look().glance.acts.find(a => a.subject === 't__alarion')?.for).toMatch(/after/);
   });
@@ -86,8 +84,7 @@ describe('a question raised as the company comes in', () => {
   Relation steeped(group). Objective draught when not steeped(party) toward alarion "Find a draught: ask Alarion.".
   Topic herbs with alarion "Ask {alarion} for a draught" when not steeped(actor) once {
     Says "'Bring me herbs.'". On discuss { Assert steeped(actor). } }
-  Relation`), { horizon: ['people'] });
-    t.follow('grind');
+  Relation`), { horizon: ['people'], follow: 'grind', unread: true });
     await t.play('>t__inn');
     expect(drawn(t).filter(r => r.startsWith('Resolve'))).toEqual(['Resolve to get Colin Brook up']);
   });

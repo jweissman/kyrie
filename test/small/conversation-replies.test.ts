@@ -53,7 +53,7 @@ describe('consequential answers in Hessel and Gosse’s Company', () => {
       Relation bannsWithdrawn(place). Measure goodwill(group).
       ${topic(path, 'hetty_ultimatum')}
       ${topic(path, 'hetty_church')}
-      Goal false.`);
+      Goal false.`, { unread: true });
     await t.perform('t__hetty_ultimatum');
     expect(offered(t, 'hetty_church')).toBe(false);
     t.journey.assert('stoodWith', 'party');

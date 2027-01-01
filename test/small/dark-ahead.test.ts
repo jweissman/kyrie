@@ -71,7 +71,7 @@ describe('the way into the dark, with nothing to see by', () => {
       Company party "You" of 1 at green.
       Person mik "Mik" at shop { Role "a salter". Ancestry human. Peaceable. Pronouns he. }
       Objective job when true toward mik "Ask Mik about the rats.".
-      Goal false.`, { horizon: ['belongings'] });
+      Goal false.`, { horizon: ['belongings'], unread: true });
     await t.perform('go(t__stair,t__cellar)');
     await t.perform('go(t__arch,t__under)');
     Dark.out(t);
@@ -95,7 +95,7 @@ describe('the way into the dark, with nothing to see by', () => {
       Person nell "Nell" at shop { Role "a chandler". Ancestry human. Peaceable. Pronouns she. Sells candle for 1 coin from 9. }
       Initially Set quantity(party, gold) to 2.
       Objective rats when true toward cellar "Clear the rats out of {cellar}.".
-      Goal false.`, { horizon: ['services'] });
+      Goal false.`, { horizon: ['services'], unread: true });
     await t.perform('go(t__shop_door,t__shop)');
     await t.perform('go(t__shop_door,t__green)');
     await t.perform('go(t__store_door,t__store)');
@@ -121,8 +121,8 @@ describe('the way into the dark, with nothing to see by', () => {
       Initially Assert unlit(adit). Initially Assert unlit(stope).
       Company party "You" of 1 at green.
       Objective ore when true toward stope "See {stope}.".
-      Goal false.`, { horizon: ['belongings'] });
-    for (const way of ['cart,t__road', 'track,t__mouth', 'timber,t__adit', 'timber,t__mouth']) { await t.perform(`go(t__${way})`); }
+      Goal false.`, { horizon: ['belongings'], unread: true });
+    await t.through(...['cart,t__road', 'track,t__mouth', 'timber,t__adit', 'timber,t__mouth'].map(way => `go(t__${way})`));
     Dark.out(t);
     t.follow('ore');
     expect(t.gold.map(a => a.label)).toEqual([expect.stringMatching(/cart road/)]);
@@ -150,9 +150,9 @@ describe('the way into the dark, with nothing to see by', () => {
       Person nell "Nell" at shop { Role "a chandler". Ancestry human. Peaceable. Pronouns she. Sells candle for 1 coin from 9. }
       Company party "You" of 1 at green. Initially Set quantity(party, gold) to 2.
       Objective ore when not been(party, stope) toward mine "See the end of {mine}.".
-      Goal false.`, { horizon: ['services', 'exploring'] });
-    for (const way of ['shop_door,t__shop', 'shop_door,t__green', 'cart,t__road', 'track,t__mouth', 'timber,t__adit',
-      'timber,t__mouth', 'track,t__road', 'cart,t__green']) { await t.perform(`go(t__${way})`); }
+      Goal false.`, { horizon: ['services', 'exploring'], unread: true });
+    await t.through(...['shop_door,t__shop', 'shop_door,t__green', 'cart,t__road', 'track,t__mouth', 'timber,t__adit',
+      'timber,t__mouth', 'track,t__road', 'cart,t__green'].map(way => `go(t__${way})`));
     t.follow('ore');
     expect(t.gold.map(a => a.label)).toEqual([expect.stringMatching(/old workings/)]);
     Dark.out(t);

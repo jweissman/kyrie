@@ -26,7 +26,7 @@ const talk = (t: Tiny): string[] => {
   return MenuTree.question(frame, { kind: 'talk', with: who, page: 0, trading: false }).talk!.rows.map(r => r.label);
 };
 const come = async (hour: string): Promise<Tiny> => {
-  const t = await Tiny.start(shrine, { horizon: ['care', 'needs', 'services', 'belongings'] });
+  const t = await Tiny.start(shrine, { horizon: ['care', 'needs', 'services', 'belongings'], unread: true });
   await t.play(`=${hour}`);
   await t.play('To the shrine');
   return t;
@@ -64,7 +64,7 @@ const owed = shrine.replaceAll('is room', 'is room within ley').replace('Goal fa
   Goal false.`);
 describe('a bed given', () => {
   const night = async (): Promise<Tiny> => {
-    const t = await Tiny.start(owed, { horizon: ['care', 'needs', 'services', 'belongings'] });
+    const t = await Tiny.start(owed, { horizon: ['care', 'needs', 'services', 'belongings'], unread: true });
     await t.play('^Take$', '=21:30');
     return t;
   };

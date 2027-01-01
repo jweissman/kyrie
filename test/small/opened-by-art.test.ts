@@ -51,7 +51,7 @@ describe('a lock opened by art', () => {
   });
   it('is no row where none can cast it', async () => {
     const t = await Tiny.start(strongroom, { rules: ['world', 'elements'],
-      party: [{ name: 'Hild', raceId: 'human', classId: 'warrior' }] as never });
+      party: [{ name: 'Hild', raceId: 'human', classId: 'warrior' }] as never, unread: true });
     await t.perform('wait');
     expect(knock(t)).toEqual([]);
     expect(t.world.one('state', 't__chest')).toBe('t__locked');

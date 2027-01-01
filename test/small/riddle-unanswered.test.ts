@@ -29,8 +29,7 @@ const gilded = (t: Tiny) => {
 };
 describe('a question put to the player', () => {
   it('has no answer in the aim\'s gold, and what may be tried toward it is', async () => {
-    const t = await Tiny.start(world, { horizon: [], pages: true });
-    t.follow('door');
+    const t = await Tiny.start(world, { horizon: [], pages: true, follow: 'door', unread: true });
     await t.play('Talk to Mother Ash', 'what lies under the fallen stones');
     // All four on the one page, and what may be tried the one in gold.
     expect(gilded(t)).toEqual({ 'Say a sun, rising': false, 'Say a door, drawn shut': false, 'Say an open hand': false,

@@ -71,7 +71,7 @@ describe('a thing that does the work of what is asked', () => {
     expect(spiked.world.one('state', 't__props')).toBe('t__shored');
   });
   it('is what the page leads to where it is sold, and says so of itself', async () => {
-    const t = (await Tiny.start(`
+    const t = await Tiny.start(`
   Place town "Holm" is settlement.
   Place green "the green" is room within town outdoors.
   Place shop "the chandlery" is room within town indoors.
@@ -86,7 +86,7 @@ describe('a thing that does the work of what is asked', () => {
   Initially Set quantity(party, gold) to 5.
   Objective down when not been(party, foot) toward foot "Get to the foot of the pot.".
   Company party "You" of 1 at green.
-  Goal false.`, { party, horizon: ['belongings', 'services'] })).follow('down');
+  Goal false.`, { party, horizon: ['belongings', 'services'], follow: 'down', unread: true });
     await t.perform('go(t__shop_door,t__shop)');
     await t.perform('go(t__shop_door,t__green)');
     await t.perform('go(t__track,t__rim)');

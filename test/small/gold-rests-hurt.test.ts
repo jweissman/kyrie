@@ -28,8 +28,8 @@ const town = `
 class Hurt {
   static async delving(...who: string[]): Promise<Tiny> {
     const company = town.replace('of 1 at yard', `of ${1 + who.length} at yard`);
-    return (await Tiny.start(company, { horizon: ['services', 'needs'], party: ['Tam', ...who].map(name => ({ name,
-      raceId: 'human' as const, classId: 'warrior' as const })) })).follow('delve');
+    return await Tiny.start(company, { horizon: ['services', 'needs'], party: ['Tam', ...who].map(name => ({ name,
+      raceId: 'human' as const, classId: 'warrior' as const })), follow: 'delve' });
   }
   // who: which of the company, the one who plays first.
   static to(t: Tiny, hp: (most: number) => number, who = 0): Tiny {
@@ -83,8 +83,8 @@ describe('the gold at low health, the way on into somewhere not yet been', () =>
     const tonic = town.replace('Goal false.', `Kind day_tonic "a day tonic" is consumable worth 3
       using "Heal (2d4) health to ally." described "A stoppered bottle of something warm.".
       Item tonic "a day tonic" is day_tonic at yard. Goal false.`);
-    const t = (await Tiny.start(tonic, { horizon: ['services', 'needs'],
-      party: [{ name: 'Tam', raceId: 'human', classId: 'warrior' }] })).follow('delve');
+    const t = await Tiny.start(tonic, { horizon: ['services', 'needs'],
+      party: [{ name: 'Tam', raceId: 'human', classId: 'warrior' }], follow: 'delve', unread: true });
     await t.play('Take');
     Hurt.to(t, () => 2);
     expect(t.gold.map(a => a.label)).toEqual(['Tend yourself: use a day tonic']);
@@ -104,8 +104,8 @@ describe('the gold at low health, the way on into somewhere not yet been', () =>
       Passage run "the run" is path between cellar and drain.
       Passage grate "the grate" is path between drain and mound.`)
       .replace('"the barrow\'s mouth" is room outdoors', '"the undercroft" is room within town underground 1 down');
-    const t = (await Tiny.start(under, { horizon: ['services', 'needs'],
-      party: [{ name: 'Tam', raceId: 'human', classId: 'warrior' }] })).follow('delve');
+    const t = await Tiny.start(under, { horizon: ['services', 'needs'],
+      party: [{ name: 'Tam', raceId: 'human', classId: 'warrior' }], follow: 'delve' });
     for (const way of ['inn_door,t__inn', 'inn_door,t__yard', 'hatch,t__cellar', 'run,t__drain']) {
       await t.perform(`go(t__${way})`);
     }
@@ -155,7 +155,7 @@ describe('the gold hurt, what is left of a site past a fight that could fell the
     const t = (await Tiny.start(den.replace('of 1 at yard', 'of 2 at yard').replace('Goal false.', `${more} Goal false.`), { horizon: ['services', 'inhabitants', 'probing'],
       party: [{ name: 'Sib', raceId: 'human', classId: 'mage' }, { name: 'Car', raceId: 'human', classId: 'warrior' }] }))
       .follow('delve');
-    for (const to of ['track,t__mound', 'adit,t__mouth', 'drift,t__hall']) { await t.perform(`go(t__${to})`); }
+    await t.through(...['track,t__mound', 'adit,t__mouth', 'drift,t__hall'].map(to => `go(t__${to})`));
     return Hurt.to(t, hp);
   };
   // Below, a hurt begins at half (OR-13282): less than that is no reason to turn back, and the way at a risk is said.
@@ -176,7 +176,7 @@ describe('the gold hurt, what is left of a site past a fight that could fell the
   // By day, at the inn: her host's bed was no need of hers above half, so the page led her out to the workings again.
   it('leads to the bed where she stands, and once whole on again', async () => {
     const t = await walked(most => Math.ceil(most * 3 / 4) - 1);
-    for (const to of ['drift,t__mouth', 'adit,t__mound', 'track,t__yard', 'inn_door,t__inn']) { await t.perform(`go(t__${to})`); }
+    await t.through(...['drift,t__mouth', 'adit,t__mound', 'track,t__yard', 'inn_door,t__inn'].map(to => `go(t__${to})`));
     expect(t.glance.need).toContain(Outing.hurt);
     expect(t.gold[0]?.command).toMatch(/^take_lodging\(/);
     expect(GoldBreach.of(t.campaign, t.glance, t.screen)).toBeUndefined();
@@ -189,7 +189,7 @@ describe('the gold hurt, what is left of a site past a fight that could fell the
     const more = `Place smithy "the smithy" is room within town indoors. Passage smithy_door "the smithy door" is door between yard and smithy.
       Entity slain: fact "The dragon is slain.". Objective dragon when true until knows(party, slain) "Slay it, beyond the march.".`;
     const t = await walked(most => most, more);
-    for (const to of ['drift,t__mouth', 'adit,t__mound', 'track,t__yard']) { await t.perform(`go(t__${to})`); }
+    await t.through(...['drift,t__mouth', 'adit,t__mound', 'track,t__yard'].map(to => `go(t__${to})`));
     const rows = () => t.look().glance.acts.map(x => x.choice);
     t.follow('dragon');
     expect(rows()).toContain('exit:t__smithy');
@@ -229,8 +229,8 @@ const workings = `
 describe('a company badly hurt, with no aim followed', () => {
   const walked = async (...steps: string[]) => {
     const t = await Tiny.start(workings, { horizon: ['services', 'needs', 'discovery'], party: [{ name: 'Tam', raceId: 'human',
-      classId: 'warrior' }] });
-    for (const step of steps) { await t.perform(step); }
+      classId: 'warrior' }], unread: true });
+    await t.through(...steps);
     return t;
   };
   const low = (most: number) => Math.floor(most / 2) - 1;
@@ -258,7 +258,7 @@ describe('a company badly hurt, with no aim followed', () => {
   // to the same bed nine times running, by day and by night, and nothing came of any.
   it('is led to no bed by day for one of them who is dead', async () => {
     const t = await Tiny.start(workings.replace('of 1 at yard', 'of 2 at yard'), { horizon: ['services', 'needs', 'discovery'],
-      party: ['Tam', 'Hob'].map(name => ({ name, raceId: 'human' as const, classId: 'warrior' as const })) });
+      party: ['Tam', 'Hob'].map(name => ({ name, raceId: 'human' as const, classId: 'warrior' as const })), unread: true });
     await t.perform('go(t__inn_door,t__inn)');
     expect(led(Hurt.to(t, () => 1, 1))[0]).toBe('Take a pallet by the fire · 1 coin');
     Hurt.slay(t, 1);
@@ -282,9 +282,9 @@ describe('a company badly hurt, its aim held off', () => {
   Objective come when not been(party, vault) toward vault "Come to {vault}.".
   Company party`).replace('of 1 at yard', 'of 2 at yard');
   it('is led back toward the bed, not on into what it has not seen', async () => {
-    const t = (await Tiny.start(held, { horizon: ['services', 'needs', 'inhabitants', 'probing'],
-      party: ['Tam', 'Hob'].map(name => ({ name, raceId: 'human' as const, classId: 'warrior' as const })) })).follow('come');
-    for (const to of ['steps,t__stair', 'adit,t__mouth', 'arch,t__hall', 'arch,t__mouth']) { await t.perform(`go(t__${to})`); }
+    const t = await Tiny.start(held, { horizon: ['services', 'needs', 'inhabitants', 'probing'],
+      party: ['Tam', 'Hob'].map(name => ({ name, raceId: 'human' as const, classId: 'warrior' as const })), follow: 'come', unread: true });
+    await t.through(...['steps,t__stair', 'adit,t__mouth', 'arch,t__hall', 'arch,t__mouth'].map(to => `go(t__${to})`));
     const led = () => t.glance.acts.map(a => a.label);
     expect(t.glance.need?.join()).toContain('the troll is there, and beyond the company as it is');
     expect(led()).toEqual(['To the stope']);
@@ -304,8 +304,8 @@ describe('the gold led out of a site for a hurt', () => {
   Objective come when not been(party, vault) toward vault "Come to {vault}.".
   Company party`);
   const walked = async (...ways: string[]) => {
-    const t = (await Tiny.start(deep, { horizon: ['services', 'needs'],
-      party: [{ name: 'Tam', raceId: 'human', classId: 'warrior' }] })).follow('come');
+    const t = await Tiny.start(deep, { horizon: ['services', 'needs'],
+      party: [{ name: 'Tam', raceId: 'human', classId: 'warrior' }], follow: 'come' });
     for (const way of ['inn_door,t__inn', 'inn_door,t__yard', 'steps,t__stair', 'adit,t__mouth', ...ways]) {
       await t.perform(`go(t__${way})`);
     }
@@ -360,8 +360,8 @@ describe('the way home, a bed on the road nearer than the town', () => {
     Goal false.`;
   it('goes to the bed for a bed, and to the town for the town', async () => {
     const t = await Tiny.start(road, { horizon: ['services', 'needs'],
-      party: [{ name: 'Tam', raceId: 'human', classId: 'warrior' }] });
-    for (const way of ['lane,t__ford', 'door,t__wayside', 'door,t__ford']) { await t.perform(`go(t__${way})`); }
+      party: [{ name: 'Tam', raceId: 'human', classId: 'warrior' }], unread: true });
+    await t.through(...['lane,t__ford', 'door,t__wayside', 'door,t__ford'].map(way => `go(t__${way})`));
     const to = new Map(t.screen.exits.map(e => [e.id, e.destination.id]));
     const ways = t.screen.exits.map(e => ({ choice: e.id, kind: 'way', exit: e.id, whys: [], label: e.id, marks: [] }));
     const goes = (want: 'bed' | 'town') =>

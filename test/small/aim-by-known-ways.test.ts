@@ -17,7 +17,7 @@ const undercroft = (found: boolean) => `
   Objective out when not been(party, shrine) toward shrine "Go up to {shrine}.".
   Goal false.`;
 const led = async (found: boolean) => {
-  const t = (await Tiny.start(undercroft(found), { horizon: ['probing'] })).follow('out');
+  const t = await Tiny.start(undercroft(found), { horizon: ['probing'], follow: 'out', unread: true });
   await t.perform('go(t__door,t__cellar)');
   await t.perform('go(t__door,t__crypt)');
   return { aimed: t.glance.aimed, gold: t.gold.map(g => g.label) };

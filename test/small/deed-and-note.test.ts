@@ -41,7 +41,7 @@ const act = async (t: Tiny, command: string) => {
 const note = (t: Tiny, re: RegExp) => t.screen.knowledge.find(k => re.test(k.text));
 describe('one act that is a deed and a note', () => {
   it('is the same act, at the same time, and the company\'s own, in the Story and the Notes', async () => {
-    const t = await Tiny.start(verge, { seed: 'deed', horizon: [] });
+    const t = await Tiny.start(verge, { seed: 'deed', horizon: [], unread: true });
     await t.play('An hour');
     const entry = await act(t, 't__lend_hand'), kept = note(t, /out of the ditch/)!;
     expect(entry.said).toBe('Offer the wagoner a hand, for a coin');

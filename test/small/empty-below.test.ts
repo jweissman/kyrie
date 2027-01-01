@@ -50,9 +50,9 @@ const change = (t: Tiny, kind: 'assert' | 'retract', name: string, ...args: stri
 // Down to the hall and back to the green, the rats put to flight there (or left, where they stand).
 const emptied = async (o: Parameters<typeof start>[0] & { left?: boolean } = {}) => {
   const t = await start(o);
-  for (const step of ['go(t__track,t__mouth)', 'go(t__mouth_hall,t__hall)']) { await t.perform(step); }
+  await t.through('go(t__track,t__mouth)', 'go(t__mouth_hall,t__hall)');
   if (!o.left) { change(t, 'assert', 'routed', 't__rats'); change(t, 'retract', 'at', 't__rats', 't__hall'); }
-  for (const step of ['go(t__mouth_hall,t__mouth)', 'go(t__track,t__green)']) { await t.perform(step); }
+  await t.through('go(t__mouth_hall,t__mouth)', 'go(t__track,t__green)');
   return t.look();
 };
 
