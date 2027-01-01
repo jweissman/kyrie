@@ -9,7 +9,7 @@ export interface Tile { key: string; picture: Picture; at: Box; part: number }
 // Something loose: where on its picture it is, and its shadow (cut, shade), and where in either of those the middle of
 // its foot is; how many of its points there are to a square; where it stands, and how high off the floor.
 export interface Thing { key: string; picture: Picture; cut: Box; shade: Box; foot: readonly [number, number];
-  unit: number; at: Point; up: number; wide: number }
+  unit: number; at: Point; up: number; wide: number; glow?: { ink: string; reach: number } }
 // A ring about a place on the floor, so wide; seen so faintly through whatever hides it, where it is seen so at all.
 export interface Ring { at: Point; wide: number; through?: number }
 // All there is to draw of an arena in one frame, by plain values. canvas: how many points the canvas has each way.

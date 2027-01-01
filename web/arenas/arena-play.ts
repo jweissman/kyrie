@@ -4,25 +4,20 @@ import { ArenaDraws } from './arena-draws';
 import type { Bearing } from './arena-figure';
 import { ArenaGround } from './arena-ground';
 import { ArenaLoose } from './arena-loose';
+import { ArenaPerson } from './arena-person';
 import { ArenaPicked } from './arena-picked';
 import { ArenaRats, type Rat } from './arena-rats';
 import { ArenaThings, type Thing } from './arena-things';
 import type { Arena, Standing, WayTo } from './arena-types';
 import { ArenaWalk } from './arena-walk';
 
-// The figures of whoever walks there, and of what they meet, by name (data/sources/srd35, by scripts/arenas/kept.ts).
-export type Rules = Readonly<Record<string, Figures>>;
-
 // What goes on in an arena, with nothing drawn (OR-14145): somebody who walks, strikes, is hurt and falls, the rats
 // there, and all that is loose, on ticks of one length and by draws from a key, so that the same presses make the same
 // end.
 export class ArenaPlay {
-  static readonly walker: Figures = { hp: 4, ac: 10, hit: 0, die: 6, plus: 0 };
   readonly walk: ArenaWalk;
   readonly rats: ArenaRats;
   readonly loose: ArenaLoose;
-  readonly figures: Figures;
-  left: number;
   // Where they wake, once they have fallen and lain, if that is elsewhere.
   wakes?: WayTo;
   // How many rats they have killed.
@@ -38,13 +33,12 @@ export class ArenaPlay {
   // How many ticks all of it stands still yet, a blow having met something: two of them, by which it is felt.
   private holds = 0;
   private static readonly held = 3;
-  constructor(readonly arena: Arena, rules: Rules = {}) {
+  constructor(readonly arena: Arena, readonly person = new ArenaPerson()) {
+    const { rules: { rat } } = person;
     this.ground = new ArenaGround(arena);
     this.draws = new ArenaDraws(`${arena.kind} ${arena.key}`);
-    this.figures = rules.commoner ?? ArenaPlay.walker;
-    this.left = this.figures.hp;
-    this.rats = new ArenaRats(this.ground, this.draws, rules.rat ?? ArenaPlay.walker,
-      { many: rules.rat ? arena.rats ?? 0 : 0, from: arena.start.at });
+    this.rats = new ArenaRats(this.ground, this.draws, rat ?? ArenaPerson.nobody,
+      { many: rat ? arena.rats ?? 0 : 0, from: arena.start.at });
     this.loose = new ArenaLoose(arena, this.ground, this.draws);
     this.walk = new ArenaWalk(this.ground, arena.start.at);
   }
@@ -55,6 +49,8 @@ export class ArenaPlay {
     this.walk.facing = by ? by.facing * Math.PI / 2 : Math.PI / 2;
     [this.wakes, this.swing, this.lain, this.stood] = [undefined, 0, 0, 0];
   }
+  get figures(): Figures { return this.person.figures; }
+  get left(): number { return this.person.left; }
   // Whether anything there moves, or may at any time.
   get moving(): boolean { return this.acting || this.rats.all.length > 0 || this.loose.awake.length > 0; }
   // Whether whoever walks there does anything.
@@ -101,14 +97,14 @@ export class ArenaPlay {
     this.killed += this.rats.flown(t.at, t.round, this.draws.die(6, 'flown', t.name, this.ticks));
   }
   private hurt(harm: number): void {
-    this.left = Math.max(0, this.left - harm);
+    this.person.hurt(harm);
     if (!this.left) { [this.lain, this.swing] = [1, 0]; this.walk.head([0, 0]); this.walk.stop(); }
   }
   // They lie a while, and wake where the arena says, as whole as they were. Nothing is lost by it.
   private static readonly lying = 55;
   private lies(): void {
     if (this.lain++ < ArenaPlay.lying) { return; }
-    this.left = this.figures.hp;
+    this.person.whole();
     if (this.arena.wakes) { this.wakes = this.arena.wakes; } else { this.enters(); }
   }
   // How they are drawn, so much of the way from the last tick but one to the last: where they go, and how far into a
@@ -116,7 +112,7 @@ export class ArenaPlay {
   private get part(): number { return this.holds ? 1 : this.spare * ArenaWalk.ticks / 1000; }
   get bearing(): Bearing & { at: Point } {
     const drawn = this.walk.between(this.part), swing = this.swing ? (this.swing - 1 + this.part) / ArenaBlows.long : 0;
-    return { ...drawn, facing: this.walk.facing, swing, lies: Math.min(1, this.lain / 8), look: { holds: 'cudgel' } };
+    return { ...drawn, facing: this.walk.facing, swing, lies: Math.min(1, this.lain / 8), look: this.person.look };
   }
   ratAt({ at, was, before, gone }: Rat): { at: Point; gone: number } {
     return { at: this.partly(was, at), gone: before + (gone - before) * this.part };
