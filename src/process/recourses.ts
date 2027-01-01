@@ -48,6 +48,8 @@ export interface Acquainted {
   // Where the company knows somebody to be, whether it has met them or was told by name where they are, and its way
   // there: the first place of it, and whether it is a journey the company can set out on whole.
   where(who: string): string | undefined; met(who: string): boolean; told(who: string): boolean;
+  // Whether it knows who they are: met and only heard, in the dark, they are nobody whose price it could know.
+  knows(who: string): boolean;
   way(to: string): { by?: string; journey: boolean };
   // Of several places, the one it would come to first.
   nearest(places: ReadonlySet<string>): string | undefined;
@@ -227,7 +229,7 @@ export class Recourses {
   }
   static dear(from: From, known: Acquainted): Dear | undefined {
     return Companions.among(from).dear.flatMap(who => {
-      const at = known.met(who) ? known.where(who) : undefined;
+      const at = known.met(who) && known.knows(who) ? known.where(who) : undefined;
       return at ? [{ who, at, hire: Companions.hire(from.world, who),
         ...this.left(from, who, at) ? { gone: true as const } : {} }] : [];
     }).toSorted((a, b) => a.hire - b.hire)[0];

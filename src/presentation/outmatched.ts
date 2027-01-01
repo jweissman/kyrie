@@ -98,8 +98,11 @@ export class Outmatched {
     return `ask ${this.called(campaign, who)}${at ? `, at ${CompanySenses.label(campaign, at)},` : ''} to go with you.`;
   }
   static called(campaign: CampaignView, who: string): string {
-    const name = CompanySenses.label(campaign, who);
-    return Strangers.unmet({ campaign }, { id: who, name }) ? 'whoever you heard' : name;
+    return this.stranger(campaign, who) ? 'whoever you heard' : CompanySenses.label(campaign, who);
+  }
+  // Somebody only heard, of whom nothing more is known: neither that they look for work nor what they would ask.
+  static stranger(campaign: CampaignView, who: string): boolean {
+    return Strangers.unmet({ campaign }, { id: who, name: CompanySenses.label(campaign, who) });
   }
   // What the one who gave an aim says of it, where its fight is beyond the company as it stands, one or several
   // (DR-707): by those aims just taken. Once of each band, not again as the aim's next part is given: had, the aims

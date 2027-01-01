@@ -299,7 +299,8 @@ export class AimMeanwhile {
   private static would({ campaign }: AimCase, { who, at, paid, gone }: Hand): string {
     const name = EntityIndex.of(campaign.module.entities).byId.get(at)?.name ?? at;
     if (gone) { return `Ask at ${name} who would go with you.`; }
-    return `${Words.upper(Outmatched.called(campaign, who))}, at ${name}, ${paid ? 'is looking for work' : 'might come along'}.`;
+    const work = paid && !Outmatched.stranger(campaign, who);
+    return `${Words.upper(Outmatched.called(campaign, who))}, at ${name}, ${work ? 'is looking for work' : 'might come along'}.`;
   }
   // Where nobody is led to for their hands: whoever would go, though the way to them is no row here (in kite's
   // undercroft a way not yet taken led, and nobody was named: OR-14037), or who would for more coin than it has.
