@@ -99,6 +99,14 @@ export class ProcessNeeds {
         .filter(c => ['knows', 'been', 'carries'].includes(c.name))
         .map(({ rest: _, ...c }) => Bringing.free(params, c)).filter(c => Bringing.named(c)), met);
     }
+    this.either(toward);
+  }
+  // What one way to it asks the company to know, and another asks it not to, neither waits on: a smith was to be told
+  // that his boy was dead, and with the boy's last wish known there was one thing to say and without it another. The
+  // wish had been waited on, which nobody was left to tell, and nothing at the smithy was gold (OR-14245).
+  private static either(toward: Map<Wanted, Wanted[]>): void {
+    const known = [...toward.keys()].filter(c => c.name === 'knows');
+    for (const c of known.filter(x => known.some(other => this.undoes(other, x)))) { toward.delete(c); }
   }
   // What is wanted ended is never first brought about, though a rule that ends it asks that it be so: a thing that
   // hangs is cut down, and not hung.
