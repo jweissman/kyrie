@@ -9,6 +9,7 @@ import { ScreenModel } from '../src/ui/screen-model';
 import { Narrator } from '../src/presentation/narrator';
 import { ModuleWriter } from 'kyr-lang';
 import type { Region } from '../src/world/region-writer';
+import { DeepTime } from '../src/world/deep/deep-time';
 import { Played } from './support/played';
 import { Wounded } from './support/wounded';
 import { LooseCoin } from './support/loose-coin';
@@ -129,8 +130,8 @@ describe('a deep site, from the inn', () => {
     // The torch did not burn in the night, out under the sky: it shows what is here now.
     expect(Delve.names(s)).not.toContain('Light a torch');
     // What the company left (its dead dragged aside, or those it put to flight gone), and who came after.
-    const left = /The dead you left here have been dragged into a corner|Those you put to flight from here have not/;
-    expect(Delve.page(s)).toMatch(left);
+    const { picked, routed } = DeepTime.said, page = Delve.page(s);
+    expect([picked, routed].filter(told => page.includes(told))).toHaveLength(1);
     const newcomers = s.campaign.module.entities.find(e => e.id.endsWith('_adit_newcomers'))!.id;
     expect(s.campaign.world.one('at', newcomers)).toBe(s.campaign.world.one('at', 'party'));
   }, 120000);
