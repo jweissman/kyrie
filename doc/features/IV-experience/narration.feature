@@ -450,6 +450,16 @@ Feature: Narration
     Status: open (29 Dec): the briefs are written; no life has yet been told and read by two who do not know the game
     When: M22-beta, Game
 
+  @OR-14124 @P2 @defect
+  Scenario: The great wheel under a village is told by what it does to the well
+    Wanted: The pump of the cisterns was told by its rods and its noise only, and its meaning for the village was first
+      said by Hadrian, fifteen turns on | the blind play wanderer-c, turns 57, 58 and 73, 31 December
+    Spec: test/village-wronged.test.ts
+    In: the wrong under the village
+    Test: is known in the great wheel, whether it pumps or stands
+    Status: closed (31 Dec, telling-1231): the waterworks' `wrong` has its own words for the wheel, pumping and idle
+    When: M22-beta, World
+
   @OR-13493 @P2 @requirement
   Scenario: The tales told of the village's first evening have the beats of a tale
     Wanted: The tales of four lives read for the eight beats, what each lacks counted, and the beat most often lacking given

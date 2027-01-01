@@ -422,7 +422,9 @@
           "gateShut": "The master sluice-gate stands across the race, and the springs run out by the old channel to {town}.",
           "gateOpen": "The master sluice-gate is locked across the old channel. The water goes roaring away past it into the dark. Its keyhole is as wide as a hand.",
           "open": "Turn the springs down the race again, and dry the well at {town}",
-          "shut": "Turn the master key, and send the springs home to {town}"
+          "shut": "Turn the master key, and send the springs home to {town}",
+          "running": "The springs of {town} pour down the race onto the great wheel, which turns with a noise like a mill. It draws the deep cistern up by the pump-rods, and sends it away. There is no water for the well at {town} until the gate above is turned.",
+          "idle": "The springs of {town} pour down the race, and the great wheel turns on nothing: the pump-rods hang still."
         }
       }
     },

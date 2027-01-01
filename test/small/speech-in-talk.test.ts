@@ -81,4 +81,15 @@ describe('what is said to someone', () => {
     expect(SceneTold.drawn(left!.question!.told!).map(l => l.text)).toEqual(['‘Hail coming,’ says Nell.',
       'Cyril joins you.']);
   }, 30000);
+  // The wager won, "'That was only the door,' says Elara" stood in her talk, and again on the page it was left for
+  // (the blind play wanderer-c, turns 76 and 77: OR-14123).
+  it('is not told again on that page where a rule had them say it', async () => {
+    const t = await start(`${road} Rule glad when travelsWith(cyril, party) once says "'Glad of it,' says Cyril." said by cyril { Assert rue(party). }`);
+    const aside = beside(t), joins = t.campaign.offered().find(o => o.schema === 'recruit')!;
+    await t.perform('talk_to(party,t__cyril,t__taproom)');
+    await t.perform(joins.id);
+    expect(asked(t, aside).talk!.lines.map(l => l.text)).toContain('‘Glad of it,’ says Cyril.');
+    const left = await aside.again(t.session, 'focus:place', () => undefined);
+    expect(SceneTold.drawn(left!.question!.told!).map(l => l.text)).toEqual(['Cyril joins you.']);
+  }, 30000);
 });
