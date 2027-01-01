@@ -6490,3 +6490,24 @@ by its count, which its maker had marked. The lead's calls, which can be taken b
 Trade-off: the hall keeps its present effects for longer.
 
 [The ask](architecture/mission-22/beta/asks/2027-01-01-the-book-of-spells-is-rough.md). Changes the order of DR-714. Rows: OR-14319.
+
+### DR-718 · One piece of the city is designed by hand until it is worth walking in, before a rule makes another · 2027-01-01 · active
+The owner, 1 January, of the first ward: "pretty disappointing, I was expecting a much more structured and interesting city-space"; "it doesn't feel
+rich or city-like in depth or design". It had levels that could be reached, and no design. The lead's calls, which can be taken back:
+
+- **One place, and every hand on it:** the great gate, its forecourt, the market and the basin under it. No other ward, no map from above and no
+  further rule until the owner likes walking there. What made it good is then read back into the rule.
+- **It has a figure.** One great street leads to the gate, and the gate is seen from its far end. A square is a room out of doors with a front on
+  every side. Lanes are narrow and dark, and open suddenly on something: the water, the square, a long view down.
+- **A level belongs to the buildings,** and is no corridor laid over them: arcades with shops under the high street, a terrace that is the roof of
+  the houses below, a bridge that is a building, stairs that are part of a square.
+- **Fronts stand shoulder to shoulder,** and there is no bare pavement wider than it has a use for. Within any six squares there is something made
+  for somebody: an awning, a sign, a well, a boat, washing, a doorstep with a cat.
+- **People live in it:** they go from a door to a stall, stand and talk, keep the gate, row.
+- **Height is where one stands, and is not a number of floors.** On a stair one is as high as the step, and the eye with them. Whoever is played is
+  seen under any number of floors, by where those are drawn.
+
+Trade-off: a day for one place. The large grid's record, which is done, waits for it.
+
+[The ask](architecture/mission-22/beta/asks/2027-01-01-a-city-on-the-grid.md). Changes the order of DR-715 and DR-716. Rows: OR-14312, OR-14313,
+OR-14315, OR-14321, OR-14324, OR-14325.
