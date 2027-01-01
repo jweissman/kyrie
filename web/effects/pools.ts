@@ -29,6 +29,8 @@ export class Pools {
   }
   // How far somebody at a place is down in the water, in squares: none on the floor, and the whole depth a step in.
   sunk(at: Point): number {
+    const known = this.sinks.get(at);
+    if (known !== undefined) { return known; }
     let sunk = 0;
     for (const [i, { at: edge, deep }] of this.all.entries()) {
       const [left, top, right, under] = this.boxes[i]!;
@@ -36,8 +38,11 @@ export class Pools {
       const part = Math.min(1, Pools.inward(at, edge) / Pools.shelves);
       sunk = Math.max(sunk, deep * part * part * (3 - 2 * part));
     }
+    this.sinks.set(at, sunk);
     return sunk;
   }
+  // Asked of a place several times in a frame, and found once.
+  private readonly sinks = new WeakMap<Point, number>();
   // How much of the light that the water throws comes to somebody at a place: all of it in the water and at its edge,
   // and none a few steps off.
   near(at: Point): number {

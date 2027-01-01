@@ -8,6 +8,11 @@ import { substances } from './substances';
 // at the moment; and how far off it is, in squares.
 export interface Lit { by: string; strong: number; from: Point; far: number; colour: Rgb }
 
+// What is so of a fire at a moment wherever it is asked of: where it is and how far its light goes; how far the middle
+// of that has leant; how strong it is; and how far it goes each way.
+interface Burns { of: Effect; x: number; y: number; reach: number; lean: Point; strong: number; colour: Rgb;
+  round: Float32Array | undefined }
+
 // The light of the fires of a place, and what stands in it: how far each fire's goes every way about it, worked out
 // once for as long as it stands there; and what of it reaches a point at a time.
 export class FireLight {
@@ -42,25 +47,38 @@ export class FireLight {
   at([x, y]: Point, fires: readonly Effect[], seconds: number): Lit[] {
     const out: Lit[] = [];
     // Asked of every fire in a hall for everybody in view, and nearly all of them are too far.
-    for (const of of fires) {
-      const { light, grain } = substances[of.substance]!, reach = EffectPlan.reaches(of);
-      const dx = (x - of.at[0]) / reach, dy = (y - of.at[1]) / reach, far = Math.hypot(dx, dy);
-      if (!light || far >= 1) { continue; }
-      const own = EffectPlan.own(`${of.key}/${of.substance}`), up = EffectPlan.up(seconds, grain.speed);
-      const { wavers } = light, [lx, ly] = wavers ? FireLight.lean(own, up) : [0, 0];
-      const whole = wavers ? 1 + wavers * 0.45 * Noise.at(up * 0.4, own[0]) : 1;
-      const past = this.past(of, [dx - lx * 0.5, dy - ly * 0.5]);
-      const strong = (1 - far * far) ** 2 / (1 + 4 * far * far) * whole * past * (of.strong ?? 1);
+    for (const one of this.burning(fires, seconds)) {
+      const { of, reach, lean: [lx, ly], strong: whole, colour, round } = one;
+      const dx = (x - one.x) / reach, dy = (y - one.y) / reach, far2 = dx * dx + dy * dy;
+      if (far2 >= 1) { continue; }
+      const fall = (1 - far2) ** 2 / (1 + 4 * far2) * whole;
+      const strong = fall <= 0.02 ? 0 : fall * FireLight.past(round, dx - lx * 0.5, dy - ly * 0.5);
       if (strong <= 0.02) { continue; }
-      out.push({ by: of.key, strong: Math.min(1, strong), far: far * reach, colour: light.colour,
+      out.push({ by: of.key, strong: Math.min(1, strong), far: Math.sqrt(far2) * reach, colour,
         from: FireLight.one([lx * 0.5 - dx, ly * 0.5 - dy]) });
     }
     return out;
   }
+  // Worked out once in a frame, and not again for each of a hundred who stand there.
+  private burning(fires: readonly Effect[], seconds: number): readonly Burns[] {
+    const { now } = this;
+    if (now?.fires === fires && now.seconds === seconds) { return now.all; }
+    const all = fires.flatMap((of): Burns[] => {
+      const { substance, key, at: [x, y] } = of, { light, grain } = substances[substance]!;
+      if (!light) { return []; }
+      const own = EffectPlan.own(`${key}/${substance}`), up = EffectPlan.up(seconds, grain.speed), { wavers } = light;
+      const whole = wavers ? 1 + wavers * 0.45 * Noise.at(up * 0.4, own[0]) : 1;
+      return [{ of, x, y, reach: EffectPlan.reaches(of), lean: wavers ? FireLight.lean(own, up) : [0, 0],
+        strong: whole * (of.strong ?? 1), colour: light.colour, round: this.round(of) }];
+    });
+    this.now = { fires, seconds, all };
+    return all;
+  }
+  private now?: { fires: readonly Effect[]; seconds: number; all: readonly Burns[] };
   private static one([x, y]: Point): Point { const n = Math.hypot(x, y) || 1; return [x / n, y / n]; }
   // How much of the light goes past whatever stands about, softly at its edges, to a place in parts of its reach.
-  private past(of: Effect, [dx, dy]: Point): number {
-    const round = this.round(of), far = Math.hypot(dx, dy), { ways } = FireLight;
+  private static past(round: Float32Array | undefined, dx: number, dy: number): number {
+    const far = Math.hypot(dx, dy), { ways } = FireLight;
     if (!round) { return 1; }
     const way = Math.round(Math.atan2(dy, dx) / (2 * Math.PI) * ways);
     let past = 0;
