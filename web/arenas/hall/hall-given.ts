@@ -9,8 +9,9 @@ interface Given { key: string; at: Point; far: number; way: number; since: numbe
 // What a shield of force gives back (DR-735, OR-14348): each blow, as a light that it throws at whoever struck it; and
 // at its end all of them at once, as a ring of panes that go out and break.
 export class HallGiven {
-  // panes: how many go out; breaks: after how many seconds they have come as far as they go, and burst.
-  private static readonly ring = { panes: 12, breaks: 0.4, first: 0.56 } as const;
+  // large: how many times their size they are at first and at the last. panes: how many go out; breaks: after how many
+  // seconds they have come as far as they go, and burst.
+  private static readonly ring = { panes: 12, breaks: 0.4, first: 0.56, large: [1.15, 1.75] } as const;
   // Of many that strike at once, so many are seen.
   private static readonly most = 12;
   private all: Thrown[] = [];
@@ -31,11 +32,12 @@ export class HallGiven {
   thrown(still: boolean): Thrown[] { return still ? this.all.map(one => ({ ...one, still })) : this.all; }
   panes(still: boolean): Warding[] { return this.rings.flatMap(r => this.ringed(r, still)); }
   private ringed({ key, at, far, way, since }: Given, still: boolean): Warding[] {
-    const { panes, breaks, first } = HallGiven.ring, over = since - breaks;
-    const out = (far - first) * (still ? 0.6 : F.nears(since, 7));
+    const { panes, breaks, first, large: [least, most] } = HallGiven.ring, over = since - breaks;
+    const part = still ? 0.6 : F.nears(since, 7), out = (far - first) * part;
+    const large = least + (most - least) * part;
     return Array.from({ length: panes }, (_, i): Warding => {
       const turn = way + i * 2 * Math.PI / panes, off: Point = [Math.cos(turn), Math.sin(turn)];
-      return { key: `${key}/${i}`, at, off, faces: Ward.faces(turn), out, clear: 0.9, worn: 0, rungs: [],
+      return { key: `${key}/${i}`, at, off, faces: Ward.faces(turn), out, large, clear: 0.9, worn: 0, rungs: [],
         rises: still ? 1 : Math.min(1, since * (i % 2 ? 9 : 30)),
         ...still ? { strong: Math.max(0, 1 - since / breaks) } : over > 0 && { broke: over } };
     });

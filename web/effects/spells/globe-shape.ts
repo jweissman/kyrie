@@ -35,8 +35,8 @@ export class GlobeShape {
   // Round its edge, so many places to a side; the last is not the first again.
   static edge([row, n]: PaneOf, fine = 3): readonly OnGlobe[] {
     const many = this.rows[row]![1], [low, top] = [this.low(row), this.top(row)], steps = many === 1 ? 24 : fine;
-    const way = (i: number): number => (n + i / steps - this.apart(row)) / many * this.turn;
-    const under = Array.from({ length: many === 1 ? steps : steps + 1 }, (_, i): OnGlobe => [way(i), low]);
+    const under = Array.from({ length: many === 1 ? steps : steps + 1 }, (_, i): OnGlobe =>
+      [(n + i / steps - this.apart(row)) / many * this.turn, low]);
     return many === 1 ? under : [...under, ...under.map(([a]): OnGlobe => [a, top]).reverse()];
   }
   // Where that is on the screen from its middle on the floor, in squares, up being more; and whether it is on the side
@@ -50,11 +50,12 @@ export class GlobeShape {
   }
   // The rows and the joints, as a program of the card has them: of a row, its foot and its top; how many; and how far
   // on it begins.
+  private static row(i: number): string {
+    return `vec4(${[this.low(i), this.top(i), this.rows[i]![1], this.apart(i)].map(x => x.toFixed(4)).join(', ')})`;
+  }
   static get told(): string {
-    const row = (i: number): string => `vec4(${[this.low(i), this.top(i), this.rows[i]![1], this.apart(i)]
-      .map(x => x.toFixed(4)).join(', ')})`;
     return `const float HIGH = ${this.high.toFixed(4)};
-vec4 row(float i) { return i < 0.5 ? ${row(0)} : i < 1.5 ? ${row(1)} : i < 2.5 ? ${row(2)} : ${row(3)}; }
+vec4 row(float i) { return i < 0.5 ? ${this.row(0)} : i < 1.5 ? ${this.row(1)} : i < 2.5 ? ${this.row(2)} : ${this.row(3)}; }
 float rowAt(float high) { return high < ${this.top(0).toFixed(4)} ? 0.0 : high < ${this.top(1).toFixed(4)} ? 1.0 : high < ${this.top(2).toFixed(4)} ? 2.0 : 3.0; }`;
   }
 }

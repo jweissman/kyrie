@@ -87,12 +87,16 @@ export class HallShield {
       const drop = pane.went !== undefined && !pane.breaks;
       pane.up = Math.max(0, Math.min(1, pane.up + (drop ? -ms / drops : ms / rises)));
       pane.beside = Math.min(pane.sides, pane.beside + s * 14);
-      pane.lit += (Math.max(HallShield.fed(pane), Math.exp(-pane.since * 2)) - pane.lit) * (1 - Math.exp(-ms / 60));
+      pane.lit += (Math.max(HallShield.clear(pane), Math.exp(-pane.since * 2)) - pane.lit) * (1 - Math.exp(-ms / 60));
       if (pane.breaks ? pane.went! > Ward.lasts.breaks : drop && !pane.up) { this.panes.delete(n); }
     }
   }
-  // How clear it stays for what it holds of blows: one that gives back is the brighter the more it has taken.
-  private static fed({ gives, took }: Pane): number { return gives ? Math.min(0.75, 0.2 + 0.05 * took) : 0; }
+  // How full it is of what it has taken, from 0 to 1, if it gives that back: the fuller the clearer it stays, and the
+  // larger it is.
+  private static full({ gives, took }: Pane): number { return gives ? Math.min(1, took / HallShield.fills.blows) : 0; }
+  private static readonly fills = { blows: 10, clear: 0.65, large: 0.22 } as const;
+  private static clear(pane: Pane): number { return pane.gives ? 0.25 + this.fills.clear * this.full(pane) : 0; }
+  private static large(pane: Pane): number { return 1 + this.fills.large * this.full(pane); }
   // How far whoever plays is put aside by a blow that it has taken, in squares.
   get pushed(): Point { return this.push; }
   // For whoever would have nothing move, a blow is a light that pales, and it comes and goes by paling.
@@ -104,7 +108,7 @@ export class HallShield {
   private static one(n: number, pane: Pane, at: Point, still: boolean): Warding {
     const { way, up, lit, took, rungs, went, breaks, inward, gives } = pane, { bears: { cracks } } = HallShield;
     const one = { key: `shield/${n}`, at, off: [Math.cos(way), Math.sin(way)] as Point, faces: Ward.faces(way),
-      clear: lit, worn: gives ? 0 : Math.min(1, (took - 1) * cracks) };
+      large: HallShield.large(pane), clear: lit, worn: gives ? 0 : Math.min(1, (took - 1) * cracks) };
     if (!still) { return { ...one, rises: up, rungs, ...breaks && { broke: went!, inward } }; }
     return { ...one, rises: 1, rungs: [],
       strong: up * (breaks ? Math.max(0, 1 - went! / Ward.lasts.breaks) : 1) };
@@ -115,7 +119,8 @@ export class HallShield {
     return Array.from({ length: Math.ceil(beside) }, (_, i): Warding => {
       const turn = way + (i % 2 ? -1 : 1) * Math.ceil((i + 1) / 2) * apart, part = Math.min(1, beside - i);
       return { key: `shield/${n}/${i}`, at, off: [Math.cos(turn), Math.sin(turn)], faces: Ward.faces(turn),
-        clear: lit * 0.6, worn: 0, rungs: [], rises: still ? 1 : part * up, ...still && { strong: part * up },
+        large: HallShield.large(pane), clear: lit * 0.6, worn: 0, rungs: [],
+        rises: still ? 1 : part * up, ...still && { strong: part * up },
         ...breaks && { broke: went, inward } };
     });
   }
