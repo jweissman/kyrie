@@ -4,6 +4,7 @@ import { HallFlights } from '../../web/arenas/hall/hall-flights';
 import { HallShield } from '../../web/arenas/hall/hall-shield';
 import type { Piece } from '../../web/effects/spells/piece';
 import { Ward, type Warding } from '../../web/effects/spells/ward';
+import { WardThrown } from '../../web/effects/spells/ward-thrown';
 import { WardShape } from '../../web/effects/spells/ward-shape';
 
 // A shield of force about whoever plays, by frames (OR-14335): it is there from the blow that it takes.
@@ -12,8 +13,8 @@ class Before {
   ways: number[] = [];
   static readonly at: Point = [0, 0];
   // A blow from a place, which the pane on that side takes, or one that stands already.
-  struck(from: Point, way = Math.atan2(from[1], from[0])): this {
-    this.shield.told({ kind: 'turned', who: 'rat-1', from, pane: 0, way, until: 99 }, Before.at);
+  struck(from: Point, way = Math.atan2(from[1], from[0]), covers = 1.35): this {
+    this.shield.told({ kind: 'turned', who: 'rat-1', from, pane: 0, way, covers, until: 99 }, Before.at);
     this.ways = [way];
     return this;
   }
@@ -25,6 +26,15 @@ class Before {
     });
   }
 }
+// So many blows from the right, that are all given back, a tenth of a second apart.
+const fed = (blows: number): Before => {
+  const before = new Before();
+  for (let n = 1; n <= blows; n++) {
+    before.shield.told({ kind: 'returns', who: 'rat-1', from: Before.at, to: [1.2, 0] }, Before.at);
+    before.struck([1.2, 0], 0, 1.35 + n * 0.15).on(6);
+  }
+  return before;
+};
 const pane = (one: Warding): Piece => Ward.at(one).among.find(p => p.of === 'wardBody')!;
 
 describe('a shield of force', () => {
@@ -86,12 +96,58 @@ describe('a shield of force', () => {
     for (const taken of [true, false]) {
       const stones = new HallFlights(), way: Point = [1, 0], who = 'archer-1';
       stones.told({ kind: 'throws', who, stone: 1, what: 'arrow', at: [-4, 0], way, far: 4 });
-      if (taken) { stones.told({ kind: 'turned', who, from: [-4, 0], pane: 0, way: Math.PI, until: 9 }); }
+      if (taken) { stones.told({ kind: 'turned', who, from: [-4, 0], pane: 0, way: Math.PI, covers: 1, until: 9 }); }
       stones.told({ kind: 'breaks', stone: 1, at: [0, 0], in: taken ? 'floor' : 'body' });
       for (let i = 0; i < 90; i++) { stones.on(1000 / 60); }
       const [down] = stones.down;
       expect([down?.in, stones.down.length]).toEqual([taken ? 'floor' : 'body', 1]);
       if (taken) { expect(Math.hypot(...down!.at)).toBeWithin(0.6, 2); }
     }
+  });
+});
+
+// One that gives back what it takes (OR-14348).
+describe('a shield of force that gives back', () => {
+  test('swells where it was struck, and throws a light at whoever struck it, and through them', () => {
+    const before = new Before();
+    before.shield.told({ kind: 'returns', who: 'rat-1', from: Before.at, to: [4, 0] }, Before.at);
+    const all = before.struck([4, 0]).on(24), far: number[] = [];
+    expect(Math.max(Ward.swells(0.1), Ward.swells(0.12))).toBeGreaterThan(0.2);
+    expect([all.every(one => one!.worn === 0), all[0]!.rungs[0]!.back]).toEqual([true, true]);
+    const again = fed(1);
+    for (let i = 0; i < 12; i++) {
+      for (const one of again.shield.given.thrown(false)) { far.push(WardThrown.where(one)?.at[0] ?? 0); }
+      again.on(1);
+    }
+    expect(far.every((x, i) => i === 0 || x === 0 || x > far[i - 1]!)).toBe(true);
+    expect(far.some(x => x > 1.9)).toBe(true);
+  });
+  test('has more of it stand up beside the first the more it is fed, till they are all round', () => {
+    const many = [1, 4, 7, 11].map(blows => fed(blows).shield.shown(Before.at, false).length);
+    expect(many).toEqual([1, 3, 5, 6]);
+  });
+  test('drops where it has nothing to let go, and never breaks for what it took', () => {
+    const before = fed(6);
+    before.ways = [];
+    expect(before.on(60).some(one => one?.broke !== undefined)).toBe(false);
+  });
+  test('goes out as a ring of panes as far as the rules say, and they burst there', () => {
+    const before = fed(6);
+    before.ways = [];
+    before.shield.told({ kind: 'gives', at: Before.at, far: 3.4, blows: 6 }, Before.at);
+    const off = (): number[] => before.shield.shown(Before.at, false).map(one => Math.hypot(...Ward.place(one)));
+    expect(off().length).toBe(12);
+    before.on(23);
+    for (const far of off()) { expect(far).toBeWithin(2.8, 3.5); }
+    expect(before.on(12).every(one => one?.broke !== undefined)).toBe(false);
+    expect(before.shield.shown(Before.at, false).every(one => one.broke !== undefined)).toBe(true);
+    before.on(60);
+    expect(before.shield.shown(Before.at, false)).toEqual([]);
+  });
+  test('is broken inward by a club, and by nothing else', () => {
+    const before = fed(2);
+    before.shield.told({ kind: 'shatters', who: 'ogre-1', pane: 0, way: 0 }, Before.at);
+    before.ways = [];
+    expect(before.on(3).at(-1)).toMatchObject({ inward: true });
   });
 });

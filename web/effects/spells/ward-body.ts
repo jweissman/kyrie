@@ -8,8 +8,9 @@ export const breaks = { into: 13, lasts: 0.85 } as const;
 // the screen is a line from the eye, which meets the round that it is a piece of before it and behind it; where it
 // meets it within the outline there is shield.
 // form: which way it faces across and down the floor, how clear it is, and how much of it has risen.
-// turned: where it was struck last, how long since, and how hard. self: how worn it is; how long since it broke, or
-// less than nothing; and where it was struck before that. stood: a number of its own, how long since that other blow,
+// turned: where it was struck last, how long since, and how hard, or 10 and how far it swells there toward a blow that
+// it throws back. self: how worn it is; how long since it broke, or less than nothing, and 10 more if that was inward;
+// and where it was struck before that. stood: a number of its own, how long since that other blow,
 // and how strongly it is seen. fine: how much of a square
 // three quarters of a point of the canvas are.
 export const wardBody = `precision highp float; uniform vec4 fine; varying vec2 at; varying vec4 form, turned, self, stood;
@@ -64,7 +65,7 @@ vec4 face(vec3 m, float px, bool back) {
   float a = m.x / BOW; vec2 to = vec2(form.x * cos(a) - form.y * sin(a), form.y * cos(a) + form.x * sin(a));
   float keel = exp(-pow(m.x / (0.01 + px), 2.0)) * smoothstep(0.1, 0.22, d);
   float gleam = pow(max(0.0, dot(to, normalize(vec2(-0.55, 0.83)))), 26.0) * smoothstep(-0.9, 0.7, m.y);
-  float rings = rung(m.xy, turned.xy, turned.z, turned.w, d) + rung(m.xy, self.zw, stood.y, 0.8, d);
+  float rings = rung(m.xy, turned.xy, turned.z, turned.w > 5.0 ? 1.3 : turned.w, d) + rung(m.xy, self.zw, stood.y, 0.8, d);
   vec2 cell = piece(m.xy);
   float worn = smoothstep(0.0, 0.16, self.x * 0.9 + 0.08 * step(0.01, self.x) - length(m.xy - turned.xy) * 1.05 - 0.22 * any(cell.x + 40.0).x);
   float crack = (1.0 - smoothstep(0.002, 0.007 + px, cell.y)) * worn;
@@ -79,24 +80,28 @@ vec4 face(vec3 m, float px, bool back) {
 }
 vec4 over(vec4 a, vec4 b) { return b + a * (1.0 - b.a); }
 void main() {
-  float px = fine.x; vec4 c = vec4(0.0);
+  float px = fine.x; vec4 c = vec4(0.0); vec2 seen = at;
+  if (turned.w > 5.0 && self.y < 0.0) {
+    vec2 heart = put(turned.xy), off = at - heart; float swell = (turned.w - 10.0) * exp(-dot(off, off) * 3.2);
+    seen = at - vec2(form.x, -form.y) * swell - off * swell * 0.55;
+  }
   if (self.y < 0.0) {
     for (int s = -1; s <= 1; s += 2) {
       bool back = form.y * float(s) < 0.0;
       // The thickness of its rim: the same edge again, a little further in each time.
       for (int i = 6; i > 0; i--) {
-        vec3 m = meets(at, BOW - THICK * float(i) / 6.0, float(s)); if (abs(m.x) > 0.6) { continue; }
+        vec3 m = meets(seen, BOW - THICK * float(i) / 6.0, float(s)); if (abs(m.x) > 0.6) { continue; }
         float d = within(m.xy), edge = smoothstep(-px, px, d) * smoothstep(0.03 + px, 0.02, d) * step(m.y + FOOT, (form.w * 1.12 - 0.06) * (TOP + FOOT + 0.1));
         c = over(c, vec4(vec3(0.3, 0.44, 0.78) * edge, edge) * (0.07 + 0.22 * form.z));
       }
-      vec3 m = meets(at, BOW, float(s)); if (abs(m.x) < 0.6) { c = over(c, face(m, px, back)); }
+      vec3 m = meets(seen, BOW, float(s)); if (abs(m.x) < 0.6) { c = over(c, face(m, px, back)); }
     }
   } else {
     // Broken: each piece flies off from where it was struck, turns, and falls.
-    float t = self.y, gone = 1.0 - smoothstep(0.35, 1.0, t / ${breaks.lasts.toFixed(2)}), near = form.y < 0.0 ? -1.0 : 1.0;
+    bool inward = self.y > 5.0; float t = inward ? self.y - 10.0 : self.y, gone = 1.0 - smoothstep(0.35, 1.0, t / ${breaks.lasts.toFixed(2)}), near = form.y < 0.0 ? -1.0 : 1.0;
     for (int i = 0; i < ${breaks.into}; i++) {
       float k = float(i); vec2 own = any(k + 20.0), o = seed(k), from = put(o), out_ = from - put(turned.xy);
-      vec2 fly = out_ * (2.2 + 2.0 * own.x) + vec2(own.y - 0.5, 0.5 + own.x) * 0.9 + vec2(form.x, -form.y) * -0.35;
+      vec2 fly = out_ * (2.2 + 2.0 * own.x) + vec2(own.y - 0.5, 0.5 + own.x) * 0.9 + vec2(form.x, -form.y) * (inward ? -2.6 : -0.35);
       float held = 1.0 - exp(-t * 5.0), turn = (own.x - 0.5) * 9.0 * t, a = cos(turn), b = sin(turn);
       vec2 p = at - from - fly * held * 0.32 + vec2(0.0, 2.3 * t * t); p = vec2(p.x * a + p.y * b, p.y * a - p.x * b) + from;
       if (length(p - from) > 0.5) { continue; }
@@ -119,4 +124,18 @@ void main() {
   float wood = step(abs(at.y), 0.55) * step(abs(at.x), 0.96);
   gl_FragColor = form.y > 0.5 ? vec4(mix(vec3(0.3, 0.22, 0.15), vec3(0.62, 0.52, 0.4), step(0.0, at.y)), 1.0) * wood * form.x
     : vec4(mix(vec3(0.5, 0.68, 1.0), vec3(1.0), u) * lit, lit * 0.5) * form.x;
+}`;
+
+// A blow thrown back: an edge of light bowed the way it goes, which is along at.x, with threads drawn after it. form:
+// how much of it there is, a number of its own, and how long since.
+export const wardThrown = `precision highp float; varying vec2 at; varying vec4 form, turned, self, stood;
+float any(float n) { return fract(sin(n * 12.9898 + form.y) * 43758.5453); }
+void main() {
+  float y = at.y, off = 0.86 - 0.95 * y * y - at.x, ends = smoothstep(1.0, 0.55, abs(y));
+  float edge = smoothstep(-0.03, 0.03, off) * exp(-max(0.0, off) * 9.0), body = step(0.0, off) * exp(-off * 2.6);
+  float lane = (y + 1.0) * 6.5, k = floor(lane), thread = exp(-pow((fract(lane) - 0.5) * 4.0, 2.0)) * (0.3 + 0.7 * any(k));
+  float tail = step(0.0, off) * exp(-off * (1.1 + 2.0 * any(k + 5.0))) * thread * smoothstep(-1.0, -0.5, at.x);
+  float much = (edge * 1.15 + body * 0.34 + tail * 0.6) * ends * form.x;
+  vec3 c = mix(vec3(0.36, 0.54, 1.0), vec3(0.95, 0.98, 1.0), clamp(edge * 1.1 + tail * 0.3, 0.0, 1.0));
+  gl_FragColor = vec4(c * much, clamp(much * 0.6, 0.0, 0.9));
 }`;
