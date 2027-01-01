@@ -5,7 +5,7 @@ const oak: Colour = [148, 84, 40], tar: Colour = [49, 47, 42], straw: Colour = [
 const clay: Colour = [174, 75, 44], iron: Colour = [77, 87, 95], water: Colour = [47, 129, 144];
 
 export class Quayside extends Solid {
-  paint(kind: 'mooringpost' | 'waterbutt' | 'capstan'): void {
+  paint(kind: 'mooringpost' | 'waterbutt' | 'capstan' | 'rainbarrel'): void {
     this.align();
     this[kind]();
     this.finish();
@@ -19,6 +19,19 @@ export class Quayside extends Solid {
     this.turn(oak, 24, 0, 1, 19, 7, 19, 7, 8, 1, 8);
     for (const r of [12, 19]) { this.turn(straw, 24, 0, 5, r, 8, r + 2, 10, r, 9, r - 4, 5, r - 5); }
     this.rod(straw, 3, [37, 11, 9], [20, 32, 4]);
+  }
+  // The upper trough feeds the barrel. A short spout spills into the channel in the paving.
+  private rainbarrel(): void {
+    this.waterbutt();
+    const copper: Colour = [89, 135, 120], rim: Colour = [157, 183, 150];
+    this.rod(copper, 7, [0, -41, 179], [0, -41, 113]);
+    this.rod(copper, 7, [0, -41, 113], [0, -16, 101]);
+    for (const z of [113, 154]) { this.turn(iron, 0, -41, z, 8, z + 5, 8); }
+    this.block(copper, 0, -37, 169, 96, 22, 9);
+    this.block(tar, 0, -37, 178, 94, 17, 2);
+    for (const y of [-47, -27]) { this.block(rim, 0, y, 176, 97, 4, 6); }
+    this.rod(copper, 4, [0, 30, 34], [0, 46, 30]);
+    this.rod(water, 2, [0, 46, 30], [0, 49, 5]);
   }
   private waterbutt(): void {
     this.turn(oak, 0, 0, 0, 32, 38, 40, 81, 34, 81, 30, 50, 32, 50, 0);

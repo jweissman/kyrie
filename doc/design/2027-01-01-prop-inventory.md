@@ -2,6 +2,22 @@
 
 1 January 2027 · [DR-687](../DECISIONS.md#dr-687--the-tools-on-a-plan-tell-the-work-of-the-room--2026-12-31--active)
 
+## A place to stop along a street
+
+Open `#inn`, `#laundry` or `#votive` in the inventory for the rider’s stop, the wash yard or the
+sun shrine. Open `#lane` for a service wall and a garden gate side by side.
+Search for `street fittings` to see all fifteen pieces separately.
+
+Use `Frontages.at('laundry', [4, 2], room, 1)` from `src/topology/city/frontages.ts` to put the
+well and its deck against a north wall. Append the returned `fixtures` and `marks` to the structure.
+The origin is the upper left after turning. Allow six squares along the wall and four towards the
+street. The fourth row is for passing. Place the door beside the group as in the inn study.
+
+In the back lane the `service` frontage takes the left half of the wall. The oak door is shut.
+Only the clear opening in the `garden` frontage leads through. Leave its middle two squares open
+and line the passage up with them. The turned gate leaf sits along the path. The rain barrel
+and the stone channel are separate pieces, so the barrel can also stand beside a drain.
+
 ## Reading the silhouette
 
 Try the fitting first on its own, then at the size of a room. In the smithy the pale ends of the logs
@@ -40,12 +56,12 @@ surface. The room studies also connect related objects across different uses.
 
 | Suggested role | Fixture kinds | Absent from nine samples | Newly shown in studies |
 | --- | ---: | ---: | ---: |
-| Focus | 43 | 20 | 4 |
-| Support | 49 | 12 | 2 |
-| Rhythm | 33 | 7 | 4 |
-| Accent | 31 | 11 | 5 |
-| Ground | 17 | 11 | 3 |
-| Total | 173 | 61 | 18 |
+| Focus | 45 | 22 | 6 |
+| Support | 52 | 15 | 5 |
+| Rhythm | 38 | 12 | 9 |
+| Accent | 34 | 14 | 9 |
+| Ground | 19 | 13 | 5 |
+| Total | 188 | 76 | 34 |
 
 The nine samples are the first four places and the five town courts. Count a fixture once across their
 union. Keep the studies separate so a demonstration cannot improve the result for the places being

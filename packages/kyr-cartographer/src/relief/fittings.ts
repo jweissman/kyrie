@@ -1,4 +1,6 @@
 import { PlanSolids } from '../plan-solids';
+import { Street } from '../street';
+import { Streetside } from './streetside';
 import { Farmstead } from './farmstead';
 import { Forge } from './forge';
 import { College } from './college';
@@ -37,7 +39,9 @@ export class Fittings extends Workshop {
     'quintain', 'shields', 'kneadingboard', 'washstand', 'herbbed', 'dryingrack', 'alembic', 'phials',
     'pew', 'lectern', 'writingdesk', 'sundial', 'font', 'vestments', 'anvil'] as const;
   static paint(kind: StructureThing, it: Placed, by: ThingBrush): boolean {
-    if (kind === 'skep' || kind === 'well' || kind === 'hay' || kind === 'sacks' || kind === 'manger'
+    if (kind === 'rainbarrel') { new Quayside(it, by).paint(kind); return true; }
+    if (Street.has(kind) && kind !== 'wellhouse') { new Streetside(it, by).paint(kind); return true; }
+    if (kind === 'skep' || kind === 'well' || kind === 'wellhouse' || kind === 'hay' || kind === 'sacks' || kind === 'manger'
       || kind === 'trough' || kind === 'handcart') {
       new Farmstead(it, by).paint(kind); return true;
     }

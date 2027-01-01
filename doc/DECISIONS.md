@@ -5809,6 +5809,13 @@ visual role and a surface in the builder’s inventory. Keep these apart from it
 [room studies](design/2027-01-01-prop-inventory.md#choosing-a-composition) separately so an example never
 fills a gap in the places under review.
 
+For the [street and its small compositions](architecture/mission-22/beta/asks/2027-01-01-frontages.md),
+keep the paving and the fittings together when the frontage turns. Leave the last row free for someone
+to pass behind a rider or a worshipper. Each fitting can still be placed on its own.
+
+In the [back lane](architecture/mission-22/beta/asks/2027-01-01-street-fabric.md) the wicket on its hinges
+stands clear of a real passage. A rain barrel and its channel meet at the edge of their squares.
+
 In the [catalogue pass](architecture/mission-22/beta/asks/2027-01-01-catalogue.md) look first for the
 part that gives away the use. Logs show the cut grain. A landing board leads into a hive. The lines
 of a dial meet at the foot of the gnomon. The water sits below the rim of the font. A grander font

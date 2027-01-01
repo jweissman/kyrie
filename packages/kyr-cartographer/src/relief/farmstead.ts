@@ -7,7 +7,7 @@ const rope: Colour = [192, 141, 72], straw: Colour = [215, 164, 70], chaff: Colo
 const water: Colour = [55, 122, 133], glint: Colour = [165, 219, 208];
 
 export class Farmstead extends Solid {
-  paint(kind: 'skep' | 'well' | 'hay' | 'sacks' | 'handcart' | 'manger' | 'trough'): void {
+  paint(kind: 'skep' | 'well' | 'wellhouse' | 'hay' | 'sacks' | 'handcart' | 'manger' | 'trough'): void {
     if (kind === 'handcart' && !this.it.across && this.it.facing % 2) { this.angle = Math.PI / 2; }
     else { this.align(); }
     this[kind]();
@@ -112,6 +112,30 @@ export class Farmstead extends Solid {
     for (const [x, y, len] of [[-56, -7, 25], [-46, -1, 12], [16, 11, 28], [32, 5, 18]] as const) {
       this.rod(glint, 1.2, [x, y, 36], [x + len, y, 36]);
     }
+  }
+  private wellhouse(): void {
+    this.well();
+    // A shallow slate roof over the windlass. Leave the near half of the curb open to the bucket.
+    this.scale = 1;
+    for (const x of [-78, 78]) {
+      this.block(dark, x, -15, 0, 15, 19, 172, 2);
+      this.block(stone, x, -15, 0, 19, 23, 22, 3);
+      this.block(oak, x, -24, 168, 15, 99, 10);
+      for (const y of [-60, 12]) { this.rod(oak, 5, [x, -15, 132], [x, y, 169]); }
+    }
+    for (const x of [-78, 78]) {
+      for (const side of [-1, 1]) { this.rod(oak, 5, [x, -23, 201], [x, -23 + side * 44, 176]); }
+    }
+    for (const side of [-1, 1]) {
+      this.block(dark, 0, -23 + side * 44, 176, 187, 12, 9, 2);
+      for (let i = 0; i < 5; i++) {
+        for (let j = -4; j <= 4; j++) {
+          const tile: Colour = (i + j) % 3 ? [52, 90, 99] : [61, 101, 108];
+          this.block(tile, j * 21, -23 + side * (5 + i * 11), 199 - i * 5, 20.7, 14, 8, 1);
+        }
+      }
+    }
+    this.rod(iron, 6, [-97, -23, 206], [97, -23, 206]);
   }
   private well(): void {
     this.scale = Math.min(this.it.box[2], this.it.box[3], 1.6);

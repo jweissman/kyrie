@@ -1,4 +1,5 @@
-import { harbour, Harbour, landscapes, PropPatterns, town, Town, Traces, traces, type Trace } from 'kyr-cartographer';
+import { harbour, Harbour, landscapes, PropPatterns, Street, street, town, Town, Traces, traces,
+  type Trace } from 'kyr-cartographer';
 import type { Glazing, Hanging, Point, StructureLand, StructureCut, StructureLaid, StructureThing } from 'kyr-cartographer';
 import { motifs } from '../../packages/kyr-cartographer/src/relief/motifs';
 import patterns from '../../data/generation/prop-patterns.json';
@@ -93,6 +94,12 @@ export class Inventory {
     if (kind === 'koi' || kind === 'lily') {
       return { ...this.entry(kind, 'fixture', subject), kind, tags: ['pond', 'water', kind === 'koi' ? 'carp' : 'pad'],
         source: 'StructureFixture · place over a water mark', value: { kind, at: [0, 0, 1, 1], facing: 1 } };
+    }
+    if (Street.has(kind)) {
+      const [w, h, label, ...words] = street[kind];
+      return { ...this.entry(kind, 'fixture', subject), kind, label, size: [w, h], cycle: 'street fittings',
+        source: 'Frontages · StructureFixture', tags: ['street', ...words],
+        value: { kind, at: [0, 0, w, h], facing: 1 } };
     }
     if (kind === 'jar') {
       return { ...this.entry(kind, 'fixture', subject), kind, label: 'store jar',

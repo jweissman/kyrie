@@ -5,6 +5,7 @@ import type { Item } from './inventory';
 // Use the most visible surface for matching pieces, even where a frame uses several materials.
 const roles = {
   focus: [
+    'streetshrine wellhouse',
     'rosebower audiencechair throne greatthrone sunthrone fountain oldtree willow quadrant bellframe telescope orrery',
     'equator great-orrery eclipse-engine tidal-clock celestial-reckoner meridian harmonic-array turbine machine',
     'smithforge millstone alembic printingpress charcoal-kiln greatbed reliquary altar highaltar font idol bell sun-font',
@@ -12,11 +13,13 @@ const roles = {
     'gate-of-giants hearth greatfire tor hoodoo serac flowstone iceform piano billiard crystal ancient-oak bank-willow',
   ],
   rhythm: [
+    'flowerbox hitchrail vinewall wicket shutterbox',
     'bookstall potstall flowerstall cheesestall breadstall fishstall fruitstall silkstall spicestall bench pew',
     'topiary cypress bamboo hedge carrel pipe pilgrimcot bed kneeler mooringpost bracketlamp pillar handrail graveslab',
     'shelf barrel tree fir palm spike nestboxes cedar ladder-back blue-fan folding-seat cane-chair brazier',
   ],
   support: [
+    'noticeboard rainbarrel oakdoor',
     'counter settle foldingbench stool sofa herbbed slates lectern writingdesk scrollrack handpump capstan windlass',
     'console tank washboard cedartub laver washstand cobbler washingline netrack table anvil sawbench dryingrack',
     'crossed-oak round-foot high-board walnut-inlay wheelbench spinningwheel bellows grindstone daybed vestments',
@@ -24,6 +27,7 @@ const roles = {
     'quintain shields cage red-plume sun-scales gull-helm grey-mail manger trough sentinel',
   ],
   accent: [
+    'mountingblock bootscraper milestone',
     'fishsign anchorsign innsign eel-pot rope-bollard birdbath plant blossom pricklypear glowcaps iris flowers koi',
     'bay-tree potted-aloe copper-beech pear-tree white-thorn juniper books balance sundial moon-wheel panel ewer',
     'toolrail phials axe-block votive-brazier hanging-bell seven-lights incense-boat libation pilgrim-wheel fishbasket',
@@ -31,6 +35,7 @@ const roles = {
     'mushroom skep gem blue-spar jar',
   ],
   ground: [
+    'runnel cellarhatch',
     'bracken heather fireweed bulrush lily drain rubble web bones rathole spilt fallen roots basalt tidepool rock',
     'basalt-needles hay',
   ],
@@ -38,6 +43,7 @@ const roles = {
 
 const materials = {
   timber: [
+    'hitchrail noticeboard wicket shutterbox cellarhatch oakdoor rainbarrel',
     'counter rope-bollard rosebower settle foldingbench bench stool pew ladder-back folding-seat cane-chair',
     'carrel lectern writingdesk scrollrack capstan windlass washboard cedartub washstand cobbler netrack table',
     'sawbench dryingrack crossed-oak round-foot high-board walnut-inlay axe-block wheelbench spinningwheel bellows',
@@ -50,6 +56,7 @@ const materials = {
     'sofa blue-fan washingline pilgrimcot daybed bed greatbed vestments foldingscreen sacks',
   ],
   metal: [
+    'bootscraper',
     'throne greatthrone sunthrone quadrant bellframe balance telescope orrery equator moon-wheel great-orrery',
     'eclipse-engine tidal-clock celestial-reckoner meridian harmonic-array handpump panel console tank turbine machine',
     'pipe ewer smithforge anvil reliquary bell votive-brazier hanging-bell seven-lights incense-boat libation',
@@ -57,12 +64,14 @@ const materials = {
     'gull-helm grey-mail sentinel',
   ],
   stone: [
+    'streetshrine mountingblock wellhouse milestone vinewall runnel',
     'birdbath fountain slates sundial laver millstone grindstone charcoal-kiln altar highaltar font idol sun-font',
     'coldoven breadoven well basin pillar tomb graveslab obelisk snow-cairn statue figure figurine poet-bust',
     'twin-wardens winged-victory seated-colossus gate-of-giants hearth greatfire rubble tor hoodoo basalt flowstone',
     'rock basalt-needles trough',
   ],
   foliage: [
+    'flowerbox',
     'topiary cypress plant blossom bracken pricklypear heather fireweed bulrush glowcaps iris bamboo hedge flowers',
     'lily herbbed bay-tree potted-aloe bank-willow copper-beech pear-tree cedar white-thorn ancient-oak juniper',
     'roots mushroom tree fir palm willow oldtree',

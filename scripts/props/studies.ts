@@ -1,3 +1,4 @@
+import { Frontages } from '../../src/topology/city/frontages';
 import type { Item } from './inventory';
 import { CourtStone } from '../../src/topology/city/court-stone';
 import { Traces, type Trace, type Box, type Glazing, type Structure, type StructureFinish, type StructureFixture,
@@ -10,10 +11,14 @@ interface Study {
   id: string; name: string; principle: string; terms: string[];
   theme: StructureTheme; finish: StructureFinish; glazing?: Glazing; sky?: true;
   trace: [Trace, number, number];
+  bay?: ReturnType<typeof Frontages.at>;
+  north?: Structure['ways'][number];
   medallion?: [number, number, number, number];
   floor?: [StructureMark['lies'], ...Box][]; pieces: Placement[];
 }
 
+const service = Frontages.at('service', [1, 1], 'lane');
+const garden = Frontages.at('garden', [7, 1], 'lane');
 const studies: Study[] = [
   {
     trace: ['inkpaws', 7.6, 3.92],
@@ -101,26 +106,66 @@ const studies: Study[] = [
       ['blossom', 1, 1, 3, 3], ['bench', 1, 4, 2, 1], ['iris', 4, 6, 1, 1], ['iris', 3, 7, 1, 1],
       ['bulrush', 10, 2, 1, 1], ['bulrush', 11, 3, 1, 1], ['bamboo', 12, 1, 1, 1], ['bamboo', 12, 2, 1, 1]],
   },
+  {
+    id: 'inn', name: 'The rider’s stop', theme: 'manor', finish: 'setts', sky: true,
+    bay: Frontages.at('inn', [1, 1], 'inn'), trace: ['hobnails', 4.1, 2.15],
+    north: { id: 'door', name: 'into the inn', a: 'inn', kind: 'passage', mouth: [[[7, 0], [9, 0], [9, 2], [7, 2]]] },
+    terms: ['street', 'stable', 'horse', 'posting inn'],
+    principle: 'Tie the reins to the rail. Leave the steps to one side so a rider can read the notices without crossing the cart track.',
+    floor: [['grass', 1, 6, 4, 3], ['slabs', 7, 1, 6, 2]],
+    pieces: [['innsign', 9, 1, 1, 1], ['handcart', 10, 2, 1, 2], ['barrel', 12, 1, 1, 1], ['sacks', 11, 1, 1, 1],
+      ['tree', 1, 6, 2, 2], ['bench', 3, 6, 2, 1], ['hay', 11, 7, 1, 1]],
+  },
+  {
+    id: 'laundry', name: 'Under the well roof', theme: 'garden', finish: 'setts', sky: true,
+    bay: Frontages.at('laundry', [2, 1], 'laundry'), trace: ['hopscotch', 8.2, 3.8],
+    terms: ['street', 'laundry', 'draw water', 'wash yard'],
+    principle: 'Stand on stone to wind up the bucket. A short deck keeps the tub off the wet paving. The line catches the sun beyond the well.',
+    floor: [['grass', 8, 1, 5, 3], ['grass', 1, 7, 4, 2]],
+    pieces: [['washingline', 9, 1, 4, 1], ['flowerbox', 10, 3, 2, 1], ['stool', 7, 2, 1, 1],
+      ['bench', 2, 7, 2, 1], ['jar', 1, 7, 1, 1]],
+  },
+  {
+    id: 'votive', name: 'The sun at the turning', theme: 'garden', finish: 'fair', sky: true,
+    bay: Frontages.at('votive', [4, 1], 'votive'), trace: ['petals', 5.5, 4.25],
+    terms: ['street', 'corner shrine', 'offering', 'pilgrim'],
+    principle: 'The kneelers face the gold sun. The flower boxes mark the ends of the little tiled court, leaving a path behind the worshippers.',
+    floor: [['grass', 1, 1, 3, 5], ['grass', 10, 1, 3, 5], ['slabs', 1, 6, 12, 2]],
+    pieces: [['cypress', 2, 1, 1, 1], ['cypress', 11, 1, 1, 1], ['bench', 2, 5, 2, 1],
+      ['bench', 10, 5, 2, 1], ['laver', 1, 5, 1, 1], ['flowers', 11, 3, 2, 1]],
+  },
+  {
+    id: 'lane', name: 'Between the yard and the garden', theme: 'manor', finish: 'setts', sky: true,
+    bay: { fixtures: [...service.fixtures, ...garden.fixtures], marks: [...service.marks, ...garden.marks] },
+    north: { id: 'garden', name: 'the garden gate', a: 'lane', kind: 'passage', mouth: [[[9, 0], [11, 0], [11, 2], [9, 2]]] },
+    trace: ['silvertrail', 8.3, 3.8], terms: ['street', 'back lane', 'doorstep', 'garden gate', 'rain'],
+    principle: 'Follow the overflow from the rain barrel to the grate. The wicket swings back against the fence so a cart can pass into the garden.',
+    floor: [['grass', 7, 1, 2, 3], ['grass', 11, 1, 2, 3], ['grass', 10, 7, 3, 2]],
+    pieces: [['handcart', 1, 6, 1, 2], ['sacks', 2, 7, 1, 1], ['bench', 10, 7, 2, 1], ['plant', 12, 7, 1, 1]],
+  },
 ];
 
 export class Studies {
   static arrangements(): Structure[] {
-    return studies.map(({ id, name, principle, theme, finish, sky, glazing, pieces, floor, medallion, trace }) => ({
+    return studies.map(({ id, name, principle, theme, finish, sky, glazing, pieces, floor, medallion,
+      trace, bay, north }) => ({
       id, kind: 'house', principle, theme, land: 'forest', made: 'built', size: [14, 10],
       rooms: [{ id, name, was: sky ? 'garden' : 'work', finish, sky, glazing, outline: [[1, 1], [13, 1], [13, 9], [1, 9]] }],
-      ways: [{ id: 'south', name: 'the entrance', a: id, kind: 'passage', mouth: [[[6, 8], [8, 8], [8, 10], [6, 10]]] }],
+      ways: [{ id: 'south', name: 'the entrance', a: id, kind: 'passage', mouth: [[[6, 8], [8, 8], [8, 10], [6, 10]]] },
+        ...north ? [north] : []],
       marks: (floor ?? []).map(([lies, x, y, w, h]): StructureMark => ({
         lies, at: [[x, y], [x + w, y], [x + w, y + h], [x, y + h]], ...lies === 'carpet' && { tone: 1 },
-      })).concat(medallion ? CourtStone.medallion(...medallion) : [], Traces.at(...trace)),
-      fixtures: pieces.map(([kind, x, y, w, h, laid]): StructureFixture =>
-        ({ room: id, kind, at: [x, y, w, h], facing: 1, ...laid && { laid } })),
+      })).concat(bay?.marks ?? [], medallion ? CourtStone.medallion(...medallion) : [], Traces.at(...trace)),
+      fixtures: [...bay?.fixtures ?? [], ...pieces.map(([kind, x, y, w, h, laid]): StructureFixture =>
+        ({ room: id, kind, at: [x, y, w, h], facing: 1, ...laid && { laid } }))],
     }));
   }
 
   static forItem({ group, id }: Item): string[] {
     if (group === 'trace') { return studies.filter(s => s.trace[0] === id).map(s => s.id); }
-    return studies.filter(s => group === 'window' ? s.glazing === id : s.pieces.some(([kind, , , , , laid]) =>
-      laid ? group === 'setting' && id === laid : group === 'fixture' && id === kind)).map(s => s.id);
+    return studies.filter(s => group === 'window' ? s.glazing === id :
+      (group === 'fixture' && s.bay?.fixtures.some(f => f.kind === id)) || s.pieces.some(([kind, , , , , laid]) =>
+        laid ? group === 'setting' && id === laid : group === 'fixture' && id === kind)).map(s => s.id);
   }
 
   static terms(ids: readonly string[]): string[] {

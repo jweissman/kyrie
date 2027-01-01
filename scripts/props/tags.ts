@@ -15,6 +15,10 @@ type Patterned = 'chair' | 'armour' | 'wayside' | 'worktable' | 'inlay' | 'effig
   | 'shrinework' | 'find';
 
 export const fittings = {
+  oakdoor: 'architecture', rainbarrel: 'water', runnel: 'water', cellarhatch: 'storage',
+  shutterbox: 'architecture', vinewall: 'garden', wicket: 'garden', milestone: 'transport',
+  noticeboard: 'architecture', hitchrail: 'transport', mountingblock: 'transport', flowerbox: 'garden',
+  bootscraper: 'architecture', streetshrine: 'ritual', wellhouse: 'water',
   bookstall: 'trade', potstall: 'trade', flowerstall: 'trade', cheesestall: 'trade', breadstall: 'trade',
   rosebower: 'seating', topiary: 'garden', birdbath: 'garden', slates: 'study', quadrant: 'instruments',
   carrel: 'study', handpump: 'machinery', washboard: 'bathing', cobbler: 'workshop',

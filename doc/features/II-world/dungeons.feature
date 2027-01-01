@@ -1952,6 +1952,11 @@ Feature: Dungeons and sites
     In: the five town courts
     Test: keeps a two-square street through each court and all its ground in reach through every turn
 
+  Scenario: Street frontages keep their paving and a clear approach on any side of the street
+    Spec: test/city-ward.test.ts
+    In: a builder choosing a group of fittings
+    Test: turns the five frontages with their paving and leaves a clear strip in front
+
   Scenario: A designer can move a whole row of fittings
     Spec: test/city-ward.test.ts
     In: the five town courts

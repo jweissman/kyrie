@@ -10,6 +10,7 @@ import { ArenaSheets } from '../src/topology/arenas/arena-sheets';
 import { BridgeWard } from '../src/topology/city/bridge-ward';
 import { CanalAndCastle } from '../src/topology/city/canal-and-castle';
 import { courts, TownCourts } from '../src/topology/city/town-courts';
+import { Frontages } from '../src/topology/city/frontages';
 import { CityWards } from '../src/topology/city/city-wards';
 
 // The city built upward on the grid (OR-14312): five floors over the same squares.
@@ -167,6 +168,28 @@ describe('the five town courts', () => {
 
 describe('a builder choosing a group of fittings', () => {
   const items = Inventory.all();
+  it('turns the five frontages with their paving and leaves a clear strip in front', () => {
+    const room = Studies.arrangements()[0]!;
+    for (const id of ['inn', 'laundry', 'votive', 'service', 'garden'] as const) {
+      const bay = Frontages.at(id, [3, 2], room.id);
+      let plan = StructurePlan.of({ ...room, ...bay });
+      const [left, top] = plan.rooms[0]!.at;
+      let x = left + 2, y = top + 1, w = 6, h = 4;
+      const lane: Point[] = Array.from({ length: 6 }, (_, i) => [x + i + 0.5, y + 3.5]);
+      for (const side of [1, 2, 3, 0] as const) {
+        const moved = Frontages.at(id, [x, y], room.id, side);
+        expect(moved.fixtures).toEqual(plan.fixtures.map(({ kind, at, facing, room }) => ({ kind, at, facing, room })));
+        for (const [i, mark] of moved.marks.entries()) {
+          expect(new Set(mark.at.map(String))).toEqual(new Set(plan.shapes!.marks[i]!.at.map(String)));
+        }
+        const reach = new Reach(PlanStops.of(plan), 1), far = reach.from(lane[0]!);
+        expect(lane.filter(p => far[reach.point(p)]! < 0)).toEqual([]);
+        lane.forEach(([u, v], j) => { lane[j] = [plan.height - v, u]; });
+        [x, y, w, h] = [plan.height - y - h, x, h, w];
+        plan = PlanTurn.of(plan);
+      }
+    }
+  });
   it('distinguishes the job in a composition from the use and the name of a component', () => {
     const find = (group: string, id: string) => items.find(i => i.group === group && i.id === id)!;
     expect(find('fixture', 'smithforge')).toMatchObject({ role: 'focus', material: 'metal', use: 'functional' });
