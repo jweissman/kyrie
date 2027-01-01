@@ -9,5 +9,7 @@ export interface Piece { of: 'fireBody' | 'fireFloor' | 'fireSpark'; at: Point; 
 export type Four = readonly [number, number, number, number];
 type Three = readonly [number, number, number];
 // All that is seen of a spell in one frame. under: on the floor, beneath everybody; among: with whoever stands there,
-// before those behind it and behind those before it; over: what flies about before all of them.
-export interface Pieces { under: readonly Piece[]; among: readonly Piece[]; over: readonly Piece[] }
+// before those behind it and behind those before it; over: what flies about before all of them. thins: about whom fire
+// and smoke are thin, so that whoever plays is never out of their own sight: where, and how high.
+export interface Pieces { under: readonly Piece[]; among: readonly Piece[]; over: readonly Piece[];
+  thins?: { at: Point; up: number } }

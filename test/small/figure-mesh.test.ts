@@ -95,10 +95,11 @@ describe('the joints as they go', () => {
     const poses = new Poses(), { arms: [, { hand }], legs: [{ ankle }] } = new Joints(0, Bones.rest);
     const at = (row: number, bone: number, place: readonly [number, number, number]): number[] =>
       [...Bones.moved(poses.rows.subarray(row * Bones.wide, (row + 1) * Bones.wide), bone, [...place])];
-    const feet = [0.1, 0.35, 0.6].map(step => at(poses.going(Stances.plain, 'run', [0.5, step], 0)[0], Bone.foot, ankle));
+    const feet = [0.1, 0.35, 0.6].map(step =>
+      at(poses.going(Stances.plain, 'run', ['strike', 0.5, step], 0)[0], Bone.foot, ankle));
     expect(Math.abs(feet[0]![0]! - feet[1]![0]!)).toBeGreaterThan(15);
     expect(Math.abs(feet[1]![0]! - feet[2]![0]!)).toBeGreaterThan(15);
-    const [still] = poses.once('strike', 0.5), [going] = poses.going(Stances.plain, 'run', [0.5, 0.3], 0);
+    const [still] = poses.once('strike', 0.5), [going] = poses.going(Stances.plain, 'run', ['strike', 0.5, 0.3], 0);
     const [one, other] = [still, going].map(row => at(row, Bone.right, hand));
     for (const i of [0, 1, 2]) { expect(Math.abs(one![i]! - other![i]!)).toBeLessThan(9); }
   });

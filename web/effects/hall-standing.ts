@@ -13,7 +13,7 @@ import type { Hall, HallThings } from './hall-things';
 import { Mingled } from './mingled';
 import type { PoolPainter } from './pool-painter';
 import { PoolView } from './pool-view';
-import type { Piece } from './spells/piece';
+import type { Piece, Pieces } from './spells/piece';
 import { PiecePainter } from './spells/piece-painter';
 
 // What there is besides the frame: who draws things, the water and the flames; the flames in view; and the mist, drawn
@@ -59,7 +59,7 @@ export class HallStanding {
     // A ring that is seen through whatever hides it is drawn again there, and there alone.
     const through = frame.rings.filter(r => r.through);
     marks.rings(through, view, { points, deep });
-    this.stood(hall, { loose, people }, by, frame.spells?.among);
+    this.stood(hall, { loose, people }, by, frame.spells);
     if (frame.spells) { this.pieces.draw(frame.spells.over, view, deep); }
     clock.at('marks');
     gl.depthFunc(gl.GREATER);
@@ -91,8 +91,8 @@ export class HallStanding {
   }
   // Whatever is just behind a flame, before it; then the flames, all at once; and then the rest, the nearest last.
   private stood(hall: Hall, { loose, people }: { loose: readonly Thing[]; people: readonly Placed[] }, by: With,
-    among: readonly Piece[] = []): void {
-    if (among.length) { this.amid(hall, { loose, people }, by, among); return; }
+    spells?: Pieces): void {
+    if (spells?.among.length) { this.amid(hall, { loose, people }, by, spells); return; }
     const far = { loose: [] as Thing[], people: [] as Placed[] };
     const near = { loose: [] as Thing[], people: [] as Placed[] };
     for (const t of loose) { (HallStanding.behind(by.flames, t.at) ? far : near).loose.push(t); }
@@ -107,7 +107,7 @@ export class HallStanding {
   // Where there is a spell among them: each piece of it in its turn, by its own row; and all those at once that have
   // nobody between them, for a card minds many small goes more than all that is in them.
   private amid(hall: Hall, { loose, people }: { loose: readonly Thing[]; people: readonly Placed[] }, by: With,
-    among: readonly Piece[]): void {
+    { among, thins }: Pieces): void {
     by.effects.cells(by.flames, c => hall.deep(c.of.at[1]));
     const { row } = HallStanding;
     const rows = [...loose.map(t => t.at[1]), ...people.map(p => p.one.at[1])].sort((a, b) => a - b);
@@ -118,7 +118,7 @@ export class HallStanding {
       const until = rows[next] ?? Infinity;
       while (i < among.length && row(among[i]!) < until) { i++; }
       this.between(hall, { loose, people }, by, [past, to]);
-      this.pieces.draw(among.slice(from, i), hall.view, hall.deep);
+      this.pieces.draw(among.slice(from, i), hall.view, hall.deep, thins);
       past = to;
     }
     this.between(hall, { loose, people }, by, [past, Infinity]);

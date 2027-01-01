@@ -14,6 +14,7 @@ export const steps = 44;
 // steps there are in each.
 export const slabs = { of: 8, deep: 1.75, steps: 7 } as const;
 export const fireBody = `${noise}
+uniform vec4 thins;
 const vec3 above = vec3(-0.42, 0.3, 0.86);
 float solid(vec3 p) {
   float z = floor(p.z), f = p.z - z; f = f * f * (3.0 - 2.0 * f); vec2 a = vec2(37.0, 17.0);
@@ -101,7 +102,7 @@ void main() {
     vec3 own = mix(smoke, shines(h) * (0.75 + 0.75 * h), smoothstep(0.1, 0.34, h));
     c += own * a * left; left *= 1.0 - a; if (left < 0.02) { break; }
   }
-  gl_FragColor = vec4(c, 1.0 - left) * self.w;
+  gl_FragColor = vec4(c, 1.0 - left) * self.w * mix(0.3, 1.0, smoothstep(0.45, 1.0, length(gl_FragCoord.xy - thins.xy) / thins.z));
 }`;
 
 // What lies on the floor of it. form: 0, a scorch with embers in it, or 1, the air that it drives before it; how far

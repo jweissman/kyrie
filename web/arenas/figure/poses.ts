@@ -44,8 +44,8 @@ export class Poses {
   once(deed: Deed, part: number, stance: Stance = Stances.plain): Between {
     return this.through(`${stance} ${deed}`, [Deeds.moments[deed], part], Deeds.bones.bind(Deeds, stance, deed));
   }
-  // A blow, or a casting, so far through as they go, and the step under it so far on. lasts: how much of a step goes by in the whole
-  // blow. Of each moment of a blow there are only as many steps kept as were ever wanted.
+  // A blow, or a casting, so far through as they go, and the step under it so far on. lasts: how much of a step
+  // goes by in the whole of it. Of each moment of a blow there are only as many steps kept as were ever wanted.
   going(stance: Stance, move: Move, [deed, blow, step]: readonly ['strike' | 'cast', number, number],
     lasts: number): Between {
     const many = Deeds.moments[deed], at = Math.max(0, Math.min(1, blow)) * (many - 1), steps = Moves.moments[move];

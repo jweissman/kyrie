@@ -29,13 +29,14 @@ export class FireLeft {
       form: [bodies.flame, R * (0.5 + 0.5 * strong), high, 1], turned: [x, y, 0.5 * (1 - strong), 1.1],
       self: [...own, flow, 1] };
   }
-  // Fire upon somebody who was in it: so many squares tall, so long since.
-  static catches(key: string, { at: [x, y], up, tall }: { at: Point; up: number; tall: number }, t: number): Piece[] {
+  // Fire upon somebody who was in it: so many squares tall, so long since, and in so many flames.
+  static catches(key: string, { at: [x, y], up, tall }: { at: Point; up: number; tall: number }, t: number,
+    many = 3): Piece[] {
     const u = t / 1.5;
     if (u <= 0 || u >= 1) { return []; }
     const strong = Math.min(1, u * 7) * (1 - F.soft((u - 0.35) / 0.65));
-    return [0, 1, 2].map(i => {
-      const own = F.own(`${key}/${i}`), high = tall * (1.1 - 0.2 * i) * (0.3 + 0.7 * strong);
+    return Array.from({ length: many }, (_, n) => {
+      const i = many === 1 ? 1 : n, own = F.own(`${key}/${i}`), high = tall * (1.1 - 0.2 * i) * (0.3 + 0.7 * strong);
       return this.flame([x + (i - 1) * tall * 0.17, y + 0.02 + i * 0.01], { R: tall * (0.2 + own[0] / 800), high,
         strong, lean: [0, 0], own, flow: t * 2.9 }, up + tall * 0.12 * (i % 2));
     });

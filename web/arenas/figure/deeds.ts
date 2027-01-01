@@ -39,7 +39,8 @@ export class Deeds {
     const [x, y, z, twist, lean, given] = this.reached(part)
       .slice(1) as [number, number, number, number, number, number];
     return { ...pose, down: (pose.down ?? 0) + (still ? 3 * given : 0), lean: (pose.lean ?? 0) + lean,
-      twist: (pose.twist ?? 0) * (still ? 1 : 1 - given) + twist, arms: [{ ...left, to: [x, y, z], by: Math.max(given, left.by ?? 1) }, right],
+      twist: (pose.twist ?? 0) * (still ? 1 : 1 - given) + twist,
+      arms: [{ ...left, to: [x, y, z], by: Math.max(given, left.by ?? 1) }, right],
       feet: still ? this.set(pose.feet, given) : pose.feet };
   }
   static bones(stance: Stance, deed: Deed, part: number): Float32Array {

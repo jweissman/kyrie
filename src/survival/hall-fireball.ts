@@ -13,10 +13,12 @@ interface Thrown { id: number; to: Place; at: number }
 export class HallFireball implements Stands {
   readonly ability = 'fireball';
   // The books' twenty feet about its middle, in squares; from how far off it is thrown; for how many it waits; how many
-  // seconds from one to the next, and to gather it; how many squares it flies in one; and how far it throws whoever is at the
-  // middle of it.
+  // seconds from one to the next, and to gather it; how many squares it flies in one; and how far it throws whoever is
+  // at the middle of it.
   static readonly far = 4;
   private static readonly reach = 11;
+  // How much further off it is thrown than it would reach whoever plays.
+  private static readonly clear = 0.8;
   private static readonly least = 3;
   private static readonly every = 9;
   static readonly gathers = 0.62;
@@ -48,11 +50,11 @@ export class HallFireball implements Stands {
   }
   // At whomever most others will be near by the time that it comes. While there is no such place it stays in the hand.
   private throws(tick: number): void {
-    const { around: { player: { at, round } } } = this, { far, least, every, gathers } = HallFireball;
+    const { around: { player: { at, round } } } = this, { far, least, every, gathers, clear } = HallFireball;
     const all = this.around.foes().filter(this.seen.bind(this)).map(f => this.soon(f));
     let best: Place | undefined, most = least - 1;
     for (const to of all) {
-      if (HallSpace.far(at, to) < far + round) { continue; }
+      if (HallSpace.far(at, to) < far + round + clear) { continue; }
       const many = all.filter(o => HallSpace.far(o, to) <= far).length;
       if (many > most) { [best, most] = [to, many]; }
     }

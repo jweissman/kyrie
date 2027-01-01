@@ -2,7 +2,7 @@ import type { Point, View } from '../effect-types';
 import { GlCard, type Shaders } from '../gl-card';
 import { Quads } from '../quads';
 import { fireBody, fireFloor, fireSpark } from './fire-body';
-import type { Four, Piece } from './piece';
+import type { Four, Piece, Pieces } from './piece';
 
 // Draws the pieces of spells (DR-717), those of one program that follow each other in one go.
 export class PiecePainter {
@@ -13,17 +13,25 @@ export class PiecePainter {
   private readonly quads: Quads;
   constructor(private readonly card: GlCard) { this.quads = new Quads(card); }
   // deep: how far from the eye a row of the floor is, or whatever lies on it.
-  draw(all: readonly Piece[], view: View, deep: (row: number) => number): void {
+  draw(all: readonly Piece[], view: View, deep: (row: number) => number, thins?: Pieces['thins']): void {
     if (!all.length) { return; }
     const { gl } = this.card;
     gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
     for (const [i, one] of all.entries()) {
       this.told(one, view, deep(one.row ?? one.at[1]));
       if (one.of === all[i + 1]?.of || this.quads.none) { continue; }
-      this.card.use(PiecePainter.sources[one.of], {});
+      this.card.use(PiecePainter.sources[one.of], one.of === 'fireBody' ? { thins: this.thin(view, thins) } : {});
       this.quads.sent();
     }
   }
+  // Where on the canvas that is, and how far about it, in its points, up the canvas being more.
+  private thin({ x, y, scale, wide, tall }: View, thins?: Pieces['thins']): Four {
+    const { canvas } = this.card;
+    if (!thins) { return PiecePainter.away; }
+    const { at, up } = thins, by = canvas.width / wide, high = canvas.height / tall;
+    return [(x + at[0] * scale) * by, canvas.height - (y + (at[1] - up) * scale) * high, 1.5 * scale * by, 0];
+  }
+  private static readonly away: Four = [-1e5, -1e5, 1, 0];
   private told({ at: [x, y], up = 0, box: [l, d, r, u], way, form, turned = PiecePainter.none, self = PiecePainter.none,
     stood = [0, 1, 0] }: Piece, { x: left, y: top, scale, wide, tall }: View, far: number): void {
     const { canvas } = this.card, [c, s]: Point = way ?? [1, 0], on: number[][] = [];
