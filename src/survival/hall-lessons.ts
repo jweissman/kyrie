@@ -1,5 +1,6 @@
 import type { Family } from '../rules/spell-family';
 import type { CharmName, SlotName } from '../rules/charms';
+import type { MasteryName } from '../rules/masteries';
 import type { Offered, SpellId } from './hall-types';
 
 // One thing that can be chosen: where it goes, what stands there, what it does; and all of that shortly, for the end.
@@ -40,10 +41,17 @@ export class HallLessons {
           flaming_sphere: 'The ball parts in two where it strikes.', force_shield: 'A second shield stands behind you.',
           fireball: 'Two lesser balls, at two crowds.' } },
     };
+  // The masteries that the hall has a way for, each of which takes away a limit.
+  static readonly masteries: Readonly<Partial<Record<MasteryName, { name: string; says: string }>>> = {
+    second: { name: 'Two in One Slot', says: 'Your area slot holds a second spell.' },
+    third: { name: 'A Third Charm', says: 'Each spell has room for three charms.' },
+    twice: { name: 'Held Twice', says: 'Your signature can be held twice.' },
+  };
   private static readonly slots: Readonly<Record<SlotName, string>> = { primary: 'Primary', area: 'Area', aura: 'Aura',
     reaction: 'Reaction', signature: 'Signature' };
   // What is offered, in words, each in the order it is taken by.
-  static told({ spells, charm, slots = [] }: Offered): Choice[] {
+  static told({ spells, charm, slots = [], masteries }: Offered): Choice[] {
+    if (masteries) { return masteries.map(m => ({ ...this.masteries[m]!, short: this.masteries[m]!.name })); }
     const of = charm && this.charms[charm];
     return of ? slots.map(({ slot, spell }) => {
       const at = this.slots[slot], name = spell ? this.all[spell].name : 'Yourself';

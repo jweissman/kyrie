@@ -1,3 +1,4 @@
+import { Masteries, type MasteryName } from '../rules/masteries';
 import { HallAnswers } from './hall-answers';
 import { HallBands } from './hall-bands';
 import { Charms, type Charmed } from '../rules/charms';
@@ -128,6 +129,7 @@ export class HallRun {
     if (this.got >= this.needs && fight.tick >= this.next) { this.rises(); }
     return this.receipts;
   }
+  private here(kind: FoeKind): number { return this.fight.foes.filter(f => f.kind === kind).length; }
   // Those who come in at a tick.
   private comes(at: Place): void {
     const { fight, tide } = this;
@@ -135,9 +137,8 @@ export class HallRun {
       const dire = tide.dire(fight.tick), { n: born, at: door } = tide.place(at, this.sees, HallCast.rat.round);
       this.enters(HallCast.foe(born, door, dire));
     }
-    const here = (kind: FoeKind): number => fight.foes.filter(f => f.kind === kind).length;
-    for (const { kind, about } of [...HallBands.come(fight.tick, here),
-      ...this.answers.come(fight.tick, this.level, here)]) {
+    const here = this.here.bind(this), { tick } = fight;
+    for (const { kind, about } of [...HallBands.come(tick, here), ...this.answers.come(tick, this.level, here)]) {
       const { n: born, at: door } = tide.place(at, this.sees, HallCast[kind].round, about);
       this.enters(HallCast.comes(kind, born, door));
     }
@@ -166,7 +167,7 @@ export class HallRun {
   // The signature goes off if it is full, and is then empty.
   private signs({ signs, ...hand }: Hand): Hand {
     if (!signs || this.signature.part(this.level) < 1) { return hand; }
-    this.signature.spends();
+    this.signature.spends(this.level);
     this.signed = this.fight.tick;
     return { ...hand, signs };
   }
@@ -228,6 +229,14 @@ export class HallRun {
     if (this.last) { this.ends(); }
     this.say({ kind: 'level', level: this.level, ...this.offers && { offers: this.offers } });
   }
+  // A limit is gone, and what there is room for now is to be chosen at once.
+  private masters(mastery: MasteryName): void {
+    this.self.masters(mastery);
+    this.signature.holds = Masteries.signatures(this.self.charms);
+    this.offers = this.chooses.then(mastery, this.level, this.self);
+    this.dressed();
+    this.say({ kind: 'masters', mastery, ...this.offers && { offers: this.offers } });
+  }
   // At the last level all who come yet come at once, from every side.
   private ends(): void {
     const { tide, fight: { player: { at } } } = this;
@@ -239,9 +248,11 @@ export class HallRun {
     }
   }
   private takes(which = -1): void {
-    const { spells, charm, slots } = this.offers!, spell = spells[which], to = slots?.[which];
+    const { spells, charm, slots, masteries } = this.offers!, spell = spells[which], to = slots?.[which];
+    const mastery = masteries?.[which];
+    if (mastery) { this.masters(mastery); return; }
     if (!spell && !(charm && to)) { return; }
-    if (spell) { this.self.learns(spell); } else { this.self.charmed(charm!, to!.slot); }
+    if (spell) { this.self.learns(spell); } else { this.self.charmed(charm!, to!); }
     this.dressed();
     this.offers = undefined;
     this.say(charm && to ? { kind: 'charmed', charm, ...to } : { kind: 'learns', spell: spell! });

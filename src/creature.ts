@@ -187,7 +187,7 @@ export class CreatureSchema {
       || new Set([...grants, ...learned]).size !== grants.length + learned.length) {
       throw new Error('Invalid creature abilities');
     }
-    if (!Shots.stand(creature.state.sockets, [...grants, ...learned])) { throw new Error('Invalid spell sockets'); }
+    if (!Shots.stand(creature.state.sockets, [...grants, ...learned], creature.state.charms)) { throw new Error('Invalid spell sockets'); }
     if (!Charms.valid(creature.state.charms)) { throw new Error('Invalid charms'); }
     if (!Array.isArray(creature.state.conditions) || creature.state.conditions.some(c =>
       (c.clock !== undefined && !['owner-turn', 'world-time', 'until-removed'].includes(c.clock))

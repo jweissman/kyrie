@@ -1,3 +1,4 @@
+import { Masteries, type MasteryName } from './masteries';
 import type { Family } from './spell-family';
 
 // A slot says when, and nothing else (DR-727): often, by itself; by a timer; all the while; when its condition is met;
@@ -19,8 +20,10 @@ export interface Cast { many: number; spread: number; on: readonly Step[]; path:
 export const charmNames = ['fork', 'echo', 'chain', 'return', 'linger', 'mirror', 'widen', 'delay'] as const;
 export type CharmName = typeof charmNames[number];
 type Change = (this: void, cast: Cast) => Cast;
-// What a creature has of them: one alone in a slot, and those grafted on each of its spells, which stay there.
-export interface Charmed { slots?: Partial<Record<SlotName, CharmName>>; grafts?: Record<string, CharmName[]> }
+// What a creature has of them: one alone in a slot, and those grafted on each of its spells, which stay there; and the
+// limits that it has outgrown (Masteries).
+export interface Charmed { slots?: Partial<Record<SlotName, CharmName>>; grafts?: Record<string, CharmName[]>;
+  masteries?: MasteryName[] }
 
 // What a charm does to a casting (DR-726, DR-727): one change of its parts for every family of spell, and here and
 // there one of its own for a family, which goes before it. So a new charm is good for every spell there is, and a new
@@ -85,8 +88,10 @@ export class Charms {
   }
   static is(name: string): name is CharmName { return (charmNames as readonly string[]).includes(name); }
   // Whether what a creature has of them can be.
-  static valid({ slots = {}, grafts = {} }: Charmed = {}): boolean {
-    return Object.entries(slots).every(([slot, c]) => (slotNames as readonly string[]).includes(slot) && this.is(c))
-      && Object.values(grafts).every(all => all.length <= this.places && all.every(c => this.is(c)));
+  static valid(of: Charmed = {}): boolean {
+    const { slots = {}, grafts = {} } = of, places = Masteries.grafts(of, this.places);
+    return Masteries.valid(of)
+      && Object.entries(slots).every(([slot, c]) => (slotNames as readonly string[]).includes(slot) && this.is(c))
+      && Object.values(grafts).every(all => all.length <= places && all.every(c => this.is(c)));
   }
 }

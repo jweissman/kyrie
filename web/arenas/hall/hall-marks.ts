@@ -12,8 +12,10 @@ export class HallMarks {
     return { key: 'staff', at, substance: 'radiance', shape: 'none', size: 1, reach: 7, bright: 0.42 };
   }
   // The light about their feet for as long as the signature is held, to be seen from the corner of an eye.
-  static held(at: Point): Effect {
-    return { key: 'held', at, substance: 'arcane', shape: 'none', size: 1, reach: 4.5, bright: 1.1 };
+  // twice: it is held twice over, which is further and brighter.
+  static held(at: Point, twice = false): Effect {
+    return { key: 'held', at, substance: 'arcane', shape: 'none', size: 1, reach: twice ? 6.5 : 4.5,
+      bright: twice ? 1.5 : 1.1 };
   }
   // How far through being hurt a rat is, from 0 to 1.
   static hurt(rat: Rat): number {
