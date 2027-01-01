@@ -1,5 +1,5 @@
 import { expect, test } from 'bun:test';
-import { SpellBook } from '../../src/looks/spell-book';
+import { SpellBook } from '../../src/canon/spell-book';
 import { SpellCast } from '../../web/effects/grammar/spell-cast';
 import { substances } from '../../web/effects/substances';
 

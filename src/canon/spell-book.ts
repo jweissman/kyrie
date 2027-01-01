@@ -1,13 +1,13 @@
 import type { Effect } from 'kyr-lang';
 import concordance from '../../data/sources/srd35/concordance.json';
 import srd from '../../data/sources/srd35/spells.json';
-import { Canon } from '../canon/canon';
-import { CanonRuntime } from '../canon/canon-runtime';
+import { Canon } from './canon';
+import { CanonRuntime } from './canon-runtime';
 import type { Ability } from '../rules/catalog-schema';
-import type { Parts } from './parts';
-import { type BookSpell, SpellFactsOf, type SpellFacts } from './spell-facts';
-import { spellHands } from './spell-hands';
-import { SpellParts } from './spell-parts';
+import type { Parts } from '../looks/parts';
+import { type BookSpell, SpellFactsOf, type SpellFacts } from '../looks/spell-facts';
+import { spellHands } from '../looks/spell-hands';
+import { SpellParts } from '../looks/spell-parts';
 
 // A spell as it is played: how well the rule told it, and why not better; and whether a hand has changed it since.
 export interface Played { key: string; name: string; level: number; school: string; how: 'well' | 'passably' | 'not';

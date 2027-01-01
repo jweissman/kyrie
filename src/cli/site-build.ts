@@ -8,7 +8,7 @@ import { Handbooks } from '../handbook/handbooks';
 import { HandbookPublisher } from '../handbook/publish';
 import { BuildStamp } from '../session/build-stamp';
 import { HeadsMade } from './heads-made';
-import { SpellBook } from '../looks/spell-book';
+import { SpellBook } from '../canon/spell-book';
 import { PackTelling } from '../presentation/pack-told';
 import { HallPack } from '../survival/hall-pack';
 import { ScriptText } from './script-text';

@@ -1,5 +1,5 @@
 import { shapeNames, substanceNames } from '../../../src/looks/parts';
-import type { Played } from '../../../src/looks/spell-book';
+import type { Played } from '../../../src/canon/spell-book';
 import { substanceLooks } from '../../effects/grammar/values';
 import { SpellScene } from './spell-scene';
 import { SpellStage } from './spell-stage';

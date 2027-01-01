@@ -99,7 +99,7 @@ describe('A bolt of a spell', () => {
     }
     expect(substances.dust!.light).toBeUndefined();
   });
-  it('lights whoever is near in its own colour, which the card is told of in one number', () => {
+  it('lights whoever is near in its own colour, which the card has room to be told of', () => {
     const light = new FireLight(), [lit] = light.at([13.5, 10], [bolt(3)], 0);
     expect(lit!.colour).toBe(substances.force!.light!.colour);
     expect([[0, 0, 0], [255, 255, 255], [0, 255, 0]].map(c => GlCard.packed(c as never))).toEqual([0, 262143, 4032]);
