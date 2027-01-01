@@ -81,6 +81,10 @@ describe('A bolt of a spell', () => {
     expect(lit!.colour).toBe(substances.force!.light!.colour);
     expect(Object.values(substances).filter(s => s.light).length).toBeLessThanOrEqual(lights);
   });
+  it('lights nobody where it is told to reach none, whoever stands at the very place', () => {
+    const [x, y] = bolt(3).at;
+    expect(new FireLight().at([x, y], [{ ...bolt(3), reach: 0 }], 0)).toEqual([]);
+  });
 });
 
 describe('What stands in the way of a light, or of an eye', () => {

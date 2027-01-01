@@ -65,7 +65,8 @@ export class FireLight {
     if (now?.fires === fires && now.seconds === seconds) { return now.all; }
     const all = fires.flatMap((of): Burns[] => {
       const { substance, key, at: [x, y] } = of, { light, grain } = substances[substance]!;
-      if (!light) { return []; }
+      // One told to reach nobody lights nobody: a distance divided by nothing had turned whoever stood there black.
+      if (!light || EffectPlan.reaches(of) <= 0) { return []; }
       const own = EffectPlan.own(`${key}/${substance}`), up = EffectPlan.up(seconds, grain.speed), { wavers } = light;
       const whole = wavers ? 1 + wavers * 0.45 * Noise.at(up * 0.4, own[0]) : 1;
       return [{ of, x, y, reach: EffectPlan.reaches(of), lean: wavers ? FireLight.lean(own, up) : [0, 0],
