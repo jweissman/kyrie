@@ -63,15 +63,15 @@ export class TwoMesh {
   private trunk(): void {
     const { m: { wide, hips, girth, deep, belly, neck: long, limb, wears }, hips: low, waist, ribs, neck, skull } = this.to;
     const d = deep / 2, ink = wears === 'coat' ? Coat.wear : Coat.hide, thick = Math.min(wide * 0.2, limb * 6.2) * (long > 9 ? 0.8 : 1);
-    this.hide.tube([
-      { at: [low[0], 0, low[2] - hips * 0.2], w: hips * 0.3, d: d * 0.62, on: [B.hips], ink },
-      { at: low, w: hips * 0.5, d: d * 0.86, on: [B.hips], ink },
+    // What is under a cloth is not made.
+    const seat: readonly Cut[] = wears ? [] : [{ at: [low[0], 0, low[2] - hips * 0.2], w: hips * 0.3, d: d * 0.62, on: [B.hips], ink }];
+    this.hide.tube([...seat, { at: low, w: hips * 0.5, d: d * 0.86, on: [B.hips], ink },
       { at: waist, w: girth * 0.47, d: d * 0.92, push: belly, on: [B.hips, B.chest, 0.5], ink },
       { at: ribs, w: (girth + wide) * 0.25, d, push: belly * 0.3, on: [B.chest], ink },
       { at: Space.between(ribs, neck, 0.66), w: wide * 0.47, d: d * 0.86, on: [B.chest], ink },
       { at: neck, w: wide * 0.3, d: d * 0.62, on: [B.chest], ink },
       { at: Space.between(neck, skull, 0.4), w: thick, d: thick, on: [B.chest, B.neck, 0.7] },
-      { at: skull, w: thick * 0.92, d: thick, on: [B.neck, B.head, 0.6] }], { sides: 8, under: 0.25, ends: [true, false] });
+      { at: skull, w: thick * 0.92, d: thick, on: [B.neck, B.head, 0.6] }], { sides: 8, under: 0.25, ends: [!wears, false] });
   }
   // Nothing but bones: a backbone, hoops of ribs with the dark between them, and a basin.
   private bones(): void {
@@ -97,11 +97,11 @@ export class TwoMesh {
     const { to: { m: { snout, jaw, head, bare } }, hide } = this, on = [B.head] as const, far = 0.44 + snout * 0.75;
     const cut = (along: number, over: number, w: number, d: number): Cut => ({ at: this.on(along, over), w: w * head, d: d * head, on });
     const thin = snout > 0.3 ? 0.17 + 0.06 * jaw : 0.3;
-    hide.tube([cut(-0.42, 0.3, 0.22, 0.2), cut(-0.22, 0.32, 0.39, 0.34), cut(0.1, 0.34, 0.43, 0.38), cut(0.27, 0.36, 0.39, 0.3),
+    hide.tube([cut(-0.36, 0.31, 0.28, 0.25), cut(0.1, 0.34, 0.43, 0.38), cut(0.27, 0.36, 0.39, 0.3),
       cut(far, 0.19, thin, thin * 0.68)], { sides: 8, start: 0.5, under: 0.3 });
     const low = 0.1 - jaw * 0.05, chin = far - 0.03 + jaw * 0.07;
     hide.tube([{ ...cut(0, low + 0.03, 0.3 + jaw * 0.06, 0.13), on: [B.jaw] }, { ...cut(chin, low - 0.03, thin * (0.8 + jaw * 0.35), 0.1 + jaw * 0.03), on: [B.jaw] }],
-      { sides: 6, under: 0.3 });
+      { sides: 6, under: 0.3, ends: [false, true] });
     for (const side of [-1, 1]) {
       // Half way from the brow to the end of the face, upon the skin, where they are seen from over it.
       const out = snout > 0.3 ? 0.24 : 0.17, part = snout > 0.3 ? 0.22 : 0.5, [c, w, d] = [[0.36, 0.19], [0.39, thin], [0.3, thin * 0.68]].map(([p, q]) => p! + (q! - p!) * part);
@@ -116,7 +116,7 @@ export class TwoMesh {
     if (!ear) { return; }
     for (const side of [-1, 1]) {
       const at = (along: number, over: number, out: number): V => this.on(along, over, side * out), up = ears === 'up';
-      this.hide.flap([at(0.12, 0.34, 0.36), at(0.06, up ? 0.5 : 0.52, 0.38), at(-0.14 - long * 0.3, 0.42 + long * (up ? 0.9 : 0.34), 0.38 + long * (up ? 0.35 : 0.9)),
+      this.hide.flap([at(0.12, 0.34, 0.36), at(0.02, up ? 0.5 : 0.48, 0.38), at(-0.14 - long * (up ? 0.3 : 0.55), up ? 0.42 + long * 0.9 : 0.22, 0.38 + long * (up ? 0.35 : 0.8)),
         at(-0.08, 0.26, 0.38)], [[B.head]], { thick: head * 0.05, dark: 0.9 });
     }
   }
@@ -132,11 +132,11 @@ export class TwoMesh {
     const t = bare ? 1.35 : limb * 3.1, ink = wears === 'coat' ? Coat.wear : Coat.hide, out = side ? 1 : -1;
     const knob = bare ? 1.35 : 1, [x, y, z] = hand, along = Space.unit(Space.from(bend, hand));
     hide.tube([{ at: [top[0], top[1] - out * t * 0.5, top[2] + t * 0.9], w: t * 0.9, on: [B.chest, first, 0.4], ink },
-      { at: Space.between(top, bend, 0.18), w: t * (bare ? 1 : 1.45), on: [first], ink }, { at: Space.between(top, bend, 0.6), w: t * (bare ? 0.9 : 1.2), on: [first], ink },
+      { at: Space.between(top, bend, 0.3), w: t * (bare ? 1 : 1.45), on: [first], ink },
       { at: bend, w: t * 0.9 * knob, on: [first, first + 1, 0.5] }, { at: Space.between(bend, hand, 0.35), w: t * (bare ? 0.85 : 1.1), on: [first + 1] },
       { at: hand, w: t * 0.72 * knob, on: [first + 1, first + 2, 0.5] }], { sides: bare ? 4 : 5, under: 0, ends: [true, false] });
     const palm = bare ? 2 : limb * 3.1;
-    hide.tube([{ at: hand, w: palm * 0.6, d: palm * 0.8, on: [first + 2] }, { at: [x + along[0] * palm * 2.2 + palm * 0.3, y, z + along[2] * palm * 2.2], w: palm * 0.6, d: palm * 1.05, on: [first + 2] }], { sides: 4, start: 0.5, under: 0 });
+    hide.tube([{ at: hand, w: palm * 0.6, d: palm * 0.8, on: [first + 2] }, { at: [x + along[0] * palm * 2.2 + palm * 0.3, y, z + along[2] * palm * 2.2], w: palm * 0.6, d: palm * 1.05, on: [first + 2] }], { sides: 4, start: 0.5, under: 0, ends: [false, true] });
   }
   private leg({ first, places: [top, knee, heel, end] }: Limb): void {
     const { to: { m: { limb, bare, hips }, toes }, hide } = this, t = bare ? 1.5 : limb * 3.6, knob = bare ? 1.4 : 1;
@@ -148,18 +148,18 @@ export class TwoMesh {
     const on = [first + 2] as const, [x, y] = end, far = toes ? 2.2 : 2.7, f = bare ? 1.9 : limb * 3.4;
     if (toes) { hide.tube([{ at: heel, w: t * 0.6, on }, { at: [x - f * 0.2, y, f * 0.8], w: t * 0.56, on }], { sides: 4, under: 0, ends: [false, false] }); }
     hide.tube([{ at: [x - f * (toes ? 0.6 : 1), y, f * 0.75], w: f * 0.6, d: f * 0.72, on }, 
-      { at: [x + f * far, y * 1.06, f * 0.34], w: f * 0.95, d: f * 0.34, on }], { sides: 4, start: 0.5, under: 0 });
+      { at: [x + f * far, y * 1.06, f * 0.34], w: f * 0.95, d: f * 0.34, on }], { sides: 4, start: 0.5, under: 0, ends: [!toes, true] });
   }
   private tail(): void {
     const { tail: places, m: { limb } } = this.to, on: readonly Cut['on'][] = [[B.hips], [B.tail, B.tail + 1, 0.5], [B.tail + 1, B.tail + 2, 0.5], [B.tail + 2]];
-    this.hide.tube(places.map((at, i) => ({ at, w: limb * [5, 3.3, 2, 0.5][i]!, on: on[i]! })), { sides: 4 });
+    this.hide.tube(places.map((at, i) => ({ at, w: limb * [5, 3.3, 2, 0.5][i]!, on: on[i]! })), { sides: limb < 1.5 ? 3 : 4 });
   }
   // A cloth about its hips.
   private cloth(): void {
-    const { hips: low, waist, m: { hips, girth, deep, leg, wears, belly } } = this.to, ink = Coat.wear, d = deep / 2;
+    const { hips: low, waist, m: { high, hips, girth, deep, leg, wears, belly } } = this.to, ink = Coat.wear, d = deep / 2;
     const top = Space.between(low, waist, 0.4), fall = leg * (wears === 'coat' ? 0.3 : 0.36);
     this.hide.tube([{ at: [low[0], 0, low[2] - fall], w: hips * 0.62, d: d * 1.1, on: [B.hips], ink, dark: 0.8 },
-      { at: low, w: hips * 0.57, d: d * 1.04, on: [B.hips], ink },
+      ...high > 90 ? [{ at: low, w: hips * 0.57, d: d * 1.04, on: [B.hips] as const, ink }] : [],
       { at: top, w: (hips * 0.3 + girth * 0.19) * 1.03, d: d * 0.92, push: belly * 0.4, on: [B.hips, B.chest, 0.8], ink, tilt: Math.PI / 2 }],
       { sides: 8, under: 0, ends: [false, false] });
   }
@@ -170,7 +170,7 @@ export class TwoMesh {
     if (holds) {
       const [x, y, z] = palm(arms[1]![2], 1), on = [B.arm + 5] as const, at = (far: number, up = 0): V => [x + far * high, y, z + up * high];
       if (holds === 'club') {
-        hide.tube([[-0.05, 0.016], [0.1, 0.018], [0.28, 0.034], [0.42, 0.045], [0.5, 0.032]].map(([far, w]) => ({ at: at(far!), w: w! * high, on, ink: Coat.wood })), { sides: 6, under: 0 });
+        hide.tube([[-0.05, 0.016], [0.1, 0.018], [0.36, 0.044], [0.5, 0.032]].map(([far, w]) => ({ at: at(far!), w: w! * high, on, ink: Coat.wood })), { sides: 5, under: 0 });
       } else if (holds === 'spear') {
         hide.tube([{ at: at(-0.5), w: high * 0.011, on, ink: Coat.wood }, { at: at(0.62), w: high * 0.011, on, ink: Coat.wood }], { sides: 4, under: 0 });
         hide.tube([{ at: at(0.62), w: high * 0.02, d: high * 0.008, on }, { at: at(0.67), w: high * 0.028, d: high * 0.008, on }, { at: at(0.79), w: high * 0.002, on }], { sides: 4, ink: Coat.iron, under: 0 });
@@ -181,7 +181,7 @@ export class TwoMesh {
     }
     if (shield) {
       const [x, y, z] = arms[0]![2], on = [B.arm + 1] as const, r = high * 0.13;
-      hide.tube([{ at: [x, y - 2.5, z + 3], w: r, on, ink: Coat.wood }, { at: [x, y - 5, z + 3], w: r * 0.94, on, ink: Coat.wood }, { at: [x, y - 7, z + 3], w: r * 0.25, on, ink: Coat.iron }], { sides: 8, under: 0 });
+      hide.tube([{ at: [x, y - 2.5, z + 3], w: r, on, ink: Coat.wood }, { at: [x, y - 5, z + 3], w: r * 0.94, on, ink: Coat.wood }, { at: [x, y - 7, z + 3], w: r * 0.25, on, ink: Coat.iron }], { sides: 6, under: 0 });
     }
   }
 }
