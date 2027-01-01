@@ -191,8 +191,11 @@ describe('the four storeys of the Salt Quay', () => {
   }, 60_000);
   it('sends word down the rope, and the boat is seen from the rail before she is come to from below', async () => {
     const j = await quay(), count = 'why the Lapwing still has no stroke';
-    await j.play('Ask Ebba why she looks', 'go up and look', 'To Playhouse Row', 'To the Concourse', 'To Lamp Hill',
-      'To the roof', 'Look out past', 'To Lamp Hill', 'To the Concourse', 'To Playhouse Row', 'Send Ebba word');
+    await j.play('Ask Ebba why she looks', 'go up and look', 'To Playhouse Row', 'Ask the page what goes down',
+      'To the Concourse', 'To Lamp Hill', 'To the roof', 'Look out past');
+    // Whoever has learned what the rope is for is led to it, and anybody else to the slab.
+    expect(j.screen().objectives.join()).toContain('Send word down the rope');
+    await j.play('To Lamp Hill', 'To the Concourse', 'To Playhouse Row', 'Send Ebba word');
     expect([is(j, 'sailTold'), is(j, 'sentByRope')]).toEqual([true, true]);
     await j.play('To the Salt Quay');
     expect([j.offers('Tell Ebba'), j.offers('Ask Ebba about the scrap of sacking')]).toEqual([false, true]);
