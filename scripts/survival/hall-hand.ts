@@ -48,8 +48,9 @@ export class HallHand {
     return { at: this.at, hand: this.signs(tick) };
   }
   // One of what is offered, and never a spell that it is told to leave, while there is another.
-  private takes({ spells, slots = [] }: Offered, by: number): number {
-    const all = spells.length ? spells : slots, some = all.filter(c => !this.leaves.some(l => l === c));
+  private takes({ spells, slots = [], masteries = [] }: Offered, by: number): number {
+    const all = spells.length ? spells : slots.length ? slots : masteries;
+    const some = all.filter(c => !this.leaves.some(l => l === c));
     const of = some.length ? some : all;
     return (all as readonly unknown[]).indexOf(of[Math.floor(by * of.length)]);
   }
