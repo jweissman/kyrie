@@ -1,0 +1,50 @@
+/* Every beast and people (OR-14320): a floor behind the page, with a sheet of all of them over it, or one of them and
+   what is made as it is. */
+.beasts-floor { position: absolute; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; cursor: grab; }
+.beasts-floor:active { cursor: grabbing; }
+.beasts-sheet { position: absolute; inset: 0 0 92px; overflow-y: auto; padding: 24px max(24px, env(safe-area-inset-left)) 24px;
+  box-sizing: border-box; outline: none; }
+.beasts-sheet p { margin: 0 96px 0 0; max-width: 560px; padding: 10px 14px; background: var(--surface); }
+.beasts-sheet h2 { width: max-content; margin: 24px 0 8px; padding: 6px 14px; font: 500 18px/1.3 var(--told); background: var(--surface); }
+.beasts-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 8px; }
+.arenas .beasts-cell { display: flex; flex-direction: column; justify-content: flex-end; height: 182px; padding: 0; }
+.beasts-cell span { display: flex; justify-content: space-between; width: 100%; box-sizing: border-box; padding: 7px 10px; background: var(--surface); line-height: 18px; }
+.beasts-cell b { font-weight: 400; font-variant-numeric: tabular-nums; }
+.beasts-sheet dl { max-width: 760px; margin: 0; padding: 10px 14px; background: var(--surface); }
+.beasts-sheet dt { margin-top: 8px; }
+.beasts-sheet dd { margin: 0; color: var(--dim); font-size: 14px; }
+.beasts-side { position: absolute; right: 0; top: 0; bottom: 0; width: 300px; box-sizing: border-box; overflow-y: auto; display: none;
+  padding: max(80px, calc(env(safe-area-inset-top) + 56px)) max(8px, env(safe-area-inset-right)) 12px 8px; background: var(--surface); }
+.beasts-side h1 { margin: 0; padding: 0 14px; font: 500 22px/1.3 var(--told); }
+.beasts-side p { margin: 4px 0 0; padding: 0 14px; color: var(--dim); }
+.beasts-side h2 { margin: 16px 0 4px; padding: 0 14px; font: 500 15px/1.3 var(--told); }
+.arenas .beasts-side button { display: block; width: 100%; min-height: 36px; padding: 6px 14px; }
+.beasts-side small { display: block; font: 400 13px/1.3 var(--told); }
+.beasts-foot { position: absolute; left: 50%; bottom: max(24px, env(safe-area-inset-bottom)); transform: translateX(-50%);
+  display: flex; align-items: center; background: var(--surface); }
+.beasts-foot button { white-space: nowrap; }
+.beasts-foot input { width: 160px; min-width: 0; min-height: 44px; margin: 0 14px; accent-color: var(--dim); }
+#beasts .arena-away { z-index: 1; }
+#beasts[data-one] .beasts-sheet { display: none; }
+#beasts[data-one] .beasts-side { display: block; }
+#beasts[data-one] .beasts-foot { left: calc(50% - 150px); }
+@media (max-width: 1100px) {
+  .beasts-foot { flex-wrap: wrap; max-width: calc(100% - 24px); width: max-content; }
+  #beasts[data-one] .beasts-foot { max-width: calc(100% - 324px); }
+}
+@media (max-width: 599px) {
+  /* It ends where what is at the foot begins: drawn on under that, some browsers leave as much of its top black. */
+  .beasts-floor { height: calc(100% - 88px - env(safe-area-inset-bottom)); }
+  #beasts[data-one] .beasts-floor { height: calc(100% - 328px - env(safe-area-inset-bottom)); }
+  .beasts-sheet { inset: 0 0 calc(88px + env(safe-area-inset-bottom)); padding: 12px; }
+  .beasts-sheet p { margin-right: 76px; }
+  .beasts-grid { grid-template-columns: repeat(3, 1fr); gap: 6px; }
+  .arenas .beasts-cell { height: 142px; }
+  .beasts-cell span { padding: 7px 6px; font-size: 13px; }
+  .beasts-foot, #beasts[data-one] .beasts-foot { left: 0; right: 0; bottom: 0; width: auto; max-width: none; transform: none;
+    padding-bottom: env(safe-area-inset-bottom); }
+  .beasts-foot button { padding: 0 10px; }
+  .beasts-foot input { flex: 1 0 80px; margin: 0 10px; }
+  .beasts-side { left: 0; width: auto; top: auto; bottom: calc(88px + env(safe-area-inset-bottom)); height: 240px; padding: 8px 0; }
+  .beasts-side h1 { font-size: 18px; }
+}

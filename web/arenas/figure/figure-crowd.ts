@@ -194,6 +194,13 @@ export class FigureCrowd {
     gl.frontFace(gl.CCW);
     gl.bindVertexArray(null);
   }
+  // Gives back what of the card's it has, but for the program, which another crowd may be drawn by.
+  free(): void {
+    const { gl } = this;
+    gl.deleteVertexArray(this.given.vao);
+    gl.deleteBuffer(this.people);
+    for (const table of [this.poses, this.looks]) { gl.deleteTexture(table); }
+  }
   // wires: with the edges of every face over it; black: their outline alone.
   draw(sight: Sight, people: readonly Somebody[], { wires = false, black = false } = {}): void {
     const { gl } = this;

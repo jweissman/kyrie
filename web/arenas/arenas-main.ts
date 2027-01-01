@@ -28,11 +28,13 @@ class ArenasMain {
   // What is played on a page of its own: a run in the practice hall (OR-14057). It leads back to the arena it was left
   // from, by its kind (HallMain.leave).
   private static rats(this: void, from = ''): void { location.href = `hall/index.html?from=${from}`; }
+  // And every beast and people there is, to be turned about one by one (OR-14320).
+  private static beasts(this: void, from = ''): void { location.href = `beasts/index.html?from=${from}`; }
   static start(): void {
     const { kyrieArenas = [], kyrieRules } = window as { kyrieArenas?: Arena[]; kyrieRules?: Rules };
     ArenasMain.page = new ArenaPage(document.getElementById('arenas')!, kyrieArenas, { leave: ArenasMain.leave, rules: kyrieRules,
       painters: ArenasMain.painters(), acted: ArenasMain.does, first: location.hash.slice(1),
-      places: [{ name: 'Rats in the hall', goes: ArenasMain.rats }] });
+      places: [{ name: 'Rats in the hall', goes: ArenasMain.rats }, { name: 'Beasts and peoples', goes: ArenasMain.beasts }] });
     window.focus();
   }
 }

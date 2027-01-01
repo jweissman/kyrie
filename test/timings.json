@@ -3242,6 +3242,7 @@
     "test/hall-hand.test.ts": 900,
     "test/hall-browser.test.ts": 340,
     "test/hall-pack.test.ts": 2400,
+    "test/beasts-browser.test.ts": 340,
     "test/pack-browser.test.ts": 340,
     "test/hall-run.test.ts": 4200,
     "test/hall-replay.test.ts": 900,
@@ -3271,7 +3272,7 @@
     "test/shots.test.ts": 1500,
     "test/shields-wear.test.ts": 3500,
     "test/hall-things.test.ts": 1700,
-    "test/beasts.test.ts": 1900,
+    "test/beasts.test.ts": 2400,
     "test/city-ward.test.ts": 1700,
     "test/places.test.ts": 2900
   }
