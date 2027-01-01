@@ -1486,6 +1486,10 @@ Feature: Dungeons and sites
       figure's and the rat's are (web/arenas/figure). Acceptance: of the books' creatures, eight in ten are made with no line of their own, and a
       page turns any of them about; thirty are told apart by their outline alone; the hall's rat, kobold and ogre are of them, and a
       hundred cost what a hundred rats do
+    Made so far: web/arenas/beasts. Bodies on four legs and on two (beasts.json), and people, who are the figure in the round by their
+      people's measures, hair and arms (peoples.json); which of them a creature is made as is read from its name, type, size and blows
+      (rule.ts, kin.json), and it is drawn well only if it has what it is known by (test/beasts.test.ts). Of the books' 445, 114 well
+      and 72 passably; of the game's own 142, 35 and 34
     Status: open (1 Jan)
     When: M22-beta, Game
 

@@ -1,12 +1,14 @@
 import { Beasts } from './beasts';
 import type { Beast, Bodies, Two } from './kinds';
 import told from './kin.json';
+import { Peoples, type Arms } from './peoples';
 
 // A creature as the books tell it: as little as says what it is made like.
 export interface Creature { name: string; type: string; attacks: readonly string[] }
 // How it was made. well: with all that it is known by; passably: as what is nearest to it, and told for it; not: its
 // kind of body is not drawn yet, or it would be told as another beast. lacks: what it is known by that is not drawn.
-export interface Ruled { body: Bodies; as: string; how: 'well' | 'passably' | 'not'; beast?: Beast;
+// Of a person, as is their people, and arms what they hold (Peoples).
+export interface Ruled { body: Bodies; as: string; how: 'well' | 'passably' | 'not'; beast?: Beast; arms?: Arms;
   lacks: readonly string[] }
 type V = readonly [number, number, number];
 interface Line { as: string; size?: string; names: readonly string[] }
@@ -50,11 +52,16 @@ export class BeastRule {
     const as = named?.as ?? this.typed(creature), known = this.marked(words);
     const wants = known.filter(({ state }) => state !== 'drawn'), lacks = wants.map(({ part }) => part);
     const own = (Beasts.all as Readonly<Record<string, Beast>>)[as];
+    const undrawn = wants.some(({ state }) => state === 'must'), all = !!named && !named.near && known.length > 0;
+    if (Peoples.names.includes(as)) {
+      const how = undrawn ? 'not' : all && !wants.length ? 'well' : 'passably';
+      return { body: 'person', as, how, lacks, arms: this.holds(creature, { ...told.tools, ...told.arms }) };
+    }
     if (!own) { return { body: as as Bodies, as, how: 'not', lacks }; }
     const beast = this.dyed(this.armed(this.sized(own, as, creature.type), creature), words);
     const bones = words.includes('skeleton') && as !== 'skeleton', four = beast.kind === 'four';
-    const well = !!named && !named.near && known.length > 0 && !wants.length && !(bones && four);
-    const how = wants.some(({ state }) => state === 'must') ? 'not' : well ? 'well' : 'passably';
+    const well = all && !wants.length && !(bones && four);
+    const how = undrawn ? 'not' : well ? 'well' : 'passably';
     return { body: beast.kind, as, how, lacks, beast: bones ? this.bones(beast) : beast };
   }
   // What a dead thing was, which is how it is made.
@@ -79,10 +86,14 @@ export class BeastRule {
       [name, typeof n === 'number' && !this.parts.includes(name) ? n * by : n]);
     return { ...Object.fromEntries(all) as unknown as Beast, limb: beast.limb * thick };
   }
-  private static armed(beast: Beast, { attacks }: Creature): Beast {
-    if (beast.kind !== 'two') { return beast; }
+  // What it strikes with: the first of these that one of its blows is named for.
+  private static holds({ attacks }: Creature, arms: Readonly<Record<string, readonly string[]>>): Arms | undefined {
     const does = attacks.flatMap(a => this.words(a));
-    const holds = Object.entries(told.arms).find(([, all]) => all.some(w => does.includes(w)))?.[0] as Two['holds'];
+    return Object.entries(arms).find(([, all]) => all.some(w => does.includes(w)))?.[0] as Arms | undefined;
+  }
+  private static armed(beast: Beast, creature: Creature): Beast {
+    if (beast.kind !== 'two') { return beast; }
+    const holds = this.holds(creature, told.arms) as Two['holds'];
     return { ...beast, holds, blow: holds === 'spear' ? 'thrust' : holds ? 'swing' : 'claw' };
   }
   // Dyed as a hide is, which is nearer to grey than the word for it.

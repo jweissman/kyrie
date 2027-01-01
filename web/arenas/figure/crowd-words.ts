@@ -51,23 +51,25 @@ void main() {
   vec3 p = turn * (vec4(whole, 1) * to) / 100., on = turn * (vec4(centre, 1) * to) / 100.;
   turned = turn * (vec4(way, 0) * to);
   colour = texelFetch(looks, ivec2(int(hung.w), int(pose.w)), 0).rgb * light * (1. - black);
-  float high = p.z + place.z, deep;
+  // Whether it is a beast; and how large it is, along the floor and from that to its crown.
+  vec3 own = texelFetch(looks, ivec2(${Looks.beast}, int(pose.w)), 0).rgb * vec3(1, 255. / 64., 255. / 64.);
+  vec2 size = own.yz;
+  float high = p.z * size.y + place.z, deep;
   vec2 page;
   if (fall.z > 0.) {
-    page = place.xy + p.xy + fall.xy * max(0., high);
+    page = place.xy + p.xy * size.x + fall.xy * max(0., high);
     deep = fall.z;
+  } else if (own.x > .5) {
+    // A beast is long as well as tall, and is seen from one way throughout, or its legs would stand out from under it.
+    page = place.xy + vec2(p.x, p.y * .8 - high);
+    deep = .8 - 1.6 * clamp((place.y + p.y + high * .8 - rows.x) / rows.y, 0., 1.);
   } else {
     vec3 off = p - on;
-    // A beast is long as well as tall, and is seen from one way throughout, or its legs would stand out from under it.
-    if (texelFetch(looks, ivec2(${Looks.beast}, int(pose.w)), 0).r > .5) {
-      page = place.xy + vec2(p.x, p.y * .8 - high);
-      deep = .8 - 1.6 * clamp((place.y + p.y + high * .8 - rows.x) / rows.y, 0., 1.);
-    } else {
-    page = place.xy + vec2(p.x, on.y * flatter(on.z) - (on.z + place.z) * 1.15 + off.y * .6562 - off.z * .7546);
+    page = place.xy + size * vec2(p.x, on.y * flatter(on.z) - on.z * 1.15 + off.y * .6562 - off.z * .7546);
+    page.y -= place.z * 1.15;
     // A skirt counts as a little nearer than it is, so that no knee shows through it.
     float skirt = hung.x >= ${Bone.skirt}. && hung.x < ${Bone.cloak}. ? .05 : 0.;
-    deep = .8 - 1.6 * clamp((place.y + p.y + skirt + high * .06 - rows.x) / rows.y, 0., 1.);
-    }
+    deep = .8 - 1.6 * clamp((place.y + (p.y + skirt) * size.x + high * .06 - rows.x) / rows.y, 0., 1.);
   }
   vec2 put = (page - lens.xy) * lens.z / canvas * 2. - 1.;
   gl_Position = vec4(put.x, put.y * lens.w, deep, 1);

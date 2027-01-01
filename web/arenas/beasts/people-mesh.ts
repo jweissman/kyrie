@@ -1,0 +1,112 @@
+import { Bone } from '../figure/bones';
+import { Ink } from '../figure/inks';
+import type { Mesh } from '../figure/mesh';
+import { Space, type V } from '../figure/space';
+import type { Tailor } from '../figure/tailor';
+
+// Places about the head: so far to the right of its middle, before it, and up.
+type Row = readonly V[];
+
+// What the peoples have that the callings do not (Peoples), on the same body as everybody's: long hair, a beard, horns,
+// and the arms that soldiers carry.
+export class PeopleMesh {
+  private readonly hand: V;
+  constructor(private readonly by: Mesh, private readonly to: Tailor) {
+    const { hand, end } = to.j.arms[1], { short, long } = PeopleMesh;
+    this.hand = Space.between(hand, end, 0.55);
+    by.part('locks', () => { this.locks(); }, true);
+    by.part('beard', () => { this.beard(short); }, true);
+    by.part('great beard', () => { this.beard([...short.slice(0, 2), ...long]); }, true);
+    by.part('horns', () => { for (const side of [-1, 1]) { this.horn(side); } });
+    by.part('points', () => { for (const side of [-1, 1]) { this.point(side); } });
+    by.part('axe', () => { this.axe(); });
+    by.part('hammer', () => { this.hammer(); });
+    by.part('spear', () => { this.spear(); });
+  }
+  // The right half of each row of a beard, from the middle out.
+  private static readonly short: readonly Row[] = [
+    [[0, 11.1, -6.6], [3.4, 9.7, -6], [6.5, 6.4, -3], [7.9, 0.6, -0.6]],
+    [[0, 11.9, -9.8], [3.8, 10, -9.6], [6.8, 5.6, -7.6], [7.4, 0.8, -6]],
+    [[0, 9.6, -15.6], [2.6, 8.6, -14], [4.4, 5, -12], [4.8, 2, -10]]];
+  private static readonly long: readonly Row[] = [
+    [[0, 13, -16], [4.6, 11, -15.4], [6.8, 6.6, -13], [5.6, 3.4, -11]],
+    [[0, 11.6, -27], [2, 11, -25], [3.6, 9.4, -21], [4, 7, -16]]];
+  // How high each row of long hair is, how far out it lies, and how far it hangs on the chest and not on the head.
+  private static readonly falls = [[5.6, 1.06, 0], [-3, 1.1, 0], [-11, 1.02, 0.4], [-20, 1.14, 1]] as const;
+  private at(off: V, bones: readonly [number, number?, number?], dark = 1): number {
+    const { head, face } = this.to.j, on = Space.off(head, face, [0, 1, off[2] * 0.6]);
+    return this.by.corner({ at: Space.off(head, face, off), on, bones, ink: Ink.hair, dark });
+  }
+  private sheets(rows: readonly (readonly number[])[]): void {
+    for (let i = 1; i < rows.length; i++) { this.by.sheet(rows[i - 1]!, rows[i]!); }
+  }
+  private beard(rows: readonly Row[]): void {
+    this.sheets(rows.map((row, i) => [...row.slice(1).reverse().map(([x, y, z]): V => [-x, y, z]), ...row]
+      .map(off => this.at(off, [Bone.head], 1 - 0.06 * i))));
+  }
+  // From under the crown, behind the ears and over the nape, and down between the shoulders.
+  private locks(): void {
+    this.sheets(PeopleMesh.falls.map(([up, out, low], i) => Array.from({ length: 7 }, (_, n) => {
+      const t = (n / 6 - 0.5) * 3.1;
+      return this.at([Math.sin(t) * 9 * out, -Math.cos(t) * 10.6 * out - 0.6 - low * 2, up],
+        low ? [Bone.head, Bone.chest, low * 0.75] : [Bone.head], 1 - 0.05 * i);
+    })));
+  }
+  private horn(side: number): void {
+    const { by, to: { j: { head, face } } } = this;
+    by.apart();
+    this.to.limbs(([[3.6, 6, 11, 1.7], [5.6, 6.4, 16.5, 1.3], [7.4, 3, 21.5, 0.2]] as const).map(([x, y, z, w]) =>
+      by.hoop({ on: Space.off(head, face, [x * side, y, z]), r: [0, 1, 0], f: [1, 0, 0], w, d: w, bones: [Bone.head],
+        ink: Ink.white }, 4)));
+  }
+  // Of an ear: out from the side of the head, back and up.
+  private point(side: number): void {
+    const { by, to: { j: { head, face } } } = this, bones = [Bone.head] as const, ink = Ink.skin;
+    by.apart();
+    const on = Space.off(head, face, [9 * side, -1, 2]);
+    const [a, b, c, tip] = ([[7.4, 2, 1], [8, 0, 5.4], [7.4, -3, 2], [13, -5.5, 7.6]] as const).map(([x, y, z]) =>
+      by.corner({ at: Space.off(head, face, [x * side, y, z]), on, bones, ink })) as [number, number, number, number];
+    for (const [one, other] of [[a, b], [b, c], [c, a]] as const) { by.face(one, other, tip); }
+  }
+  private ring(up: number, [w, d]: readonly [number, number], ink: number): number[] {
+    return this.by.hoop({ on: Space.plus(this.hand, Space.up, up), r: [0, 1, 0], f: [1, 0, 0], w, d,
+      bones: [Bone.right], ink }, 4);
+  }
+  private shaft(low: number, high: number): void {
+    const rings = [this.ring(low, [1.2, 1.2], Ink.wood), this.ring(high, [1.2, 1.2], Ink.wood)];
+    this.to.limbs(rings);
+    this.by.shut(rings[1]!);
+  }
+  // Its edge lies forward, as far as a hand is wide.
+  private axe(): void {
+    const { by, hand } = this, bones = [Bone.right] as const;
+    this.shaft(-12, 38);
+    for (const side of [-1, 1]) {
+      by.apart();
+      const [a, b, c, d] = ([[1, 36], [1, 29], [13, 22], [12.4, 40]] as const).map(([ahead, up], i) =>
+        by.corner({ at: Space.plus(hand, [ahead, i < 2 ? side * 1.3 : side * 0.1, up], 1), bones, ink: Ink.steel,
+          on: Space.plus(hand, [6, -side * 6, up], 1) })) as [number, number, number, number];
+      by.face(a, b, c);
+      by.face(a, c, d);
+    }
+  }
+  private hammer(): void {
+    this.shaft(-10, 32);
+    const { by, hand } = this;
+    by.apart();
+    const all = [-7, 8].map(ahead => by.hoop({ on: Space.plus(hand, [ahead, 0, 32], 1), r: [0, 1, 0], f: [0, 0, 1],
+      w: 3.8, d: 4.4, bones: [Bone.right], ink: Ink.steel }, 4, 0.5));
+    this.to.limbs(all);
+    for (const end of all) {
+      for (const n of end) { by.about(n, Space.plus(hand, [0, 0, 32], 1)); }
+      by.shut(end);
+    }
+  }
+  private spear(): void {
+    this.shaft(-58, 62);
+    const { by, hand } = this, foot = this.ring(60, [1.6, 1], Ink.steel), wide = this.ring(68, [3.4, 1], Ink.steel);
+    this.to.limbs([foot, wide]);
+    by.shut(wide, by.corner({ at: Space.plus(hand, Space.up, 82), on: Space.plus(hand, Space.up, 72),
+      bones: [Bone.right], ink: Ink.steel }));
+  }
+}

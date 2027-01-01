@@ -28,4 +28,4 @@ export interface Two extends Measures { kind: 'two'; wide: number; hips: number;
   blow: Blow; colours: Colours }
 export type Beast = Four | Two;
 // Every kind of body, drawn or not.
-export type Bodies = Beast['kind'] | 'bird' | 'bat' | 'serpent' | 'swimmer' | 'insect' | 'spider' | 'armed' | 'shapeless' | 'dragon' | 'swarm';
+export type Bodies = Beast['kind'] | 'person' | 'bird' | 'bat' | 'serpent' | 'swimmer' | 'insect' | 'spider' | 'armed' | 'shapeless' | 'dragon' | 'swarm';

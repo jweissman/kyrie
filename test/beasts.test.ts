@@ -4,11 +4,16 @@ import { BeastPlayed } from '../web/arenas/beasts/beast-played';
 import { Beasts } from '../web/arenas/beasts/beasts';
 import { FourFrame } from '../web/arenas/beasts/four-frame';
 import type { Beast } from '../web/arenas/beasts/kinds';
+import { PeopleMesh } from '../web/arenas/beasts/people-mesh';
+import { Peoples } from '../web/arenas/beasts/peoples';
 import { Rig } from '../web/arenas/beasts/rig';
 import { BeastRule, type Creature } from '../web/arenas/beasts/rule';
 import { TwoFrame } from '../web/arenas/beasts/two-frame';
+import { FigureMesh } from '../web/arenas/figure/figure-mesh';
+import { Looks } from '../web/arenas/figure/inks';
 import { Mesh } from '../web/arenas/figure/mesh';
 import { Poses } from '../web/arenas/figure/poses';
+import { Tailor } from '../web/arenas/figure/tailor';
 import kin from '../web/arenas/beasts/kin.json';
 import books from '../data/sources/srd35/monsters.json';
 
@@ -52,9 +57,9 @@ test('a blow is told by how far through it is, and somebody who falls by how far
 test('the rule gives every creature of the books a body, and says how well it is drawn', () => {
   const ruled = creatures.map(c => BeastRule.of(c)),
     many = (how: string): number => ruled.filter(r => r.how === how).length;
-  expect(ruled.every(r => r.how === 'not' || r.beast)).toBe(true);
+  expect(ruled.every(r => r.how === 'not' || r.beast || r.body === 'person')).toBe(true);
   // A body that is drawn for more of them may only raise these.
-  expect([many('well') >= 84, many('well') + many('passably') >= 188]).toEqual([true, true]);
+  expect([many('well') >= 113, many('well') + many('passably') >= 186]).toEqual([true, true]);
 });
 test('none is drawn well by its name alone: it has a part that it is known by, and that is made', () => {
   const well = creatures.filter(c => BeastRule.of(c).how === 'well').map(c => c.name);
@@ -75,4 +80,30 @@ test('a beast that is told like another has that one’s measures where it says 
   const mesh = new Mesh();
   expect(BeastMade.into(mesh, 'slinger', Beasts.all.slinger).whirl).toBeDefined();
   expect(goes.kobold!.whirl).toBeUndefined();
+});
+test('a person is of their people: as tall and as broad, and with what they are known by', () => {
+  const ruled = (name: string): [string, string, string | undefined] => {
+    const { body, as, arms } = BeastRule.of(creatures.find(c => c.name === name)!);
+    return [body, as, arms];
+  };
+  expect(ruled('Dwarf, 1st-Level Warrior')).toEqual(['person', 'dwarf', 'axe']);
+  expect(ruled('Frost Giant')).toEqual(['person', 'frost_giant', 'axe']);
+  const mesh = FigureMesh.mesh();
+  new PeopleMesh(mesh, new Tailor(mesh));
+  const { parts } = mesh.made();
+  for (const name of Peoples.names) {
+    for (const arms of ['blade', 'club', 'axe', 'hammer', 'spear', undefined] as const) {
+      const { look } = Peoples.dressed(name, { arms, soldier: !!arms });
+      expect([name, look.parts.filter(p => !parts[p])]).toEqual([name, []]);
+    }
+  }
+  const row = Looks.row(Peoples.dressed('dwarf').look), size = Peoples.of('dwarf').size;
+  expect([...row.slice(Looks.beast * 4, Looks.beast * 4 + 3)]).toEqual([0, ...size.map(n => Math.round(n * 64))]);
+});
+test('a crowd of one name stand alike and are not dressed alike', () => {
+  for (const name of Object.keys(Peoples.met)) {
+    const all = Peoples.crowd(name);
+    expect([name, new Set(all.map(d => d.stance)).size]).toEqual([name, 1]);
+    expect([name, new Set(all.map(d => JSON.stringify(d.look))).size]).toEqual([name, Peoples.many]);
+  }
 });

@@ -3,17 +3,21 @@ import type { Stood } from '../arena-painter';
 import { BeastMade } from '../beasts/beast-made';
 import { BeastPlayed } from '../beasts/beast-played';
 import { Beasts } from '../beasts/beasts';
+import { PeopleMesh } from '../beasts/people-mesh';
+import { Peoples } from '../beasts/peoples';
 import { Callings } from './callings';
 import { FigureCrowd, type Sight, type Somebody } from './figure-crowd';
 import { FigureMesh } from './figure-mesh';
 import { Looks, type Look } from './inks';
 import { PersonPlayed, type Played } from './played';
 import type { Mesh } from './mesh';
+import { Tailor } from './tailor';
 import { Poses } from './poses';
 import { RatMesh } from './rat-mesh';
 import { RatPoses } from './rat-poses';
 
-interface Worn { n: number; look: Look; played: Played }
+// looks: how each of those of this name is clad, one or many; n: the place of the first of them among all looks.
+interface Worn { n: number; looks: readonly Look[]; played: Played }
 
 // Everybody who is played, drawn by the card in the round wherever a painter has a sheet for them (Crowd): how they go
 // is told by plain values (Body), and is here made the moments of a movement, and the clothes of a calling.
@@ -40,7 +44,7 @@ export class FigurePlayed implements Crowd {
     await this.wears(first!, wait);
     do { await wait(); } while (!FigureCrowd.made(gl, program));
     if (gl.isContextLost()) { return; }
-    const crowd = new FigureCrowd(gl, { mesh: made, program }, this.poses, all.map(([, { look }]) => look));
+    const crowd = new FigureCrowd(gl, { mesh: made, program }, this.poses, all.flatMap(([, { looks }]) => looks));
     await wait();
     // A card does the last of its making at the first use, and so they are all drawn once where nobody sees them.
     onto(() => { crowd.draw(FigurePlayed.sight(1, [8, 8], 0), all.map(([, { n }]): Somebody =>
@@ -59,18 +63,33 @@ export class FigurePlayed implements Crowd {
   private all(mesh: Mesh): (readonly [string, Worn])[] {
     const { poses } = this, people = Object.entries(Callings.drawn).map(([calling, { wears }]) => {
       const { look, stance } = Callings.dressed(calling, wears);
-      return [calling, { look, played: new PersonPlayed(poses, stance) }] as const;
+      return [calling, { looks: [look], played: new PersonPlayed(poses, stance) }] as const;
     });
     const all: Record<string, Omit<Worn, 'n'>> = { ...Object.fromEntries(people),
-      rat: { look: FigurePlayed.rat, played: new RatPoses(poses) }, ...this.beasts(mesh) };
-    return (this.wanted ?? Object.keys(all)).map((of, n) => [of, { n, ...all[of]! }] as const);
+      rat: { looks: [FigurePlayed.rat], played: new RatPoses(poses) }, ...this.beasts(mesh), ...this.met(mesh) };
+    let n = 0;
+    return (this.wanted ?? Object.keys(all)).map(of => {
+      const own = all[of]!, first = n;
+      n += own.looks.length;
+      return [of, { n: first, ...own }] as const;
+    });
   }
   // The beasts of the hall, each made in the same mesh as everybody else, and told of by its own name (Body.of).
   private static readonly foes = ['ogre', 'kobold', 'slinger', 'goblin', 'skeleton', 'wolf'] as const;
   private beasts(mesh: Mesh): Record<string, Omit<Worn, 'n'>> {
     return Object.fromEntries(FigurePlayed.foes.filter(name => this.wanted?.includes(name) ?? true).map(name => {
       const beast = Beasts.all[name], played = new BeastPlayed(this.poses, name, BeastMade.into(mesh, name, beast));
-      return [name, { look: BeastMade.look(name, beast.colours), played }];
+      return [name, { looks: [BeastMade.look(name, beast.colours)], played }];
+    }));
+  }
+  // The people who may be met there, on the body that everybody has; what they alone wear and hold is made only where
+  // one of them is wanted.
+  private met(mesh: Mesh): Record<string, Omit<Worn, 'n'>> {
+    const names = Object.keys(Peoples.met).filter(name => this.wanted?.includes(name) ?? true);
+    if (names.length) { new PeopleMesh(mesh, new Tailor(mesh)); }
+    return Object.fromEntries(names.map(name => {
+      const all = Peoples.crowd(name);
+      return [name, { looks: all.map(({ look }) => look), played: new PersonPlayed(this.poses, all[0]!.stance) }];
     }));
   }
   private static readonly rat: Look = { parts: RatMesh.parts, inks: { ...Looks.plain, hair: [92, 74, 62],
@@ -79,8 +98,9 @@ export class FigurePlayed implements Crowd {
   draw(all: readonly Cast[], [wide, tall]: readonly [number, number], seconds: number): void {
     const { unit } = all[0]!.one;
     const people = all.map(({ one: { body }, feet: [x, y] }): Somebody => {
-      const { n, played } = this.worn.get(body!.of)!;
-      return { at: [x / unit, y / unit], facing: body!.facing, pose: played.pose(body!, seconds), look: n };
+      const { n, looks, played } = this.worn.get(body!.of)!;
+      const look = n + (body!.who ?? 0) % looks.length;
+      return { at: [x / unit, y / unit], facing: body!.facing, pose: played.pose(body!, seconds), look };
     });
     this.crowd!.draw(FigurePlayed.sight(unit, [wide, tall], seconds), people);
   }

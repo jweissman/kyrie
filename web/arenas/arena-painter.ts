@@ -21,9 +21,10 @@ export interface Pose { key: string;
 // A body in the round, for a painter that can have it drawn so: who it is, by the name its clothes go by; which way it
 // faces; how many double steps it has gone, and at how much of its full pace; and how far through a blow, or through
 // being hurt by one (a rat alone as yet), or down. light: whether it holds one up in its free hand (LightHeld);
-// whirls: for how many seconds a sling has gone round over its head (BeastPlayed).
+// whirls: for how many seconds a sling has gone round over its head (BeastPlayed). who: which of those of one name it
+// is, by any number, where they are not all alike (Peoples.crowd).
 export interface Body { of: string; facing: number; gone: number; pace: number; swing?: number; hurt?: number;
-  lies?: number; light?: boolean; whirls?: number }
+  lies?: number; light?: boolean; whirls?: number; who?: number }
 // Something loose: where on its picture it is, and its shadow (cut, shade), and where in either of those the middle of
 // its foot is; how many of its points there are to a square; where it stands, and how high off the floor. body: the
 // same in the round, and how tall that is, for a painter that can have it so; mark: the same as an effect, for one that

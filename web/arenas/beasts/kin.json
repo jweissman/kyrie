@@ -1,5 +1,5 @@
 {
-  "about": "Which beast each creature is made as, by the words of its name. kin: one line to a body, and the names that are made as it; a name of more words is heard before one of fewer, and the last in a name before the first; ~: made so passably, until it has a line of its own. Bodies that are not drawn yet are named too, so that it is counted how many want each. marks: what each is known by, apart from its size and its colour. drawn: it is made; wanted: they pass without it; must: without it they are told as another beast. One is made well if all that it is known by is drawn. dyes: what a word says of a hide's colour. size: that which a body is given at, where it is not a person's; sizes: how tall a person of each would be. arms: what a blow is dealt with. types: the body of one whose name is not known, by the first line that fits its type and a blow of its.",
+  "about": "Which beast each creature is made as, by the words of its name. kin: one line to a body, and the names that are made as it; a name of more words is heard before one of fewer, and the last in a name before the first; ~: made so passably, until it has a line of its own. Bodies that are not drawn yet are named too, so that it is counted how many want each. marks: what each is known by, apart from its size and its colour. drawn: it is made; wanted: they pass without it; must: without it they are told as another beast. One is made well if all that it is known by is drawn. dyes: what a word says of a hide's colour. size: that which a body is given at, where it is not a person's; sizes: how tall a person of each would be. arms: what a blow is dealt with; tools: the same, told apart in the hand of a person. types: the body of one whose name is not known, by the first line that fits its type and a blow of its.",
   "sizes": {
     "Fine": 9, "Diminutive": 16, "Tiny": 30, "Small": 68, "Medium": 114, "Large": 176, "Huge": 262, "Gargantuan": 380,
     "Colossal": 540 },
@@ -10,6 +10,9 @@
       "greataxe", "waraxe", "pick"],
     "spear": ["spear", "longspear", "shortspear", "trident", "glaive", "halberd", "lance"],
     "sling": ["sling"] },
+  "tools": {
+    "axe": ["axe", "battleaxe", "greataxe", "waraxe", "handaxe"],
+    "hammer": ["warhammer", "hammer", "mace", "morningstar"] },
   "types": [
     { "type": "ooze", "as": "shapeless" }, { "type": "elemental", "as": "shapeless" },
     { "type": "dragon", "as": "dragon" }, { "type": "vermin", "as": "insect" }, { "type": "plant", "as": "armed" },
@@ -19,7 +22,7 @@
     { "type": "animal", "does": "claws", "as": "cat" }, { "type": "beast", "does": "claws", "as": "cat" },
     { "type": "animal", "as": "wolf" }, { "type": "beast", "as": "wolf" }, { "type": "giant", "as": "ogre" },
     { "type": "undead", "as": "dead" }, { "type": "construct", "as": "golem" }, { "does": "tail", "as": "lizardman" },
-    { "as": "man" }],
+    { "as": "human" }],
   "kin": [
     { "as": "wolf", "names": [
       "wolf", "worg", "dog", "hound", "hellhound", "warhound", "mastiff", "jackal", "fox~", "hyena~", "krenshar~",
@@ -57,29 +60,50 @@
       "turtle~", "tojanida~", "dragon turtle~", "mud skimmer~", "shore brooder~", "plate back~", "lantern neck~"] },
     { "as": "ape", "size": "Large", "names": [
       "ape", "baboon", "girallon~", "skum~", "sasquatch"] },
-    { "as": "man", "names": [
-      "human~", "dwarf~", "duergar~", "elf~", "drow~", "gnome~", "svirfneblin~", "halfling~", "aasimar~",
-      "tiefling~", "azer~", "derro~", "janni~", "doppelganger~", "human form~", "nymph~", "dryad~", "pixie~",
-      "nixie~", "sprite~", "satyr~", "medusa~", "grimlock~", "vampire~", "noble~", "angel~", "deva~", "solar~",
-      "archon~", "hound archon~", "trumpet archon~", "erinyes~", "succubus~", "ghaele~", "bralani~", "djinni~",
-      "efreeti~", "ifrit~", "lich~", "kolyarut~", "marut~", "titan~", "discerner~", "celestial~", "kyton~",
-      "mind destroyer~"] },
+    { "as": "human", "names": [
+      "human", "human form", "noble~", "janni~", "discerner~", "kyton~", "medusa~", "mind destroyer~"] },
+    { "as": "half_elf", "names": ["half elf"] },
+    { "as": "elf", "names": ["elf", "ghaele~", "bralani~"] },
+    { "as": "drow", "names": ["drow"] },
+    { "as": "dwarf", "names": ["dwarf"] },
+    { "as": "duergar", "names": ["duergar"] },
+    { "as": "azer", "names": ["azer"] },
+    { "as": "derro", "names": ["derro"] },
+    { "as": "gnome", "names": ["gnome"] },
+    { "as": "svirfneblin", "names": ["svirfneblin"] },
+    { "as": "halfling", "names": ["halfling"] },
+    { "as": "half_orc", "names": ["half orc"] },
+    { "as": "aasimar", "names": [
+      "aasimar", "angel~", "deva~", "solar~", "planetar~", "archon~", "trumpet archon~", "celestial~"] },
+    { "as": "tiefling", "names": ["tiefling", "erinyes~", "succubus~"] },
+    { "as": "satyr", "names": ["satyr~"] },
+    { "as": "nymph", "names": ["nymph", "nixie~", "sprite~", "pixie~"] },
+    { "as": "dryad", "names": ["dryad~"] },
+    { "as": "djinni", "names": ["djinni~"] },
+    { "as": "efreeti", "names": ["efreeti", "ifrit"] },
+    { "as": "pale", "names": ["vampire"] },
+    { "as": "blank", "names": ["doppelganger~"] },
+    { "as": "grimlock", "names": ["grimlock~"] },
+    { "as": "hill_giant", "names": ["hill giant", "giant form~", "behemoth~"] },
+    { "as": "stone_giant", "names": ["stone giant"] },
+    { "as": "frost_giant", "names": ["frost giant"] },
+    { "as": "fire_giant", "names": ["fire giant"] },
+    { "as": "cloud_giant", "names": ["cloud giant"] },
+    { "as": "storm_giant", "names": ["storm giant", "titan~"] },
     { "as": "goblin", "size": "Small", "names": [
       "goblin", "choker~"] },
     { "as": "orc", "names": [
       "orc", "hobgoblin", "bugbear", "bailiff~"] },
     { "as": "gnoll", "names": [
-      "gnoll", "hybrid form", "hybrid boar form~", "leonal", "rakshasa", "barbazu~", "wendigo~"] },
+      "gnoll", "hybrid form", "hybrid boar form~", "leonal", "rakshasa", "barbazu~", "wendigo~",
+      "hound archon"] },
     { "as": "kobold", "size": "Small", "names": [
       "kobold", "kobold zombie"] },
     { "as": "lizardman", "names": [
       "lizardfolk", "troglodyte", "sahuagin", "locathah", "locatah", "babau~", "hezrou~", "barbed devil~",
       "yuanti~", "xill~", "slaad~"] },
     { "as": "ogre", "size": "Large", "names": [
-      "ogre", "athach~", "ettin~", "ogre mage", "titan~"] },
-    { "as": "giant", "size": "Large", "names": [
-      "hill giant~", "stone giant~", "frost giant~", "fire giant~", "cloud giant~", "storm giant~", "giant form~",
-      "colossus~", "behemoth~"] },
+      "ogre", "athach~", "ettin~", "ogre mage"] },
     { "as": "troll", "size": "Large", "names": [
       "troll", "hag", "annis", "grendel", "ettercap~", "drider~", "nightwalker~"] },
     { "as": "minotaur", "size": "Large", "names": [
@@ -89,9 +113,9 @@
       "grig~", "osyluth~", "bone devil~"] },
     { "as": "golem", "size": "Large", "names": [
       "golem", "guardian~", "animated object~", "clockwork soldier~", "automaton", "shambling mound~", "treant~",
-      "zelekhut~", "retriever~", "colossus"] },
+      "zelekhut~", "retriever~", "colossus", "kolyarut~", "marut~"] },
     { "as": "skeleton", "names": [
-      "skeleton", "bodak~", "devourer~", "mohrg"] },
+      "skeleton", "bodak~", "devourer~", "mohrg", "lich~"] },
     { "as": "dead", "names": [
       "zombie", "ghoul", "ghast", "mummy", "wight", "revenant", "toll widow~"] },
     { "as": "bird", "names": [
@@ -125,6 +149,32 @@
       "swarm"] }
   ],
   "marks": [
+    { "part": "a person, in clothes", "state": "drawn", "names": [
+      "human", "human form", "aasimar", "nymph"] },
+    { "part": "a broad low body and a beard", "state": "drawn", "names": [
+      "dwarf", "duergar", "azer", "derro"] },
+    { "part": "a low body and a great nose", "state": "drawn", "names": [
+      "gnome", "svirfneblin"] },
+    { "part": "a low body and a round face", "state": "drawn", "names": [
+      "halfling"] },
+    { "part": "pointed ears and a narrow face", "state": "drawn", "names": [
+      "elf", "drow", "half elf"] },
+    { "part": "horns on a person", "state": "drawn", "names": [
+      "tiefling", "efreeti", "ifrit"] },
+    { "part": "a pale face and dark hair", "state": "drawn", "names": [
+      "vampire"] },
+    { "part": "a person's shape, twice as tall", "state": "drawn", "names": [
+      "hill giant", "stone giant", "frost giant", "fire giant", "cloud giant", "storm giant"] },
+    { "part": "a goat's legs", "state": "must", "names": [
+      "satyr"] },
+    { "part": "snakes for hair", "state": "must", "names": [
+      "medusa"] },
+    { "part": "arms about its mouth", "state": "must", "names": [
+      "mind destroyer"] },
+    { "part": "chains", "state": "wanted", "names": [
+      "kyton"] },
+    { "part": "no eyes", "state": "wanted", "names": [
+      "grimlock"] },
     { "part": "a long jaw, ears up and a brush of a tail", "state": "drawn", "names": [
       "wolf", "worg", "hound", "hellhound", "warhound", "mastiff", "dog", "shadow mastiff"] },
     { "part": "a hump at the shoulder and a broad head", "state": "drawn", "names": [
@@ -154,7 +204,7 @@
     { "part": "ears out to the sides and an underjaw", "state": "drawn", "names": [
       "goblin", "orc", "hobgoblin", "bugbear"] },
     { "part": "a hound's head on a man", "state": "drawn", "names": [
-      "gnoll", "hybrid form"] },
+      "gnoll", "hybrid form", "hound archon"] },
     { "part": "horns, a snout and a tail", "state": "drawn", "names": [
       "kobold", "kobold zombie"] },
     { "part": "a lizard's head and tail on a man", "state": "drawn", "names": [
