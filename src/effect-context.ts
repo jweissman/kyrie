@@ -55,6 +55,8 @@ export interface EffectContext {
   placed?: boolean;
   // Outside a fight (a hazard met, a shrine's touch, a thing used in the field): what lasts a fight does not begin.
   field?: boolean;
+  // Whether a shield is harmed by the blows it turns (Shields; Breaking.inFights).
+  wears?: true;
   // Runs a lapsing condition's effects (set by the battle, which knows how to resolve them).
   lapse?: (holder: Fighter, effects: Effect[], context: EffectContext) => void;
   // How the company would fare running now (set by the battle): sure, in the moment before a fight that came at it

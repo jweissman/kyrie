@@ -8,7 +8,7 @@ import type { CreatureStore, CreatureLease } from './creature-store'; import typ
 import { CombatProjection } from './combat-projection'; import { KindDefenses } from './kind-defenses';
 import { Content } from './content'; import { Muster, type Mustered } from './muster'; import { Expressions } from './rules/expressions';
 import { Effects, type EffectContext } from './effects'; import { Fighting } from './rules/fighting';
-import { Morale } from './rules/morale'; import { ShakingOff } from './rules/shaking-off';
+import { Breaking } from './rules/breaking'; import { Morale } from './rules/morale'; import { ShakingOff } from './rules/shaking-off';
 import { SparedUses } from './spared-uses'; import { Tactics } from './tactics'; import { Parley } from './parley'; import { BattleRoll } from './battle-roll';
 import { Quarry } from './quarry'; import { ReadyClock } from './ready-clock'; import { CompanyTactics } from './company-tactics';
 import type { CompanyFight } from './company-fight'; import type { ItemCatalog } from './item-catalog'; import type { ArenaAbility } from 'kyr-lang';
@@ -352,7 +352,7 @@ export class Battle {
   private context(actor?: Fighter): EffectContext {
     const context: EffectContext = { fighters: this.fighters, turn: this.turn, events: this.history,
       content: this.content, areas: this.areas, abilities: this.kit.ids, retreat: false, location: null,
-      expressions: this.expressions, hook: Battle.hook, lapse: Battle.lapse };
+      expressions: this.expressions, hook: Battle.hook, lapse: Battle.lapse, ...Breaking.inFights };
     if (actor) { context.actor = actor; }
     if (actor?.team === 'fighters') { context.sure = !!this.opening; context.tries = this.tries(actor); }
     if (this.terms.yields) { context.bout = true; }

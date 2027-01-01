@@ -1,6 +1,7 @@
 import type { ConditionInstance, ItemInstance } from './creature';
 import type { ItemCatalog } from './item-catalog';
 import { Materials } from './ports/materials';
+import { Breaking } from './rules/breaking';
 import { WeaponMagic } from './rules/weapon-magic';
 
 export interface LooseItem { item: ItemInstance; spells: ConditionInstance[] }
@@ -12,9 +13,9 @@ export class LooseItems {
   constructor(catalog: ItemCatalog, saved: LooseItem[] = []) {
     if (!Array.isArray(saved)) { throw new Error('Invalid loose items'); }
     for (const { item, spells } of saved) {
-      const limit = catalog.get(item.definition).charges ?? 0;
+      const kind = catalog.get(item.definition), limit = kind.charges ?? 0;
       if (typeof item.id !== 'string' || !item.id || item.equipped || this.has(item.id)
-        || (item.material && !Materials.known(item.material))
+        || !Breaking.sound(kind, item) || (item.material && !Materials.known(item.material))
         || (item.charges !== undefined && (!Number.isSafeInteger(item.charges)
           || item.charges < 1 || item.charges > limit))
         || !Array.isArray(spells) || (spells.length && !catalog.get(item.definition).weapon)
@@ -41,7 +42,7 @@ export class LooseItems {
   put(item: ItemInstance, spells: ConditionInstance[]) {
     const bare = { ...item };
     delete bare.equipped;
-    if (bare.material || bare.charges !== undefined || spells.length) {
+    if (bare.material || bare.charges !== undefined || bare.hits !== undefined || spells.length) {
       this.records.set(item.id, structuredClone({ item: bare, spells }));
     } else { this.records.delete(item.id); }
   }
@@ -59,8 +60,8 @@ export class LooseItems {
     for (const [id, definition] of kinds) {
       const kept = this.get(id);
       if (!kept) { continue; }
-      const { charges, ...item } = kept.item, kind = catalog.get(definition);
-      this.put({ ...item, definition, ...kind.charges && charges !== undefined
+      const { charges, hits, ...item } = kept.item, kind = catalog.get(definition);
+      this.put({ ...item, definition, ...Breaking.kept(kind, hits), ...kind.charges && charges !== undefined
         ? { charges: Math.min(charges, kind.charges) } : {} }, kind.weapon ? kept.spells : []);
     }
   }

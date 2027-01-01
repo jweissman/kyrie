@@ -28,6 +28,7 @@ import { Fighting, type Combatant } from './rules/fighting';
 import type { HookKey } from './rules/catalog-schema';
 import { Perks } from './rules/perks';
 import { PerkTriggers } from './rules/perk-triggers';
+import { Shields } from './shields';
 
 // A blow as an ability strikes it: with which of the body's weapons (the one in hand, unsaid), what it adds to the
 // roll, and whether the one struck is denied their Dexterity against it.
@@ -320,13 +321,12 @@ export class AbilityUse {
       ...roll.concealment?.missed ? { concealed: true,
         ...roll.concealment.rangedWard ? { deflected: true } : {} } : {} });
     if (!roll.success) {
+      Shields.struck(actor, target, { attacker, roll }, context);
       AbilityUse.hooks(target, 'onMissReceived', actor, context);
       AbilityUse.hooks(actor, 'onAttackResolved', target, context);
       return false;
     }
-    const rolled = expressions.number(attacker.weapon.damage, () => Effects.context(actor, context.castingLevel));
-    const melee = Effects.dice(attacker.modifiers.bonusMeleeDamage, context, actor);
-    const damage = Fighting.weaponDamage(attacker, rolled, roll.critical, melee), before = target.hp;
+    const damage = Shields.harm(actor, attacker, roll.critical, context), before = target.hp;
     Effects.damage(target, { amount: damage.amount, type: attacker.weapon.type, critical: damage.critical,
       tags: Fighting.tags(attacker.weapon),
       ...attacker.weapon.damageBonus !== undefined ? { least: true } : {},

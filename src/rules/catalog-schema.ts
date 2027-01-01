@@ -406,6 +406,8 @@ export interface ItemKind {
   description: string; value?: number; mass?: number; carries?: number; slot?: string; use?: string;
   casterLevel?: number; modifiers?: Modifiers;
   weapon?: WeaponStats; armor?: ArmorStats; hooks?: Hooks;
+  // How it breaks, where a blow can break it (Breaking): an indestructible thing says nothing.
+  breaks?: import('./breaking').Breaks;
   // What it burns, lit (a lantern burns lamp oil): an item kind whose use is the light it gives.
   fuel?: string;
   // Eaten, not used (bread and cheese carried from home): the company's meal, by belongings.kyr's eat_item (food).

@@ -12,6 +12,7 @@ import { Caches, ItemNames, parseAbility, type ArenaAbility, type Effect, type K
 import { EffectShadows } from './ports/effects';
 import { ModifierSet, type Modifiers } from './rules/modifiers';
 import type { WeaponProfile } from './rules/fighting';
+import { Breaking } from './rules/breaking';
 import type { Attribute, Creature, ItemInstance } from './creature';
 import { CreatureVariants } from './creature-variants';
 export type ItemDefinition = RuntimeItem;
@@ -27,6 +28,11 @@ export interface BodyStatistics {
   attackBonus?: number;
   defenses?: Defense[];
 }
+// A shield on the arm that a blow can break: what it has left, and had as it was taken up, and what its bearer's things
+// give them without it.
+export interface Bearing {
+  id: string; name: string; hardness: number; hits: number; had: number; without: Modifiers;
+}
 export interface Equipment {
   carried?: Modifiers;
   skills?: string[];
@@ -37,6 +43,8 @@ export interface Equipment {
   hide?: number;
   // How much harder to hit the shield on its arm makes it, for what a guard is worth behind one (Defend's barrier).
   shield?: number;
+  // That shield itself, where it can be broken (Shields).
+  bearing?: Bearing;
   // A person's own natural weapons, beside what they hold (a lizardfolk's bite: Ancestry.natural).
   bodied?: WeaponProfile[];
   // Resolved by the campaign's catalog; null explicitly means no species body.
@@ -411,16 +419,21 @@ export class CatalogContext {
         : natural?.strikes ? routine![0]! : this.body(CreatureVariants.weapon(creature, natural?.weapon) ?? 'fist', natural),
       armorAc: worn ? this.get(worn.definition).armor!.ac : natural?.armor ? this.get(natural.armor).armor!.ac
         + StatExpressions.armor(natural.armorBonus, { level: creature.base.level }) : 0,
-      ...this.wornType(worn?.definition), ...this.borne(equipped),
+      ...this.wornType(worn?.definition), ...this.borne(creature, equipped),
       ...CatalogContext.hide(creature.raceId, natural) ? { hide: CatalogContext.hide(creature.raceId, natural) } : {},
       ...this.bodied(creature.raceId),
       body: species ? this.bodyStats(species) : null,
       ...routine ? { routine } : {} };
   }
   // The shield on the arm, by how much harder to hit it makes whoever bears it.
-  private borne(equipped: readonly ItemInstance[]): { shield?: number } {
-    const shield = equipped.map(i => this.get(i.definition)).find(d => d.slot === 'shield')?.modifiers?.ac ?? 0;
-    return shield < 0 ? { shield: -shield } : {};
+  private borne(creature: Creature, equipped: readonly ItemInstance[]): Pick<Equipment, 'shield' | 'bearing'> {
+    const item = equipped.find(i => this.get(i.definition).slot === 'shield'), kind = item && this.get(item.definition);
+    const shield = kind?.modifiers?.ac ?? 0;
+    if (shield >= 0) { return {}; }
+    const hits = Breaking.left(kind!, item!), rest = creature.state.inventory!.filter(i => i !== item);
+    return { shield: -shield, ...hits ? { bearing: { id: item!.id, name: kind!.name, hits, had: hits,
+      hardness: kind!.breaks!.hardness, without: ModifierSet.sum(this.held({ ...creature,
+        state: { ...creature.state, inventory: rest } }, false)) } } : {} };
   }
   // The type of the armour worn (metal, leather, cloth), for a guard perk (data/rules/perks.mercy).
   private wornType(definition: string | undefined): { armor?: { type: string } } {
