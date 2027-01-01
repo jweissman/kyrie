@@ -6328,3 +6328,18 @@ that brought a spec of its own stood over it. A landing now lowers the ceiling t
 held already is held.
 
 Source: batch 81 and the batch after it (OR-14223), the lead. Adds to: DR-412.
+
+### DR-709 · In the hall, a card changes what one already has, and the special is filled by what one does · 2027-01-01 · active
+The owner, 1 January, after playing it: "this all needs to be way more exciting"; "some of the advancements don't seem to compose well with the
+abilities". The lead's calls, which can be taken back:
+
+- **A card changes everything it has sense for, at once,** and is seen in the attack that goes by itself. One more, goes on through, springs,
+  wider, quicker and heavier belong to a shot and not to a slot, and each spell reads them in its own way. They multiply, and the hall is
+  held by the number of its foes, never by duller cards.
+- **The special has a meter,** filled by felling and by gold and never by waiting alone; it is a ring at the mage's feet and nowhere else.
+- **The foes are nearly as quick as the mage,** and many. What is measured is how many fall in a minute and how long nobody is near, beside
+  how long a hand lasts.
+- **Every effect is on by itself** once it can be drawn, and gives way where frames fall behind. X turns them off.
+- **One key stops the run and shows its numbers,** each with what raised it, and the slots to put spells and charms in.
+
+[The ask](architecture/mission-22/beta/asks/2027-01-01-the-hall-played-on-friday.md). Adds to: DR-683, DR-703. Rows: OR-14292 to OR-14297.
