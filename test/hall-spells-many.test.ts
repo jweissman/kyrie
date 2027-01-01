@@ -21,7 +21,7 @@ const played = (spell: SpellId, { foes = crowd(file), ticks = 120, charms = [], 
   const fight = new HallFight(`many:${spell}`, ground, HallCast.you([5, 5]), { foes, slots: [] }), told: Receipt[] = [];
   fight.level = 12;
   fight.slots.holds([spell, ...also], { grafts: { [spell]: charms } });
-  for (let n = 0; n < ticks; n++) { told.push(...fight.on([5, 5], n ? {} : { sees: [14, 10] })); }
+  for (let n = 0; n < ticks; n++) { for (const r of fight.on([5, 5], n ? {} : { sees: [14, 10] })) { told.push(r); } }
   return { fight, told };
 };
 const some = <K extends Receipt['kind']>(told: readonly Receipt[], kind: K): Extract<Receipt, { kind: K }>[] =>
