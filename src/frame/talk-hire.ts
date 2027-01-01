@@ -18,8 +18,8 @@ import { TalkPages, type Ordered } from './talk-pages';
 export class TalkHire {
   static readonly brings = 'talk:brings';
   static readonly command = `focus:ask:${this.brings}`;
-  // The rules they raise it by (data/rules/bonds.kyr), told with who raised it: raises_share@giles,party.
-  private static readonly raises: readonly string[] = ['raises_share', 'raises_share_home'];
+  // The rule they raise it by (data/rules/bonds.kyr), told with who raised it: raises_share@giles,party.
+  private static readonly raises = 'raises_share';
   private static readonly taking: readonly string[] = ['recruit', 'offer_share'];
   // The rows that take them on: for a week, and on a share.
   static rows(all: Choice[], { subject }: Talk): Choice[] {
@@ -48,7 +48,7 @@ export class TalkHire {
   }
   private static raisedBy(who: string, id: string): boolean {
     const [rule, by] = id.split('@');
-    return this.raises.includes(rule!) && by?.split(',')[0] === who;
+    return rule === this.raises && by?.split(',')[0] === who;
   }
   // What that page tells, a line each.
   static told({ subject: { recruit } }: Talk): TalkLine[] {

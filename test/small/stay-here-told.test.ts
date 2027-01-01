@@ -128,20 +128,19 @@ describe('somebody hired for a week', () => {
     expect(Hire.offers(t, /Ask Giles Marsh to join/)).toBe(true);
   }, 60000);
   // Four days are seldom come to in a life read, and nothing the company had was given up for a yes (OR-14043, DR-657).
-  it('asks for a share of what has come in when the company is home with it', async () => {
+  it('asks for a share of what has come in, once they have had a night with the company', async () => {
     const t = await hired();
-    await t.play('Talk to Giles', Hire.join, 'Pick up the purse', 'Pick up the purse');
+    await t.play('Talk to Giles', Hire.join, 'Pick up the purse', 'Pick up the purse', 'Pick up the purse');
     expect(Hire.told(t)).not.toContain('equal share');
-    await t.play('Pick up the purse');
-    expect(Hire.told(t)).toContain("'13 coin of that would be an equal share,' says Giles Marsh.");
+    expect(await Hire.until(t, /an equal share, of what has come in since and of what we find/)).toBeLessThan(24);
     expect(Hire.coin(t)).toBe(81);
-    // What comes in before they are answered is reckoned with the rest, and said on the row.
+    // What comes in before they are answered changes nothing of what was asked.
     await t.play('Pick up the purse');
-    expect(Hire.page(t).rows[0]).toMatchObject({ label: 'Give Giles Marsh an equal share', note: '18 coin now, and 6 at parting' });
+    expect(Hire.page(t).rows[0]).toMatchObject({ label: 'Give Giles Marsh an equal share', note: '13 coin now, and 6 at parting' });
     await t.play('Give Giles Marsh an equal share');
-    expect([Hire.coin(t), t.world.related('onShare').length]).toEqual([72, 1]);
+    expect([Hire.coin(t), t.world.related('onShare').length]).toEqual([77, 1]);
     await t.play('Pick up the purse');
-    expect(Hire.coin(t)).toBe(77);
+    expect(Hire.coin(t)).toBe(82);
   }, 30000);
   it('may be offered a share at the first talk, which is said as the coin comes in, and is owed a week at parting', async () => {
     const t = await hired();
