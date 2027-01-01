@@ -12,7 +12,8 @@ export class ArenaWords {
   // The plain word for a kind whose own name is not one.
   private static readonly words: Readonly<Record<string, string>> = { pier: 'pillar', plain: 'room',
     greatfire: 'great fire', greatthrone: 'great throne', sunthrone: 'great throne',
-    greattree: 'great tree', greatbed: 'great bed', oldtree: 'old tree', iceform: 'ice', gem: 'crystal', fallen: 'fallen pillar' };
+    greattree: 'great tree', greatbed: 'great bed', oldtree: 'old tree', iceform: 'ice', gem: 'crystal',
+    fallen: 'fallen pillar' };
   // Those of which a hall has one, and which are called so.
   private static readonly sole: readonly string[] = ['greatthrone', 'sunthrone', 'greattree'];
   private static plain(kind: string): string { return this.words[kind] ?? kind.replace(/[-_]+/g, ' '); }
