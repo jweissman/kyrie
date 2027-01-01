@@ -1,6 +1,6 @@
-import { describe, expect, it, spyOn } from 'bun:test';
+import { describe, expect, it } from 'bun:test';
 import type { PlaySession } from '../../src/session/play-session';
-import { QuantityDescents, type Delver } from '../../scripts/quantity/descending';
+import type { Delver } from '../../scripts/quantity/descending';
 import { QuantityPlaces } from '../../scripts/quantity/places';
 import { QuantityWay } from '../../scripts/quantity/way';
 import { Tiny } from '../support/tiny';
@@ -37,22 +37,6 @@ describe('the outings\' way over ground they know', () => {
     expect([await walk('t__green'), t.where()]).toEqual([['travel:t__green'], 't__green']);
     const down = await walk('t__stair');
     expect([down.at(-1), down.length < 4, t.where()]).toEqual(['travel:t__stair', true, 't__stair']);
-  }, 30000);
-  // s6's haulage hall: the page's walk out went by one way, where a band stopped it, and the shortest way went back by
-  // the other; each time it came to the hall the page's walk was taken again, 2,792 acts on the fourth trip and no end.
-  it('takes the page\'s walk from a room once, and goes on from it way by way when it comes back', async () => {
-    const t = await Tiny.start(country, { horizon: ['inhabitants', 'probing', 'belongings'] }), pressed: string[] = [];
-    const d: Delver = { ids: () => [], here: () => t.where()!, standing: () => true, depth: () => 0,
-      act: async (_: PlaySession, id?: string) => {
-        pressed.push(id!);
-        if (pressed.length > 20) { throw new Error(`round and round: ${pressed.slice(0, 6).join(', ')}`); }
-        await t.perform(id!); return true;
-      } };
-    for (const way of ['go(t__lych,t__church)', 'go(t__steps,t__crypt)']) { await t.perform(way); }
-    const out = spyOn(QuantityDescents, 'out').mockImplementation(() => t.where() === 't__crypt' ? 'travel:t__green'
-      : undefined);
-    try { await QuantityWay.walk(t.session, 't__vault', d); } finally { out.mockRestore(); }
-    expect([pressed.filter(x => x === 'travel:t__green').length, t.where()]).toEqual([1, 't__vault']);
   }, 30000);
   it('counts the crypt under the church as below, and the church above', async () => {
     const t = await Tiny.start(country, { horizon: [] }), side = (at: string) => QuantityPlaces.side(t.campaign, at);

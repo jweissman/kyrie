@@ -673,6 +673,7 @@
     "test/holt-keep.test.ts": 6470,
     "test/homecoming.test.ts": 17361,
     "test/lit-foe-answers.test.ts": 5200,
+    "test/outings-round.test.ts": 1500,
     "test/ruins-answered.test.ts": 10449,
     "test/honest-catalog.test.ts": 1012,
     "test/honest-start.test.ts": 78724,

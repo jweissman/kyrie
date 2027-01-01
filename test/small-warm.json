@@ -1059,7 +1059,7 @@
     "test/small/order-kept-once.test.ts": 1,
     "test/small/origin-opening-first.test.ts": 5,
     "test/small/origins-referenced.test.ts": 318,
-    "test/small/outings-walk.test.ts": 229,
+    "test/small/outings-walk.test.ts": 144,
     "test/small/overcome-paid.test.ts": 2002,
     "test/small/owed-borne.test.ts": 165,
     "test/small/own-bed.test.ts": 416,
