@@ -1,5 +1,7 @@
 import type { ArenaLayer } from './arena-layer';
+import type { Rules } from './arena-play';
 import type { Arena } from './arena-types';
+import type { Act } from './arena-uses';
 import { ArenaPage } from './arena-page';
 
 // The arenas' own script, loaded with their page when the title's sword is pressed. The arenas themselves are drawn as
@@ -11,9 +13,12 @@ class ArenasMain {
   }
   // What is laid over an arena's picture, in this order (web/effects).
   private static layers(): ArenaLayer[] { return []; }
+  // What a pressed thing comes to. Here each way is only gone through; a life would be told of it first (OR-14184).
+  private static does(page: ArenaPage, act: Act): void { void page.comes(act.to); }
   static start(): void {
-    const { kyrieArenas = [] } = window as { kyrieArenas?: Arena[] };
-    new ArenaPage(document.getElementById('arenas')!, kyrieArenas, ArenasMain.leave, ArenasMain.layers());
+    const { kyrieArenas = [], kyrieRules } = window as { kyrieArenas?: Arena[]; kyrieRules?: Rules };
+    const page = new ArenaPage(document.getElementById('arenas')!, kyrieArenas, { leave: ArenasMain.leave, rules: kyrieRules,
+      layers: ArenasMain.layers(), acted: act => { ArenasMain.does(page, act); } });
     window.focus();
   }
 }

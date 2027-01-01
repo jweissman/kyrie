@@ -3,12 +3,12 @@ import type { ArenaView } from './arena-view';
 
 interface Finger { at: Point; id: number }
 // What the hands ask for: a point of the view looked at, under the mouse; one pressed; a way to walk, by the keys; and
-// that the picture has been moved by hand.
-interface Told { look(at: Point): void; press(at: Point): void; walk(to: Point): void; moved(): void }
+// that the picture has been moved by hand; a blow struck; and whatever is stood by put to its use.
+interface Told { look(at: Point): void; press(at: Point): void; walk(to: Point): void; moved(): void; strike(): void; use(): void }
 
 // How an arena is gone about by hand: dragged by the mouse or a finger; brought nearer or further by the wheel, by two
 // fingers on a trackpad or on the glass, by + and -, and by pressing twice, always about where the hand is; and whoever
-// is there is walked by the arrows, or by W, A, S and D.
+// is there is walked by the arrows, or by W, A, S and D, strikes by the space bar, and uses what is before them by E.
 export class ArenaHands {
   private readonly down: Finger[] = [];
   // Whether what is under the hand has been dragged, so that letting go is no press; and how it was last going, in
@@ -111,7 +111,8 @@ export class ArenaHands {
     this.view.lens.nearer(Math.exp(-Math.max(-0.7, Math.min(0.7, by))), this.at(e));
     this.view.wake();
   }
-  private headed(): void {
+  // The way the keys held down now ask for, told again to whoever walks there.
+  headed(): void {
     const ways = [...this.held].map(k => ArenaHands.ways[k]!);
     this.told.walk([Math.sign(ways.reduce((n, w) => n + w[0], 0)), Math.sign(ways.reduce((n, w) => n + w[1], 0))]);
   }
@@ -119,6 +120,8 @@ export class ArenaHands {
     const times = ArenaHands.keys[e.key], { box, lens } = this.view;
     if (e.altKey || e.ctrlKey || e.metaKey) { return; }
     if (e.code in ArenaHands.ways) { e.preventDefault(); this.held.add(e.code); this.headed(); return; }
+    if (e.code === 'Space' && !(e.target instanceof HTMLButtonElement)) { e.preventDefault(); this.told.strike(); return; }
+    if (e.code === 'KeyE') { if (!e.repeat) { this.told.use(); } return; }
     if (!times) { return; }
     e.preventDefault();
     lens.nearer(times, this.over ?? [box.clientWidth / 2, box.clientHeight / 2]);

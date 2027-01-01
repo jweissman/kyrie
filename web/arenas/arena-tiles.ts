@@ -34,6 +34,12 @@ export class ArenaTiles {
     await Promise.all(this.within(least!, [left, top, left + wide, top + tall]).map(async t => this.fetched(t)));
     this.took(performance.now(), Infinity);
   }
+  // The smallest size of an arena that may be come to next, asked for so that it is there when it is wanted.
+  static warm({ kind, box: [, , wide, tall], picture: { units: [least], tile } }: Arena): void {
+    for (let y = 0; y < tall * least! / tile; y++) {
+      for (let x = 0; x < wide * least! / tile; x++) { new Image().src = `made/${kind}/${least}/${x}-${y}.webp`; }
+    }
+  }
   // How many bytes of picture are held.
   get bytes(): number { return [...this.held.values()].reduce((n, { picture }) => n + ArenaTiles.bytes(picture), 0); }
   private static bytes({ width, height }: HTMLCanvasElement): number { return width * height * 4; }
