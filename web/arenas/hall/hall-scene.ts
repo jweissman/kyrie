@@ -96,9 +96,9 @@ export class HallScene {
       if (rat.kind !== 'rat' || at[0] < l - 1 || at[0] > r + 1 || at[1] < t - 1 || at[1] > b + 1) { continue; }
       const y = rat.dead === undefined ? Math.floor(rat.gone / whole * steps) % steps : steps;
       out.push({ key: `hall/rats/${unit}`, picture, cut: [x * one, y * one, one, one], shade: [0, 0, 1, 1],
-        foot: [one / 2, one / 2], unit, at, up: 0, wide: 0.5, body: { of: 'rat', facing: rat.facing,
+        foot: [one / 2, one / 2], unit: unit / rat.large * (rat.crouches ? 1.15 : 1), at, up: 0, wide: 0.5 * rat.large, body: { of: 'rat', facing: rat.facing,
           gone: rat.gone, pace: HallRats.runs(rat) ? 1 : 0, lies: HallRats.down(rat),
-          ...!still && { hurt: HallMarks.hurt(rat) }, tall: 0.25 } });
+          ...!still && { hurt: rat.crouches ? 0.5 : HallMarks.hurt(rat) }, tall: 0.25 * rat.large } });
       if (rat.held && rat.dead === undefined) { out.push(this.holds(at)); }
     }
     return out;

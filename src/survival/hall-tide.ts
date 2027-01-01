@@ -8,11 +8,14 @@ import type { Body, FoeKind, Ground, Hall, Place } from './hall-types';
 export class HallTide {
   // How many there are at first; how many more come in the first ten seconds, and in each ten after, than in those
   // before; and the most there are at once.
-  private static readonly first = 14;
-  private static readonly more = { at: 30, by: 10, faster: 0.6 } as const;
+  private static readonly first = 12;
+  private static readonly more = { at: 30, by: 14, faster: 0.8 } as const;
   static readonly most = 110;
   // How much quicker whoever comes in is than the first were, for each ten seconds gone by; and the most of it.
   private static readonly haste = { by: 0.03, most: 1.4 } as const;
+  // From when dire rats are among them, in seconds; what part of those who come in they are more of in each ten
+  // seconds; and the most they are.
+  private static readonly worse = { from: 90, by: 0.03, most: 0.7 } as const;
   // Of each other kind: from when, and how many seconds from one to the next; and the most there are at once.
   private static readonly besides = { slinger: { from: 15, every: 6, most: 4 },
     ogre: { from: 40, every: 25, most: 2 } } as const;
@@ -42,6 +45,11 @@ export class HallTide {
     const many = Math.max(0, Math.floor(this.owed));
     this.owed -= many;
     return many;
+  }
+  // Whether the next that comes in is a dire rat.
+  dire(tick: number): boolean {
+    const { from, by, most } = HallTide.worse, past = tick / HallClock.ticks - from;
+    return past > 0 && this.draws.of('dire', this.born) < Math.min(most, by * past / 10);
   }
   // How quick one is that comes in at a tick, as a part of its kind's own pace.
   static quickens(tick: number): number {

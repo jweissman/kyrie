@@ -9,12 +9,13 @@ export interface Blow { at: Point; wide: number; since: number }
 // A rat as it is shown: where it was and is, by the last ticks the rules told of; how long since; which way it faces
 // and how far it has run; for how long it has stood; for how long it has lain dead; and how long since it was last
 // struck, and which way the blow went; all in milliseconds.
-// held: whether a web has a hold on it.
+// held: whether a web has a hold on it. large: how large it is, as a part of a common rat.
+// crouches: for how many milliseconds more it is low on the floor, before it darts.
 // kind: what it is, as the other foes go and stand and fall as a rat does (HallFoes): one that whirls a sling, for so
 // long; one whose club is up, over a place, or has come down there; and how many sparks it has.
 export interface Rat { was: Point; at: Point; since: number; facing: number; gone: number; stood: number;
   kind: FoeKind; whirls?: number; raised?: Blow; smote?: Blow; has?: number;
-  held?: boolean; dead?: number; struck?: { since: number; way: Point } }
+  large: number; crouches?: number; held?: boolean; dead?: number; struck?: { since: number; way: Point } }
 
 // The rats that the rules tell of, carried by the frame from each place they are told to be at to the next.
 export class HallRats {
@@ -28,17 +29,18 @@ export class HallRats {
   static is(id: string): boolean { return id !== HallNames.you; }
   private static readonly kinds: readonly FoeKind[] = ['rat', 'slinger', 'ogre'];
   clear(): void { this.all.clear(); }
-  // What is told of one to the page: its number, across and down, whether a web holds it, and its kind.
+  // What is told of one to the page: its number, across and down, whether a web holds it and whether it is a dire rat,
+  // and its kind.
   static telling(foe: Body): number[] {
-    return [HallNames.number(foe.fighter.id), foe.at[0], foe.at[1], HallWeb.has(foe) ? 1 : 0,
+    return [HallNames.number(foe.fighter.id), foe.at[0], foe.at[1], (HallWeb.has(foe) ? 1 : 0) + (foe.great ? 2 : 0),
       HallRats.kinds.indexOf(foe.kind ?? 'rat')];
   }
   told(rats: Float32Array): void {
     for (let i = 0; i < rats.length; i += 5) {
       const at: Point = [rats[i + 1]!, rats[i + 2]!], rat = this.all.get(rats[i]!);
-      const held = !!rats[i + 3];
+      const held = !!(rats[i + 3]! & 1), large = rats[i + 3]! & 2 ? HallRats.dire : 1;
       if (rat) { Object.assign(rat, { was: HallRats.seen(rat), at, since: 0, held }); continue; }
-      this.all.set(rats[i]!, { was: at, at, since: 0, facing: 0, gone: 0, stood: 0, held,
+      this.all.set(rats[i]!, { was: at, at, since: 0, facing: 0, gone: 0, stood: 0, held, large,
         kind: HallRats.kinds[rats[i + 4] ?? 0]! });
     }
   }
@@ -65,6 +67,7 @@ export class HallRats {
   does(r: Happening): void {
     const rat = 'who' in r && r.who !== undefined ? this.all.get(HallNames.number(r.who)) : undefined;
     if (!rat) { return; }
+    if (r.kind === 'crouches') { rat.crouches = HallRats.crouches; }
     if (r.kind === 'whirls') { rat.whirls = 0; }
     if (r.kind === 'throws') { delete rat.whirls; }
     if (r.kind === 'raises') { rat.raised = { at: r.at, wide: r.wide, since: 0 }; }
@@ -79,6 +82,7 @@ export class HallRats {
   }
   // So much longer at what it does; and one that stands looks at whoever plays.
   private passes(rat: Rat, ms: number, you?: Point): void {
+    if (rat.crouches && (rat.crouches -= ms) <= 0) { delete rat.crouches; }
     if (rat.whirls !== undefined) { rat.whirls += ms; }
     if (rat.raised) { rat.raised.since += ms; }
     if (rat.smote && (rat.smote.since += ms) > HallRats.smites) { delete rat.smote; }
@@ -87,6 +91,8 @@ export class HallRats {
     }
   }
   static readonly smites = 420;
+  private static readonly crouches = 300;
+  private static readonly dire = 1.6;
   private static turns(rat: Rat, [dx, dy]: Point, ms: number): void {
     const turn = Math.atan2(dy, dx) - rat.facing;
     rat.facing += Math.atan2(Math.sin(turn), Math.cos(turn)) * (1 - Math.exp(-ms / 70));
