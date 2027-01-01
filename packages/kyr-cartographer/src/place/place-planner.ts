@@ -71,6 +71,16 @@ export class PlacePlanner {
     }
     return out;
   }
+  private static share(chance: number, of: number, by: number): number {
+    return Math.round(Math.max(0, Math.min(1, of + by + 0.16 * (chance - 0.5))) * 100) / 100;
+  }
+  // One that lies a level under another has that level too, where the two are joined.
+  private step(n: number, { ground, sites, water, roads, level }: { ground: PlaceGround; sites: PlaceSites;
+    water: Courses; roads: PlaceRoads; level: readonly number[] }): number {
+    return ground.about(n).some(m => level[m] === level[n]! + 1 && !water.of.has(m) && !water.of.has(n)
+      && (roads.on.has(PlaceRoads.pair(n, m)) || (!sites.of.has(m) && !sites.of.has(n)
+        && sites.inside.has(n) === sites.inside.has(m)))) ? 1 : 0;
+  }
   private cells(ground: PlaceGround, { sites, water, uses,
     roads }: { sites: PlaceSites; water: Courses; uses: Map<number, string>;
     roads: PlaceRoads }): PlaceCell[] | undefined {
@@ -78,20 +88,14 @@ export class PlacePlanner {
     // A road does not go up a cliff.
     if ([...roads.on.keys()].some(pair => { const [a,
       b] = pair.split(' ').map(Number); return Math.abs(level[a!]! - level[b!]!) > 1; })) { return undefined; }
-    // One that lies a level under another has that level too, where the two are joined.
-    const step = (n: number): number => ground.about(n).some(m => level[m] === level[n]! + 1 && !water.of.has(m)
-      && !water.of.has(n)
-      && (roads.on.has(PlaceRoads.pair(n, m)) || (!sites.of.has(m) && !sites.of.has(n)
-        && sites.inside.has(n) === sites.inside.has(m)))) ? 1 : 0;
     return Array.from({ length: ground.many }, (_, n): PlaceCell => {
       const great = sites.of.get(n), course = water.of.get(n), led = water.narrow.get(n),
         use = great ?? course ?? uses.get(n)!,
         by = this.book.uses[use];
       const age = Math.max(0, 1 - sites.steps('heart', n) / 9), rise = Math.min(1, ground.rise[n]! / Math.max(1,
         this.book.hills));
-      const own = (what: string, of: number, by_: number): number => Math.round(Math.max(0, Math.min(1,
-        of + by_ + 0.16 * (chance.of(`${what} ${n}`) - 0.5))) * 100) / 100;
-      const dense = own('dense', by?.dense ?? 0, 0.25 * (age - 0.5)), wealth = own('wealth', by?.wealth ?? 0.5,
+      const dense = PlacePlanner.share(chance.of(`dense ${n}`), by?.dense ?? 0, 0.25 * (age - 0.5)),
+        wealth = PlacePlanner.share(chance.of(`wealth ${n}`), by?.wealth ?? 0.5,
         0.2 * (rise - 0.5));
       const walks = by ? Math.min(by.walks,
         Math.round(by.walks * (0.35 + 0.85 * dense) * (0.7 + 0.5 * chance.of(`walks ${n}`)))) : 0, at = level[n]!;
@@ -102,7 +106,7 @@ export class PlacePlanner {
         by: { pattern: use, from: [] },
         storeys: by?.storeys ?? [0, 0], wealth, age: Math.round(age * 100) / 100, dense,
         levels: course ? [0, ...bridge ? [1] : []] : [...led ? [0] : [], ...Array.from({ length: Math.max(walks,
-          step(n)) + 1 }, (__, i) =>
+          this.step(n, { ground, sites, water, roads, level })) + 1 }, (__, i) =>
           at + i)],
         ...led && { water: { ...led, narrow: true } },
         ...course !== undefined && { water: { course, sides } }, ...great !== undefined && { great } };

@@ -49,12 +49,11 @@ export class Squares {
     }
     const loops: Loop[] = [];
     while (next.size) { loops.push(Squares.loop(next)); }
-    const area = (of: Loop): number => of.reduce((sum, [x, y], i) => {
-      const [u, v] = of[(i + 1) % of.length]!;
-      return sum + x * v - u * y;
-    }, 0);
-    const sorted = loops.sort((a, b) => area(b) - area(a));
+    const sorted = loops.sort((a, b) => Squares.area(b) - Squares.area(a));
     return { outline: sorted[0]!, within: sorted.slice(1).map(l => l.reverse()) };
+  }
+  private static area(of: Loop): number {
+    return of.reduce((sum, [x, y], i) => { const [u, v] = of[(i + 1) % of.length]!; return sum + x * v - u * y; }, 0);
   }
   // Round one line, from any corner of it, with the squares on the right; where two meet at a point, the nearer way.
   private static loop(next: Map<string, Point[]>): Loop {
