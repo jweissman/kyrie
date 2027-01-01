@@ -5,8 +5,9 @@ import { ArenaPiece } from './arena-piece';
 import { ArenaTiles } from './arena-tiles';
 import type { Arena } from './arena-types';
 
-interface Hung { beneath: readonly Point[]; layers: readonly { tiles: ArenaTiles | ArenaPiece; least: number }[];
-  part: number; under: boolean }
+// box: from where to where it goes, across and down.
+interface Hung { beneath: readonly Point[]; box: readonly [Point, Point]; part: number; under: boolean;
+  layers: readonly { tiles: ArenaTiles | ArenaPiece; least: number }[] }
 // How an arena is seen: its lens, the view's size, and the canvas's points to one of the page's.
 interface Seen { lens: ArenaLens; size: readonly [number, number]; points: number }
 
@@ -28,6 +29,7 @@ export class ArenaOver {
     wait(): Promise<unknown> }) {
     const ceiling = how.ceiling * ArenaOver.room;
     this.all = (arena.overhead ?? []).map(({ beneath, layers = [], piece }) => ({ beneath, part: 1, under: false,
+      box: ArenaOver.about(beneath),
       layers: [...piece ? [{ least: ArenaOver.stone, tiles: new ArenaPiece(arena, piece, how) }] : [],
         ...layers.map((l, i) => ({ least: ArenaOver.least[i] ?? ArenaOver.least.at(-1)!,
           tiles: new ArenaTiles(arena, { ...how, ...l, ceiling }) }))] }));
@@ -36,6 +38,8 @@ export class ArenaOver {
   get bytes(): number { return this.layers.reduce((n, { tiles }) => n + tiles.bytes, 0); }
   async ready(): Promise<void> { await Promise.all(this.layers.map(async l => l.tiles.ready())); }
   drop(): void { for (const { tiles } of this.layers) { tiles.drop(); } }
+  // Whether a place is beneath any of it.
+  hides(at: Point): boolean { return this.all.some(hung => ArenaOver.within(hung, at)); }
   // Its tiles as they are seen, so many milliseconds on. by: whoever is under it, and where it is pointed beneath.
   laid({ lens, size, points }: Seen, by: readonly Point[], ms: number): { tiles: Tile[]; more: boolean } {
     const out: Tile[] = [];
@@ -53,15 +57,22 @@ export class ArenaOver {
     }
     return { tiles: out, more };
   }
-  private static under({ beneath, under }: Hung, [x, y]: Point): boolean {
+  private static under(hung: Hung, [x, y]: Point): boolean {
     const { slack } = this;
-    return this.within(beneath, [x, y]) || (under && ([[slack, 0], [-slack, 0], [0, slack], [0, -slack]] as const)
-      .some(([dx, dy]) => this.within(beneath, [x + dx, y + dy])));
+    return this.within(hung, [x, y]) || (hung.under && ([[slack, 0], [-slack, 0], [0, slack], [0, -slack]] as const)
+      .some(([dx, dy]) => this.within(hung, [x + dx, y + dy])));
   }
-  private static within(line: readonly Point[], [x, y]: Point): boolean {
+  private static about(line: readonly Point[]): [Point, Point] {
+    let [l, t, r, b] = [Infinity, Infinity, -Infinity, -Infinity];
+    for (const [x, y] of line) { [l, t, r, b] = [Math.min(l, x), Math.min(t, y), Math.max(r, x), Math.max(b, y)]; }
+    return [[l, t], [r, b]];
+  }
+  // Asked of every rat in each frame, so that whoever is nowhere near is told by the box, and nothing is made for it.
+  private static within({ beneath: line, box: [[l, t], [r, b]] }: Hung, [x, y]: Point): boolean {
+    if (x < l || x > r || y < t || y > b) { return false; }
     let inside = false;
-    for (const [i, [ax, ay]] of line.entries()) {
-      const [bx, by] = line.at(i - 1)!;
+    for (let i = 0, j = line.length - 1; i < line.length; j = i++) {
+      const [ax, ay] = line[i]!, [bx, by] = line[j]!;
       if (ay > y !== by > y && x < (bx - ax) * (y - ay) / (by - ay) + ax) { inside = !inside; }
     }
     return inside;

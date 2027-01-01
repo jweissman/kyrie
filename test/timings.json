@@ -3246,7 +3246,7 @@
     "test/arena-over.test.ts": 300,
     "test/arena-below.test.ts": 900,
     "test/giver-warns.test.ts": 2600,
-    "test/hall-floor.test.ts": 1500,
+    "test/hall-floor.test.ts": 2400,
     "test/gatehouse.test.ts": 7000,
     "test/kings-letter.test.ts": 9000
   }

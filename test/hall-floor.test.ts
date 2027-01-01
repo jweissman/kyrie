@@ -37,4 +37,22 @@ describe('an arena played in as a hall', () => {
     for (let i = 0; i < 31; i++) { run.on(at); }
     expect(HallSpace.far(foe!.at, [62, 37])).toBeGreaterThan(10);
   });
+  test('has whoever walks any way from the start meet a rat within eight seconds (OR-14059)', () => {
+    const wide = HallRoom.told({ ...HallRoom.arena(), wide: 140, tall: 140, step: [313600], start: { at: [70, 70] },
+      spawns: [{ id: 'far', at: [2, 2], facing: 0 }] }), open = HallRoom.ground(wide), sees: Place = [14, 9];
+    const first = Array.from({ length: 8 }, (_, way) => {
+      const run = new HallRun(`way-${way}`, open, wide), { fight, fight: { player: { pace } } } = run;
+      for (let i = 0; i < 300; i++) {
+        const far = i * pace / 30, at: Place = [70 + far * Math.cos(way * Math.PI / 4),
+          70 + far * Math.sin(way * Math.PI / 4)];
+        run.on(at, { sees });
+        if (fight.foes.some(f => HallSpace.far(f.at, at) < 8)) { return i / 30; }
+      }
+      return 10;
+    });
+    expect(Math.max(...first)).toBeLessThan(8);
+    const phone = new HallRun('one', open, wide);
+    phone.on([70, 70], { sees: [4.9, 10.5] });
+    expect(Math.min(...phone.fight.foes.map(f => HallSpace.far(f.at, [70, 70])))).toBeGreaterThan(8);
+  });
 });

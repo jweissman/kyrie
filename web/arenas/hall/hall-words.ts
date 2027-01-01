@@ -4,9 +4,9 @@ import type { CardId, Happening, Standing } from '../../../src/survival/hall-typ
 
 // What there is to say of a run: how whoever plays stands, what is offered and was taken, how many have fallen, and
 // whether it is over, or there are no rules to be had. edge: how red the edge of the page is, for what they have just
-// lost; knows: that they know how to go about, and need not be told.
+// lost; asks: what of how to go about they have not done yet, and are told.
 export interface Saying { you?: Standing; offers?: readonly CardId[]; taken: readonly CardId[]; fell: number;
-  edge: number; knows: boolean; over?: Extract<Happening, { kind: 'ends' }>; none: boolean }
+  edge: number; asks: { walk: boolean; fan: boolean }; over?: Extract<Happening, { kind: 'ends' }>; none: boolean }
 // What can be asked of the run by its words: one of the cards, and another run.
 interface Asks { takes(which: number): void; begins(): void }
 
@@ -18,7 +18,7 @@ export class HallWords {
   private readonly life = HallWords.made('i', 'hall-life');
   private readonly sparks = HallWords.made('i', 'hall-sparks');
   private readonly edge = HallWords.made('div', 'hall-edge');
-  private readonly how = HallWords.made('p', 'hall-how', HallWords.ways());
+  private readonly how = HallWords.made('p', 'hall-how');
   private readonly told = HallWords.made('section', 'hall-told');
   // What is laid over the hall now, and since when: a press that was meant for the hall is not taken for an answer.
   private laid: 'none' | 'cards' | 'end' | 'away' = 'none';
@@ -59,13 +59,15 @@ export class HallWords {
     if (this.edge.style.opacity !== edge) { this.edge.style.opacity = edge; }
     const laid = how.none ? 'away' : how.over ? 'end' : how.offers ? 'cards' : 'none';
     if (laid !== this.laid) { this.lays(laid, how); }
-    this.how.hidden = how.knows || laid !== 'none';
+    const ways = laid === 'none' ? HallWords.ways(how.asks) : '';
+    if (this.how.textContent !== ways) { this.how.textContent = ways; }
   }
   static get touch(): boolean { return matchMedia('(pointer: coarse)').matches; }
-  // How to go about, said at the start and until it has been done. By touch there is no fan yet.
-  private static ways(): string {
-    return this.touch ? 'Touch the floor to walk. Missiles go off by themselves.'
-      : 'WASD or the right button to walk. Missiles go off by themselves. Q or the middle button for the fan.';
+  // How to go about, said at the start: each part of it until it has been done. By touch there is no fan yet.
+  private static ways({ walk, fan }: Saying['asks']): string {
+    const { touch } = this, goes = touch ? 'Touch the floor to walk.' : 'WASD or the right button to walk.';
+    return [...walk ? [goes, 'Missiles go off by themselves.'] : [],
+      ...fan && !touch ? ['Q or the middle button for the fan.'] : []].join(' ');
   }
   private static part(bar: HTMLElement, part: number): void {
     const by = `scaleX(${Math.min(1, part).toFixed(3)})`;
