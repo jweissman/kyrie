@@ -35,8 +35,11 @@ export class StoodPlaces {
     const names = this.names(own, roles);
     const rooms = own.map((place): AskedStandRoom => {
       const role = this.role(place, roles);
-      const pieces = book?.pieces(place.role!, role.pieces, `${as.id} ${as.seed} ${place.id}`) ?? role.pieces;
-      return { ...role, pieces, id: place.id, ...names.get(place.id)!, ...place.depth && { floor: -place.depth } };
+      const key = `${as.id} ${as.seed} ${place.id}`, land = place.depth ? 'under' : as.land;
+      const hanging = book?.hanging(place.role!, key, land);
+      const pieces = book?.pieces(place.role!, role.pieces, key, land) ?? role.pieces;
+      return { ...role, pieces, ...hanging && { hanging }, id: place.id, ...names.get(place.id)!,
+        ...place.depth && { floor: -place.depth } };
     });
     const kept = ways.filter(w => !before || (w.a !== entry && w.b !== entry));
     // What goes out to that land and is not the way in goes down out of the floor of the room that it is come to from.

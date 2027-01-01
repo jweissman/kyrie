@@ -46,7 +46,10 @@ export class StructurePlan {
     const town = record.storeys !== undefined && !!record.masses?.length;
     const aloft = town || (this.floor > 0 && record.storeys !== undefined);
     const joined = record.ways.filter(w => this.rooms.has(w.a) && w.b !== undefined && this.rooms.has(w.b));
-    const windows = StructureWindows.of(record, this.floor).map(w => ({ ...w, room: this.called(w.room) }));
+    const panes = StructureWindows.of(record, this.floor);
+    const hangings = StructureWindows.hangings(record, this.floor, panes)
+      .map(h => ({ ...h, room: this.called(h.room) }));
+    const windows = panes.map(w => ({ ...w, room: this.called(w.room) }));
     const ways = joined.map(w => this.way(w)), rooms = [...this.rooms.values()];
     return { width, height, made: record.made, rooms, ways, doors: joined.flatMap((w, i) => this.door(w, ways[i]!)),
       leaving: record.ways.filter(w => !joined.includes(w)).flatMap(w => this.leaving(w)),
@@ -59,7 +62,7 @@ export class StructurePlan {
         ...foot !== undefined && { foot }, ...piers !== undefined && { piers }, ...monoliths && { monoliths },
         ...!this.floor && { ...trees && { trees }, ...views && { views } }, ...this.carried(spans), ...this.skies(),
         ...worn !== undefined && { worn },
-        ...windows.length && { windows },
+        ...windows.length && { windows }, ...hangings.length && { hangings },
         ...!this.floor && { ...tiers && { tiers }, ...breaches && { breaches },
           ...yards && { yards: yards.map(y => ({ ...y, by: y.by.map(id => this.called(id)) })) } } } };
   }

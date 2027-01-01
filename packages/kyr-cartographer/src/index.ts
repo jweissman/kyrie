@@ -41,7 +41,7 @@ export { StructureStood } from './stand/structure-stood';
 export type { AskedStandOut, AskedStandRoom, AskedStandWay, Laid, StandAsked } from './stand/stood-asked';
 export { StructureWalked, type WalkedStructure } from './structure-walked';
 export { StoreysStand } from './storeys-stand';
-export type { Structure, StructureCut, StructureFixture, StructureLaid, StructureLand, StructureMark, StructureRoom,
+export type { Hanging, Structure, StructureCut, StructureFixture, StructureLaid, StructureLand, StructureMark, StructureRoom,
   StructureMass, StructureSpan, StructureTheme, StructureThing, StructureFinish, StructureUse, StructureWay } from './structure-types';
 export { PlacePlanner } from './place/place-planner';
 export { PlaceTrue } from './place/place-true';

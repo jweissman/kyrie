@@ -59,7 +59,8 @@ export class PlanKnown {
   // by one.
   private static shapes(shapes: PlanShapes, all: FloorPlan['rooms'], known: ReadonlySet<string>): PlanShapes {
     const seen = all.filter(r => known.has(r.id)), { breaches, yards } = shapes;
-    return { ...shapes, ...shapes.windows && { windows: shapes.windows.filter(w => known.has(w.room)) },
+    return { ...shapes, ...shapes.hangings && { hangings: shapes.hangings.filter(h => known.has(h.room)) },
+      ...shapes.windows && { windows: shapes.windows.filter(w => known.has(w.room)) },
       marks: shapes.marks.filter(({ at }) => {
       const middle: Point = [at.reduce((n, p) => n + p[0], 0) / at.length,
         at.reduce((n, p) => n + p[1], 0) / at.length];

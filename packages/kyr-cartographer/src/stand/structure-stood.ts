@@ -125,7 +125,8 @@ export class StructureStood {
     const { stood: { yards, at } } = ground, first = all[0]!.id;
     const own = new Map(levels.flatMap(level => [...level.stood.at.keys()].map(k => [k, level] as const)));
     const record: Structure = { id, kind, principle, land, theme, made: 'built', size, wall, thick, foot,
-      rooms: all.map(({ id: k, name, alike, was, finish, floor }) => ({ id: k, name, ...alike && { alike }, was,
+      rooms: all.map(({ id: k, name, alike, was, finish, floor, hanging }) => ({
+        id: k, name, ...alike && { alike }, was, ...hanging && { hanging },
         ...finish && { finish }, ...floor && { floor }, outline: own.get(k)!.rooms.outline(k) })),
       ways: [StoodWays.gate(gate, first, at.get(first)!),
         ...levels.flatMap(l => l.stood.lanes.map(q => ways.of(q))), ...stairs.map(s => StoodWays.stair(s))],

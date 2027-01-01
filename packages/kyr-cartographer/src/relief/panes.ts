@@ -103,12 +103,20 @@ export class Panes {
       u = this.along(x, which);
     if (up < -0.08 || up > 1.1 || u < 0 || u > 1) { return false; }
     this.glows = false;
-    if (up < 0 || up > 1 || u < 0.1 || u > 0.9) { this.set(Panes.pale, 0.92); return true; }
+    const d = Math.abs(2 * u - 1), arch = Math.hypot(d, Math.max(0, up - 0.52) * 1.8);
+    if (arch > 1 && up > 0.52) { return false; }
+    if (up < 0 || arch > 0.8) {
+      const key = up > 0.9 && d < 0.16;
+      this.set(Panes.pale, key || up < 0 ? 1 : arch < 0.88 ? 0.46 : 0.82);
+      return true;
+    }
+    if (d < bar * 1.35 || Math.abs(up - 0.55) < bar * 0.6) { this.set(Panes.came, 1.18); return true; }
     this.glows = true;
-    if (Math.abs(u - 0.5) < bar || Math.abs(up - 0.62) < bar) { this.set(colour, 0.42); return true; }
-    this.set(colour, 0.78 + 0.34 * up);
+    const diamond = this.sheet.unit >= 24 && (this.lead(u * 5 + up * 3) || this.lead(u * 5 - up * 3));
+    this.set(colour, diamond ? 0.53 : 0.86 + 0.38 * up);
     return true;
   }
+  private lead(v: number): boolean { return Math.abs(v - Math.round(v)) < 0.055; }
   private along(x: number, which: number): number {
     const { unit, from } = this.sheet, { at, wide } = this.windows[which - 1]!;
     return ((x + 0.5) / unit + from.left - at[0]) / wide + 0.5;

@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'bun:test';
-import { CutStone, Fires, LooseLook, LooseThings, PlanRelief, PlanStops, StructurePlan, type Box, type Picture,
-  type Point,
+import patterns from '../data/generation/prop-patterns.json';
+import { PropPatterns, type Recipes, CutStone, Fires, LooseLook, LooseThings, PlanRelief, PlanStops, StructurePlan,
+  type Box, type Picture, type Point,
   type Structure } from 'kyr-cartographer';
 
 // A cellar lit by a great fire, with a barrel and a bench loose on its floor, a stone on its foot and a pool.
@@ -48,6 +49,38 @@ describe('what is loose on a floor', () => {
     expect([turns, wide, tall, barrel!.strip.turns]).toEqual([16, size[0] * 16, size[1] * 2, 1]);
     expect(bench!.broken.length).toBeGreaterThan(1);
     expect(bench!.broken.reduce((sum, b) => sum + b.weight, 0)).toBeLessThan(100);
+  });
+  it('leaves daylight under the board and turns every chair and table with its own foot', () => {
+    const book = new PropPatterns(patterns.patterns as unknown as Recipes);
+    for (const kind of ['table', 'chair'] as const) {
+      const names = kind === 'chair' ? patterns.cycles.chairs : patterns.cycles.tables;
+      const fixtures = names.map((name, i) => ({ kind, prop: book.of(name), facing: 1,
+        at: [3 + i * 4, 4, kind === 'table' ? 2 : 1, 1] } as const));
+      const { looks } = LooseThings.apart({ ...Cellar.plan, fixtures });
+      expect(looks.size).toBe(names.length);
+      const images = [...looks.values()].map(f => {
+        const strip = LooseLook.of(Cellar.plan, f, { unit: 24 }).strip;
+        const { size: [w, h], wide, rgba, foot: [x, y] } = strip;
+        expect(strip.turns).toBe(16);
+        for (let turn = 0; turn < strip.turns; turn++) {
+          const some = [0, h].map(top => {
+            for (let i = top; i < top + h; i++) {
+              const row = 4 * (i * wide + turn * w);
+              for (let j = 3; j < w * 4; j += 4) { if (rgba[row + j]) { return true; } }
+            }
+            return false;
+          });
+          expect(some).toEqual([true, true]);
+        }
+        if (kind === 'table') {
+          const foot = Array.from({ length: 42 }, (_, u) => rgba[((y + 3) * wide + x - 21 + u) * 4 + 3]);
+          expect(foot.some(a => a! > 0)).toBe(true);
+          expect(foot[21]).toBe(0);
+        }
+        return Bun.hash(rgba);
+      });
+      expect(new Set(images).size).toBe(names.length);
+    }
   });
   it('keeps the shelf open between its boards and turns the whole case with its shadow', () => {
     const look = { kind: 'shelf', at: [0, 0, 2, 1], facing: 1 } as const;

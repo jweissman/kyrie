@@ -1,7 +1,9 @@
 import type { Point } from '../plan-types';
 import type { StructureLaid } from '../structure-types';
 import type { Colour } from './brush';
-import { ThingBrush, type Placed } from './thing-brush';
+import type { Vertex } from './surface';
+import { Tables, type TableForm } from './tables';
+import { ThingBrush } from './thing-brush';
 
 const paper: Colour = [184, 166, 128], page: Colour = [198, 182, 146], ink: Colour = [92, 70, 54];
 const red: Colour = [158, 48, 36], brass: Colour = [208, 162, 78], lead: Colour = [98, 100, 108];
@@ -10,40 +12,67 @@ const wine: Colour = [72, 24, 28];
 
 // What a long table is in use for, told by a few large things, where it is not only what was left there. Each has its
 // place on the table and is told from its own middle, in hundredths of a square, and its height from the table's top.
-export class TableLaid {
-  private static readonly top = 0.49;
+export class TableLaid extends Tables {
   private at: Point = [0, 0];
-  private angle = 0;
-  constructor(private readonly it: Placed, private readonly by: ThingBrush) {}
-  lay(what: Exclude<StructureLaid, 'crocks'>): void { this[what](); }
-  private put(at: Point, angle = 0): this { this.at = at; this.angle = angle; return this; }
-  private point([x, y]: Point): Point {
-    const c = Math.cos(this.angle), s = Math.sin(this.angle), { it: { cx, cy }, at: [a, b] } = this;
-    return [cx + (a + x * c - y * s) / 100, cy + (b + x * s + y * c) / 100];
+  private tilt = 0;
+  lay(form: TableForm, setting?: Exclude<StructureLaid, 'crocks'>): void {
+    this.build(form);
+    if (setting) {
+      // The same arrangement fits the shorter reading table. Scale about its surface.
+      const [, , w, h] = this.it.box;
+      this.scale = Math.min(1, (Math.max(w, h) - 0.3) / 4.7, (Math.min(w, h) - 0.24) / 1.76);
+      this.lift = 0.49 * (1 - this.scale);
+      this[setting]();
+    } else { this.places(form); }
+    this.finish();
   }
-  private static up(z: number): number { return TableLaid.top + z / 100; }
+  private places(form: TableForm): void {
+    const { dice, box: [, , w, h] } = this.it, width = Math.max(w, h) * 100 - 28;
+    const count = Math.max(1, Math.floor(width / 80));
+    if (form === 'pedestal' && w === 1 && h === 1) { this.cup(); return; }
+    for (let i = 0; i < count; i++) {
+      const x = width * ((i + 0.5) / count - 0.5), y = dice.either(11);
+      if (form === 'parlour') { this.put([x, y], 0.12).slab(page, 1, [-20, -17, 32, 36]); }
+      else { this.turn(pale, x - 9, y, 49, 9, 53, 15, 53, 12, 50, 9, 50, 0); }
+      this.put([x + 20, y + 5]).cup();
+    }
+  }
+  private put(at: Point, angle = 0): this { this.at = at; this.tilt = angle; return this; }
+  private local([x, y]: Point, z: number): Vertex {
+    const c = Math.cos(this.tilt), s = Math.sin(this.tilt), [a, b] = this.at;
+    return [a + x * c - y * s, b + x * s + y * c, 49 + z];
+  }
   private flat(colour: Colour, z: number, ...corners: Point[]): this {
-    this.by.on.shape(corners.map(p => this.point(p)), { colour, high: TableLaid.up(z), sheer: true });
+    this.carve(colour, corners.map(p => this.local(p, z)), 49 + z);
     return this;
   }
-  private slab(colour: Colour, z: number, [x, y, w, h]: readonly [number, number, number, number]): this {
-    return this.flat(colour, z, [x, y], [x + w, y], [x + w, y + h], [x, y + h]);
+  private slab(colour: Colour, z: number, [x, y, w, h]: readonly [number, number, number, number], base = 0): this {
+    const [a, b] = this.local([x + w / 2, y + h / 2], z), angle = this.angle;
+    this.angle += this.tilt;
+    this.block(colour, a * Math.cos(this.tilt) + b * Math.sin(this.tilt),
+      b * Math.cos(this.tilt) - a * Math.sin(this.tilt), 49 + base, w, h, z - base);
+    this.angle = angle;
+    return this;
   }
   private line(colour: Colour, [z, wide]: Point, ...points: Point[]): this {
-    this.by.on.line(points.map(p => this.point(p)), wide / 100, { colour, high: TableLaid.up(z) });
+    for (let i = 1; i < points.length; i++) {
+      this.rod(colour, wide / 2, this.local(points[i - 1]!, z), this.local(points[i]!, z));
+    }
     return this;
   }
   private disc(colour: Colour, [z, r, to = z]: readonly [number, number, number?], at: Point = [0, 0]): this {
-    const [x, y] = this.point(at);
-    this.by.on.round(x, y, r / 100, { colour, high: TableLaid.up(z), to: TableLaid.up(to) });
+    const [x, y] = this.local(at, z);
+    this.turn(colour, x, y, 49, r, 49 + z!, r, 49 + to!, 0);
     return this;
   }
-  private cup(): void { this.disc(clay, [15, 10]).disc(wine, [13, 7]); }
+  private cup(): void { this.disc(clay, [15, 10]).disc(wine, [15.2, 7]); }
   // Shut, on another or on the table, with the edges of its leaves to whoever looks.
   private volume(colour: Colour, z: number): void {
-    this.slab(ThingBrush.of3(colour, 0.7), z + 2, [-25, -31, 50, 62]).slab(page, z + 8, [-22, -29, 46, 58]);
-    this.slab(colour, z + 11, [-25, -31, 50, 56]).slab(ThingBrush.of3(colour, 0.66), z + 11.5, [-25, -31, 9, 56]);
-    this.slab(brass, z + 12, [-8, -18, 24, 5]).slab(brass, z + 12, [-8, 8, 24, 5]);
+    this.slab(ThingBrush.of3(colour, 0.7), z + 2, [-25, -31, 50, 62], z)
+      .slab(page, z + 8, [-22, -29, 46, 58], z + 2);
+    this.slab(colour, z + 11, [-25, -31, 50, 62], z + 8)
+      .slab(ThingBrush.of3(colour, 0.66), z + 11.5, [-25, -31, 9, 62], z);
+    this.slab(brass, z + 12, [-8, -18, 24, 5], z + 11).slab(brass, z + 12, [-8, 8, 24, 5], z + 11);
   }
   private open(): void {
     this.slab(red, 2, [-50, -35, 100, 70]).slab(paper, 6, [-46, -32, 92, 64]);

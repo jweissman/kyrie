@@ -70,27 +70,6 @@ export class Craft extends Treasury {
     }
     this.carve(colour, path, z);
   }
-  // Cut between successive rows of vertices. A single fan across the outline fills the
-  // gaps between the fingers of a glove or the feathers of a wing.
-  private carve(colour: Colour, path: Vertex[], z: number): void {
-    const rows = [...new Set(path.map(p => p[1]))].sort((a, b) => a - b);
-    for (let j = 1; j < rows.length; j++) {
-      const top = rows[j - 1]!, bottom = rows[j]!, edges: [number, number][] = [];
-      for (let i = 0; i < path.length; i++) {
-        const [x, y] = path[i]!, [u, v] = path[(i + 1) % path.length]!;
-        if (Math.min(y, v) > top || Math.max(y, v) < bottom) { continue; }
-        const slope = (u - x) / (v - y);
-        edges.push([x + (top - y) * slope, x + (bottom - y) * slope]);
-      }
-      edges.sort(([a, b], [c, d]) => a + b - c - d);
-      for (let i = 1; i < edges.length; i += 2) {
-        const [a, b] = edges[i - 1]!, [c, d] = edges[i]!;
-        const l = this.point(a, top, z), r = this.point(d, bottom, z);
-        this.surface.triangle(colour, l, r, this.point(c, top, z));
-        this.surface.triangle(colour, l, r, this.point(b, bottom, z));
-      }
-    }
-  }
   private tool(kind: Motif): boolean {
     switch (kind) {
       case 'scroll': case 'ledger': case 'notes': this.scroll(kind); break;

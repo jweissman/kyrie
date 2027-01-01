@@ -2,6 +2,7 @@ import { describe, expect, it } from 'bun:test';
 import { readdirSync, readFileSync } from 'node:fs';
 import { PlanWalls, PlanKnown, PlanTurn, PropPatterns, PlanChecks, PlanRelief, PlanWalked, StructurePlan,
   StructureWalked, StructureStood, type Structure, type StructureThing } from 'kyr-cartographer';
+import { classes } from '../data/catalog/classes.json';
 import { professions } from '../data/catalog/professions.json';
 import { backgrounds } from '../data/catalog/orsino/backgrounds.json';
 import { ancestries } from '../data/catalog/ancestries.json';
@@ -303,5 +304,75 @@ describe('the patterns of a great place', () => {
     }));
     expect(seen.has(Bun.hash(bare))).toBe(false);
     expect(seen.size).toBe(table.cycles.instruments!.length);
+  });
+});
+
+describe('furnishing a room', () => {
+  const table = patterns as unknown as PropTable, book = new PropBook(table);
+  const roles = StoodPlaces.roles(stands as unknown as StandTable, 'abbey');
+  const stood = (role: string, land: Structure['land'] = 'forest', key = 'courts') => {
+    const as = { id: key, kind: 'abbey', principle: 'one', seed: 4, land, theme: 'manor' } as const;
+    const places = [{ id: 'one', depth: 0, role }];
+    return StructureStood.of(StoodPlaces.asked({ entry: 'one', places, ways: [] }, roles, as, book))!;
+  };
+  it('keeps a reading table among the shelves with the chairs facing its edges', () => {
+    const plan = StructurePlan.of(stood('library'));
+    const { fixtures } = plan, desk = fixtures.find(f => f.kind === 'table')!;
+    expect(table.cycles.tables).toContain(desk.prop!.name);
+    expect(desk.laid).toBe('volumes');
+    expect(fixtures.filter(f => f.kind === 'shelf').length).toBeGreaterThan(1);
+    const [x, y, w, h] = desk.at, seats = fixtures.filter(f => f.kind === 'chair');
+    expect(seats).toHaveLength(4);
+    for (const { at: [u, v], facing, prop } of seats) {
+      expect(table.cycles.chairs).toContain(prop!.name);
+      const a = u + [1, 0, -1, 0][facing]!, b = v + [0, 1, 0, -1][facing]!;
+      expect(a >= x && a < x + w && b >= y && b < y + h).toBe(true);
+    }
+    const armour = stood('armoury').fixtures.filter(f => f.kind === 'armour');
+    expect(armour).toHaveLength(2);
+    expect(table.cycles.armours).toContain(armour[0]!.prop!.name);
+  });
+  it('draws a different pair of objects from each land', () => {
+    const lands = ['forest', 'snow', 'desert', 'under', 'ash', 'shore'] as const;
+    const pairs = lands.flatMap(land => {
+      const names = stood('garden', land).fixtures.filter(f => f.kind === 'wayside').map(f => f.prop!.name);
+      expect(names).toEqual([...table.cycles[land]!]);
+      return names;
+    });
+    expect(new Set(pairs).size).toBe(12);
+  });
+  it('weaves a distinct device for each class and ancestry', () => {
+    expect(Object.keys(table.classes).sort()).toEqual(Object.keys(classes).sort());
+    const plan = StructurePlan.of(stood('lecture', 'snow')), shapes = plan.shapes!;
+    const wall = shapes.hangings!.find(h => h.side === 3)!;
+    for (const [role, pairs] of [['lecture', table.classes], ['hall', table.ancestries]] as const) {
+      const forms = new Map<string, typeof wall.cloth>();
+      for (let i = 0; i < 500 && forms.size < Object.keys(pairs).length; i++) {
+        const cloth = book.hanging(role, String(i), 'snow')!;
+        forms.set(cloth.devices.join(), cloth);
+      }
+      expect([...forms.keys()].sort()).toEqual(Object.values(pairs).map(pair => pair.join()).sort());
+      const images = [...forms.values()].map(cloth => {
+        const hangings = [{ ...wall, cloth }], fixtures: typeof plan.fixtures = [];
+        const { things } = new PlanRelief({ ...plan, fixtures, shapes: { ...shapes, hangings } }, 18);
+        return Bun.hash(JSON.stringify([...things.surfaces!.values()]));
+      });
+      expect(new Set(images).size).toBe(forms.size);
+    }
+  });
+  it('hangs cloth clear of glass and openings and only on a known wall', () => {
+    const record = stood('gatehall'), plan = StructurePlan.of(record), shapes = plan.shapes!;
+    const cloth = shapes.hangings!.find(h => h.side === 3)!;
+    expect(cloth.cloth.cut).toBe('pennants');
+    const [x, y] = cloth.at;
+    for (const window of shapes.windows!.filter(w => w.side === 3)) {
+      expect(Math.abs(window.at[0] - x)).toBeGreaterThan((window.wide + cloth.wide) / 2);
+    }
+    const breaches = [[[x - 0.5, y - 1], [x + 0.5, y - 1], [x + 0.5, y + 1], [x - 0.5, y + 1]]] as const;
+    const clear = StructurePlan.of({ ...record, breaches }).shapes!.hangings ?? [];
+    expect(clear.every(h => h.side !== 3 || Math.abs(h.at[0] - x) > h.wide / 2 + 0.5)).toBe(true);
+    expect(PlanTurn.of(plan).shapes!.hangings).toContainEqual({ ...cloth, at: [plan.height - y, x], side: 0 });
+    const hidden = PlanKnown.of(plan, { rooms: new Set(), ways: new Set(), leaving: new Set() });
+    expect(hidden.shapes!.hangings).toEqual([]);
   });
 });

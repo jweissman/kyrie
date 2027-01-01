@@ -1,5 +1,10 @@
+import type { StructureLaid } from '../structure-types';
 import type { Point } from '../plan-types';
 import type { Layer, Prop } from '../prop-patterns';
+import { Armour } from './harness';
+import { Seats } from './seats';
+import { TableLaid } from './table-laid';
+import { Wayside } from './wayside';
 import { Craft } from './craft';
 import { Instrument } from './instrument';
 import { Sanctuary } from './sanctuary';
@@ -16,7 +21,8 @@ export class PropPainter {
   private craft?: Craft;
   private instrument?: Instrument;
   private sanctuary?: Sanctuary;
-  constructor(private readonly by: ThingBrush, private readonly it: Placed) {}
+  constructor(private readonly by: ThingBrush, private readonly it: Placed,
+    private readonly setting?: Exclude<StructureLaid, 'crocks'>) {}
   paint(prop: Prop, kind: string): void {
     const wide = kind === 'inlay' || kind === 'worktable';
     if (wide || kind === 'find') { this.craft = new Craft(this.it, this.by); }
@@ -56,7 +62,11 @@ export class PropPainter {
       if (Array.isArray(design)) {
         this.craft!.part(draw, design, placed, [own.lift, angle, Math.hypot(...own.right)]);
       } else if (typeof design !== 'string') {
-        if ('tree' in design) { new Trees(placed, this.by).paint(design.tree, own.lift, angle); }
+        if ('chair' in design) { new Seats(placed, this.by).paint(design.chair); }
+        else if ('armour' in design) { new Armour(placed, this.by).paint(design.armour); }
+        else if ('wayside' in design) { new Wayside(placed, this.by).paint(design.wayside); }
+        else if ('table' in design) { new TableLaid(this.it, this.by).lay(design.table, this.setting); }
+        else if ('tree' in design) { new Trees(placed, this.by).paint(design.tree, own.lift, angle); }
         else {
           this.sanctuary ??= new Sanctuary(this.it, this.by);
           this.sanctuary.part(design.shrine, placed, own.lift, angle);

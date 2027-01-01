@@ -17,7 +17,8 @@ export interface Loose { name: string; kind: string; at: Point; turn: number; fo
 export class LooseThings {
   static readonly turns = 16;
   // Of each kind that is loose: what it is made of, and how heavy a square of it is.
-  static readonly made: Partial<Record<StructureThing, readonly [Stuff, number]>> = { stool: ['wood', 8],
+  static readonly made: Partial<Record<StructureThing, readonly [Stuff, number]>> = { chair: ['wood', 15],
+    stool: ['wood', 8],
     crate: ['wood', 40], barrel: ['wood', 70], urn: ['clay', 15], candles: ['iron', 6], bench: ['wood', 25],
     shelf: ['wood', 110], bier: ['stone', 500], chest: ['wood', 60], table: ['wood', 40], books: ['cloth', 9] };
   // The floor with none of it there, and all that was; and the gems, which are fast in their places and are pictured by
@@ -48,12 +49,14 @@ export class LooseThings {
   // Those of a kind that are of one size are pictured once, and a table once for each use it is in.
   static kind(f: PlanFixture): string {
     const [long, deep] = this.long(f);
-    return `${f.kind}${long > 1 || deep > 1 ? `-${long}x${deep}` : ''}${f.laid ? `-${f.laid}` : ''}`;
+    const pattern = f.prop ? `-${f.prop.name}` : '';
+    return `${f.kind}${pattern}${long > 1 || deep > 1 ? `-${long}x${deep}` : ''}${f.laid ? `-${f.laid}` : ''}`;
   }
   // The same thing lying across the page, facing the foot of it.
   private static first(f: PlanFixture): PlanFixture {
     const [long, deep] = this.long(f);
-    return { kind: f.kind, at: [0, 0, long, deep], facing: 1, ...f.laid && { laid: f.laid } };
+    return { kind: f.kind, at: [0, 0, long, deep], facing: 1, ...f.prop && { prop: f.prop },
+      ...f.laid && { laid: f.laid } };
   }
   // One that lies the other way than it faces is turned as it lies.
   private static turn({ at: [, , w, h], facing }: PlanFixture): number {

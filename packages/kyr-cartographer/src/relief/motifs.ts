@@ -1,3 +1,7 @@
+import type { Chair } from './seats';
+import type { Harness } from './harness';
+import type { TableForm } from './tables';
+import type { WaysideForm } from './wayside';
 import type { Sacred } from './sanctuary';
 import type { Species } from './trees';
 import type { Mechanism } from './instrument';
@@ -36,6 +40,30 @@ const planks = [b(dark, 11, 88), b(wood, 11, 87), l(gold, 12, 82)];
 const beads = [d(red, 25, 1.3), d(light, 55, 1.3), d(jade, 85, 1.3)];
 
 export const motifs = {
+  chairLadder: { chair: 'ladder' },
+  chairFan: { chair: 'fan' },
+  chairCurule: { chair: 'curule' },
+  chairCaned: { chair: 'caned' },
+  tableTrestle: { table: 'trestle' },
+  tablePedestal: { table: 'pedestal' },
+  tableRefectory: { table: 'refectory' },
+  tableParlour: { table: 'parlour' },
+  armourFluted: { armour: 'fluted' },
+  armourScale: { armour: 'scale' },
+  armourWinged: { armour: 'winged' },
+  armourMail: { armour: 'mail' },
+  waysideStump: { wayside: 'stump' },
+  waysideSapling: { wayside: 'sapling' },
+  waysideAmphora: { wayside: 'amphora' },
+  waysideAloe: { wayside: 'aloe' },
+  waysideCairn: { wayside: 'cairn' },
+  waysideSledge: { wayside: 'sledge' },
+  waysideSlag: { wayside: 'slag' },
+  waysideKiln: { wayside: 'kiln' },
+  waysideTrap: { wayside: 'trap' },
+  waysideMooring: { wayside: 'mooring' },
+  waysideCluster: { wayside: 'cluster' },
+  waysideLamp: { wayside: 'lamp' },
   feet: { shrine: 'tripod' }, embers: { shrine: 'fireBowl' }, solarBasin: { shrine: 'sunPool' },
   bellFrame: { shrine: 'belfry' }, taperStand: { shrine: 'lights' }, incense: { shrine: 'censer' },
   vessels: { shrine: 'ewers' }, prayerWheel: { shrine: 'wheel' }, twinBase: { shrine: 'steps' },
@@ -230,5 +258,6 @@ export const motifs = {
   sapphire: [p(blue, 51, 95, 59, 15), p(steel, 51, 55, 15)],
   ruby: [p(red, 51, 95, 59, 15), p(bone, 51, 55, 15)],
   chart: [page, l(blue, 11, 35, 78), l(red, 26, 53, 83), l(red, 62, 84)],
-} satisfies Record<string, Stroke[] | { tree: Species } | { shrine: Sacred } | Mechanism | 'bound' | 'spread' | 'fountain'
+} satisfies Record<string, Stroke[] | { chair: Chair } | { armour: Harness } | { table: TableForm }
+  | { wayside: WaysideForm } | { tree: Species } | { shrine: Sacred } | Mechanism | 'bound' | 'spread' | 'fountain'
   | 'guard' | 'victory' | 'bust' | 'enthroned'>;

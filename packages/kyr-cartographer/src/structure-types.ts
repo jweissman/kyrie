@@ -1,4 +1,4 @@
-import type { Prop } from './prop-patterns';
+import type { Motif, Prop } from './prop-patterns';
 import type { StoryName } from './relief/glass/story';
 import type { GreatTree } from './tree/tree-grown';
 import type { Box, FixtureKind, Made, Point, RoomUse, Side, WayKind } from './plan-types';
@@ -73,7 +73,13 @@ export interface StructureMass { id: string; outline: readonly Point[]; from: nu
   cover?: 'tile' | 'slate' | 'lead'; doors?: readonly { at: Point; floor: number }[];
   ground?: true; blind?: true }
 export interface StructureYard { outline: readonly Point[]; by: readonly string[] }
+export interface Hanging {
+  cut: 'banner' | 'pennants' | 'drape';
+  colour: readonly [number, number, number];
+  devices: readonly [Motif, Motif];
+}
 export interface StructureRoom {
+  hanging?: Hanging;
   // The author's word for it (drawing_room), and what it is called ("the drawing-room").
   id: string; name: string;
   // What it and those like it are each called, where there are several of a kind: "the cell", of the third cell.
@@ -125,7 +131,8 @@ export interface StructureMark {
 }
 // What only a building kept as a record has standing in it or about it: what grows; what a house has, and what a
 // workshop; and what is a sight in itself.
-export type StructureThing = FixtureKind | 'worktable' | 'inlay' | 'effigy' | 'canopy' | 'instrument' | 'shrinework' | 'find'
+export type StructureThing = FixtureKind | 'chair' | 'armour' | 'wayside'
+  | 'worktable' | 'inlay' | 'effigy' | 'canopy' | 'instrument' | 'shrinework' | 'find'
   | 'pew' | 'highaltar' | 'kneeler' | 'graveslab' | 'candlestand' | 'oillamp' | 'litlamp'
   | 'coldoven' | 'rathole' | 'spilt' | 'drain'
   | 'tree' | 'cypress' | 'plant' | 'fir' | 'palm' | 'blossom' | 'willow' | 'oldtree'

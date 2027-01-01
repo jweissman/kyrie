@@ -1,7 +1,7 @@
 import type { StoryName } from './relief/glass/story';
 import type { Why } from './pointing';
 import type { Prop } from './prop-patterns';
-import type { Structure, StructureCut, StructureFinish, StructureLaid, StructureThing } from './structure-types';
+import type { Hanging, Structure, StructureCut, StructureFinish, StructureLaid, StructureThing } from './structure-types';
 
 // What a plan is asked for by, and what comes back. Plain values, both ways: whoever asks says what rooms there are,
 // what each is for and what joins them; the plan says where every wall, corridor, door and stair of them lies, by the
@@ -96,6 +96,7 @@ export interface PlanFixture { kind: StructureThing; room?: string; at: Box; fac
   why?: Why; cut?: StructureCut; laid?: StructureLaid }
 // A window of a room, in the middle of so much of its wall, on a side of it.
 // stained: of many colours.
+export interface PlanHanging { room: string; at: Point; side: Side; wide: number; high: number; cloth: Hanging }
 export interface PlanWindow { room: string; at: Point; side: Side; wide: number; stained?: true;
   tracery?: 'rose' | 'lancets'; shows?: StoryName }
 // What a building is that was not laid in squares but told as a record (StructurePlan): what it is of, what land it
@@ -107,6 +108,7 @@ export type PlanShapes = Pick<Structure,
   sky?: readonly (readonly Point[])[];
   // The windows of a house, which are worked out from it (StructureWindows).
   windows?: readonly PlanWindow[];
+  hangings?: readonly PlanHanging[];
   // The ways out of it that its land is seen by, each where it opens and to which side: those alone, while there is
   // more of the building to come to than is known (PlanKnown).
   seen?: readonly { at: Point; side: Side }[];

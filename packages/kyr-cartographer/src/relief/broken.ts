@@ -16,6 +16,7 @@ export class Broken {
   private static readonly iron: Colour = [84, 84, 87];
   private static readonly stone: Colour = [140, 131, 116];
   private static readonly by: Partial<Record<StructureThing, readonly Piece[]>> = {
+    chair: [this.piece('plank', [0.5, 0.42], 0.06, this.wood), this.piece('plank', [0.72, 0.1], 0.09, this.dark)],
     stool: [this.piece('half', [0.38, 0.2], 0.07, this.wood), this.piece('plank', [0.3, 0.07], 0.06, this.dark)],
     crate: [this.piece('plank', [0.78, 0.19], 0.07, this.wood), this.piece('plank', [0.5, 0.17], 0.09, this.wood),
       this.piece('plank', [0.34, 0.1], 0.1, this.dark)],

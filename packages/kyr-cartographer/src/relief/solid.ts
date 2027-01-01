@@ -60,6 +60,31 @@ export class Solid {
     }
     this.lathe(c, [x, y, d / r], shape, n * 2);
   }
+  // Cut between successive rows of vertices. A single fan across the outline fills the
+  // gaps between the fingers of a glove or the feathers of a wing.
+  // Trace in the floor plane, or stand the same outline up on a shield or a hanging.
+  protected carve(colour: Colour, path: Vertex[], z: number, upright = false): void {
+    const rows = [...new Set(path.map(p => p[1]))].sort((a, b) => a - b);
+    for (let j = 1; j < rows.length; j++) {
+      const top = rows[j - 1]!, bottom = rows[j]!, edges: [number, number][] = [];
+      for (let i = 0; i < path.length; i++) {
+        const [x, y] = path[i]!, [u, v] = path[(i + 1) % path.length]!;
+        if (Math.min(y, v) > top || Math.max(y, v) < bottom) { continue; }
+        const slope = (u - x) / (v - y);
+        edges.push([x + (top - y) * slope, x + (bottom - y) * slope]);
+      }
+      edges.sort(([a, b], [c, d]) => a + b - c - d);
+      for (let i = 1; i < edges.length; i += 2) {
+        const [a, b] = edges[i - 1]!, [c, d] = edges[i]!;
+        const l = this.plane(a, top, z, upright), r = this.plane(d, bottom, z, upright);
+        this.surface.triangle(colour, l, r, this.plane(c, top, z, upright));
+        this.surface.triangle(colour, l, r, this.plane(b, bottom, z, upright));
+      }
+    }
+  }
+  private plane(x: number, y: number, z: number, upright: boolean): Vertex {
+    return upright ? this.point(x, z, y) : this.point(x, y, z);
+  }
   protected rod(c: Colour, r: number, a: Vertex, ...[b, endRadius = r]: [Vertex, number?]): void {
     const x = b[0] - a[0], y = b[1] - a[1], z = b[2] - a[2], flat = Math.hypot(x, y);
     const u = flat ? x / flat : 1, v = flat ? y / flat : 0, len = Math.hypot(flat, z);

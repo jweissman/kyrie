@@ -5800,6 +5800,11 @@ inside one, a roll rests in another, and a bird can enter a third. A loose case 
 each turn of its sheet, so the spaces stay open when it moves. The little vocabulary belongs to the model
 builder and adds nothing to the language of a room.
 
+The [cycles of room fittings](architecture/mission-22/beta/asks/2027-01-01-room-cycles.md) give the land
+a pair of objects and a dye. A hanging takes a clear span of wall between openings. Its devices come
+from a craft tradition or a calling and make no claim about the occupants. In the library, set the reading
+table before the cases. There must be room to sit at it.
+
 ### DR-688 · An effect is a substance in a shape through its moments, and the braziers burn first · 2026-12-31 · active
 
 The owner, 31 December: "take what we have of the embers and start designing a simple pattern language for expressing different

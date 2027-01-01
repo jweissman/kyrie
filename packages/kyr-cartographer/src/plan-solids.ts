@@ -13,6 +13,7 @@ export class PlanSolids {
   static readonly margin = 0.08;
   static readonly high: Partial<Record<StructureThing, number>> = { pillar: 0.75, tomb: 0.35, bier: 0.2, altar: 0.45,
     statue: 0.8, brazier: 0.4, bench: 0.15, pew: 0.4, table: 0.3, stool: 0.2, bed: 0.175, shelf: 0.7, crate: 0.4,
+    chair: 0.72, armour: 1.35, wayside: 0.6,
     barrel: 0.45, urn: 0.3, fire: 0.05, throne: 0.5, rack: 0.55, anvil: 0.3, hearth: 0.6, chest: 0.35, spike: 0.55,
     mushroom: 0.15, piano: 0.5, billiard: 0.5, sofa: 0.4, greatbed: 0.45, plant: 0.4, cypress: 1.2, tree: 1.2,
     millstone: 0.52, sacks: 0.42, hay: 0.45, manger: 0.53, trough: 0.35, nestboxes: 0.86, handcart: 0.48,
@@ -27,6 +28,7 @@ export class PlanSolids {
   private static readonly apart: Partial<Record<StructureThing, readonly [number, number, number, number]>> = {
     tomb: [0.15, 0.125, 0.15, 0.125], bier: [0.1, 0.1, 0.1, 0.1], altar: [0.1, 0.15, 0.1, 0.15],
     bench: [0.1, 0.33, 0.1, 0.33], pew: [0.06, 0.24, 0.06, 0.24], table: [0.15, 0.1, 0.15, 0.1],
+    chair: [0.17, 0.16, 0.17, 0.16], armour: [0.1, 0.19, 0.1, 0.19],
     bed: [0.175, 0.1, 0.175, 0.1],
     shelf: [0.1, 0.1, 0.1, 0.5], crate: [0.175, 0.175, 0.175, 0.175], rack: [0.1, 0.1, 0.1, 0.6],
     anvil: [0.1, 0.35, 0.1, 0.35], hearth: [0.1, 0.1, 0.1, 0.35], chest: [0.1, 0.225, 0.1, 0.225],

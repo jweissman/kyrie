@@ -1847,6 +1847,31 @@ Feature: Dungeons and sites
     In: what is loose on a floor
     Test: keeps the shelf open between its boards and turns the whole case with its shadow
 
+  Scenario: The chairs face the reading table and the armour stands by the walls
+    Spec: test/structures-drawn.test.ts
+    In: furnishing a room
+    Test: keeps a reading table among the shelves with the chairs facing its edges
+
+  Scenario: Each land lends its own objects to a garden
+    Spec: test/structures-drawn.test.ts
+    In: furnishing a room
+    Test: draws a different pair of objects from each land
+
+  Scenario: Class and ancestry devices can be told apart on the wall
+    Spec: test/structures-drawn.test.ts
+    In: furnishing a room
+    Test: weaves a distinct device for each class and ancestry
+
+  Scenario: A hanging follows the wall when the plan turns
+    Spec: test/structures-drawn.test.ts
+    In: furnishing a room
+    Test: hangs cloth clear of glass and openings and only on a known wall
+
+  Scenario: Chairs and tables keep their form as they turn
+    Spec: test/floors-loose.test.ts
+    In: what is loose on a floor
+    Test: leaves daylight under the board and turns every chair and table with its own foot
+
   Scenario: A worktable for each profession and a carving for each ancestry
     Spec: test/structures-drawn.test.ts
     In: the patterns of a great place

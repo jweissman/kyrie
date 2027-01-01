@@ -4,6 +4,7 @@ import type { Colour } from './brush';
 import { Cellarage } from './cellarage';
 import { CutStone } from './cut-stone';
 import { Dice } from './dice';
+import { Drapery } from './drapery';
 import { Devotions } from './devotions';
 import { Fittings } from './fittings';
 import { Grown } from './grown';
@@ -24,7 +25,6 @@ type Box = Placed['box'];
 // being 1. The nearer hides the farther by its height alone, so that they are painted in any order.
 export class Things {
   private static readonly stone: Colour = [150, 141, 124];
-  private static readonly wood: Colour = [116, 82, 52];
   private static readonly dark: Colour = [66, 46, 31];
   private static readonly iron: Colour = [84, 84, 87];
   private static readonly cloth: Colour = [112, 46, 40];
@@ -46,6 +46,7 @@ export class Things {
       }
       things.thing(f, plan);
     }
+    for (const h of plan.shapes?.hangings ?? []) { Drapery.hang(h, things.by); }
     return things.by.lamps;
   }
   // One of them by itself.
@@ -65,12 +66,12 @@ export class Things {
       new StillLife(placed, this.by).paint(kind); return;
     }
     if (kind === 'sunthrone') { Throne.paint(placed, this.by); return; }
-    if (laid === 'crocks') { this.stocked(placed); return; }
-    if (kind === 'table' && laid) { this.board(placed); new TableLaid(placed, this.by).lay(laid); return; }
+    if (laid === 'crocks') { Joinery.paint('shelf', placed, this.by, true); return; }
+    if (kind === 'table' && !prop) { new TableLaid(placed, this.by).lay('trestle', laid); return; }
     if (Joinery.paint(kind, placed, this.by) || Fittings.paint(kind, placed, this.by)
       || Devotions.paint(kind, placed, this.by) || Cellarage.paint(kind, placed, this.by)) { return; }
     if (prop) {
-      new PropPainter(this.by, placed).paint(prop, kind);
+      new PropPainter(this.by, placed, laid).paint(prop, kind);
       this.by.on.profile(at, Fittings.depth(kind));
       return;
     }
@@ -181,29 +182,6 @@ export class Things {
           : facing === 0 ? [x + back, y + a, front - back, b - a] as const
             : [x + 1 - front, y + a, front - back, b - a] as const;
       this.by.box(at, [stone[0] * tone, stone[1] * tone, stone[2] * tone], high, 0, 0.04);
-    }
-  }
-  // A table with nothing on it.
-  private board({ box, across }: Placed): void {
-    const { wood, dark } = Things, [x, y, w, h] = box;
-    this.by.box(box, dark, 0.3, 0.2); this.by.box(box, wood, 0.48, 0.12);
-    for (const q of [1, 2]) {
-      this.by.on.line(across ? [[x + 0.16, y + h * q / 3], [x + w - 0.16, y + h * q / 3]]
-        : [[x + w * q / 3, y + 0.16], [x + w * q / 3, y + h - 0.16]], 0.03, { colour: dark, dark: 0.6 });
-    }
-  }
-  // A shelf of jars, with the plates in piles among them.
-  private stocked({ box: [x, y, w, h], across, dice }: Placed): void {
-    const long = across ? w : h, n = Math.floor(long * 2.7), step = (long - 0.3) / n;
-    const clays: Colour[] = [[150, 92, 60], [128, 112, 84], [96, 104, 96], [168, 140, 98]];
-    this.by.box([x, y, w, h], Things.dark, 0.62, 0.1, 0.02);
-    for (let i = 0; i < n; i++) {
-      const off = 0.15 + step * (i + 0.5), aside = 0.48 + 0.06 * dice.next(), plates = dice.next() < 0.3;
-      const at = across ? [x + off, y + aside] as const : [x + aside, y + off] as const;
-      const clay: Colour = plates ? [142, 133, 114] : clays[Math.floor(dice.next() * 4)]!;
-      const r = step * (plates ? 0.48 : 0.4), high = plates ? 0.7 : 0.8 + 0.08 * dice.next();
-      this.by.round(...at, r, clay, high);
-      this.by.round(...at, r * (plates ? 0.66 : 0.5), ThingBrush.of3(clay, plates ? 0.86 : 0.42), high);
     }
   }
   private kept(kind: StructureThing, { box, cx, cy, across, facing }: Placed): boolean {

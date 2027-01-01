@@ -62,7 +62,12 @@ export class Stage {
     const first = this.fixtures.length;
     this.why = { by, how: piece.how };
     this.place(piece);
-    if (piece.prop) { for (const f of this.fixtures.slice(first)) { f.prop = piece.prop; } }
+    if (piece.prop || piece.laid) {
+      for (const f of this.fixtures.slice(first)) {
+        if (piece.prop) { f.prop = piece.prop; }
+        if (piece.laid) { f.laid = piece.laid; }
+      }
+    }
   }
   private place(piece: Piece): void {
     if (piece.odds !== undefined && this.chance.of(`${this.room.id} ${piece.kind} ${piece.how}`) >= piece.odds) { return; }
@@ -149,12 +154,27 @@ export class Stage {
     for (let i = 0; i < n; i++) {
       const spots = this.room.squares.flatMap(s => this.lying(s, how === 'walls', [across, along]))
         .filter(b => this.empty(b.at) && this.spare(kind, b.at));
-      const near = kind === 'stool' ? spots.filter(b => this.ring.has(this.ground.square(b.at[0], b.at[1]))) : [];
-      const order = (near.length ? near : spots).map(b => ({ b, by: this.chance.of(`${this.room.id} ${kind} ${i} ${this.ground.told(this.ground.square(b.at[0], b.at[1]))} ${b.facing}`) }))
+      const near = kind === 'stool' || kind === 'chair'
+        ? spots.filter(b => this.ring.has(this.ground.square(b.at[0], b.at[1]))) : [];
+      const close = kind === 'chair' ? near.filter(b => this.towardTable(b.at) !== undefined) : [];
+      const order = (close.length ? close : near.length ? near : spots).map(b => ({ b, by: this.chance.of(`${this.room.id} ${kind} ${i} ${this.ground.told(this.ground.square(b.at[0], b.at[1]))} ${b.facing}`) }))
         .sort((p, q) => p.by - q.by);
       const free = order.find(({ b }) => PlanSolids.fits(this.line, { kind, ...b }) && this.passes([b.at]));
-      if (free) { this.put(kind, free.b.at, free.b.facing); }
+      if (free) {
+        const { at, facing } = free.b;
+        const to = kind === 'chair' ? this.towardTable(at) : undefined;
+        this.put(kind, at, to ?? facing);
+      }
     }
+  }
+  private towardTable([x, y]: Box): Side | undefined {
+    const table = this.fixtures.find(f => f.kind === 'table' || f.kind === 'writingdesk');
+    if (!table) { return undefined; }
+    const [a, b, w, h] = table.at;
+    const dx = Math.max(a, Math.min(a + w, x + 0.5)) - x - 0.5;
+    const dy = Math.max(b, Math.min(b + h, y + 0.5)) - y - 0.5;
+    if (dx && dy) { return undefined; }
+    return Math.abs(dx) > Math.abs(dy) ? dx > 0 ? 0 : 2 : dy > 0 ? 1 : 3;
   }
   // How a thing may lie from a square: with its back to a wall that is there, or any way about.
   private lying(square: number, walled: boolean, [across, along]: [number, number]): { at: Box; facing: Side }[] {
@@ -174,7 +194,7 @@ export class Stage {
   private empty(at: Box): boolean { return this.squares(at).every(s => this.own.has(s) && !this.held.has(s)); }
   // Whether what is only put here and there may stand on some squares: not on the way through, nor about a table.
   private spare(kind: StructureThing, at: Box): boolean {
-    return this.squares(at).every(s => !this.aisle.has(s) && (kind === 'stool' || !this.ring.has(s)));
+    return this.squares(at).every(s => !this.aisle.has(s) && (kind === 'stool' || kind === 'chair' || !this.ring.has(s)));
   }
   // Whether every door can still be come to from every other, and most of the floor is still floor.
   private passes(more: readonly Box[]): boolean {

@@ -2,7 +2,7 @@ import type { Side } from '../plan-types';
 import { PlanSolids } from '../plan-solids';
 import type { StructureThing } from '../structure-types';
 import type { Colour } from './brush';
-import { Workshop } from './workshop';
+import { Solid } from './solid';
 import type { Placed, ThingBrush } from './thing-brush';
 
 const oak: Colour = [145, 86, 46], dark: Colour = [76, 45, 29], edge: Colour = [193, 131, 72];
@@ -13,10 +13,10 @@ interface Bay { left: number; width: number; floor: number; height: number; dept
 
 // Uprights, boards and the clear space between them. A fitting supplies the contents of each opening.
 // The long axis follows the run of squares, even on plans that give the end as the facing.
-export class Joinery extends Workshop {
-  private static readonly pieces = ['shelf', 'scrollrack', 'nestboxes', 'rack', 'seat', 'stool', 'table',
+export class Joinery extends Solid {
+  private static readonly pieces = ['shelf', 'scrollrack', 'nestboxes', 'rack', 'seat', 'stool',
     'chest', 'crate', 'barrel'] as const;
-  static paint(kind: StructureThing, it: Placed, by: ThingBrush): boolean {
+  static paint(kind: StructureThing, it: Placed, by: ThingBrush, crockery = false): boolean {
     const name = kind === 'bench' ? 'seat' : kind, piece = this.pieces.find(p => p === name);
     if (!piece) { return false; }
     const { box: at, across } = it, [, , w, h] = at;
@@ -25,7 +25,9 @@ export class Joinery extends Workshop {
     const f = new Joinery(it, by);
     f.centre = [x + a / 2, y + b / 2];
     f.angle = (facing - 1) * Math.PI / 2;
-    f[piece](100 * (facing % 2 ? a : b), 100 * (facing % 2 ? b : a));
+    const width = 100 * (facing % 2 ? a : b);
+    if (crockery) { f.bays(width, 30, [Math.ceil(width / 108), 2, 31], bay => f.crocks(bay)); }
+    else { f[piece](width); }
     f.finish();
     return true;
   }
@@ -66,6 +68,22 @@ export class Joinery extends Workshop {
       this.block([161, 97, 54], x, 0, top + 3.6, pitch - 8, depth - 11, 1.2);
     }
     for (const y of [-1, 1]) { this.block(edge, 0, y * depth / 2, top + 3, width, 2, 1); }
+  }
+  private crocks({ left, width, floor }: Bay): void {
+    const clays: Colour[] = [[177, 92, 60], [156, 128, 84], [66, 126, 122]];
+    const n = Math.max(1, Math.floor(width / 26)), { dice } = this.it;
+    for (let i = 0; i < n; i++) {
+      const x = left + width * (i + 0.5) / n;
+      if (dice.next() < 0.34) {
+        for (let z = floor; z < floor + 19; z += 4) {
+          this.turn(paper, x, 1, z, 8, z + 4, 12, z + 4, 0);
+        }
+      } else {
+        const c = clays[Math.floor(dice.next() * clays.length)]!;
+        this.turn(c, x, 1, floor, 7, floor + 15, 11, floor + 21, 6, floor + 25, 7, floor + 25, 5, floor + 20, 5);
+        this.turn(edge, x, 1, floor + 14, 11, floor + 16, 11);
+      }
+    }
   }
   private shelf(width: number): void {
     this.bays(width, 25, [Math.ceil(width / 106), 3, 28], bay => this.volumes(bay));
@@ -137,18 +155,6 @@ export class Joinery extends Workshop {
       this.rod(brass, 4, [x, 0, z - 9], [x, 0, z - 6]);
       this.rod(iron, 4, [x, 0, z - 6], [x, 0, z + 2]);
       this.rod([177, 190, 194], 7, [x, 0, z], [x, 0, z + 21], 0);
-    }
-  }
-  private table(width: number, depth: number): void {
-    this.bench(width, depth);
-    const { dice } = this.it, places = Math.max(1, Math.floor(width / 60));
-    for (let i = 0; i < places; i++) {
-      const x = width * ((i + 0.5) / places - 0.5), y = dice.either(depth / 2 - 18);
-      if (dice.next() < 0.5) {
-        this.turn([164, 152, 128], x, y, 48, 9, 52, 15, 52, 12, 49, 9, 49, 0);
-      } else { this.block(paper, x, y, 48, 26, 29, 1); }
-      this.turn(edge, x + 21, y + 5, 48, 5, 62, 7, 62, 5, 58, 5);
-      this.turn(dark, x + 21, y + 5, 58, 5, 58, 0);
     }
   }
   private seat(width: number): void {

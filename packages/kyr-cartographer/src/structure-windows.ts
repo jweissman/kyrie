@@ -1,5 +1,5 @@
 import { Ground } from './ground';
-import type { PlanWindow, Point, Side } from './plan-types';
+import type { PlanHanging, PlanWindow, Point, Side } from './plan-types';
 import type { StoryName } from './relief/glass/story';
 import { PlanWalls } from './plan-walls';
 import type { Structure, StructureRoom, StructureThing } from './structure-types';
@@ -16,7 +16,7 @@ export class StructureWindows {
   // How far off the next room must be for there to be air between.
   private static readonly air = 3;
   // What a window would be behind.
-  private static readonly tall: readonly StructureThing[] = ['shelf', 'hearth', 'rack', 'greatbed', 'nestboxes',
+  private static readonly tall: readonly StructureThing[] = ['armour', 'shelf', 'hearth', 'rack', 'greatbed', 'nestboxes',
     'breadoven', 'coldoven', 'dryingrack', 'phials', 'scrollrack', 'printingpress', 'vestments'];
   private static readonly dark: readonly StructureRoom['was'][] = ['store', 'gallery'];
   static of({ rooms, ways, fixtures, theme, breaches = [] }: Structure, floor: number): PlanWindow[] {
@@ -48,6 +48,52 @@ export class StructureWindows {
             !here.some(r => PlanWalls.holds(r.outline, x, y)))));
       });
     });
+  }
+  // Subtract occupied lengths along each straight run. The best span on each face stays with the
+  // wall through a turn. A free stretch of wall need not cost a square of floor.
+  static hangings(record: Structure, floor: number, panes: readonly PlanWindow[]): PlanHanging[] {
+    const out: PlanHanging[] = [];
+    for (const { id, outline, floor: level = 0, hanging: cloth, wall, piers = [] } of record.rooms) {
+      if (!cloth || level !== floor) { continue; }
+      const high = wall ?? record.wall ?? 1.05;
+      if (high < 0.7) { continue; }
+      const blocked = [...record.ways.flatMap(w => w.mouth), ...record.breaches ?? [], ...piers,
+        ...record.fixtures.filter(f => f.room === id).map(({ at: [x, y, w, h] }): Point[] => [[x, y], [x + w, y + h]])];
+      const bounds = blocked.map(line => this.bounds(line));
+      const best = new Map<Side, PlanHanging>();
+      outline.forEach((a, i) => {
+        const b = outline[(i + 1) % outline.length]!, side = this.side(outline, a, b);
+        if (side === undefined) { return; }
+        const u = side % 2 ? 0 : 1, v = u ? 0 : 1;
+        const gaps = panes.filter(p => p.room === id && p.side === side && Math.abs(a[v] - p.at[v]) < 0.2)
+          .map(({ at, wide }): Point => [at[u] - wide / 2, at[u] + wide / 2]);
+        for (const [low, high] of bounds) {
+          if (low[v] > a[v] + 0.5 || high[v] < a[v] - 0.5) { continue; }
+          gaps.push([low[u], high[u]]);
+        }
+        const end = Math.max(a[u], b[u]) - 0.3;
+        let from = Math.min(a[u], b[u]) + 0.3;
+        for (const [lo, hi] of [...gaps.sort(([x], [y]) => x - y), [end + 0.12, end] as const]) {
+          const to = Math.min(end, lo - 0.12), span = to - from;
+          if (span >= 0.9 && span > (best.get(side)?.wide ?? 0)) {
+            const mid = (from + to) / 2, at: Point = u ? [a[v], mid] : [mid, a[v]];
+            best.set(side, { room: id, at, side, wide: span, high, cloth });
+          }
+          from = Math.max(from, hi + 0.12);
+          if (from >= end) { break; }
+        }
+      });
+      for (const h of best.values()) { out.push(h); }
+    }
+    return out;
+  }
+  private static bounds(line: readonly Point[]): [Point, Point] {
+    let left = Infinity, top = Infinity, right = -Infinity, bottom = -Infinity;
+    for (const [x, y] of line) {
+      left = Math.min(left, x); right = Math.max(right, x);
+      top = Math.min(top, y); bottom = Math.max(bottom, y);
+    }
+    return [[left, top], [right, bottom]];
   }
   private static only({ id, outline }: StructureRoom, shows: StoryName): PlanWindow {
     const top = outline.reduce((least, [, y]) => Math.min(least, y), Infinity);

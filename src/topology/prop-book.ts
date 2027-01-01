@@ -1,9 +1,10 @@
-import { PropPatterns, type Part, type Piece, type Recipes } from 'kyr-cartographer';
+import { PropPatterns, type Hanging, type Motif, type StructureLand, type Part, type Piece, type Recipes } from 'kyr-cartographer';
 import { TextHash } from 'kyr-lang';
 
 type Pair = readonly [string, string];
 interface Ask extends Omit<Piece, 'prop'> { pick: string; after: number }
 export interface PropTable {
+  classes: Record<string, Pair>;
   professions: Record<string, Pair>; ancestries: Record<string, Pair>; patterns: Recipes;
   cycles: Record<string, readonly string[]>; rooms: Record<string, readonly Ask[]>;
 }
@@ -21,12 +22,38 @@ export class PropBook {
     this.cycles = { ...table.cycles, professions: tools.map(([id]) => id), ancestries: panels.map(([id]) => id) };
     this.patterns = new PropPatterns({ ...table.patterns, ...Object.fromEntries([...tools, ...panels]) });
   }
-  pieces(role: string, usual: readonly Piece[], key: string): readonly Piece[] {
-    const asks = this.table.rooms[role];
-    if (!asks) { return usual; }
-    const out = [...usual];
+  private choose(key: string, cycle: readonly string[]): string {
+    return cycle[parseInt(TextHash.of(key), 36) % cycle.length]!;
+  }
+  hanging(role: string, key: string, land: StructureLand): Hanging | undefined {
+    const cut = ['solar', 'guesthall', 'study', 'library'].includes(role) ? 'drape'
+      : ['gatehall', 'schoolroom', 'theatre', 'barrack'].includes(role) ? 'pennants'
+      : ['hall', 'moot', 'dais', 'guard', 'armoury', 'lecture'].includes(role) ? 'banner' : undefined;
+    if (!cut) { return undefined; }
+    const trade = ['guard', 'armoury', 'lecture'].includes(role);
+    const pairs = trade ? this.table.classes : this.table.ancestries;
+    const name = this.choose(`${key} ${trade ? 'classes' : 'ancestries'}`, Object.keys(pairs));
+    const dyes = { forest: [29, 115, 85], desert: [34, 111, 147], snow: [165, 46, 57],
+      shore: [32, 78, 151], ash: [182, 78, 32], under: [113, 54, 126] } as const;
+    return { cut, colour: dyes[land], devices: pairs[name]! as readonly [Motif, Motif] };
+  }
+  pieces(role: string, usual: readonly Piece[], key: string, land?: StructureLand): readonly Piece[] {
+    const asks = this.table.rooms[role] ?? [];
+    const out = usual.map((piece): Piece => {
+      const kind = piece.kind === 'stool' && ['guard', 'library', 'study', 'theatre', 'archive', 'observatory'].includes(role)
+        ? 'chair' : piece.kind;
+      if (piece.prop || (kind !== 'table' && kind !== 'chair')) { return piece; }
+      const cycle = kind === 'table' ? 'tables' : 'chairs';
+      return { ...piece, kind, prop: this.patterns.of(this.choose(`${key} ${cycle}`, this.cycles[cycle]!)) };
+    });
+    if (land && (['forecourt', 'yard', 'garden', 'ward', 'court', 'millyard'].includes(role)
+      || (land === 'under' && ['store', 'cache', 'undercroft'].includes(role)))) {
+      for (const [i, name] of this.cycles[land]!.entries()) {
+        out.splice(i + 1, 0, { kind: 'wayside', how: 'walls', prop: this.patterns.of(name) });
+      }
+    }
     for (const { pick, after, ...piece } of [...asks].sort((a, b) => b.after - a.after)) {
-      const cycle = this.cycles[pick], name = cycle ? cycle[parseInt(TextHash.of(`${key} ${pick}`), 36) % cycle.length]! : pick;
+      const cycle = this.cycles[pick], name = cycle ? this.choose(`${key} ${pick}`, cycle) : pick;
       out.splice(after, 0, { ...piece, prop: this.patterns.of(name) });
     }
     return out;
