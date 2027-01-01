@@ -14,8 +14,10 @@ html, body { margin: 0; height: 100%; }
    hold). Only what is written into (a name) is selected and edited as text. */
 html { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
 :is(input, textarea, [contenteditable="true"]) { -webkit-user-select: text; user-select: text; -webkit-touch-callout: default; }
+/* Letters are set at their true widths: laid to whole pixels on a plain screen, the space between a full stop and a
+   capital T, Y or W was two pixels where the face asks for more than three, and two sentences ran together. */
 body { background: var(--ground); color: var(--ivory); font: 19px/1.6 var(--told); font-kerning: normal;
-  text-rendering: optimizeLegibility; -webkit-font-smoothing: antialiased; -webkit-text-size-adjust: 100%; }
+  text-rendering: geometricPrecision; -webkit-font-smoothing: antialiased; -webkit-text-size-adjust: 100%; }
 #mono { min-height: var(--vh); }
 button, input, select { font: inherit; color: inherit; }
 button { cursor: pointer; }
