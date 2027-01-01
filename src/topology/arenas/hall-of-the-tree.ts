@@ -19,7 +19,7 @@ export class HallOfTheTree {
   static readonly stair: { at: Box; side: Side } = { at: [264, 83, 5, 2], side: 0 };
   // And the one that is in sight of whoever takes a calling at the crystals, to the floor where a run is fought
   // (TheUndercroft).
-  static readonly near: { at: Box; side: Side } = { at: [84, 54, 5, 2], side: 0 };
+  static readonly near: { at: Box; side: Side } = { at: [83, 52, 5, 2], side: 0 };
   private static readonly size: Point = [296, 100];
   private static readonly middles = [62, 148, 234] as const;
   private static readonly deep = 50;
