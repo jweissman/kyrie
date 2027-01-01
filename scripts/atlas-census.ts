@@ -49,9 +49,13 @@ export class AtlasCensus {
   // way past the first page's is asked for (More ways…), the page that asks read with the others. And on the 29th
   // (OR-13406, DR-510): what the old folk say, and the shrine's bell, are asked once the company has been below, past
   // this walk's end; test/missing-bell holds the witness's word, told as told, to its grounds.
+  // And on 1 January: Finnan answers what the company chose to ask, and puts his own when he is next met and spoken
+  // with (OR-14094), so the walk goes out to the green and back to him.
   static readonly steps: readonly string[] = ['Talk to Samwise', 'Leave it there', 'To Streamhold green',
-    'Resolve to read what is written', "To Finnan's house", 'Talk to Finnan', 'Say you are going up to the old stones',
-    'Say you know no one here', 'Ask about the old woods', 'Ask who would come along', 'Leave it there', 'Talk to Thea', 'Ask Thea to join', 'Leave it there',
+    'Resolve to read what is written', "To Finnan's house", 'Talk to Finnan', 'Leave it there',
+    'To Streamhold green', "To Finnan's house", 'Talk to Finnan',
+    'Say you are going up to the old stones', 'Say you know no one here', 'Ask about the old woods',
+    'Ask who would come along', 'Leave it there', 'Talk to Thea', 'Ask Thea to join', 'Leave it there',
     'To Streamhold green', 'To the gate of Streamhold', 'Talk to Levan', 'Leave it there', 'To Streamhold green',
     'Into the old woods above Streamhold', 'To the old ride', 'To the fallen stones under the beeches',
     'Down to the stair under the fallen stones'];
