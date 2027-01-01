@@ -1,0 +1,20 @@
+import { HallPage } from './hall-page';
+import { HallRules, type Far } from './hall-rules';
+
+// The plain hall's own script (OR-13983). The rules are begun before anything else is, and nothing waits for them.
+class HallMain {
+  static start(): void {
+    const rules = new HallRules(HallMain.worker(), new URLSearchParams(location.search).get('key') ?? 'one');
+    document.getElementById('hall-away')!.addEventListener('click', HallMain.leave);
+    window.addEventListener('keydown', e => { if (e.key === 'Escape') { HallMain.leave(); } });
+    // For whoever measures the page or plays it by script, as the reader's own page has (kyrieMono).
+    Object.assign(window, { kyrieHall: new HallPage(document.getElementById('hall')!, rules) });
+    window.focus();
+  }
+  // A page opened from a file may begin no worker. It can still be walked about in.
+  private static worker(): Far | undefined {
+    try { return new Worker('hall-rules.js'); } catch { return undefined; }
+  }
+  private static leave(this: void): void { location.href = location.protocol === 'file:' ? '../index.html' : '../'; }
+}
+HallMain.start();

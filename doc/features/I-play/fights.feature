@@ -2074,3 +2074,8 @@ Feature: Fights that cost
     How: one field of ways to the player over the hall's ground, worked out again as the player moves and read by every foe; bodies push one
       another apart. Acceptance: none goes through a wall or stands for ever behind a pillar; a hundred come on from four doors and the hall
       keeps its frames (OR-14197); the same key ends the same twice with no page
+    Spec: test/hall-fight.test.ts
+    In: a fight in a hall with no page
+    Test: a hundred come on round the walls, and none stands in another or for ever behind a wall
+    Status: closed (31 Dec, practice-1231): one field of ways, found again when the player has come to another part of the floor (HallWays);
+      bodies put off one another by squares (HallCrowd); a hundred in the practice hall (arenas/hall) take some 0.7 ms of a tick of 33

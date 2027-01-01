@@ -45,12 +45,19 @@ export class ArenaMarks {
   }
   // A ring on the floor about a place: as wide as a body there, but never too small to be found from far off, where it
   // is plainest. faint: so much of its strength.
-  ring(at: Point, points: number, { wide = 0.55, faint = 1 } = {}): void {
-    const { on, lens: { scale } } = this, [x, y] = this.lens.view(at);
+  ring(at: Point, points: number, { wide = 0.55, faint = 1, part }:
+    { wide?: number; faint?: number; part?: number } = {}): void {
+    const { lens: { scale } } = this, [x, y] = this.lens.view(at);
     const round = Math.max(wide * 22, wide * scale) * points;
-    const globalAlpha = Math.max(0.28, Math.min(1, 1.25 - scale / 45)) * faint;
+    const full = Math.max(0.28, Math.min(1, 1.25 - scale / 45)) * faint;
+    this.round([x * points, y * points, round], points, { globalAlpha: full, part: 1 });
+    if (part) { this.round([x * points, y * points, round], points, { globalAlpha: faint * 0.85, part }); }
+  }
+  private round([x, y, round]: readonly [number, number, number], points: number,
+    { globalAlpha, part }: { globalAlpha: number; part: number }): void {
+    const { on } = this, top = -Math.PI / 2;
     on.beginPath();
-    on.ellipse(x * points, y * points, round, round * 0.62, 0, 0, 7);
+    on.ellipse(x, y, round, round * 0.62, 0, top, top + part * 2 * Math.PI);
     for (const [ink, thick] of [[this.ink.ground, 3.5], [this.ink.line, 1.75]] as const) {
       Object.assign(on, { strokeStyle: ink, lineWidth: thick * points, globalAlpha });
       on.stroke();
