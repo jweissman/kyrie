@@ -5809,6 +5809,11 @@ visual role and a surface in the builder’s inventory. Keep these apart from it
 [room studies](design/2027-01-01-prop-inventory.md#choosing-a-composition) separately so an example never
 fills a gap in the places under review.
 
+In the [catalogue pass](architecture/mission-22/beta/asks/2027-01-01-catalogue.md) look first for the
+part that gives away the use. Logs show the cut grain. A landing board leads into a hive. The lines
+of a dial meet at the foot of the gnomon. The water sits below the rim of the font. A grander font
+takes more space underfoot, even with the floor turned.
+
 The [library review](architecture/mission-22/beta/asks/2027-01-01-library-review.md) keeps the whole
 silhouette in each sample. A finial belongs to the foot of its own post. A carp belongs in water.
 The card shows the piece up close and the room gives its scale. Keep the collection when copying

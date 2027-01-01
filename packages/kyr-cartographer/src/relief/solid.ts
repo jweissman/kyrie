@@ -59,7 +59,7 @@ export class Solid {
   protected turn(c: Colour, x: number, y: number, ...section: number[]): void {
     this.lathe(c, [x, y], section, this.count);
   }
-  private lathe(c: Colour, [x, y, ratio = 1]: number[], section: number[], n: number): void {
+  protected lathe(c: Colour, [x, y, ratio = 1]: number[], section: number[], n: number): void {
     let last: Vertex[] | undefined;
     for (let i = 0; i < section.length; i += 2) {
       const z = section[i]!, r = section[i + 1]!, ring: Vertex[] = [];

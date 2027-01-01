@@ -46,6 +46,14 @@ export class Housed extends Solid {
       this.block(great ? gilt : linen, 0, b, z + (b === 60 - y ? 23 : 18), w - 27, 3, 1);
     }
     if (great) { this.brocade(x, y, z); }
+    else {
+      for (const a of [-1, 1]) {
+        this.block(edge, a * (x - 9), 19, z + 18, 3, 2 * y - 74, 0.6);
+        for (const b of [-1, 1]) {
+          this.rod(edge, 1.5, [0, 19 + b * 17, z + 18], [a * 13, 19, z + 18]);
+        }
+      }
+    }
   }
   private brocade(x: number, y: number, z: number): void {
     this.rod(oak, 4, [-x, -y, 109], [x, -y, 109]);

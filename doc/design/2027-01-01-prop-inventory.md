@@ -2,6 +2,24 @@
 
 1 January 2027 · [DR-687](../DECISIONS.md#dr-687--the-tools-on-a-plan-tell-the-work-of-the-room--2026-12-31--active)
 
+## Reading the silhouette
+
+Try the fitting first on its own, then at the size of a room. In the smithy the pale ends of the logs
+separate a woodpile from the planks of the bench. In the bee court the platform, dark opening and
+landing board all face the path. Search for `beehive` or `skep`. In the college quadrangle a triangular
+gnomon stands above the hour marks. In the naming chapel a cluster of shafts carries the octagonal
+bowl. Compare the same font on a single square in a small shrine.
+
+When a fixture repeats, spend the detail on its edge. A stringer holds the ends of a pew apart and the
+last finial marks the aisle. Keep the room around a single ornament quiet enough to see the difference.
+
+### Choosing a work surface
+
+Search for `ironbound bench` to find a smith’s vice, `writing desk` for a pair of drawers under green
+leather, `tiled dresser` for a washable top above a cupboard, or `draped trestle` for a striped cloth.
+The first tool in the recipe that needs a particular surface chooses it. The others keep the plain
+`leather bench`. The height and the two tool positions stay the same across the set.
+
 ## Traces of life
 
 The printer’s cat has left seven steps in wet ink. Someone at the pump has a pebble two hops from home.

@@ -66,9 +66,11 @@ export class PlanSolids {
   static is(kind: StructureThing): boolean { return this.round[kind] !== undefined || kind === 'greatfire' || kind === 'basin'; }
   // What is not told of leaves a little all round it.
   private static readonly little = [0.1, 0.1, 0.1, 0.1] as const;
+  static fontScale(w: number, h: number): number { return Math.min(w, h, 1.55); }
   static foot({ kind, at: [x, y, w, h], facing }: Pick<PlanFixture, 'kind' | 'at' | 'facing'>): Box {
     if (kind === 'candles') { return Candles.foot(x + w / 2, y + h / 2); }
-    const r = kind === 'greatfire' || kind === 'basin' ? Math.min(w, h) / 2 - 0.1 : this.round[kind];
+    const r = kind === 'greatfire' || kind === 'basin' ? Math.min(w, h) / 2 - 0.1
+      : kind === 'font' ? this.round.font! * this.fontScale(w, h) : this.round[kind];
     if (r) { return [x + w / 2 - r, y + h / 2 - r, r * 2, r * 2]; }
     // A seat is as wide on one square as on two.
     const narrow = kind === 'throne' && (facing % 2 ? w : h) < 2 ? 0.5 : 0;

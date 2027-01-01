@@ -1,0 +1,1 @@
+It might be good to do an aesthetic review of the entire catalog; there are definitely a few props I'm still pretty unhappy with (logs, beehive, sundial, font; but I'm sure there are lots that could use tightening up in different ways?)

@@ -65,11 +65,18 @@ export class Ironwork extends Solid {
   }
   private panel(): void {
     this.block(iron, 0, 0, 0, 81, 81, 9, 5);
-    this.block(steel, 0, 0, 8, 69, 69, 4, 3);
+    this.block(brass, 0, 0, 8, 71, 71, 4, 2);
+    this.block(dark, 0, 0, 12, 65, 65, 1);
+    for (const x of [-36, 36]) {
+      for (const y of [-36, 36]) { this.orb(steel, x, y, 8, 2.6); }
+    }
     this.surface.glows = true;
     for (const x of [-15, 15]) {
-      for (const y of [-15, 15]) { this.block([238, 234, 255], x, y, 12, 26, 26, 2, 2); }
+      for (const y of [-15, 15]) { this.block(light, x, y, 13, 25, 25, 2, 2); }
     }
+    this.surface.glows = false;
+    this.turn(iron, 0, 0, 13, 16, 17, 16, 17, 12, 13, 12);
+    this.turn(brass, 0, 0, 16, 9, 20, 9, 21, 7, 21, 0);
     this.by.light(this.it.cx, this.it.cy, 0.62, 4.2);
   }
   private console(): void {

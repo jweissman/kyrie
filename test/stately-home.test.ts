@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'bun:test';
-import { PlanBuilt, PlanChecks, PlanRelief, PlanStops, PlanTurn, StructurePlan, StructureStood } from 'kyr-cartographer';
+import { PlanBuilt, PlanChecks, PlanRelief, PlanSolids, PlanStops, PlanTurn, StructurePlan,
+  StructureStood } from 'kyr-cartographer';
 import stands from '../data/generation/stands.json';
 import { Inventory } from '../scripts/props/inventory';
 import { StoodPlaces, type StandTable } from '../src/topology/stood-places';
@@ -156,6 +157,67 @@ describe('fittings in their rooms', () => {
         for (let i = x; i < x + w; i++) { expect(step[((j + 0.5) * wide + i + 0.5) * fine]).toBe(0); }
       }
     }
+  });
+  it('keeps the plinth under both sizes of font and the water inside the rim', () => {
+    const room = StructurePlan.of(stood('chapel')), [x, y] = room.rooms[0]!.at;
+    for (const size of [1, 2]) {
+      const font = { kind: 'font', at: [x + 2, y + 2, size, size], room: 'one', facing: 1 } as const;
+      const [left, , wide] = PlanSolids.foot(font);
+      const plan = { ...room, fixtures: [font] };
+      const { things } = new PlanRelief(plan, 32);
+      const mid = (left + wide / 2 - things.from.left) * 32;
+      let rim = 0, water = 0;
+      for (const row of things.surfaces!.values()) {
+        for (let i = 0; i < row.length; i += 6) {
+          const r = Math.abs(row[i]! + 0.5 - mid) / 32;
+          rim = Math.max(rim, r);
+          if (row[i + 3]! > row[i + 2]! * 1.8) { water = Math.max(water, r); }
+        }
+      }
+      expect(Math.abs(2 * rim - wide)).toBeLessThan(0.08);
+      expect(water).toBeGreaterThan(wide * 0.22);
+      expect(water).toBeLessThan(wide * 0.4);
+    }
+  });
+  it('shows the cut ends of a woodpile and the flight hole of a hive at room scale', () => {
+    const room = StructurePlan.of(stood('yard')), [x, y] = room.rooms[0]!.at;
+    for (const kind of ['logs', 'skep'] as const) {
+      const w = kind === 'logs' ? 2 : 1, at = [x + 2, y + 2, w, 1] as const;
+      const { things } = new PlanRelief({ ...room, fixtures: [{ at, room: 'one', kind, facing: 1 }] }, 32);
+      const front = (at[1] + 0.75 - things.from.top) * 32;
+      const ends = new Set<number>();
+      let dark = 0;
+      for (const [foot, row] of things.surfaces!) {
+        if (foot < front) { continue; }
+        for (let i = 0; i < row.length; i += 6) {
+          if (row[i + 2]! < 44) { dark++; }
+          if (row[i + 2]! > 116 && row[i + 3]! > 80) { ends.add(row[i]!); }
+        }
+      }
+      if (kind === 'logs') { expect(ends.size).toBeGreaterThan(32); }
+      else { expect(dark).toBeGreaterThan(12); }
+    }
+    expect(Inventory.all().find(i => i.id === 'skep')?.tags).toContain('beehive');
+  });
+  it('matches the trade to the frame below the tools, keeping the same two squares', () => {
+    const room = StructurePlan.of(stood('ward')), [x, y] = room.rooms[0]!.at;
+    const items = Inventory.all(), edges = new Set<number | bigint>();
+    const trades = { smith: 'ironbound bench', scribe: 'writing desk', apothecary: 'tiled dresser',
+      weaver: 'draped trestle', art_dealer: 'leather bench' };
+    for (const [name, frame] of Object.entries(trades)) {
+      const id = 'profession/' + name, prop = Inventory.book.patterns.of(id);
+      const item = items.find(i => i.id === id)!;
+      expect(item.tags).toContain(frame);
+      expect(item.size).toEqual([2, 1]);
+      const at = [x + 2, y + 2, 2, 1] as const;
+      const table = { kind: 'worktable', at, room: 'one', facing: 1, prop } as const;
+      const { things } = new PlanRelief({ ...room, fixtures: [table] }, 32);
+      const front = (at[1] + 0.87 - things.from.top) * 32;
+      const rim = [...things.surfaces!].filter(([foot]) => foot >= front).flatMap(([, row]) => [...row]);
+      expect(rim.length).toBeGreaterThan(0);
+      edges.add(Bun.hash(JSON.stringify(rim)));
+    }
+    expect(edges.size).toBe(Object.keys(trades).length);
   });
   it('turns the counter, cot, shrine and audience furniture with their feet and cover', () => {
     const room = StructurePlan.of(stood('ward')), [x, y] = room.rooms[0]!.at;

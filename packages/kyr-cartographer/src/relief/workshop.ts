@@ -5,7 +5,7 @@ import type { Vertex } from './surface';
 const oak: Colour = [137, 84, 50], dark: Colour = [84, 52, 35], wood: Colour = [172, 119, 73];
 const iron: Colour = [65, 66, 69], steel: Colour = [141, 147, 147], brass: Colour = [174, 122, 58];
 const gold: Colour = [225, 178, 84], stone: Colour = [148, 140, 124], sand: Colour = [192, 181, 152];
-const paper: Colour = [230, 212, 174], rope: Colour = [182, 143, 99], blue: Colour = [50, 98, 122];
+const paper: Colour = [230, 212, 174], blue: Colour = [50, 98, 122];
 
 // Woodwork and machinery. The bed of a press and the table of a scribe stand at the same height.
 export class Workshop extends Solid {
@@ -110,21 +110,5 @@ export class Workshop extends Solid {
         [32 * Math.cos(t), 73, 65 + 32 * Math.sin(t)]);
     }
     for (const x of [-32, 32]) { this.block(stone, x, 61, 48, 10, 25, 17); }
-  }
-  skep(): void {
-    this.block(dark, 0, 0, 0, 71, 71, 9);
-    for (let j = 0; j < 8; j++) {
-      const z = 9 + j * 8, r = 32 - j * j * 0.38;
-      this.turn(j % 2 ? [181, 126, 55] : [196, 143, 68], 0, 0, z, r - 2, z + 4, r, z + 8, r - 2, z + 8, 0);
-    }
-    this.orb(rope, 0, 0, 72, 11, 11, 4);
-    this.rod([46, 32, 21], 8, [0, 27, 19], [0, 34, 19]); this.block(wood, 0, 32, 10, 25, 12, 3);
-  }
-  sacks(): void {
-    for (const [x, y, h, c] of [[-19, -12, 53, [186, 151, 103]], [17, 12, 41, [208, 180, 126]]] as const) {
-      this.turn(c, x, y, 0, 15, 6, 21, h * 0.55, 22, h * 0.8, 16, h, 6, h + 9, 12, h + 10, 7, h + 6, 0);
-      this.turn(dark, x, y, h - 2, 8, h + 2, 8, h + 2, 5);
-      for (const s of [-1, 1]) { this.rod(rope, 1.4, [x, y + 7, h], [x + s * 8, y + 17, h - 12]); }
-    }
   }
 }

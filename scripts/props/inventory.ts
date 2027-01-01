@@ -1,4 +1,4 @@
-import { harbour, Harbour, landscapes, town, Town, Traces, traces, type Trace } from 'kyr-cartographer';
+import { harbour, Harbour, landscapes, PropPatterns, town, Town, Traces, traces, type Trace } from 'kyr-cartographer';
 import type { Glazing, Hanging, Point, StructureLand, StructureCut, StructureLaid, StructureThing } from 'kyr-cartographer';
 import { motifs } from '../../packages/kyr-cartographer/src/relief/motifs';
 import patterns from '../../data/generation/prop-patterns.json';
@@ -35,6 +35,11 @@ const details: Record<Trace, [string, string, ...string[]]> = {
 const settings = { chart: 'study', letter: 'study', volumes: 'study', game: 'leisure', loaves: 'food',
   proofs: 'study', stitching: 'workshop', remedies: 'workshop',
   roots: 'food', cups: 'food', crocks: 'storage' } satisfies Record<StructureLaid, Subject>;
+const names: Partial<Record<StructureThing, string[]>> = {
+  logs: ['firewood', 'woodpile', 'log pile'], skep: ['beehive', 'bee hive', 'straw', 'honey'],
+  font: ['baptismal font', 'basin'], sundial: ['sun dial', 'gnomon'], manger: ['feed rack', 'hay'],
+  sacks: ['grain', 'flour'], hay: ['straw', 'bale'], vestments: ['robes'], kneeler: ['prayer desk'],
+};
 const sizes: Partial<Record<StructureThing, Point>> = {
   foldingscreen: [3, 1], counter: [2, 1], pilgrimcot: [2, 1], reliquary: [2, 1],
   sofa: [2, 1], statue: [2, 2], tree: [2, 2], fir: [2, 2], figure: [2, 2], table: [2, 1],
@@ -135,8 +140,8 @@ export class Inventory {
         if (pick) { rooms.push(room); clear ||= !!pick.clear; }
       }
     }
-    const tags = kind === 'balance' ? ['harbour', 'harbor', 'quay', 'fish market'] : [];
-    if (tags.length) { rooms.push('market basin'); }
+    const tags = kind === 'balance' ? ['harbour', 'harbor', 'quay', 'fish market'] : names[kind] ?? [];
+    if (kind === 'balance') { rooms.push('market basin'); }
     if (Town.has(kind)) {
       const [w, h, quarter, label] = town[kind];
       const terms = { schools: 'academic campus', gardens: 'upscale residential', poor: 'shared lane',
@@ -156,7 +161,7 @@ export class Inventory {
     const panel = group === 'ancestry', cycle = panel ? 'ancestries' : 'professions';
     return Object.entries(this.table[cycle]).map(([name, tags]) =>
       this.pick({ ...this.entry(`${group}/${name}`, group, panel ? 'heraldry' : 'trade'),
-        kind: panel ? 'inlay' : 'worktable', cycle, tags }));
+        kind: panel ? 'inlay' : 'worktable', cycle, tags: panel ? tags : [...tags, PropPatterns.bench(tags)] }));
   }
   private static named(id: string): Item {
     const cycle = Object.keys(this.table.cycles).find(k => this.table.cycles[k]!.includes(id));

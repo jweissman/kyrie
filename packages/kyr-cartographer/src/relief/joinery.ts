@@ -207,6 +207,8 @@ export class Joinery extends Solid {
       this.rod(oak, 2, [x * 0.9, y * 0.9, 10], [0, 0, 10]);
     }
     this.turn(oak, 0, 0, 24, 17, 26, 21, 30, 21, 32, 18, 32, 0);
+    this.turn(edge, 0, 0, 32, 16, 32.5, 16, 32.5, 14);
+    for (const [x, y] of [[-10, 7], [10, 7], [0, -12]] as const) { this.orb(dark, x, y, 32, 1.8); }
   }
   private chest(width: number): void {
     this.posts(width - 8, 48, 32, 8);

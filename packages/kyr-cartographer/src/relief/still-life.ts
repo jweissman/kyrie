@@ -1,28 +1,49 @@
 import type { Colour } from './brush';
 import { Solid } from './solid';
 
-const bark: Colour = [99, 57, 34], umber: Colour = [73, 44, 26], sap: Colour = [213, 161, 97];
+const bark: Colour = [99, 57, 34], umber: Colour = [73, 44, 26], sap: Colour = [239, 189, 122];
 const gold: Colour = [210, 155, 65], red: Colour = [134, 48, 33], paper: Colour = [223, 202, 159];
 const stone: Colour = [162, 152, 130], pale: Colour = [202, 193, 166], dark: Colour = [103, 98, 88];
 const water: Colour = [50, 123, 136], light: Colour = [148, 210, 204];
 
 export class StillLife extends Solid {
+  // Crosscut billets on two sleepers. Each upper course settles between the rounds below.
   logs(): void {
-    // Two on the ground and one in the hollow. The ends and the bark share the very same axis.
-    this.angle = this.it.across ? -0.21 : Math.PI / 2 - 0.18;
-    for (const [i, [y, z, x]] of ([[-17, 17, 0], [17, 17, -5], [0, 46, 6]] as const).entries()) {
-      const a = x - 73, b = x + 73;
-      this.rod(i === 1 ? bark : [119, 70, 39], 17, [a, y, z], [b, y, z]);
-      for (const sign of [-1, 1]) {
-        const end = sign < 0 ? a : b;
-        for (const [r, c] of [[14, sap], [10, [175, 112, 60]], [7, sap], [3, bark]] as const) {
-          this.rod(c, r, [end, y, z], [end + sign * (1.6 - r / 12), y, z]);
-        }
+    const [w, depth] = this.align();
+    const n = Math.max(2, Math.floor((w - 40) / 30));
+    this.scale = Math.min(1, w / (n * 30 + 27), depth / 100);
+    const end = n * 15 + 4;
+    this.angle += 0.11 / (n / 4 + 1);
+    for (const y of [-22, 22]) {
+      this.block(umber, 0, y, 0, 2 * end + 12, 12, 8, 1);
+      for (const x of [-end, end]) { this.block(bark, x, y, 7, 8, 9, 40, 2); }
+    }
+    const { dice } = this.it;
+    for (let j = 0; j < Math.min(3, n); j++) {
+      for (let i = 0; i < n - j; i++) {
+        if (j === 2 && i === n - 3) { continue; }
+        const x = (i - (n - 1 - j) / 2) * 30, z = 23 + j * 25.8;
+        this.billet(x, z, dice.between(-37, -30), dice.between(28, 37));
       }
-      for (let j = 0; j < 5; j++) {
-        const t = j * 0.62, v = y + 16.5 * Math.cos(t), h = z + 16.5 * Math.sin(t);
-        this.rod(j % 2 ? umber : [151, 93, 54], 1.7, [a + 4, v, h], [b - j * 7 - 2, v, h]);
-      }
+    }
+  }
+  private billet(x: number, z: number, a: number, b: number): void {
+    const { dice } = this.it;
+    const rind = dice.next() < 0.45 ? bark : umber, heart: Colour = [185, 108, 44];
+    const core = dice.between(6, 10);
+    this.rod(rind, 15, [x, a, z], [x, b, z]);
+    for (const side of [-1, 1]) {
+      const y = side < 0 ? a : b;
+      this.rod(sap, 12.6, [x, y, z], [x, y + side, z]);
+      this.rod(heart, core, [x + 1, y, z - 1], [x + 1, y + 1.5 * side, z - 1]);
+      this.rod([233, 179, 104], core * 0.56, [x + 1, y, z - 1], [x + 1, y + 2 * side, z - 1]);
+      const t = dice.next() * 6.28;
+      this.rod(bark, 1.2, [x + 13 * Math.cos(t), y + side * 1.8, z + 13 * Math.sin(t)],
+        [x + 3 * Math.cos(t), y + side * 2, z + 3 * Math.sin(t)], 0.5);
+    }
+    for (let j = 0; j < 4; j++) {
+      const t = j * 0.77 + dice.between(0.2, 0.6), u = x + 14.5 * Math.cos(t), v = z + 14.5 * Math.sin(t);
+      this.rod(j % 2 ? [144, 86, 48] : [59, 35, 25], 1.6, [u, a + 3, v], [u, b - dice.between(4, 25), v], 1);
     }
   }
   fountain(): void {

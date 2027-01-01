@@ -27,7 +27,7 @@ export class PropPainter {
     const wide = kind === 'inlay' || kind === 'worktable';
     if (wide || kind === 'find') {
       this.craft = new Craft(this.it, this.by);
-      this.craft.timber(prop.name);
+      this.craft.timber(prop, kind === 'worktable');
     }
     const { box: [x, y, w, h], facing } = this.it;
     const across = Math.max(w, h), depth = Math.min(w, h);

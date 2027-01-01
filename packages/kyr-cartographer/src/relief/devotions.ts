@@ -59,13 +59,24 @@ export class Devotions extends Solid {
     this.orb(heart, 0, r * 0.8, z + r * 0.9, r * 0.5, r * 0.3, r * 0.8);
     this.surface.glows = false;
   }
-  // A low board to kneel on, and before it a sloping desk to lean on.
+  // The ends carry both the cushion and the desk. The open middle leaves room for the knees.
   private kneeler(): void {
     this.angle = (this.it.facing + 1) * Math.PI / 2;
-    this.block(oak, 0, 18, 0, 66, 34, 12); this.block(wine, 0, 18, 12, 58, 28, 5);
-    for (const x of [-30, 30]) { this.block(dark, x, -20, 0, 6, 20, 62); }
-    this.block(oak, 0, -24, 8, 56, 5, 50);
-    this.block(oak, 0, -20, 62, 70, 27, 5); this.block(wine, 0, -20, 67, 54, 20, 2);
+    for (const x of [-30, 30]) {
+      this.block(dark, x, 3, 0, 9, 71, 7, 2);
+      this.block(oak, x, -18, 6, 8, 14, 54, 2);
+      this.rod(oak, 4, [x, -17, 42], [x, -4, 60]);
+      this.orb(brass, x, -10, 44, 2.5);
+    }
+    this.block(oak, 0, 18, 6, 67, 34, 6, 2);
+    this.block(wine, 0, 18, 12, 62, 31, 8, 4);
+    this.block(dark, 0, -20, 38, 56, 6, 6);
+    for (const x of [-18, 0, 18]) { this.block(oak, x, -20, 43, x ? 5 : 10, 5, 17); }
+    this.block(oak, 0, -19, 58, 74, 32, 6, 2);
+    this.block(wine, 0, -19, 64, 57, 25, 3, 1);
+    for (const x of [-21, 21]) {
+      this.block(brass, x, -19, 67, 2, 24, 0.6); this.orb(brass, x, 18, 20, 1.6);
+    }
   }
   // Level with the floor, so that one walks over it: a border, the sun, and the lines of a name cut in it.
   private graveslab(): void {

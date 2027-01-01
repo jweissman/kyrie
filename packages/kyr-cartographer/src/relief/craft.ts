@@ -1,4 +1,4 @@
-import type { Motif } from '../prop-patterns';
+import { PropPatterns, type Prop, type Motif } from '../prop-patterns';
 import type { Colour } from './brush';
 import type { Stroke } from './motifs';
 import type { Vertex } from './surface';
@@ -31,11 +31,18 @@ export class Craft extends Treasury {
   }
   private panel = false;
   private finishIndex = 0;
-  timber(name: string): void {
-    for (const ch of name) { this.finishIndex = (this.finishIndex * 31 + ch.charCodeAt(0)) % 5; }
+  private workSurface: ReturnType<typeof PropPatterns.bench> = 'leather bench';
+  timber(prop: Prop, table: boolean): void {
+    if (table) {
+      this.workSurface = PropPatterns.bench(prop.parts.flatMap(p => typeof p.draw === 'string' ? [p.draw] : []));
+    }
+    for (const ch of prop.name) { this.finishIndex = (this.finishIndex * 31 + ch.charCodeAt(0)) % 5; }
   }
   private table(width: number): void {
     const w = 90 * width / this.scale;
+    if (this.workSurface === 'ironbound bench') { this.forgeBench(w); return; }
+    if (this.workSurface === 'draped trestle') { this.trestle(w); return; }
+    if (this.workSurface === 'tiled dresser') { this.dresser(w); return; }
     const hides: Colour[] = [[74, 50, 41], [40, 62, 61], [67, 49, 54], [50, 54, 68], [82, 60, 37]];
     const edge: Colour = [178, 117, 62];
     for (const s of [-1, 1]) {
@@ -51,12 +58,90 @@ export class Craft extends Treasury {
     }
     this.block(dark, 0, 0, 33, w - 4, 76, 5);
     this.block(oak, 0, 0, 37, w, 83, 5, 2);
+    if (this.workSurface === 'writing desk') { this.desk(w); return; }
     this.block(hides[this.finishIndex]!, 0, 0, 41, w - 26, 69, 1.5);
     for (const s of [-1, 1]) {
       const x = s * (w / 2 - 8);
       this.block(edge, x, 0, 42, 7, 79, 2, 1);
       for (const y of [-31, 31]) { this.orb(ink, x, y, 44, 2.8); }
       this.block(brass, 0, s * 31, 42, w - 31, 1.6, 1);
+    }
+  }
+  private forgeBench(w: number): void {
+    const iron: Colour = [64, 66, 74];
+    for (const s of [-1, 1]) {
+      const x = s * (w / 2 - 15);
+      this.block(dark, x, 0, 4, 19, 74, 30);
+      this.block(iron, x, 0, 0, 23, 78, 8, 2);
+      this.block(iron, x, 0, 24, 21, 76, 6);
+    }
+    this.block(oak, 0, 0, 10, w - 2, 13, 10);
+    this.block(dark, 0, 0, 31, w, 83, 10);
+    for (let i = -2; i <= 2; i++) {
+      this.block(i % 2 ? [122, 71, 43] : [133, 81, 51], 0, i * 16, 40, w, 15, 2);
+    }
+    for (const x of [9 - w / 2, w / 2 - 9]) {
+      this.block(iron, x, 0, 30, 13, 86, 13, 1);
+      for (const y of [-32, 0, 32]) { this.orb(steel, x, y, 43, 2.5); }
+    }
+    this.block(iron, -43, 42, 21, 29, 8, 23, 2);
+    this.block(steel, -43, 42, 40, 30, 9, 4);
+    this.rod(iron, 5, [-43, 42, 28], [-43, 48, 28]);
+    this.rod(steel, 2, [-61, 48, 25], [-33, 48, 30]);
+  }
+  private desk(w: number): void {
+    const leather: Colour = [22, 74, 64];
+    this.block(gold, 0, 0, 41, w - 20, 70, 1.3);
+    this.block(leather, 0, 0, 42, w - 24, 66, 0.6);
+    for (const s of [-1, 1]) {
+      const x = s * (w / 2 - 16);
+      for (const y of [-29, 29]) { this.orb(gold, x, y, 42, 3); }
+      this.block(dark, 0, s * 31, 16, w - 36, 13, 19);
+      for (const d of [-1, 1]) {
+        const mid = d * (w - 42) / 4;
+        this.block(oak, mid, s * 38, 18, (w - 48) / 2, 4, 14, 2);
+        this.block(brass, mid, s * 41, 21, 15, 3, 8);
+        this.orb(gold, mid, s * 44, 25, 4);
+      }
+    }
+  }
+  private dresser(w: number): void {
+    const tile: Colour = [53, 98, 107];
+    this.block(dark, 0, 0, 3, w - 18, 72, 36);
+    this.block(oak, 0, 0, 0, w - 10, 76, 6, 2);
+    for (const side of [-39, 39]) {
+      for (const x of [-54, -18, 18, 54]) {
+        this.block(oak, x, side, 8, 33, 6, 27, 2);
+        this.block(dark, x, side * 1.08, 12, 24, 2, 18);
+        this.orb(gold, x, side * 1.14, 24, 3.6);
+      }
+    }
+    this.block(brass, 0, 0, 35, w, 86, 6, 2);
+    this.block([111, 141, 139], 0, 0, 40, 160, 80, 1);
+    for (let i = -4; i < 4; i++) {
+      for (let j = -2; j < 2; j++) {
+        this.block((i + j) % 2 ? tile : [46, 86, 92], 10 + i * 20, 10 + j * 20, 41, 19, 19, 1);
+      }
+    }
+  }
+  private trestle(w: number): void {
+    const linen: Colour = [111, 54, 63], stripe: Colour = [218, 154, 85];
+    for (const s of [-1, 1]) {
+      const x = s * (w / 2 - 24);
+      this.block(dark, x, 0, 0, 16, 80, 7, 2);
+      this.block(oak, x, 0, 5, 12, 12, 32);
+      for (const y of [-29, 29]) { this.rod(oak, 4, [x, 0, 11], [x, y, 36]); }
+    }
+    this.block(dark, 0, 0, 10, w - 21, 8, 7);
+    this.block(oak, 0, 0, 35, w, 79, 7, 2);
+    this.block(linen, 0, 0, 41, w - 20, 82, 1.5);
+    for (const s of [-1, 1]) {
+      for (const x of [w / 2 - 16, w / 2 - 21]) { this.block(stripe, s * x, 0, 42, 2, 82, 1); }
+      for (let i = 0; i < 16; i++) {
+        const x = (i - 7.5) * 10, y = s * (41 + i % 2), z = 19 - (i % 3);
+        this.block(i % 2 ? linen : [95, 44, 54], x, y, z, 10, 3, 42 - z);
+        this.block(stripe, x, y + s * 1.6, z + 5, 10, 1, 3);
+      }
     }
   }
   private plaque(width: number): void {

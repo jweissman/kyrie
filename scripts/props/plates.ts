@@ -8,7 +8,7 @@ import { Inventory, type Item } from './inventory';
 
 // Render a tray at a time. Each tile keeps the floor, light and contact shadows of the game.
 export class Plates {
-  private static readonly side = 112;
+  private static readonly side = 196;
   static room(record: Structure): string {
     const plan = StructurePlan.of(record), [x, y, w, h] = plan.rooms[0]!.at;
     const view = new PlanRelief(plan, 40, { part: [x - 1, y - 3, w + 2, h + 4], close: true });
@@ -17,7 +17,7 @@ export class Plates {
   static of(items: readonly Item[]): string[] {
     const pictures = items.map(() => '');
     const rooms = [...Studies.arrangements(), ...(Object.keys(courts) as Quarter[]).map(id => TownCourts.record(id))];
-    const trays = new Map<string, { cell: number; ids: number[] }>();
+    const trays = new Map<string, { cell: number; compact: boolean; ids: number[] }>();
     for (const [i, item] of items.entries()) {
       if (item.group === 'trace') {
         pictures[i] = this.trace(rooms, item.id);
@@ -33,14 +33,16 @@ export class Plates {
       }
       const size = Math.max(item.size[0], item.size[1]);
       const cell = size > 3 ? 8 : size === 3 ? 5.6 : size === 2 ? 4 : 2.8;
-      const key = cell + '/' + this.ground(item);
-      if (!trays.has(key)) { trays.set(key, { cell, ids: [] }); }
+      const compact = item.group === 'profession' || item.group === 'motif';
+      const key = [cell, compact, this.ground(item)].join('/');
+      if (!trays.has(key)) { trays.set(key, { cell, compact, ids: [] }); }
       trays.get(key)!.ids.push(i);
     }
-    for (const { cell, ids } of trays.values()) {
-      for (let n = 0; n < ids.length; n += 36) {
-        const group = ids.slice(n, n + 36);
-        const plate = this.draw(group.map(i => items[i]!), cell);
+    for (const { cell, compact, ids } of trays.values()) {
+      const batch = compact ? 36 : 16;
+      for (let n = 0; n < ids.length; n += batch) {
+        const group = ids.slice(n, n + batch);
+        const plate = this.draw(group.map(i => items[i]!), cell, compact);
         group.forEach((i, j) => { pictures[i] = plate[j]!; });
       }
     }
@@ -64,8 +66,8 @@ export class Plates {
       ] });
   }
   private static edge(item: Item): string {
-    const boat = item.cycle === 'barges', span = boat ? 8 : 4;
-    const plan = this.plan(10, 8), [x, y] = plan.rooms[0]!.at, unit = this.side / span;
+    const boat = item.cycle === 'barges', span = boat ? 8 : 4, side = 192;
+    const plan = this.plan(10, 8), [x, y] = plan.rooms[0]!.at, unit = side / span;
     plan.fixtures = [this.fixture(item, x + 5, y + (boat ? 4.5 : 0.5))];
     if (boat) {
       plan.shapes = { ...plan.shapes!, marks: [{ lies: 'water', at: [
@@ -74,7 +76,7 @@ export class Plates {
     }
     const pic = new PlanRelief(plan, unit).picture('one');
     const top = boat ? y : y - (item.kind === 'rathole' ? 2 : 2.7);
-    return this.crop(pic, (x + 5 - span / 2 - pic.box[0]) * unit, (top - pic.box[1]) * unit, this.side);
+    return this.crop(pic, (x + 5 - span / 2 - pic.box[0]) * unit, (top - pic.box[1]) * unit, side);
   }
   private static wall({ id, group, value }: Item): string {
     const plan = this.plan(6, 5), [x, y] = plan.rooms[0]!.at, unit = 42;
@@ -88,7 +90,8 @@ export class Plates {
     return this.crop(pic, (x + 1 - pic.box[0]) * unit, (y - pic.box[1] - (group === 'window' ? 3.2 : 2.55)) * unit, unit * 4);
   }
   private static fixture({ kind, id, group, size: [w, h] }: Item, x: number, y: number): PlanFixture {
-    const fixture: PlanFixture = { room: 'one', kind: kind ?? 'effigy', at: [x - w / 2, y - h / 2, w, h], facing: 1 };
+    const fixture: PlanFixture = { room: 'one', kind: kind ?? 'effigy', at: [x - w / 2, y - h / 2, w, h],
+      facing: kind === 'kneeler' ? 3 : 1 };
     if (group === 'setting') { fixture.laid = id as StructureLaid; }
     else if (group === 'cut') { fixture.cut = id as StructureCut; }
     else if (group === 'motif') {
@@ -97,17 +100,21 @@ export class Plates {
     return fixture;
   }
   private static ground(item: Item): 'grass' | 'earth' | 'water' | 'stone' | 'ice' {
+    if (item.group === 'motif') { return 'stone'; }
     if (item.kind === 'lily' || item.kind === 'koi') { return 'water'; }
     if (item.kind === 'iceform' || item.kind === 'serac') { return 'ice'; }
-    if (item.cycle === 'landforms' || item.kind === 'pricklypear') { return 'earth'; }
+    if (item.cycle === 'landforms' || item.kind === 'pricklypear' || item.kind === 'logs') { return 'earth'; }
     if (item.cycle === 'wild plants' || item.kind === 'canopy' || item.subject === 'landscape'
-      || ['blossom', 'cypress', 'hedge', 'flowers', 'topiary', 'rosebower'].includes(item.id)) { return 'grass'; }
+      || ['skep', 'sundial', 'blossom', 'cypress', 'hedge', 'flowers', 'topiary', 'rosebower'].includes(item.id)) {
+      return 'grass';
+    }
     return 'stone';
   }
-  private static draw(items: Item[], cell: number): string[] {
-    const unit = Math.round(this.side / cell), cols = Math.min(6, items.length), rows = Math.ceil(items.length / cols);
+  private static draw(items: Item[], cell: number, compact: boolean): string[] {
+    const unit = Math.round((compact ? 112 : this.side) / cell);
+    const cols = Math.min(compact ? 6 : 4, items.length), rows = Math.ceil(items.length / cols);
     // Leave room above each row for a finial or the crown of a tree. Flat drawings and benches share a level.
-    const gap = items.every(i => i.group === 'profession' || i.group === 'motif') ? 0 : 2.5;
+    const gap = compact ? 0 : 2.5;
     const step = cell + gap, w = Math.ceil(cols * cell) + 4, h = Math.ceil(rows * step) + 5;
     const plan = this.plan(w, h), [x, y] = plan.rooms[0]!.at, lies = this.ground(items[0]!);
     if (lies !== 'stone') {
