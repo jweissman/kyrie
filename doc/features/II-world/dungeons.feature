@@ -1805,7 +1805,9 @@ Feature: Dungeons and sites
   Scenario: A key pressed moves the figure as soon in the full hall as it does in the bare room
     Wanted: "the bare client without effects and the simpler room is _so_ much more perceptually responsive" | the owner, 31 December
       (asks/2026-12-31-the-path-to-the-survival-game.md; DR-692)
+    The measure: the arena as it is on main at 5d41243b40, one great hall on a plain canvas, in Chrome on Windows, a window of 1622 by
+      1138 at one point to a pixel: the page and the window that the owner said it of
     How: the time from a key to the first picture with the figure moved, and the evenness of the next sixty, measured in four: the plain room
-      and the great hall, each bare and with its effects; then the cause in each step between. Acceptance: with everything on, the middle and
-      the worst of twenty presses are within one frame of the bare room's; a key puts every effect off and on, to compare by hand; the owner
-      cannot tell the two apart with their eyes on the figure
+      and the great hall, each bare and with its effects; then the cause in each step between. Acceptance: with everything on, the middle
+      and the worst of twenty presses are within one frame of the measure's; a key puts every effect off and on, to compare by hand, and
+      the page opens with them off until the owner cannot tell the two apart with their eyes on the figure
