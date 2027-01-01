@@ -28,7 +28,7 @@ const roles = {
     'bay-tree potted-aloe copper-beech pear-tree white-thorn juniper books balance sundial moon-wheel panel ewer',
     'toolrail phials axe-block votive-brazier hanging-bell seven-lights incense-boat libation pilgrim-wheel fishbasket',
     'candlestand oillamp litlamp candles lantern pit-lantern snow-cairn figurine poet-bust urn sacks striped-jar fire',
-    'mushroom skep gem blue-spar',
+    'mushroom skep gem blue-spar jar',
   ],
   ground: [
     'bracken heather fireweed bulrush lily drain rubble web bones rathole spilt fallen roots basalt tidepool rock',
@@ -72,7 +72,7 @@ const materials = {
   ice: ['iceform serac'],
   straw: ['skep hay'],
   wicker: ['fishbasket eel-pot'],
-  pottery: ['urn striped-jar'],
+  pottery: ['urn striped-jar jar'],
   paper: ['books'],
   water: ['koi tidepool'],
   wax: ['candles'],

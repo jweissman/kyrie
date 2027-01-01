@@ -94,6 +94,11 @@ export class Inventory {
       return { ...this.entry(kind, 'fixture', subject), kind, tags: ['pond', 'water', kind === 'koi' ? 'carp' : 'pad'],
         source: 'StructureFixture · place over a water mark', value: { kind, at: [0, 0, 1, 1], facing: 1 } };
     }
+    if (kind === 'jar') {
+      return { ...this.entry(kind, 'fixture', subject), kind, label: 'store jar',
+        source: 'HarbourBay · StructureFixture', rooms: ['Salt Quay'], tags: ['harbour', 'harbor', 'clay', 'warehouse'],
+        value: { kind, at: [0, 0, 1, 1], facing: 1 } };
+    }
     if (Harbour.has(kind)) {
       const [w, h, cycle, mount] = harbour[kind];
       return { ...this.entry(kind, 'fixture', subject), kind, cycle, size: [w, h],

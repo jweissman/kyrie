@@ -199,6 +199,16 @@ describe('fittings in their rooms', () => {
     }
     expect(Inventory.all().find(i => i.id === 'skep')?.tags).toContain('beehive');
   });
+  it('keeps the store jar of the Salt Quay distinct from the small drawing of a jar', () => {
+    const items = Inventory.all().filter(i => i.id === 'jar');
+    expect(items.find(i => i.group === 'motif')?.value).toEqual(['jar']);
+    const jar = items.find(i => i.group === 'fixture');
+    expect(jar).toMatchObject({ material: 'pottery', subject: 'storage', rooms: ['Salt Quay'] });
+    const room = StructurePlan.of(stood('yard')), [x, y] = room.rooms[0]!.at;
+    const at = [x + 2, y + 2, 1, 1] as const;
+    const { things } = new PlanRelief({ ...room, fixtures: [{ at, room: 'one', kind: 'jar', facing: 1 }] }, 32);
+    expect(things.surfaces!.size).toBeGreaterThan(0);
+  });
   it('matches the trade to the frame below the tools, keeping the same two squares', () => {
     const room = StructurePlan.of(stood('ward')), [x, y] = room.rooms[0]!.at;
     const items = Inventory.all(), edges = new Set<number | bigint>();

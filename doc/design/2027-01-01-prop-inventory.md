@@ -43,9 +43,9 @@ surface. The room studies also connect related objects across different uses.
 | Focus | 43 | 20 | 4 |
 | Support | 49 | 12 | 2 |
 | Rhythm | 33 | 7 | 4 |
-| Accent | 30 | 10 | 5 |
+| Accent | 31 | 11 | 5 |
 | Ground | 17 | 11 | 3 |
-| Total | 172 | 60 | 18 |
+| Total | 173 | 61 | 18 |
 
 The nine samples are the first four places and the five town courts. Count a fixture once across their
 union. Keep the studies separate so a demonstration cannot improve the result for the places being

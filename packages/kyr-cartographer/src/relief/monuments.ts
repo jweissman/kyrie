@@ -7,7 +7,8 @@ const gold: Colour = [209, 160, 76], bronze: Colour = [152, 94, 44], dark: Colou
 const pall: Colour = [52, 69, 81], red: Colour = [136, 38, 43], wax: Colour = [229, 209, 169];
 
 export class Monuments extends Solid {
-  private static readonly pieces = ['pillar', 'altar', 'tomb', 'bier', 'coffin', 'idol', 'obelisk', 'bell', 'urn'] as const;
+  private static readonly pieces = ['pillar', 'altar', 'tomb', 'bier', 'coffin', 'idol', 'obelisk', 'bell', 'urn',
+    'jar'] as const;
   static paint(kind: StructureThing, it: Placed, by: ThingBrush): boolean {
     const piece = this.pieces.find(p => p === kind);
     if (!piece) { return false; }
@@ -139,6 +140,20 @@ export class Monuments extends Solid {
     this.turn(gold, 0, 0, 52, 22, 56, 22, 57, 20);
     this.rod(dark, 6, [-48, 0, 81], [48, 0, 81]);
     for (const x of [-6, 6]) { this.rod(gold, 3, [x, 0, 66], [x, 0, 87]); }
+  }
+  // A broad store jar as on the Salt Quay. The lip turns down inside the pot.
+  private jar(): void {
+    const clay: Colour = [176, 85, 51], slip: Colour = [218, 132, 78];
+    this.turn(clay, 0, 0, 0, 19, 4, 21, 14, 27, 27, 33, 38, 34, 49, 31, 57, 24, 60, 22);
+    this.turn(slip, 0, 0, 59, 22, 63, 26, 66, 25, 66, 21, 63, 19, 59, 19);
+    this.turn(clay, 0, 0, 59, 19, 48, 19);
+    this.turn(dark, 0, 0, 48, 19, 48, 0);
+    for (const z of [39, 45]) { this.turn(wax, 0, 0, z, 35 - (z - 39) / 4, z + 2, 34 - (z - 39) / 4); }
+    for (const s of [-1, 1]) {
+      this.rod(clay, 2.8, [s * 26, 0, 53], [s * 37, 0, 50]);
+      this.rod(clay, 2.8, [s * 37, 0, 50], [s * 37, 0, 40]);
+      this.rod(clay, 2.8, [s * 37, 0, 40], [s * 32, 0, 35]);
+    }
   }
   private urn(): void {
     const clay: Colour = [167, 83, 47];

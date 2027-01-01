@@ -28,7 +28,7 @@ export const fittings = {
   settle: 'seating', daybed: 'rest', foldingbench: 'seating', cedartub: 'bathing', laver: 'bathing', ewer: 'bathing',
   pillar: 'architecture', tomb: 'memorial', bier: 'memorial', altar: 'ritual', statue: 'sculpture',
   brazier: 'light', bench: 'seating', table: 'workshop', stool: 'seating', bed: 'rest', shelf: 'storage',
-  crate: 'storage', barrel: 'storage', urn: 'storage', fire: 'warmth', throne: 'seating', rack: 'storage',
+  crate: 'storage', barrel: 'storage', jar: 'storage', urn: 'storage', fire: 'warmth', throne: 'seating', rack: 'storage',
   anvil: 'workshop', hearth: 'warmth', rubble: 'ruin', web: 'ruin', roots: 'landscape', spike: 'defence',
   mushroom: 'landscape', bones: 'ruin', chest: 'storage', pew: 'seating', highaltar: 'ritual', kneeler: 'ritual',
   graveslab: 'memorial', candlestand: 'light', oillamp: 'light', litlamp: 'light', coldoven: 'food',
