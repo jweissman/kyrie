@@ -25,6 +25,7 @@ import { QuantityMeasures, type Measure, type Reading, type Readings } from './m
 import { QuantityWalks } from './walks';
 import { QuantityDelver } from './delver';
 import { QuantityExpeditions } from './expeditions';
+import { QuantityPace } from './pace';
 import { QuantityProvinces } from './provinces';
 import { QuantityCallings } from './callings';
 import { QuantityLeads } from './leads';
@@ -155,6 +156,7 @@ export class Quantity {
     }
   }
   static async run(args: string[]): Promise<number> {
+    QuantityPace.set();
     const groups = (this.option(args, 'only')?.split(',') ?? ['walks', 'delve', 'expeditions', 'callings', 'leads', 'origins',
       'countries', 'stranded', 'paintings', 'texts', 'budget', 'differs']) as Group[];
     const seeds = this.option(args, 'seeds')?.split(',') ?? this.seeds, lives = this.option(args, 'lives');

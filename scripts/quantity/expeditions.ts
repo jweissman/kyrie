@@ -16,7 +16,7 @@ import { QuantityDays } from './days';
 import { QuantityWay } from './way';
 import { QuantityReturns } from './returns';
 import { QuantityCare } from './care'; import { QuantityHands } from './hands'; import { QuantityWaits } from './waits';
-import { QuantityTrace } from './expedition-trace'; import { Played } from '../../test/support/played'; import { FavourAsked } from '../../test/support/favour-asked';
+import { QuantityTrace } from './expedition-trace'; import { QuantityPace } from './pace'; import { Played } from '../../test/support/played'; import { FavourAsked } from '../../test/support/favour-asked';
 
 // Five expeditions on the reference seed (OR-1390, the economy review's Priority 0: doc/reviews/conflict-economy-
 // boredom-stimulation.md §8, §9): a rung-3 player with an explicit policy, not a search.
@@ -100,18 +100,18 @@ export class QuantityExpeditions {
     const { journey } = await PlayTool.start(PlayTool.parse(['--world', seed, '--as', this.as,
       '--opening', 'none', '--origin', this.origin]));
     const s = journey.session, out: Trip[] = [], start = this.coin(s), wares = QuantityLadder.wares(s.campaign);
-    watch?.start(s);
+    watch?.start(s); QuantityPace.begin(`${seed} ${this.as}`);
     this.takes = QuantityDungeon.takes(s.campaign, 'region__s1_ud_site');
     let last = QuantityReturns.snapshot(s);
     const seen = new Map<string, Set<string>>();
     for (let n = 1; n <= trips && s.campaign.running && this.standing(s) && (watch?.on(s, out) ?? true); n++) {
-      const trip = await this.trip(s, n, seen), now = QuantityReturns.snapshot(s);
+      QuantityPace.trips(n); const trip = await this.trip(s, n, seen), now = QuantityReturns.snapshot(s);
       trip.changed = { ...trip.changed, ...QuantityReturns.compare(last, now) };
       out.push(trip);
       last = now;
     }
     this.ladder = QuantityLadder.of(start, wares, out); this.session = s;
-    return out;
+    QuantityPace.end(`home, ${out.at(-1)?.approach.turned ?? 'no trip made'}`); return out;
   }
   // The town's wares and the purse at the start and each return, as the ladder reads them (OR-1125); and what each
   // level of the dungeon held to carry home before the first went down (OR-1129).
@@ -130,7 +130,7 @@ export class QuantityExpeditions {
       const trips = await this.run(5, { grammar: true }, seed);
       first ??= { trips, takes: this.takes };
       ladders[seed] = this.ladder!; lives[seed] = trips;
-      entered[seed] = await QuantityProvinces.enter(this.session!, seed);
+      QuantityPace.begin(`${seed} the provinces`); entered[seed] = await QuantityProvinces.enter(this.session!, seed); QuantityPace.end(`${entered[seed]} entered`);
     }
     for (const seed of wider) { await this.run(5, { grammar: true }, seed); ladders[seed] = this.ladder!; }
     return { ...first!, ladder: QuantityLadder.median(ladders), lives, entered };
@@ -497,7 +497,7 @@ export class QuantityExpeditions {
 }
 
 if (import.meta.main) {
-  const grammar = !process.argv.includes('--before'), at = process.argv.indexOf('--seed');
+  QuantityPace.set(); const grammar = !process.argv.includes('--before'), at = process.argv.indexOf('--seed');
   const seed = at > 0 ? process.argv[at + 1]! : QuantityExpeditions.seed;
   const n = Number(process.argv[process.argv.indexOf('--trips') + 1]) || 5;
   for (const t of await QuantityExpeditions.run(n, { grammar }, seed)) { console.log(JSON.stringify(t)); }
