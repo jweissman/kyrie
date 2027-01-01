@@ -32,9 +32,14 @@ export class Turf {
   }
   private laid(rgb: Float32Array): void {
     const { sheet, sheet: { wide, tall, unit, open } } = this, { gravel } = Turf;
-    const land = new Float32Array(rgb.length), solid = new Float32Array(wide * tall).fill(1);
-    Terrain.lay(sheet, 'forest', [land, solid]);
     const [grass, path] = [this.where('grass'), this.where('path')];
+    const land = new Float32Array(rgb.length), solid = new Float32Array(wide * tall);
+    const [l, t, r, f] = sheet.near;
+    for (let y = t; y < f; y++) {
+      const row = grass.read(y);
+      for (let x = l, s = y * wide + l; x < r; x++, s++) { if (row[x]) { solid[s] = open.at[s]!; } }
+    }
+    Terrain.lay(sheet, 'forest', [land, solid]);
     const grains = [Grain.of(unit * 2.2, 27), Grain.of(unit * 0.5, 28), Grain.of(Math.max(1.5, unit * 0.09), 29),
       Grain.of(unit * 1.6, 30)];
     const rows = [sheet.row(), sheet.row(), sheet.row(), sheet.row()] as const;

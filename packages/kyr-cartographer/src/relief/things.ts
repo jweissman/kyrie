@@ -30,12 +30,14 @@ export class Things {
   private constructor(to: ThingPaint, private readonly face: Colour, private readonly own: boolean) {
     this.by = new ThingBrush(to);
   }
+  // What takes long to paint, and lights nothing.
+  private static readonly great: ReadonlySet<PlanFixture['kind']> = new Set<PlanFixture['kind']>(['canopy', 'statue', 'figure', 'effigy']);
   static of(plan: FloorPlan, to: ThingPaint): Lamp[] {
     const { on } = to, things = new Things(to, Stones.of(plan).face, !!plan.shapes);
     for (const f of plan.fixtures) {
-      if (f.kind === 'canopy' || Grown.isTree(f.kind)) {
+      if (Things.great.has(f.kind) || Grown.isTree(f.kind)) {
         // A wall-sized tile need not grow the rest of the forest. Include the crown and its shadow.
-        const [x, y, w, h] = f.at, { unit, left, top } = on.from, reach = Math.max(w, h) * 1.6;
+        const [x, y, w, h] = f.at, { unit, left, top } = on.from, reach = Math.max(w, h) * 1.6 + 2;
         if (x + w + reach < left || y + h + reach < top || x - reach > left + on.wide / unit
           || y - reach > top + on.tall / unit) { continue; }
       }

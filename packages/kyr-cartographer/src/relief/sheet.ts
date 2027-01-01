@@ -31,11 +31,21 @@ export class Sheet {
   // points to a square.
   readonly paved: ReadonlyMap<number, 'slabs' | 'setts'>;
   readonly ground?: Field;
+  // The points that are to be seen of it, or are so near them that they may be (PlanRelief): what is laid on the rest
+  // is laid for nothing.
+  get near(): readonly [left: number, top: number, right: number, foot: number] {
+    const { unit, wide, tall, from: { left, top }, how: { part } } = this, far = Sheet.about;
+    if (!part) { return [0, 0, wide, tall]; }
+    const [x, y, w, h] = part;
+    return [Math.max(0, (x - far - left) * unit), Math.max(0, (y - far - top) * unit),
+      Math.min(wide, (x + w + far - left) * unit), Math.min(tall, (y + h + far - top) * unit)];
+  }
+  private static readonly about = 6;
   // How near a wall is to where an event has gone through it, four points to a square.
   readonly broken?: Field;
   constructor(readonly plan: FloorPlan, readonly unit: number,
     readonly from: { left: number; top: number; across: number; down: number },
-    readonly how: { corner: Point; close?: boolean; cold?: boolean } = { corner: [from.left, from.top] }) {
+    readonly how: { corner: Point; close?: boolean; cold?: boolean; part?: Box } = { corner: [from.left, from.top] }) {
     const { corner } = how;
     this.off = [Math.round((from.left - corner[0]) * unit), Math.round((from.top - corner[1]) * unit)];
     this.wide = Math.round(from.across * unit); this.tall = Math.round(from.down * unit);

@@ -6,7 +6,7 @@ import { availableParallelism } from 'node:os';
 export class TileHands {
   static readonly most = 4;
   // In megabytes: the most that one of them has been seen to take, with something over; and whoever sets them to work.
-  static readonly each = 600;
+  static readonly each = 700;
   static readonly first = 450;
   static of(most: number, there = this.there(), workers = availableParallelism()): number {
     return Math.max(1, Math.min(most, workers, Math.floor((there / 2 - this.first) / this.each)));

@@ -2,6 +2,7 @@ import type { Point } from '../plan-types';
 import type { StructureSpan } from '../structure-types';
 import { Brush, type Colour } from './brush';
 import type { Field } from './field';
+import { Shade } from './shade';
 import type { Sheet } from './sheet';
 import { Surface, type Vertex } from './surface';
 import { ThingBrush } from './thing-brush';
@@ -37,10 +38,16 @@ export class Arches {
     }
   }
   // How much of each point of a floor lies in the shadow of any: eight to a square.
-  static shadow({ plan: { shapes }, wide, tall, unit, from: { left, top } }: Sheet): Field | undefined {
+  static shadow({ plan: { shapes }, from: { left, top, across, down } }: Sheet): Field | undefined {
+    const unit = Shade.samples, near = (shapes?.spans ?? []).filter(({ from: [x, y], to: [u, v], ...of }) => {
+      // No farther than it falls, to the right and down.
+      const far = of.wide + of.foot + of.rise + of.over + (of.parapet ?? 0);
+      return Math.max(x, u) + far > left && Math.min(x, u) - far < left + across && Math.max(y, v) + far > top
+        && Math.min(y, v) - far < top + down;
+    });
     if (!shapes?.spans?.length) { return undefined; }
-    const on = new Brush(wide, tall, { unit, left, top });
-    for (const span of shapes.spans) {
+    const on = new Brush(across * unit, down * unit, { unit, left, top });
+    for (const span of near) {
       const one = new Arches(on, span, [0, 0, 0]);
       one.surface.tree(); one.stones();
     }
