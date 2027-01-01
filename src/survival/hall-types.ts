@@ -46,7 +46,8 @@ export interface Standing { tick: number; hp: number; of: number; level: number;
   likenesses: readonly Likeness[]; images: number; things?: number }
 export interface Rolling { id: number; at: Place }
 // One who looks like whoever plays: a likeness that runs and draws foes off, or a double that casts.
-export interface Likeness { id: string; as: 'likeness' | 'double'; at: Place }
+// faces: which way it looks, as an angle, where that is not the way it goes.
+export interface Likeness { id: string; as: 'likeness' | 'double'; at: Place; faces?: number }
 // A spell that stands in a slot (HallSlots), by its name in the rules; the missile stands in the first.
 export type SpellId = 'magic_missile' | 'burning_hands' | 'force_shield' | 'flaming_sphere' | 'web' | 'fireball'
   | 'invulnerability' | 'protection_from_arrows';
