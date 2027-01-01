@@ -32,7 +32,8 @@ describe('a refusal', () => {
   });
   it('says that they refuse before what they have against the company, where the reason does not (OR-14240)', async () => {
     const t = await Tiny.start(store.replace('Myriil will not deal with you until the loss of Morrow\'s ride is made good.',
-      'Myriil keeps a drawer of unpaid notes, and every one has a crest on it.'), { horizon: [], unread: true });
+      'Myriil keeps a drawer of unpaid notes, and every one has a crest on it.')
+      .replace('Assert refusesService(keeper, party). }', 'Assert refusesService(keeper, party). Assert soured(keeper, party). }'), { horizon: [], unread: true });
     await t.play('Wait a while');
     expect(wanting(t, /loaf/)).toBe('Myriil will not serve you. Myriil keeps a drawer of unpaid notes, and every one has a crest on it.');
   });
