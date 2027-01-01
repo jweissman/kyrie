@@ -3,7 +3,8 @@
 // place: where on the sheet, and where in the shape. turn: which way it goes, how flat it is, how strong. own: two
 // numbers of its own, and how far up its grain has gone. stands: its middle and its size, in squares of the floor; and
 // how far from the eye it is, by which what stands before it hides it.
-export const corners = `attribute vec4 place, shape, turn, own, stands; varying vec2 at; varying vec4 form, turned, self, stood;
+export const corners = `attribute vec4 place, shape, turn, own, stands;
+varying vec2 at; varying vec4 form, turned, self, stood;
 void main() { at = place.zw; form = shape; turned = turn; self = own; stood = stands;
   gl_Position = vec4(place.xy, stands.w, 1.0); }`;
 
