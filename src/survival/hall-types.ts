@@ -73,7 +73,7 @@ export type Happening =
   | { kind: 'stopped'; bolt: number; by: 'wall' | 'reach' | 'nobody'; at: Place }
   | { kind: 'swings'; who: string }
   | { kind: 'touches'; ability: string; who: string }
-  | { kind: 'fans'; at: Place; way: Place; far: number }
+  | { kind: 'fans'; at: Place; way: Place; far: number; lasts?: number }
   | { kind: 'spins'; web: number; at: Place; far: number; lasts: number }
   | { kind: 'frays'; web: number; burnt: boolean }
   | { kind: 'gathers'; ability: string; lasts: number }

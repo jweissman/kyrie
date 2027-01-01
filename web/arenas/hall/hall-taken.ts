@@ -24,6 +24,8 @@ export class HallTaken {
   static meets(this: void, who: string): { large: number; up: number; round: number } {
     return HallTaken.of[HallTaken.kind(who)] ?? HallTaken.of.goblin;
   }
+  // How large what somebody of a level does is seen to be, one being the least: half as large again at the twelfth.
+  static grown(level: number): number { return Math.min(1.8, 1 + Math.max(0, level - 1) * 0.045); }
   // How strong the last blow was that somebody took, from 0.15 to 1.
   static strong({ kind, struck }: Rat): number {
     return struck ? Force.strong({ ...struck, large: HallTaken.of[kind].large }) : 0;

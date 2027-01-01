@@ -1,0 +1,134 @@
+import type { Effect, Point } from '../effect-types';
+import { FireParts as F, type Held, type Shown } from './fire-parts';
+import { widths } from './jet-body';
+import type { Piece } from './piece';
+
+// Both hands at a moment of it: when, in seconds since they were first held out; where each is; and which way they were
+// held then, a length of one along the floor.
+export interface Aimed { t: number; hands: readonly [Held, Held]; way: Point }
+// Flames out of both hands (OR-14319, DR-717). aimed: the moments of it, the oldest first; far: how far they go; lasts:
+// for how long they are held; large: how great they are, one being the least; burnt: the places of the floor that they have been over, and when; among: who stands
+// there, and how wide.
+export interface Jets { key: string; aimed: readonly Aimed[]; far: number; lasts: number;
+  large: number; burnt: readonly { at: Point; t: number }[]; among: readonly { at: Point; round: number }[] }
+
+// Burning Hands, made by hand: fire gathers in both palms; two streams of it roar out and are held, bent by every turn
+// of whoever holds them, for what has left a hand goes on the way that it was sent. They fall to the floor, part round
+// whoever stands there and roll up at their ends; and the floor smoulders where they have been.
+export class BurningHands {
+  // For how long it is gathered; how long what leaves a hand is on its way; for how long the floor smoulders; and the
+  // whole of it after the hands are let down.
+  static readonly times = { gathers: 0.16, runs: 0.52, smoulders: 3.4 } as const;
+  private static readonly slows = 4.6;
+  private static readonly nodes = 12;
+  // How far out something is, so long after it left the hand, in parts of the whole.
+  private static out(age: number): number {
+    const { slows, times: { runs } } = this;
+    return (1 - Math.exp(-age * slows)) / (1 - Math.exp(-runs * slows));
+  }
+  static over({ lasts }: Pick<Jets, 'lasts'>): number { return lasts + this.times.smoulders + 0.6; }
+  private static when(aimed: readonly Aimed[], t: number): Aimed {
+    const i = aimed.findIndex(a => a.t >= t);
+    if (i <= 0) { return aimed[i ? aimed.length - 1 : 0]!; }
+    const [a, b] = [aimed[i - 1]!, aimed[i]!], u = (t - a.t) / (b.t - a.t || 1), mix = (x: number, y: number): number =>
+      x + (y - x) * u;
+    const held = (n: 0 | 1): Held => ({ at: [mix(a.hands[n].at[0], b.hands[n].at[0]),
+      mix(a.hands[n].at[1], b.hands[n].at[1])], up: mix(a.hands[n].up, b.hands[n].up) });
+    const [x, y] = [mix(a.way[0], b.way[0]), mix(a.way[1], b.way[1])], off = Math.hypot(x, y) || 1;
+    return { t, hands: [held(0), held(1)], way: [x / off, y / off] };
+  }
+  // Where what left one of the hands so long ago is now. side: -1 for the left.
+  private static place({ aimed, far }: Jets, t: number, { age, side }: { age: number; side: number }): Held {
+    const { hands, way: [x, y] } = this.when(aimed, t - age), { at, up } = hands[side < 0 ? 0 : 1], out = this.out(age);
+    // They draw together, and then part a little.
+    const go = far * 1.08 * out, aside = side * (0.1 * Math.min(1, out * 4) + 0.62 * out ** 1.6);
+    // Down to the floor by the middle of its way, and up again as it slows and rolls.
+    return { at: [at[0] + x * go - y * aside, at[1] + y * go + x * aside],
+      up: up + (0.34 - up) * F.soft(out / 0.6) + 0.75 * F.soft((out - 0.68) / 0.32) ** 1.5 };
+  }
+  static at(one: Jets, t: number): Shown {
+    const { gathers } = this.times, { aimed, lasts } = one;
+    if (!aimed.length) { return F.nothing; }
+    const among: Piece[] = [], lights: Effect[] = [];
+    for (const side of [-1, 1]) {
+      if (t < gathers + 0.1) { among.push(this.palm(one, t, side)); }
+      for (const p of this.jet(one, t, side)) { among.push(p); }
+    }
+    const on = F.soft((t - gathers * 0.6) / 0.16) * (1 - F.soft((t - lasts) / 0.5));
+    const waver = 1 + 0.1 * Math.sin(t * 19) * Math.sin(t * 7.3 + 1);
+    for (const [i, age] of [0.05, 0.16, 0.36].entries()) {
+      const { at } = this.place(one, t, { age: Math.min(age, t), side: 0.01 });
+      if (on > 0.01) { lights.push(F.light(`${one.key}/${i}`, at, 2.1 + 0.9 * i, (0.9 + 0.35 * i) * on * waver)); }
+    }
+    return { under: this.floor(one, t), among: among.sort(F.rows), over: this.embers(one, t), lights };
+  }
+  private static palm({ key, aimed }: Jets, t: number, side: number): Piece {
+    const { gathers } = this.times, { hands } = aimed.at(-1)!, part = F.soft(t / gathers), off = 1 - F.soft((t - gathers) / 0.1);
+    return F.ball(`${key}/palm/${side}`, hands[side < 0 ? 0 : 1], { R: 0.05 + 0.1 * part, long: 0.16, way: [0, 1],
+      flow: t * 5, heat: 0.7 + 0.5 * part, strong: part * off });
+  }
+  // One stream, in lengths by rows of the floor, so that whoever stands in it has some of it before them.
+  private static jet(one: Jets, t: number, side: number): Piece[] {
+    const { times: { gathers, runs }, nodes } = this, { key, lasts, far, large } = one, since = t - gathers;
+    const [near, last] = [Math.max(0, t - lasts), Math.min(since, runs)];
+    if (last - near < 0.02) { return []; }
+    const ages = Array.from({ length: nodes + 1 }, (_, i) => near + (last - near) * (i / nodes) ** 1.35);
+    const line = ages.map(age => this.place(one, t, { age, side })), whole = far * 1.08;
+    const went = ages.map(age => whole * this.out(age)), [a, b] = F.own(`${key}/${side}`), out: Piece[] = [];
+    const long = Math.max(0.3, went.at(-1)! / (last < runs ? 0.9 : 1)), met = this.met(one, line, went);
+    for (let i = 0; i < nodes; i += 3) {
+      const part = line.slice(i, i + 4), [from, to] = [went[i]!, went[i + 3]!], row = part.reduce((n, p) => n + p.at[1], 0) / 4;
+      out.push({ of: 'fireJet', at: part[0]!.at, up: part[0]!.up, row: row + 0.12, box: [0, 0, 0, 0], line: part,
+        turns: [line[i - 1], line[i + 4]],
+        wides: [this.wide(from) * one.large, this.wide(to) * one.large], form: [from, to, 1.12 * (1 - 0.5 * F.soft((t - lasts) / runs)), t * 7.5],
+        turned: [...met[0]!, long], stood: met[1]!, self: [a, b, near ? went[0]! : 0, large] });
+    }
+    return out;
+  }
+  private static wide(far: number): number { return widths.root + widths.grows * far; }
+  // The two who stand nearest the middle of a stream: how far along it, how far aside and how wide each is.
+  private static met({ among }: Jets, line: readonly Held[], went: readonly number[]):
+  (readonly [number, number, number])[] {
+    const all = among.flatMap(({ at: [x, y], round }) => {
+      let best = [0, 0, 0] as readonly [number, number, number], least = Infinity;
+      for (let i = 1; i < line.length; i++) {
+        const [a, b] = [line[i - 1]!.at, line[i]!.at], [dx, dy] = [b[0] - a[0], b[1] - a[1]], off = dx * dx + dy * dy || 1;
+        const u = Math.max(0, Math.min(1, ((x - a[0]) * dx + (y - a[1]) * dy) / off)), from = went[i - 1]!;
+        const aside = ((x - a[0]) * dy - (y - a[1]) * dx) / Math.sqrt(off), gap = Math.hypot(x - a[0] - dx * u, y - a[1] - dy * u);
+        if (gap < least) { [best, least] = [[from + (went[i]! - from) * u, aside, round], gap]; }
+      }
+      const room = this.wide(best[0]) + round, part = Math.max(0, 1 - least / room);
+      return part && best[0] > 0.3 ? [{ met: [best[0], best[1], round * Math.min(1, part * 3)] as const, least }] : [];
+    });
+    return [...all.sort((a, b) => a.least - b.least).slice(0, 2).map(({ met }) => met), [0, 0, 0], [0, 0, 0]];
+  }
+  // Soot where they have been, with embers in it for a while, and a few small flames that are left behind.
+  private static floor({ key, burnt }: Jets, t: number): Piece[] {
+    const { smoulders } = this.times;
+    return burnt.flatMap(({ at, t: from }, i): Piece[] => {
+      const s = t - from, seen = F.soft(s / 0.2) * (1 - F.soft((s - smoulders + 1.4) / 1.4)), [a, b] = F.own(`${key}/soot/${i}`);
+      return seen <= 0 ? [] : [{ of: 'fireFloor', at, box: [-0.85, -0.85, 0.85, 0.85],
+        form: [0, 0.68, Math.max(0, 1 - s / (smoulders * 0.75)), 0.5], self: [a, b, t, seen] }];
+    });
+  }
+  private static embers(one: Jets, t: number): Piece[] {
+    const { times: { gathers } } = this, { key, lasts, large } = one, out: Piece[] = [];
+    for (let i = 0; i < 26 * large ** 2; i++) {
+      const own = `${key}/ember/${i}`, every = 0.5 + 0.4 * F.part(own), n = Math.floor((t - gathers) / every - F.part(`${own}/of`));
+      const born = gathers + (n + F.part(`${own}/of`)) * every, s = t - born, life = 0.35 + 0.5 * F.part(`${own}/${n}`);
+      if (n < 0 || born > lasts || s > life) { continue; }
+      const [a, b] = F.own(`${own}/${n}/go`), age = 0.1 + 0.3 * a / 64, side = b / 32 - 1;
+      const from = this.place(one, Math.min(born, t), { age: Math.min(age, born), side: side < 0 ? -1 : 1 });
+      const go = (u: number): Point => [side * u * 1.6, u * (1.2 + a / 40) - u * u * 1.4];
+      out.push(F.streak({ at: from.at, up: from.up }, [go(Math.max(0, s - 0.05)), go(s)],
+        { wide: 0.04, heat: 1 - 0.8 * s / life, much: Math.min(1, (life - s) * 5) }));
+    }
+    return out;
+  }
+  // For whoever asks for less motion: both streams as they are when they are whole, which come and pale.
+  static still(one: Jets, t: number): Shown {
+    const { lasts } = one, whole = this.at({ ...one, aimed: one.aimed.slice(-1).map(a => ({ ...a, t: 0 })) }, Math.min(t, 0.9));
+    const on = F.soft(t / 0.2) * (1 - F.soft((t - lasts) / 0.5));
+    return { ...F.faint({ ...whole, under: [], over: [] }, on), under: this.floor(one, t) };
+  }
+}
