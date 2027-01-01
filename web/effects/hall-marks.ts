@@ -8,8 +8,9 @@ import { mark } from './hall-shader';
 interface Mark {
   at: Point; wide: number; tall: number; more: number; told: readonly number[]; deep: number; half?: boolean;
 }
-// How rings are laid: how many of the canvas's points there are to one of the page's; how plainly; and how far off.
-interface Laid { points: number; faint?: (r: Ring) => number; deep: (y: number) => number }
+// How rings are laid: how many of the canvas's points there are to one of the page's; how far off; and
+// whether each is only as plain as it is through whatever hides it.
+interface Laid { points: number; hidden?: boolean; deep: number | ((y: number) => number) }
 
 // The rings about whoever walks and where they go, a blow's way round, and the mouths of holes, as the plain floor has
 // them (ArenaMarks), drawn by the card (OR-14180).
@@ -31,12 +32,13 @@ export class HallMarks {
     const [r, g, b] = this.ink.ground;
     return [r!, g!, b!, 1];
   }
-  rings(all: readonly Ring[], view: View, { points, faint = () => 1, deep }: Laid): void {
+  rings(all: readonly Ring[], view: View, { points, hidden = false, deep }: Laid): void {
     const scale = view.scale / points, plain = Math.max(0.28, Math.min(1, 1.25 - scale / 45));
     this.drawn(view, all.map(r => {
       const wide = Math.max(r.wide * 22, r.wide * scale) * points;
-      return { at: r.at, wide, tall: wide * 0.62, more: 1 + 5 * points / wide, deep: deep(r.at[1]),
-        told: [0, plain * faint(r), wide * 0.8, points] };
+      return { at: r.at, wide, tall: wide * 0.62, more: 1 + 5 * points / wide, 
+        deep: typeof deep === 'number' ? deep : deep(r.at[1]),
+        told: [0, plain * (hidden ? r.through ?? 1 : 1), wide * 0.8, points] };
     }));
   }
   // round: how far a blow reaches, and how wide it goes.

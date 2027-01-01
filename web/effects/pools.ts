@@ -47,9 +47,9 @@ export class Pools {
   // Which fires beyond a pool, and not far from it, are thrown back to whoever looks over its near rim: where each is,
   // and how bright.
   static burning(pool: Pool, fires: readonly Effect[]): number[][] {
-    const [l, t, r, b] = Pools.box(pool), [x, y] = [(l + r) / 2, (t + b) / 2], far = (e: Effect) =>
-      Math.hypot(e.at[0] - x, e.at[1] - y);
-    return fires.filter(e => e.at[1] < y && far(e) < (r - l) / 2 + 22).sort((a, c) => far(a) - far(c))
+    const [l, t, r, b] = Pools.box(pool), [x, y] = [(l + r) / 2, (t + b) / 2];
+    return fires.map(e => ({ ...e, far: Math.hypot(e.at[0] - x, e.at[1] - y) }))
+      .filter(e => e.at[1] < y && e.far < (r - l) / 2 + 22).sort((a, c) => a.far - c.far)
       .map(e => [...e.at, 0, e.bright ?? 1]);
   }
   // How far the surface leans aside at a place and a time, as the shader has it (water-shader's leans).

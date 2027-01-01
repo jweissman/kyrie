@@ -46,15 +46,16 @@ export class ArenaPage {
     this.choice.append(...arenas.map(a => this.button(a.name, () => { this.named(a); frame.focus(); })));
     page.append(frame, this.choice, this.card, away);
     this.view = new ArenaView(frame, this.moved.bind(this),
-      [...given.painters ?? [], () => new ArenaPlain()]);
+      [...given.painters ?? [], ArenaPage.plain]);
     this.hands = new ArenaHands(this.view, { look: this.look.bind(this), press: this.press.bind(this),
       walk: this.walked.bind(this), moved: this.fold.bind(this), strike: this.strike.bind(this),
-      use: this.use.bind(this), frames: () => { this.view.frames.turned(); this.view.wake(); },
-      effects: () => { this.view.turned(); } });
+      use: this.use.bind(this), frames: this.view.measured.bind(this.view),
+      effects: this.view.turned.bind(this.view) });
     window.addEventListener('keydown', this.keyed.bind(this));
     // A site built without its pictures has none to show, and says so.
     if (arenas[0]) { void this.show(arenas[0]); } else { this.say('No arena has been drawn here.', []); }
   }
+  private static plain(this: void): ArenaPainter { return new ArenaPlain(); }
   private button(label: string, press: () => void): HTMLButtonElement {
     const b = document.createElement('button');
     b.type = 'button';

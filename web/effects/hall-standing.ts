@@ -33,14 +33,14 @@ export class HallStanding {
     by.things.shadows(people, hall, deeps.floor);
     this.pools(frame, hall, people, by);
     if (by.mist) { this.misted(hall, by.mist); }
-    marks.rings(frame.rings.filter(r => !r.through), view, { points, deep: () => deeps.marks });
+    marks.rings(frame.rings.filter(r => !r.through), view, { points, deep: deeps.marks });
     if (frame.swing) { marks.swept(frame.swing, view, { round: ArenaBlows, deep: deeps.marks }); }
     // A ring that is seen through whatever hides it is drawn again there, and there alone.
     const through = frame.rings.filter(r => r.through);
     marks.rings(through, view, { points, deep });
     this.stood(hall, { loose, people }, by);
     gl.depthFunc(gl.GREATER);
-    marks.rings(through, view, { points, faint: r => r.through!, deep });
+    marks.rings(through, view, { points, hidden: true, deep });
     gl.depthFunc(gl.LEQUAL);
   }
   private pools(frame: Frame, hall: Hall, people: readonly Placed[], { pools, things }: With): void {
@@ -53,7 +53,7 @@ export class HallStanding {
     // Whoever is near is seen in the water, and nowhere but there.
     gl.depthFunc(gl.EQUAL);
     things.mirrors(people.filter(p => all.some(s => PoolView.near(s.pool, p.one.at))), hall,
-      { deep, sunk: at => pools.pools.sunk(at) });
+      { deep, sunk: pools.pools.sunk.bind(pools.pools) });
     gl.depthFunc(gl.LEQUAL);
   }
   private misted({ view: { wide, tall }, sky, field }: Hall, shown: WebGLTexture): void {
@@ -63,13 +63,15 @@ export class HallStanding {
   }
   // Whatever is just behind a flame, before it; then the flames, all at once; and then the rest, the nearest last.
   private stood(hall: Hall, { loose, people }: { loose: readonly Thing[]; people: readonly Placed[] }, by: With): void {
-    const fires = by.flames.map(c => c.of.at), behind = ([x, y]: Point) =>
-      fires.some(([fx, fy]) => Math.abs(x - fx) < 3 && y < fy && y > fy - 6);
-    const parts = (far: boolean) => ({ loose: loose.filter(t => behind(t.at) === far),
-      people: people.filter(p => behind(p.one.at) === far) });
-    this.mingled(hall, parts(true), by);
+    const fires = by.flames.map(c => c.of.at), { behind } = HallStanding;
+    const [far, near] = [true, false].map(is => ({ loose: loose.filter(t => behind(fires, t.at) === is),
+      people: people.filter(p => behind(fires, p.one.at) === is) }));
+    this.mingled(hall, far!, by);
     by.effects.cells(by.flames, c => hall.deep(c.of.at[1]));
-    this.mingled(hall, parts(false), by);
+    this.mingled(hall, near!, by);
+  }
+  private static behind(this: void, fires: readonly Point[], [x, y]: Point): boolean {
+    return fires.some(([fx, fy]) => Math.abs(x - fx) < 3 && y < fy && y > fy - 6);
   }
   private mingled(hall: Hall, { loose, people }: { loose: readonly Thing[]; people: readonly Placed[] },
     { things, pools }: With): void {
