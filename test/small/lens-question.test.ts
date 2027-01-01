@@ -72,7 +72,7 @@ describe('a lens focused beside the rows it keeps', () => {
     const rest = [...stamps, { ...act('box', 3), label: 'Prise it open' }, { ...act('box', 4), label: 'Prod it' },
       ...[1, 2].map(n => act('ore', n)), act('chain', 1)];
     for (const n of [0, 1, 2, 3]) {
-      const kept = [1, 2, 3].slice(0, n).map(k => act('way', k));
+      const kept = [1, 2, 3].slice(0, n).map(k => ({ ...act('way', k), ...k === n ? { exit: `way/${k}` } : {} }));
       const { levels } = LensQuestion.of(at({ promoted: [], rest, aspects: [], kept } as unknown as Lensed), 'things')!;
       const opened = (key: string) => Object.values(levels).flatMap(l => l.rows
         .filter(r => r.id === LensQuestion.unitId('things', key))
@@ -102,11 +102,18 @@ describe('a lens focused beside the rows it keeps', () => {
     const gold = <T extends LensAct>(a: T): T => ({ ...a, continues: true });
     const first = (rest: LensAct[], kept: LensAct[]) => LensQuestion.of(at({ promoted: [], rest, aspects: [], kept } as
       unknown as Lensed), 'things')!.levels[LensQuestion.first]!.rows.map(r => r.id.replace('lens:things:', ''));
-    const own = [1, 2, 3, 4, 5].map(n => act(`stone${n}`, 1)), [dark, aim, out] = ['dark', 'aim', 'out'].map(k => act(k, 1));
-    expect(first(own, [dark!, aim!, out!])).toEqual(['dark/1', 'out/1', 'stone1/1', 'more']);
-    expect(first(own, [dark!, gold(aim!), out!])).toEqual(['aim/1', 'out/1', 'stone1/1', 'more']);
-    expect(first([...own.slice(0, 4), gold(own[4]!)], [dark!, aim!, out!])).toEqual(['dark/1', 'out/1', 'stone5/1', 'more']);
-    expect(first(own.slice(0, 1), [dark!, aim!, out!])).toEqual(['dark/1', 'aim/1', 'out/1', 'stone1/1']);
+    const own = [1, 2, 3, 4, 5].map(n => act(`stone${n}`, 1)), [dark, aim] = ['dark', 'aim'].map(k => act(k, 1));
+    const out = { ...act('out', 1), exit: 'out/1' };
+    expect(first(own, [dark!, aim!, out])).toEqual(['dark/1', 'out/1', 'stone1/1', 'more']);
+    expect(first(own, [dark!, gold(aim!), out])).toEqual(['aim/1', 'out/1', 'stone1/1', 'more']);
+    expect(first([...own.slice(0, 4), gold(own[4]!)], [dark!, aim!, out])).toEqual(['dark/1', 'out/1', 'stone5/1', 'more']);
+    // The way out where the four led with it, and whatever there was no place for first on the page after. On no page
+    // of the mill's cellar had a way out of it stood (the careful reader's third run).
+    expect(first(own, [out, dark!, aim!])).toEqual(['out/1', 'dark/1', 'stone1/1', 'more']);
+    const { levels } = LensQuestion.of(at({ promoted: [], rest: own, aspects: [], kept: [out, dark, aim] } as unknown as
+      Lensed), 'things')!;
+    expect(levels[LensQuestion.key([], 1)]!.rows.map(r => r.id)).toEqual(['aim/1', 'stone2/1', 'stone3/1', 'lens:things:more']);
+    expect(first(own.slice(0, 1), [dark!, aim!, out])).toEqual(['dark/1', 'aim/1', 'out/1', 'stone1/1']);
   });
 });
 const move = (id: string, label = id): Choice => ({ id, label, tone: 'ability', command: id });
