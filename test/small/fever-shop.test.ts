@@ -57,7 +57,7 @@ describe('the fever\'s gold, with herbs sold in the town', () => {
     await t.play('To the herb-shop');
     const steps = () => t.gold.flatMap(a => [a.command ?? '', a.for ?? '']).filter(Boolean);
     expect(steps().some(c => /^(pay_last|carry_water)\(/.test(c))).toBe(true);
-    await t.play('three coin for the last one');
+    await t.play('three coin to be served');
     expect(steps().some(c => /^buy_item\(/.test(c))).toBe(true);
   });
   // Another shop sells them dearer, and there is other work: with one coin each shop had been led to once, and then the

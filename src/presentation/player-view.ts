@@ -457,6 +457,9 @@ export class PlayerView {
     // name ("worn", which the M16 free play read under the key: PRE-07).
     const name = state ? ObservationText.entity(world, state)?.name : undefined;
     if (name && this.described(world).has(`${id}__${name}`)) { return undefined; }
+    // Nor one that no words were given to, which goes by the thing's own id: "s1 ud porch stair head dwellers holding"
+    // had stood beside the door-spider's name (OR-14242).
+    if (name && `_${id}`.endsWith(`_${name.slice(0, name.lastIndexOf('_'))}`)) { return undefined; }
     return name && /^[a-z0-9_]+$/.test(name) ? name.replace(/_/g, ' ') : name;
   }
   private static readonly descriptions = new WeakMap<object, Set<string>>();

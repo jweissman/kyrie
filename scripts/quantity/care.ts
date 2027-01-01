@@ -39,7 +39,7 @@ export class QuantityCare {
     // One lying senseless is tended first, the shrine's healing else their wounds bound, never laid down to rest as
     // they are: a rest may end them (OR-683; s4's Wenna, felled in the adit's vent and carried home, had died on the
     // shrine's pallet and ended the life at its second return).
-    for (const v of ['take_healing(', 'bind_wounds(']) { if (this.senseless(s)) { await this.does(s, d, v); } }
+    for (const v of ['take_healing(', 'bind_wounds(', 'bind_again(']) { if (this.senseless(s)) { await this.does(s, d, v); } }
     if (this.restorable(s)) { await this.does(s, d, 'take_restoration('); }
     // Without the coin for a pallet, the keep worked for, else a night slept rough (OR-1392's measure: a company
     // come home poor and hurt had turned back at the mouth three times running).
