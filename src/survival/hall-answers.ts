@@ -13,8 +13,9 @@ interface Answer { kind: FoeKind; about: boolean }
 // that is hard for it. Whoever does one thing alone has soon nobody but those about them; whoever changes has them gone
 // again, and others come.
 export class HallAnswers {
-  // Who is hard for each: bows, for whoever has a wall of fire about them; a club, which no pane bears; the nose of a
-  // wolf, for likenesses; whoever runs is cut off by wolves; and whoever stands is come up to by gnolls.
+  // Who is hard for each: bows, for whoever has a wall of fire about them; a club, which no pane bears; a pack of
+  // wolves, for likenesses, which are soon struck away; whoever runs is cut off by wolves; and whoever stands is come
+  // up to by gnolls.
   private static readonly hard: Readonly<Record<Leans, FoeKind>> = { fire: 'archer', guard: 'ogre', many: 'wolf',
     runs: 'wolf', stands: 'gnoll' };
   // How many seconds from one band to the next, from which share of all they do a thing is leant on, and for about how

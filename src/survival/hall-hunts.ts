@@ -18,7 +18,7 @@ export class HallHunts implements Mind {
   private static readonly one: Readonly<Partial<Record<FoeKind, number>>> = { rat: 3, goblin: 2, gnoll: 2, wolf: 1 };
   constructor(private readonly nerves: Nerves) {}
   on(all: readonly Body[]): void {
-    const { player: { at }, soon } = this.nerves, runs = HallSpace.far(at, soon(1)) > HallHunts.still;
+    const { player, soon } = this.nerves, runs = HallSpace.far(player.at, soon(1, player)) > HallHunts.still;
     for (const foe of all) { foe.heads = runs && HallHunts.cuts(foe) ? this.ahead(foe) : undefined; }
   }
   private static cuts({ kind = 'rat', fighter: { id } }: Body): boolean {
@@ -27,12 +27,12 @@ export class HallHunts implements Mind {
   }
   // Where whoever plays will be when one could be there; or nowhere, where that is no way to go.
   private ahead(foe: Body): Place | undefined {
-    const { player: { at }, ground, soon } = this.nerves, far = HallSpace.far(foe.at, at);
+    const { ground, soon } = this.nerves, whom = this.nerves.whom(foe), { at } = whom, far = HallSpace.far(foe.at, at);
     const { near, off, most, side } = HallHunts;
     if (far < near || far > off) { return undefined; }
     const later = Math.min(most, far / foe.pace), turn = HallNames.number(foe.fighter.id) * 2.39996;
     const out = foe.kind === 'wolf' ? Math.min(side, far / 3) : 0;
-    const [x, y] = soon(later), to: Place = [x + Math.cos(turn) * out, y + Math.sin(turn) * out];
+    const [x, y] = soon(later, whom), to: Place = [x + Math.cos(turn) * out, y + Math.sin(turn) * out];
     return ground.clear(foe.at, to) && ground.clear(to, at) ? to : undefined;
   }
 }
