@@ -56,8 +56,8 @@ describe('the few ways that a foe is drawn in', () => {
     expect(other).not.toBe(first);
   });
   test('are thrown by a blow and come back, and by their last one further, and then are gone', () => {
-    const struck = (since: number, dead?: number): Rat => one({ struck: { since, way: [1, 0] },
-      ...dead !== undefined && { dead } });
+    const struck = (since: number, dead?: number): Rat => one({ struck: { since, way: [1, 0], hard: 1, share: 1,
+      with: 'melee', kills: false, last: false }, ...dead !== undefined && { dead } });
     const out = [0, 90, 260, 900].map(since => HallFalls.at(struck(since), false)[0] - 3);
     expect([out[0], out[1]! > 0.2, out[2], out[3]]).toEqual([0, true, 0, 0]);
     expect(HallFalls.at(struck(900, 900), false)[0] - 3).toBeGreaterThan(out[1]!);

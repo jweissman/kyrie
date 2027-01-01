@@ -1,8 +1,9 @@
 import type { Point } from 'kyr-cartographer';
 import { HallNames } from '../../../src/survival/hall-names';
-import type { Happening, Receipt, SpellId } from '../../../src/survival/hall-types';
+import type { Happening, Harms, Receipt, SpellId } from '../../../src/survival/hall-types';
 import { ArenaFigure } from '../arena-figure';
 import type { ArenaGround } from '../arena-ground';
+import { HallBlowsSeen } from './hall-blows-seen';
 import { HallBolts, type End } from './hall-bolts';
 import { HallFound } from './hall-found';
 import { HallFlights } from './hall-flights';
@@ -27,6 +28,7 @@ export class HallPlay {
   readonly found = new HallFound();
   private readonly gathers = { where: this.rats.stands.bind(this.rats), had: this.rats.has.bind(this.rats) };
   readonly hurts = new HallHurts();
+  readonly blows = new HallBlowsSeen();
   readonly bolts = new HallBolts(this.where.bind(this));
   readonly ground: ArenaGround;
   // How many bolts and blows have met anything, and how many rats have fallen.
@@ -61,7 +63,9 @@ export class HallPlay {
   // Another run, by its key.
   opens(key: string): void {
     this.rules.opens(key);
-    for (const those of [this.rats, this.sparks, this.bolts, this.spells, this.stones, this.found]) { those.clear(); }
+    for (const those of [this.rats, this.sparks, this.bolts, this.spells, this.stones, this.found, this.blows]) {
+      those.clear();
+    }
     this.walk = new HandWalk(this.ground, this.room.start);
     [this.hurts.all, this.hurts.edge] = [[], 0];
     this.done = { met: 0, fell: 0 };
@@ -108,6 +112,7 @@ export class HallPlay {
     sparks.on(ms, walk.at, this.gathers);
     this.spells.on(ms, rules.you?.ball);
     this.hurts.on(ms, !!rules.you?.bleeds);
+    this.blows.on(ms);
     for (const { ends, way } of bolts.on(ms)) { this.came(ends, way); }
     // Standing, they turn to what they shoot at.
     if (!went && this.arm > 0) { walk.turn(cast.aim, ms); }
@@ -149,7 +154,7 @@ export class HallPlay {
       if (r.kind === 'stopped') { this.bolts.ends(r.bolt, { at: r.at, fell: [] }); }
       if (r.kind === 'passes') { this.bolts.passes(r.bolt, r.at); }
       if (r.kind === 'swings' || r.kind === 'touches' || r.kind === 'passes') { last = undefined; }
-      if (!last && r.kind === 'rules' && r.event.type === 'damage') { this.met(r.event.target); }
+      if (r.kind === 'harms') { if (last && r.bolt !== undefined) { (last.harms ??= []).push(r); } else { this.met(r); } }
       if (r.kind === 'falls' && last) { last.fell.push(r.who); } else { this.told(r); }
     }
     this.rats.told(rats);
@@ -166,9 +171,6 @@ export class HallPlay {
       this.finds = { says: `On the floor: ${r.name}.`, since: 0 };
     }
     if (r.kind === 'ends') { this.over = r; }
-    if (r.kind === 'rules' && r.event.type === 'damage' && r.event.target === HallNames.you) {
-      this.hurts.lost(r.event.amount, r.event.damageType === 'bleed');
-    }
     // They turn to the way the flames go out of their hand.
     if (r.kind === 'fans') { Object.assign(this.cast, { aim: Math.atan2(r.way[1], r.way[0]), since: 0 }); }
     this.spells.told(r);
@@ -187,15 +189,20 @@ export class HallPlay {
     const [x, y] = ArenaFigure.hand(facing, cast.aim), up = 0.95;
     this.bolts.looses(bolt, { at: [at[0] + x, at[1] + y + up], up });
   }
-  // One who was met by a blow of their hand is struck at once, away from them.
-  private met(id: string): void {
-    const at = this.where(id), { at: [x, y] } = this.walk;
+  // One whom a blow has told on is seen to take it, the way that it went.
+  private met(harm: Harms, last = false): void {
+    const { who } = harm, you = who === HallNames.you, at = you ? this.walk.at : this.where(who);
+    if (you) { this.hurts.lost(harm.harm, harm.with === HallNames.wound); }
     if (!at) { return; }
-    const [dx, dy] = [at[0] - x, at[1] - y], off = Math.hypot(dx, dy) || 1;
-    this.rats.struck(id, [dx / off, dy / off]);
+    const dealt = this.blows.add(harm, at, last);
+    if (!you) { this.rats.struck(dealt); }
   }
-  private came({ on, fell }: End, way: Point): void {
-    if (on !== undefined) { this.rats.struck(on, way); }
+  // What a bolt did is seen as it comes there; one that did no harm is seen to have come.
+  private came({ on, fell, harms = [], last = false }: End, way: Point): void {
+    if (on !== undefined && !harms.length) {
+      this.rats.struck({ who: on, way, hard: 0, share: 0, with: '', kills: false, last });
+    }
+    for (const harm of harms) { this.met(harm, last); }
     for (const id of fell) { this.rats.falls(id); this.done.fell++; }
     if (on !== undefined) { this.done.met++; }
   }

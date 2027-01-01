@@ -24,6 +24,11 @@ export class HallSlots {
   }
   private fire(at: Place, far: number): void { for (const spell of this.standing.values()) { spell.burns?.(at, far); } }
   on(tick: number): void { for (const spell of this.standing.values()) { spell.on(tick); } }
+  // Where a spell strikes from, if not from whoever plays.
+  from(ability: string): Place | undefined {
+    const sphere = ability === 'flaming_sphere' ? this.standing.get(ability) : undefined;
+    return sphere instanceof HallSphere ? sphere.at : undefined;
+  }
   // Where the sphere is from whoever plays, where there is one.
   get ball(): Place | undefined {
     const sphere = this.standing.get('flaming_sphere'), { at } = this.around.player;

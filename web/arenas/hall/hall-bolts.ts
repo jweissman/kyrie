@@ -1,13 +1,16 @@
 import type { Point } from 'kyr-cartographer';
-import type { Happening } from '../../../src/survival/hall-types';
+import type { Happening, Harms } from '../../../src/survival/hall-types';
 import { HallArc, type Aloft, type Arc } from './hall-arc';
 
-type Loosed = Extract<Happening, { kind: 'looses' }>;
-// How a bolt ends, once the rules have said so: where; on whom; and who fell by it.
-export interface End { at: Point; on?: string; fell: string[] }
+type Loosed = Extract<Happening, { kind: 'looses' }> & { tick?: number };
+// How a bolt ends, once the rules have said so: where; on whom, and what harm it did; and who
+// fell by it. last: it is the last still to land of those that were loosed together.
+export interface End { at: Point; on?: string; fell: string[]; harms?: Harms[]; last?: boolean }
 // A bolt as the page shows it: the way it goes, and how many squares it has come along that; where that is, and how
 // high; which way it is seen to go there, a length of one; and after whom it goes.
-export interface Shown extends Aloft { id: number; arc: Arc; flown: number; way: Point; to?: string; ends?: End }
+export interface Shown extends Aloft { id: number; arc: Arc; flown: number; way: Point; to?: string; ends?: End;
+  // Of those loosed by a hand, the tick at which they were: who flies together is told by it.
+  volley?: number }
 // One that has broken: where, which way it went, and how many milliseconds since.
 export type Broken = Pick<Shown, 'id' | 'at' | 'up' | 'way'> & { since: number };
 
@@ -30,7 +33,7 @@ export class HallBolts {
   // where: where somebody is, as they are seen.
   constructor(private readonly where: (id: string) => Point | undefined) {}
   // from: what it leaves, a hand or the foe that it springs from, and how high that is.
-  looses({ bolt: id, to, toward }: Loosed, { at, up, springs }: Aloft & { springs?: boolean }): void {
+  looses({ bolt: id, to, toward, from, tick }: Loosed, { at, up, springs }: Aloft & { springs?: boolean }): void {
     const { flies, meets, springs: high } = HallBolts.high, { reach, sides, swing } = HallBolts;
     const after = to === undefined ? undefined : this.where(to), [x, y] = toward ?? [1, 0];
     const end: Point = after ?? [at[0] + x * reach, at[1] + y * reach];
@@ -38,7 +41,8 @@ export class HallBolts {
       springs: springs ? high : 0 };
     // One that is sent a way, and not after anybody, goes straight.
     if (after) { arc.bend = sides[id % sides.length]! * Math.min(swing.most, swing.each * HallArc.long(arc)); }
-    this.all.push({ id, arc, at, up, flown: 0, way: HallArc.way(arc, 0), ...to !== undefined && { to } });
+    this.all.push({ id, arc, at, up, flown: 0, way: HallArc.way(arc, 0), ...to !== undefined && { to },
+      ...from === undefined && { volley: tick } });
   }
   clear(): void { [this.all, this.broken] = [[], []]; }
   // One has gone through somebody, and is seen to break there and to go on; of very many at once, only so many.
@@ -69,11 +73,16 @@ export class HallBolts {
       Object.assign(bolt, HallArc.place(arc, part), { way: HallArc.way(arc, part) });
       if (ends && part >= 1) {
         const { from: [x, y] } = arc, { id, at, up, way } = bolt;
-        over.push({ ends, way: long ? [(at[0] - x) / long, (at[1] - y) / long] : way });
+        over.push({ ends: { ...ends, last: this.alone(bolt) },
+          way: long ? [(at[0] - x) / long, (at[1] - y) / long] : way });
         this.broken.push({ id, at, up, way, since: 0 });
       }
     }
     if (over.length) { this.all = this.all.filter(b => !b.ends || !this.broken.some(c => c.id === b.id)); }
     return over;
+  }
+  private alone({ id, volley }: Shown): boolean {
+    return volley !== undefined && !this.all.some(b => b.volley === volley && b.id !== id
+      && !this.broken.some(c => c.id === b.id));
   }
 }

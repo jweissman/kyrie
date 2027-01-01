@@ -4,6 +4,7 @@ import { HallBlows } from './hall-blows';
 import { HallClock } from './hall-clock';
 import { HallCrowd } from './hall-crowd';
 import { HallDarts } from './hall-darts';
+import { HallHarms, type Struck } from './hall-harms';
 import { HallOgres } from './hall-ogres';
 import { HallRules } from './hall-rules';
 import { HallShots } from './hall-shots';
@@ -105,7 +106,7 @@ export class HallFight {
   private falls(ability: string, on: Body, when: string): void {
     this.say({ kind: 'touches', ability, who: on.fighter.id });
     this.rules.falls(this.player.fighter, ability, on.fighter, { when, level: this.level });
-    this.told();
+    this.told({ with: ability, way: HallFight.way(this.slots.from(ability) ?? this.player.at, on.at) });
     const back = this.player.fighter.shots?.[ability]?.back;
     if (back) { HallCrowd.flings(on, HallFight.way(this.player.at, on.at), back); }
   }
@@ -122,14 +123,14 @@ export class HallFight {
   private fire(on: Body, when: string): void {
     this.say({ kind: 'touches', ability: 'web', who: on.fighter.id });
     this.rules.burns(this.player.fighter, 'web', on.fighter, { when, level: this.level });
-    this.told();
+    this.told({ with: 'web' });
   }
   private say(what: Happening): void { this.receipts.push({ ...what, tick: this.tick }); }
   private lands({ id, ability, times = 1, back, toward, half }: Bolt, foe: Body): void {
     const { player } = this, way = toward ?? HallFight.way(player.at, foe.at);
     for (let i = 0; i < times && HallRules.up(foe.fighter); i++) {
       this.rules.does(player.fighter, half ? this.rules.halved(ability) : ability, foe.fighter.id, id + i * 1e6);
-      this.told();
+      this.told({ with: ability, way, bolt: id });
     }
     if (back) { HallCrowd.flings(foe, way, back); }
   }
@@ -164,12 +165,14 @@ export class HallFight {
     this.say({ kind: 'swings', who: by.fighter.id });
     if (on.wards) { this.say({ kind: 'wards', who: on.fighter.id, left: --on.wards }); return; }
     this.rules.does(by.fighter, 'melee', on.fighter.id, this.tick);
-    this.told();
+    this.told({ with: 'melee', way: HallFight.way(by.at, on.at) });
   }
   // What the rules have just said is told, and whoever is down by it has fallen.
-  private told(): void {
-    for (const event of this.rules.taken()) { this.say({ kind: 'rules', event }); }
-    const { player } = this;
+  // how: of a blow, what it was struck with, and which way.
+  private told(how: Struck = {}): void {
+    const { player } = this, events = this.rules.taken();
+    for (const event of events) { this.say({ kind: 'rules', event }); }
+    for (const harm of HallHarms.of(events, id => this.rules.fighters.find(f => f.id === id), how)) { this.say(harm); }
     for (const { fighter, at } of [player, ...this.foes].filter(b => !HallRules.up(b.fighter))) {
       if (fighter !== player.fighter) {
         this.foes = this.foes.filter(b => b.fighter !== fighter);

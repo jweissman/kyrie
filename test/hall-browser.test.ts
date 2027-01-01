@@ -7,30 +7,30 @@ import { SiteBuild } from '../src/cli/site-build';
 import { HallRoom } from '../web/arenas/hall/hall-room';
 import { MonoBrowser } from './support/mono-browser';
 
-interface Hall { play: { offers?: readonly string[]; walk: { at: readonly [number, number]; goal?: unknown } } }
+interface Hall { play: { walk: { at: readonly [number, number]; goal?: unknown } } }
+
+// Where whoever plays stands.
+const at = async (page: Page): Promise<readonly [number, number]> =>
+  page.evaluate(() => (window as unknown as { kyrieHall: Hall }).kyrieHall.play.walk.at);
+// Put in the mouth of the rules, of how whoever plays stands, from now on.
+const says = async (page: Page, what: object): Promise<void> => page.evaluate(more => {
+  const { rules } = (window as unknown as { kyrieHall: { rules: { you: object } } }).kyrieHall;
+  let you = rules.you;
+  Object.defineProperty(rules, 'you', { get: () => you && { ...you, ...more }, set: (to: object) => { you = to; } });
+}, what);
 
 // The plain hall played by the mouse alone, and by the keys alone (OR-14206, DR-703).
 describe.skipIf(!process.env.KYRIE_BROWSER)('the plain hall by hand', () => {
   let site = '', browser: Awaited<ReturnType<typeof MonoBrowser.launch>>, page: Page;
   const server = Bun.serve({ port: 0, fetch: async r => SiteBuild.serve(site, r) });
-  const at = async (): Promise<readonly [number, number]> =>
-    page.evaluate(() => (window as unknown as { kyrieHall: Hall }).kyrieHall.play.walk.at);
   const come = async (key = 'one'): Promise<void> => {
     page = await browser.newPage({ viewport: { width: 1120, height: 800 } });
     await page.goto(`http://localhost:${server.port}/arenas/hall/index.html?key=${key}`);
     await page.waitForFunction(() => 'kyrieHall' in window);
   };
   // Come into, and seen: it is dark till its lights are drawn, and nobody walks in it before (OR-14311).
-  const opened = async (key = 'one'): Promise<void> => {
-    await come(key);
-    await page.locator('.hall-words:not([hidden])').waitFor({ state: 'attached' });
-  };
-  // Put in the mouth of the rules, of how whoever plays stands, from now on.
-  const says = async (what: object): Promise<void> => page.evaluate(more => {
-    const { rules } = (window as unknown as { kyrieHall: { rules: { you: object } } }).kyrieHall;
-    let you = rules.you;
-    Object.defineProperty(rules, 'you', { get: () => you && { ...you, ...more }, set: (to: object) => { you = to; } });
-  }, what);
+  const opened = async (key = 'one'): Promise<void> => come(key)
+    .then(async () => page.locator('.hall-words:not([hidden])').waitFor({ state: 'attached' }));
   beforeAll(async () => {
     site = await mkdtemp(join(tmpdir(), 'kyrie-hall-'));
     await SiteBuild.arenas(site);
@@ -39,34 +39,32 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('the plain hall by hand', () => {
   }, 120000);
   afterAll(async () => { await browser.close(); await server.stop(true);
     await rm(site, { recursive: true, force: true }); });
-  // Forty points to a square, and whoever walks at the middle.
   test('the secondary button goes to a place, or leads while it is held; bare floor is nothing to the primary',
     async () => {
     await opened();
     await page.mouse.click(560 + 120, 400);
     await page.waitForTimeout(300);
-    expect(await at()).toEqual([30, 20]);
+    expect(await at(page)).toEqual([30, 20]);
     await page.mouse.click(560 + 120, 400, { button: 'right' });
     await page.waitForTimeout(900);
-    expect((await at()).map(Math.round)).toEqual([33, 20]);
+    expect((await at(page)).map(Math.round)).toEqual([33, 20]);
     await page.mouse.move(560, 700);
     await page.mouse.down({ button: 'right' });
     await page.waitForTimeout(600);
     await page.mouse.move(260, 400);
     await page.waitForTimeout(600);
     await page.mouse.up({ button: 'right' });
-    const [x, y] = await at();
+    const [x, y] = await at(page);
     expect(y).toBeGreaterThan(22);
     expect(x).toBeLessThan(32);
     await page.waitForTimeout(300);
-    expect(await at()).toEqual([x, y]);
+    expect(await at(page)).toEqual([x, y]);
     await page.close();
   }, 30000);
   test('a press made while the hall is still dark leads to the place it was laid on', async () => {
-    await come();
-    await page.mouse.click(560 + 120, 400, { button: 'right' });
-    await page.waitForFunction(() =>
-      Math.round((window as unknown as { kyrieHall: Hall }).kyrieHall.play.walk.at[0]) === 33, undefined, { timeout: 9000 });
+    await come().then(async () => page.mouse.click(560 + 120, 400, { button: 'right' }));
+    await page.waitForFunction(() => Math.round((window as unknown as { kyrieHall: Hall })
+      .kyrieHall.play.walk.at[0]) === 33, undefined, { timeout: 9000 });
     await page.close();
   }, 30000);
   test('the browser opens no menu there, and the third button starts none of its scrolling', async () => {
@@ -87,10 +85,11 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('the plain hall by hand', () => {
     await page.waitForTimeout(400);
     await page.keyboard.up('KeyD');
     expect(await how()).toBe('');
-    await says({ ready: 1 });
+    await says(page, { ready: 1 });
     await page.waitForFunction(() => /^The ring is full/.test(document.querySelector('.hall-how')!.textContent!));
     await page.close();
   }, 30000);
+  // As many cards as the books have a mage learn of (test/hall-run): two at the second level.
   test('a run is played to its end: a card is taken by its key, what killed is named, and one press begins another',
     async () => {
     await opened('k94');
@@ -99,11 +98,7 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('the plain hall by hand', () => {
     const cards: number[] = [];
     for (let i = 0; i < 400 && await told.getAttribute('data-laid') !== 'end'; i++) {
       if (await told.getAttribute('data-laid') === 'cards') {
-        // As many as the books have a mage learn at that level (test/hall-run): two at the second.
-        const many = await page.evaluate(() =>
-          (window as unknown as { kyrieHall: Hall }).kyrieHall.play.offers!.length);
-        expect(await told.locator('button').count()).toBe(many);
-        cards.push(many);
+        cards.push(await told.locator('button').count());
         const at = await line.textContent();
         await page.waitForTimeout(300);
         expect(await line.textContent()).toBe(at);
@@ -124,7 +119,7 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('the plain hall by hand', () => {
     const line = page.locator('.hall-line'), things = page.locator('.hall-things'), how = page.locator('.hall-how');
     await line.filter({ hasText: /0:01$/ }).waitFor();
     // Nothing is found in the hall yet: the rules' word for it is put in their mouth.
-    await says({ things: 1 });
+    await says(page, { things: 1 });
     await how.filter({ hasText: 'I to put on what you have found.' }).waitFor();
     await page.keyboard.press('KeyI');
     await things.waitFor();
