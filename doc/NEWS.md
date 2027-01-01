@@ -495,6 +495,11 @@ All of it, batch by batch, is in [the news of r5](architecture/mission-22/beta/n
 - **The gatehouse is a bridge** (OR-14183): two towers, a winch room over the road between them, and the walk of the court behind; as plans and pictures, in no
   arena yet.
 - Four specs that had been red on main are as the game was meant to be since.
+- **The king's first letter** (OR-14146, DR-689) lies on the altar behind the throne. The great gate opens to whoever carries it, and it is left at the
+  riders' stone on the road beyond.
+- **A row that opens a list shows that list** (OR-14236), and a list turned to shows something of its own first (OR-9020). A strong-box whose stamps could
+  not be found on its page had stopped a blind play.
+- **A blind player whose life ends begins another as anybody does**, by the ending's own rows; until now their tool had shown them two shut doors.
 
 ## Next to land
 
