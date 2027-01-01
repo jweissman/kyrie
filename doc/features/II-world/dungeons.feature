@@ -1709,6 +1709,21 @@ Feature: Dungeons and sites
     In: a floor as the company knows it
     Test: shows a visible find only while it lies here, and keeps its place clear of doors
 
+  Scenario: The king's first letter lies on his altar, and says on its cover whom it is for
+    Spec: test/kings-letter.test.ts
+    In: the king's letter
+    Test: lies on the altar, says on its cover whom it is for, and is taken by a press that does nothing else
+
+  Scenario: The great gate opens to whoever has had the king's letter, and to nobody else
+    Spec: test/kings-letter.test.ts
+    In: the king's letter
+    Test: opens the great gate to whoever has had it, and to nobody else
+
+  Scenario: The king's first letter is left at the riders' stone beyond the gate
+    Spec: test/kings-letter.test.ts
+    In: the king's letter
+    Test: is left at the riders' stone, which says then that it is on its way, and the gate is open still
+
   Scenario: The telescope stands on three legs, with daylight between them
     Spec: test/structures-drawn.test.ts
     In: the fittings of a great place

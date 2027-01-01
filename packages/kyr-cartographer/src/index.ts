@@ -30,7 +30,7 @@ export { CutStone } from './relief/cut-stone';
 
 export { FloorLight } from './relief/floor-light';
 export { LooseLook } from './relief/loose-look';
-export type { Strip } from './relief/turned';
+export { Turned, type Strip } from './relief/turned';
 
 export { Reach } from './reach';
 export { Runs } from './runs';

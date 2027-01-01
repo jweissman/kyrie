@@ -12,7 +12,7 @@ test('what another painter shows is made once, out of sight, and only drawn as i
   const aside = new ArenaAside({ next: async () => { said.push('a frame'); return Promise.resolve(); },
     still: async () => { said.push('stands'); return Promise.resolve(); },
     made: async (of, painter) => { said.push('made'); return Promise.resolve({ by: painter, tiles: part, below: part, over: part,
-      standing: { ...part, play: of } } as unknown as Shown); },
+      opened: part, standing: { ...part, play: of } } as unknown as Shown); },
     told: () => ({ frame: { things: [1], over: [1] } as unknown as Frame, more: coming-- > 0 }) });
   const best = by as unknown as ArenaPainter;
   await aside.make(play, best);
@@ -25,5 +25,5 @@ test('what another painter shows is made once, out of sight, and only drawn as i
   await aside.make(play, best);
   expect(said.splice(0)).toEqual([]);
   await aside.make({} as ArenaPlay, best);
-  expect(said.slice(0, 5)).toEqual(['let go', 'let go', 'let go', 'let go', 'made']);
+  expect(said.slice(0, 6)).toEqual(['let go', 'let go', 'let go', 'let go', 'let go', 'made']);
 });

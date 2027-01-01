@@ -1,13 +1,20 @@
-import type { Pointed } from 'kyr-cartographer';
-import type { WayTo } from '../../src/topology/arenas/arena-links';
+import type { Point, Pointed, Strip } from 'kyr-cartographer';
+import { ArenaLinks, type WayTo } from '../../src/topology/arenas/arena-links';
 import type { ArenaSheet, Spawn } from '../../src/topology/arenas/arena-types';
 import { Contents, type Held } from '../../src/world/contents';
+import { Errands, type Errand } from '../../src/world/errands';
 import { WayWords, type WayTold } from '../../src/world/way-words';
 
 // What the page is told of an arena besides its floor (web/arenas/arena-types.ts): how many rats it has, where one who
 // falls there wakes, and what its shelves, crates and tombs hold, by the name of each.
-export interface ArenaTold extends Omit<ArenaSheet, 'bolt' | 'spawns'> { spawns: readonly (Spawn & { told?: WayTold })[]; rats: number;
-  wakes: WayTo; held: Record<string, Held> }
+// opens: of a way that opens to whoever carries a thing, what it says to them.
+export interface ArenaTold extends Omit<ArenaSheet, 'bolt' | 'spawns'> { rats: number; wakes: WayTo;
+  spawns: readonly (Spawn & { told?: WayTold; opens?: WayTold })[]; held: Record<string, Held>;
+  errands?: readonly ErrandTold[]; kinds?: object;
+  // It is not offered until it has been come to by its gate.
+  later?: true }
+// An errand at a thing of it, by that one's name, and where on that what is taken lies.
+export interface ErrandTold extends Errand { thing: string; at: Point }
 
 export class ArenaTellings {
   // Where whoever falls wakes: before the throne of the last king.
@@ -15,10 +22,23 @@ export class ArenaTellings {
   // The rats are of the floor under the hall first of all, and a few have come up.
   private static readonly rats: Readonly<Record<string, number>> = { 'under-the-hall': 8, 'great-hall': 6 };
   static of({ bolt: _, ...sheet }: ArenaSheet): ArenaTold {
-    const { kind, pointed, spawns } = sheet;
-    const told = spawns.map(s => ({ ...s, ...WayWords.of(kind, s.id) }));
-    return { ...sheet, rats: this.rats[kind] ?? 0, wakes: this.wakes, held: this.held(sheet),
+    const { kind, pointed, spawns } = sheet, errands = this.errands(sheet);
+    const told = spawns.map(s => {
+      const opens = s.key && Errands.opened(kind, s.id);
+      return { ...s, ...WayWords.of(kind, s.id), ...opens && { opens } };
+    });
+    return { ...sheet, ...errands.length && { errands }, ...ArenaLinks.beyond(kind) && { later: true as const },
+      rats: this.rats[kind] ?? 0, wakes: this.wakes, held: this.held(sheet),
       spawns: kind === this.wakes.arena ? [...told, ...this.throne(pointed)] : told };
+  }
+  // The picture of a letter, which any arena may have one of.
+  static readonly letter = 'letter.webp';
+  static pictured({ size, unit, foot, turns }: Strip): object { return { file: this.letter, size, unit, foot, turns }; }
+  private static errands({ kind, pointed }: Pick<ArenaSheet, 'kind' | 'pointed'>): ErrandTold[] {
+    return pointed.filter(p => p.what === 'thing').flatMap(p => {
+      const errand = Errands.of(kind, p.kind), [x, y, , tall] = p.at;
+      return errand ? [{ ...errand, thing: p.name, at: [x + 0.85, y + tall / 2 - (p.high ?? 0)] as const }] : [];
+    });
   }
   private static throne(pointed: readonly Pointed[]): Spawn[] {
     return pointed.filter(p => p.kind === 'greatthrone')

@@ -4,6 +4,8 @@ import type { ArenaSheet } from '../../src/topology/arenas/arena-types';
 import { ArenaBook } from './arena-book';
 import { ArenaRules } from './arena-rules';
 import { ArenaTiles } from './arena-tiles';
+import { LetterDrawn } from './letter-drawn';
+import { Pictures } from './pictures';
 import { SeenBelow, type Flat } from './seen-below';
 import { ArenaTellings } from './arena-told';
 
@@ -15,7 +17,8 @@ export class ArenasKept {
   static readonly dir = join(this.root, 'node_modules/.cache/kyrie-arenas');
   // Those shown, in the order they are offered.
   static readonly shown = [{ kind: 'hall-of-the-tree', key: 'one' }, { kind: 'great-hall', key: 'one' },
-    { kind: 'under-the-hall', key: 'one' }, { kind: 'over-the-gate', key: 'one' }] as const;
+    { kind: 'under-the-hall', key: 'one' }, { kind: 'over-the-gate', key: 'one' },
+    { kind: 'the-kings-road', key: 'one' }] as const;
   private static readonly from = ['packages/kyr-cartographer/src', 'scripts/arenas'];
   private static readonly sheets = 'src/topology/arenas/arena-sheets.ts';
   static async digest(told: unknown, root = this.root): Promise<string> {
@@ -31,16 +34,19 @@ export class ArenasKept {
   }
   // Put beside a site's arenas' page: the pictures, and every sheet in one script the page reads them from.
   static async put(site: string): Promise<void> {
-    const made = join(site, 'arenas/made'), sheets: string[] = [];
+    const made = join(site, 'arenas/made'), sheets: string[] = [], letter = LetterDrawn.strip();
     await mkdir(made, { recursive: true });
+    await Pictures.clear({ ...letter, box: [0, 0, 0, 0] }, join(made, ArenaTellings.letter), 90);
     for (const { kind, key } of this.shown) {
-      const laid = ArenaBook.all.laid(kind, key), told = [laid, SeenBelow.under(laid)];
-      const at = await this.drawn(kind, key, await this.digest(told));
+      const laid = ArenaBook.all.laid(kind, key);
+      const at = await this.drawn(kind, key, await this.digest([laid, SeenBelow.under(laid)]));
       await cp(join(at, kind), join(made, kind), { recursive: true });
       const { below, ...sheet } = await Bun.file(join(at, `${kind}.json`)).json() as ArenaSheet & { below?: Flat };
       // A floor that there is no going down to is not seen either.
       const goes = below && this.shown.some(s => s.kind === below.arena);
-      sheets.push(JSON.stringify({ ...ArenaTellings.of(sheet), ...goes && { below } }));
+      const told = ArenaTellings.of(sheet), takes = told.errands?.some(e => e.does === 'takes');
+      const kinds = takes && { kinds: { ...told.kinds, letter: ArenaTellings.pictured(letter) } };
+      sheets.push(JSON.stringify({ ...told, ...kinds, ...goes && { below } }));
     }
     await Bun.write(join(made, 'arenas.js'), `self.kyrieArenas=[${sheets.join(',')}];\nself.kyrieRules=${
       JSON.stringify(await ArenaRules.all())};`);

@@ -6,6 +6,7 @@ import type { ArenaSheet } from '../../src/topology/arenas/arena-types';
 import { ArenaBook } from './arena-book';
 import { LooseTiles } from './loose-tiles';
 import { Mosaic } from './mosaic';
+import { Opened } from './opened';
 import { Pictures } from './pictures';
 import { SeenBelow } from './seen-below';
 import { TileHands } from './tile-hands';
@@ -33,9 +34,11 @@ export class ArenaTiles {
       ...layers && { layers: layers.map(layer => ({ path: `/${layer}`, tiles: this.written(`${to}/${layer}`) })) },
       ...piece && { piece: { box: piece, ...await this.piece(plan, one.of, `/arch-${i}`, to) } } })));
     const below = await SeenBelow.write({ ...sheet, plan }, { mosaic, box: sheet.box }, to), tiles = this.written(to);
+    const opened = await Opened.write(plan, sheet.spawns, to);
     await Bun.write(`${folder}/${kind}.json`, JSON.stringify({ ...sheet, picture: { ...TilePart.how,
       ...tiles.length < this.most(sheet.box) && { tiles } }, ...below && { below },
-      ...await LooseTiles.write(plan, folder, kind), ...overhead.length && { overhead } }));
+      ...await LooseTiles.write(plan, folder, kind), ...overhead.length && { overhead },
+      ...opened.length && { opened } }));
     console.log(`${to}: ${tiles.length} tiles in ${Math.round((performance.now() - from) / 1000)} s by ${hands} at once`);
   }
   // What is over the floor and small enough to be one picture, at each size (<kind>/<path>/<points to a square>.webp).

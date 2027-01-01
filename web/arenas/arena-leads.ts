@@ -7,11 +7,15 @@ export class ArenaLeads {
   // The one that was come in by, which takes nobody back who has not stood still or gone off from it: whoever holds a
   // key down through a door would be back where they were.
   private came?: string | undefined;
-  constructor({ spawns = [] }: Arena) { this.ways = spawns.filter(w => w.to && w.through); }
+  // had: whether whoever goes there has had a thing, by what that is called.
+  constructor({ spawns = [] }: Arena, private readonly had: (key: string) => boolean) {
+    this.ways = spawns.filter(w => w.to && w.through);
+  }
   from(way?: string): void { this.came = way; }
   // Half way along it there is no more turning back.
   at(at: Point, still: boolean): Way | undefined {
-    const on = this.ways.find(w => ArenaLeads.along(w, at) >= 0.5), came = this.ways.find(w => w.id === this.came);
+    const on = this.ways.find(w => ArenaLeads.along(w, at) >= 0.5 && (!w.key || this.had(w.key)));
+    const came = this.ways.find(w => w.id === this.came);
     if (came && (still || Math.hypot(at[0] - came.at[0], at[1] - came.at[1]) > 3)) { this.came = undefined; }
     if (!on || on.id === this.came) { return undefined; }
     // Told once, should it lead to nowhere that there is.

@@ -4,6 +4,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { ArenasKept } from '../scripts/arenas/kept';
 import { Arenas } from '../src/topology/arenas/arenas';
+import { KingsRoad } from '../src/topology/arenas/kings-road';
 import { OverTheGate } from '../src/topology/arenas/over-the-gate';
 import { UnderTheHall } from '../src/topology/arenas/under-the-hall';
 
@@ -31,6 +32,6 @@ describe('the arenas kept for the site', () => {
   test('are arenas that there are', () => {
     const shown = ArenasKept.shown.map(s => s.kind as string);
     expect(shown.filter(kind => !Arenas.kinds.includes(kind) && !UnderTheHall.deep(kind)
-      && kind !== OverTheGate.kind)).toEqual([]);
+      && ![OverTheGate.kind, KingsRoad.kind].includes(kind))).toEqual([]);
   });
 });
