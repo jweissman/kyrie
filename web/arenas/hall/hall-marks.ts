@@ -7,6 +7,7 @@ import type { Shown } from './hall-bolts';
 import { HallGlows } from './hall-glows';
 import type { HallPlay } from './hall-play';
 import { HallRats, type Rat } from './hall-rats';
+import { HallSparks } from './hall-sparks';
 
 // What a painter of effects is told of a run besides who is there: how a bolt flies and breaks, and how a blow is taken
 // (SpellMarks, BlowMarks), made of the plain values that the play keeps, and nothing of the play's own.
@@ -23,10 +24,20 @@ export class HallMarks {
   static staff(at: Point): Effect {
     return { key: 'staff', at, substance: 'radiance', shape: 'none', size: 1, reach: 7, bright: 0.42 };
   }
-  // Gold is seen by its own light, where it lies and as it comes.
-  static gold(id: number, at: Point, size: number): Effect {
-    return { key: `gold/${id}`, at, high: 0.18, substance: 'gold', shape: 'ball', size: 0.105 * size };
+  // What the gold about them throws on whoever is near it: of each the less, the further off they are, so that none is
+  // seen to come or go; and of no more than a few, as it is asked of everybody in view.
+  static golds({ all }: HallSparks, [x, y]: Point): Effect[] {
+    const { near, most } = HallMarks.gold, out: Effect[] = [];
+    for (const [id, lit] of all) {
+      const left = 1 - Math.hypot(lit.at[0] - x, lit.at[1] - y) / near;
+      if (left <= 0) { continue; }
+      out.push({ key: `gold/${id}`, at: lit.at, substance: 'gold', shape: 'none', size: 1, reach: 1.9,
+        strong: Math.min(1, left * 2) * HallSparks.size(lit) });
+    }
+    return out.sort((a, b) => b.strong! - a.strong!).slice(0, most);
   }
+  // How near it is that they are lit by, in squares, and how many of it.
+  private static readonly gold = { near: 7, most: 12 } as const;
   // The lights behind it, each a length of the way that it has come.
   static trail({ id, arc, flown }: Shown): Effect[] {
     const long = HallArc.long(arc) || 1, { many, apart, less } = HallGlows.trail, out: Effect[] = [];

@@ -83,7 +83,7 @@ describe('what stands loose in an arena', () => {
     expect(sheet.raised(thing, view)).toMatchObject({ id: 'rats', put: [90, 100], unit: 20, tall: 0.25 });
     expect(new FigureSheet(card).raised(thing, view)).toBe(thing);
     const all = sheet.place([somebody('one', 3, body), somebody('rat', 5), somebody('two', 7, body),
-      somebody('far', 40, body)]);
+      somebody('far', 40, body)], view);
     expect(by).toEqual(['one in the round', 'two in the round', 'rat by hand']);
     expect(all.map(p => p.one.id)).toEqual(['one', 'rat', 'two']);
     // Each has their own room on it.

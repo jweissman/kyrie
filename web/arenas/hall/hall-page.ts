@@ -121,7 +121,7 @@ export class HallPage {
     const { page: { size, points, dots } } = this;
     this.scene.floor = this.floor(this.painters.now);
     if (this.painters.paint(this.scene.frame({ size, points, canvas: dots, seconds: now / 1000,
-      still: this.still, spared: this.spared.gone })) === undefined) { this.lights.failed(); }
+      still: this.still, spared: this.spared.gone, lit: this.isLit() })) === undefined) { this.lights.failed(); }
     this.frames.drawn(now, gap, () => `${dots.join(' by ')} points, ${this.painters.now.name}`, this.painters.now);
     this.says();
     this.rests.done(performance.now() - now, true);

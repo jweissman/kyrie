@@ -27,6 +27,7 @@ export class HallThings {
   // The shadow of each lies along the floor, from their feet the way it goes.
   shadows(all: readonly Placed[], { fires, seconds }: Hall, deep: number): void {
     for (const p of all) {
+      if (p.glows) { continue; }
       // Whoever lies on the floor is not so high off it.
       const { at, tall, body } = p.one, high = tall * (1 - 0.75 * (body?.lies ?? 0));
       for (const s of this.light.shadows({ at, seconds, tall: high }, fires)) { this.shadow(p, s, deep); }
@@ -70,10 +71,21 @@ export class HallThings {
     const { net, seconds, sky } = hall, { wide, tall } = this.sheet.size, edge = 1.7;
     const pale = Math.max(0, Math.min(0.85, (sky[3]! - 1) / 2));
     for (const p of all) {
+      if (p.glows) { this.glow(p, hall.deep(p.one.at[1])); continue; }
       this.figure(p, hall, { sunk: water.sunk(p.one.at), near: net ? water.near(p.one.at) : 0 });
     }
     this.people(figure, { glows: HallThings.glows, how: [seconds % 6400, pale, edge / wide, edge / tall] },
       net && { net });
+  }
+  // A small light among them, as it is.
+  private glow({ from, to }: Placed, deep: number): void {
+    const { told } = this;
+    told.fill(0);
+    told[3] = 2; told[17] = deep;
+    for (const [a, b] of GlCard.six) {
+      told[0] = from[0] + a * (from[2] - from[0]); told[1] = from[1] + b * (from[3] - from[1]);
+      this.quads.corner(to[0] + a * (to[2] - to[0]), to[1] + b * (to[3] - to[1]), told);
+    }
   }
   // The colours that the light of a substance may have.
   private static readonly colours = Object.values(substances).flatMap(s => s.light ? [s.light.colour] : []);
@@ -106,6 +118,7 @@ export class HallThings {
     const { view: { x, y, scale, wide, tall }, deep } = hall, shadow = lies !== undefined;
     const { key, picture: { width, height }, at, up, foot, unit } = t, by = scale / unit;
     const [l, top, w, h] = shadow ? t.shade : t.cut, [dx, dy] = shadow ? [up * 0.35, up * 0.25] : [0, -up];
+    if (!w) { return; }
     const [left, over] = [x + (at[0] + dx) * scale - foot[0] * by, y + (at[1] + dy) * scale - foot[1] * by];
     if (left > wide || over > tall || left + w * by < 0 || over + h * by < 0) { return; }
     this.pictures.add(key, [[l / width, top / height, (l + w) / width, (top + h) / height],

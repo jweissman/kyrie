@@ -1,0 +1,82 @@
+import type { GlCard, Target } from './gl-card';
+
+// A drawing kept on the sheet: where it is, in the sheet's points, and where in it the middle of the feet is.
+export interface Slot { x: number; y: number; wide: number; tall: number; feet: readonly [number, number] }
+// What is to be drawn the first time: in how much room, where the feet are in that, and by whose hand. trim: no more
+// of it is kept than has anything on it, as far to one side of the feet as to the other.
+export interface Drawing { wide: number; tall: number; feet: readonly [number, number]; trim?: true;
+  draw(on: CanvasRenderingContext2D): void }
+
+// Drawings that are the same whenever they are asked for, each made by hand once and then left on the card, beside what
+// is made anew for every frame on the same sheet (FigureSheet). To draw a few kobolds by hand and send the card the
+// whole of their sheet took the page twenty milliseconds in every frame.
+export class KeptPoses {
+  // Where their part of the sheet begins, from its left, and how large that is.
+  static readonly room = { left: 1024, wide: 2048, tall: 2048 } as const;
+  private readonly on = document.createElement('canvas').getContext('2d', { willReadFrequently: true })!;
+  private readonly slots = new Map<string, Slot>();
+  private sheet?: Target;
+  private next = { x: 0, y: 0, row: 0 };
+  private size = { now: 0, last: 0 };
+  constructor(private readonly card: GlCard) {}
+  clear(): void {
+    this.slots.clear();
+    this.next = { x: 0, y: 0, row: 0 };
+  }
+  // A sheet that is made anew has nothing on it.
+  onto(sheet: Target): void {
+    if (sheet !== this.sheet) { this.clear(); }
+    this.sheet = sheet;
+  }
+  // How many points to a square they are drawn by: while the view comes nearer they are laid larger as they are, and
+  // drawn again once it rests.
+  unit(unit: number): number {
+    const { size } = this;
+    if (!size.now || unit === size.last) { size.now = unit; }
+    size.last = unit;
+    return size.now;
+  }
+  // None where there is no room left.
+  slot(key: string, drawing: () => Drawing): Slot | undefined {
+    const known = this.slots.get(key);
+    if (known) { return known; }
+    const what = drawing(), [left, top, wide, tall] = this.drawn(what), at = this.placed(wide + 2, tall + 2);
+    if (!at) { return undefined; }
+    const { card: { gl }, on } = this, { data } = on.getImageData(left, top, wide, tall);
+    gl.bindTexture(gl.TEXTURE_2D, this.sheet!.picture);
+    gl.texSubImage2D(gl.TEXTURE_2D, 0, ...at, wide, tall, gl.RGBA, gl.UNSIGNED_BYTE, data);
+    const slot = { x: at[0], y: at[1], wide, tall, feet: [what.feet[0] - left, what.feet[1] - top] as const };
+    this.slots.set(key, slot);
+    return slot;
+  }
+  // Which part of the canvas has it on.
+  private drawn({ wide, tall, feet, trim, draw }: Drawing): readonly [number, number, number, number] {
+    const { on, on: { canvas } } = this;
+    if (canvas.width < wide || canvas.height < tall) {
+      [canvas.width, canvas.height] = [Math.max(canvas.width, wide), Math.max(canvas.height, tall)];
+    }
+    on.clearRect(0, 0, canvas.width, canvas.height);
+    draw(on);
+    return trim ? KeptPoses.trimmed(on.getImageData(0, 0, wide, tall), feet[0]) : [0, 0, wide, tall];
+  }
+  private static trimmed({ data, width, height }: ImageData, middle: number): [number, number, number, number] {
+    let [aside, top, under] = [1, height, 0];
+    for (let y = 0; y < height; y++) {
+      for (let x = 0; x < width; x++) {
+        if (!data[(y * width + x) * 4 + 3]) { continue; }
+        aside = Math.max(aside, Math.abs(x + 0.5 - middle)); top = Math.min(top, y); under = y + 1;
+      }
+    }
+    const left = Math.max(0, Math.floor(middle - aside) - 1), right = Math.min(width, Math.ceil(middle + aside) + 1);
+    return under ? [left, top, right - left, under - top] : [0, 0, 1, 1];
+  }
+  // The next place along a shelf, or on the next one. An empty point goes round each, or its neighbour would be seen.
+  private placed(wide: number, tall: number): readonly [number, number] | undefined {
+    const { room } = KeptPoses, { next } = this;
+    if (next.x + wide > room.wide) { Object.assign(next, { x: 0, y: next.y + next.row, row: 0 }); }
+    if (next.y + tall > room.tall || wide > room.wide) { return undefined; }
+    const at = [room.left + next.x + 1, next.y + 1] as const;
+    next.x += wide; next.row = Math.max(next.row, tall);
+    return at;
+  }
+}

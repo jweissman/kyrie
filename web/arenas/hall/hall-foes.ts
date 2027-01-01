@@ -2,6 +2,7 @@ import type { Point } from 'kyr-cartographer';
 import { HallSlingers } from '../../../src/survival/hall-slingers';
 import { ArenaFigure, type Look } from '../arena-figure';
 import type { Stood } from '../arena-painter';
+import { HallPoses } from './hall-poses';
 import { HallRats, type Rat } from './hall-rats';
 
 type Spot = readonly [number, number];
@@ -26,12 +27,13 @@ export class HallFoes {
   static stood(rat: Rat, id: string, [put, unit]: readonly [[number, number], number]): Stood {
     const ogre = rat.kind === 'ogre', { tall, wide, up, down, lies } = HallFoes.room[ogre ? 'ogre' : 'slinger'];
     const now = rat.dead !== undefined ? lies : rat.raised ? up : rat.smote ? down : wide;
-    return { id, at: HallRats.seen(rat), put, unit, tall, wide: now,
-      draw: (ogre ? HallFoes.ogre : HallFoes.slinger).bind(HallFoes, rat) };
+    const by = ogre ? HallFoes.ogre : HallFoes.slinger, near = HallPoses.nearest(rat);
+    return { id, at: HallRats.seen(rat), put, unit, tall, wide: now, draw: by.bind(HallFoes, rat),
+      pose: { key: near.key, draw: by.bind(HallFoes, near.rat) } };
   }
   private static bearing(rat: Rat, look: Look): { facing: number; gone: number; pace: number; lies: number;
     look: Look } {
-    return { facing: rat.facing, gone: rat.gone / (rat.kind === 'ogre' ? 2.6 : 1), pace: HallRats.runs(rat) ? 0.45 : 0,
+    return { facing: rat.facing, gone: rat.gone / HallPoses.strides[rat.kind], pace: HallRats.runs(rat) ? 0.45 : 0,
       lies: HallRats.down(rat), look };
   }
   // So much of its own size to a square from here on, about its feet.
