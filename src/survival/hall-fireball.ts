@@ -1,5 +1,4 @@
 import { HallClock } from './hall-clock';
-import { HallCrowd } from './hall-crowd';
 import { HallSpace } from './hall-space';
 import type { Around, Stands } from './hall-standing';
 import type { Body, Place } from './hall-types';
@@ -78,9 +77,7 @@ export class HallFireball implements Stands {
     for (const foe of around.foes()) {
       const off = HallSpace.far(foe.at, to);
       if (off - foe.round > far || !around.ground.clear(to, foe.at)) { continue; }
-      const way: Place = off ? [(foe.at[0] - to[0]) / off, (foe.at[1] - to[1]) / off] : [0, -1];
-      around.falls(this.ability, foe, String(tick));
-      HallCrowd.flings(foe, way, back * (1 - 0.6 * Math.min(1, off / far)));
+      around.falls(this.ability, foe, String(tick), back * (1 - 0.6 * Math.min(1, off / far)));
     }
     this.fire(to, far);
   }

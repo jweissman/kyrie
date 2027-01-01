@@ -46,7 +46,7 @@ export class HallRules {
   static able(f: Fighter): boolean { return this.up(f) && !f.statuses.some(s => Effects.skips(s.id)); }
   // A spell cast, or a blow struck, at one who is in its reach. when: told apart from another of the same round. In a
   // slot a spell is cast again without being spent, which is the one rule that is bent (DR-683).
-  does(actor: Fighter, what: string | ArenaAbility, target: string, when: number): void {
+  does(actor: Fighter, what: string | ArenaAbility, target: string, when: number | string): void {
     const act = typeof what === 'string' ? this.act(what) : what, { id: ability } = act;
     const dice = this.dice.keyed(`${actor.id}:${ability}:${when}`);
     const context = this.context(`${actor.id}:${ability}:${when}`, actor);
