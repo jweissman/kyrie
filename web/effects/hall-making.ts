@@ -16,7 +16,9 @@ type Wait = () => Promise<unknown>;
 
 // All that the card must make before it can draw a hall, in the order it is missed in (OR-14214). The floor, its light
 // and whoever stands there are first, and nothing is drawn until the card has those. Each of the rest is drawn once it
-// is there: where nobody waits it is made ahead, and else one of them in every few frames of the hall itself.
+// is there: where nobody waits it is made ahead, and else one of them in every few frames of the hall itself. Whoever
+// plays is made while the card is at the first of it, or they would be seen to turn from the figure drawn by hand into
+// the one in the round (OR-14311).
 export class HallMaking {
   private static readonly first: readonly Shaders[] = [{ source: shine, corners: standing },
     ...[pictures, shine, picture, figure, shade, mark, light].map(source => ({ source }))];
@@ -33,12 +35,8 @@ export class HallMaking {
   }
   // idle: whether there is still time that nobody waits for.
   async ahead({ rest }: Wants, wait: Wait, idle: () => boolean): Promise<void> {
-    await this.all(HallMaking.first, wait, () => true);
+    await Promise.all([this.all(HallMaking.first, wait, () => true), this.begun ? undefined : this.crowd(wait)]);
     await this.all(rest, wait, idle);
-    if (!idle()) { return; }
-    let made = false;
-    void this.crowd(wait).finally(() => { made = true; });
-    while (!made && idle()) { await wait(); }
   }
   private async all(all: readonly Shaders[], wait: Wait, go: () => boolean): Promise<void> {
     for (const one of all) { while (go() && !this.card.made(one)) { await wait(); } }

@@ -35,10 +35,10 @@ test('all of it is there before it is asked for, where there was time', async ()
   expect(making.hall.ready(making.wants)).toEqual({ flames: true, water: true, net: true, mirror: true, thrown: true });
   expect(making.people).toBe(1);
 });
-test('the hall comes in with its floor and its light, and the rest a step at a time, the flames first', async () => {
+test('the hall comes in with its floor, its light and whoever plays, and the rest a step at a time, the flames first', async () => {
   const making = new Making(), came: string[] = [];
   await making.ahead(false);
-  expect([making.has.size, making.people]).toEqual([8, 0]);
+  expect([making.has.size, making.people]).toEqual([8, 1]);
   for (let i = 0, was = 0; i < 100; i++) {
     making.steps = 0;
     const now = Object.entries(making.hall.ready(making.wants)).filter(([, has]) => has).map(([name]) => name);
