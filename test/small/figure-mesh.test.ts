@@ -82,20 +82,20 @@ describe('the joints as they go', () => {
       }
     }
   });
-  test('whoever runs has one foot near the floor at every moment, in any stance', () => {
+  test('whoever runs is off the floor between their feet, and never by a leap, in any stance', () => {
     const leg = Joints.long.thigh + Joints.long.shin + Joints.long.ankle;
     for (const { stance, move, pose } of moments.filter(m => m.move === 'run')) {
       // The sole, by its heel and by its toe, which is turned down as the foot leaves.
       const low = new Joints(0, pose).legs.map(({ ankle, toe }) =>
         Math.min(ankle[2] - Joints.long.ankle, ankle[2] - 5 + 11 * toe[2]));
-      expect(Math.min(...low), `${stance} ${move}`).toBeLessThan(leg / 10);
+      expect(Math.min(...low), `${stance} ${move}`).toBeLessThan(leg / 5);
     }
   });
   test('a step goes on under a blow, and the blow is the same as it is for one who stands', () => {
     const poses = new Poses(), { arms: [, { hand }], legs: [{ ankle }] } = new Joints(0, Bones.rest);
     const at = (row: number, bone: number, place: readonly [number, number, number]): number[] =>
       [...Bones.moved(poses.rows.subarray(row * Bones.wide, (row + 1) * Bones.wide), bone, [...place])];
-    const feet = [0.1, 0.35, 0.6].map(step => at(poses.going(Stances.plain, 'run', [0.5, step], 0)[0], Bone.foot, ankle));
+    const feet = [0.1, 0.28, 0.6].map(step => at(poses.going(Stances.plain, 'run', [0.5, step], 0)[0], Bone.foot, ankle));
     expect(Math.abs(feet[0]![0]! - feet[1]![0]!)).toBeGreaterThan(15);
     expect(Math.abs(feet[1]![0]! - feet[2]![0]!)).toBeGreaterThan(15);
     const [still] = poses.once('strike', 0.5), [going] = poses.going(Stances.plain, 'run', [0.5, 0.3], 0);

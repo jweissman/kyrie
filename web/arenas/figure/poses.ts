@@ -21,7 +21,7 @@ export class Poses {
   // The rows that are reckoned, and those of them that the card has been told.
   private made = 0;
   private told = 0;
-  static of(stance: Stance, move: Move, part: number): Pose { return Stances.of(stance, move, Moves.of(move, part)); }
+  static of(stance: Stance, move: Move, part: number): Pose { return Stances.at(stance, move, part); }
   static bones(stance: Stance, move: Move, part: number): Float32Array {
     const [one, two] = this.late;
     return Bones.of(this.of(stance, move, part), [this.of(stance, move, part - one),

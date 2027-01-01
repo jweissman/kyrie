@@ -10,7 +10,7 @@ precision highp int;
 in vec3 corner, middle, way;
 in vec4 hung, one, two;
 in float light;
-in vec4 place, pose;
+in vec4 place, pose, leans;
 uniform highp sampler2D poses;
 uniform sampler2D looks;
 uniform vec4 lens;
@@ -49,6 +49,9 @@ void main() {
   vec3 whole = corner + trait(one) + trait(two), centre = middle;
   if (int(hung.x) == ${Bone.round}) { whole = about(whole); centre = about(centre); }
   vec3 p = turn * (vec4(whole, 1) * to) / 100., on = turn * (vec4(centre, 1) * to) / 100.;
+  // Bent over their feet, which stay where they are.
+  p.xy += leans.xy * max(0., p.z);
+  on.xy += leans.xy * max(0., on.z);
   turned = turn * (vec4(way, 0) * to);
   colour = texelFetch(looks, ivec2(int(hung.w), int(pose.w)), 0).rgb * light * (1. - black);
   // Whether it is a beast; and how large it is, along the floor and from that to its crown.

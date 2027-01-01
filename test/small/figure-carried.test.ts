@@ -23,12 +23,17 @@ const staff = (move: Move, part: number): [V, V, V] => {
 };
 
 describe('a staff, as its bearer goes', () => {
-  test('at a run it is at the trail: all but level, its head before them and a little up, the hand by the hip', () => {
+  // It is square to the fore-arm, or nearly so, or nobody could have hold of it.
+  test('at a run it is aslant in the fist, its head before them and up, and clear of the floor', () => {
     for (const part of parts('run')) {
       const [foot, held, head] = staff('run', part), up = (head[2] - foot[2]) / 122;
-      expect(up, `${part}`).toBeWithin(0.05, 0.35);
-      expect(head[0] - foot[0], `${part}`).toBeGreaterThan(110);
-      expect(held[2], `${part}`).toBeWithin(38, 60);
+      const { elbow, hand: fist } = new Joints(0, Poses.of(mage, 'run', part)).arms[1];
+      const grip = Space.dot(Space.unit(Space.from(elbow, fist)), Space.unit(Space.from(foot, head)));
+      expect(Math.abs(grip), `${part}`).toBeLessThan(0.45);
+      expect(up, `${part}`).toBeWithin(0.6, 0.85);
+      expect(head[0] - foot[0], `${part}`).toBeGreaterThan(60);
+      expect(foot[2], `${part}`).toBeGreaterThan(1);
+      expect(held[2], `${part}`).toBeWithin(42, 62);
     }
   });
   test('and it is never through the robe', () => {
@@ -55,9 +60,13 @@ describe('the feet of whoever runs', () => {
     const whole = ArenaGait.of(1).whole;
     expect(Moves.goes.run).toBeCloseTo(whole, 5);
     expect(Moves.goes.run / Moves.lasts.run).toBeWithin(ArenaWalk.full * 0.98, ArenaWalk.full * 1.02);
+    // The ball of the foot, which it turns on as the heel comes up, is on one place of the floor all the while.
     for (const stance of [mage, 'easy free empty empty', 'square free blade shield'] as const) {
-      const [from, to] = [0, 0.12].map(part => Poses.of(stance, 'run', part).feet[0].ahead) as [number, number];
-      expect((from - to) / 12, stance).toBeWithin(whole * 0.85, whole * 1.15);
+      const on = [0.01, 0.03, 0.06, 0.08, 0.1, 0.114].map(part => {
+        const { ahead, toe = 0 } = Poses.of(stance, 'run', part).feet[0];
+        return ahead + 8 * Math.cos(toe) + 6 * Math.sin(toe) + whole * 100 * part;
+      });
+      expect(Math.max(...on) - Math.min(...on), stance).toBeLessThan(1.5);
     }
   });
 });

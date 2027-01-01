@@ -1,5 +1,5 @@
 import type { Cast, Crowd } from '../../effects/figure-sheet';
-import type { Stood } from '../arena-painter';
+import type { Body, Stood } from '../arena-painter';
 import { BeastMade } from '../beasts/beast-made';
 import { BeastPlayed } from '../beasts/beast-played';
 import { Beasts } from '../beasts/beasts';
@@ -7,6 +7,7 @@ import { PeopleMesh } from '../beasts/people-mesh';
 import { Peoples } from '../beasts/peoples';
 import { FolkLooks } from '../folk/folk-looks';
 import { Callings } from './callings';
+import { Carriage } from './carriage';
 import { FigureCrowd, type Sight, type Somebody } from './figure-crowd';
 import { FigureMesh } from './figure-mesh';
 import { Looks, type Look } from './inks';
@@ -25,6 +26,8 @@ interface Worn { n: number; looks: readonly Look[]; played: Played }
 export class FigurePlayed implements Crowd {
   private readonly poses = new Poses();
   private readonly worn = new Map<string, Worn>();
+  // Of whoever is played alone.
+  private readonly carriage = new Carriage();
   private crowd?: FigureCrowd;
   private making?: Promise<void>;
   // wanted: who there may be there, the first of them whoever plays; and all there are, where it is not told.
@@ -105,12 +108,18 @@ export class FigurePlayed implements Crowd {
   draws({ body }: Pick<Stood, 'body'>): boolean { return !!this.crowd && !!body && this.worn.has(body.of); }
   draw(all: readonly Cast[], [wide, tall]: readonly [number, number], seconds: number): void {
     const { unit } = all[0]!.one;
-    const people = all.map(({ one: { body }, feet: [x, y] }): Somebody => {
-      const { n, looks, played } = this.worn.get(body!.of)!;
-      const look = n + (body!.who ?? 0) % looks.length;
-      return { at: [x / unit, y / unit], facing: body!.facing, pose: played.pose(body!, seconds), look };
+    const people = all.map(({ one: { id, at, body }, feet: [x, y] }): Somebody => {
+      const { n, looks, played } = this.worn.get(body!.of)!, by = this.borne(id, body!);
+      by?.on(body!, at, seconds);
+      return { at: [x / unit, y / unit], facing: by?.facing ?? body!.facing, pose: played.pose(body!, seconds, by),
+        look: n + (body!.who ?? 0) % looks.length, leans: by?.leans };
     });
     this.crowd!.draw(FigurePlayed.sight(unit, [wide, tall], seconds), people);
+  }
+  // Whoever is played has a weight of their own, but while they hold up a light, which is drawn apart from them and
+  // would be left behind by the hand (LightHeld).
+  private borne(id: string, { light }: Body): Carriage | undefined {
+    return id === 'walker' && !light ? this.carriage : undefined;
   }
   // Its rows go past the sheet's: a beast is as near as its floor and its height together (crowd-words).
   private static sight(unit: number, [wide, tall]: readonly [number, number], time: number): Sight {

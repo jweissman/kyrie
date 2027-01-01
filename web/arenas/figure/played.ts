@@ -1,7 +1,9 @@
 import type { Body } from '../arena-painter';
 import { ArenaBlows } from '../arena-blows';
 import { ArenaWalk } from '../arena-walk';
+import type { Carriage } from './carriage';
 import { Deeds } from './deeds';
+import { Halts } from './halts';
 import { Moves, type Move } from './moves';
 import type { Between, Poses } from './poses';
 import type { Stance } from './stances';
@@ -10,7 +12,8 @@ import type { Stance } from './stances';
 export interface Played {
   // Reckons all it will be drawn by, a little at a time. wait: until the page has had its turn.
   ready(wait: () => Promise<unknown>): Promise<void>;
-  pose(body: Body, seconds: number): Between;
+  // by: how the body comes after whoever is played, where that is told (Carriage).
+  pose(body: Body, seconds: number, by?: Carriage): Between;
 }
 
 // A person, in the stance of their calling: who stands, walks, runs, strikes and falls.
@@ -31,19 +34,36 @@ export class PersonPlayed implements Played {
     await wait();
     this.shrunk(stance, [0, 0, 0], 0.5);
   }
-  pose(body: Body, seconds: number): Between {
+  pose(body: Body, seconds: number, by?: Carriage): Between {
     const { lies = 0, hurt = 0, light } = body, stance = light ? this.lit : this.stance;
-    return lies ? this.poses.once('fall', lies, stance) : this.shrunk(stance, this.does(body, stance, seconds), hurt);
+    const now = lies ? this.poses.once('fall', lies, stance)
+      : this.shrunk(stance, by && !body.swing ? this.borne(by, stance, seconds) : this.does(body, stance, seconds),
+        hurt);
+    if (by) { by.row = PersonPlayed.nearest(now); }
+    return now;
+  }
+  private static nearest([a, b, t]: Between): number { return t < 0.5 ? a : b; }
+  // With a weight of their own: as they stop, as they turn about, or as they go, and so far into it from what they were
+  // at before.
+  private borne(by: Carriage, stance: Stance, seconds: number): Between {
+    const { poses } = this, { stops, turns, mixes, from, gone, pace } = by, { nearest } = PersonPlayed;
+    const now = stops ? poses.through(`${stance} stops ${stops.from}`, [Halts.moments, stops.part],
+      Halts.bones.bind(Halts, stance, stops.from / Halts.steps)) : this.does({ gone, pace }, stance, seconds);
+    if (from !== undefined && mixes < 1) { return [from, nearest(now), mixes * mixes * (3 - 2 * mixes)]; }
+    if (turns < 0.02) { return now; }
+    return [nearest(now), poses.round(`${stance} turns`, [1, 0], () => Halts.turns(stance))[0], turns];
   }
   private shrunk(stance: Stance, now: Between, hurt: number): Between {
     return this.poses.hurt(`${stance} hurt`, now, hurt, () => Deeds.hurt(stance));
   }
   // At their full pace, or at none, they are between two moments of one movement; and else so much in the one and so
   // much in the other, by the nearest moment of each.
-  private does({ gone, pace, swing = 0 }: Body, stance: Stance, seconds: number): Between {
+  private does({ gone, pace, swing = 0 }: Pick<Body, 'gone' | 'pace' | 'swing'>, stance: Stance,
+    seconds: number): Between {
     const { poses } = this, { run, walk } = PersonPlayed.paces;
     if (swing) {
-      return pace < walk ? poses.once('strike', swing, stance) : this.strikes([stance, pace < 0.65 ? 'walk' : 'run'], swing, gone);
+      return pace < walk ? poses.once('strike', swing, stance)
+        : this.strikes([stance, pace < 0.65 ? 'walk' : 'run'], swing, gone);
     }
     if (pace > run) { return poses.at('run', gone, stance); }
     const stands = poses.at('stand', seconds / Moves.lasts.stand, stance);

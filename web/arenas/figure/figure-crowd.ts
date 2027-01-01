@@ -11,9 +11,9 @@ export interface Sight { left: number; top: number; unit: number; canvas: readon
     rows: readonly [number, number]; time?: number;
     over?: boolean }
 // Somebody: where they stand, how high off the floor, and which way they face; the two poses they are between and how
-// far (Poses.at); and how they look, by number.
+// far (Poses.at); how they look, by number; and how far they lean along the floor, so much to each of their height.
 export interface Somebody { at: readonly [number, number]; up?: number; facing: number;
-  pose: readonly [number, number, number]; look: number }
+  pose: readonly [number, number, number]; look: number; leans?: readonly [number, number] | undefined }
 interface Given { vao: WebGLVertexArrayObject; wires: number; parts: Made['parts'] }
 // Those who have a part on, as they lie in the buffer, and the faces that part is of.
 interface Group { from: number; many: number; first: number; faces: number; open: boolean }
@@ -23,7 +23,7 @@ interface Group { from: number; many: number; first: number; faces: number; open
 // it is given (web/effects, or the figure's own page), by the same depth as the pillars there; and it leaves its
 // context with nothing bound and the depth's mask off.
 export class FigureCrowd {
-  static readonly each = 8;
+  static readonly each = 12;
   private readonly program: WebGLProgram;
   private readonly given: Given;
   private readonly people: WebGLBuffer;
@@ -39,7 +39,7 @@ export class FigureCrowd {
     this.program = this.linked(program);
     this.plainly();
     this.people = gl.createBuffer();
-    this.own = ['place', 'pose'].map(name => gl.getAttribLocation(this.program, name));
+    this.own = ['place', 'pose', 'leans'].map(name => gl.getAttribLocation(this.program, name));
     this.given = this.laid(mesh);
     this.poses = this.table(() => {
       gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA32F, Bones.wide / 4, Poses.tall, 0, gl.RGBA, gl.FLOAT, null);
@@ -139,9 +139,9 @@ export class FigureCrowd {
     this.groups = [];
     for (const [name, [first, faces, open]] of Object.entries(parts)) {
       const from = n;
-      for (const { at, up = 0, facing, pose, look } of people) {
+      for (const { at, up = 0, facing, pose, look, leans: [x, y] = [0, 0] } of people) {
         if (!looked[look]!.parts.includes(name)) { continue; }
-        this.room.set([at[0], at[1], up, facing, pose[0], pose[1], pose[2], look], n++ * each);
+        this.room.set([at[0], at[1], up, facing, pose[0], pose[1], pose[2], look, x, y], n++ * each);
       }
       if (n > from) { this.groups.push({ from, many: n - from, first, faces, open }); }
     }

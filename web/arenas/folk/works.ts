@@ -1,5 +1,6 @@
+import { Blends } from '../figure/blends';
 import type { ArmPose, Pose } from '../figure/joints';
-import { Moves, type Move } from '../figure/moves';
+import type { Move } from '../figure/moves';
 import { Stances, type Stance } from '../figure/stances';
 import type { V } from '../figure/space';
 import { Strides } from './strides';
@@ -22,7 +23,7 @@ export class Works {
   // So high is the step or the bench that somebody sits on, and the seat of a boat.
   private static readonly seats = { step: 23, boat: 36 } as const;
   static of(work: Work, stance: Stance, part: number): Pose {
-    const rest = Stances.of(stance, 'stand', Moves.of('stand', part));
+    const rest = Stances.at(stance, 'stand', part);
     switch (work) {
       case 'talks': return this.talks(rest, part);
       case 'hears': return this.hears(rest, part);
@@ -90,7 +91,7 @@ export class Works {
   static back(part: number): number { return this.eased((part - 0.04) / 0.72); }
   private static eased(t: number): number { const u = Math.max(0, Math.min(1, t)); return u * u * (3 - 2 * u); }
   static sitting(stance: Stance, part: number): Pose {
-    const rest = Stances.of(stance, 'stand', Moves.of('stand', 0)), sits = this.sits(rest, 0), back = this.back(part);
+    const rest = Stances.at(stance, 'stand', 0), sits = this.sits(rest, 0), back = this.back(part);
     const { sin, PI } = Math, bends = sin(Math.min(1, part / 0.86) * PI), sinks = this.eased((part - 0.1) / 0.72);
     const gives = part > 0.78 ? sin((part - 0.78) / 0.22 * PI) : 0, lies = this.eased((part - 0.5) / 0.45);
     const own = (k: 'sway' | 'twist' | 'nod' | 'lean' | 'down', by: number): number => (rest[k] ?? 0) * (1 - by) + (sits[k] ?? 0) * by;
@@ -146,9 +147,9 @@ export class Works {
   // and up with it to where it is carried. Setting it down is the same, backward.
   static readonly stoops = { moments: 18, lasts: 1.5, holds: 0.5 } as const;
   static takes(load: Load, stance: Stance, part: number): Pose {
-    const rest = Stances.of(stance, 'stand', Moves.of('stand', 0)), up = this.laden(load, stance, ['stand', 0]);
+    const rest = Stances.at(stance, 'stand', 0), up = this.laden(load, stance, ['stand', 0]);
     const low = this.low(load, rest), down = this.eased(part / 0.42), rises = this.eased((part - 0.52) / 0.48);
-    return part < this.stoops.holds ? this.mixed(rest, low, down) : this.mixed(low, up, rises);
+    return part < this.stoops.holds ? Blends.of(rest, low, down) : Blends.of(low, up, rises);
   }
   // With both hands at what stands there.
   private static low(load: Load, rest: Pose): Pose {
@@ -156,20 +157,6 @@ export class Works {
     return { ...rest, down: 19, lean: 0.82, nod: 0.12, sway: 0, twist: 0, look: 0, left: [0, 0, 1], right: [0, 0, 1],
       feet: [{ ahead: 9, up: 0, wide: 4 }, { ahead: -7, up: 1.5, toe: -0.25, wide: 3 }],
       arms: this.arms(rest.arms, [-wide, 25, 22], [wide, 25, 24]) };
-  }
-  private static mixed(a: Pose, b: Pose, t: number): Pose {
-    const own = (k: 'down' | 'lean' | 'nod' | 'sway' | 'twist' | 'look'): number => (a[k] ?? 0) * (1 - t) + (b[k] ?? 0) * t;
-    const way = (one?: V, other?: V): V | undefined => one && other ? one.map((n, i) => n * (1 - t) + other[i]! * t) as unknown as V
-      : other ?? one;
-    const some = <T extends object>(one: T, other: T): T => Object.fromEntries(Object.keys({ ...one, ...other }).map(k => {
-      const [x, y] = [one[k as keyof T] as V | number | undefined, other[k as keyof T] as V | number | undefined];
-      return [k, Array.isArray(x ?? y) ? way(x as V, y as V) : ((x as number) ?? 0) * (1 - t) + ((y as number) ?? 0) * t];
-    })) as T;
-    const to = (arm: ArmPose): ArmPose => ({ ...arm, by: arm.to ? arm.by ?? 1 : 0 });
-    return { ...b, down: own('down'), lean: own('lean'), nod: own('nod'), sway: own('sway'), twist: own('twist'),
-      look: own('look'), left: way(a.left, b.left), right: way(a.right, b.right),
-      arms: [0, 1].map(i => some(to(a.arms[i]!), to(b.arms[i]!))) as unknown as Arms,
-      feet: [0, 1].map(i => some(a.feet[i]!, b.feet[i]!)) as unknown as Pose['feet'] };
   }
   // As they go or stand with something carried: the legs as ever, and the arms about it.
   static laden(load: Load | undefined, stance: Stance, [move, part]: readonly [Move, number]): Pose {
@@ -191,7 +178,7 @@ export class Works {
   }
   // Each walks by what they wear and carry (Strides); only the hands are their stance's own.
   private static goes(load: Load | undefined, stance: Stance, [move, part]: readonly [Move, number]): Pose {
-    if (move !== 'walk') { return Stances.of(stance, move, Moves.of(move, part)); }
+    if (move !== 'walk') { return Stances.at(stance, move, part); }
     return Stances.of(stance.replace(' skirt ', ' free ') as Stance, move, Strides.of(this.gait(load, stance), part));
   }
   static gait(load: Load | undefined, stance: Stance): keyof typeof Strides.gaits {

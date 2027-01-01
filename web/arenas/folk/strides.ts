@@ -1,9 +1,6 @@
 import type { ArmPose, FootPose, Pose } from '../figure/joints';
-import { Lofts } from '../figure/lofts';
+import { Treads } from '../figure/treads';
 
-// A moment of a foot that is off the floor: when, of the whole double step; how far before the hips, how high, and its
-// toe.
-type Step = readonly [when: number, ahead: number, up: number, toe: number];
 // How somebody goes: how far a double step brings them, how soon, where a foot comes down before the hips, and how high
 // it is carried; how far the arms swing; and how far their weight goes over each foot.
 interface Gait { goes: number; lasts: number; down: number; lifts: number; arms: number; sways: number; lean: number }
@@ -22,8 +19,6 @@ export class Strides {
   // For how much of a double step a foot is on the floor, and from when of it the heel comes up.
   private static readonly on = 0.62;
   private static readonly heel = 0.4;
-  // The sole from the ankle: its heel, and the ball of the foot, which it turns on, and how far over it the ankle is.
-  private static readonly sole = { heel: -5, ball: 8, high: 6 } as const;
   static of(gait: keyof typeof Strides.gaits, part: number): Pose {
     const own = Strides.gaits[gait], { arms, sways, lean } = own, { cos, PI } = Math;
     const feet = [0, 0.5].map(off => this.foot(own, part + off)) as [FootPose, FootPose];
@@ -39,32 +34,9 @@ export class Strides {
     return { swing: swing + 0.03, out: 0.13, bend: 0.2 + much * (0.3 + 0.55 * late) };
   }
   private static foot({ goes, down, lifts }: Gait, part: number): FootPose {
-    const at = (part % 1 + 1) % 1, { on, heel, sole } = this, last = this.up(0.9);
-    if (at < 0.08) { return this.rolls(down - goes * at, 0.3 * (1 - at / 0.08) ** 1.5); }
-    if (at < heel) { return { ahead: down - goes * at, up: 0, toe: 0 }; }
-    if (at < on) {
-      const t = (at - heel) / (on - heel), { ahead, up } = this.up(0.9 * t * t);
-      return { ahead: down - goes * at + ahead, up, toe: -0.9 * t * t };
-    }
-    // From there to where it comes down again, past the other.
-    const back = down - goes * on + last.ahead, lands = this.rolls(down, 0.3);
-    const steps: Step[] = [[on, back, last.up, -0.9], [0.7, back * 0.62, 6.6 * lifts, -0.72], [0.8, down * 0.12, 5.4 * lifts,
-      -0.2], [0.9, down * 0.84, 3 * lifts, 0.16], [0.965, down * 1.07, 1.9, 0.3], [1, down, lands.up, 0.3]];
-    const i = Math.min(steps.length - 2, steps.findLastIndex(s => s[0] <= at)), t = (at - steps[i]![0])
-      / (steps[i + 1]![0] - steps[i]![0]);
-    const four = [i - 1, i, i + 1, i + 2].map(n => steps[Math.max(0, Math.min(steps.length - 1, n))]!);
-    const [ahead, up, toe] = [1, 2, 3].map(k => Lofts.curve(four.map(s => s[k]!), t));
-    return { ahead: ahead!, up: Math.max(0, up!), toe };
-  }
-  // On the heel, the toe so far up.
-  private static rolls(ahead: number, toe: number): FootPose {
-    const { heel, high } = this.sole, { cos, sin } = Math;
-    return { ahead, up: Math.max(0, high * cos(toe) - heel * sin(toe) - high), toe };
-  }
-  // On the ball of the foot, the heel so far up: how far the ankle has gone on and up by that.
-  private static up(by: number): { ahead: number; up: number } {
-    const { ball, high } = this.sole, { cos, sin } = Math;
-    return { ahead: ball - ball * cos(by) + high * sin(by), up: ball * sin(by) + high * cos(by) - high };
+    const tread = { goes, down, lands: 0.3, on: this.on, heel: this.heel, lifts: 0.9 }, back = Treads.leaves(tread);
+    return Treads.foot(tread, [[0.7, back * 0.62, 6.6 * lifts, -0.72], [0.8, down * 0.12, 5.4 * lifts, -0.2],
+      [0.9, down * 0.84, 3 * lifts, 0.16], [0.965, down * 1.07, 1.9, 0.3]], part);
   }
   // The same to the other side.
   static mirrored({ arms, feet, sway = 0, twist = 0, look = 0, ...rest }: Pose): Pose {
