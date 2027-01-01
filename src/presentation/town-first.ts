@@ -5,6 +5,7 @@ import { AimLeading } from './aim-lead';
 import { AimSought } from './aim-sought';
 import { CompanyLodging } from './company-lodging';
 import type { GlancePage } from './glance-page';
+import { GoldKept } from './gold-kept';
 import type { Promoted } from './glance-types';
 import { Knowing } from './knowing';
 import { KnownWays } from './known-ways';
@@ -89,18 +90,15 @@ export class TownFirst {
     if (!rows.length && !leaves) { return acts; }
     const had = new Set(rows.flatMap(a => [a.choice, a.command]));
     // The aim's gold among the four still, whatever else gives way.
-    const rest = acts.filter(a => !this.doing(a).some(k => had.has(k))), room = Promotion.all - rows.length;
+    // Nor the talk that is led for one of these: "Talk to Kynes" had stood beside "Ask Kynes what the waterfront is
+    // saying", one act in two rows of the four (OR-14272).
+    const rest = acts.filter(a => !GoldKept.doing(a).some(k => had.has(k))), room = Promotion.all - rows.length;
     const kept = rest.slice(0, room), aim = rest.slice(room).find(a => a.continues);
     const others = aim ? [...kept.slice(0, -1), aim] : kept;
     // A bed that is the aim's gold, made here, comes before what is a walk off (rows).
     const n = bed && !this.goes(gold!) ? rows.filter(a => !this.goes(a)).length : rows.length;
     const lain = n < rows.length ? others.findIndex(a => a.continues) + 1 : 0;
     return [...rows.slice(0, n), ...others.slice(0, lain), ...rows.slice(n), ...others.slice(lain)];
-  }
-  // What a row does, and a talk, what it is led for: "Talk to Kynes" had stood beside "Ask Kynes what the waterfront is
-  // saying", one act in two rows of the four (OR-14272).
-  private static doing(a: Promoted): string[] {
-    return [a.choice, a.command, a.inside?.find(i => !i.borne)?.command].filter(k => k !== undefined);
   }
   private static goes(a: Promoted): boolean { return !!(a.exit ?? a.command?.startsWith('travel:')); }
   // bed: the aim's gold is the bed already. A way gone by before there was anything to go that way for (LedUnchosen) is
