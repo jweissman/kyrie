@@ -1,7 +1,9 @@
 import type { Effect } from '../../effects/effect-types';
 import { BlowMarks } from '../../effects/blow-marks';
 import { SpellMarks } from '../../effects/spell-marks';
+import { HallArc } from './hall-arc';
 import type { Shown } from './hall-bolts';
+import { HallGlows } from './hall-glows';
 import type { HallPlay } from './hall-play';
 import { HallRats, type Rat } from './hall-rats';
 
@@ -14,7 +16,16 @@ export class HallMarks {
   // How long since, in seconds, all that is seen of a blow is for whoever asks for less motion.
   private static readonly rests = 0.12;
   static bolt({ id, at, up, way, flown }: Shown): Effect {
-    return SpellMarks.bolt({ key: `bolt/${id}`, of: 'force', at, up, way, flown });
+    return SpellMarks.bolt({ key: `bolt/${id}`, of: 'arcane', at, up, way, flown });
+  }
+  // The lights behind it, each a length of the way that it has come.
+  static trail({ id, arc, flown }: Shown): Effect[] {
+    const long = HallArc.long(arc) || 1, { many, apart, less } = HallGlows.trail, out: Effect[] = [];
+    for (let i = 0; i < many && flown > i * apart; i++) {
+      const [near, far] = [i, i + 1].map(n => HallArc.place(arc, (flown - n * apart) / long));
+      out.push(SpellMarks.trail({ key: `bolt/${id}/${i}`, of: 'arcane', ...far! }, near!, 0.85 * less ** i));
+    }
+    return out;
   }
   // How far through being hurt a rat is, from 0 to 1.
   static hurt({ struck, dead }: Rat): number {
@@ -23,7 +34,8 @@ export class HallMarks {
   static all({ bolts, rats }: Pick<HallPlay, 'bolts' | 'rats'>, still: boolean): Effect[] {
     const out: (Effect | undefined)[] = [], { rests, seen } = this;
     for (const { id, at, up, since } of bolts.broken) {
-      out.push(SpellMarks.burst({ key: `bolt/${id}`, of: 'force', at, up, since: still ? rests : since / 1000 }));
+      const broke = { key: `bolt/${id}`, of: 'arcane', at, up, since: still ? rests : since / 1000 };
+      out.push(SpellMarks.burst(broke), ...SpellMarks.pieces(broke, 7));
     }
     for (const [n, rat] of rats.all) {
       if (!rat.struck || rat.struck.since > seen) { continue; }

@@ -34,6 +34,10 @@ export const substances: Readonly<Record<string, Substance>> = {
   force: { colours: [[46, 62, 168], [104, 130, 255], [182, 202, 255], [250, 252, 255]], strong: 1, hides: 0.35,
     rises: 0.05, widens: 1, sways: 0, grain: { size: 0.9, long: 1, ragged: 0.3, speed: 1.3 },
     light: { colour: [126, 154, 255], reach: 9, bright: 0.45, wavers: 0 } },
+  // What the mage's missiles are made of: a white heart in violet, which nothing else in a hall is.
+  arcane: { colours: [[92, 28, 190], [170, 84, 250], [232, 176, 255], [255, 252, 255]], strong: 1, hides: 0.3,
+    rises: 0.05, widens: 1, sways: 0, grain: { size: 0.9, long: 1, ragged: 0.35, speed: 1.3 },
+    light: { colour: [182, 112, 255], reach: 9, bright: 0.7, wavers: 0 } },
   // The same stood on its edge, as a wall of it is: a thin light that goes up.
   veil: { colours: [[46, 62, 168], [92, 116, 236], [150, 174, 250], [214, 224, 255]], strong: 0.5, hides: 0.3,
     rises: 6, widens: 1, sways: 0, grain: { size: 1.4, long: 3, ragged: 0.25, speed: 0.35 },
