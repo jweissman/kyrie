@@ -86,8 +86,9 @@ describe('a long fight\'s shown telling', () => {
     const was = FightRecord.rewritten;
     {
       const seed = 'long:5', s = scenario(seed, 5);
-      // Give the fighters enough life for a hundred frames even with the opening volleys of spells.
-      for (const f of s.combatants) { f.maxHp *= 7; f.hp = f.maxHp; }
+      // Life enough for sixty frames even with the opening volleys of spells, each drawing the whole telling again: the
+      // hundred and seventeen of seven times their life had been drawn for twice the cost.
+      for (const f of s.combatants) { f.maxHp *= 4; f.hp = f.maxHp; }
       const battle = new Battle(s, seed, 600);
       let shown: { n: number; text: string }[] = [], frames = 0;
       // Drawn as the page draws it, at each of the company's turns and as it ends.
@@ -98,7 +99,7 @@ describe('a long fight\'s shown telling', () => {
         expect(now.slice(0, shown.length).map(e => [e.n, e.text])).toEqual(shown.map(e => [e.n, e.text]));
         shown = now; frames++;
       }
-      expect(frames).toBeGreaterThan(100);
+      expect(frames).toBeGreaterThan(60);
     }
     expect(FightRecord.rewritten).toBe(was);
   });

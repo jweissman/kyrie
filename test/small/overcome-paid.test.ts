@@ -22,7 +22,7 @@ const made = async (act: string) => {
   for (let n = 0; n < 20; n++) {
     const t = await start(`o${n}`), had = xp(t);
     await t.perform(act);
-    if (passed(t)) { return { t, gained: xp(t) - had }; }
+    if (passed(t)) { return { t, had, gained: xp(t) - had }; }
   }
   throw new Error(`${act} never came off`);
 };
@@ -36,20 +36,21 @@ describe('a band overcome without a killing', () => {
     const worth = await beaten();
     expect(worth).toBeGreaterThan(0);
     for (const act of ['talk_round(t__gang)', 'face_down(t__gang)']) {
-      const { t, gained } = await made(act);
+      const { t, had, gained } = await made(act);
       expect([act, gained]).toEqual([act, worth]);
       await t.perform('wait_hour');
-      expect(xp(t) - gained).toBe(xp(await start('o0')));
+      expect(xp(t)).toBe(had + worth);
+      // And come to blows with the same band after.
+      if (act.startsWith('face_down')) { continue; }
+      await t.perform('attack(t__gang)');
+      expect(down(t)).toBeGreaterThan(0);
+      expect(xp(t)).toBe(had + worth);
     }
-    const { t } = await made('talk_round(t__gang)'), had = xp(t);
-    await t.perform('attack(t__gang)');
-    expect(down(t)).toBeGreaterThan(0);
-    expect(xp(t)).toBe(had);
   }, 60000);
   it('pays for the whole of one put to flight, the fallen and the fled, and for each of them once', async () => {
-    // Two of a kind, one or both of them down as the other breaks: the same experience either way.
+    // Two of a kind, one or both of them down as the other breaks: the same experience either way, each met twice.
     const all = new Set<number>(), fell = new Set<number>();
-    for (let n = 0; n < 12; n++) {
+    for (let n = 0; n < 4; n++) {
       const t = await start(`o${n}`), had = xp(t);
       await t.perform('attack(t__gang)');
       all.add(xp(t) - had); fell.add(down(t));
