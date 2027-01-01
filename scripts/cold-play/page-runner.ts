@@ -39,10 +39,22 @@ export class PageRunner {
     return { turn: this.turn, moment: s.mode, at: s.place?.name ?? s.place?.id, scene: { lines },
       offer,
       ...s.combat ? { fight: { yours: s.combat.ours, foes: s.combat.foes, outcome: s.combat.outcome } } : {},
-      ...s.party ? { you: s.party.map(m => `${m.name} ${m.hp} HP`).join(', ') } : {},
+      ...PageRunner.you(s), ...PageRunner.asks(s, this.offered),
       // The aims as the page's journal draws them (GR-24: "aims: []" on every turn had been the driver's).
       aims: (s.aims ?? []).map(a => ({ id: a.id, text: a.text, ...a.followed ? { followed: true } : {} })),
       ...s.error ? { error: s.error } : {} };
+  }
+  // The company and what each has left: in a fight what the fight has, for the world's own count stands to the end as
+  // it was before the first blow ("Thurstan 6 HP" beside the page's own "near death", and a judge had failed the game
+  // for it: OR-14269); of one that says nothing of them, nothing.
+  static you(s: Pick<MonoInspection, 'party' | 'combat'> | undefined): { you?: string } {
+    const them = s?.combat && !s.combat.outcome ? s.combat.allies : s?.party;
+    return them ? { you: them.map(m => `${m.name} ${Math.max(0, m.hp)} HP`).join(', ') } : {};
+  }
+  // The row pressed once that asks before it is done (Grave), by its words: nothing is done until it is pressed again,
+  // and that is the player's to do, who had been told only of what it broke (OR-14269).
+  static asks(s: Pick<MonoInspection, 'armed'> | undefined, offered: ReadonlyMap<string, string>): { asks?: string } {
+    return s?.armed ? { asks: offered.get(s.armed) ?? s.armed } : {};
   }
   // A fight told at its own pace is waited for: read while its rounds were still being shown, its one row was Pause
   // combat, and when the player pressed that the fight was over and the page had no such row (OR-14178).
@@ -129,6 +141,8 @@ export class PageRunner {
     const [id, label] = await mark.evaluate(e => [e.getAttribute('data-action')!, e.getAttribute('aria-label')!]);
     return { id: id!, label: `${label!} (the × in the corner, or Escape)` };
   }
+  // A driver that leaves a row asking: this player reads what it asks.
+  static driver(page: Page): MonoDriver { return new MonoDriver(page, false, true); }
   private static none(): void { /* the page still busy: what it shows is said as it stands */ }
   async move(line: string): Promise<Record<string, unknown>> {
     const m = JSON.parse(line) as { act?: string; look?: boolean; follow?: string; key?: string };
@@ -269,7 +283,7 @@ export class PageRunner {
       await page.click('[data-action="set-out-now"]');
     } else { await SetOut.now(page); }
     await PageRunner.lives(page);
-    const r = new PageRunner(page, new MonoDriver(page), creation);
+    const r = new PageRunner(page, PageRunner.driver(page), creation);
     PageRunner.out({ ...await r.said(), ...made ? { made } : {} }, errors);
     for await (const line of createInterface({ input: process.stdin })) {
       if (line.trim()) { PageRunner.out(await r.move(line), errors); }

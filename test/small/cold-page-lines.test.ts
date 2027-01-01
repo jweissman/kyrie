@@ -54,6 +54,14 @@ describe('the page runner', () => {
     expect(PageRunner.offer({ choices }, { rows, threshold: true })).toEqual({ primary: rows, rest: [] });
     expect(PageRunner.offer({ choices }, { rows, threshold: false }).rest.map(r => r.id)).toEqual(['ability:second_wind']);
   });
+  // A judge had failed the game for the runner's old number beside the page's own "near death" (OR-14269).
+  it('says of the company in a fight what the fight has of them, and what the world has once it is over', () => {
+    const party = [{ name: 'Thurstan', hp: 6 }], fought = { ours: true, actorName: 'Thurstan', foes: [] };
+    const fight = (outcome: string | null, allies = [{ name: 'Thurstan', hp: 1 }]) => ({ party, combat: { ...fought, outcome, allies } });
+    expect([PageRunner.you({ party }), PageRunner.you(fight(null)), PageRunner.you(fight('won'))].map(y => y.you))
+      .toEqual(['Thurstan 6 HP', 'Thurstan 1 HP', 'Thurstan 6 HP']);
+    expect(PageRunner.you({ party, combat: { ...fought, outcome: null } })).toEqual({});
+  });
   it('reads the Spectrum when the address asks for it by either name, and the painted page otherwise', () => {
     expect(SpectrumRunner.asked('?client=spec')).toBe(true);
     expect(SpectrumRunner.asked('?render=spectrum&world=s0')).toBe(true);

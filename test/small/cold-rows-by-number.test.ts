@@ -41,6 +41,17 @@ it('marks what stood on the page before the move apart from what is new, after a
   expect(lines()).toEqual(['> You take eight coin.', '= You take eight coin.', '> The door will not lift.']);
   expect(lines('after', '1')).toEqual(['= You take eight coin.', '> The door will not lift.']);
 });
+it('notes beside a row no other row whose words begin with its own, and says what was asked before it is done (OR-14269)', () => {
+  const log = join(mkdtempSync(join(tmpdir(), 'cold-')), 'out.jsonl');
+  writeFileSync(log, `${JSON.stringify({ turn: 33, asks: 'Break the box',
+    scene: { lines: ['Joyce', 'Joyce: light a candle', 'Break the boxIt breaks what is inside.'] },
+    offer: { primary: rows(['joyce', 'Joyce'], ['light', 'Joyce: light a candle'], ['break', 'Break the box']), rest: [] } })}\n`);
+  const said = Bun.spawnSync(['python3', 'scripts/cold-play/show.py', log]).stdout.toString().split('\n').map(l => l.trim());
+  expect(said).toContain('1  Joyce');
+  expect(said).toContain('2  Joyce: light a candle');
+  expect(said).toContain('3  Break the box · It breaks what is inside.');
+  expect(said.find(l => l.startsWith('(not done yet'))).toContain('Break the box');
+});
 it('sends nothing on that is no move, and says so (OR-14267)', () => {
   const dir = mkdtempSync(join(tmpdir(), 'cold-'));
   for (const f of ['send.sh', 'show.py']) { copyFileSync(`scripts/cold-play/${f}`, join(dir, f)); }
