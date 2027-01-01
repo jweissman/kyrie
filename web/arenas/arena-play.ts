@@ -56,12 +56,12 @@ export class ArenaPlay {
   // Whether whoever walks there does anything.
   get acting(): boolean { return this.walk.moving || this.swing > 0 || this.lain > 0; }
   get down(): boolean { return this.lain > 0; }
-  // Whoever stands still goes on the next frame, and not at the next tick, for which a hand would wait.
-  head(to: Point): void {
-    if (!this.acting && (to[0] || to[1])) { this.spare = 1000 / ArenaWalk.ticks; }
-    this.walk.head(this.down ? [0, 0] : to);
+  head(to: Point): void { this.walk.turned(this.carried, () => { this.walk.head(this.down ? [0, 0] : to); }); }
+  to(place: Point): Point | undefined {
+    let end: Point | undefined;
+    if (!this.down) { this.walk.turned(this.carried, () => { end = this.walk.to(place); }); }
+    return end;
   }
-  to(place: Point): Point | undefined { return this.down ? undefined : this.walk.to(place); }
   // Turned to face a place.
   turns([x, y]: Point): void {
     const { walk } = this;
@@ -70,6 +70,7 @@ export class ArenaPlay {
   // A blow before them, begun now: not a second before the first is done, and none by somebody lying down.
   strike(): void { if (!this.swing && !this.down) { this.swing = 1; } }
   on(ms: number): void {
+    this.walk.settled(ms);
     this.spare += ms;
     for (const each = 1000 / ArenaWalk.ticks; this.spare >= each; this.spare -= each) { this.tick(); }
   }
@@ -111,12 +112,13 @@ export class ArenaPlay {
     this.person.whole();
     if (this.arena.wakes) { this.wakes = this.arena.wakes; } else { this.enters(); }
   }
-  // How they are drawn, so much of the way from the last tick but one to the last: where they go, and how far into a
-  // blow.
+  // How they are drawn: whoever is walked by hand, carried on from the last tick by so much of the next; and all else,
+  // and how far into a blow, so much of the way from the last tick but one to the last.
   private get part(): number { return this.holds ? 1 : this.spare * ArenaWalk.ticks / 1000; }
+  private get carried(): number { return this.holds || this.down ? 0 : this.part; }
   get bearing(): Bearing & { at: Point } {
-    const drawn = this.walk.between(this.part), swing = this.swing ? (this.swing - 1 + this.part) / ArenaBlows.long : 0;
-    return { ...drawn, facing: this.walk.facing, swing, lies: Math.min(1, this.lain / 8), look: this.person.look };
+    const drawn = this.walk.ahead(this.carried), swing = this.swing ? (this.swing - 1 + this.part) / ArenaBlows.long : 0;
+    return { ...drawn, swing, lies: Math.min(1, this.lain / 8), look: this.person.look };
   }
   ratAt({ at, was, before, gone }: Rat): { at: Point; gone: number } {
     return { at: this.partly(was, at), gone: before + (gone - before) * this.part };
