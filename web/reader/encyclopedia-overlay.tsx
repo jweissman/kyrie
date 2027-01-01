@@ -63,7 +63,7 @@ export class EncyclopediaOverlay {
       return known ? <div className="enc-overlay" data-books="" role="dialog" aria-modal="true" aria-label={known.ask}>
         <BookPage.View app={app} at={entry} within={known.ask} known={known} go={() => close} /></div> : null;
     }
-    const books = !entry.startsWith(EncyclopediaOverlay.arenas), name = books ? 'The encyclopedia' : 'The arenas';
+    const books = !entry.startsWith(EncyclopediaOverlay.arenas), name = books ? 'The encyclopedia' : 'The great hall';
     return (
       <div className="enc-overlay enc-frame" {...books ? { 'data-books': '' } : {}} role="dialog" aria-modal="true" aria-label={name}>
         <iframe ref={frame} className="enc-page" src={entry} title={name} />

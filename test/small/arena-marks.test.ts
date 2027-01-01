@@ -15,7 +15,9 @@ describe('the marks over a floor', () => {
     if (document === undefined) { delete page.document; } else { page.document = document; }
   });
   test('are put where the lens that is looked through now has them', () => {
-    const went: Point[] = [], lens = (off: number) => ({ scale: 10, view: ([x, y]: Point): Point => [x * 10 + off, y * 10] });
+    const went: Point[] = [];
+    const lens = (off: number): ConstructorParameters<typeof ArenaMarks>[1] =>
+      ({ scale: 10, view: ([x, y]) => [x * 10 + off, y * 10] });
     const on = { beginPath: () => undefined, closePath: () => undefined, lineTo: () => undefined,
       moveTo: (x: number, y: number) => { went.push([x, y]); } } as unknown as CanvasRenderingContext2D;
     const marks = new ArenaMarks(on, lens(0));

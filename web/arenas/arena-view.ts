@@ -127,15 +127,15 @@ export class ArenaView {
   // than so many milliseconds.
   private static readonly dark = 7000;
   private far?: ArenaPlay | undefined;
+  private here(play: ArenaPlay): boolean { return this.shown?.standing.play === play; }
   private async lit(play: ArenaPlay): Promise<void> {
-    const is = (): boolean => this.shown?.standing.play === play;
     this.far = play;
     const turned = this.inTurn(async () => {
-      if (!is() || this.painters.now.ahead || !this.painters.other()) { return; }
+      if (!this.here(play) || this.painters.now.ahead || !this.painters.other()) { return; }
       await this.turn(true);
     });
     await Promise.race([turned, new Promise(done => { setTimeout(done, ArenaView.dark); })]).catch(() => undefined);
-    if (is() && this.far) { this.nearer(play); }
+    if (this.here(play) && this.far) { this.nearer(play); }
   }
   // Whether the effects are asked for, as they are from the first but on a phone: whoever walks in the hall is the same
   // lit person who fights under it (OR-14349). A town is drawn by the card with them or without, and is as still as a
