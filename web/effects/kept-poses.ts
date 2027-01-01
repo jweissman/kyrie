@@ -44,7 +44,7 @@ export class KeptPoses {
     if (!at) { return undefined; }
     const { card: { gl }, on } = this, { data } = on.getImageData(left, top, wide, tall);
     gl.bindTexture(gl.TEXTURE_2D, this.sheet!.picture);
-    gl.texSubImage2D(gl.TEXTURE_2D, 0, ...at, wide, tall, gl.RGBA, gl.UNSIGNED_BYTE, data);
+    gl.texSubImage2D(gl.TEXTURE_2D, 0, at[0], at[1], wide, tall, gl.RGBA, gl.UNSIGNED_BYTE, data);
     const slot = { x: at[0], y: at[1], wide, tall, feet: [what.feet[0] - left, what.feet[1] - top] as const };
     this.slots.set(key, slot);
     return slot;

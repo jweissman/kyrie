@@ -30,8 +30,8 @@ export class HallMarks {
     const out = Array.from(all, ([id, lit]): Effect => ({ key: `gold/${id}`, at: lit.at, substance: 'gold', shape: 'none',
       size: 0.105 * Math.max(0.05, HallSparks.size(lit)), floor: true }));
     if (!spared || out.length <= HallMarks.few) { return out; }
-    const far = ({ at }: Effect): number => Math.hypot(at[0] - x, at[1] - y);
-    return out.sort((a, b) => far(a) - far(b)).slice(0, HallMarks.few);
+    return out.sort(({ at: a }, { at: b }) => Math.hypot(a[0] - x, a[1] - y) - Math.hypot(b[0] - x, b[1] - y))
+      .slice(0, HallMarks.few);
   }
   private static readonly few = 12;
   // The lights behind it, each a length of the way that it has come.
@@ -51,7 +51,8 @@ export class HallMarks {
     const out: (Effect | undefined)[] = [], { rests, seen } = this;
     for (const { id, at, up, since } of bolts.broken) {
       const broke = { key: `bolt/${id}`, of: 'arcane', at, up, since: still ? rests : since / 1000 };
-      out.push(SpellMarks.burst(broke), ...SpellMarks.pieces(broke, 7));
+      out.push(SpellMarks.burst(broke));
+      for (const piece of SpellMarks.pieces(broke, 7)) { out.push(piece); }
     }
     for (const [n, rat] of rats.all) {
       if (!rat.struck || rat.struck.since > seen) { continue; }

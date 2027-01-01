@@ -100,17 +100,21 @@ export class FigureSheet {
   }
   private static drawing(one: Stood, unit: number): Drawing {
     const { wide, tall, feet } = ArenaShelves.room({ ...one, unit });
-    return { wide, tall, feet, trim: true, draw: on => { one.pose!.draw(on, feet, unit); } };
+    return { wide, tall, feet, trim: true, draw: FigureSheet.posing.bind(undefined, one, feet, unit) };
   }
+  private static posing(this: void, { pose }: Stood, feet: readonly [number, number], unit: number,
+    on: CanvasRenderingContext2D): void { pose!.draw(on, feet, unit); }
   // A small light, by its own picture, kept near the size that it is seen in: a large picture read small is not smooth.
   private light(t: Thing, { x, y, scale }: View): Placed | undefined {
-    const { cut: [l, top, w, h], foot: [fx, fy], at, up, unit, key, picture } = t, by = scale / unit;
+    const { cut: [l, top, w, h], foot: [fx, fy], at, up, unit, key } = t, by = scale / unit;
     const size = Math.ceil(2 ** (Math.ceil(Math.log2(Math.max(4, w * by)) * 4) / 4)), much = size / w;
     const slot = this.kept.slot(`${key}/${l},${top}/${size}`, () => ({ wide: size, tall: Math.ceil(h * much),
-      feet: [fx * much, fy * much], draw: on => { on.drawImage(picture, l, top, w, h, 0, 0, size, h * much); } }));
+      feet: [fx * much, fy * much], draw: FigureSheet.lighting.bind(undefined, t, much) }));
     const put: [number, number] = [x + at[0] * scale, y + (at[1] - up) * scale];
     return slot && { ...this.laid({ id: key, at, put, unit: scale, tall: t.wide }, slot, put, by / much), glows: true };
   }
+  private static lighting(this: void, { picture, cut: [x, y, w, h] }: Thing, by: number,
+    on: CanvasRenderingContext2D): void { on.drawImage(picture, x, y, w, h, 0, 0, w * by, h * by); }
   private laid(one: Stand, { x, y, wide, tall, feet: [fx, fy] }: Slot, [left, top]: readonly [number, number],
     by: number): Placed {
     const { wide: w, tall: h } = this.made!, [l, t] = [left - fx * by, top - fy * by];
