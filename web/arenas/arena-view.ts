@@ -12,8 +12,8 @@ import { ArenaTiles } from './arena-tiles';
 // An arena as it is shown: its tiles, what hangs over them, and all that stands there.
 interface Shown { tiles: ArenaTiles; over: ArenaOver; standing: ArenaStanding }
 
-// An arena on the page. What is to be seen of it in each frame is told to its painter in plain values; and over that, on
-// a canvas of its own, whatever is pointed at is outlined. It is drawn only while something of it changes.
+// An arena on the page. What is to be seen of it in each frame is told to its painter in plain values; and over that,
+// on a canvas of its own, whatever is pointed at is outlined. It is drawn only while something of it changes.
 export class ArenaView {
   private readonly still = matchMedia('(prefers-reduced-motion: reduce)').matches;
   readonly lens = new ArenaLens(this.still);
@@ -125,7 +125,8 @@ export class ArenaView {
   }
   private told(now: number, ms: number, { tiles, over, standing }: Shown): { frame: Frame; more: boolean } {
     const { lens, still, page: { points, size, canvas: { width, height } } } = this, { play } = standing;
-    const floor = tiles.laid(lens, size, points), who = standing.who(points, size), { bearing: { facing, swing = 0 } } = play;
+    const { bearing: { facing, swing = 0 } } = play;
+    const floor = tiles.laid(lens, size, points), who = standing.who(points, size);
     const [{ at }] = who as [typeof who[number]], { walk: { goal }, arena, rats: { holes } } = play;
     const above = over.laid({ lens, size, points }, this.peeked ? [at, this.peeked] : [at], ms);
     return { more: floor.more || above.more, frame: { view: lens, points, size, still, arena, who, holes,
