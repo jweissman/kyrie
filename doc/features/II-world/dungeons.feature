@@ -2403,6 +2403,14 @@ Feature: Dungeons and sites
     Status: open (1 Jan)
     When: M22-beta, World
 
+  @OR-14397 @P1 @requirement
+  Scenario: The city is furnished from whole plans, each district in its own tradition
+    Wanted: "make the cityscape plausible but should hopefully also improve feel broadly if we integrate carefully" | the owner, 1 January (asks/2027-01-01-the-spear-and-the-breath-between-waves.md; DR-746)
+    How: frontages, recesses, courts and civic halls of rooms-city-0101, turned whole; the Salt Quay first.
+      Acceptance: a district is told from its neighbour by a doorway alone; no plan's free space is stood in; one walks the quay, the basin and the library at the frames that they had
+    Status: open (1 Jan)
+    When: M22-beta, World
+
   @OR-14216 @P2 @requirement
   Scenario: A hall shows by its stones where people have gone, what has burned and what is wet
     Wanted: "try to think about other ways to give character/verisimilitude" | the owner, 31 December

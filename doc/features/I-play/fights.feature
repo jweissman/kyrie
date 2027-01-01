@@ -2634,6 +2634,22 @@ Feature: Fights that cost
     Status: open (1 Jan)
     When: M22-beta, Instruments
 
+  @OR-14394 @P1 @requirement
+  Scenario: A captain with a spear leaps into the hall, and fights by what one does
+    Wanted: "a really fast/aggressive adversary, who jumps into combat, deals area damage to you and starts doing spear attacks (he backs into defensive posture and throws if you aggress.)" | the owner, 1 January (asks/2027-01-01-the-spear-and-the-breath-between-waves.md; DR-745)
+    How: leap, three thrusts, ground given with the point forward, a throw, and a run for the spear, each told beforehand.
+      Acceptance: four hands (who circles, who closes, who stands, who aims) each see it do another thing most; each thing it does has an opening that a hand can use; filmed near; the frames hold
+    Status: open (1 Jan)
+    When: M22-beta, Game
+
+  @OR-14396 @P1 @requirement
+  Scenario: Foes come in waves that differ, with a breath between them
+    Wanted: "more variety in the enemy waves and to get some proper prep time between them" | the owner, 1 January (asks/2027-01-01-the-spear-and-the-breath-between-waves.md; DR-745)
+    How: eight kinds of wave, drawn by the run's key; twenty seconds of quiet, later eight, with the next one told by the hall, and called sooner by a knock.
+      Acceptance: no two alike follow; all eight are met by the seventh minute; who falls to what differs between them; as many foes in the same time as before, and the slope as it was; the next wave is rightly named by whoever listens
+    Status: open (1 Jan)
+    When: M22-beta, Game
+
   @OR-14280 @P1
   Scenario: Two foes of a run ask for other feet than a rat does: one keeps off, and one is slow and goes to the sparks
     Spec: test/hall-foes.test.ts
