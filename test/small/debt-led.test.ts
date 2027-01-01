@@ -49,6 +49,15 @@ describe('coin owed to the company', () => {
     expect(t.glance.acts.slice(0, 2).map(a => a.label)).toEqual(['Tell Ada the lamp is lit', 'To the smithy']);
     expect(t.gold.map(a => a.label)).toEqual(['To the smithy']);
   });
+  // And once: the talk that was led for it had stood beside it, one act in two rows of the four (OR-14272).
+  it('is one row, with no talk beside it that is led for the same words', async () => {
+    const t = await come(town().replace('at house { Profession', 'at green { Profession')
+      .replace('when not been(party, hall) toward hall', 'when not been(party, smithy) toward smithy')
+      .replace('  Company party', '  Topic news with ada "Ask Ada for news" when lit(lamp) once { Says "\'None.\'". }\n  Company party'));
+    const doing = t.glance.acts.flatMap(a => [a.command, a.inside?.[0]?.command]).filter(c => c?.includes('claim'));
+    expect(t.glance.acts[0]!.label).toBe('Tell Ada the lamp is lit');
+    expect(doing).toHaveLength(1);
+  });
   // What the company holds no aim of is nothing it knows: thanks are not told before they are given.
   it('is said of nothing the company does not know', async () => {
     expect(rows(await come(town(''))).map(r => r.label).join()).not.toContain('claim');
